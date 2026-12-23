@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonDurhuusFrohlichAreaLaw",
+  "fingerprints": {
+    "decl_sig_sha256": "fbb259d35a428cb11bc30f1f938ff8a55e4334d16b1ef2e4c70457f9c6fb10f3",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "c931ba1b4388394bc4b2dd0ae8c33d634a672d92d043fe762bf30fb60348ea94"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "4D Durhuus-Frohlich area law (PP-0254) and L^2 transfer sqrt (PP-0007).",
+    "formal_envelope": "4D SU(N) (N>=2), 0<beta<=1/160, sigma>log 2, N=1 control.",
+    "proof_engine": "Slab contraction, Haar vanishing, WilsonTransferL2SquareRoot."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.WilsonDurhuusFrohlichAreaLaw.wilsonW_N_one_violates_area_law",
+      "PhysProof.WilsonDurhuusFrohlichAreaLaw.wilsonW_area_law_nonvacuous_witness"
+    ],
+    "audit_notes": "Pure kernel; strong-coupling lattice regime."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "DurhuusFrohlich1980"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 3",
+        "role": "Confinement"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DurhuusFrohlich1980",
+        "ref": "CMP 75",
+        "role": "Slab bound"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "4D strong coupling (beta<=1/160, N>=2); no continuum gap.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Haar.",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "WilsonTransferL2SquareRoot."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "4D SU(N) (N>=2), beta<=1/160.",
+      "where_idealization_breaks": [
+        "No weak coupling or continuum Clay gap."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Temporal slabs contract uniformly in L.",
+    "paper_vs_kernel_trap": "At N=1, W(R,T)=1; wilsonW_N_one_violates_area_law proves sharpness.",
+    "key_equation_ascii": "|<W(R,T)>| <= exp(-sigma R T)",
+    "glossary_anchors": [
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Rank N >= 2",
+      "formal_binder": "(hN : 2 ≤ N)",
+      "what_breaks_if_dropped": "N=1 gives W(R,T)=1.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.WilsonDurhuusFrohlichAreaLaw.wilsonW_N_one_violates_area_law",
+      "witness_module": "PhysProof.Physics.QFT.Constructive.WilsonDurhuusFrohlichAreaLaw"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.15,
+    "information_weight": 0.1,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.WilsonDurhuusFrohlichAreaLaw.wilsonW_durhuusFrohlich_area_law_beta",
+    "informal_claim": "4D SU(N) strong-coupling Wilson loops decay exponentially in RT.",
+    "key_tactic_idioms": [
+      "calc"
+    ],
+    "anti_goodhart_lesson": "Include N=1 control.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Widen beta radius."
+}

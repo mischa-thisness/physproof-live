@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.TagRegistry",
   "fingerprints": {
-    "decl_sig_sha256": "52a831d7de0a0f07264dba3028c2214179b09245b6cfb82688dddb636d2ec2e8",
+    "decl_sig_sha256": "364b0f46e3f6bce36a1463446199b6125c87e8995e3525286e78d17dbcce3bc6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

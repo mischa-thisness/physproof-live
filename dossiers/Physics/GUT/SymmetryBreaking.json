@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Physics.GUT.SymmetryBreaking",
   "fingerprints": {
-    "decl_sig_sha256": "1a9fef7155ea3144591a41977172244e1e4d3b65f684fecdec1072737c833709",
+    "decl_sig_sha256": "dc360e1c71f82d821062d05522682a723e5d1449d5f745f7c3e23994b340918a",
     "axiom_closure_sha256": "bf452f529e9183e2fd47d06cf37f91a7526d948e32a675d62113b28392183179",
-    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -12,40 +12,43 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves the SU(5) centralizer of a nonzero traceless hypercharge-aligned adjoint VEV is isomorphic.",
-    "formal_envelope": "Covers 5x5 SU(5) matrix centralizers and finite-lattice Z2 Elitzur bounds, while FmsMechanismHolds.",
-    "proof_engine": "Distinct eigenvalues -v/3 and v/2 annihilate off-diagonal 3x2 matrix entries."
+    "plain_thesis": "SU(5) stabilizer and SU(2) FMS composites (PP-0255), retiring FmsMechanismHolds.",
+    "formal_envelope": "5x5 centralizers, Z2 Elitzur, SU(2) FMS controls.",
+    "proof_engine": "Eigenvalue splitting -v/3 vs v/2."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "none",
+    "headline_scope_grade": "clauses",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
-    "adversarial_guards": [],
-    "audit_notes": "The 5x5 SU(5) stabilizer isomorphism and finite Z2 Elitzur witnesses are pure-kernel."
+    "adversarial_guards": [
+      "PhysProof.fms_countercontrols_nonvacuous"
+    ],
+    "audit_notes": "Pure kernel; PP-0255 retires FmsMechanismHolds."
   },
   "literature": {
     "bib_keys": [
       "OsterwalderSeiler1978",
+      "FrohlichMorchioStrocchi1981",
       "Krippendorf2026SU5Lean"
     ],
     "lineage": {
       "origin": {
         "bib_key": "OsterwalderSeiler1978",
-        "ref": "Sec. 3-4, Lattice gauge-Higgs invariance",
-        "role": "Rigorous gauge-invariant lattice Higgs framework motivating Elitzur and FMS controls"
+        "ref": "Sec. 3-4",
+        "role": "Lattice gauge-Higgs"
       },
       "direct_formalized_source": {
         "bib_key": "Krippendorf2026SU5Lean",
-        "ref": "Sec. 2-3, SU(5) adjoint breaking",
-        "role": "Direct Lean 4 matrix model for SU(5) -> SM adjoint stabilizer."
+        "ref": "Sec. 2-3",
+        "role": "SU(5) stabilizer"
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Proves exact 5x5 matrix centralizer isomorphism and finite Z2 lattice Elitzur bounds.",
+    "hypothesis_delta": "5x5 centralizer and finite-lattice FMS.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Builds on Matrix, Subgroup, and.",
-      "physlib_physlean": "Extends SU(5) representation checks with.",
+      "mathlib4": "Matrix/Subgroup.",
+      "physlib_physlean": "SU(5) reps.",
       "coq_rocq": "none",
       "isabelle_afp": "none",
       "other_lean": "none"
@@ -59,9 +62,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Classical 5x5 matrix adjoint VEV centralizer algebra for v.",
+      "validity_envelope": "5x5 matrix centralizer and finite-lattice SU(2).",
       "where_idealization_breaks": [
-        "Full continuum FMS and general-group Elitzur theorems are represented."
+        "Continuum FMS poles open."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,19 +78,18 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Aligning the traceless Hermitian matrix gutBreakingVEV along hypercharge splits eigenvalues into -v/3 and v/2, restricting its SU(5) stabilizer to inclSM.range.",
-    "paper_vs_kernel_trap": "Papers invoke dynamical Higgs breaking despite Elitzur forbidding local gauge VEVs; here 5x5 centralizers.",
-    "key_equation_ascii": "inclSM.range = vevStabilizer(v != 0) <= SU(5), inclSM.ker = SMKernel",
+    "physical_picture": "Hypercharge VEV splits eigenvalues (-v/3, v/2), restricting SU(5) stabilizer to SM.",
+    "paper_vs_kernel_trap": "Local gauge VEVs vanish by Elitzur; composites stay gauge-invariant.",
+    "key_equation_ascii": "inclSM.range = vevStabilizer(v != 0)",
     "glossary_anchors": [
-      "assert-pure-kernel",
-      "headline-scope-ledger"
+      "assert-pure-kernel"
     ]
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Nonzero adjoint Higgs VEV scale v != 0",
+      "hypothesis_label": "Nonzero VEV scale",
       "formal_binder": "(hv : v ≠ 0)",
-      "what_breaks_if_dropped": "When v equals zero, gutBreakingVEV vanishes identically, so every SU(5) matrix.",
+      "what_breaks_if_dropped": "At v=0, stabilizer is all SU(5).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -104,17 +106,14 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.inclSM_range_eq_stabilizer",
-    "informal_claim": "For any nonzero real scale v, the range of the Standard Model.",
+    "headline_decl": "PhysProof.fms_mechanism_statement",
+    "informal_claim": "Gauge-invariant FMS composites replace naive local Higgs VEVs.",
     "key_tactic_idioms": [
-      "have",
-      "simp",
-      "rw",
-      "exact"
+      "simp"
     ],
-    "anti_goodhart_lesson": "Never conflate placeholder structures like FmsMechanismHolds with proved continuum theorems.",
+    "anti_goodhart_lesson": "Avoid placeholder symmetry-breaking axioms.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Replace ElitzurTheoremHolds and FmsMechanismHolds placeholder structures with general compact-group Haar-measure."
+  "open_next_step": "Generalize Elitzur to arbitrary compact groups."
 }

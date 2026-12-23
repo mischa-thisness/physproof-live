@@ -1471,7 +1471,7 @@
     },
     {
       "key": "magic_1q_t",
-      "tier": "PhysProof · Tier-0 CIC₀ #lab/magic",
+      "tier": "PhysProof \u00b7 Tier-0 CIC\u2080 #lab/magic",
       "module": "PhysProof.Physics.Quantum.Contextuality.FarkasMagicCert",
       "decl": "MagicFarkas.cert_magic_1q_t",
       "summary": "Tier-0 Pure-Peano CIC_0 (0 axioms, 0 Quot, 0 opaque, zero arithmetic shortcuts) 1-qubit |T> magic-state Pell-convergent Bloch witness (15,15,15)/26 strictly separated from all 6 stabilizer octahedron vertices by y=(1,1,1) (y.r=45/26=1.7308 > 1; exact RoM=sqrt(3), 161 decls, 76.3 KiB gz, ~93 ms nanoda_lib Wasm).",
@@ -1483,7 +1483,7 @@
     },
     {
       "key": "magic_1q_h",
-      "tier": "PhysProof · Tier-0 CIC₀ #lab/magic",
+      "tier": "PhysProof \u00b7 Tier-0 CIC\u2080 #lab/magic",
       "module": "PhysProof.Physics.Quantum.Contextuality.FarkasMagicCert",
       "decl": "MagicFarkas.cert_magic_1q_h",
       "summary": "Tier-0 Pure-Peano CIC_0 (0 axioms, 0 Quot, 0 opaque, zero arithmetic shortcuts) 1-qubit |H> magic-state Pell-convergent Bloch witness (12,0,12)/17 strictly separated from all 6 stabilizer octahedron vertices by y=(1,0,1) (y.r=24/17=1.4118 > 1; exact RoM=sqrt(2), 161 decls, 76.3 KiB gz, ~114 ms nanoda_lib Wasm).",
@@ -1495,7 +1495,7 @@
     },
     {
       "key": "magic_2q_cs",
-      "tier": "PhysProof · Tier-0 CIC₀ #lab/magic",
+      "tier": "PhysProof \u00b7 Tier-0 CIC\u2080 #lab/magic",
       "module": "PhysProof.Physics.Quantum.Contextuality.FarkasMagicCert",
       "decl": "MagicFarkas.cert_magic_2q_cs",
       "summary": "Tier-0 Pure-Peano CIC_0 (0 axioms, 0 Quot, 0 opaque, zero arithmetic shortcuts) exact rational 2-qubit |CS> magic-state Farkas witness (Dx=2, 5-Pauli support projection covering all 60 stabilizer vertices via 10 projected vertices, y.r=2 > 1; exact 60-vertex RoM=11/5, 161 decls, 76.5 KiB gz, ~98 ms nanoda_lib Wasm).",
@@ -1507,7 +1507,7 @@
     },
     {
       "key": "magic_3q_ccz",
-      "tier": "PhysProof · Tier-0 CIC₀ #lab/magic",
+      "tier": "PhysProof \u00b7 Tier-0 CIC\u2080 #lab/magic",
       "module": "PhysProof.Physics.Quantum.Contextuality.FarkasMagicCert",
       "decl": "MagicFarkas.cert_magic_3q_ccz",
       "summary": "Tier-0 Pure-Peano CIC_0 (0 axioms, 0 Quot, 0 opaque, zero arithmetic shortcuts) exact rational 3-qubit |CCZ> magic-state Farkas witness (Dx=4, 5-Pauli support projection covering all 1,080 stabilizer vertices via 27 projected vertices, y.r=5/2 > 2; exact Howard-Campbell RoM=23/9, 161 decls, 77.0 KiB gz, ~104 ms nanoda_lib Wasm).",
@@ -1516,7 +1516,31 @@
       "raw_bytes": 485624,
       "zero_axioms": true,
       "wasm_profile": "mobile_instant"
+    },
+    {
+      "key": "ym_area_law_cic0",
+      "tier": "PhysProof \u00b7 PP-0254 Pure CIC_0 (<200ms)",
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonDurhuusFrohlichAreaLaw",
+      "decl": "PhysProof.YM.ym_area_law_cic0",
+      "summary": "PP-0254 Constructive Yang-Mills strong-coupling lattice certificate: exact stereographic Pythagorean SU(2) rational links, full 4-link Wilson plaquette gauge invariance, and monotone area-law Creutz decay via zero-shortcut binary Pos/BNat induction [Tier-0 Pure CIC_0: 197 cone decls, 0 axioms, 0 quots, 0 opaques, 131 ms kernel.wasm + 1.4 ms noetheron.wasm].",
+      "url": "/proof-ym_area_law_cic0.ndjson.gz",
+      "gz_bytes": 73357,
+      "raw_bytes": 465002,
+      "wasm_profile": "mobile_instant",
+      "zero_axioms": true
+    },
+    {
+      "key": "ym_gribov_copy_cic0",
+      "tier": "PhysProof \u00b7 PP-0256 Pure CIC_0 (<250ms)",
+      "module": "PhysProof.Geometry.FiberBundle.GaugeTransformation",
+      "decl": "PhysProof.YM.ym_gribov_copy_cic0",
+      "summary": "PP-0256 3D Coulomb Gribov-copy & Faddeev-Popov horizon certificate on compact 2^3 SU(2) lattice: exact stereographic rational copy pair (D=5), 21x21 LDL^T positivity inside Omega (+288) vs negative Rayleigh mode outside Omega (-10368) via zero-shortcut binary Pos/BNat induction [Tier-0 Pure CIC_0: 259 cone decls, 0 axioms, 0 quots, 0 opaques, 203 ms kernel.wasm + 4.8 ms noetheron.wasm].",
+      "url": "/proof-ym_gribov_copy_cic0.ndjson.gz",
+      "gz_bytes": 88560,
+      "raw_bytes": 563262,
+      "wasm_profile": "mobile_instant",
+      "zero_axioms": true
     }
   ],
-  "proof_count": 135
+  "proof_count": 137
 }

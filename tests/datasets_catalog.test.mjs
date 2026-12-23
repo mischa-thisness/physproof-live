@@ -139,11 +139,15 @@ test('/datasets.json: Schema.org DataCatalog & Dataset completeness, live parity
   assert.equal(byId['physproof:chronicle-and-history'].count, chronicle.milestones.length);
   assert.equal(byId['physproof:physproof-bench'].summary.wave_id, bench.wave_id);
   assert.equal(byId['physproof:physproof-bench'].summary.kernel_authority, 0);
-  assert.equal(byId['physproof:empirical-labs'].distribution.length, 10);
+  assert.equal(byId['physproof:empirical-labs'].distribution.length, 11);
   assert.equal(byId['physproof:empirical-labs'].summary.magic_certificates, magic.certificates.length);
   assert.ok(
     byId['physproof:empirical-labs'].distribution.some((d) => d.contentUrl === `${ORIGIN}/lab-magic.json`),
     'empirical-labs must include /lab-magic.json'
+  );
+  assert.ok(
+    byId['physproof:empirical-labs'].distribution.some((d) => d.contentUrl === `${ORIGIN}/lab-ym.json`),
+    'empirical-labs must include /lab-ym.json'
   );
   assert.ok(
     byId['physproof:system-silicon-os-forge'].distribution.some((d) => d.contentUrl === `${ORIGIN}/control-cert.json`),
@@ -360,6 +364,7 @@ test('worker.ts: edge-caches /datasets.json and purges it on every upstream data
     "'/lab-omnibus.json', '/datasets.json'",
     "'/lab-sweep.json', '/datasets.json'",
     "'/lab-magic.json', '/datasets.json'",
+    "'/lab-ym.json', '/datasets.json'",
     "'/bench-v1.json', '/datasets.json'",
     "'/forge-status.json', '/datasets.json'",
     "'/epistemic-manifest.json', '/ro-crate-metadata.json', '/datasets.json'",

@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.GUT.FmsMechanism",
+  "fingerprints": {
+    "decl_sig_sha256": "d844416fd8a65b15f73f3044f3ab27373a05df7172fd75c691eb35a7a2361b5f",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "SU(2) FMS Higgs/vector composites and Elitzur <Phi>=0, retiring FmsMechanismHolds.",
+    "formal_envelope": "O_H=||Phi||^2, vector triplet, radial/hopping controls.",
+    "proof_engine": "SU(2) conjugation, Haar center shift."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.FmsMechanism.fms_tilted_naive_vev_re_pos",
+      "PhysProof.FmsMechanism.twoLinkHoppingAction_nonconst"
+    ],
+    "audit_notes": "Pure kernel (PP-0255)."
+  },
+  "literature": {
+    "bib_keys": [
+      "FrohlichMorchioStrocchi1981",
+      "OsterwalderSeiler1978"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "FrohlichMorchioStrocchi1981",
+        "ref": "NPB 190",
+        "role": "FMS"
+      },
+      "direct_formalized_source": {
+        "bib_key": "FrohlichMorchioStrocchi1981",
+        "ref": "Sec. 2",
+        "role": "SU(2) composites"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Finite-lattice SU(2) FMS; no continuum poles.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Haar.",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "FmsMechanismHolds."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-lattice SU(2) gauge-Higgs.",
+      "where_idealization_breaks": [
+        "Continuum poles open."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Elitzur forces <Phi>=0 while composite O_H and vector channels stay positive.",
+    "paper_vs_kernel_trap": "Fixed-norm scalars trivialize O_H; radial covariance prevents vacuity.",
+    "key_equation_ascii": "<Phi>=0, E[(O_V^a)^2]>0",
+    "glossary_anchors": [
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Gauge invariance",
+      "formal_binder": "(hS_inv : ∀ g U h, S (gaugeAct g U h) = S (U, h))",
+      "what_breaks_if_dropped": "Tilted action gives <Re(Phi)> > 0.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.FmsMechanism.fms_tilted_naive_vev_re_pos",
+      "witness_module": "PhysProof.Physics.GUT.FmsMechanism"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.1,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.FmsMechanism.fms_composite_vector_sq_pos",
+    "informal_claim": "Gauge-invariant SU(2) actions give <Phi>=0 and positive composite vector moment.",
+    "key_tactic_idioms": [
+      "calc"
+    ],
+    "anti_goodhart_lesson": "Keep radial/hopping controls.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "SU(2)xU(1) mixing."
+}

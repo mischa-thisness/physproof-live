@@ -547,6 +547,14 @@ export const DOC_META = Object.freeze({
     date: '2026-12-21', docType: 'receipt', signal: '3-Pool · REV #414', words: 657,
     summary: 'Live 3-pool Tri-Ultra GPU marathon receipt across Kerr BBH mergers, FP64 cosmology, 250M CERN Poisson LLR trials, 12D/16D/20D CROWN BaB, and 500k Kraft SAVI trials (397 frames, 20 canaries).',
   },
+  'physproof:docs/research/2026-12-23_constructive_ym_fms_gribov_expedition.md': {
+    date: '2026-12-23', docType: 'research', signal: 'DR-20261223-49DF · 4 Axioms Retired · #lab/ym', words: 1200,
+    summary: 'Synthesis monograph for the DR-20261223-49DF Flagship Expedition: 4D Durhuus-Frohlich Wilson loop area law (PP-0254), FMS composite Higgs (PP-0255), 3D S^3 Singer-Gribov obstruction (PP-0256), 4 live axioms retired (67 -> 63), FP64 SU(2)/SU(3) lattice MC & 3D Gribov horizon discovery, pure-CIC_0 dual-Wasm certs, and lazy #lab/ym.',
+  },
+  'physproof:docs/research/DR-20261223-49DF_physproof_12h_flagship_expedition.md': {
+    date: '2026-12-22', docType: 'research', signal: 'Grade A · 96% · 97/100', words: 5100,
+    summary: 'Grade-A 4-repo epistemic audit and primary-literature synthesis crowning the Constructive Yang-Mills, FMS Higgs, 3D Singer-Gribov & GrandUnification Capstone flagship expedition.',
+  },
   'physproof:docs/research/2026-12-21_weakbsd_wave3_radcom_multikernel_gems_receipt.md': {
     date: '2026-12-21', docType: 'receipt', signal: 'con-ron · 142G Cliff · PP-0249..0251', words: 2899,
     summary: 'Single-lemma pinpoint of Lean 4 142 GiB RADCOM cliff (ST.Frob.abs_finite, 64.37m), Aeneas-verified Rust con-ron + 8.682 GiB NDJSON multi-kernel corroboration of WeakBSD (rc=0, 44.7x faster), and clean-room CC0-1.0 gems PP-0249..0251 + #125 Wasm.',
@@ -725,6 +733,8 @@ export const PANEL_DOCS = {
       {
         label: 'DEEP RESEARCH DOSSIERS',
         items: [
+          { kind: 'DR', tag: 'YM · PP-0254..0256', title: 'Constructive 4D Yang-Mills Area Law, Gauge-Invariant FMS Higgs, 3D Singer-Gribov Obstruction & Pure-CIC_0 Dual-Wasm Certificates (DR-20261223-49DF)', repo: 'physproof', path: 'docs/research/2026-12-23_constructive_ym_fms_gribov_expedition.md' },
+          { kind: 'DR', tag: 'DR-20261223-49DF', title: 'PhysProof 12-Hour Flagship Expedition: 4-Repo Epistemic Audit & Primary Literature Synthesis (97/100)', repo: 'physproof', path: 'docs/research/DR-20261223-49DF_physproof_12h_flagship_expedition.md' },
           { kind: 'DR', tag: 'DR-20261223-9700', title: 'Reconciling GR & QM (Dec 2026): Semiclassical/Type-II Consensus Core, UV Completion Obstructions, Oppenheim CQ vs. BMV Falsifiers & PhysProof Lean v4.37.0 Architecture', repo: 'physproof', path: 'docs/research/DR-20261223-9700_reconciling_quantum_gravity_physproof_architecture.md' },
           { kind: 'DR', tag: 'DR-20261223-4978', title: 'GUT-PCI End-to-End 4-Repo & Primary-Literature Reconciliation Blueprint (Taxonomy, Simplex, Gate-20 Transitive CC0 Firewall & AF-4/G5 Zero-Fiat Repairs)', repo: 'physproof', path: 'docs/research/DR-20261223-4978_gut_pci_4repo_reconciliation_blueprint.md' },
           { kind: 'AUDIT', tag: 'LIFTED LOOPS', title: 'Receipt: Kernel-Checked Safety Theorems for Five Closed Loops (4D to 12D), the Redefined-Arithmetic Guard & Corrections to the 2026-12-20 8D/12D Certificates', repo: 'forge', path: 'docs/research/lifted_closed_loop_theorems_receipt.md' },
@@ -1000,6 +1010,13 @@ export const PANEL_DOCS = {
     title: 'EMPIRICAL GROUNDING & EXPERIMENTAL LAB DOCS',
     subtitle: 'Council charters, Deep Research dossiers, master plans, Forge Wave 2/3 receipts & launch prompts governing #lab.',
     groups: [
+      {
+        label: 'CONSTRUCTIVE YANG-MILLS, FMS HIGGS & 3D SINGER-GRIBOV LAB (#LAB/YM)',
+        items: [
+          { kind: 'DR', tag: 'YM · PP-0254..0256', title: 'Constructive 4D Yang-Mills Area Law, Gauge-Invariant FMS Higgs, 3D Singer-Gribov Obstruction & Pure-CIC_0 Dual-Wasm Certificates (DR-20261223-49DF)', repo: 'physproof', path: 'docs/research/2026-12-23_constructive_ym_fms_gribov_expedition.md' },
+          { kind: 'DR', tag: 'DR-20261223-49DF', title: 'PhysProof 12-Hour Flagship Expedition: 4-Repo Epistemic Audit & Primary Literature Synthesis', repo: 'physproof', path: 'docs/research/DR-20261223-49DF_physproof_12h_flagship_expedition.md' },
+        ],
+      },
       {
         label: 'ZETA, QUANTUM CHAOS & ENTANGLEMENT LAB (#LAB/ZETA)',
         items: [

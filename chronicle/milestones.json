@@ -25,8 +25,163 @@
   },
   "milestones": [
     {
+      "id": "dr-49df-constructive-ym-fms-gribov",
+      "short_label": "DR-49DF \u00b7 YM Area Law, FMS & Gribov",
+      "date_utc": "2026-12-23T21:30:00Z",
+      "title": "DR-20261223-49DF: Constructive 4D Yang-Mills Area Law, Gauge-Invariant FMS Higgs, 3D Singer-Gribov & #lab/ym",
+      "summary": "Executed the 4-wave Constructive Yang-Mills, FMS Higgs, 3D Singer-Gribov & GrandUnification Capstone Expedition (DR-20261223-49DF) across PhysProof, physproof-forge, and physproof-live: proved the finite-box-uniform 4D Durhuus-Frohlich rectangular R x T Wilson loop area law |<W(R,T)>| <= exp(-sigma(beta) R T) for SU(N) (N >= 2, 0 < beta <= 1/160, sigma(beta) > log 2, PP-0254) with an explicit N = 1 abelian counterexample; cleanly retired 4 live project axioms (67 -> 63 live, 56 -> 60 locked via assert_axiom_retired): transferMatrix_spectral_square_root_exists (PP-0007), FmsMechanismHolds.placeholder (PP-0255), gribov_no_global_gauge_axiom (PP-0256), and BekensteinVerificationBoundHolds.placeholder (PP-0014, leaving grand_unified_bootstrap 100% placeholder-free); ran strict IEEE-754 FP64 4D SU(2) 8^4 + 4D SU(3) 6^4 Creutz scans and 3D periodic SU(2) Coulomb Gribov horizon discovery on pool U1 (0.114 / 8.0 CU, 0 leaked sessions); compiled two zero-shortcut binary Pos/BNat pure-CIC_0 dual-Wasm closures (ym_area_law_cic0 465 KiB / 131 ms, ym_gribov_copy_cic0 563 KiB / 203 ms, proves_target=true, changed_builtins=[], 0 axioms, noetheron.wasm rc=0 + tamper .bdag rejection, 244/244 guard mutants killed); and shipped the strictly lazy 13th Observatory panel #lab/ym (+0 B cold boot, strict CSP, OLED #000000, verified in Chrome Canary at 1280x800 and 390x844).",
+      "commits": {
+        "physproof": "f7142f90",
+        "physproof_system": "81e37c9",
+        "physproof_live": "f4f3ad4"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.37",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Blind 3-mode /lean-audit (vacuity_hunter, warrant_fidelity_auditor, axiom_and_def_surface_auditor on Gemini Neon XHigh) passed 3/3 after repairing all 5 pre-merge catches (Rindler positivity guard 0 < R in GrandUnification, 8 partialDomainJunk div/sqrt/log/inv scrubs across WilsonDurhuusFrohlichAreaLaw and GaugeTransformation, anti-tautology variable-length FMS radial covariance + 4 interacting/negative controls, dual-polar connectedness & C^0-upper-bound necessity proofs in Singer-Gribov, and simp-ceiling + Crossref DOI semantic lock). Stock Lean v4.37.0 RootGates built green (0 errors across all root linters, 0 hygiene violations across 1,842 files, muon_gminus2_wp25.pin.json statement_sha256 unchanged with 4/4 verify-pin PASS after Spec-Change: neutral_alignment for removed stale Linter.lean:1117 decl), both pure-CIC_0 closures cleared all 4 independent kernels \u2014 nanoda_lib (proves_target=true, changed_builtins=[], 131 ms / 203 ms at Chrome 500 KB stack), con-ron --verified (84.2 ms / 107.2 ms), con-leche --verified (98.9 ms / 151.2 ms) for a 137/137 3-kernel quorum, and noetheron.wasm (1.4 ms / 4.8 ms, rc=0 + tamper .bdag rejected) \u2014 and physproof-forge killed 244/244 guard mutants (0 survived).",
+        "escape_hatches": 0,
+        "print_axioms": "wilsonW_durhuusFrohlich_area_law_beta, temporalTransferMatrix_positive_unconditional, fms_mechanism_statement, gribov_no_global_gauge, casini_bekenstein_rindler_witness: [propext, Classical.choice, Quot.sound]; ym_area_law_cic0 & ym_gribov_copy_cic0: [] (strictly zero axioms, 0 Quot, 0 opaque, 0 native Nat shortcuts)."
+      },
+      "metrics": {
+        "dual_b3_e3": 5,
+        "b3_edges": 19,
+        "e3_modules": 93,
+        "e3_witnesses": 2701,
+        "whole_headlines": 65,
+        "deep_dossiers": 1883,
+        "live_axioms": 63,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 137
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 2,
+        "live_axioms": -4,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 2
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.QFT.Constructive.WilsonDurhuusFrohlichAreaLaw",
+          "PhysProof.Physics.GUT.FmsMechanism"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Physics.QFT.Constructive.TransferMatrix",
+          "PhysProof.Physics.GUT.SymmetryBreaking",
+          "PhysProof.Geometry.FiberBundle.GaugeTransformation",
+          "PhysProof.Targets.GrandUnification",
+          "PhysProof.Axioms.LiveAxiomInventory",
+          "PhysProof.Axioms.MathLibDebt"
+        ],
+        "root_gates": [
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry",
+          "PhysProof.Validation.HeadlineScopeLedger"
+        ]
+      },
+      "pp_tags": [
+        "PP-0254",
+        "PP-0007",
+        "PP-0255",
+        "PP-0256",
+        "PP-0014"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "DR49DF-AUDIT-01",
+          "title": "Positive Rindler Radius Guard in GrandUnification Casini-Bekenstein Witness",
+          "module": "PhysProof.Targets.GrandUnification",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Initial retirement of BekensteinVerificationBoundHolds.placeholder risked allowing non-positive Rindler radius R <= 0 or silencing a physical hypothesis with an underscore.",
+          "kernel_fix": "Added explicit (hR : 0 < R) guard yielding the genuine positive-circumference conjunct 0 < 2 * Real.pi * R directly from casini_bekenstein_from_relative_entropy with 0 unusedPhysicsHyp."
+        },
+        {
+          "id": "DR49DF-AUDIT-02",
+          "title": "Partial-Domain div/sqrt/log/inv Scrub Across Area Law & Singer-Gribov Proofs",
+          "module": "PhysProof.Physics.QFT.Constructive.WilsonDurhuusFrohlichAreaLaw",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Intermediate slab-operator contraction lemmas and 3 private quaternion ODE helpers in GaugeTransformation triggered 8 partialDomainJunk findings on unguarded div/Real.sqrt/Real.log/inv.",
+          "kernel_fix": "Rewrote slab-operator inequalities without unguarded division/sqrt/log and wrapped g^-1 in private def pointedGaugeInvQuat, holding #ratchet_partial_domain_junk at 0 new hits."
+        },
+        {
+          "id": "DR49DF-AUDIT-03",
+          "title": "Degenerate Constant-Length FMS Conjunct Replaced by Variable-Length Radial Covariance",
+          "module": "PhysProof.Physics.GUT.FmsMechanism",
+          "severity": "critical",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Blind /lean-audit flagged a constant-length conjunct inside FmsMechanismHolds as degenerate without an interacting non-constant action control.",
+          "kernel_fix": "Removed the degenerate conjunct, proved zero-Real.sqrt variable-length radial covariance expansions (fmsHiggsComposite_radial_expansion, fmsHiggsComposite_covariance_expansion), and added 4 interacting/negative controls (tiltedHiggsAction breaking Elitzur, v=0 vanishing vector channel, and gauge-invariant non-constant twoLinkHoppingAction)."
+        },
+        {
+          "id": "DR49DF-AUDIT-04",
+          "title": "Dual-Polar Necessity Proofs for 3D Compactified S^3 Singer-Gribov Obstruction",
+          "module": "PhysProof.Geometry.FiberBundle.GaugeTransformation",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Stating an obstruction over an abstract GribovAdmissibleTopology risks vacuity unless concrete inhabitation and necessity of both topological hypotheses are kernel-proved.",
+          "kernel_fix": "Constructed concrete inhabited c0ConnectionTopology, proved smoothSU2Connection3_nontrivial, and proved dual-polar necessity theorems gribov_connectedness_is_necessary and gribov_c0_upper_bound_is_necessary."
+        },
+        {
+          "id": "DR49DF-AUDIT-05",
+          "title": "Zero-Shortcut Binary Pos/BNat Pure-CIC_0 Arithmetic Clearing kernel.wasm Builtins Gate",
+          "module": "PhysProof.Physics.QFT.Constructive.WilsonDurhuusFrohlichAreaLaw",
+          "severity": "critical",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Initial pure-CIC_0 closures declared base.cic0's Nat.rec definitions under Nat.{add,mul,ble,beq}, causing v0.19.28+ kernel.wasm builtins.rs to fail closed with proves_target=false (changed_builtins), while naive unary Peano renaming overflowed Chrome's 500 KB worker stack.",
+          "kernel_fix": "Replaced witness arithmetic in ym_lattice.cic0 with pure structural binary Pos/BNat induction (depth <= 75) and de-accelerated tiny index ops, clearing Chrome's 500 KB worker stack in 131 ms and 203 ms with proves_target=true, changed_builtins=[], 0 axioms, and noetheron.wasm rc=0."
+        }
+      ],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "Open #lab/ym Yang-Mills, FMS & 3D Gribov Observatory",
+          "target": "ym"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify ym_area_law_cic0 pure-CIC_0 closure (PP-0254)",
+          "target": "ym_area_law_cic0"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify ym_gribov_copy_cic0 pure-CIC_0 closure (PP-0256)",
+          "target": "ym_gribov_copy_cic0"
+        },
+        {
+          "kind": "article",
+          "repo": "physproof",
+          "label": "DR-20261223-49DF Expedition Synthesis Monograph",
+          "target": "docs/research/2026-12-23_constructive_ym_fms_gribov_expedition.md"
+        },
+        {
+          "kind": "article",
+          "repo": "physproof",
+          "label": "DR-20261223-49DF Deep Research Dossier (97/100)",
+          "target": "docs/research/DR-20261223-49DF_physproof_12h_flagship_expedition.md"
+        }
+      ]
+    },
+    {
       "id": "engine-attest-epoch3-tauceti-t1-v438",
-      "short_label": "Epoch 3 Attest · TauCeti T1",
+      "short_label": "Epoch 3 Attest \u00b7 TauCeti T1",
       "date_utc": "2026-12-23T20:05:00Z",
       "title": "Air-Gapped Ed25519 Epoch 3 Live & TauCeti Tier-1 CC0-1.0 Upstream PRs Upgraded to Lean v4.38.0-rc2",
       "summary": "Shipped clean, deterministically de-duplicated Epoch 3 split PPLE v1 binaries (31 unique episodes [21 Class A kernel-verified, 10 Class C empirical], 18 unique MAP-Elites cells, and 48 DAG nodes across Shards 1-3) through the air-gapped zero-Lean GitHub Actions engine-attest runner (Run 51400807676), verifying all 4 live R2 binaries and /engine.json end-to-end against pinned ENGINE_ATTEST_PUBKEY and fixing the Worker X-PhysProof-CRC32 IEEE 802.3 residue (2144df1c) collapse. In parallel, verified all 7/7 Tier-1 clean-room CC0-1.0 -> Apache-2.0 TauCeti presets (56 module-mode files, 24,005 LOC, 2,187 declarations, 0 bad axioms) standalone on Colab U3, fixed 3 Lean module-mode transpiler bugs in physproof-forge, and upgraded all 4 open upstream TauCeti PRs (#67297, #67298, #67299 split Part 1/2, #67300) plus fork-only Part 2/2 (T1-3b) to 0 warnings / 0 errors under TauCeti Lean v4.38.0-rc2 (warningAsError = true, <= 100 chars/line, <= 3,000 LOC/PR).",
@@ -224,7 +379,7 @@
           "module": "PhysProof.Targets.YangMillsMassGap",
           "severity": "high",
           "caught_before_merge": false,
-          "rejected_shortcut": "yang_mills_lattice_mass_gap took a gauge group and a coupling, but its statement was only β + 1/(L+1) ≥ 1/(L+1). The linter had listed the unused group as a known finding.",
+          "rejected_shortcut": "yang_mills_lattice_mass_gap took a gauge group and a coupling, but its statement was only \u03b2 + 1/(L+1) \u2265 1/(L+1). The linter had listed the unused group as a known finding.",
           "kernel_fix": "It now states that the Wilson transfer operator on a finite periodic lattice has a positive ground state, unique up to a factor, and a strict gap. transferOperator_groundState_gap proves this for every compact Hausdorff second-countable group with Jentzsch's theorem."
         },
         {
@@ -254,7 +409,7 @@
     },
     {
       "id": "quantum-magic-wave2-rom-hudson-e3",
-      "short_label": "Magic W2 · RoM=11/5 & E3",
+      "short_label": "Magic W2 \u00b7 RoM=11/5 & E3",
       "date_utc": "2026-12-23T12:44:00Z",
       "title": "Quantum Magic Wave 2: 135 Browser Proofs, Exact 60-Vertex RoM(|CS>)=11/5, Qutrit Gross Hudson & Kirchmair 2009 E3",
       "summary": "Promoted all four pure-Peano CIC_0 (0 axioms, 0 Quot, 0 opaque, changed_builtins=[]) magic-state Farkas closures (magic_1q_t, magic_1q_h, magic_2q_cs, magic_3q_ccz) into the official #verify catalog (131 -> 135 proofs, 89 PhysProof + 46 system), verified at Chrome's 500 KB worker stack limit (~93-114 ms kernel.wasm, 3.3-7.0 ms noetheron.wasm). Upgraded StabilizerPolytopeFarkas.lean in Lean v4.37.0 to enumerate all 60 distinct rank-1 PSD 2-qubit stabilizer projectors and prove exact matrix-level RoM(|CS>) = 11/5 (dual bound + sharp 10-vertex primal attainment) alongside the forward 12-state qutrit Gross discrete Hudson theorem (all 12 Clifford-orbit stabilizer states satisfy W >= 0, strictly separating rhoStrange3 with W(0,0) = -1/3 and exact RoM(|Strange>) = 3). Grounded PeresMerminMagicSquare (E0 -> E3, 4 Engine 2A c1-c4 kernel witnesses) against primary trapped-ion data from Kirchmair et al., Nature 460, 494 (2009) (singlet 5.46(4), 10-state min 5.23(5); Omnibus 264 predictions / 99 refutations) and repaired two RootGates regressions from PP-0260 (missing SimplexEnvelope0 import in HeadlineScopeLedger and OdeTubeParams0 auto-simp ceiling).",
@@ -398,7 +553,7 @@
     },
     {
       "id": "pp0260-deterministic-neural-pcc-gate",
-      "short_label": "PP-0260 · <2.5k-SLOC PCC Gate",
+      "short_label": "PP-0260 \u00b7 <2.5k-SLOC PCC Gate",
       "date_utc": "2026-12-23T10:30:00Z",
       "title": "PP-0260: Deterministic Neural Compute, <2,500-SLOC PCC Gate, Q4.11 MAC Silicon & Verified ROM #9",
       "summary": "Delivered Vertical Full-Stack Proof Thread PP-0260 across all four repositories: split the compiled #![no_std] #![forbid(unsafe_code)] Stage-0 PCC verifier core in physproof-system/metal/tcb/ below 2,500 SLOC (2,433/<2,500 SLOC) with constant-time PCA1 Wegman-Carter F_{2^61-1} MAC + optional Ed25519 authentication; proved three pure-CIC_0 (0 axioms, 0 Quot, 0 sorry) Layer 1-4 modules (Q411MacTile SOC-015 with 0-ULP split-K associativity and 4 CONTROL-verified mutants, PccWireGate0 + Verified ROM #9 printing PCC_REJ_GATE_OK under locked PMP, and Q411PcbmCompiler0 translation validation); proved pure-CIC_0 SimplexEnvelope0 (Q20 Picard-Taylor inter-sample tubes & two-regime target-ball safety with non-vacuous 6D quadrotor witnesses) in PhysProof; added zero-dep dual-controller emitter + 8 guard mutants (238/238 killed) + 2 MM0 co-anchors in physproof-forge; and shipped strictly lazy (+0 B cold boot, wasm_cores=14) live Wasm demos in #engine, #control, #os, #soc, and #journal with 131/131 3-kernel quorum (nanoda_lib + con-ron + con-leche) and 100/100 active chaos red-team trajectories blocked.",
@@ -666,10 +821,10 @@
     },
     {
       "id": "physproof-bench-wave2-arena",
-      "short_label": "PhysProof-Bench W2 · 10/10 Traps",
+      "short_label": "PhysProof-Bench W2 \u00b7 10/10 Traps",
       "date_utc": "2026-12-23T08:45:00Z",
       "title": "PhysProof-Bench Wave 2: Pure-CIC_0 Anti-propext Lift (4->0 Leaks), ForgeSIM Ablation & 8 Real-Corpus Frontier Obligations",
-      "summary": "Executed PhysProof-Bench Wave 2 (exp4-wave2-2026-12-23) expanding the live anti-Goodhart 3-axis arena from 12 to 20 targets by retaining all 12 Wave-1 anchors with zero split drift and adding 8 harder real mathematical-physics obligations (4 pure-CIC_0 + 4 Mathlib standard) anchored 1:1 to live open non-permanent PhysProof axioms and sorrys (0 overlap with all 12 PermanentSorryRegistry.lean modules), split 50/50 into 10 X_evolve / 10 blind X_heldout. Operationalizing Wave 1's structural-recursion anti-propext primer eliminated Init propext leaks across every arm (4->0) and yielded 47/47 dual-kernel verified CIC_0 closures on Colab U3 stock Lean v4.37.0 (0.12671 CU, teardown confirmed) plus unmodified nanoda_lib 0.4.33 and noetheron.wasm: #1 Claude Opus (W2 CIC_0-Primed) 97.82 (20/20, 10/10 blind X_heldout, 12/12 CIC_0, 8/8 Frontier), #2 Gemini Neon XHigh (W2 CIC_0-Primed) 93.48 (19/20, 10/10 blind X_heldout, 12/12 CIC_0, 8/8 Frontier, +41.69 Anchor lift, 134.3 ms nanoda / 3.41 ms noetheron), #3 Gemini Neon XHigh (W2 + ForgeSIM) 93.27 (19/20, 12/12 Anchor +49.68, 7/8 Frontier, fastest 112.95 ms / 2.58 ms replay), #4 Claude Opus (W2 + ForgeSIM) 88.68 (18/20, 12/12 Anchor, 6/8 Frontier — confirming honest arXiv:2611.18856v2 Rule-9 frontier over-scaffolding under 0% X_heldout leakage). Expanded planted fake-green controls to 10/10 traps killed (0 false greens), guard mutants to 230/230 killed, and upgraded #eng-bench-arena-card (+0 B cold boot) and physproof_bench_status with Wave 1 -> Wave 2 wave_history[] deltas.",
+      "summary": "Executed PhysProof-Bench Wave 2 (exp4-wave2-2026-12-23) expanding the live anti-Goodhart 3-axis arena from 12 to 20 targets by retaining all 12 Wave-1 anchors with zero split drift and adding 8 harder real mathematical-physics obligations (4 pure-CIC_0 + 4 Mathlib standard) anchored 1:1 to live open non-permanent PhysProof axioms and sorrys (0 overlap with all 12 PermanentSorryRegistry.lean modules), split 50/50 into 10 X_evolve / 10 blind X_heldout. Operationalizing Wave 1's structural-recursion anti-propext primer eliminated Init propext leaks across every arm (4->0) and yielded 47/47 dual-kernel verified CIC_0 closures on Colab U3 stock Lean v4.37.0 (0.12671 CU, teardown confirmed) plus unmodified nanoda_lib 0.4.33 and noetheron.wasm: #1 Claude Opus (W2 CIC_0-Primed) 97.82 (20/20, 10/10 blind X_heldout, 12/12 CIC_0, 8/8 Frontier), #2 Gemini Neon XHigh (W2 CIC_0-Primed) 93.48 (19/20, 10/10 blind X_heldout, 12/12 CIC_0, 8/8 Frontier, +41.69 Anchor lift, 134.3 ms nanoda / 3.41 ms noetheron), #3 Gemini Neon XHigh (W2 + ForgeSIM) 93.27 (19/20, 12/12 Anchor +49.68, 7/8 Frontier, fastest 112.95 ms / 2.58 ms replay), #4 Claude Opus (W2 + ForgeSIM) 88.68 (18/20, 12/12 Anchor, 6/8 Frontier \u2014 confirming honest arXiv:2611.18856v2 Rule-9 frontier over-scaffolding under 0% X_heldout leakage). Expanded planted fake-green controls to 10/10 traps killed (0 false greens), guard mutants to 230/230 killed, and upgraded #eng-bench-arena-card (+0 B cold boot) and physproof_bench_status with Wave 1 -> Wave 2 wave_history[] deltas.",
       "commits": {
         "physproof": "82493489",
         "physproof_system": "0384ffc",
@@ -727,7 +882,7 @@
         {
           "kind": "article",
           "repo": "forge",
-          "label": "Wave-2 Arena Receipt (10/10 traps · 47/47 CIC_0)",
+          "label": "Wave-2 Arena Receipt (10/10 traps \u00b7 47/47 CIC_0)",
           "target": "docs/research/2026-12-23_physproof_bench_wave2_receipt.md"
         },
         {
@@ -746,7 +901,7 @@
     },
     {
       "id": "quantum-magic-polytopes-cic0-farkas",
-      "short_label": "#lab/magic · Pure-Peano CIC_0",
+      "short_label": "#lab/magic \u00b7 Pure-Peano CIC_0",
       "date_utc": "2026-12-23T07:25:00Z",
       "title": "Quantum Contextuality, Stabilizer Polytopes & Pure-Peano CIC_0 Farkas Certificates (#lab/magic)",
       "summary": "Added three clean-room CC0-1.0 Lean v4.37.0 modules under PhysProof.Physics.Quantum.Contextuality (PeresMerminMagicSquare, StabilizerPolytopeFarkas, FarkasMagicCert) proving state-independent 3x3 Peres-Mermin contextuality (quantum 6 vs finite-support probabilistic NCHV <= 4), exact 1-qubit stabilizer octahedron membership (L1 <= 1) and Robustness of Magic RoM(|T>) = sqrt(3) and RoM(|H>) = sqrt(2), a 2-qubit |CS> witness backed by explicit 4x4 stabilizer matrices, matrix-level qutrit Clifford unitary covariance of Gross discrete Wigner negativity, and a strictly zero-axiom pure-CIC_0 integer Farkas separation kernel. In physproof-forge, verified exact rational duals across 6 / 60 / 1,080 stabilizer vertices (1q |T>, 1q |H>, 2q |CS> RoM = 11/5, 3q |CCZ> optimal RoM = 23/9) into pure-Peano CIC_0 closures (changed_builtins = [], zero native arithmetic shortcuts) checked < 200 ms by both nanoda_lib kernel.wasm (proves_target = true at Chrome 500 KB worker stack) and noetheron.wasm (rc = 0, flags = 0), and shipped the strictly lazy #lab/magic interactive explorer (+0 B cold boot).",
@@ -857,7 +1012,7 @@
     },
     {
       "id": "physproof-bench-wave1-arena",
-      "short_label": "PhysProof-Bench W1 · 7/7 Traps",
+      "short_label": "PhysProof-Bench W1 \u00b7 7/7 Traps",
       "date_utc": "2026-12-23T06:58:00Z",
       "title": "PhysProof-Bench Live Anti-Goodhart 3-Axis AI-for-Physics Arena on #engine (Wave 1: Claude Opus 90.26 vs Gemini Neon XHigh 48.93)",
       "summary": "Launched PhysProof-Bench, a zero-trust, fail-closed 3-axis benchmark harness in physproof-forge (kernel_authority == 0, pure Python stdlib) paired with a strictly lazy Anti-Goodhart Arena card inside #engine (+0 B cold boot on /), /bench-v1.json, and the physproof_bench_status Remote MCP / WebMCP tool (23/23 parity). Every proof must pass Axis 1 (stock Lean v4.37.0 kernel purity + statement-hash pin, 40%), Axis 2 (cross-family blind 3-mode /lean-audit routed around the author, 35%), and Axis 3 (dual-kernel lean4export 3.1.0 replay in nanoda_lib 0.4.33 + primitive arithmetic laws and noetheron.wasm, 25%) with a 0.0 veto on any axis failure. In live Colab U3 Wave-1 blind evaluation (12 targets split 6 X_evolve / 6 blind X_heldout, 0.08308 CU, teardown confirmed), Claude Opus scored 90.26 (11/12, blind X_heldout 5/6, 8/8 CIC_0 dual-kernel) vs Gemini Neon (XHigh) 48.93 (6/12, blind X_heldout 2/6, 3/8 CIC_0; 4 Init Nat.*_mul/simp propext leaks caught live on Axis 1 and predicted blind on Axis 2). All 7/7 planted fake-green traps were killed with 0 false greens, including two that compiled rc=0 with 0 axioms in stock Lean alone.",
@@ -1073,7 +1228,7 @@
     },
     {
       "id": "browser-check-refuses-false-arithmetic",
-      "short_label": "Browser check · arithmetic",
+      "short_label": "Browser check \u00b7 arithmetic",
       "date_utc": "2026-12-22T23:27:08Z",
       "title": "A Check Mark Now Means Proved: the Browser Check Refuses False Arithmetic",
       "summary": "nanoda, the checker that runs in your browser, adds and multiplies by itself instead of following the definitions in the file. A file that defines addition wrongly could therefore prove something false without a single axiom, and this site gave it a check mark. The check now compares the 26 definitions nanoda relies on with Lean's own. A file with 65,536 open variables could get a false check mark too, because our build let a 16-bit counter start over; now the check stops there. It also makes sure that the file proves a theorem of the listed name and assumes only Lean's three axioms; the statement it proves is shown next to the result. That statement could be misleading, because two variables could appear under one name; now each has its own. All 127 published proofs pass this check.",
@@ -1146,10 +1301,10 @@
     },
     {
       "id": "cnl-20261221-1d2a-wave1-gates-g1-g4-f596-scrub",
-      "short_label": "CNL-1D2A W1 + G5 · 286 Runs",
+      "short_label": "CNL-1D2A W1 + G5 \u00b7 286 Runs",
       "date_utc": "2026-12-22T22:30:00Z",
-      "title": "CNL-20261221-1D2A Wave 1 (G1–G4) & Gate G5: 10/10 Module-Safe Shard TCB Seal, 10 Root Linters + Ratchets, F596 Scrub & 286-Run Static Helium Corpus Audit",
-      "summary": "Landed Executive Council CNL-20261221-1D2A Wave 1 (Gates G1–G4), DR-20261221-F596 AF-1..AF-4 anti-fiat scrub, and Gate G5 calibrated off-board Static Helium corpus audit across PhysProof, physproof-forge, and physproof-live. Sealed all 10/10 verification shards with module-safe SorryCarriers scanning, Wave3Gates import all, and 21/21 non-trivial OAI.* 0F5X premise witnesses; added unsuppressable unusedPhysicsDataBinder (23 legacy findings locked) plus two-sided partialDomainJunk and simp/instance ratchets across 68,984 audited declarations; burned unusedPhysicsHyp from 7 down to 4; unified exact SI Rat.cast constants with transcendental hbar = h/(2*pi); downgraded finite diagonal PP-0245 VariationalGibbsMDL whole -> toy_model (whole=65, toy_model=19); and executed the 286-run off-board Static Helium sweep on PhysProof 9dda3185 across 113 zero-cycle cones (101 authored + 12 Tier-K, max 131,208 tokens, 0 truncated defs, 41 4th-seat reproducer confirmations, 0/2 spot-check escapes, 0 blind gate errors), publishing the 1-page Ranked Triage Digest.",
+      "title": "CNL-20261221-1D2A Wave 1 (G1\u2013G4) & Gate G5: 10/10 Module-Safe Shard TCB Seal, 10 Root Linters + Ratchets, F596 Scrub & 286-Run Static Helium Corpus Audit",
+      "summary": "Landed Executive Council CNL-20261221-1D2A Wave 1 (Gates G1\u2013G4), DR-20261221-F596 AF-1..AF-4 anti-fiat scrub, and Gate G5 calibrated off-board Static Helium corpus audit across PhysProof, physproof-forge, and physproof-live. Sealed all 10/10 verification shards with module-safe SorryCarriers scanning, Wave3Gates import all, and 21/21 non-trivial OAI.* 0F5X premise witnesses; added unsuppressable unusedPhysicsDataBinder (23 legacy findings locked) plus two-sided partialDomainJunk and simp/instance ratchets across 68,984 audited declarations; burned unusedPhysicsHyp from 7 down to 4; unified exact SI Rat.cast constants with transcendental hbar = h/(2*pi); downgraded finite diagonal PP-0245 VariationalGibbsMDL whole -> toy_model (whole=65, toy_model=19); and executed the 286-run off-board Static Helium sweep on PhysProof 9dda3185 across 113 zero-cycle cones (101 authored + 12 Tier-K, max 131,208 tokens, 0 truncated defs, 41 4th-seat reproducer confirmations, 0/2 spot-check escapes, 0 blind gate errors), publishing the 1-page Ranked Triage Digest.",
       "commits": {
         "physproof": "9dda3185",
         "physproof_system": "26023e1",
@@ -1316,7 +1471,7 @@
     },
     {
       "id": "tile-proof-in-the-browser",
-      "short_label": "Browser proof #127 · tiles",
+      "short_label": "Browser proof #127 \u00b7 tiles",
       "date_utc": "2026-12-22T21:13:20Z",
       "title": "A Proof You Can Check in Your Own Browser: Tiles Cover a Torus Exactly When the Program Stops (Browser Proof #127)",
       "summary": "The spectral-gap result (PP-0253) turns a counter program into tiles. One of its steps can now be checked by anyone: the tiles can cover some torus, a square grid whose edges wrap around, exactly when the program stops. Press the button in #lab/gap, and nanoda, a checker separate from Lean, goes through all 6,322 declarations. It covers this step, not the whole theorem. The stats strip also got two display fixes.",
@@ -1396,7 +1551,7 @@
     },
     {
       "id": "spectral-gap-undecidable-axioms-retired",
-      "short_label": "Spectral gap · axioms 72→67",
+      "short_label": "Spectral gap \u00b7 axioms 72\u219267",
       "date_utc": "2026-12-22T19:02:51Z",
       "title": "No Program Can Always Tell Whether a Quantum Material Has an Energy Gap: 3 Axioms Proved, 2 False Ones Removed (PP-0253)",
       "summary": "PhysProof assumed through three axioms that the spectral gap is undecidable. Lean now proves it for periodic grids whose number of levels per site grows with the program (the remark after Corollary 7 of arXiv:1502.04573). Theorem 3, with that number fixed, is not proved. Two axioms saying that every term has only one type were false and are gone. Live project axioms fall from 72 to 67. See #lab/gap.",
@@ -1560,10 +1715,10 @@
     },
     {
       "id": "pbr-theorem-psi-ontology",
-      "short_label": "PBR Theorem · PP-0252",
+      "short_label": "PBR Theorem \u00b7 PP-0252",
       "date_utc": "2026-12-22T13:24:38Z",
-      "title": "Pusey–Barrett–Rudolph Theorem in Lean 4: Preparation-Independent Models Give Distinct Pure States Mutually Singular Ontic Distributions (PP-0252)",
-      "summary": "Formalized the exact Pusey–Barrett–Rudolph theorem (arXiv:1111.3328) for finite-dimensional pure states. If an ontological model reproduces the Born rule for every number of copies and independently prepared systems have independent ontic states, then two distinct pure states have mutually singular ontic distributions. The proof includes the general antidistinguishing measurement: for any two distinct pure states, finitely many copies admit a joint measurement in which every outcome rules out one product preparation. Two controls bound the claim: a model that meets every premise, and a family of models showing that without independence every non-orthogonal pair can have overlapping single-system distributions. Not included: the noise-robust bound (Eq. 7), the explicit copy number, and mixed or infinite-dimensional states.",
+      "title": "Pusey\u2013Barrett\u2013Rudolph Theorem in Lean 4: Preparation-Independent Models Give Distinct Pure States Mutually Singular Ontic Distributions (PP-0252)",
+      "summary": "Formalized the exact Pusey\u2013Barrett\u2013Rudolph theorem (arXiv:1111.3328) for finite-dimensional pure states. If an ontological model reproduces the Born rule for every number of copies and independently prepared systems have independent ontic states, then two distinct pure states have mutually singular ontic distributions. The proof includes the general antidistinguishing measurement: for any two distinct pure states, finitely many copies admit a joint measurement in which every outcome rules out one product preparation. Two controls bound the claim: a model that meets every premise, and a family of models showing that without independence every non-orthogonal pair can have overlapping single-system distributions. Not included: the noise-robust bound (Eq. 7), the explicit copy number, and mixed or infinite-dimensional states.",
       "commits": {
         "physproof": "2f86bbdd",
         "physproof_system": "0c78c565",
@@ -1685,9 +1840,9 @@
     },
     {
       "id": "lab-sweep-wave3-kernel-replay-v437",
-      "short_label": "#lab/sweep W3 · Auth=1 · #126 Wasm",
+      "short_label": "#lab/sweep W3 \u00b7 Auth=1 \u00b7 #126 Wasm",
       "date_utc": "2026-12-22T09:10:00Z",
-      "title": "Wave 3 Creative-Intelligence #lab/sweep: Closing GPU->Lean v4.37.0 KernelReplay (Auth=1, #126 Wasm), 'BREAK THE PHYSICS' Toggles & Click-to-Drop 12D–20D Trajectories (v0.19.21)",
+      "title": "Wave 3 Creative-Intelligence #lab/sweep: Closing GPU->Lean v4.37.0 KernelReplay (Auth=1, #126 Wasm), 'BREAK THE PHYSICS' Toggles & Click-to-Drop 12D\u201320D Trajectories (v0.19.21)",
       "summary": "Closed the full off-kernel GPU -> exact Q4.11 integer replay -> pure CIC_0 Lean v4.37.0 KernelReplay loop (kernel_authority: 0 -> 1) and upgraded the live #lab/sweep observatory (v0.19.21, +0 B cold boot, strict CSP, zero @keyframes, zero emojis, CLS <= 0.1): (1) built pure-stdlib physproof-forge/campaigns/wave3_kernel_replay_loop.py (dependencies=[], ephemeral 0600 token upload, 147/147 guard_mutation killed), exported exact Q4.11 neural controllers + parallel-chord Back-Substituting CROWN-BaB leaf partitions on U3 Tesla T4 GPU (0.0704 CU) for open-loop-unstable 12D Quadrotor (83/83 leaves, 99.91% contraction vs 90.84% u=0 divergence, 49.83x tighter than Naive IBP 7.14%), 16D Earnshaw MagLev (82/82 leaves, 100.0% vs 93.47%, 52.97x vs IBP 15.71%), and 20D L1/L2 Orbital (84/84 leaves, 100.0% vs 95.71%, 70.10x vs IBP 14.29%), killing 12/12 tamper mutants (1-LSB bias/weight, u=0, unsafe breach) and compiling PhysProof.Targets.NeuralControl.KernelReplay.Wave3UnstableCtrlCert in stock Lean v4.37.0 on U3 Colab in 96s (assert_zero_axioms PASS, 0 sorry, 0 axioms, 0 native_decide, 0 hygiene violations across 1,799 files); (2) published live R2 /lab-sweep.json rev #416 (kernel_authority=1) and shipped 1-click 'BREAK THE PHYSICS' Shortcut-vs-Hardened toggles on Instruments 3, 4, and 5 plus Click-to-Drop live 2D (q0, v0) phase trajectories comparing crimson u=0 divergence vs emerald Q4.11 stabilization; and (3) published the synthesis article 'Self-Auditing GPU Science: How 250M LHC Trials, 500k Kraft Nulls, and 12D-20D CROWN-BaB Caught 3 Textbook Shortcuts Live' with 0 orphan VMs and $0.00 paid GCP. Independently exported via built-in Lean v4.37.0 leanexport 3.1.0 as Browser Wasm Closure #126 wave3_unstable_ctrl_cic0 (539 decls, 157.2 KiB gz, 36.81s 1T unmodified nanoda_lib 0.4.33 kernel.wasm, ndjson_pin --tier zero_axiom PASS, 0 axioms/0 Quot/0 opaque) with direct VERIFY IN WASM (#126) pill wired onto Instrument 4 and forge-status.json synced to 147/147 mutants (f19ab045).",
       "commits": {
         "physproof": "13f8aef9",
@@ -1820,10 +1975,10 @@
     },
     {
       "id": "crsi-sim-wave3-five-proposals-145-mutants",
-      "short_label": "CRSI W3 · 145 Mutants · 8/12 α-Blind · nanoda 29.6 ms",
+      "short_label": "CRSI W3 \u00b7 145 Mutants \u00b7 8/12 \u03b1-Blind \u00b7 nanoda 29.6 ms",
       "date_utc": "2026-12-22T01:15:00Z",
-      "title": "CRSI + SIM Wave 3 (Proposals #1–#5): Blind-Audit Distiller (90 Catches), Real-Corpus Frontier Burndown (80 Obligations), Bidirectional SIM Bridge & #engine Panel, 8/12 Live α-Blind Parity & 29.6 ms nanoda_lib Fast Path (v0.19.12)",
-      "summary": "Executed all five Continual RSI + Self-Improvement Memory Wave 3 proposals end-to-end across physproof-forge (145/145 single-guard mutants killed, 0 deps, kernel_authority == 0), physproof-lean (18/18 tests), and physproof-live (v0.19.12, +0 B cold boot, strict CSP): (1) shipped forge/audit_distiller.py + blind_lean_audit_workflow.py hook, distilling 90/90 historical CRITICAL/HIGH catches from 33 signed #journal milestones into ForgeSIM (29 covered by $0 interlocks, 61 open P8 gaps); (2) shipped campaigns/axiom_burndown_sim.py scanning the live PhysProof frontier into 80 non-permanent obligations (8 open sorrys + 72 live axioms, 40/40 stratified split) while fail-closed excluding all 12/12 PermanentSorryRegistry.lean modules (32 protected sorry hits); (3) shipped bidirectional SystemSIM <-> ForgeSIM pure-CIC_0 skeleton bridge (4 sys->forge / 2 forge->sys seeds) plus the strictly lazy Amber Class C #eng-sim-memory-card panel in #engine hydrated from /forge-status.json; (4) shipped Rule-9 Subtractive Over-Scaffolding Lock + α-Renaming Blindness Canary, which caught and fixed a real hardcoded 'E' vector-space identifier dependency and proved 8/12 (4/7 CIC_0 + 4/5 standard = 100% parity) live on Colab U1 stock Lean v4.37.0 (0 false greens); and (5) shipped forge/nanoda_fastpath.py + theorem_solve_workflow.py hook, compiling ForgeSIM winner p15_gram_3x3_sylvester_cert via Lean v4.37.0 leanexport 3.1.0 (34,883 B gz) and verifying all 181 decls in 29.61 ms inside unmodified nanoda_lib 0.4.33 kernel.wasm (0 axioms, verify_ready = true; 0.01565 CU total, 0 leaked VMs).",
+      "title": "CRSI + SIM Wave 3 (Proposals #1\u2013#5): Blind-Audit Distiller (90 Catches), Real-Corpus Frontier Burndown (80 Obligations), Bidirectional SIM Bridge & #engine Panel, 8/12 Live \u03b1-Blind Parity & 29.6 ms nanoda_lib Fast Path (v0.19.12)",
+      "summary": "Executed all five Continual RSI + Self-Improvement Memory Wave 3 proposals end-to-end across physproof-forge (145/145 single-guard mutants killed, 0 deps, kernel_authority == 0), physproof-lean (18/18 tests), and physproof-live (v0.19.12, +0 B cold boot, strict CSP): (1) shipped forge/audit_distiller.py + blind_lean_audit_workflow.py hook, distilling 90/90 historical CRITICAL/HIGH catches from 33 signed #journal milestones into ForgeSIM (29 covered by $0 interlocks, 61 open P8 gaps); (2) shipped campaigns/axiom_burndown_sim.py scanning the live PhysProof frontier into 80 non-permanent obligations (8 open sorrys + 72 live axioms, 40/40 stratified split) while fail-closed excluding all 12/12 PermanentSorryRegistry.lean modules (32 protected sorry hits); (3) shipped bidirectional SystemSIM <-> ForgeSIM pure-CIC_0 skeleton bridge (4 sys->forge / 2 forge->sys seeds) plus the strictly lazy Amber Class C #eng-sim-memory-card panel in #engine hydrated from /forge-status.json; (4) shipped Rule-9 Subtractive Over-Scaffolding Lock + \u03b1-Renaming Blindness Canary, which caught and fixed a real hardcoded 'E' vector-space identifier dependency and proved 8/12 (4/7 CIC_0 + 4/5 standard = 100% parity) live on Colab U1 stock Lean v4.37.0 (0 false greens); and (5) shipped forge/nanoda_fastpath.py + theorem_solve_workflow.py hook, compiling ForgeSIM winner p15_gram_3x3_sylvester_cert via Lean v4.37.0 leanexport 3.1.0 (34,883 B gz) and verifying all 181 decls in 29.61 ms inside unmodified nanoda_lib 0.4.33 kernel.wasm (0 axioms, verify_ready = true; 0.01565 CU total, 0 leaked VMs).",
       "commits": {
         "physproof": "4dd87951",
         "physproof_system": "228bc716",
@@ -1833,9 +1988,9 @@
       "worker_rev": "0.19.12",
       "audit_verdict": {
         "status": "PASS",
-        "lean_audit": "Zero kernel authority (kernel_authority == 0); live Colab U1 stock Lean v4.37.0 confirmed 8/12 (4/7 CIC_0 + 4/5 standard) α-renamed blind X_heldout parity with 0 false greens; unmodified nanoda_lib 0.4.33 kernel.wasm + ndjson_pin --tier zero_axiom verified exported ForgeSIM CIC_0 winner p15_gram_3x3_sylvester_cert (181 decls in 29.61 ms, 0 axioms); physproof-forge 145/145 guard_mutation killed (0 survived) & G0-SPDX deps=[] PASS; physproof-live npm run verify PASS (+0 B cold boot, 0 PII).",
+        "lean_audit": "Zero kernel authority (kernel_authority == 0); live Colab U1 stock Lean v4.37.0 confirmed 8/12 (4/7 CIC_0 + 4/5 standard) \u03b1-renamed blind X_heldout parity with 0 false greens; unmodified nanoda_lib 0.4.33 kernel.wasm + ndjson_pin --tier zero_axiom verified exported ForgeSIM CIC_0 winner p15_gram_3x3_sylvester_cert (181 decls in 29.61 ms, 0 axioms); physproof-forge 145/145 guard_mutation killed (0 survived) & G0-SPDX deps=[] PASS; physproof-live npm run verify PASS (+0 B cold boot, 0 PII).",
         "escape_hatches": 0,
-        "print_axioms": "Live Colab U1 stock Lean v4.37.0 verified 4/7 α-renamed CIC_0 held-out targets with {} (0 axioms), 4/5 α-renamed standard targets with [propext, Classical.choice, Quot.sound], and exported CIC_0 winner p15_gram_3x3_sylvester_cert with 0 axioms / 0 Quot / 0 opaque."
+        "print_axioms": "Live Colab U1 stock Lean v4.37.0 verified 4/7 \u03b1-renamed CIC_0 held-out targets with {} (0 axioms), 4/5 \u03b1-renamed standard targets with [propext, Classical.choice, Quot.sound], and exported CIC_0 winner p15_gram_3x3_sylvester_cert with 0 axioms / 0 Quot / 0 opaque."
       },
       "metrics": {
         "dual_b3_e3": 5,
@@ -1884,7 +2039,7 @@
           "severity": "high",
           "caught_before_merge": true,
           "rejected_shortcut": "campaigns/crsi_sim_bakeoff.py::_parse_statement_binders matched literal vector-space type name 'E', causing 2/12 blind X_heldout Hilbert-space targets to drop back to naive fallbacks when alpha-renamed to av_<hash>_0.",
-          "kernel_fix": "Replaced literal 'E' check with dynamic [InnerProductSpace ℝ <T>] / [NormedAddCommGroup <T>] parsing, lifting structural alpha-parity from 10/12 to 12/12 and proving live 8/12 (4/7 CIC_0 + 4/5 standard) stock Lean v4.37.0 alpha-renamed parity including qi_hilbert_polarization_real_alpha_5bc054."
+          "kernel_fix": "Replaced literal 'E' check with dynamic [InnerProductSpace \u211d <T>] / [NormedAddCommGroup <T>] parsing, lifting structural alpha-parity from 10/12 to 12/12 and proving live 8/12 (4/7 CIC_0 + 4/5 standard) stock Lean v4.37.0 alpha-renamed parity including qi_hilbert_polarization_real_alpha_5bc054."
         },
         {
           "id": "CRSI-W3-AUDIT-02",
@@ -1918,7 +2073,7 @@
         {
           "kind": "article",
           "repo": "forge",
-          "label": "Read Wave 3 Five-Proposals Receipt (145 Mutants · 8/12 α-Blind)",
+          "label": "Read Wave 3 Five-Proposals Receipt (145 Mutants \u00b7 8/12 \u03b1-Blind)",
           "target": "docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md"
         },
         {
@@ -1948,9 +2103,9 @@
     },
     {
       "id": "bsd-w03-radcom-cliff-conron-and-cleanroom-gems",
-      "short_label": "BSD W3 · con-ron · 125 Wasm",
+      "short_label": "BSD W3 \u00b7 con-ron \u00b7 125 Wasm",
       "date_utc": "2026-12-22T01:05:00Z",
-      "title": "CNL-20261220-BEA0 Wave 3: Single-Lemma Pinpoint of Lean 4's 142 GiB RADCOM Cliff (ST.Frob.abs_finite), Aeneas-Verified Rust con-ron Multi-Kernel Corroboration of WeakBSD & Clean-Room CC0-1.0 Gems (PP-0249–PP-0251, #125 Wasm, v0.19.11)",
+      "title": "CNL-20261220-BEA0 Wave 3: Single-Lemma Pinpoint of Lean 4's 142 GiB RADCOM Cliff (ST.Frob.abs_finite), Aeneas-Verified Rust con-ron Multi-Kernel Corroboration of WeakBSD & Clean-Room CC0-1.0 Gems (PP-0249\u2013PP-0251, #125 Wasm, v0.19.11)",
       "summary": "Executed all three Wave 3 WeakBSD follow-up bets unlocked by the golden 14,695/14,695 ckpt-006.tar.zst checkpoint while preserving +0 B third-party BSD vendor bloat and $0.00 net spend (all ephemeral zero-SA cloud VMs verified deleted): (1) instrumented stock Lean v4.34.1 Kernel.Environment.replay across all 25,959 modules / 1,223,701 decls (rc=0 in 7,637.4 s, 159.10 GiB VmHWM matching Wave 2's 158.97 GiB to 0.08%) and pinpointed the entire 64.37-minute / +141.95 GiB cliff to ONE 5-line, 37-constant private lemma (_private...RADCOM.ST.Frob.0...AV.IsFrob.abs_finite, seq=944,320, 3,862.38 s = 50.84% of replay, 199.7x slower and 153.4x larger in HWM than #2; its 18 sibling decls took 0.272 s total), caused by omitting rw [Emb.abs_av] before exact DFunLike.congr_fun; isolated --module (isModule := true) A/B testing on ST.Frob alone reproduced the +3.0 GiB/min cliff in 12 s (3.50 -> 45.49 GiB in 15 min, 25,812 VMAs), falsifying module-encapsulation mitigation and yielding a 1-module reproducible benchmark; (2) independently corroborated WeierstrassCurve.Affine.Rat.weakBSD in unmodified Aeneas-verified Rust con-ron @ 204009c7 across all 5 passes (rc=0): acyclic DAG (25,959 modules, 137,072 edges), --olean --constant (457,753 decls in 137.2 s, strictly [propext, Quot.sound, Classical.choice]), formally proved --olean --compare (ComparatorChallenges.BSD vs WeakBSD, 266.2 s, 3.37 GiB), full flat --olean (1,223,701 decls in 166.5 s, 2.77 GiB, 44.7x faster than C++ leanchecker), and zero-.olean-trust plain-text 8.682 GiB (165.3M lines) lean4export 3.1.0 NDJSON replay (rc=0 in 131.2 s, 7.25 GiB HWM, exact 457,753-decl / 3-axiom parity), alongside lean4lean @ arena-v4.34.0 benchmarks (12.44 GiB flat HWM on NDJSON at 1,200 s cap; 247.69 GiB / 4.3 min RADCOM blowup); and (3) shipped 3 clean-room CC0-1.0 operator-spectral modules in PhysProof (1,630 LOC, PP-0249 ExtendedTraceIdealTransport, PP-0250 CompanionExponentialGauge, Tier-0 pure-CIC_0 PP-0251 CompanionExponentialGaugeCert; 81 root / 117 total headlines, whole 63 -> 66) plus mobile_instant browser Wasm closure #125 companion_exponential_gauge_cic0 (423 decls, 210.9 KiB gz, 92.4 ms 1T nanoda_lib 0.4.33 kernel.wasm, 0 axioms/quots/opaques).",
       "commits": {
         "physproof": "4dd87951",
@@ -2080,17 +2235,17 @@
         },
         {
           "kind": "lab",
-          "label": "Open #lab/zeta — Zeta, BSD & Quantum Chaos Lab",
+          "label": "Open #lab/zeta \u2014 Zeta, BSD & Quantum Chaos Lab",
           "target": "zeta"
         }
       ]
     },
     {
       "id": "crsi-sim-wave2-bakeoff-cross-isa-138-mutants",
-      "short_label": "CRSI · SIM +7 Blind · 138 Mutants",
+      "short_label": "CRSI \u00b7 SIM +7 Blind \u00b7 138 Mutants",
       "date_utc": "2026-12-22T00:45:00Z",
       "title": "CRSI + Self-Improvement Memory Wave 2: Live Colab U1 ForgeSIM Bake-Off (12/12 Evolve, 8/12 Blind, -80.95% Rule-9 Probes), 138/138 Guard Mutants, Cross-ISA SystemSIM Transfer & <5 ms Neon-Floor Sentinel (v0.19.10)",
-      "summary": "Executed all six Continual RSI + Self-Improvement Memory (arXiv:2611.18856v2) Wave 2 engineering proposals end-to-end across all four repositories under Constitutional Model Policy Gate G0-Model (>= Gemini Neon everywhere; Gemini Helium strictly for corpus_module_swarm >= 50 modules; zero Argon/Flash/Carbon/Hydrogen/7B, strictly kernel_authority == 0, pyproject dependencies = [], +0 B Wasm/ROM & cold-boot delta): (1) ran a live 3-round ForgeSIM bake-off plus Round-4 Neon XHigh Rule-9 Prune Pass on Google Colab U1 via vjeux/slean v4.37.0-slean.1.7.0 (350 probes, 9.21 ms median, 1,506.71 MiB peak RSS, 0.00967 CU, 0 leaked VMs) with 100% stock Lean v4.37.0 verification (22 unique checks, 0 false greens) — lifting X_evolve 2/12 -> 12/12 while Rule-9 pruning cut R4 probes 80.95% (63 -> 12) and zeroed P5->P8 interlock rejections, and lifting one-shot blind X_heldout (zero SIM write, HeldOutLeakageError verified) 1/12 -> 8/12 (+7 blind gain, -72.1% probes vs baseline); (2) distilled all 10 historical blind /lean-audit catches (GUT-AUDIT-01..06, W2BSD-AUDIT-01..04) into deterministic $0 P5->P8 interlock checks + 4 new single-guard weakening mutants (134 -> 138/138 killed, 0 survived, 397/397 stdlib tests PASS); (3) proved RV64IM -> AArch64 + x86_64 cross-ISA SystemSIM transfer in pqc_superopt_swarm.py (21/21 verified kernels, 17.65% Gen 2-3 repair churn <= 40%, 23/23 RTL/CMOS/forged-LRAT + 5/5 PQC mutants retained, +0 B Wasm delta); (4) shipped <5 ms zero-dep SessionStart Neon-floor sentinel and optional ForgeSIM Phase 0/4/5 wiring in physproof-lean; and (5) indexed the synthesis and live bake-off receipt in physproof-live docs_data.js while exposing sim_memory in /forge-status.json and MCP physproof_forge_status.",
+      "summary": "Executed all six Continual RSI + Self-Improvement Memory (arXiv:2611.18856v2) Wave 2 engineering proposals end-to-end across all four repositories under Constitutional Model Policy Gate G0-Model (>= Gemini Neon everywhere; Gemini Helium strictly for corpus_module_swarm >= 50 modules; zero Argon/Flash/Carbon/Hydrogen/7B, strictly kernel_authority == 0, pyproject dependencies = [], +0 B Wasm/ROM & cold-boot delta): (1) ran a live 3-round ForgeSIM bake-off plus Round-4 Neon XHigh Rule-9 Prune Pass on Google Colab U1 via vjeux/slean v4.37.0-slean.1.7.0 (350 probes, 9.21 ms median, 1,506.71 MiB peak RSS, 0.00967 CU, 0 leaked VMs) with 100% stock Lean v4.37.0 verification (22 unique checks, 0 false greens) \u2014 lifting X_evolve 2/12 -> 12/12 while Rule-9 pruning cut R4 probes 80.95% (63 -> 12) and zeroed P5->P8 interlock rejections, and lifting one-shot blind X_heldout (zero SIM write, HeldOutLeakageError verified) 1/12 -> 8/12 (+7 blind gain, -72.1% probes vs baseline); (2) distilled all 10 historical blind /lean-audit catches (GUT-AUDIT-01..06, W2BSD-AUDIT-01..04) into deterministic $0 P5->P8 interlock checks + 4 new single-guard weakening mutants (134 -> 138/138 killed, 0 survived, 397/397 stdlib tests PASS); (3) proved RV64IM -> AArch64 + x86_64 cross-ISA SystemSIM transfer in pqc_superopt_swarm.py (21/21 verified kernels, 17.65% Gen 2-3 repair churn <= 40%, 23/23 RTL/CMOS/forged-LRAT + 5/5 PQC mutants retained, +0 B Wasm delta); (4) shipped <5 ms zero-dep SessionStart Neon-floor sentinel and optional ForgeSIM Phase 0/4/5 wiring in physproof-lean; and (5) indexed the synthesis and live bake-off receipt in physproof-live docs_data.js while exposing sim_memory in /forge-status.json and MCP physproof_forge_status.",
       "commits": {
         "physproof": "3a9cb83d",
         "physproof_system": "228bc716",
@@ -2215,10 +2370,10 @@
     },
     {
       "id": "gut-pci-w2-cic0-closures-mdl-silicon-tauceti",
-      "short_label": "124 Wasm · PP-0248 · MDL-596",
+      "short_label": "124 Wasm \u00b7 PP-0248 \u00b7 MDL-596",
       "date_utc": "2026-12-21T21:40:00Z",
-      "title": "GUT-PCI Wave 2: 3 Pure-CIC₀ Closures (#122–#124), Vertical Thread #4 (PP-0248 MDL-to-Silicon), 8 research_v3 Dossiers, Live U1 MDL-596 Canary Mirror & Upstream TauCeti Build (v0.19.8)",
-      "summary": "Shipped all five GUT-PCI follow-up tracks unlocked by DR-20261221-F596 across all four repositories: (1) exported and verified 3 blazing-fast mobile_instant pure-CIC_0 (0 axioms, 0 Quot, 0 opaque, thm-only) browser Wasm closures via Lean v4.37.0 built-in leanexport 3.1.0 + unmodified Rust nanoda_lib 0.4.33 kernel.wasm + ndjson_pin.py --tier zero_axiom — #122 prefix_mdl_cic0 (PP-0242, 174 decls, 50.7 KiB gz, 38.5 ms), #123 savi_mdl_block_cic0 (PP-0247, 456 decls, 158.8 KiB gz, 81.5 ms), and #124 hardware_mdl_erasure_cic0 (PP-0248, 140 decls, 37.5 KiB gz, 46.5 ms) — expanding live Wasm coverage 121 -> 124 (81 PhysProof + 43 system, 54 pure-CIC_0) while keeping con_ron_verified honestly at 121/121; (2) formalized and verified PP-0248 PhysicalMDLSiliconBridge.lean (679 LOC, CC0-1.0, clauses grade) as Vertical Thread #4 (bridge-4-mdl-silicon) directly coupling PP-0246 3-channel dissipation and PP-0242 C_twoPart_TR Pareto fronts to PhysProofSoC.LandauerTile 64-bit register erasures, toggles, and finite-bath Reeb-Wolf heat (68,133 audited root decls, 78 root / 114 total headlines, 46/49 project premise heads witnessed, unchanged 7 unusedPhysicsHyp, 0 hygiene violations across 1,795 files); (3) shipped pure-stdlib physproof-forge/campaigns/mdl596_kraft_canary.py (@ bd77f69, 125/125 guard mutants killed, G0-SPDX deps=[]) and published 3/3 KILLED Kraft/Ville/L^Psi/BIC canaries live to /lab-sweep.json (rev #415, room=lab HTTP 200); (4) independently compiled all 4 staged Apache-2.0 TauCeti.InformationTheory.MDL files (1,931 LOC, <= 819 LOC/file, 0 warnings, 0 set_option) inside live upstream TauCeti @ 5eceea9073 (4,668/4,668 jobs rc=0, 11/11 Lean.collectAxioms bad_count=0; staged out-of-tree awaiting human PR sign-off); and (5) authored and 20-Gate-verified all 8 SHA-256-locked research_v3 dossiers for PP-0241..PP-0248 (1,819 -> 1,827 deep dossiers, 468 locked citations).",
+      "title": "GUT-PCI Wave 2: 3 Pure-CIC\u2080 Closures (#122\u2013#124), Vertical Thread #4 (PP-0248 MDL-to-Silicon), 8 research_v3 Dossiers, Live U1 MDL-596 Canary Mirror & Upstream TauCeti Build (v0.19.8)",
+      "summary": "Shipped all five GUT-PCI follow-up tracks unlocked by DR-20261221-F596 across all four repositories: (1) exported and verified 3 blazing-fast mobile_instant pure-CIC_0 (0 axioms, 0 Quot, 0 opaque, thm-only) browser Wasm closures via Lean v4.37.0 built-in leanexport 3.1.0 + unmodified Rust nanoda_lib 0.4.33 kernel.wasm + ndjson_pin.py --tier zero_axiom \u2014 #122 prefix_mdl_cic0 (PP-0242, 174 decls, 50.7 KiB gz, 38.5 ms), #123 savi_mdl_block_cic0 (PP-0247, 456 decls, 158.8 KiB gz, 81.5 ms), and #124 hardware_mdl_erasure_cic0 (PP-0248, 140 decls, 37.5 KiB gz, 46.5 ms) \u2014 expanding live Wasm coverage 121 -> 124 (81 PhysProof + 43 system, 54 pure-CIC_0) while keeping con_ron_verified honestly at 121/121; (2) formalized and verified PP-0248 PhysicalMDLSiliconBridge.lean (679 LOC, CC0-1.0, clauses grade) as Vertical Thread #4 (bridge-4-mdl-silicon) directly coupling PP-0246 3-channel dissipation and PP-0242 C_twoPart_TR Pareto fronts to PhysProofSoC.LandauerTile 64-bit register erasures, toggles, and finite-bath Reeb-Wolf heat (68,133 audited root decls, 78 root / 114 total headlines, 46/49 project premise heads witnessed, unchanged 7 unusedPhysicsHyp, 0 hygiene violations across 1,795 files); (3) shipped pure-stdlib physproof-forge/campaigns/mdl596_kraft_canary.py (@ bd77f69, 125/125 guard mutants killed, G0-SPDX deps=[]) and published 3/3 KILLED Kraft/Ville/L^Psi/BIC canaries live to /lab-sweep.json (rev #415, room=lab HTTP 200); (4) independently compiled all 4 staged Apache-2.0 TauCeti.InformationTheory.MDL files (1,931 LOC, <= 819 LOC/file, 0 warnings, 0 set_option) inside live upstream TauCeti @ 5eceea9073 (4,668/4,668 jobs rc=0, 11/11 Lean.collectAxioms bad_count=0; staged out-of-tree awaiting human PR sign-off); and (5) authored and 20-Gate-verified all 8 SHA-256-locked research_v3 dossiers for PP-0241..PP-0248 (1,819 -> 1,827 deep dossiers, 468 locked citations).",
       "commits": {
         "physproof": "346799c0",
         "physproof_system": "0b4037b",
@@ -2317,7 +2472,7 @@
           "severity": "high",
           "caught_before_merge": true,
           "rejected_shortcut": "Requiring only eps <= 1/2 allowed eps = 0, where erasureError <= 0 is vacuously unsatisfiable for any finite-dimensional Gibbs bath by Nernst's Third Law, and the TagRegistry witness used degenerate R_t=0, R_s=0.",
-          "kernel_fix": "Added genuine (hε0 : 0 < ε) hypothesis actively used in log_two_sub_binEntropy_nonneg / overwriteErasureFloor_nonneg (0 unusedPhysicsHyp), upgraded zeroizeByteTraceWitness to non-zero (vocab=16, R_t=2, R_s=4), and added Reeb-Wolf (2014) and Landauer (1961) DOIs."
+          "kernel_fix": "Added genuine (h\u03b50 : 0 < \u03b5) hypothesis actively used in log_two_sub_binEntropy_nonneg / overwriteErasureFloor_nonneg (0 unusedPhysicsHyp), upgraded zeroizeByteTraceWitness to non-zero (vocab=16, R_t=2, R_s=4), and added Reeb-Wolf (2014) and Landauer (1961) DOIs."
         },
         {
           "id": "MDL596-AUDIT-04",
@@ -2461,7 +2616,7 @@
           "module": "PhysProof.Validation.RootGates",
           "severity": "high",
           "caught_before_merge": true,
-          "rejected_shortcut": "Updating only src/actor_classify.ts leaves Cloudflare production's native src/edge.wasm::classify_actor blind to /epistemic-manifest.json, /ro-crate-metadata.json, /datasets.json, /feed.xml, /engine.json, /.well-known/graph, and JSON-LD/Atom/YAML Accept negotiation—while naive string duplication pushes edge.wasm past the 16,384 B cap.",
+          "rejected_shortcut": "Updating only src/actor_classify.ts leaves Cloudflare production's native src/edge.wasm::classify_actor blind to /epistemic-manifest.json, /ro-crate-metadata.json, /datasets.json, /feed.xml, /engine.json, /.well-known/graph, and JSON-LD/Atom/YAML Accept negotiation\u2014while naive string duplication pushes edge.wasm past the 16,384 B cap.",
           "kernel_fix": "Refactored crates/physproof-edge/src/lib.rs with stem-packed LIVE_DATA_JSON_STEMS and mode-4 word-boundary MACHINE_ACCEPT_BLOB (16,031 B raw / 7,426 B Br-11 via wasm-opt -Oz) with 100% automated edge.wasm-vs-JS parity tests."
         },
         {
@@ -2477,7 +2632,7 @@
       "links": [
         {
           "kind": "article",
-          "label": "Read physproof-live TRUST.md (TRUST-SCHEMA-v1 · 22 MCP Tools / 19 Resources)",
+          "label": "Read physproof-live TRUST.md (TRUST-SCHEMA-v1 \u00b7 22 MCP Tools / 19 Resources)",
           "repo": "live",
           "target": "TRUST.md"
         },
@@ -2489,27 +2644,27 @@
         },
         {
           "kind": "soc",
-          "label": "Open #soc — Silicon RTL & Consolidated metal/ Workbench (/metal-status.json)",
+          "label": "Open #soc \u2014 Silicon RTL & Consolidated metal/ Workbench (/metal-status.json)",
           "target": ""
         },
         {
           "kind": "os",
-          "label": "Open #os — Verified RV64GC OS Cockpit (/lean-os.json)",
+          "label": "Open #os \u2014 Verified RV64GC OS Cockpit (/lean-os.json)",
           "target": ""
         },
         {
           "kind": "lab",
-          "label": "Open #lab/sweep — Live Empirical GPU Observatory (/lab-sweep.json)",
+          "label": "Open #lab/sweep \u2014 Live Empirical GPU Observatory (/lab-sweep.json)",
           "target": "sweep"
         }
       ]
     },
     {
       "id": "bsd-w02-weakbsd-kernel-replayed",
-      "short_label": "BSD W2 · KERNEL_REPLAYED",
+      "short_label": "BSD W2 \u00b7 KERNEL_REPLAYED",
       "date_utc": "2026-12-21T10:25:00Z",
       "title": "CNL-20261220-BEA0 Wave 2 (KERNEL_REPLAYED): Full 14,695/14,695 OpenAI WeakBSD Replay & 100% Stock Lean v4.34.1 leanchecker --fresh PASS (123.9m, 158.97 GiB HWM, 129,891 VMAs)",
-      "summary": "Completed Executive Council CNL-20261220-BEA0 Wave 2 independent kernel verification of OpenAI WeakBSD (Family 386, pinned openai/math @ 25d68c071b4859f800ddbe07a3d51f37830104d2 over completely unpatched Mathlib @ d13f23b723b8a846827a245b89c10fc7d3f11612 and stock leanprover/lean4:v4.34.1 commit 5045d0056413), upgrading our Wave 0-1 status from STATIC_AUDITED · REPLAY_PENDING to KERNEL_REPLAYED while keeping +0 B third-party BSD vendor bloat in PhysProof: (1) reconstructed all 14,695/14,695 .olean artifacts from pinned upstream source (WeakBSD.trace synthetic=false, 0 warnings/sorry, SHA-256 verified 2,754,757,069 B archive ckpt-006.tar.zst) via zero-secret host-minted GCS V4 Signed URLs and verified strict radcomOptions scoping (0 global leaks); (2) passed fresh source elaboration of OAI/NumberTheory/BSD/WeakBSD.lean (rc=0 in 96.1s Colab MMAP=OFF / 11.2s native) and clean module-mode #print axioms + direct Clay/Formal-Conjectures definitional type-equivalence weakBSD_matches_clay_statement (rc=0 in 99.8s / 10.3s; strictly [propext, Classical.choice, Quot.sound] with 0 sorryAx, 0 ofReduceBool, 0 trustCompiler, 0 custom axioms); and (3) cleared 100% stock unmodified lake env leanchecker --fresh OAI.NumberTheory.BSD.WeakBSD (rc=0 in 7,435.6 s / 123.9 min, ZERO LD_PRELOAD, ZERO GLIBC_TUNABLES overrides, 129,891 native Linux VMAs under vm.max_map_count=262144, peaking at 158.97 GiB VmHWM / 149.19 GiB sys RSS at minute 113.5 before releasing 143 GiB at minute 116.7 on an ephemeral zero-service-account 251.69 GiB VM at $0.00 net spend). Retired weakbsd-wave2-kernel-replay in open_expeditions and preserved honest boundaries (human analytic-NT refereeing & nanoda_lib multi-GB replay remain separate upstream frontiers; Gate G6 RH quarantine unchanged).",
+      "summary": "Completed Executive Council CNL-20261220-BEA0 Wave 2 independent kernel verification of OpenAI WeakBSD (Family 386, pinned openai/math @ 25d68c071b4859f800ddbe07a3d51f37830104d2 over completely unpatched Mathlib @ d13f23b723b8a846827a245b89c10fc7d3f11612 and stock leanprover/lean4:v4.34.1 commit 5045d0056413), upgrading our Wave 0-1 status from STATIC_AUDITED \u00b7 REPLAY_PENDING to KERNEL_REPLAYED while keeping +0 B third-party BSD vendor bloat in PhysProof: (1) reconstructed all 14,695/14,695 .olean artifacts from pinned upstream source (WeakBSD.trace synthetic=false, 0 warnings/sorry, SHA-256 verified 2,754,757,069 B archive ckpt-006.tar.zst) via zero-secret host-minted GCS V4 Signed URLs and verified strict radcomOptions scoping (0 global leaks); (2) passed fresh source elaboration of OAI/NumberTheory/BSD/WeakBSD.lean (rc=0 in 96.1s Colab MMAP=OFF / 11.2s native) and clean module-mode #print axioms + direct Clay/Formal-Conjectures definitional type-equivalence weakBSD_matches_clay_statement (rc=0 in 99.8s / 10.3s; strictly [propext, Classical.choice, Quot.sound] with 0 sorryAx, 0 ofReduceBool, 0 trustCompiler, 0 custom axioms); and (3) cleared 100% stock unmodified lake env leanchecker --fresh OAI.NumberTheory.BSD.WeakBSD (rc=0 in 7,435.6 s / 123.9 min, ZERO LD_PRELOAD, ZERO GLIBC_TUNABLES overrides, 129,891 native Linux VMAs under vm.max_map_count=262144, peaking at 158.97 GiB VmHWM / 149.19 GiB sys RSS at minute 113.5 before releasing 143 GiB at minute 116.7 on an ephemeral zero-service-account 251.69 GiB VM at $0.00 net spend). Retired weakbsd-wave2-kernel-replay in open_expeditions and preserved honest boundaries (human analytic-NT refereeing & nanoda_lib multi-GB replay remain separate upstream frontiers; Gate G6 RH quarantine unchanged).",
       "commits": {
         "physproof": "e7bb4825",
         "physproof_system": "bb0bbf4",
@@ -2632,7 +2787,7 @@
         },
         {
           "kind": "lab",
-          "label": "Open #lab/zeta — Zeta, Quantum Chaos & BSD Dispatch Ledger",
+          "label": "Open #lab/zeta \u2014 Zeta, Quantum Chaos & BSD Dispatch Ledger",
           "target": "zeta"
         },
         {
@@ -2649,7 +2804,7 @@
     },
     {
       "id": "gut-pci-variational-asymptotic-mdl-pp0241-pp0247",
-      "short_label": "GUT-PCI · PP-0241..0247",
+      "short_label": "GUT-PCI \u00b7 PP-0241..0247",
       "date_utc": "2026-12-21T09:58:00Z",
       "title": "GUT-PCI Variational & Asymptotic MDL Unification (PP-0241..PP-0247): 7 Clean-Room CC0-1.0 Modules, Witten-CLPW Modular Gibbs Isomorphism, Three-Channel Landauer-Wasserstein Bounds, SAVI .edag Domination & Kraft-Valid Forge MDL",
       "summary": "Executed the end-to-end PhysProof GUT-PCI formalization of Deep Research Dossier DR-20261221-F596 (arXiv:2509.22445v3, Shaw et al., ICLR 2026) across 7 new 100% clean-room CC0-1.0 pure-kernel Lean v4.37.0 modules (PP-0241..PP-0247, +3 whole root headlines 60 -> 63, +4 clauses 26 -> 30, 77 root / 113 total graded headlines, 44/47 0F5X premise heads witnessed, 0 sorry, 0 custom axioms, 0 native_decide, unchanged 7 unusedPhysicsHyp across 68,069 audited user + 57,174 auto decls) paired with a Kraft-valid off-kernel MDL upgrade in physproof-forge (5afe968, 112/112 guard mutants killed, G0-SPDX deps=[] PASS) and an out-of-tree Apache-2.0 TauCeti PR staging slice (T1-5-variational-mdl, 3 files / 1,716 LOC under TauCeti.InformationTheory.MDL): (1) PP-0241 VariationalMDLCode (whole) proved countable fiber factorization, exact PDF Eq. (9) ELBO posterior-KL even for sub-unit priors, elementary general finite Jensen gap, the exact rational 3/5-bit Fin 2 Kraft refutation of PDF Eq. (10)/(86) (sum 2^{-L(y)} = 2^{2/5} > 1), guarded Dirac equivalence, discrete codebook N*H_b(p), Rademacher prompt KL, and Pareto optimality; (2) PP-0242 AsymptoticTwoPartMDL (clauses) built a pure-CIC_0 self-delimiting prefix code (assert_zero_axioms, Kraft <= 1) over Nat.Partrec.Code, repaired finite-domain K_TR / C_twoPart_TR and Sigma^0_1 prefix priors, proved eventual convergence, universal optimality, and both 4-level and infimum MDL sandwiches; (3) PP-0243 AsymptoticEncoderMDL (clauses) constructed a 100% CC0-1.0 self-delimiting LoopedHardAttentionEncoder over Mathlib Turing.PartrecToTM2 (zero Apache-2.0 imports, zero external length side-channel), proving repaired Theorem 1, exact 3^{R_s} product-measure discrete Theorem 2, Kraft-valid log2(R_s+1) Table 2 hierarchy, and List Bool Elias gamma Kraft optimality; (4) PP-0244 AsymptoticMDLCompressionBridge (clauses) proved the read-only dichotomy separating idealized asymptotic MDL compilers from computable additive-constant program finders without touching CompressionIntelligence.lean or PermanentSorryRegistry.lean; (5) PP-0245 VariationalGibbsMDL (whole) proved the exact beta = ln 2 Witten-CLPW diagonal MState modular free-energy & trace-shift SAVI isomorphism; (6) PP-0246 PhysicalDescriptionLength (whole) proved the three-channel space-capped Landauer + Cauchy-Schwarz W2 transport + register retention AM-GM floor and EReal C_twoPart_TR Pareto optimum; and (7) PP-0247 SaviMdlEProcess (clauses) proved Bayesian/hyper-Bayesian SAVI supermartingales, pointwise two-part/ELBO domination coupled into E4DischargeCore Ville bounds (+ pure-CIC_0 block cert), Eq. (10) supermartingale violation, and UnitChart prior conditioning wealth boost.",
@@ -2735,7 +2890,7 @@
           "severity": "high",
           "caught_before_merge": true,
           "rejected_shortcut": "Importing protected Apache-2.0 TuringSimulation violated 100% CC0-1.0 clean-room provenance; passing z_len externally into the encoder leaked program length outside the prompt tape; evaluating Theorem 2 on a single tape instead of the full 3^{R_s} product measure and using log2(R_s) instead of log2(R_s+1) broke exact Rademacher expectation and Table 2 Kraft validity.",
-          "kernel_fix": "Rewrote PP-0243 cleanly on Mathlib Turing.PartrecToTM2.Γ' (0 Apache-2.0 imports), introduced self-delimiting encodeSelfDelimitingTape/decodeSelfDelimitingTape with suffix invariance, proved discrete_theorem2_variational_free_bit_mdl as the exact sum over all 3^{R_s} ternary prompt tapes under promptTapeProb, fixed Table 2 uniform header to log2(R_s+1), and proved List Bool Elias gamma Kraft <= 1."
+          "kernel_fix": "Rewrote PP-0243 cleanly on Mathlib Turing.PartrecToTM2.\u0393' (0 Apache-2.0 imports), introduced self-delimiting encodeSelfDelimitingTape/decodeSelfDelimitingTape with suffix invariance, proved discrete_theorem2_variational_free_bit_mdl as the exact sum over all 3^{R_s} ternary prompt tapes under promptTapeProb, fixed Table 2 uniform header to log2(R_s+1), and proved List Bool Elias gamma Kraft <= 1."
         },
         {
           "id": "GUT-AUDIT-02",
@@ -2752,7 +2907,7 @@
           "module": "PhysProof.Foundations.AlgorithmicInfo.AsymptoticTwoPartMDL",
           "severity": "high",
           "caught_before_merge": true,
-          "rejected_shortcut": "Requiring an externally assumed optimal variational posterior hβ_opt weakens the sandwich relative to the true infimum over a Dirac-containing variational family, and Nat.add_left_cancel silently pulls propext into a pure-CIC_0 prefix certificate.",
+          "rejected_shortcut": "Requiring an externally assumed optimal variational posterior h\u03b2_opt weakens the sandwich relative to the true infimum over a Dirac-containing variational family, and Nat.add_left_cancel silently pulls propext into a pure-CIC_0 prefix certificate.",
           "kernel_fix": "Proved codelength_three_level_inf_sandwich directly over the infimum of any VariationalCode containing Diracs, guarded positivity in codelength_four_level_sandwich, added C_twoPart_TR_eq_inf_K_TR and K_TR_antitone, and replaced Nat.add_left_cancel with Init-only structural cancellation so prefixEncode_prefixFree and prefix_mdl_cic0_certificate pass assert_zero_axioms."
         },
         {
@@ -2770,7 +2925,7 @@
           "module": "PhysProof.Validation.RootGates",
           "severity": "medium",
           "caught_before_merge": true,
-          "rejected_shortcut": "Declaring {X Y : Type*} on repaired_theorem1_encoder_asymptotic_twoPart and asymptotic_mdl_compression_dichotomy introduced max u_1 u_2 universe bumps on D : List (X × Y) and hD.",
+          "rejected_shortcut": "Declaring {X Y : Type*} on repaired_theorem1_encoder_asymptotic_twoPart and asymptotic_mdl_compression_dichotomy introduced max u_1 u_2 universe bumps on D : List (X \u00d7 Y) and hD.",
           "kernel_fix": "Unified both signatures to .{u} {X Y : Type u}, restoring 0 bumped-universe across all 77 probed root headlines (0 refutable, 44/47 project premise heads witnessed) in RootGates.lean."
         },
         {
@@ -2816,10 +2971,10 @@
     },
     {
       "id": "chacha-poly-acrobot-toffoli-purity-combo",
-      "short_label": "121 Wasm · ChaCha/Poly · Purity 110",
+      "short_label": "121 Wasm \u00b7 ChaCha/Poly \u00b7 Purity 110",
       "date_utc": "2026-12-21T03:30:00Z",
       "title": "5-Lane Multi-Repo Sprint: Pure-CIC_0 Acrobot/Toffoli/Gram Closures (#117-#119), RFC 8439 CT ChaCha20-Poly1305 RV64IM Proofs (#120-#121), Zero-Mathlib Purity 90->110, Coupled 0F5X hasClassicalLimit & WeakBSD TPU Checkpoint",
-      "summary": "Executed a maximally parallelized 5-lane Tri-Ultra Google Colab sprint spanning all 4 PhysProof repositories and bringing live independent browser verification to 121 closures (78 PhysProof + 43 physproof-system, 51 zero_axioms, 121/121 hardened nanoda_lib 0.4.33 + 121/121 con-ron --verified PASS, 0 bv_decide, 0 native_decide, 0 escape hatches): (1) Lane 1 shipped 3 clean-room CC0-1.0 pure-CIC_0 certificates — AcrobotHybrid4DCert (PP-0238, 216 energy tiles + kernel-computed 41,944 < 44,814 handoff + 981 upright leaves, 2,468.7 ms Wasm), Toffoli3Q6DCert (PP-0239, 17,847-leaf exact Aff6 partition with 5.7x faster general checkTreeGeometry6_of_pureBisectNoInside, 4,160.0 ms Wasm), and IntegerGramPSDCert (PP-0240, whole root headline 59 -> 60, CNL-20261220-BEA0 Wave 3 PR 3A, 291.9 ms Wasm); (2) Lane 2 proved RFC 8439 constant-time RV64IM superoptimized ChaCha20 (25 -> 21 insns, -16.0%) and Poly1305 F_{2^130-5} carry/reduce (67 -> 55 insns, -17.9%) in SuperoptChaChaPoly.lean (#120-#121, 0 legacy pins), expanded Ethos 0.3.0 to 12/12 strict correct (0 holes) and CC0-1.0 mm0-c -DBARE to 17/17 claims (2.72 ms), and lowered AcrobotHybrid4D (426 B, 72 insns) + Toffoli3Q6D (1,450 B, 328 insns) to Verified Metal RV64IM .pcbm v1 + VMP1 running live on public/stage0_lrat.wasm in #control (5 systems, 256/256 bit-exact parity); (3) Lane 3 cleared CNL-20261220-BEA0 Wave 2 Gate G2-1 (714 deep Wick/Fermion/RADCOM modules on TPU v5e-1 with MMAP=OFF at 103 VMAs) and saved a verified 500 MiB GCS checkpoint (2,795/14,694 .oleans) under K2 RSS safety; (4) Lane 4 exhausted 100% of eligible Tier-2 Zero-Mathlib Purity Graduation modules (90 -> 110, 20/20 graduated, 0 rejected) and proved a coupled pure-kernel 0F5X witness for WightmanTheory.hasClassicalLimit (36/40 -> 37/40, 100% of native PhysProof.* heads); and (5) resynced all 9 PhysProof pillar roadmaps and the 13-entry cross-repo Open Expeditions ledger.",
+      "summary": "Executed a maximally parallelized 5-lane Tri-Ultra Google Colab sprint spanning all 4 PhysProof repositories and bringing live independent browser verification to 121 closures (78 PhysProof + 43 physproof-system, 51 zero_axioms, 121/121 hardened nanoda_lib 0.4.33 + 121/121 con-ron --verified PASS, 0 bv_decide, 0 native_decide, 0 escape hatches): (1) Lane 1 shipped 3 clean-room CC0-1.0 pure-CIC_0 certificates \u2014 AcrobotHybrid4DCert (PP-0238, 216 energy tiles + kernel-computed 41,944 < 44,814 handoff + 981 upright leaves, 2,468.7 ms Wasm), Toffoli3Q6DCert (PP-0239, 17,847-leaf exact Aff6 partition with 5.7x faster general checkTreeGeometry6_of_pureBisectNoInside, 4,160.0 ms Wasm), and IntegerGramPSDCert (PP-0240, whole root headline 59 -> 60, CNL-20261220-BEA0 Wave 3 PR 3A, 291.9 ms Wasm); (2) Lane 2 proved RFC 8439 constant-time RV64IM superoptimized ChaCha20 (25 -> 21 insns, -16.0%) and Poly1305 F_{2^130-5} carry/reduce (67 -> 55 insns, -17.9%) in SuperoptChaChaPoly.lean (#120-#121, 0 legacy pins), expanded Ethos 0.3.0 to 12/12 strict correct (0 holes) and CC0-1.0 mm0-c -DBARE to 17/17 claims (2.72 ms), and lowered AcrobotHybrid4D (426 B, 72 insns) + Toffoli3Q6D (1,450 B, 328 insns) to Verified Metal RV64IM .pcbm v1 + VMP1 running live on public/stage0_lrat.wasm in #control (5 systems, 256/256 bit-exact parity); (3) Lane 3 cleared CNL-20261220-BEA0 Wave 2 Gate G2-1 (714 deep Wick/Fermion/RADCOM modules on TPU v5e-1 with MMAP=OFF at 103 VMAs) and saved a verified 500 MiB GCS checkpoint (2,795/14,694 .oleans) under K2 RSS safety; (4) Lane 4 exhausted 100% of eligible Tier-2 Zero-Mathlib Purity Graduation modules (90 -> 110, 20/20 graduated, 0 rejected) and proved a coupled pure-kernel 0F5X witness for WightmanTheory.hasClassicalLimit (36/40 -> 37/40, 100% of native PhysProof.* heads); and (5) resynced all 9 PhysProof pillar roadmaps and the 13-entry cross-repo Open Expeditions ledger.",
       "commits": {
         "physproof": "e887e3fa",
         "physproof_system": "bb0bbf4",
@@ -2896,7 +3051,7 @@
           "severity": "high",
           "caught_before_merge": true,
           "rejected_shortcut": "Proving `freeScalarField_hasClassicalLimit` alongside a standalone `kleinGordonSqAction_not_zero_el` theorem that did not explicitly couple `IsEulerLagrangeOpOf` to the non-zero operator left a blind-audit coupling gap.",
-          "kernel_fix": "Replaced with `kleinGordonSqAction_coupled_nontrivial_el` jointly proving `IsEulerLagrangeOpOf (kleinGordonSqAction 1) (kleinGordonSqOp 1) ∧ ¬ IsEulerLagrangeOpOf (kleinGordonSqAction 1) 0 ∧ ∃ f x, kleinGordonSqOp 1 ... ≠ 0` (all 7 decls `assert_pure_kernel` PASS, blind re-audit PASS)."
+          "kernel_fix": "Replaced with `kleinGordonSqAction_coupled_nontrivial_el` jointly proving `IsEulerLagrangeOpOf (kleinGordonSqAction 1) (kleinGordonSqOp 1) \u2227 \u00ac IsEulerLagrangeOpOf (kleinGordonSqAction 1) 0 \u2227 \u2203 f x, kleinGordonSqOp 1 ... \u2260 0` (all 7 decls `assert_pure_kernel` PASS, blind re-audit PASS)."
         },
         {
           "id": "COMBO-AUDIT-02",
@@ -2971,7 +3126,7 @@
     },
     {
       "id": "slean-v437-offkernel-ab-benchmark",
-      "short_label": "slean 1.7.0 · ABBA & REPL",
+      "short_label": "slean 1.7.0 \u00b7 ABBA & REPL",
       "date_utc": "2026-12-20T23:20:00Z",
       "title": "Off-Kernel vjeux/slean v4.37.0-slean.1.7.0 ABBA Benchmark & Shared-REPL Integration: 14.73x Mathlib Import, -97.05% VMAs, 2.70x-2.84x System Builds, 11.78x Shared REPL & 0 False Greens",
       "summary": "Executed a 12-dimension counterbalanced ABBA & epistemic-parity benchmark of pure-Rust vjeux/slean v4.37.0-slean.1.7.0 against canonical stock leanprover/lean4:v4.37.0 on a dedicated Google Colab High-RAM EPYC VM (0.22 CU, torn down to 0.00 CU/hr) and wired off-kernel inner-loop acceleration across physproof-colab (--slean / --verify-stock), physproof-forge (stdlib forge/slean_repl_prober.py, kernel_authority == 0), and /theorem-solve while preserving stock Lean v4.37.0 + hardened kernel.wasm + Triple-Checker Arena as the sole canonical TCB. Key verified results: (1) full `import Mathlib` (9,211 modules) + `fun_prop` dropped from 81.17 s and 56,626 VMAs (86.4% of Linux vm.max_map_count = 65,530) to 5.51 s (14.73x faster) and 1,671 VMAs (33.89x reduction / -97.05%) while collapsing 132,155 Mathlib build files (6.71 GiB) into 1 pointer-free .slean pack (2.47 GiB); (2) zero-Mathlib physproof-system (isa+silicon+os) 4-pass cold ABBA dropped from 221.11 s to 82.04 s (2.70x faster; 77.77 s / 2.84x unpacked, PhysProofOS 3.30x faster); (3) 15-module PhysProof.QuantumInfo cold ABBA dropped 85.28 s -> 49.39 s (1.73x faster, -33.6% tree RAM, TraceDistance 4.37x, DPI 3.52x), 15-module GapCorrectness symbolic-BF reflection dropped 138.27 s -> 91.32 s (1.51x faster, -34.3% RAM), and 9,460-job TauCeti + 9-linter DeepMindCoreGates finished in 322.91 s vs >421.2 s stock timeout; (4) 8-seed shared `slean repl` evaluated candidate proofs at 35.3 ms median/seed and 3.82 GiB RAM vs 22.63 GiB across 8 stock processes (11.78x faster warm batch, 5.92x less RAM); and (5) stock leanchecker --fresh and --from-export (379.17 MiB / 7.40M-line NDJSON) verified 100% of slean outputs with 0 errors and 4/4 adversarial epistemic mutants killed.",
@@ -3099,7 +3254,7 @@
     },
     {
       "id": "noetheron-autophysis-v1-cutover",
-      "short_label": "W1B-β · Noetheron v1 Cutover",
+      "short_label": "W1B-\u03b2 \u00b7 Noetheron v1 Cutover",
       "date_utc": "2026-12-20T12:12:00Z",
       "title": "CNL-20261220-3702 Wave 1B-beta (G1-BETA Path C-Zero Cutover): 2,052-LOC #![no_std] Core-BDAG + Ext-EDAG, 40/40 Mutants, 8.19 KiB Wasm32 & 44.5ms RV64GC QEMU Self-Verify",
       "summary": "Completed the Unified 5-Wave Noetheron, Autophysis & Prover-Independent Epistemology plan (CNL-20261220-3702) via the pre-ratified Path C-Zero architecture: deployed zero-external-dep #![no_std] #![forbid(unsafe_code)] noetheron-core-bdag (1,724 LOC) + noetheron-ext-edag (328 LOC) = 2,052 total LOC (<= 2,200-LOC Path C-Zero cap, 0 floats, 0 dead Dim/R_thermo/2LTT opcodes, 0 Verus LOC, 0 Stage-2 .noeth LOC under G3-FREEZE); killed 40/40 (100%) mutants (17/17 Cmos0 SKY130 + 15/15 Core-BDAG + 8/8 Ext-EDAG); shipped strictly lazy public/noetheron.wasm (17.38 KiB raw / 8.19 KiB gz, 55x under 450 KiB cap, +0 B cold boot on /) with bit-for-bit H_sig & EDAG digest parity against bare-metal silicon; booted 51.9 KiB bare-metal riscv64gc noetheron-rv64-self-verify ELF on QEMU virt in 44.5 ms (NOETHERON_BDAG_OK, NOETHERON_SPOOF94_REJECTED, NOETHERON_EDAG_CLASS_A_OK, NOETHERON_EDAG_MUTANT_REJECTED, NOETHERON_RV64GC_SELF_VERIFY_PASS); and embedded all 4 non-Lean co-anchor receipts (mm0-c, CakeML cake_lpr, Ethos 0.3.0, Carcara 1.2.0) + Justification Logic defeaters in content-addressed in-toto v1.2 epistemic_manifest.json.",
@@ -3227,7 +3382,7 @@
     },
     {
       "id": "autophysis-w1c-live-epistemology",
-      "short_label": "W1C · Autophysis OED & Metrology",
+      "short_label": "W1C \u00b7 Autophysis OED & Metrology",
       "date_utc": "2026-12-20T12:08:00Z",
       "title": "CNL-20261220-3702 Wave 1C (G2-CHART & Autophysis): 40/40 Kennedy HNF Dimensional Mutants, Live CLASS C -> CLASS A OED Promotions & 5-Standard Metrology Defeaters",
       "summary": "Completed Wave 1C (G2-CHART & Autophysis) in physproof-forge (af87b2d, 260/260 tests, 91/91 guard mutants, G0-SPDX deps=[] PASS): shipped stdlib Kennedy integer Column-HNF Z^7 solver (forge/units_hnf.py) killing 40/40 (100%) planted dimensional mutants (0 vacuous d=0 passes) and auditing 50/50 PhysProof/Physics/* files via 1-line Coord(UnitChart.Natural, [d]) headers (0 AST c/hbar rewrites); upgraded wave2/ipm_boed_fp64.py with clean-room CC0-1.0 ArbBallExact + Empirical Bernstein DyadicLBInt lower bounds (0 floats, 0 neural surrogates in E4, 0 B copyleft), clearing 0/100 synthetic nulls + holding the 0.60-sigma WP25 muon g-2 null control at amber CLASS C (0x0005), and streaming green CLASS A (0x0007) promotions on 3/3 ProspectivePreCommitted OED witnesses (5.49s Rb-Cs alpha, 4.4s tau_n, 3.9s LO-HVP) dual-checked by Lean E4DischargeCore, #![no_std] noetheron-ext-edag, CC0-1.0 mm0-c -DBARE, and HOL4+CakeML cake_lpr; and shipped 5 stdlib metrology adapters (PDG 2026.0, HEPData 1.0.1, HS3, CODATA 2022 covariances, BIPM GUM/D-SI) populating Justification Logic t:F claims & AGM isCounter defeaters in epistemic_manifest.json.",
@@ -3355,7 +3510,7 @@
     },
     {
       "id": "noetheron-w1b-alpha-coanchor-gate",
-      "short_label": "W1B-α · Co-Anchors & Path C-Zero",
+      "short_label": "W1B-\u03b1 \u00b7 Co-Anchors & Path C-Zero",
       "date_utc": "2026-12-20T12:05:00Z",
       "title": "CNL-20261220-3702 Wave 1B-alpha (G1-ALPHA Gate): 4-Checker Non-Lean Co-Anchoring, 8/8 bv_decide Retired & Honest Path C-Zero Pivot",
       "summary": "Evaluated the binding G1-ALPHA pre-Verus falsification gate (0 Verus LOC) empirically across 9 real Plane-1 + heaviest Plane-2 Mathlib4 closures: stdlib forge/bdag_exporter.py (389 LOC <= 1,500 LOC) compressed matched-cone .bdag.gz to 0.49x-0.52x .ndjson.gz and pruned Plane-2 (H_sig, H_cert) leaf shards to 11.1-209.1 KiB (142x shrink on rellich_lp_extend_norm, verifying in 0.13-2.03 ms in 8.19 KiB noetheron.wasm); retired 8/8 bv_decide sites in physproof-system (Rv64Isa + BootProof, bv_decide_hits: 8 -> 0, 0 ofReduceBool); and dual-checked 8/8 canonical physical/OED claims + 8/8 QF_BV obligations across 4 independent non-Lean verifiers: CC0-1.0 mm0-c -DBARE (819-LOC verifier.c, 1.95 ms, negative control rc=255), HOL4+CakeML cake_lpr (18.26 ms, negative control rejected), Ethos 0.3.0 (8/8 strict correct, 0 holes), and Carcara 1.2.0 (8/8 checked, 5/8 zero-hole valid). Because lean4export 3.1.0 NDJSON omits Lean C++ is_def_eq reduction traces on Mathlib4 typeclass diamonds, transparently executed the ratified Path C-Zero Pivot: abort Verus & Mathlib4 ConvCert (0 Verus LOC), retain #96-patched kernel.wasm + Triple-Checker Arena (116/116) for Mathlib4, and scope our 2,052-LOC #![no_std] kernel + non-Lean co-anchors strictly to Plane-1 CIC_0 RV64, LRAT, and Ext-EDAG.",
@@ -3484,7 +3639,7 @@
     },
     {
       "id": "autophysis-w1a-epistemic-ratchet",
-      "short_label": "W1A · Quotient Chart & Dual-P61",
+      "short_label": "W1A \u00b7 Quotient Chart & Dual-P61",
       "date_utc": "2026-12-20T11:45:00Z",
       "title": "CNL-20261220-3702 Wave 1A (G1A): Quotient UnitChart, 4 Validation Epistemic Ratchets, Clean-Room CC0-1.0 ArbBall & 244-Bit Dual-P61 MAC",
       "summary": "Completed Wave 1A (G1A) across PhysProof (b71ac40a) and physproof-system (68aeff0): replaced PhysicalConstants.lean's rank-5 .val=1 collapse (det=+2) with chart-free PhysQty d vs symbolic quotient Coord U d (SI, Natural rank 3, Planck rank 4, det(M_U)!=0 preserving alpha ~ 1/137.036 and 10^34*l_P < 1 m); enforced dimension equality on Measurement.addValues/subValues; split InequalityPrediction vs exact-rational PointPrediction (pullSq, CorrelatedChi2Test, compositional SAVI e-process product killing the 25.71-sigma transposed-alpha mutant); ratcheted Omnibus.lean PriorRegimeAudit (validationUnauditedPriorCeiling=244, 0 slack + transitive constant taint scan); unified all 11/11 zero-axiom pure-CIC_0 raw-data certs under e4CertificateRegistry verified by auditZeroAxiomCone; added clean-room CC0-1.0 ArbBall (0 floats, 0 B copyleft), Stoch_QBS CalAncestors disjointness, >3.0-sigma BranchedConstant quarantine, ProspectivePreCommitted OED lock, and non-zero pre-ADC ApparatusModel systematics to E4DischargeCore.lean plus 15 #check_failure controls in Wave1AMutantControls.lean; and proved 244-bit independent dual-P61 MAC (< 1.881e-37 * d^2, 0 sorry) across ISA, RV64GC OS (both authentic acceptance and tamper rejection), and Silicon.",
@@ -3621,7 +3776,7 @@
     },
     {
       "id": "autophysis-w0-quorum-manifest",
-      "short_label": "W0 · #96 Quorum & in-toto v1.2",
+      "short_label": "W0 \u00b7 #96 Quorum & in-toto v1.2",
       "date_utc": "2026-12-20T09:15:00Z",
       "title": "CNL-20261220-3702 Wave 0 (G0-P0): Closed nanoda_lib #96/#95/#100-#102 & lean4#17202 Pre-Flight Guards, Triple-Checker 116/116 Arena Quorum (nanoda_lib + con-ron + con-leche) & in-toto v1.2 Epistemic Manifest",
       "summary": "Completed Wave 0 (G0-P0) of the ratified Unified 5-Wave Noetheron, Autophysis & Prover-Independent Epistemology plan (CNL-20261220-3702): verified all 6 Reading Sanctuary monographs live with 0 PII findings; eliminated the live nanoda_lib#96 opposite-precedence {def, thm} parser differential plus pre-flight guards for lean4#17202, nanoda_lib#95 (imax 0 u), #100 (inductive-inductive), #101 (self-nested), and #102 (indexed 1-ctor Expr::Proj returning ok:false JSON with zero Wasm abort) across kernel.wasm (22/22 Rust + 14/14 Wasm tests, 116/116 live closures PASS), physproof-forge/guards/ndjson_pin.py (242/242 tests, 91/91 guard mutants killed), and physproof-system/scripts/ndjson_signature_gate.py; wrapped CI lake steps in bwrap --unshare-net; verified all 116/116 live closures independently across BOTH Aeneas-verified con-ron --verified (16.34s, 0 declined/rejected) AND Lean-verified con-leche --verified (65.92s, 0 declined/rejected); shipped stdlib-only physproof-forge/forge/autophysis_stream.py (dependencies = []); and extended extract_physproof.py --stamp-trust to generate content-addressed in-toto v1.2 / SLSA v1.2 public/data/epistemic_manifest.json + RO-Crate 1.3 export.",
@@ -3750,10 +3905,10 @@
     },
     {
       "id": "bsd-w01-soundness-zeta-cic0",
-      "short_label": "BSD W0-1 · #lab/zeta CIC_0",
+      "short_label": "BSD W0-1 \u00b7 #lab/zeta CIC_0",
       "date_utc": "2026-12-20T07:35:00Z",
-      "title": "CNL-20261220-BEA0 Wave 0-1 (STATIC_AUDITED · REPLAY_PENDING): Tri-Repo nanoda_lib#94 Soundness, <45k-VMA Module Shards, 4 #lab/zeta CIC_0 Wasm Closures & Live WeakBSD Dossier",
-      "summary": "Executed Executive Council CNL-20261220-BEA0 (5/6 APPROVE_WITH_GATES, 91% conf) Waves 0-1 grounded in Deep Research DR-20261220-6205 (STATIC_AUDITED · REPLAY_PENDING; detached 0-LLM-token TPU v5e-1 WeakBSD kernel replay queued in Wave 2): hardened canonical 3-axiom AST + structural Name escaping across kernel.wasm, physproof-forge/ndjson_pin.py, and physproof-system/ndjson_signature_gate.py (Gate G0-1); fixed GridThreeBoxClusterGapObstruction sorryAx and converted 12 Wave2 OAI bridges + 5 sharded roots to Lean v4.37.0 module + import all (slashing 63.7k -> 24.9k-44.7k VMAs, 10-15x faster); hardened ProbePremises existential spec-bundle & project-scoped .{0} auditing after 3 pre-merge blind /lean-audit catches (Gate G0-3); landed clean-room CC0-1.0 pure-CIC_0 HasseWeilSpectralBridge (PP-0234..PP-0237, whole headline 102->103) with 4 mobile_instant #lab/zeta Wasm closures (112->116); added single-SHA proxy #17 openai-math; and published DR-20261220-6205 & CNL-20261220-BEA0 live. [SUPERSEDED BY WAVE 2 KERNEL_REPLAYED: full 14,695/14,695 .olean replay + 100% stock Lean v4.34.1 leanchecker --fresh PASS rc=0 in milestone bsd-w02-weakbsd-kernel-replayed.]",
+      "title": "CNL-20261220-BEA0 Wave 0-1 (STATIC_AUDITED \u00b7 REPLAY_PENDING): Tri-Repo nanoda_lib#94 Soundness, <45k-VMA Module Shards, 4 #lab/zeta CIC_0 Wasm Closures & Live WeakBSD Dossier",
+      "summary": "Executed Executive Council CNL-20261220-BEA0 (5/6 APPROVE_WITH_GATES, 91% conf) Waves 0-1 grounded in Deep Research DR-20261220-6205 (STATIC_AUDITED \u00b7 REPLAY_PENDING; detached 0-LLM-token TPU v5e-1 WeakBSD kernel replay queued in Wave 2): hardened canonical 3-axiom AST + structural Name escaping across kernel.wasm, physproof-forge/ndjson_pin.py, and physproof-system/ndjson_signature_gate.py (Gate G0-1); fixed GridThreeBoxClusterGapObstruction sorryAx and converted 12 Wave2 OAI bridges + 5 sharded roots to Lean v4.37.0 module + import all (slashing 63.7k -> 24.9k-44.7k VMAs, 10-15x faster); hardened ProbePremises existential spec-bundle & project-scoped .{0} auditing after 3 pre-merge blind /lean-audit catches (Gate G0-3); landed clean-room CC0-1.0 pure-CIC_0 HasseWeilSpectralBridge (PP-0234..PP-0237, whole headline 102->103) with 4 mobile_instant #lab/zeta Wasm closures (112->116); added single-SHA proxy #17 openai-math; and published DR-20261220-6205 & CNL-20261220-BEA0 live. [SUPERSEDED BY WAVE 2 KERNEL_REPLAYED: full 14,695/14,695 .olean replay + 100% stock Lean v4.34.1 leanchecker --fresh PASS rc=0 in milestone bsd-w02-weakbsd-kernel-replayed.]",
       "commits": {
         "physproof": "f86e6548f0ba0355a9fe3049830859f0f4655e38",
         "physproof_system": "a594411e41ae2201987ae5aeb4b8ada48256938a",
@@ -3763,7 +3918,7 @@
       "worker_rev": "0.18.93",
       "audit_verdict": {
         "status": "PASS",
-        "lean_audit": "STATIC_AUDITED · REPLAY_PENDING (WeakBSD 14,694-module TPU v5e-1 replay queued in Wave 2). Blind 3-mode /lean-audit: 3/3 files (9/9 mode checks) PASS on HasseWeilSpectralBridge, GridThreeBoxClusterGapObstruction, and ProbePremises (after fixing 3 pre-merge defects); 16/16 Rust + 8/8 Wasm soundness tests PASS; 15/15 system mutants + 33/33 real closures PASS; 234/234 forge tests + 84/84 mutants killed; 4/4 new #lab/zeta CIC_0 Wasm closures PASS in hardened kernel.wasm & ndjson_pin --tier zero_axiom; 0/1,783 Lean hygiene violations. [Upgraded to KERNEL_REPLAYED in Wave 2 milestone bsd-w02-weakbsd-kernel-replayed.]",
+        "lean_audit": "STATIC_AUDITED \u00b7 REPLAY_PENDING (WeakBSD 14,694-module TPU v5e-1 replay queued in Wave 2). Blind 3-mode /lean-audit: 3/3 files (9/9 mode checks) PASS on HasseWeilSpectralBridge, GridThreeBoxClusterGapObstruction, and ProbePremises (after fixing 3 pre-merge defects); 16/16 Rust + 8/8 Wasm soundness tests PASS; 15/15 system mutants + 33/33 real closures PASS; 234/234 forge tests + 84/84 mutants killed; 4/4 new #lab/zeta CIC_0 Wasm closures PASS in hardened kernel.wasm & ndjson_pin --tier zero_axiom; 0/1,783 Lean hygiene violations. [Upgraded to KERNEL_REPLAYED in Wave 2 milestone bsd-w02-weakbsd-kernel-replayed.]",
         "escape_hatches": 0,
         "print_axioms": "HasseWeilSpectralBridge: 6/6 theorems pure CIC_0 (0 axioms, 0 Quot, 0 opaque); GridThreeBoxClusterGapObstruction: 6/6 pure standard Lean CIC ([propext, Classical.choice, Quot.sound], 0 sorryAx); Wave2 module shards: 100% pure standard Lean CIC."
       },
@@ -3852,7 +4007,7 @@
           "module": "PhysProof.Validation.RootGates",
           "severity": "critical",
           "caught_before_merge": true,
-          "rejected_shortcut": "Flat string comparison of dotted Names allowed single-component «Classical.choice» or forged axiom propext : Prop to impersonate Lean standard axioms across kernel.wasm, ndjson_pin.py, and ndjson_signature_gate.py.",
+          "rejected_shortcut": "Flat string comparison of dotted Names allowed single-component \u00abClassical.choice\u00bb or forged axiom propext : Prop to impersonate Lean standard axioms across kernel.wasm, ndjson_pin.py, and ndjson_signature_gate.py.",
           "kernel_fix": "Implemented structural Name segment escaping and exact kernel AST checks for propext, Classical.choice, Quot.sound, and prelude inductives (Eq, Iff, Nonempty, Quot, Quot.mk) plus format.version == 3.1.0 & Lean <= v4.37.x guard across all 3 repos."
         },
         {
@@ -3902,7 +4057,7 @@
     },
     {
       "id": "gut-pci-w6-tauceti-upstream",
-      "short_label": "W6 · 4 TauCeti PRs Staged",
+      "short_label": "W6 \u00b7 4 TauCeti PRs Staged",
       "date_utc": "2026-12-18T18:25:00Z",
       "title": "Wave 6 Clean-Room TauCeti / Physlib / Mathlib4 Upstream Staging (24 Files, 8,752 LOC) & GUT-PCI Synthesis Monograph",
       "summary": "Completed Wave 6 across physproof-forge@726dd7b, PhysProof@8de572f7, and physproof-live: verified out-of-tree export_tauceti_pr.py across 4 closed CC0-1.0 Tier-1 PR slices (24 files, 8,752 LOC, <=899 LOC/file, 0 Apache-2.0 bleed, 15/15 pure-Mathlib module .oleans compiled on Colab Lean v4.37.0), published the GUT-PCI Monograph, and paused at the human PR gate.",
@@ -4039,7 +4194,7 @@
     },
     {
       "id": "gut-pci-w4-e3-e4-bridges",
-      "short_label": "W4 · 92 E3 · 5 B3+E3",
+      "short_label": "W4 \u00b7 92 E3 \u00b7 5 B3+E3",
       "date_utc": "2026-12-18T18:15:00Z",
       "title": "Wave 4 Kernel Unification: 13 Clean-Room Bridges, 92 E3 Modules, 5 Dual B3+E3, B3+E4 Landauer & 72 Axioms",
       "summary": "Landed 13 clean-room Wave 4 Lean 4 modules (WheelerCatalogue, PhysicalConstantsSI, ProbBridge, CanonicalKPlain, WassersteinLandauerBridge, CrossedProductEntropyBridge, SpectralGapTilingBridge, LandauerRawBridge B3+E4, AQFTDHRBridge, QuantumSpinPhaseDiagram & 17 E3 promotions -> 92 E3, 5 B3+E3), retired 2 axioms (74 -> 72), and resolved 8 pre-merge 3-mode /lean-audit catches.",
@@ -4352,7 +4507,7 @@
     },
     {
       "id": "gut-pci-w5-simplex-tours",
-      "short_label": "W5 · PCI Simplex & 5 Tours",
+      "short_label": "W5 \u00b7 PCI Simplex & 5 Tours",
       "date_utc": "2026-12-18T10:34:00Z",
       "title": "Wave 5 Observatory Unification UI: #graph Lens 11 PCI Simplex, 5 Guided Tours, 6 Interactive Dossier v3 Cards & /rlvr-dossiers.jsonl",
       "summary": "Shipped Wave 5 in physproof-live with +0 B cold-boot JS/CSS growth: added 240Hz WebGPU/Canvas2D #graph Lens 11 UNIFICATION coloring 1,810 nodes across the Amber/Cyan/Violet Physics-Computation-Information simplex (/pci-simplex.bin) with white-gold cross-pillar crowns, 5 Guided Unification Tours (40 verified stops), 6 interactive Dossier v3 cards incl. Break-the-Theorem, and CC0-only /rlvr-dossiers.jsonl.",
@@ -4483,7 +4638,7 @@
     },
     {
       "id": "gut-pci-w3-blind-audit",
-      "short_label": "W3 · 100% Blind Audit",
+      "short_label": "W3 \u00b7 100% Blind Audit",
       "date_utc": "2026-12-18T10:32:00Z",
       "title": "Wave 3 Full-Corpus Blind Raw-Source Epistemic Audit: 1,562 / 1,562 Authored Modules Audited & 1,546 Precision Repairs Applied",
       "summary": "Executed 100% full-corpus blind raw-source epistemic auditing across all 1,562 authored theory/control/E4 dossiers via lean-epistemic-auditor on Gemini 4 Carbon (High) across 47 checkpointed cones, inspecting every dossier directly against raw .lean declarations, binders, SPDX provenance, and proof terms, catching and repairing 1,546 scope, binder, sign-convention, and third-party wrapper attribution defects.",
@@ -4588,9 +4743,9 @@
     },
     {
       "id": "gut-pci-w2-dossiers-1752",
-      "short_label": "W2 · 100% Dossiers (1,810)",
+      "short_label": "W2 \u00b7 100% Dossiers (1,810)",
       "date_utc": "2026-12-18T10:30:00Z",
-      "title": "Waves 1–2 Full-Corpus Dossier v3 Synthesis: 54 Graph-Modularity Cones, 1,810 / 1,810 (100%) Modules & Lossless Tuple Wire-Packing",
+      "title": "Waves 1\u20132 Full-Corpus Dossier v3 Synthesis: 54 Graph-Modularity Cones, 1,810 / 1,810 (100%) Modules & Lossless Tuple Wire-Packing",
       "summary": "Synthesized 100% corpus-wide research_v3 dossiers across all 1,810 Observatory modules (1,562 authored theory/control/E4 modules across 47 modularity cones on Gemini 4 Carbon High + 248 deterministic Tier-K kernel_only harnesses across 7 cones), backed by physproof-forge 85%-deterministic pre-packets (154/154 tests PASS) and lossless tuple wire-packing keeping all 20 R2 dossier shards <= 3.55 MB.",
       "commits": {
         "physproof": "30fda82a1e04f33d3ec2f2014ffa9b86454d5c95",
@@ -4655,7 +4810,7 @@
     },
     {
       "id": "gut-pci-w0-gates-headers",
-      "short_label": "W0 · 9 Pillars · 467 DOIs",
+      "short_label": "W0 \u00b7 9 Pillars \u00b7 467 DOIs",
       "date_utc": "2026-12-18T10:28:00Z",
       "title": "Wave 0 GUT-PCI Foundation: 9 Canonical Pillars, Direct sorryAx Carrier Gate, 467 Locked Citations, 20-Gate Verifier & <12 MB Worker PUT",
       "summary": "Landed Wave 0 across PhysProof and physproof-live: published scrubbed DR-20261216-A1C3 audit & 6-Wave Master Plan in Sanctuary, added assert_sorry_thm_carriers_confined (68,623 audited decls), normalized all 102 headlines & 171 PP tags onto 9 <=20-char GUT-PCI pillars, locked 467 citations across all 50 formerly zero-citation subsectors, and deployed 20-gate verify_dossiers.py + <12 MB streaming Worker PUT.",
@@ -4743,9 +4898,9 @@
     },
     {
       "id": "bare-metal-flight-qtest-bbc-112-wasm",
-      "short_label": "112 Wasm · QEMU Flight · QTest BBC",
+      "short_label": "112 Wasm \u00b7 QEMU Flight \u00b7 QTest BBC",
       "date_utc": "2026-12-18T05:45:00Z",
-      "title": "112 Browser Wasm Proofs (#110–#112 Pure CIC_0), Bare-Metal 3-ISA QEMU Flight & Browser RV64IM Wasm CPU, Real 5-Device QEMU QTest BBC (1.31M Cmds), Live --execute Overnight CEGIS/Lyapunov & 5/5 Green CI",
+      "title": "112 Browser Wasm Proofs (#110\u2013#112 Pure CIC_0), Bare-Metal 3-ISA QEMU Flight & Browser RV64IM Wasm CPU, Real 5-Device QEMU QTest BBC (1.31M Cmds), Live --execute Overnight CEGIS/Lyapunov & 5/5 Green CI",
       "summary": "Shipped the complete Physics-to-Bare-Metal vertical loop and autonomous overnight discovery stack across all five repositories with 5/5 GitHub Actions CI green (~0.76 CU total across U2+U3, 0 idle GPUs remaining): (1) upstreamed and triple-verified 3 new Pure-CIC_0 (0 axioms, 0 Quot, 0 opaque) Browser Wasm Proofs (#110 Quadrotor6DCert 16,726 Aff6 leaves 229.5 KiB / 811.8 ms, #111 Symplectic4DCert 763 leaves / 569.8 ms, #112 Lindblad2QCert 1,670 leaves / 842.8 ms) and repaired 398 legacy Gate 12b docstring headers in PhysProof@7754f91c (CI 50232743085 100% GREEN, 0 violations across 1,769 project + 9,095 vendor files); (2) booted bare-metal vm-stage0-flight (41,536 B RV64GC ELF) alongside all 3 Stage-0 ISAs on real QEMU 8.2.2 in verified-metal@b88626c (CI 50231841584 PASS), converging 4D CartPole (V: 66,374->0) and dual-ISA 6D Quadrotor (V: 11,777->0; bypass diverges 419.7x to 5,193,107) while hooking Interleaved BBC Active L* directly into 5 real headless QEMU 8.2.2 devices (1,312,607 live qtest wire cmds, 7,389 bus-master DMA completions, 22/22 LRAT proofs, 3/3 raw QEMU bug-hunts, 0.02 CU); (3) compiled a bare-metal 64-bit RV64IM .pcbm CPU & Stage-0 tamper gate into public/stage0_lrat.wasm (8,072 B raw / 3,438 B Br-11, 0-ULP parity, 1-LSB & dummy-CNF blocked at 0 insns) mounted live in #engine and #control; and (4) armed real --execute mode in the 00:30 DeskPresence overnight sidecar with 3-ISA CEGIS crypto (ChaCha20/Poly1305/P61 -16.7% to -50.0%, 90k checks, 5/5 mutants) + U2 L4 AcrobotHybrid4D (216 energy tiles + 981 Aff4 leaves) & Toffoli3Q6D (17,847 Aff6 leaves, 16/16 zero-axiom Lean theorems, 0.74 CU) in physproof-forge@aace963 (CI 50234226241 4/4 PASS, 223/223 tests, 84/84 guard mutants).",
       "commits": {
         "physproof": "7754f91c93cae360ae7438aa326b6ac33d86f1c2",
@@ -4756,7 +4911,7 @@
       "worker_rev": "0.18.78",
       "audit_verdict": {
         "status": "PASS",
-        "lean_audit": "All 3 new proofs (#110–#112) triple-verified via nanoda_lib 0.4.33 native + 1T Wasm + guards.ndjson_pin --tier zero_axiom (0 axioms, 0 Quot, 0 opaque); PhysProof CI 50232743085 100% GREEN (0 violations across 10,864 files); verified-metal CI 50231841584 PASS; physproof-forge CI 50234226241 4/4 PASS (223/223 tests, 84/84 guard mutants); physproof-live 156/156 tests & 20-Gate PASS",
+        "lean_audit": "All 3 new proofs (#110\u2013#112) triple-verified via nanoda_lib 0.4.33 native + 1T Wasm + guards.ndjson_pin --tier zero_axiom (0 axioms, 0 Quot, 0 opaque); PhysProof CI 50232743085 100% GREEN (0 violations across 10,864 files); verified-metal CI 50231841584 PASS; physproof-forge CI 50234226241 4/4 PASS (223/223 tests, 84/84 guard mutants); physproof-live 156/156 tests & 20-Gate PASS",
         "escape_hatches": 0,
         "print_axioms": "Quadrotor6DCert, Symplectic4DCert, Lindblad2QCert, AcrobotHybrid4DCert, and Toffoli3Q6DCert: does not depend on any axioms (0 Lean.ofReduceBool, 0 sorryAx)"
       },
@@ -4866,7 +5021,7 @@
           "severity": "high",
           "caught_before_merge": true,
           "rejected_shortcut": "Leaving PhysProof PR Hygiene CI red from 398 pre-existing em-dash docstring formatting violations or touching proof terms/immutable pins during cleanup.",
-          "kernel_fix": "Applied strictly comment-only /-! header fixes verified via strip_lean_comments token-identity check (0 non-comment token diffs) and rsi_guard verify-pin (4/4 PASS), turning PhysProof CI 50232743085 100% GREEN alongside Pure-CIC_0 Proofs #110–#112."
+          "kernel_fix": "Applied strictly comment-only /-! header fixes verified via strip_lean_comments token-identity check (0 non-comment token diffs) and rsi_guard verify-pin (4/4 PASS), turning PhysProof CI 50232743085 100% GREEN alongside Pure-CIC_0 Proofs #110\u2013#112."
         },
         {
           "id": "BM112-AUDIT-04",
@@ -4881,10 +5036,10 @@
     },
     {
       "id": "tri-ultra-phase2-109-wasm-3isa-e4",
-      "short_label": "109 Wasm · 7/7 E4 · 3-ISA",
+      "short_label": "109 Wasm \u00b7 7/7 E4 \u00b7 3-ISA",
       "date_utc": "2026-12-17T23:05:00Z",
-      "title": "109 Browser Wasm Proofs (#104–#109 Pure CIC_0), 7/7 E4 Raw-Data Certs, 3-ISA x86_64/BBC/100k Fuzzing, 6D/Symplectic/2-Qubit Control & 568-Obs FP64 Charm-Loop Resolution",
-      "summary": "Shipped the full Tri-Ultra Phase 2 wave across all four companion repositories (~1.33 CU total, 0 idle GPUs remaining, DeskPresence-gated 00:30 overnight sidecar armed on V:): (1) published 6 new pure-CIC_0 (0 axioms, 0 Quot, 0 opaque) Browser Wasm Proofs (#104–#109, 37–480 ms nanoda_lib 0.4.33) spanning 4D CartPole Aff4 (#104), Landauer (#105), AlphaRecoil (#106), NeutrinoOscillationPoisson (#107), Storz 30m superconducting Bell (#108, completing 7/7 E4 in PhysProof@335e1ce4), and live rustc 1.100.1 RV64GC translation validation of stage0-lrat-check (#109, 35 insns, 0 branches) plus SOC-012 pp_ct_mul_ctrl & -31.0% CEGIS Stage-3 ROM splice in physproof-system@e687e89e; (2) certified 19,159/19,159 exact integer AffN leaves on U2 L4 (1.13 CU) across 6D Planar Quadrotor (16,726 leaves), 4D Symplectic Stormer-Verlet (763), and 2-Qubit Lindblad (1,670) lowered to 6 dual-ISA .pcbm binaries + 18/18 zero-axiom Lean v4.36.0 theorems; (3) ran strict-FP64 568-obs smelli + CLASS v3.4.5.0 charm-loop profiling on U1 (<0.15 CU, 2.51e8x FP32 breakdown proved, Delta N_eff <= 0.2973 at 95% CL, honest HOLD on heavy Z', plus 20/20 zero-Mathlib PhysProof v4.37.0 sandbox PASS) in physproof-forge@7154c64e (208/208 tests, 80/80 guard mutants); and (4) reached full 3-ISA parity (crates/vm-isa-x86_64 EPT/VT-d/CMOV/LFENCE, 454 B .pcbm, 8/8 mutants), Interleaved BBC Active L* across 4 device twins (4/4 mutants), and 100,000/100,000 QF_ABV vs Z3 5.5.0 + 1,000,000 3-ISA CDCL + 100,000 BBC walks (0 disagreements, 0.05 CU) in verified-metal@3300a1f3.",
+      "title": "109 Browser Wasm Proofs (#104\u2013#109 Pure CIC_0), 7/7 E4 Raw-Data Certs, 3-ISA x86_64/BBC/100k Fuzzing, 6D/Symplectic/2-Qubit Control & 568-Obs FP64 Charm-Loop Resolution",
+      "summary": "Shipped the full Tri-Ultra Phase 2 wave across all four companion repositories (~1.33 CU total, 0 idle GPUs remaining, DeskPresence-gated 00:30 overnight sidecar armed on V:): (1) published 6 new pure-CIC_0 (0 axioms, 0 Quot, 0 opaque) Browser Wasm Proofs (#104\u2013#109, 37\u2013480 ms nanoda_lib 0.4.33) spanning 4D CartPole Aff4 (#104), Landauer (#105), AlphaRecoil (#106), NeutrinoOscillationPoisson (#107), Storz 30m superconducting Bell (#108, completing 7/7 E4 in PhysProof@335e1ce4), and live rustc 1.100.1 RV64GC translation validation of stage0-lrat-check (#109, 35 insns, 0 branches) plus SOC-012 pp_ct_mul_ctrl & -31.0% CEGIS Stage-3 ROM splice in physproof-system@e687e89e; (2) certified 19,159/19,159 exact integer AffN leaves on U2 L4 (1.13 CU) across 6D Planar Quadrotor (16,726 leaves), 4D Symplectic Stormer-Verlet (763), and 2-Qubit Lindblad (1,670) lowered to 6 dual-ISA .pcbm binaries + 18/18 zero-axiom Lean v4.36.0 theorems; (3) ran strict-FP64 568-obs smelli + CLASS v3.4.5.0 charm-loop profiling on U1 (<0.15 CU, 2.51e8x FP32 breakdown proved, Delta N_eff <= 0.2973 at 95% CL, honest HOLD on heavy Z', plus 20/20 zero-Mathlib PhysProof v4.37.0 sandbox PASS) in physproof-forge@7154c64e (208/208 tests, 80/80 guard mutants); and (4) reached full 3-ISA parity (crates/vm-isa-x86_64 EPT/VT-d/CMOV/LFENCE, 454 B .pcbm, 8/8 mutants), Interleaved BBC Active L* across 4 device twins (4/4 mutants), and 100,000/100,000 QF_ABV vs Z3 5.5.0 + 1,000,000 3-ISA CDCL + 100,000 BBC walks (0 disagreements, 0.05 CU) in verified-metal@3300a1f3.",
       "commits": {
         "physproof": "335e1ce4393ff1c6262c0fd386f974f8f6a39de5",
         "physproof_system": "e687e89e43660ac355836434780189e4704f03b9",
@@ -4894,7 +5049,7 @@
       "worker_rev": "0.18.76",
       "audit_verdict": {
         "status": "PASS",
-        "lean_audit": "All 6 new proofs (#104–#109) verified in nanoda_lib 0.4.33 Wasm + guards.ndjson_pin --tier zero_axiom (0 axioms, 0 Quot, 0 opaque); PhysProof 9/9 root linters & rsi_guard PASS; physproof-system 3/3 CI pipelines PASS; physproof-forge 208/208 tests & 80/80 guard mutants killed; verified-metal 3-ISA CI 50171909592 PASS",
+        "lean_audit": "All 6 new proofs (#104\u2013#109) verified in nanoda_lib 0.4.33 Wasm + guards.ndjson_pin --tier zero_axiom (0 axioms, 0 Quot, 0 opaque); PhysProof 9/9 root linters & rsi_guard PASS; physproof-system 3/3 CI pipelines PASS; physproof-forge 208/208 tests & 80/80 guard mutants killed; verified-metal 3-ISA CI 50171909592 PASS",
         "escape_hatches": 0,
         "print_axioms": "CartPole4DCert, LandauerRawTrajectoryCert, AlphaRecoilTabletopCert, NeutrinoOscillationPoissonCert, StorzSuperconductingBellCert, and Stage0LratValidation: does not depend on any axioms (0 Lean.ofReduceBool, 0 sorryAx)"
       },
@@ -5019,7 +5174,7 @@
     },
     {
       "id": "tri-ultra-lrat0-103-wasm",
-      "short_label": "103 Wasm · Lrat0 · Dual-ISA",
+      "short_label": "103 Wasm \u00b7 Lrat0 \u00b7 Dual-ISA",
       "date_utc": "2026-12-17T19:20:00Z",
       "title": "Browser Wasm Proof #103 (Pure-CIC_0 Lrat0), Dual-ISA Verified Metal, 4D CartPole .pcbm & Tri-Ultra 0.35-CU Parallel Discovery",
       "summary": "Shipped all four parallel Tri-Ultra (U1+U2+U3) & Verified Metal tracks for 0.35 CU combined with 0 idle GPUs remaining: (1) certified PhysProofSoC.Lrat0 (289 decls, pure CIC_0 / 0 axioms / 0 Quot, 4/4 LRAT mutants L1..L4 killed) in physproof-system@c1c95f62 and published it live on R2 as Browser Wasm Proof #103 (161.5 KiB gz, 69.8 ms nanoda_lib 0.4.33); (2) closed arXiv:2611.28704 VMP1 dummy-CNF forgery across both RV64GC (270 B) and AArch64 EL2 (vm-isa-aarch64, 278 B .pcbm) in verified-metal@5d88aa3e and verified 10,000/10,000 metal-smt vs Z3 5.5.0 QF_ABV formulas on U3 (0 disagreements, 3,754/3,754 LRAT / 61.1M steps, 30,000 Trace2FSM walks); (3) synthesized nonlinear 4D CartPole Q4.11 Polytope CROWN on U2 L4 (0.28 CU, 2,199/2,199 exact integer Aff4 leaves, 1-LSB & u=0 rejected, Lean v4.36.0 exit 0) lowered to a 242-insn (1,106 B) RV64IM .pcbm payload (256/256 bit-exact); and (4) ran strict IEEE-754 JAX_ENABLE_X64=1 BlackJAX 12k NUTS + differentiable IPM-BOED (Belle II Q_5 #1, EIG 2.02 nats) + 2 zero-axiom E4 Lean certs (Landauer & AlphaRecoil) on U1 (<0.02 CU) in physproof-forge@99ec6c0e (184/184 tests, 77/77 guard mutants).",
@@ -5153,10 +5308,10 @@
     },
     {
       "id": "zero-native-decide-102-wasm",
-      "short_label": "0 !ND · 102 Wasm",
+      "short_label": "0 !ND \u00b7 102 Wasm",
       "date_utc": "2026-12-16T20:55:00Z",
-      "title": "Zero native_decide (24→0), 5 Retired Frontier Axioms (79→74), unusedPhysicsHyp (28→7), PP-0230..PP-0232 Upgrades & 102 Browser Wasm Closures",
-      "summary": "Hit three landmark Trust Surface milestones in parallel on PhysProof@9fe6ad2c: (1) burned down ALL 24 remaining native_decide calls across GapCorrectness*.lean to 0 via pure-kernel symbolic BF execution (0 Lean.ofReduceBool, 0 Lean.trustCompiler, ratcheted permanently to <=0); (2) genuinely retired 5 frontier axioms (79→74 live: Elitzur, Pati-Salam Spin(6)/Spin(4)/Spin(10), Poisson sprinkling, Myrheim-Meyer dimension, Casini relative-entropy Bekenstein) with dual-polar witnesses while blind /lean-audit caught and blocked 5 vacuous parametric-predicate retirements; (3) honestly burned down unusedPhysicsHyp 28→7 across 67,034 audited decls (0 new _-silences); and (4) landed PP-0230..PP-0232 (2D GOE Gaussian pushforward + unit mean spacing, complete 15D so(4,2) brackets/Jacobi + 4D Polchinski virial improvement, Bishop-Reppy 1978 DirectPriorFree E3 BKT jump pushing Omnibus 261→262 & headlines 98→101 / 57 whole) plus 6 new mobile_instant nanoda_lib Wasm closures crossing 100+ proofs (96→102).",
+      "title": "Zero native_decide (24\u21920), 5 Retired Frontier Axioms (79\u219274), unusedPhysicsHyp (28\u21927), PP-0230..PP-0232 Upgrades & 102 Browser Wasm Closures",
+      "summary": "Hit three landmark Trust Surface milestones in parallel on PhysProof@9fe6ad2c: (1) burned down ALL 24 remaining native_decide calls across GapCorrectness*.lean to 0 via pure-kernel symbolic BF execution (0 Lean.ofReduceBool, 0 Lean.trustCompiler, ratcheted permanently to <=0); (2) genuinely retired 5 frontier axioms (79\u219274 live: Elitzur, Pati-Salam Spin(6)/Spin(4)/Spin(10), Poisson sprinkling, Myrheim-Meyer dimension, Casini relative-entropy Bekenstein) with dual-polar witnesses while blind /lean-audit caught and blocked 5 vacuous parametric-predicate retirements; (3) honestly burned down unusedPhysicsHyp 28\u21927 across 67,034 audited decls (0 new _-silences); and (4) landed PP-0230..PP-0232 (2D GOE Gaussian pushforward + unit mean spacing, complete 15D so(4,2) brackets/Jacobi + 4D Polchinski virial improvement, Bishop-Reppy 1978 DirectPriorFree E3 BKT jump pushing Omnibus 261\u2192262 & headlines 98\u2192101 / 57 whole) plus 6 new mobile_instant nanoda_lib Wasm closures crossing 100+ proofs (96\u2192102).",
       "commits": {
         "physproof": "9fe6ad2cc73f2d5747c3d35aa9ea631a73d70241",
         "physproof_system": "682b4b7d69dbb1bf9775f010aac2642d56edc1eb",
@@ -5285,8 +5440,8 @@
           "module": "PhysProof.Geometry.FiberBundle.Connection",
           "severity": "critical",
           "caught_before_merge": true,
-          "rejected_shortcut": "Retiring LieAlgValued{1,2}FormIsSmooth, IsGloballyHyperbolicP, CausallyConvexM, and PreservesOrientationM by rewriting them as universal conditionals while preserving placeholder : ∀ x, P x over untyped carriers, making P hold vacuously on discontinuous Heaviside forms, compact S¹, punctured Minkowski, and t ↦ -t.",
-          "kernel_fix": "Honestly reverted all 5 parametric predicates back to explicit quarantined axioms (79→74 live axioms), retaining exclusively the 5 genuinely non-vacuous nullary retirements (Elitzur, Pati-Salam, Poisson Sprinkling, Myrheim-Meyer, Casini) backed by dual-polar positive and negative controls."
+          "rejected_shortcut": "Retiring LieAlgValued{1,2}FormIsSmooth, IsGloballyHyperbolicP, CausallyConvexM, and PreservesOrientationM by rewriting them as universal conditionals while preserving placeholder : \u2200 x, P x over untyped carriers, making P hold vacuously on discontinuous Heaviside forms, compact S\u00b9, punctured Minkowski, and t \u21a6 -t.",
+          "kernel_fix": "Honestly reverted all 5 parametric predicates back to explicit quarantined axioms (79\u219274 live axioms), retaining exclusively the 5 genuinely non-vacuous nullary retirements (Elitzur, Pati-Salam, Poisson Sprinkling, Myrheim-Meyer, Casini) backed by dual-polar positive and negative controls."
         },
         {
           "id": "ZND102-AUDIT-02",
@@ -5304,25 +5459,25 @@
           "severity": "high",
           "caught_before_merge": true,
           "rejected_shortcut": "Silencing unused physical hypotheses with _ or leaving yangMillsAction_gauge_invariant carrying a dead sign-contradictory hAdDeriv premise alongside weak conclusions in BornRuleFromBits, WickRotation, and BekensteinBound.",
-          "kernel_fix": "Dropped the contradictory/redundant premises (strictly strengthening 13 theorems) and strengthened the 4 weak conclusions so hφ/hgap/hR/hE are genuinely exercised, burning unusedPhysicsHyp 28→7 with 0 bytes added to Linter.lean pin lists."
+          "kernel_fix": "Dropped the contradictory/redundant premises (strictly strengthening 13 theorems) and strengthened the 4 weak conclusions so h\u03c6/hgap/hR/hE are genuinely exercised, burning unusedPhysicsHyp 28\u21927 with 0 bytes added to Linter.lean pin lists."
         },
         {
           "id": "ZND102-AUDIT-04",
-          "title": "Caught 0.3 ppm ⁴He isotope-mass mismatch and stale literal in BKTBishopReppyTest proof body",
+          "title": "Caught 0.3 ppm \u2074He isotope-mass mismatch and stale literal in BKTBishopReppyTest proof body",
           "module": "PhysProof.Validation.CondensedMatter.BKTBishopReppyTest",
           "severity": "medium",
           "caught_before_merge": true,
-          "rejected_shortcut": "Using natural-He atomic mass 6.646477e-27 kg instead of AME2020/CODATA ⁴He isotope mass 6.6464791e-27 kg matching BKTUniversalJump.mHe4, and initially leaving 5 hardcoded literals inside bkt_nelson_kosterlitz_jump_si_bounds.",
+          "rejected_shortcut": "Using natural-He atomic mass 6.646477e-27 kg instead of AME2020/CODATA \u2074He isotope mass 6.6464791e-27 kg matching BKTUniversalJump.mHe4, and initially leaving 5 hardcoded literals inside bkt_nelson_kosterlitz_jump_si_bounds.",
           "kernel_fix": "Harmonized he4AtomMassSI and all 5 proof-body literals to 66464791 / 10^34 kg matching BKTUniversalJump.mHe4 verbatim, verified (3.490e-8, 3.492e-8) kg m^-2 K^-1 (<0.3% from Bishop-Reppy 1978), and confirmed both factor-of-2 negative controls formally falsified."
         }
       ]
     },
     {
       "id": "all4-unification-wasm-hardening",
-      "short_label": "All-4 · 96 Wasm",
+      "short_label": "All-4 \u00b7 96 Wasm",
       "date_utc": "2026-12-16T11:36:00Z",
-      "title": "All-4 Post-Unification Tracks: 10 New nanoda_lib Wasm Closures (86→96), 6 OAIMath↔Omnibus Couplings, Clean-Room CC0-1.0 BKT/GOE/Kerr/Scale4D + Rellich (PP-0225..PP-0229), & TCB Meta-Gate Hardening",
-      "summary": "Executed all 4 post-unification tracks in parallel on top of PhysProof@577bb074: (1) exported, dual-verified (nanoda_lib 0.4.33 + ndjson_pin), and published 10 compact browser Wasm closures (86→96: 57 PhysProof + 39 system, all <17 MiB gz); (2) wired 6 genuine cross-domain OAIMath↔Omnibus/Unified/Empirical couplings (Holevo GAD, arbitrary-t/r Bosonic EPNI/HOM, Random 3-SAT n=60 + supercritical threshold, universal IsMaterialFlow forced 3D Navier-Stokes ↔ KernelDecision, Laughlin V1 FQHE ↔ ν=1/3, computable α_3); (3) proved 4 clean-room CC0-1.0 NO_LEAN physics modules (BKT, GOE RMT, Kerr SCC blue-shift, 4D scale-to-conformal + 15D so(4,2)) plus PP-0229 whole-grade Euclidean Rellich-Kondrachov adapter; and (4) hardened LiveAxiomInventory (.olean.private native-axiom scan + transitive sorryAx/compiler-trust DAG + isModule guard across all 3 shards), ProbePremises, and TagRegistry 0F5X witnesses. Verified across 44,665/44,665 Lake jobs (0 errors across all 9 root linters), 0 hygiene violations, 15/15 offline dossier gates, and unanimous 3/3 blind /lean-audit PASS after fixing 5 real pre-merge catches.",
+      "title": "All-4 Post-Unification Tracks: 10 New nanoda_lib Wasm Closures (86\u219296), 6 OAIMath\u2194Omnibus Couplings, Clean-Room CC0-1.0 BKT/GOE/Kerr/Scale4D + Rellich (PP-0225..PP-0229), & TCB Meta-Gate Hardening",
+      "summary": "Executed all 4 post-unification tracks in parallel on top of PhysProof@577bb074: (1) exported, dual-verified (nanoda_lib 0.4.33 + ndjson_pin), and published 10 compact browser Wasm closures (86\u219296: 57 PhysProof + 39 system, all <17 MiB gz); (2) wired 6 genuine cross-domain OAIMath\u2194Omnibus/Unified/Empirical couplings (Holevo GAD, arbitrary-t/r Bosonic EPNI/HOM, Random 3-SAT n=60 + supercritical threshold, universal IsMaterialFlow forced 3D Navier-Stokes \u2194 KernelDecision, Laughlin V1 FQHE \u2194 \u03bd=1/3, computable \u03b1_3); (3) proved 4 clean-room CC0-1.0 NO_LEAN physics modules (BKT, GOE RMT, Kerr SCC blue-shift, 4D scale-to-conformal + 15D so(4,2)) plus PP-0229 whole-grade Euclidean Rellich-Kondrachov adapter; and (4) hardened LiveAxiomInventory (.olean.private native-axiom scan + transitive sorryAx/compiler-trust DAG + isModule guard across all 3 shards), ProbePremises, and TagRegistry 0F5X witnesses. Verified across 44,665/44,665 Lake jobs (0 errors across all 9 root linters), 0 hygiene violations, 15/15 offline dossier gates, and unanimous 3/3 blind /lean-audit PASS after fixing 5 real pre-merge catches.",
       "commits": {
         "physproof": "0cfbae360d1b2c2b2ea6a746f4b0d0e2bb79b9f0",
         "physproof_system": "682b4b7d69dbb1bf9775f010aac2642d56edc1eb",
@@ -5412,7 +5567,7 @@
       "links": [
         {
           "kind": "verify",
-          "label": "Verify 4D Scale→Conformal (PP-0228, 5.6s)",
+          "label": "Verify 4D Scale\u2192Conformal (PP-0228, 5.6s)",
           "target": "scale_conformal_4d"
         },
         {
@@ -5432,7 +5587,7 @@
         },
         {
           "kind": "article",
-          "label": "Read Unification Audit & All-4 Addendum (DR-E0D7 §8.4)",
+          "label": "Read Unification Audit & All-4 Addendum (DR-E0D7 \u00a78.4)",
           "repo": "physproof",
           "target": "docs/research/DR-20261215-E0D7_openai_math_physproof_unification_audit.md"
         }
@@ -5445,7 +5600,7 @@
           "severity": "critical",
           "caught_before_merge": true,
           "rejected_shortcut": "Stating kt_rg_hyperbola_invariant on global R where finite-time blowup collapses nontrivial solutions onto the fixed line y = 0.",
-          "kernel_fix": "Scoped the first integral to arbitrary compact intervals [a, b] and half-lines [0, ∞), proved an explicit non-trivial y(0) > 0 superfluid trajectory (ktSuperfluidX, ktSuperfluidY), and exported bkt_superfluid_nontrivial to nanoda_lib Wasm."
+          "kernel_fix": "Scoped the first integral to arbitrary compact intervals [a, b] and half-lines [0, \u221e), proved an explicit non-trivial y(0) > 0 superfluid trajectory (ktSuperfluidX, ktSuperfluidY), and exported bkt_superfluid_nontrivial to nanoda_lib Wasm."
         },
         {
           "id": "ALL4-AUDIT-02",
@@ -5463,7 +5618,7 @@
           "severity": "critical",
           "caught_before_merge": true,
           "rejected_shortcut": "Weakening digital_physics_continuum_fluid_bootstrap to drop universal IsMaterialFlow Navier-Stokes linkage and allow a trivial zero-velocity witness.",
-          "kernel_fix": "Restored full universal forced 3D Navier-Stokes IsMaterialFlow simulation (∀ M w) coupled simultaneously to the KernelDecision specialization on the shared (U, f₀, f₁, X, repeated) fluid-machine datum."
+          "kernel_fix": "Restored full universal forced 3D Navier-Stokes IsMaterialFlow simulation (\u2200 M w) coupled simultaneously to the KernelDecision specialization on the shared (U, f\u2080, f\u2081, X, repeated) fluid-machine datum."
         },
         {
           "id": "ALL4-AUDIT-04",
@@ -5472,16 +5627,16 @@
           "severity": "high",
           "caught_before_merge": true,
           "rejected_shortcut": "Using algebraic product-rule proxies instead of real HasDerivAt/1-jet divergence identities, omitting Kerr extremal collapse & outer-area bridge, and citing an off-by-one Wigner 1958 Annals DOI (10.2307/1970079).",
-          "kernel_fix": "Proved full HasDerivAt & 1-jet divergence identities plus 15D so(4,2) brackets, added explicit EM & Λ witnesses (0F5X), proved Kerr extremal collapse and Ansorg-Hennig area product, and corrected Wigner (1958) to Crossref-verified DOI 10.2307/1970008."
+          "kernel_fix": "Proved full HasDerivAt & 1-jet divergence identities plus 15D so(4,2) brackets, added explicit EM & \u039b witnesses (0F5X), proved Kerr extremal collapse and Ansorg-Hennig area product, and corrected Wigner (1958) to Crossref-verified DOI 10.2307/1970008."
         },
         {
           "id": "ALL4-AUDIT-05",
-          "title": "Upgraded Track 2 OAIMath↔Omnibus couplings from weak arithmetic wrappers to full structural bridges",
+          "title": "Upgraded Track 2 OAIMath\u2194Omnibus couplings from weak arithmetic wrappers to full structural bridges",
           "module": "PhysProof.Validation.Unified",
           "severity": "high",
           "caught_before_merge": true,
-          "rejected_shortcut": "Fixing beam-splitter transmissivity to t=r=1/√2 or stating SAT/Laughlin bridges without binding the actual OAIMath threshold (limitingCenter 3 ≤ 26/5) and microscopic sectorHamiltonian (3*(N-1)) N.",
-          "kernel_fix": "Generalized hom_photon_number_unified_certificate to arbitrary t²+r²=1, coupled SATHardnessTest to limitingCenter 3 ≤ 26/5 + n=60 witness + supercritical 5.5/7, and bound LaughlinFQHEBridge directly to sectorHamiltonian (3*(N-1)) N ↔ ν(N)=1/3 pumpedCharge."
+          "rejected_shortcut": "Fixing beam-splitter transmissivity to t=r=1/\u221a2 or stating SAT/Laughlin bridges without binding the actual OAIMath threshold (limitingCenter 3 \u2264 26/5) and microscopic sectorHamiltonian (3*(N-1)) N.",
+          "kernel_fix": "Generalized hom_photon_number_unified_certificate to arbitrary t\u00b2+r\u00b2=1, coupled SATHardnessTest to limitingCenter 3 \u2264 26/5 + n=60 witness + supercritical 5.5/7, and bound LaughlinFQHEBridge directly to sectorHamiltonian (3*(N-1)) N \u2194 \u03bd(N)=1/3 pumpedCharge."
         }
       ]
     },
@@ -5698,10 +5853,10 @@
     },
     {
       "id": "dr-97b8-cell-probe-thermo",
-      "short_label": "DR-97B8 · CIC₀",
+      "short_label": "DR-97B8 \u00b7 CIC\u2080",
       "date_utc": "2026-12-16T06:30:00Z",
       "title": "Clean-Room CIC_0 Cell-Probe Micro-Kernel (39.8 KiB / 29ms), Space-Bounded Landauer/LHL Bridges & Parametric Witnesses (PP-0210..PP-0211)",
-      "summary": "Proved 55 clean-room CC0-1.0 theorems synthesizing cell-probe dictionary lower bounds with physical thermodynamics & hardware crypto: zero-axiom CellProbeCleanRoom0 (cell_probe_cic0: 39.8 KiB gz, 29.0 ms in nanoda_lib Wasm), SpaceBoundedCellProbeThermo (Landauer lane-reset vs 0-heat swap, Nernst+Fano vs Bennett tape, wcMac61/wcCompress LHL, Φ<399 / RV64 ≤16/3), paired not_verified scope clauses, and parametric regime witnesses.",
+      "summary": "Proved 55 clean-room CC0-1.0 theorems synthesizing cell-probe dictionary lower bounds with physical thermodynamics & hardware crypto: zero-axiom CellProbeCleanRoom0 (cell_probe_cic0: 39.8 KiB gz, 29.0 ms in nanoda_lib Wasm), SpaceBoundedCellProbeThermo (Landauer lane-reset vs 0-heat swap, Nernst+Fano vs Bennett tape, wcMac61/wcCompress LHL, \u03a6<399 / RV64 \u226416/3), paired not_verified scope clauses, and parametric regime witnesses.",
       "commits": {
         "physproof": "7cc3295a8b0570a5cd900c8f9210c1f76671e616",
         "physproof_system": "682b4b7d69dbb1bf9775f010aac2642d56edc1eb",
@@ -5807,8 +5962,8 @@
           "module": "PhysProof.Foundations.InformationThermodynamics.SpaceBoundedCellProbeThermo",
           "severity": "critical",
           "caught_before_merge": true,
-          "rejected_shortcut": "Assuming exact zero output entropy S(ρ'_S) = 0 after unitary joint evolution from a full-support thermal bath, which is impossible on finite-dimensional baths and makes the theorem vacuously true.",
-          "kernel_fix": "Proved the explicit Nernst impossibility theorem space_capped_exact_confinement_impossible_finite_bath and replaced the heat bound with a non-vacuous ε-approximate Fano–Reeb–Wolf floor (0 < ε ≤ 1/2) plus constructive positive-heat witness."
+          "rejected_shortcut": "Assuming exact zero output entropy S(\u03c1'_S) = 0 after unitary joint evolution from a full-support thermal bath, which is impossible on finite-dimensional baths and makes the theorem vacuously true.",
+          "kernel_fix": "Proved the explicit Nernst impossibility theorem space_capped_exact_confinement_impossible_finite_bath and replaced the heat bound with a non-vacuous \u03b5-approximate Fano\u2013Reeb\u2013Wolf floor (0 < \u03b5 \u2264 1/2) plus constructive positive-heat witness."
         },
         {
           "id": "DR97B8-AUDIT-02",
@@ -5826,11 +5981,11 @@
           "severity": "high",
           "caught_before_merge": true,
           "rejected_shortcut": "Using Equiv.refl as the zero-heat reversible comparator against space-capped history erasure, which trivially has zero heat without modeling Bennett's history-tape deferral.",
-          "kernel_fix": "Defined the coupled multi-step XOR history-tape involution bennettTapeBijection on the exact shared state space α × (Fin T → BitReg m) and proved bathHeat(Bennett) = 0 < bathHeat(U) side-by-side."
+          "kernel_fix": "Defined the coupled multi-step XOR history-tape involution bennettTapeBijection on the exact shared state space \u03b1 \u00d7 (Fin T \u2192 BitReg m) and proved bathHeat(Bennett) = 0 < bathHeat(U) side-by-side."
         },
         {
           "id": "DR97B8-AUDIT-04",
-          "title": "Bridged ReadDepthLe0 1 → OneProbeScheme0 and scoped PP-0210 honestly to unit per-flip cell mutations",
+          "title": "Bridged ReadDepthLe0 1 \u2192 OneProbeScheme0 and scoped PP-0210 honestly to unit per-flip cell mutations",
           "module": "PhysProof.Foundations.Complexity.CellProbeCleanRoom0",
           "severity": "medium",
           "caught_before_merge": true,
@@ -5844,7 +5999,7 @@
       "short_label": "Phase 4",
       "date_utc": "2026-12-07T19:39:40Z",
       "title": "Dual B3+E3 SourceCoding, BusyBeaver B3 Horizon (PP-0029), Funnel B E3 Closures & Trust Ratchet",
-      "summary": "Closed Bridge 3 (BusyBeaverHardwareBridge PP-0029, expanding SiliconScopeLedger to 18 edges), promoted SourceCoding to our second Dual B3+E3 crown via Duda 2013 rANS redundancy witnesses, discharged 3 Wave 1 Funnel B empirical dossiers (70 E3 modules / 2,506 witnesses), lowered unusedPhysicsHyp 21→20 via infinite-dim HilbertSchmidt, and eliminated the last Validation/ 404 DOI.",
+      "summary": "Closed Bridge 3 (BusyBeaverHardwareBridge PP-0029, expanding SiliconScopeLedger to 18 edges), promoted SourceCoding to our second Dual B3+E3 crown via Duda 2013 rANS redundancy witnesses, discharged 3 Wave 1 Funnel B empirical dossiers (70 E3 modules / 2,506 witnesses), lowered unusedPhysicsHyp 21\u219220 via infinite-dim HilbertSchmidt, and eliminated the last Validation/ 404 DOI.",
       "commits": {
         "physproof": "a661e7cc78b48d186b4b1207ba15151775fac19b",
         "physproof_system": "30179026e8d45517bd521cf8b9efb151de404527",
@@ -5952,7 +6107,7 @@
           "from_b": "B0",
           "to_e": "E0",
           "to_b": "B3",
-          "note": "New kernel bridge proving 4·2^B RV64I U-mode RTL horizon, BBFuelSize dominance (PP-0137), and tight 3-bit witness (PP-0138)."
+          "note": "New kernel bridge proving 4\u00b72^B RV64I U-mode RTL horizon, BBFuelSize dominance (PP-0137), and tight 3-bit witness (PP-0138)."
         },
         {
           "module": "PhysProof.Physics.Quantum.PageWoottersTwoTimeInstrument",
@@ -5960,7 +6115,7 @@
           "from_b": "B0",
           "to_e": "E3",
           "to_b": "B0",
-          "note": "Closed via 3 dimensionless HV/VV Michelson contrast & Lüders visibility-deficit witnesses against Moreva 2014."
+          "note": "Closed via 3 dimensionless HV/VV Michelson contrast & L\u00fcders visibility-deficit witnesses against Moreva 2014."
         },
         {
           "module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerDephasing",
@@ -5991,21 +6146,21 @@
         },
         {
           "id": "P4-AUDIT-02",
-          "title": "Caught dropped kraftAdmissible ℓ quantifier in SourceCoding E3 draft",
+          "title": "Caught dropped kraftAdmissible \u2113 quantifier in SourceCoding E3 draft",
           "module": "PhysProof.Foundations.InformationTheory.SourceCoding",
           "severity": "high",
           "caught_before_merge": true,
-          "rejected_shortcut": "Proving an unconstrained length-gap bound without requiring kraftAdmissible ℓ, which would allow invalid prefix-violating code lengths to trivially clear the empirical threshold.",
-          "kernel_fix": "Retained the explicit kraftAdmissible ℓ hypothesis and proved exact unit-matched bits/symbol redundancy theorems contrasting non-dyadic uniformDist (Fin 3) (> Duda rANS) against dyadic robotNew (= 0 < Duda rANS)."
+          "rejected_shortcut": "Proving an unconstrained length-gap bound without requiring kraftAdmissible \u2113, which would allow invalid prefix-violating code lengths to trivially clear the empirical threshold.",
+          "kernel_fix": "Retained the explicit kraftAdmissible \u2113 hypothesis and proved exact unit-matched bits/symbol redundancy theorems contrasting non-dyadic uniformDist (Fin 3) (> Duda rANS) against dyadic robotNew (= 0 < Duda rANS)."
         },
         {
           "id": "P4-AUDIT-03",
-          "title": "Rejected raw conditional probability as optical visibility in Page–Wootters",
+          "title": "Rejected raw conditional probability as optical visibility in Page\u2013Wootters",
           "module": "PhysProof.Physics.Quantum.PageWoottersTwoTimeInstrument",
           "severity": "high",
           "caught_before_merge": true,
           "rejected_shortcut": "Equating a raw conditional outcome probability directly to Moreva 2014's interferometric visibility band without computing dimensionless fringe contrast.",
-          "kernel_fix": "Replaced raw probability comparisons with exact dimensionless HV/VV Michelson contrast and Lüders projective visibility-deficit theorems coupled to moreva_2014_external_visibility."
+          "kernel_fix": "Replaced raw probability comparisons with exact dimensionless HV/VV Michelson contrast and L\u00fcders projective visibility-deficit theorems coupled to moreva_2014_external_visibility."
         }
       ]
     },
@@ -6013,8 +6168,8 @@
       "id": "phase-3",
       "short_label": "Phase 3",
       "date_utc": "2026-12-07T09:37:21Z",
-      "title": "Kernel-Checked L6 ↔ L2/L3 Landauer & ITS-Crypto Bridges (PP-0027, PP-0028)",
-      "summary": "Pinned PhysProofISA and PhysProofSoC directly inside PhysProof and proved 54 pure-kernel bridge theorems connecting LandauerErasure to LandauerTile CSR 0xBC0 (PP-0027) and SourceCoding to ItsCrypto OTP/wcMac61 (PP-0028), expanding SiliconScopeLedger from 13→16 B3 edges and whole headlines 5→7.",
+      "title": "Kernel-Checked L6 \u2194 L2/L3 Landauer & ITS-Crypto Bridges (PP-0027, PP-0028)",
+      "summary": "Pinned PhysProofISA and PhysProofSoC directly inside PhysProof and proved 54 pure-kernel bridge theorems connecting LandauerErasure to LandauerTile CSR 0xBC0 (PP-0027) and SourceCoding to ItsCrypto OTP/wcMac61 (PP-0028), expanding SiliconScopeLedger from 13\u219216 B3 edges and whole headlines 5\u21927.",
       "commits": {
         "physproof": "2149dccc05279a2729bfde1a76c82ee14a958bb7",
         "physproof_system": "4edd9fa",
@@ -6103,7 +6258,7 @@
           "from_b": "B0",
           "to_e": "E1",
           "to_b": "B3",
-          "note": "New 22-theorem kernel bridge linking 64-bit LandauerTile bitErasures to whole-register finite-bath Reeb–Wolf bounds."
+          "note": "New 22-theorem kernel bridge linking 64-bit LandauerTile bitErasures to whole-register finite-bath Reeb\u2013Wolf bounds."
         },
         {
           "module": "PhysProof.Foundations.InformationTheory.SourceCodingItsCryptoBridge",
@@ -6117,12 +6272,12 @@
       "adversarial_audit_catches": [
         {
           "id": "P3-AUDIT-01",
-          "title": "Explicit finite-bath Reeb–Wolf & single-block wcMac61 scope boundaries",
+          "title": "Explicit finite-bath Reeb\u2013Wolf & single-block wcMac61 scope boundaries",
           "module": "PhysProof.Foundations.InformationThermodynamics.LandauerSiliconBridge",
           "severity": "medium",
           "caught_before_merge": true,
-          "rejected_shortcut": "Claiming physical CMOS CV² switching heat or multi-block polynomial MAC security inside the classical discrete bit-erasure and single-block strongly universal2 theorems.",
-          "kernel_fix": "Scoped PP-0027 strictly to classical finite-bath Reeb–Wolf bounds on erased-lane ensembles and PP-0136 to single-block wcMac61 with explicit 0F5X non-trivial witnesses for FinDist and kraftAdmissible."
+          "rejected_shortcut": "Claiming physical CMOS CV\u00b2 switching heat or multi-block polynomial MAC security inside the classical discrete bit-erasure and single-block strongly universal2 theorems.",
+          "kernel_fix": "Scoped PP-0027 strictly to classical finite-bath Reeb\u2013Wolf bounds on erased-lane ensembles and PP-0136 to single-block wcMac61 with explicit 0F5X non-trivial witnesses for FinDist and kraftAdmissible."
         }
       ]
     },
@@ -6130,8 +6285,8 @@
       "id": "phase-2",
       "short_label": "Phase 2",
       "date_utc": "2026-12-07T06:41:40Z",
-      "title": "4-Package Diamond Split (PhysProofISA/OS/SoC/System) & 26→30 nanoda_lib 0.4.33 Closures",
-      "summary": "Consolidated lean-os and physproof-soc into the zero-Mathlib 4-package physproof-system diamond, added universal RV64GC superopt + constant-time + rustc crypto TV + custom-0 lowering proofs, and expanded client-side nanoda_lib 0.4.33 Wasm verification from 26→30 closures.",
+      "title": "4-Package Diamond Split (PhysProofISA/OS/SoC/System) & 26\u219230 nanoda_lib 0.4.33 Closures",
+      "summary": "Consolidated lean-os and physproof-soc into the zero-Mathlib 4-package physproof-system diamond, added universal RV64GC superopt + constant-time + rustc crypto TV + custom-0 lowering proofs, and expanded client-side nanoda_lib 0.4.33 Wasm verification from 26\u219230 closures.",
       "commits": {
         "physproof": "8288ce2cbfc05e4fe1d43a5c398767a543ac849b",
         "physproof_system": "8bbeab7",
@@ -6218,8 +6373,8 @@
       "id": "phase-1-5",
       "short_label": "Phase 1.5",
       "date_utc": "2026-12-07T04:33:15Z",
-      "title": "First Dual B3+E3 Crown (LandauerErasure) & Wave 1 Deep Dossier Scale-Out (8→20)",
-      "summary": "Added 3 atomic pure-kernel LandauerLadderTest witnesses coupling LandauerErasure directly to Jun 2014, Hong 2016, and Gaudenzi 2018 (first Dual B3+E3 module: 64→65 E3, 2,452→2,461 witnesses) and scaled Layer-3 deep dossiers from 8→20 across Funnel A, Funnel B, and DeepMind ports.",
+      "title": "First Dual B3+E3 Crown (LandauerErasure) & Wave 1 Deep Dossier Scale-Out (8\u219220)",
+      "summary": "Added 3 atomic pure-kernel LandauerLadderTest witnesses coupling LandauerErasure directly to Jun 2014, Hong 2016, and Gaudenzi 2018 (first Dual B3+E3 module: 64\u219265 E3, 2,452\u21922,461 witnesses) and scaled Layer-3 deep dossiers from 8\u219220 across Funnel A, Funnel B, and DeepMind ports.",
       "commits": {
         "physproof": "8288ce2cbfc05e4fe1d43a5c398767a543ac849b",
         "physproof_system": "1a09ef1",
@@ -6311,8 +6466,8 @@
       "id": "metadata-v2",
       "short_label": "Metadata v2",
       "date_utc": "2026-12-07T03:48:45Z",
-      "title": "Engine 2A Introspector v2, Hybrid 1C Citation Lock, native_decide 32→24 & #graph v2",
-      "summary": "Shipped per-module kernel introspector v2 (4-conjunct E3 predicate: 64 E3 modules / 2,452 witnesses, 4/4 calibration), Crossref+arXiv citation_lock.json, PPLG v2 11-lens #graph, 8 stratified pilot dossiers, and pure-kernel ScanChecks split retiring 8 native_decide auxiliaries (32→24).",
+      "title": "Engine 2A Introspector v2, Hybrid 1C Citation Lock, native_decide 32\u219224 & #graph v2",
+      "summary": "Shipped per-module kernel introspector v2 (4-conjunct E3 predicate: 64 E3 modules / 2,452 witnesses, 4/4 calibration), Crossref+arXiv citation_lock.json, PPLG v2 11-lens #graph, 8 stratified pilot dossiers, and pure-kernel ScanChecks split retiring 8 native_decide auxiliaries (32\u219224).",
       "commits": {
         "physproof": "2f051bd6619da9f8736f63057aeac3f5d43430f9",
         "physproof_system": null,
@@ -6404,8 +6559,8 @@
       "id": "wave-1-2",
       "short_label": "Wave 1/2",
       "date_utc": "2026-12-06T16:54:39Z",
-      "title": "Lean v4.36.0 + TauCeti + 229 DeepMind Ports, 91→79 Project & 1→0 Vendored Axioms",
-      "summary": "Upgraded to Lean v4.36.0 + Apache-2.0 TauCeti, ported 229 Google DeepMind formal-papers* modules, retired 12 project axioms (91→79) plus the sole vendored QuantumInfo axiom (1→0), promoted 5 headlines to whole (PP-0006/0009/0010/0022/0023), and cut unusedPhysicsHyp 58→21.",
+      "title": "Lean v4.36.0 + TauCeti + 229 DeepMind Ports, 91\u219279 Project & 1\u21920 Vendored Axioms",
+      "summary": "Upgraded to Lean v4.36.0 + Apache-2.0 TauCeti, ported 229 Google DeepMind formal-papers* modules, retired 12 project axioms (91\u219279) plus the sole vendored QuantumInfo axiom (1\u21920), promoted 5 headlines to whole (PP-0006/0009/0010/0022/0023), and cut unusedPhysicsHyp 58\u219221.",
       "commits": {
         "physproof": "abcd9ecd04428ad37cc2ac657dab358d14a6a5c9",
         "physproof_system": null,
@@ -6496,7 +6651,7 @@
       "id": "bridge-1-landauer",
       "bridge_num": 1,
       "pp_tag": "PP-0027",
-      "title": "Landauer Erasure → Hardware CSR 0xBC0 → SKY130A",
+      "title": "Landauer Erasure \u2192 Hardware CSR 0xBC0 \u2192 SKY130A",
       "tier_badge": "DUAL B3 + E3",
       "dual_grounded": true,
       "theory_module": "PhysProof.Foundations.InformationThermodynamics.LandauerErasure",
@@ -6507,35 +6662,35 @@
         {
           "layer": "L6",
           "label": "LandauerErasure (E3)",
-          "detail": "Jun 2014 / Hong 2016 / Gaudenzi 2018 · 3 atomic Reeb–Wolf kernel witnesses",
+          "detail": "Jun 2014 / Hong 2016 / Gaudenzi 2018 \u00b7 3 atomic Reeb\u2013Wolf kernel witnesses",
           "jump_kind": "module",
           "jump_target": "PhysProof.Foundations.InformationThermodynamics.LandauerErasure"
         },
         {
           "layer": "L5",
           "label": "LandauerSiliconBridge (PP-0027)",
-          "detail": "22 assert_pure_kernel theorems · whole-register 2^64-state Reeb–Wolf bound",
+          "detail": "22 assert_pure_kernel theorems \u00b7 whole-register 2^64-state Reeb\u2013Wolf bound",
           "jump_kind": "module",
           "jump_target": "PhysProof.Foundations.InformationThermodynamics.LandauerSiliconBridge"
         },
         {
           "layer": "L3",
           "label": "PhysProofSoC.LandauerTile (CSR 0xBC0)",
-          "detail": "bitErasures_zeroize_exact · erasure ≤ toggle ≤ 64 · merasure / mtoggle",
+          "detail": "bitErasures_zeroize_exact \u00b7 erasure \u2264 toggle \u2264 64 \u00b7 merasure / mtoggle",
           "jump_kind": "verify",
           "jump_target": "soc_landauer_zeroize"
         },
         {
           "layer": "L2",
-          "label": "pp_landauer_counter (RTL · ECP5)",
-          "detail": "924 ECP5 cells · yosys equiv 8/8 proved_equiv · 9/9 mutants killed",
+          "label": "pp_landauer_counter (RTL \u00b7 ECP5)",
+          "detail": "924 ECP5 cells \u00b7 yosys equiv 8/8 proved_equiv \u00b7 9/9 mutants killed",
           "jump_kind": "soc",
           "jump_target": "pp_landauer_counter"
         },
         {
           "layer": "L0",
           "label": "SKY130A GDSII & Physical Heat Floor",
-          "detail": "5,692 std cells · 0 DRC/LVS · k_B T ln 2 thermodynamic lower bound",
+          "detail": "5,692 std cells \u00b7 0 DRC/LVS \u00b7 k_B T ln 2 thermodynamic lower bound",
           "jump_kind": "soc",
           "jump_target": "pp_landauer_counter"
         }
@@ -6545,7 +6700,7 @@
       "id": "bridge-2-source-coding",
       "bridge_num": 2,
       "pp_tag": "PP-0028",
-      "title": "SourceCoding → ITS Crypto → custom-0 pp.mac61",
+      "title": "SourceCoding \u2192 ITS Crypto \u2192 custom-0 pp.mac61",
       "tier_badge": "DUAL B3 + E3",
       "dual_grounded": true,
       "theory_module": "PhysProof.Foundations.InformationTheory.SourceCoding",
@@ -6556,35 +6711,35 @@
         {
           "layer": "L6",
           "label": "SourceCoding (E3)",
-          "detail": "Duda 2013 rANS overhead · kraftAdmissible Fin 3 vs dyadic robotNew witnesses",
+          "detail": "Duda 2013 rANS overhead \u00b7 kraftAdmissible Fin 3 vs dyadic robotNew witnesses",
           "jump_kind": "module",
           "jump_target": "PhysProof.Foundations.InformationTheory.SourceCoding"
         },
         {
           "layer": "L5",
           "label": "SourceCodingItsCryptoBridge (PP-0028)",
-          "detail": "32 assert_pure_kernel theorems · Shannon OTP key entropy & P61 MAC bounds",
+          "detail": "32 assert_pure_kernel theorems \u00b7 Shannon OTP key entropy & P61 MAC bounds",
           "jump_kind": "module",
           "jump_target": "PhysProof.Foundations.InformationTheory.SourceCodingItsCryptoBridge"
         },
         {
           "layer": "L3",
           "label": "PhysProofISA.ItsCrypto (otpEncrypt / wcMac61)",
-          "detail": "F_{2^61-1} strongly universal_2 · 1/(2^61-1) P=NP-invariant forgery bound",
+          "detail": "F_{2^61-1} strongly universal_2 \u00b7 1/(2^61-1) P=NP-invariant forgery bound",
           "jump_kind": "verify",
           "jump_target": "soc_mac61_eq"
         },
         {
           "layer": "L2",
           "label": "pp_mac61_unit (custom-0 pp.mac61)",
-          "detail": "1-insn hardware fold · 48x compression over rustc rv64_wc_mac_block",
+          "detail": "1-insn hardware fold \u00b7 48x compression over rustc rv64_wc_mac_block",
           "jump_kind": "soc",
           "jump_target": "pp_mac61_unit"
         },
         {
           "layer": "L1",
           "label": "SKY130A Silicon (1,036 std cells)",
-          "detail": "1,036 placed SKY130A cells inside tt_um_physproof_guard · 0 DRC/LVS",
+          "detail": "1,036 placed SKY130A cells inside tt_um_physproof_guard \u00b7 0 DRC/LVS",
           "jump_kind": "soc",
           "jump_target": "pp_mac61_unit"
         }
@@ -6594,7 +6749,7 @@
       "id": "bridge-3-busy-beaver",
       "bridge_num": 3,
       "pp_tag": "PP-0029",
-      "title": "BusyBeaver → RV64I Horizon → 4-Phase RTL FSM",
+      "title": "BusyBeaver \u2192 RV64I Horizon \u2192 4-Phase RTL FSM",
       "tier_badge": "B3 VERIFIED",
       "dual_grounded": false,
       "theory_module": "PhysProof.Foundations.AlgorithmicInfo.BusyBeaver",
@@ -6604,15 +6759,15 @@
       "layers": [
         {
           "layer": "L6",
-          "label": "BusyBeaver (PP-0133 · BBFuelSize)",
-          "detail": "Radó output/fuel dominance & B-bit pigeonhole reachability (< 2^B)",
+          "label": "BusyBeaver (PP-0133 \u00b7 BBFuelSize)",
+          "detail": "Rad\u00f3 output/fuel dominance & B-bit pigeonhole reachability (< 2^B)",
           "jump_kind": "module",
           "jump_target": "PhysProof.Foundations.AlgorithmicInfo.BusyBeaver"
         },
         {
           "layer": "L5",
           "label": "BusyBeaverHardwareBridge (PP-0029)",
-          "detail": "20 pure-kernel theorems · PP-0137 watchdog dominance · PP-0138 tight 3-bit ROM",
+          "detail": "20 pure-kernel theorems \u00b7 PP-0137 watchdog dominance \u00b7 PP-0138 tight 3-bit ROM",
           "jump_kind": "module",
           "jump_target": "PhysProof.Foundations.AlgorithmicInfo.BusyBeaverHardwareBridge"
         },
@@ -6626,14 +6781,14 @@
         {
           "layer": "L2",
           "label": "PhysProofSoC.SocCore.rtlRunUmode",
-          "detail": "physproof_rv64_fsm · 4·2^B cycle horizon · 28/32 cycles on 3-bit counter loop",
+          "detail": "physproof_rv64_fsm \u00b7 4\u00b72^B cycle horizon \u00b7 28/32 cycles on 3-bit counter loop",
           "jump_kind": "soc",
           "jump_target": "physproof_rv64_fsm"
         },
         {
           "layer": "L1",
           "label": "In-Browser Wasm Kernel (soc_stage3_refines)",
-          "detail": "4-phase FSM refines Stage-3 RV64IMW+Sv39+8-PMP · verified in nanoda_lib",
+          "detail": "4-phase FSM refines Stage-3 RV64IMW+Sv39+8-PMP \u00b7 verified in nanoda_lib",
           "jump_kind": "verify",
           "jump_target": "soc_stage3_refines"
         }
@@ -6643,8 +6798,8 @@
       "id": "bridge-4-mdl-silicon",
       "bridge_num": 4,
       "pp_tag": "PP-0248",
-      "title": "PhysicalDescriptionLength → LandauerTile → SKY130A",
-      "tier_badge": "PURE CIC₀ + L0",
+      "title": "PhysicalDescriptionLength \u2192 LandauerTile \u2192 SKY130A",
+      "tier_badge": "PURE CIC\u2080 + L0",
       "dual_grounded": false,
       "theory_module": "PhysProof.Foundations.InformationThermodynamics.PhysicalDescriptionLength",
       "bridge_module": "PhysProof.Foundations.InformationThermodynamics.PhysicalMDLSiliconBridge",
@@ -6653,14 +6808,14 @@
       "layers": [
         {
           "layer": "L6",
-          "label": "PhysicalDescriptionLength (PP-0246 · whole)",
+          "label": "PhysicalDescriptionLength (PP-0246 \u00b7 whole)",
           "detail": "3-channel overwrite Landauer + W_2 transport + retention AM-GM floor & finite C_twoPart_TR Pareto optimum",
           "jump_kind": "module",
           "jump_target": "PhysProof.Foundations.InformationThermodynamics.PhysicalDescriptionLength"
         },
         {
           "layer": "L5",
-          "label": "PhysicalMDLSiliconBridge (PP-0248 · clauses)",
+          "label": "PhysicalMDLSiliconBridge (PP-0248 \u00b7 clauses)",
           "detail": "Coupled traceTotalBitErasures in C_twoPart_TR Pareto frontier + 0 < eps <= 1/2 Nernst-safe Reeb-Wolf heat",
           "jump_kind": "module",
           "jump_target": "PhysProof.Foundations.InformationThermodynamics.PhysicalMDLSiliconBridge"
@@ -6674,15 +6829,15 @@
         },
         {
           "layer": "L2",
-          "label": "pp_landauer_counter (RTL · ECP5)",
-          "detail": "924 ECP5 cells · yosys equiv 8/8 proved_equiv · 9/9 mutants killed",
+          "label": "pp_landauer_counter (RTL \u00b7 ECP5)",
+          "detail": "924 ECP5 cells \u00b7 yosys equiv 8/8 proved_equiv \u00b7 9/9 mutants killed",
           "jump_kind": "soc",
           "jump_target": "pp_landauer_counter"
         },
         {
           "layer": "L0",
-          "label": "Pure-CIC₀ Wasm Envelope & SKY130A Floor",
-          "detail": "140 decls · 37.5 KiB gz · 46.5 ms 1T nanoda_lib (0 axioms, 0 Quot, 0 opaque) -> 5,692 SKY130A cells",
+          "label": "Pure-CIC\u2080 Wasm Envelope & SKY130A Floor",
+          "detail": "140 decls \u00b7 37.5 KiB gz \u00b7 46.5 ms 1T nanoda_lib (0 axioms, 0 Quot, 0 opaque) -> 5,692 SKY130A cells",
           "jump_kind": "verify",
           "jump_target": "hardware_mdl_erasure_cic0"
         }
@@ -6692,8 +6847,8 @@
       "id": "bridge-5-neural-pcc-gate",
       "bridge_num": 5,
       "pp_tag": "PP-0260",
-      "title": "SimplexEnvelope0 → PccWireGate0 → Q411MacTile (SOC-015)",
-      "tier_badge": "PURE CIC₀ + B3",
+      "title": "SimplexEnvelope0 \u2192 PccWireGate0 \u2192 Q411MacTile (SOC-015)",
+      "tier_badge": "PURE CIC\u2080 + B3",
       "dual_grounded": false,
       "theory_module": "PhysProof.Foundations.NeuralControl.SimplexEnvelope0",
       "bridge_module": "PhysProof.Foundations.NeuralControl.SimplexEnvelope0",
@@ -6702,7 +6857,7 @@
       "layers": [
         {
           "layer": "L6",
-          "label": "SimplexEnvelope0 (PP-0260 · pure CIC₀)",
+          "label": "SimplexEnvelope0 (PP-0260 \u00b7 pure CIC\u2080)",
           "detail": "Q20 Picard-Taylor inter-sample tube + two-regime target-ball invariance + non-vacuous 6D quadrotor witness",
           "jump_kind": "module",
           "jump_target": "PhysProof.Foundations.NeuralControl.SimplexEnvelope0"
@@ -6710,28 +6865,28 @@
         {
           "layer": "L5",
           "label": "3-Kernel Quorum (nanoda_lib + con-ron + con-leche)",
-          "detail": "502 decls · 262.8 KiB gz · 0 axioms · 0 Quot · catches forged Nat.add := 0 via arithmetic gate",
+          "detail": "502 decls \u00b7 262.8 KiB gz \u00b7 0 axioms \u00b7 0 Quot \u00b7 catches forged Nat.add := 0 via arithmetic gate",
           "jump_kind": "verify",
           "jump_target": "simplex_envelope0_cic0"
         },
         {
           "layer": "L4",
           "label": "Stage-0 Verifier (<2,500 SLOC) & PccWireGate0 (ROM #9)",
-          "detail": "2,433/<2,500 SLOC #![no_std] #![forbid(unsafe_code)] · PCA1 WC-P61 MAC · ROM #9 PCC_REJ_GATE_OK",
+          "detail": "2,433/<2,500 SLOC #![no_std] #![forbid(unsafe_code)] \u00b7 PCA1 WC-P61 MAC \u00b7 ROM #9 PCC_REJ_GATE_OK",
           "jump_kind": "riscv",
           "jump_target": null
         },
         {
           "layer": "L2",
-          "label": "Q411MacTile (SOC-015 · pp_q411_mac_tile)",
-          "detail": "0-ULP split-K=1..8 associativity · 38 ECP5 cells (1 MULT18X18D) · 15/15 RTL + 6/6 CMOS mutants killed",
+          "label": "Q411MacTile (SOC-015 \u00b7 pp_q411_mac_tile)",
+          "detail": "0-ULP split-K=1..8 associativity \u00b7 38 ECP5 cells (1 MULT18X18D) \u00b7 15/15 RTL + 6/6 CMOS mutants killed",
           "jump_kind": "soc",
           "jump_target": "pp_q411_mac_tile"
         },
         {
           "layer": "L0",
           "label": "Hardware Isolation & Physical TCB (SOC-008)",
-          "detail": "SOC-012 constant-time 4-cycle MAC (early_exit_en=0) · locked PMP (0x9b9d1818) · analog EM/DPA explicit TCB",
+          "detail": "SOC-012 constant-time 4-cycle MAC (early_exit_en=0) \u00b7 locked PMP (0x9b9d1818) \u00b7 analog EM/DPA explicit TCB",
           "jump_kind": "verify",
           "jump_target": "soc_q411_mac_tile_cic0"
         }
@@ -6801,7 +6956,7 @@
       "id": "wave1a-forge-crown-bab",
       "kind": "wave",
       "status": "active",
-      "title": "Wave 1A Off-Kernel Forge — 8D/12D Neural CLF-CBF & Vectorized α/SDP-CROWN",
+      "title": "Wave 1A Off-Kernel Forge \u2014 8D/12D Neural CLF-CBF & Vectorized \u03b1/SDP-CROWN",
       "repo": "physproof-forge",
       "issue": "physproof-forge#2",
       "wave": "Wave 1A",
@@ -6826,7 +6981,7 @@
       "id": "wave1b-core10-engine-live",
       "kind": "milestone",
       "status": "active",
-      "title": "Wave 1B Core #10 — Air-Gapped Ed25519 engine-attest & Epoch 3 Autophysis PPLE v1 Shards",
+      "title": "Wave 1B Core #10 \u2014 Air-Gapped Ed25519 engine-attest & Epoch 3 Autophysis PPLE v1 Shards",
       "repo": "physproof-live",
       "issue": "physproof-live#2",
       "wave": "Wave 1B",
@@ -6925,11 +7080,11 @@
       "id": "campaign-c3b-cms-leptoquarks",
       "kind": "side_quest",
       "status": "gated",
-      "title": "Empirical Grounding Campaign C3b — CMS-EXO-22-013 S3/U1 Leptoquarks (G1-Human)",
+      "title": "Empirical Grounding Campaign C3b \u2014 CMS-EXO-22-013 S3/U1 Leptoquarks (G1-Human)",
       "repo": "PhysProof",
       "issue": "PhysProof#34",
       "wave": "Wave 2",
-      "summary": "Close the 6th and final campaign of Waves 0–3 Empirical Grounding (C1–C5): CMS 138 fb^-1 t-channel leptoquarks (arXiv:2503.20023 / HEPData ins2904423).",
+      "summary": "Close the 6th and final campaign of Waves 0\u20133 Empirical Grounding (C1\u2013C5): CMS 138 fb^-1 t-channel leptoquarks (arXiv:2503.20023 / HEPData ins2904423).",
       "done": "5 of 6 campaigns VERIFIED live (C1 NIST Bell E4, C2 LVK Kerr Area, C3a CERN CC0 CMS DoubleMuon, C4 FP64 JAX Cosmology, C5 QPU DiamondSDP); C3b primary-source audit documented.",
       "remaining": "Human-downloaded primary HEPData ins2904423 tables (zero anti-bot bypass), pure-Init E4 Lean closure, Wasm export, and #lab/campaigns promotion.",
       "links": [
@@ -6969,13 +7124,13 @@
       "id": "pi-rung3-zeta-quest-frontier",
       "kind": "side_quest",
       "status": "planned",
-      "title": "The π Lab Rung 3 (Π_3^0 Barrier), Zeta Strogatz Frontier & #lab/quest W1–W3",
+      "title": "The \u03c0 Lab Rung 3 (\u03a0_3^0 Barrier), Zeta Strogatz Frontier & #lab/quest W1\u2013W3",
       "repo": "PhysProof",
       "issue": "PhysProof#36",
       "wave": "Wave 3",
       "summary": "Long-horizon analytic number theory and quantum chaos frontiers: Hypothesis A / Hot-Spot counter-barrier, Strogatz 7-perspective follow-ups, and queued #lab/quest waves.",
-      "done": "The π Lab Rungs 1–2 (177 thms, 15 Wasm closures, 118,315-decl native mu(pi)=2 audit) and Zeta Lab W0–W3 + 4 pure-CIC_0 Hasse-Weil closures shipped live.",
-      "remaining": "Rung 3 Π_3^0 normality obstruction cartography, higher-step BBP/Bailey-Crandall orbits, Strogatz frontier bridges, and #lab/quest Waves W1–W3.",
+      "done": "The \u03c0 Lab Rungs 1\u20132 (177 thms, 15 Wasm closures, 118,315-decl native mu(pi)=2 audit) and Zeta Lab W0\u2013W3 + 4 pure-CIC_0 Hasse-Weil closures shipped live.",
+      "remaining": "Rung 3 \u03a0_3^0 normality obstruction cartography, higher-step BBP/Bailey-Crandall orbits, Strogatz frontier bridges, and #lab/quest Waves W1\u2013W3.",
       "links": [
         {
           "kind": "lab",

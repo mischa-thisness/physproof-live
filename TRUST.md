@@ -34,10 +34,10 @@ Automation (`--stamp-trust`) **never** edits or relaxes this block. Enforced off
 | `nanoda_lib_version` | `0.4.33` | `public/kernel.wasm` (`ammkrn/nanoda_lib`) |
 | `wasm_cores` | `14` | `physproof`, `edge`, `ui`, `log`, `graph`, `riscv`, `soc`, `control`, `tips`, `kernel`, `stage0_lrat`, `metal-smt`, `metal-trace`, `noetheron` |
 | `allowlisted_source_repos` | `17` | `src/source_registry.ts` (`SOURCE_REPO_SPECS`) |
-| `verified_closures` | `135` | `public/data/proofs.json` (`89` `PhysProof` + `46` `system`) |
+| `verified_closures` | `137` | `public/data/proofs.json` (`91` `PhysProof` + `46` `system`) |
 | `mcp_tools` | `23` | `src/agent_interop.ts` & `public/webmcp.js` |
 | `mcp_resources` | `20` | `src/agent_interop.ts` (`+6` URI templates, `5` prompts, `completions/complete`) |
-| `docs_indexed` | `137` | `public/docs_data.js` (`100%` of 4-repo `docs/**/*.md` + `4` root `TRUST.md` + `NOTICE.md`) |
+| `docs_indexed` | `138` | `public/docs_data.js` (`100%` of 4-repo `docs/**/*.md` + `4` root `TRUST.md` + `NOTICE.md`) |
 | `glossary_terms` | `119` | `public/glossary_data.js` (`7` domain categories, acyclic DAG) |
 | `app_js_cap_bytes` | `132000` | `tests/universal_source_links_glossary.test.mjs` |
 | `app_css_cap_bytes` | `160000` | `tests/universal_source_links_glossary.test.mjs` |
