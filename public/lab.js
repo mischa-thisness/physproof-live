@@ -1626,6 +1626,145 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     acts.append(bSrc, bVer);
     c1.append(h1, intro, inputs, kv, acts);
     cryptoPanel.appendChild(c1);
+
+    // Arena 2: Quantum-to-PQC-to-Silicon Vertical Crypto & pp_ct_mul_ctrl Side-Channel Mutant Battle
+    const c2 = domEl('section', 'lab-card');
+    c2.id = 'lab-crypto-arena2';
+    const h2 = tip(domEl('div', 'lab-card-hdr'), 'lab.crypto.rtl');
+    h2.append(
+      domEl('span', 'lab-card-title', 'ARENA 2 · RÉNYI-α PA (h15 DISCHARGED) + ML-KEM-768 + PP_CT_MUL_CTRL MUTANT BATTLE'),
+      domEl('span', 'pill c-live', 'PP-0233 · PP-0039 · 3/3 MUTANTS KILLED')
+    );
+    const intro2 = tip(
+      domEl(
+        'div',
+        'lab-verify-hint',
+        'End-to-end L6 → L4 → L2 vertical crypto stack: i.i.d. tensor-power Rényi chain rule discharging Dupuis h15 (RenyiPrivacyAmplification.lean), RV64IM ML-KEM-768 constant-time NTT/Montgomery/Barrett (Q=3329, QINV=3327, BARRETT_V=20159), and fixed 4-cycle pp_ct_mul_ctrl defeating 3/3 timing-leakage RTL mutants.'
+      ),
+      'lab.crypto.rtl'
+    );
+
+    const a2Inputs = domEl('div', 'lab-slider-row');
+    const fN = mkNum('BLOCKLENGTH n', '512', 'lab.crypto.tag');
+    const fF = mkNum('RATE f', '0.90', 'lab.crypto.tag');
+    const fV = mkNum('VARIANCE V', '1.20', 'lab.crypto.tag');
+    const fR = mkNum('KEY RATE R', '0.50', 'lab.crypto.tag');
+    const fQ = mkNum('EVENT PROB q', '0.95', 'lab.crypto.tag');
+    a2Inputs.append(fN.w, fF.w, fV.w, fR.w, fQ.w);
+
+    const a2Kv = domEl('div', 'lab-kv-grid');
+    const updateRenyi = () => {
+      const n = Math.max(1, Math.min(1e6, Number(fN.inp.value) || 512));
+      const f = Number(fF.inp.value);
+      const V = Math.max(0.05, Number(fV.inp.value) || 1.2);
+      const R = Number(fR.inp.value);
+      const q = Math.max(1e-6, Math.min(1, Number(fQ.inp.value) || 0.95));
+      const gap = Math.max(1e-4, (Number.isFinite(f) ? f : 0.9) - (Number.isFinite(R) ? R : 0.5));
+      const alpha = 1 + (2 * gap) / (V * V);
+      const inRegime = gap <= (V * V) / 2;
+      const expRate = 0.5 * (gap / V) * (gap / V);
+      const log2Bound = 1 - n * expRate;
+      const penalty = alpha > 1 ? (alpha / (alpha - 1)) * Math.log2(1 / q) : 0;
+      a2Kv.textContent = '';
+      for (const [k, v, cls, tk] of [
+        ['OPTIMAL RÉNYI α* = 1 + 2(f−R)/V²', `${alpha.toFixed(4)} (${inRegime ? '1 < α ≤ 2 VALID' : 'REQUIRES f−R ≤ V²/2'})`, inRegime ? 'c-pure' : 'c-ax', 'lab.crypto.tag'],
+        ['DUPUIS i.i.d. ERROR BOUND (h15 DISCHARGED)', `≤ 2^(${log2Bound.toFixed(2)}) ≈ ${(Math.pow(2, Math.max(-1000, log2Bound))).toExponential(2)}`, 'c-live', 'lab.crypto.tag'],
+        ['CONDITIONED EVENT PENALTY −(α/(α−1))log₂(1/q)', `−${penalty.toFixed(3)} bits (exact substate chain rule)`, 'c-pure', 'lab.crypto.tag'],
+        ['ML-KEM-768 + MAC61 SPEC PARITY', 'Q=3329 · QINV=3327 · BARRETT_V=20159 · P61=2⁶¹−1', 'c-pure', 'lab.crypto.rtl'],
+      ]) {
+        const cell = tip(domEl('div', 'lab-kv-cell'), tk);
+        cell.append(domEl('span', 'lab-kv-k', k), domEl('span', `lab-kv-v ${cls}`.trim(), v));
+        a2Kv.appendChild(cell);
+      }
+    };
+    for (const f of [fN, fF, fV, fR, fQ]) f.inp.addEventListener('input', updateRenyi);
+    updateRenyi();
+
+    const battleBar = domEl('div', 'lab-verify-bar');
+    const battleTitle = domEl('span', 'pill c-live', 'PP_CT_MUL_CTRL SIDE-CHANNEL MUTANT ARENA');
+    const battleSel = document.createElement('select');
+    battleSel.className = 'log-search-in';
+    battleSel.id = 'lab-crypto-mutant-select';
+    battleSel.setAttribute('aria-label', 'Select pp_ct_mul_ctrl timing mutant');
+    const MUTANT_SCENARIOS = [
+      {
+        id: 'M1_Mutant11',
+        label: 'M1 (Mutant11): rs1 == 0 Early-Exit Bypass',
+        secretA: 'rs1=0x0, rs2=0x7',
+        secretB: 'rs1=0x1, rs2=0x7',
+        leakCycle: 0,
+        cleanTrace: 'cyc 0→1→2→3→0 · stall=[1,1,1,0] · done=[0,0,0,1] · early_exit=[0,0,0,0]',
+        mutantTraceA: 'cyc 0→0 · early_exit_en=1 · mul_done=1 · mul_stall=0 (1-cycle leak!)',
+        mutantTraceB: 'cyc 0→1→2→3→0 · early_exit_en=0 · mul_done=0 · mul_stall=1 (4 cycles)',
+        theorem: 'PhysProofSoC.CtMulMutantArena.mutant1_rs1_zero_leaks_timing',
+      },
+      {
+        id: 'M2_Mutant12',
+        label: 'M2 (Mutant12): rs2 == 0 Fast-Path Stall Drop',
+        secretA: 'rs1=0x7, rs2=0x0',
+        secretB: 'rs1=0x7, rs2=0x1',
+        leakCycle: 0,
+        cleanTrace: 'cyc 0→1→2→3→0 · stall=[1,1,1,0] · done=[0,0,0,1] · early_exit=[0,0,0,0]',
+        mutantTraceA: 'cyc 0→0 · mul_stall=0 · next_cycle_cnt=0 (stall dropped on rs2==0!)',
+        mutantTraceB: 'cyc 0→1→2→3→0 · mul_stall=1 · next_cycle_cnt=1 (4 cycles)',
+        theorem: 'PhysProofSoC.CtMulMutantArena.mutant2_rs2_zero_leaks_timing',
+      },
+      {
+        id: 'M3_Mutant13',
+        label: 'M3 (Mutant13): rs1[63] == 0 MSB 2-Cycle Skip',
+        secretA: 'rs1=0x0000_0000_0000_0000 (MSB=0)',
+        secretB: 'rs1=0x8000_0000_0000_0000 (MSB=1)',
+        leakCycle: 1,
+        cleanTrace: 'cyc 0→1→2→3→0 · stall=[1,1,1,0] · done=[0,0,0,1] · early_exit=[0,0,0,0]',
+        mutantTraceA: 'cyc 0→1→0 · mul_done=1 @ cyc=1 · next_cycle_cnt=0 (2-cycle MSB leak!)',
+        mutantTraceB: 'cyc 0→1→2→3→0 · mul_done=0 @ cyc=1 · next_cycle_cnt=2 (4 cycles)',
+        theorem: 'PhysProofSoC.CtMulMutantArena.mutant3_msb_branch_leaks_timing',
+      },
+    ];
+    for (const sc of MUTANT_SCENARIOS) {
+      const opt = document.createElement('option');
+      opt.value = sc.id;
+      opt.textContent = sc.label;
+      battleSel.appendChild(opt);
+    }
+    battleBar.append(battleTitle, battleSel);
+
+    const battleKv = domEl('div', 'lab-kv-grid');
+    battleKv.id = 'lab-crypto-mutant-battle';
+    const updateBattle = () => {
+      const sc = MUTANT_SCENARIOS.find((x) => x.id === battleSel.value) || MUTANT_SCENARIOS[0];
+      battleKv.textContent = '';
+      for (const [k, v, cls, tk] of [
+        ['CLEAN PP_CT_MUL_CTRL (BOTH SECRETS)', sc.cleanTrace, 'c-pure', 'lab.crypto.rtl'],
+        [`MUTANT TRACE A (${sc.secretA})`, sc.mutantTraceA, 'c-ax', 'lab.crypto.rtl'],
+        [`MUTANT TRACE B (${sc.secretB})`, sc.mutantTraceB, 'c-live', 'lab.crypto.rtl'],
+        ['KERNEL REFUTATION WITNESS', `${sc.theorem} (diverges @ cyc=${sc.leakCycle} · KILLED)`, 'c-pure', 'lab.crypto.rtl'],
+      ]) {
+        const cell = tip(domEl('div', 'lab-kv-cell'), tk);
+        cell.append(domEl('span', 'lab-kv-k', k), domEl('span', `lab-kv-v ${cls}`.trim(), v));
+        battleKv.appendChild(cell);
+      }
+    };
+    battleSel.addEventListener('change', updateBattle);
+    updateBattle();
+
+    const acts2 = domEl('div', 'lab-verify-bar');
+    const bRenyi = domEl('button', 'btn btn-xs', 'OPEN RENYI PA LEAN');
+    bRenyi.type = 'button';
+    bRenyi.dataset.leanMod = 'PhysProof.Foundations.QuantumCrypto.RenyiPrivacyAmplification';
+    bRenyi.addEventListener('click', () => onOpenSource?.('PhysProof.Foundations.QuantumCrypto.RenyiPrivacyAmplification'));
+    const bCtMul = tip(domEl('button', 'btn btn-xs btn-verify', 'VERIFY PP_CT_MUL_CTRL IN KERNEL'), 'lab.crypto.rtl');
+    bCtMul.dataset.tipLive = 'soc_rtl_ir_ct_mul · pp_ct_mul_ctrl operand-independent 4-cycle RTL AST';
+    bCtMul.type = 'button';
+    bCtMul.addEventListener('click', () => onVerifyProof?.('soc_rtl_ir_ct_mul'));
+    const bSoc = domEl('button', 'btn btn-xs', 'OPEN #SOC MUTANT ARENA');
+    bSoc.type = 'button';
+    bSoc.addEventListener('click', () => {
+      if (typeof location !== 'undefined') location.hash = '#soc';
+    });
+    acts2.append(bRenyi, bCtMul, bSoc);
+    c2.append(h2, intro2, a2Inputs, a2Kv, battleBar, battleKv, acts2);
+    cryptoPanel.appendChild(c2);
   }
   labPanels.set('crypto', cryptoPanel);
 

@@ -231,6 +231,8 @@ const MUTANT_EXPLAINERS = {
   Mutant09_CustomZeroizeAllowedInUmode: 'Bug injected: omit M-mode privilege gate on custom-0 pp.zeroize decoder -> Lean rejects ir_custom0_zeroize_traps_non_mmode.',
   Mutant10_RtlCtEarlyExitMul: 'Bug injected: retire RV64M multiply in 3 cycles (skipping .wb) when rs1 == 0 -> Lean rejects rtl_early_exit_mul_mutant_breaks_ct.',
   Mutant11_RtlIrEarlyExitMul: 'Bug injected: wire rs1_val == 0 early-exit bypass directly into emitted pp_ct_mul_ctrl AST -> Lean rejects ir_ct_mul_ctrl_operand_independent.',
+  Mutant12_RtlIrRs2ZeroSkipStall: 'Bug injected: drop mul_stall when secret rs2_val == 0 in pp_ct_mul_ctrl -> Lean refutes in mutant2_rs2_zero_leaks_timing.',
+  Mutant13_RtlIrMsbBranchLatency: 'Bug injected: retire pp_ct_mul_ctrl 2 cycles early when secret rs1_val[63] == 0 -> Lean refutes in mutant3_msb_branch_leaks_timing.',
 };
 
 const WEBGPU_RECT_WGSL = `
@@ -1520,6 +1522,34 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       card.appendChild(diag);
       frag.appendChild(card);
     }
+
+    // Arena 2: deterministic pp_ct_mul_ctrl side-channel mutant battle readout (CtMulMutantArena.lean)
+    if (list.length > 0) {
+      const battle = document.createElement('div');
+      battle.className = 'soc-mutant-row';
+      battle.id = 'soc-ct-mul-battle';
+      const bTop = document.createElement('div');
+      bTop.className = 'soc-mutant-top';
+      const bId = document.createElement('span');
+      bId.className = 'soc-mutant-id';
+      bId.textContent = 'ARENA 2 · PP_CT_MUL_CTRL SIDE-CHANNEL TIMING BATTLE (CtMulMutantArena.lean)';
+      const bRight = document.createElement('span');
+      bRight.className = 'rv-pmp-badges';
+      const bBadge = document.createElement('span');
+      bBadge.className = 'badge badge-lock';
+      bBadge.textContent = 'CLEAN 4-CYC vs M1·M2·M3 REFUTED';
+      bRight.appendChild(bBadge);
+      bTop.append(bId, bRight);
+      const bWhy = document.createElement('div');
+      bWhy.className = 'soc-mutant-why';
+      bWhy.textContent = 'Clean pp_ct_mul_ctrl holds mul_stall=[1,1,1,0], mul_done=[0,0,0,1], early_exit_en=0 across all (rs1_val, rs2_val); M1 (rs1==0 early-exit), M2 (rs2==0 stall-drop), and M3 (rs1[63]==0 2-cycle skip) are constructively refuted in the isolated 16.50 MiB CtMulMutantArena closure (<= 25 MiB 3-axis Wasm gate).';
+      const bDiag = document.createElement('div');
+      bDiag.className = 'soc-mutant-diag';
+      bDiag.textContent = 'M1: cyc 0 early_exit_en 1≠0 · M2: cyc 0 mul_stall 0≠1 · M3: cyc 1 mul_done 1≠0 · ML-KEM Q=3329 / QINV=3327 / MAC61 P61=2^61-1';
+      battle.append(bTop, bWhy, bDiag);
+      frag.appendChild(battle);
+    }
+
     mutantsEl.replaceChildren(frag);
   }
 

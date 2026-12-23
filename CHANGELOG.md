@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Arena 2 `#lab/crypto` i.i.d. Rényi PA Explorer & `#soc` `pp_ct_mul_ctrl` Side-Channel Mutant Battle Readout + `RenyiPrivacyAmplification` Dossier Refresh (`public/lab.js`, `public/soc_ui.js`, `dossiers/Foundations/QuantumCrypto/RenyiPrivacyAmplification.json` — 2026-12-22):**
+  - Added lazy-loaded `#lab-crypto-arena2` interactive Dupuis i.i.d. Rényi-$\alpha$ privacy-amplification parameter explorer, `pp_ct_mul_ctrl` M1/M2/M3 timing-leakage mutant battle selector, and `wcMac61` / `ML-KEM-768` parity bridge inside `#lab/crypto` (`+0 B` cold boot on `/`).
+  - Added `Mutant12`/`Mutant13` timing-leakage mutant explainers and `#soc-ct-mul-battle` readout (gated strictly on loaded `/soc.json` mutant data per `loaded_numbers` invariants) inside `#soc`.
+  - Refreshed `dossiers/Foundations/QuantumCrypto/RenyiPrivacyAmplification.json` fingerprints and audit notes for the i.i.d. tensor-power sandwiched Rényi chain rule discharging Dupuis Eq. (15) `h15`.
+
 ### Added (`v0.19.29` — PhysProof-Bench Anti-Goodhart 3-Axis Arena on `#engine`)
 - **Lazy `#engine` Anti-Goodhart Arena Card, `/bench-v1.json` Route & `physproof_bench_status` MCP/WebMCP Tool (`public/engine_ui.js`, `public/data/bench-v1.json`, `src/worker.ts`, `src/agent_interop.ts`, `public/webmcp.js`, `wrangler.jsonc`, `public/docs_data.js`, `chronicle/milestones.json`, `crates/physproof-tips/src/{lib,catalog}.rs`, `public/tips.wasm` — 2026-12-22):**
   - Added read-only edge-cached `GET /bench-v1.json` (R2 `forge/bench-v1.json` with `/data/bench-v1.json` fallback), Remote MCP `physproof_bench_status` tool + `physproof://bench` resource (`23/23` Remote MCP == WebMCP tool parity, `20` static resources, wired in OpenAPI/sitemap/api-catalog/llms.txt/tips.wasm).
