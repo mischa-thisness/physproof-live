@@ -4,6 +4,8 @@
 //   2. Provider-aware brand badges (Colab, Lenovo Legion circle, Apple MacBook).
 //   3. Frame-1 cold-boot readout fallback from recent_runs.last_cpu_pct / last_ram_used_gb before WS samples arrive.
 
+const { add, fig, fixed, percentOf, plain } = await import(`./figures.js${new URL(import.meta.url).search}`);
+
 export const RIG_IDLE_HIDE_MS = 15 * 60 * 1000;
 const RIG_STALE_CHECK_MS = 5 * 60 * 1000 + 1000;
 
@@ -204,21 +206,16 @@ export function createLiveRigStrip(d) {
     if (cpu == null && ram == null) return null;
     return {
       ts: rr.updated_at || build.updated_at || Date.now(),
-      cpu_pct: cpu ?? 0,
-      ram_used_gb: ram ?? 0,
-      ram_total_gb: Number(h?.ram_total_gb || rr.ram_total_gb || 0),
-      disk_r_mbs: 0,
-      disk_w_mbs: 0,
-      net_rx_mbs: 0,
-      net_tx_mbs: 0,
-      load1: 0,
+      cpu_pct: cpu,
+      ram_used_gb: ram,
+      ram_total_gb: h?.ram_total_gb || rr.ram_total_gb,
     };
   }
 
   function renderRigMetricsReadout(metricsEl, smp, scrubInfo = null) {
     if (!metricsEl || !smp) return;
-    const diskIo = (smp.disk_r_mbs || 0) + (smp.disk_w_mbs || 0);
-    const netIo = (smp.net_rx_mbs || 0) + (smp.net_tx_mbs || 0);
+    const diskIo = add(smp.disk_r_mbs, smp.disk_w_mbs);
+    const netIo = add(smp.net_rx_mbs, smp.net_tx_mbs);
     const frag = document.createDocumentFragment();
     const addPart = (cls, text, first = false) => {
       if (!first) {
@@ -239,16 +236,16 @@ export function createLiveRigStrip(d) {
       addPart('rm-ts', `${clk} (${off})`, first);
       first = false;
     }
-    addPart('rm-cpu', `CPU ${Number(smp.cpu_pct || 0).toFixed(0)}%`, first);
-    const ramTot = Number(smp.ram_total_gb || 0);
-    addPart('rm-ram', ramTot > 0 ? `RAM ${Number(smp.ram_used_gb || 0).toFixed(1)}/${ramTot.toFixed(0)}G` : `RAM ${Number(smp.ram_used_gb || 0).toFixed(1)}G`);
+    addPart('rm-cpu', `CPU ${fig(smp.cpu_pct, fixed(0, '%'))}`, first);
+    const ramTot = smp.ram_total_gb || undefined; // the server sends 0 if it does not know
+    addPart('rm-ram', `RAM ${fig(smp.ram_used_gb, fixed(1))}/${fig(ramTot, fixed(0, 'G'))}`);
     if (typeof smp.gpu_pct === 'number' && Number.isFinite(smp.gpu_pct) && smp.gpu_pct > 0) {
       addPart('rm-io', `GPU ${Math.round(smp.gpu_pct)}%`);
     }
     metricsEl.replaceChildren(frag);
     metricsEl.classList.toggle('is-right', Boolean(scrubInfo && scrubInfo.xFrac < 0.44));
     const fullTip =
-      `CPU ${Number(smp.cpu_pct || 0).toFixed(1)}% (cyan) · RAM ${Number(smp.ram_used_gb || 0).toFixed(2)}/${ramTot.toFixed(0)} GB (green) · Load1 ${Number(smp.load1 || 0).toFixed(2)} · Disk IO ${diskIo.toFixed(1)} MB/s · Net ${netIo.toFixed(1)} MB/s`;
+      `CPU ${fig(smp.cpu_pct, fixed(1, '%'))} (cyan) · RAM ${fig(smp.ram_used_gb, fixed(2))}/${fig(ramTot, fixed(0))} GB (green) · Load1 ${fig(smp.load1, fixed(2))} · Disk IO ${fig(diskIo, fixed(1))} MB/s · Net ${fig(netIo, fixed(1))} MB/s`;
     metricsEl.dataset.tipKey = 'rig.metrics';
     metricsEl.dataset.tipLive = fullTip;
     metricsEl.removeAttribute('title');
@@ -272,14 +269,14 @@ export function createLiveRigStrip(d) {
       ['PROCESSOR & CACHE', [shortRigCpuModel(h.cpu_model) || '—', cpuArch, h.cpu_cache ? h.cpu_cache.replace(/\s*\([^)]*\)/g, '') : '', cpuFlags ? cpuFlags.toUpperCase().split(/\s+/).slice(0, 6).join('/') : ''].filter(Boolean).join(' · '), true, 'cpu', '', false],
       ['ACCELERATOR / GPU', h.accelerator || 'None (CPU)', false, mach.kind === 'gpu' ? 'gpu' : mach.kind === 'tpu' ? 'tpu' : 'bolt', mach.kind !== 'cpu' ? mach.tone : '', false],
       ['MEMORY & DISK', [
-        h.ram_total_gb ? `${last ? `${Number(last.ram_used_gb || 0).toFixed(1)} / ` : ''}${Number(h.ram_total_gb).toFixed(2)} GB RAM${h.swap_total_gb != null ? ` (${h.swap_total_gb}G swap)` : ''}` : '',
+        h.ram_total_gb ? `${last ? `${fig(last.ram_used_gb, fixed(1))} / ` : ''}${Number(h.ram_total_gb).toFixed(2)} GB RAM${h.swap_total_gb != null ? ` (${h.swap_total_gb}G swap)` : ''}` : '',
         h.disk_total_gb ? `${h.disk_free_gb != null ? `${Number(h.disk_free_gb).toFixed(1)} / ` : ''}${Number(h.disk_total_gb).toFixed(1)} GB ${h.disk_fs || 'disk'} free` : '',
       ].filter(Boolean).join(' · ') || '—', true, 'ram', '', false],
       ['OS & TOOLCHAIN', [h.distro || '', h.kernel || '', leanShort, lakeShort].filter(Boolean).join(' · ') || '—', true, 'os', '', false],
       ['NETWORK & RUN WINDOW', [
         [h.gcp_zone || h.gcp_region || '', h.edge_colo || '', h.asn ? `${h.asn}${h.as_org ? ` ${h.as_org}` : ''}` : ''].filter(Boolean).join(' · '),
         build.run_id ? `run ${build.run_id}` : '',
-        startTs ? `started ${fmtLiveClockOnly(startTs)} (${spanTxt} · ${fmtNum(samples.length || build.sample_count || 0)} samples)` : '',
+        startTs ? `started ${fmtLiveClockOnly(startTs)} (${spanTxt} · ${fig(samples.length || build.sample_count)} samples)` : '',
       ].filter(Boolean).join(' · ') || '—', true, 'globe', '', true],
     ];
     const frag = document.createDocumentFragment();
@@ -479,7 +476,7 @@ export function createLiveRigStrip(d) {
     els.host.dataset.tipKey = 'rig.host';
     els.host.dataset.tipLive = [
       `${h.provider || 'Google Colab'} · ${h.runtime_tier || ''}${h.machine_type ? ` (${h.machine_type})` : ''}`,
-      h.cpu_model ? `${h.cpu_model} (${h.cpu_cores || '?'}c/${h.cpu_threads || '?'}t)` : '',
+      h.cpu_model ? `${h.cpu_model} (${plain(h.cpu_cores || undefined)}c/${plain(h.cpu_threads || undefined)}t)` : '',
       h.accelerator || '',
       build.run_id ? `Run ${build.run_id} (${effStatus})` : '',
     ].filter(Boolean).join(' · ');
@@ -498,10 +495,10 @@ export function createLiveRigStrip(d) {
     const yieldStats = computeProofYield(build, defaultBadge === 'COLAB' ? recentMainTraceEvents : []);
 
     if (compactStandby) {
-      const ramTot = Number(last?.ram_total_gb || h.ram_total_gb || 0);
+      const ramTot = last?.ram_total_gb || h.ram_total_gb;
       const lastBits = [
-        last ? `CPU ${Math.round(last.cpu_pct || 0)}%` : '',
-        last && ramTot > 0 ? `RAM ${Number(last.ram_used_gb || 0).toFixed(1)}/${ramTot.toFixed(0)}G` : '',
+        last ? `CPU ${fig(last.cpu_pct, fixed(0, '%'))}` : '',
+        last && ramTot > 0 ? `RAM ${fig(last.ram_used_gb, fixed(1))}/${ramTot.toFixed(0)}G` : '',
         fmtRelAge(build.updated_at || build.finished_at || build.started_at),
         cuUsed,
       ].filter(Boolean);
@@ -522,7 +519,7 @@ export function createLiveRigStrip(d) {
     }
     els.cu.dataset.tipKey = 'rig.cu';
     if (yieldStats) {
-      els.cu.dataset.tipLive = `Proof yield: ${yieldStats.count} compiled modules · ${yieldStats.modsPerHr.toFixed(1)} modules/hr${yieldStats.medianSec > 0 ? ` · ${yieldStats.medianSec.toFixed(1)}s median` : ''}`;
+      els.cu.dataset.tipLive = `Proof yield: ${yieldStats.count} compiled modules · ${fig(yieldStats.modsPerHr, fixed(1))} modules/hr${yieldStats.medianSec > 0 ? ` · ${yieldStats.medianSec.toFixed(1)}s median` : ''}`;
     } else {
       delete els.cu.dataset.tipLive;
     }
@@ -536,10 +533,10 @@ export function createLiveRigStrip(d) {
     if (compactStandby) return;
     renderSparkTimeAxis(els.axis, axisInfo, isRunning);
     if (samples.length >= 2 && els.spark) {
-      const ramPct = samples.map((x) => (x.ram_total_gb > 0 ? (100 * x.ram_used_gb) / x.ram_total_gb : 0));
+      const ramPct = samples.map((x) => percentOf(x.ram_used_gb, x.ram_total_gb) ?? NaN); // NaN leaves a gap in the line
       const timestamps = samples.map((x) => Number(x.ts || 0));
       const series = [
-        { vals: samples.map((x) => x.cpu_pct), color: '#38bdf8' },
+        { vals: samples.map((x) => x.cpu_pct ?? NaN), color: '#38bdf8' },
         { vals: ramPct, color: '#34d399' },
       ];
       const prevScrub = els._sparkState?.scrub || null;

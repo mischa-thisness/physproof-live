@@ -1,8 +1,6 @@
 // PhysProof Live — Strictly Lazy 60 FPS Phase-2 Certified Q4.11 .pcbm Disturbance Simulator
 // Executes the exact certified Q4.11 ReLU MLP weights & nonlinear dynamics from /data/phase2-controllers.json:
-//   1. 6D Planar Quadrotor (16,726 leaves · rho=31/32 · 295-insn RV64 / 328-insn AArch64 .pcbm)
-//   2. 2-Qubit Bell-Manifold Lindblad Stabilizer (1,670 leaves · rho=15/16 · 235-insn RV64 / 262-insn AArch64 .pcbm)
-//   3. 4D Symplectic Stormer-Verlet Oscillator (763 leaves · rho=31/32 · 201-insn RV64 / 232-insn AArch64 .pcbm)
+//   6D Planar Quadrotor · 4D Acrobot · 3-Qubit Toffoli · 2-Qubit Lindblad · 4D Symplectic Stormer-Verlet
 // Zero cold-boot bytes on / · Strict CSP (zero inline styles, zero innerHTML).
 
 const ASSET_V = (() => {
@@ -10,6 +8,9 @@ const ASSET_V = (() => {
 })();
 const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
 
+const { MISSING, fig, has, plain } = await import(assetUrl('./figures.js'));
+
+const CONTROLLERS = '/data/phase2-controllers.json';
 const Q20_SCALE = 1048576;
 const PCBM_RC_LABEL = Object.freeze({
   0: 'STAGE0_VERIFIED',
@@ -276,6 +277,18 @@ export function stepPhase2Dynamics(sys, state, u) {
   return [q1 + h * f1, q2 + h * f2, q3 + h * f3, q4 + h * f4];
 }
 
+/** Whether a controller has every number it takes to simulate it. A null would silently count as 0. */
+export function canSimulate(sys) {
+  try {
+    const x = sys.sample_initial_state;
+    if (/null/.test(JSON.stringify([sys.P, sys.params, sys.controller, sys.u_clamps, x]))) return false;
+    const u = evalQ411Controller(sys, x);
+    return has(sys.out_dim, sys.controller.in_dim, sys.controller.hidden_dim, sys.h, sys.rho, sys.c_trap, sys.sublevel_c, evalLyapunovV(sys, x), ...u, ...stepPhase2Dynamics(sys, x, u));
+  } catch {
+    return false;
+  }
+}
+
 function el(tag, cls = '', text = null, tipKey = '') {
   const n = document.createElement(tag);
   if (cls) n.className = cls;
@@ -413,6 +426,7 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
     const sys = activeSys();
     if (!sys || !statEls) return;
     const contracting = lastDv <= 1e-12 || lastV <= sys.c_trap;
+    const unchecked = lastExec.engine === 'JS_FALLBACK';
     const rcName = PCBM_RC_LABEL[lastExec.verifyRc] || `RC_${lastExec.verifyRc}`;
     statEls.step.textContent = `k=${stepCount} (h=${sys.h}s)`;
     statEls.v.textContent = lastV > 99 ? lastV.toExponential(2) : lastV.toFixed(6);
@@ -428,7 +442,9 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
         ? `UNSAFE BYPASS (${rcName}) · ${lastExec.insns} RV64IM insns`
         : lastExec.insns > 0
         ? `RV64IM WASM CPU · ${lastExec.insns} insns/tick · ${rcName}`
-        : `${lastExec.engine} · ${rcName}`;
+        : unchecked
+        ? 'JS model · stage0_lrat.wasm not loaded, binary not checked'
+        : lastExec.engine;
     }
     statEls.badge.textContent = lastExec.blocked
       ? `STAGE-0 MONITOR BLOCKED ATTACK (${rcName}) · 0 RV64IM INSNS EXECUTED`
@@ -436,12 +452,14 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
       ? (lastV > sys.sublevel_c ? 'PASSIVE u=0 · ESCAPED SUBLEVEL' : 'PASSIVE u=0 · UNCONTROLLED')
       : lastExec.engine === 'RV64IM_BYPASSED_UNSAFE'
       ? `STAGE-0 BYPASSED · EXECUTING TAMPERED RV64IM (${rcName})`
+      : unchecked
+      ? 'NOT CHECKED · stage0_lrat.wasm NOT LOADED'
       : contracting
-      ? `RV64IM .pcbm VERIFIED ON WASM CPU (${lastExec.insns || sys.pcbm.rv64im.instruction_count} INSNS · ρ=${sys.rho_fraction})`
+      ? `RV64IM .pcbm VERIFIED ON WASM CPU (${lastExec.insns} INSNS · ρ=${sys.rho_fraction})`
       : 'RECOVERING INTO CERTIFIED SUBLEVEL';
     statEls.badge.className = lastExec.blocked
       ? 'pill eng-tier-a'
-      : ctrlMode === 'passive' || lastExec.engine === 'RV64IM_BYPASSED_UNSAFE'
+      : ctrlMode === 'passive' || unchecked || lastExec.engine === 'RV64IM_BYPASSED_UNSAFE'
       ? 'pill eng-tier-fail'
       : 'pill eng-tier-a';
   }
@@ -652,7 +670,7 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
       const fidelity = Math.max(0, Math.min(1, 1 - 0.5 * r2));
       c.fillStyle = '#94a3b8';
       c.font = '10px "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, monospace';
-      c.fillText(`6D 3-QUBIT TOFFOLI STABILIZER · ${sys.cert.leaf_count.toLocaleString()} LEAVES · F=${(fidelity * 100).toFixed(2)}%`, 12, 18);
+      c.fillText(`6D 3-QUBIT TOFFOLI STABILIZER · ${fig(sys.cert?.leaf_count)} LEAVES · F=${(fidelity * 100).toFixed(2)}%`, 12, 18);
     } else if (sys.id === 'lindblad2q4d') {
       // Bell-manifold coherence disk + fidelity ring
       const rad = Math.min(splitX * 0.34, cssH * 0.36);
@@ -801,9 +819,9 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
 
     const card = el('section', 'eng-card');
     const hdr = el('div', 'eng-card-hdr');
-    const liveBadge = el('span', 'pill eng-tier-a', `VERIFIED Q4.11 .pcbm · ${sys.cert.leaf_count.toLocaleString()} LEAVES · 0 AXIOMS`, 'p2sim.badge');
+    const liveBadge = el('span', 'pill eng-tier-a', `Q4.11 .pcbm · ${fig(sys.cert?.leaf_count)} LEAVES`, 'p2sim.badge');
     hdr.append(
-      el('span', 'eng-card-title', 'LIVE CERTIFIED Q4.11 .pcbm PHYSICS & DISTURBANCE SIMULATOR (5 SYSTEMS · 6D / ACROBOT / 3Q-TOFFOLI / 2Q-LINDBLAD / SYMPLECTIC)', 'p2sim.hdr'),
+      el('span', 'eng-card-title', 'LIVE CERTIFIED Q4.11 .pcbm PHYSICS & DISTURBANCE SIMULATOR (6D / ACROBOT / 3Q-TOFFOLI / 2Q-LINDBLAD / SYMPLECTIC)', 'p2sim.hdr'),
       liveBadge
     );
     card.append(hdr);
@@ -814,7 +832,7 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
     for (const sid of SYS_ORDER) {
       const sObj = data.systems[sid];
       if (!sObj) continue;
-      const b = el('button', `btn btn-xs eng-preset-btn${sid === activeSysId ? ' is-active' : ''}`, `${sObj.label.toUpperCase()} (${sObj.cert.leaf_count.toLocaleString()} LEAVES)`, `p2sim.sys.${sid}`);
+      const b = el('button', `btn btn-xs eng-preset-btn${sid === activeSysId ? ' is-active' : ''}`, `${sObj.label.toUpperCase()} (${fig(sObj.cert?.leaf_count)} LEAVES)`, `p2sim.sys.${sid}`);
       b.type = 'button';
       b.addEventListener('click', () => {
         activeSysId = sid;
@@ -895,11 +913,11 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
       return vEl;
     };
     const stepEl = addStat('DISCRETE TICK', 'k=0', 'p2sim.kv.tick');
-    const vEl = addStat('LYAPUNOV V(x)', '0.000000', 'p2sim.kv.lyap');
-    const dvEl = addStat('ΔV = V(x+) − ρV(x)', '0.000000', 'p2sim.kv.dv');
-    const uEl = addStat('RV64IM CONTROL u', '[0.000]', 'p2sim.kv.u');
-    const cpuEl = addStat('BARE-METAL WASM CPU', `RV64IM ${sys.pcbm.rv64im.instruction_count} insns (${sys.pcbm.rv64im.pcbm_size_bytes} B)`, 'p2sim.kv.cpu');
-    addStat('LEAN v4.37.0 PURE CIC₀', `${sys.cert.leaf_count.toLocaleString()} leaves · 0 axioms · Passive u=0 ΔV=+${sys.negative_controls.passive_u0_leaf_dv_q20}/2²⁰`, 'p2sim.kv.lean');
+    const vEl = addStat('LYAPUNOV V(x)', MISSING, 'p2sim.kv.lyap');
+    const dvEl = addStat('ΔV = V(x+) − ρV(x)', MISSING, 'p2sim.kv.dv');
+    const uEl = addStat('RV64IM CONTROL u', MISSING, 'p2sim.kv.u');
+    const cpuEl = addStat('BARE-METAL WASM CPU', MISSING, 'p2sim.kv.cpu');
+    addStat(`LEAN ${sys.cert?.lean_version ?? MISSING}`, `${fig(sys.cert?.leaf_count)} leaves · ${plain(sys.cert?.lean_axioms)} axioms · Passive u=0 ΔV=+${plain(sys.negative_controls?.passive_u0_leaf_dv_q20)}/2²⁰`, 'p2sim.kv.lean');
     infoPanel.append(kv);
 
     const foot = el('div', 'eng-btn-row');
@@ -930,29 +948,42 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
     hostEl.append(card);
   }
 
-  Promise.all([
-    fetch(assetUrl('/data/phase2-controllers.json'), { credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)),
-    fetch(assetUrl('/stage0_lrat.wasm'), { credentials: 'same-origin' })
-      .then((r) => (r.ok ? r.arrayBuffer() : null))
-      .then((buf) => (buf ? WebAssembly.instantiate(buf, {}) : null))
-      .then((res) => res?.instance?.exports || null)
-      .catch(() => null),
-  ])
-    .then(([doc, wasmExp]) => {
-      if (destroyed || !doc?.systems) return;
-      data = doc;
-      lratWasm = wasmExp;
-      renderShell();
-      resetSim(false);
-      scheduleNextFrame();
-    })
-    .catch(() => {});
+  const load = (path, read) =>
+    fetch(assetUrl(path), { credentials: 'same-origin' }).then((r) => (r.ok ? read(r) : null)).catch(() => null);
+  let loading = false;
+  /** Loads the controllers and the checker. What fails is not kept, so the next visit asks again. */
+  async function loadMissing() {
+    if (loading || destroyed || (data && lratWasm)) return;
+    loading = true;
+    const [doc, wasm] = await Promise.all([
+      data || load(CONTROLLERS, (r) => r.json()),
+      lratWasm || load('/stage0_lrat.wasm', async (r) => (await WebAssembly.instantiate(await r.arrayBuffer(), {})).instance.exports),
+    ]);
+    loading = false;
+    if (destroyed) return;
+    lratWasm = wasm;
+    if (data) return;
+    if (!SYS_ORDER.some((id) => canSimulate(doc?.systems?.[id]))) {
+      hostEl.replaceChildren(el('div', 'eng-err-msg', `${CONTROLLERS} could not be read, so none of its figures are shown.`));
+      return;
+    }
+    data = { ...doc, systems: Object.fromEntries(Object.entries(doc.systems).filter(([, sys]) => canSimulate(sys))) };
+    if (!data.systems[activeSysId]) activeSysId = SYS_ORDER.find((id) => data.systems[id]);
+    renderShell();
+    resetSim(false);
+    scheduleNextFrame();
+  }
+  loadMissing();
 
   return {
     setPaused(nextPaused) {
       paused = Boolean(nextPaused);
-      if (paused) stopFrame();
-      else if (data) {
+      if (paused) {
+        stopFrame();
+        return;
+      }
+      loadMissing();
+      if (data) {
         drawFrame();
         scheduleNextFrame();
       }

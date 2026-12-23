@@ -9,6 +9,8 @@ const ASSET_SEARCH = (() => {
   }
 })();
 
+const { MISSING, fig, fixed, has, ratioOf, sumOf, unit, verdict } = await import(`./figures.js${ASSET_SEARCH}`);
+
 const KERR_RG_KM = 1.476625038050125; // IAU 2015 nominal GM_sun/c^2 in km
 const REDUCED_MOTION =
   typeof window !== 'undefined' && typeof window.matchMedia === 'function'
@@ -55,30 +57,66 @@ function ensureSweepCss() {
   });
 }
 
-function kerrAreaKm2(mSolar, chi) {
-  const c = Math.max(-1, Math.min(1, Number(chi) || 0));
-  const rg = KERR_RG_KM * (Number(mSolar) || 0);
-  return 8 * Math.PI * rg * rg * (1 + Math.sqrt(Math.max(0, 1 - c * c)));
-}
+// Every figure below comes from /lab-sweep.json or from a live packet. What is missing there shows as a dash.
+const NOT_IN_FILE = 'NOT IN /lab-sweep.json';
+const VILLE_ALPHA = 0.05;
 
-function fmtNum(v, digits = 2) {
-  const n = Number(v);
-  if (!Number.isFinite(n)) return '--';
-  return n.toFixed(digits);
-}
+const fmtNum = (v, digits = 2) => fig(v, fixed(digits));
+const fmtInt = (v) => fig(v, (n) => Math.round(n).toLocaleString('en-US'));
+const fmtSigned = (v, digits = 2, suffix = '') => fig(v, (n) => `${n >= 0 ? '+' : ''}${n.toFixed(digits)}${suffix}`);
+const fmtPct = (part, digits = 2) => fig(part, (n) => `${(n * 100).toFixed(digits)}%`);
+const fmtExp = (v, digits = 2) => fig(v, (n) => n.toExponential(digits).replace('e+', 'e'));
+const fmtKilled = (killed, total) => (has(killed, total) ? `${killed}/${total} KILLED` : MISSING);
 
-function fmtInt(v) {
-  const n = Number(v);
-  if (!Number.isFinite(n)) return '--';
-  return Math.round(n).toLocaleString('en-US');
-}
+/** A field of a live packet as a number, or undefined if the packet lacks it. */
+const packetNum = (text) => (text && Number.isFinite(Number(text)) ? Number(text) : undefined);
 
-function fmtElapsed(sec) {
-  const s = Math.max(0, Math.floor(Number(sec) || 0));
+/** The computing units of a pool. The third pool reports them under another name. */
+const poolCu = (pool) => pool.cu_spent ?? pool.cu_used;
+
+const fmtElapsed = (sec) => fig(sec, (total) => {
+  const s = Math.max(0, Math.floor(total));
   const h = Math.floor(s / 3600);
   const m = Math.floor((s % 3600) / 60);
   const r = s % 60;
   return h > 0 ? `${h}h ${String(m).padStart(2, '0')}m` : `${m}m ${String(r).padStart(2, '0')}s`;
+});
+
+/** Trials and 5-sigma hits of a finished Monte Carlo pass. The file states the hits only in the text of a frame. */
+function monteCarloPass(frames, name) {
+  for (const frame of Array.isArray(frames) ? frames : []) {
+    const m = String(frame?.summary || '').match(/^\S+ (.+) ([\d,]+)\/([\d,]+) \(.*\b5sig=([\d,]+)\)/);
+    if (m && m[1] === name && m[2] === m[3]) {
+      return { trials: Number(m[2].replaceAll(',', '')), hits: Number(m[4].replaceAll(',', '')) };
+    }
+  }
+  return {};
+}
+
+/** The points of the look-elsewhere curve that carry both the Monte Carlo tail and the Gross-Vitells bound. */
+const leeCurve = (c3) => (Array.isArray(c3?.lee_curve) ? c3.lee_curve : []).filter((pt) => has(pt.u, pt.p_gv, pt.p_mc));
+
+/** Whether the Monte Carlo tail stays below the Gross-Vitells bound at every loaded point. */
+function leeVerdict(c3) {
+  const curve = leeCurve(c3);
+  if (!curve.length) return 'NO VERDICT';
+  return curve.every((pt) => pt.p_mc <= pt.p_gv) ? '<= GV' : 'ABOVE GV!';
+}
+
+/** The false-alarm rate of one scoring rule in the null calibration. */
+const nullFpr = (mdl, id) => (Array.isArray(mdl?.null_calibration) ? mdl.null_calibration : []).find((b) => b.id === id)?.fpr;
+
+/** The sum of 2^-d of the scoring rule that is no prefix code. The file states it only in the text of a canary. */
+function nonKraftSum(doc) {
+  const texts = (Array.isArray(doc?.canaries) ? doc.canaries : []).map((c) => String(c?.detail || ''));
+  const found = texts.map((text) => text.match(/sum\(2\^-d\) = ([\d.]+)/)).find(Boolean);
+  return found ? Number(found[1]) : undefined;
+}
+
+/** How often a null test raised a false alarm, against the limit that Ville's inequality sets. */
+function villeVerdict(fpr) {
+  if (!has(fpr)) return 'NO VERDICT';
+  return fpr <= VILLE_ALPHA ? 'SAFE' : 'BREACH!';
 }
 
 function prepCanvas(canvas) {
@@ -165,9 +203,7 @@ function parseSweepPacket(text) {
 }
 
 function evalMahalanobis2x2(dw0, dwa, cov) {
-  const c00 = Number(cov?.[0]?.[0] ?? 0.0033);
-  const c01 = Number(cov?.[0]?.[1] ?? -0.0122);
-  const c11 = Number(cov?.[1]?.[1] ?? 0.0561);
+  const [[c00, c01], [, c11]] = cov;
   const det = c00 * c11 - c01 * c01;
   if (!(det > 0)) return { d2: NaN, l10: NaN, d0: c00, d1: NaN };
   const inv00 = c11 / det;
@@ -180,9 +216,7 @@ function evalMahalanobis2x2(dw0, dwa, cov) {
 }
 
 function eig2x2(cov) {
-  const a = Number(cov?.[0]?.[0] ?? 0.0033);
-  const b = Number(cov?.[0]?.[1] ?? -0.0122);
-  const d = Number(cov?.[1]?.[1] ?? 0.0561);
+  const [[a, b], [, d]] = cov;
   const tr = a + d;
   const disc = Math.sqrt(Math.max(0, (a - d) * (a - d) + 4 * b * b));
   const l1 = Math.max(1e-9, (tr + disc) * 0.5);
@@ -191,45 +225,28 @@ function eig2x2(cov) {
   return { l1, l2, angle };
 }
 
-// Wave 2 Pass-1 empirical 250M-trial breakdown of Linear Gaussian Score (N-B)/sqrt(B)
-// across high-mass low-count CMS Run2016G+H windows (792,246 / 250M fake 5-sigma spikes = 206x breach!)
-const C3A_GAUSSIAN_SHORTCUT_LEE = [
-  { u: 1.0, p_mc: 0.9998 },
-  { u: 2.0, p_mc: 0.9762 },
-  { u: 4.0, p_mc: 0.6924 },
-  { u: 6.0, p_mc: 0.3685 },
-  { u: 8.0, p_mc: 0.1842 },
-  { u: 10.0, p_mc: 0.0914 },
-  { u: 12.0, p_mc: 0.0462 },
-  { u: 14.0, p_mc: 0.0241 },
-  { u: 16.0, p_mc: 0.0138 },
-  { u: 18.0, p_mc: 0.0086 },
+// What the simulation of a plant and its exported controller needs from the file.
+const PLANT_FIELDS = [
+  'dim', 'act_dim', 'dt', 'u_clip', 'k_q', 'k_nl', 'omega_nl', 'k_v', 'k_cpl', 'cpl_shift', 'b_u', 'p_qq', 'p_qv', 'p_vv',
 ];
+const isMatrix = (rows) => Array.isArray(rows) && rows.length > 0 && rows.every((row) => Array.isArray(row) && has(...row));
+const isVector = (row) => Array.isArray(row) && row.length > 0 && has(...row);
 
-const DEFAULT_UNSTABLE_PLANTS = {
-  quadrotor3d12d: {
-    name: 'quadrotor3d12d', label: '12D Inverted-Hover Quadrotor', dim: 12, act_dim: 6,
-    nl_kind: 'sin', dt: 0.04, u_clip: 4.5, k_q: 1.65, k_nl: 0.35, omega_nl: 1.8, k_v: 0.18,
-    k_cpl: 0.22, cpl_shift: 1, b_u: 5.2, p_qq: 1.0, p_qv: 0.25, p_vv: 0.25,
-  },
-  maglev3d16d: {
-    name: 'maglev3d16d', label: '16D Earnshaw-Repulsive MagLev', dim: 16, act_dim: 8,
-    nl_kind: 'cube', dt: 0.04, u_clip: 4.5, k_q: 1.85, k_nl: 0.42, omega_nl: 1.0, k_v: 0.20,
-    k_cpl: 0.18, cpl_shift: 1, b_u: 5.4, p_qq: 1.0, p_qv: 0.25, p_vv: 0.25,
-  },
-  orbital20d: {
-    name: 'orbital20d', label: '20D L1/L2 Halo-Orbit', dim: 20, act_dim: 10,
-    nl_kind: 'sin', dt: 0.04, u_clip: 4.5, k_q: 1.55, k_nl: 0.30, omega_nl: 1.6, k_v: 0.16,
-    k_cpl: 0.15, cpl_shift: 2, b_u: 5.4, p_qq: 1.0, p_qv: 0.25, p_vv: 0.25,
-  },
-};
+/** Whether the file describes this plant and its exported controller completely enough to simulate them. */
+function canSimulate(plant) {
+  const q11 = plant?.ctrl_q11;
+  return (
+    has(...PLANT_FIELDS.map((key) => plant?.[key])) &&
+    typeof plant.nl_kind === 'string' &&
+    isMatrix(q11?.w1_q11) && isVector(q11.b1_q11) && isMatrix(q11.w2_q11) && isVector(q11.b2_q11)
+  );
+}
 
-function evalQ411MlpJs(ctrlQ11, x, uClip = 4.5) {
-  const w1 = ctrlQ11?.w1_q11;
-  const b1 = ctrlQ11?.b1_q11;
-  const w2 = ctrlQ11?.w2_q11;
-  const b2 = ctrlQ11?.b2_q11;
-  if (!Array.isArray(w1) || !Array.isArray(w2)) return null;
+function evalQ411MlpJs(ctrlQ11, x, uClip) {
+  const w1 = ctrlQ11.w1_q11;
+  const b1 = ctrlQ11.b1_q11;
+  const w2 = ctrlQ11.w2_q11;
+  const b2 = ctrlQ11.b2_q11;
   const invQ11 = 1.0 / 2048.0;
   const hid = w1.length;
   const dim = x.length;
@@ -257,9 +274,7 @@ function evalQ411MlpJs(ctrlQ11, x, uClip = 4.5) {
 
 function evalPlantVQuad(cfg, x) {
   const d = cfg.act_dim;
-  const pqq = Number(cfg.p_qq ?? 1.0);
-  const pqv = Number(cfg.p_qv ?? 0.25);
-  const pvv = Number(cfg.p_vv ?? 0.25);
+  const { p_qq: pqq, p_qv: pqv, p_vv: pvv } = cfg;
   let vSum = 0;
   for (let k = 0; k < d; k++) {
     const qk = x[k];
@@ -271,14 +286,7 @@ function evalPlantVQuad(cfg, x) {
 
 function stepUnstablePlantJs(cfg, x, u) {
   const d = cfg.act_dim;
-  const dt = Number(cfg.dt ?? 0.04);
-  const kq = Number(cfg.k_q ?? 1.65);
-  const knl = Number(cfg.k_nl ?? 0.35);
-  const om = Number(cfg.omega_nl ?? 1.8);
-  const kv = Number(cfg.k_v ?? 0.18);
-  const kcpl = Number(cfg.k_cpl ?? 0.22);
-  const shift = Number(cfg.cpl_shift ?? 1);
-  const bu = Number(cfg.b_u ?? 5.2);
+  const { dt, k_q: kq, k_nl: knl, omega_nl: om, k_v: kv, k_cpl: kcpl, cpl_shift: shift, b_u: bu } = cfg;
   const isCube = cfg.nl_kind === 'cube';
   const xn = new Array(2 * d);
   for (let k = 0; k < d; k++) {
@@ -294,12 +302,10 @@ function stepUnstablePlantJs(cfg, x, u) {
   return xn;
 }
 
-function rolloutPhaseDrop(sysCfg, q0Init, v0Init, steps = 70) {
-  const cfg = sysCfg || DEFAULT_UNSTABLE_PLANTS.quadrotor3d12d;
-  const dim = Number(cfg.dim || 12);
-  const d = Number(cfg.act_dim || 6);
-  const uClip = Number(cfg.u_clip ?? 4.5);
-  const hasExportedWeights = Boolean(cfg.ctrl_q11?.w1_q11);
+/** Both runs from one drop: without control, and with the exported controller. Null if the file lacks the plant. */
+export function rolloutPhaseDrop(cfg, q0Init, v0Init, steps = 70) {
+  if (!canSimulate(cfg)) return null;
+  const { dim, act_dim: d, u_clip: uClip, v_ball_max: ball } = cfg;
 
   const mkInit = () => {
     const x = new Array(dim).fill(0);
@@ -323,45 +329,33 @@ function rolloutPhaseDrop(sysCfg, q0Init, v0Init, steps = 70) {
         deadEscapedAt = s;
       }
     }
-    let u = hasExportedWeights ? evalQ411MlpJs(cfg.ctrl_q11, xCtrl, uClip) : null;
-    if (!u) {
-      u = new Array(d);
-      for (let k = 0; k < d; k++) {
-        u[k] = Math.max(-uClip, Math.min(uClip, -1.6 * xCtrl[k] - 1.0 * xCtrl[d + k]));
-      }
-    }
-    xCtrl = stepUnstablePlantJs(cfg, xCtrl, u);
+    xCtrl = stepUnstablePlantJs(cfg, xCtrl, evalQ411MlpJs(cfg.ctrl_q11, xCtrl, uClip));
     ctrlPts.push({ q: xCtrl[0], v: xCtrl[d] });
   }
 
-  return {
-    q0: q0Init,
-    v0: v0Init,
-    vInit: v0,
-    vDeadEnd: evalPlantVQuad(cfg, xDead),
-    vCtrlEnd: evalPlantVQuad(cfg, xCtrl),
-    deadEscapedAt,
-    deadPts,
-    ctrlPts,
-    usedExportedQ411: hasExportedWeights,
-    sysName: cfg.name || 'quadrotor3d12d',
-  };
+  const vDeadEnd = evalPlantVQuad(cfg, xDead);
+  const vCtrlEnd = evalPlantVQuad(cfg, xCtrl);
+  const deadVerdict = deadEscapedAt > 0 ? `DIVERGED at step ${deadEscapedAt}` : vDeadEnd > v0 ? 'DIVERGING' : 'NOT DIVERGING';
+  // Stabilized means: the run ended inside the small ball around the origin that the certificate allows.
+  const ctrlVerdict = !has(ball) ? 'NO VERDICT' : vCtrlEnd <= ball ? 'STABILIZED' : 'NOT STABILIZED';
+  return { q0: q0Init, v0: v0Init, vInit: v0, vDeadEnd, vCtrlEnd, deadVerdict, ctrlVerdict, deadPts, ctrlPts };
+}
+
+async function loadSnapshot() {
+  try {
+    let res = await fetch('/lab-sweep.json', { cache: 'no-store' });
+    if (!res.ok) res = await fetch('/data/lab-sweep.json', { cache: 'no-store' });
+    if (!res.ok) return null;
+    const doc = await res.json();
+    return doc && doc.schema === 'ppl-lab-sweep-v1' ? doc : null;
+  } catch {
+    return null;
+  }
 }
 
 export async function mountSweepLabPanel(rootEl, hooks = {}) {
   const { onVerifyProof, onOpenSource, onOpenInIndex, onOpenLive } = hooks;
-  const prefetchSnap = (async () => {
-    try {
-      let res = await fetch('/lab-sweep.json', { cache: 'no-store' });
-      if (!res.ok) res = await fetch('/data/lab-sweep.json', { cache: 'no-store' });
-      if (!res.ok) return null;
-      const doc = await res.json();
-      return doc && doc.schema === 'ppl-lab-sweep-v1' ? doc : null;
-    } catch {
-      return null;
-    }
-  })();
-  const [, initialDoc] = await Promise.all([ensureSweepCss(), prefetchSnap]);
+  const [, initialDoc] = await Promise.all([ensureSweepCss(), loadSnapshot()]);
   rootEl.textContent = '';
 
   const state = {
@@ -406,12 +400,12 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     domEl(
       'div',
       'lsw-sub',
-      'Streams every GWTC-4.0 Malmquist reweighting vector, BlackJAX FP64 NSS compression step, and 94.15M-event CMS resonance file live over room=lab'
+      'Streams every GWTC-4.0 Malmquist reweighting vector, BlackJAX FP64 NSS compression step, and CMS dimuon file live over room=lab'
     )
   );
   const statusRow = domEl('div', 'lsw-status-row');
   const wsPill = tip(domEl('span', 'lsw-pill is-cyan', 'WS · CONNECTING room=lab'), 'lab.sweep.ws_status');
-  const revPill = tip(domEl('span', 'lsw-pill', 'REV #--'), 'lab.sweep.snapshot');
+  const revPill = tip(domEl('span', 'lsw-pill', `REV #${MISSING}`), 'lab.sweep.snapshot');
   const btnRefresh = tip(domEl('button', 'btn btn-xs', 'SYNC SNAPSHOT'), 'lab.sweep.snapshot');
   btnRefresh.type = 'button';
   const btnOpenLive = tip(domEl('button', 'btn btn-xs', 'OPEN #LIVE (room=lab)'), 'lab.sweep.ws_status');
@@ -423,27 +417,27 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   // Pool Telemetry Strip (5 KPI Cards: U1 + U2 + U3 + Combined CU + Timeline)
   const poolGrid = domEl('div', 'lsw-pool-grid');
   const u1Card = tip(domEl('div', 'lsw-pool-card'), 'lab.sweep.pool_u1');
-  const u1Val = domEl('div', 'lsw-pool-v is-emerald', 'U1 · STANDBY');
+  const u1Val = domEl('div', 'lsw-pool-v is-emerald', `U1 · ${MISSING}`);
   const u1Sub = domEl('div', 'lsw-pool-s', 'C2 Kerr + C4 Cosmology + MDL-596 GPU');
   u1Card.append(domEl('div', 'lsw-pool-k', 'POOL U1 · FP64 + MDL-596 GPU'), u1Val, u1Sub);
 
   const u2Card = tip(domEl('div', 'lsw-pool-card'), 'lab.sweep.pool_u2');
-  const u2Val = domEl('div', 'lsw-pool-v is-violet', 'U2 · STANDBY');
-  const u2Sub = domEl('div', 'lsw-pool-s', 'C3a CERN CC0 CMS 57-file + 500k MC LEE');
+  const u2Val = domEl('div', 'lsw-pool-v is-violet', `U2 · ${MISSING}`);
+  const u2Sub = domEl('div', 'lsw-pool-s', 'C3a CERN CC0 CMS dimuon stream + MC LEE');
   u2Card.append(domEl('div', 'lsw-pool-k', 'POOL U2 · COLLIDER GPU STREAM'), u2Val, u2Sub);
 
   const u3Card = tip(domEl('div', 'lsw-pool-card'), 'lab.sweep.pool_u3');
-  const u3Val = domEl('div', 'lsw-pool-v is-cyan', 'U3 · STANDBY');
+  const u3Val = domEl('div', 'lsw-pool-v is-cyan', `U3 · ${MISSING}`);
   const u3Sub = domEl('div', 'lsw-pool-s', '12D Quadrotor + 16D MagLev CROWN BaB');
   u3Card.append(domEl('div', 'lsw-pool-k', 'POOL U3 · CROWN BAB GPU SWARM'), u3Val, u3Sub);
 
   const cuCard = tip(domEl('div', 'lsw-pool-card'), 'lab.sweep.budget');
-  const cuVal = domEl('div', 'lsw-pool-v is-cyan', '0.00 / 80.0 CU');
-  const cuSub = domEl('div', 'lsw-pool-s', '6.0h TTL dead-man watchdog · 5,500 CU floor');
+  const cuVal = domEl('div', 'lsw-pool-v is-cyan', MISSING);
+  const cuSub = domEl('div', 'lsw-pool-s', 'TTL dead-man watchdog · CU reserve floor');
   cuCard.append(domEl('div', 'lsw-pool-k', '3-POOL BURN & HARD CAP'), cuVal, cuSub);
 
   const frameCard = tip(domEl('div', 'lsw-pool-card'), 'lab.sweep.replay');
-  const frameVal = domEl('div', 'lsw-pool-v is-amber', '1 FRAME · 0 LIVE');
+  const frameVal = domEl('div', 'lsw-pool-v is-amber', MISSING);
   const frameSub = domEl('div', 'lsw-pool-s', 'Append-only room=lab + R2 monotonic timeline');
   frameCard.append(domEl('div', 'lsw-pool-k', 'OBSERVATORY TIMELINE & WITNESSES'), frameVal, frameSub);
   poolGrid.append(u1Card, u2Card, u3Card, cuCard, frameCard);
@@ -451,9 +445,9 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   // Circuit Breaker + Time-Lapse Scrubber Rail
   const rail = domEl('div', 'lsw-rail');
   const breakers = domEl('div', 'lsw-breakers');
-  const brkFp64 = tip(domEl('span', 'lsw-pill is-live', 'FP64 LOCK · eps 1.11e-15'), 'lab.sweep.breaker_fp64');
-  const brkSpdx = tip(domEl('span', 'lsw-pill is-cyan', 'G0-SPDX · 0 B NON-CC0 LEAK'), 'lab.sweep.breaker_spdx');
-  const brkCanary = tip(domEl('span', 'lsw-pill is-rose', 'CANARIES · 4/4 KILLED'), 'lab.sweep.canaries');
+  const brkFp64 = tip(domEl('span', 'lsw-pill is-live', `FP64 LOCK · eps ${MISSING}`), 'lab.sweep.breaker_fp64');
+  const brkSpdx = tip(domEl('span', 'lsw-pill is-cyan', 'G0-SPDX · CC0 DATASETS ONLY'), 'lab.sweep.breaker_spdx');
+  const brkCanary = tip(domEl('span', 'lsw-pill is-rose', `CANARIES · ${MISSING}`), 'lab.sweep.canaries');
   const brkClass = tip(domEl('span', 'lsw-pill is-amber', 'CLASS-C -> CLASS-A RATIONAL'), 'lab.sweep.epistemic');
   breakers.append(brkFp64, brkSpdx, brkCanary, brkClass);
 
@@ -469,7 +463,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   replaySlider.max = '0';
   replaySlider.value = '0';
   replaySlider.setAttribute('aria-label', 'Time-lapse sweep replay scrubber');
-  const replayLbl = domEl('span', 'lsw-replay-label', 'FRAME 0 / 0');
+  const replayLbl = domEl('span', 'lsw-replay-label', `FRAME ${MISSING}`);
   replayBar.append(btnMode, btnPlay, replaySlider, replayLbl);
   rail.append(breakers, replayBar);
 
@@ -477,7 +471,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     domEl(
       'div',
       'lsw-notice',
-      'EPISTEMIC BOUNDARY: Off-kernel GPU empirical compute (Class C / etier=4..5, kernel_authority = 0). Rational ArbBall, LDL^T, and Poisson CL_s witness digests are emitted live alongside every completed step for independent Lean 4 / nanoda_lib verification.'
+      'EPISTEMIC BOUNDARY: Off-kernel GPU empirical compute. Rational ArbBall, LDL^T, and Poisson CL_s witness digests are emitted live alongside every completed step for independent Lean 4 / nanoda_lib verification.'
     ),
     'lab.sweep.epistemic'
   );
@@ -490,13 +484,13 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   inst1.setAttribute('aria-label', 'Instrument 1: Spinning Kerr Horizon Manifold and Malmquist Reweighting');
   const inst1Hdr = domEl('div', 'lsw-inst-hdr');
   const inst1HL = domEl('div', 'lsw-inst-hleft');
-  const c2PhaseEl = domEl('div', 'lsw-inst-sub', 'GWTC-4.0 + GW250114 · Disjoint inspiral vs t0-swept ringdown + Zenodo 16740117 Malmquist 1/P_det');
+  const c2PhaseEl = domEl('div', 'lsw-inst-sub', MISSING);
   inst1HL.append(
     tip(domEl('div', 'lsw-inst-title', 'INSTRUMENT 1 · C2-FULL SPINNING KERR MANIFOLD & MALMQUIST REWEIGHTING (U1 FP64)'), 'lab.sweep.c2_kerr'),
     c2PhaseEl
   );
   const inst1HR = domEl('div', 'lsw-inst-hright');
-  const c2StatusPill = domEl('span', 'lsw-pill is-live', 'C2 · SEEDED');
+  const c2StatusPill = domEl('span', 'lsw-pill is-live', `C2 · ${MISSING}`);
   const c2LeanBtn = domEl('button', 'btn btn-xs', 'KerrAreaSpinBridge.lean');
   c2LeanBtn.type = 'button';
   c2LeanBtn.dataset.leanMod = 'PhysProof.Holography.KerrAreaSpinBridge';
@@ -505,15 +499,15 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   inst1Hdr.append(inst1HL, inst1HR);
 
   const c2Kpis = domEl('div', 'lsw-mini-kpis');
-  const c2KpiEv = domEl('span', 'lsw-mini-v is-emerald', '1 / 40');
-  const c2KpiSavi = domEl('span', 'lsw-mini-v is-cyan', '+1.42');
-  const c2KpiSchw = domEl('span', 'lsw-mini-v is-amber', '+15.6%');
-  const c2KpiO4b = domEl('span', 'lsw-mini-v', '76.9-79.8% GR');
+  const c2KpiEv = domEl('span', 'lsw-mini-v is-emerald', MISSING);
+  const c2KpiSavi = domEl('span', 'lsw-mini-v is-cyan', MISSING);
+  const c2KpiSchw = domEl('span', 'lsw-mini-v is-amber', MISSING);
+  const c2KpiO4b = domEl('span', 'lsw-mini-v', MISSING);
   for (const [k, vEl] of [
     ['O4 EVENTS REWEIGHTED', c2KpiEv],
     ['SAVI LOG10(E_N) WEALTH', c2KpiSavi],
     ['MEAN SCHW. PROXY BIAS', c2KpiSchw],
-    ['ZENODO 24860081 O4B', c2KpiO4b],
+    ['ZENODO O4B QUANTILE', c2KpiO4b],
   ]) {
     const c = domEl('div', 'lsw-mini-kpi');
     c.append(domEl('span', 'lsw-mini-k', k), vEl);
@@ -550,7 +544,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   const t0SaviCanvas = document.createElement('canvas');
   t0SaviCanvas.className = 'lsw-canvas';
   t0Wrap.appendChild(t0SaviCanvas);
-  const c2RightNote = domEl('div', 'lsw-readout', 'Disjoint window guard strictly active: full-IMR posteriors quarantined (z_med = 0.08558 only); Schwarzschild M^2 proxy error tracked per event.');
+  const c2RightNote = domEl('div', 'lsw-readout', 'Disjoint window guard strictly active: full-IMR posteriors quarantined; Schwarzschild M^2 proxy error tracked per event.');
   c2BoxR.append(t0Wrap, c2RightNote);
   c2Dual.append(c2BoxL, c2BoxR);
   inst1.append(inst1Hdr, c2Kpis, c2Dual);
@@ -562,13 +556,13 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   inst2.setAttribute('aria-label', 'Instrument 2: Bayesian Nested Sampling Compression Funnel and dM_zp Cosmology Explorer');
   const inst2Hdr = domEl('div', 'lsw-inst-hdr');
   const inst2HL = domEl('div', 'lsw-inst-hleft');
-  const c4PhaseEl = domEl('div', 'lsw-inst-sub', 'Strict JAX_ENABLE_X64=1 · ACT DR6 + DESI DR2 (typed z=2.330 guard) + Union3 + DESY5 + CLASS');
+  const c4PhaseEl = domEl('div', 'lsw-inst-sub', MISSING);
   inst2HL.append(
     tip(domEl('div', 'lsw-inst-title', 'INSTRUMENT 2 · C4-FULL FP64 NESTED SAMPLING & INTERACTIVE dM_zp ELLIPSOIDS (U1 FP64)'), 'lab.sweep.c4_nss'),
     c4PhaseEl
   );
   const inst2HR = domEl('div', 'lsw-inst-hright');
-  const c4StatusPill = domEl('span', 'lsw-pill is-amber', 'C4 · SEEDED');
+  const c4StatusPill = domEl('span', 'lsw-pill is-amber', `C4 · ${MISSING}`);
   const c4LeanBtn = domEl('button', 'btn btn-xs', 'CosmologyLDLCert.lean');
   c4LeanBtn.type = 'button';
   c4LeanBtn.dataset.leanMod = 'PhysProof.Validation.RawData.CosmologyLDLCert';
@@ -577,10 +571,10 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   inst2Hdr.append(inst2HL, inst2HR);
 
   const c4Kpis = domEl('div', 'lsw-mini-kpis');
-  const c4KpiMod = domEl('span', 'lsw-mini-v is-amber', '4 / 6');
-  const c4KpiFp64 = domEl('span', 'lsw-mini-v is-cyan', '5.65e8x');
-  const c4KpiStar = domEl('span', 'lsw-mini-v is-emerald', '-0.02688 mag');
-  const c4KpiLdl = domEl('span', 'lsw-mini-v', 'L10=-122/33');
+  const c4KpiMod = domEl('span', 'lsw-mini-v is-amber', MISSING);
+  const c4KpiFp64 = domEl('span', 'lsw-mini-v is-cyan', MISSING);
+  const c4KpiStar = domEl('span', 'lsw-mini-v is-emerald', MISSING);
+  const c4KpiLdl = domEl('span', 'lsw-mini-v', MISSING);
   for (const [k, vEl] of [
     ['FP64 MODELS CONVERGED', c4KpiMod],
     ['FP64 vs FP32 ACCURACY', c4KpiFp64],
@@ -642,7 +636,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   const ellipsoidCanvas = document.createElement('canvas');
   ellipsoidCanvas.className = 'lsw-canvas';
   ellWrap.appendChild(ellipsoidCanvas);
-  const c4RightReadout = domEl('div', 'lsw-readout', 'd^2(LCDM) = -- | 2-dof p-value = --');
+  const c4RightReadout = domEl('div', 'lsw-readout', `d^2(LCDM) = ${MISSING} | 2-dof p-value = ${MISSING}`);
   c4BoxR.append(dmCtrlBar, ellWrap, c4RightReadout);
   c4Dual.append(c4BoxL, c4BoxR);
   inst2.append(inst2Hdr, c4Kpis, c4Dual);
@@ -654,14 +648,14 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   inst3.setAttribute('aria-label', 'Instrument 3: CERN CMS Dimuon Resonance Crystallizer and Profile-Likelihood CL_s Frontier');
   const inst3Hdr = domEl('div', 'lsw-inst-hdr');
   const inst3HL = domEl('div', 'lsw-inst-hleft');
-  const c3PhaseEl = domEl('div', 'lsw-inst-sub', 'CC0-1.0 CMS Run2016G+H NanoAODv9 (57 files via 4x xrdcp) + 100,000 GPU MC LEE Pseudo-Experiments');
+  const c3PhaseEl = domEl('div', 'lsw-inst-sub', MISSING);
   inst3HL.append(
     tip(domEl('div', 'lsw-inst-title', 'INSTRUMENT 3 · C3a-FULL CERN CMS DIMUON CRYSTALLIZER & 2D CL_s FRONTIER (U2 GPU)'), 'lab.sweep.c3a_spec'),
     c3PhaseEl
   );
   const inst3HR = domEl('div', 'lsw-inst-hright');
-  const c3StatusPill = domEl('span', 'lsw-pill is-violet', 'C3a · SEEDED');
-  const c3HoldPill = tip(domEl('span', 'lsw-pill is-rose', 'u1_lmu_ltau · HOLD (0 quark q)'), 'lab.sweep.c3a_cls');
+  const c3StatusPill = domEl('span', 'lsw-pill is-violet', `C3a · ${MISSING}`);
+  const c3HoldPill = tip(domEl('span', 'lsw-pill is-rose', `u1_lmu_ltau · ${MISSING}`), 'lab.sweep.c3a_cls');
   const c3LeanBtn = domEl('button', 'btn btn-xs', 'DimuonGrossVitells.lean');
   c3LeanBtn.type = 'button';
   c3LeanBtn.dataset.leanMod = 'PhysProof.Validation.RawData.DimuonGrossVitells';
@@ -670,10 +664,10 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   inst3Hdr.append(inst3HL, inst3HR);
 
   const c3Kpis = domEl('div', 'lsw-mini-kpis');
-  const c3KpiFiles = domEl('span', 'lsw-mini-v is-violet', '0 / 57');
-  const c3KpiPairs = domEl('span', 'lsw-mini-v is-cyan', '12,222,327');
-  const c3KpiMc = domEl('span', 'lsw-mini-v is-emerald', '0 / 100,000');
-  const c3KpiPglob = domEl('span', 'lsw-mini-v is-amber', 'p_glob <= 0.745');
+  const c3KpiFiles = domEl('span', 'lsw-mini-v is-violet', MISSING);
+  const c3KpiPairs = domEl('span', 'lsw-mini-v is-cyan', MISSING);
+  const c3KpiMc = domEl('span', 'lsw-mini-v is-emerald', MISSING);
+  const c3KpiPglob = domEl('span', 'lsw-mini-v is-amber', MISSING);
   for (const [k, vEl] of [
     ['ROOT FILES STREAMED', c3KpiFiles],
     ['OPPOSITE-SIGN DIMUONS', c3KpiPairs],
@@ -715,7 +709,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   const clsLeeCanvas = document.createElement('canvas');
   clsLeeCanvas.className = 'lsw-canvas';
   clsWrap.appendChild(clsLeeCanvas);
-  const c3RightReadout = domEl('div', 'lsw-readout', 'Background-free E4 [2000,3000] GeV: n_obs=0 (99.75% CL at 2.1 TeV, g=0.50). Off-kernel DY CL_s swept across dense M_Z\' grid.');
+  const c3RightReadout = domEl('div', 'lsw-readout', 'Off-kernel Drell-Yan CL_s swept across a dense M_Z\' grid, and the look-elsewhere tail of the Monte Carlo trials against the Gross-Vitells bound.');
   c3BoxR.append(clsWrap, c3RightReadout);
   c3Dual.append(c3BoxL, c3BoxR);
 
@@ -728,7 +722,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   const c3BtpShort = domEl('button', 'btn btn-xs lsw-btp-btn', 'BREAK: LINEAR GAUSSIAN SCORE');
   c3BtpShort.type = 'button';
   c3BtpLeft.append(c3BtpKicker, c3BtpHard, c3BtpShort);
-  const c3BtpBadge = domEl('span', 'lsw-pill is-live', '250M TRIALS · 3,859 5-SIGMA (CALIBRATED)');
+  const c3BtpBadge = domEl('span', 'lsw-pill is-live', MISSING);
   c3BtpBar.append(c3BtpLeft, c3BtpBadge);
 
   inst3.append(inst3Hdr, c3BtpBar, c3Kpis, c3Dual);
@@ -740,14 +734,14 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   instCtrl.setAttribute('aria-label', 'Instrument 4: Exhaustive 12D and 16D Neural CLF-CBF and CROWN Branch-and-Bound GPU Verification');
   const instCtrlHdr = domEl('div', 'lsw-inst-hdr');
   const instCtrlHL = domEl('div', 'lsw-inst-hleft');
-  const ctrlPhaseEl = domEl('div', 'lsw-inst-sub', '12D SE(3) Quadrotor + 16D Coupled 3D MagLev · STE-QAT + Adversarial PGD-CEGIS + Q4.11 GPU alpha,beta-CROWN BaB');
+  const ctrlPhaseEl = domEl('div', 'lsw-inst-sub', MISSING);
   instCtrlHL.append(
     tip(domEl('div', 'lsw-inst-title', 'INSTRUMENT 4 · CTRL-12D/16D EXHAUSTIVE CROWN BaB & PGD-CEGIS (U3 GPU)'), 'lab.sweep.ctrl_bab'),
     ctrlPhaseEl
   );
   const instCtrlHR = domEl('div', 'lsw-inst-hright');
-  const ctrlStatusPill = domEl('span', 'lsw-pill is-cyan', 'CTRL · ARMED');
-  const ctrlKernelPill = tip(domEl('span', 'lsw-pill is-amber', 'KERNEL AUTH = 0'), 'lab.sweep.epistemic');
+  const ctrlStatusPill = domEl('span', 'lsw-pill is-cyan', `CTRL · ${MISSING}`);
+  const ctrlKernelPill = tip(domEl('span', 'lsw-pill is-amber', `KERNEL AUTH = ${MISSING}`), 'lab.sweep.epistemic');
   const ctrlLeanBtn = domEl('button', 'btn btn-xs', 'Wave3UnstableCtrlCert.lean');
   ctrlLeanBtn.type = 'button';
   ctrlLeanBtn.dataset.leanMod = 'PhysProof.Targets.NeuralControl.KernelReplay.Wave3UnstableCtrlCert';
@@ -787,10 +781,10 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   ctrlBtpBar.append(ctrlBtpLeft, ctrlSysGrp);
 
   const ctrlKpis = domEl('div', 'lsw-mini-kpis');
-  const ctrlKpiLeaves = domEl('span', 'lsw-mini-v is-emerald', '336');
-  const ctrlKpiCov = domEl('span', 'lsw-mini-v is-cyan', '98.84%');
-  const ctrlKpiRound = domEl('span', 'lsw-mini-v is-amber', '0 / 12,000');
-  const ctrlKpiMut = domEl('span', 'lsw-mini-v is-rose', '4/4 KILLED');
+  const ctrlKpiLeaves = domEl('span', 'lsw-mini-v is-emerald', MISSING);
+  const ctrlKpiCov = domEl('span', 'lsw-mini-v is-cyan', MISSING);
+  const ctrlKpiRound = domEl('span', 'lsw-mini-v is-amber', MISSING);
+  const ctrlKpiMut = domEl('span', 'lsw-mini-v is-rose', MISSING);
   for (const [k, vEl] of [
     ['EXACT Q4.11 BaB LEAVES', ctrlKpiLeaves],
     ['CERTIFIED SAFE COVERAGE', ctrlKpiCov],
@@ -832,7 +826,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   const cegisCanvas = document.createElement('canvas');
   cegisCanvas.className = 'lsw-canvas';
   cegisWrap.appendChild(cegisCanvas);
-  const ctrlRightReadout = domEl('div', 'lsw-readout', 'Tracks 524,288-sample GPU adversarial counterexample mining and certified Q4.11 leaf growth across 12D Quadrotor & 16D MagLev.');
+  const ctrlRightReadout = domEl('div', 'lsw-readout', 'Tracks GPU adversarial counterexample mining and certified Q4.11 leaf growth across 12D Quadrotor & 16D MagLev.');
   ctrlBoxR.append(cegisWrap, ctrlRightReadout);
   ctrlDual.append(ctrlBoxL, ctrlBoxR);
   instCtrl.append(instCtrlHdr, ctrlBtpBar, ctrlKpis, ctrlDual);
@@ -844,13 +838,13 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   instMdl.setAttribute('aria-label', 'Instrument 5: DR-20261221-F596 Looped Universal Transformer Thermodynamic-MDL Pareto and Kraft SAVI Stress-Test');
   const instMdlHdr = domEl('div', 'lsw-inst-hdr');
   const instMdlHL = domEl('div', 'lsw-inst-hleft');
-  const mdlPhaseEl = domEl('div', 'lsw-inst-sub', '30-Point Looped Universal Transformer (R_t, R_s) GPU Sweep vs Prefix-Free .bdag + UnitChart U_Z^-1 SAVI (100k Null Calibration)');
+  const mdlPhaseEl = domEl('div', 'lsw-inst-sub', MISSING);
   instMdlHL.append(
     tip(domEl('div', 'lsw-inst-title', 'INSTRUMENT 5 · MDL-596 THERMODYNAMIC-MDL PARETO & KRAFT SAVI STRESS-TEST (U1 GPU)'), 'lab.sweep.mdl_pareto'),
     mdlPhaseEl
   );
   const instMdlHR = domEl('div', 'lsw-inst-hright');
-  const mdlStatusPill = domEl('span', 'lsw-pill is-amber', 'MDL-596 · ARMED');
+  const mdlStatusPill = domEl('span', 'lsw-pill is-amber', `MDL-596 · ${MISSING}`);
   const mdlLeanBtn = domEl('button', 'btn btn-xs', 'E4DischargeCore.lean');
   mdlLeanBtn.type = 'button';
   mdlLeanBtn.dataset.leanMod = 'PhysProof.Validation.RawData.E4DischargeCore';
@@ -859,10 +853,10 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   instMdlHdr.append(instMdlHL, instMdlHR);
 
   const mdlKpis = domEl('div', 'lsw-mini-kpis');
-  const mdlKpiGrid = domEl('span', 'lsw-mini-v is-amber', '0 / 30');
-  const mdlKpiCollapse = domEl('span', 'lsw-mini-v is-rose', '--');
-  const mdlKpiUz = domEl('span', 'lsw-mini-v is-cyan', '--');
-  const mdlKpiNull = domEl('span', 'lsw-mini-v is-emerald', '0 / 100,000');
+  const mdlKpiGrid = domEl('span', 'lsw-mini-v is-amber', MISSING);
+  const mdlKpiCollapse = domEl('span', 'lsw-mini-v is-rose', MISSING);
+  const mdlKpiUz = domEl('span', 'lsw-mini-v is-cyan', MISSING);
+  const mdlKpiNull = domEl('span', 'lsw-mini-v is-emerald', MISSING);
   for (const [k, vEl] of [
     ['UT (R_t, R_s) MODELS TRAINED', mdlKpiGrid],
     ['VARIATIONAL KL COLLAPSE', mdlKpiCollapse],
@@ -896,7 +890,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   mdlBoxR.append(
     (() => {
       const h = domEl('div', 'lsw-chart-hdr');
-      h.append(tip(domEl('span', 'lsw-chart-title', '100K NULL CALIBRATION (NON-KRAFT BREACH vs UNIT-CHART SAVI)'), 'lab.sweep.mdl_savi'), mdlMetaR);
+      h.append(tip(domEl('span', 'lsw-chart-title', 'NULL CALIBRATION (NON-KRAFT AST vs UNIT-CHART SAVI)'), 'lab.sweep.mdl_savi'), mdlMetaR);
       return h;
     })()
   );
@@ -917,7 +911,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   const mdlBtpShort = domEl('button', 'btn btn-xs lsw-btp-btn', 'BREAK: NON-KRAFT AST DEPTH');
   mdlBtpShort.type = 'button';
   mdlBtpLeft.append(mdlBtpKicker, mdlBtpHard, mdlBtpShort);
-  const mdlBtpBadge = domEl('span', 'lsw-pill is-live', 'VILLE SAFE · 0.24% FPR <= 5% (U_Z^-1 = 2.94x)');
+  const mdlBtpBadge = domEl('span', 'lsw-pill is-live', MISSING);
   mdlBtpBar.append(mdlBtpLeft, mdlBtpBadge);
 
   instMdl.append(instMdlHdr, mdlBtpBar, mdlKpis, mdlDual);
@@ -931,14 +925,14 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
 
   const feedBox = domEl('div', 'lsw-chart-box');
   const feedHdr = domEl('div', 'lsw-chart-hdr');
-  const feedCountEl = domEl('span', 'lsw-chart-meta', '0 events');
+  const feedCountEl = domEl('span', 'lsw-chart-meta', MISSING);
   feedHdr.append(tip(domEl('span', 'lsw-chart-title', 'FOREVER APPEND-ONLY [SWEEP] STREAM (room=lab)'), 'lab.sweep.ws_status'), feedCountEl);
   const feedList = domEl('div', 'lsw-feed-list');
   feedBox.append(feedHdr, feedList);
 
   const canaryBox = domEl('div', 'lsw-chart-box');
   const canaryHdr = domEl('div', 'lsw-chart-hdr');
-  const canaryCountEl = domEl('span', 'lsw-chart-meta', '4/4 KILLED');
+  const canaryCountEl = domEl('span', 'lsw-chart-meta', MISSING);
   canaryHdr.append(tip(domEl('span', 'lsw-chart-title', 'LIVE PLANTED-MUTANT CANARIES (SELF-AUDITING SCIENCE)'), 'lab.sweep.canaries'), canaryCountEl);
   const canaryList = domEl('div', 'lsw-canary-list');
   canaryBox.append(canaryHdr, canaryList);
@@ -1004,6 +998,12 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       saviTraj: saviAll.slice(0, saviTake),
       nssTrace: nssAll.slice(0, nssTake),
     };
+  }
+
+  function drawMissing(ctx, text, x, y) {
+    ctx.fillStyle = '#8b9eb5';
+    ctx.font = '11px "Google Sans Code", ui-monospace, monospace';
+    ctx.fillText(text, x, y);
   }
 
   function drawKerrManifold(slice) {
@@ -1078,32 +1078,31 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     // Plot each O4 event: ghost cyan raw -> Malmquist 1/P_det arrow -> neon emerald/amber reweighted
     state.c2PointsScreen = [];
     for (const ev of slice.c2Events) {
-      const mRaw = Number(ev.m_raw ?? ev.m_rew ?? 60);
-      const chiRaw = Number(ev.chi_raw ?? ev.chi_rew ?? 0.68);
-      const mRew = Number(ev.m_rew ?? mRaw);
-      const chiRew = Number(ev.chi_rew ?? chiRaw);
-      const x1 = toX(Math.max(mMin, Math.min(mMax, mRaw)));
-      const y1 = toY(Math.max(chiMin, Math.min(0.995, chiRaw)));
-      const x2 = toX(Math.max(mMin, Math.min(mMax, mRew)));
-      const y2 = toY(Math.max(chiMin, Math.min(0.995, chiRew)));
+      if (!has(ev.m_rew, ev.chi_rew)) continue;
+      const x2 = toX(Math.max(mMin, Math.min(mMax, ev.m_rew)));
+      const y2 = toY(Math.max(chiMin, Math.min(0.995, ev.chi_rew)));
       const isHot = state.hoveredC2Id === ev.id;
-      const isPos = Number(ev.delta_a_km2 ?? 1) >= 0;
 
-      // Ghost raw point
-      ctx.fillStyle = 'rgba(0, 240, 255, 0.35)';
-      ctx.strokeStyle = 'rgba(0, 240, 255, 0.7)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.arc(x1, y1, isHot ? 4.5 : 3.2, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
+      if (has(ev.m_raw, ev.chi_raw)) {
+        const x1 = toX(Math.max(mMin, Math.min(mMax, ev.m_raw)));
+        const y1 = toY(Math.max(chiMin, Math.min(0.995, ev.chi_raw)));
+        // Ghost raw point
+        ctx.fillStyle = 'rgba(0, 240, 255, 0.35)';
+        ctx.strokeStyle = 'rgba(0, 240, 255, 0.7)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(x1, y1, isHot ? 4.5 : 3.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
 
-      // Malmquist shift vector
-      drawArrow(ctx, x1, y1, x2, y2, isHot ? '#ffb800' : 'rgba(255, 184, 0, 0.72)');
+        // Malmquist shift vector
+        drawArrow(ctx, x1, y1, x2, y2, isHot ? '#ffb800' : 'rgba(255, 184, 0, 0.72)');
+      }
 
-      // Reweighted final point
-      const r = isHot ? 6 : Math.max(3.6, Math.min(6.5, 2.5 + Math.log10(Math.max(5, Number(ev.snr) || 12)) * 2.1));
-      ctx.fillStyle = isPos ? '#00ff94' : '#ff3b5c';
+      // Reweighted final point: green if the horizon area grew, red if it shrank, grey if the file does not say
+      const size = has(ev.snr) ? 2.5 + Math.log10(Math.max(5, ev.snr)) * 2.1 : 0;
+      const r = isHot ? 6 : Math.max(3.6, Math.min(6.5, size));
+      ctx.fillStyle = !has(ev.delta_a_km2) ? '#8b9eb5' : ev.delta_a_km2 >= 0 ? '#00ff94' : '#ff3b5c';
       ctx.beginPath();
       ctx.arc(x2, y2, r, 0, Math.PI * 2);
       ctx.fill();
@@ -1143,25 +1142,29 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
 
     // --- TOP: GW250114 t0-sweep plateau ---
     drawGrid(ctx, padL, padT, pw, hTop, 5, 4);
-    const sweeps = Array.isArray(slice.doc.c2?.t0_sweeps) ? slice.doc.c2.t0_sweeps : [];
-    const aBench = Number(slice.doc.c2?.a_init_bench_km2 ?? 237223.1);
+    const sweeps = (Array.isArray(slice.doc.c2?.t0_sweeps) ? slice.doc.c2.t0_sweeps : [])
+      .filter((s) => has(s.t0_m, s.af_med, s.af_lo90, s.af_hi90));
+    const aBench = slice.doc.c2?.a_init_bench_km2;
     const aMin = 150000, aMax = 580000;
     const toX1 = (t0) => padL + (Math.max(0, Math.min(21, t0)) / 21) * pw;
     const toY1 = (a) => padT + hTop - ((Math.max(aMin, Math.min(aMax, a)) - aMin) / (aMax - aMin)) * hTop;
 
     // A_init benchmark floor
-    const yBench = toY1(aBench);
-    ctx.strokeStyle = '#00ff94';
-    ctx.lineWidth = 1.2;
-    ctx.setLineDash([4, 3]);
-    ctx.beginPath();
-    ctx.moveTo(padL, yBench);
-    ctx.lineTo(padL + pw, yBench);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.fillStyle = '#00ff94';
-    ctx.font = '9px "Google Sans Code", ui-monospace, monospace';
-    ctx.fillText(`A_init = ${fmtInt(aBench)} km^2`, padL + 6, yBench - 4);
+    if (has(aBench)) {
+      const yBench = toY1(aBench);
+      ctx.strokeStyle = '#00ff94';
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(padL, yBench);
+      ctx.lineTo(padL + pw, yBench);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#00ff94';
+      ctx.font = '9px "Google Sans Code", ui-monospace, monospace';
+      ctx.fillText(`A_init = ${fmtInt(aBench)} km^2`, padL + 6, yBench - 4);
+    }
+    if (!sweeps.length) drawMissing(ctx, `t0 SWEEP ${NOT_IN_FILE}`, padL + 14, padT + hTop * 0.4);
 
     for (const [mode, color, dx] of [
       ['220', '#00f0ff', -2],
@@ -1208,11 +1211,11 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
 
     // --- BOTTOM: Running Population SAVI Wealth log10(E_n) ---
     drawGrid(ctx, padL, yBot0, pw, hBot, 5, 3);
-    const traj = slice.saviTraj;
+    const traj = slice.saviTraj.filter((pt) => has(pt.log10_e));
     const maxN = Math.max(5, traj.length - 1);
     let maxE = 2.0;
     for (const pt of traj) {
-      if (Number(pt.log10_e) > maxE) maxE = Number(pt.log10_e);
+      if (pt.log10_e > maxE) maxE = pt.log10_e;
     }
     maxE = Math.ceil(maxE * 1.15 * 10) / 10;
     const toX2 = (n) => padL + (n / maxN) * pw;
@@ -1235,7 +1238,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       ctx.fillStyle = 'rgba(0, 255, 148, 0.14)';
       ctx.beginPath();
       ctx.moveTo(toX2(0), yBot0 + hBot);
-      traj.forEach((pt, idx) => ctx.lineTo(toX2(idx), toY2(Number(pt.log10_e) || 0)));
+      traj.forEach((pt, idx) => ctx.lineTo(toX2(idx), toY2(pt.log10_e)));
       ctx.lineTo(toX2(traj.length - 1), yBot0 + hBot);
       ctx.closePath();
       ctx.fill();
@@ -1245,14 +1248,16 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       ctx.beginPath();
       traj.forEach((pt, idx) => {
         const x = toX2(idx);
-        const y = toY2(Number(pt.log10_e) || 0);
+        const y = toY2(pt.log10_e);
         if (idx === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       });
       ctx.stroke();
+    } else {
+      drawMissing(ctx, `SAVI TRAJECTORY ${NOT_IN_FILE}`, padL + 14, yBot0 + hBot * 0.4);
     }
     ctx.fillStyle = '#7e93ad';
-    ctx.fillText(maxE.toFixed(1), 10, yBot0 + 9);
+    if (traj.length >= 2) ctx.fillText(maxE.toFixed(1), 10, yBot0 + 9);
     ctx.fillText('0.0', 14, yBot0 + hBot);
     ctx.fillText('POPULATION HAWKING AREA SAVI log10(E_n) vs EVENT N', padL + 8, h - 6);
   }
@@ -1269,10 +1274,11 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
 
     // --- TOP: Skilling Compression Funnel (-ln X vs normalized L*dX weight pulse) ---
     drawGrid(ctx, padL, padT, pw, hTop, 6, 3);
-    const trace = slice.nssTrace;
+    const trace = slice.nssTrace.filter((t) => has(t.neg_ln_x, t.weight));
     if (trace.length >= 2) {
-      const maxX = Math.max(10, ...trace.map((t) => Number(t.neg_ln_x) || 0));
-      const maxW = Math.max(1e-9, ...trace.map((t) => Number(t.weight) || 0));
+      const reachedX = Math.max(...trace.map((t) => t.neg_ln_x));
+      const maxX = Math.max(10, reachedX);
+      const maxW = Math.max(1e-9, ...trace.map((t) => t.weight));
       const toX = (v) => padL + (Math.max(0, v) / maxX) * pw;
       const toY = (v) => padT + hTop - (Math.max(0, v) / maxW) * (hTop - 8);
 
@@ -1296,7 +1302,8 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       ctx.stroke();
 
       // Overlay running ln Z convergence curve (amber)
-      const zVals = trace.map((t) => Number(t.ln_z)).filter(Number.isFinite);
+      const zTrace = trace.filter((t) => has(t.ln_z));
+      const zVals = zTrace.map((t) => t.ln_z);
       if (zVals.length >= 2) {
         const zMin = Math.min(...zVals);
         const zMax = Math.max(...zVals);
@@ -1305,9 +1312,9 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
         ctx.lineWidth = 1.4;
         ctx.setLineDash([4, 3]);
         ctx.beginPath();
-        trace.forEach((pt, idx) => {
+        zTrace.forEach((pt, idx) => {
           const x = toX(pt.neg_ln_x);
-          const y = padT + hTop - (((Number(pt.ln_z) || zMin) - zMin) / span) * (hTop - 16) - 6;
+          const y = padT + hTop - ((pt.ln_z - zMin) / span) * (hTop - 16) - 6;
           if (idx === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         });
@@ -1316,15 +1323,18 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       }
       ctx.fillStyle = '#00f0ff';
       ctx.font = '9px "Google Sans Code", ui-monospace, monospace';
-      ctx.fillText(`SKILLING PULSE L*dX (active: ${slice.doc.c4?.active_model || 'w0waCDM'})`, padL + 6, padT + 11);
+      ctx.fillText(`SKILLING PULSE L*dX (active: ${slice.doc.c4?.active_model || MISSING})`, padL + 6, padT + 11);
       ctx.fillStyle = '#7e93ad';
-      ctx.fillText(`-ln(X) -> ${maxX.toFixed(1)} nats`, padL + pw - 96, padT + hTop - 4);
+      ctx.fillText(`-ln(X) -> ${reachedX.toFixed(1)} nats`, padL + pw - 96, padT + hTop - 4);
+    } else {
+      drawMissing(ctx, `NSS TRACE ${NOT_IN_FILE}`, padL + 14, padT + hTop * 0.5);
     }
 
     // --- BOTTOM: Multi-Model Bayes-Factor Race (Delta ln Z vs LCDM) ---
     drawGrid(ctx, padL, yBot0, pw, hBot, 4, 1);
     const models = Array.isArray(slice.doc.c4?.models) ? slice.doc.c4.models : [];
-    const maxAbsZ = Math.max(4.5, ...models.map((m) => Math.abs(Number(m.delta_ln_z) || 0)));
+    const maxAbsZ = Math.max(4.5, ...models.map((m) => (has(m.delta_ln_z) ? Math.abs(m.delta_ln_z) : 0)));
+    if (!models.length) drawMissing(ctx, `MODELS ${NOT_IN_FILE}`, padL + 14, yBot0 + hBot * 0.5);
     const zeroX = padL + pw * 0.5;
     ctx.strokeStyle = '#364d6b';
     ctx.lineWidth = 1.2;
@@ -1336,16 +1346,16 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     const rowH = Math.max(14, Math.min(22, (hBot - 8) / Math.max(1, models.length)));
     models.forEach((m, idx) => {
       const y = yBot0 + 5 + idx * rowH;
-      const dz = Number(m.delta_ln_z) || 0;
-      const bw = (Math.abs(dz) / maxAbsZ) * (pw * 0.44);
-      const bx = dz >= 0 ? zeroX : zeroX - bw;
-      const color =
-        dz > 1.5 ? '#00ff94' : dz < -0.5 ? '#ff3b5c' : '#ffb800';
-      ctx.fillStyle = color;
-      ctx.fillRect(bx, y + 2, Math.max(2, bw), rowH - 6);
+      const dz = m.delta_ln_z;
+      if (has(dz)) {
+        const bw = (Math.abs(dz) / maxAbsZ) * (pw * 0.44);
+        const bx = dz >= 0 ? zeroX : zeroX - bw;
+        ctx.fillStyle = dz > 1.5 ? '#00ff94' : dz < -0.5 ? '#ff3b5c' : '#ffb800';
+        ctx.fillRect(bx, y + 2, Math.max(2, bw), rowH - 6);
+      }
       ctx.fillStyle = '#dbe7f5';
       ctx.font = '9.5px "Google Sans Code", ui-monospace, monospace';
-      const txt = `${m.label}  dlnZ=${dz >= 0 ? '+' : ''}${dz.toFixed(2)}  dG=${fmtNum(m.d_g, 2)}`;
+      const txt = `${m.label}  dlnZ=${fmtSigned(dz)}  dG=${fmtNum(m.d_g, 2)}`;
       ctx.fillText(txt.slice(0, 48), padL + 5, y + rowH - 5);
     });
     ctx.fillStyle = '#7e93ad';
@@ -1368,15 +1378,19 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     drawGrid(ctx, padL, padT, pw, ph, 6, 5);
 
     const ell = slice.doc.c4?.ellipsoid || {};
-    const cov = ell.cov || [[0.0033, -0.0122], [-0.0122, 0.0561]];
-    const w0_0 = Number(ell.w0_0 ?? -0.7535);
-    const wa_0 = Number(ell.wa_0 ?? -0.8445);
-    const dw0 = Number(ell.dw0_ddm ?? 3.868);
-    const dwa = Number(ell.dwa_ddm ?? -11.312);
+    const { cov, w0_0, wa_0, dw0_ddm: dw0, dwa_ddm: dwa } = ell;
     const dm = state.dmZp;
+    dmLbl.textContent = `dM_zp = ${fmtSigned(dm, 3)} mag`;
+    if (!has(w0_0, wa_0, dw0, dwa, cov?.[0]?.[0], cov?.[0]?.[1], cov?.[1]?.[1])) {
+      drawMissing(ctx, `ELLIPSOID ${NOT_IN_FILE}`, padL + 18, padT + ph * 0.5);
+      c4RightReadout.textContent = `(w0, wa) = ${MISSING} · d^2(LCDM) = ${MISSING}: the fit is not in /lab-sweep.json.`;
+      return;
+    }
 
     // Interpolate from live fine grid if present, else smooth linear slope from exact Wave 3 / U1 fit
-    const gridPts = Array.isArray(ell.grid) ? [...ell.grid].sort((a, b) => a.dm_zp - b.dm_zp) : [];
+    const gridPts = (Array.isArray(ell.grid) ? ell.grid : [])
+      .filter((g) => has(g.dm_zp, g.w0, g.wa))
+      .sort((a, b) => a.dm_zp - b.dm_zp);
     let curW0 = w0_0 + dw0 * dm;
     let curWa = wa_0 + dwa * dm;
     if (gridPts.length >= 2) {
@@ -1486,10 +1500,9 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
 
     const p2dof = Math.exp(-0.5 * Math.max(0, d2));
     const sigEq = Math.sqrt(Math.max(0, d2));
-    const verdict = in2Sig ? 'LCDM INSIDE 2-SIGMA (< 5.99)' : 'TENSION > 2-SIGMA (>= 5.99)';
-    dmLbl.textContent = `dM_zp = ${dm >= 0 ? '+' : ''}${dm.toFixed(3)} mag`;
+    const verdict = !has(d2) ? 'NO VERDICT' : in2Sig ? 'LCDM INSIDE 2-SIGMA (< 5.99)' : 'TENSION > 2-SIGMA (>= 5.99)';
     c4RightReadout.textContent =
-      `(w0, wa) = (${curW0.toFixed(4)}, ${curWa.toFixed(4)}) · Exact LDL^T d^2(LCDM) = ${d2.toFixed(3)} (${sigEq.toFixed(2)}s eff, p=${p2dof.toExponential(2)}) · ${verdict}`;
+      `(w0, wa) = (${curW0.toFixed(4)}, ${curWa.toFixed(4)}) · Exact LDL^T d^2(LCDM) = ${fmtNum(d2, 3)} (${fmtNum(sigEq, 2)}s eff, p=${fmtExp(p2dof)}) · ${verdict}`;
   }
 
   function drawDimuonSpectrum(slice) {
@@ -1508,6 +1521,9 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     const c3 = slice.doc.c3a || {};
     const edges = Array.isArray(c3.spectrum_edges_gev) ? c3.spectrum_edges_gev : [];
     const counts = Array.isArray(c3.spectrum_counts) ? c3.spectrum_counts : [];
+    const bins = counts
+      .map((count, i) => ({ mLo: edges[i], mHi: edges[i + 1], count }))
+      .filter((b) => has(b.mLo, b.mHi, b.count));
 
     // Standard Model spectroscopic resonance callouts
     const peaks = [
@@ -1532,23 +1548,23 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     }
 
     state.c3BinsScreen = [];
-    if (counts.length >= 2 && edges.length >= counts.length + 1) {
-      const maxC = Math.max(10, ...counts.map((c) => Number(c) || 0));
+    if (bins.length >= 2) {
+      const maxC = Math.max(10, ...bins.map((b) => b.count));
       const logYMax = Math.ceil(Math.log10(maxC + 1) * 10) / 10;
-      const toY = (c) => padT + ph - (Math.log10(Math.max(0.5, Number(c) || 0) + 1) / Math.max(1, logYMax)) * (ph - 12);
+      const toY = (c) => padT + ph - (Math.log10(Math.max(0.5, c) + 1) / Math.max(1, logYMax)) * (ph - 12);
 
       // Filled violet-cyan spectrum histogram
       ctx.fillStyle = 'rgba(181, 123, 255, 0.22)';
       ctx.beginPath();
-      ctx.moveTo(toX(edges[0]), padT + ph);
-      for (let i = 0; i < counts.length; i++) {
-        const mMid = Math.sqrt(edges[i] * edges[i + 1]);
+      ctx.moveTo(toX(bins[0].mLo), padT + ph);
+      for (const b of bins) {
+        const mMid = Math.sqrt(b.mLo * b.mHi);
         const x = toX(mMid);
-        const y = toY(counts[i]);
+        const y = toY(b.count);
         ctx.lineTo(x, y);
-        state.c3BinsScreen.push({ x, y, mLo: edges[i], mHi: edges[i + 1], mMid, count: Number(counts[i]) || 0 });
+        state.c3BinsScreen.push({ x, y, ...b, mMid });
       }
-      ctx.lineTo(toX(edges[counts.length]), padT + ph);
+      ctx.lineTo(toX(bins[bins.length - 1].mHi), padT + ph);
       ctx.closePath();
       ctx.fill();
 
@@ -1562,15 +1578,17 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       ctx.stroke();
 
       // Overlay Drell-Yan continuum fit [200, 3000] GeV
-      const dyGev = Array.isArray(c3.dy_fit_gev) ? c3.dy_fit_gev : [];
       const dyCnt = Array.isArray(c3.dy_fit_counts) ? c3.dy_fit_counts : [];
-      if (dyGev.length >= 2 && dyGev.length === dyCnt.length) {
+      const dyFit = (Array.isArray(c3.dy_fit_gev) ? c3.dy_fit_gev : [])
+        .map((m, idx) => ({ m, count: dyCnt[idx] }))
+        .filter((pt) => has(pt.m, pt.count));
+      if (dyFit.length >= 2) {
         ctx.strokeStyle = '#ffb800';
         ctx.lineWidth = 1.6;
         ctx.beginPath();
-        dyGev.forEach((m, idx) => {
-          const x = toX(m);
-          const y = toY(dyCnt[idx]);
+        dyFit.forEach((pt, idx) => {
+          const x = toX(pt.m);
+          const y = toY(pt.count);
           if (idx === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         });
@@ -1595,12 +1613,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       ctx.fillText(`10^${logYMax.toFixed(1)}`, 6, padT + 10);
       ctx.fillText('10^0', 12, padT + ph);
     } else {
-      ctx.fillStyle = '#8b9eb5';
-      ctx.font = '11px "Google Sans Code", ui-monospace, monospace';
-      ctx.fillText('Awaiting live file 1/57 from U2 xrdcp stream...', padL + 18, padT + ph * 0.5);
-      ctx.fillStyle = '#5c728d';
-      ctx.font = '10px "Google Sans Code", ui-monospace, monospace';
-      ctx.fillText('Peaks J/psi (3.1 GeV), Upsilon (9.5 GeV), Z0 (91.2 GeV) will crystallize live', padL + 18, padT + ph * 0.5 + 18);
+      drawMissing(ctx, `SPECTRUM ${NOT_IN_FILE}`, padL + 18, padT + ph * 0.5);
     }
 
     ctx.fillStyle = '#7e93ad';
@@ -1624,7 +1637,8 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     const c3 = slice.doc.c3a || {};
     // --- TOP: u1_b_minus_l 95% CL_s exclusion curve g_excl(M_Z') ---
     drawGrid(ctx, padL, padT, pw, hTop, 5, 3);
-    const curve = Array.isArray(c3.cls_grid?.cls_95_g_curve) ? c3.cls_grid.cls_95_g_curve : [];
+    const curve = (Array.isArray(c3.cls_grid?.cls_95_g_curve) ? c3.cls_grid.cls_95_g_curve : [])
+      .filter((pt) => has(pt.mass_gev, pt.g_excl_95));
     const mMin = 300, mMax = 3000, gMin = 0.0, gMax = 0.8;
     const toX1 = (m) => padL + ((Math.max(mMin, Math.min(mMax, m)) - mMin) / (mMax - mMin)) * pw;
     const toY1 = (g) => padT + hTop - ((Math.max(gMin, Math.min(gMax, g)) - gMin) / (gMax - gMin)) * hTop;
@@ -1649,6 +1663,8 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
         else ctx.lineTo(x, y);
       });
       ctx.stroke();
+    } else {
+      drawMissing(ctx, `CL_s CURVE ${NOT_IN_FILE}`, padL + 14, padT + hTop * 0.5);
     }
     ctx.fillStyle = '#ff6b85';
     ctx.font = '9px "Google Sans Code", ui-monospace, monospace';
@@ -1661,11 +1677,11 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
 
     // --- BOTTOM: Empirical GPU MC LEE Tail vs Gross-Vitells Upper Bound ---
     drawGrid(ctx, padL, yBot0, pw, hBot, 5, 3);
-    const lee = Array.isArray(c3.lee_curve) ? c3.lee_curve : [];
+    const lee = leeCurve(c3);
     const uMaxAxis = 18.0;
     const toX2 = (u) => padL + (Math.max(0, Math.min(uMaxAxis, u)) / uMaxAxis) * pw;
     const toY2 = (pval) => {
-      const lp = Math.log10(Math.max(1e-5, Math.min(1, Number(pval) || 1e-5)));
+      const lp = Math.log10(Math.max(1e-5, Math.min(1, pval)));
       return yBot0 + hBot - ((lp + 5) / 5) * (hBot - 6);
     };
 
@@ -1698,13 +1714,17 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       });
       ctx.stroke();
       ctx.setLineDash([]);
+    } else {
+      drawMissing(ctx, `LEE CURVE ${NOT_IN_FILE}`, padL + 14, yBot0 + hBot * 0.5);
     }
 
     // Linear Gaussian Score shortcut curve (crimson breach above Gross-Vitells ceiling!)
-    const gaussPts = Array.isArray(c3.gaussian_lee_curve) && c3.gaussian_lee_curve.length >= 2
-      ? c3.gaussian_lee_curve
-      : C3A_GAUSSIAN_SHORTCUT_LEE;
-    if (isShort) {
+    const gaussPts = (Array.isArray(c3.gaussian_lee_curve) ? c3.gaussian_lee_curve : []).filter((pt) => has(pt.u, pt.p_mc));
+    const showsShortcut = isShort && gaussPts.length >= 2;
+    if (isShort && !showsShortcut) {
+      drawMissing(ctx, `CURVE OF THE GAUSSIAN SCORE ${NOT_IN_FILE}`, padL + 6, yBot0 + hBot - 8);
+    }
+    if (showsShortcut) {
       ctx.fillStyle = 'rgba(255, 59, 92, 0.16)';
       ctx.beginPath();
       gaussPts.forEach((pt, idx) => {
@@ -1729,29 +1749,28 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
         else ctx.lineTo(x, y);
       });
       ctx.stroke();
-
-      ctx.fillStyle = '#ff6b85';
-      ctx.font = '9.5px "Google Sans Code", ui-monospace, monospace';
-      ctx.fillText('SHORTCUT BREACH: 792,246 / 250M FAKE 5-SIGMA (206x ILLEGAL!)', padL + 6, yBot0 + 24);
     }
 
-    const uObs = Number(c3.u_max_obs ?? 3.8532);
-    const xObs = toX2(uObs);
-    ctx.strokeStyle = '#00f0ff';
-    ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    ctx.moveTo(xObs, yBot0);
-    ctx.lineTo(xObs, yBot0 + hBot);
-    ctx.stroke();
-    ctx.fillStyle = '#00f0ff';
-    ctx.fillText(`u_obs=${uObs.toFixed(2)}`, Math.min(padL + pw - 68, xObs + 4), yBot0 + 12);
+    const uObs = c3.u_max_obs;
+    ctx.font = '9.5px "Google Sans Code", ui-monospace, monospace';
+    if (has(uObs)) {
+      const xObs = toX2(uObs);
+      ctx.strokeStyle = '#00f0ff';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(xObs, yBot0);
+      ctx.lineTo(xObs, yBot0 + hBot);
+      ctx.stroke();
+      ctx.fillStyle = '#00f0ff';
+      ctx.fillText(`u_obs=${uObs.toFixed(2)}`, Math.min(padL + pw - 68, xObs + 4), yBot0 + 12);
+    }
     ctx.fillStyle = '#7e93ad';
     ctx.fillText('10^0', 10, yBot0 + 10);
     ctx.fillText('10^-5', 6, yBot0 + hBot);
     ctx.fillText(
-      isShort
-        ? 'LINEAR GAUSSIAN SCORE (crimson BREACH) vs GROSS-VITELLS (amber)'
-        : 'GROSS-VITELLS (amber) vs EXACT POISSON LLR 250M MC (green)',
+      showsShortcut
+        ? 'LINEAR GAUSSIAN SCORE (crimson) vs GROSS-VITELLS (amber)'
+        : `GROSS-VITELLS (amber) vs EXACT POISSON LLR, ${fmtInt(c3.mc_trials_done)} MC TRIALS (green)`,
       padL + 6,
       h - 5
     );
@@ -1763,20 +1782,12 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     if (systems && systems[state.ctrlSystem]) {
       return systems[state.ctrlSystem];
     }
-    const base = DEFAULT_UNSTABLE_PLANTS[state.ctrlSystem] || DEFAULT_UNSTABLE_PLANTS.quadrotor3d12d;
-    return {
-      ...base,
-      bab_boxes: Array.isArray(ctrl.bab_boxes) ? ctrl.bab_boxes : [],
-      ibp_boxes: Array.isArray(ctrl.ibp_boxes) ? ctrl.ibp_boxes : null,
-      leaves_total: ctrl.leaves_total ?? 0,
-      certified_pct: ctrl.certified_pct ?? 100.0,
-      ibp_safe_pct: 0.0,
-      crown_mean_ugap: 0.111,
-      ibp_mean_ugap: 8.0,
-      crown_vs_ibp_ugap_ratio: 72.0,
-      deadstick_u0_div_pct: 80.5,
-    };
+    // Older files describe one system, without its plant.
+    const { bab_boxes, ibp_boxes, leaves_total, certified_pct } = ctrl;
+    return { bab_boxes, ibp_boxes, leaves_total, certified_pct };
   }
+
+  const plantLabel = (plant) => plant.label || ctrlSysBtns[state.ctrlSystem].textContent;
 
   function drawCtrlBab(slice) {
     const p = prepCanvas(babCanvas);
@@ -1792,26 +1803,14 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     drawGrid(ctx, padL, padT, pw, ph, 4, 4);
     const sysCfg = getActiveCtrlSystem(slice.doc);
     const isIbp = state.ctrlMode === 'shortcut';
-    let boxes = [];
-    if (isIbp) {
-      if (Array.isArray(sysCfg.ibp_boxes) && sysCfg.ibp_boxes.length) {
-        boxes = sysCfg.ibp_boxes;
-      } else {
-        // Fallback transformation from CROWN mosaic when viewing legacy snapshot: safe cells fail Naive IBP!
-        boxes = (Array.isArray(sysCfg.bab_boxes) ? sysCfg.bab_boxes : []).map((b) => ({
-          ...b,
-          status: b.status === 'safe' ? 'unknown' : b.status,
-        }));
-      }
-    } else {
-      boxes = Array.isArray(sysCfg.bab_boxes) ? sysCfg.bab_boxes : [];
-    }
+    const cells = isIbp ? sysCfg.ibp_boxes : sysCfg.bab_boxes;
+    const boxes = (Array.isArray(cells) ? cells : []).filter((b) => has(b.x0, b.x1, b.y0, b.y1));
 
     for (const b of boxes) {
-      const x1 = toX(Number(b.x0 ?? -1));
-      const x2 = toX(Number(b.x1 ?? 1));
-      const y1 = toY(Number(b.y1 ?? 1));
-      const y2 = toY(Number(b.y0 ?? -1));
+      const x1 = toX(b.x0);
+      const x2 = toX(b.x1);
+      const y1 = toY(b.y1);
+      const y2 = toY(b.y0);
       const st = String(b.status || 'unknown');
       ctx.fillStyle =
         st === 'safe' ? 'rgba(0, 255, 148, 0.22)'
@@ -1853,6 +1852,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     for (let di = 0; di < state.ctrlDrops.length; di++) {
       const drop = state.ctrlDrops[di];
       const roll = rolloutPhaseDrop(sysCfg, drop.q0, drop.v0, 70);
+      if (!roll) break;
       const isLatest = di === state.ctrlDrops.length - 1;
       if (isLatest) latestRoll = roll;
 
@@ -1926,16 +1926,14 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       ctx.fillStyle = '#ff6b85';
       ctx.font = '9.5px "Google Sans Code", ui-monospace, monospace';
       ctx.fillText(
-        `NAIVE IBP EXPLOSION: ${fmtNum(sysCfg.ibp_safe_pct ?? 0, 1)}% SAFE vs CROWN 100%`,
+        `NAIVE IBP EXPLOSION: ${fig(sysCfg.ibp_safe_pct, fixed(1, '%'))} SAFE vs CROWN ${fig(sysCfg.certified_pct, unit('%'))}`,
         padL + 12,
         padT + 19
       );
     }
 
     if (!boxes.length) {
-      ctx.fillStyle = '#8b9eb5';
-      ctx.font = '11px "Google Sans Code", ui-monospace, monospace';
-      ctx.fillText('Awaiting live Q4.11 BaB cell splits from U3 GPU...', padL + 16, padT + ph * 0.5);
+      drawMissing(ctx, `${isIbp ? 'IBP' : 'CROWN BaB'} CELLS ${NOT_IN_FILE}`, padL + 16, padT + ph * 0.42);
     }
 
     // Axes ticks & caption
@@ -1945,17 +1943,18 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     ctx.fillText(' 0.0', 6, cy + 3);
     ctx.fillText('-1.0', 6, padT + ph);
     ctx.fillText(
-      `${sysCfg.label || sysCfg.name} · ${isIbp ? 'NAIVE IBP (BROKEN)' : 'CROWN BaB (100%)'} · ${fmtInt(sysCfg.leaves_total || boxes.length)} LEAVES`,
+      `${plantLabel(sysCfg)} · ${isIbp ? 'NAIVE IBP (BROKEN)' : `CROWN BaB (${fig(sysCfg.certified_pct, unit('%'))})`} · ${fmtInt(sysCfg.leaves_total)} LEAVES`,
       padL + 8,
       h - 6
     );
 
     if (latestRoll) {
-      const tag = latestRoll.usedExportedQ411 ? 'EXPORTED Q4.11' : 'Q4.11';
       ctrlLeftReadout.textContent =
-        `DROP (q0=${latestRoll.q0 >= 0 ? '+' : ''}${latestRoll.q0.toFixed(2)}, v0=${latestRoll.v0 >= 0 ? '+' : ''}${latestRoll.v0.toFixed(2)}) on ${sysCfg.label}: ` +
-        `${tag} emerald V=${latestRoll.vInit.toFixed(3)} -> ${latestRoll.vCtrlEnd.toFixed(4)} (STABILIZED) vs ` +
-        `Dead-Stick u=0 crimson V=${latestRoll.vInit.toFixed(3)} -> ${latestRoll.vDeadEnd.toFixed(2)} (${latestRoll.deadEscapedAt > 0 ? `DIVERGED at step ${latestRoll.deadEscapedAt}` : 'DIVERGING'}) · Click mosaic to drop!`;
+        `DROP (q0=${fmtSigned(latestRoll.q0)}, v0=${fmtSigned(latestRoll.v0)}) on ${plantLabel(sysCfg)}: ` +
+        `EXPORTED Q4.11 emerald V=${fmtNum(latestRoll.vInit, 3)} -> ${fmtNum(latestRoll.vCtrlEnd, 4)} (${latestRoll.ctrlVerdict}) vs ` +
+        `Dead-Stick u=0 crimson V=${fmtNum(latestRoll.vInit, 3)} -> ${fmtNum(latestRoll.vDeadEnd, 2)} (${latestRoll.deadVerdict}) · Click mosaic to drop!`;
+    } else if (state.ctrlDrops.length && !isIbp) {
+      ctrlLeftReadout.textContent = `No trajectories: the plant or its exported controller is not in /lab-sweep.json.`;
     }
   }
 
@@ -1970,21 +1969,25 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     const yBot0 = padT + hTop + midGap;
 
     const ctrl = slice.doc.ctrl || {};
-    const hist = Array.isArray(ctrl.history) ? ctrl.history : [];
+    const hist = (Array.isArray(ctrl.history) ? ctrl.history : []).filter((pt) => has(pt.step));
 
     // TOP: PGD-CEGIS Contraction % (emerald) & CBF Invariance % (cyan)
     drawGrid(ctx, padL, padT, pw, hTop, 5, 3);
+    if (hist.length < 2) {
+      drawMissing(ctx, `STEP HISTORY ${NOT_IN_FILE}`, padL + 14, padT + hTop * 0.5);
+      drawMissing(ctx, `STEP HISTORY ${NOT_IN_FILE}`, padL + 14, yBot0 + hBot * 0.5);
+    }
     if (hist.length >= 2) {
-      const maxStep = Math.max(1, hist[hist.length - 1].step || hist.length);
+      const maxStep = Math.max(1, hist[hist.length - 1].step);
       const toX = (s) => padL + (Math.max(0, s) / maxStep) * pw;
       const toY = (pct) => padT + hTop - (Math.max(0, Math.min(100, pct)) / 100) * (hTop - 8);
       for (const [key, col] of [['contraction_pct', '#00ff94'], ['cbf_pct', '#00f0ff']]) {
         ctx.strokeStyle = col;
         ctx.lineWidth = 1.8;
         ctx.beginPath();
-        hist.forEach((pt, idx) => {
-          const x = toX(pt.step || idx);
-          const y = toY(Number(pt[key]) || 0);
+        hist.filter((pt) => has(pt[key])).forEach((pt, idx) => {
+          const x = toX(pt.step);
+          const y = toY(pt[key]);
           if (idx === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         });
@@ -2000,23 +2003,24 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
 
     // BOTTOM: Certified Volume Coverage % (violet) & Unverified Frontier % (amber)
     drawGrid(ctx, padL, yBot0, pw, hBot, 5, 3);
-    if (hist.length >= 2) {
-      const maxStep = Math.max(1, hist[hist.length - 1].step || hist.length);
+    const covered = hist.filter((pt) => has(pt.certified_pct));
+    if (covered.length >= 2) {
+      const maxStep = Math.max(1, covered[covered.length - 1].step);
       const toX = (s) => padL + (Math.max(0, s) / maxStep) * pw;
       const toY = (pct) => yBot0 + hBot - (Math.max(0, Math.min(100, pct)) / 100) * (hBot - 8);
       ctx.fillStyle = 'rgba(181, 123, 255, 0.18)';
       ctx.beginPath();
-      ctx.moveTo(toX(hist[0].step || 0), yBot0 + hBot);
-      hist.forEach((pt, idx) => ctx.lineTo(toX(pt.step || idx), toY(Number(pt.certified_pct) || 0)));
-      ctx.lineTo(toX(hist[hist.length - 1].step || hist.length - 1), yBot0 + hBot);
+      ctx.moveTo(toX(covered[0].step), yBot0 + hBot);
+      covered.forEach((pt) => ctx.lineTo(toX(pt.step), toY(pt.certified_pct)));
+      ctx.lineTo(toX(covered[covered.length - 1].step), yBot0 + hBot);
       ctx.closePath();
       ctx.fill();
       ctx.strokeStyle = '#b57bff';
       ctx.lineWidth = 1.9;
       ctx.beginPath();
-      hist.forEach((pt, idx) => {
-        const x = toX(pt.step || idx);
-        const y = toY(Number(pt.certified_pct) || 0);
+      covered.forEach((pt, idx) => {
+        const x = toX(pt.step);
+        const y = toY(pt.certified_pct);
         if (idx === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       });
@@ -2036,18 +2040,18 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
 
     drawGrid(ctx, padL, padT, pw, ph, 5, 4);
     const mdl = slice.doc.mdl || {};
-    const pts = Array.isArray(mdl.pareto_points) ? mdl.pareto_points : [];
+    const pts = (Array.isArray(mdl.pareto_points) ? mdl.pareto_points : []).filter((r) => has(r.e_phys, r.mdl_bits));
     if (pts.length) {
-      const xs = pts.map((r) => Math.log10(Math.max(1e-3, Number(r.e_phys) || 1)));
-      const ys = pts.map((r) => Number(r.mdl_bits) || 1);
+      const xs = pts.map((r) => Math.log10(Math.max(1e-3, r.e_phys)));
+      const ys = pts.map((r) => r.mdl_bits);
       const xMin = Math.min(...xs) - 0.15, xMax = Math.max(...xs) + 0.15;
       const yMin = Math.max(0, Math.min(...ys) * 0.85), yMax = Math.max(...ys) * 1.12;
       const toX = (lx) => padL + ((lx - xMin) / Math.max(0.1, xMax - xMin)) * pw;
       const toY = (v) => padT + ph - ((v - yMin) / Math.max(0.05, yMax - yMin)) * ph;
 
       // Discrete prefix-free .bdag reference line
-      if (Number.isFinite(Number(mdl.bdag_mdl_bits))) {
-        const yb = toY(Number(mdl.bdag_mdl_bits));
+      if (has(mdl.bdag_mdl_bits)) {
+        const yb = toY(mdl.bdag_mdl_bits);
         ctx.strokeStyle = '#00ff94';
         ctx.lineWidth = 1.4;
         ctx.setLineDash([4, 3]);
@@ -2099,7 +2103,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
           ctx.stroke();
           ctx.fillStyle = '#eef7ff';
           ctx.font = '9px "Google Sans Code", ui-monospace, monospace';
-          ctx.fillText(`OPT (Rt=${r.r_t}, Rs=${r.r_s})`, Math.min(padL + pw - 96, x + 8), Math.max(padT + 20, y - 5));
+          ctx.fillText(`OPT (Rt=${fmtInt(r.r_t)}, Rs=${fmtInt(r.r_s)})`, Math.min(padL + pw - 96, x + 8), Math.max(padT + 20, y - 5));
         }
       }
       ctx.fillStyle = '#7e93ad';
@@ -2107,9 +2111,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       ctx.fillText(yMax.toFixed(1), 6, padT + 10);
       ctx.fillText(yMin.toFixed(1), 6, padT + ph);
     } else {
-      ctx.fillStyle = '#8b9eb5';
-      ctx.font = '11px "Google Sans Code", ui-monospace, monospace';
-      ctx.fillText('Awaiting live Looped Universal Transformer (Rt, Rs) GPU sweep...', padL + 14, padT + ph * 0.5);
+      drawMissing(ctx, `LOOPED TRANSFORMER SWEEP ${NOT_IN_FILE}`, padL + 14, padT + ph * 0.5);
     }
     ctx.fillStyle = '#7e93ad';
     ctx.font = '9.5px "Google Sans Code", ui-monospace, monospace';
@@ -2130,9 +2132,10 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     // TOP: Empirical Type-I Null False-Alarm Rate bars vs Ville alpha=0.05 ceiling!
     drawGrid(ctx, padL, padT, pw, hTop, 4, 2);
     const nullBars = Array.isArray(mdl.null_calibration) ? mdl.null_calibration : [];
-    const maxFpr = Math.max(0.15, ...nullBars.map((b) => Number(b.fpr) || 0));
+    const maxFpr = Math.max(0.15, ...nullBars.map((b) => (has(b.fpr) ? b.fpr : 0)));
     const toX1 = (fpr) => padL + (Math.min(maxFpr, Math.max(0, fpr)) / maxFpr) * pw;
-    const xVille = toX1(0.05);
+    const xVille = toX1(VILLE_ALPHA);
+    if (!nullBars.length) drawMissing(ctx, `NULL CALIBRATION ${NOT_IN_FILE}`, padL + 14, padT + hTop * 0.6);
     ctx.strokeStyle = '#ff3b5c';
     ctx.lineWidth = 1.4;
     ctx.setLineDash([4, 3]);
@@ -2149,31 +2152,28 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     const rowH = Math.max(16, Math.min(26, (hTop - 18) / Math.max(1, nullBars.length)));
     nullBars.forEach((b, idx) => {
       const y = padT + 16 + idx * rowH;
-      const fpr = Number(b.fpr) || 0;
-      const breach = fpr > 0.05;
+      const fpr = b.fpr;
+      const breach = has(fpr) && fpr > VILLE_ALPHA;
       const dimRow = (isMdlShort && !breach) || (!isMdlShort && breach);
       ctx.fillStyle = breach
         ? (dimRow ? 'rgba(255, 59, 92, 0.42)' : '#ff3b5c')
         : (b.id === 'unit_chart'
           ? (dimRow ? 'rgba(0, 240, 255, 0.32)' : '#00f0ff')
           : (dimRow ? 'rgba(0, 255, 148, 0.32)' : '#00ff94'));
-      ctx.fillRect(padL, y + 2, Math.max(3, toX1(fpr) - padL), rowH - 6);
+      if (has(fpr)) ctx.fillRect(padL, y + 2, Math.max(3, toX1(fpr) - padL), rowH - 6);
       ctx.fillStyle = dimRow ? '#90a4bd' : '#f2f7ff';
-      ctx.fillText(`${b.label}  FPR=${(fpr * 100).toFixed(2)}%${breach ? ' (BREACH!)' : ' (SAFE)'}`, padL + 5, y + rowH - 6);
+      ctx.fillText(`${b.label}  FPR=${fmtPct(fpr)} (${villeVerdict(fpr)})`, padL + 5, y + rowH - 6);
     });
 
     // BOTTOM: Cumulative SAVI log10(E_n) race on real dimensional physics laws
     drawGrid(ctx, padL, yBot0, pw, hBot, 5, 3);
-    const race = Array.isArray(mdl.savi_race) ? mdl.savi_race : [];
+    const race = (Array.isArray(mdl.savi_race) ? mdl.savi_race : []).filter((r) => has(r.unit_bdag, r.plain_bdag, r.var_ut));
     if (race.length >= 2) {
-      const nkBoost = Math.log10(12.5); // sum 2^-d = 12.5 illegal Kraft inflation (+1.097 log10)
+      const nkSum = nonKraftSum(slice.doc);
+      const nkBoost = nkSum > 1 ? Math.log10(nkSum) : undefined; // how far the illegal Kraft sum inflates the wealth
       const maxE = Math.max(
         2.5,
-        ...race.flatMap((r) => [
-          (Number(r.unit_bdag) || 0) + (isMdlShort ? nkBoost : 0),
-          Number(r.plain_bdag) || 0,
-          Number(r.var_ut) || 0,
-        ])
+        ...race.flatMap((r) => [r.unit_bdag + (isMdlShort && has(nkBoost) ? nkBoost : 0), r.plain_bdag, r.var_ut])
       ) * 1.12;
       const toX2 = (i) => padL + (i / (race.length - 1)) * pw;
       const toY2 = (e) => yBot0 + hBot - (Math.max(0, Math.min(maxE, e)) / maxE) * (hBot - 8);
@@ -2183,31 +2183,35 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
         ctx.beginPath();
         race.forEach((pt, idx) => {
           const x = toX2(idx);
-          const y = toY2(Number(pt[k]) || 0);
+          const y = toY2(pt[k]);
           if (idx === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         });
         ctx.stroke();
       }
       if (isMdlShort) {
-        ctx.strokeStyle = '#ff3b5c';
-        ctx.lineWidth = 2.3;
-        ctx.setLineDash([5, 3]);
-        ctx.beginPath();
-        race.forEach((pt, idx) => {
-          const x = toX2(idx);
-          const y = toY2(Math.max(0, (Number(pt.plain_bdag) || 0) + nkBoost * ((idx + 1) / race.length)));
-          if (idx === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        });
-        ctx.stroke();
-        ctx.setLineDash([]);
+        if (has(nkBoost)) {
+          ctx.strokeStyle = '#ff3b5c';
+          ctx.lineWidth = 2.3;
+          ctx.setLineDash([5, 3]);
+          ctx.beginPath();
+          race.forEach((pt, idx) => {
+            const x = toX2(idx);
+            const y = toY2(Math.max(0, pt.plain_bdag + nkBoost * ((idx + 1) / race.length)));
+            if (idx === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          });
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
         ctx.fillStyle = '#ff6b85';
-        ctx.fillText('NON-KRAFT AST: sum 2^-d = 12.5 > 1 -> 30.64% NULL FPR (6.1x VILLE BREACH!)', padL + 6, yBot0 + 12);
+        ctx.fillText(`NON-KRAFT AST: sum 2^-d = ${fmtNum(nkSum, 1)} -> ${fmtPct(nullFpr(mdl, 'non_kraft'))} NULL FPR`, padL + 6, yBot0 + 12);
       } else {
         ctx.fillStyle = '#00f0ff';
         ctx.fillText('UnitChart .bdag (cyan) > .bdag (green) > Var UT (amber)', padL + 6, yBot0 + 11);
       }
+    } else {
+      drawMissing(ctx, `SAVI RACE ${NOT_IN_FILE}`, padL + 14, yBot0 + hBot * 0.5);
     }
     ctx.fillStyle = '#7e93ad';
     ctx.fillText(
@@ -2225,25 +2229,21 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     const { doc } = slice;
 
     // Header & Pool telemetry
-    revPill.textContent = `REV #${doc.revision ?? 1} · ${doc.status || 'ARMED'}`;
-    const u1 = doc.pools?.u1 || {};
-    const u2 = doc.pools?.u2 || {};
-    const u3 = doc.pools?.u3 || {};
+    revPill.textContent = `REV #${fig(doc.revision, String)} · ${doc.status || MISSING}`;
+    if (doc.epistemic_notice) noticeEl.textContent = `EPISTEMIC BOUNDARY: ${doc.epistemic_notice}`;
     const bud = doc.budget || {};
-    const totalCu = (Number(u1.cu_spent) || 0) + (Number(u2.cu_spent) || 0) + (Number(u3.cu_spent) || 0);
-    const cuCap = Number(bud.cu_cap_total ?? 80);
-
-    u1Val.textContent = `U1 · ${u1.status || 'STANDBY'} · ${u1.sku || 'FP64'}`;
-    u1Sub.textContent = `${u1.stage || 'C2+C4+MDL'} · ${fmtNum(u1.cu_spent, 2)} CU · ${fmtElapsed(u1.elapsed_s)}${u1.vram_used_mb ? ` · ${fmtInt(u1.vram_used_mb)}/${fmtInt(u1.vram_total_mb)} MiB` : ''}`;
-
-    u2Val.textContent = `U2 · ${u2.status || 'STANDBY'} · ${u2.sku || 'GPU'}`;
-    u2Sub.textContent = `${u2.stage || 'C3a'} · ${fmtNum(u2.cu_spent, 2)} CU · ${fmtElapsed(u2.elapsed_s)}${u2.vram_used_mb ? ` · ${fmtInt(u2.vram_used_mb)}/${fmtInt(u2.vram_total_mb)} MiB` : ''}`;
-
-    u3Val.textContent = `U3 · ${u3.status || 'STANDBY'} · ${u3.sku || 'GPU'}`;
-    u3Sub.textContent = `${u3.stage || 'CTRL-12D/16D'} · ${fmtNum(u3.cu_spent, 2)} CU · ${fmtElapsed(u3.elapsed_s)}${u3.vram_used_mb ? ` · ${fmtInt(u3.vram_used_mb)}/${fmtInt(u3.vram_total_mb)} MiB` : ''}`;
-
-    cuVal.textContent = `${totalCu.toFixed(2)} / ${cuCap.toFixed(1)} CU`;
-    cuSub.textContent = `U1 ${fmtNum(u1.cu_spent, 2)} + U2 ${fmtNum(u2.cu_spent, 2)} + U3 ${fmtNum(u3.cu_spent, 2)} CU · ${fmtNum(bud.hours_cap ?? 6, 1)}h cap`;
+    const poolEls = { u1: [u1Val, u1Sub], u2: [u2Val, u2Sub], u3: [u3Val, u3Sub] };
+    for (const [key, [valueEl, subEl]] of Object.entries(poolEls)) {
+      const pool = doc.pools?.[key] || {};
+      const vram = pool.vram_used_mb ? ` · ${fmtInt(pool.vram_used_mb)}/${fmtInt(pool.vram_total_mb)} MiB` : '';
+      valueEl.textContent = `${key.toUpperCase()} · ${pool.status || MISSING} · ${pool.sku || MISSING}`;
+      subEl.textContent = `${pool.stage || pool.lane || MISSING} · ${fmtNum(poolCu(pool), 2)} CU · ${fmtElapsed(pool.elapsed_s)}${vram}`;
+    }
+    const pools = Object.entries(doc.pools || {});
+    const totalCu = pools.length ? sumOf(pools, ([, pool]) => poolCu(pool)) : undefined;
+    cuVal.textContent = `${fmtNum(totalCu, 2)} / ${fmtNum(bud.cu_cap_total, 1)} CU`;
+    cuSub.textContent = `${pools.map(([key, pool]) => `${key.toUpperCase()} ${fmtNum(poolCu(pool), 2)}`).join(' + ') || MISSING} CU · ${fig(bud.hours_cap, fixed(1, 'h'))} cap`;
+    brkFp64.textContent = `FP64 LOCK · eps ${fmtExp(doc.pools?.u1?.fp64_eps)}`;
 
     const frames = Array.isArray(doc.frames) ? doc.frames : [];
     const maxIdx = Math.max(0, frames.length - 1);
@@ -2252,21 +2252,24 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       state.replayIdx = maxIdx;
       replaySlider.value = String(maxIdx);
     }
-    frameVal.textContent = `${frames.length} FRAMES · ${state.wsEventsCount} LIVE WS`;
-    replayLbl.textContent = `FRAME ${Math.min(state.replayIdx + 1, frames.length)} / ${frames.length}`;
+    frameVal.textContent = `${fmtInt(doc.frames?.length)} FRAMES · ${state.wsEventsCount} LIVE WS`;
+    replayLbl.textContent = frames.length
+      ? `FRAME ${Math.min(state.replayIdx + 1, frames.length)} / ${frames.length}`
+      : `FRAME ${MISSING}`;
 
     // Canaries
     const canaries = Array.isArray(doc.canaries) ? doc.canaries : [];
-    const killedCnt = canaries.filter((c) => String(c.verdict).toUpperCase() === 'KILLED').length;
-    brkCanary.textContent = `CANARIES · ${killedCnt}/${canaries.length} KILLED`;
-    canaryCountEl.textContent = `${killedCnt}/${canaries.length} KILLED`;
+    const isKilled = (c) => verdict(c.verdict) === 'KILLED';
+    const killedText = canaries.length ? fmtKilled(canaries.filter(isKilled).length, canaries.length) : MISSING;
+    brkCanary.textContent = `CANARIES · ${killedText}`;
+    canaryCountEl.textContent = killedText;
     canaryList.textContent = '';
     for (const c of [...canaries].reverse()) {
       const row = domEl('div', 'lsw-canary-row');
       const top = domEl('div', 'lsw-canary-top');
       top.append(
         domEl('span', '', `[${c.lane || 'GUARD'}] ${c.name || c.id}`),
-        domEl('span', 'lsw-pill is-rose', String(c.verdict || 'KILLED'))
+        domEl('span', isKilled(c) ? 'lsw-pill is-rose' : 'lsw-pill is-amber', verdict(c.verdict))
       );
       row.append(top, domEl('div', 'lsw-canary-sub', c.detail || ''));
       canaryList.appendChild(row);
@@ -2274,62 +2277,67 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
 
     // C2 KPIs
     const c2 = doc.c2 || {};
-    c2StatusPill.textContent = `C2 · ${c2.status || 'SEEDED'}`;
-    c2PhaseEl.textContent = c2.phase || c2PhaseEl.textContent;
-    c2KpiEv.textContent = `${slice.c2Events.length} / ${c2.events_total ?? slice.c2Events.length}`;
-    const lastSavi = slice.saviTraj.length ? Number(slice.saviTraj[slice.saviTraj.length - 1].log10_e) : 0;
-    c2KpiSavi.textContent = `${lastSavi >= 0 ? '+' : ''}${lastSavi.toFixed(2)}`;
-    const meanSchw =
-      slice.c2Events.length
-        ? slice.c2Events.reduce((acc, e) => acc + (Number(e.schw_overest_pct) || 0), 0) / slice.c2Events.length
-        : 0;
-    c2KpiSchw.textContent = `+${meanSchw.toFixed(1)}%`;
+    c2StatusPill.textContent = `C2 · ${c2.status || MISSING}`;
+    c2PhaseEl.textContent = c2.phase || MISSING;
+    const eventCount = slice.c2Events.length;
+    c2KpiEv.textContent = `${Array.isArray(c2.events) ? eventCount : MISSING} / ${fmtInt(c2.events_total)}`;
+    c2KpiSavi.textContent = fmtSigned(slice.saviTraj.at(-1)?.log10_e);
+    const schwSum = eventCount ? sumOf(slice.c2Events, (e) => e.schw_overest_pct) : undefined;
+    c2KpiSchw.textContent = fmtSigned(ratioOf(schwSum, eventCount), 1, '%');
+    const o4bRange = /[\d.]+%-[\d.]+%/.exec(c2.o4b_gr_concordance || '');
+    c2KpiO4b.textContent = o4bRange ? `${o4bRange[0]} GR` : MISSING;
 
     // C4 KPIs
     const c4 = doc.c4 || {};
-    c4StatusPill.textContent = `C4 · ${c4.status || 'SEEDED'}`;
-    c4PhaseEl.textContent = c4.phase || c4PhaseEl.textContent;
-    c4KpiMod.textContent = `${c4.models_done ?? (c4.models || []).length} / ${c4.models_total ?? 6}`;
-    c4KpiStar.textContent = `${fmtNum(c4.ellipsoid?.dm_zp_star ?? -0.02688, 5)} mag`;
-    c4KpiLdl.textContent = String(c4.ellipsoid?.ldl_witness || 'L10=-122/33').slice(0, 26);
+    c4StatusPill.textContent = `C4 · ${c4.status || MISSING}`;
+    c4PhaseEl.textContent = c4.phase || MISSING;
+    c4KpiMod.textContent = `${fmtInt(c4.models_done)} / ${fmtInt(c4.models_total)}`;
+    c4KpiFp64.textContent = `${fmtExp(c4.fp64_vs_fp32_ratio)}x`;
+    c4KpiStar.textContent = `${fmtNum(c4.ellipsoid?.dm_zp_star, 5)} mag`;
+    c4KpiLdl.textContent = String(c4.ellipsoid?.ldl_witness || MISSING).slice(0, 26);
 
     // C3a KPIs & Break-the-Physics UI state
     const c3 = doc.c3a || {};
     const c3Broken = state.c3aMode === 'shortcut';
-    c3StatusPill.textContent = c3Broken ? 'C3a · GAUSSIAN SHORTCUT (206x BREACH)' : `C3a · ${c3.status || 'SEEDED'}`;
+    const exactPass = monteCarloPass(frames, 'Exact Poisson LLR');
+    const gaussPass = monteCarloPass(frames, 'Profiled CUDA LEE');
+    const gaussRate = ratioOf(gaussPass.hits, gaussPass.trials);
+    const exactRate = ratioOf(exactPass.hits, exactPass.trials);
+    const falseAlarmRatio = fig(ratioOf(gaussRate, exactRate), fixed(0, 'x'));
+    c3HoldPill.textContent = `u1_lmu_ltau · ${c3.u1_lmu_ltau_status || MISSING}`;
+    c3StatusPill.textContent = c3Broken ? `C3a · GAUSSIAN SHORTCUT (${falseAlarmRatio} FALSE ALARMS)` : `C3a · ${c3.status || MISSING}`;
     c3StatusPill.className = c3Broken ? 'lsw-pill is-rose' : 'lsw-pill is-violet';
     c3BtpBar.className = c3Broken ? 'lsw-btp-bar is-broken' : 'lsw-btp-bar is-hardened';
     c3BtpHard.className = c3Broken ? 'btn btn-xs lsw-btp-btn' : 'btn btn-xs lsw-btp-btn is-hardened';
     c3BtpShort.className = c3Broken ? 'btn btn-xs lsw-btp-btn is-broken' : 'btn btn-xs lsw-btp-btn';
+    const c3Verdict = leeVerdict(c3);
     c3BtpBadge.textContent = c3Broken
-      ? 'BREACH · 792,246 / 250M FAKE 5-SIGMA (206x!)'
-      : '250M TRIALS · 3,859 / 250M 5-SIGMA (<= GV)';
-    c3BtpBadge.className = c3Broken ? 'lsw-pill is-rose' : 'lsw-pill is-live';
-    c3PhaseEl.textContent = c3.phase || c3PhaseEl.textContent;
-    c3KpiFiles.textContent = `${c3.files_done ?? 0} / ${c3.files_total ?? 57} (${fmtNum(c3.xrdcp_mb_s ?? 0, 1)} MB/s)`;
-    c3KpiPairs.textContent = fmtInt(c3.dimuon_pairs ?? 0);
-    c3KpiMc.textContent = `${fmtInt(c3.mc_trials_done ?? 0)} / ${fmtInt(c3.mc_trials_target ?? 100000)}`;
-    c3KpiPglob.textContent = c3Broken
-      ? 'p_MC(25)=3.17e-3 >> GV'
-      : `p_glob <= ${fmtNum(c3.p_global_gv ?? 0.7452, 4)}`;
+      ? `${fmtInt(gaussPass.hits)} / ${fmtInt(gaussPass.trials)} FAKE 5-SIGMA (${falseAlarmRatio})`
+      : `${fmtInt(exactPass.hits)} / ${fmtInt(exactPass.trials)} 5-SIGMA · MC TAIL ${c3Verdict}`;
+    c3BtpBadge.className = `lsw-pill ${c3Broken || c3Verdict === 'ABOVE GV!' ? 'is-rose' : c3Verdict === '<= GV' ? 'is-live' : 'is-amber'}`;
+    c3PhaseEl.textContent = c3.phase || MISSING;
+    c3KpiFiles.textContent = `${fmtInt(c3.files_done)} / ${fmtInt(c3.files_total)} (${fmtNum(c3.xrdcp_mb_s, 1)} MB/s)`;
+    c3KpiPairs.textContent = fmtInt(c3.dimuon_pairs);
+    c3KpiMc.textContent = `${fmtInt(c3.mc_trials_done)} / ${fmtInt(c3.mc_trials_target)}`;
+    c3KpiPglob.textContent = c3Broken ? `p_MC(25)=${fmtExp(gaussRate)}` : `p_glob <= ${fmtNum(c3.p_global_gv, 4)}`;
     c3RightReadout.textContent = c3Broken
-      ? 'SHORTCUT ACTIVE (Linear Gaussian Score (N-B)/sqrt(B)): multi-TeV low-count Poisson discreteness breaks the Gaussian tail, firing 792,246 fake 5-sigma alarms in 250M trials (206x illegal breach above Gross-Vitells)!'
-      : 'HARDENED (Exact Discrete Poisson LLR q_0 = 2[N ln(N/B) - (N - B)]): cuts 5-sigma false alarms 206x to 3,859 / 250M (p_MC(25) = 1.54e-5 <= p_GV = 2.87e-5), strictly respecting Gross-Vitells.';
+      ? `SHORTCUT ACTIVE (Linear Gaussian Score (N-B)/sqrt(B)): multi-TeV low-count Poisson discreteness breaks the Gaussian tail. It raised ${fmtInt(gaussPass.hits)} fake 5-sigma alarms in ${fmtInt(gaussPass.trials)} trials, ${falseAlarmRatio} as many as the exact count.`
+      : `HARDENED (Exact Discrete Poisson LLR q_0 = 2[N ln(N/B) - (N - B)]): ${fmtInt(exactPass.hits)} 5-sigma alarms in ${fmtInt(exactPass.trials)} trials (p_MC(25) = ${fmtExp(exactRate)}). MC tail against the Gross-Vitells bound at ${fmtInt(leeCurve(c3).length || undefined)} loaded points: ${c3Verdict}.`;
 
     // CTRL-12D/16D/20D KPIs, Kernel Authority & Break-the-Physics UI state
     const ctrl = doc.ctrl || {};
     const sysCfg = getActiveCtrlSystem(doc);
     const ctrlBroken = state.ctrlMode === 'shortcut';
-    const kAuth = Number(ctrl.kernel_authority ?? 0);
+    const kAuth = ctrl.kernel_authority;
     ctrlKernelPill.textContent = kAuth === 1
-      ? `KERNEL AUTH = 1 · ${ctrl.lean_toolchain || 'Lean v4.37.0'} · 0 AXIOMS`
-      : 'KERNEL AUTH = 0 (OFF-KERNEL)';
+      ? `KERNEL AUTH = 1 · ${ctrl.lean_toolchain || MISSING} · ${fmtInt(ctrl.lean_axioms)} AXIOMS`
+      : `KERNEL AUTH = ${fmtInt(kAuth)}${kAuth === 0 ? ' (OFF-KERNEL)' : ''}`;
     ctrlKernelPill.className = kAuth === 1 ? 'lsw-pill is-live' : 'lsw-pill is-amber';
     if (ctrl.lean_module) {
       ctrlLeanBtn.dataset.leanMod = ctrl.lean_module;
       ctrlLeanBtn.textContent = `${String(ctrl.lean_module).split('.').pop()}.lean`;
     }
-    ctrlStatusPill.textContent = ctrlBroken ? 'CTRL · NAIVE IBP (EXPLODED)' : `CTRL · ${ctrl.status || 'ARMED'}`;
+    ctrlStatusPill.textContent = ctrlBroken ? 'CTRL · NAIVE IBP (EXPLODED)' : `CTRL · ${ctrl.status || MISSING}`;
     ctrlStatusPill.className = ctrlBroken ? 'lsw-pill is-rose' : (kAuth === 1 ? 'lsw-pill is-live' : 'lsw-pill is-cyan');
     ctrlBtpBar.className = ctrlBroken ? 'lsw-btp-bar is-broken' : 'lsw-btp-bar is-hardened';
     ctrlBtpHard.className = ctrlBroken ? 'btn btn-xs lsw-btp-btn' : 'btn btn-xs lsw-btp-btn is-hardened';
@@ -2337,16 +2345,16 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     for (const [sid, sb] of Object.entries(ctrlSysBtns)) {
       sb.className = sid === state.ctrlSystem ? 'btn btn-xs lsw-sys-btn is-active' : 'btn btn-xs lsw-sys-btn';
     }
-    ctrlPhaseEl.textContent = ctrl.phase || ctrlPhaseEl.textContent;
-    ctrlKpiLeaves.textContent = fmtInt(sysCfg.leaves_total ?? ctrl.leaves_total ?? 336);
+    ctrlPhaseEl.textContent = ctrl.phase || MISSING;
+    ctrlKpiLeaves.textContent = fmtInt(sysCfg.leaves_total);
     ctrlKpiCov.textContent = ctrlBroken
-      ? `${fmtNum(sysCfg.ibp_safe_pct ?? 0, 1)}% SAFE (IBP)`
-      : `${fmtNum(sysCfg.certified_pct ?? ctrl.certified_pct ?? 100.0, 2)}%`;
-    ctrlKpiRound.textContent = `${fmtInt(ctrl.cegis_steps ?? 0)} / ${fmtInt(ctrl.cegis_target ?? 18000)}`;
-    ctrlKpiMut.textContent = `${ctrl.mutants_killed ?? 4}/${ctrl.mutants_total ?? 4} KILLED`;
+      ? `${fig(sysCfg.ibp_safe_pct, fixed(1, '%'))} SAFE (IBP)`
+      : fig(sysCfg.certified_pct, fixed(2, '%'));
+    ctrlKpiRound.textContent = `${fmtInt(ctrl.cegis_steps)} / ${fmtInt(ctrl.cegis_target)}`;
+    ctrlKpiMut.textContent = fmtKilled(ctrl.mutants_killed, ctrl.mutants_total);
     if (ctrlBroken) {
       ctrlLeftReadout.textContent =
-        `SHORTCUT ACTIVE (Naive IBP on ${sysCfg.label}): drops W2*diag(lam)*W1 input correlation (A_u = 0), blowing up control interval uncertainty ${fmtNum(sysCfg.crown_vs_ibp_ugap_ratio ?? 72, 1)}x and collapsing safe certification to ${fmtNum(sysCfg.ibp_safe_pct ?? 0, 1)}%!`;
+        `SHORTCUT ACTIVE (Naive IBP on ${plantLabel(sysCfg)}): drops W2*diag(lam)*W1 input correlation (A_u = 0), blowing up control interval uncertainty ${fig(sysCfg.crown_vs_ibp_ugap_ratio, fixed(1, 'x'))} and collapsing safe certification to ${fig(sysCfg.ibp_safe_pct, fixed(1, '%'))}!`;
     } else if (!state.ctrlDrops.length && ctrl.readout) {
       ctrlLeftReadout.textContent = ctrl.readout;
     }
@@ -2354,26 +2362,26 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     // MDL-596 KPIs & Break-the-Physics UI state
     const mdl = doc.mdl || {};
     const mdlBroken = state.mdlMode === 'shortcut';
-    mdlStatusPill.textContent = mdlBroken ? 'MDL-596 · NON-KRAFT AST (VILLE BREACH)' : `MDL-596 · ${mdl.status || 'ARMED'}`;
+    mdlStatusPill.textContent = mdlBroken ? 'MDL-596 · NON-KRAFT AST (VILLE BREACH)' : `MDL-596 · ${mdl.status || MISSING}`;
     mdlStatusPill.className = mdlBroken ? 'lsw-pill is-rose' : 'lsw-pill is-amber';
     mdlBtpBar.className = mdlBroken ? 'lsw-btp-bar is-broken' : 'lsw-btp-bar is-hardened';
     mdlBtpHard.className = mdlBroken ? 'btn btn-xs lsw-btp-btn' : 'btn btn-xs lsw-btp-btn is-hardened';
     mdlBtpShort.className = mdlBroken ? 'btn btn-xs lsw-btp-btn is-broken' : 'btn btn-xs lsw-btp-btn';
-    mdlBtpBadge.textContent = mdlBroken
-      ? 'VILLE BREACH · 30.64% FPR (6.1x ILLEGAL!)'
-      : `VILLE SAFE · 0.24% FPR <= 5% (U_Z^-1 = ${fmtNum(mdl.uz_inv_boost ?? 2.94, 2)}x)`;
-    mdlBtpBadge.className = mdlBroken ? 'lsw-pill is-rose' : 'lsw-pill is-live';
-    mdlPhaseEl.textContent = mdl.phase || mdlPhaseEl.textContent;
-    mdlKpiGrid.textContent = `${mdl.models_done ?? 0} / ${mdl.models_total ?? 30}`;
-    mdlKpiCollapse.textContent = mdl.kl_collapse_ratio ? `${fmtNum(mdl.kl_collapse_ratio, 1)}x` : '--';
-    mdlKpiUz.textContent = mdlBroken
-      ? 'sum 2^-d = 12.5 > 1'
-      : (mdl.uz_inv_boost ? `${fmtNum(mdl.uz_inv_boost, 2)}x (+${fmtNum(Math.log2(Math.max(1, mdl.uz_inv_boost)), 2)}b)` : '--');
-    mdlKpiNull.textContent = `${fmtInt(mdl.null_trials_done ?? 0)} / ${fmtInt(mdl.null_trials_target ?? 500000)}`;
+    const shownFpr = nullFpr(mdl, mdlBroken ? 'non_kraft' : 'unit_chart');
+    const mdlVerdict = villeVerdict(shownFpr);
+    const uzBoost = fig(mdl.uz_inv_boost, fixed(2, 'x'));
+    const uzBits = fmtSigned(has(mdl.uz_inv_boost) ? Math.log2(mdl.uz_inv_boost) : undefined);
+    mdlBtpBadge.textContent = `VILLE ${mdlVerdict} · ${fmtPct(shownFpr)} FPR, LIMIT ${fmtPct(VILLE_ALPHA, 0)}${mdlBroken ? '' : ` (U_Z^-1 = ${uzBoost})`}`;
+    mdlBtpBadge.className = `lsw-pill ${mdlVerdict === 'SAFE' ? 'is-live' : mdlVerdict === 'BREACH!' ? 'is-rose' : 'is-amber'}`;
+    mdlPhaseEl.textContent = mdl.phase || MISSING;
+    mdlKpiGrid.textContent = `${fmtInt(mdl.models_done)} / ${fmtInt(mdl.models_total)}`;
+    mdlKpiCollapse.textContent = fig(mdl.kl_collapse_ratio, fixed(1, 'x'));
+    mdlKpiUz.textContent = mdlBroken ? `sum 2^-d = ${fmtNum(nonKraftSum(doc), 1)}` : `${uzBoost} (${uzBits}b)`;
+    mdlKpiNull.textContent = `${fmtInt(mdl.null_trials_done)} / ${fmtInt(mdl.null_trials_target)}`;
     if (mdl.readout) mdlLeftReadout.textContent = mdl.readout;
     mdlRightReadout.textContent = mdlBroken
-      ? 'SHORTCUT ACTIVE (Naive Non-Kraft AST depth): branching factor b=6 makes sum 2^-d = 12.5 >> 1, shattering the supermartingale property and breaching Ville alpha=0.05 at 30.64% FPR (6.1x illegal across 500k GPU null trials)!'
-      : 'HARDENED (Prefix-Free .bdag + UnitChart): enforces exact Kraft sum = 1.0 (0.20%-0.24% null FPR << 5% Ville ceiling) while dimensional exclusion boosts true-law SAVI wealth by U_Z^-1 = 2.94x (+1.56 bits).';
+      ? `SHORTCUT ACTIVE (Naive Non-Kraft AST depth): the weights 2^-d sum to ${fmtNum(nonKraftSum(doc), 1)} instead of at most 1, which breaks the supermartingale property: ${fmtPct(shownFpr)} false alarms against Ville's limit of ${fmtPct(VILLE_ALPHA, 0)}, in ${fmtInt(mdl.null_trials_done)} GPU null trials.`
+      : `HARDENED (Prefix-Free .bdag + UnitChart): the weights sum to at most 1, and false alarms stay at ${fmtPct(nullFpr(mdl, 'plain_bdag'))} and ${fmtPct(shownFpr)} against Ville's limit of ${fmtPct(VILLE_ALPHA, 0)}. Dimensional exclusion boosts true-law SAVI wealth by U_Z^-1 = ${uzBoost} (${uzBits} bits).`;
 
     // Feed rows (seed from doc.frames + live WS rows)
     renderFeedList(frames);
@@ -2448,47 +2456,49 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
 
     // Immediate optimistic update + debounced authoritative R2 snapshot fetch
     if (state.doc) {
+      for (const lab of ['c2', 'c4', 'c3a']) state.doc[lab] ??= {};
       if (pkt.kind === 'c2_event' && f.id) {
         const ev = {
           id: f.id,
-          snr: Number(f.snr) || 15,
-          m_raw: Number(f.m_raw) || 60,
-          chi_raw: Number(f.chi_raw) || 0.68,
-          m_rew: Number(f.m_rew) || Number(f.m_raw) || 60,
-          chi_rew: Number(f.chi_rew) || Number(f.chi_raw) || 0.68,
-          a_init_km2: Number(f.a_init) || 200000,
-          a_final_km2: Number(f.a_final) || 320000,
-          delta_a_km2: Number(f.delta_a) || 120000,
-          p_det: Number(f.p_det) || 0.5,
-          malmquist_w: Number(f.w) || 2.0,
-          schw_overest_pct: Number(f.schw_pct) || 12.0,
-          savi_log10_e: Number(f.savi_e) || 0.1,
+          snr: packetNum(f.snr),
+          m_raw: packetNum(f.m_raw),
+          chi_raw: packetNum(f.chi_raw),
+          m_rew: packetNum(f.m_rew),
+          chi_rew: packetNum(f.chi_rew),
+          a_init_km2: packetNum(f.a_init),
+          a_final_km2: packetNum(f.a_final),
+          delta_a_km2: packetNum(f.delta_a),
+          p_det: packetNum(f.p_det),
+          malmquist_w: packetNum(f.w),
+          schw_overest_pct: packetNum(f.schw_pct),
+          savi_log10_e: packetNum(f.savi_e),
           witness_rational: f.witness || '',
         };
         if (!Array.isArray(state.doc.c2.events)) state.doc.c2.events = [];
         const idx = state.doc.c2.events.findIndex((e) => e.id === ev.id);
         if (idx >= 0) state.doc.c2.events[idx] = ev;
         else state.doc.c2.events.push(ev);
-        if (Number.isFinite(Number(f.savi_tot))) {
+        if (has(packetNum(f.savi_tot))) {
           if (!Array.isArray(state.doc.c2.savi_trajectory)) state.doc.c2.savi_trajectory = [];
-          state.doc.c2.savi_trajectory.push({ n: state.doc.c2.savi_trajectory.length, event: ev.id, log10_e: Number(f.savi_tot) });
+          state.doc.c2.savi_trajectory.push({ n: state.doc.c2.savi_trajectory.length, event: ev.id, log10_e: packetNum(f.savi_tot) });
         }
-      } else if (pkt.kind === 'c4_nss' && Number.isFinite(Number(f.neg_ln_x))) {
+      } else if (pkt.kind === 'c4_nss' && has(packetNum(f.neg_ln_x))) {
         if (!Array.isArray(state.doc.c4.nss_trace)) state.doc.c4.nss_trace = [];
         state.doc.c4.nss_trace.push({
-          neg_ln_x: Number(f.neg_ln_x),
-          weight: Number(f.weight) || 0,
-          ln_z: Number(f.ln_z) || 0,
-          model: f.model || state.doc.c4.active_model || 'w0waCDM',
+          neg_ln_x: packetNum(f.neg_ln_x),
+          weight: packetNum(f.weight),
+          ln_z: packetNum(f.ln_z),
+          model: f.model || state.doc.c4.active_model,
         });
         if (f.model) state.doc.c4.active_model = f.model;
-      } else if (pkt.kind === 'c3a_file' && Number.isFinite(Number(f.files_done))) {
-        state.doc.c3a.files_done = Number(f.files_done);
-        if (Number.isFinite(Number(f.events))) state.doc.c3a.events_scanned = Number(f.events);
-        if (Number.isFinite(Number(f.pairs))) state.doc.c3a.dimuon_pairs = Number(f.pairs);
-        if (Number.isFinite(Number(f.mb_s))) state.doc.c3a.xrdcp_mb_s = Number(f.mb_s);
-      } else if (pkt.kind === 'c3a_mc' && Number.isFinite(Number(f.trials))) {
-        state.doc.c3a.mc_trials_done = Number(f.trials);
+      } else if (pkt.kind === 'c3a_file' && has(packetNum(f.files_done))) {
+        const { c3a } = state.doc;
+        c3a.files_done = packetNum(f.files_done);
+        c3a.events_scanned = packetNum(f.events) ?? c3a.events_scanned;
+        c3a.dimuon_pairs = packetNum(f.pairs) ?? c3a.dimuon_pairs;
+        c3a.xrdcp_mb_s = packetNum(f.mb_s) ?? c3a.xrdcp_mb_s;
+      } else if (pkt.kind === 'c3a_mc' && has(packetNum(f.trials))) {
+        state.doc.c3a.mc_trials_done = packetNum(f.trials);
       }
       renderAll();
     }
@@ -2508,18 +2518,13 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
 
   async function fetchSnapshot() {
     if (state.destroyed) return;
-    try {
-      let res = await fetch('/lab-sweep.json', { cache: 'no-store' });
-      if (!res.ok) res = await fetch('/data/lab-sweep.json', { cache: 'no-store' });
-      if (!res.ok) return;
-      const doc = await res.json();
-      if (doc && doc.schema === 'ppl-lab-sweep-v1') {
-        state.doc = doc;
-        state.lastRefreshAt = Date.now();
-        renderAll();
-      }
-    } catch {
-      // keep existing hydrated snapshot
+    const doc = await loadSnapshot();
+    if (doc) {
+      state.doc = doc;
+      state.lastRefreshAt = Date.now();
+      renderAll();
+    } else if (!state.doc) {
+      revPill.textContent = '/lab-sweep.json COULD NOT BE READ';
     }
   }
 
@@ -2740,7 +2745,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       state.hoveredC2Id = nextId;
       if (best) {
         c2Readout.textContent =
-          `${best.id} (SNR ${fmtNum(best.snr, 1)}) · Raw (${fmtNum(best.m_raw, 1)} M_sun, chi=${fmtNum(best.chi_raw, 3)}) -> Malmquist w=${fmtNum(best.malmquist_w, 2)} (P_det=${fmtNum(best.p_det, 3)}) -> (${fmtNum(best.m_rew, 1)} M_sun, chi=${fmtNum(best.chi_rew, 3)}) · dA=+${fmtInt(best.delta_a_km2)} km^2 · Schw bias +${fmtNum(best.schw_overest_pct, 1)}% · witness ${best.witness_rational || '--'}`;
+          `${best.id} (SNR ${fmtNum(best.snr, 1)}) · Raw (${fmtNum(best.m_raw, 1)} M_sun, chi=${fmtNum(best.chi_raw, 3)}) -> Malmquist w=${fmtNum(best.malmquist_w, 2)} (P_det=${fmtNum(best.p_det, 3)}) -> (${fmtNum(best.m_rew, 1)} M_sun, chi=${fmtNum(best.chi_rew, 3)}) · dA=${fig(best.delta_a_km2, (n) => `${n >= 0 ? '+' : ''}${fmtInt(n)} km^2`)} · Schw bias ${fmtSigned(best.schw_overest_pct, 1, '%')} · witness ${best.witness_rational || MISSING}`;
       }
       const slice = getEffectiveSlice();
       if (slice) drawKerrManifold(slice);

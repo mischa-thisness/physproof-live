@@ -1,7 +1,10 @@
 // Lazy-loaded Exhibits pop-up (#exhibits / #exhibits/<slug>).
 // Zero cold-boot bytes; every number is loaded from /exhibits.json or shared landauer_calc.js.
 
-const { computeLandauerHeat } = await import(`./landauer_calc.js${new URL(import.meta.url).search}`);
+const [{ computeLandauerHeat }, { MISSING, add, fig, fixed, has, plain, verdict }] = await Promise.all([
+  import(`./landauer_calc.js${new URL(import.meta.url).search}`),
+  import(`./figures.js${new URL(import.meta.url).search}`),
+]);
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -37,11 +40,7 @@ function toneClass(tone) {
   return '';
 }
 
-function fmtSigned(v, digits = 4) {
-  const n = Number(v);
-  if (!Number.isFinite(n)) return '—';
-  return `${n >= 0 ? '+' : ''}${n.toFixed(digits)}`;
-}
+const fmtSigned = (v, digits = 4) => fig(v, (n) => `${n >= 0 ? '+' : ''}${n.toFixed(digits)}`);
 
 export function createExhibitsPop({ pop, btn, assetUrl, openLeanViewer, ensureKernelDrawer, switchView }) {
   let payload = null;
@@ -126,7 +125,7 @@ export function createExhibitsPop({ pop, btn, assetUrl, openLeanViewer, ensureKe
 
   function renderList() {
     pop.textContent = '';
-    pop.append(makeHeader('EXHIBITS · FIVE REPOSITORY RECORDS', false));
+    pop.append(makeHeader(`EXHIBITS · ${payload.exhibits.length} REPOSITORY RECORDS`, false));
     const list = el('div', 'exh-list');
     for (const ex of payload.exhibits) {
       const row = el('button', 'exh-row');
@@ -154,14 +153,15 @@ export function createExhibitsPop({ pop, btn, assetUrl, openLeanViewer, ensureKe
   }
 
   function renderAlmostDiscovery(ex) {
-    const d = ex.data;
+    const d = ex.data || {};
     const wrap = el('div', 'exh-detail');
     const banner = el('div', 'exh-banner exh-banner-warn');
-    const bPill = el('span', 'pill c-sorry', d.promotion_allowed ? 'PROMOTED' : 'HELD — NOT CLAIMED');
+    const held = d.promotion_allowed === false;
+    const bPill = el('span', 'pill c-sorry', held ? 'HELD — NOT CLAIMED' : d.promotion_allowed === true ? 'PROMOTED' : 'NO VERDICT');
     const bTxt = el(
       'p',
       'exh-banner-lead',
-      `${d.top_model} scored ${fmtSigned(d.raw_log_b10, 4)} in raw log-evidence, then fell to ${fmtSigned(d.trial_adj_log_b10, 4)} after counting all ${d.trials} models tried (< ${fmtSigned(d.bayes_threshold, 2)} threshold). Plainly held, not claimed.`
+      `${d.top_model ?? MISSING} scored ${fmtSigned(d.raw_log_b10, 4)} in raw log-evidence, then fell to ${fmtSigned(d.trial_adj_log_b10, 4)} after counting all ${plain(d.trials)} models tried (< ${fmtSigned(d.bayes_threshold, 2)} threshold).${held ? ' Plainly held, not claimed.' : ''}`
     );
     banner.append(bTxt, bPill);
 
@@ -178,15 +178,17 @@ export function createExhibitsPop({ pop, btn, assetUrl, openLeanViewer, ensureKe
     slider.min = '1';
     slider.max = String(d.max_slider_trials || 50);
     slider.step = '1';
-    slider.value = String(d.trials);
+    let tried = d.trials;
+    if (has(tried)) slider.value = String(tried);
     slider.setAttribute('aria-label', 'Number of models tried');
 
     const presets = el('div', 'exh-chip-row');
     const presetBtns = [];
-    for (const n of [1, d.trials, 10, 25]) {
+    for (const n of [1, d.trials, 10, 25].filter((n) => has(n))) {
       const b = el('button', 'exh-chip', n === d.trials ? `${n} (actual)` : `${n}`);
       b.type = 'button';
       b.addEventListener('click', () => {
+        tried = n;
         slider.value = String(n);
         update();
       });
@@ -199,19 +201,20 @@ export function createExhibitsPop({ pop, btn, assetUrl, openLeanViewer, ensureKe
     const svgHost = el('div');
 
     const update = () => {
-      const n = Math.max(1, Number(slider.value) || d.trials);
-      const pen = -Math.log(n);
-      const adj = d.raw_log_b10 + pen;
-      const passes = adj >= d.bayes_threshold;
-      trialsPill.textContent = `N = ${n} model${n === 1 ? '' : 's'} tried`;
-      for (const [val, b] of presetBtns) b.classList.toggle('is-active', val === n);
+      const n = plain(tried);
+      const pen = has(tried) ? -Math.log(tried) : undefined;
+      const adj = add(d.raw_log_b10, pen);
+      const passes = has(adj, d.bayes_threshold) ? adj >= d.bayes_threshold : undefined;
+      const limit = fig(d.bayes_threshold, fixed(1));
+      trialsPill.textContent = `N = ${n} model${tried === 1 ? '' : 's'} tried`;
+      for (const [val, b] of presetBtns) b.classList.toggle('is-active', val === tried);
 
       kv.textContent = '';
       for (const [k, v, cls, sub] of [
         ['RAW log B_10', fmtSigned(d.raw_log_b10, 4), 'c-live', `dynesty ${fmtSigned(d.dynesty_log_b10, 4)}`],
         ['TRIAL PENALTY (−ln N)', fmtSigned(pen, 4), 'c-sorry', `nats for N = ${n}`],
-        ['ADJUSTED log B_10', fmtSigned(adj, 4), passes ? 'c-pure' : 'c-sorry', passes ? `≥ +${d.bayes_threshold.toFixed(1)} threshold` : `< +${d.bayes_threshold.toFixed(1)} → HOLD`],
-        ['SM-NULL CONTROL', fmtSigned(d.sm_null_control_log_b10, 4), 'c-pure', `d_G = ${d.d_g.toFixed(3)}`],
+        ['ADJUSTED log B_10', fmtSigned(adj, 4), passes ? 'c-pure' : 'c-sorry', passes === undefined ? 'NO VERDICT' : passes ? `≥ +${limit} threshold` : `< +${limit} → HOLD`],
+        ['SM-NULL CONTROL', fmtSigned(d.sm_null_control_log_b10, 4), 'c-pure', `d_G = ${fig(d.d_g, fixed(3))}`],
       ]) {
         const cell = el('div', 'exh-kv');
         cell.append(el('span', 'exh-kv-k', k), el('span', `exh-kv-v ${cls}`.trim(), v), el('span', 'exh-kv-sub', sub));
@@ -224,44 +227,49 @@ export function createExhibitsPop({ pop, btn, assetUrl, openLeanViewer, ensureKe
       const x0 = sx(0);
       const svg = svgEl('svg', { class: 'exh-svg', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Raw versus trial-adjusted log Bayes factor' });
       svg.append(svgEl('line', { x1: x0, y1: 12, x2: x0, y2: H - 16, class: 'exh-svg-axis' }));
-      const xt = sx(d.bayes_threshold);
-      svg.append(svgEl('line', { x1: xt, y1: 10, x2: xt, y2: H - 16, class: 'exh-svg-thresh' }));
-      svg.append(svgEl('text', { x: xt + 4, y: 18, class: 'exh-svg-lbl' }, `threshold +${d.bayes_threshold.toFixed(1)}`));
+      if (has(d.bayes_threshold)) {
+        const xt = sx(d.bayes_threshold);
+        svg.append(svgEl('line', { x1: xt, y1: 10, x2: xt, y2: H - 16, class: 'exh-svg-thresh' }));
+        svg.append(svgEl('text', { x: xt + 4, y: 18, class: 'exh-svg-lbl' }, `threshold +${limit}`));
+      }
 
       const bars = [
-        ['Raw (u1_lmu_ltau)', d.raw_log_b10, 'exh-svg-bar-raw', 26],
+        [`Raw (${d.top_model ?? MISSING})`, d.raw_log_b10, 'exh-svg-bar-raw', 26],
         [`Adjusted (N=${n})`, adj, passes ? 'exh-svg-bar-ok' : 'exh-svg-bar-adj', 49],
         ['SM-null control', d.sm_null_control_log_b10, 'exh-svg-bar-null', 72],
       ];
       for (const [lbl, val, cls, y] of bars) {
-        const xv = sx(val);
+        const xv = has(val) ? sx(val) : x0;
         const rx = Math.min(x0, xv);
         const rw = Math.max(2, Math.abs(xv - x0));
         svg.append(svgEl('text', { x: 8, y: y + 11, class: 'exh-svg-lbl' }, lbl));
-        svg.append(svgEl('rect', { x: rx, y, width: rw, height: 14, rx: 2, class: cls }));
+        if (has(val)) svg.append(svgEl('rect', { x: rx, y, width: rw, height: 14, rx: 2, class: cls }));
         svg.append(svgEl('text', { x: Math.max(x0, xv) + 6, y: y + 11, class: 'exh-svg-lbl-hi' }, fmtSigned(val, 2)));
       }
       svgHost.append(svg);
     };
 
-    slider.addEventListener('input', update);
+    slider.addEventListener('input', () => {
+      tried = Number(slider.value);
+      update();
+    });
     update();
     sec.append(secHdr, ctrlRow, kv, svgHost);
 
     const tblSec = el('div', 'exh-sec');
-    tblSec.append(el('div', 'exh-sec-hdr', 'ALL FOUR MODELS TRIED (UNIFORM GLOBAL TRIAL PENALTY)'));
+    tblSec.append(el('div', 'exh-sec-hdr', `ALL ${plain(d.models?.length)} MODELS TRIED (UNIFORM GLOBAL TRIAL PENALTY)`));
     const tbl = el('table', 'exh-tbl');
     const thead = el('thead');
     const thr = el('tr');
     for (const h of ['MODEL', 'RAW log B_10', 'd_G', 'TRIAL-ADJ', 'MDL']) thr.append(el('th', '', h));
     thead.append(thr);
     const tbody = el('tbody');
-    for (const m of d.models) {
+    for (const m of d.models || []) {
       const tr = el('tr');
       tr.append(
         el('td', 'exh-td-strong', m.id),
         el('td', '', fmtSigned(m.raw_log_b10, 4)),
-        el('td', '', m.d_g.toFixed(3)),
+        el('td', '', fig(m.d_g, fixed(3))),
         el('td', m.trial_adj_log_b10 >= d.bayes_threshold ? 'c-pure' : 'c-sorry', fmtSigned(m.trial_adj_log_b10, 4)),
         el('td', '', m.mdl_winner)
       );
@@ -275,7 +283,9 @@ export function createExhibitsPop({ pop, btn, assetUrl, openLeanViewer, ensureKe
   }
 
   function renderDarkEnergy(ex) {
-    const d = ex.data;
+    const d = ex.data || {};
+    const shifts = d.fixed_shifts || [];
+    const mag = (v) => fig(v, fixed(5));
     const wrap = el('div', 'exh-detail');
     let selectedIdx = 1; // default to Efstathiou -0.036 mag
 
@@ -284,7 +294,7 @@ export function createExhibitsPop({ pop, btn, assetUrl, openLeanViewer, ensureKe
       el(
         'p',
         'exh-banner-lead',
-        `A supernova zero-point shift between ${d.dm_crit_2sigma_lo.toFixed(5)} and ${d.dm_crit_2sigma_hi.toFixed(5)} mag (about ${Math.abs((d.dm_crit_2sigma_lo + d.dm_crit_2sigma_hi) / 2).toFixed(3)} mag) brings DESY5 back within 2σ of ΛCDM. Only the ${d.fixed_shifts.length} kernel-certified shifts are plotted; no curve is interpolated between them.`
+        `A supernova zero-point shift between ${mag(d.dm_crit_2sigma_lo)} and ${mag(d.dm_crit_2sigma_hi)} mag (about ${fig(add(d.dm_crit_2sigma_lo, d.dm_crit_2sigma_hi), (sum) => Math.abs(sum / 2).toFixed(3))} mag) brings DESY5 back within 2σ of ΛCDM. Only the ${plain(d.fixed_shifts?.length)} kernel-certified shifts are plotted; no curve is interpolated between them.`
       ),
       el('span', 'pill c-live', 'FIXED POINTS ONLY')
     );
@@ -293,7 +303,7 @@ export function createExhibitsPop({ pop, btn, assetUrl, openLeanViewer, ensureKe
     const hdr = el('div', 'exh-sec-hdr');
     hdr.append(
       el('span', '', 'CERTIFIED DESY5 ΔM SHIFTS (DISCRETE POINTS · NO INTERPOLATION)'),
-      el('span', 'pill', `2σ = ${d.chi2_2sigma.toFixed(2)} · 3σ = ${d.chi2_3sigma.toFixed(2)}`)
+      el('span', 'pill', `2σ = ${fig(d.chi2_2sigma, fixed(2))} · 3σ = ${fig(d.chi2_3sigma, fixed(2))}`)
     );
 
     const chipRow = el('div', 'exh-chip-row');
@@ -302,8 +312,8 @@ export function createExhibitsPop({ pop, btn, assetUrl, openLeanViewer, ensureKe
 
     const renderPointView = () => {
       chipRow.textContent = '';
-      d.fixed_shifts.forEach((pt, idx) => {
-        const c = el('button', `exh-chip${idx === selectedIdx ? ' is-active' : ''}`, `${pt.label} (D²=${pt.d2.toFixed(2)})`);
+      shifts.forEach((pt, idx) => {
+        const c = el('button', `exh-chip${idx === selectedIdx ? ' is-active' : ''}`, `${pt.label} (D²=${fig(pt.d2, fixed(2))})`);
         c.type = 'button';
         c.addEventListener('click', () => {
           selectedIdx = idx;
@@ -313,27 +323,32 @@ export function createExhibitsPop({ pop, btn, assetUrl, openLeanViewer, ensureKe
       });
 
       const W = 560, H = 168, padL = 44, padR = 94, padT = 22, padB = 30;
-      const yMax = Math.ceil(Math.max(...d.fixed_shifts.map((p) => p.d2), d.chi2_3sigma) / 10) * 10;
-      const nPts = d.fixed_shifts.length;
+      const heights = [...shifts.map((p) => p.d2), d.chi2_2sigma, d.chi2_3sigma].filter((v) => has(v));
+      const yMax = Math.ceil(Math.max(1, ...heights) / 10) * 10;
+      const nPts = shifts.length;
       const sx = (idx) => padL + ((idx + 0.5) / nPts) * (W - padL - padR);
       const sy = (val) => H - padB - (val / yMax) * (H - padT - padB);
 
       svgHost.textContent = '';
       const svg = svgEl('svg', { class: 'exh-svg', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Discrete certified DESY5 Mahalanobis D squared points across calibration shifts' });
-      const y2s = sy(d.chi2_2sigma);
-      const y3s = sy(d.chi2_3sigma);
       const y0 = sy(0);
-      svg.append(svgEl('rect', { x: padL, y: y2s, width: W - padL - padR, height: y0 - y2s, class: 'exh-svg-band-ok' }));
+      if (has(d.chi2_2sigma)) {
+        const y2s = sy(d.chi2_2sigma);
+        svg.append(svgEl('rect', { x: padL, y: y2s, width: W - padL - padR, height: y0 - y2s, class: 'exh-svg-band-ok' }));
+      }
       svg.append(svgEl('line', { x1: padL, y1: y0, x2: W - padR, y2: y0, class: 'exh-svg-axis' }));
-      svg.append(svgEl('line', { x1: padL, y1: y2s, x2: W - padR, y2: y2s, class: 'exh-svg-thresh-ok' }));
-      svg.append(svgEl('line', { x1: padL, y1: y3s, x2: W - padR, y2: y3s, class: 'exh-svg-thresh' }));
-      svg.append(svgEl('text', { x: W - padR + 6, y: y2s + 3, class: 'exh-svg-lbl' }, `2σ (${d.chi2_2sigma.toFixed(2)})`));
-      svg.append(svgEl('text', { x: W - padR + 6, y: y3s + 3, class: 'exh-svg-lbl' }, `3σ (${d.chi2_3sigma.toFixed(2)})`));
+      for (const [name, limit, cls] of [['2σ', d.chi2_2sigma, 'exh-svg-thresh-ok'], ['3σ', d.chi2_3sigma, 'exh-svg-thresh']]) {
+        if (!has(limit)) continue;
+        const y = sy(limit);
+        svg.append(svgEl('line', { x1: padL, y1: y, x2: W - padR, y2: y, class: cls }));
+        svg.append(svgEl('text', { x: W - padR + 6, y: y + 3, class: 'exh-svg-lbl' }, `${name} (${limit.toFixed(2)})`));
+      }
       svg.append(svgEl('text', { x: 8, y: padT + 4, class: 'exh-svg-lbl' }, 'D²'));
       svg.append(svgEl('text', { x: 14, y: y0 + 3, class: 'exh-svg-lbl' }, '0'));
 
       // Strictly discrete dots only — zero connecting path/polyline.
-      d.fixed_shifts.forEach((pt, idx) => {
+      shifts.forEach((pt, idx) => {
+        if (!has(pt.d2)) return;
         const cx = sx(idx);
         const cy = sy(pt.d2);
         if (pt.delta_m_mag === 0) {
@@ -357,13 +372,13 @@ export function createExhibitsPop({ pop, btn, assetUrl, openLeanViewer, ensureKe
       });
       svgHost.append(svg);
 
-      const sel = d.fixed_shifts[selectedIdx];
+      const sel = shifts[selectedIdx] || {};
       detailKv.textContent = '';
       for (const [k, v, cls, sub] of [
         ['SELECTED SHIFT', sel.label, 'c-live', sel.note],
-        ['CERTIFIED D²', sel.d2.toFixed(4), sel.regime === 'within_2sigma' ? 'c-pure' : 'c-sorry', `exact ${sel.d2_num} / ${sel.d2_den}`],
-        ['2σ BRACKET (ΔM)', `[${d.dm_crit_2sigma_lo.toFixed(5)}, ${d.dm_crit_2sigma_hi.toFixed(5)}]`, 'c-live', `95% CL [${d.dm_crit_95_lo.toFixed(5)}, ${d.dm_crit_95_hi.toFixed(5)}]`],
-        ['BAYES SHIFT Δln B', sel.dln_b !== null ? fmtSigned(sel.dln_b, 3) : 'unshifted / control', sel.dln_b !== null && sel.dln_b < 0 ? 'c-pure' : '', `Efstathiou ${d.efstathiou_measured_mag.toFixed(3)} mag`],
+        ['CERTIFIED D²', fig(sel.d2, fixed(4)), sel.regime === 'within_2sigma' ? 'c-pure' : 'c-sorry', `exact ${plain(sel.d2_num)} / ${plain(sel.d2_den)}`],
+        ['2σ BRACKET (ΔM)', `[${mag(d.dm_crit_2sigma_lo)}, ${mag(d.dm_crit_2sigma_hi)}]`, 'c-live', `95% CL [${mag(d.dm_crit_95_lo)}, ${mag(d.dm_crit_95_hi)}]`],
+        ['BAYES SHIFT Δln B', sel.dln_b !== null ? fmtSigned(sel.dln_b, 3) : 'unshifted / control', sel.dln_b !== null && sel.dln_b < 0 ? 'c-pure' : '', `Efstathiou ${fig(d.efstathiou_measured_mag, fixed(3))} mag`],
       ]) {
         const cell = el('div', 'exh-kv');
         cell.append(el('span', 'exh-kv-k', k), el('span', `exh-kv-v ${cls}`.trim(), v), el('span', 'exh-kv-sub', sub));
@@ -374,11 +389,11 @@ export function createExhibitsPop({ pop, btn, assetUrl, openLeanViewer, ensureKe
     sec.append(hdr, chipRow, svgHost, detailKv);
 
     const compSec = el('div', 'exh-sec');
-    compSec.append(el('div', 'exh-sec-hdr', 'FOUR SUPERNOVA COMPILATIONS (BASELINE LDL^T CERTIFICATES)'));
+    compSec.append(el('div', 'exh-sec-hdr', `${plain(d.compilations?.length)} SUPERNOVA COMPILATIONS (BASELINE LDL^T CERTIFICATES)`));
     const compGrid = el('div', 'exh-kv-grid');
-    for (const c of d.compilations) {
+    for (const c of d.compilations || []) {
       const cell = el('div', 'exh-kv');
-      cell.append(el('span', 'exh-kv-k', c.label), el('span', 'exh-kv-v', `D² = ${c.d2.toFixed(2)}`), el('span', 'exh-kv-sub', c.prior_note));
+      cell.append(el('span', 'exh-kv-k', c.label), el('span', 'exh-kv-v', `D² = ${fig(c.d2, fixed(2))}`), el('span', 'exh-kv-sub', c.prior_note));
       compGrid.append(cell);
     }
     compSec.append(compGrid);
@@ -388,29 +403,30 @@ export function createExhibitsPop({ pop, btn, assetUrl, openLeanViewer, ensureKe
   }
 
   function renderElevenBrokenChips(ex) {
-    const d = ex.data;
+    const d = ex.data || {};
     const wrap = el('div', 'exh-detail');
-    const banner = el('div', 'exh-banner exh-banner-ok');
+    const allKilled = has(d.killed_count) && d.killed_count === d.total_count;
+    const banner = el('div', `exh-banner${allKilled ? ' exh-banner-ok' : ''}`);
     banner.append(
       el('p', 'exh-banner-lead', d.scope_note),
-      el('span', 'pill c-pure', `${d.killed_count}/${d.total_count} RTL MUTANTS KILLED`)
+      el('span', `pill${allKilled ? ' c-pure' : ''}`, `${plain(d.killed_count)}/${plain(d.total_count)} RTL MUTANTS KILLED`)
     );
 
     const listSec = el('div', 'exh-sec');
     const hdr = el('div', 'exh-sec-hdr');
     hdr.append(
-      el('span', '', `ALL ${d.total_count} DELIBERATE RTL FLAWS & REJECTING LEAN 4 CHECKS (SCROLL 1–${d.total_count})`),
-      el('span', 'pill', `CMOS SUITE: ${d.cmos_mutant_count} SEPARATE`)
+      el('span', '', `ALL ${plain(d.total_count)} DELIBERATE RTL FLAWS & REJECTING LEAN 4 CHECKS (SCROLL 1–${plain(d.total_count)})`),
+      el('span', 'pill', `CMOS SUITE: ${plain(d.cmos_mutant_count)} SEPARATE`)
     );
     const list = el('div', 'exh-mutant-list');
-    for (const m of d.mutants) {
+    for (const m of d.mutants || []) {
       const item = el('div', 'exh-mutant-item');
       item.append(el('span', 'exh-idx', m.num));
       const body = el('div', 'exh-mutant-body');
       body.append(el('span', 'exh-mutant-t', m.title), el('span', 'exh-mutant-d', m.flaw));
       const chk = el('div', 'exh-mutant-chk');
       chk.append(
-        el('span', m.killed_by_lean ? 'pill c-pure' : 'pill c-ax', m.killed_by_lean ? 'REJECTED' : 'SURVIVED'),
+        el('span', m.killed_by_lean ? 'pill c-pure' : 'pill c-ax', { true: 'REJECTED', false: 'SURVIVED' }[m.killed_by_lean] || 'NO VERDICT'),
         el('code', '', m.rejected_theorem)
       );
       if (m.diagnostic) chk.append(el('span', 'exh-mutant-diag', m.diagnostic));
@@ -425,12 +441,12 @@ export function createExhibitsPop({ pop, btn, assetUrl, openLeanViewer, ensureKe
   }
 
   function renderSignedByteFix(ex) {
-    const d = ex.data;
+    const d = ex.data || {};
     const wrap = el('div', 'exh-detail');
     const banner = el('div', 'exh-banner exh-banner-ok');
     banner.append(
       el('p', 'exh-banner-lead', 'Historical soundness record for PR-0b in the RV64 Stage-0 abstract checker — fixed and regression-locked. Read-only record, not an attack tool.'),
-      el('span', 'pill c-pure', `PR-0B FIXED · ${String(d.vcg_fuzz_status || '').toUpperCase()}`)
+      el('span', `pill${verdict(d.vcg_fuzz_status) === 'PASS' ? ' c-pure' : ''}`, `PR-0B FIXED · ${verdict(d.vcg_fuzz_status)}`)
     );
 
     const grid = el('div', 'exh-record-grid');
@@ -443,13 +459,13 @@ export function createExhibitsPop({ pop, btn, assetUrl, openLeanViewer, ensureKe
 
     addCard('WHAT WAS WRONG (ONE SENTENCE)', d.bug_sentence);
     addCard(
-      `THE FIX (stage0_vcg.rs · LINE ${d.vcg_line})`,
+      `THE FIX (stage0_vcg.rs · LINE ${plain(d.vcg_line)})`,
       d.fix_summary,
       `Instruction::Lbu → ${d.lbu_bounds}  |  Instruction::Lb → ${d.lb_bounds}`
     );
     addCard(
-      `REGRESSION TEST STATUS (pcbm_rv64_vertical_slice.rs · LINE ${d.test_line})`,
-      `${d.negative_controls} adversarial negative controls + ${d.positive_controls} positive control; metal-status.json (${d.metal_commit_short}): rv64-stage0=${d.rv64_stage0_status}, vcg_fuzz=${d.vcg_fuzz_status}.`,
+      `REGRESSION TEST STATUS (pcbm_rv64_vertical_slice.rs · LINE ${plain(d.test_line)})`,
+      `${plain(d.negative_controls)} adversarial negative controls + ${plain(d.positive_controls)} positive control; metal-status.json (${d.metal_commit_short ?? MISSING}): rv64-stage0=${d.rv64_stage0_status ?? 'no verdict'}, vcg_fuzz=${d.vcg_fuzz_status ?? 'no verdict'}.`,
       `${d.test_name} → ${d.expected_error}`
     );
 
@@ -458,7 +474,7 @@ export function createExhibitsPop({ pop, btn, assetUrl, openLeanViewer, ensureKe
   }
 
   function renderPriceOfForgetting(ex) {
-    const d = ex.data;
+    const d = ex.data || {};
     const wrap = el('div', 'exh-detail');
     let bitsState = [1, 1, 1, 1, 1, 1, 1, 1];
     let erasedTotal = 0;
@@ -487,15 +503,15 @@ export function createExhibitsPop({ pop, btn, assetUrl, openLeanViewer, ensureKe
     tSl.type = 'range';
     tSl.className = 'exh-slider';
     tSl.id = 'exh-temp-slider';
-    tSl.min = String(d.temp_min_k);
-    tSl.max = String(d.temp_max_k);
+    tSl.min = String(d.temp_min_k ?? 1);
+    tSl.max = String(d.temp_max_k ?? 400);
     tSl.step = '1';
-    tSl.value = String(tempK);
+    if (has(tempK)) tSl.value = String(tempK);
     tSl.setAttribute('aria-label', 'Reservoir temperature in Kelvin');
 
     const tPresets = el('div', 'exh-chip-row');
     const tPresetBtns = [];
-    for (const tk of d.preset_temps_k || [4, 77, 300]) {
+    for (const tk of (d.preset_temps_k || []).filter((k) => has(k))) {
       const pb = el('button', 'exh-chip', `${tk} K`);
       pb.type = 'button';
       pb.addEventListener('click', () => {
@@ -539,10 +555,11 @@ export function createExhibitsPop({ pop, btn, assetUrl, openLeanViewer, ensureKe
     );
 
     const update = () => {
-      tempK = Number(tSl.value) || d.default_temp_k;
       const calc = computeLandauerHeat(erasedTotal, tempK);
+      // Without a temperature there is no heat to show, and not a heat of 0.
+      const heat = (value, format) => fig(has(tempK) ? value : undefined, format);
       erasedPill.textContent = `${erasedTotal.toLocaleString('en-US')} bit${erasedTotal === 1 ? '' : 's'} erased`;
-      tempPill.textContent = `T = ${tempK} K`;
+      tempPill.textContent = `T = ${plain(tempK)} K`;
       for (const [val, pb] of tPresetBtns) pb.classList.toggle('is-active', val === tempK);
 
       bank.textContent = '';
@@ -563,13 +580,13 @@ export function createExhibitsPop({ pop, btn, assetUrl, openLeanViewer, ensureKe
         bank.append(cell);
       });
 
-      const heatStr = calc.totalZj >= 1000 ? `${calc.totalAj.toFixed(4)} aJ` : `${calc.totalZj.toFixed(4)} zJ`;
+      const heatStr = calc.totalZj >= 1000 ? heat(calc.totalAj, fixed(4, ' aJ')) : heat(calc.totalZj, fixed(4, ' zJ'));
       kv.textContent = '';
       for (const [k, v, cls, sub] of [
-        ['PER-BIT MINIMUM', `${calc.perBitZj.toFixed(4)} zJ/bit`, 'c-live', `at T = ${tempK} K`],
-        ['CUMULATIVE HEAT', heatStr, 'c-pure', `${calc.totalEv.toExponential(2)} eV`],
-        ['SKY130 CMOS EST.', `${calc.cmosFj.toFixed(4)} fJ`, 'c-sorry', `${calc.cmosRatio.toLocaleString('en-US')}× Landauer limit`],
-        ['LAB WITNESS', '1.05 ± 0.10 k_B T ln 2', 'c-pure', d.lab_measurement],
+        ['PER-BIT MINIMUM', heat(calc.perBitZj, fixed(4, ' zJ/bit')), 'c-live', `at T = ${plain(tempK)} K`],
+        ['CUMULATIVE HEAT', heatStr, 'c-pure', heat(calc.totalEv, (n) => `${n.toExponential(2)} eV`)],
+        ['SKY130 CMOS EST.', `${calc.cmosFj.toFixed(4)} fJ`, 'c-sorry', `${heat(calc.cmosRatio)}× Landauer limit`],
+        ['LAB WITNESS', /[\d.]+ ± [\d.]+ k_B T ln 2/.exec(d.lab_measurement)?.[0] ?? MISSING, 'c-pure', d.lab_measurement],
       ]) {
         const cell = el('div', 'exh-kv');
         cell.append(el('span', 'exh-kv-k', k), el('span', `exh-kv-v ${cls}`.trim(), v), el('span', 'exh-kv-sub', sub));
@@ -577,7 +594,10 @@ export function createExhibitsPop({ pop, btn, assetUrl, openLeanViewer, ensureKe
       }
     };
 
-    tSl.addEventListener('input', update);
+    tSl.addEventListener('input', () => {
+      tempK = Number(tSl.value);
+      update();
+    });
     update();
     bitSec.append(bitHdr, bank, actRow);
 
@@ -631,8 +651,13 @@ export function createExhibitsPop({ pop, btn, assetUrl, openLeanViewer, ensureKe
         return r.json();
       })
       .then((j) => {
+        if (!Array.isArray(j?.exhibits)) throw new Error('/exhibits.json lists no exhibits');
         payload = j;
         return j;
+      })
+      .catch((err) => {
+        loadP = null; // so that opening the list again asks for the file again
+        throw err;
       });
     return loadP;
   }

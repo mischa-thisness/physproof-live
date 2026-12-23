@@ -354,8 +354,8 @@ export function buildGoalStrip(goals = [], cls = '') {
     }
 
     card.append(top, mid);
-    // pct: null means that no total is known, so there is no share to draw.
-    if (g.pct !== null) card.append(buildProgressBarSvg(g.pct ?? 0, tone, g.ariaLabel || `${g.label}: ${g.valueText}`));
+    // Without a number there is no share to draw, for example because no total is known.
+    if (Number.isFinite(g.pct)) card.append(buildProgressBarSvg(g.pct, tone, g.ariaLabel || `${g.label}: ${g.valueText ?? '—'}`));
     grid.appendChild(card);
   }
   return grid;
@@ -373,7 +373,8 @@ export function buildStackedBar({ title = '', icon = '', rightBadge = '', rightT
     if (rightBadge) hdr.appendChild(el('span', `pill ${rightTone === 'muted' ? 'pill-muted' : `c-${rightTone}`}`, rightBadge));
     wrap.appendChild(hdr);
   }
-  const activeSegs = segments.filter((s) => Number(s.value) > 0);
+  const isKnown = (s) => s.value != null && Number.isFinite(Number(s.value));
+  const activeSegs = segments.filter((s) => isKnown(s) && Number(s.value) > 0);
   const total = activeSegs.reduce((a, s) => a + Number(s.value), 0) || 1;
   const W = 1000;
   const H = compact ? 8 : 10;
@@ -407,7 +408,7 @@ export function buildStackedBar({ title = '', icon = '', rightBadge = '', rightT
 
   const legend = el('div', 'vk-stack-legend');
   for (const s of segments) {
-    const pct = total > 0 ? Math.round((Number(s.value || 0) / total) * 100) : 0;
+    const share = isKnown(s) ? `${s.value} (${Math.round((Number(s.value) / total) * 100)}%)` : '—';
     const item = onSelect ? el('button', `vk-leg-chip${s.active ? ' is-active' : ''}`) : el('span', 'vk-leg-chip');
     if (onSelect) item.type = 'button';
     const dot = svgEl('svg', { class: 'vk-dot-svg', viewBox: '0 0 8 8', width: 7, height: 7, 'aria-hidden': 'true' });
@@ -415,7 +416,7 @@ export function buildStackedBar({ title = '', icon = '', rightBadge = '', rightT
     item.append(
       dot,
       el('span', 'vk-leg-lbl', s.label),
-      el('span', `vk-leg-val vk-c-${s.tone || 'live'}`, s.valueText ?? `${s.value} (${pct}%)`)
+      el('span', `vk-leg-val vk-c-${s.tone || 'live'}`, s.valueText ?? share)
     );
     if (onSelect) item.addEventListener('click', () => onSelect(s));
     legend.appendChild(item);
@@ -475,11 +476,14 @@ export function buildBarHistogram({
     return card;
   }
 
+  // A bar without a value is not drawn and reads as a dash.
+  const isKnown = (v) => v != null && Number.isFinite(Number(v));
+  const valueText = (item) => item.readoutVal || (isKnown(item.value) ? formatVal(item.value) : '—');
   const readout = el('div', 'vk-readout');
   const setReadout = (item) => {
     readout.replaceChildren(
       el('span', 'vk-ro-lbl', item.fullLabel || item.label || ''),
-      el('span', `vk-ro-val vk-c-${item.tone || 'live'}`, item.readoutVal || formatVal(item.value)),
+      el('span', `vk-ro-val vk-c-${item.tone || 'live'}`, valueText(item)),
       item.detail ? el('span', 'vk-ro-det', item.detail) : el('span', 'vk-ro-det', '')
     );
   };
@@ -544,21 +548,25 @@ export function buildBarHistogram({
       class: `vk-bar-group${onSelect ? ' is-clickable' : ''}`,
       tabindex: '0',
       role: onSelect ? 'button' : 'img',
-      'aria-label': `${it.fullLabel || it.label}: ${it.readoutVal || formatVal(it.value)}`,
+      'aria-label': `${it.fullLabel || it.label}: ${valueText(it)}`,
     });
 
     if (paired) {
       const bw = Math.max(10, Math.min(64, slotW * 0.28));
       const gap = Math.min(10, slotW * 0.04);
       const cx = x0 + slotW * 0.5;
-      const hBase = Math.max(3, (scaleVal(it.baseValue || 0) / maxMag) * (plotH - 4));
-      const hOpt = Math.max(3, (scaleVal(it.optValue || 0) / maxMag) * (plotH - 4));
-      g.appendChild(svgEl('rect', { class: 'vk-t-muted', x: (cx - bw - gap * 0.5).toFixed(1), y: (zeroY - hBase).toFixed(1), width: bw.toFixed(1), height: hBase.toFixed(1) }));
-      g.appendChild(svgEl('rect', { class: `vk-t-${it.tone || 'pure'}`, x: (cx + gap * 0.5).toFixed(1), y: (zeroY - hOpt).toFixed(1), width: bw.toFixed(1), height: hOpt.toFixed(1) }));
-    } else {
+      for (const [value, cls, x] of [
+        [it.baseValue, 'vk-t-muted', cx - bw - gap * 0.5],
+        [it.optValue, `vk-t-${it.tone || 'pure'}`, cx + gap * 0.5],
+      ]) {
+        if (!isKnown(value)) continue;
+        const h = Math.max(3, (scaleVal(value) / maxMag) * (plotH - 4));
+        g.appendChild(svgEl('rect', { class: cls, x: x.toFixed(1), y: (zeroY - h).toFixed(1), width: bw.toFixed(1), height: h.toFixed(1) }));
+      }
+    } else if (isKnown(it.value)) {
       const bw = Math.max(10, Math.min(96, slotW * 0.54));
       const bx = x0 + (slotW - bw) * 0.5;
-      const val = Number(it.value || 0);
+      const val = Number(it.value);
       const h = val === 0 ? 1.5 : Math.max(3, (scaleVal(val) / maxMag) * (signed ? plotH * 0.46 : plotH - 4));
       const by = signed ? (val >= 0 ? zeroY - h : zeroY) : zeroY - h;
       g.appendChild(svgEl('rect', { class: `vk-t-${it.tone || 'live'}`, x: bx.toFixed(1), y: by.toFixed(1), width: bw.toFixed(1), height: h.toFixed(1) }));

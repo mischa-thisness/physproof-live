@@ -3,6 +3,8 @@
 
 import { COUNTS } from './counts_generated.js';
 
+const { MISSING, buildText, customAxioms, fig, fixed, has, percentOf, plain, sumOf } = await import(`./figures.js${new URL(import.meta.url).search}`);
+
 const FLAG_TRANS_TAINT = 32;
 const FLAG_GUARDED = 64;
 const FLAG_ND = 128;
@@ -116,11 +118,11 @@ export function createDossierUi(ctx) {
     }
     if (doc.unification_pci && Array.isArray(doc.unification_pci.p) && doc.unification_pci.p.length === 3) {
       doc.unification_pci = {
-        physics_weight: Number(doc.unification_pci.p[0]) || 0,
-        computation_weight: Number(doc.unification_pci.p[1]) || 0,
-        information_weight: Number(doc.unification_pci.p[2]) || 0,
+        physics_weight: doc.unification_pci.p[0],
+        computation_weight: doc.unification_pci.p[1],
+        information_weight: doc.unification_pci.p[2],
         unification_role: String(doc.unification_pci.r || 'domain_theorem'),
-        primary_pillar: String(kt?.gut_pci?.pillar || 'operator-spectral'),
+        primary_pillar: kt?.gut_pci?.pillar,
         cross_pillar_bridges: Array.isArray(doc.unification_pci.b) ? doc.unification_pci.b : [],
       };
     }
@@ -205,7 +207,7 @@ export function createDossierUi(ctx) {
     const m = rows[modId];
     const meta = ctx.getMeta();
 
-    const renderBody = (dossierEntry, shardDoc) => {
+    const renderBody = (dossierEntry, shardDoc, missingFile = null) => {
       if (targetEl ? targetEl.dataset.dossierModId !== String(modId) : ctx.getOpenDossierId() !== modId) return;
       const proofMap = ctx.getProofMap();
       const tagsByModPath = ctx.getTagsByModPath();
@@ -224,6 +226,12 @@ export function createDossierUi(ctx) {
       dEl.dataset.tipKey = 'dossier.header';
       dEl.textContent = m.desc || 'Lean 4 module';
       frag.append(pEl, dEl);
+      if (missingFile) {
+        const note = document.createElement('div');
+        note.className = 'md-desc';
+        note.textContent = `${missingFile} could not be read, so the details of this module are not shown.`;
+        frag.append(note);
+      }
 
       // Epistemic & trust badge strip
       const badges = document.createElement('div');
@@ -257,7 +265,7 @@ export function createDossierUi(ctx) {
       const cells = [
         ['LOC', m.locStr],
         ['THMS / DECLS', `${m.theorems}/${m.decls} (${m.thmPctStr})`],
-        ['PROOF DEPTH', `${m.depthStr} / L${meta?.stats?.max_depth || 64}`],
+        ['PROOF DEPTH', `${m.depthStr} / L${plain(meta?.stats?.max_depth)}`],
         ['IN / OUT', m.impStr],
         ['BLAST / CONE', m.blastStr],
         ['AGE / CHURN', `${m.ageStr} · ${m.commits} rev`],
@@ -317,9 +325,8 @@ export function createDossierUi(ctx) {
         contractCard.appendChild(row);
       };
 
-      const axRaw = Array.isArray(ktEarly?.axioms) ? ktEarly.axioms : null;
-      const stdSet = new Set(['propext', 'Classical.choice', 'Quot.sound']);
-      const nonStdAx = axRaw ? axRaw.filter((a) => !stdSet.has(a)) : null;
+      const axRaw = ktEarly?.axioms;
+      const nonStdAx = customAxioms(axRaw);
       let axSummary;
       let axCls = 'c-pure';
       let contractIsStandardAxioms = false;
@@ -341,24 +348,23 @@ export function createDossierUi(ctx) {
         axSummary = bits.join(' · ');
         axCls = m.sorrys > 0 || (m.flags & FLAG_TRANS_TAINT) ? 'c-sorry' : 'c-ax';
       } else {
-        axSummary = m.vendored
-          ? 'Vendored external closure (standard kernel)'
-          : 'Standard kernel only (propext, Classical.choice, Quot.sound)';
-        contractIsStandardAxioms = true;
+        axSummary = `${m.vendored ? 'Vendored external closure' : 'No sorry, no custom axiom, no tainted import'} · list of axioms not loaded`;
       }
       if (m.flags & FLAG_GUARDED) {
         axSummary += ` · assert_pure_kernel${dossierEntry?.guards ? ` ×${dossierEntry.guards}` : ''}`;
       }
       addContractRow('AXIOMS', axSummary, axCls);
 
-      const ppTs = meta?.trust_surface?.physproof;
-      const forbTot = ppTs ? (ppTs.forbidden_total ?? 0) : 0;
+      const ppTs = meta?.trust_surface?.physproof || {};
+      const repoEscapes = [ppTs.implemented_by, ppTs.csimp, ppTs.extern, ppTs.unsafe, ppTs.native_decide_hits];
+      const [implBy, csimp, extern, unsafe, nativeDecide] = repoEscapes.map(plain);
       const escTxt = (m.flags & FLAG_UNSAFE)
         ? 'UNSAFE declaration present (flagged)'
         : (m.flags & FLAG_ND)
-          ? `Pinned native_decide (Lean compiler trust · ${ppTs?.native_decide_hits ?? 24}/${ppTs?.native_decide_ceiling ?? 24} repo ceiling) · ${forbTot} impl_by/csimp/extern`
-          : `${forbTot} impl_by · 0 csimp · 0 @[extern] · 0 unsafe · 0 native_decide`;
-      addContractRow('ESCAPES', escTxt, (m.flags & (FLAG_ND | FLAG_UNSAFE)) ? 'c-ax' : 'c-pure');
+          ? `Pinned native_decide (Lean compiler trust · ${nativeDecide}/${plain(ppTs.native_decide_ceiling)} repo ceiling) · ${plain(ppTs.forbidden_total)} impl_by/csimp/extern`
+          : `Whole repository: ${implBy} impl_by · ${csimp} csimp · ${extern} @[extern] · ${unsafe} unsafe · ${nativeDecide} native_decide`;
+      const escCls = (m.flags & (FLAG_ND | FLAG_UNSAFE)) ? 'c-ax' : repoEscapes.every((n) => n === 0) ? 'c-pure' : '';
+      addContractRow('ESCAPES', escTxt, escCls);
 
       let scopeTxt;
       let scopeCls = '';
@@ -468,7 +474,7 @@ export function createDossierUi(ctx) {
             axEl.className = 'md-scope-ax';
             axEl.textContent = `Non-std axioms (${sc.axioms.length}): ${sc.axioms.join(', ')}`;
             item.appendChild(axEl);
-          } else if (!contractIsStandardAxioms) {
+          } else if (sc.axioms && !contractIsStandardAxioms) {
             const axEl = document.createElement('div');
             axEl.className = 'md-scope-ax';
             axEl.textContent = 'Kernel axioms: standard only (propext, Classical.choice, Quot.sound)';
@@ -597,8 +603,7 @@ export function createDossierUi(ctx) {
       if (cb) {
         const cBox = document.createElement('div');
         cBox.className = 'g-mod-colab';
-        const axTxt = Array.isArray(cb.axioms) && cb.axioms.length ? cb.axioms.join(', ') : 'standard';
-        cBox.textContent = `COLAB PROFILER: ${(cb.elapsed_ms / 1000).toFixed(2)}s wall · elab ${Math.round(cb.elab_ms || 0)}ms · kernel ${Math.round(cb.kernel_ms || 0)}ms · ${(cb.heartbeats || 0).toLocaleString()} hb · axioms [${axTxt}]`;
+        cBox.textContent = buildText(cb);
         frag.appendChild(cBox);
       }
 
@@ -617,7 +622,7 @@ export function createDossierUi(ctx) {
           r.className = `g-trace-mini kind-${ev.kind || 'status'}`;
           if (ev.seq > 0) ctx.applyFreshGlow(r, ctx.mainTraceFreshAt, ev.seq, 'ev-fresh');
           const st = document.createElement('strong');
-          st.textContent = `${(ev.kind || 'status').toUpperCase()} #${ev.seq || 0} `;
+          st.textContent = `${(ev.kind || 'status').toUpperCase()} #${plain(ev.seq)} `;
           r.append(st, document.createTextNode((ev.text || '').replace(/\s+/g, ' ').slice(0, 140)));
           sec.appendChild(r);
         }
@@ -669,11 +674,11 @@ export function createDossierUi(ctx) {
           pHdr.className = 'md-zone-hdr';
           pHdr.dataset.tipKey = 'dossier.pci.hdr';
           const pTit = document.createElement('span');
-          const pilName = String(gp?.pillar || upci?.primary_pillar || 'operator-spectral').toUpperCase();
-          const roleName = String(gp?.role || upci?.unification_role || 'domain_theorem').replace(/_/g, ' ').toUpperCase();
+          const pilName = String(gp?.pillar || upci?.primary_pillar || MISSING).toUpperCase();
+          const roleName = String(gp?.role || upci?.unification_role || MISSING).replace(/_/g, ' ').toUpperCase();
           pTit.textContent = `GUT-PCI UNIFICATION · ${pilName}`;
           const pScore = document.createElement('span');
-          const scNum = gp?.score != null ? Number(gp.score).toFixed(1) : '—';
+          const scNum = fig(gp?.score, fixed(1));
           pScore.className = `md-chip ${gp?.score >= 70 ? 'is-gold' : gp?.score >= 45 ? 'is-pure' : ''}`.trim();
           pScore.dataset.tipKey = 'dossier.pci.score';
           pScore.textContent = `${scNum} / 100 · ${roleName}`;
@@ -682,11 +687,10 @@ export function createDossierUi(ctx) {
 
           const wArr = Array.isArray(gp?.weights) && gp.weights.length === 3
             ? gp.weights
-            : [upci?.physics_weight ?? 0.34, upci?.computation_weight ?? 0.33, upci?.information_weight ?? 0.33];
-          const wSum = Math.max(1e-6, (Number(wArr[0]) || 0) + (Number(wArr[1]) || 0) + (Number(wArr[2]) || 0));
-          const wP = Math.max(0, Math.min(100, ((Number(wArr[0]) || 0) / wSum) * 100));
-          const wC = Math.max(0, Math.min(100 - wP, ((Number(wArr[1]) || 0) / wSum) * 100));
-          const wI = Math.max(0, 100 - wP - wC);
+            : [upci?.physics_weight, upci?.computation_weight, upci?.information_weight];
+          const wSum = sumOf(wArr, (w) => w);
+          const [wP, wC, wI] = wArr.map((w) => percentOf(w, wSum));
+          const [pctP, pctC, pctI] = [wP, wC, wI].map((w) => fig(w, fixed(0, '%')));
 
           const svgNs = 'http://www.w3.org/2000/svg';
           const svg = document.createElementNS(svgNs, 'svg');
@@ -695,9 +699,9 @@ export function createDossierUi(ctx) {
           svg.setAttribute('viewBox', '0 0 100 8');
           svg.setAttribute('preserveAspectRatio', 'none');
           svg.setAttribute('role', 'img');
-          svg.setAttribute('aria-label', `Physics ${Math.round(wP)}%, Computation ${Math.round(wC)}%, Information ${Math.round(wI)}%`);
+          svg.setAttribute('aria-label', `Physics ${pctP}, Computation ${pctC}, Information ${pctI}`);
           const mkSeg = (xVal, wVal, cls) => {
-            if (wVal <= 0.05) return;
+            if (!(wVal > 0.05)) return;
             const rect = document.createElementNS(svgNs, 'rect');
             rect.setAttribute('x', xVal.toFixed(2));
             rect.setAttribute('y', '0');
@@ -720,9 +724,9 @@ export function createDossierUi(ctx) {
             sp.textContent = txt;
             leg.appendChild(sp);
           };
-          addLeg('md-v3-dot-p', `● P ${Math.round(wP)}%`);
-          addLeg('md-v3-dot-c', `● C ${Math.round(wC)}%`);
-          addLeg('md-v3-dot-i', `● I ${Math.round(wI)}%`);
+          addLeg('md-v3-dot-p', `● P ${pctP}`);
+          addLeg('md-v3-dot-c', `● C ${pctC}`);
+          addLeg('md-v3-dot-i', `● I ${pctI}`);
           if (gp && gp.s_k != null) {
             addLeg('', `S_K:${gp.s_k} S_T:${gp.s_t} S_E:${gp.s_e} S_B:${gp.s_b} S_L:${gp.s_l} × η:${gp.eta}`);
           }
@@ -789,26 +793,26 @@ export function createDossierUi(ctx) {
           trk.className = 'md-bar-track';
           const fill = document.createElement('div');
           fill.className = `md-bar-fill ${barCls}`.trim();
-          fill.style.width = `${Math.max(0, Math.min(100, pct))}%`;
-          trk.appendChild(fill);
+          if (has(pct)) {
+            fill.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+            trk.appendChild(fill);
+          }
           box.append(lbl, trk);
           barGrid.appendChild(box);
         };
-        const dTot = con.data_total || 0;
-        const dComp = con.data_computable || 0;
-        const dPct = dTot > 0 ? Math.round((100 * dComp) / dTot) : 100;
+        const share = (part, total) => `${plain(part)}/${plain(total)} (${fig(percentOf(part, total), fixed(0, '%'))})`;
+        const propOnly = con.data_total === 0;
+        const dPct = propOnly ? 100 : percentOf(con.data_computable, con.data_total);
         addBar(
           'DATA COMPUTABILITY',
-          dTot > 0 ? `${dComp}/${dTot} (${dPct}%)` : 'Prop-only',
+          propOnly ? 'Prop-only' : share(con.data_computable, con.data_total),
           dPct,
-          dTot === 0 ? 'is-prop' : dPct >= 80 ? '' : dPct >= 30 ? 'is-mid' : 'is-low'
+          propOnly ? 'is-prop' : dPct >= 80 ? '' : dPct >= 30 ? 'is-mid' : 'is-low'
         );
-        const pTot = con.prop_total || 0;
-        const pCon = con.prop_constructive || 0;
-        const pPct = pTot > 0 ? Math.round((100 * pCon) / pTot) : 0;
+        const pPct = percentOf(con.prop_constructive, con.prop_total);
         addBar(
           'PROP CONSTRUCTIVE',
-          pTot > 0 ? `${pCon}/${pTot} (${pPct}%)` : '0 thms',
+          con.prop_total === 0 ? '0 thms' : share(con.prop_constructive, con.prop_total),
           pPct,
           pPct >= 80 ? '' : pPct >= 30 ? 'is-mid' : 'is-low'
         );
@@ -819,13 +823,13 @@ export function createDossierUi(ctx) {
         kGrid.className = 'md-kpis';
         const kCells = [
           ['EXTRACT CLASS', String(con.extract_class || '—').toUpperCase()],
-          ['FINITE DOM', `${Math.round((con.finite_domain_ratio || 0) * 100)}%`],
-          ['EXPR DAG', ctx.fmtCompactNum(pm.expr_dag_nodes || 0)],
-          ['PROOF/STMT', `${(pm.proof_to_stmt_ratio || 0).toFixed(1)}× · u${pm.max_universe || 0}`],
+          ['FINITE DOM', fig(percentOf(con.finite_domain_ratio, 1), fixed(0, '%'))],
+          ['EXPR DAG', fig(pm.expr_dag_nodes, ctx.fmtCompactNum)],
+          ['PROOF/STMT', `${fig(pm.proof_to_stmt_ratio, fixed(1, '×'))} · u${plain(pm.max_universe)}`],
           ['ELAB / KERN', prof.profiled ? `${ctx.fmtMsCompact(prof.elab_ms)} / ${ctx.fmtMsCompact(prof.kernel_ms)}` : '—'],
           ['NANODA EST', pm.nanoda_closure_est_kb ? `~${ctx.fmtCompactNum(pm.nanoda_closure_est_kb)} KB` : '—'],
-          ['BLAST / REV', `↓${topo.blast_size ?? 0} / ↑${topo.reverse_blast_size ?? 0}`],
-          ['TYPE HUB / PR', `${topo.type_pagerank_q16 ?? topo.pagerank_q16 ?? 0}${topo.articulation_point ? ' · AP' : ''}`],
+          ['BLAST / REV', `↓${plain(topo.blast_size)} / ↑${plain(topo.reverse_blast_size)}`],
+          ['TYPE HUB / PR', `${plain(topo.type_pagerank_q16 ?? topo.pagerank_q16)}${topo.articulation_point ? ' · AP' : ''}`],
         ];
         for (const [k, v] of kCells) {
           const c = document.createElement('div');
@@ -856,9 +860,9 @@ export function createDossierUi(ctx) {
           }
         } else {
           const sp = document.createElement('span');
-          sp.className = 'md-chip is-pure';
+          sp.className = kt.axioms ? 'md-chip is-pure' : 'md-chip';
           sp.dataset.tipKey = 'dossier.chip.std_axiom';
-          sp.textContent = '0 axioms (pure kernel)';
+          sp.textContent = kt.axioms ? '0 axioms (pure kernel)' : 'axioms not on file';
           axChips.appendChild(sp);
         }
         if (kt.spdx?.upstream_repo) {
@@ -934,11 +938,12 @@ export function createDossierUi(ctx) {
         // Type-interface vs Proof-only semantic edges summary
         const semEdges = Array.isArray(kt.semantic_edges) ? kt.semantic_edges : [];
         if (semEdges.length) {
-          const typeDeps = semEdges.filter((e) => (e.type_uses || 0) > 0);
-          const proofOnly = semEdges.filter((e) => (e.type_uses || 0) === 0);
+          const counted = semEdges.every((e) => has(e.type_uses));
+          const typeDeps = counted ? semEdges.filter((e) => e.type_uses > 0).length : undefined;
+          const proofOnly = counted ? semEdges.length - typeDeps : undefined;
           const sLine = document.createElement('div');
           sLine.className = 'md-prose-sub';
-          sLine.textContent = `Semantic deps: ${typeDeps.length} type-interface · ${proofOnly.length} proof-only (${semEdges.reduce((a, e) => a + (e.const_uses || 0), 0)} const uses)`;
+          sLine.textContent = `Semantic deps: ${plain(typeDeps)} type-interface · ${plain(proofOnly)} proof-only (${plain(sumOf(semEdges, (e) => e.const_uses))} const uses)`;
           z1.appendChild(sLine);
         }
 
@@ -1632,10 +1637,10 @@ export function createDossierUi(ctx) {
               const fRow = document.createElement('div');
               fRow.className = 'md-frontier-row';
               const b0 = document.createElement('button');
-              b0.type = 'button'; b0.className = 'btn btn-xs'; b0.dataset.tipKey = 'dossier.grad_zero'; b0.textContent = `ZERO-ML (${grad.summary?.zero_mathlib ?? 0})`;
+              b0.type = 'button'; b0.className = 'btn btn-xs'; b0.dataset.tipKey = 'dossier.grad_zero'; b0.textContent = `ZERO-ML (${plain(grad.summary?.zero_mathlib)})`;
               b0.addEventListener('click', () => ctx.filterGrad?.('zero'));
               const b1 = document.createElement('button');
-              b1.type = 'button'; b1.className = 'btn btn-xs'; b1.dataset.tipKey = 'dossier.grad_near'; b1.textContent = `NEAR-0 ≤5 (${grad.summary?.near_zero_le5 ?? 0})`;
+              b1.type = 'button'; b1.className = 'btn btn-xs'; b1.dataset.tipKey = 'dossier.grad_near'; b1.textContent = `NEAR-0 ≤5 (${plain(grad.summary?.near_zero_le5)})`;
               b1.addEventListener('click', () => ctx.filterGrad?.('near'));
               fRow.append(b0, b1);
               card.appendChild(fRow);
@@ -1656,7 +1661,7 @@ export function createDossierUi(ctx) {
         ? ctx.ensureTagsManifestLoaded()
         : Promise.resolve(null),
     ]);
-    renderBody(ctx.getDossiersByModPath().get(m.path) || null, loadedShard);
+    renderBody(ctx.getDossiersByModPath().get(m.path) || null, loadedShard, loadedShard ? null : `/dossier-${areaToDossierSlug(areaName)}.json`);
   }
 
   function renderExternalModuleDossier(info, targetEl = null) {
@@ -1815,19 +1820,14 @@ export function createDossierUi(ctx) {
         ? 'Scanning source declarations…'
         : lint.sorrys.length || lint.axioms.length
           ? `${lint.sorrys.length} sorry · ${lint.axioms.length} custom axiom`
-          : repo === 'system'
-            ? 'Zero-Mathlib Lean 4 core · standard kernel only'
-            : 'Standard kernel only (propext, Classical.choice, Quot.sound)',
+          : 'No sorry and no axiom declared in this file',
       !lint ? '' : (lint.sorrys.length ? 'c-sorry' : lint.axioms.length ? 'c-ax' : 'c-pure')
     );
-    const forbTot = tsRepo ? (tsRepo.forbidden_total ?? 0) : 0;
     addContractRow(
       'ESCAPES',
-      !lint
-        ? `${forbTot} repo forbidden hooks · scanning file…`
-        : lint.escapes.length || lint.nativeDecide.length
-          ? `${lint.escapes.length} escape · ${lint.nativeDecide.length} native_decide`
-          : `${forbTot} impl_by · 0 csimp · 0 @[extern] · 0 unsafe · 0 native_decide`,
+      lint
+        ? `${lint.escapes.length} escape · ${lint.nativeDecide.length} native_decide in this file`
+        : 'Scanning file…',
       !lint ? '' : (lint.escapes.length || lint.nativeDecide.length ? 'c-ax' : 'c-pure')
     );
     addContractRow(
@@ -1938,7 +1938,7 @@ export function createDossierUi(ctx) {
         r.className = `g-trace-mini kind-${ev.kind || 'status'}`;
         if (ev.seq > 0) ctx.applyFreshGlow(r, ctx.mainTraceFreshAt, ev.seq, 'ev-fresh');
         const st = document.createElement('strong');
-        st.textContent = `${(ev.kind || 'status').toUpperCase()} #${ev.seq || 0} `;
+        st.textContent = `${(ev.kind || 'status').toUpperCase()} #${plain(ev.seq)} `;
         r.append(st, document.createTextNode((ev.text || '').replace(/\s+/g, ' ').slice(0, 140)));
         sec.appendChild(r);
       }

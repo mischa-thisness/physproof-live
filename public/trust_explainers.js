@@ -53,7 +53,7 @@ export const TRUST_HUD_TIPS = Object.freeze({
     'Hover Helper',
     'OVERVIEW',
     'live',
-    'Attaches dual-layer explanations and extra technical detail to section headings, Tier-A ratchets, Tier-B pins, strata, linters, and key terms across all 5 TRUST.md contracts—without inserting a single word into TRUST.md.',
+    'Attaches dual-layer explanations and extra technical detail to section headings, Tier-A ratchets, Tier-B pins, strata, linters, and key terms across all TRUST.md contracts—without inserting a single word into TRUST.md.',
     'Hover any section title, table row, or dotted term for a quick human translation. Click here to turn rollovers on or off anytime.'
   ),
 });
@@ -78,7 +78,7 @@ const SECTION_RULES = [
     'Four-Stratum Observatory Boundary',
     'SECTION GUIDE',
     'live',
-    'Maps what physproof-live can and cannot affect: Stratum 0 is an independent browser proof verifier (nanoda_lib Wasm), Stratum 1 is 13 bare-metal Rust Wasm cores, Stratum 2 is the hardened source proxy & append-only logs, and Stratum 3 is CSP/privacy hygiene.',
+    'Maps what physproof-live can and cannot affect: Stratum 0 is an independent browser proof verifier (nanoda_lib Wasm), Stratum 1 is the bare-metal Rust Wasm cores, Stratum 2 is the hardened source proxy & append-only logs, and Stratum 3 is CSP/privacy hygiene.',
     'Even if this entire website were compromised, it cannot forge a Lean proof—because your own browser independently re-checks the proof math.'
   )],
   ['epistemic & tcb matrix', tip(
@@ -88,18 +88,18 @@ const SECTION_RULES = [
     'Separates every theorem by how much machinery you have to trust (its Trusted Computing Base, or TCB): from Stratum 0 (zero axioms, pure logic only) up to Stratum 3 (explicit frontier assumptions, physical silicon fabrication, or off-kernel tooling).',
     'Not all proofs carry the same fine print. This ladder makes sure rock-solid zero-assumption proofs are never mixed up with open conjectures or physical hardware limits.'
   )],
-  ['nine root linters', tip(
-    'Nine Root Linters & Compile-Time Gates',
+  ['root linters', tip(
+    'Root Linters & Compile-Time Gates',
     'SECTION GUIDE',
     'pure',
-    'Automated Lean 4 metaprograms run at compile time over all 66,320 declarations to catch vacuous or deceptive proofs—such as proving P → P, hiding sorry inside a definition, ignoring a physics hypothesis, or sneaking an axiom into a Tier-0 closure.',
-    'Even a valid math proof can be "technically true but meaningless" if its statement is rigged. These nine compile-time watchdogs block empty tricks automatically.'
+    'Automated Lean 4 metaprograms run at compile time over every declaration of the library to catch vacuous or deceptive proofs—such as proving P → P, hiding sorry inside a definition, ignoring a physics hypothesis, or sneaking an axiom into a Tier-0 closure.',
+    'Even a valid math proof can be "technically true but meaningless" if its statement is rigged. These compile-time watchdogs block empty tricks automatically.'
   )],
   ['compiler & kernel escape-hatch', tip(
     'Compiler & Kernel Escape-Hatch Ratchet',
     'SECTION GUIDE',
     'ax',
-    'Lists every Lean 4 backdoor that could bypass kernel checking (unsafe code, FFI @extern, compiler overrides, skipKernelTC, prelude injection) and locks almost all of them at strictly 0 across 1,706 project + 910 vendored files.',
+    'Lists every Lean 4 backdoor that could bypass kernel checking (unsafe code, FFI @extern, compiler overrides, skipKernelTC, prelude injection) and locks almost all of them at strictly 0 across all project and vendored files.',
     'A proof assistant is only trustworthy if nobody sneaks around the referee. This lexer audit scans every file to verify every backdoor stays welded shut.'
   )],
   ['security & provenance guarantees', tip(
@@ -117,17 +117,17 @@ const SECTION_RULES = [
     'Keeps hardware-enforced RISC-V monitors cleanly separated from early prototypes and untrusted solvers using automated build checks instead of promises.'
   )],
   ['bv_decide confinement', tip(
-    'bv_decide Pinning & Three-Way ROM Counts',
+    'bv_decide Ban & Three-Way ROM Counts',
     'SECTION GUIDE',
     'live',
-    'Pins the exact 8 lines where SAT-backed bitvector solving (bv_decide) is permitted in Stage-1 ISA/boot proofs (0 in OS IPC, superoptimizer, or silicon), and disambiguates why you see 8 Wasm ROMs, 10 ledger ROMs, and 11 QEMU boot images.',
-    'Explains exactly where automated SAT solving is allowed—and clears up why three different ROM counts are all simultaneously true.'
+    'Says that SAT-backed bitvector solving (bv_decide) is no longer used in any proof of physproof-system, and disambiguates why the numbers of Wasm ROMs, ledger ROMs, and QEMU boot images differ.',
+    'Rules out automated SAT solving—and clears up why three different ROM counts are all simultaneously true.'
   )],
   ['supply-chain & zero-mathlib', tip(
     'Escape-Hatch, Supply-Chain & Zero-Mathlib Gates',
     'SECTION GUIDE',
     'pure',
-    'Documents the trust scanner for physproof-system (zero backdoors, zero copyleft/compiler-hook dependencies), why the hardware/OS core forbids Mathlib imports for fast self-contained verification, and how 39 system + 46 PhysProof closures merge into 85.',
+    'Documents the trust scanner for physproof-system (zero backdoors, zero copyleft/compiler-hook dependencies), why the hardware/OS core forbids Mathlib imports for fast self-contained verification, and how the closures of physproof-system and PhysProof merge into one list.',
     'Keeps the operating system and silicon proofs lean, fast, legally clean, and free of hidden dependencies.'
   )],
   ['three-zone separation', tip(
@@ -141,7 +141,7 @@ const SECTION_RULES = [
     'Archival Fork vs Active Clean-Room Spine',
     'SECTION GUIDE',
     'sorry',
-    'Compares the retired v4.32.2 fork (lean-quantum-info, MIT, frozen at commit 98e165e with known uncompilable experimental files) against the active clean-room PhysProof/QuantumInfo/ replacement (v4.36.0, CC0-1.0, 15 files, 0 sorry).',
+    'Compares the retired v4.32.2 fork (lean-quantum-info, MIT, frozen at commit 98e165e with known uncompilable experimental files) against the active clean-room PhysProof/QuantumInfo/ replacement (CC0-1.0, 0 sorry).',
     'Explains why this archived repository still exists for historical provenance while all current quantum-information proofs live in a clean rewrite inside PhysProof.'
   )],
   ['licensing, vendored isolation', tip(
@@ -180,22 +180,22 @@ const KEY_TIPS = new Map([
     `Verified Standalone Proof Closures (${COUNTS.proofs_total})`,
     'TIER-A RATCHET',
     'pure',
-    `Total exported lean4export 3.1.0 proof closures (${COUNTS.proofs_physproof} from Layer-6 PhysProof + ${COUNTS.proofs_system} from Layers 1–4 physproof-system, including 6 pure-CIC₀ cmos0_* closures) that anyone can independently re-check in their browser via nanoda_lib kernel.wasm (constitutional floor >= 85).`,
+    `Total exported lean4export 3.1.0 proof closures (${COUNTS.proofs_physproof} from Layer-6 PhysProof + ${COUNTS.proofs_system} from Layers 1–4 physproof-system, including the pure-CIC₀ cmos0_* closures) that anyone can independently re-check in their browser via nanoda_lib kernel.wasm.`,
     `${COUNTS.proofs_total} self-contained proofs packaged so your own browser can re-verify them from scratch without trusting our servers.`
   )],
   ['wasm_cores', tip(
-    '14 Bare-Metal Rust Wasm Cores',
+    'Bare-Metal Rust Wasm Cores',
     'TIER-A RATCHET',
     'live',
     'All heavy compute runs in zero-glue #![no_std] Rust Wasm crates (physproof, edge, ui, log, graph, riscv, soc, control, tips, stage0_lrat, metal-smt, metal-trace, noetheron) plus unmodified upstream nanoda_lib (kernel.wasm), keeping JS a thin DOM/network shim.',
-    'Fourteen fast Rust WebAssembly engines power the proof checker, RISC-V emulator, silicon & bare-metal SMT/Trace2FSM/Noetheron verifiers, and graph physics right inside your browser.'
+    'Fast Rust WebAssembly engines power the proof checker, RISC-V emulator, silicon & bare-metal SMT/Trace2FSM/Noetheron verifiers, and graph physics right inside your browser.'
   )],
   ['allowlisted_source_repos', tip(
-    '17 Allowlisted Source Repositories',
+    'Allowlisted Source Repositories',
     'TIER-A RATCHET',
     'live',
-    'The edge source proxy (/?src=) only fetches from 17 explicitly pinned public GitHub repositories (4 active PhysProof repos + 13 Lean 4 / Mathlib / nanoda / pinned openai/math upstream repos). Arbitrary URLs or unlisted repos are rejected with HTTP 400.',
-    'The built-in code viewer can only read from 17 approved open-source math/hardware repos—never arbitrary websites.'
+    'The edge source proxy (/?src=) only fetches from explicitly pinned public GitHub repositories (the active PhysProof repos and the Lean 4 / Mathlib / nanoda / pinned openai/math upstream repos). Arbitrary URLs or unlisted repos are rejected with HTTP 400.',
+    'The built-in code viewer can only read from approved open-source math/hardware repos—never arbitrary websites.'
   )],
   ['mcp_tools', tip(
     'Read-Only MCP & WebMCP Tools',
@@ -205,17 +205,17 @@ const KEY_TIPS = new Map([
     'AI assistants get read-only research tools to query proofs, hardware, citations, docs, and source code directly, with zero ability to modify anything.'
   )],
   ['mcp_resources', tip(
-    'Read-Only MCP Resources (+6 Templates, 5 Prompts)',
+    'Read-Only MCP Resources',
     'TIER-A RATCHET',
     'live',
-    'Static and live URI resources (physproof://overview, epistemic, metal, forge, engine, grad-frontier, citations, datasets, changes, proofs, glossary, trust, chronicle, lab, silicon, etc.) exposed via JSON-RPC resources/list alongside 6 URI templates, 5 guided prompts, and completions/complete.',
+    'Static and live URI resources (physproof://overview, epistemic, metal, forge, engine, grad-frontier, citations, datasets, changes, proofs, glossary, trust, chronicle, lab, silicon, etc.) exposed via JSON-RPC resources/list alongside URI templates, guided prompts, and completions/complete.',
     'Direct data feeds plus templates, guided prompts, and auto-completion that let AI tools pull structured summaries of proofs, quorum receipts, and trust contracts in one call.'
   )],
   ['privacy_scan_findings', tip(
     'Zero PII / Secret Findings',
     'TIER-A RATCHET',
     'pure',
-    'scripts/privacy_scan.py scans every tracked text file (2,000+ files) on every verify run for surnames, personal emails, private/Tailscale IPs, workstation home paths, and API tokens. Must stay == 0.',
+    'scripts/privacy_scan.py scans every tracked text file on every verify run for surnames, personal emails, private/Tailscale IPs, workstation home paths, and API tokens. Must stay == 0.',
     'An automated privacy guard ensures no personal info, local file paths, or secret keys ever slip into a commit.'
   )],
   ['cold_boot_inline_scripts', tip(
@@ -229,50 +229,50 @@ const KEY_TIPS = new Map([
     'SAT-Backed Bitvector Solver Ceiling (bv_decide)',
     'TIER-A RATCHET',
     'live',
-    'bv_decide calls the external CaDiCaL SAT solver and asks Lean\'s kernel to check the resulting LRAT proof certificate. Locked to == 0 in PhysProof and strictly <= 8 Stage-1 sites in physproof-system (3 in Rv64Isa.lean + 5 in BootProof.lean; 0 in OS IPC, superopt, or silicon).',
-    'Automated SAT solving is tightly fenced—zero uses in physics proofs and at most 8 pinned bit-level spots in hardware boot proofs.'
+    'bv_decide calls the external CaDiCaL SAT solver and asks Lean\'s kernel to check the resulting LRAT proof certificate. Locked to == 0 in PhysProof and in physproof-system, where plain kernel proofs have replaced the last uses in Stage-1.',
+    'Automated SAT solving is fenced off—zero uses in the physics proofs and zero in the hardware and boot proofs.'
   )],
   ['bv_decide_hits', tip(
     'Observed bv_decide Invocations',
     'TIER-B PIN',
     'live',
-    'Exact lexer-verified count of bv_decide tactic calls in the repository (0 in PhysProof; 8 confined Stage-1 sites in physproof-system).',
+    'Exact lexer-verified count of bv_decide tactic calls in the repository.',
     'Live headcount of SAT-assisted bitvector steps, verified against the Tier-A ceiling.'
   )],
   ['native_decide_ceiling', tip(
     'Compiler-Evaluated Proof Ceiling (native_decide)',
     'TIER-A RATCHET',
     'sorry',
-    'native_decide compiles a decidable check to native code and trusts the Lean compiler\'s boolean result (Lean.ofReduceBool). Locked to == 0 in physproof-system and <= 24 across 6 pinned ItFromBit/GapCorrectness* files in PhysProof—allowed only to shrink.',
-    'A fast shortcut that trusts the compiler instead of the small math kernel. It is quarantined to 6 specific files in PhysProof, banned in hardware/OS proofs, and can never increase.'
+    'native_decide compiles a decidable check to native code and trusts the Lean compiler\'s boolean result (Lean.ofReduceBool). Locked to == 0 in PhysProof and in physproof-system.',
+    'A fast shortcut that trusts the compiler instead of the small math kernel. It is banned from the physics proofs and from the hardware and OS proofs.'
   )],
   ['native_decide_hits', tip(
     'Observed native_decide Sites',
     'TIER-B PIN',
     'sorry',
-    'Exact count of compiler-evaluated native_decide calls (24 across 6 pinned GapCorrectness* files in PhysProof; 0 in physproof-system).',
-    'Every single compiler shortcut is counted and pinned to its exact file so no new ones can sneak in.'
+    'Exact count of compiler-evaluated native_decide calls in the repository.',
+    'Every single compiler shortcut is counted, so no new one can sneak in.'
   )],
   ['native_decide_files', tip(
-    'Pinned native_decide File Count (6)',
+    'Pinned native_decide File Count',
     'TIER-B PIN',
     'sorry',
-    'Only 6 explicitly allowlisted files under PhysProof/Foundations/ItFromBit/ may contain native_decide; any occurrence anywhere else fails CI immediately.',
+    'Number of files that are allowed to contain native_decide. Any occurrence in another file fails CI immediately.',
     'Even if the total count dropped, you still cannot move a compiler shortcut into a different file.'
   )],
   ['root_linters', tip(
-    '9 Compile-Time Root Linters',
+    'Compile-Time Root Linters',
     'TIER-A RATCHET',
     'pure',
-    '8 zero-error linters (vacuousDecl, sorryInDef, barePropField, impossibleInstance, synTaut, checkUnivs, universeBumpWitness, unsuppressable tierZeroHygiene) plus the pinned-baseline unusedPhysicsHyp linter in RootGates.lean.',
-    'Nine automated anti-cheating checks run directly inside Lean every time the library compiles.'
+    'Zero-error linters (vacuousDecl, sorryInDef, barePropField, impossibleInstance, synTaut, checkUnivs, universeBumpWitness, unsuppressable tierZeroHygiene) plus the pinned-baseline linters unusedPhysicsHyp and unusedPhysicsDataBinder in RootGates.lean.',
+    'Automated anti-cheating checks run directly inside Lean every time the library compiles.'
   )],
   ['unused_physics_hyp', tip(
-    'Unused Physics Hypothesis Ceiling (<= 28 / 66,320)',
+    'Unused Physics Hypothesis Ceiling',
     'TIER-A RATCHET',
     'live',
-    'Tracks theorems that declare a physics hypothesis without essentially using it in the proof term (closing sneaky dead `have _ := h` discards). Currently 28 out of 66,320 declarations, pinned with #guard_msgs so it can only ratchet downward.',
-    'Catches proofs that pretend to use a physical assumption in their title but ignore it inside the proof. Only 28 legacy cases remain out of 66,320 declarations, and the limit only goes down.'
+    'Tracks theorems that declare a physics hypothesis without essentially using it in the proof term (closing sneaky dead `have _ := h` discards). The number of them is pinned with #guard_msgs, so it can only ratchet downward.',
+    'Catches proofs that pretend to use a physical assumption in their title but ignore it inside the proof. The few legacy cases that remain are counted, and the limit only goes down.'
   )],
   ['sorry_in_defs', tip(
     'Zero sorry Inside Definitions',
@@ -299,43 +299,43 @@ const KEY_TIPS = new Map([
     'Permanent-Sorry Frontier Registry',
     'TIER-A RATCHET',
     'pillar',
-    '12 deliberately unproved open mathematical frontiers (such as Millennium-level open problems) are explicitly registered in PermanentSorryRegistry.lean so they stay quarantined, visibly badged, and never silently claimed as proved.',
+    'Deliberately unproved open mathematical frontiers (such as Millennium-level open problems) are explicitly registered in PermanentSorryRegistry.lean so they stay quarantined, visibly badged, and never silently claimed as proved.',
     'Genuine unsolved problems in science are logged in an official registry so the system clearly separates proved theorems from open frontiers.'
   )],
   ['silicon_scope_entries', tip(
-    '14 Formalized Silicon Scope Ledger Entries',
+    'Formalized Silicon Scope Ledger Entries',
     'TIER-A RATCHET',
     'live',
-    'SOC-001 through SOC-014 in SiliconScopeLedger.lean enumerate every hardware security property—from RV64 ISA and PMP lock latches to RTL noninterference and SKY130A CMOS transistor physics—checked at compile time by ledger_count_exact.',
-    'Fourteen itemized hardware guarantees, each spelling out both what IS proved and what physical assumptions sit outside the proof.'
+    'The numbered SOC entries in SiliconScopeLedger.lean enumerate every hardware security property—from RV64 ISA and PMP lock latches to RTL noninterference and SKY130A CMOS transistor physics—checked at compile time by ledger_count_exact.',
+    'Itemized hardware guarantees, each spelling out both what IS proved and what physical assumptions sit outside the proof.'
   )],
   ['hardware_mutants_killed', tip(
-    '17/17 Hardware Mutants Killed',
+    'Hardware Mutants Killed',
     'TIER-A RATCHET',
     'pure',
-    '11 deliberate RTL bug injections (e.g., dropping a PMP lock latch or leaking an OTP key) plus 6 deliberate CMOS transistor-level fault mutants are tested against the proof suite—and all 17/17 fail closed as expected.',
-    'We deliberately planted 17 realistic hardware bugs to test our own proofs—and the proofs caught every single one.'
+    'Deliberate RTL bug injections (e.g., dropping a PMP lock latch or leaking an OTP key) and CMOS transistor-level fault mutants are tested against the proof suite. This row counts the ones that the proofs reject.',
+    'We deliberately planted realistic hardware bugs to test our own proofs. This is how many of them the proofs have to catch.'
   )],
   ['rtl_mutants_killed', tip(
-    '11/11 RTL Hardware Mutants Killed',
+    'RTL Hardware Mutants Killed',
     'TIER-B PIN',
     'pure',
-    'Mutant01..Mutant11 inject broken Verilog/RTL security logic (dropped locks, leaked vault bus, bypassed traps) and verify that the formal proofs immediately reject the buggy chip.',
-    'Eleven deliberate digital-circuit bugs, all caught automatically by the formal proofs.'
+    'The Mutant files inject broken Verilog/RTL security logic (dropped locks, leaked vault bus, bypassed traps) and verify that the formal proofs immediately reject the buggy chip.',
+    'Deliberate digital-circuit bugs, caught automatically by the formal proofs.'
   )],
   ['cmos_mutants_killed', tip(
-    '6/6 CMOS Transistor Mutants Killed',
+    'CMOS Transistor Mutants Killed',
     'TIER-B PIN',
     'pure',
-    'Six transistor-level fault injections (stuck-open pull-up, shorted switch, broken static discipline) rejected inside pure CIC₀ by CmosMutants0.all_six_cmos_mutants_killed.',
-    'Six deliberate transistor-level physics bugs, all caught with zero axioms.'
+    'Transistor-level fault injections (stuck-open pull-up, shorted switch, broken static discipline) rejected inside pure CIC₀ by CmosMutants0.all_six_cmos_mutants_killed.',
+    'Deliberate transistor-level physics bugs, caught with zero axioms.'
   )],
   ['system_closures', tip(
-    '39 System-Layer Exported Closures',
+    'System-Layer Exported Closures',
     'TIER-A RATCHET',
     'pure',
-    'Includes 6 pure-CIC₀ cmos0_* closures, 14 PhysProofOS microkernel closures, 4 PhysProofISA closures, 14 soc_* RTL closures, and 1 system_* end-to-end integration closure, all SHA-256 signature-pinned.',
-    'Thirty-nine standalone hardware and operating-system proofs ready for browser re-verification.'
+    'Includes the pure-CIC₀ cmos0_* closures, the PhysProofOS microkernel closures, the PhysProofISA closures, the soc_* RTL closures, and the system_* end-to-end integration closure, all SHA-256 signature-pinned.',
+    'Standalone hardware and operating-system proofs ready for browser re-verification.'
   )],
   ['zero_mathlib_core', tip(
     'Zero-Mathlib 4-Package Hardware Core',
@@ -352,11 +352,11 @@ const KEY_TIPS = new Map([
     'The AI/numerical search lab has zero veto or rubber-stamp power over the math checker.'
   )],
   ['guard_mutants_killed', tip(
-    '66+ Anti-Goodhart Guard Mutants Killed',
+    'Anti-Goodhart Guard Mutants Killed',
     'TIER-A RATCHET',
     'pure',
-    'guards/guard_mutation.py deliberately sabotages Forge\'s own safety guards 66+ ways (e.g., weakening path quarantine or skipping prelude checks) on both Ubuntu and Windows CI and requires a 100% kill rate.',
-    'Even the safety guards themselves are stress-tested with 66+ deliberate sabotage attempts to prove they cannot silently break.'
+    'guards/guard_mutation.py deliberately sabotages Forge\'s own safety guards in many ways (e.g., weakening path quarantine or skipping prelude checks) on both Ubuntu and Windows CI and requires a 100% kill rate.',
+    'Even the safety guards themselves are stress-tested with deliberate sabotage attempts to prove they cannot silently break.'
   )],
   ['planted_z233_transpose_mutant_rejected', tip(
     'Planted DESI Covariance Transpose Mutant Caught',
@@ -390,7 +390,7 @@ const KEY_TIPS = new Map([
     'Pinned Lean 4 Compiler Toolchain',
     'TIER-B PIN',
     'live',
-    'Exact leanprover/lean4 release version from lean-toolchain (v4.37.0 across all active PhysProof repositories).',
+    'Exact leanprover/lean4 release version from lean-toolchain.',
     'Exact version of the Lean proof checker required to reproduce every proof identically.'
   )],
   ['mathlib_rev', tip(
@@ -404,92 +404,92 @@ const KEY_TIPS = new Map([
     'Audited Lean File Count',
     'TIER-B PIN',
     'live',
-    'Exact number of project .lean source files scanned by the escape-hatch lexer (1,773 in PhysProof; 48+ in physproof-system).',
+    'Exact number of project .lean source files scanned by the escape-hatch lexer.',
     'Every single Lean file in the repo—counted and scanned with zero blind spots.'
   )],
   ['audited_decls', tip(
-    '66,479 Audited Declarations',
+    'Audited Declarations',
     'TIER-B PIN',
     'live',
     'Total Lean definitions, lemmas, structures, and theorems inspected by RootGates.lean\'s compile-time root linters.',
-    'Over sixty-six thousand individual math building blocks checked automatically by the linters.'
+    'Individual math building blocks checked automatically by the linters.'
   )],
   ['live_project_axioms', tip(
-    '74 Explicitly Quarantined Project Axioms',
+    'Explicitly Quarantined Project Axioms',
     'TIER-B PIN',
     'pillar',
     'Exact inventory of explicit physical postulates and open-frontier axioms tracked in LiveAxiomInventory.lean. Adding any unlisted axiom breaks the build immediately.',
     'Every physical assumption or unproved postulate is listed in a public ledger—nothing can be assumed secretly.'
   )],
   ['retired_axioms', tip(
-    '44 Retired Axioms (Proved From First Principles)',
+    'Retired Axioms (Proved From First Principles)',
     'TIER-B PIN',
     'pure',
     'Previously assumed axioms that have since been completely proved as theorems and permanently locked via assert_axiom_retired so they can never be reintroduced.',
-    'Forty-four assumptions we used to take for granted that have now been proved outright and banned from returning.'
+    'Assumptions we used to take for granted that have now been proved outright and banned from returning.'
   )],
   ['permanent_sorry_modules', tip(
-    '12 Protected Frontier Sorry Modules',
+    'Protected Frontier Sorry Modules',
     'TIER-B PIN',
     'pillar',
-    'Twelve explicitly registered open mathematical problems (PermanentSorryRegistry.lean) that are intentionally left unproved until mathematics itself solves them.',
-    'Twelve clearly marked "open problem" boundaries—honestly flagged rather than hidden.'
+    'Explicitly registered open mathematical problems (PermanentSorryRegistry.lean) that are intentionally left unproved until mathematics itself solves them.',
+    'Clearly marked "open problem" boundaries—honestly flagged rather than hidden.'
   )],
   ['quantum_info_cleanroom_files', tip(
-    '15 Clean-Room QuantumInfo Files',
+    'Clean-Room QuantumInfo Files',
     'TIER-B PIN',
     'pure',
-    'Self-contained CC0-1.0 quantum information modules under PhysProof/QuantumInfo/ on Lean v4.37.0 with 0 sorrys and 0 custom axioms.',
-    'Fifteen fresh, zero-gap quantum information files that replaced the older archived fork.'
+    'Self-contained CC0-1.0 quantum information modules under PhysProof/QuantumInfo/ with 0 sorrys and 0 custom axioms.',
+    'Fresh, zero-gap quantum information files that replaced the older archived fork.'
   )],
   ['physproof_closures', tip(
-    '46 Layer-6 PhysProof Browser Closures',
+    'Layer-6 PhysProof Browser Closures',
     'TIER-B PIN',
     'pure',
-    'Forty-six mathematical-physics and neural-control proof closures exported from PhysProof for client-side nanoda_lib verification.',
-    'The 46 physics and control proofs inside the 85-proof browser verifier.'
+    'Mathematical-physics and neural-control proof closures exported from PhysProof for client-side nanoda_lib verification.',
+    'The physics and control proofs inside the browser verifier.'
   )],
   ['cmos0_theorems', tip(
-    '111 Pure-CIC₀ CMOS0 Transistor Theorems',
+    'Pure-CIC₀ CMOS0 Transistor Theorems',
     'TIER-B PIN',
     'pure',
     'Theorems in Cmos0.lean proving transistor-level static discipline and 4-valued switch-lattice laws with strictly 0 axioms, 0 Quot, and 0 opaque.',
-    'Over a hundred proofs about how physical silicon switches form clean digital 0s and 1s—using zero mathematical axioms.'
+    'Proofs about how physical silicon switches form clean digital 0s and 1s—using zero mathematical axioms.'
   )],
   ['cmos_mutants_theorems', tip(
-    '16 CMOS Mutant-Kill Theorems',
+    'CMOS Mutant-Kill Theorems',
     'TIER-B PIN',
     'pure',
-    'Pure-CIC₀ theorems in CmosMutants0.lean certifying that all 6 injected transistor faults break the static-discipline contract.',
+    'Pure-CIC₀ theorems in CmosMutants0.lean certifying that the injected transistor faults break the static-discipline contract.',
     'Formal proofs that deliberately broken transistors fail verification.'
   )],
   ['cmos_bridge_theorems', tip(
-    '23 Cross-Layer CMOS Bridge Theorems',
+    'Cross-Layer CMOS Bridge Theorems',
     'TIER-B PIN',
     'pure',
     'Refinement theorems in CmosBridge.lean connecting switch-level CMOS0 behavior cleanly up to RTL digital logic gates.',
     'The formal bridge linking analog-inspired transistor switches to digital logic gates.'
   )],
   ['wasm_roms', tip(
-    '8 Interactive Browser Wasm ROMs',
+    'Interactive Browser Wasm ROMs',
     'TIER-B PIN',
     'live',
-    'Eight RISC-V binary images executable step-by-step right inside your browser via public/riscv.wasm (the #os tab).',
-    'Eight verified tiny operating-system images you can actually run live in your browser.'
+    'RISC-V binary images executable step-by-step right inside your browser via public/riscv.wasm (the #os tab).',
+    'Verified tiny operating-system images you can actually run live in your browser.'
   )],
   ['ledger_roms', tip(
-    '10 Silicon Scope Ledger ROMs',
+    'Silicon Scope Ledger ROMs',
     'TIER-B PIN',
     'live',
-    'Ten boot ROM artifacts tracked inside SiliconScopeLedger.lean (SOC-005), including two non-interactive verification targets beyond the 8 browser ROMs.',
-    'The 8 browser ROMs plus 2 extra verification-only boot images logged in the silicon ledger.'
+    'Boot ROM artifacts tracked inside SiliconScopeLedger.lean (SOC-005), including non-interactive verification targets beyond the browser ROMs.',
+    'The browser ROMs plus extra verification-only boot images logged in the silicon ledger.'
   )],
   ['qemu_roms', tip(
-    '11 QEMU virt CI Boot Images',
+    'QEMU virt CI Boot Images',
     'TIER-B PIN',
     'live',
-    'Eleven full ELF64 bare-metal images booted inside real QEMU RISC-V virtual machines during CI (including superoptimizer splice tests).',
-    'Eleven complete bootable disk images tested inside an actual RISC-V machine emulator on every CI run.'
+    'Full ELF64 bare-metal images booted inside real QEMU RISC-V virtual machines during CI (including superoptimizer splice tests).',
+    'Complete bootable disk images tested inside an actual RISC-V machine emulator on every CI run.'
   )],
   ['nanoda_lib_version', tip(
     'Independent Rust Proof Checker (nanoda_lib 0.4.33)',
@@ -499,53 +499,53 @@ const KEY_TIPS = new Map([
     'A completely separate second referee written in Rust that runs on your own CPU inside the browser.'
   )],
   ['docs_indexed', tip(
-    'Unified 4-Repo Docs Catalog (75+ Docs)',
+    'Unified 4-Repo Docs Catalog',
     'TIER-B PIN',
     'live',
     'Indexes 100% of docs/**/*.md across all 4 active PhysProof repos plus all 4 TRUST.md contracts and NOTICE.md inside public/docs_data.js.',
     'Every charter, research audit, spec, and trust contract across all four repos is searchable and readable right in this viewer.'
   )],
   ['glossary_terms', tip(
-    '119 Single-Source Glossary Entries',
+    'Single-Source Glossary Entries',
     'TIER-B PIN',
     'live',
-    '119 domain concepts in public/glossary_data.js with an acyclic prerequisite DAG, 3 guided trails, and zero duplication across UI, Remote MCP, and WebMCP.',
-    'A built-in interactive dictionary of 119 physics, Lean, and silicon terms shared by humans and AI agents.'
+    'Domain concepts in public/glossary_data.js with an acyclic prerequisite DAG, 3 guided trails, and zero duplication across UI, Remote MCP, and WebMCP.',
+    'A built-in interactive dictionary of physics, Lean, and silicon terms shared by humans and AI agents.'
   )],
   ['app_js_cap_bytes', tip(
-    'Cold-Boot JS Byte Ceiling (132 KB)',
+    'Cold-Boot JS Byte Ceiling',
     'TIER-B PIN',
     'live',
-    'Hard automated size cap on public/app.js so initial page paint stays under 20 ms while heavy views stay strictly lazy-loaded.',
+    'Hard automated size cap on public/app.js so initial page paint stays fast while heavy views stay strictly lazy-loaded.',
     'Keeps the front door tiny and instant—heavy viewers only load if you actually click them.'
   )],
   ['app_css_cap_bytes', tip(
-    'Cold-Boot CSS Byte Ceiling (160 KB)',
+    'Cold-Boot CSS Byte Ceiling',
     'TIER-B PIN',
     'live',
     'Hard automated size cap on public/app.css; all Markdown, glossary, and viewer styles live in lazy public/lean_viewer.css.',
     'Prevents styling bloat from slowing down initial load.'
   )],
   ['tips_wasm_cap_bytes', tip(
-    'Rollover Wasm Engine Cap (640 KB)',
+    'Rollover Wasm Engine Cap',
     'TIER-B PIN',
     'live',
-    'Size ceiling on lazy public/tips.wasm, which packs 1,721 dual-layer tooltips (575 KB raw / 177 KB Br-11 lazy) in a single compiled Rust SIMD128 binary with O(1) KIND_OFFSETS lookup.',
+    'Size ceiling on lazy public/tips.wasm, which packs all dual-layer tooltips in a single compiled Rust SIMD128 binary with O(1) KIND_OFFSETS lookup.',
     'Keeps the entire interactive tooltip database compact and blazing fast.'
   )],
   ['glossary_match_br11_cap_bytes', tip(
-    'Ambient Term Matcher Cap (4 KB Brotli-11)',
+    'Ambient Term Matcher Cap (Brotli-11)',
     'TIER-B PIN',
     'live',
-    'Wire-size cap on public/glossary_match.js so live feeds and Markdown docs can match 119 glossary terms in O(n) time without fetching the full 62 KB glossary prose.',
-    'A featherweight 4 KB matcher spots glossary terms instantly without downloading the whole encyclopedia.'
+    'Wire-size cap on public/glossary_match.js so live feeds and Markdown docs can match glossary terms in O(n) time without fetching the full glossary prose.',
+    'A featherweight matcher spots glossary terms instantly without downloading the whole encyclopedia.'
   )],
   ['duffing_certified_cells', tip(
-    '592 Certified Duffing Phase-Space Cells',
+    'Certified Duffing Phase-Space Cells',
     'TIER-B PIN',
     'pure',
-    'Neural controller stability for the nonlinear Duffing oscillator (PP-0034) is verified across 592 exact rational cells exported into 16 zero-Mathlib Lean 4 shards.',
-    'Proves mathematically that a trained neural controller stabilizes a chaotic nonlinear oscillator across 592 regions—no simulation guesswork.'
+    'Neural controller stability for the nonlinear Duffing oscillator (PP-0034) is verified across this many exact rational cells, exported into zero-Mathlib Lean 4 shards.',
+    'Proves mathematically that a trained neural controller stabilizes a chaotic nonlinear oscillator in every one of these regions—no simulation guesswork.'
   )],
   ['core_runtime', tip(
     'Zero-Dependency Python Stdlib Core',
@@ -555,14 +555,14 @@ const KEY_TIPS = new Map([
     'No external package downloads needed to run the security checks.'
   )],
   ['docs_count', tip(
-    '11 Forge Research & Audit Docs',
+    'Forge Research & Audit Docs',
     'TIER-B PIN',
     'live',
-    'All 11 Markdown charters, verdict cards, and Wave-2/3 campaign receipts in physproof-forge/docs/, surfaced directly in the #engine DOCS ▾ menu.',
+    'All Markdown charters, verdict cards, and Wave-2/3 campaign receipts in physproof-forge/docs/, surfaced directly in the #engine DOCS ▾ menu.',
     'Complete paper trail of every Forge experiment and failed/passed campaign.'
   )],
 
-  // Nine Root Linters & Compile-Time Gates (PhysProof)
+  // Root Linters & Compile-Time Gates (PhysProof)
   ['vacuousdecl', tip(
     'vacuousDecl — Anti-Tautology Linter',
     'ROOT LINTER',
@@ -616,7 +616,7 @@ const KEY_TIPS = new Map([
     'tierZeroHygiene — Unsuppressable Pure-CIC₀ Linter',
     'ROOT LINTER',
     'pure',
-    'An @[env_linter] that verifies Tier-0 targets use strictly 0 axioms, 0 Quot, and 0 opaque—and explicitly forbids @[nolint] suppression (Linter.lean:1301–1305).',
+    'An @[env_linter] that verifies Tier-0 targets use strictly 0 axioms, 0 Quot, and 0 opaque—and explicitly forbids @[nolint] suppression (see Linter.lean).',
     'The strictest watchdog in the repo: it enforces zero-axiom purity and cannot even be silenced with a nolint tag.'
   )],
   ['unusedphysicshyp', tip(
@@ -681,15 +681,15 @@ const KEY_TIPS = new Map([
     'bv_decide — SAT-Certified Bitvector Tactic',
     'TRUST TERM',
     'live',
-    'Calls CaDiCaL to find a bit-level proof and verifies its LRAT unsatisfiability certificate inside Lean\'s kernel (zero native_decide trust). 0 uses in PhysProof; strictly <= 8 pinned Stage-1 sites in physproof-system.',
+    'Calls CaDiCaL to find a bit-level proof and verifies its LRAT unsatisfiability certificate inside Lean\'s kernel (zero native_decide trust). Locked at == 0 in PhysProof and in physproof-system.',
     'Uses a fast puzzle solver to find a proof, then makes the math kernel check every step of the puzzle solution.'
   )],
   ['native_decide', tip(
     'native_decide — Compiler-Trusted Evaluation',
     'TRUST TERM',
     'sorry',
-    'Runs compiled code to check a finite proposition and records Lean.ofReduceBool as an axiom. Banned (== 0) in physproof-system and strictly pinned to <= 24 sites in 6 GapCorrectness* files in PhysProof.',
-    'Faster than kernel reduction, but asks you to trust the compiler—so every single use is quarantined and tracked.'
+    'Runs compiled code to check a finite proposition and records Lean.ofReduceBool as an axiom. Banned (== 0) in PhysProof and in physproof-system.',
+    'Faster than kernel reduction, but asks you to trust the compiler—so no proof in these libraries may use it.'
   )],
   ['prelude', tip(
     'prelude Header & lean4#17202 Defense',
@@ -781,8 +781,8 @@ const KEY_TIPS = new Map([
     'Gate 15 — Offline Cross-Repo Trust Parity Verifier',
     'TRUST TERM',
     'pure',
-    'Runs in < 100 ms with zero network calls during npm run verify: verifies Tier-A ratchets, cross-file counts, glossary DAG acyclicity, DOCS ▾ coverage, and 100% source chip targets, backed by 8 fail-closed --self-test mutation controls.',
-    'A sub-second offline auditor that catches stale counts, broken links, or relaxed safety rules before any code ships.'
+    'Runs with zero network calls during npm run verify: verifies Tier-A ratchets, cross-file counts, glossary DAG acyclicity, DOCS ▾ coverage, and all source chip targets, backed by fail-closed --self-test mutation controls.',
+    'An offline auditor that catches stale counts, broken links, or relaxed safety rules before any code ships.'
   )],
   ['cc0-1.0', tip(
     'CC0-1.0 Public Domain Dedication',
@@ -802,7 +802,7 @@ const KEY_TIPS = new Map([
     'Cmos0 — Pure-CIC₀ Transistor Physics Spine',
     'TRUST TERM',
     'pure',
-    '111 zero-axiom theorems formalizing CMOS pull-up/pull-down transistor networks, static voltage discipline, and 4-valued switch lattices—exported as 6 instant browser-verifiable closures.',
+    'Zero-axiom theorems formalizing CMOS pull-up/pull-down transistor networks, static voltage discipline, and 4-valued switch lattices—exported as browser-verifiable closures.',
     'Proves from pure logic how microscopic silicon transistors reliably represent clean digital 0s and 1s.'
   )],
   ['soc-008', tip(
@@ -872,7 +872,7 @@ const KEY_TIPS = new Map([
     'HeadlineScopeLedger — Honest Claim Grading',
     'TRUST TERM',
     'pillar',
-    'Compile-time ledger grading all 50 pillar headlines as whole (27), clauses (4), conditional_on (1), or toy_model (18) so a simplified model is never advertised as a full physical theory.',
+    'Compile-time ledger grading every pillar headline as whole, clauses, special_case, conditional_on, or toy_model so a simplified model is never advertised as a full physical theory.',
     'Honest labeling on every headline claim—telling you upfront whether it proves the whole theorem or a simplified toy model.'
   )],
 ]);
@@ -901,10 +901,10 @@ const ROW_RULES = [
     'Everyday textbook mathematics—rock-solid classical proofs with zero custom loopholes or gaps.'
   )],
   ['stratum 1 — bare-metal rust wasm', tip(
-    'Stratum 1 — 10 Bare-Metal Rust Wasm Cores',
+    'Stratum 1 — Bare-Metal Rust Wasm Cores',
     'TCB STRATUM',
     'live',
-    'Nine zero-glue #![no_std] Rust Wasm crates plus kernel.wasm handle binary parsing, CRC32 validation, graph layout, RISC-V emulation, CMOS simulation, and tooltip lookup deterministically.',
+    'Zero-glue #![no_std] Rust Wasm crates plus kernel.wasm handle binary parsing, CRC32 validation, graph layout, RISC-V emulation, CMOS simulation, and tooltip lookup deterministically.',
     'Fast, memory-safe Rust modules do all the heavy lifting so JavaScript stays minimal.'
   )],
   ['stratum 2 — kernel-checked certificates & dual', tip(
@@ -918,22 +918,22 @@ const ROW_RULES = [
     'Stratum 2 — Checked Certificates & EDA Equivalence',
     'TCB STRATUM',
     'live',
-    'Covers kernel-checked LRAT SAT certificates (<= 8 Stage-1 bv_decide sites), browser Wasm 3-axis gates, Yosys netlist equivalence, rustc binary parity, Verilator testbenches, and QEMU boot tests.',
+    'Covers kernel-checked LRAT SAT certificates, browser Wasm 3-axis gates, Yosys netlist equivalence, rustc binary parity, Verilator testbenches, and QEMU boot tests.',
     'Bridges formal math proofs to real compiled binaries, netlists, and emulators with automated cross-checks.'
   )],
   ['stratum 2 — hardened proxy', tip(
     'Stratum 2 — Hardened Proxy, Ed25519 & Forever Logs',
     'TCB STRATUM',
     'live',
-    'Enforces the 16-repo source allowlist + SENSITIVE_SRC_DENY_RE + JSON/nosniff headers, WebCrypto Ed25519 PPLE v1 shard verification, and strictly append-only DO SQLite + CRC32 R2 logs.',
+    'Enforces the source allowlist + SENSITIVE_SRC_DENY_RE + JSON/nosniff headers, WebCrypto Ed25519 PPLE v1 shard verification, and strictly append-only DO SQLite + CRC32 R2 logs.',
     'Protects the web edge against SSRF/XSS attacks, signs experiment ledgers cryptographically, and never deletes or truncates history.'
   )],
   ['stratum 3 — explicit frontier', tip(
-    'Stratum 3 — Quarantined Frontiers & Pinned Shortcuts',
+    'Stratum 3 — Quarantined Frontiers',
     'TCB STRATUM',
     'sorry',
-    'Explicitly isolates open physical postulates (79 tracked axioms), 12 open mathematical frontiers (PermanentSorryRegistry), 24 file-pinned native_decide sites, and off-kernel hosting—never blended with Strata 0–2.',
-    'The honest "fine print" bucket—every assumption, open problem, and compiler shortcut is quarantined in plain sight.'
+    'Explicitly isolates open physical postulates (LiveAxiomInventory), open mathematical frontiers (PermanentSorryRegistry), and off-kernel hosting—never blended with Strata 0–2.',
+    'The honest "fine print" bucket—every assumption and open problem is quarantined in plain sight.'
   )],
   ['stratum 3 — explicit physical', tip(
     'Stratum 3 — Physical Silicon & Side-Channel Boundary',
@@ -946,7 +946,7 @@ const ROW_RULES = [
     'Stratum 3 — Strict CSP, Cold Boot & Zero-PII',
     'TCB STRATUM',
     'pure',
-    'Locks down browser execution (zero inline scripts/styles, zero innerHTML, < 20 ms cold boot, 0 Hz static UI), enforces offline Gate 15 parity, and scans every commit for zero PII/secrets.',
+    'Locks down browser execution (zero inline scripts/styles, zero innerHTML, 0 Hz static UI), enforces offline Gate 15 parity, and scans every commit for zero PII/secrets.',
     'Keeps the observatory fast, calm, private, and locked down against browser script injection.'
   )],
   ['anti-goodhart confinement', tip(
@@ -981,7 +981,7 @@ const ROW_RULES = [
     'Gate G0-Audit — Blind 3-Mode Review & Saturation',
     'FORGE GATE',
     'pure',
-    'Routes diffs through blind single-failure-mode reviewers (vacuity, warrant fidelity, axiom/def surface) plus 66/66 guard-mutation CI and early saturation stoppers.',
+    'Routes diffs through blind single-failure-mode reviewers (vacuity, warrant fidelity, axiom/def surface) plus guard-mutation CI and early saturation stoppers.',
     'Independent blind auditors check for cheating from three different angles, and loops stop early instead of spinning endlessly.'
   )],
   ['class a vs class c quarantine', tip(
@@ -1013,7 +1013,7 @@ const PROSE_IDEAS = [
     'Monotonic Safety Ratchet',
     'CONCEPT',
     'pure',
-    'A one-way numerical or boolean constraint (like a mechanical ratchet wrench) that can only tighten toward greater safety—e.g. fewer native_decide shortcuts or more killed mutants—never loosen under automation.',
+    'A one-way numerical or boolean constraint (like a mechanical ratchet wrench) that can only tighten toward greater safety—e.g. fewer axioms or more killed mutants—never loosen under automation.',
     'A one-way safety click: quality is allowed to go up, never backward.'
   ) },
   { id: 't_kernel_verdict', re: /\bkernel verdicts?\b/i, tip: tip(
@@ -1027,14 +1027,14 @@ const PROSE_IDEAS = [
     'Clean-Room Formalization',
     'CONCEPT',
     'pure',
-    'Written from scratch under CC0-1.0 directly on Lean v4.37.0 with zero sorrys and zero inherited third-party code or licensing baggage.',
+    'Written from scratch under CC0-1.0 with zero sorrys and zero inherited third-party code or licensing baggage.',
     'Rebuilt freshly from the ground up with zero gaps and crystal-clear provenance.'
   ) },
   { id: 't_zero_mathlib', re: /\bzero-Mathlib\b/i, tip: tip(
     'Zero-Mathlib Core Architecture',
     'CONCEPT',
     'pure',
-    'Compiles purely against Lean 4\'s minimal standard library without pulling in Mathlib4\'s ~1.5M lines—keeping hardware, ISA, and OS verification fast, self-contained, and auditable.',
+    'Compiles purely against Lean 4\'s minimal standard library without pulling in Mathlib4—keeping hardware, ISA, and OS verification fast, self-contained, and auditable.',
     'Bare-metal math—no massive library overhead for the CPU, OS, and silicon proofs.'
   ) },
   { id: 't_append_only', re: /\bappend-only\b/i, tip: tip(

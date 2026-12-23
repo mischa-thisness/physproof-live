@@ -5,6 +5,7 @@
 
 const ASSET_V = new URL(import.meta.url).searchParams.get('v') || '';
 const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
+const { MISSING, axiomText, customAxioms, fig, fixed, sumOf } = await import(assetUrl('./figures.js'));
 
 function ensureRiscvCss() {
   if (typeof document === 'undefined' || document.getElementById('riscv-css-link')) return;
@@ -229,6 +230,14 @@ function formatMcause(cause, mepc) {
   return label ? `${code} (${label})` : hex64(cause);
 }
 
+/** What the axiom audit says about all theorems of the manifest together. */
+export function theoremScore(theorems) {
+  const sorries = sumOf(theorems, (t) => t.sorrys);
+  const audited = theorems.every((t) => Array.isArray(t.axioms));
+  const custom = audited ? customAxioms(theorems.flatMap((t) => t.axioms)).length : undefined;
+  return { sorries, custom, clean: sorries === 0 && custom === 0 };
+}
+
 const PMP_MODE_NAMES = ['OFF', 'TOR', 'NA4', 'NAPOT'];
 const PMP_U64_MAX = 0xffffffffffffffffn;
 
@@ -263,11 +272,12 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
         return null;
       }
     };
+    const hasRoms = (m) => Boolean(m?.roms?.superopt && m.roms.baseline);
     const r2 = await fetchJson(`/lean-os.json${qs}`);
     if (isStage3Complete(r2)) return r2;
     const bundled = await fetchJson(assetUrl('/data/lean-os.json'));
     if (
-      bundled &&
+      hasRoms(bundled) &&
       (!r2 ||
         (r2.stage ?? 0) < (bundled.stage ?? 0) ||
         (!r2.roms?.stage3_superopt && bundled.roms?.stage3_superopt) ||
@@ -275,29 +285,21 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     ) {
       return bundled;
     }
-    if (r2) return r2;
+    if (hasRoms(r2)) return r2;
     throw new Error('Failed to load lean-os.json manifest');
   };
 
-  const [wasmPack, initialManifest, vizKit] = await Promise.all([
-    (async () => {
-      const wasmUrl = assetUrl('/riscv.wasm');
-      if (typeof WebAssembly.compileStreaming === 'function') {
-        try {
-          const r = await fetch(wasmUrl);
-          if (!r.ok) throw new Error(`HTTP ${r.status} fetching /riscv.wasm`);
-          const cl = parseInt(r.headers.get('content-length') || '0', 10) || 25916;
-          const mod = await WebAssembly.compileStreaming(Promise.resolve(r));
-          return { mod, byteLength: cl };
-        } catch (_) {}
-      }
-      const r = await fetch(wasmUrl);
+  const loadMetal = () =>
+    import(assetUrl('./metal_status.js')).then((m) => m.loadMetalStatus()).catch(() => null);
+
+  const [wasmBytes, initialManifest, vizKit, initialMetal] = await Promise.all([
+    fetch(assetUrl('/riscv.wasm')).then((r) => {
       if (!r.ok) throw new Error(`HTTP ${r.status} fetching /riscv.wasm`);
-      const buf = await r.arrayBuffer();
-      return { mod: await WebAssembly.compile(buf), byteLength: buf.byteLength };
-    })(),
+      return r.arrayBuffer();
+    }),
     fetchManifest(0),
     import(assetUrl('./viz_kit.js')).catch(() => null),
+    loadMetal(),
   ]);
 
   if (vizKit) {
@@ -315,8 +317,9 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
   }
 
   let manifest = initialManifest;
-  const wasmBuf = { byteLength: wasmPack.byteLength };
-  const instance = await WebAssembly.instantiate(wasmPack.mod);
+  let metal = initialMetal;
+  let paused = false;
+  const { instance } = await WebAssembly.instantiate(wasmBytes);
   const e = instance.exports;
 
   let activeRomKey = 'superopt';
@@ -361,6 +364,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
   const csrsEl = rootEl.querySelector('#rv-csrs');
   const theoremsHdr = rootEl.querySelector('#rv-theorems-hdr');
   const theoremsEl = rootEl.querySelector('#rv-theorems');
+  const theoremsScoreEl = rootEl.querySelector('#rv-theorems-score');
   const superoptEl = rootEl.querySelector('#rv-superopt');
   let regsNonZeroOnly = false;
 
@@ -492,7 +496,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       opt.hidden = !spec;
       if ('disabled' in opt) opt.disabled = !spec;
       if (spec) {
-        opt.textContent = `${labels[key]} (${spec.bytes} B · ${spec.cycles_to_wfi} cyc)`;
+        opt.textContent = `${labels[key]} (${fig(spec.bytes)} B · ${fig(spec.cycles_to_wfi)} cyc)`;
       }
     }
     if (romSelectEl && manifest?.roms?.[activeRomKey]) romSelectEl.value = activeRomKey;
@@ -714,7 +718,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     const s = readSnap();
     const privStr = s.privMode === 3 ? 'M-MODE' : s.privMode === 1 ? 'S-MODE' : 'U-MODE';
     const stateStr = s.trapped ? 'TRAPPED' : s.halted ? 'WFI HALTED' : 'READY';
-    statusPill.textContent = `${stateStr} · ${privStr} · PC ${hex64(s.pc).slice(0, 12)}… · ${s.mcycle} cyc · riscv.wasm ${(wasmBuf.byteLength / 1024).toFixed(1)} KB`;
+    statusPill.textContent = `${stateStr} · ${privStr} · PC ${hex64(s.pc).slice(0, 12)}… · ${s.mcycle} cyc · riscv.wasm ${(wasmBytes.byteLength / 1024).toFixed(1)} KB`;
     if (privBadge) {
       privBadge.textContent = `RV64GC ${privStr}`;
       privBadge.className = s.privMode === 0 ? 'pill c-sorry' : 'pill c-pure';
@@ -1058,6 +1062,12 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     theoremsEl.hidden = !hasTheorems;
     if (!hasTheorems) return;
 
+    if (theoremsScoreEl) {
+      const { sorries, custom, clean } = theoremScore(list);
+      theoremsScoreEl.className = `pill ${clean ? 'c-pure' : 'c-sorry'}`;
+      theoremsScoreEl.textContent = `LEAN 4 KERNEL · ${fig(sorries)} SORRY · ${fig(custom)} CUSTOM AXIOMS`;
+    }
+
     const tFrag = document.createDocumentFragment();
     for (const th of list) {
       const row = document.createElement('div');
@@ -1077,8 +1087,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       pnpB.textContent = 'P=NP INVARIANT';
       const sorryB = document.createElement('span');
       sorryB.className = 'badge badge-wx';
-      const axCount = Array.isArray(th.axioms) ? th.axioms.length : 0;
-      sorryB.textContent = `${th.sorrys ?? 0} sorry · ${axCount ? `${axCount} std ax` : '0 ax'}`;
+      sorryB.textContent = `${fig(th.sorrys)} sorry · ${axiomText(th.axioms)}`;
       badges.append(pnpB, sorryB);
 
       if (th.module) {
@@ -1140,14 +1149,16 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     const vmBinB = document.createElement('span');
     vmBinB.className = 'badge badge-wx';
     vmBinB.dataset.tipKey = 'badge.vm_pcbm';
-    vmBinB.textContent = '10,844 B STAGE-0 · 270 B .PCBM';
+    vmBinB.textContent = metal
+      ? `${metal.isas.rv64gc.rom} · ${fig(metal.isas.rv64gc.pcbmBytes)} B .PCBM`
+      : 'NO /metal-status.json';
     vmBadges.append(vmPureB, vmBinB);
     if (onVerifyProof) {
       const vmVerBtn = document.createElement('button');
       vmVerBtn.type = 'button';
       vmVerBtn.className = 'btn btn-verify';
       vmVerBtn.textContent = 'VERIFY #103';
-      vmVerBtn.dataset.tipLive = 'PhysProofSoC.Lrat0 · 289 decls · 0 axioms · ~69.8 ms Wasm';
+      vmVerBtn.dataset.tipLive = 'PhysProofSoC.Lrat0 · 289 decls · 0 axioms';
       vmVerBtn.addEventListener('click', () => onVerifyProof('soc_lrat0_stage0_cic0'));
       const tvVerBtn = document.createElement('button');
       tvVerBtn.type = 'button';
@@ -1189,7 +1200,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     const vmProp = document.createElement('div');
     vmProp.className = 'rv-thm-prop';
     vmProp.textContent =
-      'Consolidated physproof-system/metal/tcb/ RV64GC E1 Stage-0 PMP monitor (270 B .pcbm) + Browser Wasm Proof #103 (Lrat0, 69.8 ms, 0 axioms) + 242-insn 4D CartPole Q4.11 ZOH .pcbm payload (1,106 B, 256/256 bit-exact).';
+      'Consolidated physproof-system/metal/tcb/ RV64GC Stage-0 PMP monitor + Browser Wasm Proof #103 (Lrat0, 0 axioms) + 4D CartPole Q4.11 ZOH .pcbm payload.';
     vmRow.append(vmTop, vmProp);
     tFrag.appendChild(vmRow);
 
@@ -1204,15 +1215,20 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     const hasStage3 = Boolean(manifest?.roms?.stage3_superopt || manifest?.roms?.stage3_baseline);
     const hasStage2 = Boolean(manifest?.roms?.microkernel_superopt || manifest?.roms?.microkernel);
     const hasStage1 = Boolean(manifest?.roms?.isolation_superopt || manifest?.roms?.isolation);
-    const uartSummary = hasStage3
-      ? `QEMU virt "${(manifest.qemu_uart || 'OK').trim()}", "${(manifest.roms?.isolation_superopt?.expected_uart || 'PMP_OK').trim()}", "${(manifest.roms?.microkernel_superopt?.expected_uart || 'SYS_OK').trim()}" & "${(manifest.roms?.stage3_superopt?.expected_uart || manifest.roms?.stage3_baseline?.expected_uart || 'IPC_MAC_REJ_MMU_OK').trim()}"`
-      : hasStage2
-        ? `QEMU virt "${(manifest.qemu_uart || 'OK').trim()}", "${(manifest.roms?.isolation_superopt?.expected_uart || 'PMP_OK').trim()}" & "${(manifest.roms?.microkernel_superopt?.expected_uart || 'SYS_OK').trim()}"`
-        : hasStage1
-          ? `QEMU virt "${(manifest.qemu_uart || 'OK').trim()}" & "${(manifest.roms?.isolation_superopt?.expected_uart || 'PMP_OK').trim()}"`
-          : `QEMU virt "${(manifest.qemu_uart || 'OK').trim()}"`;
+    // What QEMU printed for each stage that the manifest has a ROM for.
+    const uartRuns = [
+      [true, manifest.qemu_uart],
+      [hasStage1 || hasStage2 || hasStage3, manifest.qemu_isolation_uart],
+      [hasStage2 || hasStage3, manifest.qemu_microkernel_uart],
+      [hasStage3, manifest.qemu_stage3_uart],
+    ];
+    const uartSummary = uartRuns
+      .filter(([hasStage]) => hasStage)
+      .map(([, uart]) => (uart?.trim() ? `"${uart.trim()}"` : 'no output on file'))
+      .join(', ');
+    const custom = customAxioms(manifest.axioms)?.length;
     hdr.textContent =
-      `✓ ${manifest.repo} · Lean ${manifest.lean_version} · ${manifest.sorrys ?? 0} sorry · 0 custom axioms · ` +
+      `${manifest.sorrys === 0 && custom === 0 ? '✓ ' : ''}${manifest.repo ?? MISSING} · Lean ${manifest.lean_version ?? MISSING} · ${fig(manifest.sorrys)} sorry · ${fig(custom)} custom axioms · ` +
       (hasStage3
         ? `Stage-3 8-PMP + Sv39 + 2-domain Wegman-Carter IPC + `
         : hasStage2
@@ -1220,7 +1236,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
           : hasStage1
             ? `P=NP-invariant locked-PMP isolation + `
             : '') +
-      `Charon+Aeneas Rust->Lean + bv_decide + ${uartSummary}`;
+      `Charon+Aeneas Rust->Lean + bv_decide + QEMU virt ${uartSummary}`;
     sFrag.appendChild(hdr);
 
     if (vizKit) {
@@ -1234,11 +1250,11 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
         ['St2B μK', 'microkernel', 'microkernel_superopt'],
         ['St3 Full', 'stage3_baseline', 'stage3_superopt'],
       ]
-        .filter(([, bK, oK]) => manifest?.roms?.[bK] && manifest?.roms?.[oK])
+        .filter(([, bK, oK]) => manifest?.roms?.[bK]?.words?.length && manifest?.roms?.[oK]?.words?.length)
         .map(([lbl, bK, oK]) => {
-          const bN = manifest.roms[bK].insn_count || manifest.roms[bK].words?.length || 0;
-          const oN = manifest.roms[oK].insn_count || manifest.roms[oK].words?.length || 0;
-          const drop = bN > 0 ? Math.round(((bN - oN) / bN) * 100) : 0;
+          const bN = manifest.roms[bK].words.length;
+          const oN = manifest.roms[oK].words.length;
+          const drop = Math.round(((bN - oN) / bN) * 100);
           return {
             label: lbl,
             fullLabel: `${lbl} ROM (click to load superopt into riscv.wasm)`,
@@ -1258,8 +1274,8 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
             title: 'VERIFIED ROM COMPRESSION (BASELINE vs SUPEROPT)',
             icon: 'superopt',
             subtitle: 'Click any stage pair to load the superoptimized ROM into riscv.wasm',
-            badge: '0 AXIOMS',
-            badgeCls: 'c-pure',
+            badge: `${fig(custom)} CUSTOM AXIOMS`,
+            badgeCls: custom === 0 ? 'c-pure' : 'c-sorry',
             items: romPairs,
             paired: true,
             height: 122,
@@ -1276,11 +1292,11 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       const traceItems = (manifest.superopt_trace || []).map((it, idx) => ({
         label: `#${idx + 1}`,
         fullLabel: it.candidate,
-        value: Number(it.verify_ms || it.insns || 1),
-        readoutVal: `${it.verdict} · ${it.insns} insns (${it.bytes} B) · ${Math.round(it.verify_ms || 0)} ms`,
+        value: it.verify_ms,
+        readoutVal: `${it.verdict} · ${fig(it.insns)} insns (${fig(it.bytes)} B) · ${fig(it.verify_ms, fixed(0))} ms`,
         detail: String(it.detail || '').slice(0, 88),
         tone: it.verdict === 'PROVED' ? 'pure' : 'ax',
-        highlight: idx === (manifest.superopt_trace?.length || 1) - 1,
+        highlight: idx === manifest.superopt_trace.length - 1,
       }));
       if (traceItems.length) {
         vizRow.appendChild(
@@ -1309,19 +1325,20 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       badge.textContent = it.verdict;
       const txt = document.createElement('span');
       txt.className = 'rv-cand-txt';
-      txt.textContent = `${it.candidate} (${it.insns} insns, ${it.bytes} B) — ${it.detail}`;
+      txt.textContent = `${it.candidate} (${fig(it.insns)} insns, ${fig(it.bytes)} B) — ${it.detail}`;
       row.append(badge, txt);
       sFrag.appendChild(row);
     }
     const vmCand = document.createElement('div');
     vmCand.className = 'rv-cand';
     const vmBadge = document.createElement('span');
-    vmBadge.className = 'badge badge-live c-pure';
-    vmBadge.textContent = 'PROVED';
+    vmBadge.className = 'badge badge-live';
+    vmBadge.textContent = 'PROOF #103';
     const vmTxt = document.createElement('span');
     vmTxt.className = 'rv-cand-txt';
-    vmTxt.textContent =
-      'Verified Metal Dual-ISA Stage-0 + 4D CartPole .pcbm (RV64GC 270 B + AArch64 EL2 278 B + 242-insn 1,106 B Q4.11 ZOH controller) — 0 OS, Proof #103 live, 10k/10k metal-smt vs Z3';
+    vmTxt.textContent = metal
+      ? `Verified Metal Dual-ISA Stage-0 .pcbm (RV64GC ${fig(metal.isas.rv64gc.pcbmBytes)} B + AArch64 ${fig(metal.isas.aarch64.pcbmBytes)} B) — metal-smt vs Z3: ${fig(metal.smtTotal)} cases, ${fig(metal.smtDisagreements)} disagreements`
+      : 'Verified Metal Dual-ISA Stage-0 .pcbm — /metal-status.json could not be read, so none of its figures are shown.';
     vmCand.append(vmBadge, vmTxt);
     sFrag.appendChild(vmCand);
     superoptEl.replaceChildren(sFrag);
@@ -1551,9 +1568,21 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     document.addEventListener('visibilitychange', onVisChange);
   }
 
+  /** A metal status that could not be read is asked for again when the view reopens. */
+  async function reloadMissingMetal() {
+    if (metal) return;
+    metal = await loadMetal();
+    if (!metal) return;
+    renderTheoremsPanel();
+    renderSuperoptPanel();
+  }
+
   return {
     setPaused(nextPaused) {
-      if (nextPaused) stopAuto();
+      const reopened = paused && !nextPaused;
+      paused = Boolean(nextPaused);
+      if (paused) stopAuto();
+      else if (reopened) reloadMissingMetal();
     },
     destroy() {
       stopAuto();

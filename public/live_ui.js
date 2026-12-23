@@ -86,7 +86,8 @@ const [
   { createLiveRigStrip, isLiveRigActive },
   { parseProgressTick, buildProgressBurstItem, renderProgressBurstRow },
   { groupBuildWaves, renderBuildWaveRow, createInlineMergedFoldChip, createLakeCount },
-  { computeReconnectSinceSeq, abortForwardGapFill, shouldMarkTelemetryHydratedAll, reconcileLiveHello, runOlderHistoryHydration, parseLiveSearchQuery: _parseLiveSearchQuery, buildDispatchOnlyItems, mergeServerDispatchesIntoItems, parseDispatchEvent },
+  { computeReconnectSinceSeq, abortForwardGapFill, shouldMarkTelemetryHydratedAll, reconcileLiveHello, runOlderHistoryHydration, parseLiveSearchQuery: _parseLiveSearchQuery, buildDispatchOnlyItems, describeDispatches, mergeServerDispatchesIntoItems, parseDispatchEvent },
+  { fig, fixed, percentOf, plain, ratioOf, sumOf },
 ] = await Promise.all([
   import(`./glossary_match.js${LIVE_ASSET_SEARCH}`),
   import(`./docs_data.js${LIVE_ASSET_SEARCH}`),
@@ -95,29 +96,30 @@ const [
   import(`./live_progress.js${LIVE_ASSET_SEARCH}`),
   import(`./live_build_wave.js${LIVE_ASSET_SEARCH}`),
   import(`./live_gap_sync.js${LIVE_ASSET_SEARCH}`),
+  import(`./figures.js${LIVE_ASSET_SEARCH}`),
 ]);
 export { parseProgressTick, groupBuildWaves, parseDispatchEvent };
 export { createColabLogoSvg, createLegionLogoSvg, createAppleLogoSvg, resolveMachineBrand, createMachineBrandLogoSvg, createGeminiLogoSvg, createAntigravityLogoSvg, createClaudeLogoSvg, resolveActorLogoSpec };
 let _liveGlossDataP = null;
 let _liveGlossDataMod = null;
+let _liveMeta = null; // set by createLiveUi: returns /meta.json, which has the figures of the glossary texts
 function hydrateGlossaryTipOnHover(btn, id) {
+  const show = (m) => {
+    const full = m?.getGlossaryEntry?.(id);
+    if (!full) return;
+    const figures = m.glossaryMetrics(_liveMeta?.());
+    btn.dataset.tipTitle = m.formatGlossaryProse(full.term, figures);
+    btn.dataset.tip = `${m.formatGlossaryProse(full.tech, figures)}\x1e${m.formatGlossaryProse(full.intuition, figures)}`;
+  };
   if (_liveGlossDataMod) {
-    const full = _liveGlossDataMod.getGlossaryEntry(id);
-    if (full) {
-      btn.dataset.tipTitle = _liveGlossDataMod.formatGlossaryProse(full.term);
-      btn.dataset.tip = `${_liveGlossDataMod.formatGlossaryProse(full.tech)}\x1e${_liveGlossDataMod.formatGlossaryProse(full.intuition)}`;
-    }
+    show(_liveGlossDataMod);
     return;
   }
   btn.addEventListener('pointerenter', () => {
-    _liveGlossDataP ||= import(`./glossary_data.js${LIVE_ASSET_SEARCH}`).then((m) => (_liveGlossDataMod = m));
-    _liveGlossDataP.then((m) => {
-      const full = m?.getGlossaryEntry?.(id);
-      if (full) {
-        btn.dataset.tipTitle = m.formatGlossaryProse(full.term);
-        btn.dataset.tip = `${m.formatGlossaryProse(full.tech)}\x1e${m.formatGlossaryProse(full.intuition)}`;
-      }
-    }).catch(() => {});
+    _liveGlossDataP ||= import(`./glossary_data.js${LIVE_ASSET_SEARCH}`)
+      .then((m) => (_liveGlossDataMod = m))
+      .catch(() => (_liveGlossDataP = null));
+    _liveGlossDataP.then(show);
   }, { once: true });
 }
 
@@ -1269,7 +1271,7 @@ export function computeSparkTimeAxis(samples, fallbackStartMs = 0, fallbackEndMs
 
 function calcQuantile(sorted, q) {
   const n = sorted.length;
-  if (!n) return 0;
+  if (!n) return undefined;
   if (n === 1) return sorted[0];
   const idx = Math.max(0, Math.min(n - 1, q * (n - 1)));
   const lo = Math.floor(idx);
@@ -1278,7 +1280,8 @@ function calcQuantile(sorted, q) {
   return sorted[lo] + (sorted[hi] - sorted[lo]) * (idx - lo);
 }
 
-export function resolveCuPerHr(sm = {}, host = {}, fallback = 0.26) {
+/** Compute units per hour as the run recorded them, 0 for a local machine. The server sends 0 for a rate it lacks. */
+export function resolveCuPerHr(sm = {}, host = {}, fallback = undefined) {
   const prov = `${host?.provider || ''} ${host?.runtime_tier || ''} ${host?.machine_type || ''}`;
   const rid = String(host?.run_id || sm?.run_id || '');
   if (/\blocal\b|workstation/i.test(prov) || /^local-/i.test(rid)) return 0;
@@ -1287,77 +1290,76 @@ export function resolveCuPerHr(sm = {}, host = {}, fallback = 0.26) {
   return fallback;
 }
 
+/** Price of one Colab compute unit. No file carries it. */
+export const USD_PER_CU = 0.1;
+
+/** Length of a run in seconds, or undefined if it recorded neither a length nor a start and an end. */
+export function runSeconds(run, first, last) {
+  const recorded = Number(run?.summary?.elapsed_s || run?.elapsed_s);
+  if (recorded > 0) return recorded;
+  const from = Number(run?.started_at || first?.ts);
+  const to = Number(run?.finished_at || run?.updated_at || last?.ts);
+  return from > 0 && to >= from ? (to - from) / 1000 : undefined;
+}
+
+/** Compute units a run used: as recorded, or its rate times its length. No number if one of the two is missing. */
+export const runCu = (rate, used, seconds) => (rate === 0 ? 0 : used ?? (rate * seconds) / 3600);
+
 export function analyzeComputeBuild(build) {
   const b = build || {};
   const h = b.host || {};
   const sm = b.summary || {};
   const samples = Array.isArray(b.samples) ? b.samples : [];
   const mods = Array.isArray(b.modules) ? b.modules : [];
-  const cores = Math.max(1, Number(h.cpu_cores) || 8);
-  const last = samples.length ? samples[samples.length - 1] : null;
-  const first = samples.length ? samples[0] : null;
-  const ramCap = Number(last?.ram_total_gb || h.ram_total_gb || 51);
-  const startMs = Number(b.started_at || first?.ts || 0);
-  const endMs = Number(b.finished_at || b.updated_at || last?.ts || 0);
-  const elapsedS = Number(sm.elapsed_s) > 0
-    ? Number(sm.elapsed_s)
-    : startMs && endMs && endMs >= startMs
-      ? (endMs - startMs) / 1000
-      : samples.length * 0.5;
-  const cuPerHr = resolveCuPerHr(sm, { ...h, run_id: b.run_id }, 0.26);
-  const estCu = cuPerHr === 0 ? 0 : sm.cu_consumed != null ? Number(sm.cu_consumed) : (elapsedS / 3600) * cuPerHr;
-  const estUsd = cuPerHr === 0 ? 0 : sm.usd_consumed != null ? Number(sm.usd_consumed) : estCu * 0.1;
+  // The server sends 0 for a core count or a RAM size it lacks
+  const cores = Number(h.cpu_cores) || undefined;
+  const last = samples[samples.length - 1];
+  const ramCap = Number(last?.ram_total_gb || h.ram_total_gb) || undefined;
+  const elapsedS = runSeconds(b, samples[0], last);
+  const cuPerHr = resolveCuPerHr(sm, { ...h, run_id: b.run_id });
+  const estCu = runCu(cuPerHr, sm.cu_consumed, elapsedS);
+  const estUsd = cuPerHr === 0 ? 0 : sm.usd_consumed ?? estCu * USD_PER_CU;
 
+  // Each list holds only values that were measured
   const cpus = [];
   const rams = [];
   const loads = [];
   const disks = [];
   const nets = [];
-  let sumCpu = 0;
-  let sumRam = 0;
-  let sumLoad = 0;
+  const reads = [];
+  const writes = [];
+  const num = (v) => (Number.isFinite(v) ? v : NaN);
+  const keep = (list, v) => {
+    if (!Number.isNaN(v)) list.push(v);
+    return v;
+  };
   let satCnt = 0;
   let totalDiskMb = 0;
   let totalNetMb = 0;
-  let peakDiskR = 0;
-  let peakDiskW = 0;
+  let peakIo;
   let phSat = 0;
   let phPart = 0;
   let phIo = 0;
-  let phIdle = 0;
 
   for (let i = 0; i < samples.length; i++) {
     const s = samples[i];
-    const dtS = i > 0 && s.ts && samples[i - 1].ts
-      ? Math.min(5, Math.max(0.1, (s.ts - samples[i - 1].ts) / 1000))
-      : 0.5;
-    const c = Number(s.cpu_pct || 0);
-    const r = Number(s.ram_used_gb || 0);
-    const l = Number(s.load1 || 0);
-    const dr = Number(s.disk_r_mbs || 0);
-    const dw = Number(s.disk_w_mbs || 0);
-    const nr = Number(s.net_rx_mbs || 0);
-    const nt = Number(s.net_tx_mbs || 0);
-    const dTot = dr + dw;
-    const nTot = nr + nt;
-    cpus.push(c);
-    rams.push(r);
-    loads.push(l);
-    disks.push(dTot);
-    nets.push(nTot);
-    sumCpu += c;
-    sumRam += r;
-    sumLoad += l;
+    const dtS = i > 0 ? Math.min(5, Math.max(0.1, (num(s.ts) - num(samples[i - 1].ts)) / 1000)) : 0.5;
+    const c = keep(cpus, num(s.cpu_pct));
+    keep(rams, num(s.ram_used_gb));
+    keep(loads, num(s.load1));
+    const dTot = keep(disks, keep(reads, num(s.disk_r_mbs)) + keep(writes, num(s.disk_w_mbs)));
+    const nTot = keep(nets, num(s.net_rx_mbs) + num(s.net_tx_mbs));
+    const io = dTot + nTot;
+    if (io > (peakIo ?? -1)) peakIo = io;
+    totalDiskMb += (dTot || 0) * dtS;
+    totalNetMb += (nTot || 0) * dtS;
     if (c >= 80) satCnt++;
-    if (dr > peakDiskR) peakDiskR = dr;
-    if (dw > peakDiskW) peakDiskW = dw;
-    totalDiskMb += dTot * dtS;
-    totalNetMb += nTot * dtS;
     if (c >= 70) phSat++;
     else if (c >= 15) phPart++;
-    else if (dTot + nTot >= 5) phIo++;
-    else phIdle++;
+    else if (c < 15 && io >= 5) phIo++;
   }
+  if (!disks.length) totalDiskMb = undefined;
+  if (!nets.length) totalNetMb = undefined;
 
   const n = samples.length;
   const pctStep = n > 2000 ? Math.ceil(n / 2000) : 1;
@@ -1367,54 +1369,41 @@ export function analyzeComputeBuild(build) {
     for (let i = 0; i < arr.length; i += pctStep) out.push(arr[i]);
     return out.sort((a, z) => a - z);
   };
-  let peakCpu = 0;
-  let peakRam = 0;
-  let peakLoad = 0;
-  let peakDisk = 0;
-  let peakNet = 0;
-  for (let i = 0; i < n; i++) {
-    if (cpus[i] > peakCpu) peakCpu = cpus[i];
-    if (rams[i] > peakRam) peakRam = rams[i];
-    if (loads[i] > peakLoad) peakLoad = loads[i];
-    if (disks[i] > peakDisk) peakDisk = disks[i];
-    if (nets[i] > peakNet) peakNet = nets[i];
-  }
+  const peakOf = (list) => (list.length ? list.reduce((a, v) => (v > a ? v : a)) : undefined);
+  const avgOf = (list) => ratioOf(sumOf(list, Number), list.length);
+  const peakCpu = peakOf(cpus);
+  const peakRam = peakOf(rams);
+  const peakLoad = peakOf(loads);
   const sCpu = sampleSub(cpus);
   const sRam = sampleSub(rams);
   const sLoad = sampleSub(loads);
   const sDisk = sampleSub(disks);
   const sNet = sampleSub(nets);
 
-  const avgCpu = n ? sumCpu / n : 0;
-  const avgRam = n ? sumRam / n : 0;
-  const satPct = n ? (100 * satCnt) / n : 0;
-  const peakRamPct = ramCap > 0 ? (100 * peakRam) / ramCap : 0;
+  const avgCpu = avgOf(cpus);
+  const avgRam = avgOf(rams);
+  const satPct = percentOf(satCnt, cpus.length);
+  const peakRamPct = percentOf(peakRam, ramCap);
 
   // RAM growth slope (MB/min) across trailing window (up to last 60 samples)
-  let ramSlopeMbPerMin = 0;
+  let ramSlopeMbPerMin;
   if (n >= 4) {
     const winStart = Math.max(0, n - 60);
     const s0 = samples[winStart];
     const s1 = samples[n - 1];
-    const dtMin = ((Number(s1.ts || 0) - Number(s0.ts || 0)) || (n - 1 - winStart) * 500) / 60000;
-    if (dtMin > 0.02) {
-      ramSlopeMbPerMin = ((Number(s1.ram_used_gb || 0) - Number(s0.ram_used_gb || 0)) * 1024) / dtMin;
-    }
+    const dtMin = (num(s1.ts) - num(s0.ts)) / 60000;
+    if (dtMin > 0.02) ramSlopeMbPerMin = ((num(s1.ram_used_gb) - num(s0.ram_used_gb)) * 1024) / dtMin;
   }
 
   const effCoresAvg = (avgCpu / 100) * cores;
   const effCoresPeak = (peakCpu / 100) * cores;
-  const phases = n
-    ? {
-        saturated: Math.round((100 * phSat) / n),
-        partial: Math.round((100 * phPart) / n),
-        io: Math.round((100 * phIo) / n),
-        idle: Math.max(0, 100 - Math.round((100 * phSat) / n) - Math.round((100 * phPart) / n) - Math.round((100 * phIo) / n)),
-      }
-    : { saturated: 0, partial: 0, io: 0, idle: 100 };
+  const share = (count) => (cpus.length ? Math.round((100 * count) / cpus.length) : undefined);
+  const phases = { saturated: share(phSat), partial: share(phPart), io: share(phIo) };
+  phases.idle = cpus.length ? Math.max(0, 100 - phases.saturated - phases.partial - phases.io) : undefined;
+  const effCores = `${fig(effCoresAvg, fixed(1))}/${plain(cores)}`;
 
   let diagnosis;
-  if (!n) {
+  if (!cpus.length) {
     diagnosis = {
       code: 'NO_SAMPLES',
       label: 'AWAITING TELEMETRY',
@@ -1433,7 +1422,7 @@ export function analyzeComputeBuild(build) {
       code: 'CPU_SATURATED',
       label: 'PARALLEL CPU-BOUND',
       tone: 'c-live',
-      detail: `Sustaining ${effCoresAvg.toFixed(1)}/${cores} effective cores (${avgCpu.toFixed(0)}% avg, ${Math.round(satPct)}% ≥80% CPU) — Lake parallel workers are saturating the VM.`,
+      detail: `Sustaining ${effCores} effective cores (${avgCpu.toFixed(0)}% avg, ${Math.round(satPct)}% ≥80% CPU) — Lake parallel workers are saturating the VM.`,
     };
   } else if (totalDiskMb + totalNetMb >= 250 && avgCpu < 45) {
     diagnosis = {
@@ -1447,28 +1436,28 @@ export function analyzeComputeBuild(build) {
       code: 'RAPID_ITER',
       label: 'RAPID EDIT-COMPILE',
       tone: 'c-pure',
-      detail: `Short ${elapsedS.toFixed(1)}s incremental check (${effCoresAvg.toFixed(1)}/${cores} eff. cores, ${peakRam.toFixed(1)} GB peak RAM) — warm .olean cache hit.`,
+      detail: `Short ${elapsedS.toFixed(1)}s incremental check (${effCores} eff. cores, ${fig(peakRam, fixed(1))} GB peak RAM) — warm .olean cache hit.`,
     };
   } else if (cores >= 4 && avgCpu >= 8 && avgCpu <= 28 && peakCpu <= 58) {
     diagnosis = {
       code: 'SERIAL_TAIL',
       label: 'SINGLE-CORE SERIAL TAIL',
       tone: 'c-sorry',
-      detail: `Averaging ~${effCoresAvg.toFixed(1)}/${cores} effective cores (${avgCpu.toFixed(0)}% CPU) — single heavy Lean file or Lake dependency gate serializing the build DAG.`,
+      detail: `Averaging ~${effCores} effective cores (${avgCpu.toFixed(0)}% CPU) — single heavy Lean file or Lake dependency gate serializing the build DAG.`,
     };
   } else if (avgCpu > 28) {
     diagnosis = {
       code: 'MODERATE_PARALLEL',
       label: 'PARTIAL PARALLELISM',
       tone: 'c-pure',
-      detail: `Using ${effCoresAvg.toFixed(1)}/${cores} effective cores avg (burst ${effCoresPeak.toFixed(1)}/${cores}c · peak load ${peakLoad.toFixed(2)}).`,
+      detail: `Using ${effCores} effective cores avg (burst ${fig(effCoresPeak, fixed(1))}/${plain(cores)}c · peak load ${fig(peakLoad, fixed(2))}).`,
     };
   } else {
     diagnosis = {
       code: 'LOW_UTIL',
       label: 'LOW UTILIZATION',
       tone: 'pill-muted',
-      detail: `Light compute load (${avgCpu.toFixed(0)}% CPU · ${peakRam.toFixed(1)} GB peak RAM) — setup, startup, or post-build idle window.`,
+      detail: `Light compute load (${avgCpu.toFixed(0)}% CPU · ${fig(peakRam, fixed(1))} GB peak RAM) — setup, startup, or post-build idle window.`,
     };
   }
 
@@ -1486,7 +1475,7 @@ export function analyzeComputeBuild(build) {
   for (const m of mods) {
     if (!m?.module) continue;
     if (m.status === 'failed') modsFail++;
-    else modsOk++;
+    else if (m.status === 'ok') modsOk++;
     const wallMs = Number(m.elapsed_ms || 0) || (Number(m.elab_ms || 0) + Number(m.kernel_ms || 0));
     totalModMs += wallMs;
     const parts = String(m.module).split('.');
@@ -1499,48 +1488,38 @@ export function analyzeComputeBuild(build) {
       elabMs: Number(m.elab_ms || 0),
       kernelMs: Number(m.kernel_ms || 0),
       heartbeats: Number(m.heartbeats || 0),
-      status: m.status || 'ok',
+      status: m.status || 'no status',
       isRoot: isRootMod(m.module),
     });
-    const curNs = nsMap.get(ns) || { ns, count: 0, ok: 0, fail: 0, totalMs: 0 };
+    const curNs = nsMap.get(ns) || { ns, count: 0, totalMs: 0 };
     curNs.count++;
-    if (m.status === 'failed') curNs.fail++;
-    else curNs.ok++;
     curNs.totalMs += wallMs;
     nsMap.set(ns, curNs);
   }
   modItems.sort((a, z) => z.wallMs - a.wallMs || a.module.localeCompare(z.module));
-  const paretoDenom = totalModMs > 0 ? totalModMs : Math.max(1, modItems.length);
-  const pareto = modItems.slice(0, 8).map((x) => ({
-    ...x,
-    sharePct: totalModMs > 0 ? (100 * x.wallMs) / paretoDenom : (100 / paretoDenom),
-  }));
+  const pareto = modItems.slice(0, 8).map((x) => ({ ...x, sharePct: percentOf(x.wallMs, totalModMs) }));
   const namespaces = [...nsMap.values()]
     .sort((a, z) => z.totalMs - a.totalMs || z.count - a.count)
     .slice(0, 6)
-    .map((x) => ({
-      ...x,
-      sharePct: totalModMs > 0 ? (100 * x.totalMs) / totalModMs : (mods.length ? (100 * x.count) / mods.length : 0),
-    }));
+    .map((x) => ({ ...x, sharePct: percentOf(x.totalMs, totalModMs) }));
 
-  const modsTotal = modsOk + modsFail;
-  const modsPerMin = elapsedS > 2 && modsTotal > 0 ? modsTotal / (elapsedS / 60) : 0;
-  const cpuSecTotal = (avgCpu / 100) * cores * elapsedS;
-  const cpuSecPerMod = modsTotal > 0 ? cpuSecTotal / modsTotal : 0;
-  const centsPerMod = modsTotal > 0 ? (estUsd * 100) / modsTotal : 0;
-  const cuPer100Mods = modsTotal > 0 ? (estCu * 100) / modsTotal : 0;
+  const modsTotal = modItems.length;
+  const modsPerMin = elapsedS > 2 && modsTotal > 0 ? modsTotal / (elapsedS / 60) : undefined;
+  const cpuSecPerMod = ratioOf(effCoresAvg * elapsedS, modsTotal);
+  const centsPerMod = ratioOf(estUsd * 100, modsTotal);
+  const cuPer100Mods = ratioOf(estCu * 100, modsTotal);
 
   const mach = classifyMachineSpec({ ...h, run_id: b.run_id });
   let tierAdvice;
   if (mach.kind === 'workstation' || cuPerHr === 0) {
     const accelNote = h.accelerator && !/^none/i.test(String(h.accelerator)) ? ` + ${h.accelerator}` : '';
-    tierAdvice = `Local Workstation (0 CU/hr · $0.00 cloud cost) — native NVMe + ${cores} local cores${accelNote}; zero Colab CU burn.`;
+    tierAdvice = `Local Workstation (0 CU/hr · $0.00 cloud cost) — native NVMe + ${plain(cores)} local cores${accelNote}; zero Colab CU burn.`;
   } else if (peakRam > 12.7) {
-    tierAdvice = `High-RAM essential — peak ${peakRam.toFixed(1)} GB exceeds standard 12.7 GB Colab VM; ${cuPerHr} CU/hr optimal for symbolic Lean 4.`;
+    tierAdvice = `High-RAM essential — peak ${peakRam.toFixed(1)} GB exceeds standard 12.7 GB Colab VM; ${plain(cuPerHr)} CU/hr optimal for symbolic Lean 4.`;
   } else if (mach.kind === 'cpu') {
-    tierAdvice = `CPU High-RAM (${cuPerHr} CU/hr · $${(cuPerHr * 0.1).toFixed(3)}/hr) optimal — Lean kernel is CPU+RAM bound (saves ~45× vs A100/H100).`;
+    tierAdvice = `CPU High-RAM (${plain(cuPerHr)} CU/hr · $${fig(cuPerHr * USD_PER_CU, fixed(3))}/hr) optimal — Lean kernel is CPU+RAM bound, so a GPU costs more and does not help.`;
   } else {
-    tierAdvice = `${mach.shortKind} accelerator active (${cuPerHr} CU/hr) — confirm GPU/TPU kernels are utilized vs CPU High-RAM (0.26 CU/hr).`;
+    tierAdvice = `${mach.shortKind} accelerator active (${plain(cuPerHr)} CU/hr) — confirm GPU/TPU kernels are utilized; CPU High-RAM costs less.`;
   }
 
   return {
@@ -1565,28 +1544,29 @@ export function analyzeComputeBuild(build) {
       peak: peakRam,
       cap: ramCap,
       peakPct: peakRamPct,
-      headroomGb: Math.max(0, ramCap - peakRam),
+      headroomGb: Math.max(0, ramCap - peakRam), // no number if one of the two is missing
       slopeMbPerMin: ramSlopeMbPerMin,
     },
     load: {
-      avg: n ? sumLoad / n : 0,
+      avg: avgOf(loads),
       p50: calcQuantile(sLoad, 0.5),
       p90: calcQuantile(sLoad, 0.9),
       peak: peakLoad,
-      loadPerCorePeak: peakLoad / cores,
+      loadPerCorePeak: ratioOf(peakLoad, cores),
     },
     disk: {
       totalMb: totalDiskMb,
       p90Mbs: calcQuantile(sDisk, 0.9),
-      peakMbs: peakDisk,
-      readPeak: peakDiskR,
-      writePeak: peakDiskW,
+      peakMbs: peakOf(disks),
+      readPeak: peakOf(reads),
+      writePeak: peakOf(writes),
     },
     net: {
       totalMb: totalNetMb,
       p90Mbs: calcQuantile(sNet, 0.9),
-      peakMbs: peakNet,
+      peakMbs: peakOf(nets),
     },
+    io: { peakMbs: peakIo },
     phases,
     diagnosis,
     economics: {
@@ -1608,16 +1588,16 @@ export function analyzeComputeBuild(build) {
   };
 }
 
+/** The states in which a run finished without an error. */
+export const RUN_OK = new Set(['completed', 'done', 'ok']);
+
 export function analyzeFleetRuns(runs, statusFn) {
   const list = Array.isArray(runs) ? runs : [];
-  const getSt = typeof statusFn === 'function' ? statusFn : (r) => String(r?.status || 'completed');
+  const getSt = typeof statusFn === 'function' ? statusFn : (r) => String(r?.status || 'no status');
   let ok = 0;
   let fail = 0;
   let live = 0;
   let stalled = 0;
-  let totalCu = 0;
-  let totalWallS = 0;
-  let totalMods = 0;
   const regMap = new Map();
   const tierMap = new Map();
 
@@ -1626,17 +1606,7 @@ export function analyzeFleetRuns(runs, statusFn) {
     if (st === 'running') live++;
     else if (st === 'stalled') stalled++;
     else if (st === 'failed' || st === 'error') fail++;
-    else ok++;
-    const elap = Number(r.elapsed_s) > 0
-      ? Number(r.elapsed_s)
-      : r.started_at && (r.finished_at || r.updated_at)
-        ? Math.max(0, ((r.finished_at || r.updated_at) - r.started_at) / 1000)
-        : 0;
-    totalWallS += elap;
-    const cuRate = resolveCuPerHr(r, r, 0.26);
-    const cu = cuRate === 0 ? 0 : Number(r.cu_consumed) > 0 ? Number(r.cu_consumed) : (elap / 3600) * cuRate;
-    totalCu += cu;
-    totalMods += Number(r.module_count || 0);
+    else if (RUN_OK.has(st)) ok++;
 
     const regKey = r.gcp_region || r.gcp_zone || r.edge_colo || '';
     if (regKey) {
@@ -1655,29 +1625,22 @@ export function analyzeFleetRuns(runs, statusFn) {
     if (tierKey) tierMap.set(tierKey, (tierMap.get(tierKey) || 0) + 1);
   }
 
-  const finished = ok + fail;
-  const passRatePct = finished > 0 ? (100 * ok) / finished : 0;
-  const timeline = [...list]
+  const seconds = list.map((r) => runSeconds(r));
+  const totalWallS = sumOf(seconds, (s) => s);
+  const totalCu = sumOf(list, (r) => runCu(resolveCuPerHr(r, r), r.cu_consumed || undefined, runSeconds(r)));
+  const timeline = list
     .slice(0, 50)
-    .reverse()
-    .map((r) => {
-      const st = getSt(r);
-      const elap = Number(r.elapsed_s) > 0
-        ? Number(r.elapsed_s)
-        : r.started_at && (r.finished_at || r.updated_at)
-          ? Math.max(0, ((r.finished_at || r.updated_at) - r.started_at) / 1000)
-          : 0;
-      return {
-        run_id: r.run_id,
-        status: st,
-        elapsedS: elap,
-        mods: Number(r.module_count || 0),
-        cpu: r.last_cpu_pct,
-        ram: r.last_ram_used_gb,
-        target: r.target || '',
-        started_at: r.started_at || 0,
-      };
-    });
+    .map((r, i) => ({
+      run_id: r.run_id,
+      status: getSt(r),
+      elapsedS: seconds[i],
+      mods: r.module_count,
+      cpu: r.last_cpu_pct,
+      ram: r.last_ram_used_gb,
+      target: r.target || '',
+      started_at: r.started_at || 0,
+    }))
+    .reverse();
 
   return {
     total: list.length,
@@ -1685,12 +1648,12 @@ export function analyzeFleetRuns(runs, statusFn) {
     fail,
     live,
     stalled,
-    passRatePct,
+    passRatePct: percentOf(ok, ok + fail),
     totalCu,
-    totalUsd: totalCu * 0.1,
+    totalUsd: totalCu * USD_PER_CU,
     totalWallS,
-    avgWallS: list.length ? totalWallS / list.length : 0,
-    totalMods,
+    avgWallS: ratioOf(totalWallS, list.length),
+    totalMods: sumOf(list, (r) => r.module_count),
     regions: [...regMap.values()].sort((a, z) => z.count - a.count),
     tiers: [...tierMap.entries()].sort((a, z) => z[1] - a[1]),
     timeline,
@@ -2588,11 +2551,11 @@ export function computeProofYield(build, recentEvs = []) {
     }
   }
   if (count <= 0) return null;
-  const effSpan = Math.max(spanSec, durs.reduce((a, b) => a + b, 0), 1);
-  const modsPerHr = (count * 3600) / effSpan;
+  const effSpan = Math.max(spanSec, durs.reduce((a, b) => a + b, 0));
+  const modsPerHr = effSpan > 0 ? (count * 3600) / Math.max(effSpan, 1) : undefined;
   durs.sort((a, b) => a - b);
   const medianSec = durs.length ? durs[Math.floor(durs.length / 2)] : 0;
-  const usdPerMod = cuRate > 0 && modsPerHr > 0 ? (cuRate * 0.1) / modsPerHr : 0;
+  const usdPerMod = cuRate > 0 && modsPerHr > 0 ? (cuRate * USD_PER_CU) / modsPerHr : 0;
   return { count, modsPerHr, medianSec, usdPerMod, cuRate };
 }
 
@@ -4174,6 +4137,7 @@ function fmtDurationS(sec) {
 }
 
 export function createLiveUi(ctx) {
+  _liveMeta = ctx.getMeta;
   const {
     el,
     fmtNum,
@@ -5814,7 +5778,7 @@ export function createLiveUi(ctx) {
       didInitialGlow: false,
       wantConnected: false,
       session: null,
-      lastRate: 0,
+      lastRate: undefined, // until a first second with events was counted
       lastManifestSeq: 0,
       store: null,
       storeReady: false,
@@ -6073,11 +6037,11 @@ export function createLiveUi(ctx) {
         ekgStatEl.dataset.tipKey = 'live.ekg_stat';
         ekgStatEl.dataset.tipLive = `${fmtNum(evLabel)} events · ${fmtNum(counts.human)} human · ${fmtNum(counts.agent)} agent`;
       } else if (ch.dispatchViewActive) {
-        const dpCnt = ch.dispatchMatchCount || evLabel;
-        frag.appendChild(mkStat('is-agent is-nz', `◆ ${fmtNum(dpCnt)} dispatch${dpCnt === 1 ? '' : 'es'}`));
+        const { shown, tip } = dispatchTexts();
+        frag.appendChild(mkStat('is-agent is-nz', `◆ ${shown}`));
         ekgStatEl.replaceChildren(frag);
         ekgStatEl.dataset.tipKey = 'live.ekg_stat';
-        ekgStatEl.dataset.tipLive = `${fmtNum(dpCnt)} major dispatches & milestones across forever log`;
+        ekgStatEl.dataset.tipLive = tip;
       } else {
         frag.appendChild(mkStat(`is-built${counts.proved ? ' is-nz' : ''}`, `✓ ${fmtNum(counts.proved)} built`));
         frag.appendChild(mkStat(`is-err${counts.error ? ' is-nz' : ''}`, `✕ ${fmtNum(counts.error)} err`));
@@ -6140,23 +6104,21 @@ export function createLiveUi(ctx) {
     function updateHistoryFooter() {
       const loaded = ch.store ? ch.store.count() : ch.fallbackEvents.length;
       const matched = ch.matchedIndices.length;
-      const serverTotal = Math.max(loaded, ch.totalServerEvents || 0);
+      const total = ch.totalServerEvents ? Math.max(loaded, ch.totalServerEvents) : ch.hydratedAll ? loaded : undefined;
+      const isAll = loaded === total;
+      const ofTotal = `${fmtNum(loaded)}/${total === undefined ? '—' : fmtNum(total)}`;
       const minS = ch.earliestSeq || (ch.store ? ch.store.minSeq() : 0);
       const maxS = ch.seq || (ch.store ? ch.store.maxSeq() : 0);
       const rangeTxt = minS && maxS ? `#${maxS}→#${minS}` : maxS ? `#${maxS}` : '';
       let summaryTxt;
       if (ch.dispatchViewActive) {
-        const dpCnt = ch.dispatchMatchCount;
-        const dpSt = ch.dispatchState;
-        if (dpSt?.loading && dpCnt === 0) summaryTxt = 'LOADING DISPATCHES…';
-        else if (dpSt?.backfilling) summaryTxt = `${fmtNum(dpCnt)} dispatches · indexing…`;
-        else summaryTxt = `${fmtNum(dpCnt)} dispatch${dpCnt === 1 ? '' : 'es'} · DISPATCH`;
+        summaryTxt = dispatchTexts().summary;
       } else if (ch.query || liveCatFilters.size || liveViewMode === 'clean' || liveViewMode === 'diag') {
         summaryTxt = `${fmtNum(matched)}/${fmtNum(loaded)} · ${liveViewMode.toUpperCase()}${rangeTxt ? ` · ${rangeTxt}` : ''}`;
-      } else if (ch.hydrating && loaded < serverTotal) {
-        summaryTxt = `SYNC ${fmtNum(loaded)}/${fmtNum(serverTotal)}${rangeTxt ? ` · ${rangeTxt}` : ''}…`;
-      } else if (!ch.hydratedAll && loaded < serverTotal) {
-        summaryTxt = `${fmtNum(loaded)}/${fmtNum(serverTotal)}${rangeTxt ? ` · ${rangeTxt}` : ''}`;
+      } else if (ch.hydrating && !isAll) {
+        summaryTxt = `SYNC ${ofTotal}${rangeTxt ? ` · ${rangeTxt}` : ''}…`;
+      } else if (!ch.hydratedAll && !isAll) {
+        summaryTxt = `${ofTotal}${rangeTxt ? ` · ${rangeTxt}` : ''}`;
       } else if (liveViewMode === 'signal' && ch.foldedCount > 0) {
         summaryTxt = `${fmtNum(loaded)} · ${fmtNum(ch.signalCount)} sig · ${fmtNum(ch.foldedCount)} fold`;
       } else {
@@ -6166,12 +6128,12 @@ export function createLiveUi(ctx) {
       if (opts.historyEl) {
         opts.historyEl.textContent = summaryTxt;
         opts.historyEl.dataset.tipKey = 'live.history_ftr';
-        opts.historyEl.dataset.tipLive = `${room} · ${fmtNum(loaded)}/${fmtNum(serverTotal)} loaded`;
+        opts.historyEl.dataset.tipLive = `${room} · ${ofTotal} loaded`;
       }
       if (liveFtrSummaryEl && activeRooms.size === 1 && activeRooms.has(room)) {
         liveFtrSummaryEl.textContent = summaryTxt;
         liveFtrSummaryEl.dataset.tipKey = 'live.history_ftr';
-        liveFtrSummaryEl.dataset.tipLive = `${room} · ${fmtNum(loaded)}/${fmtNum(serverTotal)} loaded`;
+        liveFtrSummaryEl.dataset.tipLive = `${room} · ${ofTotal} loaded`;
       }
     }
 
@@ -6190,6 +6152,16 @@ export function createLiveUi(ctx) {
       return `${ev.text || ''}\x1f${ev.module || ''} ${ev.model || ''} ${ev.kind || ''} #${seq}`;
     }
 
+    const dispatchTexts = () => describeDispatches(ch.dispatchMatchCount, ch.dispatchState, ch.query, fmtNum);
+
+    function setDispatchState(st) {
+      ch.dispatchState = st;
+      updateHistoryFooter();
+      if (livePaneEl.hidden || !ch.dispatchViewActive) return;
+      if (ch.displayItems.length) renderEkgTape();
+      else renderVisibleWindow(true);
+    }
+
     function wantsServerDispatches(parsed) {
       return !opts.isTelemetryHub && (liveCatFilters.has('dispatch') || (parsed.includeMask & (1 << SUB_DISPATCH)) !== 0);
     }
@@ -6200,6 +6172,7 @@ export function createLiveUi(ctx) {
         ch.dispatchLoader.ensureLoaded();
         return;
       }
+      ch.dispatchState = { loading: true };
       import(liveAssetUrl('/live_search.js')).then((m) => {
         if (!ch.dispatchLoader && m?.createRoomDispatchLoader) {
           ch.dispatchLoader = m.createRoomDispatchLoader({
@@ -6221,15 +6194,11 @@ export function createLiveUi(ctx) {
                 updateHistoryFooter();
               }
             },
-            onStateChange: (st) => {
-              ch.dispatchState = st;
-              updateHistoryFooter();
-              if (!livePaneEl.hidden && ch.dispatchViewActive && ch.displayItems.length === 0) renderVisibleWindow(true);
-            },
+            onStateChange: setDispatchState,
           });
         }
-        ch.dispatchLoader?.ensureLoaded();
-      }).catch(() => {});
+        if (!ch.dispatchLoader.ensureLoaded()) setDispatchState(ch.dispatchLoader.getState());
+      }).catch(() => setDispatchState({}));
     }
 
     function rebuildIndexAndOffsets(reason = 'sync', prevMaxSeq = 0) {
@@ -6497,13 +6466,7 @@ export function createLiveUi(ctx) {
         if (ch.dispatchViewActive) {
           const msg = document.createElement('div');
           msg.className = 'live-empty-msg';
-          msg.textContent = ch.dispatchState?.loading
-            ? 'Loading major dispatches & milestones from forever log…'
-            : ch.dispatchState?.backfilling
-              ? 'Indexing historical dispatches across forever log…'
-              : ch.query
-                ? `No matching dispatches for "${ch.query}".`
-                : 'No [DISPATCH] milestones recorded in this room yet.';
+          msg.textContent = dispatchTexts().empty;
           vWin.replaceChildren(msg);
         } else {
           vWin.replaceChildren();
@@ -6907,8 +6870,8 @@ export function createLiveUi(ctx) {
       }
       const now = performance.now();
       if (now - ch.rateTs >= 1000) {
-        ch.lastRate = ch.eventsInSec;
-        opts.rateEl.textContent = `${ch.eventsInSec} ev/s · #${ch.seq}`;
+        if (ch.eventsInSec) ch.lastRate = ch.eventsInSec;
+        opts.rateEl.textContent = `${ch.lastRate ?? '—'} ev/s · #${ch.seq || '—'}`;
         ch.eventsInSec = 0;
         ch.rateTs = now;
         syncCombinedRate();
@@ -6917,7 +6880,7 @@ export function createLiveUi(ctx) {
 
     function queueEvents(events, source = 'batch') {
       if (!events || !events.length) return;
-      ch.eventsInSec += events.length;
+      if (source === 'batch') ch.eventsInSec += events.length; // the replay after connecting is no rate
       for (const ev of events) ch.pendingEvents.push({ ev, source });
       if (!isPageVisible()) {
         ch.dirtyFlush = true;
@@ -7066,7 +7029,7 @@ export function createLiveUi(ctx) {
           if (ts >= cut) n++;
           else telSessionSeen.delete(sid);
         }
-        return Math.max(1, n);
+        return n;
       };
 
       let pingTimer = null;
@@ -7097,7 +7060,7 @@ export function createLiveUi(ctx) {
               updated_at: nowMs,
               viewers: countActiveTelSessions(),
               first_seq: Number(msg.totals?.first_event_seq || 0),
-              total_events: Number(msg.totals?.total_events || evs.length),
+              total_events: msg.totals?.total_events,
             });
             if (evs.length) queueEvents(evs, 'hello');
             else if ((ch.store ? ch.store.count() : ch.fallbackEvents.length) === 0) {
@@ -7122,7 +7085,7 @@ export function createLiveUi(ctx) {
               updated_at: nowMs,
               viewers: countActiveTelSessions(),
               first_seq: ch.firstServerSeq,
-              total_events: Math.max(ch.totalServerEvents + (msg.event ? 1 : 0), ch.store ? ch.store.count() : ch.fallbackEvents.length),
+              total_events: ch.totalServerEvents && Math.max(ch.totalServerEvents + (msg.event ? 1 : 0), ch.store ? ch.store.count() : ch.fallbackEvents.length),
             });
           } else if (msg.type === 'build' && msg.build && opts.onBuild) {
             opts.onBuild(msg.build);
@@ -7583,14 +7546,10 @@ export function createLiveUi(ctx) {
 
   function syncCombinedRate() {
     if (!liveRateEl) return;
-    let activeRate = 0;
-    if (activeRooms.has('main')) activeRate += mainLiveRoom.ch.lastRate;
-    if (activeRooms.has('lean-os')) activeRate += leanOsLiveRoom.ch.lastRate;
-    if (activeRooms.has('soc')) activeRate += socLiveRoom.ch.lastRate;
-    if (activeRooms.has('lab')) activeRate += labLiveRoom.ch.lastRate;
-    if (activeRooms.has('telemetry')) activeRate += telemetryLiveRoom.ch.lastRate;
-    liveRateEl.textContent = `${activeRate} ev/s`;
-    liveRateEl.title = `Active event rate · #${mainLiveRoom.ch.seq}/${leanOsLiveRoom.ch.seq}/${socLiveRoom.ch.seq}/${labLiveRoom.ch.seq}/${telemetryLiveRoom.ch.seq}`;
+    const channels = [mainLiveRoom, leanOsLiveRoom, socLiveRoom, labLiveRoom, telemetryLiveRoom].map((r) => r.ch);
+    const rates = channels.filter((ch) => activeRooms.has(ch.room)).map((ch) => ch.lastRate).filter(Number.isFinite);
+    liveRateEl.textContent = `${rates.length ? rates.reduce((a, b) => a + b, 0) : '—'} ev/s`;
+    liveRateEl.title = `Active event rate · #${channels.map((ch) => ch.seq || '—').join('/')}`;
   }
 
   function syncUnifiedFooter() {
@@ -7843,8 +7802,16 @@ export function createLiveUi(ctx) {
     }
   }
 
+  // How many runs there have ever been. The list of all runs says so, but later messages bring builds without it.
+  let totalRuns = 0;
+  function addTotalRuns(build, total) {
+    totalRuns = Math.max(...[totalRuns, total, build.total_runs, ctx.getLatestBuild()?.total_runs].filter(Number.isFinite));
+    if (totalRuns) build.total_runs = totalRuns;
+  }
+
   function scheduleBuildTelemetryRender(build, fromHistorySelect = false) {
     if (!build) return;
+    addTotalRuns(build);
     if (build.run_id && Array.isArray(build.samples)) {
       putBuildSnapshot(build.run_id, build);
     }
@@ -7965,9 +7932,7 @@ export function createLiveUi(ctx) {
             ) {
               fetched.recent_runs = curLatest.recent_runs;
             }
-            if (!fetched.total_runs && curLatest?.total_runs) {
-              fetched.total_runs = curLatest.total_runs;
-            }
+            addTotalRuns(fetched);
             putBuildSnapshot(fetched.run_id, fetched);
             if (!selectedBuildRunId || selectedBuildRunId === fetched.run_id) {
               scheduleBuildTelemetryRender(fetched, false);
@@ -8050,9 +8015,7 @@ export function createLiveUi(ctx) {
         ) {
           doc.build.recent_runs = curLatest.recent_runs;
         }
-        if (!doc.build.total_runs && curLatest?.total_runs) {
-          doc.build.total_runs = curLatest.total_runs;
-        }
+        addTotalRuns(doc.build);
         putBuildSnapshot(doc.build.run_id, doc.build);
         renderBuildTelemetry(doc.build, true);
       }
@@ -8086,6 +8049,10 @@ export function createLiveUi(ctx) {
             computeSparkTimeAxis,
             findSampleAtFrac,
             resolveCuPerHr,
+            runSeconds,
+            runCu,
+            USD_PER_CU,
+            RUN_OK,
             shortRigCpuModel,
             shortColabHw,
             shortColabGeo,
@@ -8162,9 +8129,7 @@ export function createLiveUi(ctx) {
     ) {
       build.recent_runs = latestBuild.recent_runs;
     }
-    if (!build.total_runs && latestBuild?.total_runs) {
-      build.total_runs = latestBuild.total_runs;
-    }
+    addTotalRuns(build);
     if (build.run_id && Array.isArray(build.samples)) {
       putBuildSnapshot(build.run_id, build);
     }
@@ -8234,6 +8199,13 @@ export function createLiveUi(ctx) {
     }
   }
 
+  /** The build in an answer of `/?log=builds`. */
+  function buildIn(doc) {
+    const build = doc?.build || doc?.latest;
+    if (build) addTotalRuns(build, doc.total_runs);
+    return build;
+  }
+
   function ensureTelemetryBuildLoaded() {
     ensureBuildDeckLoaded();
     const latestBuild = ctx.getLatestBuild();
@@ -8241,19 +8213,19 @@ export function createLiveUi(ctx) {
     const hasFullRuns =
       Array.isArray(latestBuild?.recent_runs) &&
       latestBuild.recent_runs.length > 0 &&
-      latestBuild.recent_runs.length >= (Number(latestBuild.total_runs) || 0);
+      latestBuild.recent_runs.length >= latestBuild.total_runs;
     if (activeSnap?.samples) {
       renderBuildTelemetry(activeSnap, Boolean(selectedBuildRunId));
     }
     if (!activeSnap?.samples || !hasFullRuns) {
-      const reqRunId = selectedBuildRunId;
+      const reqRunId = activeSnap?.samples ? '' : selectedBuildRunId;
       const bUrl = reqRunId
         ? `/?log=builds&room=main&run_id=${encodeURIComponent(reqRunId)}`
         : '/?log=builds&room=main';
       fetch(bUrl)
         .then((r) => (r.ok ? r.json() : null))
         .then((doc) => {
-          const snap = doc?.build || doc?.latest;
+          const snap = buildIn(doc);
           if (!snap) return;
           if (selectedBuildRunId && selectedBuildRunId !== (reqRunId || snap.run_id)) return;
           renderBuildTelemetry(snap, Boolean(reqRunId));
@@ -8272,7 +8244,7 @@ export function createLiveUi(ctx) {
     fetch('/?log=builds&room=main')
       .then((r) => (r.ok ? r.json() : null))
       .then((doc) => {
-        const snap = doc?.build || doc?.latest;
+        const snap = buildIn(doc);
         if (snap) {
           if (!snap.recent_runs && Array.isArray(doc?.runs)) snap.recent_runs = doc.runs;
           renderBuildTelemetry(snap, false);

@@ -1,6 +1,9 @@
 // PhysProof Live — Strictly Lazy #lab/zeta Cockpit (The Zeta, Quantum Chaos & Multipartite Entanglement Lab)
 // Zero cold-boot bytes on / · Bare-metal ui.wasm explorers · Zero inline styles · Zero innerHTML · Strict CSP.
 const { loadUiWasm } = await import(`./ui_wasm.js${new URL(import.meta.url).search}`);
+const { fig, plain } = await import(`./figures.js${new URL(import.meta.url).search}`);
+
+const charterText = (doc) => `CHARTER ${doc.charter_id || '—'} · WAVE ${doc.wave ?? '—'}`;
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const INV_LN2 = 1 / Math.LN2;
@@ -39,7 +42,7 @@ function svgEl(tag, attrs = {}) {
 }
 
 export function zetaStatusMeta(status) {
-  const s = String(status || 'IN PROGRESS').toUpperCase();
+  const s = String(status || 'NO STATUS').toUpperCase();
   if (s === 'PROVED & KERNEL-VERIFIED' || s === 'PASS') {
     return { label: s, pillCls: 'zt-pill zt-st-proved', cardCls: 'is-proved', key: 'proved' };
   }
@@ -462,7 +465,7 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
     doc = manifest;
   } catch (err) {
     loading.textContent = `Failed to load #lab/zeta: ${err.message || err}`;
-    return { destroy() {} };
+    return null; // not kept: opening the tab tries again
   }
 
   hostEl.textContent = '';
@@ -487,7 +490,7 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
   };
   const notice = tip(domEl('div', 'zt-notice-bar'), 'lab.zeta.charter');
   const noticeLeft = domEl('div', '');
-  const noticeTag = domEl('span', 'zt-notice-tag', `CHARTER ${doc.charter_id || 'CNL-20261214-1A9F'} · WAVE ${doc.wave ?? 0}`);
+  const noticeTag = domEl('span', 'zt-notice-tag', charterText(doc));
   const noticeTxt = document.createTextNode(doc.epistemic_notice || '');
   noticeLeft.append(noticeTag, noticeTxt);
   const noticeRight = domEl('div', 'zt-ctrl-row');
@@ -502,17 +505,16 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
   // === 4-KPI Executive Strip (refreshed dynamically on poll) ===
   const kpiStrip = domEl('div', 'zt-kpi-strip');
   function renderKpis() {
-    const stages = Array.isArray(doc.stages) ? doc.stages : [];
-    const targets = stages.flatMap((s) => s.targets || []);
-    const provedCnt = targets.filter((t) => zetaStatusMeta(t.status).key === 'proved').length;
-    const disps = Array.isArray(doc.dispatches) ? doc.dispatches : [];
-    const pivotsCnt = disps.filter((d) => zetaStatusMeta(d.status).key === 'blocker').length;
+    const targets = doc.stages?.flatMap((s) => s.targets || []);
+    const provedCnt = targets?.filter((t) => zetaStatusMeta(t.status).key === 'proved').length;
+    const pivotsCnt = doc.dispatches?.filter((d) => zetaStatusMeta(d.status).key === 'blocker').length;
+    const failedGates = doc.rh_gates?.filter((g) => /FAIL/i.test(g.verdict)).map((g) => `${g.gate} ${g.verdict}`);
     kpiStrip.textContent = '';
     for (const [k, v, sub, cls, tk] of [
-      ['UPSTREAM RH / ERH GATE G6', 'FROZEN (NO-GO)', 'G2 FAIL (0 human NT audit) · G5 HARD FAIL (v4.34.1/v4.37)', 'c-pillar', 'lab.zeta.kpi_g6'],
-      ['CLEAN-ROOM CC0-1.0 TARGETS', `${provedCnt} / ${targets.length} PROVED`, '2 leaves (<=260 LOC each) + Stage 0 A-0 pins · 3/3 blind audit', provedCnt > 0 ? 'c-pure' : 'c-live', 'lab.zeta.kpi_targets'],
-      ['HONEST BLOCKERS & PIVOTS', `${pivotsCnt} LOGGED`, 'Falsified SLOCC entropy, hidden BK pins, 1e Paley–Wiener cut', 'c-sorry', 'lab.zeta.kpi_blockers'],
-      ['FOREVER APPEND-ONLY NOTEBOOK', `${disps.length} DISPATCHES`, '409 monotonic R2 guard · 15s live poll + room=lab stream', 'c-pure', 'lab.zeta.kpi_notebook'],
+      ['UPSTREAM RH / ERH GATE G6', doc.rh_gates?.find((g) => g.gate === 'G6')?.verdict || 'NO VERDICT', failedGates?.join(' · ') || 'no verdicts on file', 'c-pillar', 'lab.zeta.kpi_g6'],
+      ['CLEAN-ROOM CC0-1.0 TARGETS', `${fig(provedCnt)} / ${fig(targets?.length)} PROVED`, `in ${fig(doc.stages?.length)} stages`, provedCnt > 0 ? 'c-pure' : 'c-live', 'lab.zeta.kpi_targets'],
+      ['HONEST BLOCKERS & PIVOTS', `${fig(pivotsCnt)} LOGGED`, 'Falsified SLOCC entropy, hidden BK pins, 1e Paley–Wiener cut', 'c-sorry', 'lab.zeta.kpi_blockers'],
+      ['FOREVER APPEND-ONLY NOTEBOOK', `${fig(doc.dispatches?.length)} DISPATCHES`, '409 monotonic R2 guard · 15s live poll + room=lab stream', 'c-pure', 'lab.zeta.kpi_notebook'],
     ]) {
       const tile = tip(domEl('div', 'zt-kpi'), tk);
       tile.append(domEl('span', 'zt-kpi-k', k), domEl('span', `zt-kpi-v ${cls}`, v), domEl('span', 'zt-kpi-sub', sub));
@@ -822,14 +824,14 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
   const atlasHdr = tip(domEl('div', 'zt-sec-hdr'), 'lab.zeta.atlas');
   atlasHdr.append(
     domEl('span', 'zt-sec-title', 'STROGATZ 7-PERSPECTIVE OBSTRUCTION ATLAS & G1–G6 RH GATE SCORECARD'),
-    domEl('span', 'zt-sec-sub', 'DR-20261214-6434 (Grade A, 95%) · Exact verified bridges vs. hard mathematical no-gos')
+    domEl('span', 'zt-sec-sub', `${doc.research_id || '—'} · Exact verified bridges vs. hard mathematical no-gos`)
   );
 
   const atlasGrid = domEl('div', 'zt-atlas-grid');
   for (const item of doc.strogatz_atlas || []) {
     const card = domEl('article', `zt-atlas-card is-${item.tone || 'obstruction'}`);
     const top = tip(domEl('div', 'zt-atlas-hdr'), 'lab.zeta.atlas');
-    top.append(domEl('span', 'zt-atlas-num', `PERSPECTIVE (${item.num})`), leanMod(domEl('span', 'zt-code-chip', item.module || 'PhysProof'), item.module || ''));
+    top.append(domEl('span', 'zt-atlas-num', `PERSPECTIVE (${plain(item.num)})`), leanMod(domEl('span', 'zt-code-chip', item.module || 'PhysProof'), item.module || ''));
     const name = tip(domEl('h3', 'zt-atlas-name', item.name || ''), 'lab.zeta.atlas');
     const bLbl = tip(domEl('span', 'zt-atlas-lbl', 'VERIFIED MATHEMATICAL BRIDGE'), 'lab.zeta.atlas_bridge');
     const bTxt = tip(domEl('div', 'zt-atlas-txt', item.bridge || ''), 'lab.zeta.atlas_bridge');
@@ -853,14 +855,14 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
   const gatesTbl = domEl('table', 'zt-gates-tbl');
   const thead = document.createElement('thead');
   const htr = domEl('tr');
-  for (const h of ['GATE', 'REQUIREMENT', 'ANTHROPIC / ALPÖGE (v4.37.0-rc1)', 'OPENAI FAMILY 384 ATG (v4.34.1)', 'VERDICT']) {
+  for (const h of ['GATE', 'REQUIREMENT', 'ANTHROPIC / ALPÖGE', 'OPENAI FAMILY 384 ATG', 'VERDICT']) {
     htr.appendChild(tip(domEl('th', '', h), 'lab.zeta.gates'));
   }
   thead.appendChild(htr);
   const tbody = document.createElement('tbody');
   for (const g of doc.rh_gates || []) {
     const tr = tip(document.createElement('tr'), String(g.gate || '').toUpperCase().startsWith('G6') ? 'lab.zeta.kpi_g6' : 'lab.zeta.gates');
-    const vm = zetaStatusMeta(g.verdict);
+    const vm = zetaStatusMeta(g.verdict || 'NO VERDICT');
     tr.append(
       domEl('td', 'zt-gate-id', g.gate),
       domEl('td', '', g.name),
@@ -881,7 +883,7 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
       if (!vk || !(doc.rh_gates || []).length) return;
       const gSteps = (doc.rh_gates || []).map((g, idx) => {
         const v = String(g.verdict || '').toUpperCase();
-        const status = v.includes('CLOSED') || v.includes('PASS') || v.includes('PROVED') ? 'pass' : v.includes('PARTIAL') || v.includes('ACTIVE') ? 'active' : 'warn';
+        const status = v.includes('PARTIAL') || v.includes('ACTIVE') ? 'active' : v.includes('CLOSED') || v.includes('PASS') || v.includes('PROVED') ? 'pass' : 'warn';
         return {
           code: g.gate || `G${idx + 1}`,
           status,
@@ -922,7 +924,7 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
       const col = domEl('div', 'zt-stage-col');
       const sm = zetaStatusMeta(st.status);
       const top = tip(domEl('div', 'zt-stage-top'), 'lab.zeta.stages');
-      top.append(domEl('span', 'zt-stage-num', `STAGE ${st.num} · ${st.owner || ''}`), domEl('span', sm.pillCls, sm.label));
+      top.append(domEl('span', 'zt-stage-num', `STAGE ${st.num ?? '—'} · ${st.owner || ''}`), domEl('span', sm.pillCls, sm.label));
       col.append(
         top,
         tip(domEl('h3', 'zt-stage-title', st.title || ''), 'lab.zeta.stages'),
@@ -1041,7 +1043,7 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
 
   function renderDispatches() {
     const dispatches = Array.isArray(doc.dispatches) ? doc.dispatches : [];
-    feedTitle.textContent = `FOREVER APPEND-ONLY FIELD NOTEBOOK · ${dispatches.length} LIVE DISPATCHES`;
+    feedTitle.textContent = `FOREVER APPEND-ONLY FIELD NOTEBOOK · ${fig(doc.dispatches?.length)} LIVE DISPATCHES`;
     feedList.textContent = '';
     const ordered = [...dispatches].sort((a, b) => (Number(b.seq) || 0) - (Number(a.seq) || 0));
     const filtered = activeFilter === 'all'
@@ -1059,9 +1061,9 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
       const hdr = tip(domEl('div', 'zt-disp-hdr'), 'lab.zeta.notebook');
       const smTip = sm.key === 'proved' ? 'lab.pi.status_proved' : sm.key === 'blocker' ? 'lab.zeta.kpi_blockers' : sm.key === 'audit' ? 'lab.pi.status_audit' : sm.key === 'obstruction' ? 'lab.pi.status_frontier' : 'lab.pi.status_progress';
       hdr.append(
-        domEl('span', 'zt-disp-seq', `#${dp.seq}`),
+        domEl('span', 'zt-disp-seq', `#${plain(dp.seq)}`),
         tip(domEl('span', sm.pillCls, sm.label), smTip),
-        domEl('span', 'pill', dp.tag || dp.stage || `Wave ${dp.wave ?? 0}`),
+        domEl('span', 'pill', dp.tag || dp.stage || `Wave ${dp.wave ?? '—'}`),
         domEl('span', 'pill pill-muted', `@${dp.author || 'swarm'}`),
         domEl('span', 'zt-disp-ts', String(dp.timestamp_utc || '').replace('T', ' ').replace('Z', ' UTC'))
       );
@@ -1181,7 +1183,7 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
       const freshMax = getMaxSeq(fresh);
       const prevMax = getMaxSeq(doc);
       doc = fresh;
-      noticeTag.textContent = `CHARTER ${doc.charter_id || 'CNL-20261214-1A9F'} · WAVE ${doc.wave ?? 0}`;
+      noticeTag.textContent = charterText(doc);
       renderKpis();
       renderStages();
       if (manual) {

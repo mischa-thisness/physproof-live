@@ -3,6 +3,7 @@
 
 const ASSET_V = new URL(import.meta.url).searchParams.get('v') || '';
 const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
+const { fig } = await import(assetUrl('./figures.js'));
 
 let leanCtx = null;
 let leanRowArrRef = null;
@@ -167,7 +168,7 @@ export function formatLeanHoverTip(rawQuery, cat = leanCatalog) {
       : (tagHit.scope?.grade ? `[${tagHit.scope.grade}]` : '');
     const techBits = [tagHit.label, scopeLine].filter(Boolean);
     if (tagHit.module) techBits.push(`in ${tagHit.module}`);
-    if (modRow) techBits.push(`${modRow.theorems || 0} thm, L${modRow.depth || 0}, ${modRow.status || 'PURE'}`);
+    if (modRow) techBits.push([`${fig(modRow.theorems)} thm`, `L${fig(modRow.depth)}`, modRow.status].filter(Boolean).join(', '));
     const tech = techBits.join(' — ') || (modRow?.desc || tagHit.decl || tagHit.id);
     const intuition = modRow?.desc && modRow.desc !== tagHit.label
       ? `Tracked pillar claim anchoring this module in the formal corpus: ${modRow.desc}`
@@ -200,11 +201,12 @@ export function formatLeanHoverTip(rawQuery, cat = leanCatalog) {
   const osHit = cat.osThmByName?.get(dotted) || cat.osThmByName?.get(leaf);
   if (osHit) {
     const desc = osHit.property || `Formally verified Lean OS security theorem in ${osHit.module || 'PhysProofOS'}.`;
-    const axCnt = Array.isArray(osHit.axioms) ? osHit.axioms.length : 0;
-    const tech = `${desc} (${osHit.module || 'PhysProofOS'}, ${osHit.sorrys ?? 0} sorry, ${axCnt ? `${axCnt} std axioms: ${osHit.axioms.join(', ')}` : '0 custom axioms'}).`;
-    const intuition = axCnt
-      ? 'Machine-checked rule guaranteeing how the microkernel isolates processes, traps, or memory on RV64GC hardware using standard logic only.'
-      : 'Zero-axiom machine-checked operating-system guarantee proving memory or privilege isolation down to bare hardware behavior.';
+    const { axioms } = osHit;
+    const axText = !Array.isArray(axioms) ? 'axioms not on file' : axioms.length ? `${axioms.length} axioms: ${axioms.join(', ')}` : '0 axioms';
+    const tech = `${desc} (${osHit.module || 'PhysProofOS'}, ${fig(osHit.sorrys)} sorry, ${axText}).`;
+    const intuition = axText === '0 axioms'
+      ? 'Zero-axiom machine-checked operating-system guarantee proving memory or privilege isolation down to bare hardware behavior.'
+      : 'Machine-checked rule guaranteeing how the microkernel isolates processes, traps, or memory on RV64GC hardware.';
     return {
       title: osHit.module ? `${osHit.module}.${osHit.name}` : osHit.name,
       tag: 'LEAN OS THEOREM · RV64GC',
@@ -253,7 +255,7 @@ export function formatLeanHoverTip(rawQuery, cat = leanCatalog) {
     }
     const metaParts = [
       row.area ? `Area: ${row.area}` : '',
-      `${row.theorems || 0} thm / ${row.decls || 0} decls`,
+      `${fig(row.theorems)} thm / ${fig(row.decls)} decls`,
       row.loc ? `${Number(row.loc).toLocaleString('en-US')} LOC` : '',
       row.blast > 0 ? `blast ${row.blast}` : '',
       row.scopeGrade ? `scope: ${row.scopeGrade}` : '',
@@ -278,7 +280,7 @@ export function formatLeanHoverTip(rawQuery, cat = leanCatalog) {
   const modProofs = cat.proofByMod?.get(dotted);
   if (Array.isArray(modProofs) && modProofs.length) {
     const first = modProofs[0];
-    const isZeroAx = modProofs.every((p) => Array.isArray(p.axioms) ? p.axioms.length === 0 : String(p.tier || '').includes('CIC') || String(p.key || '').startsWith('cmos0_'));
+    const isZeroAx = modProofs.every((p) => p.zero_axioms === true);
     const tech = `${dotted} exports ${modProofs.length} independent nanoda_lib proof closure${modProofs.length === 1 ? '' : 's'} (${modProofs.slice(0, 3).map((p) => p.key).join(', ')}). ${first.summary || first.title || 'Zero-Mathlib formal verification module.'}`;
     const intuition = isZeroAx
       ? 'Pure Tier-0 CIC_0 silicon module with zero mathematical axioms, zero quotients, and zero opaque constants—independently checkable right on your browser CPU.'

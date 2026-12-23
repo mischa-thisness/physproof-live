@@ -67,8 +67,10 @@ test('Wave 3 Kernel-Certified B4 LDL^T Ray, B3 C2 Metrics, FP64 Fallback Disclos
   assert.equal(b4Zero.lcdmExcluded2Sig, true);
   assert.equal(b4Efst.lcdmExcluded2Sig, false);
 
-  // B3 C2 live witness linkage
-  const b3 = computeBridgeMetrics('B3', { alpha1: 1.10, spinChi: 0.68 });
+  // B3 C2 live witness linkage: the measured figures come from the campaign file
+  const campaigns = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'lab-campaigns.json'), 'utf8')).campaigns;
+  const run = campaigns.find((c) => c.id === 'C2').headline_metrics;
+  const b3 = computeBridgeMetrics('B3', { alpha1: 1.10, spinChi: 0.68, run });
   assert.equal(b3.proofKey, 'c2_lvk_kerr_area_e35');
   assert.ok(b3.c2LiveSummary.includes('+15.473 ms') && b3.c2LiveSummary.includes('0.652104'));
   assert.ok(b3.leanModules.includes('PhysProof.Validation.RawData.LvkKerrAreaCert'));

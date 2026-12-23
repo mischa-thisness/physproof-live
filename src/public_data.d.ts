@@ -77,6 +77,7 @@ declare module '*glossary_data.js' {
   export const DEFAULT_GLOSSARY_METRICS: Readonly<Record<string, string>>;
   export const GLOSSARY_TRAILS: ReadonlyArray<GlossaryTrail>;
   export const GLOSSARY_ENTRIES: ReadonlyArray<GlossaryEntry>;
+  export function glossaryMetrics(meta: unknown, proofs?: number): Record<string, string>;
   export function formatGlossaryProse(text: string, metrics?: Record<string, string | number> | null): string;
   export function getGlossaryEntry(key: string): GlossaryEntry | null;
   export function searchGlossary(query?: string, cat?: string, opts?: { liveIds?: Set<string> | null }): GlossaryEntry[];

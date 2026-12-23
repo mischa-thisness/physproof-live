@@ -46,7 +46,7 @@ function syncGlossaryHash(id) {
   } catch (_) {}
 }
 
-function buildDagGroup(prefix, ids, onJumpConcept) {
+function buildDagGroup(prefix, ids, onJumpConcept, metrics) {
   if (!ids || !ids.length) return null;
   const grp = document.createElement('div');
   grp.className = 'lv-gloss-dag-grp';
@@ -63,9 +63,9 @@ function buildDagGroup(prefix, ids, onJumpConcept) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'lv-gloss-dag-chip';
-    b.textContent = formatGlossaryProse(target.term).split(' (')[0];
+    b.textContent = formatGlossaryProse(target.term, metrics).split(' (')[0];
     b.dataset.tipKey = 'gloss.dag_chip';
-    b.dataset.tipLive = formatGlossaryProse(target.term);
+    b.dataset.tipLive = formatGlossaryProse(target.term, metrics);
     b.addEventListener('click', () => onJumpConcept(target.id));
     if (i >= MAX_VISIBLE_DAG) {
       b.hidden = true;
@@ -364,8 +364,8 @@ export function renderGlossaryDrawer(container, opts = {}) {
     if (e.prereqs?.length || e.next?.length) {
       const dagEl = document.createElement('div');
       dagEl.className = 'lv-gloss-dag';
-      const pGrp = buildDagGroup('← Prereq:', e.prereqs, (id) => jumpToConcept(id, true));
-      const nGrp = buildDagGroup('Next Rung →', e.next, (id) => jumpToConcept(id, true));
+      const pGrp = buildDagGroup('← Prereq:', e.prereqs, (id) => jumpToConcept(id, true), metrics);
+      const nGrp = buildDagGroup('Next Rung →', e.next, (id) => jumpToConcept(id, true), metrics);
       if (pGrp) dagEl.appendChild(pGrp);
       if (nGrp) dagEl.appendChild(nGrp);
       card.appendChild(dagEl);

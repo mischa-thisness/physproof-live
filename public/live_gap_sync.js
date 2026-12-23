@@ -18,7 +18,7 @@ export function abortForwardGapFill(ch) {
 }
 
 export function shouldMarkTelemetryHydratedAll(msg, ch, evs) {
-  if (msg.has_more_events || !evs || !evs.length) return false;
+  if (msg.has_more_events !== false || !evs?.length) return false;
   const firstSrv = Number(msg.totals?.first_event_seq || ch.firstServerSeq || 0);
   if (firstSrv <= 0) return true;
   let minSeq = ch.earliestSeq > 0 ? ch.earliestSeq : 0;
@@ -112,7 +112,7 @@ export function reconcileLiveHello(ch, msg, sentSinceSeq, hooks) {
   if (msg.has_more_before) {
     hooks.scheduleOlderHydration(msg);
   } else if (evs.length) {
-    ch.hydratedAll = true;
+    ch.hydratedAll = msg.has_more_before === false;
     hooks.updateHistoryFooter();
   }
 }
@@ -151,8 +151,8 @@ export function runOlderHistoryHydration(ch, maxPages, hooks) {
         const page = await res.json();
         if (page.first_seq) ch.firstServerSeq = page.first_seq;
         if (page.total_events) ch.totalServerEvents = page.total_events;
-        const rawEvs = Array.isArray(page.events) ? page.events : [];
-        const evs = hooks.isTelemetryHub ? rawEvs.map(hooks.normalizeTelemetryEvent).filter(Boolean) : rawEvs;
+        if (!Array.isArray(page.events)) break;
+        const evs = hooks.isTelemetryHub ? page.events.map(hooks.normalizeTelemetryEvent).filter(Boolean) : page.events;
         if (!evs.length) {
           ch.hydratedAll = true;
           break;
@@ -276,6 +276,25 @@ export function mergeServerDispatchesIntoItems(items, dispatchMap, freeQuery, su
   if (!added) return items;
   next.sort((a, b) => ((Number(b?.ev?.seq ?? b?.maxSeq) || 0) - (Number(a?.ev?.seq ?? a?.maxSeq) || 0)) || ((Number(b?.ev?.ts ?? b?.latestTs) || 0) - (Number(a?.ev?.ts ?? a?.latestTs) || 0)));
   return next;
+}
+
+/**
+ * What the DISPATCH view says about the `count` dispatches in its list. `state` is that of `createRoomDispatchLoader`.
+ * A list that could not be loaded is not an empty one, and the server sends no total, only whether there are more.
+ */
+export function describeDispatches(count, state, query, num = String) {
+  const all = Boolean(state?.loadedInitial && !state.backfilling && !state.hasMoreBefore);
+  const shown = `${num(count)} dispatch${count === 1 ? '' : 'es'}${all ? '' : ' so far'}`;
+  const tip = `${num(count)} major dispatches & milestones ${all ? 'across forever log' : 'so far'}`;
+  const none = `No matching dispatches for "${query}"${all ? '' : ' so far'}.`;
+  if (state?.loading) {
+    return { shown, tip, summary: count ? `${shown} · loading…` : 'LOADING DISPATCHES…', empty: 'Loading major dispatches & milestones from forever log…' };
+  }
+  if (!state?.loadedInitial) {
+    return { shown, tip, summary: count ? `${shown} · REST NOT LOADED` : 'DISPATCHES NOT LOADED', empty: 'Could not load the dispatches of this room. Choose the filter again to retry.' };
+  }
+  if (state.backfilling) return { shown, tip, summary: `${shown} · indexing…`, empty: 'Indexing historical dispatches across forever log…' };
+  return { shown, tip, summary: `${shown} · DISPATCH`, empty: query ? none : 'No [DISPATCH] milestones recorded in this room yet.' };
 }
 
 const DISPATCH_TRIG_LABELS = {

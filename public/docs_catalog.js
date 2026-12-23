@@ -356,7 +356,7 @@ function groupDocsForDisplay(docs, panelKey, mode) {
   if (mode === 'oldest') {
     const byMonth = new Map();
     for (const d of ordered) {
-      const ym = String(d.date || '2026-12').slice(0, 7);
+      const ym = d.date ? String(d.date).slice(0, 7) : 'NO DATE';
       const lbl = ym === '2026-11' ? 'NOVEMBER 2026 · ORIGINS' : ym === '2026-12' ? 'DECEMBER 2026 · CHRONOLOGICAL' : ym;
       if (!byMonth.has(ym)) byMonth.set(ym, { key: ym, label: lbl, desc: 'Earliest to most recent', icon: 'clock', tone: '', items: [] });
       byMonth.get(ym).items.push(d);

@@ -70,7 +70,7 @@ const METAL_CRATE_ROWS = [
     dir: 'metal/integration/noetheron-wasm',
     stratum: 'WASM32 · LAZY',
     badge: 'c-pure',
-    role: 'Zero-dep #![no_std] 3-function C ABI Wasm32 sidecar (17.8 KiB raw / 8.19 KiB gz, +0 B cold boot, bit-for-bit RV64GC digest parity)',
+    role: 'Zero-dep #![no_std] 3-function C ABI Wasm32 sidecar (+0 B cold boot, bit-for-bit RV64GC digest parity)',
     path: 'metal/integration/noetheron-wasm/src/lib.rs',
   },
 ];
@@ -331,7 +331,7 @@ export async function mountSocMetalPanel(hostEl, { onOpenSource, onVerifyProof }
   labsGrid.append(smtBox, traceBox);
   frag.append(labsGrid);
 
-  // 2b. Noetheron Wasm32 (8.19 KiB gz) Plane-1 Self-Check + 4 Non-Lean Co-Anchors Strip (lazy)
+  // 2b. Noetheron Wasm32 Plane-1 Self-Check + 4 Non-Lean Co-Anchors Strip (lazy)
   const noethHost = el('div', 'soc-noeth-host');
   frag.append(noethHost);
   import(assetUrl('./noetheron_ui.js'))

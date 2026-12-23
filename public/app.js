@@ -291,7 +291,7 @@ function effectiveRunStatus(r) {
     const last = Number(r.updated_at || r.started_at || 0);
     if (last > 0 && Date.now() - last > BUILD_STALE_MS) return 'stalled';
   }
-  return r.status || 'done';
+  return r.status || 'no status';
 }
 
 const encoder = new TextEncoder(), decoder = new TextDecoder('utf-8');
@@ -360,13 +360,13 @@ function hydrateTagsManifest(doc) {
   return true;
 }
 
-const fetchJsonFb = (p, fb) =>
-  fetch(p).then((r) => (r.ok ? r : fetch(fb))).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+const fetchJsonFb = (p) =>
+  fetch(p).then((r) => (r.ok ? r : fetch('/data' + p))).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 
 const setProofMap = (arr) => { proofMap = new Map((arr || []).map((p) => [p.module, p])); proofMap.all = arr || []; };
 let proofsManifestPromise = null;
 function ensureProofsManifestLoaded() {
-  return (proofsManifestPromise ||= fetchJsonFb('/proofs.json', '/data/proofs.json').then((mf) => {
+  return (proofsManifestPromise ||= fetchJsonFb('/proofs.json').then((mf) => {
     if (!mf) { proofsManifestPromise = null; return null; }
     if (Array.isArray(mf.proofs)) setProofMap(mf.proofs);
     return mf;
@@ -374,7 +374,7 @@ function ensureProofsManifestLoaded() {
 }
 
 function ensureTagsManifestLoaded() {
-  return (tagsManifestPromise ||= fetchJsonFb('/tags.json', '/data/tags.json').then((doc) => {
+  return (tagsManifestPromise ||= fetchJsonFb('/tags.json').then((doc) => {
     if (!doc) { tagsManifestPromise = null; return null; }
     hydrateTagsManifest(doc);
     return doc;
@@ -404,7 +404,7 @@ function populateSiliconTheoryMap(socDoc) {
 }
 
 function ensureSocManifestLoaded() {
-  return (socManifestPromise ||= fetchJsonFb('/soc.json', '/data/soc.json').then((doc) => {
+  return (socManifestPromise ||= fetchJsonFb('/soc.json').then((doc) => {
     if (!doc) { socManifestPromise = null; return null; }
     if (populateSiliconTheoryMap(doc)) {
       if (currentMode === 'index') { renderPool(true); if (openDossierId >= 0) openModuleDossier(openDossierId); }
@@ -416,14 +416,14 @@ function ensureSocManifestLoaded() {
 }
 
 function ensureChronicleLoaded() {
-  return (chronicleManifestPromise ||= fetchJsonFb('/chronicle.json', '/data/chronicle.json').then((d) => {
+  return (chronicleManifestPromise ||= fetchJsonFb('/chronicle.json').then((d) => {
     if (!d) chronicleManifestPromise = null;
     return d;
   }));
 }
 
 function ensureHistoryLoaded() {
-  return (historyManifestPromise ||= fetchJsonFb('/history.json', '/data/history.json').then((d) => {
+  return (historyManifestPromise ||= fetchJsonFb('/history.json').then((d) => {
     if (!d) historyManifestPromise = null;
     return d;
   }));
@@ -1255,7 +1255,7 @@ function svgEl(tag, attrs = {}) {
 }
 
 function recordEngineLatencySample(dtUs) {
-  searchLatencyHist.push(Math.max(10, Math.min(2000, Math.round(dtUs || 40))));
+  searchLatencyHist.push(Math.round(dtUs));
   if (searchLatencyHist.length > 24) searchLatencyHist.shift();
   if (hudEl?.classList.contains('is-collapsed') || engineVizScheduled) return;
   engineVizScheduled = true;
@@ -1305,8 +1305,8 @@ function populateHeader(edgeInfo) {
   setTxt('stat-pillars', s.pillar_modules != null ? `${fmtNum(s.pillar_modules)} PP · L${s.max_depth ?? '—'}` : `L${s.max_depth ?? '—'}`);
   setTxt('stat-pillars-sub', s.scope_headlines > 0 ? `${fmtNum(s.scope_headlines)} scoped · ${areas}` : s.scoped_modules != null ? `${fmtNum(s.scoped_modules)} scoped · ${areas}` : 'PP-XXXX pillars');
 
-  const { physproof: pp = {}, system = {} } = meta.trust_surface ?? {}, sy = system.scanned ? system : {};
-  const forbidden = pp.forbidden_total + sy.forbidden_total, pill = el('st-ratchet-pill');
+  const { physproof, system } = meta.trust_surface ?? {}, pp = physproof ?? {}, sy = system?.scanned ? system : {};
+  const forbidden = (pp.forbidden_total ?? NaN) + (sy.forbidden_total ?? NaN), pill = el('st-ratchet-pill');
   if (pill) { pill.textContent = `${forbidden >= 0 ? forbidden : '—'} FORBIDDEN HOOKS`; pill.className = `pill ${forbidden === 0 ? 'c-pure' : 'c-sorry'}`; }
   const hooks = (x) => `${fmtNum(x.implemented_by)} impl_by · ${fmtNum(x.csimp)} csimp · ${fmtNum(x.extern)} @[extern] · ${fmtNum(x.unsafe)} unsafe · ${fmtNum(x.skip_kernel_tc)} skipKernelTC · ${fmtNum(x.trusted_arith)} trustedArith`;
   setTxt('st-pp-line', `${hooks(pp)} · ${fmtNum(pp.native_decide_hits)}/${fmtNum(pp.native_decide_ceiling)} pinned !ND · ${fmtNum(pp.unused_physics_hyp)} unusedPhysHyp`);
@@ -1516,7 +1516,7 @@ function ensureTelemetryUiLoaded() {
     el, fmtNum, fmtDateClock, fmtLocalYmdHm, fmtFullLocalUtc, fmtAgo, getLocalTzShort, rootWsUrl, isPageVisible,
     applyFreshGlow, stampFreshBatch, loadLogWasmFactory, assetUrl, ensureLiveUiLoaded, switchView,
     getCurrentMode: () => currentMode, setSharedSparkWasm: (st) => { sharedSparkWasm = st; },
-    onSparkWasmReady: () => liveUi?.onSparkWasmReady?.(),
+    onSparkWasmReady: () => liveUi?.onSparkWasmReady?.(), getMeta: () => meta,
     onBuildSnapshot: (b) => ensureLiveUiLoaded().then((lui) => lui?.scheduleBuildTelemetryRender(b, false)),
     onBuildDelta: (d) => ensureLiveUiLoaded().then((lui) => lui?.applyBuildDelta(d, false)),
     setAgentsOpen: (open) => setAgentsOpenRef(open),
@@ -1648,6 +1648,7 @@ async function ensureKernelDrawer(openState, autoProof = null) {
     kernelVerifier = mod.createKernelVerifier({ listEl: kernelListEl, resultEl: kernelResultEl, statusEl: kernelStatusEl, domainGroupEl: el('kernel-domain-group'), verifyAllBtn: el('kernel-verify-all'), searchInput: el('kernel-search'), sortSelect: el('kernel-sort'), collapseAllBtn: el('kernel-collapse-all'), onOpenSource: openLeanViewer, manifestPromise: ensureProofsManifestLoaded() });
   }
   const mf = await kernelVerifier.loadManifest();
+  if (!mf) return;
   setProofMap(mf.proofs);
   if (req !== kernelReqSeq || kernelDrawerEl.hidden) return;
   if (autoProof) {
@@ -1659,21 +1660,24 @@ async function ensureKernelDrawer(openState, autoProof = null) {
 }
 
 function ensureGraphMounted() {
-  if (graphController) return Promise.resolve(graphController);
-  if (graphMountPromise) return graphMountPromise;
+  if (graphController?.complete) return Promise.resolve(graphController);
+  if (graphMountPromise) return graphMountPromise.then(ensureGraphMounted);
   graphMountPromise = (async () => {
     try {
-      try { await Promise.allSettled([ensureProofsManifestLoaded(), ensureSocManifestLoaded()]); } catch (_) {}
+      const tags = ensureTagsManifestLoaded(), lists = await Promise.all([ensureProofsManifestLoaded(), ensureSocManifestLoaded(), graphController && tags]);
+      if (graphController && !lists.every(Boolean)) return graphController;
+      graphController?.destroy?.(); graphController = null;
       const { mountGraphBlueprinter } = await import(assetUrl('/graph.js'));
       const gc = await mountGraphBlueprinter({
         canvas: graphCanvasEl, overlayCanvas: graphOverlayEl, statusEl: graphStatusEl, inspectorEl: graphInspectorEl,
-        rows, meta, getMeta: () => meta, proofMap, siliconMap: siliconTheoryMap, tagsDocPromise: ensureTagsManifestLoaded(),
+        rows, meta, getMeta: () => meta, proofMap, siliconMap: siliconTheoryMap, tagsDocPromise: tags,
         loadChronicle: ensureChronicleLoaded, onVerifyModule: (p) => ensureKernelDrawer(true, p),
         onOpenSilicon: (b) => openSiliconView(b, 'block'), onOpenRiscv: () => switchView('riscv'),
         onOpenDossier: openModuleDossier, onOpenSource: openLeanViewer, onOpenLiveFeed: () => toggleLive(true, 'main'),
         onRenderDossier: (id, h) => ensureDossierUiLoaded().then((ui) => ui.renderModuleDossier(id, h)), onOpenInIndex: openInIndex,
       });
       graphController = gc;
+      gc.complete = lists[0] && lists[1] && (await tags);
       const ms = liveUi?.getMainSession?.() || bakedLiveSessions?.main || null;
       if (ms) gc.updateStreamSession(ms);
       if (liveActiveByMod.size) gc.ingestActiveModules?.([...liveActiveByMod.values()]);
@@ -1776,7 +1780,7 @@ async function ensureLabMounted(initialTab = null) {
       onOpenInIndex: openInIndex,
       onOpenInGraph: () => { switchView('graph'); setTimeout(() => document.querySelector('[data-lens="empirical"]')?.click(), 120); },
     });
-    if (pendingLabTab && pendingLabTab !== tabAtMount) labController.setLabTab?.(pendingLabTab);
+    if (pendingLabTab && pendingLabTab !== tabAtMount) labController?.setLabTab?.(pendingLabTab);
     labController?.setPaused?.(currentMode !== 'lab');
     ensureFramesLoaded('lab');
   } catch (err) { labViewEl.textContent = `LAB ERR: ${err.message || err}`; } finally { labLoading = false; }
@@ -2019,7 +2023,7 @@ function wireEvents() {
     wireCopyBtn(agCopyMcpUrlBtn, 'https://mcp.physproof.thisness.us/');
     wireCopyBtn(agCopyMcpJsonBtn, JSON.stringify({ mcpServers: { physproof: { url: 'https://mcp.physproof.thisness.us/' } } }, null, 2));
     wireCopyBtn(agCopyMdCurlBtn, 'curl -H "Accept: text/markdown" https://physproof.thisness.us/');
-    agTestMcpBtn && agMcpTestOutEl && agTestMcpBtn.addEventListener('click', () => ensureToolbarLoaded().then(() => toolbarMod?.runLiveMcpTest?.({ btn: agTestMcpBtn, outEl: agMcpTestOutEl, fmtNum, onAfter: () => ensureTelemetryUiLoaded().then((ui) => ui?.hydrateAgentsPop(true)) })));
+    onClick(agMcpTestOutEl && agTestMcpBtn, () => ensureToolbarLoaded().then(() => toolbarMod?.runLiveMcpTest?.({ btn: agTestMcpBtn, outEl: agMcpTestOutEl, fmtNum, meta, onAfter: () => ensureTelemetryUiLoaded().then((ui) => ui?.hydrateAgentsPop(true)) })));
     document.addEventListener('click', (e) => { if (!agentsPop.hidden && !e.target.closest('#agents-pop,#agents-toggle,#ftr-agents-btn')) setAgentsOpen(false); });
   }
   document.addEventListener('visibilitychange', () => { if (isPageVisible() && indexLiveDirty) requestAnimationFrame(flushIndexLiveRefresh); });

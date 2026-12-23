@@ -1,11 +1,19 @@
 // PhysProof Live — Lazy Forever Cloudflare & Browser Telemetry Observatory
 // Loaded strictly on demand via import(assetUrl('/telemetry_ui.js')) when #telemetry or #agents-pop opens.
 
-const [{ loadUiWasm, uiHistogramEdges, uiHistogramLinear }, { createTelIcon, createGeoFlagPair, iconForFormFactor, iconForOs }, { stackSlices }] = await Promise.all([
+const [{ loadUiWasm, uiHistogramEdges, uiHistogramLinear }, { createTelIcon, createGeoFlagPair, iconForFormFactor, iconForOs }, { stackSlices }, { MISSING, add, fig, fixed, has, percentOf, plain, ratioOf, sumOf }] = await Promise.all([
   import(`./ui_wasm.js${new URL(import.meta.url).search}`),
   import(`./tel_icons.js${new URL(import.meta.url).search}`),
   import(`./index_toolbar.js${new URL(import.meta.url).search}`),
+  import(`./figures.js${new URL(import.meta.url).search}`),
 ]);
+
+const wholePct = fixed(0, '%');
+/** How many values lie in these bins. Without any measured value there is no 0 to show. */
+const inBins = (hist, ...bins) => fig(hist.valid ? bins.reduce((sum, i) => sum + (hist.counts[i] ?? 0), 0) : undefined);
+const physicalPx = (size, dpr) => fig(has(size, dpr) ? size * dpr : undefined, fixed(0));
+// The browser rounds its clock, so a short search can measure as 0.
+const searchTime = (us) => fig(us, (n) => (n === 0 ? '<100µs' : `${n}µs`));
 
 const TEL_KIND_NUM = { boot: 0, resize: 1, gpu: 2, vitals: 3, heartbeat: 4, leave: 5, agent_req: 6 };
 const TEL_ROW_H = 24;
@@ -251,15 +259,15 @@ export function createTelemetryUi(ctx) {
     }
     if (telBotBadgeEl) {
       if (isHuman) {
-        telBotBadgeEl.textContent = `${fmtNum(agentCount)} agent · ${fmtNum(genericBotCount)} bot filtered`;
+        telBotBadgeEl.textContent = `${fig(agentCount)} agent · ${fig(genericBotCount)} bot filtered`;
       } else if (isAgents) {
-        telBotBadgeEl.textContent = `${fmtNum(agentCount)} AI agent${agentCount === 1 ? '' : 's'} · ${fmtNum(allCount)} total`;
+        telBotBadgeEl.textContent = `${fig(agentCount)} AI agent${agentCount === 1 ? '' : 's'} · ${fig(allCount)} total`;
       } else if (isBots) {
-        telBotBadgeEl.textContent = `${fmtNum(genericBotCount)} automated bot${genericBotCount === 1 ? '' : 's'} · ${fmtNum(allCount)} total`;
+        telBotBadgeEl.textContent = `${fig(genericBotCount)} automated bot${genericBotCount === 1 ? '' : 's'} · ${fig(allCount)} total`;
       } else {
-        telBotBadgeEl.textContent = `${fmtNum(allCount)} total · ${fmtNum(agentCount)} agent · ${fmtNum(genericBotCount)} bot`;
+        telBotBadgeEl.textContent = `${fig(allCount)} total · ${fig(agentCount)} agent · ${fig(genericBotCount)} bot`;
       }
-      telBotBadgeEl.title = `${fmtNum(humanCount)} human · ${fmtNum(agentCount)} AI agent · ${fmtNum(genericBotCount)} automated/headless bot sessions`;
+      telBotBadgeEl.title = `${fig(humanCount)} human · ${fig(agentCount)} AI agent · ${fig(genericBotCount)} automated/headless bot sessions`;
     }
   }
 
@@ -272,22 +280,20 @@ export function createTelemetryUi(ctx) {
     agentBreakPairs,
     effectiveCohort = 'human'
   ) {
-    const denom = Math.max(1, humanCount + agentCount + botCount);
-    const hPct = Math.round((100 * humanCount) / denom);
-    const aPct = Math.round((100 * agentCount) / denom);
-    const bPct = Math.max(0, 100 - hPct - aPct);
+    const sessions = add(humanCount, agentCount, botCount);
+    const [hPct, aPct, bPct] = [humanCount, agentCount, botCount].map((n) => percentOf(n, sessions));
     const rmH = el('rm-human');
     const rmA = el('rm-agent');
     const rmB = el('rm-bot');
-    if (rmH) rmH.style.width = `${hPct}%`;
-    if (rmA) rmA.style.width = `${aPct}%`;
-    if (rmB) rmB.style.width = `${bPct}%`;
+    if (rmH) rmH.style.width = `${hPct ?? 0}%`;
+    if (rmA) rmA.style.width = `${aPct ?? 0}%`;
+    if (rmB) rmB.style.width = `${bPct ?? 0}%`;
 
     if (radarMixPillEl) {
-      radarMixPillEl.textContent = `${fmtNum(agentCount)} AI AGENT${agentCount === 1 ? '' : 'S'} · ${fmtNum(botCount)} BOT${botCount === 1 ? '' : 'S'}`;
+      radarMixPillEl.textContent = `${fig(agentCount)} AI AGENT${agentCount === 1 ? '' : 'S'} · ${fig(botCount)} BOT${botCount === 1 ? '' : 'S'}`;
     }
     if (radarMixLegendEl) {
-      radarMixLegendEl.textContent = `${fmtNum(humanCount)} human (${hPct}%) · ${fmtNum(agentCount)} AI agents (${aPct}%) · ${fmtNum(botCount)} bots (${bPct}%)`;
+      radarMixLegendEl.textContent = `${fig(humanCount)} human (${fig(hPct, wholePct)}) · ${fig(agentCount)} AI agents (${fig(aPct, wholePct)}) · ${fig(botCount)} bots (${fig(bPct, wholePct)})`;
     }
 
     const nonHuman = allArr.filter((s) => getSessionActorClass(s) !== 'human');
@@ -473,10 +479,16 @@ export function createTelemetryUi(ctx) {
     selfVpEl.textContent = `this window: ${window.innerWidth}×${window.innerHeight} @${dpr}x (${Math.round(window.innerWidth * dpr)}×${Math.round(window.innerHeight * dpr)}px)`;
   }
 
-  function updateTelSinceLabel() {
-    if (!telSinceEl) return;
+  // How many events there are. Undefined until the server or the log has said so.
+  function countTelEvents() {
     const loaded = telLogStore ? telLogStore.count() : telFallbackEvents.length;
-    const total = Math.max(totalTelEvents, loaded);
+    return totalTelEvents > 0 ? Math.max(totalTelEvents, loaded) : telHydratedAll ? loaded : undefined;
+  }
+
+  function updateTelSinceLabel() {
+    const total = countTelEvents();
+    if (!telSinceEl || total === undefined) return;
+    const loaded = telLogStore ? telLogStore.count() : telFallbackEvents.length;
     const since = firstTelTs ? `${fmtLocalYmdHm(firstTelTs)} ${getLocalTzShort()}` : 'beginning';
     if (telHydrating && loaded < total) {
       telSinceEl.textContent = `(syncing ${fmtNum(loaded)}/${fmtNum(total)} since ${since}…)`;
@@ -627,15 +639,15 @@ export function createTelemetryUi(ctx) {
             const r = await fetch(`/?log=sessions&limit=500&offset=${sOffset}`, { signal });
             if (!r.ok) break;
             const page = await r.json();
-            const sRows = Array.isArray(page.sessions) ? page.sessions : [];
-            for (const s of sRows) sessionsMap.set(s.sid, s);
-            if (sRows.length) scheduleTelemetryTablesRender();
-            sOffset += sRows.length;
-            if (!page.has_more || !sRows.length) {
+            if (!Array.isArray(page.sessions)) break;
+            for (const s of page.sessions) sessionsMap.set(s.sid, s);
+            sOffset += page.sessions.length;
+            if (!page.has_more || !page.sessions.length) {
               telSessionsHydrated = true;
               telHasMoreSessions = false;
-              break;
             }
+            scheduleTelemetryTablesRender();
+            if (telSessionsHydrated) break;
             await new Promise((res) => setTimeout(res, 16));
           }
         }
@@ -652,12 +664,12 @@ export function createTelemetryUi(ctx) {
           if (page.first_seq) firstTelSeq = page.first_seq;
           if (page.first_ts && (firstTelTs === 0 || page.first_ts < firstTelTs)) firstTelTs = page.first_ts;
           if (page.total_events) totalTelEvents = Math.max(totalTelEvents, page.total_events);
-          const evs = Array.isArray(page.events) ? page.events : [];
-          if (!evs.length) {
+          if (!Array.isArray(page.events)) break;
+          if (!page.events.length) {
             telHydratedAll = true;
             break;
           }
-          const added = ingestTelBatch(evs);
+          const added = ingestTelBatch(page.events);
           telPages++;
           if (added > 0) {
             telPendingAdded += added;
@@ -790,6 +802,7 @@ export function createTelemetryUi(ctx) {
       qBoot,
       effectiveCohort,
       totalEventsCount,
+      totalAllSessions,
     } = info;
     const W = 120;
     const H = 28;
@@ -864,7 +877,6 @@ export function createTelemetryUi(ctx) {
     // 3. AI AGENTS — top actor-mix stacked ribbon + top-6 AI agent family histogram
     {
       const svg = makeBaseSvg(false);
-      const totAll = Math.max(1, humanCount + agentCount + botCount);
       const segs = [
         [humanCount, 'hsvg-bar-pure'],
         [agentCount, 'hsvg-bar-neon'],
@@ -887,10 +899,10 @@ export function createTelemetryUi(ctx) {
           class: i === 0 ? 'hsvg-bar-neon' : i === 1 ? 'hsvg-bar-live' : 'hsvg-bar-pillar',
         }));
       }
-      const agPct = Math.round((100 * agentCount) / totAll);
+      const agPct = fig(percentOf(agentCount, add(humanCount, agentCount, botCount)), wholePct);
       const topName = topA[0] ? String(topA[0][0]).replace(/\s*\([^)]*\)/, '').slice(0, 12) : 'listening';
-      const tip = `Mix: ${humanCount} human · ${agentCount} AI agents (${agPct}%) · ${botCount} bots${topA.length ? ` | Top: ${topA.slice(0, 3).map(([k, v]) => `${k} (${v})`).join(', ')}` : ''}`;
-      mountTelViz('tel-viz-agents', svg, `${agPct}% agt · #1 ${topName}`, hudTelAgentsBtn, tip);
+      const tip = `Mix: ${fig(humanCount)} human · ${fig(agentCount)} AI agents (${agPct}) · ${fig(botCount)} bots${topA.length ? ` | Top: ${topA.slice(0, 3).map(([k, v]) => `${k} (${plain(v)})`).join(', ')}` : ''}`;
+      mountTelViz('tel-viz-agents', svg, `${agPct} agt · #1 ${topName}`, hudTelAgentsBtn, tip);
     }
 
     // 4. EVENTS — event-kind mix ribbon + 12-bin temporal burst histogram (or session event-count log histogram)
@@ -933,9 +945,9 @@ export function createTelemetryUi(ctx) {
         }));
       }
       const activeKinds = kindSegs.filter((x) => x[0] > 0).length;
-      const avgPerSess = allArr.length > 0 ? Math.round(totalEventsCount / allArr.length) : 0;
+      const avgPerSess = ratioOf(totalEventsCount, totalAllSessions);
       const tip = `Kinds in window: boot ${kindCounts.boot} · vitals ${kindCounts.vitals} · gpu ${kindCounts.gpu} · resize ${kindCounts.resize} · agent ${kindCounts.agent_req} · leave ${kindCounts.leave}`;
-      mountTelViz('tel-viz-events', svg, `${avgPerSess}/sess · ${activeKinds || 1} kinds`, hudTelEventsBtn, tip);
+      mountTelViz('tel-viz-events', svg, `${fig(avgPerSess, fixed(0))}/sess · ${activeKinds} kinds`, hudTelEventsBtn, tip);
     }
 
     // 5. MED TTFB — 10-bin log-scale latency histogram + p50/p95 needles
@@ -981,9 +993,9 @@ export function createTelemetryUi(ctx) {
       const x50 = edgePosX(qBoot.p50, BOOT_EDGES, W);
       if (xSla > 0) svg.appendChild(svgEl('line', { x1: xSla.toFixed(1), y1: 0.5, x2: xSla.toFixed(1), y2: H - 1, class: 'hsvg-cursor-sla' }));
       if (x50 > 0) svg.appendChild(svgEl('line', { x1: x50.toFixed(1), y1: 0.5, x2: x50.toFixed(1), y2: H - 1, class: 'hsvg-cursor-p50' }));
-      const under20 = bootHist.valid > 0 ? Math.round((100 * (bootHist.counts[0] + bootHist.counts[1])) / bootHist.valid) : 0;
-      const cap = qBoot.p95 ? `p95 ${qBoot.p95.toFixed(0)}ms · ${under20}% ≤20ms` : `${bootHist.valid} samples`;
-      const tip = qBoot.p50 ? `p50 ${qBoot.p50.toFixed(1)}ms · p95 ${qBoot.p95.toFixed(1)}ms · ${under20}% ≤20ms SLA (log.wasm)` : 'Awaiting cold boot samples';
+      const under20 = fig(percentOf(bootHist.counts[0] + bootHist.counts[1], bootHist.valid), wholePct);
+      const cap = qBoot.p95 ? `p95 ${qBoot.p95.toFixed(0)}ms · ${under20} ≤20ms` : `${bootHist.valid} samples`;
+      const tip = qBoot.p50 ? `p50 ${qBoot.p50.toFixed(1)}ms · p95 ${qBoot.p95.toFixed(1)}ms · ${under20} ≤20ms SLA (log.wasm)` : 'Awaiting cold boot samples';
       mountTelViz('tel-viz-boot', svg, cap, hudTelBootBtn, tip);
     }
 
@@ -999,7 +1011,6 @@ export function createTelemetryUi(ctx) {
     }
     {
       const svg = makeBaseSvg(false);
-      const pTot = Math.max(1, cH3 + cH2 + cH1);
       const pSegs = [
         [cH3, 'hsvg-bar-pure', 'H3'],
         [cH2, 'hsvg-bar-h2', 'H2'],
@@ -1015,7 +1026,7 @@ export function createTelemetryUi(ctx) {
         const bw = +(slotW - 8).toFixed(1);
         svg.appendChild(svgEl('rect', { x, y: H - 1 - bh, width: bw, height: bh, class: val > 0 ? cls : 'hsvg-bar-muted' }));
       }
-      const tip = `HTTP/3 QUIC: ${cH3} (${Math.round((100 * cH3) / pTot)}%) · HTTP/2: ${cH2} · HTTP/1.x: ${cH1}`;
+      const tip = `HTTP/3 QUIC: ${cH3} (${fig(percentOf(cH3, cH3 + cH2 + cH1), wholePct)}) · HTTP/2: ${cH2} · HTTP/1.x: ${cH1}`;
       mountTelViz('tel-viz-h3', svg, `H3 ${cH3} · H2 ${cH2} · H1 ${cH1}`, hudTelH3Btn, tip, ['H3', 'H2', 'H1']);
     }
 
@@ -1078,10 +1089,8 @@ export function createTelemetryUi(ctx) {
           class: c > 0 ? hzCls[i] : 'hsvg-bar-muted',
         }));
       }
-      const c240 = hzHist.counts[4];
-      const c120 = hzHist.counts[2] + hzHist.counts[3];
-      const tip = HZ_LABELS.map((l, i) => `${l}: ${hzHist.counts[i]}`).join(' · ');
-      mountTelViz('tel-viz-hz', svg, `${c240} @240 · ${c120} @120Hz`, hudTelHzBtn, tip);
+      const tip = HZ_LABELS.map((l, i) => `${l}: ${inBins(hzHist, i)}`).join(' · ');
+      mountTelViz('tel-viz-hz', svg, `${inBins(hzHist, 4)} @240 · ${inBins(hzHist, 2, 3)} @120Hz`, hudTelHzBtn, tip);
     }
 
     if (telChartsOpen) {
@@ -1218,8 +1227,7 @@ export function createTelemetryUi(ctx) {
 
     // Card 3: Refresh Rate + GPU / HTTP/3 Capability Bars
     {
-      const c240 = hzHist.counts[4] || 0;
-      const { card, ro } = makeCard('DISPLAY HZ · GPU · TRANSPORT', `${c240} @240Hz · ${gpuCounts[0]} +SG`, 'tel.chart.hz');
+      const { card, ro } = makeCard('DISPLAY HZ · GPU · TRANSPORT', `${inBins(hzHist, 4)} @240Hz · ${gpuCounts[0]} +SG`, 'tel.chart.hz');
       const W = 280;
       const H = 96;
       const padB = 16;
@@ -1403,8 +1411,8 @@ export function createTelemetryUi(ctx) {
       tdVp.title = eps.length ? `Edge endpoints: ${eps.join(', ')}` : `Edge endpoint: ${s.path || '/'}`;
     } else {
       tdVp.className = s.live ? 'vp-flash' : '';
-      tdVp.textContent = `${s.vw}×${s.vh} @${s.dpr}x`;
-      tdVp.title = `Physical: ${Math.round(s.vw * s.dpr)}×${Math.round(s.vh * s.dpr)}px | Resizes: ${s.resize_count}`;
+      tdVp.textContent = `${plain(s.vw)}×${plain(s.vh)} @${plain(s.dpr)}x`;
+      tdVp.title = `Physical: ${physicalPx(s.vw, s.dpr)}×${physicalPx(s.vh, s.dpr)}px | Resizes: ${plain(s.resize_count)}`;
     }
 
     const tdHz = document.createElement('td');
@@ -1459,13 +1467,13 @@ export function createTelemetryUi(ctx) {
       city: s.detail?.edge?.city,
     });
     if (edgeFlags) edgeWrap.appendChild(edgeFlags);
-    edgeWrap.appendChild(document.createTextNode(`${s.colo} · ${s.country} · ${s.http_proto}`));
+    edgeWrap.appendChild(document.createTextNode([s.colo, s.country, s.http_proto].map((text) => text || MISSING).join(' · ')));
     tdEdge.appendChild(edgeWrap);
 
     const tdPerf = document.createElement('td');
     tdPerf.className = 'num';
     tdPerf.textContent = isEdgeOnly
-      ? `${fmtNum(s.event_count)} req`
+      ? `${fig(s.event_count)} req`
       : `${s.cold_boot_ms ? s.cold_boot_ms.toFixed(1) + 'ms' : '—'} / ${s.ttfb_ms ? s.ttfb_ms.toFixed(0) + 'ms' : '—'}`;
 
     tr.append(tdState, tdVp, tdHz, tdForm, tdBrowser, tdOs, tdGpu, tdEdge, tdPerf);
@@ -1568,16 +1576,21 @@ export function createTelemetryUi(ctx) {
             ? lastTelSnapshot?.bot_breakdowns || null
             : lastTelSnapshot?.breakdowns || null;
     const useSnapTotals = Boolean(telHasMoreSessions && snapCohortTotals);
-    const totalAgentSessions = Math.max(agentArr.length, Number(snapAllTotals?.agent_sessions) || 0);
-    const totalGenericBots = Math.max(
-      botArr.length,
-      Number(
-        snapAllTotals?.generic_bot_sessions ??
-          Math.max(0, (Number(snapAllTotals?.bot_sessions) || 0) - totalAgentSessions)
-      )
+    // Before the first totals nobody has counted anything yet, so there is no 0 to show.
+    const counted = Boolean(snapAllTotals) || allArr.length > 0;
+    // The server knows how many sessions there are. Its number missing, the loaded ones are the total only once all are loaded.
+    const totalOf = (list, told) => (Number.isFinite(told) ? Math.max(list.length, told) : telHasMoreSessions ? undefined : list.length);
+    const totalAgentSessions = totalOf(agentArr, snapAllTotals?.agent_sessions);
+    const totalGenericBots = totalOf(
+      botArr,
+      snapAllTotals?.generic_bot_sessions ?? (has(snapAllTotals?.bot_sessions, totalAgentSessions) ? snapAllTotals.bot_sessions - totalAgentSessions : undefined)
     );
-    const totalAllSessions = Math.max(allArr.length, Number(snapAllTotals?.total_sessions) || 0);
-    const totalHumanSessions = Math.max(humanArr.length, Number(lastTelSnapshot?.human_totals?.total_sessions) || 0);
+    const totalAllSessions = totalOf(allArr, snapAllTotals?.total_sessions);
+    const totalHumanSessions = totalOf(humanArr, lastTelSnapshot?.human_totals?.total_sessions);
+    if (!counted) {
+      syncTelCohortUi(effectiveCohort);
+      return;
+    }
     syncTelCohortUi(effectiveCohort, totalHumanSessions, totalAgentSessions, totalGenericBots, totalAllSessions);
     const snapAgentPairs = Array.isArray(lastTelSnapshot?.agent_breakdowns?.agents)
       ? lastTelSnapshot.agent_breakdowns.agents.map((x) => [x.label, x.count])
@@ -1591,16 +1604,12 @@ export function createTelemetryUi(ctx) {
       snapAgentPairs,
       effectiveCohort
     );
-    if (el('t-agents')) el('t-agents').textContent = fmtNum(totalAgentSessions);
-    if (el('t-agents-sub')) el('t-agents-sub').textContent = `${fmtNum(totalGenericBots)}b · ${fmtNum(totalHumanSessions)}h`;
+    if (el('t-agents')) el('t-agents').textContent = fig(totalAgentSessions);
+    if (el('t-agents-sub')) el('t-agents-sub').textContent = `${fig(totalGenericBots)}b · ${fig(totalHumanSessions)}h`;
 
-    const active = useSnapTotals
-      ? Number(snapCohortTotals.active_sessions) || 0
-      : arr.filter((s) => s.live).length;
-    const shownSessions = useSnapTotals
-      ? Number(snapCohortTotals.total_sessions) || arr.length
-      : arr.length;
-    const total = arr.length || 1;
+    const active = useSnapTotals ? snapCohortTotals.active_sessions : arr.filter((s) => s.live).length;
+    const shownSessions = useSnapTotals ? snapCohortTotals.total_sessions : arr.length;
+    const shareText = (told, test) => fig(useSnapTotals ? told : percentOf(arr.filter(test).length, arr.length), wholePct);
     const calcQ = (vals) => {
       if (telLogStore) return telLogStore.quantiles(vals);
       const c = vals.filter((v) => v > 0).sort((a, b) => a - b);
@@ -1609,10 +1618,10 @@ export function createTelemetryUi(ctx) {
       return { p50, p95 };
     };
 
-    el('t-active').textContent = String(active);
-    el('t-sessions').textContent = fmtNum(shownSessions);
-    el('t-sessions').title = `${fmtNum(totalHumanSessions)} human · ${fmtNum(totalAgentSessions)} AI agent · ${fmtNum(totalGenericBots)} bot (${effectiveCohort.toUpperCase()} cohort)`;
-    el('t-events').textContent = fmtNum(Math.max(totalTelEvents, telLogStore ? telLogStore.count() : telFallbackEvents.length));
+    el('t-active').textContent = fig(active);
+    el('t-sessions').textContent = fig(shownSessions);
+    el('t-sessions').title = `${fig(totalHumanSessions)} human · ${fig(totalAgentSessions)} AI agent · ${fig(totalGenericBots)} bot (${effectiveCohort.toUpperCase()} cohort)`;
+    el('t-events').textContent = fig(countTelEvents());
 
     const qTtfb = useSnapTotals
       ? { p50: Number(snapCohortTotals.median_ttfb_ms) || 0, p95: Number(snapCohortTotals.p95_ttfb_ms) || 0 }
@@ -1622,22 +1631,16 @@ export function createTelemetryUi(ctx) {
       : calcQ(arr.map((s) => s.cold_boot_ms));
     lastFieldBootQ = qBoot;
     el('t-ttfb').textContent = qTtfb.p50 ? `${qTtfb.p50.toFixed(1)}ms` : '—';
-    el('t-ttfb').title = qTtfb.p95 ? `p50 ${qTtfb.p50.toFixed(1)}ms · p95 ${qTtfb.p95.toFixed(1)}ms (log.wasm)` : '';
+    el('t-ttfb').title = qTtfb.p95 ? `p50 ${fig(qTtfb.p50 || undefined, fixed(1, 'ms'))} · p95 ${qTtfb.p95.toFixed(1)}ms (log.wasm)` : '';
     el('t-boot').textContent = qBoot.p50 ? `${qBoot.p50.toFixed(1)}ms` : '—';
     const localWasmMs = ctx.getEngineStats?.()?.wasmComputeMs || 0;
     el('t-boot').title = qBoot.p95
-      ? `Full load (field): p50 ${qBoot.p50.toFixed(1)}ms · p95 ${qBoot.p95.toFixed(1)}ms | Client Wasm compute: ${localWasmMs > 0 ? `${localWasmMs.toFixed(1)}ms` : '—'}`
+      ? `Full load (field): p50 ${fig(qBoot.p50 || undefined, fixed(1, 'ms'))} · p95 ${qBoot.p95.toFixed(1)}ms | Client Wasm compute: ${localWasmMs > 0 ? `${localWasmMs.toFixed(1)}ms` : '—'}`
       : '';
     renderWasmDiagnostics();
-    el('t-h3').textContent = useSnapTotals
-      ? `${Number(snapCohortTotals.http3_pct) || 0}%`
-      : `${arr.length ? Math.round((100 * arr.filter((s) => s.http_proto === 'HTTP/3').length) / total) : 0}%`;
-    el('t-webgpu').textContent = useSnapTotals
-      ? `${Number(snapCohortTotals.webgpu_pct) || 0}%`
-      : `${arr.length ? Math.round((100 * arr.filter((s) => s.webgpu).length) / total) : 0}%`;
-    el('t-hz').textContent = useSnapTotals
-      ? `${Number(snapCohortTotals.high_hz_pct) || 0}%`
-      : `${arr.length ? Math.round((100 * arr.filter((s) => s.hz >= 100).length) / total) : 0}%`;
+    el('t-h3').textContent = shareText(snapCohortTotals?.http3_pct, (s) => s.http_proto === 'HTTP/3');
+    el('t-webgpu').textContent = shareText(snapCohortTotals?.webgpu_pct, (s) => s.webgpu);
+    el('t-hz').textContent = shareText(snapCohortTotals?.high_hz_pct, (s) => s.hz >= 100);
 
     const agentChartPairs = snapAgentPairs && snapAgentPairs.length
       ? snapAgentPairs
@@ -1659,7 +1662,8 @@ export function createTelemetryUi(ctx) {
       qTtfb,
       qBoot,
       effectiveCohort,
-      totalEventsCount: Math.max(totalTelEvents, telLogStore ? telLogStore.count() : telFallbackEvents.length),
+      totalEventsCount: countTelEvents(),
+      totalAllSessions,
     });
 
     let displayArr = arr;
@@ -1853,7 +1857,7 @@ export function createTelemetryUi(ctx) {
         l.title = lbl;
         const c = document.createElement('span');
         c.className = 'tel-bar-cnt';
-        c.textContent = String(cnt);
+        c.textContent = plain(cnt);
         row.append(l, c);
         div.appendChild(row);
       }
@@ -1864,7 +1868,7 @@ export function createTelemetryUi(ctx) {
 
   function renderInspector(session) {
     if (!session) return;
-    inspSidEl.textContent = `sid:${session.sid} (${session.event_count} ev)`;
+    inspSidEl.textContent = `sid:${session.sid} (${plain(session.event_count)} ev)`;
     const c = session.detail?.client || {};
     const e = session.detail?.edge || {};
     const actorClass = getSessionActorClass(session);
@@ -1908,11 +1912,11 @@ export function createTelemetryUi(ctx) {
       [
         'LIVE VIEWPORT & DISPLAY',
         [
-          ['CSS Viewport', `${c.vw || session.vw} × ${c.vh || session.vh} px (resizes: ${session.resize_count})`],
-          ['Physical Pixels', `${c.physW || Math.round(session.vw * session.dpr)} × ${c.physH || Math.round(session.vh * session.dpr)} px (DPR ${c.dpr || session.dpr})`],
+          ['CSS Viewport', `${plain(c.vw || session.vw)} × ${plain(c.vh || session.vh)} px (resizes: ${plain(session.resize_count)})`],
+          ['Physical Pixels', `${c.physW || physicalPx(session.vw, session.dpr)} × ${c.physH || physicalPx(session.vh, session.dpr)} px (DPR ${plain(c.dpr || session.dpr)})`],
           ['Outer Window', `${c.outerW || '—'} × ${c.outerH || '—'}`],
           ['Screen / Avail', `${c.screenW || '—'}×${c.screenH || '—'} / ${c.availW || '—'}×${c.availH || '—'}`],
-          ['Visual Viewport', `${c.visualVw || '—'}×${c.visualVh || '—'} (zoom ${c.pinchScale || 1}x)`],
+          ['Visual Viewport', `${c.visualVw || '—'}×${c.visualVh || '—'} (zoom ${c.pinchScale || '—'}x)`],
           ['Refresh Rate', c.hz ? `${c.hz} Hz` : 'measuring…'],
           ['Form Factor', `${c.formFactor || session.form_factor} · ${c.orientation || '—'}`],
           ['Color / HDR', `${c.colorDepth || '—'}-bit · gamut=${c.colorGamut || '—'} · HDR=${c.hdr ? 'yes' : 'no'}`],
@@ -1958,7 +1962,7 @@ export function createTelemetryUi(ctx) {
           ['TTFB / DNS / TLS', `${c.ttfbMs ?? '—'}ms / ${c.dnsMs ?? '—'}ms / ${c.tlsMs ?? '—'}ms`],
           ['Cold Boot / Wasm', `${c.coldBootMs ?? '—'}ms · Wasm=${c.wasmBytes || '—'} B · Search=${c.wasmSearchUs ?? '—'}µs`],
           ['CWV (FCP/LCP/CLS)', `FCP=${c.fcpMs ?? '—'}ms · LCP=${c.lcpMs ?? '—'}ms · CLS=${c.cls ?? '—'} · INP=${c.inpMs ?? '—'}ms`],
-          ['240Hz LoAF / Heap', `LoAFs=${c.loafCount ?? 0} · JS Heap=${c.heapMB ?? '—'} MB · Fonts=${(c.fontsLoaded || []).join(', ') || 'system'}`],
+          ['240Hz LoAF / Heap', `LoAFs=${c.loafCount ?? '—'} · JS Heap=${c.heapMB ?? '—'} MB · Fonts=${(c.fontsLoaded || []).join(', ') || 'system'}`],
         ],
       ],
     ];
@@ -2156,11 +2160,11 @@ export function createTelemetryUi(ctx) {
       }
       telMatchedIndices = out;
     }
-    const allCnt = Math.max(totalTelEvents, loaded);
-    evCountEl.textContent = telSearchQuery
+    const allCnt = countTelEvents();
+    evCountEl.textContent = telSearchQuery && allCnt !== undefined
       ? `${fmtNum(telMatchedIndices.length)} / ${fmtNum(allCnt)}`
-      : fmtNum(allCnt);
-    el('t-events').textContent = fmtNum(allCnt);
+      : fig(allCnt);
+    el('t-events').textContent = fig(allCnt);
     updateTelSinceLabel();
     renderTelEventsWindow();
   }
@@ -2207,9 +2211,9 @@ export function createTelemetryUi(ctx) {
         if (msg.totals?.first_event_ts) firstTelTs = msg.totals.first_event_ts;
         if (msg.totals?.first_event_seq) firstTelSeq = msg.totals.first_event_seq;
         totalTelEvents = Math.max(totalTelEvents, msg.totals?.total_events || 0);
-        telHasMoreSessions = Boolean(msg.has_more_sessions);
+        telHasMoreSessions = msg.has_more_sessions !== false;
         telSessionsHydrated = !telHasMoreSessions;
-        telHydratedAll = !msg.has_more_events;
+        telHydratedAll = msg.has_more_events === false;
         const snapEvents = Array.isArray(msg.events) ? msg.events : [];
         ingestTelBatch(snapEvents);
         if (!telDidInitialGlow && snapEvents.length) {
@@ -2276,11 +2280,11 @@ export function createTelemetryUi(ctx) {
 
   function renderAgentsPopLive(snap) {
     if (!snap || !agPopLiveSummaryEl) return;
-    const h = Number(snap.human_totals?.total_sessions) || 0;
-    const a = Number(snap.agent_totals?.total_sessions ?? snap.totals?.agent_sessions) || 0;
-    const b = Number(snap.bot_totals?.total_sessions ?? snap.totals?.generic_bot_sessions) || 0;
-    const tot = Number(snap.totals?.total_sessions) || h + a + b;
-    agPopLiveSummaryEl.textContent = `LIVE OBSERVED TRAFFIC · ${fmtNum(a)} AI AGENTS · ${fmtNum(b)} BOTS · ${fmtNum(h)} HUMANS (${fmtNum(tot)} TOTAL)`;
+    const h = snap.human_totals?.total_sessions;
+    const a = snap.agent_totals?.total_sessions ?? snap.totals?.agent_sessions;
+    const b = snap.bot_totals?.total_sessions ?? snap.totals?.generic_bot_sessions;
+    const tot = snap.totals?.total_sessions ?? add(h, a, b);
+    agPopLiveSummaryEl.textContent = `LIVE OBSERVED TRAFFIC · ${fig(a)} AI AGENTS · ${fig(b)} BOTS · ${fig(h)} HUMANS (${fig(tot)} TOTAL)`;
     if (agPopLiveChipsEl) {
       const frag = document.createDocumentFragment();
       const list = Array.isArray(snap.agent_breakdowns?.agents) ? snap.agent_breakdowns.agents : [];
@@ -2292,7 +2296,7 @@ export function createTelemetryUi(ctx) {
         nm.textContent = item.label;
         const cn = document.createElement('span');
         cn.className = 'radar-chip-cnt';
-        cn.textContent = fmtNum(item.count);
+        cn.textContent = fig(item.count);
         btn.append(nm, cn);
         btn.addEventListener('click', () => {
           ctx.setAgentsOpen(false);
@@ -2320,12 +2324,11 @@ export function createTelemetryUi(ctx) {
     } else if (forceRefresh || !agentsPopLoaded) {
       agentsPopLoaded = true;
       fetch('/?log=telemetry-summary')
-        .then((r) => (r.ok ? r.json() : null))
-        .then((doc) => {
-          if (doc) renderAgentsPopLive(doc);
-        })
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+        .then(renderAgentsPopLive)
         .catch(() => {
-          agentsPopLoaded = false;
+          agentsPopLoaded = false; // the next opening asks again
+          if (agPopLiveSummaryEl && !lastTelSnapshot) agPopLiveSummaryEl.textContent = 'LIVE AGENT TELEMETRY · could not be loaded';
         });
     }
   }
@@ -2359,10 +2362,11 @@ export function createTelemetryUi(ctx) {
           if (Array.isArray(m.session_chunks)) sessionChunkCount += m.session_chunks.length;
         }
       } else {
-        chunks = Array.isArray(doc?.chunks) ? doc.chunks : Array.isArray(doc?.archives) ? doc.archives : [];
+        chunks = doc?.chunks ?? doc?.archives;
+        if (!Array.isArray(chunks)) throw new Error('no manifests');
       }
-      const totalEvs = chunks.reduce((a, c) => a + (Number(c.event_count || c.count || 0)), 0);
-      const totalBytes = chunks.reduce((a, c) => a + (Number(c.bytes || c.size || 0)), 0);
+      const totalEvs = sumOf(chunks, (c) => c.event_count ?? c.count);
+      const totalBytes = sumOf(chunks, (c) => c.bytes ?? c.size);
       const chunkSuffix = rollupCount || sessionChunkCount
         ? ` (+${rollupCount} rollups, ${sessionChunkCount} sess)`
         : activeStreams > 0
@@ -2373,8 +2377,8 @@ export function createTelemetryUi(ctx) {
       grid.className = 'tel-arch-grid';
       for (const [k, v, cls] of [
         ['IMMUTABLE R2 CHUNKS', `${fmtNum(chunks.length)} CRC32 NDJSON${chunkSuffix}`, 'c-pure'],
-        ['ARCHIVED EVENTS', totalEvs > 0 ? fmtNum(totalEvs) : `${fmtNum(Math.max(totalTelEvents, telLogStore ? telLogStore.count() : 0))} in DO SQLite`, 'c-live'],
-        ['ARCHIVE PAYLOAD', totalBytes > 0 ? (totalBytes >= 1048576 ? `${(totalBytes / 1048576).toFixed(2)} MB` : `${(totalBytes / 1024).toFixed(1)} KB`) : 'Live hot DO SQLite', ''],
+        ['ARCHIVED EVENTS', totalEvs === 0 ? `${fig(countTelEvents())} in DO SQLite` : fig(totalEvs), 'c-live'],
+        ['ARCHIVE PAYLOAD', totalBytes === 0 ? 'Live hot DO SQLite' : totalBytes >= 1048576 ? `${(totalBytes / 1048576).toFixed(2)} MB` : fig(ratioOf(totalBytes, 1024), fixed(1, ' KB')), ''],
         ['RETENTION POLICY', 'Forever append-only · 0 ring caps · 0 deletes', 'c-pure'],
       ]) {
         const box = document.createElement('div');
@@ -2395,9 +2399,11 @@ export function createTelemetryUi(ctx) {
   function renderWasmDiagnostics() {
     if (!telWasmDiagEl) return;
     const st = ctx.getEngineStats?.() || {};
-    const hist = Array.isArray(st.searchLatencyHist) && st.searchLatencyHist.length ? st.searchLatencyHist : [45];
-    const lastUs = hist[hist.length - 1] || 45;
-    const medUs = [...hist].sort((a, b) => a - b)[Math.floor(hist.length / 2)] || lastUs;
+    const hist = st.searchLatencyHist || [];
+    const lastUs = hist[hist.length - 1];
+    const medUs = [...hist].sort((a, b) => a - b)[Math.floor(hist.length / 2)];
+    const wasmPill = el('tel-wasm-pill');
+    if (wasmPill) wasmPill.textContent = `${fig(ctx.getMeta?.()?.trust_contracts?.repos?.live?.live_actuals?.wasm_cores)} CORES · ZERO GLUE`;
     const cores = [
       ['physproof.wasm', 'Eager (inlined)', 'SIMD128 corpus search, v4 query parser, HUD stats & E×B tally'],
       ['edge.wasm', 'CF Worker Edge', 'SIMD128 AI-agent/bot classifier, scanner firewall, PPLE/PPLG validator & 16-token SSR'],
@@ -2418,15 +2424,15 @@ export function createTelemetryUi(ctx) {
     const kpiRow = document.createElement('div');
     kpiRow.className = 'tel-arch-grid';
     const wasmComputeLabel = st.wasmComputeMs > 0
-      ? `${st.wasmComputeMs.toFixed(1)} ms (${medUs}µs search)`
-      : `${medUs}µs med / ${lastUs}µs last`;
+      ? `${st.wasmComputeMs.toFixed(1)} ms (${searchTime(medUs)} search)`
+      : `${searchTime(medUs)} med / ${searchTime(lastUs)} last`;
     const fieldLoadLabel = lastFieldBootQ && lastFieldBootQ.p50 > 0
       ? `p50 ${lastFieldBootQ.p50.toFixed(1)} ms · p95 ${lastFieldBootQ.p95.toFixed(1)} ms`
       : (st.coldBootMs > 0 ? `${st.coldBootMs.toFixed(1)} ms (local)` : 'awaiting telemetry');
     for (const [k, v, cls] of [
       ['WASM COMPUTE TIME', wasmComputeLabel, 'c-pure'],
       ['FULL LOAD TIME (FIELD)', fieldLoadLabel, 'c-live'],
-      ['PPL3 CORPUS INDEX', st.binBytes ? `${(st.binBytes / 1024).toFixed(0)} KB (${fmtNum(st.modCount || 0)} mod)` : 'Loaded', ''],
+      ['PPL3 CORPUS INDEX', `${fig(ratioOf(st.binBytes || undefined, 1024), fixed(0, ' KB'))} (${fig(st.modCount)} mod)`, ''],
       ['ACTIVE ARCHITECTURE', 'Zero-glue #![no_std] Rust Wasm · Strict CSP', 'c-pure'],
     ]) {
       const box = document.createElement('div');

@@ -7,10 +7,13 @@ import zlib from 'node:zlib';
 
 import { summarizeSimMemory } from '../public/engine_ui.js';
 import { summarizeMetalStatus } from '../public/metal_status.js';
-import { axiomBadge, conveyorStages } from '../public/soc_ui.js';
+import { axiomBadge, conveyorStages, ctMulBadge } from '../public/soc_ui.js';
 import { closeServer, findChromeBinary, launchChrome, openCdpPage } from './helpers/chrome.mjs';
+import { FAKE_SOCKETS, LIVE, SAME_CLOCK } from './helpers/live_messages.mjs';
+import { figuresIn, textsIn, wholeSweep, withOtherFigures } from './helpers/other_files.mjs';
 import { NdjsonBuilder, addGoodTheorem, deepTheorem, forgedArithmetic } from './helpers/proof_files.mjs';
 import { withDatedRecords } from './helpers/status_files.mjs';
+import { RECORD, numbersOf, readView, textOf, unexplained } from './helpers/view_texts.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const PUB = path.join(ROOT, 'public');
@@ -29,14 +32,18 @@ const MIME = {
 };
 
 /**
- * Serves `public/`. `live` maps the paths of files that change between releases to their content (bytes or JSON), cached
- * as on the site, or to null if they fail to load.
+ * Serves `public/`. `live` maps the paths of files that change between releases, and requests such as `?log=builds`, to
+ * their content (bytes or JSON), cached as on the site, or to null if they fail to load.
  */
 function startStaticServer(live = {}) {
+  let pending = 0;
   const srv = http.createServer((req, res) => {
+    pending++;
+    res.on('close', () => pending--);
     const u = new URL(req.url, 'http://127.0.0.1');
-    let p = u.pathname;
-    if (u.searchParams.has('log')) {
+    const [request] = u.search.match(/^\?(log|message)=[\w-]+/) ?? [];
+    let p = [u.search, request].find((name) => live[name] !== undefined) ?? u.pathname;
+    if (request && p === u.pathname) {
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(
         u.searchParams.get('log') === 'status'
@@ -51,7 +58,10 @@ function startStaticServer(live = {}) {
       return;
     }
     if (live[p]) {
-      res.writeHead(200, { 'Content-Type': MIME[path.extname(p)], 'Cache-Control': 'public, max-age=120, stale-while-revalidate=86400' });
+      res.writeHead(200, {
+        'Content-Type': MIME[path.extname(p) || '.json'],
+        'Cache-Control': request ? 'no-store' : 'public, max-age=120, stale-while-revalidate=86400',
+      });
       res.end(Buffer.isBuffer(live[p]) ? live[p] : JSON.stringify(live[p]));
       return;
     }
@@ -71,7 +81,7 @@ function startStaticServer(live = {}) {
     fs.createReadStream(fp).pipe(res);
   });
   return new Promise((resolve) => {
-    srv.listen(0, '127.0.0.1', () => resolve({ srv, port: srv.address().port }));
+    srv.listen(0, '127.0.0.1', () => resolve({ srv, port: srv.address().port, pending: () => pending }));
   });
 }
 
@@ -550,7 +560,442 @@ test('#engine and #soc in Chrome: every figure comes from the status files, or t
   // A theorem without an entry in the axiom audit says so on its card and in the chain table.
   const text = await cdp.evalJs(`document.querySelector('[data-soc-view="chain"]').click(); document.querySelector('#soc-view').textContent`);
   const unaudited = chain.filter(({ theorem }) => !axiomBadge(synced.soc, theorem).audited);
-  assert.equal(text.split('NOT IN AXIOM AUDIT').length - 1, 2 * unaudited.length);
+  const timingMutants = ctMulBadge(synced.soc).text.split('NOT IN AXIOM AUDIT').length - 1;
+  assert.equal(text.split('NOT IN AXIOM AUDIT').length - 1, 2 * unaudited.length + timingMutants);
+});
+
+test('#lab/crypto in Chrome: an empty field gives a dash, not the result for some other value', async (t) => {
+  const chromeBin = findChromeBinary();
+  if (!chromeBin) {
+    t.skip('No local Chromium/Chrome binary available');
+    return;
+  }
+  const { srv, port } = await startStaticServer();
+  t.after(() => closeServer(srv));
+  const chrome = await launchChrome(chromeBin);
+  t.after(() => chrome.shutdown());
+  const cdp = await openCdpPage(chrome.cdpPort, 'about:blank');
+  t.after(() => cdp.close());
+  await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/#lab` });
+  const { first, cleared, small } = await cdp.evalJs(`(async () => {
+    for (let i = 0; i < 100 && !document.getElementById('lab-crypto-arena2'); i++) await new Promise((r) => setTimeout(r, 50));
+    const cards = [...document.getElementById('lab-crypto-arena2').parentElement.children].slice(0, 2);
+    const inputs = cards.flatMap((card) => [...card.querySelectorAll('input')]);
+    const results = () => cards.flatMap((card, i) => [...card.querySelector('.lab-kv-grid').querySelectorAll('.lab-kv-v')].slice(0, i ? 3 : 1).map((el) => el.textContent));
+    const enter = (input, value) => { input.value = value; input.dispatchEvent(new Event('input')); };
+    const first = results();
+    const cleared = inputs.map((input) => { const { value } = input; enter(input, ' '); const now = results(); enter(input, value); return now.map((text, i) => (text === first[i] ? 'same' : text)).join(' | '); });
+    enter(inputs[3], '1000000');
+    return { first, cleared, small: results()[2] };
+  })()`);
+  assert.deepEqual(first, [
+    '307 (0x133)',
+    '1.5556 (1 < α ≤ 2 VALID)',
+    '≤ 2^(-27.44) ≈ 5.48e-9',
+    '−0.207 bits (exact substate chain rule)',
+  ]);
+  const [mac, bound, all, penalty] = ['— | same | same | same', 'same | same | — | same', 'same | — | — | —', 'same | same | same | —'];
+  assert.deepEqual(cleared, [mac, mac, mac, bound, all, all, all, penalty]);
+  assert.equal(small, '≤ 2^(-55554.56) ≈ 10^(-16723.6)', 'and not 2^-1000 for every smaller bound');
+});
+
+test('#lab/magic in Chrome: a certificate passes only with both verdicts, and the rest comes from the manifest', async (t) => {
+  const chromeBin = findChromeBinary();
+  if (!chromeBin) {
+    t.skip('No local Chromium/Chrome binary available');
+    return;
+  }
+  const chrome = await launchChrome(chromeBin);
+  t.after(() => chrome.shutdown());
+
+  /** What the page says about the first certificate while the second checker is missing, with it, and about a damaged certificate. */
+  const verify = async (manifest, checker) => {
+    const live = { '/lab-magic.json': manifest, '/noetheron.wasm': null };
+    const { srv, port } = await startStaticServer(live);
+    t.after(() => closeServer(srv));
+    const cdp = await openCdpPage(chrome.cdpPort, 'about:blank');
+    t.after(() => cdp.close());
+    await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/#lab/magic` });
+    const check = () => cdp.evalJs(`(async () => {
+      const until = async (ready) => { for (let i = 0; i < 400 && !ready(); i++) await new Promise((r) => setTimeout(r, 50)); };
+      const button = () => document.getElementById('lab-magic-verify-btn');
+      await until(() => document.querySelector('.mg-cert-card'));
+      button().click();
+      await until(() => !button().disabled);
+      return button().closest('section').innerText;
+    })()`);
+    const alone = await check();
+    live['/noetheron.wasm'] = checker;
+    const both = await check();
+    await cdp.evalJs(`document.getElementById('lab-magic-tamper-btn').click()`);
+    return [alone, both, await check()];
+  };
+  const shows = (text, ...parts) => assert.deepEqual(parts.filter((part) => !(part.test?.(text) ?? text.includes(part))), [], text);
+
+  const manifest = JSON.parse(fs.readFileSync(path.join(PUB, 'data', 'lab-magic.json'), 'utf8'));
+  const [stabilizer] = manifest.tamper_mutants;
+  const checker = fs.readFileSync(path.join(PUB, 'noetheron.wasm'));
+  const [alone, both, damaged] = await verify({ ...manifest, tamper_mutants: [{ ...stabilizer, description: 'The words of the manifest' }, { rejected: false }] }, checker);
+  shows(alone, /^ERROR$/m, 'fetching /noetheron.wasm');
+  shows(
+    both,
+    'AXIOMS = EMPTY · KERNEL AUTHORITY = 0 OFF-KERNEL',
+    ' decls · 0 axioms',
+    /DUAL-WASM PASS \([\d.]+ ms \+ [\d.]+ ms\)/,
+    /PROVES TARGET · [\d.]+ ms · \d+ decls · axioms = empty \(pure CIC_0\) · changed_builtins = \[\]/,
+    'ACCEPT (rc=0, flags=0)',
+    /MUTANT GATE +: 1\/2 tamper mutants/
+  );
+  shows(damaged, /MUTANT REJECTED \(rc=[1-9]\d*\)/, 'The words of the manifest');
+
+  // This manifest has only what the check needs, and this checker does not tell its flags.
+  const program = checker.toString('latin1');
+  assert.ok(program.includes('noetheron_last_flags'));
+  const { id, decl, ndjson_gz_filename, bdag_filename } = manifest.certificates[0];
+  const { schema, tamper_bdag_filename } = manifest;
+  const [, unclear, unnamed] = await verify(
+    { schema, tamper_bdag_filename, certificates: [{ id, decl, ndjson_gz_filename, bdag_filename }] },
+    Buffer.from(program.replace('noetheron_last_flags', 'noetheron_lost_flags'), 'latin1')
+  );
+  shows(
+    unclear,
+    'AXIOMS = — · KERNEL AUTHORITY = — OFF-KERNEL',
+    '— · —q (— verts)',
+    'RoM = — (—)',
+    'CIC_0 proj: — verts · — decls · — axioms',
+    'VERIFICATION FAILED',
+    '—-qubit stabilizer hull (— exact vertices -> — support-projected vertices)',
+    /EXACT RoM +: — \(—\)/,
+    'REJECT (rc=0, flags=—)',
+    /MUTANT GATE +: — tamper mutants/
+  );
+  shows(unnamed, 'stabilizer |0> : not in the manifest');
+});
+
+test('DISPATCH filter in Chrome: a list that could not be loaded is not an empty one, and a first page is not the whole list', async (t) => {
+  const chromeBin = findChromeBinary();
+  if (!chromeBin) {
+    t.skip('No local Chromium/Chrome binary available');
+    return;
+  }
+  const chrome = await launchChrome(chromeBin);
+  t.after(() => chrome.shutdown());
+  const FIRST = '?log=live&room=main&kind=dispatch&limit=200';
+  const SECOND = `${FIRST}&before_seq=3000`;
+  const page = (seqs, has_more_before) => ({
+    total_events: 3307,
+    has_more_before,
+    next_before_seq: Math.min(...seqs, 3307),
+    events: seqs.map((seq) => ({ seq, ts: LIVE['?message=main'].session.started_at, kind: 'status', module: 'PhysProof.All', text: `[DISPATCH|milestone] title=Number ${seq}` })),
+  });
+
+  /** Opens the feed, does one thing after the other, and returns what the filter says each time. */
+  const says = async (answers, ...steps) => {
+    const live = { ...LIVE, ...answers };
+    const { srv, port } = await startStaticServer(live);
+    t.after(() => closeServer(srv));
+    const cdp = await openCdpPage(chrome.cdpPort, 'about:blank');
+    t.after(() => cdp.close());
+    await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: FAKE_SOCKETS });
+    await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/#live` });
+    const texts = [];
+    for (const { serve = {}, act, until } of steps) {
+      Object.assign(live, serve);
+      texts.push(
+        await cdp.evalJs(`(async () => {
+          const until = async (ready) => { for (let i = 0; i < 300 && !ready(); i++) await new Promise((r) => setTimeout(r, 50)); };
+          const chip = () => document.querySelector('[data-lf-cat="dispatch"]');
+          const feed = () => document.getElementById('live-feed');
+          const read = () => {
+            const [message, bar] = [feed().querySelector('.live-empty-msg'), feed().parentElement.querySelector('.live-ekg-bar:not([hidden]) .live-ekg-stat')];
+            return [document.getElementById('live-history-main').textContent, message?.textContent, bar?.textContent, bar?.dataset.tipLive].filter(Boolean);
+          };
+          await until(() => feed()?.textContent);
+          (${act})(chip(), feed());
+          await until(() => read()[0].includes(${JSON.stringify(until)}));
+          return read();
+        })()`)
+      );
+    }
+    return texts;
+  };
+
+  const choose = '(chip) => chip.click()';
+  const chooseAgain = '(chip) => { chip.click(); chip.click(); }';
+  const [failed, some, all] = await says(
+    { [FIRST]: null },
+    { act: choose, until: 'NOT LOADED' },
+    { serve: { [FIRST]: page([3000, 3100], true), [SECOND]: null }, act: chooseAgain, until: 'so far · DISPATCH' },
+    { serve: { [SECOND]: page([2000], false) }, act: "(chip, feed) => feed.dispatchEvent(new Event('scroll'))", until: '3 dispatches · DISPATCH' }
+  );
+  assert.deepEqual(failed, ['DISPATCHES NOT LOADED', 'Could not load the dispatches of this room. Choose the filter again to retry.']);
+  assert.deepEqual(some, ['2 dispatches so far · DISPATCH', '◆ 2 dispatches so far', '2 major dispatches & milestones so far']);
+  assert.deepEqual(all, ['3 dispatches · DISPATCH', '◆ 3 dispatches', '3 major dispatches & milestones across forever log']);
+
+  const [noScript, none] = await says(
+    { '/live_search.js': null, [FIRST]: page([], false) },
+    { act: choose, until: 'NOT LOADED' },
+    { serve: { '/live_search.js': undefined }, act: chooseAgain, until: '· DISPATCH' }
+  );
+  assert.deepEqual(noScript, failed, 'the same without the script that loads them');
+  assert.deepEqual(none, ['0 dispatches · DISPATCH', 'No [DISPATCH] milestones recorded in this room yet.'], 'a real 0 stays 0');
+});
+
+/**
+ * Opens a module's dossier as a visitor does: searches for the module, then presses the space bar. This waits for the last
+ * build, because a dossier shows it only if it is there first.
+ */
+const openDossier = (module) => `(() => {
+  const search = document.getElementById('q');
+  if (!search || !window.__received?.has('main')) return;
+  search.value = '${module}';
+  search.dispatchEvent(new Event('input', { bubbles: true }));
+  search.blur();
+  setTimeout(() => document.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true })), 400);
+})()`;
+
+// Each view with its element, its own data files or live messages, and something that it builds from them. `on` are switches
+// to turn on, `tabs` are buttons to press one after the other. `own` are the parts of its texts that no file can explain, because the page itself measures, counts or
+// computes these figures. They are cut out, and the rest of the text is still checked.
+const BUILDS = Object.keys(LIVE).filter((name) => name.startsWith('?log=builds'));
+const VIEWS = [
+  {
+    hash: 'os',
+    root: '#riscv-view',
+    files: ['lean-os.json'],
+    built: '.rv-word',
+    own: /(?<=^#rv-status .*)(PC 0x\w+…|[\d,]+ cyc)|(?<=^(#rv-reg-delta|\.insp-v) \| ).*/g,
+  },
+  {
+    hash: 'journal',
+    root: '#journal-view',
+    files: ['chronicle.json', 'history.json'],
+    built: '.j-thread-card',
+    own: /\d+ lab · \d+ chip|\d+ B3 chip · \d+ E3 lab|\d+ Dual B3\+E3|[\d,]+ Lean modules · [\d,]+ theorems · [\d.]+%⊤|(?<=^\.vk-(goal-val|bar-svg) .*)\/ [\d,]+$|(?<=^(#j-frontier-mod-cnt|#journal-areas-pill|\.j-eb-tot-lbl|\.eb-cell-\w+( aria-label)?|\.v) \| ).*/g,
+  },
+  { hash: 'graph', root: '#graph-view', files: ['tags.json', 'soc.json', 'proofs.json', '?message=main'], built: '.glbl-sector', own: /6h session/g },
+  { hash: 'control', root: '#control-view', files: ['control-cert.json', 'phase2-controllers.json', 'proofs.json'], built: '.ctrl-proof-title' },
+  { hash: 'lab', root: '#lab-view', files: ['lab.json'], built: '.lab-svg-val' },
+  { hash: 'lab/pi', root: '.lab-pi-panel', files: ['lab-pi.json'], built: '.pi-rung-num', own: /(?<=^\.lab-kv-v .*)[\d.]+ ms\b|(?<=^\.fbtn \| )PROVED/g },
+  { hash: 'lab/quest', root: '.lab-quest-panel', files: ['lab-quest.json', 'proofs.json'], built: '.lq-kpi-v' },
+  { hash: 'lab/zeta', root: '.lab-zeta-panel', files: ['lab-zeta.json'], built: '.zt-stage-num', own: /(?<=^\.(lab-kv-v|c-live) \| )[\d.]+ ms\b/g },
+  {
+    hash: 'lab/silicon',
+    root: '.lab-silicon-panel',
+    files: ['lab-silicon.json'],
+    built: '.si-kpi-v',
+    own: /[\d,]+(?=( ×|x) (kT ln 2|Landauer))|(?<=SOC-001 ≈ |ui\.wasm )[\d.]+/g,
+  },
+  { hash: 'lab/magic', root: '.lab-magic-panel', files: ['lab-magic.json'], built: '.mg-cert-card' },
+  { hash: 'lab/sweep', root: '.lab-sweep-panel', files: ['lab-sweep.json'], built: '.lsw-canary-row', tabs: '.lsw-btp-btn' },
+  {
+    hash: 'lab/v2',
+    root: '.lab-v2-panel',
+    files: ['lab-v2.json', 'lab-campaigns.json', 'lab-omnibus.json'],
+    built: '.lv2-kpi-v',
+    tabs: '.lv2-lens-btn',
+    own: /(?<=OMNIBUS LEDGER )\(.*|\d+(?= PREDICTIONS$)|(?<=^\.(lv2-exp-name|vk-leg-val|lv2-chip-btn) \| ).*|(?<=^\.lv2-svg-lbl \| )\d+$/g,
+  },
+  { hash: 'verify', root: '#kernel-drawer', files: ['proofs.json'], built: '.vk-hdr-sub', own: /\d+ with a size/g },
+  { hash: 'exhibits', root: '#exhibits-pop', files: ['exhibits.json'], built: '.exh-idx' },
+  ...['almost-discovery', 'dark-energy', 'eleven-broken-chips', 'signed-byte-fix', 'price-of-forgetting'].map((slug) => ({
+    hash: `exhibits/${slug}`,
+    root: '#exhibits-pop',
+    files: ['exhibits.json'],
+    built: '.exh-detail',
+  })),
+  {
+    hash: 'glossary',
+    root: '#lean-viewer-drawer',
+    files: ['meta.json'],
+    built: '.lv-gloss-tech',
+    own: /[\d,]+ exported closures|(?<=^\.lv-md-code-inline \| )PROVED$/g,
+  },
+  {
+    hash: '',
+    open: openDossier('PhysProof.Targets.YangMillsMassGap'),
+    root: '#mod-dossier',
+    files: ['dossier-targets.json'],
+    built: '.md-v3-dot-p',
+    own: /\d+ custom axioms? · tainted.*|(?<=Compiled Lean 4 theorem module · ).*/g,
+  },
+  {
+    hash: 'telemetry',
+    root: '#telemetry-view',
+    files: ['?message=telemetry', '?message=main', ...BUILDS, '?log=archive'],
+    built: '.insp-agg-pill',
+    on: '#tel-charts-toggle, #build-compare-toggle',
+    tabs: '#tel-cohort-group .fbtn',
+    own: /(?<=^#stat-perf( title)? \| ).*|boot \d+ms|[\d.]+ ms(?= \()|\d+µs|(?<=compute: )[\d.]+ms$|\bn=\d+|~[\d.]+s|500ms|(?<=^\.btr-ts \| ).*/g,
+  },
+  {
+    hash: 'live',
+    root: '#live-pane',
+    files: ['?message=main', '?message=lean-os', '?message=soc', '?message=lab', '?message=telemetry', ...BUILDS],
+    built: '.ev-ts',
+    on: '.live-pane-toggle',
+    own: /(?<=^\.ev-ts( aria-label)? \| ).*|(?<=^#live-history-\S+( data-tip-live)? \| (\S+ · )?)\d+(?=\/)|(?<=^#live-rate.* )#[\d\/]+|(?<=^\.fbtn \| )CLEAN/g,
+  },
+  { hash: '', open: `document.getElementById('agents-toggle')?.click()`, root: '#agents-pop', files: ['?log=telemetry-summary'], built: '.radar-chip' },
+];
+// The same for every view: axis labels, the frame rate, the test server's address and answers, and the labels of the
+// fullscreen buttons, which copy a heading before its figures are there.
+const OWN = /(?<=^\.(vk-y-tick|f-max-btn)( \S+)? \| ).*|\d+ FPS|https?:\/\/\S+|HTTP \d+|(?<=SYNCED )[\d:]+/g;
+const VERDICT = /✓| \| (KERNEL )?(PASS|VERIFIED|PROVED|KILLED|SHIELDED|CERTIFIED|CLOSED|ACCEPTED|ADMITTED|CLEAN)( [·(✓—]|$)/;
+/** Whether a number can hardly be the same by chance: at least four digits, no year and no power of two. */
+const isTelling = (n) => String(n).replace(/\D/g, '').replace(/^0+|0+$/g, '').length > 3 && !(n >= 1900 && n < 2100) && !Number.isInteger(Math.log2(n));
+
+test('every view in Chrome: figures come from its files, a missing one is a dash, and a file that failed is asked for again', { concurrency: 3 }, async (t) => {
+  const chromeBin = findChromeBinary();
+  if (!chromeBin) {
+    t.skip('No local Chromium/Chrome binary available');
+    return;
+  }
+  const chrome = await launchChrome(chromeBin);
+  t.after(() => chrome.shutdown());
+
+  const read = (name) =>
+    LIVE[name] ??
+    (name === 'lab-sweep.json' ? wholeSweep() : JSON.parse(fs.readFileSync([path.join(PUB, name), path.join(PUB, 'data', name)].find(fs.existsSync), 'utf8')));
+  // The numbers in tags.json are positions of modules in physproof.bin.
+  const change = (name, options) => (name === 'tags.json' ? read(name) : withOtherFigures(read(name), options));
+  /** The files at both addresses where the views look for them. */
+  const serve = (names, content) => Object.fromEntries(names.flatMap((name) => {
+    const doc = content(name);
+    return name in LIVE ? [[name, doc]] : [[`/${name}`, doc], [`/data/${name}`, doc]];
+  }));
+  const names = [...new Set(VIEWS.flatMap(({ files }) => files)), 'meta.json'];
+  // The same emulator with 2,003 more bytes, which it ignores.
+  const emulator = Buffer.concat([fs.readFileSync(path.join(PUB, 'riscv.wasm')), Buffer.from([0, 0xd0, 0x0f, 1, 120]), Buffer.alloc(1998)]);
+  // A text would become a dash in fig(), which looks like a missing value, so this copy reports it.
+  const reporting = fs.readFileSync(path.join(PUB, 'figures.js'), 'utf8').replace(
+    'export const fig = (value, format = grouped) => (',
+    "$&typeof value === 'string' && value && window.__errors.push(`fig() got the text ${value}`), "
+  );
+  assert.match(reporting, /fig\(\) got the text/);
+  // Older events never arrive, so the live views have to show the totals that the server told them.
+  const OTHER = { ...serve(names, (name) => change(name)), '/riscv.wasm': emulator, '/figures.js': Buffer.from(reporting), '?log=sessions': null, '?log=telemetry': null, '?log=live': null };
+  const NO_NUMBERS = { ...OTHER, ...serve(names, (name) => change(name, { missing: true })) };
+  const EMPTY = { ...OTHER, ...serve(names.filter((name) => name !== 'meta.json'), (name) => ({ type: LIVE[name]?.type })) };
+  const startPage = fs.readFileSync(path.join(PUB, 'index.html'), 'utf8').replaceAll('&amp;', '&');
+  const startTexts = new Set(startPage.match(/(?<=>)[^<]+/g).map((text) => text.replace(/\s+/g, ' ').trim()));
+
+  const openPage = async (t, view, live, messagesLate) => {
+    const { srv, port, pending } = await startStaticServer(live);
+    t.after(() => closeServer(srv));
+    const cdp = await openCdpPage(chrome.cdpPort, 'about:blank');
+    t.after(() => cdp.close());
+    await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: `window.__messagesLate = ${messagesLate};${SAME_CLOCK};${RECORD};${FAKE_SOCKETS}` });
+    await cdp.send('Emulation.setFocusEmulationEnabled', { enabled: true }); // the views stop in a background tab
+    await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
+    await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/#${view.hash}` });
+
+    /** The lines of the view as soon as it stops growing. */
+    const settled = async () => {
+      let seen;
+      for (let i = 0, calm = 0; i < 100 && calm < 3; i++) {
+        await sleep(80);
+        const before = seen?.elements;
+        seen = await cdp.evalJs(readView(view.root));
+        calm = seen.elements && seen.elements === before && !pending() ? calm + 1 : 0;
+      }
+      return seen.lines;
+    };
+    const isBuilt = async () => {
+      for (const end = Date.now() + 20_000; Date.now() < end; await sleep(100)) {
+        if (await cdp.evalJs(`Boolean(document.querySelector('${view.root}')?.querySelector('${view.built}'))`)) return;
+      }
+      assert.fail(`${view.root}: shows nothing from its files`);
+    };
+    const lines = async () => {
+      // A switch works as soon as the script of its view has loaded, and some only if there is something to show.
+      const switches = `[...document.querySelectorAll('${view.on}')].filter((b) => (b.ariaPressed ?? b.ariaExpanded) !== 'true' && (b.click(), true)).length`;
+      for (let i = 0; view.on && i < 10 && (await cdp.evalJs(switches)); i++) await sleep(200);
+      const found = await settled();
+      const tabs = view.tabs ? await cdp.evalJs(`document.querySelectorAll('${view.tabs}').length`) : 0;
+      for (let i = 0; i < tabs; i++) {
+        await cdp.evalJs(`document.querySelectorAll('${view.tabs}')[${i}].click()`);
+        found.push(...(await settled()));
+      }
+      return [...new Set(found.map((line) => line.replace(OWN, '…').replace(view.own ?? OWN, '…')))];
+    };
+    const open = async () => {
+      for (let i = 0; view.open && i < 20 && (await cdp.evalJs(`document.querySelector('${view.root}')?.hidden ?? true`)); i++) {
+        await cdp.evalJs(view.open);
+        await sleep(600);
+      }
+    };
+    const reopen = async () => {
+      await cdp.evalJs(`document.getElementById('md-close').click(); location.hash = '#index'`);
+      await sleep(300);
+      await cdp.evalJs(`location.hash = '#${view.hash}'`);
+      await open();
+    };
+    await open();
+    return { isBuilt, lines, reopen, errors: () => cdp.evalJs('window.__errors') };
+  };
+
+  /** Asks for problems until there are none, for up to 20 s, because the parts of a view load at different times. */
+  const expectNone = async (problems) => {
+    const end = Date.now() + 20_000;
+    let found = await problems();
+    while (found.length && Date.now() < end) {
+      await sleep(200);
+      found = await problems();
+    }
+    assert.deepEqual(found, []);
+  };
+
+  await Promise.all(VIEWS.map((view) => t.test(`#${view.hash} ${view.root}`, async (t) => {
+    const figures = (content) => new Set(view.files.flatMap((name) => [...figuresIn(content(name))]));
+    const [released, changed] = [figures(read), figures((name) => change(name))];
+    // Texts with other digits than in the released file, so a view that shows one has it from the file.
+    const texts = view.files.flatMap((name) => [...textsIn(change(name)).difference(textsIn(read(name)))]);
+    const failing = view.files.filter((name) => name !== 'meta.json'); // no page starts without that one
+    const live = { ...OTHER, ...serve(failing, () => null) };
+    // The first page gets its live messages late, and the third one early after its reopening: the order must not matter.
+    const pages = await Promise.all([OTHER, NO_NUMBERS, live, EMPTY].map((files) => openPage(t, view, files, files === OTHER)));
+    const [other, noNumbers, failed, empty] = pages;
+
+    /** The lines with a figure that the reference lacks, and that neither the page itself nor its first text explains. */
+    const madeUp = (what, lines, reference, fromFile) =>
+      unexplained(lines, reference, fromFile)
+        .filter((line) => !startTexts.has(textOf(line)))
+        .map((line) => `${what}: ${line}`);
+    await Promise.all([other.isBuilt(), noNumbers.isBuilt()]);
+    let shown;
+    await expectNone(async () => {
+      let dashes, without, bare;
+      [shown, dashes, without, bare] = await Promise.all(pages.map((page) => page.lines()));
+      const showsFile = shown.some((line) => numbersOf(line).some((n) => changed.has(n) && !released.has(n)));
+      const typed = [...shown, ...dashes].filter((line) => numbersOf(line).some((n) => released.has(n) && !changed.has(n) && isTelling(n)));
+      return [
+        ...(showsFile ? [] : ['shows no figure of its files']),
+        ...(!failing.length || without.some((line) => !shown.includes(line) && /could not|failed|not loaded|—/i.test(line)) ? [] : ['does not say that a file is missing']),
+        ...madeUp('made up, the file has no number for it', dashes, shown, texts),
+        ...madeUp('made up, the file failed', without, shown),
+        ...madeUp('made up, the file is empty', bare, shown),
+        ...[...without, ...bare].filter((line) => VERDICT.test(line)).map((line) => `verdict without the file: ${line}`),
+        ...typed.map((line) => `in the code, the file has another number: ${line}`),
+      ];
+    });
+    if (view.hash === 'os') assert.ok(shown.some((line) => line.endsWith(` · riscv.wasm ${(emulator.length / 1024).toFixed(1)} KB`)), 'counts the bytes of the emulator');
+
+    Object.assign(live, OTHER);
+    await failed.reopen();
+    await failed.isBuilt();
+    await expectNone(async () => {
+      const [first, dashes, again, bare] = await Promise.all(pages.map((page) => page.lines()));
+      return [
+        ...madeUp('made up later, the file has no number for it', dashes, first, texts),
+        ...madeUp('made up later, the file is empty', bare, first),
+        ...madeUp('only after the file is back', again, first),
+        ...madeUp('missing after the file is back', first, again),
+      ];
+    });
+    assert.deepEqual((await Promise.all(pages.map((page) => page.errors()))).flat(), []);
+  })));
 });
 
 test('stats strip in Chrome: the page starts without some figures of meta.json and shows dashes for them', async (t) => {

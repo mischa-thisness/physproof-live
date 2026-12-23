@@ -3,6 +3,8 @@
 
 import { loadUiWasm, uiWhatIfLoadPplg, uiWhatIfRankMarginal, uiWhatIfSimulate } from './ui_wasm.js';
 
+const { add } = await import(`./figures.js${new URL(import.meta.url).search}`);
+
 const ASSET_V = (() => { try { return new URL(import.meta.url).searchParams.get('v') || ''; } catch { return ''; } })();
 const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
 
@@ -53,7 +55,8 @@ export async function getModuleGradInfo(modPath) {
   const entry = doc?.modules?.[modPath];
   if (!entry) return null;
   const [dMl, dTc, tMl, tTc, ids] = entry;
-  const total = tMl + tTc;
+  const total = add(tMl, tTc);
+  if (total === undefined) return null; // without its counts a module would pass as free of Mathlib
   const pool = doc.ext_pool || [];
   const blockers = (ids || []).map((i) => pool[i]).filter(Boolean);
   const tier = total === 0 ? 0 : total <= 5 ? 1 : total <= 20 ? 2 : 3;
@@ -66,7 +69,7 @@ export async function getGradPathsForMode(mode) {
   const mods = doc?.modules || {};
   const paths = [];
   for (const [p, entry] of Object.entries(mods)) {
-    const tot = (entry[2] || 0) + (entry[3] || 0);
+    const tot = add(entry[2], entry[3]);
     if (mode === 'zero' && tot === 0) paths.push(p);
     else if (mode === 'near' && tot >= 1 && tot <= 5) paths.push(p);
     else if (mode === 'zero-or-near' && tot <= 5) paths.push(p);

@@ -377,7 +377,7 @@
           <div class="live-col-ftr">
             <span id="live-history-main" class="live-ftr-hist" data-tip-key="live.history">forever log</span>
             <a class="live-ftr-ndjson" href="/?log=live&amp;room=main&amp;format=ndjson" download title="Download entire PhysProof live feed as NDJSON">NDJSON</a>
-            <span id="live-rate-main" class="live-ftr-rate">0 ev/s</span>
+            <span id="live-rate-main" class="live-ftr-rate">— ev/s</span>
           </div>
         </section>
 
@@ -412,7 +412,7 @@
           <div class="live-col-ftr">
             <span id="live-history-lean-os" class="live-ftr-hist" data-tip-key="live.history">forever log</span>
             <a class="live-ftr-ndjson" href="/?log=live&amp;room=lean-os&amp;format=ndjson" download title="Download entire OS live feed as NDJSON">NDJSON</a>
-            <span id="live-rate-lean-os" class="live-ftr-rate">0 ev/s</span>
+            <span id="live-rate-lean-os" class="live-ftr-rate">— ev/s</span>
           </div>
         </section>
 
@@ -429,7 +429,7 @@
           <div class="live-col-ftr">
             <span id="live-history-soc" class="live-ftr-hist" data-tip-key="live.history">forever log</span>
             <a class="live-ftr-ndjson" href="/?log=live&amp;room=soc&amp;format=ndjson" download title="Download entire PhysProof-SoC live feed as NDJSON">NDJSON</a>
-            <span id="live-rate-soc" class="live-ftr-rate">0 ev/s</span>
+            <span id="live-rate-soc" class="live-ftr-rate">— ev/s</span>
           </div>
         </section>
 
@@ -446,7 +446,7 @@
           <div class="live-col-ftr">
             <span id="live-history-lab" class="live-ftr-hist" data-tip-key="live.history">forever log</span>
             <a class="live-ftr-ndjson" href="/?log=live&amp;room=lab&amp;format=ndjson" download title="Download entire Empirical &amp; Math Labs live feed as NDJSON">NDJSON</a>
-            <span id="live-rate-lab" class="live-ftr-rate">0 ev/s</span>
+            <span id="live-rate-lab" class="live-ftr-rate">— ev/s</span>
           </div>
         </section>
 
@@ -463,7 +463,7 @@
           <div class="live-col-ftr">
             <span id="live-history-telemetry" class="live-ftr-hist" data-tip-key="live.history">forever log</span>
             <a class="live-ftr-ndjson" href="/?log=telemetry&amp;format=ndjson" download title="Download entire TelemetryHub feed as NDJSON">NDJSON</a>
-            <span id="live-rate-telemetry" class="live-ftr-rate">0 ev/s</span>
+            <span id="live-rate-telemetry" class="live-ftr-rate">— ev/s</span>
           </div>
         </section>
       </div>
@@ -472,7 +472,7 @@
         <span id="live-ftr-summary">Forever append-only · log.wasm</span>
         <span class="live-ftr-r">
           <span id="live-tz-pill" class="pill pill-muted" title="Timestamps synced to browser local 24h clock with date">LOCAL</span>
-          <span id="live-rate">0 ev/s</span>
+          <span id="live-rate">— ev/s</span>
         </span>
       </div>
     </aside>
@@ -736,8 +736,8 @@
             <option id="rv-rom-mk-base" value="microkernel">MICROKERNEL BASE</option>
             <option id="rv-rom-iso-opt" value="isolation_superopt">ISOLATION OPT</option>
             <option id="rv-rom-iso-base" value="isolation">ISOLATION BASE</option>
-            <option id="rv-rom-opt" value="superopt">SUPEROPT (48 B · 11 cyc)</option>
-            <option id="rv-rom-base" value="baseline">BASELINE (68 B · 16 cyc)</option>
+            <option id="rv-rom-opt" value="superopt">SUPEROPT</option>
+            <option id="rv-rom-base" value="baseline">BASELINE</option>
           </select>
           <button id="rv-step" class="btn" type="button">STEP</button>
           <button id="rv-run" class="btn btn-verify" type="button">RUN TO WFI</button>
@@ -774,7 +774,7 @@
 
           <div class="tel-sec-hdr">
             <span>RV64GC ROM DISASSEMBLY</span>
-            <span id="rv-disasm-sub" class="pill pill-muted">0x80000000 · byte-identical to QEMU virt &amp; Lean 4</span>
+            <span id="rv-disasm-sub" class="pill pill-muted">0x80000000 · ROM NOT LOADED</span>
           </div>
           <div id="rv-disasm" class="rv-disasm"></div>
 
@@ -801,8 +801,8 @@
           <div id="rv-csrs" class="rv-csrs"></div>
 
           <div id="rv-theorems-hdr" class="tel-sec-hdr" hidden>
-            <span>P=NP-INVARIANT FORMAL SECURITY THEOREMS (0 SORRY · 0 CUSTOM AXIOMS)</span>
-            <span class="pill c-pure">LEAN 4 KERNEL</span>
+            <span>P=NP-INVARIANT FORMAL SECURITY THEOREMS</span>
+            <span id="rv-theorems-score" class="pill">LEAN 4 KERNEL</span>
           </div>
           <div id="rv-theorems" class="rv-theorems" hidden></div>
 
@@ -838,7 +838,7 @@
             <button id="tel-cohort-bots" class="fbtn" data-cohort="bots" type="button" aria-pressed="false" title="Show automated/headless browsers and datacenter scrapers">BOTS</button>
             <button id="tel-cohort-all" class="fbtn" data-cohort="all" type="button" aria-pressed="false" title="Show all sessions including humans, AI agents, and automated bots">ALL</button>
           </div>
-          <span id="tel-bot-badge" class="pill pill-muted">0 agent · 0 bot filtered</span>
+          <span id="tel-bot-badge" class="pill pill-muted">— agent · — bot filtered</span>
         </div>
         <div class="tel-cohort-right">
           <span class="tel-cohort-note hide-md" data-tip-key="tel.cohort_note">Cohort histograms (ui.wasm) · Click KPI to filter/sort</span>
@@ -855,7 +855,7 @@
           <span class="hud-viz tel-viz" id="tel-viz-sessions" aria-hidden="true"></span>
         </button>
         <button class="hud-cell hud-btn" id="hud-tel-agents" type="button" title="Filter Telemetry to identified AI agents &amp; MCP clients">
-          <span class="hud-main"><span class="k">AI AGENTS</span><span class="hud-val-line"><span class="v c-live" id="t-agents">—</span><span class="s" id="t-agents-sub">0 bots</span></span></span>
+          <span class="hud-main"><span class="k">AI AGENTS</span><span class="hud-val-line"><span class="v c-live" id="t-agents">—</span><span class="s" id="t-agents-sub">— bots</span></span></span>
           <span class="hud-viz tel-viz" id="tel-viz-agents" aria-hidden="true"></span>
         </button>
         <button class="hud-cell hud-btn" id="hud-tel-events" type="button" title="Focus Forever Telemetry Log event stream">
@@ -1059,7 +1059,7 @@ LIMIT 50</pre>
 
           <div class="tel-sec-hdr tel-ev-hdr">
             <span>FOREVER TELEMETRY LOG <small id="tel-since">(awaiting live snapshot…)</small></span>
-            <span id="ev-count" class="pill pill-muted">0</span>
+            <span id="ev-count" class="pill pill-muted">—</span>
           </div>
           <div class="tel-search-bar" role="search">
             <label class="sr-only" for="tel-search">Search full telemetry history (log.wasm SIMD128)</label>
@@ -1070,8 +1070,8 @@ LIMIT 50</pre>
           <div id="ev-stream" class="tel-ev-stream"></div>
 
           <div class="tel-sec-hdr">
-            <span>WASM ENGINE &amp; 14-CORE RUNTIME DIAGNOSTICS</span>
-            <span id="tel-wasm-pill" class="pill c-pure">14 CORES · ZERO GLUE</span>
+            <span>WASM ENGINE &amp; RUNTIME DIAGNOSTICS</span>
+            <span id="tel-wasm-pill" class="pill c-pure">— CORES · ZERO GLUE</span>
           </div>
           <div id="tel-wasm-diag" class="tel-wasm-diag"></div>
         </aside>
@@ -1292,7 +1292,7 @@ LIMIT 50</pre>
         <section id="journal-threads" class="j-sec j-sec-wide" aria-label="Vertical Full-Stack Proof Thread Cards L6 Physics to L0 Silicon">
           <div class="tel-sec-hdr">
             <span>VERTICAL FULL-STACK PROOF THREADS (L6 PHYSICS → L0 SILICON) <small>(end-to-end proofs connecting physics theorems down to real microchip gates · 1-click CPU verify)</small></span>
-            <span class="pill c-pure">3 VERIFIED PILLARS · 0 ESCAPE HATCHES</span>
+            <span id="journal-threads-pill" class="pill c-pure">PROOF THREADS</span>
           </div>
           <div id="journal-threads-host" class="j-threads-host"></div>
         </section>
@@ -1351,7 +1351,7 @@ LIMIT 50</pre>
         <div class="ctrl-toolbar-left">
           <label class="sr-only" for="ctrl-sys-select">Dynamical system</label>
           <select id="ctrl-sys-select" class="sel sel-xs" aria-label="Select dynamical system">
-            <option value="2">Track 5B · Verified Q4.11 Neural ZOH Duffing (PP-0034 · 592-Cell CROWN)</option>
+            <option value="2">Track 5B · Verified Q4.11 Neural ZOH Duffing (PP-0034 · CROWN)</option>
             <option value="0">Track 5A · 2D Double-Well Duffing: H = ½p² − ½q² + ¼q⁴</option>
             <option value="1">Track 5A · Harmonic Oscillator: H = ½p² + ½ω²q² (Exact H̃)</option>
           </select>
@@ -1378,15 +1378,15 @@ LIMIT 50</pre>
       <div class="ctrl-grid">
         <div class="ctrl-left">
           <aside class="ctrl-hud-strip" aria-label="Live Control and Symplectic Telemetry">
-            <div class="soc-hud-cell"><span class="ghud-k">ENGINE</span><span class="ghud-v c-pure">control.wasm (6.8 KB)</span></div>
-            <div class="soc-hud-cell"><span class="ghud-k">STEPS / TIME</span><span class="ghud-v"><span id="ctrl-hud-step">0</span> · <span id="ctrl-hud-time">t=0.0</span></span></div>
-            <div class="soc-hud-cell"><span class="ghud-k" id="ctrl-hud-k3">LYAPUNOV V(x,v)</span><span class="ghud-v c-pure" id="ctrl-hud-verlet-dh">0.00e+0</span></div>
-            <div class="soc-hud-cell"><span class="ghud-k" id="ctrl-hud-k4">CTRL u(x,v)</span><span class="ghud-v c-live" id="ctrl-hud-shadow-dh">0.00e+0</span></div>
-            <div class="soc-hud-cell"><span class="ghud-k">CANVAS2D</span><span class="ghud-v c-pure" id="ctrl-hud-fps">60 FPS</span></div>
+            <div class="soc-hud-cell"><span class="ghud-k">ENGINE</span><span class="ghud-v c-pure" id="ctrl-hud-engine">control.wasm</span></div>
+            <div class="soc-hud-cell"><span class="ghud-k">STEPS / TIME</span><span class="ghud-v"><span id="ctrl-hud-step">—</span> · <span id="ctrl-hud-time">—</span></span></div>
+            <div class="soc-hud-cell"><span class="ghud-k" id="ctrl-hud-k3">LYAPUNOV V(x,v)</span><span class="ghud-v c-pure" id="ctrl-hud-verlet-dh">—</span></div>
+            <div class="soc-hud-cell"><span class="ghud-k" id="ctrl-hud-k4">CTRL u(x,v)</span><span class="ghud-v c-live" id="ctrl-hud-shadow-dh">—</span></div>
+            <div class="soc-hud-cell"><span class="ghud-k">CANVAS2D</span><span class="ghud-v c-pure" id="ctrl-hud-fps">—</span></div>
           </aside>
 
           <div class="tel-sec-hdr">
-            <span id="ctrl-phase-hdr">240HZ PHASE-SPACE PORTRAIT · 592-CELL Q4.11 CROWN BASIN Ω₀.₅ vs PASSIVE u=0</span>
+            <span id="ctrl-phase-hdr">240HZ PHASE-SPACE PORTRAIT · Q4.11 CROWN BASIN Ω₀.₅ vs PASSIVE u=0</span>
             <div id="ctrl-trace-group" class="flag-group" role="group" aria-label="Toggle trajectory traces"></div>
           </div>
           <div class="ctrl-phase-wrap">
@@ -1395,7 +1395,7 @@ LIMIT 50</pre>
 
           <div class="tel-sec-hdr">
             <span id="ctrl-osc-hdr">DUAL-TRACE OSCILLOSCOPE · LYAPUNOV V(t) (Ω₀.₅ &amp; V≤1/64 TRAP) vs Q4.11 u(t)</span>
-            <span id="ctrl-mode-pill" class="pill c-pure">KERNEL VERIFIED · 0 DO WRITES</span>
+            <span id="ctrl-mode-pill" class="pill pill-muted">CERTIFICATE NOT LOADED</span>
           </div>
           <div class="ctrl-osc-wrap">
             <canvas id="ctrl-osc-canvas" class="ctrl-osc-canvas" data-tip-key="ctrl.canvas.osc"></canvas>
@@ -1426,13 +1426,11 @@ LIMIT 50</pre>
           <div class="tel-sec-hdr">
             <span>TWO-PLANE KERNEL VERIFICATION (TRACK 5B + 5A · NANODA_LIB)</span>
             <span class="tel-hdr-actions">
-              <button id="ctrl-verify-all" class="btn btn-xs btn-verify" type="button">VERIFY FAST 11</button>
+              <button id="ctrl-verify-all" class="btn btn-xs btn-verify" type="button">VERIFY FAST</button>
               <button id="ctrl-open-kernel" class="btn btn-xs" type="button">ALL CLOSURES</button>
             </span>
           </div>
-          <div id="ctrl-t5b-strip" class="ctrl-verify-banner c-pure">
-            KERNEL VERIFIED · Q4.11 WIDTH-8 ReLU · 592 CELLS · SHA-256 3cebea99286e… · TWO-PLANE (1/592 SPOT &lt;70ms + GLOBAL NANODA CHECKED)
-          </div>
+          <div id="ctrl-t5b-strip" class="ctrl-verify-banner">CERTIFICATE NOT LOADED</div>
           <div id="ctrl-verify-banner" class="ctrl-verify-banner" hidden></div>
           <div id="ctrl-proof-list" class="ctrl-proof-list"></div>
 
@@ -1520,7 +1518,7 @@ LIMIT 50</pre>
       </div>
       <div class="prov-mobile-tools">
         <button id="prov-open-stack" class="btn btn-xs" data-ctrl="chip" type="button">STACK (L7–L0)</button>
-        <button id="prov-open-exhibits" class="btn btn-xs" data-ctrl="chip" type="button">EXHIBITS (5)</button>
+        <button id="prov-open-exhibits" class="btn btn-xs" data-ctrl="chip" type="button">EXHIBITS</button>
         <button id="prov-open-mcp" class="btn btn-xs" data-ctrl="chip" type="button">MCP / Agents</button>
       </div>
     </div>
@@ -1619,8 +1617,8 @@ LIMIT 50</pre>
       <button class="stack-row" type="button" data-stack-jump="verify"><span class="stack-l">L5</span><span class="stack-n"><svg class="stack-ico" aria-hidden="true"><use href="#ig-guard"/></svg>Independent Proof Kernel &amp; Lifters</span><span class="stack-d">nanoda_lib 0.4.33 Wasm (<span id="stack-proof-cnt">127</span> proofs) · Aeneas · rustc TV ↗</span></button>
       <button class="stack-row" type="button" data-stack-jump="riscv"><span class="stack-l">L4</span><span class="stack-n"><svg class="stack-ico" aria-hidden="true"><use href="#nav-os"/></svg>Firmware Boot ROM &amp; Stage-3 Microkernel</span><span class="stack-d">physproof-system/os (#os / #riscv) · Sv39 + 8-PMP + F_P61 IPC ↗</span></button>
       <button class="stack-row" type="button" data-stack-jump="riscv"><span class="stack-l">L3</span><span class="stack-n"><svg class="stack-ico" aria-hidden="true"><use href="#nav-engine"/></svg>RISC-V RV64GC + custom-0 ISA Contract</span><span class="stack-d">physproof-system · Shared hardware/software boundary (RTL ⊑ ISA ⊑ OS) ↗</span></button>
-      <button class="stack-row" type="button" data-stack-jump="soc"><span class="stack-l">L2</span><span class="stack-n"><svg class="stack-ico" aria-hidden="true"><use href="#nav-soc"/></svg>Digital Logic, RTL &amp; System-on-Chip</span><span class="stack-d">physproof-system/silicon (#soc) · Verilog-2005 · Yosys LEC · 17/17 mutants (11 RTL + 6 CMOS) ↗</span></button>
-      <button class="stack-row" type="button" data-stack-jump="soc-die"><span class="stack-l">L1</span><span class="stack-n"><svg class="stack-ico" aria-hidden="true"><use href="#nav-stack"/></svg>Physical Silicon Layout &amp; Photomasks</span><span class="stack-d">SKY130A OpenPDK · LibreLane 3.0.17 · 5,692 cells · 0 DRC/LVS ↗</span></button>
+      <button class="stack-row" type="button" data-stack-jump="soc"><span class="stack-l">L2</span><span class="stack-n"><svg class="stack-ico" aria-hidden="true"><use href="#nav-soc"/></svg>Digital Logic, RTL &amp; System-on-Chip</span><span class="stack-d">physproof-system/silicon (#soc) · Verilog-2005 · Yosys LEC · RTL + CMOS mutants ↗</span></button>
+      <button class="stack-row" type="button" data-stack-jump="soc-die"><span class="stack-l">L1</span><span class="stack-n"><svg class="stack-ico" aria-hidden="true"><use href="#nav-stack"/></svg>Physical Silicon Layout &amp; Photomasks</span><span class="stack-d">SKY130A OpenPDK · LibreLane · GDSII layout ↗</span></button>
       <button class="stack-row stack-row-tcb" type="button" data-stack-jump="lab"><span class="stack-l">L0</span><span class="stack-n"><svg class="stack-ico" aria-hidden="true"><use href="#nav-lab"/></svg>Material Science, Device Physics &amp; Lab Reality</span><span class="stack-d">Physical TCB (SOC-008) · Landauer k_B T ln 2 · E4 empirical labs ↗</span></button>
       <button id="stack-threads-jump" class="stack-row stack-row-accent" type="button" data-stack-jump="journal-threads"><span class="stack-l">L6→L0</span><span class="stack-n"><svg class="stack-ico" aria-hidden="true"><use href="#nav-journal"/></svg>Vertical Full-Stack Proof Threads (PP-0027 · PP-0028 · PP-0029)</span><span class="stack-d">Landauer · SourceCoding MAC61 · BusyBeaver RV64 · Open in #journal ↗</span></button>
     </div>

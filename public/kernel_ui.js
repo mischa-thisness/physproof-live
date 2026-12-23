@@ -2,6 +2,7 @@
 
 const ASSET_V = new URL(import.meta.url).searchParams.get('v') || '';
 const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
+const { add, fig, has, MISSING, plain } = await import(assetUrl('./figures.js'));
 
 let worker = null;
 let workerIdleTimer = null;
@@ -32,28 +33,25 @@ export function isHeavyAuditProfile(item) {
   return item?.wasm_profile === 'desktop_heavy_audit';
 }
 
+/** The peak memory of a heavy proof, or undefined if the proof list doesn't state it. */
 export function heavyAuditRamLabel(item) {
   if (item?.peak_ram_label) return String(item.peak_ram_label);
-  if (Number.isFinite(Number(item?.peak_ram_gib))) {
-    return `~${Number(item.peak_ram_gib).toFixed(2)} GiB`;
-  }
-  return '~1.13 GiB';
+  return has(item?.peak_ram_gib) ? `~${item.peak_ram_gib.toFixed(2)} GiB` : undefined;
 }
 
-function extractReportStats(report, ms) {
-  const axioms = Array.isArray(report?.axioms) ? report.axioms : [];
-  const targetConeAxioms = Array.isArray(report?.target_cone_axioms)
-    ? report.target_cone_axioms
-    : [];
+const heavyRamTip = (item) => (heavyAuditRamLabel(item) ? `${heavyAuditRamLabel(item)} peak Wasm RAM` : 'peak Wasm RAM not on file');
+
+/** What the kernel reported about one proof. Whatever it did not report stays undefined. */
+export function extractReportStats(report, ms) {
   return {
     ms,
-    decls: report?.decls_checked ?? report?.num_decls ?? 0,
-    axioms,
+    decls: report?.decls_checked ?? report?.num_decls,
+    axioms: report?.axioms,
     zero_axioms: report?.zero_axioms === true,
-    target_cone_decls: Number(report?.target_cone_decls ?? 0),
-    target_cone_axioms: targetConeAxioms,
-    target_cone_quots: Number(report?.target_cone_quots ?? 0),
-    target_cone_opaques: Number(report?.target_cone_opaques ?? 0),
+    target_cone_decls: report?.target_cone_decls,
+    target_cone_axioms: report?.target_cone_axioms,
+    target_cone_quots: report?.target_cone_quots,
+    target_cone_opaques: report?.target_cone_opaques,
   };
 }
 
@@ -117,8 +115,7 @@ export function verifyProofInSharedWorker(item, onProgress = null) {
         }
         pendingReqs.delete(myId);
         if (msg.type === 'done' && msg.report?.proves_target === true) {
-          const ms = msg.timings?.verifyMs ?? 0;
-          const stats = extractReportStats(msg.report, ms);
+          const stats = extractReportStats(msg.report, msg.timings?.verifyMs);
           recordVerifiedProof(key, stats);
           resolve({
             ok: true,
@@ -129,16 +126,9 @@ export function verifyProofInSharedWorker(item, onProgress = null) {
         } else {
           resolve({
             ok: false,
-            ms: 0,
-            decls: 0,
-            axioms: [],
-            zero_axioms: false,
-            target_cone_decls: 0,
-            target_cone_axioms: [],
-            target_cone_quots: 0,
-            target_cone_opaques: 0,
             error: msg.error || msg.report?.objection || 'Verification failed',
             report: msg.report || null,
+            timings: msg.timings,
           });
         }
       },
@@ -148,17 +138,17 @@ export function verifyProofInSharedWorker(item, onProgress = null) {
 }
 
 function fmtBytes(n) {
+  if (!has(n)) return MISSING;
   if (n >= 1048576) return `${(n / 1048576).toFixed(2)} MB`;
   if (n >= 1024) return `${(n / 1024).toFixed(1)} KB`;
   return `${n} B`;
 }
 
 export function fmtMs(ms) {
-  const v = Number(ms);
-  if (!Number.isFinite(v) || v < 0) return '0ms';
-  if (v >= 1000) return `${(v / 1000).toFixed(2)}s`;
-  if (v >= 10) return `${Math.round(v)}ms`;
-  return `${v.toFixed(1)}ms`;
+  if (!has(ms)) return MISSING;
+  if (ms >= 1000) return `${(ms / 1000).toFixed(2)}s`;
+  if (ms >= 10) return `${Math.round(ms)}ms`;
+  return `${ms.toFixed(1)}ms`;
 }
 
 function proofDomain(item) {
@@ -293,7 +283,7 @@ export function createKernelVerifier({
           const banner = document.createElement('div');
           banner.className = 'k-banner k-err';
           const sp = document.createElement('span');
-          sp.textContent = `${heavySkipped.length} Desktop Heavy Audit closure(s) skipped by Verify All — click an item to confirm (${heavyAuditRamLabel(heavySkipped[0])} RAM).`;
+          sp.textContent = `${heavySkipped.length} Desktop Heavy Audit closure(s) skipped by Verify All — click an item to confirm.`;
           const xBtn = document.createElement('button');
           xBtn.type = 'button';
           xBtn.className = 'k-banner-x';
@@ -322,8 +312,8 @@ export function createKernelVerifier({
           const res = await verifyProof(targets[i]);
           if (res?.ok) {
             okCount++;
-            totalDecls += res.decls || 0;
-            totalMs += res.verifyMs || 0;
+            totalDecls = add(totalDecls, res.decls);
+            totalMs = add(totalMs, res.verifyMs);
           }
         } catch (_) {}
       }
@@ -342,8 +332,8 @@ export function createKernelVerifier({
           ? ` · ${heavySkipped.length} heavy audit skipped (click to confirm)`
           : '';
         sp.textContent = stopped
-          ? `BATCH STOPPED · ${okCount}/${targets.length} verified (${totalDecls.toLocaleString()} decls · ${totStr} CPU)${heavyNote}`
-          : `✓ BATCH VERIFIED ${okCount}/${targets.length} CLOSURES ON YOUR CPU (${totalDecls.toLocaleString()} decls · ${totStr})${heavyNote}`;
+          ? `BATCH STOPPED · ${okCount}/${targets.length} verified (${fig(totalDecls)} decls · ${totStr} CPU)${heavyNote}`
+          : `✓ BATCH VERIFIED ${okCount}/${targets.length} CLOSURES ON YOUR CPU (${fig(totalDecls)} decls · ${totStr})${heavyNote}`;
         const xBtn = document.createElement('button');
         xBtn.type = 'button';
         xBtn.className = 'k-banner-x';
@@ -369,10 +359,14 @@ export function createKernelVerifier({
         if (shared) manifest = shared;
       } catch (_) {}
     }
+    manifest ||= await fetch('/proofs.json').then((res) => (res.ok ? res.json() : null)).catch(() => null);
     if (!manifest) {
-      const res = await fetch('/proofs.json');
-      if (!res.ok) throw new Error(`No proof manifest available (HTTP ${res.status})`);
-      manifest = await res.json();
+      // Not kept: the next time the drawer opens, it asks again.
+      const missing = document.createElement('div');
+      missing.className = 'k-empty';
+      missing.textContent = 'The proof list /proofs.json could not be loaded.';
+      listEl?.replaceChildren(missing);
+      return null;
     }
     syncDomainCounts();
     renderProofList();
@@ -388,7 +382,7 @@ export function createKernelVerifier({
         const pct = Math.round((doneN / Math.max(1, all.length)) * 100);
         const sysN = all.filter((p) => String(p.tier || '').includes('PhysProofSoC') || String(p.tier || '').includes('PhysProof OS') || String(p.tier || '').includes('PhysProof ISA') || String(p.tier || '').includes('PhysProof-SoC') || String(p.tier || '').includes('PhysProof System') || String(p.key || '').startsWith('soc_') || String(p.key || '').startsWith('os_') || String(p.key || '').startsWith('stage0_')).length;
         const ppN = Math.max(0, all.length - sysN);
-        const cic0N = all.filter((p) => p.zero_axioms === true || String(p.tier || '').includes('CIC₀') || String(p.tier || '').includes('0 Axioms')).length;
+        const cic0N = all.filter((p) => p.zero_axioms === true).length;
         const buckets = [
           { label: '<50 KB', max: 51200, count: 0, tone: 'pure' },
           { label: '50–250 KB', max: 256000, count: 0, tone: 'neon' },
@@ -396,12 +390,9 @@ export function createKernelVerifier({
           { label: '1–3 MB', max: 3145728, count: 0, tone: 'pillar' },
           { label: '>3 MB', max: Infinity, count: 0, tone: 'sorry' },
         ];
-        for (const p of all) {
-          const gz = Number(p.gz_bytes || 0);
-          const b = buckets.find((x) => gz <= x.max) || buckets[buckets.length - 1];
-          b.count++;
-        }
-        const mobileOk = all.filter((p) => !isHeavyAuditProfile(p)).length;
+        const sized = all.filter((p) => has(p.gz_bytes));
+        for (const p of sized) buckets.find((x) => p.gz_bytes <= x.max).count++;
+        const mobileOk = all.filter((p) => p.wasm_profile === 'mobile_instant').length;
         const wrapBox = document.createElement('div');
         wrapBox.className = 'vk-two-col';
         wrapBox.append(
@@ -419,17 +410,17 @@ export function createKernelVerifier({
           vk.buildBarHistogram({
             title: 'CLOSURE GZIP SIZE DISTRIBUTION',
             icon: 'velocity',
-            subtitle: `${all.length} closures · independent nanoda_lib 0.4.33 Wasm32`,
+            subtitle: `${all.length} closures${sized.length < all.length ? ` · ${sized.length} with a size` : ''} · independent nanoda_lib 0.4.33 Wasm32`,
             badge: `${mobileOk}/${all.length} MOBILE-OK`,
             badgeCls: 'c-pure',
             height: 82,
             width: 360,
             formatVal: (v) => `${v}`,
-            items: buckets.map((b) => ({
+            items: !sized.length ? [] : buckets.map((b) => ({
               label: b.label,
               fullLabel: `Closures sized ${b.label} gz`,
               value: b.count,
-              readoutVal: `${b.count} closures (${Math.round((100 * b.count) / all.length)}%)`,
+              readoutVal: `${b.count} closures (${Math.round((100 * b.count) / sized.length)}%)`,
               detail: 'Independent nanoda_lib 0.4.33 Wasm32 typechecker',
               tone: b.tone,
             })),
@@ -554,7 +545,7 @@ export function createKernelVerifier({
         const heavyPill = document.createElement('span');
         heavyPill.className = 'pill k-pill-heavy';
         heavyPill.dataset.tipKey = 'kernel.pill.heavy';
-        heavyPill.dataset.tipLive = `${heavyAuditRamLabel(item)} peak Wasm RAM`;
+        heavyPill.dataset.tipLive = heavyRamTip(item);
         heavyPill.textContent = 'HEAVY AUDIT';
         right.appendChild(heavyPill);
       }
@@ -565,7 +556,7 @@ export function createKernelVerifier({
       btn.textContent = 'VERIFY';
       if (isHeavy) {
         btn.dataset.tipKey = 'kernel.verify.heavy';
-        btn.dataset.tipLive = `${heavyAuditRamLabel(item)} peak Wasm RAM`;
+        btn.dataset.tipLive = heavyRamTip(item);
       }
       btn.addEventListener('click', (ev) => {
         ev.stopPropagation();
@@ -590,7 +581,7 @@ export function createKernelVerifier({
         ? `${fmtBytes(item.gz_bytes)} gz → ${fmtBytes(item.raw_bytes)} raw`
         : `${fmtBytes(item.gz_bytes)} gz`;
       sizeMeta.textContent = isHeavy
-        ? `${baseSize} · ${heavyAuditRamLabel(item)} RAM · Desktop Heavy Audit`
+        ? `${baseSize} · ${heavyRamTip(item)} · Desktop Heavy Audit`
         : baseSize;
       act.appendChild(sizeMeta);
 
@@ -655,7 +646,6 @@ export function createKernelVerifier({
 
   async function verifyProof(item, opts = {}) {
     if (isHeavyAuditProfile(item) && !opts.confirmedHeavy) {
-      const ram = heavyAuditRamLabel(item);
       activeKey = item.key || item.decl;
       syncCardHighlights(null);
       statusEl.textContent = 'CONFIRM HEAVY AUDIT';
@@ -668,7 +658,7 @@ export function createKernelVerifier({
       const title = document.createElement('span');
       title.className = 'k-heavy-guard-title';
       title.dataset.tipKey = 'kernel.heavy.title';
-      title.textContent = `${ram} RAM · Desktop Heavy Audit`;
+      title.textContent = `Desktop Heavy Audit · ${heavyRamTip(item)}`;
       const dismissBtn = document.createElement('button');
       dismissBtn.type = 'button';
       dismissBtn.className = 'k-banner-x';
@@ -686,7 +676,7 @@ export function createKernelVerifier({
       const body = document.createElement('div');
       body.className = 'k-heavy-guard-body';
       body.textContent =
-        `${item.decl} requires deep WHNF kernel reduction (${ram} peak Wasm linear memory) ` +
+        `${item.decl} requires deep WHNF kernel reduction (${heavyRamTip(item)}) ` +
         `and is skipped by Verify All to prevent mobile browser OOM. Click below to run on a desktop CPU.`;
 
       const actions = document.createElement('div');
@@ -694,7 +684,7 @@ export function createKernelVerifier({
       const confirmBtn = document.createElement('button');
       confirmBtn.type = 'button';
       confirmBtn.className = 'btn btn-xs k-heavy-confirm-btn';
-      confirmBtn.textContent = `CONFIRM & VERIFY (${ram} RAM)`;
+      confirmBtn.textContent = 'CONFIRM & VERIFY';
       confirmBtn.addEventListener('click', () => {
         verifyProof(item, { confirmedHeavy: true });
       });
@@ -786,7 +776,7 @@ export function createKernelVerifier({
             banner.className = proved ? 'k-banner k-ok' : 'k-banner k-err';
             const bannerTxt = document.createElement('span');
             bannerTxt.textContent = proved
-              ? `✓ KERNEL VERIFIED IN BROWSER (${r.decls_checked.toLocaleString()} declarations, 0 errors)`
+              ? `✓ KERNEL VERIFIED IN BROWSER (${fig(r.decls_checked)} declarations, 0 errors)`
               : `✗ ${r.ok ? 'NOT PROVED' : 'KERNEL REJECTED'}: ${r.objection || 'unknown error'}`;
             const clearBtn = document.createElement('button');
             clearBtn.type = 'button';
@@ -814,19 +804,14 @@ export function createKernelVerifier({
               cert.appendChild(tier0Badge);
             }
 
-            const coneAxiomsTxt = stats.target_cone_axioms.length
-              ? stats.target_cone_axioms.join(', ')
-              : '0 axioms';
+            const listed = (axioms, none) => (Array.isArray(axioms) ? axioms.join(', ') || none : 'axioms not reported');
+            const coneAxiomsTxt = listed(stats.target_cone_axioms, '0 axioms');
             const coneCls = r.zero_axioms === true
               ? 'c-tier0'
-              : stats.target_cone_axioms.length || stats.target_cone_quots || stats.target_cone_opaques
-                ? 'c-ax'
-                : 'c-pure';
-            const axiomClosureTxt = r.axioms.length
-              ? r.axioms.join(', ')
-              : r.zero_axioms === true
-                ? '0 axioms · 0 quots · 0 opaques (pure CIC₀)'
-                : '0 axioms (file)';
+              : stats.target_cone_axioms?.length === 0 && stats.target_cone_quots === 0 && stats.target_cone_opaques === 0
+                ? 'c-pure'
+                : 'c-ax';
+            const axiomClosureTxt = listed(r.axioms, r.zero_axioms === true ? '0 axioms · 0 quots · 0 opaques (pure CIC₀)' : '0 axioms (file)');
             const axiomClosureCls = r.zero_axioms === true
               ? 'c-tier0'
               : r.standard_axioms_only
@@ -845,19 +830,19 @@ export function createKernelVerifier({
               kvRow('Wire / NDJSON Size', `${fmtBytes(t.gzBytes)} gzip -> ${fmtBytes(t.rawBytes)} raw`),
               kvRow(
                 'Declarations Verified',
-                `${r.decls_checked.toLocaleString()} total (${r.theorems} thm · ${r.definitions} def · ${r.inductives} ind · ${r.constructors} ctor · ${r.recursors} rec · ${r.quots} quot · ${r.opaques ?? 0} opq)`
+                `${fig(r.decls_checked)} total (${plain(r.theorems)} thm · ${plain(r.definitions)} def · ${plain(r.inductives)} ind · ${plain(r.constructors)} ctor · ${plain(r.recursors)} rec · ${plain(r.quots)} quot · ${plain(r.opaques)} opq)`
               ),
               kvRow(
                 'Kernel DAG Nodes',
-                `${r.expr_nodes.toLocaleString()} exprs · ${r.level_nodes.toLocaleString()} levels · ${r.name_nodes.toLocaleString()} names`
+                `${fig(r.expr_nodes)} exprs · ${fig(r.level_nodes)} levels · ${fig(r.name_nodes)} names`
               ),
               kvRow(
                 'Target Proof Audit',
-                `is_proof=${r.target_is_proof} · AST DAG=${r.target_ast_nodes.toLocaleString()} nodes`
+                `is_proof=${r.target_is_proof} · AST DAG=${fig(r.target_ast_nodes)} nodes`
               ),
               kvRow(
                 'Target Cone Audit',
-                `${stats.target_cone_decls.toLocaleString()} decls · ${coneAxiomsTxt} · ${stats.target_cone_quots} quots · ${stats.target_cone_opaques} opaques`,
+                `${fig(stats.target_cone_decls)} decls · ${coneAxiomsTxt} · ${plain(stats.target_cone_quots)} quots · ${plain(stats.target_cone_opaques)} opaques`,
                 coneCls
               ),
               kvRow('Axiom Closure', axiomClosureTxt, axiomClosureCls)
@@ -883,9 +868,9 @@ export function createKernelVerifier({
                 title: r.target_name || item.decl,
                 subtitle: `${r.lean_version} · Verified locally on visitor CPU in ${fmtMs(t.verifyMs)}`,
                 rows: [
-                  ['DECLARATIONS', `${r.decls_checked.toLocaleString()} (${r.theorems} thm · ${r.definitions} def)`],
-                  ['TARGET CONE', `${stats.target_cone_decls.toLocaleString()} decls · ${coneAxiomsTxt}`],
-                  ['QUOTS / OPAQUES', `${stats.target_cone_quots} quots · ${stats.target_cone_opaques} opaques`],
+                  ['DECLARATIONS', `${fig(r.decls_checked)} (${plain(r.theorems)} thm · ${plain(r.definitions)} def)`],
+                  ['TARGET CONE', `${fig(stats.target_cone_decls)} decls · ${coneAxiomsTxt}`],
+                  ['QUOTS / OPAQUES', `${plain(stats.target_cone_quots)} quots · ${plain(stats.target_cone_opaques)} opaques`],
                   ['WIRE / TIMING', `${fmtBytes(t.gzBytes)} gz · check ${fmtMs(t.verifyMs)}`],
                 ],
                 footer: `Independent kernel: ${r.engine} · 0 errors`,

@@ -193,7 +193,7 @@ export function createIndexToolbar(api) {
     const list = document.createElement('div');
     list.className = 'idx-pop-list';
     for (const spec of VENDOR_SPECS) {
-      const count = st.vendorCounts[spec.key] ?? 0;
+      const count = st.vendorCounts[spec.key];
       const checked = st.selectedVendors.has(spec.key);
       const isSolo = st.soloVendorKey === spec.key;
 
@@ -223,7 +223,7 @@ export function createIndexToolbar(api) {
 
       const cnt = document.createElement('span');
       cnt.className = 'idx-pop-cnt';
-      cnt.textContent = count > 0 ? api.fmtNum(count) : spec.lazy ? 'lazy' : '0';
+      cnt.textContent = count > 0 || (count === 0 && !spec.lazy) ? api.fmtNum(count) : spec.lazy ? 'lazy' : '—';
 
       mainBtn.append(chk, mkSvg(spec.glyph, 'idx-ag-ico'), meta, cnt);
       mainBtn.addEventListener('click', (ev) => {
@@ -393,12 +393,13 @@ function mountHudViz(el, containerId, svg, captionText) {
   box.replaceChildren(svg, cap);
 }
 
-export function renderEngineHudViz({ el, searchLatencyHist: samples, coldBootMsLast, meta }) {
+export function renderEngineHudViz({ el, searchLatencyHist, coldBootMsLast, meta }) {
   const box = el('hud-viz-engine');
   if (!box) return;
   const W = 96, H = 23;
   const svg = svgNode('svg', { class: 'hud-svg', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none' });
   svg.appendChild(svgNode('line', { x1: 0, y1: H - 1, x2: W, y2: H - 1, class: 'hsvg-grid' }));
+  const samples = searchLatencyHist.map((us) => Math.max(10, Math.min(2000, us))); // one slow search must not flatten the line
   const maxV = Math.max(120, ...samples);
   if (samples.length === 1) {
     const bw = 6, h = Math.max(3, Math.round((samples[0] / maxV) * (H - 4)));
@@ -415,7 +416,7 @@ export function renderEngineHudViz({ el, searchLatencyHist: samples, coldBootMsL
       svgNode('circle', { cx: pts[n - 1][0], cy: pts[n - 1][1], r: 2, class: 'hsvg-dot-live' }),
     );
   }
-  const bootTxt = coldBootMsLast > 0 ? `boot ${coldBootMsLast.toFixed(0)}ms` : '1-RTT boot';
+  const bootTxt = `boot ${coldBootMsLast > 0 ? `${coldBootMsLast.toFixed(0)}ms` : '—'}`;
   const cores = meta?.trust_contracts?.repos?.live?.live_actuals?.wasm_cores;
   mountHudViz(el, 'hud-viz-engine', svg, `${bootTxt} · ${cores ?? '—'} wasm cores`);
 }
@@ -515,8 +516,10 @@ export function renderHudMicroViz({ el, wasmInstance, wasmMemory, meta, proofMap
   renderEngineHudViz({ el, searchLatencyHist, coldBootMsLast, meta });
 }
 
-export async function runLiveMcpTest({ btn, outEl, fmtNum, onAfter }) {
+export async function runLiveMcpTest({ btn, outEl, fmtNum, meta, onAfter }) {
   const orig = btn.textContent, t0 = performance.now();
+  const n = (value) => (Number.isFinite(value) ? fmtNum(value) : '—');
+  const { mcp_tools: tools, mcp_resources: resources } = meta?.trust_contracts?.repos?.live?.live_actuals || {};
   btn.disabled = true; btn.textContent = 'RUNNING…';
   outEl.hidden = false; outEl.className = 'ag-mcp-test-out';
   outEl.textContent = 'POST /mcp · JSON-RPC 2.0 tools/call physproof_overview…';
@@ -529,13 +532,13 @@ export async function runLiveMcpTest({ btn, outEl, fmtNum, onAfter }) {
     const ms = (performance.now() - t0).toFixed(1), actionHdr = res.headers.get('X-MCP-Action') || 'tool:physproof_overview', doc = await res.json(), sc = doc?.result?.structuredContent;
     if (!res.ok || doc?.error || doc?.result?.isError) throw new Error(doc?.error?.message || `HTTP ${res.status}`);
     const ls = sc?.lean_corpus?.stats || {}, soc = sc?.silicon_rtl || {}, os = sc?.riscv_os || {}, tel = sc?.telemetry || {};
-    const pureStr = typeof ls.pure_pct === 'number' ? `${ls.pure_pct.toFixed(1)}%` : '?';
+    const pureStr = typeof ls.pure_pct === 'number' ? `${ls.pure_pct.toFixed(1)}%` : '—';
     outEl.className = 'ag-mcp-test-out is-ok';
     outEl.textContent = [
-      `✓ HTTP ${res.status} · ${ms} ms · X-MCP-Action: ${actionHdr} · read-only (22 tools · 19 res · 6 tmpl · 5 prompts · completions)`,
-      `  Lean 4: ${fmtNum(ls.project_modules ?? ls.total_modules ?? 0)} modules · ${pureStr} pure · ${fmtNum(ls.total_sorrys ?? 0)} sorrys · ${sc?.kernel_proofs?.count ?? '?'} nanoda_lib proofs`,
-      `  Silicon: ${soc.kernel_theorems ?? '?'} thms · ${soc.mutants_killed ?? '?'}/${soc.mutants_total ?? '?'} mutants · OS: Stage ${os.stage || '?'} (${os.sorrys ?? 0} sorry)`,
-      `  Telemetry: ${fmtNum(tel.agent_totals?.total_sessions ?? 0)} AI agents · ${fmtNum(tel.human_totals?.total_sessions ?? 0)} humans · ${fmtNum(tel.totals?.total_sessions ?? 0)} total sessions`,
+      `✓ HTTP ${res.status} · ${ms} ms · X-MCP-Action: ${actionHdr} · read-only (${n(tools)} tools · ${n(resources)} res)`,
+      `  Lean 4: ${n(ls.project_modules ?? ls.total_modules)} modules · ${pureStr} pure · ${n(ls.total_sorrys)} sorrys · ${n(sc?.kernel_proofs?.count)} nanoda_lib proofs`,
+      `  Silicon: ${n(soc.kernel_theorems)} thms · ${n(soc.mutants_killed)}/${n(soc.mutants_total)} mutants · OS: Stage ${os.stage || '—'} (${n(os.sorrys)} sorry)`,
+      `  Telemetry: ${n(tel.agent_totals?.total_sessions)} AI agents · ${n(tel.human_totals?.total_sessions)} humans · ${n(tel.totals?.total_sessions)} total sessions`,
       `  Endpoints: /llms-full.txt · /epistemic-manifest.json · /datasets.json · /.well-known/graph · /engine.json · /feed.xml`,
     ].join('\n');
     onAfter?.();

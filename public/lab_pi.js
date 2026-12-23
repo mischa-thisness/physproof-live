@@ -1,6 +1,16 @@
 // PhysProof Live — Strictly Lazy #lab/pi Cockpit (The pi Lab: Equidistribution, Irrationality & Borel Normality)
 // Zero cold-boot bytes on / · Zero DO RPCs · Reuses ui.wasm + kernel.wasm · Zero inline styles · Zero innerHTML · Strict CSP.
 const { loadUiWasm } = await import(`./ui_wasm.js${new URL(import.meta.url).search}`);
+const { MISSING, fig, fixed, has, percentOf, plain, ratioOf, sumOf } = await import(`./figures.js${new URL(import.meta.url).search}`);
+
+const compact = (value) => fig(value, (n) => n.toLocaleString('en-US', { notation: 'compact', maximumFractionDigits: 2 }));
+const signed = (value) => fig(value, (n) => `${n >= 0 ? '+' : ''}${n}`);
+const scientific = (value) => fig(value, (n) => n.toExponential(2));
+/** 100,000,000 as 10⁸, any other number in full. */
+const powerOfTen = (value) => fig(value, (n) => {
+  const power = Math.log10(n);
+  return Number.isInteger(power) ? `10${[...String(power)].map((d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d] ?? '⁻').join('')}` : n.toLocaleString('en-US');
+});
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const ASSET_V = (() => {
@@ -67,7 +77,7 @@ export function runBbpHexSpigot(uiWasm, offset = 0, chunks = 2, checkpoints = []
   }
   const hex = hexGroups.join('');
   const first8 = hexGroups[0] || '';
-  const cp = (Array.isArray(checkpoints) ? checkpoints : []).find((x) => Number(x.d) === d) || null;
+  const cp = (Array.isArray(checkpoints) ? checkpoints : []).find((x) => x.d === d) || null;
   const matchedCheckpoint = cp ? { ...cp, exactMatch: first8 === String(cp.hex8 || '').toUpperCase() } : null;
   return {
     offset: d,
@@ -358,6 +368,9 @@ function buildDiscrepancySvg(checkpoints, maxSteps) {
   return svg;
 }
 
+/** How many times smaller the Weyl sum of the linear rotation is. */
+const weylGap = (checkpoint) => fig(ratioOf(checkpoint.S1_bc, checkpoint.S1_lin), (n) => `${Math.round(n).toLocaleString('en-US')}×`);
+
 function buildColabSweepSvg(checkpoints) {
   const W = 520;
   const H = 165;
@@ -382,7 +395,7 @@ function buildColabSweepSvg(checkpoints) {
     class: 'pi-svg',
     viewBox: `0 0 ${W} ${H}`,
     role: 'img',
-    'aria-label': 'Google Colab 10^8-step log-log scaling of Weyl |S_1| for Bailey-Crandall x_n versus linear rotation n pi',
+    'aria-label': 'Google Colab log-log scaling of Weyl |S_1| for Bailey-Crandall x_n versus linear rotation n pi',
   });
 
   for (const ly of [-1, -3, -5, -7]) {
@@ -400,28 +413,32 @@ function buildColabSweepSvg(checkpoints) {
     svg.appendChild(t);
   }
 
-  const ptsBc = checkpoints.map((c) => `${mapX(c.N).toFixed(1)},${mapY(c.S1_bc).toFixed(1)}`).join(' ');
-  const ptsLin = checkpoints.map((c) => `${mapX(c.N).toFixed(1)},${mapY(c.S1_lin).toFixed(1)}`).join(' ');
-  const ptsTr = checkpoints.map((c) => `${mapX(c.N).toFixed(1)},${mapY(c.transfer_diff).toFixed(1)}`).join(' ');
+  const line = (key) => checkpoints.filter((c) => has(c.N, c[key]));
+  const pointsOf = (key) => line(key).map((c) => `${mapX(c.N).toFixed(1)},${mapY(c[key]).toFixed(1)}`).join(' ');
+  const ptsBc = pointsOf('S1_bc');
+  const ptsLin = pointsOf('S1_lin');
+  const ptsTr = pointsOf('transfer_diff');
 
   if (ptsTr) svg.appendChild(svgEl('polyline', { points: ptsTr, class: 'pi-svg-ref' }));
   if (ptsBc) svg.appendChild(svgEl('polyline', { points: ptsBc, class: 'pi-svg-curve-bc' }));
   if (ptsLin) svg.appendChild(svgEl('polyline', { points: ptsLin, class: 'pi-svg-curve-lin' }));
 
-  for (const c of checkpoints) {
-    svg.appendChild(svgEl('circle', { cx: mapX(c.N).toFixed(1), cy: mapY(c.S1_bc).toFixed(1), r: '2.3', class: 'pi-svg-bar' }));
-    svg.appendChild(svgEl('circle', { cx: mapX(c.N).toFixed(1), cy: mapY(c.S1_lin).toFixed(1), r: '2.3', class: 'pi-svg-bar-hi' }));
+  for (const [key, cls] of [['S1_bc', 'pi-svg-bar'], ['S1_lin', 'pi-svg-bar-hi']]) {
+    for (const c of line(key)) {
+      svg.appendChild(svgEl('circle', { cx: mapX(c.N).toFixed(1), cy: mapY(c[key]).toFixed(1), r: '2.3', class: cls }));
+    }
   }
 
+  const last = checkpoints[checkpoints.length - 1];
   const l1 = svgEl('text', { x: padL + 4, y: 12, class: 'pi-svg-leg-bc' });
-  l1.textContent = '― |S₁(x_n)| BC (5.93e-5 @ 10⁸)';
+  l1.textContent = `― |S₁(x_n)| BC (${scientific(last.S1_bc)} @ ${powerOfTen(last.N)})`;
   const l2 = svgEl('text', { x: padL + 205, y: 12, class: 'pi-svg-leg-lin' });
-  l2.textContent = '― |S₁(nπ)| Linear (2.10e-8 · 2,825×↓)';
+  l2.textContent = `― |S₁(nπ)| Linear (${scientific(last.S1_lin)} · ${weylGap(last)}↓)`;
   svg.append(l1, l2);
   return svg;
 }
 
-function buildDigit10MSvg(perDigit) {
+function buildDigit10MSvg({ total_digits: total, single_digit_chi2: chi } = {}) {
   const W = 480;
   const H = 146;
   const padL = 42;
@@ -437,11 +454,11 @@ function buildDigit10MSvg(perDigit) {
     class: 'pi-svg',
     viewBox: `0 0 ${W} ${H}`,
     role: 'img',
-    'aria-label': '10 million decimal digit deviations from exact 1,000,000 expectation across digits 0 through 9',
+    'aria-label': 'How far the count of each decimal digit is from an even share',
   });
 
   svg.appendChild(svgEl('line', { x1: padL, y1: midY.toFixed(1), x2: W - padR, y2: midY.toFixed(1), class: 'pi-svg-ref' }));
-  for (const [val, lbl] of [[1000, '+1k'], [0, '1M'], [-1000, '-1k']]) {
+  for (const [val, lbl] of [[1000, '+1k'], [0, '0'], [-1000, '-1k']]) {
     const y = midY - (val / maxAbs) * (plotH * 0.5);
     svg.appendChild(svgEl('line', { x1: padL, y1: y.toFixed(1), x2: W - padR, y2: y.toFixed(1), class: 'pi-svg-grid' }));
     const t = svgEl('text', { x: padL - 5, y: (y + 3).toFixed(1), class: 'pi-svg-axis', 'text-anchor': 'end' });
@@ -451,7 +468,7 @@ function buildDigit10MSvg(perDigit) {
 
   const slot = plotW / 10;
   const bw = slot * 0.58;
-  for (const row of perDigit) {
+  for (const row of (chi?.per_digit || []).filter((r) => has(r.d, r.dev))) {
     const cx = padL + (row.d + 0.5) * slot;
     const h = Math.abs(row.dev / maxAbs) * (plotH * 0.5);
     const y = row.dev >= 0 ? midY - h : midY;
@@ -475,7 +492,7 @@ function buildDigit10MSvg(perDigit) {
     svg.append(td, tv);
   }
   const hdr = svgEl('text', { x: padL + 4, y: 11, class: 'pi-svg-axis' });
-  hdr.textContent = 'Deviation from 1,000,000 per digit (N = 10,000,000 · χ² = 2.784, p = 0.9722)';
+  hdr.textContent = `Deviation from ${fig(ratioOf(total, 10))} per digit (N = ${fig(total)} · χ² = ${fig(chi?.chi2, fixed(3))}, p = ${plain(chi?.p_value)})`;
   svg.appendChild(hdr);
   return svg;
 }
@@ -736,7 +753,7 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
     doc = await res.json();
   } catch (err) {
     loading.textContent = `Failed to load #lab/pi: ${err.message || err}`;
-    return { destroy() {} };
+    return null; // not kept: opening the tab tries again
   }
 
   hostEl.textContent = '';
@@ -779,15 +796,19 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
     }
   }
   const kernelClosuresCount = wasmClosureKeySet.size;
-  const nativeVerifiedCount = allTargets.filter((t) => Boolean(t.native_nanoda?.verified)).length;
-  const falsifiedCount = (doc.dispatches || []).filter((d) => String(d.status).toUpperCase() === 'COLAB FALSIFIED').length;
-  const provedDispCount = (doc.dispatches || []).filter((d) => String(d.status).toUpperCase() === 'PROVED & KERNEL-VERIFIED').length;
+  const nativeTargets = allTargets.filter((t) => t.native_nanoda?.verified === true);
+  const nativeVerifiedCount = nativeTargets.length;
+  const nativeDecls = fig(nativeVerifiedCount ? sumOf(nativeTargets, (t) => t.native_nanoda.decls_checked) : undefined);
+  const countDispatches = (status) =>
+    Array.isArray(doc.dispatches) ? doc.dispatches.filter((d) => String(d.status).toUpperCase() === status).length : undefined;
+  const falsifiedCount = countDispatches('COLAB FALSIFIED');
+  const provedDispCount = countDispatches('PROVED & KERNEL-VERIFIED');
 
   // === Epistemic Notice Bar ===
   const notice = tip(domEl('div', 'pi-notice-bar'), 'lab.pi.charter');
   const noticeLeft = domEl('div', '');
   noticeLeft.append(
-    domEl('span', 'pi-notice-tag', 'EPISTEMIC CONTRACT · WAVE ' + (doc.wave || 1)),
+    domEl('span', 'pi-notice-tag', `EPISTEMIC CONTRACT · WAVE ${fig(doc.wave)}`),
     document.createTextNode(doc.epistemic_notice || '')
   );
   const noticeRight = domEl('div', 'pi-ctrl-row');
@@ -801,40 +822,34 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
 
   // === 4-KPI Executive Strip ===
   const kpiStrip = domEl('div', 'pi-kpi-strip');
+  const base = doc.empirical_baseline || {};
+  const steps = powerOfTen(doc.colab_1e8_sweep?.steps);
   const kpis = [
     [
       'VERIFIED EMPIRICAL BASELINE',
-      '10M dec · 10⁸ hex',
-      'χ²=2.784 (p=0.972) · 4.19M FFT bins · Colab 10⁸ BC sweep',
+      `${compact(base.total_digits)} dec · ${steps} hex`,
+      `χ²=${fig(base.single_digit_chi2?.chi2, fixed(3))} (p=${fig(base.single_digit_chi2?.p_value, fixed(3))}) · ${compact(base.fft_8m?.freq_bins)} FFT bins · Colab ${steps} BC sweep`,
       'c-live',
       'lab.pi.kpi_baseline',
     ],
     [
       'LEAN 4 CAMPAIGN TARGETS',
-      `${provedCount} / ${allTargets.length} PROVED`,
-      doc.campaign_summary_sub
-        ? `${doc.campaign_summary_sub}${doc.physproof_main_sha ? ` · main@${String(doc.physproof_main_sha).slice(0, 8)}` : ''}`
-        : (doc.physproof_main_sha
-          ? `133 theorems · 6 modules + 869 OAI · main@${String(doc.physproof_main_sha).slice(0, 8)}`
-          : (provedCount > 0 ? 'Audited standard axioms only' : 'In active formalization & blind /lean-audit (0 premature claims)')),
+      allTargets.length ? `${provedCount} / ${allTargets.length} PROVED` : MISSING,
+      `${doc.campaign_summary_sub || MISSING} · main@${doc.physproof_main_sha ? String(doc.physproof_main_sha).slice(0, 8) : MISSING}`,
       provedCount > 0 ? 'c-pure' : 'c-sorry',
       'lab.pi.kpi_targets',
     ],
     [
       'COLAB FALSIFICATIONS LOGGED',
-      `${falsifiedCount} FALSIFIED`,
+      Array.isArray(doc.dispatches) ? `${falsifiedCount} FALSIFIED` : MISSING,
       'Live counterexamples steering Lean 4 /theorem-solve pivots',
       'c-ax',
       'lab.pi.kpi_falsifications',
     ],
     [
       'KERNEL VERIFICATIONS (nanoda_lib)',
-      nativeVerifiedCount > 0 ? `${kernelClosuresCount} WASM · ${nativeVerifiedCount} NATIVE` : `${kernelClosuresCount} READY`,
-      kernelClosuresCount > 0
-        ? `${kernelClosuresCount} 1-click browser closures (1–5s) + 118,315-decl native μ(π)=2 receipt`
-        : (nativeVerifiedCount > 0
-          ? '118,315 native decls verified · 1-click Wasm activates as .ndjson.gz land'
-          : '1-click browser verification activates automatically as .ndjson.gz land'),
+      allTargets.length ? `${kernelClosuresCount} WASM · ${nativeVerifiedCount} NATIVE` : MISSING,
+      `1-click browser closures + native μ(π)=2 receipt over ${nativeDecls} decls`,
       kernelClosuresCount > 0 || nativeVerifiedCount > 0 ? 'c-pure' : 'c-pillar',
       'lab.pi.kpi_kernel',
     ],
@@ -859,7 +874,7 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
     const rMeta = statusPillMeta(rung.status);
     const rungKey = rung.num === 1 ? 'lab.pi.rung1' : rung.num === 2 ? 'lab.pi.rung2' : 'lab.pi.rung3';
     const rTop = tip(domEl('div', 'pi-rung-top'), rungKey);
-    rTop.append(domEl('span', 'pi-rung-num', `RUNG ${rung.num} · ${rung.owner_lane || ''}`), tip(domEl('span', rMeta.pillCls, rMeta.label), piStatusTipKey(rMeta.key)));
+    rTop.append(domEl('span', 'pi-rung-num', `RUNG ${fig(rung.num)} · ${rung.owner_lane || ''}`), tip(domEl('span', rMeta.pillCls, rMeta.label), piStatusTipKey(rMeta.key)));
     col.append(rTop, tip(domEl('h3', 'pi-rung-title', rung.title), rungKey), tip(domEl('p', 'pi-rung-sum', rung.summary), rungKey));
 
     const tgList = domEl('div', 'pi-rung-targets');
@@ -1367,27 +1382,29 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
   if (doc.colab_1e8_sweep && Array.isArray(doc.colab_1e8_sweep.checkpoints) && doc.colab_1e8_sweep.checkpoints.length) {
     const sw = doc.colab_1e8_sweep;
     sweepCard = domEl('section', 'lab-card');
-    sweepCard.setAttribute('aria-label', 'Google Colab 10^8-Step Scaling Telemetry');
+    sweepCard.setAttribute('aria-label', 'Google Colab Scaling Telemetry');
     const swHdr = tip(domEl('div', 'lab-card-hdr'), 'lab.pi.colab_scaling');
     swHdr.append(
-      domEl('span', 'lab-card-title', 'GOOGLE COLAB 10⁸-STEP BAILEY–CRANDALL SCALING & TAIL BOUND TELEMETRY'),
+      domEl('span', 'lab-card-title', `GOOGLE COLAB ${steps}-STEP BAILEY–CRANDALL SCALING & TAIL BOUND TELEMETRY`),
       tip(domEl('span', 'pi-pill pi-st-empirical', sw.classification || 'EMPIRICAL COLAB SWEEP'), 'lab.pi.status_empirical')
     );
     const swGrid = domEl('div', 'pi-emp-grid');
     const swChartWrap = tip(domEl('div', 'pi-chart-box'), 'lab.pi.colab_weyl_sep');
     swChartWrap.append(
-      domEl('div', 'pi-chart-title', 'WEYL |S₁(N)| ACROSS N = 10² .. 10⁸ (COLAB 80-BIT C+OpenMP OVER CERTIFIED HEX π)'),
+      domEl('div', 'pi-chart-title', `WEYL |S₁(N)| ACROSS N = ${powerOfTen(sw.checkpoints[0].N)} .. ${powerOfTen(sw.checkpoints.at(-1).N)} (COLAB 80-BIT C+OpenMP OVER CERTIFIED HEX π)`),
       buildColabSweepSvg(sw.checkpoints)
     );
     const swKv = domEl('div', 'lab-kv-grid');
     const tb = sw.tail_bound_summary || {};
+    const end = sw.checkpoints.at(-1);
+    const endN = powerOfTen(end.N);
     for (const [k, v, cls, tk] of [
-      ['EXACT TAIL BOUND TESTED (10⁸ STEPS)', `${tb.bound_formula || '0 < tail(n) < 1/(64n²)'} · ${tb.violations ?? 0} violations`, 'c-pure', 'lab.pi.colab_tail'],
-      ['64·n²·tail(n) MONOTONE RANGE', `${tb.min_64n2_tail} (n=1) → ${tb.max_64n2_tail} (n=10⁸)`, 'c-live', 'lab.pi.colab_tail'],
-      ['CARRY COLLISIONS OVER 10⁸', `k=1: ${tb.k1_collisions} · k=2: ${tb.k2_collisions} · k=3: ${tb.k3_collisions} · k=4: ${tb.k4_collisions}`, 'c-sorry', 'lab.pi.colab_carry'],
-      ['WEYL SEPARATION AT N = 10⁸', '|S₁(x)| = 5.93e-5 vs |S₁(nπ)| = 2.10e-8 (2,825× gap)', 'c-live', 'lab.pi.colab_weyl_sep'],
-      ['HOT-SPOT MAX RATIO (k=1 @ 10⁸)', '1.000879 (converging smoothly toward 1.0)', 'c-pure', 'lab.pi.colab_carry'],
-      ['COMPUTE ENGINE', sw.engine || 'Google Colab High-RAM', '', 'lab.pi.colab_scaling'],
+      [`EXACT TAIL BOUND TESTED (${steps} STEPS)`, `${tb.bound_formula || MISSING} · ${fig(tb.violations)} violations`, tb.violations === 0 ? 'c-pure' : 'c-sorry', 'lab.pi.colab_tail'],
+      ['64·n²·tail(n) MONOTONE RANGE', `${plain(tb.min_64n2_tail)} (n=1) → ${plain(tb.max_64n2_tail)} (n=${steps})`, 'c-live', 'lab.pi.colab_tail'],
+      [`CARRY COLLISIONS OVER ${steps}`, `k=1: ${fig(tb.k1_collisions)} · k=2: ${fig(tb.k2_collisions)} · k=3: ${fig(tb.k3_collisions)} · k=4: ${fig(tb.k4_collisions)}`, 'c-sorry', 'lab.pi.colab_carry'],
+      [`WEYL SEPARATION AT N = ${endN}`, `|S₁(x)| = ${scientific(end.S1_bc)} vs |S₁(nπ)| = ${scientific(end.S1_lin)} (${weylGap(end)} gap)`, 'c-live', 'lab.pi.colab_weyl_sep'],
+      [`HOT-SPOT MAX RATIO (k=1 @ ${endN})`, `${plain(end.hotspot_k1)} (1.0 is uniform)`, 'c-pure', 'lab.pi.colab_carry'],
+      ['COMPUTE ENGINE', sw.engine || MISSING, '', 'lab.pi.colab_scaling'],
     ]) {
       const cell = tip(domEl('div', 'lab-kv-cell'), tk);
       cell.append(domEl('span', 'lab-kv-k', k), domEl('span', `lab-kv-v ${cls}`.trim(), v));
@@ -1405,15 +1422,15 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
   const feedBar = tip(domEl('div', 'pi-feed-bar'), 'lab.pi.notebook');
   const dispatches = Array.isArray(doc.dispatches) ? doc.dispatches : [];
   feedBar.append(
-    domEl('span', 'pi-sec-title', `LIVE LAB NOTEBOOK & DISCOVERY FEED · ${dispatches.length} APPEND-ONLY DISPATCHES`),
+    domEl('span', 'pi-sec-title', `LIVE LAB NOTEBOOK & DISCOVERY FEED · ${fig(doc.dispatches?.length)} APPEND-ONLY DISPATCHES`),
     domEl('span', 'pill c-pure', 'FOREVER APPEND-ONLY · ZERO TRUNCATION')
   );
 
   const filterRow = domEl('div', 'pi-filter-chips');
   const filterSpecs = [
-    ['all', `ALL (${dispatches.length})`],
-    ['proved', `PROVED (${provedDispCount})`],
-    ['falsified', `COLAB FALSIFIED (${falsifiedCount})`],
+    ['all', `ALL (${fig(doc.dispatches?.length)})`],
+    ['proved', `PROVED (${fig(provedDispCount)})`],
+    ['falsified', `COLAB FALSIFIED (${fig(falsifiedCount)})`],
     ['audit', 'UNDER AUDIT'],
     ['obstruction', 'OBSTRUCTION'],
     ['empirical', 'EMPIRICAL'],
@@ -1431,7 +1448,7 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
       : ordered.filter((d) => statusPillMeta(d.status).key === activeFilter);
 
     if (!filtered.length) {
-      feedList.appendChild(domEl('div', 'lab-verify-hint', 'No dispatches match this status filter yet.'));
+      feedList.appendChild(domEl('div', 'lab-verify-hint', doc.dispatches ? 'No dispatches match this status filter yet.' : 'No dispatches in /lab-pi.json.'));
       return;
     }
 
@@ -1442,7 +1459,7 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
       hdr.append(
         domEl('span', 'pi-disp-seq', `#${dp.seq}`),
         tip(domEl('span', sm.pillCls, sm.label), piStatusTipKey(sm.key)),
-        domEl('span', 'pill', dp.rung || `Wave ${dp.wave || 1}`),
+        domEl('span', 'pill', dp.rung || `Wave ${fig(dp.wave)}`),
         domEl('span', 'pill pill-muted', `@${dp.author || 'swarm'}`),
         domEl('span', 'pi-disp-ts', String(dp.timestamp_utc || '').replace('T', ' ').replace('Z', ' UTC'))
       );
@@ -1568,18 +1585,19 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
   // === Verified 10M-Digit Empirical Baseline & 4-Tier Decidability Ladder ===
   const emp = doc.empirical_baseline || {};
   const empSec = domEl('section', 'lab-card');
-  empSec.setAttribute('aria-label', 'Verified 10 Million Digit Empirical Baseline and 4-Tier Decidability');
+  empSec.setAttribute('aria-label', 'Empirical Digit Baseline and 4-Tier Decidability');
   const empHdr = tip(domEl('div', 'lab-card-hdr'), 'lab.pi.kpi_baseline');
   empHdr.append(
-    domEl('span', 'lab-card-title', '10,000,000-DIGIT EMPIRICAL BASELINE & 4-TIER DECIDABILITY LADDER'),
+    domEl('span', 'lab-card-title', `${fig(emp.total_digits)}-DIGIT EMPIRICAL BASELINE & 4-TIER DECIDABILITY LADDER`),
     tip(domEl('span', 'pi-pill pi-st-empirical', emp.classification || 'EMPIRICAL MEASUREMENT'), 'lab.pi.status_empirical')
   );
 
   const empGrid = domEl('div', 'pi-emp-grid');
   const digitBox = tip(domEl('div', 'pi-chart-box'), 'lab.pi.kpi_baseline');
+  const digitsSha = String(emp.sha256_fractional_10m || '');
   digitBox.append(
-    domEl('div', 'pi-chart-title', 'SINGLE-DIGIT EQUIDISTRIBUTION (N = 10,000,000 · SHA-256 c3d3dd4b…edf1)'),
-    buildDigit10MSvg(emp.single_digit_chi2?.per_digit || [])
+    domEl('div', 'pi-chart-title', `SINGLE-DIGIT EQUIDISTRIBUTION (N = ${fig(emp.total_digits)} · SHA-256 ${digitsSha ? `${digitsSha.slice(0, 8)}…${digitsSha.slice(-4)}` : MISSING})`),
+    buildDigit10MSvg(emp)
   );
 
   const empKv = domEl('div', 'lab-kv-grid');
@@ -1588,13 +1606,16 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
   const cmp = emp.compressibility || {};
   const cf = emp.continued_fraction_20k || {};
   const cc = emp.coupon_collector || {};
+  const grams = (emp.kgrams || []).find((g) => g.k === 5) || {};
+  const SIX_DIGIT_CODES = 10 ** 6;
+  const hiddenWave = !has(fft.p_value) ? 'NO VERDICT' : fft.p_value > 0.05 ? 'no hidden wave' : 'HIDDEN WAVE';
   for (const [k, v, cls, tk] of [
-    ['2²³-PT FFT PERIODOGRAM (4.19M BINS)', `Max ${fft.observed_max_power} vs Gumbel ${fft.expected_gumbel_max} (p = ${fft.p_value}) · 0 hidden waves`, 'c-pure', 'lab.pi.baseline_fft'],
-    ['BROWNIAN WALK & HURST EXPONENT', `H = ${rw.hurst_H} · Final z = +${rw.final_z} · 94.23% positive (Lévy Arcsine Law)`, 'c-live', 'lab.pi.baseline_hurst'],
-    ['LZMA COMPRESSION vs CSPRNG (2M)', `π: ${cmp.pi_lzma_bytes?.toLocaleString('en-US')} B vs CSPRNG: ${cmp.csprng_lzma_bytes?.toLocaleString('en-US')} B (+${cmp.diff_bytes} B)`, '', 'lab.pi.baseline_lzma'],
-    ['19,999 SIMPLE CONTINUED FRACTIONS', `Khinchin ${cf.khinchin_observed} (exact ${cf.khinchin_exact}) · Lévy ${cf.levy_observed} (exact ${cf.levy_exact})`, 'c-pure', 'lab.pi.baseline_cf'],
-    ['GOOD OVERLAPPING 5-GRAMS (100k BINS)', '100,000 / 100,000 seen · Δψ² = 89,861.6 (z = −0.33)', 'c-live', 'lab.pi.baseline_ngrams'],
-    ['COUPON COLLECTOR (6-DIGIT CODES)', `999,962 / 1,000,000 seen · ${cc.k6_missing_at_10m} missing vs ${cc.k6_expected_missing} Poisson`, '', 'lab.pi.baseline_ngrams'],
+    [`${fig(fft.fft_length)}-PT FFT PERIODOGRAM (${compact(fft.freq_bins)} BINS)`, `Max ${plain(fft.observed_max_power)} vs Gumbel ${plain(fft.expected_gumbel_max)} (p = ${plain(fft.p_value)}) · ${hiddenWave}`, 'c-pure', 'lab.pi.baseline_fft'],
+    ['BROWNIAN WALK & HURST EXPONENT', `H = ${plain(rw.hurst_H)} · Final z = ${signed(rw.final_z)} · ${fig(percentOf(rw.fraction_positive, 1), fixed(2, '%'))} positive (Lévy Arcsine Law)`, 'c-live', 'lab.pi.baseline_hurst'],
+    [`LZMA COMPRESSION vs CSPRNG (${compact(cmp.digits_tested)})`, `π: ${fig(cmp.pi_lzma_bytes)} B vs CSPRNG: ${fig(cmp.csprng_lzma_bytes)} B (${signed(cmp.diff_bytes)} B)`, '', 'lab.pi.baseline_lzma'],
+    [`${fig(cf.certified_terms)} SIMPLE CONTINUED FRACTIONS`, `Khinchin ${plain(cf.khinchin_observed)} (exact ${plain(cf.khinchin_exact)}) · Lévy ${plain(cf.levy_observed)} (exact ${plain(cf.levy_exact)})`, 'c-pure', 'lab.pi.baseline_cf'],
+    [`GOOD OVERLAPPING 5-GRAMS (${compact(grams.total)} BINS)`, `${fig(grams.seen)} / ${fig(grams.total)} seen · Δψ² = ${fig(grams.delta_psi2)} (z = ${plain(grams.z)})`, 'c-live', 'lab.pi.baseline_ngrams'],
+    ['COUPON COLLECTOR (6-DIGIT CODES)', `${fig(SIX_DIGIT_CODES - (cc.k6_missing_at_10m ?? NaN))} / ${fig(SIX_DIGIT_CODES)} seen · ${fig(cc.k6_missing_at_10m)} missing vs ${plain(cc.k6_expected_missing)} Poisson`, '', 'lab.pi.baseline_ngrams'],
   ]) {
     const cell = tip(domEl('div', 'lab-kv-cell'), tk);
     cell.append(domEl('span', 'lab-kv-k', k), domEl('span', `lab-kv-v ${cls}`.trim(), v));

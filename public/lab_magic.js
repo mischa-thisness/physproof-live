@@ -10,6 +10,8 @@ const ASSET_V = (() => {
 })();
 const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
 
+const { MISSING, fig, fixed, plain } = await import(assetUrl('./figures.js'));
+
 /* ---------- Pure math & model helpers (exported for unit tests, zero DOM) ---------- */
 
 export const BLOCH_PRESETS = Object.freeze([
@@ -237,7 +239,8 @@ function loadNoetheronWasm() {
         return r.arrayBuffer();
       })
       .then((buf) => WebAssembly.instantiate(buf, {}))
-      .then(({ instance }) => instance);
+      .then(({ instance }) => instance)
+      .catch((err) => { noetheronInstPromise = null; throw err; });
   }
   return noetheronInstPromise;
 }
@@ -248,12 +251,19 @@ async function fetchMagicManifest() {
       const res = await fetch(assetUrl(url), { credentials: 'same-origin' });
       if (res.ok) {
         const doc = await res.json();
-        if (doc && doc.schema === 'physproof-magic-farkas-cert/v1') return { ok: true, url, data: doc };
+        if (doc?.schema === 'physproof-magic-farkas-cert/v1' && doc.certificates?.length) return { ok: true, url, data: doc };
       }
     } catch (_) {}
   }
   return { ok: false, url: null, data: null };
 }
+
+/** The axioms that these certificates list, or a dash if one of them has no list. */
+const axiomsOf = (certs) =>
+  certs.length && certs.every((c) => Array.isArray(c.axioms)) ? [...new Set(certs.flatMap((c) => c.axioms))].join(', ') || 'EMPTY' : MISSING;
+
+/** How many of the damaged certificates were rejected, or a dash if the manifest has none. */
+const rejectedOf = (mutants) => (mutants?.length ? `${mutants.filter((m) => m.rejected === true).length}/${mutants.length}` : MISSING);
 
 /* ---------- 3D Canvas Renderer (Bloch Sphere + Stabilizer Octahedron + Farkas Plane) ---------- */
 
@@ -679,9 +689,10 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
   /* ===== SECTION 2: LIVE DUAL-KERNEL PURE-CIC_0 FARKAS WASM VERIFIER ===== */
   const cVerify = el('section', 'card mg-card');
   const hVerify = el('div', 'mg-head');
+  const authorityBadge = el('span', 'mg-badge', 'LOADING...');
   hVerify.append(
     el('div', 'mg-title', '2. LIVE PURE-CIC_0 FARKAS VERIFIER (nanoda_lib kernel.wasm + noetheron.wasm)'),
-    el('span', 'mg-badge is-pass', 'AXIOMS = EMPTY · KERNEL AUTHORITY = 0 OFF-KERNEL')
+    authorityBadge
   );
   const verifyIntro = el(
     'p',
@@ -713,8 +724,12 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
   }
 
   function renderCertCards() {
+    const axioms = axiomsOf(manifestState.data?.certificates ?? []);
+    const authority = manifestState.data?.kernel_authority;
+    authorityBadge.className = `mg-badge${axioms === 'EMPTY' && authority === 0 ? ' is-pass' : ''}`;
+    authorityBadge.textContent = `AXIOMS = ${axioms} · KERNEL AUTHORITY = ${plain(authority)} OFF-KERNEL`;
     certGrid.replaceChildren();
-    if (!manifestState.ok || !manifestState.data?.certificates?.length) {
+    if (!manifestState.ok) {
       const msg = el('div', 'mg-note is-err', 'Could not read /lab-magic.json — certificate telemetry is unavailable until the manifest loads.');
       certGrid.appendChild(msg);
       return;
@@ -723,9 +738,9 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
       const btn = el('button', `mg-cert-card${cert.id === selectedCertId ? ' active' : ''}`);
       btn.type = 'button';
       btn.append(
-        el('div', 'mg-cert-card-h', `${cert.state_symbol} · ${cert.n_qubits}q (${cert.full_vertex_count} verts)`),
-        el('div', 'mg-cert-card-m', `RoM = ${cert.full_rom_exact_label} (${Number(cert.full_rom_exact_value).toFixed(4)})`),
-        el('div', 'mg-cert-card-m', `CIC_0 proj: ${cert.projected_vertex_count} verts · ${cert.kernel_decls} decls · 0 axioms`)
+        el('div', 'mg-cert-card-h', `${cert.state_symbol ?? MISSING} · ${plain(cert.n_qubits)}q (${plain(cert.full_vertex_count)} verts)`),
+        el('div', 'mg-cert-card-m', `RoM = ${cert.full_rom_exact_label ?? MISSING} (${fig(cert.full_rom_exact_value, fixed(4))})`),
+        el('div', 'mg-cert-card-m', `CIC_0 proj: ${plain(cert.projected_vertex_count)} verts · ${plain(cert.kernel_decls)} decls · ${plain(cert.axioms?.length)} axioms`)
       );
       btn.addEventListener('click', () => {
         selectedCertId = cert.id;
@@ -769,8 +784,8 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
       const { verifyProofInSharedWorker } = await import(assetUrl('./kernel_ui.js'));
       const lines = [];
       lines.push(`CERTIFICATE : ${cert.id} (${cert.decl})`);
-      lines.push(`POLYTOPE    : ${cert.n_qubits}-qubit stabilizer hull (${cert.full_vertex_count} exact vertices -> ${cert.projected_vertex_count} support-projected vertices)`);
-      lines.push(`EXACT RoM   : ${cert.full_rom_exact_label} (${Number(cert.full_rom_exact_value).toFixed(4)})`);
+      lines.push(`POLYTOPE    : ${plain(cert.n_qubits)}-qubit stabilizer hull (${plain(cert.full_vertex_count)} exact vertices -> ${plain(cert.projected_vertex_count)} support-projected vertices)`);
+      lines.push(`EXACT RoM   : ${cert.full_rom_exact_label ?? MISSING} (${fig(cert.full_rom_exact_value, fixed(4))})`);
 
       if (breakFarkasTamper) {
         // Tamper mode: run real noetheron.wasm against the corrupted .bdag fixture AND verify guard rejects |0>
@@ -794,10 +809,11 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
         lines.push('');
         lines.push(`[TAMPER MUTANT ACTIVE] Corrupted payload /data/${tamperFile} (${bytes.length} B)`);
         lines.push(`  noetheron.wasm : rc=${rc} (${dt.toFixed(2)} ms) -> ${rejected ? 'REJECTED FAIL-CLOSED (EXPECTED!)' : 'UNEXPECTED ACCEPT'}`);
-        lines.push(`  stabilizer |0> : y.(0,0,1) = 1 <= B = 1 -> strict separation FAILS (rfl rejected by CIC_0 kernel)`);
+        const stabilizer = manifestState.data.tamper_mutants?.find((m) => m.id === 'mutant_stabilizer_target');
+        lines.push(`  stabilizer |0> : ${stabilizer?.description ?? 'not in the manifest'}`);
         verifyConsole.textContent = lines.join('\n');
-        verifyConsole.className = `mg-console ${rejected ? 'is-fail' : 'is-pass'}`;
-        verifyStatusBadge.className = `mg-badge ${rejected ? 'is-fail' : 'is-pass'}`;
+        verifyConsole.className = 'mg-console is-fail';
+        verifyStatusBadge.className = 'mg-badge is-fail';
         verifyStatusBadge.textContent = rejected ? `MUTANT REJECTED (rc=${rc})` : 'MUTANT ERROR';
       } else {
         // Valid mode: run BOTH real nanoda_lib kernel.wasm Web Worker AND real noetheron.wasm!
@@ -822,16 +838,16 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
         const t0 = performance.now();
         const rc = ex.noetheron_verify_bdag(bytes.length, 0);
         const nMs = performance.now() - t0;
-        const flags = typeof ex.noetheron_last_flags === 'function' ? ex.noetheron_last_flags() : 0;
+        const flags = ex.noetheron_last_flags?.();
         const hSig = bytesToHex(mem.slice(digPtr, digPtr + 16));
 
         const provesTarget = Boolean(
           kRes.ok &&
             kRes.report?.target_found &&
             kRes.report?.target_is_proof &&
-            Number(kRes.report?.target_cone_missing ?? 0) === 0 &&
+            kRes.report?.target_cone_missing === 0 &&
             kRes.report?.proves_target === true &&
-            (!Array.isArray(kRes.report?.changed_builtins) || kRes.report.changed_builtins.length === 0)
+            kRes.report?.changed_builtins?.length === 0
         );
         const zeroAxioms = Array.isArray(kRes.axioms) && kRes.axioms.length === 0;
         const noethOk = rc === 0 && flags === 0;
@@ -839,16 +855,16 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
 
         lines.push('');
         const kDetail = provesTarget
-          ? `PROVES TARGET · ${Number(kRes.ms || 0).toFixed(1)} ms · ${kRes.decls} decls · axioms = ${zeroAxioms ? 'empty (pure CIC_0)' : JSON.stringify(kRes.axioms)} · changed_builtins = []`
+          ? `PROVES TARGET · ${fig(kRes.ms, fixed(1, ' ms'))} · ${plain(kRes.decls)} decls · axioms = ${zeroAxioms ? 'empty (pure CIC_0)' : JSON.stringify(kRes.axioms) ?? MISSING} · changed_builtins = []`
           : `FAILED (${kRes.report?.objection || kRes.error || 'proves_target=false'})`;
         lines.push(`[1] nanoda_lib 0.4.33 (kernel.wasm)  : ${kDetail}`);
-        lines.push(`[2] noetheron-core-bdag (wasm32)     : ${noethOk ? 'ACCEPT' : 'REJECT'} (rc=${rc}, flags=${flags}) · ${nMs.toFixed(2)} ms · ${bytes.length} B · H_sig=${hSig}...`);
-        lines.push(`MUTANT GATE                          : ${(manifestState.data.tamper_mutants || []).filter((m) => m.rejected).length}/${(manifestState.data.tamper_mutants || []).length} tamper mutants killed fail-closed`);
+        lines.push(`[2] noetheron-core-bdag (wasm32)     : ${noethOk ? 'ACCEPT' : 'REJECT'} (rc=${rc}, flags=${plain(flags)}) · ${nMs.toFixed(2)} ms · ${bytes.length} B · H_sig=${hSig}...`);
+        lines.push(`MUTANT GATE                          : ${rejectedOf(manifestState.data.tamper_mutants)} tamper mutants killed fail-closed`);
         verifyConsole.textContent = lines.join('\n');
         verifyConsole.className = `mg-console ${allPass ? 'is-pass' : 'is-fail'}`;
         verifyStatusBadge.className = `mg-badge ${allPass ? 'is-pass' : 'is-fail'}`;
         verifyStatusBadge.textContent = allPass
-          ? `DUAL-WASM PASS (${Number(kRes.ms || 0).toFixed(0)} ms + ${nMs.toFixed(1)} ms)`
+          ? `DUAL-WASM PASS (${fig(kRes.ms, fixed(0, ' ms'))} + ${nMs.toFixed(1)} ms)`
           : 'VERIFICATION FAILED';
       }
     } catch (err) {
@@ -1093,29 +1109,37 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
   renderPeresMermin();
   renderWigner();
 
-  // Load real /lab-magic.json asynchronously (never fabricating hardcoded telemetry)
-  manifestState = await fetchMagicManifest();
-  renderCertCards();
-  if (manifestState.ok) {
-    const certs = manifestState.data.certificates || [];
-    const muts = manifestState.data.tamper_mutants || [];
-    verifyStatusBadge.className = 'mg-badge is-pass';
-    verifyStatusBadge.textContent = `${certs.length} CIC_0 CERTS READY`;
-    verifyConsole.textContent = [
-      `MANIFEST LOADED : ${manifestState.url} (schema=${manifestState.data.schema}, pool=${manifestState.data.compute_pool}, kernel_authority=${manifestState.data.kernel_authority})`,
-      `CERTIFICATES    : ${certs.map((c) => `${c.id} (${c.n_qubits}q, ${c.full_vertex_count}v, RoM=${c.full_rom_exact_label})`).join(' | ')}`,
-      `TAMPER MUTANTS  : ${muts.filter((m) => m.rejected).length}/${muts.length} pre-verified killed`,
-      `Click "VERIFY KERNEL (WASM)" to execute nanoda_lib kernel.wasm + noetheron.wasm live in this browser.`,
-    ].join('\n');
-  } else {
-    verifyStatusBadge.className = 'mg-badge is-fail';
-    verifyStatusBadge.textContent = 'MANIFEST MISSING';
-    verifyConsole.className = 'mg-console is-fail';
-    verifyConsole.textContent = 'Could not load /lab-magic.json or /data/lab-magic.json.';
+  let manifestLoading = false;
+  /** Loads /lab-magic.json, unless it is there or on its way. */
+  async function loadManifest() {
+    if (manifestState.ok || manifestLoading) return;
+    manifestLoading = true;
+    manifestState = await fetchMagicManifest();
+    manifestLoading = false;
+    renderCertCards();
+    if (manifestState.ok) {
+      const { schema, compute_pool: pool, kernel_authority: authority, certificates: certs, tamper_mutants: mutants } = manifestState.data;
+      verifyStatusBadge.className = 'mg-badge is-pass';
+      verifyStatusBadge.textContent = `${certs.length} CERTS READY`;
+      verifyConsole.className = 'mg-console';
+      verifyConsole.textContent = [
+        `MANIFEST LOADED : ${manifestState.url} (schema=${schema}, pool=${pool ?? MISSING}, kernel_authority=${plain(authority)})`,
+        `CERTIFICATES    : ${certs.map((c) => `${c.id} (${plain(c.n_qubits)}q, ${plain(c.full_vertex_count)}v, RoM=${c.full_rom_exact_label ?? MISSING})`).join(' | ')}`,
+        `TAMPER MUTANTS  : ${rejectedOf(mutants)} pre-verified killed`,
+        `Click "VERIFY KERNEL (WASM)" to execute nanoda_lib kernel.wasm + noetheron.wasm live in this browser.`,
+      ].join('\n');
+    } else {
+      verifyStatusBadge.className = 'mg-badge is-fail';
+      verifyStatusBadge.textContent = 'MANIFEST MISSING';
+      verifyConsole.className = 'mg-console is-fail';
+      verifyConsole.textContent = 'Could not load /lab-magic.json or /data/lab-magic.json.';
+    }
   }
+  await loadManifest();
 
   return {
     setPaused(nextPaused) {
+      if (paused && !nextPaused) loadManifest(); // the visitor is back
       paused = Boolean(nextPaused);
       if (paused && rafId) {
         cancelAnimationFrame(rafId);

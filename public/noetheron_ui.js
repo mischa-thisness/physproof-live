@@ -1,4 +1,4 @@
-// PhysProof Live — Lazy Noetheron Wasm32 (`8.19 KiB` gz) & Prover-Independent Co-Anchor UI
+// PhysProof Live — Lazy Noetheron Wasm32 & Prover-Independent Co-Anchor UI
 // Loaded strictly inside `#verify` (`kernel_ui.js`) and `#soc` (`soc_metal_panel.js`):
 //   +0 B cold boot, strict CSP (pure DOM API, zero HTML-string or inline-style writes, 0 Hz CSS).
 
@@ -11,6 +11,7 @@ const ASSET_V = (() => {
 })();
 
 const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
+const { fig } = await import(assetUrl('./figures.js'));
 
 // The live certificate, which every corpus sync replaces. The copy under /data/ is as old as the release.
 const CERTIFICATE_URL = '/epistemic-manifest.json';
@@ -71,8 +72,11 @@ function loadNoetheronWasm() {
         if (!r.ok) throw new Error(`HTTP ${r.status} fetching /noetheron.wasm`);
         return r.arrayBuffer();
       })
-      .then((buf) => WebAssembly.instantiate(buf, {}))
-      .then(({ instance }) => instance);
+      .then(async (buf) => ({ exports: (await WebAssembly.instantiate(buf, {})).instance.exports, bytes: buf.byteLength }))
+      .catch((err) => {
+        wasmInstPromise = null; // the next check asks again
+        throw err;
+      });
   }
   return wasmInstPromise;
 }
@@ -83,6 +87,10 @@ function loadNoetheronFixtures() {
       .then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status} fetching /data/noetheron-fixtures.json`);
         return r.json();
+      })
+      .catch((err) => {
+        fixturesPromise = null;
+        throw err;
       });
   }
   return fixturesPromise;
@@ -90,7 +98,7 @@ function loadNoetheronFixtures() {
 
 export const NOETHERON_PRESETS = [
   { id: 'all', label: 'VERIFY ALL 4 (PARITY CHECK)', cls: 'btn btn-xs btn-verify' },
-  { id: 'bdag_valid', label: 'BDAG CIC_0 (286 B)', cls: 'btn btn-xs btn-verify' },
+  { id: 'bdag_valid', label: 'BDAG CIC_0', cls: 'btn btn-xs btn-verify' },
   { id: 'bdag_spoof94', label: 'MUTANT #94 SPOOF', cls: 'btn btn-xs' },
   { id: 'edag_class_a', label: 'EDAG CLASS A (Rb-Cs)', cls: 'btn btn-xs btn-verify' },
   { id: 'edag_mutant', label: 'MUTANT CAL-OVERLAP', cls: 'btn btn-xs' },
@@ -145,14 +153,18 @@ export async function runNoetheronCheck(presetId = 'all') {
     allPassed,
     totalMs,
     rows,
-    expectedHSig: fixDoc?.expected_hsig_prefix16 || '76ce55b10cb8dea7',
-    expectedEdag: fixDoc?.expected_edag_prefix16 || '46e62f30f9d50692',
+    wasmBytes: inst.bytes,
+    expectedHSig: fixDoc.expected_hsig_prefix16,
+    expectedEdag: fixDoc.expected_edag_prefix16,
   };
 }
 
+/** Whether this digest is the one that QEMU got, as the fixture file has it. */
+const parity = (digest, expected) => (!expected ? 'NOT CHECKED, no digest on file' : digest === expected ? 'EXACT' : 'DRIFT');
+
 export function formatNoetheronReport(res) {
   const lines = [
-    `[${res.allPassed ? 'NOETHERON.WASM PASS' : 'NOETHERON.WASM FAIL'} · ${res.totalMs.toFixed(2)} ms · 8.19 KiB gz · 0 external deps]`,
+    `[${res.allPassed ? 'NOETHERON.WASM PASS' : 'NOETHERON.WASM FAIL'} · ${res.totalMs.toFixed(2)} ms · ${(res.wasmBytes / 1024).toFixed(1)} KiB · 0 external deps]`,
   ];
   for (const r of res.rows) {
     const verdict = r.expectOk
@@ -164,9 +176,9 @@ export function formatNoetheronReport(res) {
         : 'MUTANT SURVIVED (rc=0)';
     const extra =
       r.kind === 'bdag' && r.rc === 0
-        ? ` · H_sig=${r.digest} (RV64GC QEMU parity=${r.digest === res.expectedHSig ? 'EXACT' : 'DRIFT'})`
+        ? ` · H_sig=${r.digest} (RV64GC QEMU parity=${parity(r.digest, res.expectedHSig)})`
         : r.kind === 'edag' && r.rc === 0
-          ? ` · CLASS A=0x${r.flags.toString(16).padStart(4, '0')} · digest=${r.digest} (RV64GC parity=${r.digest === res.expectedEdag ? 'EXACT' : 'DRIFT'})`
+          ? ` · CLASS A=0x${r.flags.toString(16).padStart(4, '0')} · digest=${r.digest} (RV64GC parity=${parity(r.digest, res.expectedEdag)})`
           : '';
     lines.push(`  • ${r.filename} (${r.bytes} B): ${verdict}${extra} [${r.dtMs.toFixed(2)} ms]`);
   }
@@ -244,14 +256,14 @@ export function buildNoetheronCoAnchorPanel({
         ? `PROVER-INDEPENDENT QUORUM & 4 CO-ANCHORS · ${arena} · mm0-c + CakeML + Ethos + Carcara`
         : 'PROVER-INDEPENDENT QUORUM & 4 CO-ANCHORS · CERTIFICATE COULD NOT BE READ'
     );
-    const pill = el('span', 'badge c-pure', 'NOETHERON.WASM 8.19 KB');
+    const pill = el('span', 'badge c-pure', 'NOETHERON.WASM');
     sum.append(titleSpan, pill);
     root.append(sum);
   } else {
     const hdr = el('div', 'soc-metal-card-top');
     hdr.append(
       el('span', 'soc-metal-card-name', 'IN-BROWSER NOETHERON.WASM (PLANE-1 CORE-BDAG + EXT-EDAG · PATH C-ZERO)'),
-      el('span', 'badge c-pure', '17.8 KB RAW · 8.19 KB GZ · 2,052 TCB LOC')
+      el('span', 'badge c-pure', `${fig(manifestDoc?.predicate?.noetheron_epistemology?.noetheron_tcb_loc?.combined_loc)} TCB LOC`)
     );
     root.append(hdr);
   }
@@ -338,7 +350,7 @@ function appendWasmChecks(body, autoRun, onOpenSource) {
   const out = el(
     'pre',
     'soc-metal-out',
-    'Click VERIFY ALL 4 to instantiate /noetheron.wasm (8.19 KiB gz) on your CPU and cross-check Plane-1 BDAG/EDAG + adversarial mutants.'
+    'Click VERIFY ALL 4 to instantiate /noetheron.wasm on your CPU and cross-check Plane-1 BDAG/EDAG + adversarial mutants.'
   );
 
   async function runPreset(presetId) {

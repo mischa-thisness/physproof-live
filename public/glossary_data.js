@@ -955,6 +955,27 @@ const ENTRY_BY_ALIAS = new Map();
 const SEARCH_INDEX = [];
 const KW_BY_LEN = new Map();
 
+/**
+ * The figures of the glossary texts, from /meta.json and the length of the loaded proof list.
+ * One that is missing shows as a dash, not as a default.
+ */
+export function glossaryMetrics(meta, proofs) {
+  const repos = meta?.trust_contracts?.repos;
+  const live = repos?.live?.live_actuals;
+  const system = repos?.system?.live_actuals;
+  const figure = (n) => (Number.isFinite(n) ? n.toLocaleString('en-US') : '—');
+  return {
+    proofs_total: figure(proofs || live?.verified_closures),
+    system_proofs: figure(system?.system_closures),
+    soc_gates: figure(system?.silicon_scope_entries),
+    mutants_killed: figure(system?.hardware_mutants_killed),
+    mcp_tools: figure(live?.mcp_tools),
+    mcp_resources: figure(live?.mcp_resources),
+    wasm_cores: figure(live?.wasm_cores),
+    audited_decls: figure(meta?.trust_surface?.physproof?.audited_decls),
+  };
+}
+
 export function formatGlossaryProse(text, metrics = null) {
   const m = metrics ? { ...DEFAULT_GLOSSARY_METRICS, ...metrics } : DEFAULT_GLOSSARY_METRICS;
   return String(text || '').replace(/\{\{([a-z0-9_]+)\}\}/gi, (full, key) => (m[key] !== undefined ? String(m[key]) : full));

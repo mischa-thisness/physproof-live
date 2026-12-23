@@ -1,5 +1,7 @@
 // PhysProof Live — Strictly Lazy #lab/quest Cockpit (4-Wave Split-Kernel Empirical Expedition)
 // Zero cold-boot bytes on / · Forever append-only room=lab WS · Reuses kernel.wasm · Zero inline styles · Zero innerHTML · Strict CSP.
+const { MISSING, fig, fixed, percentOf, plain, ratioOf, sumOf } = await import(`./figures.js${new URL(import.meta.url).search}`);
+
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const ASSET_V = (() => {
   try {
@@ -46,18 +48,18 @@ function svgEl(tag, attrs = {}) {
 }
 
 export function etierBadgeMeta(etier, scopeKind = '') {
-  const n = Number(etier);
+  const n = etier;
   const sk = String(scopeKind || '').toLowerCase();
   if (n === 4) return { label: 'etier=4 (E4 · 100% RAW KERNEL)', cls: 'lq-pill lq-st-e4' };
   if (n === 5) return { label: 'etier=5 (E3.5 · OFF-KERNEL GPU SPLIT)', cls: 'lq-pill lq-st-e5' };
   if (n === 3) return { label: 'etier=3 (E3 · FORMAL BRIDGE)', cls: 'lq-pill lq-st-e3' };
   if (n === 0 && sk === 'pure_math') {
-    return { label: 'PURE KERNEL (0 AXIOMS · MATH THEOREM)', cls: 'lq-pill lq-st-done' };
+    return { label: 'PURE KERNEL (MATH THEOREM)', cls: 'lq-pill lq-st-done' };
   }
   if (n === 0 && sk === 'runtime_harness') {
-    return { label: 'RUNTIME / WASM FIX · SUITE VERIFIED', cls: 'lq-pill lq-st-active' };
+    return { label: 'RUNTIME / WASM FIX', cls: 'lq-pill lq-st-active' };
   }
-  return { label: `etier=${Number.isFinite(n) ? n : 0}`, cls: 'lq-pill lq-st-queued' };
+  return { label: `etier=${plain(n)}`, cls: 'lq-pill lq-st-queued' };
 }
 
 export function statusPillCls(status) {
@@ -75,11 +77,11 @@ function buildFourTupleBar({ etier, scope_kind, causal_status, kernel_scope, off
     const em = etierBadgeMeta(etier, scope_kind);
     bar.appendChild(tip(domEl('span', em.cls, em.label), etierTipKey(etier, scope_kind)));
   }
-  bar.appendChild(tip(domEl('span', 'lq-pill lq-st-gate', `causal=${causal_status || 'RetrospectiveCanonical'}`), 'lab.quest.causal'));
+  bar.appendChild(tip(domEl('span', 'lq-pill lq-st-gate', `causal=${causal_status || MISSING}`), 'lab.quest.causal'));
 
   const items = [
     ['KERNEL SCOPE', kernel_scope || '—'],
-    ['OFF-KERNEL SCOPE', off_kernel_scope || 'None'],
+    ['OFF-KERNEL SCOPE', off_kernel_scope || '—'],
   ];
   for (const [k, v] of items) {
     const it = tip(domEl('span', 'lq-tuple-item'), 'lab.quest.kernel_scope');
@@ -90,17 +92,15 @@ function buildFourTupleBar({ etier, scope_kind, causal_status, kernel_scope, off
 }
 
 function buildCuMeterSvg(spentCu, capCu) {
-  const cap = Math.max(0.01, Number(capCu) || 40);
-  const spent = Math.max(0, Number(spentCu) || 0);
-  const frac = Math.min(1, spent / cap);
+  const frac = Math.min(1, Math.max(0, ratioOf(spentCu, capCu) ?? 0));
   const W = 240;
   const H = 10;
-  const fillW = Math.max(spent > 0 ? 3 : 0, Math.round(frac * (W - 2)));
+  const fillW = Math.max(frac > 0 ? 3 : 0, Math.round(frac * (W - 2)));
   const svg = svgEl('svg', {
     class: 'lq-cu-svg',
     viewBox: `0 0 ${W} ${H}`,
     role: 'img',
-    'aria-label': `Colab CU meter ${spent.toFixed(2)} of ${cap.toFixed(1)} CU program cap`,
+    'aria-label': `Colab CU meter ${fig(spentCu, fixed(2))} of ${fig(capCu, fixed(1))} CU program cap`,
   });
   svg.appendChild(svgEl('rect', { x: 0.5, y: 0.5, width: W - 1, height: H - 1, rx: 2, class: 'lq-cu-bg' }));
   if (fillW > 0) {
@@ -126,7 +126,7 @@ function fmtShortTs(ts) {
 }
 
 export async function mountQuestLabPanel(rootEl, hooks = {}) {
-  const { onVerifyProof, onOpenSource, getProofMap } = hooks;
+  const { onVerifyProof, onOpenSource } = hooks;
   ensureQuestCss();
   rootEl.textContent = '';
 
@@ -135,6 +135,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
 
   let doc;
   const proofsByKey = new Map();
+  const proofsByModule = new Map();
   try {
     const [qRes0, pRes0] = await Promise.all([
       fetch('/lab-quest.json', { cache: 'no-store' }),
@@ -152,12 +153,15 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
       if (pf && pf.ok) pDoc = await pf.json().catch(() => null);
     }
     if (Array.isArray(pDoc?.proofs)) {
-      for (const p of pDoc.proofs) if (p?.key) proofsByKey.set(String(p.key), p);
+      for (const p of pDoc.proofs) {
+        if (p?.key) proofsByKey.set(String(p.key), p);
+        if (p?.module) proofsByModule.set(p.module, p);
+      }
     }
   } catch (err) {
     rootEl.textContent = '';
     rootEl.appendChild(domEl('div', 'lab-err-msg', `Failed to load /lab-quest.json: ${err.message || err}`));
-    return { destroy() {} };
+    return null; // not kept: opening the tab tries again
   }
 
   rootEl.textContent = '';
@@ -186,24 +190,23 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
   }
 
   function resolveCardClosure(item) {
-    const pMap = typeof getProofMap === 'function' ? getProofMap() : null;
     const keys = extractCardProofKeys(item);
     const primaryKey = keys[0] || item.proof_key || '';
     if (item.proof_url && item.decl) {
-      return { key: primaryKey, url: item.proof_url, decl: item.decl, module: item.module || '', gz_bytes: item.gz_bytes || 0 };
+      return { key: primaryKey, url: item.proof_url, decl: item.decl, module: item.module || '', gz_bytes: item.gz_bytes };
     }
-    const hit = (primaryKey ? proofsByKey.get(primaryKey) : null) || (item.module && pMap ? pMap.get(item.module) : null);
+    const hit = proofsByKey.get(primaryKey) ?? proofsByModule.get(item.module);
     if (hit && hit.url && hit.decl) {
       return {
         key: primaryKey || hit.key || '',
         url: hit.url,
         decl: hit.decl,
         module: item.module || hit.module || '',
-        gz_bytes: item.gz_bytes || hit.gz_bytes || 0,
+        gz_bytes: item.gz_bytes || hit.gz_bytes,
       };
     }
     if (primaryKey && item.decl) {
-      return { key: primaryKey, url: `/proof-${primaryKey}.ndjson.gz`, decl: item.decl, module: item.module || '', gz_bytes: item.gz_bytes || 0 };
+      return { key: primaryKey, url: `/proof-${primaryKey}.ndjson.gz`, decl: item.decl, module: item.module || '', gz_bytes: item.gz_bytes };
     }
     return null;
   }
@@ -244,10 +247,10 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
         const ok = r.proves_target === true;
         statusEl.className = ok ? 'lq-pill lq-st-done' : 'lq-pill lq-st-crit';
         statusEl.textContent = ok
-          ? `VERIFIED ✓ · ${t.verifyMs} ms · ${r.decls_checked} decls`
+          ? `VERIFIED ✓ · ${plain(t.verifyMs)} ms · ${plain(r.decls_checked)} decls`
           : `FAILED · ${r.objection || 'kernel rejection'}`;
         const axTxt = Array.isArray(r.axioms) ? (r.axioms.length ? r.axioms.join(', ') : '0 axioms') : '—';
-        outEl.textContent = `nanoda_lib 0.4.33 (wasm32): ok=${ok} · decls=${r.decls_checked ?? '—'} · axioms=[${axTxt}] · standard_only=${Boolean(r.standard_axioms_only)} · ${(t.gzBytes / 1024).toFixed(1)} KB gz`;
+        outEl.textContent = `nanoda_lib 0.4.33 (wasm32): ok=${ok} · decls=${r.decls_checked ?? '—'} · axioms=[${axTxt}] · standard_only=${Boolean(r.standard_axioms_only)} · ${fig(ratioOf(t.gzBytes, 1024), fixed(1))} KB gz`;
       } else if (m.type === 'error') {
         kWorker.removeEventListener('message', onMsg);
         btnEl.disabled = false;
@@ -268,7 +271,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
   const notice = tip(domEl('div', 'lq-notice'), 'lab.quest.charter');
   const noticeL = domEl('div', '');
   noticeL.append(
-    domEl('span', 'lq-notice-tag', `CHARTER ${doc.charter_id || 'CNL-20261214-15F6'} · SPLIT-KERNEL ANTI-THEATER`),
+    domEl('span', 'lq-notice-tag', `CHARTER ${doc.charter_id || MISSING} · SPLIT-KERNEL ANTI-THEATER`),
     document.createTextNode(doc.epistemic_notice || '')
   );
   notice.appendChild(noticeL);
@@ -276,10 +279,8 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
 
   // === Top KPI Strip & Live CU Meter ===
   const cu = doc.cu_budget || {};
-  const spentCu = Number(cu.spent_cu || 0);
-  const capCu = Number(cu.cap_cu || 40.0);
-  const resCu = Number(cu.reserve_current_cu || 5018.84);
-  const floorCu = Number(cu.reserve_floor_cu || 3500.0);
+  const { spent_cu: spentCu, cap_cu: capCu } = cu;
+  const countOf = (key) => plain(doc[key]?.length);
   const waves = Array.isArray(doc.waves) ? doc.waves : [];
   const solved = Array.isArray(doc.solved) ? doc.solved : [];
   const blockers = Array.isArray(doc.blockers) ? doc.blockers : [];
@@ -290,30 +291,30 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
 
   const kpiCu = tip(domEl('div', 'lq-kpi'), 'lab.quest.cu_meter');
   const kpiCuK = domEl('div', 'lq-kpi-k');
-  kpiCuK.append(domEl('span', '', 'LIVE EXPEDITION CU METER'), domEl('span', 'lq-pill lq-st-active', `${((100 * spentCu) / Math.max(0.01, capCu)).toFixed(2)}% OF CAP`));
+  kpiCuK.append(domEl('span', '', 'LIVE EXPEDITION CU METER'), domEl('span', 'lq-pill lq-st-active', `${fig(percentOf(spentCu, capCu), fixed(2))}% OF CAP`));
   kpiCu.append(
     kpiCuK,
-    domEl('div', 'lq-kpi-v is-neon', `${spentCu.toFixed(2)} / ${capCu.toFixed(1)} CU`),
+    domEl('div', 'lq-kpi-v is-neon', `${fig(spentCu, fixed(2))} / ${fig(capCu, fixed(1))} CU`),
     buildCuMeterSvg(spentCu, capCu),
-    domEl('div', 'lq-kpi-sub', `Breakers: <=${Number(cu.per_run_cap_cu || 15).toFixed(0)} CU/run · <=${Number(cu.daily_cap_cu || 25).toFixed(0)} CU/day · 0% daytime local 5090`)
+    domEl('div', 'lq-kpi-sub', `Breakers: <=${fig(cu.per_run_cap_cu)} CU/run · <=${fig(cu.daily_cap_cu)} CU/day · ${fig(cu.daytime_local_gpu_pct)}% daytime local 5090`)
   );
 
   const kpiRes = tip(domEl('div', 'lq-kpi'), 'lab.quest.treasury');
   kpiRes.append(
     domEl('div', 'lq-kpi-k', 'COLAB TREASURY vs HARD RESERVE FLOOR'),
-    domEl('div', 'lq-kpi-v is-pure', `${resCu.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} CU`),
-    domEl('div', 'lq-kpi-sub', `Hard reserve floor: ${floorCu.toLocaleString('en-US', { minimumFractionDigits: 0 })} CU · In-VM TTL watchdog (90m GPU / 120m CPU)`)
+    domEl('div', 'lq-kpi-v is-pure', `${fig(cu.reserve_current_cu, (n) => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }))} CU`),
+    domEl('div', 'lq-kpi-sub', `Hard reserve floor: ${fig(cu.reserve_floor_cu)} CU · In-VM TTL watchdog`)
   );
 
   const kpiSolved = tip(domEl('div', 'lq-kpi'), 'lab.quest.solved_kpi');
   kpiSolved.append(
     domEl('div', 'lq-kpi-k', 'KERNEL-VERIFIED · BLOCKERS CRACKED'),
-    domEl('div', 'lq-kpi-v is-live', `${solved.length} Verified · ${blockers.length} Cracked`),
-    domEl('div', 'lq-kpi-sub', `${discoveries.length} empirical tension cards · 4-tuple (etier, causal, kernel, off-kernel)`)
+    domEl('div', 'lq-kpi-v is-live', `${countOf('solved')} Solved · ${countOf('blockers')} Cracked`),
+    domEl('div', 'lq-kpi-sub', `${countOf('discoveries')} empirical tension cards · 4-tuple (etier, causal, kernel, off-kernel)`)
   );
 
   const kpiFeed = tip(domEl('div', 'lq-kpi'), 'lab.quest.live_kpi');
-  const wsKpiVal = domEl('div', 'lq-kpi-v is-neon', `room=lab · ${entries.length} entries`);
+  const wsKpiVal = domEl('div', 'lq-kpi-v is-neon', `room=lab · ${countOf('entries')} entries`);
   kpiFeed.append(
     domEl('div', 'lq-kpi-k', 'FOREVER APPEND-ONLY LIVE FEED'),
     wsKpiVal,
@@ -330,7 +331,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
     .then((vk) => {
       if (!vk) return;
       const waveSteps = waves.map((w, idx) => {
-        const st = String(w.status || 'QUEUED').toUpperCase();
+        const st = String(w.status || 'NO STATUS').toUpperCase();
         const status = st.includes('DONE') || st.includes('PASS') ? 'pass' : st.includes('ACTIVE') ? 'active' : st.includes('GATE') ? 'warn' : 'pending';
         return {
           code: w.id || `W${idx}`,
@@ -355,11 +356,11 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
         vk.buildStackedBar({
           title: 'EXPEDITION ARTIFACT & DISCOVERY BALANCE',
           icon: 'goal',
-          rightBadge: `${solved.length + blockers.length + discoveries.length} RECORDS`,
+          rightBadge: `${plain(sumOf(['solved', 'blockers', 'discoveries'], (key) => doc[key]?.length))} RECORDS`,
           rightTone: 'pure',
           compact: true,
           segments: [
-            { label: 'Kernel Verified', value: solved.length, tone: 'pure' },
+            { label: 'Solved', value: solved.length, tone: 'pure' },
             { label: 'Blockers Cracked', value: blockers.length, tone: 'live' },
             { label: 'Tension Cards', value: discoveries.length, tone: 'sorry' },
           ].filter((s) => s.value > 0),
@@ -378,8 +379,8 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
       const top = domEl('div', 'lq-sku-top');
       top.append(
         domEl('span', 'lq-sku-name', sk.sku || 'Colab SKU'),
-        domEl('span', 'lq-sku-rate', `${Number(sk.cu_per_hr || 0).toFixed(2)} CU/hr`),
-        domEl('span', statusPillCls(sk.status), sk.status || 'ARMED')
+        domEl('span', 'lq-sku-rate', `${fig(sk.cu_per_hr, fixed(2))} CU/hr`),
+        domEl('span', statusPillCls(sk.status), sk.status || 'NO STATUS')
       );
       card.append(top, domEl('div', 'lq-sku-role', sk.role || ''));
       skuStrip.appendChild(card);
@@ -413,17 +414,17 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
 
   const wavesGrid = domEl('div', 'lq-waves-grid');
   for (const w of waves) {
-    const wst = String(w.status || 'QUEUED').toUpperCase();
+    const wst = String(w.status || '').toUpperCase();
     const col = domEl('div', `lq-wave-col${wst === 'ACTIVE' ? ' is-active' : wst === 'DONE' ? ' is-done' : ''}`);
     const wh = tip(domEl('div', 'lq-wave-hdr'), 'lab.quest.go_gate');
     const wt = domEl('div', 'lq-wave-top');
     wt.append(
       domEl('span', 'lq-wave-id', `${w.id || 'W?'} · GATE ${w.gate || '—'}`),
-      domEl('span', statusPillCls(w.status), w.status || 'QUEUED')
+      domEl('span', statusPillCls(w.status), w.status || 'NO STATUS')
     );
     const wm = domEl('div', 'lq-wave-meta');
     if (w.cu_budget !== undefined || w.cu_spent !== undefined) {
-      wm.appendChild(domEl('span', '', `CU: ${Number(w.cu_spent || 0).toFixed(2)} / ${Number(w.cu_budget || 0).toFixed(2)}`));
+      wm.appendChild(domEl('span', '', `CU: ${fig(w.cu_spent, fixed(2))} / ${fig(w.cu_budget, fixed(2))}`));
     }
     if (Array.isArray(w.items) && w.items.length > 0) {
       wm.appendChild(domEl('span', '', `${w.items.length} deliverables`));
@@ -445,14 +446,14 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
       const ih = tip(domEl('div', 'lq-item-hdr'), ist.includes('HOLD') || ist.includes('GATED') ? 'lab.quest.go_gate' : 'lab.quest.wave_matrix');
       ih.append(
         domEl('span', 'lq-item-code', it.id || ''),
-        domEl('span', statusPillCls(it.status), it.status || 'QUEUED')
+        domEl('span', statusPillCls(it.status), it.status || 'NO STATUS')
       );
       const itags = domEl('div', 'lq-item-tags');
       const itBadge = etierBadgeMeta(it.etier, it.scope_kind);
       itags.append(
-        tip(domEl('span', 'lq-code-chip', it.sku || 'Colab CPU'), 'lab.quest.sku'),
-        tip(domEl('span', itBadge.cls, Number(it.etier) === 0 ? (it.scope_kind === 'pure_math' ? 'PURE MATH' : 'RUNTIME') : `etier=${it.etier ?? 0}`), etierTipKey(it.etier, it.scope_kind)),
-        tip(domEl('span', 'lq-code-chip', it.causal_status || 'RetrospectiveCanonical'), 'lab.quest.causal')
+        tip(domEl('span', 'lq-code-chip', it.sku || MISSING), 'lab.quest.sku'),
+        tip(domEl('span', itBadge.cls, it.etier === 0 ? (it.scope_kind === 'pure_math' ? 'PURE MATH' : 'RUNTIME') : `etier=${plain(it.etier)}`), etierTipKey(it.etier, it.scope_kind)),
+        tip(domEl('span', 'lq-code-chip', it.causal_status || MISSING), 'lab.quest.causal')
       );
       icard.append(
         ih,
@@ -473,7 +474,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
   const wsDot = domEl('span', 'lq-ws-dot is-conn');
   const wsStatusTxt = domEl('span', '', 'LIVE room=lab ACTIVITY TICKER (FOREVER APPEND-ONLY · CONNECTING…)');
   wsTitle.append(wsDot, wsStatusTxt);
-  const wsCountPill = domEl('span', 'lq-pill lq-st-live', `${entries.length} LOGGED`);
+  const wsCountPill = domEl('span', 'lq-pill lq-st-live', `${countOf('entries')} LOGGED`);
   wsHdr.append(wsTitle, wsCountPill);
 
   const wsList = domEl('div', 'lq-ws-list');
@@ -625,7 +626,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
     domEl('div', 'lq-panel-title', 'PANEL B · THINGS SOLVED & KERNEL-VERIFIED (IN-BROWSER nanoda_lib 0.4.33 WASM)'),
     domEl('div', 'lq-panel-sub', 'Significance, equations, #print axioms, commit SHA, 4-tuple honesty badge & 1-click browser Wasm verification')
   );
-  hdrB.append(hdrBL, domEl('span', 'lq-pill lq-st-done', `${solved.length} CARDS · ZERO TIER LAUNDERING`));
+  hdrB.append(hdrBL, domEl('span', 'lq-pill lq-st-done', `${countOf('solved')} CARDS`));
 
   const solvedGrid = domEl('div', 'lq-solved-grid');
   for (const item of solved) {
@@ -634,11 +635,11 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
     const primaryKey = resolvedClosure?.key || cardKeys[0] || '';
     const cardMod = item.module || resolvedClosure?.module || '';
     const cardDecl = item.decl || resolvedClosure?.decl || '';
-    const cardGz = item.gz_bytes || resolvedClosure?.gz_bytes || 0;
+    const cardGz = item.gz_bytes || resolvedClosure?.gz_bytes;
     const card = domEl('article', `lq-sol-card${Number(item.etier) === 5 ? ' is-e5' : ''}`);
     const top = tip(domEl('div', 'lq-sol-top'), 'lab.quest.solved_card');
     top.append(
-      domEl('span', 'lq-pill lq-st-done', `#${item.seq || 1} · ${item.wave || 'W0'}${item.campaign ? ` · ${item.campaign}` : ''} · VERIFIED`),
+      domEl('span', 'lq-pill lq-st-done', `#${plain(item.seq)} · ${item.wave || MISSING}${item.campaign ? ` · ${item.campaign}` : ''} · SOLVED`),
       domEl('span', 'lq-code-chip', item.commit_sha ? `SHA ${String(item.commit_sha).slice(0, 12)}` : fmtShortTs(item.timestamp_utc))
     );
 
@@ -657,7 +658,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
       tip(
         cardGz
           ? domEl('span', 'lq-code-chip', `${(cardGz / 1024).toFixed(1)} KB gz${item.verify_ms ? ` · ~${Number(item.verify_ms).toFixed(1)} ms` : ''}`)
-          : domEl('span', 'lq-code-chip', 'closure pending'),
+          : domEl('span', 'lq-code-chip', resolvedClosure ? 'closure size not on file' : 'closure pending'),
         'lab.quest.verify_wasm'
       )
     );
@@ -722,17 +723,17 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
     domEl('div', 'lq-panel-title', 'PANEL C · BLOCKERS HIT & HOW WE BROKE THROUGH CHRONICLE (APPEND-ONLY)'),
     domEl('div', 'lq-panel-sub', 'Real engineering & scientific traps caught by live Tie-Breaker benchmarks and how each obstruction was cracked')
   );
-  hdrC.append(hdrCL, domEl('span', 'lq-pill lq-st-crit', `${blockers.length} BREAKTHROUGHS LOGGED`));
+  hdrC.append(hdrCL, domEl('span', 'lq-pill lq-st-crit', `${countOf('blockers')} BREAKTHROUGHS LOGGED`));
 
   const blkList = domEl('div', 'lq-blk-list');
   for (const b of blockers) {
-    const sevOrSt = b.severity || b.status || 'critical';
+    const sevOrSt = b.severity || b.status || 'no severity';
     const isHigh = String(sevOrSt).toLowerCase() !== 'critical';
     const bcard = domEl('article', `lq-blk-card${isHigh ? ' is-high' : ''}`);
     const bh = tip(domEl('div', 'lq-blk-hdr'), 'lab.quest.blocker_card');
     bh.append(
-      domEl('span', isHigh ? 'lq-pill lq-st-warn' : 'lq-pill lq-st-crit', `#${b.seq || 1} · ${String(sevOrSt).toUpperCase()}`),
-      tip(domEl('span', 'lq-pill lq-st-gate', `${b.gate ? `GATE ${b.gate}` : (b.campaign || 'EXPEDITION')} · ${b.wave || 'W0'}`), 'lab.quest.go_gate')
+      domEl('span', isHigh ? 'lq-pill lq-st-warn' : 'lq-pill lq-st-crit', `#${plain(b.seq)} · ${String(sevOrSt).toUpperCase()}`),
+      tip(domEl('span', 'lq-pill lq-st-gate', `${b.gate ? `GATE ${b.gate}` : (b.campaign || 'EXPEDITION')} · ${b.wave || MISSING}`), 'lab.quest.go_gate')
     );
     if (b.artifact_ref) bh.appendChild(domEl('span', 'lq-code-chip', b.artifact_ref));
     bh.appendChild(domEl('span', 'lq-ws-ts', fmtShortTs(b.timestamp_utc)));
@@ -776,7 +777,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
     domEl('div', 'lq-panel-title', 'PANEL D · EMPIRICAL DISCOVERIES & CROSS-MEASURE TENSIONS WALL'),
     domEl('div', 'lq-panel-sub', 'Real sigma-pulls, e-values, Bayes factors, 9-decade Kerr bounds & Delta M_zp-conditioned cosmology ellipsoids')
   );
-  hdrD.append(hdrDL, domEl('span', 'lq-pill lq-st-e3', `${discoveries.length} ACTIVE EMPIRICAL FRONTS`));
+  hdrD.append(hdrDL, domEl('span', 'lq-pill lq-st-e3', `${countOf('discoveries')} EMPIRICAL FRONTS`));
 
   const discGrid = domEl('div', 'lq-disc-grid');
   for (const d of discoveries) {

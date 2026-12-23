@@ -2,6 +2,7 @@
 // Zero cold-boot bytes on / · Zero DO RPCs · Zero /lab.wasm (reuses ui.wasm + kernel.wasm) · Zero 4TU bytes on R2/Git · Strict CSP.
 const { loadUiWasm } = await import(`./ui_wasm.js${new URL(import.meta.url).search}`);
 const { computeLandauerHeat } = await import(`./landauer_calc.js${new URL(import.meta.url).search}`);
+const { MISSING, fig, fixed, has, plain, ratioOf } = await import(`./figures.js${new URL(import.meta.url).search}`);
 
 export { computeLandauerHeat };
 
@@ -33,13 +34,6 @@ export const CAUSAL_STATUS = Object.freeze({
   PROSPECTIVE: 'ProspectivePreCommitted',
 });
 
-export const PUBLISHED_FIG4A = Object.freeze([
-  Object.freeze({ a: 0, b: 0, label: '(0,0)', same: 46, diff: 7, wins: 46, losses: 7, total: 53 }),
-  Object.freeze({ a: 0, b: 1, label: '(0,1)', same: 63, diff: 16, wins: 63, losses: 16, total: 79 }),
-  Object.freeze({ a: 1, b: 0, label: '(1,0)', same: 46, diff: 16, wins: 46, losses: 16, total: 62 }),
-  Object.freeze({ a: 1, b: 1, label: '(1,1)', same: 10, diff: 41, wins: 41, losses: 10, total: 51 }),
-]);
-
 export const DEFAULT_HERALDING_SPEC = Object.freeze({
   ch0_w1_lo: 5426350,
   ch0_w1_hi: 5478800,
@@ -50,6 +44,9 @@ export const DEFAULT_HERALDING_SPEC = Object.freeze({
   readout_lo_ns: 10620,
   readout_hi_ns: 14320,
 });
+
+const yesNo = (value) => (typeof value === 'boolean' ? String(value) : MISSING);
+const subscript = (value) => fig(value, (n) => [...String(n)].map((d) => '₀₁₂₃₄₅₆₇₈₉'[d]).join(''));
 
 function domEl(tag, cls = '', text = null) {
   const node = document.createElement(tag);
@@ -404,51 +401,38 @@ function buildFig4aSvg(settings) {
     svg.appendChild(lbl);
   }
 
+  if (!settings.length) {
+    const none = svgEl('text', { x: (padL + plotW / 2).toFixed(1), y: (padT + plotH / 2).toFixed(1), class: 'lab-svg-lbl', 'text-anchor': 'middle' });
+    none.textContent = 'COUNTS NOT IN /lab.json';
+    svg.appendChild(none);
+  }
+
   const grpW = plotW / 4;
   const barW = Math.min(34, grpW * 0.32);
+  const drawBar = (x, count, cls) => {
+    const h = has(count) ? (count / maxVal) * plotH : 0;
+    const y = padT + plotH - h;
+    if (has(count)) {
+      svg.appendChild(svgEl('rect', { x: x.toFixed(1), y: y.toFixed(1), width: barW.toFixed(1), height: Math.max(2, h).toFixed(1), rx: '2', class: cls }));
+    }
+    const label = svgEl('text', { x: (x + barW / 2).toFixed(1), y: (y - 4).toFixed(1), class: 'lab-svg-val', 'text-anchor': 'middle' });
+    label.textContent = plain(count);
+    svg.appendChild(label);
+  };
 
   settings.forEach((st, i) => {
     const cx = padL + i * grpW + grpW * 0.5;
-    const hSame = (st.same / maxVal) * plotH;
-    const hDiff = (st.diff / maxVal) * plotH;
-    const xSame = cx - barW - 3;
-    const xDiff = cx + 3;
-    const ySame = padT + plotH - hSame;
-    const yDiff = padT + plotH - hDiff;
-
     const isAnti = i === 3;
-    svg.appendChild(svgEl('rect', {
-      x: xSame.toFixed(1),
-      y: ySame.toFixed(1),
-      width: barW.toFixed(1),
-      height: Math.max(2, hSame).toFixed(1),
-      rx: '2',
-      class: isAnti ? 'lab-bar-loss' : 'lab-bar-win',
-    }));
-    svg.appendChild(svgEl('rect', {
-      x: xDiff.toFixed(1),
-      y: yDiff.toFixed(1),
-      width: barW.toFixed(1),
-      height: Math.max(2, hDiff).toFixed(1),
-      rx: '2',
-      class: isAnti ? 'lab-bar-win' : 'lab-bar-loss',
-    }));
-
-    const tSame = svgEl('text', { x: (xSame + barW / 2).toFixed(1), y: (ySame - 4).toFixed(1), class: 'lab-svg-val', 'text-anchor': 'middle' });
-    tSame.textContent = String(st.same);
-    svg.appendChild(tSame);
-
-    const tDiff = svgEl('text', { x: (xDiff + barW / 2).toFixed(1), y: (yDiff - 4).toFixed(1), class: 'lab-svg-val', 'text-anchor': 'middle' });
-    tDiff.textContent = String(st.diff);
-    svg.appendChild(tDiff);
+    drawBar(cx - barW - 3, st.same, isAnti ? 'lab-bar-loss' : 'lab-bar-win');
+    drawBar(cx + 3, st.diff, isAnti ? 'lab-bar-win' : 'lab-bar-loss');
 
     const tGrp = svgEl('text', { x: cx.toFixed(1), y: (H - 16).toFixed(1), class: 'lab-svg-lbl', 'text-anchor': 'middle' });
-    tGrp.textContent = `${st.label} · n=${st.total}`;
+    tGrp.textContent = `${st.label} · n=${plain(st.total)}`;
     svg.appendChild(tGrp);
 
     const tE = svgEl('text', { x: cx.toFixed(1), y: (H - 4).toFixed(1), class: 'lab-svg-sub', 'text-anchor': 'middle' });
-    const eVal = ((st.same - st.diff) / st.total).toFixed(3);
-    tE.textContent = `E=${Number(eVal) >= 0 ? '+' : ''}${eVal}`;
+    const correlation = has(st.same, st.diff) ? ratioOf(st.same - st.diff, st.total) : undefined;
+    tE.textContent = `E=${fig(correlation, (e) => `${e >= 0 ? '+' : ''}${e.toFixed(3)}`)}`;
     svg.appendChild(tE);
   });
 
@@ -471,20 +455,26 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     manifest = await res.json();
   } catch (err) {
     loadingBanner.textContent = `Failed to load /lab.json: ${err.message || err}`;
-    return { destroy() {} };
+    return null; // not kept: the next visit tries again
   }
 
   rootEl.textContent = '';
 
   const firewall = createCausalFirewall(manifest.causal_status || CAUSAL_STATUS.RETROSPECTIVE);
-  const canonWin = manifest.inference?.anytime_ville?.win_num ?? 1092;
-  const canonLoss = manifest.inference?.anytime_ville?.loss_num ?? 819;
-  const canonDen = manifest.inference?.anytime_ville?.bet_den ?? 1024;
-  const xiNum = manifest.inference?.fixed_horizon?.xi_ub_num ?? 300013;
-  const xiDen = manifest.inference?.fixed_horizon?.xi_ub_den ?? 400000;
-  const kWins = manifest.published_fig4a?.k_wins ?? 196;
-  const kLosses = manifest.published_fig4a?.k_losses ?? 49;
-  const fig4aSettings = manifest.published_fig4a?.settings || PUBLISHED_FIG4A;
+  const published = manifest.published_fig4a || {};
+  const horizon = manifest.inference?.fixed_horizon || {};
+  const savi = manifest.inference?.anytime_ville || {};
+  const provenance = manifest.provenance || {};
+  const tcb = manifest.physical_assumptions || {};
+  const { win_num: canonWin, loss_num: canonLoss, bet_den: canonDen } = savi;
+  const { xi_ub_num: xiNum, xi_ub_den: xiDen } = horizon;
+  const { n_trials: nTrials, k_wins: kWins, k_losses: kLosses, chsh_s: chshS, lhv_bound: lhvBound } = published;
+  const fig4aSettings = published.settings || [];
+  const canReplay = has(canonWin, canonLoss, canonDen, xiNum, xiDen, kWins, kLosses);
+  const beatsLhv = has(chshS, lhvBound) && chshS > lhvBound;
+  const chshText = `S = ${plain(chshS)} ${beatsLhv ? '>' : has(chshS, lhvBound) ? '≤' : '·'} ${fig(lhvBound, fixed(1))} LHV (2√2 = ${fig(published.tsirelson_bound, fixed(4))})`;
+  const pBinom = plain(horizon.p_bound);
+  const pVilleBound = fig(savi.p_ville_bound, fixed(4));
 
   // Dedicated lazy Web Worker for nanoda_lib verification inside Panel 1
   let labVerifySeq = 0;
@@ -494,7 +484,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   const toolbar = domEl('div', 'lab-toolbar');
   const tbLeft = domEl('div', 'lab-tb-left');
   const tbBadge = domEl('span', 'badge badge-live lab-e4-badge', 'E4 RAW-DATA LAB');
-  const tbTitle = tip(domEl('span', 'lab-tb-title', manifest.title || 'Hensen 2015 Loophole-Free Bell Test'), 'lab.toolbar.title');
+  const tbTitle = tip(domEl('span', 'lab-tb-title', manifest.title || 'Loophole-Free Bell Test'), 'lab.toolbar.title');
   const causalPill = domEl('span', 'pill lab-causal-pill lab-causal-retro', 'CAUSAL: RetrospectiveCanonical');
   causalPill.id = 'lab-causal-pill';
   tbLeft.append(tbBadge, tbTitle, causalPill);
@@ -635,7 +625,6 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
         onOpenSource,
         onOpenInIndex,
         onOpenLive,
-        getProofMap,
       });
       syncChildLabPause();
     } catch (err) {
@@ -827,7 +816,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
                       ? 'Information-Theoretic Cryptography: One-Time Pad, Shamir & LHL'
                       : isSpectral
                         ? 'Symplectic Verlet Shadow Bound & Hastings Exponential Clustering'
-                        : (manifest.title || 'Hensen 2015 Loophole-Free Bell Test');
+                        : (manifest.title || 'Loophole-Free Bell Test');
     tbBadge.dataset.tipKey = isPi
       ? 'lab.pi.charter'
       : isQuest
@@ -883,6 +872,18 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   }
   document.getElementById('lab-css-link')?.addEventListener('load', revealActiveTab, { once: true });
 
+  // Does nothing for a tab that is there or loading, and tries a tab that failed to load again.
+  function mountTab(key) {
+    if (key === 'pi') ensurePiLabMounted();
+    if (key === 'quest') ensureQuestLabMounted();
+    if (key === 'zeta') ensureZetaLabMounted();
+    if (key === 'silicon') ensureSiliconLabMounted();
+    if (key === 'sweep') ensureSweepLabMounted();
+    if (key === 'gap') ensureGapLabMounted();
+    if (key === 'magic') ensureMagicLabMounted();
+    if (key === 'v2') ensureV2LabMounted(activeV2Lens);
+  }
+
   function setActiveLab(key, notify = true) {
     const v2LensTarget = Object.prototype.hasOwnProperty.call(V2_LENS_ALIASES, key) ? V2_LENS_ALIASES[key] : null;
     const target = v2LensTarget ? 'v2' : (labTabBtns.has(key) ? key : 'bell');
@@ -898,14 +899,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
       panel.hidden = k !== target;
     }
     syncToolbarForTab(target);
-    if (target === 'pi') ensurePiLabMounted();
-    if (target === 'quest') ensureQuestLabMounted();
-    if (target === 'zeta') ensureZetaLabMounted();
-    if (target === 'silicon') ensureSiliconLabMounted();
-    if (target === 'sweep') ensureSweepLabMounted();
-    if (target === 'gap') ensureGapLabMounted();
-    if (target === 'magic') ensureMagicLabMounted();
-    if (target === 'v2') ensureV2LabMounted(activeV2Lens);
+    mountTab(target);
     syncChildLabPause();
     if (notify && typeof onTabChange === 'function') {
       onTabChange(v2LensTarget && key !== 'v2' ? key : target);
@@ -944,11 +938,11 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   const p1 = domEl('section', 'lab-card lab-p1');
   p1.setAttribute('aria-label', 'Dual Inference and nanoda_lib Wasm Verification');
   const pMeta = manifest.proof || {};
-  const pKb = ((pMeta.gz_bytes || 383917) / 1024).toFixed(1);
-  const pDecls = pMeta.decls_checked || 768;
-  const pZeroAx = Boolean(pMeta.zero_axioms) || (Array.isArray(pMeta.expected_axioms) && pMeta.expected_axioms.length === 0);
-  const pAxPill = pZeroAx ? 'PP-0035 · PURE CIC₀ (0 AXIOMS)' : `PP-0035 · ${(pMeta.expected_axioms || ['propext']).join(', ')} ONLY`;
-  const pAxDesc = pZeroAx ? 'pure CIC₀ (0 axioms, 0 quots, 0 opaques)' : `${(pMeta.expected_axioms || ['propext']).join(', ')} only`;
+  const pKb = fig(ratioOf(pMeta.gz_bytes, 1024), fixed(1));
+  const pDecls = fig(pMeta.decls_checked);
+  const pAxioms = Array.isArray(pMeta.expected_axioms) ? pMeta.expected_axioms : null;
+  const pAxDesc = !pAxioms ? 'axioms not in /lab.json' : pAxioms.length ? `${pAxioms.join(', ')} only` : 'pure CIC₀ (0 axioms)';
+  const pAxPill = `PP-0035 · ${pAxDesc.toUpperCase().replace('/LAB.JSON', '/lab.json')}`;
   const p1Hdr = tip(domEl('div', 'lab-card-hdr'), 'lab.bell.p_binom');
   p1Hdr.append(
     domEl('span', 'lab-card-title', 'PANEL 1 · DUAL INFERENCE & IN-BROWSER nanoda_lib KERNEL CHECK'),
@@ -961,16 +955,16 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   const ewBox = tip(domEl('div', 'lab-stat-box lab-stat-primary'), 'lab.bell.p_binom');
   ewBox.append(
     domEl('div', 'lab-stat-k', 'HEADLINE FIXED-HORIZON · BIASED ELKOUSS–WEHNER'),
-    domEl('div', 'lab-stat-v c-live', 'p ≤ 0.039175'),
-    domEl('div', 'lab-stat-s', 'Exact 4,560-bit binomial tail · n=245, k=196 · τ=1.08×10⁻⁵ · ξ_ub=300013/400000 (< 0.04; Nature reports 0.039)')
+    domEl('div', 'lab-stat-v c-live', `p ≤ ${pBinom}`),
+    domEl('div', 'lab-stat-s', `${horizon.method || MISSING} · n=${plain(nTrials)}, k=${plain(kWins)} · τ=${horizon.tau_display || MISSING} · ξ_ub=${plain(xiNum)}/${plain(xiDen)} (Nature reports ${plain(horizon.published_p_value)})`)
   );
 
   // Card 1B: Honest Anytime-Valid Setting-Conditional Ville (SAVI)
   const villeBox = tip(domEl('div', 'lab-stat-box'), 'lab.bell.p_ville');
   villeBox.append(
     domEl('div', 'lab-stat-k', 'ANYTIME-VALID SAVI · SETTING-CONDITIONAL DYADIC VILLE'),
-    domEl('div', 'lab-stat-v c-pure', 'W₂₄₅ ≥ 5.2367 · p ≤ 0.1910'),
-    domEl('div', 'lab-stat-s', 'Admissible symmetric bet (1092/1024, 819/1024) · IsSettingMarginalBalanced blocks marginal-skew W=1017.91 p-hack')
+    domEl('div', 'lab-stat-v c-pure', `W${subscript(nTrials)} ≥ ${plain(savi.wealth_lb)} · p ≤ ${pVilleBound}`),
+    domEl('div', 'lab-stat-s', `Admissible symmetric bet (${plain(canonWin)}/${plain(canonDen)}, ${plain(canonLoss)}/${plain(canonDen)}) · ${savi.marginal_skew_blocked_note || MISSING}`)
   );
   dualRow.append(ewBox, villeBox);
 
@@ -1041,14 +1035,14 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
       }
       verifyStatus.className = ok ? 'pill c-pure' : 'pill c-ax';
       verifyStatus.textContent = ok
-        ? `VERIFIED ✓ · ${t.verifyMs ?? res.ms} ms · ${r.decls_checked ?? res.decls} decls`
+        ? `VERIFIED ✓ · ${plain(t.verifyMs ?? res.ms)} ms · ${fig(r.decls_checked ?? res.decls)} decls`
         : `FAILED · ${r.error || res.error || 'kernel rejection'}`;
       verifyOut.textContent = '';
       const kv = domEl('div', 'lab-kv-grid');
       const rows = [
         ['STATUS', ok ? 'PASS (nanoda_lib 0.4.33)' : 'FAIL', ok ? 'c-pure' : 'c-ax'],
-        ['VERIFY TIME', `${t.verifyMs ?? res.ms} ms${t.totalMs != null ? ` (total ${t.totalMs} ms)` : ''}`, 'c-live'],
-        ['DECLS CHECKED', String(r.decls_checked ?? res.decls ?? '—'), ''],
+        ['VERIFY TIME', `${plain(t.verifyMs ?? res.ms)} ms${t.totalMs != null ? ` (total ${t.totalMs} ms)` : ''}`, 'c-live'],
+        ['DECLS CHECKED', plain(r.decls_checked ?? res.decls), ''],
         ['AXIOMS', Array.isArray(r.axioms) ? `[${r.axioms.join(', ')}]` : '—', 'c-pure'],
         ['STANDARD ONLY', String(Boolean(r.standard_axioms_only)), ok ? 'c-pure' : 'c-ax'],
         ['CLOSURE SIZE', t.gzBytes ? `${(t.gzBytes / 1024).toFixed(1)} KB gz / ${(t.rawBytes / (1024 * 1024)).toFixed(2)} MB raw` : `${pKb} KB gz`, ''],
@@ -1069,14 +1063,14 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     }
   });
 
-  // 4 Negative Controls Strip
-  const ncHdr = tip(domEl('div', 'lab-sub-hdr', '4 KERNEL-PROVED NEGATIVE CONTROLS (PP-0151 · INSIDE CLOSURE)'), 'lab.bell.neg_controls');
+  // Negative Controls Strip
+  const ncHdr = tip(domEl('div', 'lab-sub-hdr', `${plain(manifest.negative_controls?.length)} KERNEL-PROVED NEGATIVE CONTROLS (PP-0151 · INSIDE CLOSURE)`), 'lab.bell.neg_controls');
   const ncList = domEl('div', 'lab-nc-grid');
   for (const nc of manifest.negative_controls || []) {
     const item = tip(domEl('div', 'lab-nc-item'), 'lab.bell.neg_controls');
     if (nc.decl) item.dataset.tipLive = nc.decl;
     item.append(
-      domEl('div', 'lab-nc-lbl', `✓ ${nc.label}`),
+      domEl('div', 'lab-nc-lbl', `${nc.decl ? '✓ ' : ''}${nc.label}`),
       domEl('div', 'lab-nc-sub', nc.summary)
     );
     ncList.appendChild(item);
@@ -1092,7 +1086,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   p2.setAttribute('aria-label', 'Published Fig. 4a Counts and Post-Hoc Sandbox');
 
   const p2Hdr = tip(domEl('div', 'lab-card-hdr'), 'lab.bell.fig4a');
-  const p2Badge = domEl('span', 'pill c-live', 'S = 2.4225 > 2.0 LHV (2√2 = 2.8284)');
+  const p2Badge = domEl('span', 'pill c-live', chshText);
   p2Hdr.append(
     domEl('span', 'lab-card-title', 'PANEL 2 · arXiv:1508.05949 FIG. 4a COUNTS & POST-HOC SANDBOX'),
     p2Badge
@@ -1123,8 +1117,9 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
 
   const slRow = domEl('div', 'lab-slider-row');
 
+  const betText = (name, num) => `${name} = ${plain(num)}/${plain(canonDen)} (${fig(ratioOf(num, canonDen), fixed(4))})`;
   const winWrap = tip(domEl('label', 'lab-slider-lbl'), 'lab.bell.p_ville');
-  const winValTxt = domEl('span', 'pill', `w_win = ${canonWin}/1024 (${(canonWin / canonDen).toFixed(4)})`);
+  const winValTxt = domEl('span', 'pill', betText('w_win', canonWin));
   const winSlider = document.createElement('input');
   winSlider.type = 'range';
   winSlider.id = 'lab-win-slider';
@@ -1136,7 +1131,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   winWrap.append(winValTxt, winSlider);
 
   const lossWrap = tip(domEl('label', 'lab-slider-lbl'), 'lab.bell.p_ville');
-  const lossValTxt = domEl('span', 'pill', `w_loss = ${canonLoss}/1024 (${(canonLoss / canonDen).toFixed(4)})`);
+  const lossValTxt = domEl('span', 'pill', betText('w_loss', canonLoss));
   const lossSlider = document.createElement('input');
   lossSlider.type = 'range';
   lossSlider.id = 'lab-loss-slider';
@@ -1166,14 +1161,20 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   attackNote.id = 'lab-attack-note';
   attackNote.hidden = true;
 
+  for (const control of [winSlider, lossSlider, btnAttack, btnReset]) control.disabled = !canReplay;
+
   function syncSandboxState(fromUserInteraction = false) {
+    if (!canReplay) {
+      sbReadout.textContent = 'The bet, its bias bound or the win counts are not in /lab.json, so there is nothing to replay.';
+      return;
+    }
     if (fromUserInteraction) {
       firewall.markSandboxTouched();
     }
     const wN = Number.parseInt(winSlider.value, 10);
     const lN = Number.parseInt(lossSlider.value, 10);
-    winValTxt.textContent = `w_win = ${wN}/1024 (${(wN / canonDen).toFixed(4)})`;
-    lossValTxt.textContent = `w_loss = ${lN}/1024 (${(lN / canonDen).toFixed(4)})`;
+    winValTxt.textContent = betText('w_win', wN);
+    lossValTxt.textContent = betText('w_loss', lN);
 
     const adm = checkSettingConditionalAdmissible(wN, lN, canonDen, xiNum, xiDen);
     const ville = computeSymmetricVille(kWins, kLosses, wN, lN, canonDen);
@@ -1194,7 +1195,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
       p2.classList.add('lab-e4-valid');
       p2.classList.remove('lab-sandbox-invalid');
       p2Badge.className = 'pill c-live';
-      p2Badge.textContent = 'S = 2.4225 > 2.0 LHV (2√2 = 2.8284)';
+      p2Badge.textContent = chshText;
       watermark.hidden = true;
     }
 
@@ -1204,7 +1205,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
         domEl(
           'div',
           'lab-sb-reject',
-          `INADMISSIBLE BET — VIOLATES LHV SUPERMARTINGALE (max E_LHV[W] = ${adm.maxExpectedWealth.toFixed(6)} > 1.0 under τ=1.08e-5). Wealth suppressed.`
+          `INADMISSIBLE BET — VIOLATES LHV SUPERMARTINGALE (max E_LHV[W] = ${adm.maxExpectedWealth.toFixed(6)} > 1.0 under τ=${horizon.tau_display || MISSING}). Wealth suppressed.`
         )
       );
     } else {
@@ -1213,7 +1214,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
         domEl(
           'div',
           locked ? 'lab-sb-warn' : 'lab-sb-ok',
-          `${prefix}Admissible (max E_LHV[W] = ${adm.maxExpectedWealth.toFixed(6)} ≤ 1) · W₂₄₅ = ${ville.wealth.toFixed(4)} · p_Ville = ${ville.pVille.toFixed(4)}`
+          `${prefix}Admissible (max E_LHV[W] = ${adm.maxExpectedWealth.toFixed(6)} ≤ 1) · W${subscript(nTrials)} = ${ville.wealth.toFixed(4)} · p_Ville = ${ville.pVille.toFixed(4)}`
         )
       );
     }
@@ -1237,7 +1238,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
       domEl(
         'div',
         'lab-nc-sub',
-        'A naive unconditional bet weighting settings by observed (53,79,62,51) counts — e.g., (86,129,101,84)/100 — games setting-marginal imbalance rather than violating local realism. MicroKernel.negControl_inadmissible_bet_rejected mathematically blocks it so spurious wealth cannot be claimed.'
+        `A naive unconditional bet weighting settings by observed (${fig4aSettings.map((s) => plain(s.total)).join(',')}) counts games setting-marginal imbalance rather than violating local realism. MicroKernel.negControl_inadmissible_bet_rejected mathematically blocks it so spurious wealth cannot be claimed.`
       )
     );
   });
@@ -1293,7 +1294,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
 
   dropZone.append(
     domEl('div', 'lab-drop-title', 'DROP data.zip OR bell_open_data.txt HERE (OR CLICK TO SELECT)'),
-    domEl('div', 'lab-drop-sub', `Expected data.zip SHA-256: ${(manifest.provenance?.expected_zip_sha256 || '').slice(0, 24)}… · Native DecompressionStream('deflate-raw')`)
+    domEl('div', 'lab-drop-sub', `Expected data.zip SHA-256: ${provenance.expected_zip_sha256 ? `${provenance.expected_zip_sha256.slice(0, 24)}…` : MISSING} · Native DecompressionStream('deflate-raw')`)
   );
 
   const dropBtns = domEl('div', 'lab-drop-btns');
@@ -1319,7 +1320,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
       ['INPUT', metaInfo.label, ''],
       ['SHA-256', metaInfo.sha256 ? `${metaInfo.sha256.slice(0, 16)}… ${metaInfo.isZip ? (shaMatch ? '(EXACT MATCH ✓)' : '(DIFFERS)') : '(RAW TXT)'}` : 'SYNTHETIC', shaMatch ? 'c-pure' : 'c-live'],
       ['CANDIDATE → VALID', `${res.totalRows.toLocaleString('en-US')} rows → ${res.validTrials} trials`, res.matchesPublishedFig4a ? 'c-pure' : 'c-live'],
-      ['FIG. 4a BIT-EXACT', res.matchesPublishedFig4a ? '8/8 COUNTS MATCH ✓ (k=196, S=2.4225)' : `k=${res.kWins}/${res.validTrials} (S=${res.chshS.toFixed(4)})`, res.matchesPublishedFig4a ? 'c-pure' : 'c-sorry'],
+      ['FIG. 4a BIT-EXACT', res.matchesPublishedFig4a ? `8/8 COUNTS MATCH ✓ (k=${res.kWins}, S=${res.chshS.toFixed(4)})` : `k=${res.kWins}/${res.validTrials} (S=${res.chshS.toFixed(4)})`, res.matchesPublishedFig4a ? 'c-pure' : 'c-sorry'],
       ['REJECTED BREAKDOWN', `window=${res.rejectedOutOfWindow} · sameCh=${res.rejectedSameChan} · invMark=${res.rejectedInvalidMarker} · exc=${res.rejectedExcite}`, ''],
       ['IN-RAM ELAPSED', `${metaInfo.elapsedMs.toFixed(1)} ms · 0 bytes uploaded`, 'c-pure'],
     ];
@@ -1487,18 +1488,17 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   const p4Hdr = tip(domEl('div', 'lab-card-hdr'), 'lab.bell.tcb');
   p4Hdr.append(
     domEl('span', 'lab-card-title', 'PANEL 4 · HONEST TCB & 5-STAGE PROVENANCE BOUNDARY'),
-    domEl('span', 'pill c-sorry', 'heraldingFilterKernelChecked = false')
+    domEl('span', 'pill c-sorry', `heraldingFilterKernelChecked = ${yesNo(tcb.heralding_filter_kernel_checked)}`)
   );
 
-  const tcb = manifest.physical_assumptions || {};
   const tcbGrid = domEl('div', 'lab-kv-grid');
   const tcbRows = [
-    ['heraldingFilterKernelChecked', String(Boolean(tcb.heralding_filter_kernel_checked)), 'c-sorry'],
-    ['spacelikeSeparated', `${String(Boolean(tcb.spacelike_separated))} (${tcb.separation_meters || 1280} m Delft link)`, 'c-pure'],
-    ['rngBiasBound (τ)', String(tcb.rng_bias_bound || '1.08e-5'), 'c-live'],
-    ['fairSamplingScope', String(tcb.fair_sampling_scope || 'event-ready heralding'), ''],
-    ['parserSpecHash', String(tcb.parser_spec_hash || 'hensen2015-si-ek-integer-window-v1'), ''],
-    ['zeroBundledRawData', `${String(Boolean(manifest.provenance?.zero_bundled_raw_data))} (CC0-1.0 vs 4TU Art. 4/9)`, 'c-pure'],
+    ['heraldingFilterKernelChecked', yesNo(tcb.heralding_filter_kernel_checked), 'c-sorry'],
+    ['spacelikeSeparated', `${yesNo(tcb.spacelike_separated)} (${plain(tcb.separation_meters)} m Delft link)`, 'c-pure'],
+    ['rngBiasBound (τ)', String(tcb.rng_bias_bound || MISSING), 'c-live'],
+    ['fairSamplingScope', String(tcb.fair_sampling_scope || MISSING), ''],
+    ['parserSpecHash', String(tcb.parser_spec_hash || MISSING), ''],
+    ['zeroBundledRawData', `${yesNo(provenance.zero_bundled_raw_data)} (CC0-1.0 vs 4TU Art. 4/9)`, 'c-pure'],
   ];
   for (const [k, v, cls] of tcbRows) {
     const cell = tip(domEl('div', 'lab-kv-cell'), 'lab.bell.tcb');
@@ -1508,11 +1508,11 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
 
   const stageHdr = tip(domEl('div', 'lab-sub-hdr', '5-STAGE END-TO-END PROVENANCE & TRUST CHAIN'), 'lab.bell.provenance');
   const stages = [
-    ['1. External Archive (TCB)', '4TU.ResearchData data.zip (SHA-256 c28eb0f0…), DOI 10.1038/nature15759 — never hosted on R2 or Git.'],
-    ['2. Client-RAM Filter (TCB)', 'Browser-side integer heralding filter (heraldingFilterKernelChecked = false): 4,746 rows -> 245 heralded trials.'],
-    ['3. Published Aggregates', '8 aggregate counts from arXiv:1508.05949 Fig. 4a: (46,7), (63,16), (46,16), (10,41) · n=245, k=196, S=2.4225.'],
-    ['4. Init-Only MicroKernel', `${pDecls} cone declarations, ${pAxDesc}, 0 Mathlib, 0 native_decide: exact 4,560-bit tail p ≤ 0.039175 + setting-conditional Ville p ≤ 0.1910.`],
-    ['5. Wasm + Mathlib Bridge', 'In-browser nanoda_lib 0.4.33 typecheck (<150 ms) + CI Mathlib BellBridge -> chsh_pointwise (PP-0035, grade := whole).'],
+    ['1. External Archive (TCB)', `4TU.ResearchData data.zip (SHA-256 ${provenance.expected_zip_sha256 ? `${provenance.expected_zip_sha256.slice(0, 8)}…` : MISSING}), DOI ${provenance.doi || MISSING} — never hosted on R2 or Git.`],
+    ['2. Client-RAM Filter (TCB)', `Browser-side integer heralding filter (heraldingFilterKernelChecked = ${yesNo(tcb.heralding_filter_kernel_checked)}): ${fig(provenance.candidate_rows_expected)} rows -> ${fig(provenance.trial_count)} heralded trials.`],
+    ['3. Published Aggregates', provenance.published_count_summary || MISSING],
+    ['4. Init-Only MicroKernel', `${pDecls} cone declarations, ${pAxDesc}, no Mathlib, no native_decide: exact binomial tail p ≤ ${pBinom} + setting-conditional Ville p ≤ ${pVilleBound}.`],
+    ['5. Wasm + Mathlib Bridge', 'In-browser nanoda_lib 0.4.33 typecheck + CI Mathlib BellBridge -> chsh_pointwise (PP-0035, grade := whole).'],
   ];
   const stageList = domEl('ol', 'lab-stage-list');
   for (const [sTitle, sDesc] of stages) {
@@ -1621,15 +1621,12 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     inputs.append(fK1.w, fK2.w, fMsg.w);
     const kv = domEl('div', 'lab-kv-grid');
     const P61 = (1n << 61n) - 1n;
-    const parseBig = (s) => { try { return BigInt(String(s).trim().replace(/[^0-9]/g, '') || '0') % P61; } catch { return 0n; } };
     const updateMac = () => {
-      const k1 = parseBig(fK1.inp.value);
-      const k2 = parseBig(fK2.inp.value);
-      const msg = parseBig(fMsg.inp.value);
-      const tag = (k1 * msg + k2) % P61;
+      const [k1, k2, msg] = [fK1, fK2, fMsg].map(({ inp }) => inp.value.replace(/\D/g, ''));
+      const tag = k1 && k2 && msg ? (BigInt(k1) * BigInt(msg) + BigInt(k2)) % P61 : undefined;
       kv.textContent = '';
       for (const [k, v, cls, tk] of [
-        ['COMPUTED TAG (k₁·m + k₂ mod p)', `${tag.toString()} (0x${tag.toString(16)})`, 'c-pure', 'lab.crypto.tag'],
+        ['COMPUTED TAG (k₁·m + k₂ mod p)', tag === undefined ? MISSING : `${tag} (0x${tag.toString(16)})`, 'c-pure', 'lab.crypto.tag'],
         ['EXACT FORGERY BOUND ε', '≤ 1 / (2⁶¹ − 1) ≈ 4.3368 × 10⁻¹⁹ (unconditional)', 'c-live', 'lab.crypto.tag'],
         ['BRANCHLESS RTL FOLD', 'Single-cycle Mersenne fold (hi + lo) proved in pp_mac61_unit', 'c-pure', 'lab.crypto.rtl'],
         ['SHANNON / rANS BOUND', 'SourceCoding.lean (Dual B3+E3) · zero computational axioms', '', 'lab.crypto.rtl'],
@@ -1662,13 +1659,13 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     const h2 = tip(domEl('div', 'lab-card-hdr'), 'lab.crypto.rtl');
     h2.append(
       domEl('span', 'lab-card-title', 'ARENA 2 · RÉNYI-α PA (h15 DISCHARGED) + ML-KEM-768 + PP_CT_MUL_CTRL MUTANT BATTLE'),
-      domEl('span', 'pill c-live', 'PP-0233 · PP-0039 · 3/3 MUTANTS KILLED')
+      domEl('span', 'pill c-live', 'PP-0233 · PP-0039')
     );
     const intro2 = tip(
       domEl(
         'div',
         'lab-verify-hint',
-        'End-to-end L6 → L4 → L2 vertical crypto stack: i.i.d. tensor-power Rényi chain rule discharging Dupuis h15 (RenyiPrivacyAmplification.lean), RV64IM ML-KEM-768 constant-time NTT/Montgomery/Barrett (Q=3329, QINV=3327, BARRETT_V=20159), and fixed 4-cycle pp_ct_mul_ctrl defeating 3/3 timing-leakage RTL mutants.'
+        'End-to-end L6 → L4 → L2 vertical crypto stack: i.i.d. tensor-power Rényi chain rule discharging Dupuis h15 (RenyiPrivacyAmplification.lean), RV64IM ML-KEM-768 constant-time NTT/Montgomery/Barrett (Q=3329, QINV=3327, BARRETT_V=20159), and fixed 4-cycle pp_ct_mul_ctrl next to three RTL mutants that leak through their timing.'
       ),
       'lab.crypto.rtl'
     );
@@ -1683,22 +1680,24 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
 
     const a2Kv = domEl('div', 'lab-kv-grid');
     const updateRenyi = () => {
-      const n = Math.max(1, Math.min(1e6, Number(fN.inp.value) || 512));
-      const f = Number(fF.inp.value);
-      const V = Math.max(0.05, Number(fV.inp.value) || 1.2);
-      const R = Number(fR.inp.value);
-      const q = Math.max(1e-6, Math.min(1, Number(fQ.inp.value) || 0.95));
-      const gap = Math.max(1e-4, (Number.isFinite(f) ? f : 0.9) - (Number.isFinite(R) ? R : 0.5));
+      // An empty field or a value out of range gives a dash, not the result for some other value.
+      const entered = ({ inp }, inRange = Number.isFinite) => (inp.value.trim() && inRange(Number(inp.value)) ? Number(inp.value) : NaN);
+      const n = entered(fN, (x) => x >= 1);
+      const V = entered(fV, (x) => x > 0);
+      const q = entered(fQ, (x) => x > 0 && x <= 1);
+      const rates = entered(fF) - entered(fR);
+      const gap = rates > 0 ? rates : NaN;
       const alpha = 1 + (2 * gap) / (V * V);
-      const inRegime = gap <= (V * V) / 2;
-      const expRate = 0.5 * (gap / V) * (gap / V);
-      const log2Bound = 1 - n * expRate;
-      const penalty = alpha > 1 ? (alpha / (alpha - 1)) * Math.log2(1 / q) : 0;
+      const regime = alpha <= 2 ? '1 < α ≤ 2 VALID' : 'REQUIRES f−R ≤ V²/2';
+      const log2Bound = 1 - (n * (gap / V) ** 2) / 2;
+      const penalty = (alpha / (alpha - 1)) * Math.log2(1 / q);
+      // A double ends near 2^-1074, so smaller bounds are given as a power of ten.
+      const inTens = (x) => (x > -1000 ? (2 ** x).toExponential(2) : `10^(${(x * Math.log10(2)).toFixed(1)})`);
       a2Kv.textContent = '';
       for (const [k, v, cls, tk] of [
-        ['OPTIMAL RÉNYI α* = 1 + 2(f−R)/V²', `${alpha.toFixed(4)} (${inRegime ? '1 < α ≤ 2 VALID' : 'REQUIRES f−R ≤ V²/2'})`, inRegime ? 'c-pure' : 'c-ax', 'lab.crypto.tag'],
-        ['DUPUIS i.i.d. ERROR BOUND (h15 DISCHARGED)', `≤ 2^(${log2Bound.toFixed(2)}) ≈ ${(Math.pow(2, Math.max(-1000, log2Bound))).toExponential(2)}`, 'c-live', 'lab.crypto.tag'],
-        ['CONDITIONED EVENT PENALTY −(α/(α−1))log₂(1/q)', `−${penalty.toFixed(3)} bits (exact substate chain rule)`, 'c-pure', 'lab.crypto.tag'],
+        ['OPTIMAL RÉNYI α* = 1 + 2(f−R)/V²', fig(alpha, (a) => `${a.toFixed(4)} (${regime})`), alpha <= 2 ? 'c-pure' : 'c-ax', 'lab.crypto.tag'],
+        ['DUPUIS i.i.d. ERROR BOUND (h15 DISCHARGED)', fig(log2Bound, (x) => `≤ 2^(${x.toFixed(2)}) ≈ ${inTens(x)}`), 'c-live', 'lab.crypto.tag'],
+        ['CONDITIONED EVENT PENALTY −(α/(α−1))log₂(1/q)', fig(penalty, (bits) => `−${bits.toFixed(3)} bits (exact substate chain rule)`), 'c-pure', 'lab.crypto.tag'],
         ['ML-KEM-768 + MAC61 SPEC PARITY', 'Q=3329 · QINV=3327 · BARRETT_V=20159 · P61=2⁶¹−1', 'c-pure', 'lab.crypto.rtl'],
       ]) {
         const cell = tip(domEl('div', 'lab-kv-cell'), tk);
@@ -1767,7 +1766,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
         ['CLEAN PP_CT_MUL_CTRL (BOTH SECRETS)', sc.cleanTrace, 'c-pure', 'lab.crypto.rtl'],
         [`MUTANT TRACE A (${sc.secretA})`, sc.mutantTraceA, 'c-ax', 'lab.crypto.rtl'],
         [`MUTANT TRACE B (${sc.secretB})`, sc.mutantTraceB, 'c-live', 'lab.crypto.rtl'],
-        ['KERNEL REFUTATION WITNESS', `${sc.theorem} (diverges @ cyc=${sc.leakCycle} · KILLED)`, 'c-pure', 'lab.crypto.rtl'],
+        ['KERNEL REFUTATION WITNESS', `${sc.theorem} (diverges @ cyc=${sc.leakCycle})`, 'c-pure', 'lab.crypto.rtl'],
       ]) {
         const cell = tip(domEl('div', 'lab-kv-cell'), tk);
         cell.append(domEl('span', 'lab-kv-k', k), domEl('span', `lab-kv-v ${cls}`.trim(), v));
@@ -1881,6 +1880,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     },
     setPaused(nextPaused) {
       labViewPaused = Boolean(nextPaused);
+      if (!labViewPaused) mountTab(activeLabKey);
       syncChildLabPause();
     },
     destroy() {

@@ -5,6 +5,7 @@
 
 const ASSET_V = new URL(import.meta.url).searchParams.get('v') || '';
 const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
+const { buildText, fig, plain } = await import(`./figures.js${new URL(import.meta.url).search}`);
 
 function ensureGraphCss() {
   if (typeof document === 'undefined' || document.getElementById('graph-css-link')) return;
@@ -1619,11 +1620,11 @@ export async function mountGraphBlueprinter({
   const [res, tagsDoc, graphWasmMod] = await Promise.all([
     fetch(graphBinUrl).then((r) => (r.ok ? r : fetch('/data/graph.bin'))),
     (tagsDocPromise
-      ? Promise.resolve(tagsDocPromise).then((d) => d || { tags: [] })
+      ? Promise.resolve(tagsDocPromise)
       : fetch('/tags.json')
           .then((r) => (r.ok ? r : fetch('/data/tags.json')))
-          .then((r) => (r.ok ? r.json() : { tags: [] })))
-      .catch(() => ({ tags: [] })),
+          .then((r) => (r.ok ? r.json() : null)))
+      .catch(() => null),
     (async () => {
       try {
         if (typeof WebAssembly.compileStreaming === 'function') {
@@ -1891,10 +1892,10 @@ export async function mountGraphBlueprinter({
   for (const amb of leafAmbiguous) leafToPath.delete(amb);
 
   // Index PP-XXXX pillar tags onto module IDs
-  const allTags = Array.isArray(tagsDoc?.tags) ? tagsDoc.tags : [];
+  const allTags = Array.isArray(tagsDoc?.tags) ? tagsDoc.tags : undefined;
   const tagsByModId = new Map();
   const pillarIds = new Set();
-  for (const tag of allTags) {
+  for (const tag of allTags || []) {
     const id = pathToId.get(tag.module);
     if (id == null) continue;
     pillarIds.add(id);
@@ -2242,6 +2243,9 @@ export async function mountGraphBlueprinter({
   const siliconEdges = [];
   const nodeShapes = new Uint8Array(nodeCount);
   const shapeCounts = new Uint32Array(6);
+  // The shapes follow from the tags, the proof list and /soc.json. Without one of them, no count is right.
+  const shapeCount = (id) => (allTags && proofMap?.size && siliconMap?.size ? shapeCounts[id] : undefined);
+  const socCount = (ids) => fig(siliconMap?.size ? ids.size : undefined);
 
   function rebuildSiliconAndShapes(nextMap = siliconMap) {
     if (nextMap && nextMap !== siliconMap) {
@@ -2273,10 +2277,10 @@ export async function mountGraphBlueprinter({
       }
     }
     if (hudPillarsEl) {
-      const kPureTags = allTags.filter((t) => t.tier === 'kernel_pure').length;
+      const kPureTags = allTags?.filter((t) => t.tier === 'kernel_pure').length;
       const nanoSuffix = proofMap?.size ? ` · ${proofMap.size} wasm` : '';
       const siSuffix = siliconDirectIds.size ? ` · ${siliconDirectIds.size} soc` : '';
-      hudPillarsEl.textContent = `${allTags.length} tags · ${kPureTags} pure${nanoSuffix}${siSuffix}`;
+      hudPillarsEl.textContent = `${fig(allTags?.length)} tags · ${fig(kPureTags)} pure${nanoSuffix}${siSuffix}`;
     }
     shapeCounts.fill(0);
     for (let i = 0; i < nodeCount; i++) {
@@ -2913,9 +2917,7 @@ function isNoiseTraceEvent(ev) {
     }
     if (atlasMetaEl) {
       const stats = m?.stats || {};
-      const sCnt = stats.total_sorrys ?? 0;
-      const aCnt = stats.total_custom_axioms ?? 0;
-      atlasMetaEl.textContent = `${transPureTotal.toLocaleString()}/${projectTotal.toLocaleString()} pure · ${sCnt} sorry · ${aCnt} ax${sha ? ` · ${sha} (${age || 'now'})` : ''}`;
+      atlasMetaEl.textContent = `${transPureTotal.toLocaleString()}/${projectTotal.toLocaleString()} pure · ${plain(stats.total_sorrys)} sorry · ${plain(stats.total_custom_axioms)} ax${sha ? ` · ${sha}${age ? ` (${age})` : ''}` : ''}`;
     }
   }
 
@@ -4096,7 +4098,7 @@ function isNoiseTraceEvent(ev) {
     scrubInfoEl.dataset.tipKey = 'graph.scrub_info';
     if (n === 0) {
       const horTag = horizonMode === '24h' ? '24h' : horizonMode === 'commit' ? 'since commit' : '6h session';
-      scrubInfoEl.textContent = liveStreamActive ? 'LIVE · awaiting expedition trace…' : `STANDBY · 0 traces in ${horTag}`;
+      scrubInfoEl.textContent = liveStreamActive ? 'LIVE · awaiting expedition trace…' : `STANDBY · no trace received · ${horTag}`;
     } else {
       const idx = Math.max(0, Math.min(replayCursor, n - 1));
       const item = traceTimeline[idx];
@@ -4429,8 +4431,7 @@ function isNoiseTraceEvent(ev) {
       const cBox = document.createElement('div');
       cBox.className = 'g-mod-colab';
       cBox.dataset.tipKey = 'graph.mod_colab';
-      const axTxt = Array.isArray(cb.axioms) && cb.axioms.length ? cb.axioms.join(', ') : 'standard';
-      cBox.textContent = `COLAB PROFILER: ${(cb.elapsed_ms / 1000).toFixed(2)}s wall · elab ${Math.round(cb.elab_ms || 0)}ms · kernel ${Math.round(cb.kernel_ms || 0)}ms · ${(cb.heartbeats || 0).toLocaleString()} hb · axioms [${axTxt}]`;
+      cBox.textContent = buildText(cb);
       frag.appendChild(cBox);
     }
 
@@ -4939,7 +4940,7 @@ function isNoiseTraceEvent(ev) {
       lbl.textContent = sm.label;
       const cnt = document.createElement('span');
       cnt.className = 'ghud-shape-cnt';
-      cnt.textContent = String(shapeCounts[sm.id]);
+      cnt.textContent = plain(shapeCount(sm.id));
       btn.append(glyph, lbl, cnt);
       btn.addEventListener('click', () => {
         activeShapeFilter = activeShapeFilter === sm.id ? -1 : sm.id;
@@ -5022,8 +5023,8 @@ function isNoiseTraceEvent(ev) {
               ]
             : lensMode === LENS_SILICON
               ? [
-                  ['c-sorry', '⬡', 'B3 verified', `${b3VerifiedIds.size || siliconDirectIds.size} SoC Gold`],
-                  ['c-pure', '●', 'proof cone', `${siliconConeIds.size} upstream`],
+                  ['c-sorry', '⬡', 'B3 verified', `${b3VerifiedIds.size || socCount(siliconDirectIds)} SoC Gold`],
+                  ['c-pure', '●', 'proof cone', `${socCount(siliconConeIds)} upstream`],
                   ['c-live', '┄', 'B1–B2 cand', `${bCandidateIds.size} opt-in`],
                   ['', '●', 'context', 'outside SoC cone'],
                 ]
@@ -5094,7 +5095,7 @@ function isNoiseTraceEvent(ev) {
                                 ['c-pure', '●', 'pure', '0 local sorry/ax'],
                                 ['c-sorry', '●', 'sorry / B3★', 'debt / Gold B3'],
                                 ['c-ax', '●', 'axiom', 'custom axiom'],
-                                ['c-live', '⬡', 'silicon / emp', e4NodeIds.size > 0 ? `${siliconDirectIds.size} SoC · ${e4NodeIds.size} E4 · ${e3NodeIds.size} E3` : `${siliconDirectIds.size} SoC · ${e3NodeIds.size} E3`],
+                                ['c-live', '⬡', 'silicon / emp', e4NodeIds.size > 0 ? `${socCount(siliconDirectIds)} SoC · ${e4NodeIds.size} E4 · ${e3NodeIds.size} E3` : `${socCount(siliconDirectIds)} SoC · ${e3NodeIds.size} E3`],
                               ];
       const frag = document.createDocumentFragment();
       for (const [cls, sym, txt, sub] of items) {
@@ -5576,7 +5577,7 @@ function isNoiseTraceEvent(ev) {
     opts.appendChild(allOpt);
     const pilOpt = document.createElement('option');
     pilOpt.value = 'pillars';
-    pilOpt.textContent = `PP-XXXX Pillars (${pillarIds.size})`;
+    pilOpt.textContent = `PP-XXXX Pillars (${fig(allTags && pillarIds.size)})`;
     opts.appendChild(pilOpt);
     const sortedAreas = (meta?.areas || []).slice().sort((a, b) => (b.count || 0) - (a.count || 0));
     for (const ar of sortedAreas) {
@@ -8346,7 +8347,7 @@ function isNoiseTraceEvent(ev) {
     }
     if (hudDotEl) hudDotEl.className = liveStreamActive ? 'dot streaming' : 'dot online';
     if (hudStreamEl) {
-      const v = session.viewers || 0;
+      const v = plain(session.viewers);
       const mdl = session.model ? ` · ${session.model}` : '';
       hudStreamEl.textContent = liveStreamActive ? `LIVE (${v}v${mdl})` : `STANDBY (${v}v · ${traceTimeline.length} ev)`;
     }

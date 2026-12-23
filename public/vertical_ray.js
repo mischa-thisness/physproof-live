@@ -6,6 +6,7 @@ const ASSET_V = (() => {
   try { return new URL(import.meta.url).searchParams.get('v') || ''; } catch { return ''; }
 })();
 const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
+const { add, axiomText, fig, fixed } = await import(assetUrl('./figures.js'));
 
 export const VERTICAL_PROOF_RAYS = Object.freeze([
   Object.freeze({
@@ -90,7 +91,7 @@ export function buildVerticalProofRayCard({
       : 'pill eng-tier-a';
   const pillTxt =
     run.status === 'pass'
-      ? `FULL VERTICAL CHAIN VERIFIED · ${Math.round(run.totalMs)} ms · ${run.totalDecls.toLocaleString()} DECLS`
+      ? `FULL VERTICAL CHAIN VERIFIED · ${Math.round(run.totalMs)} ms · ${fig(run.totalDecls)} DECLS`
       : run.status === 'running'
       ? 'VERIFYING FULL STACK ON YOUR CPU…'
       : run.status === 'fail'
@@ -175,7 +176,7 @@ export function buildVerticalProofRayCard({
       return [l.layer, lr?.status === 'pass' ? `${l.label} (${lr.msLabel || 'VERIFIED'})` : l.label];
     }),
     footer: run.status === 'pass'
-      ? `Verified locally on visitor CPU · ${run.totalDecls.toLocaleString()} decls · 0 errors`
+      ? `Verified locally on visitor CPU · ${fig(run.totalDecls)} decls · 0 errors`
       : 'PhysProof Zero-Trust Vertical Spine · nanoda_lib + stage0_lrat.wasm',
     url: 'https://physproof.thisness.us/#engine',
     filename: `physproof-vertical-ray-${ray.id}`,
@@ -236,12 +237,12 @@ export async function executeVerticalProofRay(ray, { lratWasm, verifyLratFn, onP
     if (lyr.kind === 'nanoda' && verifyProofInSharedWorker) {
       const res = await verifyProofInSharedWorker({ key: lyr.proofKey, decl: lyr.decl, url: lyr.url });
       if (!res?.ok) return halt(lyr.id, res?.error || 'Kernel verification failed');
-      totalDecls += Number(res.decls || 0);
-      const axTxt = res.zero_axioms ? '0 axioms · pure CIC₀' : `${(res.axioms || []).length} std axioms`;
+      totalDecls = add(totalDecls, res.decls);
+      const axTxt = res.zero_axioms ? '0 axioms · pure CIC₀' : axiomText(res.axioms);
       layerResults[lyr.id] = {
         status: 'pass',
-        msLabel: `${Math.round(res.ms || 0)} ms`,
-        note: `nanoda_lib verified ${(res.decls || 0).toLocaleString()} decls (${axTxt})`,
+        msLabel: fig(res.ms, fixed(0, ' ms')),
+        note: `nanoda_lib verified ${fig(res.decls)} decls (${axTxt})`,
       };
       onProgress({ status: 'running', layerResults: { ...layerResults }, totalMs: 0, totalDecls });
     }

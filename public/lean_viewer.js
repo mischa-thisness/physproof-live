@@ -885,14 +885,16 @@ export function createLeanViewer(ctx = {}) {
   let trustGuideMode = (() => {
     try { return localStorage.getItem('ppl_trust_guide') === 'off' ? 'off' : 'on'; } catch (_) { return 'on'; }
   })();
+  const glossaryFigures = (data) => data.glossaryMetrics(ctx.getMeta?.(), ctx.getProofMap?.()?.all?.length);
   function lookupGlossaryTip(termId) {
     if (!glossaryDataMod || !termId) return null;
     const e = glossaryDataMod.getGlossaryEntry?.(termId);
     if (!e) return null;
-    const tech = glossaryDataMod.formatGlossaryProse?.(e.tech) || e.tech || '';
-    const intTxt = glossaryDataMod.formatGlossaryProse?.(e.intuition) || e.intuition || '';
+    const figures = glossaryFigures(glossaryDataMod);
+    const tech = glossaryDataMod.formatGlossaryProse(e.tech, figures);
+    const intTxt = glossaryDataMod.formatGlossaryProse(e.intuition, figures);
     return {
-      title: glossaryDataMod.formatGlossaryProse?.(e.term) || e.term || termId,
+      title: glossaryDataMod.formatGlossaryProse(e.term, figures) || termId,
       tag: 'GLOSSARY',
       tone: 'live',
       body: intTxt ? `${tech}\x1e${intTxt}` : tech,
@@ -1870,8 +1872,9 @@ export function createLeanViewer(ctx = {}) {
         textContent: 'Loading PhysProof Glossary…',
       }));
       try {
-        const gMod = await ensureGlossaryModule();
+        const [gMod, data] = await Promise.all([ensureGlossaryModule(), ensureGlossaryData()]);
         if (reqId !== openSeq || drawerEl.hidden) return;
+        const metrics = glossaryFigures(data);
         const oFrag = document.createDocumentFragment();
         const defOpt = document.createElement('option');
         defOpt.value = '';
@@ -1880,7 +1883,7 @@ export function createLeanViewer(ctx = {}) {
         for (const e of gMod.GLOSSARY_ENTRIES) {
           const opt = document.createElement('option');
           opt.value = e.id;
-          opt.textContent = e.term;
+          opt.textContent = data.formatGlossaryProse(e.term, metrics);
           oFrag.appendChild(opt);
         }
         outlineSel.replaceChildren(oFrag);
@@ -1910,17 +1913,9 @@ export function createLeanViewer(ctx = {}) {
             if (++cScanned >= 120) break;
           }
         }
-        const liveMeta = ctx.getMeta?.() || null;
-        const liveProofMap = ctx.getProofMap?.() || null;
-        const liveMetrics = {
-          proofs_total: String(liveProofMap?.all?.length || liveMeta?.trust_contracts?.repos?.live?.live_actuals?.verified_closures || 85),
-          audited_decls: liveMeta?.trust_surface?.physproof?.audited_decls
-            ? Number(liveMeta.trust_surface.physproof.audited_decls).toLocaleString()
-            : '66,320',
-        };
         glossaryCtl = gMod.renderGlossaryDrawer(bodyEl, {
           initialTerm: termKey,
-          metrics: liveMetrics,
+          metrics,
           liveConceptCounts,
           renderLatexNodes,
           onCountChange: (shown, total) => {

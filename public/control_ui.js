@@ -1,8 +1,44 @@
 // Lazy-loaded Offline-First 240Hz Symplectic Mechanics & Verified Neural ZOH Control Laboratory
-// Pure Canvas2D v1 · control.wasm (6.8 KB) + 592-cell Q4.11 CROWN overlay + nanoda_lib Two-Plane · 0 DO writes offline.
+// Pure Canvas2D v1 · control.wasm + Q4.11 CROWN overlay + nanoda_lib Two-Plane · 0 DO writes offline.
 
 const ASSET_V = new URL(import.meta.url).searchParams.get('v') || '';
 const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
+
+const { MISSING, add, axiomText, fig, fixed, plain, ratioOf, sumOf } = await import(assetUrl('./figures.js'));
+
+/** The files behind the figures of this view. */
+const FILES = { cert: '/control-cert.json', phase2: '/data/phase2-controllers.json', proofs: '/proofs.json' };
+
+/** Every figure that the texts of this view name in braces. What a file lacks is a dash. */
+export function controlFigures({ cert, phase2, proofs } = {}) {
+  const proof = (key) => proofs?.proofs?.find((p) => p.key === key);
+  const quoted = (key, pattern) => proof(key)?.summary?.match(pattern)?.[1] ?? MISSING;
+  const system = (id) => phase2?.systems?.[id];
+  const leaves = (id) => system(id)?.cert?.leaf_count;
+  const withRho = (id) => `${fig(leaves(id))}, rho=${system(id)?.rho_fraction ?? MISSING}`;
+  const hash = (digits) => (cert?.sha256 ? `${cert.sha256.slice(0, digits)}…` : MISSING);
+  return {
+    cells: plain(cert?.leaves_count),
+    decrease: plain(cert?.counts?.decrease),
+    trap: plain(cert?.counts?.insideBall),
+    outside: plain(cert?.counts?.outsideSublevel),
+    sha8: hash(8),
+    sha12: hash(12),
+    sha16: hash(16),
+    spotTime: quoted('neural_duffing_leaf_spot', /(<\d+ms)/),
+    treeSize: fig(ratioOf(proof('neural_duffing_whole_tree')?.gz_bytes, 1024), fixed(0, ' KB')),
+    treeTime: fig(ratioOf(parseFloat(quoted('neural_duffing_whole_tree', /([\d.]+) ms in nanoda_lib/)), 1000), fixed(0, 's')),
+    cartpole: quoted('cartpole4d_crown_e4', /([\d,]+) leaves/),
+    cartpoleTime: quoted('cartpole4d_crown_e4', /([\d.]+ ms) Wasm/),
+    quadrotor: fig(leaves('quadrotor6d')),
+    symplectic: fig(leaves('symplectic4d')),
+    lindblad: fig(leaves('lindblad2q4d')),
+    quadrotorRho: withRho('quadrotor6d'),
+    symplecticRho: withRho('symplectic4d'),
+    lindbladRho: withRho('lindblad2q4d'),
+    phase2: fig(sumOf(['quadrotor6d', 'symplectic4d', 'lindblad2q4d'], leaves)),
+  };
+}
 
 function ensureControlCss() {
   if (typeof document === 'undefined' || document.getElementById('control-css-link')) return;
@@ -43,11 +79,11 @@ const CONTROL_PROOFS = [
     kind: 'PLANE 2 SPOT',
     fast: true,
     tag: 'PP-0034',
-    title: 'Q4.11 Neural ZOH Spot-Check (1/592)',
+    title: 'Q4.11 Neural ZOH Spot-Check (1/{cells})',
     decl: 'PhysProof.NeuralControl.DuffingCert.duffing_leaf_spot_check',
     fullDecl: 'PhysProof.NeuralControl.DuffingCert.duffing_neural_zoh_practical_stability',
     url: '/proof-neural_duffing_leaf_spot.ndjson.gz',
-    note: '1/592 Cell Verified (<70ms) · Global nanoda Checked · SHA-256 3cebea99…',
+    note: 'Checks 1 of {cells} cells ({spotTime}) · SHA-256 {sha8}',
   },
   {
     key: 'neural_duffing_1lsb_tamper',
@@ -58,7 +94,7 @@ const CONTROL_PROOFS = [
     decl: 'PhysProof.NeuralControl.DuffingCert.duffing_1lsb_tamper_rejected',
     fullDecl: 'PhysProof.NeuralControl.DuffingCert.duffing_1lsb_tamper_rejected',
     url: '/proof-neural_duffing_1lsb_tamper.ndjson.gz',
-    note: 'Perturbing outBias by −1/2048 fails checkLeafPath on tightest leaf (axioms=[]).',
+    note: 'Perturbing outBias by −1/2048 fails checkLeafPath on tightest leaf.',
   },
   {
     key: 'neural_duffing_passive_fail',
@@ -73,14 +109,14 @@ const CONTROL_PROOFS = [
   },
   {
     key: 'neural_duffing_whole_tree',
-    kind: 'FULL 592',
+    kind: 'FULL {cells}',
     fast: false,
     tag: 'PP-0147',
-    title: 'Full 592-Cell CROWN BaB Tree (16 Shards)',
+    title: 'Full {cells}-Cell CROWN BaB Tree (16 Shards)',
     decl: 'PhysProof.NeuralControl.DuffingCert.duffing_cert_tree_ok',
     fullDecl: 'PhysProof.NeuralControl.DuffingCert.duffing_cert_tree_ok',
     url: '/proof-neural_duffing_whole_tree.ndjson.gz',
-    note: 'Whole-domain 592-cell gap-free check (~20s in Web Worker · 133 KB · 0 stack trap).',
+    note: 'Whole-domain {cells}-cell gap-free check (~{treeTime} in Web Worker · {treeSize}).',
   },
   {
     key: 'symplectic_stormer_verlet',
@@ -157,7 +193,7 @@ const CONTROL_PROOFS = [
     decl: 'PhysProof.Symplectic.KernelClosures.rk4_non_symplectic_witness_kernel',
     fullDecl: 'PhysProof.Symplectic.rk4HO_not_symplectic',
     url: '/proof-symplectic_ctrl_rk4_nonsymp.ndjson.gz',
-    note: 'Amplification |R(i)|² = 569/576 < 1 (axioms = []).',
+    note: 'Amplification |R(i)|² = 569/576 < 1.',
   },
   {
     key: 'symplectic_ctrl_adaptive_h',
@@ -173,7 +209,7 @@ const CONTROL_PROOFS = [
 ];
 
 const SCOPE_LEDGER = [
-  { id: 'PP-0034', grade: 'WHOLE', claim: 'Duffing Q4.11 Neural ZOH', scope: 'All-time Ω₀.₅ invariance, finite-time hit of excluded ball B₀.₀₆₂₅(0), ultimate V≤1/64 (592 CROWN cells, h=1/16, γ=127/128).' },
+  { id: 'PP-0034', grade: 'WHOLE', claim: 'Duffing Q4.11 Neural ZOH', scope: 'All-time Ω₀.₅ invariance, finite-time hit of excluded ball B₀.₀₆₂₅(0), ultimate V≤1/64 ({cells} CROWN cells, h=1/16, γ=127/128).' },
   { id: 'PP-0145', grade: 'PURE', claim: 'Dissipative ZOH → Verlet', scope: 'Exact identity at γ=1, u≡0 linking Track 5B map to Track 5A Störmer–Verlet (respects Liouville: det=γ²<1).' },
   { id: 'PP-0148–9', grade: 'NEG CTRL', claim: '1-LSB Tamper & Passive u=0', scope: 'Kernel-proved rejection of −1/2048 bias tamper & u≡0 on tightest cell.' },
   { id: 'PP-0030', grade: 'WHOLE', claim: 'Störmer–Verlet Symplecticity', scope: 'General C² separable H = T(p)+V(q) over complete real IPS (Fin n → ℝ).' },
@@ -181,8 +217,8 @@ const SCOPE_LEDGER = [
   { id: 'PP-0032', grade: 'WHOLE', claim: 'HO Shadow Hamiltonian Bound', scope: 'Exact H̃_HO invariant for |hω|<2; no Gevrey BEA or nonlinear exact H overclaim.' },
   { id: 'PP-0033', grade: 'WHOLE', claim: 'Multi-DOF Discrete Noether', scope: 'Exact telescoping p_d conservation + ℝⁿ translation & SO(2) angular momentum.' },
   { id: 'PP-0142–4', grade: 'NEG CTRL', claim: 'Euler / RK4 / Adaptive-h', scope: 'Kernel-proved blowup, non-symplecticity (569/576), and det=9/4 counterexample.' },
-  { id: 'VM-PCBM', grade: 'WHOLE', claim: '4D CartPole .pcbm ZOH (#104)', scope: 'UPSTREAMED TO PHYSPROOF & R2 (#104, 479.7 ms, 0 ax): 2,199/2,199 exact Aff4 leaves (4->8->1 Q4.11 MLP, 1-LSB & u=0 rejected) lowered to 242-insn (1,106 B) zero-OS RV64IM .pcbm (256/256 bit-exact).' },
-  { id: 'PP-0036+', grade: 'PURE', claim: '6D Quadrotor · Symplectic · 2-Qubit', scope: 'SHIPPED ON U2 L4 (1.13 CU): 19,159/19,159 exact integer AffN leaves across 6D Quadrotor (16,726, rho=31/32), 4D Symplectic Verlet (763, rho=31/32) & 2-Qubit Lindblad (1,670, rho=15/16) -> 6 dual-ISA RV64IM/AArch64 .pcbm binaries + 18/18 zero-axiom Lean v4.36.0 theorems.' },
+  { id: 'VM-PCBM', grade: 'WHOLE', claim: '4D CartPole .pcbm ZOH (#104)', scope: 'UPSTREAMED TO PHYSPROOF & R2 (#104, {cartpoleTime}): {cartpole} exact Aff4 leaves (4->8->1 Q4.11 MLP, 1-LSB & u=0 rejected) lowered to 242-insn (1,106 B) zero-OS RV64IM .pcbm (256/256 bit-exact).' },
+  { id: 'PP-0036+', grade: 'PURE', claim: '6D Quadrotor · Symplectic · 2-Qubit', scope: 'SHIPPED ON U2 L4 (1.13 CU): {phase2} exact integer AffN leaves across 6D Quadrotor ({quadrotorRho}), 4D Symplectic Verlet ({symplecticRho}) & 2-Qubit Lindblad ({lindbladRho}) -> 6 dual-ISA RV64IM/AArch64 .pcbm binaries + 18/18 zero-axiom Lean v4.36.0 theorems.' },
 ];
 
 const Q_SCALE = 1048576;
@@ -199,29 +235,14 @@ function fmtSci(v) {
 }
 
 async function loadControlWasm() {
-  const url = assetUrl('/control.wasm');
-  if (typeof WebAssembly.instantiateStreaming === 'function') {
-    try {
-      const { instance } = await WebAssembly.instantiateStreaming(fetch(url), {});
-      return instance;
-    } catch (_) {}
-  }
-  const res = await fetch(url);
+  const res = await fetch(assetUrl('/control.wasm'));
   if (!res.ok) throw new Error(`Failed to fetch /control.wasm (HTTP ${res.status})`);
   const bytes = await res.arrayBuffer();
   const { instance } = await WebAssembly.instantiate(bytes, {});
-  return instance;
+  return { instance, size: bytes.byteLength };
 }
 
-async function loadCertBundle() {
-  try {
-    const res = await fetch(assetUrl('/control-cert.json'));
-    if (!res.ok) return null;
-    return await res.json();
-  } catch (_) {
-    return null;
-  }
-}
+const loadJson = (path) => fetch(assetUrl(path)).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 
 export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSource = null, onOpenInIndex = null } = {}) {
   ensureControlCss();
@@ -249,6 +270,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
   const hudVerletDhEl = q('ctrl-hud-verlet-dh');
   const hudShadowDhEl = q('ctrl-hud-shadow-dh');
   const hudFpsEl = q('ctrl-hud-fps');
+  const hudEngineEl = q('ctrl-hud-engine');
   const hudK3El = q('ctrl-hud-k3');
   const hudK4El = q('ctrl-hud-k4');
   const phaseHdrEl = q('ctrl-phase-hdr');
@@ -266,12 +288,26 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
   const ledgerBodyEl = q('ctrl-ledger-body');
   const mlpPanelEl = q('ctrl-mlp-panel');
 
-  const [instance, certBundle, kernelMod, vizKit] = await Promise.all([
+  const files = { cert: null, phase2: null, proofs: null };
+  let figures = controlFigures(files);
+  const fill = (text) => text.replace(/\{(\w+)\}/g, (_, name) => figures[name]);
+  /** Asks for every file that isn't there yet. A failed load is not kept. */
+  async function loadMissingFiles() {
+    const missing = Object.keys(files).filter((name) => !files[name]);
+    const docs = await Promise.all(missing.map((name) => loadJson(FILES[name])));
+    missing.forEach((name, i) => { files[name] = docs[i]; });
+    if (!files.cert?.sha256) files.cert = null; // the hash says which certificate Lean has checked
+    figures = controlFigures(files);
+    return docs.some(Boolean);
+  }
+
+  const [{ instance, size }, kernelMod, vizKit] = await Promise.all([
     loadControlWasm(),
-    loadCertBundle(),
     import(assetUrl('/kernel_ui.js')),
     import(assetUrl('./viz_kit.js')).catch(() => null),
+    loadMissingFiles(),
   ]);
+  if (hudEngineEl) hudEngineEl.textContent = `control.wasm (${(size / 1024).toFixed(1)} KB)`;
 
   if (vizKit) {
     const pickCtrlIcon = (txt) => {
@@ -336,6 +372,26 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
   let liveWs = null;
   let liveOn = false;
 
+  /** What the certificate says, or that it could not be read. */
+  function showCertificate() {
+    const { cert } = files;
+    if (statusEl) {
+      statusEl.textContent = cert ? fill('OFFLINE WASM · {cells}-CELL CROWN · 0 DO WRITES') : 'OFFLINE WASM · NO CERTIFICATE · 0 DO WRITES';
+      statusEl.className = cert ? 'pill c-pure' : 'pill c-ax';
+    }
+    if (liveOn) return;
+    if (modePillEl) {
+      modePillEl.textContent = cert ? 'KERNEL VERIFIED · 0 DO WRITES' : 'NO CERTIFICATE · 0 DO WRITES';
+      modePillEl.className = cert ? 'pill c-pure' : 'pill c-ax';
+    }
+    if (t5bStripEl) {
+      t5bStripEl.className = cert ? 'ctrl-verify-banner c-pure' : 'ctrl-verify-banner c-ax';
+      t5bStripEl.textContent = cert
+        ? fill('KERNEL VERIFIED · Q4.11 WIDTH-8 ReLU · {cells} CELLS · SHA-256 {sha12} · TWO-PLANE (1/{cells} SPOT {spotTime} + GLOBAL NANODA CHECKED)')
+        : `${FILES.cert} could not be read, so none of its figures are shown.`;
+    }
+  }
+
   function setLiveStream(enable) {
     liveOn = Boolean(enable);
     if (liveBtn) {
@@ -348,14 +404,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
         try { liveWs.close(); } catch (_) {}
         liveWs = null;
       }
-      if (modePillEl) {
-        modePillEl.textContent = 'KERNEL VERIFIED · 0 DO WRITES';
-        modePillEl.className = 'pill c-pure';
-      }
-      if (t5bStripEl && certBundle) {
-        t5bStripEl.className = 'ctrl-verify-banner c-pure';
-        t5bStripEl.textContent = `KERNEL VERIFIED · Q4.11 WIDTH-8 ReLU · ${certBundle.leaves_count} CELLS · SHA-256 ${certBundle.sha256.slice(0, 12)}… · TWO-PLANE (1/${certBundle.leaves_count} SPOT <70ms + GLOBAL NANODA CHECKED)`;
-      }
+      showCertificate();
       return;
     }
     if (modePillEl) {
@@ -367,7 +416,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       liveWs = new WebSocket(`${proto}//${location.host}/?ch=live&room=control`);
       liveWs.addEventListener('open', () => {
         if (modePillEl) {
-          modePillEl.textContent = 'LIVE room=control · IDLE (0 ACTIVE GPU)';
+          modePillEl.textContent = 'LIVE room=control · CONNECTED';
           modePillEl.className = 'pill c-live';
         }
       });
@@ -410,8 +459,8 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     ui.btn.className = 'btn btn-xs btn-verify is-done';
     ui.btn.textContent = `✓ ${fmtMs(stats.ms)}`;
     if (ui.meta) {
-      const ax = Array.isArray(stats.axioms) ? stats.axioms : [];
-      ui.meta.textContent = `OK · ${stats.decls} decls · axioms=[${ax.length ? ax.join(', ') : '∅'}]`;
+      const ax = Array.isArray(stats.axioms) ? `axioms=[${stats.axioms.join(', ') || '∅'}]` : axiomText(stats.axioms);
+      ui.meta.textContent = `OK · ${plain(stats.decls)} decls · ${ax}`;
       ui.meta.className = 'ctrl-proof-meta c-pure';
     }
   }
@@ -433,7 +482,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
           icon: 'verify',
           label: 'LOCAL TRACK 5A/5B PROOFS',
           valueText: `${doneCnt} / ${CONTROL_PROOFS.length}`,
-          subText: `${fastItems.length} mobile-fast · 592-cell CROWN + symplectic`,
+          subText: fill(`${fastItems.length} mobile-fast · {cells}-cell CROWN + symplectic`),
           deltaText: `${pct}%`,
           pct,
           tone: doneCnt >= fastItems.length ? 'pure' : doneCnt > 0 ? 'live' : 'muted',
@@ -449,7 +498,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
 
   async function runSingleProof(item, btnEl, metaEl) {
     btnEl.disabled = true;
-    btnEl.textContent = item.fast ? 'CHECKING…' : 'CHECKING 592…';
+    btnEl.textContent = item.fast ? 'CHECKING…' : fill('CHECKING {cells}…');
     btnEl.className = 'btn btn-xs btn-verify is-busy';
     const res = await kernelMod.verifyProofInSharedWorker(item, (msg) => {
       if (msg.type === 'progress') {
@@ -470,8 +519,10 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       metaEl.textContent = res.error || 'Verification failed';
       metaEl.className = 'ctrl-proof-meta c-ax';
     }
-    return { ok: false, ms: 0, decls: 0 };
+    return { ok: false };
   }
+
+  const proofTexts = [];
 
   function buildProofCards() {
     if (!proofListEl) return;
@@ -485,17 +536,14 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       top.className = 'ctrl-proof-top';
       const badge = document.createElement('span');
       badge.className =
-        item.kind === 'NEG CTRL' ? 'pill c-ax' : item.kind === 'FULL 592' ? 'pill c-live' : 'pill c-pure';
-      badge.textContent = `${item.tag} · ${item.kind}`;
+        item.kind === 'NEG CTRL' ? 'pill c-ax' : item.fast ? 'pill c-pure' : 'pill c-live';
       const title = document.createElement('span');
       title.className = 'ctrl-proof-title';
       title.dataset.leanDecl = item.decl;
-      title.textContent = item.title;
       top.append(badge, title);
 
       const note = document.createElement('div');
       note.className = 'ctrl-proof-note';
-      note.textContent = item.note;
 
       const foot = document.createElement('div');
       foot.className = 'ctrl-proof-foot';
@@ -515,7 +563,15 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn btn-xs btn-verify';
-      btn.textContent = item.fast ? 'VERIFY' : 'VERIFY ALL 592';
+      btn.textContent = 'VERIFY';
+      const showTexts = () => {
+        badge.textContent = `${item.tag} · ${fill(item.kind)}`;
+        title.textContent = fill(item.title);
+        note.textContent = fill(item.note);
+        if (!item.fast && btn.textContent.startsWith('VERIFY')) btn.textContent = fill('VERIFY ALL {cells}');
+      };
+      showTexts();
+      proofTexts.push(showTexts);
       btn.dataset.tipLive = item.decl;
       btn.addEventListener('click', () => runSingleProof(item, btn, meta));
       actions.append(btn);
@@ -531,6 +587,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     proofListEl.replaceChildren(frag);
 
     if (verifyAllBtn) {
+      verifyAllBtn.textContent = `VERIFY FAST ${entries.filter((e) => e.item.fast).length}`;
       verifyAllBtn.addEventListener('click', async () => {
         if (batchBusy) return;
         batchBusy = true;
@@ -544,8 +601,8 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
           const r = await runSingleProof(fastEntries[i].item, fastEntries[i].btn, fastEntries[i].meta);
           if (r.ok) {
             okN++;
-            sumMs += r.ms;
-            sumDecls += r.decls;
+            sumMs = add(sumMs, r.ms);
+            sumDecls = add(sumDecls, r.decls);
           }
         }
         batchBusy = false;
@@ -557,7 +614,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
             okN === fastEntries.length ? 'ctrl-verify-banner c-pure' : 'ctrl-verify-banner c-ax';
           verifyBannerEl.textContent =
             okN === fastEntries.length
-              ? `✓ ${okN}/${fastEntries.length} TRACK 5B+5A CLOSURES VERIFIED ON YOUR CPU (${sumDecls.toLocaleString()} decls · ${fmtMs(sumMs)} nanoda_lib)`
+              ? `✓ ${okN}/${fastEntries.length} TRACK 5B+5A CLOSURES VERIFIED ON YOUR CPU (${fig(sumDecls)} decls · ${fmtMs(sumMs)} nanoda_lib)`
               : `VERIFIED ${okN}/${fastEntries.length} CLOSURES (${fmtMs(sumMs)})`;
         }
       });
@@ -567,40 +624,40 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     }
   }
 
-  function buildMlpPanel() {
-    if (!mlpPanelEl) return;
-    const frag = document.createDocumentFragment();
-    const cells = Array.isArray(certBundle?.cells) ? certBundle.cells : [];
-    let cCert = 0, cExcl = 0, cTrap = 0;
-    for (const c of cells) {
-      if (c[4] === 2) cCert++;
-      else if (c[4] === 1) cExcl++;
-      else cTrap++;
-    }
-    const grid = document.createElement('div');
-    grid.className = 'ctrl-mlp-grid';
+  const mlpGridEl = document.createElement('div');
+  mlpGridEl.className = 'ctrl-mlp-grid';
+  const mlpNoteEl = document.createElement('div');
+  mlpNoteEl.className = 'ctrl-mlp-note';
+
+  function showMlpFigures() {
+    const boxes = [];
     for (const [k, v, cls, tipK] of [
       ['ARCHITECTURE', '2 → 8 (ReLU) → 1', 'c-live', 'ctrl.mlp.arch'],
       ['QUANTIZATION', 'Q4.11 fixed-point (1/2048 LSB)', 'c-pure', 'ctrl.mlp.quant'],
-      ['CROWN BaB CELLS', `${cells.length || 592} (${cCert} verified · ${cTrap} trap · ${cExcl} outside)`, 'c-pure', 'ctrl.mlp.cells'],
+      ['CROWN BaB CELLS', '{cells} ({decrease} verified · {trap} trap · {outside} outside)', 'c-pure', 'ctrl.mlp.cells'],
       ['ZOH STEP / DAMPING', 'h = 1/16 · γ = 127/128', '', 'ctrl.mlp.zoh'],
       ['BASIN / TRAP', 'Ω₀.₅ (V ≤ 0.5) → B₀.₀₆₂₅ (V ≤ 1/64)', 'c-live', 'ctrl.mlp.basin'],
-      ['CERT SHA-256', certBundle?.sha256 ? `${certBundle.sha256.slice(0, 16)}…` : '3cebea99286e…', '', 'ctrl.mlp.sha'],
-      ['BARE-METAL 4D .PCBM', 'Proof #104 (0 ax, 479.7 ms) · 2,199 Aff4 · 1,106 B', 'c-pure', 'ctrl.mlp.pcbm4d'],
-      ['PHASE 2 6D/QUANTUM', '19,159 AffN leaves · 6D Quad · Symplectic · 2-Qubit (1.13 CU)', 'c-live', 'ctrl.mlp.phase2'],
+      ['CERT SHA-256', '{sha16}', '', 'ctrl.mlp.sha'],
+      ['BARE-METAL 4D .PCBM', 'Proof #104 ({cartpoleTime}) · {cartpole} Aff4 leaves', 'c-pure', 'ctrl.mlp.pcbm4d'],
+      ['PHASE 2 6D/QUANTUM', '{phase2} AffN leaves · 6D Quad · Symplectic · 2-Qubit', 'c-live', 'ctrl.mlp.phase2'],
     ]) {
       const box = document.createElement('div');
       box.className = 'ctrl-mlp-kv';
       box.dataset.tipKey = tipK;
       const ek = document.createElement('span'); ek.className = 'k'; ek.textContent = k;
-      const ev = document.createElement('span'); ev.className = `v ${cls}`.trim(); ev.textContent = v;
+      const ev = document.createElement('span'); ev.className = `v ${cls}`.trim(); ev.textContent = fill(v);
       box.append(ek, ev);
-      grid.appendChild(box);
+      boxes.push(box);
     }
-    const note = document.createElement('div');
-    note.className = 'ctrl-mlp-note';
-    note.textContent =
-      'Every leaf across 2D Duffing (592), 4D CartPole (2,199 · Wasm #104), 6D Planar Quadrotor (16,726), 4D Symplectic Verlet (763) & 2-Qubit Lindblad (1,670) is discharged via exact integer Q4.11 CROWN arithmetic (0 float trust) and lowered to dual-ISA RV64IM/AArch64 Verified Metal .pcbm.';
+    mlpGridEl.replaceChildren(...boxes);
+    mlpNoteEl.textContent =
+      fill('Every leaf across 2D Duffing ({cells}), 4D CartPole ({cartpole} · Wasm #104), 6D Planar Quadrotor ({quadrotor}), 4D Symplectic Verlet ({symplectic}) & 2-Qubit Lindblad ({lindblad}) is discharged via exact integer Q4.11 CROWN arithmetic (0 float trust) and lowered to dual-ISA RV64IM/AArch64 Verified Metal .pcbm.');
+  }
+
+  function buildMlpPanel() {
+    if (!mlpPanelEl) return;
+    const frag = document.createDocumentFragment();
+    showMlpFigures();
     const actRow = document.createElement('div');
     actRow.className = 'lab-sb-btns';
     if (onVerifyProof) {
@@ -653,7 +710,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     aMetal.dataset.tipKey = 'eng.link.metal';
     aMetal.textContent = 'SILICON & METAL (#SOC) →';
     actRow.appendChild(aMetal);
-    frag.append(grid, note, actRow);
+    frag.append(mlpGridEl, mlpNoteEl, actRow);
     const p2Host = document.createElement('div');
     p2Host.className = 'ctrl-phase2-host';
     frag.append(p2Host);
@@ -681,7 +738,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       const tdC = document.createElement('td');
       tdC.textContent = row.claim;
       const tdS = document.createElement('td');
-      tdS.textContent = row.scope;
+      tdS.textContent = fill(row.scope);
       tr.append(tdId, tdG, tdC, tdS);
       frag.appendChild(tr);
     }
@@ -733,7 +790,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     if (hudK4El) hudK4El.textContent = is5B ? 'CTRL u(x,v)' : 'SHADOW max|ΔH̃|';
     if (phaseHdrEl) {
       phaseHdrEl.textContent = is5B
-        ? '240HZ PHASE-SPACE PORTRAIT (x=q−1, v) · 592-CELL Q4.11 CROWN BASIN Ω₀.₅ vs PASSIVE u=0'
+        ? fill('240HZ PHASE-SPACE PORTRAIT (x=q−1, v) · {cells}-CELL Q4.11 CROWN BASIN Ω₀.₅ vs PASSIVE u=0')
         : '240HZ PHASE-SPACE PORTRAIT (q, p) · SYMPLECTIC vs NON-SYMPLECTIC CONTROLS';
     }
     if (oscHdrEl) {
@@ -866,7 +923,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
   }
 
   function renderContoursOffscreen(w, h, dpr) {
-    const key = `${sysId}:${omega}:${w}:${h}:${dpr}:${certBundle ? certBundle.leaves_count : 0}`;
+    const key = `${sysId}:${omega}:${w}:${h}:${dpr}:${Boolean(files.cert)}`;
     if (contourCacheKey === key && contourOffscreen) return contourOffscreen;
     contourCacheKey = key;
 
@@ -900,7 +957,8 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     ctx.stroke();
 
     if (sysId === 2) {
-      // Draw verified 592-cell CROWN BaB partition rectangles from /control-cert.json
+      // Draw the CROWN BaB partition rectangles from /control-cert.json
+      const certBundle = files.cert;
       if (certBundle && Array.isArray(certBundle.cells)) {
         for (const c of certBundle.cells) {
           const x1 = toX(c[0]);
@@ -1396,7 +1454,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       const tdKind = document.createElement('td');
       tdKind.className = ig.kind === 'verified' || ig.kind === 'symplectic' ? 'c-pure' : 'c-ax';
       tdKind.textContent =
-        ig.kind === 'verified' ? 'KERNEL CERT' : ig.kind === 'symplectic' ? 'SYMPLECTIC' : 'NEG CTRL';
+        ig.kind === 'verified' ? (files.cert ? 'KERNEL CERT' : 'NO CERTIFICATE') : ig.kind === 'symplectic' ? 'SYMPLECTIC' : 'NEG CTRL';
 
       const tdQp = document.createElement('td');
       tdQp.className = 'num';
@@ -1447,7 +1505,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     if (vizKit && basinBarWrap) {
       if (is5B) {
         basinBarWrap.hidden = false;
-        const vCur = Math.max(1e-6, Math.abs(statsView[16] || 0));
+        const vCur = Math.max(1e-6, Math.abs(statsView[16]));
         // Log-proximity from Ω_0.5 boundary (0.5) down into certified trap V <= 1/64 (0.015625)
         const logHi = Math.log10(0.5);
         const logLo = Math.log10(1 / 64);
@@ -1680,11 +1738,18 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
   buildMlpPanel();
   resetSim();
 
-  if (statusEl) {
-    statusEl.textContent = certBundle
-      ? `OFFLINE WASM · 592-CELL CROWN · 0 DO WRITES`
-      : 'OFFLINE WASM · 0 DO WRITES · CANVAS2D';
-    statusEl.className = 'pill c-pure';
+  showCertificate();
+
+  /** On return to the view: asks again for the files that failed and shows what they say. */
+  async function retryMissingFiles() {
+    if (Object.values(files).every(Boolean) || !(await loadMissingFiles()) || ctrlDestroyed) return;
+    showCertificate();
+    for (const showTexts of proofTexts) showTexts();
+    syncCtrlProofMeter();
+    buildScopeLedger();
+    showMlpFigures();
+    syncModeLabels();
+    drawAll(true);
   }
 
   if (playBtn && !running) {
@@ -1707,6 +1772,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
           liveWs = null;
         }
       } else {
+        retryMissingFiles();
         drawAll(true);
         if (playBtn && !running) {
     playBtn.textContent = 'PLAY';

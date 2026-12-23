@@ -333,6 +333,9 @@ function countWhere(entries, key, test) {
 
 const hasAllCells = ([, cells]) => ECP5_CELLS.every((key) => Number.isFinite(cells[key]));
 
+/** What Lean said about one hardware mutant. */
+export const mutantResult = ({ killed_by_lean: killed }) => (killed === true ? 'KILLED' : killed === false ? 'SURVIVED' : 'NO VERDICT');
+
 /** The mutant score as text, or null if the manifest lacks it. */
 export function mutantScore(manifest) {
   const { killed_count: killed, total_count: total } = manifest?.mutant_kill_feed ?? {};
@@ -359,6 +362,13 @@ export function axiomBadge(manifest, theorem) {
   const sorry = entry.axioms.includes('sorryAx');
   const others = entry.axioms.length - (sorry ? 1 : 0);
   return { audited: !sorry, text: `${sorry ? 'USES SORRY' : '0 sorry'} · ${others} ${entry.pure_kernel ? 'std ' : ''}ax` };
+}
+
+/** What the axiom audit says about the three theorems that refute a timing mutant of pp_ct_mul_ctrl. */
+export function ctMulBadge(manifest) {
+  const theorems = ['mutant1_rs1_zero_leaks_timing', 'mutant2_rs2_zero_leaks_timing', 'mutant3_msb_branch_leaks_timing'];
+  const badges = theorems.map((name) => axiomBadge(manifest, `PhysProofSoC.CtMulMutantArena.${name}`));
+  return { audited: badges.every((badge) => badge.audited), text: [...new Set(badges.map((badge) => badge.text))].join(' / ') };
 }
 
 /** The two result lines of the die view while /soc-die.bin is missing. */
@@ -1470,7 +1480,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         icon: m.killed_by_lean ? 'mutant' : 'fault',
         label: String(m.id || '').replace(/^M\d+_?/i, '').slice(0, 14) || m.id,
         tone: m.killed_by_lean ? 'pure' : 'ax',
-        title: `${m.id} · ${m.killed_by_lean ? 'KILLED' : 'SURVIVED'} (${shownMs(m.elapsed_s)})`,
+        title: `${m.id} · ${mutantResult(m)} (${shownMs(m.elapsed_s)})`,
       }));
       frag.appendChild(
         vizKit.buildMatrixTiles({
@@ -1499,8 +1509,8 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       dtB.textContent = shownMs(m.elapsed_s);
       const kB = document.createElement('span');
       kB.className = m.killed_by_lean ? 'badge badge-lock' : 'badge c-ax';
-      if (!m.killed_by_lean) kB.dataset.tipKey = 'soc.mutant.survived';
-      kB.textContent = m.killed_by_lean ? 'KILLED' : 'SURVIVED';
+      kB.textContent = mutantResult(m);
+      if (kB.textContent === 'SURVIVED') kB.dataset.tipKey = 'soc.mutant.survived';
       right.append(dtB, kB);
       top.append(idEl, right);
 
@@ -1523,7 +1533,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       frag.appendChild(card);
     }
 
-    // Arena 2: deterministic pp_ct_mul_ctrl side-channel mutant battle readout (CtMulMutantArena.lean)
+    // Arena 2: the pp_ct_mul_ctrl side-channel mutants of CtMulMutantArena.lean
     if (list.length > 0) {
       const battle = document.createElement('div');
       battle.className = 'soc-mutant-row';
@@ -1536,13 +1546,14 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       const bRight = document.createElement('span');
       bRight.className = 'rv-pmp-badges';
       const bBadge = document.createElement('span');
-      bBadge.className = 'badge badge-lock';
-      bBadge.textContent = 'CLEAN 4-CYC vs M1·M2·M3 REFUTED';
+      const { audited, text } = ctMulBadge(manifest);
+      bBadge.className = audited ? 'badge badge-lock' : 'badge c-ax';
+      bBadge.textContent = text;
       bRight.appendChild(bBadge);
       bTop.append(bId, bRight);
       const bWhy = document.createElement('div');
       bWhy.className = 'soc-mutant-why';
-      bWhy.textContent = 'Clean pp_ct_mul_ctrl holds mul_stall=[1,1,1,0], mul_done=[0,0,0,1], early_exit_en=0 across all (rs1_val, rs2_val); M1 (rs1==0 early-exit), M2 (rs2==0 stall-drop), and M3 (rs1[63]==0 2-cycle skip) are constructively refuted in the isolated 16.50 MiB CtMulMutantArena closure (<= 25 MiB 3-axis Wasm gate).';
+      bWhy.textContent = 'The theorems say that clean pp_ct_mul_ctrl holds mul_stall=[1,1,1,0], mul_done=[0,0,0,1], early_exit_en=0 across all (rs1_val, rs2_val), and that M1 (rs1==0 early-exit), M2 (rs2==0 stall-drop) and M3 (rs1[63]==0 2-cycle skip) leak their operands through the timing.';
       const bDiag = document.createElement('div');
       bDiag.className = 'soc-mutant-diag';
       bDiag.textContent = 'M1: cyc 0 early_exit_en 1≠0 · M2: cyc 0 mul_stall 0≠1 · M3: cyc 1 mul_done 1≠0 · ML-KEM Q=3329 / QINV=3327 / MAC61 P61=2^61-1';

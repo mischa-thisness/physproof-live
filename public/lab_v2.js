@@ -9,6 +9,7 @@ const ASSET_V = (() => {
   }
 })();
 const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
+const { MISSING, fig, fixed, has, plain, ratioOf, verdict } = await import(assetUrl('./figures.js'));
 
 export const ENGINE_ATTEST_PUBKEY_PREFIX = 'cb554d2ca0ddd333';
 
@@ -81,8 +82,8 @@ export function etierV2Meta(etier) {
     };
   }
   return {
-    label: `etier=${Number.isFinite(n) ? n : 0}`,
-    short: `etier=${Number.isFinite(n) ? n : 0}`,
+    label: `etier=${plain(etier)}`,
+    short: `etier=${plain(etier)}`,
     cls: 'lv2-pill lv2-st-muted',
     cardCls: '',
     tipKey: 'lab.quest.etier_kernel',
@@ -100,10 +101,10 @@ export function campaignTierMeta(c = {}) {
   const hasReceipt = Boolean(c.attestation_receipt || c.run_receipt);
   const achieved = hasReceipt && (/DONE|VERIFIED|COMPLETE/.test(st) || (c.achieved_etier !== null && c.achieved_etier !== undefined));
   if (achieved) return { ...em, achieved: true, gated: false, scopePrefix: '' };
-  const n = Number(c.target_etier ?? c.etier);
+  const target = c.target_etier ?? c.etier;
   if (/G1|HUMAN|GATED/.test(st)) {
     return {
-      label: `G1-HUMAN GATED · TARGET etier=${Number.isFinite(n) ? n : 5} (0 Turnstile bypass)`,
+      label: `G1-HUMAN GATED · TARGET etier=${plain(target)} (0 Turnstile bypass)`,
       short: 'G1-HUMAN GATED',
       cls: 'lv2-pill lv2-st-crit',
       cardCls: `${em.cardCls} is-gated`.trim(),
@@ -115,8 +116,8 @@ export function campaignTierMeta(c = {}) {
   }
   const wave = String(c.wave || 'W?');
   return {
-    label: `TARGET etier=${Number.isFinite(n) ? n : 0} · PLANNED ${wave} (no run receipt yet)`,
-    short: `TARGET E${n === 5 ? '3.5' : n} · PLANNED`,
+    label: `TARGET etier=${plain(target)} · PLANNED ${wave} (no run receipt yet)`,
+    short: `TARGET E${target === 5 ? '3.5' : plain(target)} · PLANNED`,
     cls: 'lv2-pill lv2-st-target',
     cardCls: `${em.cardCls} is-planned`.trim(),
     tipKey: em.tipKey,
@@ -136,8 +137,8 @@ export function bridgeTierMeta(b = {}) {
     return { ...etierV2Meta(3), merged: true, scopePrefix: '' };
   }
   return {
-    label: `${b.wave || 'W1'} · LEAN PENDING · ILLUSTRATIVE UI PREVIEW (not kernel-checked)`,
-    short: `${b.wave || 'W1'} · LEAN PENDING`,
+    label: `${b.wave || 'W?'} · LEAN PENDING · ILLUSTRATIVE UI PREVIEW (not kernel-checked)`,
+    short: `${b.wave || 'W?'} · LEAN PENDING`,
     cls: 'lv2-pill lv2-st-target',
     cardCls: 'is-planned',
     tipKey: 'lab.v2.lean_pending',
@@ -185,7 +186,7 @@ export function filterOmnibusRows(rows, opts = {}) {
 
   const out = list.filter((r) => {
     if (dom !== 'ALL' && (r.dom || '') !== dom) return false;
-    if (pr !== 'ALL' && (r.prior_regime || 'DirectPriorFree') !== pr) return false;
+    if (pr !== 'ALL' && r.prior_regime !== pr) return false;
     if (cm !== 'ALL' && (r.containment_mode || '') !== cm) return false;
     if (pad !== 'ALL') {
       const band = classifyPaddingBand(r.padding_ratio).band;
@@ -229,8 +230,10 @@ export function filterOmnibusRows(rows, opts = {}) {
 /**
  * Pure deterministic float64 bridge evaluator for Lens 2 (B1-B4) — an ILLUSTRATIVE UI preview.
  * Not kernel-checked; W1 Lean bridges (etier=3) supersede these once merged.
+ * `params.run` holds the headline_metrics of the bridge's campaign (C2 for B3, C4 for B4) from /lab-campaigns.json.
  */
 export function computeBridgeMetrics(bridgeId, params = {}) {
+  const run = params.run || {};
   if (bridgeId === 'B1') {
     const branch = params.branch === 'volkov' ? 'volkov' : 'akn';
     const aeAkn = { id: 'ae_akn', label: 'Fan 2023 a_e (AKN19/24)', val: 137.035999166, unc: 0.000000015, cls: 'lv2-svg-bar-neon' };
@@ -314,6 +317,9 @@ export function computeBridgeMetrics(bridgeId, params = {}) {
     // Critical shadow diameter in units of GM/c^2 (2*sqrt(27) ~= 10.3923 for Schwarzschild, mild spin shift)
     const dCrit = 10.3923 * (1 - 0.045 * spinChi * spinChi);
     const dShadow = alpha1 * dCrit;
+    const areaGain = has(run.rd220_221_6m_af_km2, run.benchmark_a_init_km2)
+      ? Math.round(run.rd220_221_6m_af_km2 - run.benchmark_a_init_km2)
+      : undefined;
     const objects = [
       { id: 'GW250114', name: 'LVK GW250114 (Remnant)', massMsun: 62.7, log10M: 1.797, probe: 'l=m=2 Ringdown + Spinning A_Kerr(M,chi)' },
       { id: 'SgrA', name: 'EHT Sgr A* (230 GHz)', massMsun: 4.3e6, log10M: 6.633, probe: 'Shadow ring theta_d = 48.7 +/- 7.0 uas' },
@@ -338,7 +344,7 @@ export function computeBridgeMetrics(bridgeId, params = {}) {
         'PhysProof.Foundations.Holography.AreaTheoremGW250114',
         'PhysProof.Validation.CosmologyGravity.GW250114MassesTest',
       ],
-      c2LiveSummary: 'GW250114 disjoint +15.473 ms (CC0 H1->t0=0M) · rd220_221_6M dA=+138,392 km^2 · O4a P_det=0.652104 · O4b GR 76.9-79.8% (full-IMR & pickled .npy quarantined)',
+      c2LiveSummary: `GW250114 disjoint +${fig(run.disjoint_gap_h1_to_t0_0m_ms, fixed(3))} ms (CC0 H1->t0=0M) · rd220_221_6M dA=+${fig(areaGain)} km^2 · O4a P_det=${plain(run.o4a_malmquist_pdet_gw250114)} · O4b GR ${run.o4b_gr_concordance_quantile_pct || MISSING}%${run.full_imr_and_pickled_npy_quarantined === true ? ' (full-IMR & pickled .npy quarantined)' : ''}`,
       proofKey: 'c2_lvk_kerr_area_e35',
       negativeControl: 'PLANNED negative control (W1 Lean, not yet merged): substituting a Schwarzschild M^2 area proxy or full-IMR inspiral+ringdown covariance is intended to be rejected (W0 quarantined the 240000 < 400000 proxy).',
       provedNegativeControl: 'KERNEL-PROVED NEGATIVE CONTROLS (W1+W3 · KerrRingdownShadowBridge + KerrAreaSpinBridge + LvkKerrAreaCert): nine_mass_decade_bridge_refuted (exact 8.02 mass / 16 curvature decades); gw250114_tau_refutes_schwarzschild_band; sgra_shadow_resolves_kerr_spin_refuted; Schwarzschild proxy counterexample dA=-95.90 km^2; disjoint_gate_excludes_overlap & zero_pDet_blind_region_mutant.',
@@ -383,7 +389,7 @@ export function computeBridgeMetrics(bridgeId, params = {}) {
     criticalDeltaMzpStar: -0.02688,
     sigmaH0: Number(sigmaH0.toFixed(2)),
     placeholderNote: 'C4 KERNEL-CERTIFIED LDL^T WITNESS (CosmologyLDLCert + ExpansionGrowthBridge): exact C=[[33/10000,-61/5000],[-61/5000,561/10000]] (L10=-122/33, D2=3629/330000) from FP64 BlackJAX 1.7.1 NSS; critical Delta M_zp*=-0.02688 mag; browser slider evaluates the certified affine ray in float64.',
-    priorDichotomy: 'Pantheon+ (+0.26->-4.25) & DES-Dovekie (+1.99->-2.38): PRIOR_SENSITIVE_HOLD · Union3 & DESY5 v1.2: PRIOR_ROBUST (until Efstathiou -0.036 mag collapses d^2 19.14->4.47)',
+    priorDichotomy: `Pantheon+: ${verdict(run.pantheon_prior_verdict)} · DES-Dovekie: ${verdict(run.dovekie_prior_verdict)} · DESY5 v1.2: d^2 ${fig(run.desy5_unshifted_d2_lcdm, fixed(2))} -> ${fig(run.desy5_neg036mag_d2_lcdm, fixed(2))} under the Efstathiou -0.036 mag shift`,
     proofKey: 'c4_cosmology_ldlt_e35',
     h0Early: `${h0Early} +/- ${h0EarlyUnc} (P-ACT-LB2) · r_d=147.57 +/- 0.19 Mpc`,
     h0Late: `${h0Shoes} +/- ${h0ShoesUnc} (SH0ES) -> ${sigmaH0.toFixed(2)} sigma vs P-ACT-LB2 · CCHP JWST TRGB 70.39 +/- 1.94`,
@@ -398,9 +404,8 @@ export function computeBridgeMetrics(bridgeId, params = {}) {
   };
 }
 
-function fmtBytes(n) {
-  const v = Number(n);
-  if (!Number.isFinite(v) || v < 0) return '—';
+function fmtBytes(v) {
+  if (!has(v) || v < 0) return MISSING;
   if (v < 1024) return `${v} B`;
   if (v < 1024 * 1024) return `${(v / 1024).toFixed(2)} KiB`;
   return `${(v / (1024 * 1024)).toFixed(2)} MiB`;
@@ -442,10 +447,10 @@ function buildFourTupleBar({ etier, target_etier, causal_status, kernel_scope, o
   const em = overrideMeta || etierV2Meta(target_etier ?? etier);
   const pfx = em.scopePrefix || '';
   bar.appendChild(tip(domEl('span', em.cls, em.label), em.tipKey));
-  bar.appendChild(tip(domEl('span', 'lv2-pill lv2-st-gate', `causal=${causal_status || 'RetrospectiveCanonical'}`), 'lab.quest.causal'));
+  bar.appendChild(tip(domEl('span', 'lv2-pill lv2-st-gate', `causal=${causal_status || MISSING}`), 'lab.quest.causal'));
   for (const [k, v] of [
     [`${pfx}KERNEL SCOPE`, kernel_scope || '—'],
-    [`${pfx}OFF-KERNEL SCOPE`, off_kernel_scope || 'None'],
+    [`${pfx}OFF-KERNEL SCOPE`, off_kernel_scope || MISSING],
   ]) {
     const row = tip(domEl('div', 'lv2-tuple-row'), 'lab.quest.kernel_scope');
     row.append(domEl('span', 'lv2-tuple-k', k), domEl('span', 'lv2-tuple-v', v));
@@ -649,9 +654,9 @@ function buildB4Svg(metrics) {
     t.textContent = wat.toFixed(1);
     svg.appendChild(t);
   }
-  // G6-sourced baseline (DESI+CMB+DESY5: w0=-0.752, wa=-0.86) + illustrative shifted ellipse
-  const baseX = toX(metrics.w0Base ?? -0.752);
-  const baseY = toY(metrics.waBase ?? -0.86);
+  // Baseline of the C4 witness (DESI+CMB+DESY5) + illustrative shifted ellipse
+  const baseX = toX(metrics.w0Base);
+  const baseY = toY(metrics.waBase);
   svg.appendChild(svgEl('ellipse', {
     cx: baseX.toFixed(1), cy: baseY.toFixed(1), rx: 44, ry: 22,
     transform: `rotate(24 ${baseX.toFixed(1)} ${baseY.toFixed(1)})`,
@@ -678,24 +683,22 @@ function buildB4Svg(metrics) {
   return svg;
 }
 
-function buildCuBarSvg(spentCu, capCu) {
-  const cap = Math.max(0.01, Number(capCu) || 40);
-  const spent = Math.max(0, Number(spentCu) || 0);
-  const frac = Math.min(1, spent / cap);
+function buildCuBarSvg(spent, cap) {
+  const used = ratioOf(spent, cap);
   const W = 240;
   const H = 10;
-  const fillW = Math.max(spent > 0 ? 3 : 0, Math.round(frac * (W - 2)));
+  const fillW = used > 0 ? Math.max(3, Math.round(Math.min(1, used) * (W - 2))) : 0;
   const svg = svgEl('svg', {
     class: 'lv2-cu-svg',
     viewBox: `0 0 ${W} ${H}`,
     role: 'img',
-    'aria-label': `Colab CU meter ${spent.toFixed(2)} of ${cap.toFixed(1)} CU program cap`,
+    'aria-label': `Colab CU meter ${fig(spent, fixed(2))} of ${fig(cap, fixed(1))} CU program cap`,
   });
   svg.appendChild(svgEl('rect', { x: 0.5, y: 0.5, width: W - 1, height: H - 1, rx: 2, class: 'lv2-cu-bg' }));
   if (fillW > 0) {
     svg.appendChild(svgEl('rect', {
       x: 1, y: 1, width: fillW, height: H - 2, rx: 1.5,
-      class: frac >= 0.75 ? 'lv2-cu-fill-warn' : 'lv2-cu-fill',
+      class: used >= 0.75 ? 'lv2-cu-fill-warn' : 'lv2-cu-fill',
     }));
   }
   return svg;
@@ -718,12 +721,6 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
 
   let activeLens = V2_LENSES.some((l) => l.id === initialLens) ? initialLens : 'campaigns';
   let v2Doc = null;
-  let campaignsDoc = null;
-  let omnibusDoc = null;
-  let questDoc = null;
-  let campaignsPromise = null;
-  let omnibusPromise = null;
-  let questPromise = null;
 
   const loadingHint = domEl('div', 'lv2-banner', 'Loading /lab-v2.json (2-tier lazy 3-shard #lab v2 metadata)…');
   wrap.appendChild(loadingHint);
@@ -733,11 +730,14 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
   } catch (err) {
     wrap.textContent = '';
     wrap.appendChild(domEl('div', 'lab-err-msg', `Failed to load #lab v2 metadata: ${err.message || err}`));
-    return { setLens() {}, getLens: () => activeLens, destroy() {} };
+    return null; // not kept: opening the tab tries again
   }
 
   wrap.textContent = '';
 
+  const prov = v2Doc.provenance || {};
+  const coldBoot = plain(prov.cold_boot_delta_bytes);
+  const abiDrift = plain(prov.pplg_v3_abi_drift_bytes);
   const engineStatusEl = tip(
     domEl('span', 'lv2-pill lv2-st-e4', `ED25519 ENGINE-ATTEST PINNED · ${ENGINE_ATTEST_PUBKEY_PREFIX}…`),
     'lab.v2.cu_receipt'
@@ -747,17 +747,16 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
   const banner = tip(domEl('div', 'lv2-banner'), 'lab.v2.architecture');
   const bLeft = domEl('div', 'lv2-banner-left');
   bLeft.append(
-    domEl('span', 'lv2-banner-tag', `PPL-LAB-V2 · ${v2Doc.charter_id || 'CNL-20261214-15F6'}`),
+    domEl('span', 'lv2-banner-tag', `PPL-LAB-V2 · ${v2Doc.charter_id || MISSING}`),
     domEl(
       'span',
       '',
-      'Two-tier lazy 3-shard empirical observatory · +0 B cold boot on / · 0 B PPLG v3 ABI drift · zero bundled non-CC0 raw data.'
+      `Two-tier lazy 3-shard empirical observatory · +${coldBoot} B cold boot on / · ${abiDrift} B PPLG v3 ABI drift${prov.zero_bundled_raw_data === true ? ' · zero bundled raw data' : ''}.`
     )
   );
   const bRight = domEl('div', 'lv2-banner-right');
-  const shaShort = String(v2Doc.physproof_sha || '').slice(0, 10) || 'pinned';
   bRight.append(
-    domEl('span', 'lv2-pill lv2-st-neon', `PhysProof @ ${shaShort}`),
+    domEl('span', 'lv2-pill lv2-st-neon', `PhysProof @ ${(v2Doc.physproof_sha || MISSING).slice(0, 10)}`),
     engineStatusEl
   );
   banner.append(bLeft, bRight);
@@ -767,10 +766,10 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
   const os = v2Doc.omnibus_summary || {};
   const kpiGrid = domEl('div', 'lv2-kpi-grid');
   const kpis = [
-    ['OMNIBUS PREDICTIONS', String(os.predictions_count ?? 258), `DirectPriorFree: ${os.prior_regimes?.DirectPriorFree ?? 249} · Cond: ${os.prior_regimes?.ConditionalBranch ?? 9}`, 'is-pure', 'lab.v2.prior_regime'],
-    ['REFUTATIONS & BANDS', `${os.refutations_count ?? 95} / ${os.bands_count ?? 60}`, 'Falsified rival bands / paper enclosures', 'is-live', 'lab.v2.lens_omnibus'],
-    ['PADDED >10x BOUNDS', String(os.padded_gt_10x_count ?? 101), 'Exposed transparently via padding_ratio', 'is-sorry', 'lab.v2.padding_ratio'],
-    ['RAW E4 DISCHARGES', String(os.raw_e4_count ?? 1), '100% raw-count kernel closures (etier=4)', 'is-neon', 'lab.quest.etier_e4'],
+    ['OMNIBUS PREDICTIONS', plain(os.predictions_count), `DirectPriorFree: ${plain(os.prior_regimes?.DirectPriorFree)} · Cond: ${plain(os.prior_regimes?.ConditionalBranch)}`, 'is-pure', 'lab.v2.prior_regime'],
+    ['REFUTATIONS & BANDS', `${plain(os.refutations_count)} / ${plain(os.bands_count)}`, 'Falsified rival bands / paper enclosures', 'is-live', 'lab.v2.lens_omnibus'],
+    ['PADDED >10x BOUNDS', plain(os.padded_gt_10x_count), 'Exposed transparently via padding_ratio', 'is-sorry', 'lab.v2.padding_ratio'],
+    ['RAW E4 DISCHARGES', plain(os.raw_e4_count), '100% raw-count kernel closures (etier=4)', 'is-neon', 'lab.quest.etier_e4'],
     ['3-SHARD GZIP BUDGET', `${fmtBytes(v2Doc.shards?.lab_omnibus?.gz_bytes)} / ${fmtBytes(v2Doc.shards?.lab_campaigns?.gz_bytes)}`, 'Omnibus (<=65 KiB) / Campaigns (<=25 KiB)', 'is-pure', 'lab.v2.architecture'],
   ];
   for (const [k, v, s, cls, tk] of kpis) {
@@ -810,30 +809,20 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
   wrap.appendChild(lensBar);
   for (const panel of lensPanels.values()) wrap.appendChild(panel);
 
-  // Lazy shard loaders
-  function ensureCampaignsDoc() {
-    if (!campaignsPromise) {
-      campaignsPromise = fetchJsonWithFallback('/lab-campaigns.json', '/data/lab-campaigns.json')
-        .then((d) => { campaignsDoc = d; return d; });
-    }
-    return campaignsPromise;
-  }
-
-  function ensureOmnibusDoc() {
-    if (!omnibusPromise) {
-      omnibusPromise = fetchJsonWithFallback('/lab-omnibus.json', '/data/lab-omnibus.json')
-        .then((d) => { omnibusDoc = d; return d; });
-    }
-    return omnibusPromise;
-  }
-
-  function ensureQuestDoc() {
-    if (!questPromise) {
-      questPromise = fetchJsonWithFallback('/lab-quest.json', '/data/lab-quest.json')
-        .then((d) => { questDoc = d; return d; });
-    }
-    return questPromise;
-  }
+  // Lazy shard loaders. A failed load isn't kept, so opening the lens again tries again.
+  const lazyShard = (path) => {
+    let pending = null;
+    return () => {
+      pending ??= fetchJsonWithFallback(path, `/data${path}`).catch((err) => {
+        pending = null;
+        throw err;
+      });
+      return pending;
+    };
+  };
+  const ensureCampaignsDoc = lazyShard('/lab-campaigns.json');
+  const ensureOmnibusDoc = lazyShard('/lab-omnibus.json');
+  const ensureQuestDoc = lazyShard('/lab-quest.json');
 
   // -------------------------------------------------------------------------
   // LENS 1: CAMPAIGNS E4 / E3.5 (/lab-campaigns.json, <=25 KiB gz)
@@ -871,7 +860,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
       ['CC0_PUBLIC_DOMAIN', 'May enter PhysProof (CC0-1.0) & R2 digests; zero bundled raw files.', 'is-cc0'],
       ['PERMISSIVE_RUNTIME', 'MIT / Apache-2.0 / BSD tooling confined to physproof-forge runtime.', 'is-perm'],
       ['CC_BY_4_RUNTIME_ONLY', 'Attribution-pinned runtime reads only; 0 B copied into PhysProof or R2.', 'is-ccby'],
-      ['SPDX_NULL_EPHEMERAL_TMP', `Wiped /tmp RAM-disk only · zero_non_cc0=${String(Boolean(fw.zero_non_cc0_in_physproof_and_r2))}`, 'is-null'],
+      ['SPDX_NULL_EPHEMERAL_TMP', `Wiped /tmp RAM-disk only · zero_non_cc0=${fw.zero_non_cc0_in_physproof_and_r2 ?? MISSING}`, 'is-null'],
     ];
     for (const [k, v, cls] of fwItems) {
       const c = tip(domEl('div', `lv2-fw-cell ${cls}`), 'lab.v2.spdx_firewall');
@@ -881,18 +870,18 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
 
     const budgetBar = tip(domEl('div', 'lv2-filter-row'), 'lab.v2.cu_receipt');
     budgetBar.append(
-      domEl('span', 'lv2-pill lv2-st-neon', `LANE-B CAP: ${lb.program_cap_cu ?? 40} CU PROGRAM`),
-      domEl('span', 'lv2-pill lv2-st-live', `PER-RUN <= ${lb.per_run_cap_cu ?? 15} CU · DAILY <= ${lb.daily_cap_cu ?? 25} CU`),
-      domEl('span', 'lv2-pill lv2-st-pure', `RESERVE FLOOR >= ${lb.reserve_floor_cu ?? 3500} CU`),
-      domEl('span', 'lv2-pill lv2-st-warn', `TTL WATCHDOG: ${lb.gpu_ttl_minutes ?? 90}m GPU / ${lb.cpu_ttl_minutes ?? 120}m CPU`),
-      domEl('span', 'lv2-pill lv2-st-crit', `LOCAL GPU BAN: ${lb.daytime_local_gpu_ban || '07:00-01:00'}`)
+      domEl('span', 'lv2-pill lv2-st-neon', `LANE-B CAP: ${plain(lb.program_cap_cu)} CU PROGRAM`),
+      domEl('span', 'lv2-pill lv2-st-live', `PER-RUN <= ${plain(lb.per_run_cap_cu)} CU · DAILY <= ${plain(lb.daily_cap_cu)} CU`),
+      domEl('span', 'lv2-pill lv2-st-pure', `RESERVE FLOOR >= ${plain(lb.reserve_floor_cu)} CU`),
+      domEl('span', 'lv2-pill lv2-st-warn', `TTL WATCHDOG: ${plain(lb.gpu_ttl_minutes)}m GPU / ${plain(lb.cpu_ttl_minutes)}m CPU`),
+      domEl('span', 'lv2-pill lv2-st-crit', `LOCAL GPU BAN: ${lb.daytime_local_gpu_ban || MISSING}`)
     );
 
     // Filter controls
     let campFilter = 'ALL';
     const filterBar = domEl('div', 'lv2-filter-row');
     const filterDefs = [
-      ['ALL', 'ALL CAMPAIGNS (6)'],
+      ['ALL', `ALL CAMPAIGNS (${plain(doc.campaigns?.length)})`],
       ['VERIFIED', 'VERIFIED (RECEIPTED)'],
       ['E4', 'etier=4 (E4)'],
       ['E5', 'etier=5 (E3.5)'],
@@ -907,8 +896,8 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
       if (typeof val === 'string') return val.length > 36 ? `${val.slice(0, 32)}…` : val;
       if (typeof val === 'object') {
         const tag = val.receipt_id || val.sha256 || val.signature || val.id || '';
-        const cu = val.cu_spent !== undefined ? ` (${Number(val.cu_spent).toFixed(2)} CU)` : '';
-        return tag ? `${String(tag).slice(0, 28)}…${cu}` : `verified${cu}`;
+        const cu = has(val.cu_spent) ? ` (${val.cu_spent.toFixed(2)} CU)` : '';
+        return tag ? `${String(tag).slice(0, 28)}…${cu}` : `receipt without an id${cu}`;
       }
       return String(val);
     }
@@ -934,26 +923,25 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
         const top = domEl('div', 'lv2-camp-top');
         top.append(
           tip(domEl('span', 'lv2-camp-id', `${c.id} · ${c.wave || 'W?'}`), 'lab.v2.lens_campaigns'),
-          tip(domEl('span', 'lv2-pill lv2-st-gate', `GATE ${c.gate || 'G0'}`), 'lab.quest.go_gate')
+          tip(domEl('span', 'lv2-pill lv2-st-gate', `GATE ${c.gate || MISSING}`), 'lab.quest.go_gate')
         );
         const title = tip(domEl('h3', 'lv2-camp-title', c.title || c.id), tm.tipKey);
 
-        const spentNum = c.cu_spent !== undefined && c.cu_spent !== null ? Number(c.cu_spent) : null;
-        const budgetNum = Number(c.cu_budget ?? 0);
+        const budgetText = fig(c.cu_budget, fixed(2));
         const fmtCu = (v) => (v > 0 && v < 0.1 ? v.toFixed(3) : v.toFixed(2));
-        const cuText = spentNum !== null && (tm.achieved || spentNum > 0)
-          ? `CU: ${fmtCu(spentNum)} / ${budgetNum.toFixed(2)}`
-          : `BUDGET: ${budgetNum.toFixed(2)} CU`;
+        const cuText = tm.achieved || c.cu_spent > 0
+          ? `CU: ${fig(c.cu_spent, fmtCu)} / ${budgetText}`
+          : `BUDGET: ${budgetText} CU`;
         const stPillCls = tm.achieved ? 'lv2-pill lv2-st-e4' : tm.gated ? 'lv2-pill lv2-st-crit' : 'lv2-pill lv2-st-target';
         const stLabel = tm.achieved
-          ? `STATUS: ${String(c.status || 'VERIFIED').toUpperCase()}`
+          ? `STATUS: ${String(c.status || MISSING).toUpperCase()}`
           : tm.gated
             ? 'STATUS: G1-HUMAN GATED'
-            : `STATUS: ${String(c.status || `PLANNED_${c.wave || 'W2'}`).toUpperCase()}`;
+            : `STATUS: ${String(c.status || MISSING).toUpperCase()}`;
 
         const badgeRow = domEl('div', 'lv2-tags-row');
         badgeRow.append(
-          tip(domEl('span', 'lv2-pill lv2-st-neon', `SKU: ${c.sku || 'cpu-highram'}`), 'lab.quest.sku'),
+          tip(domEl('span', 'lv2-pill lv2-st-neon', `SKU: ${c.sku || MISSING}`), 'lab.quest.sku'),
           tip(domEl('span', 'lv2-pill lv2-st-live', cuText), 'lab.v2.cu_receipt'),
           tip(domEl('span', sp.cls, sp.label), 'lab.v2.spdx_firewall'),
           tip(domEl('span', stPillCls, stLabel), tm.tipKey)
@@ -968,7 +956,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
         const metaGrid = domEl('div', 'lv2-meta-grid');
         const merkleText = c.merkle_root
           ? `${String(c.merkle_root).slice(0, 28)}…`
-          : 'Client File.slice() SHA-256 Merkle pinned on Wave 2/3 run (0 B raw data bundled)';
+          : 'No Merkle root on file yet: it is pinned by the run';
         const activeReceipt = c.attestation_receipt || c.run_receipt;
         const receiptText = c.attestation_receipt
           ? `Ed25519 attested · ${fmtReceipt(c.attestation_receipt)}`
@@ -976,7 +964,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
             ? `Colab run receipt · ${fmtReceipt(c.run_receipt)} (Ed25519 attestation separate)`
             : tm.gated
               ? 'Awaiting 1-time human interactive HEPData download + SHA-256/ATTRIBUTION.json pin'
-              : `Ed25519 pubkey ${ENGINE_ATTEST_PUBKEY_PREFIX}… · ${c.wave || 'W2'} CU receipt pending run`;
+              : `Ed25519 pubkey ${ENGINE_ATTEST_PUBKEY_PREFIX}… · ${c.wave || 'W?'} CU receipt pending run`;
         const kvRows = [
           ['G0-SPDX ATTRIBUTION / FIREWALL', c.spdx_label || '—', '', 'lab.v2.spdx_firewall'],
           ['MERKLE / ARCHIVE PROVENANCE', merkleText, c.merkle_root ? 'is-pure' : '', 'lab.v2.merkle_pin'],
@@ -986,7 +974,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
         if (c.headline_metrics) {
           const hmText = typeof c.headline_metrics === 'string'
             ? c.headline_metrics
-            : Object.entries(c.headline_metrics).map(([mk, mv]) => `${mk}=${mv}`).join(' · ');
+            : Object.entries(c.headline_metrics).map(([mk, mv]) => `${mk}=${mv ?? MISSING}`).join(' · ');
           if (hmText) kvRows.push(['VERIFIED HEADLINE METRICS', hmText, 'is-pure', 'lab.v2.lens_campaigns']);
         }
         for (const [k, v, vCls, tk] of kvRows) {
@@ -1088,12 +1076,21 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
 
     // Try enriching with /lab-campaigns.json bridges[] (falls back cleanly to /lab-v2.json bridge_cards)
     let fullBridges = v2Doc.bridge_cards || [];
+    let campaigns = [];
     try {
       const cDoc = await ensureCampaignsDoc();
       if (Array.isArray(cDoc?.bridges) && cDoc.bridges.length) fullBridges = cDoc.bridges;
-    } catch (_) {}
+      campaigns = cDoc?.campaigns || [];
+    } catch (_) {
+      lens2Mounted = false; // opening the lens again asks for the campaigns again
+    }
+    if (!fullBridges.length) {
+      host.appendChild(domEl('div', 'lab-err-msg', 'Neither /lab-campaigns.json nor /lab-v2.json lists the bridges.'));
+      return;
+    }
+    const runOf = (id) => campaigns.find((c) => c.id === id)?.headline_metrics;
 
-    const allMerged = fullBridges.length > 0 && fullBridges.every((b) => bridgeTierMeta(b).merged);
+    const allMerged = fullBridges.every((b) => bridgeTierMeta(b).merged);
     const panel = domEl('section', 'lv2-panel');
     const hdr = tip(domEl('div', 'lv2-panel-hdr'), 'lab.v2.lens_bridges');
     hdr.append(
@@ -1127,7 +1124,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
     }
 
     function renderActiveBridge() {
-      const bMeta = fullBridges.find((b) => b.id === activeBridge) || fullBridges[0] || { id: activeBridge, title: activeBridge };
+      const bMeta = fullBridges.find((b) => b.id === activeBridge) || fullBridges[0];
       const bm = bridgeTierMeta(bMeta);
       stageHost.textContent = '';
 
@@ -1139,7 +1136,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
       const lTop = domEl('div', 'lv2-camp-top');
       lTop.append(
         tip(domEl('span', 'lv2-camp-id', `${bMeta.id} · ${cleanBridgeTitle(bMeta)}`), bridgeTipKeys[activeBridge]),
-        tip(domEl('span', 'lv2-pill lv2-st-gate', `WAVE ${bMeta.wave || 'W1'} · GATE ${bMeta.gate || 'G8'}`), 'lab.quest.go_gate')
+        tip(domEl('span', 'lv2-pill lv2-st-gate', `WAVE ${bMeta.wave || MISSING} · GATE ${bMeta.gate || MISSING}`), 'lab.quest.go_gate')
       );
       left.appendChild(lTop);
       if (!bm.merged) {
@@ -1148,7 +1145,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
             domEl(
               'div',
               'lv2-warn-box',
-              `${bMeta.wave || 'W1'} · LEAN PENDING · ILLUSTRATIVE UI PREVIEW (not kernel-checked). Float64 diagnostic preview; switches to etier=3 formal bridge once ${bMeta.id} Lean theorems merge.`
+              `${bMeta.wave || 'W?'} · LEAN PENDING · ILLUSTRATIVE UI PREVIEW (not kernel-checked). Float64 diagnostic preview; switches to etier=3 formal bridge once ${bMeta.id} Lean theorems merge.`
             ),
             'lab.v2.lean_pending'
           )
@@ -1212,7 +1209,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
         }
         eqText = '2 Ft_{0+} / [f_n * tau_n * ln(2) * (1 + 3 lambda^2)] = 1 + delta_NS  (Delta_R^V cancels identically)';
       } else if (activeBridge === 'B3') {
-        metrics = computeBridgeMetrics('B3', { alpha1: state.b3Alpha1, spinChi: state.b3SpinChi });
+        metrics = computeBridgeMetrics('B3', { alpha1: state.b3Alpha1, spinChi: state.b3SpinChi, run: runOf('C2') });
         const w1 = tip(domEl('label', 'lv2-slider-wrap'), 'lab.v2.b3_kerr');
         w1.appendChild(domEl('span', 'lv2-slider-lbl', `GRMHD alpha_1 calibration: ${state.b3Alpha1.toFixed(2)} (canonical [1.06, 1.15])`));
         const s1 = document.createElement('input');
@@ -1241,7 +1238,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
         }
         eqText = 'A_Kerr(M, chi) = 8 pi (G M / c^2)^2 (1 + sqrt(1 - chi^2))  |  IAU 2015 k0 in [54.79996, 54.79997] km^2/Msun^2  |  d_sh = alpha_1 * d_crit';
       } else {
-        metrics = computeBridgeMetrics('B4', { deltaMzp: state.b4DeltaMzp });
+        metrics = computeBridgeMetrics('B4', { deltaMzp: state.b4DeltaMzp, run: runOf('C4') });
         const w1 = tip(domEl('label', 'lv2-slider-wrap'), 'lab.v2.b4_cosmo');
         w1.appendChild(domEl('span', 'lv2-slider-lbl', `Photometric Zero-Point Shift Delta M_zp: ${state.b4DeltaMzp >= 0 ? '+' : ''}${state.b4DeltaMzp.toFixed(3)} mag`));
         const s1 = document.createElement('input');
@@ -1281,7 +1278,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
             'div',
             'lv2-panel-title',
             bm.merged
-              ? `FORMAL BRIDGE CONTRACT · ${bMeta.theorem_count || bMeta.theorems?.length || 0} KERNEL-PROVED THEOREMS`
+              ? `FORMAL BRIDGE CONTRACT · ${plain(bMeta.theorem_count)} KERNEL-PROVED THEOREMS`
               : 'PLANNED BRIDGE CONTRACT (W1 LEAN PENDING — NOT KERNEL-CHECKED)'
           ),
           'lab.v2.bridge_contract'
@@ -1340,7 +1337,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
       btn.type = 'button';
       btn.id = `lv2-bridge-btn-${b.id.toLowerCase()}`;
       const top = domEl('div', 'lv2-bt-top');
-      top.append(domEl('span', 'lv2-bt-id', `${b.id} · ${b.wave || 'W1'}`), domEl('span', bm.cls, bm.short));
+      top.append(domEl('span', 'lv2-bt-id', `${b.id} · ${b.wave || 'W?'}`), domEl('span', bm.cls, bm.short));
       btn.append(top, domEl('span', 'lv2-bt-title', cleanBridgeTitle(b)), domEl('span', 'lv2-bt-sub', b.headline));
       btn.addEventListener('click', () => {
         activeBridge = b.id;
@@ -1365,7 +1362,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
     lens3Mounted = true;
     const host = lensPanels.get('omnibus');
     host.textContent = '';
-    host.appendChild(domEl('div', 'lv2-panel', 'Lazy-fetching /lab-omnibus.json (<=65 KiB gz · 414 Omnibus entries)…'));
+    host.appendChild(domEl('div', 'lv2-panel', 'Lazy-fetching /lab-omnibus.json (<=65 KiB gz)…'));
     let doc;
     try {
       doc = await ensureOmnibusDoc();
@@ -1379,14 +1376,18 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
     host.textContent = '';
     const panel = domEl('section', 'lv2-panel');
     const counts = doc.counts || {};
+    const predN = counts.predictions ?? doc.predictions?.length;
+    const refN = counts.refutations ?? doc.refutations?.length;
+    const bandN = counts.bands ?? doc.bands?.length;
+    const rawN = counts.raw_discharges ?? doc.raw_discharges?.length;
     const hdr = tip(domEl('div', 'lv2-panel-hdr'), 'lab.v2.lens_omnibus');
     hdr.append(
       domEl(
         'span',
         'lv2-panel-title',
-        `LENS 3 · OMNIBUS LEDGER (${counts.predictions ?? doc.predictions?.length ?? 0} PRED · ${counts.refutations ?? doc.refutations?.length ?? 0} REF · ${counts.bands ?? doc.bands?.length ?? 0} BANDS · ${counts.raw_discharges ?? doc.raw_discharges?.length ?? 0} E4)`
+        `LENS 3 · OMNIBUS LEDGER (${plain(predN)} PRED · ${plain(refN)} REF · ${plain(bandN)} BANDS · ${plain(rawN)} E4)`
       ),
-      domEl('span', 'lv2-panel-sub', 'Zero-churn padding_ratio, containment_mode & prior_regime disclosure (0 GlobalFitQuarantined)')
+      domEl('span', 'lv2-panel-sub', 'Zero-churn padding_ratio, containment_mode & prior_regime disclosure')
     );
 
     // Top summary + Omnibus Verdict Proportion Strip + padding histogram
@@ -1394,21 +1395,16 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
     import(assetUrl('./viz_kit.js'))
       .then((vk) => {
         if (!vk) return;
-        const predN = counts.predictions ?? (doc.predictions || []).length;
-        const refN = counts.refutations ?? (doc.refutations || []).length;
-        const bandN = counts.bands ?? (doc.bands || []).length;
-        const padN = counts.padded_gt_10x ?? 0;
-        const rawN = counts.raw_discharges ?? (doc.raw_discharges || []).length;
         verdictHost.replaceChildren(
           vk.buildStackedBar({
             title: 'OMNIBUS EMPIRICAL LEDGER VERDICT DISTRIBUTION',
             icon: 'lab-v2',
-            rightBadge: `${predN} PREDICTIONS`,
+            rightBadge: `${plain(predN)} PREDICTIONS`,
             rightTone: 'pure',
             compact: true,
             segments: [
               { label: 'Predictions', value: predN, tone: 'pure' },
-              { label: 'Padded >10×', value: padN, tone: 'sorry' },
+              { label: 'Padded >10×', value: counts.padded_gt_10x, tone: 'sorry' },
               { label: 'Refutations', value: refN, tone: 'ax' },
               { label: 'Rival Bands', value: bandN, tone: 'live' },
               { label: 'Raw E4', value: rawN, tone: 'neon' },
@@ -1422,23 +1418,21 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
     const histBox = tip(domEl('div', 'lv2-svg-box'), 'lab.v2.padding_ratio');
     histBox.append(
       domEl('div', 'lv2-kv-k', 'PREDICTIONS PADDING_RATIO DISTRIBUTION (BOUND WIDTH / 2*SIGMA)'),
-      buildPaddingHistogramSvg(doc.predictions || [])
+      doc.predictions
+        ? buildPaddingHistogramSvg(doc.predictions)
+        : domEl('div', 'lv2-panel-sub', 'NO PREDICTIONS IN /lab-omnibus.json')
     );
 
     const domBox = domEl('div', 'lv2-meta-grid');
-    const prCounts = { DirectPriorFree: 0, ConditionalBranch: 0, GlobalFitQuarantined: 0 };
-    const cmCounts = { strict_subset: 0, interval_overlap: 0 };
-    for (const p of doc.predictions || []) {
-      const k = p.prior_regime || 'DirectPriorFree';
-      prCounts[k] = (prCounts[k] || 0) + 1;
-      const cm = p.containment_mode || 'strict_subset';
-      cmCounts[cm] = (cmCounts[cm] || 0) + 1;
-    }
+    // Predictions with this value, or undefined if one of them doesn't say: then nobody knows how many there are.
+    const countWith = (key, value) =>
+      doc.predictions?.every((p) => p[key]) ? doc.predictions.filter((p) => p[key] === value).length : undefined;
+    const quarantined = countWith('prior_regime', 'GlobalFitQuarantined');
     for (const [k, v, cls, tk] of [
-      ['PRIOR REGIME: DIRECT PRIOR-FREE', String(prCounts.DirectPriorFree), 'is-pure', 'lab.v2.prior_regime'],
-      ['PRIOR REGIME: CONDITIONAL BRANCH', String(prCounts.ConditionalBranch), 'is-neon', 'lab.v2.prior_regime'],
-      ['GLOBAL-FIT QUARANTINED IN REGISTRY', `${prCounts.GlobalFitQuarantined} (Gate GW0 enforces 0)`, prCounts.GlobalFitQuarantined === 0 ? 'is-pure' : 'is-crit', 'lab.v2.prior_regime'],
-      ['CONTAINMENT: STRICT_SUBSET / OVERLAP', `${cmCounts.strict_subset} / ${cmCounts.interval_overlap}`, 'is-neon', 'lab.v2.containment_mode'],
+      ['PRIOR REGIME: DIRECT PRIOR-FREE', plain(countWith('prior_regime', 'DirectPriorFree')), 'is-pure', 'lab.v2.prior_regime'],
+      ['PRIOR REGIME: CONDITIONAL BRANCH', plain(countWith('prior_regime', 'ConditionalBranch')), 'is-neon', 'lab.v2.prior_regime'],
+      ['GLOBAL-FIT QUARANTINED IN REGISTRY', `${plain(quarantined)} (Gate GW0 enforces 0)`, quarantined === 0 ? 'is-pure' : 'is-crit', 'lab.v2.prior_regime'],
+      ['CONTAINMENT: STRICT_SUBSET / OVERLAP', `${plain(countWith('containment_mode', 'strict_subset'))} / ${plain(countWith('containment_mode', 'interval_overlap'))}`, 'is-neon', 'lab.v2.containment_mode'],
     ]) {
       const kv = tip(domEl('div', 'lv2-kv'), tk);
       kv.append(domEl('span', 'lv2-kv-k', k), domEl('span', `lv2-kv-v ${cls}`.trim(), v));
@@ -1454,10 +1448,10 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
 
     const subBar = domEl('div', 'lv2-filter-row');
     const regDefs = [
-      ['predictions', `PREDICTIONS (${(doc.predictions || []).length})`],
-      ['refutations', `REFUTATIONS (${(doc.refutations || []).length})`],
-      ['bands', `BANDS (${(doc.bands || []).length})`],
-      ['raw_discharges', `RAW E4 (${(doc.raw_discharges || []).length})`],
+      ['predictions', `PREDICTIONS (${plain(doc.predictions?.length)})`],
+      ['refutations', `REFUTATIONS (${plain(doc.refutations?.length)})`],
+      ['bands', `BANDS (${plain(doc.bands?.length)})`],
+      ['raw_discharges', `RAW E4 (${plain(doc.raw_discharges?.length)})`],
     ];
     const regBtns = new Map();
 
@@ -1528,6 +1522,12 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
       selCm.disabled = !(isPred || isBand);
       selPad.disabled = !(isPred || isBand);
 
+      if (!Array.isArray(doc[regKind])) {
+        tblWrap.textContent = `${regKind.toUpperCase()}: NOT IN /lab-omnibus.json`;
+        pager.textContent = '';
+        return;
+      }
+
       const filtered = isRaw
         ? srcRows
         : filterOmnibusRows(srcRows, {
@@ -1585,11 +1585,11 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
             c0.append(tip(domEl('span', 'lv2-exp-name', r.id), 'lab.quest.etier_e4'), modSub);
             const c1 = document.createElement('td');
             const em = etierV2Meta(r.etier);
-            c1.append(tip(domEl('span', em.cls, em.short), em.tipKey), tip(domEl('span', 'lv2-exp-sub', r.causal_status || 'RetrospectiveCanonical'), 'lab.quest.causal'));
+            c1.append(tip(domEl('span', em.cls, em.short), em.tipKey), tip(domEl('span', 'lv2-exp-sub', r.causal_status || MISSING), 'lab.quest.causal'));
             const c2 = domEl('td', 'num', r.n_trials !== null && r.n_trials !== undefined ? `n=${r.n_trials}` : '—');
             const c3 = domEl('td', 'num', `p<=${r.fixed_horizon_p_bound ?? '—'} / Ville<=${r.anytime_ville_p_bound ?? '—'}`);
             const c4 = domEl('td', '', r.kernel_scope || '—');
-            const c5 = domEl('td', '', r.off_kernel_scope || 'None');
+            const c5 = domEl('td', '', r.off_kernel_scope || MISSING);
             tr.append(c0, c1, c2, c3, c4, c5);
           } else {
             const c0 = document.createElement('td');
@@ -1601,7 +1601,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
               nameEl.addEventListener('click', () => onOpenSource?.(r.mod));
             }
             c0.append(nameEl, subEl);
-            const cDom = domEl('td', '', r.dom || 'CoreValidation');
+            const cDom = domEl('td', '', r.dom || MISSING);
             const measStr = r.val !== null && r.val !== undefined
               ? `${fmtNumVal(r.val)}${r.unc ? ` +/- ${fmtNumVal(r.unc)}` : ''}`
               : '—';
@@ -1613,10 +1613,10 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
             } else {
               const cBnd = domEl('td', 'num', fmtBound(r.bk, r.blo, r.bhi));
               const cCm = document.createElement('td');
-              const cmVal = r.containment_mode || 'strict_subset';
+              const cmVal = r.containment_mode || MISSING;
               cCm.appendChild(
                 tip(
-                  domEl('span', cmVal === 'interval_overlap' ? 'lv2-pill lv2-st-warn' : 'lv2-pill lv2-st-e4', cmVal),
+                  domEl('span', cmVal === 'strict_subset' ? 'lv2-pill lv2-st-e4' : 'lv2-pill lv2-st-warn', cmVal),
                   'lab.v2.containment_mode'
                 )
               );
@@ -1626,10 +1626,10 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
               tr.append(c0, cDom, cMeas, cBnd, cCm, cPad);
               if (isPred) {
                 const cPr = document.createElement('td');
-                const prVal = r.prior_regime || 'DirectPriorFree';
+                const prVal = r.prior_regime || MISSING;
                 cPr.appendChild(
                   tip(
-                    domEl('span', prVal === 'ConditionalBranch' ? 'lv2-pill lv2-st-cond' : 'lv2-pill lv2-st-e4', prVal),
+                    domEl('span', prVal === 'DirectPriorFree' ? 'lv2-pill lv2-st-e4' : 'lv2-pill lv2-st-cond', prVal),
                     'lab.v2.prior_regime'
                   )
                 );
@@ -1715,7 +1715,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
       {
         tab: 'bell', badge: 'LAB 1 · E4 RAW-DATA', cls: 'is-pure',
         title: 'Hensen 2015 Loophole-Free Bell Test',
-        desc: 'Client-RAM >=2.60 GB File.slice() WebCrypto SHA-256 Merkle streaming verifier, 3-state Causal Firewall, and 1-click nanoda_lib Wasm verification (768 cone decls, pure CIC₀ / 0 axioms).',
+        desc: 'Client-RAM >=2.60 GB File.slice() WebCrypto SHA-256 Merkle streaming verifier, 3-state Causal Firewall, and 1-click nanoda_lib Wasm verification.',
         btn: 'OPEN HENSEN 2015 BELL LAB ->',
       },
       {
@@ -1739,7 +1739,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
       {
         tab: 'pi', badge: 'LAB 5 · #lab/pi · 3-RUNG', cls: 'is-pillar',
         title: 'The pi Lab · Normality & BBP',
-        desc: 'Bare-metal Rust Wasm BBP hex spigot, Bailey-Crandall dynamical shadow workbench, 9 nanoda_lib Wasm closures, and append-only research notebook.',
+        desc: 'Bare-metal Rust Wasm BBP hex spigot, Bailey-Crandall dynamical shadow workbench, nanoda_lib Wasm closures, and append-only research notebook.',
         btn: 'OPEN #LAB/PI ->',
       },
       {
@@ -1774,12 +1774,12 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
     // Verified Metal Layer-0 Hardware Conformance & QF_ABV Lab Card
     const vmCard = tip(domEl('article', 'lv2-micro-card is-pure'), 'lab.v2.lens_microlabs');
     vmCard.append(
-      domEl('span', 'lv2-pill lv2-st-e4', 'VERIFIED METAL · DUAL-ISA · 10k/10k vs Z3'),
+      domEl('span', 'lv2-pill lv2-st-e4', 'VERIFIED METAL · DUAL-ISA'),
       domEl('h3', 'lv2-micro-title', 'Trace2FSM (.hcd) & metal-smt QF_ABV Hardware Lab'),
       domEl(
         'p',
         'lv2-micro-desc',
-        'U3 verified 10,000/10,000 metal-smt vs Z3 5.5.0 QF_ABV agreements (0 disagreements, 3,754/3,754 LRAT / 61.1M steps), 30,000 Trace2FSM walks across VirtioNet/NvmeQueue/AppleDcpDart (0 mismatches, 5/5 killed mutants), Dual-ISA RV64GC + AArch64 EL2 Stage-0 VCG, and Browser Wasm Proof #103 (Lrat0).'
+        'metal-smt answers QF_ABV queries with LRAT proofs and is compared with Z3, Trace2FSM walks the VirtioNet, NvmeQueue and AppleDcpDart drivers against real QEMU devices, Dual-ISA RV64GC + AArch64 EL2 Stage-0 VCG, and Browser Wasm Proof #103 (Lrat0). The latest run counts are in #os.'
       )
     );
     const vmBtns = domEl('div', 'lv2-actions');
@@ -1806,12 +1806,11 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
     const provHdr = tip(domEl('div', 'lv2-panel-title', '3-SHARD PROVENANCE & COLD-BOOT INVARIANTS'), 'lab.v2.architecture');
     const provGrid = domEl('div', 'lv2-meta-grid');
     const sh = v2Doc.shards || {};
-    const pr = v2Doc.provenance || {};
     for (const [k, v, cls] of [
       ['/lab-omnibus.json', `${fmtBytes(sh.lab_omnibus?.gz_bytes)} gz / ${fmtBytes(sh.lab_omnibus?.raw_bytes)} raw (cap <=65 KiB gz)`, 'is-pure'],
       ['/lab-campaigns.json', `${fmtBytes(sh.lab_campaigns?.gz_bytes)} gz / ${fmtBytes(sh.lab_campaigns?.raw_bytes)} raw (cap <=25 KiB gz)`, 'is-pure'],
-      ['COLD-BOOT & PPLG v3 DRIFT', `cold_boot_delta=${pr.cold_boot_delta_bytes ?? 0} B · pplg_v3_abi_drift=${pr.pplg_v3_abi_drift_bytes ?? 0} B`, 'is-neon'],
-      ['ZERO BUNDLED RAW DATA', `zero_bundled_raw_data=${String(Boolean(pr.zero_bundled_raw_data ?? true))} · PhysProof SHA ${(v2Doc.physproof_sha || '').slice(0, 12)}`, 'is-pure'],
+      ['COLD-BOOT & PPLG v3 DRIFT', `cold_boot_delta=${coldBoot} B · pplg_v3_abi_drift=${abiDrift} B`, 'is-neon'],
+      ['ZERO BUNDLED RAW DATA', `zero_bundled_raw_data=${prov.zero_bundled_raw_data ?? MISSING} · PhysProof SHA ${(v2Doc.physproof_sha || MISSING).slice(0, 12)}`, 'is-pure'],
     ]) {
       const kv = tip(domEl('div', 'lv2-kv'), 'lab.v2.architecture');
       kv.append(domEl('span', 'lv2-kv-k', k), domEl('span', `lv2-kv-v ${cls}`.trim(), v));
@@ -1851,23 +1850,22 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
     );
 
     const cu = qDoc.cu_budget || {};
-    const spent = Number(cu.spent_cu ?? 0);
-    const cap = Number(cu.cap_cu ?? cu.program_cap_cu ?? 40);
+    const cap = cu.cap_cu ?? cu.program_cap_cu;
     const kpiRow = domEl('div', 'lv2-kpi-grid');
     const cuCell = tip(domEl('div', 'lv2-kpi'), 'lab.quest.cu_meter');
     cuCell.append(
       domEl('span', 'lv2-kpi-k', 'LANE-B CU SPEND'),
-      domEl('span', 'lv2-kpi-v is-neon', `${spent.toFixed(2)} / ${cap.toFixed(1)} CU`),
-      buildCuBarSvg(spent, cap),
-      domEl('span', 'lv2-kpi-s', `Reserve floor >= ${Number(cu.reserve_floor_cu ?? 3500).toLocaleString('en-US')} CU`)
+      domEl('span', 'lv2-kpi-v is-neon', `${fig(cu.spent_cu, fixed(2))} / ${fig(cap, fixed(1))} CU`),
+      buildCuBarSvg(cu.spent_cu, cap),
+      domEl('span', 'lv2-kpi-s', `Reserve floor >= ${fig(cu.reserve_floor_cu)} CU`)
     );
     kpiRow.appendChild(cuCell);
 
     for (const [k, v, s, cls, tk] of [
-      ['THINGS SOLVED', String((qDoc.solved || []).length), 'Kernel-verified breakthroughs', 'is-pure', 'lab.quest.solved_kpi'],
-      ['BLOCKERS BROKEN', String((qDoc.blockers || []).length), 'Diagnosed & bypassed honestly', 'is-sorry', 'lab.quest.blocker_card'],
-      ['EMPIRICAL WALL', String((qDoc.discoveries || []).length), 'Cross-measure tensions & bounds', 'is-live', 'lab.quest.tension_wall'],
-      ['APPEND-ONLY LOG', `${(qDoc.entries || []).length} dispatches`, 'Zero truncation · room=lab', 'is-neon', 'lab.quest.live_kpi'],
+      ['THINGS SOLVED', plain(qDoc.solved?.length), 'Kernel-verified breakthroughs', 'is-pure', 'lab.quest.solved_kpi'],
+      ['BLOCKERS BROKEN', plain(qDoc.blockers?.length), 'Diagnosed & bypassed honestly', 'is-sorry', 'lab.quest.blocker_card'],
+      ['EMPIRICAL WALL', plain(qDoc.discoveries?.length), 'Cross-measure tensions & bounds', 'is-live', 'lab.quest.tension_wall'],
+      ['APPEND-ONLY LOG', `${plain(qDoc.entries?.length)} dispatches`, 'Zero truncation · room=lab', 'is-neon', 'lab.quest.live_kpi'],
     ]) {
       const c = tip(domEl('div', 'lv2-kpi'), tk);
       c.append(domEl('span', 'lv2-kpi-k', k), domEl('span', `lv2-kpi-v ${cls}`.trim(), v), domEl('span', 'lv2-kpi-s', s));
@@ -1879,12 +1877,11 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
       const st = String(w.status || '').toUpperCase();
       const wCls = st.includes('DONE') ? 'is-done' : st.includes('ACTIVE') ? 'is-active' : '';
       const wBud = w.cu_budget ?? w.budget_cu;
-      const wSpent = Number(w.cu_spent ?? 0);
       const card = tip(domEl('div', `lv2-tel-wave ${wCls}`.trim()), 'lab.quest.go_gate');
       card.append(
-        domEl('span', 'lv2-camp-id', `${w.id} · ${st || 'QUEUED'}`),
+        domEl('span', 'lv2-camp-id', `${w.id} · ${st || 'NO STATUS'}`),
         domEl('span', 'lv2-bt-title', w.name || w.title || w.id),
-        domEl('span', 'lv2-bt-sub', `Gate ${w.gate || '—'} · ${wSpent.toFixed(2)} / ${wBud !== undefined ? Number(wBud).toFixed(2) : '—'} CU`)
+        domEl('span', 'lv2-bt-sub', `Gate ${w.gate || MISSING} · ${fig(w.cu_spent, fixed(2))} / ${fig(wBud, fixed(2))} CU`)
       );
       waveGrid.appendChild(card);
     }
@@ -1912,10 +1909,9 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
     );
     const triGrid = domEl('div', 'lv2-meta-grid');
     for (const [k, v, cls] of [
-      ['3× COLAB AI ULTRA TREASURY', '9,988+ CU banked (7,500 CU/mo) · 00:30 --execute overnight sidecar live-tested (CEGIS crypto + Acrobot/Toffoli3Q)', 'is-pure'],
-      ['112 BROWSER WASM PROOFS (#104–#112)', '7/7 E4 raw-data (#105–#108) · CartPole4D (#104) · RV64 TV (#109) · Quadrotor6D (#110) · Symplectic (#111) · 2-Qubit (#112)', 'is-pure'],
-      ['BARE-METAL QEMU FLIGHT & QTEST BBC', 'vm-stage0-flight (CartPole & Quadrotor V->0, bypass diverges 419.7x) · 5/5 real QEMU devices (1.31M qtest cmds, 7,389 DMA)', 'is-neon'],
-      ['GATE-0 & 5/5 GREEN CI', 'PhysProof Gate 12b 398-file CI green · 223/223 forge tests · 84/84 guard mutants · 3-ISA CEGIS crypto (-17% to -50%)', 'is-pure'],
+      ['3× COLAB AI ULTRA TREASURY', '00:30 --execute overnight sidecar (CEGIS crypto + Acrobot/Toffoli3Q)', 'is-pure'],
+      ['BROWSER WASM PROOFS #104–#112', 'E4 raw-data (#105–#108) · CartPole4D (#104) · RV64 TV (#109) · Quadrotor6D (#110) · Symplectic (#111) · 2-Qubit (#112)', 'is-pure'],
+      ['BARE-METAL QEMU FLIGHT & QTEST BBC', 'vm-stage0-flight (CartPole & Quadrotor V->0, the bypass diverges) · qtest against real QEMU devices', 'is-neon'],
     ]) {
       const kv = tip(domEl('div', 'lv2-kv'), 'lab.quest.cu_meter');
       kv.append(domEl('span', 'lv2-kv-k', k), domEl('span', `lv2-kv-v ${cls}`.trim(), v));

@@ -2,8 +2,6 @@
 // Auto-Appended Epistemic Health Curves (/history.json) & Vertical L6 -> L0 Full-Stack Proof Threads.
 // Strict bare-metal OLED #000000 · Zero frameworks · Zero inline style= attributes (strict CSP).
 
-import { COUNTS } from './counts_generated.js';
-
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const E_ROWS_TOP_DOWN = ['E3', 'E2', 'E1', 'E0'];
 const E_IDX = { E0: 0, E1: 1, E2: 2, E3: 3 };
@@ -18,6 +16,7 @@ const ASSET_V = (() => {
   }
 })();
 const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
+const { MISSING, fig, fixed, percentOf, plain, sumOf, verdict } = await import(assetUrl('./figures.js'));
 
 function ensureJournalCss() {
   if (typeof document === 'undefined' || document.getElementById('journal-css-link')) return;
@@ -124,7 +123,7 @@ function loadReceiptCardMod() {
   return _receiptModPromise;
 }
 
-function estimateExpeditionProgress(ex) {
+export function estimateExpeditionProgress(ex) {
   if (typeof ex?.progress_pct === 'number' && Number.isFinite(ex.progress_pct)) {
     const pct = Math.max(0, Math.min(100, Math.round(ex.progress_pct)));
     return { pct, label: `${pct}%` };
@@ -140,20 +139,17 @@ function estimateExpeditionProgress(ex) {
   if (fracM && Number(fracM[2]) > 0 && Number(fracM[1]) <= Number(fracM[2])) {
     const d = Number(fracM[1]);
     const t = Number(fracM[2]);
-    const pct = Math.max(5, Math.min(99, Math.round((100 * d) / t)));
+    const pct = Math.round((100 * d) / t);
     return { pct, label: `${d}/${t} (${pct}%)` };
   }
   const countItems = (s) => s.split(/[;•+]|,\s+(?=[A-Z0-9#])/).map((x) => x.trim()).filter((x) => x.length > 3).length;
   const dCnt = countItems(doneStr);
   const rCnt = countItems(remStr);
   if (dCnt + rCnt > 0) {
-    const base = ex?.status === 'planned' ? 10 : ex?.status === 'gated' ? 20 : 15;
-    const rawPct = Math.round((100 * dCnt) / (dCnt + rCnt));
-    const pct = Math.max(base, Math.min(92, rawPct));
+    const pct = Math.round((100 * dCnt) / (dCnt + rCnt));
     return { pct, label: `${pct}% (${dCnt} shipped · ${rCnt} open)` };
   }
-  const fallback = ex?.status === 'active' ? 50 : ex?.status === 'next' ? 35 : ex?.status === 'gated' ? 20 : 10;
-  return { pct: fallback, label: `${fallback}%` };
+  return { pct: undefined, label: MISSING };
 }
 
 function svgEl(tag, attrs = {}) {
@@ -193,7 +189,7 @@ function fmtNum(n) {
 
 function heatLevelClass(count, isCrown) {
   if (isCrown && count > 0) return 'eb-cell eb-cell-crown';
-  if (count <= 0) return 'eb-cell eb-lv-0';
+  if (!(count > 0)) return 'eb-cell eb-lv-0';
   if (count <= 3) return 'eb-cell eb-lv-1';
   if (count <= 20) return 'eb-cell eb-lv-2';
   if (count <= 150) return 'eb-cell eb-lv-3';
@@ -294,10 +290,12 @@ export function deriveAutoDispatches(chronicleDoc, historyDoc) {
       if (!bySha.has(k)) {
         const deltas = {};
         const bits = [];
+        let compared = 0;
         let goodHit = false;
         for (const [mk, lbl, posGood] of AUTO_DP_META) {
           if (typeof m[mk] === 'number' && typeof prevM[mk] === 'number') {
             const diff = m[mk] - prevM[mk];
+            compared++;
             if (diff !== 0) {
               deltas[mk] = diff;
               bits.push(`${diff > 0 ? '+' : ''}${diff} ${lbl} (${m[mk]})`);
@@ -314,10 +312,10 @@ export function deriveAutoDispatches(chronicleDoc, historyDoc) {
           label: sha7,
           trigger: goodHit ? 'epistemic_threshold' : 'corpus_sync',
           severity: goodHit ? 'threshold_hit' : 'corpus_sync',
-          title: goodHit ? `Threshold crossed at ${sha7}` : `Verified corpus sync ${sha7} — 0 regressions`,
+          title: goodHit ? `Threshold crossed at ${sha7}` : `Corpus sync ${sha7}`,
           summary: bits.length
-            ? `Auto-verified PhysProof commit ${sha7}: ${bits.slice(0, 4).join(', ')}.`
-            : `Auto-verified PhysProof commit ${sha7} passed all 14 offline gates cleanly.`,
+            ? `PhysProof commit ${sha7}: ${bits.slice(0, 4).join(', ')}.`
+            : `PhysProof commit ${sha7}: no change in ${compared} compared metrics.`,
           deltas,
           metrics: m,
         };
@@ -414,6 +412,10 @@ export function computeLiveEbMatrix(chronicleDoc, socDoc, rows = [], wasmRef = n
       if (p) allPaths.push(p);
     }
   }
+  if (!baseEb.cells) {
+    // Every module would land in E0 × B0, so nothing is counted.
+    return { counts: {}, rowTotals: {}, colTotals: {}, cellMods: {}, totalModules: allPaths.length || baseEb.total_modules };
+  }
 
   const counts = {};
   const cellMods = {};
@@ -486,13 +488,13 @@ export function computeLiveEbMatrix(chronicleDoc, socDoc, rows = [], wasmRef = n
     const srcCounts = baseEb.counts || {};
     for (const e of E_ROWS_TOP_DOWN) {
       for (const b of B_COLS_LEFT_RIGHT) {
-        counts[e][b] = Number(srcCounts?.[e]?.[b] || 0);
+        counts[e][b] = srcCounts[e]?.[b];
         cellMods[`${e}:${b}`] = Array.isArray(baseCells[`${e}:${b}`]) ? baseCells[`${e}:${b}`].slice() : [];
       }
-      rowTotals[e] = B_COLS_LEFT_RIGHT.reduce((acc, b) => acc + counts[e][b], 0);
+      rowTotals[e] = sumOf(B_COLS_LEFT_RIGHT, (b) => counts[e][b]);
     }
     for (const b of B_COLS_LEFT_RIGHT) {
-      colTotals[b] = E_ROWS_TOP_DOWN.reduce((acc, e) => acc + counts[e][b], 0);
+      colTotals[b] = sumOf(E_ROWS_TOP_DOWN, (e) => counts[e][b]);
     }
     e3Total = rowTotals.E3;
     b3Total = colTotals.B3;
@@ -500,7 +502,7 @@ export function computeLiveEbMatrix(chronicleDoc, socDoc, rows = [], wasmRef = n
 
   for (const k of Object.keys(cellMods)) cellMods[k].sort();
   const dualMods = cellMods['E3:B3'] || [];
-  const totalModules = allPaths.length || Number(baseEb.total_modules || 0);
+  const totalModules = allPaths.length || baseEb.total_modules;
 
   return { counts, rowTotals, colTotals, cellMods, dualMods, totalModules, e3Total, b3Total };
 }
@@ -514,7 +516,8 @@ export function renderHistoryCurves(containerEl, historyDoc, { compact = false, 
   if (!containerEl) return;
   const points = Array.isArray(historyDoc?.points) ? historyDoc.points : [];
   if (!points.length) {
-    containerEl.replaceChildren(domEl('div', 'j-empty', 'No epistemic history snapshots published yet.'));
+    const why = historyDoc ? 'No epistemic history snapshots published yet.' : 'Failed to load /history.json.';
+    containerEl.replaceChildren(domEl('div', 'j-empty', why));
     return;
   }
 
@@ -848,6 +851,7 @@ export async function mountJournalView(rootEl, opts = {}) {
   const milestonesHostEl = rootEl.querySelector('#journal-milestones-host');
   const areasHostEl = rootEl.querySelector('#journal-areas-host');
   const areasPillEl = rootEl.querySelector('#journal-areas-pill');
+  const threadsPillEl = rootEl.querySelector('#journal-threads-pill');
 
   if (statusEl) statusEl.textContent = 'LOADING CHRONICLE…';
 
@@ -857,7 +861,7 @@ export async function mountJournalView(rootEl, opts = {}) {
       .then((r) => (r.ok ? r.json() : null))
       .catch(() => null);
 
-  const [chronicleDoc, historyDoc, socDoc, metaDoc, journalWasm, vizKit] = await Promise.all([
+  const [chronicleDoc, firstHistory, firstSoc, firstMeta, journalWasm, vizKit] = await Promise.all([
     chroniclePromise || fetchJson('/chronicle.json', '/data/chronicle.json'),
     historyPromise || fetchJson('/history.json', '/data/history.json'),
     socDocPromise || fetchJson('/soc.json', '/data/soc.json'),
@@ -865,6 +869,9 @@ export async function mountJournalView(rootEl, opts = {}) {
     ensureJournalWasm(wasm),
     import(assetUrl('./viz_kit.js')).catch(() => null),
   ]);
+  let historyDoc = firstHistory;
+  let socDoc = firstSoc;
+  let metaDoc = firstMeta;
 
   if (vizKit) {
     const hdrIcons = [
@@ -892,14 +899,23 @@ export async function mountJournalView(rootEl, opts = {}) {
   }
 
   const milestones = chronicleDoc.milestones;
-  const openExpeditions = Array.isArray(chronicleDoc.open_expeditions) ? chronicleDoc.open_expeditions : [];
-  const threads = chronicleDoc.vertical_threads || [];
+  const openExpeditions = Array.isArray(chronicleDoc.open_expeditions) ? chronicleDoc.open_expeditions : null;
+  const threads = Array.isArray(chronicleDoc.vertical_threads) ? chronicleDoc.vertical_threads : null;
   let activeMilestoneId = milestones[0]?.id || '';
   let activeExpFilter = 'all';
   let selectedCellKey = 'E3:B3';
   let ebData = computeLiveEbMatrix(chronicleDoc, socDoc, rows, journalWasm);
-  let liveDispatches = [];
-  const autoDispatches = deriveAutoDispatches(chronicleDoc, historyDoc);
+  let liveDispatches = null; // until the live log has been read
+  let autoDispatches = deriveAutoDispatches(chronicleDoc, historyDoc);
+
+  /** Escape hatches in both Lean repositories, as counted by the trust audit in /meta.json. */
+  const escapeHatches = () => {
+    const { physproof, system } = metaDoc?.trust_surface ?? {};
+    return sumOf([physproof, system?.scanned ? system : undefined], (part) => part?.forbidden_total);
+  };
+  /** One metric over the snapshots of /history.json. */
+  const seriesOf = (key) =>
+    (Array.isArray(historyDoc?.points) ? historyDoc.points : []).map((p) => p?.metrics?.[key]).filter(Number.isFinite);
 
   // Floating jump-to-top button inside #journal-view when scrolled down
   if (shellEl && !rootEl.querySelector('.j-top-fab')) {
@@ -933,9 +949,11 @@ export async function mountJournalView(rootEl, opts = {}) {
   }
 
   const headM = chronicleDoc.head?.metrics || milestones[0]?.metrics || {};
-  if (statusEl) {
-    const shaShort = String(chronicleDoc.head?.physproof_sha || milestones[0]?.commits?.physproof || '').slice(0, 8);
-    statusEl.textContent = `HEAD ${shaShort} · ${headM.dual_b3_e3 ?? 2} DUAL B3+E3 · ${headM.e3_modules ?? 70} E3 · ${headM.b3_edges ?? 18} B3 · 0 ESCAPE HATCHES`;
+  function renderStatus() {
+    if (threadsPillEl) threadsPillEl.textContent = `${fig(threads?.length)} THREADS · ${fig(escapeHatches())} ESCAPE HATCHES`;
+    if (!statusEl) return;
+    const shaShort = String(chronicleDoc.head?.physproof_sha || milestones[0]?.commits?.physproof || MISSING).slice(0, 8);
+    statusEl.textContent = `HEAD ${shaShort} · ${fig(headM.dual_b3_e3)} DUAL B3+E3 · ${fig(headM.e3_modules)} E3 · ${fig(headM.b3_edges)} B3 · ${fig(escapeHatches())} ESCAPE HATCHES`;
   }
 
   // Quick anchor navigation strip inside #journal
@@ -961,7 +979,7 @@ export async function mountJournalView(rootEl, opts = {}) {
     if (!ebDetailEl) return;
     const [e, b] = selectedCellKey.split(':');
     const mods = ebData.cellMods[selectedCellKey] || [];
-    const cnt = ebData.counts?.[e]?.[b] ?? mods.length;
+    const cnt = ebData.counts[e]?.[b];
     const isCrown = e === 'E3' && b === 'B3';
 
     const hdr = domEl('div', 'j-cell-hdr');
@@ -974,7 +992,7 @@ export async function mountJournalView(rootEl, opts = {}) {
         'span',
         'j-cell-desc',
         isCrown
-          ? `DOUBLE-GROUNDED CROWN · ${cnt} modules proved down to silicon RTL AND empirical lab witnesses`
+          ? `DOUBLE-GROUNDED CROWN · ${fig(cnt)} modules proved down to silicon RTL AND empirical lab witnesses`
           : `${E_LABELS[e] || e} × ${B_LABELS[b] || b} · ${fmtNum(cnt)} modules`
       )
     );
@@ -996,7 +1014,7 @@ export async function mountJournalView(rootEl, opts = {}) {
 
     const chips = domEl('div', 'j-mod-chips');
     if (mods.length === 0) {
-      chips.appendChild(domEl('span', 'j-muted', '0 modules currently in this verification cell.'));
+      chips.appendChild(domEl('span', 'j-muted', `${fig(cnt)} modules currently in this verification cell.`));
     } else {
       const limit = 18;
       for (const m of mods.slice(0, limit)) {
@@ -1101,14 +1119,13 @@ export async function mountJournalView(rootEl, opts = {}) {
       rl.textContent = E_LABELS[e];
       svg.appendChild(rl);
 
-      const rowTot = ebData.rowTotals?.[e] ?? B_COLS_LEFT_RIGHT.reduce((acc, b) => acc + (ebData.counts?.[e]?.[b] || 0), 0);
       const rt = svgEl('text', {
         x: W - padR + 10,
         y: (yMid + 3).toFixed(1),
         'text-anchor': 'start',
         class: e === 'E3' ? 'j-eb-tot-lbl j-eb-lbl-e3' : 'j-eb-tot-lbl',
       });
-      rt.textContent = `Σ ${fmtNum(rowTot)}`;
+      rt.textContent = `Σ ${fmtNum(ebData.rowTotals[e])}`;
       svg.appendChild(rt);
     }
 
@@ -1125,14 +1142,13 @@ export async function mountJournalView(rootEl, opts = {}) {
       cl.textContent = B_LABELS[b];
       svg.appendChild(cl);
 
-      const colTot = ebData.colTotals?.[b] ?? E_ROWS_TOP_DOWN.reduce((acc, e) => acc + (ebData.counts?.[e]?.[b] || 0), 0);
       const ct = svgEl('text', {
         x: xMid.toFixed(1),
         y: (H - 7).toFixed(1),
         'text-anchor': 'middle',
         class: b === 'B3' ? 'j-eb-tot-lbl j-eb-lbl-b3' : 'j-eb-tot-lbl',
       });
-      ct.textContent = `Σ ${fmtNum(colTot)}`;
+      ct.textContent = `Σ ${fmtNum(ebData.colTotals[b])}`;
       svg.appendChild(ct);
     }
 
@@ -1140,7 +1156,7 @@ export async function mountJournalView(rootEl, opts = {}) {
     for (const e of E_ROWS_TOP_DOWN) {
       for (const b of B_COLS_LEFT_RIGHT) {
         const key = `${e}:${b}`;
-        const cnt = ebData.counts?.[e]?.[b] || 0;
+        const cnt = ebData.counts[e]?.[b];
         const isCrown = e === 'E3' && b === 'B3';
         const isSel = selectedCellKey === key;
         const pos = cellRect(e, b);
@@ -1149,7 +1165,7 @@ export async function mountJournalView(rootEl, opts = {}) {
           role: 'button',
           tabindex: '0',
           'data-cell': key,
-          'aria-label': `Cell ${e} by ${b}: ${cnt} modules`,
+          'aria-label': `Cell ${e} by ${b}: ${fig(cnt)} modules`,
         });
 
         g.appendChild(svgEl('rect', {
@@ -1212,7 +1228,7 @@ export async function mountJournalView(rootEl, opts = {}) {
     const arrowNodes = [];
 
     if (migs.length === 0) {
-      migCallout.textContent = `${ms.short_label}: structural / trust-surface milestone (0 E×B cell coordinate migrations; select Phase 4, Phase 3, Phase 1.5, or Metadata v2 to inspect migration vectors).`;
+      migCallout.textContent = `${ms.short_label}: structural / trust-surface milestone (${fig(ms.eb_migrations?.length)} E×B cell coordinate migrations; select Phase 4, Phase 3, Phase 1.5, or Metadata v2 to inspect migration vectors).`;
     } else {
       migCallout.textContent = `${ms.short_label} Migration Vectors (${migs.length}): hover any arrow or pill to trace exact (E, B) promotions.`;
       // Pre-count overlapping (from->to) pairs so Rust Wasm Bezier router fans arrows cleanly around cell labels
@@ -1349,7 +1365,7 @@ export async function mountJournalView(rootEl, opts = {}) {
         b.append(domEl('span', 'k', k), domEl('span', `v ${cls}`, v));
         kpiRow.appendChild(b);
       };
-      addKpi('DUAL B3+E3', fmtNum(ebData.dualMods.length), 'j-d-crown');
+      addKpi('DUAL B3+E3', fmtNum(ebData.dualMods?.length), 'j-d-crown');
       addKpi('E3 KERNEL', fmtNum(ebData.e3Total), 'c-pure');
       addKpi('B3 SILICON', fmtNum(ebData.b3Total), 'c-sorry');
       addKpi('TOTAL MODS', fmtNum(ebData.totalModules), '');
@@ -1390,13 +1406,17 @@ export async function mountJournalView(rootEl, opts = {}) {
 
   function renderVerticalThreads() {
     if (!threadsHostEl) return;
+    if (!threads) {
+      threadsHostEl.replaceChildren(domEl('div', 'j-empty', 'No proof threads in /chronicle.json.'));
+      return;
+    }
     const grid = domEl('div', 'j-threads-grid');
     for (const th of threads) {
       const card = domEl('article', th.dual_grounded ? 'j-thread-card is-dual' : 'j-thread-card');
       const top = domEl('div', 'j-thread-hdr');
       const badges = domEl('div', 'j-thread-badges');
       badges.append(
-        domEl('span', 'pill pill-muted', `BRIDGE ${th.bridge_num}`),
+        domEl('span', 'pill pill-muted', `BRIDGE ${plain(th.bridge_num)}`),
         domEl('span', 'pill c-pillar', th.pp_tag),
         domEl('span', th.dual_grounded ? 'pill j-pill-crown' : 'pill j-pill-b3', th.tier_badge)
       );
@@ -1452,6 +1472,7 @@ export async function mountJournalView(rootEl, opts = {}) {
     if (!milestonesHostEl) return;
     const frag = document.createDocumentFragment();
     milestones.forEach((m, idx) => {
+      const audit = verdict(m.audit_verdict?.status);
       const isActive = m.id === activeMilestoneId;
       const card = domEl('article', isActive ? 'j-ms-card is-active' : 'j-ms-card');
       card.id = `j-ms-${m.id}`;
@@ -1465,8 +1486,12 @@ export async function mountJournalView(rootEl, opts = {}) {
       phasePill.dataset.tipKey = 'journal.ms_phase';
       tagRow.append(
         phasePill,
-        ...(idx === 0 ? [domEl('span', 'pill j-pill-crown', 'LATEST VERIFIED HEAD')] : []),
-        domEl('span', 'pill c-pure', `✓ ${m.audit_verdict?.status || 'PASS'} · ${m.audit_verdict?.escape_hatches ?? 0} ESCAPE HATCHES`),
+        ...(idx === 0 ? [domEl('span', 'pill j-pill-crown', audit === 'PASS' ? 'LATEST VERIFIED HEAD' : 'LATEST HEAD')] : []),
+        domEl(
+          'span',
+          `pill ${audit === 'PASS' ? 'c-pure' : 'c-sorry'}`,
+          `${audit === 'PASS' ? '✓ ' : ''}${audit} · ${fig(m.audit_verdict?.escape_hatches)} ESCAPE HATCHES`
+        ),
         domEl('span', 'j-ms-date', fmtShortDate(m.date_utc))
       );
       hLeft.append(tagRow, domEl('h3', 'j-ms-title', m.title));
@@ -1613,7 +1638,7 @@ export async function mountJournalView(rootEl, opts = {}) {
           const ah = domEl('div', 'j-audit-item-hdr');
           const sevCls = ac.severity === 'critical' ? 'c-ax' : ac.severity === 'high' ? 'c-sorry' : 'c-live';
           ah.append(
-            domEl('span', `pill ${sevCls}`, `${ac.id} · ${String(ac.severity || 'high').toUpperCase()}`),
+            domEl('span', `pill ${sevCls}`, `${ac.id} · ${String(ac.severity || MISSING).toUpperCase()}`),
             domEl('span', 'j-audit-title', ac.title)
           );
           const rej = domEl('div', 'j-audit-row');
@@ -1660,14 +1685,14 @@ export async function mountJournalView(rootEl, opts = {}) {
       if (!linksRow) linksRow = domEl('div', 'j-ms-links');
       const msReceiptSpec = () => ({
         tier: 'milestone',
-        badge: `${m.short_label || m.id} · ${m.audit_verdict?.status || 'PASS'}`,
+        badge: `${m.short_label || m.id} · ${audit}`,
         title: m.title || m.id,
         subtitle: `${String(m.date_utc || '').slice(0, 10)} · ${m.toolchain || 'Lean 4'} · Worker v${m.worker_rev || ''}`,
         rows: [
-          ['WASM PROOFS', `${fmtNum(m.metrics?.wasm_proofs ?? 0)} verified in browser`],
-          ['LIVE AXIOMS / ND', `${fmtNum(m.metrics?.live_axioms ?? 0)} axioms · ${fmtNum(m.metrics?.native_decide ?? 0)} native_decide`],
-          ['E3 / B3 GROUNDING', `${fmtNum(m.metrics?.e3_modules ?? 0)} E3 mods · ${fmtNum(m.metrics?.b3_edges ?? 0)} B3 edges`],
-          ['HEADLINE / DOSSIER', `${fmtNum(m.metrics?.whole_headlines ?? 0)} headlines · ${fmtNum(m.metrics?.e3_witnesses ?? 0)} witnesses`],
+          ['WASM PROOFS', `${fig(m.metrics?.wasm_proofs)} verified in browser`],
+          ['LIVE AXIOMS / ND', `${fig(m.metrics?.live_axioms)} axioms · ${fig(m.metrics?.native_decide)} native_decide`],
+          ['E3 / B3 GROUNDING', `${fig(m.metrics?.e3_modules)} E3 mods · ${fig(m.metrics?.b3_edges)} B3 edges`],
+          ['HEADLINE / DOSSIER', `${fig(m.metrics?.whole_headlines)} headlines · ${fig(m.metrics?.e3_witnesses)} witnesses`],
         ],
         footer: `PhysProof ${String(m.commits?.physproof || '').slice(0, 10)} · System ${String(m.commits?.physproof_system || '').slice(0, 10)}`,
         url: `https://physproof.thisness.us/#journal/${m.id}`,
@@ -1729,7 +1754,7 @@ export async function mountJournalView(rootEl, opts = {}) {
       st.paths.push(r.path);
     }
     const list = [...byArea.values()].sort((a, b) => b.total - a.total);
-    if (areasPillEl) areasPillEl.textContent = `${list.length} AREAS · ${fmtNum(activeRows?.length || 0)} MODULES`;
+    if (areasPillEl) areasPillEl.textContent = `${fig(list.length || undefined)} AREAS · ${fig(activeRows?.length || undefined)} MODULES`;
     const wrap = domEl('div', 'j-areas-grid');
     for (const st of list) {
       const pct = st.total > 0 ? Math.round((100 * st.pure) / st.total) : 0;
@@ -1768,8 +1793,7 @@ export async function mountJournalView(rootEl, opts = {}) {
     }
     const purePct = projMods > 0 ? ((100 * pureMods) / projMods).toFixed(1) : '—';
     const transPct = projMods > 0 ? ((100 * transPureMods) / projMods).toFixed(1) : '—';
-    const histPts = Array.isArray(historyDoc?.points) ? historyDoc.points.length : 0;
-    const totalCatches = milestones.reduce((a, m) => a + (m.adversarial_audit_catches?.length || 0), 0);
+    const catches = milestones.flatMap((m) => m.adversarial_audit_catches || []);
 
     const kpis = domEl('div', 'j-brief-kpis');
     const addKpi = (k, v, cls, sub, tipKey) => {
@@ -1791,73 +1815,71 @@ export async function mountJournalView(rootEl, opts = {}) {
       'REALITY ANCHORS',
       `${fmtNum(headM.e3_modules ?? ebData.e3Total)} lab · ${fmtNum(headM.b3_edges ?? ebData.b3Total)} chip`,
       'j-d-crown',
-      `${fmtNum(headM.dual_b3_e3 ?? ebData.dualMods.length)} Dual B3+E3 crowns · ${fmtNum(headM.wasm_proofs ?? COUNTS.proofs_total)} nanoda_lib Wasm proofs`,
+      `${fmtNum(headM.dual_b3_e3 ?? ebData.dualMods?.length)} Dual B3+E3 crowns · ${fig(headM.wasm_proofs)} nanoda_lib Wasm proofs`,
       'journal.kpi.anchors'
     );
     addKpi(
       'OPEN PROOF DEBT',
-      `${fmtNum(totalSorrys)} sorry · ${fmtNum(headM.live_axioms ?? 79)} ax`,
+      `${fig(projMods > 0 ? totalSorrys : undefined)} sorry · ${fig(headM.live_axioms)} ax`,
       'c-sorry',
-      `0 forbidden escape hatches · ${totalCatches} shortcuts caught pre-merge`,
+      `${fig(escapeHatches())} forbidden escape hatches · ${catchTally(catches, 'shortcuts caught pre-merge')}`,
       'journal.kpi.debt'
     );
     addKpi(
       'JOURNAL CADENCE',
-      `${fmtNum(histPts)} snapshots · ${milestones.length} phases`,
+      `${fig(historyDoc?.points?.length)} snapshots · ${milestones.length} phases`,
       'c-live',
-      `${autoDispatches.length} CI auto-checkpoints · ${liveDispatches.length} live dispatches`,
+      `${autoDispatches.length} CI auto-checkpoints · ${fig(liveDispatches?.length)} live dispatches`,
       'journal.kpi.cadence'
     );
 
     const briefNodes = [kpis];
     if (vizKit) {
-      const hPts = Array.isArray(historyDoc?.points) ? historyDoc.points : [];
-      const seriesOf = (key) => hPts.map((p) => p?.metrics?.[key]).filter((v) => typeof v === 'number' && Number.isFinite(v));
-      const firstOf = (key, fallback) => {
-        const s = seriesOf(key);
-        return s.length ? s[0] : fallback;
+      // Each goal compares the head with the first snapshot in the history.
+      const goalOf = (key) => {
+        const now = headM[key];
+        const [first] = seriesOf(key);
+        return { now, first, retired: percentOf(first - now, first) };
       };
-      const curNd = headM.native_decide ?? 0;
-      const baseNd = Math.max(1, firstOf('native_decide', 32));
-      const curUnh = headM.unused_physics_hyp ?? 7;
-      const baseUnh = Math.max(1, firstOf('unused_physics_hyp', 58));
-      const curAx = headM.live_axioms ?? 72;
-      const baseAx = Math.max(1, firstOf('live_axioms', 91));
-      const curDos = headM.deep_dossiers ?? 1819;
-      const totalModDenom = Math.max(curDos, projMods || ebData.totalModules || 1825);
-      const curWasm = headM.wasm_proofs ?? COUNTS.proofs_total;
-      const baseWasm = Math.max(1, firstOf('wasm_proofs', 26));
-      const curDual = headM.dual_b3_e3 ?? ebData.dualMods.length;
+      const step = ({ first, now }) => `${fig(first)}→${fig(now)}`;
+      const change = ({ first, now }) => fig(now - first, (n) => (n > 0 ? `+${fmtNum(n)}` : fmtNum(n)));
+      const nd = goalOf('native_decide');
+      const unused = goalOf('unused_physics_hyp');
+      const axioms = goalOf('live_axioms');
+      const dossiers = goalOf('deep_dossiers');
+      const proofs = goalOf('wasm_proofs');
+      const dual = goalOf('dual_b3_e3');
+      const b3 = headM.b3_edges ?? ebData.b3Total;
       const goals = [
         {
           icon: 'audit',
           label: 'ZERO NATIVE_DECIDE',
-          valueText: `${curNd} / ${baseNd}`,
-          subText: `${curNd === 0 ? '100% discharged' : `${curNd} left`} · 0 hooks`,
-          deltaText: `${baseNd}→${curNd}`,
-          pct: Math.round(((baseNd - curNd) / baseNd) * 100),
-          tone: curNd === 0 ? 'pure' : 'sorry',
+          valueText: `${fig(nd.now)} / ${fig(nd.first)}`,
+          subText: `${nd.now === 0 ? '100% discharged' : `${fig(nd.now)} left`} · ${fig(escapeHatches())} hooks`,
+          deltaText: step(nd),
+          pct: nd.retired,
+          tone: nd.now === 0 ? 'pure' : 'sorry',
           sparkValues: seriesOf('native_decide'),
           tipKey: 'journal.kpi.debt',
         },
         {
           icon: 'goal',
           label: 'UNUSED PHYS HYPS → 0',
-          valueText: `${curUnh} left`,
-          subText: `${(((baseUnh - curUnh) / baseUnh) * 100).toFixed(1)}% retired from ${baseUnh}`,
-          deltaText: `-${baseUnh - curUnh}`,
-          pct: Math.round(((baseUnh - curUnh) / baseUnh) * 100),
-          tone: curUnh <= 10 ? 'pure' : 'sorry',
+          valueText: `${fig(unused.now)} left`,
+          subText: `${fig(unused.retired, fixed(1, '%'))} retired from ${fig(unused.first)}`,
+          deltaText: change(unused),
+          pct: unused.retired,
+          tone: unused.now <= 10 ? 'pure' : 'sorry',
           sparkValues: seriesOf('unused_physics_hyp'),
           tipKey: 'journal.kpi.debt',
         },
         {
           icon: 'frontier',
           label: 'LIVE AXIOM BURNDOWN',
-          valueText: `${curAx} live`,
-          subText: `-${baseAx - curAx} retired · ${headM.vendored_axioms ?? 0} vendored`,
-          deltaText: `-${(((baseAx - curAx) / baseAx) * 100).toFixed(1)}%`,
-          pct: Math.max(12, Math.round(((baseAx - curAx) / baseAx) * 100)),
+          valueText: `${fig(axioms.now)} live`,
+          subText: `${fig(axioms.first - axioms.now)} retired · ${fig(headM.vendored_axioms)} vendored`,
+          deltaText: fig(-axioms.retired, fixed(1, '%')),
+          pct: axioms.retired,
           tone: 'live',
           sparkValues: seriesOf('live_axioms'),
           tipKey: 'journal.kpi.debt',
@@ -1865,10 +1887,10 @@ export async function mountJournalView(rootEl, opts = {}) {
         {
           icon: 'journal',
           label: 'DEEP DOSSIER v3',
-          valueText: `${fmtNum(curDos)} / ${fmtNum(totalModDenom)}`,
-          subText: `${((curDos / totalModDenom) * 100).toFixed(1)}% corpus coverage`,
-          deltaText: `0→${fmtNum(curDos)}`,
-          pct: Math.min(100, Math.round((curDos / totalModDenom) * 100)),
+          valueText: `${fig(dossiers.now)} / ${fig(ebData.totalModules)}`,
+          subText: `${fig(percentOf(dossiers.now, ebData.totalModules), fixed(1, '%'))} corpus coverage`,
+          deltaText: step(dossiers),
+          pct: percentOf(dossiers.now, ebData.totalModules),
           tone: 'pure',
           sparkValues: seriesOf('deep_dossiers'),
           tipKey: 'journal.kpi.physics',
@@ -1876,10 +1898,9 @@ export async function mountJournalView(rootEl, opts = {}) {
         {
           icon: 'verify',
           label: 'NANODA WASM PROOFS',
-          valueText: `${fmtNum(curWasm)} live`,
-          subText: `${(curWasm / baseWasm).toFixed(2)}× growth from ${baseWasm}`,
-          deltaText: `+${curWasm - baseWasm}`,
-          pct: 100,
+          valueText: `${fig(proofs.now)} live`,
+          subText: `${fig(proofs.now / proofs.first, fixed(2, '×'))} growth from ${fig(proofs.first)}`,
+          deltaText: change(proofs),
           tone: 'neon',
           sparkValues: seriesOf('wasm_proofs'),
           tipKey: 'journal.kpi.anchors',
@@ -1887,10 +1908,10 @@ export async function mountJournalView(rootEl, opts = {}) {
         {
           icon: 'soc',
           label: 'DUAL B3+E3 CROWNS',
-          valueText: `${fmtNum(curDual)} dual`,
-          subText: `${fmtNum(headM.b3_edges ?? ebData.b3Total)} B3 chip · ${fmtNum(headM.e3_modules ?? ebData.e3Total)} E3 lab`,
-          deltaText: `0→${curDual}`,
-          pct: Math.min(100, Math.round((curDual / Math.max(1, headM.b3_edges ?? 18)) * 100)),
+          valueText: `${fig(dual.now)} dual`,
+          subText: `${fig(b3)} B3 chip · ${fig(headM.e3_modules ?? ebData.e3Total)} E3 lab`,
+          deltaText: step(dual),
+          pct: percentOf(dual.now, b3),
           tone: 'pillar',
           sparkValues: seriesOf('dual_b3_e3'),
           tipKey: 'journal.kpi.anchors',
@@ -1901,20 +1922,20 @@ export async function mountJournalView(rootEl, opts = {}) {
       const sc = metaDoc?.scope_counts;
       if (sc && typeof sc === 'object') {
         const segs = [
-          { key: 'whole', label: 'Whole Theorem', value: sc.whole || 0, tone: 'pure' },
-          { key: 'more_general', label: 'More General', value: sc.more_general || 0, tone: 'neon' },
-          { key: 'clauses', label: 'Named Clauses', value: sc.clauses || 0, tone: 'live' },
-          { key: 'special_case', label: 'Special Case', value: sc.special_case || 0, tone: 'pillar' },
-          { key: 'conditional_on', label: 'Conditional', value: sc.conditional_on || 0, tone: 'sorry' },
-          { key: 'toy_model', label: 'Toy Model', value: sc.toy_model || 0, tone: 'ax' },
-        ].filter((s) => s.value > 0);
-        const totalSc = segs.reduce((a, s) => a + s.value, 0);
-        if (totalSc > 0) {
+          { key: 'whole', label: 'Whole Theorem', value: sc.whole, tone: 'pure' },
+          { key: 'more_general', label: 'More General', value: sc.more_general, tone: 'neon' },
+          { key: 'clauses', label: 'Named Clauses', value: sc.clauses, tone: 'live' },
+          { key: 'special_case', label: 'Special Case', value: sc.special_case, tone: 'pillar' },
+          { key: 'conditional_on', label: 'Conditional', value: sc.conditional_on, tone: 'sorry' },
+          { key: 'toy_model', label: 'Toy Model', value: sc.toy_model, tone: 'ax' },
+        ].filter((s) => s.value !== 0);
+        const totalSc = sumOf(segs, (s) => s.value);
+        if (totalSc !== 0) {
           briefNodes.push(
             vizKit.buildStackedBar({
               title: 'HONEST SCOPE LEDGER GRADUATION (ZERO OVERCLAIMING)',
               icon: 'council',
-              rightBadge: `${totalSc} GRADED CLAIMS`,
+              rightBadge: `${fig(totalSc)} GRADED CLAIMS`,
               rightTone: 'pure',
               segments: segs,
               compact: true,
@@ -1930,9 +1951,9 @@ export async function mountJournalView(rootEl, opts = {}) {
   let showAllDispatches = false;
   function renderDispatches() {
     if (!dispatchesHostEl) return;
-    const merged = [...liveDispatches, ...autoDispatches];
+    const merged = [...(liveDispatches || []), ...autoDispatches];
     if (dispatchesPillEl) {
-      dispatchesPillEl.textContent = `${liveDispatches.length} LIVE · ${autoDispatches.length} AUTO-CI`;
+      dispatchesPillEl.textContent = `${fig(liveDispatches?.length)} LIVE · ${autoDispatches.length} AUTO-CI`;
     }
     const togBtn = rootEl.querySelector('#journal-dispatches-toggle');
     if (togBtn) {
@@ -2014,7 +2035,8 @@ export async function mountJournalView(rootEl, opts = {}) {
     }
     const ft = computeFrontierTargets(activeRows, ebData);
     if (frontierPillEl) {
-      frontierPillEl.textContent = `${ft.topSorrys.length} UNBLOCKS · ${ft.nearCrowns.length} NEAR-CROWN · ${ft.deepPure.length} KEYSTONES`;
+      const known = (list) => fig(activeRows?.length ? list.length : undefined);
+      frontierPillEl.textContent = `${known(ft.topSorrys)} UNBLOCKS · ${ft.nearCrowns.length} NEAR-CROWN · ${known(ft.deepPure)} KEYSTONES`;
     }
     const grid = domEl('div', 'j-front-grid');
 
@@ -2072,7 +2094,7 @@ export async function mountJournalView(rootEl, opts = {}) {
         'c-sorry',
         'Non-permanent open proof holes whose closure unblocks the largest downstream physics subtrees.',
         ft.topSorrys,
-        (m) => mkModRow(m.path, [[`↓${m.blast || 0}`, 'c-live'], [`${m.sorrys} sorry`, 'c-sorry']], m.desc)
+        (m) => mkModRow(m.path, [[`↓${fig(m.blast)}`, 'c-live'], [`${m.sorrys} sorry`, 'c-sorry']], m.desc)
       ),
       makeCol(
         'ONE STEP FROM DUAL CROWN',
@@ -2088,7 +2110,7 @@ export async function mountJournalView(rootEl, opts = {}) {
         'c-pure',
         'Deepest dependency chains in PhysProof standing today with zero sorrys and zero custom axioms.',
         ft.deepPure,
-        (m) => mkModRow(m.path, [[`L${m.depth || 0}`, 'c-pure'], [`${m.theorems || 0} thm`, 'pill-muted']], m.desc)
+        (m) => mkModRow(m.path, [[`L${fig(m.depth)}`, 'c-pure'], [`${fig(m.theorems)} thm`, 'pill-muted']], m.desc)
       )
     );
     frontierHostEl.replaceChildren(grid);
@@ -2111,7 +2133,7 @@ export async function mountJournalView(rootEl, opts = {}) {
       const phPill = domEl('span', 'pill pill-muted', ac.phase);
       phPill.dataset.tipKey = 'journal.ms_phase';
       hdr.append(
-        domEl('span', `pill ${sevCls}`, `${ac.id} · ${String(ac.severity || 'high').toUpperCase()}`),
+        domEl('span', `pill ${sevCls}`, `${ac.id} · ${String(ac.severity || MISSING).toUpperCase()}`),
         phPill
       );
       if (ac.module) {
@@ -2135,6 +2157,11 @@ export async function mountJournalView(rootEl, opts = {}) {
 
   function renderExpeditions() {
     if (!expeditionsHostEl) return;
+    if (!openExpeditions) {
+      if (expeditionsPillEl) expeditionsPillEl.textContent = `${MISSING} OPEN`;
+      expeditionsHostEl.replaceChildren(domEl('div', 'j-empty', 'No expeditions in /chronicle.json.'));
+      return;
+    }
     const activeCnt = openExpeditions.filter((e) => e.status === 'active').length;
     const nextCnt = openExpeditions.filter((e) => e.status === 'next').length;
     const gatedCnt = openExpeditions.filter((e) => e.status === 'gated' || e.status === 'council').length;
@@ -2191,14 +2218,15 @@ export async function mountJournalView(rootEl, opts = {}) {
         progRow.dataset.tipKey = 'journal.exp_progress';
         const progBar = domEl('progress', `j-area-prog${progInfo.pct >= 80 ? ' is-pure' : ''}`);
         progBar.max = 100;
-        progBar.value = progInfo.pct;
+        progBar.value = progInfo.pct ?? 0;
         progBar.setAttribute('aria-label', `${ex.title || ex.id} completion ${progInfo.label}`);
         const progMeta = domEl('div', 'j-exp-prog-meta');
         progMeta.append(
           domEl('span', 'j-exp-prog-k', 'PROGRESS'),
           domEl('span', progInfo.pct >= 80 ? 'c-pure' : 'c-live', progInfo.label)
         );
-        progRow.append(progMeta, progBar);
+        progRow.append(progMeta);
+        if (progInfo.pct !== undefined) progRow.append(progBar);
         const doneRow = domEl('div', 'j-exp-row is-done');
         doneRow.append(domEl('span', 'j-exp-k c-pure', 'SHIPPED'), document.createTextNode(ex.done || ''));
         const remRow = domEl('div', 'j-exp-row is-rem');
@@ -2277,16 +2305,10 @@ export async function mountJournalView(rootEl, opts = {}) {
     });
   }
 
-  renderBrief(rows);
-  renderDispatches();
-  renderExpeditions();
-  renderFrontier(rows);
-  renderEbMatrix();
-  renderCellDetail();
-  renderHistoryCurves(historyHostEl, historyDoc, { compact: false, wasm: journalWasm });
-
   // Milestone Velocity & Step-Delta Waterfall below the normalized health curves
-  if (vizKit && historyHostEl && Array.isArray(historyDoc?.points) && historyDoc.points.length >= 2) {
+  function renderHistory() {
+    renderHistoryCurves(historyHostEl, historyDoc, { compact: false, wasm: journalWasm });
+    if (!vizKit || !historyHostEl || !(historyDoc?.points?.length >= 2)) return;
     const deltaHost = domEl('div', 'j-delta-waterfall');
     const DELTA_METRICS = [
       { key: 'wasm_proofs', label: '+Δ WASM', title: 'Browser nanoda_lib Wasm Closures', downIsGood: false },
@@ -2303,7 +2325,7 @@ export async function mountJournalView(rootEl, opts = {}) {
       let prev = null;
       for (let i = 0; i < pts.length; i++) {
         const cur = pts[i]?.metrics?.[mCfg.key];
-        const d = typeof cur === 'number' && typeof prev === 'number' ? cur - prev : 0;
+        const d = typeof cur === 'number' && typeof prev === 'number' ? cur - prev : undefined;
         if (typeof cur === 'number') prev = cur;
         if (i === 0) continue;
         const isGood = mCfg.downIsGood ? d < 0 : d > 0;
@@ -2315,7 +2337,7 @@ export async function mountJournalView(rootEl, opts = {}) {
           readoutVal: `${d > 0 ? '+' : ''}${fmtNum(d)} (now ${cur ?? '—'})`,
           detail: mCfg.title,
           tone: isGood ? 'pure' : isBad ? 'ax' : 'muted',
-          highlight: d !== 0,
+          highlight: Boolean(d),
         });
       }
       const chart = vizKit.buildBarHistogram({
@@ -2338,6 +2360,20 @@ export async function mountJournalView(rootEl, opts = {}) {
     renderDeltaWaterfall();
     historyHostEl.appendChild(deltaHost);
   }
+
+  /** Everything that takes a figure from the matrix, the history or the trust audit. */
+  function renderFigures(activeRows = rows) {
+    renderStatus();
+    renderBrief(activeRows);
+    renderFrontier(activeRows);
+    renderEbMatrix();
+    renderCellDetail();
+  }
+
+  renderFigures();
+  renderDispatches();
+  renderExpeditions();
+  renderHistory();
   renderVerticalThreads();
   renderAuditHall();
   renderMilestones();
@@ -2355,17 +2391,34 @@ export async function mountJournalView(rootEl, opts = {}) {
           if (dp) parsed.push(dp);
           if (parsed.length >= 4) break;
         }
-        if (parsed.length) {
-          liveDispatches = parsed;
-          renderDispatches();
-        }
+        if (!doc) return;
+        liveDispatches = parsed;
+        renderDispatches();
+        renderBrief(rows);
       })
       .catch(() => {});
   }
 
+  /** A file that could not be read is asked for again when the view reopens. */
+  async function reloadMissing() {
+    if (historyDoc && socDoc && metaDoc) return;
+    [historyDoc, socDoc, metaDoc] = await Promise.all([
+      historyDoc || fetchJson('/history.json', '/data/history.json'),
+      socDoc || fetchJson('/soc.json', '/data/soc.json'),
+      metaDoc || fetchJson('/meta.json', '/data/meta.json'),
+    ]);
+    ebData = computeLiveEbMatrix(chronicleDoc, socDoc, rows, journalWasm);
+    autoDispatches = deriveAutoDispatches(chronicleDoc, historyDoc);
+    renderFigures();
+    renderDispatches();
+    renderHistory();
+  }
+  window.addEventListener('ppl:view-change', (ev) => {
+    if (ev.detail?.view === 'journal') reloadMissing();
+  });
+
   return {
     chronicleDoc,
-    historyDoc,
     focusMilestone(msId = milestones[0]?.id) {
       if (msId) setActiveMilestone(msId, true);
     },
@@ -2374,11 +2427,9 @@ export async function mountJournalView(rootEl, opts = {}) {
     },
     refreshSoc(nextSocDoc, nextRows) {
       const effRows = nextRows || rows;
-      ebData = computeLiveEbMatrix(chronicleDoc, nextSocDoc || socDoc, effRows, journalWasm);
-      renderBrief(effRows);
-      renderFrontier(effRows);
-      renderEbMatrix();
-      renderCellDetail();
+      socDoc = nextSocDoc || socDoc;
+      ebData = computeLiveEbMatrix(chronicleDoc, socDoc, effRows, journalWasm);
+      renderFigures(effRows);
       renderAreaCoverage(effRows);
     },
   };
