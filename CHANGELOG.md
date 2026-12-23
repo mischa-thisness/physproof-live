@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed (`v0.19.36` — Every Script, Style Sheet and Wasm File With the Version Number)
+- **New Asset Version (`package.json`, `src/worker.ts`, `src/agent_interop.ts` — 2026-12-23):** `ASSET_REV` is `0.19.36` (`/__edge_root_v170`), so returning visitors load all changed scripts at once. This is the first release where that includes the 29 files that the site used to request without the version. The new number is required here: `app.js` and `index_toolbar.js` changed together, and with an old `app.js` next to the new `index_toolbar.js` the search stops with an error.
+
 ### Fixed (Every Script, Style Sheet and Wasm File Is Requested With the Version Number)
 - **No Old Files After a Release (`src/ssr_hydrate.ts`, `crates/physproof-edge/src/lib.rs`, `src/edge.wasm`, 14 scripts in `public/`, `scripts/sync_copy_counts.py` — 2026-12-23):** Browsers keep these files for at least a day under their address. 29 of them were requested without the version (`?v=`), so after a release returning visitors mixed old and new files.
   - The Worker now adds the version to every script and style sheet that the start page names. Before, it did so only for `app.js` and `app.css`. `pre_route.js` passes its own version on to the 16 style sheets of the views, so they carry it now too.
