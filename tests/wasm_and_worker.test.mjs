@@ -2511,7 +2511,8 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   // 1. Compiled chronicle.json & history.json schema + invariants
   assert.equal(chronicleDoc.schema, 'ppl-chronicle-v1');
   assert.ok(Array.isArray(chronicleDoc.milestones) && chronicleDoc.milestones.length >= 6, 'chronicle.json must have >= 6 milestones');
-  assert.equal(chronicleDoc.milestones[0].id, 'two-wightman-definitions-corrected', 'Latest milestone must be two-wightman-definitions-corrected');
+  assert.equal(chronicleDoc.milestones[0].id, 'pp0260-deterministic-neural-pcc-gate', 'Latest milestone must be pp0260-deterministic-neural-pcc-gate');
+  assert.ok(chronicleDoc.milestones.some((m) => m.id === 'two-wightman-definitions-corrected'), 'two-wightman-definitions-corrected must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'physproof-bench-wave2-arena'), 'physproof-bench-wave2-arena must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'quantum-magic-polytopes-cic0-farkas'), 'quantum-magic-polytopes-cic0-farkas must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'physproof-bench-wave1-arena'), 'physproof-bench-wave1-arena must remain in chronicle milestones');
@@ -2549,7 +2550,7 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
       gapChronicleMs.adversarial_audit_catches.length >= 3,
     'Phase 4 must document >= 3 transparent pre-merge adversarial_audit_catches'
   );
-  assert.equal(chronicleDoc.vertical_threads.length, 4, 'chronicle.json must define 4 vertical L6->L0 proof threads');
+  assert.equal(chronicleDoc.vertical_threads.length, 5, 'chronicle.json must define 5 vertical L6->L0 proof threads');
   assert.ok(
     Array.isArray(chronicleDoc.open_expeditions) && chronicleDoc.open_expeditions.length >= 10,
     'chronicle.json must expose >= 10 open_expeditions synced with GitHub Project #3'
@@ -2560,8 +2561,8 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   );
   assert.deepEqual(
     chronicleDoc.vertical_threads.map((t) => t.pp_tag),
-    ['PP-0027', 'PP-0028', 'PP-0029', 'PP-0248'],
-    'Vertical L6->L0 proof threads must cover PP-0027, PP-0028, PP-0029, PP-0248'
+    ['PP-0027', 'PP-0028', 'PP-0029', 'PP-0248', 'PP-0260'],
+    'Vertical L6->L0 proof threads must cover PP-0027, PP-0028, PP-0029, PP-0248, PP-0260'
   );
   assert.equal(
     chronicleDoc.eb_matrix.total_modules,

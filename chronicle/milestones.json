@@ -25,6 +25,162 @@
   },
   "milestones": [
     {
+      "id": "pp0260-deterministic-neural-pcc-gate",
+      "short_label": "PP-0260 · <2.5k-SLOC PCC Gate",
+      "date_utc": "2026-12-23T10:30:00Z",
+      "title": "PP-0260: Deterministic Neural Compute, <2,500-SLOC PCC Gate, Q4.11 MAC Silicon & Verified ROM #9",
+      "summary": "Delivered Vertical Full-Stack Proof Thread PP-0260 across all four repositories: split the compiled #![no_std] #![forbid(unsafe_code)] Stage-0 PCC verifier core in physproof-system/metal/tcb/ below 2,500 SLOC (2,433/<2,500 SLOC) with constant-time PCA1 Wegman-Carter F_{2^61-1} MAC + optional Ed25519 authentication; proved three pure-CIC_0 (0 axioms, 0 Quot, 0 sorry) Layer 1-4 modules (Q411MacTile SOC-015 with 0-ULP split-K associativity and 4 CONTROL-verified mutants, PccWireGate0 + Verified ROM #9 printing PCC_REJ_GATE_OK under locked PMP, and Q411PcbmCompiler0 translation validation); proved pure-CIC_0 SimplexEnvelope0 (Q20 Picard-Taylor inter-sample tubes & two-regime target-ball safety with non-vacuous 6D quadrotor witnesses) in PhysProof; added zero-dep dual-controller emitter + 8 guard mutants (238/238 killed) + 2 MM0 co-anchors in physproof-forge; and shipped strictly lazy (+0 B cold boot, wasm_cores=14) live Wasm demos in #engine, #control, #os, #soc, and #journal with 131/131 3-kernel quorum (nanoda_lib + con-ron + con-leche) and 100/100 active chaos red-team trajectories blocked.",
+      "commits": {
+        "physproof": "c19011b7",
+        "physproof_system": "f467692",
+        "physproof_live": "efaee80"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.32",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Blind 3-mode /lean-audit (Gemini Neon XHigh) passed 3/3 unanimously on Pass 2 after Pass 1 caught and drove 4 mathematical repairs in SimplexEnvelope0 (coupling uNn/uFb through deltaV, two-regime target-ball invariance compatible with V >= 0 + quadrotorWitnessVSeq_nonneg, rational sub-step inter-sample coupling, and epsOdeMarginNat_mul_ge). Stock Lean v4.37.0 built green across all 10 RootGates linters (0 errors, 0 hygiene violations across 1,827 files), all 4 new pure-CIC_0 closures cleared nanoda_lib (proves_target=true, changed_builtins=[]), con-ron --verified, and con-leche --verified (131/131 total quorum), physproof-forge killed 238/238 guard mutants, and 100/100 active chaos trajectories failed closed.",
+        "escape_hatches": 0,
+        "print_axioms": "All 4 new PP-0260 closures (simplex_envelope0_cic0, soc_q411_mac_tile_cic0, leanos_pcc_wire_gate_cic0, leanos_q411_pcbm_compiler_cic0): [] (strictly zero axioms, 0 Quot, 0 opaque)."
+      },
+      "metrics": {
+        "dual_b3_e3": 5,
+        "b3_edges": 19,
+        "e3_modules": 92,
+        "e3_witnesses": 2691,
+        "whole_headlines": 65,
+        "deep_dossiers": 1871,
+        "live_axioms": 67,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 131
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 1,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 1,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 4
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.NeuralControl.SimplexEnvelope0"
+        ],
+        "b3_promoted": [
+          "PhysProof.Foundations.NeuralControl.SimplexEnvelope0"
+        ],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry",
+          "PhysProof.Validation.HeadlineScopeLedger"
+        ]
+      },
+      "pp_tags": [
+        "PP-0260"
+      ],
+      "rtl_blocks": [
+        "pp_q411_mac_tile"
+      ],
+      "eb_migrations": [
+        {
+          "module": "PhysProof.Foundations.NeuralControl.SimplexEnvelope0",
+          "from_e": "E0",
+          "to_e": "E0",
+          "from_b": "B0",
+          "to_b": "B3",
+          "note": "Verified pure-CIC_0 SimplexEnvelope0 (PP-0260) B3 proof-to-silicon bridge into SOC-015 Q411MacTile and Verified ROM #9."
+        }
+      ],
+      "adversarial_audit_catches": [
+        {
+          "id": "PP0260-AUDIT-01",
+          "title": "Ghost Controller Binders Decoupled from Plant Dynamics",
+          "module": "PhysProof.Foundations.NeuralControl.SimplexEnvelope0",
+          "severity": "critical",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Pass 1 passed uNn and uFb as standalone integer binders while branching on precomputed deltaVNn/deltaVFb constants, making the single-step contraction theorem independent of which control value simplexControl0 actually returned.",
+          "kernel_fix": "Introduced explicit plant coupling deltaV : Int -> Int and simplexStepControl0 so simplex_single_step_contraction_universal proves decay directly on deltaV (simplexStepControl0 vCur uNn uFb deltaV p)."
+        },
+        {
+          "id": "PP0260-AUDIT-02",
+          "title": "Infinite-Horizon Additive Lyapunov Decay Inconsistent with V >= 0",
+          "module": "PhysProof.Foundations.NeuralControl.SimplexEnvelope0",
+          "severity": "critical",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Requiring strict additive contraction V(k+1) <= V(k) - rho for all k : Nat with rho > 0 forces V(k) < 0 after finitely many ticks, rendering an infinite-horizon non-negative Lyapunov premise vacuously unsatisfiable.",
+          "kernel_fix": "Refactored simplex_multistep_target_ball_invariance into a two-regime target-ball trap (outer decay into vTarget = 65536 + forward invariance inside vTarget) and proved constructive non-vacuity via quadrotorWitnessVSeq_nonneg and simplex_multistep_premises_satisfiable_quadrotor6d."
+        },
+        {
+          "id": "PP0260-AUDIT-03",
+          "title": "Uncoupled Inter-Sample Envelope & Missing Ceiling-Division Soundness Lemma",
+          "module": "PhysProof.Foundations.NeuralControl.SimplexEnvelope0",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Pass 1 stated an abstract inter-sample hypothesis without linking the rational ZOH sub-step tNum <= tDen to deltaVzoh <= 0 or proving ceiling rounding never under-approximates the exact Picard-Taylor remainder.",
+          "kernel_fix": "Proved epsOdeMarginNat_mul_ge and tightened picard_taylor_intersample_tube_sound with explicit rational sub-step 0 <= tNum <= tDen actively forcing linear interpolation decay plus epsOdeMargin."
+        },
+        {
+          "id": "PP0260-AUDIT-04",
+          "title": "Live Chrome E2E Caught Worker Module Mode & Forged Nat.add Closure Framing",
+          "module": "PhysProof.Foundations.NeuralControl.SimplexEnvelope0",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Unit tests alone did not catch that neural_gate_ui.js spawned kernel_worker.js without { type: 'module' } or that Preset #5's initial NDJSON header lacked Lean's githash before reaching kernel.wasm's arithmetic gate.",
+          "kernel_fix": "Fixed module Worker instantiation and embedded the canonical zero-axiom Nat.add := 0 forgery closure so Chrome (:9223) executes kernel.wasm live and catches changed_builtins=[Nat.add] -> proves_target=false in 56 ms at CLS 0.0002."
+        }
+      ],
+      "links": [
+        {
+          "kind": "verify",
+          "label": "Verify SimplexEnvelope0 pure-CIC_0 closure (PP-0260)",
+          "target": "simplex_envelope0_cic0"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Q411MacTile pure-CIC_0 closure (SOC-015)",
+          "target": "soc_q411_mac_tile_cic0"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify PccWireGate0 pure-CIC_0 closure (ROM #9)",
+          "target": "leanos_pcc_wire_gate_cic0"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Q411PcbmCompiler0 translation validator",
+          "target": "leanos_q411_pcbm_compiler_cic0"
+        },
+        {
+          "kind": "soc",
+          "label": "Inspect SOC-015 pp_q411_mac_tile in #soc",
+          "target": "pp_q411_mac_tile"
+        },
+        {
+          "kind": "os",
+          "label": "Run Verified ROM #9 (pcc_wire_gate) in #os",
+          "target": "pcc_wire_gate"
+        },
+        {
+          "kind": "article",
+          "repo": "system",
+          "label": "DR-20261223-C00A PCC Deterministic Neural Compute",
+          "target": "docs/research/DR-20261223-C00A_pcc_deterministic_neural_compute.md"
+        }
+      ]
+    },
+    {
       "id": "two-wightman-definitions-corrected",
       "short_label": "Two wrong definitions",
       "date_utc": "2026-12-23T09:43:00Z",
@@ -6157,6 +6313,55 @@
           "detail": "140 decls · 37.5 KiB gz · 46.5 ms 1T nanoda_lib (0 axioms, 0 Quot, 0 opaque) -> 5,692 SKY130A cells",
           "jump_kind": "verify",
           "jump_target": "hardware_mdl_erasure_cic0"
+        }
+      ]
+    },
+    {
+      "id": "bridge-5-neural-pcc-gate",
+      "bridge_num": 5,
+      "pp_tag": "PP-0260",
+      "title": "SimplexEnvelope0 → PccWireGate0 → Q411MacTile (SOC-015)",
+      "tier_badge": "PURE CIC₀ + B3",
+      "dual_grounded": false,
+      "theory_module": "PhysProof.Foundations.NeuralControl.SimplexEnvelope0",
+      "bridge_module": "PhysProof.Foundations.NeuralControl.SimplexEnvelope0",
+      "rtl_block": "pp_q411_mac_tile",
+      "proof_key": "simplex_envelope0_cic0",
+      "layers": [
+        {
+          "layer": "L6",
+          "label": "SimplexEnvelope0 (PP-0260 · pure CIC₀)",
+          "detail": "Q20 Picard-Taylor inter-sample tube + two-regime target-ball invariance + non-vacuous 6D quadrotor witness",
+          "jump_kind": "module",
+          "jump_target": "PhysProof.Foundations.NeuralControl.SimplexEnvelope0"
+        },
+        {
+          "layer": "L5",
+          "label": "3-Kernel Quorum (nanoda_lib + con-ron + con-leche)",
+          "detail": "502 decls · 262.8 KiB gz · 0 axioms · 0 Quot · catches forged Nat.add := 0 via arithmetic gate",
+          "jump_kind": "verify",
+          "jump_target": "simplex_envelope0_cic0"
+        },
+        {
+          "layer": "L4",
+          "label": "Stage-0 Verifier (<2,500 SLOC) & PccWireGate0 (ROM #9)",
+          "detail": "2,433/<2,500 SLOC #![no_std] #![forbid(unsafe_code)] · PCA1 WC-P61 MAC · ROM #9 PCC_REJ_GATE_OK",
+          "jump_kind": "riscv",
+          "jump_target": null
+        },
+        {
+          "layer": "L2",
+          "label": "Q411MacTile (SOC-015 · pp_q411_mac_tile)",
+          "detail": "0-ULP split-K=1..8 associativity · 38 ECP5 cells (1 MULT18X18D) · 15/15 RTL + 6/6 CMOS mutants killed",
+          "jump_kind": "soc",
+          "jump_target": "pp_q411_mac_tile"
+        },
+        {
+          "layer": "L0",
+          "label": "Hardware Isolation & Physical TCB (SOC-008)",
+          "detail": "SOC-012 constant-time 4-cycle MAC (early_exit_en=0) · locked PMP (0x9b9d1818) · analog EM/DPA explicit TCB",
+          "jump_kind": "verify",
+          "jump_target": "soc_q411_mac_tile_cic0"
         }
       ]
     }

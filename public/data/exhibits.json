@@ -99,8 +99,8 @@
           "repo": "physproof",
           "path": "CHANGELOG.md",
           "label": "PhysProof CHANGELOG.md (C4)",
-          "url": "/?src=CHANGELOG.md&repo=physproof&line=283",
-          "line": 283,
+          "url": "/?src=CHANGELOG.md&repo=physproof&line=298",
+          "line": 298,
           "kind": "md"
         }
       ],
@@ -212,8 +212,8 @@
           "repo": "system",
           "path": "silicon/scripts/soc_loop.py",
           "label": "silicon/scripts/soc_loop.py",
-          "url": "/?src=silicon/scripts/soc_loop.py&repo=system&line=302",
-          "line": 302
+          "url": "/?src=silicon/scripts/soc_loop.py&repo=system&line=311",
+          "line": 311
         },
         {
           "repo": "system",
@@ -239,8 +239,8 @@
             "elapsed_s": 0.253,
             "diagnostic": "error: unsolved goals",
             "file": "silicon/PhysProofSoC/Mutants/Mutant01_DropPmpLockLatch.lean",
-            "line": 24,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant01_DropPmpLockLatch.lean&repo=system&line=24"
+            "line": 33,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant01_DropPmpLockLatch.lean&repo=system&line=33"
           },
           {
             "num": "02",
@@ -252,8 +252,8 @@
             "elapsed_s": 0.33,
             "diagnostic": "error: unsolved goals",
             "file": "silicon/PhysProofSoC/Mutants/Mutant02_VaultCeLeakInUmode.lean",
-            "line": 32,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant02_VaultCeLeakInUmode.lean&repo=system&line=32"
+            "line": 41,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant02_VaultCeLeakInUmode.lean&repo=system&line=41"
           },
           {
             "num": "03",
@@ -265,8 +265,8 @@
             "elapsed_s": 0.304,
             "diagnostic": "error: unsolved goals",
             "file": "silicon/PhysProofSoC/Mutants/Mutant03_UnmaskedVaultRdata.lean",
-            "line": 31,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant03_UnmaskedVaultRdata.lean&repo=system&line=31"
+            "line": 39,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant03_UnmaskedVaultRdata.lean&repo=system&line=39"
           },
           {
             "num": "04",
@@ -278,8 +278,8 @@
             "elapsed_s": 0.246,
             "diagnostic": "error: unsolved goals",
             "file": "silicon/PhysProofSoC/Mutants/Mutant04_SkipVaultZeroize.lean",
-            "line": 24,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant04_SkipVaultZeroize.lean&repo=system&line=24"
+            "line": 32,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant04_SkipVaultZeroize.lean&repo=system&line=32"
           },
           {
             "num": "05",
@@ -291,8 +291,8 @@
             "elapsed_s": 0.185,
             "diagnostic": "error: Tactic `decide` proved that the proposition",
             "file": "silicon/PhysProofSoC/Mutants/Mutant05_BrokenP61Fold.lean",
-            "line": 21,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant05_BrokenP61Fold.lean&repo=system&line=21"
+            "line": 27,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant05_BrokenP61Fold.lean&repo=system&line=27"
           },
           {
             "num": "06",
@@ -304,8 +304,8 @@
             "elapsed_s": 0.235,
             "diagnostic": "error: Tactic `decide` proved that the proposition",
             "file": "silicon/PhysProofSoC/Mutants/Mutant06_WxAllowDataExec.lean",
-            "line": 20,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant06_WxAllowDataExec.lean&repo=system&line=20"
+            "line": 38,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant06_WxAllowDataExec.lean&repo=system&line=38"
           },
           {
             "num": "07",
@@ -317,8 +317,8 @@
             "elapsed_s": 0.235,
             "diagnostic": "error: Tactic `decide` proved that the proposition",
             "file": "silicon/PhysProofSoC/Mutants/Mutant07_DropPmpHighLockLatch.lean",
-            "line": 32,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant07_DropPmpHighLockLatch.lean&repo=system&line=32"
+            "line": 38,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant07_DropPmpHighLockLatch.lean&repo=system&line=38"
           },
           {
             "num": "08",
@@ -330,8 +330,8 @@
             "elapsed_s": 0.284,
             "diagnostic": "error: Tactic `decide` proved that the proposition",
             "file": "silicon/PhysProofSoC/Mutants/Mutant08_Sv39BypassVaultPmpCheck.lean",
-            "line": 66,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant08_Sv39BypassVaultPmpCheck.lean&repo=system&line=66"
+            "line": 79,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant08_Sv39BypassVaultPmpCheck.lean&repo=system&line=79"
           },
           {
             "num": "09",
@@ -343,8 +343,8 @@
             "elapsed_s": 0.367,
             "diagnostic": "error: unsolved goals",
             "file": "silicon/PhysProofSoC/Mutants/Mutant09_CustomZeroizeAllowedInUmode.lean",
-            "line": 45,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant09_CustomZeroizeAllowedInUmode.lean&repo=system&line=45"
+            "line": 53,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant09_CustomZeroizeAllowedInUmode.lean&repo=system&line=53"
           },
           {
             "num": "10",
@@ -356,8 +356,8 @@
             "elapsed_s": 0.289,
             "diagnostic": "error: Tactic `decide` proved that the proposition",
             "file": "silicon/PhysProofSoC/Mutants/Mutant10_RtlCtEarlyExitMul.lean",
-            "line": 17,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant10_RtlCtEarlyExitMul.lean&repo=system&line=17"
+            "line": 23,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant10_RtlCtEarlyExitMul.lean&repo=system&line=23"
           },
           {
             "num": "11",
@@ -369,8 +369,8 @@
             "elapsed_s": 0.367,
             "diagnostic": "error: unsolved goals",
             "file": "silicon/PhysProofSoC/Mutants/Mutant11_RtlIrEarlyExitMul.lean",
-            "line": 39,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant11_RtlIrEarlyExitMul.lean&repo=system&line=39"
+            "line": 57,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant11_RtlIrEarlyExitMul.lean&repo=system&line=57"
           },
           {
             "num": "12",
@@ -382,21 +382,21 @@
             "elapsed_s": 0.42,
             "diagnostic": "error: tactic decide failed (SOC-015 i16 truncation refuted)",
             "file": "silicon/PhysProofSoC/Mutants/Mutant12_Q411TruncateToI16.lean",
-            "line": 16,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant12_Q411TruncateToI16.lean&repo=system&line=16"
+            "line": 22,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant12_Q411TruncateToI16.lean&repo=system&line=22"
           },
           {
             "num": "13",
             "id": "Mutant13_Q411SkipSaturation",
             "title": "Drop Output Saturation Clamp on `Q4.11` MAC Tile",
-            "flaw": "drops `satQ411` clamp on the finalized `Q4.11` output (`finalizeUnsatMutant`), allowing overflowed outputs outside `[-32768, 32767]`.",
+            "flaw": "drops `satQ411` clamp on the finalized `Q4.11` output (`edivFloor2048`), allowing overflowed outputs outside `[-32768, 32767]`.",
             "rejected_theorem": "mutant13_unsat_stays_in_q411_range",
             "killed_by_lean": true,
             "elapsed_s": 0.39,
             "diagnostic": "error: tactic decide failed (SOC-015 dropped saturation refuted)",
             "file": "silicon/PhysProofSoC/Mutants/Mutant13_Q411SkipSaturation.lean",
-            "line": 15,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant13_Q411SkipSaturation.lean&repo=system&line=15"
+            "line": 21,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant13_Q411SkipSaturation.lean&repo=system&line=21"
           },
           {
             "num": "14",
@@ -408,8 +408,8 @@
             "elapsed_s": 0.41,
             "diagnostic": "error: tactic decide failed (SOC-015 early-exit timing leak refuted)",
             "file": "silicon/PhysProofSoC/Mutants/Mutant14_Q411EarlyExitZeroWeight.lean",
-            "line": 39,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant14_Q411EarlyExitZeroWeight.lean&repo=system&line=39"
+            "line": 56,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant14_Q411EarlyExitZeroWeight.lean&repo=system&line=56"
           },
           {
             "num": "15",
@@ -421,8 +421,8 @@
             "elapsed_s": 0.4,
             "diagnostic": "error: tactic decide failed (SOC-015 non-assoc split-K rounding refuted)",
             "file": "silicon/PhysProofSoC/Mutants/Mutant15_Q411SplitKNonAssocRound.lean",
-            "line": 16,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant15_Q411SplitKNonAssocRound.lean&repo=system&line=16"
+            "line": 26,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant15_Q411SplitKNonAssocRound.lean&repo=system&line=26"
           }
         ]
       }
@@ -439,8 +439,8 @@
           "repo": "system",
           "path": "metal/tcb/vm-isa-rv64/src/stage0_vcg.rs",
           "label": "stage0_vcg.rs (PR-0b)",
-          "url": "/?src=metal/tcb/vm-isa-rv64/src/stage0_vcg.rs&repo=system&line=269",
-          "line": 269
+          "url": "/?src=metal/tcb/vm-isa-rv64/src/stage0_vcg.rs&repo=system&line=392",
+          "line": 392
         },
         {
           "repo": "system",
@@ -456,7 +456,7 @@
         "fix_summary": "PR-0b separates unsigned Lbu (RegBounds { lo: 0, hi: 0xFF }) from signed Lb (RegBounds::top()) in stage0_vcg.rs, forcing any unguarded address derived from Lb to fail closed.",
         "lbu_bounds": "RegBounds { lo: 0, hi: 0xFF }",
         "lb_bounds": "RegBounds::top()",
-        "vcg_line": 269,
+        "vcg_line": 392,
         "test_name": "pr0b_stage0_vcg_adversarial_negative_controls_fail_closed",
         "test_line": 608,
         "expected_error": "Stage0VcgError::UnauthorizedMemoryWindow",

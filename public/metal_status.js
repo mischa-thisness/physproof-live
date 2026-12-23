@@ -82,10 +82,8 @@ export function summarizeMetalStatus(doc) {
     ISA_IDS.every((id) => isas[id]) &&
     Object.values(isas).every(({ pcbmBytes, ...texts }) => Number.isFinite(pcbmBytes) && Object.values(texts).every(isText)) &&
     [doc.commit_sha_short, ...[metric, gates, gateReasons].flatMap(Object.values)].every(isText);
-  const stage0TcbSloc = Number.isFinite(doc.metrics?.stage0_tcb_verifier_sloc) ? doc.metrics.stage0_tcb_verifier_sloc : null;
-  const stage0TcbCeiling = Number.isFinite(doc.metrics?.stage0_tcb_sloc_ceiling) ? doc.metrics.stage0_tcb_sloc_ceiling : 2500;
   return complete
-    ? { ...numbers, smtDay: smt.day, walkDay: walk.day, commit: doc.commit_sha_short, isas, metric, gates, gateReasons, stage0TcbSloc, stage0TcbCeiling }
+    ? { ...numbers, smtDay: smt.day, walkDay: walk.day, commit: doc.commit_sha_short, isas, metric, gates, gateReasons }
     : null;
 }
 
@@ -93,8 +91,11 @@ export function summarizeMetalStatus(doc) {
 export async function loadMetalStatus() {
   try {
     const res = await fetch('/metal-status.json', { credentials: 'same-origin' });
-    const figures = res.ok ? summarizeMetalStatus(await res.json()) : null;
-    return figures && { ...figures, live: res.headers.get('X-Corpus-Source') === 'r2' };
+    const raw = res.ok ? await res.json() : null;
+    const figures = raw ? summarizeMetalStatus(raw) : null;
+    const stage0TcbSloc = Number.isFinite(raw?.metrics?.stage0_tcb_verifier_sloc) ? raw.metrics.stage0_tcb_verifier_sloc : null;
+    const stage0TcbCeiling = Number.isFinite(raw?.metrics?.stage0_tcb_sloc_ceiling) ? raw.metrics.stage0_tcb_sloc_ceiling : null;
+    return figures && { ...figures, stage0TcbSloc, stage0TcbCeiling, live: res.headers.get('X-Corpus-Source') === 'r2' };
   } catch (_) {
     return null;
   }
