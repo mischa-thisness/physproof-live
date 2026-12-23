@@ -82,8 +82,10 @@ export function summarizeMetalStatus(doc) {
     ISA_IDS.every((id) => isas[id]) &&
     Object.values(isas).every(({ pcbmBytes, ...texts }) => Number.isFinite(pcbmBytes) && Object.values(texts).every(isText)) &&
     [doc.commit_sha_short, ...[metric, gates, gateReasons].flatMap(Object.values)].every(isText);
+  const stage0TcbSloc = Number.isFinite(doc.metrics?.stage0_tcb_verifier_sloc) ? doc.metrics.stage0_tcb_verifier_sloc : null;
+  const stage0TcbCeiling = Number.isFinite(doc.metrics?.stage0_tcb_sloc_ceiling) ? doc.metrics.stage0_tcb_sloc_ceiling : 2500;
   return complete
-    ? { ...numbers, smtDay: smt.day, walkDay: walk.day, commit: doc.commit_sha_short, isas, metric, gates, gateReasons }
+    ? { ...numbers, smtDay: smt.day, walkDay: walk.day, commit: doc.commit_sha_short, isas, metric, gates, gateReasons, stage0TcbSloc, stage0TcbCeiling }
     : null;
 }
 

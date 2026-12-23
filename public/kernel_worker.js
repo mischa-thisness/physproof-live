@@ -39,26 +39,41 @@ async function gunzipBytes(gzBuf) {
 let verifyQueue = Promise.resolve();
 
 async function runVerifyJob(ev) {
-  const { id, url, targetDecl } = ev.data || {};
+  const { id, url, targetDecl, rawBytes: directRawBytes } = ev.data || {};
   const tStart = performance.now();
   try {
     self.postMessage({ id, type: 'stage', stage: 'fetching_wasm_and_proof' });
-    const [mod, proofRes] = await Promise.all([getWasmModule(), fetch(url)]);
-    if (!proofRes.ok) throw new Error(`Failed to fetch proof ${url} (HTTP ${proofRes.status})`);
-    const gzBuf = await proofRes.arrayBuffer();
-    const tFetch = performance.now();
+    let mod;
+    let rawBytes;
+    let gzByteLen = 0;
+    let tFetch;
+    let tDecomp;
+    if (directRawBytes instanceof Uint8Array && directRawBytes.byteLength > 0) {
+      mod = await getWasmModule();
+      rawBytes = directRawBytes;
+      gzByteLen = directRawBytes.byteLength;
+      tFetch = performance.now();
+      tDecomp = tFetch;
+    } else {
+      const [loadedMod, proofRes] = await Promise.all([getWasmModule(), fetch(url)]);
+      mod = loadedMod;
+      if (!proofRes.ok) throw new Error(`Failed to fetch proof ${url} (HTTP ${proofRes.status})`);
+      const gzBuf = await proofRes.arrayBuffer();
+      gzByteLen = gzBuf.byteLength;
+      tFetch = performance.now();
 
-    self.postMessage({
-      id,
-      type: 'stage',
-      stage: 'decompressing',
-      gzBytes: gzBuf.byteLength,
-      fetchMs: +(tFetch - tStart).toFixed(1),
-    });
+      self.postMessage({
+        id,
+        type: 'stage',
+        stage: 'decompressing',
+        gzBytes: gzByteLen,
+        fetchMs: +(tFetch - tStart).toFixed(1),
+      });
 
-    const isGzip = new URL(url, self.location.origin).pathname.endsWith('.gz');
-    const rawBytes = isGzip ? await gunzipBytes(gzBuf) : new Uint8Array(gzBuf);
-    const tDecomp = performance.now();
+      const isGzip = new URL(url, self.location.origin).pathname.endsWith('.gz');
+      rawBytes = isGzip ? await gunzipBytes(gzBuf) : new Uint8Array(gzBuf);
+      tDecomp = performance.now();
+    }
 
     self.postMessage({
       id,
@@ -117,7 +132,7 @@ async function runVerifyJob(ev) {
         decompressMs: +(tDecomp - tFetch).toFixed(1),
         verifyMs: +(tCheck1 - tCheck0).toFixed(1),
         totalMs: +(tCheck1 - tStart).toFixed(1),
-        gzBytes: gzBuf.byteLength,
+        gzBytes: gzByteLen,
         rawBytes: rawBytes.byteLength,
       },
     });

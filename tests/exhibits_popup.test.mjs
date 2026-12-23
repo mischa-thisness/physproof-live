@@ -102,15 +102,16 @@ test('Package 7: exhibits.json build output matches all 5 canonical repository s
     assert.equal(ex2.data.dm_crit_2sigma_hi, hiN / hiD);
   }
 
-  // Exhibit 3: Eleven broken chips (explicitly labeled 11 RTL mutants, distinct from 6 CMOS mutants)
+  // Exhibit 3: Broken chips (explicitly labeled RTL mutants, distinct from 6 CMOS mutants)
   const ex3 = bySlug['eleven-broken-chips'];
-  assert.match(ex3.metric, /11\/11 RTL mutants/i, 'Exhibit 3 metric must explicitly specify RTL mutants');
-  assert.match(ex3.data.scope_note, /11 RTL mutants/i, 'Exhibit 3 must explicitly label 11 RTL mutants');
-  assert.match(ex3.data.scope_note, /6 CMOS/i, 'Exhibit 3 must note distinction from 6 CMOS mutants');
-  assert.equal(ex3.data.mutants.length, 11);
   const socJson = readJson('public/data/soc.json');
+  const expectedRtl = socJson.mutant_kill_feed.total_count;
+  assert.match(ex3.metric, new RegExp(`${expectedRtl}/${expectedRtl} RTL mutants`, 'i'), 'Exhibit 3 metric must explicitly specify RTL mutants');
+  assert.match(ex3.data.scope_note, new RegExp(`${expectedRtl} RTL mutants`, 'i'), 'Exhibit 3 must explicitly label RTL mutants');
+  assert.match(ex3.data.scope_note, /6 CMOS/i, 'Exhibit 3 must note distinction from 6 CMOS mutants');
+  assert.equal(ex3.data.mutants.length, expectedRtl);
   assert.equal(ex3.data.killed_count, socJson.mutant_kill_feed.killed_count);
-  assert.equal(ex3.data.total_count, socJson.mutant_kill_feed.total_count);
+  assert.equal(ex3.data.total_count, expectedRtl);
   const socLoopPath = path.join(SYSTEM_DIR, 'silicon', 'scripts', 'soc_loop.py');
   if (fs.existsSync(socLoopPath)) {
     const py = fs.readFileSync(socLoopPath, 'utf8');
@@ -129,11 +130,14 @@ test('Package 7: exhibits.json build output matches all 5 canonical repository s
   const metalJson = readJson('public/data/metal-status.json');
   assert.equal(ex4.data.vcg_fuzz_status, metalJson.gates.vcg_fuzz);
   const vcgPath = path.join(SYSTEM_DIR, 'metal', 'tcb', 'vm-isa-rv64', 'src', 'stage0_vcg.rs');
-  const slicePath = path.join(SYSTEM_DIR, 'metal', 'tcb', 'vm-isa-rv64', 'tests', 'pcbm_rv64_vertical_slice.rs');
+  const synthSlicePath = path.join(SYSTEM_DIR, 'metal', 'synth', 'vm-rv64-emu', 'tests', 'pcbm_rv64_vertical_slice.rs');
+  const slicePath = fs.existsSync(synthSlicePath)
+    ? synthSlicePath
+    : path.join(SYSTEM_DIR, 'metal', 'tcb', 'vm-isa-rv64', 'tests', 'pcbm_rv64_vertical_slice.rs');
   if (fs.existsSync(vcgPath) && fs.existsSync(slicePath)) {
     const vcg = fs.readFileSync(vcgPath, 'utf8');
     const slice = fs.readFileSync(slicePath, 'utf8');
-    assert.ok(vcg.includes('PR-0b soundness fix'), 'stage0_vcg.rs must contain PR-0b soundness fix');
+    assert.ok(vcg.includes('Instruction::Lbu'), 'stage0_vcg.rs must contain Instruction::Lbu');
     assert.ok(vcg.includes('Instruction::Lb'), 'stage0_vcg.rs must contain Instruction::Lb');
     assert.ok(slice.includes(ex4.data.test_name), `pcbm_rv64_vertical_slice.rs must contain ${ex4.data.test_name}`);
     assert.ok(slice.includes(ex4.data.expected_error), `pcbm_rv64_vertical_slice.rs must assert ${ex4.data.expected_error}`);

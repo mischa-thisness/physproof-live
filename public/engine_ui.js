@@ -1447,6 +1447,8 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
   let wsRetryTimer = null;
   let phase2SimCtrl = null;
   const phase2SimHost = el('div', 'eng-phase2-host');
+  let neuralGateCtrl = null;
+  const neuralGateHost = el('div', 'eng-neural-gate-host');
 
   async function initLazySubmodules() {
     if (typeof document === 'undefined') return;
@@ -1460,6 +1462,16 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       .then((mod) => {
         state.vizKit = mod;
         render();
+      })
+      .catch(() => {});
+    import(assetUrl('./neural_gate_ui.js'))
+      .then((mod) => {
+        if (wsClosedByDestroy || !mod?.mountNeuralGateWorkbench) return;
+        neuralGateCtrl = mod.mountNeuralGateWorkbench(neuralGateHost, {
+          getLratWasm: () => state.lratWasm?.exports || null,
+          getMetalStatus: () => state.metal,
+          onVerifyProof: opts.onVerifyProof,
+        });
       })
       .catch(() => {});
     import(assetUrl('./phase2_sim.js'))
@@ -1500,6 +1512,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       state.lratWasm = instance;
       state.lratWasmBytes = buf.byteLength;
       state.lratWasmStatus = 'ready';
+      neuralGateCtrl?.refresh?.();
     } catch {
       state.lratWasmStatus = 'unavailable';
     }
@@ -3293,6 +3306,10 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     // 4. Interactive Pure-CIC_0 Proved Function Workbench (PhysProofSoC.Lrat0)
     rootEl.append(buildProvedFunctionWorkbenchCard());
 
+    // 4A. Strictly Lazy PP-0260 Deterministic Neural Compute & <2,500-SLOC PCC Gate Workbench
+    rootEl.append(neuralGateHost);
+    neuralGateCtrl?.refresh?.();
+
     // 4B. Live Phase-2 Q4.11 .pcbm Interactive Physics & Disturbance Simulator (persistent host)
     rootEl.append(phase2SimHost);
 
@@ -3754,6 +3771,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       wsClosedByDestroy = true;
       if (wsRetryTimer) clearTimeout(wsRetryTimer);
       if (engineWs) { try { engineWs.close(); } catch {} engineWs = null; }
+      if (neuralGateCtrl?.destroy) neuralGateCtrl.destroy();
       if (phase2SimCtrl?.destroy) phase2SimCtrl.destroy();
     },
   };

@@ -5,7 +5,7 @@
   "proofs": [
     {
       "key": "grid_exists_flip",
-      "tier": "PhysProof · Tier 1 (<1s)",
+      "tier": "PhysProof \u00b7 Tier 1 (<1s)",
       "module": "PhysProof.Targets.GridIsoperimetry.Core",
       "decl": "PhysProof.GridAreaLaw.exists_flip",
       "summary": "Discrete intermediate-value theorem on open grids underlying area-law boundary entropy bounds.",
@@ -16,7 +16,7 @@
     },
     {
       "key": "it_from_bit_gap",
-      "tier": "PhysProof · Tier 2",
+      "tier": "PhysProof \u00b7 Tier 2",
       "module": "PhysProof.Foundations.ItFromBit.GapCorrectness",
       "decl": "PhysProof.gapDetectorDirect_eq_hasGap",
       "summary": "Wheeler It-from-Bit gap detector soundness & equivalence theorem [100% pure-kernel, 0 native_decide, 1,875 cone decls, 273.7 ms in nanoda_lib Wasm].",
@@ -27,7 +27,7 @@
     },
     {
       "key": "digital_bootstrap",
-      "tier": "PhysProof · Tier 2",
+      "tier": "PhysProof \u00b7 Tier 2",
       "module": "PhysProof.Targets.DigitalPhysicsBootstrap",
       "decl": "PhysProof.kernel_simulable_by_bf",
       "summary": "Digital Physics Bootstrap: kernel dynamics simulated cleanly by a minimal BF automaton.",
@@ -38,7 +38,7 @@
     },
     {
       "key": "hensen2015_e4",
-      "tier": "PhysProof · E4 Raw-Data (<200ms)",
+      "tier": "PhysProof \u00b7 E4 Raw-Data (<200ms)",
       "module": "PhysProof.Validation.RawData.MicroKernel",
       "decl": "PhysProof.Validation.RawData.MicroKernel.hensen2015_e4_certificate",
       "summary": "Track 3 E4 Hensen 2015 loophole-free Bell certificate on the 8 published arXiv:1508.05949 Fig. 4a counts: exact 4,560-bit biased Elkouss-Wehner p <= 0.039175, setting-conditional DyadicLBInt Ville W_245 >= 5.2367 (p <= 0.1910), CHSH S > 2, and 4 negative controls [Tier-0 Pure CIC_0: 768 cone decls, 0 axioms, 0 quots, 0 opaques, 162.9 ms in nanoda_lib Wasm].",
@@ -50,10 +50,10 @@
     },
     {
       "key": "symplectic_stormer_verlet",
-      "tier": "PhysProof · Track 5A (<500ms)",
+      "tier": "PhysProof \u00b7 Track 5A (<500ms)",
       "module": "PhysProof.Physics.Classical.Symplectic.KernelClosures",
       "decl": "PhysProof.Symplectic.KernelClosures.stormerVerlet_symplectic_kernel",
-      "summary": "Pure-kernel Störmer-Verlet (kick-drift-kick) canonical 2-form symplecticity closure (PP-0030 companion) [Tier-0 Pure CIC_0: 341 cone decls, 0 axioms, 0 quots, 0 opaques, 28.9 ms in nanoda_lib Wasm].",
+      "summary": "Pure-kernel St\u00f6rmer-Verlet (kick-drift-kick) canonical 2-form symplecticity closure (PP-0030 companion) [Tier-0 Pure CIC_0: 341 cone decls, 0 axioms, 0 quots, 0 opaques, 28.9 ms in nanoda_lib Wasm].",
       "url": "/proof-symplectic_stormer_verlet.ndjson.gz",
       "gz_bytes": 154057,
       "raw_bytes": 961900,
@@ -62,10 +62,10 @@
     },
     {
       "key": "symplectic_verlet_shadow",
-      "tier": "PhysProof · Track 5A (<500ms)",
+      "tier": "PhysProof \u00b7 Track 5A (<500ms)",
       "module": "PhysProof.Physics.Classical.Symplectic.KernelClosures",
       "decl": "PhysProof.Symplectic.KernelClosures.verletHO_shadow_iterate_kernel",
-      "summary": "Exact closed-form modified (shadow) Hamiltonian invariance for harmonic Störmer-Verlet across all k ∈ ℕ (PP-0032 companion) [Tier-0 Pure CIC_0: 329 cone decls, 0 axioms, 0 quots, 0 opaques, 27.4 ms in nanoda_lib Wasm].",
+      "summary": "Exact closed-form modified (shadow) Hamiltonian invariance for harmonic St\u00f6rmer-Verlet across all k \u2208 \u2115 (PP-0032 companion) [Tier-0 Pure CIC_0: 329 cone decls, 0 axioms, 0 quots, 0 opaques, 27.4 ms in nanoda_lib Wasm].",
       "url": "/proof-symplectic_verlet_shadow.ndjson.gz",
       "gz_bytes": 156919,
       "raw_bytes": 978275,
@@ -74,7 +74,7 @@
     },
     {
       "key": "symplectic_yoshida_3stage",
-      "tier": "PhysProof · Track 5A (<500ms)",
+      "tier": "PhysProof \u00b7 Track 5A (<500ms)",
       "module": "PhysProof.Physics.Classical.Symplectic.KernelClosures",
       "decl": "PhysProof.Symplectic.KernelClosures.yoshida3Stage_symplectic_kernel",
       "summary": "Yoshida 3-stage symmetric Verlet composition canonical symplecticity closure (PP-0031 companion) [Tier-0 Pure CIC_0: 342 cone decls, 0 axioms, 0 quots, 0 opaques, 27.8 ms in nanoda_lib Wasm].",
@@ -86,7 +86,7 @@
     },
     {
       "key": "symplectic_cayley_midpoint",
-      "tier": "PhysProof · Track 5A (<500ms)",
+      "tier": "PhysProof \u00b7 Track 5A (<500ms)",
       "module": "PhysProof.Physics.Classical.Symplectic.KernelClosures",
       "decl": "PhysProof.Symplectic.KernelClosures.cayley_midpoint_det_eq_kernel",
       "summary": "Implicit midpoint / Cayley transform numerator-denominator determinant identity (PP-0140 companion) [Tier-0 Pure CIC_0: 293 cone decls, 0 axioms, 0 quots, 0 opaques, 21.2 ms in nanoda_lib Wasm].",
@@ -98,7 +98,7 @@
     },
     {
       "key": "symplectic_discrete_noether",
-      "tier": "PhysProof · Track 5A (<200ms)",
+      "tier": "PhysProof \u00b7 Track 5A (<200ms)",
       "module": "PhysProof.Physics.Classical.Symplectic.KernelClosures",
       "decl": "PhysProof.Symplectic.KernelClosures.discrete_noether_telescoping_kernel",
       "summary": "Discrete Noether telescoping momentum conservation under DEL + L_d symmetry (PP-0033 companion) [Tier-0 Pure CIC_0: 257 cone decls, 0 axioms, 0 quots, 0 opaques, 18.1 ms in nanoda_lib Wasm].",
@@ -110,10 +110,10 @@
     },
     {
       "key": "symplectic_ctrl_euler_blowup",
-      "tier": "PhysProof · 5A Neg Control",
+      "tier": "PhysProof \u00b7 5A Neg Control",
       "module": "PhysProof.Physics.Classical.Symplectic.KernelClosures",
       "decl": "PhysProof.Symplectic.KernelClosures.explicitEulerHO_energy_iterate_kernel",
-      "summary": "Negative Control 1: Explicit Euler exact geometric energy blowup H_k = (1 + h²ω²)^k H_0 (PP-0142 companion) [Tier-0 Pure CIC_0: 406 cone decls, 0 axioms, 0 quots, 0 opaques, 32.5 ms in nanoda_lib Wasm].",
+      "summary": "Negative Control 1: Explicit Euler exact geometric energy blowup H_k = (1 + h\u00b2\u03c9\u00b2)^k H_0 (PP-0142 companion) [Tier-0 Pure CIC_0: 406 cone decls, 0 axioms, 0 quots, 0 opaques, 32.5 ms in nanoda_lib Wasm].",
       "url": "/proof-symplectic_ctrl_euler_blowup.ndjson.gz",
       "gz_bytes": 174057,
       "raw_bytes": 1093780,
@@ -122,7 +122,7 @@
     },
     {
       "key": "symplectic_ctrl_rk4_nonsymp",
-      "tier": "PhysProof · 5A Neg Control",
+      "tier": "PhysProof \u00b7 5A Neg Control",
       "module": "PhysProof.Physics.Classical.Symplectic.KernelClosures",
       "decl": "PhysProof.Symplectic.KernelClosures.rk4_non_symplectic_witness_kernel",
       "summary": "Negative Control 2: Classical RK4 non-symplecticity witness (569/576 < 1, 0 axioms, ~5ms) (PP-0143 companion).",
@@ -134,7 +134,7 @@
     },
     {
       "key": "symplectic_ctrl_adaptive_h",
-      "tier": "PhysProof · 5A Neg Control",
+      "tier": "PhysProof \u00b7 5A Neg Control",
       "module": "PhysProof.Physics.Classical.Symplectic.KernelClosures",
       "decl": "PhysProof.Symplectic.KernelClosures.adaptive_step_breaks_symplectic_kernel",
       "summary": "Negative Control 3: State-dependent adaptive-h(q) Verlet breaks symplecticity (det = 9/4 != 1, 0 axioms, ~7ms) (PP-0144 companion).",
@@ -146,7 +146,7 @@
     },
     {
       "key": "neural_duffing_leaf_spot",
-      "tier": "PhysProof · 5B Plane 2 (<70ms)",
+      "tier": "PhysProof \u00b7 5B Plane 2 (<70ms)",
       "module": "PhysProof.Targets.NeuralControl.DuffingCert.Spec",
       "decl": "PhysProof.NeuralControl.DuffingCert.duffing_leaf_spot_check",
       "summary": "Two-Plane Plane 2 spot-check (1/592 cells, <70ms, 0 axioms) for verified Q4.11 width-8 ReLU ZOH Duffing practical stability (PP-0034).",
@@ -158,7 +158,7 @@
     },
     {
       "key": "neural_duffing_1lsb_tamper",
-      "tier": "PhysProof · 5B Neg Control",
+      "tier": "PhysProof \u00b7 5B Neg Control",
       "module": "PhysProof.Targets.NeuralControl.DuffingCert.Spec",
       "decl": "PhysProof.NeuralControl.DuffingCert.duffing_1lsb_tamper_rejected",
       "summary": "Track 5B Negative Control: perturbing Q4.11 outBias by -1/2048 (1 LSB) fails checkLeafPath on tightest leaf (0 axioms, ~70ms) (PP-0148).",
@@ -170,7 +170,7 @@
     },
     {
       "key": "neural_duffing_passive_fail",
-      "tier": "PhysProof · 5B Neg Control",
+      "tier": "PhysProof \u00b7 5B Neg Control",
       "module": "PhysProof.Targets.NeuralControl.DuffingCert.Spec",
       "decl": "PhysProof.NeuralControl.DuffingCert.duffing_passive_u0_rejected",
       "summary": "Track 5B Negative Control: removing Q4.11 ReLU controller (passive u = 0) fails Lyapunov decrease on exact same cell (0 axioms, ~45ms) (PP-0149).",
@@ -182,7 +182,7 @@
     },
     {
       "key": "neural_duffing_whole_tree",
-      "tier": "PhysProof · 5B Full 592 (Desktop)",
+      "tier": "PhysProof \u00b7 5B Full 592 (Desktop)",
       "module": "PhysProof.Targets.NeuralControl.DuffingCert.Assembly",
       "decl": "PhysProof.NeuralControl.DuffingCert.duffing_cert_tree_ok",
       "summary": "Whole-domain 592-cell gap-free CROWN BaB certificate across 16 zero-Mathlib shards (133 KB gz, axioms=[propext], ~1.13 GiB Wasm32 RAM / ~18s desktop; use Plane 2 leaf spot-check on mobile) (PP-0147) [Tier-0 Pure CIC_0: 476 cone decls, 0 axioms, 0 quots, 0 opaques, 18135.3 ms in nanoda_lib Wasm].",
@@ -194,10 +194,10 @@
     },
     {
       "key": "alpha_crown_beats_chord",
-      "tier": "PhysProof · 5B α-CROWN (<50ms)",
+      "tier": "PhysProof \u00b7 5B \u03b1-CROWN (<50ms)",
       "module": "PhysProof.Targets.NeuralControl.KernelReplay.AlphaCrown",
       "decl": "PhysProof.NeuralControl.KernelReplay.alpha_zero_slope_beats_symmetric_chord_lower",
-      "summary": "Zero-Mathlib asymmetric α-CROWN lower bound (α=0) strictly beats symmetric chord relaxation on crossing unit interval (0 axioms, 370 decls, ~43ms; real soundness in PP-0156).",
+      "summary": "Zero-Mathlib asymmetric \u03b1-CROWN lower bound (\u03b1=0) strictly beats symmetric chord relaxation on crossing unit interval (0 axioms, 370 decls, ~43ms; real soundness in PP-0156).",
       "url": "/proof-alpha_crown_beats_chord.ndjson.gz",
       "gz_bytes": 92332,
       "raw_bytes": 591880,
@@ -206,10 +206,10 @@
     },
     {
       "key": "alpha_crown_wide_secant_ctrl",
-      "tier": "PhysProof · 5B α-CROWN Ctrl",
+      "tier": "PhysProof \u00b7 5B \u03b1-CROWN Ctrl",
       "module": "PhysProof.Targets.NeuralControl.KernelReplay.AlphaCrown",
       "decl": "PhysProof.NeuralControl.KernelReplay.alpha_wide_interval_upper_sound_regression",
-      "summary": "Zero-Mathlib asymmetric α-CROWN wide-interval y ∈ [-1, 10] upper-secant soundness regression guard locking sharp lamSlack = ceil(hi/qScale) (0 axioms, 362 decls, ~21ms).",
+      "summary": "Zero-Mathlib asymmetric \u03b1-CROWN wide-interval y \u2208 [-1, 10] upper-secant soundness regression guard locking sharp lamSlack = ceil(hi/qScale) (0 axioms, 362 decls, ~21ms).",
       "url": "/proof-alpha_crown_wide_secant_ctrl.ndjson.gz",
       "gz_bytes": 90906,
       "raw_bytes": 582497,
@@ -218,10 +218,10 @@
     },
     {
       "key": "sdp_crown_4neuron_witness",
-      "tier": "PhysProof · 5B SDP-CROWN (<20ms)",
+      "tier": "PhysProof \u00b7 5B SDP-CROWN (<20ms)",
       "module": "PhysProof.Targets.NeuralControl.SDPCrown.RatKernel",
       "decl": "PhysProof.NeuralControl.SDPCrown.sdpCrown_4neuron_witness_ok",
-      "summary": "Zero-Mathlib SDP-CROWN (arXiv:2506.06665) 4-neuron rational dual witness replay by decide strictly beating chord & α-CROWN bounds (0 axioms, 241 decls, ~15ms; PP-0036/PP-0155).",
+      "summary": "Zero-Mathlib SDP-CROWN (arXiv:2506.06665) 4-neuron rational dual witness replay by decide strictly beating chord & \u03b1-CROWN bounds (0 axioms, 241 decls, ~15ms; PP-0036/PP-0155).",
       "url": "/proof-sdp_crown_4neuron_witness.ndjson.gz",
       "gz_bytes": 48014,
       "raw_bytes": 307868,
@@ -230,7 +230,7 @@
     },
     {
       "key": "sdp_crown_1lsb_tamper_rejected",
-      "tier": "PhysProof · 5B SDP Neg Control",
+      "tier": "PhysProof \u00b7 5B SDP Neg Control",
       "module": "PhysProof.Targets.NeuralControl.SDPCrown.RatKernel",
       "decl": "PhysProof.NeuralControl.SDPCrown.sdpCrown_1lsb_dual_tamper_rejected",
       "summary": "Zero-Mathlib SDP-CROWN negative control: perturbing dual margin by +1/2048 (1 LSB) is rejected by checkRatBallWitness (0 axioms, 242 decls, ~14ms).",
@@ -242,7 +242,7 @@
     },
     {
       "key": "piso_commbin_comm",
-      "tier": "PhysProof · Metatheory (PP-0161)",
+      "tier": "PhysProof \u00b7 Metatheory (PP-0161)",
       "module": "PhysProof.Foundations.Metatheory.TheoremIsoHash",
       "decl": "PhysProof.Metatheory.TheoremIsoHash.pisoHash_commBin_comm",
       "summary": "Universally quantified canonical theorem-isomorphism hash commutativity for the 8-rule R normalizer (arXiv:2611.29603, PP-0161; 2,943 decls, standard axioms only, ~508ms).",
@@ -253,7 +253,7 @@
     },
     {
       "key": "theory_cert_mvw2_pilot",
-      "tier": "PhysProof · Wave 2 TheoryCert",
+      "tier": "PhysProof \u00b7 Wave 2 TheoryCert",
       "module": "PhysProof.Targets.TheoryCerts.Mvw2Pilot.Cert",
       "decl": "PhysProof.TheoryCerts.Mvw2Pilot.cert_bundle_all_controls_pass",
       "summary": "Wave 2 Class A Pilot Certificate (Mvw2Pilot): pure-Init SM null pass + 3 failing negative controls (anomalous hypercharge, positivity sign-flip, obsolete WP20 +249e-11 muon g-2 refuted >3.3 sigma by WP25; 1,910 decls, ~224ms) [Tier-0 Pure CIC_0: 359 cone decls, 0 axioms, 0 quots, 0 opaques, 26.8 ms in nanoda_lib Wasm].",
@@ -265,7 +265,7 @@
     },
     {
       "key": "theory_cert_uv_zprime_leptoquark",
-      "tier": "PhysProof · Wave 2 TheoryCert",
+      "tier": "PhysProof \u00b7 Wave 2 TheoryCert",
       "module": "PhysProof.Targets.TheoryCerts.UvZPrimeLeptoquark.Cert",
       "decl": "PhysProof.TheoryCerts.UvZPrimeLeptoquark.cert_bundle_all_controls_pass",
       "summary": "Wave 2 Class A UV Certificate #2 (UvZPrimeLeptoquark): pure-Init anomaly-free multi-TeV gauged U(1)_{L_mu-L_tau} Z' pass + 4 failing negative controls (anomalous gauge, positivity violation, light WP20 Z' refuted >3.3 sigma by WP25, light Dirac nu_R refuted >34 sigma by PDG 2026 N_nu; 1,911 decls, ~234ms) [Tier-0 Pure CIC_0: 360 cone decls, 0 axioms, 0 quots, 0 opaques, 49.8 ms in nanoda_lib Wasm].",
@@ -277,10 +277,10 @@
     },
     {
       "key": "pi_wall_normality",
-      "tier": "The π Lab · Rung 1A (3.3s)",
+      "tier": "The \u03c0 Lab \u00b7 Rung 1A (3.3s)",
       "module": "PhysProof.NumberTheory.Pi.BorelNormality",
       "decl": "PhysProof.NumberTheory.Pi.isBorelNormal_iff_isEquidistributedModOne_pow",
-      "summary": "Wall's Theorem (1949): a real number α is Borel normal in base b ≥ 2 if and only if the sequence {b^n · α} is equidistributed mod 1 (15,336 decls, standard axioms only).",
+      "summary": "Wall's Theorem (1949): a real number \u03b1 is Borel normal in base b \u2265 2 if and only if the sequence {b^n \u00b7 \u03b1} is equidistributed mod 1 (15,336 decls, standard axioms only).",
       "url": "/proof-pi_wall_normality.ndjson.gz",
       "gz_bytes": 10353527,
       "raw_bytes": 66641909,
@@ -288,10 +288,10 @@
     },
     {
       "key": "pi_bc_r_eq_bbp",
-      "tier": "The π Lab · Rung 1A (2.5s)",
+      "tier": "The \u03c0 Lab \u00b7 Rung 1A (2.5s)",
       "module": "PhysProof.NumberTheory.Pi.BaileyCrandall",
       "decl": "PhysProof.NumberTheory.Pi.baileyCrandallR_succ_eq_bbpTerm",
-      "summary": "Exact identity equating the Bailey–Crandall chaotic map rational kick R(k+1) to the k-th BBP base-16 summand 4/(8k+1) - 2/(8k+4) - 1/(8k+5) - 1/(8k+6) (12,099 decls).",
+      "summary": "Exact identity equating the Bailey\u2013Crandall chaotic map rational kick R(k+1) to the k-th BBP base-16 summand 4/(8k+1) - 2/(8k+4) - 1/(8k+5) - 1/(8k+6) (12,099 decls).",
       "url": "/proof-pi_bc_r_eq_bbp.ndjson.gz",
       "gz_bytes": 7853248,
       "raw_bytes": 50503282,
@@ -299,10 +299,10 @@
     },
     {
       "key": "pi_bc_orbit_partial",
-      "tier": "The π Lab · Rung 1A (1.9s)",
+      "tier": "The \u03c0 Lab \u00b7 Rung 1A (1.9s)",
       "module": "PhysProof.NumberTheory.Pi.BaileyCrandall",
       "decl": "PhysProof.NumberTheory.Pi.baileyCrandallOrbit_eq_fract_partialSum",
-      "summary": "Bailey–Crandall (2001) orbit splitting: the chaotic recurrence x_n = (16 x_{n-1} + R(n)) mod 1 equals the fractional part of 16^{n-1} times the truncated BBP partial sum (8,368 decls).",
+      "summary": "Bailey\u2013Crandall (2001) orbit splitting: the chaotic recurrence x_n = (16 x_{n-1} + R(n)) mod 1 equals the fractional part of 16^{n-1} times the truncated BBP partial sum (8,368 decls).",
       "url": "/proof-pi_bc_orbit_partial.ndjson.gz",
       "gz_bytes": 5557841,
       "raw_bytes": 35759104,
@@ -310,10 +310,10 @@
     },
     {
       "key": "pi_saha_ml_term_limit",
-      "tier": "The π Lab · Rung 1B (2.3s)",
+      "tier": "The \u03c0 Lab \u00b7 Rung 1B (2.3s)",
       "module": "PhysProof.NumberTheory.Pi.SahaSinhaSeries",
       "decl": "PhysProof.NumberTheory.Pi.origTerm_tendsto_madhavaLeibniz",
-      "summary": "Saha–Sinha (PRL 2024) string-amplitude series limit: sending the free parameter λ → ∞ recovers every term 4·(-1)^n/(2n+1) of the classical Madhava–Leibniz π series (10,817 decls).",
+      "summary": "Saha\u2013Sinha (PRL 2024) string-amplitude series limit: sending the free parameter \u03bb \u2192 \u221e recovers every term 4\u00b7(-1)^n/(2n+1) of the classical Madhava\u2013Leibniz \u03c0 series (10,817 decls).",
       "url": "/proof-pi_saha_ml_term_limit.ndjson.gz",
       "gz_bytes": 7063618,
       "raw_bytes": 45364199,
@@ -321,10 +321,10 @@
     },
     {
       "key": "pi_tmd_defeat",
-      "tier": "The π Lab · Rung 1B (5.0s)",
+      "tier": "The \u03c0 Lab \u00b7 Rung 1B (5.0s)",
       "module": "PhysProof.NumberTheory.Pi.DigitDecidability",
       "decl": "PhysProof.NumberTheory.Pi.tableMakersDilemma_defeat",
-      "summary": "Table-Maker's Dilemma Defeat: any effective irrationality exponent bound μ(α) ≤ M caps consecutive 0-runs or (b-1)-runs after digit n to O(M·n), ensuring polynomial-lookahead digit decidability (17,775 decls).",
+      "summary": "Table-Maker's Dilemma Defeat: any effective irrationality exponent bound \u03bc(\u03b1) \u2264 M caps consecutive 0-runs or (b-1)-runs after digit n to O(M\u00b7n), ensuring polynomial-lookahead digit decidability (17,775 decls).",
       "url": "/proof-pi_tmd_defeat.ndjson.gz",
       "gz_bytes": 12416092,
       "raw_bytes": 80051456,
@@ -332,10 +332,10 @@
     },
     {
       "key": "pi_exists_incompressible",
-      "tier": "The π Lab · Rung 1B (1.1s)",
+      "tier": "The \u03c0 Lab \u00b7 Rung 1B (1.1s)",
       "module": "PhysProof.NumberTheory.Pi.DigitDecidability",
       "decl": "PhysProof.NumberTheory.Pi.exists_incompressible_string",
-      "summary": "Plain binary-program Kolmogorov incompressibility: for every universal computable bit-machine U and length n, there exists a producible n-bit string with K_plain(U, w) ≥ n (5,881 decls).",
+      "summary": "Plain binary-program Kolmogorov incompressibility: for every universal computable bit-machine U and length n, there exists a producible n-bit string with K_plain(U, w) \u2265 n (5,881 decls).",
       "url": "/proof-pi_exists_incompressible.ndjson.gz",
       "gz_bytes": 3634555,
       "raw_bytes": 23319060,
@@ -343,10 +343,10 @@
     },
     {
       "key": "pi_bc_den_odd",
-      "tier": "The π Lab · Rung 3 (1.9s)",
+      "tier": "The \u03c0 Lab \u00b7 Rung 3 (1.9s)",
       "module": "PhysProof.NumberTheory.Pi.HypothesisABarrier",
       "decl": "PhysProof.NumberTheory.Pi.HypothesisABarrier.baileyCrandallR_den_odd",
-      "summary": "Reduced rational odd-denominator invariant: for every n ≥ 1, the Bailey–Crandall kick R(n) equals a reduced rational q whose denominator q.den is strictly odd (8,711 decls).",
+      "summary": "Reduced rational odd-denominator invariant: for every n \u2265 1, the Bailey\u2013Crandall kick R(n) equals a reduced rational q whose denominator q.den is strictly odd (8,711 decls).",
       "url": "/proof-pi_bc_den_odd.ndjson.gz",
       "gz_bytes": 5941969,
       "raw_bytes": 38228070,
@@ -354,10 +354,10 @@
     },
     {
       "key": "pi_not_well_dist_pow_mul",
-      "tier": "The π Lab · Rung 3 (3.3s)",
+      "tier": "The \u03c0 Lab \u00b7 Rung 3 (3.3s)",
       "module": "PhysProof.NumberTheory.Pi.HypothesisABarrier",
       "decl": "PhysProof.NumberTheory.Pi.HypothesisABarrier.not_isWellDistributedModOne_pow_mul",
-      "summary": "Unconditional Petersen non-well-distribution barrier: for every base b ≥ 2 and every real α, the exponential orbit {b^n · α} is NEVER well-distributed mod 1 (13,425 decls).",
+      "summary": "Unconditional Petersen non-well-distribution barrier: for every base b \u2265 2 and every real \u03b1, the exponential orbit {b^n \u00b7 \u03b1} is NEVER well-distributed mod 1 (13,425 decls).",
       "url": "/proof-pi_not_well_dist_pow_mul.ndjson.gz",
       "gz_bytes": 8743958,
       "raw_bytes": 56107963,
@@ -365,10 +365,10 @@
     },
     {
       "key": "pi_bc_decay_barrier",
-      "tier": "The π Lab · Rung 3 (4.1s)",
+      "tier": "The \u03c0 Lab \u00b7 Rung 3 (4.1s)",
       "module": "PhysProof.NumberTheory.Pi.HypothesisABarrier",
       "decl": "PhysProof.NumberTheory.Pi.HypothesisABarrier.decay_and_irrationality_insufficient_for_hypothesisA",
-      "summary": "Flagship Rung 3 Obstruction Cartography: constructs an explicit irrational number whose BBP-like recurrence has strictly faster kick decay than π and no finite attractor, yet FAILS equidistribution—proving tail decay + irrationality alone cannot prove Hypothesis A (17,287 decls).",
+      "summary": "Flagship Rung 3 Obstruction Cartography: constructs an explicit irrational number whose BBP-like recurrence has strictly faster kick decay than \u03c0 and no finite attractor, yet FAILS equidistribution\u2014proving tail decay + irrationality alone cannot prove Hypothesis A (17,287 decls).",
       "url": "/proof-pi_bc_decay_barrier.ndjson.gz",
       "gz_bytes": 12038635,
       "raw_bytes": 77573285,
@@ -376,7 +376,7 @@
     },
     {
       "key": "nist_19_45_e4",
-      "tier": "Wave 2 · C1 NIST Bell E4 (<150ms)",
+      "tier": "Wave 2 \u00b7 C1 NIST Bell E4 (<150ms)",
       "module": "PhysProof.Validation.RawData.NistBell2015Cert",
       "decl": "PhysProof.Validation.RawData.NistBell2015Cert.nist_19_45_e4_certificate",
       "summary": "Campaign C1 (etier=4, RetrospectiveCanonical): Init-only Bell16Outcome + fastPow2 + 4+4 normalize128 K=1 holdout Ville e-process certificate on NIST PRL Table S-I optimal run 19_45_nolightconeshift (182.66M pulses; calibrated strictly on quarantined 01_11; 905 decls, propext only, 32 MiB Wasm32) [Tier-0 Pure CIC_0: 754 cone decls, 0 axioms, 0 quots, 0 opaques, 137.3 ms in nanoda_lib Wasm].",
@@ -388,7 +388,7 @@
     },
     {
       "key": "nist_17_04_e4",
-      "tier": "Wave 2 · C1 NIST Blind E4 (<150ms)",
+      "tier": "Wave 2 \u00b7 C1 NIST Blind E4 (<150ms)",
       "module": "PhysProof.Validation.RawData.NistBell2015Cert",
       "decl": "PhysProof.Validation.RawData.NistBell2015Cert.nist_17_04_completeblind_e4_certificate",
       "summary": "Campaign C1 (etier=4, RetrospectiveCanonical): Init-only Bell16Outcome K=1 holdout Ville e-process certificate on the 2.60 GB Bierhorst 2018 complete-blind dataset 17_04_completeblind (356.46M pulses; settings==3->0; 905 decls, propext only, 32 MiB Wasm32) [Tier-0 Pure CIC_0: 754 cone decls, 0 axioms, 0 quots, 0 opaques, 133.6 ms in nanoda_lib Wasm].",
@@ -400,7 +400,7 @@
     },
     {
       "key": "nist_neg_lhv_100m",
-      "tier": "Wave 2 · C1 LHV Negative Control (<25ms)",
+      "tier": "Wave 2 \u00b7 C1 LHV Negative Control (<25ms)",
       "module": "PhysProof.Validation.RawData.NistBell2015Cert",
       "decl": "PhysProof.Validation.RawData.NistBell2015Cert.nist_negControl_lhv_biased_100M_certificate",
       "summary": "Campaign C1 Dual-Polar Negative Control: proves exact wealth <= 1 on the worst-case 100M-trial biased LHV no-click corner and strict exact wealth < 1 on the click vertex under the 01_11 PEF weights (324 decls, propext only, 10.75 MiB Wasm32) [Tier-0 Pure CIC_0: 268 cone decls, 0 axioms, 0 quots, 0 opaques, 20.7 ms in nanoda_lib Wasm].",
@@ -412,7 +412,7 @@
     },
     {
       "key": "c5_qpu_dual_sdp_e35",
-      "tier": "Wave 2 · C5 QPU Dual-SDP E3.5 (<60ms)",
+      "tier": "Wave 2 \u00b7 C5 QPU Dual-SDP E3.5 (<60ms)",
       "module": "PhysProof.Validation.RawData.QpuShotCert",
       "decl": "PhysProof.Validation.RawData.QpuShotCert.c5_qpu_dual_sdp_e35_certificate",
       "summary": "Campaign C5 (etier=5, class_c_empirical_unverified_by_kernel): O(1) rational Watrous dual-SDP certificate with exact 3-basis Hoeffding finite-shot slack (M=6,144, eps=123/5000; rejecting eps=28/10000 & eps=0), trapped-ion distance decay, and effectiveSingleQubitPauli scope guard over 6 CC-BY-4.0 QPU archives (812 decls, propext only, 14.44 MiB Wasm32) [Tier-0 Pure CIC_0: 583 cone decls, 0 axioms, 0 quots, 0 opaques, 45 ms in nanoda_lib Wasm].",
@@ -424,7 +424,7 @@
     },
     {
       "key": "c3a_cms_bg_free_e4",
-      "tier": "Wave 2 · C3a CERN CMS E4 (<25ms · 0 Axioms)",
+      "tier": "Wave 2 \u00b7 C3a CERN CMS E4 (<25ms \u00b7 0 Axioms)",
       "module": "PhysProof.Validation.RawData.CmsDimuonBMinusLCert",
       "decl": "PhysProof.Validation.RawData.CmsDimuonBMinusLCert.c3a_cms_dimuon_bg_free_e4_certificate",
       "summary": "Campaign C3a (etier=4, CC0-1.0 CERN Open Data): 0-axiom Init-only raw dimuon count & Gross-Vitells Euler-characteristic LEE certificate over 57 CMS Run 2 DoubleMuon NanoAODv9 files (88.25 GB, 94.15M events; u1_b_minus_l quarkCouplingSq=3>0 vs u1_lmu_ltau=0 HOLD; 283 decls, 0 axioms, 13.44 MiB Wasm32).",
@@ -436,7 +436,7 @@
     },
     {
       "key": "c3a_cms_drell_yan_e35",
-      "tier": "Wave 2 · C3a CMS CL_s E3.5 (<25ms · 0 Axioms)",
+      "tier": "Wave 2 \u00b7 C3a CMS CL_s E3.5 (<25ms \u00b7 0 Axioms)",
       "module": "PhysProof.Validation.RawData.CmsDimuonBMinusLCert",
       "decl": "PhysProof.Validation.RawData.CmsDimuonBMinusLCert.c3a_cms_dimuon_drell_yan_e35_certificate",
       "summary": "Campaign C3a Drell-Yan CL_s Companion (etier=5, off-kernel background fit): 0-axiom Init-only Lagrange-remainder rational Poisson/Chernoff CL_s exclusion certificate linking sliceSum counts (1450/89/18 at 500/1000/1500 GeV) directly to p_sb (297 decls, 0 axioms, 13.50 MiB Wasm32).",
@@ -448,7 +448,7 @@
     },
     {
       "key": "c4_cosmology_ldlt_e35",
-      "tier": "Wave 3 · C4 Cosmology LDL^T E3.5 (<45ms)",
+      "tier": "Wave 3 \u00b7 C4 Cosmology LDL^T E3.5 (<45ms)",
       "module": "PhysProof.Validation.RawData.CosmologyLDLCert",
       "decl": "PhysProof.Validation.RawData.CosmologyLDLCert.c4_cosmology_ldlt_e35_certificate",
       "summary": "Campaign C4+B4 (etier=5, RetrospectiveCanonical): Init-only exact rational LDL^T ellipsoid certificate (C=[[33/10000,-61/5000],[-61/5000,561/10000]]) over FP64 BlackJAX 1.7.1 NSS, DESI DR2 z=2.330 transpose guard, Efstathiou critical Delta M_zp*=-0.02688 mag, 4-SN prior-reversal dichotomy & wrong-sign mutant (554 decls, propext only, 14.38 MiB Wasm32) [Tier-0 Pure CIC_0: 257 cone decls, 0 axioms, 0 quots, 0 opaques, 15.9 ms in nanoda_lib Wasm].",
@@ -460,7 +460,7 @@
     },
     {
       "key": "c2_lvk_kerr_area_e35",
-      "tier": "Wave 3 · C2 LVK Kerr Area E3.5 (<10ms · 0 Axioms)",
+      "tier": "Wave 3 \u00b7 C2 LVK Kerr Area E3.5 (<10ms \u00b7 0 Axioms)",
       "module": "PhysProof.Validation.RawData.LvkKerrAreaCert",
       "decl": "PhysProof.Validation.RawData.LvkKerrAreaCert.c2_lvk_kerr_area_e35_certificate",
       "summary": "Campaign C2+B3 (etier=5, RetrospectiveCanonical): 0-axiom Init-only spinning Kerr area & t0-sweep ringdown certificate on GW250114 (exact IAU 2015 8*pi*(GM_sun/c^2)^2 bracket, +15.47 ms disjoint CC0 GWOSC H1-to-ringdown gate, Zenodo 17018009 220/220+221 sweeps, O4a Malmquist P_det=0.652104 & O4b GR concordance; 193 decls, 0 axioms, 9.06 MiB Wasm32).",
@@ -472,7 +472,7 @@
     },
     {
       "key": "pi_stoneham_irrational",
-      "tier": "The π Lab · Phase 2 Stoneham Irrationality (~3.3s)",
+      "tier": "The \u03c0 Lab \u00b7 Phase 2 Stoneham Irrationality (~3.3s)",
       "module": "PhysProof.NumberTheory.Pi.NormalWitness",
       "decl": "PhysProof.NumberTheory.Pi.irrational_stoneham",
       "summary": "Unconditional irrationality of the full 2-parameter Stoneham constant family alpha_{b,c} = sum 1/(c^k b^{c^k}) for all integers b >= 2, c >= 2 (15,701 decls, 10,024 thms, standard axioms only, 3.30s in kernel.wasm).",
@@ -483,10 +483,10 @@
     },
     {
       "key": "pi_stoneham_computable",
-      "tier": "The π Lab · Phase 2 Computable Normal Stream (~3.6s)",
+      "tier": "The \u03c0 Lab \u00b7 Phase 2 Computable Normal Stream (~3.6s)",
       "module": "PhysProof.NumberTheory.Pi.NormalWitness",
       "decl": "PhysProof.NumberTheory.Pi.stoneham_two_three_binarySeq_computable",
-      "summary": "Proves the binary digit stream of the base-2 Borel normal Stoneham constant alpha_{2,3} is Mathlib Computable via Partrec.rfindOpt rational brackets—powering the unconditional IsBorelNormal 2 ∧ ¬ComputableMLRandom separation (16,416 decls, 3.62s).",
+      "summary": "Proves the binary digit stream of the base-2 Borel normal Stoneham constant alpha_{2,3} is Mathlib Computable via Partrec.rfindOpt rational brackets\u2014powering the unconditional IsBorelNormal 2 \u2227 \u00acComputableMLRandom separation (16,416 decls, 3.62s).",
       "url": "/proof-pi_stoneham_computable.ndjson.gz",
       "gz_bytes": 11259272,
       "raw_bytes": 72476685,
@@ -494,7 +494,7 @@
     },
     {
       "key": "pi_hotspot_cyl_iff_int",
-      "tier": "The π Lab · Phase 2 Hot-Spot Cylinder⇔Interval (~2.9s)",
+      "tier": "The \u03c0 Lab \u00b7 Phase 2 Hot-Spot Cylinder\u21d4Interval (~2.9s)",
       "module": "PhysProof.NumberTheory.Pi.HotSpotPolylog",
       "decl": "PhysProof.NumberTheory.Pi.hasBoundedCylinderDensity_iff_hasBoundedIntervalDensity",
       "summary": "Pyateckii-Shapiro / Bailey-Crandall Hot-Spot equivalence equating bounded base-b cylinder upper density with bounded half-open interval density for all b >= 2 and C >= 0, with non-degenerate bounded Filter.limsup (13,064 decls, 2.94s).",
@@ -505,7 +505,7 @@
     },
     {
       "key": "pi_log2_tail_bound",
-      "tier": "The π Lab · Phase 2 BBP log 2 Tail Bound (~3.4s)",
+      "tier": "The \u03c0 Lab \u00b7 Phase 2 BBP log 2 Tail Bound (~3.4s)",
       "module": "PhysProof.NumberTheory.Pi.HotSpotPolylog",
       "decl": "PhysProof.NumberTheory.Pi.logTwoTail_lt",
       "summary": "Sharp < 1/(n+1) tail bound coupling the base-2 BBP recurrence logTwoOrbit to {2^n log 2} mod 1 for the unconditional log 2 Borel normality reduction and finite-attractor exclusion (15,611 decls, 3.41s).",
@@ -516,7 +516,7 @@
     },
     {
       "key": "pi_pisq_tail_bound",
-      "tier": "The π Lab · Phase 2 BBP π² Tail Bound (~3.3s)",
+      "tier": "The \u03c0 Lab \u00b7 Phase 2 BBP \u03c0\u00b2 Tail Bound (~3.3s)",
       "module": "PhysProof.NumberTheory.Pi.HotSpotPolylog",
       "decl": "PhysProof.NumberTheory.Pi.abs_piSqTail_le",
       "summary": "Sharp <= 11/(40(n+1)^2) tail bound coupling the degree-2 base-16 BBP polylogarithm recurrence piSqOrbit to {16^n pi^2} mod 1 for base-16 and base-2 normality reduction of pi^2 (15,709 decls, 3.34s).",
@@ -527,7 +527,7 @@
     },
     {
       "key": "pi_barrier_cyl_blowup",
-      "tier": "The π Lab · Phase 2 Barrier Hot-Spot Blowup (~3.7s)",
+      "tier": "The \u03c0 Lab \u00b7 Phase 2 Barrier Hot-Spot Blowup (~3.7s)",
       "module": "PhysProof.NumberTheory.Pi.HotSpotPolylog",
       "decl": "PhysProof.NumberTheory.Pi.barrierAlpha_cylinderDensity_blowup",
       "summary": "Strengthened Rung 3 Obstruction: proves the explicit irrational counter-barrier barrierAlpha suffers unbounded k-cylinder Hot-Spot density blowup for every M > 0 despite faster kick decay and zero finite attractors (17,302 decls, 3.71s).",
@@ -538,7 +538,7 @@
     },
     {
       "key": "cell_probe_cic0",
-      "tier": "PhysProof · Tier-0 CIC₀ (<30ms)",
+      "tier": "PhysProof \u00b7 Tier-0 CIC\u2080 (<30ms)",
       "module": "PhysProof.Foundations.Complexity.CellProbeCleanRoom0",
       "decl": "PhysProof.Complexity.CellProbeCleanRoom0.cellProbe0_cleanState_certificate",
       "summary": "Clean-room finitary cell-probe clean-state compiler reducing mutable depth-<=L probe/write trees to read-only, read-once depth-<=L trees with extensional soundness and concrete rfl witness (DR-20261215-97B8, PP-0210) [Tier-0 Pure CIC_0: 126 cone decls, 0 axioms, 0 quots, 0 opaques, 29.0 ms in nanoda_lib Wasm].",
@@ -550,10 +550,10 @@
     },
     {
       "key": "scale_conformal_4d",
-      "tier": "PhysProof · QFT Conformal (~5.6s)",
+      "tier": "PhysProof \u00b7 QFT Conformal (~5.6s)",
       "module": "PhysProof.Physics.QFT.ScaleToConformal4D",
       "decl": "PhysProof.Physics.QFT.ScaleToConformal4D.scale_to_conformal_4d_and_so42_lie_algebra",
-      "summary": "Clean-room PP-0228 headline: 4D Minkowski dilatation/special-conformal HasDerivAt & 1-jet divergence identities, EM & Λ stress-tensor witnesses, and 15D so(4,2) brackets [18,295 cone decls, standard axioms only, 5.56s in nanoda_lib Wasm].",
+      "summary": "Clean-room PP-0228 headline: 4D Minkowski dilatation/special-conformal HasDerivAt & 1-jet divergence identities, EM & \u039b stress-tensor witnesses, and 15D so(4,2) brackets [18,295 cone decls, standard axioms only, 5.56s in nanoda_lib Wasm].",
       "url": "/proof-scale_conformal_4d.ndjson.gz",
       "gz_bytes": 13570536,
       "raw_bytes": 88125376,
@@ -561,10 +561,10 @@
     },
     {
       "key": "kerr_cauchy_scc",
-      "tier": "PhysProof · Kerr SCC (~5.1s)",
+      "tier": "PhysProof \u00b7 Kerr SCC (~5.1s)",
       "module": "PhysProof.Physics.Gravity.KerrCauchyHorizon",
       "decl": "PhysProof.Physics.Gravity.KerrCauchyHorizon.kerr_cauchy_horizon_scc_blueshift_instability",
-      "summary": "Clean-room PP-0227 headline: Kerr inner/outer horizons r_- < r_+, surface-gravity hierarchy κ_- > κ_+, Ansorg-Hennig area product A_+A_- = (8πJ)², exponential blue-shift blowup exp(κ_-v)/v^p → ∞, and extremal collapse [17,343 cone decls, standard axioms only, 5.14s in nanoda_lib Wasm].",
+      "summary": "Clean-room PP-0227 headline: Kerr inner/outer horizons r_- < r_+, surface-gravity hierarchy \u03ba_- > \u03ba_+, Ansorg-Hennig area product A_+A_- = (8\u03c0J)\u00b2, exponential blue-shift blowup exp(\u03ba_-v)/v^p \u2192 \u221e, and extremal collapse [17,343 cone decls, standard axioms only, 5.14s in nanoda_lib Wasm].",
       "url": "/proof-kerr_cauchy_scc.ndjson.gz",
       "gz_bytes": 12133183,
       "raw_bytes": 78260310,
@@ -572,10 +572,10 @@
     },
     {
       "key": "bkt_rg_hyperbola",
-      "tier": "PhysProof · BKT RG (~5.3s)",
+      "tier": "PhysProof \u00b7 BKT RG (~5.3s)",
       "module": "PhysProof.Physics.CondensedMatter.BKTUniversalJump",
       "decl": "PhysProof.Physics.CondensedMatter.BKTUniversalJump.kt_rg_hyperbola_invariant",
-      "summary": "Clean-room PP-0225 companion: exact Kosterlitz-Thouless RG flow hyperbola first integral x² - y² = const on compact intervals [a,b] [18,314 cone decls, standard axioms only, 5.25s in nanoda_lib Wasm].",
+      "summary": "Clean-room PP-0225 companion: exact Kosterlitz-Thouless RG flow hyperbola first integral x\u00b2 - y\u00b2 = const on compact intervals [a,b] [18,314 cone decls, standard axioms only, 5.25s in nanoda_lib Wasm].",
       "url": "/proof-bkt_rg_hyperbola.ndjson.gz",
       "gz_bytes": 13238491,
       "raw_bytes": 85773237,
@@ -583,10 +583,10 @@
     },
     {
       "key": "bkt_essential_singularity",
-      "tier": "PhysProof · BKT Singularity (~3.5s)",
+      "tier": "PhysProof \u00b7 BKT Singularity (~3.5s)",
       "module": "PhysProof.Physics.CondensedMatter.BKTUniversalJump",
       "decl": "PhysProof.Physics.CondensedMatter.BKTUniversalJump.bkt_essential_singularity_superalgebraic",
-      "summary": "Clean-room PP-0225 companion: BKT correlation-length essential singularity exp(b/√t) beats every power law t^{-p} as t → 0⁺ [15,008 cone decls, standard axioms only, 3.50s in nanoda_lib Wasm].",
+      "summary": "Clean-room PP-0225 companion: BKT correlation-length essential singularity exp(b/\u221at) beats every power law t^{-p} as t \u2192 0\u207a [15,008 cone decls, standard axioms only, 3.50s in nanoda_lib Wasm].",
       "url": "/proof-bkt_essential_singularity.ndjson.gz",
       "gz_bytes": 9970040,
       "raw_bytes": 64104078,
@@ -594,10 +594,10 @@
     },
     {
       "key": "bkt_superfluid_nontrivial",
-      "tier": "PhysProof · BKT Superfluid (Desktop)",
+      "tier": "PhysProof \u00b7 BKT Superfluid (Desktop)",
       "module": "PhysProof.Physics.CondensedMatter.BKTUniversalJump",
       "decl": "PhysProof.Physics.CondensedMatter.BKTUniversalJump.ktSuperfluid_solves_rg_nontrivial",
-      "summary": "Clean-room PP-0225 companion: explicit non-trivial y(0) > 0 superfluid-phase KT RG flow trajectory (ktSuperfluidX, ktSuperfluidY) on [0,∞) approaching fixed line y → 0 [20,406 cone decls, standard axioms only, 7.42s in nanoda_lib Wasm].",
+      "summary": "Clean-room PP-0225 companion: explicit non-trivial y(0) > 0 superfluid-phase KT RG flow trajectory (ktSuperfluidX, ktSuperfluidY) on [0,\u221e) approaching fixed line y \u2192 0 [20,406 cone decls, standard axioms only, 7.42s in nanoda_lib Wasm].",
       "url": "/proof-bkt_superfluid_nontrivial.ndjson.gz",
       "gz_bytes": 15542397,
       "raw_bytes": 100887693,
@@ -605,10 +605,10 @@
     },
     {
       "key": "goe_avoided_crossing",
-      "tier": "PhysProof · GOE RMT (~2.2s)",
+      "tier": "PhysProof \u00b7 GOE RMT (~2.2s)",
       "module": "PhysProof.Physics.Quantum.GOERMTUniversality",
       "decl": "PhysProof.Physics.Quantum.GOERMTUniversality.goe_avoided_crossing_lower_bound",
-      "summary": "Clean-room PP-0226 companion: 2×2 real-symmetric GOE avoided-crossing lower bound Δλ ≥ 2|b| and codimension-2 level repulsion [11,460 cone decls, standard axioms only, 2.24s in nanoda_lib Wasm].",
+      "summary": "Clean-room PP-0226 companion: 2\u00d72 real-symmetric GOE avoided-crossing lower bound \u0394\u03bb \u2265 2|b| and codimension-2 level repulsion [11,460 cone decls, standard axioms only, 2.24s in nanoda_lib Wasm].",
       "url": "/proof-goe_avoided_crossing.ndjson.gz",
       "gz_bytes": 7544355,
       "raw_bytes": 48519744,
@@ -616,10 +616,10 @@
     },
     {
       "key": "goe_so2_preserves_gap",
-      "tier": "PhysProof · GOE RMT (~3.5s)",
+      "tier": "PhysProof \u00b7 GOE RMT (~3.5s)",
       "module": "PhysProof.Physics.Quantum.GOERMTUniversality",
       "decl": "PhysProof.Physics.Quantum.GOERMTUniversality.so2_conj_preserves_goeGap",
-      "summary": "Clean-room PP-0226 companion: exact SO(2) orthogonal-conjugation invariance of the 2×2 GOE eigenvalue splitting [15,834 cone decls, standard axioms only, 3.52s in nanoda_lib Wasm].",
+      "summary": "Clean-room PP-0226 companion: exact SO(2) orthogonal-conjugation invariance of the 2\u00d72 GOE eigenvalue splitting [15,834 cone decls, standard axioms only, 3.52s in nanoda_lib Wasm].",
       "url": "/proof-goe_so2_preserves_gap.ndjson.gz",
       "gz_bytes": 11104388,
       "raw_bytes": 71622753,
@@ -627,10 +627,10 @@
     },
     {
       "key": "goe_gue_vs_goe",
-      "tier": "PhysProof · GOE vs GUE (~3.5s)",
+      "tier": "PhysProof \u00b7 GOE vs GUE (~3.5s)",
       "module": "PhysProof.Physics.Quantum.GOERMTUniversality",
       "decl": "PhysProof.Physics.Quantum.GOERMTUniversality.wignerGUE_div_wignerGOE_tendsto_zero",
-      "summary": "Clean-room PP-0226 companion: quadratic GUE (β=2) vs linear GOE (β=1) small-spacing Wigner surmise ratio tends to 0 as s → 0⁺ [16,616 cone decls, standard axioms only, 3.47s in nanoda_lib Wasm].",
+      "summary": "Clean-room PP-0226 companion: quadratic GUE (\u03b2=2) vs linear GOE (\u03b2=1) small-spacing Wigner surmise ratio tends to 0 as s \u2192 0\u207a [16,616 cone decls, standard axioms only, 3.47s in nanoda_lib Wasm].",
       "url": "/proof-goe_gue_vs_goe.ndjson.gz",
       "gz_bytes": 11309837,
       "raw_bytes": 72787214,
@@ -638,10 +638,10 @@
     },
     {
       "key": "random_sat_threshold",
-      "tier": "PhysProof · OAIMath k-SAT (Desktop)",
+      "tier": "PhysProof \u00b7 OAIMath k-SAT (Desktop)",
       "module": "PhysProof.Foundations.Complexity.RandomSATBridge",
       "decl": "PhysProof.RandomSAT.fixed_clause_limiting_threshold",
-      "summary": "Full PP-0194 OAIMath headline: existence of the sharp limiting threshold α_k for random k-SAT across all k ≥ 3 [21,956 cone decls, standard axioms only, 6.26s in nanoda_lib Wasm].",
+      "summary": "Full PP-0194 OAIMath headline: existence of the sharp limiting threshold \u03b1_k for random k-SAT across all k \u2265 3 [21,956 cone decls, standard axioms only, 6.26s in nanoda_lib Wasm].",
       "url": "/proof-random_sat_threshold.ndjson.gz",
       "gz_bytes": 17224797,
       "raw_bytes": 111715253,
@@ -649,10 +649,10 @@
     },
     {
       "key": "rellich_lp_extend_norm",
-      "tier": "PhysProof · Rellich PDE (Desktop)",
+      "tier": "PhysProof \u00b7 Rellich PDE (Desktop)",
       "module": "PhysProof.Analysis.Sobolev.EuclideanRellichAdapter",
       "decl": "PhysProof.Analysis.Sobolev.lpExtendByZero_norm_eq",
-      "summary": "PP-0229 companion over vendor/elliptic-pde/: L^p zero-extension isometry ‖lpExtendByZero f‖ = ‖f‖ on bounded measurable Euclidean domains [24,711 cone decls, standard axioms only, 6.03s in nanoda_lib Wasm].",
+      "summary": "PP-0229 companion over vendor/elliptic-pde/: L^p zero-extension isometry \u2016lpExtendByZero f\u2016 = \u2016f\u2016 on bounded measurable Euclidean domains [24,711 cone decls, standard axioms only, 6.03s in nanoda_lib Wasm].",
       "url": "/proof-rellich_lp_extend_norm.ndjson.gz",
       "gz_bytes": 18005282,
       "raw_bytes": 116676180,
@@ -660,7 +660,7 @@
     },
     {
       "key": "gap_detector_bitmap_pure",
-      "tier": "PhysProof · Zero-native_decide (~3.3s)",
+      "tier": "PhysProof \u00b7 Zero-native_decide (~3.3s)",
       "module": "PhysProof.Foundations.ItFromBit.GapCorrectness",
       "decl": "PhysProof.gapDetectorBitmap_correct",
       "summary": "Flagship zero-native_decide milestone: pure-kernel symbolic BF execution proof of the 256-case bitmap gap detector replacing all 24 legacy native_decide calls [4,930 cone decls, standard axioms only, 0 Lean.ofReduceBool, 3.26s in nanoda_lib Wasm].",
@@ -671,10 +671,10 @@
     },
     {
       "key": "bkt_bishop_reppy_consistent",
-      "tier": "PhysProof · BKT E3 (~3.8s)",
+      "tier": "PhysProof \u00b7 BKT E3 (~3.8s)",
       "module": "PhysProof.Validation.CondensedMatter.BKTBishopReppyTest",
       "decl": "PhysProof.bkt_bishop_reppy_universal_jump_consistent",
-      "summary": "PP-0232 E3 companion: DirectPriorFree consistency of the CODATA Nelson-Kosterlitz ⁴He universal jump with Bishop & Reppy (1978, 3.50×10⁻⁹ g cm⁻² K⁻¹ ± 13%) [7,783 cone decls, standard axioms only, 3.78s in nanoda_lib Wasm].",
+      "summary": "PP-0232 E3 companion: DirectPriorFree consistency of the CODATA Nelson-Kosterlitz \u2074He universal jump with Bishop & Reppy (1978, 3.50\u00d710\u207b\u2079 g cm\u207b\u00b2 K\u207b\u00b9 \u00b1 13%) [7,783 cone decls, standard axioms only, 3.78s in nanoda_lib Wasm].",
       "url": "/proof-bkt_bishop_reppy_consistent.ndjson.gz",
       "gz_bytes": 5158859,
       "raw_bytes": 33163259,
@@ -682,7 +682,7 @@
     },
     {
       "key": "so42_full_15d_virial",
-      "tier": "PhysProof · QFT so(4,2) (~5.1s)",
+      "tier": "PhysProof \u00b7 QFT so(4,2) (~5.1s)",
       "module": "PhysProof.Physics.QFT.ScaleToConformal4D",
       "decl": "PhysProof.Physics.QFT.ScaleToConformal4D.so42_full_15d_lie_algebra_and_polchinski_improvement",
       "summary": "Full PP-0231 headline: complete 15D so(4,2) brackets ([D,P/K],[P,P],[K,K],[K,P],[M,*]), linear independence/span/Jacobi, and 4D Belinfante-Polchinski virial-current improvement with nontrivial free-scalar 3-jet witness [14,247 cone decls, standard axioms only, 5.13s in nanoda_lib Wasm].",
@@ -693,10 +693,10 @@
     },
     {
       "key": "elitzur_theorem_full",
-      "tier": "PhysProof · Retired Axiom (~4.7s)",
+      "tier": "PhysProof \u00b7 Retired Axiom (~4.7s)",
       "module": "PhysProof.Physics.GUT.SymmetryBreaking",
       "decl": "PhysProof.elitzur_theorem_statement",
-      "summary": "Full retired frontier axiom (ElitzurTheoremHolds): 3-part finite-group/ℤ₂ lattice gauge non-breaking theorem proving zero local gauge VEV without source [17,244 cone decls, standard axioms only, 4.66s in nanoda_lib Wasm].",
+      "summary": "Full retired frontier axiom (ElitzurTheoremHolds): 3-part finite-group/\u2124\u2082 lattice gauge non-breaking theorem proving zero local gauge VEV without source [17,244 cone decls, standard axioms only, 4.66s in nanoda_lib Wasm].",
       "url": "/proof-elitzur_theorem_full.ndjson.gz",
       "gz_bytes": 11620271,
       "raw_bytes": 74902249,
@@ -704,10 +704,10 @@
     },
     {
       "key": "goe_2d_gaussian_density",
-      "tier": "PhysProof · GOE RMT (~4.5s)",
+      "tier": "PhysProof \u00b7 GOE RMT (~4.5s)",
       "module": "PhysProof.Physics.Quantum.GOERMTUniversality",
       "decl": "PhysProof.Physics.Quantum.GOERMTUniversality.goe2DGaussianDensity_eq_prod",
-      "summary": "PP-0230 companion: exact 2D Gaussian GOE joint-density factorization on (a-c, 2b) with σ² = 2/π underlying the polar pushforward derivation of Wigner's surmise [16,618 cone decls, standard axioms only, 4.52s in nanoda_lib Wasm].",
+      "summary": "PP-0230 companion: exact 2D Gaussian GOE joint-density factorization on (a-c, 2b) with \u03c3\u00b2 = 2/\u03c0 underlying the polar pushforward derivation of Wigner's surmise [16,618 cone decls, standard axioms only, 4.52s in nanoda_lib Wasm].",
       "url": "/proof-goe_2d_gaussian_density.ndjson.gz",
       "gz_bytes": 11324224,
       "raw_bytes": 72954653,
@@ -715,7 +715,7 @@
     },
     {
       "key": "sat_hardness_first_moment",
-      "tier": "PhysProof · k-SAT E3 (~2.2s)",
+      "tier": "PhysProof \u00b7 k-SAT E3 (~2.2s)",
       "module": "PhysProof.Validation.SATHardnessTest",
       "decl": "PhysProof.sat_hardness_first_moment_bound_matches_derived",
       "summary": "Empirical Random 3-SAT n=60 first-moment bound matching the derived sharp threshold ceiling [10,040 cone decls, standard axioms only, 2.22s in nanoda_lib Wasm].",
@@ -726,10 +726,10 @@
     },
     {
       "key": "cmos0_vault_gate",
-      "tier": "PhysProofSoC · Tier-0 CIC₀ (<70ms)",
+      "tier": "PhysProofSoC \u00b7 Tier-0 CIC\u2080 (<70ms)",
       "module": "PhysProofSoC.Cmos0",
       "decl": "PhysProofSoC.Cmos0.cmos0_vault_gate_blocks_non_mmode",
-      "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 quots, 0 opaques) 64-bit CMOS transistor-level lowering of SOC-001 pp_vault_gate: non-M mode drives CE=WE=zeroize=0 and all 64 read-data wires to Low0 across the SKY130 4-valued switch lattice (77 decls, 23.3 KiB gz, 22.9 ms Wasm — 67x smaller than BitVec).",
+      "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 quots, 0 opaques) 64-bit CMOS transistor-level lowering of SOC-001 pp_vault_gate: non-M mode drives CE=WE=zeroize=0 and all 64 read-data wires to Low0 across the SKY130 4-valued switch lattice (77 decls, 23.3 KiB gz, 22.9 ms Wasm \u2014 67x smaller than BitVec).",
       "url": "/proof-cmos0_vault_gate.ndjson.gz",
       "gz_bytes": 23818,
       "raw_bytes": 150928,
@@ -738,7 +738,7 @@
     },
     {
       "key": "cmos0_pmp_lock_byte",
-      "tier": "PhysProofSoC · Tier-0 CIC₀ (<70ms)",
+      "tier": "PhysProofSoC \u00b7 Tier-0 CIC\u2080 (<70ms)",
       "module": "PhysProofSoC.Cmos0",
       "decl": "PhysProofSoC.Cmos0.cmos0_pmp_lock_byte_immutable",
       "summary": "Tier-0 Pure CIC_0 (0/0/0) 8-bit dual-phase master-slave CMOS DFF lowering of SOC-002 pp_pmp_lock_byte: locked PMP configuration byte remains immutable under non-overlapping SKY130 clock timing (95 decls, 28.5 KiB gz, 26.7 ms Wasm).",
@@ -750,7 +750,7 @@
     },
     {
       "key": "cmos0_buridan_no_go",
-      "tier": "PhysProofSoC · Tier-0 CIC₀ (<70ms)",
+      "tier": "PhysProofSoC \u00b7 Tier-0 CIC\u2080 (<70ms)",
       "module": "PhysProofSoC.Cmos0",
       "decl": "PhysProofSoC.Cmos0.buridan_metastable_no_go",
       "summary": "Tier-0 Pure CIC_0 (0/0/0) constructive Buridan Metastability No-Go Theorem: arbitrary-depth finite acyclic CMOS GateNets (INV/NAND2/NOR2/MUX2) fed forbidden-band MetaX inputs can never forge deterministic Low0 or High1 (68 decls, 23.5 KiB gz, 24.6 ms Wasm).",
@@ -762,7 +762,7 @@
     },
     {
       "key": "cmos0_all_six_mutants",
-      "tier": "PhysProofSoC · Tier-0 CIC₀ (<70ms)",
+      "tier": "PhysProofSoC \u00b7 Tier-0 CIC\u2080 (<70ms)",
       "module": "PhysProofSoC.CmosMutants0",
       "decl": "PhysProofSoC.CmosMutants0.all_six_cmos_mutants_killed",
       "summary": "Tier-0 Pure CIC_0 (0/0/0) refutation of all 6/6 mandatory CMOS hardware mutants: C1 NMOS/PMOS terminal-relative rail-death cascade (k=2 forbidden, k=3 inverted), C2 missing pull-up High-Z, C3 crowbar ShortConflict, C4 perturbed RawVoltSpec collapsed-margin band failure, C5 Buridan metastable forgery, and C6 dual-phase DFF overlap contention + setup/hold violations (300 decls, 95.5 KiB gz, 54.0 ms Wasm).",
@@ -774,7 +774,7 @@
     },
     {
       "key": "cmos0_soc014_bundle",
-      "tier": "PhysProofSoC · Tier-0 CIC₀ (<70ms)",
+      "tier": "PhysProofSoC \u00b7 Tier-0 CIC\u2080 (<70ms)",
       "module": "PhysProofSoC.CmosMutants0",
       "decl": "PhysProofSoC.CmosMutants0.soc014_cmos0_headline_bundle",
       "summary": "Tier-0 Pure CIC_0 (0/0/0) unified SOC-014 Silicon Spine bundle uniting L0 SKY130 mV static discipline -> L0.5 4-valued switch soundness -> Buridan No-Go -> 64-bit SOC-001 vault gate -> SOC-002 master-slave DFF -> SKY130 >500,000x Landauer floor -> 6/6 killed hardware mutants (355 decls, 117.5 KiB gz, 69.5 ms Wasm).",
@@ -786,7 +786,7 @@
     },
     {
       "key": "cmos0_landauer_sky130",
-      "tier": "PhysProofSoC · Tier-0 CIC₀ (<70ms)",
+      "tier": "PhysProofSoC \u00b7 Tier-0 CIC\u2080 (<70ms)",
       "module": "PhysProofSoC.Cmos0",
       "decl": "PhysProofSoC.Cmos0.cmos0_landauer_slice_sky130_300k",
       "summary": "Tier-0 Pure CIC_0 (0/0/0) thermodynamic switching-floor coupling of SOC-004 LandauerTile to SKY130 1.8 V 1 fF CMOS toggles: every erased bit dissipates > 500,000 x k_B T ln 2 at 300 K (174 decls, 44.2 KiB gz, 43.2 ms Wasm).",
@@ -798,7 +798,7 @@
     },
     {
       "key": "leanos_stage3_sv39_opt",
-      "tier": "PhysProof OS · Stage 3",
+      "tier": "PhysProof OS \u00b7 Stage 3",
       "module": "PhysProofOS.Stage3Sv39Ipc",
       "decl": "PhysProofOS.Stage3Sv39Ipc.stage3_superopt_boots_ok",
       "summary": "193-insn superopt Stage-3 RV64GC ROM: live 3-level Sv39 (23 walks, ASID 1->2), 7-entry locked PMP, RV64M F_{2^61-1} Wegman-Carter IPC MAC + 1-bit tamper reject + Page Fault (mcause=13) + Vault PMP trap (mcause=5) -> IPC_MAC_REJ_MMU_OK.",
@@ -808,7 +808,7 @@
     },
     {
       "key": "leanos_stage3_vault_pmp",
-      "tier": "PhysProof OS · Stage 3",
+      "tier": "PhysProof OS \u00b7 Stage 3",
       "module": "PhysProofOS.Stage3Sv39Ipc",
       "decl": "PhysProofOS.Stage3Sv39Ipc.stage3_booted_pmp_blocks_adversarial_vault_pte",
       "summary": "Stage-3 Defense-in-Depth: even with a live adversarial Domain-B Sv39 PTE mapping VA 0x1000 -> PA 0x8000_1000, hardware-locked PMP1 blocks Vault exfiltration (mcause=5) while cross-domain VA 0x3000 traps Sv39 (mcause=13).",
@@ -818,7 +818,7 @@
     },
     {
       "key": "leanos_p61_rv64_mac",
-      "tier": "PhysProof OS · Stage 3 Crypto",
+      "tier": "PhysProof OS \u00b7 Stage 3 Crypto",
       "module": "PhysProofOS.P61Rv64Mac",
       "decl": "PhysProofOS.P61Rv64Mac.wcMac61Routine_universal_unique_key",
       "summary": "Constant-time branchless RV64M F_{2^61-1} Wegman-Carter MAC (21 insns / 84 B): exact 1/(2^61-1) forgery bound & unconditional 1-bit tamper rejection lifted directly onto bare-metal RV64GC machine words.",
@@ -828,7 +828,7 @@
     },
     {
       "key": "leanos_rustc_validation",
-      "tier": "PhysProof OS · Compiler TCB",
+      "tier": "PhysProof OS \u00b7 Compiler TCB",
       "module": "PhysProofOS.RustcValidation",
       "decl": "PhysProofOS.RustcValidation.rustc_stage1_contract_end_to_end",
       "summary": "Closing the TCB: 10/10 real rustc 1.100.0 (riscv64gc-unknown-none-elf) compiled firmware functions (90 insns / 360 B, 0 relocs) universally translation-validated in Lean 4.",
@@ -838,7 +838,7 @@
     },
     {
       "key": "leanos_rustc_crypto",
-      "tier": "PhysProof OS · Compiler TCB",
+      "tier": "PhysProof OS \u00b7 Compiler TCB",
       "module": "PhysProofOS.RustcCryptoValidation",
       "decl": "PhysProofOS.RustcCryptoValidation.rustc_crypto_bundle_valid",
       "summary": "Closing the Crypto Compiler TCB: live rustc 1.100.0 RV64GC rv64_vault_otp_seal_byte (2 insns) + rv64_wc_mac_block (48 insns, 0 branches/div/mem) universally translation-validated against PhysProofISA.ItsCrypto.",
@@ -848,7 +848,7 @@
     },
     {
       "key": "leanos_const_time",
-      "tier": "PhysProof ISA · Constant-Time",
+      "tier": "PhysProof ISA \u00b7 Constant-Time",
       "module": "PhysProofISA.ConstTime",
       "decl": "PhysProofISA.ConstTime.checkBlockCt_trace_sound",
       "summary": "Architectural constant-time taint verifier hoisted to PhysProofISA.ConstTime over Stage3Isa: secret-independent control flow, memory addresses, div/rem operands, and indirect jumps across straight-line blocks, leaf functions, and public-bound loops.",
@@ -858,7 +858,7 @@
     },
     {
       "key": "leanos_superopt_equiv",
-      "tier": "PhysProof OS · Superopt & CT",
+      "tier": "PhysProof OS \u00b7 Superopt & CT",
       "module": "PhysProofOS.SuperoptEquiv",
       "decl": "PhysProofOS.SuperoptEquiv.superopt_ct_headline_bundle",
       "summary": "Universal C-ABI frame-preserving RV64GC superopt & CT bundle: 12->6 branchless Sv39 PTE leaf (-50% size, CT upgrade over rustc 1.100.0), callee-saved/memory-invariance proofs, CT certification of OTP/wc_mac_block/Horner loop, and 6/6 kernel-rejected mutants.",
@@ -868,7 +868,7 @@
     },
     {
       "key": "leanos_superopt_certs",
-      "tier": "PhysProof OS · Superopt & CT",
+      "tier": "PhysProof OS \u00b7 Superopt & CT",
       "module": "PhysProofOS.SuperoptCerts",
       "decl": "PhysProofOS.SuperoptCerts.superopt_certs_headline_bundle",
       "summary": "Offline template-guided RV64I superoptimizer pure-Lean 4 certificates: 4 synthesized branchless CT kernels (encode_pmp_napot_4k 6->5, syscall_authorized 12->5, syscall_required_cap 9->7, stage1_pmpcfg0_is_wx_locked 25->12; 64->35 total, -45.3%) under LeafFuncEquiv + static checkBlockCtOk + 3 kernel-killed mutants (full dynamic LeafFuncAbiCtEquiv CI-gated).",
@@ -878,7 +878,7 @@
     },
     {
       "key": "leanos_superopt_rom_splice",
-      "tier": "PhysProof OS · Superopt & CT",
+      "tier": "PhysProof OS \u00b7 Superopt & CT",
       "module": "PhysProofOS.SuperoptRomSplice",
       "decl": "PhysProofOS.SuperoptRomSplice.superopt_rom_splice_headline_bundle",
       "summary": "Compositional 5-kernel superopt ROM splicing under locked STAGE1_PMPCFG0=0x9B9D1818: replaces live rustc 1.100.0 kernels with branchless CT superopt kernels (138->109 insns -21.0%, 164->129 cyc -21.3%) with identical SPLICE_OK UART & PMP observables.",
@@ -888,7 +888,7 @@
     },
     {
       "key": "leanos_superopt_crypto_certs",
-      "tier": "PhysProof OS · Superopt & CT",
+      "tier": "PhysProof OS \u00b7 Superopt & CT",
       "module": "PhysProofOS.SuperoptCryptoCerts",
       "decl": "PhysProofOS.SuperoptCryptoCerts.superopt_crypto_certs_headline_bundle",
       "summary": "Offline CEGIS RV64IM crypto/field/CT superoptimizer pure-Lean 4 certificates: 7 branchless CT kernels (wc_mac_block_p61 48->18 -62.5%, p61_mul 17->13, p61_mod_reduce 10->9, p61_add_mod 8->7, ct_select64 7->6, ct_eq64 5->3, ct_is_zero64 5->2; 100->58 total, -42.0%, zero solver trust) + 4 kernel-killed mutants.",
@@ -898,7 +898,7 @@
     },
     {
       "key": "leanos_microkernel_opt",
-      "tier": "PhysProof OS · Stage 2",
+      "tier": "PhysProof OS \u00b7 Stage 2",
       "module": "PhysProofOS.Microkernel",
       "decl": "PhysProofOS.Microkernel.microkernel_superopt_boots_ok",
       "summary": "72-insn superopt RV64GC ECALL microkernel ROM: SYS_OTP_SEAL + zeroize + 3x SYS_UART_PUTC + 5/5 scrubs + Vault trap -> SYS_OK.",
@@ -908,7 +908,7 @@
     },
     {
       "key": "leanos_roundtrip_ni",
-      "tier": "PhysProof OS · Stage 2",
+      "tier": "PhysProof OS \u00b7 Stage 2",
       "module": "PhysProofOS.Microkernel",
       "decl": "PhysProofOS.Microkernel.roundtrip_ecall_noninterference",
       "summary": "P=NP-invariant round-trip U -> ecall -> M -> mret -> U information-theoretic noninterference over arbitrary U-mode programs.",
@@ -918,7 +918,7 @@
     },
     {
       "key": "leanos_sv39_pmp",
-      "tier": "PhysProof OS · Stage 2B",
+      "tier": "PhysProof OS \u00b7 Stage 2B",
       "module": "PhysProofOS.SecurityProof",
       "decl": "PhysProofOS.SecurityProof.sv39_vault_unmapped_pmp_layered",
       "summary": "Defense-in-depth: hardware-locked PMP blocks Secret Vault & M-ROM even under arbitrary adversarial S-mode Sv39 page tables.",
@@ -928,7 +928,7 @@
     },
     {
       "key": "leanos_wc_poly_bound",
-      "tier": "PhysProof ISA · ITS Crypto",
+      "tier": "PhysProof ISA \u00b7 ITS Crypto",
       "module": "PhysProofISA.ItsCrypto",
       "decl": "PhysProofISA.ItsCrypto.wcPolyMac61_forgery_keys_le",
       "summary": "Multi-block Wegman-Carter polynomial MAC forgery bound over prime field F_{2^61-1} (<= d/(2^61-1) unconditionally).",
@@ -938,7 +938,7 @@
     },
     {
       "key": "leanos_p61_prime",
-      "tier": "PhysProof ISA · ITS Crypto",
+      "tier": "PhysProof ISA \u00b7 ITS Crypto",
       "module": "PhysProofISA.ItsCrypto",
       "decl": "PhysProofISA.ItsCrypto.p61_prime",
       "summary": "Self-contained zero-Mathlib kernel Pocklington primality certificate for Mersenne prime P61 = 2^61 - 1.",
@@ -948,7 +948,7 @@
     },
     {
       "key": "leanos_wc_mac61",
-      "tier": "PhysProof ISA · ITS Crypto",
+      "tier": "PhysProof ISA \u00b7 ITS Crypto",
       "module": "PhysProofISA.ItsCrypto",
       "decl": "PhysProofISA.ItsCrypto.wcMac61_universal_unique_key",
       "summary": "Wegman-Carter strongly universal_2 unique-key theorem over F_{2^61-1} (exact 1/(2^61-1) forgery bound).",
@@ -958,7 +958,7 @@
     },
     {
       "key": "leanos_noninterference",
-      "tier": "PhysProof OS · Stage 1",
+      "tier": "PhysProof OS \u00b7 Stage 1",
       "module": "PhysProofOS.SecurityProof",
       "decl": "PhysProofOS.SecurityProof.umode_secret_noninterference",
       "summary": "P=NP & P=BQP invariant hardware-enforced noninterference across arbitrary U-mode programs and step counts.",
@@ -968,7 +968,7 @@
     },
     {
       "key": "leanos_isolation_opt",
-      "tier": "PhysProof OS · Stage 1",
+      "tier": "PhysProof OS \u00b7 Stage 1",
       "module": "PhysProofOS.BootProof",
       "decl": "PhysProofOS.BootProof.isolation_superopt_traps_and_boots_ok",
       "summary": "44-insn superopt Stage-1 locked-PMP ROM (-24.1% size, -23.7% cyc) trapping U-mode vault exfiltration -> PMP_OK.",
@@ -978,7 +978,7 @@
     },
     {
       "key": "soc_vault_gate",
-      "tier": "PhysProof-SoC · RTL v0.1",
+      "tier": "PhysProof-SoC \u00b7 RTL v0.1",
       "module": "PhysProofSoC.RtlIr",
       "decl": "PhysProofSoC.RtlIr.ir_vault_gate_blocks_non_mmode",
       "summary": "Hardware Vault Gate AST: CE, WE, rdata_bus, and zeroize strobe are identically 0 in non-M mode.",
@@ -988,7 +988,7 @@
     },
     {
       "key": "soc_pmp_lock",
-      "tier": "PhysProof-SoC · RTL v0.1",
+      "tier": "PhysProof-SoC \u00b7 RTL v0.1",
       "module": "PhysProofSoC.RtlIr",
       "decl": "PhysProofSoC.RtlIr.ir_pmp_lock_byte_immutable",
       "summary": "Hardware PMP L=1 lock byte AST unconditionally retains configuration until hardware reset.",
@@ -998,7 +998,7 @@
     },
     {
       "key": "soc_mac61_eq",
-      "tier": "PhysProof-SoC · RTL v0.1",
+      "tier": "PhysProof-SoC \u00b7 RTL v0.1",
       "module": "PhysProofSoC.Mac61Tile",
       "decl": "PhysProofSoC.Mac61Tile.hwMac61_eq_wcMac61",
       "summary": "Constant-time hardware Mersenne-61 MAC datapath equals PhysProofISA.ItsCrypto.wcMac61 over F_{2^61-1}.",
@@ -1008,7 +1008,7 @@
     },
     {
       "key": "soc_landauer_zeroize",
-      "tier": "PhysProof-SoC · RTL v0.1",
+      "tier": "PhysProof-SoC \u00b7 RTL v0.1",
       "module": "PhysProofSoC.LandauerTile",
       "decl": "PhysProofSoC.LandauerTile.bitErasures_zeroize_exact",
       "summary": "1-cycle hardware Vault zeroize erases exactly popcount(secret) bits (exact Landauer erasure witness).",
@@ -1018,7 +1018,7 @@
     },
     {
       "key": "soc_cycle_ni",
-      "tier": "PhysProof-SoC · RTL v0.2",
+      "tier": "PhysProof-SoC \u00b7 RTL v0.2",
       "module": "PhysProofSoC.RefinementProof",
       "decl": "PhysProofSoC.RefinementProof.rtl_cycle_vault_noninterference",
       "summary": "Cycle-accurate wire-level noninterference under live 3-level Sv39 + 8-entry PMP + custom-0: U-mode binaries leak 0 bits of the 4 KB Secret Vault across all cycles, UART, mmuWalks, and Landauer CSRs.",
@@ -1028,7 +1028,7 @@
     },
     {
       "key": "soc_inst_refines",
-      "tier": "PhysProof-SoC · RTL v0.2",
+      "tier": "PhysProof-SoC \u00b7 RTL v0.2",
       "module": "PhysProofSoC.RefinementProof",
       "decl": "PhysProofSoC.RefinementProof.rtl_inst_refines_stepSecure",
       "summary": "Backward-compatible 4-phase synchronous Stage-3 RTL FSM refines Stage-1/2 PhysProofISA.Rv64.stepSecure identically when satp=Bare and PMP4..7 are off.",
@@ -1038,7 +1038,7 @@
     },
     {
       "key": "soc_custom0_dec",
-      "tier": "PhysProof-SoC · RTL v0.2",
+      "tier": "PhysProof-SoC \u00b7 RTL v0.2",
       "module": "PhysProofSoC.RtlIr",
       "decl": "PhysProofSoC.RtlIr.ir_custom0_zeroize_traps_non_mmode",
       "summary": "Verified custom-0 (0x0B) hardware decoder AST (pp_custom0_dec): pp.zeroize strobe is identically 0 and traps mcause=2 in U-mode and S-mode.",
@@ -1048,7 +1048,7 @@
     },
     {
       "key": "soc_stage3_refines",
-      "tier": "PhysProof-SoC · RTL v0.2",
+      "tier": "PhysProof-SoC \u00b7 RTL v0.2",
       "module": "PhysProofSoC.RefinementProof",
       "decl": "PhysProofSoC.RefinementProof.rtl_inst_refines_stepStage3",
       "summary": "4-phase synchronous RTL FSM (fetch->decode->exec->wb) refines PhysProofISA.Stage3Isa.stepStage3 (RV64IMW + Zicsr + S-mode/Sv39 + 8-entry PMP) identically.",
@@ -1058,7 +1058,7 @@
     },
     {
       "key": "soc_sv39_vault_sep",
-      "tier": "PhysProof-SoC · RTL v0.2",
+      "tier": "PhysProof-SoC \u00b7 RTL v0.2",
       "module": "PhysProofSoC.RefinementProof",
       "decl": "PhysProofSoC.RefinementProof.rtl_sv39_separates_page_fault_from_vault_pmp_fault",
       "summary": "Live 3-level Sv39 PTW separates unmapped Page Faults (mcause=13) from physical Vault PMP1 Access Fault (mcause=5, vault_ce=0, vault_rdata_bus=0 across all 4 cycles) over any pmp6-resident page table.",
@@ -1068,7 +1068,7 @@
     },
     {
       "key": "soc_custom0_mac61",
-      "tier": "PhysProof-SoC · RTL v0.2",
+      "tier": "PhysProof-SoC \u00b7 RTL v0.2",
       "module": "PhysProofSoC.RefinementProof",
       "decl": "PhysProofSoC.RefinementProof.rtl_custom0_mac61_eq_wcMac61",
       "summary": "Verified custom-0 pp.mac61 instruction executes constant-time F_{2^61-1} Wegman-Carter MAC identically to PhysProofISA.ItsCrypto.wcMac61 in 1 instruction.",
@@ -1078,7 +1078,7 @@
     },
     {
       "key": "soc_custom0_zeroize_trap",
-      "tier": "PhysProof-SoC · RTL v0.2",
+      "tier": "PhysProof-SoC \u00b7 RTL v0.2",
       "module": "PhysProofSoC.RefinementProof",
       "decl": "PhysProofSoC.RefinementProof.rtl_custom0_zeroize_traps_non_mmode",
       "summary": "Verified custom-0 pp.zeroize instruction unconditionally traps Illegal Instruction (mcause=2) with vault_zeroize_en=0 and unchanged Vault memory in U/S-mode.",
@@ -1088,7 +1088,7 @@
     },
     {
       "key": "soc_rtl_const_time",
-      "tier": "PhysProof-SoC · RTL CT",
+      "tier": "PhysProof-SoC \u00b7 RTL CT",
       "module": "PhysProofSoC.RtlConstTime",
       "decl": "PhysProofSoC.RtlConstTime.rtl_ct_wasm_bundle",
       "summary": "Cycle-accurate RTL constant-time bridge (PhysProofISA.ConstTime -> RefinementProof -> SocCore): 4-cycle custom-0 pp.mac61 noninterference across all digital control/address wires + fixed-latency RTL vs early-exit multiplier mutant counterexample.",
@@ -1098,7 +1098,7 @@
     },
     {
       "key": "soc_rtl_ir_ct_mul",
-      "tier": "PhysProof-SoC · RTL CT",
+      "tier": "PhysProof-SoC \u00b7 RTL CT",
       "module": "PhysProofSoC.RtlIr",
       "decl": "PhysProofSoC.RtlIr.ir_ct_mul_ctrl_operand_independent",
       "summary": "Synthesizable constant-time Zkt RV64M / pp.mac61 multiply controller AST (pp_ct_mul_ctrl): fixed 4-cycle timing/control outputs (mul_busy, mul_stall, mul_done, early_exit_en=0, next_cycle_cnt) are bit-identical across arbitrary (rs1_val, rs2_val) operand pairs.",
@@ -1108,7 +1108,7 @@
     },
     {
       "key": "soc_rtl_const_time_pmp",
-      "tier": "PhysProof-SoC · RTL CT",
+      "tier": "PhysProof-SoC \u00b7 RTL CT",
       "module": "PhysProofSoC.RtlConstTime",
       "decl": "PhysProofSoC.RtlConstTime.rtl_ct_stage3Pmp_wasm_bundle",
       "summary": "Cycle-accurate locked-PMP RTL constant-time bridge under active 7-entry STAGE3_PMPCFG0 and arbitrary Bare/Sv39 satp: 4-cycle custom-0 pp.mac61 wire noninterference + early-exit multiplier mutant counterexample.",
@@ -1118,7 +1118,7 @@
     },
     {
       "key": "system_custom0_lowering",
-      "tier": "PhysProof System · Integration",
+      "tier": "PhysProof System \u00b7 Integration",
       "module": "PhysProofSystem.Custom0Lowering",
       "decl": "PhysProofSystem.Custom0Lowering.custom0_mac61_lowers_rustc_wc_mac_block",
       "summary": "Cross-layer custom-0 lowering theorem: 1-instruction silicon pp.mac61 (4 B) universally refines 48-instruction rustc 1.100.0 RV64GC rv64_wc_mac_block (192 B, 48x compression) over F_{2^61-1}.",
@@ -1128,7 +1128,7 @@
     },
     {
       "key": "soc_lrat0_stage0_cic0",
-      "tier": "PhysProofSoC · Tier-0 CIC₀ (<70ms)",
+      "tier": "PhysProofSoC \u00b7 Tier-0 CIC\u2080 (<70ms)",
       "module": "PhysProofSoC.Lrat0",
       "decl": "PhysProofSoC.Lrat0.lrat0_stage0_cic0_headline_bundle",
       "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 quots, 0 opaques) universal soundness of linear-time RUP+Delete LRAT & Stage-0 RV64IM VCG 7-clause refutation binding for physproof-system/metal VMP1 .pcbm admission, plus 4/4 constructively killed mutants L1..L4 incl. arXiv:2611.28704 dummy-CNF forgery (289 decls, 157.7 KiB gz, 69.8 ms Wasm).",
@@ -1140,7 +1140,7 @@
     },
     {
       "key": "cartpole4d_crown_e4",
-      "tier": "PhysProof · Tier-0 CIC₀ Neural Control",
+      "tier": "PhysProof \u00b7 Tier-0 CIC\u2080 Neural Control",
       "module": "PhysProof.Targets.NeuralControl.KernelReplay.CartPole4DCert",
       "decl": "PhysProof.NeuralControl.KernelReplay.CartPole4DCert.cartpole4d_crown_e4_certificate",
       "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) nonlinear 4D CartPole Q4.11 4->8->1 ReLU MLP exact integer Aff4 oblique-parallelotope certificate (2,199 leaves, rho=31/32, ball trap, plus constructive refutations of 1-LSB bias/weight tampers & passive u=0; 491 decls, 130.5 KiB gz, 479.7 ms Wasm).",
@@ -1152,7 +1152,7 @@
     },
     {
       "key": "landauer_raw_trajectory_e4",
-      "tier": "PhysProof · Tier-0 CIC₀ E4 Raw Data",
+      "tier": "PhysProof \u00b7 Tier-0 CIC\u2080 E4 Raw Data",
       "module": "PhysProof.Validation.RawData.LandauerRawTrajectoryCert",
       "decl": "PhysProof.Validation.RawData.LandauerRawTrajectoryCert.landauer_raw_trajectory_e4_certificate",
       "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) E4 raw-trajectory Landauer erasure certificate across Berut (2012) & Jun-Gavrilov-Bechhoefer (2014) exact rational ln 2 arctanh brackets + sub-Landauer forgery mutants (403 decls, 127.7 KiB gz, 53.9 ms Wasm).",
@@ -1164,7 +1164,7 @@
     },
     {
       "key": "alpha_recoil_tabletop_e4",
-      "tier": "PhysProof · Tier-0 CIC₀ E4 Raw Data",
+      "tier": "PhysProof \u00b7 Tier-0 CIC\u2080 E4 Raw Data",
       "module": "PhysProof.Validation.RawData.AlphaRecoilTabletopCert",
       "decl": "PhysProof.Validation.RawData.AlphaRecoilTabletopCert.alpha_recoil_tabletop_e4_certificate",
       "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) E4 tabletop atomic-recoil fine-structure constant certificate certifying Morel Rb-87 LKB vs. Parker Cs-133 Berkeley (>5.4 sigma), Fan (2023) QED & CODATA 2022 rational tension bounds + zero-tension mutants (312 decls, 105.8 KiB gz, 45.7 ms Wasm).",
@@ -1176,7 +1176,7 @@
     },
     {
       "key": "neutrino_oscillation_poisson_e4",
-      "tier": "PhysProof · Tier-0 CIC₀ E4 Raw Data",
+      "tier": "PhysProof \u00b7 Tier-0 CIC\u2080 E4 Raw Data",
       "module": "PhysProof.Validation.RawData.NeutrinoOscillationPoissonCert",
       "decl": "PhysProof.Validation.RawData.NeutrinoOscillationPoissonCert.neutrino_oscillation_poisson_e4_certificate",
       "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) E4 neutrino oscillation certificate across KamLAND, Daya Bay EH3 & T2K published bin summaries with exact rational Poisson upper-tail bounds + zero-mixing mutants (278 decls, 63.9 KiB gz, 37.1 ms Wasm).",
@@ -1188,7 +1188,7 @@
     },
     {
       "key": "storz_superconducting_bell_e4",
-      "tier": "PhysProof · Tier-0 CIC₀ E4 Raw Data",
+      "tier": "PhysProof \u00b7 Tier-0 CIC\u2080 E4 Raw Data",
       "module": "PhysProof.Validation.RawData.StorzSuperconductingBellCert",
       "decl": "PhysProof.Validation.RawData.StorzSuperconductingBellCert.storz_superconducting_bell_e4_certificate",
       "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) E4 Storz et al. (2023) 30m superconducting loophole-free Bell certificate (S=2.0747+/-0.0033, N=2^20, >22.6 sigma), exhaustive 16-strategy deterministic LHV bound (S<=2), Hoeffding exponent & LHV/PR-box mutants (344 decls, 120.0 KiB gz, 52.5 ms Wasm).",
@@ -1200,7 +1200,7 @@
     },
     {
       "key": "stage0_lrat_rv64_cic0",
-      "tier": "PhysProofOS · Tier-0 CIC₀ RV64GC TV",
+      "tier": "PhysProofOS \u00b7 Tier-0 CIC\u2080 RV64GC TV",
       "module": "PhysProofOS.Stage0LratValidation",
       "decl": "PhysProofOS.Stage0LratValidation.stage0_lrat_rv64_validation_cic0_bundle",
       "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) live rustc 1.100.1 --target riscv64gc-unknown-none-elf translation validation of stage0-lrat-check (35 RV64GC insns / 140 B, 0 relocations, 0 branches) universally refining Lrat0 RUP semantics + 4/4 mutants killed (525 decls, 249.0 KiB gz, 368.4 ms Wasm).",
@@ -1212,7 +1212,7 @@
     },
     {
       "key": "quadrotor6d_crown_e4",
-      "tier": "PhysProof · Tier-0 CIC₀ Neural Control",
+      "tier": "PhysProof \u00b7 Tier-0 CIC\u2080 Neural Control",
       "module": "PhysProof.Targets.NeuralControl.KernelReplay.Quadrotor6DCert",
       "decl": "PhysProof.NeuralControl.KernelReplay.Quadrotor6DCert.quadrotor6d_crown_e4_certificate",
       "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) nonlinear 6D Planar Quadrotor Q4.11 6->12->2 ReLU MLP exact integer Aff6 oblique-parallelotope certificate (16,726 leaves, rho=31/32, ball trap, exact 6x6 Bareiss-Sylvester SPD, plus constructive refutations of +1/2048 1-LSB bias tamper, -1/2048 1-LSB weight tamper & passive u=0; 648 decls, 229.5 KiB gz, 811.8 ms Wasm).",
@@ -1224,7 +1224,7 @@
     },
     {
       "key": "symplectic4d_crown_e4",
-      "tier": "PhysProof · Tier-0 CIC₀ Neural Control",
+      "tier": "PhysProof \u00b7 Tier-0 CIC\u2080 Neural Control",
       "module": "PhysProof.Targets.NeuralControl.KernelReplay.Symplectic4DCert",
       "decl": "PhysProof.NeuralControl.KernelReplay.Symplectic4DCert.symplectic4d_crown_e4_certificate",
       "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) 4D Symplectic Stormer-Verlet KDK Q4.11 4->8->1 ReLU MLP exact integer Aff4 oblique-parallelotope certificate (763 leaves, rho=31/32, ball trap, plus constructive refutations of -1/2048 1-LSB bias/weight tampers & passive u=0; 522 decls, 124.9 KiB gz, 569.8 ms Wasm).",
@@ -1236,7 +1236,7 @@
     },
     {
       "key": "lindblad2q_crown_e4",
-      "tier": "PhysProof · Tier-0 CIC₀ Neural Control",
+      "tier": "PhysProof \u00b7 Tier-0 CIC\u2080 Neural Control",
       "module": "PhysProof.Targets.NeuralControl.KernelReplay.Lindblad2QCert",
       "decl": "PhysProof.NeuralControl.KernelReplay.Lindblad2QCert.lindblad2q_crown_e4_certificate",
       "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) 2-Qubit Lindblad Bell-manifold (|Phi+>) Q4.11 4->8->2 ReLU MLP exact integer Aff4 oblique-parallelotope certificate (1,670 leaves, rho=15/16, ball trap, plus constructive refutations of +1/2048 1-LSB bias tamper, -1/2048 1-LSB weight tamper & uncontrolled decoherence u=0; 552 decls, 133.9 KiB gz, 842.8 ms Wasm).",
@@ -1248,7 +1248,7 @@
     },
     {
       "key": "zeta_hasse_functional_eq",
-      "tier": "PhysProof · Tier-0 CIC₀ #lab/zeta",
+      "tier": "PhysProof \u00b7 Tier-0 CIC\u2080 #lab/zeta",
       "module": "PhysProof.NumberTheory.Zeta.HasseWeilSpectralBridge",
       "decl": "PhysProof.NumberTheory.Zeta.HasseWeilSpectralBridge.hasse_weil_local_functional_and_positivity",
       "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) local Hasse-Weil Euler form functional equation Q_p(v, p*u) = p * Q_p(u, v) and exact positivity equivalence a^2 <= 4p <-> forall u v, 0 <= Q_p(u, v) (PP-0234; 358 decls, 171.9 KiB gz, 324.0 ms Wasm).",
@@ -1260,7 +1260,7 @@
     },
     {
       "key": "zeta_frobenius_cassini_positivity",
-      "tier": "PhysProof · Tier-0 CIC₀ #lab/zeta",
+      "tier": "PhysProof \u00b7 Tier-0 CIC\u2080 #lab/zeta",
       "module": "PhysProof.NumberTheory.Zeta.HasseWeilSpectralBridge",
       "decl": "PhysProof.NumberTheory.Zeta.HasseWeilSpectralBridge.frobenius_newton_trace_cassini_positivity",
       "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) Frobenius Newton-trace recurrence Cassini identity t_{k+1}^2 - t_k t_{k+2} = (4p - a^2) p^k with strict Hasse positivity and super-Hasse sign-flip negative control (PP-0235; 354 decls, 159.4 KiB gz, 117.1 ms Wasm).",
@@ -1272,7 +1272,7 @@
     },
     {
       "key": "zeta_frobenius_gram_unitarity",
-      "tier": "PhysProof · Tier-0 CIC₀ #lab/zeta",
+      "tier": "PhysProof \u00b7 Tier-0 CIC\u2080 #lab/zeta",
       "module": "PhysProof.NumberTheory.Zeta.HasseWeilSpectralBridge",
       "decl": "PhysProof.NumberTheory.Zeta.HasseWeilSpectralBridge.frobenius_gram_conformal_unitarity_iff_hasse",
       "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) Frobenius companion conformal Gram unitarity F^T G F = p G, det(F^k) = p^k, and exact positive-definiteness iff a^2 < 4p with negative control at (-a, 2) (PP-0236; 404 decls, 208.6 KiB gz, 107.1 ms Wasm).",
@@ -1284,7 +1284,7 @@
     },
     {
       "key": "zeta_bsd_benchmark_curves",
-      "tier": "PhysProof · Tier-0 CIC₀ #lab/zeta",
+      "tier": "PhysProof \u00b7 Tier-0 CIC\u2080 #lab/zeta",
       "module": "PhysProof.NumberTheory.Zeta.HasseWeilSpectralBridge",
       "decl": "PhysProof.NumberTheory.Zeta.HasseWeilSpectralBridge.bsd_benchmark_curves_11a1_37a1_hasse_verified",
       "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) finite-field projective point-counting over F_p for Cremona 11a1 (7 primes, 5 | #E(F_p), a_p^2 < 4p) and 37a1 (8 primes, a_p^2 < 4p, 5 not-div #E(F_3)=7) (PP-0237; 387 decls, 142.1 KiB gz, 1168.9 ms Wasm).",
@@ -1296,7 +1296,7 @@
     },
     {
       "key": "acrobot_hybrid4d_crown_e4",
-      "tier": "PhysProof · Tier-0 CIC₀ Neural Control",
+      "tier": "PhysProof \u00b7 Tier-0 CIC\u2080 Neural Control",
       "module": "PhysProof.Targets.NeuralControl.KernelReplay.AcrobotHybrid4DCert",
       "decl": "PhysProof.NeuralControl.KernelReplay.AcrobotHybrid4DCert.acrobot_hybrid4d_crown_e4_certificate",
       "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) 4D Global Acrobot Swing-Up + Upright Catch Q4.11 4->8->1 ReLU MLP exact integer certificate: 216 global energy-pumping tiles (rho_e=127/128), kernel-computed catch-box Lyapunov handoff (41,944 < 44,814), 981 upright Aff4 leaves (rho=31/32, ball trap, 4x4 Bareiss-Sylvester SPD), plus constructive refutations of 1-LSB bias/weight tampers & passive u=0 (570 decls, 138.7 KiB gz, 2,468.7 ms Wasm).",
@@ -1308,7 +1308,7 @@
     },
     {
       "key": "toffoli3q6d_crown_e4",
-      "tier": "PhysProof · Tier-0 CIC₀ Neural Control",
+      "tier": "PhysProof \u00b7 Tier-0 CIC\u2080 Neural Control",
       "module": "PhysProof.Targets.NeuralControl.KernelReplay.Toffoli3Q6DCert",
       "decl": "PhysProof.NeuralControl.KernelReplay.Toffoli3Q6DCert.toffoli3q6d_crown_e4_certificate",
       "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) 6D 3-Qubit Toffoli / Phase-Flip Stabilizer Q4.11 6->12->3 ReLU MLP exact integer Aff6 oblique-parallelotope certificate: 17,847 certified partition leaves (15,554 decrease + 2,292 outside + 1 insideBall, depth 24, rho=31/32, ball trap, 6x6 Bareiss-Sylvester SPD, full 17,847-leaf geometry proof), plus constructive refutations of 1-LSB bias/weight tampers & passive u=0 (1,033 decls, 411.1 KiB gz, 4,160.0 ms Wasm).",
@@ -1320,7 +1320,7 @@
     },
     {
       "key": "wave3_unstable_ctrl_cic0",
-      "tier": "PhysProof · Tier-0 CIC₀ Neural Control",
+      "tier": "PhysProof \u00b7 Tier-0 CIC\u2080 Neural Control",
       "module": "PhysProof.Targets.NeuralControl.KernelReplay.Wave3UnstableCtrlCert",
       "decl": "PhysProof.NeuralControl.KernelReplay.Wave3UnstableCtrlCert.wave3_unstable_12d_16d_20d_crown_kernel_replay_cert",
       "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) Wave 3 #lab/sweep open-loop-unstable 12D Quadrotor + 16D Earnshaw MagLev + 20D L1/L2 Orbital Q4.11 parallel-chord Back-Substituting CROWN-BaB certificate: 249 boxes (83+82+84) proved to tile the checked 2D slice, integer CLF contraction & CBF checks on 21 of them (7 per plant), provable Naive IBP failure on all 3 tightest leaves, and 12/12 tamper mutant rejections (1-LSB bias/weight, u=0 dead-stick, forged unsafe breach; 539 decls, 157.2 KiB gz, 36.81s 1T nanoda_lib 0.4.33 Wasm).",
@@ -1332,7 +1332,7 @@
     },
     {
       "key": "integer_gram_psd_cic0",
-      "tier": "PhysProof · Tier-0 CIC₀ Operator Theory",
+      "tier": "PhysProof \u00b7 Tier-0 CIC\u2080 Operator Theory",
       "module": "PhysProof.Analysis.Operator.IntegerGramPSDCert",
       "decl": "PhysProof.Analysis.Operator.IntegerGramPSDCert.integer_gram_psd_cic0_certificate",
       "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) exact integer Gram matrix PSD/SPD kernel certificate (CNL-20261220-BEA0 Wave 3 PR 3A): universal G^T G symmetry, exact sum-of-squares quadratic form identity, nullspace characterization, congruence invariance, fraction-free 3x3 & 4x4 Bareiss-Sylvester SPD witnesses, plus constructive singular, indefinite (non-Gram) & non-symmetric negative controls (559 decls, 248.7 KiB gz, 291.9 ms Wasm).",
@@ -1344,7 +1344,7 @@
     },
     {
       "key": "prefix_mdl_cic0",
-      "tier": "PhysProof · Tier-0 CIC₀ Algorithmic Info",
+      "tier": "PhysProof \u00b7 Tier-0 CIC\u2080 Algorithmic Info",
       "module": "PhysProof.Foundations.AlgorithmicInfo.AsymptoticTwoPartMDL",
       "decl": "PhysProof.AlgorithmicInfo.AsymptoticTwoPartMDL.prefix_mdl_cic0_certificate",
       "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) self-delimiting unary+payload prefix coding certificate (PP-0242, DR-20261221-F596): exact prefixEncode injectivity, prefix-freeness, length identity 2|w|+1, and constructive Kraft sum bound (174 decls, 50.7 KiB gz, 38.5 ms Wasm).",
@@ -1356,7 +1356,7 @@
     },
     {
       "key": "savi_mdl_block_cic0",
-      "tier": "PhysProof · Tier-0 CIC₀ Empirical Epistemology",
+      "tier": "PhysProof \u00b7 Tier-0 CIC\u2080 Empirical Epistemology",
       "module": "PhysProof.Validation.RawData.SaviMdlEProcess",
       "decl": "PhysProof.Validation.RawData.SaviMdlEProcess.savi_mdl_block_domination_cic0_certificate",
       "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) SAVI MDL e-process block-domination certificate (PP-0247, DR-20261221-F596): exact DyadicLBInt WealthFactorBlock pointwise domination transferring anytime Ville Type-I control from Bayesian redundancy to two-part/ELBO scores (456 decls, 158.8 KiB gz, 81.5 ms Wasm).",
@@ -1368,7 +1368,7 @@
     },
     {
       "key": "hardware_mdl_erasure_cic0",
-      "tier": "PhysProof · Tier-0 CIC₀ Compute-Info-Silicon",
+      "tier": "PhysProof \u00b7 Tier-0 CIC\u2080 Compute-Info-Silicon",
       "module": "PhysProof.Foundations.InformationThermodynamics.PhysicalMDLSiliconBridge",
       "decl": "PhysProof.InformationThermodynamics.PhysicalMDLSiliconBridge.hardware_encoder_erasure_envelope_cic0",
       "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) vertical L6-to-L0 hardware encoder register-bank erasure envelope (PP-0248, Bridge #4): universal bankListErasures <= bankListToggles <= bankListBitCapacity (tightened natMin) and zero idle-bank erasure coupled to PhysProofSoC.LandauerTile (140 decls, 37.5 KiB gz, 46.5 ms Wasm).",
@@ -1380,7 +1380,7 @@
     },
     {
       "key": "companion_exponential_gauge_cic0",
-      "tier": "PhysProof · Tier-0 CIC₀ Operator-Spectral",
+      "tier": "PhysProof \u00b7 Tier-0 CIC\u2080 Operator-Spectral",
       "module": "PhysProof.Analysis.Matrix.CompanionExponentialGaugeCert",
       "decl": "PhysProof.Analysis.Matrix.CompanionExponentialGaugeCert.companion_exponential_gauge_cic0_certificate",
       "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) integer Pascal exponential gauge certificate (PP-0251, CNL-20261220-BEA0 Wave 3): unit diagonal P(z)_{ii}=1, universal companion intertwining C(a)P(z)=P(z)(J+zI)+D(a,z) for all m >= 0, and exact 3x3 Jordan-decoupling witness at z=2 (423 decls, 210.9 KiB gz, 92.4 ms Wasm).",
@@ -1392,7 +1392,7 @@
     },
     {
       "key": "spectral_gap_tiles_iff_halts",
-      "tier": "PhysProof · Spectral Gap (PP-0253)",
+      "tier": "PhysProof \u00b7 Spectral Gap (PP-0253)",
       "module": "PhysProof.Targets.SpectralGap.TilePatterns",
       "decl": "PhysProof.SpectralGap.tiles_iff_halts",
       "summary": "The tiles built from a counter program can cover some torus, a square grid whose edges wrap around, exactly when the program stops. One step of the proof that the spectral gap is undecidable on periodic grids (PP-0253), not the whole theorem [6,322 declarations, standard axioms only].",
@@ -1403,23 +1403,71 @@
     },
     {
       "key": "leanos_superopt_chacha20",
-      "tier": "PhysProof OS · Superopt & CT",
+      "tier": "PhysProof OS \u00b7 Superopt & CT",
       "module": "PhysProofOS.SuperoptChaChaPoly",
       "decl": "PhysProofOS.SuperoptChaChaPoly.superopt_chacha20_headline_bundle",
-      "summary": "RFC 8439 ChaCha20 ARX quarter-round constant-time RV64IM superopt certificate: 25->21 insns (-16.0%), official RFC 8439 §2.1.1 test vector, locked-PMP LeafFuncSysCtEquiv across all 4 words + 2 kernel-rejected mutants (rotl 15, secret beq branch; 3,793 decls, 3.14 MiB gz, 3,152 ms 1T Wasm, 0 bv_decide).",
+      "summary": "RFC 8439 ChaCha20 ARX quarter-round constant-time RV64IM superopt certificate: 25->21 insns (-16.0%), official RFC 8439 \u00a72.1.1 test vector, locked-PMP LeafFuncSysCtEquiv across all 4 words + 2 kernel-rejected mutants (rotl 15, secret beq branch; 3,793 decls, 3.14 MiB gz, 3,152 ms 1T Wasm, 0 bv_decide).",
       "url": "/proof-leanos_superopt_chacha20.ndjson.gz",
       "gz_bytes": 3293896,
       "raw_bytes": 21846084
     },
     {
       "key": "leanos_superopt_poly1305",
-      "tier": "PhysProof OS · Superopt & CT",
+      "tier": "PhysProof OS \u00b7 Superopt & CT",
       "module": "PhysProofOS.SuperoptChaChaPoly",
       "decl": "PhysProofOS.SuperoptChaChaPoly.superopt_poly1305_headline_bundle",
       "summary": "RFC 8439 Poly1305 F_{2^130-5} 5x26-bit carry propagation & branchless conditional subtraction RV64IM superopt certificate: 67->55 insns (-17.9%), exact boundary c=2^130-5->0 witness, locked-PMP LeafFuncSysCtEquiv across all 5 limbs + 2 kernel-rejected mutants (2^130-4 modulus, secret ld; 3,957 decls, 3.43 MiB gz, 4,260 ms 1T Wasm, 0 bv_decide).",
       "url": "/proof-leanos_superopt_poly1305.ndjson.gz",
       "gz_bytes": 3595027,
       "raw_bytes": 23776148
+    },
+    {
+      "key": "simplex_envelope0_cic0",
+      "tier": "PhysProof \u00b7 PP-0260 Pure CIC_0 (<500ms)",
+      "module": "PhysProof.Foundations.NeuralControl.SimplexEnvelope0",
+      "decl": "PhysProof.Foundations.NeuralControl.SimplexEnvelope0.simplex_envelope0_headline_bundle",
+      "summary": "PP-0260 Vertical Thread #4: Q20 Picard-Taylor inter-sample ODE remainder algebra (epsOdeMarginNat_mul_ge, rational tNum<=tDen) and two-regime ModelPlex Simplex target-ball switching invariants with V>=0 non-vacuity witness [Tier-0 Pure CIC_0: 502 cone decls, 0 axioms, 0 quots, 0 opaques, 322.8 ms in nanoda_lib Wasm].",
+      "url": "/proof-simplex_envelope0_cic0.ndjson.gz",
+      "gz_bytes": 262818,
+      "raw_bytes": 1631815,
+      "wasm_profile": "mobile_instant",
+      "zero_axioms": true
+    },
+    {
+      "key": "soc_q411_mac_tile_cic0",
+      "tier": "physproof-system \u00b7 SoC Pure CIC_0 (<200ms)",
+      "module": "PhysProofSoC.Q411MacTile",
+      "decl": "PhysProofSoC.Q411MacTile.soc015_q411_mac_tile_headline_bundle",
+      "summary": "SOC-015 Pure-CIC_0 Q4.11 Int64 MAC silicon tile: exact split-K=8..1 associativity, lane-swap invariance, universal [-32768,32767] saturation, 4,096-term Int64 headroom, constant 4-cycle timing & 4/4 hardware mutants refuted [Tier-0 Pure CIC_0: 381 cone decls, 0 axioms, 0 quots, 0 opaques, 151.1 ms in nanoda_lib Wasm].",
+      "url": "/proof-soc_q411_mac_tile_cic0.ndjson.gz",
+      "gz_bytes": 107742,
+      "raw_bytes": 679735,
+      "wasm_profile": "mobile_instant",
+      "zero_axioms": true
+    },
+    {
+      "key": "leanos_pcc_wire_gate_cic0",
+      "tier": "physproof-system \u00b7 OS Pure CIC_0 (<200ms)",
+      "module": "PhysProofOS.PccWireGate0",
+      "decl": "PhysProofOS.PccWireGate0.pcc_wire_gate0_headline_bundle",
+      "summary": "PP-0260 Pure-CIC_0 Stage-0 PCC wire boundary gate: exact fixed-width little-endian codec bijection, zero-authority CoT/weights invariance, pre-actuation safety, and 4/4 JSON differential attacks killed (duplicate keys, >2^53 float drift, NUL truncation) [Tier-0 Pure CIC_0: 378 cone decls, 0 axioms, 0 quots, 0 opaques, 131.8 ms in nanoda_lib Wasm].",
+      "url": "/proof-leanos_pcc_wire_gate_cic0.ndjson.gz",
+      "gz_bytes": 104020,
+      "raw_bytes": 654421,
+      "wasm_profile": "mobile_instant",
+      "zero_axioms": true
+    },
+    {
+      "key": "leanos_q411_pcbm_compiler_cic0",
+      "tier": "physproof-system \u00b7 OS Pure CIC_0 (<200ms)",
+      "module": "PhysProofOS.Q411PcbmCompiler0",
+      "decl": "PhysProofOS.Q411PcbmCompiler0.q411_pcbm_compiler0_headline_bundle",
+      "summary": "PP-0260 Pure-CIC_0 straight-line branchless RV64IM Q4.11 Simplex compiler & zero-trust validator soundness (`validateQ411Pcbm0_sound`) with 3/3 compiler mutants refuted [Tier-0 Pure CIC_0: 223 cone decls, 0 axioms, 0 quots, 0 opaques, 112.0 ms in nanoda_lib Wasm].",
+      "url": "/proof-leanos_q411_pcbm_compiler_cic0.ndjson.gz",
+      "gz_bytes": 94665,
+      "raw_bytes": 599561,
+      "wasm_profile": "mobile_instant",
+      "zero_axioms": true
     }
   ],
   "proof_count": 127

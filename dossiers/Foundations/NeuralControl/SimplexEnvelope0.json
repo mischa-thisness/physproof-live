@@ -1,0 +1,142 @@
+{
+  "module": "PhysProof.Foundations.NeuralControl.SimplexEnvelope0",
+  "fingerprints": {
+    "decl_sig_sha256": "298c8cb298ef04cac5885e89eaef794b46aa79c0a3b11e4a8fe291447218d477",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves a zero-axiom Q20 Picard-Taylor inter-sample ODE envelope and two-regime Simplex target-ball safety switch.",
+    "formal_envelope": "Covers ceiling-rounded epsOdeMargin bounds, single-step Simplex contraction, target-ball invariance, and 6D quadrotor / 4D acrobot witnesses.",
+    "proof_engine": "Pure CIC_0 induction over Int and Nat using only ZeroAxiomKit (0 axioms, 0 Quot, 0 Mathlib)."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Foundations.NeuralControl.SimplexEnvelope0.quadrotor6d_and_acrobot4d_simplex_controls",
+      "PhysProof.Foundations.NeuralControl.SimplexEnvelope0.simplex_multistep_premises_satisfiable_quadrotor6d"
+    ],
+    "audit_notes": "Pure CIC_0 (0 axioms, 0 sorry); blind 3-mode lean-audit passed unanimously."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "PP-0260 SimplexEnvelope0",
+        "role": "Primary Q20 Picard-Taylor and Simplex formalization"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Foundations.NeuralControl.SimplexEnvelope0",
+        "role": "Pure-CIC_0 Lean 4 module exporting simplex_envelope0_cic0"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formulates inter-sample ODE drift and Lyapunov contraction over exact Q20 integers with a target-ball trap.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Not imported; stays inside pure CIC_0.",
+      "physlib_physlean": "No Simplex ODE envelope.",
+      "coq_rocq": "Uses classical reals, not zero-axiom Q20 Simplex.",
+      "isabelle_afp": "Outside zero-axiom CIC_0 checkers.",
+      "other_lean": "Pairs AlphaCrownBridge with SOC-015 nanoda_lib cert."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Zero-order-hold plants satisfying OdeTubeParams0 Q20 Lipschitz margins.",
+      "where_idealization_breaks": [
+        "Does not prove real continuous ODE existence or unmodeled saturation."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B3",
+    "status": "verified",
+    "target_layer": "silicon",
+    "target_symbol": "PhysProofSoC.Q411MacTile",
+    "rationale": "Couples PP-0260 Simplex envelopes to PhysProofSoC.Q411MacTile (SOC-015) and ROM #9.",
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Between ticks, a plant can bow outward even when endpoints look safe. SimplexEnvelope0 bounds inter-sample drift via epsOdeMargin and falls back when violated.",
+    "paper_vs_kernel_trap": "Constant infinite-horizon decay V(k+1) <= V(k) - rho contradicts V(k) >= 0; splitting into outer decay and target ball vTarget avoids vacuity.",
+    "key_equation_ascii": "deltaV(u_nn) + epsOdeMargin(p) <= -rho => V_inter(t) <= vMax",
+    "glossary_anchors": [
+      "cic0",
+      "lyapunov-crown",
+      "physproof-soc",
+      "nanoda-lib"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Inter-sample margin in admission guard",
+      "formal_binder": "(simplexAdmitNn intersampleBorderDeltaV (epsOdeMargin quadrotor6dParams) rho = false)",
+      "what_breaks_if_dropped": "Dropping epsOdeMargin admits border proposals whose endpoints look safe while inter-sample drift exits the safe set.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Foundations.NeuralControl.SimplexEnvelope0.quadrotor6d_and_acrobot4d_simplex_controls",
+      "witness_module": "PhysProof.Foundations.NeuralControl.SimplexEnvelope0"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.5,
+    "information_weight": 0.2,
+    "unification_role": "triadic_nexus",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": [
+      {
+        "target_module": "PhysProof.Targets.NeuralControl.AlphaCrownBridge",
+        "mechanism": "Couples Q4.11 Alpha-CROWN bounds with Q20 Picard-Taylor tubes and Simplex switching."
+      }
+    ]
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Foundations.NeuralControl.SimplexEnvelope0.simplex_envelope0_headline_bundle",
+    "informal_claim": "Ceiling-rounded Q20 Picard-Taylor margins guarantee two-regime Simplex safety with zero axioms and 6D witnesses.",
+    "key_tactic_idioms": [
+      "cases",
+      "induction",
+      "exact",
+      "rfl"
+    ],
+    "anti_goodhart_lesson": "Couple uNn and uFb via deltaV and witness V >= 0 so infinite-horizon decay cannot collapse vacuously.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [
+      "simplex_envelope0_cic0"
+    ],
+    "lab_cockpit": null,
+    "soc_block": "pp_q411_mac_tile",
+    "os_rom": "pcc_wire_gate",
+    "featured_decls": [
+      {
+        "decl": "PhysProof.Foundations.NeuralControl.SimplexEnvelope0.simplex_envelope0_headline_bundle",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Bridge Q20 Picard-Taylor bounds to real continuous ODE trajectories in Mathlib."
+}

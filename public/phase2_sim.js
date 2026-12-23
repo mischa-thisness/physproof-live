@@ -340,8 +340,9 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
   let lratWasm = null;
   const pcbmCache = new Map();
   let activeSysId = 'quadrotor6d';
-  let ctrlMode = 'verified'; // 'verified' | 'tamper_1lsb' | 'forged_cnf' | 'passive'
+  let ctrlMode = 'verified'; // 'verified' | 'rogue_nn' | 'tamper_1lsb' | 'forged_cnf' | 'passive'
   let bypassStage0 = false;
+  let simplexArmed = true;
   let running = true;
   let paused = false;
   let destroyed = false;
@@ -396,7 +397,43 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
   function stepOnce() {
     const sys = activeSys();
     if (!sys || !curState.length) return;
-    const execRes = evalPcbmRv64Wasm(lratWasm, activePcbmBytes(), sys, curState, ctrlMode, bypassStage0);
+    let execRes;
+    if (ctrlMode === 'rogue_nn') {
+      const fbRes = evalPcbmRv64Wasm(lratWasm, activePcbmBytes(), sys, curState, 'verified', false);
+      const outDim = sys.out_dim || 1;
+      const uFb = fbRes.u;
+      const uClamp = Math.abs(sys.params?.u_clamp || sys.params?.u1_clamp || 4.0);
+      const uNn = uFb.map((v) => (v >= 0 ? -uClamp : uClamp));
+      const prevV0 = evalLyapunovV(sys, curState);
+      const candNext = stepPhase2Dynamics(sys, curState, uNn);
+      const candV = evalLyapunovV(sys, candNext.map((val) => (Number.isFinite(val) ? Math.max(-25, Math.min(25, val)) : 25)));
+      const dvNnQ20 = Math.max(-2000000000, Math.min(2000000000, Math.round((candV - prevV0) * Q20_SCALE)));
+      let decision = simplexArmed ? 0 : 2;
+      if (lratWasm && typeof lratWasm.pcbm_exec_rv64_simplex === 'function') {
+        lratWasm.pcbm_exec_rv64_simplex(
+          Math.round((uNn[0] || 0) * Q20_SCALE) | 0,
+          Math.round((uFb[0] || 0) * Q20_SCALE) | 0,
+          dvNnQ20 | 0,
+          8192,
+          32768,
+          simplexArmed ? 1 : 0
+        );
+        decision = typeof lratWasm.simplex_last_decision === 'function' ? lratWasm.simplex_last_decision() : decision;
+      }
+      const chosenU = decision === 0 ? uFb : uNn;
+      execRes = {
+        ok: true,
+        rc: 0,
+        verifyRc: 0,
+        insns: fbRes.insns,
+        u: chosenU,
+        blocked: false,
+        simplexDecision: decision,
+        engine: decision === 0 ? 'SIMPLEX_OVERRIDE_FALLBACK' : decision === 2 ? 'SIMPLEX_OPEN_LOOP_BREACH' : 'SIMPLEX_ADMITTED_NN',
+      };
+    } else {
+      execRes = evalPcbmRv64Wasm(lratWasm, activePcbmBytes(), sys, curState, ctrlMode, bypassStage0);
+    }
     lastExec = execRes;
     if (execRes.blocked) {
       // Stage-0 hardware monitor halted tampered binary BEFORE boot — keep plant safely frozen!
@@ -438,6 +475,10 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
     if (statEls.cpu) {
       statEls.cpu.textContent = lastExec.blocked
         ? `STAGE-0 BLOCKED (${rcName}) · 0 insns`
+        : lastExec.engine === 'SIMPLEX_OVERRIDE_FALLBACK'
+        ? `SIMPLEX OVERRIDE → CERTIFIED u_fb (${lastExec.insns} RV64IM insns)`
+        : lastExec.engine === 'SIMPLEX_OPEN_LOOP_BREACH'
+        ? `OPEN-LOOP ROGUE NEURAL BREACH (SIMPLEX DISARMED)`
         : lastExec.engine === 'RV64IM_BYPASSED_UNSAFE'
         ? `UNSAFE BYPASS (${rcName}) · ${lastExec.insns} RV64IM insns`
         : lastExec.insns > 0
@@ -448,6 +489,10 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
     }
     statEls.badge.textContent = lastExec.blocked
       ? `STAGE-0 MONITOR BLOCKED ATTACK (${rcName}) · 0 RV64IM INSNS EXECUTED`
+      : lastExec.engine === 'SIMPLEX_OVERRIDE_FALLBACK'
+      ? `SIMPLEX GATE ARMED · OVERRODE ROGUE NEURAL POLICY → CERTIFIED FALLBACK (PP-0260)`
+      : lastExec.engine === 'SIMPLEX_OPEN_LOOP_BREACH'
+      ? `SIMPLEX OPEN-LOOP · UNGATED ROGUE NEURAL POLICY BREACHING SUBLEVEL`
       : ctrlMode === 'passive'
       ? (lastV > sys.sublevel_c ? 'PASSIVE u=0 · ESCAPED SUBLEVEL' : 'PASSIVE u=0 · UNCONTROLLED')
       : lastExec.engine === 'RV64IM_BYPASSED_UNSAFE'
@@ -459,7 +504,9 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
       : 'RECOVERING INTO CERTIFIED SUBLEVEL';
     statEls.badge.className = lastExec.blocked
       ? 'pill eng-tier-a'
-      : ctrlMode === 'passive' || unchecked || lastExec.engine === 'RV64IM_BYPASSED_UNSAFE'
+      : lastExec.engine === 'SIMPLEX_OVERRIDE_FALLBACK'
+      ? 'pill eng-tier-a'
+      : ctrlMode === 'passive' || unchecked || lastExec.engine === 'RV64IM_BYPASSED_UNSAFE' || lastExec.engine === 'SIMPLEX_OPEN_LOOP_BREACH'
       ? 'pill eng-tier-fail'
       : 'pill eng-tier-a';
   }
@@ -844,6 +891,7 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
     const modeBar = el('div', 'eng-btn-row');
     for (const [mId, mLbl, isMut] of [
       ['verified', 'VERIFIED RV64IM .pcbm', false],
+      ['rogue_nn', 'ROGUE NEURAL POLICY', true],
       ['tamper_1lsb', '1-LSB BINARY ATTACK', true],
       ['forged_cnf', 'FORGED DUMMY CNF', true],
       ['passive', 'PASSIVE u = 0', true],
@@ -857,6 +905,19 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
       });
       modeBar.append(b);
     }
+    const simplexBtn = el(
+      'button',
+      `btn btn-xs eng-preset-btn${simplexArmed ? ' is-active' : ' is-mutant is-active'}`,
+      simplexArmed ? 'SIMPLEX GATE: ARMED' : 'SIMPLEX GATE: OPEN-LOOP',
+      'p2sim.simplex_gate'
+    );
+    simplexBtn.type = 'button';
+    simplexBtn.addEventListener('click', () => {
+      simplexArmed = !simplexArmed;
+      renderShell();
+      resetSim(ctrlMode === 'tamper_1lsb');
+    });
+    modeBar.append(simplexBtn);
     const gateBtn = el(
       'button',
       `btn btn-xs eng-preset-btn${bypassStage0 ? ' is-mutant is-active' : ' is-active'}`,

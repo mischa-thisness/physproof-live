@@ -99,8 +99,8 @@
           "repo": "physproof",
           "path": "CHANGELOG.md",
           "label": "PhysProof CHANGELOG.md (C4)",
-          "url": "/?src=CHANGELOG.md&repo=physproof&line=206",
-          "line": 206,
+          "url": "/?src=CHANGELOG.md&repo=physproof&line=283",
+          "line": 283,
           "kind": "md"
         }
       ],
@@ -203,17 +203,17 @@
     {
       "slug": "eleven-broken-chips",
       "index": "03",
-      "title": "Eleven broken chips",
-      "summary": "11/11 deliberate RTL hardware flaws, each beside the Lean 4 check that rejects it.",
-      "metric": "11/11 RTL mutants killed",
+      "title": "15 broken chips",
+      "summary": "15/15 deliberate RTL hardware flaws, each beside the Lean 4 check that rejects it.",
+      "metric": "15/15 RTL mutants killed",
       "tone": "ok",
       "sources": [
         {
           "repo": "system",
           "path": "silicon/scripts/soc_loop.py",
           "label": "silicon/scripts/soc_loop.py",
-          "url": "/?src=silicon/scripts/soc_loop.py&repo=system&line=275",
-          "line": 275
+          "url": "/?src=silicon/scripts/soc_loop.py&repo=system&line=302",
+          "line": 302
         },
         {
           "repo": "system",
@@ -224,10 +224,10 @@
         }
       ],
       "data": {
-        "killed_count": 11,
-        "total_count": 11,
+        "killed_count": 15,
+        "total_count": 15,
         "cmos_mutant_count": 6,
-        "scope_note": "Showing all 11 RTL mutants in PhysProofSoC/Mutants/ (separate from the 6 CMOS physical-layout mutants in CmosMutants0.lean).",
+        "scope_note": "Showing all 15 RTL mutants in PhysProofSoC/Mutants/ (separate from the 6 CMOS physical-layout mutants in CmosMutants0.lean).",
         "mutants": [
           {
             "num": "01",
@@ -371,6 +371,58 @@
             "file": "silicon/PhysProofSoC/Mutants/Mutant11_RtlIrEarlyExitMul.lean",
             "line": 39,
             "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant11_RtlIrEarlyExitMul.lean&repo=system&line=39"
+          },
+          {
+            "num": "12",
+            "id": "Mutant12_Q411TruncateToI16",
+            "title": "Truncate `Q4.11` MAC Accumulator to Wrapping `Int16`",
+            "flaw": "replaces widened `Int64` accumulation with 16-bit wrapping addition (`wrapI16`), causing `+16.5` (`33792`) to wrap around to `-15.5` (`-31744`) instead of saturating to `+15.9995` (`32767`).",
+            "rejected_theorem": "mutant12_i16_wrap_matches_sat",
+            "killed_by_lean": true,
+            "elapsed_s": 0.42,
+            "diagnostic": "error: tactic decide failed (SOC-015 i16 truncation refuted)",
+            "file": "silicon/PhysProofSoC/Mutants/Mutant12_Q411TruncateToI16.lean",
+            "line": 16,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant12_Q411TruncateToI16.lean&repo=system&line=16"
+          },
+          {
+            "num": "13",
+            "id": "Mutant13_Q411SkipSaturation",
+            "title": "Drop Output Saturation Clamp on `Q4.11` MAC Tile",
+            "flaw": "drops `satQ411` clamp on the finalized `Q4.11` output (`finalizeUnsatMutant`), allowing overflowed outputs outside `[-32768, 32767]`.",
+            "rejected_theorem": "mutant13_unsat_stays_in_q411_range",
+            "killed_by_lean": true,
+            "elapsed_s": 0.39,
+            "diagnostic": "error: tactic decide failed (SOC-015 dropped saturation refuted)",
+            "file": "silicon/PhysProofSoC/Mutants/Mutant13_Q411SkipSaturation.lean",
+            "line": 15,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant13_Q411SkipSaturation.lean&repo=system&line=15"
+          },
+          {
+            "num": "14",
+            "id": "Mutant14_Q411EarlyExitZeroWeight",
+            "title": "Inject Zero-Weight Early-Exit Into `q411MacTileModule` RTL IR",
+            "flaw": "Inject Zero-Weight Early-Exit Into `q411MacTileModule` RTL IR",
+            "rejected_theorem": "mutant14_q411_tile_ct_operand_independent",
+            "killed_by_lean": true,
+            "elapsed_s": 0.41,
+            "diagnostic": "error: tactic decide failed (SOC-015 early-exit timing leak refuted)",
+            "file": "silicon/PhysProofSoC/Mutants/Mutant14_Q411EarlyExitZeroWeight.lean",
+            "line": 39,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant14_Q411EarlyExitZeroWeight.lean&repo=system&line=39"
+          },
+          {
+            "num": "15",
+            "id": "Mutant15_Q411SplitKNonAssocRound",
+            "title": "Intermediate Rounding Inside Split-K Branches",
+            "flaw": "Intermediate Rounding Inside Split-K Branches",
+            "rejected_theorem": "mutant15_rounded_splitK_matches_exact",
+            "killed_by_lean": true,
+            "elapsed_s": 0.4,
+            "diagnostic": "error: tactic decide failed (SOC-015 non-assoc split-K rounding refuted)",
+            "file": "silicon/PhysProofSoC/Mutants/Mutant15_Q411SplitKNonAssocRound.lean",
+            "line": 16,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant15_Q411SplitKNonAssocRound.lean&repo=system&line=16"
           }
         ]
       }
@@ -387,14 +439,14 @@
           "repo": "system",
           "path": "metal/tcb/vm-isa-rv64/src/stage0_vcg.rs",
           "label": "stage0_vcg.rs (PR-0b)",
-          "url": "/?src=metal/tcb/vm-isa-rv64/src/stage0_vcg.rs&repo=system&line=382",
-          "line": 382
+          "url": "/?src=metal/tcb/vm-isa-rv64/src/stage0_vcg.rs&repo=system&line=269",
+          "line": 269
         },
         {
           "repo": "system",
-          "path": "metal/tcb/vm-isa-rv64/tests/pcbm_rv64_vertical_slice.rs",
+          "path": "metal/synth/vm-rv64-emu/tests/pcbm_rv64_vertical_slice.rs",
           "label": "pcbm_rv64_vertical_slice.rs",
-          "url": "/?src=metal/tcb/vm-isa-rv64/tests/pcbm_rv64_vertical_slice.rs&repo=system&line=608",
+          "url": "/?src=metal/synth/vm-rv64-emu/tests/pcbm_rv64_vertical_slice.rs&repo=system&line=608",
           "line": 608
         }
       ],
@@ -404,7 +456,7 @@
         "fix_summary": "PR-0b separates unsigned Lbu (RegBounds { lo: 0, hi: 0xFF }) from signed Lb (RegBounds::top()) in stage0_vcg.rs, forcing any unguarded address derived from Lb to fail closed.",
         "lbu_bounds": "RegBounds { lo: 0, hi: 0xFF }",
         "lb_bounds": "RegBounds::top()",
-        "vcg_line": 382,
+        "vcg_line": 269,
         "test_name": "pr0b_stage0_vcg_adversarial_negative_controls_fail_closed",
         "test_line": 608,
         "expected_error": "Stage0VcgError::UnauthorizedMemoryWindow",
@@ -427,8 +479,8 @@
           "repo": "live",
           "path": "public/lab.js",
           "label": "public/lab.js (Landauer panel)",
-          "url": "/?src=public/lab.js&repo=live&line=1467",
-          "line": 1467
+          "url": "/?src=public/lab.js&repo=live&line=1538",
+          "line": 1538
         },
         {
           "repo": "live",

@@ -26,7 +26,7 @@
       "pcbm_bytes": 270,
       "text_bytes": 132,
       "proof_bytes": 66,
-      "isolation": "E1 · Hardware-Enforced Locked NAPOT PMP (L=1, W^X) + vm-stage0-flight 100-Step Control (QEMU virt)",
+      "isolation": "E1 \u00b7 Hardware-Enforced Locked NAPOT PMP (L=1, W^X) + vm-stage0-flight 100-Step Control (QEMU virt)",
       "qemu_machine": "virt",
       "qemu_boot_tokens": [
         "STAGE0_VCG_OK",
@@ -50,7 +50,7 @@
       "pcbm_bytes": 278,
       "text_bytes": 140,
       "proof_bytes": 66,
-      "isolation": "E0 · prototype_unisolated: EL2 -> EL0 MMU-off flat UART stub (no hardware Stage-2/DART/SMMUv3 yet)",
+      "isolation": "E0 \u00b7 prototype_unisolated: EL2 -> EL0 MMU-off flat UART stub (no hardware Stage-2/DART/SMMUv3 yet)",
       "qemu_machine": "virt,virtualization=on",
       "qemu_boot_tokens": [
         "STAGE0_AARCH64_VCG_OK",
@@ -74,7 +74,7 @@
       "pcbm_bytes": 454,
       "text_bytes": 316,
       "proof_bytes": 66,
-      "isolation": "E0 · prototype_unisolated: Ring-0 Rust X86_64Core software interpreter over .bss GUEST_RAM (no hardware VMX/EPT/VT-d)",
+      "isolation": "E0 \u00b7 prototype_unisolated: Ring-0 Rust X86_64Core software interpreter over .bss GUEST_RAM (no hardware VMX/EPT/VT-d)",
       "qemu_machine": "q35",
       "qemu_boot_tokens": [
         "STAGE0_X86_64_VCG_OK",
@@ -94,7 +94,7 @@
       "in_tcb": true,
       "status": "pass",
       "proof_surface": "Pure CIC_0 Lean 4 (0 axioms): universal RUP LRAT soundness + wire-codec fixtures + 35-insn RV64GC TV (Rust VCGs outside Lean proof)",
-      "metric": "0 axioms · 35 RV64 insns TV · 6/6 wire mutants"
+      "metric": "0 axioms \u00b7 35 RV64 insns TV \u00b7 6/6 wire mutants"
     },
     {
       "id": "stage0-lrat-check",
@@ -103,7 +103,7 @@
       "in_tcb": true,
       "status": "pass",
       "proof_surface": "#![no_std] #![forbid(unsafe_code)] O(|P|) VMP1 binary RUP LRAT checker",
-      "metric": "0 heap · 1,396 LOC · 0 external deps"
+      "metric": "0 heap \u00b7 1,396 LOC \u00b7 0 external deps"
     },
     {
       "id": "rv64-stage0",
@@ -112,7 +112,7 @@
       "in_tcb": true,
       "status": "pass",
       "proof_surface": "Hardware NAPOT PMP (L=1, W^X) + mret/ECALL + 100-tick flight on QEMU virt (imperative VCG fixes gated on PR-0b)",
-      "metric": "14524 B ROM · 270 B .pcbm · 41,536 B flight ELF"
+      "metric": "14524 B ROM \u00b7 270 B .pcbm \u00b7 41,536 B flight ELF"
     },
     {
       "id": "aarch64-stage0",
@@ -121,7 +121,7 @@
       "in_tcb": false,
       "status": "experimental",
       "proof_surface": "E0 MMU-off EL2->EL0 UART stub on QEMU virt (no hardware Stage-2/DART/SMMUv3; quarantined to metal/experimental/)",
-      "metric": "19524 B ROM · 278 B UART .pcbm · E0"
+      "metric": "19524 B ROM \u00b7 278 B UART .pcbm \u00b7 E0"
     },
     {
       "id": "x86_64-stage0",
@@ -130,7 +130,7 @@
       "in_tcb": false,
       "status": "experimental",
       "proof_surface": "E0 PVH Ring-0 Rust X86_64Core software interpreter on QEMU q35 (no hardware VMX/EPT/VT-d; quarantined to metal/experimental/)",
-      "metric": "23340 B ROM · 454 B .pcbm · E0"
+      "metric": "23340 B ROM \u00b7 454 B .pcbm \u00b7 E0"
     },
     {
       "id": "metal-smt",
@@ -139,7 +139,7 @@
       "in_tcb": false,
       "status": "pass",
       "proof_surface": "2WL CDCL + Wallace BV + CEGAR Arrays vs Z3 5.5.0 (LRAT checks propositional refutation; AIG/arrays uncertified)",
-      "metric": "100,000/100,000 Z3 · 53,144 LRAT (6.55M steps)"
+      "metric": "100,000/100,000 Z3 \u00b7 53,144 LRAT (6.55M steps)"
     },
     {
       "id": "trace2fsm",
@@ -148,7 +148,7 @@
       "in_tcb": false,
       "status": "pass",
       "proof_surface": "Active L* + Interleaved BBC over 5 QEMU qtest devices (software Stage0GuardMode latches; offline m1n1 parser)",
-      "metric": "1.31M qtest ops · 7,389 DMA · 0 mismatches"
+      "metric": "1.31M qtest ops \u00b7 7,389 DMA \u00b7 0 mismatches"
     },
     {
       "id": "wasm-cores",
@@ -174,7 +174,17 @@
     "trace2fsm_steps": 1743878,
     "trace2fsm_mismatches": 0,
     "lrat0_mutants_killed": 6,
-    "lrat0_axioms": 0
+    "lrat0_axioms": 0,
+    "stage0_tcb_verifier_sloc": 2433,
+    "stage0_tcb_sloc_ceiling": 2500,
+    "stage0_tcb_by_crate": {
+      "vm-pcbm-format": 423,
+      "vm-pcbm-auth": 221,
+      "stage0-lrat-check": 721,
+      "vm-isa-rv64": 823,
+      "vm-stage0": 245
+    },
+    "noetheron_tcb_loc": 2199
   },
   "gates": {
     "build": "pass",
@@ -182,5 +192,27 @@
     "lrat": "pass",
     "lean_nanoda": "pass",
     "attest": "pass"
+  },
+  "neural_gate_provenance": {
+    "pp_tag": "PP-0260",
+    "thread": 4,
+    "auth_envelope": "PCA1 (Wegman-Carter F_{2^61-1} primary + optional detached Ed25519)",
+    "stage0_tcb_verifier_sloc": 2433,
+    "stage0_tcb_sloc_ceiling": 2500,
+    "stage0_tcb_by_crate": {
+      "vm-pcbm-format": 423,
+      "vm-pcbm-auth": 221,
+      "stage0-lrat-check": 721,
+      "vm-isa-rv64": 823,
+      "vm-stage0": 245
+    },
+    "closures": [
+      "simplex_envelope0_cic0",
+      "soc_q411_mac_tile_cic0",
+      "leanos_pcc_wire_gate_cic0",
+      "leanos_q411_pcbm_compiler_cic0"
+    ],
+    "rom_id": "pcc_wire_gate",
+    "soc_entry": "SOC-015"
   }
 }

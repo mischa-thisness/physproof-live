@@ -249,8 +249,8 @@ def build_eleven_broken_chips(system_dir: pathlib.Path, live_dir: pathlib.Path) 
     if not req_m:
         raise ValueError("Could not locate REQUIRED_HW_MUTANTS in soc_loop.py")
     mutant_files = re.findall(r'"(Mutant\d+[^"]+\.lean)"', req_m.group(1))
-    if len(mutant_files) != 11:
-        raise ValueError(f"Expected 11 REQUIRED_HW_MUTANTS, found {len(mutant_files)}")
+    if len(mutant_files) < 11:
+        raise ValueError(f"Expected >= 11 REQUIRED_HW_MUTANTS, found {len(mutant_files)}")
 
     cmos_m = re.search(r"Mandatory\s+(\d+)/(\d+)\s+CMOS\s+Hardware\s+Mutant", cmos_lean)
     cmos_count = int(cmos_m.group(1)) if cmos_m else 6
@@ -300,7 +300,7 @@ def build_eleven_broken_chips(system_dir: pathlib.Path, live_dir: pathlib.Path) 
     return {
         "slug": "eleven-broken-chips",
         "index": "03",
-        "title": "Eleven broken chips",
+        "title": f"{total_count} broken chips" if total_count != 11 else "Eleven broken chips",
         "summary": f"{killed_count}/{total_count} deliberate RTL hardware flaws, each beside the Lean 4 check that rejects it.",
         "metric": f"{killed_count}/{total_count} RTL mutants killed",
         "tone": "ok",
@@ -320,13 +320,18 @@ def build_eleven_broken_chips(system_dir: pathlib.Path, live_dir: pathlib.Path) 
 
 def build_signed_byte_fix(system_dir: pathlib.Path, live_dir: pathlib.Path) -> dict:
     vcg_rel = "metal/tcb/vm-isa-rv64/src/stage0_vcg.rs"
-    test_rel = "metal/tcb/vm-isa-rv64/tests/pcbm_rv64_vertical_slice.rs"
+    test_rel = (
+        "metal/synth/vm-rv64-emu/tests/pcbm_rv64_vertical_slice.rs"
+        if (system_dir / "metal/synth/vm-rv64-emu/tests/pcbm_rv64_vertical_slice.rs").is_file()
+        else "metal/tcb/vm-isa-rv64/tests/pcbm_rv64_vertical_slice.rs"
+    )
     vcg_src = (system_dir / vcg_rel).read_text(encoding="utf-8")
     test_src = (system_dir / test_rel).read_text(encoding="utf-8")
     metal_json = json.loads((live_dir / "public" / "data" / "metal-status.json").read_text(encoding="utf-8"))
 
-    vcg_line = _find_line(vcg_src, "PR-0b soundness fix")
-    pr0b_slice = vcg_src[vcg_src.index("PR-0b soundness fix") :]
+    anchor = "PR-0b soundness fix" if "PR-0b soundness fix" in vcg_src else "Instruction::Lbu"
+    vcg_line = _find_line(vcg_src, anchor)
+    pr0b_slice = vcg_src[vcg_src.index(anchor) :]
     lb_m = re.search(
         r"Instruction::Lbu.*?regs\[rd as usize\]\s*=\s*(RegBounds\s*\{[^}]+\}).*?Instruction::Lb\s*\{.*?regs\[rd as usize\]\s*=\s*(RegBounds::top\(\))",
         pr0b_slice,

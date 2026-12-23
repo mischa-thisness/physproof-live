@@ -1435,17 +1435,17 @@ test('PhysProof-SoC v0.2 manifest (soc.json) + soc.wasm cycle-accurate Stage-3/c
   assert.equal(socDoc.schema, 'physproof-soc-manifest/v1');
   assert.equal(socDoc.version, '0.2.0');
   assert.equal(socDoc.axiom_audit.passed, true);
-  assert.equal(socDoc.axiom_audit.theorem_count, 48);
+  assert.equal(socDoc.axiom_audit.theorem_count, 50);
   assert.equal(socDoc.mutant_kill_feed.passed, true);
-  assert.equal(socDoc.mutant_kill_feed.killed_count, 11);
-  assert.equal(socDoc.mutant_kill_feed.total_count, 11);
+  assert.equal(socDoc.mutant_kill_feed.killed_count, 15);
+  assert.equal(socDoc.mutant_kill_feed.total_count, 15);
   assert.equal(socDoc.eda.verilator.status, 'pass');
   assert.equal(socDoc.eda.iverilog_tb.status, 'pass');
   assert.equal(socDoc.eda.yosys_ecp5.status, 'pass');
   assert.equal(socDoc.eda.yosys_equiv.status, 'pass');
-  assert.equal(Object.keys(socDoc.eda.yosys_ecp5.modules).length, 10);
-  assert.equal(Object.keys(socDoc.eda.yosys_equiv.modules).length, 9);
-  assert.equal(socDoc.silicon_scope_ledger.length, 13);
+  assert.equal(Object.keys(socDoc.eda.yosys_ecp5.modules).length, 11);
+  assert.equal(Object.keys(socDoc.eda.yosys_equiv.modules).length, 11);
+  assert.equal(socDoc.silicon_scope_ledger.length, 15);
   assert.equal(Object.keys(socDoc.roms).length, 10);
   assert.ok(socWasm.length < 32 * 1024, `Expected compact zero-bss soc.wasm <32 KB, got ${socWasm.length}`);
 
@@ -6109,7 +6109,7 @@ test('v0.18.56 significant-session live-feed DISPATCH destination links (#journa
   const manifestDoc = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   assert.equal(manifestDoc._type, 'https://in-toto.io/Statement/v1');
   assert.equal(manifestDoc.predicateType, 'https://slsa.dev/provenance/v1');
-  assert.equal(manifestDoc.predicate.epistemic.closures.total, 127);
+  assert.equal(manifestDoc.predicate.epistemic.closures.total, 131);
   assert.equal(manifestDoc.predicate.epistemic.security_advisories.length, 7);
   const bsdMs = milestonesDoc.milestones.find((m) => m.id === 'bsd-w01-soundness-zeta-cic0');
   assert.ok(bsdMs && bsdMs.adversarial_audit_catches.length >= 4 && Array.isArray(bsdMs.links) && bsdMs.links.length >= 5);

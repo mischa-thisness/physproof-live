@@ -337,6 +337,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
   const disasmSub = rootEl.querySelector('#rv-disasm-sub');
   const romSelectEl = rootEl.querySelector('#rv-rom-select');
   const romBtns = {
+    pcc_wire_gate: rootEl.querySelector('#rv-rom-pcc'),
     stage3_superopt: rootEl.querySelector('#rv-rom-s3-opt'),
     stage3_baseline: rootEl.querySelector('#rv-rom-s3-base'),
     microkernel_superopt: rootEl.querySelector('#rv-rom-mk-opt'),
@@ -481,6 +482,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
 
   function syncRomButtons() {
     const labels = {
+      pcc_wire_gate: 'PCC WIRE GATE (ROM #9)',
       stage3_superopt: 'SV39+IPC OPT',
       stage3_baseline: 'SV39+IPC BASE',
       microkernel_superopt: 'MICROKERNEL OPT',

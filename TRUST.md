@@ -34,7 +34,7 @@ Automation (`--stamp-trust`) **never** edits or relaxes this block. Enforced off
 | `nanoda_lib_version` | `0.4.33` | `public/kernel.wasm` (`ammkrn/nanoda_lib`) |
 | `wasm_cores` | `14` | `physproof`, `edge`, `ui`, `log`, `graph`, `riscv`, `soc`, `control`, `tips`, `kernel`, `stage0_lrat`, `metal-smt`, `metal-trace`, `noetheron` |
 | `allowlisted_source_repos` | `17` | `src/source_registry.ts` (`SOURCE_REPO_SPECS`) |
-| `verified_closures` | `127` | `public/data/proofs.json` (`84` `PhysProof` + `43` `system`) |
+| `verified_closures` | `131` | `public/data/proofs.json` (`85` `PhysProof` + `46` `system`) |
 | `mcp_tools` | `23` | `src/agent_interop.ts` & `public/webmcp.js` |
 | `mcp_resources` | `20` | `src/agent_interop.ts` (`+6` URI templates, `5` prompts, `completions/complete`) |
 | `docs_indexed` | `130` | `public/docs_data.js` (`100%` of 4-repo `docs/**/*.md` + `4` root `TRUST.md` + `NOTICE.md`) |

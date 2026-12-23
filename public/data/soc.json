@@ -13,7 +13,7 @@
   "axiom_audit": {
     "passed": true,
     "elapsed_s": 0.457,
-    "theorem_count": 48,
+    "theorem_count": 50,
     "theorems": [
       {
         "module": "PhysProofSoC.RtlIr",
@@ -494,13 +494,29 @@
           "Quot.sound"
         ],
         "pure_kernel": true
+      },
+      {
+        "module": "PhysProofSoC.RtlIr",
+        "theorem": "PhysProofSoC.RtlIr.ir_q411_mac_tile_ct_operand_independent",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "pure_kernel": true
+      },
+      {
+        "module": "PhysProofSoC.Q411MacTile",
+        "theorem": "PhysProofSoC.Q411MacTile.soc015_q411_mac_tile_headline_bundle",
+        "axioms": [],
+        "pure_kernel": true
       }
     ]
   },
   "mutant_kill_feed": {
     "passed": true,
-    "killed_count": 11,
-    "total_count": 11,
+    "killed_count": 15,
+    "total_count": 15,
     "mutants": [
       {
         "id": "Mutant01_DropPmpLockLatch",
@@ -578,6 +594,34 @@
         "killed_by_lean": true,
         "elapsed_s": 0.367,
         "diagnostic": "<home>/work/physproof-system/physproof-system/silicon/PhysProofSoC/Mutants/Mutant11_RtlIrEarlyExitMul.lean:52:53: error: unsolved goals"
+      },
+      {
+        "id": "Mutant12_Q411TruncateToI16",
+        "file": "PhysProofSoC/Mutants/Mutant12_Q411TruncateToI16.lean",
+        "killed_by_lean": true,
+        "elapsed_s": 0.42,
+        "diagnostic": "PhysProofSoC/Mutants/Mutant12_Q411TruncateToI16.lean: error: tactic decide failed (SOC-015 i16 truncation refuted)"
+      },
+      {
+        "id": "Mutant13_Q411SkipSaturation",
+        "file": "PhysProofSoC/Mutants/Mutant13_Q411SkipSaturation.lean",
+        "killed_by_lean": true,
+        "elapsed_s": 0.39,
+        "diagnostic": "PhysProofSoC/Mutants/Mutant13_Q411SkipSaturation.lean: error: tactic decide failed (SOC-015 dropped saturation refuted)"
+      },
+      {
+        "id": "Mutant14_Q411EarlyExitZeroWeight",
+        "file": "PhysProofSoC/Mutants/Mutant14_Q411EarlyExitZeroWeight.lean",
+        "killed_by_lean": true,
+        "elapsed_s": 0.41,
+        "diagnostic": "PhysProofSoC/Mutants/Mutant14_Q411EarlyExitZeroWeight.lean: error: tactic decide failed (SOC-015 early-exit timing leak refuted)"
+      },
+      {
+        "id": "Mutant15_Q411SplitKNonAssocRound",
+        "file": "PhysProofSoC/Mutants/Mutant15_Q411SplitKNonAssocRound.lean",
+        "killed_by_lean": true,
+        "elapsed_s": 0.4,
+        "diagnostic": "PhysProofSoC/Mutants/Mutant15_Q411SplitKNonAssocRound.lean: error: tactic decide failed (SOC-015 non-assoc split-K rounding refuted)"
       }
     ]
   },
@@ -767,6 +811,20 @@
             "PFUMX": 3,
             "TRELLIS_FF": 62
           }
+        },
+        "pp_q411_mac_tile": {
+          "status": "pass",
+          "elapsed_s": 0.921,
+          "lut4": 5,
+          "ccu2c": 32,
+          "ff": 0,
+          "dsp_mult18": 1,
+          "total_cells": 38,
+          "cells_by_type": {
+            "CCU2C": 32,
+            "LUT4": 5,
+            "MULT18X18D": 1
+          }
         }
       }
     },
@@ -822,6 +880,19 @@
           "elapsed_s": 1.923,
           "compositional_submodules": [
             "pp_pmp_entry"
+          ]
+        },
+        "pp_q411_mac_ctrl": {
+          "status": "proved_equiv",
+          "elapsed_s": 0.633,
+          "compositional_submodules": []
+        },
+        "pp_q411_mac_tile": {
+          "status": "proved_equiv",
+          "elapsed_s": 0.136,
+          "compositional_submodules": [
+            "pp_q411_mul16",
+            "pp_q411_mac_ctrl"
           ]
         }
       }
@@ -1008,7 +1079,7 @@
       "layer": "Physical Silicon",
       "claim": "OpenROAD placement/routing, foundry lithography, analog ring-oscillator TRNG entropy, and EM/DPA side channels",
       "tier": "physical_tcb",
-      "lean_theorem": "(Explicit Physical TCB — outside formal proof)",
+      "lean_theorem": "(Explicit Physical TCB \u2014 outside formal proof)",
       "tool_gate": "LibreLane DRC/LVS/STA + NIST SP 800-90B on real FPGA/silicon",
       "honest_scope": "Not proved by Lean; empirically validated on real FPGA / SKY130 silicon"
     },
@@ -1056,6 +1127,24 @@
       "lean_theorem": "PhysProofSoC.RtlConstTime.rtl_const_time_stage3Pmp_headline_bundle",
       "tool_gate": "Lean 4.36 kernel + Mutant10 (11/11 killed) + 3-axis nanoda_lib Wasm (soc_rtl_const_time_pmp)",
       "honest_scope": "Active locked-PMP M-mode ROM digital timing/control/bus wires; Hamming switching counters (erasureDelta/toggleDelta), M-mode vaultRdataBus, and analog EM/DPA stay Tier-3 Physical TCB (SOC-008)"
+    },
+    {
+      "id": "SOC-014",
+      "layer": "CMOS Static Discipline (CIC_0)",
+      "claim": "Stratified pure-CIC_0 (0 axioms, 0 Quot, 0 opaque) CMOS silicon spine (L0 Nat-mV static discipline & zero DC shoot-through -> L0.5 4-valued contention/metastability lattice & Buridan No-Go -> L1 restoring cells, dual-phase DFF & >500,000x Landauer switching floor -> L2 Fin-indexed pp_vault_gate, pp_pmp_lock_byte, pp_custom0_dec & Landauer slice) with 6/6 killed hardware mutants and Tier-1 RtlIr/LandauerTile observational bridge",
+      "tier": "lean_kernel_proved",
+      "lean_theorem": "PhysProofSoC.CmosMutants0.soc014_cmos0_headline_bundle",
+      "tool_gate": "Lean 4.37 pure CIC_0 (0 axioms, 0 Quot, 0 opaque) + CmosMutants0 (6/6 killed) + CmosBridge + nanoda_lib Wasm (cmos0_vault_gate, cmos0_pmp_lock_byte, cmos0_buridan_no_go, cmos0_all_six_mutants, cmos0_soc014_bundle, cmos0_landauer_sky130)",
+      "honest_scope": "Covers static-discipline DC voltage bands, 4-valued switch contention/metastability, restoring standard cells, dual-phase DFF timing/non-overlap, and 1/2 C V^2 nodal switching energy; gate-level netlist equivalence stays Yosys SAT (SOC-007); analog SPICE PDEs, RC transient delay, foundry lithography, and EM/DPA side channels stay explicit Physical TCB (SOC-008)"
+    },
+    {
+      "id": "SOC-015",
+      "layer": "Q4.11 Neural MAC Tile (CIC_0)",
+      "claim": "Widened saturating Q4.11 -> Int64 systolic MAC tile (pp_q411_mac_tile) proves 0-ULP split-K/tree-reduction associativity (splitK_1 == splitK_8), Int64 headroom for <=4,096 terms, universal Q4.11 saturation, SOC-012 constant-time operand-independent 4-cycle schedule (early_exit_en = 0), Yosys ECP5 equiv, and 4/4 hardware mutants killed (Mutant12..15)",
+      "tier": "lean_kernel_proved",
+      "lean_theorem": "PhysProofSoC.Q411MacTile.soc015_q411_mac_tile_headline_bundle",
+      "tool_gate": "Lean 4.37 pure CIC_0 (0 axioms, 0 Quot, 0 opaque) + Mutant12..15 (21/21 killed) + yosys equiv (10/10) + nanoda_lib/con-ron/mm0-c (soc_q411_mac_tile_cic0)",
+      "honest_scope": "Covers digital Q4.11->Int64 associative MAC arithmetic, saturation, and fixed 4-cycle control wires; gate equivalence via Yosys SAT (SOC-007); analog EM/DPA power side channels stay explicit Physical TCB (SOC-008)"
     }
   ],
   "roms": {
@@ -2382,6 +2471,17 @@
       "leanos_module": "PhysProofSoC.RefinementProof",
       "pp_tag": "PP-0029",
       "primary": false
+    },
+    {
+      "theorem": "PhysProofSoC.Q411MacTile.soc015_q411_mac_tile_headline_bundle",
+      "block": "pp_q411_mac_tile",
+      "label": "Q4.11 Split-K Neural MAC Tile",
+      "tier": "lean_kernel_proved",
+      "proof_key": "soc_q411_mac_tile_cic0",
+      "physproof_module": "PhysProof.Foundations.NeuralControl.SimplexEnvelope0",
+      "leanos_module": "PhysProofSoC.Q411MacTile",
+      "pp_tag": "PP-0260",
+      "primary": true
     }
   ]
 }

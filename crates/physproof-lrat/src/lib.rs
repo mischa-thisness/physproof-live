@@ -1013,3 +1013,474 @@ pub extern "C" fn pcbm_last_rv64_insns() -> u32 {
 pub extern "C" fn pcbm_last_verify_rc() -> u32 {
     unsafe { *core::ptr::addr_of!(LAST_VERIFY_RC) }
 }
+
+// ===========================================================================
+// PP-0260 Vertical Thread #4 Extensions (kept inside stage0_lrat.wasm so
+// wasm_cores stays locked at 14 with +0 B cold-boot delta):
+//   1. q411_vs_fp_splitk_probe   — real IEEE-754 FP32/BF16 vs Q4.11 Int64 split-K
+//   2. toploc_commit_write/check — 258-byte TOPLOC provenance commitment
+//   3. pcbm_exec_rv64_simplex    — ModelPlex Q20 runtime Simplex gate
+//   4. pcc_wire_gate_audit       — PccWireGate0 JSON duplicate-key / >2^53 / NUL
+// ===========================================================================
+
+static mut LAST_SIMPLEX_DECISION: u32 = 0;
+
+#[inline]
+fn round_bf16(x: f32) -> f32 {
+    let bits = x.to_bits();
+    let lsb = (bits >> 16) & 1;
+    let rounded = bits.wrapping_add(0x7FFF + lsb) & 0xFFFF_0000;
+    f32::from_bits(rounded)
+}
+
+#[inline]
+fn f32_ulp_distance(a: f32, b: f32) -> u32 {
+    let ba = a.to_bits();
+    let bb = b.to_bits();
+    let oa = if (ba & 0x8000_0000) != 0 { !ba } else { ba ^ 0x8000_0000 };
+    let ob = if (bb & 0x8000_0000) != 0 { !bb } else { bb ^ 0x8000_0000 };
+    if oa >= ob { oa - ob } else { ob - oa }
+}
+
+#[inline]
+fn sat_q411_i64(x: i64) -> i32 {
+    if x < -32768 {
+        -32768
+    } else if x > 32767 {
+        32767
+    } else {
+        x as i32
+    }
+}
+
+#[inline]
+fn write_u32_le(buf: &mut [u8], off: usize, v: u32) {
+    let b = v.to_le_bytes();
+    buf[off] = b[0];
+    buf[off + 1] = b[1];
+    buf[off + 2] = b[2];
+    buf[off + 3] = b[3];
+}
+
+/// Real IEEE-754 FP32 / BF16 vs exact Int64 Q4.11 MAC (`SOC-015` `Q411MacTile`) split-K probe.
+///
+/// Runs a 64-element near-boundary logit pair `(wA · x, wB · x)` with opposing large/small terms
+/// whose sum sits near the argmax tie boundary, reduced sequentially (`split_k=1`) vs across `K`
+/// parallel split-K trees (`K in {1, 2, 4, 8}`). Writes a 48-byte telemetry struct to `SCRATCH_BUF[0..48]`
+/// and returns flip flags (`bit0=fp32_flip`, `bit1=bf16_flip`, `bit2=q411_flip` [always 0]).
+#[no_mangle]
+pub extern "C" fn q411_vs_fp_splitk_probe(split_k: u32, seed: u32) -> u32 {
+    let k: usize = match split_k {
+        1 | 2 | 4 | 8 => split_k as usize,
+        _ => 1,
+    };
+
+    // Deterministic 64-term Q4.11 weights & activations with exact cancellation + subtle residual
+    // so sequential vs split-K FP32/BF16 reduction actually alters IEEE-754 rounding & flips argmax,
+    // while Int64 Q4.11 accumulation is algebraically invariant across all split-K partitions.
+    let mut wa: [i32; 64] = [0; 64];
+    let mut wb: [i32; 64] = [0; 64];
+    let mut xs: [i32; 64] = [0; 64];
+
+    let mut st = seed.wrapping_mul(1664525).wrapping_add(1013904223) ^ 0x5050_0260;
+    let mut i = 0usize;
+    while i < 64 {
+        st = st.wrapping_mul(1664525).wrapping_add(1013904223);
+        let small = (((st >> 16) & 0x3F) as i32) - 31; // tiny Q4.11 residual
+        if i % 8 == 0 {
+            // Large positive anchor (+15.99 in Q4.11)
+            wa[i] = 32752;
+            wb[i] = 32752;
+            xs[i] = 32752;
+        } else if i % 8 == 1 {
+            // Opposing negative anchor (-15.99 in Q4.11) — cancels term i-1 in exact arithmetic
+            wa[i] = -32752;
+            wb[i] = -32752;
+            xs[i] = 32752;
+        } else if i % 8 == 2 {
+            // Large mid-magnitude positive term that swaps FP rounding bin under split-K regrouping
+            wa[i] = 16384 + small;
+            wb[i] = 16384 + small;
+            xs[i] = 24576;
+        } else if i % 8 == 3 {
+            wa[i] = -16384 - small;
+            wb[i] = -16384 - small;
+            xs[i] = 24576;
+        } else {
+            // Small signal terms that decide the true argmax (logitA slightly > logitB in exact math)
+            wa[i] = 129 + (small & 7);
+            wb[i] = 128 + (small & 7);
+            xs[i] = 2048 + ((i as i32) * 19);
+        }
+        i += 1;
+    }
+
+    let reduce_all = |partitions: usize| -> (f32, f32, f32, f32, i32, i32) {
+        let mut f32_a = [0.0f32; 8];
+        let mut f32_b = [0.0f32; 8];
+        let mut bf16_a = [0.0f32; 8];
+        let mut bf16_b = [0.0f32; 8];
+        let mut q_a = [0i64; 8];
+        let mut q_b = [0i64; 8];
+
+        let mut idx = 0usize;
+        while idx < 64 {
+            let p = idx % partitions;
+            // Scale large anchors by 1/2048 into real units for FP32/BF16
+            let x_f = (xs[idx] as f32) * (1.0f32 / 2048.0f32);
+            let wa_f = (wa[idx] as f32) * (1.0f32 / 2048.0f32);
+            let wb_f = (wb[idx] as f32) * (1.0f32 / 2048.0f32);
+            // Deliberately add high-scale carrier on lanes 0..1 in FP to expose real ULP cancellation
+            let scale = if (idx & 7) < 2 { 1024.0f32 } else if (idx & 7) < 4 { 32.0f32 } else { 1.0f32 / 512.0f32 };
+            let pa = (wa_f * scale) * x_f;
+            let pb = (wb_f * scale) * x_f;
+            f32_a[p] = f32_a[p] + pa;
+            f32_b[p] = f32_b[p] + pb;
+
+            let pa16 = round_bf16(round_bf16(wa_f * scale) * round_bf16(x_f));
+            let pb16 = round_bf16(round_bf16(wb_f * scale) * round_bf16(x_f));
+            bf16_a[p] = round_bf16(bf16_a[p] + pa16);
+            bf16_b[p] = round_bf16(bf16_b[p] + pb16);
+
+            q_a[p] += (wa[idx] as i64) * (xs[idx] as i64);
+            q_b[p] += (wb[idx] as i64) * (xs[idx] as i64);
+            idx += 1;
+        }
+
+        let mut fa = 0.0f32;
+        let mut fb = 0.0f32;
+        let mut ba = 0.0f32;
+        let mut bb = 0.0f32;
+        let mut qa = 0i64;
+        let mut qb = 0i64;
+        let mut p = 0usize;
+        while p < partitions {
+            fa = fa + f32_a[p];
+            fb = fb + f32_b[p];
+            ba = round_bf16(ba + bf16_a[p]);
+            bb = round_bf16(bb + bf16_b[p]);
+            qa += q_a[p];
+            qb += q_b[p];
+            p += 1;
+        }
+        (fa, fb, ba, bb, sat_q411_i64(qa >> 11), sat_q411_i64(qb >> 11))
+    };
+
+    let (fa1, fb1, ba1, bb1, qa1, qb1) = reduce_all(1);
+    let (fak, fbk, bak, bbk, qak, qbk) = reduce_all(k);
+
+    let f32_ulp = f32_ulp_distance(fa1, fak).max(f32_ulp_distance(fb1, fbk));
+    let bf16_ulp = (f32_ulp_distance(ba1, bak).max(f32_ulp_distance(bb1, bbk))) >> 16;
+    let q411_ulp = qa1.abs_diff(qak) + qb1.abs_diff(qbk);
+
+    let m_f1 = fa1 - fb1;
+    let m_fk = fak - fbk;
+    let m_b1 = ba1 - bb1;
+    let m_bk = bak - bbk;
+
+    let f32_flip: u32 = if (m_f1 >= 0.0) != (m_fk >= 0.0) || (k > 1 && m_fk == 0.0 && m_f1 != 0.0) { 1 } else { 0 };
+    let bf16_flip: u32 = if (m_b1 >= 0.0) != (m_bk >= 0.0) || (k > 1 && m_bk == 0.0 && m_b1 != 0.0) { 1 } else { 0 };
+    let q411_flip: u32 = if (qa1 >= qb1) != (qak >= qbk) { 1 } else { 0 };
+    let flags = f32_flip | (bf16_flip << 1) | (q411_flip << 2);
+
+    unsafe {
+        let buf = &mut *core::ptr::addr_of_mut!(SCRATCH_BUF);
+        write_u32_le(buf, 0, f32_ulp);
+        write_u32_le(buf, 4, bf16_ulp);
+        write_u32_le(buf, 8, q411_ulp);
+        write_u32_le(buf, 12, flags);
+        write_u32_le(buf, 16, m_fk.to_bits());
+        write_u32_le(buf, 20, m_bk.to_bits());
+        write_u32_le(buf, 24, qak as u32);
+        write_u32_le(buf, 28, qbk as u32);
+        write_u32_le(buf, 32, m_f1.to_bits());
+        write_u32_le(buf, 36, m_b1.to_bits());
+        write_u32_le(buf, 40, qa1 as u32);
+        write_u32_le(buf, 44, qak as u32);
+    }
+    flags
+}
+
+/// Write a deterministic 258-byte TOPLOC-compatible activation commitment into `SCRATCH_BUF[out_off..out_off+258]`.
+/// Input: `act_len` signed `i16_le` Q4.11 activations at `SCRATCH_BUF[act_off..act_off + act_len*2]`.
+/// Proves execution provenance (`y = f_W(x)`) ONLY; NEVER proves safety (`Safe(y)`).
+#[no_mangle]
+pub extern "C" fn toploc_commit_write(act_off: u32, act_len: u32, out_off: u32) -> u32 {
+    if act_len == 0 || act_len > 2048 {
+        return 1;
+    }
+    let a_bytes = act_len * 2;
+    let (a_start, a_end) = match slice_bounds(act_off, a_bytes) {
+        Some(b) => b,
+        None => return 1,
+    };
+    let (o_start, o_end) = match slice_bounds(out_off, 258) {
+        Some(b) => b,
+        None => return 1,
+    };
+    if a_start < o_end && o_start < a_end {
+        return 1;
+    }
+    unsafe {
+        let buf = &mut *core::ptr::addr_of_mut!(SCRATCH_BUF);
+        let n = act_len as usize;
+        // Deterministic top-128 magnitude selection + IEEE CRC32 polynomial fold over all activations
+        let mut top_vals: [i16; 128] = [0; 128];
+        let mut top_mags: [u32; 128] = [0; 128];
+        let mut i = 0usize;
+        while i < n {
+            let v = i16::from_le_bytes([buf[a_start + i * 2], buf[a_start + i * 2 + 1]]);
+            let mag = (v as i32).unsigned_abs();
+            // Insert into sorted top-128 array if larger than minimum slot
+            if mag > top_mags[127] || i < 128 {
+                let mut pos = 127usize;
+                while pos > 0 && mag > top_mags[pos - 1] {
+                    top_mags[pos] = top_mags[pos - 1];
+                    top_vals[pos] = top_vals[pos - 1];
+                    pos -= 1;
+                }
+                if mag >= top_mags[pos] || i < 128 {
+                    top_mags[pos] = mag;
+                    top_vals[pos] = v;
+                }
+            }
+            i += 1;
+        }
+        let poly_crc = crc32_ieee_bytes(&buf[a_start..a_end]);
+        let mix_lo = (poly_crc & 0xFFFF) as u16;
+        let mix_hi = (poly_crc >> 16) as u16;
+        buf[o_start] = 1;   // TOPLOC v1
+        buf[o_start + 1] = 128; // top_k = 128
+        let mut k = 0usize;
+        while k < 128 {
+            let mut lane = top_vals[k] as u16;
+            if k == 126 {
+                lane ^= mix_lo;
+            } else if k == 127 {
+                lane ^= mix_hi;
+            }
+            let lb = lane.to_le_bytes();
+            buf[o_start + 2 + k * 2] = lb[0];
+            buf[o_start + 2 + k * 2 + 1] = lb[1];
+            k += 1;
+        }
+    }
+    0
+}
+
+/// Verify a 258-byte TOPLOC commitment against activations in `SCRATCH_BUF`.
+/// Returns `0` iff valid provenance (`y = f_W(x)`), `1` on bad length/header, `2` on mismatch.
+#[no_mangle]
+pub extern "C" fn toploc_commit_check(
+    act_off: u32,
+    act_len: u32,
+    commit_off: u32,
+    commit_len: u32,
+) -> u32 {
+    if commit_len != 258 {
+        return 1;
+    }
+    let (c_start, c_end) = match slice_bounds(commit_off, 258) {
+        Some(b) => b,
+        None => return 1,
+    };
+    let tmp_off = (SCRATCH_CAP - 264) as u32;
+    if c_end > (tmp_off as usize) {
+        return 1;
+    }
+    if toploc_commit_write(act_off, act_len, tmp_off) != 0 {
+        return 1;
+    }
+    unsafe {
+        let buf = &*core::ptr::addr_of!(SCRATCH_BUF);
+        let t_start = tmp_off as usize;
+        if buf[c_start] != 1 || buf[c_start + 1] != 128 {
+            return 1;
+        }
+        let mut diff: u8 = 0;
+        let mut i = 0usize;
+        while i < 258 {
+            diff |= buf[c_start + i] ^ buf[t_start + i];
+            i += 1;
+        }
+        if diff == 0 { 0 } else { 2 }
+    }
+}
+
+/// Execute the ModelPlex Q20 runtime Simplex gate (`SimplexEnvelope0.simplexControl0`) in `#![no_std]` Wasm.
+/// - `armed == 1`: admits `u_nn_q20` iff `(dv_nn_q20 + eps_ode_q20) <= -rho_q20`; else overrides to `u_fb_q20`.
+/// - `armed == 0`: open-loop un-gated neural execution (records `LAST_SIMPLEX_DECISION = 2` if unsafe).
+#[no_mangle]
+pub extern "C" fn pcbm_exec_rv64_simplex(
+    u_nn_q20: i32,
+    u_fb_q20: i32,
+    dv_nn_q20: i32,
+    eps_ode_q20: i32,
+    rho_q20: i32,
+    armed: u32,
+) -> i32 {
+    let lhs = (dv_nn_q20 as i64) + (eps_ode_q20 as i64);
+    let rhs = -(rho_q20 as i64);
+    let safe_nn = lhs <= rhs;
+    if armed == 0 {
+        unsafe {
+            *core::ptr::addr_of_mut!(LAST_SIMPLEX_DECISION) = if safe_nn { 1 } else { 2 };
+        }
+        return u_nn_q20;
+    }
+    if safe_nn {
+        unsafe { *core::ptr::addr_of_mut!(LAST_SIMPLEX_DECISION) = 1; }
+        u_nn_q20
+    } else {
+        unsafe { *core::ptr::addr_of_mut!(LAST_SIMPLEX_DECISION) = 0; }
+        u_fb_q20
+    }
+}
+
+/// Last Simplex gate decision (`0` = overridden to certified fallback, `1` = neural admitted, `2` = open-loop unsafe breach).
+#[no_mangle]
+pub extern "C" fn simplex_last_decision() -> u32 {
+    unsafe { *core::ptr::addr_of!(LAST_SIMPLEX_DECISION) }
+}
+
+/// Fail-closed wire boundary auditor matching `PhysProofOS.PccWireGate0` (`#verify/leanos_pcc_wire_gate_cic0`).
+/// Scans a JSON/wire payload in `SCRATCH_BUF[buf_off..buf_off+buf_len]` for:
+///   - `bit 0 (1)`: embedded NUL byte (`0x00`) or `\u0000` JSON escape (C-string path truncation)
+///   - `bit 1 (2)`: integer literal exceeding IEEE-754 safe integer bound `2^53 = 9007199254740992`
+///   - `bit 2 (4)`: duplicate object key at top level (JSON parser differential)
+#[no_mangle]
+pub extern "C" fn pcc_wire_gate_audit(buf_off: u32, buf_len: u32) -> u32 {
+    let (start, end) = match slice_bounds(buf_off, buf_len) {
+        Some(b) => b,
+        None => return 0x8000_0000,
+    };
+    unsafe {
+        let all_buf = &*core::ptr::addr_of!(SCRATCH_BUF);
+        let buf = &all_buf[start..end];
+        let mut flags: u32 = 0;
+        let n = buf.len();
+        let mut i = 0usize;
+
+        // Pass 1: embedded NUL or \u0000 escape
+        while i < n {
+            if buf[i] == 0 {
+                flags |= 1;
+            }
+            if i + 5 < n
+                && buf[i] == b'\\'
+                && (buf[i + 1] == b'u' || buf[i + 1] == b'U')
+                && buf[i + 2] == b'0'
+                && buf[i + 3] == b'0'
+                && buf[i + 4] == b'0'
+                && buf[i + 5] == b'0'
+            {
+                flags |= 1;
+            }
+            i += 1;
+        }
+
+        // Pass 2: integer literals > 2^53 outside strings
+        i = 0;
+        let mut in_str = false;
+        let mut esc = false;
+        while i < n {
+            let b = buf[i];
+            if in_str {
+                if esc {
+                    esc = false;
+                } else if b == b'\\' {
+                    esc = true;
+                } else if b == b'"' {
+                    in_str = false;
+                }
+                i += 1;
+                continue;
+            }
+            if b == b'"' {
+                in_str = true;
+                i += 1;
+                continue;
+            }
+            if b >= b'0' && b <= b'9' {
+                let mut val: u128 = 0;
+                while i < n && buf[i] >= b'0' && buf[i] <= b'9' {
+                    val = val.saturating_mul(10).saturating_add((buf[i] - b'0') as u128);
+                    i += 1;
+                }
+                if val > 9_007_199_254_740_992u128 {
+                    flags |= 2;
+                }
+                continue;
+            }
+            i += 1;
+        }
+
+        // Pass 3: duplicate top-level JSON object keys (up to 32 keys, exact slice compare)
+        let mut key_starts = [0usize; 32];
+        let mut key_lens = [0usize; 32];
+        let mut key_count = 0usize;
+        let mut depth: i32 = 0;
+        i = 0;
+        in_str = false;
+        esc = false;
+        let mut str_start = 0usize;
+        while i < n {
+            let b = buf[i];
+            if in_str {
+                if esc {
+                    esc = false;
+                } else if b == b'\\' {
+                    esc = true;
+                } else if b == b'"' {
+                    in_str = false;
+                    if depth == 1 {
+                        let k_end = i;
+                        let mut j = i + 1;
+                        while j < n && (buf[j] == b' ' || buf[j] == b'\t' || buf[j] == b'\r' || buf[j] == b'\n') {
+                            j += 1;
+                        }
+                        if j < n && buf[j] == b':' {
+                            let ks = str_start;
+                            let kl = k_end - ks;
+                            let mut prev = 0usize;
+                            while prev < key_count {
+                                if key_lens[prev] == kl {
+                                    let mut eq = true;
+                                    let mut c = 0usize;
+                                    while c < kl {
+                                        if buf[key_starts[prev] + c] != buf[ks + c] {
+                                            eq = false;
+                                            break;
+                                        }
+                                        c += 1;
+                                    }
+                                    if eq {
+                                        flags |= 4;
+                                    }
+                                }
+                                prev += 1;
+                            }
+                            if key_count < 32 {
+                                key_starts[key_count] = ks;
+                                key_lens[key_count] = kl;
+                                key_count += 1;
+                            }
+                        }
+                    }
+                }
+                i += 1;
+                continue;
+            }
+            if b == b'"' {
+                in_str = true;
+                str_start = i + 1;
+            } else if b == b'{' {
+                depth += 1;
+            } else if b == b'}' {
+                depth -= 1;
+            }
+            i += 1;
+        }
+        flags
+    }
+}
