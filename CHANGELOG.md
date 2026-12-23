@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed (Module Pages Say What ProbeDegenerate Found)
+- **Findings Instead of `undefined` (`public/dossier_ui.js`, `tests/ui_bugs.test.mjs` — 2026-12-23):** On 13 module pages, a red box names statements that are weaker than they look. Since 2026-12-06 it said `[undefined]` after each name, because the page read a field that Lean's records never had. Now it says what Lean found: a tactic such as `simp` proves the statement at once, the statement says nothing (vacuous), or it never uses an argument such as `_os`.
+  - A statement with several findings shows all of them. If its record has none, the box says "reason not recorded".
+  - The box names every statement that it counts. Before, it stopped after three without saying so, which left out ten statements on four pages.
+  - A new Chrome test opens a module page with each kind of finding, with incomplete records and with all released ones.
+- **Tooltip of the Box (`crates/physproof-tips/src/catalog.rs`, `public/tips.wasm` — 2026-12-23):** It described a check for "degenerate bounds" and "edge conditions", which is not what ProbeDegenerate does. Now it explains the three findings in the words of the box, and says that they are a warning and not a success.
+
 ### Added (`v0.19.37` — Quantum Magic Wave 3: Qutrit Hudson `iff`, `136` Browser Proofs & Pure-Peano `CIC_0` Strong-Duality `RoM(|CS>)=11/5`)
 - **Pure-Peano `CIC_0` Strong-Duality `RoM(|CS>) = 11/5` Closure Promoted to `#verify` (`135 → 136` Proofs) (`public/data/{proofs,lab-magic,epistemic_manifest,magic_2q_cs_exact_rom.ndjson.gz,magic_2q_cs_exact_rom.bdag}`, `public/lab_magic.js`, `dossiers/`, `chronicle/milestones.json`, `package.json`, `src/{worker,agent_interop}.ts`, `TRUST.md` — 2026-12-23):**
   - Promoted `magic_2q_cs_exact_rom` (`MagicFarkas.cert_magic_2q_cs_exact_rom`: `196` decls, `129.6 KiB` gz, `0` axioms / `0` Quot / `0` opaque, `changed_builtins = []`, `proves_target = true` at Chrome's 500 KB worker stack limit, `102.2 ms` unmodified `nanoda_lib 0.4.33` `kernel.wasm`, `5.07 ms` `noetheron.wasm`, `48.2 ms` `con-ron --verified --jobs=2`, `38.2 ms` `con-leche --verified --jobs=2`) into `public/data/proofs.json` (`135 → 136`: `90` `PhysProof` + `46` `system`, `65` zero-axiom, `136/136` 3-kernel quorum), verified and uploaded officially via `node scripts/publish_proofs.mjs --upload`.

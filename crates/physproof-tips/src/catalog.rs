@@ -1998,7 +1998,7 @@ define_pool![
     ("\x03", "\x03", "dossier.ceiling", "Permanent E3 Ceiling Notice", "METROLOGY",
       "Flags modules intentionally barred from E3 lab-witness promotion because they represent toy models or unresolved open problems.\x1ePrevents simplified models or unsolved problems from ever claiming lab-confirmed status."),
     ("\x03", "\x03", "dossier.degen", "ProbeDegenerate Audit Signal", "AUDIT",
-      "Automated check highlighting declarations with suspiciously degenerate bounds or trivial edge conditions for human epistemic review.\x1eAn automated sanity check flagging results that deserve a closer look for edge-case quirks."),
+      "Lean tests headline theorems and permanent gaps. This box names each one that a standard tactic proves at once, that says nothing (vacuous: true by its form alone), or that never uses one of its arguments.\x1eA warning, not a success: such a statement may say less than its name suggests, even if its proof is correct."),
     ("\x03", "\x01", "dossier.upgrade", "E2 to E3 Upgrade Path", "METROLOGY",
       "Names the Validation/ module and Lean bridge theorem needed to promote this validation-linked theory into a full E3 kernel witness.\x1eMaps out the exact remaining proof step to tie this lab measurement straight into Lean."),
     ("\x03", "\x02", "dossier.si_check", "Executable Kernel Check Link", "METROLOGY",

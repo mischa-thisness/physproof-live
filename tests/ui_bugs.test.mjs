@@ -1049,6 +1049,76 @@ test('stats strip in Chrome: the page starts without some figures of meta.json a
   assert.doesNotMatch(await cdp.evalJs(`document.getElementById('hud-cell-engine').title`), /\d/);
 });
 
+test('module page in Chrome: the ProbeDegenerate box names every weak statement and says what was found', async (t) => {
+  // In the sync job this would only repeat the run on the push.
+  if (process.env.PHYSPROOF_DATA_DIR) {
+    t.skip('The sync job brings only new data, and this test reads the released files');
+    return;
+  }
+  const chromeBin = findChromeBinary();
+  if (!chromeBin) {
+    t.skip('No local Chromium/Chrome binary available');
+    return;
+  }
+  const none = { cheaplyProvable: null, syntacticallyVacuous: false, unusedExplicitBinders: [] }; // as Lean writes it
+  const cases = {
+    'tactic [simp proves it at once]': { ...none, cheaplyProvable: 'simp' },
+    'unused [never uses _os]': { ...none, unusedExplicitBinders: ['_os'] },
+    'vacuous [says nothing (vacuous)]': { ...none, syntacticallyVacuous: true },
+    'several [says nothing (vacuous); exact ⟨1, by norm_num⟩ proves it at once; never uses u, hv]': {
+      cheaplyProvable: 'exact ⟨1, by norm_num⟩',
+      syntacticallyVacuous: true,
+      unusedExplicitBinders: ['u', 'hv'],
+    },
+    'incomplete [grind proves it at once]': { cheaplyProvable: 'grind' },
+    'missing [reason not recorded]': {},
+    'empty [reason not recorded]': { cheaplyProvable: null, syntacticallyVacuous: null, unusedExplicitBinders: null },
+    'unnamed statement [trivial proves it at once]': { decl: undefined, cheaplyProvable: 'trivial' },
+  };
+  const records = Object.entries(cases).map(([text, found]) => ({ decl: `PhysProof.Test.${text.split(' ')[0]}`, ...found }));
+  const read = (name) => JSON.parse(fs.readFileSync(path.join(PUB, 'data', name), 'utf8'));
+  const released = fs
+    .readdirSync(path.join(PUB, 'data'))
+    .filter((name) => /^dossier-.*\.json$/.test(name))
+    .flatMap((name) => Object.values(read(name).modules))
+    .flatMap((module) => module.kernel_truth?.epistemic_audit?.degenerate_signals ?? []);
+  assert.ok(released.length, 'the released files have no such records any more');
+
+  const name = 'PhysProof.Targets.YangMillsMassGap';
+  const targets = read('dossier-targets.json');
+  targets.modules[name].kernel_truth.epistemic_audit.degenerate_signals = [...records, ...released];
+  const { srv, port } = await startStaticServer({ ...LIVE, '/dossier-targets.json': targets });
+  t.after(() => closeServer(srv));
+  const chrome = await launchChrome(chromeBin);
+  t.after(() => chrome.shutdown());
+  const cdp = await openCdpPage(chrome.cdpPort, 'about:blank');
+  t.after(() => cdp.close());
+  await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: FAKE_SOCKETS });
+  await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/` });
+
+  const box = `document.querySelector('[data-tip-key="dossier.degen"]')`;
+  let text = null;
+  for (let i = 0; i < 20 && !text; i++) {
+    if (await cdp.evalJs(`document.getElementById('mod-dossier')?.hidden ?? true`)) await cdp.evalJs(openDossier(name));
+    await sleep(600);
+    text = await cdp.evalJs(`${box}?.textContent`);
+  }
+  const [, count, list] = text?.match(/^ProbeDegenerate \((\d+)\): (.*)$/) ?? assert.fail(`the box says: ${text}`);
+  const shown = list.split(' · ');
+  assert.deepEqual(shown.slice(0, records.length), Object.keys(cases));
+  assert.equal(shown.length, Number(count), 'names every statement that it counts');
+  const withoutFinding = shown.slice(records.length).filter((entry) => !/ \[(says nothing|.+ proves it at once|never uses)/.test(entry));
+  assert.deepEqual(withoutFinding, [], 'says what was found in each released record');
+
+  let tooltip = null;
+  for (let i = 0; i < 50 && !tooltip; i++) {
+    await cdp.evalJs(`${box}.dispatchEvent(new PointerEvent('pointerover', { bubbles: true }))`);
+    await sleep(100);
+    tooltip = await cdp.evalJs(`document.querySelector('#ppl-tooltip.is-visible')?.textContent`);
+  }
+  for (const words of ['at once', 'vacuous', 'never use']) assert.ok(tooltip?.includes(words), `the tooltip explains "${words}": ${tooltip}`);
+});
+
 test('VERIFY KERNEL drawer in Chrome: only a file that proves its theorem gets the check mark', async (t) => {
   const chromeBin = findChromeBinary();
   if (!chromeBin) {

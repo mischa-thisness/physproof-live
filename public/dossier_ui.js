@@ -1,9 +1,10 @@
 // PhysProof Live — Lazy Module Dossier & 3-Zone Split-Trust Renderer
 // Loaded strictly on demand via import(assetUrl('/dossier_ui.js')) when inspecting a module.
 
-const [{ COUNTS }, { MISSING, buildText, customAxioms, fig, fixed, has, percentOf, plain, sumOf }] = await Promise.all([
+const [{ COUNTS }, { MISSING, buildText, customAxioms, fig, fixed, has, percentOf, plain, sumOf }, { appendRichSpan }] = await Promise.all([
   import(`./counts_generated.js${new URL(import.meta.url).search}`),
   import(`./figures.js${new URL(import.meta.url).search}`),
+  import(`./rich_span.js${new URL(import.meta.url).search}`),
 ]);
 
 const FLAG_TRANS_TAINT = 32;
@@ -11,6 +12,15 @@ const FLAG_GUARDED = 64;
 const FLAG_ND = 128;
 const FLAG_PERM_GAP = 1024;
 const FLAG_UNSAFE = 2048;
+
+/** What Lean's ProbeDegenerate found in one statement, in the words that the tooltip dossier.degen explains. */
+function findingsOf({ syntacticallyVacuous, cheaplyProvable, unusedExplicitBinders }) {
+  const found = [];
+  if (syntacticallyVacuous) found.push('says nothing (vacuous)');
+  if (cheaplyProvable) found.push(`\`${cheaplyProvable}\` proves it at once`);
+  if (unusedExplicitBinders?.length) found.push(`never uses ${unusedExplicitBinders.map((name) => `\`${name}\``).join(', ')}`);
+  return found.join('; ') || 'reason not recorded';
+}
 
 export function createDossierUi(ctx) {
   const MAX_DOSSIER_SHARDS = 2;
@@ -959,7 +969,8 @@ export function createDossierUi(ctx) {
           const dBox = document.createElement('div');
           dBox.className = 'md-ceiling-banner';
           dBox.dataset.tipKey = 'dossier.degen';
-          dBox.textContent = `ProbeDegenerate (${ea.degenerate_signals.length}): ${ea.degenerate_signals.slice(0, 3).map((d) => `${String(d.decl || '').split('.').slice(-1)[0]} [${d.signal}]`).join(' · ')}`;
+          const listed = ea.degenerate_signals.map((d) => `${String(d.decl || 'unnamed statement').split('.').slice(-1)[0]} [${findingsOf(d)}]`);
+          appendRichSpan(dBox, `ProbeDegenerate (${listed.length}): ${listed.join(' · ')}`);
           z1.appendChild(dBox);
         }
         frag.appendChild(z1);
