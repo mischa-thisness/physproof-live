@@ -4,14 +4,19 @@
 //! a dedicated Web Worker so the 240Hz OLED UI never drops a frame while verifying real
 //! `lean4export` v3.1.0 NDJSON proof closures on the visitor's CPU.
 
+mod builtins;
+mod sha256;
+
 use nanoda_lib::env::{Declar, DeclarInfo, EnvLimit};
 use nanoda_lib::expr::Expr;
 use nanoda_lib::level::Level;
 use nanoda_lib::name::Name;
 use nanoda_lib::parser::parse_export_file;
 use nanoda_lib::util::{Config, ExportFile, ExprPtr, LevelPtr, NamePtr, TcCtx};
-use serde::Serialize;
+use serde::de::{Error as _, MapAccess, Visitor};
+use serde::{Deserialize, Deserializer, Serialize};
 use std::collections::{HashMap, HashSet};
+use std::fmt;
 use std::io::Cursor;
 use std::slice;
 
@@ -56,7 +61,6 @@ struct VerifyReport {
     target_found: bool,
     target_type: String,
     target_is_proof: bool,
-    target_whnf_steps: usize,
     target_ast_nodes: usize,
     target_cone_decls: usize,
     target_cone_axioms: Vec<String>,
@@ -65,6 +69,32 @@ struct VerifyReport {
     target_cone_missing: usize,
     skipped_decls: usize,
     error: Option<String>,
+    /// Names that the kernel knows by heart, but which this file defines otherwise than Lean.
+    changed_builtins: Vec<builtins::Builtin>,
+    /// Whether the file proves the target. `ok` alone only says that the kernel accepted every declaration.
+    proves_target: bool,
+    /// Why not, if it does not.
+    objection: Option<String>,
+}
+
+/// Why a file does not prove its target, although the kernel may have accepted every declaration.
+/// All conditions are here, so that whoever uses a report need not know them.
+fn objection(r: &VerifyReport) -> Option<String> {
+    let target = &r.target_name;
+    if !r.ok {
+        Some(r.error.clone().unwrap_or_else(|| "the kernel rejected the file".into()))
+    } else if !r.target_found {
+        Some(format!("the file does not contain {target}"))
+    } else if !r.target_is_proof {
+        Some(format!("{target} is not a proved theorem"))
+    } else if !r.standard_axioms_only {
+        Some(format!("the file assumes something other than Lean's three axioms: {}", r.axioms.join(", ")))
+    } else if !r.changed_builtins.is_empty() {
+        let names: Vec<_> = r.changed_builtins.iter().map(|b| b.name).collect();
+        Some(format!("the file redefines {}, but the kernel goes by the name, not the definition", names.join(", ")))
+    } else {
+        None
+    }
 }
 
 #[no_mangle]
@@ -113,6 +143,98 @@ fn count_expr_dag<'t>(ctx: &TcCtx<'t, '_>, root: ExprPtr<'t>, limit: usize) -> u
         }
     }
     seen.len()
+}
+
+/// Statements longer than this are not shown. A small file can have one that is 2^40 parts long when written out.
+const MAX_SHOWN_PARTS: usize = 20_000;
+/// Nor those nested deeper than this. The printer calls itself for each level, and when the stack is full the whole check
+/// ends without a verdict.
+const MAX_SHOWN_DEPTH: usize = 250;
+
+/// The statement as text, for the page to show.
+///
+/// Each variable first gets a name of its own. The exporter stores equal subterms only once, so `∀ n, ∃ k, n < k` can
+/// arrive with the name `n` for both variables. And `nanoda_lib` shows `∀` as an arrow if its variable has no name, or
+/// one that a macro made, even if the rest of the statement uses that variable.
+fn show_statement(export: &ExportFile<'_>, statement: ExprPtr<'_>) -> String {
+    export.with_ctx(|ctx| {
+        let mut constants = Vec::new();
+        collect_expr_consts(ctx, statement, &LiteralNames::default(), &mut HashSet::new(), &mut constants);
+        let mut taken = constants.into_iter().map(|name| format_canonical_name(ctx, name)).collect();
+        match with_own_names(ctx, statement, &mut taken, MAX_SHOWN_DEPTH, &mut { MAX_SHOWN_PARTS }) {
+            Some(statement) => ctx.with_pp(|pp| pp.pp_expr(statement)),
+            None => "(too long to show here)".into(),
+        }
+    })
+}
+
+/// `None` if the expression is longer or nested deeper than allowed.
+fn with_own_names<'t, 'p: 't>(
+    ctx: &mut TcCtx<'t, 'p>,
+    e: ExprPtr<'t>,
+    taken: &mut HashSet<String>,
+    depth: usize,
+    parts: &mut usize,
+) -> Option<ExprPtr<'t>> {
+    let depth = depth.checked_sub(1)?;
+    *parts = parts.checked_sub(1)?;
+    let mut inside = |ctx: &mut TcCtx<'t, 'p>, e| with_own_names(ctx, e, taken, depth, parts);
+    Some(match ctx.read_expr(e) {
+        Expr::App { fun, arg, .. } => {
+            let fun = inside(ctx, fun)?;
+            let arg = inside(ctx, arg)?;
+            ctx.mk_app(fun, arg)
+        }
+        Expr::Lambda { binder_name, binder_style, binder_type, body, .. } => {
+            let binder_type = inside(ctx, binder_type)?;
+            let (name, body) = with_own_name(ctx, binder_name, body, taken, depth, parts)?;
+            ctx.mk_lambda(name, binder_style, binder_type, body)
+        }
+        Expr::Pi { binder_name, binder_style, binder_type, body, .. } => {
+            let binder_type = inside(ctx, binder_type)?;
+            let (name, body) = with_own_name(ctx, binder_name, body, taken, depth, parts)?;
+            ctx.mk_pi(name, binder_style, binder_type, body)
+        }
+        Expr::Let { binder_name, binder_type, val, body, nondep, .. } => {
+            let binder_type = inside(ctx, binder_type)?;
+            let val = inside(ctx, val)?;
+            let (name, body) = with_own_name(ctx, binder_name, body, taken, depth, parts)?;
+            ctx.mk_let(name, binder_type, val, body, nondep)
+        }
+        Expr::Proj { ty_name, idx, structure, .. } => {
+            let structure = inside(ctx, structure)?;
+            ctx.mk_proj(ty_name, idx, structure)
+        }
+        _ => e,
+    })
+}
+
+/// A name for the variable that nothing around it or in the statement has, and the body in which it holds.
+fn with_own_name<'t, 'p: 't>(
+    ctx: &mut TcCtx<'t, 'p>,
+    given: NamePtr<'t>,
+    body: ExprPtr<'t>,
+    taken: &mut HashSet<String>,
+    depth: usize,
+    parts: &mut usize,
+) -> Option<(NamePtr<'t>, ExprPtr<'t>)> {
+    let full = format_canonical_name(ctx, given);
+    // A macro turns `k` into `k._@.Module.123._hyg.4`.
+    let short = match full.split("_@").next().unwrap_or("").trim_end_matches('.') {
+        "" => "x",
+        short => short,
+    };
+    let mut own = short.to_string();
+    for n in 1.. {
+        if taken.insert(own.clone()) {
+            break;
+        }
+        own = format!("{short}_{n}");
+    }
+    let body = with_own_names(ctx, body, taken, depth, parts)?;
+    taken.remove(&own);
+    let name = if own == full { given } else { ctx.str1_owned(own) };
+    Some((name, body))
 }
 
 const SUPPORTED_EXPORT_FORMAT_VERSION: &str = "3.1.0";
@@ -640,7 +762,6 @@ enum RawExpr {
 struct RawIndMeta {
     num_indices: u64,
     ctors_len: usize,
-    is_mutual: bool,
     ctor_num_fields: usize,
 }
 
@@ -651,6 +772,36 @@ struct PreflightMeta {
     name_nodes: usize,
     level_nodes: usize,
     expr_nodes: usize,
+}
+
+/// One line of the file. A key may appear only once: of two, `nanoda_lib` would use the first and the checks below the last.
+struct Record(serde_json::Map<String, serde_json::Value>);
+
+impl<'de> Deserialize<'de> for Record {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        struct Entries;
+
+        impl<'de> Visitor<'de> for Entries {
+            type Value = Record;
+
+            fn expecting(&self, f: &mut fmt::Formatter) -> fmt::Result {
+                f.write_str("an object")
+            }
+
+            fn visit_map<A: MapAccess<'de>>(self, mut entries: A) -> Result<Record, A::Error> {
+                let mut map = serde_json::Map::new();
+                while let Some((key, value)) = entries.next_entry::<String, serde_json::Value>()? {
+                    if map.contains_key(&key) {
+                        return Err(A::Error::custom(format!("repeated key {key:?}")));
+                    }
+                    map.insert(key, value);
+                }
+                Ok(Record(map))
+            }
+        }
+
+        deserializer.deserialize_map(Entries)
+    }
 }
 
 const NDJSON_KIND_KEYS: [&str; 10] = [
@@ -897,20 +1048,14 @@ fn preflight_validate_ndjson(raw: &[u8]) -> Result<PreflightMeta, (PreflightMeta
         if trimmed.is_empty() {
             continue;
         }
-        let val: serde_json::Value = match serde_json::from_slice(trimmed) {
-            Ok(v) => v,
+        let Record(map) = match serde_json::from_slice(trimmed) {
+            Ok(record) => record,
             Err(e) => {
                 return Err((
                     mk_meta(&lean_ver, &exporter, &fmt_ver, names.len().saturating_sub(1), levels.len().saturating_sub(1), exprs.len()),
                     format!("line {lineno}: invalid JSON: {e}"),
                 ));
             }
-        };
-        let Some(map) = val.as_object() else {
-            return Err((
-                mk_meta(&lean_ver, &exporter, &fmt_ver, names.len().saturating_sub(1), levels.len().saturating_sub(1), exprs.len()),
-                format!("line {lineno}: NDJSON record must be a JSON object"),
-            ));
         };
 
         let mut matched_kind: Option<&'static str> = None;
@@ -1339,7 +1484,6 @@ fn preflight_validate_ndjson(raw: &[u8]) -> Result<PreflightMeta, (PreflightMeta
                         RawIndMeta {
                             num_indices: num_idx,
                             ctors_len: ctors_for_t.len(),
-                            is_mutual: types.len() > 1,
                             ctor_num_fields: if ctors_for_t.len() == 1 { ctors_for_t[0] } else { 0 },
                         },
                     );
@@ -1446,13 +1590,13 @@ fn preflight_validate_ndjson(raw: &[u8]) -> Result<PreflightMeta, (PreflightMeta
     // so wasm32 (`panic = "abort"`) returns structured `ok: false` JSON instead of trapping at tc.rs:499.
     for (eid, tn, idx) in proj_sites {
         match ind_meta.get(&tn) {
-            Some(m) if m.ctors_len == 1 && m.num_indices == 0 && !m.is_mutual && idx < m.ctor_num_fields => {}
+            Some(m) if m.ctors_len == 1 && m.num_indices == 0 && idx < m.ctor_num_fields => {}
             Some(m) => {
                 return Err((
                     meta,
                     format!(
-                        "pre-flight rejected Expr::Proj ie:{eid} (num_indices={}, ctors={}, mutual={}, idx={}, fields={}; nanoda_lib#102 guard)",
-                        m.num_indices, m.ctors_len, m.is_mutual, idx, m.ctor_num_fields
+                        "pre-flight rejected Expr::Proj ie:{eid} (num_indices={}, ctors={}, idx={}, fields={}; nanoda_lib#102 guard)",
+                        m.num_indices, m.ctors_len, idx, m.ctor_num_fields
                     ),
                 ));
             }
@@ -1470,11 +1614,18 @@ fn preflight_validate_ndjson(raw: &[u8]) -> Result<PreflightMeta, (PreflightMeta
     Ok(meta)
 }
 
+/// The names that the kernel uses to take a literal apart, as far as the file declares them.
+#[derive(Default)]
+struct LiteralNames<'t> {
+    number: Vec<NamePtr<'t>>,
+    /// `"a"` stands for `String.ofList [Char.ofNat 97]`.
+    string: Vec<NamePtr<'t>>,
+}
+
 fn collect_expr_consts<'t, 'p: 't>(
     ctx: &TcCtx<'t, 'p>,
     root: ExprPtr<'t>,
-    nat_ptr: Option<NamePtr<'t>>,
-    string_ptr: Option<NamePtr<'t>>,
+    literals: &LiteralNames<'t>,
     seen_exprs: &mut HashSet<ExprPtr<'t>>,
     decl_stack: &mut Vec<NamePtr<'t>>,
 ) {
@@ -1507,16 +1658,8 @@ fn collect_expr_consts<'t, 'p: 't>(
             Expr::Local { binder_type, .. } => {
                 expr_stack.push(binder_type);
             }
-            Expr::NatLit { .. } => {
-                if let Some(n) = nat_ptr {
-                    decl_stack.push(n);
-                }
-            }
-            Expr::StringLit { .. } => {
-                if let Some(s) = string_ptr {
-                    decl_stack.push(s);
-                }
-            }
+            Expr::NatLit { .. } => decl_stack.extend(&literals.number),
+            Expr::StringLit { .. } => decl_stack.extend(&literals.string),
             Expr::Sort { .. } | Expr::Var { .. } => {}
         }
     }
@@ -1551,8 +1694,7 @@ fn is_pure_cic0_zero_axioms(
 fn compute_target_cone<'p>(
     export_file: &ExportFile<'p>,
     target_root: NamePtr<'p>,
-    nat_ptr: Option<NamePtr<'p>>,
-    string_ptr: Option<NamePtr<'p>>,
+    literals: &LiteralNames<'p>,
 ) -> TargetConeStats {
     export_file.with_ctx(|ctx| {
         let mut visited_decls: HashSet<NamePtr<'_>> = HashSet::new();
@@ -1573,24 +1715,24 @@ fn compute_target_cone<'p>(
             }
             match declar {
                 Declar::Theorem { info, val } | Declar::Definition { info, val, .. } => {
-                    collect_expr_consts(ctx, info.ty, nat_ptr, string_ptr, &mut seen_exprs, &mut decl_stack);
-                    collect_expr_consts(ctx, *val, nat_ptr, string_ptr, &mut seen_exprs, &mut decl_stack);
+                    collect_expr_consts(ctx, info.ty, literals, &mut seen_exprs, &mut decl_stack);
+                    collect_expr_consts(ctx, *val, literals, &mut seen_exprs, &mut decl_stack);
                 }
                 Declar::Opaque { info, val } => {
                     cone_opaques += 1;
-                    collect_expr_consts(ctx, info.ty, nat_ptr, string_ptr, &mut seen_exprs, &mut decl_stack);
-                    collect_expr_consts(ctx, *val, nat_ptr, string_ptr, &mut seen_exprs, &mut decl_stack);
+                    collect_expr_consts(ctx, info.ty, literals, &mut seen_exprs, &mut decl_stack);
+                    collect_expr_consts(ctx, *val, literals, &mut seen_exprs, &mut decl_stack);
                 }
                 Declar::Axiom { info } => {
                     cone_axioms.push(format_canonical_name(ctx, info.name));
-                    collect_expr_consts(ctx, info.ty, nat_ptr, string_ptr, &mut seen_exprs, &mut decl_stack);
+                    collect_expr_consts(ctx, info.ty, literals, &mut seen_exprs, &mut decl_stack);
                 }
                 Declar::Quot { info } => {
                     cone_quots += 1;
-                    collect_expr_consts(ctx, info.ty, nat_ptr, string_ptr, &mut seen_exprs, &mut decl_stack);
+                    collect_expr_consts(ctx, info.ty, literals, &mut seen_exprs, &mut decl_stack);
                 }
                 Declar::Inductive(..) => {
-                    collect_expr_consts(ctx, declar.info().ty, nat_ptr, string_ptr, &mut seen_exprs, &mut decl_stack);
+                    collect_expr_consts(ctx, declar.info().ty, literals, &mut seen_exprs, &mut decl_stack);
                     if let Some(&(start, size)) = export_file.mutual_block_sizes.get(&decl_name) {
                         for idx in start..start.saturating_add(size) {
                             if let Some((&member_name, _)) = export_file.declars.get_index(idx) {
@@ -1605,17 +1747,17 @@ fn compute_target_cone<'p>(
                     }
                 }
                 Declar::Constructor(ctor) => {
-                    collect_expr_consts(ctx, ctor.info.ty, nat_ptr, string_ptr, &mut seen_exprs, &mut decl_stack);
+                    collect_expr_consts(ctx, ctor.info.ty, literals, &mut seen_exprs, &mut decl_stack);
                     decl_stack.push(ctor.inductive_name);
                 }
                 Declar::Recursor(rec) => {
-                    collect_expr_consts(ctx, rec.info.ty, nat_ptr, string_ptr, &mut seen_exprs, &mut decl_stack);
+                    collect_expr_consts(ctx, rec.info.ty, literals, &mut seen_exprs, &mut decl_stack);
                     for &ind_name in rec.all_inductives.iter() {
                         decl_stack.push(ind_name);
                     }
                     for rule in rec.rec_rules.iter() {
                         decl_stack.push(rule.ctor_name);
-                        collect_expr_consts(ctx, rule.val, nat_ptr, string_ptr, &mut seen_exprs, &mut decl_stack);
+                        collect_expr_consts(ctx, rule.val, literals, &mut seen_exprs, &mut decl_stack);
                     }
                 }
             }
@@ -1634,6 +1776,13 @@ fn compute_target_cone<'p>(
 }
 
 fn verify_impl(ndjson: &[u8], target: &str) -> VerifyReport {
+    let mut report = check_file(ndjson, target);
+    report.objection = objection(&report);
+    report.proves_target = report.objection.is_none();
+    report
+}
+
+fn check_file(ndjson: &[u8], target: &str) -> VerifyReport {
     // Fail closed BEFORE invoking nanoda_lib::parse_export_file on unsupported export versions
     // (Lean v4.38.0+ format 3.2.0), multi-key lines (#96), prelude Bool spoofs (#17202),
     // imax constructor return mismatches (#95), inductive-inductive blocks (#100),
@@ -1666,7 +1815,6 @@ fn verify_impl(ndjson: &[u8], target: &str) -> VerifyReport {
                 target_found: false,
                 target_type: String::new(),
                 target_is_proof: false,
-                target_whnf_steps: 0,
                 target_ast_nodes: 0,
                 target_cone_decls: 0,
                 target_cone_axioms: vec![],
@@ -1675,6 +1823,9 @@ fn verify_impl(ndjson: &[u8], target: &str) -> VerifyReport {
                 target_cone_missing: 0,
                 skipped_decls: 0,
                 error: Some(msg),
+                changed_builtins: vec![],
+                proves_target: false,
+                objection: None,
             };
         }
     };
@@ -1729,7 +1880,6 @@ fn verify_impl(ndjson: &[u8], target: &str) -> VerifyReport {
                 target_found: false,
                 target_type: String::new(),
                 target_is_proof: false,
-                target_whnf_steps: 0,
                 target_ast_nodes: 0,
                 target_cone_decls: 0,
                 target_cone_axioms: vec![],
@@ -1738,6 +1888,9 @@ fn verify_impl(ndjson: &[u8], target: &str) -> VerifyReport {
                 target_cone_missing: 0,
                 skipped_decls: 0,
                 error: Some(format!("parse_export_file failed: {e}")),
+                changed_builtins: vec![],
+                proves_target: false,
+                objection: None,
             };
         }
     };
@@ -1758,41 +1911,36 @@ fn verify_impl(ndjson: &[u8], target: &str) -> VerifyReport {
     let mut target_collision = false;
     let mut target_type = String::new();
     let mut target_is_proof = false;
-    let mut target_whnf_steps = 0usize;
     let mut target_ast_nodes = 0usize;
     let mut target_name_ptr = None;
-    let mut nat_name_ptr = None;
-    let mut string_name_ptr = None;
+    let mut literals = LiteralNames::default();
 
     for (idx, (name_ptr, declar)) in export_file.declars.iter().enumerate() {
         export_file.check_declar(declar);
         if (idx & 31) == 0 || idx + 1 == total {
             report_progress((idx + 1) as u32, total as u32);
         }
-        let (d_name, is_nat, is_string, is_target) = export_file.with_ctx(|ctx| {
+        let (d_name, is_target) = export_file.with_ctx(|ctx| {
             let n = declar.info().name;
-            (
-                format_canonical_name(ctx, n),
-                name_matches_str_path(ctx, n, &["Nat"]),
-                name_matches_str_path(ctx, n, &["String"]),
-                name_matches_target(ctx, n, target),
-            )
+            (format_canonical_name(ctx, n), name_matches_target(ctx, n, target))
         });
-        if is_nat {
-            nat_name_ptr = Some(*name_ptr);
-        } else if is_string {
-            string_name_ptr = Some(*name_ptr);
+        match d_name.as_str() {
+            "Nat" => {
+                literals.number.push(*name_ptr);
+                literals.string.push(*name_ptr);
+            }
+            "String" | "String.ofList" | "Char" | "Char.ofNat" | "List.nil" | "List.cons" => literals.string.push(*name_ptr),
+            _ => {}
         }
         if is_target {
             target_is_proof = false;
-            target_whnf_steps = 0;
             if target_found {
                 target_collision = true;
                 target_name_ptr = None;
             } else {
                 target_found = true;
                 target_name_ptr = Some(*name_ptr);
-                target_type = export_file.with_pp(|pp| pp.pp_expr(declar.info().ty));
+                target_type = show_statement(&export_file, declar.info().ty);
             }
         }
         match declar {
@@ -1811,13 +1959,7 @@ fn verify_impl(ndjson: &[u8], target: &str) -> VerifyReport {
                 theorems += 1;
                 if is_target && !target_collision {
                     target_ast_nodes = export_file.with_ctx(|ctx| count_expr_dag(ctx, *val, 100_000));
-                    let (is_p, whnf_changed) = export_file.with_tc(EnvLimit::ByName(declar.info().name), |tc| {
-                        let (p, _) = tc.is_proof(*val);
-                        let w_ty = tc.whnf(declar.info().ty);
-                        (p, usize::from(w_ty != declar.info().ty))
-                    });
-                    target_is_proof = is_p;
-                    target_whnf_steps = whnf_changed;
+                    target_is_proof = export_file.with_tc(EnvLimit::ByName(declar.info().name), |tc| tc.is_proof(*val).0);
                 } else if is_target {
                     target_is_proof = false;
                 }
@@ -1879,7 +2021,7 @@ fn verify_impl(ndjson: &[u8], target: &str) -> VerifyReport {
     let standard_axioms_only = ok && all_axioms_canonical_standard;
 
     let cone = match (ok, target_name_ptr) {
-        (true, Some(root)) => compute_target_cone(&export_file, root, nat_name_ptr, string_name_ptr),
+        (true, Some(root)) => compute_target_cone(&export_file, root, &literals),
         _ => TargetConeStats::default(),
     };
 
@@ -1909,7 +2051,6 @@ fn verify_impl(ndjson: &[u8], target: &str) -> VerifyReport {
         target_found,
         target_type,
         target_is_proof,
-        target_whnf_steps,
         target_ast_nodes,
         target_cone_decls: cone.decls,
         target_cone_axioms: cone.axioms,
@@ -1918,6 +2059,9 @@ fn verify_impl(ndjson: &[u8], target: &str) -> VerifyReport {
         target_cone_missing: cone.missing,
         skipped_decls,
         error,
+        changed_builtins: builtins::changed(&export_file),
+        proves_target: false,
+        objection: None,
     }
 }
 
@@ -2737,7 +2881,7 @@ mod tests {
             .find(|(_, d)| export_file.with_ctx(|ctx| format!("{:?}", ctx.debug_print(d.info().name))) == "uses_ghost")
             .expect("target theorem present");
 
-        let cone = compute_target_cone(&export_file, root_ptr, None, None);
+        let cone = compute_target_cone(&export_file, root_ptr, &LiteralNames::default());
         assert_eq!(cone.decls, 1);
         assert!(cone.axioms.is_empty());
         assert_eq!(cone.quots, 0);

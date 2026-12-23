@@ -19,3 +19,6 @@ lto = "fat"
 codegen-units = 1
 strip = true
 panic = "abort"
+# nanoda_lib counts variables with 16 bits, relies on this, and sets it for its own builds. Cargo ignores the settings of a
+# dependency. Without it here, a file with 65,536 open variables proves `False`.
+overflow-checks = true

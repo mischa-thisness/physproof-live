@@ -122,10 +122,13 @@ async function runVerifyJob(ev) {
       },
     });
   } catch (err) {
+    const reason = String(err && err.message ? err.message : err);
+    // Firefox throws an InternalError when the stack is full, other browsers a RangeError.
+    const noRoom = err instanceof RangeError || err?.name === 'InternalError';
     self.postMessage({
       id,
       type: 'error',
-      error: String(err && err.message ? err.message : err),
+      error: noRoom ? `this browser has too little stack or memory to check this file, which says nothing about the proof (${reason})` : reason,
     });
   }
 }

@@ -2511,7 +2511,7 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   // 1. Compiled chronicle.json & history.json schema + invariants
   assert.equal(chronicleDoc.schema, 'ppl-chronicle-v1');
   assert.ok(Array.isArray(chronicleDoc.milestones) && chronicleDoc.milestones.length >= 6, 'chronicle.json must have >= 6 milestones');
-  assert.equal(chronicleDoc.milestones[0].id, 'cnl-20261221-1d2a-wave1-gates-g1-g4-f596-scrub', 'Latest milestone must be cnl-20261221-1d2a-wave1-gates-g1-g4-f596-scrub');
+  assert.equal(chronicleDoc.milestones[0].id, 'browser-check-refuses-false-arithmetic', 'Latest milestone must be browser-check-refuses-false-arithmetic');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'tile-proof-in-the-browser'), 'tile-proof-in-the-browser must remain in chronicle milestones');
   const gapChronicleMs = chronicleDoc.milestones.find((m) => m.id === 'spectral-gap-undecidable-axioms-retired');
   assert.ok(gapChronicleMs, 'spectral-gap-undecidable-axioms-retired must remain in chronicle milestones');
@@ -3367,7 +3367,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.19.25');
+  assert.equal(initJson.result.serverInfo.version, '0.19.26');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3400,7 +3400,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.19.25');
+    assert.equal(doc.version, '0.19.26');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -6085,11 +6085,11 @@ test('v0.18.56 significant-session live-feed DISPATCH destination links (#journa
   const journalJs = fs.readFileSync(path.join(ROOT, 'public', 'journal.js'), 'utf8');
   const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
   const milestonesDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'chronicle', 'milestones.json'), 'utf8'));
-  const topMs = milestonesDoc.milestones[0];
+  const waveMs = milestonesDoc.milestones.find((m) => m.id === 'cnl-20261221-1d2a-wave1-gates-g1-g4-f596-scrub');
 
-  assert.equal(topMs.id, 'cnl-20261221-1d2a-wave1-gates-g1-g4-f596-scrub');
-  assert.ok(topMs.adversarial_audit_catches.length >= 4);
-  assert.ok(Array.isArray(topMs.links) && topMs.links.length >= 6);
+  assert.ok(waveMs, 'cnl-20261221-1d2a-wave1-gates-g1-g4-f596-scrub must remain in the journal');
+  assert.ok(waveMs.adversarial_audit_catches.length >= 4);
+  assert.ok(Array.isArray(waveMs.links) && waveMs.links.length >= 6);
   const tileMs = milestonesDoc.milestones.find((m) => m.id === 'tile-proof-in-the-browser');
   assert.ok(tileMs && Array.isArray(tileMs.links) && tileMs.links.length >= 3);
   const gapMs = milestonesDoc.milestones.find((m) => m.id === 'spectral-gap-undecidable-axioms-retired');

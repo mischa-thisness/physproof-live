@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 
+import { NdjsonBuilder } from './helpers/proof_files.mjs';
+
 const ROOT = path.resolve(import.meta.dirname, '..');
 const KERNEL_WASM_PATH = path.join(ROOT, 'public', 'kernel.wasm');
 
@@ -28,75 +30,6 @@ async function loadKernelWasm() {
     dealloc(outPtr, outLen);
     return JSON.parse(jsonStr);
   };
-}
-
-class NdjsonBuilder {
-  constructor(formatVersion = '3.1.0', leanVersion = '4.37.0') {
-    this.lines = [];
-    this.nextIn = 1;
-    this.nextIl = 1;
-    this.nextIe = 0;
-    this.exprCache = new Map();
-    this.push({
-      meta: {
-        exporter: { name: 'lean4export', version: formatVersion },
-        format: { version: formatVersion },
-        lean: { githash: 'test', version: leanVersion },
-      },
-    });
-  }
-  push(obj) {
-    this.lines.push(JSON.stringify(obj));
-  }
-  nameStr(pre, str) {
-    const id = this.nextIn++;
-    this.push({ in: id, str: { pre, str } });
-    return id;
-  }
-  namePath(parts) {
-    let pre = 0;
-    for (const p of parts) pre = this.nameStr(pre, p);
-    return pre;
-  }
-  levelSucc(l) {
-    const id = this.nextIl++;
-    this.push({ il: id, succ: l });
-    return id;
-  }
-  levelParam(name) {
-    const id = this.nextIl++;
-    this.push({ il: id, param: name });
-    return id;
-  }
-  expr(obj) {
-    const key = JSON.stringify(obj);
-    if (this.exprCache.has(key)) return this.exprCache.get(key);
-    const id = this.nextIe++;
-    this.push({ ie: id, ...obj });
-    this.exprCache.set(key, id);
-    return id;
-  }
-  sort(l) {
-    return this.expr({ sort: l });
-  }
-  bvar(i) {
-    return this.expr({ bvar: i });
-  }
-  cnst(name, levels = []) {
-    return this.expr({ const: { name, levels } });
-  }
-  app(fn, arg) {
-    return this.expr({ app: { fn, arg } });
-  }
-  pi(name, type, body, binderInfo = 'default') {
-    return this.expr({ forallE: { name, type, body, binderInfo } });
-  }
-  lam(name, type, body, binderInfo = 'default') {
-    return this.expr({ lam: { name, type, body, binderInfo } });
-  }
-  build() {
-    return this.lines.join('\n') + '\n';
-  }
 }
 
 test('kernel.wasm rejects single-component dotted «Quot.sound» axiom spoofing', async () => {

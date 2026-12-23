@@ -1,0 +1,116 @@
+#!/usr/bin/env node
+/**
+ * Checks proof files as a visitor's browser does, and uploads them only if every one of them proves
+ * its theorem. The server stores whatever it is sent, so a bad file has to be stopped here.
+ *
+ *   node scripts/publish_proofs.mjs KEY.ndjson.gz...            only check
+ *   node scripts/publish_proofs.mjs --upload KEY.ndjson.gz...   check, then upload (SYNC_URL, SYNC_TOKEN)
+ *
+ * KEY is the key in public/data/proofs.json, where it says which theorem the file has to prove.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+
+// Chrome gives a web worker 500 KB of stack, and Node twice as much. With as much as in Chrome, a file that passes here
+// does not then fail for visitors. Less would refuse genuine proofs: the published ones need up to 456 KB. Node keeps
+// 192 KB for itself.
+const BROWSER_STACK_MB = (500 + 192) / 1024;
+
+/** Loads kernel.wasm. The function returned checks one unpacked file and gives the kernel's report. */
+export async function loadKernel(wasmBytes = fs.readFileSync(path.join(ROOT, 'public', 'kernel.wasm')), stackSizeMb = BROWSER_STACK_MB) {
+  const module = await WebAssembly.compile(wasmBytes);
+  return (ndjson, decl) =>
+    new Promise((resolve, reject) => {
+      new Worker(new URL(import.meta.url), { workerData: { module, ndjson, decl }, resourceLimits: { stackSizeMb } })
+        .once('message', resolve)
+        .once('error', reject)
+        .once('exit', () => reject(new Error('The check ended without a report')));
+    });
+}
+
+/** Runs in a thread of its own, with a new instance for each file, because a wrong proof makes the kernel abort. */
+async function check({ module, ndjson, decl }) {
+  const { exports: kernel } = await WebAssembly.instantiate(module, { env: { on_progress: () => {} } });
+  const copyIn = (bytes) => {
+    const at = kernel.alloc(bytes.length);
+    new Uint8Array(kernel.memory.buffer, at, bytes.length).set(bytes);
+    return at;
+  };
+  const target = new TextEncoder().encode(decl);
+  let packed;
+  try {
+    packed = BigInt.asUintN(64, kernel.verify_ndjson(copyIn(ndjson), ndjson.length, copyIn(target), target.length));
+  } catch (err) {
+    const objection =
+      err instanceof WebAssembly.RuntimeError
+        ? `the kernel stopped (${err.message})`
+        : `a browser has too little stack to check this file, which says nothing about the proof (${err.message})`;
+    return { ok: false, proves_target: false, objection };
+  }
+  const report = new Uint8Array(kernel.memory.buffer, Number(packed >> 32n), Number(packed & 0xffffffffn));
+  return JSON.parse(new TextDecoder().decode(report));
+}
+
+/** Unpacks as kernel_worker.js does. `zlib.gunzipSync` also accepts files that a browser refuses, such as two in a row. */
+async function gunzip(bytes) {
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+
+export async function publishProofs(files, options = {}) {
+  const { upload = false, env = process.env, fetchImpl = fetch, log = console.log } = options;
+  const list = options.proofs ?? JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'proofs.json'), 'utf8')).proofs;
+  if (files.length === 0) throw new Error('No proof files given');
+  if (upload && !(env.SYNC_URL && env.SYNC_TOKEN)) throw new Error('SYNC_URL / SYNC_TOKEN not configured');
+
+  const verify = await loadKernel();
+  const good = [];
+  const bad = [];
+  for (const file of files) {
+    const name = path.basename(file);
+    const proof = list.find((p) => name === `${p.key}.ndjson.gz`);
+    const body = fs.readFileSync(file);
+    const report = proof
+      ? await gunzip(body).then((ndjson) => verify(ndjson, proof.decl), (err) => ({ objection: `cannot be unpacked (${err.message})` }))
+      : { objection: 'public/data/proofs.json has no proof with this key' };
+    if (report.proves_target === true) {
+      good.push({ name, body });
+      log(`${name} proves ${proof.decl}: ${report.decls_checked} declarations, axioms [${report.axioms.join(', ')}]`);
+    } else {
+      bad.push(`${name}: ${report.objection}`);
+    }
+  }
+  if (bad.length > 0) throw new Error(`Nothing uploaded. Refused:\n  ${bad.join('\n  ')}`);
+
+  for (const { name, body } of upload ? good : []) {
+    const res = await fetchImpl(`${env.SYNC_URL.replace(/\/$/, '')}/`, {
+      method: 'PUT',
+      headers: {
+        Authorization: `Bearer ${env.SYNC_TOKEN}`,
+        'X-PhysProof-File': `proofs/${name}`,
+        'User-Agent': 'physproof-live-ci/1.0',
+      },
+      body,
+    });
+    const answer = await res.text();
+    if (!res.ok) throw new Error(`Uploading ${name} failed (${res.status}): ${answer}`);
+    log(`Uploaded ${name}: ${answer}`);
+  }
+}
+
+// The real path, because Node resolves symlinks in `import.meta.url`.
+const isMain = Boolean(process.argv[1]) && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (!isMainThread) {
+  parentPort.postMessage(await check(workerData));
+} else if (isMain) {
+  const args = process.argv.slice(2);
+  publishProofs(args.filter((a) => a !== '--upload'), { upload: args.includes('--upload') }).catch((err) => {
+    console.error(err.message);
+    process.exit(1);
+  });
+}

@@ -241,11 +241,11 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
         btnEl.disabled = false;
         const r = m.report || {};
         const t = m.timings || {};
-        const ok = Boolean(r.ok && r.standard_axioms_only);
+        const ok = r.proves_target === true;
         statusEl.className = ok ? 'lq-pill lq-st-done' : 'lq-pill lq-st-crit';
         statusEl.textContent = ok
           ? `VERIFIED ✓ · ${t.verifyMs} ms · ${r.decls_checked} decls`
-          : `FAILED · ${r.error || 'kernel rejection'}`;
+          : `FAILED · ${r.objection || 'kernel rejection'}`;
         const axTxt = Array.isArray(r.axioms) ? (r.axioms.length ? r.axioms.join(', ') : '0 axioms') : '—';
         outEl.textContent = `nanoda_lib 0.4.33 (wasm32): ok=${ok} · decls=${r.decls_checked ?? '—'} · axioms=[${axTxt}] · standard_only=${Boolean(r.standard_axioms_only)} · ${(t.gzBytes / 1024).toFixed(1)} KB gz`;
       } else if (m.type === 'error') {

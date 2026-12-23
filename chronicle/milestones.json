@@ -25,6 +25,79 @@
   },
   "milestones": [
     {
+      "id": "browser-check-refuses-false-arithmetic",
+      "short_label": "Browser check · arithmetic",
+      "date_utc": "2026-12-22T23:27:08Z",
+      "title": "A Check Mark Now Means Proved: the Browser Check Refuses False Arithmetic",
+      "summary": "nanoda, the checker that runs in your browser, adds and multiplies by itself instead of following the definitions in the file. A file that defines addition wrongly could therefore prove something false without a single axiom, and this site gave it a check mark. The check now compares the 26 definitions nanoda relies on with Lean's own. A file with 65,536 open variables could get a false check mark too, because our build let a 16-bit counter start over; now the check stops there. It also makes sure that the file proves a theorem of the listed name and assumes only Lean's three axioms; the statement it proves is shown next to the result. That statement could be misleading, because two variables could appear under one name; now each has its own. All 127 published proofs pass this check.",
+      "commits": {
+        "physproof": "9dda3185",
+        "physproof_system": "26023e1",
+        "physproof_live": "09c5e07"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.26",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "No new Lean code. Lean's own definitions were changed in 42,787 ways, one change at a time: the check noticed all 8,561 changes that alter one of the 26 definitions, and none of the 31,445 that do not. nanoda refused to read the rest. An independent attack on the new check then found three gaps: a file could redefine Nat.succ if it left out Nat, the 16-bit counter, and lines that name the same key twice. All three are closed, and each has a test. A second, longer attack found no false statement that passes. It did find statements shown with mixed-up variables, genuine proofs that were refused, and an axiom behind a string that the top badge missed. These are fixed and tested too. The page, the upload and the signing job refuse a forged proof of False that nanoda accepts.",
+        "escape_hatches": 0,
+        "print_axioms": "No theorem changed."
+      },
+      "metrics": {
+        "dual_b3_e3": 5,
+        "b3_edges": 18,
+        "e3_modules": 92,
+        "e3_witnesses": 2691,
+        "whole_headlines": 65,
+        "deep_dossiers": 1854,
+        "live_axioms": 67,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 127
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "verify",
+          "label": "Check a proof in your browser",
+          "target": "cmos0_vault_gate"
+        },
+        {
+          "kind": "article",
+          "repo": "live",
+          "label": "What changed on this site (changelog)",
+          "target": "CHANGELOG.md"
+        }
+      ]
+    },
+    {
       "id": "cnl-20261221-1d2a-wave1-gates-g1-g4-f596-scrub",
       "short_label": "CNL-1D2A W1 + G5 · 286 Runs",
       "date_utc": "2026-12-22T22:30:00Z",

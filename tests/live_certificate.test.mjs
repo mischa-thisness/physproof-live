@@ -139,9 +139,20 @@ exec curl "$@"
   assert.equal(await scheduledRun(), 'needs_sync=true', 'the certificate counts one proof too few');
   await assert.rejects(run('Publish verified _fresh corpus artifacts'), ({ stdout }) => /^::error title=publish::Live/m.test(stdout), 'a sync that leaves them apart must say so and fail');
 
-  // The certificate was left behind while the rest of the site moved on.
+  // A site release brings a new checker, so the certificate names the previous one.
   storage.set('proofs/manifest.json', JSON.stringify(list));
   assert.equal(await scheduledRun(), 'needs_sync=false');
+  const other = structuredClone(cert);
+  other.subject.find((s) => s.name === 'physproof-live:public/kernel.wasm').digest.sha256 = '0'.repeat(64);
+  storage.set('head/epistemic_manifest.json', JSON.stringify(other));
+  assert.equal(await scheduledRun(), 'needs_sync=true', 'the certificate names another checker');
+  await run('Publish verified _fresh corpus artifacts');
+  assert.equal(await scheduledRun(), 'needs_sync=false', 'the sync replaced the certificate');
+  // The other way round: the sync certifies a checker that is on main, but not deployed yet.
+  fs.writeFileSync(path.join(tmp, '_fresh', 'epistemic_manifest.json'), JSON.stringify(other));
+  await assert.rejects(run('Publish verified _fresh corpus artifacts'), ({ stdout }) => /^::error title=publish::Live .* has not been deployed/m.test(stdout), 'a sync that certifies a checker the site does not have must say so and fail');
+
+  // The certificate was left behind while the rest of the site moved on.
   commitsOf(cert).physproof_sha = '0'.repeat(40);
   storage.set('head/epistemic_manifest.json', JSON.stringify(cert));
   assert.equal(await scheduledRun(), 'needs_sync=true', 'the certificate names an older commit');

@@ -6,6 +6,9 @@ import zlib from 'node:zlib';
 
 const root = path.resolve(import.meta.dirname, '..');
 const ISA_FEATURES = '+simd128,+bulk-memory,+nontrapping-fptoint,+sign-ext';
+// Rust stores the source paths of dependencies in the Wasm file. Without the remapping, everyone who downloads it could
+// read the home folder of whoever built it.
+const REMAP_PATHS = `--remap-path-prefix=${process.env.CARGO_HOME ?? path.join(os.homedir(), '.cargo')}=/cargo`;
 
 function findWasmOpt() {
   const candidates = [
@@ -86,7 +89,8 @@ function buildCrate({ dir, artifact, outPath, rustflags, wasmOptLevel = '-O3' })
     'release',
     artifact
   );
-  const env = rustflags ? { ...process.env, RUSTFLAGS: rustflags } : { ...process.env };
+  // Unlike RUSTFLAGS, this variable allows spaces in a path.
+  const env = { ...process.env, CARGO_ENCODED_RUSTFLAGS: [...rustflags.split(' '), REMAP_PATHS].join('\x1f') };
   const res = spawnSync(
     'cargo',
     ['build', '--manifest-path', manifest, '--target', 'wasm32-unknown-unknown', '--release'],

@@ -3,11 +3,13 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import test from 'node:test';
+import zlib from 'node:zlib';
 
 import { summarizeSimMemory } from '../public/engine_ui.js';
 import { summarizeMetalStatus } from '../public/metal_status.js';
 import { axiomBadge, conveyorStages } from '../public/soc_ui.js';
 import { closeServer, findChromeBinary, launchChrome, openCdpPage } from './helpers/chrome.mjs';
+import { NdjsonBuilder, addGoodTheorem, deepTheorem, forgedArithmetic } from './helpers/proof_files.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const PUB = path.join(ROOT, 'public');
@@ -26,8 +28,8 @@ const MIME = {
 };
 
 /**
- * Serves `public/`. `live` maps the paths of files that change between releases to their content, cached as on the site,
- * or to null if they fail to load.
+ * Serves `public/`. `live` maps the paths of files that change between releases to their content (bytes or JSON), cached
+ * as on the site, or to null if they fail to load.
  */
 function startStaticServer(live = {}) {
   const srv = http.createServer((req, res) => {
@@ -48,8 +50,8 @@ function startStaticServer(live = {}) {
       return;
     }
     if (live[p]) {
-      res.writeHead(200, { 'Content-Type': MIME['.json'], 'Cache-Control': 'public, max-age=120, stale-while-revalidate=86400' });
-      res.end(JSON.stringify(live[p]));
+      res.writeHead(200, { 'Content-Type': MIME[path.extname(p)], 'Cache-Control': 'public, max-age=120, stale-while-revalidate=86400' });
+      res.end(Buffer.isBuffer(live[p]) ? live[p] : JSON.stringify(live[p]));
       return;
     }
     if (p === '/' || p === '') p = '/index.html';
@@ -572,4 +574,49 @@ test('stats strip in Chrome: the page starts without some figures of meta.json a
     assert.match(text, expected, `#${id}`);
   }
   assert.doesNotMatch(await cdp.evalJs(`document.getElementById('hud-cell-engine').title`), /\d/);
+});
+
+test('VERIFY KERNEL drawer in Chrome: only a file that proves its theorem gets the check mark', async (t) => {
+  const chromeBin = findChromeBinary();
+  if (!chromeBin) {
+    t.skip('No local Chromium/Chrome binary available');
+    return;
+  }
+  const cases = {
+    good: { file: addGoodTheorem(new NdjsonBuilder()).build(), verdict: /^✓ KERNEL VERIFIED IN BROWSER/ },
+    forged: { file: forgedArithmetic(), verdict: /^✗ NOT PROVED: the file redefines Nat\.add/ },
+    deep: { file: deepTheorem(8000), verdict: /^Verification error: this browser has too little stack .*, which says nothing about the proof/ },
+  };
+  const proofs = Object.keys(cases).map((key) => ({ key, decl: key, url: `/proof-${key}.ndjson.gz` }));
+  const files = Object.fromEntries(proofs.map(({ key, url }) => [url, zlib.gzipSync(cases[key].file)]));
+  const { srv, port } = await startStaticServer({ '/proofs.json': { proofs }, ...files });
+  t.after(() => closeServer(srv));
+  const chrome = await launchChrome(chromeBin);
+  t.after(() => chrome.shutdown());
+
+  for (const proof of proofs) {
+    const cdp = await openCdpPage(chrome.cdpPort, `http://127.0.0.1:${port}/#verify/${proof.key}`);
+    try {
+      let banner = null;
+      for (let i = 0; i < 100 && !banner; i++) {
+        await sleep(100);
+        banner = await cdp.evalJs(`document.querySelector('.k-banner')?.textContent ?? null`);
+      }
+      const shown = await cdp.evalJs(`(() => ({
+        green: Boolean(document.querySelector('.k-banner.k-ok')),
+        badge: Boolean(document.querySelector('.k-tier0-badge')),
+        receipts: document.querySelectorAll('.k-cert button[data-tip-key^="receipt."]').length,
+        marked: Boolean(document.querySelector('.k-card.is-verified')),
+      }))()`);
+      // The control and lab pages ask for the verdict with this function.
+      const { ok, error } = await cdp.evalJs(`import('/kernel_ui.js').then((m) => m.verifyProofInSharedWorker(${JSON.stringify(proof)}))`);
+      assert.match(banner, cases[proof.key].verdict);
+      const proved = proof.key === 'good';
+      assert.deepEqual(shown, { green: proved, badge: proved, receipts: proved ? 2 : 0, marked: proved });
+      assert.equal(ok, proved);
+      if (!proved) assert.ok(banner.includes(error), error);
+    } finally {
+      await cdp.close();
+    }
+  }
 });

@@ -97,7 +97,10 @@ function ensureWorker() {
 /**
  * Shared singleton nanoda_lib kernel.wasm proof verifier.
  * Reused across the `VERIFY KERNEL` drawer AND `#control` so the browser only spawns ONE
- * `kernel_worker.js` + ONE 476 KB `kernel.wasm` instance and synchronizes verified checkmarks.
+ * `kernel_worker.js` + ONE `kernel.wasm` instance and synchronizes verified checkmarks.
+ *
+ * Only `report.proves_target` counts as verified. `report.ok` says no more than that the kernel accepted every
+ * declaration, which it also does for a file that assumes `False` or defines `Nat.add` differently.
  */
 export function verifyProofInSharedWorker(item, onProgress = null) {
   const w = ensureWorker();
@@ -113,7 +116,7 @@ export function verifyProofInSharedWorker(item, onProgress = null) {
           return;
         }
         pendingReqs.delete(myId);
-        if (msg.type === 'done' && msg.report?.ok) {
+        if (msg.type === 'done' && msg.report?.proves_target === true) {
           const ms = msg.timings?.verifyMs ?? 0;
           const stats = extractReportStats(msg.report, ms);
           recordVerifiedProof(key, stats);
@@ -134,7 +137,7 @@ export function verifyProofInSharedWorker(item, onProgress = null) {
             target_cone_axioms: [],
             target_cone_quots: 0,
             target_cone_opaques: 0,
-            error: msg.error || msg.report?.error || 'Verification failed',
+            error: msg.error || msg.report?.objection || 'Verification failed',
             report: msg.report || null,
           });
         }
@@ -766,23 +769,25 @@ export function createKernelVerifier({
             const r = msg.report;
             const t = msg.timings;
             const stats = extractReportStats(r, t.verifyMs);
-            statusEl.textContent = r.ok ? `VERIFIED · ${fmtMs(t.verifyMs)}` : 'FAILED';
-            if (r.ok && activeKey) {
+            const proved = r.proves_target === true;
+            const tier0 = proved && r.zero_axioms === true;
+            statusEl.textContent = proved ? `VERIFIED · ${fmtMs(t.verifyMs)}` : 'FAILED';
+            if (proved && activeKey) {
               recordVerifiedProof(activeKey, stats);
-            } else if (!r.ok) {
+            } else if (!proved) {
               activeKey = null;
             }
             syncCardHighlights(null);
 
             const cert = document.createElement('div');
-            cert.className = r.zero_axioms === true ? 'k-cert is-tier0' : 'k-cert';
+            cert.className = tier0 ? 'k-cert is-tier0' : 'k-cert';
 
             const banner = document.createElement('div');
-            banner.className = r.ok ? 'k-banner k-ok' : 'k-banner k-err';
+            banner.className = proved ? 'k-banner k-ok' : 'k-banner k-err';
             const bannerTxt = document.createElement('span');
-            bannerTxt.textContent = r.ok
+            bannerTxt.textContent = proved
               ? `✓ KERNEL VERIFIED IN BROWSER (${r.decls_checked.toLocaleString()} declarations, 0 errors)`
-              : `✗ KERNEL REJECTED: ${r.error || 'unknown error'}`;
+              : `✗ ${r.ok ? 'NOT PROVED' : 'KERNEL REJECTED'}: ${r.objection || 'unknown error'}`;
             const clearBtn = document.createElement('button');
             clearBtn.type = 'button';
             clearBtn.className = 'k-banner-x';
@@ -796,7 +801,7 @@ export function createKernelVerifier({
             banner.append(bannerTxt, clearBtn);
             cert.appendChild(banner);
 
-            if (r.zero_axioms === true) {
+            if (tier0) {
               const tier0Badge = document.createElement('div');
               tier0Badge.className = 'k-tier0-badge';
               tier0Badge.dataset.tipKey = 'kernel.tier0_badge';
@@ -848,7 +853,7 @@ export function createKernelVerifier({
               ),
               kvRow(
                 'Target Proof Audit',
-                `is_proof=${r.target_is_proof} · AST DAG=${r.target_ast_nodes.toLocaleString()} nodes · WHNF checks=${r.target_whnf_steps}`
+                `is_proof=${r.target_is_proof} · AST DAG=${r.target_ast_nodes.toLocaleString()} nodes`
               ),
               kvRow(
                 'Target Cone Audit',
@@ -869,7 +874,7 @@ export function createKernelVerifier({
               cert.append(tyLbl, pre);
             }
 
-            if (r.ok) {
+            if (proved) {
               const actRow = document.createElement('div');
               actRow.className = 'k-heavy-guard-act';
               const buildSpec = () => ({
@@ -915,7 +920,7 @@ export function createKernelVerifier({
 
             renderResult([cert]);
             resolve({
-              ok: r.ok,
+              ok: proved,
               decls: r.decls_checked,
               verifyMs: t.verifyMs,
               zero_axioms: stats.zero_axioms,

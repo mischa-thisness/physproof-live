@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
+import { loadKernel } from './publish_proofs.mjs';
 
 export const CANONICAL_INDEX_TARGET = 'engine/engine.bin';
 export const CANONICAL_SHARD_TARGET_RE = /^engine\/engine-nodes-[0-9]{1,8}\.bin$/;
@@ -238,12 +239,7 @@ export async function runEngineAttest(options = {}) {
 
   const verifiedClosures = [];
   if (closureGlob) {
-    const { instance } = await WebAssembly.instantiate(kernelBytes, {
-      env: { on_progress: () => {} },
-    });
-    const { memory, alloc, dealloc, verify_ndjson } = instance.exports;
-    const enc = new TextEncoder();
-    const dec = new TextDecoder();
+    const check = await loadKernel(kernelBytes);
     const specs = closureGlob.split(',').map((s) => s.trim()).filter(Boolean);
     for (const spec of specs) {
       const sepIdx = spec.indexOf(':');
@@ -257,20 +253,8 @@ export async function runEngineAttest(options = {}) {
       }
       const { absolutePath } = resolveWorkspaceRelativePath(rawPath, workspaceRoot);
       assertFileWithinWorkspace(absolutePath, workspaceRoot, rawPath);
-      const raw = zlib.gunzipSync(fs.readFileSync(absolutePath));
-      const tBytes = enc.encode(decl);
-      const inPtr = alloc(raw.length);
-      const tPtr = alloc(Math.max(1, tBytes.length));
-      new Uint8Array(memory.buffer, inPtr, raw.length).set(raw);
-      new Uint8Array(memory.buffer, tPtr, tBytes.length).set(tBytes);
-      const packed = verify_ndjson(inPtr, raw.length, tPtr, tBytes.length);
-      const outPtr = Number(packed >> 32n);
-      const outLen = Number(packed & 0xffffffffn);
-      const report = JSON.parse(dec.decode(new Uint8Array(memory.buffer, outPtr, outLen).slice()));
-      dealloc(inPtr, raw.length);
-      dealloc(tPtr, Math.max(1, tBytes.length));
-      dealloc(outPtr, outLen);
-      if (!report.ok || !report.target_found || !report.target_is_proof || !report.standard_axioms_only) {
+      const report = await check(zlib.gunzipSync(fs.readFileSync(absolutePath)), decl);
+      if (report.proves_target !== true) {
         throw new Error(`nanoda_lib rejected ${decl}: ${JSON.stringify(report)}`);
       }
       verifiedClosures.push({ decl, decls_checked: report.decls_checked, axioms: report.axioms });
@@ -491,7 +475,7 @@ export async function runEngineAttest(options = {}) {
 
 const isMain =
   Boolean(process.argv[1]) &&
-  path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+  fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url); // Node resolves symlinks in `import.meta.url`
 
 if (isMain) {
   runEngineAttest().catch((err) => {
