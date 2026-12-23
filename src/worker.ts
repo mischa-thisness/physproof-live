@@ -39,6 +39,7 @@ import {
   handleLlmsFullText,
   handleMcpRequest,
   handleRootAgentNegotiation,
+  libraryHasArea,
   negotiateRootFormat,
   readEngineDecodedData,
 } from './agent_interop';
@@ -1917,6 +1918,8 @@ async function handleDossierShard(
     request,
     ctx,
     async () => {
+      const notFound = () => readonlyJsonResponse({ error: 'dossier_shard_not_found', area: safe }, 404, { 'Cache-Control': 'public, max-age=60' });
+      if (!(await libraryHasArea(env, request, safe))) return notFound();
       try {
         const obj = await env.CORPUS_R2.get(`head/dossiers/${safe}.json`);
         if (obj) {
@@ -1941,7 +1944,7 @@ async function handleDossierShard(
           'X-Corpus-Source': 'assets',
         });
       }
-      return readonlyJsonResponse({ error: 'dossier_shard_not_found', area: safe }, 404, { 'Cache-Control': 'public, max-age=60' });
+      return notFound();
     },
     bypass
   );
@@ -2128,7 +2131,7 @@ async function handleLabShardJson(
   env: Env,
   ctx: ExecutionContext,
   routePath: string,
-  r2Key: string,
+  r2Key: string | null, // null: only a site release changes this file
   assetFallbackPath: string
 ): Promise<Response> {
   const url = new URL(request.url);
@@ -2139,7 +2142,7 @@ async function handleLabShardJson(
     ctx,
     async () => {
       try {
-        const obj = await env.CORPUS_R2.get(r2Key);
+        const obj = r2Key ? await env.CORPUS_R2.get(r2Key) : null;
         if (obj) {
           return new Response(obj.body, {
             status: 200,
@@ -3791,7 +3794,7 @@ async function dispatchFetch(
   }
 
   if (pathname === '/counts.json') {
-    return handleLabShardJson(request, env, ctx, '/counts.json', 'head/counts.json', '/data/counts.json');
+    return handleLabShardJson(request, env, ctx, '/counts.json', null, '/data/counts.json');
   }
 
   if (pathname === '/citation-lock.json') {

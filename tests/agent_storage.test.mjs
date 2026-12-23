@@ -1,5 +1,6 @@
 // The agent tools read the site's files from storage, as the site itself does. When they ask for a key that nothing writes,
 // nobody sees an error: they answer with the copy in the last release, which looks the same and gets older.
+// And a sync deletes nothing, so a stored file can outlive what it describes.
 import assert from 'node:assert/strict';
 import { generateKeyPairSync, sign } from 'node:crypto';
 import fs from 'node:fs';
@@ -18,10 +19,12 @@ async function send(url, method, body, headers = {}) {
 }
 const upload = (site, name, body, headers) => send(site, 'PUT', body, { 'X-PhysProof-File': name, ...headers });
 
+/** Asks the site's agent interface, or one of its tools. */
+const ask = async (site, method, params) => (await send(`${site}/mcp`, 'POST', JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }))).result;
+const call = async (site, name, args) => (await ask(site, 'tools/call', { name, arguments: args })).structuredContent;
+
 test('The agent tools return the bare-metal status that /metal-status.json shows', async (t) => {
   const site = await serveSite(t, new Map());
-  const ask = async (method, params) => (await send(`${site}/mcp`, 'POST', JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }))).result;
-  const call = async (name, args) => (await ask('tools/call', { name, arguments: args })).structuredContent;
 
   // A newer status than the released copy.
   const newer = JSON.parse(fs.readFileSync(path.join(DATA, 'metal-status.json'), 'utf8'));
@@ -31,12 +34,12 @@ test('The agent tools return the bare-metal status that /metal-status.json shows
   assert.equal((await upload(site, 'metal-status.json', JSON.stringify(newer))).ok, true);
   assert.deepEqual(await (await fetch(`${site}/metal-status.json`)).json(), newer);
 
-  const { source, full_url, view_url, ...status } = await call('physproof_metal_status', {});
+  const { source, full_url, view_url, ...status } = await call(site, 'physproof_metal_status', {});
   assert.equal(source, 'r2');
   assert.deepEqual(status, newer);
-  const { contents } = await ask('resources/read', { uri: 'physproof://metal' });
+  const { contents } = await ask(site, 'resources/read', { uri: 'physproof://metal' });
   assert.deepEqual(JSON.parse(contents[0].text), newer);
-  const { hits } = await call('physproof_search', { query: 'rv64gc', limit: 40 });
+  const { hits } = await call(site, 'physproof_search', { query: 'rv64gc', limit: 40 });
   assert.match(hits.find((hit) => hit.layer === 'metal').title, /\(newer\)$/);
 });
 
@@ -73,4 +76,36 @@ test('Every stored file the agent tools read is one the site writes', async (t) 
   const written = [...storage.keys()].join('\n');
   const fits = (key) => new RegExp(`^${key.replaceAll('.', '\\.').replace(/\$\{.+?\}/g, '[^/\\n]+')}$`, 'm').test(written);
   assert.deepEqual([...keys].filter((key) => !fits(key)), [], 'nothing writes these keys, so the tools answer with the released copy');
+});
+
+test('The listed dossier areas are the released ones, and each one is served', async (t) => {
+  const { DOSSIER_AREAS } = await import('../src/agent_interop.ts');
+  const released = fs.readdirSync(DATA).filter((file) => file.startsWith('dossier-'));
+  assert.deepEqual(DOSSIER_AREAS.map((area) => `dossier-${area}.json`).sort(), released.sort());
+  const site = await serveSite(t, new Map());
+  for (const file of released) assert.equal((await fetch(`${site}/${file}`)).status, 200, file);
+});
+
+test('Dossiers come and go with the areas in meta.json, without a deployment', async (t) => {
+  const storage = new Map();
+  const site = await serveSite(t, storage);
+  const meta = JSON.parse(fs.readFileSync(path.join(DATA, 'meta.json'), 'utf8'));
+  const sync = (areas) => upload(site, 'meta.json', JSON.stringify({ ...meta, areas }));
+  const answers = async () => ({
+    page: (await fetch(`${site}/dossier-vendor-example.json`)).status,
+    tool: (await call(site, 'physproof_lean_query', { area: 'vendor-example' })).matched_modules,
+    resource: (await ask(site, 'resources/read', { uri: 'physproof://dossier/vendor-example' }))?.contents.length,
+  });
+
+  const modules = { 'Example.Basic': {} };
+  await upload(site, 'dossiers/vendor-example.json', JSON.stringify({ schema: 'ppl-dossier-shard-v2', area: 'vendor/Example', modules }));
+  await sync([...meta.areas, { id: meta.areas.length, name: 'vendor/Example', count: 1 }]);
+  assert.deepEqual(await answers(), { page: 200, tool: modules, resource: 1 });
+
+  await sync(meta.areas);
+  assert.ok(storage.has('head/dossiers/vendor-example.json'), 'nothing deletes it');
+  assert.deepEqual(await answers(), { page: 404, tool: undefined, resource: undefined });
+
+  await sync(undefined);
+  assert.deepEqual(await answers(), { page: 200, tool: modules, resource: 1 }, 'without a list, nothing may disappear');
 });

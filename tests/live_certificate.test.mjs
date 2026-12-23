@@ -166,10 +166,10 @@ exec curl "$@"
   assert.equal(await scheduledRun(), 'needs_sync=true', 'the certificate names an older commit');
 });
 
-test('/lab.json always comes from the site release, for pages and for agents', async (t) => {
-  // Only a release changes this file, so a stored copy could only be out of date.
-  const site = await serveSite(t, new Map([['lab/manifest.json', '{"proof": "stored copy"}']]));
-  assert.deepEqual(await (await fetch(`${site}/lab.json`)).json(), readJson(ROOT, 'public', 'data', 'lab.json'));
+test('/lab.json and /counts.json always come from the site release, for pages and for agents', async (t) => {
+  // Only a release changes these files, so a stored copy could only be out of date.
+  const site = await serveSite(t, new Map([['lab/manifest.json', '{"proof": "stored copy"}'], ['head/counts.json', '{"version": "stored copy"}']]));
+  for (const file of ['lab.json', 'counts.json']) assert.deepEqual(await (await fetch(`${site}/${file}`)).json(), readJson(ROOT, 'public', 'data', file));
   const call = { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'physproof_lab_query', arguments: { suite: 'bell' } } };
   const { result } = await (await fetch(`${site}/mcp`, { method: 'POST', body: JSON.stringify(call) })).json();
   assert.equal(result.structuredContent.source, 'assets');

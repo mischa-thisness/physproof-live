@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed (Dossiers of Removed Modules)
+- **Only Areas of the Library Have Dossiers (`src/agent_interop.ts`, `src/worker.ts` — 2026-12-22):**
+  - A sync uploads the dossiers of every area but deletes none. So the site and its agent tools still offered the dossiers of `61` modules that PhysProof had replaced on 13 and 18 December: the packages `vendor-quantuminfo` and `vendor-classicalinfo`, and the area `wheeler`. `physproof_lean_query` returned them next to the newest commit.
+  - Now the areas in `/meta.json` decide, which every sync replaces. The dossiers of an area that leaves the library are gone with the next sync, and those of a new one are there at once. Neither needs a deployment. The three old files stay in storage, but nothing serves them.
+- **The Right Number of Areas (`scripts/sync_copy_counts.py`, `src/agent_interop.ts`, `public/llms.txt`, `public/agent-prompt.txt` — 2026-12-22):** seven texts told agents that there are `20` or `22` areas. There are `19`. `agent_interop.ts` now counts its list, and the script that keeps the other numbers in the two text files current sets this one too.
+- **`/counts.json` Always Shows the Release (`src/worker.ts` — 2026-12-22):** it first asked storage for a copy that nothing writes. The answer stays the same.
+- **Tests (`tests/agent_storage.test.mjs`, `tests/live_certificate.test.mjs` — 2026-12-22):** one test lets the library gain an area and lose it again, and asks the site, the tool and the resource each time. Another fails if the listed areas and the released files differ.
+
 ### Fixed (Current Bare-Metal Status for AI Agents)
 - **The Agent Tools Return What `/metal-status.json` Shows (`src/agent_interop.ts` — 2026-12-22):**
   - The tool `physproof_metal_status`, the resource `physproof://metal` and the agent search asked storage for `soc/metal-status.json`, but the file is stored as `head/metal-status.json`. Nobody saw an error, because they fell back to the copy in the release: `12` crates at `5c3a885`, while the site showed `15` at `73a50f6`.

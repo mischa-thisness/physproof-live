@@ -5,7 +5,6 @@ import test from 'node:test';
 
 import { isSafeHref } from '../public/md_viewer.js';
 import {
-  DOSSIER_AREAS,
   handleDiscoveryRoute,
   handleMcpRequest,
 } from '../src/agent_interop.ts';
@@ -163,10 +162,6 @@ test('Chaos 2: MCP POST DoS guards (32 KiB limit, batch <= 8 cap, non-object rej
   const labJson = await labRes.json();
   const payload = JSON.parse(labJson.result.content[0].text);
   assert.equal(payload.room, 'lab');
-
-  // 6. DOSSIER_AREAS covers all 22 live verified areas (19 on disk incl. quantuminfo & vendor-ellipticpdes + 3 R2-retained)
-  assert.ok(DOSSIER_AREAS.includes('quantuminfo') && DOSSIER_AREAS.includes('vendor-ellipticpdes'));
-  assert.equal(DOSSIER_AREAS.length, 22);
 });
 
 test('Chaos 3: /.well-known/search emits Vary: Accept for both Markdown and JSON', async () => {

@@ -74,7 +74,7 @@ Live Structured JSON Manifests:
   /rlvr-dossiers.jsonl     — CC0-1.0 RLVR formal-physics training corpus (/datasets.json for DataCatalog)
   /changes.json, /feed.xml — Longitudinal milestone diff & Atom 1.0 syndication feed
   /CITATION.cff, /formalization.yaml, /.well-known/graph?module=<Module>&direction=both&depth=1
-  /dossier-<area>.json     — 22 per-area Lean 4 module shards (physics, quantuminfo, foundations, analysis, algebra, geometry, numbertheory, targets, validation, vendor-ellipticpdes, etc.)
+  /dossier-<area>.json     — 19 per-area Lean 4 module shards (physics, quantuminfo, foundations, analysis, algebra, geometry, numbertheory, targets, validation, vendor-ellipticpdes, etc.)
 
 Forever Append-Only Live Feeds & Telemetry (JSON, NDJSON, or SSE):
   /?log=status                                                    (atomic status across all 6 DO rooms)

@@ -4,7 +4,7 @@ Single-source count generator, copy syncer, and drift verifier for physproof-liv
 
 Canonical sources of truth:
   - package.json                  -> release version
-  - public/data/meta.json         -> Lean 4 toolchain & semver
+  - public/data/meta.json         -> Lean 4 toolchain & semver, number of library areas
   - public/data/proofs.json       -> nanoda_lib proof closure counts (total, PhysProof, system, zero_axioms) & hensen2015_e4
   - public/data/epistemic_manifest.json -> how many proofs each checker accepted (nanoda_lib, con-ron, con-leche)
   - public/data/lab.json          -> hensen2015_e4 decls_checked
@@ -383,6 +383,7 @@ def run(root: pathlib.Path, do_write: bool) -> int:
     lean_ver = t["lean_version"]
     decls = t["hensen_decls"]
     kb = t["hensen_kb"]
+    areas = len(json.loads(read_text(root, "public/data/meta.json"))["areas"])
     findings: list[str] = []
 
     # 0. Generated single-source files: public/data/counts.json & public/counts_generated.js
@@ -442,6 +443,7 @@ def run(root: pathlib.Path, do_write: bool) -> int:
             (r"List & inspect all \d+ in-browser nanoda_lib", f"List & inspect all {n} in-browser nanoda_lib"),
             (r"Search/lookup \d+ locked scientific citations", f"Search/lookup {cits} locked scientific citations"),
             (r"/citation-lock\.json\s+— \d+ locked scientific citations", f"/citation-lock.json      — {cits} locked scientific citations"),
+            (r"— \d+ per-area Lean 4 module shards", f"— {areas} per-area Lean 4 module shards"),
         ],
         do_write,
         findings,
@@ -463,6 +465,8 @@ def run(root: pathlib.Path, do_write: bool) -> int:
              f"Empirical Validation Omnibus (`{preds}` DirectPriorFree predictions & `{refs}` formal refutations)"),
             (r"— \d+ curated `lean4export v3\.1\.0` proof closures \(`\d+` `PhysProof` \+ `\d+` `system`",
              f"— {n} curated `lean4export v3.1.0` proof closures (`{pp}` `PhysProof` + `{sys_n}` `system`"),
+            (r"\[\d+ areas\]", f"[{areas} areas]"),
+            (r"\(\d+ area shards", f"({areas} area shards"),
         ],
         do_write,
         findings,

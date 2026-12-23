@@ -225,6 +225,7 @@ export const LAB_SUITE_CONFIG = {
 
 export type LabSuiteKey = keyof typeof LAB_SUITE_CONFIG;
 
+/** The library's areas, for lists and descriptions. Whether an area exists at the moment is up to `libraryHasArea`. */
 export const DOSSIER_AREAS = [
   'algebra',
   'analysis',
@@ -244,10 +245,7 @@ export const DOSSIER_AREAS = [
   'topology',
   'util',
   'validation',
-  'vendor-classicalinfo',
   'vendor-ellipticpdes',
-  'vendor-quantuminfo',
-  'wheeler',
 ] as const;
 
 const SECURITY_HEADERS: Record<string, string> = {
@@ -403,6 +401,18 @@ async function readJsonR2OrAsset<T = Record<string, unknown>>(
     }
   } catch (_) {}
   return { data: null, source: 'missing' };
+}
+
+/**
+ * Whether the library has this area at the moment. A sync uploads the dossiers of every area but deletes none,
+ * so storage keeps those of an area that is gone. `meta.json` lists the areas, and every sync replaces it.
+ * If the list is missing, no area is refused.
+ */
+export async function libraryHasArea(env: Env, request: Request, slug: string): Promise<boolean> {
+  const { data } = await readJsonR2OrAsset<{ areas?: Array<{ name: string }> }>(env, request, 'head/meta.json', '/data/meta.json');
+  // The same names as in `area_to_slug` of scripts/metadata_v2.py: 'vendor/EllipticPdes' is 'vendor-ellipticpdes'.
+  const slugs = data?.areas?.map(({ name }) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''));
+  return !slugs || slugs.includes(slug);
 }
 
 function sanitizeTelemetrySummary(snap: Record<string, unknown> | null): Record<string, unknown> | null {
@@ -773,7 +783,7 @@ export function renderLiveOverviewMarkdown(
     `- **Scale**: ${stats.total_modules ?? '—'} modules (${stats.project_modules ?? '—'} project, ${stats.vendored_modules ?? '—'} vendored) · ${stats.total_loc ?? '—'} LOC · ${stats.total_theorems ?? '—'} theorems / ${stats.total_decls ?? '—'} declarations`,
     `- **Purity & Debt**: ${stats.pure_pct ?? '—'}% local pure / ${stats.trans_pure_pct ?? '—'}% transitively pure · ${stats.total_sorrys ?? '—'} sorrys (${stats.perm_gap_modules ?? '—'} permanent gaps) · ${stats.total_custom_axioms ?? '—'} custom axioms`,
     `- **Live Trust Surface (lexer-verified)**: PhysProof \`${ppTrust.forbidden_total ?? 0}\` forbidden escape hatches (\`implemented_by=0, csimp=0, @[extern]=0, unsafe=0, skipKernelTC=0, trustedArith=0\`), \`native_decide=${ppTrust.native_decide_hits ?? 0}/${ppTrust.native_decide_ceiling ?? 24}\`; physproof-system \`${sysTrust.forbidden_total ?? 0}\` forbidden hatches, \`0\` \`native_decide\`, zero-Mathlib core`,
-    `- **Endpoints**: \`GET ${origin}/meta.json\`, \`GET ${origin}/tags.json\`, \`GET ${origin}/env-manifest.json\`, \`GET ${origin}/dossier-<area>.json\` (20 areas), \`GET ${origin}/physproof.bin\` (\`PPL3\`), \`GET ${origin}/graph.bin\` (\`PPLG v3\`), \`GET ${origin}/lab.json\` (\`E4\`)`,
+    `- **Endpoints**: \`GET ${origin}/meta.json\`, \`GET ${origin}/tags.json\`, \`GET ${origin}/env-manifest.json\`, \`GET ${origin}/dossier-<area>.json\` (${DOSSIER_AREAS.length} areas), \`GET ${origin}/physproof.bin\` (\`PPL3\`), \`GET ${origin}/graph.bin\` (\`PPLG v3\`), \`GET ${origin}/lab.json\` (\`E4\`)`,
     ``,
     `## 2. Layers 1–4 — Verified Silicon RTL (\`PhysProofSoC\`) & RISC-V OS (\`PhysProofOS\`)`,
     `- **Silicon RTL (\`v${soc.version || '0.2.0'}\`)**: ${soc.kernel_theorems ?? '—'} Lean kernel theorems (audit passed=${soc.axiom_audit_passed ?? '—'}) · **${soc.mutants_killed ?? '—'}/${soc.mutants_total ?? '—'} hardware mutants killed** · Yosys equiv=\`${soc.yosys_equiv || '—'}\` · ECP5=\`${soc.yosys_ecp5 || '—'}\` · ${soc.silicon_scope_ledger_edges ?? '—'} \`SiliconScopeLedger\` entries → \`GET ${origin}/soc.json\``,
@@ -1315,7 +1325,7 @@ export function buildInspectorSkillMarkdown(origin: string): string {
     `4. **Unified Search & Live SSE**: \`GET ${origin}/.well-known/search?q=<topic>\` · tail live events via \`GET ${origin}/?log=live&room=main&format=sse\`.`,
     ``,
     `## Layer Endpoints`,
-    `- **Lean 4 Corpus, Trust Surface & Frontier**: \`GET ${origin}/meta.json\`, \`GET ${origin}/tags.json\`, \`GET ${origin}/env-manifest.json\`, \`GET ${origin}/grad-frontier.json\`, \`GET ${origin}/citation-lock.json\`, \`GET ${origin}/dossier-<area>.json\` (22 areas), \`GET ${origin}/.well-known/graph?module=<Module>&direction=both&depth=1\`, \`GET ${origin}/rlvr-dossiers.jsonl\``,
+    `- **Lean 4 Corpus, Trust Surface & Frontier**: \`GET ${origin}/meta.json\`, \`GET ${origin}/tags.json\`, \`GET ${origin}/env-manifest.json\`, \`GET ${origin}/grad-frontier.json\`, \`GET ${origin}/citation-lock.json\`, \`GET ${origin}/dossier-<area>.json\` (${DOSSIER_AREAS.length} areas), \`GET ${origin}/.well-known/graph?module=<Module>&direction=both&depth=1\`, \`GET ${origin}/rlvr-dossiers.jsonl\``,
     `- **Prover-Independent Quorum & Non-Lean Co-Anchors**: \`GET ${origin}/epistemic-manifest.json\`, \`GET ${origin}/ro-crate-metadata.json\`, \`GET ${origin}/noetheron-fixtures.json\``,
     `- **Verified Silicon RTL & Bare-Metal Workbench**: \`GET ${origin}/soc.json\`, \`GET ${origin}/metal-status.json\``,
     `- **Verified RISC-V OS**: \`GET ${origin}/lean-os.json\``,
@@ -1364,7 +1374,7 @@ export const MCP_TOOLS = [
     name: 'physproof_lean_query',
     title: 'Query Lean 4 Corpus, Tags, Scopes & Area Dossiers',
     description:
-      'Search permanent PP-XXXX tags, HeadlineScopeLedger grades, PermanentSorryRegistry, and references.bib, or fetch one of the 20 per-area Layer-2/3 dossier shards (e.g. physics, numbertheory, foundations, validation, algebra).',
+      `Search permanent PP-XXXX tags, HeadlineScopeLedger grades, PermanentSorryRegistry, and references.bib, or fetch one of the ${DOSSIER_AREAS.length} per-area Layer-2/3 dossier shards (e.g. physics, numbertheory, foundations, validation, algebra).`,
     inputSchema: {
       type: 'object',
       properties: {
@@ -1998,7 +2008,7 @@ export const MCP_RESOURCES = [
   { uri: 'physproof://engine', name: 'Decoded PPLE v1 Autonomous Synthesis Engine Index', mimeType: 'application/json', description: 'Edge-decoded JSON projection of attested PPLE v1 engine.bin (MAP-Elites cells, Class A vs Class C episodes, CRC32 & Ed25519 metadata).' },
   { uri: 'physproof://grad-frontier', name: 'Zero-External Graduation Frontier', mimeType: 'application/json', description: 'Live /grad-frontier.json tracking zero-external/zero-Mathlib modules and external dependency blockers across the Lean 4 corpus.' },
   { uri: 'physproof://citations', name: `Locked Scientific Citations Ledger (${COUNTS.citations} entries)`, mimeType: 'application/json', description: 'Live /citation-lock.json mapping BibTeX keys to canonical DOI/arXiv/PDG/CODATA provenance.' },
-  { uri: 'physproof://datasets', name: 'Schema.org DataCatalog & Open-Science Dataset Index', mimeType: 'application/ld+json', description: 'Machine-readable catalog of all CC0-1.0 / MIT datasets (RLVR JSONL, 22 area dossiers, nanoda_lib proofs, labs, RO-Crate 1.2).' },
+  { uri: 'physproof://datasets', name: 'Schema.org DataCatalog & Open-Science Dataset Index', mimeType: 'application/ld+json', description: `Machine-readable catalog of all CC0-1.0 / MIT datasets (RLVR JSONL, ${DOSSIER_AREAS.length} area dossiers, nanoda_lib proofs, labs, RO-Crate 1.2).` },
   { uri: 'physproof://changes', name: 'Longitudinal Changes & Trust-Debt Burndown Snapshot', mimeType: 'application/json', description: 'Structured changelog combining recent signed Chronicle milestones and longitudinal History metric deltas.' },
 ] as const;
 
@@ -3124,13 +3134,10 @@ async function executeMcpTool(
 
     const out: Record<string, unknown> = {};
     if (areaRaw) {
-      const shard = await readJsonR2OrAsset<Record<string, unknown>>(
-        env,
-        request,
-        `head/dossiers/${areaRaw}.json`,
-        `/data/dossier-${areaRaw}.json`
-      );
-      if (shard.data) {
+      const shard = (await libraryHasArea(env, request, areaRaw))
+        ? await readJsonR2OrAsset<Record<string, unknown>>(env, request, `head/dossiers/${areaRaw}.json`, `/data/dossier-${areaRaw}.json`)
+        : null;
+      if (shard?.data) {
         const mods = (shard.data.modules || {}) as Record<string, unknown>;
         const entries = Object.entries(mods).filter(
           ([k, v]) => !qRaw || k.toLowerCase().includes(qRaw) || JSON.stringify(v).toLowerCase().includes(qRaw)
@@ -4251,7 +4258,7 @@ async function readMcpResource(uri: string, request: Request, env: Env): Promise
   }
   if (uri.startsWith('physproof://dossier/')) {
     const area = uri.slice('physproof://dossier/'.length).trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
-    if (!(DOSSIER_AREAS as readonly string[]).includes(area)) throw new Error(`unknown_dossier_area:${area}`);
+    if (!(await libraryHasArea(env, request, area))) throw new Error(`unknown_dossier_area:${area}`);
     const r = await readJsonR2OrAsset(env, request, `head/dossiers/${area}.json`, `/data/dossier-${area}.json`);
     if (!r.data) throw new Error(`dossier_not_found:${area}`);
     return { mimeType: 'application/json', text: JSON.stringify(r.data) };
