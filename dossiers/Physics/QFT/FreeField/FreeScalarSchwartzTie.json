@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarSchwartzTie",
   "fingerprints": {
-    "decl_sig_sha256": "c2ca5226eaea0d0165f9816a51a73624fbd7f84fca6267e3b26d54bc8a00325f",
+    "decl_sig_sha256": "5900a159e32e2d521e822b76d42f86f892af22a0c548127a34b8eec93c52a2b9",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Ties the constructive free-scalar Fock energy PVM to Schwartz Yukawa two-point forms, witnessing the OS mass-gap.",
-    "formal_envelope": "Applies strictly to the non-interacting 3+1D massive free scalar WightmanTheory and Borel energy PVM.",
-    "proof_engine": "Pushes L2 mass-shell densities forward onto energy via Bochner measure transport."
+    "plain_thesis": "The free scalar field meets the two-point tie for the Yukawa function of its own mass and fails it for every smaller mass. With all fields set to zero, the same theory still meets it.",
+    "formal_envelope": "The free massive scalar field. The tie compares state vectors and the energy operator, not the fields.",
+    "proof_engine": "The energy distribution of a one-particle state w is |w|^2 times the mass-shell measure, carried over to the energy axis, by equal characteristic functions."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -24,7 +24,7 @@
       "PhysProof.FreeScalarSchwartzTie.not_schwartzTwoPointTie_yukawa_mass_parameter",
       "PhysProof.FreeScalarSchwartzTie.not_schwartzTwoPointTie_yukawa_of_lt"
     ],
-    "audit_notes": "Pure-kernel Lean 4 module enforced by AssertPureKernel; 0 sorrys, 0 custom axioms."
+    "audit_notes": "Standard axioms only. The link to the fields themselves is proved in FreeScalarFieldTie."
   },
   "literature": {
     "bib_keys": [
@@ -44,14 +44,14 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Instantiates the Schwartz OS mass-gap reconstruction specification concretely on the non-interacting massive free-scalar Bose.",
+    "hypothesis_delta": "Covers the two-point tie only; the reconstruction specification also asks for a link to the fields.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses Mathlib Bochner integration, Lp.",
       "physlib_physlean": "Perturbative kinematics only; no constructive.",
       "coq_rocq": "None for constructive Wightman-OS scalar.",
       "isabelle_afp": "None for mass-shell spectral PVMs.",
-      "other_lean": "Core OS-to-Wightman witness in PhysProof."
+      "other_lean": "Not surveyed."
     }
   },
   "empirical": {
@@ -62,9 +62,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Exact constructive OS-to-Wightman bridge for non-interacting massive real scalar fields.",
+      "validity_envelope": "The free massive scalar field, without interaction.",
       "where_idealization_breaks": [
-        "Non-Gaussian interacting Euclidean measures"
+        "Interacting theories."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -78,8 +78,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Free particles of mass m have energy at least 2*pi*m, tying Euclidean Yukawa decay directly.",
-    "paper_vs_kernel_trap": "Physics texts equate mass-shell integrals and spectral measures informally, whereas Lean requires characteristic-function uniqueness, pushforward measurability.",
+    "physical_picture": "A particle with mass parameter m has at least the energy 2*pi*m, and the Yukawa function of mass 2*pi*m decays at that rate in imaginary time.",
+    "paper_vs_kernel_trap": "This module used to call its result an instance of the reconstruction statement. It was one, but the old tie also holds when every field is zero, so it says nothing about the fields.",
     "key_equation_ascii": "int_R phi(s) d(mu_w)(s) = int_{R^3} ||w(p)||^2 * phi(E_m(p)) d(mu_shell)(p)",
     "glossary_anchors": [
       "aqft-wightman",
@@ -88,12 +88,12 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Spectral integrand AE-strong measurability",
-      "formal_binder": "(hφ : AEStronglyMeasurable φ (oneParticleSpectralMeasur))",
-      "what_breaks_if_dropped": "Without almost-everywhere strong measurability against the pushforward spectral measure, Bochner change of variables.",
-      "witness_kind": "structural_boundary",
-      "kernel_witness_decl": null,
-      "witness_module": null
+      "hypothesis_label": "The masses agree",
+      "formal_binder": "M = 2 * Real.pi * m",
+      "what_breaks_if_dropped": "For a smaller Yukawa mass M the tie fails.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.FreeScalarSchwartzTie.not_schwartzTwoPointTie_yukawa_of_lt",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.FreeScalarSchwartzTie"
     }
   ],
   "unification_pci": {
@@ -107,16 +107,16 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "integral_oneParticleSpectralMeasure",
-    "informal_claim": "Integrating against the one-particle energy spectral measure equals mass-shell integration of the energy observable.",
+    "headline_decl": "freeScalar_schwartzTwoPointTie",
+    "informal_claim": "The free scalar field meets the two-point tie for the Yukawa function of its own mass.",
     "key_tactic_idioms": [
       "rw",
       "have",
       "refine"
     ],
-    "anti_goodhart_lesson": "Verifies OS reconstruction specs by instantiating them on the constructive Fock PVM.",
+    "anti_goodhart_lesson": "An example that also works with zero fields does not test the fields.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Generalize the Schwartz two-point Yukawa tie to n-point quasi-free Wick Schwinger functions."
+  "open_next_step": "Extend the tie to the n-point functions of the free field."
 }

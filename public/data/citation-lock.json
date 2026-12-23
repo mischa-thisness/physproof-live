@@ -1,8 +1,8 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2026-12-23T02:58:27Z",
+  "generated_at_utc": "2026-12-23T09:00:02Z",
   "sources": {
-    "references_bib_sha256": "72001c9e193eaa1b79d843f46c46775f13d8e83ac5bf9b19c7ed902ff2b6b8e3",
+    "references_bib_sha256": "dc6035865d3383cf1d2b15716334713e26d53ec7cf2a22c9ef0ccdd12eff2640",
     "tag_registry_sha256": "05badcf121c4f457fa45c432542dff2575dee3a36ca6faf087323db3070493be",
     "validation_dois_sha256": "65f417ee303c2b6a98073ddf7586d666401c253f9376ff50cd22ae28d6361ca6",
     "validation_doi_count": 213,
@@ -1429,11 +1429,11 @@
         "Grimaldi2026EntropyCone"
       ],
       "files": [],
-      "source_sha256": "6b1d47a4a6f9d3b6b4d2afae9cba18225551c9ae37ad44e1b49ec92beae658f2",
+      "source_sha256": "ebcaf3929fdeac3ffe22b7aefed56d78a3a287f48bfeaba353b917a5cf149f1e",
       "status": "verified",
       "retracted": false,
       "provider": "arxiv_atom",
-      "checked_at_utc": "2026-12-16T21:23:30Z",
+      "checked_at_utc": "2026-12-23T09:00:02Z",
       "resolved": {
         "title": "A new characterization of the holographic entropy cone",
         "authors": [
@@ -1641,11 +1641,11 @@
         "CarrollDiachenkoDulani2026"
       ],
       "files": [],
-      "source_sha256": "dd8c16b289c8f35739ecd1abeaec32072f2fec636eb30db2bc17c36c61c3b5f6",
+      "source_sha256": "4579b0741da71e31c397cbc15808ab56221495b2de236f9928822dbe0e4c2233",
       "status": "verified",
       "retracted": false,
       "provider": "arxiv_atom",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
+      "checked_at_utc": "2026-12-23T09:00:02Z",
       "resolved": {
         "title": "Toward a Phenomenologically Acceptable Quantum Cyclic Universe",
         "authors": [
@@ -1670,11 +1670,11 @@
         "Abouzaid2026"
       ],
       "files": [],
-      "source_sha256": "5bc068089e5ada3e8529c1befb454929b982c8b1ccfd2d52a4af2e8f27878078",
+      "source_sha256": "b3d152c94c9f73b0025e461adb173a22143ba2e226e45dc698fc3bd5e4a4e6aa",
       "status": "verified",
       "retracted": false,
       "provider": "arxiv_atom",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
+      "checked_at_utc": "2026-12-23T09:00:02Z",
       "resolved": {
         "title": "First Proof Second Batch",
         "authors": [
@@ -1729,11 +1729,11 @@
         "TheoPhysEval2026"
       ],
       "files": [],
-      "source_sha256": "88fe22a3291109a7b2891a4b47c1a53fbf41ddc7aa9add3832f3c3642c2704f9",
+      "source_sha256": "f88007126a9f1cedcd229c758ec1bd7cf420cc033a833c0724a97e5a054f7844",
       "status": "verified",
       "retracted": false,
       "provider": "arxiv_atom",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
+      "checked_at_utc": "2026-12-23T09:00:02Z",
       "resolved": {
         "title": "TheoPhysEval: Assessing AI agents at autonomous theoretical physics problem solving",
         "authors": [

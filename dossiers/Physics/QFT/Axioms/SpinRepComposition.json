@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Physics.QFT.Axioms.SpinRepComposition",
+  "fingerprints": {
+    "decl_sig_sha256": "8454493d2e55249e17f8861ea2a0e322da9460b9affb3212b6c0fc669ec547a5",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "With linearly independent fields, covariance makes the spin matrices of a Wightman theory compose in reversed order: S(AB) = S(B) S(A). If the direct order held as well, they would all be the identity.",
+    "formal_envelope": "Any finite set of independent fields; without independence the law holds only inside sums over the fields.",
+    "proof_engine": "Covariance is applied twice and coefficients are compared. SL(2,C) is its own commutator subgroup, so a homomorphism that also reverses products is trivial."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard axioms only. For independent fields, the file also derives both spin conditions of TemperedWightmanEnhancement from covariance."
+  },
+  "literature": {
+    "bib_keys": [
+      "StreaterWightman1964",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "StreaterWightman1964",
+        "ref": "Section 3-1",
+        "role": "Transformation law of the fields"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Physics.QFT.Axioms.SpinRepComposition",
+        "role": "Composition law derived from covariance"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "For independent fields, derives the order instead of assuming it.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not surveyed.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Theories with finitely many linearly independent fields.",
+      "where_idealization_breaks": [
+        "Dependent fields, whose spin matrices covariance does not determine."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A Lorentz transformation mixes the components of a field by a matrix. Under a second one, the first matrix is only numbers and stays in front, while the field behind it is mixed again. So the order is reversed.",
+    "paper_vs_kernel_trap": "Textbooks write S(A^-1) here, which hides the reversal. The library calls that matrix spinRep A, and it first asked for the direct order, which no theory with independent vector fields can meet.",
+    "key_equation_ascii": "S(A B) = S(B) S(A)",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Linearly independent fields",
+      "formal_binder": "(hind : LinearIndependent ℂ qft.fieldMap)",
+      "what_breaks_if_dropped": "Covariance no longer fixes the spin matrices.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "spinRep_mul_of_linearIndependent",
+    "informal_claim": "Covariance of linearly independent fields makes the spin matrices compose in reversed order.",
+    "key_tactic_idioms": [
+      "Finset.sum_comm",
+      "Subgroup.commutator_le"
+    ],
+    "anti_goodhart_lesson": "Derive a composition law from covariance before asking for it.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Treat the spin matrices of dependent fields."
+}

@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FreeScalarFieldTie",
+  "fingerprints": {
+    "decl_sig_sha256": "67f41f9b8bf8fc105e13d1efd8e1d5e11c60c0edfdf349597dac2b63c4dc6d77",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "At every mass M > 0, a rescaled free scalar field meets the corrected reconstruction statement for the Yukawa function. A theory with all fields set to zero fails it.",
+    "formal_envelope": "One free scalar field; for other two-point functions the statement stays unproved.",
+    "proof_engine": "Both two-point functions integrate Fourier transforms over one measure on the mass shell, at real and at imaginary time."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.FreeScalarFieldTie.not_schwartzFieldTie_zeroFieldTheory"
+    ],
+    "audit_notes": "Standard axioms only. For a given theory and field, positiveTime_eq_of_schwartzFieldTie shows that the tie fixes the two-point function at positive times."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSchrader1973",
+      "ReedSimon1975",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSchrader1973",
+        "ref": "Sections 3-4",
+        "role": "Wightman functions at imaginary time"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Physics.QFT.FreeField.FreeScalarFieldTie",
+        "role": "Example that meets the corrected statement"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Divides the field by sqrt(2 pi) to match the Yukawa function.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not surveyed.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "The free scalar field in four dimensions.",
+      "where_idealization_breaks": [
+        "Interacting fields."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "One measure on the mass shell describes the free field: at real time it gives the correlations of the quantum field, at imaginary time the Yukawa function.",
+    "paper_vs_kernel_trap": "The older tie never mentions the fields, so it also holds when all of them are zero. The new one compares the correlations of a field with the Euclidean function.",
+    "key_equation_ascii": "W(f, g) = int conj(Ff) Fg dnu; S(theta f, g) = int conj(Lf) Lg dnu",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The tie to the fields",
+      "formal_binder": "SchwartzFieldTie T qft α",
+      "what_breaks_if_dropped": "The older tie alone also holds with every field set to zero.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.FreeScalarSchwartzTie.zeroFieldTheory_schwartzTwoPointTie",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.FreeScalarSchwartzTie"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "yukawa_satisfies_reconstructionSpec",
+    "informal_claim": "At every mass M > 0, a rescaled free scalar field meets the corrected reconstruction statement for the Yukawa function.",
+    "key_tactic_idioms": [
+      "integral_congr_ae",
+      "linear_combination"
+    ],
+    "anti_goodhart_lesson": "A link between two theories has to mention the fields.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove the statement for every Euclidean-invariant two-point function with a mass gap."
+}

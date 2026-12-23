@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.HKClustering.NoEnergyEigenvector",
+  "fingerprints": {
+    "decl_sig_sha256": "06a042b4479a9d6cd4a9aedb91f2b43c204eeff2f6807829c55aba7b3366c68a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The Hamiltonian of a Wightman theory has no eigenvector with nonzero eigenvalue. So an earlier reconstruction statement was false: it asked for a theory for every two-point function with a mass gap, even without rotation symmetry.",
+    "formal_envelope": "Every Wightman theory with finitely many fields.",
+    "proof_engine": "Boosts turn one eigenvector into uncountably many. In a separable space three of them lie close together, and three translations that cancel multiply them by phases with product -1, a contradiction."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.QFT.Axioms.not_reconstruction_without_euclidean_invariance",
+      "PhysProof.Physics.QFT.Axioms.not_schwartzTwoPointTie_massiveGaussian"
+    ],
+    "audit_notes": "Standard axioms only. The counterexample is the library's own massive Gaussian two-point function, which decays exactly like exp(-m t)."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSchrader1973",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSchrader1973",
+        "ref": "Section 3",
+        "role": "Euclidean invariance as an axiom"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Physics.QFT.HKClustering.NoEnergyEigenvector",
+        "role": "Refutation of the earlier statement"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The refuted statement lacked the Euclidean invariance of the published theorem.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not surveyed.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Wightman theories in four dimensions.",
+      "where_idealization_breaks": [
+        "Systems without boosts, such as an oscillator."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Seen from frames at different speeds, a state with one exact nonzero energy becomes uncountably many states. A separable space cannot keep them apart, so some nearly agree, and their phases rule that out.",
+    "paper_vs_kernel_trap": "The earlier statement read like the textbook theorem, and nothing was derived from it, so no check caught it. The library already had the counterexample: a Gaussian two-point function without O(4) symmetry.",
+    "key_equation_ascii": "H psi = E psi and E != 0 imply psi = 0",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonzero eigenvalue",
+      "formal_binder": "(hE : E ≠ 0)",
+      "what_breaks_if_dropped": "The vacuum is an eigenvector with eigenvalue zero.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "eq_zero_of_hamiltonian_eigenvector",
+    "informal_claim": "In a Wightman theory, H psi = E psi with E nonzero forces psi = 0.",
+    "key_tactic_idioms": [
+      "Cardinal.exists_infinite_fiber'"
+    ],
+    "anti_goodhart_lesson": "Test a specification on every example in the library.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Conclude that every energy eigenvector is fixed by all translations."
+}

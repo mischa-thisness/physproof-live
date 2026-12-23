@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed (Two Wightman Definitions Corrected)
+- **Six Dossiers & Corpus Refresh (`dossiers/Physics/QFT/{Axioms,HKClustering,FreeField}/*.json`, `public/data/*` — 2026-12-23):**
+  - PhysProof `db864ddc` corrects two definitions that asked for the wrong thing: the order in which the spin matrices of tempered fields compose, and a reconstruction statement without rotation symmetry. No axiom and no graded headline used them.
+  - Three new modules have a page: `SpinRepComposition`, `NoEnergyEigenvector` and `FreeScalarFieldTie`.
+  - The pages of `TemperedWightman`, `SchwartzMassiveControl` and `FreeScalarSchwartzTie` now say what was wrong. The last one no longer calls its result an instance of the reconstruction statement.
+
 ### Added
 - **Root `CITATION.cff` & Multi-Repo `/CITATION.cff?repo=` Edge Proxy (`CITATION.cff`, `src/agent_interop.ts`, `README.md` — 2026-12-23):** Added full CFF `1.2.0` citation metadata for `physproof-live` (`8` structured `identifiers`, `26` keywords, `7` verified `references`, zero PII), upgraded `FALLBACK_CITATION_CFF` and `GET /CITATION.cff` to support optional `?repo=physproof|system|forge|live` (defaulting to `physproof`) with per-repo CFF `1.2.0` fallbacks and OpenAPI schema parameters, and linked `CITATION.cff` from `README.md`.
 

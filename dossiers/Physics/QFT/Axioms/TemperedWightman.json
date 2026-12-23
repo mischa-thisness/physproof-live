@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Defines TemperedWightmanEnhancement on WightmanTheory, proving test function linearity, partial two point Schwartz continuity.",
-    "formal_envelope": "Proves pure kernel vector continuity, fixed right argument two point seminorm bounds.",
-    "proof_engine": "Schwartz seminorm domination, continuous linear map composition, and Dirac spectral-measure."
+    "plain_thesis": "Adds conditions to a Wightman theory: fields linear and continuous in the test function, an adjoint for each field, and spin matrices in the order that covariance gives for independent fields.",
+    "formal_envelope": "Continuity is proved in each test function separately.",
+    "proof_engine": "Continuous linear matrix elements and Schwartz seminorm bounds. A vacuum and a mean-field model meet all conditions."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -23,11 +23,12 @@
     "adversarial_guards": [
       "PhysProof.Physics.QFT.Axioms.not_isNontrivial_meanFieldWightmanTheory"
     ],
-    "audit_notes": "Pure-kernel verified via AssertPureKernel with zero sorrys."
+    "audit_notes": "Standard axioms only. The first version of the structure asked for the opposite order of the spin matrices; SpinRepComposition shows why that was wrong."
   },
   "literature": {
     "bib_keys": [
       "ReedSimon1975",
+      "StreaterWightman1964",
       "Haag1996"
     ],
     "lineage": {
@@ -43,7 +44,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Adds continuous linear matrix elements, vector Schwartz seminorm bounds, involutive Hermitian star.",
+    "hypothesis_delta": "Spin matrices compose as S(AB) = S(B) S(A); the first version had the other order.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Connects Mathlib Schwartz seminorm dominance.",
@@ -61,9 +62,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Tempered operator-valued distribution kinematics for four-dimensional Minkowski Wightman QFT.",
+      "validity_envelope": "Tempered fields in four dimensions.",
       "where_idealization_breaks": [
-        "Non-renormalizable ultra-singular fields exceeding polynomial momentum growth (Jaffe-class fields)"
+        "Fields more singular than tempered distributions."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,8 +78,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Pointlike relativistic fields are singular distributions, so smearing against smooth rapidly decreasing Schwartz test.",
-    "paper_vs_kernel_trap": "Base WightmanTheory leaves fieldMap arbitrary in its test function argument, while scalar mean field models.",
+    "physical_picture": "A quantum field at a single point is too singular to be an operator. Averaged over a smooth test function it becomes one, and its matrix elements change only a little when that function does.",
+    "paper_vs_kernel_trap": "The base definition does not ask a field to be linear in its test function. The first version of this structure also had the spin matrices in the wrong order, which no theory with independent vector fields could meet.",
     "key_equation_ascii": "||W_2(alpha, f; beta, g)|| <= C * sup_{(k,l) in s} p_{k,l}(f)",
     "glossary_anchors": [
       "aqft-wightman",
@@ -88,9 +89,9 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Tempered Schwartz continuity enhancement on WightmanThe",
+      "hypothesis_label": "The added conditions",
       "formal_binder": "(enh : TemperedWightmanEnhancement qft)",
-      "what_breaks_if_dropped": "Without TemperedWightmanEnhancement, fieldMap need not be linear or continuous in Schwartz.",
+      "what_breaks_if_dropped": "A field need not be linear or continuous in its test function.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -108,16 +109,16 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "TemperedWightmanEnhancement.smeared_twoPoint_seminorm_bound",
-    "informal_claim": "Under TemperedWightmanEnhancement, for each fixed test function g, the smeared two point.",
+    "informal_claim": "With the second test function fixed, the two-point function is bounded by finitely many Schwartz seminorms of the first.",
     "key_tactic_idioms": [
       "simp",
       "rw",
       "have",
       "exact"
     ],
-    "anti_goodhart_lesson": "Smeared quantum fields must satisfy topological Schwartz seminorm bounds; mean-field.",
+    "anti_goodhart_lesson": "Check a composition law against covariance before using it.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend two-point Schwartz seminorm bounds to arbitrary n-point smeared Wightman."
+  "open_next_step": "Prove these conditions for scalarVectorTheory."
 }
