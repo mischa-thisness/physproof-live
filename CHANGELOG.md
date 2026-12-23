@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (Quantum Gravity Reconciliation Decision `CNL-20261223-3E70` & Dossier `DR-20261223-9700` Indexed in Sanctuary)
+- **Sanctuary Documentation Archive (`public/docs_data.js`, `public/counts_generated.js`, `public/data/counts.json` — 2026-12-23):** Indexed Bicameral Executive Council Decision Record `CNL-20261223-3E70` (`PIVOT`, `75%`, `4/9` headcount / `67.4%` Borda supermajority across `6` Gemini + `3` Claude Opus + Shadow Arbiter) and Deep Research Dossier `DR-20261223-9700` (`Grade C` composite / `36%`, `124/124 = 100%` non-lateral primary sources across `34` origins, `91` audited claims, `0` laundering flags) across `#index`, `#graph`, and `#journal` Sanctuary views and synced live copy/tooltip counts (`134 → 136` indexed docs).
+
 ### Changed (`v0.19.33` — Only Loaded Numbers in All Other Views)
 - **New Asset Version (`package.json`, `src/worker.ts`, `src/agent_interop.ts` — 2026-12-23):** `ASSET_REV` is `0.19.33` (`/__edge_root_v167`), so returning visitors load all changed scripts at once. Two deploys on 2026-12-23 (09:44 and 18:22 UTC) had changed scripts, but still the number `v0.19.32`. A browser that had loaded scripts of `v0.19.32` before that keeps them for a day and mixes them with the new ones. In one such mix, the glossary stayed empty.
 

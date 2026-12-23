@@ -146,7 +146,11 @@ export const DOC_META = Object.freeze({
     summary: 'Documents CC0-1.0 public-domain scope and separates third-party Apache-2.0 attribution boundaries across vendored libraries.',
   },
 
-  // --- Executive Council Decisions (22) ---
+  // --- Executive Council Decisions (23) ---
+  'physproof:docs/council/CNL-20261223-3E70_quantum_gravity_reconciliation_two_pr_pivot.md': {
+    date: '2026-12-23', docType: 'council', signal: 'Pivot · 4/9', words: 3350,
+    summary: 'Bicameral 6G+3C ruling unbundling post-fleet QG vacuity cleanup (PR 1: 6 stubs across HolographicEntropy, PregeometryTarget, GravEntanglementTest & GrandUnification) from tripartite A-M-B classical-mediator BMV and CP-generator OSSWD prototypes (PR 2).',
+  },
   'physproof:docs/council/CNL-20261223-CA91_gut_pci_4repo_reconciliation_charter.md': {
     date: '2026-12-23', docType: 'council', signal: 'Pivot · 6/8', words: 3711,
     summary: 'Pivots GUT-PCI 4-repo reconciliation to time-boxed W0-W5 waves, downstream FiniteGNSBridge leaf isolation, cycle-free BennettReversibility split, and strict exact-meta CC0-1.0 RLVR cone filtering.',
@@ -236,7 +240,11 @@ export const DOC_META = Object.freeze({
     summary: 'Rejects integrating AGPL-3.0 Ergodis into CC0/MIT PhysProof repos due to copyleft licensing conflict and architecture mismatch.',
   },
 
-  // --- Deep Research Dossiers & Monographs (37) ---
+  // --- Deep Research Dossiers & Monographs (38) ---
+  'physproof:docs/research/DR-20261223-9700_reconciling_quantum_gravity_physproof_architecture.md': {
+    date: '2026-12-23', docType: 'research', signal: 'Grade C · 100% Primary', words: 9098,
+    summary: 'December 2026 synthesis of GR/QM reconciliation across EFT, Type II crossed products, holography/Swampland, LQG/causets/CDT/AS, and Oppenheim CQ vs. BMV witnesses alongside a 75-module PhysProof Lean v4.37.0 audit (134 sources, 91 claims).',
+  },
   'physproof:docs/research/DR-20261223-4978_gut_pci_4repo_reconciliation_blueprint.md': {
     date: '2026-12-23', docType: 'research', signal: 'Grade B · 78%', words: 11278,
     summary: 'End-to-end 4-repo kernel, taxonomy, simplex, SPDX Gate-20 firewall, and primary-literature reconciliation blueprint across 114 non-snippet sources and 70 audited claims.',
@@ -689,6 +697,7 @@ export const PANEL_DOCS = {
       {
         label: 'EXECUTIVE COUNCIL DECISIONS',
         items: [
+          { kind: 'CNL', tag: 'CNL-20261223-3E70', title: 'Quantum Gravity Reconciliation Governance: Unbundle Post-Fleet Vacuity Purge (PR 1: 6 Stubs) From Tripartite A-M-B Classical-Mediator BMV & CP-Generator OSSWD Prototypes (PR 2)', repo: 'physproof', path: 'docs/council/CNL-20261223-3E70_quantum_gravity_reconciliation_two_pr_pivot.md' },
           { kind: 'CNL', tag: 'CNL-20261223-CA91', title: 'GUT-PCI 4-Repo Reconciliation Charter: Time-Boxed W0-W5 Pivot, FiniteGNSBridge Leaf Isolation, Cycle-Free BennettReversibility & Exact-Meta CC0 Cone Firewall', repo: 'physproof', path: 'docs/council/CNL-20261223-CA91_gut_pci_4repo_reconciliation_charter.md' },
           { kind: 'CNL', tag: 'CNL-20261220-BEA0', title: 'Execute 4-Repo OpenAI WeakBSD / Family 386 Synthesis Wave Behind Gate-0 Soundness, VMA Sharding & Detached Replay', repo: 'physproof', path: 'docs/council/CNL-20261220-BEA0_bsd_family386_synthesis.md' },
           { kind: 'CNL', tag: 'CNL-20261220-3702', title: 'Noetheron & Autophysis Execution Architecture: Two-Step Path C Narrow-Waist .bdag/.edag Strangler-Fig IR', repo: 'physproof', path: 'docs/council/CNL-20261220-3702_noetheron_autophysis_execution_strategy.md' },
@@ -712,6 +721,7 @@ export const PANEL_DOCS = {
       {
         label: 'DEEP RESEARCH DOSSIERS',
         items: [
+          { kind: 'DR', tag: 'DR-20261223-9700', title: 'Reconciling GR & QM (Dec 2026): Semiclassical/Type-II Consensus Core, UV Completion Obstructions, Oppenheim CQ vs. BMV Falsifiers & PhysProof Lean v4.37.0 Architecture', repo: 'physproof', path: 'docs/research/DR-20261223-9700_reconciling_quantum_gravity_physproof_architecture.md' },
           { kind: 'DR', tag: 'DR-20261223-4978', title: 'GUT-PCI End-to-End 4-Repo & Primary-Literature Reconciliation Blueprint (Taxonomy, Simplex, Gate-20 Transitive CC0 Firewall & AF-4/G5 Zero-Fiat Repairs)', repo: 'physproof', path: 'docs/research/DR-20261223-4978_gut_pci_4repo_reconciliation_blueprint.md' },
           { kind: 'AUDIT', tag: 'LIFTED LOOPS', title: 'Receipt: Kernel-Checked Safety Theorems for Five Closed Loops (4D to 12D), the Redefined-Arithmetic Guard & Corrections to the 2026-12-20 8D/12D Certificates', repo: 'forge', path: 'docs/research/lifted_closed_loop_theorems_receipt.md' },
           { kind: 'AUDIT', tag: 'PRIMITIVE GUARD', title: 'The Primitive Guard on All 126 Published Proof Files: Checked for Redefined Arithmetic, 126/126 Accepted', repo: 'forge', path: 'docs/research/live_closures_primitive_guard.md' },
@@ -803,6 +813,8 @@ export const PANEL_DOCS = {
       {
         label: 'DAG & METADATA ARCHITECTURE',
         items: [
+          { kind: 'CNL', tag: 'CNL-20261223-3E70', title: 'Quantum Gravity Reconciliation Governance: Post-Fleet 6-Stub Vacuity Purge & Tripartite A-M-B Mediator Prototype Gate', repo: 'physproof', path: 'docs/council/CNL-20261223-3E70_quantum_gravity_reconciliation_two_pr_pivot.md' },
+          { kind: 'DR', tag: 'DR-20261223-9700', title: 'Reconciling GR & QM (Dec 2026): Physics Frontier & PhysProof Lean v4.37.0 Architecture (134 Sources, 91 Audited Claims)', repo: 'physproof', path: 'docs/research/DR-20261223-9700_reconciling_quantum_gravity_physproof_architecture.md' },
           { kind: 'CNL', tag: 'CNL-20261223-CA91', title: 'GUT-PCI 4-Repo Reconciliation Charter: Exact-Meta CC0 Cone Firewall, FiniteGNSBridge Leaf Isolation & Cycle-Free BennettReversibility', repo: 'physproof', path: 'docs/council/CNL-20261223-CA91_gut_pci_4repo_reconciliation_charter.md' },
           { kind: 'DR', tag: 'DR-20261223-4978', title: 'GUT-PCI End-to-End 4-Repo & Primary-Literature Reconciliation Blueprint (114 Primary Sources, 70 Audited Claims)', repo: 'physproof', path: 'docs/research/DR-20261223-4978_gut_pci_4repo_reconciliation_blueprint.md' },
           { kind: 'DR', tag: 'DR-20261221-F596', title: 'Bridging Kolmogorov Complexity & Transformers (arXiv:2509.22445v3) in PhysProof GUT-PCI (PP-0241..PP-0246)', repo: 'physproof', path: 'docs/research/DR-20261221-F596_arxiv_2509_22445_kolmogorov_transformers_gut_pci.md' },
@@ -835,6 +847,8 @@ export const PANEL_DOCS = {
       {
         label: 'COUNCIL & RESEARCH',
         items: [
+          { kind: 'CNL', tag: 'CNL-20261223-3E70', title: 'Quantum Gravity Reconciliation Governance: Unbundle Post-Fleet Vacuity Purge (PR 1) From Mediator-Gated BMV/OSSWD Prototypes (PR 2)', repo: 'physproof', path: 'docs/council/CNL-20261223-3E70_quantum_gravity_reconciliation_two_pr_pivot.md' },
+          { kind: 'DR', tag: 'DR-20261223-9700', title: 'Reconciling GR & QM (Dec 2026): Physics Frontier & PhysProof Lean v4.37.0 Architecture (134 Sources, 91 Audited Claims)', repo: 'physproof', path: 'docs/research/DR-20261223-9700_reconciling_quantum_gravity_physproof_architecture.md' },
           { kind: 'CNL', tag: 'CNL-20261223-CA91', title: 'GUT-PCI 4-Repo Reconciliation Charter: Time-Boxed W0-W5 Pivot, FiniteGNSBridge Leaf Isolation & Strict Exact-Meta CC0 Cone Firewall', repo: 'physproof', path: 'docs/council/CNL-20261223-CA91_gut_pci_4repo_reconciliation_charter.md' },
           { kind: 'DR', tag: 'DR-20261223-4978', title: 'GUT-PCI End-to-End 4-Repo & Primary-Literature Reconciliation Blueprint (114 Primary Sources, 70 Audited Claims)', repo: 'physproof', path: 'docs/research/DR-20261223-4978_gut_pci_4repo_reconciliation_blueprint.md' },
           { kind: 'AUDIT', tag: 'W3 CRSI · 145', title: 'CRSI + SIM Wave 3 Receipt: Audit Distiller (90 Catches), Frontier Burndown (80 Obligations), 8/12 α-Blind Parity & nanoda_lib Fast Path (145/145 Mutants)', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md' },
