@@ -58,6 +58,9 @@ CONSTITUTIONAL_FLOORS: dict[str, dict[str, tuple[str, Any]]] = {
     },
 }
 
+# A floor without a value in meta.json, because only a full Lean build can say whether it holds. TRUST.md names the check.
+LEAN_BUILD_ONLY = {("physproof", "sorry_in_defs")}
+
 # Stale count patterns forbidden across canonical manifests/docs/UI.
 STALE_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("stale_closure_count_56", re.compile(r"\b56\s+(?:proofs|closures|curated|merged\s+live)\b", re.IGNORECASE)),
@@ -89,6 +92,8 @@ def _eval_op(actual: Any, op: str, bound: Any) -> bool:
     if isinstance(a, (int, float)) and isinstance(b, (int, float)) and not isinstance(a, bool) and not isinstance(b, bool):
         if op == "<=":
             return a <= b
+        if op == "<":
+            return a < b
         if op == ">=":
             return a >= b
     return False
@@ -128,6 +133,8 @@ def verify_trust_contracts_dict(trust_contracts: dict[str, Any], proofs_doc: dic
             errs.append(f"[Gate 15] {rk} TRUST.md schema != TRUST-SCHEMA-v1")
         ratchets = rdoc.get("ratchets") or []
         actuals = rdoc.get("live_actuals") or {}
+        # Another repository may add a limit that this site can't measure yet. That one is not an error.
+        needed = {*CONSTITUTIONAL_FLOORS.get(rk, {}), *(rdoc.get("not_measured") or [])}
         seen_keys: set[str] = set()
         for r in ratchets:
             k, op, b = r.get("key", ""), r.get("op", ""), r.get("bound", "")
@@ -138,6 +145,8 @@ def verify_trust_contracts_dict(trust_contracts: dict[str, Any], proofs_doc: dic
             if k in actuals:
                 if not _eval_op(actuals[k], op, b):
                     errs.append(f"[Gate 15] Ratchet breach {rk}.{k}: actual={actuals[k]!r} fails `{op} {b}`")
+            elif k in needed and (rk, k) not in LEAN_BUILD_ONLY:
+                errs.append(f"[Gate 15] {rk}.{k} was not measured, so `{op} {b}` could not be checked")
         for req_k in CONSTITUTIONAL_FLOORS.get(rk, {}):
             if req_k not in seen_keys:
                 errs.append(f"[Gate 15] Missing constitutional Tier-A ratchet {rk}.{req_k}")
@@ -685,12 +694,31 @@ def run_self_test(repo_root: Path) -> tuple[bool, dict[str, Any]]:
     if len(brk_errs) < 2:
         failures.append(f"NC7 failed: broken Lake.Build.Facet & missing live file were not both rejected ({brk_errs})")
 
+    # Negative Control 8: a limit that lost its value must not pass, and a floor always needs one. A limit that nothing measures yet passes.
+    for rk, rdoc in base_tc["repos"].items():
+        for r in rdoc["ratchets"]:
+            for lost in ([r["key"]], []):
+                m8 = json.loads(json.dumps(base_tc))
+                m8["repos"][rk]["live_actuals"].pop(r["key"], None)
+                m8["repos"][rk]["not_measured"] = lost
+                refused = (bool(lost) or r["key"] in CONSTITUTIONAL_FLOORS[rk]) and (rk, r["key"]) not in LEAN_BUILD_ONLY
+                if bool(verify_trust_contracts_dict(m8, base_proofs)) != refused:
+                    failures.append(f"NC8 failed: {rk}.{r['key']} without a value was {'not ' if refused else ''}rejected (lost: {lost})")
+
+    # Negative Control 9: `<` does not include the limit itself
+    for value in (4, 5):
+        m9 = json.loads(json.dumps(base_tc))
+        m9["repos"]["system"]["ratchets"].append({"key": "lines", "op": "<", "bound": "5"})
+        m9["repos"]["system"]["live_actuals"]["lines"] = value
+        if bool(verify_trust_contracts_dict(m9, base_proofs)) != (value == 5):
+            failures.append(f"NC9 failed: wrong answer for {value} < 5")
+
     elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
     return len(failures) == 0, {
         "ok": len(failures) == 0,
         "elapsed_ms": elapsed_ms,
-        "controls_passed": 8 - len(failures),
-        "controls_total": 8,
+        "controls_passed": 10 - len(failures),
+        "controls_total": 10,
         "failures": failures,
     }
 

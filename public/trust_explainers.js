@@ -18,7 +18,7 @@ export const TRUST_HUD_TIPS = Object.freeze({
     'Contract Verified Live',
     'LIVE AUDIT',
     'pure',
-    `Every human-ratified Tier-A safety bound in this TRUST.md was compared right now in your browser against live repository telemetry from R2 (/meta.json) and the ${COUNTS.proofs_total}-closure manifest (/proofs.json), and every bound passed.`,
+    `Your browser just compared the human-ratified Tier-A safety bounds in this TRUST.md with live repository telemetry from R2 (/meta.json) and the ${COUNTS.proofs_total}-closure manifest (/proofs.json), and none was broken. The line next to this badge says how many of them have a live value. Only a full Lean build can check the others; the table below names the check.`,
     'The safety rules written on this page actually match what is live in production right now—not an outdated marketing claim.'
   ),
   verdict_breach: tip(

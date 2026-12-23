@@ -20,7 +20,7 @@ const STUBS = {
   'scripts/check_lean_hygiene.py': 'import sys\nprint("vendor audit" if "--vendor-audit" in sys.argv else "no vendor audit")\nsys.exit("sorry" in open("_physproof_src/PhysProof/A.lean").read())\n',
   // Read only where `check-jsonschema` is installed, as it is in the sync job.
   'scripts/formalization.schema.json': '{"type": "object"}\n',
-  'scripts/extract_physproof.py': 'open("_fresh/env-manifest.json", "w").write("{}")\n',
+  'scripts/extract_physproof.py': 'import sys\nopen(sys.argv[sys.argv.index("--forge-dir") + 1] + "/README.md")\nopen("_fresh/env-manifest.json", "w").write("{}")\n',
   'scripts/verify_dossiers.py': 'import pathlib, sys\nopen("_fresh/env-manifest.json")\n'
     + 'm = {p.stem for p in pathlib.Path("_physproof_src/PhysProof").glob("*.lean")} - {p.stem for p in pathlib.Path("dossiers").glob("*.json")}\n'
     + 'if m:\n    print(f"ERRORS (1):\\n  - [Gate 21] {len(m)} committed .lean module(s) missing dossiers: {sorted(m)}\\nFAILED")\n    sys.exit(1)\n',
@@ -125,10 +125,13 @@ test('A push that changes a pinned proof is stopped until its pin is refreshed',
   assert.equal(pushed.code, 0, pushed.out);
   assert.equal(onGitHub(pp), git(pp, 'rev-parse', 'HEAD'));
 
-  // A pass holds while the guards are the same, and no longer.
+  // A pass holds for one exact set of commits. The sync also publishes figures that it reads in physproof-forge.
+  assert.match(check().out, /already passed/);
   commit(forge, { 'README.md': 'new docs' });
   git(forge, 'push', '-q', 'origin', 'main');
-  assert.match(check().out, /already passed/);
+  const again = check();
+  assert.equal(again.code, 0, again.out);
+  assert.doesNotMatch(again.out, /already passed/);
   commit(forge, { 'guards/rsi_guard.py': 'import sys\nsys.exit("stricter")\n' });
   git(forge, 'push', '-q', 'origin', 'main');
   assert.equal(check().code, 1, 'a changed guard is run again');

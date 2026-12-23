@@ -338,6 +338,17 @@ test('Wave 3C: Sanctuary md_viewer.js backtick IDs, TRUST.md HUD provenance stat
   assert.equal(hFallback.verdict, 'CONTRACT VERIFIED');
   assert.ok(hFallback.provenanceLabel.startsWith('SOURCE: STATIC FALLBACK @ 255e15e'));
 
+  const hPartly = evaluateTrustContractHud(sampleTrust, { head_sha: '255e15ed', trust_surface: {} }, proofs85, { repo: 'physproof' });
+  assert.equal(hPartly.summary, '2 Tier-A ratchets (1/2 live)', 'a limit without a live value is not counted as checked');
+
+  for (const row of ['| `lines` | `<` | `2500` | a gate |', '| `lines` | `< 2500` | a gate |', 'lines: < 2500']) {
+    const contractLine = (lines) =>
+      evaluateTrustContractHud(`<!-- BEGIN TRUST-RATCHETS -->\n${row}\n<!-- END TRUST-RATCHETS -->`, { trust_contracts: { repos: { system: { live_actuals: { lines } } } } }, null, { repo: 'system' }).summary;
+    assert.equal(contractLine(2499), '1 Tier-A ratchets (1/1 live)', row);
+    assert.equal(contractLine(2500), '1 breach (lines=2500 vs <2500)', row);
+    assert.equal(contractLine(undefined), '1 Tier-A ratchets (schema pinned)', row);
+  }
+
   const hBreach = evaluateTrustContractHud(sampleTrust, { head_sha: '255e15ed', trust_surface: { escape_hatches: 1 } }, proofs85, { repo: 'physproof' });
   assert.equal(hBreach.state, 'RAT_FAIL');
   assert.equal(hBreach.verdict, 'RATCHET BREACH');

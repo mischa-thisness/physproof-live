@@ -11,17 +11,17 @@ import test from 'node:test';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const released = (name) => JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data', name), 'utf8'));
 
-/** Writes `files` (path → text) as git repositories, one for each top folder. */
+/** Writes `files` (path → text) as git repositories, one for each top folder. A file without a text is left out. */
 function writeRepos(dir, files) {
-  for (const [name, text] of Object.entries(files)) {
-    if (text === null) continue;
+  const written = Object.entries(files).filter(([, text]) => text !== null);
+  for (const [name, text] of written) {
     fs.mkdirSync(path.dirname(path.join(dir, name)), { recursive: true });
     fs.writeFileSync(path.join(dir, name), text);
   }
   const git = (repo, ...args) =>
     execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.com', '-C', path.join(dir, repo), ...args], { encoding: 'utf8' }).trim();
   const heads = {};
-  for (const repo of new Set(Object.keys(files).map((name) => name.split('/')[0]))) {
+  for (const repo of new Set(written.map(([name]) => name.split('/')[0]))) {
     git(repo, 'init', '-q');
     git(repo, 'add', '.');
     git(repo, 'commit', '-q', '-m', 'files');
@@ -32,7 +32,7 @@ function writeRepos(dir, files) {
 
 const run = (script, ...args) =>
   new Promise((resolve) => {
-    execFile('python3', [path.join(ROOT, 'scripts', script), ...args], { env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } }, (err, stdout, stderr) =>
+    execFile('python3', [path.resolve(ROOT, 'scripts', script), ...args], { env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } }, (err, stdout, stderr) =>
       resolve({ ok: !err, text: stdout + stderr })
     );
   });
@@ -258,5 +258,301 @@ test('generate_forge_status.py: without one of its sources it says which one, an
     const { ok, text } = await result;
     assert.ok(!ok && !fs.existsSync(out), `nothing is written without ${name}`);
     assert.ok(text.includes('forge-status.json was not written') && text.includes(name), `${name} is not named in: ${text}`);
+  });
+});
+
+/** A contract as in the real TRUST.md files: limits (`<= 500` unless given), then a table with values that `--stamp-trust` writes. */
+const contract = (limits, pins, counts = () => '`1/1` killed, `1` `PhysProof` + `1` `system`') => `**Schema:** \`TRUST-SCHEMA-v1\`
+<!-- BEGIN TRUST-RATCHETS -->
+| Ratchet Key | Op | Bound | Enforcing Gate |
+| :--- | :---: | :---: | :--- |
+${limits.map((limit) => [limit, '<=', 500].flat().slice(0, 3)).map(([key, op, bound]) => `| \`${key}\` | \`${op}\` | \`${bound}\` | a gate |`).join('\n')}
+<!-- END TRUST-RATCHETS -->
+<!-- BEGIN TRUST-PINS -->
+| Pin Key | Value | Primary Source |
+| :--- | :--- | :--- |
+${Object.entries(pins).map(([key, value]) => `| \`${key}\` | \`${value}\` | \`9/9\` of \`a source\`, ${counts(value)} |`).join('\n')}
+<!-- END TRUST-PINS -->
+`;
+
+const items = (n, item) => Array.from({ length: n }, (_, i) => item(i)).join('');
+const PROOFS = ['stone', 'noether', 'cmos0_a', 'soc_b', 'leanos_c', 'hensen2015_e4'];
+
+/** The four repositories as far as extract_physproof.py reads them, with other numbers than the real ones. */
+const SITE_FILES = {
+  'physproof/lean-toolchain': 'leanprover/lean4:v9.8.7\n',
+  'physproof/lake-manifest.json': '{"packages": [{"name": "mathlib", "rev": "feedbeef"}]}',
+  'physproof/PhysProof.lean': 'import PhysProof.Stone\n',
+  'physproof/PhysProof/Stone.lean': '/-! Stone — A theorem. -/\ntheorem stone : True := by bv_decide\n@[extern "c"] def f := 1\n',
+  // Two modules use the tactic, one three times. The others only name it.
+  'physproof/PhysProof/Nd/A.lean': '/-! A — Uses it. -/\ntheorem a : 1 = 1 := by native_decide\n',
+  'physproof/PhysProof/Nd/B.lean': '/-! B — Uses it. -/\ntheorem b : 1 = 1 := by native_decide\ntheorem c : 1 = 1 := by native_decide\ntheorem d : 1 = 1 := by native_decide\n',
+  'physproof/PhysProof/Nd/Quoted.lean': '/-! Quoted — Looks for `native_decide`. -/\ndef names := [`native_decide, `Lean.native_decide]\n-- native_decide\ndef text := "native_decide"\n',
+  'physproof/PhysProof/QuantumInfo/A.lean': '/-! A — Information. -/\n',
+  'physproof/PhysProof/QuantumInfo/B/C.lean': '/-! C — Information. -/\n',
+  'physproof/PhysProof/Validation/RootGates.lean': `/-! Gates — All gates. -/
+#lint only one two three in PhysProof
+/--
+error: -- Found 21 errors in 4321 declarations (plus 5 automatically generated ones) in PhysProof with 1 linters
+
+/- The \`unusedPhysicsHyp\` linter reports:
+UNUSED. -/
+-/
+#guard_msgs in
+#lint only unusedPhysicsHyp in PhysProof
+#lint only unusedPhysicsDataBinder in PhysProof
+assert_axiom_retired "a"
+assert_axiom_retired "b"
+assert_axiom_retired "a"
+`,
+  'physproof/PhysProof/Validation/PermanentSorryRegistry.lean': '/-! Registry — Open problems. -/\nmeta def permanentSorryModules : List Lean.Name := [\n  `PhysProof.Stone,\n  `PhysProof.Nd.A,\n  `PhysProof.Nd.B\n]\n',
+  'physproof/PhysProof/Axioms/AxiomLists.lean': `/-! Axioms — Lists. -/
+def mathlibDebtItems : List String := ["a", "b", "c"]
+def retiredMathlibDebtItems : List String := ["c"]
+def frontierResearchItems : List String := ["d", "e", "f", "g"]
+def retiredFrontierResearchItems : List String := ["g"]
+def unlistedLiveAxiomItems : List String := ["h"]
+`,
+  'physproof/PhysProof/Targets/NeuralControl/DuffingCert/Assembly.lean': '/-! Assembly — Cells. -/\ntheorem duffing_cert_leaf_count : cells.length = 88 := by decide\n',
+  'physproof/vendor/lib/A.lean': '-- sorry, no axiom\naxiom one : True\naxiom two : True\ntheorem x : True := sorry\n',
+  'physproof/vendor/lib/B.lean': 'def b := `sorry\ntheorem x : True := sorry\ntheorem y : True := by sorry\n',
+  'physproof/TRUST.md': contract(
+    ['forbidden_escape_hatches', 'root_linters', 'unused_physics_hyp', 'vendored_axioms', 'vendored_sorrys', 'sorry_in_defs', 'permanent_sorry_registry_valid'],
+    { pinned_sha: 'old', toolchain: 'old', mathlib_rev: 'old', lean_files: 0, native_decide_files: 0, bv_decide_hits: 0, root_linters: 0, live_project_axioms: 0, retired_axioms: 0, permanent_sorry_modules: 0, physproof_closures: 0 }
+  ),
+
+  'system/lean-toolchain': 'leanprover/lean4:v9.8.7\n',
+  'system/isa/lakefile.toml': 'name = "PhysProofISA"\n',
+  'system/isa/A.lean': 'theorem a : True := by bv_decide\ntheorem b : True := by native_decide\nunsafe def c := 1\n',
+  'system/os/lakefile.toml': '[[require]]\nname = "PhysProofISA"\npath = "../isa"\n',
+  'system/silicon/lakefile.toml': '[[require]]\nname = "PhysProofISA"\npath = "../isa"\n',
+  'system/integration/lakefile.toml': '[[require]]\nname = "PhysProofOS"\npath = "../os"\n[[require]]\nname = "mathlib"\nscope = "leanprover-community"\n',
+  'system/silicon/PhysProofSoC/SiliconScopeLedger.lean': 'def claim := "boots all ROMs (31 interactive Wasm ROMs / 32 ledger ROMs / 33 QEMU boot images)"\ntheorem ledger_count_exact : v01Ledger.length = 34 := by decide\n',
+  'system/silicon/PhysProofSoC/Cmos0.lean': 'theorem a := h\nprivate theorem b := h\n-- a theorem\n',
+  'system/silicon/PhysProofSoC/CmosBridge.lean': 'theorem a := h\ntheorem b := h\ntheorem c := h\n',
+  'system/silicon/PhysProofSoC/CmosMutants0.lean': 'theorem mutantC1_a_killed : True := h\ntheorem mutantC2_b_killed\ntheorem mutantC2_c_killed (n : Nat) :\ntheorem helper := h\n',
+  'system/silicon/PhysProofSoC/Lrat0.lean': 'theorem mutantL1_a_killed :\n',
+  'system/.github/workflows/ci-os.yml': `          for rom in boot_a boot_b; do
+            qemu-system-riscv64 -kernel "build/\${rom}.elf"
+          for rom in boot_c; do
+          qemu-system-riscv64 -kernel "build/boot_a.elf"
+          qemu-system-riscv64 -kernel "build/boot_d.elf"
+`,
+  'system/metal/verifier.rs': items(45, () => 'code\n'),
+  // Like the real counter, this one says 0 if there is nothing to count.
+  'system/scripts/check_trust_surface.py': `def scan_metal_tcb_boundary(root):
+    crates = list((root / "metal").glob("*.rs"))
+    return len(crates), sum(len(p.read_text().split()) for p in crates), []
+`,
+  // The site knows no way to measure the last limit.
+  'system/TRUST.md': contract(
+    ['forbidden_escape_hatches', ['bv_decide_total', '<=', 400], 'silicon_scope_entries', 'hardware_mutants_killed', ['metal_tcb_verifier_sloc', '<', 46], 'a_limit_from_tomorrow'],
+    { pinned_sha: 'old', toolchain: 'old', bv_decide_hits: 0, qemu_roms: 0, verified_closures: 0 }
+  ),
+
+  'live/package.json': '{"version": "1.2.3"}',
+  'live/public/data/meta.json': '{"toolchain": "leanprover/lean4:v9.8.7", "trust_contracts": {"repos": {"system": {"live_actuals": {"lean_files": 999}}, "forge": {"live_actuals": {"docs_count": 999}}}}}',
+  'live/public/data/proofs.json': JSON.stringify({ proofs: PROOFS.map((key) => ({ key, gz_bytes: 1, raw_bytes: 2 })) }),
+  'live/public/data/lab.json': '{"proof": {"decls_checked": 3}}',
+  'live/public/data/lab-omnibus.json': '{}',
+  'live/public/data/citation-lock.json': '{}',
+  'live/public/data/soc.json': '{"mutant_kill_feed": {"killed_count": 41, "total_count": 42}}',
+  'live/public/data/lean-os.json': '{"roms": {"a": {}, "b": {}, "c": {}}}',
+  'live/public/docs_data.js': "export const TRUST_CONTRACTS = [\n  { repo: 'live', path: 'TRUST.md' },\n];\nexport const PANEL_DOCS = {\n  a: [{ repo: 'live', path: 'docs/a.md' }, { repo: 'forge', path: 'docs/b.md' }],\n  b: [{ repo: 'live', path: 'docs/A.md' }],\n};\n",
+  'live/public/glossary_data.js': `export const GLOSSARY_ENTRIES = [\n${items(5, (i) => `  G('t${i}', {}),\n`)}];\n`,
+  'live/public/index.html': '<script type="application/ld+json">{}</script>\n<script src="/a.js"></script>\n<script>one()</script>\n<script type="module">two()</script>\n',
+  'live/public/a.wasm': 'a',
+  'live/public/b.wasm': 'b',
+  'live/src/edge.wasm': 'c',
+  'live/src/agent_interop.ts': `export const MCP_TOOLS = [\n${items(6, (i) => `  {\n    name: 'physproof_t${i}',\n  },\n`)}] as const;\nexport const MCP_RESOURCES = [\n${items(7, (i) => `  { uri: 'physproof://r${i}' },\n`)}] as const;\n`,
+  'live/src/source_registry.ts': `export const SOURCE_REPO_SPECS = [\n${items(8, (i) => `  {\n    id: 'r${i}',\n  },\n`)}];\n`,
+  'live/notes.txt': 'written in C:\\Users\\somebody\\notes and C:\\Users\\nobody\\notes',
+  'live/crates/physproof-kernel/Cargo.lock': '[[package]]\nname = "nanoda_lib"\nversion = "5.6.7"\n',
+  'live/tests/universal_source_links_glossary.test.mjs': 'ok(appJs.length <= 1_001, "");\nok(appCss.length <= 1_002, "");\nok(tipsBytes.length <= 1_003, "");\n',
+  'live/tests/trust_proxy_docs_glossary.test.mjs': 'ok(matchBr11 <= 1004, "");\n',
+  'live/TRUST.md': contract(
+    ['forbidden_escape_hatches', 'mcp_tools', 'privacy_scan_findings', 'cold_boot_inline_scripts'],
+    { pinned_sha: 'old', nanoda_lib_version: 'old', wasm_cores: 0, docs_indexed: 0, app_js_cap_bytes: 0, app_css_cap_bytes: 0, tips_wasm_cap_bytes: 0, glossary_match_br11_cap_bytes: 0 }
+  ),
+
+  'forge/pyproject.toml': '[project]\nrequires-python = ">=9.8"\ndependencies = []\n',
+  'forge/forge/sim_ledger.py': 'KERNEL_AUTHORITY: int = 7\n',
+  'forge/guards/guard_mutation.py': '\ufeffclass GuardMutant(Base): pass\nMUTANTS = [\n    GuardMutant("a"),\n    GuardMutant("b"),\n]\n',
+  'forge/campaigns/nightly_orchestrator.py': 'AUTONOMOUS_RSI_DEFAULT_ENABLED: bool = True\n',
+  // This loader refuses the planted error, but for another reason, so it has not recognised it.
+  'forge/campaigns/c4_jax_cosmology.py': 'def make_planted_desi_z233_transpose_mutant(): return []\ndef load_typed_desi_bao_vector(rows): raise ValueError("c4_bao_length_mismatch")\n',
+  'forge/docs/a.md': 'a',
+  'forge/docs/research/b.md': 'b',
+  'forge/TRUST.md': contract(['kernel_authority', 'guard_mutants_killed', 'copyleft_runtime_deps'], { pinned_sha: 'old', core_runtime: 'old', guard_mutants_killed: 0, planted_z233_transpose_mutant_rejected: 'old', duffing_certified_cells: 0 }),
+};
+
+/** Runs a copy of the site's scripts in the made-up physproof-live, so that they also find its files there. */
+async function siteDataOf(t, changes = {}, ...options) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pp-extract-'));
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  const dir = path.join(tmp, 'dist'); // the privacy scan skips folders of this name, but only inside a checkout
+  const heads = writeRepos(dir, { ...SITE_FILES, ...changes });
+  fs.cpSync(path.join(ROOT, 'scripts'), path.join(dir, 'live/scripts'), { recursive: true, filter: (name) => !name.includes('__pycache__') });
+  const hygiene = path.join(dir, 'live/scripts/check_lean_hygiene.py');
+  const noLimits = 'NATIVE_DECIDE_PINNED_COUNTS: dict[str, int] = {}';
+  fs.writeFileSync(hygiene, fs.readFileSync(hygiene, 'utf8').replace(noLimits, 'NATIVE_DECIDE_PINNED_COUNTS = {"PhysProof/Nd/A.lean": 2, "PhysProof/Nd/B.lean": 7}'));
+  const repos = ['physproof', 'system', 'forge'].flatMap((repo) => [`--${repo}-dir`, path.join(dir, repo)]);
+  const { ok, text } = await run(path.join(dir, 'live/scripts/extract_physproof.py'), ...repos, '--out-dir', path.join(dir, 'out'), ...options);
+  const meta = path.join(dir, 'out/meta.json');
+  const contractOf = (repo) => fs.readFileSync(path.join(dir, repo, 'TRUST.md'), 'utf8');
+  return { ok, text, heads, meta: fs.existsSync(meta) && JSON.parse(fs.readFileSync(meta, 'utf8')), metaFile: meta, contractOf };
+}
+
+const actualsOf = (meta) => Object.fromEntries(Object.entries(meta.trust_contracts.repos).map(([repo, { live_actuals }]) => [repo, live_actuals]));
+
+const ACTUALS = {
+  physproof: {
+    lean_files: 11, audited_decls: 4321, unused_physics_hyp: 21, forbidden_escape_hatches: 2, native_decide_hits: 4, native_decide_ceiling: 9,
+    bv_decide_total: 1, root_linters: 5, vendored_axioms: 2, vendored_sorrys: 3, physproof_closures: 3, quantum_info_cleanroom_files: 2,
+  },
+  system: {
+    lean_files: 6, forbidden_escape_hatches: 1, native_decide_hits: 1, native_decide_ceiling: 1, bv_decide_total: 1, silicon_scope_entries: 34,
+    hardware_mutants_killed: 43, rtl_mutants_killed: 41, cmos_mutants_killed: 2, cmos0_theorems: 2, cmos_mutants_theorems: 4,
+    cmos_bridge_theorems: 3, system_closures: 3, verified_closures: 6, zero_mathlib_core: false, metal_tcb_verifier_sloc: 45, wasm_roms: 3, ledger_roms: 32,
+    qemu_roms: 4,
+  },
+  live: {
+    forbidden_escape_hatches: 3, verified_closures: 6, wasm_cores: 3, allowlisted_source_repos: 8, mcp_tools: 6, mcp_resources: 7,
+    docs_indexed: 3, glossary_terms: 5, privacy_scan_findings: 2, cold_boot_inline_scripts: 2,
+  },
+  forge: {
+    kernel_authority: 7, guard_mutants_killed: 2, planted_z233_transpose_mutant_rejected: false, autonomous_rsi_default_enabled: true,
+    copyleft_runtime_deps: 0, docs_count: 2,
+  },
+};
+
+test('extract_physproof.py: every figure about the four repositories is counted in their files', async (t) => {
+  const { ok, text, meta } = await siteDataOf(t);
+  assert.ok(ok, text);
+  assert.deepEqual(actualsOf(meta), ACTUALS);
+  assert.equal(meta.stats.native_decide_modules, 2, 'a module that only names the tactic does not use it');
+
+  const aboveZero = (counts) => Object.fromEntries(Object.entries(counts).filter(([key, value]) => value !== 0 && key !== 'trust_url'));
+  assert.deepEqual(aboveZero(meta.trust_surface.physproof), {
+    lean_files: 11, extern: 1, bv_decide: 1, forbidden_total: 2, native_decide_hits: 4, native_decide_files: 2, native_decide_ceiling: 9,
+    unused_physics_hyp: 21, audited_decls: 4321,
+  });
+  assert.deepEqual(aboveZero(meta.trust_surface.system), {
+    scanned: true, lean_files: 6, unsafe: 1, bv_decide: 1, bv_decide_ceiling: 400, forbidden_total: 1, native_decide_hits: 1, native_decide_files: 1,
+    zero_mathlib_core: false,
+  });
+});
+
+test('extract_physproof.py: a figure without its source is left out, and Gate 15 says so', async (t) => {
+  const gone = (...names) => Object.fromEntries(Object.keys(SITE_FILES).filter((name) => names.some((start) => name.startsWith(start))).map((name) => [name, null]));
+  const without = (name, text) => ({ [name]: SITE_FILES[name].replaceAll(text, '') });
+  const SILICON = 'system/silicon/PhysProofSoC';
+  const cases = [
+    [without('physproof/PhysProof/Validation/RootGates.lean', '#lint only'), 'physproof', 'root_linters'],
+    [without('physproof/PhysProof/Validation/RootGates.lean', 'Found'), 'physproof', 'audited_decls', 'unused_physics_hyp'],
+    [gone('physproof/vendor/'), 'physproof', 'vendored_axioms', 'vendored_sorrys'],
+    [gone('physproof/PhysProof/QuantumInfo/'), 'physproof', 'quantum_info_cleanroom_files'],
+    [without(`${SILICON}/SiliconScopeLedger.lean`, 'ledger_count_exact'), 'system', 'silicon_scope_entries'],
+    [without(`${SILICON}/SiliconScopeLedger.lean`, ' ledger ROMs'), 'system', 'ledger_roms'],
+    [gone('live/public/data/soc.json'), 'system', 'hardware_mutants_killed', 'rtl_mutants_killed'],
+    [{ 'live/public/data/soc.json': '{}' }, 'system', 'hardware_mutants_killed', 'rtl_mutants_killed'],
+    [without(`${SILICON}/CmosMutants0.lean`, '_killed'), 'system', 'hardware_mutants_killed', 'cmos_mutants_killed'],
+    [gone(`${SILICON}/Cmos0.lean`), 'system', 'cmos0_theorems'],
+    [gone(`${SILICON}/CmosBridge.lean`), 'system', 'cmos_bridge_theorems'],
+    [gone('system/isa/lakefile.toml'), 'system', 'zero_mathlib_core'],
+    [gone('system/metal/'), 'system', 'metal_tcb_verifier_sloc'],
+    [gone('system/scripts/'), 'system', 'metal_tcb_verifier_sloc'],
+    [gone('live/public/data/lean-os.json'), 'system', 'wasm_roms'],
+    [gone('system/.github/'), 'system', 'qemu_roms'],
+    [gone('live/src/source_registry.ts'), 'live', 'allowlisted_source_repos'],
+    [gone('live/public/index.html'), 'live', 'cold_boot_inline_scripts'],
+    [gone('forge/forge/'), 'forge', 'kernel_authority'],
+    [without('forge/guards/guard_mutation.py', 'GuardMutant("'), 'forge', 'guard_mutants_killed'],
+    [gone('forge/campaigns/c4_jax_cosmology.py'), 'forge', 'planted_z233_transpose_mutant_rejected'],
+    [gone('forge/campaigns/nightly_orchestrator.py'), 'forge', 'autonomous_rsi_default_enabled'],
+    [{ 'forge/pyproject.toml': '[project]\ndependencies = ["unknown-licence"]\n' }, 'forge', 'copyleft_runtime_deps'],
+    [gone('forge/docs/'), 'forge', 'docs_count'],
+  ];
+  await forEach(cases, async ([changes, repo, ...lost]) => {
+    const { ok, text, meta, metaFile } = await siteDataOf(t, changes);
+    assert.ok(ok, text);
+    const expected = structuredClone(ACTUALS);
+    for (const name of lost) delete expected[repo][name];
+    for (const name of ['physproof', 'system']) expected[name].lean_files = meta.trust_contracts.repos[name].live_actuals.lean_files;
+    assert.deepEqual(actualsOf(meta), expected, `without ${lost}`);
+
+    const limits = meta.trust_contracts.repos[repo].ratchets.map(({ key }) => key);
+    const gate = 'import json, sys; sys.path.insert(0, sys.argv[1]); import gate15_trust_parity as g; print("\\n".join(g.verify_trust_contracts_dict(json.load(open(sys.argv[2]))["trust_contracts"], {})))';
+    const report = execFileSync('python3', ['-B', '-c', gate, path.join(ROOT, 'scripts'), metaFile], { encoding: 'utf8' });
+    assert.deepEqual(
+      [...report.matchAll(/(\w+\.\w+) was not measured/g)].map(([, name]) => name),
+      limits.filter((key) => lost.includes(key)).map((key) => `${repo}.${key}`)
+    );
+  });
+
+  // Without a whole repository there is no contract for it and no scan, and nothing comes from the previous meta.json.
+  const { system, forge, ...others } = structuredClone(ACTUALS);
+  delete others.live.forbidden_escape_hatches;
+  const { ok, text, meta } = await siteDataOf(t, gone('system/', 'forge/'));
+  assert.ok(ok, text);
+  assert.deepEqual(actualsOf(meta), others);
+  assert.deepEqual(Object.keys(meta.trust_surface.system), ['scanned', 'trust_url']);
+  assert.equal(meta.trust_surface.system.scanned, false);
+});
+
+test('extract_physproof.py --stamp-trust: only the values in the tables change, and all of them or none', async (t) => {
+  const { ok, text, heads, contractOf } = await siteDataOf(t, {}, '--stamp-trust');
+  assert.ok(ok, text);
+  const toolchain = 'leanprover/lean4:v9.8.7';
+  const stamped = {
+    physproof: {
+      pinned_sha: heads.physproof, toolchain, mathlib_rev: 'feedbeef', lean_files: 11, native_decide_files: 2, bv_decide_hits: 1, root_linters: 5,
+      live_project_axioms: 6, retired_axioms: 2, permanent_sorry_modules: 3, physproof_closures: 3,
+    },
+    system: { pinned_sha: heads.system, toolchain, bv_decide_hits: 1, qemu_roms: 4, verified_closures: 6 },
+    live: {
+      pinned_sha: heads.live, nanoda_lib_version: '5.6.7', wasm_cores: 3, docs_indexed: 3, app_js_cap_bytes: 1001, app_css_cap_bytes: 1002,
+      tips_wasm_cap_bytes: 1003, glossary_match_br11_cap_bytes: 1004,
+    },
+    forge: {
+      pinned_sha: heads.forge, core_runtime: 'Python >= 9.8 stdlib (0 third-party deps)', guard_mutants_killed: 2,
+      planted_z233_transpose_mutant_rejected: false, duffing_certified_cells: 88,
+    },
+  };
+  for (const [repo, pins] of Object.entries(stamped)) {
+    const before = SITE_FILES[`${repo}/TRUST.md`];
+    const limits = before.slice(0, before.indexOf('| Pin Key'));
+    const table = contract([], pins, (value) => `\`${value}/${value}\` killed, \`3\` \`PhysProof\` + \`3\` \`system\``);
+    assert.equal(contractOf(repo), limits + table.split(/(?=\| Pin Key)/)[1], repo);
+  }
+
+  const unknown = SITE_FILES['forge/TRUST.md'].replace('core_runtime', 'typed_by_hand');
+  const refused = await siteDataOf(t, { 'forge/TRUST.md': unknown }, '--stamp-trust');
+  assert.ok(!refused.ok);
+  assert.match(refused.text, /No TRUST\.md was changed: nothing measures the pin typed_by_hand of forge/);
+  for (const repo of ['physproof', 'system', 'live']) assert.equal(refused.contractOf(repo), SITE_FILES[`${repo}/TRUST.md`]);
+});
+
+test('extract_physproof.py --arena-report: the certificate gets the counts of the report, or the report is refused', async (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pp-arena-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const report = { checker: 'con-leche --slow', accepted: 31, total: 47, declined: 11, rejected_or_err: 5, elapsed_s: 2.5 };
+  const extractWith = (name, text) => {
+    fs.writeFileSync(path.join(dir, name), text);
+    return siteDataOf(t, {}, '--arena-report', path.join(dir, name));
+  };
+
+  const { ok, text, metaFile } = await extractWith('complete.json', JSON.stringify(report));
+  assert.ok(ok, text);
+  const certificate = JSON.parse(fs.readFileSync(path.join(path.dirname(metaFile), 'epistemic_manifest.json'), 'utf8'));
+  const { report_sha256, ...result } = certificate.predicate.epistemic.arena_quorum.con_leche_verified;
+  assert.deepEqual(result, { checker: 'con-leche --slow', pass: 31, total: 47, declined: 11, rejected_or_err: 5, elapsed_s: 2.5 });
+  assert.match(report_sha256, /^[0-9a-f]{64}$/);
+
+  const incomplete = ['checker', 'accepted', 'total', 'declined', 'rejected_or_err'].map((key) => [key, JSON.stringify({ ...report, [key]: undefined })]);
+  await forEach([...incomplete, ['Expecting value', 'not JSON']], async ([reason, content]) => {
+    const refused = await extractWith(`without ${reason}.json`, content);
+    assert.ok(!refused.ok && !refused.meta, reason);
+    assert.ok(refused.text.includes(`--arena-report without ${reason}.json can't be used`) && refused.text.includes(reason), refused.text);
   });
 });

@@ -126,19 +126,19 @@ export function evaluateTrustContractHud(content, liveMeta = null, liveProofMap 
       const ln = rawLine.trim();
       if (!ln || /^\|[\s:|-]+\|$/.test(ln)) continue;
       // 3-column TRUST-SCHEMA-v1 Markdown table: | `key` | `==` | `0` | ... |
-      const mTbl3 = ln.match(/^\|\s*`?([a-z0-9_]+)`?\s*\|\s*`?(==|<=|>=)`?\s*\|\s*`?([^`|]+?)`?\s*\|/i);
+      const mTbl3 = ln.match(/^\|\s*`?([a-z0-9_]+)`?\s*\|\s*`?(==|<=|>=|<)`?\s*\|\s*`?([^`|]+?)`?\s*\|/i);
       if (mTbl3) {
         ratchets.push({ key: mTbl3[1].toLowerCase(), op: mTbl3[2], limit: parseRatchetVal(mTbl3[3]) });
         continue;
       }
       // 2-column Markdown table: | `key` | `== 0` | ... |
-      const mTbl2 = ln.match(/^\|\s*`?([a-z0-9_]+)`?\s*\|\s*`?(==|<=|>=)\s*([^`|]+?)`?\s*\|/i);
+      const mTbl2 = ln.match(/^\|\s*`?([a-z0-9_]+)`?\s*\|\s*`?(==|<=|>=|<)\s*([^`|]+?)`?\s*\|/i);
       if (mTbl2) {
         ratchets.push({ key: mTbl2[1].toLowerCase(), op: mTbl2[2], limit: parseRatchetVal(mTbl2[3]) });
         continue;
       }
       // Key-value line: key: == 0
-      const mKv = ln.match(/^([a-z0-9_]+)\s*:\s*(==|<=|>=)\s*([^\s#]+)\s*$/i);
+      const mKv = ln.match(/^([a-z0-9_]+)\s*:\s*(==|<=|>=|<)\s*([^\s#]+)\s*$/i);
       if (mKv) ratchets.push({ key: mKv[1].toLowerCase(), op: mKv[2], limit: parseRatchetVal(mKv[3]) });
     }
   }
@@ -232,6 +232,7 @@ export function evaluateTrustContractHud(content, liveMeta = null, liveProofMap 
     const ok =
       r.op === '==' ? String(obs) === String(r.limit) :
       r.op === '<=' ? Number(obs) <= Number(r.limit) :
+      r.op === '<' ? Number(obs) < Number(r.limit) :
       Number(obs) >= Number(r.limit);
     if (!ok) breached.push({ ...r, observed: obs });
   }
@@ -257,7 +258,7 @@ export function evaluateTrustContractHud(content, liveMeta = null, liveProofMap 
 
   const summary = state === 'RAT_FAIL'
     ? `${breached.length} breach (${breached.map((b) => `${b.key}=${b.observed} vs ${b.op}${b.limit}`).join(', ')})`
-    : `${ratchets.length} Tier-A ratchets (${checked > 0 ? `${checked}/${checked} live` : 'schema pinned'})${isAhead ? ` · R2 ahead of pin ${pinnedSha.slice(0, 7)}` : ''}`;
+    : `${ratchets.length} Tier-A ratchets (${checked > 0 ? `${checked}/${ratchets.length} live` : 'schema pinned'})${isAhead ? ` · R2 ahead of pin ${pinnedSha.slice(0, 7)}` : ''}`;
 
   return {
     isTrustContract: Boolean(mRat || mPins),

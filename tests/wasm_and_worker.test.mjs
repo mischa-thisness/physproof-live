@@ -5677,7 +5677,6 @@ test('v0.18.42 live header-stat refresh, noise-free fold carets & standalone CI 
   const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
   const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
   const telSrc = fs.readFileSync(path.join(ROOT, 'public', 'telemetry.js'), 'utf8');
-  const extractPy = fs.readFileSync(path.join(ROOT, 'scripts', 'extract_physproof.py'), 'utf8');
   const verifyPy = fs.readFileSync(path.join(ROOT, 'scripts', 'verify_dossiers.py'), 'utf8');
   const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
 
@@ -5692,8 +5691,8 @@ test('v0.18.42 live header-stat refresh, noise-free fold carets & standalone CI 
   assert.ok(appSrc.includes('const mountCorpusBin =') && appSrc.includes('while (areaSelect.options.length > 1) areaSelect.remove(1)') && appSrc.includes('watchAreasEl.replaceChildren(wFrag)'));
   assert.ok(appSrc.length <= 132000 && cssSrc.length <= 160000);
 
-  // 3. Standalone CI sync-corpus Gate 15 fallback (absent forge/quantuminfo & _fresh/proofs.json)
-  assert.ok(extractPy.includes('elif key in prev_repos:') && verifyPy.includes('g15_proofs_p = REPO_ROOT / "public" / "data" / "proofs.json"'));
+  // 3. A sync writes no _fresh/proofs.json, so Gate 15 reads the released one
+  assert.ok(verifyPy.includes('g15_proofs_p = REPO_ROOT / "public" / "data" / "proofs.json"'));
   assert.ok(/ASSET_REV = '\d+\.\d+\.\d+'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v\d+'/.test(workerSrc));
 });
 

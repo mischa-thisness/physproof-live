@@ -183,7 +183,7 @@ for (const [where, strip] of [['server', stripOnServer], ['browser', stripInBrow
 
 test('stats strip (browser): an unscanned physproof-system gives no counts', () => {
   const meta = released('meta.json');
-  meta.trust_surface.system.scanned = false; // extract_physproof.py then writes 0 for every count
+  meta.trust_surface.system = { scanned: false }; // what extract_physproof.py writes without physproof-system
   const strip = stripInBrowser(meta);
   assert.equal(strip['st-ratchet-pill'], '— FORBIDDEN HOOKS');
   assert.doesNotMatch(strip['st-sys-line'], /\d/);

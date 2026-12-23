@@ -11,8 +11,8 @@ read nor changed. It also verifies the pinned proofs the way PhysProof's own CI 
   npm run check:sync -- --install-hook     run the check before every PhysProof push to GitHub main
 
 A pass is remembered for that exact set of commits, so the hook lets a push that was already checked through at once.
-Not covered: the job's last step, `npm run verify` on the fresh data, the physproof-forge files the job reads for its
-trust contract and the site's certificate, and `formalization.yaml` when `check-jsonschema` is not installed.
+Not covered: the job's last step, `npm run verify` on the fresh data, and `formalization.yaml` when `check-jsonschema` is
+not installed.
 
 Exit codes: 0 the checks pass, 1 they fail, 2 the check could not run.
 """
@@ -111,9 +111,9 @@ def common_git_dir(repo: Path) -> Path:
     return Path(git(repo, "rev-parse", "--path-format=absolute", "--git-common-dir"))
 
 
-def snapshot(repo: Path, sha: str, dest: Path, *only: str) -> None:
+def snapshot(repo: Path, sha: str, dest: Path) -> None:
     git(repo, "clone", "-q", "--shared", "--no-checkout", "--no-tags", str(repo), str(dest))
-    git(dest, "checkout", "-q", *([sha, "--", *only] if only else ["--detach", sha]))
+    git(dest, "checkout", "-q", "--detach", sha)
 
 
 def touches_vendor(repo: Path, base: str | None, sha: str) -> bool:
@@ -171,14 +171,11 @@ def check(physproof: Path, live: Path, system: Path, forge: Path, ref: str, live
     pp_sha = commit_sha(physproof, ref)
     with ThreadPoolExecutor() as pool:
         list(pool.map(lambda r: git(r, "fetch", "-q", "origin", "main", timeout=60), (live, system, forge)))
-    live_sha, sys_sha = commit_sha(live, live_ref), commit_sha(system, "origin/main")
-    what = f"PhysProof {pp_sha[:8]} with physproof-live {live_sha[:8]} and physproof-system {sys_sha[:8]}"
-
-    forge_sha = commit_sha(forge, "origin/main")
-    guards = git(forge, "rev-parse", "--verify", f"{forge_sha}:guards")  # other physproof-forge changes keep a pass valid
+    live_sha, sys_sha, forge_sha = commit_sha(live, live_ref), commit_sha(system, "origin/main"), commit_sha(forge, "origin/main")
+    what = f"PhysProof {pp_sha[:8]} with physproof-live {live_sha[:8]}, physproof-system {sys_sha[:8]} and physproof-forge {forge_sha[:8]}"
 
     passes = common_git_dir(physproof) / "physproof-presync-passed"
-    key = f"{pp_sha} {live_sha} {sys_sha} {guards}"
+    key = f"{pp_sha} {live_sha} {sys_sha} {forge_sha}"
     known = passes.read_text(encoding="utf-8").splitlines() if passes.is_file() else []
     if key in known:
         say(f"already passed: {what}")
@@ -187,22 +184,23 @@ def check(physproof: Path, live: Path, system: Path, forge: Path, ref: str, live
     say(f"checking {what}, about 90 s")
     tmp = scratch_dir("physproof-presync-")
     try:
-        # The same layout as the job: both repositories inside the physproof-live checkout.
-        root, pp, sy = tmp / "live", tmp / "live" / "_physproof_src", tmp / "live" / "_physproof_system_src"
+        # The same layout as the job: the other repositories inside the physproof-live checkout.
+        root = tmp / "live"
+        pp, sy, fo = root / "_physproof_src", root / "_physproof_system_src", root / "_physproof_forge_src"
         snapshot(live, live_sha, root)
         snapshot(physproof, pp_sha, pp)
         snapshot(system, sys_sha, sy)
-        snapshot(forge, forge_sha, tmp / "forge", "guards")
+        snapshot(forge, forge_sha, fo)
         (root / "_fresh").mkdir()
         py = sys.executable or "python3"
         hygiene = [py, "scripts/check_lean_hygiene.py", "--physproof-dir", pp.name]
         if touches_vendor(physproof, base, pp_sha):
             hygiene.append("--vendor-audit")
-        extract = [py, "scripts/extract_physproof.py", "--physproof-dir", pp.name, "--system-dir", sy.name, "--out-dir", "_fresh",
-                   "--env-manifest-raw", "public/data/env-manifest.json", "--build-profile", "public/data/build-profile.json"]
+        extract = [py, "scripts/extract_physproof.py", "--physproof-dir", pp.name, "--system-dir", sy.name, "--forge-dir", fo.name,
+                   "--out-dir", "_fresh", "--env-manifest-raw", "public/data/env-manifest.json", "--build-profile", "public/data/build-profile.json"]
         verify = [py, "scripts/verify_dossiers.py", "--skip-hygiene", "--physproof-dir", pp.name, "--system-dir", sy.name,
                   "--env-manifest", "_fresh/env-manifest.json", "--citation-lock", f"{pp.name}/citation_lock.json"]
-        pins = [py, str(tmp / "forge" / "guards" / "rsi_guard.py"), "verify-pin", "--repo", pp.name, "--pins-dir", f"{pp.name}/{PINS_DIR}"]
+        pins = [py, f"{fo.name}/guards/rsi_guard.py", "verify-pin", "--repo", pp.name, "--pins-dir", f"{pp.name}/{PINS_DIR}"]
         stages = [("Lean hygiene", [hygiene]), ("dossiers and citation lock", [extract, verify]), (PINS_STAGE, [pins])]
         schema = shutil.which("check-jsonschema", path=ENV.get("PATH"))
         if schema:

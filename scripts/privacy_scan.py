@@ -55,11 +55,12 @@ PATTERNS: list[tuple[str, re.Pattern[str]]] = [
 ]
 
 
-def main() -> int:
+def scan(root: Path) -> tuple[int, list[str]]:
+    """`(files read, findings)`."""
     findings: list[str] = []
     scanned = 0
-    for p in ROOT.rglob("*"):
-        if any(part in SKIP_DIRS for part in p.parts):
+    for p in root.rglob("*"):
+        if any(part in SKIP_DIRS for part in p.relative_to(root).parts):
             continue
         if not p.is_file() or p.suffix.lower() in SKIP_EXTS:
             continue
@@ -70,12 +71,16 @@ def main() -> int:
             text = p.read_text(encoding="utf-8", errors="ignore")
         except OSError:
             continue
-        rel = p.relative_to(ROOT).as_posix()
+        rel = p.relative_to(root).as_posix()
         for label, rx in PATTERNS:
             for m in rx.finditer(text):
                 line_no = text.count("\n", 0, m.start()) + 1
                 findings.append(f"{rel}:{line_no}: [{label}] matched `{m.group(0)[:48]}`")
+    return scanned, findings
 
+
+def main() -> int:
+    scanned, findings = scan(ROOT)
     if findings:
         print("PRIVACY SCAN FAILED:", file=sys.stderr)
         for f in findings:

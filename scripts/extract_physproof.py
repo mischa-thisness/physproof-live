@@ -25,10 +25,17 @@ import os
 import re
 import struct
 import subprocess
+import sys
 import time
+import tomllib
 from collections import Counter
 from pathlib import Path
 from typing import Any
+
+import check_lean_hygiene as hyg
+import privacy_scan
+import sync_copy_counts
+from status_sources import SourceMissing, matches, proved_mutants, python_constant, read
 
 try:
     import yaml as _pyyaml  # type: ignore
@@ -107,7 +114,6 @@ AXIOM_RE = re.compile(
 )
 IMPORT_RE = re.compile(r"^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([A-Za-z0-9_.]+)", re.MULTILINE)
 SORRY_WORD_RE = re.compile(r"\bsorry\b")
-NATIVE_DECIDE_RE = re.compile(r"\bnative_decide\b")
 UNSAFE_WORD_RE = re.compile(r"\bunsafe\b")
 PURE_GUARD_RE = re.compile(r"\bassert_pure_kernel\b")
 # Fallback ONLY when PhysProof/Validation/PermanentSorryRegistry.lean does not yet exist.
@@ -1061,14 +1067,127 @@ def _scan_escape_hatches(files: list[Path], hyg: Any, repo_root: Path | None = N
     return counts, nd_hits, nd_files
 
 
+def uses_native_decide(code: str) -> bool:
+    """Whether the code calls the tactic. A quoted name, as in a check that looks for the tactic, doesn't count."""
+    return bool(hyg.NATIVE_DECIDE_RE.search(hyg.mask_backtick_names(code)))
+
+
+ARENA_KEYS = ("nanoda_lib_hardened", "con_ron_verified", "con_leche_verified")
+
+
+def checker_results(report: Path) -> dict[str, Any]:
+    """The results in an --arena-report, by checker. A report without one of its counts is refused, not completed."""
+    try:
+        data = json.loads(read(report))
+        if "con_ron_verified" in data or "con_leche_verified" in data:
+            return {key: data[key] for key in ARENA_KEYS if isinstance(data.get(key), dict)}
+        return {
+            "con_leche_verified" if "con-leche" in data["checker"] else "con_ron_verified": {
+                "checker": data["checker"],
+                "pass": int(data["accepted"]),
+                **{count: int(data[count]) for count in ("total", "declined", "rejected_or_err")},
+                "elapsed_s": data.get("elapsed_s"),
+                "report_sha256": hashlib.sha256(report.read_bytes()).hexdigest(),
+            }
+        }
+    except (SourceMissing, ValueError, KeyError, TypeError) as err:
+        raise SystemExit(f"--arena-report {report.name} can't be used ({type(err).__name__}: {err})") from None
+
+
+def _measured(repo: str, readings: dict[str, Any]) -> dict[str, Any]:
+    """The values that this run could read. The others are left out, never filled in, and Gate 15 reports them."""
+    values = {}
+    for name, reading in readings.items():
+        try:
+            value = reading() if callable(reading) else reading
+        except (SourceMissing, KeyError) as err:
+            print(f"Not measured: {repo} {name} ({type(err).__name__}: {err})")
+            continue
+        if value is not None:
+            values[name] = value
+    return values
+
+
+def _count_files(folder: Path, pattern: str) -> int:
+    if not folder.is_dir():
+        raise SourceMissing(f"the folder {folder.name} is missing")
+    return sum(1 for _ in folder.rglob(pattern))
+
+
+def _count_vendored(repo: Path, word: str, pattern: re.Pattern[str]) -> int:
+    """How often `pattern` occurs in vendored code. Only a file that contains `word` needs the slow lexer."""
+    files = [p for p in (repo / "vendor").rglob("*.lean") if ".lake" not in p.parts]
+    if not files:
+        raise SourceMissing("there is no vendored code")
+    sources = (p.read_text(encoding="utf-8", errors="replace") for p in files)
+    return sum(len(pattern.findall(hyg.mask_backtick_names(hyg.lex_lean(src)[1]))) for src in sources if word in src)
+
+
+def _lean_strings(path: Path, name: str) -> set[str]:
+    """The entries of `def <name> : List String := [...]`."""
+    return set(re.findall(r'"([^"]+)"', matches(path, rf"^def {name} : List String :=\s*\[([^\]]*)\]")[0]))
+
+
+CORE_PACKAGES = ("isa", "os", "silicon", "integration")
+
+
+def _core_without_mathlib(system_dir: Path) -> bool:
+    """Whether the four core packages need nothing but each other, so that Mathlib can't come in."""
+    needed = [
+        package
+        for name in CORE_PACKAGES
+        for package in tomllib.loads(read(system_dir / name / "lakefile.toml")).get("require", [])
+    ]
+    return all(Path(package.get("path", "")).name in CORE_PACKAGES for package in needed)
+
+
+def _forge_dependencies(forge_dir: Path) -> list[str]:
+    return tomllib.loads(read(forge_dir / "pyproject.toml"))["project"]["dependencies"]
+
+
+def _copyleft_dependencies(forge_dir: Path) -> int:
+    """The forge needs no package at runtime, so none can be copyleft. If it ever does, somebody has to read a licence."""
+    needed = _forge_dependencies(forge_dir)
+    if needed:
+        raise SourceMissing(f"nobody has checked the licence of {', '.join(needed)}")
+    return 0
+
+
+PLANTED_SWAP = """
+from campaigns.c4_jax_cosmology import load_typed_desi_bao_vector, make_planted_desi_z233_transpose_mutant
+try:
+    load_typed_desi_bao_vector(make_planted_desi_z233_transpose_mutant())
+except ValueError as err:
+    print(err)
+"""
+
+
+VERIFIER_LINES = """
+import sys
+from pathlib import Path
+sys.path.insert(0, "scripts")
+from check_trust_surface import scan_metal_tcb_boundary
+crates, lines, _ = scan_metal_tcb_boundary(Path("."))
+if not crates:
+    sys.exit("metal/ has no crates")
+print(lines)
+"""
+
+
+def _run_inside(repo: Path, program: str) -> str:
+    """What a short Python program prints that uses the repository's own code."""
+    run = subprocess.run([sys.executable, "-B", "-c", program], cwd=repo, capture_output=True, text=True)
+    if run.returncode:
+        raise SourceMissing(f"the code of {repo.name} did not run ({run.stderr.strip()[-200:]})")
+    return run.stdout
+
+
+def _planted_swap_rejected(forge_dir: Path) -> bool:
+    """Gives the forge's loader measurements with two values swapped. It has to refuse them for exactly that reason."""
+    return "c4_desi_lya_dh_dm_transpose_detected" in _run_inside(forge_dir, PLANTED_SWAP)
+
+
 def compute_trust_surface(repo: Path, system_dir: Path | None) -> dict[str, Any]:
-    import sys
-
-    scripts_dir = str(Path(__file__).resolve().parent)
-    if scripts_dir not in sys.path:
-        sys.path.insert(0, scripts_dir)
-    import check_lean_hygiene as hyg  # type: ignore
-
     pp_files = sorted((repo / "PhysProof").rglob("*.lean"))
     root_pp = repo / "PhysProof.lean"
     if root_pp.is_file():
@@ -1101,19 +1220,9 @@ def compute_trust_surface(repo: Path, system_dir: Path | None) -> dict[str, Any]
         "trust_url": "https://github.com/mischa-thisness/PhysProof/blob/main/TRUST.md",
     }
 
+    # Without a scan there are no counts: a 0 here would say that somebody looked.
     sys_surface: dict[str, Any] = {
         "scanned": False,
-        "lean_files": 0,
-        "implemented_by": 0,
-        "csimp": 0,
-        "extern": 0,
-        "skip_kernel_tc": 0,
-        "trusted_arith": 0,
-        "unsafe": 0,
-        "forbidden_total": 0,
-        "native_decide_hits": 0,
-        "native_decide_files": 0,
-        "zero_mathlib_core": True,
         "trust_url": "https://github.com/mischa-thisness/physproof-system/blob/main/TRUST.md",
     }
     if system_dir and system_dir.is_dir():
@@ -1129,19 +1238,20 @@ def compute_trust_surface(repo: Path, system_dir: Path | None) -> dict[str, Any]
                 sys_files.append(fp)
         if sys_files:
             s_counts, s_nd_hits, s_nd_files = _scan_escape_hatches(sys_files, hyg)
-            # Track legacy bitvector helper `bv_decide` sites separately under a
-            # downward-only ceiling (<=8) matching `physproof-system/TRUST.md`,
-            # while keeping `PhysProof` strictly `bv_decide == 0`.
+            # `bv_decide` has a limit of its own in `physproof-system/TRUST.md`, so it is not part of the total.
             s_forb = sum(v for k, v in s_counts.items() if k != "bv_decide")
             sys_surface.update(
                 {
                     "scanned": True,
                     "lean_files": len(sys_files),
                     **s_counts,
-                    "bv_decide_ceiling": 8,
                     "forbidden_total": s_forb,
                     "native_decide_hits": s_nd_hits,
                     "native_decide_files": s_nd_files,
+                    **_measured("physproof-system", {
+                        "bv_decide_ceiling": lambda: int(matches(system_dir / "TRUST.md", r"^\| `bv_decide_total` \| `<=` \| `(\d+)`")[0]),
+                        "zero_mathlib_core": lambda: _core_without_mathlib(system_dir),
+                    }),
                 }
             )
 
@@ -1192,29 +1302,28 @@ def parse_trust_contract(path: Path) -> dict[str, Any]:
     }
 
 
-def stamp_trust_pins_in_file(path: Path, pin_rows: list[tuple[str, str, str]]) -> bool:
-    """Stamp ONLY the Tier-B TRUST-PINS fenced table. Never modifies Tier-A TRUST-RATCHETS."""
+def stamped_trust_pins(path: Path, readings: dict[str, Any], closures: str) -> str:
+    """The text of a TRUST.md with fresh values in its Tier-B TRUST-PINS table.
+
+    The table says which values it wants. Everything else stays as it is, above all the Tier-A limits. Only two counts
+    that a text repeats next to its value change with it: `9/9` killed, and which repository the closures come from.
+    """
     raw = path.read_text(encoding="utf-8").replace("\r\n", "\n")
-    m_r_before = TRUST_RATCHETS_RE.search(raw)
-    ratchet_before = m_r_before.group(0) if m_r_before else ""
-    m_p = TRUST_PINS_RE.search(raw)
-    if not m_p:
+    table = TRUST_PINS_RE.search(raw)
+    if not table:
         raise ValueError(f"{path}: missing <!-- BEGIN TRUST-PINS --> ... <!-- END TRUST-PINS --> block")
-    lines = [
-        "| Pin Key | Value | Primary Source |",
-        "| :--- | :--- | :--- |",
-    ]
-    for k, v, src in pin_rows:
-        lines.append(f"| `{k}` | `{v}` | {src} |")
-    replacement = f"{m_p.group(1)}\n" + "\n".join(lines) + f"\n{m_p.group(3)}"
-    updated = raw[: m_p.start()] + replacement + raw[m_p.end() :]
-    m_r_after = TRUST_RATCHETS_RE.search(updated)
-    ratchet_after = m_r_after.group(0) if m_r_after else ""
-    assert ratchet_before == ratchet_after, f"Constitutional Tier-A TRUST-RATCHETS mutated in {path}"
-    if updated != raw:
-        path.write_text(updated, encoding="utf-8", newline="\n")
-        return True
-    return False
+    lines = table.group(2).split("\n")
+    for i, line in enumerate(lines):
+        row = TRUST_PIN_ROW_RE.match(line)
+        if row:
+            value = _measured(path.parent.name, {row.group(1): readings.get(row.group(1))}).get(row.group(1))
+            if value is None:
+                raise SystemExit(f"No TRUST.md was changed: nothing measures the pin {row.group(1)} of {path.parent.name}")
+            text = str(value).lower() if isinstance(value, bool) else str(value)
+            source = re.sub(r"`\d+/\d+` killed", f"`{text}/{text}` killed", line[row.end(2) :])
+            source = re.sub(r"`\d+` `PhysProof` \+ `\d+` `system`", closures, source)
+            lines[i] = line[: row.start(2)] + text + source
+    return raw[: table.start(2)] + "\n".join(lines) + raw[table.end(2) :]
 
 
 def _git_head_sha(repo_dir: Path | None) -> str:
@@ -1234,6 +1343,9 @@ def _git_head_sha(repo_dir: Path | None) -> str:
     return ""
 
 
+SYSTEM_PROOFS = ("leanos_", "soc_", "system_", "cmos0_", "stage0_")
+
+
 def compute_trust_contracts(
     *,
     physproof_dir: Path,
@@ -1244,302 +1356,158 @@ def compute_trust_contracts(
     proofs_doc: dict[str, Any],
     stamp_trust: bool = False,
 ) -> dict[str, Any]:
-    """Read, optionally stamp Tier-B pins, and compile offline Gate-15 trust_contracts for all 4 active repos."""
+    """The TRUST.md contract of each repository, with the values that this run measured for it.
+
+    Two limits of PhysProof have no value here, because only a full Lean build can say whether they hold:
+    `sorry_in_defs` and `permanent_sorry_registry_valid`. The table in its TRUST.md names the Lean checks.
+    A limit that a repository adds has none either until it gets a reading below. The page counts it as not checked.
+    """
     proofs = proofs_doc.get("proofs") or []
-    sys_prefixes = ("leanos_", "soc_", "system_", "cmos0_", "stage0_")
-    sys_closures = sum(1 for p in proofs if str(p.get("key", "")).startswith(sys_prefixes))
-    pp_closures = sum(1 for p in proofs if not str(p.get("key", "")).startswith(sys_prefixes))
-    verified_closures = len(proofs)
+    system_closures = sum(1 for p in proofs if str(p.get("key", "")).startswith(SYSTEM_PROOFS))
+    counts = sync_copy_counts.load_truth(live_dir)
+    data = live_dir / "public" / "data"
+    pp, sy = trust_surface["physproof"], trust_surface["system"]
+    validation = physproof_dir / "PhysProof" / "Validation"
+    folders = {"physproof": physproof_dir, "live": live_dir}
 
-    pp_surf = trust_surface.get("physproof") or {}
-    sys_surf = trust_surface.get("system") or {}
-
-    # Measure live counts across available sibling repos
-    qi_cleanroom = len(list((physproof_dir / "PhysProof" / "QuantumInfo").rglob("*.lean"))) if (physproof_dir / "PhysProof" / "QuantumInfo").is_dir() else 15
-    root_linters = 9
-    rg_p = physproof_dir / "PhysProof" / "Validation" / "RootGates.lean"
-    if rg_p.is_file():
-        m_l = re.search(r"#lint only\s+([^\n]+?)\s+in\s+PhysProof", rg_p.read_text(encoding="utf-8", errors="replace"))
-        if m_l:
-            root_linters = len(m_l.group(1).split()) + 1  # +1 for unusedPhysicsHyp
-
-    soc_entries = 14
-    cmos0_thms = 111
-    cmos_mut_thms = 16
-    cmos_br_thms = 23
-    rtl_mutants = 11
-    cmos_mutants = 6
-    if system_dir and system_dir.is_dir():
-        ssl_p = system_dir / "silicon" / "PhysProofSoC" / "SiliconScopeLedger.lean"
-        if ssl_p.is_file():
-            m_sc = re.search(r"theorem\s+ledger_count_exact\s*:\s*v01Ledger\.length\s*=\s*(\d+)", ssl_p.read_text(encoding="utf-8", errors="replace"))
-            if m_sc:
-                soc_entries = int(m_sc.group(1))
-        for p_attr, var_name in [
-            (system_dir / "silicon" / "PhysProofSoC" / "Cmos0.lean", "c0"),
-            (system_dir / "silicon" / "PhysProofSoC" / "CmosMutants0.lean", "cm"),
-            (system_dir / "silicon" / "PhysProofSoC" / "CmosBridge.lean", "cb"),
-        ]:
-            if p_attr.is_file():
-                cnt = len(re.findall(r"^\s*(?:private\s+|protected\s+)?theorem\s+", p_attr.read_text(encoding="utf-8", errors="replace"), re.MULTILINE))
-                if var_name == "c0":
-                    cmos0_thms = cnt
-                elif var_name == "cm":
-                    cmos_mut_thms = cnt
-                elif var_name == "cb":
-                    cmos_br_thms = cnt
-        mut_dir = system_dir / "silicon" / "PhysProofSoC" / "Mutants"
-        if mut_dir.is_dir():
-            rtl_mutants = len(list(mut_dir.glob("Mutant*.lean")))
-
-    forge_mutants = 66
-    forge_docs = 11
-    if forge_dir and forge_dir.is_dir():
-        gm_p = forge_dir / "guards" / "guard_mutation.py"
-        if gm_p.is_file():
-            txt = gm_p.read_text(encoding="utf-8", errors="replace")
-            n_gm = len(re.findall(r"GuardMutant\(", txt)) - (1 if "class GuardMutant(" in txt else 0)
-            if n_gm > 0:
-                forge_mutants = n_gm
-        if (forge_dir / "docs").is_dir():
-            forge_docs = len(list((forge_dir / "docs").rglob("*.md")))
-
-    # Preserve baseline contracts for sibling repos not checked out in standalone CI (`sync-corpus`).
-    prev_repos: dict[str, Any] = {}
-    prev_meta_p = live_dir / "public" / "data" / "meta.json"
-    if prev_meta_p.is_file():
-        try:
-            prev_repos = (json.loads(prev_meta_p.read_text(encoding="utf-8")).get("trust_contracts") or {}).get("repos") or {}
-        except Exception:
-            prev_repos = {}
-
-    # Count docs/**/*.md across all 4 active repos (preserving committed baseline for absent CI siblings)
-    total_docs = 0
-    for d_root in (physproof_dir, system_dir, live_dir, forge_dir):
-        if d_root and (d_root / "docs").is_dir():
-            total_docs += len(list((d_root / "docs").rglob("*.md")))
-    if not forge_dir:
-        total_docs += int(((prev_repos.get("forge") or {}).get("live_actuals") or {}).get("docs_count") or forge_docs)
-
-    # Dynamically read mathlib_rev, live_project_axioms, retired_axioms, permanent_sorry_modules from PhysProof
-    mathlib_rev = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
-    mf_p = physproof_dir / "lake-manifest.json"
-    if mf_p.is_file():
-        try:
-            mf_doc = json.loads(mf_p.read_text(encoding="utf-8"))
-            for pkg in mf_doc.get("packages") or []:
-                if pkg.get("name") == "mathlib" and pkg.get("rev"):
-                    mathlib_rev = str(pkg["rev"])
-                    break
-        except Exception:
-            pass
-
-    def _parse_lean_str_list(txt: str, def_name: str) -> list[str]:
-        m_l = re.search(rf"def\s+{def_name}\s*:\s*List\s+String\s*:=\s*\[(.*?)\]", txt, re.DOTALL)
-        return re.findall(r'"([^"]+)"', m_l.group(1)) if m_l else []
-
-    live_project_axioms = 74
-    ax_p = physproof_dir / "PhysProof" / "Axioms" / "AxiomLists.lean"
-    if not ax_p.is_file():
-        ax_p = physproof_dir / "PhysProof" / "Axioms" / "LiveAxiomInventory.lean"
-    if ax_p.is_file():
-        ax_txt = ax_p.read_text(encoding="utf-8", errors="replace")
-        m_all = _parse_lean_str_list(ax_txt, "mathlibDebtItems")
-        m_ret = set(_parse_lean_str_list(ax_txt, "retiredMathlibDebtItems"))
-        f_all = _parse_lean_str_list(ax_txt, "frontierResearchItems")
-        f_ret = set(_parse_lean_str_list(ax_txt, "retiredFrontierResearchItems"))
-        u_all = _parse_lean_str_list(ax_txt, "unlistedLiveAxiomItems")
-        if m_all or f_all or u_all:
-            live_project_axioms = (
-                len([x for x in m_all if x not in m_ret])
-                + len([x for x in f_all if x not in f_ret])
-                + len(u_all)
-            )
-
-    retired_axioms = 49
-    if rg_p.is_file():
-        ret_hits = set(re.findall(r'assert_axiom_retired\s+"([^"]+)"', rg_p.read_text(encoding="utf-8", errors="replace")))
-        if ret_hits:
-            retired_axioms = len(ret_hits)
-
-    permanent_sorry_modules = 12
-    psr_p = physproof_dir / "PhysProof" / "Validation" / "PermanentSorryRegistry.lean"
-    if psr_p.is_file():
-        m_psr = re.search(
-            r"def\s+permanentSorryModules\s*:\s*List\s+Name\s*:=\s*\[(.*?)\]",
-            psr_p.read_text(encoding="utf-8", errors="replace"),
-            re.DOTALL,
-        )
-        if m_psr:
-            psr_hits = re.findall(r"`[A-Za-z0-9_.]+", m_psr.group(1))
-            if psr_hits:
-                permanent_sorry_modules = len(psr_hits)
-
-    # Dynamic Gate 15 counts (CNL-20261220-BC75 PR-3: zero hardcoded literals)
-    live_wasm_cores = len(list((live_dir / "public").glob("*.wasm"))) + (1 if (live_dir / "src" / "edge.wasm").is_file() else 0)
-    src_reg_path = live_dir / "src" / "source_registry.ts"
-    live_source_repos = 16
-    if src_reg_path.is_file():
-        sr_txt = src_reg_path.read_text(encoding="utf-8", errors="replace")
-        m_specs = re.search(r"export const SOURCE_REPO_SPECS.*?=\s*\[(.*?)\];", sr_txt, re.S)
-        if m_specs:
-            live_source_repos = len(re.findall(r"^\s+id:\s*'[^']+',", m_specs.group(1), re.M))
-
-    if stamp_trust:
-        if (physproof_dir / "TRUST.md").is_file():
-            stamp_trust_pins_in_file(
-                physproof_dir / "TRUST.md",
-                [
-                    ("pinned_sha", _git_head_sha(physproof_dir), "`PhysProof` `HEAD`"),
-                    ("toolchain", (physproof_dir / "lean-toolchain").read_text(encoding="utf-8").strip(), "`lean-toolchain`"),
-                    ("mathlib_rev", mathlib_rev, "`lake-manifest.json`"),
-                    ("lean_files", str(pp_surf.get("lean_files", 1773)), "`check_lean_hygiene.py` lexer scan"),
-                    ("audited_decls", str(pp_surf.get("audited_decls") or 66479), "`PhysProof/Validation/RootGates.lean`"),
-                    ("unused_physics_hyp", str(pp_surf.get("unused_physics_hyp") if pp_surf.get("unused_physics_hyp") is not None else 7), "`PhysProof/Validation/RootGates.lean`"),
-                    ("forbidden_escape_hatches", str(pp_surf.get("forbidden_total", 0)), "`check_lean_hygiene.py --vendor-audit`"),
-                    ("native_decide_hits", str(pp_surf.get("native_decide_hits", 0)), "`check_lean_hygiene.py` (`NATIVE_DECIDE_PINNED_COUNTS`)"),
-                    ("native_decide_files", str(pp_surf.get("native_decide_files", 0)), "`check_lean_hygiene.py` (`NATIVE_DECIDE_PINNED_COUNTS`)"),
-                    ("bv_decide_hits", str(pp_surf.get("bv_decide", 0)), "`check_lean_hygiene.py`"),
-                    ("root_linters", str(root_linters), "`PhysProof/Validation/RootGates.lean` (`8` zero-error + `1` pinned baseline)"),
-                    ("live_project_axioms", str(live_project_axioms), "`PhysProof/Axioms/LiveAxiomInventory.lean`"),
-                    ("retired_axioms", str(retired_axioms), "`PhysProof/Validation/RootGates.lean` (`assert_axiom_retired`)"),
-                    ("permanent_sorry_modules", str(permanent_sorry_modules), "`PhysProof/Validation/PermanentSorryRegistry.lean`"),
-                    ("quantum_info_cleanroom_files", str(qi_cleanroom), "`PhysProof/QuantumInfo/**/*.lean` (`CC0-1.0`, zero `sorry`)"),
-                    ("physproof_closures", str(pp_closures), "`physproof-live/public/data/proofs.json`"),
-                ],
-            )
-        if system_dir and (system_dir / "TRUST.md").is_file():
-            stamp_trust_pins_in_file(
-                system_dir / "TRUST.md",
-                [
-                    ("pinned_sha", _git_head_sha(system_dir), "`physproof-system` `HEAD`"),
-                    ("toolchain", (system_dir / "lean-toolchain").read_text(encoding="utf-8").strip(), "`lean-toolchain` (identical across root + 5 sub-packages)"),
-                    ("lean_files", str(sys_surf.get("lean_files", 48)), "`scripts/check_trust_surface.py`"),
-                    ("forbidden_escape_hatches", str(sys_surf.get("forbidden_total", 0)), "`scripts/check_trust_surface.py --self-test`"),
-                    ("native_decide_hits", str(sys_surf.get("native_decide_hits", 0)), "`scripts/check_trust_surface.py --self-test`"),
-                    ("bv_decide_hits", str(sys_surf.get("bv_decide", 0)), "All `8/8` legacy sites in `Rv64Isa.lean` + `BootProof.lean` permanently retired (`0` `Lean.ofReduceBool` / `0` `Lean.trustCompiler`)"),
-                    ("silicon_scope_entries", str(soc_entries), "`silicon/PhysProofSoC/SiliconScopeLedger.lean` (`SOC-001..SOC-014`)"),
-                    ("cmos0_theorems", str(cmos0_thms), "`silicon/PhysProofSoC/Cmos0.lean` (pure `CIC_0` `{}`)"),
-                    ("cmos_mutants_theorems", str(cmos_mut_thms), "`silicon/PhysProofSoC/CmosMutants0.lean` (`6/6` CMOS mutants killed)"),
-                    ("cmos_bridge_theorems", str(cmos_br_thms), "`silicon/PhysProofSoC/CmosBridge.lean` (`4` cross-layer refinement headlines)"),
-                    ("rtl_mutants_killed", str(rtl_mutants), "`silicon/PhysProofSoC/Mutants/Mutant01..Mutant11`"),
-                    ("cmos_mutants_killed", str(cmos_mutants), "`silicon/PhysProofSoC/CmosMutants0.lean`"),
-                    ("hardware_mutants_killed", str(rtl_mutants + cmos_mutants), "`11` RTL + `6` CMOS (`17/17` fail-closed)"),
-                    ("system_closures", str(sys_closures), "`scripts/export_proofs.py` (`6` `cmos0_*` + `14` `PhysProofOS` + `4` `PhysProofISA` + `14` `soc_*` + `1` `system_*`)"),
-                    ("verified_closures", str(verified_closures), f"Merged `proofs.json` (`{pp_closures}` `PhysProof` + `{sys_closures}` `system`)"),
-                    ("wasm_roms", "8", "Interactive browser `riscv.wasm` ROMs in `physproof-live/public/data/lean-os.json`"),
-                    ("ledger_roms", "10", "Boot ROM entries audited in `SiliconScopeLedger.lean` (`SOC-005`)"),
-                    ("qemu_roms", "11", "Full QEMU `virt` CI ELF64 boot images (incl. `boot_superopt_rom_splice.bin`)"),
-                ],
-            )
-        if (live_dir / "TRUST.md").is_file():
-            stamp_trust_pins_in_file(
-                live_dir / "TRUST.md",
-                [
-                    ("pinned_sha", _git_head_sha(live_dir), "`physproof-live` `HEAD`"),
-                    ("nanoda_lib_version", "0.4.33", "`public/kernel.wasm` (`ammkrn/nanoda_lib`)"),
-                    ("wasm_cores", str(live_wasm_cores), "`physproof`, `edge`, `ui`, `log`, `graph`, `riscv`, `soc`, `control`, `tips`, `kernel`, `stage0_lrat`, `metal-smt`, `metal-trace`, `noetheron`"),
-                    ("allowlisted_source_repos", str(live_source_repos), "`src/source_registry.ts` (`SOURCE_REPO_SPECS`)"),
-                    ("verified_closures", str(verified_closures), f"`public/data/proofs.json` (`{pp_closures}` `PhysProof` + `{sys_closures}` `system`)"),
-                    ("mcp_tools", "22", "`src/agent_interop.ts` & `public/webmcp.js`"),
-                    ("mcp_resources", "19", "`src/agent_interop.ts` (`+6` URI templates, `5` prompts, `completions/complete`)"),
-                    ("docs_indexed", str(total_docs), "`public/docs_data.js` (`100%` of 4-repo `docs/**/*.md` + `4` root `TRUST.md` + `NOTICE.md`)"),
-                    ("glossary_terms", "119", "`public/glossary_data.js` (`7` domain categories, acyclic DAG)"),
-                    ("app_js_cap_bytes", "132000", "`tests/universal_source_links_glossary.test.mjs`"),
-                    ("app_css_cap_bytes", "160000", "`tests/universal_source_links_glossary.test.mjs`"),
-                    ("tips_wasm_cap_bytes", "640000", "`tests/universal_source_links_glossary.test.mjs`"),
-                    ("glossary_match_br11_cap_bytes", "4000", "`CNL-20261215-64E6` Brotli-11 wire ceiling"),
-                ],
-            )
-        if forge_dir and (forge_dir / "TRUST.md").is_file():
-            stamp_trust_pins_in_file(
-                forge_dir / "TRUST.md",
-                [
-                    ("pinned_sha", _git_head_sha(forge_dir), "`physproof-forge` `HEAD`"),
-                    ("core_runtime", "Python >= 3.10 stdlib (0 third-party deps)", "`pyproject.toml`"),
-                    ("guard_mutants_killed", str(forge_mutants), f"`guards/guard_mutation.py` (`{forge_mutants}/{forge_mutants}` killed, incl. `zero_axiom`, `prelude` & `CC-BY-4.0` guards)"),
-                    ("planted_z233_transpose_mutant_rejected", "true", "`docs/research/W3_campaign_receipts.md`"),
-                    ("docs_count", str(forge_docs), "`physproof-forge/docs/**/*.md`"),
-                    ("duffing_certified_cells", "592", "`PP-0034` (`16` zero-Mathlib Lean 4 shards)"),
-                ],
-            )
-
-    actuals_map: dict[str, dict[str, Any]] = {
+    # Each value is one reading: a number that is already known, or a function that finds it in its source.
+    readings: dict[str, dict[str, Any]] = {
         "physproof": {
-            "lean_files": pp_surf.get("lean_files", 1706),
-            "audited_decls": pp_surf.get("audited_decls") or 66320,
-            "unused_physics_hyp": pp_surf.get("unused_physics_hyp") if pp_surf.get("unused_physics_hyp") is not None else 28,
-            "forbidden_escape_hatches": pp_surf.get("forbidden_total", 0),
-            "native_decide_hits": pp_surf.get("native_decide_hits", 24),
-            "native_decide_ceiling": pp_surf.get("native_decide_ceiling", 24),
-            "bv_decide_total": pp_surf.get("bv_decide", 0),
-            "root_linters": root_linters,
-            "sorry_in_defs": 0,
-            "vendored_axioms": 0,
-            "vendored_sorrys": 0,
-            "permanent_sorry_registry_valid": True,
-            "physproof_closures": pp_closures,
-            "quantum_info_cleanroom_files": qi_cleanroom,
-        },
-        "system": {
-            "lean_files": sys_surf.get("lean_files", 48),
-            "forbidden_escape_hatches": sys_surf.get("forbidden_total", 0),
-            "native_decide_hits": sys_surf.get("native_decide_hits", 0),
-            "native_decide_ceiling": sys_surf.get("native_decide_hits", 0),
-            "bv_decide_total": sys_surf.get("bv_decide", 8),
-            "silicon_scope_entries": soc_entries,
-            "hardware_mutants_killed": rtl_mutants + cmos_mutants,
-            "rtl_mutants_killed": rtl_mutants,
-            "cmos_mutants_killed": cmos_mutants,
-            "cmos0_theorems": cmos0_thms,
-            "cmos_mutants_theorems": cmos_mut_thms,
-            "cmos_bridge_theorems": cmos_br_thms,
-            "system_closures": sys_closures,
-            "verified_closures": verified_closures,
-            "zero_mathlib_core": True,
-            "wasm_roms": 8,
-            "ledger_roms": 10,
-            "qemu_roms": 11,
+            "lean_files": pp["lean_files"],
+            "audited_decls": pp["audited_decls"],
+            "unused_physics_hyp": pp["unused_physics_hyp"],
+            "forbidden_escape_hatches": pp["forbidden_total"],
+            "native_decide_hits": pp["native_decide_hits"],
+            "native_decide_ceiling": pp["native_decide_ceiling"],
+            "bv_decide_total": pp["bv_decide"],
+            "root_linters": lambda: len(set(" ".join(matches(validation / "RootGates.lean", r"^#lint only (.+?) in PhysProof$")).split())),
+            "vendored_axioms": lambda: _count_vendored(physproof_dir, "axiom", AXIOM_RE),
+            "vendored_sorrys": lambda: _count_vendored(physproof_dir, "sorry", hyg.SORRY_TOKEN_RE),
+            "physproof_closures": len(proofs) - system_closures,
+            "quantum_info_cleanroom_files": lambda: _count_files(physproof_dir / "PhysProof" / "QuantumInfo", "*.lean"),
         },
         "live": {
-            "forbidden_escape_hatches": int(pp_surf.get("forbidden_total", 0)) + int(sys_surf.get("forbidden_total", 0)),
-            "verified_closures": verified_closures,
-            "wasm_cores": live_wasm_cores,
-            "allowlisted_source_repos": live_source_repos,
-            "mcp_tools": 22,
-            "mcp_resources": 19,
-            "docs_indexed": total_docs,
-            "glossary_terms": 119,
-            "privacy_scan_findings": 0,
-            "cold_boot_inline_scripts": 0,
-        },
-        "forge": {
-            "kernel_authority": 0,
-            "guard_mutants_killed": forge_mutants,
-            "planted_z233_transpose_mutant_rejected": True,
-            "autonomous_rsi_default_enabled": False,
-            "copyleft_runtime_deps": 0,
-            "docs_count": forge_docs,
+            "forbidden_escape_hatches": pp["forbidden_total"] + sy["forbidden_total"] if sy["scanned"] else None,
+            "verified_closures": len(proofs),
+            "wasm_cores": len([*(live_dir / "public").glob("*.wasm"), *(live_dir / "src").glob("edge.wasm")]),
+            "allowlisted_source_repos": lambda: len(matches(live_dir / "src" / "source_registry.ts", r"^\s+id:\s*'[^']+',")),
+            "mcp_tools": counts["mcp_tools"],
+            "mcp_resources": counts["mcp_resources"],
+            "docs_indexed": counts["docs_indexed"],
+            "glossary_terms": counts["glossary_terms"],
+            "privacy_scan_findings": lambda: len(privacy_scan.scan(live_dir)[1]),
+            "cold_boot_inline_scripts": lambda: sum(
+                " src=" not in tag and "application/ld+json" not in tag
+                for tag in matches(live_dir / "public" / "index.html", r"<script\b([^>]*)>")
+            ),
         },
     }
+    if system_dir:
+        folders["system"] = system_dir
+        silicon = system_dir / "silicon" / "PhysProofSoC"
+        boot_tests = system_dir / ".github" / "workflows" / "ci-os.yml"
 
-    repos_out: dict[str, Any] = {}
-    for key, rdir in [
-        ("physproof", physproof_dir),
-        ("system", system_dir),
-        ("live", live_dir),
-        ("forge", forge_dir),
-    ]:
-        if rdir and (rdir / "TRUST.md").is_file():
-            parsed = parse_trust_contract(rdir / "TRUST.md")
-            parsed["live_actuals"] = actuals_map[key]
-            repos_out[key] = parsed
-        elif key in prev_repos:
-            repos_out[key] = prev_repos[key]
-    return {
-        "schema": "TRUST-SCHEMA-v1",
-        "repos": repos_out,
-    }
+        def theorems(name: str) -> int:
+            return len(matches(silicon / name, r"^\s*(?:private\s+|protected\s+)?theorem\s"))
+
+        def rtl_mutants() -> int:
+            return json.loads(read(data / "soc.json"))["mutant_kill_feed"]["killed_count"]
+
+        def cmos_mutants() -> int:
+            return proved_mutants(system_dir)["cmos"]
+
+        readings["system"] = {
+            "lean_files": sy.get("lean_files"),
+            "forbidden_escape_hatches": sy.get("forbidden_total"),
+            "native_decide_hits": sy.get("native_decide_hits"),
+            "native_decide_ceiling": sy.get("native_decide_hits"),
+            "bv_decide_total": sy.get("bv_decide"),
+            "silicon_scope_entries": lambda: int(matches(silicon / "SiliconScopeLedger.lean", r"theorem\s+ledger_count_exact\s*:\s*v01Ledger\.length\s*=\s*(\d+)")[0]),
+            "hardware_mutants_killed": lambda: rtl_mutants() + cmos_mutants(),
+            "rtl_mutants_killed": rtl_mutants,
+            "cmos_mutants_killed": cmos_mutants,
+            "cmos0_theorems": lambda: theorems("Cmos0.lean"),
+            "cmos_mutants_theorems": lambda: theorems("CmosMutants0.lean"),
+            "cmos_bridge_theorems": lambda: theorems("CmosBridge.lean"),
+            "system_closures": system_closures,
+            "verified_closures": len(proofs),
+            "zero_mathlib_core": sy.get("zero_mathlib_core"),
+            "metal_tcb_verifier_sloc": lambda: int(_run_inside(system_dir, VERIFIER_LINES)),
+            "wasm_roms": lambda: len(json.loads(read(data / "lean-os.json"))["roms"]),
+            "ledger_roms": lambda: int(matches(silicon / "SiliconScopeLedger.lean", r"(\d+) ledger ROMs")[0]),
+            "qemu_roms": lambda: len(
+                {rom for roms in matches(boot_tests, r"^\s*for rom in (.+?); do") for rom in roms.split()}
+                | set(matches(boot_tests, r'-kernel "build/(\w+)\.elf"'))
+            ),
+        }
+    if forge_dir:
+        folders["forge"] = forge_dir
+        readings["forge"] = {
+            "kernel_authority": lambda: python_constant(forge_dir / "forge" / "sim_ledger.py", "KERNEL_AUTHORITY"),
+            "guard_mutants_killed": lambda: len(matches(forge_dir / "guards" / "guard_mutation.py", r"(?<!class )GuardMutant\(")),
+            "planted_z233_transpose_mutant_rejected": lambda: _planted_swap_rejected(forge_dir),
+            "autonomous_rsi_default_enabled": lambda: python_constant(forge_dir / "campaigns" / "nightly_orchestrator.py", "AUTONOMOUS_RSI_DEFAULT_ENABLED"),
+            "copyleft_runtime_deps": lambda: _copyleft_dependencies(forge_dir),
+            "docs_count": lambda: _count_files(forge_dir / "docs", "*.md"),
+        }
+
+    if stamp_trust:
+        inventory = physproof_dir / "PhysProof" / "Axioms" / "AxiomLists.lean"
+        page_tests = live_dir / "tests" / "universal_source_links_glossary.test.mjs"
+
+        def byte_cap(path: Path, name: str) -> int:
+            return int(matches(path, rf"\b{name} <= ([\d_]+)")[0].replace("_", ""))
+
+        def live_axioms() -> int:
+            debt = _lean_strings(inventory, "mathlibDebtItems") - _lean_strings(inventory, "retiredMathlibDebtItems")
+            frontier = _lean_strings(inventory, "frontierResearchItems") - _lean_strings(inventory, "retiredFrontierResearchItems")
+            return len(debt) + len(frontier) + len(_lean_strings(inventory, "unlistedLiveAxiomItems"))
+
+        def forge_runtime() -> str:
+            python = tomllib.loads(read(forge_dir / "pyproject.toml"))["project"]["requires-python"]
+            return f"Python {python.replace('>=', '>= ')} stdlib ({len(_forge_dependencies(forge_dir))} third-party deps)"
+
+        # Values that only the pin tables have.
+        pins: dict[str, dict[str, Any]] = {
+            "physproof": {
+                "mathlib_rev": lambda: next((p["rev"] for p in json.loads(read(physproof_dir / "lake-manifest.json"))["packages"] if p["name"] == "mathlib"), None),
+                "native_decide_files": pp["native_decide_files"],
+                "bv_decide_hits": pp["bv_decide"],
+                "live_project_axioms": live_axioms,
+                "retired_axioms": lambda: len(set(matches(validation / "RootGates.lean", r'assert_axiom_retired\s+"([^"]+)"'))),
+                "permanent_sorry_modules": len(extract_permanent_sorry_modules(physproof_dir)[0]) or None,
+            },
+            "system": {"bv_decide_hits": sy.get("bv_decide")},
+            "live": {
+                "nanoda_lib_version": lambda: next((p["version"] for p in tomllib.loads(read(live_dir / "crates" / "physproof-kernel" / "Cargo.lock"))["package"] if p["name"] == "nanoda_lib"), None),
+                "app_js_cap_bytes": lambda: byte_cap(page_tests, r"appJs\.length"),
+                "app_css_cap_bytes": lambda: byte_cap(page_tests, r"appCss\.length"),
+                "tips_wasm_cap_bytes": lambda: byte_cap(page_tests, r"tipsBytes\.length"),
+                "glossary_match_br11_cap_bytes": lambda: byte_cap(live_dir / "tests" / "trust_proxy_docs_glossary.test.mjs", "matchBr11"),
+            },
+            "forge": {
+                "core_runtime": forge_runtime,
+                "duffing_certified_cells": lambda: int(matches(physproof_dir / "PhysProof" / "Targets" / "NeuralControl" / "DuffingCert" / "Assembly.lean", r"\bduffing_cert_leaf_count\b[^=]*=\s*(\d+)")[0]),
+            },
+        }
+        closures = f"`{len(proofs) - system_closures}` `PhysProof` + `{system_closures}` `system`"
+        stamped = {}
+        for name, folder in folders.items():
+            if (folder / "TRUST.md").is_file():
+                every_repo = {"pinned_sha": _git_head_sha(folder) or None, "toolchain": lambda folder=folder: read(folder / "lean-toolchain").strip()}
+                stamped[folder / "TRUST.md"] = stamped_trust_pins(folder / "TRUST.md", every_repo | readings[name] | pins[name], closures)
+        for path, text in stamped.items():
+            path.write_text(text, encoding="utf-8", newline="\n")
+
+    repos = {}
+    for name in ("physproof", "system", "live", "forge"):
+        if name in folders and (folders[name] / "TRUST.md").is_file():
+            contract, values = parse_trust_contract(folders[name] / "TRUST.md"), _measured(name, readings[name])
+            for limit in contract["ratchets"]:
+                if limit["key"] not in readings[name]:
+                    print(f"Not checked here: the limit {limit['key']} of {name}")
+            repos[name] = {**contract, "live_actuals": values, "not_measured": [key for key in readings[name] if key not in values]}
+    return {"schema": "TRUST-SCHEMA-v1", "repos": repos}
 
 
 VENDOR_DECL_NAME_RE = re.compile(
@@ -1639,7 +1607,7 @@ def extract_vendor_bin(
         sorrys = len(SORRY_WORD_RE.findall(code_no_check))
         axioms = len(AXIOM_RE.findall(code_no_check))
         guard_count = len(PURE_GUARD_RE.findall(code))
-        has_nd = bool(NATIVE_DECIDE_RE.search(code))
+        has_nd = uses_native_decide(code)
         has_unsafe = bool(UNSAFE_WORD_RE.search(code))
         imps = VENDOR_IMPORT_RE.findall(code)
         mod_imports[mod_name] = imps
@@ -2094,6 +2062,7 @@ def main() -> None:
     repo = resolve_physproof_dir(args.physproof_dir)
     if not (repo / "PhysProof").is_dir():
         raise SystemExit(f"PhysProof directory not found at {repo}")
+    arena_results = checker_results(Path(args.arena_report)) if args.arena_report else {}
 
     out_dir = Path(args.out_dir).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -2174,7 +2143,7 @@ def main() -> None:
         sorrys = len(SORRY_WORD_RE.findall(code))
         axioms = len(AXIOM_RE.findall(code))
         guard_count = len(PURE_GUARD_RE.findall(code))
-        has_nd = bool(NATIVE_DECIDE_RE.search(code))
+        has_nd = uses_native_decide(code)
         has_unsafe = bool(UNSAFE_WORD_RE.search(code))
         if perm_sorry_source == "PermanentSorryRegistry.lean":
             has_perm_gap = mod_name in perm_sorry_mods
@@ -2747,32 +2716,7 @@ def main() -> None:
             pass
 
     # A checker's result comes from a run: the recorded one, or the one in --arena-report. Without either it has none.
-    arena_keys = ("nanoda_lib_hardened", "con_ron_verified", "con_leche_verified")
-    arena_data: dict[str, Any] = {k: prev_arena[k] for k in arena_keys if isinstance(prev_arena.get(k), dict)}
-    if args.arena_report and Path(args.arena_report).is_file():
-        try:
-            ar_path = Path(args.arena_report)
-            arena_override = json.loads(ar_path.read_text(encoding="utf-8"))
-            ar_sha = _file_sha256(ar_path)
-            if isinstance(arena_override, dict):
-                if "con_ron_verified" in arena_override or "con_leche_verified" in arena_override:
-                    for k in arena_keys:
-                        if isinstance(arena_override.get(k), dict):
-                            arena_data[k] = arena_override[k]
-                elif arena_override.get("checker"):
-                    ck = str(arena_override.get("checker"))
-                    key_name = "con_leche_verified" if "con-leche" in ck else "con_ron_verified"
-                    arena_data[key_name] = {
-                        "checker": ck,
-                        "pass": int(arena_override.get("accepted", 0)),
-                        "total": int(arena_override.get("total", len(proofs_list))),
-                        "declined": int(arena_override.get("declined", 0)),
-                        "rejected_or_err": int(arena_override.get("rejected_or_err", 0)),
-                        "elapsed_s": arena_override.get("elapsed_s"),
-                        "report_sha256": ar_sha,
-                    }
-        except Exception:
-            pass
+    arena_data = {key: prev_arena[key] for key in ARENA_KEYS if isinstance(prev_arena.get(key), dict)} | arena_results
 
     epistemic_manifest: dict[str, Any] = {
         "_type": "https://in-toto.io/Statement/v1",
