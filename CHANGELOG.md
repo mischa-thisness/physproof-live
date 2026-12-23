@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed (Hardware Wording)
+- **Models, Not Silicon (`README.md` — 2026-12-23):** three sentences called the simulated chip and operating system verified, actual or signed-off silicon. They now say that the proofs are about models, that no proof ties the simulator to the Lean model, and that the SKY130A demo layout has not been fabricated.
+
 ### Fixed (`log.wasm` Size Limit)
 - **Under 16 KB Again (`crates/physproof-log/src/lib.rs`, `public/log.wasm` — 2026-12-23):** the DISPATCH filter took the CI build to 16,388 bytes, 4 over what the tests allow, so `verify` failed on `main`. The two copies of the separator scan are now one function, and two length checks that repeated each other are one. The build is 16,355 bytes and gives the same results.
 
