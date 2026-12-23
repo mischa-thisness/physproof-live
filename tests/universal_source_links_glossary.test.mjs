@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { siblingFiles } from './helpers/siblings.mjs';
+
 const ROOT = path.resolve(import.meta.dirname, '..');
 
 test('Universal 16-repo Lean/Mathlib/leanprover-community/system module, facet & URL resolution', async () => {
@@ -104,6 +106,27 @@ test('Universal 16-repo Lean/Mathlib/leanprover-community/system module, facet &
   const lock = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'fixtures', 'external_source_targets_lock.json'), 'utf8'));
   assert.ok(lock.targets['lean4:src/lake/Lake/Build/Facets.lean'], 'Lockfile must verify lean4:src/lake/Lake/Build/Facets.lean');
   assert.ok(!lock.targets['lean4:src/lake/Lake/Build/Facet.lean'], 'Deleted Lake.Build.Facet must not appear in lockfile');
+});
+
+test('Every file that the viewer names itself exists in its repository', async () => {
+  const { repoAndRelPathForModule } = await import('../public/lean_viewer.js');
+  const target = (name) => { const { repo, relPath } = repoAndRelPathForModule(name); return `${repo}:${relPath}`; };
+  assert.equal(target('VerifiedMetal.Trace2FSM'), 'system:metal/synth/vm-trace-learn/src/lstar.rs');
+  assert.equal(target('VerifiedMetal.MetalSmt'), 'system:metal/synth/metal-smt/src/lib.rs');
+
+  // GitHub's runs have no neighbouring repositories, so only a local run looks for the files.
+  const viewer = fs.readFileSync(path.join(ROOT, 'public', 'lean_viewer.js'), 'utf8');
+  const folders = { physproof: 'PhysProof', system: 'physproof-system', forge: 'physproof-forge' };
+  const missing = [], named = [];
+  for (const [repo, folder] of Object.entries(folders)) {
+    const files = siblingFiles(path.resolve(ROOT, '..', folder));
+    for (const [, file] of viewer.matchAll(new RegExp(`mk\\('${repo}', '([^']+)'`, 'g'))) {
+      named.push(file);
+      if (files && !files.has(file)) missing.push(`${repo}:${file} (looked in ${files.version})`);
+    }
+  }
+  assert.ok(named.length >= 15, `the viewer no longer names its files like this: found ${named.length}`);
+  assert.deepEqual(missing, []);
 });
 
 test('Live Feed: every production entry resolves a source link, Lake facets parse, and THINK links source/docs/glossary', async () => {

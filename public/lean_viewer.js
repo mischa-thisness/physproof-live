@@ -815,7 +815,8 @@ export function repoAndRelPathForModule(modPath, opts = {}, corpusRows = null) {
   if (p.startsWith('VerifiedMetal.')) {
     if (/Rv64Monitor/i.test(p)) return mk('system', 'metal/tcb/vm-stage0/src/main.rs');
     if (/Stage0|VmStage0|Lrat/i.test(p)) return mk('system', 'silicon/PhysProofSoC/Lrat0.lean');
-    if (/Trace2FSM|MetalSmt/i.test(p)) return mk('system', 'metal/experimental/vm-trace-learn/src/lstar.rs');
+    if (/Trace2FSM/i.test(p)) return mk('system', 'metal/synth/vm-trace-learn/src/lstar.rs');
+    if (/MetalSmt/i.test(p)) return mk('system', 'metal/synth/metal-smt/src/lib.rs');
     if (/Pcbm|Control/i.test(p)) return mk('forge', 'docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md');
     return mk('forge', 'docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md');
   }

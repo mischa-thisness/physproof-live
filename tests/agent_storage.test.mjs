@@ -43,6 +43,29 @@ test('The agent tools return the bare-metal status that /metal-status.json shows
   assert.match(hits.find((hit) => hit.layer === 'metal').title, /\(newer\)$/);
 });
 
+test('The agent tools return what the certificate says about the co-anchors and the conflicting measurements', async (t) => {
+  const site = await serveSite(t, new Map());
+  const certificate = await (await fetch(`${site}/epistemic-manifest.json`)).json();
+  const { co_anchors, justification_logic: { justification_logic } } = certificate.predicate.noetheron_epistemology;
+  assert.deepEqual(Object.keys(co_anchors), ['mm0_c', 'cake_lpr', 'ethos_eunoia_cpc', 'carcara_alethe']);
+  assert.ok(justification_logic.claims.length && justification_logic.defeaters.length);
+
+  const section = (name) => call(site, 'physproof_epistemic_quorum', { section: name });
+  assert.deepEqual((await section('co_anchors')).co_anchors, co_anchors);
+  assert.deepEqual((await section('defeaters')).justification_logic, justification_logic);
+  const summary = await section('summary');
+  assert.deepEqual([summary.co_anchors, summary.justification_logic], [co_anchors, justification_logic]);
+  const { contents } = await ask(site, 'resources/read', { uri: 'physproof://trust' });
+  assert.deepEqual(JSON.parse(contents[0].text).epistemic_quorum_summary.co_anchors, co_anchors);
+
+  // Empty fields look like an answer, so no part of one may be empty.
+  const empty = (value, at) => (value === null || typeof value !== 'object' ? (value === null ? [at] : [])
+    : Object.keys(value).length ? Object.entries(value).flatMap(([key, v]) => empty(v, `${at}.${key}`)) : [at]);
+  for (const name of ['summary', 'quorum', 'co_anchors', 'advisories', 'defeaters', 'fixtures']) {
+    assert.deepEqual(empty(await section(name), name), [], 'the certificate has an answer that the tool does not return');
+  }
+});
+
 test('Every stored file the agent tools read is one the site writes', async (t) => {
   const { publicKey, privateKey } = generateKeyPairSync('ed25519');
   const storage = new Map();

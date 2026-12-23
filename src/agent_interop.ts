@@ -2354,7 +2354,7 @@ async function readSourceFromRepo(
     rawPath,
     repoParam: repoArg,
     shaParam: refArg,
-    userAgent: 'physproof-live/0.19.27 (+https://physproof.thisness.us)',
+    userAgent: 'physproof-live/0.19.28 (+https://physproof.thisness.us)',
   });
   if (!out.ok) {
     throw new Error(out.error.startsWith('upstream_') ? `source_${out.error}` : out.error);
@@ -2802,7 +2802,7 @@ export async function buildRoCrateDocument(
           'Mechanically generated RO-Crate 1.2 export of PhysProof 4-repo TRUST contracts, Lean 4 / nanoda_lib / con-ron / con-leche closure quorum, 4 non-Lean co-anchors (mm0-c, cake_lpr, Ethos, Carcara), and Autophysis epistemology manifest.',
         license: 'https://creativecommons.org/publicdomain/zero/1.0/',
         datePublished: published,
-        version: String(meta.head_sha || '').slice(0, 12) || '0.19.27',
+        version: String(meta.head_sha || '').slice(0, 12) || '0.19.28',
         hasPart: [
           { '@id': `${origin}/epistemic-manifest.json` },
           { '@id': `${origin}/rlvr-dossiers.jsonl` },
@@ -3112,6 +3112,19 @@ async function readRlvrDossiersRows(
     } catch (_) {}
   }
   return { source, rows };
+}
+
+/**
+ * What the certificate says about the co-anchors and the measurements in conflict. Its `epistemic` section has two fields
+ * with the same names, but nothing fills those.
+ */
+function certificateFindings(certificate: unknown): { co_anchors: unknown; justification_logic: unknown } {
+  const found = (
+    certificate as {
+      predicate?: { noetheron_epistemology?: { co_anchors?: unknown; justification_logic?: { justification_logic?: unknown } } };
+    } | null
+  )?.predicate?.noetheron_epistemology;
+  return { co_anchors: found?.co_anchors ?? null, justification_logic: found?.justification_logic?.justification_logic ?? null };
 }
 
 async function executeMcpTool(
@@ -3929,6 +3942,7 @@ async function executeMcpTool(
       predicate?: { buildDefinition?: Record<string, unknown>; runDetails?: Record<string, unknown>; epistemic?: Record<string, unknown> };
     };
     const ep = manifest.predicate?.epistemic || {};
+    const findings = certificateFindings(manifest);
     if (section === 'all') {
       return {
         source: epRes.source,
@@ -3942,13 +3956,13 @@ async function executeMcpTool(
       return { source: epRes.source, closures: ep.closures ?? null, arena_quorum: ep.arena_quorum ?? null, full_url: `${origin}/epistemic-manifest.json` };
     }
     if (section === 'co_anchors') {
-      return { source: epRes.source, co_anchors: ep.co_anchors ?? null, full_url: `${origin}/epistemic-manifest.json` };
+      return { source: epRes.source, co_anchors: findings.co_anchors, full_url: `${origin}/epistemic-manifest.json` };
     }
     if (section === 'advisories') {
       return { source: epRes.source, security_advisories: ep.security_advisories ?? [], full_url: `${origin}/epistemic-manifest.json` };
     }
     if (section === 'defeaters') {
-      return { source: epRes.source, justification_logic: ep.justification_logic ?? null, full_url: `${origin}/epistemic-manifest.json` };
+      return { source: epRes.source, justification_logic: findings.justification_logic, full_url: `${origin}/epistemic-manifest.json` };
     }
     if (section === 'fixtures') {
       return { source: fixRes.source, noetheron_fixtures: fixRes.data, full_url: `${origin}/noetheron-fixtures.json` };
@@ -3960,9 +3974,8 @@ async function executeMcpTool(
       subjects_count: Array.isArray(manifest.subject) ? manifest.subject.length : 0,
       closures: ep.closures ?? null,
       arena_quorum: ep.arena_quorum ?? null,
-      co_anchors: ep.co_anchors ?? null,
+      ...findings,
       security_advisories_count: Array.isArray(ep.security_advisories) ? ep.security_advisories.length : 0,
-      justification_logic: ep.justification_logic ?? null,
       trust_contracts_summary: ep.trust_contracts_summary ?? null,
       full_url: `${origin}/epistemic-manifest.json`,
       ro_crate_url: `${origin}/ro-crate-metadata.json`,
@@ -4196,7 +4209,7 @@ async function readMcpResource(uri: string, request: Request, env: Env): Promise
           ? {
               closures: ep.closures ?? null,
               arena_quorum: ep.arena_quorum ?? null,
-              co_anchors: ep.co_anchors ?? null,
+              co_anchors: certificateFindings(epRes.data).co_anchors,
               manifest_url: `${origin}/epistemic-manifest.json`,
             }
           : null,
@@ -4452,7 +4465,7 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
     return agentJsonResponse(
       {
         name: 'physproof-live-readonly-mcp',
-        version: '0.19.27',
+        version: '0.19.28',
         transport: 'streamable-http',
         stateless: true,
         read_only: true,
@@ -4566,7 +4579,7 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
           serverInfo: {
             name: 'physproof-live',
             title: 'PhysProof Live Observatory (Read-Only MCP)',
-            version: '0.19.27',
+            version: '0.19.28',
             websiteUrl: 'https://physproof.thisness.us/',
           },
           instructions:
@@ -4943,7 +4956,7 @@ export async function handleDiscoveryRoute(
           url: 'https://github.com/mischa-thisness/physproof-live',
           source: 'github',
         },
-        version: '0.19.27',
+        version: '0.19.28',
         remotes: [
           { type: 'streamable-http', url: 'https://mcp.physproof.thisness.us/' },
           { type: 'streamable-http', url: 'https://physproof.thisness.us/mcp' },
@@ -4963,7 +4976,7 @@ export async function handleDiscoveryRoute(
         serverInfo: {
           name: 'physproof-live',
           title: 'PhysProof Live Observatory (Read-Only MCP)',
-          version: '0.19.27',
+          version: '0.19.28',
           description:
             `Open, AI-welcoming read-only live MCP server (CC0-1.0 corpus · MIT stack · ai-train=yes) inspecting Lean 4 mathematical physics, raw Lean/Markdown sources, semantic graph cones, prover-independent quorum & co-anchors, verified Silicon RTL & bare-metal metal/, RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib/con-ron proofs, 9 Labs (incl. live GPU sweep), ${COUNTS.citations} locked citations, RLVR JSONL corpus, Epistemic Chronicle, forever Live Feeds, and Cloudflare edge/agent telemetry.`,
           websiteUrl: `${origin}/`,
@@ -5104,7 +5117,7 @@ export async function handleDiscoveryRoute(
         description:
           `Read-only live formal verification observatory exposing Lean 4 mathematical physics, semantic graph traversal, prover-independent quorum & co-anchors, verified Silicon RTL & bare-metal metal/, verified RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib/con-ron proofs, 9 Labs (incl. live GPU sweep), ${COUNTS.citations} citations, RLVR corpus, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.`,
         url: `${origin}/`,
-        version: '0.19.27',
+        version: '0.19.28',
         documentationUrl: `${origin}/llms-full.txt`,
         capabilities: {
           streaming: true,
@@ -5225,7 +5238,7 @@ export async function handleDiscoveryRoute(
     const fetched = await fetchAllowlistedSource({
       rawPath: 'CITATION.cff',
       repoParam: 'physproof',
-      userAgent: 'physproof-live/0.19.27 (+https://physproof.thisness.us)',
+      userAgent: 'physproof-live/0.19.28 (+https://physproof.thisness.us)',
     });
     const text = fetched.ok ? fetched.content : FALLBACK_CITATION_CFF;
     return new Response(text, {
@@ -5249,7 +5262,7 @@ export async function handleDiscoveryRoute(
     const fetched = await fetchAllowlistedSource({
       rawPath: 'formalization.yaml',
       repoParam: safeRepo,
-      userAgent: 'physproof-live/0.19.27 (+https://physproof.thisness.us)',
+      userAgent: 'physproof-live/0.19.28 (+https://physproof.thisness.us)',
     });
     if (!fetched.ok) {
       return agentJsonResponse({ error: fetched.error, repo: safeRepo, path: 'formalization.yaml' }, fetched.status, {
@@ -5322,7 +5335,7 @@ export async function handleDiscoveryRoute(
         openapi: '3.1.0',
         info: {
           title: 'PhysProof Live Read-Only Observatory API',
-          version: '0.19.27',
+          version: '0.19.28',
           description:
             'Open, AI-welcoming read-only live data, Lean 4 source proxy, telemetry, forever append-only feeds (JSON/NDJSON/SSE), verified Silicon RTL, verified RISC-V OS, Track 3/5/Pi/Zeta labs, and Lean 4 mathematical physics corpus APIs for PhysProof Live (CC0-1.0 / MIT · ai-train=yes · TDM-Reservation: 0).',
           license: { name: 'MIT / CC0-1.0' },

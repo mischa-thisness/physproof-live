@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed (`v0.19.28` — Empty Answers for AI Agents and a Dead Source Link)
+- **The Agent Tools Return the Co-Anchor Results (`src/agent_interop.ts` — 2026-12-22):**
+  - `/epistemic-manifest.json` has the fields `co_anchors` and `justification_logic` twice. The panel on the site reads the filled ones, but the agent tools read the pair that nothing fills. So `physproof_epistemic_quorum` returned empty lists for `mm0-c`, `cake_lpr`, `Ethos` and `Carcara`, as if none of them had checked anything.
+  - The sections `co_anchors`, `defeaters` and `summary` of that tool and the resource `physproof://trust` now return the results: `17/17`, `8/8`, `12/12` and `10/12`, and `7` claims with `3` conflicts between measurements.
+- **Trace2FSM and MetalSmt Open Their Source (`public/lean_viewer.js` — 2026-12-22):** the viewer looked for both in `metal/experimental/vm-trace-learn`, a folder that `physproof-system` does not have, and showed an error. Each name now opens its own crate in `metal/synth`.
+- **Tests (`tests/agent_storage.test.mjs`, `tests/universal_source_links_glossary.test.mjs` — 2026-12-22):** one compares the answers with the certificate and fails if any part of one is empty. The other looks up every file that the viewer names itself in the neighbouring repositories.
+- **New Asset Version (`package.json`, `src/worker.ts`, `src/agent_interop.ts` — 2026-12-22):** `ASSET_REV` is `0.19.28` (`/__edge_root_v162`). All Wasm files are byte-identical to those of `v0.19.27`.
+
 ### Changed (`v0.19.27` — Tooltip of the Certificate)
 - **New Asset Version (`package.json`, `src/worker.ts`, `src/agent_interop.ts` — 2026-12-22):** `ASSET_REV` is `0.19.27` (`/__edge_root_v161`), so returning visitors load the new `tips.wasm` with the corrected tooltip of `/epistemic-manifest.json`. All other Wasm files are byte-identical to those of `v0.19.26`.
 - **Two More Documents in the Index (`public/docs_data.js` — 2026-12-22):** it now lists the research report `DR-20261223-C00A` of `physproof-system` and the implementation plan that goes with it. That makes `128` documents.
