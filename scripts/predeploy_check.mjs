@@ -1,7 +1,7 @@
 // Stops a deploy that changes scripts, styles or Wasm files but keeps the version number of the live site.
 //
-// Browsers keep these files for a day (public/_headers), most of them under `?v=<ASSET_REV>`. With an old number,
-// returning visitors mix old and new files: on 2026-12-23 the glossary could stay empty that way.
+// Browsers keep these files for a day (public/_headers) under `?v=<ASSET_REV>`. With an old number, returning visitors
+// mix old and new files: on 2026-12-23 the glossary could stay empty that way.
 //
 // wrangler runs this before `npm run deploy` and `wrangler deploy`, also with --dry-run: see `build` in wrangler.jsonc.
 // `watch_dir` there names `public` as well, because `wrangler dev` then only notices changes in the folders it names, and

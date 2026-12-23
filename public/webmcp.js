@@ -1,23 +1,15 @@
 // Strictly read-only W3C WebMCP tool registration (lazy-loaded post-paint ONLY when navigator.modelContext exists)
 // Zero cold-boot bytes for standard browsers; zero DOM or state mutation; 22/22 1:1 tool-name & 17-repo enum parity with Remote MCP (/mcp).
 
-import { COUNTS } from './counts_generated.js';
-import {
-  GLOSSARY_CATEGORIES,
-  GLOSSARY_ENTRIES,
-  GLOSSARY_TRAILS,
-  formatGlossaryProse,
-  getGlossaryEntry,
-  searchGlossary,
-} from './glossary_data.js';
-import {
-  ALL_DOCS,
-  PANEL_DOCS,
-  REPO_SLUG,
-  TRUST_CONTRACTS,
-  lookupDocByToken,
-  searchDocsCatalog,
-} from './docs_data.js';
+const [
+  { COUNTS },
+  { GLOSSARY_CATEGORIES, GLOSSARY_ENTRIES, GLOSSARY_TRAILS, formatGlossaryProse, getGlossaryEntry, searchGlossary },
+  { ALL_DOCS, PANEL_DOCS, REPO_SLUG, TRUST_CONTRACTS, lookupDocByToken, searchDocsCatalog },
+] = await Promise.all([
+  import(`./counts_generated.js${new URL(import.meta.url).search}`),
+  import(`./glossary_data.js${new URL(import.meta.url).search}`),
+  import(`./docs_data.js${new URL(import.meta.url).search}`),
+]);
 
 async function fetchJson(path) {
   const res = await fetch(path, { headers: { Accept: 'application/json' } });

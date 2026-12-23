@@ -601,6 +601,15 @@ def run(root: pathlib.Path, do_write: bool) -> int:
         else:
             findings.append("DRIFT public/data/lab-quest.json")
 
+    # 10. public/glossary_data.js
+    apply_regex_rules(
+        root,
+        "public/glossary_data.js",
+        [(r"\bLean (v?)4\.\d+\.\d+", rf"Lean \g<1>{lean_ver}")],
+        do_write,
+        findings,
+    )
+
     if not do_write:
         findings.extend(scan_for_drift(root, t))
 

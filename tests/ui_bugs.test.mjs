@@ -14,6 +14,7 @@ import { figuresIn, textsIn, wholeSweep, withOtherFigures } from './helpers/othe
 import { NdjsonBuilder, addGoodTheorem, deepTheorem, forgedArithmetic } from './helpers/proof_files.mjs';
 import { withDatedRecords } from './helpers/status_files.mjs';
 import { RECORD, numbersOf, readView, textOf, unexplained } from './helpers/view_texts.mjs';
+import { serveSite } from './helpers/worker.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const PUB = path.join(ROOT, 'public');
@@ -33,14 +34,17 @@ const MIME = {
 
 /**
  * Serves `public/`. `live` maps the paths of files that change between releases, and requests such as `?log=builds`, to
- * their content (bytes or JSON), cached as on the site, or to null if they fail to load.
+ * their content (bytes or JSON), cached as on the site, or to null if they fail to load. `requests` lists what was asked
+ * for, and by which file.
  */
 function startStaticServer(live = {}) {
   let pending = 0;
+  const requests = [];
   const srv = http.createServer((req, res) => {
     pending++;
     res.on('close', () => pending--);
     const u = new URL(req.url, 'http://127.0.0.1');
+    requests.push({ pathname: u.pathname, search: u.search, by: req.headers.referer });
     const [request] = u.search.match(/^\?(log|message)=[\w-]+/) ?? [];
     let p = [u.search, request].find((name) => live[name] !== undefined) ?? u.pathname;
     if (request && p === u.pathname) {
@@ -52,6 +56,7 @@ function startStaticServer(live = {}) {
       );
       return;
     }
+    if (p === '/' || p === '') p = '/index.html';
     if (live[p] === null) {
       res.writeHead(503);
       res.end();
@@ -59,13 +64,12 @@ function startStaticServer(live = {}) {
     }
     if (live[p]) {
       res.writeHead(200, {
-        'Content-Type': MIME[path.extname(p) || '.json'],
+        'Content-Type': MIME[path.extname(p)] ?? MIME['.json'],
         'Cache-Control': request ? 'no-store' : 'public, max-age=120, stale-while-revalidate=86400',
       });
       res.end(Buffer.isBuffer(live[p]) ? live[p] : JSON.stringify(live[p]));
       return;
     }
-    if (p === '/' || p === '') p = '/index.html';
     let fp = path.join(PUB, p);
     if (!fs.existsSync(fp) || fs.statSync(fp).isDirectory()) {
       const alt = path.join(PUB, 'data', p.replace(/^\/+/, ''));
@@ -81,7 +85,7 @@ function startStaticServer(live = {}) {
     fs.createReadStream(fp).pipe(res);
   });
   return new Promise((resolve) => {
-    srv.listen(0, '127.0.0.1', () => resolve({ srv, port: srv.address().port, pending: () => pending }));
+    srv.listen(0, '127.0.0.1', () => resolve({ srv, port: srv.address().port, requests, pending: () => pending }));
   });
 }
 
@@ -1088,4 +1092,93 @@ test('VERIFY KERNEL drawer in Chrome: only a file that proves its theorem gets t
       await cdp.close();
     }
   }
+});
+
+test('every view in Chrome, by click and by address: scripts, style sheets and Wasm files have the version in their address', { concurrency: 4 }, async (t) => {
+  // In the sync job this would only repeat the run on the push, because that job brings new data but no new scripts.
+  if (process.env.PHYSPROOF_DATA_DIR) {
+    t.skip('The sync job brings only new data, and this test is about the scripts');
+    return;
+  }
+  const chromeBin = findChromeBinary();
+  if (!chromeBin) {
+    t.skip('No local Chromium/Chrome binary available');
+    return;
+  }
+  const { version } = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+  const startPage = await (await fetch(await serveSite(t, new Map()))).text(); // the Worker writes the version into it
+  const chrome = await launchChrome(chromeBin);
+  t.after(() => chrome.shutdown());
+
+  const carriesVersion = /\.(js|css|wasm)$/;
+  const requested = [];
+  const openPage = async (t, address, { html = startPage, width = 1440 } = {}) => {
+    const files = { ...LIVE, '/index.html': Buffer.from(html), '?src=TRUST.md&repo=physproof&sha=main&format=json': { ok: true, content: '# Trust\n' } };
+    const { srv, port, pending, requests } = await startStaticServer(files);
+    t.after(() => closeServer(srv));
+    requested.push(requests);
+    const cdp = await openCdpPage(chrome.cdpPort, 'about:blank');
+    t.after(() => cdp.close());
+    await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: `navigator.modelContext = {};${FAKE_SOCKETS}` });
+    await cdp.send('Emulation.setFocusEmulationEnabled', { enabled: true }); // the views stop in a background tab
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width, height: 1000, deviceScaleFactor: 1, mobile: false });
+    await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/${address}` });
+    /** Waits until the page has started and asks for nothing more. */
+    const loaded = async () => {
+      const end = Date.now() + 20_000;
+      for (let calm = 0, count; calm < 3; count = requests.length) {
+        assert.ok(Date.now() < end, 'the page does not stop loading');
+        await sleep(50);
+        const started = await cdp.evalJs('Boolean(window.__pplWasm) && !document.documentElement.dataset.preHydrating');
+        calm = started && !pending() && requests.length === count ? calm + 1 : 0;
+      }
+    };
+    const withoutVersion = () => requests
+      .filter(({ pathname, search }) => carriesVersion.test(pathname) && search !== `?v=${version}`)
+      .map(({ pathname, search, by }) => `${pathname}${search}, asked for by ${by}`);
+    return { cdp, loaded, withoutVersion };
+  };
+
+  const addresses = new Set(['', '#live', '#glossary', '#verify/hensen2015_e4', '?src=TRUST.md&repo=physproof']);
+  await t.test('by click', async (t) => {
+    const { cdp, loaded, withoutVersion } = await openPage(t, '');
+    await loaded();
+    const press = async (selector) => {
+      const end = Date.now() + 20_000;
+      while (!(await cdp.evalJs(`(() => { const target = document.querySelector('${selector}'); target?.click(); return Boolean(target); })()`))) {
+        assert.ok(Date.now() < end, `${selector} is not there`);
+        await sleep(100);
+      }
+      await loaded();
+      addresses.add(await cdp.evalJs('location.hash'));
+    };
+    const pressTabs = async (parent) => {
+      for (const id of await cdp.evalJs(`[...document.querySelectorAll('${parent} [role="tab"]')].map((tab) => tab.id)`)) await press(`#${id}`);
+    };
+    await pressTabs('header');
+    await press('#tab-lab');
+    await pressTabs('#lab-view');
+    for (const selector of [
+      '#ctrl-verify-all', '[data-tip-key="journal.copy_svg"]', '#live-toggle', '[data-lf-cat="dispatch"]', '#verify-toggle', '#exhibits-toggle',
+      '#vendor-toggle', '#mfp-whatif-btn', '#footer-docs-btn', 'footer [data-doc-path]', '#glossary-link', '#tab-index', '.vrow',
+    ]) await press(selector);
+    await cdp.evalJs(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }))`);
+    await loaded();
+    assert.deepEqual(withoutVersion(), []);
+  });
+
+  const open = (name, address, options) => t.test(name, async (t) => {
+    const { loaded, withoutVersion } = await openPage(t, address, options);
+    await loaded();
+    assert.deepEqual(withoutVersion(), []);
+  });
+  await Promise.all([
+    ...[...addresses].map((address) => open(address || 'start page', address)),
+    // The Worker puts physproof.wasm into the page, which asks for the file only if that failed.
+    open('start page on a phone, without physproof.wasm', '', { html: startPage.replace(/"wasmB64":"[^"]+"/, '"wasmB64":""'), width: 390 }),
+  ]);
+
+  const names = new Set(requested.flat().map(({ pathname }) => pathname.slice(1)));
+  const unchecked = fs.readdirSync(PUB).filter((name) => carriesVersion.test(name) && !names.has(name));
+  assert.deepEqual(unchecked, [], 'nothing above loads these files: add what a visitor has to press');
 });

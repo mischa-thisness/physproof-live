@@ -116,14 +116,13 @@ test('Package 3: MCP tools/call returns invalid-argument error for unknown or mi
   }
 });
 
-test('Package 3: single shared synonym table used by both index_toolbar.js and agent_interop.ts, and WebMCP stays in step', () => {
-  const sharedPath = path.join(ROOT, 'public', 'search_concepts.js');
-  assert.ok(fs.existsSync(sharedPath), 'public/search_concepts.js must exist as the single shared concept table');
-  const toolbarSrc = fs.readFileSync(path.join(ROOT, 'public', 'index_toolbar.js'), 'utf8');
-  const agentSrc = fs.readFileSync(path.join(ROOT, 'src', 'agent_interop.ts'), 'utf8');
-  const webmcpSrc = fs.readFileSync(path.join(ROOT, 'public', 'webmcp.js'), 'utf8');
-  assert.ok(toolbarSrc.includes('search_concepts.js'), 'public/index_toolbar.js must import from search_concepts.js');
-  assert.ok(!toolbarSrc.includes("label: 'awareness'"), 'public/index_toolbar.js must not duplicate CONCEPT_CLUSTERS');
-  assert.ok(agentSrc.includes('search_concepts.js'), 'src/agent_interop.ts must import from search_concepts.js');
+test('Package 3: single shared synonym table used by INDEX, GRAPH, the palette and agent_interop.ts, and WebMCP stays in step', () => {
+  const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+  const scripts = fs.readdirSync(path.join(ROOT, 'public')).filter((name) => name.endsWith('.js'));
+  assert.deepEqual(scripts.filter((name) => read(`public/${name}`).includes("label: 'awareness'")), ['search_concepts.js'], 'only one file may hold CONCEPT_CLUSTERS');
+  for (const rel of ['public/app.js', 'public/graph.js', 'public/palette.js', 'src/agent_interop.ts']) {
+    assert.ok(read(rel).includes('search_concepts.js'), `${rel} must import from search_concepts.js`);
+  }
+  const webmcpSrc = read('public/webmcp.js');
   assert.ok(webmcpSrc.includes('invalid_arguments') || webmcpSrc.includes('Unknown argument'), 'public/webmcp.js must validate arguments too');
 });

@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed (Every Script, Style Sheet and Wasm File Is Requested With the Version Number)
+- **No Old Files After a Release (`src/ssr_hydrate.ts`, `crates/physproof-edge/src/lib.rs`, `src/edge.wasm`, 14 scripts in `public/`, `scripts/sync_copy_counts.py` — 2026-12-23):** Browsers keep these files for at least a day under their address. 29 of them were requested without the version (`?v=`), so after a release returning visitors mixed old and new files.
+  - The Worker now adds the version to every script and style sheet that the start page names. Before, it did so only for `app.js` and `app.css`. `pre_route.js` passes its own version on to the 16 style sheets of the views, so they carry it now too.
+  - Eleven scripts named others in a fixed `import`, whose address cannot carry the version. Nine of them now use `await import()`. `index_toolbar.js` no longer passes on `search_concepts.js`, and its three users load that file themselves: Safari before 27 may hand out a script too early if several others load it while it waits for another file. The glossary now has the Lean version as text, and `npm run sync:copy` keeps it up to date.
+  - `metal-smt.wasm` and `metal-trace.wasm` are requested with the version, and so is `physproof.wasm` if the start page came without it.
+- **Test of All Views in Chrome (`tests/ui_bugs.test.mjs`, `tests/ui_consistency.test.mjs` — 2026-12-23):** The test opens every view by click and by address. It fails if a script, style sheet or Wasm file is requested without the version, and also if it never requested one of the files in `public/`. The sync job skips it. There, a check of the source code still finds fixed imports and other addresses without the version.
+
 ### Changed (Theorems With Fewer Assumptions)
 - **43 Dossiers & Corpus Refresh (`dossiers/**/*.json`, `public/data/*` — 2026-12-23):**
   - PhysProof `a47ad6bf` adds seven modules, drops or widens hypotheses in six theorems, and removes 31 theorems whose names promised more than they proved.

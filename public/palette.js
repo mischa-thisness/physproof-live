@@ -1,10 +1,11 @@
-import { COUNTS } from './counts_generated.js';
-
 // PhysProof Live — Thin DOM Shim for Bare-Metal Rust `ui.wasm` Command Palette (⌘K)
-const { loadUiWasm } = await import(`./ui_wasm.js${new URL(import.meta.url).search}`);
+const [{ COUNTS }, { loadUiWasm }] = await Promise.all([
+  import(`./counts_generated.js${new URL(import.meta.url).search}`),
+  import(`./ui_wasm.js${new URL(import.meta.url).search}`),
+]);
 let hybridMod = null;
 let hybridP = null;
-const loadHybrid = () => (hybridMod ? Promise.resolve(hybridMod) : (hybridP ||= import(`./index_toolbar.js${new URL(import.meta.url).search}`).then((m) => (hybridMod = m)).catch(() => null)));
+const loadHybrid = () => (hybridMod ? Promise.resolve(hybridMod) : (hybridP ||= import(`./search_concepts.js${new URL(import.meta.url).search}`).then((m) => (hybridMod = m)).catch(() => null)));
 
 const ui = await loadUiWasm();
 const enc = new TextEncoder();

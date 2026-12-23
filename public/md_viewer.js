@@ -1,9 +1,11 @@
 // PhysProof Live — Lazy-Loaded Deep Obsidian #000000 Sanctuary GFM + LaTeX Markdown Engine
 // Strictly lazy-loaded on demand by /lean_viewer.js (+0 B cold boot, strict CSP zero inline styles, zero innerHTML, 0 Hz static).
 
-import { matchGlossaryTermsInText } from './glossary_match.js';
-import { lookupDocByToken } from './docs_data.js';
-import { TRUST_HUD_TIPS, annotateTrustDocument, matchTrustProseIdeas } from './trust_explainers.js';
+const [{ matchGlossaryTermsInText }, { lookupDocByToken }, { TRUST_HUD_TIPS, annotateTrustDocument, matchTrustProseIdeas }] = await Promise.all([
+  import(`./glossary_match.js${new URL(import.meta.url).search}`),
+  import(`./docs_data.js${new URL(import.meta.url).search}`),
+  import(`./trust_explainers.js${new URL(import.meta.url).search}`),
+]);
 
 export const AMBIENT_CONCEPT_LIMITS = Object.freeze({
   minLen: 4,

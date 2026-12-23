@@ -2,7 +2,7 @@
 // Strictly lazy-loaded via /md_viewer.js (+0 B cold boot, +0 B on TRUST.md bodies, zero innerHTML, zero inline styles, 0 Hz static).
 // Dual-layer format: `${plainAndDetail}\x1e${whyItMatters}` rendered natively by /tooltips.js (#ppl-tooltip).
 
-import { COUNTS } from './counts_generated.js';
+const { COUNTS } = await import(`./counts_generated.js${new URL(import.meta.url).search}`);
 
 const SEP = '\x1e';
 const tip = (title, tag, tone, body, intuition) => Object.freeze({

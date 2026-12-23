@@ -5142,7 +5142,7 @@ function isNoiseTraceEvent(ev) {
   let searchModeLabel = '';
   function ensureGraphHybrid() {
     if (graphHybridMod) return Promise.resolve(graphHybridMod);
-    graphHybridP ||= import(assetUrl('/index_toolbar.js')).then((m) => {
+    graphHybridP ||= import(assetUrl('/search_concepts.js')).then((m) => {
       graphHybridMod = m;
       if (searchInput?.value?.trim()) runGraphSearch(false);
       return m;

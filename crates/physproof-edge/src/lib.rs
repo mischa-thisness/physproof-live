@@ -1633,30 +1633,22 @@ pub unsafe extern "C" fn ssr_hydrate_html(html_len: u32, meta_len: u32) -> u32 {
 
         while i < hlen {
             let b = *html.add(i);
-            if b == b'h' && i + 14 <= hlen {
-                let s = core::slice::from_raw_parts(html.add(i), (hlen - i).min(15));
-                if s.len() >= 15 && eq_bytes(&s[..15], b"href=\"/app.css\"") {
-                    emit!(b"href=\"/app.css?v=".as_ptr(), 17);
-                    emit!(rev_ptr, rev_len);
-                    emit_byte!(b'"');
-                    i += 15;
-                    continue;
-                }
-                if s.len() >= 14 && eq_bytes(&s[..14], b"href=\"/app.js\"") {
-                    emit!(b"href=\"/app.js?v=".as_ptr(), 16);
-                    emit!(rev_ptr, rev_len);
-                    emit_byte!(b'"');
-                    i += 14;
-                    continue;
-                }
-            } else if b == b's' && i + 13 <= hlen {
-                let s = core::slice::from_raw_parts(html.add(i), 13);
-                if eq_bytes(s, b"src=\"/app.js\"") {
-                    emit!(b"src=\"/app.js?v=".as_ptr(), 15);
-                    emit!(rev_ptr, rev_len);
-                    emit_byte!(b'"');
-                    i += 13;
-                    continue;
+            if b == b'=' {
+                // The address of a script or style sheet of the site, `="/name.js"` or `="/name.css"`, gets `?v=` and the version.
+                let rest = core::slice::from_raw_parts(html.add(i), hlen - i);
+                if let Some(name) = rest.strip_prefix(b"=\"/") {
+                    let is_name = |c: &u8| c.is_ascii_alphanumeric() || *c == b'_' || *c == b'-';
+                    let n = name.iter().position(|c| !is_name(c)).unwrap_or(0);
+                    let ext = &name[n..];
+                    let ext_len = if ext.starts_with(b".js\"") { 3 } else if ext.starts_with(b".css\"") { 4 } else { 0 };
+                    if n > 0 && ext_len > 0 {
+                        let len = 3 + n + ext_len;
+                        emit!(rest.as_ptr(), len);
+                        emit!(b"?v=".as_ptr(), 3);
+                        emit!(rev_ptr, rev_len);
+                        i += len;
+                        continue;
+                    }
                 }
             } else if b == b'<' && i + 15 <= hlen && !boot_emitted {
                 let s = core::slice::from_raw_parts(html.add(i), 15);

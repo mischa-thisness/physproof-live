@@ -170,7 +170,7 @@ export async function mountSocMetalPanel(hostEl, { onOpenSource, onVerifyProof }
 
   async function ensureSmt() {
     if (smtInst) return smtInst;
-    const res = await fetch('/metal-smt.wasm', { credentials: 'same-origin' });
+    const res = await fetch(assetUrl('/metal-smt.wasm'), { credentials: 'same-origin' });
     const bytes = await res.arrayBuffer();
     const { instance } = await WebAssembly.instantiate(bytes, {});
     smtInst = instance;
@@ -179,7 +179,7 @@ export async function mountSocMetalPanel(hostEl, { onOpenSource, onVerifyProof }
 
   async function ensureTrace() {
     if (traceInst) return traceInst;
-    const res = await fetch('/metal-trace.wasm', { credentials: 'same-origin' });
+    const res = await fetch(assetUrl('/metal-trace.wasm'), { credentials: 'same-origin' });
     const bytes = await res.arrayBuffer();
     const { instance } = await WebAssembly.instantiate(bytes, {});
     traceInst = instance;

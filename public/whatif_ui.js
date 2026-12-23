@@ -1,9 +1,10 @@
 // PhysProof Live — Strictly Lazy What-If Transitive Purity Simulator (Rust ui.wasm)
 // & Zero-Mathlib Graduation Distance Frontier UI (+0 B cold boot, strict CSP: zero inline styles or HTML injection).
 
-import { loadUiWasm, uiWhatIfLoadPplg, uiWhatIfRankMarginal, uiWhatIfSimulate } from './ui_wasm.js';
-
-const { add } = await import(`./figures.js${new URL(import.meta.url).search}`);
+const [{ loadUiWasm, uiWhatIfLoadPplg, uiWhatIfRankMarginal, uiWhatIfSimulate }, { add }] = await Promise.all([
+  import(`./ui_wasm.js${new URL(import.meta.url).search}`),
+  import(`./figures.js${new URL(import.meta.url).search}`),
+]);
 
 const ASSET_V = (() => { try { return new URL(import.meta.url).searchParams.get('v') || ''; } catch { return ''; } })();
 const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);

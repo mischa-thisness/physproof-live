@@ -1,9 +1,10 @@
 // PhysProof Live — Lazy Module Dossier & 3-Zone Split-Trust Renderer
 // Loaded strictly on demand via import(assetUrl('/dossier_ui.js')) when inspecting a module.
 
-import { COUNTS } from './counts_generated.js';
-
-const { MISSING, buildText, customAxioms, fig, fixed, has, percentOf, plain, sumOf } = await import(`./figures.js${new URL(import.meta.url).search}`);
+const [{ COUNTS }, { MISSING, buildText, customAxioms, fig, fixed, has, percentOf, plain, sumOf }] = await Promise.all([
+  import(`./counts_generated.js${new URL(import.meta.url).search}`),
+  import(`./figures.js${new URL(import.meta.url).search}`),
+]);
 
 const FLAG_TRANS_TAINT = 32;
 const FLAG_GUARDED = 64;

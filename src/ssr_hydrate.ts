@@ -54,8 +54,9 @@ export const SSR_HYDRATE_IDS = [
   'stat-pillars-sub',
 ] as const;
 
+/** What the Worker fills in: the version of each script and style sheet, the header figures and the boot payload. `ssr_hydrate_html` in `edge.wasm` does the same. */
 export const SSR_TOKEN_RE =
-  /href="\/app\.css"|href="\/app\.js"|src="\/app\.js"|id="(head-sha|toolchain|mathlib-pin|edge-pill|stat-modules|stat-pure|stat-pure-sub|stat-sorry|stat-sorry-sub|stat-axioms|stat-axioms-sub|stat-loc|stat-decls|stat-vendored|stat-pillars|stat-pillars-sub)"([^>]*)>[^<]*<|<!--PPL_BOOT-->/g;
+  /="(\/[\w-]+\.(?:css|js))"|id="(head-sha|toolchain|mathlib-pin|edge-pill|stat-modules|stat-pure|stat-pure-sub|stat-sorry|stat-sorry-sub|stat-axioms|stat-axioms-sub|stat-loc|stat-decls|stat-vendored|stat-pillars|stat-pillars-sub)"([^>]*)>[^<]*<|<!--PPL_BOOT-->/g;
 
 export function escapeHtml(raw: string): string {
   return raw
@@ -168,12 +169,9 @@ export function ssrInjectHeaderMetrics(
     if (wasmOut !== null) return wasmOut;
   }
 
-  return html.replace(SSR_TOKEN_RE, (match, id?: string, attrs?: string) => {
+  return html.replace(SSR_TOKEN_RE, (match, file?: string, id?: string, attrs?: string) => {
+    if (file) return `="${file}?v=${assetRev}"`;
     if (id) return `id="${id}"${attrs ?? ''}>${idValues[id]}<`;
-    if (match === 'href="/app.css"') return `href="/app.css?v=${assetRev}"`;
-    if (match === 'href="/app.js"') return `href="/app.js?v=${assetRev}"`;
-    if (match === 'src="/app.js"') return `src="/app.js?v=${assetRev}"`;
-    if (match === '<!--PPL_BOOT-->' && bootScriptTag !== undefined) return bootScriptTag;
-    return match;
+    return bootScriptTag ?? match;
   });
 }

@@ -6,7 +6,7 @@
 //   - Cycle-accurate #![no_std] `soc.wasm` 4-phase FSM + 240Hz digital Logic Analyzer over 56-byte WireSample ring
 //   - Live Loop Conveyor, 6/6 HW Mutant Kill-Feed, Real Yosys ECP5 Pareto Frontier, nanoda_lib RTL Kernel Verification & SiliconScopeLedger
 
-import { COUNTS } from './counts_generated.js';
+const { COUNTS } = await import(`./counts_generated.js${new URL(import.meta.url).search}`);
 
 const KB_T_LN2_ZJ_300K = 2.87108; // k_B * 300 K * ln(2) in zeptojoules (10^-21 J) per erased bit
 const SOC_ASSET_SEARCH = (() => {

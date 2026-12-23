@@ -1,5 +1,5 @@
 // PhysProof Live — DOM Shim for tips.wasm (#![no_std] Rust SIMD128)
-import { appendRichSpan } from './rich_span.js';
+const { appendRichSpan } = await import(`./rich_span.js${new URL(import.meta.url).search}`);
 const ASSET_V = new URL(import.meta.url).searchParams.get('v') || '';
 const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
 const SHOW_DELAY_MS = 240, WARM_DELAY_MS = 45, WARM_WINDOW_MS = 380;

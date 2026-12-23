@@ -170,21 +170,11 @@ test('UI Consistency Gate 3: zero legacy #05f5ff cyan drift, strict border-radiu
   assert.deepEqual(sizeIssues, [], `Splintered font-size values (use canonical scale tokens):\n${sizeIssues.join('\n')}`);
 });
 
-test('UI Consistency Gate 4: all lazy CSS links & relative JS dynamic imports propagate ?v= cache-busting', () => {
-  const unversionedCss = [];
-  const unversionedImports = [];
-
-  for (const f of listFiles('.js')) {
-    for (const m of f.text.matchAll(/\.href\s*=\s*['"]([^'"]+\.css)['"]/g)) {
-      unversionedCss.push(`${f.name}: .href = '${m[1]}'`);
-    }
-    for (const m of f.text.matchAll(/\bimport\(\s*['"](\.?\/[^'"]+\.js)['"]\s*\)/g)) {
-      unversionedImports.push(`${f.name}: import('${m[1]}')`);
-    }
-  }
-
-  assert.deepEqual(unversionedCss, [], `Unversioned lazy CSS links (must use assetUrl/search):\n${unversionedCss.join('\n')}`);
-  assert.deepEqual(unversionedImports, [], `Unversioned lazy JS dynamic imports (must propagate ?v=):\n${unversionedImports.join('\n')}`);
+test('UI Consistency Gate 4: scripts load every other script, style sheet and Wasm file with ?v= cache-busting', () => {
+  // The address of an import, a fetch, a worker or a link, written without anything that could add the version.
+  const written = /(?:\bfrom\s*|\bimport\s*\(?\s*|\b(?:fetch|Worker)\(\s*|\.href\s*=\s*)(['"`])[^'"`$]+\.(?:js|css|wasm)\1/g;
+  const unversioned = listFiles('.js').flatMap((f) => [...f.text.matchAll(written)].map(([code]) => `${f.name}: ${code}`));
+  assert.deepEqual(unversioned, [], 'use assetUrl(), and for a fixed import: await import(`./x.js${new URL(import.meta.url).search}`)');
 });
 
 test('UI Consistency Gate 5: #idx-sprite nav symbols & viz_kit.js strict CSP/icon parity', async () => {

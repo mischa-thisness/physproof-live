@@ -1,36 +1,23 @@
 // PhysProof Live — Strictly Lazy-Loaded Persistent-DOM Interactive Full-Stack Glossary
 // Zero cold-boot cost (+0 B on GET /), strict CSP (zero inline styles, zero innerHTML, zero emojis, 0 Hz static).
 
-import {
-  GLOSSARY_CATEGORIES,
-  GLOSSARY_ENTRIES,
-  GLOSSARY_TRAILS,
-  DEFAULT_GLOSSARY_METRICS,
-  formatGlossaryProse,
-  getGlossaryEntry,
-  searchGlossary,
-  tokenizeGlossaryQuery,
-} from './glossary_data.js';
-import {
-  GLOSSARY_MATCH_INDEX,
-  lookupGlossaryTerm,
-  matchGlossaryTermsInText,
-} from './glossary_match.js';
-import { appendRichSpan } from './rich_span.js';
+const [glossaryData, glossaryMatch, { appendRichSpan }] = await Promise.all([
+  import(`./glossary_data.js${new URL(import.meta.url).search}`),
+  import(`./glossary_match.js${new URL(import.meta.url).search}`),
+  import(`./rich_span.js${new URL(import.meta.url).search}`),
+]);
 
-export {
+export const {
   GLOSSARY_CATEGORIES,
   GLOSSARY_ENTRIES,
   GLOSSARY_TRAILS,
   DEFAULT_GLOSSARY_METRICS,
-  GLOSSARY_MATCH_INDEX,
   formatGlossaryProse,
   getGlossaryEntry,
   searchGlossary,
   tokenizeGlossaryQuery,
-  lookupGlossaryTerm,
-  matchGlossaryTermsInText,
-};
+} = glossaryData;
+export const { GLOSSARY_MATCH_INDEX, lookupGlossaryTerm, matchGlossaryTermsInText } = glossaryMatch;
 
 const CAT_LABEL = Object.fromEntries(GLOSSARY_CATEGORIES.map((c) => [c.id, c.label]));
 const ENTRY_BY_ID = new Map(GLOSSARY_ENTRIES.map((e) => [e.id, e]));

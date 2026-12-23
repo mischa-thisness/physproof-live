@@ -1037,10 +1037,9 @@ function filterByGradMode(mode) {
   import(assetUrl('/whatif_ui.js')).then((m) => m.getGradPathsForMode(mode)).then((r) => { if (r?.paths?.length) filterIndexByModuleSet(r.paths, r.label); }).catch(() => {});
 }
 function ensureToolbarLoaded() {
-  if (toolbarCtl) return Promise.resolve(toolbarCtl);
-  toolbarP ||= import(assetUrl('/index_toolbar.js')).then((mod) => {
-    toolbarMod = mod;
-    toolbarCtl = mod.createIndexToolbar({
+  return (toolbarP ||= Promise.all([import(assetUrl('/index_toolbar.js')), import(assetUrl('/search_concepts.js'))]).then(([mod, concepts]) => {
+    toolbarMod = { ...mod, ...concepts };
+    toolbarCtl ||= mod.createIndexToolbar({
       areaWrap: el('area-wrap'), areaBtn: el('area-btn'), vendorWrap: el('vendor-wrap'), vendorBtn: el('vendor-toggle'), fmtNum,
       ensureVendorCounts: () => { if (!vendorIdx && !vendorLoadP) ensureVendorLoaded(false); },
       isolateGraph: isolateGraphModuleSet, openWhatIf: () => openWhatIfBoard(-1), filterGrad: filterByGradMode,
@@ -1064,8 +1063,7 @@ function ensureToolbarLoaded() {
     });
     if (qInput?.value.trim() && wasmInstance) runSearch(false);
     return toolbarCtl;
-  }).catch(() => { toolbarP = null; return null; });
-  return toolbarP;
+  }).catch(() => (toolbarP = null)));
 }
 
 function runSearch(resetScroll = true) {
@@ -2194,7 +2192,7 @@ async function boot() {
     .then((r) => { if (!r.ok) throw new Error(`bin HTTP ${r.status}`); return r.arrayBuffer(); });
   const wasmPromise = baked?.wasmB64
     ? Promise.resolve(base64ToBytes(baked.wasmB64))
-    : fetch('/physproof.wasm').then((r) => { if (!r.ok) throw new Error(`wasm HTTP ${r.status}`); return r.arrayBuffer(); });
+    : fetch(assetUrl('/physproof.wasm')).then((r) => { if (!r.ok) throw new Error(`wasm HTTP ${r.status}`); return r.arrayBuffer(); });
   const metaPromise = baked?.meta
     ? Promise.resolve(baked.meta)
     : fetch('/data/meta.json').then((r) => { if (!r.ok) throw new Error(`meta HTTP ${r.status}`); return r.json(); });

@@ -3750,7 +3750,8 @@ test('Gate 0 Contract Harness (CNL-20261208-E8E3): decoupled SSR_TOKEN_RE across
     },
   };
   const hydrated = ssrInjectHeaderMetrics(htmlSrc, sampleMeta, 'SEA', 'HTTP/3', '0.16.0', '<script id="ppl-boot">{}</script>');
-  assert.ok(hydrated.includes('href="/app.css?v=0.16.0"') && hydrated.includes('src="/app.js?v=0.16.0"'));
+  const files = new Set([...hydrated.matchAll(/="(\/[^"]+\.(?:js|css)(?:\?[^"]*)?)"/g)].map((m) => m[1]));
+  assert.deepEqual([...files], ['/app.css?v=0.16.0', '/app.js?v=0.16.0', '/pre_route.js?v=0.16.0'], 'each script and style sheet carries the version');
   assert.ok(hydrated.includes('<script id="ppl-boot">{}</script>'));
   const expectedById = {
     'head-sha': '67d9636bd9',
@@ -3925,7 +3926,8 @@ test('v0.16.0 Bare-Metal #![no_std] Rust Wasm Consolidation: physproof.wasm pars
   assert.equal(runScan('/physproof.bin'), false);
 
   const { ssrInjectHeaderMetrics } = await import('../src/ssr_hydrate.ts');
-  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  // The start page, then one more address of a script and some that only look like one.
+  const htmlSrc = `${fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8')}="/a_b-C9.js"="/.js"="/a/b.js"="/a.json"="//a.css"="/a.js?v=1"='/a.js'="/a.css`;
   const metaJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'meta.json'), 'utf8'));
   const bootTag = '<script id="ppl-boot" type="application/json">{"ok":true}</script>';
   const jsHydrated = ssrInjectHeaderMetrics(htmlSrc, metaJson, 'SEA', 'HTTP/3', '0.16.0', bootTag);
@@ -3966,6 +3968,7 @@ test('v0.16.0 Bare-Metal #![no_std] Rust Wasm Consolidation: physproof.wasm pars
   const outStart = (sp + hB.byteLength + mLen + 15) & ~15;
   const wasmHydrated = dec.decode(new Uint8Array(ee.memory.buffer, outStart, outLen));
   assert.equal(wasmHydrated, jsHydrated, 'edge.wasm ssr_hydrate_html must match JS ssrInjectHeaderMetrics byte-for-byte');
+  assert.ok(wasmHydrated.endsWith(`="/a_b-C9.js?v=0.16.0"="/.js"="/a/b.js"="/a.json"="//a.css"="/a.js?v=1"='/a.js'="/a.css`));
 
   // 4. Zero forced reflow & zero JS parseSearchQuery in cold-boot app.js; thin shims in frames/palette/lab
   const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
@@ -6526,7 +6529,8 @@ test('INDEX area symbology, clean Sort, 4 clearable presets, Rust Wasm hybrid co
   assert.ok(appJs.includes('userColOverride === name') && appJs.includes('userColOverride = null;'), 'Clicking an active column preset must clear override back to responsive auto-default');
 
   // 4. Hybrid Concept Synonym + Rust Wasm SIMD128 OR-group + OSA Damerau-Levenshtein fuzzy fallback
-  const { expandHybridQuery, AREA_GLYPHS, VENDOR_SPECS } = await import('../public/index_toolbar.js');
+  const { AREA_GLYPHS, VENDOR_SPECS } = await import('../public/index_toolbar.js');
+  const { expandHybridQuery } = await import('../public/search_concepts.js');
   assert.ok(Object.keys(AREA_GLYPHS).length >= 24 && VENDOR_SPECS.length >= 6);
   const consExp = expandHybridQuery('consciousness');
   assert.equal(consExp.expanded, true);
@@ -6620,13 +6624,13 @@ test('Pillars 1-4: Cross-Layer Concept Ray (INDEX/#graph/Cmd+K), Rust ui.wasm Wh
   assert.ok(!/\.style\.|innerHTML\s*=/.test(whatIfJs), 'public/whatif_ui.js must preserve strict CSP (0 .style., 0 innerHTML)');
 
   // 2. Pillar 1: Cross-Layer Concept Ray (INDEX + #graph + Cmd+K)
-  const { matchesHybridText, expandHybridQuery } = await import('../public/index_toolbar.js');
+  const { matchesHybridText, expandHybridQuery } = await import('../public/search_concepts.js');
   const expCons = expandHybridQuery('consciousness');
   assert.equal(matchesHybridText('physproof.foundations.awareness.core four-condition predicate', expCons.query, false), true);
   assert.equal(matchesHybridText('physproof.foundations.landauererasure heat dissipation', 'landuer', false), false);
   assert.equal(matchesHybridText('physproof.foundations.landauererasure heat dissipation', 'landuer', true), true);
   assert.ok(htmlSrc.includes('id="search-graph-btn"') && htmlSrc.includes('id="mfp-whatif-btn"') && htmlSrc.includes('id="mfp-grad-zero"') && htmlSrc.includes('id="mfp-grad-near"'));
-  assert.ok(graphJs.includes("import(assetUrl('/index_toolbar.js'))") && graphJs.includes('searchModeLabel'));
+  assert.ok(graphJs.includes("import(assetUrl('/search_concepts.js'))") && graphJs.includes('searchModeLabel'));
   assert.ok(palJs.includes('What-If Purity Simulator') && palJs.includes('Zero-Mathlib Graduation Frontier') && palJs.includes('Concept Ray'));
 
   // 3. Pillar 2: Bare-metal Rust ui.wasm What-If Transitive Purity & Marginal Unlock Simulator

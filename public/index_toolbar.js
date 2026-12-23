@@ -46,10 +46,6 @@ export function areaGlyphId(name) {
   return AREA_GLYPHS[name] || '#ag-all';
 }
 
-import { CONCEPT_CLUSTERS, expandHybridQuery, matchesHybridText } from './search_concepts.js';
-
-export { CONCEPT_CLUSTERS, expandHybridQuery, matchesHybridText };
-
 export const VENDOR_SPECS = Object.freeze([
   { key: 'vendor/openai-math', label: 'OpenAI Math', sub: 'vendor/openai-math · Apache-2.0', glyph: '#ag-openai', lazy: true },
   { key: 'vendor/openai-pi-exponent', label: 'OpenAI π-Exp', sub: 'vendor/openai-pi-exponent · Apache-2.0', glyph: '#ag-pi', lazy: true },
