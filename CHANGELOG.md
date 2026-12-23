@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (`v0.19.31` — Live Feed `DISPATCH` Filter for Major Discoveries, Milestones & Journal Significance)
+- **Live Feed `DISPATCH` Filter Chip, `log.wasm` `SUB_DISPATCH` Subtype & Server-Side O(log N) Forever Index (`crates/physproof-log/src/lib.rs`, `public/log.wasm`, `src/live_trace_room.ts`, `src/agent_interop.ts`, `public/webmcp.js`, `public/index.html`, `public/journal.js`, `public/live_gap_sync.js`, `public/live_intel.css`, `public/live_search.js`, `public/live_ui.js`, `crates/physproof-tips/src/catalog.rs`, `public/tips.wasm`, `tests/live_dispatch_filter.test.mjs` — 2026-12-23):**
+  - Added semantic subtype `SUB_DISPATCH = 12` to `log.wasm` (`filter_v2`, `subtype_counts`, non-noise preservation) and the purple compass **`DISPATCH`** chip (`data-lf-cat="dispatch"`, `+0 B` cold boot on `app.js`/`app.css`) alongside `AGENT`, `BUILD`, and `ISSUES` in `#live-filter-bar`, plus search operators `is:dispatch`, `is:milestone`, `is:major`, and `-is:dispatch`.
+  - Upgraded `LiveTraceRoom` to `SCHEMA_VER = '4'` with a lightweight `dispatch_events (seq INTEGER PRIMARY KEY)` index table maintained in O(1) on `ingest()` and non-blocking 25k-row `alarm()` backfill for existing 1.2M+ row rooms, enabling instant O(log N) `/?log=live&room=<r>&kind=dispatch` queries across the entire forever log from `#1` to `latest` without polluting client `earliestSeq` history hydration.
+  - Added `kind: "dispatch"` parity to Remote MCP `physproof_live_feed`, WebMCP `physproof_live_feed`, and `#journal`'s live dispatch pull, plus a dual-layer `lfCat:dispatch` rollover tooltip in `tips.wasm`, purple `◆ N dispatches` EKG stat pill, and responsive container-query layout verified from `350px` mobile to `1440px+` desktop.
+  - Bumped `ASSET_REV` to `0.19.31` (`/__edge_root_v165`).
+
 ### Changed (Schema.org `/datasets.json` DataCatalog v2, Edge Caching & Complete Invalidation)
 - **Upgraded `/datasets.json` (`ppl-datasets-v2`) (`src/agent_interop.ts`, `src/worker.ts`, `wrangler.jsonc`, `tests/datasets_catalog.test.mjs` — 2026-12-23):**
   - Expanded the dynamically generated Schema.org `DataCatalog` from 10 to **15** datasets (`66` `schema.org/DataDownload` distributions) covering `/bench-v1.json`, `/tags.json`, `/chronicle.json` + `/history.json` + `/changes.json` + `/feed.xml`, `/meta.json` + binary packs (`/physproof.bin`, `/vendor.bin`, `/graph.bin`, `/pci-simplex.bin`), `/CITATION.cff` + `/formalization.yaml` + `/tours.json` + `/exhibits.json`, all `10` lab manifests (incl. `/lab-magic.json`), and `/control-cert.json` + `/noetheron-fixtures.json` + `/engine.bin`.

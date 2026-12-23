@@ -303,6 +303,12 @@ export function extractLeanModulesFromText(text: string): string[] {
   return [...out];
 }
 
+const DISPATCH_EVENT_RE = /^\s*\[DISPATCH(?:\|[a-z0-9_-]+)?\]/i;
+
+export function isDispatchEventText(text: string): boolean {
+  return typeof text === 'string' && DISPATCH_EVENT_RE.test(text);
+}
+
 export interface LiveEventsPage {
   first_seq: number;
   latest_seq: number;
@@ -314,6 +320,7 @@ export interface LiveEventsPage {
   events: StoredTraceEvent[];
   filtered?: boolean;
   scanned_window?: number;
+  dispatch_backfilling?: boolean;
 }
 
 export interface LiveFeedSnapshot {
@@ -357,7 +364,7 @@ const MAX_CHUNKS_PER_SYNC = 25;
 const ROLLUP_BATCH_CHUNKS = 20;
 const MAX_ROLLUPS_PER_SYNC = 2;
 const MAX_ROLLUP_BYTES = 8 * 1024 * 1024;
-const SCHEMA_VER = '3';
+const SCHEMA_VER = '4';
 const BUILD_STALE_MS = 10 * 60 * 1000;
 const MAX_RUN_SUMMARIES = 50;
 const MAX_INGEST_ROWS = 100;
@@ -427,6 +434,8 @@ export class LiveTraceRoom extends DurableObject<Env> {
   private archiveInFlight: Promise<LiveArchiveSyncResult> | null = null;
   private activeModulesCache: { at: number; modules: LiveActiveModule[] } | null = null;
   private pendingArchiveRoom: string | null = null;
+  private dispatchIdxDone: boolean | null = null;
+  private dispatchIdxCursor = 0;
   private readonly lineClassifier = new LineClassifier(logWasmModule);
 
   constructor(ctx: DurableObjectState, env: Env) {
@@ -513,6 +522,9 @@ export class LiveTraceRoom extends DurableObject<Env> {
           CREATE TABLE IF NOT EXISTS archive_state (
             k TEXT PRIMARY KEY,
             v TEXT NOT NULL
+          );
+          CREATE TABLE IF NOT EXISTS dispatch_events (
+            seq INTEGER PRIMARY KEY
           );
           CREATE INDEX IF NOT EXISTS idx_events_ts ON events(ts);
           CREATE INDEX IF NOT EXISTS idx_build_samples_run_seq ON build_samples(run_id, seq);
@@ -656,6 +668,44 @@ export class LiveTraceRoom extends DurableObject<Env> {
             'UPDATE session_meta SET total_build_runs = ? WHERE id = 1',
             runCnt || 0
           );
+        }
+
+        // v4: O(log N) forever dispatch index. Existing rooms backfill in 25k-row chunks via alarm()
+        // so constructor never scans a 1.2M+ row table inside blockConcurrencyWhile.
+        const dpDoneRow = this.ctx.storage.sql
+          .exec<{ v: string }>("SELECT v FROM archive_state WHERE k = 'dispatch_idx_done'")
+          .toArray()[0];
+        if (dpDoneRow?.v !== '1') {
+          const bRow = this.ctx.storage.sql
+            .exec<{ latest_seq: number; total_events: number }>(
+              'SELECT latest_seq, total_events FROM session_meta WHERE id = 1'
+            )
+            .toArray()[0];
+          if (!bRow || bRow.total_events <= 0 || bRow.latest_seq <= 0) {
+            this.ctx.storage.sql.exec("INSERT OR REPLACE INTO archive_state (k, v) VALUES ('dispatch_idx_done', '1')");
+            this.ctx.storage.sql.exec("INSERT OR REPLACE INTO archive_state (k, v) VALUES ('dispatch_idx_cursor', '0')");
+            this.dispatchIdxDone = true;
+            this.dispatchIdxCursor = 0;
+          } else {
+            const curRow = this.ctx.storage.sql
+              .exec<{ v: string }>("SELECT v FROM archive_state WHERE k = 'dispatch_idx_cursor'")
+              .toArray()[0];
+            const startCur = curRow ? parseInt(curRow.v, 10) || bRow.latest_seq + 1 : bRow.latest_seq + 1;
+            if (!curRow) {
+              this.ctx.storage.sql.exec(
+                "INSERT OR REPLACE INTO archive_state (k, v) VALUES ('dispatch_idx_cursor', ?)",
+                String(startCur)
+              );
+            }
+            this.dispatchIdxDone = false;
+            this.dispatchIdxCursor = startCur;
+            if ((await this.ctx.storage.getAlarm()) === null) {
+              await this.ctx.storage.setAlarm(Date.now() + 250);
+            }
+          }
+        } else {
+          this.dispatchIdxDone = true;
+          this.dispatchIdxCursor = 0;
         }
 
         this.ctx.storage.sql.exec(
@@ -951,6 +1001,96 @@ export class LiveTraceRoom extends DurableObject<Env> {
       ? Math.floor(opts.since_ts)
       : 0;
     const hasFilter = Boolean(kindFilter || modPrefix || qFilter || sinceTs > 0);
+
+    if (kindFilter === 'dispatch') {
+      let idxState = this.ensureDispatchIndexState();
+      if (!idxState.done) {
+        const stillMore = this.backfillDispatchChunk(25_000);
+        idxState = this.ensureDispatchIndexState();
+        if (stillMore && (await this.ctx.storage.getAlarm()) === null) {
+          try {
+            await this.ctx.storage.setAlarm(Date.now() + 200);
+          } catch (_) {}
+        }
+      }
+      const hasBefore = typeof opts.before_seq === 'number' && opts.before_seq > 0;
+      const isForward = !hasBefore && typeof opts.after_seq === 'number' && opts.after_seq >= 0;
+      const hasSecondary = Boolean(modPrefix || qFilter || sinceTs > 0);
+      const SCAN_WINDOW = 5000;
+      const fetchLim = hasSecondary ? SCAN_WINDOW : lim + 1;
+
+      let rawRows: StoredTraceEvent[];
+      if (hasBefore) {
+        rawRows = this.readEventRows(
+          'SELECT e.seq, e.ts, e.kind, e.module, e.model, e.text, e.run_id FROM (SELECT seq FROM dispatch_events WHERE seq < ? ORDER BY seq DESC LIMIT ?) d JOIN events e ON e.seq = d.seq ORDER BY e.seq ASC',
+          Math.floor(opts.before_seq!),
+          fetchLim
+        );
+      } else if (isForward) {
+        rawRows = this.readEventRows(
+          'SELECT e.seq, e.ts, e.kind, e.module, e.model, e.text, e.run_id FROM (SELECT seq FROM dispatch_events WHERE seq > ? ORDER BY seq ASC LIMIT ?) d JOIN events e ON e.seq = d.seq ORDER BY e.seq ASC',
+          Math.floor(opts.after_seq!),
+          fetchLim
+        );
+      } else {
+        rawRows = this.readEventRows(
+          'SELECT e.seq, e.ts, e.kind, e.module, e.model, e.text, e.run_id FROM (SELECT seq FROM dispatch_events ORDER BY seq DESC LIMIT ?) d JOIN events e ON e.seq = d.seq ORDER BY e.seq ASC',
+          fetchLim
+        );
+      }
+
+      if (!hasSecondary) {
+        const hasMoreIndexed = rawRows.length > lim;
+        const events = isForward ? rawRows.slice(0, lim) : rawRows.slice(-lim);
+        const firstInPage = events.length ? events[0].seq : 0;
+        const lastInPage = events.length ? events[events.length - 1].seq : 0;
+        return {
+          first_seq: bounds.first_seq || 0,
+          latest_seq: bounds.latest_seq || 0,
+          total_events: bounds.total_events || 0,
+          has_more_before: isForward
+            ? (firstInPage > 0 && bounds.first_seq > 0 && firstInPage > bounds.first_seq)
+            : (hasMoreIndexed || !idxState.done),
+          has_more_after: isForward
+            ? hasMoreIndexed
+            : (lastInPage > 0 && bounds.latest_seq > 0 && lastInPage < bounds.latest_seq),
+          next_before_seq: firstInPage || (!idxState.done ? idxState.cursor : 0),
+          next_after_seq: lastInPage,
+          events,
+          filtered: true,
+          ...(idxState.done ? {} : { dispatch_backfilling: true }),
+        };
+      }
+
+      const matched = rawRows.filter((ev) => {
+        if (sinceTs > 0 && (ev.ts || 0) < sinceTs) return false;
+        if (modPrefix && !(ev.module || '').toLowerCase().startsWith(modPrefix)) return false;
+        if (qFilter) {
+          const hay = `${ev.module || ''}\n${ev.model || ''}\n${ev.text || ''}`.toLowerCase();
+          if (!hay.includes(qFilter)) return false;
+        }
+        return true;
+      });
+      const events = isForward ? matched.slice(0, lim) : matched.slice(-lim);
+      const winFirst = rawRows.length ? rawRows[0].seq : 0;
+      const winLast = rawRows.length ? rawRows[rawRows.length - 1].seq : 0;
+      const firstInPage = events.length ? events[0].seq : winFirst;
+      const lastInPage = events.length ? events[events.length - 1].seq : winLast;
+      const moreInWindow = rawRows.length >= fetchLim;
+      return {
+        first_seq: bounds.first_seq || 0,
+        latest_seq: bounds.latest_seq || 0,
+        total_events: bounds.total_events || 0,
+        has_more_before: !isForward && (matched.length > lim || moreInWindow || !idxState.done),
+        has_more_after: isForward && (matched.length > lim || moreInWindow),
+        next_before_seq: (!isForward && matched.length > lim ? firstInPage : winFirst) || (!idxState.done ? idxState.cursor : 0),
+        next_after_seq: isForward && matched.length > lim ? lastInPage : winLast,
+        events,
+        filtered: true,
+        scanned_window: rawRows.length,
+        ...(idxState.done ? {} : { dispatch_backfilling: true }),
+      };
+    }
 
     if (!hasFilter) {
       let events: StoredTraceEvent[];
@@ -1903,8 +2043,82 @@ export class LiveTraceRoom extends DurableObject<Env> {
     };
   }
 
+  private ensureDispatchIndexState(): { done: boolean; cursor: number } {
+    if (this.dispatchIdxDone !== null) {
+      return { done: this.dispatchIdxDone, cursor: this.dispatchIdxCursor };
+    }
+    const doneRow = this.ctx.storage.sql
+      .exec<{ v: string }>("SELECT v FROM archive_state WHERE k = 'dispatch_idx_done'")
+      .toArray()[0];
+    if (doneRow?.v === '1') {
+      this.dispatchIdxDone = true;
+      this.dispatchIdxCursor = 0;
+      return { done: true, cursor: 0 };
+    }
+    const curRow = this.ctx.storage.sql
+      .exec<{ v: string }>("SELECT v FROM archive_state WHERE k = 'dispatch_idx_cursor'")
+      .toArray()[0];
+    const bounds = this.readEventBounds();
+    if (bounds.total_events <= 0 || bounds.latest_seq <= 0) {
+      this.ctx.storage.sql.exec("INSERT OR REPLACE INTO archive_state (k, v) VALUES ('dispatch_idx_done', '1')");
+      this.ctx.storage.sql.exec("INSERT OR REPLACE INTO archive_state (k, v) VALUES ('dispatch_idx_cursor', '0')");
+      this.dispatchIdxDone = true;
+      this.dispatchIdxCursor = 0;
+      return { done: true, cursor: 0 };
+    }
+    const cur = curRow ? parseInt(curRow.v, 10) || bounds.latest_seq + 1 : bounds.latest_seq + 1;
+    this.dispatchIdxDone = false;
+    this.dispatchIdxCursor = cur;
+    return { done: false, cursor: cur };
+  }
+
+  /** Scan one bounded backward seq slice into `dispatch_events` so large rooms index without stalling. */
+  private backfillDispatchChunk(maxRows = 25_000): boolean {
+    const st = this.ensureDispatchIndexState();
+    if (st.done) return false;
+    const bounds = this.readEventBounds();
+    const firstSeq = bounds.first_seq || 1;
+    const hi = st.cursor > 0 ? st.cursor : bounds.latest_seq + 1;
+    if (hi <= firstSeq) {
+      this.ctx.storage.sql.exec("INSERT OR REPLACE INTO archive_state (k, v) VALUES ('dispatch_idx_done', '1')");
+      this.ctx.storage.sql.exec("INSERT OR REPLACE INTO archive_state (k, v) VALUES ('dispatch_idx_cursor', '0')");
+      this.dispatchIdxDone = true;
+      this.dispatchIdxCursor = 0;
+      return false;
+    }
+    const lo = Math.max(firstSeq, hi - Math.max(1000, maxRows));
+    const rows = this.ctx.storage.sql
+      .exec<{ seq: number; text: string }>(
+        "SELECT seq, text FROM events WHERE seq >= ? AND seq < ? AND kind = 'status' AND LTRIM(text, ' \t\r\n') LIKE '[DISPATCH%'",
+        lo,
+        hi
+      )
+      .toArray();
+    for (const r of rows) {
+      if (isDispatchEventText(r.text)) {
+        this.ctx.storage.sql.exec('INSERT OR IGNORE INTO dispatch_events (seq) VALUES (?)', r.seq);
+      }
+    }
+    if (lo <= firstSeq) {
+      this.ctx.storage.sql.exec("INSERT OR REPLACE INTO archive_state (k, v) VALUES ('dispatch_idx_done', '1')");
+      this.ctx.storage.sql.exec("INSERT OR REPLACE INTO archive_state (k, v) VALUES ('dispatch_idx_cursor', '0')");
+      this.dispatchIdxDone = true;
+      this.dispatchIdxCursor = 0;
+      return false;
+    }
+    this.ctx.storage.sql.exec(
+      "INSERT OR REPLACE INTO archive_state (k, v) VALUES ('dispatch_idx_cursor', ?)",
+      String(lo)
+    );
+    this.dispatchIdxDone = false;
+    this.dispatchIdxCursor = lo;
+    return true;
+  }
+
   async alarm(): Promise<void> {
-    if (this.countNextRun()) await this.ctx.storage.setAlarm(Date.now() + 250);
+    const moreRuns = this.countNextRun();
+    const moreDispatches = this.backfillDispatchChunk();
+    if (moreRuns || moreDispatches) await this.ctx.storage.setAlarm(Date.now() + 200);
     let room = this.pendingArchiveRoom;
     if (!room) {
       const row = this.ctx.storage.sql
@@ -1922,6 +2136,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
     this.pendingArchiveRoom = null;
     if (room) {
       await this.syncArchiveToR2(room, false);
+      if (moreRuns || moreDispatches) await this.ctx.storage.setAlarm(Date.now() + 200);
     }
   }
 
@@ -2126,6 +2341,9 @@ export class LiveTraceRoom extends DurableObject<Env> {
             eventRunId
           )
           .one();
+        if (kind === 'status' && off === 0 && isDispatchEventText(part)) {
+          this.ctx.storage.sql.exec('INSERT OR IGNORE INTO dispatch_events (seq) VALUES (?)', row.seq);
+        }
         inserted.push({
           seq: row.seq,
           ts,

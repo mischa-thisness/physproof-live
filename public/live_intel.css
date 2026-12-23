@@ -65,7 +65,7 @@
 #live-streams[data-cols="4"] .ev-lean-frac,#live-streams[data-cols="5"] .ev-lean-frac{display:none}
 
 .ev-tag-pill,.ev-nt-badge{--tc:var(--ink-2);display:inline-flex;align-items:center;gap:4px;padding:1px 6px 1px 5px;border-radius:var(--radius-ctrl);border:1px solid color-mix(in srgb,var(--tc) 38%,var(--rule-lo));background:color-mix(in srgb,var(--tc) 11%,#020408);color:color-mix(in srgb,var(--tc) 92%,var(--ink-0));font-size:9.5px;line-height:1.45;letter-spacing:.06em;font-weight:700;flex-shrink:0}
-.ev-tag-pill.tp-status{--tc:#94a3b8}.ev-tag-pill.tp-think{--tc:#38bdf8}.ev-tag-pill.tp-tool{--tc:#fbbf24}.ev-tag-pill.tp-lean{--tc:#34d399}.ev-tag-pill.tp-built{--tc:#34d399}.ev-tag-pill.tp-error{--tc:#f87171}.ev-tag-pill.tp-sorry{--tc:#fbbf24;border-style:dashed}.ev-tag-pill.tp-axiom{--tc:#c084fc}.ev-tag-pill.tp-warn{--tc:#d97706}.ev-tag-pill.tp-note{--tc:#64748b}.ev-tag-pill.tp-hint{--tc:#60a5fa}.ev-tag-pill.tp-step{--tc:#94a3b8}
+.ev-tag-pill.tp-status{--tc:#94a3b8}.ev-tag-pill.tp-dispatch{--tc:#c084fc}.ev-tag-pill.tp-think{--tc:#38bdf8}.ev-tag-pill.tp-tool{--tc:#fbbf24}.ev-tag-pill.tp-lean{--tc:#34d399}.ev-tag-pill.tp-built{--tc:#34d399}.ev-tag-pill.tp-error{--tc:#f87171}.ev-tag-pill.tp-sorry{--tc:#fbbf24;border-style:dashed}.ev-tag-pill.tp-axiom{--tc:#c084fc}.ev-tag-pill.tp-warn{--tc:#d97706}.ev-tag-pill.tp-note{--tc:#64748b}.ev-tag-pill.tp-hint{--tc:#60a5fa}.ev-tag-pill.tp-step{--tc:#94a3b8}
 .ev-st-badge.st-lean{--tc:#34d399}.ev-st-badge.st-warn{--tc:#f59e0b}.ev-st-badge.st-attach{--tc:#22d3ee}.ev-st-badge.st-detach{--tc:#64748b;opacity:.84}.ev-st-badge.st-lab{--tc:#c084fc}
 .ev-body-notice{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding-top:1px;white-space:normal}
 .ev-nt-badge{font-size:9px;padding:1px 5px 1px 4px}
@@ -83,12 +83,15 @@
 .ev-intel-ico{width:9.5px;height:9.5px;display:block;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .lf-chip{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;flex-shrink:0}
 .lf-chip-ico{width:10px;height:10px;display:block;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.lf-chip-dispatch{color:rgba(192,132,252,.90);border-color:rgba(192,132,252,.36)}
+.lf-chip[data-lf-cat="dispatch"][aria-pressed="true"]{background:rgba(192,132,252,.18);color:#f3e8ff;border-color:var(--pillar)}
 .lf-chip-agent{color:rgba(56,189,248,.82);border-color:rgba(56,189,248,.30)}
 .lf-chip[data-lf-cat="agent"][aria-pressed="true"]{background:rgba(56,189,248,.16);color:#bae6fd;border-color:var(--live)}
 .lf-chip-build{color:rgba(52,211,153,.84);border-color:rgba(52,211,153,.30)}
 .lf-chip[data-lf-cat="build"][aria-pressed="true"]{background:rgba(52,211,153,.16);color:#a7f3d0;border-color:var(--pure)}
 .lf-chip-issues{color:rgba(251,146,60,.88);border-color:rgba(248,113,113,.34)}
 .lf-chip[data-lf-cat="issues"][aria-pressed="true"]{background:linear-gradient(135deg,rgba(248,113,113,.18),rgba(245,158,11,.15));color:#fecaca;border-color:var(--ax)}
+.live-empty-msg{padding:24px 14px;text-align:center;font-size:11px;color:var(--ink-3);letter-spacing:.02em}
 
 /* Unified cross-feed typography, pill geometry, pixel-aligned headers & full-width 4-feed quad layout */
 .live-feed{font-family:var(--font);font-size:11.5px;line-height:1.48;font-weight:400}
@@ -505,6 +508,8 @@ button.ev-card-title:hover{color:var(--pure);text-decoration:underline}
   #live-mode-group,#live-pane #live-mode-group{flex:1 1 auto}
   #live-pane #live-mode-group .fbtn{flex:1 1 auto;padding-inline:4px;letter-spacing:0;font-size:10.5px;gap:3px}
 }
+@container live (max-width:490px){#live-pane #live-filter-bar{gap:3px;padding:3px 6px}#live-pane #live-view-mode .fbtn,#live-pane .lf-chip{padding:2px 4px;font-size:9px;letter-spacing:.01em}#live-pane #live-cat-chips{gap:2.5px}#live-pane .lf-chip-ico{display:none}}
+@container live (max-width:385px){#live-pane #live-filter-bar{flex-wrap:wrap;row-gap:3px}#live-pane #live-cat-chips{margin-left:0}}
 @container live (max-width:364px){#live-pane #live-view-mode .fbtn,#live-pane .lf-chip{padding-inline:3px;letter-spacing:0}}
 @container live (max-width:470px){#live-mode-group .fbtn svg{display:none}}
 @container live (max-width:345px){#live-pane #live-mode-group .fbtn{font-size:9.5px;padding-inline:2px}}

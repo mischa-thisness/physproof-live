@@ -151,8 +151,9 @@ test('metal-status.json schema, Worker route, and lazy size budgets hold', () =>
   assert.ok(wranglerSrc.includes('"/metal-status.json"'));
 
   const liveUiSrc = fs.readFileSync(path.join(ROOT, 'public/live_ui.js'), 'utf8');
+  const liveGapSrc = fs.readFileSync(path.join(ROOT, 'public/live_gap_sync.js'), 'utf8');
   assert.ok(liveUiSrc.includes("dest.kind === 'engine'"));
-  assert.ok(liveUiSrc.includes('physproof|system|live|forge|metal'));
+  assert.ok((liveUiSrc + liveGapSrc).includes('physproof|system|live|forge|metal'));
 
   const engineGz = zlib.gzipSync(fs.readFileSync(path.join(ROOT, 'public/engine_ui.js'))).length;
   assert.ok(engineGz < 48 * 1024, `engine_ui.js gzip ${engineGz} exceeded 48 KiB budget`);

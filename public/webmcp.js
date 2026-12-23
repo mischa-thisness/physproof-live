@@ -169,7 +169,7 @@ export const READONLY_TOOLS = [
       properties: {
         room: { type: 'string', enum: ['main', 'lean-os', 'soc', 'lab', 'control', 'engine'], default: 'main' },
         limit: { type: 'integer', minimum: 1, maximum: 100, default: 30 },
-        kind: { type: 'string', enum: ['thinking', 'tool', 'lean', 'status'] },
+        kind: { type: 'string', enum: ['thinking', 'tool', 'lean', 'status', 'dispatch'] },
         module: { type: 'string' },
         query: { type: 'string' },
       },

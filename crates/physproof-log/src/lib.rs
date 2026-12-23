@@ -20,7 +20,7 @@ static mut QUANT_OUT: [f64; 6] = [0.0; 6];
 static mut SUBTYPE_COUNTS: [u32; 16] = [0; 16];
 static mut BUILD_SUMMARY_OUT: [f64; 12] = [0.0; 12];
 
-// Semantic event subtypes (bits 0..11 of subtype_mask in filter_v2)
+// Semantic event subtypes (bits 0..12 of subtype_mask in filter_v2)
 const SUB_STATUS: u8 = 0;
 const SUB_THINK: u8 = 1;
 const SUB_TOOL: u8 = 2;
@@ -33,6 +33,12 @@ const SUB_WARN: u8 = 8;
 const SUB_NOTE: u8 = 9;
 const SUB_HINT: u8 = 10;
 const SUB_STEP: u8 = 11;
+const SUB_DISPATCH: u8 = 12;
+
+#[inline(always)]
+fn is_noise_sub(sub: u8) -> bool {
+    sub >= SUB_WARN && sub <= SUB_STEP
+}
 
 const META_INDENT: u8 = 1;
 const META_FENCE: u8 = 2;
@@ -466,11 +472,63 @@ unsafe fn bytes_contains(hay: *const u8, hlen: usize, pat: &[u8]) -> bool {
     unsafe { simd_contains(hay, hlen, pat.as_ptr(), pat.len()) }
 }
 
+/// Match `[dispatch]` or `[dispatch|<a-z0-9_-]+]` at the start of a lowercased status body.
+#[inline(always)]
+unsafe fn is_dispatch_prefix(tp: *const u8, tl: usize) -> bool {
+    unsafe {
+        if !bytes_starts_with(tp, tl, b"[dispatch") {
+            return false;
+        }
+        if tl >= 10 && *tp.add(9) == b']' {
+            return true;
+        }
+        if tl >= 12 && *tp.add(9) == b'|' {
+            let mut i = 10usize;
+            while i < tl && i < 64 {
+                let b = *tp.add(i);
+                if b == b']' {
+                    return i > 10;
+                }
+                let ok = (b >= b'a' && b <= b'z')
+                    || (b >= b'0' && b <= b'9')
+                    || b == b'_'
+                    || b == b'-';
+                if !ok {
+                    return false;
+                }
+                i += 1;
+            }
+        }
+        false
+    }
+}
+
 /// Deterministic zero-alloc semantic classifier for lowercased UTF-8 record body (`hay[0..body_len]`).
 /// If search text encodes `<raw_text>\x1f<meta_suffix>`, only `<raw_text>` before `\x1f` is inspected.
 #[inline(never)]
 unsafe fn classify_raw(kind: u8, hay: *const u8, tlen: usize) -> (u8, u8) {
     if kind == 0 {
+        if tlen >= 10 {
+            unsafe {
+                let mut blen = 0usize;
+                while blen < tlen && *hay.add(blen) != 0x1f {
+                    blen += 1;
+                }
+                let mut lead = 0usize;
+                while lead < blen {
+                    let c = *hay.add(lead);
+                    if c == b' ' || c == b'\t' || c == b'\r' || c == b'\n' {
+                        lead += 1;
+                    } else {
+                        break;
+                    }
+                }
+                let tl = blen - lead;
+                if tl >= 10 && is_dispatch_prefix(hay.add(lead), tl) {
+                    return (SUB_DISPATCH, META_HEADER);
+                }
+            }
+        }
         return (SUB_STATUS, 0);
     }
     if kind == 1 {
@@ -676,7 +734,7 @@ unsafe fn ensure_classified() {
                 r.text_len as usize,
             );
             if r.kind == 3 {
-                let prev_noise = prev_sub >= SUB_WARN;
+                let prev_noise = is_noise_sub(prev_sub);
                 if (meta & META_FENCE) != 0 {
                     in_fence = !in_fence;
                 } else if sub == SUB_LEAN {

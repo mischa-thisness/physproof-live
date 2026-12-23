@@ -2345,7 +2345,7 @@ export async function mountJournalView(rootEl, opts = {}) {
 
   // Best-effort background pull of any live [DISPATCH] checkpoint cards from the forever live log
   if (typeof fetch === 'function') {
-    fetch('/?log=live&room=main&limit=80')
+    fetch('/?log=live&room=main&kind=dispatch&limit=12')
       .then((r) => (r.ok ? r.json() : null))
       .then((doc) => {
         const evs = Array.isArray(doc?.events) ? doc.events : [];

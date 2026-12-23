@@ -346,6 +346,7 @@
           <button class="fbtn" data-lf-mode="raw" type="button" aria-pressed="false" title="Raw unfiltered stream: show every stored line expanded">RAW</button>
         </div>
         <div id="live-cat-chips" class="live-cat-chips" role="group" aria-label="Filter by event category">
+          <button class="btn btn-xs lf-chip lf-chip-dispatch" data-lf-cat="dispatch" type="button" aria-pressed="false">DISPATCH</button>
           <button class="btn btn-xs lf-chip lf-chip-agent" data-lf-cat="agent" type="button" aria-pressed="false">AGENT</button>
           <button class="btn btn-xs lf-chip lf-chip-build" data-lf-cat="build" type="button" aria-pressed="false">BUILD</button>
           <button class="btn btn-xs lf-chip lf-chip-issues" data-lf-cat="issues" type="button" aria-pressed="false">ISSUES</button>
@@ -356,7 +357,7 @@
 
       <div id="live-search-bar" class="live-search-bar" role="search" hidden>
         <label class="sr-only" for="live-search">Search entire live feed history (Wasm SIMD128)</label>
-        <input id="live-search" class="log-search-in" type="search" autocomplete="off" spellcheck="false" placeholder="Search full forever history (log.wasm · is:error is:built is:sorry is:warn -is:noise)…" />
+        <input id="live-search" class="log-search-in" type="search" autocomplete="off" spellcheck="false" placeholder="Search full forever history (log.wasm · is:dispatch is:error is:built is:sorry -is:noise)…" />
         <button id="live-jump-end" class="btn btn-xs btn-nav-round" type="button" title="Jump to newest live events at top">↑ LIVE</button>
         <button id="live-jump-start" class="btn btn-xs btn-nav-round" type="button" title="Scroll to earliest event (#1 at bottom)">↓ #1</button>
       </div>

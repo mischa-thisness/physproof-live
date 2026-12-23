@@ -129,6 +129,139 @@ export function createRoomServerSearcher({
   };
 }
 
+export function buildLiveDispatchUrl({ room, beforeSeq = 0, limit = 200 }) {
+  const qs = new URLSearchParams();
+  qs.set('log', 'live');
+  qs.set('room', room);
+  qs.set('kind', 'dispatch');
+  qs.set('limit', String(limit));
+  if (beforeSeq > 0) qs.set('before_seq', String(beforeSeq));
+  return `/?${qs.toString()}`;
+}
+
+export function createRoomDispatchLoader({
+  room,
+  pageLimit = 200,
+  pollDelayMs = 1500,
+  maxBackfillPolls = 25,
+  isVisible = () => true,
+  onEvents = () => {},
+  onStateChange = () => {},
+}) {
+  let loadedInitial = false;
+  let loading = false;
+  let backfilling = false;
+  let hasMoreBefore = false;
+  let nextBeforeSeq = 0;
+  let activeAbort = null;
+  let pollTimer = null;
+  let pollCount = 0;
+  let gen = 0;
+
+  const emitState = () => onStateChange({ loadedInitial, loading, backfilling, hasMoreBefore, nextBeforeSeq });
+
+  function cancel() {
+    gen += 1;
+    if (pollTimer) {
+      clearTimeout(pollTimer);
+      pollTimer = null;
+    }
+    if (activeAbort) {
+      try { activeAbort.abort(); } catch {}
+      activeAbort = null;
+    }
+    if (loading) {
+      loading = false;
+      emitState();
+    }
+  }
+
+  async function fetchPage(beforeSeq = 0) {
+    if (!isVisible() || loading) return false;
+    if (pollTimer) {
+      clearTimeout(pollTimer);
+      pollTimer = null;
+    }
+    const myGen = gen;
+    const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    activeAbort = ctl;
+    loading = true;
+    emitState();
+    let ok = false;
+    try {
+      const url = buildLiveDispatchUrl({ room, beforeSeq, limit: pageLimit });
+      const res = await fetch(url, ctl ? { signal: ctl.signal } : undefined);
+      if (!res.ok || myGen !== gen || (ctl && ctl.signal.aborted)) return false;
+      const page = await res.json();
+      if (myGen !== gen || (ctl && ctl.signal.aborted)) return false;
+      const evs = Array.isArray(page.events) ? page.events : [];
+      loadedInitial = true;
+      backfilling = Boolean(page.dispatch_backfilling);
+      const nextCur = Number(page.next_before_seq) || (evs.length ? Number(evs[0].seq) || 0 : 0);
+      hasMoreBefore = Boolean(page.has_more_before && (backfilling || (nextCur > 0 && (beforeSeq === 0 || nextCur < beforeSeq))));
+      nextBeforeSeq = hasMoreBefore ? nextCur : 0;
+      ok = true;
+      onEvents(evs, page);
+      if (backfilling && pollCount < maxBackfillPolls && isVisible()) {
+        pollTimer = setTimeout(() => {
+          pollTimer = null;
+          if (myGen !== gen || !isVisible()) return;
+          pollCount += 1;
+          fetchPage(0);
+        }, pollDelayMs);
+      } else if (!backfilling) {
+        pollCount = 0;
+      }
+    } catch (_) {
+    } finally {
+      if (activeAbort === ctl) activeAbort = null;
+      if (myGen === gen) {
+        loading = false;
+        emitState();
+      }
+    }
+    return ok;
+  }
+
+  function ensureLoaded() {
+    if (!isVisible() || loading) return false;
+    if (loadedInitial && !backfilling) return false;
+    fetchPage(0);
+    return true;
+  }
+
+  function loadNextPage() {
+    if (!isVisible() || loading || !hasMoreBefore) return false;
+    fetchPage(backfilling && nextBeforeSeq <= 0 ? 0 : nextBeforeSeq);
+    return true;
+  }
+
+  async function loadAll(maxPages = 20) {
+    let pages = 0;
+    while (isVisible() && pages < maxPages) {
+      if (!loadedInitial) {
+        const ok = await fetchPage(0);
+        if (!ok) break;
+      } else if (hasMoreBefore && nextBeforeSeq > 0) {
+        const prevCur = nextBeforeSeq;
+        const ok = await fetchPage(prevCur);
+        if (!ok || nextBeforeSeq === prevCur) break;
+      } else {
+        break;
+      }
+      pages += 1;
+    }
+  }
+
+  return {
+    ensureLoaded,
+    loadNextPage,
+    loadAll,
+    cancel,
+    getState: () => ({ loadedInitial, loading, backfilling, hasMoreBefore, nextBeforeSeq }),
+  };
+}
+
 export async function runOlderHistoryHydration({
   ch,
   room,

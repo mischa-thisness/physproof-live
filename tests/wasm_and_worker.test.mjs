@@ -3370,7 +3370,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.19.30');
+  assert.equal(initJson.result.serverInfo.version, '0.19.31');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3403,7 +3403,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.19.30');
+    assert.equal(doc.version, '0.19.31');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -5389,11 +5389,11 @@ test('Live feed comprehensive pill symbology: all 12 subtypes, TOOL/BUILT/STATUS
   const liveIntelCss = fs.readFileSync(path.join(ROOT, 'public', 'live_intel.css'), 'utf8');
   const liveSrc = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
 
-  // 1. Complete 12-subtype registry & rich 60+ geometric stroke SVG glyph library
+  // 1. Complete 13-subtype registry (incl. SUB_DISPATCH=12) & rich 60+ geometric stroke SVG glyph library
   const glyphs = new Set(getLiveGlyphNames());
   assert.ok(glyphs.size >= 60, `Expected >=60 geometric stroke glyphs, got ${glyphs.size}`);
   const subtypes = getLiveEntrySubtypes();
-  assert.equal(subtypes.length, 12);
+  assert.equal(subtypes.length, 13);
   for (const s of subtypes) {
     assert.ok(glyphs.has(s.icon), `Subtype ${s.tag} icon "${s.icon}" must exist in TOOL_GLYPH_SHAPES`);
     assert.ok(s.tone && s.label, `Subtype ${s.tag} must define tone and label`);
@@ -6308,11 +6308,12 @@ test('v0.18.67 3-chip single-line live filter bar (AGENT/BUILD/ISSUES) & INDEX s
   const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
   const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
 
-  // 1. Consolidated 3-chip single-line filter bar
+  // 1. Consolidated 4-chip single-line filter bar (DISPATCH/AGENT/BUILD/ISSUES)
   const chipMatches = htmlSrc.match(/data-lf-cat="[^"]+"/g) || [];
-  assert.deepEqual(chipMatches, ['data-lf-cat="agent"', 'data-lf-cat="build"', 'data-lf-cat="issues"']);
+  assert.deepEqual(chipMatches, ['data-lf-cat="dispatch"', 'data-lf-cat="agent"', 'data-lf-cat="build"', 'data-lf-cat="issues"']);
   assert.ok(liveCss.includes('#live-filter-bar{padding:3px 8px;gap:4px 6px;flex-wrap:nowrap}'));
-  assert.ok(liveCss.includes('.lf-chip-agent{') && liveCss.includes('.lf-chip-build{') && liveCss.includes('.lf-chip-issues{'));
+  assert.ok(liveCss.includes('.lf-chip-dispatch{') && liveCss.includes('.lf-chip-agent{') && liveCss.includes('.lf-chip-build{') && liveCss.includes('.lf-chip-issues{'));
+  assert.ok(liveJs.includes("if (liveCatFilters.has('dispatch')) mask |= (1 << SUB_DISPATCH);"));
   assert.ok(liveJs.includes("if (liveCatFilters.has('agent')) mask |= (1 << SUB_THINK) | (1 << SUB_TOOL) | (1 << SUB_STATUS);"));
   assert.ok(liveJs.includes("if (liveCatFilters.has('build')) mask |= (1 << SUB_BUILT) | (1 << SUB_AXIOM) | (1 << SUB_LEAN);"));
   assert.ok(liveJs.includes("if (liveCatFilters.has('issues')) mask |= (1 << SUB_ERROR) | (1 << SUB_SORRY) | (1 << SUB_WARN) | (1 << SUB_NOTE) | (1 << SUB_HINT);"));

@@ -223,7 +223,7 @@ test('cards never show a percentage, and a feed too short to scroll loads more h
 test('the live room stores a build id on each line and upgrades old rooms without rewriting rows', () => {
   const src = fs.readFileSync(path.join(ROOT, 'src', 'live_trace_room.ts'), 'utf8');
   assert.ok(src.includes("ALTER TABLE events ADD COLUMN run_id TEXT NOT NULL DEFAULT ''"));
-  assert.ok(src.includes("const SCHEMA_VER = '3'"));
+  assert.ok(src.includes("const SCHEMA_VER = '4'"));
   assert.ok(src.includes('INSERT INTO events (ts, kind, module, model, text, run_id) VALUES (?, ?, ?, ?, ?, ?)'));
   assert.ok(src.includes("ALTER TABLE build_runs ADD COLUMN tally_json TEXT NOT NULL DEFAULT ''"));
   assert.ok(!/UPDATE events|DELETE FROM events/i.test(src), 'stored lines are never changed');

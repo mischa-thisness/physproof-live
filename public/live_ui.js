@@ -14,6 +14,8 @@ const SUB_WARN = 8;
 const SUB_NOTE = 9;
 const SUB_HINT = 10;
 const SUB_STEP = 11;
+const SUB_DISPATCH = 12;
+const isNoiseSub = (s) => s >= SUB_WARN && s <= SUB_STEP;
 
 const SIGNAL_SUB_MASK =
   (1 << SUB_STATUS) |
@@ -23,7 +25,8 @@ const SIGNAL_SUB_MASK =
   (1 << SUB_BUILT) |
   (1 << SUB_ERROR) |
   (1 << SUB_SORRY) |
-  (1 << SUB_AXIOM);
+  (1 << SUB_AXIOM) |
+  (1 << SUB_DISPATCH);
 const NOISE_SUB_MASK = (1 << SUB_WARN) | (1 << SUB_NOTE) | (1 << SUB_HINT) | (1 << SUB_STEP);
 const DIAG_SUB_MASK = (1 << SUB_ERROR) | (1 << SUB_SORRY) | (1 << SUB_WARN);
 
@@ -40,6 +43,7 @@ const SUB_META = [
   { tag: 'NOTE', cls: 'ev-note', icon: 'note', tone: 'tp-note', label: 'Compiler informational note' },
   { tag: 'HINT', cls: 'ev-hint', icon: 'hint', tone: 'tp-hint', label: 'Automated tactic hint' },
   { tag: 'STEP', cls: 'ev-step', icon: 'step', tone: 'tp-step', label: 'Intermediate Lake build step' },
+  { tag: 'DISPATCH', cls: 'ev-status ev-dispatch', icon: 'dispatch', tone: 'tp-dispatch', label: 'Major discovery, milestone, or journal dispatch' },
 ];
 
 const LIVE_KIND_NUM = { status: 0, thinking: 1, tool: 2, lean: 3 };
@@ -82,7 +86,7 @@ const [
   { createLiveRigStrip, isLiveRigActive },
   { parseProgressTick, buildProgressBurstItem, renderProgressBurstRow },
   { groupBuildWaves, renderBuildWaveRow, createInlineMergedFoldChip, createLakeCount },
-  { computeReconnectSinceSeq, abortForwardGapFill, shouldMarkTelemetryHydratedAll, reconcileLiveHello, runOlderHistoryHydration },
+  { computeReconnectSinceSeq, abortForwardGapFill, shouldMarkTelemetryHydratedAll, reconcileLiveHello, runOlderHistoryHydration, parseLiveSearchQuery: _parseLiveSearchQuery, buildDispatchOnlyItems, mergeServerDispatchesIntoItems, parseDispatchEvent },
 ] = await Promise.all([
   import(`./glossary_match.js${LIVE_ASSET_SEARCH}`),
   import(`./docs_data.js${LIVE_ASSET_SEARCH}`),
@@ -92,7 +96,7 @@ const [
   import(`./live_build_wave.js${LIVE_ASSET_SEARCH}`),
   import(`./live_gap_sync.js${LIVE_ASSET_SEARCH}`),
 ]);
-export { parseProgressTick, groupBuildWaves };
+export { parseProgressTick, groupBuildWaves, parseDispatchEvent };
 export { createColabLogoSvg, createLegionLogoSvg, createAppleLogoSvg, resolveMachineBrand, createMachineBrandLogoSvg, createGeminiLogoSvg, createAntigravityLogoSvg, createClaudeLogoSvg, resolveActorLogoSpec };
 let _liveGlossDataP = null;
 let _liveGlossDataMod = null;
@@ -2506,109 +2510,6 @@ export function parseNoticeStrip(text, effSub, fallbackMod = '') {
   return { code: 'STEP', icon: 'step', tone: 'nt-step', msg: clean, raw };
 }
 
-const DISPATCH_TRIG_LABELS = {
-  checkpoint: 'CHECKPOINT',
-  build_wave: 'BUILD WAVE',
-  breakthrough: 'BREAKTHROUGH',
-  focus_checkpoint: 'FOCUS CHECK-IN',
-  corpus_sync: 'CORPUS SYNC',
-  milestone: 'MILESTONE',
-  session_summary: 'SESSION SUMMARY',
-  milestone_threshold: 'MILESTONE',
-  epistemic_threshold: 'THRESHOLD',
-};
-
-export function parseDispatchEvent(text, fallbackMod = '') {
-  const raw = String(text || '').trim();
-  if (!raw || !/^\[DISPATCH(?:\|[a-z0-9_-]+)?\]/i.test(raw)) return null;
-  const m = /^\[DISPATCH(?:\|([a-z0-9_-]+))?\]\s*(.+)$/is.exec(raw);
-  if (!m) return null;
-  const trigger = (m[1] || 'checkpoint').toLowerCase();
-  const rest = m[2].trim();
-  const parts = rest.split(/\s*\|\s*/).filter(Boolean);
-  let module = fallbackMod || '';
-  let title = '';
-  let delta = '';
-  let obstacle = '';
-  let breakthrough = '';
-  let summary = '';
-  let physics = '';
-  let journal = '';
-  let doc = '';
-  let verify = '';
-  let lab = '';
-  let soc = '';
-  let os = '';
-  let engine = '';
-  let metal = '';
-
-  const loose = [];
-  for (let i = 0; i < parts.length; i++) {
-    const p = parts[i];
-    const kv = /^(title|delta|obstacle|breakthrough|summary|physics|mod|module|journal|doc|article|verify|lab|soc|os|engine|metal)=(.+)$/i.exec(p);
-    if (kv) {
-      const k = kv[1].toLowerCase();
-      const v = kv[2].trim();
-      if (k === 'title') title = v;
-      else if (k === 'delta') delta = v;
-      else if (k === 'obstacle') obstacle = v;
-      else if (k === 'breakthrough') breakthrough = v;
-      else if (k === 'summary') summary = v;
-      else if (k === 'physics') physics = v;
-      else if (k === 'mod' || k === 'module') module = v;
-      else if (k === 'journal') journal = v.replace(/^#journal\/?/i, '') || 'latest';
-      else if (k === 'doc' || k === 'article') doc = v;
-      else if (k === 'verify') verify = v.replace(/^#verify\/?/i, '');
-      else if (k === 'lab') lab = v.replace(/^#lab\/?/i, '') || 'bell';
-      else if (k === 'soc') soc = v.replace(/^#soc\/?/i, '') || 'soc';
-      else if (k === 'os') os = v.replace(/^#(?:os|riscv)\/?/i, '') || 'os';
-      else if (k === 'engine') engine = v.replace(/^#engine\/?/i, '') || 'engine';
-      else if (k === 'metal') metal = v.replace(/^metal:/i, '').replace(/^\/+/, '');
-    } else if (i === 0 && /^(?:PhysProof|PhysProofSoC|VerifiedMetal|LeanOS|ClassicalInfo|QuantumInfo|EllipticPdes)[A-Za-z0-9_.]*$/.test(p)) {
-      module = p;
-    } else {
-      loose.push(p);
-    }
-  }
-  if (!summary && loose.length) summary = loose.join(' · ');
-  const leaf = module ? (module.split('.').pop() || module) : '';
-  let docRepo = '';
-  let docPath = '';
-  if (doc) {
-    const cIdx = doc.indexOf(':');
-    if (cIdx > 0 && /^(?:physproof|system|live|forge|metal)$/i.test(doc.slice(0, cIdx))) {
-      docRepo = doc.slice(0, cIdx).toLowerCase();
-      docPath = doc.slice(cIdx + 1).replace(/^\/+/, '');
-    } else {
-      docRepo = 'physproof';
-      docPath = doc.replace(/^\/+/, '');
-    }
-  }
-  return {
-    trigger,
-    triggerLabel: DISPATCH_TRIG_LABELS[trigger] || trigger.replace(/_/g, ' ').toUpperCase(),
-    module,
-    leaf,
-    title,
-    delta,
-    obstacle,
-    breakthrough,
-    summary,
-    physics,
-    journal,
-    doc,
-    docRepo,
-    docPath,
-    verify,
-    lab,
-    soc,
-    os,
-    engine,
-    metal,
-    raw,
-  };
-}
-
 const TACTIC_FAMILY_SPECS = [
   { id: 'bv', label: 'bv_decide', cls: 'lib-tac-bv', re: /\b(?:bv_decide|native_decide|decide)\b/g, thinkRe: /\b(?:bv_decide|native_decide)\b|`decide`/g },
   { id: 'simp', label: 'simp', cls: 'lib-tac-simp', re: /\b(?:simp_all|dsimp|simp)\b/g, thinkRe: /\b(?:simp_all|dsimp|simp)\b/g },
@@ -3852,6 +3753,10 @@ export function buildEkgTapeSamples(displayItems, maxSlots = 192) {
       } else if (sub === SUB_THINK) {
         color = '#38bdf8';
         heightFrac = Math.min(0.78, 0.42 + Math.log2(Math.max(2, txt.length / 24)) * 0.085);
+      } else if (sub === SUB_DISPATCH) {
+        color = '#c084fc';
+        peak = '#e9d5ff';
+        heightFrac = 0.88;
       } else if (sub === SUB_STATUS) {
         if (txt.startsWith('[DISPATCH')) {
           color = '#c084fc';
@@ -3870,7 +3775,7 @@ export function buildEkgTapeSamples(displayItems, maxSlots = 192) {
     picked.push({ idx: i, color, peak, heightFrac, tip });
   }
   picked.reverse(); // Oldest on left -> newest on right
-  return { samples: picked, counts, totalEvents: displayItems.length };
+  return { samples: picked, counts, totalEvents: picked.length };
 }
 
 function ekgStyleForRawEvent(ev, sub) {
@@ -3908,6 +3813,9 @@ function ekgStyleForRawEvent(ev, sub) {
   if (sub === SUB_WARN) {
     return { prio: 3, color: '#a16207', peak: '', heightFrac: Math.min(0.54, 0.32 + (txt.length / 240) * 0.18), kind: '' };
   }
+  if (sub === SUB_DISPATCH) {
+    return { prio: 8, color: '#c084fc', peak: '#e9d5ff', heightFrac: 0.88, kind: '' };
+  }
   if (sub === SUB_STATUS) {
     if (txt.startsWith('[DISPATCH')) return { prio: 8, color: '#c084fc', peak: '#e9d5ff', heightFrac: 0.88, kind: '' };
     return { prio: 2.2, color: '#64748b', peak: '', heightFrac: 0.38, kind: '' };
@@ -3933,7 +3841,7 @@ function mapSeqToDisplayIdx(displayItems, seq) {
 
 function buildHighResEkgSamples(ch, maxSlots = 220) {
   const mLen = ch.matchedIndices?.length || 0;
-  if (mLen < 2) return buildEkgTapeSamples(ch.displayItems, maxSlots);
+  if (ch.dispatchViewActive || mLen < 2) return buildEkgTapeSamples(ch.displayItems, maxSlots);
   const subtypesArr = ch.store ? ch.store.subtypesView() : null;
   const winLen = Math.min(mLen, Math.max(maxSlots, 600));
   const bucketCount = Math.min(winLen, maxSlots);
@@ -3988,7 +3896,9 @@ function buildHighResEkgSamples(ch, maxSlots = 220) {
 // Minimal guard synced with log.wasm used only before log.wasm finishes instantiating
 function classifyEventLight(ev) {
   if (!ev) return SUB_STATUS;
-  if (ev.kind === 'status') return SUB_STATUS;
+  if (ev.kind === 'status') {
+    return /^\[DISPATCH(?:\|[a-z0-9_-]+)?\]/i.test(String(ev.text || '').trim()) ? SUB_DISPATCH : SUB_STATUS;
+  }
   if (ev.kind === 'thinking') return SUB_THINK;
   if (ev.kind === 'tool') return SUB_TOOL;
   const low = String(ev.text || '').trimStart().toLowerCase();
@@ -4003,46 +3913,7 @@ function classifyEventLight(ev) {
   return SUB_LEAN;
 }
 
-function parseLiveSearchQuery(raw) {
-  let includeMask = 0;
-  let excludeMask = 0;
-  let hasExplicitFilter = false;
-  const freeTerms = [];
-  const subOpMap = {
-    status: 1 << SUB_STATUS,
-    think: 1 << SUB_THINK,
-    thinking: 1 << SUB_THINK,
-    tool: 1 << SUB_TOOL,
-    lean: 1 << SUB_LEAN,
-    built: 1 << SUB_BUILT,
-    build: 1 << SUB_BUILT,
-    error: 1 << SUB_ERROR,
-    err: 1 << SUB_ERROR,
-    sorry: 1 << SUB_SORRY,
-    axiom: 1 << SUB_AXIOM,
-    axioms: 1 << SUB_AXIOM,
-    warn: 1 << SUB_WARN,
-    warning: 1 << SUB_WARN,
-    note: 1 << SUB_NOTE,
-    hint: 1 << SUB_HINT,
-    step: 1 << SUB_STEP,
-    signal: SIGNAL_SUB_MASK,
-    noise: NOISE_SUB_MASK,
-  };
-  for (const tok of String(raw || '').trim().split(/\s+/).filter(Boolean)) {
-    const low = tok.toLowerCase();
-    if (low.startsWith('is:') && subOpMap[low.slice(3)]) {
-      includeMask |= subOpMap[low.slice(3)];
-      hasExplicitFilter = true;
-    } else if (low.startsWith('-is:') && subOpMap[low.slice(4)]) {
-      excludeMask |= subOpMap[low.slice(4)];
-      hasExplicitFilter = true;
-    } else {
-      freeTerms.push(tok);
-    }
-  }
-  return { freeQuery: freeTerms.join(' '), includeMask, excludeMask, hasExplicitFilter };
-}
+const parseLiveSearchQuery = (raw) => _parseLiveSearchQuery(raw, SIGNAL_SUB_MASK, NOISE_SUB_MASK);
 
 function shortRunId(runId) {
   const s = String(runId || '');
@@ -4604,7 +4475,7 @@ export function createLiveUi(ctx) {
   let liveBuildWavesEnabled = (() => {
     try { return localStorage.getItem('pp_live_build_waves') !== '0'; } catch { return true; }
   })();
-  const liveCatFilters = new Set(); // 'agent' | 'build' | 'issues'
+  const liveCatFilters = new Set(); // 'dispatch' | 'agent' | 'build' | 'issues'
   const expandedBodyKeys = new Set();
   let currentRenderedBuild = null;
   let selectedBuildRunId = '';
@@ -4621,6 +4492,7 @@ export function createLiveUi(ctx) {
   function liveCatMask() {
     if (!liveCatFilters.size) return 0;
     let mask = 0;
+    if (liveCatFilters.has('dispatch')) mask |= (1 << SUB_DISPATCH);
     if (liveCatFilters.has('agent')) mask |= (1 << SUB_THINK) | (1 << SUB_TOOL) | (1 << SUB_STATUS);
     if (liveCatFilters.has('build')) mask |= (1 << SUB_BUILT) | (1 << SUB_AXIOM) | (1 << SUB_LEAN);
     if (liveCatFilters.has('issues')) mask |= (1 << SUB_ERROR) | (1 << SUB_SORRY) | (1 << SUB_WARN) | (1 << SUB_NOTE) | (1 << SUB_HINT);
@@ -4810,7 +4682,7 @@ export function createLiveUi(ctx) {
     hdr.append(tag);
 
     let bodyTxt = ev.text || '';
-    const dispatchSpec = !rawMode && effSub === SUB_STATUS ? parseDispatchEvent(bodyTxt, ev.module || '') : null;
+    const dispatchSpec = !rawMode && (effSub === SUB_DISPATCH || effSub === SUB_STATUS) ? parseDispatchEvent(bodyTxt, ev.module || '') : null;
     const toolChips = !rawMode && effSub === SUB_TOOL ? parseToolInvocations(bodyTxt) : null;
     const proofReceipt = !rawMode && !dispatchSpec && !toolChips ? parseProofReceipt(bodyTxt, effSub) : null;
     const faultSpec = !rawMode && !dispatchSpec && !toolChips && !proofReceipt ? parseFaultEvent(bodyTxt, effSub, ev.module || '') : null;
@@ -5973,6 +5845,11 @@ export function createLiveUi(ctx) {
       pendingSlideSeq: 0,
       slideAnim: null,
       jumpingTop: false,
+      dispatchMap: new Map(),
+      dispatchLoader: null,
+      dispatchState: null,
+      dispatchViewActive: false,
+      dispatchMatchCount: 0,
     };
 
     const vSpacer = document.createElement('div');
@@ -6195,6 +6072,12 @@ export function createLiveUi(ctx) {
         ekgStatEl.replaceChildren(frag);
         ekgStatEl.dataset.tipKey = 'live.ekg_stat';
         ekgStatEl.dataset.tipLive = `${fmtNum(evLabel)} events · ${fmtNum(counts.human)} human · ${fmtNum(counts.agent)} agent`;
+      } else if (ch.dispatchViewActive) {
+        const dpCnt = ch.dispatchMatchCount || evLabel;
+        frag.appendChild(mkStat('is-agent is-nz', `◆ ${fmtNum(dpCnt)} dispatch${dpCnt === 1 ? '' : 'es'}`));
+        ekgStatEl.replaceChildren(frag);
+        ekgStatEl.dataset.tipKey = 'live.ekg_stat';
+        ekgStatEl.dataset.tipLive = `${fmtNum(dpCnt)} major dispatches & milestones across forever log`;
       } else {
         frag.appendChild(mkStat(`is-built${counts.proved ? ' is-nz' : ''}`, `✓ ${fmtNum(counts.proved)} built`));
         frag.appendChild(mkStat(`is-err${counts.error ? ' is-nz' : ''}`, `✕ ${fmtNum(counts.error)} err`));
@@ -6223,7 +6106,7 @@ export function createLiveUi(ctx) {
       const ev = item.ev;
       const cached = ev?.seq > 0 ? heightBySeq.get(ev.seq) : null;
       if (cached) return cached;
-      if (liveViewMode !== 'raw' && item.sub === SUB_STATUS && typeof ev?.text === 'string' && ev.text.startsWith('[DISPATCH')) {
+      if (liveViewMode !== 'raw' && (item.sub === SUB_DISPATCH || item.sub === SUB_STATUS) && typeof ev?.text === 'string' && ev.text.startsWith('[DISPATCH')) {
         return 88;
       }
       if (liveViewMode !== 'raw' && (room === 'lean-os' || room === 'soc' || room === 'telemetry') && (item.sub === SUB_BUILT || item.sub === SUB_LEAN || item.sub === SUB_STATUS || item.sub === SUB_TOOL || item.sub === SUB_WARN)) {
@@ -6231,7 +6114,7 @@ export function createLiveUi(ctx) {
       }
       const text = ev?.text || '';
       const isLongErr = liveViewMode !== 'raw' && (item.sub === SUB_ERROR || item.sub === SUB_SORRY) && (text.length > 140 || (text.match(/\n/g) || []).length >= 2);
-      if (liveViewMode !== 'raw' && !isLongErr && (item.sub === SUB_TOOL || item.sub === SUB_BUILT || item.sub === SUB_AXIOM || item.sub === SUB_ERROR || item.sub === SUB_SORRY || (item.sub === SUB_STATUS && text.length <= 150) || ((item.sub === SUB_LEAN || item.sub >= SUB_WARN) && text.length <= 220 && !text.includes('\n')))) {
+      if (liveViewMode !== 'raw' && !isLongErr && (item.sub === SUB_TOOL || item.sub === SUB_BUILT || item.sub === SUB_AXIOM || item.sub === SUB_ERROR || item.sub === SUB_SORRY || (item.sub === SUB_STATUS && text.length <= 150) || ((item.sub === SUB_LEAN || isNoiseSub(item.sub)) && text.length <= 220 && !text.includes('\n')))) {
         return 27;
       }
       const bodyKey = `${room}:${ev?.seq || 0}:${ev?.ts || 0}`;
@@ -6262,7 +6145,13 @@ export function createLiveUi(ctx) {
       const maxS = ch.seq || (ch.store ? ch.store.maxSeq() : 0);
       const rangeTxt = minS && maxS ? `#${maxS}→#${minS}` : maxS ? `#${maxS}` : '';
       let summaryTxt;
-      if (ch.query || liveCatFilters.size || liveViewMode === 'clean' || liveViewMode === 'diag') {
+      if (ch.dispatchViewActive) {
+        const dpCnt = ch.dispatchMatchCount;
+        const dpSt = ch.dispatchState;
+        if (dpSt?.loading && dpCnt === 0) summaryTxt = 'LOADING DISPATCHES…';
+        else if (dpSt?.backfilling) summaryTxt = `${fmtNum(dpCnt)} dispatches · indexing…`;
+        else summaryTxt = `${fmtNum(dpCnt)} dispatch${dpCnt === 1 ? '' : 'es'} · DISPATCH`;
+      } else if (ch.query || liveCatFilters.size || liveViewMode === 'clean' || liveViewMode === 'diag') {
         summaryTxt = `${fmtNum(matched)}/${fmtNum(loaded)} · ${liveViewMode.toUpperCase()}${rangeTxt ? ` · ${rangeTxt}` : ''}`;
       } else if (ch.hydrating && loaded < serverTotal) {
         summaryTxt = `SYNC ${fmtNum(loaded)}/${fmtNum(serverTotal)}${rangeTxt ? ` · ${rangeTxt}` : ''}…`;
@@ -6301,6 +6190,48 @@ export function createLiveUi(ctx) {
       return `${ev.text || ''}\x1f${ev.module || ''} ${ev.model || ''} ${ev.kind || ''} #${seq}`;
     }
 
+    function wantsServerDispatches(parsed) {
+      return !opts.isTelemetryHub && (liveCatFilters.has('dispatch') || (parsed.includeMask & (1 << SUB_DISPATCH)) !== 0);
+    }
+
+    function ensureDispatchesLoaded() {
+      if (opts.isTelemetryHub || !isRoomVisible()) return;
+      if (ch.dispatchLoader) {
+        ch.dispatchLoader.ensureLoaded();
+        return;
+      }
+      import(liveAssetUrl('/live_search.js')).then((m) => {
+        if (!ch.dispatchLoader && m?.createRoomDispatchLoader) {
+          ch.dispatchLoader = m.createRoomDispatchLoader({
+            room,
+            isVisible: () => Boolean(ch.wantConnected && isRoomVisible()),
+            onEvents: (evs, page) => {
+              if (Number(page?.total_events) > ch.totalServerEvents) ch.totalServerEvents = Number(page.total_events);
+              let added = 0;
+              for (const ev of evs) {
+                const s = Number(ev?.seq) || 0;
+                if (s > 0 && !ch.dispatchMap.has(s)) {
+                  ch.dispatchMap.set(s, ev);
+                  added++;
+                }
+              }
+              if (added > 0 && wantsServerDispatches(parseLiveSearchQuery(ch.query))) {
+                rebuildIndexAndOffsets('dispatch', 0);
+              } else {
+                updateHistoryFooter();
+              }
+            },
+            onStateChange: (st) => {
+              ch.dispatchState = st;
+              updateHistoryFooter();
+              if (!livePaneEl.hidden && ch.dispatchViewActive && ch.displayItems.length === 0) renderVisibleWindow(true);
+            },
+          });
+        }
+        ch.dispatchLoader?.ensureLoaded();
+      }).catch(() => {});
+    }
+
     function rebuildIndexAndOffsets(reason = 'sync', prevMaxSeq = 0) {
       const prevTop = opts.feedEl.scrollTop;
       const wasPinned = ch.pinnedTop;
@@ -6321,9 +6252,24 @@ export function createLiveUi(ctx) {
         }
       }
 
+      const wantSrvDp = wantsServerDispatches(parsed);
+      const dpOnly = !opts.isTelemetryHub && incMask === (1 << SUB_DISPATCH) && (excMask & (1 << SUB_DISPATCH)) === 0;
+      ch.dispatchViewActive = dpOnly;
+      if (wantSrvDp && isRoomVisible()) ensureDispatchesLoaded();
+
       const useFolding = liveViewMode === 'signal' && !hasFilterOverride;
       let subtypesArr = null;
+      let items = [];
+      let signalCount = 0;
+      let foldedCount = 0;
 
+      if (dpOnly) {
+        items = buildDispatchOnlyItems(ch.dispatchMap, parsed.freeQuery, SUB_DISPATCH);
+        ch.matchedIndices = [];
+        ch.dispatchMatchCount = items.length;
+        signalCount = items.length;
+      } else {
+      ch.dispatchMatchCount = 0;
       if (ch.store) {
         const { hits, view } = ch.store.filterV2(parsed.freeQuery, incMask, excMask, true);
         ch.matchedIndices = new Uint32Array(view.buffer.slice(view.byteOffset, view.byteOffset + hits * 4));
@@ -6346,9 +6292,6 @@ export function createLiveUi(ctx) {
       }
 
       const mLen = ch.matchedIndices.length;
-      const items = [];
-      let signalCount = 0;
-      let foldedCount = 0;
 
       if (useFolding) {
         let run = [];
@@ -6402,7 +6345,7 @@ export function createLiveUi(ctx) {
           const ev = ch.store ? ch.store.get(idx) : ch.fallbackEvents[idx];
           if (!ev) continue;
           const sub = subtypesArr ? subtypesArr[idx] : classifyEventLight(ev);
-          if (sub >= SUB_WARN) {
+          if (isNoiseSub(sub)) {
             const evDay = ev.ts ? localDayKey(ev.ts) : '';
             if (run.length && ((evDay && runDay && evDay !== runDay) || (ev.run_id || '') !== runBuild)) flushRun();
             runBuild = ev.run_id || '';
@@ -6432,9 +6375,13 @@ export function createLiveUi(ctx) {
           const ev = ch.store ? ch.store.get(idx) : ch.fallbackEvents[idx];
           if (!ev) continue;
           const sub = subtypesArr ? subtypesArr[idx] : classifyEventLight(ev);
-          if (sub < SUB_WARN) signalCount++;
+          if (!isNoiseSub(sub)) signalCount++;
           items.push({ type: 'ev', ev, sub, inFold: false });
         }
+      }
+      if (wantSrvDp && (excMask & (1 << SUB_DISPATCH)) === 0) {
+        items = mergeServerDispatchesIntoItems(items, ch.dispatchMap, parsed.freeQuery, SUB_DISPATCH);
+      }
       }
 
       const useBurstGrouping = (liveViewMode === 'signal' || liveViewMode === 'clean') && !parsed.freeQuery && !parsed.hasExplicitFilter;
@@ -6547,7 +6494,20 @@ export function createLiveUi(ctx) {
       const n = ch.displayItems.length;
       if (n === 0) {
         vWin.style.transform = 'translate3d(0,0,0)';
-        vWin.replaceChildren();
+        if (ch.dispatchViewActive) {
+          const msg = document.createElement('div');
+          msg.className = 'live-empty-msg';
+          msg.textContent = ch.dispatchState?.loading
+            ? 'Loading major dispatches & milestones from forever log…'
+            : ch.dispatchState?.backfilling
+              ? 'Indexing historical dispatches across forever log…'
+              : ch.query
+                ? `No matching dispatches for "${ch.query}".`
+                : 'No [DISPATCH] milestones recorded in this room yet.';
+          vWin.replaceChildren(msg);
+        } else {
+          vWin.replaceChildren();
+        }
         ch.lastWinFirst = -1;
         ch.lastWinLast = -1;
         ch.lastWinVer = ch.renderVer;
@@ -6618,7 +6578,7 @@ export function createLiveUi(ctx) {
             },
           });
           if (i === 0 && !ch.query) node.classList.add('ev-head');
-          if (item.sub < SUB_WARN) {
+          if (!isNoiseSub(item.sub)) {
             const glowKey = item.ev.seq > 0 ? item.ev.seq : 'init';
             applyFreshGlow(node, ch.freshAt, glowKey, 'ev-fresh');
           }
@@ -6736,7 +6696,10 @@ export function createLiveUi(ctx) {
         }
         syncTopFab();
         paintEkgCanvas();
-        if (ch.query && ch.searcher && ch.totalHeight > 0) {
+        if (ch.dispatchViewActive && ch.dispatchLoader && ch.totalHeight > 0) {
+          const rem = ch.totalHeight - (sTop + (opts.feedEl.clientHeight || 500));
+          if (rem < 900) ch.dispatchLoader.loadNextPage();
+        } else if (ch.query && ch.searcher && ch.totalHeight > 0) {
           const rem = ch.totalHeight - (sTop + (opts.feedEl.clientHeight || 500));
           if (rem < 900) ch.searcher.loadNextPage();
         } else if (!ch.hydratedAll && !ch.hydrating && ch.wantConnected && ch.totalHeight > 0) {
@@ -6748,11 +6711,18 @@ export function createLiveUi(ctx) {
       { passive: true }
     );
 
+    function trackDispatchEv(ev, seq) {
+      if (!opts.isTelemetryHub && seq > 0 && ev && classifyEventLight(ev) === SUB_DISPATCH) {
+        ch.dispatchMap.set(seq, ev);
+      }
+    }
+
     function ingestOne(ev) {
       if (!ev) return false;
       const seq = Number(ev.seq) || 0;
       if (seq > ch.seq) ch.seq = seq;
       if (seq > 0 && (ch.earliestSeq === 0 || seq < ch.earliestSeq)) ch.earliestSeq = seq;
+      trackDispatchEv(ev, seq);
       const searchStr = encodeSearchText(ev, seq);
       if (ch.store) {
         return ch.store.push(seq, ev.ts || 0, LIVE_KIND_NUM[ev.kind] ?? 0, 0, searchStr, ev);
@@ -6773,6 +6743,7 @@ export function createLiveUi(ctx) {
           const seq = Number(ev.seq) || 0;
           if (seq > ch.seq) ch.seq = seq;
           if (seq > 0 && (ch.earliestSeq === 0 || seq < ch.earliestSeq)) ch.earliestSeq = seq;
+          trackDispatchEv(ev, seq);
           batch.push({
             seq,
             ts: ev.ts || 0,
@@ -6902,7 +6873,7 @@ export function createLiveUi(ctx) {
         updateLiveIntelDigest();
         const keyFn = (e) => (Number(e?.seq) > 0 ? Number(e.seq) : 'init');
         if (addedLive.length) {
-          const signalLive = addedLive.filter((e) => classifyEventLight(e) < SUB_WARN);
+          const signalLive = addedLive.filter((e) => !isNoiseSub(classifyEventLight(e)));
           if (signalLive.length) {
             stampFreshBatch(ch.freshAt, signalLive, keyFn, false);
             for (let k = signalLive.length - 1; k >= 0; k--) {
@@ -6922,7 +6893,7 @@ export function createLiveUi(ctx) {
           }
         } else if (addedHello.length && !ch.didInitialGlow) {
           ch.didInitialGlow = true;
-          const signalHello = addedHello.filter((e) => classifyEventLight(e) < SUB_WARN);
+          const signalHello = addedHello.filter((e) => !isNoiseSub(classifyEventLight(e)));
           if (signalHello.length) {
             stampFreshBatch(ch.freshAt, signalHello, keyFn, true);
           }
@@ -6995,12 +6966,13 @@ export function createLiveUi(ctx) {
     function setSearchQuery(q) {
       ch.query = q || '';
       rebuildIndexAndOffsets('search', 0);
-      if (!ch.query.trim()) {
+      const parsed = parseLiveSearchQuery(ch.query);
+      if (!parsed.freeQuery || ch.dispatchViewActive) {
         ch.searcher?.cancel?.();
         return;
       }
       if (ch.hydratedAll || !ch.wantConnected || !isRoomVisible()) return;
-      const runS = () => ch.searcher?.schedule(ch.query);
+      const runS = () => ch.searcher?.schedule(parsed.freeQuery);
       if (ch.searcher) { runS(); return; }
       import(liveAssetUrl('/live_search.js')).then((m) => {
         if (!ch.searcher && m?.createRoomServerSearcher) {
@@ -7028,7 +7000,9 @@ export function createLiveUi(ctx) {
         clearTimeout(topJumpTimer);
         topJumpTimer = null;
       }
-      if (!ch.hydratedAll && ch.wantConnected) {
+      if (ch.dispatchViewActive && ch.dispatchLoader) {
+        await ch.dispatchLoader.loadAll();
+      } else if (!ch.hydratedAll && ch.wantConnected) {
         await hydrateFullHistory(Infinity);
       }
       opts.feedEl.scrollTop = Math.max(0, ch.totalHeight - opts.feedEl.clientHeight);
@@ -7215,6 +7189,7 @@ export function createLiveUi(ctx) {
         ch.flushTimer = null;
       }
       if (ch.searcher) ch.searcher.cancel();
+      if (ch.dispatchLoader) ch.dispatchLoader.cancel();
       if (ch.hydrateAbort) {
         try { ch.hydrateAbort.abort(); } catch (_) {}
         ch.hydrateAbort = null;
@@ -7244,6 +7219,7 @@ export function createLiveUi(ctx) {
       flushOnVisible,
       refreshView: () => {
         if (ch.dirtyHeader && ch.session && isPageVisible()) updateColumnHeader(ch.session);
+        if (wantsServerDispatches(parseLiveSearchQuery(ch.query)) && isRoomVisible()) ensureDispatchesLoaded();
         if (ch.pendingEvents.length && isPageVisible() && !ch.frameScheduled) {
           if (ch.flushTimer) {
             clearTimeout(ch.flushTimer);
@@ -7316,7 +7292,7 @@ export function createLiveUi(ctx) {
           if (e.seq > 0 && recentMainSeqSet.has(e.seq)) continue;
           if (e.seq > 0) recentMainSeqSet.add(e.seq);
           const sub = classifyEventLight(e);
-          if (kind === 'batch' && e.seq > 0 && sub < SUB_WARN) {
+          if (kind === 'batch' && e.seq > 0 && !isNoiseSub(sub)) {
             mainTraceFreshAt.set(e.seq, performance.now());
           }
           const sVal = e.seq || 0;
@@ -8362,7 +8338,7 @@ export function createLiveUi(ctx) {
     });
   }
   if (liveCatChipsEl) {
-    const catGlyphs = { agent: 'think', build: 'built', issues: 'warn' };
+    const catGlyphs = { dispatch: 'dispatch', agent: 'think', build: 'built', issues: 'warn' };
     for (const btn of liveCatChipsEl.querySelectorAll('.lf-chip')) {
       const iconName = catGlyphs[btn.dataset.lfCat];
       if (iconName && !btn.querySelector('.lf-chip-ico')) {
