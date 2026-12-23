@@ -2511,7 +2511,8 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   // 1. Compiled chronicle.json & history.json schema + invariants
   assert.equal(chronicleDoc.schema, 'ppl-chronicle-v1');
   assert.ok(Array.isArray(chronicleDoc.milestones) && chronicleDoc.milestones.length >= 6, 'chronicle.json must have >= 6 milestones');
-  assert.equal(chronicleDoc.milestones[0].id, 'physproof-bench-wave2-arena', 'Latest milestone must be physproof-bench-wave2-arena');
+  assert.equal(chronicleDoc.milestones[0].id, 'two-wightman-definitions-corrected', 'Latest milestone must be two-wightman-definitions-corrected');
+  assert.ok(chronicleDoc.milestones.some((m) => m.id === 'physproof-bench-wave2-arena'), 'physproof-bench-wave2-arena must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'quantum-magic-polytopes-cic0-farkas'), 'quantum-magic-polytopes-cic0-farkas must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'physproof-bench-wave1-arena'), 'physproof-bench-wave1-arena must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'cpt-axiom-false-restated'), 'cpt-axiom-false-restated must remain in chronicle milestones');

@@ -25,6 +25,118 @@
   },
   "milestones": [
     {
+      "id": "two-wightman-definitions-corrected",
+      "short_label": "Two wrong definitions",
+      "date_utc": "2026-12-23T09:43:00Z",
+      "title": "Two Definitions for Quantum Fields Were Wrong: Shown in Lean and Corrected",
+      "summary": "Two definitions asked for the wrong thing. One combined spin matrices in the wrong order, so no theory with independent vector fields could meet it. The other claimed a quantum theory for every two-point function with a mass gap, even without rotation symmetry, and an example from the library refutes it. Both are corrected. No axiom or graded headline used them. The second is proved so far only for the free field.",
+      "commits": {
+        "physproof": "db864ddc",
+        "physproof_system": "70c1961",
+        "physproof_live": "358173d"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.32",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Three fresh Claude reviewers read the drafts without the author's reasoning, each with one question: contradictions and empty cases, match with the literature, and axioms, definitions and gates. They found nothing wrong. The root build (25,441 jobs) passes with all gates, and eight root linters report 0 errors in 69,742 declarations. leanchecker, nanoda and con-ron accept the proofs.",
+        "escape_hatches": 0,
+        "print_axioms": "spinRep_mul_of_linearIndependent, spinRep_eq_one_of_direct_order, eq_zero_of_hamiltonian_eigenvector, not_reconstruction_without_euclidean_invariance and yukawa_satisfies_reconstructionSpec: [propext, Classical.choice, Quot.sound]."
+      },
+      "metrics": {
+        "dual_b3_e3": 5,
+        "b3_edges": 18,
+        "e3_modules": 92,
+        "e3_witnesses": 2691,
+        "whole_headlines": 65,
+        "deep_dossiers": 1870,
+        "live_axioms": 67,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 127
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 3,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.QFT.Axioms.SpinRepComposition",
+          "PhysProof.Physics.QFT.FreeField.FreeScalarFieldTie",
+          "PhysProof.Physics.QFT.HKClustering.NoEnergyEigenvector"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Physics.QFT.Axioms.SchwartzMassiveControl",
+          "PhysProof.Physics.QFT.Axioms.TemperedWightman",
+          "PhysProof.Physics.QFT.FreeField.FreeScalarSchwartzTie"
+        ],
+        "root_gates": [
+          "PhysProof.Validation.RootGates"
+        ]
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "WIGHTMAN-AUDIT-01",
+          "title": "A Reconstruction Statement Without Rotation Symmetry Was False, on main",
+          "module": "PhysProof.Physics.QFT.HKClustering.NoEnergyEigenvector",
+          "severity": "high",
+          "caught_before_merge": false,
+          "rejected_shortcut": "The specification asked for a Wightman theory for every Euclidean two-point function with a mass gap. The library's massive Gaussian has a gap but no rotation symmetry in four dimensions. It decays exactly like exp(-m t), so a matching theory would need a state with the exact energy m.",
+          "kernel_fix": "eq_zero_of_hamiltonian_eigenvector shows that no Wightman theory has such a state, and not_reconstruction_without_euclidean_invariance refutes the specification. It now asks for Euclidean invariance."
+        },
+        {
+          "id": "WIGHTMAN-AUDIT-02",
+          "title": "Spin Matrices Were Composed in the Wrong Order, on main",
+          "module": "PhysProof.Physics.QFT.Axioms.SpinRepComposition",
+          "severity": "medium",
+          "caught_before_merge": false,
+          "rejected_shortcut": "The structure for tempered fields asked for S(AB) = S(A) S(B). Covariance gives S(AB) = S(B) S(A) for independent fields. Both orders together turn every spin matrix into the identity, so no theory with independent vector fields could have the structure.",
+          "kernel_fix": "spinRep_mul_of_linearIndependent derives the order from covariance, and spinRep_eq_one_of_direct_order shows what the old order forced. TemperedWightmanEnhancement now asks for the order that covariance gives."
+        },
+        {
+          "id": "WIGHTMAN-AUDIT-03",
+          "title": "The Link to the Quantum Theory Did Not Mention the Fields",
+          "module": "PhysProof.Physics.QFT.FreeField.FreeScalarFieldTie",
+          "severity": "medium",
+          "caught_before_merge": false,
+          "rejected_shortcut": "The specification linked the two sides through state vectors and the energy operator only. The free theory with every field set to zero has the same link, and FreeScalarSchwartzTie still called its result an instance of the reconstruction statement.",
+          "kernel_fix": "SchwartzFieldTie compares the correlations of a field with the Euclidean function. For the Yukawa function, a rescaled free field meets it at every mass M > 0 (yukawa_satisfies_reconstructionSpec) and zero fields fail it (not_schwartzFieldTie_zeroFieldTheory)."
+        }
+      ],
+      "links": [
+        {
+          "kind": "article",
+          "repo": "physproof",
+          "label": "What changed in the library (changelog)",
+          "target": "CHANGELOG.md"
+        },
+        {
+          "kind": "article",
+          "repo": "live",
+          "label": "What changed on this site (changelog)",
+          "target": "CHANGELOG.md"
+        }
+      ]
+    },
+    {
       "id": "physproof-bench-wave2-arena",
       "short_label": "PhysProof-Bench W2 · 10/10 Traps",
       "date_utc": "2026-12-23T08:45:00Z",
