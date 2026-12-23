@@ -2855,7 +2855,7 @@ async function handleSyncUpload(
       });
     }
     ctx.waitUntil(
-      purgeEdgeCache(url.origin, ['/physproof.bin', '/llms-full.txt', ROOT_CACHE_PATH, ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH])
+      purgeEdgeCache(url.origin, ['/physproof.bin', '/datasets.json', '/llms-full.txt', ROOT_CACHE_PATH, ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH])
     );
     return jsonResponse({ ok: true, file: 'physproof.bin', bytes: buf.byteLength, crc32: crc, sha256: binSha256, sha });
   }
@@ -2914,7 +2914,7 @@ async function handleSyncUpload(
         customMetadata: { crc32: crc },
       });
     }
-    ctx.waitUntil(purgeEdgeCache(url.origin, ['/vendor.bin']));
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/vendor.bin', '/datasets.json']));
     return jsonResponse({ ok: true, file: 'vendor.bin', bytes: buf.byteLength, crc32: crc, sha });
   }
 
@@ -2932,7 +2932,7 @@ async function handleSyncUpload(
       httpMetadata: { contentType: 'application/x-protobuf' },
       customMetadata: { crc32: crc },
     });
-    ctx.waitUntil(purgeEdgeCache(url.origin, ['/graph.bin']));
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/graph.bin', '/datasets.json']));
     return jsonResponse({ ok: true, file: 'graph.bin', bytes: buf.byteLength, crc32: crc });
   }
 
@@ -2946,7 +2946,7 @@ async function handleSyncUpload(
     await env.CORPUS_R2.put('proofs/manifest.json', text, {
       httpMetadata: { contentType: 'application/json; charset=utf-8' },
     });
-    ctx.waitUntil(purgeEdgeCache(url.origin, ['/proofs.json', '/llms-full.txt', ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH]));
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/proofs.json', '/datasets.json', '/ro-crate-metadata.json', '/llms-full.txt', ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH]));
     return jsonResponse({ ok: true, file: 'proofs/manifest.json', bytes: text.length });
   }
 
@@ -2997,7 +2997,7 @@ async function handleSyncUpload(
       .join(' · ');
     ctx.waitUntil(
       Promise.all([
-        purgeEdgeCache(url.origin, ['/lean-os.json', '/llms-full.txt', ROOT_CACHE_PATH, ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH]),
+        purgeEdgeCache(url.origin, ['/lean-os.json', '/datasets.json', '/llms-full.txt', ROOT_CACHE_PATH, ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH]),
         env.LIVE_TRACE.getByName('lean-os')
           .ingest({
             session_id: 'lean-os-sync',
@@ -3016,7 +3016,7 @@ async function handleSyncUpload(
     const text = await request.text();
     const res = await processLabPiManifestPut(text, env.CORPUS_R2, crc32HexWasm);
     if (res.status === 200) {
-      ctx.waitUntil(purgeEdgeCache(url.origin, ['/lab-pi.json']));
+      ctx.waitUntil(purgeEdgeCache(url.origin, ['/lab-pi.json', '/datasets.json']));
     }
     return jsonResponse(res.body, res.status);
   }
@@ -3025,7 +3025,7 @@ async function handleSyncUpload(
     const text = await request.text();
     const res = await processLabZetaManifestPut(text, env.CORPUS_R2, crc32HexWasm);
     if (res.status === 200) {
-      ctx.waitUntil(purgeEdgeCache(url.origin, ['/lab-zeta.json']));
+      ctx.waitUntil(purgeEdgeCache(url.origin, ['/lab-zeta.json', '/datasets.json']));
     }
     return jsonResponse(res.body, res.status);
   }
@@ -3034,7 +3034,7 @@ async function handleSyncUpload(
     const text = await request.text();
     const res = await processLabSiliconManifestPut(text, env.CORPUS_R2, crc32HexWasm);
     if (res.status === 200) {
-      ctx.waitUntil(purgeEdgeCache(url.origin, ['/lab-silicon.json']));
+      ctx.waitUntil(purgeEdgeCache(url.origin, ['/lab-silicon.json', '/datasets.json']));
     }
     return jsonResponse(res.body, res.status);
   }
@@ -3043,7 +3043,7 @@ async function handleSyncUpload(
     const text = await request.text();
     const res = await processLabQuestManifestPut(text, env.CORPUS_R2, crc32HexWasm);
     if (res.status === 200) {
-      ctx.waitUntil(purgeEdgeCache(url.origin, ['/lab-quest.json']));
+      ctx.waitUntil(purgeEdgeCache(url.origin, ['/lab-quest.json', '/datasets.json']));
     }
     return jsonResponse(res.body, res.status);
   }
@@ -3052,7 +3052,7 @@ async function handleSyncUpload(
     const text = await request.text();
     const res = await processLabSweepManifestPut(text, env.CORPUS_R2, crc32HexWasm);
     if (res.status === 200) {
-      ctx.waitUntil(purgeEdgeCache(url.origin, ['/lab-sweep.json']));
+      ctx.waitUntil(purgeEdgeCache(url.origin, ['/lab-sweep.json', '/datasets.json']));
     }
     return jsonResponse(res.body, res.status);
   }
@@ -3076,7 +3076,7 @@ async function handleSyncUpload(
       httpMetadata: { contentType: 'application/json; charset=utf-8' },
       customMetadata: { crc32: crc },
     });
-    ctx.waitUntil(purgeEdgeCache(url.origin, ['/lab-v2.json']));
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/lab-v2.json', '/datasets.json']));
     return jsonResponse({ ok: true, file: 'head/lab-v2.json', bytes: text.length, crc32: crc });
   }
 
@@ -3104,7 +3104,7 @@ async function handleSyncUpload(
       httpMetadata: { contentType: 'application/json; charset=utf-8' },
       customMetadata: { crc32: crc },
     });
-    ctx.waitUntil(purgeEdgeCache(url.origin, ['/lab-omnibus.json']));
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/lab-omnibus.json', '/datasets.json']));
     return jsonResponse({ ok: true, file: 'head/lab-omnibus.json', bytes: text.length, crc32: crc });
   }
 
@@ -3127,7 +3127,7 @@ async function handleSyncUpload(
       httpMetadata: { contentType: 'application/json; charset=utf-8' },
       customMetadata: { crc32: crc },
     });
-    ctx.waitUntil(purgeEdgeCache(url.origin, ['/lab-campaigns.json']));
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/lab-campaigns.json', '/datasets.json']));
     return jsonResponse({ ok: true, file: 'head/lab-campaigns.json', bytes: text.length, crc32: crc });
   }
 
@@ -3155,7 +3155,7 @@ async function handleSyncUpload(
     });
     ctx.waitUntil(
       Promise.all([
-        purgeEdgeCache(url.origin, ['/metal-status.json']),
+        purgeEdgeCache(url.origin, ['/metal-status.json', '/datasets.json']),
         env.LIVE_TRACE.getByName('engine')
           .ingest({
             session_id: `physproof-metal-${String(parsed.commit_sha || 'ci').slice(0, 12)}`,
@@ -3211,7 +3211,7 @@ async function handleSyncUpload(
       .join(' · ');
     ctx.waitUntil(
       Promise.all([
-        purgeEdgeCache(url.origin, ['/soc.json', '/llms-full.txt', ROOT_CACHE_PATH, ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH]),
+        purgeEdgeCache(url.origin, ['/soc.json', '/datasets.json', '/llms-full.txt', ROOT_CACHE_PATH, ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH]),
         env.LIVE_TRACE.getByName('soc')
           .ingest({
             session_id: 'physproof-soc-sync',
@@ -3272,7 +3272,7 @@ async function handleSyncUpload(
     await env.CORPUS_R2.put('head/tags.json', text, {
       httpMetadata: { contentType: 'application/json; charset=utf-8' },
     });
-    ctx.waitUntil(purgeEdgeCache(url.origin, ['/tags.json', '/llms-full.txt']));
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/tags.json', '/datasets.json', '/llms-full.txt']));
     return jsonResponse({ ok: true, file: 'tags.json', count: parsed.count ?? 0, bytes: text.length });
   }
 
@@ -3298,7 +3298,7 @@ async function handleSyncUpload(
       httpMetadata: { contentType: 'application/json; charset=utf-8' },
       customMetadata: { crc32: crc },
     });
-    ctx.waitUntil(purgeEdgeCache(url.origin, ['/env-manifest.json']));
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/env-manifest.json', '/datasets.json']));
     return jsonResponse({ ok: true, file: 'env-manifest.json', bytes: text.length, crc32: crc });
   }
 
@@ -3344,7 +3344,7 @@ async function handleSyncUpload(
     const topId = String(topMs?.id || '').trim();
     const shouldAnnounce = Boolean(topId && topId !== prevTopId);
     const bgTasks: Promise<unknown>[] = [
-      purgeEdgeCache(url.origin, ['/chronicle.json', '/llms-full.txt', ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH]),
+      purgeEdgeCache(url.origin, ['/chronicle.json', '/changes.json', '/feed.xml', '/datasets.json', '/llms-full.txt', ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH]),
     ];
     if (shouldAnnounce && topMs) {
       const cleanPipe = (s: unknown) => String(s || '').replace(/\|/g, '·').replace(/\s+/g, ' ').trim();
@@ -3424,7 +3424,7 @@ async function handleSyncUpload(
       httpMetadata: { contentType: 'application/json; charset=utf-8' },
       customMetadata: { crc32: crc },
     });
-    ctx.waitUntil(purgeEdgeCache(url.origin, ['/history.json']));
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/history.json', '/changes.json', '/datasets.json']));
     return jsonResponse({
       ok: true,
       file: 'history.json',
@@ -3455,7 +3455,7 @@ async function handleSyncUpload(
       httpMetadata: { contentType: 'application/json; charset=utf-8' },
       customMetadata: { crc32: crc },
     });
-    ctx.waitUntil(purgeEdgeCache(url.origin, [`/dossier-${slug}.json`]));
+    ctx.waitUntil(purgeEdgeCache(url.origin, [`/dossier-${slug}.json`, '/datasets.json']));
     return jsonResponse({
       ok: true,
       file: target,
@@ -3485,7 +3485,7 @@ async function handleSyncUpload(
       httpMetadata: { contentType: 'application/octet-stream' },
       customMetadata: { crc32: crc, nodes: String(nodeCount) },
     });
-    ctx.waitUntil(purgeEdgeCache(url.origin, ['/pci-simplex.bin']));
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/pci-simplex.bin', '/datasets.json']));
     return jsonResponse({ ok: true, file: 'pci-simplex.bin', nodes: nodeCount, bytes: u8.byteLength, crc32: crc });
   }
 
@@ -3500,7 +3500,7 @@ async function handleSyncUpload(
       httpMetadata: { contentType: 'application/x-ndjson; charset=utf-8' },
       customMetadata: { crc32: crc },
     });
-    ctx.waitUntil(purgeEdgeCache(url.origin, ['/rlvr-dossiers.jsonl']));
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/rlvr-dossiers.jsonl', '/datasets.json', '/ro-crate-metadata.json']));
     return jsonResponse({ ok: true, file: 'rlvr-dossiers.jsonl', bytes: u8.byteLength, crc32: crc });
   }
 
@@ -3549,7 +3549,7 @@ async function handleSyncUpload(
       target === 'engine/engine.bin'
         ? '/engine.bin'
         : `/${target.slice('engine/'.length)}`;
-    ctx.waitUntil(purgeEdgeCache(url.origin, [publicPath, '/engine.json']));
+    ctx.waitUntil(purgeEdgeCache(url.origin, [publicPath, '/engine.json', '/datasets.json']));
     return jsonResponse({
       ok: true,
       file: target,
@@ -3588,17 +3588,27 @@ async function handleSyncUpload(
     },
     'tours.json': {
       r2Key: 'head/tours.json',
-      purge: ['/tours.json'],
+      purge: ['/tours.json', '/datasets.json'],
       maxBytes: 512 * 1024,
     },
     'exhibits.json': {
       r2Key: 'head/exhibits.json',
-      purge: ['/exhibits.json'],
+      purge: ['/exhibits.json', '/datasets.json'],
       maxBytes: 512 * 1024,
     },
     'noetheron-fixtures.json': {
       r2Key: 'soc/noetheron-fixtures.json',
-      purge: ['/noetheron-fixtures.json'],
+      purge: ['/noetheron-fixtures.json', '/datasets.json'],
+      maxBytes: 512 * 1024,
+    },
+    'head/lab-magic.json': {
+      r2Key: 'head/lab-magic.json',
+      purge: ['/lab-magic.json', '/datasets.json'],
+      maxBytes: 512 * 1024,
+    },
+    'lab-magic.json': {
+      r2Key: 'head/lab-magic.json',
+      purge: ['/lab-magic.json', '/datasets.json'],
       maxBytes: 512 * 1024,
     },
     'forge/status.json': {
@@ -3655,7 +3665,7 @@ async function handleSyncUpload(
       httpMetadata: { contentType: 'application/json; charset=utf-8' },
     });
     ctx.waitUntil(
-      purgeEdgeCache(url.origin, ['/meta.json', '/llms-full.txt', ROOT_CACHE_PATH, ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH])
+      purgeEdgeCache(url.origin, ['/meta.json', '/datasets.json', '/ro-crate-metadata.json', '/llms-full.txt', ROOT_CACHE_PATH, ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH])
     );
     return jsonResponse({ ok: true, file: 'meta.json', head_sha: parsed.head_sha });
   }
@@ -3670,6 +3680,18 @@ async function dispatchFetch(
   ctx: ExecutionContext
 ): Promise<Response> {
   const { pathname } = url;
+
+  // Edge-cached Schema.org DataCatalog (/datasets.json) with ETag / 304 and instant PUT invalidation
+  if (pathname === '/datasets.json' && (request.method === 'GET' || request.method === 'HEAD')) {
+    const bypass = url.searchParams.has('nocache') && (await isAuthorizedSyncBypass(request, env));
+    return withEdgeCache(
+      `${url.origin}/datasets.json`,
+      request,
+      ctx,
+      async () => (await handleDiscoveryRoute('/datasets.json', new Request(request.url, { method: 'GET' }), env))!,
+      bypass
+    );
+  }
 
   // Agent Discovery endpoints (/.well-known/*, /openapi.json, /sitemap.xml) on both primary & MCP hosts
   const discoveryRes = await handleDiscoveryRoute(pathname, request, env);

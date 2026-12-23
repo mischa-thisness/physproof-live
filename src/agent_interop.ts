@@ -2858,120 +2858,859 @@ export async function buildRoCrateDocument(
   };
 }
 
+function asRecord(value: unknown): Record<string, unknown> | null {
+  return value !== null && typeof value === 'object' && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : null;
+}
+
+function normalizeIsoTimestamp(value: unknown): string | null {
+  if (typeof value === 'number' && Number.isFinite(value)) {
+    const ms =
+      value >= 1_000_000_000 && value < 10_000_000_000
+        ? value * 1000
+        : value >= 1_000_000_000_000 && value < 10_000_000_000_000
+          ? value
+          : NaN;
+    if (Number.isFinite(ms)) {
+      const d = new Date(ms);
+      if (Number.isFinite(d.getTime())) return d.toISOString();
+    }
+    return null;
+  }
+  if (typeof value === 'string') {
+    const trimmed = value.trim();
+    if (!trimmed) return null;
+    const ms = Date.parse(trimmed);
+    if (Number.isFinite(ms)) return new Date(ms).toISOString();
+  }
+  return null;
+}
+
+function latestIsoTimestamp(values: ReadonlyArray<string | null | undefined>): string | null {
+  let bestMs = -Infinity;
+  for (const v of values) {
+    if (!v) continue;
+    const ms = Date.parse(v);
+    if (Number.isFinite(ms) && ms > bestMs) bestMs = ms;
+  }
+  return Number.isFinite(bestMs) ? new Date(bestMs).toISOString() : null;
+}
+
+function areaNameToSlug(name: string): string {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+async function headR2ObjectMeta(
+  env: Env,
+  r2Key: string
+): Promise<{ size: number; uploaded: string | null; crc32: string | null; sha256: string | null } | null> {
+  try {
+    const r2 = env?.CORPUS_R2 as unknown as { head?: (k: string) => Promise<R2Object | null> } | undefined;
+    if (!r2 || typeof r2.head !== 'function') return null;
+    const obj = await r2.head(r2Key);
+    if (!obj) return null;
+    const cm = asRecord(obj.customMetadata);
+    return {
+      size: typeof obj.size === 'number' && Number.isFinite(obj.size) ? obj.size : 0,
+      uploaded: normalizeIsoTimestamp(obj.uploaded instanceof Date ? obj.uploaded.toISOString() : obj.uploaded),
+      crc32: typeof cm?.crc32 === 'string' ? cm.crc32 : null,
+      sha256: typeof cm?.sha256 === 'string' ? cm.sha256 : null,
+    };
+  } catch (_) {
+    return null;
+  }
+}
+
+async function computeDatasetsEtag(body: string): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(body));
+  const hex = Array.from(new Uint8Array(digest).subarray(0, 8), (b) => b.toString(16).padStart(2, '0')).join('');
+  return `"ppl-ds-${hex}"`;
+}
+
+function matchesIfNoneMatch(request: Request, etag: string): boolean {
+  const inm = request.headers.get('If-None-Match');
+  if (!inm) return false;
+  const norm = (s: string) => s.trim().replace(/^W\//, '');
+  const target = norm(etag);
+  return inm.trim() === '*' || inm.split(',').some((t) => norm(t) === target);
+}
+
 export async function buildDatasetsCatalog(
   request: Request,
   env: Env
 ): Promise<Record<string, unknown>> {
   const origin = new URL(request.url).origin;
-  const [metaRes, proofsRes, citRes, gfRes] = await Promise.all([
-    readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/meta.json', '/data/meta.json'),
-    readJsonR2OrAsset<{ proofs?: unknown[] }>(env, request, 'proofs/manifest.json', '/data/proofs.json'),
-    readJsonR2OrAsset<{ entries?: Record<string, unknown> }>(env, request, 'head/citation-lock.json', '/data/citation-lock.json'),
-    readJsonR2OrAsset<{ summary?: Record<string, unknown> }>(env, request, 'head/grad-frontier.json', '/data/grad-frontier.json'),
+  const cc0License = 'https://creativecommons.org/publicdomain/zero/1.0/';
+  const mitLicense = 'https://opensource.org/licenses/MIT';
+  const creator = {
+    '@type': 'Person',
+    name: 'Mischa',
+    url: 'https://github.com/mischa-thisness',
+  };
+  const publisher = {
+    '@type': 'Organization',
+    name: 'PhysProof',
+    url: `${origin}/`,
+  };
+  const makeDownload = (
+    name: string,
+    pathOrUrl: string,
+    encodingFormat: string,
+    extra: Record<string, unknown> = {}
+  ): Record<string, unknown> => ({
+    '@type': 'DataDownload',
+    name,
+    contentUrl: pathOrUrl.startsWith('http') ? pathOrUrl : `${origin}${pathOrUrl}`,
+    encodingFormat,
+    ...extra,
+  });
+
+  const [
+    metaRes,
+    proofsRes,
+    epRes,
+    citRes,
+    gfRes,
+    tagsRes,
+    chronRes,
+    histRes,
+    benchRes,
+    omnibusRes,
+    sweepRes,
+    magicRes,
+    socRes,
+    osRes,
+    metalRes,
+    forgeRes,
+    phase2Res,
+    rlvrHead,
+    envHead,
+  ] = await Promise.all([
+    readJsonR2OrAsset<unknown>(env, request, 'head/meta.json', '/data/meta.json'),
+    readJsonR2OrAsset<unknown>(env, request, 'proofs/manifest.json', '/data/proofs.json'),
+    readJsonR2OrAsset<unknown>(env, request, 'head/epistemic_manifest.json', '/data/epistemic_manifest.json'),
+    readJsonR2OrAsset<unknown>(env, request, 'head/citation-lock.json', '/data/citation-lock.json'),
+    readJsonR2OrAsset<unknown>(env, request, 'head/grad-frontier.json', '/data/grad-frontier.json'),
+    readJsonR2OrAsset<unknown>(env, request, 'head/tags.json', '/data/tags.json'),
+    readJsonR2OrAsset<unknown>(env, request, 'head/chronicle.json', '/data/chronicle.json'),
+    readJsonR2OrAsset<unknown>(env, request, 'head/history.json', '/data/history.json'),
+    readJsonR2OrAsset<unknown>(env, request, 'forge/bench-v1.json', '/data/bench-v1.json'),
+    readJsonR2OrAsset<unknown>(env, request, 'head/lab-omnibus.json', '/data/lab-omnibus.json'),
+    readJsonR2OrAsset<unknown>(env, request, 'head/lab-sweep.json', '/data/lab-sweep.json'),
+    readJsonR2OrAsset<unknown>(env, request, 'head/lab-magic.json', '/data/lab-magic.json'),
+    readJsonR2OrAsset<unknown>(env, request, 'soc/manifest.json', '/data/soc.json'),
+    readJsonR2OrAsset<unknown>(env, request, 'riscv/lean-os.json', '/data/lean-os.json'),
+    readJsonR2OrAsset<unknown>(env, request, 'head/metal-status.json', '/data/metal-status.json'),
+    readJsonR2OrAsset<unknown>(env, request, 'forge/status.json', '/data/forge-status.json'),
+    readJsonR2OrAsset<unknown>(env, request, 'control/phase2-controllers.json', '/data/phase2-controllers.json'),
+    headR2ObjectMeta(env, 'head/rlvr-dossiers.jsonl'),
+    headR2ObjectMeta(env, 'head/env-manifest.json'),
   ]);
-  const meta = (metaRes.data || {}) as { head_sha?: string; stats?: Record<string, unknown>; toolchain?: string };
-  const proofCount = Array.isArray(proofsRes.data?.proofs) ? proofsRes.data!.proofs!.length : COUNTS.proofs_total;
-  const citationCount = citRes.data?.entries ? Object.keys(citRes.data.entries).length : COUNTS.citations;
+
+  const meta = asRecord(metaRes.data);
+  const metaStats = asRecord(meta?.stats);
+  const metaTrustSurface = asRecord(asRecord(meta?.trust_surface)?.physproof);
+  const headSha = typeof meta?.head_sha === 'string' && meta.head_sha.trim() ? meta.head_sha.trim() : null;
+  const toolchain = typeof meta?.toolchain === 'string' && meta.toolchain.trim() ? meta.toolchain.trim() : null;
+  const metaUpdated = normalizeIsoTimestamp(meta?.generated_at_utc) ?? normalizeIsoTimestamp(meta?.head_ts);
+
+  // Live dossier areas from meta.areas (falling back to DOSSIER_AREAS only if meta.areas is absent)
+  const metaAreasRaw = Array.isArray(meta?.areas) ? meta!.areas : [];
+  const areaMetaBySlug = new Map<string, { name: string; count: number | null }>();
+  for (const rawArea of metaAreasRaw) {
+    const rec = asRecord(rawArea);
+    if (!rec || typeof rec.name !== 'string' || !rec.name.trim()) continue;
+    const slug = areaNameToSlug(rec.name);
+    if (!slug) continue;
+    areaMetaBySlug.set(slug, {
+      name: rec.name.trim(),
+      count: typeof rec.count === 'number' && Number.isFinite(rec.count) ? rec.count : null,
+    });
+  }
+  const activeAreas: string[] =
+    areaMetaBySlug.size > 0 ? Array.from(areaMetaBySlug.keys()).sort() : [...DOSSIER_AREAS];
+
+  // Live proof closures breakdown (matches scripts/sync_copy_counts.py predicate)
+  const proofsDoc = asRecord(proofsRes.data);
+  const proofList = Array.isArray(proofsDoc?.proofs) ? proofsDoc!.proofs : null;
+  const proofCount = proofList ? proofList.length : null;
+  const proofsPhysproof = proofList
+    ? proofList.filter((p) => String(asRecord(p)?.module || '').startsWith('PhysProof.')).length
+    : null;
+  const proofsSystem = proofCount !== null && proofsPhysproof !== null ? proofCount - proofsPhysproof : null;
+  const proofsZeroAxioms = proofList ? proofList.filter((p) => Boolean(asRecord(p)?.zero_axioms)).length : null;
+  const proofsGzBytes = proofList
+    ? proofList.reduce((acc, p) => {
+        const n = asRecord(p)?.gz_bytes;
+        return acc + (typeof n === 'number' && Number.isFinite(n) ? n : 0);
+      }, 0)
+    : null;
+  const proofsRawBytes = proofList
+    ? proofList.reduce((acc, p) => {
+        const n = asRecord(p)?.raw_bytes;
+        return acc + (typeof n === 'number' && Number.isFinite(n) ? n : 0);
+      }, 0)
+    : null;
+
+  // Live epistemic manifest summary
+  const epDoc = asRecord(epRes.data);
+  const epPred = asRecord(epDoc?.predicate);
+  const epInner = asRecord(epPred?.epistemic);
+  const epUpdated = normalizeIsoTimestamp(asRecord(asRecord(epPred?.runDetails)?.metadata)?.finishedOn);
+  const epSubjects = Array.isArray(epDoc?.subject) ? epDoc!.subject.length : null;
+  const epQuorum = asRecord(epInner?.arena_quorum);
+  const epTrustContracts = asRecord(epInner?.trust_contracts_summary);
+
+  // Live graduation frontier summary
+  const gfDoc = asRecord(gfRes.data);
+  const gfSummary = asRecord(gfDoc?.summary);
+  const gfSha = typeof gfDoc?.head_sha === 'string' && gfDoc.head_sha.trim() ? gfDoc.head_sha.trim() : headSha;
+
+  // Live citation-lock ledger summary
+  const citDoc = asRecord(citRes.data);
+  const citEntries = asRecord(citDoc?.entries);
+  const citValues = citEntries ? Object.values(citEntries) : null;
+  const citationCount = citValues ? citValues.length : null;
+  const citationUpdated = normalizeIsoTimestamp(citDoc?.generated_at_utc);
+  const citationSummary = citValues
+    ? {
+        total: citValues.length,
+        verified: citValues.filter((v) => asRecord(v)?.status === 'verified').length,
+        manual_primary_source: citValues.filter((v) => asRecord(v)?.status === 'manual_primary_source').length,
+        banned_synthetic: citValues.filter((v) => asRecord(v)?.status === 'banned_synthetic').length,
+      }
+    : null;
+
+  // Live tags / scope ledger summary
+  const tagsDoc = asRecord(tagsRes.data);
+  const tagsList = Array.isArray(tagsDoc?.tags) ? tagsDoc!.tags : null;
+  const tagsCount =
+    typeof tagsDoc?.count === 'number' && Number.isFinite(tagsDoc.count)
+      ? tagsDoc.count
+      : tagsList
+        ? tagsList.length
+        : null;
+  const tagsScopesCount = Array.isArray(tagsDoc?.scopes) ? tagsDoc!.scopes.length : null;
+  const tagsBibObj = asRecord(tagsDoc?.bib);
+  const tagsBibCount = tagsBibObj ? Object.keys(tagsBibObj).length : null;
+  const tagsPermSorryCount = Array.isArray(tagsDoc?.permanent_sorry_modules)
+    ? tagsDoc!.permanent_sorry_modules.length
+    : null;
+  const tagsSha = typeof tagsDoc?.head_sha === 'string' && tagsDoc.head_sha.trim() ? tagsDoc.head_sha.trim() : headSha;
+
+  // Live chronicle & longitudinal history summary
+  const chronDoc = asRecord(chronRes.data);
+  const histDoc = asRecord(histRes.data);
+  const milestonesCount = Array.isArray(chronDoc?.milestones) ? chronDoc!.milestones.length : null;
+  const openExpeditionsCount = Array.isArray(chronDoc?.open_expeditions) ? chronDoc!.open_expeditions.length : null;
+  const historyPointsCount = Array.isArray(histDoc?.points) ? histDoc!.points.length : null;
+  const chronicleUpdated = latestIsoTimestamp([
+    normalizeIsoTimestamp(chronDoc?.generated_at_utc),
+    normalizeIsoTimestamp(histDoc?.generated_at_utc),
+  ]);
+
+  // Live PhysProof-Bench v1 Anti-Goodhart Arena summary
+  const benchDoc = asRecord(benchRes.data);
+  const benchUpdated = normalizeIsoTimestamp(benchDoc?.generated_at_utc);
+  const benchWaveId = typeof benchDoc?.wave_id === 'string' && benchDoc.wave_id.trim() ? benchDoc.wave_id.trim() : null;
+  const benchTargets = Array.isArray(benchDoc?.duel_matrix) ? benchDoc!.duel_matrix.length : null;
+  const benchModels = Array.isArray(benchDoc?.leaderboard) ? benchDoc!.leaderboard.length : null;
+  const benchSummary = benchDoc
+    ? {
+        wave_id: benchWaveId,
+        run_mode: typeof benchDoc.run_mode === 'string' ? benchDoc.run_mode : null,
+        trust_tier: typeof benchDoc.trust_tier === 'string' ? benchDoc.trust_tier : null,
+        kernel_authority: typeof benchDoc.kernel_authority === 'number' ? benchDoc.kernel_authority : 0,
+        targets_count: benchTargets,
+        leaderboard_count: benchModels,
+        required_blind_audit_modes: Array.isArray(benchDoc.required_blind_audit_modes)
+          ? benchDoc.required_blind_audit_modes.length
+          : null,
+      }
+    : null;
+
+  // Live empirical labs summary (omnibus + sweep + magic + all 10 lab shards)
+  const omnibusDoc = asRecord(omnibusRes.data);
+  const omnibusCounts = asRecord(omnibusDoc?.counts);
+  const sweepDoc = asRecord(sweepRes.data);
+  const magicDoc = asRecord(magicRes.data);
+  const magicCertCount = Array.isArray(magicDoc?.certificates) ? magicDoc!.certificates.length : null;
+  const labsUpdated = latestIsoTimestamp([
+    normalizeIsoTimestamp(omnibusDoc?.generated_utc),
+    normalizeIsoTimestamp(sweepDoc?.updated_at_utc),
+    normalizeIsoTimestamp(magicDoc?.generated_at_utc),
+  ]);
+  const labsSummary =
+    omnibusCounts || sweepDoc || magicDoc
+      ? {
+          omnibus_predictions:
+            typeof omnibusCounts?.predictions === 'number'
+              ? omnibusCounts.predictions
+              : Array.isArray(omnibusDoc?.predictions)
+                ? omnibusDoc!.predictions.length
+                : null,
+          omnibus_refutations:
+            typeof omnibusCounts?.refutations === 'number'
+              ? omnibusCounts.refutations
+              : Array.isArray(omnibusDoc?.refutations)
+                ? omnibusDoc!.refutations.length
+                : null,
+          omnibus_bands:
+            typeof omnibusCounts?.bands === 'number'
+              ? omnibusCounts.bands
+              : Array.isArray(omnibusDoc?.bands)
+                ? omnibusDoc!.bands.length
+                : null,
+          sweep_run_id: typeof sweepDoc?.run_id === 'string' ? sweepDoc.run_id : null,
+          sweep_status: typeof sweepDoc?.status === 'string' ? sweepDoc.status : null,
+          magic_certificates: magicCertCount,
+        }
+      : null;
+
+  // Live System / Silicon / OS / Bare-Metal / Control / Forge summary
+  const socDoc = asRecord(socRes.data);
+  const osDoc = asRecord(osRes.data);
+  const metalDoc = asRecord(metalRes.data);
+  const forgeDoc = asRecord(forgeRes.data);
+  const phase2Doc = asRecord(phase2Res.data);
+  const phase2SystemsObj = asRecord(phase2Doc?.systems);
+  const phase2SystemsCount = phase2SystemsObj
+    ? Object.keys(phase2SystemsObj).length
+    : Array.isArray(phase2Doc?.systems)
+      ? phase2Doc!.systems.length
+      : null;
+  const systemUpdated = latestIsoTimestamp([
+    normalizeIsoTimestamp(socDoc?.generated_at_utc),
+    normalizeIsoTimestamp(metalDoc?.generated_utc),
+    normalizeIsoTimestamp(forgeDoc?.generated_at_utc),
+    normalizeIsoTimestamp(phase2Doc?.generated_utc),
+  ]);
+  const systemSummary =
+    socDoc || osDoc || metalDoc || forgeDoc || phase2Doc
+      ? {
+          soc_head_sha: typeof socDoc?.head_sha === 'string' ? socDoc.head_sha : null,
+          soc_version: typeof socDoc?.version === 'string' ? socDoc.version : null,
+          os_stage: typeof osDoc?.stage === 'number' ? osDoc.stage : null,
+          os_sorrys: typeof osDoc?.sorrys === 'number' ? osDoc.sorrys : null,
+          metal_commit_sha: typeof metalDoc?.commit_sha === 'string' ? metalDoc.commit_sha : null,
+          metal_crate_count: typeof metalDoc?.crate_count === 'number' ? metalDoc.crate_count : null,
+          metal_external_deps: typeof metalDoc?.external_deps === 'number' ? metalDoc.external_deps : null,
+          forge_head_sha: typeof forgeDoc?.head_sha === 'string' ? forgeDoc.head_sha : null,
+          forge_kernel_authority:
+            typeof forgeDoc?.kernel_authority === 'number' ? forgeDoc.kernel_authority : null,
+          phase2_systems: phase2SystemsCount,
+        }
+      : null;
+
+  const dateModified = latestIsoTimestamp([
+    metaUpdated,
+    epUpdated,
+    citationUpdated,
+    chronicleUpdated,
+    benchUpdated,
+    labsUpdated,
+    systemUpdated,
+    rlvrHead?.uploaded ?? null,
+    envHead?.uploaded ?? null,
+  ]);
+  const generatedAt = dateModified ?? new Date().toISOString();
+
+  const labDistributions = [
+    makeDownload('Empirical Validation Omnibus (lab-omnibus.json)', '/lab-omnibus.json', 'application/json'),
+    makeDownload('Live Empirical GPU Observatory (lab-sweep.json)', '/lab-sweep.json', 'application/json'),
+    makeDownload('Quantum Contextuality & Pure-Peano CIC_0 Farkas Lab (lab-magic.json)', '/lab-magic.json', 'application/json'),
+    makeDownload('Colab-GPU Empirical Grounding Campaigns & Bridges (lab-campaigns.json)', '/lab-campaigns.json', 'application/json'),
+    makeDownload('Experimental Verification Multi-Lab v2 Index (lab-v2.json)', '/lab-v2.json', 'application/json'),
+    makeDownload('Track 3 v1 E4 Bell Test Lab — Hensen 2015 (lab.json)', '/lab.json', 'application/json'),
+    makeDownload('The Pi Lab — Equidistribution & Normality Barrier (lab-pi.json)', '/lab-pi.json', 'application/json'),
+    makeDownload('Zeta, Quantum Chaos & Multipartite Entanglement Lab (lab-zeta.json)', '/lab-zeta.json', 'application/json'),
+    makeDownload('Verified Silicon & Zero-Axiom Archaeology Lab (lab-silicon.json)', '/lab-silicon.json', 'application/json'),
+    makeDownload('Empirical Grounding Quest Split-Kernel Expedition (lab-quest.json)', '/lab-quest.json', 'application/json'),
+  ];
+
+  const datasets: Array<Record<string, unknown>> = [
+    {
+      '@type': 'Dataset',
+      '@id': `${origin}/datasets.json#rlvr-dossiers`,
+      identifier: 'physproof:rlvr-dossiers',
+      name: 'PhysProof RLVR Formal-Physics Dossier Corpus (JSONL)',
+      description:
+        'Machine-readable NDJSON corpus pairing Lean 4 mathematical-physics modules with headline declarations, informal claims, tactic idioms, scope grades, empirical tiers, and anti-Goodhart lessons for RLVR training and evaluation.',
+      url: `${origin}/rlvr-dossiers.jsonl`,
+      encodingFormat: 'application/x-ndjson',
+      license: cc0License,
+      isAccessibleForFree: true,
+      creator,
+      ...(headSha ? { version: headSha.slice(0, 12) } : {}),
+      ...(rlvrHead?.uploaded || metaUpdated ? { dateModified: rlvrHead?.uploaded || metaUpdated } : {}),
+      contentSignal: CONTENT_SIGNAL_HEADER,
+      distribution: [
+        makeDownload('RLVR Formal-Physics Dossier Corpus (JSONL)', '/rlvr-dossiers.jsonl', 'application/x-ndjson', {
+          ...(rlvrHead?.size ? { contentSize: String(rlvrHead.size) } : {}),
+          ...(rlvrHead?.crc32 ? { crc32: rlvrHead.crc32 } : {}),
+        }),
+      ],
+    },
+    {
+      '@type': 'Dataset',
+      '@id': `${origin}/datasets.json#area-dossiers`,
+      identifier: 'physproof:area-dossiers',
+      name: `PhysProof Per-Area Lean 4 Module Dossiers (${activeAreas.length} shards)`,
+      description:
+        'Per-area Layer-2/3 structured JSON dossiers covering every PhysProof Lean 4 module, including theorem statements, formalization grades, empirical/bridge tiers, and epistemic audit metadata.',
+      url: `${origin}/dossier-physics.json`,
+      urlTemplate: `${origin}/dossier-{area}.json`,
+      areas: activeAreas,
+      count: activeAreas.length,
+      encodingFormat: 'application/json',
+      license: cc0License,
+      isAccessibleForFree: true,
+      creator,
+      ...(headSha ? { version: headSha.slice(0, 12) } : {}),
+      ...(metaUpdated ? { dateModified: metaUpdated } : {}),
+      contentSignal: CONTENT_SIGNAL_HEADER,
+      distribution: activeAreas.map((slug) => {
+        const info = areaMetaBySlug.get(slug);
+        const label = info ? `${info.name} (${info.count ?? '?'} modules)` : slug;
+        return makeDownload(`Dossier Shard — ${label}`, `/dossier-${slug}.json`, 'application/json', {
+          area: slug,
+          ...(info && info.count !== null ? { moduleCount: info.count } : {}),
+        });
+      }),
+    },
+    {
+      '@type': 'Dataset',
+      '@id': `${origin}/datasets.json#kernel-proof-closures`,
+      identifier: 'physproof:kernel-proof-closures',
+      name:
+        proofCount !== null
+          ? `Independent Kernel Proof Closures (${proofCount} lean4export v3.1.0 NDJSON.GZ)`
+          : 'Independent Kernel Proof Closures (lean4export v3.1.0 NDJSON.GZ)',
+      description:
+        'Standalone lean4export v3.1.0 proof closures independently re-checked outside Lean by nanoda_lib (Rust/Wasm) and con-ron, covering PhysProof mathematical physics and PhysProof System OS/ISA/SoC/pure-CIC_0 theorems.',
+      url: `${origin}/proofs.json`,
+      urlTemplate: `${origin}/proof-{key}.ndjson.gz`,
+      count: proofCount,
+      ...(proofCount !== null
+        ? {
+            summary: {
+              total: proofCount,
+              physproof: proofsPhysproof,
+              system: proofsSystem,
+              zero_axioms: proofsZeroAxioms,
+              total_gz_bytes: proofsGzBytes,
+              total_raw_bytes: proofsRawBytes,
+            },
+          }
+        : {}),
+      encodingFormat: 'application/json',
+      license: cc0License,
+      isAccessibleForFree: true,
+      creator,
+      ...(epUpdated ? { dateModified: epUpdated } : {}),
+      contentSignal: CONTENT_SIGNAL_HEADER,
+      distribution: [
+        makeDownload('Kernel Proof Closures Manifest (proofs.json)', '/proofs.json', 'application/json'),
+      ],
+    },
+    {
+      '@type': 'Dataset',
+      '@id': `${origin}/datasets.json#epistemic-manifest`,
+      identifier: 'physproof:epistemic-manifest',
+      name: 'Prover-Independent Epistemic Manifest (in-toto v1.2 / SLSA v1.2) & RO-Crate 1.2',
+      description:
+        'Content-addressed in-toto v1.2 / SLSA v1.2 attestation and RO-Crate 1.2 provenance package recording the multi-checker kernel quorum, non-Lean co-anchors, security advisories, defeaters, and 4-repo TRUST-SCHEMA-v1 contracts.',
+      url: `${origin}/epistemic-manifest.json`,
+      roCrateUrl: `${origin}/ro-crate-metadata.json`,
+      ...(epDoc
+        ? {
+            summary: {
+              subject_count: epSubjects,
+              quorum_checkers: epQuorum ? Object.keys(epQuorum) : [],
+              trust_contract_repos: epTrustContracts ? Object.keys(epTrustContracts) : [],
+            },
+          }
+        : {}),
+      encodingFormat: 'application/json',
+      license: cc0License,
+      isAccessibleForFree: true,
+      creator,
+      ...(epUpdated ? { dateModified: epUpdated } : {}),
+      contentSignal: CONTENT_SIGNAL_HEADER,
+      distribution: [
+        makeDownload('in-toto v1.2 / SLSA v1.2 Epistemic Manifest', '/epistemic-manifest.json', 'application/json'),
+        makeDownload('RO-Crate 1.2 Scientific Provenance Metadata', '/ro-crate-metadata.json', 'application/ld+json'),
+      ],
+    },
+    {
+      '@type': 'Dataset',
+      '@id': `${origin}/datasets.json#env-and-graph`,
+      identifier: 'physproof:env-and-graph',
+      name: 'Lean 4 Compiler Environment, AST Hashes & Weighted Semantic Dependency Graph',
+      description:
+        'Compiler-extracted Lean 4 environment manifest containing declaration signatures, AST hashes, module metrics, and weighted semanticEdges, paired with the compact PPLG v3 binary graph and surgical BFS/shortest-path query endpoint.',
+      url: `${origin}/env-manifest.json`,
+      traversalUrl: `${origin}/.well-known/graph`,
+      encodingFormat: 'application/json',
+      license: cc0License,
+      isAccessibleForFree: true,
+      creator,
+      ...(headSha ? { version: headSha.slice(0, 12) } : {}),
+      ...(envHead?.uploaded || metaUpdated ? { dateModified: envHead?.uploaded || metaUpdated } : {}),
+      contentSignal: CONTENT_SIGNAL_HEADER,
+      distribution: [
+        makeDownload('Lean 4 Environment Manifest (env-manifest.json)', '/env-manifest.json', 'application/json', {
+          ...(envHead?.size ? { contentSize: String(envHead.size) } : {}),
+          ...(envHead?.crc32 ? { crc32: envHead.crc32 } : {}),
+        }),
+        makeDownload('Compact Semantic Dependency Graph (graph.bin / PPLG v3)', '/graph.bin', 'application/x-protobuf'),
+        makeDownload('Surgical Semantic Graph Traversal API (/.well-known/graph)', '/.well-known/graph', 'application/json'),
+      ],
+    },
+    {
+      '@type': 'Dataset',
+      '@id': `${origin}/datasets.json#grad-frontier`,
+      identifier: 'physproof:grad-frontier',
+      name: 'Zero-External Graduation Frontier',
+      description:
+        'Module-by-module external dependency audit quantifying zero-Mathlib, zero-external, near-zero, and deep-dependency cones across the PhysProof Lean 4 corpus.',
+      url: `${origin}/grad-frontier.json`,
+      summary: gfSummary,
+      encodingFormat: 'application/json',
+      license: cc0License,
+      isAccessibleForFree: true,
+      creator,
+      ...(gfSha ? { version: gfSha.slice(0, 12) } : {}),
+      ...(metaUpdated ? { dateModified: metaUpdated } : {}),
+      contentSignal: CONTENT_SIGNAL_HEADER,
+      distribution: [
+        makeDownload('Zero-External Graduation Frontier (grad-frontier.json)', '/grad-frontier.json', 'application/json'),
+      ],
+    },
+    {
+      '@type': 'Dataset',
+      '@id': `${origin}/datasets.json#citation-lock`,
+      identifier: 'physproof:citation-lock',
+      name:
+        citationCount !== null
+          ? `Locked Scientific Citation Provenance Ledger (${citationCount} entries)`
+          : 'Locked Scientific Citation Provenance Ledger',
+      description:
+        'Canonical BibTeX-to-DOI/arXiv/PDG/CODATA provenance lockfile verifying literature references across the formal corpus, including explicit manual primary-source markers and banned synthetic controls.',
+      url: `${origin}/citation-lock.json`,
+      count: citationCount,
+      ...(citationSummary ? { summary: citationSummary } : {}),
+      encodingFormat: 'application/json',
+      license: cc0License,
+      isAccessibleForFree: true,
+      creator,
+      ...(citationUpdated ? { dateModified: citationUpdated } : {}),
+      contentSignal: CONTENT_SIGNAL_HEADER,
+      distribution: [
+        makeDownload('Locked Scientific Citation Ledger (citation-lock.json)', '/citation-lock.json', 'application/json'),
+      ],
+    },
+    {
+      '@type': 'Dataset',
+      '@id': `${origin}/datasets.json#empirical-labs`,
+      identifier: 'physproof:empirical-labs',
+      name: `Empirical Validation Omnibus, Live GPU Sweep & Interactive Physics Labs (${labDistributions.length} manifests)`,
+      description:
+        'Experimental verification manifests spanning the DirectPriorFree empirical omnibus, live GPU sweep observatory, Bell test E4 raw data, Pi/Zeta/Silicon/Quest labs, and pure-Peano CIC_0 quantum contextuality Farkas certificates.',
+      url: `${origin}/lab-omnibus.json`,
+      liveSweepUrl: `${origin}/lab-sweep.json`,
+      count: labDistributions.length,
+      ...(labsSummary ? { summary: labsSummary } : {}),
+      encodingFormat: 'application/json',
+      license: cc0License,
+      isAccessibleForFree: true,
+      creator,
+      ...(labsUpdated ? { dateModified: labsUpdated } : {}),
+      contentSignal: CONTENT_SIGNAL_HEADER,
+      distribution: labDistributions,
+    },
+    {
+      '@type': 'Dataset',
+      '@id': `${origin}/datasets.json#system-silicon-os-forge`,
+      identifier: 'physproof:system-silicon-os-forge',
+      name: 'Verified Silicon RTL, RISC-V OS, Bare-Metal Enclaves, Control & Layer 6.5 Forge Manifests',
+      description:
+        'Zero-Mathlib Lean 4 RISC-V ISA, Stage-3 microkernel, verified Verilog RTL & pure-CIC_0 CMOS0 silicon, bare-metal Rust enclave crates, Q4.11 CROWN-BaB & Phase-2 RV64IM controllers, Noetheron fixtures, PPLE v1 engine, and Layer 6.5 Forge guard manifests.',
+      url: `${origin}/soc.json`,
+      osUrl: `${origin}/lean-os.json`,
+      metalUrl: `${origin}/metal-status.json`,
+      forgeUrl: `${origin}/forge-status.json`,
+      controlCertUrl: `${origin}/control-cert.json`,
+      phase2ControlUrl: `${origin}/phase2-controllers.json`,
+      noetheronFixturesUrl: `${origin}/noetheron-fixtures.json`,
+      engineJsonUrl: `${origin}/engine.json`,
+      ...(systemSummary ? { summary: systemSummary } : {}),
+      encodingFormat: 'application/json',
+      license: mitLicense,
+      isAccessibleForFree: true,
+      creator,
+      ...(systemUpdated ? { dateModified: systemUpdated } : {}),
+      contentSignal: CONTENT_SIGNAL_HEADER,
+      distribution: [
+        makeDownload('Verified Silicon RTL & CMOS0 Manifest (soc.json)', '/soc.json', 'application/json'),
+        makeDownload('Verified RISC-V OS & QEMU Manifest (lean-os.json)', '/lean-os.json', 'application/json'),
+        makeDownload('Bare-Metal Enclave Workbench Status (metal-status.json)', '/metal-status.json', 'application/json'),
+        makeDownload('Layer 6.5 Forge Guard & Campaign Status (forge-status.json)', '/forge-status.json', 'application/json'),
+        makeDownload('Track 5B Q4.11 Neural ZOH Duffing Control Certificate (control-cert.json)', '/control-cert.json', 'application/json'),
+        makeDownload('Phase-2 5-System RV64IM Controller Bundle (phase2-controllers.json)', '/phase2-controllers.json', 'application/json'),
+        makeDownload('Noetheron Plane-1 Binary Verification Fixtures (noetheron-fixtures.json)', '/noetheron-fixtures.json', 'application/json'),
+        makeDownload('Decoded PPLE v1 Synthesis Engine Index (engine.json)', '/engine.json', 'application/json'),
+        makeDownload('Attested Binary PPLE v1 Engine Index (engine.bin)', '/engine.bin', 'application/octet-stream'),
+      ],
+    },
+    {
+      '@type': 'Dataset',
+      '@id': `${origin}/datasets.json#llms-full`,
+      identifier: 'physproof:llms-full',
+      name: 'Complete Single-GET LLM Corpus Dossier (llms-full.txt)',
+      description:
+        'Live edge-rendered plain-text corpus briefing plus concise index, universal bootstrap prompt, and explicit AI-training opt-in policy for single-fetch LLM ingestion.',
+      url: `${origin}/llms-full.txt`,
+      encodingFormat: 'text/plain',
+      license: cc0License,
+      isAccessibleForFree: true,
+      creator,
+      ...(dateModified ? { dateModified } : {}),
+      contentSignal: CONTENT_SIGNAL_HEADER,
+      distribution: [
+        makeDownload('Complete Single-GET Corpus Dossier (llms-full.txt)', '/llms-full.txt', 'text/plain'),
+        makeDownload('Concise Observatory Index (llms.txt)', '/llms.txt', 'text/plain'),
+        makeDownload('Universal Agent Bootstrap Prompt (agent-prompt.txt)', '/agent-prompt.txt', 'text/plain'),
+        makeDownload('Explicit AI Training Welcome Policy (ai.txt)', '/ai.txt', 'text/plain'),
+      ],
+    },
+    {
+      '@type': 'Dataset',
+      '@id': `${origin}/datasets.json#physproof-bench`,
+      identifier: 'physproof:physproof-bench',
+      name: 'PhysProof-Bench Anti-Goodhart 3-Axis Evaluation Arena (bench-v1.json)',
+      description:
+        'Class-C empirical benchmark manifest (kernel_authority == 0) tracking model performance across Kernel Purity, Blind 3-Mode /lean-audit survival, Dual-Kernel nanoda_lib + noetheron.wasm checks, X_evolve vs. X_heldout splits, and planted fake-green traps.',
+      url: `${origin}/bench-v1.json`,
+      ...(benchSummary ? { summary: benchSummary } : {}),
+      encodingFormat: 'application/json',
+      license: mitLicense,
+      isAccessibleForFree: true,
+      creator,
+      ...(benchWaveId ? { version: benchWaveId } : {}),
+      ...(benchUpdated ? { dateModified: benchUpdated } : {}),
+      contentSignal: CONTENT_SIGNAL_HEADER,
+      distribution: [
+        makeDownload('PhysProof-Bench v1 Evaluation Arena (bench-v1.json)', '/bench-v1.json', 'application/json'),
+      ],
+    },
+    {
+      '@type': 'Dataset',
+      '@id': `${origin}/datasets.json#tags-and-scope-ledger`,
+      identifier: 'physproof:tags-and-scope-ledger',
+      name:
+        tagsCount !== null
+          ? `Permanent PP-XXXX Citation Tags, HeadlineScopeLedger & Bibliography (${tagsCount} tags)`
+          : 'Permanent PP-XXXX Citation Tags, HeadlineScopeLedger & Bibliography',
+      description:
+        'Stable PP-XXXX formalization citation registry paired with HeadlineScopeLedger epistemic grades, PermanentSorryRegistry research-frontier guardrails, and references.bib metadata.',
+      url: `${origin}/tags.json`,
+      count: tagsCount,
+      ...(tagsDoc
+        ? {
+            summary: {
+              tags: tagsCount,
+              headline_scopes: tagsScopesCount,
+              bib_entries: tagsBibCount,
+              permanent_sorry_modules: tagsPermSorryCount,
+            },
+          }
+        : {}),
+      encodingFormat: 'application/json',
+      license: cc0License,
+      isAccessibleForFree: true,
+      creator,
+      ...(tagsSha ? { version: tagsSha.slice(0, 12) } : {}),
+      ...(metaUpdated ? { dateModified: metaUpdated } : {}),
+      contentSignal: CONTENT_SIGNAL_HEADER,
+      distribution: [
+        makeDownload('PP-XXXX Tags, Scope Ledger & Bibliography (tags.json)', '/tags.json', 'application/json'),
+      ],
+    },
+    {
+      '@type': 'Dataset',
+      '@id': `${origin}/datasets.json#chronicle-and-history`,
+      identifier: 'physproof:chronicle-and-history',
+      name:
+        milestonesCount !== null
+          ? `Epistemic Chronicle, Longitudinal Metric History & Atom Feed (${milestonesCount} milestones)`
+          : 'Epistemic Chronicle, Longitudinal Metric History & Atom Feed',
+      description:
+        'Signed verification milestones, pre-merge adversarial audit catches, 4x5 E×B frontier matrix, longitudinal trust-debt burn-down series, structured change diffs, and Atom 1.0 syndication feed.',
+      url: `${origin}/chronicle.json`,
+      count: milestonesCount,
+      ...(chronDoc || histDoc
+        ? {
+            summary: {
+              milestones: milestonesCount,
+              open_expeditions: openExpeditionsCount,
+              history_points: historyPointsCount,
+            },
+          }
+        : {}),
+      encodingFormat: 'application/json',
+      license: cc0License,
+      isAccessibleForFree: true,
+      creator,
+      ...(chronicleUpdated ? { dateModified: chronicleUpdated } : {}),
+      contentSignal: CONTENT_SIGNAL_HEADER,
+      distribution: [
+        makeDownload('Epistemic Chronicle (chronicle.json)', '/chronicle.json', 'application/json'),
+        makeDownload('Longitudinal Metric History (history.json)', '/history.json', 'application/json'),
+        makeDownload('Structured Milestone & Metric Deltas (changes.json)', '/changes.json', 'application/json'),
+        makeDownload('Epistemic Chronicle Atom 1.0 Feed (feed.xml)', '/feed.xml', 'application/atom+xml'),
+      ],
+    },
+    {
+      '@type': 'Dataset',
+      '@id': `${origin}/datasets.json#binary-corpus-packs`,
+      identifier: 'physproof:binary-corpus-packs',
+      name: 'Compact Binary Corpus, Vendor, Graph & PCI Simplex Packs',
+      description:
+        'Live corpus metadata, lexer-verified trust_surface, and compact binary indexes (PPL3 corpus, vendored corpus, PPLG v3 graph, and PCIS simplex projection) powering zero-latency Wasm clients.',
+      url: `${origin}/meta.json`,
+      ...(meta
+        ? {
+            summary: {
+              total_modules: typeof metaStats?.total_modules === 'number' ? metaStats.total_modules : null,
+              project_modules: typeof metaStats?.project_modules === 'number' ? metaStats.project_modules : null,
+              vendored_modules: typeof metaStats?.vendored_modules === 'number' ? metaStats.vendored_modules : null,
+              total_theorems: typeof metaStats?.total_theorems === 'number' ? metaStats.total_theorems : null,
+              bin_bytes: typeof meta.bin_bytes === 'number' ? meta.bin_bytes : null,
+              bin_sha256: typeof meta.bin_sha256 === 'string' ? meta.bin_sha256 : null,
+            },
+          }
+        : {}),
+      encodingFormat: 'application/json',
+      license: cc0License,
+      isAccessibleForFree: true,
+      creator,
+      ...(headSha ? { version: headSha.slice(0, 12) } : {}),
+      ...(metaUpdated ? { dateModified: metaUpdated } : {}),
+      contentSignal: CONTENT_SIGNAL_HEADER,
+      distribution: [
+        makeDownload('Corpus Metadata & Trust Surface (meta.json)', '/meta.json', 'application/json'),
+        makeDownload('Compact PPL3 Corpus Index (physproof.bin)', '/physproof.bin', 'application/x-protobuf', {
+          ...(typeof meta?.bin_bytes === 'number' ? { contentSize: String(meta.bin_bytes) } : {}),
+          ...(typeof meta?.bin_sha256 === 'string' ? { sha256: meta.bin_sha256 } : {}),
+        }),
+        makeDownload('Compact Vendored Corpus Index (vendor.bin)', '/vendor.bin', 'application/x-protobuf'),
+        makeDownload('Compact PPLG v3 Import Graph (graph.bin)', '/graph.bin', 'application/x-protobuf'),
+        makeDownload('PCI Simplex Binary Projection (pci-simplex.bin)', '/pci-simplex.bin', 'application/octet-stream'),
+      ],
+    },
+    {
+      '@type': 'Dataset',
+      '@id': `${origin}/datasets.json#citation-and-tours`,
+      identifier: 'physproof:citation-and-tours',
+      name: 'Formal Citation Metadata (CITATION.cff), formalization.yaml, Guided Tours & Exhibits',
+      description:
+        'Canonical CFF 1.2.0 citation metadata, formalization.yaml v0.4 research-index descriptors, curated unification tours, and observatory exhibits.',
+      url: `${origin}/CITATION.cff`,
+      encodingFormat: 'text/yaml',
+      license: cc0License,
+      isAccessibleForFree: true,
+      creator,
+      ...(metaUpdated ? { dateModified: metaUpdated } : {}),
+      contentSignal: CONTENT_SIGNAL_HEADER,
+      distribution: [
+        makeDownload('Canonical Citation File Format (CITATION.cff)', '/CITATION.cff', 'text/yaml'),
+        makeDownload('Formalization Metadata (formalization.yaml)', '/formalization.yaml', 'text/yaml'),
+        makeDownload('Guided Unification Curriculum Tours (tours.json)', '/tours.json', 'application/json'),
+        makeDownload('Curated Observatory Exhibits (exhibits.json)', '/exhibits.json', 'application/json'),
+      ],
+    },
+  ];
 
   return {
     '@context': 'https://schema.org',
     '@type': 'DataCatalog',
+    '@id': `${origin}/datasets.json`,
+    identifier: 'urn:physproof:datasets',
+    schema: 'ppl-datasets-v2',
     name: 'PhysProof Open-Science & Machine-Checked Formal Physics Datasets',
     url: `${origin}/datasets.json`,
     description:
-      'Zero-auth, open-CORS, AI-training-welcomed datasets for Lean 4 mathematical physics, independent nanoda_lib/con-ron kernel proof closures, empirical validation omnibus, verified RISC-V OS & Silicon RTL, and prover-independent co-anchor attestations.',
-    license: 'https://creativecommons.org/publicdomain/zero/1.0/',
-    keywords: ['lean4', 'mathlib', 'formal-verification', 'mathematical-physics', 'rlvr', 'nanoda_lib', 'cc0-1.0'],
-    head_sha: meta.head_sha ?? null,
-    toolchain: meta.toolchain ?? null,
-    generated_at: new Date().toISOString(),
-    dataset: [
-      {
-        '@type': 'Dataset',
-        name: 'PhysProof RLVR Formal-Physics Dossier Corpus (JSONL)',
-        url: `${origin}/rlvr-dossiers.jsonl`,
-        encodingFormat: 'application/x-ndjson',
-        license: 'https://creativecommons.org/publicdomain/zero/1.0/',
-        contentSignal: CONTENT_SIGNAL_HEADER,
-      },
-      {
-        '@type': 'Dataset',
-        name: `PhysProof Per-Area Lean 4 Module Dossiers (${DOSSIER_AREAS.length} shards)`,
-        url: `${origin}/dossier-physics.json`,
-        urlTemplate: `${origin}/dossier-{area}.json`,
-        areas: [...DOSSIER_AREAS],
-        encodingFormat: 'application/json',
-        license: 'https://creativecommons.org/publicdomain/zero/1.0/',
-      },
-      {
-        '@type': 'Dataset',
-        name: `Independent Kernel Proof Closures (${proofCount} lean4export v3.1.0 NDJSON.GZ)`,
-        url: `${origin}/proofs.json`,
-        urlTemplate: `${origin}/proof-{key}.ndjson.gz`,
-        count: proofCount,
-        encodingFormat: 'application/json',
-        license: 'https://creativecommons.org/publicdomain/zero/1.0/',
-      },
-      {
-        '@type': 'Dataset',
-        name: 'Prover-Independent Epistemic Manifest (in-toto v1.2 / SLSA v1.2) & RO-Crate 1.2',
-        url: `${origin}/epistemic-manifest.json`,
-        roCrateUrl: `${origin}/ro-crate-metadata.json`,
-        encodingFormat: 'application/json',
-        license: 'https://creativecommons.org/publicdomain/zero/1.0/',
-      },
-      {
-        '@type': 'Dataset',
-        name: 'Lean 4 Compiler Environment, AST Hashes & Weighted Semantic Dependency Graph',
-        url: `${origin}/env-manifest.json`,
-        traversalUrl: `${origin}/.well-known/graph`,
-        encodingFormat: 'application/json',
-        license: 'https://creativecommons.org/publicdomain/zero/1.0/',
-      },
-      {
-        '@type': 'Dataset',
-        name: 'Zero-External Graduation Frontier',
-        url: `${origin}/grad-frontier.json`,
-        summary: gfRes.data?.summary ?? null,
-        encodingFormat: 'application/json',
-        license: 'https://creativecommons.org/publicdomain/zero/1.0/',
-      },
-      {
-        '@type': 'Dataset',
-        name: `Locked Scientific Citation Provenance Ledger (${citationCount} entries)`,
-        url: `${origin}/citation-lock.json`,
-        count: citationCount,
-        encodingFormat: 'application/json',
-        license: 'https://creativecommons.org/publicdomain/zero/1.0/',
-      },
-      {
-        '@type': 'Dataset',
-        name: 'Empirical Validation Omnibus & Live GPU Sweep Manifests',
-        url: `${origin}/lab-omnibus.json`,
-        liveSweepUrl: `${origin}/lab-sweep.json`,
-        encodingFormat: 'application/json',
-        license: 'https://creativecommons.org/publicdomain/zero/1.0/',
-      },
-      {
-        '@type': 'Dataset',
-        name: 'Verified Silicon RTL, RISC-V OS, Bare-Metal Enclaves & Layer 6.5 Forge Manifests',
-        url: `${origin}/soc.json`,
-        osUrl: `${origin}/lean-os.json`,
-        metalUrl: `${origin}/metal-status.json`,
-        forgeUrl: `${origin}/forge-status.json`,
-        phase2ControlUrl: `${origin}/phase2-controllers.json`,
-        engineJsonUrl: `${origin}/engine.json`,
-        encodingFormat: 'application/json',
-        license: 'https://opensource.org/licenses/MIT',
-      },
-      {
-        '@type': 'Dataset',
-        name: 'Complete Single-GET LLM Corpus Dossier (llms-full.txt)',
-        url: `${origin}/llms-full.txt`,
-        encodingFormat: 'text/plain',
-        license: 'https://creativecommons.org/publicdomain/zero/1.0/',
-      },
+      'Zero-auth, open-CORS, AI-training-welcomed datasets for Lean 4 mathematical physics, independent nanoda_lib/con-ron kernel proof closures, empirical validation omnibus, verified RISC-V OS & Silicon RTL, PhysProof-Bench evaluation arena, and prover-independent co-anchor attestations.',
+    license: cc0License,
+    isAccessibleForFree: true,
+    inLanguage: 'en',
+    creator,
+    publisher,
+    sameAs: [
+      'https://github.com/mischa-thisness/PhysProof',
+      'https://github.com/mischa-thisness/physproof-system',
+      'https://github.com/mischa-thisness/physproof-forge',
+      'https://github.com/mischa-thisness/physproof-live',
     ],
+    keywords: [
+      'lean4',
+      'mathlib',
+      'formal-verification',
+      'mathematical-physics',
+      'quantum-information',
+      'rlvr',
+      'nanoda_lib',
+      'con-ron',
+      'ro-crate',
+      'riscv',
+      'open-silicon',
+      'cc0-1.0',
+    ],
+    contentSignal: CONTENT_SIGNAL_HEADER,
+    head_sha: headSha,
+    toolchain,
+    version: headSha ? headSha.slice(0, 12) : COUNTS.version,
+    dateModified,
+    generated_at: generatedAt,
+    datasetCount: datasets.length,
+    corpus_summary: metaStats
+      ? {
+          total_modules: typeof metaStats.total_modules === 'number' ? metaStats.total_modules : null,
+          project_modules: typeof metaStats.project_modules === 'number' ? metaStats.project_modules : null,
+          vendored_modules: typeof metaStats.vendored_modules === 'number' ? metaStats.vendored_modules : null,
+          areas: activeAreas.length,
+          total_decls: typeof metaStats.total_decls === 'number' ? metaStats.total_decls : null,
+          total_theorems: typeof metaStats.total_theorems === 'number' ? metaStats.total_theorems : null,
+          total_sorrys: typeof metaStats.total_sorrys === 'number' ? metaStats.total_sorrys : null,
+          total_custom_axioms:
+            typeof metaStats.total_custom_axioms === 'number' ? metaStats.total_custom_axioms : null,
+          pure_pct: typeof metaStats.pure_pct === 'number' ? metaStats.pure_pct : null,
+          forbidden_escape_hatches:
+            typeof metaTrustSurface?.forbidden_total === 'number' ? metaTrustSurface.forbidden_total : null,
+        }
+      : null,
+    sources: {
+      meta: metaRes.source,
+      proofs: proofsRes.source,
+      epistemic: epRes.source,
+      citations: citRes.source,
+      grad_frontier: gfRes.source,
+      tags: tagsRes.source,
+      chronicle: chronRes.source,
+      history: histRes.source,
+      bench: benchRes.source,
+      lab_omnibus: omnibusRes.source,
+      lab_sweep: sweepRes.source,
+      lab_magic: magicRes.source,
+      soc: socRes.source,
+      lean_os: osRes.source,
+      metal: metalRes.source,
+      forge: forgeRes.source,
+      phase2_controllers: phase2Res.source,
+    },
+    dataset: datasets,
   };
 }
 
@@ -5333,18 +6072,35 @@ export async function handleDiscoveryRoute(
   }
 
   if (pathname === '/datasets.json') {
+    if (request.method !== 'GET' && request.method !== 'HEAD') {
+      return agentJsonResponse(
+        { error: 'method_not_allowed', allow: 'GET, HEAD, OPTIONS' },
+        405,
+        { Allow: 'GET, HEAD, OPTIONS', 'Cache-Control': 'no-store' }
+      );
+    }
     const cat = await buildDatasetsCatalog(request, env);
-    return new Response(JSON.stringify(cat, null, 2), {
+    const body = JSON.stringify(cat, null, 2);
+    const etag = await computeDatasetsEtag(body);
+    const dateModified = typeof cat.dateModified === 'string' ? cat.dateModified : null;
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/ld+json; charset=utf-8',
+      'Cache-Control': 'public, max-age=300, stale-while-revalidate=3600',
+      ETag: etag,
+      ...(dateModified ? { 'Last-Modified': new Date(dateModified).toUTCString() } : {}),
+      Link: DISCOVERY_LINKS.join(', '),
+      'Content-Signal': CONTENT_SIGNAL_HEADER,
+      'TDM-Reservation': TDM_RESERVATION_HEADER,
+      'X-Robots-Tag': X_ROBOTS_TAG_HEADER,
+      ...SECURITY_HEADERS,
+      ...READONLY_CORS_HEADERS,
+    };
+    if (matchesIfNoneMatch(request, etag)) {
+      return new Response(null, { status: 304, headers });
+    }
+    return new Response(request.method === 'HEAD' ? null : body, {
       status: 200,
-      headers: {
-        'Content-Type': 'application/ld+json; charset=utf-8',
-        'Cache-Control': 'public, max-age=300, stale-while-revalidate=3600',
-        'Content-Signal': CONTENT_SIGNAL_HEADER,
-        'TDM-Reservation': TDM_RESERVATION_HEADER,
-        'X-Robots-Tag': X_ROBOTS_TAG_HEADER,
-        ...SECURITY_HEADERS,
-        ...READONLY_CORS_HEADERS,
-      },
+      headers,
     });
   }
 
@@ -5546,6 +6302,7 @@ export async function handleDiscoveryRoute(
           '/control-cert.json': { get: { summary: 'Track 5B Q4.11 Neural ZOH Duffing control certificate (592 cells, SHA-256 verified)', responses: { '200': { description: 'JSON control certificate' } } } },
           '/phase2-controllers.json': { get: { summary: 'Phase-2 5-system RV64IM .pcbm/VMP1 controller bundle (quadrotor6d, symplectic4d, lindblad2q4d, acrobot_hybrid4d, toffoli3q6d)', responses: { '200': { description: 'JSON Phase-2 controllers bundle' } } } },
           '/tours.json': { get: { summary: 'Guided unification curriculum tours', responses: { '200': { description: 'JSON curriculum tours' } } } },
+          '/exhibits.json': { get: { summary: 'Curated observatory exhibits', responses: { '200': { description: 'JSON observatory exhibits' } } } },
           '/lab.json': { get: { summary: 'Track 3 v1 E4 raw-data experimental verification manifest (Hensen 2015 8 published Fig. 4a counts, zero-4TU CC0 boundary, 3-state Causal Firewall)', responses: { '200': { description: 'JSON E4 lab manifest' } } } },
           '/lab-pi.json': { get: { summary: 'The π Lab forever append-only manifest (μ(π)=2, Stoneham, BBP, Hot-Spot & Borel normality counter-barrier)', responses: { '200': { description: 'JSON π lab manifest' } } } },
           '/lab-omnibus.json': { get: { summary: `Empirical Validation Omnibus manifest (${COUNTS.predictions} DirectPriorFree predictions, ${COUNTS.refutations} formal refutations & ${COUNTS.bands} experimental bands)`, responses: { '200': { description: 'JSON empirical omnibus manifest' } } } },
@@ -5553,6 +6310,7 @@ export async function handleDiscoveryRoute(
           '/lab-silicon.json': { get: { summary: 'Verified Silicon & Zero-Axiom Archaeology Lab manifest (#lab/silicon)', responses: { '200': { description: 'JSON silicon lab manifest' } } } },
           '/lab-quest.json': { get: { summary: 'Empirical Grounding Quest split-kernel expedition manifest', responses: { '200': { description: 'JSON quest lab manifest' } } } },
           '/lab-sweep.json': { get: { summary: 'Live Empirical GPU Observatory manifest (#lab/sweep — C2 Kerr, C4 FP64 Cosmology, C3a CERN Dimuon, CROWN-BaB, MDL)', responses: { '200': { description: 'JSON live GPU sweep manifest' } } } },
+          '/lab-magic.json': { get: { summary: 'Quantum Contextuality, Stabilizer Polytopes & Pure-Peano CIC_0 Farkas Lab manifest (#lab/magic)', responses: { '200': { description: 'JSON quantum magic lab manifest' } } } },
           '/lab-campaigns.json': { get: { summary: 'Colab-GPU Empirical Grounding Campaigns & 4 Measure Bridges manifest', responses: { '200': { description: 'JSON campaigns manifest' } } } },
           '/lab-v2.json': { get: { summary: 'Experimental Verification Multi-Lab v2 master index', responses: { '200': { description: 'JSON lab-v2 manifest' } } } },
           '/chronicle.json': { get: { summary: 'Compiler-verified Epistemic Chronicle & 4x5 E×B Verification Frontier', responses: { '200': { description: 'JSON chronicle' } } } },
@@ -5641,6 +6399,7 @@ export async function handleDiscoveryRoute(
       `${origin}/control-cert.json`,
       `${origin}/phase2-controllers.json`,
       `${origin}/tours.json`,
+      `${origin}/exhibits.json`,
       `${origin}/lab.json`,
       `${origin}/lab-pi.json`,
       `${origin}/lab-omnibus.json`,
@@ -5648,6 +6407,7 @@ export async function handleDiscoveryRoute(
       `${origin}/lab-silicon.json`,
       `${origin}/lab-quest.json`,
       `${origin}/lab-sweep.json`,
+      `${origin}/lab-magic.json`,
       `${origin}/lab-campaigns.json`,
       `${origin}/lab-v2.json`,
       `${origin}/chronicle.json`,

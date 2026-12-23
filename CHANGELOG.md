@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed (Schema.org `/datasets.json` DataCatalog v2, Edge Caching & Complete Invalidation)
+- **Upgraded `/datasets.json` (`ppl-datasets-v2`) (`src/agent_interop.ts`, `src/worker.ts`, `wrangler.jsonc`, `tests/datasets_catalog.test.mjs` — 2026-12-23):**
+  - Expanded the dynamically generated Schema.org `DataCatalog` from 10 to **15** datasets (`66` `schema.org/DataDownload` distributions) covering `/bench-v1.json`, `/tags.json`, `/chronicle.json` + `/history.json` + `/changes.json` + `/feed.xml`, `/meta.json` + binary packs (`/physproof.bin`, `/vendor.bin`, `/graph.bin`, `/pci-simplex.bin`), `/CITATION.cff` + `/formalization.yaml` + `/tours.json` + `/exhibits.json`, all `10` lab manifests (incl. `/lab-magic.json`), and `/control-cert.json` + `/noetheron-fixtures.json` + `/engine.bin`.
+  - Added full Schema.org `Dataset` metadata (`@id`, `identifier`, `description`, `isAccessibleForFree`, `creator`, `publisher`, `sameAs`, `version`, `dateModified`, `corpus_summary`, `sources`), dynamic `areas` + module counts from live `meta.json`, live proof breakdowns from `proofs.json`, lightweight R2 `.head()` sizes for multi-MB files, and null-safe fault degradation (never fabricating counts when manifests are missing or corrupt).
+  - Wired deterministic SHA-256 `ETag` (`If-None-Match` → `304`), `Last-Modified`, `Link`, `HEAD`, `OPTIONS`, `405 Method Not Allowed`, Worker `withEdgeCache` (`?nocache=1` auth bypass), complete `purgeEdgeCache` invalidation across all upstream dataset `PUT` handlers, and `run_worker_first` entries for `/lab-magic.json` and `/agent-prompt.txt` (plus OpenAPI/sitemap parity for `/lab-magic.json` and `/exhibits.json`).
+
 ### Fixed (Number of QEMU Boot Images)
 - **Counted in the Boot Script (`scripts/extract_physproof.py`, `tests/status_scripts.test.mjs` — 2026-12-23):** `physproof-system` now boots its ROMs with `os/scripts/boot_roms.py` instead of loops in its workflow file. The site took the number from that workflow file, so `/meta.json` lost it. The site now counts the ROMs in the list of the new script (`11`).
 
