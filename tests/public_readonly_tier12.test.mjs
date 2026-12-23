@@ -105,6 +105,55 @@ test('Tier 1+2: PPLE v1 edge decoder handles real fixtures and fails closed on C
   assert.equal(sh.nodes[0].is_root, true);
 });
 
+test('Tier 1+2: PPLE v1 X-PhysProof-CRC32 & crc32_meta heal legacy IEEE residue 2144df1c and hash payload[0..n-4]', async () => {
+  const engineBin = fs.readFileSync(path.join(ROOT, 'fixtures', 'engine.bin'));
+  const shard3Bin = fs.readFileSync(path.join(ROOT, 'fixtures', 'engine-nodes-3.bin'));
+  const baseEnv = makeTier12MockEnv();
+  const legacyResidueEnv = {
+    ...baseEnv,
+    CORPUS_R2: {
+      get: async (key) => {
+        if (key === 'engine/engine.bin') {
+          return {
+            arrayBuffer: async () => engineBin.buffer.slice(engineBin.byteOffset, engineBin.byteOffset + engineBin.byteLength),
+            customMetadata: { crc32: '2144df1c', ed25519_sig: 'deadbeef'.repeat(16) },
+          };
+        }
+        if (key === 'engine/engine-nodes-3.bin') {
+          return {
+            arrayBuffer: async () => shard3Bin.buffer.slice(shard3Bin.byteOffset, shard3Bin.byteOffset + shard3Bin.byteLength),
+            customMetadata: { crc32: '2144df1c', ed25519_sig: 'cafebabe'.repeat(16) },
+          };
+        }
+        return null;
+      },
+    },
+  };
+
+  const { json: engJ } = await callMcp(legacyResidueEnv, 'tools/call', {
+    name: 'physproof_engine_status',
+    arguments: { epoch: 3 },
+  });
+  assert.equal(engJ.result.isError, false);
+  const body = engJ.result.structuredContent;
+  assert.notEqual(body.crc32_meta, '2144df1c', 'crc32_meta must not return universal IEEE residue 2144df1c');
+  assert.equal(body.crc32_meta, body.header.crc32_hex);
+  assert.equal(body.crc32_meta, '78474319');
+  assert.notEqual(body.epoch_shard.crc32_meta, '2144df1c');
+  assert.equal(body.epoch_shard.crc32_meta, body.epoch_shard.header.crc32_hex);
+  assert.equal(body.epoch_shard.crc32_meta, 'e80dfa75');
+
+  const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
+  assert.ok(
+    workerSrc.includes('crc32HexWasm(u8.subarray(0, u8.byteLength - 4))'),
+    'worker.ts PUT path must compute PPLE v1 CRC32 over payload[0..n-4] rather than full u8 (residue 2144df1c)'
+  );
+  assert.ok(
+    workerSrc.includes("if (crc32Meta === '2144df1c')"),
+    'worker.ts GET /engine*.bin must heal legacy R2 residue metadata directly from verified 4-byte LE trailer'
+  );
+});
+
 test('Tier 1+2: 6 new MCP tools, upgraded tools (sweep, phase2, semanticEdges graph, chronicle since), 8 new resources & completions/complete', async () => {
   const env = makeTier12MockEnv();
 

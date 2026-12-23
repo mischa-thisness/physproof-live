@@ -25,6 +25,132 @@
   },
   "milestones": [
     {
+      "id": "engine-attest-epoch3-tauceti-t1-v438",
+      "short_label": "Epoch 3 Attest · TauCeti T1",
+      "date_utc": "2026-12-23T20:05:00Z",
+      "title": "Air-Gapped Ed25519 Epoch 3 Live & TauCeti Tier-1 CC0-1.0 Upstream PRs Upgraded to Lean v4.38.0-rc2",
+      "summary": "Shipped clean, deterministically de-duplicated Epoch 3 split PPLE v1 binaries (31 unique episodes [21 Class A kernel-verified, 10 Class C empirical], 18 unique MAP-Elites cells, and 48 DAG nodes across Shards 1-3) through the air-gapped zero-Lean GitHub Actions engine-attest runner (Run 51400807676), verifying all 4 live R2 binaries and /engine.json end-to-end against pinned ENGINE_ATTEST_PUBKEY and fixing the Worker X-PhysProof-CRC32 IEEE 802.3 residue (2144df1c) collapse. In parallel, verified all 7/7 Tier-1 clean-room CC0-1.0 -> Apache-2.0 TauCeti presets (56 module-mode files, 24,005 LOC, 2,187 declarations, 0 bad axioms) standalone on Colab U3, fixed 3 Lean module-mode transpiler bugs in physproof-forge, and upgraded all 4 open upstream TauCeti PRs (#67297, #67298, #67299 split Part 1/2, #67300) plus fork-only Part 2/2 (T1-3b) to 0 warnings / 0 errors under TauCeti Lean v4.38.0-rc2 (warningAsError = true, <= 100 chars/line, <= 3,000 LOC/PR).",
+      "commits": {
+        "physproof": "ef3f0404",
+        "physproof_system": "3d009dd",
+        "physproof_live": "fc4598c"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.35",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Air-gapped GitHub Actions Run 51400807676 (zero Lean/Lake/Elan binaries) verified PhysProof@9893803a hygiene across 1,831 project + 9,095 vendored files (0 violations), validated all 4 PPLE v1 binaries via edge.wasm::validate_pple=0, and Ed25519-signed all 4 live R2 artifacts (verified independently against pinned ENGINE_ATTEST_PUBKEY cb554d2c...c4313). All 7/7 Tier-1 TauCeti slices (56/56 files) passed standalone Lean v4.37.0 module builds on Colab U3, and all 25/25 files across T1-1, T1-2, T1-3a/b, and T1-4 passed strict TauCeti Lean v4.38.0-rc2 (warningAsError=true, 0 warnings, 0 errors, 915 declarations, 0 non-modules, 0 custom axioms).",
+        "escape_hatches": 0,
+        "print_axioms": "All 56 Tier-1 TauCeti clean-room modules (2,187 decls in v4.37.0; 915 decls across 25 modules verified in TauCeti v4.38.0-rc2) use strictly [propext, Classical.choice, Quot.sound] with 0 sorryAx, 0 custom axioms, and 0 ofReduceBool."
+      },
+      "metrics": {
+        "dual_b3_e3": 5,
+        "b3_edges": 19,
+        "e3_modules": 93,
+        "e3_witnesses": 2701,
+        "whole_headlines": 65,
+        "deep_dossiers": 1874,
+        "live_axioms": 67,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 135
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Physics.Classical.Hamiltonian",
+          "PhysProof.Physics.Classical.Lagrangian",
+          "PhysProof.QuantumInfo.HermitianMat"
+        ],
+        "root_gates": [
+          "PhysProof.Validation.RootGates"
+        ]
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "ATTEST-E3-AUDIT-01",
+          "title": "Duplicate Epoch 3 Episodes (#22..#28) Caught Before Air-Gapped Ed25519 Signing",
+          "module": "PhysProof.Physics.Quantum.Contextuality.FarkasMagicCert",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Legacy fixtures/engine.bin on 42726b81 contained duplicate appends of Epoch 3 episodes #22..#28 and MAP-Elites cells #12..#15 (35/20 instead of 28/16), and superseded runs 50219376752/50669120636 lacked Epoch 2-3 shards.",
+          "kernel_fix": "Rebuilt fixtures/engine.bin and engine-nodes-3.bin deterministically via build_pple_v1_live.py (31 unique episodes, 18 unique cells, 48 DAG nodes), added anti-duplicate assertions in public_readonly_tier12.test.mjs, cancelled stale runs, and signed clean Run 51400807676."
+        },
+        {
+          "id": "ATTEST-E3-AUDIT-02",
+          "title": "Live Verification Caught Universal IEEE 802.3 CRC32 Residue Collapse (2144df1c) in Worker Headers",
+          "module": "PhysProof.Validation.RootGates",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "src/worker.ts computed crc32HexWasm(u8) over the entire PPLE v1 binary including its 4-byte LE CRC32 trailer, mathematically collapsing X-PhysProof-CRC32 and /engine.json crc32_meta to 2144df1c on every valid upload.",
+          "kernel_fix": "Updated worker.ts PUT to hash u8.subarray(0, u8.byteLength - 4) and healed legacy 2144df1c R2 metadata from the verified 4-byte LE trailer on GET /engine*.bin and /engine.json so headers match header.crc32_hex and receipt pple_crc32_hex 1:1."
+        },
+        {
+          "id": "TAUCETI-T1-AUDIT-03",
+          "title": "Standalone Colab Module-Mode Compilation Caught 3 Export Transpiler Edge Cases Across T1-5..T1-7",
+          "module": "PhysProof.QuantumInfo.HermitianMat",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Splitting HermitianMat dropped indented multi-line variable continuations, re-emitted global notation U[d] in Part2..4 causing downstream macro ambiguity, and omitted private Mathlib imports (ContinuousLinearMap, Fin.Tuple.Sort) required under strict Lean module mode.",
+          "kernel_fix": "Fixed directive block grouping, restricted split reopens to file-local declarations, synthesized explicit public imports in physproof-forge/tools/export_tauceti_pr.py with regression tests, and verified 56/56 files green."
+        },
+        {
+          "id": "TAUCETI-T1-AUDIT-04",
+          "title": "Upstream TauCeti 3,000-LOC Scope Cap & 200-Line Declaration Linter Enforced on T1-3 (#67299)",
+          "module": "PhysProof.Physics.Classical.Hamiltonian",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Combined 9-file T1-3 (3,706 LOC) tripped TauCeti CI scope failure (> 3,000 additions) and hamilton_eulerLagrange_equiv (215 lines) tripped linter.longDeclaration under warningAsError=true.",
+          "kernel_fix": "Extracted private lemma hamilton_envelope_p (preserving exact public theorem signatures), split T1-3 topologically into Part 1/2 (5 files, 2,297 LOC on #67299) and fork-only Part 2/2 (4 files, 1,471 LOC on T1-3b), and codified TauCeti source guards + 100-char wrapping in export_tauceti_pr.py."
+        }
+      ],
+      "links": [
+        {
+          "kind": "article",
+          "label": "TauCeti Tier-1 (T1-1..T1-7) Verification & PR Readiness Receipt",
+          "repo": "forge",
+          "target": "docs/research/2026-12-23_tauceti_t1_pr_readiness_receipt.md"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify 1q |T> pure-Peano CIC_0 closure (Epoch 3 Ep #29)",
+          "target": "magic_1q_t"
+        },
+        {
+          "kind": "lab",
+          "label": "Explore Quantum Magic Polytopes & Dual Wasm Verifier (#lab/magic)",
+          "target": "magic"
+        },
+        {
+          "kind": "soc",
+          "label": "Inspect #soc Verified Silicon & Stage-0 TCB",
+          "target": "soc"
+        }
+      ]
+    },
+    {
       "id": "two-weak-theorems-proved",
       "short_label": "Two weak theorems",
       "date_utc": "2026-12-23T19:41:00Z",

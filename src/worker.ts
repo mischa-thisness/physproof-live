@@ -3535,7 +3535,10 @@ async function handleSyncUpload(
     if (!sigValid) {
       return jsonResponse({ error: 'invalid_ed25519_signature' }, 401);
     }
-    const crc = crc32HexWasm(u8);
+    // PPLE v1 binaries end with their 4-byte LE IEEE 802.3 CRC32 trailer; hashing the full
+    // buffer collapses to the universal IEEE residue 0x2144df1c, so hash payload[0..n-4]
+    // to match header.crc32_hex and the signed attestation receipt's pple_crc32_hex.
+    const crc = crc32HexWasm(u8.subarray(0, u8.byteLength - 4));
     await env.CORPUS_R2.put(target, buf, {
       httpMetadata: { contentType: 'application/octet-stream' },
       customMetadata: {
@@ -3909,8 +3912,22 @@ async function dispatchFetch(
           );
         }
         const ed25519Sig = obj.customMetadata?.ed25519_sig || '';
-        const crc32Meta = obj.customMetadata?.crc32 || '';
-        return new Response(obj.body, {
+        let crc32Meta = obj.customMetadata?.crc32 || '';
+        let respBody: BodyInit | null = obj.body;
+        // Heal legacy R2 objects whose customMetadata.crc32 stored the IEEE 802.3 residue
+        // constant `2144df1c` (from hashing u8 including its 4-byte trailer): read the verified
+        // 4-byte LE trailer CRC32 directly while keeping zero-copy streaming for fresh uploads.
+        if (crc32Meta === '2144df1c') {
+          const ab = await obj.arrayBuffer();
+          respBody = ab;
+          if (ab.byteLength >= 68) {
+            crc32Meta = new DataView(ab, ab.byteLength - 4, 4)
+              .getUint32(0, true)
+              .toString(16)
+              .padStart(8, '0');
+          }
+        }
+        return new Response(respBody, {
           status: 200,
           headers: {
             'Content-Type': 'application/octet-stream',

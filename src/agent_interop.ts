@@ -2601,6 +2601,8 @@ export async function readEngineDecodedData(
   const buf = await obj.arrayBuffer();
   const decoded = decodePpleIndex(buf);
   const meta = (obj as { customMetadata?: Record<string, string> }).customMetadata || {};
+  const effectivePpleCrc = (metaCrc: string | undefined, headerCrc: string): string =>
+    metaCrc && metaCrc !== '2144df1c' ? metaCrc : headerCrc;
   const filteredEps = tierFilter ? decoded.episodes.filter((e) => e.trust_tier === tierFilter) : decoded.episodes;
 
   let shard: Record<string, unknown> | null = null;
@@ -2616,7 +2618,7 @@ export async function readEngineDecodedData(
         available: true,
         epoch_id: opts.epoch,
         ed25519_sig: shMeta.ed25519_sig || null,
-        crc32_meta: shMeta.crc32 || null,
+        crc32_meta: effectivePpleCrc(shMeta.crc32, shDec.header.crc32_hex),
         binary_url: `${origin}/engine-nodes-${opts.epoch}.bin`,
         header: shDec.header,
         nodes_total: shDec.nodes.length,
@@ -2637,7 +2639,7 @@ export async function readEngineDecodedData(
     source: 'r2',
     schema: decoded.schema,
     ed25519_sig: meta.ed25519_sig || null,
-    crc32_meta: meta.crc32 || null,
+    crc32_meta: effectivePpleCrc(meta.crc32, decoded.header.crc32_hex),
     header: decoded.header,
     summary: decoded.summary,
     episodes_matched: filteredEps.length,
