@@ -1405,7 +1405,6 @@ def compute_trust_contracts(
     if system_dir:
         folders["system"] = system_dir
         silicon = system_dir / "silicon" / "PhysProofSoC"
-        boot_tests = system_dir / ".github" / "workflows" / "ci-os.yml"
 
         def theorems(name: str) -> int:
             return len(matches(silicon / name, r"^\s*(?:private\s+|protected\s+)?theorem\s"))
@@ -1435,10 +1434,7 @@ def compute_trust_contracts(
             "metal_tcb_verifier_sloc": lambda: int(_run_inside(system_dir, VERIFIER_LINES)),
             "wasm_roms": lambda: len(json.loads(read(data / "lean-os.json"))["roms"]),
             "ledger_roms": lambda: int(matches(silicon / "SiliconScopeLedger.lean", r"(\d+) ledger ROMs")[0]),
-            "qemu_roms": lambda: len(
-                {rom for roms in matches(boot_tests, r"^\s*for rom in (.+?); do") for rom in roms.split()}
-                | set(matches(boot_tests, r'-kernel "build/(\w+)\.elf"'))
-            ),
+            "qemu_roms": lambda: len(python_constant(system_dir / "os" / "scripts" / "boot_roms.py", "ROMS")),
         }
     if forge_dir:
         folders["forge"] = forge_dir

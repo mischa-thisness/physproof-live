@@ -332,12 +332,7 @@ def unlistedLiveAxiomItems : List String := ["h"]
   'system/silicon/PhysProofSoC/CmosBridge.lean': 'theorem a := h\ntheorem b := h\ntheorem c := h\n',
   'system/silicon/PhysProofSoC/CmosMutants0.lean': 'theorem mutantC1_a_killed : True := h\ntheorem mutantC2_b_killed\ntheorem mutantC2_c_killed (n : Nat) :\ntheorem helper := h\n',
   'system/silicon/PhysProofSoC/Lrat0.lean': 'theorem mutantL1_a_killed :\n',
-  'system/.github/workflows/ci-os.yml': `          for rom in boot_a boot_b; do
-            qemu-system-riscv64 -kernel "build/\${rom}.elf"
-          for rom in boot_c; do
-          qemu-system-riscv64 -kernel "build/boot_a.elf"
-          qemu-system-riscv64 -kernel "build/boot_d.elf"
-`,
+  'system/os/scripts/boot_roms.py': 'ROMS = {\n    "boot_a": "OK",\n    "boot_b": "OK",\n    "boot_c": "IPC_OK",\n    "boot_d": "OK",\n}\n',
   'system/metal/verifier.rs': items(45, () => 'code\n'),
   // Like the real counter, this one says 0 if there is nothing to count.
   'system/scripts/check_trust_surface.py': `def scan_metal_tcb_boundary(root):
@@ -463,7 +458,7 @@ test('extract_physproof.py: a figure without its source is left out, and Gate 15
     [gone('system/metal/'), 'system', 'metal_tcb_verifier_sloc'],
     [gone('system/scripts/'), 'system', 'metal_tcb_verifier_sloc'],
     [gone('live/public/data/lean-os.json'), 'system', 'wasm_roms'],
-    [gone('system/.github/'), 'system', 'qemu_roms'],
+    [gone('system/os/scripts/'), 'system', 'qemu_roms'],
     [gone('live/src/source_registry.ts'), 'live', 'allowlisted_source_repos'],
     [gone('live/public/index.html'), 'live', 'cold_boot_inline_scripts'],
     [gone('forge/forge/'), 'forge', 'kernel_authority'],

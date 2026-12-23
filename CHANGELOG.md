@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed (Number of QEMU Boot Images)
+- **Counted in the Boot Script (`scripts/extract_physproof.py`, `tests/status_scripts.test.mjs` — 2026-12-23):** `physproof-system` now boots its ROMs with `os/scripts/boot_roms.py` instead of loops in its workflow file. The site took the number from that workflow file, so `/meta.json` lost it. The site now counts the ROMs in the list of the new script (`11`).
+
 ### Changed (`v0.19.30` — Bare-Metal and Forge Figures With Dates)
 - **New Asset Version (`package.json`, `src/worker.ts`, `src/agent_interop.ts` — 2026-12-22):** `ASSET_REV` is `0.19.30` (`/__edge_root_v164`), so returning visitors load the changed scripts at once. Browsers keep the old ones for a day, and those can't read the bare-metal file that `physproof-system` will write next. All Wasm files are byte-identical to those of `v0.19.29`.
 
