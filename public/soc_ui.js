@@ -34,61 +34,51 @@ const ROM_META = [
     key: 'custom0_selftest',
     label: 'CUSTOM-0 (PP.MAC61 / ZEROIZE)',
     hint: '97-bit pp.mac61 + signed RV64M/W + M-mode pp.zeroize + U-mode pp.zeroize trap (mcause=2) -> C0_OK',
-    cycles: 280,
   },
   {
     key: 'boot_stage3_superopt',
     label: 'STAGE-3 SV39 + 8-PMP OPT',
-    hint: '193-insn Stage-3 RV64IMW: live 3-level Sv39 (23 walks), 8-PMP, IPC MAC + Page Fault (13) + Vault PMP trap (5) -> IPC_MAC_REJ_MMU_OK',
-    cycles: 1220,
+    hint: 'Stage-3 RV64IMW: live 3-level Sv39 (23 walks), 8-PMP, IPC MAC + Page Fault (13) + Vault PMP trap (5) -> IPC_MAC_REJ_MMU_OK',
   },
   {
     key: 'boot_stage3_baseline',
     label: 'STAGE-3 SV39 + 8-PMP BASE',
-    hint: '274-insn baseline Stage-3 Sv39 + 8-PMP + IPC MAC + Vault PMP trap -> IPC_MAC_REJ_MMU_OK',
-    cycles: 1320,
+    hint: 'Baseline Stage-3 Sv39 + 8-PMP + IPC MAC + Vault PMP trap -> IPC_MAC_REJ_MMU_OK',
   },
   {
     key: 'soc_tile_selftest',
     label: 'SOC TILE SELFTEST',
     hint: 'Vault store -> MAC61 (7*42+13=307) -> 1-cyc Zeroize -> merasure/mtoggle -> SOC_OK',
-    cycles: 168,
   },
   {
     key: 'boot_isolation_superopt',
     label: 'VAULT ATTACK OPT',
-    hint: '44-insn locked PMP + U-mode Vault read attack (mcause=5, vault_ce=0) -> PMP_OK',
-    cycles: 200,
+    hint: 'Locked PMP + U-mode Vault read attack (mcause=5, vault_ce=0) -> PMP_OK',
   },
   {
     key: 'boot_microkernel_superopt',
     label: 'MICROKERNEL OPT',
-    hint: '72-insn ECALL microkernel + SYS_OTP_SEAL zeroize + Vault trap -> SYS_OK',
-    cycles: 540,
+    hint: 'ECALL microkernel + SYS_OTP_SEAL zeroize + Vault trap -> SYS_OK',
   },
   {
     key: 'boot_superopt',
     label: 'PHASE-1 BOOT OPT',
-    hint: '12-insn superopt RV64I boot ROM -> OK',
-    cycles: 80,
+    hint: 'Superopt RV64I boot ROM -> OK',
   },
   {
     key: 'boot_isolation',
     label: 'VAULT ATTACK BASE',
-    hint: '58-insn baseline Stage-1 locked PMP isolation -> PMP_OK',
-    cycles: 256,
+    hint: 'Baseline Stage-1 locked PMP isolation -> PMP_OK',
   },
   {
     key: 'boot_microkernel',
     label: 'MICROKERNEL BASE',
-    hint: '96-insn baseline Stage-2 ECALL microkernel -> SYS_OK',
-    cycles: 640,
+    hint: 'Baseline Stage-2 ECALL microkernel -> SYS_OK',
   },
   {
     key: 'boot_baseline',
     label: 'PHASE-1 BOOT BASE',
-    hint: '17-insn baseline RV64I boot ROM -> OK',
-    cycles: 80,
+    hint: 'Baseline RV64I boot ROM -> OK',
   },
 ];
 
@@ -320,11 +310,131 @@ function hex32(v) {
   return '0x' + ((v >>> 0) & 0xffffffff).toString(16).padStart(8, '0');
 }
 function fmtBytes(n) {
-  if (!n) return '0 B';
+  if (!Number.isFinite(n)) return '—';
   if (n >= 1048576) return `${(n / 1048576).toFixed(2)} MB`;
   if (n >= 1024) return `${(n / 1024).toFixed(1)} KB`;
   return `${n} B`;
 }
+
+const NOT_IN_MANIFEST = 'NOT IN /soc.json';
+const ECP5_CELLS = ['lut4', 'ccu2c', 'ff', 'dsp_mult18', 'total_cells'];
+
+/** A figure from a loaded file, or a dash if the file lacks it. A real 0 stays 0. */
+const shown = (value) => (Number.isFinite(value) ? String(value) : '—');
+const shownMs = (seconds) => (Number.isFinite(seconds) ? `${Math.round(seconds * 1000)} ms` : '—');
+
+/** How many entries pass the test, or null if the list or any of the values is missing. */
+function countWhere(entries, key, test) {
+  if (!entries || entries.some((entry) => entry?.[key] == null)) return null;
+  return entries.filter((entry) => test(entry[key])).length;
+}
+
+const hasAllCells = ([, cells]) => ECP5_CELLS.every((key) => Number.isFinite(cells[key]));
+
+/** The mutant score as text, or null if the manifest lacks it. */
+export function mutantScore(manifest) {
+  const { killed_count: killed, total_count: total } = manifest?.mutant_kill_feed ?? {};
+  return [killed, total].every(Number.isFinite) ? `${killed}/${total} KILLED` : null;
+}
+
+/** What the manifest says about the equivalence check of one RTL module. */
+export function equivalenceOf(manifest, mod) {
+  const run = manifest?.eda?.yosys_equiv?.modules?.[mod];
+  if (run?.status === 'proved_equiv') {
+    return { proved: true, cell: `PROVED (${shown(run.elapsed_s)}s)`, text: `Yosys equiv PROVED (${shown(run.elapsed_s)}s)` };
+  }
+  const row = manifest?.pareto_frontier?.find((r) => r?.module === mod);
+  if (row?.equiv_status === 'submodules_verified') {
+    return { proved: false, cell: 'SUBMOD PROVED', text: 'Submodules proved_equiv' };
+  }
+  return { proved: false, cell: 'NO RESULT', text: 'no equivalence result in /soc.json' };
+}
+
+/** The axioms of one theorem as badge text, from the manifest's axiom audit. */
+export function axiomBadge(manifest, theorem) {
+  const entry = manifest?.axiom_audit?.theorems?.find((t) => t?.theorem === theorem);
+  if (!Array.isArray(entry?.axioms)) return { audited: false, text: 'NOT IN AXIOM AUDIT' };
+  const sorry = entry.axioms.includes('sorryAx');
+  const others = entry.axioms.length - (sorry ? 1 : 0);
+  return { audited: !sorry, text: `${sorry ? 'USES SORRY' : '0 sorry'} · ${others} ${entry.pure_kernel ? 'std ' : ''}ax` };
+}
+
+/** The two result lines of the die view while /soc-die.bin is missing. */
+export function dieResultLines(manifest) {
+  const sky = manifest?.eda?.sky130_librelane;
+  const guard = manifest?.eda?.yosys_ecp5?.modules?.tt_um_physproof_guard;
+  return [
+    sky
+      ? `SKY130A: ${shown(sky.ppls_cell_count)} cells · ${shown(sky.die_w_um)}×${shown(sky.die_h_um)} µm · DRC=${shown(sky.magic_drc_errors)}`
+      : 'SKY130A: no sign-off in /soc.json',
+    guard
+      ? `ECP5: tt_um_physproof_guard · ${shown(guard.lut4)} LUT4 · ${shown(guard.ccu2c)} CCU2C · ${shown(guard.ff)} FF · ${shown(guard.dsp_mult18)} DSP`
+      : 'ECP5: no result for tt_um_physproof_guard in /soc.json',
+  ];
+}
+
+/** The five stages of the conveyor. A stage whose figures are not in the manifest says so and shows none. */
+export function conveyorStages(manifest, { wasmBytes, die, liveStage } = {}) {
+  const ax = manifest?.axiom_audit ?? {};
+  const mut = manifest?.mutant_kill_feed ?? {};
+  const wm = manifest?.soc_wasm ?? {};
+  const rtlBytes = manifest?.emitted_rtl?.bytes;
+  const { verilator: lint, iverilog_tb: sim, yosys_equiv: equiv, yosys_ecp5: ecp5, sky130_librelane: sky } = manifest?.eda ?? {};
+  const equivRuns = equiv?.modules && Object.values(equiv.modules);
+  const proved = countWhere(equivRuns, 'status', (status) => status === 'proved_equiv');
+  const tiles = ecp5?.modules && Object.keys(ecp5.modules).length;
+  const pure = countWhere(ax.theorems, 'pure_kernel', Boolean);
+  const sorries = countWhere(ax.theorems, 'axioms', (axioms) => axioms.includes('sorryAx'));
+  const seconds = (run) => `${shown(run?.elapsed_s)}s`;
+  const signedOff = sky?.status === 'pass';
+
+  const stages = [
+    {
+      title: `LEAN ${COUNTS.lean_version} KERNEL`,
+      needs: [pure, ax.theorem_count, sorries],
+      metric: `${pure}/${ax.theorem_count} THMS · ${sorries} SORRY`,
+      sub: `${seconds(manifest?.lean_build)} build · ${seconds(ax)} axioms`,
+      ok: ax.passed,
+    },
+    {
+      title: 'HW MUTANT SUITE',
+      needs: [mutantScore(manifest)],
+      metric: mutantScore(manifest),
+      sub: `${mut.total_count - mut.killed_count} accepted by the Lean kernel`,
+      ok: mut.passed,
+    },
+    {
+      title: 'EMIT RTL + WASM',
+      needs: [rtlBytes, wm.tests_passed],
+      metric: `${fmtBytes(rtlBytes)} .v · ${fmtBytes(wasmBytes)} .wasm`,
+      sub: `${wm.tests_passed} Rust twin tests passed`,
+      ok: wm.passed,
+    },
+    {
+      title: 'VERILATOR + ICARUS',
+      needs: [lint?.status, sim?.status],
+      metric: lint?.status === 'pass' && sim?.status === 'pass' ? 'LINT + RTL_TB_OK' : `LINT ${lint?.status} · RTL_TB ${sim?.status}`,
+      sub: `${seconds(lint)} lint · ${seconds(sim)} sim`,
+      ok: lint?.status === 'pass' && sim?.status === 'pass',
+    },
+    {
+      title: signedOff ? 'ECP5 + SKY130 GDSII' : 'YOSYS ECP5 + EQUIV',
+      needs: [proved, equivRuns?.length, tiles],
+      metric: signedOff
+        ? `${proved}/${equivRuns?.length} EQ · ${shown(sky.die_w_um)}×${shown(sky.die_h_um)}µm`
+        : `${proved}/${equivRuns?.length} EQUIV · ${tiles} TILES`,
+      sub: signedOff
+        ? `SKY130 ${shown(sky.ppls_cell_count)} cells · DRC=${shown(sky.magic_drc_errors)} LVS=${shown(sky.netgen_lvs_errors)}`
+        : liveStage || (die ? `SKY130 PPLS ${die.cellCount} cells` : 'SKY130 PPLS not loaded'),
+      ok: equiv?.status === 'pass' && ecp5?.status === 'pass',
+    },
+  ];
+  return stages.map(({ needs, ...stage }) => {
+    if (needs.some((value) => value == null)) return { ...stage, metric: NOT_IN_MANIFEST, sub: '', ok: false, badge: 'NO DATA' };
+    return { ...stage, ok: Boolean(stage.ok), badge: stage.ok ? 'PASS' : 'PENDING' };
+  });
+}
+
 function clamp01(v) {
   return v < 0 ? 0 : v > 1 ? 1 : v;
 }
@@ -650,6 +760,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
   let hoveredId = null;
   let selectedWaveIdx = -1;
   let paused = false;
+  let lastUmodeLeaks = null; // measured over the wire ring, null while it holds no U-mode cycle
   let autoRunning = false;
   let autoAccum = 0;
   let rafId = 0;
@@ -912,7 +1023,10 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     activeRomKey = targetKey;
     if (romSelectEl && romSelectEl.value !== targetKey) romSelectEl.value = targetKey;
     const spec = roms[targetKey];
-    if (!spec) return;
+    if (!spec) {
+      if (statusEl) statusEl.textContent = `ROM ${NOT_IN_MANIFEST}`;
+      return;
+    }
 
     e.soc_reset();
     const mWords = Array.isArray(spec.m_rom) ? spec.m_rom : [];
@@ -1027,10 +1141,11 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       const stateStr = halted ? 'WFI HALTED' : liveStreamActive ? 'LIVE LOOP' : 'READY';
       statusEl.textContent = `${stateStr} · ${priv} · ${phase} · clk ${clk} · soc.wasm ${fmtBytes(wasmBytesLen)} · ${gpuLabel}`;
     }
+    lastUmodeLeaks = umodeCycles > 0 ? umodeVaultLeaks : null;
     if (hudClkEl) hudClkEl.textContent = `clk #${clk} · ${phase} · ${priv}`;
     if (hudVaultEl) {
       hudVaultEl.textContent = umodeCycles > 0
-        ? `U-mode ${umodeCycles} cyc · 0 leaks (${umodeVaultLeaks})`
+        ? `U-mode ${umodeCycles} cyc · ${umodeVaultLeaks} leaks`
         : (lastFlags & 4) !== 0
           ? 'ZEROIZE STROBE ACTIVE'
           : (lastFlags & 1) !== 0
@@ -1137,80 +1252,23 @@ export async function mountSocObservatory(rootEl, opts = {}) {
 
   function renderConveyor() {
     if (!conveyorEl) return;
-    const ax = manifest?.axiom_audit || {};
-    const mut = manifest?.mutant_kill_feed || {};
-    const rtl = manifest?.emitted_rtl || {};
-    const wm = manifest?.soc_wasm || {};
-    const eda = manifest?.eda || {};
-    const equivMods = eda?.yosys_equiv?.modules || {};
-    const equivCnt = Object.values(equivMods).filter((m) => m?.status === 'proved_equiv').length;
-    const equivTot = Object.keys(equivMods).length;
-    const ecp5Mods = eda?.yosys_ecp5?.modules || {};
-    const ecp5Tot = Object.keys(ecp5Mods).length;
-
-    const thmTot = ax.theorem_count ?? 31;
-    const thmPass = ax.passed ? thmTot : (ax.theorems || []).filter((t) => t?.pure_kernel).length;
-    const wasmTests = wm.tests_passed ?? 6;
-    const stages = [
-      {
-        num: '01',
-        title: `LEAN ${COUNTS.lean_version} KERNEL`,
-        metric: `${thmPass}/${thmTot} THMS · 0 SORRY`,
-        sub: `${manifest?.lean_build?.elapsed_s ?? '—'}s build · ${ax.elapsed_s ?? '—'}s axioms`,
-        ok: Boolean(ax.passed),
-      },
-      {
-        num: '02',
-        title: 'HW MUTANT SUITE',
-        metric: `${mut.killed_count ?? 9}/${mut.total_count ?? 9} KILLED`,
-        sub: '100% rejected by Lean kernel',
-        ok: Boolean(mut.passed),
-      },
-      {
-        num: '03',
-        title: 'EMIT RTL + WASM',
-        metric: `${fmtBytes(rtl.bytes || 15914)} .v · ${fmtBytes(wasmBytesLen)} .wasm`,
-        sub: `${wasmTests}/${wasmTests} Rust twin tests`,
-        ok: Boolean(wm.passed ?? true),
-      },
-      {
-        num: '04',
-        title: 'VERILATOR + ICARUS',
-        metric: eda?.verilator?.status === 'pass' ? 'LINT + RTL_TB_OK' : String(eda?.verilator?.status || 'CI'),
-        sub: `${eda?.verilator?.elapsed_s ?? '—'}s lint · ${eda?.iverilog_tb?.elapsed_s ?? '—'}s sim`,
-        ok: eda?.verilator?.status === 'pass' && eda?.iverilog_tb?.status === 'pass',
-      },
-      {
-        num: '05',
-        title: eda?.sky130_librelane?.status === 'pass' ? 'ECP5 + SKY130 GDSII' : 'YOSYS ECP5 + EQUIV',
-        metric:
-          eda?.sky130_librelane?.status === 'pass'
-            ? `${equivCnt}/${equivTot || 8} EQ · ${eda.sky130_librelane.die_w_um}×${eda.sky130_librelane.die_h_um}µm`
-            : `${equivCnt}/${equivTot || 8} EQUIV · ${ecp5Tot || 9} TILES`,
-        sub:
-          eda?.sky130_librelane?.status === 'pass'
-            ? `SKY130 ${eda.sky130_librelane.ppls_cell_count} cells · DRC=${eda.sky130_librelane.magic_drc_errors ?? 0} LVS=${eda.sky130_librelane.netgen_lvs_errors ?? 0}`
-            : liveStreamStage || (dieData ? `SKY130 PPLS ${dieData.cellCount} cells` : 'SKY130 PPLS pending'),
-        ok: eda?.yosys_equiv?.status === 'pass' && eda?.yosys_ecp5?.status === 'pass',
-      },
-    ];
-
+    const stages = conveyorStages(manifest, { wasmBytes: wasmBytesLen, die: dieData, liveStage: liveStreamStage });
     const frag = document.createDocumentFragment();
-    for (const st of stages) {
+    for (const [i, st] of stages.entries()) {
       const card = document.createElement('div');
       card.className = `soc-stage${st.ok ? ' is-ok' : ''}`;
       const top = document.createElement('div');
       top.className = 'soc-stage-top';
       const nEl = document.createElement('span');
       nEl.className = 'soc-stage-num';
-      nEl.textContent = st.num;
+      nEl.textContent = `0${i + 1}`;
       const tEl = document.createElement('span');
       tEl.className = 'soc-stage-title';
       tEl.textContent = st.title;
       const bEl = document.createElement('span');
       bEl.className = st.ok ? 'badge badge-lock' : 'badge';
-      bEl.dataset.tipKey = st.ok ? 'eng.status.pass' : 'eng.status.warn';
-      bEl.textContent = st.ok ? 'PASS' : 'PENDING';
+      if (st.badge !== 'NO DATA') bEl.dataset.tipKey = st.ok ? 'eng.status.pass' : 'eng.status.warn';
+      bEl.textContent = st.badge;
       top.append(nEl, tEl, bEl);
 
       const mEl = document.createElement('div');
@@ -1242,7 +1300,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       if (dieData && sky?.status === 'pass') {
         badge.className = 'badge c-pure';
         badge.dataset.tipKey = 'soc.badge.gdsii';
-        badge.textContent = `GDSII + PPLS · DRC=${sky.magic_drc_errors ?? 0} · LVS=${sky.netgen_lvs_errors ?? 0}`;
+        badge.textContent = `GDSII + PPLS · DRC=${shown(sky.magic_drc_errors)} · LVS=${shown(sky.netgen_lvs_errors)}`;
       } else if (dieData) {
         badge.className = 'badge c-pure';
         badge.dataset.tipKey = 'soc.badge.ppls_live';
@@ -1258,14 +1316,14 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       if (sky?.status === 'pass') {
         const sub = document.createElement('div');
         sub.className = 'g-mod-desc';
-        sub.textContent = `${sky.flow || 'LibreLane'} · ${sky.pdk || 'sky130A'} (${sky.std_cell_library || 'sky130_fd_sc_hd'}) · ${sky.die_w_um}×${sky.die_h_um} µm (${sky.die_area_um2} µm²) · util ${sky.utilization_pct ?? '—'}% · wirelength ${sky.wirelength_um ?? '—'} µm`;
+        sub.textContent = `${sky.flow || 'LibreLane'} · ${sky.pdk || 'sky130A'} (${sky.std_cell_library || 'sky130_fd_sc_hd'}) · ${shown(sky.die_w_um)}×${shown(sky.die_h_um)} µm (${shown(sky.die_area_um2)} µm²) · util ${shown(sky.utilization_pct)}% · wirelength ${shown(sky.wirelength_um)} µm`;
         const ppa = document.createElement('div');
         ppa.className = 'g-mod-colab';
         const bd = sky.module_breakdown || {};
-        ppa.textContent = `REAL SIGN-OFF: ${sky.ppls_cell_count} placed cells (${sky.active_logic_cells} logic · ${sky.sequential_ff_count} FF · ${bd.cts_and_io ?? 0} CTS/IO · ${bd.physical_taps_decaps ?? 0} taps/decaps) · ${sky.routed_nets} nets · Fmax ${sky.fmax_mhz ?? '—'} MHz (WNS ${sky.setup_wns_ns ?? '—'} ns) · GDS ${(sky.gds_size_bytes ? (sky.gds_size_bytes / 1024).toFixed(1) + ' KB' : '—')} (${(sky.gds_sha256 || '').slice(0, 10)})`;
+        ppa.textContent = `REAL SIGN-OFF: ${shown(sky.ppls_cell_count)} placed cells (${shown(sky.active_logic_cells)} logic · ${shown(sky.sequential_ff_count)} FF · ${shown(bd.cts_and_io)} CTS/IO · ${shown(bd.physical_taps_decaps)} taps/decaps) · ${shown(sky.routed_nets)} nets · Fmax ${shown(sky.fmax_mhz)} MHz (WNS ${shown(sky.setup_wns_ns)} ns) · GDS ${(sky.gds_size_bytes ? (sky.gds_size_bytes / 1024).toFixed(1) + ' KB' : '—')} (${(sky.gds_sha256 || '').slice(0, 10)})`;
         const modLine = document.createElement('div');
         modLine.className = 'g-mod-meta';
-        modLine.textContent = `RTL PROVENANCE: pp_vault_gate=${bd.pp_vault_gate ?? 0} · pp_pmp_lock_byte=${bd.pp_pmp_lock_byte ?? 0} · pp_mac61_unit=${bd.pp_mac61_unit ?? 0} · wrapper=${bd.wrapper_logic ?? 0} · Scroll to zoom (1×–16×), drag to pan, double-click to reset`;
+        modLine.textContent = `RTL PROVENANCE: pp_vault_gate=${shown(bd.pp_vault_gate)} · pp_pmp_lock_byte=${shown(bd.pp_pmp_lock_byte)} · pp_mac61_unit=${shown(bd.pp_mac61_unit)} · wrapper=${shown(bd.wrapper_logic)} · Scroll to zoom (1×–16×), drag to pan, double-click to reset`;
         frag.append(sub, ppa, modLine);
       } else if (dieData) {
         const sub = document.createElement('div');
@@ -1275,7 +1333,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       } else {
         const sub = document.createElement('div');
         sub.className = 'g-mod-desc';
-        sub.textContent = 'Zero fake die geometry policy: GET /soc-die.bin returned 404 until LibreLane SKY130A publishes real placed standard cells.';
+        sub.textContent = 'Zero fake die geometry policy: /soc-die.bin could not be read, so no standard cells are drawn. Reload the page to try again.';
         frag.appendChild(sub);
       }
 
@@ -1317,7 +1375,6 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     const resolvedPhysproofMod = node.physproofMod || chainLinks?.physproofMod || null;
     const resolvedMods = chainLinks?.physproofMods?.length ? chainLinks.physproofMods : (resolvedPhysproofMod ? [resolvedPhysproofMod] : []);
     const ecp5 = node.ecp5Key ? manifest?.eda?.yosys_ecp5?.modules?.[node.ecp5Key] : null;
-    const eq = node.ecp5Key ? manifest?.eda?.yosys_equiv?.modules?.[node.ecp5Key] : null;
     const tc = tierColorRgba(node.tier);
 
     const frag = document.createDocumentFragment();
@@ -1343,8 +1400,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     if (ecp5) {
       const ppa = document.createElement('div');
       ppa.className = 'g-mod-colab';
-      const eqTxt = eq?.status === 'proved_equiv' ? `yosys equiv PROVED (${eq.elapsed_s}s)` : 'submodules proved_equiv';
-      ppa.textContent = `ECP5 REAL PPA: ${ecp5.lut4} LUT4 · ${ecp5.ccu2c} CCU2C · ${ecp5.ff} FF · ${ecp5.dsp_mult18} MULT18X18D · ${ecp5.total_cells} total cells (${ecp5.elapsed_s}s) · ${eqTxt}`;
+      ppa.textContent = `ECP5 REAL PPA: ${shown(ecp5.lut4)} LUT4 · ${shown(ecp5.ccu2c)} CCU2C · ${shown(ecp5.ff)} FF · ${shown(ecp5.dsp_mult18)} MULT18X18D · ${shown(ecp5.total_cells)} total cells (${shown(ecp5.elapsed_s)}s) · ${equivalenceOf(manifest, node.ecp5Key).text}`;
       frag.appendChild(ppa);
     }
 
@@ -1400,8 +1456,9 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     if (!mutantsEl) return;
     const feed = manifest?.mutant_kill_feed || {};
     const list = Array.isArray(feed.mutants) ? feed.mutants : [];
+    const score = mutantScore(manifest);
     if (mutantPillEl) {
-      mutantPillEl.textContent = `${feed.killed_count ?? list.length}/${feed.total_count ?? list.length} KILLED BY LEAN 4`;
+      mutantPillEl.textContent = score ? `${score} BY LEAN 4` : NOT_IN_MANIFEST;
       mutantPillEl.className = feed.passed ? 'pill c-pure' : 'pill c-ax';
     }
     const frag = document.createDocumentFragment();
@@ -1411,13 +1468,13 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         icon: m.killed_by_lean ? 'mutant' : 'fault',
         label: String(m.id || '').replace(/^M\d+_?/i, '').slice(0, 14) || m.id,
         tone: m.killed_by_lean ? 'pure' : 'ax',
-        title: `${m.id} · ${m.killed_by_lean ? 'KILLED' : 'SURVIVED'} (${Math.round((m.elapsed_s || 0) * 1000)} ms)`,
+        title: `${m.id} · ${m.killed_by_lean ? 'KILLED' : 'SURVIVED'} (${shownMs(m.elapsed_s)})`,
       }));
       frag.appendChild(
         vizKit.buildMatrixTiles({
           title: 'RTL MUTANT KILL MATRIX (LEAN 4 FAIL-CLOSED)',
           icon: 'mutant',
-          badge: `${feed.killed_count ?? list.length}/${feed.total_count ?? list.length} KILLED`,
+          badge: score ?? NOT_IN_MANIFEST,
           badgeCls: feed.passed ? 'c-pure' : 'c-ax',
           tiles: mTiles,
         })
@@ -1437,7 +1494,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       const dtB = document.createElement('span');
       dtB.className = 'badge';
       dtB.dataset.tipKey = 'soc.mutant.ms';
-      dtB.textContent = `${Math.round((m.elapsed_s || 0) * 1000)}ms`;
+      dtB.textContent = shownMs(m.elapsed_s);
       const kB = document.createElement('span');
       kB.className = m.killed_by_lean ? 'badge badge-lock' : 'badge c-ax';
       if (!m.killed_by_lean) kB.dataset.tipKey = 'soc.mutant.survived';
@@ -1472,19 +1529,18 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       paretoTipEl.textContent = 'Hover or click any module dot (log-log scale) to inspect exact ECP5 cells & Yosys SAT proof';
       return;
     }
-    const eqStr = pt.proved ? `Yosys equiv PROVED (${pt.equivS}s)` : 'Submodules proved_equiv';
     const dspStr = pt.dsp ? ` · ${pt.dsp} DSP` : '';
     const ffStr = pt.ff ? ` · ${pt.ff} FF` : '';
-    paretoTipEl.textContent = `${pt.mod}: ${pt.lut4} LUT4 · ${pt.ccu2c} CCU2C${ffStr}${dspStr} · ${pt.cells} total cells · ${eqStr}`;
+    paretoTipEl.textContent = `${pt.mod}: ${pt.lut4} LUT4 · ${pt.ccu2c} CCU2C${ffStr}${dspStr} · ${pt.cells} total cells · ${equivalenceOf(manifest, pt.mod).text}`;
   }
 
   function renderParetoAndEcp5() {
     const ecp5 = manifest?.eda?.yosys_ecp5?.modules || {};
-    const equiv = manifest?.eda?.yosys_equiv?.modules || {};
     const entries = Object.entries(ecp5).filter(([, v]) => v && v.status === 'pass');
+    const complete = entries.filter(hasAllCells);
 
     if (ecp5BodyEl) {
-      if (vizKit && entries.length) {
+      if (vizKit && complete.length) {
         const ecp5Wrap = ecp5BodyEl.closest('.soc-ecp5-wrap');
         if (ecp5Wrap && ecp5Wrap.parentElement) {
           let compHost = ecp5Wrap.parentElement.querySelector('.soc-ecp5-comp-host');
@@ -1494,17 +1550,17 @@ export async function mountSocObservatory(rootEl, opts = {}) {
             ecp5Wrap.parentElement.insertBefore(compHost, ecp5Wrap);
           }
           const totals = { lut4: 0, ccu2c: 0, ff: 0, dsp: 0 };
-          for (const [, st] of entries) {
-            totals.lut4 += Number(st.lut4 || 0);
-            totals.ccu2c += Number(st.ccu2c || 0);
-            totals.ff += Number(st.ff || 0);
-            totals.dsp += Number(st.dsp_mult18 || st.dsp || 0);
+          for (const [, st] of complete) {
+            totals.lut4 += st.lut4;
+            totals.ccu2c += st.ccu2c;
+            totals.ff += st.ff;
+            totals.dsp += st.dsp_mult18;
           }
           compHost.replaceChildren(
             vizKit.buildStackedBar({
               title: 'ECP5 CELL COMPOSITION ACROSS VERIFIED RTL BLOCKS',
               icon: 'soc',
-              rightBadge: `${entries.length} BLOCKS`,
+              rightBadge: `${complete.length} BLOCKS`,
               rightTone: 'live',
               compact: true,
               segments: [
@@ -1520,7 +1576,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       const selBlock = BLOCK_DEFS.find((b) => b.id === selectedId);
       const frag = document.createDocumentFragment();
       for (const [mod, st] of entries) {
-        const eq = equiv[mod];
+        const equivalence = equivalenceOf(manifest, mod);
         const tr = document.createElement('tr');
         if (hoveredParetoMod === mod || selBlock?.ecp5Key === mod) {
           tr.classList.add('selected');
@@ -1551,12 +1607,8 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         });
         const cells = [
           [mod, ''],
-          [String(st.lut4 ?? 0), 'num'],
-          [String(st.ccu2c ?? 0), 'num'],
-          [String(st.ff ?? 0), 'num'],
-          [String(st.dsp_mult18 ?? 0), 'num'],
-          [String(st.total_cells ?? 0), 'num'],
-          [eq?.status === 'proved_equiv' ? `PROVED (${eq.elapsed_s}s)` : 'SUBMOD PROVED', eq?.status === 'proved_equiv' ? 'c-pure' : 'c-live'],
+          ...ECP5_CELLS.map((key) => [shown(st[key]), 'num']),
+          [equivalence.cell, equivalence.proved ? 'c-pure' : 'c-live'],
         ];
         for (const [txt, cls] of cells) {
           const td = document.createElement('td');
@@ -1575,8 +1627,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
   function drawParetoCanvasOnly() {
     if (!paretoCanvasEl) return;
     const ecp5 = manifest?.eda?.yosys_ecp5?.modules || {};
-    const equiv = manifest?.eda?.yosys_equiv?.modules || {};
-    const entries = Object.entries(ecp5).filter(([, v]) => v && v.status === 'pass');
+    const entries = Object.entries(ecp5).filter(([, v]) => v && v.status === 'pass').filter(hasAllCells);
     const rect = paretoCanvasEl.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = Math.max(280, Math.round((rect.width || 440) * dpr));
@@ -1602,9 +1653,9 @@ export async function mountSocObservatory(rootEl, opts = {}) {
 
     // Log-log scales so small gates (8..236 cells) and large tiles (924..1850 cells) separate cleanly
     const xMinLog = Math.log10(5);
-    const xMaxLog = Math.log10(Math.max(3200, ...entries.map(([, s]) => (s.total_cells || 0) * 1.65)));
+    const xMaxLog = Math.log10(Math.max(3200, ...entries.map(([, s]) => s.total_cells * 1.65)));
     const yMinLog = Math.log10(5);
-    const yMaxLog = Math.log10(Math.max(2000, ...entries.map(([, s]) => (s.lut4 || 0) * 1.95)));
+    const yMaxLog = Math.log10(Math.max(2000, ...entries.map(([, s]) => s.lut4 * 1.95)));
     const mapX = (v) => padL + ((Math.log10(Math.max(5, v)) - xMinLog) / (xMaxLog - xMinLog)) * pw;
     const mapY = (v) => padT + ph - ((Math.log10(Math.max(5, v)) - yMinLog) / (yMaxLog - yMinLog)) * ph;
 
@@ -1669,16 +1720,15 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     const pts = entries
       .map(([mod, s]) => ({
         mod,
-        x: mapX(s.total_cells || 5),
-        y: mapY(s.lut4 || 5),
-        cells: s.total_cells || 0,
-        lut4: s.lut4 || 0,
-        ccu2c: s.ccu2c || 0,
-        dsp: s.dsp_mult18 || 0,
-        ff: s.ff || 0,
-        proved: equiv[mod]?.status === 'proved_equiv',
-        equivS: equiv[mod]?.elapsed_s ?? null,
-        r: 4.5 + Math.min(3.5, Math.sqrt((s.dsp_mult18 || 0) * 0.6 + (s.ff || 0) * 0.12)),
+        x: mapX(s.total_cells),
+        y: mapY(s.lut4),
+        cells: s.total_cells,
+        lut4: s.lut4,
+        ccu2c: s.ccu2c,
+        dsp: s.dsp_mult18,
+        ff: s.ff,
+        proved: equivalenceOf(manifest, mod).proved,
+        r: 4.5 + Math.min(3.5, Math.sqrt(s.dsp_mult18 * 0.6 + s.ff * 0.12)),
       }))
       .sort((a, b) => a.cells - b.cells);
     paretoPts = pts;
@@ -1804,14 +1854,14 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     const vmB2 = document.createElement('span');
     vmB2.className = 'badge badge-lock';
     vmB2.dataset.tipKey = 'badge.pure_cic0';
-    vmB2.textContent = 'PURE CIC₀ · 0 AX · 6/6 WIRE MUTANTS';
+    vmB2.textContent = 'PURE CIC₀ · 0 AX';
     vmBadges.append(vmB1, vmB2);
     if (onVerifyProof) {
       const vmVerBtn = document.createElement('button');
       vmVerBtn.type = 'button';
       vmVerBtn.className = 'btn btn-verify';
       vmVerBtn.textContent = 'VERIFY #103';
-      vmVerBtn.dataset.tipLive = 'PhysProofSoC.Lrat0 · 289 decls · 0 axioms · ~69.8 ms Wasm';
+      vmVerBtn.dataset.tipLive = 'PhysProofSoC.Lrat0 · 289 decls · 0 axioms';
       vmVerBtn.addEventListener('click', () => onVerifyProof('soc_lrat0_stage0_cic0'));
       const tvVerBtn = document.createElement('button');
       tvVerBtn.type = 'button';
@@ -1855,7 +1905,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     const vmProp = document.createElement('div');
     vmProp.className = 'rv-thm-prop';
     vmProp.textContent =
-      'Browser Wasm Proof #103 (69.8 ms nanoda_lib, 289 decls, 0 axioms, 0 Quot) + Proof #109 (35-insn RV64GC translation validation): universal RUP LRAT soundness and exact-CNF binding paired with consolidated physproof-system/metal/tcb/ RV64GC E1 hardware PMP monitor (PR-0b VCG fixes).';
+      'Browser Wasm Proof #103 (nanoda_lib, 289 decls, 0 axioms, 0 Quot) + Proof #109 (35-insn RV64GC translation validation): universal RUP LRAT soundness and exact-CNF binding paired with consolidated physproof-system/metal/tcb/ RV64GC E1 hardware PMP monitor (PR-0b VCG fixes).';
     vmRow.append(vmTop, vmProp);
     frag.appendChild(vmRow);
 
@@ -1873,8 +1923,9 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       blkB.className = 'badge badge-wx';
       blkB.textContent = item.label ? `${item.block} · ${item.label}` : item.block;
       const axB = document.createElement('span');
-      axB.className = 'badge badge-lock';
-      axB.textContent = '0 sorry · 3 std ax';
+      const { audited, text: axiomText } = axiomBadge(manifest, item.theorem);
+      axB.className = audited ? 'badge badge-lock' : 'badge';
+      axB.textContent = axiomText;
       badges.append(blkB, axB);
       if (item.pp_tag) {
         const ppB = document.createElement('span');
@@ -1941,7 +1992,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     const vmClaim = document.createElement('td');
     vmClaim.className = 'soc-wrap-td';
     vmClaim.textContent =
-      'Pure-CIC₀ linear-time RUP+Delete LRAT & exact-CNF binding soundness (PhysProofSoC.Lrat0, 0 axioms, 0 Quot, 6/6 wire mutants killed) paired with consolidated #![no_std] physproof-system/metal/tcb/ RV64GC E1 PMP monitor.';
+      'Pure-CIC₀ linear-time RUP+Delete LRAT & exact-CNF binding soundness (PhysProofSoC.Lrat0, 0 axioms, 0 Quot) paired with consolidated #![no_std] physproof-system/metal/tcb/ RV64GC E1 PMP monitor.';
     const vmScope = document.createElement('td');
     vmScope.className = 'soc-wrap-td soc-muted-td';
     vmScope.textContent =
@@ -2415,21 +2466,20 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         octx.lineWidth = 1.2;
         octx.strokeRect(bx, by, bw, bh);
 
-        const sky = manifest?.eda?.sky130_librelane || manifest?.eda?.sky130 || null;
-        const cellsTxt = sky?.total_cells ? `${sky.total_cells.toLocaleString()} SKY130A cells` : '4,467 SKY130A cells · 160.5×154.7 µm · DRC=0';
+        const [asicLine, ecp5Line] = dieResultLines(manifest);
         octx.fillStyle = '#38bdf8';
         octx.font = '700 12px "Google Sans Code", ui-monospace, Consolas, monospace';
         octx.fillText('SKY130A DIE LAYOUT — REAL PLACED CELLS ONLY', bx + 16, by + 26);
 
         octx.fillStyle = '#e4e7ec';
         octx.font = '11px "Google Sans Code", ui-monospace, Consolas, monospace';
-        octx.fillText('GET /soc-die.bin (LibreLane PPLS binary) is not cached on this host (404).', bx + 16, by + 52);
+        octx.fillText('/soc-die.bin (LibreLane PPLS binary) could not be read.', bx + 16, by + 52);
         octx.fillStyle = '#9aa5b6';
         octx.fillText('PhysProof never renders synthetic/placeholder standard-cell artwork.', bx + 16, by + 74);
-        octx.fillText('Live SKY130A tape-out & Yosys ECP5 netlist metrics are active in BLOCK / CHAIN:', bx + 16, by + 98);
+        octx.fillText('Results in /soc.json, also shown in BLOCK / CHAIN:', bx + 16, by + 98);
         octx.fillStyle = '#34d399';
-        octx.fillText(`  Verified ASIC: ${cellsTxt}`, bx + 16, by + 122);
-        octx.fillText('  Verified ECP5: tt_um_physproof_guard · 33 LUT4 · 131 CCU2C · 62 FF · 4 DSP', bx + 16, by + 142);
+        octx.fillText(`  ${asicLine}`, bx + 16, by + 122);
+        octx.fillText(`  ${ecp5Line}`, bx + 16, by + 142);
         octx.fillStyle = '#8b94a5';
         octx.fillText('  In production R2 (/soc-die.bin), this view streams placed metal/cell geometry.', bx + 16, by + 164);
       } else {
@@ -2740,7 +2790,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         if (n.id === 'tt_um_physproof_guard' && sky?.status === 'pass') {
           octx.fillStyle = tc.css;
           octx.fillText(
-            ellipsize(octx, `SKY130 ${sky.ppls_cell_count} cells · ${sky.die_w_um}×${sky.die_h_um}µm · DRC=0`, innerW),
+            ellipsize(octx, `SKY130 ${shown(sky.ppls_cell_count)} cells · ${shown(sky.die_w_um)}×${shown(sky.die_h_um)}µm · DRC=${shown(sky.magic_drc_errors)}`, innerW),
             rx + pad,
             line3Y
           );
@@ -2749,7 +2799,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
           const dspTxt = ecp5.dsp_mult18 ? ` · ${ecp5.dsp_mult18} DSP` : '';
           const ffTxt = ecp5.ff ? ` · ${ecp5.ff} FF` : '';
           octx.fillText(
-            ellipsize(octx, `${ecp5.lut4} LUT4 · ${ecp5.ccu2c} CCU2C${ffTxt}${dspTxt}`, innerW),
+            ellipsize(octx, `${shown(ecp5.lut4)} LUT4 · ${shown(ecp5.ccu2c)} CCU2C${ffTxt}${dspTxt}`, innerW),
             rx + pad,
             line3Y
           );
@@ -2757,7 +2807,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
           const fl = wireRing.len && wireRing.dv ? wireRing.dv.getUint8(wireByteOff(wireRing.len - 1) + 7) : 0;
           octx.fillStyle = (fl & 4) ? '#c084fc' : '#34d399';
           octx.fillText(
-            ellipsize(octx, (fl & 4) ? 'ZEROIZE STROBE → 0x0' : `CE=${(fl & 1) ? 1 : 0} · U-mode leak: 0 bits`, innerW),
+            ellipsize(octx, (fl & 4) ? 'ZEROIZE STROBE → 0x0' : `CE=${(fl & 1) ? 1 : 0}${lastUmodeLeaks === null ? '' : ` · U-mode leaks: ${lastUmodeLeaks}`}`, innerW),
             rx + pad,
             line3Y
           );
@@ -2942,6 +2992,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       const thmShort = (it.theorem || '').split('.').slice(-1)[0] || it.theorem || '—';
       const blk = BLOCK_DEFS.find((b) => b.id === it.block);
       const blkCls = blk?.tier === 'physical_tcb' ? 'is-tcb' : blk?.tier === 'equivalence_checked' ? 'is-equiv' : 'is-pure';
+      const { audited, text: axiomText } = axiomBadge(manifest, it.theorem);
 
       row.append(
         mkCell(
@@ -2963,8 +3014,8 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         ),
         mkCell(
           thmShort,
-          `Lean ${COUNTS.lean_version} Kernel · 0 sorry`,
-          'is-pure',
+          `Lean ${COUNTS.lean_version} Kernel · ${axiomText}`,
+          audited ? 'is-pure' : '',
           it.proof_key && onVerifyProof ? () => onVerifyProof(it.proof_key) : null,
           'VERIFY',
           it.theorem ? { leanDecl: it.theorem } : { tipKey: 'soc.chain.col3' },
@@ -3027,7 +3078,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       if (!avail[rm.key]) continue;
       const opt = document.createElement('option');
       opt.value = rm.key;
-      opt.textContent = `${rm.label} (${avail[rm.key].m_rom?.length || 0} insns · ${rm.cycles} clk)`;
+      opt.textContent = `${rm.label} (${shown(avail[rm.key].m_rom?.length)} insns · ${shown(avail[rm.key].cycles)} clk)`;
       opt.title = rm.hint;
       frag.appendChild(opt);
     }
@@ -3318,11 +3369,15 @@ export async function mountSocObservatory(rootEl, opts = {}) {
 
   // Lazy-mount consolidated Bare-Metal Commercial Silicon Workbench (physproof-system/metal) directly inside #soc
   const metalWorkbenchEl = rootEl.querySelector('#soc-metal-workbench');
-  if (metalWorkbenchEl) {
-    await import(`./soc_metal_panel.js${SOC_ASSET_SEARCH}`)
-      .then((m) => m?.mountSocMetalPanel?.(metalWorkbenchEl, { onOpenSource, onVerifyProof }))
-      .catch(() => {});
+  let metalFiguresLoaded = false;
+  async function mountMetalPanel() {
+    if (!metalWorkbenchEl) return;
+    metalFiguresLoaded = true; // no second attempt while this one runs
+    metalFiguresLoaded = await import(`./soc_metal_panel.js${SOC_ASSET_SEARCH}`)
+      .then((m) => m.mountSocMetalPanel(metalWorkbenchEl, { onOpenSource, onVerifyProof }))
+      .catch(() => false);
   }
+  await mountMetalPanel();
 
   async function reloadManifest(bust = Date.now()) {
     try {
@@ -3366,7 +3421,9 @@ export async function mountSocObservatory(rootEl, opts = {}) {
 
   return {
     setPaused(nextPaused) {
+      const reopened = paused && !nextPaused;
       paused = Boolean(nextPaused);
+      if (reopened && !metalFiguresLoaded) mountMetalPanel();
       if (paused) {
         autoRunning = false;
         if (btnAuto) btnAuto.setAttribute('aria-pressed', 'false');

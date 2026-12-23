@@ -881,7 +881,7 @@
           <span class="hud-main"><span class="k">120HZ+</span><span class="v c-live" id="t-hz">—</span></span>
           <span class="hud-viz tel-viz" id="tel-viz-hz" aria-hidden="true"></span>
         </button>
-        <button class="hud-cell hud-btn hud-engine" id="hud-cell-engine" type="button" title="Inspect bare-metal Wasm 10-core runtime diagnostics &amp; cold boot metrics">
+        <button class="hud-cell hud-btn hud-engine" id="hud-cell-engine" type="button" title="Inspect bare-metal Wasm runtime diagnostics &amp; cold boot metrics">
           <span class="hud-main"><span class="k">WASM ENGINE</span><span class="hud-val-line"><span class="v" id="stat-perf">—</span><span class="s" id="stat-engine-sub">PPL3 SIMD128</span></span></span>
           <span class="hud-viz tel-viz" id="hud-viz-engine" aria-hidden="true"></span>
         </button>
@@ -1114,9 +1114,9 @@ LIMIT 50</pre>
           <div class="soc-viz-body">
             <aside class="soc-hud-strip" aria-label="Live Silicon HUD">
               <div class="soc-hud-cell"><span class="ghud-k">RENDERER</span><span class="ghud-v c-live" id="soc-hud-backend">CANVAS2D</span></div>
-              <div class="soc-hud-cell"><span class="ghud-k">RTL CLOCK</span><span class="ghud-v" id="soc-hud-clk">clk #0</span></div>
-              <div class="soc-hud-cell"><span class="ghud-k">VAULT GATE</span><span class="ghud-v c-pure" id="soc-hud-vault">SHIELDED</span></div>
-              <div class="soc-hud-cell"><span class="ghud-k">LANDAUER</span><span class="ghud-v c-sorry" id="soc-hud-landauer">0 erase</span></div>
+              <div class="soc-hud-cell"><span class="ghud-k">RTL CLOCK</span><span class="ghud-v" id="soc-hud-clk">—</span></div>
+              <div class="soc-hud-cell"><span class="ghud-k">VAULT GATE</span><span class="ghud-v" id="soc-hud-vault">—</span></div>
+              <div class="soc-hud-cell"><span class="ghud-k">LANDAUER</span><span class="ghud-v c-sorry" id="soc-hud-landauer">—</span></div>
             </aside>
             <div id="soc-stage">
               <canvas id="soc-canvas" class="graph-canvas"></canvas>
@@ -1147,7 +1147,7 @@ LIMIT 50</pre>
             <div class="soc-io-box">
               <div class="tel-sec-hdr">
                 <span>UART0 · SOC.WASM (RTL) · 0x10000000</span>
-                <span id="soc-uart-meta" class="pill pill-muted">0 bytes</span>
+                <span id="soc-uart-meta" class="pill pill-muted">—</span>
               </div>
               <pre id="soc-uart-out" class="rv-uart soc-uart"></pre>
             </div>
@@ -1161,7 +1161,7 @@ LIMIT 50</pre>
           </div>
 
           <div class="tel-sec-hdr">
-            <span>COMPILE-TIME SILICON SCOPE LEDGER (SOC-001..SOC-014 · ZERO OVERCLAIMING)</span>
+            <span>COMPILE-TIME SILICON SCOPE LEDGER (ZERO OVERCLAIMING)</span>
             <a class="mono-link" href="https://github.com/mischa-thisness/physproof-system/tree/main/silicon" target="_blank" rel="noopener">mischa-thisness/physproof-system/silicon ↗</a>
           </div>
           <div class="tel-tbl-wrap soc-ledger-wrap">
@@ -1183,7 +1183,7 @@ LIMIT 50</pre>
         <aside class="soc-right">
           <div class="tel-sec-hdr">
             <span>ADVERSARIAL HW MUTANT KILL-FEED (MUST FAIL LEAN 4)</span>
-            <span id="soc-mutant-pill" class="pill c-pure">11/11 KILLED</span>
+            <span id="soc-mutant-pill" class="pill pill-muted">—</span>
           </div>
           <div id="soc-mutants" class="soc-mutants"></div>
 
@@ -1626,16 +1626,16 @@ LIMIT 50</pre>
     <div id="stack-trust-card" class="stack-trust" aria-label="Live Trust Surface and Escape-Hatch Ratchet">
       <div class="st-hdr" data-tip-key="stack.trust_hdr">
         <span>4-REPO TRUST STACK &amp; ESCAPE-HATCH RATCHET</span>
-        <span id="st-ratchet-pill" class="pill c-pure">0 FORBIDDEN HOOKS</span>
+        <span id="st-ratchet-pill" class="pill pill-muted">— FORBIDDEN HOOKS</span>
       </div>
       <div class="st-row">
         <span class="stack-l">L6</span>
-        <span id="st-pp-line" class="st-line">0 impl_by · 0 csimp · 0 @[extern] · 0 unsafe · 0 skipKernelTC · 0 trustedArith · 0 !ND · 7 unusedPhysHyp</span>
+        <span id="st-pp-line" class="st-line">—</span>
         <a id="st-pp-link" class="st-link" href="https://github.com/mischa-thisness/PhysProof/blob/main/TRUST.md" data-doc-repo="physproof" data-doc-path="TRUST.md" target="_blank" rel="noopener">TRUST.md</a>
       </div>
       <div class="st-row">
         <span class="stack-l">L1–L4</span>
-        <span id="st-sys-line" class="st-line">0 impl_by · 0 csimp · 0 @[extern] · 0 unsafe · 0 skipKernelTC · 0 trustedArith · 0 !ND · Zero-Mathlib Core</span>
+        <span id="st-sys-line" class="st-line">—</span>
         <a id="st-sys-link" class="st-link" href="https://github.com/mischa-thisness/physproof-system/blob/main/TRUST.md" data-doc-repo="system" data-doc-path="TRUST.md" target="_blank" rel="noopener">TRUST.md</a>
       </div>
       <div class="ag-pop-links" aria-label="4-Repo TRUST.md Contracts">

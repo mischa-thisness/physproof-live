@@ -4,6 +4,9 @@ import http from 'node:http';
 import path from 'node:path';
 import test from 'node:test';
 
+import { summarizeSimMemory } from '../public/engine_ui.js';
+import { summarizeMetalStatus } from '../public/metal_status.js';
+import { axiomBadge, conveyorStages } from '../public/soc_ui.js';
 import { closeServer, findChromeBinary, launchChrome, openCdpPage } from './helpers/chrome.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -22,7 +25,10 @@ const MIME = {
   '.gz': 'application/gzip',
 };
 
-/** Serves `public/`. `live` maps the paths of files that change between releases to their content, cached as on the site. */
+/**
+ * Serves `public/`. `live` maps the paths of files that change between releases to their content, cached as on the site,
+ * or to null if they fail to load.
+ */
 function startStaticServer(live = {}) {
   const srv = http.createServer((req, res) => {
     const u = new URL(req.url, 'http://127.0.0.1');
@@ -34,6 +40,11 @@ function startStaticServer(live = {}) {
           ? JSON.stringify({ rooms: {} })
           : JSON.stringify({ events: [], sessions: [], human_totals: {}, agent_totals: {}, totals: {} })
       );
+      return;
+    }
+    if (live[p] === null) {
+      res.writeHead(503);
+      res.end();
       return;
     }
     if (live[p]) {
@@ -418,4 +429,147 @@ test('certificate panel in Chrome: #verify and #soc show the live certificate, a
   live['/epistemic-manifest.json'] = certificate;
   await cdp.evalJs(`location.hash = '#verify'`);
   assert.ok((await panelIn('verify')).includes(results), 'a failed load is not kept');
+});
+
+test('#engine and #soc in Chrome: every figure comes from the status files, or the view says that they could not be read', async (t) => {
+  const chromeBin = findChromeBinary();
+  if (!chromeBin) {
+    t.skip('No local Chromium/Chrome binary available');
+    return;
+  }
+  const read = (name) => JSON.parse(fs.readFileSync(path.join(PUB, 'data', name), 'utf8'));
+  const released = { metal: read('metal-status.json'), forge: read('forge-status.json'), soc: read('soc.json') };
+  // As after a sync: other numbers than the ones that could be written into the code.
+  const synced = JSON.parse(JSON.stringify(released), (key, value) => {
+    if (typeof value === 'number') return value * 2 + 3;
+    if (key === 'metric') return 'measured later';
+    if (key === 'commit_sha_short') return 'abc1234';
+    return /^\d+\/\d+$/.test(value) ? '31/37' : value;
+  });
+  const { axiom_audit: audit, theorem_to_silicon_chain: chain } = synced.soc;
+  audit.theorems = audit.theorems.filter(({ theorem }) => theorem !== chain[0].theorem);
+
+  /** The figures of the files, written as the views write them. */
+  const figures = ({ metal, forge, soc }) => {
+    const n = (value) => value.toLocaleString('en-US');
+    const m = summarizeMetalStatus(metal);
+    const s = summarizeSimMemory(forge);
+    const isas = Object.values(m.isas);
+    return {
+      engineMetal: [
+        `${m.crates} ZERO-DEP CRATES`,
+        `physproof-system/metal/ (${m.commit})`,
+        `${n(m.lratProofs)} LRAT proofs`,
+        `/${n(m.walkSteps)} mismatches`,
+        `${m.wireMutantsKilled} WIRE MUTANTS KILLED`,
+        m.metric['rv64-stage0'],
+        ...isas.map((isa) => `(${isa.pcbmBytes} B .pcbm)`),
+      ],
+      engineSim: [
+        `${s.mutantsKilled}/${s.mutantsTotal} guard mutants killed`,
+        `${s.testCases} test cases`,
+        `-${s.rule9ReductionPct}% Rule-9 probes`,
+        `Blind ${s.heldoutBaseline} -> ${s.heldoutPruned}`,
+        `${s.sleanMedianMs} ms slean`,
+        `${s.auditCatches} catches`,
+        `Real Frontier ${s.frontierTotal}`,
+      ],
+      socMetal: [
+        `${m.crates} ZERO-DEP CRATES`,
+        `physproof-system@${m.commit}`,
+        `${n(m.lratProofs)} LRAT`,
+        `${n(m.walkSteps)} steps`,
+        ...isas.map((isa) => `${isa.rom} · ${isa.pcbmBytes} B .pcbm`),
+      ],
+      soc: conveyorStages(soc, { wasmBytes: fs.statSync(path.join(PUB, 'soc.wasm')).size })
+        .slice(0, 3)
+        .map((stage) => stage.metric),
+    };
+  };
+  const old = figures(released);
+  const now = figures(synced);
+
+  const live = { '/metal-status.json': null, '/forge-status.json': null, '/soc.json': null, '/data/soc.json': null };
+  const { srv, port } = await startStaticServer(live);
+  t.after(() => closeServer(srv));
+  const chrome = await launchChrome(chromeBin);
+  t.after(() => chrome.shutdown());
+  const cdp = await openCdpPage(chrome.cdpPort, `http://127.0.0.1:${port}/#soc`);
+  t.after(() => cdp.close());
+
+  /** The text of a view as soon as it holds all of `expected`, and none of the released figures. */
+  const check = async (view, when, expected, absent) => {
+    let text = '';
+    let missing = expected;
+    for (let i = 0; i < 100 && missing.length; i++) {
+      await sleep(100);
+      text = await cdp.evalJs(`document.querySelector('#${view}-view')?.textContent ?? ''`);
+      missing = expected.filter((part) => !text.includes(part));
+    }
+    assert.deepEqual(missing, [], `#${view} ${when}: shows what it has loaded`);
+    assert.deepEqual(absent.filter((figure) => text.includes(figure)), [], `#${view} ${when}: shows only what it has loaded`);
+  };
+  const go = (view) => cdp.evalJs(`location.hash = '#${view}'`);
+
+  const failed = (file) => `${file} could not be read, so none of its figures are shown.`;
+  const gates = (verdict) => ['01 · BUILD', '02 · VCG / FUZZ', '03 · LRAT GATE', '04 · LEAN / NANODA'].map((gate) => gate + verdict);
+  const allOld = Object.values(old).flat();
+  await check('soc', 'without its files', ['SOC ERR: Failed to fetch /soc.json manifest'], [
+    ...allOld, ...now.soc, ...now.socMetal, 'KILLED', 'SHIELDED',
+  ]);
+  await go('engine');
+  await check('engine', 'without its files', [failed('/metal-status.json'), failed('/forge-status.json'), ...gates('NO DATA')], [
+    ...allOld, ...now.engineMetal, ...now.engineSim,
+  ]);
+
+  // Once a file is back, the views get it without a page reload.
+  live['/soc.json'] = synced.soc;
+  await go('soc');
+  await check('soc', 'with /soc.json only', [failed('The bare-metal status file'), ...now.soc], [...allOld, ...now.socMetal]);
+  live['/metal-status.json'] = synced.metal;
+  live['/forge-status.json'] = synced.forge;
+  await go('engine');
+  await check('engine', 'with its files', [...now.engineMetal, ...now.engineSim, ...gates('PASS')], [...allOld, 'none of its figures']);
+  await go('soc');
+  await check('soc', 'with its files', [...now.socMetal, ...now.soc], [...allOld, failed('The bare-metal status file')]);
+
+  // A theorem without an entry in the axiom audit says so on its card and in the chain table.
+  const text = await cdp.evalJs(`document.querySelector('[data-soc-view="chain"]').click(); document.querySelector('#soc-view').textContent`);
+  const unaudited = chain.filter(({ theorem }) => !axiomBadge(synced.soc, theorem).audited);
+  assert.equal(text.split('NOT IN AXIOM AUDIT').length - 1, 2 * unaudited.length);
+});
+
+test('stats strip in Chrome: the page starts without some figures of meta.json and shows dashes for them', async (t) => {
+  const chromeBin = findChromeBinary();
+  if (!chromeBin) {
+    t.skip('No local Chromium/Chrome binary available');
+    return;
+  }
+  const meta = JSON.parse(fs.readFileSync(path.join(PUB, 'data', 'meta.json'), 'utf8'));
+  for (const key of ['project_modules', 'total_decls', 'areas']) delete meta.stats[key];
+  for (const key of ['native_decide_hits', 'native_decide_ceiling']) delete meta.trust_surface.physproof[key];
+  delete meta.trust_contracts.repos.live.live_actuals.wasm_cores;
+  const { srv, port } = await startStaticServer({ '/data/meta.json': meta });
+  t.after(() => closeServer(srv));
+  const chrome = await launchChrome(chromeBin);
+  t.after(() => chrome.shutdown());
+  const cdp = await openCdpPage(chrome.cdpPort, `http://127.0.0.1:${port}/`);
+  t.after(() => cdp.close());
+
+  for (const [id, expected] of [
+    ['stat-modules', /^—$/],
+    ['stat-decls', /^[\d.]+kt \/ —$/],
+    ['stat-pillars-sub', /^\d+ scoped · — areas$/],
+    ['st-pp-line', /^0 impl_by .* —\/— pinned !ND/],
+    ['hud-viz-decls', /^—% theorems/],
+    ['hud-viz-engine', /· — wasm cores$/],
+  ]) {
+    let text = '';
+    for (let i = 0; i < 100 && !expected.test(text); i++) {
+      text = await cdp.evalJs(`document.getElementById('${id}')?.textContent ?? ''`);
+      await sleep(50);
+    }
+    assert.match(text, expected, `#${id}`);
+  }
+  assert.doesNotMatch(await cdp.evalJs(`document.getElementById('hud-cell-engine').title`), /\d/);
 });

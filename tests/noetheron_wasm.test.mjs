@@ -91,9 +91,6 @@ test('noetheron_ui.js enforces strict CSP (0 innerHTML, 0 .style.) and lazy wiri
   assert.ok(kernelUi.includes('noetheron_ui.js'), 'kernel_ui.js must lazily wire noetheron_ui.js');
   const socMetal = fs.readFileSync(path.join(ROOT, 'public', 'soc_metal_panel.js'), 'utf8');
   assert.ok(socMetal.includes('noetheron_ui.js'), 'soc_metal_panel.js must lazily wire noetheron_ui.js');
-  assert.ok(socMetal.includes('|| 15'), 'soc_metal_panel.js must default crateCount to 15');
-  const engineUi = fs.readFileSync(path.join(ROOT, 'public', 'engine_ui.js'), 'utf8');
-  assert.ok(engineUi.includes('|| 15'), 'engine_ui.js must default crateCount to 15');
 });
 
 test('certificate panel: every figure comes from the certificate, or none is shown', async () => {

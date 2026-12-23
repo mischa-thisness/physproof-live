@@ -73,6 +73,13 @@ export function fmtCompact(n: number): string {
   return n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(Math.round(n));
 }
 
+/** A figure that meta.json lacks shows as a dash, never as 0 or another default. */
+function shown(n: number | undefined, fmt: (n: number) => string = fmtComma): string {
+  return typeof n === 'number' ? fmt(n) : '—';
+}
+
+const fmtPct = (n: number): string => `${n.toFixed(1)}%`;
+
 export type EdgeSsrKernel = (
   html: string,
   idValues: Record<string, string>,
@@ -101,19 +108,19 @@ export function ssrInjectHeaderMetrics(
   const tc = m.toolchain ? escapeHtml(m.toolchain.replace('leanprover/lean4:', 'lean ')) : 'lean4';
   const ml = m.mathlib_rev ? escapeHtml(`mathlib ${m.mathlib_rev.slice(0, 7)}`) : 'mathlib';
   const edgeLbl = escapeHtml(`${colo} · ${proto}`);
-  const mods = fmtComma(s.project_modules ?? s.total_modules ?? 0);
+  const mods = shown(s.project_modules);
   const pureStr =
     typeof s.trans_pure_pct === 'number'
-      ? `${(s.pure_pct ?? 0).toFixed(1)}% / ${s.trans_pure_pct.toFixed(1)}%⊤`
-      : `${(s.pure_pct ?? 0).toFixed(1)}%`;
-  const sorryStr = fmtComma(s.total_sorrys ?? 0);
-  const axStr = fmtComma(s.total_custom_axioms ?? 0);
-  const locStr = fmtComma(s.total_loc ?? 0);
+      ? `${shown(s.pure_pct, fmtPct)} / ${fmtPct(s.trans_pure_pct)}⊤`
+      : shown(s.pure_pct, fmtPct);
+  const sorryStr = shown(s.total_sorrys);
+  const axStr = shown(s.total_custom_axioms);
+  const locStr = shown(s.total_loc);
   const declsStr =
     typeof s.total_theorems === 'number' && s.total_theorems > 0
-      ? `${fmtCompact(s.total_theorems)}t / ${fmtCompact(s.total_decls ?? 0)}`
-      : fmtComma(s.total_decls ?? 0);
-  const vendStr = fmtComma(s.vendored_modules ?? 0);
+      ? `${fmtCompact(s.total_theorems)}t / ${shown(s.total_decls, fmtCompact)}`
+      : shown(s.total_decls);
+  const vendStr = shown(s.vendored_modules);
   const pilStr =
     typeof s.pillar_modules === 'number'
       ? `${fmtComma(s.pillar_modules)} PP · L${s.max_depth ?? '—'}`
@@ -124,17 +131,17 @@ export function ssrInjectHeaderMetrics(
       : 'local / transitive ⊤';
   const sorrySub =
     typeof s.tainted_modules === 'number'
-      ? `${fmtComma(s.tainted_modules)} tainted · max ↓${fmtComma(s.max_blast ?? 0)}`
+      ? `${fmtComma(s.tainted_modules)} tainted · max ↓${shown(s.max_blast)}`
       : 'open proof debt';
   const axSub =
     typeof s.guarded_modules === 'number'
-      ? `${fmtComma(s.guarded_modules)} guarded · ${s.native_decide_modules ?? 0} !ND`
+      ? `${fmtComma(s.guarded_modules)} guarded · ${s.native_decide_modules ?? '—'} !ND`
       : 'kernel-guarded · !ND';
   const pilSub =
     typeof s.scope_headlines === 'number' && s.scope_headlines > 0
-      ? `${fmtComma(s.scope_headlines)} scoped · ${s.areas ?? 20} areas`
+      ? `${fmtComma(s.scope_headlines)} scoped · ${s.areas ?? '—'} areas`
       : typeof s.scoped_modules === 'number'
-        ? `${fmtComma(s.scoped_modules)} scoped · ${s.areas ?? 20} areas`
+        ? `${fmtComma(s.scoped_modules)} scoped · ${s.areas ?? '—'} areas`
         : 'max depth · honest scope';
 
   const idValues: Record<string, string> = {

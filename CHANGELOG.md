@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed (Only Loaded Numbers in `#soc`, `#engine` and the Stats Strip)
+- **Missing Data Is Named Instead of Filled In (`public/metal_status.js`, `public/engine_ui.js`, `public/soc_metal_panel.js`, `public/soc_ui.js`, `public/app.js`, `public/index_toolbar.js`, `public/index.html`, `src/ssr_hydrate.ts` — 2026-12-22):**
+  - Without `/metal-status.json`, `#soc` and `#engine` still showed `15` crates, `100,000` solver cases and `53,144` proofs as if they had just read them, and `#engine` called this its live feed. The forge card, the silicon conveyor and the stats strip filled in single missing figures the same way.
+  - Some numbers were typed into the text and shown even when the file had loaded. `#engine` said `10,000` solver cases, `3,754` proofs, `77` mutants and `184` tests, while its files say `100,000`, `53,144`, `147` and `427`. The header of `#telemetry` said `10` Wasm cores instead of `14`.
+  - Now every figure comes from its file. `#engine` and the bare-metal panel show all figures of a status file or none, and then say that it could not be read. The rest of `#soc` says `NOT IN /soc.json`, and the strip shows a dash. A real `0` stays `0`.
+  - A failed load is not kept, so the next visit to the view asks for the file again.
+- **Nothing Passes Unchecked (`public/engine_ui.js`, `public/vertical_ray.js`, `public/soc_ui.js` — 2026-12-22):**
+  - Four gates in `#engine` said `PASS` without a file. They now say it only if the file does.
+  - The proof ray passed its Wasm step even if `stage0_lrat.wasm` was not loaded or rejected the proof. It now fails there and stops.
+  - `#soc` marked all `18` theorems `0 sorry`, on their cards and in the chain table. Five of them are missing from the axiom audit in `/soc.json`, and both places now say so.
+- **Tests (`tests/loaded_numbers.test.mjs`, `tests/ui_bugs.test.mjs`, `tests/noetheron_wasm.test.mjs` — 2026-12-22):**
+  - The tests change every number in the files and then take away each value, one at a time, so a number written into the code gives itself away. Two assertions that required the built-in `15` are gone.
+  - In Chrome, the files first fail to load and then come back with other numbers. The page also starts once from a `meta.json` with gaps.
+
 ### Fixed (Results of All Three Proof Checkers)
 - **Each Checker Has Its Own Result for All `127` Proofs (`public/data/epistemic_manifest.json`, `public/noetheron_ui.js`, `README.md`, `public/llms.txt`, `scripts/sync_copy_counts.py`, `scripts/extract_physproof.py`, `tests/single_source_counts.test.mjs`, `tests/ui_bugs.test.mjs`, `tests/wasm_and_worker.test.mjs` — 2026-12-22):**
   - The certificate had results of `con-ron` for `121` proofs and of `con-leche` for `116`, but the panel in `#verify` and `#soc` showed `nanoda_lib`'s `127/127` as the number of all three. `README.md` gave it to `con-ron` as well.

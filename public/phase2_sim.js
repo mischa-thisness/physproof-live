@@ -295,12 +295,12 @@ const DISTURBANCE_META = {
   acrobot_hybrid4d: {
     btn: '🌀 INJECT JOINT TORQUE KICK',
     kick: (s) => [s[0] + 0.014, s[1] - 0.022, s[2] + 0.028, s[3] - 0.032],
-    note: 'Perturbs the underactuated 2-link Acrobot upright catch basin (216 energy-pump tiles + 981 Aff4 leaves).',
+    note: 'Perturbs the underactuated 2-link Acrobot upright catch basin (energy-pump tiles + Aff4 leaves).',
   },
   toffoli3q6d: {
     btn: '⚡ INJECT 3-QUBIT PHASE KICK',
     kick: (s) => [s[0] + 0.026, s[1] - 0.024, s[2] - 0.022, s[3] + 0.025, s[4] + 0.024, s[5] - 0.022],
-    note: 'Applies a correlated 3-qubit ZZ crosstalk & dephasing kick inside the 17,847-leaf Aff6 basin.',
+    note: 'Applies a correlated 3-qubit ZZ crosstalk & dephasing kick inside the Aff6 basin.',
   },
   lindblad2q4d: {
     btn: '⚡ INJECT DEPHASING NOISE',
@@ -652,7 +652,7 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
       const fidelity = Math.max(0, Math.min(1, 1 - 0.5 * r2));
       c.fillStyle = '#94a3b8';
       c.font = '10px "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, monospace';
-      c.fillText(`6D 3-QUBIT TOFFOLI STABILIZER · 17,847 LEAVES · F=${(fidelity * 100).toFixed(2)}%`, 12, 18);
+      c.fillText(`6D 3-QUBIT TOFFOLI STABILIZER · ${sys.cert.leaf_count.toLocaleString()} LEAVES · F=${(fidelity * 100).toFixed(2)}%`, 12, 18);
     } else if (sys.id === 'lindblad2q4d') {
       // Bell-manifold coherence disk + fidelity ring
       const rad = Math.min(splitX * 0.34, cssH * 0.36);

@@ -367,7 +367,7 @@ export const STAGE0_LRAT_PRESETS = Object.freeze([
     isMutant: false,
     expectedOk: true,
     summary:
-      'Canonical 6-obligation, 7-clause Stage-0 RV64IM VCG refutation CNF (19 B packed LEB128) paired with the 1-step 11 B binary LRAT proof embedded in the 270 B VMP1 .pcbm bundle.',
+      'Canonical 6-obligation, 7-clause Stage-0 RV64IM VCG refutation CNF (19 B packed LEB128) paired with the 1-step 11 B binary LRAT proof embedded in the VMP1 .pcbm bundle.',
     containerCnf: STAGE0_VCG_CNF,
     steps: Object.freeze([Object.freeze({ kind: 'add', id: 8, lits: [], hints: [1, 2, 3, 4, 5, 6, 7] })]),
   }),
@@ -1073,6 +1073,36 @@ function formatLayerMask(mask) {
   return layers.length ? layers.join('·') : `0x${(mask >>> 0).toString(16)}`;
 }
 
+const fmtInt = (n) => n.toLocaleString('en-US');
+const fmtMillions = (n) => `${(n / 1e6).toFixed(2)}M`;
+const smtAgreement = (metal) => `${fmtInt(metal.smtTotal - metal.smtDisagreements)}/${fmtInt(metal.smtTotal)}`;
+
+const GATE_PILLS = {
+  pass: ['PASS', 'eng-tier-a', 'eng.status.pass'],
+  active: ['IN-FLIGHT', 'eng-tier-live', 'eng.status.active'],
+  warn: ['PENDING', 'eng-tier-c', 'eng.status.warn'],
+  loading: ['LOADING', 'pill-muted', ''],
+  missing: ['NO DATA', 'eng-tier-fail', ''],
+};
+
+// What stands in for the figures of a status file: undefined while it is loading, null if it could not be read.
+function statusNoteText(figures, path) {
+  return figures === undefined ? `Loading ${path}…` : `${path} could not be read, so none of its figures are shown.`;
+}
+
+function buildStatusPill(figures) {
+  const [text, cls] = GATE_PILLS[figures === undefined ? 'loading' : 'missing'];
+  return el('span', `pill ${cls}`, text);
+}
+
+function buildStatusNote(figures, path) {
+  const text = statusNoteText(figures, path);
+  if (figures === undefined) return el('div', 'eng-hint', text);
+  const box = el('div', 'eng-firewall-box');
+  box.append(el('div', 'eng-err-msg', `${text} Press REFRESH to try again.`));
+  return box;
+}
+
 function buildTrustLegendCard() {
   const card = el('section', 'eng-card');
   const hdr = el('div', 'eng-card-hdr');
@@ -1105,38 +1135,72 @@ function buildTrustLegendCard() {
   return card;
 }
 
+const isText = (value) => typeof value === 'string' && value.trim() !== '';
+const isScore = (value) => /^\d+\/\d+$/.test(value);
+const percent = (ratio) => Number((ratio * 100).toFixed(2));
+
+/** The figures the page shows from /forge-status.json, or null if the file is missing or lacks any of them. */
 export function summarizeSimMemory(forgeStatus) {
-  const sim = forgeStatus && typeof forgeStatus === 'object' ? forgeStatus.sim_memory : null;
-  if (!sim || typeof sim !== 'object') return null;
-  const bo = sim.latest_bakeoff || {};
-  const xisa = sim.cross_isa_transfer || {};
-  const w3 = sim.wave3_upgrades || {};
-  return {
-    trustTier: TRUST_TIERS.CLASS_C_EMPIRICAL,
-    kernelAuthority: Number(sim.kernel_authority ?? 0),
-    forgeSchema: String(sim.forge_sim_schema || 'physproof-forge-sim/v1'),
-    systemSchema: String(sim.system_sim_schema || 'physproof-system-sim/v1'),
-    modelFloor: String(sim.model_floor || 'Gemini Neon'),
-    mutantsKilled: Number(sim.guard_mutants_killed ?? forgeStatus?.counts?.guard_mutants_defined ?? 0),
-    evolveBaseline: String(bo.evolve_baseline || '2/12'),
-    evolvePruned: String(bo.evolve_rule9_pruned || '12/12'),
-    heldoutBaseline: String(bo.heldout_baseline || '1/12'),
-    heldoutPruned: String(bo.heldout_rule9_pruned || '8/12'),
-    heldoutDelta: String(bo.heldout_delta || '+7'),
-    rule9ReductionPct: Number(bo.rule9_probe_reduction_pct ?? 80.95),
-    sleanMedianMs: Number(bo.slean_median_ms ?? 9.21),
-    cuConsumed: Number(bo.cu_consumed ?? 0.00967),
-    falseGreens: Number(bo.stock_lean_false_greens ?? 0),
-    ledgerSha: String(bo.sim_ledger_sha256 || ''),
-    xisaChurnPct: Number(((xisa.repair_churn_ratio ?? 0.1765) * 100).toFixed(2)),
-    xisaMutants: String(xisa.mutant_retention || '23/23'),
-    xisaWasmDelta: Number(xisa.wasm_bytes_delta ?? 0),
-    alphaCanary: w3.alpha_blindness_canary || null,
-    auditDistiller: w3.audit_distiller || null,
-    frontierBurndown: w3.frontier_burndown || null,
-    simBridge: w3.sim_bridge || null,
-    nanodaFastpath: w3.nanoda_fastpath || null,
+  if (forgeStatus?.schema !== 'ppl-forge-status-v1') return null;
+  const { counts = {}, sim_memory: sim = {} } = forgeStatus;
+  const bakeoff = sim.latest_bakeoff ?? {};
+  const transfer = sim.cross_isa_transfer ?? {};
+  const {
+    audit_distiller: audit = {},
+    frontier_burndown: frontier = {},
+    sim_bridge: bridge = {},
+    alpha_blindness_canary: canary = {},
+    nanoda_fastpath: fastpath = {},
+  } = sim.wave3_upgrades ?? {};
+
+  const numbers = {
+    kernelAuthority: sim.kernel_authority,
+    mutantsKilled: sim.guard_mutants_killed,
+    mutantsTotal: counts.guard_mutants_defined,
+    testCases: counts.test_cases,
+    rule9ReductionPct: bakeoff.rule9_probe_reduction_pct,
+    sleanMedianMs: bakeoff.slean_median_ms,
+    cuConsumed: bakeoff.cu_consumed,
+    falseGreens: bakeoff.stock_lean_false_greens,
+    churnRatio: transfer.repair_churn_ratio,
+    churnCap: transfer.repair_churn_cap,
+    wasmDelta: transfer.wasm_bytes_delta,
+    auditCatches: audit.distilled_count,
+    auditCovered: audit.covered_count,
+    auditOpenGaps: audit.open_gap_count,
+    frontierTotal: frontier.total_frontier_count,
+    frontierSorries: frontier.open_sorry_count,
+    frontierAxioms: frontier.live_axiom_count,
+    frontierProtected: frontier.protected_permanent_count,
+    skeletonsToForge: bridge.system_to_forge_skeletons,
+    skeletonsToSystem: bridge.forge_to_system_skeletons,
+    fastpathDecls: fastpath.decls_checked,
+    fastpathAxioms: fastpath.axioms?.length,
   };
+  const scores = {
+    evolveBaseline: bakeoff.evolve_baseline,
+    evolvePruned: bakeoff.evolve_rule9_pruned,
+    heldoutBaseline: bakeoff.heldout_baseline,
+    heldoutPruned: bakeoff.heldout_rule9_pruned,
+    transferMutants: transfer.mutant_retention,
+    canaryParity: canary.structural_parity,
+  };
+  const texts = {
+    forgeSchema: sim.forge_sim_schema,
+    systemSchema: sim.system_sim_schema,
+    modelFloor: sim.model_floor,
+    heliumException: sim.helium_exception,
+    heldoutDelta: bakeoff.heldout_delta,
+    canarySolved: canary.live_alpha_solved,
+  };
+  const complete =
+    Object.values(numbers).every(Number.isFinite) &&
+    Object.values(scores).every(isScore) &&
+    Object.values(texts).every(isText) &&
+    typeof fastpath.verify_ready === 'boolean';
+  return complete
+    ? { trustTier: TRUST_TIERS.CLASS_C_EMPIRICAL, ...numbers, ...scores, ...texts, fastpathReady: fastpath.verify_ready }
+    : null;
 }
 
 export async function mountEngineObservatory(rootEl, opts = {}) {
@@ -1149,8 +1213,6 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     parsed: null,
     chainStatus: null,
     attestation: null,
-    archiveManifest: null,
-    inFlightRuns: [],
     tierFilter: 'all',
     selectedCellId: null,
     selectedEpochId: null,
@@ -1169,10 +1231,11 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     lratWasm: null,
     lratWasmStatus: 'loading', // 'loading' | 'ready' | 'unavailable'
     lratWasmBytes: 0,
-    metalStatus: null,
-    metalStatusSource: 'seed',
-    forgeStatus: null,
-    forgeStatusSource: 'seed',
+    // Read by loadStatusFiles. undefined: still loading, null: could not be read.
+    archive: undefined, // /?log=archive
+    inFlightRuns: undefined, // the runs in /?log=builds
+    metal: undefined, // the figures of /metal-status.json
+    sim: undefined, // the figures of /forge-status.json
     liveWsStatus: 'connecting', // 'connecting' | 'live' | 'standby'
     livePulses: [], // newest-first { ts, module, text, kind }
   };
@@ -1310,38 +1373,38 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
   }
 
   function buildLiveGateStepperCard() {
-    const ms = state.metalStatus;
-    const hasActiveRun = state.inFlightRuns.some((r) => String(r.status || '').toLowerCase() === 'running');
+    const { metal } = state;
+    const hasActiveRun = (state.inFlightRuns ?? []).some((r) => String(r.status || '').toLowerCase() === 'running');
     const r2Attested = state.sourceMode === 'r2' && Boolean(state.chainStatus?.ok);
-    const gates = ms?.gates || {};
-    const gStat = (g, fallback = 'pass') => (typeof g === 'string' ? g : g?.status || fallback);
-    const gDesc = (g, fallback) => (typeof g === 'object' && g?.detail ? g.detail : fallback);
-    const a64Isa = Array.isArray(ms?.isas) ? ms.isas.find((x) => x.id === 'aarch64') : null;
-    const rv64Isa = Array.isArray(ms?.isas) ? ms.isas.find((x) => x.id === 'rv64gc') : null;
+    const gate = (id) => metal?.gates[id] ?? (metal === undefined ? 'loading' : 'missing');
+    const fromFile = (text) => (metal ? text() : statusNoteText(metal, '/metal-status.json'));
     const stepDefs = [
       {
         num: '01 · BUILD',
         tip: 'eng.gate.01',
-        status: hasActiveRun ? 'active' : gStat(gates.build, 'pass'),
-        desc: gDesc(gates.build, `${ms?.crate_count || 15} zero-dep crates · RV64GC E1 (${rv64Isa?.rom_bytes != null ? `${rv64Isa.rom_bytes.toLocaleString()} B` : 'unmeasured'}) · AArch64 E0 (${a64Isa?.rom_bytes != null ? `${a64Isa.rom_bytes.toLocaleString()} B` : 'unmeasured'})`),
+        status: hasActiveRun ? 'active' : gate('build'),
+        desc: fromFile(() => {
+          const { rv64gc, aarch64 } = metal.isas;
+          return `${metal.crates} zero-dep crates · RV64GC ${rv64gc.stratum} (${rv64gc.rom}) · AArch64 ${aarch64.stratum} (${aarch64.rom})`;
+        }),
       },
       {
         num: '02 · VCG / FUZZ',
         tip: 'eng.gate.02',
-        status: gStat(gates.vcg_fuzz, 'pass'),
-        desc: gDesc(gates.vcg_fuzz, '10,000/10,000 QF_ABV vs Z3 5.5.0 · 30k Trace2FSM walks (0 mismatches)'),
+        status: gate('vcg_fuzz'),
+        desc: fromFile(() => `${smtAgreement(metal)} QF_ABV vs Z3 5.5.0 · ${fmtInt(metal.walks)} Trace2FSM walks (${fmtInt(metal.walkMismatches)} mismatches)`),
       },
       {
         num: '03 · LRAT GATE',
         tip: 'eng.gate.03',
-        status: gStat(gates.lrat, 'pass'),
-        desc: gDesc(gates.lrat, '3,754/3,754 LRAT (61.1M steps) + VMP1 19 B CNF / 11 B LRAT + stage0_lrat.wasm'),
+        status: gate('lrat'),
+        desc: fromFile(() => `${fmtInt(metal.lratProofs)} LRAT proofs (${fmtMillions(metal.lratSteps)} steps) + VMP1 19 B CNF / 11 B LRAT + stage0_lrat.wasm`),
       },
       {
         num: '04 · LEAN / NANODA',
         tip: 'eng.gate.04',
-        status: gStat(gates.lean_nanoda, 'pass'),
-        desc: gDesc(gates.lean_nanoda, 'Pure CIC₀ Proof #103 (PhysProofSoC.Lrat0, 0 axioms, 69.8 ms Wasm · wire-codec fixtures)'),
+        status: gate('lean_nanoda'),
+        desc: fromFile(() => `Pure CIC₀ Proof #103 (PhysProofSoC.Lrat0, ${metal.lratAxioms} axioms · wire-codec fixtures)`),
       },
       {
         num: '05 · ED25519 ATTEST',
@@ -1349,7 +1412,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         status: r2Attested ? 'pass' : (state.sourceMode === 'loading' ? 'active' : 'warn'),
         desc: r2Attested
           ? `R2 /engine.bin verified (${state.parsed.header.episodeCount} EP · CRC32 0x${state.parsed.header.crc32Hex})`
-          : gDesc(gates.attest, 'Awaiting air-gapped Ed25519 /engine.bin attestation'),
+          : 'Awaiting air-gapped Ed25519 /engine.bin attestation',
       },
     ];
 
@@ -1367,21 +1430,19 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
 
     const stepper = el('div', 'eng-stepper');
     for (const s of stepDefs) {
-      const box = el('div', `eng-step is-${s.status === 'pass' ? 'pass' : s.status === 'active' ? 'active' : 'warn'}`, null, s.tip);
+      const box = el('div', `eng-step is-${s.status === 'pass' || s.status === 'active' ? s.status : 'warn'}`, null, s.tip);
       const top = el('div', 'eng-step-top');
-      const pillCls = s.status === 'pass' ? 'pill eng-tier-a' : s.status === 'active' ? 'pill eng-tier-live' : 'pill eng-tier-c';
-      const pillTxt = s.status === 'pass' ? 'PASS' : s.status === 'active' ? 'IN-FLIGHT' : 'PENDING';
-      const pillTip = s.status === 'pass' ? 'eng.status.pass' : s.status === 'active' ? 'eng.status.active' : 'eng.status.warn';
-      top.append(el('span', 'eng-step-num', s.num), el('span', pillCls, pillTxt, pillTip));
+      const [pillTxt, pillCls, pillTip] = GATE_PILLS[s.status] ?? [s.status.toUpperCase(), 'eng-tier-fail', ''];
+      top.append(el('span', 'eng-step-num', s.num), el('span', `pill ${pillCls}`, pillTxt, pillTip));
       box.append(top, el('div', 'eng-step-desc', s.desc));
       stepper.append(box);
     }
     card.append(stepper);
 
-    if (state.livePulses.length || state.inFlightRuns.length) {
+    if (state.livePulses.length || state.inFlightRuns?.length) {
       const pulseHdr = el('div', 'eng-sub-hdr', 'UNVERIFIED IN-FLIGHT STREAM · room=engine (STRICTLY QUARANTINED FROM CLASS A)', 'eng.pulse.hdr');
       const feed = el('div', 'eng-pulse-feed eng-b-l');
-      for (const r of state.inFlightRuns.slice(0, 4)) {
+      for (const r of (state.inFlightRuns ?? []).slice(0, 4)) {
         const row = el('div', 'eng-pulse-row');
         row.append(
           el('span', 'pill eng-tier-live', String(r.status || 'IN-FLIGHT').toUpperCase(), 'eng.status.active'),
@@ -1411,23 +1472,14 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
   }
 
   function buildVerifiedMetalProgressCard() {
-    const ms = state.metalStatus;
-    const crateCount = ms?.crate_count || 15;
-    const shaShort = String(ms?.commit_sha || '5c3a885').slice(0, 8);
-    const rv64Pcbm = ms?.metrics?.rv64_pcbm_bytes || 270;
-    const a64Pcbm = ms?.metrics?.aarch64_pcbm_bytes || 278;
-    const x86Pcbm = ms?.metrics?.x86_64_pcbm_bytes || 454;
-    const smtTotal = (ms?.metrics?.smt_fuzz_total || 100000).toLocaleString();
-    const smtLrat = (ms?.metrics?.smt_lrat_verified || 53144).toLocaleString();
-    const t2fWalks = (ms?.metrics?.trace2fsm_walks || 100000).toLocaleString();
-    const t2fSteps = (ms?.metrics?.trace2fsm_steps || 1743878).toLocaleString();
-    const srcPill = state.metalStatusSource === 'r2' ? 'R2 LIVE' : 'LIVE FEED';
-
+    const { metal } = state;
     const card = el('section', 'eng-card');
     const hdr = el('div', 'eng-card-hdr');
     hdr.append(
       el('span', 'eng-card-title', 'BARE-METAL COMMERCIAL SILICON (physproof-system/metal) · STAGE-0, METAL-SMT & RV64GC TV', 'eng.metal.hdr'),
-      el('span', 'pill eng-tier-a', `${crateCount} ZERO-DEP CRATES · RV64GC E1 + E0 PROTOTYPES · ${srcPill}`, 'eng.metal.pill')
+      metal
+        ? el('span', 'pill eng-tier-a', `${metal.crates} ZERO-DEP CRATES · RV64GC E1 + E0 PROTOTYPES · ${metal.live ? 'R2 LIVE' : 'RELEASED COPY'}`, 'eng.metal.pill')
+        : buildStatusPill(metal)
     );
     card.append(hdr);
 
@@ -1435,15 +1487,34 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       el(
         'div',
         'eng-card-sub',
-        `Consolidated bare-metal commercial silicon subsystem inside physproof-system/metal/ (${shaShort}) — 4-way mechanical TCB topology bridged into PhysProof via Pure-CIC₀ Proofs #103 (PhysProofSoC.Lrat0) & #109 (Stage0LratValidation, 0 axioms). Interactive metal-smt.wasm & metal-trace.wasm labs live in the #soc SILICON tab.`
+        `Consolidated bare-metal commercial silicon subsystem inside physproof-system/metal/${metal ? ` (${metal.commit})` : ''} — 4-way mechanical TCB topology bridged into PhysProof via Pure-CIC₀ Proofs #103 (PhysProofSoC.Lrat0) & #109 (Stage0LratValidation). Interactive metal-smt.wasm & metal-trace.wasm labs live in the #soc SILICON tab.`
       )
     );
+    if (metal) appendMetalFigures(card, metal);
+    else card.append(buildStatusNote(metal, '/metal-status.json'));
 
+    const footerBtns = el('div', 'eng-btn-row');
+    footerBtns.append(
+      makeBtn('VERIFY #103 LRAT0', 'btn btn-xs btn-verify', () => opts.onVerifyProof?.('soc_lrat0_stage0_cic0')),
+      makeBtn('VERIFY #109 RV64 TV', 'btn btn-xs btn-verify', () => opts.onVerifyProof?.('stage0_lrat_rv64_cic0')),
+      makeBtn('CNL-BC75 CONSOLIDATION', 'btn btn-xs', () => opts.onOpenSource?.('docs/council/CNL-20261220-BC75_verified_metal_consolidation.md', { repo: 'system', title: 'CNL-20261220-BC75 Consolidation Council' }), 'eng.btn.receipt'),
+      makeBtn('DR-1C48 SYNTHESIS', 'btn btn-xs', () => opts.onOpenSource?.('docs/research/DR-20261220-1C48_verified_metal_physproof_synthesis.md', { repo: 'system', title: 'DR-20261220-1C48 Verified Metal Synthesis' }), 'eng.btn.receipt'),
+      makeBtn('Stage0LratValidation.lean', 'btn btn-xs', () => opts.onOpenSource?.('os/PhysProofOS/Stage0LratValidation.lean', { repo: 'system', title: 'PhysProofOS.Stage0LratValidation' }), 'eng.btn.source'),
+      ...(metal ? buildMetalReceiptButtons(metal) : []),
+      makeBtn('OPEN #SOC BARE-METAL LAB →', 'btn btn-xs btn-verify', () => { location.hash = '#soc'; }, 'eng.link.metal'),
+      makeExtLink('PHYSPROOF-SYSTEM/METAL ↗', 'https://github.com/mischa-thisness/physproof-system/tree/main/metal', 'btn btn-xs', 'eng.link.metal_gh')
+    );
+    card.append(footerBtns);
+    return card;
+  }
+
+  function appendMetalFigures(card, metal) {
+    const { rv64gc, aarch64, x86_64: x86 } = metal.isas;
     const kv = el('div', 'eng-kv-grid');
     addKv(
       kv,
       'STAGE-0 MATURITY STRATA (CNL-20261220-BC75)',
-      `RV64GC E1 locked PMP on QEMU virt (${rv64Pcbm} B); AArch64 E0 MMU-off UART stub (${a64Pcbm} B) & x86-64 E0 Ring-0 interpreter (${x86Pcbm} B) — experimental non-TCB`,
+      `RV64GC ${rv64gc.stratum} locked PMP on QEMU virt (${rv64gc.pcbmBytes} B); AArch64 ${aarch64.stratum} MMU-off UART stub (${aarch64.pcbmBytes} B) & x86-64 ${x86.stratum} Ring-0 interpreter (${x86.pcbmBytes} B) — experimental non-TCB`,
       'eng-b-a',
       'eng.kv.tri_isa'
     );
@@ -1457,14 +1528,14 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     addKv(
       kv,
       'METAL-SMT & INTERLEAVED BBC (U3 SCALE)',
-      `${smtTotal}/${smtTotal} QF_ABV vs Z3 5.5.0 (0 dis, ${smtLrat} LRAT · 6.55M steps) + 1,000,000 3-ISA CDCL checks · ${t2fWalks} BBC L* walks (0/${t2fSteps} mismatches, 4/4 device mutants)`,
+      `${smtAgreement(metal)} QF_ABV vs Z3 5.5.0 (${fmtInt(metal.smtDisagreements)} dis, ${fmtInt(metal.lratProofs)} LRAT · ${fmtMillions(metal.lratSteps)} steps) · ${fmtInt(metal.walks)} BBC L* walks (${fmtInt(metal.walkMismatches)}/${fmtInt(metal.walkSteps)} mismatches)`,
       'eng-b-a',
       'eng.kv.smt_bbc'
     );
     addKv(
       kv,
       'PURE-CIC₀ KERNEL SPINE (#103 & #109)',
-      'PhysProofSoC.Lrat0 (#103, 69.8 ms) + Stage0LratValidation (#109, rustc 1.100.1 RV64GC 35-insn 0-branch TV, 368.4 ms, 0 axioms) + CartPole4DCert (#104) & 7/7 E4 (#105–#108) live on R2',
+      'PhysProofSoC.Lrat0 (#103) + Stage0LratValidation (#109, rustc 1.100.1 RV64GC translation validation) + CartPole4DCert (#104) & 7/7 E4 (#105–#108) live on R2',
       'eng-b-a',
       'eng.kv.cic0_spine'
     );
@@ -1484,7 +1555,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       {
         name: 'PhysProofSoC.Lrat0 (#103)',
         tier: TRUST_TIERS.CLASS_A_KERNEL,
-        target: 'Lean v4.37.0 · Pure CIC₀ · 289 decls · 69.8 ms Wasm',
+        target: `Lean v4.37.0 · Pure CIC₀ · ${metal.metric['lrat0-lean']}`,
         detail:
           'Zero-axiom universal soundness of verifyLrat0 & verifyStage0VcgLrat0 (0 propext, 0 Choice, 0 Quot, 0 opaque), concrete 7-clause Stage-0 witness, and 4/4 constructively killed mutants L1..L4.',
         actions: [
@@ -1495,7 +1566,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       {
         name: 'stage0-lrat-check (vmp.rs)',
         tier: TRUST_TIERS.CLASS_A_KERNEL,
-        target: '#![no_std] · #![forbid(unsafe_code)] · 392 core LoC',
+        target: `#![no_std] · #![forbid(unsafe_code)] · ${metal.metric['stage0-lrat-check']}`,
         detail:
           'Zero-heap O(|P|) linear-time RUP + Add/Delete LRAT proof verifier & VMP1 clause-binding gate (verify_vmp_container_against_vcg_cnf) deterministically rejecting forged dummy CNFs.',
         actions: [
@@ -1505,7 +1576,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       {
         name: 'vm-isa-rv64 + vm-stage0 (E1 TCB)',
         tier: TRUST_TIERS.CLASS_A_KERNEL,
-        target: 'riscv64gc-unknown-none-elf · 14,524 B · 270 B .pcbm',
+        target: `riscv64gc-unknown-none-elf · ${metal.metric['rv64-stage0']}`,
         detail:
           'Real 32-bit RV64IM decoder/encoder, 8-entry locked NAPOT PMP (L=1 W^X), PR-0b VCG fixes (CFG joins, signed Lb, full-width BLTU loops, strict cap_flags, UNIMP trap-fill), and live QEMU virt CI boot.',
         actions: [
@@ -1516,7 +1587,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       {
         name: 'vm-isa-aarch64 + vm-stage0-aarch64 (E0)',
         tier: TRUST_TIERS.CLASS_C_EMPIRICAL,
-        target: '#![no_std] A64 · 19,524 B ROM · 278 B .pcbm · E0 Non-TCB',
+        target: `#![no_std] A64 · ${metal.metric['aarch64-stage0']} Non-TCB`,
         detail:
           'E0 prototype_unisolated: A64 decoder/encoder + MMU-off EL2 -> EL0 flat UART stub on QEMU virt (no hardware Stage-2/DART/SMMUv3 yet; quarantined in metal/experimental/ per CNL-20261220-BC75).',
         actions: [
@@ -1527,7 +1598,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       {
         name: 'vm-isa-x86_64 + vm-stage0-x86_64 (E0)',
         tier: TRUST_TIERS.CLASS_C_EMPIRICAL,
-        target: '#![no_std] x86_64 · 23,340 B ROM · 454 B .pcbm · E0 Non-TCB',
+        target: `#![no_std] x86_64 · ${metal.metric['x86_64-stage0']} Non-TCB`,
         detail:
           'E0 prototype_unisolated: Intel SDM subset decoder + PVH Ring-0 Rust X86_64Core software interpreter over .bss GUEST_RAM on QEMU q35 (no hardware VMX/EPT/VT-d; quarantined in metal/experimental/).',
         actions: [
@@ -1536,11 +1607,11 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         ],
       },
       {
-        name: 'metal-smt (Untrusted Synth · 100k Z3)',
+        name: 'metal-smt (Untrusted Synth)',
         tier: TRUST_TIERS.CLASS_C_EMPIRICAL,
-        target: 'Zero-dep Rust · Non-TCB · 100,000/100,000 vs Z3 5.5.0',
+        target: `Zero-dep Rust · Non-TCB · ${metal.metric['metal-smt']}`,
         detail:
-          'Untrusted synthesizer outside TCB in metal/synth/: 100,000/100,000 QF_ABV differential tests vs Z3 5.5.0 (0 dis, 53,144 UNSAT LRAT propositional proofs; AIG/array lowering uncertified).',
+          'Untrusted synthesizer outside TCB in metal/synth/: QF_ABV differential tests vs Z3 5.5.0, with LRAT propositional proofs of the UNSAT answers (AIG/array lowering uncertified).',
         actions: [
           makeBtn('metal-smt', 'btn btn-xs', () => opts.onOpenSource?.('metal/synth/metal-smt/src/lib.rs', { repo: 'system', title: 'metal/synth/metal-smt/src/lib.rs' }), 'eng.btn.source'),
           makeBtn('TRUST.md', 'btn btn-xs', () => opts.onOpenSource?.('TRUST.md', { repo: 'system', title: 'physproof-system TRUST.md' }), 'eng.btn.receipt'),
@@ -1549,7 +1620,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       {
         name: 'vm-trace-learn (Untrusted Synth · Active L*)',
         tier: TRUST_TIERS.CLASS_C_EMPIRICAL,
-        target: 'HCD1 · Non-TCB · 1.31M qtest ops · 0 mismatches',
+        target: `HCD1 · Non-TCB · ${metal.metric.trace2fsm}`,
         detail:
           'Untrusted synthesizer outside TCB in metal/synth/: Active L* + Interleaved BBC over 5 QEMU qtest devices (software Stage0GuardMode latches; offline m1n1 trace parser).',
         actions: [
@@ -1559,7 +1630,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       {
         name: 'vm-integration + #soc Metal Wasm Cores',
         tier: TRUST_TIERS.CLASS_C_EMPIRICAL,
-        target: '11 integration tests · metal-smt.wasm + metal-trace.wasm (10.7 KiB Br-11)',
+        target: `Integration tests · ${metal.metric['wasm-cores']}`,
         detail:
           'Cross-crate integration pipeline (RV64GC E1 QEMU PMP boot + E0 prototypes) and lazy in-browser metal-smt.wasm + metal-trace.wasm workbench integrated directly in the #soc SILICON tab.',
         actions: [
@@ -1589,43 +1660,31 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     tbl.append(thead, tbody);
     wrap.append(tbl);
     card.append(wrap);
+  }
 
-    const metalReceiptSpec = () => ({
+  function buildMetalReceiptButtons(metal) {
+    const spec = () => ({
       tier: 'class_a',
-      badge: `PHYSPROOF METAL · ${crateCount} CRATES · RV64 E1`,
-      title: `PhysProof Bare-Metal Stage-0 + Pure-CIC_0 Lrat0 (${shaShort})`,
-      subtitle: 'RV64GC E1 Locked PMP (270 B .pcbm) · AArch64/x86-64 E0 Prototypes · 0 External Deps',
+      badge: `PHYSPROOF METAL · ${metal.crates} CRATES · RV64 ${metal.isas.rv64gc.stratum}`,
+      title: `PhysProof Bare-Metal Stage-0 + Pure-CIC_0 Lrat0 (${metal.commit})`,
+      subtitle: `RV64GC E1 Locked PMP (${metal.isas.rv64gc.pcbmBytes} B .pcbm) · AArch64/x86-64 E0 Prototypes`,
       rows: [
-        ['STAGE-0 STRATA', `RV64GC E1 ${rv64Pcbm} B .pcbm · AArch64/x86-64 E0`],
-        ['METAL-SMT (NON-TCB)', `${smtTotal}/${smtTotal} QF_ABV vs Z3 (${smtLrat} LRAT)`],
-        ['TRACE2FSM L*', `${t2fWalks} walks / ${t2fSteps} steps (0 mismatches)`],
-        ['PURE-CIC_0 #103', 'PhysProofSoC.Lrat0 · 0 axioms · wire-codec fixtures'],
+        ['STAGE-0 STRATA', `RV64GC E1 ${metal.isas.rv64gc.pcbmBytes} B .pcbm · AArch64/x86-64 E0`],
+        ['METAL-SMT (NON-TCB)', `${smtAgreement(metal)} QF_ABV vs Z3 (${fmtInt(metal.lratProofs)} LRAT)`],
+        ['TRACE2FSM L*', `${fmtInt(metal.walks)} walks / ${fmtInt(metal.walkSteps)} steps (${fmtInt(metal.walkMismatches)} mismatches)`],
+        ['PURE-CIC_0 #103', `PhysProofSoC.Lrat0 · ${metal.lratAxioms} axioms · wire-codec fixtures`],
       ],
-      footer: `mischa-thisness/physproof-system/metal@${shaShort} · CNL-20261220-BC75`,
+      footer: `mischa-thisness/physproof-system/metal@${metal.commit} · CNL-20261220-BC75`,
       url: 'https://physproof.thisness.us/#soc',
-      filename: `physproof-metal-receipt-${shaShort}`,
+      filename: `physproof-metal-receipt-${metal.commit}`,
     });
-    const metalSvgBtn = makeBtn('COPY RECEIPT SVG', 'btn btn-xs', () => {
-      loadReceiptCardMod().then((m) => m.copyReceiptSvg(metalReceiptSpec(), metalSvgBtn)).catch(() => {});
+    const svgBtn = makeBtn('COPY RECEIPT SVG', 'btn btn-xs', () => {
+      loadReceiptCardMod().then((m) => m.copyReceiptSvg(spec(), svgBtn)).catch(() => {});
     }, 'receipt.copy_svg');
-    const metalMdBtn = makeBtn('COPY MD', 'btn btn-xs', () => {
-      loadReceiptCardMod().then((m) => m.copyReceiptMarkdown(metalReceiptSpec(), metalMdBtn)).catch(() => {});
+    const mdBtn = makeBtn('COPY MD', 'btn btn-xs', () => {
+      loadReceiptCardMod().then((m) => m.copyReceiptMarkdown(spec(), mdBtn)).catch(() => {});
     }, 'receipt.copy_md');
-
-    const footerBtns = el('div', 'eng-btn-row');
-    footerBtns.append(
-      makeBtn('VERIFY #103 LRAT0 (69.8 ms)', 'btn btn-xs btn-verify', () => opts.onVerifyProof?.('soc_lrat0_stage0_cic0')),
-      makeBtn('VERIFY #109 RV64 TV (368 ms)', 'btn btn-xs btn-verify', () => opts.onVerifyProof?.('stage0_lrat_rv64_cic0')),
-      makeBtn('CNL-BC75 CONSOLIDATION', 'btn btn-xs', () => opts.onOpenSource?.('docs/council/CNL-20261220-BC75_verified_metal_consolidation.md', { repo: 'system', title: 'CNL-20261220-BC75 Consolidation Council' }), 'eng.btn.receipt'),
-      makeBtn('DR-1C48 SYNTHESIS', 'btn btn-xs', () => opts.onOpenSource?.('docs/research/DR-20261220-1C48_verified_metal_physproof_synthesis.md', { repo: 'system', title: 'DR-20261220-1C48 Verified Metal Synthesis' }), 'eng.btn.receipt'),
-      makeBtn('Stage0LratValidation.lean', 'btn btn-xs', () => opts.onOpenSource?.('os/PhysProofOS/Stage0LratValidation.lean', { repo: 'system', title: 'PhysProofOS.Stage0LratValidation' }), 'eng.btn.source'),
-      metalSvgBtn,
-      metalMdBtn,
-      makeBtn('OPEN #SOC BARE-METAL LAB →', 'btn btn-xs btn-verify', () => { location.hash = '#soc'; }, 'eng.link.metal'),
-      makeExtLink('PHYSPROOF-SYSTEM/METAL ↗', 'https://github.com/mischa-thisness/physproof-system/tree/main/metal', 'btn btn-xs', 'eng.link.metal_gh')
-    );
-    card.append(footerBtns);
-    return card;
+    return [svgBtn, mdBtn];
   }
 
   function buildProvedFunctionWorkbenchCard() {
@@ -1707,7 +1766,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     const hdr = el('div', 'eng-card-hdr');
     hdr.append(
       el('span', 'eng-card-title', 'PROVED FUNCTION WORKBENCH · PhysProofSoC.Lrat0 (PURE CIC₀ · PROOF #103 · 3-ISA + RUST WASM)', 'eng.wb.hdr'),
-      el('span', 'pill eng-tier-a', '0 AXIOMS · 0 QUOT · 0 OPAQUE · 6/6 TRI-ISA MUTANTS KILLED', 'badge.pure_cic0')
+      el('span', 'pill eng-tier-a', `0 AXIOMS · 0 QUOT · 0 OPAQUE${state.metal ? ` · ${state.metal.wireMutantsKilled} WIRE MUTANTS KILLED` : ''}`, 'badge.pure_cic0')
     );
     card.append(hdr);
 
@@ -1751,23 +1810,24 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     card.append(sigGrid);
 
     // 2. 3-ISA Switcher + Interactive Preset Selector + Chaos Bit-Flip Bar
+    const pcbm = (id, unit = 'B .pcbm') => (state.metal ? ` (${state.metal.isas[id].pcbmBytes} ${unit})` : '');
     const isaRow = el('div', 'eng-isa-row');
     const isaBar = el('div', 'eng-btn-row');
     isaBar.append(
       makeBtn(
-        'ISA: RV64GC M-MODE (270 B .pcbm)',
+        `ISA: RV64GC M-MODE${pcbm('rv64gc')}`,
         `btn btn-xs eng-preset-btn${state.lratIsa === 'rv64gc' ? ' is-active' : ''}`,
         () => { state.lratIsa = 'rv64gc'; render(); },
         'eng.isa.rv64'
       ),
       makeBtn(
-        'ISA: AARCH64 E0 PROTOTYPE (278 B .pcbm)',
+        `ISA: AARCH64 E0 PROTOTYPE${pcbm('aarch64')}`,
         `btn btn-xs eng-preset-btn${isA64 ? ' is-active' : ''}`,
         () => { state.lratIsa = 'aarch64'; render(); },
         'eng.isa.aarch64'
       ),
       makeBtn(
-        'ISA: X86-64 E0 PROTOTYPE (454 B .pcbm)',
+        `ISA: X86-64 E0 PROTOTYPE${pcbm('x86_64')}`,
         `btn btn-xs eng-preset-btn${isX86 ? ' is-active' : ''}`,
         () => { state.lratIsa = 'x86_64'; render(); },
         'eng.isa.x86_64'
@@ -2039,11 +2099,11 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       tier: 'cic0',
       badge: 'PROOF #103 · PURE CIC_0 · 0 AXIOMS · 3 ISAs',
       title: 'PhysProofSoC.Lrat0 · 3-ISA Stage-0 VCG+LRAT Gate',
-      subtitle: 'Universal UNSAT soundness & VMP1 clause-binding gate across RV64GC (270 B), AArch64 EL2 (278 B) & x86-64 VMX (454 B)',
+      subtitle: `Universal UNSAT soundness & VMP1 clause-binding gate across RV64GC${pcbm('rv64gc', 'B')}, AArch64 EL2${pcbm('aarch64', 'B')} & x86-64 VMX${pcbm('x86_64', 'B')}`,
       rows: [
         ['KERNEL AUDIT', '0 axioms · 0 Quot · 0 opaque · nanoda_lib 0.4.33'],
-        ['TRI-ISA PARITY', 'triIsaStage0VcgCnf_eq : ⟨rfl, rfl⟩ · 6/6 mutants'],
-        ['BROWSER WASM', wasmRes ? `stage0_lrat.wasm ${(state.lratWasmBytes / 1024).toFixed(1)} KiB · ${wasmRes.elapsedUs} µs` : '69.8 ms nanoda_lib Wasm verification'],
+        ['TRI-ISA PARITY', `triIsaStage0VcgCnf_eq : ⟨rfl, rfl⟩${state.metal ? ` · ${state.metal.wireMutantsKilled} mutants killed` : ''}`],
+        ['BROWSER WASM', wasmRes ? `stage0_lrat.wasm ${(state.lratWasmBytes / 1024).toFixed(1)} KiB · ${wasmRes.elapsedUs} µs` : 'stage0_lrat.wasm did not run in this browser'],
         ['CANONICAL WIRE', '19 B LEB128 CNF + 11 B Binary LRAT'],
       ],
       footer: 'physproof-system/silicon/PhysProofSoC/Lrat0.lean',
@@ -2071,7 +2131,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     const fnBtns = el('div', 'eng-btn-row');
     fnBtns.append(
       makeBtn(
-        'VERIFY soc_lrat0_stage0_cic0 IN nanoda_lib WASM (69.8 ms)',
+        'VERIFY soc_lrat0_stage0_cic0 IN nanoda_lib WASM',
         'btn btn-xs btn-verify',
         () => opts.onVerifyProof?.('soc_lrat0_stage0_cic0'),
         '',
@@ -2090,11 +2150,11 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
   function buildSimMemoryCard() {
     const card = el('section', 'eng-card eng-b-c');
     card.id = 'eng-sim-memory-card';
-    const sim = summarizeSimMemory(state.forgeStatus);
+    const { sim } = state;
     const hdr = el('div', 'eng-card-hdr');
     hdr.append(
       el('span', 'eng-card-title', 'SELF-IMPROVEMENT MEMORY (FORGESIM & SYSTEMSIM · ARXIV:2611.18856V2)', ''),
-      el('span', TRUST_TIERS.CLASS_C_EMPIRICAL.badgeClass, 'CLASS C · OPTIMIZER MEMORY · kernel_authority == 0', 'eng.tier.c')
+      el('span', TRUST_TIERS.CLASS_C_EMPIRICAL.badgeClass, `CLASS C · OPTIMIZER MEMORY${sim ? ` · kernel_authority == ${sim.kernelAuthority}` : ''}`, 'eng.tier.c')
     );
     card.append(hdr);
 
@@ -2106,73 +2166,8 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       )
     );
 
-    if (!sim) {
-      card.append(el('div', 'eng-hint', 'Loading /forge-status.json CRSI Self-Improvement Memory telemetry…'));
-      return card;
-    }
-
-    const kv = el('div', 'eng-kv-grid');
-    addKv(
-      kv,
-      'CONSTITUTIONAL MODEL FLOOR & GUARDS',
-      `>= ${sim.modelFloor} (Helium >= 50-mod swarms only) · ${sim.mutantsKilled}/${sim.mutantsKilled} guard mutants killed · 0 deps`,
-      'eng-b-c'
-    );
-    addKv(
-      kv,
-      'COLAB U1 FORGESIM BAKE-OFF (X_EVOLVE -> BLIND X_HELDOUT)',
-      `Evolve ${sim.evolveBaseline} -> ${sim.evolvePruned} (-${sim.rule9ReductionPct}% Rule-9 probes) · Blind ${sim.heldoutBaseline} -> ${sim.heldoutPruned} (${sim.heldoutDelta}, ${sim.falseGreens} false greens, ${sim.sleanMedianMs} ms slean, ${sim.cuConsumed} CU)`,
-      'eng-b-c'
-    );
-    addKv(
-      kv,
-      'CROSS-ISA SYSTEMSIM TRANSFER (RV64IM -> AARCH64 / X86_64)',
-      `${sim.xisaChurnPct}% Gen 2-3 repair churn (<= 40%) · ${sim.xisaMutants} RTL/CMOS/LRAT mutants retained · +${sim.xisaWasmDelta} B Wasm delta`,
-      'eng-b-c'
-    );
-    const alphaTxt = sim.alphaCanary
-      ? `Alpha-Renaming Canary ${sim.alphaCanary.structural_parity || '12/12'} · Live Stock Lean ${sim.alphaCanary.live_alpha_solved || 'pending'}`
-      : 'Rule-9 Subtractive Lock + Alpha-Renaming Blindness Canary armed';
-    const auditTxt = sim.auditDistiller
-      ? `Audit Distiller ${sim.auditDistiller.distilled_count} catches (${sim.auditDistiller.covered_count} covered · ${sim.auditDistiller.open_gap_count} open P8 gaps)`
-      : 'Blind /lean-audit -> P5->P8 Distiller armed';
-    addKv(kv, 'WAVE 3 EPISTEMIC CANARIES & AUDIT DISTILLER', `${alphaTxt} · ${auditTxt}`, 'eng-b-c');
-
-    if (sim.frontierBurndown || sim.simBridge || sim.nanodaFastpath) {
-      const fTxt = sim.frontierBurndown
-        ? `Real Frontier ${sim.frontierBurndown.total_frontier_count} (${sim.frontierBurndown.open_sorry_count} sorry + ${sim.frontierBurndown.live_axiom_count} axioms; ${sim.frontierBurndown.protected_permanent_count}/12 perm protected)`
-        : 'Real Frontier 80 obligations (12/12 perm protected)';
-      const bTxt = sim.simBridge
-        ? `Bridge ${sim.simBridge.system_to_forge_skeletons} sys->forge / ${sim.simBridge.forge_to_system_skeletons} forge->sys CIC₀ seeds`
-        : 'Bidirectional CIC₀ skeleton bridge active';
-      const nTxt = sim.nanodaFastpath
-        ? `nanoda_lib Fast-Path ${sim.nanodaFastpath.verify_ready ? 'READY' : 'PENDING'} (${sim.nanodaFastpath.decls_checked || 0} decls, 0 axioms)`
-        : 'nanoda_lib CIC₀ fast-path armed';
-      addKv(kv, 'FRONTIER BURNDOWN · BRIDGE · NANODA FAST-PATH', `${fTxt} · ${bTxt} · ${nTxt}`, 'eng-b-c');
-    }
-    card.append(kv);
-
-    if (state.vizKit) {
-      const parseNum = (s) => Number(String(s || '0').split('/')[0]) || 0;
-      card.append(
-        state.vizKit.buildBarHistogram({
-          title: 'CLASS C · FORGESIM BAKE-OFF PROGRESSION (X_EVOLVE vs BLIND X_HELDOUT · 0 STOCK FALSE GREENS)',
-          icon: 'engine',
-          subtitle: `Amber Class C optimizer memory (${sim.forgeSchema}) · Rule-9 Prune cut R4 probes ${sim.rule9ReductionPct}%`,
-          badge: `${sim.heldoutDelta} BLIND GAIN`,
-          badgeCls: 'c-sorry',
-          items: [
-            { label: 'EV R0', fullLabel: 'X_evolve Baseline R0', value: parseNum(sim.evolveBaseline), readoutVal: `${sim.evolveBaseline} (64 probes)`, tone: 'sorry' },
-            { label: 'EV R4P', fullLabel: 'X_evolve Rule-9 Pruned (Neon XHigh)', value: parseNum(sim.evolvePruned), readoutVal: `${sim.evolvePruned} (12 probes, -${sim.rule9ReductionPct}%)`, tone: 'sorry' },
-            { label: 'HO R0', fullLabel: 'Blind X_heldout Baseline R0', value: parseNum(sim.heldoutBaseline), readoutVal: `${sim.heldoutBaseline} (68 probes, 0 SIM write)`, tone: 'sorry' },
-            { label: 'HO R4P', fullLabel: 'Blind X_heldout Rule-9 Pruned', value: parseNum(sim.heldoutPruned), readoutVal: `${sim.heldoutPruned} (${sim.heldoutDelta} blind gain, 19 probes)`, tone: 'sorry' },
-          ],
-          height: 112,
-          width: 420,
-          formatVal: (v) => `${v}/12`,
-        })
-      );
-    }
+    if (sim) appendSimFigures(card, sim);
+    else card.append(buildStatusNote(sim, '/forge-status.json'));
 
     const actions = el('div', 'eng-btn-row');
     actions.append(
@@ -2210,20 +2205,95 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     return card;
   }
 
+  function appendSimFigures(card, sim) {
+    const kv = el('div', 'eng-kv-grid');
+    addKv(
+      kv,
+      'CONSTITUTIONAL MODEL FLOOR & GUARDS',
+      `>= ${sim.modelFloor} (Helium only for ${sim.heliumException}) · ${sim.mutantsKilled}/${sim.mutantsTotal} guard mutants killed`,
+      'eng-b-c'
+    );
+    addKv(
+      kv,
+      'COLAB U1 FORGESIM BAKE-OFF (X_EVOLVE -> BLIND X_HELDOUT)',
+      `Evolve ${sim.evolveBaseline} -> ${sim.evolvePruned} (-${sim.rule9ReductionPct}% Rule-9 probes) · Blind ${sim.heldoutBaseline} -> ${sim.heldoutPruned} (${sim.heldoutDelta}, ${sim.falseGreens} false greens, ${sim.sleanMedianMs} ms slean, ${sim.cuConsumed} CU)`,
+      'eng-b-c'
+    );
+    addKv(
+      kv,
+      'CROSS-ISA SYSTEMSIM TRANSFER (RV64IM -> AARCH64 / X86_64)',
+      `${percent(sim.churnRatio)}% Gen 2-3 repair churn (<= ${percent(sim.churnCap)}%) · ${sim.transferMutants} RTL/CMOS/LRAT mutants retained · ${sim.wasmDelta} B Wasm delta`,
+      'eng-b-c'
+    );
+    addKv(
+      kv,
+      'WAVE 3 EPISTEMIC CANARIES & AUDIT DISTILLER',
+      `Alpha-Renaming Canary ${sim.canaryParity} · Live Stock Lean ${sim.canarySolved} · Audit Distiller ${sim.auditCatches} catches (${sim.auditCovered} covered · ${sim.auditOpenGaps} open P8 gaps)`,
+      'eng-b-c'
+    );
+    addKv(
+      kv,
+      'FRONTIER BURNDOWN · BRIDGE · NANODA FAST-PATH',
+      `Real Frontier ${sim.frontierTotal} (${sim.frontierSorries} sorry + ${sim.frontierAxioms} axioms; ${sim.frontierProtected} perm protected) · Bridge ${sim.skeletonsToForge} sys->forge / ${sim.skeletonsToSystem} forge->sys CIC₀ seeds · nanoda_lib Fast-Path ${sim.fastpathReady ? 'READY' : 'PENDING'} (${sim.fastpathDecls} decls, ${sim.fastpathAxioms} axioms)`,
+      'eng-b-c'
+    );
+    card.append(kv);
+
+    if (!state.vizKit) return;
+    const bar = (label, fullLabel, score, note = '') => ({
+      label,
+      fullLabel,
+      value: Number(score.split('/')[0]),
+      readoutVal: `${score}${note}`,
+      tone: 'sorry',
+    });
+    card.append(
+      state.vizKit.buildBarHistogram({
+        title: `CLASS C · FORGESIM BAKE-OFF PROGRESSION (X_EVOLVE vs BLIND X_HELDOUT · ${sim.falseGreens} STOCK FALSE GREENS)`,
+        icon: 'engine',
+        subtitle: `Amber Class C optimizer memory (${sim.forgeSchema}) · Rule-9 Prune cut R4 probes ${sim.rule9ReductionPct}%`,
+        badge: `${sim.heldoutDelta} BLIND GAIN`,
+        badgeCls: 'c-sorry',
+        items: [
+          bar('EV R0', 'X_evolve Baseline R0', sim.evolveBaseline),
+          bar('EV R4P', 'X_evolve Rule-9 Pruned (Neon XHigh)', sim.evolvePruned, ` (-${sim.rule9ReductionPct}% probes)`),
+          bar('HO R0', 'Blind X_heldout Baseline R0', sim.heldoutBaseline),
+          bar('HO R4P', 'Blind X_heldout Rule-9 Pruned', sim.heldoutPruned, ` (${sim.heldoutDelta} blind gain)`),
+        ],
+        height: 112,
+        width: 420,
+      })
+    );
+  }
+
   function buildTriUltraFleetMatrixCard() {
+    const { sim } = state;
+    const mutants = sim && `${sim.mutantsKilled}/${sim.mutantsTotal}`;
     const card = el('section', 'eng-card');
     const hdr = el('div', 'eng-card-hdr');
     hdr.append(
       el('span', 'eng-card-title', 'TRI-ULTRA + PT PROTOPIA FLEET ARBITER & VERIFIED METAL 6-TRACK MATRIX (DR-20261217-28F2)', 'eng.fleet.hdr'),
-      el('span', 'pill eng-tier-a', '3× ULTRA-20X LIVE · 77/77 FORGE GUARD MUTANTS', 'eng.fleet.badge')
+      sim
+        ? el('span', 'pill eng-tier-a', `${mutants} FORGE GUARD MUTANTS`, 'eng.fleet.badge')
+        : buildStatusPill(sim)
     );
     card.append(hdr);
+    card.append(
+      el(
+        'div',
+        'eng-card-sub',
+        'Written record of 17 December 2026, not live data: this page does not update the compute units, the daily caps and the track results below. Only the guard mutants, the test cases and kernel_authority are read from /forge-status.json.'
+      )
+    );
 
     const kv = el('div', 'eng-kv-grid');
     addKv(kv, '3× ULTRA-20X COLAB TREASURY', '9,993.22 CU banked (U1 4,993.6 · U2 2,499.7 · U3 2,500.0) · 0.35 CU burned Lanes 1–3', 'eng-b-a', 'eng.fleet.treasury');
     addKv(kv, 'PT PROTOPIA FAIR-SHARE ARBITER', '165 / 220 CU/d cap (115 PhysProof+Metal · 50 PT Protopia) · 5,500 CU floor', 'eng-b-a', 'eng.fleet.arbiter');
     addKv(kv, 'DUAL-HOST NATIVE EXTREME', '24 GB Blackwell GPU (175W 0xE0) + Apple Silicon High-Power · <2s presence yield', 'eng-b-l', 'eng.fleet.hosts');
-    addKv(kv, 'ZERO-TRUST & BILLING RATCHETS', 'kernel_authority == 0 · 184/184 tests · 77/77 mutants · 103 Wasm proofs · $1.00 GCP cap', 'eng-b-a', 'eng.fleet.ratchets');
+    const forgeText = sim
+      ? `kernel_authority == ${sim.kernelAuthority} · ${sim.testCases} test cases · ${mutants} mutants killed`
+      : statusNoteText(sim, '/forge-status.json');
+    addKv(kv, 'ZERO-TRUST & BILLING RATCHETS', `$1.00 GCP cap · ${forgeText}`, 'eng-b-a', 'eng.fleet.ratchets');
     card.append(kv);
 
     if (state.vizKit) {
@@ -2259,18 +2329,18 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         tier: TRUST_TIERS.CLASS_A_KERNEL,
         pool: 'Local Rust + Lean v4.37.0 (0 CU)',
         scope:
-          'SHIPPED: 3-ISA Stage-0 VCG (RV64GC 270 B, AArch64 278 B, x86_64 454 B) + Pure-CIC₀ Lrat0 (#103, 69.8 ms) + live rustc 1.100.1 RV64GC 35-insn 0-branch translation validation (#109, 368.4 ms).',
+          'SHIPPED: 3-ISA Stage-0 VCG (RV64GC, AArch64, x86_64) + Pure-CIC₀ Lrat0 (#103) + live rustc 1.100.1 RV64GC translation validation (#109).',
         actions: [
           makeBtn('VERIFY #109', 'btn btn-xs btn-verify', () => opts.onVerifyProof?.('stage0_lrat_rv64_cic0')),
           makeBtn('Stage0LratValidation', 'btn btn-xs', () => opts.onOpenSource?.('os/PhysProofOS/Stage0LratValidation.lean', { repo: 'system', title: 'PhysProofOS.Stage0LratValidation' }), 'eng.btn.source'),
         ],
       },
       {
-        id: 'T2 · E0 Prototypes + BBC + 100k Fuzz',
+        id: 'T2 · E0 Prototypes + BBC + Fuzz',
         tier: TRUST_TIERS.CLASS_C_EMPIRICAL,
         pool: 'U3 High-RAM (0.05 CU) + Rust',
         scope:
-          'EMPIRICAL (NON-TCB): vm-isa-x86_64 E0 software interpreter + Interleaved BBC Active L* (4 twins) + 100,000/100,000 QF_ABV vs Z3 5.5.0 (53,144 LRAT propositional proofs).',
+          'EMPIRICAL (NON-TCB): vm-isa-x86_64 E0 software interpreter + Interleaved BBC Active L* (4 twins) + QF_ABV fuzzing vs Z3 5.5.0 with LRAT propositional proofs.',
         actions: [
           makeBtn('CNL-BC75', 'btn btn-xs btn-verify', () => opts.onOpenSource?.('docs/council/CNL-20261220-BC75_verified_metal_consolidation.md', { repo: 'system', title: 'CNL-20261220-BC75 Consolidation Council' }), 'eng.btn.receipt'),
           makeBtn('#SOC LAB →', 'btn btn-xs', () => { location.hash = '#soc'; }, 'eng.link.metal'),
@@ -2298,7 +2368,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         tier: TRUST_TIERS.CLASS_A_KERNEL,
         pool: 'U1 Sandbox + DeskPresence 00:30',
         scope:
-          'SHIPPED: Remote PhysProof v4.36->v4.37.0 audit (20/20 zero-Mathlib PASS, 4/4 TauCeti PR slices ready) + DeskPresence-gated 00:30 overnight sidecar on V: (80/80 guard mutants, 208/208 forge tests).',
+          'SHIPPED: Remote PhysProof v4.36->v4.37.0 audit (20/20 zero-Mathlib PASS, 4/4 TauCeti PR slices ready) + DeskPresence-gated 00:30 overnight sidecar on V:.',
         actions: [
           makeBtn('overnight_sidecar.py', 'btn btn-xs', () =>
             opts.onOpenSource?.('campaigns/overnight_sidecar.py', { repo: 'forge', title: 'campaigns/overnight_sidecar.py' }),
@@ -2390,39 +2460,27 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     return card;
   }
 
+  async function loadStatusFiles() {
+    const json = (res) => (res.ok ? res.json() : null);
+    const [archive, builds, metal, sim] = await Promise.all([
+      fetch('/?log=archive', { credentials: 'same-origin' }).then(json).catch(() => null),
+      fetch('/?log=builds&room=engine', { credentials: 'same-origin' }).then(json).catch(() => null),
+      import(assetUrl('./metal_status.js')).then((m) => m.loadMetalStatus()).catch(() => null),
+      fetch('/forge-status.json', { credentials: 'same-origin' }).then(json).then(summarizeSimMemory).catch(() => null),
+    ]);
+    Object.assign(state, { archive, inFlightRuns: Array.isArray(builds?.runs) ? builds.runs : null, metal, sim });
+  }
+
   async function fetchLiveData() {
     state.sourceMode = 'loading';
     state.errorMsg = '';
     render();
 
-    const [binRes, arcRes, buildsRes, metalRes, liveHistRes, forgeRes] = await Promise.allSettled([
+    const [binRes, liveHistRes] = await Promise.allSettled([
       fetch('/engine.bin', { credentials: 'same-origin' }),
-      fetch('/?log=archive', { credentials: 'same-origin' }),
-      fetch('/?log=builds&room=engine', { credentials: 'same-origin' }),
-      fetch('/metal-status.json', { credentials: 'same-origin' }),
       fetch('/?log=live&room=engine&limit=12', { credentials: 'same-origin' }),
-      fetch('/forge-status.json', { credentials: 'same-origin' }),
+      loadStatusFiles(),
     ]);
-
-    if (forgeRes.status === 'fulfilled' && forgeRes.value.ok) {
-      try {
-        const fJson = await forgeRes.value.json();
-        if (fJson && fJson.schema === 'ppl-forge-status-v1') {
-          state.forgeStatus = fJson;
-          state.forgeStatusSource = forgeRes.value.headers.get('X-Corpus-Source') || 'assets';
-        }
-      } catch {}
-    }
-
-    if (metalRes.status === 'fulfilled' && metalRes.value.ok) {
-      try {
-        const mJson = await metalRes.value.json();
-        if (mJson && mJson.schema === 'vm-status-v1') {
-          state.metalStatus = mJson;
-          state.metalStatusSource = metalRes.value.headers.get('X-Corpus-Source') || 'assets';
-        }
-      } catch {}
-    }
 
     if (liveHistRes.status === 'fulfilled' && liveHistRes.value.ok) {
       try {
@@ -2430,24 +2488,6 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         const evs = Array.isArray(lJson?.events) ? lJson.events : [];
         for (const ev of evs) pushLivePulse(ev);
       } catch {}
-    }
-
-    if (arcRes.status === 'fulfilled' && arcRes.value.ok) {
-      try {
-        const arcJson = await arcRes.value.json();
-        state.archiveManifest = arcJson?.manifests?.live_engine ?? null;
-      } catch {
-        state.archiveManifest = null;
-      }
-    }
-
-    if (buildsRes.status === 'fulfilled' && buildsRes.value.ok) {
-      try {
-        const bJson = await buildsRes.value.json();
-        state.inFlightRuns = Array.isArray(bJson?.runs) ? bJson.runs : [];
-      } catch {
-        state.inFlightRuns = [];
-      }
     }
 
     if (binRes.status !== 'fulfilled') {
@@ -2724,11 +2764,14 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       const kv = el('div', 'eng-kv-grid');
       addKv(kv, 'BINARY ENDPOINT', '/engine.bin (rolling index, kind=0) · /engine-nodes-<epoch>.bin (lazy shards, kind=1)', '', 'eng.pre.endpoint');
       addKv(kv, 'ATTESTATION GATE', 'GitHub Actions Environment engine-attest (0 Lean binaries) + Ed25519 + edge.wasm', '', 'eng.pre.gate');
+      const sealed = state.archive?.manifests?.live_engine;
       addKv(
         kv,
         'R2 LIVE ENGINE ARCHIVE',
-        state.archiveManifest
-          ? `${state.archiveManifest.total_archived_events ?? state.archiveManifest.total_events ?? 0} events · ${(Array.isArray(state.archiveManifest.chunks) ? state.archiveManifest.chunks.length : state.archiveManifest.chunk_count) ?? 0} SHA-256 chunks`
+        !state.archive
+          ? 'The archive list could not be read'
+          : sealed
+          ? `${sealed.total_archived_events ?? sealed.total_events ?? '—'} events · ${sealed.chunks?.length ?? sealed.chunk_count ?? '—'} SHA-256 chunks`
           : 'No archived room=engine chunks sealed yet',
         '',
         'eng.pre.archive'
@@ -2736,7 +2779,9 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       addKv(
         kv,
         'VOLATILE room=engine RUNS',
-        state.inFlightRuns.length
+        !state.inFlightRuns
+          ? 'The list of runs could not be read'
+          : state.inFlightRuns.length
           ? `${state.inFlightRuns.length} run(s) reported (UNVERIFIED IN-FLIGHT)`
           : '0 active in-flight runs',
         '',
@@ -2744,7 +2789,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       );
       card.append(kv);
 
-      if (state.inFlightRuns.length) {
+      if (state.inFlightRuns?.length) {
         card.append(el('div', 'eng-sub-hdr', 'VOLATILE room=engine TELEMETRY (UNVERIFIED IN-FLIGHT)', 'eng.pulse.hdr'));
         const wrap = el('div', 'eng-tbl-wrap');
         const tbl = el('table', 'tel-tbl');
@@ -3137,7 +3182,9 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     loadEpochShard,
     getState: () => state,
     setPaused: (nextPaused) => {
+      const reopened = paused && !nextPaused;
       paused = Boolean(nextPaused);
+      if (reopened && [state.archive, state.inFlightRuns, state.metal, state.sim].includes(null)) loadStatusFiles().then(render);
       phase2SimCtrl?.setPaused?.(paused);
     },
     destroy: () => {

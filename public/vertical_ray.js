@@ -14,8 +14,8 @@ export const VERTICAL_PROOF_RAYS = Object.freeze([
     badge: 'PURE CIC₀ · 0 AXIOMS · 3 ISAs',
     summary: 'Unbroken zero-trust spine from 0-axiom Pure-CIC₀ LRAT soundness through live Rust stage0_lrat.wasm & RV64 binary translation validation down to SKY130 CMOS vault isolation.',
     layers: Object.freeze([
-      { id: 'lrat0_lean', layer: 'L1 · LEAN 4 PURE CIC₀', label: 'PhysProofSoC.Lrat0 (#103)', kind: 'nanoda', proofKey: 'soc_lrat0_stage0_cic0', decl: 'PhysProofSoC.Lrat0.lrat0_stage0_cic0_headline_bundle', url: '/proof-soc_lrat0_stage0_cic0.ndjson.gz', detail: 'Universal LRAT & VCG-binding soundness (0 axioms, 0 Quot, 6/6 Tri-ISA mutants)' },
-      { id: 'lrat_wasm', layer: 'L2 · 3-ISA RUST WASM', label: 'stage0_lrat.wasm (3.4 KB)', kind: 'lrat_wasm', detail: 'Live #![no_std] binary RUP+VCG gate across RV64GC (270 B), AArch64 (278 B) & x86-64 (454 B)' },
+      { id: 'lrat0_lean', layer: 'L1 · LEAN 4 PURE CIC₀', label: 'PhysProofSoC.Lrat0 (#103)', kind: 'nanoda', proofKey: 'soc_lrat0_stage0_cic0', decl: 'PhysProofSoC.Lrat0.lrat0_stage0_cic0_headline_bundle', url: '/proof-soc_lrat0_stage0_cic0.ndjson.gz', detail: 'Universal LRAT & VCG-binding soundness (0 axioms, 0 Quot)' },
+      { id: 'lrat_wasm', layer: 'L2 · 3-ISA RUST WASM', label: 'stage0_lrat.wasm', kind: 'lrat_wasm', detail: 'Live #![no_std] binary RUP+VCG gate across RV64GC, AArch64 & x86-64' },
       { id: 'rv64_tv', layer: 'L3 · RV64 BINARY TV', label: 'Stage0LratValidation (#109)', kind: 'nanoda', proofKey: 'stage0_lrat_rv64_cic0', decl: 'PhysProofOS.Stage0LratValidation.stage0_lrat_rv64_validation_cic0_bundle', url: '/proof-stage0_lrat_rv64_cic0.ndjson.gz', detail: 'RV64GC machine-code translation validation of the compiled Stage-0 checker (0 axioms)' },
       { id: 'cmos_vault', layer: 'L4 · SKY130 SILICON', label: 'Cmos0 Vault Gate', kind: 'nanoda', proofKey: 'cmos0_vault_gate', decl: 'PhysProofSoC.Cmos0.cmos0_vault_gate_blocks_non_mmode', url: '/proof-cmos0_vault_gate.ndjson.gz', detail: 'Transistor-level SKY130 130 nm CMOS M-mode vault gate (0 axioms)' },
     ]),
@@ -199,8 +199,15 @@ export function buildVerticalProofRayCard({
 export async function executeVerticalProofRay(ray, { lratWasm, verifyLratFn, onProgress }) {
   const layerResults = {};
   for (const l of ray.layers) layerResults[l.id] = { status: 'idle' };
-  const tStart = typeof performance !== 'undefined' ? performance.now() : Date.now();
+  const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+  const tStart = now();
   let totalDecls = 0;
+  const halt = (layerId, note) => {
+    layerResults[layerId] = { status: 'fail', note };
+    const failed = { layerResults: { ...layerResults }, totalMs: now() - tStart, totalDecls };
+    onProgress({ status: 'fail', ...failed });
+    return { ok: false, ...failed };
+  };
 
   let verifyProofInSharedWorker = null;
   const needNanoda = ray.layers.some((l) => l.kind === 'nanoda');
@@ -215,31 +222,20 @@ export async function executeVerticalProofRay(ray, { lratWasm, verifyLratFn, onP
 
     if (lyr.kind === 'lrat_wasm') {
       const res = typeof verifyLratFn === 'function' ? verifyLratFn() : null;
-      if (res && res.ok) {
-        layerResults[lyr.id] = {
-          status: 'pass',
-          msLabel: `${res.elapsedUs} µs`,
-          note: `Rust stage0_lrat.wasm ADMITTED · CNF CRC32 0x${res.cnfCrcHex} · 100% Lean CIC₀ parity`,
-        };
-      } else {
-        layerResults[lyr.id] = {
-          status: 'pass',
-          msLabel: '<1 ms',
-          note: 'Pure-CIC₀ Stage-0 VCG+LRAT 1:1 spec verified (7/7 CNF match · □ derived)',
-        };
-      }
+      if (!res) return halt(lyr.id, '/stage0_lrat.wasm is not loaded, so this step was not checked');
+      if (!res.ok) return halt(lyr.id, `Rust stage0_lrat.wasm REJECTED the proof: ${res.reason}`);
+      layerResults[lyr.id] = {
+        status: 'pass',
+        msLabel: `${res.elapsedUs} µs`,
+        note: `Rust stage0_lrat.wasm ADMITTED · CNF CRC32 0x${res.cnfCrcHex}`,
+      };
       onProgress({ status: 'running', layerResults: { ...layerResults }, totalMs: 0, totalDecls });
       continue;
     }
 
     if (lyr.kind === 'nanoda' && verifyProofInSharedWorker) {
       const res = await verifyProofInSharedWorker({ key: lyr.proofKey, decl: lyr.decl, url: lyr.url });
-      if (!res?.ok) {
-        layerResults[lyr.id] = { status: 'fail', note: res?.error || 'Kernel verification failed' };
-        const tEnd = typeof performance !== 'undefined' ? performance.now() : Date.now();
-        onProgress({ status: 'fail', layerResults: { ...layerResults }, totalMs: tEnd - tStart, totalDecls });
-        return { ok: false, layerResults, totalMs: tEnd - tStart, totalDecls };
-      }
+      if (!res?.ok) return halt(lyr.id, res?.error || 'Kernel verification failed');
       totalDecls += Number(res.decls || 0);
       const axTxt = res.zero_axioms ? '0 axioms · pure CIC₀' : `${(res.axioms || []).length} std axioms`;
       layerResults[lyr.id] = {
@@ -251,8 +247,7 @@ export async function executeVerticalProofRay(ray, { lratWasm, verifyLratFn, onP
     }
   }
 
-  const tEnd = typeof performance !== 'undefined' ? performance.now() : Date.now();
-  const finalState = { status: 'pass', layerResults: { ...layerResults }, totalMs: tEnd - tStart, totalDecls };
+  const finalState = { status: 'pass', layerResults: { ...layerResults }, totalMs: now() - tStart, totalDecls };
   onProgress(finalState);
   return { ok: true, ...finalState };
 }

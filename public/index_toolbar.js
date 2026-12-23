@@ -393,10 +393,9 @@ function mountHudViz(el, containerId, svg, captionText) {
   box.replaceChildren(svg, cap);
 }
 
-export function renderEngineHudViz({ el, searchLatencyHist, coldBootMsLast }) {
+export function renderEngineHudViz({ el, searchLatencyHist: samples, coldBootMsLast, meta }) {
   const box = el('hud-viz-engine');
   if (!box) return;
-  const samples = searchLatencyHist.length ? searchLatencyHist : [45];
   const W = 96, H = 23;
   const svg = svgNode('svg', { class: 'hud-svg', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none' });
   svg.appendChild(svgNode('line', { x1: 0, y1: H - 1, x2: W, y2: H - 1, class: 'hsvg-grid' }));
@@ -404,7 +403,7 @@ export function renderEngineHudViz({ el, searchLatencyHist, coldBootMsLast }) {
   if (samples.length === 1) {
     const bw = 6, h = Math.max(3, Math.round((samples[0] / maxV) * (H - 4)));
     svg.appendChild(svgNode('rect', { x: W - bw - 2, y: H - 1 - h, width: bw, height: h, class: 'hsvg-bar-live' }));
-  } else {
+  } else if (samples.length) {
     const pts = [], n = samples.length;
     for (let i = 0; i < n; i++) {
       pts.push([+(2 + ((W - 4) * i) / (n - 1)).toFixed(1), +(H - 2 - ((H - 5) * samples[i]) / maxV).toFixed(1)]);
@@ -417,7 +416,8 @@ export function renderEngineHudViz({ el, searchLatencyHist, coldBootMsLast }) {
     );
   }
   const bootTxt = coldBootMsLast > 0 ? `boot ${coldBootMsLast.toFixed(0)}ms` : '1-RTT boot';
-  mountHudViz(el, 'hud-viz-engine', svg, `${bootTxt} · 10 wasm cores`);
+  const cores = meta?.trust_contracts?.repos?.live?.live_actuals?.wasm_cores;
+  mountHudViz(el, 'hud-viz-engine', svg, `${bootTxt} · ${cores ?? '—'} wasm cores`);
 }
 
 // Widths of a stacked bar: every non-zero slice gets at least `min`, the others share the rest, and the sum is exactly `W`.
@@ -509,10 +509,10 @@ export function renderHudMicroViz({ el, wasmInstance, wasmMemory, meta, proofMap
     svg.appendChild(svgNode('line', { x1: 0, y1: H - 1, x2: W, y2: H - 1, class: 'hsvg-grid' }));
     mountHudViz(el, 'hud-viz-axioms', svg, `${guardPct}% guarded${wasmCnt ? ` · ${wasmCnt} wasm` : ''}`);
   }
-  const thmPct = meta?.stats?.total_decls ? Math.round((100 * (meta.stats.total_theorems || 0)) / meta.stats.total_decls) : 0;
-  mountHudViz(el, 'hud-viz-decls', mkBars(0, 16, 1.4, false, (i) => (i >= 10 ? 'hsvg-bar-live' : 'hsvg-bar')), `${thmPct}% theorems · med ${medLoc} LOC`);
+  const thmPct = Math.round((100 * meta?.stats?.total_theorems) / meta?.stats?.total_decls);
+  mountHudViz(el, 'hud-viz-decls', mkBars(0, 16, 1.4, false, (i) => (i >= 10 ? 'hsvg-bar-live' : 'hsvg-bar')), `${Number.isFinite(thmPct) ? thmPct : '—'}% theorems · med ${medLoc} LOC`);
   mountHudViz(el, 'hud-viz-pillars', mkBars(18, 12, 1.6, true, () => 'hsvg-bar-pillar'), `depth med L${medDepth} · p90 L${p90Depth}`);
-  renderEngineHudViz({ el, searchLatencyHist, coldBootMsLast });
+  renderEngineHudViz({ el, searchLatencyHist, coldBootMsLast, meta });
 }
 
 export async function runLiveMcpTest({ btn, outEl, fmtNum, onAfter }) {

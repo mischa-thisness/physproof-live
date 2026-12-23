@@ -305,7 +305,7 @@ function readRowHeight() {
   const v = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--row-h'), 10);
   rowHeight = Number.isFinite(v) && v > 0 ? v : 28;
 }
-const fmtNum = (n) => n.toLocaleString('en-US');
+const fmtNum = (n) => n?.toLocaleString('en-US') ?? '—';
 const fmtAge = (d) => (d === 0 ? '0d' : d < 30 ? `${d}d` : d < 365 ? `${Math.floor(d / 30)}mo` : `${Math.floor(d / 365)}y`);
 
 let LOCAL_TZ_SHORT = '';
@@ -340,7 +340,7 @@ function githubUrlFor(row) {
 function fmtCompactNum(n) {
   if (n >= 1000000) return `${(n / 1000000).toFixed(1)}M`;
   if (n >= 1000) return `${(n / 1000).toFixed(1)}k`;
-  return String(n);
+  return String(n ?? '—');
 }
 
 function fmtMsCompact(ms) {
@@ -1263,7 +1263,7 @@ function recordEngineLatencySample(dtUs) {
 }
 
 function renderEngineHudViz() {
-  if (toolbarMod) toolbarMod.renderEngineHudViz({ el, searchLatencyHist, coldBootMsLast });
+  if (toolbarMod) toolbarMod.renderEngineHudViz({ el, searchLatencyHist, coldBootMsLast, meta });
 }
 
 function renderHudMicroViz() {
@@ -1272,7 +1272,9 @@ function renderHudMicroViz() {
 }
 
 function populateHeader(edgeInfo) {
-  const s = meta.stats, setTxt = (id, v) => { const n = el(id); if (n) n.textContent = v; };
+  // A figure that /meta.json lacks shows as a dash, never as 0 or another default.
+  const s = meta.stats ?? {}, setTxt = (id, v) => { const n = el(id); if (n) n.textContent = v; };
+  const pct = (n) => (n == null ? '—' : `${Number(n).toFixed(1)}%`), areas = `${s.areas ?? '—'} areas`;
   setTxt('head-sha', meta.head_sha.slice(0, 10));
   el('head-sha').title = `${meta.head_sha} — ${meta.head_msg || ''}`;
   setTxt('toolchain', meta.toolchain.replace('leanprover/lean4:', 'lean '));
@@ -1284,13 +1286,14 @@ function populateHeader(edgeInfo) {
   const modSub = el('stat-modules-sub');
   if (modSub) {
     const sp = Object.assign(document.createElement('span'), { id: 'stat-vendored', textContent: fmtNum(s.audited_vendored_modules ?? s.vendored_modules) });
-    modSub.replaceChildren(document.createTextNode(`${s.areas || meta.areas?.length || 0} areas · `), sp, document.createTextNode(' vendor'));
+    modSub.replaceChildren(document.createTextNode(`${areas} · `), sp, document.createTextNode(' vendor'));
   }
-  setTxt('stat-pure', s.trans_pure_pct != null ? `${Number(s.pure_pct).toFixed(1)}% / ${Number(s.trans_pure_pct).toFixed(1)}%⊤` : `${s.pure_pct}%`);
-  el('stat-pure').title = s.trans_pure_modules != null ? `Local pure: ${s.pure_project_modules}/${s.project_modules} (${s.pure_pct}%) | 100% Transitive pure: ${s.trans_pure_modules}/${s.project_modules} (${s.trans_pure_pct}%)` : '';
-  const tpPct = s.trans_pure_pct != null ? Math.max(0, Math.min(100, Number(s.trans_pure_pct))) : Number(s.pure_pct || 0);
-  if (el('hb-pure')) el('hb-pure').style.width = `${tpPct.toFixed(1)}%`;
-  if (el('hb-taint')) el('hb-taint').style.width = `${Math.max(0, 100 - tpPct).toFixed(1)}%`;
+  const pure = s.trans_pure_pct != null ? `${pct(s.pure_pct)} / ${pct(s.trans_pure_pct)}⊤` : pct(s.pure_pct);
+  setTxt('stat-pure', pure);
+  el('stat-pure').title = s.trans_pure_modules != null ? `Local pure: ${fmtNum(s.pure_project_modules)}/${fmtNum(s.project_modules)} (${fmtNum(s.pure_pct)}%) | 100% Transitive pure: ${fmtNum(s.trans_pure_modules)}/${fmtNum(s.project_modules)} (${fmtNum(s.trans_pure_pct)}%)` : '';
+  const tp = s.trans_pure_pct ?? s.pure_pct;
+  if (el('hb-pure')) el('hb-pure').style.width = tp == null ? '0' : pct(tp);
+  if (el('hb-taint')) el('hb-taint').style.width = tp == null ? '0' : pct(100 - tp);
   if (s.trans_pure_modules != null) setTxt('stat-pure-sub', `${fmtNum(s.trans_pure_modules)}/${fmtNum(s.project_modules)} trans. pure`);
   setTxt('stat-sorry', fmtNum(s.total_sorrys));
   setTxt('stat-sorry-sub', [s.tainted_modules != null && `${fmtNum(s.tainted_modules)} tainted`, s.max_blast != null && `max ↓${fmtNum(s.max_blast)}`].filter(Boolean).join(' · ') || 'open proof debt');
@@ -1300,23 +1303,18 @@ function populateHeader(edgeInfo) {
   setTxt('stat-decls', s.total_theorems != null ? `${fmtCompactNum(s.total_theorems)}t / ${fmtCompactNum(s.total_decls)}` : fmtNum(s.total_decls));
   el('stat-decls').title = s.total_theorems != null ? `${fmtNum(s.total_theorems)} theorems+lemmas / ${fmtNum(s.total_decls)} total declarations` : '';
   setTxt('stat-pillars', s.pillar_modules != null ? `${fmtNum(s.pillar_modules)} PP · L${s.max_depth ?? '—'}` : `L${s.max_depth ?? '—'}`);
-  setTxt('stat-pillars-sub', s.scope_headlines > 0 ? `${fmtNum(s.scope_headlines)} scoped · ${s.areas || 20} areas` : s.scoped_modules != null ? `${fmtNum(s.scoped_modules)} scoped · ${s.areas || 20} areas` : 'PP-XXXX pillars');
+  setTxt('stat-pillars-sub', s.scope_headlines > 0 ? `${fmtNum(s.scope_headlines)} scoped · ${areas}` : s.scoped_modules != null ? `${fmtNum(s.scoped_modules)} scoped · ${areas}` : 'PP-XXXX pillars');
 
-  const ts = meta.trust_surface;
-  if (ts) {
-    const pp = ts.physproof || {}, sy = ts.system || {}, totalForb = (pp.forbidden_total || 0) + (sy.forbidden_total || 0);
-    const pill = el('st-ratchet-pill');
-    if (pill) { pill.textContent = `${totalForb} FORBIDDEN HOOKS`; pill.className = `pill ${totalForb === 0 ? 'c-pure' : 'c-sorry'}`; }
-    const fmtHooks = (x) => `${x.implemented_by ?? 0} impl_by · ${x.csimp ?? 0} csimp · ${x.extern ?? 0} @[extern] · ${x.unsafe ?? 0} unsafe · ${x.skip_kernel_tc ?? 0} skipKernelTC · ${x.trusted_arith ?? 0} trustedArith`;
-    const uph = pp.unused_physics_hyp != null ? ` · ${pp.unused_physics_hyp} unusedPhysHyp` : '';
-    setTxt('st-pp-line', `${fmtHooks(pp)} · ${pp.native_decide_hits ?? 24}/${pp.native_decide_ceiling ?? 24} pinned !ND${uph}`);
-    setTxt('st-sys-line', `${fmtHooks(sy)} · ${sy.native_decide_hits ?? 0} !ND · Zero-Mathlib Core${sy.scanned && sy.lean_files ? ` (${sy.lean_files} files)` : ''}`);
-  }
+  const { physproof: pp = {}, system = {} } = meta.trust_surface ?? {}, sy = system.scanned ? system : {};
+  const forbidden = pp.forbidden_total + sy.forbidden_total, pill = el('st-ratchet-pill');
+  if (pill) { pill.textContent = `${forbidden >= 0 ? forbidden : '—'} FORBIDDEN HOOKS`; pill.className = `pill ${forbidden === 0 ? 'c-pure' : 'c-sorry'}`; }
+  const hooks = (x) => `${fmtNum(x.implemented_by)} impl_by · ${fmtNum(x.csimp)} csimp · ${fmtNum(x.extern)} @[extern] · ${fmtNum(x.unsafe)} unsafe · ${fmtNum(x.skip_kernel_tc)} skipKernelTC · ${fmtNum(x.trusted_arith)} trustedArith`;
+  setTxt('st-pp-line', `${hooks(pp)} · ${fmtNum(pp.native_decide_hits)}/${fmtNum(pp.native_decide_ceiling)} pinned !ND · ${fmtNum(pp.unused_physics_hyp)} unusedPhysHyp`);
+  setTxt('st-sys-line', `${hooks(sy)} · ${fmtNum(sy.native_decide_hits)} !ND · Zero-Mathlib Core (${fmtNum(sy.lean_files)} files)`);
   if (meta?.bin_bytes) setTxt('stat-engine-sub', `PPL3 · ${(meta.bin_bytes / 1024).toFixed(0)} KB`);
   if (hudCompactTxtEl) {
-    const pureBrief = s.trans_pure_pct != null ? `${Number(s.pure_pct).toFixed(1)}% / ${Number(s.trans_pure_pct).toFixed(1)}%⊤ pure` : `${s.pure_pct}% pure`;
     const declBrief = s.total_theorems != null ? `${fmtCompactNum(s.total_theorems)}t / ${fmtCompactNum(s.total_loc)} LOC` : `${fmtCompactNum(s.total_loc)} LOC`;
-    hudCompactTxtEl.textContent = `${fmtNum(s.project_modules)} mod (+${s.vendored_modules}v) · ${pureBrief} · ${s.total_sorrys} sorry (↓${s.max_blast ?? 0}) · ${s.total_custom_axioms} ax · ${declBrief}${s.pillar_modules != null ? ` · ${s.pillar_modules} PP · L${s.max_depth ?? ''}` : ''}`;
+    hudCompactTxtEl.textContent = `${fmtNum(s.project_modules)} mod (+${fmtNum(s.vendored_modules)}v) · ${pure} pure · ${fmtNum(s.total_sorrys)} sorry (↓${fmtNum(s.max_blast)}) · ${fmtNum(s.total_custom_axioms)} ax · ${declBrief}${s.pillar_modules != null ? ` · ${s.pillar_modules} PP · L${s.max_depth ?? '—'}` : ''}`;
   }
   if (qInput && s.total_modules) qInput.placeholder = `Search ${fmtNum(s.total_modules)} modules, concepts, PP-0001, is:nd…`;
 

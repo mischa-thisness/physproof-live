@@ -348,8 +348,9 @@ export function buildGoalStrip(goals = [], cls = '') {
       mid.appendChild(buildMiniSparkSvg(g.sparkValues, tone));
     }
 
-    const bar = buildProgressBarSvg(g.pct ?? 0, tone, g.ariaLabel || `${g.label}: ${g.valueText}`);
-    card.append(top, mid, bar);
+    card.append(top, mid);
+    // pct: null means that no total is known, so there is no share to draw.
+    if (g.pct !== null) card.append(buildProgressBarSvg(g.pct ?? 0, tone, g.ariaLabel || `${g.label}: ${g.valueText}`));
     grid.appendChild(card);
   }
   return grid;

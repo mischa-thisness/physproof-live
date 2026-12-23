@@ -35,7 +35,7 @@ const METAL_CRATE_ROWS = [
     dir: 'metal/tcb/noetheron-core-bdag + noetheron-ext-edag',
     stratum: 'E1 · TCB',
     badge: 'c-pure',
-    role: 'Path C-Zero Plane-1 verifier (2,052 #![no_std] #![forbid(unsafe_code)] LOC <= 2,200): BLAKE3-256 + 13-op ConvCert + RegVM + Z^7 Dim + Stoch_QBS + ArbBall (40/40 mutants, 44.5 ms RV64GC QEMU)',
+    role: 'Path C-Zero Plane-1 verifier (#![no_std] #![forbid(unsafe_code)]): BLAKE3-256 + 13-op ConvCert + RegVM + Z^7 Dim + Stoch_QBS + ArbBall',
     path: 'metal/tcb/noetheron-core-bdag/src/lib.rs',
   },
   {
@@ -63,7 +63,7 @@ const METAL_CRATE_ROWS = [
     dir: 'metal/synth/metal-smt + vm-trace-learn',
     stratum: 'SYNTH · NON-TCB',
     badge: 'c-live',
-    role: 'Untrusted QF_ABV + LRAT solver (100k/100k vs Z3 5.5.0) & Active L* Interleaved BBC over 5 QEMU qtest devices',
+    role: 'Untrusted QF_ABV + LRAT solver (fuzzed against Z3 5.5.0) & Active L* Interleaved BBC over 5 QEMU qtest devices',
     path: 'metal/synth/metal-smt/src/lib.rs',
   },
   {
@@ -74,6 +74,9 @@ const METAL_CRATE_ROWS = [
     path: 'metal/integration/noetheron-wasm/src/lib.rs',
   },
 ];
+
+const METAL_STATUS_MISSING =
+  'The bare-metal status file could not be read, so none of its figures are shown. Reload the page to try again.';
 
 const ASSET_V = (() => {
   try {
@@ -102,6 +105,8 @@ function el(tag, cls, text) {
   if (text !== undefined && text !== null) n.textContent = String(text);
   return n;
 }
+
+const fmt = (n) => n.toLocaleString('en-US');
 
 export function readSmtResultFromMemory(memory, ptr) {
   const dv = new DataView(memory.buffer, ptr, 80);
@@ -149,20 +154,14 @@ export function readTraceStatsFromMemory(memory, ptr) {
   };
 }
 
+/** Mounts the panel. Resolves to false if /metal-status.json could not be read, so the caller can mount it again later. */
 export async function mountSocMetalPanel(hostEl, { onOpenSource, onVerifyProof } = {}) {
-  if (!hostEl) return;
+  if (!hostEl) return false;
   ensureCssLoaded();
 
-  let metalStatus = null;
-  let vizKit = null;
-  await Promise.all([
-    fetch('/metal-status.json', { credentials: 'same-origin' })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((j) => { metalStatus = j; })
-      .catch(() => {}),
-    import(assetUrl('./viz_kit.js'))
-      .then((m) => { vizKit = m; })
-      .catch(() => {}),
+  const [metal, vizKit] = await Promise.all([
+    import(assetUrl('./metal_status.js')).then((m) => m.loadMetalStatus()).catch(() => null),
+    import(assetUrl('./viz_kit.js')).catch(() => null),
   ]);
 
   let smtInst = null;
@@ -190,15 +189,8 @@ export async function mountSocMetalPanel(hostEl, { onOpenSource, onVerifyProof }
 
   // Header bar
   const hdr = el('div', 'tel-sec-hdr');
-  const shaShort = metalStatus?.commit_sha_short || 'main';
-  const crateCount = metalStatus?.crate_count || 15;
-  hdr.append(
-    el(
-      'span',
-      '',
-      `BARE-METAL COMMERCIAL SILICON (physproof-system/metal · ${crateCount} ZERO-DEP CRATES · STAGE-0, SMT & TRACE2FSM)`
-    )
-  );
+  const crateText = metal ? `${metal.crates} ZERO-DEP CRATES · ` : '';
+  hdr.append(el('span', '', `BARE-METAL COMMERCIAL SILICON (physproof-system/metal · ${crateText}STAGE-0, SMT & TRACE2FSM)`));
   const hdrActs = el('span', 'tel-hdr-actions');
   if (onOpenSource) {
     const bCnl = el('button', 'btn btn-xs btn-verify', 'CNL-20261220-BC75');
@@ -228,94 +220,18 @@ export async function mountSocMetalPanel(hostEl, { onOpenSource, onVerifyProof }
     b109.addEventListener('click', () => onVerifyProof('stage0_lrat_rv64_cic0'));
     hdrActs.append(b103, b109);
   }
-  hdrActs.append(el('span', 'pill c-pure', `physproof-system@${shaShort}`));
+  if (metal) hdrActs.append(el('span', 'pill c-pure', `physproof-system@${metal.commit}`));
   hdr.append(hdrActs);
   if (vizKit) vizKit.decorateHeader(hdr, 'soc');
   frag.append(hdr);
 
-  // 0b. 3-ISA .pcbm Wire Footprint & Fuzzing Receipt Telemetry Strip
-  if (vizKit) {
-    const m = metalStatus?.metrics || {};
-    const rvB = m.rv64_pcbm_bytes || 270;
-    const armB = m.aarch64_pcbm_bytes || 278;
-    const x86B = m.x86_64_pcbm_bytes || 454;
-    const smtTot = m.smt_fuzz_total || 100000;
-    const trTot = m.trace2fsm_walks || 100000;
-    const mutKill = m.lrat0_mutants_killed || 6;
-    const metalVizRow = el('div', 'vk-two-col');
-    metalVizRow.append(
-      vizKit.buildBarHistogram({
-        title: '3-ISA .PCBM STAGE-0 BINARY FOOTPRINT (BYTES)',
-        icon: 'wire',
-        subtitle: 'RV64GC E1 TCB vs quarantined AArch64 / x86_64 E0 prototypes',
-        badge: '3 ISAs',
-        badgeCls: 'c-live',
-        height: 112,
-        width: 340,
-        formatVal: (v) => `${v}B`,
-        items: [
-          { label: 'RV64GC E1', fullLabel: 'RV64GC Stage-0 (E1 · TCB)', value: rvB, readoutVal: `${rvB} B · E1 Hardware PMP`, detail: 'QEMU virt hardware NAPOT PMP boot verified', tone: 'pure' },
-          { label: 'AArch64 E0', fullLabel: 'AArch64 Stage-0 (E0 · Experimental)', value: armB, readoutVal: `${armB} B · E0 Prototype`, detail: 'Quarantined in metal/experimental/ (MMU-off EL2)', tone: 'sorry' },
-          { label: 'x86_64 E0', fullLabel: 'x86_64 Stage-0 (E0 · Experimental)', value: x86B, readoutVal: `${x86B} B · E0 Prototype`, detail: 'Quarantined in metal/experimental/ (PVH Ring-0)', tone: 'sorry' },
-        ],
-      }),
-      vizKit.buildGoalStrip([
-        {
-          icon: 'audit',
-          label: 'QF_ABV SMT vs Z3',
-          valueText: `${(smtTot / 1000).toFixed(0)}k / ${(smtTot / 1000).toFixed(0)}k`,
-          subText: `${m.smt_fuzz_disagreements ?? 0} dis · ${(m.smt_lrat_verified || 53144).toLocaleString()} LRAT`,
-          deltaText: '0 DIS',
-          pct: 100,
-          tone: 'pure',
-        },
-        {
-          icon: 'velocity',
-          label: 'TRACE2FSM WALKS',
-          valueText: `${(trTot / 1000).toFixed(0)}k walks`,
-          subText: `${((m.trace2fsm_steps || 1743878) / 1e6).toFixed(2)}M steps · ${m.trace2fsm_mismatches ?? 0} mis`,
-          deltaText: '100% EQ',
-          pct: 100,
-          tone: 'live',
-        },
-        {
-          icon: 'mutant',
-          label: 'LRAT0 WIRE MUTANTS',
-          valueText: `${mutKill} / ${mutKill} killed`,
-          subText: `${m.lrat0_axioms ?? 0} axioms · Pure CIC₀`,
-          deltaText: 'FAIL-CLOSED',
-          pct: 100,
-          tone: 'neon',
-        },
-      ])
-    );
-    frag.append(metalVizRow);
+  // 1. Figures from /metal-status.json: charts and one card per ISA
+  if (metal) {
+    if (vizKit) frag.append(buildStatusCharts(vizKit, metal));
+    frag.append(buildStrataCards(Object.values(metal.isas)));
+  } else {
+    frag.append(el('div', 'soc-metal-out is-cex', METAL_STATUS_MISSING));
   }
-
-  // 1. Live Maturity Strata Cards (E1 vs E0)
-  const strataGrid = el('div', 'soc-metal-strata');
-  const isas = Array.isArray(metalStatus?.isas) ? metalStatus.isas : [];
-  for (const isa of isas) {
-    const isE1 = isa.maturity_stratum === 'E1';
-    const card = el('article', `soc-metal-card ${isE1 ? 'is-e1' : 'is-e0'}`);
-    const top = el('div', 'soc-metal-card-top');
-    top.append(
-      el('span', 'soc-metal-card-name', isa.name || isa.id),
-      el(
-        'span',
-        `badge ${isE1 ? 'c-pure' : 'c-sorry'}`,
-        isE1 ? 'E1 · HARDWARE PMP (TCB)' : 'E0 · PROTOTYPE (NON-TCB)'
-      )
-    );
-    const romTxt = isa.rom_bytes != null ? `${Number(isa.rom_bytes).toLocaleString()} B ROM` : 'unbuilt';
-    card.append(
-      top,
-      el('div', 'soc-metal-card-meta', `${isa.target || ''} · ${romTxt} · ${isa.pcbm_bytes || 0} B .pcbm · mode=${isa.isolation_mode || 'unknown'}`),
-      el('div', 'soc-metal-card-desc', isa.isolation || '')
-    );
-    strataGrid.append(card);
-  }
-  if (isas.length) frag.append(strataGrid);
 
   // 2. Dual Interactive Bare-Metal Wasm Labs (metal-smt.wasm + metal-trace.wasm)
   const labsGrid = el('div', 'soc-metal-labs');
@@ -469,4 +385,81 @@ export async function mountSocMetalPanel(hostEl, { onOpenSource, onVerifyProof }
   // Auto-run default safe PCBM proof + Apple Silicon clean trace once on mount (zero idle rAF)
   runSmtPreset(SMT_PRESETS[0]);
   runTracePreset(TRACE_PRESETS[0]);
+  return Boolean(metal);
+}
+
+/** 3-ISA .pcbm wire footprint and fuzzing receipts. */
+function buildStatusCharts(vizKit, metal) {
+  const [rv64gc, aarch64, x86] = ['rv64gc', 'aarch64', 'x86_64'].map((id) => metal.isas[id].pcbmBytes);
+  const agreed = metal.smtTotal - metal.smtDisagreements;
+  const matched = metal.walks - metal.walkMismatches;
+  const share = (part, total) => (total > 0 ? (100 * part) / total : 0);
+  const row = el('div', 'vk-two-col');
+  row.append(
+    vizKit.buildBarHistogram({
+      title: '3-ISA .PCBM STAGE-0 BINARY FOOTPRINT (BYTES)',
+      icon: 'wire',
+      subtitle: 'RV64GC E1 TCB vs quarantined AArch64 / x86_64 E0 prototypes',
+      badge: '3 ISAs',
+      badgeCls: 'c-live',
+      height: 112,
+      width: 340,
+      formatVal: (v) => `${v}B`,
+      items: [
+        { label: 'RV64GC E1', fullLabel: 'RV64GC Stage-0 (E1 · TCB)', value: rv64gc, readoutVal: `${rv64gc} B · E1 Hardware PMP`, detail: 'QEMU virt hardware NAPOT PMP boot verified', tone: 'pure' },
+        { label: 'AArch64 E0', fullLabel: 'AArch64 Stage-0 (E0 · Experimental)', value: aarch64, readoutVal: `${aarch64} B · E0 Prototype`, detail: 'Quarantined in metal/experimental/ (MMU-off EL2)', tone: 'sorry' },
+        { label: 'x86_64 E0', fullLabel: 'x86_64 Stage-0 (E0 · Experimental)', value: x86, readoutVal: `${x86} B · E0 Prototype`, detail: 'Quarantined in metal/experimental/ (PVH Ring-0)', tone: 'sorry' },
+      ],
+    }),
+    vizKit.buildGoalStrip([
+      {
+        icon: 'audit',
+        label: 'QF_ABV SMT vs Z3',
+        valueText: `${fmt(agreed)} / ${fmt(metal.smtTotal)}`,
+        subText: `${fmt(metal.lratProofs)} LRAT`,
+        deltaText: `${fmt(metal.smtDisagreements)} DIS`,
+        pct: share(agreed, metal.smtTotal),
+        tone: metal.smtDisagreements ? 'sorry' : 'pure',
+      },
+      {
+        icon: 'velocity',
+        label: 'TRACE2FSM WALKS',
+        valueText: `${fmt(metal.walks)} walks`,
+        subText: `${fmt(metal.walkSteps)} steps`,
+        deltaText: `${fmt(metal.walkMismatches)} MIS`,
+        pct: share(matched, metal.walks),
+        tone: metal.walkMismatches ? 'sorry' : 'live',
+      },
+      {
+        icon: 'mutant',
+        label: 'LRAT0 WIRE MUTANTS',
+        valueText: `${fmt(metal.wireMutantsKilled)} killed`,
+        subText: `${fmt(metal.lratAxioms)} axioms`,
+        pct: null,
+        tone: 'neon',
+      },
+    ])
+  );
+  return row;
+}
+
+/** One card per ISA with its maturity stratum (E1 vs E0). */
+function buildStrataCards(isas) {
+  const grid = el('div', 'soc-metal-strata');
+  for (const isa of isas) {
+    const isE1 = isa.stratum === 'E1';
+    const card = el('article', `soc-metal-card ${isE1 ? 'is-e1' : 'is-e0'}`);
+    const top = el('div', 'soc-metal-card-top');
+    top.append(
+      el('span', 'soc-metal-card-name', isa.name),
+      el('span', `badge ${isE1 ? 'c-pure' : 'c-sorry'}`, isE1 ? 'E1 · HARDWARE PMP (TCB)' : 'E0 · PROTOTYPE (NON-TCB)')
+    );
+    card.append(
+      top,
+      el('div', 'soc-metal-card-meta', `${isa.target} · ${isa.rom} · ${isa.pcbmBytes} B .pcbm · mode=${isa.mode}`),
+      el('div', 'soc-metal-card-desc', isa.isolation)
+    );
+    grid.append(card);
+  }
+  return grid;
 }
