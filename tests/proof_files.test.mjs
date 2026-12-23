@@ -255,10 +255,19 @@ test('Proof files are uploaded only if every one of them proves its theorem', as
   await assert.rejects(run(['good', 'forged']), /Nothing uploaded[^]*forged\.ndjson\.gz: the file redefines Nat\.add/);
   await assert.rejects(run(['good', 'unlisted']), /unlisted\.ndjson\.gz: .* has no proof with this key/);
   await assert.rejects(run([]), /No proof files/);
-  // `gunzipSync` would read two files in a row as one, but a browser refuses them.
+  // `gunzipSync` would accept all of these, but a browser refuses them.
   const whole = fs.readFileSync(path.join(dir, 'good.ndjson.gz'));
-  fs.writeFileSync(path.join(dir, 'good.ndjson.gz'), Buffer.concat([whole, zlib.gzipSync('\n')]));
-  await assert.rejects(run(['good']), /good\.ndjson\.gz: cannot be unpacked/);
+  const empty = zlib.gzipSync('');
+  for (const parts of [[whole, empty], [empty, whole], [whole, Buffer.of(0)]]) {
+    fs.writeFileSync(path.join(dir, 'good.ndjson.gz'), Buffer.concat(parts));
+    await assert.rejects(run(['good']), /good\.ndjson\.gz: cannot be unpacked \(\d+ bytes follow its end\)/);
+  }
+  // With everything that a header can hold: two extra bytes, a file name, a comment and a checksum.
+  const header = Buffer.concat([whole.subarray(0, 3), Buffer.of(2 + 4 + 8 + 16), whole.subarray(4, 10), Buffer.from('\x02\0ab' + 'name\0' + 'comment\0')]);
+  const checksum = Buffer.alloc(4);
+  checksum.writeUInt32LE(zlib.crc32(header));
+  fs.writeFileSync(path.join(dir, 'good.ndjson.gz'), Buffer.concat([header, checksum.subarray(0, 2), whole.subarray(10)]));
+  await run(['good'], false);
   fs.writeFileSync(path.join(dir, 'good.ndjson.gz'), whole);
   await run(['good'], false);
   assert.equal(storage.size, 0);

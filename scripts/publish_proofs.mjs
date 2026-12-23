@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
+import zlib from 'node:zlib';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
@@ -55,10 +56,23 @@ async function check({ module, ndjson, decl }) {
   return JSON.parse(new TextDecoder().decode(report));
 }
 
-/** Unpacks as kernel_worker.js does. `zlib.gunzipSync` also accepts files that a browser refuses, such as two in a row. */
+/**
+ * Unpacks a .gz file, but like a browser only if nothing follows its end. Given two files in a row, `gunzipSync` and
+ * the DecompressionStream of Node 22 just append the second one.
+ */
 async function gunzip(bytes) {
-  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-  return new Uint8Array(await new Response(stream).arrayBuffer());
+  const unpacked = zlib.gunzipSync(bytes);
+  // The packed data begins after 10 bytes and the parts of the header that these flags announce.
+  const flags = bytes[3];
+  let start = 10;
+  if (flags & 4) start += 2 + bytes.readUInt16LE(start);
+  if (flags & 8) start = bytes.indexOf(0, start) + 1; // file name
+  if (flags & 16) start = bytes.indexOf(0, start) + 1; // comment
+  if (flags & 2) start += 2;
+  const { engine } = zlib.inflateRawSync(bytes.subarray(start), { info: true });
+  const end = start + engine.bytesWritten + 8; // checksum and length
+  if (end !== bytes.length) throw new Error(`${bytes.length - end} bytes follow its end`);
+  return unpacked;
 }
 
 export async function publishProofs(files, options = {}) {
