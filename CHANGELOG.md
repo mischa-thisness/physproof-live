@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed (`v0.19.33` — Only Loaded Numbers in All Other Views)
+- **New Asset Version (`package.json`, `src/worker.ts`, `src/agent_interop.ts` — 2026-12-23):** `ASSET_REV` is `0.19.33` (`/__edge_root_v167`), so returning visitors load all changed scripts at once. Two deploys on 2026-12-23 (09:44 and 18:22 UTC) had changed scripts, but still the number `v0.19.32`. A browser that had loaded scripts of `v0.19.32` before that keeps them for a day and mixes them with the new ones. In one such mix, the glossary stayed empty.
+
 ### Added (GUT-PCI Reconciliation Charter `CNL-20261223-CA91` & Dossier `DR-20261223-4978` Indexed in Sanctuary)
 - **Sanctuary Documentation Archive (`public/docs_data.js`, `public/counts_generated.js`, `public/data/counts.json` — 2026-12-23):** Indexed Executive Council Decision Record `CNL-20261223-CA91` (`PIVOT`, `76%`, `6/8` Bicameral Two-House trajectory consensus) and Deep Research Dossier `DR-20261223-4978` (`Grade B`, `78%`, `114/114 = 100%` primary sources, `70` audited claims) across `#index`, `#graph`, and `#journal` Sanctuary views and synced live copy/tooltip counts.
 
