@@ -15,6 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`/counts.json` Always Shows the Release (`src/worker.ts` — 2026-12-22):** it first asked storage for a copy that nothing writes. The answer stays the same.
 - **Tests (`tests/agent_storage.test.mjs`, `tests/live_certificate.test.mjs` — 2026-12-22):** one test lets the library gain an area and lose it again, and asks the site, the tool and the resource each time. Another fails if the listed areas and the released files differ.
 
+### Fixed (Tooltip of the Certificate)
+- **The Right Co-Anchors (`crates/physproof-tips/src/catalog.rs`, `public/tips.wasm` — 2026-12-22):** the tooltip of `/epistemic-manifest.json` called `nanoda_lib`, `con-ron`, `slean` and `leanchecker` the four non-Lean co-anchors. They are `mm0-c`, `cake_lpr`, `Ethos` and `Carcara`. The tooltip now names them, and separately the three proof checkers whose results the certificate contains.
+
 ### Fixed (Current Bare-Metal Status for AI Agents)
 - **The Agent Tools Return What `/metal-status.json` Shows (`src/agent_interop.ts` — 2026-12-22):**
   - The tool `physproof_metal_status`, the resource `physproof://metal` and the agent search asked storage for `soc/metal-status.json`, but the file is stored as `head/metal-status.json`. Nobody saw an error, because they fell back to the copy in the release: `12` crates at `5c3a885`, while the site showed `15` at `73a50f6`.

@@ -3568,7 +3568,7 @@ define_pool![
     ("\x16", "\x01", "ag.graph", "Surgical Semantic Dependency Graph API", "GRAPH API",
       "Queries /.well-known/graph for 1-hop or 2-hop upstream/downstream module cones and BFS shortest paths over the full Lean 4 import graph.\x1eLets AI tools trace exactly which foundational theorems feed into a target result without downloading the entire corpus."),
     ("\x16", "\x02", "ag.epistemic", "in-toto v1.2 Epistemic Manifest & Quorum", "EPISTEMIC QUORUM",
-      "Opens /epistemic-manifest.json containing SLSA/in-toto provenance, 4 non-Lean co-anchors (nanoda_lib, con-ron, slean, leanchecker), and security advisories.\x1eMachine-readable proof-of-checking dossier confirming independent verifiers agree on the corpus."),
+      "Opens /epistemic-manifest.json containing SLSA/in-toto provenance, the results of 3 proof checkers (nanoda_lib, con-ron, con-leche), 4 non-Lean co-anchors (mm0-c, cake_lpr, Ethos, Carcara), and security advisories.\x1eMachine-readable proof-of-checking dossier confirming independent verifiers agree on the corpus."),
     ("\x16", "\x01", "ag.rocrate", "RO-Crate 1.2 JSON-LD Research Object", "RO-CRATE 1.2",
       "Opens /ro-crate-metadata.json packaging corpus artifacts, licenses, and provenance as FAIR-compliant Schema.org JSON-LD.\x1eStandard scientific packaging format used by research archives and automated citation pipelines."),
     ("\x16", "\x01", "ag.datasets", "Schema.org DataCatalog Index", "DATASETS.JSON",
