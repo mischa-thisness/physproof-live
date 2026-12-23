@@ -1,8 +1,8 @@
 {
   "module": "PhysProof.Physics.CondensedMatter.TriangularLatticeBridge",
   "fingerprints": {
-    "decl_sig_sha256": "8162cde8719c2fd86ee98c34f62b74f76c25db9233ae3af4355472e05e22d250",
-    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "decl_sig_sha256": "71d213aab7c2f0e851f8efe4412dc606feb56b4d65e8f33ab72623f78b13b601",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
   "coverage_tier": "deep",
@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure-kernel bridge module witnessing universal optimality of the two-dimensional triangular lattice among all locally finite.",
-    "formal_envelope": "Quantifies universally over admissible potentials g and locally finite unit-density planar subsets C.",
-    "proof_engine": "Thin bridge re-exporting the vendored OAI.AtomicTriangular theorem via exact and simp."
+    "plain_thesis": "For an admissible potential, no planar set of density one beats the triangular lattice.",
+    "formal_envelope": "Every admissible potential g and every set C in the plane with asymptotic density one.",
+    "proof_engine": "Derives local finiteness from the density, then applies the vendored OAI.AtomicTriangular theorem."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel bridge module (PP-0217, scope=whole, E0, 0 sorrys, gated by AssertPureKernel)."
+    "audit_notes": "Pure-kernel bridge (PP-0217, scope=whole, E0, 0 sorrys)."
   },
   "literature": {
     "bib_keys": [
@@ -31,24 +31,24 @@
     "lineage": {
       "origin": {
         "bib_key": "GlimmJaffe1987",
-        "ref": "Classical ground-state lattice energy minimization in m",
-        "role": "Foundational mathematical physics context for infinite-volume ground-state energy per site."
+        "ref": "Background",
+        "role": "Context for the energy per site in infinite volume."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
-        "ref": "OAI.AtomicTriangular universal optimality formalization",
-        "role": "Upstream Lean 4 formalization of 2D triangular lattice energy minimization over unit-density."
+        "ref": "OAI.AtomicTriangular",
+        "role": "Proves the theorem for locally finite sets of density one."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Applies to arbitrary locally finite unit-density subsets C of the Euclidean plane.",
+    "hypothesis_delta": "Drops local finiteness, which density one implies (`locallyFinite_of_densityOne`).",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
-      "mathlib4": "Builds on Mathlib4 Euclidean geometry, Fourier/Laplace analysis.",
+      "mathlib4": "Supplies the geometry and the analysis.",
       "physlib_physlean": "Not present in PhysLean/HepLean.",
-      "coq_rocq": "No formalization of 2D triangular lattice universal optimality.",
-      "isabelle_afp": "Isabelle AFP contains sphere-packing/Kepler developments in 3D without.",
-      "other_lean": "Bridges the vendored openai/math OAI.AtomicTriangular Lean 4 proof."
+      "coq_rocq": "No formalization known.",
+      "isabelle_afp": "Flyspeck-Tame serves the Kepler proof in 3D.",
+      "other_lean": "Uses the vendored openai/math proof."
     }
   },
   "empirical": {
@@ -59,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Classical zero-temperature two-dimensional point particles interacting via integrable nonnegative completely monotone.",
+      "validity_envelope": "Classical points in the plane at zero temperature.",
       "where_idealization_breaks": [
-        "At finite temperature T > 0 in two dimensions, long-wavelength."
+        "Thermal motion destroys perfect order in two dimensions."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Repulsive particles confined to a plane, such as Abrikosov vortices or colloidal monolayers, crystallize.",
-    "paper_vs_kernel_trap": "This wrapper exports the zero-temperature point-configuration theorem from OAI.AtomicTriangular with no local potential-theory proofs.",
-    "key_equation_ascii": "forall g admissible, C locally-finite density-1: E_lattice(Lambda_tri, g) <= E_lower",
+    "physical_picture": "Particles that repel each other settle into triangles, like vortices in a superconductor.",
+    "paper_vs_kernel_trap": "The main step of `triangular_lattice_universal_energy_minimum` is the vendored proof; only local finiteness is derived here.",
+    "key_equation_ascii": "g admissible, C of density 1: E_lattice(g) <= E(g, C)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",
@@ -86,12 +86,20 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Complete monotonicity and integrability of radial profi",
+      "hypothesis_label": "Admissible potential",
       "formal_binder": "(hg : OAI.AtomicTriangular.AdmissiblePotential g)",
-      "what_breaks_if_dropped": "Non-completely-monotone radial potentials with tuned attractive wells or soft-core shoulders can favor.",
-      "witness_kind": "structural_boundary",
-      "kernel_witness_decl": null,
-      "witness_module": null
+      "what_breaks_if_dropped": "A potential that charges only one distance costs a suitable set of density one nothing.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.CondensedMatter.TriangularLatticeControls.triangular_lattice_universal_energy_minimum_needs_admissiblePotential",
+      "witness_module": "PhysProof.Physics.CondensedMatter.TriangularLatticeControls"
+    },
+    {
+      "hypothesis_label": "Density one",
+      "formal_binder": "(hd : OAI.AtomicTriangular.DensityOne C)",
+      "what_breaks_if_dropped": "A single point has energy zero.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.CondensedMatter.TriangularLatticeControls.triangular_lattice_universal_energy_minimum_needs_densityOne",
+      "witness_module": "PhysProof.Physics.CondensedMatter.TriangularLatticeControls"
     }
   ],
   "unification_pci": {
@@ -106,9 +114,9 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Physics.CondensedMatter.TriangularLattice.triangular_lattice_universal_energy_minimum",
-    "informal_claim": "For every admissible nonnegative completely monotone radial potential g and every locally finite.",
+    "informal_claim": "For every admissible potential the triangular lattice has the lowest energy at density one.",
     "key_tactic_idioms": [],
-    "anti_goodhart_lesson": "Restricting comparison only to Bravais lattices (Rankin/Montgomery theta-function minimization) is vastly.",
+    "anti_goodhart_lesson": "A comparison with other lattices only would prove much less.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -123,5 +131,5 @@
       }
     ]
   },
-  "open_next_step": "Instantiate AdmissiblePotential explicitly for Gaussian exp(-alpha*r^2) and integrable inverse-power r^(-2s) (s)."
+  "open_next_step": "Extend admissibility from exp(-t) to t^(-s), with t the squared distance."
 }

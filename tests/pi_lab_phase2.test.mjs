@@ -108,7 +108,7 @@ test('Phase 2 #lab/pi: Counter-Barrier CSP, +0 B cold boot, tips.wasm parity & 1
     assert.ok(body.includes('\x1e') && body.length >= 120, `tips.wasm ${key} must include dual-layer plain-English body`);
   }
 
-  // Verify 14-Gate NumberTheory pillar shard & locked citations (all 8 Pi Lab modules)
+  // Verify 14-Gate NumberTheory pillar shard & locked citations (all 9 Pi Lab modules)
   const shard = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'dossier-numbertheory.json'), 'utf8'));
   const lock = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'citation-lock.json'), 'utf8'));
   assert.equal(shard.schema, 'ppl-dossier-shard-v2');
@@ -116,7 +116,7 @@ test('Phase 2 #lab/pi: Counter-Barrier CSP, +0 B cold boot, tips.wasm parity & 1
   assert.equal(shard.area_slug, 'numbertheory');
   const mods = Object.keys(shard.modules);
   const piMods = mods.filter((m) => m.startsWith('PhysProof.NumberTheory.Pi.'));
-  assert.equal(piMods.length, 8, `Expected 8 NumberTheory.Pi modules, got ${piMods.length}`);
+  assert.equal(piMods.length, 9, `Expected 9 NumberTheory.Pi modules, got ${piMods.length}`);
   assert.ok(mods.includes('PhysProof.NumberTheory.Zeta.HasseWeilSpectralBridge'), 'Expected HasseWeilSpectralBridge in dossier-numbertheory.json');
   for (const m of [
     'PhysProof.NumberTheory.Pi.BorelNormality',
@@ -146,6 +146,10 @@ test('Phase 2 #lab/pi: Counter-Barrier CSP, +0 B cold boot, tips.wasm parity & 1
       assert.equal(lock.entries[ck].retracted, false);
     }
   }
+  // StonehamControls has a standard-tier sheet, whose literature the wire shard packs as a list
+  const controls = shard.modules['PhysProof.NumberTheory.Pi.StonehamControls'];
+  assert.equal(controls?.drift?.status, 'FRESH');
+  assert.deepEqual(controls.research_dossier.literature[0], ['Stoneham1973', 'BaileyCrandall2002', 'PhysProof2026']);
 
   // Verify Wave 4 proofs.json (79 total, 15 Pi Lab closures), append-only lab-pi.json (19 dispatches),
   // and Campaign Monograph wiring across docs_catalog.js and llms.txt

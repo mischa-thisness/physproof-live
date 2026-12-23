@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationTheory.SourceCodingItsCryptoBridge",
   "fingerprints": {
-    "decl_sig_sha256": "8487d08c42a13468f755775f753c60b5ff5daee6f7973d4a98cc041e9c963c7e",
+    "decl_sig_sha256": "631db7a9545400c80ce9bdc8b7d0839ff10bb8bd1fcaac7eb902ec1e591f3556",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "7e58043e3fdc0ff962828b8a2a0524e0c8e594e089389ec5ffd71c4bc8beb80c"
   },
@@ -12,15 +12,17 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Couples PhysProof Shannon source-coding.",
-    "formal_envelope": "Whole-scope pure-kernel proof (assert_pure_kernel).",
+    "plain_thesis": "Under perfect secrecy the key needs a code at least as long as the message entropy.",
+    "formal_envelope": "Covers XOR of n-bit words and all Kraft codes.",
     "proof_engine": "Proves joint-to-product factorization."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
-    "adversarial_guards": [],
+    "adversarial_guards": [
+      "otp_perfect_secrecy_key_min_expected_length_needs_perfect_secrecy"
+    ],
     "audit_notes": "Pure-kernel verified via assert_pure_kernel."
   },
   "literature": {
@@ -31,17 +33,17 @@
     "lineage": {
       "origin": {
         "bib_key": "NielsenChuang2010",
-        "ref": "Ch. 11 and Ch. 12.6 (S)",
-        "role": "Foundational link between Shannon source."
+        "ref": "Ch. 11, 12.2 and 12.6",
+        "role": "Links entropy and coding."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "Foundations.InformationTheory.SourceCodingItsCryptoBrid",
-        "role": "Couples PhysProof SourceCoding and JointDistribution directly to PhysProofISA otpEncrypt, otpByteSliceEncrypt, and wcMac61"
+        "ref": "Source coding and one-time pad",
+        "role": "Joins coding and the one-time pad."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Couples noncomputable real-valued FinDist.",
+    "hypothesis_delta": "Joins two textbook theorems in one statement.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib lacks Shannon OTP key-compression.",
@@ -69,7 +71,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Single-use uniform independent keys.",
       "where_idealization_breaks": [
-        "Two-time-pad key reuse or biased."
+        "A key that is reused or biased."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -83,21 +85,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "XORing plaintext with a uniform n-bit key yields independent ciphertext with zero mutual information.",
-    "paper_vs_kernel_trap": "Unlike informal key-entropy bounds, otp_key_min_expected_length requires uniform BitVec probabilities.",
-    "key_equation_ascii": "I(M; otpEncrypt(M, Unif_n)) = 0;  kraftA",
+    "physical_picture": "XOR with a uniform key leaks no information.",
+    "paper_vs_kernel_trap": "otp_key_min_expected_length needs a uniform key.",
+    "key_equation_ascii": "I(M; M xor K) = 0  implies  H(M) <= E[code length of K]",
     "glossary_anchors": [
       "mac61"
     ]
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Uniform key distribution premise",
-      "formal_binder": "(hUnif : forall k : BitVec n, p.prob)",
-      "what_breaks_if_dropped": "For n >= 2, dropping hUnif allows p.",
-      "witness_kind": "structural_boundary",
-      "kernel_witness_decl": null,
-      "witness_module": null
+      "hypothesis_label": "Perfect secrecy",
+      "formal_binder": "(hSec : mutualInfo (otpJoint pM pK) = 0)",
+      "what_breaks_if_dropped": "A constant key has a short code and hides nothing.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.InformationTheory.ItsCryptoBridge.otp_perfect_secrecy_key_min_expected_length_needs_perfect_secrecy",
+      "witness_module": "PhysProof.Foundations.InformationTheory.SourceCodingItsCryptoBridge"
     }
   ],
   "unification_pci": {
@@ -123,14 +125,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.InformationTheory.ItsCryptoBridge.otp_perfect_secrecy_key_min_expected_length",
-    "informal_claim": "For any n-bit message distribution pM and key.",
+    "informal_claim": "Perfect secrecy costs at least H(M) bits of key.",
     "key_tactic_idioms": [
-      "Unique-key Finset.",
-      "Joint-equals-produ"
+      "norm_num",
+      "simp"
     ],
-    "anti_goodhart_lesson": "Always pair zero-leakage cryptographic.",
+    "anti_goodhart_lesson": "State the key cost, not only the secrecy.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend exact uniform-key zero-leakage."
+  "open_next_step": "Allow a small information leak."
 }

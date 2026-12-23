@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.SpectralGapUndecidability",
   "fingerprints": {
-    "decl_sig_sha256": "9f92d56b8fe313702906902de5163472c1a436bb7d7fb5c36675bdba23ee7f31",
+    "decl_sig_sha256": "32d991a79c413afab15f21e167690590c493e869cc2474f00b89e0a52a310544",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
@@ -25,7 +25,9 @@
       "PhysProof.CubittPerezWolfEncodingProperty.halts_implies_gapless",
       "PhysProof.CubittPerezWolfEncodingProperty.spectral_gap_undecidable",
       "PhysProof.CubittPerezWolfTheorem1Property.spectral_gap_undecidable",
+      "PhysProof.exists_gapped_missed_by_sequence",
       "PhysProof.exists_gapped_not_certified",
+      "PhysProof.exists_gapped_search_silent",
       "PhysProof.finiteVolumeAssemblyControl_not_hermitian",
       "PhysProof.gapped_or_gapless_undecidable",
       "PhysProof.halting_iff_gapped_not_halting_iff_gapless",

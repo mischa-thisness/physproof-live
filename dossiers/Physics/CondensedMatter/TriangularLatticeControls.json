@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.CondensedMatter.TriangularLatticeControls",
+  "fingerprints": {
+    "decl_sig_sha256": "90d76935dd0b0812c017bd45950c176450b48a534c75d07cafdfbd4190a59f6c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The triangular lattice need not have the lowest energy if the density or the potential is unrestricted.",
+    "formal_envelope": "A single point, and a potential that charges only the nearest-neighbour distance.",
+    "proof_engine": "Rational points on a line miss that distance, because sqrt(3) is irrational."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.CondensedMatter.TriangularLatticeControls.triangular_lattice_universal_energy_minimum_needs_admissiblePotential",
+      "PhysProof.Physics.CondensedMatter.TriangularLatticeControls.triangular_lattice_universal_energy_minimum_needs_densityOne"
+    ],
+    "audit_notes": "Kernel-clean counterexamples for the hypotheses of `PhysProof.Physics.CondensedMatter.TriangularLatticeBridge`."
+  },
+  "literature": {
+    "bib_keys": [
+      "OpenAIMath2026",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "OAI.AtomicTriangular",
+        "role": "Proves the energy theorem tested here."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Triangular lattice bridge",
+        "role": "States the hypotheses that the examples violate."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Each example violates exactly one hypothesis.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Absent.",
+      "physlib_physlean": "Absent.",
+      "coq_rocq": "Not checked.",
+      "isabelle_afp": "Not checked.",
+      "other_lean": "None known."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "The vendored definitions of density and energy.",
+      "where_idealization_breaks": [
+        "A single spike is not physical."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A force that acts at just one distance is easily avoided, so it does not favour the lattice.",
+    "paper_vs_kernel_trap": "The set in the second example has density one, yet lies on a line.",
+    "key_equation_ascii": "g(t) = 1 if t = 2/sqrt3, else 0;  E(g, onLine) = 0 < E_lattice(g)",
+    "glossary_anchors": [
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Density one",
+      "formal_binder": "(hd : OAI.AtomicTriangular.DensityOne C)",
+      "what_breaks_if_dropped": "A single point has energy zero.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.CondensedMatter.TriangularLatticeControls.triangular_lattice_universal_energy_minimum_needs_admissiblePotential",
+    "informal_claim": "For a potential that is not admissible, a set of density one can have lower energy than the lattice.",
+    "key_tactic_idioms": [
+      "Real.sqrt_lt_sqrt",
+      "Nat.floor"
+    ],
+    "anti_goodhart_lesson": "Check that a counterexample meets every other hypothesis.",
+    "difficulty_tier": "grad_core"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find a smooth potential that favours another configuration."
+}

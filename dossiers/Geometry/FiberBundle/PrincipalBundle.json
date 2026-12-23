@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.PrincipalBundle",
   "fingerprints": {
-    "decl_sig_sha256": "647551df692f3181fcc3e9dc4008fef19a3e022aab909c58b1d5e41d47ed1988",
+    "decl_sig_sha256": "fc148cfee15a8735a8d775b2b09a3ce43b5b108e6af50d3ed113280df03727ca",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes topological principal G-bundles via continuous fiberwise G-torsor division, set-theoretic Cech cocycles, and open-orbit.",
-    "formal_envelope": "Proves fiber torsor uniqueness, continuous division from local coordinates, set-theoretic Cech cocycles.",
-    "proof_engine": "Topological group continuity, classical choice division extraction, and open-orbit homeomorphisms."
+    "plain_thesis": "Defines topological principal bundles by a continuous division map on fibers.",
+    "formal_envelope": "Proves that a bundle has a continuous section exactly when it is trivializable, for every topological group.",
+    "proof_engine": "Divides each point by the section over its base point."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Kernel-clean proof, but orbit_isOpenMap maps into total space P, forcing open fibers."
+    "audit_notes": "Kernel-clean. The section theorem no longer assumes open orbit maps, which with a section force a discrete base (`PrincipalBundle.discrete_base_of_isOpenMap_orbit`)."
   },
   "literature": {
     "bib_keys": [
@@ -32,23 +32,23 @@
       "origin": {
         "bib_key": "YangMills1954",
         "ref": "Sec. II",
-        "role": "Local gauge symmetry motivating principal G-bundles"
+        "role": "Local gauge symmetry."
       },
       "direct_formalized_source": {
         "bib_key": "KobayashiNomizu1963",
         "ref": "Ch. I, Sec. 5",
-        "role": "Principal bundles, transition cocycles, and global sections"
+        "role": "Principal bundles and their sections."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Uses HasContinuousDivision without local trivializations, unbundled set-theoretic LocalSection records, and an open orbit-map axiom.",
+    "hypothesis_delta": "Uses HasContinuousDivision instead of local trivializations; a LocalSection need not be continuous.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Has FiberBundle and VectorBundle, without.",
-      "physlib_physlean": "Gauge representation theory without topological.",
-      "coq_rocq": "Partial fiber-space formalizations without topological.",
-      "isabelle_afp": "Manifold charts exist without principal.",
-      "other_lean": "Standalone topological G-torsor bundle infrastructure."
+      "mathlib4": "Has fiber and vector bundles, but no principal ones.",
+      "physlib_physlean": "Has gauge representations only.",
+      "coq_rocq": "Covers fiber spaces in part.",
+      "isabelle_afp": "Has manifolds, but no principal bundles.",
+      "other_lean": "Used by Connection."
     }
   },
   "empirical": {
@@ -61,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Topological groups G acting continuously and freely on fiber spaces.",
       "where_idealization_breaks": [
-        "Point-set topology lacks smooth manifold charts required for differential."
+        "Without charts there is no smooth structure."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A principal bundle attaches an origin-free gauge-group torsor over each base point, relating overlapping.",
-    "paper_vs_kernel_trap": "Continuous trivialization inverses require HasContinuousDivision; assuming open orbit maps alone would leave continuousOn_division unproved.",
-    "key_equation_ascii": "g_UV(x) * g_VW(x) = g_UW(x)  for x in U cap V cap W",
+    "physical_picture": "Over each point of the base sits a copy of the group without an origin; `transitionFunction` compares two choices.",
+    "paper_vs_kernel_trap": "Textbooks use local triviality for the section theorem; here continuous division on fiber pairs is enough.",
+    "key_equation_ascii": "g_VW(x) * g_UV(x) = g_UW(x)  for x in U cap V cap W",
     "glossary_anchors": [
       "classical-choice",
       "mathlib4"
@@ -85,9 +85,9 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Open group-orbit maps",
-      "formal_binder": "(orbit_isOpenMap : ∀ p : P, IsOpenMap (fun g : G => g •))",
-      "what_breaks_if_dropped": "Without orbit_isOpenMap, the proof cannot deduce IsOpenMap psi from fiber unions.",
+      "hypothesis_label": "Continuity of the section",
+      "formal_binder": "∃ sigma : C(M, P)",
+      "what_breaks_if_dropped": "Without continuity a section always exists, because the projection is surjective.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -105,15 +105,15 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.global_section_iff_trivial",
-    "informal_claim": "Under total-space open orbit maps, a topological principal G-bundle admits a continuous torsor division map on fiber pairs.",
+    "informal_claim": "A topological principal G-bundle has a continuous global section exactly when it is trivializable.",
     "key_tactic_idioms": [
       "have",
       "rw",
       "intro"
     ],
-    "anti_goodhart_lesson": "Define principal bundles via free torsor fibers and local cocycles.",
+    "anti_goodhart_lesson": "Test each hypothesis on the simplest example.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Connect topological PrincipalBundle trivializations to ContMDiff smooth Lie-group principal bundles."
+  "open_next_step": "Add smooth principal bundles of Lie groups."
 }

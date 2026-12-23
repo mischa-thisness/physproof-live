@@ -1,0 +1,128 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.TimeDecaySpectralGap",
+  "fingerprints": {
+    "decl_sig_sha256": "cc8f7a1302fdfa786e7591dc7262a3b660d5958d8bc9734d55734b1cf45efbab",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Exponential decay in imaginary time on states with dense span means a unique vacuum with a spectral gap.",
+    "formal_envelope": "Self-adjoint Hamiltonians with a spectral measure and a ground state of energy zero.",
+    "proof_engine": "The decay bounds an integral of exp(-t x), so no spectral weight lies below the gap."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.TimeDecaySpectralGap.decay_for_all_operators_excludes_excitations",
+      "PhysProof.TimeDecaySpectralGap.twoLevel_massGapB"
+    ],
+    "audit_notes": "Kernel-clean. Replaces a theorem of `PhysProof.Analysis.SpectralGap.CorrelationDecay` whose premises exclude every excited state."
+  },
+  "literature": {
+    "bib_keys": [
+      "GlimmJaffe1987",
+      "ReedSimon1980",
+      "HastingsKoma2006",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GlimmJaffe1987",
+        "ref": "Euclidean field theory",
+        "role": "Relates the mass gap to decay in Euclidean time."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "TimeDecaySpectralGap",
+        "role": "States and proves the equivalence."
+      },
+      "modern_refinements": [
+        {
+          "bib_key": "HastingsKoma2006",
+          "ref": "Spectral gap and decay",
+          "role": "Proves the opposite direction for decay in space."
+        }
+      ]
+    },
+    "hypothesis_delta": "The constant of the decay may depend on the state.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "No mass gap criterion.",
+      "physlib_physlean": "Not checked.",
+      "coq_rocq": "Not checked.",
+      "isabelle_afp": "Not checked.",
+      "other_lean": "None known."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One Hilbert space with a ground state.",
+      "where_idealization_breaks": [
+        "Decay for all operators at every distance leaves only the vacuum."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Imaginary time damps states at their energy. If all but the vacuum fade like exp(-m t), no energy lies between 0 and m.",
+    "paper_vs_kernel_trap": "The decay is in imaginary time, not in space. An excited state must exist, or the gap says nothing.",
+    "key_equation_ascii": "|<v, exp(-tH) v> - |<Omega,v>|^2| <= C_v exp(-m t), dense span  ==>  gap >= m",
+    "glossary_anchors": [
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "An excited state exists",
+      "formal_binder": "(hexcited : E.pvm.proj (Ioi 0) measurableSet_Ioi ≠ OrthogonalProjection.zero)",
+      "what_breaks_if_dropped": "With only a vacuum the decay holds, and there is no excited level.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.0,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.TimeDecaySpectralGap.time_decay_implies_massGapB",
+    "informal_claim": "If excited states exist, decay like exp(-m t) in imaginary time gives a mass gap of at least m.",
+    "key_tactic_idioms": [
+      "measure_mono_null",
+      "ge_of_tendsto"
+    ],
+    "anti_goodhart_lesson": "Exhibit a model of all premises, here a two-level system.",
+    "difficulty_tier": "grad_core"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Apply it to the constructed free scalar field."
+}

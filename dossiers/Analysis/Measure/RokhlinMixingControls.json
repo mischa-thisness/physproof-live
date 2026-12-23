@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Analysis.Measure.RokhlinMixingControls",
+  "fingerprints": {
+    "decl_sig_sha256": "8fcb3eb91a9bc67fa060ae2c07ccfa6f4585c5e85d69a70bb3a4034649ba2f81",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Mixing of all orders fails for an infinite measure that mixes in pairs, and for the identity on a fair coin.",
+    "formal_envelope": "A shift on progression-free sequences, the identity on two points, and every infinite measure that mixes.",
+    "proof_engine": "The infinite measure is zero on meagre sets and infinite otherwise; progressions are excluded."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Analysis.Measure.RokhlinMixingControls.mixing_all_finite_orders_needs_mixing",
+      "PhysProof.Analysis.Measure.RokhlinMixingControls.mixing_all_finite_orders_needs_probability_measure"
+    ],
+    "audit_notes": "Kernel-clean counterexamples for the hypotheses of `PhysProof.Analysis.Measure.RokhlinMixingBridge`."
+  },
+  "literature": {
+    "bib_keys": [
+      "GelfandVilenkin1964",
+      "OpenAIMath2026",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GelfandVilenkin1964",
+        "ref": "Vol. 4, Ch. IV",
+        "role": "Background on measures in linear spaces."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "RokhlinMixingControls",
+        "role": "Gives the counterexamples."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "An infinite measure that mixes takes only the values 0 and infinity (`measure_eq_zero_or_top_of_isMixing`).",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "No mixing of higher order.",
+      "physlib_physlean": "Absent.",
+      "coq_rocq": "Not checked.",
+      "isabelle_afp": "Not checked.",
+      "other_lean": "None known."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "The vendored definitions of mixing.",
+      "where_idealization_breaks": [
+        "No infinite sigma-finite measure mixes in this sense."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Two events can forget each other in time while three never do, if the total measure is infinite.",
+    "paper_vs_kernel_trap": "An infinite measure that mixes has no set of finite positive measure, so the example is not sigma-finite.",
+    "key_equation_ascii": "x(a) = x(a+d) = 1, d != 0  ==>  x(a+2d) = 0  (no progressions)",
+    "glossary_anchors": [
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Probability measure",
+      "formal_binder": "[IsProbabilityMeasure μ]",
+      "what_breaks_if_dropped": "Mixing in pairs no longer implies mixing in triples.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.2,
+    "information_weight": 0.6,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Analysis.Measure.RokhlinMixingControls.mixing_all_finite_orders_needs_probability_measure",
+    "informal_claim": "Without a probability measure, a measure-preserving map can mix in pairs and fail to mix in triples.",
+    "key_tactic_idioms": [
+      "IsMeagre",
+      "Measure.ofMeasurable"
+    ],
+    "anti_goodhart_lesson": "Back each hypothesis with a counterexample that lacks only this one.",
+    "difficulty_tier": "grad_core"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Restate mixing for sets of finite measure."
+}

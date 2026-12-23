@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Foundations.Computability.BlindSpot",
+  "fingerprints": {
+    "decl_sig_sha256": "622c53d739eb2ecdd28854438df102d270223a1b0430f81bac51b36f7ec995bd",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Computes, from any sound test for a gap, a gapped instance that the test misses, whenever halting can be encoded.",
+    "formal_envelope": "Any computable encoding that makes halting programs gapless and all others gapped.",
+    "proof_engine": "Runs the test on the encoding of its own program (`exists_diagonal`)."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Kernel-clean. A classical diagonal argument; new is only its use for tests of a promise such as the spectral gap."
+  },
+  "literature": {
+    "bib_keys": [
+      "Turing1936",
+      "CubittPerezGarciaWolf2015",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Turing1936",
+        "ref": "Section 8",
+        "role": "Introduces the diagonal argument for undecidability."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "BlindSpot",
+        "role": "States the diagonal argument for two arbitrary predicates."
+      },
+      "modern_refinements": [
+        {
+          "bib_key": "AlphaProof2026Nature",
+          "ref": "Search for proofs and disproofs",
+          "role": "Motivates the case of a two-sided search."
+        }
+      ]
+    },
+    "hypothesis_delta": "Uses two arbitrary predicates instead of a set and its complement.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Rice and halting theorems, no promise version.",
+      "physlib_physlean": "Absent.",
+      "coq_rocq": "Not checked.",
+      "isabelle_afp": "Not checked.",
+      "other_lean": "None known."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Tests that are partial recursive programs.",
+      "where_idealization_breaks": [
+        "A test with a halting oracle is not covered."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A sound test never calls a gapless material gapped. A program computes a gapped material on which it never answers.",
+    "paper_vs_kernel_trap": "The missed instance depends on the test: another sound test may accept it.",
+    "key_equation_ascii": "s sound  ==>  Gapped(G(s)) and s does not accept G(s),  G computable",
+    "glossary_anchors": [
+      "computability-bb-ck"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Soundness of the test",
+      "formal_binder": "(∀ a, Gapless a → ¬ Accepts s a)",
+      "what_breaks_if_dropped": "A test that accepts every instance misses nothing.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.7,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Foundations.Computability.BlindSpot.computable_blind_spot",
+    "informal_claim": "One computable map sends every sound test to a gapped instance that the test does not accept.",
+    "key_tactic_idioms": [
+      "Code.exists_code",
+      "Partrec.rfindOpt"
+    ],
+    "anti_goodhart_lesson": "Give the missed instance by a computable map; existence says less.",
+    "difficulty_tier": "grad_core"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Bound the size of the missed instance by the size of the test."
+}

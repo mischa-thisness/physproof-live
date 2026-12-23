@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed (Theorems With Fewer Assumptions)
+- **43 Dossiers & Corpus Refresh (`dossiers/**/*.json`, `public/data/*` — 2026-12-23):**
+  - PhysProof `a47ad6bf` adds seven modules, drops or widens hypotheses in six theorems, and removes 31 theorems whose names promised more than they proved.
+  - The seven modules have a page each: the price of restarting a search, gapped instances that a sound test misses, the spectral gap from decay in imaginary time, and four sets of counterexamples.
+  - On seven older pages, the row on what breaks without a hypothesis now names a Lean counterexample. Before, it described one in words, and in the case of `CourtadeKumarBridge` only in half a sentence.
+  - The pages of the six theorems state the new hypotheses. Pages that mentioned a removed theorem no longer do.
+  - All pages together may take 3.55 MB, and main was 1.8 KB below that. The seven new pages need 10.2 KB, so they are short, and 26 older pages lose 9.4 KB: sentences that broke off in the middle or repeated others are now short and complete. About 0.7 KB are left.
+  - The page of `TriangularLatticeBridge` no longer asks for an integrable potential, which the definition never did. The page of `NonlocalRealism` says that `wheeler_survives_bell` is Bell's theorem alone. The pages of `MassGapFromLattice`, `LCQFT`, `Reconstruction` and `StonesTheorem` had a wrong formula or claim, which is corrected. The page of `GrandUnification` names the two axioms behind `grand_unified_bootstrap_unconditional`, and no longer a placeholder that only `grand_unified_bootstrap` uses. For the embeddings of the gauge groups it now cites Baez and Huerta. The next step on the page of `HaagKastler`, a net for the free massive field, exists already, so the page names another one.
+  - The test for the pi lab expects nine modules under `NumberTheory/Pi`, and also checks the compact page of `StonehamControls`.
+  - The browser test of all views now looks for the group sizes of `#graph` in `meta.json`, where the view reads them. Without that file on its list, the test passed only when some module count equalled an altered figure of another file.
+  - The stored Lean export takes in fresh `#formalization_env_v2_file` runs for the changed and new modules only. `vendor.bin` lists three more Mathlib files: `Mathlib.Analysis.Calculus.Deriv.Abs`, `Mathlib.Topology.Baire.BaireMeasurable` and `Mathlib.Topology.Baire.LocallyCompactRegular`.
+
 ### Added (Check Before Every Deploy)
 - **Changed Scripts Need a New Version Number (`scripts/predeploy_check.mjs`, `wrangler.jsonc`, `package.json`, `tests/predeploy_check.test.mjs`, `tests/helpers/worker.mjs`, `AGENTS.md`, `README.md` — 2026-12-23):**
   - Browsers keep scripts, style sheets and Wasm files for a day under the version number. At least two deploys on 2026-12-23 changed such files without a new number, so returning visitors could mix old and new ones.
@@ -28,7 +40,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Extended `stage0_lrat.wasm` (`14,886 B < 16 KiB`) with `q411_rv64_dot_exec`, 64-lane vector scratch export, and `#![no_std]` constant-time `PCA1` Wegman-Carter `F_{2^61-1}` MAC sign/verify (`pca1_mac61_sign_demo` / `pca1_mac61_verify`); synced `public/soc.wasm` (`< 32 KiB`, rebuilt from `physproof-system` with `SOC-015` `pp_q411_mac_tile` gate-model C-ABI exports `soc_q411_mac_*` and 64 KiB UART buffer).
   - Added Stage 1 3-way browser lockstep toggle (lazily instantiating `/soc.wasm` on click and asserting `0-LSB` `RV64IM == SOC-015 Silicon`, `256` constant cycles/dot, `early_exit_en = 0`), Stage 3 interactive "Break the `<N>`-SLOC Gate" adversarial tamper sandbox (live hex `.pcbm` + `PCA1` MAC / VCG / dummy-CNF mutations, JSON `PccWireGate0` mutations, and `kernel.wasm` `changed_builtins` NDJSON mutations with direct `#verify/...` theorem links), and Stage 4 multi-hardware Class-C empirical Split-K / Batch-GEMM matrix (`/splitk-empirical.json`, anonymized `CPU-x86_64-AVX` & `GPU-SM120-CUDA`, `kernel_authority = 0`) visually separated from Class-A pure-`CIC_0` theorems.
   - Bumped `ASSET_REV` and package version to `0.19.35` (`/__edge_root_v169`) for atomic cache-busted script/Wasm delivery.
-
 ### Changed (Two Theorems Now Prove What Their Names Say)
 - **Five Dossiers, Journal Entry & Corpus Refresh (`dossiers/Physics/QFT/{Axioms,Constructive}/*.json`, `dossiers/Targets/YangMillsMassGap.json`, `dossiers/Validation/ParticlePhysics/ConstructiveQFTTest.json`, `chronicle/milestones.json`, `public/data/*` — 2026-12-23):**
   - PhysProof replaces two theorems that said less than their names. `yang_mills_lattice_mass_gap` was plain arithmetic and now proves a ground state and a gap for the transfer operator of each finite lattice. `haarKurtosis_ne_gaussian` compared a typed-in `2` with `3`, and `haarKurtosis_su2_ne_gaussian` now follows from integrals over `SU(2)`.

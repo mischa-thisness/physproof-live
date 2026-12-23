@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Axioms.Reconstruction",
   "fingerprints": {
-    "decl_sig_sha256": "9f990e7c2299f39f1b64f6bebb28f50c0d12bf0f6c3828a935b8e4ba2a338cc5",
+    "decl_sig_sha256": "5dd47dc65045752e78b311a205dd4559234fc9d17da5f0ff25f623d920201879",
     "axiom_closure_sha256": "a393defee22ef52e407a8e659694c057997c11c38d3891400f3dafe44ae7ae28",
     "empirical_links_sha256": "f29cea29c00d217a1862fe4d96db009b59f0ea155abf2014c0cfb6a870628bac"
   },
@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves two-point Osterwalder-Schrader reflection-positivity.",
-    "formal_envelope": "Embeds OSTheory two-point Schwinger functionals.",
-    "proof_engine": "Iterates reflection-positive Cauchy-Schwarz squaring."
+    "plain_thesis": "Proves that forward time translation contracts the two-point form of a Euclidean theory.",
+    "formal_envelope": "The step to a Wightman theory with a mass gap is a custom axiom.",
+    "proof_engine": "Applies Cauchy-Schwarz again and again, doubling the time at each step."
   },
   "epistemic_audit": {
     "headline_scope_grade": "toy_model",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": true,
     "adversarial_guards": [],
-    "audit_notes": "Headline OS_reconstruction_unconditional is graded."
+    "audit_notes": "Uses two custom axioms and a sorry; the contraction is proved."
   },
   "literature": {
     "bib_keys": [
@@ -31,24 +31,24 @@
     "lineage": {
       "origin": {
         "bib_key": "OsterwalderSchrader1973",
-        "ref": "Sections 3-4, Euclidea",
-        "role": "Originates the reflection-positivity framework bridging."
+        "ref": "Sections 3-4",
+        "role": "Reflection positivity and reconstruction."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "Sections II-IV, reflection-positive Hilbert space and C",
-        "role": "Supplies the dyadic reflection-positivity Cauchy-Schwarz contraction argument formalized at the two-point level"
+        "ref": "Sections II-IV",
+        "role": "The contraction argument."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Proves two-point positive-time reflection-positivity.",
+    "hypothesis_delta": "Treats two-point functions, not all n-point functions.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
-      "mathlib4": "Mathlib4 provides Lp spaces and.",
-      "physlib_physlean": "Not formalized in HepLean/PhysLean.",
-      "coq_rocq": "No Osterwalder-Schrader reflection-positivity or Euclidean.",
-      "isabelle_afp": "No Euclidean Schwinger-to-Wightman reconstruction theory.",
-      "other_lean": "First Lean 4 formalization of."
+      "mathlib4": "Supplies inner product spaces.",
+      "physlib_physlean": "No counterpart.",
+      "coq_rocq": "No counterpart.",
+      "isabelle_afp": "No counterpart.",
+      "other_lean": "None known."
     }
   },
   "empirical": {
@@ -59,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Euclidean quantum field theories on R^4 satisfying.",
+      "validity_envelope": "Reflection-positive Euclidean theories on R^4.",
       "where_idealization_breaks": [
-        "Fails for indefinite-metric gauge-fixed theories."
+        "Fails for gauge-fixed theories with an indefinite metric."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Wick rotation turns oscillatory time evolution into damped semigroups on OS_HilbertSpace, bounding correlations via OS_cauchy_schwarz and contraction iteration.",
-    "paper_vs_kernel_trap": "Osterwalder-Schrader reconstructs a theory from all n-point distributions, while this module still relies on reconstruction axioms and contains sorry.",
-    "key_equation_ascii": "<f, T(tau) f>_OS <= ||f||_OS * ||T(2*tau) f||_OS",
+    "physical_picture": "In imaginary time a state is damped, not rotated: by `OS_contraction_property` it never grows.",
+    "paper_vs_kernel_trap": "`OS_reconstruction_unconditional` only says that some nontrivial Wightman theory exists, not that it comes from the given one.",
+    "key_equation_ascii": "||T(t)f||^2 <= ||f|| ||T(2t)f||, t >= 0",
     "glossary_anchors": [
       "aqft-wightman"
     ]
@@ -86,7 +86,7 @@
     {
       "hypothesis_label": "Non-negative forward Euclidean time translation",
       "formal_binder": "(hτ : 0 ≤ τ)",
-      "what_breaks_if_dropped": "For tau < 0, ReflPos.timeTranslateTestFn (-tau).",
+      "what_breaks_if_dropped": "A backward translation can move a test function out of positive time.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -104,14 +104,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.OS_reconstruction_unconditional",
-    "informal_claim": "Given any OSTheory input, OS_massGap_existential_is_hypothesis_free exhibits an existential witness without tying the reconstructed field theory to that input.",
+    "informal_claim": "Some nontrivial Wightman theory exists, whatever Euclidean theory is given.",
     "key_tactic_idioms": [
-      "dyadic 2^k Cauchy-",
-      "support-preserving"
+      "pow",
+      "nlinarith"
     ],
-    "anti_goodhart_lesson": "An existential conclusion claiming some WightmanTheory exists can ignore its OSTheory hypothesis; OSReconstructionTwoPointTie binds reconstructed correlators to the input.",
+    "anti_goodhart_lesson": "An existential conclusion can ignore its input.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend two-point positive-time test-function."
+  "open_next_step": "Extend the contraction to n-point functions."
 }

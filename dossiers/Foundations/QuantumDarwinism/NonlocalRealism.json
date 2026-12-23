@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.NonlocalRealism",
   "fingerprints": {
-    "decl_sig_sha256": "955fba405111347ea1fd0d998bc9ace052eddf747936ed5ae6e2f43334d5bd26",
+    "decl_sig_sha256": "1d8c17b8ba1524d2aa9ffc33f61ad258c6e101cbf165a24ed78699d050fb32b8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Record-bundling composition module pairing an imported singlet Bell hidden-variable refutation with uncoupled.",
-    "formal_envelope": "Packages finite-dimensional Hilbert-space chain structures with redundancy at least two.",
-    "proof_engine": "Projects imported CHSH inequality contradictions and redundancy bounds."
+    "plain_thesis": "Restates Bell's theorem for the singlet, and defines a separate chain of redundant records.",
+    "formal_envelope": "Finite-dimensional Hilbert spaces with a redundancy of at least two.",
+    "proof_engine": "Applies `bells_theorem`; the bound on the redundancy is read off two fields of the structure."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -35,22 +35,22 @@
       "origin": {
         "bib_key": "Wheeler1990",
         "ref": "Proc. 3rd Int. Symp. Foundations of Quantum Mechanics",
-        "role": "Formulates it-from-bit emergence of classical outcomes without pre-existing hidden variables."
+        "role": "Classical outcomes without hidden variables."
       },
       "direct_formalized_source": {
         "bib_key": "Zurek2009",
         "ref": "Nat. Phys. 5, 181-188 (2009)",
-        "role": "Defines the envariance, einselection, and redundancy chain yielding emergent classicality."
+        "role": "Envariance, einselection and redundancy."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Bundles decoherence, envariance, singlet Bell refutation, and redundancy thresholds.",
+    "hypothesis_delta": "Puts decoherence, envariance, Bell's theorem and redundancy into one structure.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Uses InnerProductSpace; physics structures are.",
+      "mathlib4": "Has the CHSH and Tsirelson bounds.",
       "physlib_physlean": "Absent in PhysLean.",
-      "coq_rocq": "CHSH formalized separately; no Quantum.",
-      "isabelle_afp": "Bell inequalities exist; no Darwinist.",
+      "coq_rocq": "CHSH exists separately; no quantum Darwinism.",
+      "isabelle_afp": "Bell inequalities exist; no quantum Darwinism.",
       "other_lean": "Composes PhysProof BellTheorem and QuantumDarwinism."
     }
   },
@@ -62,9 +62,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Finite-dimensional bipartite/multipartite Hilbert spaces combining idealized singlet CHSH.",
+      "validity_envelope": "Finite-dimensional systems and an ideal singlet.",
       "where_idealization_breaks": [
-        "Loophole-free Bell tests require finite-sample statistical P-values."
+        "Real Bell tests need statistics for finite samples."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -78,9 +78,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Objective classical records require no local hidden variables: singlet correlations rule out local-hidden-variable models while preserving redundant macroscopic records.",
-    "paper_vs_kernel_trap": "Essays present Wheeler's it-from-bit emergence as one unified derivation, whereas wheeler_survives_bell simply pairs Bell refutation with uncoupled redundancy records.",
-    "key_equation_ascii": "¬ ∃ (model : LocalHiddenVariableModel), model.correlation 0 0 = quantumCorrelation_singlet 0 (π / 4) ∧ model.correlation 0 1 = quantumCorrelation_singlet 0 (-(π / 4)) ∧ model.correlation 1 0 = quantumCorrelation_singlet (π / 2) (π / 4) ∧ model.correlation 1 1 = quantumCorrelation_singlet (π / 2) (-(π / 4))",
+    "physical_picture": "No table of answers written in advance reproduces the correlations of a singlet.",
+    "paper_vs_kernel_trap": "`wheeler_survives_bell` is Bell's theorem alone; nothing in it uses the redundant records.",
+    "key_equation_ascii": "no local model has the correlations of the singlet at all settings (0 or pi/2, pi/4 or -pi/4)",
     "glossary_anchors": [
       "quantum-darwinism",
       "hensen-bell"
@@ -90,7 +90,7 @@
     {
       "hypothesis_label": "Local hidden-variable singlet realization",
       "formal_binder": "(h : ∃ (model : LocalHiddenVariableModel), model.correl)",
-      "what_breaks_if_dropped": "Assuming a local hidden-variable model matches the four singlet.",
+      "what_breaks_if_dropped": "A local model keeps CHSH at most 2, but the singlet reaches 2 sqrt(2).",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.wheeler_survives_bell",
       "witness_module": "PhysProof.Foundations.QuantumDarwinism.NonlocalRealism"
@@ -108,12 +108,11 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "wheeler_survives_bell",
-    "informal_claim": "No local hidden-variable model simultaneously reproduces the four singlet quantum.",
+    "informal_claim": "No local hidden-variable model gives the four correlations of the singlet.",
     "key_tactic_idioms": [
-      "exact",
-      "simp"
+      "bells_theorem"
     ],
-    "anti_goodhart_lesson": "Do not conflate structure bundling of compatible theorems.",
+    "anti_goodhart_lesson": "Two theorems side by side are not one derivation.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -128,5 +127,5 @@
       }
     ]
   },
-  "open_next_step": "Instantiate ObjectiveQuantumToClassicalChain on an explicit spin-star CNOT branching."
+  "open_next_step": "Build an ObjectiveQuantumToClassicalChain for an explicit spin star."
 }

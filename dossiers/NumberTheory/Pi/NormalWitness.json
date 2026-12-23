@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure number-theory and computability module (no physical dynamics) proving base-b Borel normality of coprime Stoneham constants stoneham b.",
-    "formal_envelope": "Proves summability, (0, 1) bounds, and irrationality of stoneham b c for all integers b, c.",
-    "proof_engine": "Combines Lifting-the-Exponent p-adic multiplicative-order lower bounds with geometric Weyl exponential-sum cancellation and ComputableReal prefix-machine."
+    "plain_thesis": "Proves that the Stoneham constant of coprime b, c >= 2 is normal in base b.",
+    "formal_envelope": "Summability, bounds in (0, 1) and irrationality hold for all b, c >= 2.",
+    "proof_engine": "Weyl's criterion with geometric sums; lifting the exponent bounds the order of b modulo powers of c."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.NumberTheory.Pi.prime_not_dvd_factorial"
     ],
-    "audit_notes": "CC0-1.0 pure-kernel number-theory and computability module (assert_no_sorry and assert_pure_kernel on all 11 public theorems; PP-0173, PP-0174)."
+    "audit_notes": "No sorry and only standard axioms in all 11 public theorems (PP-0173, PP-0174)."
   },
   "literature": {
     "bib_keys": [
@@ -35,24 +35,24 @@
     "lineage": {
       "origin": {
         "bib_key": "Stoneham1973",
-        "ref": "On absolute (j, epsilon)-normality in the rational frac",
-        "role": "Introduces Stoneham constants alpha_{b,c} and proves base-b normality from multiplicative order growth."
+        "ref": "On (j, epsilon)-normality",
+        "role": "Introduces the constants and proves normality for special pairs."
       },
       "direct_formalized_source": {
         "bib_key": "BaileyCrandall2002",
-        "ref": "Random Generators and Normal Numbers, Weyl-sum proof fo",
-        "role": "Provides the exponential-sum architecture reducing Stoneham normality to geometric residue cancellation modulo."
+        "ref": "Random Generators and Normal Numbers",
+        "role": "Gives the proof by exponential sums."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Matches full coprime generality for integers b, c >= 2 with Nat.Coprime b c, dropping odd-prime restrictions on Stoneham constants.",
+    "hypothesis_delta": "Covers all coprime integers b, c >= 2, without the restriction to odd primes.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib4 lacks constructive Borel-normal real witnesses and Stoneham constant exponential-sum bounds.",
-      "physlib_physlean": "No overlap; pure diophantine equidistribution and algorithmic information theory.",
-      "coq_rocq": "No Coq formalization of two-parameter Stoneham normality or constructive Borel-normal non-Martin-Lof-random witnesses.",
-      "isabelle_afp": "Isabelle AFP includes Champernowne-style normal number constructions without the full two-parameter Stoneham.",
-      "other_lean": "First pure-kernel Lean 4 proof of the full coprime two-parameter Stoneham theorem paired."
+      "mathlib4": "Has no constructed Borel-normal number.",
+      "physlib_physlean": "No overlap.",
+      "coq_rocq": "None known.",
+      "isabelle_afp": "None known.",
+      "other_lean": "No other proof known."
     }
   },
   "empirical": {
@@ -63,9 +63,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Pure number theory and algorithmic randomness over R for all coprime integer pairs b.",
+      "validity_envelope": "All coprime pairs of integers b, c >= 2.",
       "where_idealization_breaks": [
-        "Proves base-b normality of stoneham b c specifically in radix b; normality."
+        "Says nothing about normality in other bases."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -79,9 +79,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Mathematical intuition (pure number theory, no physical dynamics): spacing rational terms at b^(-c^k) locks base-b digit windows.",
-    "paper_vs_kernel_trap": "Paper Weyl-sum proofs invoke Lifting-the-Exponent uniformly across primes dividing c, glossing over the dyadic p = 2 exception.",
-    "key_equation_ascii": "stoneham(b, c) = sum_{k>=1} 1 / (c^k * b^(c^k)); Coprime b c => IsBorelNormal b (ston)",
+    "physical_picture": "Spacing the terms at b^(-c^k) fixes ever longer windows of base-b digits.",
+    "paper_vs_kernel_trap": "Papers lift the exponent for every prime that divides c; in Lean the prime 2 needs a case of its own.",
+    "key_equation_ascii": "stoneham(b, c) = sum_{k>=1} 1 / (c^k b^(c^k))",
     "glossary_anchors": [
       "pi-normality",
       "computability-bb-ck",
@@ -91,11 +91,11 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Coprimality of radix b and denominator parameter c",
-      "formal_binder": "(hbc : Nat.Coprime b c)",
-      "what_breaks_if_dropped": "Without Nat.Coprime b c, Borel normality is false in general.",
-      "witness_kind": "structural_boundary",
-      "kernel_witness_decl": null,
-      "witness_module": null
+      "formal_binder": "(hcop : Nat.Coprime b c)",
+      "what_breaks_if_dropped": "For b = 2 and c = 4 the binary digits are zero too often.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.NumberTheory.Pi.isBorelNormal_stoneham_needs_coprime",
+      "witness_module": "PhysProof.NumberTheory.Pi.StonehamControls"
     }
   ],
   "unification_pci": {
@@ -107,7 +107,7 @@
     "cross_pillar_bridges": [
       {
         "target_module": "PhysProof.NumberTheory.Pi.BorelNormality",
-        "mechanism": "Applies Wall's Weyl-equidistribution criterion for IsBorelNormal to the Stoneham shifted sequence."
+        "mechanism": "Applies Wall's criterion to the shifted sequence."
       }
     ]
   },
@@ -115,13 +115,13 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.NumberTheory.Pi.isBorelNormal_stoneham",
-    "informal_claim": "For all coprime integers b, c >= 2, the Stoneham constant stoneham b c = sum_{k>=1}.",
+    "informal_claim": "For coprime integers b, c >= 2, the Stoneham constant is normal in base b.",
     "key_tactic_idioms": [
-      "Lifting-the-Exponent p-a",
-      "omega modular arithmetic",
-      "Weyl geometric exponenti"
+      "obtain",
+      "refine",
+      "omega"
     ],
-    "anti_goodhart_lesson": "Proving exists_isBorelNormal nonconstructively via Lebesgue measure on [0, 1] gives zero computable witness; constructing.",
+    "anti_goodhart_lesson": "That almost all reals are normal names no example.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -139,5 +139,5 @@
       }
     ]
   },
-  "open_next_step": "Formalize Korobov-Bailey-Crandall pseudorandom normal generators driven by the base-2 Stoneham orbit with explicit discrepancy bounds."
+  "open_next_step": "Bound the discrepancy of the digits."
 }

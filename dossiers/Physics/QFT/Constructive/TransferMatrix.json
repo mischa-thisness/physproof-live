@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.TransferMatrix",
   "fingerprints": {
-    "decl_sig_sha256": "ed136e8c12f62917a7134e05c95fdb121a28ae93d1f26ffda53cf64faae8b29b",
+    "decl_sig_sha256": "763e2f6006d856a9f5af6f894a2d823e016fe96e14d8897aa820c1a7530721a2",
     "axiom_closure_sha256": "464f995401cd96bd1e650efe76bdd2eedc44d89cabaef346cb9c360b4fc0b4ec",
     "empirical_links_sha256": "f29cea29c00d217a1862fe4d96db009b59f0ea155abf2014c0cfb6a870628bac"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves pointwise Boltzmann-kernel identities, finite-sum OS.",
+    "plain_thesis": "Proves identities of the Boltzmann kernel between two time slices, and a 2D gap from posited eigenvalues.",
     "formal_envelope": "Defines SpatialLatticeHilbert as raw complex functions.",
     "proof_engine": "Uses real and complex exponential algebra."
   },
@@ -31,24 +31,24 @@
     "lineage": {
       "origin": {
         "bib_key": "OsterwalderSeiler1978",
-        "ref": "Section 3, reflection ",
-        "role": "Originates the spatial-temporal Wilson kernel."
+        "ref": "Section 3",
+        "role": "Reflection positivity on the lattice."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PP-0007 Boltzmann kernel lemmas, 2D SU(N) eigenvalue br",
-        "role": "Formalizes kernel exponential identities, 2D spectral gap exports, and the TransferMatrixSquareRootProperty interface"
+        "ref": "PP-0007",
+        "role": "Boltzmann kernels between time slices."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces Osterwalder-Seiler L^2(G^E, Haar) Peter-Weyl.",
+    "hypothesis_delta": "Works with plain functions instead of square-integrable ones.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
-      "mathlib4": "Mathlib4 provides Bochner integrals and.",
+      "mathlib4": "Supplies the Bochner integral.",
       "physlib_physlean": "Not covered in HepLean/PhysLean.",
-      "coq_rocq": "No lattice-gauge transfer-matrix formalization in.",
-      "isabelle_afp": "No Wilson lattice transfer-matrix or.",
-      "other_lean": "Combines genuine pointwise Boltzmann-kernel and."
+      "coq_rocq": "No transfer matrices.",
+      "isabelle_afp": "No transfer matrices.",
+      "other_lean": "Has pointwise Boltzmann kernels."
     }
   },
   "empirical": {
@@ -59,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Finite spatial-volume Euclidean lattice gauge.",
+      "validity_envelope": "Lattice gauge theory in a finite volume.",
       "where_idealization_breaks": [
-        "Breaks down at real nonzero baryon chemical."
+        "A real baryon chemical potential makes the weight complex."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,18 +75,18 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Slicing a Euclidean lattice into spatial configurations expresses each imaginary-time step as integration against a symmetric positive transferMatrix kernel.",
-    "paper_vs_kernel_trap": "Pointwise positivity of the Boltzmann kernel does not yield an L2 square-root operator; that factorization relies on transferMatrix_spectral_square_root_exists.",
-    "key_equation_ascii": "K(U, V) = exp(-beta * S_temp(U, V)) > 0; T = A^*",
+    "physical_picture": "Cutting the lattice into time slices turns a step of imaginary time into an integral against a positive transferMatrix kernel.",
+    "paper_vs_kernel_trap": "A positive kernel alone gives no square root of the operator; that step is the axiom `transferMatrix_spectral_square_root_exists`.",
+    "key_equation_ascii": "K(U, V) = exp(-beta * S(U, V)) > 0",
     "glossary_anchors": [
       "custom-axiom"
     ]
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Time-reversal symmetry of the inter-slice",
-      "formal_binder": "(hsymm : ∀ U V, temporalAction U V = temporal)",
-      "what_breaks_if_dropped": "Without hsymm, an asymmetric temporal action.",
+      "hypothesis_label": "Symmetry of the action between slices",
+      "formal_binder": "(hsymm : ∀ U V, temporalAction U V = temporalAction V U)",
+      "what_breaks_if_dropped": "An asymmetric action gives an asymmetric kernel.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -104,12 +104,12 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Constructive.transferMatrix_positive_unconditional",
-    "informal_claim": "Proves that transferMatrix factors as functional.",
+    "informal_claim": "By an axiom, the transfer matrix has a square root.",
     "key_tactic_idioms": [
-      "real-to-complex ex",
-      "OS spatial-diagona"
+      "push_cast",
+      "ring"
     ],
-    "anti_goodhart_lesson": "Pointwise positivity K(U, V) > 0.",
+    "anti_goodhart_lesson": "A kernel with positive entries need not give a positive operator.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

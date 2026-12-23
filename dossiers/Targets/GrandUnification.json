@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.GrandUnification",
   "fingerprints": {
-    "decl_sig_sha256": "828e58f87ebfeb707d6faa7865126268def6c75db5a7068032f0641b4f06e2b7",
+    "decl_sig_sha256": "d955941b92340a6730a4f6f251510c72204434755238daaf722c4f8e49b61cec",
     "axiom_closure_sha256": "9c49ec01ba1a0a4dcd748d0954b433494409c70bb5e4b4d62ce97f259740dd87",
     "empirical_links_sha256": "a8abf40035fd579a30858174d947e879e86129eeb69e344a236c81503d63c687"
   },
@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Transfers CompactSimpleLieGroup to Mathlib.",
-    "formal_envelope": "Proves suEquiv, suHomeomorph.",
-    "proof_engine": "Combines verified finite-dimensional matrix-group."
+    "plain_thesis": "Puts embeddings of gauge groups, anomaly cancellation and an assumed mass gap into single theorems.",
+    "formal_envelope": "Shows that SU(n) here and in Mathlib agree (suEquiv, suHomeomorph).",
+    "proof_engine": "Joins theorems from other modules; the mass gap comes from an axiom."
   },
   "epistemic_audit": {
     "headline_scope_grade": "toy_model",
@@ -25,29 +25,30 @@
   },
   "literature": {
     "bib_keys": [
-      "JaffeWitten2000"
+      "JaffeWitten2000",
+      "BaezHuerta2010"
     ],
     "lineage": {
       "origin": {
         "bib_key": "JaffeWitten2000",
-        "ref": "Mass-gap universality ",
-        "role": "Motivates the CompactSimpleLieGroup universality."
+        "ref": "Statement of the problem",
+        "role": "Asks for a mass gap for every compact simple group."
       },
       "direct_formalized_source": {
-        "bib_key": "JaffeWitten2000",
-        "ref": "Sections 3-5, SM/Z6 -> SU(5), Pati-Salam, and the commu",
-        "role": "Primary mathematical source for the verified GUT subgroup embeddings and Spin(10) commutative."
+        "bib_key": "BaezHuerta2010",
+        "ref": "Section 3",
+        "role": "Describes the embeddings of the gauge groups."
       },
       "modern_refinements": []
     },
     "hypothesis_delta": "Transfers imported SU(n) simplicity to Mathlib.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
-      "mathlib4": "Bridges PhysProof's SpecialUnitaryGroup to Mathlib4.",
+      "mathlib4": "Supplies matrix groups.",
       "physlib_physlean": "HepLean also formalizes SM.",
       "coq_rocq": "No SM -> SU(5).",
-      "isabelle_afp": "No Grand Unified Theory Lie-group.",
-      "other_lean": "Unites concrete Baez-Huerta SU(5)/Pati-Salam/Spin(10) embeddings."
+      "isabelle_afp": "No grand unified theories.",
+      "other_lean": "Concrete maps for SU(5), Pati-Salam and Spin(10)."
     }
   },
   "empirical": {
@@ -58,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Exact compact Lie-group and representation-theoretic.",
+      "validity_envelope": "Compact matrix groups and their representations.",
       "where_idealization_breaks": [
-        "Minimal non-supersymmetric Georgi-Glashow SU(5)."
+        "Experiments rule out the simplest SU(5) model."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -74,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Transfers CompactSimpleLieGroup structure onto Mathlib SU(n) via suHomeomorph to connect GUT embeddings.",
-    "paper_vs_kernel_trap": "Despite unconditional names, grand_unified_bootstrap_unconditional invokes constructive_yang_mills_existence_axiom and placeholder axioms.",
-    "key_equation_ascii": "SM / Z_6 -> SU(5) -> Spin(10) & SM -> PS -> Spin",
+    "physical_picture": "At high energy the three gauge groups may fit into one, SU(5) or Spin(10); `suHomeomorph` links two versions of SU(n).",
+    "paper_vs_kernel_trap": "grand_unified_bootstrap_unconditional rests on two axioms: Yang-Mills existence and compact_simple_classification.",
+    "key_equation_ascii": "SM/Z_6 -> SU(5) -> Spin(10),  SM -> Pati-Salam -> Spin(10)",
     "glossary_anchors": [
       "headline-scope-ledger"
     ]
@@ -85,7 +86,7 @@
     {
       "hypothesis_label": "Non-vanishing adjoint Higgs VEV scale v != 0",
       "formal_binder": "(hv : v ≠ 0)",
-      "what_breaks_if_dropped": "In the kernel, vevStabilizer v hv is dependently.",
+      "what_breaks_if_dropped": "At v = 0 the stabilizer would be all of SU(5).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -103,12 +104,12 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.grand_unified_proof_su5_unconditional",
-    "informal_claim": "Combines imported SM/Z6 -> SU(5) quotient injection.",
+    "informal_claim": "SM/Z_6 embeds in SU(5), the anomalies of 5* + 10 cancel, and an axiom gives a theory with a gap.",
     "key_tactic_idioms": [
-      "continuous multipl",
-      "multi-pillar conju"
+      "refine",
+      "anonymous constructor"
     ],
-    "anti_goodhart_lesson": "Bundling genuinely verified Lie-group theorems.",
+    "anti_goodhart_lesson": "A conjunction is only as strong as its weakest part.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

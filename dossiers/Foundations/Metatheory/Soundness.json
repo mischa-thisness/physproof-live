@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Metatheory.Soundness",
   "fingerprints": {
-    "decl_sig_sha256": "25283b0b18b4814fce205652295cddf761efefb365d6b029f5b6bcfa931c4d45",
+    "decl_sig_sha256": "3f8946285e9b98c72202a1a621bd62bd0856e36a33851291d1ad201a47cf8f25",
     "axiom_closure_sha256": "516073845a6f6a74f043035998cb7c55224b22eea196e0c4e18deebe00bb5b85",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Transports closedness, weakening and typehood from vendored Lean4Lean, and states unique typing as a hypothesis.",
-    "formal_envelope": "Wraps Lean4LeanAdapter for `IsDefEq.closedN'`, `IsDefEq.weakN` and `IsDefEq.isType`; one custom axiom, `typeCheck_sound`.",
+    "plain_thesis": "Carries closedness, weakening and typehood over from Lean4Lean; unique typing is a hypothesis.",
+    "formal_envelope": "Covers `IsDefEq.closedN'`, `IsDefEq.weakN` and `IsDefEq.isType`.",
     "proof_engine": "Transports Lean4Lean theorems across Lean4LeanAdapter, constructs Cantor-pairing encoders."
   },
   "epistemic_audit": {
@@ -34,13 +34,13 @@
     "lineage": {
       "origin": {
         "bib_key": "Ringer2019",
-        "ref": "Sec. 4.1, Mechanized metatheory of proof-assistant kern",
-        "role": "Survey lineage of self-verifying dependent type checkers"
+        "ref": "Sec. 4.1",
+        "role": "Surveys proof checkers that verify themselves."
       },
       "direct_formalized_source": {
         "bib_key": "DeepMindFormalPapers2026",
         "ref": "ThirdParty.DeepMind.Lean4Lean.Metatheory",
-        "role": "Upstream definitional-equality lemmas transported via Lean4LeanAdapter"
+        "role": "Supplies the lemmas on definitional equality."
       },
       "modern_refinements": []
     },
@@ -78,8 +78,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Transports Lean4LeanAdapter typing lemmas over VEnv alongside Cantor-pairing encodings into byte-tape simulators.",
-    "paper_vs_kernel_trap": "`IsDefEq.uniq_of_uniqueTypingConjecture` takes the conjecture as a hypothesis; `typeCheck_sound` is an axiom, and the module carries a sorry.",
+    "physical_picture": "No physics: typing lemmas over VEnv stand beside statements about simple machines that say very little.",
+    "paper_vs_kernel_trap": "`IsDefEq.uniq_of_uniqueTypingConjecture` assumes the conjecture, `typeCheck_sound` is an axiom, and one sorry remains.",
     "key_equation_ascii": "IsDefEq(env, n, ctx, e, e', A) -> IsDefEq(env, n, ctx ++ ctx', e, e', A)",
     "glossary_anchors": [
       "isdefeq",
@@ -116,7 +116,7 @@
       "simp",
       "have"
     ],
-    "anti_goodhart_lesson": "Placing exists-program inside forall-input turns a universal compiler.",
+    "anti_goodhart_lesson": "A program chosen separately for each input proves little.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

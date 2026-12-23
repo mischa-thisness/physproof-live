@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.SpectralGapHierarchy",
   "fingerprints": {
-    "decl_sig_sha256": "0fec3e643b3071159b8e349cbb82a9d0ee71436608eb0b0bf2965f2e894b0f25",
+    "decl_sig_sha256": "d50cb44ca4a3c069a72b90139800218c59d3802434e5e4fa87548f472a7f63fb",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Assembles symbolic predicate-plumbing lemmas named after QCD confinement, crystal band gaps.",
-    "formal_envelope": "Projects 0 < Delta_qcd from HasMassGap, witnesses positive real scalars.",
-    "proof_engine": "Direct existential witness instantiation and linear arithmetic."
+    "plain_thesis": "Passes a positive number on under physical names: QCD gap, stable hadrons, band gap of a crystal.",
+    "formal_envelope": "Takes 0 < Delta_qcd out of `HasMassGap`; a separate theorem halves it.",
+    "proof_engine": "Projections, halving, a 2x2 matrix."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -31,24 +31,24 @@
     "lineage": {
       "origin": {
         "bib_key": "CubittPerezGarciaWolf2015",
-        "ref": "Main theorem, spectral gap undecidability",
-        "role": "Motivates contrasting physical gapped phases against general lattice spectral gap undecidability."
+        "ref": "Undecidability of the spectral gap",
+        "role": "Motivates the contrast with undecidable gaps."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
         "ref": "Targets.SpectralGapHierarchy",
-        "role": "Composes HasMassGap positivity projection with HasBandGap aliasing and conditional undecidability signatures."
+        "role": "Composes HasMassGap and HasBandGap."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces physical derivations of hadron stability and solid-state band formation.",
+    "hypothesis_delta": "Its only crystal is a two-site matrix.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Uses only basic Mathlib real.",
-      "physlib_physlean": "PhysLean avoids narrative existential stubs.",
-      "coq_rocq": "No analogous multi-scale spectral gap.",
-      "isabelle_afp": "No analogous spectral hierarchy module.",
-      "other_lean": "Symbolic PhysProof narrative bridge linking."
+      "mathlib4": "Supplies the real numbers.",
+      "physlib_physlean": "No counterpart.",
+      "coq_rocq": "No counterpart.",
+      "isabelle_afp": "No counterpart.",
+      "other_lean": "Uses BandGap."
     }
   },
   "empirical": {
@@ -59,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Trivial real-number order inequalities and projection of positivity.",
+      "validity_envelope": "Holds for every positive number.",
       "where_idealization_breaks": [
-        "Contains zero gauge-field confinement dynamics, many-body Coulomb."
+        "No gauge fields; only a two-site crystal."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Uses gapped-phase labels from QCD mass gap through crystal band gaps to illustrate how spectral-gap predicates connect across scales down to undecidability.",
-    "paper_vs_kernel_trap": "Physical names suggest deriving crystals from confinement, whereas atoms_form_crystals merely returns the input gap and spectral_gap_hierarchy_unconditional invokes silicon_has_band_gap directly.",
-    "key_equation_ascii": "HasMassGap Ham hsa E Delta_qcd -> 0 < Delta_qcd -> exists Delta_band, 0 < Delta_band ",
+    "physical_picture": "`HasBandGap` is another name for `HasMassGap`, so only the names connect QCD with a crystal.",
+    "paper_vs_kernel_trap": "`atoms_form_crystals_unconditional` only halves the given gap; no crystal appears in it.",
+    "key_equation_ascii": "0 < Delta_qcd -> exists Delta_band, 0 < Delta_band <= Delta_qcd",
     "glossary_anchors": [
       "gate0-anti-goodhart",
       "linarith",
@@ -86,9 +86,9 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Strict positivity of upstream mass-gap scalar Delta_qcd",
+      "hypothesis_label": "Positive gap",
       "formal_binder": "(hgap : 0 < Δ_qcd)",
-      "what_breaks_if_dropped": "In atoms_form_crystals_unconditional, dropping hgap : 0 < Δ_qcd prevents deriving 0 < Δ_qcd / 2.",
+      "what_breaks_if_dropped": "Half of a number that is not positive is not positive either.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -106,16 +106,16 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.confinement_implies_stable_hadrons",
-    "informal_claim": "If a self-adjoint Hilbert-space operator satisfies HasMassGap with gap parameter.",
+    "informal_claim": "An operator with mass gap Delta_qcd has Delta_qcd > 0.",
     "key_tactic_idioms": [
       "refine",
       "exact",
       "linarith",
       "have"
     ],
-    "anti_goodhart_lesson": "Flag theorems like atoms_form_crystals whose physical nouns mask.",
+    "anti_goodhart_lesson": "Physical nouns can hide a trivial witness.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Replace trivial real-number existential stubs in atoms_form_crystals."
+  "open_next_step": "Derive a band gap from a periodic potential."
 }

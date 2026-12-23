@@ -773,7 +773,14 @@ const VIEWS = [
     built: '.j-thread-card',
     own: /\d+ lab · \d+ chip|\d+ B3 chip · \d+ E3 lab|\d+ Dual B3\+E3|[\d,]+ Lean modules · [\d,]+ theorems · [\d.]+%⊤|(?<=^\.vk-(goal-val|bar-svg) .*)\/ [\d,]+$|(?<=^(#j-frontier-mod-cnt|#journal-areas-pill|\.j-eb-tot-lbl|\.eb-cell-\w+( aria-label)?|\.v) \| ).*/g,
   },
-  { hash: 'graph', root: '#graph-view', files: ['tags.json', 'soc.json', 'proofs.json', '?message=main'], built: '.glbl-sector', own: /6h session/g },
+  {
+    hash: 'graph',
+    root: '#graph-view',
+    files: ['meta.json', 'tags.json', 'soc.json', 'proofs.json', '?message=main'], // the sizes of the groups are in meta.json
+    built: '.glbl-sector',
+    // It counts its modules and links itself, in physproof.bin and graph.bin.
+    own: /6h session|[\d,]+\/[\d,]+(?= pure)|(?<=^#ghud-pure \| ).*|[\d,]+n · [\d,]+e/g,
+  },
   { hash: 'control', root: '#control-view', files: ['control-cert.json', 'phase2-controllers.json', 'proofs.json'], built: '.ctrl-proof-title' },
   { hash: 'lab', root: '#lab-view', files: ['lab.json'], built: '.lab-svg-val' },
   { hash: 'lab/pi', root: '.lab-pi-panel', files: ['lab-pi.json'], built: '.pi-rung-num', own: /(?<=^\.lab-kv-v .*)[\d.]+ ms\b|(?<=^\.fbtn \| )PROVED/g },

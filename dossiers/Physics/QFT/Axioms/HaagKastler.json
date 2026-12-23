@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Axioms.HaagKastler",
   "fingerprints": {
-    "decl_sig_sha256": "82dcaf34791aeb792b1fe066a2ad2ce5c95d873f52ed69e3fa531f758aa4c87c",
+    "decl_sig_sha256": "5ea4f8222e667ce54514a134bc9cf7fbd1a34eb6c15588a7ad4cc0c5b560faa7",
     "axiom_closure_sha256": "954e556a1c3ef6144726581e79276281bc1d7501b2221f773f2100d1a1037a14",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes Minkowski causal complements, wedges, closed double cones, abstract C*-algebra Haag-Kastler nets.",
-    "formal_envelope": "Proves causal-completion idempotence, Rindler wedge complement duality, double-cone spacelike separation.",
-    "proof_engine": "Minkowski inequality algebra and order-theoretic closure identities."
+    "plain_thesis": "Defines causal complements, wedges, double cones and Haag-Kastler nets on Minkowski space.",
+    "formal_envelope": "Proves that causal completion is idempotent, and that the complement of a wedge is the closed opposite wedge.",
+    "proof_engine": "Inequalities for the Minkowski form, and general laws of closures."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Verifies core declarations via assert_no_sorry and DeepMind DHR wrappers."
+    "audit_notes": "No sorry; two custom axioms carry the step from Wightman fields to nets."
   },
   "literature": {
     "bib_keys": [
@@ -32,22 +32,22 @@
       "origin": {
         "bib_key": "DoplicherHaagRoberts1971",
         "ref": "Sec. 1-2, local observable nets on double cones",
-        "role": "Foundational algebraic formulation of double-cone nets and complements"
+        "role": "Nets of observables on double cones."
       },
       "direct_formalized_source": {
         "bib_key": "Haag1996",
-        "ref": "Ch. III, Haag-Kastler axioms, causal completion, and we",
-        "role": "Primary reference for local net axioms, causal completions, and split property"
+        "ref": "Ch. III",
+        "role": "Axioms for local nets, and causal completion."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Weakens HKTheory.spectralCondition to vacuum time-translation invariance and omits field affiliation.",
+    "hypothesis_delta": "`spectralCondition` only asks that time translations leave the vacuum unchanged.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Uses Mathlib C*-algebra and order.",
-      "physlib_physlean": "PhysLean lacks algebraic QFT local.",
-      "coq_rocq": "No Haag-Kastler local net or.",
-      "isabelle_afp": "Isabelle AFP lacks algebraic QFT.",
+      "mathlib4": "Has C*-algebras, but no nets.",
+      "physlib_physlean": "No algebraic field theory.",
+      "coq_rocq": "No algebraic field theory.",
+      "isabelle_afp": "No algebraic field theory.",
       "other_lean": "Integrates with vendored DeepMind AQFTDHR."
     }
   },
@@ -59,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Relativistic local quantum field theories on flat Minkowski.",
+      "validity_envelope": "Flat Minkowski space.",
       "where_idealization_breaks": [
-        "Abelian and non-abelian gauge theories where charged."
+        "Charged fields of gauge theories are not local in this sense."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Haag-Kastler AQFT assigns C*-algebras to Minkowski DoubleCone regions, capturing causality via causalComplement and Rindler wedges.",
-    "paper_vs_kernel_trap": "Wightman-to-AQFT reconstruction needs self-adjoint affiliation, while HKTheory omits nontriviality and uses borchers_wightman_hk_net explicitly.",
+    "physical_picture": "Each region has its algebra, and the algebras of a region and of its `causalComplement` commute.",
+    "paper_vs_kernel_trap": "`borchers_wightman_hk_net` is an axiom: the step from Wightman fields to a net is assumed, not proved.",
     "key_equation_ascii": "causalComplement (leftWedge a) = closedRightWedge a",
     "glossary_anchors": [
       "aqft-wightman",
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Causal completeness of separated regions",
       "formal_binder": "(hO₁ : causalCompletion O₁ = O₁)",
-      "what_breaks_if_dropped": "Without causal completeness, subset separation no longer implies causal-hull.",
+      "what_breaks_if_dropped": "Two regions can lie farther apart than their causal completions do.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -106,16 +106,16 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.rightDoubleCone_leftDoubleCone_causalCompletion_separated",
-    "informal_claim": "Defines the closed relativistic double cone between Minkowski points x.",
+    "informal_claim": "Two opposite double cones keep a squared distance of at least (2a)^2 after causal completion.",
     "key_tactic_idioms": [
       "have",
       "simp",
       "rw",
       "intro"
     ],
-    "anti_goodhart_lesson": "Asserting Wightman-to-AQFT equivalence unconditionally hides unbounded-operator issues; isolating BorchersWightmanHKNetProperty keeps the transfer boundary explicit.",
+    "anti_goodhart_lesson": "Give an assumed step its own name, as BorchersWightmanHKNetProperty does.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Construct a concrete free massive scalar Weyl-algebra net."
+  "open_next_step": "Tie the assumed net to its Wightman fields."
 }

@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.Classical.DiscreteMechanics.DiscreteNoetherControls",
+  "fingerprints": {
+    "decl_sig_sha256": "777e2cc7075ff497255d5a0288a2b31c1adf1f0880e73de343f40247a02be5c9",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Discrete momentum can change without the discrete Euler-Lagrange equation, at a kink, or beyond the last solved step.",
+    "formal_envelope": "Explicit Lagrangians and paths in one or two real dimensions.",
+    "proof_engine": "Evaluates the momentum of a symmetric Lagrangian on short explicit paths."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.DiscreteMechanics.discrete_noether_telescoping_needs_differentiability",
+      "PhysProof.DiscreteMechanics.discrete_noether_telescoping_needs_eulerLagrange",
+      "PhysProof.DiscreteMechanics.discrete_noether_telescoping_needs_range"
+    ],
+    "audit_notes": "Kernel-clean counterexamples for the hypotheses of `PhysProof.DiscreteMechanics.discrete_noether_telescoping`."
+  },
+  "literature": {
+    "bib_keys": [
+      "MarsdenWest2001",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "MarsdenWest2001",
+        "ref": "Discrete Noether theorem",
+        "role": "States the conservation law tested here."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Discrete mechanics",
+        "role": "States the hypotheses that the examples violate."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Each example violates exactly one hypothesis.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Absent.",
+      "physlib_physlean": "Absent.",
+      "coq_rocq": "Not checked.",
+      "isabelle_afp": "Not checked.",
+      "other_lean": "None known."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Discrete momentum by Fréchet derivatives.",
+      "where_idealization_breaks": [
+        "A kink counts as slope zero."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Despite a symmetry, the momentum can change if the path violates the equations of motion.",
+    "paper_vs_kernel_trap": "Lean reads a missing derivative as zero, so at a kink the formal momentum jumps although the path solves the equation.",
+    "key_equation_ascii": "J(q_k, q_{k+1}) = J(q_0, q_1)  fails for some k",
+    "glossary_anchors": [
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Discrete Euler-Lagrange equation",
+      "formal_binder": "(hDEL : IsDiscreteEulerLagrange Ld N q)",
+      "what_breaks_if_dropped": "For the Lagrangian (y - x)^2 the path 0, 1, 4 has momentum 2 and then 6.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.2,
+    "information_weight": 0.0,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.DiscreteMechanics.discrete_noether_telescoping_needs_eulerLagrange",
+    "informal_claim": "Without the discrete Euler-Lagrange equation, a symmetric Lagrangian need not conserve the discrete momentum.",
+    "key_tactic_idioms": [
+      "fderiv_zero_of_not_differentiableAt",
+      "norm_num"
+    ],
+    "anti_goodhart_lesson": "Test what a derivative means where the function has none.",
+    "difficulty_tier": "undergrad_core"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Treat symmetries that hold only near the start."
+}

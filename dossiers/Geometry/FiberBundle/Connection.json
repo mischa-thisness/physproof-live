@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.Connection",
   "fingerprints": {
-    "decl_sig_sha256": "caf9cbe1056a4c5df7f3c26eb347cae8b152f01a1d81d37de25d2dd858b11ef8",
+    "decl_sig_sha256": "6130d9faf92a8f66fe03013210614a0c78c5b2559da0197e7b808aa3684416bf",
     "axiom_closure_sha256": "a21e03f6c52f97e30acaded237cacfeec31245f6bddc2dc10f37302933d99c43",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Defines a schematic sequence-coordinate Ehresmann connection model with trivial adjoint action, one smoothness placeholder.",
-    "formal_envelope": "Covers pointwise N -> R coordinate splittings and conditional holonomy, while unconditional.",
-    "proof_engine": "Pointwise coordinate projections and algebraic G-equivariance rewriting without manifold charts."
+    "plain_thesis": "Sketches connections on principal bundles, with number sequences as tangent vectors.",
+    "formal_envelope": "Proves the split into horizontal and vertical vectors; lifts of paths are left open.",
+    "proof_engine": "Subtracts the value of the form from the coordinates."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Declares custom axiom LieAlgValued1FormIsSmooth.placeholder, trivial identity adjointAction, zero-witness pathVelocity, and two sorrys."
+    "audit_notes": "One placeholder axiom for smoothness, and two sorrys."
   },
   "literature": {
     "bib_keys": [
@@ -32,23 +32,23 @@
       "origin": {
         "bib_key": "KobayashiNomizu1963",
         "ref": "Ch. II.1",
-        "role": "Principal connections, vertical-horizontal splitting, and horizontal lifts"
+        "role": "Principal connections and horizontal lifts."
       },
       "direct_formalized_source": {
         "bib_key": "Nakahara2003",
         "ref": "Ch. 10.1",
-        "role": "Ehresmann connection 1-forms and local gauge potentials"
+        "role": "Ehresmann connections and local gauge potentials."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces smooth manifolds and Lie brackets with N -> R coordinate records.",
+    "hypothesis_delta": "Uses sequences N -> R instead of smooth manifolds, and the identity as adjoint action.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Has smooth manifolds and vector.",
-      "physlib_physlean": "Covers local gauge algebra without.",
-      "coq_rocq": "No smooth principal Ehresmann connection.",
-      "isabelle_afp": "Manifolds exist without principal Ehresmann.",
-      "other_lean": "DeepMind GaugePiThree formalizes smooth manifold."
+      "mathlib4": "Has smooth manifolds and vector bundles.",
+      "physlib_physlean": "Covers local gauge algebra only.",
+      "coq_rocq": "No connections on principal bundles.",
+      "isabelle_afp": "Has manifolds, but no such connections.",
+      "other_lean": "GaugePiThree uses smooth manifolds."
     }
   },
   "empirical": {
@@ -59,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Schematic algebraic model of horizontal-vertical tangent splitting and G-equivariance.",
+      "validity_envelope": "An algebraic sketch of horizontal and vertical vectors.",
       "where_idealization_breaks": [
-        "Sequence-coordinate TangentData lacks chart derivatives, and universal ODE properties."
+        "Without charts nothing can be differentiated."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Schematically models decomposition of bundle tangent coordinates into vertical and horizontal components by pointwise.",
-    "paper_vs_kernel_trap": "Textbook connections differentiate smooth group actions, whereas this file uses N -> R sequence stubs.",
-    "key_equation_ascii": "T_p P = H_p (+) V_p,  H_p = ker(omega_p),  R_g^* omega = Ad(g^-1) o omega",
+    "physical_picture": "The connection form splits a tangent vector into a vertical part along the fibre and a horizontal rest.",
+    "paper_vs_kernel_trap": "The axioms leave only one form, which returns all coordinates; `horizontalLift` is therefore always the zero vector.",
+    "key_equation_ascii": "T_p P = H_p + V_p,  H_p = ker(omega_p)",
     "glossary_anchors": [
       "custom-axiom",
       "assert-pure-kernel",
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Topological group compatibility on G",
       "formal_binder": "[IsTopologicalGroup G]",
-      "what_breaks_if_dropped": "No proof here invokes group-operation continuity; dropping IsTopologicalGroup G only breaks.",
+      "what_breaks_if_dropped": "No proof uses the continuity of the group operations.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -106,16 +106,16 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.ConnectionForm.horizontalLift_is_horizontal",
-    "informal_claim": "Subtracting a connection form's coordinate output from base tangent coordinates yields a horizontal vector complementary to verticalSpace.",
+    "informal_claim": "Subtracting the value of the form from a vector leaves a horizontal vector.",
     "key_tactic_idioms": [
       "norm_num",
       "apply",
       "have",
       "rw"
     ],
-    "anti_goodhart_lesson": "Audit every structure field; custom axiom LieAlgValued1FormIsSmooth.placeholder stubs smoothness.",
+    "anti_goodhart_lesson": "Count the models of a structure: this one has a single connection form.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Eliminate LieAlgValued1FormIsSmooth.placeholder by migrating ConnectionForm to Mathlib smooth manifold tangent."
+  "open_next_step": "Rebuild ConnectionForm on Mathlib's smooth manifolds."
 }

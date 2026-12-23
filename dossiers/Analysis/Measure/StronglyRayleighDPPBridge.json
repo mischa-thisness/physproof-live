@@ -1,8 +1,8 @@
 {
   "module": "PhysProof.Analysis.Measure.StronglyRayleighDPPBridge",
   "fingerprints": {
-    "decl_sig_sha256": "fd6356ccef6a7537a2e1431a477e65c43a811ffd8052d2151c9190a452d15f05",
-    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "decl_sig_sha256": "57f347fc71ce438b8f1fdca76ab2b266a53d3cb6287551743bf4a0a8718eabeb",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
   "coverage_tier": "standard",
@@ -12,16 +12,18 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure-kernel bridge re-exporting countable determinantal point process existence and factor theorems.",
-    "formal_envelope": "Countable types and groups carrying a complex positive-contraction kernel.",
-    "proof_engine": "Binds upstream OAI.Problem336AdditiveD139 theorems via exact and simp."
+    "plain_thesis": "Pure-kernel bridge: every positive-contraction kernel has exactly one determinantal probability law.",
+    "formal_envelope": "Existence and uniqueness hold for index sets of any size; the factor theorem needs a countable group.",
+    "proof_engine": "Applies the vendored extension and factor theorems."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
-    "adversarial_guards": [],
-    "audit_notes": "Pure-kernel CC0-1.0 term-mode bridge (scope=whole, perm_sorry=False, E0 discrete point-process math)."
+    "adversarial_guards": [
+      "countable_positive_contraction_dpp_exists_unique_needs_positiveContraction"
+    ],
+    "audit_notes": "Pure-kernel bridge (scope=whole, E0)."
   },
   "literature": {
     "bib_keys": [
@@ -32,23 +34,23 @@
       "origin": {
         "bib_key": "Bhatia1997",
         "ref": "Ch. I & IV",
-        "role": "Establishes Hermitian positive-contraction principal minor inequalities governing determinantal correlation kernels."
+        "role": "Background on determinants and positive matrices."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
         "ref": "OAI.Problem336AdditiveD139",
-        "role": "Mechanizes countable positive-contraction determinantal law existence, uniqueness, and group-equivariant Bernoulli factor theorems."
+        "role": "Proves both theorems for countable index sets."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Formulates universe-polymorphic countable DPP existence/uniqueness and countable-group Bernoulli factor coding.",
+    "hypothesis_delta": "Drops the countable index set of the source for existence and uniqueness.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
-      "mathlib4": "Mathlib4 provides ProbabilityMeasure and matrix.",
-      "physlib_physlean": "Not present in PhysLean/HepLean.",
-      "coq_rocq": "No countable determinantal point process.",
-      "isabelle_afp": "Not formalized in Isabelle AFP.",
-      "other_lean": "Pure-kernel PhysProof bridge over OpenAIMath2026."
+      "mathlib4": "Supplies probability measures and determinants.",
+      "physlib_physlean": "No counterpart.",
+      "coq_rocq": "No determinantal processes.",
+      "isabelle_afp": "No counterpart.",
+      "other_lean": "Proved in the vendored OpenAIMath2026."
     }
   },
   "empirical": {
@@ -59,9 +61,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Pure mathematical probability and operator theory on countable.",
+      "validity_envelope": "Probability and operator theory on discrete sets.",
       "where_idealization_breaks": [
-        "Bosonic permanental point processes where positive attraction."
+        "Bosons attract, and follow permanents instead."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Fermionic sites repel via determinantal minors in `translation_invariant_kernel_dpp_factor`.",
+    "physical_picture": "Like fermions, occupied sites repel: in `translation_invariant_kernel_dpp_factor` the chances are determinants.",
     "paper_vs_kernel_trap": "Texts assume l2 operators, whereas `countable_positive_contraction_dpp_exists_unique` uses a kernel predicate.",
     "key_equation_ascii": "0 <= K <= I  ==>  exists! mu on (I -> Bool), forall F, mu(X >= F) = det(K|_F)",
     "glossary_anchors": [
@@ -86,12 +88,12 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Hermitian positive-contraction spectral bound 0 <= K.",
-      "formal_binder": "(hK : OAI.Problem336AdditiveD139.PositiveContractionKer)",
-      "what_breaks_if_dropped": "Without hK : OAI.Problem336AdditiveD139.PositiveContractionKernel K, kernel eigenvalues outside [0].",
-      "witness_kind": "structural_boundary",
-      "kernel_witness_decl": null,
-      "witness_module": null
+      "hypothesis_label": "Positive contraction 0 <= K <= I",
+      "formal_binder": "(hK : OAI.Problem336AdditiveD139.PositiveContractionKernel K)",
+      "what_breaks_if_dropped": "A one-point kernel with value 2 would need an event of probability 2.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Analysis.Measure.StronglyRayleighDPP.countable_positive_contraction_dpp_exists_unique_needs_positiveContraction",
+      "witness_module": "PhysProof.Analysis.Measure.StronglyRayleighDPPBridge"
     }
   ],
   "unification_pci": {
@@ -106,11 +108,11 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Analysis.Measure.StronglyRayleighDPP.countable_positive_contraction_dpp_exists_unique",
-    "informal_claim": "For every countable type I and complex kernel K .",
+    "informal_claim": "Every positive-contraction kernel on any index set has exactly one determinantal probability law.",
     "key_tactic_idioms": [],
-    "anti_goodhart_lesson": "Proving existential uniqueness (ExistsUnique) of the determinantal probability.",
+    "anti_goodhart_lesson": "Existence alone would not fix the law; ExistsUnique does.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Link finite-rank trace-class projection kernels in PhysProof.Analysis.SpectralTheory.CompactFredholmBridge."
+  "open_next_step": "Add projection kernels of finite rank."
 }

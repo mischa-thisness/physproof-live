@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.SpectralGap.CorrelationDecay",
   "fingerprints": {
-    "decl_sig_sha256": "644888165eab2b20a65374573a4d390505c6307802588510a50088facf34a8e3",
+    "decl_sig_sha256": "3dc11618035b3b362349979e689dee189e503a5a0ac1847b5a17ad282311e24c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,18 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves connected correlation factorization, norm bounds, PVM mass gap monotonicity, and excited-subspace decay.",
+    "plain_thesis": "Connected correlations see only the excited part of a state, so an assumed decay bound carries over to them.",
     "formal_envelope": "Covers bounded operators on complex Hilbert spaces; SpatialSeparation only asserts positive distance.",
-    "proof_engine": "Projects observables orthogonally onto the vacuum-complement subspace and applies Cauchy-Schwarz."
+    "proof_engine": "Projects onto the complement of the vacuum and applies Cauchy-Schwarz."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
-    "adversarial_guards": [
-      "PhysProof.pvm_disjoint_not_both_id"
-    ],
-    "audit_notes": "Zero sorrys or custom axioms, though SpatialSeparation ignores both operators, ExcitedDecayBound."
+    "adversarial_guards": [],
+    "audit_notes": "No sorry and no custom axiom. The former converse is gone: `TimeDecaySpectralGap.decay_for_all_operators_excludes_excitations` shows its premises clash."
   },
   "literature": {
     "bib_keys": [
@@ -34,23 +32,23 @@
       "origin": {
         "bib_key": "ReedSimon1975",
         "ref": "Vol. II, Spectral Theory",
-        "role": "Unbounded self-adjoint Hamiltonians, vacuum projection, and Hilbert-space correlators"
+        "role": "Spectral theory of unbounded operators."
       },
       "direct_formalized_source": {
         "bib_key": "HastingsKoma2006",
         "ref": "Thm. 2.1",
-        "role": "Spectral gap implies exponential decay of connected vacuum correlations"
+        "role": "A gap implies exponential decay."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Covers `connectedCorrelation_excited_subspace` and conditional decay interfaces, not Lieb-Robinson bounds.",
+    "hypothesis_delta": "Assumes the decay bound and proves no Lieb-Robinson bound.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Has ContinuousLinearMap and inner products.",
-      "physlib_physlean": "No unbounded-Hamiltonian mass-gap or correlation-decay.",
-      "coq_rocq": "No formalized Hastings-Koma correlation decay.",
-      "isabelle_afp": "Projective measurements exist in AFP.",
-      "other_lean": "Connects PVM unbounded-operator spectral gaps."
+      "physlib_physlean": "No decay of correlations.",
+      "coq_rocq": "No decay of correlations.",
+      "isabelle_afp": "Has projective measurements only.",
+      "other_lean": "Uses the projection measures of PhysProof."
     }
   },
   "empirical": {
@@ -61,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Gapped quantum states on complex Hilbert spaces with bounded observables.",
+      "validity_envelope": "Bounded observables and a vacuum vector of norm 1.",
       "where_idealization_breaks": [
-        "Critical gapless systems (Delta = 0) exhibit algebraic power-law."
+        "At critical points correlations fall off only as a power."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Subtracting vacuum expectations removes the ground-state projection so `connectedCorrelation` propagates purely through excited states.",
-    "paper_vs_kernel_trap": "Despite citing Hastings-Koma, SpatialSeparation ignores operator supports to check only positive distance d, and ExcitedDecayBound.",
-    "key_equation_ascii": "<Omega, B A Omega> - <Omega,B Omega><Omega,A Omega> = <Omega, B (I - |Omega><Omega|) ",
+    "physical_picture": "Subtracting the vacuum expectations leaves a `connectedCorrelation` that runs only through excited states.",
+    "paper_vs_kernel_trap": "No decay is derived from a gap: ExcitedDecayBound is assumed, and SpatialSeparation only says d > 0.",
+    "key_equation_ascii": "<v, B A v> - <v, B v><v, A v> = <v, B (1 - |v><v|) A v>",
     "glossary_anchors": [
       "blind-lean-audit",
       "headline-scope-ledger"
@@ -89,7 +87,7 @@
     {
       "hypothesis_label": "Unit normalization of vacuum state Omega",
       "formal_binder": "(hΩ : ‖Omega‖ = 1)",
-      "what_breaks_if_dropped": "Without unit norm on Omega, identity correlations fail to vanish.",
+      "what_breaks_if_dropped": "For a vacuum of norm 2 the identity would be correlated with itself.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -107,16 +105,16 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.connectedCorrelation_excited_subspace",
-    "informal_claim": "Rewrites the connected correlation of A and B as Omega paired.",
+    "informal_claim": "The connected correlation of A and B sees only the part of A Omega orthogonal to Omega.",
     "key_tactic_idioms": [
       "have",
       "exact",
       "rw",
       "simp"
     ],
-    "anti_goodhart_lesson": "Inspect marker typeclasses like SpatialSeparation with unused parameters to distinguish.",
+    "anti_goodhart_lesson": "A class such as SpatialSeparation can carry unused parameters.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Instantiate SpatialSeparation and ExcitedDecayBound from finite-range lattice Lieb-Robinson bounds."
+  "open_next_step": "Prove ExcitedDecayBound for a lattice model."
 }

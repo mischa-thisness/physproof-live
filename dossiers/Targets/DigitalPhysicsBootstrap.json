@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.DigitalPhysicsBootstrap",
   "fingerprints": {
-    "decl_sig_sha256": "69bd4cf89dd8726a1e33460261517bc9870f331ebe1527ca8c896cb02f9036af",
+    "decl_sig_sha256": "f84283ecb5bd63d21c35b7c64e4b7e7c5f832ea646d4693f62abb87414d78f49",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "f29cea29c00d217a1862fe4d96db009b59f0ea155abf2014c0cfb6a870628bac"
   },
@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Toy-model meta-synthesis bundling constant-program Brainfuck.",
-    "formal_envelope": "Pure-kernel toy-model target proving Brainfuck simulation and Landauer bit-erasure identities.",
-    "proof_engine": "Constructs padded Brainfuck witness programs."
+    "plain_thesis": "Sets a Brainfuck simulation, Landauer's bound and Bell's theorem side by side.",
+    "formal_envelope": "A toy model whose parts are proved separately.",
+    "proof_engine": "Writes down Brainfuck programs and runs them."
   },
   "epistemic_audit": {
     "headline_scope_grade": "toy_model",
@@ -30,23 +30,23 @@
     "lineage": {
       "origin": {
         "bib_key": "Wheeler1990",
-        "ref": "Information, Physics, ",
-        "role": "Philosophical prompt motivating the joint juxtaposition."
+        "ref": "Information, Physics, Quantum",
+        "role": "Coins \"it from bit\"."
       },
       "direct_formalized_source": {
         "bib_key": "Wheeler1990",
         "ref": "Targets.DigitalPhysicsBootstrap (PP-0016)",
-        "role": "Toy-model meta-synthesis bundling kernel_simulable_by_bf, landauerBound positivity, and Bell singlet LHV refutation"
+        "role": "Sets the three facts side by side."
       },
       "modern_refinements": []
     },
     "hypothesis_delta": "Explicitly graded scope=toy_model.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
-      "mathlib4": "Uses basic Finset cardinality and.",
-      "physlib_physlean": "No digital-physics or Bell-plus-Brainfuck synthesis.",
-      "coq_rocq": "MetaCoq verifies real Coq kernel.",
-      "isabelle_afp": "No analogous philosophical digital-physics synthesis.",
+      "mathlib4": "Supplies finite sets and their size.",
+      "physlib_physlean": "Nothing comparable.",
+      "coq_rocq": "MetaCoq verifies a Coq kernel.",
+      "isabelle_afp": "Nothing comparable.",
       "other_lean": "Genuine Lean kernel metatheory resides."
     }
   },
@@ -58,9 +58,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Toy meta-theorems over 5-element KernelReduction.",
+      "validity_envelope": "Five kinds of kernel reduction.",
       "where_idealization_breaks": [
-        "reductionPhysicsCorrespondence is an English."
+        "reductionPhysicsCorrespondence is a table of sentences."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -74,9 +74,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Bundles toy KernelComputation steps, Landauer erasure bounds, and Brainfuck simulation into digital_physics_bootstrap.",
-    "paper_vs_kernel_trap": "Poetic names like universe_is_typechecker mask that digital_physics_bootstrap takes explicit conditional assumptions.",
-    "key_equation_ascii": "landauerBound(1, T) / (T * ln 2) = 1 (T > 0);  (e)",
+    "physical_picture": "Erasing a bit costs at least T ln 2 of heat, as `landauerBound` writes down.",
+    "paper_vs_kernel_trap": "`universe_is_typechecker` is a poetic name: it lists five kernel reductions and says nothing about a digital universe.",
+    "key_equation_ascii": "landauerBound(n, T) = n * T * ln 2",
     "glossary_anchors": [
       "headline-scope-ledger"
     ]
@@ -85,7 +85,7 @@
     {
       "hypothesis_label": "Positive temperature premise",
       "formal_binder": "(hT : 0 < T)",
-      "what_breaks_if_dropped": "Because landauerBound itself carries (hT : 0 < T).",
+      "what_breaks_if_dropped": "At T = 0 the bound is 0, not positive.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -105,12 +105,12 @@
     "headline_decl": "PhysProof.kernel_simulable_by_bf",
     "informal_claim": "For any binary KernelDecision and fuel budget, kernel_simulable_by_bf encodes the decision as a padded Brainfuck run.",
     "key_tactic_idioms": [
-      "Case split on two-",
-      "Finite enum exhaus"
+      "cases",
+      "simp"
     ],
-    "anti_goodhart_lesson": "Quantifier order forall decision, exists prog allows constant programs ignoring the computation trace.",
+    "anti_goodhart_lesson": "A program chosen after the answer is known can simply print it.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Replace pre-resolved KernelDecision witness."
+  "open_next_step": "Let the program read the computation, not its result."
 }

@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Build-time audit module with zero local declarations verifying eight imported transferMatrix_squareRoot lemmas use only standard axioms.",
-    "formal_envelope": "Imports TransferMatrix and AssertPureKernel, executing eight assert_pure_kernel checks restricting transitive axioms.",
-    "proof_engine": "Compile-time AssertPureKernel environment checks restricting transitive axioms to propext, Classical.choice, and Quot.sound."
+    "plain_thesis": "Checks at build time that seven square-root lemmas of TransferMatrix use only Lean's three standard axioms.",
+    "formal_envelope": "Seven assert_pure_kernel commands and no declaration of its own.",
+    "proof_engine": "Collects the axioms behind each lemma and compares them with the permitted three."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure compile-time verification gate exporting zero local declarations, zero sorrys, and zero."
+    "audit_notes": "No declaration, no sorry and no axiom."
   },
   "literature": {
     "bib_keys": [
@@ -31,20 +31,20 @@
     "lineage": {
       "origin": {
         "bib_key": "OsterwalderSeiler1978",
-        "ref": "Ann. Phys. 110 (1978) 440-471, positive self-adjoint la",
-        "role": "Origin of the transfer-matrix positivity and square-root theorems audited by this certificate."
+        "ref": "Ann. Phys. 110 (1978) 440-471",
+        "role": "Source of the square root of the transfer matrix."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "TRUST.md and PhysProof.Util.AssertPureKernel pure-kerne",
-        "role": "Defines the exact three-axiom trust boundary verified by this certificate module."
+        "ref": "TRUST.md and AssertPureKernel",
+        "role": "Names the three permitted axioms."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Adds no mathematical hypotheses or proofs, instead inspecting the compiled Lean environment.",
+    "hypothesis_delta": "Adds no mathematics.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Verifies that Mathlib dependencies used.",
+      "mathlib4": "Has assert_no_sorry, which checks for sorry only.",
       "physlib_physlean": "Enforces stricter zero-custom-axiom build gates.",
       "coq_rocq": "Analogous to Coq Print Assumptions.",
       "isabelle_afp": "Isabelle locales track assumptions structurally.",
@@ -59,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Build-time Lean 4 kernel environment reflection over the transitive axiom.",
+      "validity_envelope": "Holds for the library as compiled.",
       "where_idealization_breaks": [
-        "Certifies axiom hygiene only, not statement non-vacuity or physical."
+        "Says nothing about what the lemmas mean."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Provides no direct physical dynamics, acting purely as a build-time trust gate for imported.",
-    "paper_vs_kernel_trap": "Zero local declarations is intentional, yet assert_pure_kernel verifies axiom hygiene on only eight square-root lemmas.",
-    "key_equation_ascii": "axioms(TransferMatrix.path_beta_sqrt) subset {propext, Classical.choice, Quot.sound}",
+    "physical_picture": "Works like a seal on TransferMatrix: if one of the seven lemmas used another axiom, the build would fail.",
+    "paper_vs_kernel_trap": "A pure-kernel certificate says which axioms a lemma uses, not whether the lemma says much.",
+    "key_equation_ascii": "axioms(lemma) subset {propext, Classical.choice, Quot.sound}",
     "glossary_anchors": [
       "assert-pure-kernel",
       "propext",
@@ -86,9 +86,9 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Standard-axiom-only transitive dependency cone",
-      "formal_binder": "[AssertPureKernel transitive axiom check on TransferMat]",
-      "what_breaks_if_dropped": "If any of the eight audited TransferMatrix lemmas transitively depends on a nonstandard axiom, compilation fails.",
+      "hypothesis_label": "Only the standard axioms",
+      "formal_binder": "assert_pure_kernel",
+      "what_breaks_if_dropped": "A lemma could use a custom axiom unnoticed.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -105,5 +105,5 @@
   "metrology_si": null,
   "ai_rlvr": null,
   "explorer_hooks": null,
-  "open_next_step": "Extend pure-kernel build certificates from TransferMatrix path-beta lemmas."
+  "open_next_step": "Extend the check to the other lemmas of TransferMatrix."
 }

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.MassGapFromLattice",
   "fingerprints": {
-    "decl_sig_sha256": "da7dde6c50b50b2c2e97f424c8dded24cf554014ab4a1ab0c556752f5d36b5aa",
+    "decl_sig_sha256": "ee4f9c630e940f8eeec9767fd0a3951795010a2fb9e5ffd82ce6b6cd77049404",
     "axiom_closure_sha256": "b93a5931cf110acd821e598a12abae4808cffbae3ff0687d3930faffbc88ebbe",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes finite hypercubic lattice gauge kinematics, normalized Haar transfer matrices, conditional spectral-gap bounds.",
-    "formal_envelope": "Defines Wilson actions, spatial Haar L2 spaces, bounded transfer matrices, conditional spectral.",
-    "proof_engine": "Normalizes Mathlib Haar measure on compact groups and builds finite."
+    "plain_thesis": "Defines lattice gauge fields with normalized Haar measure, and a transfer matrix that never lengthens a state.",
+    "formal_envelope": "Covers the Wilson action and conditional bounds on the lattice mass gap.",
+    "proof_engine": "Normalizes Mathlib's Haar measure and bounds the transfer kernel by 1."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.lattice_massGap_uniform_hbound_unsatisfiable"
     ],
-    "audit_notes": "Haar and transfer bounds are pure kernel, whereas continuum witnesses, operator logarithms."
+    "audit_notes": "The lattice bounds use only the standard axioms; the two continuum theorems rest on custom axioms."
   },
   "literature": {
     "bib_keys": [
@@ -34,22 +34,22 @@
       "origin": {
         "bib_key": "OsterwalderSeiler1978",
         "ref": "Ann. Phys. 110 (1978), Sec. 2-3",
-        "role": "Formulated lattice gauge transfer matrices, Haar integration, and strong-coupling mass gap"
+        "role": "Transfer matrices for lattice gauge theory."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
         "ref": "PhysProof/Targets/MassGapFromLattice.lean",
-        "role": "Hypercubic plaquette holonomy, spatial Haar product measure, and continuum-limit audit scaffold"
+        "role": "The definitions and the bounds."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Assumes transfer-matrix eigenvalue gaps explicitly and delegates continuum Wightman existence.",
+    "hypothesis_delta": "Assumes a gap between the two largest eigenvalues, and takes the continuum theory from an axiom.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Uses Mathlib Haar measure and.",
-      "physlib_physlean": "Covers continuum gauge kinematics without.",
-      "coq_rocq": "No 4D compact-group lattice gauge.",
-      "isabelle_afp": "General measure theory only; no.",
+      "mathlib4": "Has Haar measure, but no lattice gauge theory.",
+      "physlib_physlean": "Covers gauge kinematics in the continuum only.",
+      "coq_rocq": "No lattice gauge theory.",
+      "isabelle_afp": "General measure theory only.",
       "other_lean": "Paired with PhysProof LatticeLimitStatementAudit gate."
     }
   },
@@ -61,9 +61,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Finite periodic N^4 hypercubic lattice kinematics and compact Borel group.",
+      "validity_envelope": "Finite periodic lattices and compact gauge groups.",
       "where_idealization_breaks": [
-        "Continuum limit a -> 0 requires non-perturbative renormalization group."
+        "No limit a -> 0 is taken."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,9 +77,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Compact group elements sit on directed hypercubic lattice links, while plaquette holonomies weight imaginary-time.",
-    "paper_vs_kernel_trap": "Unlike continuum expansions, wilsonAction_continuum_limit witnesses zero without mentioning wilsonAction, operatorLogTransferMatrix vanishes identically, and unconditional Wightman.",
-    "key_equation_ascii": "S_W(U) = beta * sum_p (n - trace(holonomy(U, p))); normalizedHaar(G)(univ) = 1",
+    "physical_picture": "Group elements sit on the links of a lattice, and the holonomy around each plaquette sets the weight of the field.",
+    "paper_vs_kernel_trap": "`wilsonAction_continuum_limit` is witnessed by 0 and never mentions the action; `operatorLogTransferMatrix` is 0 everywhere.",
+    "key_equation_ascii": "S_W(U) = beta * sum_p (1 - trace(holonomy(U, p)) / n)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "gate0-anti-goodhart",
@@ -90,7 +90,7 @@
     {
       "hypothesis_label": "Compactness of gauge group G",
       "formal_binder": "[CompactSpace G]",
-      "what_breaks_if_dropped": "Without CompactSpace G, the top positive-compact witness fails and infinite total.",
+      "what_breaks_if_dropped": "Without compactness the Haar measure is infinite and cannot be normalized.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -115,9 +115,9 @@
       "rw",
       "apply"
     ],
-    "anti_goodhart_lesson": "Existential error bounds without equating the witness to the actual.",
+    "anti_goodhart_lesson": "An existential bound says nothing until its witness is tied to the action.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Construct the Osterwalder-Seiler transfer matrix on TimesliceHilbert and prove."
+  "open_next_step": "Replace `operatorLogTransferMatrix` by the true logarithm."
 }

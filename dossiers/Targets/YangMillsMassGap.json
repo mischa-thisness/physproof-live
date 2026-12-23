@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.YangMillsMassGap",
   "fingerprints": {
-    "decl_sig_sha256": "1b812b512e24eba3a99435ae2d53a5a0fe2c612228925d9b838e008080a19109",
+    "decl_sig_sha256": "86e0c08979773672385dcb5df75be22e4468e458879a56004600176a1dcf6a8b",
     "axiom_closure_sha256": "872caa4db1a4fba9519b40050477e657ef5d013499a6a4086a4a36192c160e30",
     "empirical_links_sha256": "0baee9cfd964560decf1916840b053433419f20abd3e64b6d5bdabbb391d3af6"
   },
@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "States the Yang-Mills targets and proves a gap on each finite lattice.",
-    "formal_envelope": "yang_mills_lattice_mass_gap is proved; the continuum statements are conditional.",
-    "proof_engine": "Jentzsch on the lattice."
+    "plain_thesis": "Proves a gap on each finite lattice; the continuum problem is only stated.",
+    "formal_envelope": "The lattice gap is for Wilson's transfer operator; the continuum theorems take an axiom or their own conclusion.",
+    "proof_engine": "Jentzsch's theorem on the lattice."
   },
   "epistemic_audit": {
     "headline_scope_grade": "toy_model",
@@ -33,24 +33,24 @@
     "lineage": {
       "origin": {
         "bib_key": "OsterwalderSchrader1975",
-        "ref": "Euclidean-to-Wightman ",
-        "role": "Supplies the Euclidean reconstruction paradigm."
+        "ref": "Commun. Math. Phys. 42 (1975)",
+        "role": "Euclidean reconstruction."
       },
       "direct_formalized_source": {
         "bib_key": "JaffeWitten2000",
-        "ref": "Sections 1-6, Clay Millennium Problem statement for com",
-        "role": "Defines the target problem."
+        "ref": "Official problem statement",
+        "role": "States the open problem."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces non-abelian gauge connections.",
+    "hypothesis_delta": "The continuum part has no gauge connection, only names of fields.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
-      "mathlib4": "Mathlib4 provides Lie groups, Hilbert.",
-      "physlib_physlean": "HepLean formalizes classical gauge algebra/kinematics.",
-      "coq_rocq": "No 4D Yang-Mills existence/mass-gap specification.",
-      "isabelle_afp": "No Yang-Mills QFT mass-gap specification.",
-      "other_lean": "Formalizes conditional/axiom-tracked Yang-Mills target interfaces."
+      "mathlib4": "Supplies Lie groups and Hilbert spaces.",
+      "physlib_physlean": "Formalizes classical gauge theory.",
+      "coq_rocq": "No such specification.",
+      "isabelle_afp": "No such specification.",
+      "other_lean": "Conditional interfaces only."
     }
   },
   "empirical": {
@@ -61,9 +61,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Pure four-dimensional quantum Yang-Mills.",
+      "validity_envelope": "One finite lattice at a time.",
       "where_idealization_breaks": [
-        "Adding massless dynamical fermions."
+        "Massless fermions may close the gap."
       ],
       "missing_omnibus_upgrade": {
         "status": "permanently_ineligible",
@@ -83,18 +83,18 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Gauge fields over a compact simple group G.",
-    "paper_vs_kernel_trap": "This toy interface invokes constructive_yang_mills_existence_axiom and OS reconstruction axioms, not a Clay proof.",
-    "key_equation_ascii": "spec(H) subset {0} union [Delta, inf) wi",
+    "physical_picture": "Mass gap: every excitation has at least a fixed positive energy.",
+    "paper_vs_kernel_trap": "`yang_mills_existence_and_mass_gap` returns what it is given; without that input it takes an axiom.",
+    "key_equation_ascii": "spec(H) subset {0} union [Delta, inf)",
     "glossary_anchors": [
       "headline-scope-ledger"
     ]
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Euler-Lagrange / action well-posedness",
-      "formal_binder": "(hEL : IsEulerLagrangeOpOf classical)",
-      "what_breaks_if_dropped": "Note that kernel witness.",
+      "hypothesis_label": "Equations of motion",
+      "formal_binder": "(hEL : IsEulerLagrangeOpOf classicalAction eulerLagrangeOp)",
+      "what_breaks_if_dropped": "With none of the four conditions the axiom is refutable.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.constructive_yang_mills_existence_unbounded_action_yields_false",
       "witness_module": "PhysProof.Targets.YangMillsMassGap"
@@ -112,14 +112,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.yang_mills_lattice_mass_gap",
-    "informal_claim": "Each finite lattice has a gap.",
+    "informal_claim": "On each finite lattice, the transfer operator has a gap.",
     "key_tactic_idioms": [
-      "adversarial univer",
-      "re-indexing of fre"
+      "obtain",
+      "exact"
     ],
-    "anti_goodhart_lesson": "Existential QFT statements that index.",
+    "anti_goodhart_lesson": "An index type named after gluons is not a gauge field.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Strengthen YangMillsExistence with Osterwalder-Schrader reconstruction axioms and non-abelian gauge fields."
+  "open_next_step": "Tie YangMillsExistence to actual gauge fields."
 }

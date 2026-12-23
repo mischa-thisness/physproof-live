@@ -1,8 +1,8 @@
 {
   "module": "PhysProof.Analysis.Measure.RokhlinMixingBridge",
   "fingerprints": {
-    "decl_sig_sha256": "10839ec5b7b2b74f1e7459b0af2baaf684de0bb4a9bf9a5ff0c951c186120fe7",
-    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "decl_sig_sha256": "0d351a17155db860724b6382076b04480c60c617dbd8454d907b94f251545bac",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
   "coverage_tier": "standard",
@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure-kernel mathematical bridge (scope=whole, E0, no physical dynamics) re-exporting upstream OpenAIMath2026 OAI.Rokhlin.mixing_all_finite_orders.",
-    "formal_envelope": "Quantifies over any measurable space Omega with probability measure mu.",
-    "proof_engine": "Forwards OAI.Rokhlin.mixing_all_finite_orders directly as a term-mode alias."
+    "plain_thesis": "An automorphism of a probability space that mixes in pairs mixes at every finite order.",
+    "formal_envelope": "Any probability space, any measurable automorphism that mixes, and every finite order k.",
+    "proof_engine": "Derives measure preservation and the orders below three from mixing, then applies the vendored theorem."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel CC0-1.0 1-line term-mode bridge (scope=whole, perm_sorry=False, E0 ergodic measure)."
+    "audit_notes": "Pure-kernel CC0-1.0 bridge (scope=whole, E0). Measure preservation is proved in `measurePreserving_of_isMixing`."
   },
   "literature": {
     "bib_keys": [
@@ -32,23 +32,23 @@
       "origin": {
         "bib_key": "GelfandVilenkin1964",
         "ref": "Vol. 4, Ch. IV",
-        "role": "Establishes harmonic and spectral measure-theoretic foundations for invariant probability measures and dynamical."
+        "role": "Background on measures in linear spaces."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
         "ref": "OAI.Rokhlin",
-        "role": "Provides the upstream Lean 4 definitions and mechanized theorem for higher-order mixing."
+        "role": "Defines mixing of higher order and proves the theorem."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Uses Mathlib MeasurableSpace, IsProbabilityMeasure, MeasurableEquiv, and MeasurePreserving for the dynamical system.",
+    "hypothesis_delta": "Drops the measure-preservation hypothesis and the bound k >= 3 of the source.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
-      "mathlib4": "Mathlib4 supplies MeasurePreserving and ergodic.",
-      "physlib_physlean": "Not present in PhysLean/HepLean.",
-      "coq_rocq": "No formalization of higher-order ergodic.",
-      "isabelle_afp": "Isabelle AFP formalizes Birkhoff and.",
-      "other_lean": "Thin pure-kernel PhysProof bridge over."
+      "mathlib4": "Supplies measure-preserving maps.",
+      "physlib_physlean": "No counterpart.",
+      "coq_rocq": "No counterpart.",
+      "isabelle_afp": "Has Birkhoff's ergodic theorem.",
+      "other_lean": "Proved in the vendored OAI.Rokhlin."
     }
   },
   "empirical": {
@@ -59,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Pure mathematical ergodic theory on abstract probability spaces.",
+      "validity_envelope": "Invertible maps of a probability space.",
       "where_idealization_breaks": [
-        "Infinite-measure conservative dynamical systems where equilibrium probability."
+        "Infinite measures, see `PhysProof.Analysis.Measure.RokhlinMixingControls`."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "On a probability-preserving system, two-fold strong mixing forces mixing of every finite order k at least three.",
-    "paper_vs_kernel_trap": "Rokhlin multiple mixing is a major theorem, so note `mixing_all_finite_orders` re-exports the upstream proof directly.",
-    "key_equation_ascii": "IsMixing(mu, T) ==> forall k >= 3, MixingOfOrder(mu, T, k)",
+    "physical_picture": "On a probability space, strong mixing of pairs forces mixing of every finite order.",
+    "paper_vs_kernel_trap": "`mixing_all_finite_orders` uses the vendored proof for k >= 3; the rest is proved here.",
+    "key_equation_ascii": "IsMixing(mu, T) ==> forall k, MixingOfOrder(mu, T, k)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "blind-lean-audit",
@@ -86,12 +86,12 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Strong two-fold mixing hypothesis on T",
+      "hypothesis_label": "Strong mixing in pairs",
       "formal_binder": "(h_mix : OAI.Rokhlin.IsMixing μ T)",
-      "what_breaks_if_dropped": "Without h_mix : OAI.Rokhlin.IsMixing mu T, an irrational circle.",
-      "witness_kind": "structural_boundary",
-      "kernel_witness_decl": null,
-      "witness_module": null
+      "what_breaks_if_dropped": "The identity map on a fair coin preserves the measure and is not mixing of order three.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Analysis.Measure.RokhlinMixingControls.mixing_all_finite_orders_needs_mixing",
+      "witness_module": "PhysProof.Analysis.Measure.RokhlinMixingControls"
     }
   ],
   "unification_pci": {
@@ -106,11 +106,11 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Analysis.Measure.RokhlinMixing.mixing_all_finite_orders",
-    "informal_claim": "For every probability space (Omega, mu) and measure-preserving measurable equivalence.",
+    "informal_claim": "On a probability space, a measurable automorphism that mixes in pairs mixes at every finite order.",
     "key_tactic_idioms": [],
-    "anti_goodhart_lesson": "A pure-kernel theorem check only guarantees type-level derivability.",
+    "anti_goodhart_lesson": "A pure-kernel check does not say that a statement is strong.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Connect invertible measure-preserving automorphisms T to their induced."
+  "open_next_step": "Relate mixing to the spectrum of the Koopman operator."
 }

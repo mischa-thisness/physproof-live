@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Metatheory.VExpr",
   "fingerprints": {
-    "decl_sig_sha256": "b817ebaaf41f5b7e2e793a194f9e3c7fc67d8f77fdc3fc22125b1d5edd5d08e3",
+    "decl_sig_sha256": "0b99b4ea3a3bac0163438551d4292e29ba64e6e4f3cf7ce1c2dc650bba560463",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Defines simplified Lean4Lean-derived syntax trees for universe levels (VLevel), de Bruijn expressions (VExpr) with binder-depth closure.",
-    "formal_envelope": "Inductive types VLevel, VExpr, VLocalDecl, Reduction, and TypeCheckResult; structures VConstant, VDefEq, and VEnv.",
-    "proof_engine": "Structural recursion, simp unfolding, and exact reflexivity."
+    "plain_thesis": "Defines simplified syntax trees for Lean's universe levels and expressions.",
+    "formal_envelope": "Covers VLevel, VExpr, VConstant, VDefEq, VEnv and Reduction.",
+    "proof_engine": "No proofs; `Closed` is defined by structural recursion."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure AST definitions plus trivial rfl existential witness typeCheck_total over a constant outOfFuel stub."
+    "audit_notes": "Definitions only, no theorems; `typeCheck` is a stub that always returns outOfFuel."
   },
   "literature": {
     "bib_keys": [
@@ -32,16 +32,16 @@
       "origin": {
         "bib_key": "Ringer2019",
         "ref": "Sections 3-4 kernel verification",
-        "role": "Survey of verified dependent type-theory kernels and proof-checking metatheory"
+        "role": "Survey of verified proof checkers."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
         "ref": "Metatheory.VExpr",
-        "role": "Lean4Lean-derived kernel expression and environment AST for the Digital Physics Bootstrap"
+        "role": "The syntax trees themselves."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Adapts a six-constructor core subset of Lean4Lean VExpr (omitting letE, literals, metadata, and projections).",
+    "hypothesis_delta": "Has the six constructors of Lean4Lean's VExpr: no letE, literals or projections.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib4 uses meta Lean.Expr rather.",
@@ -59,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Pure syntactic representation of core CIC universe levels, de Bruijn expressions.",
+      "validity_envelope": "Syntax only.",
       "where_idealization_breaks": [
-        "Omits native C++ kernel pointer DAG sharing, hash-consing, and bytecode evaluation."
+        "The real kernel shares subterms and caches results."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Pure metatheoretic syntax scaffolding (no physical dynamics): VExpr represents dependent type-theory terms as nameless de Bruijn.",
-    "paper_vs_kernel_trap": "typeCheck (_env : VEnv) (_decl : VConstant) (_fuel : Nat) discards all three arguments and unconditionally returns.",
+    "physical_picture": "No physics: VExpr writes a term of type theory as a tree in which numbers replace the names of bound variables.",
+    "paper_vs_kernel_trap": "typeCheck ignores its VConstant and always answers outOfFuel, so it accepts nothing.",
     "key_equation_ascii": "VExpr.Closed (.lam t b) n <-> t.Closed n & b.Closed (n + 1)",
     "glossary_anchors": [
       "expr-dag",
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Binder depth increment in VExpr.Closed",
       "formal_binder": "b.Closed (n + 1)",
-      "what_breaks_if_dropped": "If VExpr.Closed kept depth n instead of incrementing to n + 1.",
+      "what_breaks_if_dropped": "With depth n the definition would reject the closed term fun x => x.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -103,17 +103,7 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": null,
-  "ai_rlvr": {
-    "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "typeCheck_total",
-    "informal_claim": "Witnesses by reflexivity (rfl) that the placeholder stub typeCheck—which ignores env, decl, and fuel.",
-    "key_tactic_idioms": [
-      "exact",
-      "simp"
-    ],
-    "anti_goodhart_lesson": "Existential totality (exists r, f x = r) is tautological in pure type theory; verify structural invariants like VExpr.Closed directly.",
-    "difficulty_tier": "grad_research"
-  },
+  "ai_rlvr": null,
   "explorer_hooks": null,
-  "open_next_step": "Connect VExpr to an inductive typing relation and prove fuel-bounded typeCheck soundness."
+  "open_next_step": "Write a typeCheck that checks something."
 }

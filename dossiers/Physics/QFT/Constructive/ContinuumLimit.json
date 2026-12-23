@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.ContinuumLimit",
   "fingerprints": {
-    "decl_sig_sha256": "0d3b961d1c9e0224d140b53e07f94ee2d80627382a565b7e4d39ad1c57549d6f",
+    "decl_sig_sha256": "9281a006d89a6422739bee84f73555b8b983fba97b084f7d38e0369cf08899b2",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "f29cea29c00d217a1862fe4d96db009b59f0ea155abf2014c0cfb6a870628bac"
   },
@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Defines a toy-model scalar scaffold for 1-loop running-coupling.",
-    "formal_envelope": "Defines scalar records RGFlow, oneLoopRGFlow, SchwingerFamily, and ContinuumMassGap positivity.",
-    "proof_engine": "Uses elementary real positivity, logarithm."
+    "plain_thesis": "Defines a toy model of a coupling that runs with the lattice spacing.",
+    "formal_envelope": "Defines RGFlow, oneLoopRGFlow, SchwingerFamily and ContinuumMassGap.",
+    "proof_engine": "Positivity of real numbers and logarithms."
   },
   "epistemic_audit": {
     "headline_scope_grade": "toy_model",
@@ -31,23 +31,23 @@
     "lineage": {
       "origin": {
         "bib_key": "Balaban1984",
-        "ref": "Section 1, block-spin ",
-        "role": "Originates rigorous multiscale lattice gauge."
+        "ref": "Section 1",
+        "role": "Renormalization group on the lattice."
       },
       "direct_formalized_source": {
         "bib_key": "JaffeWitten2000",
-        "ref": "Sections 2-5, Millennium Problem formulation of 4D Yang",
-        "role": "Motivates the asymptotic-freedom and positive-gap interface types abstracted here into a toy-model."
+        "ref": "Sections 2-5",
+        "role": "States the problem behind the toy model."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces 4D constructive lattice-to-continuum Yang-Mills.",
+    "hypothesis_delta": "Replaces the continuum limit of Yang-Mills theory by a positive number.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
       "mathlib4": "Uses standard Mathlib4 Real.log, Real.sqrt.",
       "physlib_physlean": "Not covered in HepLean/PhysLean.",
-      "coq_rocq": "No constructive 4D lattice-to-continuum gauge.",
-      "isabelle_afp": "No constructive continuum-limit gauge-theory formalization.",
+      "coq_rocq": "No continuum limit.",
+      "isabelle_afp": "No continuum limit.",
       "other_lean": "Lightweight scalar RG and gap."
     }
   },
@@ -59,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Closed-form 1-loop perturbative ultraviolet.",
+      "validity_envelope": "One-loop formula at short distances.",
       "where_idealization_breaks": [
-        "One-loop running hits a Landau pole."
+        "The one-loop coupling diverges at a = 1."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "This scalar scaffold illustrates asymptotic freedom via oneLoopRGFlow, where effective gauge coupling shrinks logarithmically as lattice spacing approaches zero.",
-    "paper_vs_kernel_trap": "Despite its ambitious name, yang_mills_continuum_limit_unconditional only asks for a positive real satisfying ContinuumMassGap, ignoring the gauge group argument.",
-    "key_equation_ascii": "g_1loop(a) = 1 / sqrt(2 * beta_0 * ln(1/a)) for 0",
+    "physical_picture": "In `oneLoopRGFlow` the coupling fades logarithmically as the lattice spacing goes to 0: asymptotic freedom.",
+    "paper_vs_kernel_trap": "`yang_mills_continuum_limit_unconditional` only asks for some positive number; the gauge group plays no part.",
+    "key_equation_ascii": "g(a) = 1 / sqrt(2 * beta_0 * ln(1/a))  for 0 < a < 1",
     "glossary_anchors": [
       "headline-scope-ledger"
     ]
@@ -86,7 +86,7 @@
     {
       "hypothesis_label": "Positive one-loop beta-function coefficient",
       "formal_binder": "(hβ₀ : 0 < β₀)",
-      "what_breaks_if_dropped": "When beta_0 <= 0 on 0 < a < 1, 2*beta_0*log(a^(-1)) <= 0 breaks the positive denominator in oneLoopRGFlow.",
+      "what_breaks_if_dropped": "For beta_0 <= 0 the square root has no positive argument.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -104,14 +104,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Constructive.yang_mills_continuum_limit_unconditional",
-    "informal_claim": "For any unused compact topological group _G, yang_mills_continuum_limit_unconditional exhibits Delta' = 1 proving ContinuumMassGap 1.",
+    "informal_claim": "For every compact group, 1 is a positive number.",
     "key_tactic_idioms": [
-      "piecewise positivi",
-      "nhdsWithin right-h"
+      "positivity",
+      "nhdsWithin"
     ],
-    "anti_goodhart_lesson": "Prime benchmark specimen for definition-surface.",
+    "anti_goodhart_lesson": "An argument that is never used proves nothing about itself.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Replace the scalar ContinuumMassGap <-> 0 < Delta."
+  "open_next_step": "Tie gapAtSpacing to the gaps of a real lattice."
 }

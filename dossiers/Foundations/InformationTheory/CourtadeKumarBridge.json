@@ -1,8 +1,8 @@
 {
   "module": "PhysProof.Foundations.InformationTheory.CourtadeKumarBridge",
   "fingerprints": {
-    "decl_sig_sha256": "4f325ad097315ddb2e4756277d1529a16d8680e3a2402a17d8a804371ee17e80",
-    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "decl_sig_sha256": "71abc144637e6c8ec32df62311fd7997f9dbb50ac557a2ed94d234a3f7635f55",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
   "coverage_tier": "standard",
@@ -12,16 +12,18 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Thin pure-kernel bridge over upstream TauCeti proving the unconditional Courtade-Kumar conjecture: single-coordinate.",
-    "formal_envelope": "Whole-scope pure-kernel wrapper (assert_pure_kernel) proving mutualInformation eps f <= 1.",
-    "proof_engine": "Forwards OAI.LeanBlast.CourtadeKumar inequality and attainment theorems while enforcing."
+    "plain_thesis": "No Boolean function of n fair bits tells more about their noisy copy than a single bit does.",
+    "formal_envelope": "Every n and every flip rate eps from 0 to 1. The source stops at 1/2; flipping all bits covers the rest.",
+    "proof_engine": "Uses the vendored inequality up to 1/2 and flips every output bit above it."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
-    "adversarial_guards": [],
-    "audit_notes": "Verified pure-kernel via assert_pure_kernel (propext, Classical.choice, Quot.sound; zero sorrys, zero)."
+    "adversarial_guards": [
+      "courtade_kumar_bound_needs_le_one"
+    ],
+    "audit_notes": "Checked with assert_pure_kernel. No sorry."
   },
   "literature": {
     "bib_keys": [
@@ -31,24 +33,24 @@
     "lineage": {
       "origin": {
         "bib_key": "NielsenChuang2010",
-        "ref": "Ch. 11.1-11.2 (Binary entropy, mutual information, and)",
-        "role": "Foundational discrete channel-capacity and binary-entropy framework"
+        "ref": "Ch. 11",
+        "role": "Defines binary entropy and mutual information."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
-        "ref": "OAI.LeanBlast.CourtadeKumar (courtade_kumar_bound and F)",
-        "role": "Upstream TauCeti Lean 4 proof of the 1 - h(eps) ceiling."
+        "ref": "OAI.LeanBlast.CourtadeKumar",
+        "role": "Proves the bound for flip rates up to 1/2."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Upper bound courtade_kumar_bound holds for all n : Nat.",
+    "hypothesis_delta": "Extends the range of the flip rate from [0, 1/2] to [0, 1].",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
-      "mathlib4": "Mathlib provides Real.binEntropy in natural-log.",
-      "physlib_physlean": "No Boolean hypercube or classical.",
-      "coq_rocq": "Infotheo in Coq formalizes BSC.",
-      "isabelle_afp": "Isabelle AFP covers Shannon coding.",
-      "other_lean": "Bridges OAI.LeanBlast.CourtadeKumar into PhysProof alongside."
+      "mathlib4": "Has Real.binEntropy with natural logarithms.",
+      "physlib_physlean": "No counterpart.",
+      "coq_rocq": "Infotheo covers the binary symmetric channel.",
+      "isabelle_afp": "Covers Shannon coding.",
+      "other_lean": "Proved in the vendored OAI.LeanBlast."
     }
   },
   "empirical": {
@@ -59,9 +61,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Uniform Boolean hypercube X ~ Unif({0,1}^n) transmitted.",
+      "validity_envelope": "Fair, independent input bits.",
       "where_idealization_breaks": [
-        "Biased non-uniform priors or burst-correlated channel noise."
+        "Biased bits or correlated noise."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,9 +77,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Sending n fair bits through a binary symmetric channel of flip rate eps caps any Boolean function's mutual information at 1 - h(eps), attained by dictators.",
-    "paper_vs_kernel_trap": "This bridge simply forwards OAI.LeanBlast.CourtadeKumar.courtadeKumar_bound and FullStatement without re-proving Boolean Fourier hypercontractivity locally.",
-    "key_equation_ascii": "0 <= eps <= 1/2, f : {0,1}^n -> {0,1} => I(f(X); Y_eps) <= 1 - h_2(eps)",
+    "physical_picture": "Each of n fair bits flips with rate eps. A yes-no function of them shares at most 1 - h(eps) bits with the noisy copy.",
+    "paper_vs_kernel_trap": "The core inequality is the vendored one. The step to flip rates above 1/2 is proved here.",
+    "key_equation_ascii": "0 <= eps <= 1, f : {0,1}^n -> {0,1} => I(f(X); Y_eps) <= 1 - h_2(eps)",
     "glossary_anchors": [
       "computability-bb-ck",
       "assert-pure-kernel",
@@ -86,12 +88,12 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Valid crossover probability interval [0, 1/2]",
-      "formal_binder": "(h_eps0 : 0 <= eps) (h_eps_half : eps <= 1/2)",
-      "what_breaks_if_dropped": "For n >= k >= 2 and 0.",
-      "witness_kind": "structural_boundary",
-      "kernel_witness_decl": null,
-      "witness_module": null
+      "hypothesis_label": "Flip rate at most 1",
+      "formal_binder": "(hε1 : ε ≤ 1)",
+      "what_breaks_if_dropped": "At eps = 2 the formulas give a single bit 4 bits of information, above the bound of 3.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.InformationTheory.CourtadeKumar.courtade_kumar_bound_needs_le_one",
+      "witness_module": "PhysProof.Foundations.InformationTheory.CourtadeKumarBridge"
     }
   ],
   "unification_pci": {
@@ -106,15 +108,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.InformationTheory.CourtadeKumar.courtade_kumar_bound",
-    "informal_claim": "For every n-bit Boolean function over a uniform hypercube.",
+    "informal_claim": "For every flip rate from 0 to 1, no Boolean function of n fair bits beats a single bit.",
     "key_tactic_idioms": [
-      "Direct upstream OAI.Lean",
-      "Closed-interval [0, 1/2]",
-      "Compile-time assert_pure"
+      "norm_num",
+      "simp"
     ],
-    "anti_goodhart_lesson": "Mixing natural-log binary entropy (max ln 2).",
+    "anti_goodhart_lesson": "Check the base of the logarithm: in nats a bit holds at most ln 2.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove a type-equivalence adapter identifying OAI.LeanBlast.CourtadeKumar.mutualInformation with PhysProof."
+  "open_next_step": "Identify the vendored mutual information with that of PhysProof."
 }

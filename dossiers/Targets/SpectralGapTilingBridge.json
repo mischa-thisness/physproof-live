@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.SpectralGapTilingBridge",
   "fingerprints": {
-    "decl_sig_sha256": "de9b854807ff1df3746da458de6b262fab7c27fd01e48e00d76524890a0cbe62",
+    "decl_sig_sha256": "b2940c94bc2316afa322ddd668abcf2b646f3a1ec49594c7d71c0459a8061f3c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Links Wang-tile defect floors and clock-gap decay to gap undecidability.",
-    "formal_envelope": "Covers WangTileSet matchers, defect lists, clock gaps, and LatticeHamiltonianDesc.",
-    "proof_engine": "Combines list-induction defect-sum characterization, Archimedean `exists_nat_gt (π / √ε)` quadratic."
+    "plain_thesis": "Sets the unit cost of mismatched Wang tiles beside the undecidability of the spectral gap.",
+    "formal_envelope": "The gap is decidable at each fixed size and undecidable in the infinite limit.",
+    "proof_engine": "Induction on lists, and a natural number above pi / sqrt(eps)."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Clean-room CC0-1.0 computation-to-condensed-matter bridge (4 assert_pure_kernel theorems, 0 axioms, 0 sorrys); models."
+    "audit_notes": "No sorry and no custom axiom; no encoding is assumed for the undecidability half."
   },
   "literature": {
     "bib_keys": [
@@ -33,23 +33,23 @@
       "origin": {
         "bib_key": "CubittPerezGarciaWolf2015",
         "ref": "Nature 528, 207-211 (arXiv:1502.04573)",
-        "role": "Undecidability of the thermodynamic-limit spectral gap via Wang tilings and Feynman-Kitaev history."
+        "role": "Undecidability of the spectral gap in the infinite limit."
       },
       "direct_formalized_source": {
         "bib_key": "CubittPerezGarciaWolf2015",
-        "ref": "Wang-defect unit energy gap + O(1/T^2) Feynman-Kitaev c",
-        "role": "Elementary local penalty & clock-gap building blocks coupled to LatticeHamiltonianDesc undecidability"
+        "ref": "SpectralGapTilingBridge",
+        "role": "The tile and clock lemmas."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Pairs zero-vs-unit defect floors with O(1/T^2) clock decay and finite decidability.",
+    "hypothesis_delta": "Defines the clock gap as pi^2/(T+1)^2 instead of deriving it.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Uses Mathlib4 `Nat.Partrec.Code`, `ComputablePred`, and.",
+      "mathlib4": "Supplies `Nat.Partrec.Code` and `ComputablePred`.",
       "physlib_physlean": "PhysLean contains no Feynman-Kitaev clock.",
-      "coq_rocq": "Coq undecidability libraries cover Wang.",
+      "coq_rocq": "Undecidability libraries cover Wang tilings.",
       "isabelle_afp": "Isabelle/AFP covers Robinson/Berger tilings separately.",
-      "other_lean": "Bridges PhysProof's `Computability`/`CookLevin` perspective directly."
+      "other_lean": "Uses SpectralGapUndecidability."
     }
   },
   "empirical": {
@@ -60,9 +60,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Holds across all models satisfying the explicit Lean 4 hypotheses.",
+      "validity_envelope": "Finite lists of defects; lattice Hamiltonians given by a description.",
       "where_idealization_breaks": [
-        "Fails outside the formalized domain and regularity assumptions."
+        "No Hamiltonian is built from the tiles."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -76,18 +76,18 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Invalid Wang bonds pay unit bondDefectPenalty while clock gaps decay as pi^2/(T+1)^2.",
-    "paper_vs_kernel_trap": "Undecidability requires the infinite limit; every fixed finite lattice size stays decidable.",
-    "key_equation_ascii": "sum(defects) = 0 <-> all d = 0,   pi^2 / (T + 1)^2 < eps  (T >= T_0),   finite L deci",
+    "physical_picture": "Each mismatched pair of Wang tiles costs one unit of energy, while the clock gap shrinks like pi^2/(T+1)^2.",
+    "paper_vs_kernel_trap": "The two halves stand side by side: undecidability is not derived from the tile lemmas.",
+    "key_equation_ascii": "sum(defects) = 0 <-> all d = 0;  pi^2 / (T + 1)^2 < eps for large T",
     "glossary_anchors": [
       "assert-pure-kernel"
     ]
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Unbounded thermodynamic lattice limit L -> infinity vs ",
+      "hypothesis_label": "Infinite limit",
       "formal_binder": "desc.hasSpectralGap  vs  desc.finiteVolumeHasGap L",
-      "what_breaks_if_dropped": "Restricting from the unbounded thermodynamic limit to any fixed finite lattice.",
+      "what_breaks_if_dropped": "At a fixed size, `finite_lattice_gap_decidable` decides the gap.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -105,16 +105,16 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Targets.SpectralGapTilingBridge.finite_volume_decidable_vs_thermodynamic_undecidable",
-    "informal_claim": "Links Wang-tile defect floors, clock-gap decay, and finite-volume decidability.",
+    "informal_claim": "At a fixed size the gap is decidable; in the limit no algorithm decides it.",
     "key_tactic_idioms": [
       "have",
       "simp",
       "induction",
       "rcases"
     ],
-    "anti_goodhart_lesson": "State every physical domain hypothesis explicitly; never weaken conclusions.",
+    "anti_goodhart_lesson": "Two facts side by side are not one derivation.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend SpectralGapTilingBridge bridges toward downstream empirical and TauCeti modules."
+  "open_next_step": "Build a Hamiltonian whose ground state encodes a tiling."
 }
