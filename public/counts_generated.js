@@ -9,7 +9,7 @@ export const COUNTS = Object.freeze({
   "proofs_physproof": 89,
   "proofs_system": 46,
   "proofs_zero_axioms": 64,
-  "docs_indexed": 132,
+  "docs_indexed": 134,
   "predictions": 261,
   "refutations": 97,
   "bands": 60,

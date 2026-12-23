@@ -146,7 +146,11 @@ export const DOC_META = Object.freeze({
     summary: 'Documents CC0-1.0 public-domain scope and separates third-party Apache-2.0 attribution boundaries across vendored libraries.',
   },
 
-  // --- Executive Council Decisions (21) ---
+  // --- Executive Council Decisions (22) ---
+  'physproof:docs/council/CNL-20261223-CA91_gut_pci_4repo_reconciliation_charter.md': {
+    date: '2026-12-23', docType: 'council', signal: 'Pivot · 6/8', words: 3711,
+    summary: 'Pivots GUT-PCI 4-repo reconciliation to time-boxed W0-W5 waves, downstream FiniteGNSBridge leaf isolation, cycle-free BennettReversibility split, and strict exact-meta CC0-1.0 RLVR cone filtering.',
+  },
   'physproof:docs/council/CNL-20261220-BEA0_bsd_family386_synthesis.md': {
     date: '2026-12-20', docType: 'council', signal: 'Approved · 5/6', words: 4020,
     summary: 'Ratifies the 4-repo OpenAI WeakBSD / Family 386 clean-room synthesis wave behind Gate-0 soundness, VMA sharding, and detached replay.',
@@ -232,7 +236,11 @@ export const DOC_META = Object.freeze({
     summary: 'Rejects integrating AGPL-3.0 Ergodis into CC0/MIT PhysProof repos due to copyleft licensing conflict and architecture mismatch.',
   },
 
-  // --- Deep Research Dossiers & Monographs (36) ---
+  // --- Deep Research Dossiers & Monographs (37) ---
+  'physproof:docs/research/DR-20261223-4978_gut_pci_4repo_reconciliation_blueprint.md': {
+    date: '2026-12-23', docType: 'research', signal: 'Grade B · 78%', words: 11278,
+    summary: 'End-to-end 4-repo kernel, taxonomy, simplex, SPDX Gate-20 firewall, and primary-literature reconciliation blueprint across 114 non-snippet sources and 70 audited claims.',
+  },
   'physproof:docs/research/DR-20261223-49DF_physproof_12h_flagship_expedition.md': {
     date: '2026-12-23', docType: 'research', signal: 'Grade A · 96%', words: 4354,
     summary: '4-repo epistemic audit and primary literature synthesis ranking four 12-hour flagship formalization arenas across PhysProof.',
@@ -681,6 +689,7 @@ export const PANEL_DOCS = {
       {
         label: 'EXECUTIVE COUNCIL DECISIONS',
         items: [
+          { kind: 'CNL', tag: 'CNL-20261223-CA91', title: 'GUT-PCI 4-Repo Reconciliation Charter: Time-Boxed W0-W5 Pivot, FiniteGNSBridge Leaf Isolation, Cycle-Free BennettReversibility & Exact-Meta CC0 Cone Firewall', repo: 'physproof', path: 'docs/council/CNL-20261223-CA91_gut_pci_4repo_reconciliation_charter.md' },
           { kind: 'CNL', tag: 'CNL-20261220-BEA0', title: 'Execute 4-Repo OpenAI WeakBSD / Family 386 Synthesis Wave Behind Gate-0 Soundness, VMA Sharding & Detached Replay', repo: 'physproof', path: 'docs/council/CNL-20261220-BEA0_bsd_family386_synthesis.md' },
           { kind: 'CNL', tag: 'CNL-20261220-3702', title: 'Noetheron & Autophysis Execution Architecture: Two-Step Path C Narrow-Waist .bdag/.edag Strangler-Fig IR', repo: 'physproof', path: 'docs/council/CNL-20261220-3702_noetheron_autophysis_execution_strategy.md' },
           { kind: 'CNL', tag: 'CNL-20261220-BC75', title: 'Consolidate Verified Metal via Modified Option A+ Behind Hard PR-0 Gate', repo: 'system', path: 'docs/council/CNL-20261220-BC75_verified_metal_consolidation.md' },
@@ -703,6 +712,7 @@ export const PANEL_DOCS = {
       {
         label: 'DEEP RESEARCH DOSSIERS',
         items: [
+          { kind: 'DR', tag: 'DR-20261223-4978', title: 'GUT-PCI End-to-End 4-Repo & Primary-Literature Reconciliation Blueprint (Taxonomy, Simplex, Gate-20 Transitive CC0 Firewall & AF-4/G5 Zero-Fiat Repairs)', repo: 'physproof', path: 'docs/research/DR-20261223-4978_gut_pci_4repo_reconciliation_blueprint.md' },
           { kind: 'AUDIT', tag: 'LIFTED LOOPS', title: 'Receipt: Kernel-Checked Safety Theorems for Five Closed Loops (4D to 12D), the Redefined-Arithmetic Guard & Corrections to the 2026-12-20 8D/12D Certificates', repo: 'forge', path: 'docs/research/lifted_closed_loop_theorems_receipt.md' },
           { kind: 'AUDIT', tag: 'PRIMITIVE GUARD', title: 'The Primitive Guard on All 126 Published Proof Files: Checked for Redefined Arithmetic, 126/126 Accepted', repo: 'forge', path: 'docs/research/live_closures_primitive_guard.md' },
           { kind: 'AUDIT', tag: 'W3 CRSI · 145', title: 'CRSI + SIM Wave 3 Receipt: Audit Distiller (90 Catches), Real-Corpus Frontier (80 Obligations), SystemSIM-ForgeSIM Bridge, 8/12 Live α-Blind Parity & 29.6 ms nanoda_lib CIC_0 Fast Path', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md' },
@@ -793,6 +803,8 @@ export const PANEL_DOCS = {
       {
         label: 'DAG & METADATA ARCHITECTURE',
         items: [
+          { kind: 'CNL', tag: 'CNL-20261223-CA91', title: 'GUT-PCI 4-Repo Reconciliation Charter: Exact-Meta CC0 Cone Firewall, FiniteGNSBridge Leaf Isolation & Cycle-Free BennettReversibility', repo: 'physproof', path: 'docs/council/CNL-20261223-CA91_gut_pci_4repo_reconciliation_charter.md' },
+          { kind: 'DR', tag: 'DR-20261223-4978', title: 'GUT-PCI End-to-End 4-Repo & Primary-Literature Reconciliation Blueprint (114 Primary Sources, 70 Audited Claims)', repo: 'physproof', path: 'docs/research/DR-20261223-4978_gut_pci_4repo_reconciliation_blueprint.md' },
           { kind: 'DR', tag: 'DR-20261221-F596', title: 'Bridging Kolmogorov Complexity & Transformers (arXiv:2509.22445v3) in PhysProof GUT-PCI (PP-0241..PP-0246)', repo: 'physproof', path: 'docs/research/DR-20261221-F596_arxiv_2509_22445_kolmogorov_transformers_gut_pci.md' },
           { kind: 'DR', tag: 'GUT-PCI · W1–W6', title: 'The GUT-PCI Unification Monograph: 1,819/1,819 Dossiers v3, Lens 11 Simplex, 92 E3 Bridges & TauCeti Staging', repo: 'physproof', path: 'docs/research/2026-12-18_gut_pci_unification_monograph.md' },
           { kind: 'DR', tag: 'DR-20261216-A1C3', title: 'Corpus-Wide Module & Dossier v3 Audit, 9-Pillar GUT-PCI Scoring & TauCeti Upstream Matrix', repo: 'physproof', path: 'docs/research/DR-20261216-A1C3_corpus_module_unification_audit.md' },
@@ -823,6 +835,8 @@ export const PANEL_DOCS = {
       {
         label: 'COUNCIL & RESEARCH',
         items: [
+          { kind: 'CNL', tag: 'CNL-20261223-CA91', title: 'GUT-PCI 4-Repo Reconciliation Charter: Time-Boxed W0-W5 Pivot, FiniteGNSBridge Leaf Isolation & Strict Exact-Meta CC0 Cone Firewall', repo: 'physproof', path: 'docs/council/CNL-20261223-CA91_gut_pci_4repo_reconciliation_charter.md' },
+          { kind: 'DR', tag: 'DR-20261223-4978', title: 'GUT-PCI End-to-End 4-Repo & Primary-Literature Reconciliation Blueprint (114 Primary Sources, 70 Audited Claims)', repo: 'physproof', path: 'docs/research/DR-20261223-4978_gut_pci_4repo_reconciliation_blueprint.md' },
           { kind: 'AUDIT', tag: 'W3 CRSI · 145', title: 'CRSI + SIM Wave 3 Receipt: Audit Distiller (90 Catches), Frontier Burndown (80 Obligations), 8/12 α-Blind Parity & nanoda_lib Fast Path (145/145 Mutants)', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md' },
           { kind: 'DR', tag: 'CRSI · SIM v1', title: 'Continual RSI, Problem-Indexed Self-Improvement Memory (arXiv:2611.18856v2) & Constitutional Neon Model-Floor Enforcement', repo: 'physproof', path: 'docs/research/2026-12-21_arxiv_2611_18856_crsi_sim_physproof_synthesis.md' },
           { kind: 'AUDIT', tag: 'U1 CRSI · +7', title: 'CRSI + SIM Wave 2 Receipt: Colab U1 ForgeSIM Bake-Off (12/12 Evolve, 8/12 Blind), 138/138 Mutants & Cross-ISA SystemSIM Transfer', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_bakeoff_and_cross_isa_receipt.md' },

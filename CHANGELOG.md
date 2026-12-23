@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (GUT-PCI Reconciliation Charter `CNL-20261223-CA91` & Dossier `DR-20261223-4978` Indexed in Sanctuary)
+- **Sanctuary Documentation Archive (`public/docs_data.js`, `public/counts_generated.js`, `public/data/counts.json` — 2026-12-23):** Indexed Executive Council Decision Record `CNL-20261223-CA91` (`PIVOT`, `76%`, `6/8` Bicameral Two-House trajectory consensus) and Deep Research Dossier `DR-20261223-4978` (`Grade B`, `78%`, `114/114 = 100%` primary sources, `70` audited claims) across `#index`, `#graph`, and `#journal` Sanctuary views and synced live copy/tooltip counts.
+
 ### Fixed (Epoch 3 `PPLE v1` De-Duplication & Reproducible Builder for Air-Gapped `engine-attest`)
 - **De-Duplicated Epoch 3 `PPLE v1` Index + Expedition #2 / `v0.19.26` / PhysProof-Bench Waves 1–2 (`scripts/build_pple_v1_live.py`, `fixtures/engine.bin`, `fixtures/engine-nodes-3.bin`, `tests/public_readonly_tier12.test.mjs` — 2026-12-23):**
   - Reconciled `scripts/build_pple_v1_live.py` with Epoch 3 so `fixtures/engine.bin` and `fixtures/engine-nodes-3.bin` are deterministically reproducible from source, removing accidental duplicate appends of Epoch 3 episodes `#22..#28` and MAP-Elites cells `#12..#15` (`35/20` → `31` unique episodes [`21` Class A, `10` Class C] and `18` unique cells across Epochs 1–3; `engine-nodes-1.bin` and `engine-nodes-2.bin` preserved bit-for-bit).
