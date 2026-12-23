@@ -232,7 +232,15 @@ export const DOC_META = Object.freeze({
     summary: 'Rejects integrating AGPL-3.0 Ergodis into CC0/MIT PhysProof repos due to copyleft licensing conflict and architecture mismatch.',
   },
 
-  // --- Deep Research Dossiers & Monographs (35) ---
+  // --- Deep Research Dossiers & Monographs (36) ---
+  'physproof:docs/research/DR-20261223-49DF_physproof_12h_flagship_expedition.md': {
+    date: '2026-12-23', docType: 'research', signal: 'Grade A · 96%', words: 4354,
+    summary: '4-repo epistemic audit and primary literature synthesis ranking four 12-hour flagship formalization arenas across PhysProof.',
+  },
+  'forge:docs/research/2026-12-23_tauceti_t1_pr_readiness_receipt.md': {
+    date: '2026-12-23', docType: 'research', signal: 'TauCeti · 7/7', words: 1755,
+    summary: 'Records 7/7 Lean v4.37.0 module-mode verification across 56 CC0-1.0 files (24,005 LOC, 0 upstream collisions) for PhysProof#32.',
+  },
   'system:docs/research/DR-20261223-C00A_pcc_deterministic_neural_compute.md': {
     date: '2026-12-22', docType: 'research', signal: 'Grade B · 82%', words: 9099,
     summary: 'Evaluates <2,500-SLOC multi-kernel PCC gates, TOPLOC/GPU-CC provenance, and 0%-TCB Generate-Prove-Discard deterministic neural compute.',
@@ -1020,6 +1028,8 @@ export const PANEL_DOCS = {
       {
         label: 'TRI-ULTRA FLEET, WAVE 2 & WAVE 3 CHARTER, RECEIPTS & VERDICT CARDS',
         items: [
+          { kind: 'DR', tag: 'DR-20261223-49DF', title: 'PhysProof 12-Hour Flagship Expedition: 4-Repo Epistemic Audit & Primary Literature Synthesis', repo: 'physproof', path: 'docs/research/DR-20261223-49DF_physproof_12h_flagship_expedition.md' },
+          { kind: 'AUDIT', tag: 'TAUCETI · 7/7', title: 'TauCeti Tier-1 (T1-1..T1-7) Lean v4.37.0 Module-Mode PR Readiness Receipt (PhysProof#32)', repo: 'forge', path: 'docs/research/2026-12-23_tauceti_t1_pr_readiness_receipt.md' },
           { kind: 'AUDIT', tag: 'BENCH · W2', title: 'PhysProof-Bench Wave 2 Receipt: Pure-CIC_0 Anti-propext Lift (4->0 Leaks), ForgeSIM Ablation, 8 Real Frontier Obligations & 10/10 Traps Killed', repo: 'forge', path: 'docs/research/2026-12-23_physproof_bench_wave2_receipt.md' },
           { kind: 'AUDIT', tag: 'BENCH · W1', title: 'Expedition #4 Receipt: PhysProof-Bench Anti-Goodhart 3-Axis AI-for-Physics Arena (Claude Opus 90.26 vs Gemini Neon XHigh 48.93, 7/7 Traps Killed)', repo: 'forge', path: 'docs/research/2026-12-22_physproof_bench_arena_receipt.md' },
           { kind: 'DR', tag: 'DR-20261223-C00A', title: '<2,500-SLOC Multi-Kernel PCC Gates & Certified Deterministic Neural Compute', repo: 'system', path: 'docs/research/DR-20261223-C00A_pcc_deterministic_neural_compute.md' },

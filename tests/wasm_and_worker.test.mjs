@@ -2511,7 +2511,8 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   // 1. Compiled chronicle.json & history.json schema + invariants
   assert.equal(chronicleDoc.schema, 'ppl-chronicle-v1');
   assert.ok(Array.isArray(chronicleDoc.milestones) && chronicleDoc.milestones.length >= 6, 'chronicle.json must have >= 6 milestones');
-  assert.equal(chronicleDoc.milestones[0].id, 'pp0260-deterministic-neural-pcc-gate', 'Latest milestone must be pp0260-deterministic-neural-pcc-gate');
+  assert.equal(chronicleDoc.milestones[0].id, 'quantum-magic-wave2-rom-hudson-e3', 'Latest milestone must be quantum-magic-wave2-rom-hudson-e3');
+  assert.ok(chronicleDoc.milestones.some((m) => m.id === 'pp0260-deterministic-neural-pcc-gate'), 'pp0260-deterministic-neural-pcc-gate must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'two-wightman-definitions-corrected'), 'two-wightman-definitions-corrected must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'physproof-bench-wave2-arena'), 'physproof-bench-wave2-arena must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'quantum-magic-polytopes-cic0-farkas'), 'quantum-magic-polytopes-cic0-farkas must remain in chronicle milestones');
@@ -6110,7 +6111,7 @@ test('v0.18.56 significant-session live-feed DISPATCH destination links (#journa
   const manifestDoc = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   assert.equal(manifestDoc._type, 'https://in-toto.io/Statement/v1');
   assert.equal(manifestDoc.predicateType, 'https://slsa.dev/provenance/v1');
-  assert.equal(manifestDoc.predicate.epistemic.closures.total, 131);
+  assert.equal(manifestDoc.predicate.epistemic.closures.total, 135);
   assert.equal(manifestDoc.predicate.epistemic.security_advisories.length, 7);
   const bsdMs = milestonesDoc.milestones.find((m) => m.id === 'bsd-w01-soundness-zeta-cic0');
   assert.ok(bsdMs && bsdMs.adversarial_audit_catches.length >= 4 && Array.isArray(bsdMs.links) && bsdMs.links.length >= 5);

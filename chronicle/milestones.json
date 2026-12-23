@@ -25,6 +25,150 @@
   },
   "milestones": [
     {
+      "id": "quantum-magic-wave2-rom-hudson-e3",
+      "short_label": "Magic W2 · RoM=11/5 & E3",
+      "date_utc": "2026-12-23T12:44:00Z",
+      "title": "Quantum Magic Wave 2: 135 Browser Proofs, Exact 60-Vertex RoM(|CS>)=11/5, Qutrit Gross Hudson & Kirchmair 2009 E3",
+      "summary": "Promoted all four pure-Peano CIC_0 (0 axioms, 0 Quot, 0 opaque, changed_builtins=[]) magic-state Farkas closures (magic_1q_t, magic_1q_h, magic_2q_cs, magic_3q_ccz) into the official #verify catalog (131 -> 135 proofs, 89 PhysProof + 46 system), verified at Chrome's 500 KB worker stack limit (~93-114 ms kernel.wasm, 3.3-7.0 ms noetheron.wasm). Upgraded StabilizerPolytopeFarkas.lean in Lean v4.37.0 to enumerate all 60 distinct rank-1 PSD 2-qubit stabilizer projectors and prove exact matrix-level RoM(|CS>) = 11/5 (dual bound + sharp 10-vertex primal attainment) alongside the forward 12-state qutrit Gross discrete Hudson theorem (all 12 Clifford-orbit stabilizer states satisfy W >= 0, strictly separating rhoStrange3 with W(0,0) = -1/3 and exact RoM(|Strange>) = 3). Grounded PeresMerminMagicSquare (E0 -> E3, 4 Engine 2A c1-c4 kernel witnesses) against primary trapped-ion data from Kirchmair et al., Nature 460, 494 (2009) (singlet 5.46(4), 10-state min 5.23(5); Omnibus 264 predictions / 99 refutations) and repaired two RootGates regressions from PP-0260 (missing SimplexEnvelope0 import in HeadlineScopeLedger and OdeTubeParams0 auto-simp ceiling).",
+      "commits": {
+        "physproof": "9893803a",
+        "physproof_system": "f467692",
+        "physproof_live": "0ea87b8"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.32",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Blind 3-mode /lean-audit (Gemini Neon XHigh) passed 3/3 unanimously (vacuity_hunter, warrant_fidelity_auditor, axiom_and_def_surface_auditor: all PASS, bucket=genuine, first_unjustified_step=none_within_assigned_mode) across all 19 target declarations. Stock Lean v4.37.0 built green on Colab U1 across all 25,443 jobs and all 10 RootGates linters (0 errors in 69,944 decls + 58,990 auto, simpAll=6014, 0 hygiene violations across 1,831 files, 0 epistemic scanner bypasses). physproof-forge passed 604 unit tests, 241/241 guard mutants killed (0 survived), and G0-SPDX audit.",
+        "escape_hatches": 0,
+        "print_axioms": "All 33 new theorems in StabilizerPolytopeFarkas and PeresMerminContextualityTest: [propext, Classical.choice, Quot.sound]; FarkasMagicCert.farkas_magic_cic0_certificate and all 4 promoted #verify closures (magic_1q_t, magic_1q_h, magic_2q_cs, magic_3q_ccz): [] (strictly zero axioms)."
+      },
+      "metrics": {
+        "dual_b3_e3": 5,
+        "b3_edges": 19,
+        "e3_modules": 93,
+        "e3_witnesses": 2701,
+        "whole_headlines": 65,
+        "deep_dossiers": 1872,
+        "live_axioms": 67,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 135
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 1,
+        "e3_witnesses": 10,
+        "whole_headlines": 0,
+        "deep_dossiers": 1,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 4
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Validation.QuantumInfo.PeresMerminContextualityTest"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [
+          "PhysProof.Physics.Quantum.Contextuality.PeresMerminMagicSquare"
+        ],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Physics.Quantum.Contextuality.StabilizerPolytopeFarkas",
+          "PhysProof.Validation.Omnibus",
+          "PhysProof.Foundations.NeuralControl.SimplexEnvelope0"
+        ],
+        "root_gates": [
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.HeadlineScopeLedger"
+        ]
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [
+        {
+          "module": "PhysProof.Physics.Quantum.Contextuality.PeresMerminMagicSquare",
+          "from_e": "E0",
+          "to_e": "E3",
+          "from_b": "B0",
+          "to_b": "B0",
+          "note": "Grounded against trapped-ion Ca+ Peres-Mermin measurements (Kirchmair et al., Nature 460, 494, 2009; 4 Engine 2A verified c1-c4 kernel witnesses in PeresMerminContextualityTest)."
+        }
+      ],
+      "adversarial_audit_catches": [
+        {
+          "id": "MAGIC-W2-AUDIT-01",
+          "title": "Full RootGates Caught Missing SimplexEnvelope0 Import & Auto-Simp Ceiling Breach",
+          "module": "PhysProof.Validation.RootGates",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Rebasing onto PP-0260 exposed that HeadlineScopeLedger referenced simplex_envelope0_headline_bundle without importing SimplexEnvelope0 and OdeTubeParams0 added 2 unused auto-simp lemmas (simpAll=6016 > 6014).",
+          "kernel_fix": "Added the missing import in HeadlineScopeLedger.lean and switched off genInjectivity/genSizeOfSpec on OdeTubeParams0, bringing simpAll back to exact ceiling 6014 with 0 errors across 69,944 declarations."
+        },
+        {
+          "id": "MAGIC-W2-AUDIT-02",
+          "title": "Orthogonal Single-Property Negative Tests Required to Kill Primal-Dual Mutants",
+          "module": "PhysProof.Physics.Quantum.Contextuality.StabilizerPolytopeFarkas",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Initial combined negative test for validate_primal_rom_decomposition allowed magic_farkas_primal_sum_disabled and magic_farkas_primal_recon_disabled to survive because the strong-duality check independently rejected the mutant payload.",
+          "kernel_fix": "Split into three orthogonal single-property negative tests (bad sum only, bad reconstruction only, duality gap only), achieving 241/241 guard mutants killed (0 survived)."
+        },
+        {
+          "id": "MAGIC-W2-AUDIT-03",
+          "title": "Blind Warrant Auditor Tightened Forward Qutrit Hudson Scope & Attribution",
+          "module": "PhysProof.Physics.Quantum.Contextuality.StabilizerPolytopeFarkas",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Informal summary risked implying the full bidirectional discrete Hudson converse or attributing RoM(|Strange>)=3 to Veitch et al. (2012) instead of Howard-Campbell (2017) / Heinrich-Gross (2019).",
+          "kernel_fix": "Scoped all dossiers, #lab/magic copy, and changelog strictly to the proved forward stabilizer non-negativity direction (W >= 0 for all 12 qutrit stabilizer states, excluding the pure-state converse and odd d > 3)."
+        },
+        {
+          "id": "MAGIC-W2-AUDIT-04",
+          "title": "Source-AST Fingerprint Parity Guard Against Sync-Corpus Hash Drift",
+          "module": "PhysProof.Physics.Quantum.Contextuality.PeresMerminMagicSquare",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Passing raw Engine 2A declSigs directly into extract_physproof.py overwrote decl_sig_sha256 with compiler AST hashes that diverge from sync-corpus source-parsed AST hashes on untouched files.",
+          "kernel_fix": "Converted raw Engine 2A declSigs into declNames during manifest merge so local extraction, verify_dossiers.py, and presync_check.py produce bit-identical decl_sig_sha256 fingerprints."
+        }
+      ],
+      "links": [
+        {
+          "kind": "verify",
+          "label": "Verify 1q |T> pure-Peano CIC_0 closure (0 axioms)",
+          "target": "magic_1q_t"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify 1q |H> pure-Peano CIC_0 closure (0 axioms)",
+          "target": "magic_1q_h"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify 2q |CS> pure-Peano CIC_0 closure (RoM=11/5)",
+          "target": "magic_2q_cs"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify 3q |CCZ> pure-Peano CIC_0 closure (RoM=23/9)",
+          "target": "magic_3q_ccz"
+        },
+        {
+          "kind": "lab",
+          "label": "Explore Quantum Magic Polytopes & Dual Wasm Verifier in #lab/magic",
+          "target": "magic"
+        }
+      ]
+    },
+    {
       "id": "pp0260-deterministic-neural-pcc-gate",
       "short_label": "PP-0260 · <2.5k-SLOC PCC Gate",
       "date_utc": "2026-12-23T10:30:00Z",

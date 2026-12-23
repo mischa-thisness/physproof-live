@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.Omnibus",
   "fingerprints": {
-    "decl_sig_sha256": "9616ad53f2898471e283aea36315650ee31e2355251f23123994e25076e80d8b",
+    "decl_sig_sha256": "da981c5a3e4a84c83ece900fc7e9ce6c4d014d65de65dd85cf05a02795b57609",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Aggregates all 262 predictions, raw discharges, and the pi Lab.",
-    "formal_envelope": "Checks 54 kernel declarations in Omnibus.",
+    "plain_thesis": "Aggregates all 264 predictions, raw discharges, and the pi Lab.",
+    "formal_envelope": "Checks 69 kernel declarations in Omnibus.",
     "proof_engine": "Verified via Lean 4 kernel (simp, intro)."
   },
   "epistemic_audit": {
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.refutation_omnibus"
     ],
-    "audit_notes": "Deterministic kernel_only harness audit (54 decls, grade=none)."
+    "audit_notes": "Deterministic kernel_only harness audit (69 decls, grade=none)."
   },
   "literature": {
     "bib_keys": [

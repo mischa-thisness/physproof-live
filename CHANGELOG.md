@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (Quantum Magic Wave 2 — `#verify` `131 → 135`, Exact `RoM(|CS⟩) = 11/5`, Qutrit Gross Hudson & Kirchmair 2009 `E3`)
+- **4 Pure-Peano `CIC_0` Magic Closures Promoted to `#verify` (`public/data/{proofs,lab-magic,epistemic_manifest}.json`, `TRUST.md`, `public/lab_magic.js`, `dossiers/` — 2026-12-23):**
+  - Promoted `magic_1q_t`, `magic_1q_h`, `magic_2q_cs`, and `magic_3q_ccz` (`161` decls each, `axioms = []`, `changed_builtins = []`, `proves_target = true` at Chrome's 500 KB worker stack limit, `93–114 ms` `kernel.wasm`, `3.3–7.0 ms` `noetheron.wasm`) into `public/data/proofs.json` (`131 → 135` closures: `89` `PhysProof` + `46` `system`), verified and uploaded via `node scripts/publish_proofs.mjs --upload`.
+  - Updated `#lab/magic` (`public/lab_magic.js`, `public/data/lab-magic.json`) with exact 60-vertex `RoM(|CS⟩) = 11/5` primal-dual attainment, forward 12-state qutrit Gross discrete Hudson stabilizer non-negativity + `RoM(|Strange⟩) = 3`, and Kirchmair 2009 `E3` Peres–Mermin validation claims while scoping the Hudson converse and odd `d > 3` honestly.
+  - Promoted `dossiers/Physics/Quantum/Contextuality/PeresMerminMagicSquare.json` from `E0 → E3` (`4` Engine 2A verified `c1–c4` kernel witnesses for Kirchmair et al., *Nature* 460, 494, 2009; `e3_modules` `92 → 93`), refreshed `StabilizerPolytopeFarkas.json`, `FarkasMagicCert.json`, `Omnibus.json`, added `dossiers/Validation/QuantumInfo/PeresMerminContextualityTest.json`, and signed Milestone `quantum-magic-wave2-rom-hudson-e3` in `chronicle/milestones.json`.
+
 ### Added (`PP-0260`: Deterministic Neural Compute & `<2,500`-SLOC PCC Gate — Waves 4 & 5)
 - **Live Zero-Cold-Boot Neural Compute & PCC Gate Workbench (`crates/physproof-lrat/src/lib.rs`, `public/stage0_lrat.wasm`, `public/neural_gate_ui.js`, `public/neural_gate.css`, `public/engine_ui.js`, `public/kernel_worker.js`, `public/phase2_sim.js`, `public/metal_status.js` — 2026-12-23):**
   - Extended `#![no_std]` `stage0_lrat.wasm` (`12,748 B < 16 KiB`, preserving `wasm_cores == 14`, `+0 B` cold boot on `app.js` `131,772 B`) with live `q411_vs_fp_splitk_probe` (`K=1..8` bit-exact `0 ULP` `Q4.11` vs live FP32/BF16 ULP drift & sign flips), 258-B `TOPLOC` activation provenance commitment (`toploc_commit_write`/`check`, strictly separated from safety), `pcbm_exec_rv64_simplex`, and `pcc_wire_gate_audit` (blocking duplicate JSON keys, `> 2^53` integers, and NUL/`\u0000` bytes).

@@ -1468,7 +1468,55 @@
       "raw_bytes": 599561,
       "wasm_profile": "mobile_instant",
       "zero_axioms": true
+    },
+    {
+      "key": "magic_1q_t",
+      "tier": "PhysProof · Tier-0 CIC₀ #lab/magic",
+      "module": "PhysProof.Physics.Quantum.Contextuality.FarkasMagicCert",
+      "decl": "MagicFarkas.cert_magic_1q_t",
+      "summary": "Tier-0 Pure-Peano CIC_0 (0 axioms, 0 Quot, 0 opaque, zero arithmetic shortcuts) 1-qubit |T> magic-state Pell-convergent Bloch witness (15,15,15)/26 strictly separated from all 6 stabilizer octahedron vertices by y=(1,1,1) (y.r=45/26=1.7308 > 1; exact RoM=sqrt(3), 161 decls, 76.3 KiB gz, ~93 ms nanoda_lib Wasm).",
+      "url": "/proof-magic_1q_t.ndjson.gz",
+      "gz_bytes": 78153,
+      "raw_bytes": 481181,
+      "zero_axioms": true,
+      "wasm_profile": "mobile_instant"
+    },
+    {
+      "key": "magic_1q_h",
+      "tier": "PhysProof · Tier-0 CIC₀ #lab/magic",
+      "module": "PhysProof.Physics.Quantum.Contextuality.FarkasMagicCert",
+      "decl": "MagicFarkas.cert_magic_1q_h",
+      "summary": "Tier-0 Pure-Peano CIC_0 (0 axioms, 0 Quot, 0 opaque, zero arithmetic shortcuts) 1-qubit |H> magic-state Pell-convergent Bloch witness (12,0,12)/17 strictly separated from all 6 stabilizer octahedron vertices by y=(1,0,1) (y.r=24/17=1.4118 > 1; exact RoM=sqrt(2), 161 decls, 76.3 KiB gz, ~114 ms nanoda_lib Wasm).",
+      "url": "/proof-magic_1q_h.ndjson.gz",
+      "gz_bytes": 78150,
+      "raw_bytes": 481140,
+      "zero_axioms": true,
+      "wasm_profile": "mobile_instant"
+    },
+    {
+      "key": "magic_2q_cs",
+      "tier": "PhysProof · Tier-0 CIC₀ #lab/magic",
+      "module": "PhysProof.Physics.Quantum.Contextuality.FarkasMagicCert",
+      "decl": "MagicFarkas.cert_magic_2q_cs",
+      "summary": "Tier-0 Pure-Peano CIC_0 (0 axioms, 0 Quot, 0 opaque, zero arithmetic shortcuts) exact rational 2-qubit |CS> magic-state Farkas witness (Dx=2, 5-Pauli support projection covering all 60 stabilizer vertices via 10 projected vertices, y.r=2 > 1; exact 60-vertex RoM=11/5, 161 decls, 76.5 KiB gz, ~98 ms nanoda_lib Wasm).",
+      "url": "/proof-magic_2q_cs.ndjson.gz",
+      "gz_bytes": 78295,
+      "raw_bytes": 482226,
+      "zero_axioms": true,
+      "wasm_profile": "mobile_instant"
+    },
+    {
+      "key": "magic_3q_ccz",
+      "tier": "PhysProof · Tier-0 CIC₀ #lab/magic",
+      "module": "PhysProof.Physics.Quantum.Contextuality.FarkasMagicCert",
+      "decl": "MagicFarkas.cert_magic_3q_ccz",
+      "summary": "Tier-0 Pure-Peano CIC_0 (0 axioms, 0 Quot, 0 opaque, zero arithmetic shortcuts) exact rational 3-qubit |CCZ> magic-state Farkas witness (Dx=4, 5-Pauli support projection covering all 1,080 stabilizer vertices via 27 projected vertices, y.r=5/2 > 2; exact Howard-Campbell RoM=23/9, 161 decls, 77.0 KiB gz, ~104 ms nanoda_lib Wasm).",
+      "url": "/proof-magic_3q_ccz.ndjson.gz",
+      "gz_bytes": 78822,
+      "raw_bytes": 485624,
+      "zero_axioms": true,
+      "wasm_profile": "mobile_instant"
     }
   ],
-  "proof_count": 131
+  "proof_count": 135
 }

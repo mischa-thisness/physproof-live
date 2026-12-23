@@ -12,16 +12,19 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Zero-Mathlib, zero-axiom pure-CIC_0 integer Farkas separation kernel certifying rational |T>, |H>, and 2-qubit |CS> magic states plus Peres-Mermin parity.",
-    "formal_envelope": "Constructive Init-only integer arithmetic over Fin m x Fin d scaled hulls with empty axiom set ({}, 0 Quot).",
+    "plain_thesis": "Zero-Mathlib, zero-axiom pure-CIC_0 integer Farkas separation kernel certifying |T>, |H>, 2q |CS>, and Peres-Mermin parity.",
+    "formal_envelope": "Constructive Init-only integer arithmetic over Fin m x Fin d scaled hulls ({} axioms, 0 Quot).",
     "proof_engine": "Structural induction on finSum with Int linearity lemmas and decidable checks."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
-    "adversarial_guards": [],
-    "audit_notes": "Pure CIC_0 ({} axioms, 0 Quot, 0 sorry) under AssertPureKernel and ZeroAxiomKit."
+    "adversarial_guards": [
+      "PhysProof.Quantum.Contextuality.FarkasMagicCert.farkas_convex_hull_impossibility_cic0",
+      "PhysProof.Quantum.Contextuality.FarkasMagicCert.peres_mermin_no_nchv_cic0"
+    ],
+    "audit_notes": "Pure CIC_0 ({} axioms, 0 Quot, 0 sorry); 4 pure-Peano closures in #verify."
   },
   "literature": {
     "bib_keys": [
@@ -41,7 +44,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Eliminates reals, choice, and quotients via integer scaling so certificates check in pure CIC_0.",
+    "hypothesis_delta": "Eliminates reals, choice, and quotients via integer scaling for pure CIC_0.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Zero Mathlib; pure Init CIC_0.",
@@ -75,8 +78,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Integer scaling turns rational Farkas separation into exact integer dot products checkable by an axiom-free kernel.",
-    "paper_vs_kernel_trap": "Explicit weights for |0> via ketZero_inside_stab1_cic0 prove InScaledConvexHull is non-vacuous.",
+    "physical_picture": "Integer scaling turns rational Farkas separation into exact dot products checked axiom-free.",
+    "paper_vs_kernel_trap": "Explicit weights for |0> via ketZero_inside_stab1_cic0 prove non-vacuity.",
     "key_equation_ascii": "(forall i, y . V_i <= B) /\\ B * Dx < y . x -> not InScaledConvexHull V x Dx",
     "glossary_anchors": [
       "cic0",
@@ -85,7 +88,7 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Strict separating margin B * Dx < y . x",
+      "hypothesis_label": "Strict margin B * Dx < y . x",
       "formal_binder": "(hsep : B * Dx < dotInt y x)",
       "what_breaks_if_dropped": "Classical |0> lies in the scaled hull and cannot be separated.",
       "witness_kind": "kernel_theorem",
@@ -105,15 +108,15 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Quantum.Contextuality.FarkasMagicCert.farkas_convex_hull_impossibility_cic0",
-    "informal_claim": "An integer dual bounded by B on all vertices with B * Dx < y . x refutes hull membership of x / Dx.",
+    "informal_claim": "Integer dual bounded by B with B*Dx < y.x refutes hull membership.",
     "key_tactic_idioms": [
       "induction",
       "omega",
       "decide"
     ],
-    "anti_goodhart_lesson": "Prove an inside-polytope control under zero axioms so hull membership is non-empty.",
+    "anti_goodhart_lesson": "Prove an inside-polytope control under zero axioms.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Verify 1q, 2q, 3q pure-Peano Farkas closures in #lab/magic."
+  "open_next_step": "Export full 60-vertex 2q and 1,080-vertex 3q RoM closures in pure CIC_0."
 }

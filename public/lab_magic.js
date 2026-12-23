@@ -189,20 +189,26 @@ export const MAGIC_LEAN_CLAIMS = Object.freeze([
   Object.freeze({
     badge: 'STANDARD',
     module: 'PhysProof.Physics.Quantum.Contextuality.StabilizerPolytopeFarkas',
-    decl: 'inStabPolytope1_iff_l1_le_one & blochT_rom_attained',
-    summary: '1-qubit stabilizer octahedron <-> ||r||_1 <= 1 <-> 8 facets, Clifford covariance, Farkas RoM lower bound, exact RoM(|T>) = sqrt(3), RoM(|H>) = sqrt(2), 2q RoM(|CS>) >= 2.',
+    decl: 'inStabPolytope1_iff_l1_le_one & rhoCS_rom_eleven_fifths_attained',
+    summary: '1-qubit stabilizer octahedron <-> ||r||_1 <= 1 <-> exact RoM(|T>) = sqrt(3) & RoM(|H>) = sqrt(2); full 60-vertex 2-qubit stabilizer polytope enumeration & exact RoM(|CS>) = 11/5 (dual bound + 10-vertex primal).',
   }),
   Object.freeze({
     badge: 'STANDARD',
     module: 'PhysProof.Physics.Quantum.Contextuality.StabilizerPolytopeFarkas',
-    decl: 'wignerNegativity_gross_cliffordWord_invariant & grossWigner_cliffordMixture3_negativity_le',
-    summary: 'Qutrit (d=3) Gross phase-point matrix Wigner function: exact 3x3 Clifford unitary covariance (X3, Z3, S3, F3 circuits), mixed Clifford monotonicity, Strange state negativity = 1/3 vs |0> = 0.',
+    decl: 'grossWigner_qutritStab_nonneg & rhoStrange3_rom_three_attained',
+    summary: 'Qutrit (d=3) Gross discrete Hudson forward direction: all 12 pure qutrit stabilizer states have W >= 0, strictly separating them from |Strange> (W(0,0) = -1/3, exact RoM = 3), plus exact 3x3 Clifford unitary covariance & mixed monotonicity.',
+  }),
+  Object.freeze({
+    badge: 'E3 · OMNIBUS',
+    module: 'PhysProof.Validation.QuantumInfo.PeresMerminContextualityTest',
+    decl: 'kirchmair2009_pm_singlet_bridge & kirchmair2009_pm_min10_bridge',
+    summary: 'E3 empirical grounding of Peres-Mermin state-independent contextuality against trapped-ion Ca+ measurements (Kirchmair et al., Nature 460, 494 (2009)): singlet 5.46(4) and 10-state min 5.23(5) refute all NCHV models (<= 4).',
   }),
   Object.freeze({
     badge: 'CIC_0 · 0 AX',
     module: 'PhysProof.Physics.Quantum.Contextuality.FarkasMagicCert',
     decl: 'farkas_convex_hull_impossibility_cic0 & farkas_magic_cic0_certificate',
-    summary: 'Zero-axiom (axioms = empty) integer Farkas convex-hull separation certifying |T>, |H>, 2q |CS>, |0> positive control, and Peres-Mermin XOR impossibility.',
+    summary: 'Zero-axiom (axioms = empty) integer Farkas convex-hull separation certifying |T>, |H>, 2q |CS>, |0> positive control, and Peres-Mermin XOR impossibility; promoted to #verify (4 pure-Peano CIC_0 closures).',
   }),
 ]);
 
@@ -1083,7 +1089,7 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
   const honestyList = el('ul', 'mg-list');
   for (const item of [
     'General n-qubit stabilizer polytope facet enumeration for arbitrary n and asymptotic magic-state distillation overhead thresholds are not proved here.',
-    'The 2-qubit Lean theorem proves exact RoM(|CS>) >= 2 against every Pauli vector satisfying sum |<P>| <= 3; the tighter 11/5 and 3-qubit 23/9 optimal duals are Colab U3 LP witnesses whose projected Farkas inequalities are verified axiom-free in pure CIC_0.',
+    'The full 60-vertex 2-qubit RoM(|CS>) = 11/5 optimum and the forward 12-state qutrit Gross discrete Hudson stabilizer non-negativity + RoM(|Strange>) = 3 are proved inside Lean v4.37.0 (not the pure-state Hudson converse or odd d > 3); the 3-qubit 1,080-vertex RoM(|CCZ>) = 23/9 optimal dual is a Colab U3 LP witness whose 27-vertex projected Farkas separation is verified axiom-free in pure CIC_0.',
     'Interactive canvas projections and Bloch sliders are browser visualizations; formal mathematical authority lives exclusively in the Lean v4.37.0 kernel and the dual Wasm verifiers above.',
   ]) {
     honestyList.appendChild(el('li', '', item));

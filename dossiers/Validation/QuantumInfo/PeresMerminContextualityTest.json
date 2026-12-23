@@ -1,0 +1,105 @@
+{
+  "module": "PhysProof.Validation.QuantumInfo.PeresMerminContextualityTest",
+  "fingerprints": {
+    "decl_sig_sha256": "1cf2af8496e226a2467cd948dab60dea719b89e7d2ce4dc205292f8a0ff37a72",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "b8c06f2d8616d48babf6f917f82228d66b0b83bad952187161879ef70f909b24"
+  },
+  "coverage_tier": "kernel_only",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Kirchmair 2009 trapped-ion Peres-Mermin test (5.46(4), 5.23(5)).",
+    "formal_envelope": "Checks 13 kernel decls in PeresMerminContextualityTest.",
+    "proof_engine": "Lean 4 kernel (norm_num, linarith, rw)."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.kirchmair2009_pm_singlet_refutes_nchv",
+      "PhysProof.kirchmair2009_pm_min10_refutes_nchv"
+    ],
+    "audit_notes": "Deterministic kernel_only harness audit (13 decls, grade=none)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Kirchmair2009",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Kirchmair2009",
+        "ref": "Nature 460, 494 (2009)",
+        "role": "Primary trapped-ion Peres-Mermin experiment"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Validation.QuantumInfo.PeresMerminContextualityTest",
+        "role": "Direct Lean 4 kernel validation module"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Exact kernel validation harness for Kirchmair 2009.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "Distinct PhysProof verification harness.",
+      "physlib_physlean": "Not present in Physlib.",
+      "coq_rocq": "None.",
+      "isabelle_afp": "None.",
+      "other_lean": "In-house PhysProof TCB/Validation."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Compile-time Lean v4.37.0 kernel verification scope.",
+      "where_idealization_breaks": [
+        "Applies only within declared formal hypothesis regime."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": null,
+  "counterfactuals": [],
+  "unification_pci": {
+    "physics_weight": 0.42,
+    "computation_weight": 0.3,
+    "information_weight": 0.28,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": null,
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "kirchmair2009_pm_singlet",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Keep RootGates parity."
+}
