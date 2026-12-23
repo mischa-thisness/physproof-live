@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Root `CITATION.cff` & Multi-Repo `/CITATION.cff?repo=` Edge Proxy (`CITATION.cff`, `src/agent_interop.ts`, `README.md` — 2026-12-23):** Added full CFF `1.2.0` citation metadata for `physproof-live` (`8` structured `identifiers`, `26` keywords, `7` verified `references`, zero PII), upgraded `FALLBACK_CITATION_CFF` and `GET /CITATION.cff` to support optional `?repo=physproof|system|forge|live` (defaulting to `physproof`) with per-repo CFF `1.2.0` fallbacks and OpenAPI schema parameters, and linked `CITATION.cff` from `README.md`.
+
 ### Fixed (Only Loaded Numbers in All Other Views)
 - **Every View Says What It Could Not Load (`public/figures.js`, `public/index.html` and `35` more scripts in `public/` — 2026-12-22):**
   - This completes what `#soc`, `#engine` and the stats strip began. The other views still filled gaps with numbers written into the code or with an invented `0`. JavaScript also counts `null` as `0`, so a sum or an average with a gap in it looked like a result.

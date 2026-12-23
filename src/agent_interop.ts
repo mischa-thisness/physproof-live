@@ -2436,24 +2436,125 @@ async function readSourceFromRepo(
 
 const FALLBACK_CITATION_CFF = [
   'cff-version: 1.2.0',
-  'title: PhysProof',
-  'message: "If you use or reference PhysProof, please cite it using the metadata below."',
+  'title: "PhysProof: Machine-Checked Mathematical Physics, Quantum Information, Operator Theory, and Computational Metatheory in Lean 4"',
+  'message: "If you use or reference PhysProof (including any PP-XXXX tag, HeadlineScopeLedger grade, or exported proof closure), please cite it using the metadata below and record the verified Git commit SHA."',
   'type: software',
   'authors:',
   '  - name: Mischa',
+  '    website: "https://github.com/mischa-thisness"',
+  'contact:',
+  '  - name: Mischa',
+  '    alias: mischa-thisness',
+  '    website: "https://github.com/mischa-thisness"',
   'repository-code: "https://github.com/mischa-thisness/PhysProof"',
+  'repository-artifact: "https://physproof.thisness.us/proofs.json"',
   'url: "https://physproof.thisness.us/"',
   'license: CC0-1.0',
+  'license-url: "https://github.com/mischa-thisness/PhysProof/blob/main/LICENSE"',
+  'date-released: 2026-12-23',
   'keywords:',
   '  - lean4',
   '  - mathlib',
+  '  - tauceti',
   '  - formal-verification',
   '  - mathematical-physics',
   '  - quantum-information',
   '  - quantum-field-theory',
   '  - operator-theory',
+  '  - proof-to-silicon',
+  '  - nanoda-lib',
+  '  - physproof',
+  'abstract: >-',
+  `  Standalone Lean v${COUNTS.lean_version} + Mathlib + TauCeti formalization of mathematical physics,`,
+  '  operator theory, quantum information, geometric mechanics, analytic number theory,',
+  '  and computational metatheory with compile-time epistemic honesty gates and',
+  '  independent multi-kernel proof verification.',
   '',
 ].join('\n');
+
+const FALLBACK_CITATION_CFF_BY_REPO: Record<string, string> = {
+  physproof: FALLBACK_CITATION_CFF,
+  system: [
+    'cff-version: 1.2.0',
+    'title: "PhysProof System: Zero-Mathlib Lean 4 RISC-V ISA, Stage-3 Microkernel, Pure-CIC0 CMOS & Proof-to-Transistor Silicon, and Bare-Metal Enclave Stack"',
+    'message: "If you use or reference PhysProof System, please cite it using the metadata below and record the verified Git commit SHA."',
+    'type: software',
+    'authors:',
+    '  - name: Mischa',
+    '    website: "https://github.com/mischa-thisness"',
+    'contact:',
+    '  - name: Mischa',
+    '    alias: mischa-thisness',
+    '    website: "https://github.com/mischa-thisness"',
+    'repository-code: "https://github.com/mischa-thisness/physproof-system"',
+    'repository-artifact: "https://github.com/mischa-thisness/physproof-system/releases"',
+    'url: "https://physproof.thisness.us/#soc"',
+    'license: MIT',
+    'license-url: "https://github.com/mischa-thisness/physproof-system/blob/main/LICENSE"',
+    'date-released: 2026-12-23',
+    'keywords:',
+    '  - lean4',
+    '  - zero-mathlib',
+    '  - risc-v',
+    '  - microkernel',
+    '  - rtl',
+    '  - cmos',
+    '  - bare-metal',
+    '  - physproof',
+    '',
+  ].join('\n'),
+  forge: [
+    'cff-version: 1.2.0',
+    'title: "PhysProof Forge: Zero-Trust Off-Kernel Synthesis, Exact Q4.11 CROWN BaB & Pure-CIC0 Certificate Compilation, Empirical Campaigns, and Gate-0 Anti-Goodhart Guards"',
+    'message: "If you use or reference physproof-forge, please cite it using the metadata below and record the verified Git commit SHA."',
+    'type: software',
+    'authors:',
+    '  - name: Mischa',
+    '    website: "https://github.com/mischa-thisness"',
+    'contact:',
+    '  - name: Mischa',
+    '    alias: mischa-thisness',
+    '    website: "https://github.com/mischa-thisness"',
+    'repository-code: "https://github.com/mischa-thisness/physproof-forge"',
+    'url: "https://physproof.thisness.us/#engine"',
+    'license: MIT',
+    'license-url: "https://github.com/mischa-thisness/physproof-forge/blob/main/LICENSE"',
+    'date-released: 2026-12-23',
+    'keywords:',
+    '  - lean4',
+    '  - crown',
+    '  - cegis',
+    '  - anti-goodhart',
+    '  - mutation-testing',
+    '  - physproof',
+    '',
+  ].join('\n'),
+  live: [
+    'cff-version: 1.2.0',
+    'title: "PhysProof Live: Bare-Metal Rust WebAssembly Formal Verification Observatory, Independent Browser Kernel Checker, and Read-Only Remote MCP Hub"',
+    'message: "If you use or reference PhysProof Live, please cite it using the metadata below and record the verified Git commit SHA or release tag."',
+    'type: software',
+    'authors:',
+    '  - name: Mischa',
+    '    website: "https://github.com/mischa-thisness"',
+    'contact:',
+    '  - name: Mischa',
+    '    alias: mischa-thisness',
+    '    website: "https://github.com/mischa-thisness"',
+    'repository-code: "https://github.com/mischa-thisness/physproof-live"',
+    'url: "https://physproof.thisness.us/"',
+    'license: MIT',
+    'license-url: "https://github.com/mischa-thisness/physproof-live/blob/main/LICENSE"',
+    'date-released: 2026-12-23',
+    'keywords:',
+    '  - formal-verification',
+    '  - nanoda-lib',
+    '  - webassembly',
+    '  - mcp',
+    '  - physproof',
+    '',
+  ].join('\n'),
+};
 
 function escapeXml(s: string): string {
   return String(s || '')
@@ -6159,12 +6260,19 @@ export async function handleDiscoveryRoute(
   }
 
   if (pathname === '/CITATION.cff') {
+    const repoArg = (url.searchParams.get('repo') || 'physproof').trim().toLowerCase();
+    const safeRepo =
+      repoArg === 'system' || repoArg === 'forge' || repoArg === 'live'
+        ? repoArg
+        : 'physproof';
     const fetched = await fetchAllowlistedSource({
       rawPath: 'CITATION.cff',
-      repoParam: 'physproof',
+      repoParam: safeRepo,
       userAgent: 'physproof-live/0.19.32 (+https://physproof.thisness.us)',
     });
-    const text = fetched.ok ? fetched.content : FALLBACK_CITATION_CFF;
+    const text = fetched.ok
+      ? fetched.content
+      : (FALLBACK_CITATION_CFF_BY_REPO[safeRepo] || FALLBACK_CITATION_CFF);
     return new Response(text, {
       status: 200,
       headers: {
@@ -6352,7 +6460,13 @@ export async function handleDiscoveryRoute(
             },
           },
           '/feed.xml': { get: { summary: 'Atom 1.0 syndication feed of signed Epistemic Chronicle milestones', responses: { '200': { description: 'Atom 1.0 XML feed' } } } },
-          '/CITATION.cff': { get: { summary: 'Canonical Citation File Format (CFF 1.2.0)', responses: { '200': { description: 'YAML CITATION.cff' } } } },
+          '/CITATION.cff': {
+            get: {
+              summary: 'Canonical Citation File Format (CFF 1.2.0)',
+              parameters: [{ name: 'repo', in: 'query', schema: { type: 'string', enum: ['physproof', 'system', 'forge', 'live'], default: 'physproof' } }],
+              responses: { '200': { description: 'YAML CITATION.cff' } },
+            },
+          },
           '/formalization.yaml': {
             get: {
               summary: 'Machine-readable formalization provenance (v0.4)',

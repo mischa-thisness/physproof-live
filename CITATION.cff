@@ -1,0 +1,167 @@
+cff-version: 1.2.0
+title: "PhysProof Live: Bare-Metal Rust WebAssembly Formal Verification Observatory, Independent Browser Kernel Checker, and Read-Only Remote MCP Hub"
+message: "If you use or reference PhysProof Live (including its in-browser nanoda_lib WebAssembly verifier, WebGPU dependency DAG, Remote MCP / WebMCP hub, or public open-science endpoints), please cite it using the metadata below and record the verified Git commit SHA or release tag."
+type: software
+authors:
+  - name: Mischa
+    website: "https://github.com/mischa-thisness"
+contact:
+  - name: Mischa
+    alias: mischa-thisness
+    website: "https://github.com/mischa-thisness"
+repository-code: "https://github.com/mischa-thisness/physproof-live"
+url: "https://physproof.thisness.us/"
+license: MIT
+license-url: "https://github.com/mischa-thisness/physproof-live/blob/main/LICENSE"
+date-released: 2026-12-23
+identifiers:
+  - type: url
+    value: "https://github.com/mischa-thisness/physproof-live"
+    description: "Canonical GitHub source repository (Layers 5 and 7, MIT)."
+  - type: url
+    value: "https://physproof.thisness.us/"
+    description: "Live pure single-URL bare-metal formal verification observatory."
+  - type: url
+    value: "https://mcp.physproof.thisness.us/"
+    description: "Zero-auth read-only Remote MCP 2025-11-25 endpoint."
+  - type: url
+    value: "https://github.com/mischa-thisness/physproof-live/blob/main/TRUST.md"
+    description: "TRUST-SCHEMA-v1 Observatory Trust Surface & Verification Contract."
+  - type: url
+    value: "https://physproof.thisness.us/epistemic-manifest.json"
+    description: "Prover-independent in-toto v1.2 / SLSA v1.2 epistemic quorum manifest."
+  - type: url
+    value: "https://physproof.thisness.us/ro-crate-metadata.json"
+    description: "RO-Crate 1.2 JSON-LD scientific provenance package."
+  - type: url
+    value: "https://physproof.thisness.us/datasets.json"
+    description: "Schema.org DataCatalog and open-science dataset index."
+  - type: url
+    value: "https://physproof.thisness.us/llms-full.txt"
+    description: "Complete single-GET live technical dossier across all PhysProof layers."
+keywords:
+  - formal-verification
+  - lean4
+  - nanoda-lib
+  - webassembly
+  - rust
+  - no-std
+  - simd128
+  - webgpu
+  - cloudflare-workers
+  - durable-objects
+  - mcp
+  - model-context-protocol
+  - webmcp
+  - observability
+  - proof-checking
+  - risc-v
+  - silicon-verification
+  - bare-metal
+  - ro-crate
+  - in-toto
+  - slsa
+  - open-science
+  - rlvr
+  - zero-framework
+  - epistemic-chronicle
+  - physproof
+abstract: >-
+  Pure single-URL, zero-framework, strict-CSP bare-metal formal verification
+  observatory and strictly read-only, zero-auth AI-agent interoperability hub
+  (Layers 5 and 7 of the 4-repository PhysProof verified computing stack) live
+  at https://physproof.thisness.us/ and https://mcp.physproof.thisness.us/.
+  Holds zero authority to alter any Lean 4 kernel verdict: visitors re-check
+  exported lean4export 3.1.0 proof closures directly on their own CPUs inside
+  an isolated Web Worker running unmodified upstream Rust nanoda_lib 0.4.33
+  compiled to WebAssembly (public/kernel.wasm) with pre-flight guards enforcing
+  the proves_target verdict, Lean v4.37.0 native-primitive definition parity
+  across all 26 built-in names, 16-bit open-variable overflow protection,
+  duplicate-key rejection, and pure-CIC_0 axiom hygiene, corroborated by
+  con-ron and con-leche quorum checks and published as in-toto v1.2 / SLSA v1.2
+  manifests (/epistemic-manifest.json). Fourteen zero-glue #![no_std] Rust to
+  WebAssembly (+simd128) cores (physproof.wasm, edge.wasm, ui.wasm, log.wasm,
+  graph.wasm, riscv.wasm, soc.wasm, control.wasm, tips.wasm, kernel.wasm,
+  stage0_lrat.wasm, metal-smt.wasm, metal-trace.wasm, and noetheron.wasm) power
+  sub-20 ms cold-boot Wasm initialization over binary PPL3/PPLG/PPLS/PPLE v1
+  artifacts, a 240Hz WebGPU dependency DAG, an interactive Stage-3 RV64GC
+  microkernel cockpit (#os), a SKY130A die and bare-metal SMT/LRAT/Noetheron
+  silicon workbench (#soc), an 11-panel experimental verification multi-lab
+  suite (#lab), a symplectic and Q4.11 neural control phase-space oscilloscope
+  (#control), an Ed25519-attested PPLE v1 synthesis engine and PhysProof-Bench
+  arena (#engine), a compiler-verified Epistemic Chronicle (#journal), a
+  strictly allowlisted 17-repository raw Lean 4 / Markdown source proxy, and
+  forever append-only Cloudflare Durable Object + CRC32 R2 live trace and
+  telemetry archives (#live, #telemetry). Exposes 1:1 Remote MCP 2025-11-25 and
+  browser WebMCP (navigator.modelContext) parity alongside content-negotiated
+  Markdown/JSON, RO-Crate 1.2, Schema.org DataCatalog, CC0-1.0 RLVR JSONL, and
+  explicit AI/LLM ingestion opt-in signals (ai.txt, W3C TDM-Reservation: 0,
+  Content-Signal: ai-train=yes). Built collaboratively by M-Gemini (Mischa
+  directing architecture, performance budgets, security invariants, and
+  production verification, with Gemini via Google Antigravity strictly outside
+  the formal verification TCB).
+references:
+  - type: software
+    title: "PhysProof: Machine-Checked Mathematical Physics, Quantum Information, Operator Theory, and Computational Metatheory in Lean 4"
+    authors:
+      - name: Mischa
+        website: "https://github.com/mischa-thisness"
+    repository-code: "https://github.com/mischa-thisness/PhysProof"
+    url: "https://physproof.thisness.us/"
+    license: CC0-1.0
+    scope: "Layer-6 Lean 4 mathematical physics corpus indexed, graphed, and independently verified here."
+  - type: software
+    title: "PhysProof System: Zero-Mathlib Lean 4 RISC-V ISA, Stage-3 Microkernel, Pure-CIC0 CMOS & Proof-to-Transistor Silicon, and Bare-Metal Enclave Stack"
+    authors:
+      - name: Mischa
+        website: "https://github.com/mischa-thisness"
+    repository-code: "https://github.com/mischa-thisness/physproof-system"
+    url: "https://physproof.thisness.us/#soc"
+    license: MIT
+    scope: "Layers 1-4 RISC-V OS, open silicon, and bare-metal enclave stack powering #os, #soc, soc.wasm, and noetheron.wasm."
+  - type: software
+    title: "PhysProof Forge: Zero-Trust Off-Kernel Synthesis, Exact Q4.11 CROWN BaB & Pure-CIC0 Certificate Compilation, Empirical Campaigns, and Gate-0 Anti-Goodhart Guards"
+    authors:
+      - name: Mischa
+        website: "https://github.com/mischa-thisness"
+    repository-code: "https://github.com/mischa-thisness/physproof-forge"
+    url: "https://physproof.thisness.us/#engine"
+    license: MIT
+    scope: "Layer 6.5 off-kernel synthesis, empirical sweeps, and Gate-0 anti-Goodhart status rendered in #engine, #control, and #lab/sweep."
+  - type: conference-paper
+    title: "The Lean 4 Theorem Prover and Programming Language"
+    authors:
+      - family-names: de Moura
+        given-names: Leonardo
+      - family-names: Ullrich
+        given-names: Sebastian
+    year: 2021
+    collection-title: "Automated Deduction -- CADE 28"
+    volume: 12699
+    start: 625
+    end: 635
+    publisher:
+      name: Springer
+    doi: "10.1007/978-3-030-79876-5_37"
+    scope: "Upstream proof assistant producing lean4export 3.1.0 closures checked by public/kernel.wasm."
+  - type: software
+    title: "nanoda_lib: Independent Rust Typechecker for Lean 4 Exports"
+    authors:
+      - name: ammkrn
+    repository-code: "https://github.com/ammkrn/nanoda_lib"
+    version: "0.4.33"
+    license: Apache-2.0
+    scope: "Unmodified upstream Rust Lean 4 kernel compiled into public/kernel.wasm for client-side browser verification."
+  - type: software
+    title: "con-ron: Rust External Lean 4 Kernel Port of con-leche"
+    authors:
+      - name: Lean FRO
+    repository-code: "https://github.com/leanprover/con-ron"
+    scope: "Independent Aeneas-verified Rust kernel included in the multi-kernel epistemic quorum manifest."
+  - type: standard
+    title: "Model Context Protocol Specification"
+    authors:
+      - name: Model Context Protocol Contributors
+    version: "2025-11-25"
+    url: "https://modelcontextprotocol.io/"
+    scope: "Stateless Streamable HTTP JSON-RPC 2.0 Remote MCP protocol served at https://mcp.physproof.thisness.us/."

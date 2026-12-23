@@ -242,6 +242,7 @@ python scripts/sync_formalization_yaml.py --physproof-dir ../PhysProof
 ## Changelog, License & Third-Party Attributions
 
 - **Trust Surface Contract:** [TRUST.md](TRUST.md) (`TRUST-SCHEMA-v1` — Layers 5 & 7 Observatory, `nanoda_lib 0.4.33` Wasm verifier, `17`-repo `?src=` proxy, `23`-tool / `20`-resource MCP/WebMCP parity, Ed25519 `PPLE v1`, forever logs, and strict CSP)
+- **Citation Metadata:** [CITATION.cff](CITATION.cff) (CFF `1.2.0` · live proxy at [`/CITATION.cff?repo=live`](https://physproof.thisness.us/CITATION.cff?repo=live))
 - **Research, Council & Live Audit Archive:** [docs/README.md](docs/README.md) *(UI/UX OLED Redesign Council `CNL-20261208-E8E3`, 4-Repo Trust/Docs/Glossary Charter `CNL-20261215-64E6`, Bare-Metal Wasm/GPU/Edge Benchmark Dossier, Design Spec, and Production Telemetry Audits)*
 - **Release History:** [CHANGELOG.md](CHANGELOG.md)
 - **License:** [MIT](LICENSE)
