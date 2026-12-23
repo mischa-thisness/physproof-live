@@ -268,18 +268,23 @@ export async function runDeployVerify(opts = {}) {
   try {
     const m = await fetchJson('/meta.json');
     metaDoc = m.json;
-    const mods = Number(metaDoc?.stats?.modules || 0);
+    const mods = Number(metaDoc?.stats?.project_modules ?? metaDoc?.stats?.total_modules ?? metaDoc?.stats?.modules ?? 0);
     const forbidden = metaDoc?.trust_surface?.physproof?.forbidden_total;
     const ok = m.status === 200 && mods > 0 && (forbidden === undefined || forbidden === 0);
-    record(checks, 'manifest_meta', ok, `status=${m.status}, src=${m.source}, modules=${mods}, forbidden=${forbidden ?? 'n/a'}`);
+    record(checks, 'manifest_meta', ok, `status=${m.status}, src=${m.source}, project_modules=${mods}, forbidden=${forbidden ?? 'n/a'}`);
   } catch (err) {
     record(checks, 'manifest_meta', false, err.message || String(err));
   }
 
   try {
     const em = await fetchJson('/epistemic-manifest.json');
-    const ok = em.status === 200 && em.json && typeof em.json === 'object' && Boolean(em.json.schema || em.json.generated_at || em.json.corpus);
-    record(checks, 'manifest_epistemic', ok, `status=${em.status}, schema=${em.json?.schema || 'present'}`);
+    const isInToto = typeof em.json?._type === 'string' && em.json._type.includes('in-toto.io/Statement');
+    const ok =
+      em.status === 200 &&
+      em.json &&
+      typeof em.json === 'object' &&
+      Boolean(isInToto || em.json.schema || em.json.generated_at || em.json.corpus);
+    record(checks, 'manifest_epistemic', ok, `status=${em.status}, type=${em.json?._type || em.json?.schema || 'missing'}`);
   } catch (err) {
     record(checks, 'manifest_epistemic', false, err.message || String(err));
   }

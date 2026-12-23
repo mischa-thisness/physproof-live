@@ -347,10 +347,10 @@ test('PP-0260 CI-1: scripts/deploy_check.mjs passes on healthy parity mirror and
       });
     }
     if (p === '/meta.json') {
-      return new Response(JSON.stringify({ stats: { modules: 100 }, trust_surface: { physproof: { forbidden_total: 0 } } }), { status: 200, headers: hdr('application/json', { 'X-Corpus-Source': 'r2' }) });
+      return new Response(JSON.stringify({ stats: { project_modules: 1833, total_modules: 1874 }, trust_surface: { physproof: { forbidden_total: 0 } } }), { status: 200, headers: hdr('application/json', { 'X-Corpus-Source': 'r2' }) });
     }
     if (p === '/epistemic-manifest.json') {
-      return new Response(JSON.stringify({ schema: 'physproof-epistemic-v1' }), { status: 200, headers: hdr('application/json') });
+      return new Response(JSON.stringify({ _type: 'https://in-toto.io/Statement/v1', predicateType: 'https://slsa.dev/provenance/v1', subject: [], predicate: {} }), { status: 200, headers: hdr('application/json') });
     }
     if (p === '/proofs.json' || p === '/soc.json' || p === '/chronicle.json' || p === '/splitk-empirical.json') {
       return new Response(fs.readFileSync(path.join(ROOT, 'public', 'data', p.slice(1))), { status: 200, headers: hdr('application/json', { 'X-Corpus-Source': 'r2' }) });
