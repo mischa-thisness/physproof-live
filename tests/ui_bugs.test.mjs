@@ -358,35 +358,56 @@ test('telemetry page in Chrome: every group in the four stacked bars is drawn, h
   }
 });
 
-test('certificate panel in Chrome: #verify and #soc show and link the live certificate, also right after it changed', async (t) => {
+test('certificate panel in Chrome: #verify and #soc show the live certificate, also right after it changed, or say that it could not be read', async (t) => {
   const chromeBin = findChromeBinary();
   if (!chromeBin) {
     t.skip('No local Chromium/Chrome binary available');
     return;
   }
   const certificate = JSON.parse(fs.readFileSync(path.join(PUB, 'data', 'epistemic_manifest.json'), 'utf8'));
-  const { srv, port } = await startStaticServer({ '/epistemic-manifest.json': certificate });
+  const live = { '/epistemic-manifest.json': certificate };
+  const { srv, port } = await startStaticServer(live);
   t.after(() => closeServer(srv));
   const chrome = await launchChrome(chromeBin);
   t.after(() => chrome.shutdown());
   const cdp = await openCdpPage(chrome.cdpPort, 'about:blank');
   t.after(() => cdp.close());
 
-  for (const [view, host, proofs] of [['verify', '.k-coanchor-host', 9998], ['soc', '.soc-noeth-host', 9999]]) {
-    // As after a sync: the live file has a new number of proofs. The second time, the browser still holds the previous file.
-    certificate.predicate.epistemic.arena_quorum.nanoda_lib_hardened = { pass: proofs, total: proofs };
-    await cdp.send('Page.navigate', { url: 'about:blank' });
-    await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/#${view}` });
+  const panelIn = async (view) => {
     let panel = null;
     for (let i = 0; i < 100 && !panel; i++) {
       await sleep(100);
       panel = await cdp.evalJs(`(() => {
-        const box = document.querySelector('${host} .noeth-coanchor-box');
+        const box = document.querySelector('${view === 'verify' ? '.k-coanchor-host' : '.soc-noeth-host'} .noeth-coanchor-box');
         return box && { text: box.textContent, links: [...box.querySelectorAll('a')].map((a) => a.getAttribute('href')) };
       })()`);
     }
     assert.ok(panel, `#${view}: the panel appears`);
-    assert.equal(panel.text.match(/ARENA(\d+\/\d+) QUORUM/)?.[1], `${proofs}/${proofs}`, `#${view}: the number in the live certificate`);
-    assert.deepEqual(panel.links, ['/epistemic-manifest.json'], `#${view}: the button opens the same file`);
+    assert.deepEqual(panel.links, ['/epistemic-manifest.json'], `#${view}: the button opens the live certificate`);
+    return panel.text;
+  };
+  const open = async (view) => {
+    await cdp.send('Page.navigate', { url: 'about:blank' });
+    await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/#${view}` });
+    return panelIn(view);
+  };
+  const arena = (text) => text.match(/ARENA(\d+\/\d+) QUORUM/)?.[1];
+
+  for (const [view, proofs] of [['verify', 9998], ['soc', 9999]]) {
+    // As after a sync: the live file has a new number of proofs. The second time, the browser still holds the previous file.
+    certificate.predicate.epistemic.arena_quorum.nanoda_lib_hardened = { pass: proofs, total: proofs };
+    assert.equal(arena(await open(view)), `${proofs}/${proofs}`, `#${view}: the number in the live certificate`);
   }
+
+  delete live['/epistemic-manifest.json'];
+  for (const [view, times] of [['verify', 2], ['soc', 1]]) {
+    const text = await open(view);
+    // #verify also says it in the title, because its panel is closed at first.
+    assert.equal(text.match(/certificate could not be read/gi)?.length, times, `#${view}: says that there is no certificate`);
+    assert.doesNotMatch(text, /\d+\/\d+/, `#${view}: shows no figures without one`);
+  }
+  // Once the file is back, the other view gets it without a page reload.
+  live['/epistemic-manifest.json'] = certificate;
+  await cdp.evalJs(`location.hash = '#verify'`);
+  assert.equal(arena(await panelIn('verify')), '9999/9999', 'a failed load is not kept');
 });

@@ -80,8 +80,6 @@ test('noetheron_ui.js enforces strict CSP (0 innerHTML, 0 .style.) and lazy wiri
   const manifestDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'epistemic_manifest.json'), 'utf8'));
   const sum = summarizeManifest(manifestDoc);
   assert.equal(sum.nanodaPass, 127);
-  assert.equal(sum.conRonPass, 121);
-  assert.equal(sum.conLechePass, 116);
   assert.equal(sum.mm0Count, 17);
   assert.equal(sum.cakeCount, 8);
   assert.equal(sum.ethosCount, 12);
@@ -96,4 +94,36 @@ test('noetheron_ui.js enforces strict CSP (0 innerHTML, 0 .style.) and lazy wiri
   assert.ok(socMetal.includes('|| 15'), 'soc_metal_panel.js must default crateCount to 15');
   const engineUi = fs.readFileSync(path.join(ROOT, 'public', 'engine_ui.js'), 'utf8');
   assert.ok(engineUi.includes('|| 15'), 'engine_ui.js must default crateCount to 15');
+});
+
+test('certificate panel: every figure comes from the certificate, or none is shown', async () => {
+  const { summarizeManifest } = await import('../public/noetheron_ui.js');
+  const certificate = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'epistemic_manifest.json'), 'utf8'));
+  const figures = summarizeManifest(certificate);
+  assert.ok(figures, 'the released certificate has every figure the panel shows');
+  assert.equal(summarizeManifest(null), null, 'no figures without a certificate');
+
+  // Record every value the panel reads, then take away one at a time.
+  const read = [];
+  const recording = (node, at) =>
+    new Proxy(node, {
+      get(_, key) {
+        const value = node[key];
+        read.push([...at, key]);
+        return value && typeof value === 'object' && !Array.isArray(value) ? recording(value, [...at, key]) : value;
+      },
+    });
+  summarizeManifest(recording(certificate, []));
+  assert.ok(read.length > Object.keys(figures).length, 'the reads were recorded');
+  for (const at of read) {
+    const partial = structuredClone(certificate);
+    delete at.slice(0, -1).reduce((node, key) => node[key], partial)[at.at(-1)];
+    assert.equal(summarizeManifest(partial), null, `no built-in number stands in for a missing ${at.join('.')}`);
+  }
+
+  // A count that is really 0 is shown as 0.
+  const empty = structuredClone(certificate);
+  Object.assign(empty.predicate.noetheron_epistemology.justification_logic.justification_logic, { claims: [], defeaters: [] });
+  const { claimsCount, defeatersCount, quarantinedCount } = summarizeManifest(empty);
+  assert.deepEqual([claimsCount, defeatersCount, quarantinedCount], [0, 0, 0], 'no built-in number stands in for a real 0');
 });

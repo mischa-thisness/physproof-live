@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed (Certificate Panel Without a Certificate)
+- **The Panel Says So Instead of Showing Built-In Numbers (`public/noetheron_ui.js`, `public/metal_soc.css`, `tests/noetheron_wasm.test.mjs`, `tests/ui_bugs.test.mjs` — 2026-12-22):**
+  - Without a certificate, the panel in `#verify` and `#soc` showed numbers written into the code, such as `121/121 QUORUM` and `40/40 MUTANTS`, as if it had just read them. It filled in single missing figures the same way, and would have shown three counts as `7`, `3` and `2` even if they had really been `0`.
+  - Now every figure comes from the certificate. If the file can't be loaded or lacks one of them, the panel shows none and says that the certificate could not be read. The browser self-check next to it still works.
+  - A failed load is no longer kept, so the next view that opens the panel asks for the file again.
+  - One test takes away each value the panel reads, one at a time. The Chrome test makes the file fail to load in both views and then brings it back.
+
 ### Changed (Constitutional Model Policy)
 - **Research Scope on `Gemini Carbon` & `Gemini Neon (XHigh)` Proving/Engineering Default (`AGENTS.md` — 2026-12-22):** Authorized `Gemini Carbon` strictly for `/deep-research`, research, and planning (`run_scope="research"`), upgraded the default Gemini model for engineering, swarms, and audits to `Gemini Neon (XHigh)`, and kept `Gemini Helium` restricted to `>= 50`-module `corpus_module_swarm` sweeps (`0` `Argon`/`Flash`/`Hydrogen`).
 

@@ -114,6 +114,10 @@
   margin-bottom: 10px;
 }
 
+.noeth-coanchor-box.is-cex {
+  border-color: rgba(248, 113, 113, 0.55);
+}
+
 .noeth-summary {
   cursor: pointer;
   list-style: none;

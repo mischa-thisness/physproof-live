@@ -55,7 +55,11 @@ export function fetchEpistemicManifest() {
   if (!manifestPromise) {
     manifestPromise = fetch(CERTIFICATE_URL, { credentials: 'same-origin', cache: 'no-cache' })
       .then((r) => (r.ok ? r.json() : null))
-      .catch(() => null);
+      .catch(() => null)
+      .then((doc) => {
+        if (!doc) manifestPromise = null;
+        return doc;
+      });
   }
   return manifestPromise;
 }
@@ -169,48 +173,39 @@ export function formatNoetheronReport(res) {
   return lines.join('\n');
 }
 
+/** The figures the panel shows, or null if the certificate is missing or lacks any of them. */
 export function summarizeManifest(doc) {
   const ep = doc?.predicate?.epistemic || {};
   const noeth = doc?.predicate?.noetheron_epistemology || {};
   const arena = ep.arena_quorum || {};
   const co = noeth.co_anchors || {};
   const jl = noeth.justification_logic?.justification_logic || {};
-  const claims = Array.isArray(jl.claims) ? jl.claims : [];
-  const defeaters = Array.isArray(jl.defeaters) ? jl.defeaters : [];
-  const subjects = Array.isArray(doc?.subject) ? doc.subject.length : 0;
-  const advisories = Array.isArray(ep.security_advisories) ? ep.security_advisories.length : 0;
 
-  return {
-    subjects,
-    advisories,
-    nanodaPass: arena.nanoda_lib_hardened?.pass ?? 121,
-    nanodaTotal: arena.nanoda_lib_hardened?.total ?? 121,
-    conRonPass: arena.con_ron_verified?.pass ?? 121,
-    conRonTotal: arena.con_ron_verified?.total ?? 121,
-    conLechePass: arena.con_leche_verified?.pass ?? 116,
-    conLecheTotal: arena.con_leche_verified?.total ?? 116,
-    tcbLoc: noeth.noetheron_tcb_loc?.combined_loc ?? 2052,
-    tcbCap: noeth.noetheron_tcb_loc?.path_c_zero_cap_loc ?? 2200,
-    bvDecideLeft: noeth.bv_decide_retired?.remaining_bv_decide_hits ?? 0,
-    mutantsKilled: noeth.mutants_killed?.total_killed ?? 40,
-    mutantsTotal: noeth.mutants_killed?.total_mutants ?? 40,
-    qemuMs: noeth.rv64gc_qemu_boot?.boot_ms ?? 44.5,
-    pivotVerdict: noeth.g1_alpha_gate_verdict || 'PATH_C_ZERO_PIVOT_EXECUTED',
-    mm0Count: co.mm0_c?.claims_verified ?? 17,
-    mm0Total: co.mm0_c?.total_count ?? co.mm0_c?.claims_verified ?? 17,
-    mm0Ms: co.mm0_c?.verify_ms ?? 2.72,
-    cakeCount: co.cake_lpr?.verified_count ?? 8,
-    cakeTotal: co.cake_lpr?.total_count ?? 8,
-    cakeMs: co.cake_lpr?.verify_ms ?? 18.26,
-    ethosCount: co.ethos_eunoia_cpc?.verified_count ?? 12,
-    ethosTotal: co.ethos_eunoia_cpc?.total_count ?? 12,
-    carcaraCount: co.carcara_alethe?.verified_count ?? 10,
-    carcaraTotal: co.carcara_alethe?.total_count ?? 12,
-    carcaraStrict: co.carcara_alethe?.strict_zero_hole_valid ?? 5,
-    claimsCount: claims.length || 7,
-    defeatersCount: defeaters.length || 3,
-    quarantinedCount: defeaters.filter((d) => d.quarantined_branch === true).length || 2,
+  const figures = {
+    subjects: doc?.subject?.length,
+    advisories: ep.security_advisories?.length,
+    nanodaPass: arena.nanoda_lib_hardened?.pass,
+    nanodaTotal: arena.nanoda_lib_hardened?.total,
+    bvDecideLeft: noeth.bv_decide_retired?.remaining_bv_decide_hits,
+    mutantsKilled: noeth.mutants_killed?.total_killed,
+    mutantsTotal: noeth.mutants_killed?.total_mutants,
+    qemuMs: noeth.rv64gc_qemu_boot?.boot_ms,
+    mm0Count: co.mm0_c?.claims_verified,
+    mm0Total: co.mm0_c?.total_count,
+    mm0Ms: co.mm0_c?.verify_ms,
+    cakeCount: co.cake_lpr?.verified_count,
+    cakeTotal: co.cake_lpr?.total_count,
+    cakeMs: co.cake_lpr?.verify_ms,
+    ethosCount: co.ethos_eunoia_cpc?.verified_count,
+    ethosTotal: co.ethos_eunoia_cpc?.total_count,
+    carcaraCount: co.carcara_alethe?.verified_count,
+    carcaraTotal: co.carcara_alethe?.total_count,
+    carcaraStrict: co.carcara_alethe?.strict_zero_hole_valid,
+    claimsCount: jl.claims?.length,
+    defeatersCount: jl.defeaters?.length,
+    quarantinedCount: jl.defeaters?.filter((d) => d.quarantined_branch === true).length,
   };
+  return Object.values(figures).every(Number.isFinite) ? figures : null;
 }
 
 /**
@@ -237,7 +232,9 @@ export function buildNoetheronCoAnchorPanel({
     const titleSpan = el(
       'span',
       'noeth-summary-title',
-      `PROVER-INDEPENDENT QUORUM & 4 CO-ANCHORS · ${s.nanodaPass}/${s.nanodaTotal} ARENA · mm0-c + CakeML + Ethos + Carcara`
+      s
+        ? `PROVER-INDEPENDENT QUORUM & 4 CO-ANCHORS · ${s.nanodaPass}/${s.nanodaTotal} ARENA · mm0-c + CakeML + Ethos + Carcara`
+        : 'PROVER-INDEPENDENT QUORUM & 4 CO-ANCHORS · CERTIFICATE COULD NOT BE READ'
     );
     const pill = el('span', 'badge c-pure', 'NOETHERON.WASM 8.19 KB');
     sum.append(titleSpan, pill);
@@ -252,6 +249,15 @@ export function buildNoetheronCoAnchorPanel({
   }
 
   const body = el('div', 'noeth-body');
+  root.append(body);
+
+  if (!s) {
+    const message = 'The in-toto certificate could not be read, so none of its figures are shown. Reload the page to try again.';
+    root.classList.add('is-cex');
+    body.append(el('div', 'soc-metal-out is-cex', message));
+    appendWasmChecks(body, autoRun, onOpenSource);
+    return root;
+  }
 
   // 4-Anchor Prover-Independent Quorum visual tile strip (lazy viz_kit)
   const quorumHost = el('div', 'noeth-quorum-viz');
@@ -315,6 +321,12 @@ export function buildNoetheronCoAnchorPanel({
   }
   body.append(grid);
 
+  appendWasmChecks(body, autoRun, onOpenSource);
+  return root;
+}
+
+/** Adds the in-browser self-check, which needs no certificate. */
+function appendWasmChecks(body, autoRun, onOpenSource) {
   // Row 2: Interactive Browser Noetheron Wasm controls + output
   const btnRow = el('div', 'soc-metal-btn-row');
   const out = el(
@@ -362,10 +374,8 @@ export function buildNoetheronCoAnchorPanel({
   }
 
   body.append(btnRow, out);
-  root.append(body);
 
   if (autoRun) {
     runPreset('all');
   }
-  return root;
 }
