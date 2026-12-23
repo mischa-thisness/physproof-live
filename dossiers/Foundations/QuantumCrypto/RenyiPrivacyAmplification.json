@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumCrypto.RenyiPrivacyAmplification",
   "fingerprints": {
-    "decl_sig_sha256": "fc32c8a49c2fe38ac6cae9bf7348d4eb3a487bfa3bb83c7c18e13247853cf06c",
+    "decl_sig_sha256": "4711d98ebb9d36ae3ccc9a75adc4177ad49b2930eb3178ea22a2cd10b7535ebe",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves Dupuis (2023) Theorem 8 exact two-universal classical-quantum Renyi-alpha privacy amplification without smoothing, composed.",
-    "formal_envelope": "Applies to finite nonempty alphabets X, Y, K, bipartite classical-quantum density matrices rho_XE.",
-    "proof_engine": "Combines SVD Schatten-p norms, Hadamard three-lines interpolation on the unit strip."
+    "plain_thesis": "Proves Dupuis (2023) Theorem 8 CQ Renyi-alpha PA, wcMac61 composition, and the i.i.d. tensor-power chain rule discharging Eq. (15) h15.",
+    "formal_envelope": "Finite alphabets X, Y, K, CQ states rho_XE, and i.i.d. tensor powers with PSD substates q*rho_cond <= rho^{otimes n}.",
+    "proof_engine": "SVD Schatten norms, Hadamard three-lines interpolation, tensor-power Renyi superadditivity, and substate monotonicity."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.Foundations.QuantumCrypto.constHash_not_exactTwoUniversal"
     ],
-    "audit_notes": "Clean-room CC0-1.0 quantum-side-information PA & MAC composition (scope=whole, PP-0233/PP-0039, 0 custom axioms, 0)."
+    "audit_notes": "Clean-room CC0-1.0 CQ PA, wcMac61 composition, and i.i.d. Renyi chain rule discharging h15 (blind /lean-audit 3/3 PASS; i.i.d. lift scope)."
   },
   "literature": {
     "bib_keys": [
@@ -127,6 +127,10 @@
       {
         "decl": "PhysProof.Foundations.QuantumCrypto.authenticated_cq_renyi_pa_composable_security",
         "role": "primary"
+      },
+      {
+        "decl": "PhysProof.Foundations.QuantumCrypto.dupuis_renyi_error_exponent_iid",
+        "role": "supporting"
       }
     ]
   },
