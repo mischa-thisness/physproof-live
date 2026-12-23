@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed (Two Theorems Now Prove What Their Names Say)
+- **Five Dossiers, Journal Entry & Corpus Refresh (`dossiers/Physics/QFT/{Axioms,Constructive}/*.json`, `dossiers/Targets/YangMillsMassGap.json`, `dossiers/Validation/ParticlePhysics/ConstructiveQFTTest.json`, `chronicle/milestones.json`, `public/data/*` — 2026-12-23):**
+  - PhysProof replaces two theorems that said less than their names. `yang_mills_lattice_mass_gap` was plain arithmetic and now proves a ground state and a gap for the transfer operator of each finite lattice. `haarKurtosis_ne_gaussian` compared a typed-in `2` with `3`, and `haarKurtosis_su2_ne_gaussian` now follows from integrals over `SU(2)`.
+  - Two new modules have a page: `WilsonRepresentationGap` and `SU2HaarMoments`.
+  - The pages of `YangMillsMassGap`, `WightmanAxioms` and `ConstructiveQFTTest` say what is proved now. The gap may depend on the size of the lattice and on the coupling, so it says nothing about the continuum or the Clay problem.
+
 ### Fixed (Axiom Lists and Declaration Counts on 77 Module Pages)
 - **Lean's Own Lists on the Module Pages (`public/data/{env-manifest,dossier-*}.json`, `dossiers/**/*.json`, `scripts/metadata_v2.py`, `tests/g1_gates_21_23.test.mjs` — 2026-12-23):**
   - Eleven pages said "0 axioms" only because no Lean record of the module was stored. These modules use the three standard axioms, and the pages now say so. `DuffingCert.Assembly` listed `propext`, but uses no axiom.

@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.SU2HaarMoments",
+  "fingerprints": {
+    "decl_sig_sha256": "482ee8c3b4ad85fe933e2af9818bc1aee347905f6ecd60428bf2414a9ef045d3",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Computes the average, second and fourth moments of the trace of a random SU(2) matrix: 0, 1 and 2.",
+    "formal_envelope": "integral_trace, integral_trace_sq, integral_trace_pow_four and haarKurtosis_su2_ne_gaussian over suHaar 2.",
+    "proof_engine": "Left invariance under (3 ± 4i)/5 rotations and the unit-sphere relation."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "SU(2) only. For the real trace the ratio is 3 at N = 3, so the claim does not extend to all N."
+  },
+  "literature": {
+    "bib_keys": [
+      "Creutz1983",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Creutz1983",
+        "ref": "Group integration",
+        "role": "Integrals of matrix elements over compact gauge groups."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Mathlib4",
+        "ref": "Measure.Haar",
+        "role": "Left-invariant Haar measure on compact groups."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Uses only left invariance and total mass 1, not the Weyl integration formula.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has Haar measure, not these moments.",
+      "physlib_physlean": "Not checked.",
+      "coq_rocq": "Not checked.",
+      "isabelle_afp": "Not checked.",
+      "other_lean": "Replaces a typed-in constant in this library."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Trace of a Haar-random SU(2) matrix.",
+      "where_idealization_breaks": [
+        "Other gauge groups have other moments."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "SU(2) is the unit sphere in four dimensions, and the trace is twice one coordinate.",
+    "paper_vs_kernel_trap": "The fourth moment of |tr U| is 2 for every N >= 2, but for the real part of the trace the ratio changes with N.",
+    "key_equation_ascii": "E[tr] = 0; E[tr^2] = 1; E[tr^4] = 2; Gaussian: 3",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The gauge group is SU(2)",
+      "formal_binder": "(U : GaugeGroup 2)",
+      "what_breaks_if_dropped": "The ratio changes with N. At N = 3 a hand calculation gives exactly 3, the Gaussian value.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.2,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "haarKurtosis_su2_ne_gaussian",
+    "informal_claim": "The trace of a Haar-random SU(2) matrix is not Gaussian: its fourth moment is 2, not 3.",
+    "key_tactic_idioms": [
+      "rw",
+      "linarith",
+      "simp",
+      "linear_combination"
+    ],
+    "anti_goodhart_lesson": "A moment must be an integral, not a constant typed in by hand.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Compute the SU(3) moments and show that the ratio there is exactly 3."
+}

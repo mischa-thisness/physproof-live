@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
   "fingerprints": {
-    "decl_sig_sha256": "cc3237b1ed253ca21bd7707952e84704d3d3da8ebfb35ed69e124f2707552979",
+    "decl_sig_sha256": "ab653eb2c1747acc98c2d92c9e615e08d24ad7d93fcf24c766cc77dbfd37b864",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Defines the four dimensional WightmanTheory structure and mass gap predicates, proving Poincare.",
     "formal_envelope": "Defines axiomatic WightmanTheory interfaces, proves negative energy spectral projections vanish.",
-    "proof_engine": "Domain-typed operator recursion, directional derivative contradiction, Haar kurtosis."
+    "proof_engine": "Domain-typed operator recursion and a directional derivative contradiction."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.ConstructiveQFTTest",
   "fingerprints": {
-    "decl_sig_sha256": "dbc4eb802b2b7f4d623d96b60af5b91f8fccd794f3112e2e8d3ecff27d967eb6",
+    "decl_sig_sha256": "852c5ea07ab26a14f06c397e5898a1b7de153f595338fecdfe1f375bb93500d6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Validates constructive QFT beta, curvature, and mass-gap pipeline values.",
-    "formal_envelope": "Checks 29 kernel declarations in ConstructiveQFTTest.",
+    "formal_envelope": "Checks 27 kernel declarations in ConstructiveQFTTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, ring)."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Deterministic kernel_only harness audit (29 decls, grade=none)."
+    "audit_notes": "Deterministic kernel_only harness audit (27 decls, grade=none)."
   },
   "literature": {
     "bib_keys": [
