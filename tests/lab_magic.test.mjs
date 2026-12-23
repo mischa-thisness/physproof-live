@@ -113,7 +113,15 @@ test('lab_magic module: +0 B cold boot, strict CSP, OLED black, zero emojis/keyf
   const manifest = JSON.parse(read('public/data/lab-magic.json'));
   assert.equal(manifest.schema, 'physproof-magic-farkas-cert/v1');
   assert.equal(manifest.kernel_authority, 0);
-  assert.equal(manifest.certificates.length, 4);
+  assert.equal(manifest.certificates.length, 5);
+  const sdCert = manifest.certificates.find((c) => c.id === 'magic_2q_cs_exact_rom');
+  assert.ok(sdCert, 'manifest must include full 60-vertex strong-duality closure magic_2q_cs_exact_rom');
+  assert.equal(sdCert.full_vertex_count, 60);
+  assert.equal(sdCert.projected_vertex_count, 60);
+  assert.equal(sdCert.full_dim, 15);
+  assert.equal(sdCert.projected_dim, 15);
+  assert.equal(sdCert.primal_support_vertices, 10);
+  assert.equal(sdCert.duality_gap, 0);
   for (const cert of manifest.certificates) {
     assert.equal(cert.tier, 'zero_axiom');
     assert.deepEqual(cert.axioms, []);
@@ -129,8 +137,10 @@ test('lab_magic module: +0 B cold boot, strict CSP, OLED black, zero emojis/keyf
   assert.equal(manifest.primal_dual_cs_2q.duality_gap, 0);
   assert.equal(manifest.primal_dual_cs_2q.support_vertices, 10);
   assert.equal(manifest.primal_dual_cs_2q.rom_exact_label, '11/5');
+  assert.equal(manifest.primal_dual_cs_2q.strong_duality_cert_id, 'magic_2q_cs_exact_rom');
   assert.equal(manifest.peres_mermin_e3_benchmarks.measurements.length, 2);
   assert.equal(manifest.qutrit_hudson_witness.stabilizer_states, 12);
+  assert.equal(manifest.qutrit_hudson_witness.converse_proved, true);
   assert.equal(manifest.qutrit_hudson_witness.lines.length, 12);
 });
 

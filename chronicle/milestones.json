@@ -25,6 +25,131 @@
   },
   "milestones": [
     {
+      "id": "quantum-magic-wave3-hudson-iff-cic0-rom",
+      "short_label": "Magic W3 · Hudson iff & CIC_0 RoM=11/5",
+      "date_utc": "2026-12-23T22:55:00Z",
+      "title": "Quantum Magic Wave 3: Complete Qutrit Gross Discrete Hudson iff (PP-0263) & Pure-Peano CIC_0 Strong-Duality RoM(|CS>)=11/5 (136 Browser Proofs)",
+      "summary": "Completed Quantum Contextuality & Magic-State Wave 3 across isolated worktrees of PhysProof, physproof-forge, and physproof-live. (1) In StabilizerPolytopeFarkas.lean, proved the Qutrit (d = 3) Gross Discrete Hudson Converse and complete pure-state iff theorem (gross_discrete_hudson_qutrit_converse, gross_discrete_hudson_qutrit_iff, gross_discrete_hudson_qutrit_negativity_iff) plus rank-1 pure density-matrix factorization and matrix-level iff (gross_discrete_hudson_qutrit_pure_density_iff) via an exact column cubic identity, 3-norm dichotomy, phase-product closure omega3^(p0+p1+p2)=1, and Gross phase-point injectivity: every normalized pure qutrit state has W >= 0 on (Z/3Z)^2 iff its projector is one of the 12 pure qutrit stabilizer projectors rhoQutritStab i. Registered PP-0261 (Peres-Mermin Square, whole), PP-0262 (Exact 60-vertex RoM(|CS>)=11/5, clauses), PP-0263 (Qutrit Gross Hudson iff, clauses), and PP-0264 (Farkas Magic CIC_0, clauses, zero_axiom) in HeadlineScopeLedger (84 -> 88 root / 120 -> 124 total) and TagRegistry (193 -> 197 tags). (2) In physproof-forge (magic_farkas.cic0 + magic_polytope_cert.py), synthesized and verified a standalone zero-axiom pure-Peano CIC_0 Strong-Duality RoM(|CS>)=11/5 closure (magic_2q_cs_exact_rom, 196 decls, 129.6 KiB gz, 0 axioms / 0 Quot / 0 opaque, changed_builtins=[], proves_target=true at Chrome's 500 KB worker stack limit) proving simultaneously BOTH the full 60-vertex 15D affine dual bound (y0=-1, B=5, y.r=11 => 11*Dw <= 5*l1) AND the exact 10-vertex integer primal decomposition (4*(+4)+6*(-1) over Dw=10, exact 15D Pauli reconstruction, L1=22/10=11/5, gap=0) across 4 independent verifiers (102.2 ms nanoda_lib 0.4.33 kernel.wasm, 5.07 ms noetheron.wasm, 48.2 ms con-ron --verified, 38.2 ms con-leche --verified, 5/5 tamper mutants killed). (3) Promoted magic_2q_cs_exact_rom into #verify (135 -> 136 proofs, 90 PhysProof + 46 system, 136/136 3-kernel quorum) via publish_proofs.mjs --upload and updated #lab/magic and dossiers in v0.19.37.",
+      "commits": {
+        "physproof": "8d4618e6",
+        "physproof_system": "81e37c9",
+        "physproof_live": "df59923"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.37",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Blind 3-mode /lean-audit (Gemini Neon XHigh) passed 3/3 unanimously (vacuity_hunter, warrant_fidelity_auditor, axiom_and_def_surface_auditor: all PASS, bucket=genuine, first_unjustified_step=none_within_assigned_mode) after remediating two pre-merge findings (FarkasMagicCert tierZeroHygiene multi-column match refactor and PP-0264/PP-0262 HeadlineScopeLedger scope precision). Stock Lean v4.37.0 built green on Colab U3 across all 25,443 jobs and all 10 RootGates linters (0 errors in 69,974+ user decls, simpAll=6014, 88 headlines probed with 0 refutable and 53/56 premise heads witnessed, 0 hygiene violations, 0 epistemic scanner bypasses). physproof-forge passed full stdlib unit tests, 100% guard mutants killed (0 survived), and G0-SPDX (deps=[]).",
+        "escape_hatches": 0,
+        "print_axioms": "All 9 Mathlib-backed Wave 3 theorems (gross_discrete_hudson_qutrit_converse, gross_discrete_hudson_qutrit_iff, gross_discrete_hudson_qutrit_negativity_iff, gross_discrete_hudson_qutrit_pure_density_iff, rhoCS_rom_exact_eleven_fifths, ketZero3_norm, ketStrange3_norm, rhoStrange3_not_qutritStab, quantum_beats_probabilistic_nchv): [propext, Classical.choice, Quot.sound]; TagRegistry.pmDichotomicWitness, all 7 FarkasMagicCert theorems, and standalone pure-Peano magic_2q_cs_exact_rom: [] (strictly zero axioms)."
+      },
+      "metrics": {
+        "dual_b3_e3": 5,
+        "b3_edges": 19,
+        "e3_modules": 93,
+        "e3_witnesses": 2701,
+        "whole_headlines": 66,
+        "deep_dossiers": 1883,
+        "live_axioms": 65,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 136
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 1,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 1
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Physics.Quantum.Contextuality.StabilizerPolytopeFarkas",
+          "PhysProof.Physics.Quantum.Contextuality.FarkasMagicCert",
+          "PhysProof.Physics.Quantum.Contextuality.PeresMerminMagicSquare"
+        ],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.TagRegistry",
+          "PhysProof.Validation.RootGates"
+        ]
+      },
+      "pp_tags": [
+        "PP-0261",
+        "PP-0262",
+        "PP-0263",
+        "PP-0264"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "W3-MAGIC-AUDIT-01",
+          "title": "Blind Warrant Auditor Caught PP-0264 Scope Overclaim & Omitted n=2 Scope Boundaries",
+          "module": "PhysProof.Validation.HeadlineScopeLedger",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Initial PP-0264 ledger text claimed 2q |CS> and Peres-Mermin parity under farkas_magic_cic0_certificate, whereas that declaration bundles strictly the five 1-qubit integer-truncated rational-hull conjuncts (ketTApprox 577/1000, ketHApprox 707/1000, ketZeroScaled) and leaves abstract-hV 2q |CS> and Peres-Mermin parity unbundled; PP-0262 also omitted n=2 H-rep facets and non-|CS> states.",
+          "kernel_fix": "Tightened PP-0264 and PP-0262 source, clauses, and not_verified entries in HeadlineScopeLedger.lean (plus README.md, FarkasMagicCert.json, and #lab/magic) to disclose interior truncated Bloch norms, rational-weight hulls, unbundled abstract-hV 2q |CS> & Peres-Mermin parity, and n=2 Howard-Campbell scope limits; re-audited blind 3/3 PASS (genuine)."
+        },
+        {
+          "id": "W3-MAGIC-AUDIT-02",
+          "title": "RootGates tierZeroHygiene Caught Overlapping Multi-Column Match in FarkasMagicCert",
+          "module": "PhysProof.Physics.Quantum.Contextuality.FarkasMagicCert",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Tagging farkas_magic_cic0_certificate under @[phys_tier zero_axiom] surfaced an overlapping two-column match in stab1Vertices (i.val, k.val with | _, _ => 0) and sparse Nat literal match in ketZero_inside_stab1_cic0.",
+          "kernel_fix": "Refactored stab1Vertices and 1q vector helpers onto a pure single-scrutinee consecutive Nat constructor helper select3 (0 | 1 | 2 | _ => 0), clearing tierZeroHygiene across all 4 zero_axiom declarations while preserving exact extensional equality and 0 axioms / 0 Quot / 0 opaque."
+        },
+        {
+          "id": "W3-MAGIC-AUDIT-03",
+          "title": "Chrome Loaded-Numbers Audit Caught 15D Regex Mismatch on Strong-Duality Card",
+          "module": "PhysProof.Physics.Quantum.Contextuality.FarkasMagicCert",
+          "severity": "low",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Rendering full_dim as '15D' in #lab/magic card metadata caused Chrome ui_bugs.test.mjs to treat '33D' as a name token in OTHER while parsing '—D' as a figure token in NO_NUMBERS.",
+          "kernel_fix": "Changed the card format to '${plain(cert.full_dim)} dim' so both OTHER and NO_NUMBERS align slot-for-slot with zero fabricated numbers (40/40 Chrome ui_bugs.test.mjs PASS)."
+        }
+      ],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "Open #lab/magic (5 pure-CIC_0 closures & Hudson iff)",
+          "target": "magic"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Strong-Duality RoM(|CS>)=11/5 in Browser Wasm",
+          "target": "magic_2q_cs_exact_rom"
+        },
+        {
+          "kind": "article",
+          "repo": "physproof",
+          "label": "Review PhysProof TRUST.md (124 headlines, 0 escape hatches)",
+          "target": "TRUST.md"
+        },
+        {
+          "kind": "article",
+          "repo": "forge",
+          "label": "Review physproof-forge TRUST.md (pure-Peano CIC_0 Strong Duality)",
+          "target": "TRUST.md"
+        }
+      ]
+    },
+    {
       "id": "wave2-l6-debt-purity-cic0-landauer",
       "short_label": "Wave 2 · 65 Axioms, 96 Pure & Landauer CIC_0",
       "date_utc": "2026-12-23T22:25:00Z",

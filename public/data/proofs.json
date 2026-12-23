@@ -1516,7 +1516,19 @@
       "raw_bytes": 485624,
       "zero_axioms": true,
       "wasm_profile": "mobile_instant"
+    },
+    {
+      "key": "magic_2q_cs_exact_rom",
+      "tier": "PhysProof · Tier-0 CIC₀ #lab/magic",
+      "module": "PhysProof.Physics.Quantum.Contextuality.FarkasMagicCert",
+      "decl": "MagicFarkas.cert_magic_2q_cs_exact_rom",
+      "summary": "Tier-0 Pure-Peano CIC_0 (0 axioms, 0 Quot, 0 opaque, zero arithmetic shortcuts) Strong-Duality exact 2-qubit RoM(|CS>)=11/5 certificate: simultaneously proves BOTH the full 60-vertex 15D affine dual lower bound (y0=-1, B=5, |2*y0+y.x|=22 => 11*Dw <= 5*l1) AND the exact 10-vertex integer primal decomposition (4*(+4)+6*(-1) over Dw=10, sum=10, exact 15D Pauli reconstruction, L1=22/10=11/5, gap=0; 196 decls, 129.6 KiB gz, ~102 ms nanoda_lib Wasm, ~5.1 ms noetheron.wasm).",
+      "url": "/proof-magic_2q_cs_exact_rom.ndjson.gz",
+      "gz_bytes": 132703,
+      "raw_bytes": 827197,
+      "zero_axioms": true,
+      "wasm_profile": "mobile_instant"
     }
   ],
-  "proof_count": 135
+  "proof_count": 136
 }

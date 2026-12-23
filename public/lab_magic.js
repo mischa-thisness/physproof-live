@@ -194,22 +194,22 @@ export function evaluateQutritWigner(stateKind = 'strange', sympIndex = 0, depol
 
 export const MAGIC_LEAN_CLAIMS = Object.freeze([
   Object.freeze({
-    badge: 'STANDARD',
+    badge: 'PP-0261 · STD',
     module: 'PhysProof.Physics.Quantum.Contextuality.PeresMerminMagicSquare',
     decl: 'pmWitnessOp_eq_six & quantum_beats_probabilistic_nchv',
     summary: 'Explicit 3x3 2-qubit Pauli array satisfies all 6 row/col parities (W = 6*I state-independently), while every probabilistic NCHV mixture is <= 4.',
   }),
   Object.freeze({
-    badge: 'STANDARD',
+    badge: 'PP-0262 · STD',
     module: 'PhysProof.Physics.Quantum.Contextuality.StabilizerPolytopeFarkas',
-    decl: 'inStabPolytope1_iff_l1_le_one & rhoCS_rom_eleven_fifths_attained',
-    summary: '1-qubit stabilizer octahedron <-> ||r||_1 <= 1 <-> exact RoM(|T>) = sqrt(3) & RoM(|H>) = sqrt(2); full 60-vertex 2-qubit stabilizer polytope enumeration & exact RoM(|CS>) = 11/5 (dual bound + 10-vertex primal).',
+    decl: 'inStabPolytope1_iff_l1_le_one & rhoCS_rom_exact_eleven_fifths',
+    summary: '1-qubit stabilizer octahedron <-> ||r||_1 <= 1 <-> exact RoM(|T>) = sqrt(3) & RoM(|H>) = sqrt(2); full 60-vertex 2-qubit stabilizer polytope enumeration & exact RoM(|CS>) = 11/5 strong duality (affine dual + 10-vertex primal).',
   }),
   Object.freeze({
-    badge: 'STANDARD',
+    badge: 'PP-0263 · STD',
     module: 'PhysProof.Physics.Quantum.Contextuality.StabilizerPolytopeFarkas',
-    decl: 'grossWigner_qutritStab_nonneg & rhoStrange3_rom_three_attained',
-    summary: 'Qutrit (d=3) Gross discrete Hudson forward direction: all 12 pure qutrit stabilizer states have W >= 0, strictly separating them from |Strange> (W(0,0) = -1/3, exact RoM = 3), plus exact 3x3 Clifford unitary covariance & mixed monotonicity.',
+    decl: 'gross_discrete_hudson_qutrit_iff & gross_discrete_hudson_qutrit_pure_density_iff',
+    summary: 'Complete single-qutrit (d=3) pure-state iff Gross discrete Hudson theorem: W(|psi><psi|) >= 0 on (Z/3Z)^2 iff |psi><psi| is one of the 12 pure qutrit stabilizer projectors, plus exact RoM(|Strange>) = 3 and 3x3 Clifford unitary covariance.',
   }),
   Object.freeze({
     badge: 'E3 · OMNIBUS',
@@ -218,10 +218,10 @@ export const MAGIC_LEAN_CLAIMS = Object.freeze([
     summary: 'E3 empirical grounding of Peres-Mermin state-independent contextuality against trapped-ion Ca+ measurements (Kirchmair et al., Nature 460, 494 (2009)): singlet 5.46(4) and 10-state min 5.23(5) refute all NCHV models (<= 4).',
   }),
   Object.freeze({
-    badge: 'CIC_0 · 0 AX',
+    badge: 'PP-0264 · CIC_0',
     module: 'PhysProof.Physics.Quantum.Contextuality.FarkasMagicCert',
     decl: 'farkas_convex_hull_impossibility_cic0 & farkas_magic_cic0_certificate',
-    summary: 'Zero-axiom (axioms = empty) integer Farkas convex-hull separation certifying |T>, |H>, 2q |CS>, |0> positive control, and Peres-Mermin XOR impossibility; promoted to #verify (4 pure-Peano CIC_0 closures).',
+    summary: 'Zero-axiom (axioms = empty) 1-qubit integer-scaled rational-hull Farkas separation for truncated |T> (577/1000), |H> (707/1000), and |0> control (plus unbundled Peres-Mermin XOR parity & 5 standalone pure-Peano #verify closures incl. full 60-vertex 15D Strong-Duality RoM(|CS>)=11/5).',
   }),
 ]);
 
@@ -762,8 +762,8 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
       dualityBar.appendChild(el('span', 'mg-note', 'Strong-duality primal/dual readout: — (unavailable until /lab-magic.json loads).'));
       return;
     }
-    const targetId = pd.cert_id || 'magic_2q_cs';
-    const isCs = selectedCertId === targetId;
+    const targetId = pd.cert_id || 'magic_2q_cs_exact_rom';
+    const isCs = selectedCertId === targetId || selectedCertId === pd.projected_cert_id;
     dualityBar.className = `mg-duality-bar${isCs ? ' is-active' : ''}`;
     const badge = el(
       'span',
@@ -771,12 +771,12 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
       `STRONG DUALITY · GAP ${plain(pd.duality_gap)}`
     );
     const summaryText = isCs
-      ? `RoM(|CS>) = ${pd.rom_exact_label ?? MISSING} = ${pd.primal_l1_label ?? MISSING} (${plain(pd.full_vertices)} verts -> ${plain(pd.support_vertices)}-vertex primal ${pd.weights_formula ?? MISSING}; affine dual y0=${plain(pd.dual_y0)}, B=${plain(pd.dual_bound_abs)} · ${pd.lean_thm ?? MISSING})`
+      ? `RoM(|CS>) = ${pd.rom_exact_label ?? MISSING} = ${pd.primal_l1_label ?? MISSING} (${plain(pd.full_vertices)} verts -> ${plain(pd.support_vertices)}-vertex primal ${pd.weights_formula ?? MISSING}; affine dual y0=${plain(pd.dual_y0)}, B=${plain(pd.dual_bound_abs)} · ${pd.strong_duality_decl ?? pd.lean_thm ?? MISSING})`
       : `2q |CS> exact optimum: RoM = ${pd.rom_exact_label ?? MISSING} = ${pd.primal_l1_label ?? MISSING} · ${plain(pd.support_vertices)}-vertex primal (${pd.weights_formula ?? MISSING}) over ${plain(pd.full_vertices)} stabilizer vertices`;
     const body = el('span', 'mg-duality-text', summaryText);
     dualityBar.append(badge, body);
     if (!isCs) {
-      const btnCs = el('button', 'btn btn-xs mg-chip', 'SELECT |CS>');
+      const btnCs = el('button', 'btn btn-xs mg-chip', 'SELECT |CS> EXACT');
       btnCs.type = 'button';
       btnCs.addEventListener('click', () => {
         selectedCertId = targetId;
@@ -801,10 +801,13 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
     for (const cert of manifestState.data.certificates) {
       const btn = el('button', `mg-cert-card${cert.id === selectedCertId ? ' active' : ''}`);
       btn.type = 'button';
+      const detailLine = cert.kind === 'strong_duality_exact_rom'
+        ? `CIC_0 full ${plain(cert.full_dim)} dim: ${plain(cert.full_vertex_count)}v dual + ${plain(cert.primal_support_vertices)}v primal · ${plain(cert.axioms?.length)} axioms`
+        : `CIC_0 proj: ${plain(cert.projected_vertex_count)} verts · ${plain(cert.kernel_decls)} decls · ${plain(cert.axioms?.length)} axioms`;
       btn.append(
         el('div', 'mg-cert-card-h', `${cert.state_symbol ?? MISSING} · ${plain(cert.n_qubits)}q (${plain(cert.full_vertex_count)} verts)`),
         el('div', 'mg-cert-card-m', `RoM = ${cert.full_rom_exact_label ?? MISSING} (${fig(cert.full_rom_exact_value, fixed(4))})`),
-        el('div', 'mg-cert-card-m', `CIC_0 proj: ${plain(cert.projected_vertex_count)} verts · ${plain(cert.kernel_decls)} decls · ${plain(cert.axioms?.length)} axioms`)
+        el('div', 'mg-cert-card-m', detailLine)
       );
       btn.addEventListener('click', () => {
         selectedCertId = cert.id;
@@ -1172,7 +1175,7 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
       wigHudsonNote.textContent = 'Stabilizer line picker unavailable until /lab-magic.json loads.';
       return;
     }
-    wigHudsonNote.textContent = `Hudson witness (${hw.lean_thm ?? MISSING}): ${plain(hw.stabilizer_states)} pure qutrit stabilizer lines (W >= 0, neg 0) vs |Strange> (W(0,0) = ${hw.strange_wigner_origin ?? MISSING}, RoM = ${plain(hw.strange_rom_value)}).`;
+    wigHudsonNote.textContent = `Hudson iff (${hw.lean_thm ?? MISSING}): ${plain(hw.stabilizer_states)} pure qutrit stabilizer lines (W >= 0 iff stabilizer) vs |Strange> (W(0,0) = ${hw.strange_wigner_origin ?? MISSING}, RoM = ${plain(hw.strange_rom_value)}).`;
     const lines = Array.isArray(hw.lines) ? hw.lines : [];
     for (const line of lines) {
       const active =
@@ -1269,7 +1272,7 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
   const honestyList = el('ul', 'mg-list');
   for (const item of [
     'General n-qubit stabilizer polytope facet enumeration for arbitrary n and asymptotic magic-state distillation overhead thresholds are not proved here.',
-    'The full 60-vertex 2-qubit RoM(|CS>) = 11/5 optimum and the forward 12-state qutrit Gross discrete Hudson stabilizer non-negativity + RoM(|Strange>) = 3 are proved inside Lean v4.37.0 (not the pure-state Hudson converse or odd d > 3); the 3-qubit 1,080-vertex RoM(|CCZ>) = 23/9 optimal dual is a Colab U3 LP witness whose 27-vertex projected Farkas separation is verified axiom-free in pure CIC_0.',
+    'The full 60-vertex 2-qubit RoM(|CS>) = 11/5 strong-duality optimum (both in Lean v4.37.0 PP-0262 and as the standalone pure-Peano CIC_0 closure magic_2q_cs_exact_rom) and the complete single-qutrit (d = 3) pure-state iff Gross discrete Hudson theorem (PP-0263) + RoM(|Strange>) = 3 are proved inside the formal kernel; odd dimensions d > 3, multi-qutrit n >= 2 Hudson, and full 63D 1,080-vertex pure-CIC_0 strong duality for 3-qubit |CCZ> (whose 27-vertex projected Farkas separation is verified axiom-free in pure CIC_0) remain open.',
     'Interactive canvas projections and Bloch sliders are browser visualizations; formal mathematical authority lives exclusively in the Lean v4.37.0 kernel and the dual Wasm verifiers above.',
   ]) {
     honestyList.appendChild(el('li', '', item));
