@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed (Epoch 3 `PPLE v1` De-Duplication & Reproducible Builder for Air-Gapped `engine-attest`)
+- **De-Duplicated Epoch 3 `PPLE v1` Index + Expedition #2 / `v0.19.26` / PhysProof-Bench Waves 1–2 (`scripts/build_pple_v1_live.py`, `fixtures/engine.bin`, `fixtures/engine-nodes-3.bin`, `tests/public_readonly_tier12.test.mjs` — 2026-12-23):**
+  - Reconciled `scripts/build_pple_v1_live.py` with Epoch 3 so `fixtures/engine.bin` and `fixtures/engine-nodes-3.bin` are deterministically reproducible from source, removing accidental duplicate appends of Epoch 3 episodes `#22..#28` and MAP-Elites cells `#12..#15` (`35/20` → `31` unique episodes [`21` Class A, `10` Class C] and `18` unique cells across Epochs 1–3; `engine-nodes-1.bin` and `engine-nodes-2.bin` preserved bit-for-bit).
+  - Appended clean Epoch 3 episodes `#29` (`FarkasMagicCert` pure-`CIC_0` Dual-Wasm), `#30` (`v0.19.26` `proves_target` builtin verification across `127/127` closures), and `#31` (`PhysProof-Bench` Waves 1–2 `CLASS C` anti-Goodhart arena) plus `4` corresponding Epoch 3 DAG nodes (`16` total in `fixtures/engine-nodes-3.bin`), validated via `edge.wasm::validate_pple` and `scripts/engine_attest.mjs`, with anti-duplicate `episode_id`/`cell_id` assertions added to `tests/public_readonly_tier12.test.mjs`.
+
 ### Added (Quantum Magic Wave 2 — `#verify` `131 → 135`, Exact `RoM(|CS⟩) = 11/5`, Qutrit Gross Hudson & Kirchmair 2009 `E3`)
 - **4 Pure-Peano `CIC_0` Magic Closures Promoted to `#verify` (`public/data/{proofs,lab-magic,epistemic_manifest}.json`, `TRUST.md`, `public/lab_magic.js`, `dossiers/` — 2026-12-23):**
   - Promoted `magic_1q_t`, `magic_1q_h`, `magic_2q_cs`, and `magic_3q_ccz` (`161` decls each, `axioms = []`, `changed_builtins = []`, `proves_target = true` at Chrome's 500 KB worker stack limit, `93–114 ms` `kernel.wasm`, `3.3–7.0 ms` `noetheron.wasm`) into `public/data/proofs.json` (`131 → 135` closures: `89` `PhysProof` + `46` `system`), verified and uploaded via `node scripts/publish_proofs.mjs --upload`.
