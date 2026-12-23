@@ -115,7 +115,7 @@
   },
   "pedagogy": {
     "physical_picture": "Rows and cols of the 3x3 Pauli square commute; rows and cols 0-1 give +I, col 2 gives -I.",
-    "paper_vs_kernel_trap": "Commutation, cross anticommutation, and finite-mixture bounds block vacuity.",
+    "paper_vs_kernel_trap": "Proving pmOp commutation, anticommutation, and nchvScore bounds blocks vacuity.",
     "key_equation_ascii": "Tr(rho * pmWitnessOp) = 6 > 5.46(4) > 4 >= E[nchvScore]",
     "glossary_anchors": [
       "hensen-bell",
