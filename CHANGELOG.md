@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed (More Room for Fact Sheets)
+- **All Dossiers Together May Take 5 MB (`scripts/verify_dossiers.py` — 2026-12-23):** Gate 16 allowed 3.55 MB until now. That number was set on 2026-12-16, when 22 dossiers existed. Today's 1,881 take 3,549,341 bytes, so not even one more would have fitted.
+  - 5 MB is enough for 2,500 dossiers of 2 KB. Today's average is 1.9 KB, and the library has grown by about 11 modules a day since 2026-12-08, so the room lasts for about two months.
+  - The text of the dossiers is about a fifth of the area files that the pages load. If it uses all of the new room, it makes them at most 9% larger. The rest of those files is Lean data, which this limit has never covered.
+  - The limits for a single dossier stay as they are: 4,500, 1,800 or 450 bytes, depending on its tier.
+
 ### Changed (`v0.19.36` — Every Script, Style Sheet and Wasm File With the Version Number)
 - **New Asset Version (`package.json`, `src/worker.ts`, `src/agent_interop.ts` — 2026-12-23):** `ASSET_REV` is `0.19.36` (`/__edge_root_v170`), so returning visitors load all changed scripts at once. This is the first release where that includes the 29 files that the site used to request without the version. The new number is required here: `app.js` and `index_toolbar.js` changed together, and with an old `app.js` next to the new `index_toolbar.js` the search stops with an error.
 

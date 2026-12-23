@@ -49,6 +49,8 @@ SYNTHETIC_DOI_RE = re.compile(r"^10\.0000/", re.IGNORECASE)
 CANON_KEY_RE = re.compile(r"^(doi:|arxiv:|manual:).+")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 ARXIV_ID_RE = re.compile(r"^(?:[a-z-]+(?:\.[A-Z]{2})?/\d{7}|\d{4}\.\d{4,5})(?:v\d+)?$", re.IGNORECASE)
+# Gate 16: what all dossiers together may take in their wire form, enough for 2,500 of 2 KB. A budget for page weight, not a technical limit.
+MAX_TOTAL_WIRE_BYTES = 5_000_000
 
 # Pre-DOI classics, primary philosophical/historical specs, textbooks/software without DOIs
 MANUAL_PRIMARY_SOURCE_EXEMPTIONS: dict[str, str] = {
@@ -2013,10 +2015,10 @@ def verify_all_gates(
                 for m in rx.finditer(stxt):
                     errors.append(f"[Gate 12] PII/Secret in {shard_p.name}: [{label}] {m.group(0)[:40]}")
 
-    # Corpus-wide Gate 16 Zone-3 Total Wire Budget Ceiling (<= 3.55 MB across all 22 shards)
-    if total_wire_zone3_bytes > 3_550_000:
+    # Corpus-wide Gate 16 Zone-3 Total Wire Budget Ceiling (all shards together)
+    if total_wire_zone3_bytes > MAX_TOTAL_WIRE_BYTES:
         errors.append(
-            f"[Gate 16] Total corpus wire-compacted Zone-3 dossier bytes ({total_wire_zone3_bytes:,} B) exceeds 3,550,000 B (3.55 MB) ceiling"
+            f"[Gate 16] Total corpus wire-compacted Zone-3 dossier bytes ({total_wire_zone3_bytes:,} B) exceeds {MAX_TOTAL_WIRE_BYTES:,} B ceiling"
         )
 
     # Gates 21-23 (CNL-20261221-1D2A fail-closed AST/parity/grammar/.thmInfo/wrapper suite)
