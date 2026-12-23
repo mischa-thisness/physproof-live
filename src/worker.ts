@@ -49,6 +49,7 @@ import { processLabPiManifestPut } from './lab_pi_guard';
 import {
   authorizeSyncPutTarget,
   isMetalStatusTarget as isMetalStatusTargetName,
+  metalStatusFeedLine,
   validateMetalStatusPayload,
 } from './metal_status_policy';
 import { processLabQuestManifestPut } from './lab_quest_guard';
@@ -3151,17 +3152,6 @@ async function handleSyncUpload(
       httpMetadata: { contentType: 'application/json; charset=utf-8' },
       customMetadata: { crc32: crc, ...(parsed.commit_sha ? { commit_sha: String(parsed.commit_sha).slice(0, 40) } : {}) },
     });
-    const summary = [
-      '[PHYSPROOF-METAL|SILICON-GATE] stage=attest status=pass',
-      parsed.commit_sha ? `sha=${String(parsed.commit_sha).slice(0, 12)}` : '',
-      parsed.crate_count ? `crates=${parsed.crate_count}` : '',
-      parsed.metrics?.smt_fuzz_total
-        ? `smt_fuzz=${parsed.metrics.smt_fuzz_total}/${parsed.metrics.smt_fuzz_total}(dis=${parsed.metrics.smt_fuzz_disagreements ?? 0})`
-        : '',
-      `lrat0_axioms=${parsed.metrics?.lrat0_axioms ?? 0}`,
-    ]
-      .filter(Boolean)
-      .join(' · ');
     ctx.waitUntil(
       Promise.all([
         purgeEdgeCache(url.origin, ['/metal-status.json']),
@@ -3171,7 +3161,7 @@ async function handleSyncUpload(
             active: false,
             active_module: 'PhysProofSystem.Metal.Stage0',
             model: 'PhysProof System Metal CI',
-            events: [{ kind: 'status', module: 'PhysProofSystem.Metal.Stage0', text: summary }],
+            events: [{ kind: 'status', module: 'PhysProofSystem.Metal.Stage0', text: metalStatusFeedLine(parsed) }],
           })
           .catch((err) => console.error(JSON.stringify({ event: 'metal_status_notify_err', error: String(err) }))),
       ])

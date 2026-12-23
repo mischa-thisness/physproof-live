@@ -10,6 +10,7 @@ import { summarizeMetalStatus } from '../public/metal_status.js';
 import { axiomBadge, conveyorStages } from '../public/soc_ui.js';
 import { closeServer, findChromeBinary, launchChrome, openCdpPage } from './helpers/chrome.mjs';
 import { NdjsonBuilder, addGoodTheorem, deepTheorem, forgedArithmetic } from './helpers/proof_files.mjs';
+import { withDatedRecords } from './helpers/status_files.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const PUB = path.join(ROOT, 'public');
@@ -442,7 +443,7 @@ test('#engine and #soc in Chrome: every figure comes from the status files, or t
   const read = (name) => JSON.parse(fs.readFileSync(path.join(PUB, 'data', name), 'utf8'));
   const released = { metal: read('metal-status.json'), forge: read('forge-status.json'), soc: read('soc.json') };
   // As after a sync: other numbers than the ones that could be written into the code.
-  const synced = JSON.parse(JSON.stringify(released), (key, value) => {
+  const synced = JSON.parse(JSON.stringify({ ...released, metal: withDatedRecords(released.metal) }), (key, value) => {
     if (typeof value === 'number') return value * 2 + 3;
     if (key === 'metric') return 'measured later';
     if (key === 'commit_sha_short') return 'abc1234';
@@ -463,7 +464,6 @@ test('#engine and #soc in Chrome: every figure comes from the status files, or t
         `physproof-system/metal/ (${m.commit})`,
         `${n(m.lratProofs)} LRAT proofs`,
         `/${n(m.walkSteps)} mismatches`,
-        `${m.wireMutantsKilled} WIRE MUTANTS KILLED`,
         m.metric['rv64-stage0'],
         ...isas.map((isa) => `(${isa.pcbmBytes} B .pcbm)`),
       ],
@@ -514,7 +514,8 @@ test('#engine and #soc in Chrome: every figure comes from the status files, or t
   const go = (view) => cdp.evalJs(`location.hash = '#${view}'`);
 
   const failed = (file) => `${file} could not be read, so none of its figures are shown.`;
-  const gates = (verdict) => ['01 · BUILD', '02 · VCG / FUZZ', '03 · LRAT GATE', '04 · LEAN / NANODA'].map((gate) => gate + verdict);
+  const gates = (...verdicts) =>
+    ['01 · BUILD', '02 · VCG / FUZZ', '03 · LRAT GATE', '04 · LEAN / NANODA'].map((gate, i) => gate + (verdicts[i] ?? verdicts[0]));
   const allOld = Object.values(old).flat();
   await check('soc', 'without its files', ['SOC ERR: Failed to fetch /soc.json manifest'], [
     ...allOld, ...now.soc, ...now.socMetal, 'KILLED', 'SHIELDED',
@@ -531,9 +532,14 @@ test('#engine and #soc in Chrome: every figure comes from the status files, or t
   live['/metal-status.json'] = synced.metal;
   live['/forge-status.json'] = synced.forge;
   await go('engine');
-  await check('engine', 'with its files', [...now.engineMetal, ...now.engineSim, ...gates('PASS')], [...allOld, 'none of its figures']);
+  const { smtDay, walkDay, gateReasons } = summarizeMetalStatus(synced.metal);
+  const days = [`recorded ${smtDay}`, `recorded ${walkDay}`];
+  const reasons = Object.values(gateReasons).map((reason) => `ci-metal: ${reason}`);
+  await check('engine', 'with its files', [
+    ...now.engineMetal, ...now.engineSim, ...days, ...reasons, ...gates('PASS', 'FAIL', 'PASS', 'NOT RUN'),
+  ], [...allOld, 'none of its figures']);
   await go('soc');
-  await check('soc', 'with its files', [...now.socMetal, ...now.soc], [...allOld, failed('The bare-metal status file')]);
+  await check('soc', 'with its files', [...now.socMetal, ...now.soc, ...days], [...allOld, failed('The bare-metal status file')]);
 
   // A theorem without an entry in the axiom audit says so on its card and in the chain table.
   const text = await cdp.evalJs(`document.querySelector('[data-soc-view="chain"]').click(); document.querySelector('#soc-view').textContent`);

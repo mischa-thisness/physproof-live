@@ -32,6 +32,7 @@ import {
   ALLOWED_METAL_ISOLATION_MODES,
   authorizeSyncPutTarget,
   isMetalStatusTarget,
+  metalStatusFeedLine,
   validateMetalStatusPayload,
 } from '../src/metal_status_policy.ts';
 import { lookupDocByToken } from '../public/docs_data.js';
@@ -157,6 +158,16 @@ test('metal-status.json schema, Worker route, and lazy size budgets hold', () =>
   assert.ok(engineGz < 48 * 1024, `engine_ui.js gzip ${engineGz} exceeded 48 KiB budget`);
   const receiptGz = zlib.gzipSync(fs.readFileSync(path.join(ROOT, 'public/receipt_card.js'))).length;
   assert.ok(receiptGz < 8 * 1024, `receipt_card.js gzip ${receiptGz} exceeded 8 KiB budget`);
+});
+
+test('The live feed gives each gate of an uploaded bare-metal file the state from the file', () => {
+  const gates = { build: 'pass', vcg_fuzz: 'fail', attest: 'not_run' };
+  assert.equal(
+    metalStatusFeedLine({ commit_sha: '0123456789abcdef', crate_count: 15, gates }),
+    '[PHYSPROOF-METAL|SILICON-GATE] build=pass vcg_fuzz=fail attest=not_run · sha=0123456789ab · crates=15'
+  );
+  assert.equal(metalStatusFeedLine({}), '[PHYSPROOF-METAL|SILICON-GATE]', 'nothing stands in for missing values');
+  assert.ok(fs.readFileSync(path.join(ROOT, 'src/worker.ts'), 'utf8').includes('text: metalStatusFeedLine(parsed)'));
 });
 
 test('PR-0a/PR-2: unified SYNC_TOKEN auth, fail-closed isolation_mode validation, #soc Wasm cores & zero metal.thisness.us links', async () => {

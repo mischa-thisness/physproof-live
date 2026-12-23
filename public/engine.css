@@ -457,6 +457,9 @@
   .eng-step.is-warn {
     border-top: 2px solid #f59e0b;
   }
+  .eng-step.is-fail {
+    border-top: 2px solid #f87171;
+  }
   .eng-step-top {
     display: flex;
     align-items: center;

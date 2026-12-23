@@ -10,6 +10,7 @@ import { summarizeMetalStatus } from '../public/metal_status.js';
 import { axiomBadge, conveyorStages, dieResultLines, equivalenceOf, mutantScore } from '../public/soc_ui.js';
 import { executeVerticalProofRay } from '../public/vertical_ray.js';
 import { SSR_HYDRATE_IDS, ssrInjectHeaderMetrics } from '../src/ssr_hydrate.ts';
+import { withDatedRecords } from './helpers/status_files.mjs';
 
 const PUB = path.resolve(import.meta.dirname, '..', 'public');
 const released = (name) => JSON.parse(fs.readFileSync(path.join(PUB, 'data', name), 'utf8'));
@@ -40,22 +41,25 @@ function withOtherNumbers(doc) {
 
 const withOtherTexts = (doc) =>
   JSON.parse(JSON.stringify(doc), (key, value) => {
-    if (typeof value !== 'string' || key === 'schema' || key === 'id') return value;
+    if (typeof value !== 'string' || key === 'schema' || key === 'id' || value === 'pass') return value;
+    if (/^\d{4}-\d\d-\d\d$/.test(value)) return value.replace(/^\d+/, '2031');
     return /^\d+\/\d+$/.test(value) ? '31/37' : `other ${value}`;
   });
 
 const numbersIn = (texts) => Object.values(texts).join('\n').match(/\d[\d,]*(\.\d+)?/g) ?? [];
 
-for (const [name, summarize] of [
-  ['metal-status.json', summarizeMetalStatus],
-  ['forge-status.json', summarizeSimMemory],
+for (const [name, file, summarize, days] of [
+  ['metal-status.json', released('metal-status.json'), summarizeMetalStatus, []],
+  ['metal-status.json with dated records', withDatedRecords(released('metal-status.json')), summarizeMetalStatus, ['2031-12-17', '2031-12-18']],
+  ['forge-status.json', released('forge-status.json'), summarizeSimMemory, []],
 ]) {
   test(`${name}: every figure comes from the file, or none is shown`, () => {
-    assert.ok(summarize(released(name)), 'the released file has every figure');
+    assert.ok(summarize(file), 'the file has every figure');
     assert.equal(summarize(null), null, 'no figures without a file');
 
-    const doc = withOtherTexts(withOtherNumbers(released(name)));
+    const doc = withOtherTexts(withOtherNumbers(file));
     const figures = summarize(doc);
+    assert.deepEqual(Object.entries(figures).filter(([key, day]) => key.endsWith('Day') && day).map(([, day]) => day), days);
 
     let needed = 0;
     for (const at of pathsIn(doc)) {

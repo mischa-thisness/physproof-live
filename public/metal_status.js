@@ -15,7 +15,22 @@ const SUBSYSTEM_IDS = [
 ];
 const GATE_IDS = ['build', 'vcg_fuzz', 'lrat', 'lean_nanoda'];
 
+// Two large test runs that the workflow does not repeat. Their results are in `recorded_metrics`, each with the day of
+// the run. Older files have them in `metrics`, without a day.
+const SMT_RUN = {
+  smtTotal: 'smt_fuzz_total',
+  smtDisagreements: 'smt_fuzz_disagreements',
+  lratProofs: 'smt_lrat_verified',
+  lratSteps: 'smt_lrat_steps',
+};
+const WALK_RUN = {
+  walks: 'trace2fsm_walks',
+  walkSteps: 'trace2fsm_steps',
+  walkMismatches: 'trace2fsm_mismatches',
+};
+
 const isText = (value) => typeof value === 'string' && value.trim() !== '';
+const isDay = (value) => /^\d{4}-\d\d-\d\d$/.test(value);
 const listOf = (value) => (Array.isArray(value) ? value : []);
 
 function romText(bytes) {
@@ -23,22 +38,24 @@ function romText(bytes) {
   return Number.isFinite(bytes) ? `${bytes.toLocaleString('en-US')} B ROM` : '';
 }
 
+/** The figures of a test run and its day, which is '' if the file gives none. A record without a day counts as missing. */
+function resultOf(run, doc) {
+  const figures = {};
+  const days = new Set();
+  for (const [name, key] of Object.entries(run)) {
+    const record = doc.recorded_metrics?.[key];
+    if (record) days.add(record.date);
+    figures[name] = !record ? doc.metrics?.[key] : isDay(record.date) ? record.value : undefined;
+  }
+  return { figures, day: [...days].join(', ') };
+}
+
 /** Everything the two views show from the file, or null if any of it is missing. */
 export function summarizeMetalStatus(doc) {
   if (doc?.schema !== 'vm-status-v1') return null;
-  const m = doc.metrics ?? {};
-  const numbers = {
-    crates: doc.crate_count,
-    smtTotal: m.smt_fuzz_total,
-    smtDisagreements: m.smt_fuzz_disagreements,
-    lratProofs: m.smt_lrat_verified,
-    lratSteps: m.smt_lrat_steps,
-    walks: m.trace2fsm_walks,
-    walkSteps: m.trace2fsm_steps,
-    walkMismatches: m.trace2fsm_mismatches,
-    wireMutantsKilled: m.lrat0_mutants_killed,
-    lratAxioms: m.lrat0_axioms,
-  };
+  const smt = resultOf(SMT_RUN, doc);
+  const walk = resultOf(WALK_RUN, doc);
+  const numbers = { crates: doc.crate_count, ...smt.figures, ...walk.figures };
   const isas = {};
   for (const isa of listOf(doc.isas)) {
     isas[isa?.id] = {
@@ -55,13 +72,19 @@ export function summarizeMetalStatus(doc) {
     SUBSYSTEM_IDS.map((id) => [id, listOf(doc.subsystems).find((x) => x?.id === id)?.metric])
   );
   const gates = Object.fromEntries(GATE_IDS.map((id) => [id, doc.gates?.[id]]));
+  // A gate that did not pass has to say why.
+  const gateReasons = Object.fromEntries(
+    GATE_IDS.filter((id) => gates[id] !== 'pass').map((id) => [id, doc.gate_evidence?.[id]])
+  );
 
   const complete =
     Object.values(numbers).every(Number.isFinite) &&
     ISA_IDS.every((id) => isas[id]) &&
     Object.values(isas).every(({ pcbmBytes, ...texts }) => Number.isFinite(pcbmBytes) && Object.values(texts).every(isText)) &&
-    [doc.commit_sha_short, ...Object.values(metric), ...Object.values(gates)].every(isText);
-  return complete ? { ...numbers, commit: doc.commit_sha_short, isas, metric, gates } : null;
+    [doc.commit_sha_short, ...[metric, gates, gateReasons].flatMap(Object.values)].every(isText);
+  return complete
+    ? { ...numbers, smtDay: smt.day, walkDay: walk.day, commit: doc.commit_sha_short, isas, metric, gates, gateReasons }
+    : null;
 }
 
 /** Loads the file. A failed load gives null and isn't kept, so the next call asks again. */

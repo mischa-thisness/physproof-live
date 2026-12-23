@@ -17,11 +17,7 @@ export interface MetalStatusPayload {
   crate_count?: number;
   external_deps?: number;
   isas?: MetalStatusIsa[];
-  metrics?: {
-    smt_fuzz_total?: number;
-    smt_fuzz_disagreements?: number;
-    lrat0_axioms?: number;
-  };
+  gates?: Record<string, string>;
 }
 
 export const ALLOWED_METAL_ISOLATION_MODES: ReadonlySet<string> = new Set([
@@ -34,6 +30,18 @@ export const ALLOWED_METAL_ISOLATION_MODES: ReadonlySet<string> = new Set([
 
 export const REFUTED_METAL_ISOLATION_RE =
   /(?:VTTBR_EL2\s+Stage-2\s+Firewall|PVH\s+32->64\s+Ring-0\s*->\s*VMX\/EPT|4KB\s+EPT\s+W\^X\s*\+\s*Locked\s+VT-d)/i;
+
+/** The line about an uploaded file in the live feed. It gives each gate the state that the file gives it. */
+export function metalStatusFeedLine({ commit_sha, crate_count, gates }: MetalStatusPayload): string {
+  const states = Object.entries(gates ?? {}).map(([gate, state]) => `${gate}=${state}`);
+  return [
+    ['[PHYSPROOF-METAL|SILICON-GATE]', ...states].join(' '),
+    commit_sha ? `sha=${String(commit_sha).slice(0, 12)}` : '',
+    crate_count ? `crates=${crate_count}` : '',
+  ]
+    .filter(Boolean)
+    .join(' · ');
+}
 
 export function isMetalStatusTarget(target: string | null): boolean {
   return target === 'metal-status.json' || target === 'head/metal-status.json';

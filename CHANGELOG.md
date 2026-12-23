@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed (Measured Values Are Read, Counted or Dated)
+- **Two Formats of the Bare-Metal Status (`public/metal_status.js`, `public/engine_ui.js`, `public/soc_metal_panel.js` — 2026-12-22):**
+  - `physproof-system` will soon write `/metal-status.json` differently: the results of the two large test runs become records with a date, and a gate can also be `fail` or `not_run`. `#engine` and `#soc` now read the old and the new file. Before, they would have refused the new one and shown no figures.
+  - Figures of an earlier run carry their date, such as `recorded 2026-12-17`. A record without a date counts as missing.
+  - A gate that did not pass says `FAIL` or `NOT RUN`, and why.
+  - The count of killed wire mutants and the axiom count of proof `#103` are gone from both views. No run of that workflow measures them.
+- **The Live Feed Reports the Gates as They Are (`src/worker.ts`, `src/metal_status_policy.ts` — 2026-12-22):** for every uploaded bare-metal file, the feed said `stage=attest status=pass`, and `lrat0_axioms=0` even if the file had no such value. It now gives each gate the state from the file.
+- **Tests (`tests/loaded_numbers.test.mjs`, `tests/ui_bugs.test.mjs`, `tests/metal_status_and_receipts.test.mjs` — 2026-12-22):** the tests that take values out of a status file now also run on the new format, in Node and in Chrome.
+
 ### Added
 - **Arena 2 `#lab/crypto` i.i.d. Rényi PA Explorer & `#soc` `pp_ct_mul_ctrl` Side-Channel Mutant Battle Readout + `RenyiPrivacyAmplification` Dossier Refresh (`public/lab.js`, `public/soc_ui.js`, `dossiers/Foundations/QuantumCrypto/RenyiPrivacyAmplification.json` — 2026-12-22):**
   - Added lazy-loaded `#lab-crypto-arena2` interactive Dupuis i.i.d. Rényi-$\alpha$ privacy-amplification parameter explorer, `pp_ct_mul_ctrl` M1/M2/M3 timing-leakage mutant battle selector, and `wcMac61` / `ML-KEM-768` parity bridge inside `#lab/crypto` (`+0 B` cold boot on `/`).

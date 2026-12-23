@@ -1076,11 +1076,15 @@ function formatLayerMask(mask) {
 const fmtInt = (n) => n.toLocaleString('en-US');
 const fmtMillions = (n) => `${(n / 1e6).toFixed(2)}M`;
 const smtAgreement = (metal) => `${fmtInt(metal.smtTotal - metal.smtDisagreements)}/${fmtInt(metal.smtTotal)}`;
+/** Marks figures of earlier runs with the day of each run. A file that gives no day gets no mark. */
+const recordedOn = (...days) => [...new Set(days)].filter(Boolean).map((day) => ` · recorded ${day}`).join('');
 
 const GATE_PILLS = {
   pass: ['PASS', 'eng-tier-a', 'eng.status.pass'],
   active: ['IN-FLIGHT', 'eng-tier-live', 'eng.status.active'],
   warn: ['PENDING', 'eng-tier-c', 'eng.status.warn'],
+  fail: ['FAIL', 'eng-tier-fail', ''],
+  not_run: ['NOT RUN', 'pill-muted', ''],
   loading: ['LOADING', 'pill-muted', ''],
   missing: ['NO DATA', 'eng-tier-fail', ''],
 };
@@ -1495,13 +1499,16 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     const { metal } = state;
     const hasActiveRun = (state.inFlightRuns ?? []).some((r) => String(r.status || '').toLowerCase() === 'running');
     const r2Attested = state.sourceMode === 'r2' && Boolean(state.chainStatus?.ok);
-    const gate = (id) => metal?.gates[id] ?? (metal === undefined ? 'loading' : 'missing');
+    const gate = (id) => ({
+      status: metal?.gates[id] ?? (metal === undefined ? 'loading' : 'missing'),
+      reason: metal?.gateReasons[id],
+    });
     const fromFile = (text) => (metal ? text() : statusNoteText(metal, '/metal-status.json'));
     const stepDefs = [
       {
         num: '01 · BUILD',
         tip: 'eng.gate.01',
-        status: hasActiveRun ? 'active' : gate('build'),
+        ...(hasActiveRun ? { status: 'active' } : gate('build')),
         desc: fromFile(() => {
           const { rv64gc, aarch64 } = metal.isas;
           return `${metal.crates} zero-dep crates · RV64GC ${rv64gc.stratum} (${rv64gc.rom}) · AArch64 ${aarch64.stratum} (${aarch64.rom})`;
@@ -1510,20 +1517,20 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       {
         num: '02 · VCG / FUZZ',
         tip: 'eng.gate.02',
-        status: gate('vcg_fuzz'),
-        desc: fromFile(() => `${smtAgreement(metal)} QF_ABV vs Z3 5.5.0 · ${fmtInt(metal.walks)} Trace2FSM walks (${fmtInt(metal.walkMismatches)} mismatches)`),
+        ...gate('vcg_fuzz'),
+        desc: fromFile(() => `${smtAgreement(metal)} QF_ABV vs Z3 5.5.0 · ${fmtInt(metal.walks)} Trace2FSM walks (${fmtInt(metal.walkMismatches)} mismatches)${recordedOn(metal.smtDay, metal.walkDay)}`),
       },
       {
         num: '03 · LRAT GATE',
         tip: 'eng.gate.03',
-        status: gate('lrat'),
-        desc: fromFile(() => `${fmtInt(metal.lratProofs)} LRAT proofs (${fmtMillions(metal.lratSteps)} steps) + VMP1 19 B CNF / 11 B LRAT + stage0_lrat.wasm`),
+        ...gate('lrat'),
+        desc: fromFile(() => `VMP1 19 B CNF / 11 B LRAT + stage0_lrat.wasm + ${fmtInt(metal.lratProofs)} LRAT proofs (${fmtMillions(metal.lratSteps)} steps)${recordedOn(metal.smtDay)}`),
       },
       {
         num: '04 · LEAN / NANODA',
         tip: 'eng.gate.04',
-        status: gate('lean_nanoda'),
-        desc: fromFile(() => `Pure CIC₀ Proof #103 (PhysProofSoC.Lrat0, ${metal.lratAxioms} axioms · wire-codec fixtures)`),
+        ...gate('lean_nanoda'),
+        desc: fromFile(() => 'Pure CIC₀ Proof #103 (PhysProofSoC.Lrat0 · wire-codec fixtures)'),
       },
       {
         num: '05 · ED25519 ATTEST',
@@ -1549,11 +1556,12 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
 
     const stepper = el('div', 'eng-stepper');
     for (const s of stepDefs) {
-      const box = el('div', `eng-step is-${s.status === 'pass' || s.status === 'active' ? s.status : 'warn'}`, null, s.tip);
+      const box = el('div', `eng-step is-${['pass', 'active', 'fail'].includes(s.status) ? s.status : 'warn'}`, null, s.tip);
       const top = el('div', 'eng-step-top');
       const [pillTxt, pillCls, pillTip] = GATE_PILLS[s.status] ?? [s.status.toUpperCase(), 'eng-tier-fail', ''];
       top.append(el('span', 'eng-step-num', s.num), el('span', `pill ${pillCls}`, pillTxt, pillTip));
       box.append(top, el('div', 'eng-step-desc', s.desc));
+      if (s.reason) box.append(el('div', 'eng-step-desc', `ci-metal: ${s.reason}`));
       stepper.append(box);
     }
     card.append(stepper);
@@ -1647,7 +1655,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     addKv(
       kv,
       'METAL-SMT & INTERLEAVED BBC (U3 SCALE)',
-      `${smtAgreement(metal)} QF_ABV vs Z3 5.5.0 (${fmtInt(metal.smtDisagreements)} dis, ${fmtInt(metal.lratProofs)} LRAT · ${fmtMillions(metal.lratSteps)} steps) · ${fmtInt(metal.walks)} BBC L* walks (${fmtInt(metal.walkMismatches)}/${fmtInt(metal.walkSteps)} mismatches)`,
+      `${smtAgreement(metal)} QF_ABV vs Z3 5.5.0 (${fmtInt(metal.smtDisagreements)} dis, ${fmtInt(metal.lratProofs)} LRAT · ${fmtMillions(metal.lratSteps)} steps) · ${fmtInt(metal.walks)} BBC L* walks (${fmtInt(metal.walkMismatches)}/${fmtInt(metal.walkSteps)} mismatches)${recordedOn(metal.smtDay, metal.walkDay)}`,
       'eng-b-a',
       'eng.kv.smt_bbc'
     );
@@ -1789,9 +1797,9 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       subtitle: `RV64GC E1 Locked PMP (${metal.isas.rv64gc.pcbmBytes} B .pcbm) · AArch64/x86-64 E0 Prototypes`,
       rows: [
         ['STAGE-0 STRATA', `RV64GC E1 ${metal.isas.rv64gc.pcbmBytes} B .pcbm · AArch64/x86-64 E0`],
-        ['METAL-SMT (NON-TCB)', `${smtAgreement(metal)} QF_ABV vs Z3 (${fmtInt(metal.lratProofs)} LRAT)`],
-        ['TRACE2FSM L*', `${fmtInt(metal.walks)} walks / ${fmtInt(metal.walkSteps)} steps (${fmtInt(metal.walkMismatches)} mismatches)`],
-        ['PURE-CIC_0 #103', `PhysProofSoC.Lrat0 · ${metal.lratAxioms} axioms · wire-codec fixtures`],
+        ['METAL-SMT (NON-TCB)', `${smtAgreement(metal)} QF_ABV vs Z3 (${fmtInt(metal.lratProofs)} LRAT)${recordedOn(metal.smtDay)}`],
+        ['TRACE2FSM L*', `${fmtInt(metal.walks)} walks / ${fmtInt(metal.walkSteps)} steps (${fmtInt(metal.walkMismatches)} mismatches)${recordedOn(metal.walkDay)}`],
+        ['PURE-CIC_0 #103', 'PhysProofSoC.Lrat0 · wire-codec fixtures'],
       ],
       footer: `mischa-thisness/physproof-system/metal@${metal.commit} · CNL-20261220-BC75`,
       url: 'https://physproof.thisness.us/#soc',
@@ -1885,7 +1893,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     const hdr = el('div', 'eng-card-hdr');
     hdr.append(
       el('span', 'eng-card-title', 'PROVED FUNCTION WORKBENCH · PhysProofSoC.Lrat0 (PURE CIC₀ · PROOF #103 · 3-ISA + RUST WASM)', 'eng.wb.hdr'),
-      el('span', 'pill eng-tier-a', `0 AXIOMS · 0 QUOT · 0 OPAQUE${state.metal ? ` · ${state.metal.wireMutantsKilled} WIRE MUTANTS KILLED` : ''}`, 'badge.pure_cic0')
+      el('span', 'pill eng-tier-a', '0 AXIOMS · 0 QUOT · 0 OPAQUE', 'badge.pure_cic0')
     );
     card.append(hdr);
 
@@ -2221,7 +2229,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       subtitle: `Universal UNSAT soundness & VMP1 clause-binding gate across RV64GC${pcbm('rv64gc', 'B')}, AArch64 EL2${pcbm('aarch64', 'B')} & x86-64 VMX${pcbm('x86_64', 'B')}`,
       rows: [
         ['KERNEL AUDIT', '0 axioms · 0 Quot · 0 opaque · nanoda_lib 0.4.33'],
-        ['TRI-ISA PARITY', `triIsaStage0VcgCnf_eq : ⟨rfl, rfl⟩${state.metal ? ` · ${state.metal.wireMutantsKilled} mutants killed` : ''}`],
+        ['TRI-ISA PARITY', 'triIsaStage0VcgCnf_eq : ⟨rfl, rfl⟩'],
         ['BROWSER WASM', wasmRes ? `stage0_lrat.wasm ${(state.lratWasmBytes / 1024).toFixed(1)} KiB · ${wasmRes.elapsedUs} µs` : 'stage0_lrat.wasm did not run in this browser'],
         ['CANONICAL WIRE', '19 B LEB128 CNF + 11 B Binary LRAT'],
       ],

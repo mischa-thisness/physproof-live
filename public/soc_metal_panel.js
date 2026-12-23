@@ -107,6 +107,7 @@ function el(tag, cls, text) {
 }
 
 const fmt = (n) => n.toLocaleString('en-US');
+const recordedOn = (day) => (day ? ` · recorded ${day}` : ''); // '' for an older file, which gives no day
 
 export function readSmtResultFromMemory(memory, ptr) {
   const dv = new DataView(memory.buffer, ptr, 80);
@@ -416,7 +417,7 @@ function buildStatusCharts(vizKit, metal) {
         icon: 'audit',
         label: 'QF_ABV SMT vs Z3',
         valueText: `${fmt(agreed)} / ${fmt(metal.smtTotal)}`,
-        subText: `${fmt(metal.lratProofs)} LRAT`,
+        subText: `${fmt(metal.lratProofs)} LRAT${recordedOn(metal.smtDay)}`,
         deltaText: `${fmt(metal.smtDisagreements)} DIS`,
         pct: share(agreed, metal.smtTotal),
         tone: metal.smtDisagreements ? 'sorry' : 'pure',
@@ -425,18 +426,10 @@ function buildStatusCharts(vizKit, metal) {
         icon: 'velocity',
         label: 'TRACE2FSM WALKS',
         valueText: `${fmt(metal.walks)} walks`,
-        subText: `${fmt(metal.walkSteps)} steps`,
+        subText: `${fmt(metal.walkSteps)} steps${recordedOn(metal.walkDay)}`,
         deltaText: `${fmt(metal.walkMismatches)} MIS`,
         pct: share(matched, metal.walks),
         tone: metal.walkMismatches ? 'sorry' : 'live',
-      },
-      {
-        icon: 'mutant',
-        label: 'LRAT0 WIRE MUTANTS',
-        valueText: `${fmt(metal.wireMutantsKilled)} killed`,
-        subText: `${fmt(metal.lratAxioms)} axioms`,
-        pct: null,
-        tone: 'neon',
       },
     ])
   );
