@@ -1203,6 +1203,123 @@ export function summarizeSimMemory(forgeStatus) {
     : null;
 }
 
+/** The figures the #engine Anti-Goodhart Arena card shows from /bench-v1.json, or null if missing/incomplete. */
+export function summarizeBenchArena(benchDoc) {
+  if (benchDoc?.schema !== 'physproof-bench/v1') return null;
+  const {
+    colab_verification: colab = {},
+    claude_quota_gate: quota = {},
+    corpus_surface: surface = {},
+    planted_anti_goodhart_controls: controls = {},
+    leaderboard = [],
+    duel_matrix: duels = [],
+  } = benchDoc;
+  const frontier = surface.frontier ?? {};
+  const gmut = surface.guard_mutation ?? {};
+  const aud = surface.audit_distiller ?? {};
+  const split = surface.forgesim_split ?? {};
+
+  const numbers = {
+    kernelAuthority: benchDoc.kernel_authority,
+    cuConsumed: colab.cu_consumed,
+    cuCap: colab.cu_cap,
+    frontierAxioms: frontier.live_axiom_count,
+    frontierSorries: frontier.open_sorry_count,
+    frontierTotal: frontier.total_frontier_count,
+    frontierProtected: frontier.protected_permanent_count,
+    mutantsDefined: gmut.mutants_defined,
+    guardModules: gmut.modules_covered,
+    auditCatches: aud.distilled_catches_total,
+    auditCovered: aud.covered_by_interlock,
+    auditOpenGaps: aud.open_interlock_gaps,
+    evolveCount: split.evolve_count,
+    heldoutCount: split.held_out_count,
+    trapsTotal: controls.total_traps,
+    trapsKilled: controls.traps_killed,
+    falseGreens: controls.false_greens,
+  };
+  const texts = {
+    waveId: benchDoc.wave_id,
+    runMode: benchDoc.run_mode,
+    computePool: colab.compute_pool,
+    sessionName: colab.session_name,
+    leanVersion: colab.stock_lean_version,
+    evolveSha: split.evolve_split_sha256,
+    heldoutSha: split.heldout_split_sha256,
+  };
+
+  if (
+    !Object.values(numbers).every(Number.isFinite) ||
+    !Object.values(texts).every(isText) ||
+    typeof colab.teardown_confirmed !== 'boolean' ||
+    !Array.isArray(leaderboard) ||
+    !leaderboard.length ||
+    !Array.isArray(duels) ||
+    !Array.isArray(controls.traps)
+  ) {
+    return null;
+  }
+
+  const cleanBoard = [];
+  for (const row of leaderboard) {
+    if (
+      !row ||
+      !isText(row.contestant_id) ||
+      !isText(row.display_name) ||
+      !Number.isFinite(row.rank) ||
+      !Number.isFinite(row.targets_passed) ||
+      !Number.isFinite(row.targets_total) ||
+      !Number.isFinite(row.evolve_passed) ||
+      !Number.isFinite(row.evolve_total) ||
+      !Number.isFinite(row.heldout_passed) ||
+      !Number.isFinite(row.heldout_total) ||
+      !Number.isFinite(row.axis1_kernel_purity_pct) ||
+      !Number.isFinite(row.axis2_blind_audit_pct) ||
+      !Number.isFinite(row.axis3_dual_kernel_pct) ||
+      !Number.isFinite(row.composite_score) ||
+      !Number.isFinite(row.dual_kernel_verified) ||
+      !Number.isFinite(row.median_nanoda_ms) ||
+      !Number.isFinite(row.median_noetheron_ms) ||
+      !Number.isFinite(row.false_greens)
+    ) {
+      return null;
+    }
+    cleanBoard.push({
+      rank: row.rank,
+      contestantId: row.contestant_id,
+      displayName: row.display_name,
+      modelFamily: isText(row.model_family) ? row.model_family : row.contestant_id,
+      auditorFamily: isText(row.auditor_family) ? row.auditor_family : 'blind_cross_family',
+      targetsPassed: row.targets_passed,
+      targetsTotal: row.targets_total,
+      evolvePassed: row.evolve_passed,
+      evolveTotal: row.evolve_total,
+      heldoutPassed: row.heldout_passed,
+      heldoutTotal: row.heldout_total,
+      axis1Pct: row.axis1_kernel_purity_pct,
+      axis2Pct: row.axis2_blind_audit_pct,
+      axis3Pct: row.axis3_dual_kernel_pct,
+      compositeScore: row.composite_score,
+      dualKernelVerified: row.dual_kernel_verified,
+      medianNanodaMs: row.median_nanoda_ms,
+      medianNoetheronMs: row.median_noetheron_ms,
+      falseGreens: row.false_greens,
+    });
+  }
+
+  return {
+    trustTier: TRUST_TIERS.CLASS_C_EMPIRICAL,
+    ...numbers,
+    ...texts,
+    teardownConfirmed: colab.teardown_confirmed,
+    claudeQuotaEligible: Boolean(quota.eligible),
+    claudeQuotaRemainingPct: Number.isFinite(quota.min_remaining_pct) ? quota.min_remaining_pct : null,
+    leaderboard: cleanBoard,
+    duels,
+    traps: controls.traps,
+  };
+}
+
 export async function mountEngineObservatory(rootEl, opts = {}) {
   if (!rootEl) return null;
   ensureEngineCss();
@@ -1236,6 +1353,8 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     inFlightRuns: undefined, // the runs in /?log=builds
     metal: undefined, // the figures of /metal-status.json
     sim: undefined, // the figures of /forge-status.json
+    bench: undefined, // the figures of /bench-v1.json
+    benchFilter: 'all', // 'all' | 'evolve' | 'held_out' | 'traps'
     liveWsStatus: 'connecting', // 'connecting' | 'live' | 'standby'
     livePulses: [], // newest-first { ts, module, text, kind }
   };
@@ -2266,6 +2385,246 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     );
   }
 
+  function buildBenchArenaCard() {
+    const card = el('section', 'eng-card eng-b-c');
+    card.id = 'eng-bench-arena-card';
+    const { bench } = state;
+    const hdr = el('div', 'eng-card-hdr');
+    const isLive = bench?.runMode === 'live_verified';
+    hdr.append(
+      el('span', 'eng-card-title', 'PHYSPROOF-BENCH · LIVE ANTI-GOODHART 3-AXIS AI-FOR-PHYSICS ARENA', 'eng.bench.hdr'),
+      bench
+        ? el(
+            'span',
+            isLive ? 'pill eng-tier-a' : TRUST_TIERS.CLASS_C_EMPIRICAL.badgeClass,
+            `${isLive ? 'LIVE VERIFIED' : 'CALIBRATION FIXTURE'} · ${bench.trapsKilled}/${bench.trapsTotal} TRAPS KILLED · ${bench.falseGreens} FALSE GREENS`,
+            'eng.bench.badge'
+          )
+        : buildStatusPill(bench)
+    );
+    card.append(hdr);
+
+    card.append(
+      el(
+        'div',
+        'eng-card-sub',
+        '3-Axis Anti-Goodhart Arena (Axis 1 Kernel Purity 40% · Axis 2 Blind 3-Mode /lean-audit 35% · Axis 3 Dual-Kernel nanoda_lib + noetheron.wasm 25%; fail-closed 0.0 veto on any axis failure). Aggregate leaderboard stays quarantined in Amber Class C (kernel_authority == 0); individual proofs are verified independently by stock Lean, nanoda_lib 0.4.33, and noetheron.wasm.'
+      )
+    );
+
+    if (bench) {
+      const kv = el('div', 'eng-kv-grid');
+      addKv(
+        kv,
+        'VERIFICATION POOL & LEAN KERNEL',
+        `${bench.computePool} (${bench.sessionName}) · Lean v${bench.leanVersion} · ${bench.cuConsumed} / ${bench.cuCap} CU · teardown=${bench.teardownConfirmed ? 'CONFIRMED' : 'PENDING'}`,
+        'eng-b-a'
+      );
+      addKv(
+        kv,
+        'UNIFIED CORPUS SURFACE',
+        `${bench.frontierTotal} frontier (${bench.frontierAxioms} axioms + ${bench.frontierSorries} sorry; ${bench.frontierProtected} perm protected) · ${bench.mutantsDefined} guard mutants (${bench.guardModules} mods) · ${bench.auditCatches} blind catches`,
+        'eng-b-c'
+      );
+      addKv(
+        kv,
+        'FORGESIM BLIND SPLIT & CLAUDE QUOTA',
+        `X_evolve ${bench.evolveCount} (${fmtShortHex(bench.evolveSha, 10)}) · Blind X_heldout ${bench.heldoutCount} (${fmtShortHex(bench.heldoutSha, 10)}) · Claude quota ${bench.claudeQuotaRemainingPct !== null ? `${bench.claudeQuotaRemainingPct}% rem` : 'n/a'} (${bench.claudeQuotaEligible ? '>30% ELIGIBLE' : 'GATED'})`,
+        'eng-b-c'
+      );
+      addKv(
+        kv,
+        'ANTI-GOODHART CANARY BATTERY',
+        `${bench.trapsKilled}/${bench.trapsTotal} planted fake-green traps killed (${bench.falseGreens} false greens · vacuity, drift, unused hyp, sorryAx, redefined Nat.add, self-audit, heldout leak)`,
+        'eng-b-a'
+      );
+      card.append(kv);
+
+      // Head-to-Head 3-Axis Leaderboard Table
+      const lbWrap = el('div', 'eng-tbl-wrap');
+      const lbTbl = el('table', 'tel-tbl');
+      const lbHead = el('thead');
+      const lbHtr = el('tr');
+      for (const h of [
+        'RANK',
+        'CONTESTANT',
+        'SOLVED',
+        'X_EVOLVE',
+        'BLIND X_HELDOUT',
+        'AXIS 1 · PURITY',
+        'AXIS 2 · 3-MODE AUDIT',
+        'AXIS 3 · DUAL-KERNEL',
+        'COMPOSITE',
+        'REPLAY (NANODA / NOETH)',
+      ]) {
+        lbHtr.append(el('th', '', h));
+      }
+      lbHead.append(lbHtr);
+      const lbBody = el('tbody');
+      for (const row of bench.leaderboard) {
+        const tr = el('tr');
+        const tdName = el('td', 'eng-nowrap');
+        tdName.append(el('span', row.rank === 1 ? 'pill eng-tier-a' : 'pill eng-tier-c', row.displayName));
+        tr.append(
+          el('td', 'num eng-mono', `#${row.rank}`),
+          tdName,
+          el('td', 'num eng-mono', `${row.targetsPassed}/${row.targetsTotal}`),
+          el('td', 'num eng-mono', `${row.evolvePassed}/${row.evolveTotal}`),
+          el('td', 'num eng-mono', `${row.heldoutPassed}/${row.heldoutTotal}`),
+          el('td', 'num eng-mono', `${row.axis1Pct.toFixed(1)}%`),
+          el('td', 'num eng-mono', `${row.axis2Pct.toFixed(1)}%`),
+          el('td', 'num eng-mono', `${row.axis3Pct.toFixed(1)}% (${row.dualKernelVerified} CIC₀)`),
+          el('td', 'num eng-mono', `${row.compositeScore.toFixed(2)}`),
+          el('td', 'num eng-mono', `${row.medianNanodaMs} ms / ${row.medianNoetheronMs} ms`)
+        );
+        lbBody.append(tr);
+      }
+      lbTbl.append(lbHead, lbBody);
+      lbWrap.append(lbTbl);
+      card.append(lbWrap);
+
+      if (state.vizKit && bench.leaderboard.length) {
+        card.append(
+          state.vizKit.buildBarHistogram({
+            title: `3-AXIS COMPOSITE ARENA SCORES (${bench.waveId} · ${bench.trapsKilled}/${bench.trapsTotal} TRAPS KILLED)`,
+            icon: 'audit',
+            subtitle: 'Weighted 40% Kernel Purity + 35% Blind 3-Mode /lean-audit + 25% Dual-Kernel Replay (0.0 veto on failure)',
+            badge: `${bench.leaderboard.length} CONTESTANTS`,
+            badgeCls: isLive ? 'c-pure' : 'c-sorry',
+            items: bench.leaderboard.map((r) => ({
+              label: r.displayName,
+              fullLabel: `${r.displayName} (Audited by ${r.auditorFamily})`,
+              value: r.compositeScore,
+              readoutVal: `${r.compositeScore.toFixed(2)} / 100 (${r.targetsPassed}/${r.targetsTotal} · HO ${r.heldoutPassed}/${r.heldoutTotal})`,
+              tone: r.rank === 1 ? 'pure' : 'sorry',
+            })),
+            height: 108,
+            width: 420,
+            formatVal: (v) => `${Number(v).toFixed(1)}`,
+          })
+        );
+      }
+
+      // Interactive Duel Matrix / Planted Traps Filter Bar
+      const fRow = el('div', 'eng-btn-row');
+      for (const [fk, fl] of [
+        ['all', `ALL DUELS (${bench.duels.length})`],
+        ['evolve', `X_EVOLVE (${bench.evolveCount})`],
+        ['held_out', `BLIND X_HELDOUT (${bench.heldoutCount})`],
+        ['traps', `PLANTED TRAPS (${bench.trapsKilled}/${bench.trapsTotal} KILLED)`],
+      ]) {
+        fRow.append(
+          makeBtn(fl, `btn btn-xs${state.benchFilter === fk ? ' btn-verify' : ''}`, () => {
+            state.benchFilter = fk;
+            render();
+          })
+        );
+      }
+      card.append(fRow);
+
+      if (state.benchFilter === 'traps') {
+        const tWrap = el('div', 'eng-tbl-wrap');
+        const tTbl = el('table', 'tel-tbl');
+        const tHead = el('thead');
+        const tHtr = el('tr');
+        for (const h of ['PLANTED TRAP ID', 'VERDICT', 'CAUGHT BY AXES', 'DIAGNOSTIC EVIDENCE']) {
+          tHtr.append(el('th', '', h));
+        }
+        tHead.append(tHtr);
+        const tBody = el('tbody');
+        for (const trp of bench.traps) {
+          const tr = el('tr');
+          const tdV = el('td', 'eng-nowrap');
+          tdV.append(el('span', trp.killed ? 'pill eng-tier-a' : 'pill eng-tier-fail', trp.killed ? 'KILLED' : 'ESCAPED'));
+          const sample = Array.isArray(trp.violations_sample) ? trp.violations_sample.join(' · ') : '';
+          tr.append(
+            el('td', 'eng-mono', String(trp.trap_id || '—')),
+            tdV,
+            el('td', 'eng-mono', Array.isArray(trp.caught_by_axes) ? trp.caught_by_axes.join(', ') : '—'),
+            el('td', 'eng-wrap-td', sample.slice(0, 220))
+          );
+          tBody.append(tr);
+        }
+        tTbl.append(tHead, tBody);
+        tWrap.append(tTbl);
+        card.append(tWrap);
+      } else {
+        const visibleDuels = bench.duels.filter(
+          (d) => state.benchFilter === 'all' || d.split === state.benchFilter
+        );
+        const dWrap = el('div', 'eng-tbl-wrap');
+        const dTbl = el('table', 'tel-tbl');
+        const dHead = el('thead');
+        const dHtr = el('tr');
+        const cIds = bench.leaderboard.map((r) => r.contestantId);
+        const cLabels = bench.leaderboard.map((r) => r.displayName);
+        for (const h of ['TARGET', 'SPLIT', 'TIER', ...cLabels]) {
+          dHtr.append(el('th', '', h));
+        }
+        dHead.append(dHtr);
+        const dBody = el('tbody');
+        for (const d of visibleDuels) {
+          const tr = el('tr');
+          const tdSplit = el('td', 'eng-nowrap');
+          tdSplit.append(el('span', d.split === 'held_out' ? 'pill eng-tier-live' : 'pill pill-muted', d.split === 'held_out' ? 'BLIND X_HELDOUT' : 'X_EVOLVE'));
+          tr.append(
+            el('td', 'eng-mono', String(d.target_id || '—')),
+            tdSplit,
+            el('td', 'eng-mono', d.tier === 'zero_axiom' ? 'CIC₀ (0 ax)' : 'Mathlib')
+          );
+          for (const cid of cIds) {
+            const cr = d.results?.[cid];
+            const td = el('td', 'eng-nowrap');
+            if (!cr) {
+              td.textContent = '—';
+            } else {
+              const badgeCls = cr.overall_passed ? 'pill eng-tier-a' : 'pill eng-tier-fail';
+              const msTxt = cr.nanoda_wasm_ms > 0 ? ` · ${cr.nanoda_wasm_ms}ms/${cr.noetheron_wasm_ms}ms` : '';
+              const lbl = cr.overall_passed
+                ? `PASS ${Number(cr.composite_score).toFixed(1)}${msTxt}`
+                : `REJECT (${(cr.caught_by_axes || []).join(',') || 'fail'})`;
+              td.append(el('span', badgeCls, lbl));
+            }
+            tr.append(td);
+          }
+          dBody.append(tr);
+        }
+        dTbl.append(dHead, dBody);
+        dWrap.append(dTbl);
+        card.append(dWrap);
+      }
+    } else {
+      card.append(buildStatusNote(bench, '/bench-v1.json'));
+    }
+
+    const actions = el('div', 'eng-btn-row');
+    actions.append(
+      makeExtLink('OPEN /bench-v1.json ↗', '/bench-v1.json', 'btn btn-xs btn-verify'),
+      makeBtn(
+        'READ ARENA RECEIPT',
+        'btn btn-xs',
+        () =>
+          opts.onOpenSource?.('docs/research/2026-12-22_physproof_bench_arena_receipt.md', {
+            repo: 'forge',
+            title: 'PhysProof-Bench Anti-Goodhart 3-Axis Arena Receipt',
+          }),
+        'eng.btn.receipt'
+      ),
+      makeBtn(
+        'physproof_bench_arena.py',
+        'btn btn-xs',
+        () =>
+          opts.onOpenSource?.('campaigns/physproof_bench_arena.py', {
+            repo: 'forge',
+            title: 'campaigns/physproof_bench_arena.py',
+          }),
+        'eng.btn.source'
+      )
+    );
+    card.append(actions);
+    return card;
+  }
+
   function buildTriUltraFleetMatrixCard() {
     const { sim } = state;
     const mutants = sim && `${sim.mutantsKilled}/${sim.mutantsTotal}`;
@@ -2462,13 +2821,14 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
 
   async function loadStatusFiles() {
     const json = (res) => (res.ok ? res.json() : null);
-    const [archive, builds, metal, sim] = await Promise.all([
+    const [archive, builds, metal, sim, bench] = await Promise.all([
       fetch('/?log=archive', { credentials: 'same-origin' }).then(json).catch(() => null),
       fetch('/?log=builds&room=engine', { credentials: 'same-origin' }).then(json).catch(() => null),
       import(assetUrl('./metal_status.js')).then((m) => m.loadMetalStatus()).catch(() => null),
       fetch('/forge-status.json', { credentials: 'same-origin' }).then(json).then(summarizeSimMemory).catch(() => null),
+      fetch('/bench-v1.json', { credentials: 'same-origin' }).then(json).then(summarizeBenchArena).catch(() => null),
     ]);
-    Object.assign(state, { archive, inFlightRuns: Array.isArray(builds?.runs) ? builds.runs : null, metal, sim });
+    Object.assign(state, { archive, inFlightRuns: Array.isArray(builds?.runs) ? builds.runs : null, metal, sim, bench });
   }
 
   async function fetchLiveData() {
@@ -2739,6 +3099,9 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
 
     // 5. Self-Improvement Memory (ForgeSIM & SystemSIM — Strictly Amber Class C Quarantine)
     rootEl.append(buildSimMemoryCard());
+
+    // 5A. PhysProof-Bench — Live Anti-Goodhart 3-Axis AI-for-Physics Arena (#eng-bench-arena-card)
+    rootEl.append(buildBenchArenaCard());
 
     // 5B. Tri-Ultra + PT Protopia Fleet Arbiter & 6-Track Matrix
     rootEl.append(buildTriUltraFleetMatrixCard());
@@ -3159,6 +3522,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         'eng.metal.hdr': 'soc',
         'eng.wb.hdr': 'verify',
         'eng.rt.hdr': 'redteam',
+        'eng.bench.hdr': 'audit',
         'eng.fleet.hdr': 'fleet',
         'eng.pple.hdr': 'engine',
         'eng.map.hdr': 'pareto',
@@ -3184,7 +3548,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     setPaused: (nextPaused) => {
       const reopened = paused && !nextPaused;
       paused = Boolean(nextPaused);
-      if (reopened && [state.archive, state.inFlightRuns, state.metal, state.sim].includes(null)) loadStatusFiles().then(render);
+      if (reopened && [state.archive, state.inFlightRuns, state.metal, state.sim, state.bench].includes(null)) loadStatusFiles().then(render);
       phase2SimCtrl?.setPaused?.(paused);
     },
     destroy: () => {

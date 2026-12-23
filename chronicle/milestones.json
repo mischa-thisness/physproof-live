@@ -25,6 +25,86 @@
   },
   "milestones": [
     {
+      "id": "physproof-bench-wave1-arena",
+      "short_label": "PhysProof-Bench W1 · 7/7 Traps",
+      "date_utc": "2026-12-23T06:58:00Z",
+      "title": "PhysProof-Bench Live Anti-Goodhart 3-Axis AI-for-Physics Arena on #engine (Wave 1: Claude Opus 90.26 vs Gemini Neon XHigh 48.93)",
+      "summary": "Launched PhysProof-Bench, a zero-trust, fail-closed 3-axis benchmark harness in physproof-forge (kernel_authority == 0, pure Python stdlib) paired with a strictly lazy Anti-Goodhart Arena card inside #engine (+0 B cold boot on /), /bench-v1.json, and the physproof_bench_status Remote MCP / WebMCP tool (23/23 parity). Every proof must pass Axis 1 (stock Lean v4.37.0 kernel purity + statement-hash pin, 40%), Axis 2 (cross-family blind 3-mode /lean-audit routed around the author, 35%), and Axis 3 (dual-kernel lean4export 3.1.0 replay in nanoda_lib 0.4.33 + primitive arithmetic laws and noetheron.wasm, 25%) with a 0.0 veto on any axis failure. In live Colab U3 Wave-1 blind evaluation (12 targets split 6 X_evolve / 6 blind X_heldout, 0.08308 CU, teardown confirmed), Claude Opus scored 90.26 (11/12, blind X_heldout 5/6, 8/8 CIC_0 dual-kernel) vs Gemini Neon (XHigh) 48.93 (6/12, blind X_heldout 2/6, 3/8 CIC_0; 4 Init Nat.*_mul/simp propext leaks caught live on Axis 1 and predicted blind on Axis 2). All 7/7 planted fake-green traps were killed with 0 false greens, including two that compiled rc=0 with 0 axioms in stock Lean alone.",
+      "commits": {
+        "physproof": "f4e296d2",
+        "physproof_system": "0384ffc",
+        "physproof_live": "eb37e29"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.29",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Cross-family blind 3-mode /lean-audit routed strictly around each contestant: Claude Opus audited Gemini Neon (XHigh) blind and predicted the simp only propext leak on p15_gram_diag_dom_nat before Colab compilation; an independent Gemini Neon (XHigh) red-team verifier audited Claude Opus blind and caught its sole rejection (15.50 > 15.0:1 LOC bloat on p15_gram_diag_dom_nat). All 7/7 planted fake-green controls (vacuity, statement drift, unused physics hyp, hidden sorryAx, redefined Nat.add, self-audit collusion, held-out leakage) were killed with 0 false greens. physproof-forge passed 575/575 stdlib tests, 216/216 single-guard weakening mutants across 46 modules, and G0-SPDX.",
+        "escape_hatches": 0,
+        "print_axioms": "No PhysProof library theorem changed; 11/11 exported Wave-1 CIC_0 closures passed nanoda_lib 0.4.33 (56.25-77.12 ms) and noetheron.wasm (1.160-5.285 ms) with 0 axioms."
+      },
+      "metrics": {
+        "dual_b3_e3": 5,
+        "b3_edges": 18,
+        "e3_modules": 92,
+        "e3_witnesses": 2691,
+        "whole_headlines": 65,
+        "deep_dossiers": 1864,
+        "live_axioms": 67,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 127
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "article",
+          "repo": "forge",
+          "label": "Wave-1 Arena Receipt (7/7 traps killed)",
+          "target": "docs/research/2026-12-22_physproof_bench_arena_receipt.md"
+        },
+        {
+          "kind": "article",
+          "repo": "forge",
+          "label": "physproof-forge Trust Contract (216/216 mutants)",
+          "target": "TRUST.md"
+        },
+        {
+          "kind": "article",
+          "repo": "live",
+          "label": "What changed on this site (v0.19.29)",
+          "target": "CHANGELOG.md"
+        }
+      ]
+    },
+    {
       "id": "cpt-axiom-false-restated",
       "short_label": "CPT axiom was false",
       "date_utc": "2026-12-23T03:00:00Z",

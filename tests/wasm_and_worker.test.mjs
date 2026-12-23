@@ -2511,7 +2511,8 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   // 1. Compiled chronicle.json & history.json schema + invariants
   assert.equal(chronicleDoc.schema, 'ppl-chronicle-v1');
   assert.ok(Array.isArray(chronicleDoc.milestones) && chronicleDoc.milestones.length >= 6, 'chronicle.json must have >= 6 milestones');
-  assert.equal(chronicleDoc.milestones[0].id, 'cpt-axiom-false-restated', 'Latest milestone must be cpt-axiom-false-restated');
+  assert.equal(chronicleDoc.milestones[0].id, 'physproof-bench-wave1-arena', 'Latest milestone must be physproof-bench-wave1-arena');
+  assert.ok(chronicleDoc.milestones.some((m) => m.id === 'cpt-axiom-false-restated'), 'cpt-axiom-false-restated must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'browser-check-refuses-false-arithmetic'), 'browser-check-refuses-false-arithmetic must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'tile-proof-in-the-browser'), 'tile-proof-in-the-browser must remain in chronicle milestones');
   const gapChronicleMs = chronicleDoc.milestones.find((m) => m.id === 'spectral-gap-undecidable-axioms-retired');
@@ -2964,8 +2965,8 @@ test('Agent Interoperability Layer (v0.14.0): negotiation, Remote MCP, discovery
   assert.ok(estimateMarkdownTokens('# PhysProof Live\nHello world') >= 4);
 
   // 2. Strictly read-only MCP tool invariants (zero write/ingest/sync/delete mutations)
-  assert.equal(MCP_TOOLS.length, 22);
-  assert.equal(MCP_RESOURCES.length, 19);
+  assert.equal(MCP_TOOLS.length, 23);
+  assert.equal(MCP_RESOURCES.length, 20);
   for (const t of MCP_TOOLS) {
     assert.equal(t.annotations.readOnlyHint, true, `MCP tool ${t.name} must set readOnlyHint=true`);
     assert.equal(t.annotations.destructiveHint, false, `MCP tool ${t.name} must set destructiveHint=false`);
@@ -3098,7 +3099,7 @@ test('Agent Interoperability Layer (v0.14.0): negotiation, Remote MCP, discovery
   assert.equal(initResp.result.serverInfo.name, 'physproof-live');
 
   const toolsResp = await callMcp({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
-  assert.equal(toolsResp.result.tools.length, 22);
+  assert.equal(toolsResp.result.tools.length, 23);
 
   const leanTagResp = await callMcp({
     jsonrpc: '2.0',
@@ -3368,7 +3369,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.19.28');
+  assert.equal(initJson.result.serverInfo.version, '0.19.29');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3401,7 +3402,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.19.28');
+    assert.equal(doc.version, '0.19.29');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');

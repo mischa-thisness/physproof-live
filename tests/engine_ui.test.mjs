@@ -15,6 +15,7 @@ import {
   parsePpleIndex,
   parsePpleShard,
   resolveEngineTargetModule,
+  summarizeBenchArena,
   summarizeSimMemory,
   verifyCrc32,
   verifyHashChain,
@@ -516,4 +517,28 @@ test('Proposal #3B: #engine Amber Class C Self-Improvement Memory panel strictly
   assert.ok(engSrc.includes("id = 'eng-sim-memory-card'"), 'engine_ui.js must render #eng-sim-memory-card');
   assert.ok(engSrc.includes("fetch('/forge-status.json'"), 'engine_ui.js must lazily hydrate /forge-status.json');
   assert.ok(engSrc.includes("el('section', 'eng-card eng-b-c')"), 'SIM card must use amber Class C border');
+});
+
+test('Expedition #4: #engine Anti-Goodhart Arena card strictly lazy (+0 B cold boot) & zero hardcoded fallback numbers', () => {
+  const benchDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'bench-v1.json'), 'utf8'));
+  const bench = summarizeBenchArena(benchDoc);
+  assert.ok(bench, 'summarizeBenchArena must decode /bench-v1.json');
+  assert.equal(bench.trustTier.id, TRUST_TIERS.CLASS_C_EMPIRICAL.id, 'Bench Arena aggregate stays Class C amber');
+  assert.equal(bench.kernelAuthority, 0);
+  assert.equal(bench.falseGreens, 0);
+  assert.equal(bench.trapsKilled, bench.trapsTotal);
+  assert.ok(bench.leaderboard.length >= 2, 'Expected head-to-head leaderboard entries');
+  assert.equal(summarizeBenchArena(null), null);
+  assert.equal(summarizeBenchArena({ schema: 'wrong' }), null);
+
+  const engSrc = fs.readFileSync(path.join(ROOT, 'public', 'engine_ui.js'), 'utf8');
+  assert.ok(engSrc.includes("id = 'eng-bench-arena-card'"), 'engine_ui.js must render #eng-bench-arena-card');
+  assert.ok(engSrc.includes("fetch('/bench-v1.json'"), 'engine_ui.js must lazily fetch /bench-v1.json');
+  assert.ok(!/\.innerHTML\s*=/.test(engSrc), 'engine_ui.js must never assign innerHTML');
+
+  // +0 B cold boot invariant on /
+  const indexHtml = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  assert.ok(!indexHtml.includes('bench-v1.json'), 'index.html must never preload /bench-v1.json (+0 B cold boot)');
+  assert.ok(!appJs.includes('bench-v1.json'), 'app.js must never preload /bench-v1.json (+0 B cold boot)');
 });

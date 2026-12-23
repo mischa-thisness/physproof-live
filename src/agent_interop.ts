@@ -689,6 +689,7 @@ export async function buildLiveOverviewData(
       metal_workbench: `${origin}/metal-status.json`,
       noetheron_fixtures: `${origin}/noetheron-fixtures.json`,
       forge_status: `${origin}/forge-status.json`,
+      bench_arena: `${origin}/bench-v1.json`,
       engine_json: `${origin}/engine.json`,
       control_cert: `${origin}/control-cert.json`,
       phase2_controllers: `${origin}/phase2-controllers.json`,
@@ -1988,6 +1989,41 @@ export const MCP_TOOLS = [
     },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
+  {
+    name: 'physproof_bench_status',
+    title: 'Inspect PhysProof-Bench Anti-Goodhart 3-Axis AI-for-Physics Arena',
+    description:
+      'Inspect the live PhysProof-Bench Anti-Goodhart 3-Axis Arena leaderboard (/bench-v1.json): Gemini Neon (XHigh) vs. Claude Opus across Axis 1 (Kernel Purity), Axis 2 (Blind 3-Mode /lean-audit Survival), Axis 3 (Dual-Kernel nanoda_lib + noetheron.wasm cross-verification), X_evolve vs blind X_heldout splits, and planted fake-green anti-Goodhart traps.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        section: {
+          type: 'string',
+          enum: ['summary', 'leaderboard', 'duels', 'controls', 'surface', 'all'],
+          default: 'summary',
+        },
+        contestant: {
+          type: 'string',
+          description: 'Optional contestant_id filter (e.g. "gemini_neon_xhigh", "claude_opus").',
+        },
+        split: {
+          type: 'string',
+          enum: ['all', 'evolve', 'held_out'],
+          default: 'all',
+        },
+      },
+      additionalProperties: false,
+    },
+    outputSchema: {
+      type: 'object',
+      properties: {
+        source: { type: 'string' },
+        schema: { type: 'string' },
+      },
+      additionalProperties: true,
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  },
 ] as const;
 
 export const MCP_RESOURCES = [
@@ -2005,6 +2041,7 @@ export const MCP_RESOURCES = [
   { uri: 'physproof://epistemic', name: 'Prover-Independent Epistemic Manifest (in-toto v1.2 / SLSA v1.2)', mimeType: 'application/json', description: 'Content-addressed in-toto/SLSA attestation covering nanoda_lib/con-ron/con-leche quorum, 4 non-Lean co-anchors (mm0-c, cake_lpr, Ethos, Carcara), mitigated advisories, and Justification Logic defeaters.' },
   { uri: 'physproof://metal', name: 'Consolidated Bare-Metal Workbench Manifest (physproof-system/metal/)', mimeType: 'application/json', description: 'Live /metal-status.json covering 15 zero-dep Rust crates, RV64GC E1 PMP monitor, x86_64/AArch64 E0 strata, stage0-lrat-check, metal-smt, and Trace2FSM.' },
   { uri: 'physproof://forge', name: 'Layer 6.5 PhysProof Forge Status Manifest', mimeType: 'application/json', description: 'Live /forge-status.json covering kernel_authority == 0, Gate-0 anti-Goodhart guards, mutation kill rate, zero-dep stdlib tests, and Wave 0-3 campaigns.' },
+  { uri: 'physproof://bench', name: 'PhysProof-Bench Anti-Goodhart 3-Axis AI-for-Physics Arena', mimeType: 'application/json', description: 'Live /bench-v1.json 3-axis leaderboard (Kernel Purity, Blind 3-Mode /lean-audit, Dual-Kernel nanoda_lib + noetheron.wasm) across X_evolve, blind X_heldout, and planted fake-green controls.' },
   { uri: 'physproof://engine', name: 'Decoded PPLE v1 Autonomous Synthesis Engine Index', mimeType: 'application/json', description: 'Edge-decoded JSON projection of attested PPLE v1 engine.bin (MAP-Elites cells, Class A vs Class C episodes, CRC32 & Ed25519 metadata).' },
   { uri: 'physproof://grad-frontier', name: 'Zero-External Graduation Frontier', mimeType: 'application/json', description: 'Live /grad-frontier.json tracking zero-external/zero-Mathlib modules and external dependency blockers across the Lean 4 corpus.' },
   { uri: 'physproof://citations', name: `Locked Scientific Citations Ledger (${COUNTS.citations} entries)`, mimeType: 'application/json', description: 'Live /citation-lock.json mapping BibTeX keys to canonical DOI/arXiv/PDG/CODATA provenance.' },
@@ -2354,7 +2391,7 @@ async function readSourceFromRepo(
     rawPath,
     repoParam: repoArg,
     shaParam: refArg,
-    userAgent: 'physproof-live/0.19.28 (+https://physproof.thisness.us)',
+    userAgent: 'physproof-live/0.19.29 (+https://physproof.thisness.us)',
   });
   if (!out.ok) {
     throw new Error(out.error.startsWith('upstream_') ? `source_${out.error}` : out.error);
@@ -2802,7 +2839,7 @@ export async function buildRoCrateDocument(
           'Mechanically generated RO-Crate 1.2 export of PhysProof 4-repo TRUST contracts, Lean 4 / nanoda_lib / con-ron / con-leche closure quorum, 4 non-Lean co-anchors (mm0-c, cake_lpr, Ethos, Carcara), and Autophysis epistemology manifest.',
         license: 'https://creativecommons.org/publicdomain/zero/1.0/',
         datePublished: published,
-        version: String(meta.head_sha || '').slice(0, 12) || '0.19.28',
+        version: String(meta.head_sha || '').slice(0, 12) || '0.19.29',
         hasPart: [
           { '@id': `${origin}/epistemic-manifest.json` },
           { '@id': `${origin}/rlvr-dossiers.jsonl` },
@@ -4123,6 +4160,106 @@ async function executeMcpTool(
     };
   }
 
+  if (name === 'physproof_bench_status') {
+    const res = await readJsonR2OrAsset<Record<string, unknown>>(
+      env,
+      request,
+      'forge/bench-v1.json',
+      '/data/bench-v1.json'
+    );
+    const doc = res.data || {};
+    const section = typeof args.section === 'string' ? args.section.trim().toLowerCase() : 'summary';
+    const contestantF = typeof args.contestant === 'string' ? args.contestant.trim().toLowerCase() : '';
+    const splitF = typeof args.split === 'string' ? args.split.trim().toLowerCase() : 'all';
+
+    const rawBoard = Array.isArray(doc.leaderboard) ? (doc.leaderboard as Array<Record<string, unknown>>) : [];
+    const board = contestantF
+      ? rawBoard.filter(
+          (row) =>
+            String(row.contestant_id || '').toLowerCase() === contestantF ||
+            String(row.display_name || '').toLowerCase().includes(contestantF)
+        )
+      : rawBoard;
+    const rawDuels = Array.isArray(doc.duel_matrix) ? (doc.duel_matrix as Array<Record<string, unknown>>) : [];
+    const duels = rawDuels
+      .filter((row) => splitF === 'all' || String(row.split || '').toLowerCase() === splitF)
+      .map((row) => {
+        if (!contestantF) return row;
+        const resultsObj = (row.results || {}) as Record<string, unknown>;
+        const filteredRes: Record<string, unknown> = {};
+        for (const [k, v] of Object.entries(resultsObj)) {
+          if (k.toLowerCase() === contestantF) filteredRes[k] = v;
+        }
+        return { ...row, results: filteredRes };
+      });
+
+    if (section === 'all') {
+      return {
+        source: res.source,
+        ...doc,
+        leaderboard: board,
+        duel_matrix: duels,
+        full_url: `${origin}/bench-v1.json`,
+        view_url: `${origin}/#engine`,
+      };
+    }
+    if (section === 'leaderboard') {
+      return {
+        source: res.source,
+        schema: doc.schema ?? 'physproof-bench/v1',
+        run_mode: doc.run_mode ?? null,
+        wave_id: doc.wave_id ?? null,
+        leaderboard: board,
+        full_url: `${origin}/bench-v1.json`,
+      };
+    }
+    if (section === 'duels') {
+      return {
+        source: res.source,
+        schema: doc.schema ?? 'physproof-bench/v1',
+        split: splitF,
+        duel_count: duels.length,
+        duel_matrix: duels,
+        full_url: `${origin}/bench-v1.json`,
+      };
+    }
+    if (section === 'controls') {
+      return {
+        source: res.source,
+        schema: doc.schema ?? 'physproof-bench/v1',
+        planted_anti_goodhart_controls: doc.planted_anti_goodhart_controls ?? null,
+        full_url: `${origin}/bench-v1.json`,
+      };
+    }
+    if (section === 'surface') {
+      return {
+        source: res.source,
+        schema: doc.schema ?? 'physproof-bench/v1',
+        corpus_surface: doc.corpus_surface ?? null,
+        claude_quota_gate: doc.claude_quota_gate ?? null,
+        colab_verification: doc.colab_verification ?? null,
+        full_url: `${origin}/bench-v1.json`,
+      };
+    }
+    return {
+      source: res.source,
+      schema: doc.schema ?? 'physproof-bench/v1',
+      wave_id: doc.wave_id ?? null,
+      generated_at_utc: doc.generated_at_utc ?? null,
+      kernel_authority: doc.kernel_authority ?? 0,
+      trust_tier: doc.trust_tier ?? 'class_c_empirical_unverified_by_kernel',
+      run_mode: doc.run_mode ?? null,
+      scoring_weights: doc.scoring_weights ?? null,
+      colab_verification: doc.colab_verification ?? null,
+      claude_quota_gate: doc.claude_quota_gate ?? null,
+      corpus_surface: doc.corpus_surface ?? null,
+      planted_anti_goodhart_controls: doc.planted_anti_goodhart_controls ?? null,
+      leaderboard: board,
+      full_url: `${origin}/bench-v1.json`,
+      view_url: `${origin}/#engine`,
+    };
+  }
+
   throw new Error(`unknown_tool:${name}`);
 }
 
@@ -4232,6 +4369,10 @@ async function readMcpResource(uri: string, request: Request, env: Env): Promise
   }
   if (uri === 'physproof://forge') {
     const r = await readJsonR2OrAsset(env, request, 'forge/status.json', '/data/forge-status.json');
+    return { mimeType: 'application/json', text: JSON.stringify(r.data || {}) };
+  }
+  if (uri === 'physproof://bench') {
+    const r = await readJsonR2OrAsset(env, request, 'forge/bench-v1.json', '/data/bench-v1.json');
     return { mimeType: 'application/json', text: JSON.stringify(r.data || {}) };
   }
   if (uri === 'physproof://engine') {
@@ -4465,7 +4606,7 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
     return agentJsonResponse(
       {
         name: 'physproof-live-readonly-mcp',
-        version: '0.19.28',
+        version: '0.19.29',
         transport: 'streamable-http',
         stateless: true,
         read_only: true,
@@ -4579,7 +4720,7 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
           serverInfo: {
             name: 'physproof-live',
             title: 'PhysProof Live Observatory (Read-Only MCP)',
-            version: '0.19.28',
+            version: '0.19.29',
             websiteUrl: 'https://physproof.thisness.us/',
           },
           instructions:
@@ -4956,7 +5097,7 @@ export async function handleDiscoveryRoute(
           url: 'https://github.com/mischa-thisness/physproof-live',
           source: 'github',
         },
-        version: '0.19.28',
+        version: '0.19.29',
         remotes: [
           { type: 'streamable-http', url: 'https://mcp.physproof.thisness.us/' },
           { type: 'streamable-http', url: 'https://physproof.thisness.us/mcp' },
@@ -4976,7 +5117,7 @@ export async function handleDiscoveryRoute(
         serverInfo: {
           name: 'physproof-live',
           title: 'PhysProof Live Observatory (Read-Only MCP)',
-          version: '0.19.28',
+          version: '0.19.29',
           description:
             `Open, AI-welcoming read-only live MCP server (CC0-1.0 corpus · MIT stack · ai-train=yes) inspecting Lean 4 mathematical physics, raw Lean/Markdown sources, semantic graph cones, prover-independent quorum & co-anchors, verified Silicon RTL & bare-metal metal/, RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib/con-ron proofs, 9 Labs (incl. live GPU sweep), ${COUNTS.citations} locked citations, RLVR JSONL corpus, Epistemic Chronicle, forever Live Feeds, and Cloudflare edge/agent telemetry.`,
           websiteUrl: `${origin}/`,
@@ -5033,6 +5174,7 @@ export async function handleDiscoveryRoute(
             { href: `${origin}/noetheron-fixtures.json`, type: 'application/json', title: 'Noetheron Plane-1 Binary Parity & Negative-Control Fixtures' },
             { href: `${origin}/lean-os.json`, type: 'application/json', title: 'Verified RISC-V OS Manifest (PhysProofOS)' },
             { href: `${origin}/forge-status.json`, type: 'application/json', title: 'Layer 6.5 PhysProof Forge Status, Guards & Campaigns' },
+            { href: `${origin}/bench-v1.json`, type: 'application/json', title: 'PhysProof-Bench Anti-Goodhart 3-Axis AI-for-Physics Arena Leaderboard' },
             { href: `${origin}/engine.json`, type: 'application/json', title: 'Decoded PPLE v1 Autonomous Synthesis Engine & Autophysis OED JSON' },
             { href: `${origin}/control-cert.json`, type: 'application/json', title: 'Track 5B Verified Neural ZOH Duffing Control Certificate' },
             { href: `${origin}/phase2-controllers.json`, type: 'application/json', title: 'Phase-2 5-System RV64IM Neural/Quantum Control Bundle' },
@@ -5117,7 +5259,7 @@ export async function handleDiscoveryRoute(
         description:
           `Read-only live formal verification observatory exposing Lean 4 mathematical physics, semantic graph traversal, prover-independent quorum & co-anchors, verified Silicon RTL & bare-metal metal/, verified RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib/con-ron proofs, 9 Labs (incl. live GPU sweep), ${COUNTS.citations} citations, RLVR corpus, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.`,
         url: `${origin}/`,
-        version: '0.19.28',
+        version: '0.19.29',
         documentationUrl: `${origin}/llms-full.txt`,
         capabilities: {
           streaming: true,
@@ -5238,7 +5380,7 @@ export async function handleDiscoveryRoute(
     const fetched = await fetchAllowlistedSource({
       rawPath: 'CITATION.cff',
       repoParam: 'physproof',
-      userAgent: 'physproof-live/0.19.28 (+https://physproof.thisness.us)',
+      userAgent: 'physproof-live/0.19.29 (+https://physproof.thisness.us)',
     });
     const text = fetched.ok ? fetched.content : FALLBACK_CITATION_CFF;
     return new Response(text, {
@@ -5262,7 +5404,7 @@ export async function handleDiscoveryRoute(
     const fetched = await fetchAllowlistedSource({
       rawPath: 'formalization.yaml',
       repoParam: safeRepo,
-      userAgent: 'physproof-live/0.19.28 (+https://physproof.thisness.us)',
+      userAgent: 'physproof-live/0.19.29 (+https://physproof.thisness.us)',
     });
     if (!fetched.ok) {
       return agentJsonResponse({ error: fetched.error, repo: safeRepo, path: 'formalization.yaml' }, fetched.status, {
@@ -5335,7 +5477,7 @@ export async function handleDiscoveryRoute(
         openapi: '3.1.0',
         info: {
           title: 'PhysProof Live Read-Only Observatory API',
-          version: '0.19.28',
+          version: '0.19.29',
           description:
             'Open, AI-welcoming read-only live data, Lean 4 source proxy, telemetry, forever append-only feeds (JSON/NDJSON/SSE), verified Silicon RTL, verified RISC-V OS, Track 3/5/Pi/Zeta labs, and Lean 4 mathematical physics corpus APIs for PhysProof Live (CC0-1.0 / MIT · ai-train=yes · TDM-Reservation: 0).',
           license: { name: 'MIT / CC0-1.0' },
@@ -5389,6 +5531,7 @@ export async function handleDiscoveryRoute(
           '/metal-status.json': { get: { summary: 'Consolidated physproof-system/metal/ bare-metal enclave workbench manifest (15 zero-dep crates, RV64GC E1 vs x86_64/AArch64 E0)', responses: { '200': { description: 'JSON metal workbench status' } } } },
           '/noetheron-fixtures.json': { get: { summary: 'Noetheron Plane-1 binary parity & negative-control verification fixtures', responses: { '200': { description: 'JSON Noetheron fixtures' } } } },
           '/forge-status.json': { get: { summary: 'Layer 6.5 physproof-forge status manifest (kernel_authority == 0, Gate-0 guards, mutation kill rates, stdlib tests, campaigns)', responses: { '200': { description: 'JSON Forge status' } } } },
+          '/bench-v1.json': { get: { summary: 'PhysProof-Bench Anti-Goodhart 3-Axis AI-for-Physics Arena leaderboard (Kernel Purity, Blind 3-Mode /lean-audit, Dual-Kernel nanoda_lib + noetheron.wasm, planted fake-green traps)', responses: { '200': { description: 'JSON PhysProof-Bench v1 arena manifest' } } } },
           '/engine.json': {
             get: {
               summary: 'Edge-decoded JSON projection of attested PPLE v1 engine.bin (+ optional epoch shard nodes)',
@@ -5493,6 +5636,7 @@ export async function handleDiscoveryRoute(
       `${origin}/noetheron-fixtures.json`,
       `${origin}/lean-os.json`,
       `${origin}/forge-status.json`,
+      `${origin}/bench-v1.json`,
       `${origin}/engine.json`,
       `${origin}/control-cert.json`,
       `${origin}/phase2-controllers.json`,

@@ -89,8 +89,8 @@ import {
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.19.28';
-const ROOT_CACHE_PATH = '/__edge_root_v162';
+const ASSET_REV = '0.19.29';
+const ROOT_CACHE_PATH = '/__edge_root_v163';
 const ROOT_MD_CACHE_PATH = '/__edge_root_md_v57';
 const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v57';
 
@@ -404,6 +404,7 @@ const ALLOWED_EDGE_AGENT_EXACT = new Set<string>([
   '/noetheron-fixtures.json',
   '/lean-os.json',
   '/forge-status.json',
+  '/bench-v1.json',
   '/proofs.json',
   '/tags.json',
   '/env-manifest.json',
@@ -3619,6 +3620,16 @@ async function handleSyncUpload(
       purge: ['/forge-status.json', '/datasets.json'],
       maxBytes: 1024 * 1024,
     },
+    'forge/bench-v1.json': {
+      r2Key: 'forge/bench-v1.json',
+      purge: ['/bench-v1.json', '/datasets.json'],
+      maxBytes: 1024 * 1024,
+    },
+    'bench-v1.json': {
+      r2Key: 'forge/bench-v1.json',
+      purge: ['/bench-v1.json', '/datasets.json'],
+      maxBytes: 1024 * 1024,
+    },
   };
   if (target && Object.prototype.hasOwnProperty.call(genericJsonTargets, target)) {
     const spec = genericJsonTargets[target];
@@ -3819,6 +3830,10 @@ async function dispatchFetch(
 
   if (pathname === '/forge-status.json') {
     return handleLabShardJson(request, env, ctx, '/forge-status.json', 'forge/status.json', '/data/forge-status.json');
+  }
+
+  if (pathname === '/bench-v1.json') {
+    return handleLabShardJson(request, env, ctx, '/bench-v1.json', 'forge/bench-v1.json', '/data/bench-v1.json');
   }
 
   if (pathname === '/engine.json') {

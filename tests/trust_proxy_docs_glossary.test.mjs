@@ -284,12 +284,12 @@ test('Wave 3B: KIND_OFFSETS tips.wasm <=640,000 B lazy (+0 B cold boot), 0 raw b
     assert.ok(!body.includes('`'), `tips.wasm record #${i} still contains raw backtick`);
   }
 
-  // Verify KIND_ACTION PILL_RULES resolves "22 TOOLS" -> pill.mcp_tools with "22 strictly read-only"
+  // Verify KIND_ACTION PILL_RULES resolves "23 TOOLS" -> pill.mcp_tools with "23 strictly read-only"
   const inBuf = new Uint8Array(e.memory.buffer, e.in_ptr(), e.in_cap());
-  const { written } = enc.encodeInto('22 TOOLS · 19 RESOURCES', inBuf);
-  assert.equal(e.resolve(22, written, 2), 1, 'tips.wasm must resolve 22 TOOLS pill');
+  const { written } = enc.encodeInto('23 TOOLS · 20 RESOURCES', inBuf);
+  assert.equal(e.resolve(22, written, 2), 1, 'tips.wasm must resolve 23 TOOLS pill');
   const mcpBody = dec.decode(mem.subarray(e.res_body_ptr(), e.res_body_ptr() + e.res_body_len()));
-  assert.ok(mcpBody.includes('22 strictly read-only'), `Expected 22 tools in pill.mcp_tools, got: ${mcpBody}`);
+  assert.ok(mcpBody.includes('23 strictly read-only'), `Expected 23 tools in pill.mcp_tools, got: ${mcpBody}`);
 });
 
 test('Wave 3C: Sanctuary md_viewer.js backtick IDs, TRUST.md HUD provenance states, ambient caps, <15ms 2500-line render & 0Hz/CSP caps', async () => {
@@ -563,14 +563,14 @@ test('Wave 4: 22/22 Remote MCP == WebMCP tool-name & 17-repo enum parity + physp
   const { MCP_TOOLS, MCP_RESOURCES, handleMcpRequest } = await import('../src/agent_interop.ts');
   const { READONLY_TOOLS: WEBMCP_TOOLS } = await import('../public/webmcp.js');
 
-  assert.equal(MCP_TOOLS.length, 22, 'Remote MCP must expose exactly 22 tools');
-  assert.equal(MCP_RESOURCES.length, 19, 'Remote MCP must expose exactly 19 static resources');
-  assert.equal(WEBMCP_TOOLS.length, 22, 'WebMCP must expose exactly 22 tools');
+  assert.equal(MCP_TOOLS.length, 23, 'Remote MCP must expose exactly 23 tools');
+  assert.equal(MCP_RESOURCES.length, 20, 'Remote MCP must expose exactly 20 static resources');
+  assert.equal(WEBMCP_TOOLS.length, 23, 'WebMCP must expose exactly 23 tools');
 
-  // Exact 22/22 1:1 tool-name parity
+  // Exact 23/23 1:1 tool-name parity
   const remoteNames = MCP_TOOLS.map((t) => t.name).sort();
   const webmcpNames = WEBMCP_TOOLS.map((t) => t.name).sort();
-  assert.deepEqual(webmcpNames, remoteNames, 'WebMCP and Remote MCP tool names must match 22/22');
+  assert.deepEqual(webmcpNames, remoteNames, 'WebMCP and Remote MCP tool names must match 23/23');
 
   // Exact 16-repo enum parity on physproof_read_source
   const remoteReadSrc = MCP_TOOLS.find((t) => t.name === 'physproof_read_source');
@@ -609,9 +609,9 @@ test('Wave 4: 22/22 Remote MCP == WebMCP tool-name & 17-repo enum parity + physp
   };
 
   const listTools = await callRpc('tools/list');
-  assert.equal(listTools.result.tools.length, 22);
+  assert.equal(listTools.result.tools.length, 23);
   const listRes = await callRpc('resources/list');
-  assert.equal(listRes.result.resources.length, 19);
+  assert.equal(listRes.result.resources.length, 20);
 
   const gRes = await callRpc('tools/call', { name: 'physproof_glossary', arguments: { query: 'sv39 pmp' } });
   const gPayload = JSON.parse(gRes.result.content[0].text);

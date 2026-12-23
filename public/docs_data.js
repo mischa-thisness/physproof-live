@@ -486,7 +486,11 @@ export const DOC_META = Object.freeze({
     summary: 'Multi-repo /swarm /goal expedition prompt coordinating Colab GPU empirical campaigns and live #lab/quest streaming.',
   },
 
-  // --- Campaign Receipts & Verdict Cards (28) ---
+  // --- Campaign Receipts & Verdict Cards (29) ---
+  'forge:docs/research/2026-12-22_physproof_bench_arena_receipt.md': {
+    date: '2026-12-22', docType: 'receipt', signal: 'Arena · 7/7 Traps · 0 FG', words: 1009,
+    summary: 'Expedition #4 Wave-1 receipt for PhysProof-Bench: live Colab U3 stock Lean v4.37.0 duel (Claude Opus 90.26 vs Gemini Neon XHigh 48.93 across 12 X_evolve/X_heldout targets), cross-family blind 3-mode audit, nanoda_lib + noetheron.wasm replay, and 7/7 planted fake-green traps killed.',
+  },
   'forge:docs/research/live_closures_primitive_guard.md': {
     date: '2026-12-22', docType: 'receipt', signal: 'Guard · 126/126', words: 2479,
     summary: 'Table of all 126 published proof files checked for redefined arithmetic (nanoda_lib computes Nat.add and similar functions by name). The guard accepts every file; its first version wrongly rejected 92. Lists SHA-256, axiom count, both verdicts, and times.',
@@ -1012,6 +1016,7 @@ export const PANEL_DOCS = {
       {
         label: 'TRI-ULTRA FLEET, WAVE 2 & WAVE 3 CHARTER, RECEIPTS & VERDICT CARDS',
         items: [
+          { kind: 'AUDIT', tag: 'BENCH · W1', title: 'Expedition #4 Receipt: PhysProof-Bench Anti-Goodhart 3-Axis AI-for-Physics Arena (Claude Opus 90.26 vs Gemini Neon XHigh 48.93, 7/7 Traps Killed)', repo: 'forge', path: 'docs/research/2026-12-22_physproof_bench_arena_receipt.md' },
           { kind: 'DR', tag: 'DR-20261223-C00A', title: '<2,500-SLOC Multi-Kernel PCC Gates & Certified Deterministic Neural Compute', repo: 'system', path: 'docs/research/DR-20261223-C00A_pcc_deterministic_neural_compute.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Implementation Plan: Deterministic Neural Compute & <2,500-SLOC PCC Gate on PhysProof', repo: 'system', path: 'docs/blueprints/2026-12-22_deterministic_neural_compute_implementation_plan.md' },
           { kind: 'AUDIT', tag: 'LIFTED LOOPS', title: 'Receipt: Kernel-Checked Safety Theorems for Five Closed Loops (4D to 12D), the Redefined-Arithmetic Guard & Corrections to the 2026-12-20 8D/12D Certificates', repo: 'forge', path: 'docs/research/lifted_closed_loop_theorems_receipt.md' },
@@ -1070,6 +1075,7 @@ export const PANEL_DOCS = {
       {
         label: 'DUAL-KERNEL & EPISTEMIC GOVERNANCE',
         items: [
+          { kind: 'AUDIT', tag: 'BENCH · W1', title: 'Expedition #4 Receipt: PhysProof-Bench Anti-Goodhart 3-Axis Arena (Dual-Kernel nanoda_lib + noetheron.wasm, 7/7 Fake-Green Traps Killed)', repo: 'forge', path: 'docs/research/2026-12-22_physproof_bench_arena_receipt.md' },
           { kind: 'AUDIT', tag: 'PRIMITIVE GUARD', title: 'The Primitive Guard on All 126 Published Proof Files: Checked for Redefined Arithmetic, 126/126 Accepted', repo: 'forge', path: 'docs/research/live_closures_primitive_guard.md' },
           { kind: 'AUDIT', tag: 'LIFTED LOOPS', title: 'Receipt: Kernel-Checked Safety Theorems for Five Closed Loops (4D to 12D), the Redefined-Arithmetic Guard & Corrections to the 2026-12-20 8D/12D Certificates', repo: 'forge', path: 'docs/research/lifted_closed_loop_theorems_receipt.md' },
           { kind: 'AUDIT', tag: 'W3 CRSI · 145', title: 'CRSI + SIM Wave 3 Receipt: 8/12 Live α-Renamed Parity, 29.6 ms nanoda_lib CIC_0 Fast Path & 145/145 Guard Mutants', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md' },

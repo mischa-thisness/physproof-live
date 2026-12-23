@@ -106,8 +106,8 @@ test('Tier 1+2: PPLE v1 edge decoder handles real fixtures and fails closed on C
 test('Tier 1+2: 6 new MCP tools, upgraded tools (sweep, phase2, semanticEdges graph, chronicle since), 8 new resources & completions/complete', async () => {
   const env = makeTier12MockEnv();
 
-  assert.equal(MCP_TOOLS.length, 22);
-  assert.equal(MCP_RESOURCES.length, 19);
+  assert.equal(MCP_TOOLS.length, 23);
+  assert.equal(MCP_RESOURCES.length, 20);
   assert.equal(MCP_RESOURCE_TEMPLATES.length, 6);
   assert.equal(MCP_PROMPTS.length, 5);
   assert.ok(Object.prototype.hasOwnProperty.call(LAB_SUITE_CONFIG, 'sweep'));
@@ -148,6 +148,14 @@ test('Tier 1+2: 6 new MCP tools, upgraded tools (sweep, phase2, semanticEdges gr
   assert.equal(fgJ.result.structuredContent.sim_memory?.wave3_upgrades?.audit_distiller?.distilled_count, 90);
   assert.equal(fgJ.result.structuredContent.sim_memory?.wave3_upgrades?.frontier_burndown?.total_frontier_count, 80);
   assert.equal(fgJ.result.structuredContent.sim_memory?.wave3_upgrades?.nanoda_fastpath?.verify_ready, true);
+
+  // 4B. physproof_bench_status
+  const { json: bnJ } = await callMcp(env, 'tools/call', { name: 'physproof_bench_status', arguments: { section: 'summary' } });
+  assert.equal(bnJ.result.isError, false);
+  assert.equal(bnJ.result.structuredContent.schema, 'physproof-bench/v1');
+  assert.equal(bnJ.result.structuredContent.kernel_authority, 0);
+  assert.equal(bnJ.result.structuredContent.planted_anti_goodhart_controls?.false_greens, 0);
+  assert.ok(Array.isArray(bnJ.result.structuredContent.leaderboard) && bnJ.result.structuredContent.leaderboard.length >= 2);
 
   // 5. physproof_engine_status (decoded PPLE v1 index + Epoch 3 shard)
   const { json: engJ } = await callMcp(env, 'tools/call', {
@@ -298,20 +306,20 @@ test('Tier 1+2: New public discovery & HTTP routes (/.well-known/graph, ro-crate
   // /openapi.json & /sitemap.xml include all new Tier 1+2 endpoints
   const oaRes = await handleDiscoveryRoute('/openapi.json', new Request('https://physproof.thisness.us/openapi.json'), env);
   const oa = await oaRes.json();
-  for (const p of ['/epistemic-manifest.json', '/metal-status.json', '/forge-status.json', '/engine.json', '/phase2-controllers.json', '/grad-frontier.json', '/citation-lock.json', '/rlvr-dossiers.jsonl', '/datasets.json', '/ro-crate-metadata.json', '/changes.json', '/feed.xml', '/CITATION.cff', '/formalization.yaml', '/.well-known/graph', '/lab-sweep.json']) {
+  for (const p of ['/epistemic-manifest.json', '/metal-status.json', '/forge-status.json', '/bench-v1.json', '/engine.json', '/phase2-controllers.json', '/grad-frontier.json', '/citation-lock.json', '/rlvr-dossiers.jsonl', '/datasets.json', '/ro-crate-metadata.json', '/changes.json', '/feed.xml', '/CITATION.cff', '/formalization.yaml', '/.well-known/graph', '/lab-sweep.json']) {
     assert.ok(oa.paths[p], `openapi.json missing ${p}`);
   }
 
   const smRes = await handleDiscoveryRoute('/sitemap.xml', new Request('https://physproof.thisness.us/sitemap.xml'), env);
   const smXml = await smRes.text();
-  for (const tok of ['/epistemic-manifest.json', '/metal-status.json', '/forge-status.json', '/engine.json', '/rlvr-dossiers.jsonl', '/dossier-quantuminfo.json', '/dossier-vendor-ellipticpdes.json', '/lab-sweep.json', '/feed.xml', '/datasets.json', '/ro-crate-metadata.json']) {
+  for (const tok of ['/epistemic-manifest.json', '/metal-status.json', '/forge-status.json', '/bench-v1.json', '/engine.json', '/rlvr-dossiers.jsonl', '/dossier-quantuminfo.json', '/dossier-vendor-ellipticpdes.json', '/lab-sweep.json', '/feed.xml', '/datasets.json', '/ro-crate-metadata.json']) {
     assert.ok(smXml.includes(tok), `sitemap.xml missing ${tok}`);
   }
 
   // Worker & wrangler.jsonc wire all new routes
   const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
   const wranglerSrc = fs.readFileSync(path.join(ROOT, 'wrangler.jsonc'), 'utf8');
-  for (const rt of ['/epistemic-manifest.json', '/grad-frontier.json', '/citation-lock.json', '/phase2-controllers.json', '/tours.json', '/noetheron-fixtures.json', '/forge-status.json', '/engine.json']) {
+  for (const rt of ['/epistemic-manifest.json', '/grad-frontier.json', '/citation-lock.json', '/phase2-controllers.json', '/tours.json', '/noetheron-fixtures.json', '/forge-status.json', '/bench-v1.json', '/engine.json']) {
     assert.ok(workerSrc.includes(`'${rt}'`), `src/worker.ts missing ${rt}`);
     assert.ok(wranglerSrc.includes(`"${rt}"`), `wrangler.jsonc missing ${rt}`);
   }

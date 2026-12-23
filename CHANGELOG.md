@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (`v0.19.29` — PhysProof-Bench Anti-Goodhart 3-Axis Arena on `#engine`)
+- **Lazy `#engine` Anti-Goodhart Arena Card, `/bench-v1.json` Route & `physproof_bench_status` MCP/WebMCP Tool (`public/engine_ui.js`, `public/data/bench-v1.json`, `src/worker.ts`, `src/agent_interop.ts`, `public/webmcp.js`, `wrangler.jsonc`, `public/docs_data.js`, `chronicle/milestones.json`, `crates/physproof-tips/src/{lib,catalog}.rs`, `public/tips.wasm` — 2026-12-22):**
+  - Added read-only edge-cached `GET /bench-v1.json` (R2 `forge/bench-v1.json` with `/data/bench-v1.json` fallback), Remote MCP `physproof_bench_status` tool + `physproof://bench` resource (`23/23` Remote MCP == WebMCP tool parity, `20` static resources, wired in OpenAPI/sitemap/api-catalog/llms.txt/tips.wasm).
+  - Added strictly lazy `#eng-bench-arena-card` inside `public/engine_ui.js` (`+0 B` cold boot on `/`, strict CSP zero `innerHTML`/`.style.`, zero hardcoded fallback numbers via `summarizeBenchArena`, Amber Class C quarantine with live-verified vs calibration provenance badges, head-to-head 3-axis leaderboard, interactive `ALL | X_EVOLVE | BLIND X_HELDOUT | PLANTED TRAPS` duel matrix, and `7/7` planted fake-green trap verdicts).
+  - Indexed `forge:docs/research/2026-12-22_physproof_bench_arena_receipt.md` in `public/docs_data.js` (`129` indexed docs), recorded `#journal` milestone `physproof-bench-wave1-arena`, and bumped `ASSET_REV` to `0.19.29` (`/__edge_root_v163`).
+
 ### Changed (CPT Theorem Restated, `PP-0008`)
 - **Eleven Dossiers & Corpus Refresh (`dossiers/Physics/QFT/**/*.json`, `dossiers/Analysis/UnboundedOperator/{TranslationReversingConjugation,TwoSheetedL2}.json`, `public/data/*` — 2026-12-22):**
   - PhysProof `f4e296d2` replaces the axiom behind the CPT headline `cpt_theorem_unconditional`. The old one was false: from it alone, Lean could prove anything.

@@ -59,7 +59,7 @@ test('public/noetheron.wasm meets <= 450 KiB gz cap (+0 B cold boot) and verifie
   assert.notEqual(exports.noetheron_verify_edag(calOverlap.length), 0, 'CalAncestorOverlap .edag mutant must fail closed');
 
   // If sibling physproof-system fixtures are present locally, verify byte-for-byte parity with JSON bundle
-  if (fs.existsSync(FIX_DIR)) {
+  if (fs.existsSync(path.join(FIX_DIR, 'cic0_dual_p61_lrat.bdag'))) {
     assert.deepEqual(bdagValid, fs.readFileSync(path.join(FIX_DIR, 'cic0_dual_p61_lrat.bdag')));
     assert.deepEqual(spoof94, fs.readFileSync(path.join(FIX_DIR, 'spoof94_mutant.bdag')));
     assert.deepEqual(edagClassA, fs.readFileSync(path.join(FIX_DIR, 'rb_cs_class_a.edag')));

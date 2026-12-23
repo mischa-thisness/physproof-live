@@ -574,6 +574,49 @@ export const READONLY_TOOLS = [
       return { total_rows: rows.length, matched_count: matched.length, rows: matched.slice(0, lim) };
     },
   },
+  {
+    name: 'physproof_bench_status',
+    description:
+      'Inspect the live PhysProof-Bench Anti-Goodhart 3-Axis AI-for-Physics Arena leaderboard (/bench-v1.json): Kernel Purity, Blind 3-Mode /lean-audit Survival, Dual-Kernel nanoda_lib + noetheron.wasm replay, X_evolve vs blind X_heldout splits, and planted fake-green traps.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        section: { type: 'string', enum: ['summary', 'leaderboard', 'duels', 'controls', 'surface', 'all'], default: 'summary' },
+        contestant: { type: 'string' },
+        split: { type: 'string', enum: ['all', 'evolve', 'held_out'], default: 'all' },
+      },
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true },
+    async execute(args = {}) {
+      const doc = await fetchJson('/bench-v1.json');
+      const section = String(args.section || 'summary').trim().toLowerCase();
+      const cFilter = String(args.contestant || '').trim().toLowerCase();
+      const sFilter = String(args.split || 'all').trim().toLowerCase();
+      const board = (Array.isArray(doc?.leaderboard) ? doc.leaderboard : []).filter(
+        (r) => !cFilter || String(r.contestant_id || '').toLowerCase() === cFilter || String(r.display_name || '').toLowerCase().includes(cFilter)
+      );
+      const duels = (Array.isArray(doc?.duel_matrix) ? doc.duel_matrix : []).filter(
+        (r) => sFilter === 'all' || String(r.split || '').toLowerCase() === sFilter
+      );
+      if (section === 'all') return { ...doc, leaderboard: board, duel_matrix: duels };
+      if (section === 'leaderboard') return { schema: doc?.schema, run_mode: doc?.run_mode, leaderboard: board };
+      if (section === 'duels') return { schema: doc?.schema, split: sFilter, duel_matrix: duels };
+      if (section === 'controls') return { schema: doc?.schema, planted_anti_goodhart_controls: doc?.planted_anti_goodhart_controls };
+      if (section === 'surface') return { schema: doc?.schema, corpus_surface: doc?.corpus_surface, colab_verification: doc?.colab_verification };
+      return {
+        schema: doc?.schema,
+        wave_id: doc?.wave_id,
+        run_mode: doc?.run_mode,
+        kernel_authority: doc?.kernel_authority,
+        trust_tier: doc?.trust_tier,
+        colab_verification: doc?.colab_verification,
+        corpus_surface: doc?.corpus_surface,
+        planted_anti_goodhart_controls: doc?.planted_anti_goodhart_controls,
+        leaderboard: board,
+      };
+    },
+  },
 ];
 
 let registered = false;

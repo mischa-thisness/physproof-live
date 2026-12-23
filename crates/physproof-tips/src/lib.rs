@@ -705,6 +705,7 @@ const PILL_RULES: &[u8] = pack_rules![
     ("C", "ULX3S-85F", "pill.ecp5"),
     ("C", "LEAN4EXPORT", "pill.export"),
     ("E", "LEAN 4 KERNEL", "pill.leankernel"),
+    ("C", "23 TOOLS", "pill.mcp_tools"),
     ("C", "22 TOOLS", "pill.mcp_tools"),
     ("C", "16 TOOLS", "pill.mcp_tools"),
     ("C", "14 TOOLS", "pill.mcp_tools"),
