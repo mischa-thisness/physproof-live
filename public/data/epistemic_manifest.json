@@ -34,7 +34,7 @@
     {
       "name": "physproof-live:public/data/proofs.json",
       "digest": {
-        "sha256": "fbfd780ab47510fedb463dbb3b8e5848d75f5ec9c1695fd51c547de97cd3970c"
+        "sha256": "bec3dcf4ba1af340b6ec2c9674f6287d022e1e3595de9b2931824dab9cdfa4e1"
       }
     },
     {
@@ -142,7 +142,7 @@
         "physproof": 85,
         "system": 46,
         "zero_axioms": 60,
-        "proofs_json_sha256": "fbfd780ab47510fedb463dbb3b8e5848d75f5ec9c1695fd51c547de97cd3970c"
+        "proofs_json_sha256": "bec3dcf4ba1af340b6ec2c9674f6287d022e1e3595de9b2931824dab9cdfa4e1"
       },
       "security_advisories": [
         {
