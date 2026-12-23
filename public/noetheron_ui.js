@@ -186,6 +186,10 @@ export function summarizeManifest(doc) {
     advisories: ep.security_advisories?.length,
     nanodaPass: arena.nanoda_lib_hardened?.pass,
     nanodaTotal: arena.nanoda_lib_hardened?.total,
+    conRonPass: arena.con_ron_verified?.pass,
+    conRonTotal: arena.con_ron_verified?.total,
+    conLechePass: arena.con_leche_verified?.pass,
+    conLecheTotal: arena.con_leche_verified?.total,
     bvDecideLeft: noeth.bv_decide_retired?.remaining_bv_decide_hits,
     mutantsKilled: noeth.mutants_killed?.total_killed,
     mutantsTotal: noeth.mutants_killed?.total_mutants,
@@ -224,6 +228,10 @@ export function buildNoetheronCoAnchorPanel({
 } = {}) {
   ensureNoetheronCssLoaded();
   const s = summarizeManifest(manifestDoc);
+  // Always each checker with its own numbers: one can have checked or accepted fewer proofs than the others.
+  const arena =
+    s &&
+    `nanoda_lib 0.4.33 (${s.nanodaPass}/${s.nanodaTotal}) + con-ron (${s.conRonPass}/${s.conRonTotal}) + con-leche (${s.conLechePass}/${s.conLecheTotal})`;
 
   const root = collapsible ? el('details', 'noeth-coanchor-box is-drawer') : el('section', 'soc-metal-lab noeth-coanchor-box');
 
@@ -233,7 +241,7 @@ export function buildNoetheronCoAnchorPanel({
       'span',
       'noeth-summary-title',
       s
-        ? `PROVER-INDEPENDENT QUORUM & 4 CO-ANCHORS · ${s.nanodaPass}/${s.nanodaTotal} ARENA · mm0-c + CakeML + Ethos + Carcara`
+        ? `PROVER-INDEPENDENT QUORUM & 4 CO-ANCHORS · ${arena} · mm0-c + CakeML + Ethos + Carcara`
         : 'PROVER-INDEPENDENT QUORUM & 4 CO-ANCHORS · CERTIFICATE COULD NOT BE READ'
     );
     const pill = el('span', 'badge c-pure', 'NOETHERON.WASM 8.19 KB');
@@ -271,8 +279,6 @@ export function buildNoetheronCoAnchorPanel({
         vk.buildMatrixTiles({
           title: '4 NON-LEAN PROVER-INDEPENDENT CO-ANCHORS (QUORUM)',
           icon: 'quorum',
-          badge: `${s.nanodaPass}/${s.nanodaTotal} ARENA`,
-          badgeCls: 'c-pure',
           tiles: [
             { code: 'mm0-c', icon: 'audit', label: `${s.mm0Count}/${s.mm0Total} · ${s.mm0Ms}ms`, tone: 'pure', title: 'CC0 819-LOC C verifier.c (mm0-c -DBARE)' },
             { code: 'cake_lpr', icon: 'audit', label: `${s.cakeCount}/${s.cakeTotal} · ${s.cakeMs}ms`, tone: 'pure', title: 'HOL4/CakeML verified LRAT checker' },
@@ -289,8 +295,8 @@ export function buildNoetheronCoAnchorPanel({
   const cards = [
     {
       label: 'TRIPLE-CHECKER ARENA',
-      val: `${s.nanodaPass}/${s.nanodaTotal} QUORUM`,
-      meta: `nanoda_lib 0.4.33 + con-ron + con-leche · ${s.advisories}/7 advisories closed · in-toto v1.2 (${s.subjects} SHA-256 subjects)`,
+      val: '3 CHECKERS',
+      meta: `${arena} · ${s.advisories}/7 advisories closed · in-toto v1.2 (${s.subjects} SHA-256 subjects)`,
       cls: 'is-e1',
     },
     {

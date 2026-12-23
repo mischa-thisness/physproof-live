@@ -6107,8 +6107,6 @@ test('v0.18.56 significant-session live-feed DISPATCH destination links (#journa
   assert.equal(manifestDoc.predicateType, 'https://slsa.dev/provenance/v1');
   assert.equal(manifestDoc.predicate.epistemic.closures.total, 127);
   assert.equal(manifestDoc.predicate.epistemic.security_advisories.length, 7);
-  assert.equal(manifestDoc.predicate.epistemic.arena_quorum.con_ron_verified.pass, 121);
-  assert.equal(manifestDoc.predicate.epistemic.arena_quorum.con_leche_verified.pass, 116);
   const bsdMs = milestonesDoc.milestones.find((m) => m.id === 'bsd-w01-soundness-zeta-cic0');
   assert.ok(bsdMs && bsdMs.adversarial_audit_catches.length >= 4 && Array.isArray(bsdMs.links) && bsdMs.links.length >= 5);
   const znd102Ms = milestonesDoc.milestones.find((m) => m.id === 'zero-native-decide-102-wasm');

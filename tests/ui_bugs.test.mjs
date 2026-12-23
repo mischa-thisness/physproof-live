@@ -391,23 +391,31 @@ test('certificate panel in Chrome: #verify and #soc show the live certificate, a
     await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/#${view}` });
     return panelIn(view);
   };
-  const arena = (text) => text.match(/ARENA(\d+\/\d+) QUORUM/)?.[1];
+  /** Gives each checker another result and returns what the panel has to say then. */
+  const setResults = (n) => {
+    const results = { nanoda_lib_hardened: [n, n], con_ron_verified: [n - 1, n], con_leche_verified: [n - 3, n - 2] };
+    for (const [checker, [pass, total]] of Object.entries(results)) certificate.predicate.epistemic.arena_quorum[checker] = { pass, total };
+    return `nanoda_lib 0.4.33 (${n}/${n}) + con-ron (${n - 1}/${n}) + con-leche (${n - 3}/${n - 2})`;
+  };
 
-  for (const [view, proofs] of [['verify', 9998], ['soc', 9999]]) {
-    // As after a sync: the live file has a new number of proofs. The second time, the browser still holds the previous file.
-    certificate.predicate.epistemic.arena_quorum.nanoda_lib_hardened = { pass: proofs, total: proofs };
-    assert.equal(arena(await open(view)), `${proofs}/${proofs}`, `#${view}: the number in the live certificate`);
+  // #verify also names the results in the title, because its panel is closed at first.
+  let results;
+  for (const [view, times, proofs] of [['verify', 2, 9980], ['soc', 1, 9990]]) {
+    // As after a sync: the live file has new results. The second time, the browser still holds the previous file.
+    results = setResults(proofs);
+    const parts = (await open(view)).split(results);
+    assert.equal(parts.length - 1, times, `#${view}: each checker with its own result from the live certificate`);
+    assert.doesNotMatch(parts.join(''), /99\d\d/, `#${view}: no result stands for all three`);
   }
 
   delete live['/epistemic-manifest.json'];
   for (const [view, times] of [['verify', 2], ['soc', 1]]) {
     const text = await open(view);
-    // #verify also says it in the title, because its panel is closed at first.
     assert.equal(text.match(/certificate could not be read/gi)?.length, times, `#${view}: says that there is no certificate`);
     assert.doesNotMatch(text, /\d+\/\d+/, `#${view}: shows no figures without one`);
   }
   // Once the file is back, the other view gets it without a page reload.
   live['/epistemic-manifest.json'] = certificate;
   await cdp.evalJs(`location.hash = '#verify'`);
-  assert.equal(arena(await panelIn('verify')), '9999/9999', 'a failed load is not kept');
+  assert.ok((await panelIn('verify')).includes(results), 'a failed load is not kept');
 });

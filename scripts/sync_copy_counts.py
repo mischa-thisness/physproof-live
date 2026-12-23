@@ -6,6 +6,7 @@ Canonical sources of truth:
   - package.json                  -> release version
   - public/data/meta.json         -> Lean 4 toolchain & semver
   - public/data/proofs.json       -> nanoda_lib proof closure counts (total, PhysProof, system, zero_axioms) & hensen2015_e4
+  - public/data/epistemic_manifest.json -> how many proofs each checker accepted (nanoda_lib, con-ron, con-leche)
   - public/data/lab.json          -> hensen2015_e4 decls_checked
   - public/data/lab-omnibus.json  -> predictions, refutations, bands
   - public/data/citation-lock.json-> locked scientific citations (total, verified, manual, banned_control)
@@ -147,6 +148,15 @@ def load_truth(root: pathlib.Path) -> dict:
     }
 
 
+def checker_rules(root: pathlib.Path) -> list[tuple[str, str]]:
+    """Rules that put each checker's own result next to its name. The number of proofs can't stand in for it:
+    a checker may not have run on the newest ones yet, or may not have accepted all of them."""
+    cert = json.loads(read_text(root, "public/data/epistemic_manifest.json"))
+    arena = cert["predicate"]["epistemic"]["arena_quorum"]
+    keys = {"nanoda_lib": "nanoda_lib_hardened", "con-ron": "con_ron_verified", "con-leche": "con_leche_verified"}
+    return [(rf"`\d+/\d+` `{name}`", f"`{arena[key]['pass']}/{arena[key]['total']}` `{name}`") for name, key in keys.items()]
+
+
 def render_counts_json(t: dict) -> str:
     return json.dumps(t, indent=2, ensure_ascii=False) + "\n"
 
@@ -187,8 +197,6 @@ HISTORY_LINE_ALLOWLIST: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("public/engine_ui.js", re.compile(r"v4\.36->v4\.37\.0")),
     # Historical retired v4.32.2 lean-quantum-info fork explainer
     ("public/trust_explainers.js", re.compile(r"retired v4\.32\.2 fork")),
-    # Historical con-ron co-anchor receipt count where con-ron quorum was audited at 121/121
-    ("public/llms.txt", re.compile(r"121/121`?\s*`?con-ron`?")),
     # Historical Wave-1 79-closure axiom archaeology baseline study
     ("crates/physproof-tips/src/catalog.rs", re.compile(r"79-closure Wave-1 baseline")),
     ("public/lab_silicon.js", re.compile(r"(?:79-closure|79-CLOSURE|59/79 closures)")),
@@ -445,8 +453,9 @@ def run(root: pathlib.Path, do_write: bool) -> int:
         "public/llms.txt",
         [
             (r"\(`v0\.\d+\.\d+`,", f"(`v{t['version']}`,"),
-            (r"`\d+` proofs: `\d+` `PhysProof` \+ `\d+` `physproof-system`, `\d+/\d+` `nanoda_lib`",
-             f"`{n}` proofs: `{pp}` `PhysProof` + `{sys_n}` `physproof-system`, `{n}/{n}` `nanoda_lib`"),
+            (r"`\d+` proofs: `\d+` `PhysProof` \+ `\d+` `physproof-system`",
+             f"`{n}` proofs: `{pp}` `PhysProof` + `{sys_n}` `physproof-system`"),
+            *checker_rules(root),
             (r"all \d+ `nanoda_lib` kernel proofs", f"all {n} `nanoda_lib` kernel proofs"),
             (r"`VERIFY KERNEL` drawer \(`\d+` proofs\)", f"`VERIFY KERNEL` drawer (`{n}` proofs)"),
             (r"`\d+` indexed docs", f"`{docs_n}` indexed docs"),
@@ -471,15 +480,16 @@ def run(root: pathlib.Path, do_write: bool) -> int:
             (r"\(https://physproof\.thisness\.us/citation-lock\.json\) \(`\d+` citations\)",
              f"(https://physproof.thisness.us/citation-lock.json) (`{cits}` citations)"),
             (r"all `PP-XXXX` tags, `\d+` proofs,", f"all `PP-XXXX` tags, `{n}` proofs,"),
-            (r"verifying \*\*\d+\*\* `lean4export v3\.1\.0` NDJSON closures \(\*\*`\d+`\*\* `PhysProof` \+ \*\*`\d+`\*\* `physproof-system`, `\d+/\d+` `nanoda_lib`",
-             f"verifying **{n}** `lean4export v3.1.0` NDJSON closures (**`{pp}`** `PhysProof` + **`{sys_n}`** `physproof-system`, `{n}/{n}` `nanoda_lib`"),
+            (r"verifying \*\*\d+\*\* `lean4export v3\.1\.0` NDJSON closures \(\*\*`\d+`\*\* `PhysProof` \+ \*\*`\d+`\*\* `physproof-system`",
+             f"verifying **{n}** `lean4export v3.1.0` NDJSON closures (**`{pp}`** `PhysProof` + **`{sys_n}`** `physproof-system`"),
+            *checker_rules(root),
             (r"\*\*`v0\.\d+\.\d+`\*\*", f"**`v{t['version']}`**"),
             (r"\(`v0\.\d+\.\d+`\)", f"(`v{t['version']}`)"),
             (r"`VERIFY KERNEL` drawer \(`\d+` proofs\)", f"`VERIFY KERNEL` drawer (`{n}` proofs)"),
             (r"`\d+` indexed docs", f"`{docs_n}` indexed docs"),
             (r"indexing \*\*`\d+` docs\*\*", f"indexing **`{docs_n}` docs**"),
-            (r"fetching \*\*\d+\*\* real `lean4export v3\.1\.0` proof closures \(\*\*`\d+`\*\* `PhysProof` \+ \*\*`\d+`\*\* `physproof-system`, `\d+/\d+` `nanoda_lib`",
-             f"fetching **{n}** real `lean4export v3.1.0` proof closures (**`{pp}`** `PhysProof` + **`{sys_n}`** `physproof-system`, `{n}/{n}` `nanoda_lib`"),
+            (r"fetching \*\*\d+\*\* real `lean4export v3\.1\.0` proof closures \(\*\*`\d+`\*\* `PhysProof` \+ \*\*`\d+`\*\* `physproof-system`",
+             f"fetching **{n}** real `lean4export v3.1.0` proof closures (**`{pp}`** `PhysProof` + **`{sys_n}`** `physproof-system`"),
             (r"download any of the \d+ exported proof files", f"download any of the {n} exported proof files"),
             (r", `\d+` `nanoda_lib` closures\) \| Lean `v4\.\d+\.\d+` \+ Mathlib",
              f", `{pp}` `nanoda_lib` closures) | Lean `v{lean_ver}` + Mathlib"),

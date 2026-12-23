@@ -2738,11 +2738,9 @@ def main() -> None:
         except Exception:
             pass
 
-    arena_data: dict[str, Any] = {
-        "nanoda_lib_hardened": prev_arena.get("nanoda_lib_hardened") if isinstance(prev_arena.get("nanoda_lib_hardened"), dict) else {"version": "0.4.33", "preflight_guards": ["#17202", "#94", "#95", "#96", "#100", "#101", "#102"], "pass": len(proofs_list), "total": len(proofs_list)},
-        "con_ron_verified": prev_arena.get("con_ron_verified") if isinstance(prev_arena.get("con_ron_verified"), dict) else {"pass": len(proofs_list), "total": len(proofs_list)},
-        "con_leche_verified": prev_arena.get("con_leche_verified") if isinstance(prev_arena.get("con_leche_verified"), dict) else {"status": "configured"},
-    }
+    # A checker's result comes from a run: the recorded one, or the one in --arena-report. Without either it has none.
+    arena_keys = ("nanoda_lib_hardened", "con_ron_verified", "con_leche_verified")
+    arena_data: dict[str, Any] = {k: prev_arena[k] for k in arena_keys if isinstance(prev_arena.get(k), dict)}
     if args.arena_report and Path(args.arena_report).is_file():
         try:
             ar_path = Path(args.arena_report)
@@ -2750,7 +2748,7 @@ def main() -> None:
             ar_sha = _file_sha256(ar_path)
             if isinstance(arena_override, dict):
                 if "con_ron_verified" in arena_override or "con_leche_verified" in arena_override:
-                    for k in ("nanoda_lib_hardened", "con_ron_verified", "con_leche_verified"):
+                    for k in arena_keys:
                         if isinstance(arena_override.get(k), dict):
                             arena_data[k] = arena_override[k]
                 elif arena_override.get("checker"):

@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed (Results of All Three Proof Checkers)
+- **Each Checker Has Its Own Result for All `127` Proofs (`public/data/epistemic_manifest.json`, `public/noetheron_ui.js`, `README.md`, `public/llms.txt`, `scripts/sync_copy_counts.py`, `scripts/extract_physproof.py`, `tests/single_source_counts.test.mjs`, `tests/ui_bugs.test.mjs`, `tests/wasm_and_worker.test.mjs` — 2026-12-22):**
+  - The certificate had results of `con-ron` for `121` proofs and of `con-leche` for `116`, but the panel in `#verify` and `#soc` showed `nanoda_lib`'s `127/127` as the number of all three. `README.md` gave it to `con-ron` as well.
+  - `con-ron` and `con-leche` have now checked all `127` files the site serves, with `--verified`. Both accepted every file in two runs, and rejected `37` forged copies.
+  - The panel, `README.md` and `llms.txt` name each checker with its own number. The script that fills in the two texts takes it from the certificate instead of the number of proofs.
+  - A new test fails while any checker has not accepted every published proof, for example after proof `128` is added. The extractor no longer writes a full result for `nanoda_lib` and `con-ron` when none is on record.
+
 ### Fixed (Certificate Panel Without a Certificate)
 - **The Panel Says So Instead of Showing Built-In Numbers (`public/noetheron_ui.js`, `public/metal_soc.css`, `tests/noetheron_wasm.test.mjs`, `tests/ui_bugs.test.mjs` — 2026-12-22):**
   - Without a certificate, the panel in `#verify` and `#soc` showed numbers written into the code, such as `121/121 QUORUM` and `40/40 MUTANTS`, as if it had just read them. It filled in single missing figures the same way, and would have shown three counts as `7`, `3` and `2` even if they had really been `0`.

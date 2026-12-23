@@ -40,6 +40,18 @@ test('Package 4: public/data/counts.json and public/counts_generated.js match li
   assert.ok(!html.includes('counts_generated.js'), 'counts_generated.js must remain +0 B cold boot');
 });
 
+test('Each of the three proof checkers has accepted every published proof', () => {
+  const read = (file) => JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data', file), 'utf8'));
+  const published = read('proofs.json').proofs.length;
+  const { arena_quorum } = read('epistemic_manifest.json').predicate.epistemic;
+  for (const checker of ['nanoda_lib_hardened', 'con_ron_verified', 'con_leche_verified']) {
+    const { pass, total } = arena_quorum[checker];
+    assert.deepEqual({ pass, total }, { pass: published, total: published },
+      `${checker} accepted ${pass} of ${total} proofs, but ${published} are published. Run it on all of them and record the result with ` +
+      'extract_physproof.py --arena-report. If it does not accept one, README.md, public/agent-prompt.txt and src/agent_interop.ts must stop saying that it accepts all.');
+  }
+});
+
 test('Package 4: sync_copy_counts.py --check passes on synced tree and fails if one number is hand-edited', () => {
   const okOut = execFileSync(PY_BIN, [path.join(ROOT, 'scripts/sync_copy_counts.py'), '--check'], {
     cwd: ROOT,
@@ -76,6 +88,7 @@ test('Package 4: sync_copy_counts.py --check passes on synced tree and fails if 
       'public/data/lab-quest.json',
       'public/data/lab-omnibus.json',
       'public/data/citation-lock.json',
+      'public/data/epistemic_manifest.json',
       'crates/physproof-tips/src/catalog.rs',
     ]) {
       copyRel(rel);
@@ -107,6 +120,19 @@ test('Package 4: sync_copy_counts.py --check passes on synced tree and fails if 
       failRes.stdout.includes('public/index.html'),
       `Expected failure output to name public/index.html, got: ${failRes.stdout}`
     );
+
+    // A checker that accepted one proof less than the others: the texts say so, and only about this one.
+    const certPath = path.join(tmpDir, 'public/data/epistemic_manifest.json');
+    const cert = JSON.parse(fs.readFileSync(certPath, 'utf8'));
+    const all = COUNTS.proofs_total;
+    cert.predicate.epistemic.arena_quorum.con_ron_verified.pass = all - 1;
+    fs.writeFileSync(certPath, JSON.stringify(cert));
+    execFileSync(PY_BIN, [path.join(ROOT, 'scripts/sync_copy_counts.py'), '--write', '--root', tmpDir]);
+    for (const rel of ['README.md', 'public/llms.txt']) {
+      const text = fs.readFileSync(path.join(tmpDir, rel), 'utf8');
+      const shown = new Set([...text.matchAll(/`(\d+\/\d+)` `(nanoda_lib|con-ron|con-leche)`/g)].map(([, result, name]) => `${name} ${result}`));
+      assert.deepEqual([...shown], [`nanoda_lib ${all}/${all}`, `con-ron ${all - 1}/${all}`, `con-leche ${all}/${all}`], rel);
+    }
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }

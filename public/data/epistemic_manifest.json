@@ -186,33 +186,35 @@
           "elapsed_s": 114.47
         },
         "con_ron_verified": {
-          "checker": "con-ron --verified",
-          "pass": 121,
-          "total": 121,
+          "checker": "con-ron --verified --jobs=2",
+          "pass": 127,
+          "total": 127,
           "declined": 0,
           "rejected_or_err": 0,
-          "elapsed_s": 19.31
+          "elapsed_s": 44.98
         },
         "con_leche_verified": {
           "checker": "con-leche --verified --jobs=2",
-          "pass": 116,
-          "total": 116,
+          "pass": 127,
+          "total": 127,
           "declined": 0,
           "rejected_or_err": 0,
-          "elapsed_s": 65.92,
+          "elapsed_s": 60.65,
           "heaviest_plane2_ms": {
-            "neural_duffing_whole_tree": 23334.8,
-            "random_sat_threshold": 9917.4,
-            "rellich_lp_extend_norm": 9716.1,
-            "bkt_superfluid_nontrivial": 8232.7,
-            "scale_conformal_4d": 7230.7,
-            "bkt_rg_hyperbola": 7066.6
+            "rellich_lp_extend_norm": 8205.5,
+            "random_sat_threshold": 7944.5,
+            "bkt_superfluid_nontrivial": 7571.6,
+            "scale_conformal_4d": 5560.5,
+            "kerr_cauchy_scc": 5516.4,
+            "pi_tmd_defeat": 5440.3
           },
           "plane1_sample_ms": {
-            "c4_cosmology_ldlt_e35": 64.8,
-            "cmos0_soc014_bundle": 72.0,
-            "nist_19_45_e4": 276.8,
-            "stage0_lrat_rv64_cic0": 706.1
+            "wave3_unstable_ctrl_cic0": 22248.5,
+            "neural_duffing_whole_tree": 13668.6,
+            "c4_cosmology_ldlt_e35": 51.9,
+            "cmos0_soc014_bundle": 52.0,
+            "nist_19_45_e4": 311.5,
+            "stage0_lrat_rv64_cic0": 505.6
           }
         }
       },
