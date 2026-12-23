@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed (`v0.19.38` — Module Pages Say What ProbeDegenerate Found)
+- **New Asset Version (`package.json`, `src/worker.ts`, `src/agent_interop.ts` — 2026-12-23):** `ASSET_REV` is `0.19.38` (`/__edge_root_v172`), so returning visitors load the changed `dossier_ui.js` and `tips.wasm` at once.
+
 ### Fixed (Module Pages Say What ProbeDegenerate Found)
 - **Findings Instead of `undefined` (`public/dossier_ui.js`, `tests/ui_bugs.test.mjs` — 2026-12-23):** On 13 module pages, a red box names statements that are weaker than they look. Since 2026-12-06 it said `[undefined]` after each name, because the page read a field that Lean's records never had. Now it says what Lean found: a tactic such as `simp` proves the statement at once, the statement says nothing (vacuous), or it never uses an argument such as `_os`.
   - A statement with several findings shows all of them. If its record has none, the box says "reason not recorded".
