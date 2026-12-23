@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed (Hardware Wording)
+- **Models, Not Silicon (`README.md` — 2026-12-23):** three sentences called the simulated chip and operating system verified, actual or signed-off silicon. They now say that the proofs are about models, that no proof ties the simulator to the Lean model, and that the SKY130A demo layout has not been fabricated.
+
 ### Added (`v0.19.31` — Live Feed `DISPATCH` Filter for Major Discoveries, Milestones & Journal Significance)
 - **Live Feed `DISPATCH` Filter Chip, `log.wasm` `SUB_DISPATCH` Subtype & Server-Side O(log N) Forever Index (`crates/physproof-log/src/lib.rs`, `public/log.wasm`, `src/live_trace_room.ts`, `src/agent_interop.ts`, `public/webmcp.js`, `public/index.html`, `public/journal.js`, `public/live_gap_sync.js`, `public/live_intel.css`, `public/live_search.js`, `public/live_ui.js`, `crates/physproof-tips/src/catalog.rs`, `public/tips.wasm`, `tests/live_dispatch_filter.test.mjs` — 2026-12-23):**
   - Added semantic subtype `SUB_DISPATCH = 12` to `log.wasm` (`filter_v2`, `subtype_counts`, non-noise preservation) and the purple compass **`DISPATCH`** chip (`data-lf-cat="dispatch"`, `+0 B` cold boot on `app.js`/`app.css`) alongside `AGENT`, `BUILD`, and `ISSUES` in `#live-filter-bar`, plus search operators `is:dispatch`, `is:milestone`, `is:major`, and `-is:dispatch`.
