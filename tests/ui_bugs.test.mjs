@@ -447,6 +447,7 @@ test('#engine and #soc in Chrome: every figure comes from the status files, or t
     if (typeof value === 'number') return value * 2 + 3;
     if (key === 'metric') return 'measured later';
     if (key === 'commit_sha_short') return 'abc1234';
+    if (key === 'date') return value.replace(/^\d+/, '2031');
     return /^\d+\/\d+$/.test(value) ? '31/37' : value;
   });
   const { axiom_audit: audit, theorem_to_silicon_chain: chain } = synced.soc;
@@ -472,7 +473,12 @@ test('#engine and #soc in Chrome: every figure comes from the status files, or t
         `${s.testCases} test cases`,
         `-${s.rule9ReductionPct}% Rule-9 probes`,
         `Blind ${s.heldoutBaseline} -> ${s.heldoutPruned}`,
-        `${s.sleanMedianMs} ms slean`,
+        `${s.sleanMedianMs} ms slean, ${s.cuConsumed} CU) · recorded ${s.bakeoffDay}`,
+        `Rule-9 Prune cut R4 probes ${s.rule9ReductionPct}% · recorded ${s.bakeoffDay}`,
+        `${s.wasmDelta} B Wasm delta, recorded ${s.wasmDay}`,
+        `Live Stock Lean ${s.canarySolved}, recorded ${s.canaryDay}`,
+        `${s.skeletonsToSystem} forge->sys CIC₀ seeds, recorded ${s.bridgeDay}`,
+        `${s.fastpathDecls} decls, ${s.fastpathAxioms} axioms), recorded ${s.fastpathDay}`,
         `${s.auditCatches} catches`,
         `Real Frontier ${s.frontierTotal}`,
       ],

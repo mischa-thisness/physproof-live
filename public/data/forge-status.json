@@ -3,10 +3,10 @@
   "repo": "mischa-thisness/physproof-forge",
   "layer": "Layer 6.5 (Zero-Trust Off-Kernel Synthesis & Gate-0 Anti-Goodhart Guards)",
   "license": "MIT",
-  "generated_at_utc": "2026-12-22T09:11:45Z",
-  "head_sha": "f19ab045b6954dc905c981d32e56d34c463848c7",
-  "head_sha_short": "f19ab045b695",
-  "head_commit_iso": "2026-12-22T01:01:49-08:00",
+  "generated_at_utc": "2026-12-23T07:38:54Z",
+  "head_sha": "b8390a094e4adb953f69e6f667df74d701e606e3",
+  "head_sha_short": "b8390a094e4a",
+  "head_commit_iso": "2026-12-22T23:26:40-08:00",
   "target_toolchain": "leanprover/lean4:v4.37.0",
   "kernel_authority": 0,
   "autonomous_rsi_default_enabled": false,
@@ -14,7 +14,7 @@
   "trust_contract": {
     "schema": "TRUST-SCHEMA-v1",
     "path": "TRUST.md",
-    "sha256": "352f32cbd3903b76434386dfe37cf84b4a2ce42363835dece4f65b1a1fd46370",
+    "sha256": "753242c0b8208d53df916ec3e123743b14755e27075032bbe2582b8a11b7e963",
     "ratchets": [
       {
         "key": "kernel_authority",
@@ -50,37 +50,38 @@
     "pins": {
       "pinned_sha": "99860bc06296ef032f6d18410fd7861c470bb977",
       "core_runtime": "Python >= 3.10 stdlib (0 third-party deps)",
-      "guard_mutants_killed": "147",
+      "guard_mutants_killed": "216",
       "planted_z233_transpose_mutant_rejected": "true",
-      "docs_count": "26",
+      "docs_count": "30",
       "duffing_certified_cells": "592"
     }
   },
   "counts": {
-    "guard_modules": 9,
-    "campaign_modules": 27,
-    "control_modules": 9,
+    "guard_modules": 11,
+    "campaign_modules": 29,
+    "control_modules": 14,
     "wave2_modules": 12,
-    "forge_modules": 11,
-    "test_files": 52,
-    "test_cases": 427,
-    "guard_mutants_defined": 147,
-    "guard_mutants_killed_pinned": 147,
-    "docs_count": 27
+    "forge_modules": 20,
+    "test_files": 60,
+    "test_cases": 595,
+    "guard_mutants_defined": 227,
+    "docs_count": 30
   },
   "sim_memory": {
     "forge_sim_schema": "physproof-forge-sim/v1",
     "system_sim_schema": "physproof-system-sim/v1",
+    "source_commits": {
+      "physproof-forge": "b8390a094e4adb953f69e6f667df74d701e606e3",
+      "physproof-system": "cd06218b31f0b0c9a04a5597fd7513f12f944077",
+      "PhysProof": "094ba5abb62bf64aae0a8dea4c42ebaadccbf41b"
+    },
     "kernel_authority": 0,
-    "guard_mutants_killed": 147,
     "model_floor": "Gemini Neon",
-    "default_model": "Gemini Neon (High)",
+    "default_model": "Gemini Neon (XHigh)",
     "helium_exception": "corpus_module_swarm (>= 50 modules)",
     "sub_neon_open_weights_disabled": true,
     "rule9_prune_ready": true,
     "latest_bakeoff": {
-      "receipt_doc": "forge:docs/research/2026-12-21_crsi_sim_bakeoff_and_cross_isa_receipt.md",
-      "date_utc": "2026-12-21",
       "compute_pool": "U1",
       "evolve_baseline": "2/12",
       "evolve_rule9_pruned": "12/12",
@@ -93,7 +94,26 @@
       "stock_lean_false_greens": 0,
       "cu_consumed": 0.00967,
       "sim_ledger_sha256": "08ea04bb2a5f571ceb014276b187f96ecb0375d0d9b46c6a91c0e8e1fd13e2e8",
-      "trust_tier": "class_c_empirical_unverified_by_kernel"
+      "trust_tier": "class_c_empirical_unverified_by_kernel",
+      "recorded": {
+        "date": "2026-12-21",
+        "receipt": "docs/research/2026-12-21_crsi_sim_bakeoff_and_cross_isa_receipt.md",
+        "fields": [
+          "compute_pool",
+          "evolve_baseline",
+          "evolve_rule9_pruned",
+          "heldout_baseline",
+          "heldout_rule9_pruned",
+          "heldout_delta",
+          "rule9_probe_reduction_pct",
+          "slean_median_ms",
+          "slean_peak_rss_mib",
+          "stock_lean_false_greens",
+          "cu_consumed",
+          "sim_ledger_sha256",
+          "trust_tier"
+        ]
+      }
     },
     "cross_isa_transfer": {
       "source_isa": "RV64IM",
@@ -107,40 +127,64 @@
       "repair_churn_cap": 0.4,
       "mutant_retention": "23/23",
       "pqc_mutants_killed": "5/5",
+      "transferred_ledger_sha256": "df7139d300132a245b7b6d4eb999ce7654015b23ee0b8028a7bc784d260d0858",
       "wasm_bytes_delta": 0,
-      "transferred_ledger_sha256": "df7139d300132a245b7b6d4eb999ce7654015b23ee0b8028a7bc784d260d0858"
+      "recorded": {
+        "date": "2026-12-21",
+        "receipt": "docs/research/2026-12-21_crsi_sim_bakeoff_and_cross_isa_receipt.md",
+        "fields": [
+          "wasm_bytes_delta"
+        ]
+      }
     },
     "wave3_upgrades": {
-      "receipt_doc": "forge:docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md",
+      "cu_consumed": 0.01565,
+      "recorded": {
+        "date": "2026-12-21",
+        "receipt": "docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md",
+        "fields": [
+          "cu_consumed"
+        ]
+      },
       "audit_distiller": {
         "schema": "physproof-audit-distiller/v1",
-        "distilled_count": 90,
-        "covered_count": 29,
-        "open_gap_count": 61,
-        "sim_ledger_sha256": "05e899fdcc74ebac380792f33ef0178d21a63402479ac82efafe5b26ee717eb2"
+        "distilled_count": 113,
+        "covered_count": 35,
+        "open_gap_count": 78
       },
       "frontier_burndown": {
         "schema": "physproof-frontier-burndown-sim/v1",
         "protected_permanent_count": 12,
         "excluded_protected_sorry_hits": 32,
         "open_sorry_count": 8,
-        "live_axiom_count": 72,
-        "total_frontier_count": 80,
-        "evolve_count": 40,
-        "held_out_count": 40,
-        "sim_ledger_sha256": "1956003855c834ce505e9d675563be463389c6483599260a9017f246c02c6016"
+        "live_axiom_count": 67,
+        "total_frontier_count": 75,
+        "evolve_count": 38,
+        "held_out_count": 37
       },
       "sim_bridge": {
         "schema": "physproof-sim-skeleton-bridge/v1",
         "system_to_forge_skeletons": 4,
-        "forge_to_system_skeletons": 2
+        "forge_to_system_skeletons": 2,
+        "recorded": {
+          "date": "2026-12-21",
+          "receipt": "docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md",
+          "fields": [
+            "forge_to_system_skeletons"
+          ]
+        }
       },
       "alpha_blindness_canary": {
         "schema": "physproof-alpha-blindness-canary/v1",
         "structural_parity": "12/12",
         "live_alpha_solved": "8/12 (4/7 CIC_0 + 4/5 standard)",
-        "subtractive_lock_armed": true,
-        "cu_consumed": 0.01565
+        "recorded": {
+          "date": "2026-12-21",
+          "receipt": "docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md",
+          "fields": [
+            "live_alpha_solved"
+          ]
+        }
       },
       "nanoda_fastpath": {
         "schema": "physproof-nanoda-fastpath/v1",
@@ -150,9 +194,23 @@
         "wasm_elapsed_ms": 29.61,
         "axioms": [],
         "verify_ready": true,
-        "kernel_statement_and_type_cone_sha256": "3e0f0e9b4234b80e358fe8cd466be63f4e0c3346cbd288c6594c33db0feb8049"
+        "kernel_statement_and_type_cone_sha256": "3e0f0e9b4234b80e358fe8cd466be63f4e0c3346cbd288c6594c33db0feb8049",
+        "recorded": {
+          "date": "2026-12-21",
+          "receipt": "docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md",
+          "fields": [
+            "decl",
+            "decls_checked",
+            "gz_bytes",
+            "wasm_elapsed_ms",
+            "axioms",
+            "verify_ready",
+            "kernel_statement_and_type_cone_sha256"
+          ]
+        }
       }
-    }
+    },
+    "guard_mutants_killed": 227
   },
   "guards": [
     {
@@ -164,14 +222,26 @@
     {
       "path": "guards/guard_mutation.py",
       "name": "guard_mutation",
-      "loc": 1649,
+      "loc": 2385,
       "summary": ""
+    },
+    {
+      "path": "guards/kernel_primitives.py",
+      "name": "kernel_primitives",
+      "loc": 612,
+      "summary": ""
+    },
+    {
+      "path": "guards/magic_farkas_guard.py",
+      "name": "magic_farkas_guard",
+      "loc": 163,
+      "summary": "Fail-closed guard for quantum magic-state Farkas polytope certificates (`KERNEL_AUTHORITY == 0`)."
     },
     {
       "path": "guards/model_policy.py",
       "name": "model_policy",
-      "loc": 280,
-      "summary": "Constitutional Model-Floor Policy Gate (`guards.model_policy`)."
+      "loc": 324,
+      "summary": ""
     },
     {
       "path": "guards/ndjson_pin.py",
@@ -214,7 +284,7 @@
     {
       "path": "campaigns/axiom_burndown_sim.py",
       "name": "axiom_burndown_sim",
-      "loc": 415,
+      "loc": 419,
       "summary": "Real-Corpus Frontier Axiom & Non-Permanent `sorry` Burndown CRSI Harness (`Proposal #2`)."
     },
     {
@@ -278,6 +348,12 @@
       "summary": ""
     },
     {
+      "path": "campaigns/magic_polytope_cert.py",
+      "name": "magic_polytope_cert",
+      "loc": 855,
+      "summary": "Quantum Magic-State Polytope Farkas LP & Pure-CIC_0 Dual-Wasm Certificate Generator."
+    },
+    {
       "path": "campaigns/mdl596_kraft_canary.py",
       "name": "mdl596_kraft_canary",
       "loc": 664,
@@ -320,6 +396,12 @@
       "summary": "Wave 2 Heavy Multi-Pool GPU Marathon for #lab/sweep (U3 CROWN-BaB + U1 MDL-596 + U2 5M-MC C3a)."
     },
     {
+      "path": "campaigns/physproof_bench_arena.py",
+      "name": "physproof_bench_arena",
+      "loc": 2220,
+      "summary": ""
+    },
+    {
       "path": "campaigns/pple_fixtures.py",
       "name": "pple_fixtures",
       "loc": 405,
@@ -334,7 +416,7 @@
     {
       "path": "campaigns/purity_graduation_worker.py",
       "name": "purity_graduation_worker",
-      "loc": 2160,
+      "loc": 2247,
       "summary": ""
     },
     {
@@ -358,7 +440,7 @@
     {
       "path": "campaigns/tri_ultra_swarm_runner.py",
       "name": "tri_ultra_swarm_runner",
-      "loc": 1117,
+      "loc": 1119,
       "summary": ""
     },
     {
@@ -390,7 +472,7 @@
     {
       "path": "control/clf_cbf_crown_nd.py",
       "name": "clf_cbf_crown_nd",
-      "loc": 2177,
+      "loc": 2236,
       "summary": ""
     },
     {
@@ -398,6 +480,36 @@
       "name": "emit_lean_shards",
       "loc": 470,
       "summary": "Emit balanced pure-Lean shards and Canvas2D replay JSON from a synthesized duffing_cert.json."
+    },
+    {
+      "path": "control/lifted_certificate.py",
+      "name": "lifted_certificate",
+      "loc": 555,
+      "summary": ""
+    },
+    {
+      "path": "control/lifted_sdp.py",
+      "name": "lifted_sdp",
+      "loc": 301,
+      "summary": "A small semidefinite solver for certificate search (standard library only, never trusted)."
+    },
+    {
+      "path": "control/lifted_search.py",
+      "name": "lifted_search",
+      "loc": 350,
+      "summary": "Numerical search for lifted certificates (standard library only, never trusted)."
+    },
+    {
+      "path": "control/lifted_systems.py",
+      "name": "lifted_systems",
+      "loc": 309,
+      "summary": "The Forge's closed loops written as lifted circuits (exact, standard library only)."
+    },
+    {
+      "path": "control/lifted_train.py",
+      "name": "lifted_train",
+      "loc": 293,
+      "summary": ""
     },
     {
       "path": "control/polytope_crown_6d.py",
@@ -524,6 +636,60 @@
       "summary": "Noetheron `.bdag` v0.1 binary exporter & Plane-2 `(H_sig, H_cert)` cone pruner."
     },
     {
+      "path": "forge/cic0/core.py",
+      "name": "core",
+      "loc": 973,
+      "summary": "Terms, reduction and conversion for the axiom-free fragment of Lean's type theory."
+    },
+    {
+      "path": "forge/cic0/elab.py",
+      "name": "elab",
+      "loc": 694,
+      "summary": "Elaborator: turns parsed theory files into core terms, filling in implicit arguments."
+    },
+    {
+      "path": "forge/cic0/export.py",
+      "name": "export",
+      "loc": 206,
+      "summary": "Write declarations as ``lean4export 3.1.0`` NDJSON, the input format of external Lean kernels."
+    },
+    {
+      "path": "forge/cic0/importer.py",
+      "name": "importer",
+      "loc": 167,
+      "summary": "Read a ``lean4export`` closure back into the Python type checker."
+    },
+    {
+      "path": "forge/cic0/inductive.py",
+      "name": "inductive",
+      "loc": 137,
+      "summary": "Inductive types: constructors in, recursor and computation rules out."
+    },
+    {
+      "path": "forge/cic0/ring.py",
+      "name": "ring",
+      "loc": 214,
+      "summary": "The ``ring`` tactic: proves identities in commutative (semi)rings by normalising both sides."
+    },
+    {
+      "path": "forge/cic0/syntax.py",
+      "name": "syntax",
+      "loc": 353,
+      "summary": "Parser for the theory files: a small Lean-like language."
+    },
+    {
+      "path": "forge/lean_check.py",
+      "name": "lean_check",
+      "loc": 214,
+      "summary": ""
+    },
+    {
+      "path": "forge/lifted_theory.py",
+      "name": "lifted_theory",
+      "loc": 292,
+      "summary": ""
+    },
+    {
       "path": "forge/metrology_edag.py",
       "name": "metrology_edag",
       "loc": 442,
@@ -538,8 +704,8 @@
     {
       "path": "forge/nanoda_fastpath.py",
       "name": "nanoda_fastpath",
-      "loc": 209,
-      "summary": "Auto-Export `ForgeSIM` Pure-`CIC_0` Winners Directly Through `nanoda_lib 0.4.33` (`#verify`-Ready)."
+      "loc": 319,
+      "summary": ""
     },
     {
       "path": "forge/prover_swarm.py",
@@ -582,6 +748,7 @@
     "docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md",
     "docs/research/2026-12-21_lab_sweep_wave1_wave2_gpu_marathon_receipt.md",
     "docs/research/2026-12-21_wave3_creative_lab_sweep_receipt.md",
+    "docs/research/2026-12-22_physproof_bench_arena_receipt.md",
     "docs/research/C3B_OPEN_ACCESS_AUDIT.md",
     "docs/research/DR-20261208-D203_wave2_physproof_forge_unified_physics.md",
     "docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md",
@@ -595,6 +762,8 @@
     "docs/research/lane1_phase2_6d_symplectic_quantum_receipt.md",
     "docs/research/lane2_phase2_fp64_class_smelli_and_v437_receipt.md",
     "docs/research/lane2_w2p2_fp64_receipt.md",
+    "docs/research/lifted_closed_loop_theorems_receipt.md",
+    "docs/research/live_closures_primitive_guard.md",
     "docs/research/metal_smt_silicon_fuzz_receipt.md",
     "docs/research/overnight_cegis_lyapunov_receipt.md",
     "docs/research/pqc_superopt_receipt.md",

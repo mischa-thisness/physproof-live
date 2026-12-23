@@ -140,14 +140,8 @@ test('Tier 1+2: 6 new MCP tools, upgraded tools (sweep, phase2, semanticEdges gr
   assert.equal(fgJ.result.structuredContent.sim_memory?.system_sim_schema, 'physproof-system-sim/v1');
   assert.equal(fgJ.result.structuredContent.sim_memory?.model_floor, 'Gemini Neon');
   assert.equal(fgJ.result.structuredContent.sim_memory?.rule9_prune_ready, true);
-  assert.equal(fgJ.result.structuredContent.sim_memory?.latest_bakeoff?.evolve_baseline, '2/12');
-  assert.equal(fgJ.result.structuredContent.sim_memory?.latest_bakeoff?.evolve_rule9_pruned, '12/12');
-  assert.equal(fgJ.result.structuredContent.sim_memory?.latest_bakeoff?.heldout_baseline, '1/12');
-  assert.equal(fgJ.result.structuredContent.sim_memory?.latest_bakeoff?.heldout_rule9_pruned, '8/12');
-  assert.equal(fgJ.result.structuredContent.sim_memory?.latest_bakeoff?.heldout_delta, '+7');
-  assert.equal(fgJ.result.structuredContent.sim_memory?.wave3_upgrades?.audit_distiller?.distilled_count, 90);
-  assert.equal(fgJ.result.structuredContent.sim_memory?.wave3_upgrades?.frontier_burndown?.total_frontier_count, 80);
-  assert.equal(fgJ.result.structuredContent.sim_memory?.wave3_upgrades?.nanoda_fastpath?.verify_ready, true);
+  const forgeFile = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/forge-status.json'), 'utf8'));
+  assert.deepEqual(fgJ.result.structuredContent.sim_memory, forgeFile.sim_memory, 'agents get the figures and marks of the file');
 
   // 4B. physproof_bench_status
   const { json: bnJ } = await callMcp(env, 'tools/call', { name: 'physproof_bench_status', arguments: { section: 'summary' } });

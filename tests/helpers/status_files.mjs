@@ -1,3 +1,7 @@
+/** The forge status file as it was until 22 December 2026: nothing in it says which figures are results of earlier runs. */
+export const withoutRecordMarks = (doc) =>
+  JSON.parse(JSON.stringify(doc, (key, value) => (key === 'recorded' ? undefined : value)));
+
 /**
  * A bare-metal status file as physproof-system writes it since it reports only what a run has checked: the results of
  * the large test runs are records with a date, and a gate can also be `fail` or `not_run`, with the reason beside it.

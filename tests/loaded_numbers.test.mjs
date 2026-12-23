@@ -10,7 +10,7 @@ import { summarizeMetalStatus } from '../public/metal_status.js';
 import { axiomBadge, conveyorStages, dieResultLines, equivalenceOf, mutantScore } from '../public/soc_ui.js';
 import { executeVerticalProofRay } from '../public/vertical_ray.js';
 import { SSR_HYDRATE_IDS, ssrInjectHeaderMetrics } from '../src/ssr_hydrate.ts';
-import { withDatedRecords } from './helpers/status_files.mjs';
+import { withDatedRecords, withoutRecordMarks } from './helpers/status_files.mjs';
 
 const PUB = path.resolve(import.meta.dirname, '..', 'public');
 const released = (name) => JSON.parse(fs.readFileSync(path.join(PUB, 'data', name), 'utf8'));
@@ -51,7 +51,8 @@ const numbersIn = (texts) => Object.values(texts).join('\n').match(/\d[\d,]*(\.\
 for (const [name, file, summarize, days] of [
   ['metal-status.json', released('metal-status.json'), summarizeMetalStatus, []],
   ['metal-status.json with dated records', withDatedRecords(released('metal-status.json')), summarizeMetalStatus, ['2031-12-17', '2031-12-18']],
-  ['forge-status.json', released('forge-status.json'), summarizeSimMemory, []],
+  ['forge-status.json', released('forge-status.json'), summarizeSimMemory, Array(5).fill('2031-12-21')],
+  ['forge-status.json without marks', withoutRecordMarks(released('forge-status.json')), summarizeSimMemory, []],
 ]) {
   test(`${name}: every figure comes from the file, or none is shown`, () => {
     assert.ok(summarize(file), 'the file has every figure');

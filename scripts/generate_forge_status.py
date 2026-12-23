@@ -1,38 +1,44 @@
 #!/usr/bin/env python3
 """Generate zero-PII `public/data/forge-status.json` from `mischa-thisness/physproof-forge`.
 
-Pure Python stdlib (zero third-party dependencies). Inspects TRUST.md ratchets & pins,
-pyproject.toml zero-dependency invariant, Gate-0 guard modules, campaign modules,
-control/wave2/forge modules, unit test inventory, and docs count.
+Pure Python stdlib (zero third-party dependencies). No figure is written in this script. Each one is
+
+- counted in the forge's files or by one of the forge's own programs, which also read `PhysProof`, `physproof-system`
+  and the milestones of this repository, or
+- read out of the report of an earlier run that can't be repeated here. The mark `recorded` next to such figures gives
+  the date and the path of the report, and the names of the fields.
+
+If a figure can't be found, the script stops and leaves the present file as it is. A run takes about a minute, most of
+it for the forge's mutation suite.
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
+import os
 import re
+import shutil
 import subprocess
+import sys
+import tomllib
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from presync_check import scratch_dir
+from sibling_repos import reference_checkout
+from status_sources import SourceMissing, proved_mutants, python_constant, read
+
 
 ROOT = Path(__file__).resolve().parent.parent
 
+BAKEOFF_REPORT = "docs/research/2026-12-21_crsi_sim_bakeoff_and_cross_isa_receipt.md"
+WAVE3_REPORT = "docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md"
 
-def _git_head(repo: Path) -> tuple[str, str]:
-    try:
-        sha = subprocess.check_output(
-            ["git", "-C", str(repo), "rev-parse", "HEAD"], text=True, stderr=subprocess.DEVNULL
-        ).strip()
-        iso = subprocess.check_output(
-            ["git", "-C", str(repo), "show", "-s", "--format=%cI", "HEAD"],
-            text=True,
-            stderr=subprocess.DEVNULL,
-        ).strip()
-        return sha, iso
-    except Exception:
-        return "", ""
+
+def _git(repo: Path, *args: str) -> str:
+    return subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True, text=True).stdout.strip()
 
 
 def _parse_md_table(block: str) -> list[list[str]]:
@@ -91,186 +97,170 @@ def _list_py_modules(repo: Path, subdir: str) -> list[dict[str, Any]]:
     return out
 
 
-def _build_sim_memory_summary(
-    forge_dir: Path,
-    pinned_mutants: int,
-    *,
-    bakeoff_receipt_path: Path | None = None,
-    cross_isa_receipt_path: Path | None = None,
-) -> dict[str, Any]:
-    sim_py = forge_dir / "forge" / "sim_ledger.py"
-    sim_src = sim_py.read_text(encoding="utf-8", errors="replace") if sim_py.is_file() else ""
-    m_schema = re.search(r'SCHEMA_VERSION\s*=\s*"([^"]+)"', sim_src)
-    forge_sim_schema = m_schema.group(1) if m_schema else "physproof-forge-sim/v1"
+def _report(repo: Path, *command: str | Path, file: Path | None = None, **env: str) -> dict[str, Any]:
+    """Run a program of a sibling repository and return its JSON report, which it prints or writes to `file`.
 
-    pol_py = forge_dir / "guards" / "model_policy.py"
-    pol_src = pol_py.read_text(encoding="utf-8", errors="replace") if pol_py.is_file() else ""
-    m_def = re.search(r'DEFAULT_PHYSPROOF_MODEL\s*=\s*"([^"]+)"', pol_src)
-    default_model = m_def.group(1) if m_def else "Gemini Neon (High)"
-    m_hmin = re.search(r"HELIUM_MIN_SWARM_MODULES\s*=\s*(\d+)", pol_src)
-    helium_min = int(m_hmin.group(1)) if m_hmin else 50
-    sub_neon_disabled = "SUB_NEON_OPEN_WEIGHTS_DISABLED = True" in pol_src or (
-        (forge_dir / "forge" / "prover_swarm.py").is_file()
-        and "SUB_NEON_OPEN_WEIGHTS_DISABLED = True"
-        in (forge_dir / "forge" / "prover_swarm.py").read_text(encoding="utf-8", errors="replace")
+    A program whose check fails reports that too, so only a missing report is an error."""
+    run = subprocess.run(
+        [sys.executable, *map(str, command)],
+        cwd=repo,
+        env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1", **env},
+        stdout=subprocess.PIPE,
+        text=True,
     )
-    rule9_ready = "RULE 9" in sim_src or "rule9" in sim_src.lower()
+    try:
+        return json.loads(read(file) if file else run.stdout)
+    except (SourceMissing, json.JSONDecodeError):
+        name = command[1] if command[0] == "-m" else command[0]
+        raise SourceMissing(f"{name} in {repo.name} gave no report (exit code {run.returncode})") from None
 
-    # Verified live Wave 2 empirical receipt summary (Class C off-kernel, kernel_authority == 0)
-    latest_bakeoff: dict[str, Any] = {
-        "receipt_doc": "forge:docs/research/2026-12-21_crsi_sim_bakeoff_and_cross_isa_receipt.md",
-        "date_utc": "2026-12-21",
-        "compute_pool": "U1",
-        "evolve_baseline": "2/12",
-        "evolve_rule9_pruned": "12/12",
-        "heldout_baseline": "1/12",
-        "heldout_rule9_pruned": "8/12",
-        "heldout_delta": "+7",
-        "rule9_probe_reduction_pct": 80.95,
-        "slean_median_ms": 9.21,
-        "slean_peak_rss_mib": 1506.71,
-        "stock_lean_false_greens": 0,
-        "cu_consumed": 0.00967,
-        "sim_ledger_sha256": "08ea04bb2a5f571ceb014276b187f96ecb0375d0d9b46c6a91c0e8e1fd13e2e8",
-        "trust_tier": "class_c_empirical_unverified_by_kernel",
-    }
-    if bakeoff_receipt_path and bakeoff_receipt_path.is_file():
-        bdoc = json.loads(bakeoff_receipt_path.read_text(encoding="utf-8"))
-        ep = bdoc.get("evolve_progression") or {}
-        ho = bdoc.get("blind_heldout_one_shot") or {}
-        st = bdoc.get("slean_telemetry") or {}
-        sm = bdoc.get("sim_memory") or {}
-        r0_e = ep.get("baseline_r0") or {}
-        r4_e = ep.get("round4_rule9_pruned") or {}
-        r0_h = ho.get("baseline_r0") or {}
-        r4_h = ho.get("round4_rule9_pruned_neon_xhigh") or {}
-        if r0_e and r4_e and r0_h and r4_h:
-            e0_ok = int(r0_e.get("passed_count", r0_e.get("stock_verified", 0)))
-            e0_tot = int(r0_e.get("total_targets", r0_e.get("total", 0)))
-            e4_ok = int(r4_e.get("passed_count", r4_e.get("stock_verified", 0)))
-            e4_tot = int(r4_e.get("total_targets", r4_e.get("total", 0)))
-            h0_ok = int(r0_h.get("passed_count", r0_h.get("stock_verified", 0)))
-            h0_tot = int(r0_h.get("total_targets", r0_h.get("total", 0)))
-            h4_ok = int(r4_h.get("passed_count", r4_h.get("stock_verified", 0)))
-            h4_tot = int(r4_h.get("total_targets", r4_h.get("total", 0)))
-            delta_h = h4_ok - h0_ok
-            latest_bakeoff.update({
-                "compute_pool": str(bdoc.get("compute_pool") or "U1"),
-                "evolve_baseline": f"{e0_ok}/{e0_tot}",
-                "evolve_rule9_pruned": f"{e4_ok}/{e4_tot}",
-                "heldout_baseline": f"{h0_ok}/{h0_tot}",
-                "heldout_rule9_pruned": f"{h4_ok}/{h4_tot}",
-                "heldout_delta": f"+{delta_h}" if delta_h >= 0 else str(delta_h),
-                "rule9_probe_reduction_pct": float(ep.get("rule9_probe_reduction_pct") or 0.0),
-                "slean_median_ms": float(st.get("median_ms") or 0.0),
-                "slean_peak_rss_mib": float(st.get("peak_rss_mib") or 0.0),
-                "stock_lean_false_greens": 0,
-                "cu_consumed": float(bdoc.get("cu_consumed_estimated") or 0.0),
-                "sim_ledger_sha256": str(sm.get("sim_ledger_sha256") or latest_bakeoff["sim_ledger_sha256"]),
-                "trust_tier": str(bdoc.get("trust_tier") or "class_c_empirical_unverified_by_kernel"),
-            })
 
-    cross_isa_transfer: dict[str, Any] = {
-        "source_isa": "RV64IM",
-        "target_isas": ["AArch64", "x86_64"],
-        "verified_kernels_total": 21,
-        "transfer_verified_kernels": 14,
-        "repair_churn_ratio": 0.1765,
-        "repair_churn_cap": 0.4,
-        "mutant_retention": "23/23",
-        "pqc_mutants_killed": "5/5",
-        "wasm_bytes_delta": 0,
-        "transferred_ledger_sha256": "df7139d300132a245b7b6d4eb999ce7654015b23ee0b8028a7bc784d260d0858",
-    }
-    if cross_isa_receipt_path and cross_isa_receipt_path.is_file():
-        cdoc = json.loads(cross_isa_receipt_path.read_text(encoding="utf-8"))
-        tr = cdoc.get("system_sim_transfer") or {}
-        gate = tr.get("repair_churn_gate") or {}
-        if tr and gate:
-            tot_m = int(gate.get("rtl_total", 0)) + int(gate.get("cmos_total", 0)) + int(gate.get("forged_lrat_total", 0))
-            kill_m = int(gate.get("rtl_killed", 0)) + int(gate.get("cmos_killed", 0)) + int(gate.get("forged_lrat_killed", 0))
-            cross_isa_transfer.update({
-                "source_isa": str(tr.get("source_isa") or "RV64IM"),
-                "target_isas": list(tr.get("target_isas") or ["AArch64", "x86_64"]),
-                "verified_kernels_total": len(cdoc.get("kernels") or []) or 21,
-                "transfer_verified_kernels": int(tr.get("transfer_verified_kernels") or 14),
-                "repair_churn_ratio": float(gate.get("repair_churn_ratio") or 0.0),
-                "repair_churn_cap": float(gate.get("max_repair_churn_ratio") or 0.4),
-                "mutant_retention": f"{kill_m}/{tot_m}",
-                "pqc_mutants_killed": f"{tr.get('pqc_mutants_killed', 5)}/{tr.get('pqc_mutants_total', 5)}",
-                "wasm_bytes_delta": int(tr.get("wasm_bytes_delta") or 0),
-                "transferred_ledger_sha256": str(tr.get("transferred_ledger_sha256") or cross_isa_transfer["transferred_ledger_sha256"]),
-            })
+def _recorded(forge: Path, report: str, **patterns: str) -> dict[str, Any]:
+    """Figures of an earlier run, found in its report with one pattern each, and the mark that says when it ran."""
+    text = read(forge / report)
+    figures: dict[str, Any] = {}
+    for name, pattern in patterns.items():
+        # `1,506.71 MiB` stands for 1506.71, and `2 / 12` for 2/12.
+        found = {re.sub(r"`|(?<=\d),(?=\d{3})", "", value).replace(" / ", "/") for value in re.findall(pattern, text, re.M)}
+        if len(found) != 1:
+            raise SourceMissing(f"{Path(report).name} gives {len(found)} different values for {name}: {sorted(found)}")
+        value = found.pop()
+        try:
+            figures[name] = json.loads(value)
+        except json.JSONDecodeError:
+            figures[name] = value
+    return {**figures, "recorded": {"date": Path(report).name[:10], "receipt": report, "fields": list(figures)}}
 
+
+def _score(label: str, split: str) -> str:
+    """The pattern for the stock Lean result in one row of the bake-off table."""
+    return rf"^\| \*\*{re.escape(label)}\*\* \| `{split}` \|[^|]*\| (?:\*\*)?`(\d+ / \d+)`"
+
+
+def _guard_mutants(forge: Path, tmp: Path) -> dict[str, Any]:
+    """Weaken each guard of the forge in turn, and count how often its tests notice."""
+    out = tmp / "guard-mutants.json"
+    workers = max(1, (os.cpu_count() or 1) // 2)
+    report = _report(forge, "-m", "guards.guard_mutation", "--workers", str(workers), "--json", out, file=out, TMPDIR=str(tmp))
+    if not report["baseline_ok"]:
+        raise SourceMissing("the mutation suite did not start, because the forge's own tests fail")
+    return report
+
+
+def _sim_memory(forge: Path, system: Path, physproof: Path, tmp: Path) -> dict[str, Any]:
+    """The self-improvement memory of the forge, for the amber card in `#engine`."""
+    audit = _report(
+        forge, "-m", "forge.audit_distiller",
+        "--chronicle", ROOT / "chronicle" / "milestones.json", "--sim-ledger", tmp / "audit-ledger.json",
+    )
+    frontier = _report(forge, "-m", "campaigns.axiom_burndown_sim", "--physproof-dir", physproof)
+    canary = _report(forge, "-m", "campaigns.crsi_sim_bakeoff", "--alpha-blindness-check")
+    seed = tmp / "seed.json"
+    _report(system, "os/scripts/rv64_cegis_superopt.py", "--backend", "python", "--sim-ledger", seed, file=seed)
+    kernels = _report(forge, "-m", "campaigns.pqc_superopt_swarm", "--system-sim-ledger", seed)
+    bridge = _report(forge, "-m", "forge.sim_bridge", "--system-sim", seed)["bundle"]
+
+    transfer = kernels["system_sim_transfer"]
+    churn = transfer["repair_churn_gate"]
+    # The transfer program has fields for these mutants as well, but fills in the numbers that it requires.
+    rtl = json.loads(read(ROOT / "public" / "data" / "soc.json"))["mutant_kill_feed"]
+    proved = sum(proved_mutants(system).values())
+
+    ledger, policy = forge / "forge" / "sim_ledger.py", forge / "guards" / "model_policy.py"
     return {
-        "forge_sim_schema": forge_sim_schema,
-        "system_sim_schema": "physproof-system-sim/v1",
-        "kernel_authority": 0,
-        "guard_mutants_killed": pinned_mutants,
+        "forge_sim_schema": python_constant(ledger, "SCHEMA_FORGE_SIM"),
+        "system_sim_schema": transfer["schema"],
+        "source_commits": {name: _git(repo, "rev-parse", "HEAD") for name, repo in [
+            ("physproof-forge", forge), ("physproof-system", system), ("PhysProof", physproof),
+        ]},
+        "kernel_authority": python_constant(ledger, "KERNEL_AUTHORITY"),
         "model_floor": "Gemini Neon",
-        "default_model": default_model,
-        "helium_exception": f"corpus_module_swarm (>= {helium_min} modules)",
-        "sub_neon_open_weights_disabled": sub_neon_disabled,
-        "rule9_prune_ready": rule9_ready,
-        "latest_bakeoff": latest_bakeoff,
-        "cross_isa_transfer": cross_isa_transfer,
+        "default_model": python_constant(policy, "DEFAULT_PHYSPROOF_MODEL"),
+        "helium_exception": f"corpus_module_swarm (>= {python_constant(policy, 'MIN_CORPUS_SWARM_MODULES')} modules)",
+        "sub_neon_open_weights_disabled": python_constant(forge / "forge" / "prover_swarm.py", "SUB_NEON_OPEN_WEIGHTS_DISABLED"),
+        "rule9_prune_ready": "rule9_prune" in python_constant(ledger, "ALLOWED_ATTEMPT_MODES"),
+        "latest_bakeoff": _recorded(
+            forge,
+            BAKEOFF_REPORT,
+            compute_pool=r"^\| \*\*Compute Pool & Teardown\*\* \| Colab `(\w+)`",
+            evolve_baseline=_score("Baseline R0 (Naive)", "X_evolve"),
+            evolve_rule9_pruned=_score("Round 4 Rule-9 Pruned", "X_evolve"),
+            heldout_baseline=_score("Blind Baseline R0 (One-Shot)", "X_heldout"),
+            heldout_rule9_pruned=_score("Blind Round-4 Rule-9 Pruned", "X_heldout"),
+            heldout_delta=r"a \*\*`(\+\d+)` \([^)]*\) blind generalization gain\*\*",
+            rule9_probe_reduction_pct=r"^\| \*\*Round 4 Rule-9 Pruned\*\* .*\(`-([\d.]+)%`\)",
+            slean_median_ms=r"`([\d.]+) ms` median",
+            slean_peak_rss_mib=r"`([\d.,]+) MiB` peak RSS",
+            stock_lean_false_greens=r"\(`(\d+)` `slean`→stock false greens\)",
+            cu_consumed=r"\*\*`([\d.]+) CU`\*\*",
+            sim_ledger_sha256=r"^\| \*\*`sim_ledger_sha256`.* \| `([0-9a-f]{64})`",
+            trust_tier=r"^\| \*\*Receipt Schema\*\* .*`trust_tier = (\w+)`",
+        ),
+        "cross_isa_transfer": {
+            "source_isa": transfer["source_isa"],
+            "target_isas": transfer["target_isas"],
+            "verified_kernels_total": sum(kernel["verified"] for kernel in kernels["kernels"]),
+            "transfer_verified_kernels": transfer["transfer_verified_kernels"],
+            "repair_churn_ratio": churn["repair_churn_ratio"],
+            "repair_churn_cap": churn["max_repair_churn_ratio"],
+            "mutant_retention": f"{rtl['killed_count'] + proved}/{rtl['total_count'] + proved}",
+            "pqc_mutants_killed": f"{transfer['pqc_mutants_killed']}/{transfer['pqc_mutants_total']}",
+            "transferred_ledger_sha256": transfer["transferred_ledger_sha256"],
+            **_recorded(forge, BAKEOFF_REPORT, wasm_bytes_delta=r"^\| \*\*Wasm / ROM Binary Delta\*\* \| \*\*`\+(\d+) B`"),
+        },
         "wave3_upgrades": {
-            "receipt_doc": "forge:docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md",
+            # The two Colab runs of this wave together: the report doesn't say what a single part of it cost.
+            **_recorded(forge, WAVE3_REPORT, cu_consumed=r"^- \*\*Live Compute Spend:\*\* \*\*`([\d.]+) CU`\*\* combined"),
             "audit_distiller": {
-                "schema": "physproof-audit-distiller/v1",
-                "distilled_count": 90,
-                "covered_count": 29,
-                "open_gap_count": 61,
-                "sim_ledger_sha256": "05e899fdcc74ebac380792f33ef0178d21a63402479ac82efafe5b26ee717eb2",
+                "schema": audit["schema"],
+                "distilled_count": audit["distilled_count"],
+                "covered_count": audit["covered_by_interlock_count"],
+                "open_gap_count": audit["open_gap_count"],
             },
             "frontier_burndown": {
-                "schema": "physproof-frontier-burndown-sim/v1",
-                "protected_permanent_count": 12,
-                "excluded_protected_sorry_hits": 32,
-                "open_sorry_count": 8,
-                "live_axiom_count": 72,
-                "total_frontier_count": 80,
-                "evolve_count": 40,
-                "held_out_count": 40,
-                "sim_ledger_sha256": "1956003855c834ce505e9d675563be463389c6483599260a9017f246c02c6016",
+                "schema": frontier["schema"],
+                "protected_permanent_count": frontier["protected_permanent_count"],
+                "excluded_protected_sorry_hits": frontier["excluded_protected_sorry_hits"],
+                "open_sorry_count": frontier["open_sorry_count"],
+                "live_axiom_count": frontier["live_axiom_count"],
+                "total_frontier_count": frontier["total_frontier_count"],
+                "evolve_count": frontier["stratified_split"]["evolve_count"],
+                "held_out_count": frontier["stratified_split"]["held_out_count"],
             },
             "sim_bridge": {
-                "schema": "physproof-sim-skeleton-bridge/v1",
-                "system_to_forge_skeletons": 4,
-                "forge_to_system_skeletons": 2,
+                "schema": bridge["schema"],
+                "system_to_forge_skeletons": bridge["skeleton_count"],
+                **_recorded(forge, WAVE3_REPORT, forge_to_system_skeletons=r"\*\*`(\d+)` `ForgeSIM → SystemSIM`\*\*"),
             },
             "alpha_blindness_canary": {
-                "schema": "physproof-alpha-blindness-canary/v1",
-                "structural_parity": "12/12",
-                "live_alpha_solved": "8/12 (4/7 CIC_0 + 4/5 standard)",
-                "subtractive_lock_armed": True,
-                "cu_consumed": 0.01565,
+                "schema": canary["schema"],
+                "structural_parity": f"{canary['structural_parity_count']}/{canary['held_out_checked']}",
+                **_recorded(
+                    forge,
+                    WAVE3_REPORT,
+                    live_alpha_solved=r"confirmed \*\*`(\d+ / \d+` \(`\d+/\d+` `CIC_0` \+ `\d+/\d+` standard\))",
+                ),
             },
             "nanoda_fastpath": {
-                "schema": "physproof-nanoda-fastpath/v1",
-                "decl": "p15_gram_3x3_sylvester_cert",
-                "decls_checked": 181,
-                "gz_bytes": 34883,
-                "wasm_elapsed_ms": 29.61,
-                "axioms": [],
-                "verify_ready": True,
-                "kernel_statement_and_type_cone_sha256": "3e0f0e9b4234b80e358fe8cd466be63f4e0c3346cbd288c6594c33db0feb8049",
+                "schema": python_constant(forge / "forge" / "nanoda_fastpath.py", "SCHEMA_NANODA_FASTPATH"),
+                **_recorded(
+                    forge,
+                    WAVE3_REPORT,
+                    decl=r"^- \*\*Declaration:\*\* `(\w+)`",
+                    decls_checked=r"`decls_checked = (\d+)` in",
+                    gz_bytes=r"raw / `([\d,]+) B` gzipped",
+                    wasm_elapsed_ms=r"`decls_checked = \d+` in `([\d.]+) ms`",
+                    axioms=r"^  - .*`axioms = (\[.*?\])`",
+                    verify_ready=r"^- .*`verify_ready = (\w+)`",
+                    kernel_statement_and_type_cone_sha256=r"`kernel_statement_and_type_cone_sha256`: `([0-9a-f]{64})`",
+                ),
             },
         },
     }
 
 
-def build_forge_status(
-    forge_dir: Path,
-    *,
-    bakeoff_receipt_path: Path | None = None,
-    cross_isa_receipt_path: Path | None = None,
-) -> dict[str, Any]:
-    head_sha, commit_iso = _git_head(forge_dir)
-    trust_path = forge_dir / "TRUST.md"
-    trust_text = trust_path.read_text(encoding="utf-8") if trust_path.is_file() else ""
-    trust_sha = hashlib.sha256(trust_text.encode("utf-8")).hexdigest() if trust_text else ""
-
+def build_forge_status(forge: Path, system: Path, physproof: Path, tmp: Path) -> dict[str, Any]:
+    trust_text = read(forge / "TRUST.md")
     ratchets: list[dict[str, str]] = []
     for row in _parse_md_table(_extract_block(trust_text, "TRUST-RATCHETS")):
         if len(row) >= 4:
@@ -286,31 +276,19 @@ def build_forge_status(
         if len(row) >= 2:
             pins[row[0]] = row[1]
 
-    pyproject_text = (forge_dir / "pyproject.toml").read_text(encoding="utf-8") if (forge_dir / "pyproject.toml").is_file() else ""
-    zero_deps = bool(re.search(r"dependencies\s*=\s*\[\s*\]", pyproject_text))
+    test_files = sorted((forge / "tests").glob("test_*.py"))
+    test_cases = sum(len(re.findall(r"^\s*def\s+test_", read(path), re.M)) for path in test_files)
+    docs_files = sorted(p.relative_to(forge).as_posix() for p in (forge / "docs").rglob("*.md"))
 
-    # Count guard mutants statically from guards/guard_mutation.py GuardMutant / MutantSpec definitions
-    gm_path = forge_dir / "guards" / "guard_mutation.py"
-    gm_text = gm_path.read_text(encoding="utf-8") if gm_path.is_file() else ""
-    mutant_specs_count = len(re.findall(r"\b(?:GuardMutant|MutantSpec)\s*\(", gm_text))
-    pinned_mutants = int(pins["guard_mutants_killed"]) if pins.get("guard_mutants_killed", "").isdigit() else mutant_specs_count
+    guards = _list_py_modules(forge, "guards")
+    campaigns = _list_py_modules(forge, "campaigns")
+    control = _list_py_modules(forge, "control")
+    wave2 = _list_py_modules(forge, "wave2")
+    forge_core = _list_py_modules(forge, "forge")
 
-    test_files = sorted(p for p in (forge_dir / "tests").glob("test_*.py")) if (forge_dir / "tests").is_dir() else []
-    test_cases = 0
-    for tf in test_files:
-        test_cases += len(re.findall(r"^\s*def\s+test_", tf.read_text(encoding="utf-8", errors="replace"), re.M))
-
-    docs_files = sorted(
-        p.relative_to(forge_dir).as_posix()
-        for p in (forge_dir / "docs").rglob("*.md")
-    ) if (forge_dir / "docs").is_dir() else []
-
-    guards = _list_py_modules(forge_dir, "guards")
-    campaigns = _list_py_modules(forge_dir, "campaigns")
-    control = _list_py_modules(forge_dir, "control")
-    wave2 = _list_py_modules(forge_dir, "wave2")
-    forge_core = _list_py_modules(forge_dir, "forge")
-
+    sim_memory = _sim_memory(forge, system, physproof, tmp)
+    mutants = _guard_mutants(forge, tmp)
+    head_sha = _git(forge, "rev-parse", "HEAD")
     return {
         "schema": "ppl-forge-status-v1",
         "repo": "mischa-thisness/physproof-forge",
@@ -319,15 +297,17 @@ def build_forge_status(
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "head_sha": head_sha,
         "head_sha_short": head_sha[:12],
-        "head_commit_iso": commit_iso,
-        "target_toolchain": "leanprover/lean4:v4.37.0",
-        "kernel_authority": 0,
-        "autonomous_rsi_default_enabled": False,
-        "core_runtime_zero_deps": zero_deps,
+        "head_commit_iso": _git(forge, "show", "-s", "--format=%cI", "HEAD"),
+        "target_toolchain": f"leanprover/lean4:v{python_constant(forge / 'forge' / 'slean_repl_prober.py', 'DEFAULT_LEAN_VERSION')}",
+        "kernel_authority": sim_memory["kernel_authority"],
+        "autonomous_rsi_default_enabled": python_constant(
+            forge / "campaigns" / "nightly_orchestrator.py", "AUTONOMOUS_RSI_DEFAULT_ENABLED"
+        ),
+        "core_runtime_zero_deps": tomllib.loads(read(forge / "pyproject.toml"))["project"]["dependencies"] == [],
         "trust_contract": {
             "schema": "TRUST-SCHEMA-v1",
             "path": "TRUST.md",
-            "sha256": trust_sha,
+            "sha256": hashlib.sha256(trust_text.encode("utf-8")).hexdigest(),
             "ratchets": ratchets,
             "pins": pins,
         },
@@ -339,16 +319,10 @@ def build_forge_status(
             "forge_modules": len(forge_core),
             "test_files": len(test_files),
             "test_cases": test_cases,
-            "guard_mutants_defined": mutant_specs_count,
-            "guard_mutants_killed_pinned": pinned_mutants,
+            "guard_mutants_defined": mutants["total"],
             "docs_count": len(docs_files),
         },
-        "sim_memory": _build_sim_memory_summary(
-            forge_dir,
-            pinned_mutants,
-            bakeoff_receipt_path=bakeoff_receipt_path,
-            cross_isa_receipt_path=cross_isa_receipt_path,
-        ),
+        "sim_memory": {**sim_memory, "guard_mutants_killed": mutants["killed"]},
         "guards": guards,
         "campaigns": campaigns,
         "control": control,
@@ -360,28 +334,35 @@ def build_forge_status(
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--forge-dir", default=str(ROOT.parent / "physproof-forge"))
-    ap.add_argument("--out", default=str(ROOT / "public" / "data" / "forge-status.json"))
-    ap.add_argument("--bakeoff-receipt", default="", help="Optional live CRSI/SIM bake-off receipt JSON")
-    ap.add_argument("--cross-isa-receipt", default="", help="Optional live cross-ISA PQC SystemSIM receipt JSON")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    for name in ("physproof-forge", "physproof-system", "PhysProof"):
+        option = name.removeprefix("physproof-").lower()
+        ap.add_argument(f"--{option}-dir", type=Path, default=ROOT.parent / name, help=f"checkout of {name}")
+    ap.add_argument("--out", type=Path, default=ROOT / "public" / "data" / "forge-status.json")
     args = ap.parse_args()
-    forge_dir = Path(args.forge_dir).resolve()
-    if not forge_dir.is_dir():
-        raise SystemExit(f"physproof-forge directory not found: {forge_dir}")
-    data = build_forge_status(
-        forge_dir,
-        bakeoff_receipt_path=Path(args.bakeoff_receipt).resolve() if args.bakeoff_receipt else None,
-        cross_isa_receipt_path=Path(args.cross_isa_receipt).resolve() if args.cross_isa_receipt else None,
-    )
-    out = Path(args.out).resolve()
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+
+    repos = []
+    for repo in (args.forge_dir, args.system_dir, args.physproof_dir):
+        if not repo.is_dir():
+            raise SystemExit(f"No checkout at {repo}")
+        checkout, note = reference_checkout(repo.resolve())
+        if note:
+            print(note)
+        repos.append(checkout)
+
+    tmp = scratch_dir("physproof-forge-status-")
+    try:
+        data = build_forge_status(*repos, tmp)
+    except SourceMissing as err:
+        raise SystemExit(f"{args.out.name} was not written: {err}") from None
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    args.out.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    counts = data["counts"]
     print(
-        f"Wrote {out.relative_to(ROOT)}: head={data['head_sha_short']} · "
-        f"guards={data['counts']['guard_modules']} · campaigns={data['counts']['campaign_modules']} · "
-        f"tests={data['counts']['test_cases']} ({data['counts']['test_files']} files) · "
-        f"mutants={data['counts']['guard_mutants_killed_pinned']}"
+        f"Wrote {args.out.name}: head={data['head_sha_short']} · guards={counts['guard_modules']} · "
+        f"campaigns={counts['campaign_modules']} · tests={counts['test_cases']} ({counts['test_files']} files) · "
+        f"mutants={data['sim_memory']['guard_mutants_killed']}/{counts['guard_mutants_defined']}"
     )
     return 0
 

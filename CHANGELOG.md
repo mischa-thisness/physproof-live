@@ -14,7 +14,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - A gate that did not pass says `FAIL` or `NOT RUN`, and why.
   - The count of killed wire mutants and the axiom count of proof `#103` are gone from both views. No run of that workflow measures them.
 - **The Live Feed Reports the Gates as They Are (`src/worker.ts`, `src/metal_status_policy.ts` — 2026-12-22):** for every uploaded bare-metal file, the feed said `stage=attest status=pass`, and `lrat0_axioms=0` even if the file had no such value. It now gives each gate the state from the file.
-- **Tests (`tests/loaded_numbers.test.mjs`, `tests/ui_bugs.test.mjs`, `tests/metal_status_and_receipts.test.mjs` — 2026-12-22):** the tests that take values out of a status file now also run on the new format, in Node and in Chrome.
+- **No Typed Figures in the Forge Status (`scripts/generate_forge_status.py`, `scripts/status_sources.py`, `public/data/forge-status.json`, `public/engine_ui.js` — 2026-12-22):**
+  - `35` figures were typed into the script that writes `/forge-status.json`, and some were no longer true: `90` audit catches are `113` today, `72` open axioms are `67`. The script now counts them with the forge's own programs. If it can't find a source, it says which one and writes nothing.
+  - Results that need Lean on Colab can't be counted again. The script reads them out of the reports of 21 December, and `#engine` shows that date next to them.
+  - `23/23` hardware mutants came from a program that only repeated the number it requires. They are now counted where Lean refutes them. The killed guard mutants come from a run of the mutation suite (`220/220`) and no longer from the number typed into the forge's `TRUST.md`, which says `216`.
+  - The `0.01565` compute units paid for both Colab runs of the third wave, not only for its test with renamed variables. They stood with that test; now they stand with the wave.
+  - Gone from the file: `subtractive_lock_armed`, which nothing had checked, and the hashes of two temporary files.
+- **Tests (`tests/status_scripts.test.mjs`, `tests/loaded_numbers.test.mjs`, `tests/ui_bugs.test.mjs`, `tests/metal_status_and_receipts.test.mjs`, `tests/public_readonly_tier12.test.mjs` — 2026-12-22):**
+  - A new test runs the forge script on small made-up repositories, in which every number is another one, and compares the whole result. It fails if somebody types a figure or a default value into the script.
+  - The tests that take values out of a status file now also run on the new formats, in Node and in Chrome.
 
 ### Added
 - **Arena 2 `#lab/crypto` i.i.d. Rényi PA Explorer & `#soc` `pp_ct_mul_ctrl` Side-Channel Mutant Battle Readout + `RenyiPrivacyAmplification` Dossier Refresh (`public/lab.js`, `public/soc_ui.js`, `dossiers/Foundations/QuantumCrypto/RenyiPrivacyAmplification.json` — 2026-12-22):**

@@ -1141,6 +1141,7 @@ function buildTrustLegendCard() {
 
 const isText = (value) => typeof value === 'string' && value.trim() !== '';
 const isScore = (value) => /^\d+\/\d+$/.test(value);
+const isDay = (value) => /^\d{4}-\d\d-\d\d$/.test(value);
 const percent = (ratio) => Number((ratio * 100).toFixed(2));
 
 /** The figures the page shows from /forge-status.json, or null if the file is missing or lacks any of them. */
@@ -1189,6 +1190,12 @@ export function summarizeSimMemory(forgeStatus) {
     transferMutants: transfer.mutant_retention,
     canaryParity: canary.structural_parity,
   };
+  // The parts with results of earlier runs. Each one gives the day of its run, except in a file from before 22 December.
+  const parts = { bakeoffDay: bakeoff, wasmDay: transfer, bridgeDay: bridge, canaryDay: canary, fastpathDay: fastpath };
+  const hasDays = Object.values(parts).some((part) => part.recorded);
+  const days = Object.fromEntries(
+    Object.entries(parts).map(([name, { recorded }]) => [name, hasDays ? recorded?.date : ''])
+  );
   const texts = {
     forgeSchema: sim.forge_sim_schema,
     systemSchema: sim.system_sim_schema,
@@ -1201,9 +1208,10 @@ export function summarizeSimMemory(forgeStatus) {
     Object.values(numbers).every(Number.isFinite) &&
     Object.values(scores).every(isScore) &&
     Object.values(texts).every(isText) &&
+    (!hasDays || Object.values(days).every(isDay)) &&
     typeof fastpath.verify_ready === 'boolean';
   return complete
-    ? { trustTier: TRUST_TIERS.CLASS_C_EMPIRICAL, ...numbers, ...scores, ...texts, fastpathReady: fastpath.verify_ready }
+    ? { trustTier: TRUST_TIERS.CLASS_C_EMPIRICAL, ...numbers, ...scores, ...texts, ...days, fastpathReady: fastpath.verify_ready }
     : null;
 }
 
@@ -2333,6 +2341,8 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
   }
 
   function appendSimFigures(card, sim) {
+    // For one item in a line of counted figures: the comma ties the day to that item.
+    const dated = (item, day) => (day ? `${item}, recorded ${day}` : item);
     const kv = el('div', 'eng-kv-grid');
     addKv(
       kv,
@@ -2343,25 +2353,25 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     addKv(
       kv,
       'COLAB U1 FORGESIM BAKE-OFF (X_EVOLVE -> BLIND X_HELDOUT)',
-      `Evolve ${sim.evolveBaseline} -> ${sim.evolvePruned} (-${sim.rule9ReductionPct}% Rule-9 probes) · Blind ${sim.heldoutBaseline} -> ${sim.heldoutPruned} (${sim.heldoutDelta}, ${sim.falseGreens} false greens, ${sim.sleanMedianMs} ms slean, ${sim.cuConsumed} CU)`,
+      `Evolve ${sim.evolveBaseline} -> ${sim.evolvePruned} (-${sim.rule9ReductionPct}% Rule-9 probes) · Blind ${sim.heldoutBaseline} -> ${sim.heldoutPruned} (${sim.heldoutDelta}, ${sim.falseGreens} false greens, ${sim.sleanMedianMs} ms slean, ${sim.cuConsumed} CU)${recordedOn(sim.bakeoffDay)}`,
       'eng-b-c'
     );
     addKv(
       kv,
       'CROSS-ISA SYSTEMSIM TRANSFER (RV64IM -> AARCH64 / X86_64)',
-      `${percent(sim.churnRatio)}% Gen 2-3 repair churn (<= ${percent(sim.churnCap)}%) · ${sim.transferMutants} RTL/CMOS/LRAT mutants retained · ${sim.wasmDelta} B Wasm delta`,
+      `${percent(sim.churnRatio)}% Gen 2-3 repair churn (<= ${percent(sim.churnCap)}%) · ${sim.transferMutants} RTL/CMOS/LRAT mutants retained · ${dated(`${sim.wasmDelta} B Wasm delta`, sim.wasmDay)}`,
       'eng-b-c'
     );
     addKv(
       kv,
       'WAVE 3 EPISTEMIC CANARIES & AUDIT DISTILLER',
-      `Alpha-Renaming Canary ${sim.canaryParity} · Live Stock Lean ${sim.canarySolved} · Audit Distiller ${sim.auditCatches} catches (${sim.auditCovered} covered · ${sim.auditOpenGaps} open P8 gaps)`,
+      `Alpha-Renaming Canary ${sim.canaryParity} · Live Stock Lean ${dated(sim.canarySolved, sim.canaryDay)} · Audit Distiller ${sim.auditCatches} catches (${sim.auditCovered} covered · ${sim.auditOpenGaps} open P8 gaps)`,
       'eng-b-c'
     );
     addKv(
       kv,
       'FRONTIER BURNDOWN · BRIDGE · NANODA FAST-PATH',
-      `Real Frontier ${sim.frontierTotal} (${sim.frontierSorries} sorry + ${sim.frontierAxioms} axioms; ${sim.frontierProtected} perm protected) · Bridge ${sim.skeletonsToForge} sys->forge / ${sim.skeletonsToSystem} forge->sys CIC₀ seeds · nanoda_lib Fast-Path ${sim.fastpathReady ? 'READY' : 'PENDING'} (${sim.fastpathDecls} decls, ${sim.fastpathAxioms} axioms)`,
+      `Real Frontier ${sim.frontierTotal} (${sim.frontierSorries} sorry + ${sim.frontierAxioms} axioms; ${sim.frontierProtected} perm protected) · Bridge ${sim.skeletonsToForge} sys->forge / ${dated(`${sim.skeletonsToSystem} forge->sys CIC₀ seeds`, sim.bridgeDay)} · nanoda_lib Fast-Path ${sim.fastpathReady ? 'READY' : 'PENDING'} ${dated(`(${sim.fastpathDecls} decls, ${sim.fastpathAxioms} axioms)`, sim.fastpathDay)}`,
       'eng-b-c'
     );
     card.append(kv);
@@ -2378,7 +2388,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       state.vizKit.buildBarHistogram({
         title: `CLASS C · FORGESIM BAKE-OFF PROGRESSION (X_EVOLVE vs BLIND X_HELDOUT · ${sim.falseGreens} STOCK FALSE GREENS)`,
         icon: 'engine',
-        subtitle: `Amber Class C optimizer memory (${sim.forgeSchema}) · Rule-9 Prune cut R4 probes ${sim.rule9ReductionPct}%`,
+        subtitle: `Amber Class C optimizer memory (${sim.forgeSchema}) · Rule-9 Prune cut R4 probes ${sim.rule9ReductionPct}%${recordedOn(sim.bakeoffDay)}`,
         badge: `${sim.heldoutDelta} BLIND GAIN`,
         badgeCls: 'c-sorry',
         items: [
