@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Foundations.InformationThermodynamics.LandauerErasureCert",
+  "fingerprints": {
+    "decl_sig_sha256": "a8be0052b983a0c765afe64d62b88e09fcfb6467571dcee0781a85a899b1796f",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Zero-Mathlib irreversibility and reversible computation bound proving bOut >= fiberCount * bIn.",
+    "formal_envelope": "Pure Init proving pigeonhole_nat, landauer_fiber_bath_bound, 4 refutations, and 2 controls.",
+    "proof_engine": "Nat induction, omega, and decide."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.InformationThermodynamics.LandauerErasureCert.cert_landauer_1bit_reset_refutes_bath1",
+      "PhysProof.InformationThermodynamics.LandauerErasureCert.cert_landauer_2bit_nand_refutes_bath2",
+      "PhysProof.InformationThermodynamics.LandauerErasureCert.cert_landauer_3bit_majority_refutes_bath3",
+      "PhysProof.InformationThermodynamics.LandauerErasureCert.cert_landauer_4bit_clear_refutes_bath15",
+      "PhysProof.InformationThermodynamics.LandauerErasureCert.landauer_refutes_sub_threshold_bath"
+    ],
+    "audit_notes": "Pure Init, blind /lean-audit 3/3 PASS; microstate count bOut >= F * bIn."
+  },
+  "literature": {
+    "bib_keys": [
+      "Landauer1961",
+      "Bennett1973"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Landauer1961",
+        "ref": "IBM JRD 5",
+        "role": "Irreversibility"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Bennett1973",
+        "ref": "IBM JRD 17",
+        "role": "Reversible computation"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Discrete microstate bound F * bIn <= bOut; omits temperature and Gibbs heat.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "none",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite deterministic gates.",
+      "where_idealization_breaks": [
+        "Bounds microstate ratio bOut / bIn >= F rather than thermal heat Q >= k_B T ln F."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Collapsing F inputs to y forces at least F * bIn output bath states.",
+    "paper_vs_kernel_trap": "Proves combinatorial bound F * bIn <= bOut; thermal heat requires a Gibbs bath.",
+    "key_equation_ascii": "fiberCount(T, y) * bIn <= bOut",
+    "glossary_anchors": [
+      "landauer-principle"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Tight bath threshold",
+      "formal_binder": "control_landauer_2bit_nand_admits_bath3",
+      "what_breaks_if_dropped": "Raising 2-bit NAND bOut from 2 to 3 restores satisfiability.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.InformationThermodynamics.LandauerErasureCert.control_landauer_2bit_nand_admits_bath3",
+      "witness_module": "PhysProof.Foundations.InformationThermodynamics.LandauerErasureCert"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.35,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.InformationThermodynamics.LandauerErasureCert.landauer_fiber_bath_bound",
+    "informal_claim": "Reversible gate embedding satisfies fiberCount T y * bIn <= bOut.",
+    "key_tactic_idioms": [
+      "pigeonhole_nat"
+    ],
+    "anti_goodhart_lesson": "NOT and NAND controls prove non-vacuity and sharpness.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Promote closures to #verify."
+}

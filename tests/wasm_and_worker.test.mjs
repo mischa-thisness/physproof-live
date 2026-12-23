@@ -2511,7 +2511,8 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   // 1. Compiled chronicle.json & history.json schema + invariants
   assert.equal(chronicleDoc.schema, 'ppl-chronicle-v1');
   assert.ok(Array.isArray(chronicleDoc.milestones) && chronicleDoc.milestones.length >= 6, 'chronicle.json must have >= 6 milestones');
-  assert.equal(chronicleDoc.milestones[0].id, 'engine-attest-epoch3-tauceti-t1-v438', 'Latest milestone must be engine-attest-epoch3-tauceti-t1-v438');
+  assert.equal(chronicleDoc.milestones[0].id, 'wave2-l6-debt-purity-cic0-landauer', 'Latest milestone must be wave2-l6-debt-purity-cic0-landauer');
+  assert.ok(chronicleDoc.milestones.some((m) => m.id === 'engine-attest-epoch3-tauceti-t1-v438'), 'engine-attest-epoch3-tauceti-t1-v438 must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'two-weak-theorems-proved'), 'two-weak-theorems-proved must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'quantum-magic-wave2-rom-hudson-e3'), 'quantum-magic-wave2-rom-hudson-e3 must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'pp0260-deterministic-neural-pcc-gate'), 'pp0260-deterministic-neural-pcc-gate must remain in chronicle milestones');

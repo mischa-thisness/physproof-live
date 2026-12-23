@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (Wave 2: L6 Debt Burn-Down `67 → 65` Axioms, Zero-Mathlib Graduation & Pure-Peano `CIC_0` Landauer Certificates)
+- **Dossiers, Lean Env-Manifest Update, Corpus Refresh & Signed `#journal` Milestone (`dossiers/Foundations/Pregeometry/{CausalSet,CausalSetBipartiteCount}.json`, `dossiers/Foundations/InformationThermodynamics/LandauerErasureCert.json`, `dossiers/Foundations/Cognition/CommonModel.json`, `dossiers/Axioms/LiveAxiomInventory.json`, `chronicle/milestones.json`, `public/data/*` — 2026-12-23):**
+  - Added `deep` dossiers for the two new pure-`Init` modules `CausalSetBipartiteCount` and `LandauerErasureCert` (`1,881 → 1,883` dossiers), updated `CausalSet.json` (`2 → 0` live axioms with explicit 1+1D continuum lightcone+Lebesgue and labeled height-2 bipartite scope notes), updated `CommonModel.json` (`0`-axiom `isHub_iff_relaysThrough`) and `LiveAxiomInventory.json` (`67 → 65` live project axioms), merged the fresh Lean `v4.37.0` `#formalization_env_v2_file` slice for our changed/new modules + `liveProjectAxiomsCount = 65` into `public/data/env-manifest.json`, refreshed `public/data/*`, and recorded signed Milestone `wave2-l6-debt-purity-cic0-landauer` in `chronicle/milestones.json` documenting the pre-merge blind `/lean-audit` catch on `LieAlgValued{1,2}FormIsSmooth.placeholder`.
+
 ### Changed (More Room for Fact Sheets)
 - **All Dossiers Together May Take 5 MB (`scripts/verify_dossiers.py` — 2026-12-23):** Gate 16 allowed 3.55 MB until now. That number was set on 2026-12-16, when 22 dossiers existed. Today's 1,881 take 3,549,341 bytes, so not even one more would have fitted.
   - 5 MB is enough for 2,500 dossiers of 2 KB. Today's average is 1.9 KB, and the library has grown by about 11 modules a day since 2026-12-08, so the room lasts for about two months.

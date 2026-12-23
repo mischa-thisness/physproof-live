@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.CausalSetBipartiteCount",
+  "fingerprints": {
+    "decl_sig_sha256": "9d630008d9530e9f2e4addb558adc00d7097a7164147663351fab02b5d2b1c65",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Zero-Mathlib causal set injection Fin (2^(a*b)) -> height-2 bipartite posets.",
+    "formal_envelope": "Pure Init proving bipartiteRel poset laws and bipartite_causet_family_injective.",
+    "proof_engine": "Nat.div/Nat.mod induction and omega."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.BipartiteCount.bipartite_causet_two_by_two_distinct"
+    ],
+    "audit_notes": "Pure Init, blind /lean-audit 3/3 PASS; counts labeled posets."
+  },
+  "literature": {
+    "bib_keys": [
+      "Surya2019",
+      "Bekenstein1981"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bekenstein1981",
+        "ref": "PRD 23",
+        "role": "Entropy bound"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Surya2019",
+        "ref": "LRR 22",
+        "role": "Bipartite posets"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Labeled 2^(a*b) posets; omits unlabeled quotients.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "none",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "All a, b : Nat.",
+      "where_idealization_breaks": [
+        "Labeled posets on Fin (a + b), not unlabeled quotients."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Two layers of sizes a and b admit 2^(a*b) acyclic link matrices.",
+    "paper_vs_kernel_trap": "Counts labeled partial orders on Fin (a + b), not unlabeled quotients.",
+    "key_equation_ascii": "|posets| >= 2^(a*b)",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Distinct indices",
+      "formal_binder": "bipartite_causet_two_by_two_distinct",
+      "what_breaks_if_dropped": "Collapsing link matrices removes quadratic entropy growth.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.BipartiteCount.bipartite_causet_two_by_two_distinct",
+      "witness_module": "PhysProof.Foundations.Pregeometry.CausalSetBipartiteCount"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.3,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.BipartiteCount.bipartite_causet_family_injective",
+    "informal_claim": "Injects Fin (2^(a*b)) into height-2 posets on Fin (a + b).",
+    "key_tactic_idioms": [
+      "omega"
+    ],
+    "anti_goodhart_lesson": "Proves injectivity on relations via bipartiteRel_ext.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Unlabeled quotients."
+}

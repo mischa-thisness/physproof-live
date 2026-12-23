@@ -25,6 +25,121 @@
   },
   "milestones": [
     {
+      "id": "wave2-l6-debt-purity-cic0-landauer",
+      "short_label": "Wave 2 · 65 Axioms, 96 Pure & Landauer CIC_0",
+      "date_utc": "2026-12-23T22:25:00Z",
+      "title": "Wave 2: L6 Debt Burn-Down (67 -> 65 Axioms), Zero-Mathlib Purity Graduation (96 Modules) & Pure-Peano CIC_0 Landauer Erasure Certificates",
+      "summary": "Executed three disjoint formalization campaigns across isolated worktrees without touching Flagship or Wave 1 Contextuality modules. (1) Retired both remaining Foundations unlisted live axioms in CausalSet.lean (allLiveAxiomCount 67 -> 65, foundationsUnlistedAxioms 2 -> 0, pinned via assert_axiom_retired in RootGates.lean): upgraded order_plus_number_eq_geometry to genuine 1+1D continuum Minkowski lightcone-order + independent 2D Lebesgue MeasureTheory.volume Alexandrov-diamond rigidity (with Lorentz-boost positive control, conformal-dilation negative control, and diamond-volume-preserving reflection negative control) and upgraded bekenstein_constrains_causet_size to a single coupled theorem bounding labeled height-2 bipartite 2^(a*b) Finset (PartialOrder (Fin (a + b))) ensembles under the Bekenstein inequality (with parametric positive and negative controls). (2) Graduated CommonModel (with 0-axiom isHub_iff_relaysThrough via assert_zero_axioms) and Quivers to pure Init (0 Mathlib imports, all 7/7 rsi_guard statement/cone pins preserved verbatim), removed direct Mathlib.Util.AssertNoSorry from PhotonNumberBridge, and added two pure-Init modules (CausalSetBipartiteCount and LandauerErasureCert), raising strict zero-Mathlib / zero-external modules to 96. (3) Built and shipped a zero-dependency pure-Peano CIC_0 Landauer erasure & preimage-fiber pigeonhole certificate family in physproof-forge (0c28434: 4 irreversible-gate closures clearing unmodified v0.19.28+ kernel.wasm in ~44-45 ms with proves_target=true, changed_builtins=[], 0 axioms and noetheron.wasm in ~1.2-1.4 ms with rc=0, flags=0, 4/4 tamper mutants rejected, 256/256 guard mutants killed).",
+      "commits": {
+        "physproof": "434e86a8",
+        "physproof_system": "81e37c9",
+        "physproof_live": "c2d643b"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.36",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Round 2 Blind 3-mode /lean-audit (Gemini Neon XHigh) passed 3/3 unanimously (vacuity_hunter, warrant_fidelity_auditor, axiom_and_def_surface_auditor: all PASS, bucket=genuine, first_unjustified_step=none_within_assigned_mode) across all 10 touched/new files and 21 target declarations. Stock Lean v4.37.0 built green on Colab U2 across all 25,461 jobs and all 10 RootGates linters (0 errors in 70,109 decls + 59,136 auto, 0 hygiene violations, 0 epistemic scanner findings across all proof/inventory files). physproof-forge passed G0-SPDX (deps=[]), 256/256 guard mutants killed (0 survived), and 647 unit tests.",
+        "escape_hatches": 0,
+        "print_axioms": "PhysProof.Cognition.Architecture.isHub_iff_relaysThrough: [] (0 axioms, pinned via assert_zero_axioms); Quivers.p7f_dual: [propext, Classical.choice]; all 19 remaining CausalSet, CausalSetBipartiteCount, LandauerErasureCert, and PhotonNumberBridge theorems: [propext, Classical.choice, Quot.sound]; all 4 physproof-forge Landauer pure-Peano CIC_0 closures: [] (0 axioms, 0 Quot, 0 opaque)."
+      },
+      "metrics": {
+        "dual_b3_e3": 5,
+        "b3_edges": 19,
+        "e3_modules": 93,
+        "e3_witnesses": 2701,
+        "whole_headlines": 65,
+        "deep_dossiers": 1883,
+        "live_axioms": 65,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 135
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 2,
+        "live_axioms": -2,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.Pregeometry.CausalSetBipartiteCount",
+          "PhysProof.Foundations.InformationThermodynamics.LandauerErasureCert"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Foundations.Pregeometry.CausalSet",
+          "PhysProof.Foundations.Cognition.CommonModel",
+          "PhysProof.Validation.TheoPhysEvalClaude.Quivers",
+          "PhysProof.Physics.Quantum.PhotonNumberBridge",
+          "PhysProof.Axioms.AxiomLists",
+          "PhysProof.Axioms.LiveAxiomInventory"
+        ],
+        "root_gates": [
+          "PhysProof.Validation.RootGates",
+          "PhysProof.All"
+        ]
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "W2-DEBT-AUDIT-01",
+          "title": "Blind Warrant Auditor Caught Warrant-Empty Smoothness Proxy for Lie-Algebra-Valued Forms",
+          "module": "PhysProof.Geometry.FiberBundle.Connection",
+          "severity": "critical",
+          "caught_before_merge": true,
+          "rejected_shortcut": "An initial Round 1 attempt to discharge LieAlgValued1FormIsSmooth.placeholder and LieAlgValued2FormIsSmooth.placeholder via a conditional Cartan-Lie automatic-smoothness proxy was rejected (REJECT_WARRANT_EMPTY) because LieAlgValued1Form over bare [TopologicalSpace P] includes unconstrained piecewise-discontinuous localGaugePotential functions.",
+          "kernel_fix": "Reverted Connection.lean, Curvature.lean, MathLibDebt.lean, and muon_gminus2_wp25.pin.json cleanly so both smoothness placeholders remain honestly active in activeMathlibDebtItems (9 active, 34 retired) until smooth manifold bundles are introduced."
+        },
+        {
+          "id": "W2-DEBT-AUDIT-02",
+          "title": "Decoupled Alexandrov-Diamond Lebesgue Measure & Coupled Bipartite Bekenstein Bound",
+          "module": "PhysProof.Foundations.Pregeometry.CausalSet",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Round 1 blind auditors flagged that defining 2D Alexandrov-diamond volume algebraically as (q.1 - p.1) * (q.2 - p.2) overlapped with minkowskiIntervalSq2D and that splitting Bekenstein size into two uncoupled lemmas weakened coupling.",
+          "kernel_fix": "Upgraded CausalSetDeterminesGeometry to genuine Mathlib MeasureTheory.volume (alexandrovDiamond2D p q) proved via volume_alexandrovDiamond2D plus a diamond-volume-preserving reflection negative control, and unified BekensteinConstrainsCausetSize into a single coupled Finset (PartialOrder (Fin (a + b))) theorem with parametric positive and negative controls (Round 2: 3/3 PASS genuine)."
+        },
+        {
+          "id": "W2-DEBT-AUDIT-03",
+          "title": "Orthogonal Reversible-Gate Negative Test Killed Landauer Fiber-Collision Mutant",
+          "module": "PhysProof.Foundations.InformationThermodynamics.LandauerErasureCert",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Initial negative test for landauer_erasure_guard used bath_in=1, bath_out=1 for a reversible gate, allowing mutant landauer_erasure_fiber_collision_disabled to survive because the bath-deficit check independently rejected the payload.",
+          "kernel_fix": "Updated the negative test to bath_in=2, bath_out=1 so fiber collision is tested orthogonally from bath deficit, achieving 256/256 guard mutants killed (0 survived)."
+        }
+      ],
+      "links": [
+        {
+          "kind": "article",
+          "repo": "physproof",
+          "label": "Review PhysProof TRUST.md trust surface (65 live axioms, 0 escape hatches)",
+          "target": "TRUST.md"
+        },
+        {
+          "kind": "article",
+          "repo": "forge",
+          "label": "Review physproof-forge TRUST.md (pure-Peano CIC_0 Landauer & 256/256 mutants)",
+          "target": "TRUST.md"
+        }
+      ]
+    },
+    {
       "id": "engine-attest-epoch3-tauceti-t1-v438",
       "short_label": "Epoch 3 Attest · TauCeti T1",
       "date_utc": "2026-12-23T20:05:00Z",

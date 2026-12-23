@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Encodes the five-module Common Model of Cognition as finite edge-list records over a five-constructor.",
-    "formal_envelope": "Pure-kernel finite combinatorics over the five-element inductive CMCModule, Architecture edge and modulation.",
-    "proof_engine": "Propositional logic equivalence for hub characterization plus kernel decide."
+    "plain_thesis": "Five-module Common Model of Cognition as finite edge-list records over CMCModule (0 Mathlib).",
+    "formal_envelope": "Pure Init combinatorics over CMCModule, Architecture edges, and modulation.",
+    "proof_engine": "Propositional hub equivalence (0 axioms) plus kernel decide."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -26,7 +26,7 @@
       "PhysProof.Cognition.no_hub_of_two_disjoint_links",
       "PhysProof.Cognition.starProcedural_workingMemory_not_hub"
     ],
-    "audit_notes": "Pure-kernel finite combinatorics over a five-element inductive type verified via assert_no_sorry."
+    "audit_notes": "Pure Init zero-Mathlib combinatorics verified via assert_pure_kernel and assert_zero_axioms on isHub_iff_relaysThrough."
   },
   "literature": {
     "bib_keys": [
@@ -36,24 +36,24 @@
     "lineage": {
       "origin": {
         "bib_key": "LairdLebiereRosenbloom2017",
-        "ref": "AI Magazine 38(4), 13-26 (2017), Fig. 1",
-        "role": "Establishes the five-module Common Model of Cognition consensus diagram."
+        "ref": "AI Mag. 38(4), Fig. 1",
+        "role": "Five-module CMC consensus diagram"
       },
       "direct_formalized_source": {
         "bib_key": "LairdLebiereRosenbloom2017",
-        "ref": "AI Magazine 38(4), 13-26 (2017), Sec. 2-4",
-        "role": "Specifies the five core CMC modules, working-memory hub links, and procedural modulation."
+        "ref": "AI Mag. 38(4), Sec. 2-4",
+        "role": "Core modules, hub links, procedural modulation"
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Collapses continuous cognitive-architecture dynamics and statistical fMRI effective-connectivity model selection into static finite directed-link graphs over five CMCModule nodes.",
+    "hypothesis_delta": "Static finite directed-link graphs over five CMCModule nodes.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Uses core Lean List and.",
-      "physlib_physlean": "No cognitive architecture graph combinatorics.",
-      "coq_rocq": "Finite directed graphs exist in.",
-      "isabelle_afp": "Directed graph libraries exist; no.",
-      "other_lean": "Foundation module for PhysProof Foundations.Cognition."
+      "mathlib4": "none",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "none"
     }
   },
   "empirical": {
@@ -64,9 +64,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Macroscopic 5-module box-and-arrow functional connectivity consensus across ACT-R, Soar.",
+      "validity_envelope": "Macroscopic 5-module functional connectivity across ACT-R and Soar.",
       "where_idealization_breaks": [
-        "Direct sensorimotor reflexes and automatic motor habits bypass cortical."
+        "Direct sensorimotor reflexes bypass working-memory hubs."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -110,14 +110,11 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Cognition.Architecture.isHub_iff_relaysThrough",
-    "informal_claim": "For any Architecture A and module c in CMCModule, c is incident.",
+    "informal_claim": "For any Architecture A and module c in CMCModule, c is a hub iff all links touch c.",
     "key_tactic_idioms": [
-      "decide",
-      "exact",
-      "intro",
-      "simp"
+      "decide"
     ],
-    "anti_goodhart_lesson": "Separating directed data links from Modulation gating tuples keeps hub theorems blind to modulatory control arrows.",
+    "anti_goodhart_lesson": "Separating data links from Modulation keeps hub theorems blind to control arrows.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
