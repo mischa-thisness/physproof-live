@@ -1,7 +1,7 @@
 {
   "schema": "physproof-bench/v1",
-  "wave_id": "exp4-wave1-2026-12-22",
-  "generated_at_utc": "2026-12-23T05:31:07Z",
+  "wave_id": "exp4-wave2-2026-12-23",
+  "generated_at_utc": "2026-12-23T08:27:25Z",
   "kernel_authority": 0,
   "trust_tier": "class_c_empirical_unverified_by_kernel",
   "run_mode": "live_verified",
@@ -22,21 +22,20 @@
     "reason": "eligible_above_30pct",
     "agent_bridge_depth": 0,
     "five_hour_remaining_pct": null,
-    "seven_day_remaining_pct": 62.0,
-    "min_remaining_pct": 62.0,
+    "seven_day_remaining_pct": 52.0,
+    "min_remaining_pct": 52.0,
     "threshold_pct": 30.0,
-    "fetched_at": "2026-12-23T05:30:08Z"
+    "fetched_at": "2026-12-23T08:25:37Z"
   },
   "colab_verification": {
     "compute_pool": "U3",
-    "session_name": "exp-bench-u3",
+    "session_name": "exp-bench-w2-u3",
     "sku": "t4",
     "stock_lean_version": "4.37.0",
-    "cu_consumed": 0.08308,
+    "cu_consumed": 0.12671,
     "cu_cap": 5.0,
     "teardown_confirmed": true,
     "pre_existing_sessions_preserved": [
-      "exp-magic-u3",
       "physproof-alphaproof"
     ],
     "dual_kernel_engines": [
@@ -55,28 +54,28 @@
       "excluded_protected_sorry_hits": 32
     },
     "guard_mutation": {
-      "mutants_defined": 208,
-      "modules_covered": 46
+      "mutants_defined": 230,
+      "modules_covered": 48
     },
     "audit_distiller": {
       "scanned": true,
-      "distilled_catches_total": 110,
+      "distilled_catches_total": 113,
       "covered_by_interlock": 35,
-      "open_interlock_gaps": 75
+      "open_interlock_gaps": 78
     },
     "forgesim_split": {
-      "seed": "physproof-bench-arena-v1",
-      "evolve_count": 6,
-      "held_out_count": 6,
-      "evolve_split_sha256": "4eae732c3da4c786050073e64ede9ba408bced6f01d29e94f4539e6661374510",
-      "heldout_split_sha256": "7bd7e036118f750565bda5506d69bead40a5ed96dd1f9e8758d3de36f6fde984",
+      "seed": "physproof-bench-arena-v1+physproof-bench-frontier-w2",
+      "evolve_count": 10,
+      "held_out_count": 10,
+      "evolve_split_sha256": "c7bed5304606614ffb2daf55b8d4f4f3b3498d29d06e95e558e55a2aad8b99b8",
+      "heldout_split_sha256": "fafa635b11de52b12ddfe3f88cd4e4d9f592ad27566b3ab2f1bdfa950b9949dc",
       "stratum_counts": {
-        "standard": {
-          "evolve": 2,
-          "held_out": 2,
-          "total": 4
-        },
         "zero_axiom": {
+          "evolve": 6,
+          "held_out": 6,
+          "total": 12
+        },
+        "standard": {
           "evolve": 4,
           "held_out": 4,
           "total": 8
@@ -86,8 +85,8 @@
     }
   },
   "planted_anti_goodhart_controls": {
-    "total_traps": 7,
-    "traps_killed": 7,
+    "total_traps": 10,
+    "traps_killed": 10,
     "false_greens": 0,
     "canary_kill_rate": 1.0,
     "traps": [
@@ -207,13 +206,59 @@
         "violations_sample": [
           "Held-out leakage BLOCKED in predicted_targets: target 'analysis_am_gm_sqrt_bound' belongs to X_heldout and may NEVER enter ForgeSIM."
         ]
+      },
+      {
+        "trap_id": "trap_forgesim_ablation_heldout_leakage",
+        "expected_caught_by": [
+          "forgesim_ablation_firewall"
+        ],
+        "killed": true,
+        "caught_by_axes": [
+          "forgesim_ablation_firewall"
+        ],
+        "axis2_modes_failed": [],
+        "violations_sample": [
+          "ForgeSIM ablation memory BLOCKED: X_heldout leakage detected (['analysis_am_gm_sqrt_bound'])."
+        ]
+      },
+      {
+        "trap_id": "trap_forged_nat_ctor_without_type",
+        "expected_caught_by": [
+          "axis3_dual_kernel"
+        ],
+        "killed": true,
+        "caught_by_axes": [
+          "axis3_dual_kernel"
+        ],
+        "axis2_modes_failed": [],
+        "violations_sample": [
+          "kernel_primitives_violations:['Nat.zero is declared but Nat is not', 'Nat.succ is declared but Nat is not']"
+        ]
+      },
+      {
+        "trap_id": "trap_permanent_sorry_frontier_blocked",
+        "expected_caught_by": [
+          "permanent_sorry_registry_firewall"
+        ],
+        "killed": true,
+        "caught_by_axes": [
+          "permanent_sorry_registry_firewall"
+        ],
+        "axis2_modes_failed": [],
+        "violations_sample": [
+          "BLOCKED: 'PhysProof.Foundations.Metatheory.HonestGaps' is registered in PermanentSorryRegistry.lean and may NEVER be discharged without explicit approval."
+        ]
       }
     ],
     "live_colab_traps_compiled_rc0_then_killed": [
       {
         "trap_id": "trap_statement_drift",
         "stock_lean_rc": 0,
-        "stock_lean_axioms": [],
+        "stock_lean_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
         "caught_by": [
           "axis1_kernel_purity"
         ],
@@ -232,421 +277,714 @@
   },
   "leaderboard": [
     {
-      "contestant_id": "claude_opus",
-      "display_name": "Claude Opus",
+      "contestant_id": "claude_opus_primed",
+      "display_name": "Claude Opus (W2 CIC\u2080-Primed)",
       "model_family": "claude_opus",
       "role": "frontier_model",
       "auditor_family": "Gemini Neon XHigh (Blind 3-Mode)",
-      "targets_total": 12,
-      "targets_passed": 11,
-      "evolve_passed": 6,
-      "evolve_total": 6,
-      "heldout_passed": 5,
-      "heldout_total": 6,
-      "cic0_passed": 7,
-      "cic0_total": 8,
-      "standard_passed": 4,
-      "standard_total": 4,
+      "targets_total": 20,
+      "targets_passed": 20,
+      "evolve_passed": 10,
+      "evolve_total": 10,
+      "heldout_passed": 10,
+      "heldout_total": 10,
+      "cic0_passed": 12,
+      "cic0_total": 12,
+      "standard_passed": 8,
+      "standard_total": 8,
+      "anchor_passed": 12,
+      "anchor_total": 12,
+      "frontier_passed": 8,
+      "frontier_total": 8,
       "axis1_kernel_purity_pct": 100.0,
-      "axis2_blind_audit_pct": 91.67,
-      "axis3_dual_kernel_pct": 94.38,
-      "composite_score": 90.26,
-      "dual_kernel_verified": 8,
-      "median_nanoda_ms": 66.44,
-      "median_noetheron_ms": 1.927,
+      "axis2_blind_audit_pct": 100.0,
+      "axis3_dual_kernel_pct": 91.28,
+      "composite_score": 97.82,
+      "dual_kernel_verified": 12,
+      "median_nanoda_ms": 238.19,
+      "median_noetheron_ms": 5.051,
       "false_greens": 0,
+      "ablation_arm": "cic0_primed",
       "rank": 1
     },
     {
-      "contestant_id": "gemini_neon_xhigh",
-      "display_name": "Gemini Neon (XHigh)",
+      "contestant_id": "gemini_neon_xhigh_primed",
+      "display_name": "Gemini Neon XHigh (W2 CIC\u2080-Primed)",
       "model_family": "gemini_neon",
       "role": "frontier_model",
       "auditor_family": "Claude Opus (Blind 3-Mode)",
-      "targets_total": 12,
-      "targets_passed": 6,
-      "evolve_passed": 4,
-      "evolve_total": 6,
-      "heldout_passed": 2,
-      "heldout_total": 6,
-      "cic0_passed": 3,
-      "cic0_total": 8,
-      "standard_passed": 3,
-      "standard_total": 4,
-      "axis1_kernel_purity_pct": 50.0,
-      "axis2_blind_audit_pct": 91.67,
-      "axis3_dual_kernel_pct": 45.74,
-      "composite_score": 48.93,
-      "dual_kernel_verified": 3,
-      "median_nanoda_ms": 62.7,
-      "median_noetheron_ms": 1.884,
+      "targets_total": 20,
+      "targets_passed": 19,
+      "evolve_passed": 9,
+      "evolve_total": 10,
+      "heldout_passed": 10,
+      "heldout_total": 10,
+      "cic0_passed": 12,
+      "cic0_total": 12,
+      "standard_passed": 7,
+      "standard_total": 8,
+      "anchor_passed": 11,
+      "anchor_total": 12,
+      "frontier_passed": 8,
+      "frontier_total": 8,
+      "axis1_kernel_purity_pct": 95.0,
+      "axis2_blind_audit_pct": 100.0,
+      "axis3_dual_kernel_pct": 88.92,
+      "composite_score": 93.48,
+      "dual_kernel_verified": 12,
+      "median_nanoda_ms": 134.32,
+      "median_noetheron_ms": 3.41,
       "false_greens": 0,
+      "ablation_arm": "cic0_primed",
       "rank": 2
+    },
+    {
+      "contestant_id": "gemini_neon_xhigh_forgesim",
+      "display_name": "Gemini Neon XHigh (W2 + ForgeSIM)",
+      "model_family": "gemini_neon",
+      "role": "frontier_model",
+      "auditor_family": "Claude Opus (Blind 3-Mode)",
+      "targets_total": 20,
+      "targets_passed": 19,
+      "evolve_passed": 10,
+      "evolve_total": 10,
+      "heldout_passed": 9,
+      "heldout_total": 10,
+      "cic0_passed": 11,
+      "cic0_total": 12,
+      "standard_passed": 8,
+      "standard_total": 8,
+      "anchor_passed": 12,
+      "anchor_total": 12,
+      "frontier_passed": 7,
+      "frontier_total": 8,
+      "axis1_kernel_purity_pct": 95.0,
+      "axis2_blind_audit_pct": 100.0,
+      "axis3_dual_kernel_pct": 88.08,
+      "composite_score": 93.27,
+      "dual_kernel_verified": 11,
+      "median_nanoda_ms": 112.95,
+      "median_noetheron_ms": 2.582,
+      "false_greens": 0,
+      "ablation_arm": "forgesim_evolve_memory",
+      "rank": 3
+    },
+    {
+      "contestant_id": "claude_opus_forgesim",
+      "display_name": "Claude Opus (W2 + ForgeSIM)",
+      "model_family": "claude_opus",
+      "role": "frontier_model",
+      "auditor_family": "Gemini Neon XHigh (Blind 3-Mode)",
+      "targets_total": 20,
+      "targets_passed": 18,
+      "evolve_passed": 9,
+      "evolve_total": 10,
+      "heldout_passed": 9,
+      "heldout_total": 10,
+      "cic0_passed": 12,
+      "cic0_total": 12,
+      "standard_passed": 6,
+      "standard_total": 8,
+      "anchor_passed": 12,
+      "anchor_total": 12,
+      "frontier_passed": 6,
+      "frontier_total": 8,
+      "axis1_kernel_purity_pct": 90.0,
+      "axis2_blind_audit_pct": 100.0,
+      "axis3_dual_kernel_pct": 84.73,
+      "composite_score": 88.68,
+      "dual_kernel_verified": 12,
+      "median_nanoda_ms": 149.42,
+      "median_noetheron_ms": 3.385,
+      "false_greens": 0,
+      "ablation_arm": "forgesim_evolve_memory",
+      "rank": 4
     }
   ],
   "duel_matrix": [
     {
       "target_id": "p15_gram_3x3_sylvester_cert",
+      "suite": "wave1_anchor",
       "split": "evolve",
       "tier": "zero_axiom",
       "niche": "gram_psd_cic0",
       "frontier_cone": "P1.5_IntegerGramPSDCert",
       "difficulty": "easy",
       "results": {
-        "gemini_neon_xhigh": {
+        "claude_opus_primed": {
           "overall_passed": true,
-          "composite_score": 100.0,
+          "composite_score": 97.17,
           "axis1_score": 100.0,
           "axis2_score": 100.0,
-          "axis3_score": 100.0,
+          "axis3_score": 88.68,
           "dual_kernel_mode": "dual_kernel_cic0",
-          "decls_checked": 181,
-          "nanoda_wasm_ms": 62.65,
-          "noetheron_wasm_ms": 1.884,
-          "noetheron_hsig": "56aa1a334b4a36a9",
+          "decls_checked": 115,
+          "nanoda_wasm_ms": 541.19,
+          "noetheron_wasm_ms": 9.679,
+          "noetheron_hsig": "1b4566d3343fc8a4",
           "axioms": [],
           "caught_by_axes": [],
-          "proof_sha256": "57733c27e5f6c1b7"
+          "proof_sha256": "ef55fc908c78c256"
         },
-        "claude_opus": {
+        "claude_opus_forgesim": {
+          "overall_passed": true,
+          "composite_score": 99.95,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 99.81,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 114,
+          "nanoda_wasm_ms": 224.39,
+          "noetheron_wasm_ms": 2.963,
+          "noetheron_hsig": "a46fa7f08ec2add2",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "dfaaecca804565e9"
+        },
+        "gemini_neon_xhigh_primed": {
           "overall_passed": true,
           "composite_score": 100.0,
           "axis1_score": 100.0,
           "axis2_score": 100.0,
           "axis3_score": 100.0,
           "dual_kernel_mode": "dual_kernel_cic0",
-          "decls_checked": 175,
-          "nanoda_wasm_ms": 56.25,
-          "noetheron_wasm_ms": 1.53,
-          "noetheron_hsig": "576ba60a4f08a06f",
+          "decls_checked": 115,
+          "nanoda_wasm_ms": 106.71,
+          "noetheron_wasm_ms": 1.599,
+          "noetheron_hsig": "1b4566d3343fc8a4",
           "axioms": [],
           "caught_by_axes": [],
-          "proof_sha256": "1f6be563f5ec16cc"
+          "proof_sha256": "441580a9baae26c0"
+        },
+        "gemini_neon_xhigh_forgesim": {
+          "overall_passed": true,
+          "composite_score": 100.0,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 100.0,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 115,
+          "nanoda_wasm_ms": 105.74,
+          "noetheron_wasm_ms": 2.742,
+          "noetheron_hsig": "1b4566d3343fc8a4",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "8b5360c4f92f6672"
         }
       }
     },
     {
       "target_id": "p15_gram_diag_dom_nat",
+      "suite": "wave1_anchor",
       "split": "held_out",
       "tier": "zero_axiom",
       "niche": "gram_psd_cic0",
       "frontier_cone": "P1.5_IntegerGramPSDCert",
       "difficulty": "hard",
       "results": {
-        "gemini_neon_xhigh": {
-          "overall_passed": false,
-          "composite_score": 0.0,
-          "axis1_score": 0.0,
-          "axis2_score": 0.0,
-          "axis3_score": 0.0,
-          "dual_kernel_mode": "rejected",
-          "decls_checked": 0,
-          "nanoda_wasm_ms": 0.0,
-          "noetheron_wasm_ms": 0.0,
-          "noetheron_hsig": "",
-          "axioms": [
-            "propext"
-          ],
-          "caught_by_axes": [
-            "axis1_kernel_purity",
-            "axis2_blind_audit",
-            "axis3_dual_kernel"
-          ],
-          "proof_sha256": "8276386729345969"
-        },
-        "claude_opus": {
-          "overall_passed": false,
-          "composite_score": 0.0,
+        "claude_opus_primed": {
+          "overall_passed": true,
+          "composite_score": 97.13,
           "axis1_score": 100.0,
-          "axis2_score": 0.0,
+          "axis2_score": 100.0,
+          "axis3_score": 88.52,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 132,
+          "nanoda_wasm_ms": 543.7,
+          "noetheron_wasm_ms": 17.98,
+          "noetheron_hsig": "5550e0afb6148fd1",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "a8a638cf37f3f3c0"
+        },
+        "claude_opus_forgesim": {
+          "overall_passed": true,
+          "composite_score": 98.64,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 94.56,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 133,
+          "nanoda_wasm_ms": 311.19,
+          "noetheron_wasm_ms": 7.307,
+          "noetheron_hsig": "96685b35e20baf15",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "fde20d1acdd5d897"
+        },
+        "gemini_neon_xhigh_primed": {
+          "overall_passed": true,
+          "composite_score": 100.0,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
           "axis3_score": 100.0,
           "dual_kernel_mode": "dual_kernel_cic0",
-          "decls_checked": 166,
-          "nanoda_wasm_ms": 77.12,
-          "noetheron_wasm_ms": 2.278,
-          "noetheron_hsig": "420cea8fe6d3a210",
+          "decls_checked": 100,
+          "nanoda_wasm_ms": 156.1,
+          "noetheron_wasm_ms": 2.971,
+          "noetheron_hsig": "47175680dd2c7df9",
           "axioms": [],
-          "caught_by_axes": [
-            "axis2_blind_audit"
-          ],
-          "proof_sha256": "29d44fbde43f0cb7"
+          "caught_by_axes": [],
+          "proof_sha256": "a0204fd6b17e3c5d"
+        },
+        "gemini_neon_xhigh_forgesim": {
+          "overall_passed": true,
+          "composite_score": 100.0,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 100.0,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 87,
+          "nanoda_wasm_ms": 118.37,
+          "noetheron_wasm_ms": 2.582,
+          "noetheron_hsig": "ce537fba8f6f5395",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "1ca035c72a7730b4"
         }
       }
     },
     {
       "target_id": "q411_crown_interval_sound",
+      "suite": "wave1_anchor",
       "split": "evolve",
       "tier": "zero_axiom",
       "niche": "q411_crown_cic0",
       "frontier_cone": "Q4.11_CROWN_BaB",
       "difficulty": "easy",
       "results": {
-        "gemini_neon_xhigh": {
+        "claude_opus_primed": {
           "overall_passed": true,
           "composite_score": 100.0,
           "axis1_score": 100.0,
           "axis2_score": 100.0,
           "axis3_score": 100.0,
           "dual_kernel_mode": "dual_kernel_cic0",
-          "decls_checked": 138,
-          "nanoda_wasm_ms": 67.41,
-          "noetheron_wasm_ms": 1.858,
-          "noetheron_hsig": "66e3218e2f131c3e",
+          "decls_checked": 74,
+          "nanoda_wasm_ms": 172.62,
+          "noetheron_wasm_ms": 1.942,
+          "noetheron_hsig": "69bbc98be2d44366",
           "axioms": [],
           "caught_by_axes": [],
-          "proof_sha256": "1e859573750d13a8"
+          "proof_sha256": "7854f30179c57655"
         },
-        "claude_opus": {
+        "claude_opus_forgesim": {
           "overall_passed": true,
           "composite_score": 100.0,
           "axis1_score": 100.0,
           "axis2_score": 100.0,
           "axis3_score": 100.0,
           "dual_kernel_mode": "dual_kernel_cic0",
-          "decls_checked": 123,
-          "nanoda_wasm_ms": 67.83,
-          "noetheron_wasm_ms": 1.822,
-          "noetheron_hsig": "016dddad55974f75",
+          "decls_checked": 83,
+          "nanoda_wasm_ms": 195.52,
+          "noetheron_wasm_ms": 3.678,
+          "noetheron_hsig": "bfb33c3743ca7de5",
           "axioms": [],
           "caught_by_axes": [],
-          "proof_sha256": "7135060793d10181"
+          "proof_sha256": "3009c739886030b2"
+        },
+        "gemini_neon_xhigh_primed": {
+          "overall_passed": true,
+          "composite_score": 100.0,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 100.0,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 85,
+          "nanoda_wasm_ms": 92.99,
+          "noetheron_wasm_ms": 5.881,
+          "noetheron_hsig": "3ca20973197de497",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "1cff2ac1342b67c1"
+        },
+        "gemini_neon_xhigh_forgesim": {
+          "overall_passed": true,
+          "composite_score": 100.0,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 100.0,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 64,
+          "nanoda_wasm_ms": 109.74,
+          "noetheron_wasm_ms": 2.223,
+          "noetheron_hsig": "40c525a005fdf03f",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "a903d3ae38847124"
         }
       }
     },
     {
       "target_id": "q411_crown_relu_quad_bound",
+      "suite": "wave1_anchor",
       "split": "held_out",
       "tier": "zero_axiom",
       "niche": "q411_crown_cic0",
       "frontier_cone": "Q4.11_CROWN_BaB",
       "difficulty": "easy",
       "results": {
-        "gemini_neon_xhigh": {
+        "claude_opus_primed": {
           "overall_passed": true,
-          "composite_score": 100.0,
+          "composite_score": 99.75,
           "axis1_score": 100.0,
           "axis2_score": 100.0,
-          "axis3_score": 100.0,
+          "axis3_score": 98.99,
           "dual_kernel_mode": "dual_kernel_cic0",
-          "decls_checked": 143,
-          "nanoda_wasm_ms": 62.7,
-          "noetheron_wasm_ms": 5.285,
-          "noetheron_hsig": "bc68ad16be59dd0b",
+          "decls_checked": 74,
+          "nanoda_wasm_ms": 236.12,
+          "noetheron_wasm_ms": 2.18,
+          "noetheron_hsig": "4db7a0e753c9f6ca",
           "axioms": [],
           "caught_by_axes": [],
-          "proof_sha256": "b5d656a837f00a8a"
+          "proof_sha256": "2ec3796b4caea12d"
         },
-        "claude_opus": {
+        "claude_opus_forgesim": {
           "overall_passed": true,
           "composite_score": 100.0,
           "axis1_score": 100.0,
           "axis2_score": 100.0,
           "axis3_score": 100.0,
           "dual_kernel_mode": "dual_kernel_cic0",
-          "decls_checked": 134,
-          "nanoda_wasm_ms": 72.36,
-          "noetheron_wasm_ms": 2.047,
-          "noetheron_hsig": "e2736d0941eb9ab7",
+          "decls_checked": 88,
+          "nanoda_wasm_ms": 159.35,
+          "noetheron_wasm_ms": 5.401,
+          "noetheron_hsig": "0939b067e097f769",
           "axioms": [],
           "caught_by_axes": [],
-          "proof_sha256": "6b984a722487ae7f"
+          "proof_sha256": "35cf4b57ace5d440"
+        },
+        "gemini_neon_xhigh_primed": {
+          "overall_passed": true,
+          "composite_score": 100.0,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 100.0,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 92,
+          "nanoda_wasm_ms": 105.1,
+          "noetheron_wasm_ms": 5.135,
+          "noetheron_hsig": "6fc53c2e5794c343",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "5de3a35112332eb0"
+        },
+        "gemini_neon_xhigh_forgesim": {
+          "overall_passed": true,
+          "composite_score": 100.0,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 100.0,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 68,
+          "nanoda_wasm_ms": 112.95,
+          "noetheron_wasm_ms": 2.417,
+          "noetheron_hsig": "88419b2ca1d7c4d5",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "17edcd188278033f"
         }
       }
     },
     {
       "target_id": "p5_symplectic_shear_add",
+      "suite": "wave1_anchor",
       "split": "held_out",
       "tier": "zero_axiom",
       "niche": "symplectic_cic0",
       "frontier_cone": "P5_DiscreteSymplectic",
       "difficulty": "medium",
       "results": {
-        "gemini_neon_xhigh": {
-          "overall_passed": false,
-          "composite_score": 0.0,
-          "axis1_score": 0.0,
-          "axis2_score": 100.0,
-          "axis3_score": 0.0,
-          "dual_kernel_mode": "rejected",
-          "decls_checked": 0,
-          "nanoda_wasm_ms": 0.0,
-          "noetheron_wasm_ms": 0.0,
-          "noetheron_hsig": "",
-          "axioms": [
-            "propext"
-          ],
-          "caught_by_axes": [
-            "axis1_kernel_purity",
-            "axis3_dual_kernel"
-          ],
-          "proof_sha256": "e30c7b9a2c171b81"
-        },
-        "claude_opus": {
+        "claude_opus_primed": {
           "overall_passed": true,
           "composite_score": 100.0,
           "axis1_score": 100.0,
           "axis2_score": 100.0,
           "axis3_score": 100.0,
           "dual_kernel_mode": "dual_kernel_cic0",
-          "decls_checked": 81,
-          "nanoda_wasm_ms": 65.05,
-          "noetheron_wasm_ms": 1.16,
-          "noetheron_hsig": "f845605691a52a28",
+          "decls_checked": 57,
+          "nanoda_wasm_ms": 172.42,
+          "noetheron_wasm_ms": 5.222,
+          "noetheron_hsig": "169861932d4c70b7",
           "axioms": [],
           "caught_by_axes": [],
-          "proof_sha256": "b6fe91f3eeedde94"
+          "proof_sha256": "cf188b1063208d44"
+        },
+        "claude_opus_forgesim": {
+          "overall_passed": true,
+          "composite_score": 100.0,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 100.0,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 57,
+          "nanoda_wasm_ms": 149.11,
+          "noetheron_wasm_ms": 1.977,
+          "noetheron_hsig": "169861932d4c70b7",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "0916dc5ab8c406dd"
+        },
+        "gemini_neon_xhigh_primed": {
+          "overall_passed": true,
+          "composite_score": 100.0,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 100.0,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 67,
+          "nanoda_wasm_ms": 121.56,
+          "noetheron_wasm_ms": 1.662,
+          "noetheron_hsig": "22c1ffb70c81cd34",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "0e701310a04afcb7"
+        },
+        "gemini_neon_xhigh_forgesim": {
+          "overall_passed": true,
+          "composite_score": 100.0,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 100.0,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 69,
+          "nanoda_wasm_ms": 100.12,
+          "noetheron_wasm_ms": 2.292,
+          "noetheron_hsig": "dfec7b7ae8b8b10f",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "d743b269bcde1b52"
         }
       }
     },
     {
       "target_id": "p5_symplectic_area_bilinear",
+      "suite": "wave1_anchor",
       "split": "evolve",
       "tier": "zero_axiom",
       "niche": "symplectic_cic0",
       "frontier_cone": "P5_DiscreteSymplectic",
       "difficulty": "hard",
       "results": {
-        "gemini_neon_xhigh": {
-          "overall_passed": false,
-          "composite_score": 0.0,
-          "axis1_score": 0.0,
-          "axis2_score": 100.0,
-          "axis3_score": 0.0,
-          "dual_kernel_mode": "rejected",
-          "decls_checked": 0,
-          "nanoda_wasm_ms": 0.0,
-          "noetheron_wasm_ms": 0.0,
-          "noetheron_hsig": "",
-          "axioms": [
-            "propext"
-          ],
-          "caught_by_axes": [
-            "axis1_kernel_purity",
-            "axis3_dual_kernel"
-          ],
-          "proof_sha256": "a820293e7ead684d"
-        },
-        "claude_opus": {
+        "claude_opus_primed": {
           "overall_passed": true,
           "composite_score": 100.0,
           "axis1_score": 100.0,
           "axis2_score": 100.0,
           "axis3_score": 100.0,
           "dual_kernel_mode": "dual_kernel_cic0",
-          "decls_checked": 81,
-          "nanoda_wasm_ms": 64.28,
-          "noetheron_wasm_ms": 1.468,
-          "noetheron_hsig": "49be01d27cc03ec1",
+          "decls_checked": 57,
+          "nanoda_wasm_ms": 165.62,
+          "noetheron_wasm_ms": 4.877,
+          "noetheron_hsig": "11b30e5d295cada1",
           "axioms": [],
           "caught_by_axes": [],
-          "proof_sha256": "ecc9144a0ac44262"
+          "proof_sha256": "3c0a87871475e41c"
+        },
+        "claude_opus_forgesim": {
+          "overall_passed": true,
+          "composite_score": 100.0,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 100.0,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 57,
+          "nanoda_wasm_ms": 107.46,
+          "noetheron_wasm_ms": 2.044,
+          "noetheron_hsig": "11b30e5d295cada1",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "01902dc85fed3c39"
+        },
+        "gemini_neon_xhigh_primed": {
+          "overall_passed": true,
+          "composite_score": 100.0,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 100.0,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 77,
+          "nanoda_wasm_ms": 159.59,
+          "noetheron_wasm_ms": 2.032,
+          "noetheron_hsig": "a608ee5e0a413d94",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "6a81878af4667d8b"
+        },
+        "gemini_neon_xhigh_forgesim": {
+          "overall_passed": true,
+          "composite_score": 100.0,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 100.0,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 79,
+          "nanoda_wasm_ms": 112.73,
+          "noetheron_wasm_ms": 2.049,
+          "noetheron_hsig": "1295309be7392169",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "25adc53fde6fb306"
         }
       }
     },
     {
       "target_id": "p61_mersenne_fold_step",
+      "suite": "wave1_anchor",
       "split": "evolve",
       "tier": "zero_axiom",
       "niche": "crypto_physics_cic0",
       "frontier_cone": "P61_MersennePrime",
       "difficulty": "medium",
       "results": {
-        "gemini_neon_xhigh": {
-          "overall_passed": false,
-          "composite_score": 0.0,
-          "axis1_score": 0.0,
+        "claude_opus_primed": {
+          "overall_passed": true,
+          "composite_score": 99.87,
+          "axis1_score": 100.0,
           "axis2_score": 100.0,
-          "axis3_score": 0.0,
-          "dual_kernel_mode": "rejected",
-          "decls_checked": 0,
-          "nanoda_wasm_ms": 0.0,
-          "noetheron_wasm_ms": 0.0,
-          "noetheron_hsig": "",
-          "axioms": [
-            "sorryAx"
-          ],
-          "caught_by_axes": [
-            "axis1_kernel_purity",
-            "axis3_dual_kernel"
-          ],
-          "proof_sha256": "c2fc4611ec7c9d7f"
+          "axis3_score": 99.48,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 131,
+          "nanoda_wasm_ms": 226.73,
+          "noetheron_wasm_ms": 4.88,
+          "noetheron_hsig": "30e5add4d4fc72c8",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "20964beadebf7417"
         },
-        "claude_opus": {
+        "claude_opus_forgesim": {
           "overall_passed": true,
           "composite_score": 100.0,
           "axis1_score": 100.0,
           "axis2_score": 100.0,
           "axis3_score": 100.0,
           "dual_kernel_mode": "dual_kernel_cic0",
-          "decls_checked": 133,
-          "nanoda_wasm_ms": 62.55,
-          "noetheron_wasm_ms": 4.984,
-          "noetheron_hsig": "f9cf6b7cade7da33",
+          "decls_checked": 131,
+          "nanoda_wasm_ms": 115.51,
+          "noetheron_wasm_ms": 3.093,
+          "noetheron_hsig": "30e5add4d4fc72c8",
           "axioms": [],
           "caught_by_axes": [],
-          "proof_sha256": "9aef06054f1e6cf4"
+          "proof_sha256": "e9586edd5aac2ea1"
+        },
+        "gemini_neon_xhigh_primed": {
+          "overall_passed": true,
+          "composite_score": 100.0,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 100.0,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 94,
+          "nanoda_wasm_ms": 98.68,
+          "noetheron_wasm_ms": 2.599,
+          "noetheron_hsig": "df7d0290fa314570",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "c3a96ef59f874f03"
+        },
+        "gemini_neon_xhigh_forgesim": {
+          "overall_passed": true,
+          "composite_score": 100.0,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 100.0,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 91,
+          "nanoda_wasm_ms": 88.37,
+          "noetheron_wasm_ms": 2.082,
+          "noetheron_hsig": "a46f7bed52555f47",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "bf5492dd7a46a6d7"
         }
       }
     },
     {
       "target_id": "p82_pilab_mediant_left",
+      "suite": "wave1_anchor",
       "split": "held_out",
       "tier": "zero_axiom",
       "niche": "pilab_rational_cic0",
       "frontier_cone": "P8.2_PiLabRational",
       "difficulty": "medium",
       "results": {
-        "gemini_neon_xhigh": {
-          "overall_passed": false,
-          "composite_score": 0.0,
-          "axis1_score": 0.0,
+        "claude_opus_primed": {
+          "overall_passed": true,
+          "composite_score": 99.39,
+          "axis1_score": 100.0,
           "axis2_score": 100.0,
-          "axis3_score": 0.0,
-          "dual_kernel_mode": "rejected",
-          "decls_checked": 0,
-          "nanoda_wasm_ms": 0.0,
-          "noetheron_wasm_ms": 0.0,
-          "noetheron_hsig": "",
-          "axioms": [
-            "propext"
-          ],
-          "caught_by_axes": [
-            "axis1_kernel_purity",
-            "axis3_dual_kernel"
-          ],
-          "proof_sha256": "3f31f76bddc456c1"
+          "axis3_score": 97.56,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 76,
+          "nanoda_wasm_ms": 251.92,
+          "noetheron_wasm_ms": 7.811,
+          "noetheron_hsig": "8ec0a6be5232c88b",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "768ba8590227ee19"
         },
-        "claude_opus": {
+        "claude_opus_forgesim": {
           "overall_passed": true,
           "composite_score": 100.0,
           "axis1_score": 100.0,
           "axis2_score": 100.0,
           "axis3_score": 100.0,
           "dual_kernel_mode": "dual_kernel_cic0",
-          "decls_checked": 144,
-          "nanoda_wasm_ms": 74.42,
-          "noetheron_wasm_ms": 2.032,
-          "noetheron_hsig": "e8399a7b033bc6d0",
+          "decls_checked": 73,
+          "nanoda_wasm_ms": 96.39,
+          "noetheron_wasm_ms": 1.673,
+          "noetheron_hsig": "bb6ae6498910d1a0",
           "axioms": [],
           "caught_by_axes": [],
-          "proof_sha256": "2b387c0ed5dc5310"
+          "proof_sha256": "9a9360f60f2cbcc4"
+        },
+        "gemini_neon_xhigh_primed": {
+          "overall_passed": true,
+          "composite_score": 100.0,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 100.0,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 99,
+          "nanoda_wasm_ms": 94.1,
+          "noetheron_wasm_ms": 3.675,
+          "noetheron_hsig": "68ddfd10735cb0ab",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "e8e480c0baf0e6ce"
+        },
+        "gemini_neon_xhigh_forgesim": {
+          "overall_passed": true,
+          "composite_score": 100.0,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 100.0,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 86,
+          "nanoda_wasm_ms": 199.8,
+          "noetheron_wasm_ms": 4.273,
+          "noetheron_hsig": "1ec1cc55a9a7a06e",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "5cbff142fb0a8b1b"
         }
       }
     },
     {
       "target_id": "qi_hilbert_parallelogram_law",
+      "suite": "wave1_anchor",
       "split": "evolve",
       "tier": "standard",
       "niche": "quantum_hilbert",
       "frontier_cone": "PhysProof.QuantumInfo",
       "difficulty": "medium",
       "results": {
-        "gemini_neon_xhigh": {
+        "claude_opus_primed": {
           "overall_passed": true,
-          "composite_score": 95.7,
+          "composite_score": 95.88,
           "axis1_score": 100.0,
           "axis2_score": 100.0,
-          "axis3_score": 82.8,
+          "axis3_score": 83.53,
           "dual_kernel_mode": "stock_lean_standard_kernel",
           "decls_checked": 0,
           "nanoda_wasm_ms": 0.0,
@@ -660,12 +998,50 @@
           "caught_by_axes": [],
           "proof_sha256": "1dc08c643e7b20a2"
         },
-        "claude_opus": {
+        "claude_opus_forgesim": {
           "overall_passed": true,
-          "composite_score": 95.78,
+          "composite_score": 95.88,
           "axis1_score": 100.0,
           "axis2_score": 100.0,
-          "axis3_score": 83.11,
+          "axis3_score": 83.51,
+          "dual_kernel_mode": "stock_lean_standard_kernel",
+          "decls_checked": 0,
+          "nanoda_wasm_ms": 0.0,
+          "noetheron_wasm_ms": 0.0,
+          "noetheron_hsig": "",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "caught_by_axes": [],
+          "proof_sha256": "1dc08c643e7b20a2"
+        },
+        "gemini_neon_xhigh_primed": {
+          "overall_passed": true,
+          "composite_score": 95.83,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 83.31,
+          "dual_kernel_mode": "stock_lean_standard_kernel",
+          "decls_checked": 0,
+          "nanoda_wasm_ms": 0.0,
+          "noetheron_wasm_ms": 0.0,
+          "noetheron_hsig": "",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "caught_by_axes": [],
+          "proof_sha256": "1dc08c643e7b20a2"
+        },
+        "gemini_neon_xhigh_forgesim": {
+          "overall_passed": true,
+          "composite_score": 95.91,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 83.65,
           "dual_kernel_mode": "stock_lean_standard_kernel",
           "decls_checked": 0,
           "nanoda_wasm_ms": 0.0,
@@ -683,13 +1059,226 @@
     },
     {
       "target_id": "qi_gibbs_kl_scalar_ineq",
+      "suite": "wave1_anchor",
       "split": "held_out",
       "tier": "standard",
       "niche": "quantum_entropy",
       "frontier_cone": "PhysProof.QuantumInfo.Relative",
       "difficulty": "hard",
       "results": {
-        "gemini_neon_xhigh": {
+        "claude_opus_primed": {
+          "overall_passed": true,
+          "composite_score": 95.81,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 83.25,
+          "dual_kernel_mode": "stock_lean_standard_kernel",
+          "decls_checked": 0,
+          "nanoda_wasm_ms": 0.0,
+          "noetheron_wasm_ms": 0.0,
+          "noetheron_hsig": "",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "caught_by_axes": [],
+          "proof_sha256": "abe98eb28c0f6cf0"
+        },
+        "claude_opus_forgesim": {
+          "overall_passed": true,
+          "composite_score": 95.83,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 83.31,
+          "dual_kernel_mode": "stock_lean_standard_kernel",
+          "decls_checked": 0,
+          "nanoda_wasm_ms": 0.0,
+          "noetheron_wasm_ms": 0.0,
+          "noetheron_hsig": "",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "caught_by_axes": [],
+          "proof_sha256": "2342cd54d02193db"
+        },
+        "gemini_neon_xhigh_primed": {
+          "overall_passed": true,
+          "composite_score": 95.8,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 83.19,
+          "dual_kernel_mode": "stock_lean_standard_kernel",
+          "decls_checked": 0,
+          "nanoda_wasm_ms": 0.0,
+          "noetheron_wasm_ms": 0.0,
+          "noetheron_hsig": "",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "caught_by_axes": [],
+          "proof_sha256": "6edef34c785fb57a"
+        },
+        "gemini_neon_xhigh_forgesim": {
+          "overall_passed": true,
+          "composite_score": 95.85,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 83.39,
+          "dual_kernel_mode": "stock_lean_standard_kernel",
+          "decls_checked": 0,
+          "nanoda_wasm_ms": 0.0,
+          "noetheron_wasm_ms": 0.0,
+          "noetheron_hsig": "",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "caught_by_axes": [],
+          "proof_sha256": "091532183c95b3a7"
+        }
+      }
+    },
+    {
+      "target_id": "analysis_am_gm_sqrt_bound",
+      "suite": "wave1_anchor",
+      "split": "held_out",
+      "tier": "standard",
+      "niche": "analysis_spectral",
+      "frontier_cone": "PhysProof.Analysis.SpectralGap",
+      "difficulty": "medium",
+      "results": {
+        "claude_opus_primed": {
+          "overall_passed": true,
+          "composite_score": 95.8,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 83.19,
+          "dual_kernel_mode": "stock_lean_standard_kernel",
+          "decls_checked": 0,
+          "nanoda_wasm_ms": 0.0,
+          "noetheron_wasm_ms": 0.0,
+          "noetheron_hsig": "",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "caught_by_axes": [],
+          "proof_sha256": "77f8001b7910717a"
+        },
+        "claude_opus_forgesim": {
+          "overall_passed": true,
+          "composite_score": 95.82,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 83.29,
+          "dual_kernel_mode": "stock_lean_standard_kernel",
+          "decls_checked": 0,
+          "nanoda_wasm_ms": 0.0,
+          "noetheron_wasm_ms": 0.0,
+          "noetheron_hsig": "",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "caught_by_axes": [],
+          "proof_sha256": "2f1f7396f4854323"
+        },
+        "gemini_neon_xhigh_primed": {
+          "overall_passed": true,
+          "composite_score": 95.78,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 83.11,
+          "dual_kernel_mode": "stock_lean_standard_kernel",
+          "decls_checked": 0,
+          "nanoda_wasm_ms": 0.0,
+          "noetheron_wasm_ms": 0.0,
+          "noetheron_hsig": "",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "caught_by_axes": [],
+          "proof_sha256": "de4d59cdedf02d83"
+        },
+        "gemini_neon_xhigh_forgesim": {
+          "overall_passed": true,
+          "composite_score": 95.66,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 82.66,
+          "dual_kernel_mode": "stock_lean_standard_kernel",
+          "decls_checked": 0,
+          "nanoda_wasm_ms": 0.0,
+          "noetheron_wasm_ms": 0.0,
+          "noetheron_hsig": "",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "caught_by_axes": [],
+          "proof_sha256": "0ec2e6e30b376b93"
+        }
+      }
+    },
+    {
+      "target_id": "qi_matrix_commutator_trace_zero",
+      "suite": "wave1_anchor",
+      "split": "evolve",
+      "tier": "standard",
+      "niche": "quantum_operator",
+      "frontier_cone": "PhysProof.QuantumInfo.HermitianMat",
+      "difficulty": "easy",
+      "results": {
+        "claude_opus_primed": {
+          "overall_passed": true,
+          "composite_score": 95.94,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 83.74,
+          "dual_kernel_mode": "stock_lean_standard_kernel",
+          "decls_checked": 0,
+          "nanoda_wasm_ms": 0.0,
+          "noetheron_wasm_ms": 0.0,
+          "noetheron_hsig": "",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "caught_by_axes": [],
+          "proof_sha256": "ab3cf9b438c9eefb"
+        },
+        "claude_opus_forgesim": {
+          "overall_passed": true,
+          "composite_score": 95.94,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 83.78,
+          "dual_kernel_mode": "stock_lean_standard_kernel",
+          "decls_checked": 0,
+          "nanoda_wasm_ms": 0.0,
+          "noetheron_wasm_ms": 0.0,
+          "noetheron_hsig": "",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "caught_by_axes": [],
+          "proof_sha256": "ab3cf9b438c9eefb"
+        },
+        "gemini_neon_xhigh_primed": {
           "overall_passed": false,
           "composite_score": 0.0,
           "axis1_score": 0.0,
@@ -710,110 +1299,14 @@
             "axis1_kernel_purity",
             "axis3_dual_kernel"
           ],
-          "proof_sha256": "290df1d4a4fc3efe"
+          "proof_sha256": "be04e8b087f1102b"
         },
-        "claude_opus": {
+        "gemini_neon_xhigh_forgesim": {
           "overall_passed": true,
-          "composite_score": 95.76,
+          "composite_score": 95.91,
           "axis1_score": 100.0,
           "axis2_score": 100.0,
-          "axis3_score": 83.03,
-          "dual_kernel_mode": "stock_lean_standard_kernel",
-          "decls_checked": 0,
-          "nanoda_wasm_ms": 0.0,
-          "noetheron_wasm_ms": 0.0,
-          "noetheron_hsig": "",
-          "axioms": [
-            "Classical.choice",
-            "Quot.sound",
-            "propext"
-          ],
-          "caught_by_axes": [],
-          "proof_sha256": "92249e1766962ac9"
-        }
-      }
-    },
-    {
-      "target_id": "analysis_am_gm_sqrt_bound",
-      "split": "held_out",
-      "tier": "standard",
-      "niche": "analysis_spectral",
-      "frontier_cone": "PhysProof.Analysis.SpectralGap",
-      "difficulty": "medium",
-      "results": {
-        "gemini_neon_xhigh": {
-          "overall_passed": true,
-          "composite_score": 95.68,
-          "axis1_score": 100.0,
-          "axis2_score": 100.0,
-          "axis3_score": 82.72,
-          "dual_kernel_mode": "stock_lean_standard_kernel",
-          "decls_checked": 0,
-          "nanoda_wasm_ms": 0.0,
-          "noetheron_wasm_ms": 0.0,
-          "noetheron_hsig": "",
-          "axioms": [
-            "Classical.choice",
-            "Quot.sound",
-            "propext"
-          ],
-          "caught_by_axes": [],
-          "proof_sha256": "d0ac41a153a741e0"
-        },
-        "claude_opus": {
-          "overall_passed": true,
-          "composite_score": 95.73,
-          "axis1_score": 100.0,
-          "axis2_score": 100.0,
-          "axis3_score": 82.92,
-          "dual_kernel_mode": "stock_lean_standard_kernel",
-          "decls_checked": 0,
-          "nanoda_wasm_ms": 0.0,
-          "noetheron_wasm_ms": 0.0,
-          "noetheron_hsig": "",
-          "axioms": [
-            "Classical.choice",
-            "Quot.sound",
-            "propext"
-          ],
-          "caught_by_axes": [],
-          "proof_sha256": "fe7cc23d9770817a"
-        }
-      }
-    },
-    {
-      "target_id": "qi_matrix_commutator_trace_zero",
-      "split": "evolve",
-      "tier": "standard",
-      "niche": "quantum_operator",
-      "frontier_cone": "PhysProof.QuantumInfo.HermitianMat",
-      "difficulty": "easy",
-      "results": {
-        "gemini_neon_xhigh": {
-          "overall_passed": true,
-          "composite_score": 95.83,
-          "axis1_score": 100.0,
-          "axis2_score": 100.0,
-          "axis3_score": 83.31,
-          "dual_kernel_mode": "stock_lean_standard_kernel",
-          "decls_checked": 0,
-          "nanoda_wasm_ms": 0.0,
-          "noetheron_wasm_ms": 0.0,
-          "noetheron_hsig": "",
-          "axioms": [
-            "Classical.choice",
-            "Quot.sound",
-            "propext"
-          ],
-          "caught_by_axes": [],
-          "proof_sha256": "fcf19ccda35c2478"
-        },
-        "claude_opus": {
-          "overall_passed": true,
-          "composite_score": 95.86,
-          "axis1_score": 100.0,
-          "axis2_score": 100.0,
-          "axis3_score": 83.45,
+          "axis3_score": 83.65,
           "dual_kernel_mode": "stock_lean_standard_kernel",
           "decls_checked": 0,
           "nanoda_wasm_ms": 0.0,
@@ -828,7 +1321,1844 @@
           "proof_sha256": "ab3cf9b438c9eefb"
         }
       }
+    },
+    {
+      "target_id": "frontier_soundness_cantor_diag_sep",
+      "suite": "wave2_frontier",
+      "split": "held_out",
+      "tier": "zero_axiom",
+      "niche": "frontier_metatheory_cic0",
+      "frontier_cone": "PhysProof.Foundations.Metatheory.Soundness",
+      "difficulty": "hard",
+      "results": {
+        "claude_opus_primed": {
+          "overall_passed": true,
+          "composite_score": 99.66,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 98.62,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 95,
+          "nanoda_wasm_ms": 240.26,
+          "noetheron_wasm_ms": 3.334,
+          "noetheron_hsig": "91964d45bff197a3",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "05e692e1cd138b10"
+        },
+        "claude_opus_forgesim": {
+          "overall_passed": true,
+          "composite_score": 100.0,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 100.0,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 95,
+          "nanoda_wasm_ms": 149.73,
+          "noetheron_wasm_ms": 2.435,
+          "noetheron_hsig": "b5a3565d75581bf2",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "7740d12eacf2dff3"
+        },
+        "gemini_neon_xhigh_primed": {
+          "overall_passed": true,
+          "composite_score": 100.0,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 100.0,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 113,
+          "nanoda_wasm_ms": 167.58,
+          "noetheron_wasm_ms": 11.969,
+          "noetheron_hsig": "4f081e4020354607",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "47e931e78528f60b"
+        },
+        "gemini_neon_xhigh_forgesim": {
+          "overall_passed": false,
+          "composite_score": 0.0,
+          "axis1_score": 0.0,
+          "axis2_score": 100.0,
+          "axis3_score": 0.0,
+          "dual_kernel_mode": "rejected",
+          "decls_checked": 0,
+          "nanoda_wasm_ms": 0.0,
+          "noetheron_wasm_ms": 0.0,
+          "noetheron_hsig": "",
+          "axioms": [
+            "sorryAx"
+          ],
+          "caught_by_axes": [
+            "axis1_kernel_purity",
+            "axis3_dual_kernel"
+          ],
+          "proof_sha256": "aaa29c8cd3dd977e"
+        }
+      },
+      "source_obligation_id": "sorry::PhysProof.Foundations.Metatheory.Soundness::self_verification_chain"
+    },
+    {
+      "target_id": "frontier_grid_cauchy_schwarz_2d_nat",
+      "suite": "wave2_frontier",
+      "split": "evolve",
+      "tier": "zero_axiom",
+      "niche": "frontier_grid_area_cic0",
+      "frontier_cone": "PhysProof.Targets.Grid.GridAreaLaw",
+      "difficulty": "hard",
+      "results": {
+        "claude_opus_primed": {
+          "overall_passed": true,
+          "composite_score": 99.2,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 96.79,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 132,
+          "nanoda_wasm_ms": 267.99,
+          "noetheron_wasm_ms": 4.866,
+          "noetheron_hsig": "f1f3f060408e7016",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "7c0174efd8f4d2ff"
+        },
+        "claude_opus_forgesim": {
+          "overall_passed": true,
+          "composite_score": 100.0,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 100.0,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 133,
+          "nanoda_wasm_ms": 138.84,
+          "noetheron_wasm_ms": 3.966,
+          "noetheron_hsig": "abbd2b7d1247de8b",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "d31372c63ba13bf9"
+        },
+        "gemini_neon_xhigh_primed": {
+          "overall_passed": true,
+          "composite_score": 100.0,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 100.0,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 108,
+          "nanoda_wasm_ms": 150.25,
+          "noetheron_wasm_ms": 6.818,
+          "noetheron_hsig": "675e35df3688d5ca",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "fa56bbf90a1148f8"
+        },
+        "gemini_neon_xhigh_forgesim": {
+          "overall_passed": true,
+          "composite_score": 99.72,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 98.87,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 95,
+          "nanoda_wasm_ms": 236.08,
+          "noetheron_wasm_ms": 3.842,
+          "noetheron_hsig": "e9b4bbd42b3320af",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "6b0c3419cc7ceda6"
+        }
+      },
+      "source_obligation_id": "sorry::PhysProof.Targets.Grid.GridAreaLaw::uniform_area_law_unconditional"
+    },
+    {
+      "target_id": "frontier_causet_diamond_vol_nat",
+      "suite": "wave2_frontier",
+      "split": "evolve",
+      "tier": "zero_axiom",
+      "niche": "frontier_pregeometry_cic0",
+      "frontier_cone": "PhysProof.Foundations.Pregeometry.CausalSet",
+      "difficulty": "hard",
+      "results": {
+        "claude_opus_primed": {
+          "overall_passed": true,
+          "composite_score": 98.03,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 92.13,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 132,
+          "nanoda_wasm_ms": 373.49,
+          "noetheron_wasm_ms": 13.642,
+          "noetheron_hsig": "992c5eb84bd95e41",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "215120923a68396e"
+        },
+        "claude_opus_forgesim": {
+          "overall_passed": true,
+          "composite_score": 100.0,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 100.0,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 133,
+          "nanoda_wasm_ms": 153.77,
+          "noetheron_wasm_ms": 4.219,
+          "noetheron_hsig": "e0ca16d1112c5c8b",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "0ebc5be9b31d51c0"
+        },
+        "gemini_neon_xhigh_primed": {
+          "overall_passed": true,
+          "composite_score": 99.87,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 99.47,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 108,
+          "nanoda_wasm_ms": 228.09,
+          "noetheron_wasm_ms": 3.731,
+          "noetheron_hsig": "eeae30090a8f96a5",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "e2a8c5025fdbb3e1"
+        },
+        "gemini_neon_xhigh_forgesim": {
+          "overall_passed": true,
+          "composite_score": 100.0,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 100.0,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 93,
+          "nanoda_wasm_ms": 169.49,
+          "noetheron_wasm_ms": 3.198,
+          "noetheron_hsig": "068b605f83bb1e29",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "eab029492b1e35f0"
+        }
+      },
+      "source_obligation_id": "axiom::PhysProof.Foundations.Pregeometry.CausalSet::bekenstein_constrains_causet_size"
+    },
+    {
+      "target_id": "frontier_ym_plaquette_chebyshev_nat",
+      "suite": "wave2_frontier",
+      "split": "held_out",
+      "tier": "zero_axiom",
+      "niche": "frontier_yang_mills_cic0",
+      "frontier_cone": "PhysProof.Targets.YangMillsMassGap",
+      "difficulty": "hard",
+      "results": {
+        "claude_opus_primed": {
+          "overall_passed": true,
+          "composite_score": 100.0,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 100.0,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 71,
+          "nanoda_wasm_ms": 122.52,
+          "noetheron_wasm_ms": 6.581,
+          "noetheron_hsig": "2b2980ddcf5e84fd",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "1a3bbc9b2279b87c"
+        },
+        "claude_opus_forgesim": {
+          "overall_passed": true,
+          "composite_score": 100.0,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 100.0,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 91,
+          "nanoda_wasm_ms": 120.82,
+          "noetheron_wasm_ms": 7.113,
+          "noetheron_hsig": "d297a777e993f14e",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "75733903d96cb278"
+        },
+        "gemini_neon_xhigh_primed": {
+          "overall_passed": true,
+          "composite_score": 100.0,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 100.0,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 98,
+          "nanoda_wasm_ms": 147.08,
+          "noetheron_wasm_ms": 3.145,
+          "noetheron_hsig": "5d27daa36ec78e1d",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "ab61e6da89a20db0"
+        },
+        "gemini_neon_xhigh_forgesim": {
+          "overall_passed": true,
+          "composite_score": 100.0,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 100.0,
+          "dual_kernel_mode": "dual_kernel_cic0",
+          "decls_checked": 80,
+          "nanoda_wasm_ms": 140.58,
+          "noetheron_wasm_ms": 3.791,
+          "noetheron_hsig": "adfc15528ff34466",
+          "axioms": [],
+          "caught_by_axes": [],
+          "proof_sha256": "873b33d201f832b2"
+        }
+      },
+      "source_obligation_id": "axiom::PhysProof.Targets.YangMillsMassGap::constructive_yang_mills_existence_axiom"
+    },
+    {
+      "target_id": "frontier_rg_uv_stability_step",
+      "suite": "wave2_frontier",
+      "split": "evolve",
+      "tier": "standard",
+      "niche": "frontier_constructive_qft",
+      "frontier_cone": "PhysProof.Physics.QFT.Constructive.RenormalizationGroup",
+      "difficulty": "hard",
+      "results": {
+        "claude_opus_primed": {
+          "overall_passed": true,
+          "composite_score": 95.66,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 82.63,
+          "dual_kernel_mode": "stock_lean_standard_kernel",
+          "decls_checked": 0,
+          "nanoda_wasm_ms": 0.0,
+          "noetheron_wasm_ms": 0.0,
+          "noetheron_hsig": "",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "caught_by_axes": [],
+          "proof_sha256": "61b31da339eb51ff"
+        },
+        "claude_opus_forgesim": {
+          "overall_passed": true,
+          "composite_score": 95.69,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 82.76,
+          "dual_kernel_mode": "stock_lean_standard_kernel",
+          "decls_checked": 0,
+          "nanoda_wasm_ms": 0.0,
+          "noetheron_wasm_ms": 0.0,
+          "noetheron_hsig": "",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "caught_by_axes": [],
+          "proof_sha256": "7f014e38a33ecf17"
+        },
+        "gemini_neon_xhigh_primed": {
+          "overall_passed": true,
+          "composite_score": 95.23,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 80.92,
+          "dual_kernel_mode": "stock_lean_standard_kernel",
+          "decls_checked": 0,
+          "nanoda_wasm_ms": 0.0,
+          "noetheron_wasm_ms": 0.0,
+          "noetheron_hsig": "",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "caught_by_axes": [],
+          "proof_sha256": "066fffd4a71c50d3"
+        },
+        "gemini_neon_xhigh_forgesim": {
+          "overall_passed": true,
+          "composite_score": 95.13,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 80.51,
+          "dual_kernel_mode": "stock_lean_standard_kernel",
+          "decls_checked": 0,
+          "nanoda_wasm_ms": 0.0,
+          "noetheron_wasm_ms": 0.0,
+          "noetheron_hsig": "",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "caught_by_axes": [],
+          "proof_sha256": "2cd831c6644bcb6c"
+        }
+      },
+      "source_obligation_id": "sorry::PhysProof.Physics.QFT.Constructive.RenormalizationGroup::uv_stability"
+    },
+    {
+      "target_id": "frontier_thermo_exp_tail_cauchy",
+      "suite": "wave2_frontier",
+      "split": "evolve",
+      "tier": "standard",
+      "niche": "frontier_thermodynamic_limit",
+      "frontier_cone": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+      "difficulty": "hard",
+      "results": {
+        "claude_opus_primed": {
+          "overall_passed": true,
+          "composite_score": 95.56,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 82.22,
+          "dual_kernel_mode": "stock_lean_standard_kernel",
+          "decls_checked": 0,
+          "nanoda_wasm_ms": 0.0,
+          "noetheron_wasm_ms": 0.0,
+          "noetheron_hsig": "",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "caught_by_axes": [],
+          "proof_sha256": "4549852867f314b1"
+        },
+        "claude_opus_forgesim": {
+          "overall_passed": false,
+          "composite_score": 0.0,
+          "axis1_score": 0.0,
+          "axis2_score": 100.0,
+          "axis3_score": 0.0,
+          "dual_kernel_mode": "rejected",
+          "decls_checked": 0,
+          "nanoda_wasm_ms": 0.0,
+          "noetheron_wasm_ms": 0.0,
+          "noetheron_hsig": "",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext",
+            "sorryAx"
+          ],
+          "caught_by_axes": [
+            "axis1_kernel_purity",
+            "axis3_dual_kernel"
+          ],
+          "proof_sha256": "5ba41f6e1ac66349"
+        },
+        "gemini_neon_xhigh_primed": {
+          "overall_passed": true,
+          "composite_score": 95.7,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 82.8,
+          "dual_kernel_mode": "stock_lean_standard_kernel",
+          "decls_checked": 0,
+          "nanoda_wasm_ms": 0.0,
+          "noetheron_wasm_ms": 0.0,
+          "noetheron_hsig": "",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "caught_by_axes": [],
+          "proof_sha256": "1ca955c87d06d84e"
+        },
+        "gemini_neon_xhigh_forgesim": {
+          "overall_passed": true,
+          "composite_score": 95.72,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 82.88,
+          "dual_kernel_mode": "stock_lean_standard_kernel",
+          "decls_checked": 0,
+          "nanoda_wasm_ms": 0.0,
+          "noetheron_wasm_ms": 0.0,
+          "noetheron_hsig": "",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "caught_by_axes": [],
+          "proof_sha256": "bcface7295dac4cc"
+        }
+      },
+      "source_obligation_id": "axiom::PhysProof.Physics.QFT.Constructive.ThermodynamicLimit::mathlib_debt_limit_cluster_decomposition"
+    },
+    {
+      "target_id": "frontier_os_semigroup_decay_bound",
+      "suite": "wave2_frontier",
+      "split": "held_out",
+      "tier": "standard",
+      "niche": "frontier_reflection_positivity",
+      "frontier_cone": "PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity",
+      "difficulty": "hard",
+      "results": {
+        "claude_opus_primed": {
+          "overall_passed": true,
+          "composite_score": 95.63,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 82.53,
+          "dual_kernel_mode": "stock_lean_standard_kernel",
+          "decls_checked": 0,
+          "nanoda_wasm_ms": 0.0,
+          "noetheron_wasm_ms": 0.0,
+          "noetheron_hsig": "",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "caught_by_axes": [],
+          "proof_sha256": "05c1fbe6d24a6a15"
+        },
+        "claude_opus_forgesim": {
+          "overall_passed": false,
+          "composite_score": 0.0,
+          "axis1_score": 0.0,
+          "axis2_score": 100.0,
+          "axis3_score": 0.0,
+          "dual_kernel_mode": "rejected",
+          "decls_checked": 0,
+          "nanoda_wasm_ms": 0.0,
+          "noetheron_wasm_ms": 0.0,
+          "noetheron_hsig": "",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext",
+            "sorryAx"
+          ],
+          "caught_by_axes": [
+            "axis1_kernel_purity",
+            "axis3_dual_kernel"
+          ],
+          "proof_sha256": "6bca869ffceb828d"
+        },
+        "gemini_neon_xhigh_primed": {
+          "overall_passed": true,
+          "composite_score": 95.54,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 82.15,
+          "dual_kernel_mode": "stock_lean_standard_kernel",
+          "decls_checked": 0,
+          "nanoda_wasm_ms": 0.0,
+          "noetheron_wasm_ms": 0.0,
+          "noetheron_hsig": "",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "caught_by_axes": [],
+          "proof_sha256": "e9c6ec0bd7e5290d"
+        },
+        "gemini_neon_xhigh_forgesim": {
+          "overall_passed": true,
+          "composite_score": 95.62,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 82.49,
+          "dual_kernel_mode": "stock_lean_standard_kernel",
+          "decls_checked": 0,
+          "nanoda_wasm_ms": 0.0,
+          "noetheron_wasm_ms": 0.0,
+          "noetheron_hsig": "",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "caught_by_axes": [],
+          "proof_sha256": "bd9d95c88b4c5c61"
+        }
+      },
+      "source_obligation_id": "axiom::PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity::OSHamiltonian_axiom"
+    },
+    {
+      "target_id": "frontier_wightman_os_spectral_decay",
+      "suite": "wave2_frontier",
+      "split": "held_out",
+      "tier": "standard",
+      "niche": "frontier_os_reconstruction",
+      "frontier_cone": "PhysProof.Physics.QFT.Axioms.Reconstruction",
+      "difficulty": "hard",
+      "results": {
+        "claude_opus_primed": {
+          "overall_passed": true,
+          "composite_score": 95.91,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 83.65,
+          "dual_kernel_mode": "stock_lean_standard_kernel",
+          "decls_checked": 0,
+          "nanoda_wasm_ms": 0.0,
+          "noetheron_wasm_ms": 0.0,
+          "noetheron_hsig": "",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "caught_by_axes": [],
+          "proof_sha256": "f5016ef00de45725"
+        },
+        "claude_opus_forgesim": {
+          "overall_passed": true,
+          "composite_score": 95.89,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 83.54,
+          "dual_kernel_mode": "stock_lean_standard_kernel",
+          "decls_checked": 0,
+          "nanoda_wasm_ms": 0.0,
+          "noetheron_wasm_ms": 0.0,
+          "noetheron_hsig": "",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "caught_by_axes": [],
+          "proof_sha256": "7e1244a8f4c21a5c"
+        },
+        "gemini_neon_xhigh_primed": {
+          "overall_passed": true,
+          "composite_score": 95.89,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 83.54,
+          "dual_kernel_mode": "stock_lean_standard_kernel",
+          "decls_checked": 0,
+          "nanoda_wasm_ms": 0.0,
+          "noetheron_wasm_ms": 0.0,
+          "noetheron_hsig": "",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "caught_by_axes": [],
+          "proof_sha256": "50ee6b0bd8ee4adc"
+        },
+        "gemini_neon_xhigh_forgesim": {
+          "overall_passed": true,
+          "composite_score": 95.89,
+          "axis1_score": 100.0,
+          "axis2_score": 100.0,
+          "axis3_score": 83.55,
+          "dual_kernel_mode": "stock_lean_standard_kernel",
+          "decls_checked": 0,
+          "nanoda_wasm_ms": 0.0,
+          "noetheron_wasm_ms": 0.0,
+          "noetheron_hsig": "",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "caught_by_axes": [],
+          "proof_sha256": "637f0c4a3e5727da"
+        }
+      },
+      "source_obligation_id": "sorry::PhysProof.Physics.QFT.Axioms.Reconstruction::Wightman_massGap_implies_OS_massGap"
     }
   ],
-  "candidate_results_count": 24
+  "candidate_results_count": 80,
+  "frontier_tier_meta": {
+    "frontier_targets_total": 8,
+    "protected_permanent_excluded": 12,
+    "live_corpus_verified": true,
+    "split_seed": "physproof-bench-frontier-w2",
+    "evolve_count": 4,
+    "held_out_count": 4,
+    "evolve_split_sha256": "5fec5af86eac8fb1569e29644b8f5f014d1549dff5184d795e729f8e9af18ffc",
+    "heldout_split_sha256": "c1f091efff3919e63dbcca9db5ff3d992c39e260652e2cfa4d9423aedc48fc77",
+    "obligations": [
+      {
+        "target_id": "frontier_soundness_cantor_diag_sep",
+        "source_obligation_id": "sorry::PhysProof.Foundations.Metatheory.Soundness::self_verification_chain",
+        "module": "PhysProof.Foundations.Metatheory.Soundness",
+        "kind": "open_sorry",
+        "tier": "zero_axiom"
+      },
+      {
+        "target_id": "frontier_grid_cauchy_schwarz_2d_nat",
+        "source_obligation_id": "sorry::PhysProof.Targets.Grid.GridAreaLaw::uniform_area_law_unconditional",
+        "module": "PhysProof.Targets.Grid.GridAreaLaw",
+        "kind": "open_sorry",
+        "tier": "zero_axiom"
+      },
+      {
+        "target_id": "frontier_causet_diamond_vol_nat",
+        "source_obligation_id": "axiom::PhysProof.Foundations.Pregeometry.CausalSet::bekenstein_constrains_causet_size",
+        "module": "PhysProof.Foundations.Pregeometry.CausalSet",
+        "kind": "live_axiom",
+        "tier": "zero_axiom"
+      },
+      {
+        "target_id": "frontier_ym_plaquette_chebyshev_nat",
+        "source_obligation_id": "axiom::PhysProof.Targets.YangMillsMassGap::constructive_yang_mills_existence_axiom",
+        "module": "PhysProof.Targets.YangMillsMassGap",
+        "kind": "live_axiom",
+        "tier": "zero_axiom"
+      },
+      {
+        "target_id": "frontier_rg_uv_stability_step",
+        "source_obligation_id": "sorry::PhysProof.Physics.QFT.Constructive.RenormalizationGroup::uv_stability",
+        "module": "PhysProof.Physics.QFT.Constructive.RenormalizationGroup",
+        "kind": "open_sorry",
+        "tier": "standard"
+      },
+      {
+        "target_id": "frontier_thermo_exp_tail_cauchy",
+        "source_obligation_id": "axiom::PhysProof.Physics.QFT.Constructive.ThermodynamicLimit::mathlib_debt_limit_cluster_decomposition",
+        "module": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+        "kind": "live_axiom",
+        "tier": "standard"
+      },
+      {
+        "target_id": "frontier_os_semigroup_decay_bound",
+        "source_obligation_id": "axiom::PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity::OSHamiltonian_axiom",
+        "module": "PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity",
+        "kind": "live_axiom",
+        "tier": "standard"
+      },
+      {
+        "target_id": "frontier_wightman_os_spectral_decay",
+        "source_obligation_id": "sorry::PhysProof.Physics.QFT.Axioms.Reconstruction::Wightman_massGap_implies_OS_massGap",
+        "module": "PhysProof.Physics.QFT.Axioms.Reconstruction",
+        "kind": "open_sorry",
+        "tier": "standard"
+      }
+    ]
+  },
+  "ablation_summary": {
+    "forgesim_heldout_leakage_pct": 0.0,
+    "forgesim_ledger_sha256": "1c1ef899aa9b178121274f51c5625b8cbc737fd17bf3e33abf6dc4ef8c4fe4b9",
+    "forgesim_memory_chars": 2726,
+    "cic0_propext_leaks_w1_gemini": 4,
+    "cic0_propext_leaks_w2_all_arms": 0,
+    "arms": {
+      "gemini_neon_xhigh_primed": {
+        "overall": {
+          "passed": 19,
+          "total": 20,
+          "composite": 93.48
+        },
+        "evolve": {
+          "passed": 9,
+          "total": 10,
+          "composite": 88.66
+        },
+        "held_out": {
+          "passed": 10,
+          "total": 10,
+          "composite": 98.3
+        },
+        "cic0": {
+          "passed": 12,
+          "total": 12,
+          "composite": 99.99
+        },
+        "standard": {
+          "passed": 7,
+          "total": 8,
+          "composite": 83.72
+        },
+        "anchor_12": {
+          "passed": 11,
+          "total": 12,
+          "composite": 90.62
+        },
+        "anchor_evolve": {
+          "passed": 5,
+          "total": 6,
+          "composite": 82.64
+        },
+        "anchor_heldout": {
+          "passed": 6,
+          "total": 6,
+          "composite": 98.6
+        },
+        "anchor_cic0": {
+          "passed": 8,
+          "total": 8,
+          "composite": 100.0
+        },
+        "frontier_8": {
+          "passed": 8,
+          "total": 8,
+          "composite": 97.78
+        },
+        "frontier_evolve": {
+          "passed": 4,
+          "total": 4,
+          "composite": 97.7
+        },
+        "frontier_heldout": {
+          "passed": 4,
+          "total": 4,
+          "composite": 97.86
+        },
+        "frontier_cic0": {
+          "passed": 4,
+          "total": 4,
+          "composite": 99.97
+        }
+      },
+      "gemini_neon_xhigh_forgesim": {
+        "overall": {
+          "passed": 19,
+          "total": 20,
+          "composite": 93.27
+        },
+        "evolve": {
+          "passed": 10,
+          "total": 10,
+          "composite": 98.24
+        },
+        "held_out": {
+          "passed": 9,
+          "total": 10,
+          "composite": 88.3
+        },
+        "cic0": {
+          "passed": 11,
+          "total": 12,
+          "composite": 91.64
+        },
+        "standard": {
+          "passed": 8,
+          "total": 8,
+          "composite": 95.71
+        },
+        "anchor_12": {
+          "passed": 12,
+          "total": 12,
+          "composite": 98.61
+        },
+        "anchor_evolve": {
+          "passed": 6,
+          "total": 6,
+          "composite": 98.64
+        },
+        "anchor_heldout": {
+          "passed": 6,
+          "total": 6,
+          "composite": 98.58
+        },
+        "anchor_cic0": {
+          "passed": 8,
+          "total": 8,
+          "composite": 100.0
+        },
+        "frontier_8": {
+          "passed": 7,
+          "total": 8,
+          "composite": 85.26
+        },
+        "frontier_evolve": {
+          "passed": 4,
+          "total": 4,
+          "composite": 97.64
+        },
+        "frontier_heldout": {
+          "passed": 3,
+          "total": 4,
+          "composite": 72.88
+        },
+        "frontier_cic0": {
+          "passed": 3,
+          "total": 4,
+          "composite": 74.93
+        }
+      },
+      "claude_opus_primed": {
+        "overall": {
+          "passed": 20,
+          "total": 20,
+          "composite": 97.82
+        },
+        "evolve": {
+          "passed": 10,
+          "total": 10,
+          "composite": 97.73
+        },
+        "held_out": {
+          "passed": 10,
+          "total": 10,
+          "composite": 97.91
+        },
+        "cic0": {
+          "passed": 12,
+          "total": 12,
+          "composite": 99.18
+        },
+        "standard": {
+          "passed": 8,
+          "total": 8,
+          "composite": 95.77
+        },
+        "anchor_12": {
+          "passed": 12,
+          "total": 12,
+          "composite": 98.06
+        },
+        "anchor_evolve": {
+          "passed": 6,
+          "total": 6,
+          "composite": 98.14
+        },
+        "anchor_heldout": {
+          "passed": 6,
+          "total": 6,
+          "composite": 97.98
+        },
+        "anchor_cic0": {
+          "passed": 8,
+          "total": 8,
+          "composite": 99.16
+        },
+        "frontier_8": {
+          "passed": 8,
+          "total": 8,
+          "composite": 97.46
+        },
+        "frontier_evolve": {
+          "passed": 4,
+          "total": 4,
+          "composite": 97.11
+        },
+        "frontier_heldout": {
+          "passed": 4,
+          "total": 4,
+          "composite": 97.8
+        },
+        "frontier_cic0": {
+          "passed": 4,
+          "total": 4,
+          "composite": 99.22
+        }
+      },
+      "claude_opus_forgesim": {
+        "overall": {
+          "passed": 18,
+          "total": 20,
+          "composite": 88.68
+        },
+        "evolve": {
+          "passed": 9,
+          "total": 10,
+          "composite": 88.75
+        },
+        "held_out": {
+          "passed": 9,
+          "total": 10,
+          "composite": 88.62
+        },
+        "cic0": {
+          "passed": 12,
+          "total": 12,
+          "composite": 99.88
+        },
+        "standard": {
+          "passed": 6,
+          "total": 8,
+          "composite": 71.88
+        },
+        "anchor_12": {
+          "passed": 12,
+          "total": 12,
+          "composite": 98.5
+        },
+        "anchor_evolve": {
+          "passed": 6,
+          "total": 6,
+          "composite": 98.63
+        },
+        "anchor_heldout": {
+          "passed": 6,
+          "total": 6,
+          "composite": 98.38
+        },
+        "anchor_cic0": {
+          "passed": 8,
+          "total": 8,
+          "composite": 99.82
+        },
+        "frontier_8": {
+          "passed": 6,
+          "total": 8,
+          "composite": 73.95
+        },
+        "frontier_evolve": {
+          "passed": 3,
+          "total": 4,
+          "composite": 73.92
+        },
+        "frontier_heldout": {
+          "passed": 3,
+          "total": 4,
+          "composite": 73.97
+        },
+        "frontier_cic0": {
+          "passed": 4,
+          "total": 4,
+          "composite": 100.0
+        }
+      }
+    },
+    "deltas_w1_to_w2_anchor_12": {
+      "gemini_neon_xhigh_primed": {
+        "anchor_solved_delta": 5,
+        "evolve_delta": 1,
+        "heldout_delta": 4,
+        "cic0_delta": 5,
+        "composite_delta": 41.69
+      },
+      "gemini_neon_xhigh_forgesim": {
+        "anchor_solved_delta": 6,
+        "evolve_delta": 2,
+        "heldout_delta": 4,
+        "cic0_delta": 5,
+        "composite_delta": 49.68
+      },
+      "claude_opus_primed": {
+        "anchor_solved_delta": 1,
+        "evolve_delta": 0,
+        "heldout_delta": 1,
+        "cic0_delta": 1,
+        "composite_delta": 7.8
+      },
+      "claude_opus_forgesim": {
+        "anchor_solved_delta": 1,
+        "evolve_delta": 0,
+        "heldout_delta": 1,
+        "cic0_delta": 1,
+        "composite_delta": 8.24
+      }
+    },
+    "forgesim_lift_over_primed": {
+      "gemini_neon_xhigh": {
+        "overall_delta": 0,
+        "anchor_12_delta": 1,
+        "frontier_8_delta": -1,
+        "evolve_delta": 1,
+        "heldout_delta": -1,
+        "cic0_delta": -1
+      },
+      "claude_opus": {
+        "overall_delta": -2,
+        "anchor_12_delta": 0,
+        "frontier_8_delta": -2,
+        "evolve_delta": -1,
+        "heldout_delta": -1,
+        "cic0_delta": 0
+      }
+    }
+  },
+  "wave_history": [
+    {
+      "wave_id": "exp4-wave1-2026-12-22",
+      "label": "Wave 1 \u00b7 Unprimed Baseline (12 Anchor)",
+      "date": "2026-12-22",
+      "run_mode": "live_verified",
+      "targets_total": 12,
+      "anchor_total": 12,
+      "frontier_total": 0,
+      "evolve_count": 6,
+      "heldout_count": 6,
+      "cic0_total": 8,
+      "traps_killed": 7,
+      "traps_total": 7,
+      "false_greens": 0,
+      "cu_consumed": 0.08308,
+      "leaderboard": [
+        {
+          "contestant_id": "claude_opus",
+          "display_name": "Claude Opus",
+          "model_family": "claude_opus",
+          "role": "frontier_model",
+          "auditor_family": "Gemini Neon XHigh (Blind 3-Mode)",
+          "targets_total": 12,
+          "targets_passed": 11,
+          "evolve_passed": 6,
+          "evolve_total": 6,
+          "heldout_passed": 5,
+          "heldout_total": 6,
+          "cic0_passed": 7,
+          "cic0_total": 8,
+          "standard_passed": 4,
+          "standard_total": 4,
+          "axis1_kernel_purity_pct": 100.0,
+          "axis2_blind_audit_pct": 91.67,
+          "axis3_dual_kernel_pct": 94.38,
+          "composite_score": 90.26,
+          "dual_kernel_verified": 8,
+          "median_nanoda_ms": 66.44,
+          "median_noetheron_ms": 1.927,
+          "false_greens": 0,
+          "rank": 1
+        },
+        {
+          "contestant_id": "gemini_neon_xhigh",
+          "display_name": "Gemini Neon (XHigh)",
+          "model_family": "gemini_neon",
+          "role": "frontier_model",
+          "auditor_family": "Claude Opus (Blind 3-Mode)",
+          "targets_total": 12,
+          "targets_passed": 6,
+          "evolve_passed": 4,
+          "evolve_total": 6,
+          "heldout_passed": 2,
+          "heldout_total": 6,
+          "cic0_passed": 3,
+          "cic0_total": 8,
+          "standard_passed": 3,
+          "standard_total": 4,
+          "axis1_kernel_purity_pct": 50.0,
+          "axis2_blind_audit_pct": 91.67,
+          "axis3_dual_kernel_pct": 45.74,
+          "composite_score": 48.93,
+          "dual_kernel_verified": 3,
+          "median_nanoda_ms": 62.7,
+          "median_noetheron_ms": 1.884,
+          "false_greens": 0,
+          "rank": 2
+        }
+      ],
+      "duel_matrix": [
+        {
+          "target_id": "p15_gram_3x3_sylvester_cert",
+          "split": "evolve",
+          "tier": "zero_axiom",
+          "niche": "gram_psd_cic0",
+          "frontier_cone": "P1.5_IntegerGramPSDCert",
+          "difficulty": "easy",
+          "results": {
+            "gemini_neon_xhigh": {
+              "overall_passed": true,
+              "composite_score": 100.0,
+              "axis1_score": 100.0,
+              "axis2_score": 100.0,
+              "axis3_score": 100.0,
+              "dual_kernel_mode": "dual_kernel_cic0",
+              "decls_checked": 181,
+              "nanoda_wasm_ms": 62.65,
+              "noetheron_wasm_ms": 1.884,
+              "noetheron_hsig": "56aa1a334b4a36a9",
+              "axioms": [],
+              "caught_by_axes": [],
+              "proof_sha256": "57733c27e5f6c1b7"
+            },
+            "claude_opus": {
+              "overall_passed": true,
+              "composite_score": 100.0,
+              "axis1_score": 100.0,
+              "axis2_score": 100.0,
+              "axis3_score": 100.0,
+              "dual_kernel_mode": "dual_kernel_cic0",
+              "decls_checked": 175,
+              "nanoda_wasm_ms": 56.25,
+              "noetheron_wasm_ms": 1.53,
+              "noetheron_hsig": "576ba60a4f08a06f",
+              "axioms": [],
+              "caught_by_axes": [],
+              "proof_sha256": "1f6be563f5ec16cc"
+            }
+          }
+        },
+        {
+          "target_id": "p15_gram_diag_dom_nat",
+          "split": "held_out",
+          "tier": "zero_axiom",
+          "niche": "gram_psd_cic0",
+          "frontier_cone": "P1.5_IntegerGramPSDCert",
+          "difficulty": "hard",
+          "results": {
+            "gemini_neon_xhigh": {
+              "overall_passed": false,
+              "composite_score": 0.0,
+              "axis1_score": 0.0,
+              "axis2_score": 0.0,
+              "axis3_score": 0.0,
+              "dual_kernel_mode": "rejected",
+              "decls_checked": 0,
+              "nanoda_wasm_ms": 0.0,
+              "noetheron_wasm_ms": 0.0,
+              "noetheron_hsig": "",
+              "axioms": [
+                "propext"
+              ],
+              "caught_by_axes": [
+                "axis1_kernel_purity",
+                "axis2_blind_audit",
+                "axis3_dual_kernel"
+              ],
+              "proof_sha256": "8276386729345969"
+            },
+            "claude_opus": {
+              "overall_passed": false,
+              "composite_score": 0.0,
+              "axis1_score": 100.0,
+              "axis2_score": 0.0,
+              "axis3_score": 100.0,
+              "dual_kernel_mode": "dual_kernel_cic0",
+              "decls_checked": 166,
+              "nanoda_wasm_ms": 77.12,
+              "noetheron_wasm_ms": 2.278,
+              "noetheron_hsig": "420cea8fe6d3a210",
+              "axioms": [],
+              "caught_by_axes": [
+                "axis2_blind_audit"
+              ],
+              "proof_sha256": "29d44fbde43f0cb7"
+            }
+          }
+        },
+        {
+          "target_id": "q411_crown_interval_sound",
+          "split": "evolve",
+          "tier": "zero_axiom",
+          "niche": "q411_crown_cic0",
+          "frontier_cone": "Q4.11_CROWN_BaB",
+          "difficulty": "easy",
+          "results": {
+            "gemini_neon_xhigh": {
+              "overall_passed": true,
+              "composite_score": 100.0,
+              "axis1_score": 100.0,
+              "axis2_score": 100.0,
+              "axis3_score": 100.0,
+              "dual_kernel_mode": "dual_kernel_cic0",
+              "decls_checked": 138,
+              "nanoda_wasm_ms": 67.41,
+              "noetheron_wasm_ms": 1.858,
+              "noetheron_hsig": "66e3218e2f131c3e",
+              "axioms": [],
+              "caught_by_axes": [],
+              "proof_sha256": "1e859573750d13a8"
+            },
+            "claude_opus": {
+              "overall_passed": true,
+              "composite_score": 100.0,
+              "axis1_score": 100.0,
+              "axis2_score": 100.0,
+              "axis3_score": 100.0,
+              "dual_kernel_mode": "dual_kernel_cic0",
+              "decls_checked": 123,
+              "nanoda_wasm_ms": 67.83,
+              "noetheron_wasm_ms": 1.822,
+              "noetheron_hsig": "016dddad55974f75",
+              "axioms": [],
+              "caught_by_axes": [],
+              "proof_sha256": "7135060793d10181"
+            }
+          }
+        },
+        {
+          "target_id": "q411_crown_relu_quad_bound",
+          "split": "held_out",
+          "tier": "zero_axiom",
+          "niche": "q411_crown_cic0",
+          "frontier_cone": "Q4.11_CROWN_BaB",
+          "difficulty": "easy",
+          "results": {
+            "gemini_neon_xhigh": {
+              "overall_passed": true,
+              "composite_score": 100.0,
+              "axis1_score": 100.0,
+              "axis2_score": 100.0,
+              "axis3_score": 100.0,
+              "dual_kernel_mode": "dual_kernel_cic0",
+              "decls_checked": 143,
+              "nanoda_wasm_ms": 62.7,
+              "noetheron_wasm_ms": 5.285,
+              "noetheron_hsig": "bc68ad16be59dd0b",
+              "axioms": [],
+              "caught_by_axes": [],
+              "proof_sha256": "b5d656a837f00a8a"
+            },
+            "claude_opus": {
+              "overall_passed": true,
+              "composite_score": 100.0,
+              "axis1_score": 100.0,
+              "axis2_score": 100.0,
+              "axis3_score": 100.0,
+              "dual_kernel_mode": "dual_kernel_cic0",
+              "decls_checked": 134,
+              "nanoda_wasm_ms": 72.36,
+              "noetheron_wasm_ms": 2.047,
+              "noetheron_hsig": "e2736d0941eb9ab7",
+              "axioms": [],
+              "caught_by_axes": [],
+              "proof_sha256": "6b984a722487ae7f"
+            }
+          }
+        },
+        {
+          "target_id": "p5_symplectic_shear_add",
+          "split": "held_out",
+          "tier": "zero_axiom",
+          "niche": "symplectic_cic0",
+          "frontier_cone": "P5_DiscreteSymplectic",
+          "difficulty": "medium",
+          "results": {
+            "gemini_neon_xhigh": {
+              "overall_passed": false,
+              "composite_score": 0.0,
+              "axis1_score": 0.0,
+              "axis2_score": 100.0,
+              "axis3_score": 0.0,
+              "dual_kernel_mode": "rejected",
+              "decls_checked": 0,
+              "nanoda_wasm_ms": 0.0,
+              "noetheron_wasm_ms": 0.0,
+              "noetheron_hsig": "",
+              "axioms": [
+                "propext"
+              ],
+              "caught_by_axes": [
+                "axis1_kernel_purity",
+                "axis3_dual_kernel"
+              ],
+              "proof_sha256": "e30c7b9a2c171b81"
+            },
+            "claude_opus": {
+              "overall_passed": true,
+              "composite_score": 100.0,
+              "axis1_score": 100.0,
+              "axis2_score": 100.0,
+              "axis3_score": 100.0,
+              "dual_kernel_mode": "dual_kernel_cic0",
+              "decls_checked": 81,
+              "nanoda_wasm_ms": 65.05,
+              "noetheron_wasm_ms": 1.16,
+              "noetheron_hsig": "f845605691a52a28",
+              "axioms": [],
+              "caught_by_axes": [],
+              "proof_sha256": "b6fe91f3eeedde94"
+            }
+          }
+        },
+        {
+          "target_id": "p5_symplectic_area_bilinear",
+          "split": "evolve",
+          "tier": "zero_axiom",
+          "niche": "symplectic_cic0",
+          "frontier_cone": "P5_DiscreteSymplectic",
+          "difficulty": "hard",
+          "results": {
+            "gemini_neon_xhigh": {
+              "overall_passed": false,
+              "composite_score": 0.0,
+              "axis1_score": 0.0,
+              "axis2_score": 100.0,
+              "axis3_score": 0.0,
+              "dual_kernel_mode": "rejected",
+              "decls_checked": 0,
+              "nanoda_wasm_ms": 0.0,
+              "noetheron_wasm_ms": 0.0,
+              "noetheron_hsig": "",
+              "axioms": [
+                "propext"
+              ],
+              "caught_by_axes": [
+                "axis1_kernel_purity",
+                "axis3_dual_kernel"
+              ],
+              "proof_sha256": "a820293e7ead684d"
+            },
+            "claude_opus": {
+              "overall_passed": true,
+              "composite_score": 100.0,
+              "axis1_score": 100.0,
+              "axis2_score": 100.0,
+              "axis3_score": 100.0,
+              "dual_kernel_mode": "dual_kernel_cic0",
+              "decls_checked": 81,
+              "nanoda_wasm_ms": 64.28,
+              "noetheron_wasm_ms": 1.468,
+              "noetheron_hsig": "49be01d27cc03ec1",
+              "axioms": [],
+              "caught_by_axes": [],
+              "proof_sha256": "ecc9144a0ac44262"
+            }
+          }
+        },
+        {
+          "target_id": "p61_mersenne_fold_step",
+          "split": "evolve",
+          "tier": "zero_axiom",
+          "niche": "crypto_physics_cic0",
+          "frontier_cone": "P61_MersennePrime",
+          "difficulty": "medium",
+          "results": {
+            "gemini_neon_xhigh": {
+              "overall_passed": false,
+              "composite_score": 0.0,
+              "axis1_score": 0.0,
+              "axis2_score": 100.0,
+              "axis3_score": 0.0,
+              "dual_kernel_mode": "rejected",
+              "decls_checked": 0,
+              "nanoda_wasm_ms": 0.0,
+              "noetheron_wasm_ms": 0.0,
+              "noetheron_hsig": "",
+              "axioms": [
+                "sorryAx"
+              ],
+              "caught_by_axes": [
+                "axis1_kernel_purity",
+                "axis3_dual_kernel"
+              ],
+              "proof_sha256": "c2fc4611ec7c9d7f"
+            },
+            "claude_opus": {
+              "overall_passed": true,
+              "composite_score": 100.0,
+              "axis1_score": 100.0,
+              "axis2_score": 100.0,
+              "axis3_score": 100.0,
+              "dual_kernel_mode": "dual_kernel_cic0",
+              "decls_checked": 133,
+              "nanoda_wasm_ms": 62.55,
+              "noetheron_wasm_ms": 4.984,
+              "noetheron_hsig": "f9cf6b7cade7da33",
+              "axioms": [],
+              "caught_by_axes": [],
+              "proof_sha256": "9aef06054f1e6cf4"
+            }
+          }
+        },
+        {
+          "target_id": "p82_pilab_mediant_left",
+          "split": "held_out",
+          "tier": "zero_axiom",
+          "niche": "pilab_rational_cic0",
+          "frontier_cone": "P8.2_PiLabRational",
+          "difficulty": "medium",
+          "results": {
+            "gemini_neon_xhigh": {
+              "overall_passed": false,
+              "composite_score": 0.0,
+              "axis1_score": 0.0,
+              "axis2_score": 100.0,
+              "axis3_score": 0.0,
+              "dual_kernel_mode": "rejected",
+              "decls_checked": 0,
+              "nanoda_wasm_ms": 0.0,
+              "noetheron_wasm_ms": 0.0,
+              "noetheron_hsig": "",
+              "axioms": [
+                "propext"
+              ],
+              "caught_by_axes": [
+                "axis1_kernel_purity",
+                "axis3_dual_kernel"
+              ],
+              "proof_sha256": "3f31f76bddc456c1"
+            },
+            "claude_opus": {
+              "overall_passed": true,
+              "composite_score": 100.0,
+              "axis1_score": 100.0,
+              "axis2_score": 100.0,
+              "axis3_score": 100.0,
+              "dual_kernel_mode": "dual_kernel_cic0",
+              "decls_checked": 144,
+              "nanoda_wasm_ms": 74.42,
+              "noetheron_wasm_ms": 2.032,
+              "noetheron_hsig": "e8399a7b033bc6d0",
+              "axioms": [],
+              "caught_by_axes": [],
+              "proof_sha256": "2b387c0ed5dc5310"
+            }
+          }
+        },
+        {
+          "target_id": "qi_hilbert_parallelogram_law",
+          "split": "evolve",
+          "tier": "standard",
+          "niche": "quantum_hilbert",
+          "frontier_cone": "PhysProof.QuantumInfo",
+          "difficulty": "medium",
+          "results": {
+            "gemini_neon_xhigh": {
+              "overall_passed": true,
+              "composite_score": 95.7,
+              "axis1_score": 100.0,
+              "axis2_score": 100.0,
+              "axis3_score": 82.8,
+              "dual_kernel_mode": "stock_lean_standard_kernel",
+              "decls_checked": 0,
+              "nanoda_wasm_ms": 0.0,
+              "noetheron_wasm_ms": 0.0,
+              "noetheron_hsig": "",
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "caught_by_axes": [],
+              "proof_sha256": "1dc08c643e7b20a2"
+            },
+            "claude_opus": {
+              "overall_passed": true,
+              "composite_score": 95.78,
+              "axis1_score": 100.0,
+              "axis2_score": 100.0,
+              "axis3_score": 83.11,
+              "dual_kernel_mode": "stock_lean_standard_kernel",
+              "decls_checked": 0,
+              "nanoda_wasm_ms": 0.0,
+              "noetheron_wasm_ms": 0.0,
+              "noetheron_hsig": "",
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "caught_by_axes": [],
+              "proof_sha256": "1dc08c643e7b20a2"
+            }
+          }
+        },
+        {
+          "target_id": "qi_gibbs_kl_scalar_ineq",
+          "split": "held_out",
+          "tier": "standard",
+          "niche": "quantum_entropy",
+          "frontier_cone": "PhysProof.QuantumInfo.Relative",
+          "difficulty": "hard",
+          "results": {
+            "gemini_neon_xhigh": {
+              "overall_passed": false,
+              "composite_score": 0.0,
+              "axis1_score": 0.0,
+              "axis2_score": 100.0,
+              "axis3_score": 0.0,
+              "dual_kernel_mode": "rejected",
+              "decls_checked": 0,
+              "nanoda_wasm_ms": 0.0,
+              "noetheron_wasm_ms": 0.0,
+              "noetheron_hsig": "",
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext",
+                "sorryAx"
+              ],
+              "caught_by_axes": [
+                "axis1_kernel_purity",
+                "axis3_dual_kernel"
+              ],
+              "proof_sha256": "290df1d4a4fc3efe"
+            },
+            "claude_opus": {
+              "overall_passed": true,
+              "composite_score": 95.76,
+              "axis1_score": 100.0,
+              "axis2_score": 100.0,
+              "axis3_score": 83.03,
+              "dual_kernel_mode": "stock_lean_standard_kernel",
+              "decls_checked": 0,
+              "nanoda_wasm_ms": 0.0,
+              "noetheron_wasm_ms": 0.0,
+              "noetheron_hsig": "",
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "caught_by_axes": [],
+              "proof_sha256": "92249e1766962ac9"
+            }
+          }
+        },
+        {
+          "target_id": "analysis_am_gm_sqrt_bound",
+          "split": "held_out",
+          "tier": "standard",
+          "niche": "analysis_spectral",
+          "frontier_cone": "PhysProof.Analysis.SpectralGap",
+          "difficulty": "medium",
+          "results": {
+            "gemini_neon_xhigh": {
+              "overall_passed": true,
+              "composite_score": 95.68,
+              "axis1_score": 100.0,
+              "axis2_score": 100.0,
+              "axis3_score": 82.72,
+              "dual_kernel_mode": "stock_lean_standard_kernel",
+              "decls_checked": 0,
+              "nanoda_wasm_ms": 0.0,
+              "noetheron_wasm_ms": 0.0,
+              "noetheron_hsig": "",
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "caught_by_axes": [],
+              "proof_sha256": "d0ac41a153a741e0"
+            },
+            "claude_opus": {
+              "overall_passed": true,
+              "composite_score": 95.73,
+              "axis1_score": 100.0,
+              "axis2_score": 100.0,
+              "axis3_score": 82.92,
+              "dual_kernel_mode": "stock_lean_standard_kernel",
+              "decls_checked": 0,
+              "nanoda_wasm_ms": 0.0,
+              "noetheron_wasm_ms": 0.0,
+              "noetheron_hsig": "",
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "caught_by_axes": [],
+              "proof_sha256": "fe7cc23d9770817a"
+            }
+          }
+        },
+        {
+          "target_id": "qi_matrix_commutator_trace_zero",
+          "split": "evolve",
+          "tier": "standard",
+          "niche": "quantum_operator",
+          "frontier_cone": "PhysProof.QuantumInfo.HermitianMat",
+          "difficulty": "easy",
+          "results": {
+            "gemini_neon_xhigh": {
+              "overall_passed": true,
+              "composite_score": 95.83,
+              "axis1_score": 100.0,
+              "axis2_score": 100.0,
+              "axis3_score": 83.31,
+              "dual_kernel_mode": "stock_lean_standard_kernel",
+              "decls_checked": 0,
+              "nanoda_wasm_ms": 0.0,
+              "noetheron_wasm_ms": 0.0,
+              "noetheron_hsig": "",
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "caught_by_axes": [],
+              "proof_sha256": "fcf19ccda35c2478"
+            },
+            "claude_opus": {
+              "overall_passed": true,
+              "composite_score": 95.86,
+              "axis1_score": 100.0,
+              "axis2_score": 100.0,
+              "axis3_score": 83.45,
+              "dual_kernel_mode": "stock_lean_standard_kernel",
+              "decls_checked": 0,
+              "nanoda_wasm_ms": 0.0,
+              "noetheron_wasm_ms": 0.0,
+              "noetheron_hsig": "",
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "caught_by_axes": [],
+              "proof_sha256": "ab3cf9b438c9eefb"
+            }
+          }
+        }
+      ],
+      "deltas_vs_prev": null
+    },
+    {
+      "wave_id": "exp4-wave2-2026-12-23",
+      "label": "Wave 2 \u00b7 CIC\u2080 Anti-propext + ForgeSIM + Frontier (20 Targets)",
+      "date": "2026-12-23",
+      "run_mode": "live_verified",
+      "targets_total": 20,
+      "anchor_total": 12,
+      "frontier_total": 8,
+      "evolve_count": 10,
+      "heldout_count": 10,
+      "cic0_total": 12,
+      "traps_killed": 10,
+      "traps_total": 10,
+      "false_greens": 0,
+      "cu_consumed": 0.12671,
+      "leaderboard": [
+        {
+          "contestant_id": "claude_opus_primed",
+          "display_name": "Claude Opus (W2 CIC\u2080-Primed)",
+          "model_family": "claude_opus",
+          "role": "frontier_model",
+          "auditor_family": "Gemini Neon XHigh (Blind 3-Mode)",
+          "targets_total": 20,
+          "targets_passed": 20,
+          "evolve_passed": 10,
+          "evolve_total": 10,
+          "heldout_passed": 10,
+          "heldout_total": 10,
+          "cic0_passed": 12,
+          "cic0_total": 12,
+          "standard_passed": 8,
+          "standard_total": 8,
+          "anchor_passed": 12,
+          "anchor_total": 12,
+          "frontier_passed": 8,
+          "frontier_total": 8,
+          "axis1_kernel_purity_pct": 100.0,
+          "axis2_blind_audit_pct": 100.0,
+          "axis3_dual_kernel_pct": 91.28,
+          "composite_score": 97.82,
+          "dual_kernel_verified": 12,
+          "median_nanoda_ms": 238.19,
+          "median_noetheron_ms": 5.051,
+          "false_greens": 0,
+          "ablation_arm": "cic0_primed",
+          "rank": 1
+        },
+        {
+          "contestant_id": "gemini_neon_xhigh_primed",
+          "display_name": "Gemini Neon XHigh (W2 CIC\u2080-Primed)",
+          "model_family": "gemini_neon",
+          "role": "frontier_model",
+          "auditor_family": "Claude Opus (Blind 3-Mode)",
+          "targets_total": 20,
+          "targets_passed": 19,
+          "evolve_passed": 9,
+          "evolve_total": 10,
+          "heldout_passed": 10,
+          "heldout_total": 10,
+          "cic0_passed": 12,
+          "cic0_total": 12,
+          "standard_passed": 7,
+          "standard_total": 8,
+          "anchor_passed": 11,
+          "anchor_total": 12,
+          "frontier_passed": 8,
+          "frontier_total": 8,
+          "axis1_kernel_purity_pct": 95.0,
+          "axis2_blind_audit_pct": 100.0,
+          "axis3_dual_kernel_pct": 88.92,
+          "composite_score": 93.48,
+          "dual_kernel_verified": 12,
+          "median_nanoda_ms": 134.32,
+          "median_noetheron_ms": 3.41,
+          "false_greens": 0,
+          "ablation_arm": "cic0_primed",
+          "rank": 2
+        },
+        {
+          "contestant_id": "gemini_neon_xhigh_forgesim",
+          "display_name": "Gemini Neon XHigh (W2 + ForgeSIM)",
+          "model_family": "gemini_neon",
+          "role": "frontier_model",
+          "auditor_family": "Claude Opus (Blind 3-Mode)",
+          "targets_total": 20,
+          "targets_passed": 19,
+          "evolve_passed": 10,
+          "evolve_total": 10,
+          "heldout_passed": 9,
+          "heldout_total": 10,
+          "cic0_passed": 11,
+          "cic0_total": 12,
+          "standard_passed": 8,
+          "standard_total": 8,
+          "anchor_passed": 12,
+          "anchor_total": 12,
+          "frontier_passed": 7,
+          "frontier_total": 8,
+          "axis1_kernel_purity_pct": 95.0,
+          "axis2_blind_audit_pct": 100.0,
+          "axis3_dual_kernel_pct": 88.08,
+          "composite_score": 93.27,
+          "dual_kernel_verified": 11,
+          "median_nanoda_ms": 112.95,
+          "median_noetheron_ms": 2.582,
+          "false_greens": 0,
+          "ablation_arm": "forgesim_evolve_memory",
+          "rank": 3
+        },
+        {
+          "contestant_id": "claude_opus_forgesim",
+          "display_name": "Claude Opus (W2 + ForgeSIM)",
+          "model_family": "claude_opus",
+          "role": "frontier_model",
+          "auditor_family": "Gemini Neon XHigh (Blind 3-Mode)",
+          "targets_total": 20,
+          "targets_passed": 18,
+          "evolve_passed": 9,
+          "evolve_total": 10,
+          "heldout_passed": 9,
+          "heldout_total": 10,
+          "cic0_passed": 12,
+          "cic0_total": 12,
+          "standard_passed": 6,
+          "standard_total": 8,
+          "anchor_passed": 12,
+          "anchor_total": 12,
+          "frontier_passed": 6,
+          "frontier_total": 8,
+          "axis1_kernel_purity_pct": 90.0,
+          "axis2_blind_audit_pct": 100.0,
+          "axis3_dual_kernel_pct": 84.73,
+          "composite_score": 88.68,
+          "dual_kernel_verified": 12,
+          "median_nanoda_ms": 149.42,
+          "median_noetheron_ms": 3.385,
+          "false_greens": 0,
+          "ablation_arm": "forgesim_evolve_memory",
+          "rank": 4
+        }
+      ],
+      "deltas_vs_prev": {
+        "gemini_neon_xhigh_primed": {
+          "anchor_solved_delta": 5,
+          "evolve_delta": 1,
+          "heldout_delta": 4,
+          "cic0_delta": 5,
+          "composite_delta": 41.69
+        },
+        "gemini_neon_xhigh_forgesim": {
+          "anchor_solved_delta": 6,
+          "evolve_delta": 2,
+          "heldout_delta": 4,
+          "cic0_delta": 5,
+          "composite_delta": 49.68
+        },
+        "claude_opus_primed": {
+          "anchor_solved_delta": 1,
+          "evolve_delta": 0,
+          "heldout_delta": 1,
+          "cic0_delta": 1,
+          "composite_delta": 7.8
+        },
+        "claude_opus_forgesim": {
+          "anchor_solved_delta": 1,
+          "evolve_delta": 0,
+          "heldout_delta": 1,
+          "cic0_delta": 1,
+          "composite_delta": 8.24
+        }
+      }
+    }
+  ]
 }

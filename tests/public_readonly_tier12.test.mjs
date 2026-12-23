@@ -150,6 +150,10 @@ test('Tier 1+2: 6 new MCP tools, upgraded tools (sweep, phase2, semanticEdges gr
   assert.equal(bnJ.result.structuredContent.kernel_authority, 0);
   assert.equal(bnJ.result.structuredContent.planted_anti_goodhart_controls?.false_greens, 0);
   assert.ok(Array.isArray(bnJ.result.structuredContent.leaderboard) && bnJ.result.structuredContent.leaderboard.length >= 2);
+  const { json: bnW } = await callMcp(env, 'tools/call', { name: 'physproof_bench_status', arguments: { section: 'waves' } });
+  assert.equal(bnW.result.isError, false);
+  assert.ok(Array.isArray(bnW.result.structuredContent.wave_history) && bnW.result.structuredContent.wave_history.length >= 2);
+  assert.equal(bnW.result.structuredContent.ablation_summary?.forgesim_heldout_leakage_pct, 0);
 
   // 5. physproof_engine_status (decoded PPLE v1 index + Epoch 3 shard)
   const { json: engJ } = await callMcp(env, 'tools/call', {
