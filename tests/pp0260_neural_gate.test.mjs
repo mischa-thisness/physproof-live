@@ -210,4 +210,188 @@ test('PP-0260 manifests, cold-boot budget, and CSP/DOM hygiene', () => {
   const ngSrc = fs.readFileSync(path.join(ROOT, 'public', 'neural_gate_ui.js'), 'utf8');
   assert.ok(!/\.innerHTML\s*=/.test(ngSrc), 'neural_gate_ui.js must not assign innerHTML');
   assert.ok(!/style\s*=\s*['"]/.test(ngSrc), 'neural_gate_ui.js must not embed inline style=');
+  assert.ok(!/\.style\./.test(ngSrc), 'neural_gate_ui.js must not assign .style.* properties');
+});
+
+test('PP-0260 CI-2: true 3-way browser lockstep (stage0_lrat.wasm RV64 == soc.wasm SOC-015 == 0 LSB vs FP32/BF16 drift)', async () => {
+  const { runThreeWayLockstep } = await import('../public/neural_gate_ui.js');
+  const { e: lrat } = await loadLrat();
+  const socBytes = fs.readFileSync(path.join(ROOT, 'public', 'soc.wasm'));
+  assert.ok(socBytes.length < 32 * 1024, `public/soc.wasm (${socBytes.length} B) must stay < 32 KiB`);
+  const { instance: socInst } = await WebAssembly.instantiate(socBytes);
+  const soc = socInst.exports;
+
+  for (const sym of [
+    'soc_q411_mac_reset',
+    'soc_q411_mac_step',
+    'soc_q411_mac_finalize',
+    'soc_q411_mac_acc',
+    'soc_q411_mac_cycles',
+    'soc_q411_mac_lanes',
+    'soc_q411_mac_early_exit',
+  ]) {
+    assert.equal(typeof soc[sym], 'function', `soc.wasm missing SOC-015 export: ${sym}`);
+  }
+
+  for (const k of [1, 2, 4, 8]) {
+    const res = runThreeWayLockstep(lrat, soc, k, 42);
+    assert.ok(res, `lockstep returned null for K=${k}`);
+    assert.equal(res.lockstepOk, true, `3-way lockstep failed for K=${k}`);
+    assert.equal(res.lsbDiff, 0, `RV64IM vs SOC-015 LSB diff must be 0 for K=${k}`);
+    assert.equal(res.accExact, true, `64-bit accumulators must match exactly for K=${k}`);
+    assert.equal(res.rv64A, res.socA);
+    assert.equal(res.rv64B, res.socB);
+    assert.equal(res.socCyclesA, 256, '64 lanes x 4 cycles/MAC = 256 constant cycles');
+    assert.equal(res.socEarlyExit, 0, 'SOC-015 early_exit_en must be permanently 0');
+    assert.equal(res.q411Ulp, 0);
+    if (k > 1) {
+      assert.ok(res.f32Ulp > 0 && res.bf16Ulp > 0, `IEEE-754 drift expected at K=${k}`);
+    }
+  }
+});
+
+test('PP-0260 CI-3: Break-the-Gate live tamper sandbox (PCA1 MAC, non-canonical P61, RV64 VCG, dummy CNF, PccWireGate0)', async () => {
+  const { buildCanonicalSignedPcbmDemo, verifySignedPcbmHexWasm, auditWireJsonWasm } = await import('../public/neural_gate_ui.js');
+  const { e: lrat } = await loadLrat();
+  const toHex = (u8) => Array.from(u8, (b) => b.toString(16).padStart(2, '0')).join('');
+
+  // 1) Valid canonical signed bundle passes both PCA1 and Stage-0 VCG/LRAT (RC=0)
+  const validBytes = buildCanonicalSignedPcbmDemo(lrat, 'valid');
+  assert.equal(validBytes.length, 182);
+  const vOk = verifySignedPcbmHexWasm(lrat, toHex(validBytes));
+  assert.equal(vOk.ok, true, `Valid canonical bundle failed: ${JSON.stringify(vOk)}`);
+  assert.equal(vOk.rc, 0);
+
+  // 2) 1-bit flip in .text fails closed at PCA1 MAC (RC=35)
+  const flipRes = verifySignedPcbmHexWasm(lrat, toHex(buildCanonicalSignedPcbmDemo(lrat, 'flip_text_bit')));
+  assert.equal(flipRes.ok, false);
+  assert.equal(flipRes.rc, 35);
+  assert.equal(flipRes.theoremKey, 'leanos_p61_rv64_mac');
+
+  // 3) Non-canonical tag >= P61 fails closed (RC=34)
+  const nonCanonRes = verifySignedPcbmHexWasm(lrat, toHex(buildCanonicalSignedPcbmDemo(lrat, 'noncanonical_p61')));
+  assert.equal(nonCanonRes.ok, false);
+  assert.equal(nonCanonRes.rc, 34);
+  assert.equal(nonCanonRes.theoremKey, 'leanos_p61_rv64_mac');
+
+  // 4) Rogue BEQ branch even with re-signed valid PCA1 MAC fails closed at Stage-0 RV64 VCG (RC=27)
+  const branchRes = verifySignedPcbmHexWasm(lrat, toHex(buildCanonicalSignedPcbmDemo(lrat, 'rogue_branch_resign')));
+  assert.equal(branchRes.ok, false);
+  assert.equal(branchRes.rc, 27);
+  assert.equal(branchRes.theoremKey, 'stage0_lrat_rv64_cic0');
+
+  // 5) Dummy CNF swap even with re-signed valid PCA1 MAC fails closed at VCG CNF binding (RC=1)
+  const cnfRes = verifySignedPcbmHexWasm(lrat, toHex(buildCanonicalSignedPcbmDemo(lrat, 'dummy_cnf_resign')));
+  assert.equal(cnfRes.ok, false);
+  assert.equal(cnfRes.rc, 1);
+  assert.equal(cnfRes.theoremKey, 'stage0_lrat_rv64_cic0');
+
+  // 6) PccWireGate0 live wire audit
+  assert.equal(auditWireJsonWasm(lrat, '{"ok":true,"nonce":42}').ok, true);
+  const badWire = auditWireJsonWasm(lrat, '{"role":"user","role":"admin","nonce":9007199254740993,"p":"a\\u0000b"}');
+  assert.equal(badWire.ok, false);
+  assert.equal(badWire.flags, 7);
+});
+
+test('PP-0260 CI-5a: splitk-empirical.json zero-PII Class-C fixture schema & Q4.11 0-ULP invariant', () => {
+  const empPath = path.join(ROOT, 'public', 'data', 'splitk-empirical.json');
+  const raw = fs.readFileSync(empPath, 'utf8');
+  const doc = JSON.parse(raw);
+  assert.equal(doc.schema, 'physproof-splitk-empirical-v1');
+  assert.equal(doc.kernel_authority, 0, 'Class-C empirical fixture MUST declare kernel_authority === 0');
+  assert.match(doc.epistemic_class, /Class-C/i);
+  assert.ok(Array.isArray(doc.runs) && doc.runs.length >= 2, 'Expected >= 2 real hardware classes');
+  // Zero-PII check: no home paths, hostnames, or personal identifiers
+  assert.doesNotMatch(raw, /\/home\/|C:\\Users|m-legion|m-book|RTX|GeForce|NVIDIA Corporation/i);
+
+  for (const run of doc.runs) {
+    assert.ok(/^(CPU|GPU)-[A-Za-z0-9_-]+$/.test(run.hardware_class), `Invalid anonymized label: ${run.hardware_class}`);
+    for (const k of ['1', '2', '4', '8']) {
+      assert.equal(run.duffing_width8_mlp.q411_int64[k].max_ulp, 0);
+      assert.equal(run.duffing_width8_mlp.q411_int64[k].sign_flips, 0);
+      assert.equal(run.boundary_64lane_probe.q411_int64[k].ulp, 0);
+      assert.equal(run.boundary_64lane_probe.q411_int64[k].argmax_flip, false);
+    }
+    assert.equal(run.batch_gemm_invariance.q411_int64.b1_vs_b256_max_ulp, 0);
+  }
+});
+
+test('PP-0260 CI-1: scripts/deploy_check.mjs passes on healthy parity mirror and fails closed on stale/tampered endpoints', async () => {
+  const { runDeployVerify } = await import('../scripts/deploy_check.mjs');
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+  const rev = pkg.version;
+
+  const makeMockFetch = (overrides = {}) => async (urlStr) => {
+    const u = new URL(urlStr);
+    const p = u.pathname;
+    if (overrides[p]) return overrides[p](u);
+    const hdr = (ct, extra = {}) => new Headers({ 'Content-Type': ct, 'X-Content-Type-Options': 'nosniff', ...extra });
+    if (p === '/') {
+      const html = fs
+        .readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8')
+        .replace(/\/app\.js(?:\?v=[^"']+)?/, `/app.js?v=${rev}`);
+      return new Response(html, {
+        status: 200,
+        headers: hdr('text/html; charset=utf-8', {
+          'Content-Security-Policy': "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'",
+        }),
+      });
+    }
+    if (p === '/app.js' || p === '/neural_gate_ui.js' || p === '/neural_gate.css' || p === '/kernel_worker.js') {
+      return new Response(fs.readFileSync(path.join(ROOT, 'public', p.slice(1))), { status: 200, headers: hdr('text/plain') });
+    }
+    if (p === '/stage0_lrat.wasm' || p === '/soc.wasm') {
+      return new Response(fs.readFileSync(path.join(ROOT, 'public', p.slice(1))), {
+        status: 200,
+        headers: hdr('application/wasm', { 'X-Corpus-Source': 'r2' }),
+      });
+    }
+    if (p === '/meta.json') {
+      return new Response(JSON.stringify({ stats: { modules: 100 }, trust_surface: { physproof: { forbidden_total: 0 } } }), { status: 200, headers: hdr('application/json', { 'X-Corpus-Source': 'r2' }) });
+    }
+    if (p === '/epistemic-manifest.json') {
+      return new Response(JSON.stringify({ schema: 'physproof-epistemic-v1' }), { status: 200, headers: hdr('application/json') });
+    }
+    if (p === '/proofs.json' || p === '/soc.json' || p === '/chronicle.json' || p === '/splitk-empirical.json') {
+      return new Response(fs.readFileSync(path.join(ROOT, 'public', 'data', p.slice(1))), { status: 200, headers: hdr('application/json', { 'X-Corpus-Source': 'r2' }) });
+    }
+    if (p === '/metal-status.json') {
+      return new Response(
+        JSON.stringify({ schema: 'vm-status-v1', external_deps: 0, metrics: { stage0_tcb_verifier_sloc: 2117 } }),
+        { status: 200, headers: hdr('application/json', { 'X-Corpus-Source': 'r2' }) }
+      );
+    }
+    if (/^\/proof-.*\.ndjson\.gz$/.test(p)) {
+      const gz = new Uint8Array(64);
+      gz[0] = 0x1f;
+      gz[1] = 0x8b;
+      return new Response(gz, { status: 200, headers: hdr('application/gzip', { 'X-Corpus-Source': 'r2' }) });
+    }
+    return new Response('not found', { status: 404 });
+  };
+
+  const good = await runDeployVerify({ baseUrl: 'https://mock.physproof.test', fetchImpl: makeMockFetch() });
+  assert.equal(good.ok, true, `Expected healthy mock deploy:verify to pass: ${JSON.stringify(good.checks.filter((c) => !c.ok))}`);
+  assert.equal(good.assetRev, rev);
+
+  // Negative 1: stale soc.wasm without SOC-015 exports fails closed
+  const badSoc = await runDeployVerify({
+    baseUrl: 'https://mock.physproof.test',
+    fetchImpl: makeMockFetch({
+      '/soc.wasm': () => new Response(fs.readFileSync(path.join(ROOT, 'public', 'control.wasm')), { status: 200 }),
+    }),
+  });
+  assert.equal(badSoc.ok, false);
+  assert.equal(badSoc.checks.find((c) => c.name === 'wasm_soc_soc015')?.ok, false);
+
+  // Negative 2: Stage-0 SLOC >= 2500 fails closed
+  const badSloc = await runDeployVerify({
+    baseUrl: 'https://mock.physproof.test',
+    fetchImpl: makeMockFetch({
+      '/metal-status.json': () =>
+        new Response(JSON.stringify({ schema: 'vm-status-v1', external_deps: 0, metrics: { stage0_tcb_verifier_sloc: 2501 } }), { status: 200 }),
+    }),
+  });
+  assert.equal(badSloc.ok, false);
+  assert.equal(badSloc.checks.find((c) => c.name === 'manifest_metal_status')?.ok, false);
 });

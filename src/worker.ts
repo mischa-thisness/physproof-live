@@ -90,10 +90,10 @@ import {
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.19.34';
-const ROOT_CACHE_PATH = '/__edge_root_v168';
-const ROOT_MD_CACHE_PATH = '/__edge_root_md_v57';
-const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v57';
+const ASSET_REV = '0.19.35';
+const ROOT_CACHE_PATH = '/__edge_root_v169';
+const ROOT_MD_CACHE_PATH = '/__edge_root_md_v58';
+const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v58';
 
 const DO_TIMEOUT = Symbol('do_timeout');
 const MAX_R2_CHUNKS_PER_REQ = 450;
@@ -3831,6 +3831,10 @@ async function dispatchFetch(
 
   if (pathname === '/phase2-controllers.json') {
     return handleLabShardJson(request, env, ctx, '/phase2-controllers.json', 'control/phase2-controllers.json', '/data/phase2-controllers.json');
+  }
+
+  if (pathname === '/splitk-empirical.json') {
+    return handleLabShardJson(request, env, ctx, '/splitk-empirical.json', 'head/splitk-empirical.json', '/data/splitk-empirical.json');
   }
 
   if (pathname === '/tours.json') {

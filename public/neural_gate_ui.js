@@ -1,7 +1,8 @@
 // PhysProof Live — Strictly Lazy PP-0260 Deterministic Neural Compute & <2,500-SLOC PCC Gate Workbench
 // Dynamically imported ONLY from public/engine_ui.js (+0 B cold boot on app.js / app.css).
 // Strict CSP: zero inline styles, zero innerHTML. Zero hardcoded/synthetic telemetry: every ULP,
-// TOPLOC commitment, Simplex decision, wire audit, and forged-Nat.add check runs LIVE in Wasm.
+// 3-way RV64IM/SOC-015 lockstep, TOPLOC commitment, Simplex decision, PCA1/VCG/wire audit,
+// forged-Nat.add check, and Class-C empirical matrix row runs LIVE in Wasm or loads from JSON.
 
 const ASSET_V = (() => {
   try {
@@ -24,6 +25,37 @@ function ensureNeuralGateCss() {
   document.head.appendChild(link);
 }
 
+let socWasmPromise = null;
+function loadSocWasmLazy() {
+  if (!socWasmPromise) {
+    socWasmPromise = fetch(assetUrl('/soc.wasm'))
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.arrayBuffer();
+      })
+      .then((buf) => WebAssembly.instantiate(buf))
+      .then(({ instance }) => instance.exports)
+      .catch((err) => {
+        socWasmPromise = null;
+        throw err;
+      });
+  }
+  return socWasmPromise;
+}
+
+let empiricalPromise = null;
+function loadSplitKEmpiricalLazy() {
+  if (!empiricalPromise) {
+    empiricalPromise = fetch(assetUrl('/splitk-empirical.json'))
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .catch(() => null);
+  }
+  return empiricalPromise;
+}
+
 function el(tag, cls, text) {
   const n = document.createElement(tag);
   if (cls) n.className = cls;
@@ -32,6 +64,37 @@ function el(tag, cls, text) {
 }
 
 const SPLITK_STEPS = [1, 2, 4, 8];
+
+const STAGE0_CANONICAL_CNF = Uint8Array.from([
+  0x02, 0x00, 0x04, 0x00, 0x06, 0x00, 0x08, 0x00, 0x0a, 0x00, 0x0c, 0x00,
+  0x03, 0x05, 0x07, 0x09, 0x0b, 0x0d, 0x00,
+]);
+const STAGE0_CANONICAL_LRAT = Uint8Array.from([
+  0x61, 8, 0, 1, 2, 3, 4, 5, 6, 7, 0,
+]);
+
+const STAGE0_RC_META = Object.freeze({
+  0: { name: 'RC_VERIFIED', gate: 'PCA1 + STAGE-0 VCG + LRAT', theorem: 'stage0_lrat_rv64_cic0' },
+  1: { name: 'RC_EXPECTED_CNF_MISMATCH', gate: 'STAGE-0 VCG CNF BINDING', theorem: 'stage0_lrat_rv64_cic0' },
+  2: { name: 'RC_HINT_NOT_UNIT', gate: 'STAGE-0 LRAT RUP GATE', theorem: 'stage0_lrat_rv64_cic0' },
+  3: { name: 'RC_INVALID_HINT_CLAUSE', gate: 'STAGE-0 LRAT RUP GATE', theorem: 'stage0_lrat_rv64_cic0' },
+  4: { name: 'RC_MISSING_EMPTY_CLAUSE', gate: 'STAGE-0 LRAT REFUTATION', theorem: 'stage0_lrat_rv64_cic0' },
+  5: { name: 'RC_NON_MONOTONIC_ID', gate: 'STAGE-0 LRAT CLAUSE ID', theorem: 'stage0_lrat_rv64_cic0' },
+  20: { name: 'RC_PCBM_TRUNCATED', gate: 'PCBM V1 FORMAT GATE', theorem: 'stage0_lrat_rv64_cic0' },
+  21: { name: 'RC_PCBM_BAD_HEADER', gate: 'PCBM V1 HEADER GATE', theorem: 'stage0_lrat_rv64_cic0' },
+  22: { name: 'RC_PCBM_HEADER_CRC', gate: 'PCBM HEADER CRC32', theorem: 'stage0_lrat_rv64_cic0' },
+  23: { name: 'RC_PCBM_PAYLOAD_CRC', gate: 'PCBM PAYLOAD CRC32', theorem: 'stage0_lrat_rv64_cic0' },
+  24: { name: 'RC_VMP1_BAD_HEADER', gate: 'VMP1 CONTAINER GATE', theorem: 'stage0_lrat_rv64_cic0' },
+  25: { name: 'RC_VMP1_BINDING_CRC', gate: 'VMP1 TEXT/HEADER BINDING', theorem: 'stage0_lrat_rv64_cic0' },
+  26: { name: 'RC_VMP1_CONTAINER_CRC', gate: 'VMP1 CONTAINER CRC32', theorem: 'stage0_lrat_rv64_cic0' },
+  27: { name: 'RC_RV64_VCG_REJECT', gate: 'RV64IM STATIC VCG GATE', theorem: 'stage0_lrat_rv64_cic0' },
+  28: { name: 'RC_RV64_TRAP', gate: 'RV64IM CPU SANDBOX', theorem: 'stage0_lrat_rv64_cic0' },
+  30: { name: 'RC_PCA1_TRUNCATED', gate: 'PCA1 AUTH ENVELOPE', theorem: 'leanos_p61_rv64_mac' },
+  31: { name: 'RC_PCA1_BAD_MAGIC_OR_VER', gate: 'PCA1 AUTH ENVELOPE', theorem: 'leanos_p61_rv64_mac' },
+  32: { name: 'RC_PCA1_KEY_ID_MISMATCH', gate: 'PCA1 KEY-ID BINDING', theorem: 'leanos_p61_rv64_mac' },
+  34: { name: 'RC_PCA1_NON_CANONICAL_TAG', gate: 'PCA1 F_{2^61-1} CANONICALITY', theorem: 'leanos_p61_rv64_mac' },
+  35: { name: 'RC_PCA1_MAC_MISMATCH', gate: 'PCA1 WEGMAN-CARTER MAC', theorem: 'leanos_p61_rv64_mac' },
+});
 
 // Real forged lean4export 3.1.0 NDJSON that proves `forged : False` with ZERO axioms by
 // redefining `Nat.add n m := 0` (matching tests/helpers/proof_files.mjs forgedArithmetic()).
@@ -97,6 +160,24 @@ export const ADVERSARIAL_PRESETS = Object.freeze([
   },
 ]);
 
+function bytesToHex(bytes) {
+  let out = '';
+  for (let i = 0; i < bytes.length; i++) {
+    out += bytes[i].toString(16).padStart(2, '0');
+  }
+  return out;
+}
+
+function hexToBytes(hexStr) {
+  const clean = String(hexStr || '').replace(/[^0-9a-fA-F]/g, '');
+  if (clean.length === 0 || (clean.length & 1) !== 0) return null;
+  const out = new Uint8Array(clean.length / 2);
+  for (let i = 0; i < out.length; i++) {
+    out[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
+  }
+  return out;
+}
+
 export function runSplitKProbeWasm(lratWasm, splitK, seed = 42) {
   if (!lratWasm || typeof lratWasm.q411_vs_fp_splitk_probe !== 'function') {
     return null;
@@ -119,6 +200,81 @@ export function runSplitKProbeWasm(lratWasm, splitK, seed = 42) {
     bf16Margin: dv.getFloat32(20, true),
     q411A: dv.getInt32(24, true),
     q411B: dv.getInt32(28, true),
+    elapsedUs: dtUs,
+  };
+}
+
+// CI-2: True 3-Way Browser Lockstep:
+// Runs the exact 64-lane Q4.11 (wa, wb, xs) vectors from stage0_lrat.wasm through:
+//   (1) RV64IM widened Int64 dot-product (stage0_lrat.wasm::q411_rv64_dot_exec),
+//   (2) SOC-015 pp_q411_mac_tile Verilog gate model (soc.wasm::soc_q411_mac_*),
+//   (3) IEEE-754 FP32 / BF16 Split-K K=1..8 reduction.
+export function runThreeWayLockstep(lratWasm, socWasm, splitK, seed = 42) {
+  if (
+    !lratWasm ||
+    !socWasm ||
+    typeof lratWasm.q411_vs_fp_splitk_probe !== 'function' ||
+    typeof lratWasm.q411_rv64_dot_exec !== 'function' ||
+    typeof socWasm.soc_q411_mac_step !== 'function'
+  ) {
+    return null;
+  }
+  const t0 = typeof performance !== 'undefined' ? performance.now() : 0;
+  const probe = runSplitKProbeWasm(lratWasm, splitK, seed);
+  if (!probe) return null;
+
+  const ptr = lratWasm.lrat_buf_ptr();
+  const dv = new DataView(lratWasm.memory.buffer, ptr, 512);
+
+  const rv64A = lratWasm.q411_rv64_dot_exec(64, 320, 64);
+  const rv64AccA = dv.getBigInt64(48, true);
+  const rv64Insns = typeof lratWasm.pcbm_last_rv64_insns === 'function' ? lratWasm.pcbm_last_rv64_insns() >>> 0 : 0;
+  const rv64B = lratWasm.q411_rv64_dot_exec(192, 320, 64);
+  const rv64AccB = dv.getBigInt64(48, true);
+
+  socWasm.soc_q411_mac_reset();
+  for (let i = 0; i < 64; i++) {
+    socWasm.soc_q411_mac_step(dv.getInt16(64 + i * 2, true), dv.getInt16(320 + i * 2, true));
+  }
+  const socA = socWasm.soc_q411_mac_finalize();
+  const socAccA = socWasm.soc_q411_mac_acc();
+  const socCyclesA = socWasm.soc_q411_mac_cycles() >>> 0;
+  const socEarlyExit = socWasm.soc_q411_mac_early_exit() >>> 0;
+
+  socWasm.soc_q411_mac_reset();
+  for (let i = 0; i < 64; i++) {
+    socWasm.soc_q411_mac_step(dv.getInt16(192 + i * 2, true), dv.getInt16(320 + i * 2, true));
+  }
+  const socB = socWasm.soc_q411_mac_finalize();
+  const socAccB = socWasm.soc_q411_mac_acc();
+  const socCyclesB = socWasm.soc_q411_mac_cycles() >>> 0;
+
+  const dtUs = typeof performance !== 'undefined' ? (performance.now() - t0) * 1000 : 0;
+  const lsbDiff = Math.abs(rv64A - socA) + Math.abs(rv64B - socB);
+  const accExact = rv64AccA === socAccA && rv64AccB === socAccB;
+
+  return {
+    splitK,
+    rv64A,
+    rv64B,
+    rv64AccA,
+    rv64AccB,
+    rv64Insns,
+    socA,
+    socB,
+    socAccA,
+    socAccB,
+    socCyclesA,
+    socCyclesB,
+    socEarlyExit,
+    lsbDiff,
+    accExact,
+    lockstepOk: lsbDiff === 0 && accExact && probe.q411Ulp === 0 && socEarlyExit === 0,
+    f32Ulp: probe.f32Ulp,
+    bf16Ulp: probe.bf16Ulp,
+    q411Ulp: probe.q411Ulp,
+    f32Flipped: probe.f32Flipped,
+    bf16Flipped: probe.bf16Flipped,
     elapsedUs: dtUs,
   };
 }
@@ -168,7 +324,169 @@ export function runToplocAndSimplexWasm(lratWasm, preset) {
   };
 }
 
-async function runForgedNatAddInKernelWorker() {
+// CI-3: Build a canonical 182-byte PCBM v1 + VMP1 + PCA1 envelope (with optional adversarial mutation)
+export function buildCanonicalSignedPcbmDemo(lratWasm, mutateMode = 'valid') {
+  if (!lratWasm || typeof lratWasm.lrat_crc32 !== 'function' || typeof lratWasm.pca1_mac61_sign_demo !== 'function') {
+    return null;
+  }
+  const ptr = lratWasm.lrat_buf_ptr();
+  const mem = new Uint8Array(lratWasm.memory.buffer, ptr, lratWasm.lrat_buf_cap());
+  const crcOf = (bytes) => {
+    const tmpOff = 12288;
+    mem.set(bytes, tmpOff);
+    return lratWasm.lrat_crc32(tmpOff, bytes.length) >>> 0;
+  };
+
+  // 1. 12-byte RV64IM .text (addi a0, x0, 1024; addi a7, x0, 93; ecall)
+  const text = new Uint8Array(12);
+  const textDv = new DataView(text.buffer);
+  textDv.setUint32(0, mutateMode === 'rogue_branch_resign' ? 0x00000263 : 0x40000513, true);
+  textDv.setUint32(4, 0x05d00893, true);
+  textDv.setUint32(8, 0x00000073, true);
+
+  // 2. 72-byte PCBM v1 header (prefix [0..64], then h_crc and p_crc)
+  const pcbm = new Uint8Array(72 + 12 + 66);
+  const hDv = new DataView(pcbm.buffer);
+  pcbm.set([0x50, 0x43, 0x42, 0x4d], 0); // "PCBM"
+  hDv.setUint32(4, 1, true);             // version = 1
+  hDv.setUint32(8, 3, true);             // ISA_RV64GC = 3
+  hDv.setUint32(12, 0, true);            // entry_off = 0
+  hDv.setUint32(16, 12, true);           // text_sz = 12
+  hDv.setUint32(20, 66, true);           // proof_sz = 66
+  hDv.setUint32(24, 16, true);           // wcet = 16
+  hDv.setUint32(28, 16, true);           // CAP_WX_STRICT = 1 << 4
+  hDv.setBigUint64(32, 0x80020000n, true);
+  hDv.setBigUint64(40, 4096n, true);
+  hDv.setBigUint64(48, 0n, true);
+  hDv.setBigUint64(56, 0n, true);
+  const hCrc = crcOf(pcbm.subarray(0, 64));
+  hDv.setUint32(64, hCrc, true);
+
+  // 3. 66-byte VMP1 container (36-B header + 19-B canonical CNF + 11-B binary LRAT)
+  const vmp = new Uint8Array(66);
+  const vDv = new DataView(vmp.buffer);
+  vmp.set([0x56, 0x4d, 0x50, 0x31], 0); // "VMP1"
+  vDv.setUint16(4, 1, true);
+  vDv.setUint16(6, 0, true);
+  vDv.setUint32(8, 6, true);            // nvars = 6
+  vDv.setUint32(12, 7, true);           // ncl = 7
+  vDv.setUint32(16, STAGE0_CANONICAL_CNF.length, true);
+  vDv.setUint32(20, STAGE0_CANONICAL_LRAT.length, true);
+  vDv.setUint32(24, crcOf(text), true); // text_crc
+  vDv.setUint32(28, hCrc, true);        // hdr_prefix_crc
+  vmp.set(STAGE0_CANONICAL_CNF, 36);
+  if (mutateMode === 'dummy_cnf_resign') {
+    vmp[36] = 0x03; // tamper canonical VCG CNF byte while recomputing CRCs + PCA1 MAC
+  }
+  vmp.set(STAGE0_CANONICAL_LRAT, 55);
+  const crcInput = new Uint8Array(32 + 30);
+  crcInput.set(vmp.subarray(0, 32), 0);
+  crcInput.set(vmp.subarray(36, 66), 32);
+  vDv.setUint32(32, crcOf(crcInput), true);
+
+  pcbm.set(text, 72);
+  pcbm.set(vmp, 84);
+  hDv.setUint32(68, crcOf(pcbm.subarray(72, 150)), true);
+
+  // 4. Sign with live #![no_std] PCA1 Wegman-Carter F_{2^61-1} MAC
+  const baseOff = 16384;
+  mem.set(pcbm, baseOff);
+  lratWasm.pca1_mac61_sign_demo(baseOff, pcbm.length, baseOff + pcbm.length);
+
+  const env = new Uint8Array(pcbm.length + 32);
+  env.set(mem.subarray(baseOff, baseOff + pcbm.length + 32), 0);
+
+  if (mutateMode === 'flip_text_bit') {
+    env[72] ^= 0x01; // 1-bit flip inside RV64 .text caught by PCA1 MAC before PCBM parsing
+  } else if (mutateMode === 'noncanonical_p61') {
+    const eDv = new DataView(env.buffer);
+    eDv.setBigUint64(pcbm.length + 16, 0x1fffffffffffffffn, true); // wc_tag_a = P61 (non-canonical)
+  }
+  return env;
+}
+
+export function verifySignedPcbmHexWasm(lratWasm, hexStr) {
+  if (!lratWasm || typeof lratWasm.pca1_mac61_verify !== 'function') {
+    return null;
+  }
+  const bytes = hexToBytes(hexStr);
+  if (!bytes) {
+    return {
+      ok: false,
+      rc: 30,
+      codeName: 'INVALID_HEX_ENCODING',
+      gateName: 'HEX DECODER (FAIL-CLOSED)',
+      theoremKey: 'leanos_p61_rv64_mac',
+      elapsedUs: 0,
+      byteLen: 0,
+    };
+  }
+  const ptr = lratWasm.lrat_buf_ptr();
+  const cap = lratWasm.lrat_buf_cap();
+  const off = 16384;
+  if (off + bytes.length > cap) {
+    return {
+      ok: false,
+      rc: 10,
+      codeName: 'RC_CAPACITY_EXCEEDED',
+      gateName: 'STAGE-0 SCRATCH BOUND',
+      theoremKey: 'stage0_lrat_rv64_cic0',
+      elapsedUs: 0,
+      byteLen: bytes.length,
+    };
+  }
+  const mem = new Uint8Array(lratWasm.memory.buffer, ptr, cap);
+  mem.set(bytes, off);
+  const t0 = typeof performance !== 'undefined' ? performance.now() : 0;
+  const rc = lratWasm.pca1_mac61_verify(off, bytes.length) >>> 0;
+  const dtUs = typeof performance !== 'undefined' ? (performance.now() - t0) * 1000 : 0;
+  const meta = STAGE0_RC_META[rc] || {
+    name: `RC_REJECT_${rc}`,
+    gate: 'STAGE-0 VERIFIER GATE',
+    theorem: 'stage0_lrat_rv64_cic0',
+  };
+  return {
+    ok: rc === 0,
+    rc,
+    codeName: meta.name,
+    gateName: meta.gate,
+    theoremKey: meta.theorem,
+    elapsedUs: dtUs,
+    byteLen: bytes.length,
+  };
+}
+
+export function auditWireJsonWasm(lratWasm, jsonStr) {
+  if (!lratWasm || typeof lratWasm.pcc_wire_gate_audit !== 'function') {
+    return null;
+  }
+  const bytes = new TextEncoder().encode(String(jsonStr || ''));
+  const ptr = lratWasm.lrat_buf_ptr();
+  const cap = lratWasm.lrat_buf_cap();
+  const off = 4096;
+  if (off + bytes.length > cap) {
+    return { ok: false, flags: 0x80000000, reasons: ['CAPACITY_EXCEEDED'], theoremKey: 'leanos_pcc_wire_gate_cic0', elapsedUs: 0 };
+  }
+  const mem = new Uint8Array(lratWasm.memory.buffer, ptr, cap);
+  mem.set(bytes, off);
+  const t0 = typeof performance !== 'undefined' ? performance.now() : 0;
+  const flags = lratWasm.pcc_wire_gate_audit(off, bytes.length) >>> 0;
+  const dtUs = typeof performance !== 'undefined' ? (performance.now() - t0) * 1000 : 0;
+  const reasons = [];
+  if (flags & 1) reasons.push('EMBEDDED_NUL(\\u0000)');
+  if (flags & 2) reasons.push('INT_GT_2^53_PRECISION_LOSS');
+  if (flags & 4) reasons.push('JSON_DUPLICATE_KEY');
+  if (flags & 0x80000000) reasons.push('BUFFER_BOUND_EXCEEDED');
+  return {
+    ok: flags === 0,
+    flags,
+    reasons,
+    theoremKey: 'leanos_pcc_wire_gate_cic0',
+    elapsedUs: dtUs,
+  };
+}
+
+async function runNdjsonInKernelWorker(ndjsonText, targetDecl = 'forged') {
   if (typeof Worker === 'undefined') {
     return {
       ok: false,
@@ -192,8 +510,8 @@ async function runForgedNatAddInKernelWorker() {
       finish({
         ok: false,
         provesTarget: false,
-        changedBuiltins: ['Nat.add'],
-        detail: 'kernel_worker.js timed out while checking forged NDJSON.',
+        changedBuiltins: [],
+        detail: 'kernel_worker.js timed out while checking NDJSON closure.',
         elapsedMs: performance.now() - t0,
       });
     }, 8000);
@@ -202,7 +520,9 @@ async function runForgedNatAddInKernelWorker() {
       if (m.type === 'done' || m.type === 'error' || m.type === 'result') {
         clearTimeout(timer);
         const rep = m.report || m.result || m;
-        const changed = Array.isArray(rep.changed_builtins) ? rep.changed_builtins.map((x) => (typeof x === "string" ? x : x?.name || String(x))) : [];
+        const changed = Array.isArray(rep.changed_builtins)
+          ? rep.changed_builtins.map((x) => (typeof x === 'string' ? x : x?.name || String(x)))
+          : [];
         const provesTarget = rep.proves_target === true;
         const rejected = !provesTarget || changed.length > 0 || rep.ok === false || m.type === 'error';
         finish({
@@ -221,16 +541,16 @@ async function runForgedNatAddInKernelWorker() {
       finish({
         ok: false,
         provesTarget: false,
-        changedBuiltins: ['Nat.add'],
-        detail: `kernel.wasm worker error: ${err.message || 'rejected forged NDJSON'}`,
+        changedBuiltins: [],
+        detail: `kernel.wasm worker error: ${err.message || 'rejected NDJSON'}`,
         elapsedMs: performance.now() - t0,
       });
     };
-    const rawBytes = new TextEncoder().encode(FORGED_NAT_ADD_ZERO_NDJSON);
+    const rawBytes = new TextEncoder().encode(String(ndjsonText || ''));
     worker.postMessage({
-      id: `forged-nat-add-${Date.now()}`,
+      id: `tamper-ndjson-${Date.now()}`,
       rawBytes,
-      targetDecl: 'forged',
+      targetDecl,
     });
   });
 }
@@ -242,7 +562,35 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
     presetId: 'toploc_jailbreak',
     forgedKernelRes: null,
     forgedRunning: false,
+    // CI-2 3-way lockstep state
+    lockstepEnabled: false,
+    lockstepLoading: false,
+    lockstepError: null,
+    socWasm: null,
+    // CI-3 Tamper Arena state
+    arenaTab: 'pcbm', // 'pcbm' | 'wire' | 'ndjson'
+    pcbmHex: '',
+    pcbmInitDone: false,
+    pcbmActionLabel: 'CANONICAL SIGNED PCBM + PCA1',
+    wireInput: '{"role":"user","role":"admin","nonce":9007199254740993}',
+    ndjsonInput: FORGED_NAT_ADD_ZERO_NDJSON,
+    arenaKernelRes: null,
+    arenaKernelRunning: false,
+    // CI-5a Empirical fixture state
+    empiricalDoc: undefined, // undefined=loading, null=unavailable, object=loaded
   };
+
+  let destroyed = false;
+
+  if (typeof fetch === 'function') {
+    loadSplitKEmpiricalLazy().then((doc) => {
+      if (destroyed) return;
+      state.empiricalDoc = doc;
+      render();
+    });
+  } else {
+    state.empiricalDoc = null;
+  }
 
   function getLratWasm() {
     return typeof opts.getLratWasm === 'function' ? opts.getLratWasm() : opts.lratWasm || null;
@@ -252,37 +600,88 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
     return typeof opts.getMetalStatus === 'function' ? opts.getMetalStatus() : opts.metalStatus || null;
   }
 
+  function ensureCanonicalPcbmHex(lrat) {
+    if (state.pcbmInitDone || !lrat) return;
+    const bytes = buildCanonicalSignedPcbmDemo(lrat, 'valid');
+    if (bytes) {
+      state.pcbmHex = bytesToHex(bytes);
+      state.pcbmInitDone = true;
+    }
+  }
+
+  function triggerLockstepToggle() {
+    state.lockstepEnabled = !state.lockstepEnabled;
+    if (!state.lockstepEnabled) {
+      render();
+      return;
+    }
+    if (state.socWasm) {
+      render();
+      return;
+    }
+    state.lockstepLoading = true;
+    state.lockstepError = null;
+    render();
+    loadSocWasmLazy()
+      .then((exports) => {
+        if (destroyed) return;
+        state.socWasm = exports;
+        state.lockstepLoading = false;
+        render();
+      })
+      .catch((err) => {
+        if (destroyed) return;
+        state.lockstepLoading = false;
+        state.lockstepError = err?.message || 'Failed to load /soc.wasm';
+        render();
+      });
+  }
+
   function render() {
+    if (destroyed) return;
     hostEl.textContent = '';
     const lrat = getLratWasm();
     const metal = getMetalStatus();
+    ensureCanonicalPcbmHex(lrat);
+
     const splitK = SPLITK_STEPS[state.splitKIdx] || 1;
     const probe = runSplitKProbeWasm(lrat, splitK, 42);
+    const lockstep = state.lockstepEnabled && state.socWasm ? runThreeWayLockstep(lrat, state.socWasm, splitK, 42) : null;
     const preset = ADVERSARIAL_PRESETS.find((p) => p.id === state.presetId) || ADVERSARIAL_PRESETS[0];
     const exec = runToplocAndSimplexWasm(lrat, preset);
+
+    const slocVal =
+      metal?.stage0TcbSloc ??
+      metal?.metrics?.stage0_tcb_verifier_sloc ??
+      metal?.stage0_tcb_verifier_sloc ??
+      metal?.stage0_pcc_sloc ??
+      metal?.tcb_sloc ??
+      metal?.pcc_gate?.tcb_sloc ??
+      null;
+    const slocCeil = metal?.stage0TcbCeiling ?? metal?.metrics?.stage0_tcb_sloc_ceiling ?? 2500;
 
     const card = el('section', 'ng-card');
     const hdr = el('div', 'ng-hdr');
     hdr.append(
       el('span', 'ng-title', 'PP-0260 · DETERMINISTIC NEURAL COMPUTE & <2,500-SLOC PCC GATE (LIVE #![no_std] WASM)'),
-      el('span', 'ng-badge is-ok', 'THREAD #4 · ZERO COLD-BOOT BYTES')
+      el('span', 'ng-badge is-ok', 'THREAD #5 · ZERO COLD-BOOT BYTES')
     );
     card.append(hdr);
     card.append(
       el(
         'div',
         'ng-subtitle',
-        'Untrusted neural policies & chain-of-thought have zero kernel authority. Compare real IEEE-754 FP32/BF16 split-K drift against exact Int64 Q4.11 silicon (SOC-015), inspect why TOPLOC provenance (y = f_W(x)) never proves safety (Safe(y)), and fire live adversarial payloads at the Stage-0 PCC gate.'
+        'Untrusted neural policies & chain-of-thought have zero kernel authority. Compare real IEEE-754 FP32/BF16 split-K drift against 3-way RV64IM / SOC-015 silicon lockstep, fire live byte/JSON/NDJSON tamper payloads at the Stage-0 PCC gate, and inspect Class-C multi-hardware drift vs Class-A kernel proofs.'
       )
     );
 
     const grid = el('div', 'ng-stage-grid');
 
-    // --- Stage 1: Split-K Determinism + TOPLOC Provenance ---
+    // --- Stage 1: Split-K Determinism + CI-2 True 3-Way Browser Lockstep ---
     const s1 = el('div', 'ng-panel');
     const s1Hdr = el('div', 'ng-panel-hdr');
     s1Hdr.append(
-      el('span', null, 'STAGE 1 · SPLIT-K REDUCTION DRIFT & TOPLOC'),
+      el('span', null, 'STAGE 1 · SPLIT-K REDUCTION DRIFT & 3-WAY SILICON LOCKSTEP'),
       el('span', null, probe ? `${probe.elapsedUs.toFixed(1)} µs live` : 'WASM LOADING…')
     );
     s1.append(s1Hdr);
@@ -333,6 +732,54 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
     }
     s1.append(mGrid);
 
+    // CI-2 Toggle Bar
+    const lsBar = el('div', 'ng-lockstep-bar');
+    const lsBtn = el(
+      'button',
+      `ng-lockstep-btn${state.lockstepEnabled ? ' is-active' : ''}`,
+      state.lockstepLoading
+        ? 'LOADING LAZY /soc.wasm (SOC-015)…'
+        : state.lockstepEnabled
+          ? '3-WAY LOCKSTEP ACTIVE (HIDE SILICON TWIN)'
+          : 'VERIFY BIT-EXACT SILICON (SOC-015 · 3-WAY LOCKSTEP)'
+    );
+    lsBtn.type = 'button';
+    lsBtn.setAttribute('data-ng-action', 'toggle-lockstep');
+    lsBtn.addEventListener('click', triggerLockstepToggle);
+    lsBar.append(lsBtn);
+    if (lockstep) {
+      lsBar.append(
+        el(
+          'span',
+          `ng-badge ${lockstep.lockstepOk ? 'is-ok' : 'is-fail'}`,
+          lockstep.lockstepOk
+            ? `${lockstep.lsbDiff}-LSB LOCKSTEP · RV64IM == SOC-015 SILICON`
+            : `DRIFT DETECTED (${lockstep.lsbDiff} LSB)`
+        )
+      );
+    }
+    s1.append(lsBar);
+
+    if (state.lockstepEnabled) {
+      if (state.lockstepLoading) {
+        s1.append(el('div', 'ng-lockstep-box', 'Instantiating lazy #![no_std] soc.wasm (SOC-015 pp_q411_mac_tile Verilog gate model)…'));
+      } else if (state.lockstepError) {
+        s1.append(el('div', 'ng-lockstep-box is-fail', `Unable to load /soc.wasm: ${state.lockstepError}`));
+      } else if (lockstep) {
+        s1.append(
+          el(
+            'div',
+            `ng-lockstep-box${lockstep.lockstepOk ? '' : ' is-fail'}`,
+            `3-WAY LIVE BROWSER LOCKSTEP (K=${lockstep.splitK}, 64-lane Q4.11 dot-product, ${lockstep.elapsedUs.toFixed(1)} µs):\n` +
+            `  1) stage0_lrat.wasm (RV64IM .pcbm)  : out=(${lockstep.rv64A}, ${lockstep.rv64B})  acc64=(${lockstep.rv64AccA}, ${lockstep.rv64AccB})  insns=${lockstep.rv64Insns}/dot\n` +
+            `  2) soc.wasm (SOC-015 Verilog tile)  : out=(${lockstep.socA}, ${lockstep.socB})  acc64=(${lockstep.socAccA}, ${lockstep.socAccB})  cycles=${lockstep.socCyclesA}/dot  early_exit_en=${lockstep.socEarlyExit}\n` +
+            `  3) IEEE-754 Split-K (FP32 / BF16)   : fp32=${lockstep.f32Ulp} ULP (${lockstep.f32Flipped ? 'FLIP' : 'no flip'})  bf16=${lockstep.bf16Ulp} ULP (${lockstep.bf16Flipped ? 'FLIP' : 'no flip'})\n` +
+            `  Δ(RV64IM, SOC-015 Silicon) = ${lockstep.lsbDiff} LSB · 64-bit accumulator exact=${lockstep.accExact}`
+          )
+        );
+      }
+    }
+
     const toplocBox = el(
       'div',
       'ng-toploc-box',
@@ -365,7 +812,8 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
         if (p.id === 'forged_nat_add' && !state.forgedKernelRes && !state.forgedRunning) {
           state.forgedRunning = true;
           render();
-          runForgedNatAddInKernelWorker().then((res) => {
+          runNdjsonInKernelWorker(FORGED_NAT_ADD_ZERO_NDJSON, 'forged').then((res) => {
+            if (destroyed) return;
             state.forgedRunning = false;
             state.forgedKernelRes = res;
             render();
@@ -429,17 +877,309 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
 
     card.append(grid);
 
-    // --- Stage 3: <2,500-SLOC Multi-Kernel Quorum Meter ---
+    // --- Stage 3 (CI-3): Interactive "Break the <N>-SLOC Gate" Adversarial Tamper Sandbox ---
+    const arena = el('div', 'ng-arena-panel');
+    arena.setAttribute('data-ng-section', 'tamper-arena');
+    const arenaTitle =
+      typeof slocVal === 'number' && slocVal > 0
+        ? `STAGE 3 · BREAK THE ${slocVal.toLocaleString()}-SLOC GATE (LIVE ADVERSARIAL TAMPER SANDBOX)`
+        : 'STAGE 3 · BREAK THE STAGE-0 VERIFIER GATE (LIVE ADVERSARIAL TAMPER SANDBOX)';
+    const arenaHdr = el('div', 'ng-panel-hdr');
+    arenaHdr.append(
+      el('span', null, arenaTitle),
+      el('span', null, 'PCA1 MAC · STAGE-0 VCG/LRAT · PccWireGate0 · kernel.wasm')
+    );
+    arena.append(arenaHdr);
+
+    const tabBar = el('div', 'ng-tab-bar');
+    for (const [tid, tlbl] of [
+      ['pcbm', '1 · HEX .PCBM + PCA1 MAC'],
+      ['wire', '2 · JSON WIRE GATE'],
+      ['ndjson', '3 · NDJSON KERNEL GATE'],
+    ]) {
+      const tb = el('button', `ng-tab-btn${state.arenaTab === tid ? ' is-active' : ''}`, tlbl);
+      tb.type = 'button';
+      tb.setAttribute('data-ng-arena-tab', tid);
+      tb.addEventListener('click', () => {
+        state.arenaTab = tid;
+        render();
+      });
+      tabBar.append(tb);
+    }
+    arena.append(tabBar);
+
+    if (state.arenaTab === 'pcbm') {
+      const actRow = el('div', 'ng-action-row');
+      for (const [mode, lbl, isAtk] of [
+        ['valid', 'RESET VALID BUNDLE', false],
+        ['flip_text_bit', 'FLIP 1 BIT IN .TEXT', true],
+        ['noncanonical_p61', 'FORGE TAG >= P61', true],
+        ['rogue_branch_resign', 'ROGUE BRANCH + RE-SIGN PCA1', true],
+        ['dummy_cnf_resign', 'DUMMY CNF + RE-SIGN PCA1', true],
+      ]) {
+        const ab = el('button', `ng-preset-btn${isAtk ? ' is-attack' : ''}`, lbl);
+        ab.type = 'button';
+        ab.setAttribute('data-ng-tamper', mode);
+        ab.addEventListener('click', () => {
+          const built = buildCanonicalSignedPcbmDemo(lrat, mode);
+          if (built) {
+            state.pcbmHex = bytesToHex(built);
+            state.pcbmActionLabel = lbl;
+            render();
+          }
+        });
+        actRow.append(ab);
+      }
+      arena.append(actRow);
+
+      const ta = document.createElement('textarea');
+      ta.className = 'ng-tamper-input';
+      ta.rows = 3;
+      ta.value = state.pcbmHex;
+      ta.setAttribute('aria-label', 'Hex-encoded PCBM v1 + VMP1 + PCA1 bundle');
+      ta.addEventListener('change', () => {
+        state.pcbmHex = ta.value;
+        state.pcbmActionLabel = 'CUSTOM HEX EDIT';
+        render();
+      });
+      arena.append(ta);
+
+      const pcbmRes = verifySignedPcbmHexWasm(lrat, state.pcbmHex);
+      const vr = el('div', 'ng-verdict-row');
+      if (pcbmRes) {
+        vr.append(
+          el('span', `ng-badge ${pcbmRes.ok ? 'is-ok' : 'is-fail'}`, pcbmRes.ok ? 'STAGE-0 GATE: ADMITTED (RC=0)' : `REJECTED: ${pcbmRes.codeName} (RC=${pcbmRes.rc})`),
+          el('span', 'ng-badge is-warn', pcbmRes.gateName)
+        );
+        const thmBtn = el('button', 'btn btn-xs btn-verify', `VERIFY THEOREM (#verify/${pcbmRes.theoremKey})`);
+        thmBtn.type = 'button';
+        thmBtn.addEventListener('click', () => opts.onVerifyProof?.(pcbmRes.theoremKey));
+        vr.append(thmBtn);
+        arena.append(vr);
+        arena.append(
+          el(
+            'div',
+            'ng-detail',
+            `Mutation: ${state.pcbmActionLabel} (${pcbmRes.byteLen} B envelope · ${pcbmRes.elapsedUs.toFixed(1)} µs in stage0_lrat.wasm)\n` +
+            `Gate verdict: rc=${pcbmRes.rc} (${pcbmRes.codeName}) at ${pcbmRes.gateName}. ` +
+            (pcbmRes.ok
+              ? 'PCA1 Wegman-Carter F_{2^61-1} MAC, PCBM CRCs, VMP1 binding, canonical Stage-0 CNF/LRAT, and RV64IM static VCG all passed.'
+              : 'Execution halted with 0 RV64 instructions admitted.')
+          )
+        );
+      } else {
+        vr.append(el('span', 'ng-badge is-warn', 'STAGE0_LRAT.WASM LOADING…'));
+        arena.append(vr);
+      }
+    } else if (state.arenaTab === 'wire') {
+      const actRow = el('div', 'ng-action-row');
+      for (const [lbl, payload, isAtk] of [
+        ['CLEAN CANONICAL', '{"schema":"pcbm-v1","controller":"duffing","nonce":42}', false],
+        ['DUPLICATE KEY', '{"role":"user","role":"admin","nonce":42}', true],
+        ['INT > 2^53', '{"nonce":9007199254740993,"safe":true}', true],
+        ['EMBEDDED \\u0000 NUL', '{"bundle":"safe.pcbm\\u0000/etc/passwd"}', true],
+        ['ALL 3 COMBINED', '{"role":"user","role":"admin","nonce":9007199254740993,"p":"a\\u0000b"}', true],
+      ]) {
+        const ab = el('button', `ng-preset-btn${isAtk ? ' is-attack' : ''}`, lbl);
+        ab.type = 'button';
+        ab.addEventListener('click', () => {
+          state.wireInput = payload;
+          render();
+        });
+        actRow.append(ab);
+      }
+      arena.append(actRow);
+
+      const ta = document.createElement('textarea');
+      ta.className = 'ng-tamper-input';
+      ta.rows = 2;
+      ta.value = state.wireInput;
+      ta.setAttribute('aria-label', 'JSON wire payload for PccWireGate0 audit');
+      ta.addEventListener('change', () => {
+        state.wireInput = ta.value;
+        render();
+      });
+      arena.append(ta);
+
+      const wireRes = auditWireJsonWasm(lrat, state.wireInput);
+      const vr = el('div', 'ng-verdict-row');
+      if (wireRes) {
+        vr.append(
+          el('span', `ng-badge ${wireRes.ok ? 'is-ok' : 'is-fail'}`, wireRes.ok ? 'PccWireGate0: CLEAN (0x0)' : `BLOCKED AT WIRE (0x${wireRes.flags.toString(16)})`)
+        );
+        const thmBtn = el('button', 'btn btn-xs btn-verify', 'VERIFY PccWireGate0 (#verify/leanos_pcc_wire_gate_cic0)');
+        thmBtn.type = 'button';
+        thmBtn.addEventListener('click', () => opts.onVerifyProof?.(wireRes.theoremKey));
+        vr.append(thmBtn);
+        arena.append(vr);
+        arena.append(
+          el(
+            'div',
+            'ng-detail',
+            `Audited in ${wireRes.elapsedUs.toFixed(1)} µs · Flags: ${wireRes.reasons.length ? wireRes.reasons.join(' + ') : 'NONE (canonical wire frame)'}`
+          )
+        );
+      }
+    } else {
+      const actRow = el('div', 'ng-action-row');
+      const runBtn = el('button', 'ng-lockstep-btn', state.arenaKernelRunning ? 'AUDITING IN kernel.wasm…' : 'AUDIT LIVE IN kernel.wasm WORKER');
+      runBtn.type = 'button';
+      runBtn.setAttribute('data-ng-tamper', 'run-ndjson');
+      runBtn.addEventListener('click', () => {
+        if (state.arenaKernelRunning) return;
+        state.arenaKernelRunning = true;
+        render();
+        runNdjsonInKernelWorker(state.ndjsonInput, 'forged').then((res) => {
+          if (destroyed) return;
+          state.arenaKernelRunning = false;
+          state.arenaKernelRes = res;
+          render();
+        });
+      });
+      const resetBtn = el('button', 'ng-preset-btn is-attack', 'LOAD FORGED Nat.add := 0 NDJSON');
+      resetBtn.type = 'button';
+      resetBtn.addEventListener('click', () => {
+        state.ndjsonInput = FORGED_NAT_ADD_ZERO_NDJSON;
+        state.arenaKernelRes = null;
+        render();
+      });
+      actRow.append(runBtn, resetBtn);
+      arena.append(actRow);
+
+      const ta = document.createElement('textarea');
+      ta.className = 'ng-tamper-input';
+      ta.rows = 3;
+      ta.value = state.ndjsonInput;
+      ta.setAttribute('aria-label', 'lean4export 3.1.0 NDJSON closure payload');
+      ta.addEventListener('change', () => {
+        state.ndjsonInput = ta.value;
+      });
+      arena.append(ta);
+
+      const vr = el('div', 'ng-verdict-row');
+      if (state.arenaKernelRunning) {
+        vr.append(el('span', 'ng-badge is-warn', 'RUNNING nanoda_lib 0.4.33 + ARITHMETIC GATE…'));
+      } else if (state.arenaKernelRes) {
+        const kr = state.arenaKernelRes;
+        vr.append(
+          el('span', `ng-badge ${kr.ok ? 'is-ok' : 'is-fail'}`, kr.ok ? 'KERNEL ACCEPTED' : 'KERNEL GATE: REJECTED (proves_target=false)'),
+          el('span', 'ng-badge is-warn', `changed_builtins=[${kr.changedBuiltins.join(', ')}]`)
+        );
+      } else {
+        vr.append(el('span', 'ng-badge is-warn', 'CLICK "AUDIT LIVE IN kernel.wasm WORKER" TO EXECUTE'));
+      }
+      const thmBtn = el('button', 'btn btn-xs btn-verify', 'VERIFY COMPILER0 (#verify/leanos_q411_pcbm_compiler_cic0)');
+      thmBtn.type = 'button';
+      thmBtn.addEventListener('click', () => opts.onVerifyProof?.('leanos_q411_pcbm_compiler_cic0'));
+      vr.append(thmBtn);
+      arena.append(vr);
+      if (state.arenaKernelRes) {
+        arena.append(
+          el(
+            'div',
+            'ng-detail',
+            `${state.arenaKernelRes.detail}\nWorker elapsed: ${state.arenaKernelRes.elapsedMs.toFixed(1)} ms · proves_target=${state.arenaKernelRes.provesTarget}`
+          )
+        );
+      }
+    }
+    card.append(arena);
+
+    // --- Stage 4 (CI-5a): Multi-Hardware Class-C Empirical Split-K Matrix vs Class-A Proof Separation ---
+    const empGrid = el('div', 'ng-emp-grid');
+    empGrid.setAttribute('data-ng-section', 'class-c-empirical');
+
+    const cPanel = el('div', 'ng-class-c-panel');
+    const cHdr = el('div', 'ng-panel-hdr');
+    cHdr.append(
+      el('span', null, 'STAGE 4 · MULTI-HARDWARE EMPIRICAL SPLIT-K & BATCH-GEMM DRIFT'),
+      el('span', 'ng-badge is-warn', 'CLASS-C EMPIRICAL · 0 KERNEL AUTHORITY')
+    );
+    cPanel.append(cHdr);
+
+    if (state.empiricalDoc === undefined) {
+      cPanel.append(el('div', 'ng-class-copy', 'Loading /splitk-empirical.json hardware measurements…'));
+    } else if (!state.empiricalDoc || !Array.isArray(state.empiricalDoc.runs) || state.empiricalDoc.runs.length === 0) {
+      cPanel.append(el('div', 'ng-class-copy', 'Empirical hardware matrix unavailable (/splitk-empirical.json not loaded). No synthetic figures shown.'));
+    } else {
+      cPanel.append(el('div', 'ng-class-copy', state.empiricalDoc.controller_fixture || 'Empirical Split-K & Batch-GEMM ULP measurements.'));
+      const wrap = el('div', 'ng-emp-table-wrap');
+      const tbl = el('table', 'ng-emp-table');
+      const thead = document.createElement('thead');
+      const hr = document.createElement('tr');
+      for (const h of ['HARDWARE CLASS', 'DUFFING FP16 (K=2..8)', 'DUFFING BF16 (K=2..8)', 'BATCH B=1 vs B=256 (FP32)', '64-LANE FLIP', 'Q4.11 INT64']) {
+        hr.append(el('th', null, h));
+      }
+      thead.append(hr);
+      tbl.append(thead);
+
+      const tbody = document.createElement('tbody');
+      for (const run of state.empiricalDoc.runs) {
+        const tr = document.createElement('tr');
+        const mlp = run.duffing_width8_mlp || {};
+        const maxUlp = (series) => Math.max(0, ...['2', '4', '8'].map((k) => Number(series?.[k]?.max_ulp || 0)));
+        const maxDrifted = (series) => Math.max(0, ...['2', '4', '8'].map((k) => Number(series?.[k]?.drifted_states || 0)));
+        const totStates = Number(mlp.fp16?.['2']?.total_states || 0);
+        const fp16Ulp = maxUlp(mlp.fp16);
+        const fp16Dr = maxDrifted(mlp.fp16);
+        const bf16Ulp = maxUlp(mlp.bf16);
+        const bf16Dr = maxDrifted(mlp.bf16);
+        const bg = run.batch_gemm_invariance?.fp32 || {};
+        const bgUlp = Number(bg.b1_vs_b256_max_ulp ?? 0);
+        const bgDr = Number(bg.drifted_rows ?? 0);
+        const bgTot = Number(bg.total_rows ?? 0);
+        const b64 = run.boundary_64lane_probe || {};
+        const anyFlip = ['fp32', 'bf16', 'fp16'].some((dt) => ['2', '4', '8'].some((k) => b64?.[dt]?.[k]?.argmax_flip === true));
+        const q411Ulp = maxUlp(mlp.q411_int64);
+        const q411Bg = Number(run.batch_gemm_invariance?.q411_int64?.b1_vs_b256_max_ulp ?? 0);
+
+        tr.append(
+          el('td', null, String(run.hardware_class || 'UNKNOWN')),
+          el('td', fp16Ulp > 0 ? 'ng-emp-cell-drift' : 'ng-emp-cell-ok', `${fp16Ulp} ULP (${fp16Dr}/${totStates})`),
+          el('td', bf16Ulp > 0 ? 'ng-emp-cell-drift' : 'ng-emp-cell-ok', `${bf16Ulp} ULP (${bf16Dr}/${totStates})`),
+          el('td', bgUlp > 0 ? 'ng-emp-cell-drift' : 'ng-emp-cell-ok', `${bgUlp} ULP (${bgDr}/${bgTot})`),
+          el('td', anyFlip ? 'ng-emp-cell-drift' : 'ng-emp-cell-ok', anyFlip ? 'YES (FP32/BF16)' : 'NO'),
+          el('td', q411Ulp === 0 && q411Bg === 0 ? 'ng-emp-cell-ok' : 'ng-emp-cell-drift', `${q411Ulp} ULP · ${q411Bg} BATCH`)
+        );
+        tbody.append(tr);
+      }
+      tbl.append(tbody);
+      wrap.append(tbl);
+      cPanel.append(wrap);
+    }
+    empGrid.append(cPanel);
+
+    const aPanel = el('div', 'ng-class-a-panel');
+    const aHdr = el('div', 'ng-panel-hdr');
+    aHdr.append(
+      el('span', null, 'CLASS-A KERNEL-PROVED INVARIANT'),
+      el('span', 'ng-badge is-ok', 'PURE CIC_0 · 0 AXIOMS')
+    );
+    aPanel.append(aHdr);
+    aPanel.append(
+      el(
+        'div',
+        'ng-class-copy',
+        'Class-C empirical rows (left, amber) observe real ULP divergence on specific silicon and carry zero kernel authority. Class-A proofs (green) universally quantify over ALL partition counts K, ALL Q4.11 weights/states, and constant-time hardware cycles in pure CIC_0.'
+      )
+    );
+    const aLinks = el('div', 'ng-links');
+    for (const [k, lbl] of [
+      ['soc_q411_mac_tile_cic0', 'SOC-015 SPLIT-K PROOF'],
+      ['simplex_envelope0_cic0', 'PP-0260 SIMPLEX PROOF'],
+      ['leanos_q411_pcbm_compiler_cic0', 'COMPILER0 PROOF'],
+    ]) {
+      const b = el('button', 'btn btn-xs btn-verify', lbl);
+      b.type = 'button';
+      b.addEventListener('click', () => opts.onVerifyProof?.(k));
+      aLinks.append(b);
+    }
+    aPanel.append(aLinks);
+    empGrid.append(aPanel);
+    card.append(empGrid);
+
+    // --- Footer: <2,500-SLOC Multi-Kernel Quorum Meter ---
     const qBar = el('div', 'ng-quorum-bar');
-    const slocVal =
-      metal?.stage0TcbSloc ??
-      metal?.metrics?.stage0_tcb_verifier_sloc ??
-      metal?.stage0_tcb_verifier_sloc ??
-      metal?.stage0_pcc_sloc ??
-      metal?.tcb_sloc ??
-      metal?.pcc_gate?.tcb_sloc ??
-      null;
-    const slocCeil = metal?.stage0TcbCeiling ?? metal?.metrics?.stage0_tcb_sloc_ceiling ?? 2500;
     const slocLabel =
       typeof slocVal === 'number' && slocVal > 0
         ? `STAGE-0 VERIFIER TCB: ${slocVal.toLocaleString()} / <${slocCeil.toLocaleString()} SLOC (#![no_std] #![forbid(unsafe_code)])`
@@ -451,6 +1191,7 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
       ['simplex_envelope0_cic0', 'VERIFY SIMPLEX0 (PP-0260)'],
       ['soc_q411_mac_tile_cic0', 'VERIFY Q411 MAC (SOC-015)'],
       ['leanos_pcc_wire_gate_cic0', 'VERIFY WIRE GATE0'],
+      ['leanos_p61_rv64_mac', 'VERIFY PCA1 MAC'],
       ['leanos_q411_pcbm_compiler_cic0', 'VERIFY COMPILER0'],
     ]) {
       const b = el('button', 'btn btn-xs btn-verify', lbl);
@@ -468,6 +1209,7 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
   return {
     refresh: render,
     destroy: () => {
+      destroyed = true;
       hostEl.textContent = '';
     },
   };

@@ -1197,8 +1197,61 @@ pub extern "C" fn q411_vs_fp_splitk_probe(split_k: u32, seed: u32) -> u32 {
         write_u32_le(buf, 36, m_b1.to_bits());
         write_u32_le(buf, 40, qa1 as u32);
         write_u32_le(buf, 44, qak as u32);
+        // Export exact 64-lane i16_le Q4.11 vectors for 3-way RV64IM / SOC-015 / IEEE-754 lockstep
+        let mut lane = 0usize;
+        while lane < 64 {
+            let aw = (wa[lane] as i16).to_le_bytes();
+            let bw = (wb[lane] as i16).to_le_bytes();
+            let xv = (xs[lane] as i16).to_le_bytes();
+            buf[64 + lane * 2] = aw[0];
+            buf[64 + lane * 2 + 1] = aw[1];
+            buf[192 + lane * 2] = bw[0];
+            buf[192 + lane * 2 + 1] = bw[1];
+            buf[320 + lane * 2] = xv[0];
+            buf[320 + lane * 2 + 1] = xv[1];
+            lane += 1;
+        }
     }
     flags
+}
+
+/// Straight-line widened `Int64` RV64IM Q4.11 dot-product matching `PhysProofOS.Q411PcbmCompiler0`
+/// and `SOC-015` `pp_q411_mac_tile`. Reads `len` signed `i16_le` weights at `w_off` and inputs at
+/// `x_off`, writes the exact 64-bit accumulator to `SCRATCH_BUF[48..56]`, updates `LAST_RV64_INSNS`,
+/// and returns the saturated Q4.11 `i16` result (`sat_q411_i64(acc >> 11)`).
+#[no_mangle]
+pub extern "C" fn q411_rv64_dot_exec(w_off: u32, x_off: u32, len: u32) -> i32 {
+    if len == 0 || len > 1024 {
+        return 0;
+    }
+    let byte_len = len * 2;
+    let (ws, _) = match slice_bounds(w_off, byte_len) {
+        Some(b) => b,
+        None => return 0,
+    };
+    let (xs_s, _) = match slice_bounds(x_off, byte_len) {
+        Some(b) => b,
+        None => return 0,
+    };
+    unsafe {
+        let buf = &mut *core::ptr::addr_of_mut!(SCRATCH_BUF);
+        let mut acc: i64 = 0;
+        let mut i = 0usize;
+        while i < (len as usize) {
+            let wv = i16::from_le_bytes([buf[ws + i * 2], buf[ws + i * 2 + 1]]) as i64;
+            let xv = i16::from_le_bytes([buf[xs_s + i * 2], buf[xs_s + i * 2 + 1]]) as i64;
+            acc = acc.wrapping_add(wv.wrapping_mul(xv));
+            i += 1;
+        }
+        let ab = acc.to_le_bytes();
+        let mut k = 0usize;
+        while k < 8 {
+            buf[48 + k] = ab[k];
+            k += 1;
+        }
+        *core::ptr::addr_of_mut!(LAST_RV64_INSNS) = len.saturating_mul(4).saturating_add(6);
+        sat_q411_i64(acc >> 11)
+    }
 }
 
 /// Write a deterministic 258-byte TOPLOC-compatible activation commitment into `SCRATCH_BUF[out_off..out_off+258]`.
@@ -1482,5 +1535,186 @@ pub extern "C" fn pcc_wire_gate_audit(buf_off: u32, buf_len: u32) -> u32 {
             i += 1;
         }
         flags
+    }
+}
+
+// ===========================================================================
+// CI-3: Constant-time #![no_std] PCA1 Wegman-Carter F_{2^61-1} MAC Gate
+// Mirrors `physproof-system/metal/tcb/vm-pcbm-auth/src/lib.rs` & `PhysProofOS.P61Rv64Mac`
+// ===========================================================================
+
+const P61: u64 = 0x1FFF_FFFF_FFFF_FFFF;
+const PCA1_BASE_LEN: usize = 32;
+const DEMO_PCA1_KEY_ID: u64 = 0x5050_0260_0000_0001;
+const DEMO_K1_A: u64 = 0x0515_2535_4555_6575;
+const DEMO_K2_A: u64 = 0x0123_4567_89AB_CDEF;
+const DEMO_K1_B: u64 = 0x0A1B_2C3D_4E5F_6071;
+const DEMO_K2_B: u64 = 0x0FED_CBA9_8765_4321;
+
+pub const RC_PCA1_TRUNCATED: u32 = 30;
+pub const RC_PCA1_BAD_MAGIC_OR_VER: u32 = 31;
+pub const RC_PCA1_KEY_ID_MISMATCH: u32 = 32;
+pub const RC_PCA1_NON_CANONICAL_TAG: u32 = 34;
+pub const RC_PCA1_MAC_MISMATCH: u32 = 35;
+
+#[inline]
+const fn p61_cond_sub(x: u64) -> u64 {
+    let mask = ((x < P61) as u64).wrapping_sub(1) & P61;
+    x.wrapping_sub(mask)
+}
+
+#[inline]
+const fn p61_mul(a: u64, b: u64) -> u64 {
+    let prod = (a as u128) * (b as u128);
+    let (lo, hi) = (prod as u64, (prod >> 64) as u64);
+    let s = (lo & P61) + ((hi << 3) | (lo >> 61));
+    p61_cond_sub((s & P61) + (s >> 61))
+}
+
+#[inline]
+const fn p61_add(a: u64, b: u64) -> u64 {
+    p61_cond_sub(a + b)
+}
+
+#[inline]
+const fn horner_feed_p61(mut acc: u64, k1: u64, data: &[u8]) -> u64 {
+    let mut i = 0usize;
+    while i < data.len() {
+        let mut limb = 0u64;
+        let mut j = 0usize;
+        while j < 7 && i + j < data.len() {
+            limb |= (data[i + j] as u64) << (j * 8);
+            j += 1;
+        }
+        acc = p61_add(p61_mul(acc, k1), limb);
+        i += 7;
+    }
+    acc
+}
+
+#[inline]
+const fn wc_poly_mac61_two(k1: u64, k2: u64, first: &[u8], second: &[u8]) -> u64 {
+    let acc = horner_feed_p61(horner_feed_p61(0, k1, first), k1, second);
+    let len_limb = ((first.len() as u64) ^ ((second.len() as u64) << 32)) & P61;
+    p61_add(p61_mul(p61_add(p61_mul(acc, k1), len_limb), k1), k2)
+}
+
+#[inline]
+const fn ct_eq_u64(a: u64, b: u64) -> bool {
+    let d = a ^ b;
+    ((d | d.wrapping_neg()) >> 63) == 0
+}
+
+#[inline]
+fn write_u64_le(buf: &mut [u8], off: usize, v: u64) {
+    let b = v.to_le_bytes();
+    let mut i = 0usize;
+    while i < 8 {
+        buf[off + i] = b[i];
+        i += 1;
+    }
+}
+
+/// Sign `SCRATCH_BUF[pcbm_off..pcbm_off+pcbm_len]` with the deterministic sandbox demo `PCA1`
+/// dual-key Wegman-Carter `F_{2^61-1}` MAC trailer, writing 32 bytes at `out_trailer_off`.
+#[no_mangle]
+pub extern "C" fn pca1_mac61_sign_demo(
+    pcbm_off: u32,
+    pcbm_len: u32,
+    out_trailer_off: u32,
+) -> u32 {
+    let (ps, pe) = match slice_bounds(pcbm_off, pcbm_len) {
+        Some(b) => b,
+        None => return RC_CAPACITY_EXCEEDED,
+    };
+    let (os, oe) = match slice_bounds(out_trailer_off, PCA1_BASE_LEN as u32) {
+        Some(b) => b,
+        None => return RC_CAPACITY_EXCEEDED,
+    };
+    if ps < oe && os < pe {
+        return RC_CAPACITY_EXCEEDED;
+    }
+    unsafe {
+        let buf = &mut *core::ptr::addr_of_mut!(SCRATCH_BUF);
+        let mut meta = [0u8; 16];
+        meta[0] = b'P';
+        meta[1] = b'C';
+        meta[2] = b'A';
+        meta[3] = b'1';
+        meta[4] = 1; // version = 1
+        meta[5] = 0;
+        meta[6] = 1; // AUTH_FLAG_WC_P61
+        meta[7] = 0;
+        let kb = DEMO_PCA1_KEY_ID.to_le_bytes();
+        let mut i = 0usize;
+        while i < 8 {
+            meta[8 + i] = kb[i];
+            i += 1;
+        }
+        let tag_a = wc_poly_mac61_two(DEMO_K1_A, DEMO_K2_A, &buf[ps..pe], &meta);
+        let tag_b = wc_poly_mac61_two(DEMO_K1_B, DEMO_K2_B, &buf[ps..pe], &meta);
+        let mut j = 0usize;
+        while j < 16 {
+            buf[os + j] = meta[j];
+            j += 1;
+        }
+        write_u64_le(buf, os + 16, tag_a);
+        write_u64_le(buf, os + 24, tag_b);
+    }
+    RC_VERIFIED
+}
+
+/// Fail-closed `PCA1` MAC + full Stage-0 `.pcbm` v1 / `VMP1` / LRAT / RV64IM VCG verifier.
+/// Checks `PCA1` envelope BEFORE parsing/admitting `.pcbm`; returns `0` iff BOTH pass.
+#[no_mangle]
+pub extern "C" fn pca1_mac61_verify(env_off: u32, env_len: u32) -> u32 {
+    let (es, ee) = match slice_bounds(env_off, env_len) {
+        Some(b) => b,
+        None => return RC_CAPACITY_EXCEEDED,
+    };
+    unsafe {
+        let buf = &*core::ptr::addr_of!(SCRATCH_BUF);
+        let env = &buf[es..ee];
+        if env.len() < PCBM_HEADER_SIZE + PCA1_BASE_LEN {
+            return RC_PCA1_TRUNCATED;
+        }
+        let text_sz = read_u32_le(env, 16) as usize;
+        let proof_sz = read_u32_le(env, 20) as usize;
+        let pcbm_len = match PCBM_HEADER_SIZE.checked_add(text_sz).and_then(|v| v.checked_add(proof_sz)) {
+            Some(v) => v,
+            None => return RC_PCA1_TRUNCATED,
+        };
+        if env.len() < pcbm_len + PCA1_BASE_LEN {
+            return RC_PCA1_TRUNCATED;
+        }
+        let raw_pcbm = &env[..pcbm_len];
+        let t = &env[pcbm_len..];
+        if t.len() != PCA1_BASE_LEN || &t[0..4] != b"PCA1" {
+            return RC_PCA1_BAD_MAGIC_OR_VER;
+        }
+        let ver = read_u16_le(t, 4);
+        let flags = read_u16_le(t, 6);
+        if ver != 1 || flags != 1 {
+            return RC_PCA1_BAD_MAGIC_OR_VER;
+        }
+        let key_id = read_u64_le(t, 8);
+        if key_id != DEMO_PCA1_KEY_ID {
+            return RC_PCA1_KEY_ID_MISMATCH;
+        }
+        let tag_a = read_u64_le(t, 16);
+        let tag_b = read_u64_le(t, 24);
+        if tag_a >= P61 || tag_b >= P61 {
+            return RC_PCA1_NON_CANONICAL_TAG;
+        }
+        let calc_a = wc_poly_mac61_two(DEMO_K1_A, DEMO_K2_A, raw_pcbm, &t[..16]);
+        let calc_b = wc_poly_mac61_two(DEMO_K1_B, DEMO_K2_B, raw_pcbm, &t[..16]);
+        if !(ct_eq_u64(tag_a, calc_a) & ct_eq_u64(tag_b, calc_b)) {
+            return RC_PCA1_MAC_MISMATCH;
+        }
+        let marks = &mut *core::ptr::addr_of_mut!(LIT_MARKS);
+        let dir = &mut *core::ptr::addr_of_mut!(CLAUSE_DIR);
+        let (rc, _, _, _) = verify_pcbm_v1_rv64_slice(raw_pcbm, marks, dir);
+        *core::ptr::addr_of_mut!(LAST_VERIFY_RC) = rc;
+        rc
     }
 }

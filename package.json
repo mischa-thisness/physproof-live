@@ -1,6 +1,6 @@
 {
   "name": "physproof-live",
-  "version": "0.19.34",
+  "version": "0.19.35",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -15,6 +15,7 @@
     "extract": "python scripts/extract_physproof.py",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
+    "deploy:verify": "node scripts/deploy_check.mjs",
     "types": "wrangler types",
     "check": "tsc --noEmit",
     "test": "npm run test:unit && npm run test:serial",

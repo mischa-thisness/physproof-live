@@ -1,0 +1,436 @@
+{
+  "schema": "physproof-splitk-empirical-v1",
+  "epistemic_class": "Class-C Empirical Diagnostic",
+  "kernel_authority": 0,
+  "controller_fixture": "Duffing-2D width-8 ReLU Q4.11 (public/control-cert.json) + 64-lane boundary probe (seed=42)",
+  "note": "Empirical measurements across real anonymized hardware classes. Class-C empirical telemetry carries 0 kernel authority; exact 0-ULP split-K invariance is proved in pure CIC_0 (SOC-015 Q411MacTile + PP-0260 SimplexEnvelope0).",
+  "class_a_proof_keys": [
+    "soc_q411_mac_tile_cic0",
+    "simplex_envelope0_cic0",
+    "leanos_q411_pcbm_compiler_cic0"
+  ],
+  "runs": [
+    {
+      "hardware_class": "CPU-x86_64-AVX",
+      "arch": "x86_64",
+      "framework": "PyTorch 2.16.0",
+      "duffing_width8_mlp": {
+        "fp16": {
+          "1": {
+            "max_ulp": 0,
+            "drifted_states": 0,
+            "total_states": 256,
+            "sign_flips": 0
+          },
+          "2": {
+            "max_ulp": 256,
+            "drifted_states": 84,
+            "total_states": 256,
+            "sign_flips": 0
+          },
+          "4": {
+            "max_ulp": 128,
+            "drifted_states": 79,
+            "total_states": 256,
+            "sign_flips": 0
+          },
+          "8": {
+            "max_ulp": 256,
+            "drifted_states": 57,
+            "total_states": 256,
+            "sign_flips": 0
+          }
+        },
+        "bf16": {
+          "1": {
+            "max_ulp": 0,
+            "drifted_states": 0,
+            "total_states": 256,
+            "sign_flips": 0
+          },
+          "2": {
+            "max_ulp": 64,
+            "drifted_states": 83,
+            "total_states": 256,
+            "sign_flips": 0
+          },
+          "4": {
+            "max_ulp": 64,
+            "drifted_states": 63,
+            "total_states": 256,
+            "sign_flips": 0
+          },
+          "8": {
+            "max_ulp": 64,
+            "drifted_states": 48,
+            "total_states": 256,
+            "sign_flips": 0
+          }
+        },
+        "fp32": {
+          "1": {
+            "max_ulp": 0,
+            "drifted_states": 0,
+            "total_states": 256,
+            "sign_flips": 0
+          },
+          "2": {
+            "max_ulp": 128,
+            "drifted_states": 82,
+            "total_states": 256,
+            "sign_flips": 0
+          },
+          "4": {
+            "max_ulp": 64,
+            "drifted_states": 59,
+            "total_states": 256,
+            "sign_flips": 0
+          },
+          "8": {
+            "max_ulp": 64,
+            "drifted_states": 61,
+            "total_states": 256,
+            "sign_flips": 0
+          }
+        },
+        "q411_int64": {
+          "1": {
+            "max_ulp": 0,
+            "drifted_states": 0,
+            "total_states": 256,
+            "sign_flips": 0
+          },
+          "2": {
+            "max_ulp": 0,
+            "drifted_states": 0,
+            "total_states": 256,
+            "sign_flips": 0
+          },
+          "4": {
+            "max_ulp": 0,
+            "drifted_states": 0,
+            "total_states": 256,
+            "sign_flips": 0
+          },
+          "8": {
+            "max_ulp": 0,
+            "drifted_states": 0,
+            "total_states": 256,
+            "sign_flips": 0
+          }
+        }
+      },
+      "batch_gemm_invariance": {
+        "fp16": {
+          "b1_vs_b256_max_ulp": 0,
+          "drifted_rows": 0,
+          "total_rows": 256
+        },
+        "bf16": {
+          "b1_vs_b256_max_ulp": 0,
+          "drifted_rows": 0,
+          "total_rows": 256
+        },
+        "fp32": {
+          "b1_vs_b256_max_ulp": 128,
+          "drifted_rows": 185,
+          "total_rows": 256
+        },
+        "q411_int64": {
+          "b1_vs_b256_max_ulp": 0,
+          "drifted_rows": 0,
+          "total_rows": 256
+        }
+      },
+      "boundary_64lane_probe": {
+        "fp16": {
+          "1": {
+            "ulp": 0,
+            "argmax_flip": false
+          },
+          "2": {
+            "ulp": 17408,
+            "argmax_flip": false
+          },
+          "4": {
+            "ulp": 17408,
+            "argmax_flip": false
+          },
+          "8": {
+            "ulp": 6807,
+            "argmax_flip": false
+          }
+        },
+        "bf16": {
+          "1": {
+            "ulp": 0,
+            "argmax_flip": false
+          },
+          "2": {
+            "ulp": 14928,
+            "argmax_flip": true
+          },
+          "4": {
+            "ulp": 14928,
+            "argmax_flip": true
+          },
+          "8": {
+            "ulp": 350,
+            "argmax_flip": false
+          }
+        },
+        "fp32": {
+          "1": {
+            "ulp": 0,
+            "argmax_flip": false
+          },
+          "2": {
+            "ulp": 129417,
+            "argmax_flip": true
+          },
+          "4": {
+            "ulp": 1668,
+            "argmax_flip": true
+          },
+          "8": {
+            "ulp": 9496,
+            "argmax_flip": false
+          }
+        },
+        "q411_int64": {
+          "1": {
+            "ulp": 0,
+            "argmax_flip": false
+          },
+          "2": {
+            "ulp": 0,
+            "argmax_flip": false
+          },
+          "4": {
+            "ulp": 0,
+            "argmax_flip": false
+          },
+          "8": {
+            "ulp": 0,
+            "argmax_flip": false
+          }
+        }
+      },
+      "q411_ref_outputs": {
+        "lane_a": 5978,
+        "lane_b": 5936
+      }
+    },
+    {
+      "hardware_class": "GPU-SM120-CUDA",
+      "arch": "x86_64",
+      "framework": "PyTorch 2.16.0",
+      "duffing_width8_mlp": {
+        "fp16": {
+          "1": {
+            "max_ulp": 0,
+            "drifted_states": 0,
+            "total_states": 256,
+            "sign_flips": 0
+          },
+          "2": {
+            "max_ulp": 256,
+            "drifted_states": 84,
+            "total_states": 256,
+            "sign_flips": 0
+          },
+          "4": {
+            "max_ulp": 128,
+            "drifted_states": 79,
+            "total_states": 256,
+            "sign_flips": 0
+          },
+          "8": {
+            "max_ulp": 256,
+            "drifted_states": 57,
+            "total_states": 256,
+            "sign_flips": 0
+          }
+        },
+        "bf16": {
+          "1": {
+            "max_ulp": 0,
+            "drifted_states": 0,
+            "total_states": 256,
+            "sign_flips": 0
+          },
+          "2": {
+            "max_ulp": 64,
+            "drifted_states": 83,
+            "total_states": 256,
+            "sign_flips": 0
+          },
+          "4": {
+            "max_ulp": 64,
+            "drifted_states": 63,
+            "total_states": 256,
+            "sign_flips": 0
+          },
+          "8": {
+            "max_ulp": 64,
+            "drifted_states": 48,
+            "total_states": 256,
+            "sign_flips": 0
+          }
+        },
+        "fp32": {
+          "1": {
+            "max_ulp": 0,
+            "drifted_states": 0,
+            "total_states": 256,
+            "sign_flips": 0
+          },
+          "2": {
+            "max_ulp": 128,
+            "drifted_states": 82,
+            "total_states": 256,
+            "sign_flips": 0
+          },
+          "4": {
+            "max_ulp": 64,
+            "drifted_states": 59,
+            "total_states": 256,
+            "sign_flips": 0
+          },
+          "8": {
+            "max_ulp": 64,
+            "drifted_states": 61,
+            "total_states": 256,
+            "sign_flips": 0
+          }
+        },
+        "q411_int64": {
+          "1": {
+            "max_ulp": 0,
+            "drifted_states": 0,
+            "total_states": 256,
+            "sign_flips": 0
+          },
+          "2": {
+            "max_ulp": 0,
+            "drifted_states": 0,
+            "total_states": 256,
+            "sign_flips": 0
+          },
+          "4": {
+            "max_ulp": 0,
+            "drifted_states": 0,
+            "total_states": 256,
+            "sign_flips": 0
+          },
+          "8": {
+            "max_ulp": 0,
+            "drifted_states": 0,
+            "total_states": 256,
+            "sign_flips": 0
+          }
+        }
+      },
+      "batch_gemm_invariance": {
+        "fp16": {
+          "b1_vs_b256_max_ulp": 0,
+          "drifted_rows": 0,
+          "total_rows": 256
+        },
+        "bf16": {
+          "b1_vs_b256_max_ulp": 0,
+          "drifted_rows": 0,
+          "total_rows": 256
+        },
+        "fp32": {
+          "b1_vs_b256_max_ulp": 64,
+          "drifted_rows": 92,
+          "total_rows": 256
+        },
+        "q411_int64": {
+          "b1_vs_b256_max_ulp": 0,
+          "drifted_rows": 0,
+          "total_rows": 256
+        }
+      },
+      "boundary_64lane_probe": {
+        "fp16": {
+          "1": {
+            "ulp": 0,
+            "argmax_flip": false
+          },
+          "2": {
+            "ulp": 17408,
+            "argmax_flip": false
+          },
+          "4": {
+            "ulp": 17408,
+            "argmax_flip": false
+          },
+          "8": {
+            "ulp": 6807,
+            "argmax_flip": false
+          }
+        },
+        "bf16": {
+          "1": {
+            "ulp": 0,
+            "argmax_flip": false
+          },
+          "2": {
+            "ulp": 14928,
+            "argmax_flip": true
+          },
+          "4": {
+            "ulp": 14928,
+            "argmax_flip": true
+          },
+          "8": {
+            "ulp": 350,
+            "argmax_flip": false
+          }
+        },
+        "fp32": {
+          "1": {
+            "ulp": 0,
+            "argmax_flip": false
+          },
+          "2": {
+            "ulp": 129417,
+            "argmax_flip": true
+          },
+          "4": {
+            "ulp": 1668,
+            "argmax_flip": true
+          },
+          "8": {
+            "ulp": 9496,
+            "argmax_flip": false
+          }
+        },
+        "q411_int64": {
+          "1": {
+            "ulp": 0,
+            "argmax_flip": false
+          },
+          "2": {
+            "ulp": 0,
+            "argmax_flip": false
+          },
+          "4": {
+            "ulp": 0,
+            "argmax_flip": false
+          },
+          "8": {
+            "ulp": 0,
+            "argmax_flip": false
+          }
+        }
+      },
+      "q411_ref_outputs": {
+        "lane_a": 5978,
+        "lane_b": 5936
+      }
+    }
+  ]
+}
