@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed (Certificate Hash of the Proof List)
+- **The Certificate Covers the List Visitors Get (`.github/workflows/ci.yml`, `scripts/extract_physproof.py`, `README.md`, `tests/live_certificate.test.mjs` — 2026-12-22):**
+  - `/epistemic-manifest.json` had the hash of `public/data/proofs.json`, but the site serves another file as `/proofs.json`. Both list the same `127` proofs, in a different order and with different sizes for `39` files. Anyone who checked the downloaded list against the certificate got a mismatch.
+  - A sync now downloads the live list first and certifies that one, as `physproof.thisness.us:proofs.json`. `/meta.json` is named the same way, because every sync builds it anew and the repository has another version.
+  - The scheduled check and the check after an upload now compare the hash of the list, not the number of proofs. So a list that changes without a new proof starts a sync too.
+  - The test serves a list that differs from the repository's, changes it twice, and compares each of the nine hashes with its file.
+
 ### Fixed (`v0.19.26` — A Check Mark Means the Theorem Is Proved)
 - **The Browser Check Refuses Files With False Arithmetic (`crates/physproof-kernel/src/`, `public/kernel.wasm` — 2026-12-22):**
   - `nanoda_lib` computes with `14` functions such as `Nat.add` by itself, and builds numbers and strings by name. It does not look at how the file defines these names. A file that defines `Nat.add n m` as `0` could prove `False` without a single axiom, and the drawer gave it the check mark and the `TIER-0 · ZERO AXIOMS` badge.

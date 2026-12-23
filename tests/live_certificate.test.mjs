@@ -15,16 +15,17 @@ import { SYNC_TOKEN, serveSite } from './helpers/worker.mjs';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const PRIVACY_SCAN = fs.readFileSync(path.join(ROOT, 'scripts', 'privacy_scan.py'), 'utf8');
 const readJson = (...p) => JSON.parse(fs.readFileSync(path.join(...p), 'utf8'));
+const sha256 = (content) => createHash('sha256').update(content).digest('hex');
 const commitsOf = (cert) => cert.predicate.buildDefinition.externalParameters;
-const proofsOf = (cert) => cert.predicate.epistemic.closures.total;
+const SITE = 'physproof.thisness.us';
 
 function assertComplete(cert) {
   for (const id of ['physproof_sha', 'system_sha', 'forge_sha', 'live_sha']) {
     assert.match(commitsOf(cert)[id], /^[0-9a-f]{40}$/, `${id} is missing: give the extractor that repository`);
   }
   assert.deepEqual(cert.subject.map((s) => s.name), [
-    'physproof:TRUST.md', 'physproof:formalization.yaml', 'physproof-system:TRUST.md', 'physproof-forge:TRUST.md',
-    ...['TRUST.md', 'public/data/proofs.json', 'public/kernel.wasm', 'public/noetheron.wasm', 'public/data/meta.json'].map((f) => `physproof-live:${f}`),
+    'physproof:TRUST.md', 'physproof:formalization.yaml', 'physproof-system:TRUST.md', 'physproof-forge:TRUST.md', 'physproof-live:TRUST.md',
+    `${SITE}:proofs.json`, 'physproof-live:public/kernel.wasm', 'physproof-live:public/noetheron.wasm', `${SITE}:meta.json`,
   ]);
 }
 
@@ -86,7 +87,9 @@ done
 exec curl "$@"
 `, { mode: 0o755 });
 
+  // The site's list is stored apart from the repository's, so the two can differ, for example in the file sizes.
   const list = readJson(ROOT, 'public', 'data', 'proofs.json');
+  for (const proof of list.proofs) proof.gz_bytes += 1;
   const lost = new Set(); // uploads of these keys are accepted but never stored
   class Storage extends Map {
     set(key, content) { return lost.has(key) ? this : super.set(key, content); }
@@ -98,24 +101,24 @@ exec curl "$@"
   const output = path.join(tmp, 'output');
   Object.assign(env, { PATH: `${path.join(tmp, 'bin')}:${env.PATH}`, SYNC_URL: site, SYNC_TOKEN, EV_NAME: 'schedule', GITHUB_OUTPUT: output, RUNNER_TEMP: tmp });
   const run = (name) => promisify(execFile)('bash', ['-e', '-c', script(name)], { cwd: tmp, env });
+  const sync = async () => {
+    for (const step of ['Fetch existing live', 'Extract fresh', 'Publish verified _fresh corpus artifacts']) await run(step);
+    return live('epistemic-manifest.json');
+  };
   const scheduledRun = async () => {
     fs.writeFileSync(output, '');
     await run('Check live corpus SHA drift');
     return fs.readFileSync(output, 'utf8').trim();
   };
 
-  await run('Extract fresh');
-  await run('Publish verified _fresh corpus artifacts');
-  const cert = await live('epistemic-manifest.json');
+  let cert = await sync();
   assertComplete(cert);
   const { physproof_sha, system_sha, forge_sha } = commitsOf(cert);
   assert.deepEqual({ PhysProof: physproof_sha, 'physproof-system': system_sha, 'physproof-forge': forge_sha }, head);
   assert.equal(physproof_sha, (await live('meta.json')).head_sha);
-  assert.equal(proofsOf(cert), (await live('proofs.json')).proofs.length);
   for (const { name, digest } of cert.subject) {
-    const [repo, file] = name.split(':');
-    const content = fs.readFileSync(file === 'public/data/meta.json' ? path.join(tmp, '_fresh', 'meta.json') : path.join(dirs[repo], file));
-    assert.equal(digest.sha256, createHash('sha256').update(content).digest('hex'), name);
+    const [home, file] = name.split(':');
+    assert.equal(digest.sha256, sha256(home === SITE ? await liveText(file) : fs.readFileSync(path.join(dirs[home], file))), name);
   }
   const grad = await live('grad-frontier.json');
   assert.equal(grad.head_sha, head.PhysProof, '/grad-frontier.json is about another commit');
@@ -134,14 +137,19 @@ exec curl "$@"
     assert.equal(await scheduledRun(), 'needs_sync=false', `the sync replaced /${file}`);
   }
 
-  // A site release adds a proof, and no PhysProof commit follows.
-  storage.set('proofs/manifest.json', JSON.stringify({ ...list, proofs: [...list.proofs, { key: 'new' }] }));
-  assert.equal(await scheduledRun(), 'needs_sync=true', 'the certificate counts one proof too few');
-  await assert.rejects(run('Publish verified _fresh corpus artifacts'), ({ stdout }) => /^::error title=publish::Live/m.test(stdout), 'a sync that leaves them apart must say so and fail');
+  // The site's list changes, and no PhysProof commit follows: first it has as many proofs as before, then one more.
+  const longer = [...list.proofs, { key: 'new' }];
+  for (const proofs of [list.proofs.toReversed(), longer]) {
+    storage.set('proofs/manifest.json', JSON.stringify({ ...list, proofs }));
+    assert.equal(await scheduledRun(), 'needs_sync=true', 'the certificate is about the previous list');
+    await assert.rejects(run('Publish verified _fresh corpus artifacts'), ({ stdout }) => /^::error title=publish::Live .* was replaced/m.test(stdout), 'a sync that leaves them apart must say so and fail');
+  }
+  cert = await sync();
+  const { total, proofs_json_sha256 } = cert.predicate.epistemic.closures;
+  assert.deepEqual({ total, proofs_json_sha256 }, { total: longer.length, proofs_json_sha256: sha256(await liveText('proofs.json')) });
+  assert.equal(await scheduledRun(), 'needs_sync=false', 'the next sync certified the new list');
 
   // A site release brings a new checker, so the certificate names the previous one.
-  storage.set('proofs/manifest.json', JSON.stringify(list));
-  assert.equal(await scheduledRun(), 'needs_sync=false');
   const other = structuredClone(cert);
   other.subject.find((s) => s.name === 'physproof-live:public/kernel.wasm').digest.sha256 = '0'.repeat(64);
   storage.set('head/epistemic_manifest.json', JSON.stringify(other));

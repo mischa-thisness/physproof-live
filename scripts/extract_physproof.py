@@ -2080,6 +2080,7 @@ def main() -> None:
     parser.add_argument("--citation-lock", help="Optional path to citation_lock.json")
     parser.add_argument("--chronicle-src", help="Optional path to chronicle/milestones.json")
     parser.add_argument("--existing-history", help="Optional existing live history.json to preserve and append to")
+    parser.add_argument("--live-proofs", help="Copy of the live /proofs.json, for a sync: epistemic_manifest.json then covers this list instead of public/data/proofs.json")
     parser.add_argument("--print-funnels", action="store_true", help="Print Step 2 Dual Zero-Token Discovery Funnels (A + B)")
     parser.add_argument("--write-funnels", help="Optional path to write discovery funnels JSON")
     parser.add_argument("--stamp-trust", action="store_true", help="Stamp Tier-B TRUST-PINS in all 4 active repo TRUST.md contracts and emit in-toto v1.2 epistemic_manifest.json (never weakens Tier-A ratchets)")
@@ -2689,6 +2690,14 @@ def main() -> None:
             return ""
         return hashlib.sha256(p.read_bytes()).hexdigest()
 
+    # A release build vouches for the two data files in the repository, a sync for the ones the site serves.
+    data_home = "physproof-live:public/data/"
+    proofs_list = proofs_doc_t.get("proofs") or []
+    if args.live_proofs:
+        data_home = "physproof.thisness.us:"
+        proofs_json_p = Path(args.live_proofs)
+        proofs_list = json.loads(proofs_json_p.read_text(encoding="utf-8"))["proofs"]
+
     subjects: list[dict[str, Any]] = []
     for label, spath in (
         ("physproof:TRUST.md", repo / "TRUST.md"),
@@ -2696,16 +2705,15 @@ def main() -> None:
         ("physproof-system:TRUST.md", (sys_dir_resolved / "TRUST.md") if sys_dir_resolved else None),
         ("physproof-forge:TRUST.md", (forge_cand / "TRUST.md") if forge_cand.is_dir() else None),
         ("physproof-live:TRUST.md", repo_root_live / "TRUST.md"),
-        ("physproof-live:public/data/proofs.json", proofs_json_p),
+        (f"{data_home}proofs.json", proofs_json_p),
         ("physproof-live:public/kernel.wasm", repo_root_live / "public" / "kernel.wasm"),
         ("physproof-live:public/noetheron.wasm", repo_root_live / "public" / "noetheron.wasm"),
-        ("physproof-live:public/data/meta.json", out_dir / "meta.json"),
+        (f"{data_home}meta.json", out_dir / "meta.json"),
     ):
         digest = _file_sha256(spath)
         if digest:
             subjects.append({"name": label, "digest": {"sha256": digest}})
 
-    proofs_list = proofs_doc_t.get("proofs") or []
     sys_prefixes_m = ("leanos_", "soc_", "system_", "cmos0_", "stage0_")
     sys_cnt_m = sum(1 for p in proofs_list if str(p.get("key", "")).startswith(sys_prefixes_m))
     pp_cnt_m = len(proofs_list) - sys_cnt_m

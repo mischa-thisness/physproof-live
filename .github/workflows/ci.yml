@@ -101,9 +101,9 @@ jobs:
           LIVE_SHA=$(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/meta.json?nocache=1" | python3 -c "import json,sys; print(json.load(sys.stdin).get('head_sha',''))" 2>/dev/null || true)
           # /vendor.bin can lack its Mathlib and TauCeti areas while the commit matches, so count those two as well.
           LIVE_LIBS=$(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/vendor.bin?nocache=1" | LC_ALL=C grep -aoE 'lake/(Mathlib|TauCeti)' | sort -u | wc -l || true)
-          # /epistemic-manifest.json names a commit, a number of proofs and the proof checker. A site release can change the last two without a new commit, so compare all three.
-          LIVE_CERT=$(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/epistemic-manifest.json?nocache=1" | python3 -c "import json,sys; c=json.load(sys.stdin); p=c['predicate']; print(p['buildDefinition']['externalParameters']['physproof_sha'], p['epistemic']['closures']['total'], *[s['digest']['sha256'] for s in c['subject'] if s['name'].endswith('/kernel.wasm')])" 2>/dev/null || true)
-          LIVE_PROOFS=$(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/proofs.json?nocache=1" | python3 -c "import json,sys; print(len(json.load(sys.stdin)['proofs']))" 2>/dev/null || true)
+          # /epistemic-manifest.json names a commit and has the hashes of /proofs.json and of the proof checker. Both files can change without a new commit, so compare all three.
+          LIVE_CERT=$(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/epistemic-manifest.json?nocache=1" | python3 -c "import json,sys; c=json.load(sys.stdin); p=c['predicate']; print(p['buildDefinition']['externalParameters']['physproof_sha'], p['epistemic']['closures']['proofs_json_sha256'], *[s['digest']['sha256'] for s in c['subject'] if s['name'].endswith('/kernel.wasm')])" 2>/dev/null || true)
+          LIVE_PROOFS=$(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/proofs.json?nocache=1" | sha256sum | cut -d' ' -f1 || true)
           LIVE_CHECKER=$(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/kernel.wasm?nocache=1" | sha256sum | cut -d' ' -f1 || true)
           # These two can be older than /meta.json as well, after an upload by hand or a sync that stopped halfway.
           LIVE_GRAD=$(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/grad-frontier.json?nocache=1" | python3 -c "import json,sys; print(json.load(sys.stdin)['head_sha'])" 2>/dev/null || true)
@@ -111,7 +111,7 @@ jobs:
           curl -fsSL "https://raw.githubusercontent.com/mischa-thisness/PhysProof/$REMOTE_SHA/citation_lock.json" -o "$RUNNER_TEMP/citation_lock.json" || true
           LIVE_CITATIONS=$(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/citation-lock.json?nocache=1" 2>/dev/null | cmp -s - "$RUNNER_TEMP/citation_lock.json" && echo current || echo behind)
           echo "PhysProof HEAD: ${REMOTE_SHA:-unknown} | Live /meta.json: ${LIVE_SHA:-unknown} | Live library areas: ${LIVE_LIBS}/2"
-          echo "Live /epistemic-manifest.json: ${LIVE_CERT:-unknown} | Live /proofs.json: ${LIVE_PROOFS:-unknown} proofs | Live /kernel.wasm: $LIVE_CHECKER"
+          echo "Live /epistemic-manifest.json: ${LIVE_CERT:-unknown} | Live /proofs.json: $LIVE_PROOFS | Live /kernel.wasm: $LIVE_CHECKER"
           echo "Live /grad-frontier.json: ${LIVE_GRAD:-unknown} | Live /citation-lock.json: $LIVE_CITATIONS"
           if [ -n "$REMOTE_SHA" ] && [ "$REMOTE_SHA" = "$LIVE_SHA" ] && [ "$LIVE_LIBS" = "2" ] && [ "$LIVE_CERT" = "$REMOTE_SHA $LIVE_PROOFS $LIVE_CHECKER" ] \
             && [ "$LIVE_GRAD" = "$REMOTE_SHA" ] && [ "$LIVE_CITATIONS" = "current" ]; then
@@ -194,14 +194,17 @@ jobs:
         run: |
           python scripts/check_lean_hygiene.py --physproof-dir _physproof_src --vendor-audit
 
-      - name: Fetch existing live /history.json for idempotent append
+      - name: Fetch existing live /history.json for idempotent append, and /proofs.json for its hash in the certificate
         if: steps.drift.outputs.needs_sync == 'true'
         env:
+          SYNC_TOKEN: ${{ secrets.PHYSPROOF_SYNC_TOKEN }}
           SYNC_URL: ${{ vars.PHYSPROOF_SYNC_URL }}
         run: |
           mkdir -p _fresh
           if [ -n "$SYNC_URL" ]; then
             curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/history.json?nocache=1" -o _fresh/live-history.json || rm -f _fresh/live-history.json
+            # The token gets the stored list. Without it, the site may answer with a copy from its cache.
+            curl -fsSL -A "physproof-live-ci/1.0" -H "Authorization: Bearer $SYNC_TOKEN" "$SYNC_URL/proofs.json?nocache=1" -o _fresh/live-proofs.json
           fi
 
       - name: Fetch the Mathlib and TauCeti files listed in vendor.bin
@@ -219,7 +222,7 @@ jobs:
           if [ -s "_fresh/live-history.json" ]; then
             HIST_ARGS="--existing-history _fresh/live-history.json"
           fi
-          python scripts/extract_physproof.py --physproof-dir _physproof_src --system-dir _physproof_system_src --forge-dir _physproof_forge_src --lake-packages _lake_src --out-dir _fresh --env-manifest-raw public/data/env-manifest.json --build-profile public/data/build-profile.json $HIST_ARGS
+          python scripts/extract_physproof.py --physproof-dir _physproof_src --system-dir _physproof_system_src --forge-dir _physproof_forge_src --lake-packages _lake_src --out-dir _fresh --env-manifest-raw public/data/env-manifest.json --build-profile public/data/build-profile.json --live-proofs _fresh/live-proofs.json $HIST_ARGS
 
       - name: Verify 14-Gate Dossier, Citation Lockfile & 4-Pair E3 Calibration (100% offline)
         if: steps.drift.outputs.needs_sync == 'true'
@@ -290,14 +293,14 @@ jobs:
             LIVE_AFTER=$(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/meta.json?nocache=1" | python -c "import json,sys; print(json.load(sys.stdin).get('head_sha',''))")
             echo "Verified live /meta.json head_sha=$LIVE_AFTER (expected $SHA)"
             test "$LIVE_AFTER" = "$SHA"
-            CERT_AFTER=$(curl -fsSL -A "physproof-live-ci/1.0" -H "Authorization: Bearer $SYNC_TOKEN" "$SYNC_URL/epistemic-manifest.json?nocache=1" | python -c "import json,sys; c=json.load(sys.stdin); p=c['predicate']; print(p['buildDefinition']['externalParameters']['physproof_sha'], p['epistemic']['closures']['total'], *[s['digest']['sha256'] for s in c['subject'] if s['name'].endswith('/kernel.wasm')])")
-            PROOFS_AFTER=$(curl -fsSL -A "physproof-live-ci/1.0" -H "Authorization: Bearer $SYNC_TOKEN" "$SYNC_URL/proofs.json?nocache=1" | python -c "import json,sys; print(len(json.load(sys.stdin)['proofs']))")
+            CERT_AFTER=$(curl -fsSL -A "physproof-live-ci/1.0" -H "Authorization: Bearer $SYNC_TOKEN" "$SYNC_URL/epistemic-manifest.json?nocache=1" | python -c "import json,sys; c=json.load(sys.stdin); p=c['predicate']; print(p['buildDefinition']['externalParameters']['physproof_sha'], p['epistemic']['closures']['proofs_json_sha256'], *[s['digest']['sha256'] for s in c['subject'] if s['name'].endswith('/kernel.wasm')])")
+            PROOFS_AFTER=$(curl -fsSL -A "physproof-live-ci/1.0" -H "Authorization: Bearer $SYNC_TOKEN" "$SYNC_URL/proofs.json?nocache=1" | sha256sum | cut -d' ' -f1)
             CHECKER_AFTER=$(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/kernel.wasm?nocache=1" | sha256sum | cut -d' ' -f1)
             if [ "$CERT_AFTER" != "$SHA $PROOFS_AFTER $CHECKER_AFTER" ]; then
-              echo "::error title=publish::Live /epistemic-manifest.json names $CERT_AFTER, expected $SHA $PROOFS_AFTER $CHECKER_AFTER. If only the number differs, /proofs.json in storage and public/data/proofs.json list different proofs. If only the last hash differs, public/kernel.wasm on main has not been deployed."
+              echo "::error title=publish::Live /epistemic-manifest.json names $CERT_AFTER, expected $SHA $PROOFS_AFTER $CHECKER_AFTER. If only the first hash differs, /proofs.json was replaced during this sync, and the next one certifies the new list. If only the last hash differs, public/kernel.wasm on main has not been deployed."
               exit 1
             fi
-            echo "Verified live /epistemic-manifest.json: commit $SHA, $PROOFS_AFTER proofs, checker $CHECKER_AFTER"
+            echo "Verified live /epistemic-manifest.json: commit $SHA, /proofs.json $PROOFS_AFTER, checker $CHECKER_AFTER"
             for pair in grad-frontier.json:_fresh/grad-frontier.json citation-lock.json:_physproof_src/citation_lock.json; do
               if ! curl -fsSL -A "physproof-live-ci/1.0" -H "Authorization: Bearer $SYNC_TOKEN" "$SYNC_URL/${pair%%:*}?nocache=1" | cmp - "${pair#*:}"; then
                 echo "::error title=publish::Live /${pair%%:*} is not the file this sync uploaded."
