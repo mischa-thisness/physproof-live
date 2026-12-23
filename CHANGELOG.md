@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed (Current Bare-Metal Status for AI Agents)
+- **The Agent Tools Return What `/metal-status.json` Shows (`src/agent_interop.ts` — 2026-12-22):**
+  - The tool `physproof_metal_status`, the resource `physproof://metal` and the agent search asked storage for `soc/metal-status.json`, but the file is stored as `head/metal-status.json`. Nobody saw an error, because they fell back to the copy in the release: `12` crates at `5c3a885`, while the site showed `15` at `73a50f6`.
+  - The control certificate had the same fault, so far without effect. `physproof_control_status` and `physproof://control` first asked for a stored `control/cert.json`, which nothing writes. Only a release changes this file, so they now read the released copy directly, as `/control-cert.json` does.
+- **Tests (`tests/agent_storage.test.mjs`, `tests/helpers/worker.mjs` — 2026-12-22):**
+  - One test uploads a newer status to the real Worker and compares all three answers with `/metal-status.json`.
+  - The other uploads every released file, two engine files and a finished build. It fails if the agent tools look for a file under another key than the site, or under one that nothing writes.
+
 ### Fixed (Certificate Hash of the Proof List)
 - **The Certificate Covers the List Visitors Get (`.github/workflows/ci.yml`, `scripts/extract_physproof.py`, `README.md`, `tests/live_certificate.test.mjs` — 2026-12-22):**
   - `/epistemic-manifest.json` had the hash of `public/data/proofs.json`, but the site serves another file as `/proofs.json`. Both list the same `127` proofs, in a different order and with different sizes for `39` files. Anyone who checked the downloaded list against the certificate got a mismatch.

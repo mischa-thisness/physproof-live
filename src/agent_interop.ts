@@ -929,7 +929,7 @@ export async function runUnifiedAgentSearch(
       readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/lab-quest.json', '/data/lab-quest.json'),
       readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/data/lab.json'),
       readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/lab-sweep.json', '/data/lab-sweep.json'),
-      readJsonR2OrAsset<Record<string, unknown>>(env, request, 'soc/metal-status.json', '/data/metal-status.json'),
+      readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/metal-status.json', '/data/metal-status.json'),
       readJsonR2OrAsset<Record<string, unknown>>(env, request, 'forge/status.json', '/data/forge-status.json'),
       readBinaryR2OrAsset(env, request, 'head/physproof.bin', '/data/physproof.bin'),
       readTextR2OrAsset(env, request, 'head/rlvr-dossiers.jsonl', '/data/rlvr-dossiers.jsonl'),
@@ -2204,21 +2204,6 @@ async function fetchRoomFeedSnapshot(
     recent_builds: Array.isArray(builds) ? builds.slice(0, 15) : [],
     active_modules: Array.isArray(mods) ? mods : [],
   };
-}
-
-async function readControlCertJson(
-  request: Request,
-  env: Env
-): Promise<{ data: Record<string, unknown> | null; source: 'r2' | 'assets' | 'missing' }> {
-  try {
-    const obj = await env.CORPUS_R2.get('control/cert.json');
-    if (obj) return { data: (await obj.json()) as Record<string, unknown>, source: 'r2' };
-  } catch (_) {}
-  try {
-    const res = await env.ASSETS.fetch(new Request(new URL('/control-cert.json', request.url)));
-    if (res.ok) return { data: (await res.json()) as Record<string, unknown>, source: 'assets' };
-  } catch (_) {}
-  return { data: null, source: 'missing' };
 }
 
 async function readBuildProfileData(
@@ -3570,7 +3555,7 @@ async function executeMcpTool(
     const sysFilter = typeof args.system === 'string' ? args.system.trim().toLowerCase() : '';
     const cellLim = Math.max(1, Math.min(100, Number(args.cell_limit) || 25));
     const [certRes, phase2Res, liveSnap] = await Promise.all([
-      readControlCertJson(request, env),
+      readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/control-cert.json'),
       includePhase2 || sysFilter
         ? readJsonR2OrAsset<Record<string, unknown>>(env, request, 'control/phase2-controllers.json', '/data/phase2-controllers.json')
         : Promise.resolve({ data: null, source: 'missing' as const }),
@@ -3979,7 +3964,7 @@ async function executeMcpTool(
   }
 
   if (name === 'physproof_metal_status') {
-    const res = await readJsonR2OrAsset<Record<string, unknown>>(env, request, 'soc/metal-status.json', '/data/metal-status.json');
+    const res = await readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/metal-status.json', '/data/metal-status.json');
     const doc = res.data || {};
     const isaFilter = typeof args.isa === 'string' ? args.isa.trim().toLowerCase() : '';
     const isas = Array.isArray(doc.isas) ? (doc.isas as Array<Record<string, unknown>>) : [];
@@ -4154,7 +4139,7 @@ async function readMcpResource(uri: string, request: Request, env: Env): Promise
   }
   if (uri === 'physproof://control') {
     const [r, p2] = await Promise.all([
-      readControlCertJson(request, env),
+      readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/control-cert.json'),
       readJsonR2OrAsset<Record<string, unknown>>(env, request, 'control/phase2-controllers.json', '/data/phase2-controllers.json'),
     ]);
     return {
@@ -4222,7 +4207,7 @@ async function readMcpResource(uri: string, request: Request, env: Env): Promise
     return { mimeType: 'application/json', text: JSON.stringify(r.data || {}) };
   }
   if (uri === 'physproof://metal') {
-    const r = await readJsonR2OrAsset(env, request, 'soc/metal-status.json', '/data/metal-status.json');
+    const r = await readJsonR2OrAsset(env, request, 'head/metal-status.json', '/data/metal-status.json');
     return { mimeType: 'application/json', text: JSON.stringify(r.data || {}) };
   }
   if (uri === 'physproof://forge') {

@@ -21,11 +21,12 @@ registerHooks({
   },
 });
 
-/** Serves the site on a local port until test `t` ends. `storage` maps each R2 key to its content. */
-export async function serveSite(t, storage) {
+/** Serves the site on a local port until test `t` ends. `storage` maps each R2 key to its content, `secrets` are further tokens and keys. */
+export async function serveSite(t, storage, secrets = {}) {
   const { default: worker } = await import('../../src/worker.ts');
   const env = {
     SYNC_TOKEN,
+    ...secrets,
     CORPUS_R2: {
       get: async (key) => (storage.has(key) ? Object.assign(new Response(storage.get(key)), { httpEtag: '"test"' }) : null),
       put: async (key, content) => { storage.set(key, content); },
@@ -36,7 +37,7 @@ export async function serveSite(t, storage) {
         return fs.existsSync(file) ? new Response(fs.readFileSync(file)) : new Response('not found', { status: 404 });
       },
     },
-    LIVE_TRACE: { getByName: () => ({ ingest: async () => {} }) },
+    LIVE_TRACE: { getByName: () => ({ ingest: async ({ build }) => ({ ok: true, build }) }) },
     TELEMETRY_HUB: { getByName: () => ({ record: async () => ({}) }) },
     ANALYTICS: { writeDataPoint() {} },
   };
