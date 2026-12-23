@@ -2511,7 +2511,8 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   // 1. Compiled chronicle.json & history.json schema + invariants
   assert.equal(chronicleDoc.schema, 'ppl-chronicle-v1');
   assert.ok(Array.isArray(chronicleDoc.milestones) && chronicleDoc.milestones.length >= 6, 'chronicle.json must have >= 6 milestones');
-  assert.equal(chronicleDoc.milestones[0].id, 'browser-check-refuses-false-arithmetic', 'Latest milestone must be browser-check-refuses-false-arithmetic');
+  assert.equal(chronicleDoc.milestones[0].id, 'cpt-axiom-false-restated', 'Latest milestone must be cpt-axiom-false-restated');
+  assert.ok(chronicleDoc.milestones.some((m) => m.id === 'browser-check-refuses-false-arithmetic'), 'browser-check-refuses-false-arithmetic must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'tile-proof-in-the-browser'), 'tile-proof-in-the-browser must remain in chronicle milestones');
   const gapChronicleMs = chronicleDoc.milestones.find((m) => m.id === 'spectral-gap-undecidable-axioms-retired');
   assert.ok(gapChronicleMs, 'spectral-gap-undecidable-axioms-retired must remain in chronicle milestones');

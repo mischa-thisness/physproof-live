@@ -25,6 +25,142 @@
   },
   "milestones": [
     {
+      "id": "cpt-axiom-false-restated",
+      "short_label": "CPT axiom was false",
+      "date_utc": "2026-12-23T03:00:00Z",
+      "title": "The Axiom Behind the CPT Theorem Was False: Refuted in Lean and Replaced by One About the Fields (PP-0008)",
+      "summary": "PhysProof assumed a false axiom for the CPT theorem: from it alone, Lean could prove anything. The free theory with zero fields and a badly chosen domain refutes it. The new axiom covers fields that come with their adjoints and generate the state space, and its operator acts on them as in the published theorem. It is still an axiom: the theorem is stated, not proved, and Fermi fields are not covered.",
+      "commits": {
+        "physproof": "f4e296d2",
+        "physproof_system": "b76bedd",
+        "physproof_live": "4369d35"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.28",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Three fresh Claude reviewers read the drafts, each with one question and without the author's reasoning: contradictions and empty cases, match with the literature, and axioms, definitions and gates. They found weak points in the statements and errors in the registry texts, which were fixed before the commit; the last review passed the CPT part. The root build (25,430 jobs) passes with all gates, and eight root linters report 0 errors in 69,326 declarations. leanchecker, nanoda and con-ron accept the refutation and the control examples.",
+        "escape_hatches": 0,
+        "print_axioms": "not_forall_jost_domain_preserving_cpt, not_forall_domain_preserving_cpt and the controls: [propext, Classical.choice, Quot.sound]. cpt_theorem_unconditional also rests on wightman_reconstruction_antiunitary_axiom and wightman_forward_tube_analyticity_axiom."
+      },
+      "metrics": {
+        "dual_b3_e3": 5,
+        "b3_edges": 18,
+        "e3_modules": 92,
+        "e3_witnesses": 2691,
+        "whole_headlines": 65,
+        "deep_dossiers": 1864,
+        "live_axioms": 67,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 127
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 10,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Analysis.UnboundedOperator.TranslationReversingConjugation",
+          "PhysProof.Analysis.UnboundedOperator.TwoSheetedL2",
+          "PhysProof.Physics.QFT.Axioms.HermitianCyclicFields",
+          "PhysProof.Physics.QFT.Axioms.PCTOperatorCriteria",
+          "PhysProof.Physics.QFT.FreeField.ChargedScalarField",
+          "PhysProof.Physics.QFT.FreeField.FockJointSpectralMeasure",
+          "PhysProof.Physics.QFT.FreeField.FreeScalarCPTDomainRefuted",
+          "PhysProof.Physics.QFT.FreeField.PCTDomainControl",
+          "PhysProof.Physics.QFT.FreeField.PCTScalarVectorControl",
+          "PhysProof.Physics.QFT.FreeField.PCTStatementControls"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Physics.QFT.Axioms.CPTTheorem"
+        ],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0008"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "CPT-AUDIT-01",
+          "title": "The Axiom Behind the CPT Theorem Was False, on main",
+          "module": "PhysProof.Physics.QFT.FreeField.FreeScalarCPTDomainRefuted",
+          "severity": "critical",
+          "caught_before_merge": false,
+          "rejected_shortcut": "The axiom gave every Wightman theory an antiunitary operator that reverses translations and keeps the theory's domain. Nothing ties that domain to the fields, so the free theory with every field set to zero and a badly chosen domain refutes it. From the axiom alone, Lean proved False.",
+          "kernel_fix": "not_forall_jost_domain_preserving_cpt refutes the old axiom and not_forall_domain_preserving_cpt the old statement of PP-0008. The new axiom assumes HermitianCyclicFields, which the counterexample fails."
+        },
+        {
+          "id": "CPT-AUDIT-02",
+          "title": "Asking for Better Fields While Keeping the Domain Clause Would Still Be False",
+          "module": "PhysProof.Physics.QFT.FreeField.PCTDomainControl",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "A repair could require Hermitian fields and a cyclic vacuum and still ask the operator to keep the domain that comes with the theory.",
+          "kernel_fix": "not_forall_hermitianCyclic_domain_preserving_cpt refutes that version with the free scalar field itself on a badly chosen domain. The new axiom only asks the operator to keep the domain that the fields generate from the vacuum."
+        },
+        {
+          "id": "CPT-AUDIT-03",
+          "title": "The Field Law Needs the Adjoint Field and a Sign for Vectors",
+          "module": "PhysProof.Physics.QFT.FreeField.PCTStatementControls",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "A shorter law would send each field to itself at the reflected point. For a charged field alone that looks fine, because it also has a charge conjugation symmetry.",
+          "kernel_fix": "Lean proves both shorter laws false: phaseDoublet_no_starless_reflection without the adjoint field, and scalarVector_no_unsigned_reflection without the minus sign on vector components."
+        },
+        {
+          "id": "CPT-AUDIT-04",
+          "title": "Equal Masses of Particle and Antiparticle Rested on the False Axiom",
+          "module": "PhysProof.Physics.QFT.Axioms.CPTTheorem",
+          "severity": "medium",
+          "caught_before_merge": false,
+          "rejected_shortcut": "cpt_implies_equal_masses_unconditional was derived from the false axiom, so its proof was worthless.",
+          "kernel_fix": "It keeps its statement and is now proved without any project axiom, from exists_translation_reversing_cpt. It only speaks about translations, so it says less than its name suggests."
+        }
+      ],
+      "links": [
+        {
+          "kind": "article",
+          "repo": "physproof",
+          "label": "What changed in the library (changelog)",
+          "target": "CHANGELOG.md"
+        },
+        {
+          "kind": "article",
+          "repo": "physproof",
+          "label": "What PhysProof trusts, and what it still assumes",
+          "target": "TRUST.md"
+        },
+        {
+          "kind": "article",
+          "repo": "live",
+          "label": "What changed on this site (changelog)",
+          "target": "CHANGELOG.md"
+        }
+      ]
+    },
+    {
       "id": "browser-check-refuses-false-arithmetic",
       "short_label": "Browser check · arithmetic",
       "date_utc": "2026-12-22T23:27:08Z",
