@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed (`v0.19.30` — Bare-Metal and Forge Figures With Dates)
+- **New Asset Version (`package.json`, `src/worker.ts`, `src/agent_interop.ts` — 2026-12-22):** `ASSET_REV` is `0.19.30` (`/__edge_root_v164`), so returning visitors load the changed scripts at once. Browsers keep the old ones for a day, and those can't read the bare-metal file that `physproof-system` will write next. All Wasm files are byte-identical to those of `v0.19.29`.
+
 ### Changed (Measured Values Are Read, Counted or Dated)
 - **Two Formats of the Bare-Metal Status (`public/metal_status.js`, `public/engine_ui.js`, `public/soc_metal_panel.js` — 2026-12-22):**
   - `physproof-system` will soon write `/metal-status.json` differently: the results of the two large test runs become records with a date, and a gate can also be `fail` or `not_run`. `#engine` and `#soc` now read the old and the new file. Before, they would have refused the new one and shown no figures.
