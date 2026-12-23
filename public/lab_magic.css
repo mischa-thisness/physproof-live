@@ -1,0 +1,98 @@
+/* PhysProof Live — Strictly Lazy #lab/magic OLED Stylesheet (+0 B cold boot on /, zero inline styles, 0 Hz static CSS, canvas #000000) */
+@layer views{
+.mg-root{display:flex;flex-direction:column;gap:12px;min-width:0;background:#000000}
+.mg-card{padding:12px 14px 14px;gap:10px}
+.mg-card *{min-width:0}
+.mg-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.mg-title{font-size:13.5px;font-weight:700;color:var(--ink-0);letter-spacing:.02em}
+.mg-sub{font-size:11px;color:var(--ink-3)}
+.mg-p{font-size:12.5px;line-height:1.58;color:var(--ink-1);max-width:86ch}
+.mg-note{font-size:11.5px;line-height:1.5;color:var(--ink-2);max-width:86ch}
+.mg-note b{color:var(--ink-0)}
+.mg-note.is-err{color:var(--ax)}
+.mg-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.mg-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.mg-duo>.mg-card{align-self:stretch}
+.mg-chip.active{border-color:var(--ink-0);background:var(--ink-0);color:#000000;font-weight:700}
+.mg-chip.is-tamper{border-color:var(--ax);color:var(--ax)}
+.mg-chip.is-tamper.active{background:var(--ax);border-color:var(--ax);color:#000000}
+
+/* 3D Bloch & Stabilizer Octahedron stage */
+.mg-bloch-stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,1fr);gap:14px;align-items:start}
+.mg-canvas-wrap{display:flex;flex-direction:column;gap:8px;border:1px solid var(--rule-hi);border-radius:var(--radius-ctrl);background:#000000;padding:8px}
+.mg-bloch{display:block;width:100%;height:clamp(260px,32vw,370px);background:#000000;cursor:grab;touch-action:none}
+.mg-bloch:active{cursor:grabbing}
+.mg-bloch-side{display:flex;flex-direction:column;gap:10px}
+.mg-status{border-top:3px solid var(--live);padding-top:8px;display:flex;flex-direction:column;gap:4px}
+.mg-status.is-magic{border-top-color:#e06cff}
+.mg-status.is-boundary{border-top-color:var(--sorry)}
+.mg-status-h{font-size:16px;font-weight:700;color:var(--ink-0);line-height:1.25}
+.mg-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.mg-metric{border:1px solid var(--rule);background:#05080d;padding:7px 9px;display:flex;flex-direction:column;gap:2px}
+.mg-metric-k{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
+.mg-metric-v{font-size:14px;font-weight:700;color:var(--ink-0);font-variant-numeric:tabular-nums}
+.mg-metric-v.is-magic{color:#e06cff}
+.mg-metric-v.is-stab{color:var(--live)}
+.mg-metric-v.is-err{color:var(--ax)}
+.mg-sliders{display:flex;flex-direction:column;gap:6px}
+.mg-range{display:flex;flex-direction:column;gap:2px;font-size:11.5px;color:var(--ink-1)}
+.mg-range-top{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
+.mg-range input{width:100%;height:26px;accent-color:#e06cff;background:none}
+
+/* Live Dual-Kernel Wasm Verifier */
+.mg-cert-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.mg-cert-card{border:1px solid var(--rule);background:#05080d;padding:8px 9px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:3px;color:var(--ink-1)}
+.mg-cert-card.active{border-color:var(--live);background:#07120e}
+.mg-cert-card-h{font-size:12px;font-weight:700;color:var(--ink-0)}
+.mg-cert-card-m{font-size:10.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.mg-console{border:1px solid var(--rule-hi);background:#04060a;padding:10px 11px;font-family:var(--font-math);font-size:11.5px;line-height:1.55;color:var(--ink-1);white-space:pre-wrap;overflow-x:auto;min-height:92px}
+.mg-console.is-pass{border-color:var(--live);color:var(--ink-0)}
+.mg-console.is-fail{border-color:var(--ax);color:var(--ax)}
+.mg-badge{display:inline-flex;align-items:center;padding:2px 7px;border:1px solid var(--rule-hi);font-size:10.5px;font-weight:700;letter-spacing:.04em;color:var(--ink-1);font-variant-numeric:tabular-nums}
+.mg-badge.is-pass{border-color:var(--live);color:var(--live)}
+.mg-badge.is-magic{border-color:#e06cff;color:#e06cff}
+.mg-badge.is-fail{border-color:var(--ax);color:var(--ax)}
+
+/* Peres-Mermin 3x3 Magic Square */
+.mg-pm-wrap{display:flex;flex-direction:column;gap:10px}
+.mg-pm-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:440px}
+.mg-pm-cell{border:1px solid var(--rule-hi);background:#05080d;padding:8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;color:var(--ink-0);min-height:58px}
+.mg-pm-cell:hover{border-color:var(--ink-1)}
+.mg-pm-cell.is-pos{border-color:var(--live)}
+.mg-pm-cell.is-neg{border-color:#e06cff}
+.mg-pm-cell.is-quantum{border-color:#53c3ff;background:#041019}
+.mg-pm-op{font-family:var(--font-math);font-size:12.5px;font-weight:700}
+.mg-pm-val{font-size:11px;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.mg-pm-prod{border:1px solid var(--rule);background:#030508;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10.5px;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.mg-pm-prod.is-ok{border-color:var(--live);color:var(--live)}
+.mg-pm-prod.is-conflict{border-color:var(--ax);color:var(--ax);background:#170609}
+
+/* Qutrit d=3 Discrete Wigner Heatmap */
+.mg-wig-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:300px}
+.mg-wig-cell{border:1px solid var(--rule-hi);padding:10px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-variant-numeric:tabular-nums}
+.mg-wig-cell.is-neg{border-color:var(--ax);background:#20070d;color:#ff7b93}
+.mg-wig-cell.is-pos{border-color:var(--live);background:#061a12;color:var(--live)}
+.mg-wig-cell.is-pos-hi{border-color:#53c3ff;background:#061724;color:#7fd4ff}
+.mg-wig-cell.is-zero{border-color:var(--rule);background:#05070b;color:var(--ink-3)}
+.mg-wig-coord{font-size:10px;opacity:.85}
+.mg-wig-val{font-size:13px;font-weight:700}
+
+/* Formalization Scope Ledger */
+.mg-claims{display:flex;flex-direction:column}
+.mg-claim{display:grid;grid-template-columns:108px minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:8px 0;border-top:1px solid var(--rule)}
+.mg-claim-code{font-family:var(--font-math);font-size:11.5px;color:var(--ink-0)}
+.mg-list{padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:12px;line-height:1.5;color:var(--ink-1);max-width:86ch}
+
+@container (max-width:960px){
+.mg-bloch-stage{grid-template-columns:minmax(0,1fr)}
+.mg-duo{grid-template-columns:minmax(0,1fr)}
+.mg-cert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container (max-width:620px){
+.mg-card{padding:10px 10px 12px}
+.mg-cert-grid{grid-template-columns:minmax(0,1fr)}
+.mg-claim{grid-template-columns:minmax(0,1fr);justify-items:start}
+.mg-bloch{height:250px}
+.mg-pm-grid{max-width:100%}
+}
+}

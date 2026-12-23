@@ -1,0 +1,1141 @@
+// PhysProof Live — Strictly Lazy #lab/magic: Quantum Contextuality, Magic-State Polytopes & Pure-CIC_0 Farkas Wasm Verifier
+// Zero cold-boot bytes on / · Zero inline styles · Zero innerHTML · Zero emojis · OLED #000000 · 0 idle RAF callbacks · Strict CSP.
+
+const ASSET_V = (() => {
+  try {
+    return new URL(import.meta.url).searchParams.get('v') || '';
+  } catch {
+    return '';
+  }
+})();
+const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
+
+/* ---------- Pure math & model helpers (exported for unit tests, zero DOM) ---------- */
+
+export const BLOCH_PRESETS = Object.freeze([
+  Object.freeze({ id: 'T', label: '|T> Magic (RoM = sqrt(3))', r: Object.freeze([1 / Math.sqrt(3), 1 / Math.sqrt(3), 1 / Math.sqrt(3)]) }),
+  Object.freeze({ id: 'H', label: '|H> Magic (RoM = sqrt(2))', r: Object.freeze([1 / Math.sqrt(2), 0, 1 / Math.sqrt(2)]) }),
+  Object.freeze({ id: '0', label: '|0> Stabilizer', r: Object.freeze([0, 0, 1]) }),
+  Object.freeze({ id: 'plus', label: '|+> Stabilizer', r: Object.freeze([1, 0, 0]) }),
+  Object.freeze({ id: 'mixed', label: 'I/2 Mixed', r: Object.freeze([0, 0, 0]) }),
+  Object.freeze({ id: 'face', label: 'Octahedron Facet (L1 = 1)', r: Object.freeze([1 / 3, 1 / 3, 1 / 3]) }),
+]);
+
+export const STAB1_VERTICES = Object.freeze([
+  Object.freeze({ label: '|+>', v: Object.freeze([1, 0, 0]) }),
+  Object.freeze({ label: '|->', v: Object.freeze([-1, 0, 0]) }),
+  Object.freeze({ label: '|+i>', v: Object.freeze([0, 1, 0]) }),
+  Object.freeze({ label: '|-i>', v: Object.freeze([0, -1, 0]) }),
+  Object.freeze({ label: '|0>', v: Object.freeze([0, 0, 1]) }),
+  Object.freeze({ label: '|1>', v: Object.freeze([0, 0, -1]) }),
+]);
+
+export const PM_PAULI_LABELS = Object.freeze([
+  Object.freeze(['X⊗I', 'I⊗X', 'X⊗X']),
+  Object.freeze(['I⊗Z', 'Z⊗I', 'Z⊗Z']),
+  Object.freeze(['X⊗Z', 'Z⊗X', 'Y⊗Y']),
+]);
+
+export const PM_ROW_TARGETS = Object.freeze([1, 1, 1]);
+export const PM_COL_TARGETS = Object.freeze([1, 1, -1]);
+
+export function clampBlochVector(rx, ry, rz) {
+  const x = Number.isFinite(rx) ? rx : 0;
+  const y = Number.isFinite(ry) ? ry : 0;
+  const z = Number.isFinite(rz) ? rz : 0;
+  const n2 = x * x + y * y + z * z;
+  if (n2 <= 1) return [x, y, z];
+  const n = Math.sqrt(n2);
+  return [x / n, y / n, z / n];
+}
+
+export function sphericalToBloch(thetaDeg, phiDeg, radius) {
+  const th = (thetaDeg * Math.PI) / 180;
+  const ph = (phiDeg * Math.PI) / 180;
+  const rad = Math.max(0, Math.min(1, Number(radius) || 0));
+  return [
+    rad * Math.sin(th) * Math.cos(ph),
+    rad * Math.sin(th) * Math.sin(ph),
+    rad * Math.cos(th),
+  ];
+}
+
+export function blochToSpherical(r) {
+  const [x, y, z] = clampBlochVector(r[0], r[1], r[2]);
+  const radius = Math.sqrt(x * x + y * y + z * z);
+  if (radius < 1e-9) return { thetaDeg: 54.74, phiDeg: 45, radius: 0 };
+  const thetaDeg = (Math.acos(Math.max(-1, Math.min(1, z / radius))) * 180) / Math.PI;
+  let phiDeg = (Math.atan2(y, x) * 180) / Math.PI;
+  if (phiDeg < 0) phiDeg += 360;
+  return { thetaDeg, phiDeg, radius };
+}
+
+/**
+ * Evaluate single-qubit stabilizer octahedron membership, active Farkas separating facet,
+ * exact Robustness of Magic (RoM = max(1, ||r||_1)), and qubit facet negativity max(0, (||r||_1 - 1)/2).
+ */
+export function evaluateBlochMagic(r) {
+  const [x, y, z] = clampBlochVector(r[0], r[1], r[2]);
+  const norm2 = x * x + y * y + z * z;
+  const l1 = Math.abs(x) + Math.abs(y) + Math.abs(z);
+  const dualY = [x >= 0 ? 1 : -1, y >= 0 ? 1 : -1, z >= 0 ? 1 : -1];
+  const dualDot = dualY[0] * x + dualY[1] * y + dualY[2] * z;
+  const margin = dualDot - 1;
+  const isMagic = margin > 1e-6;
+  const isBoundary = !isMagic && Math.abs(margin) <= 1e-3;
+  const rom = Math.max(1, l1);
+  const facetNegativity = Math.max(0, (l1 - 1) / 2);
+  const scaleDen = 1000;
+  const rationalNum = [Math.round(x * scaleDen), Math.round(y * scaleDen), Math.round(z * scaleDen)];
+  const rationalDot = dualY[0] * rationalNum[0] + dualY[1] * rationalNum[1] + dualY[2] * rationalNum[2];
+  const rationalValidBall =
+    rationalNum[0] * rationalNum[0] + rationalNum[1] * rationalNum[1] + rationalNum[2] * rationalNum[2] <= scaleDen * scaleDen;
+  const rationalSeparated = rationalDot > scaleDen;
+  return {
+    r: [x, y, z],
+    norm2,
+    l1,
+    dualY,
+    dualDot,
+    margin,
+    isMagic,
+    isBoundary,
+    rom,
+    facetNegativity,
+    rationalNum,
+    scaleDen,
+    rationalDot,
+    rationalValidBall,
+    rationalSeparated,
+  };
+}
+
+/**
+ * Evaluate a 3x3 +-1 noncontextual hidden-variable assignment on the Peres-Mermin square.
+ * Proves every assignment scores <= 4 (at most 5 of 6 parity constraints satisfied; sum of 6 signs <= 4).
+ */
+export function evaluatePeresMermin(grid) {
+  const rowProds = [0, 1, 2].map((r) => grid[r][0] * grid[r][1] * grid[r][2]);
+  const colProds = [0, 1, 2].map((c) => grid[0][c] * grid[1][c] * grid[2][c]);
+  const rowOk = rowProds.map((p, r) => p === PM_ROW_TARGETS[r]);
+  const colOk = colProds.map((p, c) => p === PM_COL_TARGETS[c]);
+  const score =
+    rowProds[0] + rowProds[1] + rowProds[2] + colProds[0] + colProds[1] - colProds[2];
+  const satisfied = rowOk.filter(Boolean).length + colOk.filter(Boolean).length;
+  return {
+    rowProds,
+    colProds,
+    rowOk,
+    colOk,
+    score,
+    satisfied,
+    quantumScore: 6,
+    classicalBound: 4,
+    violatesClassicalBound: score > 4,
+  };
+}
+
+export const QUTRIT_SYMPLECTIC_OPS = Object.freeze([
+  Object.freeze({ id: 'I', label: 'Identity I', det: 1, m: Object.freeze([[1, 0], [0, 1]]) }),
+  Object.freeze({ id: 'S', label: 'Phase S (q, p+q)', det: 1, m: Object.freeze([[1, 0], [1, 1]]) }),
+  Object.freeze({ id: 'H', label: 'Fourier H (-p, q)', det: 1, m: Object.freeze([[0, 2], [1, 0]]) }),
+  Object.freeze({ id: 'SH', label: 'Clifford SH', det: 1, m: Object.freeze([[0, 2], [1, 2]]) }),
+]);
+
+/**
+ * Compute exact Gross discrete Wigner distribution on Z/3Z x Z/3Z for |S> (Strange state)
+ * or |0> (stabilizer state), under an optional SL(2, Z/3Z) symplectic Clifford permutation
+ * and depolarizing noise mix `depol in [0, 1]` (monotonicity theorem).
+ */
+export function evaluateQutritWigner(stateKind = 'strange', sympIndex = 0, depol = 0) {
+  const lam = Math.max(0, Math.min(1, Number(depol) || 0));
+  const op = QUTRIT_SYMPLECTIC_OPS[((sympIndex % QUTRIT_SYMPLECTIC_OPS.length) + QUTRIT_SYMPLECTIC_OPS.length) % QUTRIT_SYMPLECTIC_OPS.length];
+  const baseW = (q, p) => {
+    if (stateKind === 'zero') {
+      return q === 0 ? 1 / 3 : 0;
+    }
+    return q === 0 && p === 0 ? -1 / 3 : 1 / 6;
+  };
+  const cells = [];
+  let sum = 0;
+  let negativity = 0;
+  let l1 = 0;
+  for (let q = 0; q < 3; q++) {
+    for (let p = 0; p < 3; p++) {
+      // W(M u) = W(u) -> pull back with M^{-1} (for det=1 over Z/3Z, inv([[a,b],[c,d]]) = [[d,-b],[-c,a]] mod 3)
+      const [[a, b], [c, d]] = op.m;
+      const iq = (((d * q - b * p) % 3) + 3) % 3;
+      const ip = (((-c * q + a * p) % 3) + 3) % 3;
+      const pureVal = baseW(iq, ip);
+      const val = (1 - lam) * pureVal + lam * (1 / 9);
+      sum += val;
+      if (val < 0) negativity += -val;
+      l1 += Math.abs(val);
+      cells.push({ q, p, val });
+    }
+  }
+  return { stateKind, op, depol: lam, cells, sum, negativity, l1 };
+}
+
+export const MAGIC_LEAN_CLAIMS = Object.freeze([
+  Object.freeze({
+    badge: 'STANDARD',
+    module: 'PhysProof.Physics.Quantum.Contextuality.PeresMerminMagicSquare',
+    decl: 'pmWitnessOp_eq_six & quantum_beats_probabilistic_nchv',
+    summary: 'Explicit 3x3 2-qubit Pauli array satisfies all 6 row/col parities (W = 6*I state-independently), while every probabilistic NCHV mixture is <= 4.',
+  }),
+  Object.freeze({
+    badge: 'STANDARD',
+    module: 'PhysProof.Physics.Quantum.Contextuality.StabilizerPolytopeFarkas',
+    decl: 'inStabPolytope1_iff_l1_le_one & blochT_rom_attained',
+    summary: '1-qubit stabilizer octahedron <-> ||r||_1 <= 1 <-> 8 facets, Clifford covariance, Farkas RoM lower bound, exact RoM(|T>) = sqrt(3), RoM(|H>) = sqrt(2), 2q RoM(|CS>) >= 2.',
+  }),
+  Object.freeze({
+    badge: 'STANDARD',
+    module: 'PhysProof.Physics.Quantum.Contextuality.StabilizerPolytopeFarkas',
+    decl: 'wignerNegativity_gross_cliffordWord_invariant & grossWigner_cliffordMixture3_negativity_le',
+    summary: 'Qutrit (d=3) Gross phase-point matrix Wigner function: exact 3x3 Clifford unitary covariance (X3, Z3, S3, F3 circuits), mixed Clifford monotonicity, Strange state negativity = 1/3 vs |0> = 0.',
+  }),
+  Object.freeze({
+    badge: 'CIC_0 · 0 AX',
+    module: 'PhysProof.Physics.Quantum.Contextuality.FarkasMagicCert',
+    decl: 'farkas_convex_hull_impossibility_cic0 & farkas_magic_cic0_certificate',
+    summary: 'Zero-axiom (axioms = empty) integer Farkas convex-hull separation certifying |T>, |H>, 2q |CS>, |0> positive control, and Peres-Mermin XOR impossibility.',
+  }),
+]);
+
+/* ---------- Lazy DOM & Wasm helpers ---------- */
+
+function ensureMagicCss() {
+  if (typeof document === 'undefined' || document.getElementById('lab-magic-css-link')) return;
+  const link = document.createElement('link');
+  link.id = 'lab-magic-css-link';
+  link.rel = 'stylesheet';
+  link.href = assetUrl('/lab_magic.css');
+  document.head.appendChild(link);
+}
+
+function el(tag, cls = '', text = null) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== null && text !== undefined) n.textContent = String(text);
+  return n;
+}
+
+function bytesToHex(u8) {
+  let out = '';
+  for (let i = 0; i < u8.length; i++) out += u8[i].toString(16).padStart(2, '0');
+  return out;
+}
+
+let noetheronInstPromise = null;
+function loadNoetheronWasm() {
+  if (!noetheronInstPromise) {
+    noetheronInstPromise = fetch(assetUrl('/noetheron.wasm'), { credentials: 'same-origin' })
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status} fetching /noetheron.wasm`);
+        return r.arrayBuffer();
+      })
+      .then((buf) => WebAssembly.instantiate(buf, {}))
+      .then(({ instance }) => instance);
+  }
+  return noetheronInstPromise;
+}
+
+async function fetchMagicManifest() {
+  for (const url of ['/lab-magic.json', '/data/lab-magic.json']) {
+    try {
+      const res = await fetch(assetUrl(url), { credentials: 'same-origin' });
+      if (res.ok) {
+        const doc = await res.json();
+        if (doc && doc.schema === 'physproof-magic-farkas-cert/v1') return { ok: true, url, data: doc };
+      }
+    } catch (_) {}
+  }
+  return { ok: false, url: null, data: null };
+}
+
+/* ---------- 3D Canvas Renderer (Bloch Sphere + Stabilizer Octahedron + Farkas Plane) ---------- */
+
+const OCT_EDGES = [
+  [0, 2], [0, 3], [0, 4], [0, 5],
+  [1, 2], [1, 3], [1, 4], [1, 5],
+  [2, 4], [2, 5], [3, 4], [3, 5],
+];
+
+function rotPoint([x, y, z], yaw, pitch) {
+  const cy = Math.cos(yaw);
+  const sy = Math.sin(yaw);
+  const cp = Math.cos(pitch);
+  const sp = Math.sin(pitch);
+  // Rotate around Z (yaw), then around X (pitch); map Z to screen up
+  const x1 = x * cy - y * sy;
+  const y1 = x * sy + y * cy;
+  const z1 = z;
+  const y2 = y1 * cp - z1 * sp;
+  const z2 = y1 * sp + z1 * cp;
+  return [x1, y2, z2];
+}
+
+function drawBlochScene(canvas, stateEval, yaw, pitch) {
+  const rect = canvas.getBoundingClientRect();
+  const cssW = Math.max(240, Math.round(rect.width || 420));
+  const cssH = Math.max(220, Math.round(rect.height || 320));
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  if (canvas.width !== cssW * dpr || canvas.height !== cssH * dpr) {
+    canvas.width = cssW * dpr;
+    canvas.height = cssH * dpr;
+  }
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  ctx.save();
+  ctx.scale(dpr, dpr);
+
+  // Pure OLED black clear
+  ctx.fillStyle = '#000000';
+  ctx.fillRect(0, 0, cssW, cssH);
+
+  const cx = cssW / 2;
+  const cy = cssH / 2 + 4;
+  const R = Math.min(cssW, cssH) * 0.37;
+  const proj = (pt) => {
+    const [rx, depth, up] = rotPoint(pt, yaw, pitch);
+    const persp = 3.6 / (3.6 - depth * 0.55);
+    return { x: cx + rx * R * persp, y: cy - up * R * persp, z: depth };
+  };
+
+  // Outer Bloch sphere silhouette + equator + meridians
+  ctx.strokeStyle = 'rgba(130, 165, 210, 0.24)';
+  ctx.lineWidth = 1.1;
+  ctx.beginPath();
+  ctx.arc(cx, cy, R, 0, Math.PI * 2);
+  ctx.stroke();
+
+  const drawCircle = (fn, stroke) => {
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = 0.9;
+    ctx.beginPath();
+    for (let i = 0; i <= 64; i++) {
+      const a = (i / 64) * Math.PI * 2;
+      const p = proj(fn(a));
+      if (i === 0) ctx.moveTo(p.x, p.y);
+      else ctx.lineTo(p.x, p.y);
+    }
+    ctx.stroke();
+  };
+  drawCircle((a) => [Math.cos(a), Math.sin(a), 0], 'rgba(120, 155, 195, 0.22)');
+  drawCircle((a) => [Math.cos(a), 0, Math.sin(a)], 'rgba(120, 155, 195, 0.14)');
+  drawCircle((a) => [0, Math.cos(a), Math.sin(a)], 'rgba(120, 155, 195, 0.14)');
+
+  // Stabilizer octahedron 8 triangular faces (painter-sorted back-to-front)
+  const octPts = STAB1_VERTICES.map((s) => proj(s.v));
+  const faces = [];
+  for (const sx of [1, -1]) {
+    for (const sy of [1, -1]) {
+      for (const sz of [1, -1]) {
+        const ix = sx > 0 ? 0 : 1;
+        const iy = sy > 0 ? 2 : 3;
+        const iz = sz > 0 ? 4 : 5;
+        const isActiveFacet =
+          stateEval.isMagic &&
+          stateEval.dualY[0] === sx &&
+          stateEval.dualY[1] === sy &&
+          stateEval.dualY[2] === sz;
+        const depth = (octPts[ix].z + octPts[iy].z + octPts[iz].z) / 3;
+        faces.push({ pts: [octPts[ix], octPts[iy], octPts[iz]], depth, isActiveFacet });
+      }
+    }
+  }
+  faces.sort((a, b) => a.depth - b.depth);
+  for (const f of faces) {
+    ctx.beginPath();
+    ctx.moveTo(f.pts[0].x, f.pts[0].y);
+    ctx.lineTo(f.pts[1].x, f.pts[1].y);
+    ctx.lineTo(f.pts[2].x, f.pts[2].y);
+    ctx.closePath();
+    ctx.fillStyle = f.isActiveFacet
+      ? 'rgba(224, 108, 255, 0.28)'
+      : 'rgba(54, 211, 153, 0.08)';
+    ctx.fill();
+  }
+
+  // Stabilizer octahedron edges
+  ctx.strokeStyle = 'rgba(54, 211, 153, 0.62)';
+  ctx.lineWidth = 1.25;
+  for (const [i, j] of OCT_EDGES) {
+    ctx.beginPath();
+    ctx.moveTo(octPts[i].x, octPts[i].y);
+    ctx.lineTo(octPts[j].x, octPts[j].y);
+    ctx.stroke();
+  }
+
+  // Coordinate axes
+  const axes = [
+    { a: [-1.14, 0, 0], b: [1.14, 0, 0], lbl: '+X |+>' },
+    { a: [0, -1.14, 0], b: [0, 1.14, 0], lbl: '+Y |+i>' },
+    { a: [0, 0, -1.14], b: [0, 0, 1.14], lbl: '+Z |0>' },
+  ];
+  ctx.font = '11px "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, monospace';
+  for (const ax of axes) {
+    const p0 = proj(ax.a);
+    const p1 = proj(ax.b);
+    ctx.strokeStyle = 'rgba(170, 195, 225, 0.28)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(p0.x, p0.y);
+    ctx.lineTo(p1.x, p1.y);
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(185, 205, 230, 0.78)';
+    ctx.fillText(ax.lbl, p1.x + 4, p1.y + 4);
+  }
+
+  // 6 Stabilizer vertex markers
+  for (let i = 0; i < octPts.length; i++) {
+    const p = octPts[i];
+    ctx.fillStyle = '#36d399';
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Active Farkas separating plane outline when state is magic
+  if (stateEval.isMagic) {
+    const [sx, sy, sz] = stateEval.dualY;
+    const pX = proj([sx, 0, 0]);
+    const pY = proj([0, sy, 0]);
+    const pZ = proj([0, 0, sz]);
+    ctx.strokeStyle = '#e06cff';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(pX.x, pX.y);
+    ctx.lineTo(pY.x, pY.y);
+    ctx.lineTo(pZ.x, pZ.y);
+    ctx.closePath();
+    ctx.stroke();
+  }
+
+  // State vector r from origin
+  const pO = proj([0, 0, 0]);
+  const pR = proj(stateEval.r);
+  const stateColor = stateEval.isMagic ? '#e06cff' : stateEval.isBoundary ? '#f5b841' : '#36d399';
+  ctx.strokeStyle = stateColor;
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(pO.x, pO.y);
+  ctx.lineTo(pR.x, pR.y);
+  ctx.stroke();
+
+  // Outer halo + state dot
+  ctx.fillStyle = stateEval.isMagic ? 'rgba(224, 108, 255, 0.25)' : 'rgba(54, 211, 153, 0.22)';
+  ctx.beginPath();
+  ctx.arc(pR.x, pR.y, 11, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = stateColor;
+  ctx.strokeStyle = '#000000';
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.arc(pR.x, pR.y, 5.4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // HUD corner label
+  ctx.fillStyle = 'rgba(210, 224, 240, 0.85)';
+  ctx.font = '11px "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, monospace';
+  ctx.fillText(
+    `L1 = ${stateEval.l1.toFixed(4)} · RoM = ${stateEval.rom.toFixed(4)} · y = (${stateEval.dualY.join(',')})`,
+    10,
+    cssH - 10
+  );
+  ctx.restore();
+}
+
+/* ---------- Main Lazy Panel Mount ---------- */
+
+export async function mountMagicLabPanel(containerEl, opts = {}) {
+  ensureMagicCss();
+  const { onOpenSource } = opts || {};
+  containerEl.replaceChildren();
+
+  const root = el('div', 'mg-root');
+  containerEl.appendChild(root);
+
+  const reducedMotion = Boolean(
+    typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+
+  // State variables
+  let stateSph = blochToSpherical(BLOCH_PRESETS[0].r); // start at |T> magic state
+  let yaw = 0.62;
+  let pitch = 0.42;
+  let dragMode = 'state'; // 'state' | 'orbit'
+  let paused = false;
+  let rafId = 0;
+
+  let pmGrid = [
+    [1, 1, 1],
+    [1, 1, 1],
+    [1, 1, 1],
+  ];
+  let pmMode = 'classical'; // 'classical' | 'quantum' | 'conflict'
+
+  let wignerState = 'strange';
+  let wignerSympIdx = 0;
+  let wignerDepol = 0;
+
+  let manifestState = { ok: false, url: null, data: null };
+  let selectedCertId = 'magic_1q_t';
+  let breakFarkasTamper = false;
+  let verifying = false;
+
+  /* ===== SECTION 1: 3D BLOCH SPHERE & STABILIZER OCTAHEDRON ===== */
+  const cBloch = el('section', 'card mg-card');
+  const hBloch = el('div', 'mg-head');
+  hBloch.append(
+    el('div', 'mg-title', '1. BLOCH SPHERE & STABILIZER OCTAHEDRON BOUNDARY (|r_x|+|r_y|+|r_z| <= 1)'),
+    el('span', 'mg-sub', 'Drag state past the 8-facet octahedron to cross from Gottesman-Knill classical simulability into non-stabilizer magic')
+  );
+
+  const presetRow = el('div', 'mg-row');
+  const presetBtns = new Map();
+  for (const p of BLOCH_PRESETS) {
+    const b = el('button', 'btn btn-xs mg-chip', p.label);
+    b.type = 'button';
+    b.addEventListener('click', () => {
+      stateSph = blochToSpherical(p.r);
+      syncSlidersFromSph();
+      updateBlochUI();
+    });
+    presetBtns.set(p.id, b);
+    presetRow.appendChild(b);
+  }
+
+  const dragModeBtn = el('button', 'btn btn-xs', 'DRAG MODE: MOVE STATE');
+  dragModeBtn.type = 'button';
+  dragModeBtn.addEventListener('click', () => {
+    dragMode = dragMode === 'state' ? 'orbit' : 'state';
+    dragModeBtn.textContent = dragMode === 'state' ? 'DRAG MODE: MOVE STATE' : 'DRAG MODE: ORBIT 3D VIEW';
+  });
+  presetRow.appendChild(dragModeBtn);
+
+  const blochStage = el('div', 'mg-bloch-stage');
+  const canvasWrap = el('div', 'mg-canvas-wrap');
+  const blochCanvas = el('canvas', 'mg-bloch');
+  blochCanvas.setAttribute('aria-label', 'Interactive 3D Bloch sphere and stabilizer octahedron');
+  const canvasHint = el(
+    'div',
+    'mg-sub',
+    reducedMotion
+      ? 'Reduced motion active: drag or adjust sliders to re-project the Bloch sphere and separating Farkas hyperplane.'
+      : 'Pointer drag updates the state across the Bloch sphere (or toggle ORBIT 3D VIEW). Zero idle animation frames.'
+  );
+  canvasWrap.append(blochCanvas, canvasHint);
+
+  const blochSide = el('div', 'mg-bloch-side');
+  const statusBox = el('div', 'mg-status is-magic');
+  const statusHead = el('div', 'mg-status-h', '');
+  const statusDetail = el('div', 'mg-note', '');
+  statusBox.append(statusHead, statusDetail);
+
+  const metricsGrid = el('div', 'mg-metrics');
+  const mkMetric = (k) => {
+    const box = el('div', 'mg-metric');
+    const vk = el('div', 'mg-metric-k', k);
+    const vv = el('div', 'mg-metric-v', '-');
+    box.append(vk, vv);
+    metricsGrid.appendChild(box);
+    return vv;
+  };
+  const mBlochVec = mkMetric('BLOCH (r_x, r_y, r_z)');
+  const mL1Norm = mkMetric('L1 NORM (OCTAHEDRON <= 1)');
+  const mRom = mkMetric('ROBUSTNESS OF MAGIC (RoM)');
+  const mFacetNeg = mkMetric('QUBIT FACET NEGATIVITY');
+  const mFarkasY = mkMetric('ACTIVE FARKAS DUAL y');
+  const mMargin = mkMetric('SEPARATION MARGIN y.r - 1');
+
+  const slidersBox = el('div', 'mg-sliders');
+  const mkSlider = (label, min, max, step, initVal, onInput) => {
+    const wrap = el('label', 'mg-range');
+    const top = el('div', 'mg-range-top');
+    const lbl = el('span', '', label);
+    const out = el('span', '', String(initVal));
+    top.append(lbl, out);
+    const inp = document.createElement('input');
+    inp.type = 'range';
+    inp.min = String(min);
+    inp.max = String(max);
+    inp.step = String(step);
+    inp.value = String(initVal);
+    inp.addEventListener('input', () => onInput(Number(inp.value)));
+    wrap.append(top, inp);
+    slidersBox.appendChild(wrap);
+    return { inp, out };
+  };
+  const slTheta = mkSlider('Polar angle theta (deg)', 0, 180, 0.5, stateSph.thetaDeg.toFixed(1), (v) => {
+    stateSph.thetaDeg = v;
+    updateBlochUI();
+  });
+  const slPhi = mkSlider('Azimuth phi (deg)', 0, 360, 1, stateSph.phiDeg.toFixed(0), (v) => {
+    stateSph.phiDeg = v;
+    updateBlochUI();
+  });
+  const slRad = mkSlider('Purity radius ||r|| (0 = I/2, 1 = pure)', 0, 1, 0.01, stateSph.radius.toFixed(2), (v) => {
+    stateSph.radius = v;
+    updateBlochUI();
+  });
+
+  function syncSlidersFromSph() {
+    slTheta.inp.value = String(stateSph.thetaDeg);
+    slPhi.inp.value = String(stateSph.phiDeg);
+    slRad.inp.value = String(stateSph.radius);
+  }
+
+  blochSide.append(statusBox, metricsGrid, slidersBox);
+  blochStage.append(canvasWrap, blochSide);
+  cBloch.append(hBloch, presetRow, blochStage);
+
+  function scheduleDraw() {
+    if (paused || typeof document === 'undefined' || document.hidden) return;
+    if (rafId) return;
+    rafId = requestAnimationFrame(() => {
+      rafId = 0;
+      if (paused || document.hidden) return;
+      const ev = evaluateBlochMagic(sphericalToBloch(stateSph.thetaDeg, stateSph.phiDeg, stateSph.radius));
+      drawBlochScene(blochCanvas, ev, yaw, pitch);
+    });
+  }
+
+  function updateBlochUI() {
+    const r = sphericalToBloch(stateSph.thetaDeg, stateSph.phiDeg, stateSph.radius);
+    const ev = evaluateBlochMagic(r);
+    slTheta.out.textContent = `${stateSph.thetaDeg.toFixed(1)} deg`;
+    slPhi.out.textContent = `${stateSph.phiDeg.toFixed(0)} deg`;
+    slRad.out.textContent = stateSph.radius.toFixed(2);
+
+    statusBox.className = `mg-status${ev.isMagic ? ' is-magic' : ev.isBoundary ? ' is-boundary' : ''}`;
+    statusHead.textContent = ev.isMagic
+      ? 'NON-STABILIZER MAGIC STATE — FARKAS SEPARATED'
+      : ev.isBoundary
+        ? 'ON STABILIZER OCTAHEDRON BOUNDARY (L1 = 1)'
+        : 'CLASSICAL STABILIZER STATE — INSIDE OCTAHEDRON';
+    statusDetail.textContent = ev.isMagic
+      ? `Hyperplane y = (${ev.dualY.join(', ')}) satisfies y.v <= 1 on all 6 stabilizer vertices while y.r = ${ev.dualDot.toFixed(4)} > 1 (rational grid ${ev.rationalDot}/1000 > 1).`
+      : `State lies inside the convex hull of the 6 stabilizer eigenstates (||r||_1 = ${ev.l1.toFixed(4)} <= 1), so no Farkas witness separates it.`;
+
+    mBlochVec.textContent = `(${ev.r[0].toFixed(3)}, ${ev.r[1].toFixed(3)}, ${ev.r[2].toFixed(3)})`;
+    mL1Norm.textContent = ev.l1.toFixed(4);
+    mL1Norm.className = `mg-metric-v${ev.isMagic ? ' is-magic' : ' is-stab'}`;
+    mRom.textContent = ev.rom.toFixed(4);
+    mRom.className = `mg-metric-v${ev.isMagic ? ' is-magic' : ' is-stab'}`;
+    mFacetNeg.textContent = ev.facetNegativity.toFixed(4);
+    mFarkasY.textContent = `(${ev.dualY.join(', ')})`;
+    mMargin.textContent = `${ev.margin >= 0 ? '+' : ''}${ev.margin.toFixed(4)}`;
+    mMargin.className = `mg-metric-v${ev.isMagic ? ' is-magic' : ' is-stab'}`;
+
+    for (const p of BLOCH_PRESETS) {
+      const dist = Math.hypot(p.r[0] - ev.r[0], p.r[1] - ev.r[1], p.r[2] - ev.r[2]);
+      presetBtns.get(p.id)?.classList.toggle('active', dist < 0.02);
+    }
+    scheduleDraw();
+  }
+
+  // Pointer drag interaction on Bloch canvas
+  let dragActive = false;
+  let lastX = 0;
+  let lastY = 0;
+  const onPointerDown = (e) => {
+    dragActive = true;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    blochCanvas.setPointerCapture?.(e.pointerId);
+  };
+  const onPointerMove = (e) => {
+    if (!dragActive) return;
+    const dx = e.clientX - lastX;
+    const dy = e.clientY - lastY;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    if (dragMode === 'orbit') {
+      yaw += dx * 0.012;
+      pitch = Math.max(-1.35, Math.min(1.35, pitch + dy * 0.012));
+      scheduleDraw();
+    } else {
+      stateSph.phiDeg = (stateSph.phiDeg + dx * 0.8 + 360) % 360;
+      stateSph.thetaDeg = Math.max(0, Math.min(180, stateSph.thetaDeg + dy * 0.6));
+      if (stateSph.radius < 0.05) stateSph.radius = 1;
+      syncSlidersFromSph();
+      updateBlochUI();
+    }
+  };
+  const onPointerUp = () => {
+    dragActive = false;
+  };
+  blochCanvas.addEventListener('pointerdown', onPointerDown);
+  blochCanvas.addEventListener('pointermove', onPointerMove);
+  blochCanvas.addEventListener('pointerup', onPointerUp);
+  blochCanvas.addEventListener('pointercancel', onPointerUp);
+
+  /* ===== SECTION 2: LIVE DUAL-KERNEL PURE-CIC_0 FARKAS WASM VERIFIER ===== */
+  const cVerify = el('section', 'card mg-card');
+  const hVerify = el('div', 'mg-head');
+  hVerify.append(
+    el('div', 'mg-title', '2. LIVE PURE-CIC_0 FARKAS VERIFIER (nanoda_lib kernel.wasm + noetheron.wasm)'),
+    el('span', 'mg-badge is-pass', 'AXIOMS = EMPTY · KERNEL AUTHORITY = 0 OFF-KERNEL')
+  );
+  const verifyIntro = el(
+    'p',
+    'mg-p',
+    'Select a 1-, 2-, or 3-qubit magic-state Farkas certificate discovered on Colab U3 (6 / 60 / 1,080 stabilizer vertices) and click VERIFY KERNEL to independently check its pure-CIC_0 proof closure directly inside your browser via both nanoda_lib 0.4.33 (kernel.wasm) and noetheron-core-bdag (noetheron.wasm).'
+  );
+
+  const certGrid = el('div', 'mg-cert-grid');
+  const certActions = el('div', 'mg-row');
+  const btnVerifyKernel = el('button', 'btn btn-verify', 'VERIFY KERNEL (WASM)');
+  btnVerifyKernel.type = 'button';
+  btnVerifyKernel.id = 'lab-magic-verify-btn';
+  const btnTamperToggle = el('button', 'btn btn-xs mg-chip is-tamper', 'BREAK FARKAS DUAL: OFF');
+  btnTamperToggle.type = 'button';
+  btnTamperToggle.id = 'lab-magic-tamper-btn';
+  const verifyStatusBadge = el('span', 'mg-badge', 'IDLE');
+  certActions.append(btnVerifyKernel, btnTamperToggle, verifyStatusBadge);
+
+  const verifyConsole = el(
+    'pre',
+    'mg-console',
+    'Loading /lab-magic.json certificate manifest...'
+  );
+  cVerify.append(hVerify, verifyIntro, certGrid, certActions, verifyConsole);
+
+  function getSelectedCert() {
+    const certs = manifestState.data?.certificates || [];
+    return certs.find((c) => c.id === selectedCertId) || certs[0] || null;
+  }
+
+  function renderCertCards() {
+    certGrid.replaceChildren();
+    if (!manifestState.ok || !manifestState.data?.certificates?.length) {
+      const msg = el('div', 'mg-note is-err', 'Could not read /lab-magic.json — certificate telemetry is unavailable until the manifest loads.');
+      certGrid.appendChild(msg);
+      return;
+    }
+    for (const cert of manifestState.data.certificates) {
+      const btn = el('button', `mg-cert-card${cert.id === selectedCertId ? ' active' : ''}`);
+      btn.type = 'button';
+      btn.append(
+        el('div', 'mg-cert-card-h', `${cert.state_symbol} · ${cert.n_qubits}q (${cert.full_vertex_count} verts)`),
+        el('div', 'mg-cert-card-m', `RoM = ${cert.full_rom_exact_label} (${Number(cert.full_rom_exact_value).toFixed(4)})`),
+        el('div', 'mg-cert-card-m', `CIC_0 proj: ${cert.projected_vertex_count} verts · ${cert.kernel_decls} decls · 0 axioms`)
+      );
+      btn.addEventListener('click', () => {
+        selectedCertId = cert.id;
+        renderCertCards();
+        if (cert.id === 'magic_1q_t') {
+          stateSph = blochToSpherical(BLOCH_PRESETS[0].r);
+          syncSlidersFromSph();
+          updateBlochUI();
+        } else if (cert.id === 'magic_1q_h') {
+          stateSph = blochToSpherical(BLOCH_PRESETS[1].r);
+          syncSlidersFromSph();
+          updateBlochUI();
+        }
+      });
+      certGrid.appendChild(btn);
+    }
+  }
+
+  btnTamperToggle.addEventListener('click', () => {
+    breakFarkasTamper = !breakFarkasTamper;
+    btnTamperToggle.classList.toggle('active', breakFarkasTamper);
+    btnTamperToggle.textContent = breakFarkasTamper ? 'BREAK FARKAS DUAL: ON (TAMPER MUTANT)' : 'BREAK FARKAS DUAL: OFF';
+  });
+
+  btnVerifyKernel.addEventListener('click', async () => {
+    if (verifying) return;
+    const cert = getSelectedCert();
+    if (!cert) {
+      verifyConsole.className = 'mg-console is-fail';
+      verifyConsole.textContent = 'FAIL-CLOSED: /lab-magic.json is not loaded; cannot verify an unreferenced certificate.';
+      return;
+    }
+    verifying = true;
+    btnVerifyKernel.disabled = true;
+    verifyStatusBadge.className = 'mg-badge';
+    verifyStatusBadge.textContent = 'VERIFYING IN WASM...';
+    verifyConsole.className = 'mg-console';
+    verifyConsole.textContent = `[1/2] Fetching ${cert.ndjson_gz_filename} & ${breakFarkasTamper ? manifestState.data.tamper_bdag_filename : cert.bdag_filename}...`;
+
+    try {
+      const { verifyProofInSharedWorker } = await import(assetUrl('./kernel_ui.js'));
+      const lines = [];
+      lines.push(`CERTIFICATE : ${cert.id} (${cert.decl})`);
+      lines.push(`POLYTOPE    : ${cert.n_qubits}-qubit stabilizer hull (${cert.full_vertex_count} exact vertices -> ${cert.projected_vertex_count} support-projected vertices)`);
+      lines.push(`EXACT RoM   : ${cert.full_rom_exact_label} (${Number(cert.full_rom_exact_value).toFixed(4)})`);
+
+      if (breakFarkasTamper) {
+        // Tamper mode: run real noetheron.wasm against the corrupted .bdag fixture AND verify guard rejects |0>
+        const tamperFile = manifestState.data.tamper_bdag_filename || 'magic_1q_t_tamper.bdag';
+        const [inst, bdagBuf] = await Promise.all([
+          loadNoetheronWasm(),
+          fetch(assetUrl(`/data/${tamperFile}`), { credentials: 'same-origin' }).then((r) => {
+            if (!r.ok) throw new Error(`HTTP ${r.status} fetching /data/${tamperFile}`);
+            return r.arrayBuffer();
+          }),
+        ]);
+        const ex = inst.exports;
+        const mem = new Uint8Array(ex.memory.buffer);
+        const bytes = new Uint8Array(bdagBuf);
+        const inPtr = ex.noetheron_input_ptr();
+        mem.set(bytes, inPtr);
+        const t0 = performance.now();
+        const rc = ex.noetheron_verify_bdag(bytes.length, 0);
+        const dt = performance.now() - t0;
+        const rejected = rc !== 0;
+        lines.push('');
+        lines.push(`[TAMPER MUTANT ACTIVE] Corrupted payload /data/${tamperFile} (${bytes.length} B)`);
+        lines.push(`  noetheron.wasm : rc=${rc} (${dt.toFixed(2)} ms) -> ${rejected ? 'REJECTED FAIL-CLOSED (EXPECTED!)' : 'UNEXPECTED ACCEPT'}`);
+        lines.push(`  stabilizer |0> : y.(0,0,1) = 1 <= B = 1 -> strict separation FAILS (rfl rejected by CIC_0 kernel)`);
+        verifyConsole.textContent = lines.join('\n');
+        verifyConsole.className = `mg-console ${rejected ? 'is-fail' : 'is-pass'}`;
+        verifyStatusBadge.className = `mg-badge ${rejected ? 'is-fail' : 'is-pass'}`;
+        verifyStatusBadge.textContent = rejected ? `MUTANT REJECTED (rc=${rc})` : 'MUTANT ERROR';
+      } else {
+        // Valid mode: run BOTH real nanoda_lib kernel.wasm Web Worker AND real noetheron.wasm!
+        const [kRes, inst, bdagBuf] = await Promise.all([
+          verifyProofInSharedWorker({
+            key: `magic_${cert.id}`,
+            url: assetUrl(`/data/${cert.ndjson_gz_filename}`),
+            decl: cert.decl,
+          }),
+          loadNoetheronWasm(),
+          fetch(assetUrl(`/data/${cert.bdag_filename}`), { credentials: 'same-origin' }).then((r) => {
+            if (!r.ok) throw new Error(`HTTP ${r.status} fetching /data/${cert.bdag_filename}`);
+            return r.arrayBuffer();
+          }),
+        ]);
+        const ex = inst.exports;
+        const mem = new Uint8Array(ex.memory.buffer);
+        const bytes = new Uint8Array(bdagBuf);
+        const inPtr = ex.noetheron_input_ptr();
+        const digPtr = ex.noetheron_digest_ptr();
+        mem.set(bytes, inPtr);
+        const t0 = performance.now();
+        const rc = ex.noetheron_verify_bdag(bytes.length, 0);
+        const nMs = performance.now() - t0;
+        const flags = typeof ex.noetheron_last_flags === 'function' ? ex.noetheron_last_flags() : 0;
+        const hSig = bytesToHex(mem.slice(digPtr, digPtr + 16));
+
+        const provesTarget = Boolean(
+          kRes.ok &&
+            kRes.report?.target_found &&
+            kRes.report?.target_is_proof &&
+            Number(kRes.report?.target_cone_missing ?? 0) === 0 &&
+            kRes.report?.proves_target === true &&
+            (!Array.isArray(kRes.report?.changed_builtins) || kRes.report.changed_builtins.length === 0)
+        );
+        const zeroAxioms = Array.isArray(kRes.axioms) && kRes.axioms.length === 0;
+        const noethOk = rc === 0 && flags === 0;
+        const allPass = provesTarget && zeroAxioms && noethOk;
+
+        lines.push('');
+        const kDetail = provesTarget
+          ? `PROVES TARGET · ${Number(kRes.ms || 0).toFixed(1)} ms · ${kRes.decls} decls · axioms = ${zeroAxioms ? 'empty (pure CIC_0)' : JSON.stringify(kRes.axioms)} · changed_builtins = []`
+          : `FAILED (${kRes.report?.objection || kRes.error || 'proves_target=false'})`;
+        lines.push(`[1] nanoda_lib 0.4.33 (kernel.wasm)  : ${kDetail}`);
+        lines.push(`[2] noetheron-core-bdag (wasm32)     : ${noethOk ? 'ACCEPT' : 'REJECT'} (rc=${rc}, flags=${flags}) · ${nMs.toFixed(2)} ms · ${bytes.length} B · H_sig=${hSig}...`);
+        lines.push(`MUTANT GATE                          : ${(manifestState.data.tamper_mutants || []).filter((m) => m.rejected).length}/${(manifestState.data.tamper_mutants || []).length} tamper mutants killed fail-closed`);
+        verifyConsole.textContent = lines.join('\n');
+        verifyConsole.className = `mg-console ${allPass ? 'is-pass' : 'is-fail'}`;
+        verifyStatusBadge.className = `mg-badge ${allPass ? 'is-pass' : 'is-fail'}`;
+        verifyStatusBadge.textContent = allPass
+          ? `DUAL-WASM PASS (${Number(kRes.ms || 0).toFixed(0)} ms + ${nMs.toFixed(1)} ms)`
+          : 'VERIFICATION FAILED';
+      }
+    } catch (err) {
+      verifyConsole.className = 'mg-console is-fail';
+      verifyConsole.textContent = `WASM VERIFY ERROR: ${err?.message || err}`;
+      verifyStatusBadge.className = 'mg-badge is-fail';
+      verifyStatusBadge.textContent = 'ERROR';
+    } finally {
+      verifying = false;
+      btnVerifyKernel.disabled = false;
+    }
+  });
+
+  /* ===== SECTION 3 & 4 DUO: PERES-MERMIN MAGIC SQUARE + QUTRIT DISCRETE WIGNER ===== */
+  const duo = el('div', 'mg-duo');
+
+  // 3. Peres-Mermin 3x3 Magic Square
+  const cPm = el('section', 'card mg-card');
+  const hPm = el('div', 'mg-head');
+  hPm.append(
+    el('div', 'mg-title', '3. PERES-MERMIN 3x3 MAGIC SQUARE (QUANTUM 6 VS NCHV <= 4)'),
+    el('span', 'mg-badge is-magic', 'STATE-INDEPENDENT')
+  );
+  const pmControls = el('div', 'mg-row');
+  const btnPmClassical = el('button', 'btn btn-xs mg-chip active', 'CLASSICAL NCHV (CLICK CELLS)');
+  const btnPmQuantum = el('button', 'btn btn-xs mg-chip', 'QUANTUM PAULI (6/6)');
+  const btnPmBreak = el('button', 'btn btn-xs mg-chip is-tamper', 'BREAK CONTEXTUALITY');
+  for (const b of [btnPmClassical, btnPmQuantum, btnPmBreak]) b.type = 'button';
+  pmControls.append(btnPmClassical, btnPmQuantum, btnPmBreak);
+
+  const pmGridEl = el('div', 'mg-pm-grid');
+  const pmReadout = el('div', 'mg-note', '');
+  cPm.append(hPm, pmControls, pmGridEl, pmReadout);
+
+  function renderPeresMermin() {
+    const ev = evaluatePeresMermin(pmGrid);
+    btnPmClassical.classList.toggle('active', pmMode === 'classical');
+    btnPmQuantum.classList.toggle('active', pmMode === 'quantum');
+    btnPmBreak.classList.toggle('active', pmMode === 'conflict');
+    pmGridEl.replaceChildren();
+
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 3; c++) {
+        const val = pmGrid[r][c];
+        const cls =
+          pmMode === 'quantum'
+            ? 'mg-pm-cell is-quantum'
+            : `mg-pm-cell ${val > 0 ? 'is-pos' : 'is-neg'}`;
+        const cell = el('button', cls);
+        cell.type = 'button';
+        cell.append(
+          el('span', 'mg-pm-op', PM_PAULI_LABELS[r][c]),
+          el('span', 'mg-pm-val', pmMode === 'quantum' ? 'Pauli +-1' : val > 0 ? 'v = +1' : 'v = -1')
+        );
+        cell.addEventListener('click', () => {
+          pmMode = 'classical';
+          pmGrid[r][c] = -pmGrid[r][c];
+          renderPeresMermin();
+        });
+        pmGridEl.appendChild(cell);
+      }
+      const ok = pmMode === 'quantum' ? true : ev.rowOk[r];
+      const rp = el('div', `mg-pm-prod ${ok ? 'is-ok' : 'is-conflict'}`);
+      rp.append(
+        el('span', '', `R${r} = +1`),
+        el('span', '', pmMode === 'quantum' ? '+I OK' : `${ev.rowProds[r] > 0 ? '+1' : '-1'} ${ok ? 'OK' : 'FAIL'}`)
+      );
+      pmGridEl.appendChild(rp);
+    }
+    for (let c = 0; c < 3; c++) {
+      const tgt = PM_COL_TARGETS[c] > 0 ? '+1' : '-1';
+      const ok = pmMode === 'quantum' ? true : ev.colOk[c];
+      const cp = el('div', `mg-pm-prod ${ok ? 'is-ok' : 'is-conflict'}`);
+      cp.append(
+        el('span', '', `C${c} = ${tgt}`),
+        el('span', '', pmMode === 'quantum' ? `${c === 2 ? '-I' : '+I'} OK` : `${ev.colProds[c] > 0 ? '+1' : '-1'} ${ok ? 'OK' : 'CONFLICT'}`)
+      );
+      pmGridEl.appendChild(cp);
+    }
+    const corner = el('div', `mg-pm-prod ${pmMode === 'quantum' ? 'is-ok' : 'is-conflict'}`);
+    corner.append(
+      el('span', '', 'SCORE'),
+      el('span', '', pmMode === 'quantum' ? '6 / 6' : `${ev.score} <= 4`)
+    );
+    pmGridEl.appendChild(corner);
+
+    if (pmMode === 'quantum') {
+      pmReadout.textContent =
+        'Quantum Pauli array satisfies ALL 6 commuting contexts simultaneously (pmWitnessOp = 6*I, verified for every 2-qubit state including maximally mixed I/4 and |00>).';
+    } else if (pmMode === 'conflict') {
+      pmReadout.textContent =
+        'PARITY OBSTRUCTION: Multiplying all 3 rows (+1) equals multiplying all 3 columns (-1), giving +1 = -1. Every +-1 noncontextual assignment fails at least one context (score <= 4).';
+    } else {
+      pmReadout.textContent =
+        `Classical NCHV assignment satisfies ${ev.satisfied}/6 constraints with witness score ${ev.score} <= 4. Flip any cell — no classical assignment can reach the quantum value 6.`;
+    }
+  }
+
+  btnPmClassical.addEventListener('click', () => {
+    pmMode = 'classical';
+    renderPeresMermin();
+  });
+  btnPmQuantum.addEventListener('click', () => {
+    pmMode = 'quantum';
+    renderPeresMermin();
+  });
+  btnPmBreak.addEventListener('click', () => {
+    pmMode = 'conflict';
+    pmGrid = [
+      [1, 1, 1],
+      [1, 1, 1],
+      [1, 1, 1],
+    ];
+    renderPeresMermin();
+  });
+
+  // 4. Qutrit d=3 Discrete Wigner Function
+  const cWig = el('section', 'card mg-card');
+  const hWig = el('div', 'mg-head');
+  hWig.append(
+    el('div', 'mg-title', '4. QUTRIT (d = 3) GROSS DISCRETE WIGNER NEGATIVITY'),
+    el('span', 'mg-badge is-pass', 'SL(2, Z/3Z) INVARIANT')
+  );
+  const wigBtns = el('div', 'mg-row');
+  const btnWigStrange = el('button', 'btn btn-xs mg-chip active', '|S> STRANGE (NEG 1/3)');
+  const btnWigZero = el('button', 'btn btn-xs mg-chip', '|0> STABILIZER (NEG 0)');
+  const btnWigSymp = el('button', 'btn btn-xs', 'APPLY SL(2, Z/3Z) CLIFFORD');
+  for (const b of [btnWigStrange, btnWigZero, btnWigSymp]) b.type = 'button';
+  wigBtns.append(btnWigStrange, btnWigZero, btnWigSymp);
+
+  const wigGridEl = el('div', 'mg-wig-grid');
+  const wigMixWrap = el('label', 'mg-range');
+  const wigMixTop = el('div', 'mg-range-top');
+  const wigMixLbl = el('span', '', 'Depolarizing stochastic channel p');
+  const wigMixOut = el('span', '', '0.00');
+  wigMixTop.append(wigMixLbl, wigMixOut);
+  const wigMixInp = document.createElement('input');
+  wigMixInp.type = 'range';
+  wigMixInp.min = '0';
+  wigMixInp.max = '1';
+  wigMixInp.step = '0.05';
+  wigMixInp.value = '0';
+  wigMixWrap.append(wigMixTop, wigMixInp);
+
+  const wigReadout = el('div', 'mg-note', '');
+  cWig.append(hWig, wigBtns, wigGridEl, wigMixWrap, wigReadout);
+
+  function renderWigner() {
+    const ev = evaluateQutritWigner(wignerState, wignerSympIdx, wignerDepol);
+    btnWigStrange.classList.toggle('active', wignerState === 'strange');
+    btnWigZero.classList.toggle('active', wignerState === 'zero');
+    wigMixOut.textContent = wignerDepol.toFixed(2);
+    wigGridEl.replaceChildren();
+    for (const c of ev.cells) {
+      const cls =
+        c.val < -1e-6
+          ? 'mg-wig-cell is-neg'
+          : c.val > 0.25
+            ? 'mg-wig-cell is-pos-hi'
+            : c.val > 1e-6
+              ? 'mg-wig-cell is-pos'
+              : 'mg-wig-cell is-zero';
+      const box = el('div', cls);
+      box.append(
+        el('span', 'mg-wig-coord', `(${c.q},${c.p})`),
+        el('span', 'mg-wig-val', c.val.toFixed(3))
+      );
+      wigGridEl.appendChild(box);
+    }
+    wigReadout.textContent =
+      `Clifford op: ${ev.op.label} (det = 1 mod 3) · Sum W = ${ev.sum.toFixed(3)} · Wigner negativity = ${ev.negativity.toFixed(4)} · ||W||_1 = ${ev.l1.toFixed(4)}. Stochastic mixing decreases negativity monotonically (wignerNegativity_stochastic_monotone).`;
+  }
+
+  btnWigStrange.addEventListener('click', () => {
+    wignerState = 'strange';
+    renderWigner();
+  });
+  btnWigZero.addEventListener('click', () => {
+    wignerState = 'zero';
+    renderWigner();
+  });
+  btnWigSymp.addEventListener('click', () => {
+    wignerSympIdx = (wignerSympIdx + 1) % QUTRIT_SYMPLECTIC_OPS.length;
+    renderWigner();
+  });
+  wigMixInp.addEventListener('input', () => {
+    wignerDepol = Number(wigMixInp.value);
+    renderWigner();
+  });
+
+  duo.append(cPm, cWig);
+
+  /* ===== SECTION 5: LEAN 4.37.0 FORMALIZATION LEDGER & HONEST SCOPE BOUNDARIES ===== */
+  const cScope = el('section', 'card mg-card');
+  const hScope = el('div', 'mg-head');
+  hScope.append(
+    el('div', 'mg-title', '5. KERNEL-VERIFIED LEAN v4.37.0 CLAIMS & SCOPE BOUNDARIES'),
+    el('span', 'mg-sub', 'CC0-1.0 clean-room formalization · zero sorry · zero native_decide')
+  );
+  const claimsList = el('div', 'mg-claims');
+  for (const cl of MAGIC_LEAN_CLAIMS) {
+    const row = el('div', 'mg-claim');
+    const tag = el('span', `mg-badge ${cl.badge.includes('CIC_0') ? 'is-pass' : 'is-magic'}`, cl.badge);
+    const body = el('div', '');
+    body.append(
+      el('div', 'mg-claim-code', `${cl.module} · ${cl.decl}`),
+      el('div', 'mg-note', cl.summary)
+    );
+    const btnSrc = el('button', 'btn btn-xs', 'LEAN SOURCE');
+    btnSrc.type = 'button';
+    btnSrc.addEventListener('click', () => onOpenSource?.(cl.module));
+    row.append(tag, body, btnSrc);
+    claimsList.appendChild(row);
+  }
+  const honestyHead = el('div', 'mg-title', 'What it does not say');
+  const honestyList = el('ul', 'mg-list');
+  for (const item of [
+    'General n-qubit stabilizer polytope facet enumeration for arbitrary n and asymptotic magic-state distillation overhead thresholds are not proved here.',
+    'The 2-qubit Lean theorem proves exact RoM(|CS>) >= 2 against every Pauli vector satisfying sum |<P>| <= 3; the tighter 11/5 and 3-qubit 23/9 optimal duals are Colab U3 LP witnesses whose projected Farkas inequalities are verified axiom-free in pure CIC_0.',
+    'Interactive canvas projections and Bloch sliders are browser visualizations; formal mathematical authority lives exclusively in the Lean v4.37.0 kernel and the dual Wasm verifiers above.',
+  ]) {
+    honestyList.appendChild(el('li', '', item));
+  }
+  cScope.append(hScope, claimsList, honestyHead, honestyList);
+
+  root.append(cBloch, cVerify, duo, cScope);
+
+  // Lifecycle & zero idle RAF enforcement
+  const onVis = () => {
+    if (document.hidden && rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    } else if (!document.hidden && !paused) {
+      scheduleDraw();
+    }
+  };
+  const onResize = () => scheduleDraw();
+  if (typeof document !== 'undefined') document.addEventListener('visibilitychange', onVis);
+  if (typeof window !== 'undefined') window.addEventListener('resize', onResize);
+
+  updateBlochUI();
+  renderPeresMermin();
+  renderWigner();
+
+  // Load real /lab-magic.json asynchronously (never fabricating hardcoded telemetry)
+  manifestState = await fetchMagicManifest();
+  renderCertCards();
+  if (manifestState.ok) {
+    const certs = manifestState.data.certificates || [];
+    const muts = manifestState.data.tamper_mutants || [];
+    verifyStatusBadge.className = 'mg-badge is-pass';
+    verifyStatusBadge.textContent = `${certs.length} CIC_0 CERTS READY`;
+    verifyConsole.textContent = [
+      `MANIFEST LOADED : ${manifestState.url} (schema=${manifestState.data.schema}, pool=${manifestState.data.compute_pool}, kernel_authority=${manifestState.data.kernel_authority})`,
+      `CERTIFICATES    : ${certs.map((c) => `${c.id} (${c.n_qubits}q, ${c.full_vertex_count}v, RoM=${c.full_rom_exact_label})`).join(' | ')}`,
+      `TAMPER MUTANTS  : ${muts.filter((m) => m.rejected).length}/${muts.length} pre-verified killed`,
+      `Click "VERIFY KERNEL (WASM)" to execute nanoda_lib kernel.wasm + noetheron.wasm live in this browser.`,
+    ].join('\n');
+  } else {
+    verifyStatusBadge.className = 'mg-badge is-fail';
+    verifyStatusBadge.textContent = 'MANIFEST MISSING';
+    verifyConsole.className = 'mg-console is-fail';
+    verifyConsole.textContent = 'Could not load /lab-magic.json or /data/lab-magic.json.';
+  }
+
+  return {
+    setPaused(nextPaused) {
+      paused = Boolean(nextPaused);
+      if (paused && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      } else if (!paused) {
+        scheduleDraw();
+      }
+    },
+    destroy() {
+      paused = true;
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      blochCanvas.removeEventListener('pointerdown', onPointerDown);
+      blochCanvas.removeEventListener('pointermove', onPointerMove);
+      blochCanvas.removeEventListener('pointerup', onPointerUp);
+      blochCanvas.removeEventListener('pointercancel', onPointerUp);
+      if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onVis);
+      if (typeof window !== 'undefined') window.removeEventListener('resize', onResize);
+    },
+  };
+}

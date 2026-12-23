@@ -138,6 +138,11 @@ export const OBS_ICON_SPECS = Object.freeze({
     ['path', { d: 'M2 11.6h10M2 2.2h10M2 4.3h10' }],
     ['path', { d: 'M7 6v3.9M5.7 7.3L7 6l1.3 1.3M5.7 8.6L7 9.9l1.3-1.3' }],
   ],
+  'lab-magic': [
+    ['circle', { cx: 7, cy: 7, r: 5.2 }],
+    ['path', { d: 'M7 2.2L11.8 7L7 11.8L2.2 7Z' }],
+    ['circle', { cx: 9.7, cy: 4.3, r: 1.0, fill: 'currentColor', stroke: 'none' }],
+  ],
   goal: [
     ['circle', { cx: 7, cy: 7, r: 5.1 }],
     ['circle', { cx: 7, cy: 7, r: 2.6 }],

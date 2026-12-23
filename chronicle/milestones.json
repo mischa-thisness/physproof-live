@@ -25,6 +25,117 @@
   },
   "milestones": [
     {
+      "id": "quantum-magic-polytopes-cic0-farkas",
+      "short_label": "#lab/magic · Pure-Peano CIC_0",
+      "date_utc": "2026-12-23T07:25:00Z",
+      "title": "Quantum Contextuality, Stabilizer Polytopes & Pure-Peano CIC_0 Farkas Certificates (#lab/magic)",
+      "summary": "Added three clean-room CC0-1.0 Lean v4.37.0 modules under PhysProof.Physics.Quantum.Contextuality (PeresMerminMagicSquare, StabilizerPolytopeFarkas, FarkasMagicCert) proving state-independent 3x3 Peres-Mermin contextuality (quantum 6 vs finite-support probabilistic NCHV <= 4), exact 1-qubit stabilizer octahedron membership (L1 <= 1) and Robustness of Magic RoM(|T>) = sqrt(3) and RoM(|H>) = sqrt(2), a 2-qubit |CS> witness backed by explicit 4x4 stabilizer matrices, matrix-level qutrit Clifford unitary covariance of Gross discrete Wigner negativity, and a strictly zero-axiom pure-CIC_0 integer Farkas separation kernel. In physproof-forge, verified exact rational duals across 6 / 60 / 1,080 stabilizer vertices (1q |T>, 1q |H>, 2q |CS> RoM = 11/5, 3q |CCZ> optimal RoM = 23/9) into pure-Peano CIC_0 closures (changed_builtins = [], zero native arithmetic shortcuts) checked < 200 ms by both nanoda_lib kernel.wasm (proves_target = true at Chrome 500 KB worker stack) and noetheron.wasm (rc = 0, flags = 0), and shipped the strictly lazy #lab/magic interactive explorer (+0 B cold boot).",
+      "commits": {
+        "physproof": "82493489",
+        "physproof_system": "0384ffc",
+        "physproof_live": "a2cbd82"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.30",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Blind 3-mode /lean-audit on Gemini Neon (XHigh) passed 3/3 (genuine) on Pass 2 after Pass 1 caught and drove two genuine mathematical upgrades before merge: proving matrix-level 3x3 qutrit Clifford unitary covariance (qutritShift3, qutritClock3, qutritPhase3, qutritFourier3, finite-circuit cliffordWord_grossPhasePoint_cov, universal grossWigner_isQuasiprob) and populating IsStabilizer2PauliVec with real 4x4 density matrices rho00 and rhoPP. Stock Lean v4.37.0 on Colab U3 built green across all 10 RootGates linters (0 errors, 0 hygiene violations across 1,816 files), physproof-forge passed 227/227 guard mutants and G0-SPDX, and all 4 #lab/magic closures passed v0.19.28+ kernel.wasm proves_target = true (changed_builtins = []) and noetheron.wasm (rc = 0, flags = 0).",
+        "escape_hatches": 0,
+        "print_axioms": "All 9 FarkasMagicCert theorems: [] (strictly zero axioms, 0 Quot). All 90 PeresMerminMagicSquare and StabilizerPolytopeFarkas theorems: subset of [propext, Classical.choice, Quot.sound]."
+      },
+      "metrics": {
+        "dual_b3_e3": 5,
+        "b3_edges": 18,
+        "e3_modules": 92,
+        "e3_witnesses": 2691,
+        "whole_headlines": 65,
+        "deep_dossiers": 1867,
+        "live_axioms": 67,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 127
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 3,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.Quantum.Contextuality.PeresMerminMagicSquare",
+          "PhysProof.Physics.Quantum.Contextuality.StabilizerPolytopeFarkas",
+          "PhysProof.Physics.Quantum.Contextuality.FarkasMagicCert"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "MAGIC-AUDIT-01",
+          "title": "Qutrit Wigner Clifford Covariance Needed Matrix-Level Unitary Conjugation",
+          "module": "PhysProof.Physics.Quantum.Contextuality.StabilizerPolytopeFarkas",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Pass 1 proved Wigner negativity invariance under abstract SL(2, Z/3Z) affine phase-space permutations without linking those permutations to 3x3 qutrit Clifford unitary conjugation U * A_u * U^dagger.",
+          "kernel_fix": "Constructed explicit 3x3 unitary generators qutritShift3, qutritClock3, qutritPhase3, and qutritFourier3, proved matrix-level covariance U A_u U^dagger = A_{g u} for all finite Clifford words (cliffordWord_grossPhasePoint_cov), and proved universal grossWigner_isQuasiprob."
+        },
+        {
+          "id": "MAGIC-AUDIT-02",
+          "title": "Two-Qubit Stabilizer Predicate Needed Concrete 4x4 Density-Matrix Witnesses",
+          "module": "PhysProof.Physics.Quantum.Contextuality.StabilizerPolytopeFarkas",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Pass 1 populated IsStabilizer2PauliVec with an abstract coordinate vector rather than verifying real 4x4 two-qubit stabilizer density matrices.",
+          "kernel_fix": "Added positive-semidefinite unit-trace 4x4 stabilizer states rho00 and rhoPP with exact Pauli expectation proofs (pauli2Expectation_rho00_isStabilizer2, pauli2Expectation_rhoPP_isStabilizer2) attaining the sharp dual bound 3."
+        },
+        {
+          "id": "MAGIC-AUDIT-03",
+          "title": "Pure-Peano De-Acceleration Required for v0.19.28+ kernel.wasm proves_target",
+          "module": "PhysProof.Physics.Quantum.Contextuality.FarkasMagicCert",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Standalone forge/cic0 closures initially declared Nat.add, Nat.mul, and Nat.ble via Nat.rec, which v0.19.28 kernel.wasm flagged in changed_builtins (proves_target = false).",
+          "kernel_fix": "Renamed arithmetic helpers to pure-Peano Nat.peano_* (zero kernel arithmetic shortcuts) and used exact Pell convergents (15,15,15)/26 and (12,0,12)/17 so all four 1q/2q/3q closures pass v0.19.28 kernel.wasm with proves_target = true and changed_builtins = [] at Chrome's 500 KB worker stack."
+        }
+      ],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "Explore #lab/magic Bloch octahedron & live Wasm verifier",
+          "target": "magic"
+        },
+        {
+          "kind": "article",
+          "repo": "physproof",
+          "label": "PhysProof changelog (Contextuality modules)",
+          "target": "CHANGELOG.md"
+        },
+        {
+          "kind": "article",
+          "repo": "forge",
+          "label": "physproof-forge changelog (227/227 mutants)",
+          "target": "CHANGELOG.md"
+        }
+      ]
+    },
+    {
       "id": "physproof-bench-wave1-arena",
       "short_label": "PhysProof-Bench W1 · 7/7 Traps",
       "date_utc": "2026-12-23T06:58:00Z",

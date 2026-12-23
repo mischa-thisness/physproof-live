@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.Quantum.Contextuality.StabilizerPolytopeFarkas",
+  "fingerprints": {
+    "decl_sig_sha256": "6a3c39204920a8c1301496e0fd753d8e166e161e16624152b723693bf904783f",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves Farkas magic separation, exact 1-qubit RoM for |T> and |H>, a 2-qubit |CS> witness, and qutrit Gross Wigner Clifford covariance.",
+    "formal_envelope": "Real convex hulls, 2x2/4x4 qubit density matrices, and 3x3 qutrit Gross phase-point operators.",
+    "proof_engine": "Matrix conjugation, linear-functional bounds, L1 decompositions, and Clifford word induction."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard axioms only (0 sorry, 0 custom axioms); matrix-level qutrit Clifford covariance proved."
+  },
+  "literature": {
+    "bib_keys": [
+      "NielsenChuang2010",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "NielsenChuang2010",
+        "ref": "Ch. 10",
+        "role": "Stabilizer states and Clifford group"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "StabilizerPolytopeFarkas.lean",
+        "role": "Farkas witnesses, |T>/|H> RoM, 2q |CS>, qutrit Gross Wigner"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves 1q L1<=1 octahedron, RoM(|T>)=sqrt(3), RoM(|H>)=sqrt(2), 2q |CS> witness, and matrix-level qutrit Clifford covariance.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Matrix algebra only.",
+      "physlib_physlean": "Absent.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Pairs with FarkasMagicCert."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Qubit (d=2) stabilizer polytopes and qutrit (d=3) Gross discrete phase space.",
+      "where_idealization_breaks": [
+        "Even dimensions lack a unique Clifford-covariant discrete Wigner function."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Stabilizer mixtures form a Bloch octahedron; magic states sit past a Farkas facet, while qutrit Clifford circuits preserve Wigner negativity.",
+    "paper_vs_kernel_trap": "Explicit 4x4 states rho00, rhoPP and 3x3 Clifford conjugation prevent vacuous predicates.",
+    "key_equation_ascii": "InStabPolytope1(r) <-> |r_0|+|r_1|+|r_2| <= 1; W_U(u) = W(g^{-1} u)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Stabilizer vertices inside octahedron",
+      "formal_binder": "(i : Fin 6)",
+      "what_breaks_if_dropped": "All six Pauli eigenstates lie in InStabPolytope1, preventing vacuous separation.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Quantum.Contextuality.StabilizerPolytope.stabVertex1_mem_stab1",
+      "witness_module": "PhysProof.Physics.Quantum.Contextuality.StabilizerPolytopeFarkas"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.25,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Quantum.Contextuality.StabilizerPolytope.wignerNegativity_gross_cliffordWord_invariant",
+    "informal_claim": "Finite qutrit Clifford circuits preserve Gross discrete Wigner negativity via matrix covariance.",
+    "key_tactic_idioms": [
+      "fin_cases",
+      "ring",
+      "nlinarith"
+    ],
+    "anti_goodhart_lesson": "Prove unitary conjugation of 3x3 phase-point operators directly.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Certify the 60-vertex two-qubit RoM(|CS>) = 11/5 optimum."
+}

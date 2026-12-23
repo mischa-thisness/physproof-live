@@ -427,6 +427,7 @@ const ALLOWED_EDGE_AGENT_EXACT = new Set<string>([
   '/lab-quest.json',
   '/lab-silicon.json',
   '/lab-sweep.json',
+  '/lab-magic.json',
   '/lab-zeta.json',
   '/lab-v2.json',
   '/lab-omnibus.json',
@@ -3764,6 +3765,10 @@ async function dispatchFetch(
 
   if (pathname === '/lab-sweep.json') {
     return handleLabShardJson(request, env, ctx, '/lab-sweep.json', 'head/lab-sweep.json', '/data/lab-sweep.json');
+  }
+
+  if (pathname === '/lab-magic.json') {
+    return handleLabShardJson(request, env, ctx, '/lab-magic.json', 'head/lab-magic.json', '/data/lab-magic.json');
   }
 
   if (pathname === '/lab-v2.json') {
