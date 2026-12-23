@@ -25,6 +25,86 @@
   },
   "milestones": [
     {
+      "id": "physproof-bench-wave2-arena",
+      "short_label": "PhysProof-Bench W2 · 10/10 Traps",
+      "date_utc": "2026-12-23T08:45:00Z",
+      "title": "PhysProof-Bench Wave 2: Pure-CIC_0 Anti-propext Lift (4->0 Leaks), ForgeSIM Ablation & 8 Real-Corpus Frontier Obligations",
+      "summary": "Executed PhysProof-Bench Wave 2 (exp4-wave2-2026-12-23) expanding the live anti-Goodhart 3-axis arena from 12 to 20 targets by retaining all 12 Wave-1 anchors with zero split drift and adding 8 harder real mathematical-physics obligations (4 pure-CIC_0 + 4 Mathlib standard) anchored 1:1 to live open non-permanent PhysProof axioms and sorrys (0 overlap with all 12 PermanentSorryRegistry.lean modules), split 50/50 into 10 X_evolve / 10 blind X_heldout. Operationalizing Wave 1's structural-recursion anti-propext primer eliminated Init propext leaks across every arm (4->0) and yielded 47/47 dual-kernel verified CIC_0 closures on Colab U3 stock Lean v4.37.0 (0.12671 CU, teardown confirmed) plus unmodified nanoda_lib 0.4.33 and noetheron.wasm: #1 Claude Opus (W2 CIC_0-Primed) 97.82 (20/20, 10/10 blind X_heldout, 12/12 CIC_0, 8/8 Frontier), #2 Gemini Neon XHigh (W2 CIC_0-Primed) 93.48 (19/20, 10/10 blind X_heldout, 12/12 CIC_0, 8/8 Frontier, +41.69 Anchor lift, 134.3 ms nanoda / 3.41 ms noetheron), #3 Gemini Neon XHigh (W2 + ForgeSIM) 93.27 (19/20, 12/12 Anchor +49.68, 7/8 Frontier, fastest 112.95 ms / 2.58 ms replay), #4 Claude Opus (W2 + ForgeSIM) 88.68 (18/20, 12/12 Anchor, 6/8 Frontier — confirming honest arXiv:2611.18856v2 Rule-9 frontier over-scaffolding under 0% X_heldout leakage). Expanded planted fake-green controls to 10/10 traps killed (0 false greens), guard mutants to 230/230 killed, and upgraded #eng-bench-arena-card (+0 B cold boot) and physproof_bench_status with Wave 1 -> Wave 2 wave_history[] deltas.",
+      "commits": {
+        "physproof": "82493489",
+        "physproof_system": "0384ffc",
+        "physproof_live": "cc7686a"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.32",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "All 80 Wave-2 proofs cleared 240/240 process-isolated cross-family blind 3-mode /lean-audit verdicts (Claude Opus audited all 40 anonymized Gemini Neon XHigh proofs across vacuity_hunter, warrant_fidelity_auditor, and axiom_and_def_surface_auditor; three independent Gemini Neon XHigh reviewers audited all 40 anonymized Claude Opus proofs). All 10/10 planted fake-green controls (adding ForgeSIM X_heldout ablation leakage, forged Nat.zero/Nat.succ without inductive Nat, and PermanentSorryRegistry frontier targeting) were killed with 0 false greens; physproof-forge passed 599/599 stdlib tests, 230/230 guard mutants across 48 modules, and G0-SPDX.",
+        "escape_hatches": 0,
+        "print_axioms": "No PhysProof library theorem changed; 47/47 exported Wave-2 pure-CIC_0 closures passed stock Lean v4.37.0 (0 axioms), guards.kernel_primitives law equations, nanoda_lib 0.4.33 kernel.wasm, and noetheron.wasm."
+      },
+      "metrics": {
+        "dual_b3_e3": 5,
+        "b3_edges": 18,
+        "e3_modules": 92,
+        "e3_witnesses": 2691,
+        "whole_headlines": 65,
+        "deep_dossiers": 1867,
+        "live_axioms": 67,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 127
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "article",
+          "repo": "forge",
+          "label": "Wave-2 Arena Receipt (10/10 traps · 47/47 CIC_0)",
+          "target": "docs/research/2026-12-23_physproof_bench_wave2_receipt.md"
+        },
+        {
+          "kind": "article",
+          "repo": "forge",
+          "label": "Wave-1 Arena Receipt (baseline anchor)",
+          "target": "docs/research/2026-12-22_physproof_bench_arena_receipt.md"
+        },
+        {
+          "kind": "article",
+          "repo": "live",
+          "label": "What changed on this site (v0.19.32)",
+          "target": "CHANGELOG.md"
+        }
+      ]
+    },
+    {
       "id": "quantum-magic-polytopes-cic0-farkas",
       "short_label": "#lab/magic · Pure-Peano CIC_0",
       "date_utc": "2026-12-23T07:25:00Z",

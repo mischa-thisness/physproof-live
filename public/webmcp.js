@@ -577,11 +577,11 @@ export const READONLY_TOOLS = [
   {
     name: 'physproof_bench_status',
     description:
-      'Inspect the live PhysProof-Bench Anti-Goodhart 3-Axis AI-for-Physics Arena leaderboard (/bench-v1.json): Kernel Purity, Blind 3-Mode /lean-audit Survival, Dual-Kernel nanoda_lib + noetheron.wasm replay, X_evolve vs blind X_heldout splits, and planted fake-green traps.',
+      'Inspect the live PhysProof-Bench Anti-Goodhart 3-Axis AI-for-Physics Arena leaderboard (/bench-v1.json): Kernel Purity, Blind 3-Mode /lean-audit Survival, Dual-Kernel nanoda_lib + noetheron.wasm replay, Wave 1 -> Wave 2 deltas & ForgeSIM X_evolve ablation, Frontier obligations, and planted fake-green traps.',
     inputSchema: {
       type: 'object',
       properties: {
-        section: { type: 'string', enum: ['summary', 'leaderboard', 'duels', 'controls', 'surface', 'all'], default: 'summary' },
+        section: { type: 'string', enum: ['summary', 'leaderboard', 'duels', 'controls', 'surface', 'waves', 'all'], default: 'summary' },
         contestant: { type: 'string' },
         split: { type: 'string', enum: ['all', 'evolve', 'held_out'], default: 'all' },
       },
@@ -599,11 +599,13 @@ export const READONLY_TOOLS = [
       const duels = (Array.isArray(doc?.duel_matrix) ? doc.duel_matrix : []).filter(
         (r) => sFilter === 'all' || String(r.split || '').toLowerCase() === sFilter
       );
+      const waves = Array.isArray(doc?.wave_history) ? doc.wave_history.map(({ duel_matrix: _dm, ...rest }) => rest) : [];
       if (section === 'all') return { ...doc, leaderboard: board, duel_matrix: duels };
-      if (section === 'leaderboard') return { schema: doc?.schema, run_mode: doc?.run_mode, leaderboard: board };
+      if (section === 'leaderboard') return { schema: doc?.schema, run_mode: doc?.run_mode, wave_id: doc?.wave_id, leaderboard: board };
       if (section === 'duels') return { schema: doc?.schema, split: sFilter, duel_matrix: duels };
       if (section === 'controls') return { schema: doc?.schema, planted_anti_goodhart_controls: doc?.planted_anti_goodhart_controls };
-      if (section === 'surface') return { schema: doc?.schema, corpus_surface: doc?.corpus_surface, colab_verification: doc?.colab_verification };
+      if (section === 'surface') return { schema: doc?.schema, corpus_surface: doc?.corpus_surface, frontier_tier_meta: doc?.frontier_tier_meta, colab_verification: doc?.colab_verification };
+      if (section === 'waves') return { schema: doc?.schema, wave_id: doc?.wave_id, wave_count: waves.length, wave_history: waves, ablation_summary: doc?.ablation_summary, frontier_tier_meta: doc?.frontier_tier_meta };
       return {
         schema: doc?.schema,
         wave_id: doc?.wave_id,
@@ -612,6 +614,10 @@ export const READONLY_TOOLS = [
         trust_tier: doc?.trust_tier,
         colab_verification: doc?.colab_verification,
         corpus_surface: doc?.corpus_surface,
+        frontier_tier_meta: doc?.frontier_tier_meta,
+        ablation_summary: doc?.ablation_summary,
+        wave_history_count: waves.length,
+        wave_history: waves,
         planted_anti_goodhart_controls: doc?.planted_anti_goodhart_controls,
         leaderboard: board,
       };

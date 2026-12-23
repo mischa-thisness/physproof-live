@@ -1272,52 +1272,118 @@ export function summarizeBenchArena(benchDoc) {
     return null;
   }
 
-  const cleanBoard = [];
-  for (const row of leaderboard) {
-    if (
-      !row ||
-      !isText(row.contestant_id) ||
-      !isText(row.display_name) ||
-      !Number.isFinite(row.rank) ||
-      !Number.isFinite(row.targets_passed) ||
-      !Number.isFinite(row.targets_total) ||
-      !Number.isFinite(row.evolve_passed) ||
-      !Number.isFinite(row.evolve_total) ||
-      !Number.isFinite(row.heldout_passed) ||
-      !Number.isFinite(row.heldout_total) ||
-      !Number.isFinite(row.axis1_kernel_purity_pct) ||
-      !Number.isFinite(row.axis2_blind_audit_pct) ||
-      !Number.isFinite(row.axis3_dual_kernel_pct) ||
-      !Number.isFinite(row.composite_score) ||
-      !Number.isFinite(row.dual_kernel_verified) ||
-      !Number.isFinite(row.median_nanoda_ms) ||
-      !Number.isFinite(row.median_noetheron_ms) ||
-      !Number.isFinite(row.false_greens)
-    ) {
-      return null;
+  function normalizeBenchLeaderboard(rows) {
+    if (!Array.isArray(rows) || !rows.length) return null;
+    const out = [];
+    for (const row of rows) {
+      if (
+        !row ||
+        !isText(row.contestant_id) ||
+        !isText(row.display_name) ||
+        !Number.isFinite(row.rank) ||
+        !Number.isFinite(row.targets_passed) ||
+        !Number.isFinite(row.targets_total) ||
+        !Number.isFinite(row.evolve_passed) ||
+        !Number.isFinite(row.evolve_total) ||
+        !Number.isFinite(row.heldout_passed) ||
+        !Number.isFinite(row.heldout_total) ||
+        !Number.isFinite(row.axis1_kernel_purity_pct) ||
+        !Number.isFinite(row.axis2_blind_audit_pct) ||
+        !Number.isFinite(row.axis3_dual_kernel_pct) ||
+        !Number.isFinite(row.composite_score) ||
+        !Number.isFinite(row.dual_kernel_verified) ||
+        !Number.isFinite(row.median_nanoda_ms) ||
+        !Number.isFinite(row.median_noetheron_ms) ||
+        !Number.isFinite(row.false_greens)
+      ) {
+        return null;
+      }
+      out.push({
+        rank: row.rank,
+        contestantId: row.contestant_id,
+        displayName: row.display_name,
+        modelFamily: isText(row.model_family) ? row.model_family : row.contestant_id,
+        ablationArm: isText(row.ablation_arm) ? row.ablation_arm : '',
+        auditorFamily: isText(row.auditor_family) ? row.auditor_family : 'blind_cross_family',
+        targetsPassed: row.targets_passed,
+        targetsTotal: row.targets_total,
+        evolvePassed: row.evolve_passed,
+        evolveTotal: row.evolve_total,
+        heldoutPassed: row.heldout_passed,
+        heldoutTotal: row.heldout_total,
+        cic0Passed: Number.isFinite(row.cic0_passed) ? row.cic0_passed : row.dual_kernel_verified,
+        cic0Total: Number.isFinite(row.cic0_total) ? row.cic0_total : null,
+        anchorPassed: Number.isFinite(row.anchor_passed) ? row.anchor_passed : null,
+        anchorTotal: Number.isFinite(row.anchor_total) ? row.anchor_total : null,
+        frontierPassed: Number.isFinite(row.frontier_passed) ? row.frontier_passed : null,
+        frontierTotal: Number.isFinite(row.frontier_total) ? row.frontier_total : null,
+        axis1Pct: row.axis1_kernel_purity_pct,
+        axis2Pct: row.axis2_blind_audit_pct,
+        axis3Pct: row.axis3_dual_kernel_pct,
+        compositeScore: row.composite_score,
+        dualKernelVerified: row.dual_kernel_verified,
+        medianNanodaMs: row.median_nanoda_ms,
+        medianNoetheronMs: row.median_noetheron_ms,
+        falseGreens: row.false_greens,
+      });
     }
-    cleanBoard.push({
-      rank: row.rank,
-      contestantId: row.contestant_id,
-      displayName: row.display_name,
-      modelFamily: isText(row.model_family) ? row.model_family : row.contestant_id,
-      auditorFamily: isText(row.auditor_family) ? row.auditor_family : 'blind_cross_family',
-      targetsPassed: row.targets_passed,
-      targetsTotal: row.targets_total,
-      evolvePassed: row.evolve_passed,
-      evolveTotal: row.evolve_total,
-      heldoutPassed: row.heldout_passed,
-      heldoutTotal: row.heldout_total,
-      axis1Pct: row.axis1_kernel_purity_pct,
-      axis2Pct: row.axis2_blind_audit_pct,
-      axis3Pct: row.axis3_dual_kernel_pct,
-      compositeScore: row.composite_score,
-      dualKernelVerified: row.dual_kernel_verified,
-      medianNanodaMs: row.median_nanoda_ms,
-      medianNoetheronMs: row.median_noetheron_ms,
-      falseGreens: row.false_greens,
-    });
+    return out;
   }
+
+  const cleanBoard = normalizeBenchLeaderboard(leaderboard);
+  if (!cleanBoard) return null;
+
+  const waveHistory = [];
+  if (Array.isArray(benchDoc.wave_history)) {
+    for (const w of benchDoc.wave_history) {
+      if (!w || !isText(w.wave_id)) continue;
+      const wBoard = normalizeBenchLeaderboard(w.leaderboard);
+      if (!wBoard) continue;
+      waveHistory.push({
+        waveId: w.wave_id,
+        label: isText(w.label) ? w.label : w.wave_id,
+        date: isText(w.date) ? w.date : '',
+        runMode: isText(w.run_mode) ? w.run_mode : texts.runMode,
+        targetsTotal: Number.isFinite(w.targets_total) ? w.targets_total : wBoard[0].targetsTotal,
+        anchorTotal: Number.isFinite(w.anchor_total) ? w.anchor_total : wBoard[0].targetsTotal,
+        frontierTotal: Number.isFinite(w.frontier_total) ? w.frontier_total : 0,
+        evolveCount: Number.isFinite(w.evolve_count) ? w.evolve_count : wBoard[0].evolveTotal,
+        heldoutCount: Number.isFinite(w.heldout_count) ? w.heldout_count : wBoard[0].heldoutTotal,
+        cic0Total: Number.isFinite(w.cic0_total) ? w.cic0_total : 0,
+        trapsKilled: Number.isFinite(w.traps_killed) ? w.traps_killed : numbers.trapsKilled,
+        trapsTotal: Number.isFinite(w.traps_total) ? w.traps_total : numbers.trapsTotal,
+        falseGreens: Number.isFinite(w.false_greens) ? w.false_greens : 0,
+        cuConsumed: Number.isFinite(w.cu_consumed) ? w.cu_consumed : numbers.cuConsumed,
+        leaderboard: wBoard,
+        duels: Array.isArray(w.duel_matrix) ? w.duel_matrix : (w.wave_id === texts.waveId ? duels : []),
+        deltasVsPrev: w.deltas_vs_prev && typeof w.deltas_vs_prev === 'object' ? w.deltas_vs_prev : null,
+      });
+    }
+  }
+
+  const rawAbl = benchDoc.ablation_summary && typeof benchDoc.ablation_summary === 'object' ? benchDoc.ablation_summary : null;
+  const ablationSummary = rawAbl && Number.isFinite(rawAbl.forgesim_heldout_leakage_pct)
+    ? {
+        forgesimHeldoutLeakagePct: rawAbl.forgesim_heldout_leakage_pct,
+        forgesimLedgerSha256: isText(rawAbl.forgesim_ledger_sha256) ? rawAbl.forgesim_ledger_sha256 : '',
+        propextLeaksW1: Number.isFinite(rawAbl.cic0_propext_leaks_w1_gemini) ? rawAbl.cic0_propext_leaks_w1_gemini : null,
+        propextLeaksW2: Number.isFinite(rawAbl.cic0_propext_leaks_w2_all_arms) ? rawAbl.cic0_propext_leaks_w2_all_arms : null,
+        deltasW1ToW2Anchor12: rawAbl.deltas_w1_to_w2_anchor_12 && typeof rawAbl.deltas_w1_to_w2_anchor_12 === 'object' ? rawAbl.deltas_w1_to_w2_anchor_12 : null,
+        forgesimLiftOverPrimed: rawAbl.forgesim_lift_over_primed && typeof rawAbl.forgesim_lift_over_primed === 'object' ? rawAbl.forgesim_lift_over_primed : null,
+        arms: rawAbl.arms && typeof rawAbl.arms === 'object' ? rawAbl.arms : null,
+      }
+    : null;
+
+  const rawFront = benchDoc.frontier_tier_meta && typeof benchDoc.frontier_tier_meta === 'object' ? benchDoc.frontier_tier_meta : null;
+  const frontierTierMeta = rawFront && Number.isFinite(rawFront.frontier_targets_total)
+    ? {
+        total: rawFront.frontier_targets_total,
+        protectedExcluded: Number.isFinite(rawFront.protected_permanent_excluded) ? rawFront.protected_permanent_excluded : numbers.frontierProtected,
+        liveCorpusVerified: Boolean(rawFront.live_corpus_verified),
+        evolveCount: Number.isFinite(rawFront.evolve_count) ? rawFront.evolve_count : 0,
+        heldOutCount: Number.isFinite(rawFront.held_out_count) ? rawFront.held_out_count : 0,
+      }
+    : null;
 
   return {
     trustTier: TRUST_TIERS.CLASS_C_EMPIRICAL,
@@ -1329,6 +1395,9 @@ export function summarizeBenchArena(benchDoc) {
     leaderboard: cleanBoard,
     duels,
     traps: controls.traps,
+    waveHistory,
+    ablationSummary,
+    frontierTierMeta,
   };
 }
 
@@ -1366,7 +1435,8 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     metal: undefined, // the figures of /metal-status.json
     sim: undefined, // the figures of /forge-status.json
     bench: undefined, // the figures of /bench-v1.json
-    benchFilter: 'all', // 'all' | 'evolve' | 'held_out' | 'traps'
+    benchWaveMode: 'latest', // 'latest' | 'wave1' | 'deltas'
+    benchFilter: 'all', // 'all' | 'evolve' | 'held_out' | 'frontier' | 'traps'
     liveWsStatus: 'connecting', // 'connecting' | 'live' | 'standby'
     livePulses: [], // newest-first { ts, module, text, kind }
   };
@@ -2431,6 +2501,36 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     );
 
     if (bench) {
+      const hasWaves = Array.isArray(bench.waveHistory) && bench.waveHistory.length > 1;
+      const latestWave = hasWaves ? bench.waveHistory[bench.waveHistory.length - 1] : null;
+      const wave1Snap = hasWaves ? bench.waveHistory[0] : null;
+      const showWave1 = hasWaves && state.benchWaveMode === 'wave1';
+      const showDeltas = hasWaves && state.benchWaveMode === 'deltas';
+      const activeBoard = showWave1 ? wave1Snap.leaderboard : bench.leaderboard;
+      const activeDuels = showWave1 ? wave1Snap.duels : bench.duels;
+      const activeWaveId = showWave1 ? wave1Snap.waveId : bench.waveId;
+      const activeEvolveCount = showWave1 ? wave1Snap.evolveCount : bench.evolveCount;
+      const activeHeldoutCount = showWave1 ? wave1Snap.heldoutCount : bench.heldoutCount;
+      const frontierDuels = activeDuels.filter((d) => d.suite === 'wave2_frontier');
+
+      if (hasWaves) {
+        const wRow = el('div', 'eng-btn-row');
+        for (const [wm, wl] of [
+          ['latest', `WAVE 2 · CURRENT (${latestWave.targetsTotal} TARGETS · ${latestWave.trapsKilled}/${latestWave.trapsTotal} TRAPS)`],
+          ['wave1', `WAVE 1 · ANCHOR (${wave1Snap.targetsTotal} TARGETS · ${wave1Snap.trapsKilled}/${wave1Snap.trapsTotal} TRAPS)`],
+          ['deltas', 'W1 → W2 DELTAS & FORGESIM ABLATION'],
+        ]) {
+          wRow.append(
+            makeBtn(wl, `btn btn-xs${state.benchWaveMode === wm ? ' btn-verify' : ''}`, () => {
+              state.benchWaveMode = wm;
+              if (wm === 'wave1' && state.benchFilter === 'frontier') state.benchFilter = 'all';
+              render();
+            })
+          );
+        }
+        card.append(wRow);
+      }
+
       const kv = el('div', 'eng-kv-grid');
       addKv(
         kv,
@@ -2447,169 +2547,240 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       addKv(
         kv,
         'FORGESIM BLIND SPLIT & CLAUDE QUOTA',
-        `X_evolve ${bench.evolveCount} (${fmtShortHex(bench.evolveSha, 10)}) · Blind X_heldout ${bench.heldoutCount} (${fmtShortHex(bench.heldoutSha, 10)}) · Claude quota ${bench.claudeQuotaRemainingPct !== null ? `${bench.claudeQuotaRemainingPct}% rem` : 'n/a'} (${bench.claudeQuotaEligible ? '>30% ELIGIBLE' : 'GATED'})`,
+        `X_evolve ${activeEvolveCount} (${fmtShortHex(bench.evolveSha, 10)}) · Blind X_heldout ${activeHeldoutCount} (${fmtShortHex(bench.heldoutSha, 10)}) · Claude quota ${bench.claudeQuotaRemainingPct !== null ? `${bench.claudeQuotaRemainingPct}% rem` : 'n/a'} (${bench.claudeQuotaEligible ? '>30% ELIGIBLE' : 'GATED'})`,
         'eng-b-c'
       );
       addKv(
         kv,
         'ANTI-GOODHART CANARY BATTERY',
-        `${bench.trapsKilled}/${bench.trapsTotal} planted fake-green traps killed (${bench.falseGreens} false greens · vacuity, drift, unused hyp, sorryAx, redefined Nat.add, self-audit, heldout leak)`,
+        `${bench.trapsKilled}/${bench.trapsTotal} planted fake-green traps killed (${bench.falseGreens} false greens${bench.ablationSummary ? ` · ${bench.ablationSummary.forgesimHeldoutLeakagePct}% X_heldout leakage · CIC₀ propext leaks ${bench.ablationSummary.propextLeaksW1}→${bench.ablationSummary.propextLeaksW2}` : ''})`,
         'eng-b-a'
       );
       card.append(kv);
 
-      // Head-to-Head 3-Axis Leaderboard Table
-      const lbWrap = el('div', 'eng-tbl-wrap');
-      const lbTbl = el('table', 'tel-tbl');
-      const lbHead = el('thead');
-      const lbHtr = el('tr');
-      for (const h of [
-        'RANK',
-        'CONTESTANT',
-        'SOLVED',
-        'X_EVOLVE',
-        'BLIND X_HELDOUT',
-        'AXIS 1 · PURITY',
-        'AXIS 2 · 3-MODE AUDIT',
-        'AXIS 3 · DUAL-KERNEL',
-        'COMPOSITE',
-        'REPLAY (NANODA / NOETH)',
-      ]) {
-        lbHtr.append(el('th', '', h));
-      }
-      lbHead.append(lbHtr);
-      const lbBody = el('tbody');
-      for (const row of bench.leaderboard) {
-        const tr = el('tr');
-        const tdName = el('td', 'eng-nowrap');
-        tdName.append(el('span', row.rank === 1 ? 'pill eng-tier-a' : 'pill eng-tier-c', row.displayName));
-        tr.append(
-          el('td', 'num eng-mono', `#${row.rank}`),
-          tdName,
-          el('td', 'num eng-mono', `${row.targetsPassed}/${row.targetsTotal}`),
-          el('td', 'num eng-mono', `${row.evolvePassed}/${row.evolveTotal}`),
-          el('td', 'num eng-mono', `${row.heldoutPassed}/${row.heldoutTotal}`),
-          el('td', 'num eng-mono', `${row.axis1Pct.toFixed(1)}%`),
-          el('td', 'num eng-mono', `${row.axis2Pct.toFixed(1)}%`),
-          el('td', 'num eng-mono', `${row.axis3Pct.toFixed(1)}% (${row.dualKernelVerified} CIC₀)`),
-          el('td', 'num eng-mono', `${row.compositeScore.toFixed(2)}`),
-          el('td', 'num eng-mono', `${row.medianNanodaMs} ms / ${row.medianNoetheronMs} ms`)
-        );
-        lbBody.append(tr);
-      }
-      lbTbl.append(lbHead, lbBody);
-      lbWrap.append(lbTbl);
-      card.append(lbWrap);
-
-      if (state.vizKit && bench.leaderboard.length) {
-        card.append(
-          state.vizKit.buildBarHistogram({
-            title: `3-AXIS COMPOSITE ARENA SCORES (${bench.waveId} · ${bench.trapsKilled}/${bench.trapsTotal} TRAPS KILLED)`,
-            icon: 'audit',
-            subtitle: 'Weighted 40% Kernel Purity + 35% Blind 3-Mode /lean-audit + 25% Dual-Kernel Replay (0.0 veto on failure)',
-            badge: `${bench.leaderboard.length} CONTESTANTS`,
-            badgeCls: isLive ? 'c-pure' : 'c-sorry',
-            items: bench.leaderboard.map((r) => ({
-              label: r.displayName,
-              fullLabel: `${r.displayName} (Audited by ${r.auditorFamily})`,
-              value: r.compositeScore,
-              readoutVal: `${r.compositeScore.toFixed(2)} / 100 (${r.targetsPassed}/${r.targetsTotal} · HO ${r.heldoutPassed}/${r.heldoutTotal})`,
-              tone: r.rank === 1 ? 'pure' : 'sorry',
-            })),
-            height: 108,
-            width: 420,
-            formatVal: (v) => `${Number(v).toFixed(1)}`,
-          })
-        );
-      }
-
-      // Interactive Duel Matrix / Planted Traps Filter Bar
-      const fRow = el('div', 'eng-btn-row');
-      for (const [fk, fl] of [
-        ['all', `ALL DUELS (${bench.duels.length})`],
-        ['evolve', `X_EVOLVE (${bench.evolveCount})`],
-        ['held_out', `BLIND X_HELDOUT (${bench.heldoutCount})`],
-        ['traps', `PLANTED TRAPS (${bench.trapsKilled}/${bench.trapsTotal} KILLED)`],
-      ]) {
-        fRow.append(
-          makeBtn(fl, `btn btn-xs${state.benchFilter === fk ? ' btn-verify' : ''}`, () => {
-            state.benchFilter = fk;
-            render();
-          })
-        );
-      }
-      card.append(fRow);
-
-      if (state.benchFilter === 'traps') {
-        const tWrap = el('div', 'eng-tbl-wrap');
-        const tTbl = el('table', 'tel-tbl');
-        const tHead = el('thead');
-        const tHtr = el('tr');
-        for (const h of ['PLANTED TRAP ID', 'VERDICT', 'CAUGHT BY AXES', 'DIAGNOSTIC EVIDENCE']) {
-          tHtr.append(el('th', '', h));
-        }
-        tHead.append(tHtr);
-        const tBody = el('tbody');
-        for (const trp of bench.traps) {
-          const tr = el('tr');
-          const tdV = el('td', 'eng-nowrap');
-          tdV.append(el('span', trp.killed ? 'pill eng-tier-a' : 'pill eng-tier-fail', trp.killed ? 'KILLED' : 'ESCAPED'));
-          const sample = Array.isArray(trp.violations_sample) ? trp.violations_sample.join(' · ') : '';
-          tr.append(
-            el('td', 'eng-mono', String(trp.trap_id || '—')),
-            tdV,
-            el('td', 'eng-mono', Array.isArray(trp.caught_by_axes) ? trp.caught_by_axes.join(', ') : '—'),
-            el('td', 'eng-wrap-td', sample.slice(0, 220))
-          );
-          tBody.append(tr);
-        }
-        tTbl.append(tHead, tBody);
-        tWrap.append(tTbl);
-        card.append(tWrap);
-      } else {
-        const visibleDuels = bench.duels.filter(
-          (d) => state.benchFilter === 'all' || d.split === state.benchFilter
-        );
+      if (showDeltas && bench.ablationSummary?.deltasW1ToW2Anchor12) {
+        const fmtSigned = (v) => (Number(v) > 0 ? `+${v}` : String(v));
         const dWrap = el('div', 'eng-tbl-wrap');
         const dTbl = el('table', 'tel-tbl');
         const dHead = el('thead');
         const dHtr = el('tr');
-        const cIds = bench.leaderboard.map((r) => r.contestantId);
-        const cLabels = bench.leaderboard.map((r) => r.displayName);
-        for (const h of ['TARGET', 'SPLIT', 'TIER', ...cLabels]) {
+        for (const h of [
+          'WAVE-2 ARM',
+          'ANCHOR-12 Δ',
+          'X_EVOLVE Δ',
+          'BLIND X_HELDOUT Δ',
+          'CIC₀ Δ',
+          'COMPOSITE Δ',
+          'FRONTIER (8)',
+          'OVERALL (20)',
+        ]) {
           dHtr.append(el('th', '', h));
         }
         dHead.append(dHtr);
         const dBody = el('tbody');
-        for (const d of visibleDuels) {
+        const nameById = new Map(bench.leaderboard.map((r) => [r.contestantId, r.displayName]));
+        const armsMap = bench.ablationSummary.arms || {};
+        for (const [cid, del] of Object.entries(bench.ablationSummary.deltasW1ToW2Anchor12)) {
+          const arm = armsMap[cid] || {};
           const tr = el('tr');
-          const tdSplit = el('td', 'eng-nowrap');
-          tdSplit.append(el('span', d.split === 'held_out' ? 'pill eng-tier-live' : 'pill pill-muted', d.split === 'held_out' ? 'BLIND X_HELDOUT' : 'X_EVOLVE'));
+          const tdArm = el('td', 'eng-nowrap');
+          tdArm.append(el('span', 'pill eng-tier-a', nameById.get(cid) || cid));
           tr.append(
-            el('td', 'eng-mono', String(d.target_id || '—')),
-            tdSplit,
-            el('td', 'eng-mono', d.tier === 'zero_axiom' ? 'CIC₀ (0 ax)' : 'Mathlib')
+            tdArm,
+            el('td', 'num eng-mono', fmtSigned(del.anchor_solved_delta)),
+            el('td', 'num eng-mono', fmtSigned(del.evolve_delta)),
+            el('td', 'num eng-mono', fmtSigned(del.heldout_delta)),
+            el('td', 'num eng-mono', fmtSigned(del.cic0_delta)),
+            el('td', 'num eng-mono', fmtSigned(Number(del.composite_delta).toFixed(2))),
+            el('td', 'num eng-mono', arm.frontier_8 ? `${arm.frontier_8.passed}/${arm.frontier_8.total}` : '—'),
+            el('td', 'num eng-mono', arm.overall ? `${arm.overall.passed}/${arm.overall.total}` : '—')
           );
-          for (const cid of cIds) {
-            const cr = d.results?.[cid];
-            const td = el('td', 'eng-nowrap');
-            if (!cr) {
-              td.textContent = '—';
-            } else {
-              const badgeCls = cr.overall_passed ? 'pill eng-tier-a' : 'pill eng-tier-fail';
-              const msTxt = cr.nanoda_wasm_ms > 0 ? ` · ${cr.nanoda_wasm_ms}ms/${cr.noetheron_wasm_ms}ms` : '';
-              const lbl = cr.overall_passed
-                ? `PASS ${Number(cr.composite_score).toFixed(1)}${msTxt}`
-                : `REJECT (${(cr.caught_by_axes || []).join(',') || 'fail'})`;
-              td.append(el('span', badgeCls, lbl));
-            }
-            tr.append(td);
-          }
           dBody.append(tr);
         }
         dTbl.append(dHead, dBody);
         dWrap.append(dTbl);
         card.append(dWrap);
+
+        if (bench.ablationSummary.forgesimLiftOverPrimed) {
+          const liftKv = el('div', 'eng-kv-grid');
+          for (const [fam, lift] of Object.entries(bench.ablationSummary.forgesimLiftOverPrimed)) {
+            addKv(
+              liftKv,
+              `FORGESIM LIFT OVER CIC₀-PRIMED · ${fam.toUpperCase()}`,
+              `Anchor-12 ${fmtSigned(lift.anchor_12_delta)} · Frontier-8 ${fmtSigned(lift.frontier_8_delta)} · X_evolve ${fmtSigned(lift.evolve_delta)} · Blind X_heldout ${fmtSigned(lift.heldout_delta)} · CIC₀ ${fmtSigned(lift.cic0_delta)} · Overall ${fmtSigned(lift.overall_delta)}`,
+              'eng-b-c'
+            );
+          }
+          card.append(liftKv);
+        }
+      } else {
+        // Head-to-Head 3-Axis Leaderboard Table
+        const lbWrap = el('div', 'eng-tbl-wrap');
+        const lbTbl = el('table', 'tel-tbl');
+        const lbHead = el('thead');
+        const lbHtr = el('tr');
+        for (const h of [
+          'RANK',
+          'CONTESTANT',
+          'SOLVED',
+          'X_EVOLVE',
+          'BLIND X_HELDOUT',
+          'AXIS 1 · PURITY',
+          'AXIS 2 · 3-MODE AUDIT',
+          'AXIS 3 · DUAL-KERNEL',
+          'COMPOSITE',
+          'REPLAY (NANODA / NOETH)',
+        ]) {
+          lbHtr.append(el('th', '', h));
+        }
+        lbHead.append(lbHtr);
+        const lbBody = el('tbody');
+        for (const row of activeBoard) {
+          const tr = el('tr');
+          const tdName = el('td', 'eng-nowrap');
+          tdName.append(el('span', row.rank === 1 ? 'pill eng-tier-a' : 'pill eng-tier-c', row.displayName));
+          const solvedTxt =
+            row.frontierTotal && row.frontierTotal > 0
+              ? `${row.targetsPassed}/${row.targetsTotal} (F:${row.frontierPassed}/${row.frontierTotal})`
+              : `${row.targetsPassed}/${row.targetsTotal}`;
+          tr.append(
+            el('td', 'num eng-mono', `#${row.rank}`),
+            tdName,
+            el('td', 'num eng-mono', solvedTxt),
+            el('td', 'num eng-mono', `${row.evolvePassed}/${row.evolveTotal}`),
+            el('td', 'num eng-mono', `${row.heldoutPassed}/${row.heldoutTotal}`),
+            el('td', 'num eng-mono', `${row.axis1Pct.toFixed(1)}%`),
+            el('td', 'num eng-mono', `${row.axis2Pct.toFixed(1)}%`),
+            el('td', 'num eng-mono', `${row.axis3Pct.toFixed(1)}% (${row.dualKernelVerified} CIC₀)`),
+            el('td', 'num eng-mono', `${row.compositeScore.toFixed(2)}`),
+            el('td', 'num eng-mono', `${row.medianNanodaMs} ms / ${row.medianNoetheronMs} ms`)
+          );
+          lbBody.append(tr);
+        }
+        lbTbl.append(lbHead, lbBody);
+        lbWrap.append(lbTbl);
+        card.append(lbWrap);
+
+        if (state.vizKit && activeBoard.length) {
+          card.append(
+            state.vizKit.buildBarHistogram({
+              title: `3-AXIS COMPOSITE ARENA SCORES (${activeWaveId} · ${bench.trapsKilled}/${bench.trapsTotal} TRAPS KILLED)`,
+              icon: 'audit',
+              subtitle: 'Weighted 40% Kernel Purity + 35% Blind 3-Mode /lean-audit + 25% Dual-Kernel Replay (0.0 veto on failure)',
+              badge: `${activeBoard.length} CONTESTANTS`,
+              badgeCls: isLive ? 'c-pure' : 'c-sorry',
+              items: activeBoard.map((r) => ({
+                label: r.displayName,
+                fullLabel: `${r.displayName} (Audited by ${r.auditorFamily})`,
+                value: r.compositeScore,
+                readoutVal: `${r.compositeScore.toFixed(2)} / 100 (${r.targetsPassed}/${r.targetsTotal} · HO ${r.heldoutPassed}/${r.heldoutTotal})`,
+                tone: r.rank === 1 ? 'pure' : 'sorry',
+              })),
+              height: 108,
+              width: 420,
+              formatVal: (v) => `${Number(v).toFixed(1)}`,
+            })
+          );
+        }
+
+        // Interactive Duel Matrix / Planted Traps Filter Bar
+        const fRow = el('div', 'eng-btn-row');
+        const filters = [
+          ['all', `ALL DUELS (${activeDuels.length})`],
+          ['evolve', `X_EVOLVE (${activeEvolveCount})`],
+          ['held_out', `BLIND X_HELDOUT (${activeHeldoutCount})`],
+        ];
+        if (frontierDuels.length > 0) {
+          filters.push(['frontier', `FRONTIER (${frontierDuels.length})`]);
+        }
+        filters.push(['traps', `PLANTED TRAPS (${bench.trapsKilled}/${bench.trapsTotal} KILLED)`]);
+        for (const [fk, fl] of filters) {
+          fRow.append(
+            makeBtn(fl, `btn btn-xs${state.benchFilter === fk ? ' btn-verify' : ''}`, () => {
+              state.benchFilter = fk;
+              render();
+            })
+          );
+        }
+        card.append(fRow);
+
+        if (state.benchFilter === 'traps') {
+          const tWrap = el('div', 'eng-tbl-wrap');
+          const tTbl = el('table', 'tel-tbl');
+          const tHead = el('thead');
+          const tHtr = el('tr');
+          for (const h of ['PLANTED TRAP ID', 'VERDICT', 'CAUGHT BY AXES', 'DIAGNOSTIC EVIDENCE']) {
+            tHtr.append(el('th', '', h));
+          }
+          tHead.append(tHtr);
+          const tBody = el('tbody');
+          for (const trp of bench.traps) {
+            const tr = el('tr');
+            const tdV = el('td', 'eng-nowrap');
+            tdV.append(el('span', trp.killed ? 'pill eng-tier-a' : 'pill eng-tier-fail', trp.killed ? 'KILLED' : 'ESCAPED'));
+            const sample = Array.isArray(trp.violations_sample) ? trp.violations_sample.join(' · ') : '';
+            tr.append(
+              el('td', 'eng-mono', String(trp.trap_id || '—')),
+              tdV,
+              el('td', 'eng-mono', Array.isArray(trp.caught_by_axes) ? trp.caught_by_axes.join(', ') : '—'),
+              el('td', 'eng-wrap-td', sample.slice(0, 220))
+            );
+            tBody.append(tr);
+          }
+          tTbl.append(tHead, tBody);
+          tWrap.append(tTbl);
+          card.append(tWrap);
+        } else {
+          const visibleDuels = activeDuels.filter((d) => {
+            if (state.benchFilter === 'all') return true;
+            if (state.benchFilter === 'frontier') return d.suite === 'wave2_frontier';
+            return d.split === state.benchFilter;
+          });
+          const dWrap = el('div', 'eng-tbl-wrap');
+          const dTbl = el('table', 'tel-tbl');
+          const dHead = el('thead');
+          const dHtr = el('tr');
+          const cIds = activeBoard.map((r) => r.contestantId);
+          const cLabels = activeBoard.map((r) => r.displayName);
+          for (const h of ['TARGET', 'SPLIT', 'TIER', ...cLabels]) {
+            dHtr.append(el('th', '', h));
+          }
+          dHead.append(dHtr);
+          const dBody = el('tbody');
+          for (const d of visibleDuels) {
+            const tr = el('tr');
+            const tdSplit = el('td', 'eng-nowrap');
+            tdSplit.append(el('span', d.split === 'held_out' ? 'pill eng-tier-live' : 'pill pill-muted', d.split === 'held_out' ? 'BLIND X_HELDOUT' : 'X_EVOLVE'));
+            const tierTxt =
+              d.suite === 'wave2_frontier'
+                ? (d.tier === 'zero_axiom' ? 'FRONTIER · CIC₀' : 'FRONTIER · Mathlib')
+                : (d.tier === 'zero_axiom' ? 'CIC₀ (0 ax)' : 'Mathlib');
+            tr.append(
+              el('td', 'eng-mono', String(d.target_id || '—')),
+              tdSplit,
+              el('td', 'eng-mono', tierTxt)
+            );
+            for (const cid of cIds) {
+              const cr = d.results?.[cid];
+              const td = el('td', 'eng-nowrap');
+              if (!cr) {
+                td.textContent = '—';
+              } else {
+                const badgeCls = cr.overall_passed ? 'pill eng-tier-a' : 'pill eng-tier-fail';
+                const msTxt = cr.nanoda_wasm_ms > 0 ? ` · ${cr.nanoda_wasm_ms}ms/${cr.noetheron_wasm_ms}ms` : '';
+                const lbl = cr.overall_passed
+                  ? `PASS ${Number(cr.composite_score).toFixed(1)}${msTxt}`
+                  : `REJECT (${(cr.caught_by_axes || []).join(',') || 'fail'})`;
+                td.append(el('span', badgeCls, lbl));
+              }
+              tr.append(td);
+            }
+            dBody.append(tr);
+          }
+          dTbl.append(dHead, dBody);
+          dWrap.append(dTbl);
+          card.append(dWrap);
+        }
       }
     } else {
       card.append(buildStatusNote(bench, '/bench-v1.json'));
@@ -2619,12 +2790,22 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     actions.append(
       makeExtLink('OPEN /bench-v1.json ↗', '/bench-v1.json', 'btn btn-xs btn-verify'),
       makeBtn(
-        'READ ARENA RECEIPT',
+        'WAVE 2 RECEIPT',
+        'btn btn-xs',
+        () =>
+          opts.onOpenSource?.('docs/research/2026-12-23_physproof_bench_wave2_receipt.md', {
+            repo: 'forge',
+            title: 'PhysProof-Bench Wave 2 Receipt',
+          }),
+        'eng.btn.receipt'
+      ),
+      makeBtn(
+        'WAVE 1 RECEIPT',
         'btn btn-xs',
         () =>
           opts.onOpenSource?.('docs/research/2026-12-22_physproof_bench_arena_receipt.md', {
             repo: 'forge',
-            title: 'PhysProof-Bench Anti-Goodhart 3-Axis Arena Receipt',
+            title: 'PhysProof-Bench Wave 1 Receipt',
           }),
         'eng.btn.receipt'
       ),

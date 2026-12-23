@@ -527,7 +527,18 @@ test('Expedition #4: #engine Anti-Goodhart Arena card strictly lazy (+0 B cold b
   assert.equal(bench.kernelAuthority, 0);
   assert.equal(bench.falseGreens, 0);
   assert.equal(bench.trapsKilled, bench.trapsTotal);
+  assert.ok(bench.trapsTotal >= 9, 'Wave 2 must kill >= 9/9 planted anti-Goodhart traps');
   assert.ok(bench.leaderboard.length >= 2, 'Expected head-to-head leaderboard entries');
+  assert.ok(bench.waveHistory.length >= 2, 'Wave 2 must archive Wave 1 -> Wave 2 wave_history[]');
+  assert.equal(bench.ablationSummary?.forgesimHeldoutLeakagePct, 0, 'ForgeSIM ablation must enforce 0% X_heldout leakage');
+  assert.equal(bench.frontierTierMeta?.total, 8, 'Wave 2 must include 8 real-corpus Frontier obligations');
+  // Backward compatibility: Wave-1 payload without wave_history/ablation_summary must still decode cleanly
+  const w1Compat = structuredClone(benchDoc);
+  delete w1Compat.wave_history;
+  delete w1Compat.ablation_summary;
+  delete w1Compat.frontier_tier_meta;
+  const w1Parsed = summarizeBenchArena(w1Compat);
+  assert.ok(w1Parsed && w1Parsed.waveHistory.length === 0 && w1Parsed.ablationSummary === null);
   assert.equal(summarizeBenchArena(null), null);
   assert.equal(summarizeBenchArena({ schema: 'wrong' }), null);
 
