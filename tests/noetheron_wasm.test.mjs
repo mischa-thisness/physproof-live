@@ -7,7 +7,7 @@ import zlib from 'node:zlib';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const WASM_PATH = path.join(ROOT, 'public', 'noetheron.wasm');
 const FIXTURES_JSON_PATH = path.join(ROOT, 'public', 'data', 'noetheron-fixtures.json');
-const FIX_DIR = path.resolve(ROOT, '..', 'physproof-system', 'metal', 'tcb', 'vm-stage0', 'fixtures');
+const FIX_DIR = path.resolve(ROOT, '..', 'physproof-system', 'metal', 'integration', 'vm-stage0-bins', 'fixtures');
 
 async function loadNoetheronWasm() {
   const bytes = fs.readFileSync(WASM_PATH);

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed (`v0.19.27` — Tooltip of the Certificate)
+- **New Asset Version (`package.json`, `src/worker.ts`, `src/agent_interop.ts` — 2026-12-22):** `ASSET_REV` is `0.19.27` (`/__edge_root_v161`), so returning visitors load the new `tips.wasm` with the corrected tooltip of `/epistemic-manifest.json`. All other Wasm files are byte-identical to those of `v0.19.26`.
+- **Two More Documents in the Index (`public/docs_data.js` — 2026-12-22):** it now lists the research report `DR-20261223-C00A` of `physproof-system` and the implementation plan that goes with it. That makes `128` documents.
+- **Tests (`tests/noetheron_wasm.test.mjs` — 2026-12-22):** `physproof-system` moved its `noetheron` test files to `metal/integration/vm-stage0-bins/fixtures`. The test that compares our copies with them looks there now.
+
 ### Fixed (Dossiers of Removed Modules)
 - **Only Areas of the Library Have Dossiers (`src/agent_interop.ts`, `src/worker.ts` — 2026-12-22):**
   - A sync uploads the dossiers of every area but deletes none. So the site and its agent tools still offered the dossiers of `61` modules that PhysProof had replaced on 13 and 18 December: the packages `vendor-quantuminfo` and `vendor-classicalinfo`, and the area `wheeler`. `physproof_lean_query` returned them next to the newest commit.

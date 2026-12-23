@@ -232,7 +232,11 @@ export const DOC_META = Object.freeze({
     summary: 'Rejects integrating AGPL-3.0 Ergodis into CC0/MIT PhysProof repos due to copyleft licensing conflict and architecture mismatch.',
   },
 
-  // --- Deep Research Dossiers & Monographs (34) ---
+  // --- Deep Research Dossiers & Monographs (35) ---
+  'system:docs/research/DR-20261223-C00A_pcc_deterministic_neural_compute.md': {
+    date: '2026-12-22', docType: 'research', signal: 'Grade B · 82%', words: 9099,
+    summary: 'Evaluates <2,500-SLOC multi-kernel PCC gates, TOPLOC/GPU-CC provenance, and 0%-TCB Generate-Prove-Discard deterministic neural compute.',
+  },
   'physproof:docs/research/2026-12-21_arxiv_2611_18856_crsi_sim_physproof_synthesis.md': {
     date: '2026-12-21', docType: 'research', signal: 'CRSI · SIM v1', words: 1200,
     summary: 'Adapts Continual RSI and problem-indexed Self-Improvement Memory (arXiv:2611.18856v2) across all four PhysProof repos behind Constitutional Neon model-floor enforcement and zero kernel authority.',
@@ -438,6 +442,10 @@ export const DOC_META = Object.freeze({
   'physproof:docs/blueprints/2026-12-07_track3_e4_session_plan.md': {
     date: '2026-12-07', docType: 'blueprint', signal: 'Execution Plan', words: 2060,
     summary: 'Council-locked specification implementing Track 3 v1 E4 raw-data Hensen Bell verification and the static #lab cockpit.',
+  },
+  'system:docs/blueprints/2026-12-22_deterministic_neural_compute_implementation_plan.md': {
+    date: '2026-12-22', docType: 'blueprint', signal: 'Master Plan', words: 2042,
+    summary: 'Maps Vertical Thread #4 (PP-0260): <2,500-SLOC PCC gates, Q4.11 MAC tiles, and certified deterministic neural compute across all 4 repos.',
   },
   'system:docs/blueprints/2026-12-05_physproof_soc_blueprint.md': {
     date: '2026-12-05', docType: 'blueprint', signal: 'Silicon Spec', words: 1821,
@@ -1004,6 +1012,8 @@ export const PANEL_DOCS = {
       {
         label: 'TRI-ULTRA FLEET, WAVE 2 & WAVE 3 CHARTER, RECEIPTS & VERDICT CARDS',
         items: [
+          { kind: 'DR', tag: 'DR-20261223-C00A', title: '<2,500-SLOC Multi-Kernel PCC Gates & Certified Deterministic Neural Compute', repo: 'system', path: 'docs/research/DR-20261223-C00A_pcc_deterministic_neural_compute.md' },
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Implementation Plan: Deterministic Neural Compute & <2,500-SLOC PCC Gate on PhysProof', repo: 'system', path: 'docs/blueprints/2026-12-22_deterministic_neural_compute_implementation_plan.md' },
           { kind: 'AUDIT', tag: 'LIFTED LOOPS', title: 'Receipt: Kernel-Checked Safety Theorems for Five Closed Loops (4D to 12D), the Redefined-Arithmetic Guard & Corrections to the 2026-12-20 8D/12D Certificates', repo: 'forge', path: 'docs/research/lifted_closed_loop_theorems_receipt.md' },
           { kind: 'AUDIT', tag: 'PRIMITIVE GUARD', title: 'The Primitive Guard on All 126 Published Proof Files: Checked for Redefined Arithmetic, 126/126 Accepted', repo: 'forge', path: 'docs/research/live_closures_primitive_guard.md' },
           { kind: 'AUDIT', tag: 'W3 CRSI · 145', title: 'CRSI + SIM Wave 3 Receipt: Audit Distiller (90 Catches), Real-Corpus Frontier (80 Obligations), SIM Bridge, 8/12 Live α-Blind Parity & 29.6 ms nanoda_lib Fast Path', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md' },
