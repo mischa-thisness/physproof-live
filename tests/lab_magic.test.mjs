@@ -76,6 +76,17 @@ test('lab_magic qutrit discrete Wigner: symplectic invariance & stochastic monot
   const sMid = evaluateQutritWigner('strange', 0, 0.5).negativity;
   const sFull = evaluateQutritWigner('strange', 0, 1.0).negativity;
   assert.ok(s0 > sMid && sMid > sFull && sFull === 0, 'depolarizing noise must reduce negativity monotonically');
+
+  // All 12 manifest qutrit stabilizer affine lines remain W >= 0 (negativity = 0) under every SL(2, Z/3Z) op
+  const manifest = JSON.parse(read('public/data/lab-magic.json'));
+  assert.equal(manifest.qutrit_hudson_witness.lines.length, 12);
+  for (const line of manifest.qutrit_hudson_witness.lines) {
+    for (let idx = 0; idx < QUTRIT_SYMPLECTIC_OPS.length; idx++) {
+      const st = evaluateQutritWigner('stab', idx, 0, line.coords);
+      assert.ok(Math.abs(st.sum - 1) < 1e-12, `line ${line.label} sum=1 under op ${idx}`);
+      assert.equal(st.negativity, 0, `line ${line.label} must stay W >= 0 under op ${idx}`);
+    }
+  }
 });
 
 test('lab_magic module: +0 B cold boot, strict CSP, OLED black, zero emojis/keyframes, tips & manifest parity', () => {
@@ -115,6 +126,12 @@ test('lab_magic module: +0 B cold boot, strict CSP, OLED black, zero emojis/keyf
     assert.ok(fs.existsSync(path.join(ROOT, 'public', 'data', cert.bdag_filename)));
   }
   assert.ok(fs.existsSync(path.join(ROOT, 'public', 'data', manifest.tamper_bdag_filename)));
+  assert.equal(manifest.primal_dual_cs_2q.duality_gap, 0);
+  assert.equal(manifest.primal_dual_cs_2q.support_vertices, 10);
+  assert.equal(manifest.primal_dual_cs_2q.rom_exact_label, '11/5');
+  assert.equal(manifest.peres_mermin_e3_benchmarks.measurements.length, 2);
+  assert.equal(manifest.qutrit_hudson_witness.stabilizer_states, 12);
+  assert.equal(manifest.qutrit_hudson_witness.lines.length, 12);
 });
 
 test('lab_magic pure-CIC_0 closures pass v0.19.28 kernel.wasm proves_target at browser stack limit', async () => {

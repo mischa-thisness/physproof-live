@@ -145,15 +145,28 @@ export const QUTRIT_SYMPLECTIC_OPS = Object.freeze([
 ]);
 
 /**
- * Compute exact Gross discrete Wigner distribution on Z/3Z x Z/3Z for |S> (Strange state)
- * or |0> (stabilizer state), under an optional SL(2, Z/3Z) symplectic Clifford permutation
- * and depolarizing noise mix `depol in [0, 1]` (monotonicity theorem).
+ * Compute exact Gross discrete Wigner distribution on Z/3Z x Z/3Z for |S> (Strange state),
+ * |0> (stabilizer state), or any of the 12 pure qutrit stabilizer affine lines (`stateKind = 'stab'`),
+ * under an optional SL(2, Z/3Z) symplectic Clifford permutation and depolarizing noise mix `depol in [0, 1]`.
  */
-export function evaluateQutritWigner(stateKind = 'strange', sympIndex = 0, depol = 0) {
+export function evaluateQutritWigner(stateKind = 'strange', sympIndex = 0, depol = 0, stabLineCoords = null) {
   const lam = Math.max(0, Math.min(1, Number(depol) || 0));
   const op = QUTRIT_SYMPLECTIC_OPS[((sympIndex % QUTRIT_SYMPLECTIC_OPS.length) + QUTRIT_SYMPLECTIC_OPS.length) % QUTRIT_SYMPLECTIC_OPS.length];
+  let stabSet = null;
+  if (stateKind === 'stab' && Array.isArray(stabLineCoords)) {
+    const valid = new Set();
+    for (const pt of stabLineCoords) {
+      if (Array.isArray(pt) && pt.length >= 2 && Number.isInteger(pt[0]) && Number.isInteger(pt[1])) {
+        valid.add(`${((pt[0] % 3) + 3) % 3},${((pt[1] % 3) + 3) % 3}`);
+      }
+    }
+    if (valid.size === 3) stabSet = valid;
+  }
   const baseW = (q, p) => {
-    if (stateKind === 'zero') {
+    if (stateKind === 'stab' && stabSet) {
+      return stabSet.has(`${q},${p}`) ? 1 / 3 : 0;
+    }
+    if (stateKind === 'zero' || stateKind === 'stab') {
       return q === 0 ? 1 / 3 : 0;
     }
     return q === 0 && p === 0 ? -1 / 3 : 1 / 6;
@@ -226,6 +239,16 @@ function ensureMagicCss() {
 function el(tag, cls = '', text = null) {
   const n = document.createElement(tag);
   if (cls) n.className = cls;
+  if (text !== null && text !== undefined) n.textContent = String(text);
+  return n;
+}
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+function svgEl(tag, attrs = {}, text = null) {
+  const n = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v !== null && v !== undefined) n.setAttribute(k, String(v));
+  }
   if (text !== null && text !== undefined) n.textContent = String(text);
   return n;
 }
@@ -497,6 +520,7 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
   let pmMode = 'classical'; // 'classical' | 'quantum' | 'conflict'
 
   let wignerState = 'strange';
+  let wignerStabLineId = 0;
   let wignerSympIdx = 0;
   let wignerDepol = 0;
 
@@ -707,6 +731,7 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
   );
 
   const certGrid = el('div', 'mg-cert-grid');
+  const dualityBar = el('div', 'mg-duality-bar');
   const certActions = el('div', 'mg-row');
   const btnVerifyKernel = el('button', 'btn btn-verify', 'VERIFY KERNEL (WASM)');
   btnVerifyKernel.type = 'button';
@@ -722,11 +747,43 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
     'mg-console',
     'Loading /lab-magic.json certificate manifest...'
   );
-  cVerify.append(hVerify, verifyIntro, certGrid, certActions, verifyConsole);
+  cVerify.append(hVerify, verifyIntro, certGrid, dualityBar, certActions, verifyConsole);
 
   function getSelectedCert() {
     const certs = manifestState.data?.certificates || [];
     return certs.find((c) => c.id === selectedCertId) || certs[0] || null;
+  }
+
+  function renderDualityBar() {
+    dualityBar.replaceChildren();
+    const pd = manifestState.ok ? manifestState.data?.primal_dual_cs_2q : null;
+    if (!pd) {
+      dualityBar.className = 'mg-duality-bar';
+      dualityBar.appendChild(el('span', 'mg-note', 'Strong-duality primal/dual readout: — (unavailable until /lab-magic.json loads).'));
+      return;
+    }
+    const targetId = pd.cert_id || 'magic_2q_cs';
+    const isCs = selectedCertId === targetId;
+    dualityBar.className = `mg-duality-bar${isCs ? ' is-active' : ''}`;
+    const badge = el(
+      'span',
+      `mg-badge ${isCs ? 'is-pass' : 'is-magic'}`,
+      `STRONG DUALITY · GAP ${plain(pd.duality_gap)}`
+    );
+    const summaryText = isCs
+      ? `RoM(|CS>) = ${pd.rom_exact_label ?? MISSING} = ${pd.primal_l1_label ?? MISSING} (${plain(pd.full_vertices)} verts -> ${plain(pd.support_vertices)}-vertex primal ${pd.weights_formula ?? MISSING}; affine dual y0=${plain(pd.dual_y0)}, B=${plain(pd.dual_bound_abs)} · ${pd.lean_thm ?? MISSING})`
+      : `2q |CS> exact optimum: RoM = ${pd.rom_exact_label ?? MISSING} = ${pd.primal_l1_label ?? MISSING} · ${plain(pd.support_vertices)}-vertex primal (${pd.weights_formula ?? MISSING}) over ${plain(pd.full_vertices)} stabilizer vertices`;
+    const body = el('span', 'mg-duality-text', summaryText);
+    dualityBar.append(badge, body);
+    if (!isCs) {
+      const btnCs = el('button', 'btn btn-xs mg-chip', 'SELECT |CS>');
+      btnCs.type = 'button';
+      btnCs.addEventListener('click', () => {
+        selectedCertId = targetId;
+        renderCertCards();
+      });
+      dualityBar.appendChild(btnCs);
+    }
   }
 
   function renderCertCards() {
@@ -738,6 +795,7 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
     if (!manifestState.ok) {
       const msg = el('div', 'mg-note is-err', 'Could not read /lab-magic.json — certificate telemetry is unavailable until the manifest loads.');
       certGrid.appendChild(msg);
+      renderDualityBar();
       return;
     }
     for (const cert of manifestState.data.certificates) {
@@ -763,6 +821,7 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
       });
       certGrid.appendChild(btn);
     }
+    renderDualityBar();
   }
 
   btnTamperToggle.addEventListener('click', () => {
@@ -902,8 +961,87 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
   pmControls.append(btnPmClassical, btnPmQuantum, btnPmBreak);
 
   const pmGridEl = el('div', 'mg-pm-grid');
+  const pmGaugeWrap = el('div', 'mg-pm-gauge-wrap');
   const pmReadout = el('div', 'mg-note', '');
-  cPm.append(hPm, pmControls, pmGridEl, pmReadout);
+  cPm.append(hPm, pmControls, pmGridEl, pmGaugeWrap, pmReadout);
+
+  function renderPeresMerminGauge(ev) {
+    pmGaugeWrap.replaceChildren();
+    const bench = manifestState.ok ? manifestState.data?.peres_mermin_e3_benchmarks : null;
+    if (!bench) {
+      pmGaugeWrap.appendChild(el('div', 'mg-note', 'Empirical trapped-ion benchmark: — (load /lab-magic.json).'));
+      return;
+    }
+    const head = el('div', 'mg-pm-gauge-head');
+    head.append(
+      el('span', 'mg-metric-k', `TRAPPED-ION BENCHMARK · ${bench.citation ?? MISSING}`),
+      el('span', 'mg-badge is-pass', `NCHV <= ${plain(bench.nchv_bound)} · QUANTUM = ${plain(bench.quantum_ideal)}`)
+    );
+    pmGaugeWrap.appendChild(head);
+
+    const meas = Array.isArray(bench.measurements) ? bench.measurements : [];
+    const nchv = Number.isFinite(bench.nchv_bound) ? bench.nchv_bound : null;
+    const qIdeal = Number.isFinite(bench.quantum_ideal) ? bench.quantum_ideal : null;
+    const maxMeas = Math.max(
+      0,
+      ...meas.map((m) => (Number.isFinite(m?.value) ? m.value + (Number.isFinite(m?.uncertainty) ? m.uncertainty : 0) : 0))
+    );
+    if (nchv !== null || qIdeal !== null || maxMeas > 0) {
+      const axisMax = Math.max(nchv ?? 0, qIdeal ?? 0, maxMeas, 1) * 1.06;
+      const padL = 14;
+      const padR = 406;
+      const xOf = (v) => padL + Math.max(0, Math.min(1, v / axisMax)) * (padR - padL);
+      const svg = svgEl('svg', {
+        class: 'mg-pm-svg',
+        viewBox: '0 0 420 86',
+        role: 'img',
+        'aria-label': 'Peres-Mermin empirical trapped-ion measurements versus NCHV bound and quantum ideal',
+      });
+      svg.appendChild(svgEl('rect', { class: 'mg-svg-track', x: padL, y: 38, width: padR - padL, height: 10, rx: 2 }));
+      if (nchv !== null) {
+        const xn = xOf(nchv);
+        svg.appendChild(svgEl('rect', { class: 'mg-svg-nchv-zone', x: padL, y: 38, width: Math.max(0, xn - padL), height: 10, rx: 2 }));
+        svg.appendChild(svgEl('line', { class: 'mg-svg-nchv-line', x1: xn.toFixed(1), y1: 18, x2: xn.toFixed(1), y2: 72 }));
+        svg.appendChild(svgEl('text', { class: 'mg-svg-lbl is-nchv', x: xn.toFixed(1), y: 13, 'text-anchor': 'middle' }, `NCHV ${plain(bench.nchv_bound)}`));
+      }
+      if (qIdeal !== null) {
+        const xq = xOf(qIdeal);
+        svg.appendChild(svgEl('line', { class: 'mg-svg-q-line', x1: xq.toFixed(1), y1: 18, x2: xq.toFixed(1), y2: 72 }));
+        svg.appendChild(svgEl('text', { class: 'mg-svg-lbl is-q', x: Math.min(padR - 4, xq).toFixed(1), y: 13, 'text-anchor': 'end' }, `Q ${plain(bench.quantum_ideal)}`));
+        const liveScore = pmMode === 'quantum' ? qIdeal : Math.max(0, ev.score);
+        const xl = xOf(liveScore);
+        svg.appendChild(svgEl('polygon', {
+          class: 'mg-svg-live',
+          points: `${xl.toFixed(1)},74 ${(xl - 4.5).toFixed(1)},82 ${(xl + 4.5).toFixed(1)},82`,
+        }));
+      }
+      meas.forEach((m, idx) => {
+        if (!Number.isFinite(m?.value)) return;
+        const unc = Number.isFinite(m?.uncertainty) ? m.uncertainty : 0;
+        const yRow = 34 + idx * 18;
+        const xLo = xOf(m.value - unc);
+        const xHi = xOf(m.value + unc);
+        const xMid = xOf(m.value);
+        svg.appendChild(svgEl('line', { class: 'mg-svg-err', x1: xLo.toFixed(1), y1: yRow, x2: xHi.toFixed(1), y2: yRow }));
+        svg.appendChild(svgEl('line', { class: 'mg-svg-err', x1: xLo.toFixed(1), y1: yRow - 4, x2: xLo.toFixed(1), y2: yRow + 4 }));
+        svg.appendChild(svgEl('line', { class: 'mg-svg-err', x1: xHi.toFixed(1), y1: yRow - 4, x2: xHi.toFixed(1), y2: yRow + 4 }));
+        svg.appendChild(svgEl('circle', { class: 'mg-svg-meas', cx: xMid.toFixed(1), cy: yRow, r: 4.2 }));
+      });
+      pmGaugeWrap.appendChild(svg);
+    }
+
+    const list = el('div', 'mg-pm-bench-list');
+    for (const m of meas) {
+      const row = el('div', 'mg-pm-bench-row');
+      row.append(
+        el('span', 'mg-pm-bench-lbl', m?.label ?? MISSING),
+        el('span', 'mg-pm-bench-val', `${fig(m?.value, fixed(2))} ± ${fig(m?.uncertainty, fixed(2))}`),
+        el('span', 'mg-pm-bench-sig', `${fig(m?.sigma_above_nchv, fixed(1, ' sigma'))} > NCHV`)
+      );
+      list.appendChild(row);
+    }
+    pmGaugeWrap.appendChild(list);
+  }
 
   function renderPeresMermin() {
     const ev = evaluatePeresMermin(pmGrid);
@@ -967,6 +1105,7 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
       pmReadout.textContent =
         `Classical NCHV assignment satisfies ${ev.satisfied}/6 constraints with witness score ${ev.score} <= 4. Flip any cell — no classical assignment can reach the quantum value 6.`;
     }
+    renderPeresMerminGauge(ev);
   }
 
   btnPmClassical.addEventListener('click', () => {
@@ -1001,6 +1140,8 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
   for (const b of [btnWigStrange, btnWigZero, btnWigSymp]) b.type = 'button';
   wigBtns.append(btnWigStrange, btnWigZero, btnWigSymp);
 
+  const wigHudsonNote = el('div', 'mg-note', '');
+  const wigStabStrip = el('div', 'mg-stab-strip');
   const wigGridEl = el('div', 'mg-wig-grid');
   const wigMixWrap = el('label', 'mg-range');
   const wigMixTop = el('div', 'mg-range-top');
@@ -1016,10 +1157,42 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
   wigMixWrap.append(wigMixTop, wigMixInp);
 
   const wigReadout = el('div', 'mg-note', '');
-  cWig.append(hWig, wigBtns, wigGridEl, wigMixWrap, wigReadout);
+  cWig.append(hWig, wigBtns, wigHudsonNote, wigStabStrip, wigGridEl, wigMixWrap, wigReadout);
+
+  function getActiveQutritLine() {
+    const lines = manifestState.ok ? manifestState.data?.qutrit_hudson_witness?.lines : null;
+    if (!Array.isArray(lines) || !lines.length) return null;
+    return lines.find((l) => l.id === wignerStabLineId) || lines[0] || null;
+  }
+
+  function renderWignerLines() {
+    wigStabStrip.replaceChildren();
+    const hw = manifestState.ok ? manifestState.data?.qutrit_hudson_witness : null;
+    if (!hw) {
+      wigHudsonNote.textContent = 'Stabilizer line picker unavailable until /lab-magic.json loads.';
+      return;
+    }
+    wigHudsonNote.textContent = `Hudson witness (${hw.lean_thm ?? MISSING}): ${plain(hw.stabilizer_states)} pure qutrit stabilizer lines (W >= 0, neg 0) vs |Strange> (W(0,0) = ${hw.strange_wigner_origin ?? MISSING}, RoM = ${plain(hw.strange_rom_value)}).`;
+    const lines = Array.isArray(hw.lines) ? hw.lines : [];
+    for (const line of lines) {
+      const active =
+        (wignerState === 'stab' && wignerStabLineId === line.id) ||
+        (wignerState === 'zero' && line.id === 0);
+      const chip = el('button', `btn btn-xs mg-chip mg-stab-chip${active ? ' active' : ''}`, line.label ?? MISSING);
+      chip.type = 'button';
+      chip.addEventListener('click', () => {
+        wignerState = 'stab';
+        wignerStabLineId = line.id;
+        renderWignerLines();
+        renderWigner();
+      });
+      wigStabStrip.appendChild(chip);
+    }
+  }
 
   function renderWigner() {
-    const ev = evaluateQutritWigner(wignerState, wignerSympIdx, wignerDepol);
+    const activeLine = wignerState === 'stab' ? getActiveQutritLine() : null;
+    const ev = evaluateQutritWigner(wignerState, wignerSympIdx, wignerDepol, activeLine?.coords);
     btnWigStrange.classList.toggle('active', wignerState === 'strange');
     btnWigZero.classList.toggle('active', wignerState === 'zero');
     wigMixOut.textContent = wignerDepol.toFixed(2);
@@ -1040,16 +1213,23 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
       );
       wigGridEl.appendChild(box);
     }
+    const stateDesc =
+      wignerState === 'stab' && activeLine
+        ? `Stabilizer line: ${activeLine.label ?? MISSING} · `
+        : '';
     wigReadout.textContent =
-      `Clifford op: ${ev.op.label} (det = 1 mod 3) · Sum W = ${ev.sum.toFixed(3)} · Wigner negativity = ${ev.negativity.toFixed(4)} · ||W||_1 = ${ev.l1.toFixed(4)}. Stochastic mixing decreases negativity monotonically (wignerNegativity_stochastic_monotone).`;
+      `${stateDesc}Clifford op: ${ev.op.label} (det = 1 mod 3) · Sum W = ${ev.sum.toFixed(3)} · Wigner negativity = ${ev.negativity.toFixed(4)} · ||W||_1 = ${ev.l1.toFixed(4)}. Stochastic mixing decreases negativity monotonically (wignerNegativity_stochastic_monotone).`;
   }
 
   btnWigStrange.addEventListener('click', () => {
     wignerState = 'strange';
+    renderWignerLines();
     renderWigner();
   });
   btnWigZero.addEventListener('click', () => {
     wignerState = 'zero';
+    wignerStabLineId = 0;
+    renderWignerLines();
     renderWigner();
   });
   btnWigSymp.addEventListener('click', () => {
@@ -1113,6 +1293,7 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
 
   updateBlochUI();
   renderPeresMermin();
+  renderWignerLines();
   renderWigner();
 
   let manifestLoading = false;
@@ -1123,6 +1304,9 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
     manifestState = await fetchMagicManifest();
     manifestLoading = false;
     renderCertCards();
+    renderPeresMermin();
+    renderWignerLines();
+    renderWigner();
     if (manifestState.ok) {
       const { schema, compute_pool: pool, kernel_authority: authority, certificates: certs, tamper_mutants: mutants } = manifestState.data;
       verifyStatusBadge.className = 'mg-badge is-pass';

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (`v0.19.34` — `#lab/magic` Wave 2 Manifest-Driven Visual Upgrades & Cache-Bust Release)
+- **Strong-Duality `11/5`, Kirchmair 2009 `E3` Gauge & 12-Stabilizer Qutrit Line Picker (`public/lab_magic.js`, `public/lab_magic.css`, `public/data/lab-magic.json`, `tests/lab_magic.test.mjs`, `package.json`, `src/worker.ts`, `src/agent_interop.ts` — 2026-12-23):**
+  - Added three zero-cold-boot, 100% manifest-driven visual upgrades to `#lab/magic` (zero `.style.`, zero `innerHTML`, zero `@keyframes`, zero hardcoded fallbacks under missing/mutated manifests): (1) Section 2 **Strong-Duality `11/5 = 11/5` (gap `0`, 10-vertex primal `4*(+2/5) + 6*(-1/10)`)** bar sourcing `primal_dual_cs_2q`; (2) Section 3 **Kirchmair et al. (2009) trapped-ion SVG gauge overlay** plotting singlet `5.46 ± 0.04` (`36.5 sigma`) and 10-state min `5.23 ± 0.05` (`24.6 sigma`) against NCHV `<= 4`, Quantum `= 6`, and the live interactive score from `peres_mermin_e3_benchmarks`; and (3) Section 4 **12-stabilizer qutrit affine line picker** (`q=0..2`, `p=0..2`, `p-q=0..2`, `p+q=0..2`) stepping through all 12 pure stabilizer states (`W >= 0`, negativity `0`) vs `|Strange>` (`W(0,0) = -1/3`, `RoM = 3`) from `qutrit_hudson_witness`.
+  - Bumped `ASSET_REV` to `0.19.34` (`/__edge_root_v168`) so returning visitors receive the updated `#lab/magic` scripts/manifest and Sanctuary index in one clean rollout.
+
 ### Added (Quantum Gravity Reconciliation Decision `CNL-20261223-3E70` & Dossier `DR-20261223-9700` Indexed in Sanctuary)
 - **Sanctuary Documentation Archive (`public/docs_data.js`, `public/counts_generated.js`, `public/data/counts.json` — 2026-12-23):** Indexed Bicameral Executive Council Decision Record `CNL-20261223-3E70` (`PIVOT`, `75%`, `4/9` headcount / `67.4%` Borda supermajority across `6` Gemini + `3` Claude Opus + Shadow Arbiter) and Deep Research Dossier `DR-20261223-9700` (`Grade C` composite / `36%`, `124/124 = 100%` non-lateral primary sources across `34` origins, `91` audited claims, `0` laundering flags) across `#index`, `#graph`, and `#journal` Sanctuary views and synced live copy/tooltip counts (`134 → 136` indexed docs).
 

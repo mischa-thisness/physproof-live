@@ -23,6 +23,287 @@
     "PhysProof.Physics.Quantum.Contextuality.FarkasMagicCert",
     "PhysProof.Validation.QuantumInfo.PeresMerminContextualityTest"
   ],
+  "primal_dual_cs_2q": {
+    "cert_id": "magic_2q_cs",
+    "rom_exact_label": "11/5",
+    "primal_l1_label": "11/5",
+    "dual_bound_label": "11/5",
+    "duality_gap": 0,
+    "full_vertices": 60,
+    "support_vertices": 10,
+    "positive_terms": 4,
+    "negative_terms": 6,
+    "weights_formula": "4*(+2/5) + 6*(-1/10)",
+    "dual_y0": -1,
+    "dual_bound_abs": 5,
+    "lean_thm": "rhoCS_rom_eleven_fifths_attained"
+  },
+  "peres_mermin_e3_benchmarks": {
+    "citation": "Kirchmair et al., Nature 460, 494 (2009)",
+    "doi": "10.1038/nature08172",
+    "nchv_bound": 4,
+    "quantum_ideal": 6,
+    "omnibus_module": "PhysProof.Validation.QuantumInfo.PeresMerminContextualityTest",
+    "measurements": [
+      {
+        "id": "singlet",
+        "label": "Singlet (Fig. 2)",
+        "value": 5.46,
+        "uncertainty": 0.04,
+        "value_label": "5.46 +/- 0.04",
+        "sigma_above_nchv": 36.5,
+        "lean_decl": "kirchmair2009_pm_singlet"
+      },
+      {
+        "id": "min10",
+        "label": "10-State Min (Fig. 3)",
+        "value": 5.23,
+        "uncertainty": 0.05,
+        "value_label": "5.23 +/- 0.05",
+        "sigma_above_nchv": 24.6,
+        "lean_decl": "kirchmair2009_pm_min10"
+      }
+    ]
+  },
+  "qutrit_hudson_witness": {
+    "stabilizer_states": 12,
+    "all_stabilizer_wigner_nonneg": true,
+    "strange_wigner_origin": "-1/3",
+    "strange_negativity": "1/3",
+    "strange_rom_exact": "3",
+    "strange_rom_value": 3,
+    "lean_thm": "grossWigner_qutritStab_nonneg",
+    "lines": [
+      {
+        "id": 0,
+        "label": "q=0 (|0>)",
+        "eq": "q = 0",
+        "coords": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      {
+        "id": 1,
+        "label": "q=1 (|1>)",
+        "eq": "q = 1",
+        "coords": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "id": 2,
+        "label": "q=2 (|2>)",
+        "eq": "q = 2",
+        "coords": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      {
+        "id": 3,
+        "label": "p=0 (|+>)",
+        "eq": "p = 0",
+        "coords": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      {
+        "id": 4,
+        "label": "p=1 (|+w>)",
+        "eq": "p = 1",
+        "coords": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "id": 5,
+        "label": "p=2 (|+w2>)",
+        "eq": "p = 2",
+        "coords": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      {
+        "id": 6,
+        "label": "p-q=0 (S0)",
+        "eq": "p-q = 0",
+        "coords": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      {
+        "id": 7,
+        "label": "p-q=1 (S1)",
+        "eq": "p-q = 1",
+        "coords": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      {
+        "id": 8,
+        "label": "p-q=2 (S2)",
+        "eq": "p-q = 2",
+        "coords": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "id": 9,
+        "label": "p+q=0 (S'0)",
+        "eq": "p+q = 0",
+        "coords": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "id": 10,
+        "label": "p+q=1 (S'1)",
+        "eq": "p+q = 1",
+        "coords": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      {
+        "id": 11,
+        "label": "p+q=2 (S'2)",
+        "eq": "p+q = 2",
+        "coords": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      }
+    ]
+  },
   "certificates": [
     {
       "id": "magic_1q_t",
@@ -34,20 +315,20 @@
       "kernel_wasm_ok": true,
       "kernel_proves_target": true,
       "kernel_changed_builtins": [],
-      "kernel_wasm_ms": 92.82,
+      "kernel_wasm_ms": 84.84,
       "kernel_decls": 161,
       "kernel_statement_and_type_cone_sha256": "3cb41813c34ce23f7a4ec1a7db1bdaee5ef93751887b6f71fbeaebd96c2829c4",
       "noetheron_wasm_ok": true,
       "noetheron_wasm_rc": 0,
       "noetheron_flags": 0,
-      "noetheron_wasm_ms": 3.277,
+      "noetheron_wasm_ms": 5.209,
       "noetheron_h_sig": "807855869d2e8689d3162ae182ed8c199ca384dc8e1d2792b6137dab0fa6a78d",
       "ndjson_gz_bytes": 78153,
       "ndjson_gz_sha256": "7c8edfa405844c28454a0942849ed4319a11006518315e1aa93f9526d0b03f9a",
       "bdag_bytes": 102882,
       "bdag_sha256": "ae11dcf23ffc077a29db90807575f1e598b83b8c16fbe7070fdb002e4f418846",
       "bdag_exprs": 9975,
-      "elab_ms": 449.19,
+      "elab_ms": 292.05,
       "spec_summary": {
         "dim": 3,
         "num_vertices": 6,
@@ -97,20 +378,20 @@
       "kernel_wasm_ok": true,
       "kernel_proves_target": true,
       "kernel_changed_builtins": [],
-      "kernel_wasm_ms": 114.1,
+      "kernel_wasm_ms": 101.45,
       "kernel_decls": 161,
       "kernel_statement_and_type_cone_sha256": "cf36b5ac239906721f651bb3971ba4393ec28a6dc3ede99246ee42ca7dd6d1f5",
       "noetheron_wasm_ok": true,
       "noetheron_wasm_rc": 0,
       "noetheron_flags": 0,
-      "noetheron_wasm_ms": 3.711,
+      "noetheron_wasm_ms": 5.506,
       "noetheron_h_sig": "f9a797d1bba702ad316651b51cebf0c612a100739fd1f172740996ec82d0493a",
       "ndjson_gz_bytes": 78150,
       "ndjson_gz_sha256": "eb30c1ee4b089e5158ac62f7b913412aef1757a35e66bb2105926f2a30485f35",
       "bdag_bytes": 102873,
       "bdag_sha256": "bf767c693f8bafa0b3ae32cbcd6535b02dc2414d0a46143103456d59c47e34ea",
       "bdag_exprs": 9974,
-      "elab_ms": 552.78,
+      "elab_ms": 282.04,
       "spec_summary": {
         "dim": 3,
         "num_vertices": 6,
@@ -160,20 +441,20 @@
       "kernel_wasm_ok": true,
       "kernel_proves_target": true,
       "kernel_changed_builtins": [],
-      "kernel_wasm_ms": 97.58,
+      "kernel_wasm_ms": 90.5,
       "kernel_decls": 161,
       "kernel_statement_and_type_cone_sha256": "e13466092c769ae9247ba82c89d5ec0a5232c65261cfddf0b6e7f2d170d6a091",
       "noetheron_wasm_ok": true,
       "noetheron_wasm_rc": 0,
       "noetheron_flags": 0,
-      "noetheron_wasm_ms": 3.47,
+      "noetheron_wasm_ms": 2.569,
       "noetheron_h_sig": "6cd0ee38c150b9acd6aab85ab061532d4c6ef42af5b494665cc0215cbc1114c3",
       "ndjson_gz_bytes": 78295,
       "ndjson_gz_sha256": "56c84ff679a89586ff6210749b08602520a881aa5674e4b63c9be168aa2d8cb9",
       "bdag_bytes": 103112,
       "bdag_sha256": "cb28a753f4fe298b8eb23728931b920e2af510391c984fc83805925741985213",
       "bdag_exprs": 10000,
-      "elab_ms": 524.81,
+      "elab_ms": 330.56,
       "spec_summary": {
         "dim": 5,
         "num_vertices": 10,
@@ -227,20 +508,20 @@
       "kernel_wasm_ok": true,
       "kernel_proves_target": true,
       "kernel_changed_builtins": [],
-      "kernel_wasm_ms": 103.73,
+      "kernel_wasm_ms": 89.6,
       "kernel_decls": 161,
       "kernel_statement_and_type_cone_sha256": "bf5803f86a3454040580086219c184afb9d8bb9b8d6dc9ed9855f720396f92d6",
       "noetheron_wasm_ok": true,
       "noetheron_wasm_rc": 0,
       "noetheron_flags": 0,
-      "noetheron_wasm_ms": 7.006,
+      "noetheron_wasm_ms": 2.483,
       "noetheron_h_sig": "96ef7b9809c82f058ff7277b83b12ac5bce3fcd5b5f15b90626c00cce7f44487",
       "ndjson_gz_bytes": 78822,
       "ndjson_gz_sha256": "f68146605c426d305a5467921c0ab7ba7a9dee25c0eb138f3f04a8746757ba41",
       "bdag_bytes": 103828,
       "bdag_sha256": "b2119b462c01a506e37d48a47751873ed0bda1df70b0576cba2d88850c3f614e",
       "bdag_exprs": 10079,
-      "elab_ms": 553.46,
+      "elab_ms": 389.33,
       "spec_summary": {
         "dim": 5,
         "num_vertices": 27,
