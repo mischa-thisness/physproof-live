@@ -48,8 +48,8 @@ CONSTITUTIONAL_FLOORS: dict[str, dict[str, tuple[str, Any]]] = {
         "verified_closures": (">=", 85),
         "wasm_cores": ("==", 14),
         "allowlisted_source_repos": ("==", 17),
-        "mcp_tools": ("==", 22),
-        "mcp_resources": ("==", 19),
+        "mcp_tools": ("==", 23),
+        "mcp_resources": ("==", 20),
     },
     "forge": {
         "kernel_authority": ("==", 0),

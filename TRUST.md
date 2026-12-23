@@ -17,8 +17,8 @@ Automation (`--stamp-trust`) **never** edits or relaxes this block. Enforced off
 | `verified_closures` | `>=` | `85` | `public/data/proofs.json` + `Gate 15` parity verifier |
 | `wasm_cores` | `==` | `14` | `scripts/build_wasm.mjs` (11 `#![no_std]` crates + `kernel.wasm` + `soc.wasm` + lazy `noetheron.wasm`) |
 | `allowlisted_source_repos` | `==` | `17` | `src/source_registry.ts` (`SOURCE_REPO_SPECS`) + `public/lean_viewer.js` (`REPO_META`) |
-| `mcp_tools` | `==` | `22` | `src/agent_interop.ts` == `public/webmcp.js` automated parity test |
-| `mcp_resources` | `==` | `19` | `src/agent_interop.ts` resource registry (`+6` URI templates, `5` prompts, `completions/complete`) |
+| `mcp_tools` | `==` | `23` | `src/agent_interop.ts` == `public/webmcp.js` automated parity test |
+| `mcp_resources` | `==` | `20` | `src/agent_interop.ts` resource registry (`+6` URI templates, `5` prompts, `completions/complete`) |
 | `privacy_scan_findings` | `==` | `0` | `scripts/privacy_scan.py` (zero PII, zero surnames, zero emails, zero local paths, zero secrets) |
 | `cold_boot_inline_scripts` | `==` | `0` | Strict CSP (`script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'`) |
 <!-- END TRUST-RATCHETS -->
@@ -35,8 +35,8 @@ Automation (`--stamp-trust`) **never** edits or relaxes this block. Enforced off
 | `wasm_cores` | `14` | `physproof`, `edge`, `ui`, `log`, `graph`, `riscv`, `soc`, `control`, `tips`, `kernel`, `stage0_lrat`, `metal-smt`, `metal-trace`, `noetheron` |
 | `allowlisted_source_repos` | `17` | `src/source_registry.ts` (`SOURCE_REPO_SPECS`) |
 | `verified_closures` | `127` | `public/data/proofs.json` (`84` `PhysProof` + `43` `system`) |
-| `mcp_tools` | `22` | `src/agent_interop.ts` & `public/webmcp.js` |
-| `mcp_resources` | `19` | `src/agent_interop.ts` (`+6` URI templates, `5` prompts, `completions/complete`) |
+| `mcp_tools` | `23` | `src/agent_interop.ts` & `public/webmcp.js` |
+| `mcp_resources` | `20` | `src/agent_interop.ts` (`+6` URI templates, `5` prompts, `completions/complete`) |
 | `docs_indexed` | `129` | `public/docs_data.js` (`100%` of 4-repo `docs/**/*.md` + `4` root `TRUST.md` + `NOTICE.md`) |
 | `glossary_terms` | `119` | `public/glossary_data.js` (`7` domain categories, acyclic DAG) |
 | `app_js_cap_bytes` | `132000` | `tests/universal_source_links_glossary.test.mjs` |

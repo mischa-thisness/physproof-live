@@ -198,18 +198,18 @@ const KEY_TIPS = new Map([
     'The built-in code viewer can only read from 17 approved open-source math/hardware repos—never arbitrary websites.'
   )],
   ['mcp_tools', tip(
-    '22 Read-Only MCP & WebMCP Tools',
+    'Read-Only MCP & WebMCP Tools',
     'TIER-A RATCHET',
     'live',
-    'Both Remote MCP (mcp.physproof.thisness.us, protocol 2025-11-25) and Browser WebMCP (navigator.modelContext) expose the exact same 22 read-only inspection tools—covering epistemic quorum, metal/, Forge, decoded PPLE v1 Engine, citations, RLVR, graph cones, glossary, 4-repo docs, live feeds, labs, and source reading—verified by automated parity tests.',
-    'AI assistants get 22 read-only research tools to query proofs, hardware, citations, docs, and source code directly, with zero ability to modify anything.'
+    'Both Remote MCP (mcp.physproof.thisness.us, protocol 2025-11-25) and Browser WebMCP (navigator.modelContext) expose exactly the same read-only inspection tools—covering epistemic quorum, metal/, Forge, decoded PPLE v1 Engine, citations, RLVR, graph cones, glossary, 4-repo docs, live feeds, labs, and source reading—verified by automated parity tests.',
+    'AI assistants get read-only research tools to query proofs, hardware, citations, docs, and source code directly, with zero ability to modify anything.'
   )],
   ['mcp_resources', tip(
-    '19 Read-Only MCP Resources (+6 Templates, 5 Prompts)',
+    'Read-Only MCP Resources (+6 Templates, 5 Prompts)',
     'TIER-A RATCHET',
     'live',
     'Static and live URI resources (physproof://overview, epistemic, metal, forge, engine, grad-frontier, citations, datasets, changes, proofs, glossary, trust, chronicle, lab, silicon, etc.) exposed via JSON-RPC resources/list alongside 6 URI templates, 5 guided prompts, and completions/complete.',
-    'Nineteen direct data feeds plus templates, guided prompts, and auto-completion that let AI tools pull structured summaries of proofs, quorum receipts, and trust contracts in one call.'
+    'Direct data feeds plus templates, guided prompts, and auto-completion that let AI tools pull structured summaries of proofs, quorum receipts, and trust contracts in one call.'
   )],
   ['privacy_scan_findings', tip(
     'Zero PII / Secret Findings',
