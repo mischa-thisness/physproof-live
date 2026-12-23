@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed (Constitutional Model Policy)
+- **Research Scope on `Gemini Carbon` & `Gemini Neon (XHigh)` Proving/Engineering Default (`AGENTS.md` — 2026-12-22):** Authorized `Gemini Carbon` strictly for `/deep-research`, research, and planning (`run_scope="research"`), upgraded the default Gemini model for engineering, swarms, and audits to `Gemini Neon (XHigh)`, and kept `Gemini Helium` restricted to `>= 50`-module `corpus_module_swarm` sweeps (`0` `Argon`/`Flash`/`Hydrogen`).
+
 ### Fixed (Certificate Panel Shows the Live Certificate)
 - **The Panel in `#verify` and `#soc` Reads `/epistemic-manifest.json` (`public/noetheron_ui.js`, `tests/ui_bugs.test.mjs`, `tests/noetheron_wasm.test.mjs` — 2026-12-22):**
   - It read and linked the copy in the release, which is as old as the release. `7` of the `14` copies released since 19 December did not name `physproof-forge`.
