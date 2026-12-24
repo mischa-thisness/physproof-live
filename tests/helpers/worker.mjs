@@ -38,6 +38,7 @@ export async function serveSite(t, storage, secrets = {}) {
       },
       async put(key, content, { onlyIf } = {}) {
         if (onlyIf?.etagMatches && !(storage.has(key) && md5(storage.get(key)) === onlyIf.etagMatches)) return null;
+        if (onlyIf?.etagDoesNotMatch === '*' && storage.has(key)) return null;
         storage.set(key, content);
         return { key };
       },

@@ -325,10 +325,12 @@ exec curl "$@"
 });
 
 const LIST = 'proofs/manifest.json';
+const ENTRIES = 'proofs/entries.json';
+const remove = (keys) => ({ 'X-PhysProof-Remove': keys });
 const packedFile = (key, unpackedSize, level) => zlib.gzipSync(JSON.stringify({ key, checker: 'kernel.wasm' }).padEnd(unpackedSize, '*'), { level });
 
-async function upload(site, name, body) {
-  const res = await fetch(`${site}/`, { method: 'PUT', headers: { Authorization: `Bearer ${SYNC_TOKEN}`, 'X-PhysProof-File': name }, body });
+async function upload(site, name, body, headers) {
+  const res = await fetch(`${site}/`, { method: 'PUT', headers: { Authorization: `Bearer ${SYNC_TOKEN}`, 'X-PhysProof-File': name, ...headers }, body });
   const answer = await res.text();
   assert.equal(res.status, 200, answer);
   return JSON.parse(answer);
@@ -376,6 +378,61 @@ test('A release cannot put wrong sizes online, whatever it uploads and in whatev
   }
 });
 
+test('A proof leaves the list only if an upload names it', async (t) => {
+  const storage = new Map();
+  const site = await serveSite(t, storage);
+  const listOf = (summary, ...keys) => `${JSON.stringify({ release: summary, proofs: keys.map((key) => ({ key, summary })) }, null, 2)}\n`;
+  const online = async () => {
+    const { release, proofs } = await (await fetch(`${site}/proofs.json`)).json();
+    return [release, ...proofs.map(({ key, summary }) => `${key} ${summary}`)];
+  };
+  // Like Cloudflare's cache, which keeps a page until the Worker deletes it: nobody may get an old list after an upload.
+  const pages = new Map();
+  globalThis.caches = { default: {
+    match: async ({ url }) => pages.get(url)?.clone(),
+    put: async ({ url }, page) => { pages.set(url, page); },
+    delete: async ({ url }) => pages.delete(url),
+  } };
+  t.after(() => { delete globalThis.caches; });
+
+  await assert.rejects(upload(site, ENTRIES, listOf('', 'chip')), /no_list_of_proofs/);
+  assert.equal(storage.size, 0);
+  await upload(site, LIST, listOf('v1', 'lemma', 'chip', 'theorem'));
+
+  // physproof-system publishes only its own proofs, one of them new. The others and their order stay.
+  assert.equal((await upload(site, ENTRIES, listOf('system', 'cpu', 'chip'))).proofs, 4);
+  assert.deepEqual(await online(), ['v1', 'lemma v1', 'chip system', 'theorem v1', 'cpu system']);
+  const before = storage.get(LIST);
+  await upload(site, ENTRIES, listOf('system', 'cpu', 'chip'));
+  assert.equal(storage.get(LIST), before);
+
+  // A release brings a proof of its own, and its list is older than the last one of physproof-system.
+  const older = listOf('v2', 'corollary', 'theorem', 'lemma', 'chip');
+  const { proofs, kept } = await upload(site, LIST, older);
+  assert.deepEqual({ proofs, kept }, { proofs: 5, kept: ['cpu'] });
+  assert.deepEqual(await online(), ['v2', 'corollary v2', 'theorem v2', 'lemma v2', 'chip v2', 'cpu system']);
+
+  // On purpose, proofs can go, and the rest is then stored as it was sent. The answer shows whether a name was right.
+  const answer = await upload(site, LIST, older, remove('cpu'));
+  assert.deepEqual([answer.removed, answer.kept], [['cpu'], []]);
+  assert.equal(storage.get(LIST), older);
+  assert.deepEqual((await upload(site, ENTRIES, listOf('system', 'cpu'), remove('chip, theorem,teorem'))).removed, ['chip', 'theorem']);
+  assert.deepEqual(await online(), ['v2', 'corollary v2', 'lemma v2', 'cpu system']);
+
+  const last = storage.get(LIST);
+  await assert.rejects(upload(site, LIST, older, remove('lemma')), /removed_proof_is_in_the_upload/);
+  for (const proof of ['null', '{"summary": "no key"}', '{"key": 7}', '{"key": "two,keys"}']) {
+    for (const name of [LIST, ENTRIES]) await assert.rejects(upload(site, name, `{"proofs": [${proof}]}`), /invalid_proofs_manifest_json/);
+  }
+  assert.equal(storage.get(LIST), last);
+
+  // A release repairs a damaged list. What is readable in it stays.
+  for (const [damaged, rest] of [['<html>', []], ['{"proofs": [null, {"key": "cpu"}]}', ['cpu']]]) {
+    storage.set(LIST, damaged);
+    assert.deepEqual((await upload(site, LIST, older)).kept, rest);
+  }
+});
+
 test('Uploads at the same time do not undo each other', async (t) => {
   const listOf = (...keys) => JSON.stringify({ proofs: keys.map((key) => ({ key, gz_bytes: 1, raw_bytes: 2 })) });
   /** A site with the proofs a and b. `meanwhile` runs once, right after the Worker has read `key`. */
@@ -407,15 +464,33 @@ test('Uploads at the same time do not undo each other', async (t) => {
       await upload(site, LIST, listOf('b', 'a'));
       assert.deepEqual(await checkSizes(site), ['b', 'a']);
     })(),
-    // A file is uploaded. While its size is corrected in the list, another upload adds a proof.
-    (async () => {
+    // A file, a list or a part of it is uploaded. While the Worker changes the list, another upload adds the proof c.
+    ...[
+      [['proofs/b.ndjson.gz', packedFile('b', 5000)], ['a', 'b', 'c']],
+      [[LIST, listOf('b')], ['b', 'a', 'c']],
+      [[LIST, listOf('b'), remove('a')], ['b', 'c']],
+      [[ENTRIES, '{"proofs": [{"key": "b", "summary": "new"}]}'], ['a', 'b', 'c']],
+    ].map(async ([sent, keys]) => {
       const { site } = await siteWith(LIST, (storage) => {
         storage.set('proofs/c.ndjson.gz', packedFile('c', 100));
         const { proofs } = JSON.parse(storage.get(LIST));
         storage.set(LIST, JSON.stringify({ proofs: [...proofs, { ...proofs[0], key: 'c' }] }));
       });
-      await upload(site, 'proofs/b.ndjson.gz', packedFile('b', 5000));
-      assert.deepEqual(await checkSizes(site), ['a', 'b', 'c']);
+      await upload(site, ...sent);
+      assert.deepEqual(await checkSizes(site), keys);
+    }),
+    // There is no list yet, and two are uploaded.
+    (async () => {
+      const storage = new Map();
+      const site = await serveSite(t, storage);
+      storage.has = (name) => {
+        if (name !== LIST) return Map.prototype.has.call(storage, name);
+        delete storage.has;
+        storage.set(LIST, listOf('a'));
+        return false;
+      };
+      await upload(site, LIST, listOf('b'));
+      assert.deepEqual(JSON.parse(storage.get(LIST)).proofs.map(({ key }) => key), ['b', 'a']);
     })(),
     // The storage fails once while the sizes are read.
     (async () => {

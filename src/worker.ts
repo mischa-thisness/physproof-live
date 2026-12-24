@@ -2811,6 +2811,17 @@ async function handleGitHubWebhook(
 const PROOF_LIST_PAGES = ['/proofs.json', '/datasets.json', '/ro-crate-metadata.json', '/llms-full.txt', ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH];
 
 type ListedProof = { key: string; gz_bytes?: number; raw_bytes?: number };
+type ProofList = { proofs: ListedProof[] };
+
+/** The proofs in a list by their key, as far as the list can be read. */
+function proofsByKey(list?: string): Map<string, ListedProof> {
+  try {
+    const { proofs } = JSON.parse(list ?? '') as ProofList;
+    return new Map(proofs.filter((proof) => proof?.key).map((proof) => [proof.key, proof]));
+  } catch (_) {
+    return new Map();
+  }
+}
 
 /** Gives each proof the packed and the unpacked size of its stored file. Returns how many had other sizes. */
 async function correctSizes(env: Env, proofs: ListedProof[]): Promise<number> {
@@ -2828,26 +2839,39 @@ async function correctSizes(env: Env, proofs: ListedProof[]): Promise<number> {
 }
 
 /**
- * Stores the list of proofs that was `sent`, or corrects the stored one after the file of `key` was uploaded. The sizes
- * always come from the stored files, because several publishers upload the list, and a copy can be older than the files.
+ * Stores the `whole` list of proofs that was `sent`, or only the entries in it, or corrects the stored list after the
+ * file of `key` was uploaded. Several publishers upload to this list, and none of them knows what the others have added
+ * since. So a proof that an upload lacks stays in the list, unless it is one to `remove`. For the same reason, the sizes
+ * always come from the stored files. Returns null if there is no list yet to change.
  */
-async function storeProofList(env: Env, { sent, key }: { sent?: string; key?: string }): Promise<number> {
+async function storeProofList(
+  env: Env,
+  { sent, whole, remove = [], key }: { sent?: string; whole?: boolean; remove?: string[]; key?: string }
+): Promise<{ proofs: number; corrected_sizes: number; removed: string[]; kept?: string[] } | null> {
   for (let retries = 4; ; retries--) {
     try {
       const stored = await env.CORPUS_R2.get('proofs/manifest.json');
       const storedText = await stored?.text();
-      const text = sent ?? storedText;
-      if (text === undefined) return 0;
-      const list = JSON.parse(text) as { proofs: ListedProof[] };
-      const corrected = await correctSizes(env, key ? list.proofs.filter((proof) => proof.key === key) : list.proofs);
-      const next = corrected ? `${JSON.stringify(list, null, 2)}\n` : text;
-      if (next === storedText) return corrected;
-      const written = await env.CORPUS_R2.put('proofs/manifest.json', next, {
-        httpMetadata: { contentType: 'application/json; charset=utf-8' },
-        onlyIf: stored ? { etagMatches: stored.etag } : undefined,
-      });
-      if (!written) throw new Error('another upload changed the list of proofs in the meantime');
-      return corrected;
+      const text = whole ? sent : storedText;
+      if (text === undefined) return null;
+      const list = JSON.parse(text) as ProofList;
+      const before = JSON.stringify(list);
+      const uploaded = proofsByKey(sent);
+      const online = proofsByKey(storedText);
+      const removed = remove.filter((name) => online.delete(name));
+      // A key that comes several times gets the place of the first entry and the content of the last one.
+      list.proofs = [...new Map([...(whole ? uploaded : []), ...online, ...uploaded]).values()];
+      const corrected_sizes = await correctSizes(env, key ? list.proofs.filter((proof) => proof.key === key) : list.proofs);
+      const next = JSON.stringify(list) === before ? text : `${JSON.stringify(list, null, 2)}\n`;
+      if (next !== storedText) {
+        const written = await env.CORPUS_R2.put('proofs/manifest.json', next, {
+          httpMetadata: { contentType: 'application/json; charset=utf-8' },
+          onlyIf: stored ? { etagMatches: stored.etag } : { etagDoesNotMatch: '*' },
+        });
+        if (!written) throw new Error('another upload changed the list of proofs in the meantime');
+      }
+      const kept = whole ? [...online.keys()].filter((name) => !uploaded.has(name)) : undefined;
+      return { proofs: list.proofs.length, corrected_sizes, removed, kept };
     } catch (err) {
       if (retries === 0) throw err;
       key = undefined; // If many files arrive at the same time, one upload then corrects the list for all of them.
@@ -2987,16 +3011,23 @@ async function handleSyncUpload(
     return jsonResponse({ ok: true, file: 'graph.bin', bytes: buf.byteLength, crc32: crc });
   }
 
-  if (target === 'proofs/manifest.json') {
-    const text = await request.text();
+  // The whole list, or only some entries of it. An older Worker does not know the second name and refuses it, so it
+  // cannot take the entries for the whole list.
+  if (target === 'proofs/manifest.json' || target === 'proofs/entries.json') {
+    const sent = await request.text();
+    const remove = (request.headers.get('X-PhysProof-Remove') ?? '').split(',').map((key) => key.trim());
+    let keys: string[];
     try {
-      if (!Array.isArray(JSON.parse(text).proofs)) throw new Error('no list of proofs');
+      keys = (JSON.parse(sent) as ProofList).proofs.map(({ key }) => key);
+      if (!keys.every((key) => typeof key === 'string' && /^[a-zA-Z0-9_-]{1,64}$/.test(key))) throw new Error('a key that no proof file can have');
     } catch (_) {
       return jsonResponse({ error: 'invalid_proofs_manifest_json' }, 400);
     }
-    const corrected_sizes = await storeProofList(env, { sent: text });
+    if (keys.some((key) => remove.includes(key))) return jsonResponse({ error: 'removed_proof_is_in_the_upload' }, 400);
+    const result = await storeProofList(env, { sent, whole: target === 'proofs/manifest.json', remove });
+    if (!result) return jsonResponse({ error: 'no_list_of_proofs_online' }, 409);
     ctx.waitUntil(purgeEdgeCache(url.origin, PROOF_LIST_PAGES));
-    return jsonResponse({ ok: true, file: 'proofs/manifest.json', bytes: text.length, corrected_sizes });
+    return jsonResponse({ ok: true, file: target, bytes: sent.length, ...result });
   }
 
   if (target && /^proofs\/[a-zA-Z0-9_-]{1,64}\.ndjson\.gz$/.test(target)) {
@@ -3008,8 +3039,8 @@ async function handleSyncUpload(
       httpMetadata: { contentType: 'application/gzip' },
     });
     const kName = target.slice('proofs/'.length, -'.ndjson.gz'.length);
-    const corrected = await storeProofList(env, { key: kName });
-    ctx.waitUntil(purgeEdgeCache(url.origin, [`/proof-${kName}.ndjson.gz`, ...(corrected ? PROOF_LIST_PAGES : [])]));
+    const result = await storeProofList(env, { key: kName });
+    ctx.waitUntil(purgeEdgeCache(url.origin, [`/proof-${kName}.ndjson.gz`, ...(result?.corrected_sizes ? PROOF_LIST_PAGES : [])]));
     return jsonResponse({ ok: true, file: target, bytes: buf.byteLength });
   }
 
