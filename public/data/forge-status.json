@@ -3,10 +3,10 @@
   "repo": "mischa-thisness/physproof-forge",
   "layer": "Layer 6.5 (Zero-Trust Off-Kernel Synthesis & Gate-0 Anti-Goodhart Guards)",
   "license": "MIT",
-  "generated_at_utc": "2026-12-23T07:38:54Z",
-  "head_sha": "b8390a094e4adb953f69e6f667df74d701e606e3",
-  "head_sha_short": "b8390a094e4a",
-  "head_commit_iso": "2026-12-22T23:26:40-08:00",
+  "generated_at_utc": "2026-12-24T18:43:57Z",
+  "head_sha": "6b38a0336255d2bfd379ae7476c4b4762996476a",
+  "head_sha_short": "6b38a0336255",
+  "head_commit_iso": "2026-12-23T18:17:53-08:00",
   "target_toolchain": "leanprover/lean4:v4.37.0",
   "kernel_authority": 0,
   "autonomous_rsi_default_enabled": false,
@@ -14,7 +14,7 @@
   "trust_contract": {
     "schema": "TRUST-SCHEMA-v1",
     "path": "TRUST.md",
-    "sha256": "753242c0b8208d53df916ec3e123743b14755e27075032bbe2582b8a11b7e963",
+    "sha256": "3cd3a9a8a257cae90c33ad28c6086027292c97d123d2b76d40910e93e1e18af3",
     "ratchets": [
       {
         "key": "kernel_authority",
@@ -50,30 +50,30 @@
     "pins": {
       "pinned_sha": "99860bc06296ef032f6d18410fd7861c470bb977",
       "core_runtime": "Python >= 3.10 stdlib (0 third-party deps)",
-      "guard_mutants_killed": "216",
+      "guard_mutants_killed": "275",
       "planted_z233_transpose_mutant_rejected": "true",
-      "docs_count": "30",
+      "docs_count": "33",
       "duffing_certified_cells": "592"
     }
   },
   "counts": {
-    "guard_modules": 11,
-    "campaign_modules": 29,
-    "control_modules": 14,
+    "guard_modules": 12,
+    "campaign_modules": 32,
+    "control_modules": 15,
     "wave2_modules": 12,
-    "forge_modules": 20,
-    "test_files": 60,
-    "test_cases": 595,
-    "guard_mutants_defined": 227,
-    "docs_count": 30
+    "forge_modules": 24,
+    "test_files": 67,
+    "test_cases": 683,
+    "guard_mutants_defined": 275,
+    "docs_count": 33
   },
   "sim_memory": {
     "forge_sim_schema": "physproof-forge-sim/v1",
     "system_sim_schema": "physproof-system-sim/v1",
     "source_commits": {
-      "physproof-forge": "b8390a094e4adb953f69e6f667df74d701e606e3",
-      "physproof-system": "cd06218b31f0b0c9a04a5597fd7513f12f944077",
-      "PhysProof": "094ba5abb62bf64aae0a8dea4c42ebaadccbf41b"
+      "physproof-forge": "6b38a0336255d2bfd379ae7476c4b4762996476a",
+      "physproof-system": "2e89751484c789e692e6e8985fd1bdde1d1f8bfc",
+      "PhysProof": "4607d544f93619860333c493ebf7146c36f3a847"
     },
     "kernel_authority": 0,
     "model_floor": "Gemini Neon",
@@ -123,11 +123,11 @@
       ],
       "verified_kernels_total": 21,
       "transfer_verified_kernels": 14,
-      "repair_churn_ratio": 0.1765,
+      "repair_churn_ratio": 0.1515,
       "repair_churn_cap": 0.4,
-      "mutant_retention": "23/23",
+      "mutant_retention": "27/27",
       "pqc_mutants_killed": "5/5",
-      "transferred_ledger_sha256": "df7139d300132a245b7b6d4eb999ce7654015b23ee0b8028a7bc784d260d0858",
+      "transferred_ledger_sha256": "6a8afe1db6efc90449fb6967cfac85a879b810c2882f490db2552880e5fa8b84",
       "wasm_bytes_delta": 0,
       "recorded": {
         "date": "2026-12-21",
@@ -148,19 +148,19 @@
       },
       "audit_distiller": {
         "schema": "physproof-audit-distiller/v1",
-        "distilled_count": 113,
-        "covered_count": 35,
-        "open_gap_count": 78
+        "distilled_count": 134,
+        "covered_count": 37,
+        "open_gap_count": 97
       },
       "frontier_burndown": {
         "schema": "physproof-frontier-burndown-sim/v1",
         "protected_permanent_count": 12,
         "excluded_protected_sorry_hits": 32,
         "open_sorry_count": 8,
-        "live_axiom_count": 67,
-        "total_frontier_count": 75,
-        "evolve_count": 38,
-        "held_out_count": 37
+        "live_axiom_count": 61,
+        "total_frontier_count": 69,
+        "evolve_count": 35,
+        "held_out_count": 34
       },
       "sim_bridge": {
         "schema": "physproof-sim-skeleton-bridge/v1",
@@ -210,7 +210,7 @@
         }
       }
     },
-    "guard_mutants_killed": 227
+    "guard_mutants_killed": 275
   },
   "guards": [
     {
@@ -222,7 +222,7 @@
     {
       "path": "guards/guard_mutation.py",
       "name": "guard_mutation",
-      "loc": 2385,
+      "loc": 2851,
       "summary": ""
     },
     {
@@ -232,9 +232,15 @@
       "summary": ""
     },
     {
+      "path": "guards/landauer_erasure_guard.py",
+      "name": "landauer_erasure_guard",
+      "loc": 144,
+      "summary": "Fail-closed guard for Pure-Peano CIC_0 Landauer Erasure certificates (`KERNEL_AUTHORITY == 0`)."
+    },
+    {
       "path": "guards/magic_farkas_guard.py",
       "name": "magic_farkas_guard",
-      "loc": 163,
+      "loc": 247,
       "summary": "Fail-closed guard for quantum magic-state Farkas polytope certificates (`KERNEL_AUTHORITY == 0`)."
     },
     {
@@ -270,7 +276,7 @@
     {
       "path": "guards/spdx_audit.py",
       "name": "spdx_audit",
-      "loc": 1063,
+      "loc": 1065,
       "summary": ""
     },
     {
@@ -326,7 +332,13 @@
     {
       "path": "campaigns/colab_runner.py",
       "name": "colab_runner",
-      "loc": 1354,
+      "loc": 1358,
+      "summary": ""
+    },
+    {
+      "path": "campaigns/conjecture_falsifier.py",
+      "name": "conjecture_falsifier",
+      "loc": 2529,
       "summary": ""
     },
     {
@@ -342,6 +354,12 @@
       "summary": ""
     },
     {
+      "path": "campaigns/landauer_erasure_cert.py",
+      "name": "landauer_erasure_cert",
+      "loc": 489,
+      "summary": "Pure-Peano CIC_0 Landauer Erasure & Fiber-Multiplicity Dual-Wasm Certificate Generator."
+    },
+    {
       "path": "campaigns/lyapunov_swingup_discovery.py",
       "name": "lyapunov_swingup_discovery",
       "loc": 2016,
@@ -350,7 +368,7 @@
     {
       "path": "campaigns/magic_polytope_cert.py",
       "name": "magic_polytope_cert",
-      "loc": 855,
+      "loc": 1281,
       "summary": "Quantum Magic-State Polytope Farkas LP & Pure-CIC_0 Dual-Wasm Certificate Generator."
     },
     {
@@ -398,7 +416,7 @@
     {
       "path": "campaigns/physproof_bench_arena.py",
       "name": "physproof_bench_arena",
-      "loc": 2220,
+      "loc": 2845,
       "summary": ""
     },
     {
@@ -416,7 +434,7 @@
     {
       "path": "campaigns/purity_graduation_worker.py",
       "name": "purity_graduation_worker",
-      "loc": 2247,
+      "loc": 2352,
       "summary": ""
     },
     {
@@ -454,6 +472,12 @@
       "name": "weakbsd_replay_runner",
       "loc": 3986,
       "summary": ""
+    },
+    {
+      "path": "campaigns/ym_lattice_gribov_campaign.py",
+      "name": "ym_lattice_gribov_campaign",
+      "loc": 322,
+      "summary": "Wave 2 Yang-Mills Lattice & 3D Coulomb Gribov Expedition Orchestrator (`#lab/ym`)."
     }
   ],
   "control": [
@@ -534,6 +558,12 @@
       "name": "sdp_crown_synth",
       "loc": 655,
       "summary": "Wave 1A Off-Kernel SDP-CROWN Rational Ball Dual-Witness Synthesizer (`CNL-20261208-15A8`)."
+    },
+    {
+      "path": "control/simplex_pcbm_emit.py",
+      "name": "simplex_pcbm_emit",
+      "loc": 1213,
+      "summary": "Zero-dependency stdlib Q4.11 Simplex Dual-Controller `.pcbm` v1 + `PCA1` Emitter & Gate."
     },
     {
       "path": "control/verify_cert.py",
@@ -678,6 +708,18 @@
       "summary": "Parser for the theory files: a small Lean-like language."
     },
     {
+      "path": "forge/falsifier_lean_check.py",
+      "name": "falsifier_lean_check",
+      "loc": 368,
+      "summary": ""
+    },
+    {
+      "path": "forge/falsifier_sim_hook.py",
+      "name": "falsifier_sim_hook",
+      "loc": 899,
+      "summary": ""
+    },
+    {
       "path": "forge/lean_check.py",
       "name": "lean_check",
       "loc": 214,
@@ -698,7 +740,7 @@
     {
       "path": "forge/mm0_edag_coanchor.py",
       "name": "mm0_edag_coanchor",
-      "loc": 1342,
+      "loc": 1358,
       "summary": "Clean-room stdlib Metamath Zero (`.mm0` + `.mmb` v1), CakeML (`cake_lpr` CNF+LPR),"
     },
     {
@@ -736,6 +778,18 @@
       "name": "units_hnf",
       "loc": 703,
       "summary": "Kennedy Integer-HNF Z^7 Dimensional Solver & Quotient UnitChart Typechecker."
+    },
+    {
+      "path": "forge/werner_holevo_cic0.py",
+      "name": "werner_holevo_cic0",
+      "loc": 941,
+      "summary": ""
+    },
+    {
+      "path": "forge/ym_cic0_cert.py",
+      "name": "ym_cic0_cert",
+      "loc": 863,
+      "summary": ""
     }
   ],
   "docs": [
@@ -749,6 +803,8 @@
     "docs/research/2026-12-21_lab_sweep_wave1_wave2_gpu_marathon_receipt.md",
     "docs/research/2026-12-21_wave3_creative_lab_sweep_receipt.md",
     "docs/research/2026-12-22_physproof_bench_arena_receipt.md",
+    "docs/research/2026-12-23_physproof_bench_wave2_receipt.md",
+    "docs/research/2026-12-23_tauceti_t1_pr_readiness_receipt.md",
     "docs/research/C3B_OPEN_ACCESS_AUDIT.md",
     "docs/research/DR-20261208-D203_wave2_physproof_forge_unified_physics.md",
     "docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md",
@@ -757,6 +813,7 @@
     "docs/research/W2_campaign_receipts.md",
     "docs/research/W3_campaign_receipts.md",
     "docs/research/engine_observatory_activation_plan.md",
+    "docs/research/forge_falsifier_receipt.md",
     "docs/research/forge_prover_swarm_receipt.md",
     "docs/research/lane1_cartpole4d_receipt.md",
     "docs/research/lane1_phase2_6d_symplectic_quantum_receipt.md",

@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed (Import Use on 29 Module Pages)
+- **Which Imports a Module Uses (`public/data/{env-manifest,dossier-*}.json`, `public/data/{graph,pci-simplex}.bin`, `public/data/rlvr-dossiers.jsonl` — 2026-12-24):** 16 module pages listed every PhysProof import as possibly unused, because the record of what these modules use was never stored. 13 more showed an older record. All 29 now show the record from a Lean export of PhysProof `db864ddc`, and none of these files has changed since. 17 module scores move by at most 0.3 points.
+
+### Fixed (Journal: A Missing Commit and Old Axiom Totals)
+- **Journal (`chronicle/milestones.json`, `public/data/chronicle.json`, `public/data/history.json` — 2026-12-24):** four entries of 23 and 24 December linked to `physproof-system` commit `81e37c9`, which is not on GitHub. They now link to `687cbd4`, the commit with the same title on `main`. The open-work card about the axioms still gave the figures from before the last six axioms were retired. It now says 61 live and 62 retired, as in `PhysProof` `4607d544`.
+- **Forge Figures (`public/data/forge-status.json` — 2026-12-24):** measured again on `physproof-forge` `6b38a03`: 275 of 275 guard mutants killed, 683 tests, 61 live axioms. The file before was from 22 December. Visitors see the new figures once the file is also in the site's storage.
+
 ### Fixed (The Six-Hour Check Notices a Certificate From a Release)
 - **`/epistemic-manifest.json` (`.github/workflows/ci.yml`, `tests/live_certificate.test.mjs` — 2026-12-24):** a release can upload its own copy of the certificate, as `v0.19.39` did. If that copy named the current commit, list of proofs and checker, the scheduled run skipped, and the copy stayed online with wrong hashes. The run now also compares the hash of the live `/meta.json`, which only the certificate of a sync has, and replaces any other copy.
 
