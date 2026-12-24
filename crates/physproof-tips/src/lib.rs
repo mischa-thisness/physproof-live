@@ -448,10 +448,10 @@ const B_TIER_META: [(&str, &str, &str, &str, u8); 5] = [
       "A concrete blueprint already exists in Lean showing how the physics equation translates into digital hardware behavior, though the final cross-repo proof is still open.", TONE_PILLAR),
     ("B2b", "Bridge Ready",
       "Formally aligned interface ready for final cross-repo wiring into physproof-system OS firmware or PhysProof-SoC RTL proofs.",
-      "Both sides of the plug fit together cleanly; only the final cross-repository proof lock remains before this theorem drives live verified hardware.", TONE_PILLAR),
-    ("B3", "Verified Silicon",
-      "Machine-checked end-to-end into physproof-system RV64GC ISA contracts, cycle-accurate Verilog RTL, and placed SKY130A silicon.",
-      "This abstract theorem is formally proven all the way down to physical microchip circuits and real transistor layouts with zero hand-waving.", TONE_LIVE),
+      "Both sides of the plug fit together cleanly; only the final cross-repository proof lock remains before this theorem applies to the hardware model.", TONE_PILLAR),
+    ("B3", "Circuit Model",
+      "Machine-checked against the physproof-system Lean models of the RV64 instruction set and the cycle-accurate circuit. Nothing is proved about the SKY130A layout.",
+      "This theorem is proved about the mathematical model of the chip\u{2019}s circuits, not about a manufactured chip.", TONE_LIVE),
 ];
 
 fn parse_e_idx(s: &[u8]) -> Option<usize> {
@@ -493,7 +493,7 @@ fn resolve_eb_cell(norm: &[u8], flags: u32) -> u32 {
             return set_dyn_str(
                 "E3 \u{00D7} B3 \u{00B7} Double-Grounded Crown",
                 "DUAL B3+E3 CROWN",
-                "Highest grounding tier: proved down to cycle-accurate PhysProof-SoC silicon RTL and SKY130A gates (B3) AND kernel-discharged against measured lab GUM witnesses (E3). Click to inspect modules below, filter #index, or isolate in #graph.\x1eThis is the gold standard of PhysProof: the same mathematical theorem is anchored to reality at both ends\u{2014}tested against real laboratory instruments above and wired straight into verified silicon transistors below.",
+                "Highest grounding tier: proved about the cycle-accurate Lean model of the PhysProof-SoC circuit (B3) AND kernel-discharged against measured lab GUM witnesses (E3). Click to inspect modules below, filter #index, or isolate in #graph.\x1eThis is the gold standard of PhysProof: the same mathematical theorem is anchored to reality at both ends\u{2014}tested against real laboratory instruments above and tied to the model of a circuit below.",
                 TONE_PURE,
             );
         }

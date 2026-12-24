@@ -1,0 +1,5 @@
+- **Constitutional Model Policy (`M#11633`, amended by `M#11687`/`M#11692` & 2026-12-22 Carbon Research / Neon-XHigh Amendment):** **Claude** works here directly, on equal footing with `Gemini Neon`: it may implement, audit, commit, and push to `origin` and `zima` without a Neon hand-off, under the same invariants, blind-audit rules, and verification gate as everyone else. For Gemini runs:
+  1. **Swarms, coding, proving and audits (`run_scope="standard"`)** MUST run on **`Gemini Neon`**, defaulting to **`Gemini Neon (XHigh)`** (`High`, `Medium`, `Low`, `Orchestrator (Neon)` also allowed).
+  2. **Research, `/deep-research` and reconnaissance (`run_scope="research"`)** may use **`Gemini Carbon`** (`High` default, `Medium`, `Low`, `Orchestrator (Carbon)`), strictly for research, exploration and planning.
+  3. **Broad all-module corpus sweeps (`run_scope="corpus_module_swarm"`, `target_module_count >= 50`)** may use **`Gemini Helium`** (`High`/`XHigh`), and nothing else may.
+  - **`Argon`**, **`Flash`** (`flash`, `flash_lite`) and **`Hydrogen`** are banned in every scope (`0` exceptions).

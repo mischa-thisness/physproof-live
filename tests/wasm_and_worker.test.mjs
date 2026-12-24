@@ -3452,7 +3452,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.ok(appCoreSrc.includes('agTestMcpBtn') && appCoreSrc.length < 135_000);
   assert.ok(telUiSrc.includes("effectiveCohort === 'bots'") && telUiSrc.includes("'TOP MCP TOOLS'"));
   assert.ok(cssSrc.includes('.ag-mcp-test-out') && cssSrc.includes('#tel-agent-radar .tel-tbl th'));
-  assert.ok(readmeSrc.includes('Connect Any AI Agent') && readmeSrc.includes('mcp.physproof.thisness.us') && readmeSrc.includes('server.json') && /\b(?:56|79|85|86|96|102|112)\b/.test(readmeSrc) && readmeSrc.includes('/lab.json'));
+  assert.ok(readmeSrc.includes('Connect Any AI Agent') && readmeSrc.includes('mcp.physproof.thisness.us') && readmeSrc.includes('server.json') && readmeSrc.includes(`drawer (\`${JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'counts.json'), 'utf8')).proofs_total}\` proofs)`) && readmeSrc.includes('/lab.json'));
   assert.ok(llmsSrc.includes('/llms-full.txt') && llmsSrc.includes('/.well-known/mcp/server.json') && llmsSrc.includes('format=sse') && llmsSrc.includes('/lab.json'));
   assert.ok(fullText.includes('Track 3 v1 E4 Raw-Data Experimental Verification Lab') && fullText.includes('RetrospectiveCanonical'));
 });

@@ -931,28 +931,33 @@ def check_trust_md_parity(repo: Path, violations: dict[str, list[str]]) -> None:
             f"vs HeadlineScopeLedger.lean {ledger_total} ({ledger_grades})"
         )
 
-    readme_p = repo / "README.md"
-    if readme_p.is_file():
-        readme_txt = readme_p.read_text(encoding="utf-8", errors="replace")
-        m_readme = README_HEADLINE_RE.search(readme_txt)
-        if not m_readme:
+    # The README used to hold the full ledger; it is now in docs/ATLAS.md. One of them has to have it,
+    # and every copy has to be right.
+    copies = []
+    for rel in ("README.md", "docs/ATLAS.md"):
+        page = repo / rel
+        if page.is_file():
+            m_page = README_HEADLINE_RE.search(page.read_text(encoding="utf-8", errors="replace"))
+            if m_page:
+                copies.append((rel, m_page))
+    if not copies and (repo / "README.md").is_file():
+        violations["readme_md_parity"].append(
+            "README.md or docs/ATLAS.md: missing parseable `Complete N-Headline Graded Scope Ledger` summary matching `HeadlineScopeLedger.lean`"
+        )
+    for rel, m_page in copies:
+        p_total = int(m_page.group(1))
+        p_grades = {
+            "whole": int(m_page.group(2)),
+            "clauses": int(m_page.group(3)),
+            "special_case": int(m_page.group(4)) if m_page.group(4) is not None else 0,
+            "conditional_on": int(m_page.group(5)),
+            "toy_model": int(m_page.group(6)),
+        }
+        if p_total != ledger_total or p_grades != ledger_grades:
             violations["readme_md_parity"].append(
-                "README.md: missing parseable `Complete N-Headline Graded Scope Ledger` summary matching `HeadlineScopeLedger.lean`"
+                f"{rel} headline parity drift: {rel} has {p_total} ({p_grades}) "
+                f"vs HeadlineScopeLedger.lean {ledger_total} ({ledger_grades})"
             )
-        else:
-            r_total = int(m_readme.group(1))
-            r_grades = {
-                "whole": int(m_readme.group(2)),
-                "clauses": int(m_readme.group(3)),
-                "special_case": int(m_readme.group(4)) if m_readme.group(4) is not None else 0,
-                "conditional_on": int(m_readme.group(5)),
-                "toy_model": int(m_readme.group(6)),
-            }
-            if r_total != ledger_total or r_grades != ledger_grades:
-                violations["readme_md_parity"].append(
-                    f"README.md headline parity drift: README.md has {r_total} ({r_grades}) "
-                    f"vs HeadlineScopeLedger.lean {ledger_total} ({ledger_grades})"
-                )
 
 
 def check_third_party_manifest(repo: Path, violations: dict[str, list[str]]) -> list[dict[str, Any]]:

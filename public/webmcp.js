@@ -108,7 +108,7 @@ export const READONLY_TOOLS = [
   },
   {
     name: 'physproof_silicon_status',
-    description: 'Return verified Silicon RTL & pure-CIC_0 CMOS0 manifest (/soc.json: kernel theorems, 17/17 hardware mutants, ECP5 PPA, 14-entry SiliconScopeLedger SOC-001..SOC-014).',
+    description: 'Return formally modelled Silicon RTL & pure-CIC_0 CMOS0 manifest (/soc.json: kernel theorems, 17/17 hardware mutants, ECP5 PPA, 14-entry SiliconScopeLedger SOC-001..SOC-014).',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true },
     async execute() {
@@ -117,7 +117,7 @@ export const READONLY_TOOLS = [
   },
   {
     name: 'physproof_os_status',
-    description: 'Return verified RISC-V rv64gc OS manifest (/lean-os.json: Stage-1/2/3 ROMs, QEMU UART outputs, security theorems).',
+    description: 'Return formally modelled RISC-V rv64gc OS manifest (/lean-os.json: Stage-1/2/3 ROMs, QEMU UART outputs, security theorems).',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true },
     async execute() {

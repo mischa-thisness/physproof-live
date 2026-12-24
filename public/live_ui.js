@@ -2676,7 +2676,7 @@ export function resolveModuleImpact(modPath, rowByPath, siliconMap, tagsByMod) {
       label: sil ? 'L6↔L2 RTL' : 'L2 SILICON',
       targetRoom: 'soc',
       view: 'soc',
-      detail: sil?.block ? `${sil.block} (${sil.theorem || 'verified RTL bridge'})` : 'PhysProof-SoC Silicon Observatory',
+      detail: sil?.block ? `${sil.block} (${sil.theorem || 'formally modelled RTL bridge'})` : 'PhysProof-SoC Silicon Observatory',
     };
   } else if (modPath.startsWith('PhysProofOS.') || modPath.startsWith('PhysProofISA.') || modPath.startsWith('LeanOS.') || modPath.startsWith('firmware/')) {
     bridge = {
@@ -3047,10 +3047,10 @@ function buildDispatchCardFragment(dp, { impact = null, onOpenMod = null, onOpen
     }
     if (dp.soc) {
       const socLbl = dp.soc !== 'soc' && dp.soc !== 'true' ? `⬡ #SOC · ${dp.soc}` : '⬡ #SOC SILICON';
-      addLink('soc', socLbl, 'Inspect verified Silicon RTL in #soc', { kind: 'soc', target: dp.soc });
+      addLink('soc', socLbl, 'Inspect formally modelled Silicon RTL in #soc', { kind: 'soc', target: dp.soc });
     }
     if (dp.os) {
-      addLink('os', '⚙ #OS RV64GC', 'Inspect verified RV64GC OS in #os', { kind: 'os', target: dp.os });
+      addLink('os', '⚙ #OS RV64GC', 'Inspect formally modelled RV64GC OS in #os', { kind: 'os', target: dp.os });
     }
     if (dp.engine) {
       addLink('engine', '⚡ #ENGINE & METAL', 'Inspect Autonomous Engine & Bare-Metal Observatory in #engine', { kind: 'engine', target: dp.engine });

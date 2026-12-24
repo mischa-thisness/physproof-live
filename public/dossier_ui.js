@@ -1712,7 +1712,7 @@ export function createDossierUi(ctx) {
     const [repoFull, layerShort, repoLic, isFirstParty] = EXT_REPOS[repo] || ['mischa-thisness/PhysProof', 'L6 THEORY', 'CC0-1.0', true];
     const repoSlug = repoFull.split('/').pop() || repoFull;
     const layerDesc = isSoc
-      ? 'PhysProof-SoC verified RTL & hardware refinement module (zero-Mathlib Lean 4)'
+      ? 'PhysProof-SoC formally modelled RTL & hardware refinement module (zero-Mathlib Lean 4)'
       : isInt
         ? 'PhysProof-System silicon-to-firmware lowering & integration proof (zero-Mathlib Lean 4)'
         : isIsa

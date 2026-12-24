@@ -1,8 +1,8 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2026-12-24T00:55:28Z",
+  "generated_at_utc": "2026-12-24T20:05:05Z",
   "sources": {
-    "references_bib_sha256": "b75e45636be5b858ad9fde609818699d4c90a4382d08bca958af911980ef0e61",
+    "references_bib_sha256": "fe259669a5b8287cbb7ee9f764d5130662b993710af3cf3d25c536c9dcb27990",
     "tag_registry_sha256": "9c8fec88a8c395ce3c5b24a4f522bac4d73d6f8444a6868c854a3051034ba4b5",
     "validation_dois_sha256": "8171bf1c420757e4c6d237e0d6d3dd5f68e1ce78ba2871e3b247aa37f03b21b2",
     "validation_doi_count": 214,
@@ -4543,11 +4543,11 @@
       "files": [
         "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean"
       ],
-      "source_sha256": "2001d8c3bc9d7cb75309ef160f07c780bf20a2457a3459a5675069a271dc1f1c",
+      "source_sha256": "bb6a47f053e5209ff0f187f144f5e3c566a6419993e6d5d6290cf7a48a61bc1e",
       "status": "verified",
       "retracted": false,
       "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
+      "checked_at_utc": "2026-12-24T20:05:05Z",
       "resolved": {
         "title": "Emergence of classical objectivity of quantum Darwinism in a photonic quantum simulator",
         "authors": [
@@ -6587,11 +6587,11 @@
         "Wolpert2024PNAS"
       ],
       "files": [],
-      "source_sha256": "0557469d40a8bd24e7355534d281da45734d4cfb261be36bc0a4b0579dd5df7f",
+      "source_sha256": "eda8dc9fcb9aa095f7a7163723103211d950e389f0fd90a4c5b113532197c9c3",
       "status": "verified",
       "retracted": false,
       "provider": "crossref",
-      "checked_at_utc": "2026-12-16T21:23:30Z",
+      "checked_at_utc": "2026-12-24T20:05:05Z",
       "resolved": {
         "title": "Is stochastic thermodynamics the key to understanding the energy costs of computation?",
         "authors": [
@@ -12718,11 +12718,11 @@
       "files": [
         "PhysProof/Validation/ParticlePhysics/PauliExclusionTest.lean"
       ],
-      "source_sha256": "2639835d1a56fe4c4741984910952380854573641ea95b1711293ad14d85c46e",
+      "source_sha256": "7865363f624aefe556267083a1dadceedde809f1968425467271cd8cae04a983",
       "status": "verified",
       "retracted": false,
       "provider": "crossref",
-      "checked_at_utc": "2026-12-07T04:12:49Z",
+      "checked_at_utc": "2026-12-24T20:05:05Z",
       "resolved": {
         "title": "Testing the Pauli Exclusion Principle with the VIP-2 Experiment",
         "authors": [

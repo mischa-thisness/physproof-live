@@ -1539,7 +1539,7 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
     btn.setAttribute('aria-pressed', m.id === 0 ? 'true' : 'false');
     leanMod(btn, m.module || 'PhysProofSoC.CmosMutants0', m.theorem || '');
     const mTech = `${m.failure_mode || ''} Lattice outcome: ${m.lattice || '—'}. Lean theorem: ${m.theorem || m.module || '—'}.`;
-    const mInt = MUTANT_INTUITION[m.id] || 'Injects a real silicon hardware defect into the live ui.wasm CMOS model so you can verify our pure CIC_0 proofs catch it.';
+    const mInt = MUTANT_INTUITION[m.id] || 'Injects a hardware defect into the live ui.wasm CMOS model so you can verify our pure CIC_0 proofs catch it.';
     dynTip(btn, m.name || m.code, `${m.code} · ${m.lattice || 'CMOS0'}`, mapTipTone(m.tone), mTech, mInt);
     const top = domEl('div', 'si-kill-top');
     top.append(domEl('span', 'si-kill-code', m.code), domEl('span', 'si-kill-led'));
@@ -2063,7 +2063,7 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
       'is-gold',
       'SOC-007 · EXTERNAL RTL-TO-GATE SYNTHESIS',
       'Yosys Gate Netlist Bridge',
-      `Maps verified RTL-IR transitions (64-bit SOC-001 Vault Gate ≈ ${fig(doc.kpis?.vault_64_fj, fixed(1))} fJ) to SKY130 standard cells. Yosys synthesis itself sits at the explicit SOC-007 verification boundary.`,
+      `Maps formally modelled RTL-IR transitions (64-bit SOC-001 Vault Gate ≈ ${fig(doc.kpis?.vault_64_fj, fixed(1))} fJ) to SKY130 standard cells. Yosys synthesis itself sits at the explicit SOC-007 verification boundary.`,
       'lab.silicon.tcb_soc007',
       'PhysProofSoC.RtlIr',
     ],

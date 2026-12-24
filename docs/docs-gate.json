@@ -1,0 +1,111 @@
+{
+  "prose": [
+    "README.md",
+    "AGENTS.md",
+    "TRUST.md",
+    "CITATION.cff",
+    "NOTICE.md",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    "docs/README.md",
+    "public/llms.txt",
+    "public/agent-prompt.txt",
+    "server.json"
+  ],
+  "facts": [
+    {
+      "name": "version",
+      "command": "python3 -c \"import json; print(json.load(open('public/data/counts.json'))['version'])\"",
+      "patterns": [
+        "(?m)^version: \"(\\d+\\.\\d+\\.\\d+)\"$",
+        "\\(`v(\\d+\\.\\d+\\.\\d+)`"
+      ]
+    },
+    {
+      "name": "browser_proofs",
+      "command": "python3 -c \"import json; print(json.load(open('public/data/counts.json'))['proofs_total'])\"",
+      "patterns": [
+        "`(\\d{3})` proofs"
+      ]
+    },
+    {
+      "name": "browser_proofs_physproof",
+      "command": "python3 -c \"import json; print(json.load(open('public/data/counts.json'))['proofs_physproof'])\"",
+      "patterns": [
+        "`(\\d+)` `PhysProof` \\+"
+      ]
+    },
+    {
+      "name": "browser_proofs_system",
+      "command": "python3 -c \"import json; print(json.load(open('public/data/counts.json'))['proofs_system'])\"",
+      "patterns": [
+        "\\+ `(\\d+)` `physproof-system`"
+      ]
+    },
+    {
+      "name": "mcp_tools",
+      "command": "python3 -c \"import json; print(json.load(open('public/data/counts.json'))['mcp_tools'])\"",
+      "patterns": [
+        "\\b(\\d+) read-only tools"
+      ]
+    },
+    {
+      "name": "indexed_documents",
+      "command": "python3 -c \"import json; print(json.load(open('public/data/counts.json'))['docs_indexed'])\"",
+      "patterns": [
+        "`(\\d+)` indexed docs"
+      ]
+    },
+    {
+      "name": "glossary_terms",
+      "command": "python3 -c \"import json; print(json.load(open('public/data/counts.json'))['glossary_terms'])\"",
+      "patterns": [
+        "`(\\d+)` glossary terms"
+      ]
+    },
+    {
+      "name": "locked_citations",
+      "command": "python3 -c \"import json; print(json.load(open('public/data/counts.json'))['citations'])\"",
+      "patterns": [
+        "`(\\d+)` locked citations"
+      ]
+    }
+  ],
+  "mutants": [
+    {
+      "name": "an old number of browser proofs",
+      "check": "facts",
+      "file": "README.md",
+      "find": "`VERIFY KERNEL` drawer (`{{browser_proofs}}` proofs)",
+      "replace": "`VERIFY KERNEL` drawer (`135` proofs)"
+    },
+    {
+      "name": "an old version in the citation file",
+      "check": "facts",
+      "file": "CITATION.cff",
+      "find": "version: \"{{version}}\"",
+      "replace": "version: \"0.18.0\""
+    },
+    {
+      "name": "a model that becomes a verified chip",
+      "check": "claims",
+      "file": "public/llms.txt",
+      "find": "Formally Modelled Silicon RTL",
+      "replace": "Verified Silicon RTL"
+    },
+    {
+      "name": "a softened warning",
+      "check": "shared",
+      "file": "README.md",
+      "find": "It has not been fabricated",
+      "replace": "It is ready to be fabricated"
+    },
+    {
+      "name": "a link to a missing licence",
+      "check": "links",
+      "file": "NOTICE.md",
+      "find": "(public/licenses/OFL-1.1-juliamono.txt)",
+      "replace": "(public/licenses/OFL.txt)"
+    }
+  ]
+}

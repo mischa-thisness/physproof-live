@@ -605,6 +605,15 @@ def run(root: pathlib.Path, do_write: bool) -> int:
         findings,
     )
 
+    # 8b. CITATION.cff
+    apply_regex_rules(
+        root,
+        "CITATION.cff",
+        [(r'(?m)^version: "\d+\.\d+\.\d+"$', f'version: "{t["version"]}"')],
+        do_write,
+        findings,
+    )
+
     # 9. public/glossary_data.js
     apply_regex_rules(
         root,
