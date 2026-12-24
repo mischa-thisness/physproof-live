@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed (The Certificate Counts Only Checked Versions)
+- **A Replaced Proof File No Longer Counts as Checked (`scripts/check_proofs.mjs`, `public/data/proof-checks.json`, `scripts/extract_physproof.py`, `.github/workflows/ci.yml`, `src/worker.ts` — 2026-12-23):**
+  - The certificate had three typed-in counts. If a proof file was replaced, they stayed the same, although `con-ron` and `con-leche` had never seen the new version. On 2026-12-23 this was true of `33` files, until a run by hand showed that both accept the new versions too.
+  - `public/data/proof-checks.json` now records the hash of each file and which checker accepted it. All three accept the current version of all `141` files.
+  - Every sync downloads the proof files and compares their hashes with the record. It runs `nanoda_lib` itself on a version it does not know. For `con-ron` and `con-leche`, which need Lean, such a file counts as `not_checked`, a new figure in the certificate.
+  - `npm run check:proofs` runs all three checkers on the files without a result, also before a new file goes online. The count rises again with the next sync, and the check every six hours starts one if the record on `main` is newer than the certificate.
+  - A result also stops counting if the list names another theorem for the file, or if `kernel.wasm` is another build.
+  - A sync gets the stored files with its token. Without it, the site may answer from its cache with a copy that is up to an hour old.
+  - The option `--arena-report` is gone, and so are the run times in the certificate. The totals were from a run on 2026-12-22, although proofs had been added since.
+  - The sync job may take `20` minutes instead of `15`. The slowest of the last `25` took over `12`, and the check adds up to about one.
+- **The Panel Says What Is Not Checked Yet (`public/noetheron_ui.js` — 2026-12-23):** if a checker has not seen some files in their current version, `#verify` and `#soc` show, for example, `con-ron (106/136, 30 not checked yet)`. Without that, it would look as if it had refused them.
+- **Tests (`tests/proof_checks.test.mjs`, `tests/live_certificate.test.mjs`, `tests/single_source_counts.test.mjs`, `tests/status_scripts.test.mjs`, `tests/noetheron_wasm.test.mjs`, `tests/ui_bugs.test.mjs` — 2026-12-23):**
+  - The new script runs against the real Worker, with stand-ins for `con-ron` and `con-leche`: files that are replaced, missing, refused or damaged, and new versions of the checkers.
+  - The test of the sync job replaces a file and expects one accepted proof less for the two checkers that have not seen it.
+  - A count raised by hand fails, because the counts have to match the record.
+
 ### Added (`v0.19.39` — ForgeFalsifier: 5 Zero-Shortcut Pure-`CIC_0` Disproof Closures, `141/141` 5-Kernel Quorum & `#journal` Milestone)
 - **New Asset Version (`package.json`, `server.json`, `src/worker.ts`, `src/agent_interop.ts` — 2026-12-23):** Bumped `ASSET_REV` `0.19.38 → 0.19.39` (`/__edge_root_v172 → /__edge_root_v173`) so returning visitors load updated `counts_generated.js`, `docs_data.js`, and `tips.wasm` together.
 - **5 Zero-Shortcut Pure-`CIC_0` Conjecture Disproof Closures (`136 → 141`, `95` `PhysProof` + `46` `system`, `70` zero-axiom), Tamper `.bdag`, Receipt Index & Signed `#journal` Milestone (`public/data/{falsifier_*_cic0.*,proofs.json,epistemic_manifest.json,chronicle.json}`, `public/docs_data.js`, `chronicle/milestones.json`, `tests/forge_falsifier.test.mjs` — 2026-12-23):**

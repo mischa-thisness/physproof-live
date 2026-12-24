@@ -23,6 +23,7 @@
     "test:serial": "node --test --test-timeout=180000 --test-concurrency=1 tests/trust_proxy_docs_glossary.test.mjs tests/ui_bugs.test.mjs tests/speed_legibility.test.mjs",
     "check:privacy": "python scripts/privacy_scan.py",
     "sync:copy": "python scripts/sync_copy_counts.py --write",
+    "check:proofs": "node scripts/check_proofs.mjs",
     "check:dossiers": "python scripts/verify_dossiers.py --skip-hygiene",
     "check:sync": "python scripts/presync_check.py",
     "check:predeploy": "node scripts/predeploy_check.mjs",

@@ -118,6 +118,14 @@ test('certificate panel: every figure comes from the certificate, or none is sho
     assert.equal(summarizeManifest(partial), null, `no built-in number stands in for a missing ${at.join('.')}`);
   }
 
+  // If a checker accepted fewer files than there are, the panel has to say how many of them it just has not checked yet.
+  const behind = structuredClone(certificate);
+  const conRon = behind.predicate.epistemic.arena_quorum.con_ron_verified;
+  Object.assign(conRon, { pass: conRon.total - 5, declined: 2, not_checked: 3 });
+  assert.equal(summarizeManifest(behind).conRonUnchecked, 3);
+  delete conRon.not_checked;
+  assert.equal(summarizeManifest(behind), null, 'it does not guess that number');
+
   // A count that is really 0 is shown as 0.
   const empty = structuredClone(certificate);
   Object.assign(empty.predicate.noetheron_epistemology.justification_logic.justification_logic, { claims: [], defeaters: [] });

@@ -85,7 +85,7 @@ jobs:
        (github.event_name == 'workflow_dispatch' && inputs.sync_corpus == true))
       && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Check live corpus SHA drift (fast-skip scheduled runs when already synced)
         id: drift
@@ -102,7 +102,11 @@ jobs:
           # /vendor.bin can lack its Mathlib and TauCeti areas while the commit matches, so count those two as well.
           LIVE_LIBS=$(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/vendor.bin?nocache=1" | LC_ALL=C grep -aoE 'lake/(Mathlib|TauCeti)' | sort -u | wc -l || true)
           # /epistemic-manifest.json names a commit and has the hashes of /proofs.json and of the proof checker. Both files can change without a new commit, so compare all three.
-          LIVE_CERT=$(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/epistemic-manifest.json?nocache=1" | python3 -c "import json,sys; c=json.load(sys.stdin); p=c['predicate']; print(p['buildDefinition']['externalParameters']['physproof_sha'], p['epistemic']['closures']['proofs_json_sha256'], *[s['digest']['sha256'] for s in c['subject'] if s['name'].endswith('/kernel.wasm')])" 2>/dev/null || true)
+          read -r CERT_COMMIT LIVE_CERT < <(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/epistemic-manifest.json?nocache=1" | python3 -c "import json,sys; c=json.load(sys.stdin); p=c['predicate']; shas=p['buildDefinition']['externalParameters']; print(shas['live_sha'], shas['physproof_sha'], p['epistemic']['closures']['proofs_json_sha256'], *[s['digest']['sha256'] for s in c['subject'] if s['name'].endswith('/kernel.wasm')])" 2>/dev/null) || true
+          # Its counts of accepted proofs come from public/data/proof-checks.json, so that file must not have changed since the commit it was made from.
+          RECORDS="https://raw.githubusercontent.com/mischa-thisness/physproof-live"
+          curl -fsSL "$RECORDS/main/public/data/proof-checks.json" -o "$RUNNER_TEMP/proof-checks.json" || true
+          LIVE_CHECKS=$(curl -fsSL "$RECORDS/$CERT_COMMIT/public/data/proof-checks.json" 2>/dev/null | cmp -s - "$RUNNER_TEMP/proof-checks.json" && echo current || echo behind)
           LIVE_PROOFS=$(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/proofs.json?nocache=1" | sha256sum | cut -d' ' -f1 || true)
           LIVE_CHECKER=$(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/kernel.wasm?nocache=1" | sha256sum | cut -d' ' -f1 || true)
           # These two can be older than /meta.json as well, after an upload by hand or a sync that stopped halfway.
@@ -112,9 +116,9 @@ jobs:
           LIVE_CITATIONS=$(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/citation-lock.json?nocache=1" 2>/dev/null | cmp -s - "$RUNNER_TEMP/citation_lock.json" && echo current || echo behind)
           echo "PhysProof HEAD: ${REMOTE_SHA:-unknown} | Live /meta.json: ${LIVE_SHA:-unknown} | Live library areas: ${LIVE_LIBS}/2"
           echo "Live /epistemic-manifest.json: ${LIVE_CERT:-unknown} | Live /proofs.json: $LIVE_PROOFS | Live /kernel.wasm: $LIVE_CHECKER"
-          echo "Live /grad-frontier.json: ${LIVE_GRAD:-unknown} | Live /citation-lock.json: $LIVE_CITATIONS"
+          echo "Live /grad-frontier.json: ${LIVE_GRAD:-unknown} | Live /citation-lock.json: $LIVE_CITATIONS | Counts of accepted proofs: $LIVE_CHECKS"
           if [ -n "$REMOTE_SHA" ] && [ "$REMOTE_SHA" = "$LIVE_SHA" ] && [ "$LIVE_LIBS" = "2" ] && [ "$LIVE_CERT" = "$REMOTE_SHA $LIVE_PROOFS $LIVE_CHECKER" ] \
-            && [ "$LIVE_GRAD" = "$REMOTE_SHA" ] && [ "$LIVE_CITATIONS" = "current" ]; then
+            && [ "$LIVE_GRAD" = "$REMOTE_SHA" ] && [ "$LIVE_CITATIONS" = "current" ] && [ "$LIVE_CHECKS" = "current" ]; then
             echo "Live corpus already matches PhysProof HEAD — skipping scheduled sync."
             echo "needs_sync=false" >> "$GITHUB_OUTPUT"
           else
@@ -207,6 +211,14 @@ jobs:
             curl -fsSL -A "physproof-live-ci/1.0" -H "Authorization: Bearer $SYNC_TOKEN" "$SYNC_URL/proofs.json?nocache=1" -o _fresh/live-proofs.json
           fi
 
+      - name: Check the proof files online, so that the certificate only counts versions that were checked
+        if: steps.drift.outputs.needs_sync == 'true'
+        env:
+          SYNC_TOKEN: ${{ secrets.PHYSPROOF_SYNC_TOKEN }}
+          SYNC_URL: ${{ vars.PHYSPROOF_SYNC_URL }}
+        run: |
+          node scripts/check_proofs.mjs --sync _fresh
+
       - name: Fetch the Mathlib and TauCeti files listed in vendor.bin
         if: steps.drift.outputs.needs_sync == 'true'
         # Without them the extractor writes no vendor.bin, so the list already live stays up and the rest still publishes.
@@ -222,7 +234,7 @@ jobs:
           if [ -s "_fresh/live-history.json" ]; then
             HIST_ARGS="--existing-history _fresh/live-history.json"
           fi
-          python scripts/extract_physproof.py --physproof-dir _physproof_src --system-dir _physproof_system_src --forge-dir _physproof_forge_src --lake-packages _lake_src --out-dir _fresh --env-manifest-raw public/data/env-manifest.json --build-profile public/data/build-profile.json --live-proofs _fresh/live-proofs.json $HIST_ARGS
+          python scripts/extract_physproof.py --physproof-dir _physproof_src --system-dir _physproof_system_src --forge-dir _physproof_forge_src --lake-packages _lake_src --out-dir _fresh --env-manifest-raw public/data/env-manifest.json --build-profile public/data/build-profile.json --live-proofs _fresh/live-proofs.json --proof-checks _fresh/proof-checks.json $HIST_ARGS
 
       - name: Verify 14-Gate Dossier, Citation Lockfile & 4-Pair E3 Calibration (100% offline)
         if: steps.drift.outputs.needs_sync == 'true'

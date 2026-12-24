@@ -42,13 +42,18 @@ test('Package 4: public/data/counts.json and public/counts_generated.js match li
 
 test('Each of the three proof checkers has accepted every published proof', () => {
   const read = (file) => JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data', file), 'utf8'));
-  const published = read('proofs.json').proofs.length;
-  const { arena_quorum } = read('epistemic_manifest.json').predicate.epistemic;
+  const { proofs } = read('proofs.json');
+  const { checkers, files } = read('proof-checks.json');
+  const certificate = read('epistemic_manifest.json');
+  const kernel = certificate.subject.find(({ name }) => name === 'physproof-live:public/kernel.wasm').digest.sha256;
+  assert.equal(checkers.nanoda_lib_hardened, `kernel.wasm sha256:${kernel}`,
+    'public/data/proof-checks.json is about another build of kernel.wasm than the certificate. Run `npm run check:proofs`.');
   for (const checker of ['nanoda_lib_hardened', 'con_ron_verified', 'con_leche_verified']) {
-    const { pass, total } = arena_quorum[checker];
-    assert.deepEqual({ pass, total }, { pass: published, total: published },
-      `${checker} accepted ${pass} of ${total} proofs, but ${published} are published. Run it on all of them and record the result with ` +
-      'extract_physproof.py --arena-report. If it does not accept one, README.md, public/agent-prompt.txt and src/agent_interop.ts must stop saying that it accepts all.');
+    const open = proofs.filter(({ key, decl }) => files[key]?.decl !== decl || files[key][checker] !== 'pass').map(({ key }) => key);
+    assert.deepEqual(open, [], `public/data/proof-checks.json does not say that ${checker} accepted these proofs. Run \`npm run check:proofs -- KEY.ndjson.gz\` ` +
+      'on them. If a checker does not accept one, README.md, public/agent-prompt.txt and src/agent_interop.ts must stop saying that it accepts all.');
+    const { pass, total } = certificate.predicate.epistemic.arena_quorum[checker];
+    assert.deepEqual({ pass, total }, { pass: proofs.length, total: proofs.length }, `the certificate is older than the results of ${checker}. Write it again with scripts/extract_physproof.py.`);
   }
 });
 

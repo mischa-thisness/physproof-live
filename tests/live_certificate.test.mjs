@@ -9,6 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { promisify } from 'node:util';
+import zlib from 'node:zlib';
 
 import { SYNC_TOKEN, serveSite } from './helpers/worker.mjs';
 
@@ -71,30 +72,40 @@ test('A sync brings the live certificate, /grad-frontier.json and /citation-lock
     head[repo] = git(dir, 'rev-parse', 'HEAD');
   }
 
-  // GitHub's answers: the newest PhysProof commit, and the files of that commit. Every other request goes to the site.
-  const github = path.join(tmp, 'github');
-  fs.mkdirSync(path.join(github, 'mischa-thisness', 'PhysProof'), { recursive: true });
-  fs.symlinkSync(dirs.physproof, path.join(github, 'mischa-thisness', 'PhysProof', head.PhysProof));
+  // GitHub's answers: the newest PhysProof commit, the files of that commit, and the results of the proof checks, both on
+  // main and in the commit that is checked out. Every other request goes to the site.
+  const github = path.join(tmp, 'github', 'mischa-thisness');
+  const checksOnMain = path.join(github, 'physproof-live', 'main', 'public', 'data', 'proof-checks.json');
+  for (const dir of [path.join(github, 'PhysProof'), path.dirname(checksOnMain)]) fs.mkdirSync(dir, { recursive: true });
+  fs.symlinkSync(dirs.physproof, path.join(github, 'PhysProof', head.PhysProof));
+  fs.symlinkSync(ROOT, path.join(github, 'physproof-live', git(ROOT, 'rev-parse', 'HEAD')));
+  fs.copyFileSync(path.join(ROOT, 'public', 'data', 'proof-checks.json'), checksOnMain);
   fs.mkdirSync(path.join(tmp, 'bin'));
   fs.writeFileSync(path.join(tmp, 'bin', 'curl'), `#!/bin/sh
 case "$*" in *api.github.com*) echo '{"sha":"${head.PhysProof}"}'; exit;; esac
 PATH="\${PATH#*:}"
 for arg; do
   shift
-  case "$arg" in https://raw.githubusercontent.com/*) arg="file://${github}/\${arg#https://*/}";; esac
+  case "$arg" in https://raw.githubusercontent.com/*) arg="file://${path.dirname(github)}/\${arg#https://*/}";; esac
   set -- "$@" "$arg"
 done
 exec curl "$@"
 `, { mode: 0o755 });
 
-  // The site's list is stored apart from the repository's, so the two can differ, for example in the file sizes.
+  // The site's list is stored apart from the repository's, so the two can differ, for example in the file sizes. Here it
+  // has the proofs whose files are in the repository.
   const list = readJson(ROOT, 'public', 'data', 'proofs.json');
+  const fileOf = ({ key }) => path.join(ROOT, 'public', 'data', `${key}.ndjson.gz`);
+  list.proofs = list.proofs.filter((proof) => fs.existsSync(fileOf(proof)));
+  const online = list.proofs.length;
+  assert.ok(online > 1);
   for (const proof of list.proofs) proof.gz_bytes += 1;
   const lost = new Set(); // uploads of these keys are accepted but never stored
   class Storage extends Map {
     set(key, content) { return lost.has(key) ? this : super.set(key, content); }
   }
   const storage = new Storage([['head/vendor.bin', 'lake/Mathlib lake/TauCeti'], ['proofs/manifest.json', JSON.stringify(list)]]);
+  for (const proof of list.proofs) storage.set(`proofs/${proof.key}.ndjson.gz`, fs.readFileSync(fileOf(proof)));
   const site = await serveSite(t, storage);
   const liveText = async (file) => (await fetch(`${site}/${file}`)).text();
   const live = async (file) => JSON.parse(await liveText(file));
@@ -102,7 +113,7 @@ exec curl "$@"
   Object.assign(env, { PATH: `${path.join(tmp, 'bin')}:${env.PATH}`, SYNC_URL: site, SYNC_TOKEN, EV_NAME: 'schedule', GITHUB_OUTPUT: output, RUNNER_TEMP: tmp });
   const run = (name) => promisify(execFile)('bash', ['-e', '-c', script(name)], { cwd: tmp, env });
   const sync = async () => {
-    for (const step of ['Fetch existing live', 'Extract fresh', 'Publish verified _fresh corpus artifacts']) await run(step);
+    for (const step of ['Fetch existing live', 'Check the proof files online', 'Extract fresh', 'Publish verified _fresh corpus artifacts']) await run(step);
     return live('epistemic-manifest.json');
   };
   const scheduledRun = async () => {
@@ -111,8 +122,12 @@ exec curl "$@"
     return fs.readFileSync(output, 'utf8').trim();
   };
 
+  /** How many proofs each of the three checkers accepted, of how many, and how many it has not checked. */
+  const resultsIn = (cert) => Object.values(cert.predicate.epistemic.arena_quorum).map(({ pass, total, not_checked }) => [pass, total, not_checked]);
+
   let cert = await sync();
   assertComplete(cert);
+  assert.deepEqual(resultsIn(cert), Array(3).fill([online, online, 0]));
   const { physproof_sha, system_sha, forge_sha } = commitsOf(cert);
   assert.deepEqual({ PhysProof: physproof_sha, 'physproof-system': system_sha, 'physproof-forge': forge_sha }, head);
   assert.equal(physproof_sha, (await live('meta.json')).head_sha);
@@ -144,10 +159,20 @@ exec curl "$@"
     assert.equal(await scheduledRun(), 'needs_sync=true', 'the certificate is about the previous list');
     await assert.rejects(run('Publish verified _fresh corpus artifacts'), ({ stdout }) => /^::error title=publish::Live .* was replaced/m.test(stdout), 'a sync that leaves them apart must say so and fail');
   }
+  // The new proof has no file yet. Another file was replaced, and only nanoda_lib can check it in a sync.
+  const replaced = `proofs/${list.proofs[0].key}.ndjson.gz`;
+  storage.set(replaced, zlib.gzipSync(zlib.gunzipSync(storage.get(replaced)), { level: 1 }));
   cert = await sync();
+  assert.deepEqual(resultsIn(cert), [[online, online + 1, 1], [online - 1, online + 1, 2], [online - 1, online + 1, 2]]);
   const { total, proofs_json_sha256 } = cert.predicate.epistemic.closures;
   assert.deepEqual({ total, proofs_json_sha256 }, { total: longer.length, proofs_json_sha256: sha256(await liveText('proofs.json')) });
   assert.equal(await scheduledRun(), 'needs_sync=false', 'the next sync certified the new list');
+
+  // Someone ran the other two on the new file and pushed the results, which can raise the counts.
+  const checks = fs.readFileSync(checksOnMain);
+  fs.appendFileSync(checksOnMain, '\n');
+  assert.equal(await scheduledRun(), 'needs_sync=true', 'the certificate counts older results');
+  fs.writeFileSync(checksOnMain, checks);
 
   // A site release brings a new checker, so the certificate names the previous one.
   const other = structuredClone(cert);

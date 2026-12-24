@@ -419,11 +419,11 @@ test('certificate panel in Chrome: #verify and #soc show the live certificate, a
     await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/#${view}` });
     return panelIn(view);
   };
-  /** Gives each checker another result and returns what the panel has to say then. */
+  /** Gives each checker another result and returns what the panel has to say then: one has not checked 7 files yet, one refused 9. */
   const setResults = (n) => {
-    const results = { nanoda_lib_hardened: [n, n], con_ron_verified: [n - 1, n], con_leche_verified: [n - 3, n - 2] };
-    for (const [checker, [pass, total]] of Object.entries(results)) certificate.predicate.epistemic.arena_quorum[checker] = { pass, total };
-    return `nanoda_lib 0.4.33 (${n}/${n}) + con-ron (${n - 1}/${n}) + con-leche (${n - 3}/${n - 2})`;
+    const results = { nanoda_lib_hardened: [n, n, 0], con_ron_verified: [n - 7, n, 7], con_leche_verified: [n - 11, n - 2, 0] };
+    for (const [checker, [pass, total, not_checked]] of Object.entries(results)) certificate.predicate.epistemic.arena_quorum[checker] = { pass, total, not_checked };
+    return `nanoda_lib 0.4.33 (${n}/${n}) + con-ron (${n - 7}/${n}, 7 not checked yet) + con-leche (${n - 11}/${n - 2})`;
   };
 
   // #verify also names the results in the title, because its panel is closed at first.
@@ -857,7 +857,7 @@ const VERDICT = /✓| \| (KERNEL )?(PASS|VERIFIED|PROVED|KILLED|SHIELDED|CERTIFI
 const isTelling = (n) => String(n).replace(/\D/g, '').replace(/^0+|0+$/g, '').length > 3 && !(n >= 1900 && n < 2100) && !Number.isInteger(Math.log2(n));
 
 test('every view in Chrome: figures come from its files, a missing one is a dash, and a file that failed is asked for again', { concurrency: 3 }, async (t) => {
-  // In the sync job this would only repeat the run on the push, for about one of its 15 minutes.
+  // In the sync job this would only repeat the run on the push, for about one of its 20 minutes.
   if (process.env.PHYSPROOF_DATA_DIR) {
     t.skip('The sync job brings only new data, and this test reads the released files');
     return;

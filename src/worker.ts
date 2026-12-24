@@ -2002,6 +2002,7 @@ async function handleProofBlob(
   const safe = key.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
   if (!safe) return readonlyJsonResponse({ error: 'invalid_proof_key' }, 400);
   const url = new URL(request.url);
+  const bypass = url.searchParams.has('nocache') && (await isAuthorizedSyncBypass(request, env));
   return withEdgeCache(`${url.origin}/proof-${safe}.ndjson.gz`, request, ctx, async () => {
     const obj = await env.CORPUS_R2.get(`proofs/${safe}.ndjson.gz`);
     if (!obj) return readonlyJsonResponse({ error: 'proof_not_found' }, 404);
@@ -2015,7 +2016,7 @@ async function handleProofBlob(
         ...READONLY_AGENT_HEADERS,
       },
     });
-  });
+  }, bypass);
 }
 
 async function handleLeanOsManifest(

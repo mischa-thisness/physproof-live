@@ -1,0 +1,997 @@
+{
+  "schema": "ppl-proof-checks-v1",
+  "checkers": {
+    "nanoda_lib_hardened": "kernel.wasm sha256:505a6c82b7a9a22762e86f75ed561824d56ef31b9410b6b58aff463f4c67ea53",
+    "con_ron_verified": "leanprover/lean4:v4.37.0",
+    "con_leche_verified": "leanprover/lean4:v4.37.0"
+  },
+  "files": {
+    "acrobot_hybrid4d_crown_e4": {
+      "decl": "PhysProof.NeuralControl.KernelReplay.AcrobotHybrid4DCert.acrobot_hybrid4d_crown_e4_certificate",
+      "gz_sha256": "3ab30852342cfca5ba97acc2d89d49e28d5e2e80b0120190454e4378016b0d56",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "alpha_crown_beats_chord": {
+      "decl": "PhysProof.NeuralControl.KernelReplay.alpha_zero_slope_beats_symmetric_chord_lower",
+      "gz_sha256": "108db0779e17873e04bf988b2d2c97d610dbf699815a2d466a7560f251d5cb65",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "alpha_crown_wide_secant_ctrl": {
+      "decl": "PhysProof.NeuralControl.KernelReplay.alpha_wide_interval_upper_sound_regression",
+      "gz_sha256": "c9a8cc1e83e354fa22b722803ec8b1aa9338a02182ef66989bbab32631e6ce38",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "alpha_recoil_tabletop_e4": {
+      "decl": "PhysProof.Validation.RawData.AlphaRecoilTabletopCert.alpha_recoil_tabletop_e4_certificate",
+      "gz_sha256": "d3378066fbfab50344aa460c011149aa63efe8a98e72d7c4045c965f2ac72821",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "bkt_bishop_reppy_consistent": {
+      "decl": "PhysProof.bkt_bishop_reppy_universal_jump_consistent",
+      "gz_sha256": "685d29ba4cb45c9a9a4e01df1092693b4aacfb661f44eaa4558dbf32e19b0a69",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "bkt_essential_singularity": {
+      "decl": "PhysProof.Physics.CondensedMatter.BKTUniversalJump.bkt_essential_singularity_superalgebraic",
+      "gz_sha256": "9ba2135f73c272a218ada44c9598eaf1c4caeb0520ee46a421dc40d1555b3ad9",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "bkt_rg_hyperbola": {
+      "decl": "PhysProof.Physics.CondensedMatter.BKTUniversalJump.kt_rg_hyperbola_invariant",
+      "gz_sha256": "2eb18468da38590c0f3eba4df2673440df263d6a13e957d5705a5495cb716603",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "bkt_superfluid_nontrivial": {
+      "decl": "PhysProof.Physics.CondensedMatter.BKTUniversalJump.ktSuperfluid_solves_rg_nontrivial",
+      "gz_sha256": "69bf2ad9483121131fa956ae66fea3de57a0e83304b80116df2a409153101d64",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "c2_lvk_kerr_area_e35": {
+      "decl": "PhysProof.Validation.RawData.LvkKerrAreaCert.c2_lvk_kerr_area_e35_certificate",
+      "gz_sha256": "f3202ca043a6b6328f65745c52d8909d40fc9c9c35733e42cf44d47694290da7",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "c3a_cms_bg_free_e4": {
+      "decl": "PhysProof.Validation.RawData.CmsDimuonBMinusLCert.c3a_cms_dimuon_bg_free_e4_certificate",
+      "gz_sha256": "c573659c2aaa60247251fc7643915d8848d3337df9bbd5382ca1e6bab9ed93e2",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "c3a_cms_drell_yan_e35": {
+      "decl": "PhysProof.Validation.RawData.CmsDimuonBMinusLCert.c3a_cms_dimuon_drell_yan_e35_certificate",
+      "gz_sha256": "5c64d0684e606e9d1b3d9071abb19e3a1ea05c315504818b3be9ce68cbf9e92d",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "c4_cosmology_ldlt_e35": {
+      "decl": "PhysProof.Validation.RawData.CosmologyLDLCert.c4_cosmology_ldlt_e35_certificate",
+      "gz_sha256": "2c8f3bb9427a5a4fc8a6537aa1521b8805e8e9e26dfabef7b7f5cdb973dfdcb2",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "c5_qpu_dual_sdp_e35": {
+      "decl": "PhysProof.Validation.RawData.QpuShotCert.c5_qpu_dual_sdp_e35_certificate",
+      "gz_sha256": "72ce9bc6b5ba12798c8e6207848cbeefbd236ba4f563eb06d30c32d95a5cb23b",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "cartpole4d_crown_e4": {
+      "decl": "PhysProof.NeuralControl.KernelReplay.CartPole4DCert.cartpole4d_crown_e4_certificate",
+      "gz_sha256": "661e22eb29572374248dc7050411d2800b509177337d8ddab80b4193412283ec",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "cell_probe_cic0": {
+      "decl": "PhysProof.Complexity.CellProbeCleanRoom0.cellProbe0_cleanState_certificate",
+      "gz_sha256": "291460638ad3f48ef8832137eff6cf1d0d3b9eb2aaf143505604d5ac18115462",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "cmos0_all_six_mutants": {
+      "decl": "PhysProofSoC.CmosMutants0.all_six_cmos_mutants_killed",
+      "gz_sha256": "bd322c1b4e8b6dcccac9e85dac8a294da83dee7bbf0b6e127ee29c3320419188",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "cmos0_buridan_no_go": {
+      "decl": "PhysProofSoC.Cmos0.buridan_metastable_no_go",
+      "gz_sha256": "a42adc41ff5d053b7cf0a329d25426539bbb0d913cff50fd7b6baa7d481bc78f",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "cmos0_landauer_sky130": {
+      "decl": "PhysProofSoC.Cmos0.cmos0_landauer_slice_sky130_300k",
+      "gz_sha256": "c82a215ebba66d3dcf406541177c1b461aa293278cb90a1b1c8ce67b0dda2904",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "cmos0_pmp_lock_byte": {
+      "decl": "PhysProofSoC.Cmos0.cmos0_pmp_lock_byte_immutable",
+      "gz_sha256": "72f81416bf772983f790493e81d87b46715c6d08d071770525ec15aec83d5ceb",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "cmos0_soc014_bundle": {
+      "decl": "PhysProofSoC.CmosMutants0.soc014_cmos0_headline_bundle",
+      "gz_sha256": "4811efcf9dcaacab7a46d7cc47dd79cf1b6ca1f90109ba44d7981c675c065ed9",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "cmos0_vault_gate": {
+      "decl": "PhysProofSoC.Cmos0.cmos0_vault_gate_blocks_non_mmode",
+      "gz_sha256": "baeed5a5c3d515a70f34de539f5aba0408ce28902641c439eb477d11c9a7a68f",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "companion_exponential_gauge_cic0": {
+      "decl": "PhysProof.Analysis.Matrix.CompanionExponentialGaugeCert.companion_exponential_gauge_cic0_certificate",
+      "gz_sha256": "e26fc60cee26f9ec350096706c7360272d52c5f469a0f68293fcd259edbfe246",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "digital_bootstrap": {
+      "decl": "PhysProof.kernel_simulable_by_bf",
+      "gz_sha256": "f65a49af0b8224486ee0585f00aec92ec9e41953350ad16dbda2e77115145ac6",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "elitzur_theorem_full": {
+      "decl": "PhysProof.elitzur_theorem_statement",
+      "gz_sha256": "68f6d5517465163efbe25d25078e09d34fcef1049795a4a82fc644b42664f0a2",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "falsifier_i3322_cic0": {
+      "decl": "ForgeFalsifier.I3322HighDim.disproved",
+      "gz_sha256": "bcdc1e771c972402a370efdb32b47599779e23760c2da7fd0ba23e3bbe73726d",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "falsifier_kirkwood_dirac_cic0": {
+      "decl": "ForgeFalsifier.KirkwoodDirac.disproved",
+      "gz_sha256": "8bfb9739a8034a82a448d4f7a54d6938c35b88b020ceca9ece79c6df24971034",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "falsifier_loewner_cic0": {
+      "decl": "ForgeFalsifier.LoewnerSquare.disproved",
+      "gz_sha256": "97090311df6a80b1f4c61ce24a7a0259a9e732cafdb116524a63d373cdec914e",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "falsifier_werner_holevo_cic0": {
+      "decl": "ForgeFalsifier.WernerHolevoRenyi5.disproved",
+      "gz_sha256": "04c251a9ebf904d013074116ef26bf7315237cddeff5d6a2fc1c458c6cdd0aee",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "falsifier_yoshida4_cic0": {
+      "decl": "ForgeFalsifier.Yoshida4Stability.disproved",
+      "gz_sha256": "05e9972b97b152589b9a5bdfc1f8fe31b69d2a3910b2b9892d0ff874b6379a75",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "gap_detector_bitmap_pure": {
+      "decl": "PhysProof.gapDetectorBitmap_correct",
+      "gz_sha256": "4eec0afd0f5aef70a35f58619e683299a0d3f29994a63db3540e06dbf926f54f",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "goe_2d_gaussian_density": {
+      "decl": "PhysProof.Physics.Quantum.GOERMTUniversality.goe2DGaussianDensity_eq_prod",
+      "gz_sha256": "e228d3acdc0992840f8c9a3881ac1fc8935a7eceebe3ace31fc68b2429ce7282",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "goe_avoided_crossing": {
+      "decl": "PhysProof.Physics.Quantum.GOERMTUniversality.goe_avoided_crossing_lower_bound",
+      "gz_sha256": "17cbfef4d1d81ff6203b4131f9b2c3e208ffa251c74ce9461b49df6725242f91",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "goe_gue_vs_goe": {
+      "decl": "PhysProof.Physics.Quantum.GOERMTUniversality.wignerGUE_div_wignerGOE_tendsto_zero",
+      "gz_sha256": "47a319105c84d1f5ff9a5db16141bd47d0cfdf895a7de114f7f3a16ec0f87e57",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "goe_so2_preserves_gap": {
+      "decl": "PhysProof.Physics.Quantum.GOERMTUniversality.so2_conj_preserves_goeGap",
+      "gz_sha256": "e819c187e16b9a3adcb0cb79050a7188dcbc8bc75d3f00ff8b7b37405a55530e",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "grid_exists_flip": {
+      "decl": "PhysProof.GridAreaLaw.exists_flip",
+      "gz_sha256": "a7952ef504128d2cce17560454bf8f0fa472c7fab381a7f052db110c52d8e81f",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "hardware_mdl_erasure_cic0": {
+      "decl": "PhysProof.InformationThermodynamics.PhysicalMDLSiliconBridge.hardware_encoder_erasure_envelope_cic0",
+      "gz_sha256": "4dcd41b50b8f6e4789587c27f8120f4fc4b46b7648768b4345f47f9ce1aa5a5b",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "hensen2015_e4": {
+      "decl": "PhysProof.Validation.RawData.MicroKernel.hensen2015_e4_certificate",
+      "gz_sha256": "7c880070bbeedc7889f3e61f175dac6659681d1875826aa65744211f793a7377",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "integer_gram_psd_cic0": {
+      "decl": "PhysProof.Analysis.Operator.IntegerGramPSDCert.integer_gram_psd_cic0_certificate",
+      "gz_sha256": "e6ecf9b5e38f2f74b2161bd049553e3ae7dc32f17a763c8d83500ca93fb5e08e",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "it_from_bit_gap": {
+      "decl": "PhysProof.gapDetectorDirect_eq_hasGap",
+      "gz_sha256": "64f36d9c051364e3245c619c3ee1c8d603e1fef2cb9783e5464ebb271a7fcc45",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "kerr_cauchy_scc": {
+      "decl": "PhysProof.Physics.Gravity.KerrCauchyHorizon.kerr_cauchy_horizon_scc_blueshift_instability",
+      "gz_sha256": "f7b771b32b845e963fe7683941b79803bde6570f7f3490049405829c1bd6861f",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "landauer_raw_trajectory_e4": {
+      "decl": "PhysProof.Validation.RawData.LandauerRawTrajectoryCert.landauer_raw_trajectory_e4_certificate",
+      "gz_sha256": "65025fbc8988243964cc32e3c809869787e9d948bf65fa5e986271d84f3b7000",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "leanos_const_time": {
+      "decl": "PhysProofISA.ConstTime.checkBlockCt_trace_sound",
+      "gz_sha256": "20057e5a61b722c9f66233fbfe5baf374777444b2dc0a46fbec4b03f2e795456",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "leanos_isolation_opt": {
+      "decl": "PhysProofOS.BootProof.isolation_superopt_traps_and_boots_ok",
+      "gz_sha256": "083ead61d5e81305d49d853d541087019e737328beaefa10ad1318131afe37ad",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "leanos_microkernel_opt": {
+      "decl": "PhysProofOS.Microkernel.microkernel_superopt_boots_ok",
+      "gz_sha256": "d20ff9f26d19e6c7f8090b40b571ecb421716de2840e8430c315d0f7a2aa095d",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "leanos_noninterference": {
+      "decl": "PhysProofOS.SecurityProof.umode_secret_noninterference",
+      "gz_sha256": "1dea4ab21a4666d50b210918a8b4ac76203948a44acebb00e6e1aef6432132be",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "leanos_p61_prime": {
+      "decl": "PhysProofISA.ItsCrypto.p61_prime",
+      "gz_sha256": "eb1e5c0cbd8b5c16209a106380350da492a5d5f428dd0979927b46fe01996527",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "leanos_p61_rv64_mac": {
+      "decl": "PhysProofOS.P61Rv64Mac.wcMac61Routine_universal_unique_key",
+      "gz_sha256": "3a62ddfb96138b0076aa5a31d9fc48cbb0870ac905192eba2df3673974467d13",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "leanos_pcc_wire_gate_cic0": {
+      "decl": "PhysProofOS.PccWireGate0.pcc_wire_gate0_headline_bundle",
+      "gz_sha256": "1d5a2f01bf3206164b2f65f8e8837e9f8261db977cbacab6817165b1c60a5863",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "leanos_q411_pcbm_compiler_cic0": {
+      "decl": "PhysProofOS.Q411PcbmCompiler0.q411_pcbm_compiler0_headline_bundle",
+      "gz_sha256": "560e6d1704c3c1860225f57920643d4a94b016185e1c63ba7195fa5b7fe1cea3",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "leanos_roundtrip_ni": {
+      "decl": "PhysProofOS.Microkernel.roundtrip_ecall_noninterference",
+      "gz_sha256": "a51eb71a63fef00acb677ba3ce61494df3ce83881e4d4ac05b7e9e0a7bb520ae",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "leanos_rustc_crypto": {
+      "decl": "PhysProofOS.RustcCryptoValidation.rustc_crypto_bundle_valid",
+      "gz_sha256": "454e3803dbfaa4ba4b00b40d39453153a217ae4dd38a7e1406171fc39877319d",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "leanos_rustc_validation": {
+      "decl": "PhysProofOS.RustcValidation.rustc_stage1_contract_end_to_end",
+      "gz_sha256": "aca4bba26447ffb95f0d36e8c5922b3ef7893155a5ab20603983e898c6b0cfea",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "leanos_stage3_sv39_opt": {
+      "decl": "PhysProofOS.Stage3Sv39Ipc.stage3_superopt_boots_ok",
+      "gz_sha256": "6d55749fe30686ee6b3b19b39199c95e25f613518cf840b94eef71e630e2555c",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "leanos_stage3_vault_pmp": {
+      "decl": "PhysProofOS.Stage3Sv39Ipc.stage3_booted_pmp_blocks_adversarial_vault_pte",
+      "gz_sha256": "70f7b9bd67d583ff279bbad660c08f19afcf3693c8e6e9923f9cb81402dc41ef",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "leanos_superopt_certs": {
+      "decl": "PhysProofOS.SuperoptCerts.superopt_certs_headline_bundle",
+      "gz_sha256": "70fab00b469893cce0d74d8c7a00c3d2a11d8ed7d3e395f8b4141cfd7ba8ef8b",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "leanos_superopt_chacha20": {
+      "decl": "PhysProofOS.SuperoptChaChaPoly.superopt_chacha20_headline_bundle",
+      "gz_sha256": "5df4aa8397fd7ba90e418f77f341136fef8e661b44e59109f9ec3d3bff9b0374",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "leanos_superopt_crypto_certs": {
+      "decl": "PhysProofOS.SuperoptCryptoCerts.superopt_crypto_certs_headline_bundle",
+      "gz_sha256": "41137d4cae9f0ba43742f6cbd2338132581df64ffb69a9cbb1a87c6112f354a8",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "leanos_superopt_equiv": {
+      "decl": "PhysProofOS.SuperoptEquiv.superopt_ct_headline_bundle",
+      "gz_sha256": "00c29e50330580a404ca920711db00e0a825623221c18d56f6b1a10a0ef2d9e2",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "leanos_superopt_poly1305": {
+      "decl": "PhysProofOS.SuperoptChaChaPoly.superopt_poly1305_headline_bundle",
+      "gz_sha256": "19708cd95816e1b35b0c1c221c30985ba3217c9924dbc6c64b8322d5bd8f1250",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "leanos_superopt_rom_splice": {
+      "decl": "PhysProofOS.SuperoptRomSplice.superopt_rom_splice_headline_bundle",
+      "gz_sha256": "5ebfe3960878a80c66f51a2a2b81000250f46832b2bca33d0fccf4120ed0fd5b",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "leanos_sv39_pmp": {
+      "decl": "PhysProofOS.SecurityProof.sv39_vault_unmapped_pmp_layered",
+      "gz_sha256": "8fa020c1acdd7a799d2a1f02cebdd49c2890c2d1635dae26930933eb8a2164dc",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "leanos_wc_mac61": {
+      "decl": "PhysProofISA.ItsCrypto.wcMac61_universal_unique_key",
+      "gz_sha256": "1d96e5267e35c4c017bbd29324ef352eca2227f9a281842188ce1b5dc0baa886",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "leanos_wc_poly_bound": {
+      "decl": "PhysProofISA.ItsCrypto.wcPolyMac61_forgery_keys_le",
+      "gz_sha256": "f601c657efce595f8a44baae4f863ac3c8174d11cead897a3604b9592d522895",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "lindblad2q_crown_e4": {
+      "decl": "PhysProof.NeuralControl.KernelReplay.Lindblad2QCert.lindblad2q_crown_e4_certificate",
+      "gz_sha256": "4d846428cbe8c68ead366927c775eae4ed50b2d0b1420a72bb246bffd3f5ef78",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "magic_1q_h": {
+      "decl": "MagicFarkas.cert_magic_1q_h",
+      "gz_sha256": "eb30c1ee4b089e5158ac62f7b913412aef1757a35e66bb2105926f2a30485f35",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "magic_1q_t": {
+      "decl": "MagicFarkas.cert_magic_1q_t",
+      "gz_sha256": "7c8edfa405844c28454a0942849ed4319a11006518315e1aa93f9526d0b03f9a",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "magic_2q_cs": {
+      "decl": "MagicFarkas.cert_magic_2q_cs",
+      "gz_sha256": "56c84ff679a89586ff6210749b08602520a881aa5674e4b63c9be168aa2d8cb9",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "magic_2q_cs_exact_rom": {
+      "decl": "MagicFarkas.cert_magic_2q_cs_exact_rom",
+      "gz_sha256": "7d13efb50f4f0e9d80b25d58f123d897eed4a42492e9cae5b8c035995f37ed10",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "magic_3q_ccz": {
+      "decl": "MagicFarkas.cert_magic_3q_ccz",
+      "gz_sha256": "f68146605c426d305a5467921c0ab7ba7a9dee25c0eb138f3f04a8746757ba41",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "neural_duffing_1lsb_tamper": {
+      "decl": "PhysProof.NeuralControl.DuffingCert.duffing_1lsb_tamper_rejected",
+      "gz_sha256": "e32842ed16d02ac58b64cf7efcf5eae5c1bd7a445d7626b4e4641af030bb9620",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "neural_duffing_leaf_spot": {
+      "decl": "PhysProof.NeuralControl.DuffingCert.duffing_leaf_spot_check",
+      "gz_sha256": "ada3e3a41e0a036d73956951b60df744ce375029e99df45209a5f095b17f7864",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "neural_duffing_passive_fail": {
+      "decl": "PhysProof.NeuralControl.DuffingCert.duffing_passive_u0_rejected",
+      "gz_sha256": "84851f3f1819d98e393878791d49c801456a9d2cc4b941d26b54463d589864cc",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "neural_duffing_whole_tree": {
+      "decl": "PhysProof.NeuralControl.DuffingCert.duffing_cert_tree_ok",
+      "gz_sha256": "42265901c9338a1cb8e14b394c30cebbf607f7d822ce2fee595163a7a0a91f2d",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "neutrino_oscillation_poisson_e4": {
+      "decl": "PhysProof.Validation.RawData.NeutrinoOscillationPoissonCert.neutrino_oscillation_poisson_e4_certificate",
+      "gz_sha256": "cbd1c5544de6bc6b04be37eeb8fb88d5f394b3c71741577d1f9038162fa30258",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "nist_17_04_e4": {
+      "decl": "PhysProof.Validation.RawData.NistBell2015Cert.nist_17_04_completeblind_e4_certificate",
+      "gz_sha256": "9a1ec6038aa9210372461bef707b2479a8948c3b1288c724c66a492cb8b3bc68",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "nist_19_45_e4": {
+      "decl": "PhysProof.Validation.RawData.NistBell2015Cert.nist_19_45_e4_certificate",
+      "gz_sha256": "38aee762a56642a500badc20dcec48ab972721ceffbd14dd79bb3ab522825b08",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "nist_neg_lhv_100m": {
+      "decl": "PhysProof.Validation.RawData.NistBell2015Cert.nist_negControl_lhv_biased_100M_certificate",
+      "gz_sha256": "bcbd88ced40cb72d42c13ff69dfacabd4409c4e5bfd5895128b50ae3d8e24e1c",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "pi_barrier_cyl_blowup": {
+      "decl": "PhysProof.NumberTheory.Pi.barrierAlpha_cylinderDensity_blowup",
+      "gz_sha256": "3fd1f46792cf36b7173f3660c0fc4af03027740f89fe36f9b8d4fbce1748e26f",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "pi_bc_decay_barrier": {
+      "decl": "PhysProof.NumberTheory.Pi.HypothesisABarrier.decay_and_irrationality_insufficient_for_hypothesisA",
+      "gz_sha256": "7de1c841133bc0b82bb5804b2cfbe5cf55a43fdac0cacb8bdeebf5c7ec8d4a0c",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "pi_bc_den_odd": {
+      "decl": "PhysProof.NumberTheory.Pi.HypothesisABarrier.baileyCrandallR_den_odd",
+      "gz_sha256": "928bd4c1eeb89dadcb995865355adc2524b8d14a9a1cdb19e5bedecf815ca75a",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "pi_bc_orbit_partial": {
+      "decl": "PhysProof.NumberTheory.Pi.baileyCrandallOrbit_eq_fract_partialSum",
+      "gz_sha256": "63fb7ef86317fce63dbd05186eac5700f52543dbbcfcd5d378d50ea7693c3a07",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "pi_bc_r_eq_bbp": {
+      "decl": "PhysProof.NumberTheory.Pi.baileyCrandallR_succ_eq_bbpTerm",
+      "gz_sha256": "5f3ccfa4139722bcc7b284a49eeb57dbc3103850def13185273057dc81bb2645",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "pi_exists_incompressible": {
+      "decl": "PhysProof.NumberTheory.Pi.exists_incompressible_string",
+      "gz_sha256": "d648fade99d6f61660bad9aece0b391d496148f808585a87d2e3b5872fb3bb92",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "pi_hotspot_cyl_iff_int": {
+      "decl": "PhysProof.NumberTheory.Pi.hasBoundedCylinderDensity_iff_hasBoundedIntervalDensity",
+      "gz_sha256": "73198d45dde16357c65e412275af7a2954721bbab5308d40ac1c9976c8cba9fe",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "pi_log2_tail_bound": {
+      "decl": "PhysProof.NumberTheory.Pi.logTwoTail_lt",
+      "gz_sha256": "dbd6924a860693cf90a5607be687bbe9c1fb96269716c366efaac6f14c6c3dcd",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "pi_not_well_dist_pow_mul": {
+      "decl": "PhysProof.NumberTheory.Pi.HypothesisABarrier.not_isWellDistributedModOne_pow_mul",
+      "gz_sha256": "1d0d7afdcc35a1df19d7efa4a11d839eb1ae2cf06ca7e05f85a4f59ee42ba418",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "pi_pisq_tail_bound": {
+      "decl": "PhysProof.NumberTheory.Pi.abs_piSqTail_le",
+      "gz_sha256": "a57cacc1e64d265877af54acf01354468ccb0df75559e8ac140ced99c894e47c",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "pi_saha_ml_term_limit": {
+      "decl": "PhysProof.NumberTheory.Pi.origTerm_tendsto_madhavaLeibniz",
+      "gz_sha256": "f1d5e5f7183e11579a9d23358947d3a37b9fdad1e9293d12fa2be355bfc1919b",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "pi_stoneham_computable": {
+      "decl": "PhysProof.NumberTheory.Pi.stoneham_two_three_binarySeq_computable",
+      "gz_sha256": "d7478352587ae14a38d94edcd29195ba3fafbd5853c82e00e18f977ad286f751",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "pi_stoneham_irrational": {
+      "decl": "PhysProof.NumberTheory.Pi.irrational_stoneham",
+      "gz_sha256": "60788eb5904b44479ac747ef221b57d91ef6afcc7e4f7b89b23d7c0afed23d29",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "pi_tmd_defeat": {
+      "decl": "PhysProof.NumberTheory.Pi.tableMakersDilemma_defeat",
+      "gz_sha256": "0fc7ce5de46a5be4d06e98391c646c34c6a64321b8cd427dbc1fd87efc2665cf",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "pi_wall_normality": {
+      "decl": "PhysProof.NumberTheory.Pi.isBorelNormal_iff_isEquidistributedModOne_pow",
+      "gz_sha256": "01154bee52c16d4c35778076e1fdb4c2b1951df05009a9174bce7f147505571b",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "piso_commbin_comm": {
+      "decl": "PhysProof.Metatheory.TheoremIsoHash.pisoHash_commBin_comm",
+      "gz_sha256": "56cf8ad90bacab1447f2a31e1b1f41720a3cdfa469f80a2208b26041e07988d4",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "prefix_mdl_cic0": {
+      "decl": "PhysProof.AlgorithmicInfo.AsymptoticTwoPartMDL.prefix_mdl_cic0_certificate",
+      "gz_sha256": "b1021cfae07a7c6f31ce22410e085bec1b8be5af03775a56ac92df9a4781a9a0",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "quadrotor6d_crown_e4": {
+      "decl": "PhysProof.NeuralControl.KernelReplay.Quadrotor6DCert.quadrotor6d_crown_e4_certificate",
+      "gz_sha256": "e3c6c15b2c9beb9e3ab6da941909ba8bdf2ff270307d9da44da5d07af1db9804",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "random_sat_threshold": {
+      "decl": "PhysProof.RandomSAT.fixed_clause_limiting_threshold",
+      "gz_sha256": "d52eb8e28ae254fda4384daeda5ac8aba87be0fcdd09c663a7adad44f96127d2",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "rellich_lp_extend_norm": {
+      "decl": "PhysProof.Analysis.Sobolev.lpExtendByZero_norm_eq",
+      "gz_sha256": "5524386909bb6bcc9b7322d1516ab6704fdb7f520d88f5e81ac5823119645e44",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "sat_hardness_first_moment": {
+      "decl": "PhysProof.sat_hardness_first_moment_bound_matches_derived",
+      "gz_sha256": "9cde5052405fe05d6f734629a1b541c576f7f1397b0e038be8b70c97c4eba75f",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "savi_mdl_block_cic0": {
+      "decl": "PhysProof.Validation.RawData.SaviMdlEProcess.savi_mdl_block_domination_cic0_certificate",
+      "gz_sha256": "284d1ed2fa033c825fd8fbf67c762bd568476b5b87d362ff99fc222782e73859",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "scale_conformal_4d": {
+      "decl": "PhysProof.Physics.QFT.ScaleToConformal4D.scale_to_conformal_4d_and_so42_lie_algebra",
+      "gz_sha256": "6f4fda8da185d8dc78b6dceb43effafc12cc33acab1b489b6bbd0260e998042e",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "sdp_crown_1lsb_tamper_rejected": {
+      "decl": "PhysProof.NeuralControl.SDPCrown.sdpCrown_1lsb_dual_tamper_rejected",
+      "gz_sha256": "e3023126e3201c3d5f01f4f948e10b018fdb22059f58ae864bf7c67a78c44c58",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "sdp_crown_4neuron_witness": {
+      "decl": "PhysProof.NeuralControl.SDPCrown.sdpCrown_4neuron_witness_ok",
+      "gz_sha256": "6e477098698107d3a218ef3ead32b88cbac464178e6a18287fcb0071bc05908b",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "simplex_envelope0_cic0": {
+      "decl": "PhysProof.Foundations.NeuralControl.SimplexEnvelope0.simplex_envelope0_headline_bundle",
+      "gz_sha256": "41cbdc80b98d58ee48f44c2b791c3355dc28796b6f15bd927d49f8d75a6106a0",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "so42_full_15d_virial": {
+      "decl": "PhysProof.Physics.QFT.ScaleToConformal4D.so42_full_15d_lie_algebra_and_polchinski_improvement",
+      "gz_sha256": "dbcdd61ec4d943027a96568e7c3a2bee8ee2f9d11b39424774dbd150ad503151",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "soc_custom0_dec": {
+      "decl": "PhysProofSoC.RtlIr.ir_custom0_zeroize_traps_non_mmode",
+      "gz_sha256": "e1143b12c890d9cda84843d836b6cec786b43edd088fb1d94d64bf3a06d7f9f5",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "soc_custom0_mac61": {
+      "decl": "PhysProofSoC.RefinementProof.rtl_custom0_mac61_eq_wcMac61",
+      "gz_sha256": "09592c9919c395d171aecf2c05ddf614b5471ff13f1f7debe9604a2e106902c9",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "soc_custom0_zeroize_trap": {
+      "decl": "PhysProofSoC.RefinementProof.rtl_custom0_zeroize_traps_non_mmode",
+      "gz_sha256": "f69b8d6b44226abaf98084267b95019d650c4628fc2b17ff075e8e03822215a2",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "soc_cycle_ni": {
+      "decl": "PhysProofSoC.RefinementProof.rtl_cycle_vault_noninterference",
+      "gz_sha256": "fe0e780f49807137e194521b67a5ca4b5487e6fc6f781afe37f5746969b8470e",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "soc_inst_refines": {
+      "decl": "PhysProofSoC.RefinementProof.rtl_inst_refines_stepSecure",
+      "gz_sha256": "84f7e3347aebf3a9995207d17926a30988743091cd86b817950c9b0f91fd2610",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "soc_landauer_zeroize": {
+      "decl": "PhysProofSoC.LandauerTile.bitErasures_zeroize_exact",
+      "gz_sha256": "eafa484951b27a8e473ebeecf0a201a8232b7ce78b75916bd8a25bf6928ca5bc",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "soc_lrat0_stage0_cic0": {
+      "decl": "PhysProofSoC.Lrat0.lrat0_stage0_cic0_headline_bundle",
+      "gz_sha256": "fef2734f0914269c9567689cc4a1fd287b298cbb833bc0b1f2de1fe382e53baf",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "soc_mac61_eq": {
+      "decl": "PhysProofSoC.Mac61Tile.hwMac61_eq_wcMac61",
+      "gz_sha256": "355d0eac91019170cbc621107cfa85a47e75da751df04a6907d4532d30efbbc4",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "soc_pmp_lock": {
+      "decl": "PhysProofSoC.RtlIr.ir_pmp_lock_byte_immutable",
+      "gz_sha256": "14182796a321e1ab19fcec33a8961176f1ce2b6216b9b6836f9dcb7f1b95ca20",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "soc_q411_mac_tile_cic0": {
+      "decl": "PhysProofSoC.Q411MacTile.soc015_q411_mac_tile_headline_bundle",
+      "gz_sha256": "cd50cd5b094dc762debf07894896eb8f92d20ef2788be02ecaf49622a1755c1f",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "soc_rtl_const_time": {
+      "decl": "PhysProofSoC.RtlConstTime.rtl_ct_wasm_bundle",
+      "gz_sha256": "65202383e44ff72c9410e213b2ef73783d7bbd06dfea2213b67044e0df038dcd",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "soc_rtl_const_time_pmp": {
+      "decl": "PhysProofSoC.RtlConstTime.rtl_ct_stage3Pmp_wasm_bundle",
+      "gz_sha256": "92b88044a1fa97d38de76e3ca93f807594c3e1b7be4400c0e12a1a9eedebf0c3",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "soc_rtl_ir_ct_mul": {
+      "decl": "PhysProofSoC.RtlIr.ir_ct_mul_ctrl_operand_independent",
+      "gz_sha256": "07f1bea61b21392319374ef2846393345c5af2125da6269ffb11d7e3df540ec9",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "soc_stage3_refines": {
+      "decl": "PhysProofSoC.RefinementProof.rtl_inst_refines_stepStage3",
+      "gz_sha256": "fae643b767fc2fec07b826552ef5f4ecc76a7063c93b9c51ad4bd244c8b96654",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "soc_sv39_vault_sep": {
+      "decl": "PhysProofSoC.RefinementProof.rtl_sv39_separates_page_fault_from_vault_pmp_fault",
+      "gz_sha256": "7ad202a96e216ffaa651243eb187c2ce86f4af192a782754b1e596195562ebd0",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "soc_vault_gate": {
+      "decl": "PhysProofSoC.RtlIr.ir_vault_gate_blocks_non_mmode",
+      "gz_sha256": "1c80be3850ed834eb5018c25ae8962ba8e42b622d8a487dd7c1023aa39b990ea",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "spectral_gap_tiles_iff_halts": {
+      "decl": "PhysProof.SpectralGap.tiles_iff_halts",
+      "gz_sha256": "cd310eb4e02dd8f98bf2cb278f2f8cda1f1aa0f73de827eaae4eac5c8a77dc6e",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "stage0_lrat_rv64_cic0": {
+      "decl": "PhysProofOS.Stage0LratValidation.stage0_lrat_rv64_validation_cic0_bundle",
+      "gz_sha256": "dc3c102313c7eb4602d350ce1a89324bc5bf88b97e5462f17c321b1b99955c49",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "storz_superconducting_bell_e4": {
+      "decl": "PhysProof.Validation.RawData.StorzSuperconductingBellCert.storz_superconducting_bell_e4_certificate",
+      "gz_sha256": "183da3e99668551b1d155dbaf9fdad716f7920630b926fa4920e73273f51b9ac",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "symplectic4d_crown_e4": {
+      "decl": "PhysProof.NeuralControl.KernelReplay.Symplectic4DCert.symplectic4d_crown_e4_certificate",
+      "gz_sha256": "546faa9f736f15e799376208af2aadee11d3bc69bb3387ae56ee941412f7b041",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "symplectic_cayley_midpoint": {
+      "decl": "PhysProof.Symplectic.KernelClosures.cayley_midpoint_det_eq_kernel",
+      "gz_sha256": "61db58794a349a41cc0bc5f8ce572f1a7c0ce7258acb4ef53fbeeb68f85badc5",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "symplectic_ctrl_adaptive_h": {
+      "decl": "PhysProof.Symplectic.KernelClosures.adaptive_step_breaks_symplectic_kernel",
+      "gz_sha256": "ed659f9d46742572d38a81605a8323b31ad6e15086f9daba0c7a995e3df58cf5",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "symplectic_ctrl_euler_blowup": {
+      "decl": "PhysProof.Symplectic.KernelClosures.explicitEulerHO_energy_iterate_kernel",
+      "gz_sha256": "16e0b1eff024d2f1d1dca3f5e3f5e9f6bf5d87c68255520f48c294d3797b7039",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "symplectic_ctrl_rk4_nonsymp": {
+      "decl": "PhysProof.Symplectic.KernelClosures.rk4_non_symplectic_witness_kernel",
+      "gz_sha256": "3317c428bc0bf30f18ea86af37d1168069b0b963d9e96a826c5b664db8366c5d",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "symplectic_discrete_noether": {
+      "decl": "PhysProof.Symplectic.KernelClosures.discrete_noether_telescoping_kernel",
+      "gz_sha256": "1d5169948a3472234ff6cae6488c3a2e8c84a65314163f25483a0c56fd3f127d",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "symplectic_stormer_verlet": {
+      "decl": "PhysProof.Symplectic.KernelClosures.stormerVerlet_symplectic_kernel",
+      "gz_sha256": "26936950ac17e37545f730faaac56cc653350b3f9225d8ab03dabc59a815457b",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "symplectic_verlet_shadow": {
+      "decl": "PhysProof.Symplectic.KernelClosures.verletHO_shadow_iterate_kernel",
+      "gz_sha256": "93c961439d89ea91ed35376f9981d9cb943ec07bcf8b7d021167ebdf173a0855",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "symplectic_yoshida_3stage": {
+      "decl": "PhysProof.Symplectic.KernelClosures.yoshida3Stage_symplectic_kernel",
+      "gz_sha256": "07fd1fbfc02a3b7230f1dcba11d31d097cc3cc0e6b0bf65b2caca90ad661b4b0",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "system_custom0_lowering": {
+      "decl": "PhysProofSystem.Custom0Lowering.custom0_mac61_lowers_rustc_wc_mac_block",
+      "gz_sha256": "d280805639a607fcbfeaf563320cca54c02a9b82d5876497970eb05b3e851bf1",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "theory_cert_mvw2_pilot": {
+      "decl": "PhysProof.TheoryCerts.Mvw2Pilot.cert_bundle_all_controls_pass",
+      "gz_sha256": "2a004457735eaecf40761059b25d6098b01f75a1d28e18f16b5d001b1083e815",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "theory_cert_uv_zprime_leptoquark": {
+      "decl": "PhysProof.TheoryCerts.UvZPrimeLeptoquark.cert_bundle_all_controls_pass",
+      "gz_sha256": "c422e3f0962956bf6fae3e6c9fa694a0129b31e290af619d1c8f50b91c3b3413",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "toffoli3q6d_crown_e4": {
+      "decl": "PhysProof.NeuralControl.KernelReplay.Toffoli3Q6DCert.toffoli3q6d_crown_e4_certificate",
+      "gz_sha256": "ca4759ebf75000a1bbbe0791d8e486d0efb8bb62ed25b92579d807bfe5096aa5",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "wave3_unstable_ctrl_cic0": {
+      "decl": "PhysProof.NeuralControl.KernelReplay.Wave3UnstableCtrlCert.wave3_unstable_12d_16d_20d_crown_kernel_replay_cert",
+      "gz_sha256": "f6f53ed24a6b3713fd3d813c5ea881140fef0c4bda902fcf30282b9f644717f7",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "zeta_bsd_benchmark_curves": {
+      "decl": "PhysProof.NumberTheory.Zeta.HasseWeilSpectralBridge.bsd_benchmark_curves_11a1_37a1_hasse_verified",
+      "gz_sha256": "46d4fb822def52961811b8790113c8efb6ba0935fbe8f611e4cdfb7d4dd273eb",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "zeta_frobenius_cassini_positivity": {
+      "decl": "PhysProof.NumberTheory.Zeta.HasseWeilSpectralBridge.frobenius_newton_trace_cassini_positivity",
+      "gz_sha256": "c18c2fc5c9c89d0e3b9973625d8d9141604192622409e968ea3081f4cbfc36d8",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "zeta_frobenius_gram_unitarity": {
+      "decl": "PhysProof.NumberTheory.Zeta.HasseWeilSpectralBridge.frobenius_gram_conformal_unitarity_iff_hasse",
+      "gz_sha256": "bd84d4b11de8cd28ba53784fbc8ef0e791ef969f5f57af5f671fdc31fac6e056",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "zeta_hasse_functional_eq": {
+      "decl": "PhysProof.NumberTheory.Zeta.HasseWeilSpectralBridge.hasse_weil_local_functional_and_positivity",
+      "gz_sha256": "2046265894dc10c192e0e2f6d4889351bdb7a163e52c740208fc77bfe44b1674",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    }
+  }
+}

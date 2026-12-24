@@ -75,6 +75,10 @@ async function gunzip(bytes) {
   return unpacked;
 }
 
+/** The report on a packed file. `verify` comes from loadKernel. */
+export const checkPacked = (verify, packed, decl) =>
+  gunzip(packed).then((ndjson) => verify(ndjson, decl), (err) => ({ objection: `cannot be unpacked (${err.message})` }));
+
 export async function publishProofs(files, options = {}) {
   const { upload = false, env = process.env, fetchImpl = fetch, log = console.log } = options;
   const list = options.proofs ?? JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'proofs.json'), 'utf8')).proofs;
@@ -89,7 +93,7 @@ export async function publishProofs(files, options = {}) {
     const proof = list.find((p) => name === `${p.key}.ndjson.gz`);
     const body = fs.readFileSync(file);
     const report = proof
-      ? await gunzip(body).then((ndjson) => verify(ndjson, proof.decl), (err) => ({ objection: `cannot be unpacked (${err.message})` }))
+      ? await checkPacked(verify, body, proof.decl)
       : { objection: 'public/data/proofs.json has no proof with this key' };
     if (report.proves_target === true) {
       good.push({ name, body });

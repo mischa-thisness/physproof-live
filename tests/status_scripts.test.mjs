@@ -3,6 +3,7 @@
 // into a script, or stands in for a missing one, shows up as a difference.
 import assert from 'node:assert/strict';
 import { execFile, execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -347,7 +348,8 @@ def unlistedLiveAxiomItems : List String := ["h"]
 
   'live/package.json': '{"version": "1.2.3"}',
   'live/public/data/meta.json': '{"toolchain": "leanprover/lean4:v9.8.7", "trust_contracts": {"repos": {"system": {"live_actuals": {"lean_files": 999}}, "forge": {"live_actuals": {"docs_count": 999}}}}}',
-  'live/public/data/proofs.json': JSON.stringify({ proofs: PROOFS.map((key) => ({ key, gz_bytes: 1, raw_bytes: 2 })) }),
+  'live/public/data/proofs.json': JSON.stringify({ proofs: PROOFS.map((key) => ({ key, decl: `the.${key}`, gz_bytes: 1, raw_bytes: 2 })) }),
+  'live/public/data/proof-checks.json': '{"checkers": {}, "files": {}}',
   'live/public/data/lab.json': '{"proof": {"decls_checked": 3}}',
   'live/public/data/lab-omnibus.json': '{}',
   'live/public/data/citation-lock.json': '{}',
@@ -528,26 +530,38 @@ test('extract_physproof.py --stamp-trust: only the values in the tables change, 
   for (const repo of ['physproof', 'system', 'live']) assert.equal(refused.contractOf(repo), SITE_FILES[`${repo}/TRUST.md`]);
 });
 
-test('extract_physproof.py --arena-report: the certificate gets the counts of the report, or the report is refused', async (t) => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pp-arena-'));
-  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
-  const report = { checker: 'con-leche --slow', accepted: 31, total: 47, declined: 11, rejected_or_err: 5, elapsed_s: 2.5 };
-  const extractWith = (name, text) => {
-    fs.writeFileSync(path.join(dir, name), text);
-    return siteDataOf(t, {}, '--arena-report', path.join(dir, name));
+test('extract_physproof.py: the certificate counts what each checker says about the listed proofs, and does not guess', async (t) => {
+  const [nanoda, conRon, conLeche] = ['nanoda_lib_hardened', 'con_ron_verified', 'con_leche_verified'];
+  const [all, noConRon, noConLeche, replaced, renamed] = PROOFS; // the last one was never checked
+  const result = (key, ...changes) => ({ decl: `the.${key}`, [nanoda]: 'pass', [conRon]: 'pass', [conLeche]: 'pass', ...Object.assign({}, ...changes) });
+  const record = {
+    checkers: { [nanoda]: `kernel.wasm sha256:${createHash('sha256').update('a checker').digest('hex')}` },
+    files: {
+      [all]: result(all),
+      [noConRon]: result(noConRon, { [conRon]: 'declined' }),
+      [noConLeche]: result(noConLeche, { [conLeche]: 'rejected_or_err' }),
+      [replaced]: { decl: `the.${replaced}`, [nanoda]: 'pass' },
+      [renamed]: result(renamed, { decl: 'the.name.before' }),
+      unlisted: result('unlisted'),
+    },
   };
+  const resultsWith = async (changes) => {
+    const { ok, text, metaFile } = await siteDataOf(t, { 'live/public/kernel.wasm': 'a checker', 'live/public/data/proof-checks.json': JSON.stringify(record), ...changes });
+    assert.ok(ok, text);
+    return JSON.parse(fs.readFileSync(path.join(path.dirname(metaFile), 'epistemic_manifest.json'), 'utf8')).predicate.epistemic.arena_quorum;
+  };
+  const counts = {
+    [nanoda]: { pass: 4, total: 6, declined: 0, rejected_or_err: 0, not_checked: 2 },
+    [conRon]: { pass: 2, total: 6, declined: 1, rejected_or_err: 0, not_checked: 3 },
+    [conLeche]: { pass: 2, total: 6, declined: 0, rejected_or_err: 1, not_checked: 3 },
+  };
+  assert.deepEqual(await resultsWith({}), counts);
+  // The certificate names the build of kernel.wasm that it is about.
+  const rebuilt = { pass: 0, total: 6, declined: 0, rejected_or_err: 0, not_checked: 6 };
+  assert.deepEqual(await resultsWith({ 'live/public/kernel.wasm': 'another build' }), { ...counts, [nanoda]: rebuilt });
 
-  const { ok, text, metaFile } = await extractWith('complete.json', JSON.stringify(report));
-  assert.ok(ok, text);
-  const certificate = JSON.parse(fs.readFileSync(path.join(path.dirname(metaFile), 'epistemic_manifest.json'), 'utf8'));
-  const { report_sha256, ...result } = certificate.predicate.epistemic.arena_quorum.con_leche_verified;
-  assert.deepEqual(result, { checker: 'con-leche --slow', pass: 31, total: 47, declined: 11, rejected_or_err: 5, elapsed_s: 2.5 });
-  assert.match(report_sha256, /^[0-9a-f]{64}$/);
-
-  const incomplete = ['checker', 'accepted', 'total', 'declined', 'rejected_or_err'].map((key) => [key, JSON.stringify({ ...report, [key]: undefined })]);
-  await forEach([...incomplete, ['Expecting value', 'not JSON']], async ([reason, content]) => {
-    const refused = await extractWith(`without ${reason}.json`, content);
-    assert.ok(!refused.ok && !refused.meta, reason);
-    assert.ok(refused.text.includes(`--arena-report without ${reason}.json can't be used`) && refused.text.includes(reason), refused.text);
+  await forEach([[null, 'SourceMissing'], ['not JSON', 'Expecting value'], ['{"checkers": {}}', "'files'"]], async ([content, reason]) => {
+    const { ok, text } = await siteDataOf(t, { 'live/public/data/proof-checks.json': content });
+    assert.ok(!ok && text.includes("proof-checks.json can't be used") && text.includes(reason), text);
   });
 });

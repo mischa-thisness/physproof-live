@@ -180,6 +180,7 @@ Zero sub-pages, zero `/api/*` or `/ws/*` subpaths — every HTTP, WebSocket, web
 - **Hard Privacy & CI Safety Gate**: `sync-corpus` validates upstream `formalization.yaml` against JSON Schema v0.4 (`check-jsonschema`), runs `scripts/check_lean_hygiene.py`, and executes **`200+` unit tests (`npm test`) + `20`-gate dossier & trust verifier (`scripts/verify_dossiers.py` incl. offline Gate 15 `scripts/gate15_trust_parity.py`) + `sync:copy` (`scripts/sync_copy_counts.py`) + zero-PII `privacy_scan.py`** inside `npm run verify` against freshly extracted `_fresh/*` binaries before touching production R2.
   *Before any new proof index goes live, automated checks verify schema integrity, scan for forbidden Lean shortcuts, and run a privacy scanner to guarantee zero personal data or local file paths can ever leak into production.*
 - **Certificate, Graduation Frontier and Citation List Kept Up to Date**: every corpus sync rebuilds `/epistemic-manifest.json` from the newest commits of all four repositories, uploads it, and fails if it then names another library commit, proof list or proof checker than the site has. It also uploads `/grad-frontier.json` and PhysProof's own `citation_lock.json` (`/citation-lock.json`), and fails if the site then serves anything else. A check every six hours starts a sync when one of them is behind.
+- **The Certificate Counts Only Checked Versions**: `public/data/proof-checks.json` records the hash of each proof file that `nanoda_lib`, `con-ron` and `con-leche` accepted. A sync compares these hashes with the files on the site. If a file was replaced, the sync runs `nanoda_lib` on the new version, but `con-ron` and `con-leche` need Lean, so for them it counts as `not_checked`. `npm run check:proofs` runs all three on such files. Once the new record is on `main`, the next sync counts them again. The check every six hours does not download the proof files, so it notices a replaced one only if `/proofs.json` changed as well. Otherwise the next push to `PhysProof` brings the certificate up to date.
 
 ---
 
@@ -204,6 +205,7 @@ npm run types           # Regenerate Cloudflare Worker binding types (worker-con
 npm run sync:copy       # Auto-sync & verify proof counts, MCP tools & tooltip parity (scripts/sync_copy_counts.py)
 npm run verify          # Full gate: build:wasm + tsc --noEmit + 200+ unit tests + 20-gate dossiers (incl. Gate 15) + zero-PII privacy_scan.py
 npm run dev             # Local Cloudflare Worker + Durable Objects + Static Assets server
+npm run check:proofs    # Runs nanoda_lib, con-ron and con-leche on proof files that have no result yet, see public/data/proof-checks.json
 npm run check:predeploy # What every deploy checks first: changed scripts, styles and Wasm files need a new version number
 npm run deploy          # Deploy Worker + Static Assets to https://physproof.thisness.us/
 ```

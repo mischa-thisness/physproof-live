@@ -192,16 +192,21 @@ export function summarizeManifest(doc) {
   const arena = ep.arena_quorum || {};
   const co = noeth.co_anchors || {};
   const jl = noeth.justification_logic?.justification_logic || {};
+  // Proof files whose current version this checker has not seen. If it accepted all, there are none.
+  const unchecked = (checker) => (checker?.pass === checker?.total ? 0 : checker?.not_checked);
 
   const figures = {
     subjects: doc?.subject?.length,
     advisories: ep.security_advisories?.length,
     nanodaPass: arena.nanoda_lib_hardened?.pass,
     nanodaTotal: arena.nanoda_lib_hardened?.total,
+    nanodaUnchecked: unchecked(arena.nanoda_lib_hardened),
     conRonPass: arena.con_ron_verified?.pass,
     conRonTotal: arena.con_ron_verified?.total,
+    conRonUnchecked: unchecked(arena.con_ron_verified),
     conLechePass: arena.con_leche_verified?.pass,
     conLecheTotal: arena.con_leche_verified?.total,
+    conLecheUnchecked: unchecked(arena.con_leche_verified),
     bvDecideLeft: noeth.bv_decide_retired?.remaining_bv_decide_hits,
     mutantsKilled: noeth.mutants_killed?.total_killed,
     mutantsTotal: noeth.mutants_killed?.total_mutants,
@@ -241,9 +246,12 @@ export function buildNoetheronCoAnchorPanel({
   ensureNoetheronCssLoaded();
   const s = summarizeManifest(manifestDoc);
   // Always each checker with its own numbers: one can have checked or accepted fewer proofs than the others.
+  const result = (pass, total, unchecked) => `(${pass}/${total}${unchecked ? `, ${unchecked} not checked yet` : ''})`;
   const arena =
     s &&
-    `nanoda_lib 0.4.33 (${s.nanodaPass}/${s.nanodaTotal}) + con-ron (${s.conRonPass}/${s.conRonTotal}) + con-leche (${s.conLechePass}/${s.conLecheTotal})`;
+    `nanoda_lib 0.4.33 ${result(s.nanodaPass, s.nanodaTotal, s.nanodaUnchecked)}` +
+      ` + con-ron ${result(s.conRonPass, s.conRonTotal, s.conRonUnchecked)}` +
+      ` + con-leche ${result(s.conLechePass, s.conLecheTotal, s.conLecheUnchecked)}`;
 
   const root = collapsible ? el('details', 'noeth-coanchor-box is-drawer') : el('section', 'soc-metal-lab noeth-coanchor-box');
 

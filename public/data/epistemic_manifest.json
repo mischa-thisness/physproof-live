@@ -67,7 +67,7 @@
         "physproof_sha": "8d4618e6938110434393318a4fce8622f0bed96d",
         "system_sha": "81e37c948128839e19cd533c6a41dd605b59fa9a",
         "forge_sha": "84c9cb056867fc8114cfb35fac4871e2e13ee5dc",
-        "live_sha": "a7c242d"
+        "live_sha": "4e2d266ad7dae4c6b00e37d41583cb368f836736"
       },
       "resolvedDependencies": [
         {
@@ -142,7 +142,8 @@
         "physproof": 95,
         "system": 46,
         "zero_axioms": 70,
-        "proofs_json_sha256": "33bc9a3a956e7d3ae2e70b3ef31f73dd9f9caf7f1a18e2288394fd4c365e5c12"
+        "proofs_json_sha256": "33bc9a3a956e7d3ae2e70b3ef31f73dd9f9caf7f1a18e2288394fd4c365e5c12",
+        "checked_versions": "physproof-live:public/data/proof-checks.json"
       },
       "security_advisories": [
         {
@@ -195,7 +196,9 @@
           ],
           "pass": 141,
           "total": 141,
-          "elapsed_s": 115.31
+          "declined": 0,
+          "rejected_or_err": 0,
+          "not_checked": 0
         },
         "con_ron_verified": {
           "checker": "con-ron --verified --jobs=2",
@@ -203,7 +206,7 @@
           "total": 141,
           "declined": 0,
           "rejected_or_err": 0,
-          "elapsed_s": 46.3
+          "not_checked": 0
         },
         "con_leche_verified": {
           "checker": "con-leche --verified --jobs=2",
@@ -211,30 +214,7 @@
           "total": 141,
           "declined": 0,
           "rejected_or_err": 0,
-          "elapsed_s": 61.47,
-          "heaviest_plane2_ms": {
-            "rellich_lp_extend_norm": 8205.5,
-            "random_sat_threshold": 7944.5,
-            "bkt_superfluid_nontrivial": 7571.6,
-            "scale_conformal_4d": 5560.5,
-            "kerr_cauchy_scc": 5516.4,
-            "pi_tmd_defeat": 5440.3
-          },
-          "plane1_sample_ms": {
-            "wave3_unstable_ctrl_cic0": 22248.5,
-            "neural_duffing_whole_tree": 13668.6,
-            "c4_cosmology_ldlt_e35": 51.9,
-            "cmos0_soc014_bundle": 52.0,
-            "nist_19_45_e4": 311.5,
-            "stage0_lrat_rv64_cic0": 505.6,
-            "simplex_envelope0_cic0": 264.91,
-            "soc_q411_mac_tile_cic0": 149.31,
-            "falsifier_loewner_cic0": 20.51,
-            "falsifier_i3322_cic0": 284.3,
-            "falsifier_kirkwood_dirac_cic0": 16.26,
-            "falsifier_yoshida4_cic0": 18.48,
-            "falsifier_werner_holevo_cic0": 96.58
-          }
+          "not_checked": 0
         }
       },
       "co_anchors": {

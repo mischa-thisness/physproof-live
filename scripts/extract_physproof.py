@@ -1075,23 +1075,28 @@ def uses_native_decide(code: str) -> bool:
 ARENA_KEYS = ("nanoda_lib_hardened", "con_ron_verified", "con_leche_verified")
 
 
-def checker_results(report: Path) -> dict[str, Any]:
-    """The results in an --arena-report, by checker. A report without one of its counts is refused, not completed."""
+def checker_results(record_path: Path, proofs: list[dict[str, Any]], kernel_sha256: str) -> dict[str, dict[str, int]]:
+    """How many of the listed proofs each checker accepted, according to the record of scripts/check_proofs.mjs."""
     try:
-        data = json.loads(read(report))
-        if "con_ron_verified" in data or "con_leche_verified" in data:
-            return {key: data[key] for key in ARENA_KEYS if isinstance(data.get(key), dict)}
-        return {
-            "con_leche_verified" if "con-leche" in data["checker"] else "con_ron_verified": {
-                "checker": data["checker"],
-                "pass": int(data["accepted"]),
-                **{count: int(data[count]) for count in ("total", "declined", "rejected_or_err")},
-                "elapsed_s": data.get("elapsed_s"),
-                "report_sha256": hashlib.sha256(report.read_bytes()).hexdigest(),
-            }
+        record = json.loads(read(record_path))
+        files, versions = record["files"], record["checkers"]
+    except (SourceMissing, ValueError, KeyError) as err:
+        raise SystemExit(f"{record_path.name} can't be used ({type(err).__name__}: {err})") from None
+    # A result is about the theorem that the file was checked for.
+    checked = [file for p in proofs if (file := files.get(p["key"])) and file.get("decl") == p.get("decl")]
+    results = {}
+    for key in ARENA_KEYS:
+        # The certificate names the build of kernel.wasm, so a result of another build doesn't count.
+        current = key != "nanoda_lib_hardened" or versions.get(key) == f"kernel.wasm sha256:{kernel_sha256}"
+        counts = Counter(file[key] for file in checked if current and key in file)
+        results[key] = {
+            "pass": counts["pass"],
+            "total": len(proofs),
+            "declined": counts["declined"],
+            "rejected_or_err": counts["rejected_or_err"],
+            "not_checked": len(proofs) - counts.total(),
         }
-    except (SourceMissing, ValueError, KeyError, TypeError) as err:
-        raise SystemExit(f"--arena-report {report.name} can't be used ({type(err).__name__}: {err})") from None
+    return results
 
 
 def _measured(repo: str, readings: dict[str, Any]) -> dict[str, Any]:
@@ -2045,10 +2050,10 @@ def main() -> None:
     parser.add_argument("--chronicle-src", help="Optional path to chronicle/milestones.json")
     parser.add_argument("--existing-history", help="Optional existing live history.json to preserve and append to")
     parser.add_argument("--live-proofs", help="Copy of the live /proofs.json, for a sync: epistemic_manifest.json then covers this list instead of public/data/proofs.json")
+    parser.add_argument("--proof-checks", help="Results of the proof checkers for the files online, for a sync: written by scripts/check_proofs.mjs --sync (default: public/data/proof-checks.json)")
     parser.add_argument("--print-funnels", action="store_true", help="Print Step 2 Dual Zero-Token Discovery Funnels (A + B)")
     parser.add_argument("--write-funnels", help="Optional path to write discovery funnels JSON")
     parser.add_argument("--stamp-trust", action="store_true", help="Stamp Tier-B TRUST-PINS in all 4 active repo TRUST.md contracts and emit in-toto v1.2 epistemic_manifest.json (never weakens Tier-A ratchets)")
-    parser.add_argument("--arena-report", help="Optional JSON report from Lean Kernel Arena (con-ron / con-leche) to embed in epistemic_manifest.json")
     parser.add_argument("--export-rocrate", help="Optional output path to mechanically export an RO-Crate 1.3.0 (Schema.org JSON-LD) metadata file from epistemic_manifest.json")
     parser.add_argument("--vendor-only", action="store_true", help="Only extract the lazy audited vendor.bin PPL3 sidecar (vendor/openai-math + vendor/openai-pi-exponent + imported TauCeti/Mathlib modules)")
     parser.add_argument("--lake-packages", help="Directory holding the mathlib/ and TauCeti/ sources (default: <physproof-dir>/.lake/packages; see scripts/fetch_lake_sources.py)")
@@ -2058,7 +2063,6 @@ def main() -> None:
     repo = resolve_physproof_dir(args.physproof_dir)
     if not (repo / "PhysProof").is_dir():
         raise SystemExit(f"PhysProof directory not found at {repo}")
-    arena_results = checker_results(Path(args.arena_report)) if args.arena_report else {}
 
     out_dir = Path(args.out_dir).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -2711,8 +2715,11 @@ def main() -> None:
         except Exception:
             pass
 
-    # A checker's result comes from a run: the recorded one, or the one in --arena-report. Without either it has none.
-    arena_data = {key: prev_arena[key] for key in ARENA_KEYS if isinstance(prev_arena.get(key), dict)} | arena_results
+    proof_checks_p = Path(args.proof_checks) if args.proof_checks else repo_root_live / "public" / "data" / "proof-checks.json"
+    arena_data = {
+        key: {k: v for k, v in prev_arena.get(key, {}).items() if k in ("version", "preflight_guards", "checker")} | counts
+        for key, counts in checker_results(proof_checks_p, proofs_list, _file_sha256(repo_root_live / "public" / "kernel.wasm")).items()
+    }
 
     epistemic_manifest: dict[str, Any] = {
         "_type": "https://in-toto.io/Statement/v1",
@@ -2749,6 +2756,7 @@ def main() -> None:
                     "system": sys_cnt_m,
                     "zero_axioms": zero_ax_cnt_m,
                     "proofs_json_sha256": _file_sha256(proofs_json_p),
+                    "checked_versions": "physproof-live:public/data/proof-checks.json",
                 },
                 "security_advisories": [
                     {"id": "lean4#17202", "status": "mitigated_preflight", "summary": "Universe-polymorphic Bool/Bool.true and prelude headers blocked across kernel.wasm, ndjson_pin.py, and check_lean_hygiene.py"},
