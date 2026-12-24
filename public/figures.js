@@ -43,6 +43,18 @@ export function verdict(value) {
   return typeof value === 'string' && value.trim() ? value.toUpperCase() : 'NO VERDICT';
 }
 
+/**
+ * The proofs in the list of proofs by their key, or an empty map if it could not be loaded. Only this list has the current
+ * size of a proof file, because the server takes it from the stored file.
+ */
+export async function loadProofs() {
+  for (const url of ['/proofs.json', '/data/proofs.json']) {
+    const list = await fetch(url).then((res) => (res.ok ? res.json() : null)).catch(() => null);
+    if (Array.isArray(list?.proofs)) return new Map(list.proofs.map((proof) => [proof.key, proof]));
+  }
+  return new Map();
+}
+
 const STANDARD_AXIOMS = new Set(['propext', 'Classical.choice', 'Quot.sound']);
 
 /** The axioms beyond the three standard ones of Lean, or undefined if no axioms were listed. */

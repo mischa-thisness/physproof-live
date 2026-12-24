@@ -115,74 +115,62 @@
       {
         "key": "symplectic_ctrl_rk4_nonsymp",
         "decl": "PhysProof.Symplectic.KernelClosures.rk4_non_symplectic_witness_kernel",
-        "decls": 104,
-        "gz_bytes": 22461
+        "decls": 104
       },
       {
         "key": "symplectic_ctrl_adaptive_h",
         "decl": "PhysProof.Symplectic.KernelClosures.adaptive_step_breaks_symplectic_kernel",
-        "decls": 135,
-        "gz_bytes": 33656
+        "decls": 135
       },
       {
         "key": "c2_lvk_kerr_area_e35",
         "decl": "PhysProof.Validation.RawData.LvkKerrAreaCert.c2_lvk_kerr_area_e35_certificate",
-        "decls": 145,
-        "gz_bytes": 28147
+        "decls": 145
       },
       {
         "key": "sdp_crown_4neuron_witness",
         "decl": "PhysProof.NeuralControl.SDPCrown.sdpCrown_4neuron_witness_ok",
-        "decls": 183,
-        "gz_bytes": 48016
+        "decls": 183
       },
       {
         "key": "sdp_crown_1lsb_tamper_rejected",
         "decl": "PhysProof.NeuralControl.SDPCrown.sdpCrown_1lsb_dual_tamper_rejected",
-        "decls": 184,
-        "gz_bytes": 48460
+        "decls": 184
       },
       {
         "key": "c3a_cms_bg_free_e4",
         "decl": "PhysProof.Validation.RawData.CmsDimuonBMinusLCert.c3a_cms_dimuon_bg_free_e4_certificate",
-        "decls": 220,
-        "gz_bytes": 68201
+        "decls": 220
       },
       {
         "key": "c3a_cms_drell_yan_e35",
         "decl": "PhysProof.Validation.RawData.CmsDimuonBMinusLCert.c3a_cms_dimuon_drell_yan_e35_certificate",
-        "decls": 234,
-        "gz_bytes": 75233
+        "decls": 234
       },
       {
         "key": "alpha_crown_wide_secant_ctrl",
         "decl": "PhysProof.NeuralControl.KernelReplay.alpha_wide_interval_upper_sound_regression",
-        "decls": 295,
-        "gz_bytes": 90908
+        "decls": 295
       },
       {
         "key": "alpha_crown_beats_chord",
         "decl": "PhysProof.NeuralControl.KernelReplay.alpha_zero_slope_beats_symmetric_chord_lower",
-        "decls": 301,
-        "gz_bytes": 92334
+        "decls": 301
       },
       {
         "key": "neural_duffing_leaf_spot",
         "decl": "PhysProof.NeuralControl.DuffingCert.duffing_leaf_spot_check",
-        "decls": 316,
-        "gz_bytes": 90324
+        "decls": 316
       },
       {
         "key": "neural_duffing_passive_fail",
         "decl": "PhysProof.NeuralControl.DuffingCert.duffing_passive_u0_rejected",
-        "decls": 320,
-        "gz_bytes": 90949
+        "decls": 320
       },
       {
         "key": "neural_duffing_1lsb_tamper",
         "decl": "PhysProof.NeuralControl.DuffingCert.duffing_1lsb_tamper_rejected",
-        "decls": 320,
-        "gz_bytes": 91066
+        "decls": 320
       }
     ],
     "compression_targets": [
@@ -195,7 +183,6 @@
         "before_decls": 2739,
         "after_decls": 77,
         "before_gz_kb": 1576.6,
-        "after_gz_kb": 23.3,
         "verify_ms": 22.9,
         "axioms_before": [
           "Classical.choice",
@@ -207,7 +194,7 @@
         ],
         "init_vecs": 215,
         "status": "PROVED & KERNEL-VERIFIED",
-        "note": "0 axioms / 0 quots / 0 opaques · 67× smaller than BitVec (77 decls · 23.3 KiB gz · 22.9 ms in nanoda_lib)"
+        "note": "0 axioms / 0 quots / 0 opaques · 67× smaller than BitVec (77 decls · 22.9 ms in nanoda_lib)"
       },
       {
         "id": "cmos0-soc014-bundle",
@@ -218,7 +205,6 @@
         "before_decls": 2739,
         "after_decls": 355,
         "before_gz_kb": 1576.6,
-        "after_gz_kb": 117.5,
         "verify_ms": 69.5,
         "axioms_before": [
           "Classical.choice",
@@ -299,7 +285,6 @@
         "before_decls": 1120,
         "after_decls": 174,
         "before_gz_kb": 498.0,
-        "after_gz_kb": 44.2,
         "verify_ms": 43.2,
         "axioms_before": [
           "Classical.choice",
@@ -311,7 +296,7 @@
         ],
         "init_vecs": 64,
         "status": "PROVED & KERNEL-VERIFIED",
-        "note": "Exact 300 K SKY130-to-Landauer inequality (>500,000 × k_B T ln 2) kernel-checked in 43.2 ms (174 decls · 44.2 KiB gz · 0/0/0 CIC_0)"
+        "note": "Exact 300 K SKY130-to-Landauer inequality (>500,000 × k_B T ln 2) kernel-checked in 43.2 ms (174 decls · 0/0/0 CIC_0)"
       }
     ],
     "cmos0_verified_closures": [
@@ -320,7 +305,6 @@
         "fallback_key": "soc_vault_gate",
         "label": "64-Bit SOC-001 Vault Gate",
         "decls": 77,
-        "gz_kb": 23.3,
         "ms": 22.9,
         "note": "67× smaller than BitVec"
       },
@@ -329,7 +313,6 @@
         "fallback_key": "soc_pmp_lock",
         "label": "8-Bit SOC-002 Dual-Phase DFF",
         "decls": 95,
-        "gz_kb": 28.5,
         "ms": 26.7,
         "note": "Non-overlapping φ1/φ2 latching"
       },
@@ -338,7 +321,6 @@
         "fallback_key": "soc_vault_gate",
         "label": "Buridan Metastability No-Go",
         "decls": 68,
-        "gz_kb": 23.5,
         "ms": 24.6,
         "note": "Forbidden chasm (V_IL, V_IH) theorem"
       },
@@ -347,7 +329,6 @@
         "fallback_key": "soc_vault_gate",
         "label": "6/6 Hardware Mutants Refuted",
         "decls": 300,
-        "gz_kb": 95.5,
         "ms": 54.0,
         "note": "RawVoltSpec C4 · nmosConducts C1 · evalCmosPull C6"
       },
@@ -356,7 +337,6 @@
         "fallback_key": "soc_pmp_lock",
         "label": "Unified SOC-014 Silicon Spine",
         "decls": 355,
-        "gz_kb": 117.5,
         "ms": 69.5,
         "note": "End-to-end pure CIC_0 silicon bundle"
       },
@@ -365,7 +345,6 @@
         "fallback_key": "soc_landauer_zeroize",
         "label": "SKY130 > 500,000 × k_B T ln 2",
         "decls": 174,
-        "gz_kb": 44.2,
         "ms": 43.2,
         "note": "300 K thermodynamic separation"
       }

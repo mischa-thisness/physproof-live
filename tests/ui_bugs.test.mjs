@@ -10,7 +10,7 @@ import { summarizeMetalStatus } from '../public/metal_status.js';
 import { axiomBadge, conveyorStages, ctMulBadge } from '../public/soc_ui.js';
 import { closeServer, findChromeBinary, launchChrome, openCdpPage } from './helpers/chrome.mjs';
 import { FAKE_SOCKETS, LIVE, SAME_CLOCK } from './helpers/live_messages.mjs';
-import { figuresIn, textsIn, wholeSweep, withOtherFigures } from './helpers/other_files.mjs';
+import { figuresIn, released, textsIn, wholeSweep, withOtherFigures } from './helpers/other_files.mjs';
 import { NdjsonBuilder, addGoodTheorem, deepTheorem, forgedArithmetic } from './helpers/proof_files.mjs';
 import { withDatedRecords } from './helpers/status_files.mjs';
 import { RECORD, numbersOf, readView, textOf, unexplained } from './helpers/view_texts.mjs';
@@ -603,6 +603,113 @@ test('#lab/crypto in Chrome: an empty field gives a dash, not the result for som
   assert.equal(small, '≤ 2^(-55554.56) ≈ 10^(-16723.6)', 'and not 2^-1000 for every smaller bound');
 });
 
+test('#lab/quest and #lab/silicon in Chrome: the size of a proof file comes from the list of proofs, never from a copy in the file of the view', async (t) => {
+  const chromeBin = findChromeBinary();
+  if (!chromeBin) {
+    t.skip('No local Chromium/Chrome binary available');
+    return;
+  }
+  const chrome = await launchChrome(chromeBin);
+  t.after(() => chrome.shutdown());
+
+  // Every proof in this list has a size that no other file has, and three proofs that the views show are not in it.
+  const list = released('proofs.json');
+  list.proofs = list.proofs
+    .filter(({ key }) => !['symplectic_verlet_shadow', 'cmos0_vault_gate', 'c2_lvk_kerr_area_e35'].includes(key))
+    .map((proof, i) => ({ ...proof, gz_bytes: 1024 * (1000.5 + i) }));
+  const sizeOf = (key) => list.proofs.find((proof) => proof.key === key)?.gz_bytes / 1024 || '—';
+
+  /** Opens a view with this file and this list of proofs, or null if the list cannot be loaded. */
+  const open = async (name, doc, proofs) => {
+    const live = { [`/lab-${name}.json`]: doc, '/proofs.json': proofs, '/data/proofs.json': proofs };
+    const { srv, port } = await startStaticServer(live);
+    t.after(() => closeServer(srv));
+    const cdp = await openCdpPage(chrome.cdpPort, 'about:blank');
+    t.after(() => cdp.close());
+    await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/#lab/${name}` });
+    /** The list that this expression gives, as soon as there is something in it. */
+    const read = async (expression) => {
+      for (const end = Date.now() + 20_000; Date.now() < end; await sleep(50)) {
+        const found = await cdp.evalJs(expression);
+        if (found?.length) return found;
+      }
+      assert.fail(`#lab/${name}: nothing for ${expression}`);
+    };
+    return { live, read };
+  };
+
+  await t.test('#lab/quest', async () => {
+    const quest = released('lab-quest.json');
+    const [{ module, decl, commit_sha, proof_url }] = quest.solved;
+    const old = { timestamp_utc: '2026-12-08T18:00:00Z', gz_bytes: 7777.7 * 1024 };
+    // The cards of the file online: old sizes, and some name only their proof or their theorem.
+    quest.solved = [
+      { ...old, module, decl, commit_sha, proof_url, proof_key: 'hensen2015_e4', axioms: ['propext'], verify_ms: 132.6 },
+      { ...old, module, decl, proof_url, proof_key: 'symplectic_verlet_shadow', axioms: [] },
+      { ...old, proof_key: 'soc_vault_gate', axioms: [] },
+      { ...old, proof_key: 'c2_lvk_kerr_area_e35' },
+      { ...old, module, decl, axioms: [] },
+      { ...old, module, decl: 'a_theorem_without_a_file', axioms: [] },
+    ];
+    // The date, the axioms, the theorem and the size on each card, and whether it has a button to check the proof.
+    const cards = `[...document.querySelectorAll('.lq-sol-card')].map((card) => [
+      ...Array.from(card.querySelectorAll('.lq-code-chip'), (chip) => chip.textContent),
+      Boolean(card.querySelector('.btn-verify')),
+    ])`;
+    const [day, noAxioms] = ['2026-12-08 18:00:00Z', '#print axioms: [0 axioms (pure kernel)]'];
+
+    const { read } = await open('quest', quest, list);
+    const silicon = list.proofs.find(({ key }) => key === 'soc_vault_gate');
+    assert.ok(!silicon.zero_axioms, 'the list has a proof with axioms');
+    assert.deepEqual(await read(cards), [
+      [
+        `SHA f201518322ee · ${day}`,
+        `${noAxioms} · [propext], recorded 2026-12-08`,
+        `decl: ${decl}`,
+        `${sizeOf('hensen2015_e4')} KB gz · ~132.6 ms, recorded 2026-12-08`,
+        true,
+      ],
+      [day, noAxioms, `decl: ${decl}`, '— KB gz', true],
+      [day, 'axioms: verified on browser click', `decl: ${silicon.decl}`, `${sizeOf('soc_vault_gate')} KB gz`, true],
+      [day, 'axioms: see Lean cert', 'decl: —', '— KB gz', true],
+      [day, noAxioms, `decl: ${decl}`, `${sizeOf('hensen2015_e4')} KB gz`, true],
+      [day, noAxioms, 'decl: a_theorem_without_a_file', 'closure pending', false],
+    ]);
+    const failed = await open('quest', quest, null);
+    assert.deepEqual(await failed.read(cards), [
+      [`SHA f201518322ee · ${day}`, '#print axioms: [propext]', `decl: ${decl}`, '— KB gz · ~132.6 ms, recorded 2026-12-08', true],
+      [day, noAxioms, `decl: ${decl}`, '— KB gz', true],
+      [day, noAxioms, 'decl: —', '— KB gz', true],
+      [day, 'axioms: see Lean cert', 'decl: —', '— KB gz', true],
+      [day, noAxioms, `decl: ${decl}`, '— KB gz', false],
+      [day, noAxioms, 'decl: a_theorem_without_a_file', '— KB gz', false],
+    ]);
+  });
+
+  await t.test('#lab/silicon', async () => {
+    // The file online has old sizes under these three names, so every entry that names a proof gets all of them here.
+    const silicon = JSON.parse(JSON.stringify(released('lab-silicon.json')), (_, value) =>
+      value?.key || value?.proof_key ? { ...value, gz_bytes: 7777.7 * 1024, gz_kb: 7777.7, after_gz_kb: 7777.7 } : value
+    );
+    const { cmos0_verified_closures, existing_cic0_closures, compression_targets } = silicon.archaeology;
+    const keys = [...cmos0_verified_closures, ...existing_cic0_closures, ...compression_targets].map((entry) => entry.key ?? entry.proof_key);
+    // Every size in the texts and tooltips of an entry, except an old one that says so.
+    const sizes = `[...document.querySelectorAll('.si-cic0-btn, .si-comp-row')]
+      .map((entry) => [...new Set(entry.outerHTML.match(/(?<!before: [\\d.]*)([\\d.]+|—)(?= Ki?B)/g))].join())`;
+    const byKey = (shown) => shown.map((found, i) => `${keys[i]}: ${found}`);
+    const expected = keys.map((key) => `${key}: ${sizeOf(key)}`);
+
+    const { live, read } = await open('silicon', silicon, null);
+    assert.deepEqual(byKey(await read(sizes)), keys.map((key) => `${key}: —`), 'without the list');
+    live['/proofs.json'] = list;
+    await read(`[...document.querySelectorAll('.si-feed-bar button')].filter((b) => b.textContent === 'REFRESH NOW').map((b) => String(b.click()))`);
+    await read(`document.querySelector('.si-arch-grid').outerHTML.match(/1\\d\\d\\d\\.5 KiB/g)`);
+    assert.deepEqual(byKey(await read(sizes)), expected, 'after the list could be loaded');
+    const complete = await open('silicon', silicon, list);
+    assert.deepEqual(byKey(await complete.read(sizes)), expected, 'with the list from the start');
+  });
+});
+
 test('#lab/magic in Chrome: a certificate passes only with both verdicts, and the rest comes from the manifest', async (t) => {
   const chromeBin = findChromeBinary();
   if (!chromeBin) {
@@ -862,7 +969,7 @@ const VIEWS = [
   {
     hash: 'lab/silicon',
     root: '.lab-silicon-panel',
-    files: ['lab-silicon.json'],
+    files: ['lab-silicon.json', 'proofs.json'],
     built: '.si-kpi-v',
     own: /[\d,]+(?=( ×|x) (kT ln 2|Landauer))|(?<=SOC-001 ≈ |ui\.wasm )[\d.]+/g,
   },

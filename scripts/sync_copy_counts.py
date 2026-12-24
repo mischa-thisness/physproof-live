@@ -605,28 +605,7 @@ def run(root: pathlib.Path, do_write: bool) -> int:
         findings,
     )
 
-    # 9. public/data/lab-quest.json
-    lq_raw = read_text(root, "public/data/lab-quest.json")
-    if re.search(r"928\s+decls|420131|propext only", lq_raw):
-        if do_write:
-            lq_new = re.sub(
-                r"Init-only MicroKernel \(928 decls, propext only, 0 Mathlib, 0 native_decide\)",
-                f"Pure CIC_0 MicroKernel ({decls} cone decls, 0 axioms, 0 Mathlib, 0 native_decide)",
-                lq_raw,
-            )
-            lq_new = re.sub(
-                r"Hensen 2015 is already kernel-verified in browser Wasm \(928 decls, propext only, 132\.6 ms\)",
-                f"Hensen 2015 is already kernel-verified in browser Wasm ({decls} cone decls, pure CIC_0 / 0 axioms, 162.9 ms)",
-                lq_new,
-            )
-            lq_new = lq_new.replace('"gz_bytes": 420131', f'"gz_bytes": {t["hensen_gz_bytes"]}')
-            if lq_new != lq_raw:
-                write_text(root, "public/data/lab-quest.json", lq_new)
-                findings.append("FIXED public/data/lab-quest.json")
-        else:
-            findings.append("DRIFT public/data/lab-quest.json")
-
-    # 10. public/glossary_data.js
+    # 9. public/glossary_data.js
     apply_regex_rules(
         root,
         "public/glossary_data.js",

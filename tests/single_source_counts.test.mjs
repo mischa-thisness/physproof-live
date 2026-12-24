@@ -90,7 +90,6 @@ test('Package 4: sync_copy_counts.py --check passes on synced tree and fails if 
       'public/data/meta.json',
       'public/data/proofs.json',
       'public/data/lab.json',
-      'public/data/lab-quest.json',
       'public/data/lab-omnibus.json',
       'public/data/citation-lock.json',
       'public/data/epistemic_manifest.json',

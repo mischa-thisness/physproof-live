@@ -60,6 +60,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `proofs/entries.json` is for an upload with only some of the proofs. They are replaced where they are, new ones go to the end, and the rest of the list stays as it was. `physproof-system` publishes this way. An older Worker refuses this name, so it cannot take a part for the whole list.
   - A list is refused if one of its keys is missing or cannot be the name of a proof file. Single entries are refused as long as there is no list.
 - **Tests (`tests/proof_files.test.mjs`, `tests/helpers/worker.mjs` — 2026-12-23):** two publishers upload to the real Worker, one after the other and at the same moment. No proof may get lost, except those that an upload removes by name.
+### Fixed (Current Sizes in `#lab/quest` and `#lab/silicon`)
+- **The Sizes of Proof Files Come From `/proofs.json` (`public/lab_quest.js`, `public/lab_silicon.js`, `public/figures.js` — 2026-12-23):** Both views showed copies from their own data files, and these were outdated.
+  - In `#lab/quest`, the card for `symplectic_verlet_shadow` said `1517.2 KB gz`, but the file has `153.2`. The two cards for `hensen2015_e4` said `410.3` instead of `374.9`. In `#lab/silicon`, three tooltips were wrong by `0.1` or `0.2 KB`.
+  - If the list has no size for a proof, or could not be loaded, the views show `—` and never the old copy. REFRESH NOW in `#lab/silicon` also loads the list again.
+- **Old Results Have Their Date (`public/lab_quest.js` — 2026-12-23):**
+  - The texts for `hensen2015_e4` say `928 decls, propext only, 132.6 ms`. That was right when they were written. Since 2026-12-15 the proof has `768` declarations and needs no axioms.
+  - Every card in Panel B and Panel D now shows when it was recorded, and so does each run time. The axioms of a proof in the list are the current ones, with the earlier ones and their date behind them.
+- **No Values of Another Theorem (`public/lab_quest.js`, `public/lab_silicon.js` — 2026-12-23):**
+  - The card for `fastPow2_exp16384_benchmark` showed the size of `hensen2015_e4`, and its button checked that proof, because both theorems are in the same module. Now it says `closure pending`, like the other cards without a proof file. These no longer have a button that does nothing.
+  - Three tooltips in the table of `#lab/silicon` put a count beside the name of a proof although it can belong to another theorem, such as `hensen2015_e4 · 476 decls`. They show the current size instead.
+- **No Copies Left in This Repository (`public/data/lab-quest.json`, `public/data/lab-silicon.json`, `scripts/sync_copy_counts.py` — 2026-12-23):** The two files no longer have current sizes of proof files. The records for `hensen2015_e4` in `lab-quest.json` have their original values again, as in the append-only file online. The sync script had replaced them with later ones under the old date, and no longer does.
+- **Tests (`tests/ui_bugs.test.mjs`, `tests/copy_tooltip_sync.test.mjs`, `tests/single_source_counts.test.mjs`, `tests/wave2_campaigns.test.mjs`, `tests/wave3_campaigns.test.mjs` — 2026-12-23):**
+  - A new Chrome test gives both views wrong sizes in their own files, and sizes in the list that no real file has. It fails if a view shows one of the copies. It also opens them without the list, and with three proofs missing from it.
+  - Two older tests looked for the names of two variables in `lab_quest.js`, one of them for the search by module. They now look for the function that loads the list.
 
 ### Fixed (`/proofs.json` Has the Sizes of the Files Online)
 - **The Worker Takes Both Sizes From the Stored Files (`src/worker.ts`, `AGENTS.md`, `README.md` — 2026-12-23):**

@@ -1,7 +1,7 @@
 // PhysProof Live — Strictly Lazy #lab/silicon Observatory ("Bit from Electron -> It from Bit")
 // Zero cold-boot bytes on / · Bare-metal ui.wasm SKY130 CMOS + DFF physics · Zero inline styles · Zero innerHTML · Strict CSP.
 const { loadUiWasm } = await import(`./ui_wasm.js${new URL(import.meta.url).search}`);
-const { MISSING, fig, fixed, has, plain, ratioOf, unit } = await import(`./figures.js${new URL(import.meta.url).search}`);
+const { MISSING, fig, fixed, has, loadProofs, plain, ratioOf, unit } = await import(`./figures.js${new URL(import.meta.url).search}`);
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const SILICON_LIVE_RE = /Cmos0|CmosMutants0|ZeroAxiomKit|KernelClosures|MicroKernel|\[SILICON-LAB\]|CIC_0/i;
@@ -1368,6 +1368,8 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
 
   let uiWasm;
   let doc;
+  let proofs;
+  const gzKib = (key) => fig(ratioOf(proofs.get(key)?.gz_bytes, 1024), fixed(1));
   async function fetchManifest() {
     let res = await fetch('/lab-silicon.json', { cache: 'no-store' });
     if (!res.ok) res = await fetch(assetUrl('/data/lab-silicon.json'), { cache: 'no-store' });
@@ -1376,9 +1378,7 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
   }
 
   try {
-    const [wasmExp, manifest] = await Promise.all([loadUiWasm(), fetchManifest()]);
-    uiWasm = wasmExp;
-    doc = manifest;
+    [uiWasm, doc, proofs] = await Promise.all([loadUiWasm(), fetchManifest(), loadProofs()]);
   } catch (err) {
     loading.textContent = `Failed to load #lab/silicon: ${err.message || err}`;
     return null; // not kept: opening the tab tries again
@@ -1919,7 +1919,7 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
           `${c.label} (${c.key})`,
           `PURE CIC₀ · ${plain(c.decls)} DECLS · ${plain(c.ms)} MS`,
           'pure',
-          `${mod} closure (${plain(c.decls)} declarations, ${plain(c.gz_kb)} KiB gz, ${plain(c.ms)} ms in nanoda_lib 0.4.33) with 0 axioms, 0 quotients, and 0 opaque constants. ${c.note || ''}`,
+          `${mod} closure (${plain(c.decls)} declarations, ${gzKib(c.key)} KiB gz, ${plain(c.ms)} ms in nanoda_lib 0.4.33) with 0 axioms, 0 quotients, and 0 opaque constants. ${c.note || ''}`,
           'Click to independently typecheck this zero-axiom silicon proof right on your own CPU inside kernel.wasm—no server trust required.'
         );
         btn.append(
@@ -1943,13 +1943,13 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
       const modStr = declStr.includes('.') ? declStr.split('.').slice(0, -1).join('.') : declStr;
       const btn = leanMod(domEl('button', 'si-cic0-btn'), modStr, declStr || c.key);
       btn.type = 'button';
-      const gzKb = fig(ratioOf(c.gz_bytes, 1024), fixed(1));
+      const size = gzKib(c.key);
       dynTip(
         btn,
         declStr || c.key,
-        `BASELINE CIC₀ · ${plain(c.decls)} DECLS · ${gzKb} KB`,
+        `BASELINE CIC₀ · ${plain(c.decls)} DECLS · ${size} KB`,
         'pure',
-        `Baseline live R2 zero-axiom closure '${c.key}' (${plain(c.decls)} declarations, ${gzKb} KB gz) with 0 axioms, 0 quotients, and 0 opaques.`,
+        `Baseline live R2 zero-axiom closure '${c.key}' (${plain(c.decls)} declarations, ${size} KB gz) with 0 axioms, 0 quotients, and 0 opaques.`,
         `One of the ${baselineCount} foundational physics and control certificates already running in pure zero-axiom CIC_0—click to verify every step locally in kernel.wasm.`
       );
       btn.append(
@@ -1980,10 +1980,13 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
         domEl('span', 'si-comp-title', t.label),
         domEl('span', sm.pillCls, sm.label)
       );
+      const resolvedKey = resolveProofKey(t.proof_key, t.fallback_proof_key);
+      // A row without a time is about several theorems, so its count can be that of another one.
+      const measured = has(t.verify_ms);
       const nums = domEl('div', 'si-comp-nums');
       nums.append(
         tip(domEl('span', 'si-code-chip', `${fig(t.before_decls)} → ${fig(t.after_decls)} decls (${ratio}×)`), 'lab.silicon.dag_collapse'),
-        tip(domEl('span', 'si-code-chip', t.after_gz_kb ? `${t.after_gz_kb} KiB gz · ${plain(t.verify_ms)} ms` : `before: ${plain(t.before_gz_kb)} KB gz`), 'lab.silicon.verify_kernel'),
+        tip(domEl('span', 'si-code-chip', measured ? `${gzKib(resolvedKey)} KiB gz · ${t.verify_ms} ms` : `before: ${plain(t.before_gz_kb)} KB gz`), 'lab.silicon.verify_kernel'),
         tip(
           domEl('span', 'si-code-chip', t.status === 'PROVED & KERNEL-VERIFIED' ? '0 axioms / 0 quots / 0 opaques' : (!t.axioms_before ? 'axioms not on file' : t.axioms_before.length ? `axioms: ${t.axioms_before.join(', ')}` : 'axioms = ∅ (CIC₀)')),
           'lab.silicon.cic0_tier'
@@ -2000,12 +2003,11 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
       const acts = domEl('div', 'si-comp-acts');
       acts.appendChild(tip(domEl('span', 'si-comp-note', t.note || ''), 'lab.silicon.dag_collapse'));
       const btnGrp = domEl('div', 'si-feed-ctrls');
-      if (t.proof_key || t.fallback_proof_key) {
-        const resolvedKey = resolveProofKey(t.proof_key, t.fallback_proof_key);
+      if (resolvedKey) {
         const bVer = tip(
           domEl('button', 'btn btn-xs btn-verify', 'VERIFY IN kernel.wasm'),
           'lab.silicon.verify_kernel',
-          `${resolvedKey} · ${plain(t.after_decls)} decls${t.after_gz_kb ? ` · ${t.after_gz_kb} KiB gz` : ''}${t.verify_ms ? ` · ${t.verify_ms} ms` : ''}`
+          [resolvedKey, measured && `${plain(t.after_decls)} decls`, `${gzKib(resolvedKey)} KiB gz`, measured && `${t.verify_ms} ms`].filter(Boolean).join(' · ')
         );
         bVer.type = 'button';
         bVer.addEventListener('click', () => onVerifyProof?.(resolvedKey));
@@ -2388,8 +2390,9 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
   async function pollLiveData(manual = false) {
     if (destroyed) return;
     try {
-      const fresh = await fetchManifest();
+      const [fresh, list] = await Promise.all([fetchManifest(), loadProofs()]);
       if (destroyed) return;
+      if (list.size) proofs = list;
       const freshMax = getMaxSeq(fresh);
       const prevMax = getMaxSeq(doc);
       doc = fresh;

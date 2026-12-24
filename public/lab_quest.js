@@ -1,6 +1,6 @@
 // PhysProof Live — Strictly Lazy #lab/quest Cockpit (4-Wave Split-Kernel Empirical Expedition)
 // Zero cold-boot bytes on / · Forever append-only room=lab WS · Reuses kernel.wasm · Zero inline styles · Zero innerHTML · Strict CSP.
-const { MISSING, fig, fixed, percentOf, plain, ratioOf, sumOf } = await import(`./figures.js${new URL(import.meta.url).search}`);
+const { MISSING, fig, fixed, has, loadProofs, percentOf, plain, ratioOf, sumOf } = await import(`./figures.js${new URL(import.meta.url).search}`);
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const ASSET_V = (() => {
@@ -134,30 +134,13 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
   rootEl.appendChild(loading);
 
   let doc;
-  const proofsByKey = new Map();
-  const proofsByModule = new Map();
+  let proofs;
   try {
-    const [qRes0, pRes0] = await Promise.all([
-      fetch('/lab-quest.json', { cache: 'no-store' }),
-      fetch('/proofs.json').catch(() => null),
-    ]);
-    let res = qRes0;
+    let res;
+    [res, proofs] = await Promise.all([fetch('/lab-quest.json', { cache: 'no-store' }), loadProofs()]);
     if (!res.ok) res = await fetch('/data/lab-quest.json', { cache: 'no-store' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     doc = await res.json();
-    let pDoc = null;
-    if (pRes0 && pRes0.ok) {
-      pDoc = await pRes0.json().catch(() => null);
-    } else {
-      const pf = await fetch('/data/proofs.json').catch(() => null);
-      if (pf && pf.ok) pDoc = await pf.json().catch(() => null);
-    }
-    if (Array.isArray(pDoc?.proofs)) {
-      for (const p of pDoc.proofs) {
-        if (p?.key) proofsByKey.set(String(p.key), p);
-        if (p?.module) proofsByModule.set(p.module, p);
-      }
-    }
   } catch (err) {
     rootEl.textContent = '';
     rootEl.appendChild(domEl('div', 'lab-err-msg', `Failed to load /lab-quest.json: ${err.message || err}`));
@@ -179,34 +162,30 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
     if (Array.isArray(item.proof_keys)) {
       for (const k of item.proof_keys) if (k && !keys.includes(String(k))) keys.push(String(k));
     }
-    if (keys.length === 0 && proofsByKey.size > 0) {
+    if (keys.length === 0 && proofs.size > 0) {
       const txt = `${item.detail || ''} ${item.plain_english || ''}`;
       const toks = txt.match(/\b[a-z][a-z0-9_]{4,}\b/g) || [];
       for (const tok of toks) {
-        if (proofsByKey.has(tok) && !keys.includes(tok)) keys.push(tok);
+        if (proofs.has(tok) && !keys.includes(tok)) keys.push(tok);
       }
     }
     return keys;
   }
 
+  /** The proof file of a card, with its entry in the list of proofs, which has the current size. */
   function resolveCardClosure(item) {
     const keys = extractCardProofKeys(item);
     const primaryKey = keys[0] || item.proof_key || '';
+    // Not by the module: it can have several theorems, and a file proves one of them.
+    const listed = primaryKey ? proofs.get(primaryKey) : [...proofs.values()].find((p) => item.decl && p.decl === item.decl);
     if (item.proof_url && item.decl) {
-      return { key: primaryKey, url: item.proof_url, decl: item.decl, module: item.module || '', gz_bytes: item.gz_bytes };
+      return { key: primaryKey, url: item.proof_url, decl: item.decl, module: item.module || '', listed };
     }
-    const hit = proofsByKey.get(primaryKey) ?? proofsByModule.get(item.module);
-    if (hit && hit.url && hit.decl) {
-      return {
-        key: primaryKey || hit.key || '',
-        url: hit.url,
-        decl: hit.decl,
-        module: item.module || hit.module || '',
-        gz_bytes: item.gz_bytes || hit.gz_bytes,
-      };
+    if (listed?.url && listed.decl) {
+      return { key: primaryKey || listed.key || '', url: listed.url, decl: listed.decl, module: item.module || listed.module || '', listed };
     }
     if (primaryKey && item.decl) {
-      return { key: primaryKey, url: `/proof-${primaryKey}.ndjson.gz`, decl: item.decl, module: item.module || '', gz_bytes: item.gz_bytes };
+      return { key: primaryKey, url: `/proof-${primaryKey}.ndjson.gz`, decl: item.decl, module: item.module || '', listed };
     }
     return null;
   }
@@ -635,17 +614,23 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
     const primaryKey = resolvedClosure?.key || cardKeys[0] || '';
     const cardMod = item.module || resolvedClosure?.module || '';
     const cardDecl = item.decl || resolvedClosure?.decl || '';
-    const cardGz = item.gz_bytes || resolvedClosure?.gz_bytes;
+    const hasFile = Boolean(resolvedClosure || primaryKey);
+    const listed = resolvedClosure?.listed;
+    const recorded = fmtShortTs(item.timestamp_utc);
     const card = domEl('article', `lq-sol-card${Number(item.etier) === 5 ? ' is-e5' : ''}`);
     const top = tip(domEl('div', 'lq-sol-top'), 'lab.quest.solved_card');
     top.append(
       domEl('span', 'lq-pill lq-st-done', `#${plain(item.seq)} · ${item.wave || MISSING}${item.campaign ? ` · ${item.campaign}` : ''} · SOLVED`),
-      domEl('span', 'lq-code-chip', item.commit_sha ? `SHA ${String(item.commit_sha).slice(0, 12)}` : fmtShortTs(item.timestamp_utc))
+      domEl('span', 'lq-code-chip', `${item.commit_sha ? `SHA ${String(item.commit_sha).slice(0, 12)} · ` : ''}${recorded}`)
     );
 
     const metaRow = domEl('div', 'lq-meta-row');
-    const axText = Array.isArray(item.axioms)
-      ? `#print axioms: [${item.axioms.length ? item.axioms.join(', ') : '0 axioms (pure kernel)'}]`
+    // The list has the current file, but only says whether it needs axioms, not which. The card has the values of its day.
+    const onItsDay = `recorded ${recorded.slice(0, 10)}`;
+    const axioms = !listed ? item.axioms : listed.zero_axioms ? [] : undefined;
+    const before = axioms?.length === 0 && item.axioms?.length ? ` · [${item.axioms.join(', ')}], ${onItsDay}` : '';
+    const axText = Array.isArray(axioms)
+      ? `#print axioms: [${axioms.length ? axioms.join(', ') : '0 axioms (pure kernel)'}]${before}`
       : resolvedClosure
         ? 'axioms: verified on browser click'
         : 'axioms: see Lean cert';
@@ -656,9 +641,13 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
       tip(domEl('span', 'lq-code-chip', axText), 'lab.quest.axioms'),
       declChip,
       tip(
-        cardGz
-          ? domEl('span', 'lq-code-chip', `${(cardGz / 1024).toFixed(1)} KB gz${item.verify_ms ? ` · ~${Number(item.verify_ms).toFixed(1)} ms` : ''}`)
-          : domEl('span', 'lq-code-chip', resolvedClosure ? 'closure size not on file' : 'closure pending'),
+        domEl(
+          'span',
+          'lq-code-chip',
+          hasFile || !proofs.size
+            ? `${fig(ratioOf(listed?.gz_bytes, 1024), fixed(1))} KB gz${has(item.verify_ms) ? ` · ~${fig(item.verify_ms, fixed(1))} ms, ${onItsDay}` : ''}`
+            : 'closure pending'
+        ),
         'lab.quest.verify_wasm'
       )
     );
@@ -674,7 +663,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
     const vOut = tip(domEl('div', 'lq-verify-out', ''), 'lab.quest.verify_wasm');
     btnVerify.addEventListener('click', () => verifyClosureInCard(item, btnVerify, vStatus, vOut));
 
-    actions.appendChild(btnVerify);
+    if (hasFile) actions.appendChild(btnVerify);
     if (cardMod) {
       const btnSrc = leanMod(domEl('button', 'btn btn-xs', 'OPEN LEAN SOURCE'), cardMod);
       btnSrc.type = 'button';
@@ -695,7 +684,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
       bExtra.addEventListener('click', () => onVerifyProof?.(ek));
       actions.appendChild(bExtra);
     }
-    actions.appendChild(vStatus);
+    if (hasFile) actions.appendChild(vStatus);
 
     card.append(
       top,
@@ -793,6 +782,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
     const dh = domEl('div', 'lq-disc-hdr');
     dh.append(
       tip(domEl('span', 'lq-disc-lane', `${d.bridge_or_campaign || d.campaign || ''} · ${d.wave || ''}`), 'lab.quest.tension_wall'),
+      domEl('span', 'lq-ws-ts', fmtShortTs(d.timestamp_utc)),
       tip(domEl('span', statusPillCls(d.status || (d.detail ? 'VERIFIED' : 'QUEUED')), d.status || (d.detail ? 'LOGGED' : 'QUEUED')), isHold ? 'lab.quest.hold_status' : etierTipKey(d.etier, d.scope_kind))
     );
 

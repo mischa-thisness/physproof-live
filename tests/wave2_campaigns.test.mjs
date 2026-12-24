@@ -135,7 +135,7 @@ test('Wave 2 Multi-Closure UI Wiring, Receipt Honesty & DataCite DOI Fallback', 
   assert.ok(v2Js.includes('dataset.proofKey') && v2Js.includes('dataset.campaignId'), 'lab_v2.js must annotate campaign & proof-key hooks');
 
   // lab_quest.js auto-resolution via /proofs.json, compact Wave 2 detail/title support, anti-fabrication guards & strict CSP
-  assert.ok(questJs.includes('extractCardProofKeys') && questJs.includes('resolveCardClosure') && questJs.includes('proofsByModule'), 'lab_quest.js must resolve closures by proof key or module');
+  assert.ok(questJs.includes('extractCardProofKeys') && questJs.includes('resolveCardClosure') && questJs.includes('loadProofs()'), 'lab_quest.js must resolve closures by proof key or theorem');
   assert.ok(questJs.includes('item.plain_english || item.detail'), 'lab_quest.js must render compact detail fields on append-only Wave 2 cards');
   assert.ok(questJs.includes('w.name || w.title || w.id'), 'lab_quest.js must render wave title fallback cleanly');
   assert.ok(questJs.includes('hasTupleMeta'), 'lab_quest.js must never fabricate default etier=0 badges when card omits etier');

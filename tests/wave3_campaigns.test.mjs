@@ -76,12 +76,12 @@ test('Wave 3 Kernel-Certified B4 LDL^T Ray, B3 C2 Metrics, FP64 Fallback Disclos
   assert.ok(b3.leanModules.includes('PhysProof.Validation.RawData.LvkKerrAreaCert'));
   assert.ok(b3.leanModules.includes('PhysProof.Foundations.Holography.KerrAreaSpinBridge'));
 
-  // Source invariants: FP64 fallback disclosure in lab_v2.js, proofsByKey lazy fetch in lab_quest.js, palette 73
+  // Source invariants: FP64 fallback disclosure in lab_v2.js, list of proofs in lab_quest.js, palette 73
   const v2Js = fs.readFileSync(path.join(ROOT, 'public', 'lab_v2.js'), 'utf8');
   const questJs = fs.readFileSync(path.join(ROOT, 'public', 'lab_quest.js'), 'utf8');
   const palJs = fs.readFileSync(path.join(ROOT, 'public', 'palette.js'), 'utf8');
   assert.ok(v2Js.includes('c.fp64_hardware') && v2Js.includes('A100/H100 503 fallback'));
-  assert.ok(questJs.includes('proofsByKey') && questJs.includes("fetch('/proofs.json')"));
+  assert.ok(questJs.includes('loadProofs()') && questJs.includes('proofs.get(primaryKey)'));
   assert.ok(questJs.includes('item.etier !== undefined && item.etier !== null'), 'lab_quest.js must not fabricate etier=0 when item.etier is null');
   assert.ok(questJs.includes('btn btn-xs btn-verify\', `VERIFY ${ek} (nanoda_lib)`'), 'Secondary proof_keys in #lab/quest must render crisp 1-click verify buttons');
   assert.ok(palJs.includes('COUNTS.proofs_total') && palJs.includes('Proofs in Browser (nanoda_lib)'));

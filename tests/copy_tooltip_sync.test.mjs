@@ -49,11 +49,10 @@ test('v0.18.55 automated copy, counter, version & tooltip sync-parity gate', asy
   );
   assert.ok(!/928\s+Lean\s+declarations/i.test(catalogSrc), 'catalog.rs must not contain stale "928 Lean declarations" copy');
 
-  const labQuestSrc = readText('public/data/lab-quest.json');
-  assert.ok(
-    !/928\s+decls|420131|propext only/i.test(labQuestSrc),
-    'public/data/lab-quest.json must not retain stale 928/420131/propext only hensen2015_e4 fields'
-  );
+  // A proof file can be replaced by one of another size, so only proofs.json has its size.
+  for (const name of ['lab-quest.json', 'lab-silicon.json']) {
+    assert.doesNotMatch(readText(`public/data/${name}`), /"(gz_bytes|gz_kb|after_gz_kb)"/, `public/data/${name} must not copy sizes from proofs.json`);
+  }
 
   // Run scripts/sync_copy_counts.py --check to guarantee zero drift across all synced targets
   const pyBin = process.platform === 'win32' ? 'python' : 'python3';
