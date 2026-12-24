@@ -20,7 +20,9 @@
     "headline_scope_grade": "clauses",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
-    "adversarial_guards": [],
+    "adversarial_guards": [
+      "PhysProof.NeuralControl.KernelReplay.AcrobotHybrid4DCert.acrobot_tightest_leaf_ok"
+    ],
     "audit_notes": "Deterministic AST-verified certificate audit (189 decls, 35 theorems, grade=none)."
   },
   "literature": {

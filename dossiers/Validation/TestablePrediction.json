@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Generic typeclass abstracting theory-vs-experiment validation.",
-    "formal_envelope": "Checks 6 kernel declarations in TestablePrediction.",
+    "formal_envelope": "Checks the kernel declarations in TestablePrediction.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, simp)."
   },
   "epistemic_audit": {

@@ -20,7 +20,9 @@
     "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
-    "adversarial_guards": [],
+    "adversarial_guards": [
+      "PhysProof.Analysis.Operator.IntegerGramPSDCert.int_not_nonneg_of_lt_zero"
+    ],
     "audit_notes": "Deterministic AST-verified certificate audit (105 decls, 60 theorems, grade=none)."
   },
   "literature": {

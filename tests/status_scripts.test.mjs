@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { analyzeLeanSource } from '../public/lean_viewer.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const released = (name) => JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data', name), 'utf8'));
@@ -438,6 +439,60 @@ test('extract_physproof.py: every figure about the four repositories is counted 
     scanned: true, lean_files: 6, unsafe: 1, bv_decide: 1, bv_decide_ceiling: 400, forbidden_total: 1, native_decide_hits: 1, native_decide_files: 1,
     zero_mathlib_core: false,
   });
+});
+
+/** What can stand on the same line before a declaration's keyword, and lines that only look like a declaration. */
+const SPELLINGS = `/-! Spellings — theorem in_the_title : True -/
+theorem plain : True := h
+@[simp] theorem with_an_attribute : True := h
+@[aesop safe (rule_sets := [Foo])] lemma with_nested_brackets : True := h
+@[simp]
+theorem below_its_attribute : True := h
+public theorem exported : True := h
+@[simp, norm_num] protected nonrec theorem with_all_of_it : True := h
+omit [DecidableEq d] in private theorem after_a_command : True := h
+theorem σx_squared : True := h
+@[expose] public noncomputable def a_definition := 1
+@[reducible] public instance : Inhabited Nat := ⟨0⟩
+scoped instance named : Inhabited Nat := ⟨0⟩
+public meta def for_programs := 1
+private opaque hidden : Nat
+structure Box where
+class Boxed where
+inductive Kind
+abbrev Short := Nat
+/-- theorem in_a_doc_comment : True -/
+/- The next line is no
+theorem (it is part of this comment). -/
+-- theorem in_a_line_comment : True
+attribute [local instance 100] named
+deriving instance Repr for Box
+axiom assumed : True
+`;
+const WRITTEN = { theorems: 8, decls: 17 };
+
+test('every written theorem is counted: in the list of modules, among the vendored ones and in the source viewer', async (t) => {
+  const totalsOf = ({ ok, text, metaFile }) => {
+    assert.ok(ok, text);
+    return ['physproof.bin', 'vendor.bin'].map((name) => {
+      const header = fs.readFileSync(path.join(path.dirname(metaFile), name));
+      return { theorems: header.readUInt32LE(60), decls: header.readUInt32LE(20) };
+    });
+  };
+  const added = { 'physproof/PhysProof/Spellings.lean': SPELLINGS, 'physproof/vendor/lib/Spellings.lean': SPELLINGS };
+  const [before, after] = await Promise.all([siteDataOf(t), siteDataOf(t, added)]);
+  const [old, now] = [totalsOf(before), totalsOf(after)];
+  for (const i of [0, 1]) {
+    assert.deepEqual({ theorems: now[i].theorems - old[i].theorems, decls: now[i].decls - old[i].decls }, WRITTEN);
+  }
+  assert.equal(after.meta.stats.total_theorems, now[0].theorems);
+
+  const { lint, outline } = analyzeLeanSource(SPELLINGS);
+  assert.deepEqual({ theorems: lint.theorems, decls: lint.decls }, WRITTEN);
+  assert.deepEqual(lint.axioms.map(({ name }) => name), ['assumed']);
+  const names = outline.map(({ name }) => name);
+  assert.equal(names.length, WRITTEN.decls, 'all but the unnamed instance, and the axiom');
+  assert.ok(names.includes('σx_squared') && names.includes('after_a_command'), names.join());
 });
 
 test('extract_physproof.py: a figure without its source is left out, and Gate 15 says so', async (t) => {

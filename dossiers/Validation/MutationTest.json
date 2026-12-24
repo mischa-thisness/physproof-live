@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Specification strength validation -- deliberately mutate.",
-    "formal_envelope": "Checks 33 kernel declarations in MutationTest.",
+    "formal_envelope": "Checks the kernel declarations in MutationTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, ring)."
   },
   "epistemic_audit": {

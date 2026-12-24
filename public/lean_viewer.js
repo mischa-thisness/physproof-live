@@ -406,7 +406,18 @@ function highlightLeanLine(line, queryLower) {
   return frag;
 }
 
-function analyzeLeanSource(content) {
+// A declaration's keyword and name. Attributes and modifiers may stand on the same line before it, as in
+// `@[simp] public theorem foo`. DECL_LEAD in scripts/extract_physproof.py does the same for the counts of the module pages.
+// A name can start with any letter (`σx_mul_σy`). Only an instance can do without one.
+const DECL_LINE_RE = new RegExp(
+  '^\\s*(?:(?:omit|include|open|set_option|variable)\\b.*?\\bin\\s+)*' +
+    '(?:@\\[(?:[^\\[\\]]|\\[(?:[^\\[\\]]|\\[[^\\[\\]]*\\])*\\])*\\]\\s*)*' +
+    '(?:(?:public|private|protected|noncomputable|partial|unsafe|nonrec|local|scoped|meta)\\s+)*' +
+    "(theorem|lemma|def|abbrev|structure|class|inductive|instance|opaque|axiom)\\b\\s*([\\p{L}_«][\\p{L}\\p{N}_'.!?«»]*)?",
+  'u'
+);
+
+export function analyzeLeanSource(content) {
   const lines = String(content || '').replace(/\r\n?/g, '\n').split('\n');
   const outline = [];
   const imports = []; // { mod, line }
@@ -479,13 +490,14 @@ function analyzeLeanSource(content) {
       lint.escapes.push(lineNo);
     }
 
-    const dm = codeOnly.match(/^\s*(?:(?:private|protected|noncomputable|scoped|local|partial)\s+)*(theorem|lemma|def|abbrev|structure|class|inductive|axiom|instance)\s+([A-Za-z_][A-Za-z0-9_'.]*)/);
-    if (dm) {
+    const dm = codeOnly.match(DECL_LINE_RE);
+    if (dm && (dm[2] || dm[1] === 'instance')) {
       const kind = dm[1];
       const name = dm[2];
-      lint.decls++;
-      if (kind === 'theorem' || kind === 'lemma') lint.theorems++;
       if (kind === 'axiom') lint.axioms.push({ name, line: lineNo });
+      else lint.decls++;
+      if (kind === 'theorem' || kind === 'lemma') lint.theorems++;
+      if (!name) continue;
       // Attach immediately preceding /-- ... -/ docstring (if any) + formal signature preview
       let doc = '';
       for (let dIdx = docBlocks.length - 1; dIdx >= 0; dIdx--) {

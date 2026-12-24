@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Mechanical premise-vacuity checks modeled on Stacks Tag 0F5X.",
-    "formal_envelope": "Checks 45 kernel declarations in ProbePremises.",
+    "formal_envelope": "Checks the kernel declarations in ProbePremises.",
     "proof_engine": "Verified via Lean 4 kernel (omega, decide)."
   },
   "epistemic_audit": {

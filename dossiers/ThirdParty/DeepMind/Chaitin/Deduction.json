@@ -18,7 +18,7 @@
   },
   "summary": {
     "plain_thesis": "Builds the context-indexed Hilbert deduction engine DerivCtx, classical propositional rules, capture-avoiding simultaneous substitution.",
-    "formal_envelope": "Covers 96 pure-kernel declarations spanning context derivations DerivCtx, simultaneous fresh-variable substitution, equational.",
+    "formal_envelope": "Covers the pure-kernel declarations spanning context derivations DerivCtx, simultaneous fresh-variable substitution, equational.",
     "proof_engine": "Implements constructive deduction-theorem translation DerivCtx.deduct into K, S, and contraposition."
   },
   "epistemic_audit": {

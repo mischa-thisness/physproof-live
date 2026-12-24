@@ -25,7 +25,11 @@
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
-    "adversarial_guards": [],
+    "adversarial_guards": [
+      "PaperLib.Matrix.not_isPPT_maxEntangledFinTwo",
+      "PaperLib.Matrix.not_posSemidef_one_kronecker_partialTraceLeft_sub_maxEntangledFinTwo",
+      "PaperLib.Matrix.not_posSemidef_partialTransposeLeft_maxEntangledFinTwo"
+    ],
     "audit_notes": "Vendored Apache-2.0 DeepMind PaperLib matrix module proved cleanly from standard foundations with zero sorrys."
   },
   "literature": {

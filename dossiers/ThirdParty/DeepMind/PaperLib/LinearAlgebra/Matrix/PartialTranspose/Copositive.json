@@ -25,7 +25,11 @@
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
-    "adversarial_guards": [],
+    "adversarial_guards": [
+      "PaperLib.Matrix.not_isKCopositive_linearMapId_finTwo",
+      "PaperLib.Matrix.not_isKPositive_traceShiftSub_finTwo",
+      "PaperLib.Matrix.not_isKPositive_transposeLinearMap_finTwo"
+    ],
     "audit_notes": "Vendored Apache-2.0 DeepMind PaperLib module proved cleanly from standard foundations with zero."
   },
   "literature": {

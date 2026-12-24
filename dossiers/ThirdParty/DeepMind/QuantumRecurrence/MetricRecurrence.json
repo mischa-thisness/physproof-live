@@ -25,7 +25,9 @@
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
-    "adversarial_guards": [],
+    "adversarial_guards": [
+      "PhysProof.ThirdParty.DeepMind.QuantumRecurrence.counterexample_packingNumber_le_coveringNumber"
+    ],
     "audit_notes": "Apache-2.0 DeepMind formal-papers pseudometric recurrence module adapted from Kotowski and Oszmaniec (arXiv:2601.10409v3)."
   },
   "literature": {

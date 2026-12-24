@@ -20,7 +20,9 @@
     "headline_scope_grade": "clauses",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
-    "adversarial_guards": [],
+    "adversarial_guards": [
+      "PhysProof.Metatheory.AsymptoticMDLCompressionBridge.no_computable_prefix_optimal_finder"
+    ],
     "audit_notes": "Clean-room CC0-1.0 PP-0244 bridge (4 decls, pure kernel, zero sorry)."
   },
   "literature": {

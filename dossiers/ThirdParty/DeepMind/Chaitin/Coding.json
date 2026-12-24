@@ -18,7 +18,7 @@
   },
   "summary": {
     "plain_thesis": "Builds object-level PRA AST code terms and internal numeral coding matching codeFun, codeTerm, and codeFormula.",
-    "formal_envelope": "Defines tagTerm syntax constructors, substitution lemmas, and bijective coding projections across 120 declarations.",
+    "formal_envelope": "Defines tagTerm syntax constructors, substitution lemmas, and bijective coding projections.",
     "proof_engine": "Chains tagTerm head-tail projections, truncated-subtraction order bounds, and DerivCtx conditional branching."
   },
   "epistemic_audit": {

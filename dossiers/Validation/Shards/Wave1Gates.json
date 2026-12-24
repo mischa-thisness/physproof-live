@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Kernel and linter gates for 23 Wave 1 OAIMath cones.",
-    "formal_envelope": "Checks 0 kernel declarations in Wave1Gates.",
+    "formal_envelope": "Checks the kernel declarations in Wave1Gates.",
     "proof_engine": "Verified via Lean 4 kernel (exact)."
   },
   "epistemic_audit": {

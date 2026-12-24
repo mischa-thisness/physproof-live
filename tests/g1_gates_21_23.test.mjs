@@ -70,6 +70,27 @@ print(json.dumps({
   assert.deepEqual(out.new_module, ['Demo.a', 'b']);
 });
 
+test('an empty axiom list is a measurement, and a missing one is not', () => {
+  const out = runPy(`
+import json, metadata_v2 as mv2
+std = ["propext", "Classical.choice", "Quot.sound"]
+print(json.dumps({
+    "measured": mv2.measured_axioms({"axioms": std, "axiomMask": 7}, {}, has_decls=True),
+    "measured_none": mv2.measured_axioms({"axioms": [], "axiomMask": 0}, {"axioms": ["propext"], "axiom_mask": 1}, has_decls=True),
+    "stored": mv2.measured_axioms({}, {"axioms": ["propext"], "axiom_mask": 1}, has_decls=True),
+    "never": mv2.measured_axioms({}, {}, has_decls=True),
+    "stays_never": mv2.measured_axioms({"axioms": None, "axiomMask": None}, {"axioms": None, "axiom_mask": None}, has_decls=True),
+    "no_declarations": mv2.measured_axioms({}, {}, has_decls=False),
+}))
+`);
+  assert.deepEqual(out.measured, [['Classical.choice', 'Quot.sound', 'propext'], 7]);
+  assert.deepEqual(out.measured_none, [[], 0], 'an older list must not replace a measured empty one');
+  assert.deepEqual(out.stored, [['propext'], 1]);
+  assert.deepEqual(out.never, [null, null], 'the page says "axioms not on file" for null and "0 axioms" for []');
+  assert.deepEqual(out.stays_never, [null, null]);
+  assert.deepEqual(out.no_declarations, [[], 0]);
+});
+
 test('G1 Gate 22 catches {}, {), trailing ..., chopped operators, and dangling eq while allowing [0, 1)', () => {
   const out = runPy(`
 import json, verify_dossiers as vd

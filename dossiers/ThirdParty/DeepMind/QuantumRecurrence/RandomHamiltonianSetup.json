@@ -25,7 +25,12 @@
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
-    "adversarial_guards": [],
+    "adversarial_guards": [
+      "PhysProof.ThirdParty.DeepMind.QuantumRecurrence.counterexample_prop200_exitTime_lt",
+      "PhysProof.ThirdParty.DeepMind.QuantumRecurrence.hoeffding_ineq_sharp",
+      "PhysProof.ThirdParty.DeepMind.QuantumRecurrence.hoeffding_ineq_sharp_finset",
+      "PhysProof.ThirdParty.DeepMind.QuantumRecurrence.measureReal_compl_goodMomentEvent_le_sharp"
+    ],
     "audit_notes": "Apache-2.0 Google DeepMind formal-papers-2026 port (adapting Kotowski-Oszmaniec arXiv:2601.10409v3, CC)."
   },
   "literature": {

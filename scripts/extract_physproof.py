@@ -98,16 +98,15 @@ TAG_RE = re.compile(r'^\s*add_to_phys_tag\s+"([^"]+)"\s+"([^"]+)"\s+([A-Za-z0-9_
 TIER_RE = re.compile(r'^\s*add_to_phys_tier\s+([A-Za-z0-9_]+)\s+"([^"]+)"\s+([A-Za-z0-9_.\']+)', re.MULTILINE)
 LIT_REF_RE = re.compile(r'^\s*add_to_lit_ref\s+([A-Za-z0-9_]+)\s+"([^"]+)"\s+"([^"]*)"\s+([A-Za-z0-9_.\']+)', re.MULTILINE)
 
-DECL_RE = re.compile(
-    r"^\s*(?:(?:private|protected|noncomputable|partial|unsafe|local|scoped|meta)\s+)*"
-    r"(?:theorem|lemma|def|abbrev|structure|class|inductive|instance|opaque)\b",
-    re.MULTILINE,
+# What may stand on the same line before a declaration's keyword: `omit [Foo α] in`, attributes such as `@[simp]`, modifiers.
+# The counts of the project's modules and of the vendored ones both start with this.
+DECL_LEAD = (
+    r"^[ \t]*(?:(?:omit|include|open|set_option|variable)\b[^\n]*?\bin\s+)*"
+    r"(?:@\[(?:[^\[\]]|\[(?:[^\[\]]|\[[^\[\]]*\])*\])*\]\s*)*"
+    r"(?:(?:public|private|protected|noncomputable|partial|unsafe|nonrec|local|scoped|meta)\s+)*"
 )
-THM_RE = re.compile(
-    r"^\s*(?:(?:private|protected|noncomputable|partial|unsafe|local|scoped|meta)\s+)*"
-    r"(?:theorem|lemma)\b",
-    re.MULTILINE,
-)
+DECL_RE = re.compile(DECL_LEAD + r"(?:theorem|lemma|def|abbrev|structure|class|inductive|instance|opaque)\b", re.MULTILINE)
+THM_RE = re.compile(DECL_LEAD + r"(?:theorem|lemma)\b", re.MULTILINE)
 AXIOM_RE = re.compile(
     r"^\s*(?:(?:private|protected|local|scoped)\s+)*axiom\s+([A-Za-z_][A-Za-z0-9_']*)",
     re.MULTILINE,
@@ -1516,16 +1515,6 @@ VENDOR_DECL_NAME_RE = re.compile(
     r"(?:theorem|lemma|def|abbrev|structure|class|inductive|opaque)\s+([A-Za-z_][A-Za-z0-9_'.]*)",
     re.MULTILINE,
 )
-VENDOR_DECL_RE = re.compile(
-    r"^\s*(?:(?:public|private|protected|noncomputable|partial|unsafe|local|scoped|meta)\s+)*"
-    r"(?:theorem|lemma|def|abbrev|structure|class|inductive|instance|opaque)\b",
-    re.MULTILINE,
-)
-VENDOR_THM_RE = re.compile(
-    r"^\s*(?:(?:public|private|protected|noncomputable|partial|unsafe|local|scoped|meta)\s+)*"
-    r"(?:theorem|lemma)\b",
-    re.MULTILINE,
-)
 VENDOR_IMPORT_RE = re.compile(
     r"^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([A-Za-z0-9_.]+)",
     re.MULTILINE,
@@ -1603,8 +1592,8 @@ def extract_vendor_bin(
         desc = extract_module_docstring(src)
         code = strip_lean_comments_and_strings(src)
         code_no_check = re.sub(r"^\s*#(?:check|eval|print|reduce)\b.*$", "", code, flags=re.M)
-        decls = len(VENDOR_DECL_RE.findall(code))
-        theorems = len(VENDOR_THM_RE.findall(code))
+        decls = len(DECL_RE.findall(code))
+        theorems = len(THM_RE.findall(code))
         sorrys = len(SORRY_WORD_RE.findall(code_no_check))
         axioms = len(AXIOM_RE.findall(code_no_check))
         guard_count = len(PURE_GUARD_RE.findall(code))

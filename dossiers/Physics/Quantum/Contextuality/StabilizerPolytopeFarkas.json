@@ -2,7 +2,7 @@
   "module": "PhysProof.Physics.Quantum.Contextuality.StabilizerPolytopeFarkas",
   "fingerprints": {
     "decl_sig_sha256": "572c2355a83e5cfffe667454c7d9b8e01f8e8984157ac9596908dc5f9d51b0ae",
-    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "dd125ea362f984d0677b75d3fba1086d6236816f3060a9f427f1c2205fb362ad"
   },
   "coverage_tier": "standard",

@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Module-sealed gates for 3 Wave 2A OAIMath cones.",
-    "formal_envelope": "Verifies 0 declarations (0 theorems) in Wave2A2Gates.",
+    "formal_envelope": "Verifies the declarations in Wave2A2Gates.",
     "proof_engine": "Checked via Lean 4 kernel gate assertions."
   },
   "epistemic_audit": {

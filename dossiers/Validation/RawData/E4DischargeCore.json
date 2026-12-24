@@ -2,7 +2,7 @@
   "module": "PhysProof.Validation.RawData.E4DischargeCore",
   "fingerprints": {
     "decl_sig_sha256": "096a3b332651cf4945c82c5dd1b8fa5ba4cc27b3e25e0fb7f8aeca3adfe82b9b",
-    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
   "coverage_tier": "standard",

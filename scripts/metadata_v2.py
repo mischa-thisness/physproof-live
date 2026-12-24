@@ -831,6 +831,17 @@ def merge_decl_names(stored: list[str], parsed: list[str], *, unchanged: bool) -
     return list(dict.fromkeys([*stored, *parsed]))
 
 
+def measured_axioms(record: dict[str, Any], stored: dict[str, Any], *, has_decls: bool) -> tuple[list[str] | None, int | None]:
+    """A module's axiom list and mask as Lean measured them, or `(None, None)` for a module with declarations that Lean never measured.
+
+    An empty list is a result ("0 axioms"), so it must neither stand for a missing one nor give way to an older list.
+    """
+    for axioms, mask in ((record.get("axioms"), record.get("axiomMask")), (stored.get("axioms"), stored.get("axiom_mask"))):
+        if axioms is not None:
+            return sorted({str(a) for a in axioms}), int(mask or 0)
+    return (None, None) if has_decls else ([], 0)
+
+
 def read_repo_source_text(repo: Path | None, rel: str, git_ref: str | None = None) -> str | None:
     """Read a repo file either from committed `git_ref` (preferred on dirty trees) or working tree."""
     if not repo or not rel:
@@ -1774,13 +1785,12 @@ def build_metadata_v2_and_pplg(
                     or sha256_canonical(decl_names)
                 )
 
-        axioms_list = sorted({str(a) for a in (rm.get("axioms") or prev_kt.get("axioms") or [])})
+        axioms_list, axiom_mask = measured_axioms(rm, prev_kt, has_decls=bool(decl_names))
         axiom_sha = (
             (rm.get("fingerprints") or {}).get("axiom_closure_sha256")
             or (prev_kt.get("fingerprints") or {}).get("axiom_closure_sha256")
-            or sha256_canonical(axioms_list)
+            or sha256_canonical(axioms_list or [])
         )
-        axiom_mask = int(rm.get("axiomMask") if rm.get("axiomMask") is not None else (prev_kt.get("axiom_mask") or 0))
 
         # Linked measurements (for empirical_links_sha256 — strictly deterministic from Layer 2 + lockfile!)
         mod_e3 = verified_e3_by_mod.get(mpath, [])
@@ -2166,7 +2176,7 @@ def build_metadata_v2_and_pplg(
         node_ext_rows.append(
             (
                 constructive_pct & 0xFF,
-                axiom_mask & 0xFF,
+                (axiom_mask or 0) & 0xFF,
                 scope_empirical_pack & 0xFF,
                 bridge_prov_flags & 0xFF,
                 min(0xFFFFFFFF, max(0, elab_ms)),
@@ -2310,6 +2320,7 @@ def build_metadata_v2_and_pplg(
         primary_grade = str(cmm["scopeGrade"] or "none")
         emp_tier = str(cmm["empiricalTier"] or "E0")
         bridge_tier = str(cmm["bridgeTier"] or "B0")
+        axioms_known = cmm["axioms"] is not None
         axioms_list = cmm["axioms"] or []
         std_axioms = {"propext", "Classical.choice", "Quot.sound"}
         custom_axioms = [a for a in axioms_list if a not in std_axioms and not a.startswith("Lean.ofReduce")]
@@ -2322,8 +2333,10 @@ def build_metadata_v2_and_pplg(
         thm_cnt = max(0, int(m.get("theorems") or 0))
         is_probe_degen_dom = (degen_cnt > 0) and (thm_cnt == 0 or degen_cnt >= max(1, (thm_cnt + 1) // 2))
 
-        # S_K (0..30): Purity (0..10) + Proof Mass (0..12) + Scope/Constructivity (0..8)
-        if not has_sorry and not custom_axioms and not uses_nd:
+        # S_K (0..30): Purity (0..10) + Proof Mass (0..12) + Scope/Constructivity (0..8); no purity points without a measurement
+        if not axioms_known:
+            sk_pure = 0.0
+        elif not has_sorry and not custom_axioms and not uses_nd:
             sk_pure = 10.0
         elif not has_sorry and not custom_axioms and uses_nd:
             sk_pure = 8.0
@@ -2348,7 +2361,7 @@ def build_metadata_v2_and_pplg(
             "refutes": 3.5,
             "conditional_on": 1.5,
         }.get(primary_grade, 2.5 if mpath in tags_by_mod else (1.0 if m.get("guarded") else 0.0))
-        is_cic0 = (not has_sorry) and (len(axioms_list) == 0) and (thm_cnt > 0 or data_tot > 0)
+        is_cic0 = axioms_known and (not has_sorry) and (len(axioms_list) == 0) and (thm_cnt > 0 or data_tot > 0)
         has_wasm = mpath in proofs_by_mod
         if is_cic0 or has_wasm:
             constr_pts = 3.0

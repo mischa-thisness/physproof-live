@@ -18,7 +18,7 @@
   },
   "summary": {
     "plain_thesis": "Establishes zero import natural number coding primitives including Cantor pairing, injective list encoding, ternary.",
-    "formal_envelope": "Covers 55 zero import kernel declarations proving Cantor pairing bijectivity, strict tag.",
+    "formal_envelope": "Covers the zero import kernel declarations proving Cantor pairing bijectivity, strict tag.",
     "proof_engine": "Proves pairing bijectivity and strict subterm size bounds by structural."
   },
   "epistemic_audit": {

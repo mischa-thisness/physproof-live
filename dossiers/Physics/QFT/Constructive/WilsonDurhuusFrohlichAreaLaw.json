@@ -2,7 +2,7 @@
   "module": "PhysProof.Physics.QFT.Constructive.WilsonDurhuusFrohlichAreaLaw",
   "fingerprints": {
     "decl_sig_sha256": "fbb259d35a428cb11bc30f1f938ff8a55e4334d16b1ef2e4c70457f9c6fb10f3",
-    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "c931ba1b4388394bc4b2dd0ae8c33d634a672d92d043fe762bf30fb60348ea94"
   },
   "coverage_tier": "standard",

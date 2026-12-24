@@ -20,7 +20,9 @@
     "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
-    "adversarial_guards": [],
+    "adversarial_guards": [
+      "PhysProof.InformationTheory.VariationalMDL.jensen_log_marginal_kraft_counterexample"
+    ],
     "audit_notes": "Clean-room CC0-1.0 whole-graded PP-0241 kernel_pure module (72 decls, 0 sorry, 0 custom axioms)."
   },
   "literature": {

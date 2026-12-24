@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Enforces compile-time confinement for sorryAx-bearing.",
-    "formal_envelope": "Checks 18 kernel declarations in SorryCarriers.",
+    "formal_envelope": "Checks the kernel declarations in SorryCarriers.",
     "proof_engine": "Verified via Lean 4 kernel (exact, simp)."
   },
   "epistemic_audit": {

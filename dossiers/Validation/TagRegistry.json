@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Assigns unique PP-XXXX tags, @[phys_tier] purity pins.",
-    "formal_envelope": "Checks 67 kernel declarations in TagRegistry.",
+    "formal_envelope": "Checks the kernel declarations in TagRegistry.",
     "proof_engine": "Verified via Lean 4 kernel (have, simp)."
   },
   "epistemic_audit": {
