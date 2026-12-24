@@ -116,7 +116,7 @@ export function verifyProofInSharedWorker(item, onProgress = null) {
         pendingReqs.delete(myId);
         if (msg.type === 'done' && msg.report?.proves_target === true) {
           const stats = extractReportStats(msg.report, msg.timings?.verifyMs);
-          recordVerifiedProof(key, stats);
+          if (!item.rawBytes) recordVerifiedProof(key, stats);
           resolve({
             ok: true,
             ...stats,
@@ -133,7 +133,9 @@ export function verifyProofInSharedWorker(item, onProgress = null) {
         }
       },
     });
-    w.postMessage({ id: myId, url: item.url, targetDecl: item.decl });
+    const payload = { id: myId, url: item.url, targetDecl: item.decl };
+    if (item.rawBytes instanceof Uint8Array) payload.rawBytes = item.rawBytes;
+    w.postMessage(payload);
   });
 }
 

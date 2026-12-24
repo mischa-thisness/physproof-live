@@ -1588,7 +1588,32 @@
       "raw_bytes": 1017686,
       "wasm_profile": "mobile_instant",
       "zero_axioms": true
+    },
+    {
+      "key": "ym_area_law_cic0",
+      "tier": "PhysProof · PP-0254 Pure CIC_0 (<200ms)",
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonDurhuusFrohlichAreaLaw",
+      "decl": "PhysProof.YM.ym_area_law_cic0",
+      "summary": "PP-0254 Constructive Yang-Mills strong-coupling lattice certificate: exact stereographic Pythagorean SU(2) rational links, full 4-link Wilson plaquette gauge invariance, and monotone area-law Creutz decay via zero-shortcut binary Pos/BNat induction [Tier-0 Pure CIC_0: 197 cone decls, 0 axioms, 0 quots, 0 opaques, 131 ms kernel.wasm + 1.4 ms noetheron.wasm].",
+      "url": "/proof-ym_area_law_cic0.ndjson.gz",
+      "gz_bytes": 73357,
+      "raw_bytes": 465002,
+      "wasm_profile": "mobile_instant",
+      "zero_axioms": true
+    },
+    {
+      "key": "ym_gribov_copy_cic0",
+      "tier": "PhysProof · PP-0256 Pure CIC_0 (<250ms)",
+      "module": "PhysProof.Geometry.FiberBundle.GaugeTransformation",
+      "decl": "PhysProof.YM.ym_gribov_copy_cic0",
+      "summary": "PP-0256 3D Coulomb Gribov-copy & Faddeev-Popov horizon certificate on compact 2^3 SU(2) lattice: exact stereographic rational copy pair (D=5), 21x21 LDL^T positivity inside Omega (+288) vs negative Rayleigh mode outside Omega (-10368) via zero-shortcut binary Pos/BNat induction [Tier-0 Pure CIC_0: 259 cone decls, 0 axioms, 0 quots, 0 opaques, 203 ms kernel.wasm + 4.8 ms noetheron.wasm].",
+      "url": "/proof-ym_gribov_copy_cic0.ndjson.gz",
+      "gz_bytes": 88560,
+      "raw_bytes": 563262,
+      "wasm_profile": "mobile_instant",
+      "zero_axioms": true
     }
   ],
-  "proof_count": 136
+  "proof_count": 136,
+  "total": 143
 }

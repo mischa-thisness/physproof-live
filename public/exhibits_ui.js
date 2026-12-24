@@ -620,6 +620,99 @@ export function createExhibitsPop({ pop, btn, assetUrl, openLeanViewer, ensureKe
     return wrap;
   }
 
+  function renderThreeYmTraps(ex) {
+    const d = ex.data || {};
+    const traps = Array.isArray(d.traps) ? d.traps : [];
+    const wrap = el('div', 'exh-detail');
+    let selectedIdx = 0;
+
+    const banner = el('div', 'exh-banner');
+    banner.append(
+      el(
+        'p',
+        'exh-banner-lead',
+        `${plain(traps.length)} Yang-Mills traps proved in stock Lean 4 with explicit counterexamples, retiring ${plain(d.retired_axioms_count)} live project axioms and backed by ${plain(d.tamper_mutants_count)}×2 dual-Wasm tamper-checked CIC_0 closures.`
+      ),
+      el('span', 'pill c-pure', `${plain(traps.length)} KERNEL TRAPS`)
+    );
+
+    const sec = el('div', 'exh-sec');
+    const secHdr = el('div', 'exh-sec-hdr');
+    const trapPill = el('span', 'pill c-live', '');
+    secHdr.append(el('span', '', 'SELECT A FORMALIZED YANG-MILLS TRAP'), trapPill);
+
+    const chips = el('div', 'exh-chip-row');
+    const chipBtns = [];
+    const detailTitle = el('p', 'exh-banner-lead', '');
+    const detailProse = el('p', 'exh-prose', '');
+    const declRow = el('div', 'exh-chip-row');
+    const kv = el('div', 'exh-kv-grid');
+
+    const update = () => {
+      const tr = traps[selectedIdx] || null;
+      for (let i = 0; i < chipBtns.length; i++) chipBtns[i].classList.toggle('is-active', i === selectedIdx);
+      trapPill.textContent = tr?.status_badge || MISSING;
+      detailTitle.textContent = tr ? `${tr.index} · ${tr.title}` : MISSING;
+      detailProse.textContent = tr?.thesis || MISSING;
+      declRow.textContent = '';
+      if (tr) {
+        declRow.append(
+          el('span', 'pill c-pure', `${tr.tag || MISSING} · ${tr.main_decl || MISSING}`),
+          el('span', 'pill c-sorry', `GUARD · ${tr.guard_decl || MISSING}`)
+        );
+      }
+      kv.textContent = '';
+      for (const item of tr?.kv || []) {
+        const cell = el('div', 'exh-kv');
+        cell.append(
+          el('span', 'exh-kv-k', item.k || MISSING),
+          el('span', `exh-kv-v ${toneClass(item.tone)}`.trim(), item.v ?? MISSING),
+          el('span', 'exh-kv-sub', item.sub || '')
+        );
+        kv.append(cell);
+      }
+    };
+
+    traps.forEach((tr, idx) => {
+      const b = el('button', 'exh-chip', `${tr.index} · ${tr.short_label}`);
+      b.type = 'button';
+      b.dataset.trapId = tr.id;
+      b.addEventListener('click', () => {
+        selectedIdx = idx;
+        update();
+      });
+      chips.append(b);
+      chipBtns.push(b);
+    });
+    update();
+    sec.append(secHdr, chips, detailTitle, detailProse, declRow, kv);
+
+    const scopeNote = el('p', 'exh-prose', d.scope_disclaimer || MISSING);
+    const actions = el('div', 'exh-chip-row');
+    const labBtn = el('button', 'btn btn-xs', 'OPEN YANG-MILLS LAB (#lab/ym) ↗');
+    labBtn.type = 'button';
+    labBtn.addEventListener('click', () => {
+      close(false);
+      switchView?.('lab', 'ym');
+    });
+    const verAreaBtn = el('button', 'btn btn-xs btn-verify', 'VERIFY AREA LAW IN KERNEL');
+    verAreaBtn.type = 'button';
+    verAreaBtn.addEventListener('click', () => {
+      close(false);
+      ensureKernelDrawer?.(true, d.verify_area_key);
+    });
+    const verGribovBtn = el('button', 'btn btn-xs btn-verify', 'VERIFY GRIBOV COPY IN KERNEL');
+    verGribovBtn.type = 'button';
+    verGribovBtn.addEventListener('click', () => {
+      close(false);
+      ensureKernelDrawer?.(true, d.verify_gribov_key);
+    });
+    actions.append(labBtn, verAreaBtn, verGribovBtn);
+
+    wrap.append(banner, sec, scopeNote, actions, renderSourcesBar(ex.sources));
+    return wrap;
+  }
+
   function renderDetail(ex) {
     pop.textContent = '';
     pop.append(makeHeader(`${ex.index} · ${ex.title.toUpperCase()}`, true));
@@ -628,6 +721,7 @@ export function createExhibitsPop({ pop, btn, assetUrl, openLeanViewer, ensureKe
     else if (ex.slug === 'eleven-broken-chips') pop.append(renderElevenBrokenChips(ex));
     else if (ex.slug === 'signed-byte-fix') pop.append(renderSignedByteFix(ex));
     else if (ex.slug === 'price-of-forgetting') pop.append(renderPriceOfForgetting(ex));
+    else if (ex.slug === 'three-ym-traps') pop.append(renderThreeYmTraps(ex));
   }
 
   function render() {

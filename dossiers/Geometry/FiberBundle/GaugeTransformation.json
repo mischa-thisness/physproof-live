@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.GaugeTransformation",
   "fingerprints": {
-    "decl_sig_sha256": "526ce583c7b909a4902dcff5caf55ab9885fb21e9fb3b00a65e0cf421f870960",
+    "decl_sig_sha256": "c434c35da283fa60e30818d381c0271886c26d7e3a7a231fe92673ffa04d8afd",
     "axiom_closure_sha256": "2332a1d1ff6d775f2d8be2a215a3ea426a7c98ac37aa8d4ea057c425803f8a15",
-    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+    "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -12,45 +12,49 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes the principal-bundle gauge group, connection orbits, a continuous-division counterexample, an axiomatized.",
-    "formal_envelope": "Proves Group on GaugeTransformation, gaugeEquivalent_equiv, division_hypothesis_is_necessary, rfl placeholder Yang-Mills invariance.",
-    "proof_engine": "Topological group continuity composition, torsor division uniqueness."
+    "plain_thesis": "Principal-bundle gauge groups, division necessity, and 3D S^3 Singer-Gribov obstruction (PP-0256).",
+    "formal_envelope": "GaugeTransformation Group, cexBundle, and gribov_no_global_gauge via pi_3(SU(2))~=Z with C^0 controls.",
+    "proof_engine": "Torsor division continuity and TauCeti.SU2 homotopy obstruction."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "none",
+    "headline_scope_grade": "special_case",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
-      "PhysProof.GaugeInvRefutation.cexBundle_not_hasContinuousDivision"
+      "PhysProof.GaugeInvRefutation.cexBundle_not_hasContinuousDivision",
+      "PhysProof.gribov_connectedness_is_necessary",
+      "PhysProof.gribov_c0_upper_bound_is_necessary"
     ],
-    "audit_notes": "Group algebra, counterexample cexBundle, and imported SU(2) wrappers are pure."
+    "audit_notes": "Pure kernel (0 sorry, 0 axioms); PP-0256 retires gribov_no_global_gauge_axiom."
   },
   "literature": {
     "bib_keys": [
       "KobayashiNomizu1963",
+      "Singer1978",
+      "Gribov1978",
       "DeepMindFormalPapers2026"
     ],
     "lineage": {
       "origin": {
         "bib_key": "KobayashiNomizu1963",
-        "ref": "Ch. II, Sec. 1-6",
-        "role": "Equivariant vertical automorphisms and G-valued gauge maps on principal bundles"
+        "ref": "Ch. II",
+        "role": "Principal-bundle gauge maps"
       },
       "direct_formalized_source": {
         "bib_key": "DeepMindFormalPapers2026",
-        "ref": "GaugePiThree.{AdjointBundleForms,ConnectionAffineWitnes}",
-        "role": "Lean 4 principal-bundle adjoint form and gauge action foundations"
+        "ref": "GaugePiThree",
+        "role": "Adjoint forms and gauge action"
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Requires explicit HasContinuousDivision via division_continuous on PrincipalBundle, justified by cexBundle.",
+    "hypothesis_delta": "Requires HasContinuousDivision (cexBundle) and C^0 topology upper bound.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Has FiberBundle and topological groups.",
-      "physlib_physlean": "Local matrix gauge transformations only.",
-      "coq_rocq": "Group actions formalized; lacks principal-bundle.",
-      "isabelle_afp": "Topological groups exist; no principal-bundle.",
-      "other_lean": "Integrates and extends DeepMind GaugePiThree."
+      "mathlib4": "FiberBundle.",
+      "physlib_physlean": "Matrix gauge.",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "Extends GaugePiThree."
     }
   },
   "empirical": {
@@ -61,9 +65,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Continuous vertical automorphisms of topological principal G-bundles.",
+      "validity_envelope": "Principal G-bundles and 3D SU(2) connections on D^3.",
       "where_idealization_breaks": [
-        "Large non-contractible gauge transformations classified by nontrivial."
+        "4D S^4 instantons and PDE Coulomb copies stay outside scope."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,20 +81,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Vertical bundle automorphisms shift each fiber equivariantly, grouping connection forms into gauge.",
-    "paper_vs_kernel_trap": "Equivariant vertical maps need not invert continuously; cexBundle refutes it without HasContinuousDivision.",
-    "key_equation_ascii": "(f.gaugeElement p) * p = f(p),  f_inv(p) = (f.gaugeElement p)^(-1) * p",
+    "physical_picture": "Boundary-trivial SU(2) gauge maps on D^3 descend to S^3 -> SU(2); nontrivial pi_3(SU(2))=Z blocks any continuous global slice.",
+    "paper_vs_kernel_trap": "Both HasContinuousDivision (cexBundle) and the C^0 topology bound are proved strictly necessary as kernel theorems.",
+    "key_equation_ascii": "pi_3(SU(2)) ~= Z => no global slice",
     "glossary_anchors": [
       "assert-pure-kernel",
-      "gate0-anti-goodhart",
-      "mathlib-linter"
+      "gate0-anti-goodhart"
     ]
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Continuous torsor division on PrincipalBundle",
       "formal_binder": "PB.division_continuous : Continuous PB.division",
-      "what_breaks_if_dropped": "Without division_continuous, a gauge map's inverse can be discontinuous.",
+      "what_breaks_if_dropped": "Without division_continuous, cexBundle gives a discontinuous inverse.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.GaugeInvRefutation.cexBundle_not_hasContinuousDivision",
       "witness_module": "PhysProof.Geometry.FiberBundle.GaugeTransformation"
@@ -107,16 +110,14 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.ConnectionForm.form_apply_basePoint_indep",
-    "informal_claim": "Evaluating a ConnectionForm at bundle point q on tangent data.",
+    "headline_decl": "PhysProof.gribov_no_global_gauge",
+    "informal_claim": "No continuous global Coulomb slice exists on compactified 3D SU(2) connections.",
     "key_tactic_idioms": [
-      "have",
-      "rw",
       "apply"
     ],
-    "anti_goodhart_lesson": "Omitting continuous torsor division lets forward gauge maps.",
+    "anti_goodhart_lesson": "Prove necessity of both division continuity and C^0 bounds.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove conjugation covariance of holonomy loops and trace."
+  "open_next_step": "Extend to 4D S^4 Sobolev slices."
 }

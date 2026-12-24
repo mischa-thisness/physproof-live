@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.GUT.FmsMechanism",
+  "fingerprints": {
+    "decl_sig_sha256": "d844416fd8a65b15f73f3044f3ab27373a05df7172fd75c691eb35a7a2361b5f",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves SU(2) FMS gauge-invariant Higgs/vector composites, Elitzur <Phi>=0, and positive vector channels (PP-0255).",
+    "formal_envelope": "Gauge invariance of O_H=||Phi||^2 and vector triplet, zero-sqrt radial covariance, Proca bound, and controls.",
+    "proof_engine": "SU(2) conjugation, center-shift Haar symmetry, and interacting two-link hopping integrals."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.FmsMechanism.fms_tilted_naive_vev_re_pos",
+      "PhysProof.FmsMechanism.twoLinkHoppingAction_nonconst"
+    ],
+    "audit_notes": "Pure kernel (0 sorry, 0 axioms); retires FmsMechanismHolds.placeholder."
+  },
+  "literature": {
+    "bib_keys": [
+      "FrohlichMorchioStrocchi1981",
+      "OsterwalderSeiler1978"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "FrohlichMorchioStrocchi1981",
+        "ref": "NPB 190",
+        "role": "Composite Higgs spectrum"
+      },
+      "direct_formalized_source": {
+        "bib_key": "FrohlichMorchioStrocchi1981",
+        "ref": "Sec. 2-4",
+        "role": "Lattice SU(2) composites"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Finite-lattice SU(2) FMS; continuum pole positions remain outside scope.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Haar measure and matrices.",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "Retires FmsMechanismHolds."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-lattice SU(2) gauge-Higgs models.",
+      "where_idealization_breaks": [
+        "Continuum pole-mass matching remains open."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Local gauge symmetry forces <Phi>=0 by Elitzur while gauge-invariant O_H=||Phi||^2 and vector composites stay positive.",
+    "paper_vs_kernel_trap": "Fixed-norm scalars trivialize <O_H>; variable radial covariance and non-constant hopping prevent vacuity.",
+    "key_equation_ascii": "<Phi>=0, E[(O_V^a)^2]>0, O_H=||Phi||^2",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "headline-scope-ledger"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Gauge invariance of Boltzmann action",
+      "formal_binder": "(hS_inv : ∀ g U h, S (gaugeAct g U h) = S (U, h))",
+      "what_breaks_if_dropped": "Gauge-breaking tiltedHiggsAction yields strictly positive <Re(Phi)> > 0.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.FmsMechanism.fms_tilted_naive_vev_re_pos",
+      "witness_module": "PhysProof.Physics.GUT.FmsMechanism"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.1,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.FmsMechanism.fms_composite_vector_sq_pos",
+    "informal_claim": "Gauge-invariant SU(2) lattice actions yield <Phi>=0 and strictly positive composite vector moment.",
+    "key_tactic_idioms": [
+      "calc",
+      "ring"
+    ],
+    "anti_goodhart_lesson": "Require radial expansions and non-constant hopping controls.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect FMS composites to PDG m_H/m_W metrology."
+}

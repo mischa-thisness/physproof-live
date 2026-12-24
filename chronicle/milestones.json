@@ -25,6 +25,161 @@
   },
   "milestones": [
     {
+      "id": "dr-49df-constructive-ym-fms-gribov",
+      "short_label": "DR-49DF · YM Area Law, FMS & Gribov",
+      "date_utc": "2026-12-24T01:30:00Z",
+      "title": "DR-20261223-49DF: Constructive 4D Yang-Mills Area Law, Gauge-Invariant FMS Higgs, 3D Singer-Gribov & #lab/ym",
+      "summary": "Executed the 4-wave Constructive Yang-Mills, FMS Higgs, 3D Singer-Gribov & GrandUnification Capstone Expedition (DR-20261223-49DF) across PhysProof, physproof-forge, and physproof-live: proved the finite-box-uniform 4D Durhuus-Frohlich rectangular R x T Wilson loop area law |<W(R,T)>| <= exp(-sigma(beta) R T) for SU(N) (N >= 2, 0 < beta <= 1/160, sigma(beta) > log 2, PP-0254) with an explicit N = 1 abelian counterexample; cleanly retired 4 live project axioms (65 -> 61 live, 58 -> 62 locked via assert_axiom_retired): transferMatrix_spectral_square_root_exists (PP-0007), FmsMechanismHolds.placeholder (PP-0255), gribov_no_global_gauge_axiom (PP-0256), and BekensteinVerificationBoundHolds.placeholder (PP-0014, leaving grand_unified_bootstrap 100% placeholder-free); ran strict IEEE-754 FP64 4D SU(2) 8^4 + 4D SU(3) 6^4 Creutz scans and 3D periodic SU(2) Coulomb Gribov horizon discovery on pool U1 (0.114 / 8.0 CU, 0 leaked sessions); compiled two zero-shortcut binary Pos/BNat pure-CIC_0 dual-Wasm closures (ym_area_law_cic0 465 KiB / 131 ms, ym_gribov_copy_cic0 563 KiB / 203 ms, proves_target=true, changed_builtins=[], 0 axioms, 143/143 3-kernel quorum, symmetric 2x2 tamper arena rejecting both corrupted .ndjson proof terms in kernel.wasm and corrupted .bdag files in noetheron.wasm); and shipped the strictly lazy 13th Lab panel #lab/ym (+0 B cold boot, strict CSP, OLED #000000, Chrome E2E anti-regression gate) plus Exhibit 06 (#exhibits/three-ym-traps).",
+      "commits": {
+        "physproof": "a3418d30",
+        "physproof_system": "81e37c9",
+        "physproof_live": "4e2d266"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.40",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Blind 3-mode /lean-audit (vacuity_hunter, warrant_fidelity_auditor, axiom_and_def_surface_auditor on Gemini Neon XHigh) passed 3/3 after repairing all 5 pre-merge catches (Rindler positivity guard 0 < R in GrandUnification, 8 partialDomainJunk div/sqrt/log/inv scrubs across WilsonDurhuusFrohlichAreaLaw and GaugeTransformation, anti-tautology variable-length FMS radial covariance + 4 interacting/negative controls, dual-polar connectedness & C^0-upper-bound necessity proofs in Singer-Gribov, and simp-ceiling + Crossref DOI semantic lock). Stock Lean v4.37.0 RootGates built green (0 errors across all root linters, 0 hygiene violations across 1,842 files, muon_gminus2_wp25.pin.json statement_sha256 unchanged with 4/4 verify-pin PASS after Spec-Change: neutral_alignment for removed stale Linter.lean:1117 decl), both pure-CIC_0 closures cleared all 4 independent kernels — nanoda_lib (proves_target=true, changed_builtins=[], 131 ms / 203 ms at Chrome 500 KB stack), con-ron --verified (84.2 ms / 107.2 ms), con-leche --verified (98.9 ms / 151.2 ms) for a 137/137 3-kernel quorum, and noetheron.wasm (1.4 ms / 4.8 ms, rc=0 + tamper .bdag rejected) — and physproof-forge killed 244/244 guard mutants (0 survived).",
+        "escape_hatches": 0,
+        "print_axioms": "wilsonW_durhuusFrohlich_area_law_beta, temporalTransferMatrix_positive_unconditional, fms_mechanism_statement, gribov_no_global_gauge, casini_bekenstein_rindler_witness: [propext, Classical.choice, Quot.sound]; ym_area_law_cic0 & ym_gribov_copy_cic0: [] (strictly zero axioms, 0 Quot, 0 opaque, 0 native Nat shortcuts)."
+      },
+      "metrics": {
+        "dual_b3_e3": 5,
+        "b3_edges": 19,
+        "e3_modules": 93,
+        "e3_witnesses": 2701,
+        "whole_headlines": 66,
+        "deep_dossiers": 1885,
+        "live_axioms": 61,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 143
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 2,
+        "live_axioms": -4,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 2
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.QFT.Constructive.WilsonDurhuusFrohlichAreaLaw",
+          "PhysProof.Physics.GUT.FmsMechanism"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Physics.QFT.Constructive.TransferMatrix",
+          "PhysProof.Physics.GUT.SymmetryBreaking",
+          "PhysProof.Geometry.FiberBundle.GaugeTransformation",
+          "PhysProof.Targets.GrandUnification",
+          "PhysProof.Axioms.LiveAxiomInventory",
+          "PhysProof.Axioms.MathLibDebt"
+        ],
+        "root_gates": [
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry",
+          "PhysProof.Validation.HeadlineScopeLedger"
+        ]
+      },
+      "pp_tags": [
+        "PP-0254",
+        "PP-0007",
+        "PP-0255",
+        "PP-0256",
+        "PP-0014"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "DR49DF-AUDIT-01",
+          "title": "Positive Rindler Radius Guard in GrandUnification Casini-Bekenstein Witness",
+          "module": "PhysProof.Targets.GrandUnification",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Initial retirement of BekensteinVerificationBoundHolds.placeholder risked allowing non-positive Rindler radius R <= 0 or silencing a physical hypothesis with an underscore.",
+          "kernel_fix": "Added explicit (hR : 0 < R) guard yielding the genuine positive-circumference conjunct 0 < 2 * Real.pi * R directly from casini_bekenstein_from_relative_entropy with 0 unusedPhysicsHyp."
+        },
+        {
+          "id": "DR49DF-AUDIT-02",
+          "title": "Partial-Domain div/sqrt/log/inv Scrub Across Area Law & Singer-Gribov Proofs",
+          "module": "PhysProof.Physics.QFT.Constructive.WilsonDurhuusFrohlichAreaLaw",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Intermediate slab-operator contraction lemmas and 3 private quaternion ODE helpers in GaugeTransformation triggered 8 partialDomainJunk findings on unguarded div/Real.sqrt/Real.log/inv.",
+          "kernel_fix": "Rewrote slab-operator inequalities without unguarded division/sqrt/log and wrapped g^-1 in private def pointedGaugeInvQuat, holding #ratchet_partial_domain_junk at 0 new hits."
+        },
+        {
+          "id": "DR49DF-AUDIT-03",
+          "title": "Degenerate Constant-Length FMS Conjunct Replaced by Variable-Length Radial Covariance",
+          "module": "PhysProof.Physics.GUT.FmsMechanism",
+          "severity": "critical",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Blind /lean-audit flagged a constant-length conjunct inside FmsMechanismHolds as degenerate without an interacting non-constant action control.",
+          "kernel_fix": "Removed the degenerate conjunct, proved zero-Real.sqrt variable-length radial covariance expansions (fmsHiggsComposite_radial_expansion, fmsHiggsComposite_covariance_expansion), and added 4 interacting/negative controls (tiltedHiggsAction breaking Elitzur, v=0 vanishing vector channel, and gauge-invariant non-constant twoLinkHoppingAction)."
+        },
+        {
+          "id": "DR49DF-AUDIT-04",
+          "title": "Dual-Polar Necessity Proofs for 3D Compactified S^3 Singer-Gribov Obstruction",
+          "module": "PhysProof.Geometry.FiberBundle.GaugeTransformation",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Stating an obstruction over an abstract GribovAdmissibleTopology risks vacuity unless concrete inhabitation and necessity of both topological hypotheses are kernel-proved.",
+          "kernel_fix": "Constructed concrete inhabited c0ConnectionTopology, proved smoothSU2Connection3_nontrivial, and proved dual-polar necessity theorems gribov_connectedness_is_necessary and gribov_c0_upper_bound_is_necessary."
+        },
+        {
+          "id": "DR49DF-AUDIT-05",
+          "title": "Zero-Shortcut Binary Pos/BNat Pure-CIC_0 Arithmetic Clearing kernel.wasm Builtins Gate",
+          "module": "PhysProof.Physics.QFT.Constructive.WilsonDurhuusFrohlichAreaLaw",
+          "severity": "critical",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Initial pure-CIC_0 closures declared base.cic0's Nat.rec definitions under Nat.{add,mul,ble,beq}, causing v0.19.28+ kernel.wasm builtins.rs to fail closed with proves_target=false (changed_builtins), while naive unary Peano renaming overflowed Chrome's 500 KB worker stack.",
+          "kernel_fix": "Replaced witness arithmetic in ym_lattice.cic0 with pure structural binary Pos/BNat induction (depth <= 75) and de-accelerated tiny index ops, clearing Chrome's 500 KB worker stack in 131 ms and 203 ms with proves_target=true, changed_builtins=[], 0 axioms, and noetheron.wasm rc=0."
+        }
+      ],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "Open #lab/ym Yang-Mills, FMS & 3D Gribov Observatory",
+          "target": "ym"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify ym_area_law_cic0 pure-CIC_0 closure (PP-0254)",
+          "target": "ym_area_law_cic0"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify ym_gribov_copy_cic0 pure-CIC_0 closure (PP-0256)",
+          "target": "ym_gribov_copy_cic0"
+        },
+        {
+          "kind": "article",
+          "repo": "physproof",
+          "label": "DR-20261223-49DF Expedition Synthesis Monograph",
+          "target": "docs/research/2026-12-23_constructive_ym_fms_gribov_expedition.md"
+        },
+        {
+          "kind": "article",
+          "repo": "physproof",
+          "label": "DR-20261223-49DF Deep Research Dossier (97/100)",
+          "target": "docs/research/DR-20261223-49DF_physproof_12h_flagship_expedition.md"
+        }
+      ]
+    },
+    {
       "id": "forge-falsifier-zero-shortcut-cic0",
       "short_label": "ForgeFalsifier · 5 CIC_0 Disproofs",
       "date_utc": "2026-12-24T00:45:00Z",

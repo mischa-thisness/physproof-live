@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.GrandUnification",
   "fingerprints": {
-    "decl_sig_sha256": "d955941b92340a6730a4f6f251510c72204434755238daaf722c4f8e49b61cec",
+    "decl_sig_sha256": "28a010339f02328e336beba6fb883ef5074fb5874dd6acc1380a5740285ada62",
     "axiom_closure_sha256": "9c49ec01ba1a0a4dcd748d0954b433494409c70bb5e4b4d62ce97f259740dd87",
     "empirical_links_sha256": "a8abf40035fd579a30858174d947e879e86129eeb69e344a236c81503d63c687"
   },
@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Puts embeddings of gauge groups, anomaly cancellation and an assumed mass gap into single theorems.",
-    "formal_envelope": "Shows that SU(n) here and in Mathlib agree (suEquiv, suHomeomorph).",
-    "proof_engine": "Joins theorems from other modules; the mass gap comes from an axiom."
+    "plain_thesis": "Packages Spin(10) anomaly cancellation, Georgi-Glashow embedding, proved Casini-Bekenstein Rindler witness (PP-0014), and a placeholder-free Yang-Mills bootstrap.",
+    "formal_envelope": "Establishes suEquiv, suHomeomorph, and concrete SU(5), Pati-Salam, and Spin(10) embeddings.",
+    "proof_engine": "Combines pure-kernel anomaly, embedding, and Rindler relative-entropy proofs; only the Clay mass-gap and classification axioms remain."
   },
   "epistemic_audit": {
     "headline_scope_grade": "toy_model",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": true,
     "adversarial_guards": [],
-    "audit_notes": "Graded toy_model in HeadlineScopeLedger."
+    "audit_notes": "BekensteinVerificationBoundHolds.placeholder retired via casini_bekenstein_from_relative_entropy with positive Rindler radius guard (0 < R); grand_unified_bootstrap is placeholder-free."
   },
   "literature": {
     "bib_keys": [
@@ -31,24 +31,24 @@
     "lineage": {
       "origin": {
         "bib_key": "JaffeWitten2000",
-        "ref": "Statement of the problem",
-        "role": "Asks for a mass gap for every compact simple group."
+        "ref": "Problem",
+        "role": "Mass gap for compact simple groups"
       },
       "direct_formalized_source": {
         "bib_key": "BaezHuerta2010",
-        "ref": "Section 3",
-        "role": "Describes the embeddings of the gauge groups."
+        "ref": "Sec. 3",
+        "role": "Gauge embeddings"
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Transfers imported SU(n) simplicity to Mathlib.",
+    "hypothesis_delta": "Transfers SU(n) simplicity to Mathlib.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
-      "mathlib4": "Supplies matrix groups.",
-      "physlib_physlean": "HepLean also formalizes SM.",
-      "coq_rocq": "No SM -> SU(5).",
-      "isabelle_afp": "No grand unified theories.",
-      "other_lean": "Concrete maps for SU(5), Pati-Salam and Spin(10)."
+      "mathlib4": "Matrix groups.",
+      "physlib_physlean": "SM groups.",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "SU(5), Pati-Salam, Spin(10) maps."
     }
   },
   "empirical": {
@@ -59,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Compact matrix groups and their representations.",
+      "validity_envelope": "Compact matrix groups and representations.",
       "where_idealization_breaks": [
-        "Experiments rule out the simplest SU(5) model."
+        "Minimal SU(5) is excluded."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,18 +75,18 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "At high energy the three gauge groups may fit into one, SU(5) or Spin(10); `suHomeomorph` links two versions of SU(n).",
-    "paper_vs_kernel_trap": "grand_unified_bootstrap_unconditional rests on two axioms: Yang-Mills existence and compact_simple_classification.",
-    "key_equation_ascii": "SM/Z_6 -> SU(5) -> Spin(10),  SM -> Pati-Salam -> Spin(10)",
+    "physical_picture": "Standard Model gauge groups embed cleanly into SU(5) and Spin(10), suHomeomorph links SU(n) realizations, and the Rindler witness replaces the Bekenstein placeholder.",
+    "paper_vs_kernel_trap": "grand_unified_bootstrap_unconditional is placeholder-free, but still depends explicitly on the continuum Yang-Mills existence and compact-simple classification axioms.",
+    "key_equation_ascii": "SM/Z_6 -> SU(5) -> Spin(10); 0 < 2 pi R",
     "glossary_anchors": [
       "headline-scope-ledger"
     ]
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Non-vanishing adjoint Higgs VEV scale v != 0",
+      "hypothesis_label": "Nonzero VEV scale",
       "formal_binder": "(hv : v ≠ 0)",
-      "what_breaks_if_dropped": "At v = 0 the stabilizer would be all of SU(5).",
+      "what_breaks_if_dropped": "v=0 leaves all SU(5) unbroken.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -104,14 +104,13 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.grand_unified_proof_su5_unconditional",
-    "informal_claim": "SM/Z_6 embeds in SU(5), the anomalies of 5* + 10 cancel, and an axiom gives a theory with a gap.",
+    "informal_claim": "SM/Z_6 embeds in SU(5), anomalies cancel, and YM axiom gives gap.",
     "key_tactic_idioms": [
-      "refine",
-      "anonymous constructor"
+      "refine"
     ],
-    "anti_goodhart_lesson": "A conjunction is only as strong as its weakest part.",
+    "anti_goodhart_lesson": "Conjunctions inherit their weakest conjunct.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Discharge Spin10SpinorAnomalyFreeHolds.placeholder."
+  "open_next_step": "Retire remaining YM bootstrap axioms."
 }

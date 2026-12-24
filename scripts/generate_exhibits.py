@@ -451,6 +451,122 @@ def build_price_of_forgetting(live_dir: pathlib.Path) -> dict:
     }
 
 
+def build_three_ym_traps(physproof_dir: pathlib.Path, live_dir: pathlib.Path) -> dict:
+    area_rel = "PhysProof/Physics/QFT/Constructive/WilsonDurhuusFrohlichAreaLaw.lean"
+    fms_rel = "PhysProof/Physics/GUT/FmsMechanism.lean"
+    gribov_rel = "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean"
+    ym_json_rel = "public/data/lab-ym.json"
+
+    area_src = (physproof_dir / area_rel).read_text(encoding="utf-8")
+    fms_src = (physproof_dir / fms_rel).read_text(encoding="utf-8")
+    gribov_src = (physproof_dir / gribov_rel).read_text(encoding="utf-8")
+    ym_doc = json.loads((live_dir / ym_json_rel).read_text(encoding="utf-8"))
+
+    line_area_main = _find_line(area_src, "theorem wilsonW_durhuusFrohlich_area_law_beta")
+    line_area_n1 = _find_line(area_src, "theorem wilsonW_N_one_violates_area_law")
+    line_fms_elitzur = _find_line(fms_src, "theorem fms_elitzur_naive_vev_zero")
+    line_fms_vec = _find_line(fms_src, "theorem fms_composite_vector_sq_pos")
+    line_fms_tilt = _find_line(fms_src, "theorem fms_tilted_naive_vev_re_pos")
+    line_gribov_main = _find_line(gribov_src, "theorem gribov_no_global_gauge")
+    line_gribov_conn = _find_line(gribov_src, "theorem gribov_connectedness_is_necessary")
+    line_gribov_c0 = _find_line(gribov_src, "theorem gribov_c0_upper_bound_is_necessary")
+
+    su2_first = (ym_doc.get("su2_4d") or {}).get("beta_scan", [{}])[0]
+    chi22 = ((su2_first.get("creutz_mh") or {}).get("2x2") or {})
+    gribov_slices = (ym_doc.get("gribov_3d") or {}).get("slices") or []
+    best_slice = min(gribov_slices, key=lambda s: float(s.get("horizon_crossing_t_star", 1.0))) if gribov_slices else {}
+    closures = ym_doc.get("closures") or {}
+    c_area = closures.get("ym_area_law_cic0") or {}
+    c_gribov = closures.get("ym_gribov_copy_cic0") or {}
+    retired_count = int((ym_doc.get("wave1_axioms_retired") or {}).get("retired_count", 0))
+
+    traps = [
+        {
+            "id": "n-equals-one",
+            "index": "01",
+            "short_label": "N = 1 Abelian Loop",
+            "title": "Drop N >= 2 and the area law collapses to W(R,T) = 1",
+            "thesis": "At strong coupling (0 < beta <= 1/160), 4D SU(N) rectangular Wilson loops decay exponentially in area R*T uniformly in box size L. Drop N >= 2 to N = 1 and SU(1) is trivial: every loop equals 1 identically with zero confinement.",
+            "main_decl": "PhysProof.WilsonDurhuusFrohlichAreaLaw.wilsonW_durhuusFrohlich_area_law_beta",
+            "guard_decl": "PhysProof.WilsonDurhuusFrohlichAreaLaw.wilsonW_N_one_violates_area_law",
+            "tag": "PP-0254",
+            "status_badge": "SHARP BOUND · N=1 COUNTEREXAMPLE",
+            "source_repo": "physproof",
+            "source_path": area_rel,
+            "source_line": line_area_n1,
+            "kv": [
+                {"k": "STRONG-COUPLING BETA", "v": str(su2_first.get("beta")), "sub": "4D SU(2) 8^4 FP64 scan", "tone": "live"},
+                {"k": "DF ANALYTIC SIGMA", "v": f"{float(su2_first.get('analytic_sigma_df', 0.0)):.4f}", "sub": "proved > log 2", "tone": "ok"},
+                {"k": "MC CREUTZ chi(2,2)", "v": f"{float(chi22.get('chi', 0.0)):.4f}", "sub": f"± {float(chi22.get('err', 0.0)):.4f} (Class C)", "tone": "ok"},
+                {"k": "CIC_0 CLOSURE", "v": f"{int(c_area.get('decls_checked', 0))} decls", "sub": f"0 axioms · {float(c_area.get('kernel_wasm_ms', 0.0)):.1f} ms", "tone": "ok"},
+            ],
+        },
+        {
+            "id": "elitzur-vs-fms",
+            "index": "02",
+            "short_label": "Elitzur vs. FMS Higgs",
+            "title": "Elitzur forces <Phi> = 0, yet composite Higgs & vectors stay positive",
+            "thesis": "Local SU(2) gauge symmetry makes the textbook Higgs expectation <Phi> vanish identically. The Frohlich-Morchio-Strocchi construction replaces it with gauge-invariant composites O_H = ||Phi||^2 and a vector triplet whose squared expectation stays strictly positive — while a gauge-breaking tilt recovers <Re(Phi)> > 0.",
+            "main_decl": "PhysProof.FmsMechanism.fms_composite_vector_sq_pos",
+            "guard_decl": "PhysProof.FmsMechanism.fms_tilted_naive_vev_re_pos",
+            "tag": "PP-0255",
+            "status_badge": "AXIOM RETIRED · FmsMechanismHolds",
+            "source_repo": "physproof",
+            "source_path": fms_rel,
+            "source_line": line_fms_elitzur,
+            "kv": [
+                {"k": "NAIVE HIGGS VEV", "v": "<Phi> = 0", "sub": f"Elitzur line {line_fms_elitzur}", "tone": "warn"},
+                {"k": "FMS VECTOR CHANNEL", "v": "E[(O_V^a)^2] > 0", "sub": f"proved line {line_fms_vec}", "tone": "ok"},
+                {"k": "GAUGE-BROKEN CONTROL", "v": "<Re(Phi)> > 0", "sub": f"tiltedHiggsAction line {line_fms_tilt}", "tone": "live"},
+                {"k": "RETIRED AXIOM", "v": "0 sorry / 0 ax", "sub": "FmsMechanismHolds.placeholder", "tone": "ok"},
+            ],
+        },
+        {
+            "id": "singer-gribov-pi3",
+            "index": "03",
+            "short_label": "pi_3(SU(2)) Gribov Slice",
+            "title": "Nontrivial pi_3(SU(2)) ~= Z blocks any continuous global 3D gauge slice",
+            "thesis": "Boundary-trivial SU(2) gauge transformations on D^3 descend to S^3 -> SU(2), where TauCeti's proved pi_3(SU(2)) ~= Z forbids a continuous global Coulomb section. Dual-polar controls prove both connectedness and the C^0 topology upper bound are strictly necessary.",
+            "main_decl": "PhysProof.gribov_no_global_gauge",
+            "guard_decl": "PhysProof.gribov_c0_upper_bound_is_necessary",
+            "tag": "PP-0256",
+            "status_badge": "AXIOM RETIRED · gribov_no_global_gauge_axiom",
+            "source_repo": "physproof",
+            "source_path": gribov_rel,
+            "source_line": line_gribov_main,
+            "kv": [
+                {"k": "OBSTRUCTION GROUP", "v": "pi_3(SU(2)) ~= Z", "sub": f"proved line {line_gribov_main}", "tone": "ok"},
+                {"k": "HORIZON CROSSING t*", "v": f"{float(best_slice.get('horizon_crossing_t_star', 0.0)):.4f}", "sub": f"{'x'.join(str(x) for x in best_slice.get('lattice_3d', []))} beta={best_slice.get('beta')}", "tone": "live"},
+                {"k": "SHARPNESS GUARDS", "v": "2 necessity thms", "sub": f"lines {line_gribov_conn} & {line_gribov_c0}", "tone": "ok"},
+                {"k": "CIC_0 CLOSURE", "v": f"{int(c_gribov.get('decls_checked', 0))} decls", "sub": f"0 axioms · {float(c_gribov.get('kernel_wasm_ms', 0.0)):.1f} ms", "tone": "ok"},
+            ],
+        },
+    ]
+
+    return {
+        "slug": "three-ym-traps",
+        "index": "06",
+        "title": "Three traps in Yang-Mills",
+        "summary": "Why N = 1 kills the area law, Elitzur zeros <Phi> while FMS composites survive, and pi_3(SU(2)) ~= Z blocks a global Coulomb slice.",
+        "metric": f"{len(traps)} traps · {retired_count} axioms retired",
+        "tone": "ok",
+        "sources": [
+            _src_entry("physproof", area_rel, "WilsonDurhuusFrohlichAreaLaw.lean", line=line_area_main),
+            _src_entry("physproof", fms_rel, "FmsMechanism.lean", line=line_fms_elitzur),
+            _src_entry("physproof", gribov_rel, "GaugeTransformation.lean", line=line_gribov_main),
+            _src_entry("live", ym_json_rel, "public/data/lab-ym.json", line=1),
+        ],
+        "data": {
+            "retired_axioms_count": retired_count,
+            "verify_area_key": "ym_area_law_cic0",
+            "verify_gribov_key": "ym_gribov_copy_cic0",
+            "tamper_mutants_count": len(ym_doc.get("tamper_mutants") or []),
+            "scope_disclaimer": "Strong-coupling lattice area law (0 < beta <= 1/160), finite-lattice SU(2) FMS composites, and 3D compactified S^3 Singer-Gribov obstruction — NOT the continuum 4D Clay Yang-Mills mass gap.",
+            "traps": traps,
+        },
+    }
+
+
 def generate_payload(physproof_dir: pathlib.Path, system_dir: pathlib.Path, forge_dir: pathlib.Path, live_dir: pathlib.Path) -> dict:
     return {
         "schema": "physproof-exhibits-v1",
@@ -460,6 +576,7 @@ def generate_payload(physproof_dir: pathlib.Path, system_dir: pathlib.Path, forg
             build_eleven_broken_chips(system_dir, live_dir),
             build_signed_byte_fix(system_dir, live_dir),
             build_price_of_forgetting(live_dir),
+            build_three_ym_traps(physproof_dir, live_dir),
         ],
     }
 
@@ -492,7 +609,7 @@ def main() -> int:
         if existing != rendered:
             print(f"DRIFT: {args.out} does not match generated exhibits payload", file=sys.stderr)
             return 1
-        print(f"OK: {args.out} matches all 5 canonical sources ({len(rendered)} B)")
+        print(f"OK: {args.out} matches all 6 canonical sources ({len(rendered)} B)")
         return 0
 
     args.out.parent.mkdir(parents=True, exist_ok=True)

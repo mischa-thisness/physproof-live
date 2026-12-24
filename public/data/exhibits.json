@@ -99,8 +99,8 @@
           "repo": "physproof",
           "path": "CHANGELOG.md",
           "label": "PhysProof CHANGELOG.md (C4)",
-          "url": "/?src=CHANGELOG.md&repo=physproof&line=298",
-          "line": 298,
+          "url": "/?src=CHANGELOG.md&repo=physproof&line=367",
+          "line": 367,
           "kind": "md"
         }
       ],
@@ -212,8 +212,8 @@
           "repo": "system",
           "path": "silicon/scripts/soc_loop.py",
           "label": "silicon/scripts/soc_loop.py",
-          "url": "/?src=silicon/scripts/soc_loop.py&repo=system&line=311",
-          "line": 311
+          "url": "/?src=silicon/scripts/soc_loop.py&repo=system&line=302",
+          "line": 302
         },
         {
           "repo": "system",
@@ -239,8 +239,8 @@
             "elapsed_s": 0.253,
             "diagnostic": "error: unsolved goals",
             "file": "silicon/PhysProofSoC/Mutants/Mutant01_DropPmpLockLatch.lean",
-            "line": 33,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant01_DropPmpLockLatch.lean&repo=system&line=33"
+            "line": 24,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant01_DropPmpLockLatch.lean&repo=system&line=24"
           },
           {
             "num": "02",
@@ -252,8 +252,8 @@
             "elapsed_s": 0.33,
             "diagnostic": "error: unsolved goals",
             "file": "silicon/PhysProofSoC/Mutants/Mutant02_VaultCeLeakInUmode.lean",
-            "line": 41,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant02_VaultCeLeakInUmode.lean&repo=system&line=41"
+            "line": 32,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant02_VaultCeLeakInUmode.lean&repo=system&line=32"
           },
           {
             "num": "03",
@@ -265,8 +265,8 @@
             "elapsed_s": 0.304,
             "diagnostic": "error: unsolved goals",
             "file": "silicon/PhysProofSoC/Mutants/Mutant03_UnmaskedVaultRdata.lean",
-            "line": 39,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant03_UnmaskedVaultRdata.lean&repo=system&line=39"
+            "line": 31,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant03_UnmaskedVaultRdata.lean&repo=system&line=31"
           },
           {
             "num": "04",
@@ -278,8 +278,8 @@
             "elapsed_s": 0.246,
             "diagnostic": "error: unsolved goals",
             "file": "silicon/PhysProofSoC/Mutants/Mutant04_SkipVaultZeroize.lean",
-            "line": 32,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant04_SkipVaultZeroize.lean&repo=system&line=32"
+            "line": 24,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant04_SkipVaultZeroize.lean&repo=system&line=24"
           },
           {
             "num": "05",
@@ -291,8 +291,8 @@
             "elapsed_s": 0.185,
             "diagnostic": "error: Tactic `decide` proved that the proposition",
             "file": "silicon/PhysProofSoC/Mutants/Mutant05_BrokenP61Fold.lean",
-            "line": 27,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant05_BrokenP61Fold.lean&repo=system&line=27"
+            "line": 21,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant05_BrokenP61Fold.lean&repo=system&line=21"
           },
           {
             "num": "06",
@@ -304,8 +304,8 @@
             "elapsed_s": 0.235,
             "diagnostic": "error: Tactic `decide` proved that the proposition",
             "file": "silicon/PhysProofSoC/Mutants/Mutant06_WxAllowDataExec.lean",
-            "line": 38,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant06_WxAllowDataExec.lean&repo=system&line=38"
+            "line": 20,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant06_WxAllowDataExec.lean&repo=system&line=20"
           },
           {
             "num": "07",
@@ -317,8 +317,8 @@
             "elapsed_s": 0.235,
             "diagnostic": "error: Tactic `decide` proved that the proposition",
             "file": "silicon/PhysProofSoC/Mutants/Mutant07_DropPmpHighLockLatch.lean",
-            "line": 38,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant07_DropPmpHighLockLatch.lean&repo=system&line=38"
+            "line": 32,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant07_DropPmpHighLockLatch.lean&repo=system&line=32"
           },
           {
             "num": "08",
@@ -330,8 +330,8 @@
             "elapsed_s": 0.284,
             "diagnostic": "error: Tactic `decide` proved that the proposition",
             "file": "silicon/PhysProofSoC/Mutants/Mutant08_Sv39BypassVaultPmpCheck.lean",
-            "line": 79,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant08_Sv39BypassVaultPmpCheck.lean&repo=system&line=79"
+            "line": 66,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant08_Sv39BypassVaultPmpCheck.lean&repo=system&line=66"
           },
           {
             "num": "09",
@@ -343,8 +343,8 @@
             "elapsed_s": 0.367,
             "diagnostic": "error: unsolved goals",
             "file": "silicon/PhysProofSoC/Mutants/Mutant09_CustomZeroizeAllowedInUmode.lean",
-            "line": 53,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant09_CustomZeroizeAllowedInUmode.lean&repo=system&line=53"
+            "line": 45,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant09_CustomZeroizeAllowedInUmode.lean&repo=system&line=45"
           },
           {
             "num": "10",
@@ -356,8 +356,8 @@
             "elapsed_s": 0.289,
             "diagnostic": "error: Tactic `decide` proved that the proposition",
             "file": "silicon/PhysProofSoC/Mutants/Mutant10_RtlCtEarlyExitMul.lean",
-            "line": 23,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant10_RtlCtEarlyExitMul.lean&repo=system&line=23"
+            "line": 17,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant10_RtlCtEarlyExitMul.lean&repo=system&line=17"
           },
           {
             "num": "11",
@@ -369,8 +369,8 @@
             "elapsed_s": 0.367,
             "diagnostic": "error: unsolved goals",
             "file": "silicon/PhysProofSoC/Mutants/Mutant11_RtlIrEarlyExitMul.lean",
-            "line": 57,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant11_RtlIrEarlyExitMul.lean&repo=system&line=57"
+            "line": 39,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant11_RtlIrEarlyExitMul.lean&repo=system&line=39"
           },
           {
             "num": "12",
@@ -382,21 +382,21 @@
             "elapsed_s": 0.42,
             "diagnostic": "error: tactic decide failed (SOC-015 i16 truncation refuted)",
             "file": "silicon/PhysProofSoC/Mutants/Mutant12_Q411TruncateToI16.lean",
-            "line": 22,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant12_Q411TruncateToI16.lean&repo=system&line=22"
+            "line": 16,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant12_Q411TruncateToI16.lean&repo=system&line=16"
           },
           {
             "num": "13",
             "id": "Mutant13_Q411SkipSaturation",
             "title": "Drop Output Saturation Clamp on `Q4.11` MAC Tile",
-            "flaw": "drops `satQ411` clamp on the finalized `Q4.11` output (`edivFloor2048`), allowing overflowed outputs outside `[-32768, 32767]`.",
+            "flaw": "drops `satQ411` clamp on the finalized `Q4.11` output (`finalizeUnsatMutant`), allowing overflowed outputs outside `[-32768, 32767]`.",
             "rejected_theorem": "mutant13_unsat_stays_in_q411_range",
             "killed_by_lean": true,
             "elapsed_s": 0.39,
             "diagnostic": "error: tactic decide failed (SOC-015 dropped saturation refuted)",
             "file": "silicon/PhysProofSoC/Mutants/Mutant13_Q411SkipSaturation.lean",
-            "line": 21,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant13_Q411SkipSaturation.lean&repo=system&line=21"
+            "line": 15,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant13_Q411SkipSaturation.lean&repo=system&line=15"
           },
           {
             "num": "14",
@@ -408,8 +408,8 @@
             "elapsed_s": 0.41,
             "diagnostic": "error: tactic decide failed (SOC-015 early-exit timing leak refuted)",
             "file": "silicon/PhysProofSoC/Mutants/Mutant14_Q411EarlyExitZeroWeight.lean",
-            "line": 56,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant14_Q411EarlyExitZeroWeight.lean&repo=system&line=56"
+            "line": 39,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant14_Q411EarlyExitZeroWeight.lean&repo=system&line=39"
           },
           {
             "num": "15",
@@ -421,8 +421,8 @@
             "elapsed_s": 0.4,
             "diagnostic": "error: tactic decide failed (SOC-015 non-assoc split-K rounding refuted)",
             "file": "silicon/PhysProofSoC/Mutants/Mutant15_Q411SplitKNonAssocRound.lean",
-            "line": 26,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant15_Q411SplitKNonAssocRound.lean&repo=system&line=26"
+            "line": 16,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant15_Q411SplitKNonAssocRound.lean&repo=system&line=16"
           }
         ]
       }
@@ -439,8 +439,8 @@
           "repo": "system",
           "path": "metal/tcb/vm-isa-rv64/src/stage0_vcg.rs",
           "label": "stage0_vcg.rs (PR-0b)",
-          "url": "/?src=metal/tcb/vm-isa-rv64/src/stage0_vcg.rs&repo=system&line=392",
-          "line": 392
+          "url": "/?src=metal/tcb/vm-isa-rv64/src/stage0_vcg.rs&repo=system&line=269",
+          "line": 269
         },
         {
           "repo": "system",
@@ -456,7 +456,7 @@
         "fix_summary": "PR-0b separates unsigned Lbu (RegBounds { lo: 0, hi: 0xFF }) from signed Lb (RegBounds::top()) in stage0_vcg.rs, forcing any unguarded address derived from Lb to fail closed.",
         "lbu_bounds": "RegBounds { lo: 0, hi: 0xFF }",
         "lb_bounds": "RegBounds::top()",
-        "vcg_line": 392,
+        "vcg_line": 269,
         "test_name": "pr0b_stage0_vcg_adversarial_negative_controls_fail_closed",
         "test_line": 608,
         "expected_error": "Stage0VcgError::UnauthorizedMemoryWindow",
@@ -479,8 +479,8 @@
           "repo": "live",
           "path": "public/lab.js",
           "label": "public/lab.js (Landauer panel)",
-          "url": "/?src=public/lab.js&repo=live&line=1538",
-          "line": 1538
+          "url": "/?src=public/lab.js&repo=live&line=1567",
+          "line": 1567
         },
         {
           "repo": "live",
@@ -512,6 +512,173 @@
         "lab_measurement": "Measured 1.05 ± 0.10 k_B T ln 2 (Bérut 2012 / Jun 2014 E3 kernel witness)",
         "verify_proof_key": "soc_landauer_erasure",
         "lean_module": "PhysProof.Foundations.InformationThermodynamics.LandauerErasure"
+      }
+    },
+    {
+      "slug": "three-ym-traps",
+      "index": "06",
+      "title": "Three traps in Yang-Mills",
+      "summary": "Why N = 1 kills the area law, Elitzur zeros <Phi> while FMS composites survive, and pi_3(SU(2)) ~= Z blocks a global Coulomb slice.",
+      "metric": "3 traps · 4 axioms retired",
+      "tone": "ok",
+      "sources": [
+        {
+          "repo": "physproof",
+          "path": "PhysProof/Physics/QFT/Constructive/WilsonDurhuusFrohlichAreaLaw.lean",
+          "label": "WilsonDurhuusFrohlichAreaLaw.lean",
+          "url": "/?src=PhysProof/Physics/QFT/Constructive/WilsonDurhuusFrohlichAreaLaw.lean&repo=physproof&line=2385",
+          "line": 2385
+        },
+        {
+          "repo": "physproof",
+          "path": "PhysProof/Physics/GUT/FmsMechanism.lean",
+          "label": "FmsMechanism.lean",
+          "url": "/?src=PhysProof/Physics/GUT/FmsMechanism.lean&repo=physproof&line=449",
+          "line": 449
+        },
+        {
+          "repo": "physproof",
+          "path": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+          "label": "GaugeTransformation.lean",
+          "url": "/?src=PhysProof/Geometry/FiberBundle/GaugeTransformation.lean&repo=physproof&line=1730",
+          "line": 1730
+        },
+        {
+          "repo": "live",
+          "path": "public/data/lab-ym.json",
+          "label": "public/data/lab-ym.json",
+          "url": "/?src=public/data/lab-ym.json&repo=live&line=1",
+          "line": 1
+        }
+      ],
+      "data": {
+        "retired_axioms_count": 4,
+        "verify_area_key": "ym_area_law_cic0",
+        "verify_gribov_key": "ym_gribov_copy_cic0",
+        "tamper_mutants_count": 2,
+        "scope_disclaimer": "Strong-coupling lattice area law (0 < beta <= 1/160), finite-lattice SU(2) FMS composites, and 3D compactified S^3 Singer-Gribov obstruction — NOT the continuum 4D Clay Yang-Mills mass gap.",
+        "traps": [
+          {
+            "id": "n-equals-one",
+            "index": "01",
+            "short_label": "N = 1 Abelian Loop",
+            "title": "Drop N >= 2 and the area law collapses to W(R,T) = 1",
+            "thesis": "At strong coupling (0 < beta <= 1/160), 4D SU(N) rectangular Wilson loops decay exponentially in area R*T uniformly in box size L. Drop N >= 2 to N = 1 and SU(1) is trivial: every loop equals 1 identically with zero confinement.",
+            "main_decl": "PhysProof.WilsonDurhuusFrohlichAreaLaw.wilsonW_durhuusFrohlich_area_law_beta",
+            "guard_decl": "PhysProof.WilsonDurhuusFrohlichAreaLaw.wilsonW_N_one_violates_area_law",
+            "tag": "PP-0254",
+            "status_badge": "SHARP BOUND · N=1 COUNTEREXAMPLE",
+            "source_repo": "physproof",
+            "source_path": "PhysProof/Physics/QFT/Constructive/WilsonDurhuusFrohlichAreaLaw.lean",
+            "source_line": 2494,
+            "kv": [
+              {
+                "k": "STRONG-COUPLING BETA",
+                "v": "0.00625",
+                "sub": "4D SU(2) 8^4 FP64 scan",
+                "tone": "live"
+              },
+              {
+                "k": "DF ANALYTIC SIGMA",
+                "v": "1.9034",
+                "sub": "proved > log 2",
+                "tone": "ok"
+              },
+              {
+                "k": "MC CREUTZ chi(2,2)",
+                "v": "7.0996",
+                "sub": "± 0.6203 (Class C)",
+                "tone": "ok"
+              },
+              {
+                "k": "CIC_0 CLOSURE",
+                "v": "197 decls",
+                "sub": "0 axioms · 131.1 ms",
+                "tone": "ok"
+              }
+            ]
+          },
+          {
+            "id": "elitzur-vs-fms",
+            "index": "02",
+            "short_label": "Elitzur vs. FMS Higgs",
+            "title": "Elitzur forces <Phi> = 0, yet composite Higgs & vectors stay positive",
+            "thesis": "Local SU(2) gauge symmetry makes the textbook Higgs expectation <Phi> vanish identically. The Frohlich-Morchio-Strocchi construction replaces it with gauge-invariant composites O_H = ||Phi||^2 and a vector triplet whose squared expectation stays strictly positive — while a gauge-breaking tilt recovers <Re(Phi)> > 0.",
+            "main_decl": "PhysProof.FmsMechanism.fms_composite_vector_sq_pos",
+            "guard_decl": "PhysProof.FmsMechanism.fms_tilted_naive_vev_re_pos",
+            "tag": "PP-0255",
+            "status_badge": "AXIOM RETIRED · FmsMechanismHolds",
+            "source_repo": "physproof",
+            "source_path": "PhysProof/Physics/GUT/FmsMechanism.lean",
+            "source_line": 449,
+            "kv": [
+              {
+                "k": "NAIVE HIGGS VEV",
+                "v": "<Phi> = 0",
+                "sub": "Elitzur line 449",
+                "tone": "warn"
+              },
+              {
+                "k": "FMS VECTOR CHANNEL",
+                "v": "E[(O_V^a)^2] > 0",
+                "sub": "proved line 556",
+                "tone": "ok"
+              },
+              {
+                "k": "GAUGE-BROKEN CONTROL",
+                "v": "<Re(Phi)> > 0",
+                "sub": "tiltedHiggsAction line 661",
+                "tone": "live"
+              },
+              {
+                "k": "RETIRED AXIOM",
+                "v": "0 sorry / 0 ax",
+                "sub": "FmsMechanismHolds.placeholder",
+                "tone": "ok"
+              }
+            ]
+          },
+          {
+            "id": "singer-gribov-pi3",
+            "index": "03",
+            "short_label": "pi_3(SU(2)) Gribov Slice",
+            "title": "Nontrivial pi_3(SU(2)) ~= Z blocks any continuous global 3D gauge slice",
+            "thesis": "Boundary-trivial SU(2) gauge transformations on D^3 descend to S^3 -> SU(2), where TauCeti's proved pi_3(SU(2)) ~= Z forbids a continuous global Coulomb section. Dual-polar controls prove both connectedness and the C^0 topology upper bound are strictly necessary.",
+            "main_decl": "PhysProof.gribov_no_global_gauge",
+            "guard_decl": "PhysProof.gribov_c0_upper_bound_is_necessary",
+            "tag": "PP-0256",
+            "status_badge": "AXIOM RETIRED · gribov_no_global_gauge_axiom",
+            "source_repo": "physproof",
+            "source_path": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+            "source_line": 1730,
+            "kv": [
+              {
+                "k": "OBSTRUCTION GROUP",
+                "v": "pi_3(SU(2)) ~= Z",
+                "sub": "proved line 1730",
+                "tone": "ok"
+              },
+              {
+                "k": "HORIZON CROSSING t*",
+                "v": "0.0611",
+                "sub": "6x6x6 beta=1.5",
+                "tone": "live"
+              },
+              {
+                "k": "SHARPNESS GUARDS",
+                "v": "2 necessity thms",
+                "sub": "lines 1901 & 1933",
+                "tone": "ok"
+              },
+              {
+                "k": "CIC_0 CLOSURE",
+                "v": "259 decls",
+                "sub": "0 axioms · 203.0 ms",
+                "tone": "ok"
+              }
+            ]
+          }
+        ]
       }
     }
   ]

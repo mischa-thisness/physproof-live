@@ -90,8 +90,8 @@ import {
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.19.39';
-const ROOT_CACHE_PATH = '/__edge_root_v173';
+const ASSET_REV = '0.19.40';
+const ROOT_CACHE_PATH = '/__edge_root_v174';
 const ROOT_MD_CACHE_PATH = '/__edge_root_md_v58';
 const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v58';
 
@@ -428,6 +428,7 @@ const ALLOWED_EDGE_AGENT_EXACT = new Set<string>([
   '/lab-silicon.json',
   '/lab-sweep.json',
   '/lab-magic.json',
+  '/lab-ym.json',
   '/lab-zeta.json',
   '/lab-v2.json',
   '/lab-omnibus.json',
@@ -3658,6 +3659,16 @@ async function handleSyncUpload(
       purge: ['/lab-magic.json', '/datasets.json'],
       maxBytes: 512 * 1024,
     },
+    'head/lab-ym.json': {
+      r2Key: 'head/lab-ym.json',
+      purge: ['/lab-ym.json', '/datasets.json'],
+      maxBytes: 512 * 1024,
+    },
+    'lab-ym.json': {
+      r2Key: 'head/lab-ym.json',
+      purge: ['/lab-ym.json', '/datasets.json'],
+      maxBytes: 512 * 1024,
+    },
     'lab-magic.json': {
       r2Key: 'head/lab-magic.json',
       purge: ['/lab-magic.json', '/datasets.json'],
@@ -3843,6 +3854,10 @@ async function dispatchFetch(
 
   if (pathname === '/lab-magic.json') {
     return handleLabShardJson(request, env, ctx, '/lab-magic.json', 'head/lab-magic.json', '/data/lab-magic.json');
+  }
+
+  if (pathname === '/lab-ym.json') {
+    return handleLabShardJson(request, env, ctx, '/lab-ym.json', 'head/lab-ym.json', '/data/lab-ym.json');
   }
 
   if (pathname === '/lab-v2.json') {

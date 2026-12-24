@@ -676,6 +676,75 @@ test('#lab/magic in Chrome: a certificate passes only with both verdicts, and th
   shows(unnamed, 'stabilizer |0> : not in the manifest');
 });
 
+test('#lab/ym in Chrome: 2x2 dual-kernel tamper arena, mutant switches, and manifest-only figures', async (t) => {
+  const chromeBin = findChromeBinary();
+  if (!chromeBin) {
+    t.skip('No local Chromium/Chrome binary available');
+    return;
+  }
+  const chrome = await launchChrome(chromeBin);
+  t.after(() => chrome.shutdown());
+
+  const manifest = JSON.parse(fs.readFileSync(path.join(PUB, 'data', 'lab-ym.json'), 'utf8'));
+  const live = { '/lab-ym.json': manifest };
+  const { srv, port } = await startStaticServer(live);
+  t.after(() => closeServer(srv));
+  const cdp = await openCdpPage(chrome.cdpPort, 'about:blank');
+  t.after(() => cdp.close());
+
+  await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/#lab/ym` });
+
+  const runVerify = (closureKey, toggleTamper) =>
+    cdp.evalJs(`(async () => {
+      const until = async (ready) => { for (let i = 0; i < 400 && !ready(); i++) await new Promise((r) => setTimeout(r, 50)); };
+      await until(() => document.querySelectorAll('.ym-cert-card').length >= 2);
+      const card = document.querySelector('.ym-cert-card[data-closure-key="${closureKey}"]');
+      if (card) card.click();
+      const tBtn = document.getElementById('lab-ym-tamper-btn');
+      const isOn = tBtn.classList.contains('active');
+      if (${Boolean(toggleTamper)} !== isOn) tBtn.click();
+      const vBtn = document.getElementById('lab-ym-verify-btn');
+      vBtn.click();
+      await until(() => !vBtn.disabled);
+      return vBtn.closest('section').innerText;
+    })()`);
+
+  const areaPass = await runVerify('ym_area_law_cic0', false);
+  assert.match(areaPass, /DUAL-WASM PASS \(\d+ ms \+ [\d.]+ ms\)/, areaPass);
+  assert.match(areaPass, /PROVES TARGET · [\d.]+ ms · 197 decls · axioms = empty \(pure CIC_0\) · changed_builtins = \[\]/, areaPass);
+  assert.ok(areaPass.includes('ACCEPT (rc=0, flags=0)'), areaPass);
+
+  const areaTamper = await runVerify('ym_area_law_cic0', true);
+  assert.match(areaTamper, /2x2 MUTANT REJECTED \(kernel \+ rc=[1-9]\d*\)/, areaTamper);
+  assert.ok(areaTamper.includes('REJECTED FAIL-CLOSED (proves_target=false'), areaTamper);
+  assert.match(areaTamper, /noetheron-core-bdag \(wasm32\)\s*: REJECTED FAIL-CLOSED \(rc=[1-9]\d*/, areaTamper);
+
+  const gribovTamper = await runVerify('ym_gribov_copy_cic0', true);
+  assert.match(gribovTamper, /2x2 MUTANT REJECTED \(kernel \+ rc=[1-9]\d*\)/, gribovTamper);
+  assert.ok(gribovTamper.includes('ym_gribov_copy_cic0'), gribovTamper);
+  assert.ok(gribovTamper.includes('REJECTED FAIL-CLOSED (proves_target=false'), gribovTamper);
+  assert.match(gribovTamper, /noetheron-core-bdag \(wasm32\)\s*: REJECTED FAIL-CLOSED \(rc=[1-9]\d*/, gribovTamper);
+
+  // Toggle physics mutants one by one and confirm UI responds without horizontal overflow
+  const mutOut = await cdp.evalJs(`(() => {
+    const btns = Array.from(document.querySelectorAll('.lab-ym-panel button.ym-chip.is-tamper'));
+    const gi = btns.find((b) => b.textContent.includes('BREAK GAUGE'));
+    const rp = btns.find((b) => b.textContent.includes('BREAK REFLECTION'));
+    gi?.click();
+    const giActive = Boolean(gi?.classList.contains('active'));
+    rp?.click();
+    const rpActive = Boolean(rp?.classList.contains('active'));
+    return {
+      overflow: document.documentElement.scrollWidth > window.innerWidth,
+      giActive,
+      rpActive,
+    };
+  })()`);
+  assert.equal(mutOut.overflow, false, '#lab/ym must not cause horizontal overflow');
+  assert.equal(mutOut.giActive, true, 'BREAK GAUGE INVARIANCE mutant must toggle active');
+  assert.equal(mutOut.rpActive, true, 'BREAK REFLECTION POSITIVITY mutant must toggle active');
+});
+
 test('DISPATCH filter in Chrome: a list that could not be loaded is not an empty one, and a first page is not the whole list', async (t) => {
   const chromeBin = findChromeBinary();
   if (!chromeBin) {
@@ -798,6 +867,13 @@ const VIEWS = [
     own: /[\d,]+(?=( ×|x) (kT ln 2|Landauer))|(?<=SOC-001 ≈ |ui\.wasm )[\d.]+/g,
   },
   { hash: 'lab/magic', root: '.lab-magic-panel', files: ['lab-magic.json'], built: '.mg-cert-card' },
+  {
+    hash: 'lab/ym',
+    root: '.lab-ym-panel',
+    files: ['lab-ym.json'],
+    built: '.ym-cert-card',
+    own: /(?<=^\.ym-claim-code \| ).*|(?<=^\.ym-note \| ).*|(?<=^\.ym-list \| ).*|(?<=^\.ym-sub \| ).*|(?<=^\.ym-title \| ).*|(?<=^\.ym-badge \| ).*/g,
+  },
   { hash: 'lab/sweep', root: '.lab-sweep-panel', files: ['lab-sweep.json'], built: '.lsw-canary-row', tabs: '.lsw-btp-btn' },
   {
     hash: 'lab/v2',
@@ -809,7 +885,7 @@ const VIEWS = [
   },
   { hash: 'verify', root: '#kernel-drawer', files: ['proofs.json'], built: '.vk-hdr-sub', own: /\d+ with a size/g },
   { hash: 'exhibits', root: '#exhibits-pop', files: ['exhibits.json'], built: '.exh-idx' },
-  ...['almost-discovery', 'dark-energy', 'eleven-broken-chips', 'signed-byte-fix', 'price-of-forgetting'].map((slug) => ({
+  ...['almost-discovery', 'dark-energy', 'eleven-broken-chips', 'signed-byte-fix', 'price-of-forgetting', 'three-ym-traps'].map((slug) => ({
     hash: `exhibits/${slug}`,
     root: '#exhibits-pop',
     files: ['exhibits.json'],
