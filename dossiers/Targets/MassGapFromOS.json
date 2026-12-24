@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.MassGapFromOS",
   "fingerprints": {
-    "decl_sig_sha256": "8b98a0eff7970026594ed0ea1f7413ebf4864ae0da60ef2873fff214b9e8b9a4",
+    "decl_sig_sha256": "d732e33b6ae953ee9d1d553297ff33ff0c915a6721dd60d720e89f0d284b2a50",
     "axiom_closure_sha256": "b93a5931cf110acd821e598a12abae4808cffbae3ff0687d3930faffbc88ebbe",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "No sorry, but the reconstruction theorem rests on two custom axioms."
+    "audit_notes": "No sorry. The reconstruction theorem rests on one custom axiom and does not apply to this toy theory."
   },
   "literature": {
     "bib_keys": [
@@ -117,5 +117,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Require a two-point function that is not zero."
+  "open_next_step": "Repeat this for the free scalar field, whose two-point function is not zero."
 }

@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.QFT.Axioms.SchwingerHierarchyControls",
+  "fingerprints": {
+    "decl_sig_sha256": "3dea914da01733e8072c6d381297a245ada69680d17e635eff592b3647eb825c",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Tests the definitions behind the reconstruction axiom on three simple examples.",
+    "formal_envelope": "The hierarchy that is zero in every positive degree satisfies the Osterwalder-Schrader axioms but has no connected two-point function. The constant field has the analytic link to its Schwinger functions. Rank-one fields are not Hermitian with a cyclic vacuum.",
+    "proof_engine": "If correlations factorize, the reflection-positivity sum is a square."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.SchwingerHierarchyControls.zeroHierarchy_not_hasConnectedTwoPoint",
+      "PhysProof.SchwingerHierarchyControls.rankOneTheory_not_hermitianCyclic"
+    ],
+    "audit_notes": "Standard axioms only. No example here meets every hypothesis of the reconstruction axiom."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSchrader1973",
+      "OsterwalderSchrader1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSchrader1973",
+        "ref": "Commun. Math. Phys. 31 (1973)",
+        "role": "Axioms for Euclidean correlations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSchrader1975",
+        "ref": "Commun. Math. Phys. 42 (1975)",
+        "role": "Growth condition used in the axioms"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The examples are PhysProof's own checks and do not come from these papers.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not surveyed.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Tests PhysProof's SchwingerHierarchy."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Degenerate theories, used as tests.",
+      "where_idealization_breaks": [
+        "None of these theories describes interacting particles."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "If all points are uncorrelated, moving them apart changes nothing, so exponential decay holds for any rate. A mass gap means something only if a connected correlation exists.",
+    "paper_vs_kernel_trap": "`zeroHierarchy_osAxioms` does not show that the reconstruction axiom applies to anything: the same hierarchy fails the connected two-point condition.",
+    "key_equation_ascii": "S_(j+k)(Theta f x g) = S_j(f) S_k(g)",
+    "glossary_anchors": [
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Connected two-point function",
+      "formal_binder": "(hconnected : OSSchwartz.HasConnectedTwoPoint S)",
+      "what_breaks_if_dropped": "The reconstruction axiom would be false: the hierarchy that is zero in every positive degree meets its other hypotheses.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.SchwingerHierarchyControls.zeroHierarchy_not_hasConnectedTwoPoint",
+      "witness_module": "PhysProof.Physics.QFT.Axioms.SchwingerHierarchyControls"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.SchwingerHierarchyControls.zeroHierarchy_osAxioms",
+    "informal_claim": "The hierarchy that is zero in every positive degree satisfies the Osterwalder-Schrader axioms.",
+    "key_tactic_idioms": [
+      "Finset.sum_mul_sum",
+      "mul_self_nonneg",
+      "tendsto_const_nhds"
+    ],
+    "anti_goodhart_lesson": "Look for the trivial theory first, then demand what excludes it.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add an example that meets every hypothesis, such as the free scalar field."
+}

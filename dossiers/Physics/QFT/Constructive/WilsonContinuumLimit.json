@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonContinuumLimit",
+  "fingerprints": {
+    "decl_sig_sha256": "7a46ce875a42d4a1aef7a0acd1cc472d20dcc3e3d2d4b512ff02490166e077e6",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Says what it means for the lattice gauge theory of a compact group to have a continuum limit with a mass gap. That such a limit exists is an open problem and is not proved here.",
+    "formal_envelope": "One field, the Wilson action density, on periodic four-dimensional lattices. Spacing goes to 0; volume and inverse coupling go to infinity.",
+    "proof_engine": "Compactness and continuity make the lattice averages well defined. With field strength 0, no limit has a connected two-point function."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard axioms only. `YangMillsMassGap` is a definition here; an axiom in the module YangMillsMassGap assumes it for every compact simple group."
+  },
+  "literature": {
+    "bib_keys": [
+      "Wilson1974",
+      "JaffeWitten2000"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Wilson1974",
+        "ref": "Sec. III",
+        "role": "Plaquette action for lattice gauge fields"
+      },
+      "direct_formalized_source": {
+        "bib_key": "JaffeWitten2000",
+        "ref": "Official problem statement",
+        "role": "Existence and mass gap for compact simple groups"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Weaker than the prize problem: one gauge-invariant field instead of all, and no condition on short distances.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "Has Haar measure.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Uses PhysProof's LatticeRectangle and SchwingerHierarchy."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure gauge theory without matter, seen through its action density.",
+      "where_idealization_breaks": [
+        "Other gauge-invariant fields, asymptotic freedom at short distances and a stress tensor are not required.",
+        "A Gaussian limit is not excluded."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Put group elements on the links of a lattice and average the energy of small squares. The question is whether these averages settle to a field theory as the lattice gets finer and larger.",
+    "paper_vs_kernel_trap": "`HasYangMillsTheory` reads like a result. It is a definition, and the only proof of it for a group uses two axioms.",
+    "key_equation_ascii": "S_n(f) = lim a^(4n) sum_x f(a x) <prod_k Z (s(x_k) - c)>",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "headline-scope-ledger"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Connected two-point function",
+      "formal_binder": "HasConnectedTwoPoint S",
+      "what_breaks_if_dropped": "The zero theory would qualify: for SU(n) with n at least 2 it meets every other clause.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.WilsonContinuum.zeroHierarchy_meets_all_but_connected",
+      "witness_module": "PhysProof.Physics.QFT.Constructive.WilsonContinuumControls"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.WilsonContinuum.IsWilsonContinuumLimit.not_hasConnectedTwoPoint",
+    "informal_claim": "If all field-strength constants are 0, the continuum limit has no connected two-point function.",
+    "key_tactic_idioms": [
+      "tendsto_nhds_unique",
+      "Finset.prod_eq_zero",
+      "continuous_finsetSum"
+    ],
+    "anti_goodhart_lesson": "A statement about a gauge group has to use the group, not only its dimension.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove that the lattice correlations stay bounded for some couplings and a field strength that is not 0."
+}

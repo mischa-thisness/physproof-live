@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.lattice_massGap_uniform_hbound_unsatisfiable"
     ],
-    "audit_notes": "The lattice bounds use only the standard axioms; the two continuum theorems rest on custom axioms."
+    "audit_notes": "The lattice bounds use only the standard axioms. The two continuum theorems use a free scalar field, not a lattice limit."
   },
   "literature": {
     "bib_keys": [
@@ -43,7 +43,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Assumes a gap between the two largest eigenvalues, and takes the continuum theory from an axiom.",
+    "hypothesis_delta": "Assumes a gap between the two largest eigenvalues.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Has Haar measure, but no lattice gauge theory.",

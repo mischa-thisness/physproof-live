@@ -1,19 +1,19 @@
 {
   "module": "PhysProof.Targets.YangMillsMassGap",
   "fingerprints": {
-    "decl_sig_sha256": "86e0c08979773672385dcb5df75be22e4468e458879a56004600176a1dcf6a8b",
+    "decl_sig_sha256": "a16f043b449e6b4297f62b2ba53befe5a507484afdd8381b550fd6acdb1e1aa5",
     "axiom_closure_sha256": "872caa4db1a4fba9519b40050477e657ef5d013499a6a4086a4a36192c160e30",
     "empirical_links_sha256": "0baee9cfd964560decf1916840b053433419f20abd3e64b6d5bdabbb391d3af6"
   },
-  "coverage_tier": "standard",
+  "coverage_tier": "deep",
   "provenance": {
     "dossier_version": "research_v3",
     "code_license": "CC0-1.0",
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves a gap on each finite lattice; the continuum problem is only stated.",
-    "formal_envelope": "The lattice gap is for Wilson's transfer operator; the continuum theorems take an axiom or their own conclusion.",
+    "plain_thesis": "Proves a gap on each finite lattice. The continuum problem is open: its solution is assumed here as an axiom, not proved.",
+    "formal_envelope": "The axiom says that the Wilson action density of every compact simple group has a continuum limit with a mass gap. Together with the reconstruction axiom it gives a Wightman theory.",
     "proof_engine": "Jentzsch's theorem on the lattice."
   },
   "epistemic_audit": {
@@ -23,10 +23,11 @@
     "adversarial_guards": [
       "PhysProof.constructive_yang_mills_existence_unbounded_action_yields_false"
     ],
-    "audit_notes": "toy_model. The lattice gap may shrink with size."
+    "audit_notes": "toy_model. The lattice gap may shrink with size. The old axiom did not mention a gauge field and could be proved; the new one assumes the open problem for one field."
   },
   "literature": {
     "bib_keys": [
+      "Wilson1974",
       "OsterwalderSchrader1975",
       "JaffeWitten2000"
     ],
@@ -41,9 +42,15 @@
         "ref": "Official problem statement",
         "role": "States the open problem."
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "Wilson1974",
+          "ref": "Sec. III",
+          "role": "Lattice action in the axiom."
+        }
+      ]
     },
-    "hypothesis_delta": "The continuum part has no gauge connection, only names of fields.",
+    "hypothesis_delta": "Weaker than the prize problem: one gauge-invariant field, and no condition on short distances.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
       "mathlib4": "Supplies Lie groups and Hilbert spaces.",
@@ -61,7 +68,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "One finite lattice at a time.",
+      "validity_envelope": "The proved gap holds for one finite lattice at a time.",
       "where_idealization_breaks": [
         "Massless fermions may close the gap."
       ],
@@ -84,7 +91,7 @@
   },
   "pedagogy": {
     "physical_picture": "Mass gap: every excitation has at least a fixed positive energy.",
-    "paper_vs_kernel_trap": "`yang_mills_existence_and_mass_gap` returns what it is given; without that input it takes an axiom.",
+    "paper_vs_kernel_trap": "`yang_mills_existence_and_mass_gap_unconditional` rests on two axioms. `yang_mills_3d_mass_gap_unconditional` needs neither, but its theory is a free scalar field in four dimensions, copied to every index.",
     "key_equation_ascii": "spec(H) subset {0} union [Delta, inf)",
     "glossary_anchors": [
       "headline-scope-ledger"
@@ -92,12 +99,12 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Equations of motion",
-      "formal_binder": "(hEL : IsEulerLagrangeOpOf classicalAction eulerLagrangeOp)",
-      "what_breaks_if_dropped": "With none of the four conditions the axiom is refutable.",
+      "hypothesis_label": "Connected two-point function",
+      "formal_binder": "HasConnectedTwoPoint S",
+      "what_breaks_if_dropped": "The zero theory would qualify as a Yang-Mills theory for SU(n), n at least 2.",
       "witness_kind": "kernel_theorem",
-      "kernel_witness_decl": "PhysProof.constructive_yang_mills_existence_unbounded_action_yields_false",
-      "witness_module": "PhysProof.Targets.YangMillsMassGap"
+      "kernel_witness_decl": "PhysProof.WilsonContinuum.zeroHierarchy_meets_all_but_connected",
+      "witness_module": "PhysProof.Physics.QFT.Constructive.WilsonContinuumControls"
     }
   ],
   "unification_pci": {
@@ -117,9 +124,9 @@
       "obtain",
       "exact"
     ],
-    "anti_goodhart_lesson": "An index type named after gluons is not a gauge field.",
+    "anti_goodhart_lesson": "An axiom that can be proved from the rest of the library assumes nothing. Check for that before relying on it.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Tie YangMillsExistence to actual gauge fields."
+  "open_next_step": "Extend the lattice gap to gauge-invariant states."
 }

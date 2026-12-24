@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed (Yang–Mills and Reconstruction Axioms Restated)
+- **Pages for the Two Restated Axioms (`dossiers/`, `public/data/` — 2026-12-24):** for `PhysProof` PR #39. The old Yang–Mills axiom and the old reconstruction axiom could both be proved from the rest of the library, so they assumed nothing. The new ones are real assumptions, and the first one assumes an open problem. The pages say so.
+  - Five new pages: `SchwingerHierarchy`, `SchwingerHierarchyControls`, `WilsonContinuumLimit`, `WilsonContinuumControls` and `FreeScalarTwoPointTube`.
+  - Six pages have new texts: `Reconstruction`, `YangMillsMassGap`, `GrandUnification`, `MassGapFromOS`, `MassGapFromLattice` and `HeadlineScopeLedger`. All grades stay the same.
+  - `yang_mills_3d_mass_gap_unconditional` (`PP-0003`) no longer uses the reconstruction axiom. Its theory is a free scalar field in four dimensions, copied to every index, and its page says that.
+
 ### Added (Rules for the Documents of All Repositories)
 - **A Checker for Documents (`scripts/docs_gate.py`, `docs/docs-gate.json`, `docs/facts.json`, `.github/workflows/docs.yml`, `tests/docs_gate.test.mjs` — 2026-12-24):** it measures each figure with a command and compares it with the prose, wants a graded row in `docs/CLAIMS.md` for strong words such as "verified silicon", compares citations with the registry's record, and finds dead links. It also plants deliberate errors and fails if a check misses one. The other repositories run the same script from here.
 - **One Source for Shared Texts (`docs/shared/`):** the authorship statement, the "Do not claim" list, the repository table and the model policy are written once and copied by `docs_gate.py write`. The authorship statement now names Claude next to Gemini.

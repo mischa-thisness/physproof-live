@@ -1,11 +1,11 @@
 {
   "module": "PhysProof.Physics.QFT.Axioms.Reconstruction",
   "fingerprints": {
-    "decl_sig_sha256": "5dd47dc65045752e78b311a205dd4559234fc9d17da5f0ff25f623d920201879",
+    "decl_sig_sha256": "ef512a8f7bc9c0b267fdba1b7f5968f532e7f0fec50e527fe69c4c4a6c7f0113",
     "axiom_closure_sha256": "a393defee22ef52e407a8e659694c057997c11c38d3891400f3dafe44ae7ae28",
     "empirical_links_sha256": "f29cea29c00d217a1862fe4d96db009b59f0ea155abf2014c0cfb6a870628bac"
   },
-  "coverage_tier": "standard",
+  "coverage_tier": "deep",
   "provenance": {
     "dossier_version": "research_v3",
     "code_license": "CC0-1.0",
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Proves that forward time translation contracts the two-point form of a Euclidean theory.",
-    "formal_envelope": "The step to a Wightman theory with a mass gap is a custom axiom.",
+    "formal_envelope": "The step from Schwinger functions to a Wightman theory with a mass gap is a custom axiom, not a proof.",
     "proof_engine": "Applies Cauchy-Schwarz again and again, doubling the time at each step."
   },
   "epistemic_audit": {
@@ -21,11 +21,12 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": true,
     "adversarial_guards": [],
-    "audit_notes": "Uses two custom axioms and a sorry; the contraction is proved."
+    "audit_notes": "Uses two custom axioms and a sorry; the contraction is proved. The old reconstruction axiom could be proved and said nothing; the new one is a real assumption."
   },
   "literature": {
     "bib_keys": [
       "OsterwalderSchrader1973",
+      "OsterwalderSchrader1975",
       "PhysProof2026"
     ],
     "lineage": {
@@ -39,9 +40,15 @@
         "ref": "Sections II-IV",
         "role": "The contraction argument."
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "OsterwalderSchrader1975",
+          "ref": "Commun. Math. Phys. 42 (1975)",
+          "role": "Growth condition in the axiom."
+        }
+      ]
     },
-    "hypothesis_delta": "Treats two-point functions, not all n-point functions.",
+    "hypothesis_delta": "The contraction treats two-point functions; the axiom covers all n for one scalar field.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
       "mathlib4": "Supplies inner product spaces.",
@@ -76,7 +83,7 @@
   },
   "pedagogy": {
     "physical_picture": "In imaginary time a state is damped, not rotated: by `OS_contraction_property` it never grows.",
-    "paper_vs_kernel_trap": "`OS_reconstruction_unconditional` only says that some nontrivial Wightman theory exists, not that it comes from the given one.",
+    "paper_vs_kernel_trap": "`OS_reconstruction_unconditional` ignores the theory it is given. `OS_massGap_implies_Wightman_massGap_unconditional` does use it, but rests on the axiom.",
     "key_equation_ascii": "||T(t)f||^2 <= ||f|| ||T(2t)f||, t >= 0",
     "glossary_anchors": [
       "aqft-wightman"
@@ -90,6 +97,14 @@
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
+    },
+    {
+      "hypothesis_label": "Connected two-point function",
+      "formal_binder": "(hconnected : OSSchwartz.HasConnectedTwoPoint S)",
+      "what_breaks_if_dropped": "The reconstruction axiom would be false: the hierarchy that is zero in every positive degree meets its other hypotheses.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.SchwingerHierarchyControls.zeroHierarchy_not_hasConnectedTwoPoint",
+      "witness_module": "PhysProof.Physics.QFT.Axioms.SchwingerHierarchyControls"
     }
   ],
   "unification_pci": {
@@ -113,5 +128,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend the contraction to n-point functions."
+  "open_next_step": "Show that the free scalar field meets every hypothesis of the axiom."
 }

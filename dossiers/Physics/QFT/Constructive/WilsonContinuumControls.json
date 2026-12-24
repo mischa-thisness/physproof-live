@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonContinuumControls",
+  "fingerprints": {
+    "decl_sig_sha256": "7be5c701f4a95f1a0bc03eac3a26e8b08098623c3c2698a582f297658023cdf2",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Checks how much of the Yang-Mills statement the zero theory already meets.",
+    "formal_envelope": "For SU(n) with n at least 2, the zero theory meets every clause except the connected two-point function.",
+    "proof_engine": "With field strength 0, each lattice correlation of positive degree is 0."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.WilsonContinuum.zeroHierarchy_meets_all_but_connected"
+    ],
+    "audit_notes": "Standard axioms only. Shows that one clause carries the content."
+  },
+  "literature": {
+    "bib_keys": [
+      "Wilson1974",
+      "JaffeWitten2000"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Wilson1974",
+        "ref": "Sec. III",
+        "role": "Plaquette action"
+      },
+      "direct_formalized_source": {
+        "bib_key": "JaffeWitten2000",
+        "ref": "Official problem statement",
+        "role": "The problem being modelled"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "PhysProof's own check of its statement.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "Not surveyed.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Tests WilsonContinuumLimit."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "SU(n), n at least 2, field strength 0.",
+      "where_idealization_breaks": [
+        "The zero theory has no particles."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Scale the SU(n) action density to 0 and nothing is left to correlate.",
+    "paper_vs_kernel_trap": "This does not decide whether a Yang-Mills theory for SU(n) exists.",
+    "key_equation_ascii": "Z = 0 ==> S_n = 0, n >= 1",
+    "glossary_anchors": [
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Connected two-point function",
+      "formal_binder": "HasConnectedTwoPoint S",
+      "what_breaks_if_dropped": "The zero theory would qualify.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.WilsonContinuum.zeroHierarchy_meets_all_but_connected",
+      "witness_module": "PhysProof.Physics.QFT.Constructive.WilsonContinuumControls"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.WilsonContinuum.zeroHierarchy_meets_all_but_connected",
+    "informal_claim": "The zero theory meets every clause but one.",
+    "key_tactic_idioms": [
+      "Tendsto.congr",
+      "by_cases"
+    ],
+    "anti_goodhart_lesson": "Name the clause that excludes the trivial theory.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Check the same for the other compact simple groups."
+}
