@@ -965,6 +965,20 @@
       "con_ron_verified": "pass",
       "con_leche_verified": "pass"
     },
+    "ym_area_law_cic0": {
+      "decl": "PhysProof.YM.ym_area_law_cic0",
+      "gz_sha256": "2d7fd4f6e2cbe80a36036de7c6a8bc69dbf157d19c4ef1fef890707c130d1cc8",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "ym_gribov_copy_cic0": {
+      "decl": "PhysProof.YM.ym_gribov_copy_cic0",
+      "gz_sha256": "220f7cd3b98894b21d2d4626054a1bf158c63db8a88ac95ece04686813e8950a",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
     "zeta_bsd_benchmark_curves": {
       "decl": "PhysProof.NumberTheory.Zeta.HasseWeilSpectralBridge.bsd_benchmark_curves_11a1_37a1_hasse_verified",
       "gz_sha256": "46d4fb822def52961811b8790113c8efb6ba0935fbe8f611e4cdfb7d4dd273eb",

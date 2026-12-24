@@ -4,37 +4,37 @@
     {
       "name": "physproof:TRUST.md",
       "digest": {
-        "sha256": "8453a5a529cd6441cb65990fc9ba9c717e02f4905b741b4e01d93df6df9fa7a3"
+        "sha256": "7ce2a5c20a07e51d2e52bb786e494950be13b7561ac31beaa8041c8e753cde46"
       }
     },
     {
       "name": "physproof:formalization.yaml",
       "digest": {
-        "sha256": "d38fbcc1d13dc000b8fd056f6b86e11eab29a54463018022bf5a92db9eaa5da9"
+        "sha256": "3ab604f9994a164fbd991c20a9cab19c849550eb429b3aec5c4dfc92b46ce47a"
       }
     },
     {
       "name": "physproof-system:TRUST.md",
       "digest": {
-        "sha256": "34b614fa36366a678fed333ad0667890f673814c3949e6380d7b8d345f0bdc1a"
+        "sha256": "2986a2606b31a790f71dd89dd21554d5aeca8aa3c2995c81912a05e565f4d1f0"
       }
     },
     {
       "name": "physproof-forge:TRUST.md",
       "digest": {
-        "sha256": "2f248671ea98d04a8f7e4461ab474ad66772905c2fec6d114ef1e44d9698c348"
+        "sha256": "3cd3a9a8a257cae90c33ad28c6086027292c97d123d2b76d40910e93e1e18af3"
       }
     },
     {
       "name": "physproof-live:TRUST.md",
       "digest": {
-        "sha256": "b40150d30d0f59b808a4d72509104fce8410da2981f307160eb6ebaab406ef51"
+        "sha256": "46f4d14f62e2096401dbba35811fe23cacd96731cbf8a7b0fc9b5a810ebdef22"
       }
     },
     {
       "name": "physproof-live:public/data/proofs.json",
       "digest": {
-        "sha256": "f3e02445787e2b15ef75a6407bcdce5adfae9c9606b06af9ba6d38094738fd99"
+        "sha256": "bb7236eb828060478f391a3271bc8ba927517ac32775740fd104830a7e60c4c1"
       }
     },
     {
@@ -52,7 +52,7 @@
     {
       "name": "physproof-live:public/data/meta.json",
       "digest": {
-        "sha256": "d116fa5d3cb78726f298ac865d7dc735cc2ec06bedc0e9bc53f7bf24b758645c"
+        "sha256": "3d98db4127639b2818e6a129289ce745ca5898fb012a2b42e14bf53398ec3092"
       }
     }
   ],
@@ -64,46 +64,46 @@
         "council_authority": "CNL-20261220-3702",
         "toolchain": "leanprover/lean4:v4.37.0",
         "mathlib_rev": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
-        "physproof_sha": "8d4618e6938110434393318a4fce8622f0bed96d",
-        "system_sha": "81e37c948128839e19cd533c6a41dd605b59fa9a",
-        "forge_sha": "84c9cb056867fc8114cfb35fac4871e2e13ee5dc",
-        "live_sha": "4e2d266ad7dae4c6b00e37d41583cb368f836736"
+        "physproof_sha": "1882f9397aa54763cab3c81ef7f17d125a93e0a7",
+        "system_sha": "ff234e3e16121e306d79622a5fb63f83cf79a762",
+        "forge_sha": "6b38a0336255d2bfd379ae7476c4b4762996476a",
+        "live_sha": "bb10b7468f5adb6c54e74387bd5695f5b49f569f"
       },
       "resolvedDependencies": [
         {
           "uri": "pkg:physproof/physproof:TRUST.md",
           "digest": {
-            "sha256": "8453a5a529cd6441cb65990fc9ba9c717e02f4905b741b4e01d93df6df9fa7a3"
+            "sha256": "7ce2a5c20a07e51d2e52bb786e494950be13b7561ac31beaa8041c8e753cde46"
           }
         },
         {
           "uri": "pkg:physproof/physproof:formalization.yaml",
           "digest": {
-            "sha256": "d38fbcc1d13dc000b8fd056f6b86e11eab29a54463018022bf5a92db9eaa5da9"
+            "sha256": "3ab604f9994a164fbd991c20a9cab19c849550eb429b3aec5c4dfc92b46ce47a"
           }
         },
         {
           "uri": "pkg:physproof/physproof-system:TRUST.md",
           "digest": {
-            "sha256": "34b614fa36366a678fed333ad0667890f673814c3949e6380d7b8d345f0bdc1a"
+            "sha256": "2986a2606b31a790f71dd89dd21554d5aeca8aa3c2995c81912a05e565f4d1f0"
           }
         },
         {
           "uri": "pkg:physproof/physproof-forge:TRUST.md",
           "digest": {
-            "sha256": "2f248671ea98d04a8f7e4461ab474ad66772905c2fec6d114ef1e44d9698c348"
+            "sha256": "3cd3a9a8a257cae90c33ad28c6086027292c97d123d2b76d40910e93e1e18af3"
           }
         },
         {
           "uri": "pkg:physproof/physproof-live:TRUST.md",
           "digest": {
-            "sha256": "b40150d30d0f59b808a4d72509104fce8410da2981f307160eb6ebaab406ef51"
+            "sha256": "46f4d14f62e2096401dbba35811fe23cacd96731cbf8a7b0fc9b5a810ebdef22"
           }
         },
         {
           "uri": "pkg:physproof/physproof-live:public/data/proofs.json",
           "digest": {
-            "sha256": "f3e02445787e2b15ef75a6407bcdce5adfae9c9606b06af9ba6d38094738fd99"
+            "sha256": "bb7236eb828060478f391a3271bc8ba927517ac32775740fd104830a7e60c4c1"
           }
         },
         {
@@ -121,7 +121,7 @@
         {
           "uri": "pkg:physproof/physproof-live:public/data/meta.json",
           "digest": {
-            "sha256": "d116fa5d3cb78726f298ac865d7dc735cc2ec06bedc0e9bc53f7bf24b758645c"
+            "sha256": "3d98db4127639b2818e6a129289ce745ca5898fb012a2b42e14bf53398ec3092"
           }
         }
       ]
@@ -131,18 +131,18 @@
         "id": "https://physproof.thisness.us/scripts/extract_physproof/v1"
       },
       "metadata": {
-        "invocationId": "epistemic-8d4618e69381",
-        "finishedOn": "2026-12-23T22:55:22Z"
+        "invocationId": "epistemic-1882f9397aa5",
+        "finishedOn": "2026-12-24T02:15:26Z"
       }
     },
     "epistemic": {
       "schema": "physproof-epistemic-manifest/v1",
       "closures": {
-        "total": 141,
-        "physproof": 95,
+        "total": 143,
+        "physproof": 97,
         "system": 46,
-        "zero_axioms": 70,
-        "proofs_json_sha256": "f3e02445787e2b15ef75a6407bcdce5adfae9c9606b06af9ba6d38094738fd99",
+        "zero_axioms": 72,
+        "proofs_json_sha256": "bb7236eb828060478f391a3271bc8ba927517ac32775740fd104830a7e60c4c1",
         "checked_versions": "physproof-live:public/data/proof-checks.json"
       },
       "security_advisories": [
@@ -194,24 +194,24 @@
             "#101",
             "#102"
           ],
-          "pass": 141,
-          "total": 141,
+          "pass": 143,
+          "total": 143,
           "declined": 0,
           "rejected_or_err": 0,
           "not_checked": 0
         },
         "con_ron_verified": {
           "checker": "con-ron --verified --jobs=2",
-          "pass": 141,
-          "total": 141,
+          "pass": 143,
+          "total": 143,
           "declined": 0,
           "rejected_or_err": 0,
           "not_checked": 0
         },
         "con_leche_verified": {
           "checker": "con-leche --verified --jobs=2",
-          "pass": 141,
-          "total": 141,
+          "pass": 143,
+          "total": 143,
           "declined": 0,
           "rejected_or_err": 0,
           "not_checked": 0
@@ -230,35 +230,35 @@
       "trust_contracts_summary": {
         "physproof": {
           "schema": "TRUST-SCHEMA-v1",
-          "trust_md_sha256": "8453a5a529cd6441cb65990fc9ba9c717e02f4905b741b4e01d93df6df9fa7a3",
+          "trust_md_sha256": "7ce2a5c20a07e51d2e52bb786e494950be13b7561ac31beaa8041c8e753cde46",
           "ratchets_count": 9,
           "contract_pins": {
-            "pinned_sha": "e887e3fa6fdaf5c533363d3b132957130114d1f6",
+            "pinned_sha": "a3418d307259403f0cf826dbaf59ae32a127101e",
             "toolchain": "leanprover/lean4:v4.37.0",
             "mathlib_rev": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
-            "lean_files": "1840",
-            "audited_decls": "70064",
+            "lean_files": "1844",
+            "audited_decls": "70413",
             "unused_physics_hyp": "4",
             "forbidden_escape_hatches": "0",
             "native_decide_hits": "0",
             "native_decide_files": "0",
             "bv_decide_hits": "0",
             "root_linters": "10",
-            "live_project_axioms": "67",
-            "retired_axioms": "56",
+            "live_project_axioms": "61",
+            "retired_axioms": "62",
             "permanent_sorry_modules": "12",
             "quantum_info_cleanroom_files": "15",
-            "physproof_closures": "90"
+            "physproof_closures": "97"
           }
         },
         "system": {
           "schema": "TRUST-SCHEMA-v1",
-          "trust_md_sha256": "34b614fa36366a678fed333ad0667890f673814c3949e6380d7b8d345f0bdc1a",
+          "trust_md_sha256": "2986a2606b31a790f71dd89dd21554d5aeca8aa3c2995c81912a05e565f4d1f0",
           "ratchets_count": 9,
           "contract_pins": {
-            "pinned_sha": "bb0bbf47b504f2b8defd928b2c7ac508d7c89d10",
+            "pinned_sha": "687cbd4fad11a6fc150630eeca0f548406d3a4dc",
             "toolchain": "leanprover/lean4:v4.37.0",
-            "lean_files": "59",
+            "lean_files": "70",
             "forbidden_escape_hatches": "0",
             "native_decide_hits": "0",
             "bv_decide_hits": "0",
@@ -270,7 +270,6 @@
             "cmos_mutants_killed": "6",
             "hardware_mutants_killed": "21",
             "system_closures": "46",
-            "verified_closures": "124",
             "wasm_roms": "9",
             "ledger_roms": "10",
             "qemu_roms": "12"
@@ -278,34 +277,34 @@
         },
         "live": {
           "schema": "TRUST-SCHEMA-v1",
-          "trust_md_sha256": "b40150d30d0f59b808a4d72509104fce8410da2981f307160eb6ebaab406ef51",
+          "trust_md_sha256": "46f4d14f62e2096401dbba35811fe23cacd96731cbf8a7b0fc9b5a810ebdef22",
           "ratchets_count": 8,
           "contract_pins": {
             "pinned_sha": "f393e846fb36b9df1fb089e802eb68a3528260b0",
             "nanoda_lib_version": "0.4.33",
             "wasm_cores": "14",
             "allowlisted_source_repos": "17",
-            "verified_closures": "136",
+            "verified_closures": "143",
             "mcp_tools": "23",
             "mcp_resources": "20",
-            "docs_indexed": "137",
-            "glossary_terms": "119",
+            "docs_indexed": "139",
+            "glossary_terms": "222",
             "app_js_cap_bytes": "132000",
             "app_css_cap_bytes": "160000",
             "tips_wasm_cap_bytes": "640000",
-            "glossary_match_br11_cap_bytes": "4000"
+            "glossary_match_br11_cap_bytes": "8000"
           }
         },
         "forge": {
           "schema": "TRUST-SCHEMA-v1",
-          "trust_md_sha256": "2f248671ea98d04a8f7e4461ab474ad66772905c2fec6d114ef1e44d9698c348",
+          "trust_md_sha256": "3cd3a9a8a257cae90c33ad28c6086027292c97d123d2b76d40910e93e1e18af3",
           "ratchets_count": 5,
           "contract_pins": {
             "pinned_sha": "99860bc06296ef032f6d18410fd7861c470bb977",
             "core_runtime": "Python >= 3.10 stdlib (0 third-party deps)",
-            "guard_mutants_killed": "273",
+            "guard_mutants_killed": "275",
             "planted_z233_transpose_mutant_rejected": "true",
-            "docs_count": "30",
+            "docs_count": "33",
             "duffing_certified_cells": "592"
           }
         }
