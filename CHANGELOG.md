@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.42] - 2026-12-24
+### Fixed
+- **Honest `epistemic_manifest.json` `co_anchors` Qualification (`public/data/epistemic_manifest.json`, `AGENTS.md`, `README.md`, `public/llms.txt`, `public/agent-prompt.txt`, `server.json`, `src/agent_interop.ts`):** Qualified `predicate.epistemic.co_anchors` honestly as `[]` (pending per-closure attachment to individual Lean closures), while documenting Plane-1 Noetheron aggregate co-anchor runs (`mm0-c` 17/17, `cake_lpr` 8/8, `ethos_eunoia_cpc` 12/12, `carcara_alethe` 5 strict + 5 holey / 12) under `predicate.noetheron_epistemology.co_anchors` and updating `g1_alpha_rationale` (preserving all digests and test contracts).
+- **Balanced LaTeX Relation/Arrow Spacing in `public/lean_viewer.js` (`renderLatexNodes`):** Preserved trailing spaces after `LATEX_SYMS` control words (outside spacing/opening-delimiter/prefix commands and closing delimiters) so `$(a \leftrightarrow b) \to a = b$` renders cleanly as `(a ↔ b) → a = b` instead of `(a ↔b) →a = b`.
+- **Full-Stack Copy & Count Parity (`public/index.html`, `package.json`, `server.json`, `public/webmcp.js`, `public/agent-prompt.txt`, `public/llms.txt`, `README.md`, `src/agent_interop.ts`):** Updated remaining stale UI/manifest counts to `23` MCP/WebMCP tools & `20` static resources, `13` `#lab` panels (keeping `9` where referencing `LAB_SUITE_CONFIG` JSON suites), `222` glossary terms, `21/21` killed hardware mutants (`15` RTL + `6` CMOS), `15`-entry `SiliconScopeLedger` (`SOC-001..SOC-015`), `9` Wasm / `10` ledger / `12` QEMU OS ROMs, `46` `physproof-system` closures, and `18` `physproof-system/metal/` crates.
+
+### Changed
+- **Release `v0.19.42` Asset Bump (`package.json`, `server.json`, `src/worker.ts`, `src/agent_interop.ts`, `tests/wasm_and_worker.test.mjs`):** Bumped `ASSET_REV` `0.19.41 → 0.19.42` and `ROOT_CACHE_PATH` `/__edge_root_v175 → /__edge_root_v176`, and synced generated single-source counts via `npm run sync:copy`.
+
 ### Added (`v0.19.41` — Hardened 222-Entry Glossary, Single-Source Matcher Generator, LaTeX Renderer Fixes & 0 Hz Lazy Symbology Glyphs)
 - **Epistemic, Math & Trust-Ring Hardening + `#lab/ym` Coverage (`public/glossary_data.js`, `public/glossary_ui.js`, `public/lean_viewer.{js,css}`, `src/{agent_interop,public_data.d}.ts`, `public/webmcp.js`, `TRUST.md` — 2026-12-24):**
   - Integrated and hardened the glossary expansion to **`222` entries** across `10` domain categories and `6` direct 8-stop DAG trails (consolidating `4` duplicate `*-wasm` and `4` internal ops-plumbing cards into their parent cards, adding `#lab/ym`, dropping redundant `glyphCat`, and syncing all metrics/prose to live `143` proofs / `70,413` audited decls / `139` docs / `13` `#lab` panels).

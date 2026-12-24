@@ -80,6 +80,9 @@ const LATEX_SYMS = {
   ldots: '…', cdots: '⋯', dots: '…', quad: ' ', qquad: '  ', ',': ' ', ';': ' ', '!': '',
   '%': '%', '_': '_', '{': '{', '}': '}',
 };
+const LATEX_NO_TRAIL_SPACE = new Set([
+  'quad', 'qquad', ',', ';', '!', '{', 'langle', 'lceil', 'lfloor', 'neg', 'Delta', 'partial', 'nabla',
+]);
 const BB_MAP = {
   R: 'ℝ', C: 'ℂ', N: 'ℕ', Z: 'ℤ', Q: 'ℚ', F: '𝔽', H: 'ℍ', P: 'ℙ', E: '𝔼', K: '𝕂', T: '𝕋',
 };
@@ -123,6 +126,7 @@ function renderLatexNodes(expr) {
       if (j === i + 1 && j < s.length) j++;
       const cmd = s.slice(i + 1, j);
       i = j;
+      const hadSpace = i < s.length && s[i] === ' ';
       while (i < s.length && s[i] === ' ') i++;
 
       if (cmd === 'frac' || cmd === 'dfrac' || cmd === 'tfrac') {
@@ -203,6 +207,17 @@ function renderLatexNodes(expr) {
         // Consume sizing modifier
       } else if (LATEX_SYMS[cmd] !== undefined) {
         buf += LATEX_SYMS[cmd];
+        if (
+          hadSpace &&
+          !LATEX_NO_TRAIL_SPACE.has(cmd) &&
+          i < s.length &&
+          !/^[)\]},.;:^_]/.test(s[i]) &&
+          !s.startsWith('\\rangle', i) &&
+          !s.startsWith('\\rceil', i) &&
+          !s.startsWith('\\rfloor', i)
+        ) {
+          buf += ' ';
+        }
       } else {
         buf += cmd;
       }

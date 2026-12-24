@@ -111,7 +111,7 @@ export const LIVE_ROOM_REGISTRY: readonly LiveRoomDescriptor[] = [
     mode: 'primary',
     hash_route: '/#soc',
     description:
-      'Verified Verilog RTL emission, pure-CIC_0 Cmos0 spine, 17/17 hardware mutant kill-feed (11 RTL + 6 CMOS), Verilator, Yosys equivalence/ECP5 PPA, and SKY130A synthesis stream.',
+      'Verified Verilog RTL emission, pure-CIC_0 Cmos0 spine, 21/21 hardware mutant kill-feed (15 RTL + 6 CMOS), Verilator, Yosys equivalence/ECP5 PPA, and SKY130A synthesis stream.',
   },
   {
     id: 'lab',
@@ -1310,7 +1310,7 @@ export function buildInspectorSkillMarkdown(origin: string): string {
   return [
     `---`,
     `name: physproof-inspector`,
-    `description: Read-only inspection of PhysProof Live (Lean 4 corpus, semantic graph cones, prover-independent quorum & co-anchors, verified RISC-V OS, verified Silicon RTL + metal/, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib kernel proofs, 9 Labs incl. live GPU sweep, ${COUNTS.citations} citations, RLVR corpus, forever live feeds, and Cloudflare edge telemetry).`,
+    `description: Read-only inspection of PhysProof Live (Lean 4 corpus, semantic graph cones, prover-independent quorum & Plane-1 co-anchor records, verified RISC-V OS, verified Silicon RTL + metal/, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib kernel proofs, 13 #lab panels / 9 lab JSON suites incl. live GPU sweep, ${COUNTS.citations} citations, RLVR corpus, forever live feeds, and Cloudflare edge telemetry).`,
     `---`,
     ``,
     `# PhysProof Live Inspector Skill`,
@@ -1428,7 +1428,7 @@ export const MCP_TOOLS = [
     name: 'physproof_silicon_status',
     title: 'Inspect Verified Silicon RTL (PhysProof-SoC)',
     description:
-      'Return live verified Silicon RTL & pure-CIC_0 CMOS0 manifest (/soc.json): 48 RTL + 111 Cmos0 + 23 CmosBridge theorems, 17/17 hardware mutant kill feed (11 RTL + 6 CMOS), Yosys Lattice ECP5 PPA & 9/9 equivalence proofs, 14-entry SiliconScopeLedger (SOC-001..SOC-014), 18-edge theorem_to_silicon_chain, SKY130 metrics, and Pareto frontier.',
+      'Return live verified Silicon RTL & pure-CIC_0 CMOS0 manifest (/soc.json): 48 RTL + 111 Cmos0 + 23 CmosBridge theorems, 21/21 hardware mutant kill feed (15 RTL + 6 CMOS), Yosys Lattice ECP5 PPA & 9/9 equivalence proofs, 15-entry SiliconScopeLedger (SOC-001..SOC-015), 18-edge theorem_to_silicon_chain, SKY130 metrics, and Pareto frontier.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -1835,7 +1835,7 @@ export const MCP_TOOLS = [
     name: 'physproof_epistemic_quorum',
     title: 'Inspect Prover-Independent Quorum, Non-Lean Co-Anchors & Defeaters',
     description:
-      'Inspect the in-toto v1.2 / SLSA v1.2 epistemic manifest (/epistemic-manifest.json) and Noetheron fixtures (/noetheron-fixtures.json): nanoda_lib + con-ron + con-leche closure quorum, 4 independent non-Lean co-anchors (mm0-c -DBARE, cake_lpr, Ethos 0.3.0, Carcara 1.2.0), mitigated Lean/nanoda security advisories, and Justification Logic t:F / AGM isCounter defeaters.',
+      'Inspect the in-toto v1.2 / SLSA v1.2 epistemic manifest (/epistemic-manifest.json) and Noetheron fixtures (/noetheron-fixtures.json): nanoda_lib + con-ron + con-leche closure quorum, Plane-1 Noetheron aggregate co-anchor runs under predicate.noetheron_epistemology.co_anchors (mm0-c, cake_lpr, Ethos 0.3.0, Carcara 1.2.0; per-closure predicate.epistemic.co_anchors arrays currently [] pending attachment), mitigated Lean/nanoda security advisories, and Justification Logic t:F / AGM isCounter defeaters.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -2029,17 +2029,17 @@ export const MCP_TOOLS = [
 export const MCP_RESOURCES = [
   { uri: 'physproof://overview', name: 'Live Multi-Layer Overview', mimeType: 'application/json', description: 'Live overview across Lean, Silicon, OS, Proofs, Chronicle, all 6 Live Feed rooms, and Telemetry.' },
   { uri: 'physproof://meta', name: 'Lean Corpus Metadata & Trust Surface', mimeType: 'application/json', description: 'Live R2 head/meta.json including lexer-verified trust_surface.' },
-  { uri: 'physproof://silicon', name: 'Verified Silicon RTL Manifest', mimeType: 'application/json', description: 'Live R2 soc/manifest.json (PhysProof-SoC RTL & pure-CIC_0 CMOS0, 17/17 mutants [11 RTL + 6 CMOS], ECP5 PPA, 14-entry SiliconScopeLedger SOC-001..SOC-014 & 18-edge chain).' },
-  { uri: 'physproof://os', name: 'Verified RISC-V OS Manifest', mimeType: 'application/json', description: 'Live R2 riscv/lean-os.json (Stage-1/2/3 ROMs [8 Wasm / 10 ledger / 11 QEMU], QEMU UART, security theorems).' },
+  { uri: 'physproof://silicon', name: 'Verified Silicon RTL Manifest', mimeType: 'application/json', description: 'Live R2 soc/manifest.json (PhysProof-SoC RTL & pure-CIC_0 CMOS0, 21/21 mutants [15 RTL + 6 CMOS], ECP5 PPA, 15-entry SiliconScopeLedger SOC-001..SOC-015 & 18-edge chain).' },
+  { uri: 'physproof://os', name: 'Verified RISC-V OS Manifest', mimeType: 'application/json', description: 'Live R2 riscv/lean-os.json (Stage-1/2/3 ROMs [9 Wasm / 10 ledger / 12 QEMU], QEMU UART, security theorems).' },
   { uri: 'physproof://proofs', name: 'Kernel-Verified Proof Closures Manifest', mimeType: 'application/json', description: `Live R2 proofs/manifest.json (${COUNTS.proofs_total} nanoda_lib + con-ron lean4export v3.1.0 closures across PhysProof and physproof-system).` },
   { uri: 'physproof://chronicle', name: 'Epistemic Chronicle', mimeType: 'application/json', description: 'Live R2 head/chronicle.json (milestones, 4x5 E×B matrix, full-stack proof threads).' },
   { uri: 'physproof://telemetry/summary', name: 'Live Edge & Agent Telemetry Summary', mimeType: 'application/json', description: 'Live TelemetryHub snapshot across human, AI agent, and all cohorts.' },
   { uri: 'physproof://rooms', name: 'Canonical Live Rooms Catalog & Status', mimeType: 'application/json', description: 'Live status, build headers, and canonical labels/descriptions across all 6 Durable Object rooms (main, lean-os, soc, lab, control, engine).' },
   { uri: 'physproof://control', name: 'Track 5B & Phase-2 Control Certificates', mimeType: 'application/json', description: 'Verified Q4.11 Neural ZOH Duffing certificate (/control-cert.json) paired with 5-system Phase-2 RV64IM .pcbm/VMP1 controllers (/phase2-controllers.json).' },
-  { uri: 'physproof://glossary', name: 'Full-Stack PhysProof Glossary & Concept DAG', mimeType: 'application/json', description: 'Single-source 229-entry glossary across 10 domains with layer/trustRing metadata, equations, scope traps, acyclic prereqs/next DAG, 6 guided curriculum trails, source links, and mutant/audit receipts.' },
+  { uri: 'physproof://glossary', name: 'Full-Stack PhysProof Glossary & Concept DAG', mimeType: 'application/json', description: `Single-source ${COUNTS.glossary_terms}-entry glossary across 10 domains with layer/trustRing metadata, equations, scope traps, acyclic prereqs/next DAG, 6 guided curriculum trails, source links, and mutant/audit receipts.` },
   { uri: 'physproof://trust', name: '4-Repo TRUST-SCHEMA-v1 Contracts, Quorum & Live Trust Surface', mimeType: 'application/json', description: 'Unified 4-repo TRUST.md contracts paired with live lexer-verified trust_surface, kernel closure inventory, and epistemic quorum summary.' },
-  { uri: 'physproof://epistemic', name: 'Prover-Independent Epistemic Manifest (in-toto v1.2 / SLSA v1.2)', mimeType: 'application/json', description: 'Content-addressed in-toto/SLSA attestation covering nanoda_lib/con-ron/con-leche quorum, 4 non-Lean co-anchors (mm0-c, cake_lpr, Ethos, Carcara), mitigated advisories, and Justification Logic defeaters.' },
-  { uri: 'physproof://metal', name: 'Consolidated Bare-Metal Workbench Manifest (physproof-system/metal/)', mimeType: 'application/json', description: 'Live /metal-status.json covering 15 zero-dep Rust crates, RV64GC E1 PMP monitor, x86_64/AArch64 E0 strata, stage0-lrat-check, metal-smt, and Trace2FSM.' },
+  { uri: 'physproof://epistemic', name: 'Prover-Independent Epistemic Manifest (in-toto v1.2 / SLSA v1.2)', mimeType: 'application/json', description: 'Content-addressed in-toto/SLSA attestation covering nanoda_lib/con-ron/con-leche quorum, Plane-1 Noetheron aggregate co-anchor records under predicate.noetheron_epistemology.co_anchors (per-closure predicate.epistemic.co_anchors arrays currently [] pending attachment), mitigated advisories, and Justification Logic defeaters.' },
+  { uri: 'physproof://metal', name: 'Consolidated Bare-Metal Workbench Manifest (physproof-system/metal/)', mimeType: 'application/json', description: 'Live /metal-status.json covering physproof-system/metal/ zero-dep Rust crates (18 crates on upstream main), RV64GC E1 PMP monitor, x86_64/AArch64 E0 strata, stage0-lrat-check, metal-smt, and Trace2FSM.' },
   { uri: 'physproof://forge', name: 'Layer 6.5 PhysProof Forge Status Manifest', mimeType: 'application/json', description: 'Live /forge-status.json covering kernel_authority == 0, Gate-0 anti-Goodhart guards, mutation kill rate, zero-dep stdlib tests, and Wave 0-3 campaigns.' },
   { uri: 'physproof://bench', name: 'PhysProof-Bench Anti-Goodhart 3-Axis AI-for-Physics Arena', mimeType: 'application/json', description: 'Live /bench-v1.json 3-axis leaderboard (Kernel Purity, Blind 3-Mode /lean-audit, Dual-Kernel nanoda_lib + noetheron.wasm) across X_evolve, blind X_heldout, and planted fake-green controls.' },
   { uri: 'physproof://engine', name: 'Decoded PPLE v1 Autonomous Synthesis Engine Index', mimeType: 'application/json', description: 'Edge-decoded JSON projection of attested PPLE v1 engine.bin (MAP-Elites cells, Class A vs Class C episodes, CRC32 & Ed25519 metadata).' },
@@ -2124,7 +2124,7 @@ export const MCP_PROMPTS = [
   {
     name: 'audit_quorum_and_coanchors',
     title: 'Audit Prover-Independent Quorum, Non-Lean Co-Anchors & Forge Gate-0 Guards',
-    description: 'Inspect the in-toto/SLSA epistemic manifest, nanoda_lib + con-ron quorum, 4 non-Lean co-anchors (mm0-c, cake_lpr, Ethos, Carcara), noetheron.wasm fixtures, bare-metal metal/ strata, and physproof-forge Gate-0 guards.',
+    description: 'Inspect the in-toto/SLSA epistemic manifest, nanoda_lib + con-ron + con-leche quorum, Plane-1 Noetheron aggregate co-anchor runs (per-closure predicate.epistemic.co_anchors currently [] pending attachment), noetheron.wasm fixtures, bare-metal metal/ strata, and physproof-forge Gate-0 guards.',
     arguments: [
       { name: 'focus', description: 'Optional focus area (e.g. "co_anchors", "advisories", "metal", "forge", or "all"). Defaults to all.', required: false },
     ],
@@ -2397,7 +2397,7 @@ async function readSourceFromRepo(
     rawPath,
     repoParam: repoArg,
     shaParam: refArg,
-    userAgent: 'physproof-live/0.19.41 (+https://physproof.thisness.us)',
+    userAgent: 'physproof-live/0.19.42 (+https://physproof.thisness.us)',
   });
   if (!out.ok) {
     throw new Error(out.error.startsWith('upstream_') ? `source_${out.error}` : out.error);
@@ -2945,10 +2945,10 @@ export async function buildRoCrateDocument(
         '@type': 'Dataset',
         name: 'PhysProof Prover-Independent Epistemic Manifest & Formal Physics Observatory',
         description:
-          'Mechanically generated RO-Crate 1.2 export of PhysProof 4-repo TRUST contracts, Lean 4 / nanoda_lib / con-ron / con-leche closure quorum, 4 non-Lean co-anchors (mm0-c, cake_lpr, Ethos, Carcara), and Autophysis epistemology manifest.',
+          'Mechanically generated RO-Crate 1.2 export of PhysProof 4-repo TRUST contracts, Lean 4 / nanoda_lib / con-ron / con-leche closure quorum, Plane-1 Noetheron aggregate co-anchor runs (per-closure predicate.epistemic.co_anchors currently [] pending attachment), and Autophysis epistemology manifest.',
         license: 'https://creativecommons.org/publicdomain/zero/1.0/',
         datePublished: published,
-        version: String(meta.head_sha || '').slice(0, 12) || '0.19.41',
+        version: String(meta.head_sha || '').slice(0, 12) || '0.19.42',
         hasPart: [
           { '@id': `${origin}/epistemic-manifest.json` },
           { '@id': `${origin}/rlvr-dossiers.jsonl` },
@@ -5435,7 +5435,7 @@ function getMcpPrompt(
             type: 'text',
             text: [
               `Perform a prover-independent quorum and co-anchor audit on PhysProof Live (focus: "${focus}"):`,
-              `1. Call \`physproof_epistemic_quorum\` (\`section: "all"\`) to inspect the in-toto v1.2 / SLSA v1.2 manifest, \`nanoda_lib\` + \`con-ron\` + \`con-leche\` closure quorum, 4 non-Lean co-anchors (\`mm0-c -DBARE\`, \`cake_lpr\`, \`Ethos 0.3.0\`, \`Carcara 1.2.0\`), mitigated Lean/nanoda advisories, Justification Logic \`t : F\` / AGM \`isCounter\` defeaters, and \`noetheron.wasm\` fixtures.`,
+              `1. Call \`physproof_epistemic_quorum\` (\`section: "all"\`) to inspect the in-toto v1.2 / SLSA v1.2 manifest, \`nanoda_lib\` + \`con-ron\` + \`con-leche\` closure quorum, Plane-1 Noetheron aggregate co-anchor runs under \`predicate.noetheron_epistemology.co_anchors\` (noting per-closure \`predicate.epistemic.co_anchors\` arrays are currently \`[]\` pending attachment), mitigated Lean/nanoda advisories, Justification Logic \`t : F\` / AGM \`isCounter\` defeaters, and \`noetheron.wasm\` fixtures.`,
               `2. Call \`physproof_metal_status\` to verify consolidated \`physproof-system/metal/\` crate boundaries (0 external deps, RV64GC E1 vs x86_64/AArch64 E0 strata).`,
               `3. Call \`physproof_forge_status\` to verify Layer 6.5 \`kernel_authority == 0\`, Gate-0 guards, and guard mutation kill rates.`,
               `4. Call \`physproof_engine_status\` to verify hard Class A vs Class C epistemic separation in attested PPLE v1 artifacts.`,
@@ -5479,7 +5479,7 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
     return agentJsonResponse(
       {
         name: 'physproof-live-readonly-mcp',
-        version: '0.19.41',
+        version: '0.19.42',
         transport: 'streamable-http',
         stateless: true,
         read_only: true,
@@ -5593,11 +5593,11 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
           serverInfo: {
             name: 'physproof-live',
             title: 'PhysProof Live Observatory (Read-Only MCP)',
-            version: '0.19.41',
+            version: '0.19.42',
             websiteUrl: 'https://physproof.thisness.us/',
           },
           instructions:
-            `Welcome, AI agent! Strictly read-only, zero-auth live MCP server for PhysProof Live (CC0-1.0 mathematical physics corpus + MIT systems/observatory; AI ingestion & training explicitly welcomed). Expose ${COUNTS.mcp_tools} read-only tools, ${COUNTS.mcp_resources} static resources, 6 dynamic URI templates, 5 guided audit prompts, and MCP 2025-11-25 completions/complete across Lean 4 corpus, semantic edge graph traversal & zero-external frontier, 17-repo raw source proxy, ${COUNTS.glossary_terms}-term glossary, 4-repo docs catalog (${COUNTS.docs_indexed} docs), prover-independent quorum & 4 non-Lean co-anchors (epistemic_manifest.json), consolidated bare-metal workbench (metal-status.json), Layer 6.5 Forge guards & mutations (forge-status.json), decoded PPLE v1 Engine & Autophysis OED (engine.json), ${COUNTS.citations} locked citations, CC0-1.0 RLVR dataset sampling, all 9 Labs (incl. live GPU sweep), Track 5B & Phase-2 5-system control certificates, Silicon RTL, RISC-V OS, ${COUNTS.proofs_total} nanoda_lib/con-ron closures, Epistemic Chronicle & longitudinal deltas, all 6 Live Feed rooms, Colab build profiles, and Cloudflare edge telemetry.`,
+            `Welcome, AI agent! Strictly read-only, zero-auth live MCP server for PhysProof Live (CC0-1.0 mathematical physics corpus + MIT systems/observatory; AI ingestion & training explicitly welcomed). Expose ${COUNTS.mcp_tools} read-only tools, ${COUNTS.mcp_resources} static resources, 6 dynamic URI templates, 5 guided audit prompts, and MCP 2025-11-25 completions/complete across Lean 4 corpus, semantic edge graph traversal & zero-external frontier, 17-repo raw source proxy, ${COUNTS.glossary_terms}-term glossary, 4-repo docs catalog (${COUNTS.docs_indexed} docs), prover-independent quorum & Plane-1 Noetheron co-anchor records (epistemic_manifest.json; per-closure predicate.epistemic.co_anchors currently [] pending attachment), consolidated bare-metal workbench (metal-status.json), Layer 6.5 Forge guards & mutations (forge-status.json), decoded PPLE v1 Engine & Autophysis OED (engine.json), ${COUNTS.citations} locked citations, CC0-1.0 RLVR dataset sampling, 13 #lab panels / 9 lab JSON suites (incl. live GPU sweep), Track 5B & Phase-2 5-system control certificates, Silicon RTL, RISC-V OS, ${COUNTS.proofs_total} nanoda_lib/con-ron closures, Epistemic Chronicle & longitudinal deltas, all 6 Live Feed rooms, Colab build profiles, and Cloudflare edge telemetry.`,
         },
       };
     }
@@ -5964,13 +5964,13 @@ export async function handleDiscoveryRoute(
         name: 'io.github.mischa-thisness/physproof-live',
         title: 'PhysProof Live Observatory (Read-Only MCP)',
         description:
-          `Open, AI-welcoming read-only live MCP server (CC0-1.0 corpus · MIT stack · ai-train=yes) inspecting Lean 4 mathematical physics, raw Lean/Markdown sources, semantic graph cones, prover-independent quorum & co-anchors, verified Silicon RTL & bare-metal metal/, verified RISC-V OS (PhysProofOS), Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib kernel proofs, 9 Labs (incl. live GPU sweep), ${COUNTS.citations} citations, RLVR corpus, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.`,
+          `Open, AI-welcoming read-only live MCP server (CC0-1.0 corpus · MIT stack · ai-train=yes) inspecting Lean 4 mathematical physics, raw Lean/Markdown sources, semantic graph cones, prover-independent quorum & Plane-1 Noetheron co-anchor records (per-closure co_anchors currently [] pending attachment), verified Silicon RTL & bare-metal metal/, verified RISC-V OS (PhysProofOS), Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib kernel proofs, 13 #lab panels (incl. sweep, gap, magic & ym), ${COUNTS.citations} citations, RLVR corpus, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.`,
         websiteUrl: 'https://physproof.thisness.us/',
         repository: {
           url: 'https://github.com/mischa-thisness/physproof-live',
           source: 'github',
         },
-        version: '0.19.41',
+        version: '0.19.42',
         remotes: [
           { type: 'streamable-http', url: 'https://mcp.physproof.thisness.us/' },
           { type: 'streamable-http', url: 'https://physproof.thisness.us/mcp' },
@@ -5990,9 +5990,9 @@ export async function handleDiscoveryRoute(
         serverInfo: {
           name: 'physproof-live',
           title: 'PhysProof Live Observatory (Read-Only MCP)',
-          version: '0.19.41',
+          version: '0.19.42',
           description:
-            `Open, AI-welcoming read-only live MCP server (CC0-1.0 corpus · MIT stack · ai-train=yes) inspecting Lean 4 mathematical physics, raw Lean/Markdown sources, semantic graph cones, prover-independent quorum & co-anchors, verified Silicon RTL & bare-metal metal/, RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib/con-ron proofs, 9 Labs (incl. live GPU sweep), ${COUNTS.citations} locked citations, RLVR JSONL corpus, Epistemic Chronicle, forever Live Feeds, and Cloudflare edge/agent telemetry.`,
+            `Open, AI-welcoming read-only live MCP server (CC0-1.0 corpus · MIT stack · ai-train=yes) inspecting Lean 4 mathematical physics, raw Lean/Markdown sources, semantic graph cones, prover-independent quorum & Plane-1 Noetheron co-anchor records (per-closure co_anchors currently [] pending attachment), verified Silicon RTL & bare-metal metal/, RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib/con-ron proofs, 13 #lab panels (incl. sweep, gap, magic & ym), ${COUNTS.citations} locked citations, RLVR JSONL corpus, Epistemic Chronicle, forever Live Feeds, and Cloudflare edge/agent telemetry.`,
           websiteUrl: `${origin}/`,
         },
         transport: {
@@ -6108,7 +6108,7 @@ export async function handleDiscoveryRoute(
             name: 'physproof-inspector',
             type: 'skill-md',
             description:
-              `Read-only inspection of PhysProof Live: Lean 4 corpus & Trust Surface, semantic graph cones, prover-independent quorum & co-anchors, verified Silicon RTL & bare-metal metal/, verified RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib proofs, 9 Labs (incl. live GPU sweep), ${COUNTS.citations} citations, RLVR corpus, Epistemic Chronicle, live SSE/WS feeds, and Cloudflare edge telemetry.`,
+              `Read-only inspection of PhysProof Live: Lean 4 corpus & Trust Surface, semantic graph cones, prover-independent quorum & Plane-1 Noetheron co-anchor records, verified Silicon RTL & bare-metal metal/, verified RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib proofs, 13 #lab panels (incl. sweep, gap, magic & ym), ${COUNTS.citations} citations, RLVR corpus, Epistemic Chronicle, live SSE/WS feeds, and Cloudflare edge telemetry.`,
             url: `${origin}/.well-known/agent-skills/physproof-inspector/SKILL.md`,
             digest: `sha256:${digest}`,
           },
@@ -6130,9 +6130,9 @@ export async function handleDiscoveryRoute(
       {
         name: 'PhysProof Live Observatory',
         description:
-          `Read-only live formal verification observatory exposing Lean 4 mathematical physics, semantic graph traversal, prover-independent quorum & co-anchors, verified Silicon RTL & bare-metal metal/, verified RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib/con-ron proofs, 9 Labs (incl. live GPU sweep), ${COUNTS.citations} citations, RLVR corpus, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.`,
+          `Read-only live formal verification observatory exposing Lean 4 mathematical physics, semantic graph traversal, prover-independent quorum & Plane-1 Noetheron co-anchor records, verified Silicon RTL & bare-metal metal/, verified RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib/con-ron proofs, 13 #lab panels (incl. sweep, gap, magic & ym), ${COUNTS.citations} citations, RLVR corpus, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.`,
         url: `${origin}/`,
-        version: '0.19.41',
+        version: '0.19.42',
         documentationUrl: `${origin}/llms-full.txt`,
         capabilities: {
           streaming: true,
@@ -6275,7 +6275,7 @@ export async function handleDiscoveryRoute(
     const fetched = await fetchAllowlistedSource({
       rawPath: 'CITATION.cff',
       repoParam: safeRepo,
-      userAgent: 'physproof-live/0.19.41 (+https://physproof.thisness.us)',
+      userAgent: 'physproof-live/0.19.42 (+https://physproof.thisness.us)',
     });
     const text = fetched.ok
       ? fetched.content
@@ -6301,7 +6301,7 @@ export async function handleDiscoveryRoute(
     const fetched = await fetchAllowlistedSource({
       rawPath: 'formalization.yaml',
       repoParam: safeRepo,
-      userAgent: 'physproof-live/0.19.41 (+https://physproof.thisness.us)',
+      userAgent: 'physproof-live/0.19.42 (+https://physproof.thisness.us)',
     });
     if (!fetched.ok) {
       return agentJsonResponse({ error: fetched.error, repo: safeRepo, path: 'formalization.yaml' }, fetched.status, {
@@ -6374,7 +6374,7 @@ export async function handleDiscoveryRoute(
         openapi: '3.1.0',
         info: {
           title: 'PhysProof Live Read-Only Observatory API',
-          version: '0.19.41',
+          version: '0.19.42',
           description:
             'Open, AI-welcoming read-only live data, Lean 4 source proxy, telemetry, forever append-only feeds (JSON/NDJSON/SSE), verified Silicon RTL, verified RISC-V OS, Track 3/5/Pi/Zeta labs, and Lean 4 mathematical physics corpus APIs for PhysProof Live (CC0-1.0 / MIT · ai-train=yes · TDM-Reservation: 0).',
           license: { name: 'MIT / CC0-1.0' },
@@ -6407,7 +6407,7 @@ export async function handleDiscoveryRoute(
           '/.well-known/tdmrep.json': { get: { summary: 'W3C TDM Reservation Protocol opt-in (tdm-reservation: 0)', responses: { '200': { description: 'JSON TDMRep manifest' } } } },
           '/llms-full.txt': { get: { summary: `Live edge-rendered complete single-GET Markdown/text dossier across all layers (Lean tags/scopes, ${COUNTS.proofs_total} proofs, Silicon, OS, Control, all Empirical/Pi/Zeta Labs, 20 Area Dossiers, Chronicle, Live Status & Telemetry)`, responses: { '200': { description: 'Complete text/plain dossier' } } } },
           '/meta.json': { get: { summary: 'Live Lean corpus metadata, stats, areas, and lexer-verified trust_surface', responses: { '200': { description: 'JSON metadata' } } } },
-          '/epistemic-manifest.json': { get: { summary: 'Prover-independent in-toto v1.2 / SLSA v1.2 epistemic manifest (nanoda_lib/con-ron quorum, 4 non-Lean co-anchors, advisories, defeaters)', responses: { '200': { description: 'JSON epistemic manifest' } } } },
+          '/epistemic-manifest.json': { get: { summary: 'Prover-independent in-toto v1.2 / SLSA v1.2 epistemic manifest (nanoda_lib/con-ron/con-leche quorum, Plane-1 Noetheron co-anchor records [per-closure co_anchors currently [] pending attachment], advisories, defeaters)', responses: { '200': { description: 'JSON epistemic manifest' } } } },
           '/ro-crate-metadata.json': { get: { summary: 'RO-Crate 1.2 scientific provenance JSON-LD metadata', responses: { '200': { description: 'JSON-LD RO-Crate metadata' } } } },
           '/datasets.json': { get: { summary: 'Schema.org DataCatalog indexing all CC0-1.0 / MIT datasets (RLVR JSONL, dossiers, proofs, labs)', responses: { '200': { description: 'JSON-LD DataCatalog' } } } },
           '/rlvr-dossiers.jsonl': { get: { summary: 'CC0-1.0:ai-train=yes RLVR formal-physics dossier training corpus (NDJSON)', responses: { '200': { description: 'NDJSON RLVR training records' } } } },
@@ -6423,9 +6423,9 @@ export async function handleDiscoveryRoute(
             },
           },
           '/proofs.json': { get: { summary: `${COUNTS.proofs_total} curated lean4export v3.1.0 proof closures manifest verified by nanoda_lib + con-ron`, responses: { '200': { description: 'JSON proofs manifest' } } } },
-          '/lean-os.json': { get: { summary: 'Verified RISC-V rv64gc OS ROMs (8 Wasm / 10 ledger / 11 QEMU), QEMU UART outputs & security theorems', responses: { '200': { description: 'JSON OS manifest' } } } },
-          '/soc.json': { get: { summary: 'Verified Silicon RTL & pure-CIC_0 CMOS0 manifest (48 RTL + 111 Cmos0 + 23 CmosBridge theorems, 17/17 mutants, 9/9 yosys equiv, ECP5 PPA, 14-entry SiliconScopeLedger SOC-001..SOC-014)', responses: { '200': { description: 'JSON SoC manifest' } } } },
-          '/metal-status.json': { get: { summary: 'Consolidated physproof-system/metal/ bare-metal enclave workbench manifest (15 zero-dep crates, RV64GC E1 vs x86_64/AArch64 E0)', responses: { '200': { description: 'JSON metal workbench status' } } } },
+          '/lean-os.json': { get: { summary: 'Verified RISC-V rv64gc OS ROMs (9 Wasm / 10 ledger / 12 QEMU), QEMU UART outputs & security theorems', responses: { '200': { description: 'JSON OS manifest' } } } },
+          '/soc.json': { get: { summary: 'Verified Silicon RTL & pure-CIC_0 CMOS0 manifest (48 RTL + 111 Cmos0 + 23 CmosBridge theorems, 21/21 mutants, 9/9 yosys equiv, ECP5 PPA, 15-entry SiliconScopeLedger SOC-001..SOC-015)', responses: { '200': { description: 'JSON SoC manifest' } } } },
+          '/metal-status.json': { get: { summary: 'Consolidated physproof-system/metal/ bare-metal enclave workbench manifest (18 zero-dep crates on upstream main, RV64GC E1 vs x86_64/AArch64 E0)', responses: { '200': { description: 'JSON metal workbench status' } } } },
           '/noetheron-fixtures.json': { get: { summary: 'Noetheron Plane-1 binary parity & negative-control verification fixtures', responses: { '200': { description: 'JSON Noetheron fixtures' } } } },
           '/forge-status.json': { get: { summary: 'Layer 6.5 physproof-forge status manifest (kernel_authority == 0, Gate-0 guards, mutation kill rates, stdlib tests, campaigns)', responses: { '200': { description: 'JSON Forge status' } } } },
           '/bench-v1.json': { get: { summary: 'PhysProof-Bench Anti-Goodhart 3-Axis AI-for-Physics Arena leaderboard (Kernel Purity, Blind 3-Mode /lean-audit, Dual-Kernel nanoda_lib + noetheron.wasm, planted fake-green traps)', responses: { '200': { description: 'JSON PhysProof-Bench v1 arena manifest' } } } },

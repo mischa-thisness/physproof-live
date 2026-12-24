@@ -1,5 +1,5 @@
 // Strictly read-only W3C WebMCP tool registration (lazy-loaded post-paint ONLY when navigator.modelContext exists)
-// Zero cold-boot bytes for standard browsers; zero DOM or state mutation; 22/22 1:1 tool-name & 17-repo enum parity with Remote MCP (/mcp).
+// Zero cold-boot bytes for standard browsers; zero DOM or state mutation; 23/23 1:1 tool-name & 17-repo enum parity with Remote MCP (/mcp).
 
 const [
   { COUNTS },
