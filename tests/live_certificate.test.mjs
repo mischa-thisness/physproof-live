@@ -185,6 +185,14 @@ exec curl "$@"
   fs.writeFileSync(path.join(tmp, '_fresh', 'epistemic_manifest.json'), JSON.stringify(other));
   await assert.rejects(run('Publish verified _fresh corpus artifacts'), ({ stdout }) => /^::error title=publish::Live .* has not been deployed/m.test(stdout), 'a sync that certifies a checker the site does not have must say so and fail');
 
+  // A release uploaded its own copy. It can name the same commit, list and checker, but it hashes the repository's meta.json.
+  const released = structuredClone(cert);
+  Object.assign(released.subject.find((s) => s.name === `${SITE}:meta.json`), { name: 'physproof-live:public/data/meta.json', digest: { sha256: '0'.repeat(64) } });
+  storage.set('head/epistemic_manifest.json', JSON.stringify(released));
+  assert.equal(await scheduledRun(), 'needs_sync=true', 'the certificate is the copy of a release');
+  storage.set('head/epistemic_manifest.json', JSON.stringify(cert));
+  assert.equal(await scheduledRun(), 'needs_sync=false', 'the certificate of the sync is back');
+
   // The certificate was left behind while the rest of the site moved on.
   commitsOf(cert).physproof_sha = '0'.repeat(40);
   storage.set('head/epistemic_manifest.json', JSON.stringify(cert));

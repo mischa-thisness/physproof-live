@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed (The Six-Hour Check Notices a Certificate From a Release)
+- **`/epistemic-manifest.json` (`.github/workflows/ci.yml`, `tests/live_certificate.test.mjs` — 2026-12-24):** a release can upload its own copy of the certificate, as `v0.19.39` did. If that copy named the current commit, list of proofs and checker, the scheduled run skipped, and the copy stayed online with wrong hashes. The run now also compares the hash of the live `/meta.json`, which only the certificate of a sync has, and replaces any other copy.
+
 ## [0.19.44] - 2026-12-24
 
 ### Changed

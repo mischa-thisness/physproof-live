@@ -102,22 +102,24 @@ jobs:
           # /vendor.bin can lack its Mathlib and TauCeti areas while the commit matches, so count those two as well.
           LIVE_LIBS=$(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/vendor.bin?nocache=1" | LC_ALL=C grep -aoE 'lake/(Mathlib|TauCeti)' | sort -u | wc -l || true)
           # /epistemic-manifest.json names a commit and has the hashes of /proofs.json and of the proof checker. Both files can change without a new commit, so compare all three.
-          read -r CERT_COMMIT LIVE_CERT < <(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/epistemic-manifest.json?nocache=1" | python3 -c "import json,sys; c=json.load(sys.stdin); p=c['predicate']; shas=p['buildDefinition']['externalParameters']; print(shas['live_sha'], shas['physproof_sha'], p['epistemic']['closures']['proofs_json_sha256'], *[s['digest']['sha256'] for s in c['subject'] if s['name'].endswith('/kernel.wasm')])" 2>/dev/null) || true
+          # It also has the hash of the live /meta.json. The copy in a release names the repository's file instead, so it never passes for the sync's own.
+          read -r CERT_COMMIT LIVE_CERT < <(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/epistemic-manifest.json?nocache=1" | python3 -c "import json,sys; c=json.load(sys.stdin); p=c['predicate']; shas=p['buildDefinition']['externalParameters']; print(shas['live_sha'], shas['physproof_sha'], p['epistemic']['closures']['proofs_json_sha256'], *[s['digest']['sha256'] for s in c['subject'] if s['name'].endswith('/kernel.wasm') or s['name'] == 'physproof.thisness.us:meta.json'])" 2>/dev/null) || true
           # Its counts of accepted proofs come from public/data/proof-checks.json, so that file must not have changed since the commit it was made from.
           RECORDS="https://raw.githubusercontent.com/mischa-thisness/physproof-live"
           curl -fsSL "$RECORDS/main/public/data/proof-checks.json" -o "$RUNNER_TEMP/proof-checks.json" || true
           LIVE_CHECKS=$(curl -fsSL "$RECORDS/$CERT_COMMIT/public/data/proof-checks.json" 2>/dev/null | cmp -s - "$RUNNER_TEMP/proof-checks.json" && echo current || echo behind)
           LIVE_PROOFS=$(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/proofs.json?nocache=1" | sha256sum | cut -d' ' -f1 || true)
           LIVE_CHECKER=$(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/kernel.wasm?nocache=1" | sha256sum | cut -d' ' -f1 || true)
+          LIVE_META=$(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/meta.json?nocache=1" | sha256sum | cut -d' ' -f1 || true)
           # These two can be older than /meta.json as well, after an upload by hand or a sync that stopped halfway.
           LIVE_GRAD=$(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/grad-frontier.json?nocache=1" | python3 -c "import json,sys; print(json.load(sys.stdin)['head_sha'])" 2>/dev/null || true)
           # The citation list names no commit, and its date can stay the same when an entry changes, so compare the whole file.
           curl -fsSL "https://raw.githubusercontent.com/mischa-thisness/PhysProof/$REMOTE_SHA/citation_lock.json" -o "$RUNNER_TEMP/citation_lock.json" || true
           LIVE_CITATIONS=$(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/citation-lock.json?nocache=1" 2>/dev/null | cmp -s - "$RUNNER_TEMP/citation_lock.json" && echo current || echo behind)
           echo "PhysProof HEAD: ${REMOTE_SHA:-unknown} | Live /meta.json: ${LIVE_SHA:-unknown} | Live library areas: ${LIVE_LIBS}/2"
-          echo "Live /epistemic-manifest.json: ${LIVE_CERT:-unknown} | Live /proofs.json: $LIVE_PROOFS | Live /kernel.wasm: $LIVE_CHECKER"
+          echo "Live /epistemic-manifest.json: ${LIVE_CERT:-unknown} | Live /proofs.json: $LIVE_PROOFS | Live /kernel.wasm: $LIVE_CHECKER | Hash of /meta.json: $LIVE_META"
           echo "Live /grad-frontier.json: ${LIVE_GRAD:-unknown} | Live /citation-lock.json: $LIVE_CITATIONS | Counts of accepted proofs: $LIVE_CHECKS"
-          if [ -n "$REMOTE_SHA" ] && [ "$REMOTE_SHA" = "$LIVE_SHA" ] && [ "$LIVE_LIBS" = "2" ] && [ "$LIVE_CERT" = "$REMOTE_SHA $LIVE_PROOFS $LIVE_CHECKER" ] \
+          if [ -n "$REMOTE_SHA" ] && [ "$REMOTE_SHA" = "$LIVE_SHA" ] && [ "$LIVE_LIBS" = "2" ] && [ "$LIVE_CERT" = "$REMOTE_SHA $LIVE_PROOFS $LIVE_CHECKER $LIVE_META" ] \
             && [ "$LIVE_GRAD" = "$REMOTE_SHA" ] && [ "$LIVE_CITATIONS" = "current" ] && [ "$LIVE_CHECKS" = "current" ]; then
             echo "Live corpus already matches PhysProof HEAD — skipping scheduled sync."
             echo "needs_sync=false" >> "$GITHUB_OUTPUT"
