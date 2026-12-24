@@ -171,8 +171,8 @@ test('#control: every figure comes from its files, or it is a dash', () => {
 });
 
 test('glossary: every figure in the texts comes from meta.json, or it is a dash', () => {
-  const { trust_contracts, trust_surface } = released('meta.json');
-  const meta = { trust_contracts, trust_surface };
+  const { trust_contracts, trust_surface, stats: { project_modules, audited_vendored_modules } } = released('meta.json');
+  const meta = { trust_contracts, trust_surface, stats: { project_modules, audited_vendored_modules } };
   const used = new Set(JSON.stringify(GLOSSARY_ENTRIES).match(/(?<=\{\{)\w+(?=\}\})/g));
   assert.ok(used.size >= 5);
   const figures = glossaryMetrics(meta);
