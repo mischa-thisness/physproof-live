@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "No sorry. The reconstruction theorem rests on one custom axiom and does not apply to this toy theory."
+    "audit_notes": "No sorry. The reconstruction theorem rests on one custom axiom, gives the gap and a link to the given Schwinger functions, and does not apply to this toy theory."
   },
   "literature": {
     "bib_keys": [
