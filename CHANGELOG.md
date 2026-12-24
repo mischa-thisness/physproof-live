@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.43] - 2026-12-24
+
+### Changed
+- **New Asset Version (`package.json`, `src/worker.ts`, `src/agent_interop.ts`):** `ASSET_REV` is `0.19.43` (`/__edge_root_v177`).
+- **The Certificate Covers the Two Yang-Mills Proofs (`public/data/proof-checks.json`, `public/data/epistemic_manifest.json`):** `nanoda_lib`, `con-ron` and `con-leche` accept `ym_area_law_cic0` and `ym_gribov_copy_cic0`, so all `143` proofs in the list have a result.
+
+### Fixed (The Releases Since `v0.19.40` Pass the Full Check in a Clean Clone)
+- **Citation List for the New Fact Sheets (`public/data/citation-lock.json`):** Four fact sheets cite works that this list did not have yet. That only shows without a PhysProof checkout next door, as in the `verify` job on GitHub, because the sync check takes the list from there. The list is now the one of PhysProof `a3418d30`, with `483` entries, and the counts in the texts and in `tips.wasm` follow it.
+- **Test of the Glossary Figures (`tests/loaded_numbers.test.mjs`):** The glossary takes two new figures, the numbers of Lean files, from `stats` in `meta.json`. The test did not pass this part on, so it saw a dash instead.
+
 ## [0.19.42] - 2026-12-24
 ### Fixed
 - **Honest `epistemic_manifest.json` `co_anchors` Qualification (`public/data/epistemic_manifest.json`, `AGENTS.md`, `README.md`, `public/llms.txt`, `public/agent-prompt.txt`, `server.json`, `src/agent_interop.ts`):** Qualified `predicate.epistemic.co_anchors` honestly as `[]` (pending per-closure attachment to individual Lean closures), while documenting Plane-1 Noetheron aggregate co-anchor runs (`mm0-c` 17/17, `cake_lpr` 8/8, `ethos_eunoia_cpc` 12/12, `carcara_alethe` 5 strict + 5 holey / 12) under `predicate.noetheron_epistemology.co_anchors` and updating `g1_alpha_rationale` (preserving all digests and test contracts).
