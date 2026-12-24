@@ -7,8 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Fixed (Import Use on 16 Module Pages)
-- **Which Imports a Module Uses (`public/data/{env-manifest,dossier-*}.json`, `public/data/{graph,pci-simplex}.bin`, `public/data/rlvr-dossiers.jsonl` — 2026-12-24):** 16 module pages listed every PhysProof import as possibly unused, because the record of what these modules use was never stored. They now show Lean's record from the export of PhysProof `db864ddc`. The 16 files have not changed since. 11 module scores move by at most 0.3 points.
+### Fixed (Import Use on 29 Module Pages)
+- **Which Imports a Module Uses (`public/data/{env-manifest,dossier-*}.json`, `public/data/{graph,pci-simplex}.bin`, `public/data/rlvr-dossiers.jsonl` — 2026-12-24):** 16 module pages listed every PhysProof import as possibly unused, because the record of what these modules use was never stored. 13 more showed an older record. All 29 now show the record from a Lean export of PhysProof `db864ddc`, and none of these files has changed since. 17 module scores move by at most 0.3 points.
 
 ### Fixed (Journal: A Missing Commit and Old Axiom Totals)
 - **Journal (`chronicle/milestones.json`, `public/data/chronicle.json`, `public/data/history.json` — 2026-12-24):** four entries of 23 and 24 December linked to `physproof-system` commit `81e37c9`, which is not on GitHub. They now link to `687cbd4`, the commit with the same title on `main`. The open-work card about the axioms still gave the figures from before the last six axioms were retired. It now says 61 live and 62 retired, as in `PhysProof` `4607d544`.
