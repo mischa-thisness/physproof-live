@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.46] - 2026-12-24
+
+### Added (Path A Landmark Sweep `PP-0279`–`PP-0332` & Accurate Header Pillar Stats)
+- **Header `DEPTH & PILLARS` Stat Split (`scripts/extract_physproof.py`, `src/ssr_hydrate.ts`, `src/worker.ts`, `public/app.js`, `crates/physproof-tips/src/catalog.rs`, `tests/wasm_and_worker.test.mjs`, `tests/ui_bugs.test.mjs` — 2026-12-24):**
+  - `extract_physproof.py` now emits `pillar_tags` alongside `pillar_modules` in `meta.json`, includes `instance` declarations in `DECL_NAME_RE`, and supports Unicode Lean identifiers (`PhysProof.G₂_compactSimple_constructed`) across declaration, tag, tier, citation, and scope extractors (`0` unresolved tags).
+  - SSR hydration (`src/ssr_hydrate.ts`) and client hydration (`public/app.js`) now display `{pillar_tags} PP · L{max_depth}` (`254 PP · L67`) with subtitle `{pillar_modules} mod · {scope_headlines} scoped` (`189 mod · 181 scoped`) and full hover tooltip (`pillar_tags`, `pillar_modules`, `scope_headlines`, `areas`, `max_depth`), keeping `public/app.js` under the `132,000` B cold-boot ratchet (`131,989` B).
+  - Rebuilt `public/tips.wasm` (`hud-cell-pillars` tooltip updated), bumped `ASSET_REV` to `0.19.46` (`/__edge_root_v180`), synced `51` Path A module dossiers under `dossiers/` (`107 → 157` scoped modules, `127 → 181` graded headlines: `94 whole`, `45 clauses`, `23 special_case`, `1 conditional_on`, `18 toy_model`), regenerated `public/data/` against `PhysProof` `e34a484d`, and recorded Chronicle milestone `path-a-curated-pillar-sweep-pp0279-pp0332`.
+
 ## [0.19.45] - 2026-12-24
 
 ### Changed

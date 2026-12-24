@@ -21,6 +21,7 @@ export interface MetaSsrShape {
     total_custom_axioms?: number;
     guarded_modules?: number;
     native_decide_modules?: number;
+    pillar_tags?: number;
     pillar_modules?: number;
     scoped_modules?: number;
     scope_headlines?: number;
@@ -122,9 +123,10 @@ export function ssrInjectHeaderMetrics(
       ? `${fmtCompact(s.total_theorems)}t / ${shown(s.total_decls, fmtCompact)}`
       : shown(s.total_decls);
   const vendStr = shown(s.vendored_modules);
+  const ppCount = typeof s.pillar_tags === 'number' ? s.pillar_tags : s.pillar_modules;
   const pilStr =
-    typeof s.pillar_modules === 'number'
-      ? `${fmtComma(s.pillar_modules)} PP · L${s.max_depth ?? '—'}`
+    typeof ppCount === 'number'
+      ? `${fmtComma(ppCount)} PP · L${s.max_depth ?? '—'}`
       : `L${s.max_depth ?? '—'}`;
   const pureSub =
     typeof s.trans_pure_modules === 'number'
@@ -139,11 +141,13 @@ export function ssrInjectHeaderMetrics(
       ? `${fmtComma(s.guarded_modules)} guarded · ${s.native_decide_modules ?? '—'} !ND`
       : 'kernel-guarded · !ND';
   const pilSub =
-    typeof s.scope_headlines === 'number' && s.scope_headlines > 0
-      ? `${fmtComma(s.scope_headlines)} scoped · ${s.areas ?? '—'} areas`
-      : typeof s.scoped_modules === 'number'
-        ? `${fmtComma(s.scoped_modules)} scoped · ${s.areas ?? '—'} areas`
-        : 'max depth · honest scope';
+    typeof s.pillar_tags === 'number' && typeof s.pillar_modules === 'number' && typeof s.scope_headlines === 'number' && s.scope_headlines > 0
+      ? `${fmtComma(s.pillar_modules)} mod · ${fmtComma(s.scope_headlines)} scoped`
+      : typeof s.scope_headlines === 'number' && s.scope_headlines > 0
+        ? `${fmtComma(s.scope_headlines)} scoped · ${s.areas ?? '—'} areas`
+        : typeof s.scoped_modules === 'number'
+          ? `${fmtComma(s.scoped_modules)} scoped · ${s.areas ?? '—'} areas`
+          : 'max depth · honest scope';
 
   const idValues: Record<string, string> = {
     'head-sha': sha,

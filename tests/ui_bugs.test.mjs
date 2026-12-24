@@ -1216,8 +1216,9 @@ test('stats strip in Chrome: the page starts without some figures of meta.json a
 
   for (const [id, expected] of [
     ['stat-modules', /^—$/],
+    ['stat-modules-sub', /^— areas · [\d,]+ vendor$/],
     ['stat-decls', /^[\d.]+kt \/ —$/],
-    ['stat-pillars-sub', /^\d+ scoped · — areas$/],
+    ['stat-pillars-sub', /^\d+ mod · \d+ scoped$/],
     ['st-pp-line', /^0 impl_by .* —\/— pinned !ND/],
     ['hud-viz-decls', /^—% theorems/],
     ['hud-viz-engine', /· — wasm cores$/],
