@@ -152,11 +152,14 @@ test('A result does not carry over to another theorem or to another build of a c
   const other = Buffer.concat([fs.readFileSync(path.join(site.dir, 'public', 'kernel.wasm')), Buffer.from([0, 2, 1, 120])]);
   fs.writeFileSync(path.join(site.dir, 'public', 'kernel.wasm'), other);
   assert.doesNotMatch((await site.run()).text, /accepts it/, 'a build that is not in Git, such as one by `npm run verify`, changes nothing');
-  site.git('add', 'public/kernel.wasm');
-  for (const args of [['--sync', '_fresh'], []]) {
+  const checksAgain = async (...args) => {
     const again = await site.run(...args);
     assert.deepEqual([again.text.match(/nanoda_lib accepts it/g)?.length, again.calls], [2, []]);
-  }
+  };
+  await checksAgain('--sync', '_fresh'); // the certificate of a sync names the build in the folder
+  assert.equal(site.synced().checkers.nanoda_lib_hardened, `kernel.wasm sha256:${sha256(other)}`);
+  site.git('add', 'public/kernel.wasm');
+  await checksAgain();
   assert.equal(site.record().checkers.nanoda_lib_hardened, `kernel.wasm sha256:${sha256(other)}`);
   assert.deepEqual(site.record().files, { a, b });
 });

@@ -47,9 +47,14 @@ async function download(name) {
   }
 }
 
-/** nanoda_lib in the build that Git has. `npm run verify` rebuilds the one in the folder, with other bytes on each machine. */
+/**
+ * nanoda_lib, in the build that the certificate names. A sync makes its certificate from the files in this folder. The record
+ * is about the build in Git, because `npm run verify` rebuilds the one in the folder, with other bytes on each machine.
+ */
 async function nanoda() {
-  const wasm = execFileSync('git', ['show', ':public/kernel.wasm'], { cwd: ROOT, maxBuffer: 1 << 26 });
+  const wasm = syncDir
+    ? fs.readFileSync(path.join(ROOT, 'public', 'kernel.wasm'))
+    : execFileSync('git', ['show', ':public/kernel.wasm'], { cwd: ROOT, maxBuffer: 1 << 26 });
   const verify = await loadKernel(wasm);
   return {
     version: `kernel.wasm sha256:${sha256(wasm)}`,
