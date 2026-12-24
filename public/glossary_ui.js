@@ -1,11 +1,29 @@
 // PhysProof Live — Strictly Lazy-Loaded Persistent-DOM Interactive Full-Stack Glossary
 // Zero cold-boot cost (+0 B on GET /), strict CSP (zero inline styles, zero innerHTML, zero emojis, 0 Hz static).
 
+const ASSET_SEARCH = (() => {
+  try { return new URL(import.meta.url).search || ''; } catch { return ''; }
+})();
 const [glossaryData, glossaryMatch, { appendRichSpan }] = await Promise.all([
-  import(`./glossary_data.js${new URL(import.meta.url).search}`),
-  import(`./glossary_match.js${new URL(import.meta.url).search}`),
-  import(`./rich_span.js${new URL(import.meta.url).search}`),
+  import(`./glossary_data.js${ASSET_SEARCH}`),
+  import(`./glossary_match.js${ASSET_SEARCH}`),
+  import(`./rich_span.js${ASSET_SEARCH}`),
 ]);
+
+let glyphsModPromise = null;
+function ensureGlyphStylesheet() {
+  if (typeof document === 'undefined' || !document.head || document.getElementById('sg-glyphs-css')) return;
+  const link = document.createElement('link');
+  link.id = 'sg-glyphs-css';
+  link.rel = 'stylesheet';
+  link.href = `/glossary_glyphs.css${ASSET_SEARCH}`;
+  document.head.appendChild(link);
+}
+function loadGlyphsModule() {
+  ensureGlyphStylesheet();
+  if (!glyphsModPromise) glyphsModPromise = import(`./glossary_glyphs.js${ASSET_SEARCH}`).catch(() => null);
+  return glyphsModPromise;
+}
 
 export const {
   GLOSSARY_CATEGORIES,
@@ -19,7 +37,38 @@ export const {
 } = glossaryData;
 export const { GLOSSARY_MATCH_INDEX, lookupGlossaryTerm, matchGlossaryTermsInText } = glossaryMatch;
 
+const SVG_NS = 'http://www.w3.org/2000/svg';
+function makeReceiptIcon() {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 12 12');
+  svg.setAttribute('width', '11');
+  svg.setAttribute('height', '11');
+  svg.setAttribute('aria-hidden', 'true');
+  const p = document.createElementNS(SVG_NS, 'path');
+  p.setAttribute('d', 'M6 1L10.5 3v3c0 2.6-1.9 4.5-4.5 5C3.4 10.5 1.5 8.6 1.5 6V3zM4.2 6.2L5.5 7.5 8 4.8');
+  p.setAttribute('fill', 'none');
+  p.setAttribute('stroke', 'currentColor');
+  p.setAttribute('stroke-width', '1.25');
+  p.setAttribute('stroke-linecap', 'round');
+  p.setAttribute('stroke-linejoin', 'round');
+  svg.appendChild(p);
+  return svg;
+}
 const CAT_LABEL = Object.fromEntries(GLOSSARY_CATEGORIES.map((c) => [c.id, c.label]));
+const RING_LABEL = {
+  cic0: 'CIC₀',
+  std3: 'STD-3',
+  'b3-crown': 'B3×E3',
+  frontier: 'FRONTIER',
+  'empirical-c': 'CLASS C',
+  concept: '',
+  banned: 'BANNED',
+};
+const MOTION_MODES = [
+  ['off', '0 Hz'],
+  ['hover', 'HOVER'],
+  ['ambient', 'AMBIENT'],
+];
 const ENTRY_BY_ID = new Map(GLOSSARY_ENTRIES.map((e) => [e.id, e]));
 const MAX_COLLAPSED_CHIPS = 6;
 const MAX_VISIBLE_DAG = 2;
@@ -118,9 +167,13 @@ export function renderGlossaryDrawer(container, opts = {}) {
   topBar.setAttribute('aria-label', 'Glossary categories');
   const catBtns = new Map();
 
-  // 2. Collapsible Guided Curriculum Trails bar (3 tracks, 7-8 stops each, auto-folds on search)
+  // 2. Collapsible Guided Curriculum Trails bar (dynamic tracks, 8 stops each, auto-folds on search)
   const trailsWrap = document.createElement('div');
   trailsWrap.className = 'lv-gloss-trails';
+
+  const stopLabel = GLOSSARY_TRAILS.every((t) => t.stops.length === GLOSSARY_TRAILS[0]?.stops.length)
+    ? `${GLOSSARY_TRAILS[0]?.stops.length || 0} STOPS EACH`
+    : 'DIRECT DAG TRAILS';
 
   const trailsHdr = document.createElement('div');
   trailsHdr.className = 'lv-gloss-trails-hdr';
@@ -129,7 +182,7 @@ export function renderGlossaryDrawer(container, opts = {}) {
   trailsToggle.className = 'lv-gloss-trails-toggle';
   trailsToggle.dataset.tipKey = 'gloss.trails_toggle';
   trailsToggle.setAttribute('aria-expanded', 'false');
-  trailsToggle.textContent = `▸ GUIDED TRAILS (${GLOSSARY_TRAILS.length} TRACKS · 8 STOPS EACH)`;
+  trailsToggle.textContent = `▸ GUIDED TRAILS (${GLOSSARY_TRAILS.length} TRACKS · ${stopLabel})`;
   const trailStepper = document.createElement('div');
   trailStepper.className = 'lv-gloss-trail-step';
   trailStepper.hidden = true;
@@ -161,18 +214,20 @@ export function renderGlossaryDrawer(container, opts = {}) {
     trailsExpanded = !trailsExpanded;
     trailsList.hidden = !trailsExpanded;
     trailsToggle.setAttribute('aria-expanded', trailsExpanded ? 'true' : 'false');
-    trailsToggle.textContent = `${trailsExpanded ? '▾' : '▸'} GUIDED TRAILS (${GLOSSARY_TRAILS.length} TRACKS · 8 STOPS EACH)`;
+    trailsToggle.textContent = `${trailsExpanded ? '▾' : '▸'} GUIDED TRAILS (${GLOSSARY_TRAILS.length} TRACKS · ${stopLabel})`;
   });
   trailsWrap.append(trailsHdr, trailsList);
 
   const listEl = document.createElement('div');
   listEl.className = 'lv-gloss-list';
+  listEl.id = 'lv-gloss-list';
+  listEl.setAttribute('role', 'tabpanel');
 
   const emptyEl = document.createElement('div');
   emptyEl.className = 'lv-gloss-empty';
   emptyEl.hidden = true;
 
-  // 3. Build ALL 119 <article> cards ONCE (persistent DOM)
+  // 3. Build ALL <article> cards ONCE (persistent DOM, zero innerHTML, zero inline styles)
   const cardRecs = new Map();
   const canonicalOrder = [];
   const initFrag = document.createDocumentFragment();
@@ -193,16 +248,30 @@ export function renderGlossaryDrawer(container, opts = {}) {
     card.className = 'lv-gloss-card';
     card.dataset.glossaryId = e.id;
     card.dataset.slug = e.id;
+    if (e.layer) card.dataset.layer = e.layer;
+    if (e.trustRing) card.dataset.trustRing = e.trustRing;
 
     const termStr = formatGlossaryProse(e.term, metrics);
     const techStr = formatGlossaryProse(e.tech, metrics);
     const intStr = formatGlossaryProse(e.intuition, metrics);
+    const eqStr = e.eq ? formatGlossaryProse(e.eq, metrics) : '';
+    const trapStr = e.trap ? formatGlossaryProse(e.trap, metrics) : '';
+    const aliasStr = e.aliases?.length ? `Also: ${e.aliases.join(' · ')}` : '';
 
     const hdr = document.createElement('div');
     hdr.className = 'lv-gloss-card-hdr';
+    const hdrLeft = document.createElement('div');
+    hdrLeft.className = 'lv-gloss-hdr-l';
+    const sgSlot = document.createElement('span');
+    sgSlot.className = 'sg-slot';
+    sgSlot.setAttribute('aria-hidden', 'true');
+    sgSlot.dataset.sgId = e.id;
+    sgSlot.dataset.sgCat = e.cat;
+    sgSlot.dataset.sgRing = e.trustRing || 'concept';
     const title = document.createElement('h3');
     title.className = 'lv-gloss-term';
     appendRichSpan(title, termStr, { renderLatexNodes });
+    hdrLeft.append(sgSlot, title);
 
     const hdrRight = document.createElement('div');
     hdrRight.className = 'lv-gloss-hdr-r';
@@ -214,6 +283,19 @@ export function renderGlossaryDrawer(container, opts = {}) {
       lBadge.dataset.tipKey = 'gloss.live_tag';
       lBadge.dataset.tipLive = `Seen ${liveCnt} time${liveCnt === 1 ? '' : 's'} in current live session snapshot`;
       hdrRight.appendChild(lBadge);
+    }
+    if (e.layer) {
+      const layerBadge = document.createElement('span');
+      layerBadge.className = 'lv-gloss-layer';
+      layerBadge.textContent = e.layer;
+      hdrRight.appendChild(layerBadge);
+    }
+    const rLbl = RING_LABEL[e.trustRing];
+    if (rLbl) {
+      const ringBadge = document.createElement('span');
+      ringBadge.className = `lv-gloss-ring is-${e.trustRing}`;
+      ringBadge.textContent = rLbl;
+      hdrRight.appendChild(ringBadge);
     }
     const catBadge = document.createElement('span');
     catBadge.className = `lv-gloss-cat cat-${e.cat}`;
@@ -237,14 +319,23 @@ export function renderGlossaryDrawer(container, opts = {}) {
       } catch (_) {}
     });
     hdrRight.append(catBadge, permBtn);
-    hdr.append(title, hdrRight);
+    hdr.append(hdrLeft, hdrRight);
     card.appendChild(hdr);
 
-    if (e.aliases?.length) {
-      const al = document.createElement('div');
+    let al = null;
+    if (aliasStr) {
+      al = document.createElement('div');
       al.className = 'lv-gloss-aliases';
-      al.textContent = `Also: ${e.aliases.join(' · ')}`;
+      appendRichSpan(al, aliasStr, { renderLatexNodes });
       card.appendChild(al);
+    }
+
+    let eqEl = null;
+    if (eqStr) {
+      eqEl = document.createElement('div');
+      eqEl.className = 'lv-gloss-eq';
+      appendRichSpan(eqEl, eqStr, { renderLatexNodes });
+      card.appendChild(eqEl);
     }
 
     const techP = document.createElement('p');
@@ -256,6 +347,20 @@ export function renderGlossaryDrawer(container, opts = {}) {
     intP.className = 'lv-gloss-int';
     appendRichSpan(intP, intStr, { renderLatexNodes });
     card.appendChild(intP);
+
+    let trapEl = null;
+    let trapBody = null;
+    if (trapStr) {
+      trapEl = document.createElement('p');
+      trapEl.className = 'lv-gloss-trap';
+      const tLbl = document.createElement('span');
+      tLbl.className = 'lv-gloss-trap-lbl';
+      tLbl.textContent = 'Scope / Trap: ';
+      trapBody = document.createElement('span');
+      appendRichSpan(trapBody, trapStr, { renderLatexNodes });
+      trapEl.append(tLbl, trapBody);
+      card.appendChild(trapEl);
+    }
 
     // Action chips (capped <= 6 visible when collapsed + overflow toggle)
     const actionChips = [];
@@ -300,7 +405,7 @@ export function renderGlossaryDrawer(container, opts = {}) {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'lv-gloss-chip is-receipt';
-      b.textContent = `⚔ ${rc.label}`;
+      b.append(makeReceiptIcon(), document.createTextNode(` ${rc.label}`));
       const isMd = Boolean(rc.path);
       b.dataset.tipKey = 'gloss.chip_receipt';
       b.dataset.tipLive = isMd ? rc.path : rc.target;
@@ -363,11 +468,17 @@ export function renderGlossaryDrawer(container, opts = {}) {
       entry: e,
       card,
       title,
+      al,
+      eqEl,
       techP,
       intP,
+      trapBody,
       termStr,
+      aliasStr,
+      eqStr,
       techStr,
       intStr,
+      trapStr,
       primaryBtn: actionChips[0] || permBtn,
       hlKey: '',
     };
@@ -433,15 +544,29 @@ export function renderGlossaryDrawer(container, opts = {}) {
     jumpToConcept(tr.stops[activeTrailIdx], true);
   }
 
+  // Highlights matching search tokens via <mark class="lv-hl"> inside appendRichSpan (rich_span.js).
   function updateCardHighlights(rec, qTokens, hlKey) {
     if (rec.hlKey === hlKey) return;
     rec.hlKey = hlKey;
+    const hlOpts = { queryTokens: qTokens, renderLatexNodes };
     rec.title.replaceChildren();
-    appendRichSpan(rec.title, rec.termStr, { queryTokens: qTokens, renderLatexNodes });
+    appendRichSpan(rec.title, rec.termStr, hlOpts);
+    if (rec.al && rec.aliasStr) {
+      rec.al.replaceChildren();
+      appendRichSpan(rec.al, rec.aliasStr, hlOpts);
+    }
+    if (rec.eqEl && rec.eqStr) {
+      rec.eqEl.replaceChildren();
+      appendRichSpan(rec.eqEl, rec.eqStr, hlOpts);
+    }
     rec.techP.replaceChildren();
-    appendRichSpan(rec.techP, rec.techStr, { queryTokens: qTokens, renderLatexNodes });
+    appendRichSpan(rec.techP, rec.techStr, hlOpts);
     rec.intP.replaceChildren();
-    appendRichSpan(rec.intP, rec.intStr, { queryTokens: qTokens, renderLatexNodes });
+    appendRichSpan(rec.intP, rec.intStr, hlOpts);
+    if (rec.trapBody && rec.trapStr) {
+      rec.trapBody.replaceChildren();
+      appendRichSpan(rec.trapBody, rec.trapStr, hlOpts);
+    }
   }
 
   function setKbdFocus(nextIdx) {
@@ -471,7 +596,7 @@ export function renderGlossaryDrawer(container, opts = {}) {
       trailsExpanded = false;
       trailsList.hidden = true;
       trailsToggle.setAttribute('aria-expanded', 'false');
-      trailsToggle.textContent = `▸ GUIDED TRAILS (${GLOSSARY_TRAILS.length} TRACKS · 8 STOPS EACH)`;
+      trailsToggle.textContent = `▸ GUIDED TRAILS (${GLOSSARY_TRAILS.length} TRACKS · ${stopLabel})`;
     }
 
     const matchSet = new Set(items.map((e) => e.id));
@@ -540,12 +665,27 @@ export function renderGlossaryDrawer(container, opts = {}) {
     btn.className = `lv-lint-chip${cat.id === activeCat ? ' is-info' : ''}`;
     btn.dataset.tipKey = `gloss.cat.${cat.id}`;
     btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-controls', 'lv-gloss-list');
     btn.setAttribute('aria-selected', cat.id === activeCat ? 'true' : 'false');
     btn.textContent = `${cat.label} (${cnt})`;
     btn.addEventListener('click', () => setActiveCategory(cat.id, true));
     catBtns.set(cat.id, btn);
     topBar.appendChild(btn);
   }
+  topBar.addEventListener('keydown', (ev) => {
+    const keys = [...catBtns.keys()];
+    const cur = keys.indexOf(activeCat);
+    if (cur < 0) return;
+    let nextKey = '';
+    if (ev.key === 'ArrowRight') nextKey = keys[(cur + 1) % keys.length];
+    else if (ev.key === 'ArrowLeft') nextKey = keys[(cur + keys.length - 1) % keys.length];
+    else if (ev.key === 'Home') nextKey = keys[0];
+    else if (ev.key === 'End') nextKey = keys[keys.length - 1];
+    else return;
+    ev.preventDefault();
+    setActiveCategory(nextKey, true);
+    catBtns.get(nextKey)?.focus?.();
+  });
 
   // Static 0 Hz snapshot-on-open LIVE (N) concept filter pill
   const liveBtn = document.createElement('button');
@@ -553,11 +693,47 @@ export function renderGlossaryDrawer(container, opts = {}) {
   liveBtn.className = `lv-lint-chip lv-gloss-live-pill${activeCat === 'live' ? ' is-info' : ''}`;
   liveBtn.dataset.tipKey = 'gloss.cat.live';
   liveBtn.setAttribute('role', 'tab');
+  liveBtn.setAttribute('aria-controls', 'lv-gloss-list');
   liveBtn.setAttribute('aria-selected', activeCat === 'live' ? 'true' : 'false');
   liveBtn.textContent = `LIVE (${liveIds.size})`;
   liveBtn.addEventListener('click', () => setActiveCategory(activeCat === 'live' ? 'all' : 'live', true));
   catBtns.set('live', liveBtn);
   topBar.appendChild(liveBtn);
+
+  // Visible 0 Hz | HOVER | AMBIENT glyph motion control (WCAG 2.2.2; defaults to 0 Hz static)
+  const motionGroup = document.createElement('div');
+  motionGroup.className = 'lv-gloss-motion';
+  motionGroup.setAttribute('role', 'group');
+  motionGroup.setAttribute('aria-label', 'Glossary glyph motion');
+  motionGroup.dataset.tipKey = 'gloss.motion_toggle';
+  const motionBtns = new Map();
+  let glyphMountCtl = null;
+  let activeMotionMode = 'off';
+  const syncMotionUi = (mode) => {
+    activeMotionMode = mode;
+    root.dataset.sgMotion = mode;
+    for (const [mId, mb] of motionBtns.entries()) {
+      const on = mId === mode;
+      mb.classList.toggle('is-active', on);
+      mb.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  };
+  for (const [mId, mLbl] of MOTION_MODES) {
+    const mb = document.createElement('button');
+    mb.type = 'button';
+    mb.className = `lv-gloss-motion-btn${mId === 'off' ? ' is-active' : ''}`;
+    mb.textContent = mLbl;
+    mb.setAttribute('aria-pressed', mId === 'off' ? 'true' : 'false');
+    mb.addEventListener('click', async () => {
+      const gm = await loadGlyphsModule();
+      const next = gm ? gm.setGlyphMotionMode(root, mId) : mId;
+      syncMotionUi(next);
+    });
+    motionBtns.set(mId, mb);
+    motionGroup.appendChild(mb);
+  }
+  topBar.appendChild(motionGroup);
+  syncMotionUi('off');
 
   function handleKeyDown(ev) {
     if (ev.key === 'ArrowDown') {
@@ -584,6 +760,16 @@ export function renderGlossaryDrawer(container, opts = {}) {
   applyFilter(targetEntry?.id || '');
   if (targetEntry?.id) syncGlossaryHash(targetEntry.id);
 
+  // Strictly lazy-load symbology glyphs after cards mount (+0 B cold boot, 0 Hz default)
+  if (typeof document !== 'undefined' && typeof document.createElementNS === 'function') {
+    loadGlyphsModule().then((gm) => {
+      if (!gm || !root.isConnected) return;
+      const savedMode = gm.loadGlyphMotionMode();
+      syncMotionUi(savedMode);
+      glyphMountCtl = gm.mountGlossaryGlyphs(root, { size: 24, motion: savedMode, scrollRoot: container });
+    });
+  }
+
   return {
     setQuery(nextQ) {
       query = String(nextQ || '');
@@ -595,6 +781,9 @@ export function renderGlossaryDrawer(container, opts = {}) {
     },
     getActiveTerm() {
       return currentTermId;
+    },
+    destroy() {
+      glyphMountCtl?.disconnect?.();
     },
   };
 }

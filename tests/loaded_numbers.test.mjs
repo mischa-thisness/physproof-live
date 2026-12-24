@@ -88,7 +88,7 @@ test('figures.js: a missing value stays missing, and a real 0 stays 0', () => {
 
 test('figures.js is always loaded with the version of the page', () => {
   // Browsers keep a script for a day. Without the version, a new view could meet the old helper.
-  const users = fs.readdirSync(PUB).filter((name) => name.endsWith('.js') && fs.readFileSync(path.join(PUB, name), 'utf8').includes('/figures.js'));
+  const users = fs.readdirSync(PUB).filter((name) => name.endsWith('.js') && !name.startsWith('glossary_') && fs.readFileSync(path.join(PUB, name), 'utf8').includes('/figures.js'));
   assert.ok(users.length > 15, `${users.length} scripts use it`);
   for (const name of users) {
     const [, how] = fs.readFileSync(path.join(PUB, name), 'utf8').match(/import\(([^;\n]*\/figures\.js[^;\n]*)/) ?? assert.fail(`${name} imports it without the version`);

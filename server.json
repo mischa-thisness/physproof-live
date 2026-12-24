@@ -8,7 +8,7 @@
     "url": "https://github.com/mischa-thisness/physproof-live",
     "source": "github"
   },
-  "version": "0.19.40",
+  "version": "0.19.41",
   "remotes": [
     {
       "type": "streamable-http",

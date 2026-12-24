@@ -69,14 +69,15 @@ const LATEX_SYMS = {
   cup: '∪', cap: '∩', emptyset: '∅', varnothing: '∅',
   le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠',
   approx: '≈', equiv: '≡', sim: '∼', simeq: '≃', cong: '≅', propto: '∝',
-  to: '→', rightarrow: '→', leftarrow: '←', mapsto: '↦',
-  implies: '⇒', Rightarrow: '⇒', iff: '⇔', Leftrightarrow: '⇔',
+  to: '→', rightarrow: '→', leftarrow: '←', mapsto: '↦', leftrightarrow: '↔', hookrightarrow: '↪',
+  implies: '⇒', Rightarrow: '⇒', iff: '⇔', Leftrightarrow: '⇔', succ: '≻',
   times: '×', cdot: '·', ast: '∗', circ: '∘', bullet: '•',
   otimes: '⊗', oplus: '⊕', pm: '±', mp: '∓', dagger: '†',
   sum: '∑', prod: '∏', int: '∫', oint: '∮',
+  ln: 'ln', min: 'min', sup: 'sup', Pr: 'Pr',
   langle: '⟨', rangle: '⟩', lceil: '⌈', rceil: '⌉', lfloor: '⌊', rfloor: '⌋',
-  Vert: '‖', vert: '|', mid: '∣', parallel: '∥', perp: '⊥', top: '⊤', bot: '⊥',
-  ldots: '…', cdots: '⋯', dots: '…', quad: ' ', qquad: '  ', ',': ' ', ';': ' ',
+  Vert: '‖', vert: '|', '|': '‖', mid: '∣', parallel: '∥', perp: '⊥', top: '⊤', bot: '⊥',
+  ldots: '…', cdots: '⋯', dots: '…', quad: ' ', qquad: '  ', ',': ' ', ';': ' ', '!': '',
   '%': '%', '_': '_', '{': '{', '}': '}',
 };
 const BB_MAP = {
@@ -163,7 +164,7 @@ function renderLatexNodes(expr) {
         sp.className = 'lv-math-bb';
         sp.textContent = g.split('').map((c) => BB_MAP[c] || c).join('');
         frag.appendChild(sp);
-      } else if (cmd === 'mathcal' || cmd === 'mathscr') {
+      } else if (cmd === 'mathcal' || cmd === 'mathscr' || cmd === 'mathfrak') {
         flush();
         const [g, n1] = readBalancedGroup(s, i);
         i = n1;
@@ -171,6 +172,11 @@ function renderLatexNodes(expr) {
         sp.className = 'lv-math-cal';
         sp.textContent = g;
         frag.appendChild(sp);
+      } else if (cmd === 'mathbin' || cmd === 'mathrel' || cmd === 'mathord') {
+        flush();
+        const [g, n1] = readBalancedGroup(s, i);
+        i = n1;
+        frag.appendChild(renderLatexNodes(g));
       } else if (cmd === 'text' || cmd === 'mathrm' || cmd === 'operatorname' || cmd === 'mathbf' || cmd === 'mathsf') {
         flush();
         const [g, n1] = readBalancedGroup(s, i);
@@ -195,7 +201,7 @@ function renderLatexNodes(expr) {
         buf += g.length === 1 ? g + comb : g;
       } else if (cmd === 'left' || cmd === 'right' || cmd === 'bigl' || cmd === 'bigr' || cmd === 'Big') {
         // Consume sizing modifier
-      } else if (LATEX_SYMS[cmd]) {
+      } else if (LATEX_SYMS[cmd] !== undefined) {
         buf += LATEX_SYMS[cmd];
       } else {
         buf += cmd;

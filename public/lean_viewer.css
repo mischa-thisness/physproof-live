@@ -1732,10 +1732,41 @@ body.has-lv-dossier #md-gh-link {
 .lv-gloss-cats {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 5px;
   margin-bottom: 14px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--rule-lo, #161d29);
+}
+.lv-gloss-motion {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+  padding: 1px;
+  border: 1px solid var(--rule-lo, #1a2332);
+  border-radius: var(--radius-ctrl);
+  background: #02050a;
+}
+.lv-gloss-motion-btn {
+  min-height: var(--pill-h-sm);
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-ctrl);
+  background: transparent;
+  color: var(--ink-3, #64748b);
+  font-family: var(--font);
+  font-size: var(--fs-xs);
+  line-height: 14px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+}
+.lv-gloss-motion-btn:hover { color: #e2e8f0; }
+.lv-gloss-motion-btn.is-active {
+  border-color: rgba(56, 189, 248, 0.65);
+  background: rgba(56, 189, 248, 0.14);
+  color: #e0f2fe;
 }
 .lv-gloss-list {
   display: flex;
@@ -1761,16 +1792,73 @@ body.has-lv-dossier #md-gh-link {
 }
 .lv-gloss-card-hdr {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px 10px;
   margin-bottom: 4px;
+}
+.lv-gloss-hdr-l {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 200px;
 }
 .lv-gloss-term {
   margin: 0;
   font-size: 14px;
   font-weight: 700;
   color: var(--ink-0, #f8fafc);
+}
+.lv-gloss-layer,
+.lv-gloss-ring {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--pill-h-sm);
+  font-family: var(--font);
+  font-size: var(--fs-xs);
+  line-height: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0 5px;
+  border-radius: var(--radius-ctrl);
+  border: 1px solid #273244;
+  background: #05080d;
+  color: var(--ink-2, #94a3b8);
+}
+.lv-gloss-ring.is-cic0 { border: 3px double rgba(52, 211, 153, 0.85); background: rgba(52, 211, 153, 0.10); color: #e8fcff; }
+.lv-gloss-ring.is-std3 { border-color: rgba(52, 211, 153, 0.68); color: #6ee7b7; }
+.lv-gloss-ring.is-b3-crown { border-color: rgba(250, 204, 21, 0.78); background: rgba(16, 224, 143, 0.08); color: #fde68a; border-radius: 1px; }
+.lv-gloss-ring.is-frontier { border-style: dashed; border-color: rgba(251, 191, 36, 0.78); color: #fde68a; }
+.lv-gloss-ring.is-empirical-c { border-color: rgba(34, 211, 238, 0.72); color: #67e8f9; }
+.lv-gloss-ring.is-banned { border-color: rgba(248, 113, 113, 0.80); background: rgba(248, 113, 113, 0.10); color: #fca5a5; text-decoration: line-through; }
+.lv-gloss-eq {
+  margin: 0 0 6px;
+  padding: 4px 8px;
+  border: 1px solid #162032;
+  border-radius: var(--radius-ctrl);
+  background: #02050a;
+  font-family: var(--font-math);
+  font-size: 12.5px;
+  color: #e2f1ff;
+  overflow-x: auto;
+}
+.lv-gloss-trap {
+  margin: 0 0 8px;
+  padding: 5px 8px;
+  border-left: 2px solid rgba(251, 191, 36, 0.68);
+  background: rgba(251, 191, 36, 0.05);
+  font-size: 11.5px;
+  line-height: 1.48;
+  color: #fde68a;
+}
+.lv-gloss-trap-lbl {
+  font-family: var(--font);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fbbf24;
 }
 .lv-gloss-cat {
   flex: 0 0 auto;
@@ -1788,13 +1876,16 @@ body.has-lv-dossier #md-gh-link {
   color: var(--ink-2, #94a3b8);
   background: #060a10;
 }
-.lv-gloss-cat.cat-lean { border-color: rgba(56, 189, 248, 0.45); color: #7dd3fc; }
-.lv-gloss-cat.cat-epistemic { border-color: rgba(52, 211, 153, 0.45); color: #6ee7b7; }
-.lv-gloss-cat.cat-empirical { border-color: rgba(251, 191, 36, 0.45); color: #fde68a; }
-.lv-gloss-cat.cat-physics { border-color: rgba(192, 132, 252, 0.45); color: #d8b4fe; }
-.lv-gloss-cat.cat-os { border-color: rgba(56, 189, 248, 0.45); color: #38bdf8; }
-.lv-gloss-cat.cat-silicon { border-color: rgba(249, 115, 22, 0.45); color: #fdba74; }
-.lv-gloss-cat.cat-observatory { border-color: rgba(148, 163, 184, 0.45); color: #cbd5e1; }
+.lv-gloss-cat.cat-lean { border-color: rgba(56, 189, 248, 0.65); color: #7dd3fc; }
+.lv-gloss-cat.cat-epistemic { border-color: rgba(52, 211, 153, 0.65); color: #6ee7b7; }
+.lv-gloss-cat.cat-empirical { border-color: rgba(251, 191, 36, 0.65); color: #fde68a; }
+.lv-gloss-cat.cat-physics { border-color: rgba(192, 132, 252, 0.65); color: #d8b4fe; }
+.lv-gloss-cat.cat-quantum-info { border-color: rgba(34, 211, 238, 0.68); color: #67e8f9; }
+.lv-gloss-cat.cat-os { border-color: rgba(45, 212, 191, 0.65); color: #5eead4; }
+.lv-gloss-cat.cat-silicon { border-color: rgba(249, 115, 22, 0.65); color: #fdba74; }
+.lv-gloss-cat.cat-metal { border-color: rgba(163, 230, 53, 0.65); color: #bef264; }
+.lv-gloss-cat.cat-forge { border-color: rgba(244, 114, 182, 0.65); color: #f9a8d4; }
+.lv-gloss-cat.cat-observatory { border-color: rgba(148, 163, 184, 0.65); color: #cbd5e1; }
 .lv-gloss-aliases {
   font-family: var(--font);
   font-size: 10.5px;

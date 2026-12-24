@@ -12,7 +12,10 @@ const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const PREFS_KEY = 'ppl_docs_frame_v1';
 
-const docsData = await import(`./docs_data.js${ASSET_SEARCH}`);
+const [docsData, { COUNTS }] = await Promise.all([
+  import(`./docs_data.js${ASSET_SEARCH}`),
+  import(`./counts_generated.js${ASSET_SEARCH}`),
+]);
 export const {
   ALL_DOCS,
   DOC_META,
@@ -533,7 +536,7 @@ function buildFrameShell() {
   glossBtn.type = 'button';
   glossBtn.className = 'btn btn-xs docs-gloss-btn';
   glossBtn.dataset.tipKey = 'docs.glossary_btn';
-  glossBtn.append(makeIcon('glossary', 'docs-btn-ico'), document.createTextNode('GLOSSARY · 119'));
+  glossBtn.append(makeIcon('glossary', 'docs-btn-ico'), document.createTextNode(`GLOSSARY · ${COUNTS.glossary_terms}`));
   glossBtn.addEventListener('click', () => {
     if (typeof lastOpenDocCb === 'function') lastOpenDocCb('glossary', { kind: 'glossary' });
     else closeDocsPopover(false);

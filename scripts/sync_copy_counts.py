@@ -220,6 +220,7 @@ def scan_for_drift(root: pathlib.Path, t: dict) -> list[str]:
     pp = t["proofs_physproof"]
     sys_n = t["proofs_system"]
     docs_n = t["docs_indexed"]
+    gloss_n = t["glossary_terms"]
     preds = t["predictions"]
     cits = t["citations"]
     tools = t["mcp_tools"]
@@ -269,6 +270,13 @@ def scan_for_drift(root: pathlib.Path, t: dict) -> list[str]:
     doc_pats = [
         re.compile(r"(?<!\d)`?(\d{2,4})`?\s+indexed\s+docs\b", re.I),
         re.compile(r"\|\s*`docs_indexed`\s*\|\s*`(\d+)`\s*\|"),
+    ]
+    gloss_pats = [
+        re.compile(r"GLOSSARY\s*·\s*(\d{2,4})\b"),
+        re.compile(r"\|\s*`glossary_terms`\s*\|\s*`(\d+)`\s*\|"),
+        re.compile(r"(?:\*\*|`)?(\d{2,4})(?:\*\*|`)?-term\s+(?:single-source\s+)?Glossary\b"),
+        re.compile(r"`#glossary`(?:\s+with|\s*\()\s*`?(\d{2,4})`?\s+terms\b"),
+        re.compile(r"`(\d{2,4})`\s+glossary\s+terms\b"),
     ]
     pred_pats = [
         re.compile(r"(?<!\d)`?(\d{3,4})`?\s+(?:DirectPriorFree\s+)?predictions\b", re.I),
@@ -326,6 +334,12 @@ def scan_for_drift(root: pathlib.Path, t: dict) -> list[str]:
                     if val != docs_n:
                         issues.append(f"SCAN {rel}:{lineno}: docs count {val} != {docs_n} :: {line.strip()[:120]}")
 
+            for pat in gloss_pats:
+                for m in pat.finditer(line):
+                    val = int(m.group(1))
+                    if val != gloss_n:
+                        issues.append(f"SCAN {rel}:{lineno}: glossary count {val} != {gloss_n} :: {line.strip()[:120]}")
+
             for pat in pred_pats:
                 for m in pat.finditer(line):
                     val = int(m.group(1))
@@ -375,6 +389,7 @@ def run(root: pathlib.Path, do_write: bool) -> int:
     pp = t["proofs_physproof"]
     sys_n = t["proofs_system"]
     docs_n = t["docs_indexed"]
+    gloss_n = t["glossary_terms"]
     preds = t["predictions"]
     refs = t["refutations"]
     cits = t["citations"]
@@ -461,6 +476,9 @@ def run(root: pathlib.Path, do_write: bool) -> int:
             (r"all \d+ `nanoda_lib` kernel proofs", f"all {n} `nanoda_lib` kernel proofs"),
             (r"`VERIFY KERNEL` drawer \(`\d+` proofs\)", f"`VERIFY KERNEL` drawer (`{n}` proofs)"),
             (r"`\d+` indexed docs", f"`{docs_n}` indexed docs"),
+            (r"`\d+`-term single-source Glossary", f"`{gloss_n}`-term single-source Glossary"),
+            (r"`#glossary` \(`\d+` terms\)", f"`#glossary` (`{gloss_n}` terms)"),
+            (r"paired with the `\d+`-term Glossary", f"paired with the `{gloss_n}`-term Glossary"),
             (r"Empirical Validation Omnibus \(`\d+` DirectPriorFree predictions & `\d+` formal refutations\)",
              f"Empirical Validation Omnibus (`{preds}` DirectPriorFree predictions & `{refs}` formal refutations)"),
             (r"— \d+ curated `lean4export v3\.1\.0` proof closures \(`\d+` `PhysProof` \+ `\d+` `system`",
@@ -491,6 +509,11 @@ def run(root: pathlib.Path, do_write: bool) -> int:
             (r"\(`v0\.\d+\.\d+`\)", f"(`v{t['version']}`)"),
             (r"`VERIFY KERNEL` drawer \(`\d+` proofs\)", f"`VERIFY KERNEL` drawer (`{n}` proofs)"),
             (r"`\d+` indexed docs", f"`{docs_n}` indexed docs"),
+            (r"\*\*\d+\*\*-term single-source Glossary", f"**{gloss_n}**-term single-source Glossary"),
+            (r"\*\*`\d+`\*\*-term single-source Glossary", f"**`{gloss_n}`**-term single-source Glossary"),
+            (r"\*\*`\d+`-term Glossary\*\*", f"**`{gloss_n}`-term Glossary**"),
+            (r"`#glossary` \(`\d+` terms\)", f"`#glossary` (`{gloss_n}` terms)"),
+            (r"`\d+` glossary terms", f"`{gloss_n}` glossary terms"),
             (r"indexing \*\*`\d+` docs\*\*", f"indexing **`{docs_n}` docs**"),
             (r"fetching \*\*\d+\*\* real `lean4export v3\.1\.0` proof closures \(\*\*`\d+`\*\* `PhysProof` \+ \*\*`\d+`\*\* `physproof-system`",
              f"fetching **{n}** real `lean4export v3.1.0` proof closures (**`{pp}`** `PhysProof` + **`{sys_n}`** `physproof-system`"),
@@ -513,6 +536,7 @@ def run(root: pathlib.Path, do_write: bool) -> int:
         [
             (r"\(`v0\.\d+\.\d+`\)", f"(`v{t['version']}`)"),
             (r"with `\d+` indexed docs", f"with `{docs_n}` indexed docs"),
+            (r"`#glossary` with `\d+` terms", f"`#glossary` with `{gloss_n}` terms"),
             (r"with `\d+` proofs \[`\d+` `PhysProof` \+ `\d+` `physproof-system`\]",
              f"with `{n}` proofs [`{pp}` `PhysProof` + `{sys_n}` `physproof-system`]"),
         ],
@@ -524,6 +548,7 @@ def run(root: pathlib.Path, do_write: bool) -> int:
         "TRUST.md",
         [
             (r"\| `docs_indexed` \| `\d+` \|", f"| `docs_indexed` | `{docs_n}` |"),
+            (r"\| `glossary_terms` \| `\d+` \|", f"| `glossary_terms` | `{gloss_n}` |"),
         ],
         do_write,
         findings,

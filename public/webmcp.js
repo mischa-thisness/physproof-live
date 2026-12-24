@@ -340,27 +340,31 @@ export const READONLY_TOOLS = [
   {
     name: 'physproof_glossary',
     description:
-      'Search, look up, or traverse the 119-entry single-source PhysProof glossary across 7 domains, including acyclic prereqs/next DAG edges, 3 guided curriculum trails, verifyProof keys, and mutant/audit receipts.',
+      'Search, look up, or traverse the single-source PhysProof glossary across 10 domains, including layer/trustRing metadata, equations, scope traps, acyclic prereqs/next DAG edges, 6 guided curriculum trails, verifyProof keys, and mutant/audit receipts.',
     inputSchema: {
       type: 'object',
       properties: {
         id: { type: 'string' },
         query: { type: 'string' },
-        category: { type: 'string', enum: ['all', 'lean', 'epistemic', 'empirical', 'physics', 'os', 'silicon', 'observatory'], default: 'all' },
+        category: { type: 'string', enum: ['all', 'lean', 'epistemic', 'empirical', 'physics', 'quantum-info', 'os', 'silicon', 'metal', 'forge', 'observatory'], default: 'all' },
         trail: { type: 'string' },
         include_dag: { type: 'boolean', default: true },
-        limit: { type: 'integer', minimum: 1, maximum: 119, default: 20 },
+        limit: { type: 'integer', minimum: 1, maximum: 229, default: 20 },
       },
       additionalProperties: false,
     },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true },
     async execute(args = {}) {
       const includeDag = args.include_dag !== false;
-      const lim = Math.max(1, Math.min(119, Number(args.limit) || 20));
+      const lim = Math.max(1, Math.min(GLOSSARY_ENTRIES.length, Number(args.limit) || 20));
       const fmt = (e) => ({
         id: e.id,
         term: formatGlossaryProse(e.term),
         cat: e.cat,
+        layer: e.layer,
+        trust_ring: e.trustRing,
+        ...(e.eq ? { eq: formatGlossaryProse(e.eq) } : {}),
+        ...(e.trap ? { trap: formatGlossaryProse(e.trap) } : {}),
         aliases: e.aliases,
         tech: formatGlossaryProse(e.tech),
         intuition: formatGlossaryProse(e.intuition),

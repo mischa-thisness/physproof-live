@@ -1,0 +1,67 @@
+/* PhysProof Live — Lazy Symbology Stylesheet (glossary_glyphs.css): strict CSP, 0 Hz default */
+@layer views {
+:root{--sg-ease-step:steps(3,end);--sg-ease-calm:cubic-bezier(0.42,0,0.58,1);--sg-ease-latch:cubic-bezier(0.16,1,0.3,1);--sg-ease-decay:cubic-bezier(0.22,1,0.36,1)}
+.sg-slot{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:24px;height:24px;line-height:0;overflow:visible}
+.sg-glyph{display:inline-block;flex:0 0 auto;overflow:visible;shape-rendering:geometricPrecision}
+.sg-hull,.sg-core,.sg-ring{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sg-hull{stroke:var(--sg-accent,#94a3b8);stroke-width:1.25;opacity:.68}
+.sg-core{stroke:var(--sg-accent,#e2e8f0);stroke-width:1.65}
+.sg-ring{stroke-width:1.4}
+.sg-dot{fill:var(--sg-badge,#e2e8f0);stroke:none}
+.sg-dim{opacity:.55}
+.sg-ko{fill:#000;stroke:none}
+.sg-ko-rim{fill:#000}
+.sg-ring-cic0{stroke:#34d399;stroke-width:1.4}
+.sg-ring-pearl{fill:#e8fcff;stroke:none}
+.sg-ring-std3{stroke:#34d399;stroke-width:1.45}
+.sg-ring-crown{stroke:#facc15;stroke-width:1.25}
+.sg-ring-crown-core{fill:#10e08f;stroke:none}
+.sg-ring-emp{stroke:#22d3ee;stroke-width:1.35}
+.sg-ring-front{stroke:#fbbf24;stroke-width:1.45}
+.sg-ko-slash{stroke:#000;stroke-width:3.2;stroke-linecap:round}
+.sg-slash{stroke:#f87171;stroke-width:1.75;stroke-linecap:round}
+.sg-mov{transform-box:view-box;transform-origin:12px 12px}
+.sg-d0{animation-delay:0ms}
+.sg-d1{animation-delay:350ms}
+.sg-d2{animation-delay:700ms}
+.sg-glyph[data-size="16"] .sg-hull{stroke-width:1.5}
+.sg-glyph[data-size="16"] .sg-core{stroke-width:2}
+.sg-glyph[data-size="16"] .sg-ring{transform-box:view-box;transform-origin:18.5px 18.5px;transform:translate(1px,1px) scale(.82)}
+.sg-cat-lean{--sg-accent:#38bdf8;--sg-badge:#7dd3fc}
+.sg-cat-epistemic{--sg-accent:#34d399;--sg-badge:#6ee7b7}
+.sg-cat-empirical{--sg-accent:#fbbf24;--sg-badge:#fde68a}
+.sg-cat-physics{--sg-accent:#c084fc;--sg-badge:#d8b4fe}
+.sg-cat-quantum-info{--sg-accent:#22d3ee;--sg-badge:#67e8f9}
+.sg-cat-os{--sg-accent:#2dd4bf;--sg-badge:#5eead4}
+.sg-cat-silicon{--sg-accent:#f97316;--sg-badge:#fdba74}
+.sg-cat-metal{--sg-accent:#a3e635;--sg-badge:#bef264}
+.sg-cat-forge{--sg-accent:#f472b6;--sg-badge:#f9a8d4}
+.sg-cat-observatory{--sg-accent:#94a3b8;--sg-badge:#cbd5e1}
+.sg-trust-frontier .sg-hull{stroke:#fbbf24}
+.sg-trust-banned .sg-hull{stroke:#f87171}
+.sg-trust-banned .sg-core{stroke:#fca5a5;opacity:.82}
+.sg-trust-banned .sg-dot{fill:#fca5a5}
+@keyframes sg-k-step{0%,100%{transform:translateX(0)}50%{transform:translateX(1.6px)}}
+@keyframes sg-k-seal{0%,65%,100%{transform:translateY(0);opacity:1}28%{transform:translateY(-1.4px);opacity:.62}}
+@keyframes sg-k-quorum{0%,100%{opacity:1}45%,55%{opacity:.42}}
+@keyframes sg-k-ratchet{0%,100%{transform:rotate(0deg)}50%{transform:rotate(60deg)}}
+@keyframes sg-k-flip{0%,30%,100%{transform:scaleX(1)}55%,75%{transform:scaleX(-1)}}
+@keyframes sg-k-scan{0%,100%{transform:translateX(0)}25%{transform:translateX(-1.4px)}75%{transform:translateX(1.4px)}}
+@keyframes sg-k-quench{0%,100%{transform:translateY(0);opacity:1}42%{transform:translateY(-1.1px);opacity:.55}}
+.sg-v-step-reduce{--sg-a:sg-k-step 2s var(--sg-ease-step) infinite;--sg-h:var(--sg-a)}
+.sg-v-seal-lock{--sg-a:sg-k-seal 2.8s var(--sg-ease-latch) infinite;--sg-h:sg-k-seal 2.4s var(--sg-ease-latch) 1}
+.sg-v-verify-quorum{--sg-a:sg-k-quorum 2.4s var(--sg-ease-calm) infinite;--sg-h:var(--sg-a)}
+.sg-v-ratchet-click{--sg-a:sg-k-ratchet 2.6s steps(6,end) infinite;--sg-h:var(--sg-a)}
+.sg-v-flip-parity{--sg-a:sg-k-flip 3.2s var(--sg-ease-step) infinite;--sg-h:var(--sg-a)}
+.sg-v-scan-sweep{--sg-a:sg-k-scan 3s var(--sg-ease-calm) infinite;--sg-h:var(--sg-a)}
+.sg-v-quench-decay{--sg-a:sg-k-quench 2.6s var(--sg-ease-decay) infinite;--sg-h:sg-k-quench 2.2s var(--sg-ease-decay) 1}
+[data-sg-motion="hover"] :is(.lv-gloss-card,.sg-card,.sg-hover-host):is(:hover,:focus-within,.is-kbd-active,.is-target) .sg-mov{animation:var(--sg-h,none)}
+[data-sg-motion="ambient"] .sg-glyph.is-inview .sg-mov{animation:var(--sg-a,none)}
+[data-sg-motion="off"] .sg-glyph .sg-mov{animation:none}
+.sg-mono .sg-hull,.sg-mono .sg-core{stroke:#eef2f8}
+.sg-mono .sg-dot,.sg-mono .sg-ring-pearl,.sg-mono .sg-ring-crown-core{fill:#eef2f8}
+.sg-mono .sg-ko{fill:#000;stroke:none}
+.sg-mono .sg-ko-rim{fill:#000;stroke:#eef2f8}
+.sg-mono .sg-ring-front,.sg-mono .sg-slash{stroke:#eef2f8}
+@media (prefers-reduced-motion:reduce){.sg-glyph,.sg-glyph *{animation:none!important;transition:none!important}}
+}

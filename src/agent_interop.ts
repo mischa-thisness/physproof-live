@@ -1768,23 +1768,23 @@ export const MCP_TOOLS = [
     name: 'physproof_glossary',
     title: 'Query Full-Stack PhysProof Glossary, Concept DAG & Guided Trails',
     description:
-      'Search, look up, or traverse the 119-entry single-source PhysProof glossary across 7 domains (Lean 4 & Lake, Epistemic Trust, Empirical E×B, Physics & Math, RISC-V OS, Silicon RTL, Observatory), including acyclic prereqs/next DAG edges, 3 guided curriculum trails, verifyProof keys, and mutant/audit receipts.',
+      'Search, look up, or traverse the single-source PhysProof glossary across 10 domains (Lean 4 & Lake, Epistemic Trust, Empirical E×B, Physics & Math, Quantum Info, RISC-V OS, Silicon RTL, Bare-Metal TCB, Forge L6.5, Observatory), including layer/trustRing metadata, equations, scope traps, acyclic prereqs/next DAG edges, 6 guided curriculum trails, verifyProof keys, and mutant/audit receipts.',
     inputSchema: {
       type: 'object',
       properties: {
-        id: { type: 'string', description: 'Optional exact glossary ID or alias (e.g. "cic0", "sv39", "nanoda-lib", "bv_decide").' },
+        id: { type: 'string', description: 'Optional exact glossary ID or alias (e.g. "cic0", "sv39", "nanoda-lib", "pcbm").' },
         query: { type: 'string', description: 'Optional multi-word ranked + 1-edit fuzzy search query (e.g. "sv39 pmp", "landauer silicon").' },
         category: {
           type: 'string',
-          enum: ['all', 'lean', 'epistemic', 'empirical', 'physics', 'os', 'silicon', 'observatory'],
+          enum: ['all', 'lean', 'epistemic', 'empirical', 'physics', 'quantum-info', 'os', 'silicon', 'metal', 'forge', 'observatory'],
           default: 'all',
         },
         trail: {
           type: 'string',
-          description: 'Optional curriculum trail ID ("cic0-to-silicon", "epistemic-ratchets", "cmos0-to-rv64", or "list").',
+          description: 'Optional curriculum trail ID ("cic0-to-silicon", "epistemic-ratchets", "cmos0-to-rv64", "forge-zero-trust", "quantum-frontier", "bare-metal-stack", or "list").',
         },
         include_dag: { type: 'boolean', default: true },
-        limit: { type: 'integer', minimum: 1, maximum: 119, default: 20 },
+        limit: { type: 'integer', minimum: 1, maximum: 229, default: 20 },
       },
       additionalProperties: false,
     },
@@ -2036,7 +2036,7 @@ export const MCP_RESOURCES = [
   { uri: 'physproof://telemetry/summary', name: 'Live Edge & Agent Telemetry Summary', mimeType: 'application/json', description: 'Live TelemetryHub snapshot across human, AI agent, and all cohorts.' },
   { uri: 'physproof://rooms', name: 'Canonical Live Rooms Catalog & Status', mimeType: 'application/json', description: 'Live status, build headers, and canonical labels/descriptions across all 6 Durable Object rooms (main, lean-os, soc, lab, control, engine).' },
   { uri: 'physproof://control', name: 'Track 5B & Phase-2 Control Certificates', mimeType: 'application/json', description: 'Verified Q4.11 Neural ZOH Duffing certificate (/control-cert.json) paired with 5-system Phase-2 RV64IM .pcbm/VMP1 controllers (/phase2-controllers.json).' },
-  { uri: 'physproof://glossary', name: 'Full-Stack PhysProof Glossary & Concept DAG', mimeType: 'application/json', description: 'Single-source 119-entry glossary across 7 domains with acyclic prereqs/next DAG, 3 guided curriculum trails, source links, and mutant/audit receipts.' },
+  { uri: 'physproof://glossary', name: 'Full-Stack PhysProof Glossary & Concept DAG', mimeType: 'application/json', description: 'Single-source 229-entry glossary across 10 domains with layer/trustRing metadata, equations, scope traps, acyclic prereqs/next DAG, 6 guided curriculum trails, source links, and mutant/audit receipts.' },
   { uri: 'physproof://trust', name: '4-Repo TRUST-SCHEMA-v1 Contracts, Quorum & Live Trust Surface', mimeType: 'application/json', description: 'Unified 4-repo TRUST.md contracts paired with live lexer-verified trust_surface, kernel closure inventory, and epistemic quorum summary.' },
   { uri: 'physproof://epistemic', name: 'Prover-Independent Epistemic Manifest (in-toto v1.2 / SLSA v1.2)', mimeType: 'application/json', description: 'Content-addressed in-toto/SLSA attestation covering nanoda_lib/con-ron/con-leche quorum, 4 non-Lean co-anchors (mm0-c, cake_lpr, Ethos, Carcara), mitigated advisories, and Justification Logic defeaters.' },
   { uri: 'physproof://metal', name: 'Consolidated Bare-Metal Workbench Manifest (physproof-system/metal/)', mimeType: 'application/json', description: 'Live /metal-status.json covering 15 zero-dep Rust crates, RV64GC E1 PMP monitor, x86_64/AArch64 E0 strata, stage0-lrat-check, metal-smt, and Trace2FSM.' },
@@ -2397,7 +2397,7 @@ async function readSourceFromRepo(
     rawPath,
     repoParam: repoArg,
     shaParam: refArg,
-    userAgent: 'physproof-live/0.19.40 (+https://physproof.thisness.us)',
+    userAgent: 'physproof-live/0.19.41 (+https://physproof.thisness.us)',
   });
   if (!out.ok) {
     throw new Error(out.error.startsWith('upstream_') ? `source_${out.error}` : out.error);
@@ -2948,7 +2948,7 @@ export async function buildRoCrateDocument(
           'Mechanically generated RO-Crate 1.2 export of PhysProof 4-repo TRUST contracts, Lean 4 / nanoda_lib / con-ron / con-leche closure quorum, 4 non-Lean co-anchors (mm0-c, cake_lpr, Ethos, Carcara), and Autophysis epistemology manifest.',
         license: 'https://creativecommons.org/publicdomain/zero/1.0/',
         datePublished: published,
-        version: String(meta.head_sha || '').slice(0, 12) || '0.19.40',
+        version: String(meta.head_sha || '').slice(0, 12) || '0.19.41',
         hasPart: [
           { '@id': `${origin}/epistemic-manifest.json` },
           { '@id': `${origin}/rlvr-dossiers.jsonl` },
@@ -4715,11 +4715,15 @@ async function executeMcpTool(
     const catArg = typeof args.category === 'string' ? args.category.trim().toLowerCase() : 'all';
     const trailArg = typeof args.trail === 'string' ? args.trail.trim().toLowerCase() : '';
     const includeDag = args.include_dag !== false;
-    const lim = Math.max(1, Math.min(119, Number(args.limit) || 20));
+    const lim = Math.max(1, Math.min(GLOSSARY_ENTRIES.length, Number(args.limit) || 20));
     const fmtEntry = (e: (typeof GLOSSARY_ENTRIES)[number]) => ({
       id: e.id,
       term: formatGlossaryProse(e.term),
       cat: e.cat,
+      layer: e.layer,
+      trust_ring: e.trustRing,
+      ...(e.eq ? { eq: formatGlossaryProse(e.eq) } : {}),
+      ...(e.trap ? { trap: formatGlossaryProse(e.trap) } : {}),
       aliases: e.aliases,
       tech: formatGlossaryProse(e.tech),
       intuition: formatGlossaryProse(e.intuition),
@@ -5475,7 +5479,7 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
     return agentJsonResponse(
       {
         name: 'physproof-live-readonly-mcp',
-        version: '0.19.40',
+        version: '0.19.41',
         transport: 'streamable-http',
         stateless: true,
         read_only: true,
@@ -5589,7 +5593,7 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
           serverInfo: {
             name: 'physproof-live',
             title: 'PhysProof Live Observatory (Read-Only MCP)',
-            version: '0.19.40',
+            version: '0.19.41',
             websiteUrl: 'https://physproof.thisness.us/',
           },
           instructions:
@@ -5966,7 +5970,7 @@ export async function handleDiscoveryRoute(
           url: 'https://github.com/mischa-thisness/physproof-live',
           source: 'github',
         },
-        version: '0.19.40',
+        version: '0.19.41',
         remotes: [
           { type: 'streamable-http', url: 'https://mcp.physproof.thisness.us/' },
           { type: 'streamable-http', url: 'https://physproof.thisness.us/mcp' },
@@ -5986,7 +5990,7 @@ export async function handleDiscoveryRoute(
         serverInfo: {
           name: 'physproof-live',
           title: 'PhysProof Live Observatory (Read-Only MCP)',
-          version: '0.19.40',
+          version: '0.19.41',
           description:
             `Open, AI-welcoming read-only live MCP server (CC0-1.0 corpus · MIT stack · ai-train=yes) inspecting Lean 4 mathematical physics, raw Lean/Markdown sources, semantic graph cones, prover-independent quorum & co-anchors, verified Silicon RTL & bare-metal metal/, RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib/con-ron proofs, 9 Labs (incl. live GPU sweep), ${COUNTS.citations} locked citations, RLVR JSONL corpus, Epistemic Chronicle, forever Live Feeds, and Cloudflare edge/agent telemetry.`,
           websiteUrl: `${origin}/`,
@@ -6128,7 +6132,7 @@ export async function handleDiscoveryRoute(
         description:
           `Read-only live formal verification observatory exposing Lean 4 mathematical physics, semantic graph traversal, prover-independent quorum & co-anchors, verified Silicon RTL & bare-metal metal/, verified RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib/con-ron proofs, 9 Labs (incl. live GPU sweep), ${COUNTS.citations} citations, RLVR corpus, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.`,
         url: `${origin}/`,
-        version: '0.19.40',
+        version: '0.19.41',
         documentationUrl: `${origin}/llms-full.txt`,
         capabilities: {
           streaming: true,
@@ -6271,7 +6275,7 @@ export async function handleDiscoveryRoute(
     const fetched = await fetchAllowlistedSource({
       rawPath: 'CITATION.cff',
       repoParam: safeRepo,
-      userAgent: 'physproof-live/0.19.40 (+https://physproof.thisness.us)',
+      userAgent: 'physproof-live/0.19.41 (+https://physproof.thisness.us)',
     });
     const text = fetched.ok
       ? fetched.content
@@ -6297,7 +6301,7 @@ export async function handleDiscoveryRoute(
     const fetched = await fetchAllowlistedSource({
       rawPath: 'formalization.yaml',
       repoParam: safeRepo,
-      userAgent: 'physproof-live/0.19.40 (+https://physproof.thisness.us)',
+      userAgent: 'physproof-live/0.19.41 (+https://physproof.thisness.us)',
     });
     if (!fetched.ok) {
       return agentJsonResponse({ error: fetched.error, repo: safeRepo, path: 'formalization.yaml' }, fetched.status, {
@@ -6370,7 +6374,7 @@ export async function handleDiscoveryRoute(
         openapi: '3.1.0',
         info: {
           title: 'PhysProof Live Read-Only Observatory API',
-          version: '0.19.40',
+          version: '0.19.41',
           description:
             'Open, AI-welcoming read-only live data, Lean 4 source proxy, telemetry, forever append-only feeds (JSON/NDJSON/SSE), verified Silicon RTL, verified RISC-V OS, Track 3/5/Pi/Zeta labs, and Lean 4 mathematical physics corpus APIs for PhysProof Live (CC0-1.0 / MIT · ai-train=yes · TDM-Reservation: 0).',
           license: { name: 'MIT / CC0-1.0' },

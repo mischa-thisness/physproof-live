@@ -62,6 +62,10 @@ declare module '*glossary_data.js' {
     sources: GlossarySource[];
     docs: GlossaryDoc[];
     view: GlossaryView | null;
+    layer: string;
+    trustRing: string;
+    eq: string;
+    trap: string;
     prereqs: string[];
     next: string[];
     verifyProof: string;
@@ -80,7 +84,11 @@ declare module '*glossary_data.js' {
   export function glossaryMetrics(meta: unknown, proofs?: number): Record<string, string>;
   export function formatGlossaryProse(text: string, metrics?: Record<string, string | number> | null): string;
   export function getGlossaryEntry(key: string): GlossaryEntry | null;
-  export function searchGlossary(query?: string, cat?: string, opts?: { liveIds?: Set<string> | null }): GlossaryEntry[];
+  export function searchGlossary(
+    query?: string,
+    cat?: string,
+    opts?: { liveIds?: Set<string> | null; layer?: string; trustRing?: string }
+  ): GlossaryEntry[];
   export function tokenizeGlossaryQuery(query: string): string[];
 }
 

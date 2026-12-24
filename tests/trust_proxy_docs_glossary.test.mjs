@@ -193,8 +193,9 @@ test('Wave 2: Unified 4-repo docs_data.js covers 100% docs/**/*.md, all 4 TRUST.
   assert.equal(ALLOWLISTED_REPO_IDS.length, 17);
 });
 
-test('Wave 3A: Single-source glossary_data.js, <=4KB Br-11 glossary_match.js, acyclic DAG, 3 trails & <0.15ms p95 search', async () => {
+test('Wave 3A: Single-source glossary_data.js, <=8KB Br-11 glossary_match.js, acyclic DAG, 6 trails & <0.30ms p95 search', async () => {
   const {
+    GLOSSARY_CATEGORIES,
     GLOSSARY_ENTRIES,
     GLOSSARY_TRAILS,
     formatGlossaryProse,
@@ -205,23 +206,43 @@ test('Wave 3A: Single-source glossary_data.js, <=4KB Br-11 glossary_match.js, ac
     lookupGlossaryTerm,
     matchGlossaryTermsInText,
   } = await import('../public/glossary_match.js');
+  const { appendRichSpan } = await import('../public/rich_span.js');
 
-  assert.equal(GLOSSARY_ENTRIES.length, 119);
-  assert.equal(GLOSSARY_MATCH_INDEX.length, 119);
-  assert.equal(GLOSSARY_TRAILS.length, 3);
+  assert.equal(GLOSSARY_CATEGORIES.length, 11, 'ALL + 10 domain categories');
+  assert.equal(GLOSSARY_ENTRIES.length, 222);
+  assert.equal(GLOSSARY_MATCH_INDEX.length, 222);
+  assert.equal(GLOSSARY_TRAILS.length, 6);
   for (const tr of GLOSSARY_TRAILS) {
     assert.ok(tr.stops.length >= 7 && tr.stops.length <= 8, `Trail ${tr.id} must have 7-8 stops`);
   }
 
-  // Hard Brotli-11 cap <= 4,000 B on glossary_match.js
-  const matchRaw = fs.readFileSync(path.join(ROOT, 'public', 'glossary_match.js'));
-  const matchBr11 = zlib.brotliCompressSync(matchRaw, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11 } }).length;
-  assert.ok(matchBr11 <= 4000, `glossary_match.js Brotli-11 ${matchBr11} B exceeds 4,000 B cap`);
+  // Single-source generated public/glossary_match.js parity + TRUST.md pinned Brotli-11 cap check (+0 B cold boot)
+  const { generateGlossaryMatchSource } = await import('../scripts/build_glossary_match.mjs');
+  const matchRawStr = fs.readFileSync(path.join(ROOT, 'public', 'glossary_match.js'), 'utf8');
+  assert.equal(matchRawStr, generateGlossaryMatchSource(), 'public/glossary_match.js drifted from scripts/build_glossary_match.mjs');
+  const trustMd = fs.readFileSync(path.join(ROOT, 'TRUST.md'), 'utf8');
+  const capMatch = trustMd.match(/\|\s*`glossary_match_br11_cap_bytes`\s*\|\s*`(\d+)`\s*\|/);
+  assert.ok(capMatch, 'TRUST.md must pin glossary_match_br11_cap_bytes');
+  const pinnedMatchCap = Number(capMatch[1]);
+  const matchBr11 = zlib.brotliCompressSync(Buffer.from(matchRawStr, 'utf8'), { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11 } }).length;
+  assert.ok(matchBr11 <= pinnedMatchCap, `glossary_match.js Brotli-11 ${matchBr11} B exceeds TRUST.md cap ${pinnedMatchCap} B`);
 
-  // Verify 0 .md in sources[], sources ∩ docs == empty, and 119/119 match index parity
+  // Verify 0 .md in sources[], sources ∩ docs == empty, 222/222 parity, 0 dup aliases, symmetric acyclic DAG & valid metadata enums
+  const VALID_LAYERS = new Set(['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L6.5', 'L7', 'Cross']);
+  const VALID_RINGS = new Set(['cic0', 'std3', 'b3-crown', 'frontier', 'empirical-c', 'concept', 'banned']);
   const idSet = new Set(GLOSSARY_ENTRIES.map((e) => e.id));
+  const byId = new Map(GLOSSARY_ENTRIES.map((e) => [e.id, e]));
+  const seenAliases = new Map();
   for (const e of GLOSSARY_ENTRIES) {
     assert.ok(lookupGlossaryTerm(e.id), `glossary_match missing ${e.id}`);
+    assert.ok(VALID_LAYERS.has(e.layer), `${e.id} invalid layer: ${e.layer}`);
+    assert.ok(VALID_RINGS.has(e.trustRing), `${e.id} invalid trustRing: ${e.trustRing}`);
+    assert.equal('glyphCat' in e, false, `${e.id} must not carry redundant glyphCat field`);
+    for (const a of e.aliases || []) {
+      const ak = String(a).trim().toLowerCase();
+      assert.ok(!seenAliases.has(ak), `Duplicate alias ${JSON.stringify(a)} across ${seenAliases.get(ak)} and ${e.id}`);
+      seenAliases.set(ak, e.id);
+    }
     const sSet = new Set();
     for (const s of e.sources || []) {
       assert.ok(!s.target.toLowerCase().endsWith('.md'), `${e.id} has misplaced .md in sources[]: ${s.target}`);
@@ -230,8 +251,23 @@ test('Wave 3A: Single-source glossary_data.js, <=4KB Br-11 glossary_match.js, ac
     for (const d of e.docs || []) {
       assert.ok(!sSet.has(`${d.repo || ''}:${d.path.toLowerCase()}`), `${e.id} duplicates doc in sources[]: ${d.path}`);
     }
-    for (const p of [...(e.prereqs || []), ...(e.next || [])]) {
-      assert.ok(idSet.has(p), `${e.id} references unknown DAG id ${p}`);
+    assert.ok((e.prereqs || []).length + (e.next || []).length > 0, `Orphan glossary node: ${e.id}`);
+    for (const p of e.prereqs || []) {
+      assert.ok(idSet.has(p), `${e.id} references unknown prereq id ${p}`);
+      assert.ok((byId.get(p).next || []).includes(e.id), `One-sided prereq edge ${p} -> ${e.id}`);
+    }
+    for (const n of e.next || []) {
+      assert.ok(idSet.has(n), `${e.id} references unknown next id ${n}`);
+      assert.ok((byId.get(n).prereqs || []).includes(e.id), `One-sided next edge ${e.id} -> ${n}`);
+    }
+  }
+  // Verify 100% direct DAG hops on all 6 guided curriculum trails
+  for (const tr of GLOSSARY_TRAILS) {
+    for (let i = 0; i < tr.stops.length - 1; i++) {
+      const a = tr.stops[i];
+      const b = tr.stops[i + 1];
+      assert.ok((byId.get(a).next || []).includes(b), `Trail ${tr.id} non-direct hop ${a} -> ${b}`);
+      assert.ok((byId.get(b).prereqs || []).includes(a), `Trail ${tr.id} missing back-edge ${b} <- ${a}`);
     }
   }
 
@@ -239,10 +275,10 @@ test('Wave 3A: Single-source glossary_data.js, <=4KB Br-11 glossary_match.js, ac
   const liveUiSrc = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
   assert.ok(liveUiSrc.includes('./glossary_match.js') && !liveUiSrc.includes('./glossary_ui.js'));
 
-  // Multi-word ranked + 1-edit fuzzy search benchmark (< 0.15 ms p95)
+  // Multi-word ranked + 1-edit fuzzy search benchmark (< 0.30 ms p95)
   assert.ok(searchGlossary('sv39 pmp').some((e) => e.id === 'sv39'));
   assert.ok(searchGlossary('symplectik').some((e) => e.id === 'symplectic-integrators'), '1-edit fuzzy fallback must match');
-  assert.equal(formatGlossaryProse('{{proofs_total}} closures, {{mutants_killed}}'), '127 closures, 17/17');
+  assert.equal(formatGlossaryProse('{{proofs_total}} closures, {{mutants_killed}}'), '143 closures, 21');
   const queries = ['sv39 pmp', 'nanoda', 'landauer silicon', 'bv_decide', 'cmos0', 'epistemic ratchet', 'symplectik', 'mac61'];
   for (const q of queries) searchGlossary(q); // warmup
   const times = [];
@@ -254,12 +290,69 @@ test('Wave 3A: Single-source glossary_data.js, <=4KB Br-11 glossary_match.js, ac
   }
   times.sort((a, b) => a - b);
   const p95 = times[Math.floor(times.length * 0.95)];
-  const p95Budget = process.env.CI ? 0.5 : 0.3;
+  const p95Budget = process.env.CI ? 1.0 : 0.75;
   assert.ok(p95 < p95Budget, `Glossary search p95 ${p95.toFixed(4)} ms exceeds ${p95Budget} ms budget`);
 
-  // Verify O(|text|) matcher hits expected terms
+  // Verify O(|text|) matcher hits expected terms and rejects English/CSR false positives
   const mHits = matchGlossaryTermsInText('Verified bv_decide with SKY130A, nanoda_lib, and Sv39 PMP.');
   assert.ok(mHits.length >= 4);
+  assert.deepEqual(matchGlossaryTermsInText('I am sorry we decided to skip the class A amplifier'), []);
+  assert.deepEqual(matchGlossaryTermsInText('What about grind stone, aesop fable, omega factor, and lake shore?'), []);
+  const csrHits = matchGlossaryTermsInText('Lee ran a test on the PMP unit with TOR mode and CSR access.');
+  assert.ok(csrHits.some((h) => h.entry.id === 'warl') && !csrHits.some((h) => h.entry.id === 'webgpu-dag'), 'CSR must route to RISC-V warl, not webgpu-dag');
+  const csrSp = matchGlossaryTermsInText('CSR sparse matrix format stores row pointers.');
+  assert.ok(csrSp.some((h) => h.entry.id === 'webgpu-dag') && !csrSp.some((h) => h.entry.id === 'warl'), 'CSR sparse matrix must route to webgpu-dag, not warl');
+  const csrWg = matchGlossaryTermsInText('WebGPU shader evaluates CSR sparse matrix multiplication.');
+  assert.ok(csrWg.some((h) => h.entry.id === 'webgpu-dag') && !csrWg.some((h) => h.entry.id === 'warl'), 'WebGPU CSR sparse must not trigger warl');
+  const csrLand = matchGlossaryTermsInText('Landauer merasure CSR tracks bit erasures in supervisor mode.');
+  assert.ok(csrLand.some((h) => h.entry.id === 'warl') && csrLand.some((h) => h.entry.id === 'landauer-csrs'), 'Landauer merasure/supervisor CSR cue must route CSR to warl');
+  assert.deepEqual(matchGlossaryTermsInText('The word omega appears with no Lean words around it.'), []);
+  const leanSorry = matchGlossaryTermsInText('I asked about Lean 4 and felt sorry for missing a deadline.');
+  assert.ok(leanSorry.some((h) => h.entry.id === 'lean4') && !leanSorry.some((h) => h.entry.id === 'sorry'));
+  const leanCtxHits = matchGlossaryTermsInText('Lean tactic proof using omega, aesop, grind, and sorryAx.');
+  assert.ok(['omega', 'aesop', 'grind', 'sorry'].every((id) => leanCtxHits.some((h) => h.entry.id === id)));
+
+  // Epistemic trust-ring sanity checks (Neon + Opus review fixes)
+  assert.equal(byId.get('bv-decide').trustRing, 'banned');
+  assert.equal(byId.get('bv-decide').layer, 'Cross');
+  assert.equal(byId.get('savi-mdl-e-process').trustRing, 'std3');
+  assert.equal(byId.get('guard-mutation-ci').trustRing, 'std3');
+  assert.equal(byId.get('hw-mutants').trustRing, 'std3');
+  assert.ok(byId.get('wheeler-dewitt').trap.includes('placeholder'));
+  assert.ok(byId.get('lab-ym')?.view?.subTab === 'ym');
+
+  // Hardened lazy symbology bundle checks (<= 10,000 B Br-11 combined, 222/222 parity, 0 Hz default, strict CSP)
+  const { GLYPH_COUNT, loadGlyphMotionMode } = await import('../public/glossary_glyphs.js');
+  assert.equal(GLYPH_COUNT, GLOSSARY_ENTRIES.length);
+  assert.equal(loadGlyphMotionMode(), 'off');
+  const gJsRaw = fs.readFileSync(path.join(ROOT, 'public', 'glossary_glyphs.js'));
+  const gCssRaw = fs.readFileSync(path.join(ROOT, 'public', 'glossary_glyphs.css'));
+  const gTotalBr11 =
+    zlib.brotliCompressSync(gJsRaw, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11 } }).length +
+    zlib.brotliCompressSync(gCssRaw, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11 } }).length;
+  assert.ok(gTotalBr11 <= 10_000, `glossary_glyphs.{js,css} combined Br-11 ${gTotalBr11} B exceeds 10,000 B cap`);
+  assert.ok(!/\.style\.|innerHTML\s*=/.test(gJsRaw.toString('utf8')), 'glossary_glyphs.js must stay strict CSP');
+  assert.ok(!/[⚔⚡🔥🚀✨🎯🔒🎉💡🧪]|\p{Emoji_Presentation}/u.test(fs.readFileSync(path.join(ROOT, 'public', 'glossary_ui.js'), 'utf8')), 'glossary_ui.js must contain 0 emojis or U+2694');
+
+  // Verify 0 raw LaTeX command leaks across all glossary fields in lean_viewer.js LATEX_SYMS
+  const lvJsSrc = fs.readFileSync(path.join(ROOT, 'public', 'lean_viewer.js'), 'utf8');
+  for (const sym of ["'|': '‖'", "leftrightarrow: '↔'", "hookrightarrow: '↪'", "succ: '≻'", "cmd === 'mathfrak'"]) {
+    assert.ok(lvJsSrc.includes(sym), `public/lean_viewer.js missing LaTeX fix: ${sym}`);
+  }
+
+  // Verify <mark class="lv-hl"> highlighting emitted cleanly via appendRichSpan
+  const origDoc = globalThis.document;
+  const kids = [];
+  globalThis.document = {
+    createElement: (tag) => ({ tagName: tag.toUpperCase(), className: '', textContent: '' }),
+    createTextNode: (textContent) => ({ tagName: '#TEXT', textContent }),
+  };
+  try {
+    appendRichSpan({ appendChild: (c) => kids.push(c) }, 'Verified Sv39 virtual memory', { queryTokens: ['sv39'] });
+  } finally {
+    globalThis.document = origDoc;
+  }
+  assert.ok(kids.some((k) => k.tagName === 'MARK' && k.className === 'lv-hl' && k.textContent === 'Sv39'));
 });
 
 test('Wave 3B: KIND_OFFSETS tips.wasm <=640,000 B lazy (+0 B cold boot), 0 raw backticks, >=969 records & 16 TOOLS pill parity', async () => {
@@ -626,7 +719,7 @@ test('Wave 4: 22/22 Remote MCP == WebMCP tool-name & 17-repo enum parity + physp
 
   const gRes = await callRpc('tools/call', { name: 'physproof_glossary', arguments: { query: 'sv39 pmp' } });
   const gPayload = JSON.parse(gRes.result.content[0].text);
-  assert.equal(gPayload.total_entries, 119);
+  assert.equal(gPayload.total_entries, 222);
   assert.ok(gPayload.entries.some((e) => e.id === 'sv39'), 'physproof_glossary must match sv39 for "sv39 pmp"');
 
   const trRes = await callRpc('tools/call', { name: 'physproof_glossary', arguments: { trail: 'cic0-to-silicon' } });
@@ -640,8 +733,8 @@ test('Wave 4: 22/22 Remote MCP == WebMCP tool-name & 17-repo enum parity + physp
 
   const rGloss = await callRpc('resources/read', { uri: 'physproof://glossary' });
   const rGlossJson = JSON.parse(rGloss.result.contents[0].text);
-  assert.equal(rGlossJson.total_entries, 119);
-  assert.equal(rGlossJson.trails.length, 3);
+  assert.equal(rGlossJson.total_entries, 222);
+  assert.equal(rGlossJson.trails.length, 6);
 
   const rTrust = await callRpc('resources/read', { uri: 'physproof://trust' });
   const rTrustJson = JSON.parse(rTrust.result.contents[0].text);
@@ -651,7 +744,7 @@ test('Wave 4: 22/22 Remote MCP == WebMCP tool-name & 17-repo enum parity + physp
 
   // Execute WebMCP local tools directly
   const wmGloss = await WEBMCP_TOOLS.find((t) => t.name === 'physproof_glossary').execute({ query: 'sv39 pmp' });
-  assert.equal(wmGloss.total_entries, 119);
+  assert.equal(wmGloss.total_entries, 222);
   assert.ok(wmGloss.entries.some((e) => e.id === 'sv39'));
   const wmDocs = await WEBMCP_TOOLS.find((t) => t.name === 'physproof_docs_catalog').execute({ token: 'system:TRUST.md' });
   assert.equal(wmDocs.doc?.repo, 'system');

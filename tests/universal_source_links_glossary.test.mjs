@@ -214,7 +214,7 @@ test('Full Interactive Glossary, footer link near Docs, tips.wasm parity, #graph
     matchGlossaryTermsInText,
   } = await import('../public/glossary_ui.js');
 
-  assert.equal(GLOSSARY_CATEGORIES.length, 8, 'ALL + 7 domain categories');
+  assert.equal(GLOSSARY_CATEGORIES.length, 11, 'ALL + 10 domain categories');
   assert.ok(GLOSSARY_ENTRIES.length >= 80, `Expected >=80 glossary terms, found ${GLOSSARY_ENTRIES.length}`);
 
   const ids = new Set();
