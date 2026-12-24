@@ -1,6 +1,7 @@
 // PhysProof Live — Canonical Zero-DOM Pure-ESM 4-Repo Docs & TRUST.md Catalog
 // Shared by docs_catalog.js, src/agent_interop.ts (Remote MCP #16), public/webmcp.js (WebMCP #16), and tests.
 // Indexes 100% of docs/**/*.md across all 4 active repos + all 4 root TRUST.md contracts + PhysProof/NOTICE.md.
+// Not indexed: docs/shared/*.md here, because they are parts of other documents.
 
 export const REPO_SLUG = {
   physproof: 'PhysProof',
@@ -683,6 +684,34 @@ export const DOC_META = Object.freeze({
     date: '2026-12-19', living: true, docType: 'archive', signal: 'Repo Index', words: 1197,
     summary: 'Master directory index of all Executive Council decisions, Deep Research dossiers, and blueprints inside mischa-thisness/PhysProof.',
   },
+  'physproof:docs/GUIDE.md': {
+    date: '2026-12-24', living: true, docType: 'trust', signal: 'Guide', words: 7049,
+    summary: 'Explains why the library exists, what its grades and checks mean, and how to use it as a dependency.',
+  },
+  'physproof:docs/ATLAS.md': {
+    date: '2026-12-24', living: true, docType: 'trust', signal: 'Atlas', words: 5777,
+    summary: 'Lists what the kernel refuted, the landmark theorems, the axiom ledger and the directory map of the library.',
+  },
+  'physproof:docs/REFUTE.md': {
+    date: '2026-12-24', living: true, docType: 'trust', signal: 'Open Challenge', words: 304,
+    summary: 'Says what counts as a refutation of a PhysProof claim, which claims are easiest to attack, and where to send one.',
+  },
+  'physproof:docs/CLAIMS.md': {
+    date: '2026-12-24', living: true, docType: 'trust', signal: 'Graded Claims', words: 206,
+    summary: 'Says what kind of evidence stands behind each strong word in the PhysProof documents.',
+  },
+  'system:docs/CLAIMS.md': {
+    date: '2026-12-24', living: true, docType: 'trust', signal: 'Graded Claims', words: 204,
+    summary: 'Says what kind of evidence stands behind each strong word in the physproof-system documents.',
+  },
+  'live:docs/CLAIMS.md': {
+    date: '2026-12-24', living: true, docType: 'trust', signal: 'Graded Claims', words: 206,
+    summary: 'Says what kind of evidence stands behind each strong word in the physproof-live documents.',
+  },
+  'forge:docs/CLAIMS.md': {
+    date: '2026-12-24', living: true, docType: 'trust', signal: 'Graded Claims', words: 206,
+    summary: 'Says what kind of evidence stands behind each strong word in the physproof-forge documents.',
+  },
   'system:docs/ROADMAP.md': {
     date: '2026-12-22', living: true, docType: 'blueprint', signal: 'Roadmap · 8 Steps', words: 1223,
     summary: 'Eight ordered steps for physproof-system, from closing the differences to the official Sail RISC-V model to refining that model. Each step has a check that can fail.',
@@ -818,6 +847,13 @@ export const PANEL_DOCS = {
           { kind: 'SPEC', tag: 'HISTORICAL', title: 'PhysProof Full-Stack Monorepo Consolidation Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-05_physproof_monorepo_migration_plan.md' },
           { kind: 'SPEC', tag: 'HISTORICAL', title: 'PhysProof v2 Locked Rebuild Blueprint (PhysProof-early)', repo: 'physproof', path: 'docs/blueprints/2026-11-29_physproof_v2_rebuild_strategy.md' },
           { kind: 'TRUST', tag: 'NOTICE.md', title: 'Third-Party Attributions & Apache-2.0 Boundary Notice', repo: 'physproof', path: 'NOTICE.md' },
+          { kind: 'SPEC', tag: 'GUIDE', title: 'PhysProof Guide: Why It Exists, How Its Checks Work, What It Covers', repo: 'physproof', path: 'docs/GUIDE.md' },
+          { kind: 'SPEC', tag: 'ATLAS', title: 'PhysProof Atlas: Refutations, Landmark Theorems, Axioms and Directory Map', repo: 'physproof', path: 'docs/ATLAS.md' },
+          { kind: 'SPEC', tag: 'REFUTE', title: 'Refute Me: How to Challenge a Claim', repo: 'physproof', path: 'docs/REFUTE.md' },
+          { kind: 'SPEC', tag: 'CLAIMS', title: 'Graded Claims of PhysProof', repo: 'physproof', path: 'docs/CLAIMS.md' },
+          { kind: 'SPEC', tag: 'CLAIMS', title: 'Graded Claims of physproof-system', repo: 'system', path: 'docs/CLAIMS.md' },
+          { kind: 'SPEC', tag: 'CLAIMS', title: 'Graded Claims of physproof-live', repo: 'live', path: 'docs/CLAIMS.md' },
+          { kind: 'SPEC', tag: 'CLAIMS', title: 'Graded Claims of physproof-forge', repo: 'forge', path: 'docs/CLAIMS.md' },
           { kind: 'INDEX', tag: 'PhysProof', title: 'Complete PhysProof Docs Index (docs/README.md)', repo: 'physproof', path: 'docs/README.md' },
           { kind: 'INDEX', tag: 'system', title: 'Complete physproof-system Docs Index (docs/README.md)', repo: 'system', path: 'docs/README.md' },
           { kind: 'INDEX', tag: 'live', title: 'Complete Observatory Docs Index (docs/README.md)', repo: 'live', path: 'docs/README.md' },

@@ -221,7 +221,7 @@ export function formatLeanHoverTip(rawQuery, cat = leanCatalog) {
     const linkedProof = socHit.proof_key ? cat.proofByDecl?.get(socHit.proof_key) : null;
     const blk = socHit.label || socHit.block || socHit.rtl_block || 'PhysProof-SoC';
     const desc = linkedProof?.summary || socHit.summary || socHit.desc || socHit.prop
-      || `Kernel-verified Silicon RTL theorem (${socHit.tier || (socHit.pure_kernel ? 'pure_kernel' : 'B3')}) proving hardware invariants for ${blk}.`;
+      || `Kernel-formally modelled Silicon RTL theorem (${socHit.tier || (socHit.pure_kernel ? 'pure_kernel' : 'B3')}) proving hardware invariants for ${blk}.`;
     const meta = [
       socHit.module || socHit.physproof_module,
       socHit.block ? `RTL: ${socHit.block}` : '',

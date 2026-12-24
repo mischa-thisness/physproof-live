@@ -13,7 +13,8 @@ repository-code: "https://github.com/mischa-thisness/physproof-live"
 url: "https://physproof.thisness.us/"
 license: MIT
 license-url: "https://github.com/mischa-thisness/physproof-live/blob/main/LICENSE"
-date-released: 2026-12-23
+version: "0.19.44"
+date-released: 2026-12-24
 identifiers:
   - type: url
     value: "https://github.com/mischa-thisness/physproof-live"
@@ -69,7 +70,7 @@ keywords:
 abstract: >-
   Pure single-URL, zero-framework, strict-CSP bare-metal formal verification
   observatory and strictly read-only, zero-auth AI-agent interoperability hub
-  (Layers 5 and 7 of the 4-repository PhysProof verified computing stack) live
+  (Layers 5 and 7 of the four PhysProof repositories) live
   at https://physproof.thisness.us/ and https://mcp.physproof.thisness.us/.
   Holds zero authority to alter any Lean 4 kernel verdict: visitors re-check
   exported lean4export 3.1.0 proof closures directly on their own CPUs inside
@@ -86,7 +87,7 @@ abstract: >-
   sub-20 ms cold-boot Wasm initialization over binary PPL3/PPLG/PPLS/PPLE v1
   artifacts, a 240Hz WebGPU dependency DAG, an interactive Stage-3 RV64GC
   microkernel cockpit (#os), a SKY130A die and bare-metal SMT/LRAT/Noetheron
-  silicon workbench (#soc), an 11-panel experimental verification multi-lab
+  silicon workbench (#soc), a 13-panel experimental verification multi-lab
   suite (#lab), a symplectic and Q4.11 neural control phase-space oscilloscope
   (#control), an Ed25519-attested PPLE v1 synthesis engine and PhysProof-Bench
   arena (#engine), a compiler-verified Epistemic Chronicle (#journal), a
@@ -96,10 +97,9 @@ abstract: >-
   browser WebMCP (navigator.modelContext) parity alongside content-negotiated
   Markdown/JSON, RO-Crate 1.2, Schema.org DataCatalog, CC0-1.0 RLVR JSONL, and
   explicit AI/LLM ingestion opt-in signals (ai.txt, W3C TDM-Reservation: 0,
-  Content-Signal: ai-train=yes). Built collaboratively by M-Gemini (Mischa
-  directing architecture, performance budgets, security invariants, and
-  production verification, with Gemini via Google Antigravity strictly outside
-  the formal verification TCB).
+  Content-Signal: ai-train=yes). Made by Mischa with AI models: Gemini (through Google Antigravity) and Claude
+  (through Claude Code) draft code and documentation under Mischa's direction,
+  strictly outside the formal verification TCB.
 references:
   - type: software
     title: "PhysProof: Machine-Checked Mathematical Physics, Quantum Information, Operator Theory, and Computational Metatheory in Lean 4"

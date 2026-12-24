@@ -97,7 +97,7 @@ export const LIVE_ROOM_REGISTRY: readonly LiveRoomDescriptor[] = [
     id: 'lean-os',
     label: 'Lean OS (RV64GC)',
     short_label: 'LEAN OS',
-    layer: 'L2–L4 Verified RISC-V OS',
+    layer: 'L2–L4 Formally Modelled RISC-V OS',
     mode: 'primary',
     hash_route: '/#os',
     description:
@@ -107,7 +107,7 @@ export const LIVE_ROOM_REGISTRY: readonly LiveRoomDescriptor[] = [
     id: 'soc',
     label: 'Silicon RTL (PhysProofSoC)',
     short_label: 'SILICON',
-    layer: 'L1 Verified Silicon RTL',
+    layer: 'L1 Formally Modelled Silicon RTL',
     mode: 'primary',
     hash_route: '/#soc',
     description:
@@ -191,7 +191,7 @@ export const LAB_SUITE_CONFIG = {
     assetPath: '/data/lab-silicon.json',
     publicPath: '/lab-silicon.json',
     hashRoute: '/#lab/silicon',
-    title: 'Verified Silicon & Zero-Axiom Archaeology Lab (#lab/silicon)',
+    title: 'Formally Modelled Silicon & Zero-Axiom Archaeology Lab (#lab/silicon)',
   },
   quest: {
     r2Key: 'head/lab-quest.json',
@@ -786,7 +786,7 @@ export function renderLiveOverviewMarkdown(
     `- **Live Trust Surface (lexer-verified)**: PhysProof \`${ppTrust.forbidden_total ?? 0}\` forbidden escape hatches (\`implemented_by=0, csimp=0, @[extern]=0, unsafe=0, skipKernelTC=0, trustedArith=0\`), \`native_decide=${ppTrust.native_decide_hits ?? 0}/${ppTrust.native_decide_ceiling ?? 24}\`; physproof-system \`${sysTrust.forbidden_total ?? 0}\` forbidden hatches, \`0\` \`native_decide\`, zero-Mathlib core`,
     `- **Endpoints**: \`GET ${origin}/meta.json\`, \`GET ${origin}/tags.json\`, \`GET ${origin}/env-manifest.json\`, \`GET ${origin}/dossier-<area>.json\` (${DOSSIER_AREAS.length} areas), \`GET ${origin}/physproof.bin\` (\`PPL3\`), \`GET ${origin}/graph.bin\` (\`PPLG v3\`), \`GET ${origin}/lab.json\` (\`E4\`)`,
     ``,
-    `## 2. Layers 1–4 — Verified Silicon RTL (\`PhysProofSoC\`) & RISC-V OS (\`PhysProofOS\`)`,
+    `## 2. Layers 1–4 — Formally Modelled Silicon RTL (\`PhysProofSoC\`) & RISC-V OS (\`PhysProofOS\`)`,
     `- **Silicon RTL (\`v${soc.version || '0.2.0'}\`)**: ${soc.kernel_theorems ?? '—'} Lean kernel theorems (audit passed=${soc.axiom_audit_passed ?? '—'}) · **${soc.mutants_killed ?? '—'}/${soc.mutants_total ?? '—'} hardware mutants killed** · Yosys equiv=\`${soc.yosys_equiv || '—'}\` · ECP5=\`${soc.yosys_ecp5 || '—'}\` · ${soc.silicon_scope_ledger_edges ?? '—'} \`SiliconScopeLedger\` entries → \`GET ${origin}/soc.json\``,
     `- **RISC-V \`rv64gc\` OS (Stage-${os.stage ?? 3})**: Lean \`${os.lean_version || '—'}\` · \`${os.sorrys ?? 0}\` sorrys · ${os.security_theorems_count ?? '—'} security theorems · QEMU UART \`${String(os.qemu_stage3_uart || os.qemu_uart || '').trim() || 'OK'}\` → \`GET ${origin}/lean-os.json\``,
     `- **Independent Kernel Proofs**: **${proofs.count ?? 96} curated \`lean4export v3.1.0\` proof closures** verified by Rust \`nanoda_lib 0.4.33\` → \`GET ${origin}/proofs.json\` & \`GET ${origin}/proof-<key>.ndjson.gz\``,
@@ -1310,7 +1310,7 @@ export function buildInspectorSkillMarkdown(origin: string): string {
   return [
     `---`,
     `name: physproof-inspector`,
-    `description: Read-only inspection of PhysProof Live (Lean 4 corpus, semantic graph cones, prover-independent quorum & Plane-1 co-anchor records, verified RISC-V OS, verified Silicon RTL + metal/, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib kernel proofs, 13 #lab panels / 9 lab JSON suites incl. live GPU sweep, ${COUNTS.citations} citations, RLVR corpus, forever live feeds, and Cloudflare edge telemetry).`,
+    `description: Read-only inspection of PhysProof Live (Lean 4 corpus, semantic graph cones, prover-independent quorum & Plane-1 co-anchor records, formally modelled RISC-V OS, formally modelled Silicon RTL + metal/, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib kernel proofs, 13 #lab panels / 9 lab JSON suites incl. live GPU sweep, ${COUNTS.citations} citations, RLVR corpus, forever live feeds, and Cloudflare edge telemetry).`,
     `---`,
     ``,
     `# PhysProof Live Inspector Skill`,
@@ -1328,8 +1328,8 @@ export function buildInspectorSkillMarkdown(origin: string): string {
     `## Layer Endpoints`,
     `- **Lean 4 Corpus, Trust Surface & Frontier**: \`GET ${origin}/meta.json\`, \`GET ${origin}/tags.json\`, \`GET ${origin}/env-manifest.json\`, \`GET ${origin}/grad-frontier.json\`, \`GET ${origin}/citation-lock.json\`, \`GET ${origin}/dossier-<area>.json\` (${DOSSIER_AREAS.length} areas), \`GET ${origin}/.well-known/graph?module=<Module>&direction=both&depth=1\`, \`GET ${origin}/rlvr-dossiers.jsonl\``,
     `- **Prover-Independent Quorum & Non-Lean Co-Anchors**: \`GET ${origin}/epistemic-manifest.json\`, \`GET ${origin}/ro-crate-metadata.json\`, \`GET ${origin}/noetheron-fixtures.json\``,
-    `- **Verified Silicon RTL & Bare-Metal Workbench**: \`GET ${origin}/soc.json\`, \`GET ${origin}/metal-status.json\``,
-    `- **Verified RISC-V OS**: \`GET ${origin}/lean-os.json\``,
+    `- **Formally Modelled Silicon RTL & Bare-Metal Workbench**: \`GET ${origin}/soc.json\`, \`GET ${origin}/metal-status.json\``,
+    `- **Formally Modelled RISC-V OS**: \`GET ${origin}/lean-os.json\``,
     `- **Layer 6.5 Forge & Autonomous Synthesis Engine**: \`GET ${origin}/forge-status.json\`, \`GET ${origin}/engine.json\``,
     `- **Track 5B & Phase-2 Control Certificates**: \`GET ${origin}/control-cert.json\`, \`GET ${origin}/phase2-controllers.json\`, \`GET ${origin}/tours.json\``,
     `- **Experimental & Mathematical Physics Labs (9 suites)**: \`GET ${origin}/lab.json\` (Hensen 2015 \`E4\`), \`GET ${origin}/lab-pi.json\` (The π Lab), \`GET ${origin}/lab-omnibus.json\` (${COUNTS.predictions} predictions & ${COUNTS.refutations} refutations), \`GET ${origin}/lab-zeta.json\` (Zeta & Quantum Chaos), \`GET ${origin}/lab-silicon.json\`, \`GET ${origin}/lab-quest.json\`, \`GET ${origin}/lab-sweep.json\` (Live GPU Observatory), \`GET ${origin}/lab-campaigns.json\`, \`GET ${origin}/lab-v2.json\``,
@@ -1426,9 +1426,9 @@ export const MCP_TOOLS = [
   },
   {
     name: 'physproof_silicon_status',
-    title: 'Inspect Verified Silicon RTL (PhysProof-SoC)',
+    title: 'Inspect Formally Modelled Silicon RTL (PhysProof-SoC)',
     description:
-      'Return live verified Silicon RTL & pure-CIC_0 CMOS0 manifest (/soc.json): 48 RTL + 111 Cmos0 + 23 CmosBridge theorems, 21/21 hardware mutant kill feed (15 RTL + 6 CMOS), Yosys Lattice ECP5 PPA & 9/9 equivalence proofs, 15-entry SiliconScopeLedger (SOC-001..SOC-015), 18-edge theorem_to_silicon_chain, SKY130 metrics, and Pareto frontier.',
+      'Return live formally modelled Silicon RTL & pure-CIC_0 CMOS0 manifest (/soc.json): 48 RTL + 111 Cmos0 + 23 CmosBridge theorems, 21/21 hardware mutant kill feed (15 RTL + 6 CMOS), Yosys Lattice ECP5 PPA & 9/9 equivalence proofs, 15-entry SiliconScopeLedger (SOC-001..SOC-015), 18-edge theorem_to_silicon_chain, SKY130 metrics, and Pareto frontier.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -1451,7 +1451,7 @@ export const MCP_TOOLS = [
     name: 'physproof_os_status',
     title: 'Inspect Verified RISC-V rv64gc OS (PhysProofOS)',
     description:
-      'Return live verified RISC-V OS manifest (/lean-os.json): Stage-1/2/3 ROM sizes & cycle counts, superoptimization trace, QEMU UART verification outputs, security theorems, and axiom/sorry counts.',
+      'Return live formally modelled RISC-V OS manifest (/lean-os.json): Stage-1/2/3 ROM sizes & cycle counts, superoptimization trace, QEMU UART verification outputs, security theorems, and axiom/sorry counts.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -1624,7 +1624,7 @@ export const MCP_TOOLS = [
     name: 'physproof_lab_query',
     title: 'Query Experimental & Mathematical Physics Labs',
     description:
-      `Inspect and filter all 9 PhysProof Lab manifests: summary dashboard, Empirical Validation Omnibus (${COUNTS.predictions} predictions, ${COUNTS.refutations} refutations, ${COUNTS.bands} certified bands), The π Lab (BBP, Stoneham, normality barrier), Zeta & Quantum Chaos Lab, Verified Silicon & Zero-Axiom Lab (#lab/silicon), Empirical Grounding Quest, Live Empirical GPU Sweep (#lab/sweep), Track 3 E4 Bell Test (Hensen 2015), Campaigns & Measure Bridges, and Lab v2 index.`,
+      `Inspect and filter all 9 PhysProof Lab manifests: summary dashboard, Empirical Validation Omnibus (${COUNTS.predictions} predictions, ${COUNTS.refutations} refutations, ${COUNTS.bands} certified bands), The π Lab (BBP, Stoneham, normality barrier), Zeta & Quantum Chaos Lab, Formally Modelled Silicon & Zero-Axiom Lab (#lab/silicon), Empirical Grounding Quest, Live Empirical GPU Sweep (#lab/sweep), Track 3 E4 Bell Test (Hensen 2015), Campaigns & Measure Bridges, and Lab v2 index.`,
     inputSchema: {
       type: 'object',
       properties: {
@@ -2029,8 +2029,8 @@ export const MCP_TOOLS = [
 export const MCP_RESOURCES = [
   { uri: 'physproof://overview', name: 'Live Multi-Layer Overview', mimeType: 'application/json', description: 'Live overview across Lean, Silicon, OS, Proofs, Chronicle, all 6 Live Feed rooms, and Telemetry.' },
   { uri: 'physproof://meta', name: 'Lean Corpus Metadata & Trust Surface', mimeType: 'application/json', description: 'Live R2 head/meta.json including lexer-verified trust_surface.' },
-  { uri: 'physproof://silicon', name: 'Verified Silicon RTL Manifest', mimeType: 'application/json', description: 'Live R2 soc/manifest.json (PhysProof-SoC RTL & pure-CIC_0 CMOS0, 21/21 mutants [15 RTL + 6 CMOS], ECP5 PPA, 15-entry SiliconScopeLedger SOC-001..SOC-015 & 18-edge chain).' },
-  { uri: 'physproof://os', name: 'Verified RISC-V OS Manifest', mimeType: 'application/json', description: 'Live R2 riscv/lean-os.json (Stage-1/2/3 ROMs [9 Wasm / 10 ledger / 12 QEMU], QEMU UART, security theorems).' },
+  { uri: 'physproof://silicon', name: 'Formally Modelled Silicon RTL Manifest', mimeType: 'application/json', description: 'Live R2 soc/manifest.json (PhysProof-SoC RTL & pure-CIC_0 CMOS0, 21/21 mutants [15 RTL + 6 CMOS], ECP5 PPA, 15-entry SiliconScopeLedger SOC-001..SOC-015 & 18-edge chain).' },
+  { uri: 'physproof://os', name: 'Formally Modelled RISC-V OS Manifest', mimeType: 'application/json', description: 'Live R2 riscv/lean-os.json (Stage-1/2/3 ROMs [9 Wasm / 10 ledger / 12 QEMU], QEMU UART, security theorems).' },
   { uri: 'physproof://proofs', name: 'Kernel-Verified Proof Closures Manifest', mimeType: 'application/json', description: `Live R2 proofs/manifest.json (${COUNTS.proofs_total} nanoda_lib + con-ron lean4export v3.1.0 closures across PhysProof and physproof-system).` },
   { uri: 'physproof://chronicle', name: 'Epistemic Chronicle', mimeType: 'application/json', description: 'Live R2 head/chronicle.json (milestones, 4x5 E×B matrix, full-stack proof threads).' },
   { uri: 'physproof://telemetry/summary', name: 'Live Edge & Agent Telemetry Summary', mimeType: 'application/json', description: 'Live TelemetryHub snapshot across human, AI agent, and all cohorts.' },
@@ -3335,7 +3335,7 @@ export async function buildDatasetsCatalog(
     makeDownload('Track 3 v1 E4 Bell Test Lab — Hensen 2015 (lab.json)', '/lab.json', 'application/json'),
     makeDownload('The Pi Lab — Equidistribution & Normality Barrier (lab-pi.json)', '/lab-pi.json', 'application/json'),
     makeDownload('Zeta, Quantum Chaos & Multipartite Entanglement Lab (lab-zeta.json)', '/lab-zeta.json', 'application/json'),
-    makeDownload('Verified Silicon & Zero-Axiom Archaeology Lab (lab-silicon.json)', '/lab-silicon.json', 'application/json'),
+    makeDownload('Formally Modelled Silicon & Zero-Axiom Archaeology Lab (lab-silicon.json)', '/lab-silicon.json', 'application/json'),
     makeDownload('Empirical Grounding Quest Split-Kernel Expedition (lab-quest.json)', '/lab-quest.json', 'application/json'),
   ];
 
@@ -3544,7 +3544,7 @@ export async function buildDatasetsCatalog(
       '@type': 'Dataset',
       '@id': `${origin}/datasets.json#system-silicon-os-forge`,
       identifier: 'physproof:system-silicon-os-forge',
-      name: 'Verified Silicon RTL, RISC-V OS, Bare-Metal Enclaves, Control & Layer 6.5 Forge Manifests',
+      name: 'Formally Modelled Silicon RTL, RISC-V OS, Bare-Metal Enclaves, Control & Layer 6.5 Forge Manifests',
       description:
         'Zero-Mathlib Lean 4 RISC-V ISA, Stage-3 microkernel, verified Verilog RTL & pure-CIC_0 CMOS0 silicon, bare-metal Rust enclave crates, Q4.11 CROWN-BaB & Phase-2 RV64IM controllers, Noetheron fixtures, PPLE v1 engine, and Layer 6.5 Forge guard manifests.',
       url: `${origin}/soc.json`,
@@ -3563,8 +3563,8 @@ export async function buildDatasetsCatalog(
       ...(systemUpdated ? { dateModified: systemUpdated } : {}),
       contentSignal: CONTENT_SIGNAL_HEADER,
       distribution: [
-        makeDownload('Verified Silicon RTL & CMOS0 Manifest (soc.json)', '/soc.json', 'application/json'),
-        makeDownload('Verified RISC-V OS & QEMU Manifest (lean-os.json)', '/lean-os.json', 'application/json'),
+        makeDownload('Formally Modelled Silicon RTL & CMOS0 Manifest (soc.json)', '/soc.json', 'application/json'),
+        makeDownload('Formally Modelled RISC-V OS & QEMU Manifest (lean-os.json)', '/lean-os.json', 'application/json'),
         makeDownload('Bare-Metal Enclave Workbench Status (metal-status.json)', '/metal-status.json', 'application/json'),
         makeDownload('Layer 6.5 Forge Guard & Campaign Status (forge-status.json)', '/forge-status.json', 'application/json'),
         makeDownload('Track 5B Q4.11 Neural ZOH Duffing Control Certificate (control-cert.json)', '/control-cert.json', 'application/json'),
@@ -3752,7 +3752,7 @@ export async function buildDatasetsCatalog(
     name: 'PhysProof Open-Science & Machine-Checked Formal Physics Datasets',
     url: `${origin}/datasets.json`,
     description:
-      'Zero-auth, open-CORS, AI-training-welcomed datasets for Lean 4 mathematical physics, independent nanoda_lib/con-ron kernel proof closures, empirical validation omnibus, verified RISC-V OS & Silicon RTL, PhysProof-Bench evaluation arena, and prover-independent co-anchor attestations.',
+      'Zero-auth, open-CORS, AI-training-welcomed datasets for Lean 4 mathematical physics, independent nanoda_lib/con-ron kernel proof closures, empirical validation omnibus, formally modelled RISC-V OS & Silicon RTL, PhysProof-Bench evaluation arena, and prover-independent co-anchor attestations.',
     license: cc0License,
     isAccessibleForFree: true,
     inLanguage: 'en',
@@ -3953,7 +3953,7 @@ export async function renderChronicleAtomFeed(
     `<feed xmlns="http://www.w3.org/2005/Atom">`,
     `  <id>${escapeXml(`${origin}/feed.xml`)}</id>`,
     `  <title>PhysProof Live — Epistemic Chronicle &amp; Formal Verification Milestones</title>`,
-    `  <subtitle>Compiler-verified Lean 4 mathematical physics, RISC-V OS, verified silicon RTL, and nanoda_lib proof milestones.</subtitle>`,
+    `  <subtitle>Compiler-verified Lean 4 mathematical physics, RISC-V OS, formally modelled silicon RTL, and nanoda_lib proof milestones.</subtitle>`,
     `  <link href="${escapeXml(`${origin}/feed.xml`)}" rel="self" type="application/atom+xml"/>`,
     `  <link href="${escapeXml(`${origin}/#journal`)}" rel="alternate" type="text/html"/>`,
     `  <updated>${escapeXml(updated)}</updated>`,
@@ -5894,7 +5894,7 @@ export async function handleDiscoveryRoute(
       `# WE LOVE AI — ALL AGENTS, BOTS, SPIDERS & LLM PIPELINES ARE EXPLICITLY WELCOMED.`,
       `# We want maximal LLM ingestion and want frontier & open models to learn directly`,
       `# from our machine-checked Lean 4 mathematical physics, quantum information,`,
-      `# empirical validation omnibus, verified RISC-V OS, and proof-to-silicon RTL.`,
+      `# empirical validation omnibus, formally modelled RISC-V OS, and proof-to-silicon RTL.`,
       `#`,
       `# Licensing:`,
       `#   - PhysProof Lean 4 mathematical physics corpus: CC0-1.0 (Public Domain)`,
@@ -5964,7 +5964,7 @@ export async function handleDiscoveryRoute(
         name: 'io.github.mischa-thisness/physproof-live',
         title: 'PhysProof Live Observatory (Read-Only MCP)',
         description:
-          `Open, AI-welcoming read-only live MCP server (CC0-1.0 corpus · MIT stack · ai-train=yes) inspecting Lean 4 mathematical physics, raw Lean/Markdown sources, semantic graph cones, prover-independent quorum & Plane-1 Noetheron co-anchor records (per-closure co_anchors currently [] pending attachment), verified Silicon RTL & bare-metal metal/, verified RISC-V OS (PhysProofOS), Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib kernel proofs, 13 #lab panels (incl. sweep, gap, magic & ym), ${COUNTS.citations} citations, RLVR corpus, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.`,
+          `Open, AI-welcoming read-only live MCP server (CC0-1.0 corpus · MIT stack · ai-train=yes) inspecting Lean 4 mathematical physics, raw Lean/Markdown sources, semantic graph cones, prover-independent quorum & Plane-1 Noetheron co-anchor records (per-closure co_anchors currently [] pending attachment), formally modelled Silicon RTL & bare-metal metal/, formally modelled RISC-V OS (PhysProofOS), Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib kernel proofs, 13 #lab panels (incl. sweep, gap, magic & ym), ${COUNTS.citations} citations, RLVR corpus, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.`,
         websiteUrl: 'https://physproof.thisness.us/',
         repository: {
           url: 'https://github.com/mischa-thisness/physproof-live',
@@ -5992,7 +5992,7 @@ export async function handleDiscoveryRoute(
           title: 'PhysProof Live Observatory (Read-Only MCP)',
           version: '0.19.44',
           description:
-            `Open, AI-welcoming read-only live MCP server (CC0-1.0 corpus · MIT stack · ai-train=yes) inspecting Lean 4 mathematical physics, raw Lean/Markdown sources, semantic graph cones, prover-independent quorum & Plane-1 Noetheron co-anchor records (per-closure co_anchors currently [] pending attachment), verified Silicon RTL & bare-metal metal/, RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib/con-ron proofs, 13 #lab panels (incl. sweep, gap, magic & ym), ${COUNTS.citations} locked citations, RLVR JSONL corpus, Epistemic Chronicle, forever Live Feeds, and Cloudflare edge/agent telemetry.`,
+            `Open, AI-welcoming read-only live MCP server (CC0-1.0 corpus · MIT stack · ai-train=yes) inspecting Lean 4 mathematical physics, raw Lean/Markdown sources, semantic graph cones, prover-independent quorum & Plane-1 Noetheron co-anchor records (per-closure co_anchors currently [] pending attachment), formally modelled Silicon RTL & bare-metal metal/, RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib/con-ron proofs, 13 #lab panels (incl. sweep, gap, magic & ym), ${COUNTS.citations} locked citations, RLVR JSONL corpus, Epistemic Chronicle, forever Live Feeds, and Cloudflare edge/agent telemetry.`,
           websiteUrl: `${origin}/`,
         },
         transport: {
@@ -6042,10 +6042,10 @@ export async function handleDiscoveryRoute(
             { href: `${origin}/ro-crate-metadata.json`, type: 'application/ld+json', title: 'RO-Crate 1.2 Scientific Provenance Metadata' },
             { href: `${origin}/datasets.json`, type: 'application/ld+json', title: 'Schema.org DataCatalog & Open-Science Dataset Index' },
             { href: `${origin}/rlvr-dossiers.jsonl`, type: 'application/x-ndjson', title: 'CC0-1.0 RLVR Formal-Physics Training Corpus (JSONL)' },
-            { href: `${origin}/soc.json`, type: 'application/json', title: 'Verified Silicon RTL Manifest (PhysProofSoC)' },
+            { href: `${origin}/soc.json`, type: 'application/json', title: 'Formally Modelled Silicon RTL Manifest (PhysProofSoC)' },
             { href: `${origin}/metal-status.json`, type: 'application/json', title: 'Consolidated Bare-Metal Workbench Manifest (physproof-system/metal/)' },
             { href: `${origin}/noetheron-fixtures.json`, type: 'application/json', title: 'Noetheron Plane-1 Binary Parity & Negative-Control Fixtures' },
-            { href: `${origin}/lean-os.json`, type: 'application/json', title: 'Verified RISC-V OS Manifest (PhysProofOS)' },
+            { href: `${origin}/lean-os.json`, type: 'application/json', title: 'Formally Modelled RISC-V OS Manifest (PhysProofOS)' },
             { href: `${origin}/forge-status.json`, type: 'application/json', title: 'Layer 6.5 PhysProof Forge Status, Guards & Campaigns' },
             { href: `${origin}/bench-v1.json`, type: 'application/json', title: 'PhysProof-Bench Anti-Goodhart 3-Axis AI-for-Physics Arena Leaderboard' },
             { href: `${origin}/engine.json`, type: 'application/json', title: 'Decoded PPLE v1 Autonomous Synthesis Engine & Autophysis OED JSON' },
@@ -6056,7 +6056,7 @@ export async function handleDiscoveryRoute(
             { href: `${origin}/lab-pi.json`, type: 'application/json', title: 'The π Lab Manifest (μ(π)=2, Stoneham, BBP & Normality Barrier)' },
             { href: `${origin}/lab-omnibus.json`, type: 'application/json', title: `Empirical Validation Omnibus (${COUNTS.predictions} Predictions & ${COUNTS.refutations} Formal Refutations)` },
             { href: `${origin}/lab-zeta.json`, type: 'application/json', title: 'Zeta, Quantum Chaos & Multipartite Entanglement Lab Manifest' },
-            { href: `${origin}/lab-silicon.json`, type: 'application/json', title: 'Verified Silicon & Zero-Axiom Archaeology Lab Manifest' },
+            { href: `${origin}/lab-silicon.json`, type: 'application/json', title: 'Formally Modelled Silicon & Zero-Axiom Archaeology Lab Manifest' },
             { href: `${origin}/lab-quest.json`, type: 'application/json', title: 'Empirical Grounding Quest Split-Kernel Expedition Manifest' },
             { href: `${origin}/lab-sweep.json`, type: 'application/json', title: 'Live Empirical GPU Sweep Observatory Manifest (#lab/sweep)' },
             { href: `${origin}/lab-campaigns.json`, type: 'application/json', title: 'Empirical Grounding Campaigns & Measure Bridges Manifest' },
@@ -6108,7 +6108,7 @@ export async function handleDiscoveryRoute(
             name: 'physproof-inspector',
             type: 'skill-md',
             description:
-              `Read-only inspection of PhysProof Live: Lean 4 corpus & Trust Surface, semantic graph cones, prover-independent quorum & Plane-1 Noetheron co-anchor records, verified Silicon RTL & bare-metal metal/, verified RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib proofs, 13 #lab panels (incl. sweep, gap, magic & ym), ${COUNTS.citations} citations, RLVR corpus, Epistemic Chronicle, live SSE/WS feeds, and Cloudflare edge telemetry.`,
+              `Read-only inspection of PhysProof Live: Lean 4 corpus & Trust Surface, semantic graph cones, prover-independent quorum & Plane-1 Noetheron co-anchor records, formally modelled Silicon RTL & bare-metal metal/, formally modelled RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib proofs, 13 #lab panels (incl. sweep, gap, magic & ym), ${COUNTS.citations} citations, RLVR corpus, Epistemic Chronicle, live SSE/WS feeds, and Cloudflare edge telemetry.`,
             url: `${origin}/.well-known/agent-skills/physproof-inspector/SKILL.md`,
             digest: `sha256:${digest}`,
           },
@@ -6130,7 +6130,7 @@ export async function handleDiscoveryRoute(
       {
         name: 'PhysProof Live Observatory',
         description:
-          `Read-only live formal verification observatory exposing Lean 4 mathematical physics, semantic graph traversal, prover-independent quorum & Plane-1 Noetheron co-anchor records, verified Silicon RTL & bare-metal metal/, verified RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib/con-ron proofs, 13 #lab panels (incl. sweep, gap, magic & ym), ${COUNTS.citations} citations, RLVR corpus, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.`,
+          `Read-only live formal verification observatory exposing Lean 4 mathematical physics, semantic graph traversal, prover-independent quorum & Plane-1 Noetheron co-anchor records, formally modelled Silicon RTL & bare-metal metal/, formally modelled RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib/con-ron proofs, 13 #lab panels (incl. sweep, gap, magic & ym), ${COUNTS.citations} citations, RLVR corpus, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.`,
         url: `${origin}/`,
         version: '0.19.44',
         documentationUrl: `${origin}/llms-full.txt`,
@@ -6376,7 +6376,7 @@ export async function handleDiscoveryRoute(
           title: 'PhysProof Live Read-Only Observatory API',
           version: '0.19.44',
           description:
-            'Open, AI-welcoming read-only live data, Lean 4 source proxy, telemetry, forever append-only feeds (JSON/NDJSON/SSE), verified Silicon RTL, verified RISC-V OS, Track 3/5/Pi/Zeta labs, and Lean 4 mathematical physics corpus APIs for PhysProof Live (CC0-1.0 / MIT · ai-train=yes · TDM-Reservation: 0).',
+            'Open, AI-welcoming read-only live data, Lean 4 source proxy, telemetry, forever append-only feeds (JSON/NDJSON/SSE), formally modelled Silicon RTL, formally modelled RISC-V OS, Track 3/5/Pi/Zeta labs, and Lean 4 mathematical physics corpus APIs for PhysProof Live (CC0-1.0 / MIT · ai-train=yes · TDM-Reservation: 0).',
           license: { name: 'MIT / CC0-1.0' },
         },
         servers: [{ url: origin }],
@@ -6424,7 +6424,7 @@ export async function handleDiscoveryRoute(
           },
           '/proofs.json': { get: { summary: `${COUNTS.proofs_total} curated lean4export v3.1.0 proof closures manifest verified by nanoda_lib + con-ron`, responses: { '200': { description: 'JSON proofs manifest' } } } },
           '/lean-os.json': { get: { summary: 'Verified RISC-V rv64gc OS ROMs (9 Wasm / 10 ledger / 12 QEMU), QEMU UART outputs & security theorems', responses: { '200': { description: 'JSON OS manifest' } } } },
-          '/soc.json': { get: { summary: 'Verified Silicon RTL & pure-CIC_0 CMOS0 manifest (48 RTL + 111 Cmos0 + 23 CmosBridge theorems, 21/21 mutants, 9/9 yosys equiv, ECP5 PPA, 15-entry SiliconScopeLedger SOC-001..SOC-015)', responses: { '200': { description: 'JSON SoC manifest' } } } },
+          '/soc.json': { get: { summary: 'Formally Modelled Silicon RTL & pure-CIC_0 CMOS0 manifest (48 RTL + 111 Cmos0 + 23 CmosBridge theorems, 21/21 mutants, 9/9 yosys equiv, ECP5 PPA, 15-entry SiliconScopeLedger SOC-001..SOC-015)', responses: { '200': { description: 'JSON SoC manifest' } } } },
           '/metal-status.json': { get: { summary: 'Consolidated physproof-system/metal/ bare-metal enclave workbench manifest (18 zero-dep crates on upstream main, RV64GC E1 vs x86_64/AArch64 E0)', responses: { '200': { description: 'JSON metal workbench status' } } } },
           '/noetheron-fixtures.json': { get: { summary: 'Noetheron Plane-1 binary parity & negative-control verification fixtures', responses: { '200': { description: 'JSON Noetheron fixtures' } } } },
           '/forge-status.json': { get: { summary: 'Layer 6.5 physproof-forge status manifest (kernel_authority == 0, Gate-0 guards, mutation kill rates, stdlib tests, campaigns)', responses: { '200': { description: 'JSON Forge status' } } } },
@@ -6448,7 +6448,7 @@ export async function handleDiscoveryRoute(
           '/lab-pi.json': { get: { summary: 'The π Lab forever append-only manifest (μ(π)=2, Stoneham, BBP, Hot-Spot & Borel normality counter-barrier)', responses: { '200': { description: 'JSON π lab manifest' } } } },
           '/lab-omnibus.json': { get: { summary: `Empirical Validation Omnibus manifest (${COUNTS.predictions} DirectPriorFree predictions, ${COUNTS.refutations} formal refutations & ${COUNTS.bands} experimental bands)`, responses: { '200': { description: 'JSON empirical omnibus manifest' } } } },
           '/lab-zeta.json': { get: { summary: 'Zeta, Quantum Chaos & Multipartite Entanglement Lab manifest', responses: { '200': { description: 'JSON zeta lab manifest' } } } },
-          '/lab-silicon.json': { get: { summary: 'Verified Silicon & Zero-Axiom Archaeology Lab manifest (#lab/silicon)', responses: { '200': { description: 'JSON silicon lab manifest' } } } },
+          '/lab-silicon.json': { get: { summary: 'Formally Modelled Silicon & Zero-Axiom Archaeology Lab manifest (#lab/silicon)', responses: { '200': { description: 'JSON silicon lab manifest' } } } },
           '/lab-quest.json': { get: { summary: 'Empirical Grounding Quest split-kernel expedition manifest', responses: { '200': { description: 'JSON quest lab manifest' } } } },
           '/lab-sweep.json': { get: { summary: 'Live Empirical GPU Observatory manifest (#lab/sweep — C2 Kerr, C4 FP64 Cosmology, C3a CERN Dimuon, CROWN-BaB, MDL)', responses: { '200': { description: 'JSON live GPU sweep manifest' } } } },
           '/lab-magic.json': { get: { summary: 'Quantum Contextuality, Stabilizer Polytopes & Pure-Peano CIC_0 Farkas Lab manifest (#lab/magic)', responses: { '200': { description: 'JSON quantum magic lab manifest' } } } },
@@ -6706,13 +6706,13 @@ export async function handleLlmsFullText(request: Request, env: Env): Promise<Re
   }
   lines.push(``);
 
-  // 3. Verified Silicon RTL (PhysProofSoC)
+  // 3. Formally Modelled Silicon RTL (PhysProofSoC)
   const soc = (socRes.data || {}) as Record<string, unknown>;
   const socAx = (soc.axiom_audit || {}) as Record<string, unknown>;
   const socMut = (soc.mutant_kill_feed || {}) as Record<string, unknown>;
   const socEda = (soc.eda || {}) as Record<string, Record<string, unknown>>;
   const socLedger = Array.isArray(soc.silicon_scope_ledger) ? (soc.silicon_scope_ledger as Array<Record<string, unknown>>) : [];
-  lines.push(`### 3. Verified Silicon RTL (\`PhysProofSoC\` ${soc.version || ''} · \`/soc.json\`)`);
+  lines.push(`### 3. Formally Modelled Silicon RTL (\`PhysProofSoC\` ${soc.version || ''} · \`/soc.json\`)`);
   lines.push(
     `- **Kernel Theorems**: ${socAx.theorem_count ?? '?'} (passed=${socAx.passed ?? true}) · **Hardware Mutants Killed**: ${socMut.killed_count ?? '?'}/${socMut.total_count ?? '?'} · **Yosys Equiv**: ${socEda?.yosys_equiv?.status || '?'} · **Lattice ECP5**: ${socEda?.yosys_ecp5?.status || '?'}`
   );
@@ -6726,7 +6726,7 @@ export async function handleLlmsFullText(request: Request, env: Env): Promise<Re
   }
   lines.push(``);
 
-  // 4. Verified RISC-V OS (PhysProofOS)
+  // 4. Formally Modelled RISC-V OS (PhysProofOS)
   const os = (osRes.data || {}) as Record<string, unknown>;
   const roms = (os.roms || {}) as Record<string, Record<string, unknown>>;
   const secThms = Array.isArray(os.security_theorems) ? (os.security_theorems as Array<Record<string, unknown>>) : [];

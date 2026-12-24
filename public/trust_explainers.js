@@ -817,7 +817,7 @@ const KEY_TIPS = new Map([
     'TRUST TERM',
     'pure',
     'Connects Landauer thermal-erasure bounds and vault-gate security down through RTL gates into the pure-CIC₀ SKY130A CMOS0 transistor spine, verified in browser Wasm.',
-    'The end-to-end thread tying physics equations all the way down to verified silicon transistors.'
+    'The thread that ties physics equations to Lean models of the circuits and their transistors.'
   )],
   ['mobile_instant', tip(
     'mobile_instant — Fast Browser Wasm Verification Profile',

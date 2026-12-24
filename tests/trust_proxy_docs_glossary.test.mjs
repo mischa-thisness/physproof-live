@@ -178,7 +178,8 @@ test('Wave 2: Unified 4-repo docs_data.js covers 100% docs/**/*.md, all 4 TRUST.
     const walk = (d) => {
       for (const ent of fs.readdirSync(d, { withFileTypes: true })) {
         const full = path.join(d, ent.name);
-        if (ent.isDirectory()) walk(full);
+        // docs/shared/ holds parts that docs_gate.py copies into other documents.
+        if (ent.isDirectory()) { if (ent.name !== 'shared') walk(full); }
         else if (ent.isFile() && ent.name.endsWith('.md')) {
           const rel = path.relative(dir, full).replace(/\\/g, '/');
           assert.ok(indexedSet.has(`${rid}:${rel}`), `Unindexed doc in docs_data.js: ${rid}:${rel}`);

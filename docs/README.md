@@ -1,6 +1,6 @@
 # PhysProof Live — Executive Council Decisions, Research Dossiers & Live Audits
 
-Public archive of architectural deliberations, bare-metal Wasm/GPU/edge benchmark dossiers, and production performance audits for **`mischa-thisness/physproof-live`** ([physproof.thisness.us](https://physproof.thisness.us/)), built collaboratively by **M-Gemini** (**Mischa** + **Gemini** via Google Antigravity).
+Public archive of architectural deliberations, bare-metal Wasm/GPU/edge benchmark dossiers, and production performance audits for **`mischa-thisness/physproof-live`** ([physproof.thisness.us](https://physproof.thisness.us/)), made by Mischa with AI models ([who does what](../README.md#ai-authorship--provenance)).
 
 All documents in this archive have been scrubbed of local workstation paths, hostnames, visitor session identifiers, and personal metadata.
 

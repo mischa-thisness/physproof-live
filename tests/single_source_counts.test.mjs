@@ -80,6 +80,7 @@ test('Package 4: sync_copy_counts.py --check passes on synced tree and fails if 
       'README.md',
       'AGENTS.md',
       'TRUST.md',
+      'CITATION.cff',
       'public/index.html',
       'public/llms.txt',
       'public/agent-prompt.txt',

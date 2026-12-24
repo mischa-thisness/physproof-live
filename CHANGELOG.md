@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (Rules for the Documents of All Repositories)
+- **A Checker for Documents (`scripts/docs_gate.py`, `docs/docs-gate.json`, `docs/facts.json`, `.github/workflows/docs.yml`, `tests/docs_gate.test.mjs` — 2026-12-24):** it measures each figure with a command and compares it with the prose, wants a graded row in `docs/CLAIMS.md` for strong words such as "verified silicon", compares citations with the registry's record, and finds dead links. It also plants deliberate errors and fails if a check misses one. The other repositories run the same script from here.
+- **One Source for Shared Texts (`docs/shared/`):** the authorship statement, the "Do not claim" list, the repository table and the model policy are written once and copied by `docs_gate.py write`. The authorship statement now names Claude next to Gemini.
+- **Licence Notices (`NOTICE.md`, `public/licenses/`):** the licence texts of `nanoda_lib`, of the Rust crates inside `kernel.wasm` and of both fonts were missing. The site serves them under `/licenses/`.
+- **`SECURITY.md` and `CONTRIBUTING.md`.**
+
+### Changed (What the Site Says About the Hardware)
+- **Models, Not Hardware (`public/`, `src/agent_interop.ts`, `server.json`, `crates/physproof-tips`, `README.md` — 2026-12-24):** the texts called the chip and the operating system "verified", and the layout "manufacturable". The proofs are about Lean models and exact machine words, and nothing has been fabricated. The texts now say so. The next release needs a new version number, because scripts and `tips.wasm` change.
+- **The Headline Table May Move (`scripts/check_lean_hygiene.py`):** PhysProof's README is now one page, so the check looks for the graded ledger in `README.md` and in `docs/ATLAS.md`. One of them has to have it, and every copy has to be right.
+- `robots.txt` no longer says that the MCP server has 10 tools. `CITATION.cff` has a version, which `npm run sync:copy` keeps current.
+
 ### Fixed (Import Use on 29 Module Pages)
 - **Which Imports a Module Uses (`public/data/{env-manifest,dossier-*}.json`, `public/data/{graph,pci-simplex}.bin`, `public/data/rlvr-dossiers.jsonl` — 2026-12-24):** 16 module pages listed every PhysProof import as possibly unused, because the record of what these modules use was never stored. 13 more showed an older record. All 29 now show the record from a Lean export of PhysProof `db864ddc`, and none of these files has changed since. 17 module scores move by at most 0.3 points.
 

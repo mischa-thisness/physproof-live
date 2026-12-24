@@ -2,7 +2,7 @@
 # WE LOVE AI — Open Formal Verification Observatory: All Agents, Bots, Spiders & LLM Training Pipelines Explicitly Welcome!
 # Licensing: PhysProof Lean 4 Mathematical Physics Corpus = CC0-1.0 (Public Domain) | Systems & Observatory = MIT
 # AI Policy: https://physproof.thisness.us/ai.txt | W3C TDMRep (tdm-reservation: 0): https://physproof.thisness.us/.well-known/tdmrep.json
-# Remote MCP (read-only, zero-auth, 10 tools): https://mcp.physproof.thisness.us/ (or https://physproof.thisness.us/mcp)
+# Remote MCP (read-only, zero-auth): https://mcp.physproof.thisness.us/ (or https://physproof.thisness.us/mcp)
 # Markdown Briefing: curl -H "Accept: text/markdown" https://physproof.thisness.us/
 # Complete Single-GET Dossier: https://physproof.thisness.us/llms-full.txt
 # Discovery: /.well-known/api-catalog | /.well-known/mcp/server-card.json | /.well-known/agent-skills/index.json | /llms.txt
