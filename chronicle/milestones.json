@@ -25,6 +25,136 @@
   },
   "milestones": [
     {
+      "id": "forge-falsifier-zero-shortcut-cic0",
+      "short_label": "ForgeFalsifier · 5 CIC_0 Disproofs",
+      "date_utc": "2026-12-24T00:45:00Z",
+      "title": "ForgeFalsifier: 5 Zero-Shortcut Pure-CIC_0 Conjecture Disproofs Across 5 Kernels & ForgeSIM Immune System",
+      "summary": "Shipped Expedition #1 (ForgeFalsifier, physproof-forge@5e08778) and upgraded it to a zero-shortcut binary Pos/BNat 5-kernel conjecture-breaking engine across 3 mathematical domains: Matrix Analysis (Loewner X -> X^2 non-monotonicity), Quantum Information (arbitrary-dimension d=15 Pal-Vertesi I_{3322} > 1/4, full-rank Kirkwood-Dirac Tr(rho E F) = -5/196 < 0, and Werner-Holevo d=3 Renyi-5 minimum output entropy non-multiplicativity 43/10368 > 1/256 with zero spectral theorem), and Symplectic Dynamics (exact Z[2^(1/3)] 4th-order Yoshida instability at h = 31/16 inside (0, 2)). Live Colab U2 GPU hunt (Tesla T4, 0.0786 / 12.0 CU, 0 leaked sessions) plus continued-fraction/LLL/Gaussian-Pythagorean/stereographic snapping compiled 5 universal 0-axiom CIC_0 closures (all < 1 MiB raw, 0 native Nat shortcuts, 0 non-zero natVal literals), verified across all 5 independent checkers (nanoda_lib 0.4.33 Chrome 500 KB stack 44-334 ms, noetheron.wasm 1.6-3.1 ms flags=0x0 + tamper .bdag rc=2, stock Lean v4.37.0 12-364 ms + zero-Mathlib RatFalsifier.lean Q bridge, con-ron --verified 41-206 ms, and con-leche --verified 16-284 ms for a 141/141 triple-checker arena quorum), plus ForgeSIM falsify-before-prove pre-proving immune system hook and 271/271 guard mutants killed (0 survived).",
+      "commits": {
+        "physproof": "8d4618e6",
+        "physproof_system": "81e37c9",
+        "physproof_live": "a7c242d"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.39",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "All 5 pure-CIC_0 disproof closures passed 6-stage fail-closed verification (ndjson_pin --tier zero_axiom, assert_zero_nat_shortcuts with law_checked=[] & nonzero_nat_literals=[], unmodified nanoda_lib 0.4.33 kernel.wasm at Chrome 500 KB stack with proves_target=true & changed_builtins=[], noetheron.wasm rc=0 flags=0x0 + tampered falsifier_loewner_cic0_tamper.bdag rc=2, MM0/MMB v1 + CakeML LPR co-anchors, stock Lean v4.37.0 empty-env 0-axiom C++ kernel + RatFalsifier.lean Q bridge, con-ron --verified, and con-leche --verified), 7/7 constructive tamper mutants killed, 679/679 unit tests PASS, and 271/271 physproof-forge guard mutants killed (0 survived, G0-SPDX deps=[], 0 PII).",
+        "escape_hatches": 0,
+        "print_axioms": "ForgeFalsifier.{LoewnerSquare,I3322HighDim,KirkwoodDirac,Yoshida4Stability,WernerHolevoRenyi5}.disproved: [] (strictly 0 axioms, 0 Quot, 0 opaque, 0 native Nat shortcuts); RatFalsifier.concrete_disproof (4/4 rational disproofs over Lean Init/Std Rat): [Classical.choice, Quot.sound, propext]."
+      },
+      "metrics": {
+        "dual_b3_e3": 5,
+        "b3_edges": 19,
+        "e3_modules": 93,
+        "e3_witnesses": 2701,
+        "whole_headlines": 66,
+        "deep_dossiers": 1883,
+        "live_axioms": 65,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 141
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 5
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "FALSIFIER-AUDIT-01",
+          "title": "FP32 d=3 I_{3322} Illusion Rejected Fail-Closed by Exact Snapping Firewall",
+          "module": "PhysProof.Validation.RootGates",
+          "severity": "critical",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Initial d=3 GPU optimization reported I_{3322} ~ 0.25000104 > 1/4 purely from FP32 rounding; Pal-Vertesi PRA 82 022116 proves staggered real projectors cannot breach 1/4 until d >= 12.",
+          "kernel_fix": "Exact rational snapping rejected the FP32 artifact fail-closed; upgraded I3322QubitCeilingConjecture to arbitrary dimension n and hunted a genuine exact rational d=15 Pythagorean strategy (403221208443/1612531427858 > 1/4)."
+        },
+        {
+          "id": "FALSIFIER-AUDIT-02",
+          "title": "Zero-Shortcut Binary Pos/BNat Eliminated All Native Nat.add/mul/ble/beq Shortcuts",
+          "module": "PhysProof.Validation.RootGates",
+          "severity": "critical",
+          "caught_before_merge": true,
+          "rejected_shortcut": "First-pass closures depended on native Nat.add/Nat.mul/Nat.ble/Nat.beq acceleration hooks checked by kernel_primitives.py.",
+          "kernel_fix": "Ported all 5 disproof theories (falsifier_core.cic0 + falsifier_renyi5.cic0) to pure structural binary Pos/BNat/Z constructors with assert_zero_nat_shortcuts enforcing law_checked=[] and nonzero_nat_literals=[] across every closure."
+        },
+        {
+          "id": "FALSIFIER-AUDIT-03",
+          "title": "Zero-Spectral-Theorem Universal Proof of Werner-Holevo d=3 Renyi-5 Single-Copy Bound",
+          "module": "PhysProof.Validation.RootGates",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Disproving Renyi-5 multiplicativity requires proving the single-copy bound Tr(Phi_3(sigma)^5) <= 1/16 for ALL 3x3 density matrices sigma >= 0 without assuming diagonalizability or Mathlib spectral theorem.",
+          "kernel_fix": "Proved Tr(Phi_3(sigma)^5) <= 1/16 universally over every Lifted.OrdRing via exact Lagrange PSD identities and commutative binomial sandwich decomposition, paired with the exact Bell breach 43/10368 > 1/256."
+        },
+        {
+          "id": "FALSIFIER-AUDIT-04",
+          "title": "Class-C Pre-Proving Suppression Blocked by Fail-Closed ForgeSIM Gate",
+          "module": "PhysProof.Validation.RootGates",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Allowing unverified GPU counterexample candidates to cancel Lean proving attempts would turn numerical noise into false rejections.",
+          "kernel_fix": "Enforced assert_falsify_before_prove_gate in forge/falsifier_sim_hook.py so Lean proving is suppressed strictly on CLASS_A_KERNEL_VERIFIED closures, backed by 2 new guard mutants and ForgeSIM HeldOutLeakageError/TCB firewalls."
+        }
+      ],
+      "links": [
+        {
+          "kind": "verify",
+          "label": "Verify falsifier_loewner_cic0 (Loewner X->X^2)",
+          "target": "falsifier_loewner_cic0"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify falsifier_i3322_cic0 (d=15 I3322 > 1/4)",
+          "target": "falsifier_i3322_cic0"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify falsifier_kirkwood_dirac_cic0 (KD < 0)",
+          "target": "falsifier_kirkwood_dirac_cic0"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify falsifier_yoshida4_cic0 (Z[2^(1/3)] Yoshida-4)",
+          "target": "falsifier_yoshida4_cic0"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify falsifier_werner_holevo_cic0 (Werner-Holevo Renyi-5)",
+          "target": "falsifier_werner_holevo_cic0"
+        },
+        {
+          "kind": "article",
+          "repo": "forge",
+          "label": "ForgeFalsifier 5-Disproof 5-Kernel Receipt",
+          "target": "docs/research/forge_falsifier_receipt.md"
+        }
+      ]
+    },
+    {
       "id": "quantum-magic-wave3-hudson-iff-cic0-rom",
       "short_label": "Magic W3 · Hudson iff & CIC_0 RoM=11/5",
       "date_utc": "2026-12-23T22:55:00Z",

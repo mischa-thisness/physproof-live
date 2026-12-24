@@ -519,6 +519,10 @@ export const DOC_META = Object.freeze({
     date: '2026-12-22', docType: 'receipt', signal: 'Arena · 7/7 Traps · 0 FG', words: 1009,
     summary: 'Expedition #4 Wave-1 receipt for PhysProof-Bench: live Colab U3 stock Lean v4.37.0 duel (Claude Opus 90.26 vs Gemini Neon XHigh 48.93 across 12 X_evolve/X_heldout targets), cross-family blind 3-mode audit, nanoda_lib + noetheron.wasm replay, and 7/7 planted fake-green traps killed.',
   },
+  'forge:docs/research/forge_falsifier_receipt.md': {
+    date: '2026-12-23', docType: 'receipt', signal: '5 Disproofs · 0 Shortcuts · 5 Kernels', words: 1620,
+    summary: 'ForgeFalsifier autonomous GPU conjecture-breaker and pure-CIC_0 counterexample engine: 5 zero-shortcut binary Pos/BNat disproofs across 3 domains (Loewner X->X^2, d=15 Pal-Vertesi I_{3322}>1/4, Kirkwood-Dirac negativity, exact Z[2^(1/3)] Yoshida-4 instability, Werner-Holevo d=3 Renyi-5 43/10368>1/256), 5-kernel quorum (nanoda_lib + noetheron.wasm + stock Lean v4.37.0 + con-ron + con-leche) + RatFalsifier.lean + ForgeSIM pre-proving hook + 271/271 guard mutants.',
+  },
   'forge:docs/research/live_closures_primitive_guard.md': {
     date: '2026-12-22', docType: 'receipt', signal: 'Guard · 126/126', words: 2479,
     summary: 'Table of all 126 published proof files checked for redefined arithmetic (nanoda_lib computes Nat.add and similar functions by name). The guard accepts every file; its first version wrongly rejected 92. Lists SHA-256, axiom count, both verdicts, and times.',
@@ -727,6 +731,7 @@ export const PANEL_DOCS = {
         items: [
           { kind: 'DR', tag: 'DR-20261223-9700', title: 'Reconciling GR & QM (Dec 2026): Semiclassical/Type-II Consensus Core, UV Completion Obstructions, Oppenheim CQ vs. BMV Falsifiers & PhysProof Lean v4.37.0 Architecture', repo: 'physproof', path: 'docs/research/DR-20261223-9700_reconciling_quantum_gravity_physproof_architecture.md' },
           { kind: 'DR', tag: 'DR-20261223-4978', title: 'GUT-PCI End-to-End 4-Repo & Primary-Literature Reconciliation Blueprint (Taxonomy, Simplex, Gate-20 Transitive CC0 Firewall & AF-4/G5 Zero-Fiat Repairs)', repo: 'physproof', path: 'docs/research/DR-20261223-4978_gut_pci_4repo_reconciliation_blueprint.md' },
+          { kind: 'AUDIT', tag: 'FALSIFIER · 5 CIC_0', title: 'ForgeFalsifier Receipt: 5 Zero-Shortcut Pure-CIC_0 Conjecture Disproofs (Loewner, d=15 I3322, Kirkwood-Dirac, Z[2^(1/3)] Yoshida-4, Werner-Holevo Renyi-5), 5-Kernel Quorum & ForgeSIM Hook', repo: 'forge', path: 'docs/research/forge_falsifier_receipt.md' },
           { kind: 'AUDIT', tag: 'LIFTED LOOPS', title: 'Receipt: Kernel-Checked Safety Theorems for Five Closed Loops (4D to 12D), the Redefined-Arithmetic Guard & Corrections to the 2026-12-20 8D/12D Certificates', repo: 'forge', path: 'docs/research/lifted_closed_loop_theorems_receipt.md' },
           { kind: 'AUDIT', tag: 'PRIMITIVE GUARD', title: 'The Primitive Guard on All 126 Published Proof Files: Checked for Redefined Arithmetic, 126/126 Accepted', repo: 'forge', path: 'docs/research/live_closures_primitive_guard.md' },
           { kind: 'AUDIT', tag: 'W3 CRSI · 145', title: 'CRSI + SIM Wave 3 Receipt: Audit Distiller (90 Catches), Real-Corpus Frontier (80 Obligations), SystemSIM-ForgeSIM Bridge, 8/12 Live α-Blind Parity & 29.6 ms nanoda_lib CIC_0 Fast Path', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md' },
@@ -985,6 +990,7 @@ export const PANEL_DOCS = {
       {
         label: 'DEEP RESEARCH & PLAN',
         items: [
+          { kind: 'AUDIT', tag: 'FALSIFIER · 5 CIC_0', title: 'ForgeFalsifier Receipt: 5 Zero-Shortcut Pure-CIC_0 Conjecture Disproofs (Loewner, d=15 I3322, Kirkwood-Dirac, Z[2^(1/3)] Yoshida-4, Werner-Holevo Renyi-5), 5-Kernel Quorum & ForgeSIM Hook', repo: 'forge', path: 'docs/research/forge_falsifier_receipt.md' },
           { kind: 'AUDIT', tag: 'LIFTED LOOPS', title: 'Receipt: Kernel-Checked Safety Theorems for Five Closed Loops (4D to 12D), the Redefined-Arithmetic Guard & Corrections to the 2026-12-20 8D/12D Certificates', repo: 'forge', path: 'docs/research/lifted_closed_loop_theorems_receipt.md' },
           { kind: 'AUDIT', tag: 'LANE 1 · U2', title: 'Lane 1 Receipt: Nonlinear 4D CartPole Q4.11 Polytope CROWN (2,199 Aff4 Leaves) & Verified Metal 242-Insn RV64IM .pcbm', repo: 'forge', path: 'docs/research/lane1_cartpole4d_receipt.md' },
           { kind: 'DR', tag: 'DR-20261217-28F2', title: 'High-DOF Q4.11 Polytope/SDP-CROWN on G4 96GB + RTX 5090 & Verified Metal .pcbm Control Target', repo: 'forge', path: 'docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md' },
@@ -1068,6 +1074,7 @@ export const PANEL_DOCS = {
           { kind: 'AUDIT', tag: 'BENCH · W1', title: 'Expedition #4 Receipt: PhysProof-Bench Anti-Goodhart 3-Axis AI-for-Physics Arena (Claude Opus 90.26 vs Gemini Neon XHigh 48.93, 7/7 Traps Killed)', repo: 'forge', path: 'docs/research/2026-12-22_physproof_bench_arena_receipt.md' },
           { kind: 'DR', tag: 'DR-20261223-C00A', title: '<2,500-SLOC Multi-Kernel PCC Gates & Certified Deterministic Neural Compute', repo: 'system', path: 'docs/research/DR-20261223-C00A_pcc_deterministic_neural_compute.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Implementation Plan: Deterministic Neural Compute & <2,500-SLOC PCC Gate on PhysProof', repo: 'system', path: 'docs/blueprints/2026-12-22_deterministic_neural_compute_implementation_plan.md' },
+          { kind: 'AUDIT', tag: 'FALSIFIER · 5 CIC_0', title: 'ForgeFalsifier Receipt: 5 Zero-Shortcut Pure-CIC_0 Conjecture Disproofs (Loewner, d=15 I3322, Kirkwood-Dirac, Z[2^(1/3)] Yoshida-4, Werner-Holevo Renyi-5), 5-Kernel Quorum & ForgeSIM Hook', repo: 'forge', path: 'docs/research/forge_falsifier_receipt.md' },
           { kind: 'AUDIT', tag: 'LIFTED LOOPS', title: 'Receipt: Kernel-Checked Safety Theorems for Five Closed Loops (4D to 12D), the Redefined-Arithmetic Guard & Corrections to the 2026-12-20 8D/12D Certificates', repo: 'forge', path: 'docs/research/lifted_closed_loop_theorems_receipt.md' },
           { kind: 'AUDIT', tag: 'PRIMITIVE GUARD', title: 'The Primitive Guard on All 126 Published Proof Files: Checked for Redefined Arithmetic, 126/126 Accepted', repo: 'forge', path: 'docs/research/live_closures_primitive_guard.md' },
           { kind: 'AUDIT', tag: 'W3 CRSI · 145', title: 'CRSI + SIM Wave 3 Receipt: Audit Distiller (90 Catches), Real-Corpus Frontier (80 Obligations), SIM Bridge, 8/12 Live α-Blind Parity & 29.6 ms nanoda_lib Fast Path', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md' },
@@ -1127,6 +1134,7 @@ export const PANEL_DOCS = {
           { kind: 'AUDIT', tag: 'BENCH · W2', title: 'PhysProof-Bench Wave 2 Receipt: 47/47 Dual-Kernel CIC_0 Closures (0 propext Leaks), 8 Frontier Obligations & 10/10 Fake-Green Traps Killed', repo: 'forge', path: 'docs/research/2026-12-23_physproof_bench_wave2_receipt.md' },
           { kind: 'AUDIT', tag: 'BENCH · W1', title: 'Expedition #4 Receipt: PhysProof-Bench Anti-Goodhart 3-Axis Arena (Dual-Kernel nanoda_lib + noetheron.wasm, 7/7 Fake-Green Traps Killed)', repo: 'forge', path: 'docs/research/2026-12-22_physproof_bench_arena_receipt.md' },
           { kind: 'AUDIT', tag: 'PRIMITIVE GUARD', title: 'The Primitive Guard on All 126 Published Proof Files: Checked for Redefined Arithmetic, 126/126 Accepted', repo: 'forge', path: 'docs/research/live_closures_primitive_guard.md' },
+          { kind: 'AUDIT', tag: 'FALSIFIER · 5 CIC_0', title: 'ForgeFalsifier Receipt: 5 Zero-Shortcut Pure-CIC_0 Conjecture Disproofs (Loewner, d=15 I3322, Kirkwood-Dirac, Z[2^(1/3)] Yoshida-4, Werner-Holevo Renyi-5), 5-Kernel Quorum & ForgeSIM Hook', repo: 'forge', path: 'docs/research/forge_falsifier_receipt.md' },
           { kind: 'AUDIT', tag: 'LIFTED LOOPS', title: 'Receipt: Kernel-Checked Safety Theorems for Five Closed Loops (4D to 12D), the Redefined-Arithmetic Guard & Corrections to the 2026-12-20 8D/12D Certificates', repo: 'forge', path: 'docs/research/lifted_closed_loop_theorems_receipt.md' },
           { kind: 'AUDIT', tag: 'W3 CRSI · 145', title: 'CRSI + SIM Wave 3 Receipt: 8/12 Live α-Renamed Parity, 29.6 ms nanoda_lib CIC_0 Fast Path & 145/145 Guard Mutants', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md' },
           { kind: 'DR', tag: 'CRSI · SIM v1', title: 'Continual RSI, Problem-Indexed Self-Improvement Memory (arXiv:2611.18856v2) & Constitutional Neon Model-Floor Enforcement', repo: 'physproof', path: 'docs/research/2026-12-21_arxiv_2611_18856_crsi_sim_physproof_synthesis.md' },
@@ -1171,6 +1179,7 @@ export const PANEL_DOCS = {
       {
         label: 'RECENT CAMPAIGN RECEIPTS',
         items: [
+          { kind: 'AUDIT', tag: 'FALSIFIER · 5 CIC_0', title: 'ForgeFalsifier Receipt: 5 Zero-Shortcut Pure-CIC_0 Conjecture Disproofs (Loewner, d=15 I3322, Kirkwood-Dirac, Z[2^(1/3)] Yoshida-4, Werner-Holevo Renyi-5), 5-Kernel Quorum & ForgeSIM Hook', repo: 'forge', path: 'docs/research/forge_falsifier_receipt.md' },
           { kind: 'AUDIT', tag: 'LIFTED LOOPS', title: 'Receipt: Kernel-Checked Safety Theorems for Five Closed Loops (4D to 12D), the Redefined-Arithmetic Guard & Corrections to the 2026-12-20 8D/12D Certificates', repo: 'forge', path: 'docs/research/lifted_closed_loop_theorems_receipt.md' },
           { kind: 'AUDIT', tag: 'PRIMITIVE GUARD', title: 'The Primitive Guard on All 126 Published Proof Files: Checked for Redefined Arithmetic, 126/126 Accepted', repo: 'forge', path: 'docs/research/live_closures_primitive_guard.md' },
           { kind: 'AUDIT', tag: 'W3 CRSI · 145', title: 'CRSI + SIM Wave 3 Receipt: Audit Distiller (90 Catches), Frontier Burndown, SIM Bridge, 8/12 α-Blind & 29.6 ms nanoda_lib Fast Path', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md' },

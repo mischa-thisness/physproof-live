@@ -79,7 +79,7 @@ test('noetheron_ui.js enforces strict CSP (0 innerHTML, 0 .style.) and lazy wiri
   const { summarizeManifest } = await import('file:///' + uiPath.replace(/\\/g, '/'));
   const manifestDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'epistemic_manifest.json'), 'utf8'));
   const sum = summarizeManifest(manifestDoc);
-  assert.equal(sum.nanodaPass, 136);
+  assert.equal(sum.nanodaPass, 141);
   assert.equal(sum.mm0Count, 17);
   assert.equal(sum.cakeCount, 8);
   assert.equal(sum.ethosCount, 12);

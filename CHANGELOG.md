@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (`v0.19.39` — ForgeFalsifier: 5 Zero-Shortcut Pure-`CIC_0` Disproof Closures, `141/141` 5-Kernel Quorum & `#journal` Milestone)
+- **New Asset Version (`package.json`, `server.json`, `src/worker.ts`, `src/agent_interop.ts` — 2026-12-23):** Bumped `ASSET_REV` `0.19.38 → 0.19.39` (`/__edge_root_v172 → /__edge_root_v173`) so returning visitors load updated `counts_generated.js`, `docs_data.js`, and `tips.wasm` together.
+- **5 Zero-Shortcut Pure-`CIC_0` Conjecture Disproof Closures (`136 → 141`, `95` `PhysProof` + `46` `system`, `70` zero-axiom), Tamper `.bdag`, Receipt Index & Signed `#journal` Milestone (`public/data/{falsifier_*_cic0.*,proofs.json,epistemic_manifest.json,chronicle.json}`, `public/docs_data.js`, `chronicle/milestones.json`, `tests/forge_falsifier.test.mjs` — 2026-12-23):**
+  - Registered `falsifier_loewner_cic0` (`563,832 B` raw, `232` decls), `falsifier_i3322_cic0` (`993,604 B` raw, `274` decls, `d = 15` Pál–Vértesi), `falsifier_kirkwood_dirac_cic0` (`614,254 B` raw, `232` decls), `falsifier_yoshida4_cic0` (`952,838 B` raw, `204` decls, exact $\mathbb{Z}[2^{1/3}]$), and `falsifier_werner_holevo_cic0` (`1,017,686 B` raw, `334` decls, Werner–Holevo `d = 3` Rényi-5 `43/10368 > 1/256`, zero spectral theorem), all using zero-shortcut binary `Pos`/`BNat`/`Z` constructors (`0` axioms, `0` Quot, `0` opaque, `changed_builtins = []`, `proves_target = true` under Chrome's 500 KB worker stack), independently verified across all 5 checkers (`nanoda_lib 0.4.33` `44–334 ms`, `noetheron.wasm` `1.6–3.1 ms` `flags = 0x0` + deterministic `falsifier_loewner_cic0_tamper.bdag` `rc = 2`, stock `Lean v4.37.0` `12–364 ms` + `RatFalsifier.lean`, `con-ron --verified` `41–206 ms`, and `con-leche --verified` `16–284 ms` for a `141/141` triple-checker arena quorum).
+  - Indexed `forge:docs/research/forge_falsifier_receipt.md` in `public/docs_data.js` (`138` indexed docs), recorded signed `#journal` milestone `forge-falsifier-zero-shortcut-cic0` (`4` pre-merge audit catches), added `tests/forge_falsifier.test.mjs`, and synced copy/counts via `npm run sync:copy`.
+
 ### Changed (`v0.19.38` — Module Pages Say What ProbeDegenerate Found)
 - **New Asset Version (`package.json`, `src/worker.ts`, `src/agent_interop.ts` — 2026-12-23):** `ASSET_REV` is `0.19.38` (`/__edge_root_v172`), so returning visitors load the changed `dossier_ui.js` and `tips.wasm` at once.
 
