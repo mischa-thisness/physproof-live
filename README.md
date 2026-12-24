@@ -206,7 +206,7 @@ npm run sync:copy       # Auto-sync & verify proof counts, MCP tools & tooltip p
 npm run verify          # Full gate: build:wasm + tsc --noEmit + 200+ unit tests + 20-gate dossiers (incl. Gate 15) + zero-PII privacy_scan.py
 npm run dev             # Local Cloudflare Worker + Durable Objects + Static Assets server
 npm run check:proofs    # Runs nanoda_lib, con-ron and con-leche on proof files that have no result yet, see public/data/proof-checks.json
-npm run check:predeploy # What every deploy checks first: changed scripts, styles and Wasm files need a new version number
+npm run check:predeploy # What every deploy checks first: is this GitHub's newest main, and do changed scripts, styles and Wasm files have a new version number?
 npm run deploy          # Deploy Worker + Static Assets to https://physproof.thisness.us/
 ```
 

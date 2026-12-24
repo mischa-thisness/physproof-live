@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (A Deploy Needs GitHub's Newest `main`)
+- **The Check Before a Deploy Also Compares With GitHub (`scripts/predeploy_check.mjs`, `tests/predeploy_check.test.mjs`, `AGENTS.md`, `README.md` — 2026-12-24):**
+  - On 2026-12-24, `v0.19.40` to `v0.19.42` went live from commits that were not on GitHub. Nobody could look them up there, and GitHub had not checked them. `v0.19.42` also lacked a fix of the Worker that had reached GitHub shortly before. The check let it through, because it only compared with the live site.
+  - Now a deploy stops if the folder lacks a commit that is on GitHub's `main`, because the site would go online without it. It also stops if the folder has a commit that is not there. The message names the commits.
+  - Uncommitted changes in `public/`, `src/` or `wrangler.jsonc` stop it as well, because `wrangler` uploads the folder and not the commit. Changes anywhere else do not matter.
+  - The check asks the public address of the repository, so it needs no login, and it does not matter how the remotes are named. It changes no file and no branch. If GitHub can't be reached or does not answer, the deploy stops with the reason.
+  - `DEPLOY_ANYWAY=1` still goes on regardless, now also meant for dry runs. `wrangler dev`, `wrangler types` and `wrangler versions upload` are not affected. Whether GitHub's check is green still has to be looked up, and `AGENTS.md` now says so.
+
 ## [0.19.43] - 2026-12-24
 
 ### Changed
