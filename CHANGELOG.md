@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed (Import Use on 16 Module Pages)
+- **Which Imports a Module Uses (`public/data/{env-manifest,dossier-*}.json`, `public/data/{graph,pci-simplex}.bin`, `public/data/rlvr-dossiers.jsonl` — 2026-12-24):** 16 module pages listed every PhysProof import as possibly unused, because the record of what these modules use was never stored. They now show Lean's record from the export of PhysProof `db864ddc`. The 16 files have not changed since. 11 module scores move by at most 0.3 points.
+
 ### Fixed (Journal: A Missing Commit and Old Axiom Totals)
 - **Journal (`chronicle/milestones.json`, `public/data/chronicle.json`, `public/data/history.json` — 2026-12-24):** four entries of 23 and 24 December linked to `physproof-system` commit `81e37c9`, which is not on GitHub. They now link to `687cbd4`, the commit with the same title on `main`. The open-work card about the axioms still gave the figures from before the last six axioms were retired. It now says 61 live and 62 retired, as in `PhysProof` `4607d544`.
 - **Forge Figures (`public/data/forge-status.json` — 2026-12-24):** measured again on `physproof-forge` `6b38a03`: 275 of 275 guard mutants killed, 683 tests, 61 live axioms. The file before was from 22 December. Visitors see the new figures once the file is also in the site's storage.
