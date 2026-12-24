@@ -1,4 +1,5 @@
 // Runs the real Worker in Node: the same routes and upload checks as the live site, with its storage in memory.
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
 import { registerHooks } from 'node:module';
@@ -7,6 +8,7 @@ import { buffer } from 'node:stream/consumers';
 
 const PUBLIC = path.resolve(import.meta.dirname, '..', '..', 'public');
 export const SYNC_TOKEN = 'token-for-tests';
+const md5 = (content) => createHash('md5').update(Buffer.from(content)).digest('hex');
 
 // Wrangler resolves these imports when it bundles the Worker: Cloudflare's own module, paths without `.ts`, and Wasm files.
 registerHooks({
@@ -28,8 +30,17 @@ export async function serveSite(t, storage, secrets = {}) {
     SYNC_TOKEN,
     ...secrets,
     CORPUS_R2: {
-      get: async (key) => (storage.has(key) ? Object.assign(new Response(storage.get(key)), { httpEtag: '"test"' }) : null),
-      put: async (key, content) => { storage.set(key, content); },
+      async get(key, { range } = {}) {
+        if (!storage.has(key)) return null;
+        const content = Buffer.from(storage.get(key));
+        const etag = md5(content);
+        return Object.assign(new Response(range ? content.subarray(-range.suffix) : content), { size: content.length, etag, httpEtag: `"${etag}"` });
+      },
+      async put(key, content, { onlyIf } = {}) {
+        if (onlyIf?.etagMatches && !(storage.has(key) && md5(storage.get(key)) === onlyIf.etagMatches)) return null;
+        storage.set(key, content);
+        return { key };
+      },
     },
     ASSETS: {
       fetch: async (request) => {
@@ -46,7 +57,9 @@ export async function serveSite(t, storage, secrets = {}) {
   const server = http.createServer(async (req, res) => {
     const body = req.method === 'GET' ? undefined : await buffer(req);
     const request = new Request(`http://${req.headers.host}${req.url}`, { method: req.method, headers: req.headers, body });
-    const response = await worker.fetch(request, env, { waitUntil() {}, passThroughOnException() {} });
+    // Cloudflare also answers with status 500 if the Worker throws.
+    const response = await worker.fetch(request, env, { waitUntil() {}, passThroughOnException() {} })
+      .catch((err) => new Response(err.stack, { status: 500 }));
     res.writeHead(response.status, Object.fromEntries(response.headers));
     res.end(Buffer.from(await response.arrayBuffer()));
   });

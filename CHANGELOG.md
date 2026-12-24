@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed (`/proofs.json` Has the Sizes of the Files Online)
+- **The Worker Takes Both Sizes From the Stored Files (`src/worker.ts`, `AGENTS.md`, `README.md` — 2026-12-23):**
+  - `44` of the `141` proofs had a wrong packed size in the list, and `35` of them a wrong unpacked size as well. `#verify` showed these numbers, and `/datasets.json` added them up to `417 MB` instead of `407 MB`.
+  - The cause: `physproof-system` publishes new versions of its files by itself, together with a list that has their sizes. After that, every release of this site uploaded its own copy of the list, with the old ones.
+  - Now it does not matter who uploads what, or in which order. With every list and every proof file, the Worker reads the sizes from the stored files. A gzip file ends with its unpacked size, so it only needs the last four bytes of each.
+  - Uploads at the same time do not undo each other. If the list has changed in the meantime, the Worker starts again with the new one.
+  - The answer to an uploaded list says how many proofs had outdated sizes in it (`corrected_sizes`). JSON without a list of proofs is refused.
+  - When a proof file is replaced by one of another size, `/proofs.json` now changes too. So the check every six hours notices it and brings the certificate up to date.
+- **The List in This Repository (`public/data/proofs.json`, `public/data/epistemic_manifest.json` — 2026-12-23):** has the sizes of the files online again, and the certificate has its new hash.
+- **Tests (`tests/proof_files.test.mjs`, `tests/helpers/worker.mjs` — 2026-12-23):**
+  - A release with this repository's list goes through the real Worker while the files online have other sizes. Afterwards both sizes of every proof have to match the file that the site serves. The same holds for newer files without a list, and for uploads at the same time.
+  - The stand-in for the storage can now read a part of a file and write on a condition, as the real one does. If the Worker throws an error, a test gets status `500` instead of waiting forever.
+
 ### Changed (The Certificate Counts Only Checked Versions)
 - **A Replaced Proof File No Longer Counts as Checked (`scripts/check_proofs.mjs`, `public/data/proof-checks.json`, `scripts/extract_physproof.py`, `.github/workflows/ci.yml`, `src/worker.ts` — 2026-12-23):**
   - The certificate had three typed-in counts. If a proof file was replaced, they stayed the same, although `con-ron` and `con-leche` had never seen the new version. On 2026-12-23 this was true of `33` files, until a run by hand showed that both accept the new versions too.

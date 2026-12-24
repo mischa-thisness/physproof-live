@@ -731,7 +731,7 @@
       "decl": "PhysProofSoC.Cmos0.cmos0_vault_gate_blocks_non_mmode",
       "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 quots, 0 opaques) 64-bit CMOS transistor-level lowering of SOC-001 pp_vault_gate: non-M mode drives CE=WE=zeroize=0 and all 64 read-data wires to Low0 across the SKY130 4-valued switch lattice (77 decls, 23.3 KiB gz, 22.9 ms Wasm — 67x smaller than BitVec).",
       "url": "/proof-cmos0_vault_gate.ndjson.gz",
-      "gz_bytes": 23818,
+      "gz_bytes": 23815,
       "raw_bytes": 150928,
       "zero_axioms": true,
       "wasm_profile": "mobile_instant"
@@ -743,7 +743,7 @@
       "decl": "PhysProofSoC.Cmos0.cmos0_pmp_lock_byte_immutable",
       "summary": "Tier-0 Pure CIC_0 (0/0/0) 8-bit dual-phase master-slave CMOS DFF lowering of SOC-002 pp_pmp_lock_byte: locked PMP configuration byte remains immutable under non-overlapping SKY130 clock timing (95 decls, 28.5 KiB gz, 26.7 ms Wasm).",
       "url": "/proof-cmos0_pmp_lock_byte.ndjson.gz",
-      "gz_bytes": 29234,
+      "gz_bytes": 29231,
       "raw_bytes": 184911,
       "zero_axioms": true,
       "wasm_profile": "mobile_instant"
@@ -755,7 +755,7 @@
       "decl": "PhysProofSoC.Cmos0.buridan_metastable_no_go",
       "summary": "Tier-0 Pure CIC_0 (0/0/0) constructive Buridan Metastability No-Go Theorem: arbitrary-depth finite acyclic CMOS GateNets (INV/NAND2/NOR2/MUX2) fed forbidden-band MetaX inputs can never forge deterministic Low0 or High1 (68 decls, 23.5 KiB gz, 24.6 ms Wasm).",
       "url": "/proof-cmos0_buridan_no_go.ndjson.gz",
-      "gz_bytes": 24096,
+      "gz_bytes": 24094,
       "raw_bytes": 154527,
       "zero_axioms": true,
       "wasm_profile": "mobile_instant"
@@ -767,7 +767,7 @@
       "decl": "PhysProofSoC.CmosMutants0.all_six_cmos_mutants_killed",
       "summary": "Tier-0 Pure CIC_0 (0/0/0) refutation of all 6/6 mandatory CMOS hardware mutants: C1 NMOS/PMOS terminal-relative rail-death cascade (k=2 forbidden, k=3 inverted), C2 missing pull-up High-Z, C3 crowbar ShortConflict, C4 perturbed RawVoltSpec collapsed-margin band failure, C5 Buridan metastable forgery, and C6 dual-phase DFF overlap contention + setup/hold violations (300 decls, 95.5 KiB gz, 54.0 ms Wasm).",
       "url": "/proof-cmos0_all_six_mutants.ndjson.gz",
-      "gz_bytes": 97828,
+      "gz_bytes": 97826,
       "raw_bytes": 612499,
       "zero_axioms": true,
       "wasm_profile": "mobile_instant"
@@ -779,7 +779,7 @@
       "decl": "PhysProofSoC.CmosMutants0.soc014_cmos0_headline_bundle",
       "summary": "Tier-0 Pure CIC_0 (0/0/0) unified SOC-014 Silicon Spine bundle uniting L0 SKY130 mV static discipline -> L0.5 4-valued switch soundness -> Buridan No-Go -> 64-bit SOC-001 vault gate -> SOC-002 master-slave DFF -> SKY130 >500,000x Landauer floor -> 6/6 killed hardware mutants (355 decls, 117.5 KiB gz, 69.5 ms Wasm).",
       "url": "/proof-cmos0_soc014_bundle.ndjson.gz",
-      "gz_bytes": 120364,
+      "gz_bytes": 120361,
       "raw_bytes": 756355,
       "zero_axioms": true,
       "wasm_profile": "mobile_instant"
@@ -791,7 +791,7 @@
       "decl": "PhysProofSoC.Cmos0.cmos0_landauer_slice_sky130_300k",
       "summary": "Tier-0 Pure CIC_0 (0/0/0) thermodynamic switching-floor coupling of SOC-004 LandauerTile to SKY130 1.8 V 1 fF CMOS toggles: every erased bit dissipates > 500,000 x k_B T ln 2 at 300 K (174 decls, 44.2 KiB gz, 43.2 ms Wasm).",
       "url": "/proof-cmos0_landauer_sky130.ndjson.gz",
-      "gz_bytes": 45241,
+      "gz_bytes": 45238,
       "raw_bytes": 288440,
       "zero_axioms": true,
       "wasm_profile": "mobile_instant"
@@ -803,8 +803,8 @@
       "decl": "PhysProofOS.Stage3Sv39Ipc.stage3_superopt_boots_ok",
       "summary": "193-insn superopt Stage-3 RV64GC ROM: live 3-level Sv39 (23 walks, ASID 1->2), 7-entry locked PMP, RV64M F_{2^61-1} Wegman-Carter IPC MAC + 1-bit tamper reject + Page Fault (mcause=13) + Vault PMP trap (mcause=5) -> IPC_MAC_REJ_MMU_OK.",
       "url": "/proof-leanos_stage3_sv39_opt.ndjson.gz",
-      "gz_bytes": 3388994,
-      "raw_bytes": 21904923
+      "gz_bytes": 3122804,
+      "raw_bytes": 20057538
     },
     {
       "key": "leanos_stage3_vault_pmp",
@@ -813,8 +813,8 @@
       "decl": "PhysProofOS.Stage3Sv39Ipc.stage3_booted_pmp_blocks_adversarial_vault_pte",
       "summary": "Stage-3 Defense-in-Depth: even with a live adversarial Domain-B Sv39 PTE mapping VA 0x1000 -> PA 0x8000_1000, hardware-locked PMP1 blocks Vault exfiltration (mcause=5) while cross-domain VA 0x3000 traps Sv39 (mcause=13).",
       "url": "/proof-leanos_stage3_vault_pmp.ndjson.gz",
-      "gz_bytes": 3586376,
-      "raw_bytes": 23174846
+      "gz_bytes": 3200098,
+      "raw_bytes": 20591760
     },
     {
       "key": "leanos_p61_rv64_mac",
@@ -823,8 +823,8 @@
       "decl": "PhysProofOS.P61Rv64Mac.wcMac61Routine_universal_unique_key",
       "summary": "Constant-time branchless RV64M F_{2^61-1} Wegman-Carter MAC (21 insns / 84 B): exact 1/(2^61-1) forgery bound & unconditional 1-bit tamper rejection lifted directly onto bare-metal RV64GC machine words.",
       "url": "/proof-leanos_p61_rv64_mac.ndjson.gz",
-      "gz_bytes": 3007258,
-      "raw_bytes": 19695053
+      "gz_bytes": 2055892,
+      "raw_bytes": 13153281
     },
     {
       "key": "leanos_rustc_validation",
@@ -833,8 +833,8 @@
       "decl": "PhysProofOS.RustcValidation.rustc_stage1_contract_end_to_end",
       "summary": "Closing the TCB: 10/10 real rustc 1.100.0 (riscv64gc-unknown-none-elf) compiled firmware functions (90 insns / 360 B, 0 relocs) universally translation-validated in Lean 4.",
       "url": "/proof-leanos_rustc_validation.ndjson.gz",
-      "gz_bytes": 2902817,
-      "raw_bytes": 19075539
+      "gz_bytes": 2205041,
+      "raw_bytes": 14229130
     },
     {
       "key": "leanos_rustc_crypto",
@@ -843,8 +843,8 @@
       "decl": "PhysProofOS.RustcCryptoValidation.rustc_crypto_bundle_valid",
       "summary": "Closing the Crypto Compiler TCB: live rustc 1.100.0 RV64GC rv64_vault_otp_seal_byte (2 insns) + rv64_wc_mac_block (48 insns, 0 branches/div/mem) universally translation-validated against PhysProofISA.ItsCrypto.",
       "url": "/proof-leanos_rustc_crypto.ndjson.gz",
-      "gz_bytes": 2735934,
-      "raw_bytes": 18039993
+      "gz_bytes": 2026872,
+      "raw_bytes": 13000343
     },
     {
       "key": "leanos_const_time",
@@ -853,8 +853,8 @@
       "decl": "PhysProofISA.ConstTime.checkBlockCt_trace_sound",
       "summary": "Architectural constant-time taint verifier hoisted to PhysProofISA.ConstTime over Stage3Isa: secret-independent control flow, memory addresses, div/rem operands, and indirect jumps across straight-line blocks, leaf functions, and public-bound loops.",
       "url": "/proof-leanos_const_time.ndjson.gz",
-      "gz_bytes": 2426166,
-      "raw_bytes": 15989115
+      "gz_bytes": 2027729,
+      "raw_bytes": 13292976
     },
     {
       "key": "leanos_superopt_equiv",
@@ -863,8 +863,8 @@
       "decl": "PhysProofOS.SuperoptEquiv.superopt_ct_headline_bundle",
       "summary": "Universal C-ABI frame-preserving RV64GC superopt & CT bundle: 12->6 branchless Sv39 PTE leaf (-50% size, CT upgrade over rustc 1.100.0), callee-saved/memory-invariance proofs, CT certification of OTP/wc_mac_block/Horner loop, and 6/6 kernel-rejected mutants.",
       "url": "/proof-leanos_superopt_equiv.ndjson.gz",
-      "gz_bytes": 3155620,
-      "raw_bytes": 20871887
+      "gz_bytes": 2599681,
+      "raw_bytes": 17113052
     },
     {
       "key": "leanos_superopt_certs",
@@ -873,8 +873,8 @@
       "decl": "PhysProofOS.SuperoptCerts.superopt_certs_headline_bundle",
       "summary": "Offline template-guided RV64I superoptimizer pure-Lean 4 certificates: 4 synthesized branchless CT kernels (encode_pmp_napot_4k 6->5, syscall_authorized 12->5, syscall_required_cap 9->7, stage1_pmpcfg0_is_wx_locked 25->12; 64->35 total, -45.3%) under LeafFuncEquiv + static checkBlockCtOk + 3 kernel-killed mutants (full dynamic LeafFuncAbiCtEquiv CI-gated).",
       "url": "/proof-leanos_superopt_certs.ndjson.gz",
-      "gz_bytes": 3793335,
-      "raw_bytes": 24929224
+      "gz_bytes": 3077923,
+      "raw_bytes": 20009149
     },
     {
       "key": "leanos_superopt_rom_splice",
@@ -883,8 +883,8 @@
       "decl": "PhysProofOS.SuperoptRomSplice.superopt_rom_splice_headline_bundle",
       "summary": "Compositional 5-kernel superopt ROM splicing under locked STAGE1_PMPCFG0=0x9B9D1818: replaces live rustc 1.100.0 kernels with branchless CT superopt kernels (138->109 insns -21.0%, 164->129 cyc -21.3%) with identical SPLICE_OK UART & PMP observables.",
       "url": "/proof-leanos_superopt_rom_splice.ndjson.gz",
-      "gz_bytes": 3058501,
-      "raw_bytes": 19919079
+      "gz_bytes": 2851853,
+      "raw_bytes": 18526818
     },
     {
       "key": "leanos_superopt_crypto_certs",
@@ -893,8 +893,8 @@
       "decl": "PhysProofOS.SuperoptCryptoCerts.superopt_crypto_certs_headline_bundle",
       "summary": "Offline CEGIS RV64IM crypto/field/CT superoptimizer pure-Lean 4 certificates: 7 branchless CT kernels (wc_mac_block_p61 48->18 -62.5%, p61_mul 17->13, p61_mod_reduce 10->9, p61_add_mod 8->7, ct_select64 7->6, ct_eq64 5->3, ct_is_zero64 5->2; 100->58 total, -42.0%, zero solver trust) + 4 kernel-killed mutants.",
       "url": "/proof-leanos_superopt_crypto_certs.ndjson.gz",
-      "gz_bytes": 3281951,
-      "raw_bytes": 21423073
+      "gz_bytes": 2244271,
+      "raw_bytes": 14598983
     },
     {
       "key": "leanos_microkernel_opt",
@@ -903,8 +903,8 @@
       "decl": "PhysProofOS.Microkernel.microkernel_superopt_boots_ok",
       "summary": "72-insn superopt RV64GC ECALL microkernel ROM: SYS_OTP_SEAL + zeroize + 3x SYS_UART_PUTC + 5/5 scrubs + Vault trap -> SYS_OK.",
       "url": "/proof-leanos_microkernel_opt.ndjson.gz",
-      "gz_bytes": 1042545,
-      "raw_bytes": 6713581
+      "gz_bytes": 1003104,
+      "raw_bytes": 6460517
     },
     {
       "key": "leanos_roundtrip_ni",
@@ -913,8 +913,8 @@
       "decl": "PhysProofOS.Microkernel.roundtrip_ecall_noninterference",
       "summary": "P=NP-invariant round-trip U -> ecall -> M -> mret -> U information-theoretic noninterference over arbitrary U-mode programs.",
       "url": "/proof-leanos_roundtrip_ni.ndjson.gz",
-      "gz_bytes": 2390433,
-      "raw_bytes": 15353330
+      "gz_bytes": 2600713,
+      "raw_bytes": 16690534
     },
     {
       "key": "leanos_sv39_pmp",
@@ -923,8 +923,8 @@
       "decl": "PhysProofOS.SecurityProof.sv39_vault_unmapped_pmp_layered",
       "summary": "Defense-in-depth: hardware-locked PMP blocks Secret Vault & M-ROM even under arbitrary adversarial S-mode Sv39 page tables.",
       "url": "/proof-leanos_sv39_pmp.ndjson.gz",
-      "gz_bytes": 1487080,
-      "raw_bytes": 9364004
+      "gz_bytes": 1078369,
+      "raw_bytes": 6754911
     },
     {
       "key": "leanos_wc_poly_bound",
@@ -933,8 +933,8 @@
       "decl": "PhysProofISA.ItsCrypto.wcPolyMac61_forgery_keys_le",
       "summary": "Multi-block Wegman-Carter polynomial MAC forgery bound over prime field F_{2^61-1} (<= d/(2^61-1) unconditionally).",
       "url": "/proof-leanos_wc_poly_bound.ndjson.gz",
-      "gz_bytes": 1493741,
-      "raw_bytes": 9385621
+      "gz_bytes": 1299871,
+      "raw_bytes": 8167276
     },
     {
       "key": "leanos_p61_prime",
@@ -943,8 +943,8 @@
       "decl": "PhysProofISA.ItsCrypto.p61_prime",
       "summary": "Self-contained zero-Mathlib kernel Pocklington primality certificate for Mersenne prime P61 = 2^61 - 1.",
       "url": "/proof-leanos_p61_prime.ndjson.gz",
-      "gz_bytes": 1132285,
-      "raw_bytes": 7081952
+      "gz_bytes": 473065,
+      "raw_bytes": 2962933
     },
     {
       "key": "leanos_wc_mac61",
@@ -953,8 +953,8 @@
       "decl": "PhysProofISA.ItsCrypto.wcMac61_universal_unique_key",
       "summary": "Wegman-Carter strongly universal_2 unique-key theorem over F_{2^61-1} (exact 1/(2^61-1) forgery bound).",
       "url": "/proof-leanos_wc_mac61.ndjson.gz",
-      "gz_bytes": 1252522,
-      "raw_bytes": 7825628
+      "gz_bytes": 1058851,
+      "raw_bytes": 6612696
     },
     {
       "key": "leanos_noninterference",
@@ -963,8 +963,8 @@
       "decl": "PhysProofOS.SecurityProof.umode_secret_noninterference",
       "summary": "P=NP & P=BQP invariant hardware-enforced noninterference across arbitrary U-mode programs and step counts.",
       "url": "/proof-leanos_noninterference.ndjson.gz",
-      "gz_bytes": 2350983,
-      "raw_bytes": 15109171
+      "gz_bytes": 2258025,
+      "raw_bytes": 14510949
     },
     {
       "key": "leanos_isolation_opt",
@@ -973,8 +973,8 @@
       "decl": "PhysProofOS.BootProof.isolation_superopt_traps_and_boots_ok",
       "summary": "44-insn superopt Stage-1 locked-PMP ROM (-24.1% size, -23.7% cyc) trapping U-mode vault exfiltration -> PMP_OK.",
       "url": "/proof-leanos_isolation_opt.ndjson.gz",
-      "gz_bytes": 850897,
-      "raw_bytes": 5487060
+      "gz_bytes": 780234,
+      "raw_bytes": 5037998
     },
     {
       "key": "soc_vault_gate",
@@ -983,8 +983,8 @@
       "decl": "PhysProofSoC.RtlIr.ir_vault_gate_blocks_non_mmode",
       "summary": "Hardware Vault Gate AST: CE, WE, rdata_bus, and zeroize strobe are identically 0 in non-M mode.",
       "url": "/proof-soc_vault_gate.ndjson.gz",
-      "gz_bytes": 1614396,
-      "raw_bytes": 10258346
+      "gz_bytes": 1627096,
+      "raw_bytes": 10344369
     },
     {
       "key": "soc_pmp_lock",
@@ -993,8 +993,8 @@
       "decl": "PhysProofSoC.RtlIr.ir_pmp_lock_byte_immutable",
       "summary": "Hardware PMP L=1 lock byte AST unconditionally retains configuration until hardware reset.",
       "url": "/proof-soc_pmp_lock.ndjson.gz",
-      "gz_bytes": 1591305,
-      "raw_bytes": 10114048
+      "gz_bytes": 1600656,
+      "raw_bytes": 10178010
     },
     {
       "key": "soc_mac61_eq",
@@ -1003,8 +1003,8 @@
       "decl": "PhysProofSoC.Mac61Tile.hwMac61_eq_wcMac61",
       "summary": "Constant-time hardware Mersenne-61 MAC datapath equals PhysProofISA.ItsCrypto.wcMac61 over F_{2^61-1}.",
       "url": "/proof-soc_mac61_eq.ndjson.gz",
-      "gz_bytes": 1160871,
-      "raw_bytes": 7273534
+      "gz_bytes": 1197048,
+      "raw_bytes": 7500690
     },
     {
       "key": "soc_landauer_zeroize",
@@ -1013,8 +1013,8 @@
       "decl": "PhysProofSoC.LandauerTile.bitErasures_zeroize_exact",
       "summary": "1-cycle hardware Vault zeroize erases exactly popcount(secret) bits (exact Landauer erasure witness).",
       "url": "/proof-soc_landauer_zeroize.ndjson.gz",
-      "gz_bytes": 1067158,
-      "raw_bytes": 6676692
+      "gz_bytes": 1102174,
+      "raw_bytes": 6903888
     },
     {
       "key": "soc_cycle_ni",
@@ -1023,8 +1023,8 @@
       "decl": "PhysProofSoC.RefinementProof.rtl_cycle_vault_noninterference",
       "summary": "Cycle-accurate wire-level noninterference under live 3-level Sv39 + 8-entry PMP + custom-0: U-mode binaries leak 0 bits of the 4 KB Secret Vault across all cycles, UART, mmuWalks, and Landauer CSRs.",
       "url": "/proof-soc_cycle_ni.ndjson.gz",
-      "gz_bytes": 3147300,
-      "raw_bytes": 20442422
+      "gz_bytes": 2765220,
+      "raw_bytes": 17979022
     },
     {
       "key": "soc_inst_refines",
@@ -1033,8 +1033,8 @@
       "decl": "PhysProofSoC.RefinementProof.rtl_inst_refines_stepSecure",
       "summary": "Backward-compatible 4-phase synchronous Stage-3 RTL FSM refines Stage-1/2 PhysProofISA.Rv64.stepSecure identically when satp=Bare and PMP4..7 are off.",
       "url": "/proof-soc_inst_refines.ndjson.gz",
-      "gz_bytes": 3597507,
-      "raw_bytes": 23838371
+      "gz_bytes": 3592805,
+      "raw_bytes": 23896893
     },
     {
       "key": "soc_custom0_dec",
@@ -1043,8 +1043,8 @@
       "decl": "PhysProofSoC.RtlIr.ir_custom0_zeroize_traps_non_mmode",
       "summary": "Verified custom-0 (0x0B) hardware decoder AST (pp_custom0_dec): pp.zeroize strobe is identically 0 and traps mcause=2 in U-mode and S-mode.",
       "url": "/proof-soc_custom0_dec.ndjson.gz",
-      "gz_bytes": 1624112,
-      "raw_bytes": 10324612
+      "gz_bytes": 1636646,
+      "raw_bytes": 10410632
     },
     {
       "key": "soc_stage3_refines",
@@ -1053,8 +1053,8 @@
       "decl": "PhysProofSoC.RefinementProof.rtl_inst_refines_stepStage3",
       "summary": "4-phase synchronous RTL FSM (fetch->decode->exec->wb) refines PhysProofISA.Stage3Isa.stepStage3 (RV64IMW + Zicsr + S-mode/Sv39 + 8-entry PMP) identically.",
       "url": "/proof-soc_stage3_refines.ndjson.gz",
-      "gz_bytes": 2386150,
-      "raw_bytes": 15897079
+      "gz_bytes": 2291983,
+      "raw_bytes": 15360622
     },
     {
       "key": "soc_sv39_vault_sep",
@@ -1063,8 +1063,8 @@
       "decl": "PhysProofSoC.RefinementProof.rtl_sv39_separates_page_fault_from_vault_pmp_fault",
       "summary": "Live 3-level Sv39 PTW separates unmapped Page Faults (mcause=13) from physical Vault PMP1 Access Fault (mcause=5, vault_ce=0, vault_rdata_bus=0 across all 4 cycles) over any pmp6-resident page table.",
       "url": "/proof-soc_sv39_vault_sep.ndjson.gz",
-      "gz_bytes": 2718112,
-      "raw_bytes": 17423497
+      "gz_bytes": 2625562,
+      "raw_bytes": 16906706
     },
     {
       "key": "soc_custom0_mac61",
@@ -1073,8 +1073,8 @@
       "decl": "PhysProofSoC.RefinementProof.rtl_custom0_mac61_eq_wcMac61",
       "summary": "Verified custom-0 pp.mac61 instruction executes constant-time F_{2^61-1} Wegman-Carter MAC identically to PhysProofISA.ItsCrypto.wcMac61 in 1 instruction.",
       "url": "/proof-soc_custom0_mac61.ndjson.gz",
-      "gz_bytes": 1748897,
-      "raw_bytes": 11182083
+      "gz_bytes": 1746978,
+      "raw_bytes": 11189258
     },
     {
       "key": "soc_custom0_zeroize_trap",
@@ -1083,8 +1083,8 @@
       "decl": "PhysProofSoC.RefinementProof.rtl_custom0_zeroize_traps_non_mmode",
       "summary": "Verified custom-0 pp.zeroize instruction unconditionally traps Illegal Instruction (mcause=2) with vault_zeroize_en=0 and unchanged Vault memory in U/S-mode.",
       "url": "/proof-soc_custom0_zeroize_trap.ndjson.gz",
-      "gz_bytes": 2007993,
-      "raw_bytes": 12915148
+      "gz_bytes": 1964134,
+      "raw_bytes": 12660817
     },
     {
       "key": "soc_rtl_const_time",
@@ -1093,8 +1093,8 @@
       "decl": "PhysProofSoC.RtlConstTime.rtl_ct_wasm_bundle",
       "summary": "Cycle-accurate RTL constant-time bridge (PhysProofISA.ConstTime -> RefinementProof -> SocCore): 4-cycle custom-0 pp.mac61 noninterference across all digital control/address wires + fixed-latency RTL vs early-exit multiplier mutant counterexample.",
       "url": "/proof-soc_rtl_const_time.ndjson.gz",
-      "gz_bytes": 2405266,
-      "raw_bytes": 15755545
+      "gz_bytes": 2365752,
+      "raw_bytes": 15491563
     },
     {
       "key": "soc_rtl_ir_ct_mul",
@@ -1103,8 +1103,8 @@
       "decl": "PhysProofSoC.RtlIr.ir_ct_mul_ctrl_operand_independent",
       "summary": "Synthesizable constant-time Zkt RV64M / pp.mac61 multiply controller AST (pp_ct_mul_ctrl): fixed 4-cycle timing/control outputs (mul_busy, mul_stall, mul_done, early_exit_en=0, next_cycle_cnt) are bit-identical across arbitrary (rs1_val, rs2_val) operand pairs.",
       "url": "/proof-soc_rtl_ir_ct_mul.ndjson.gz",
-      "gz_bytes": 1604354,
-      "raw_bytes": 10198021
+      "gz_bytes": 1629782,
+      "raw_bytes": 10365899
     },
     {
       "key": "soc_rtl_const_time_pmp",
@@ -1113,8 +1113,8 @@
       "decl": "PhysProofSoC.RtlConstTime.rtl_ct_stage3Pmp_wasm_bundle",
       "summary": "Cycle-accurate locked-PMP RTL constant-time bridge under active 7-entry STAGE3_PMPCFG0 and arbitrary Bare/Sv39 satp: 4-cycle custom-0 pp.mac61 wire noninterference + early-exit multiplier mutant counterexample.",
       "url": "/proof-soc_rtl_const_time_pmp.ndjson.gz",
-      "gz_bytes": 2540242,
-      "raw_bytes": 16620855
+      "gz_bytes": 2451590,
+      "raw_bytes": 16042511
     },
     {
       "key": "system_custom0_lowering",
@@ -1123,8 +1123,8 @@
       "decl": "PhysProofSystem.Custom0Lowering.custom0_mac61_lowers_rustc_wc_mac_block",
       "summary": "Cross-layer custom-0 lowering theorem: 1-instruction silicon pp.mac61 (4 B) universally refines 48-instruction rustc 1.100.0 RV64GC rv64_wc_mac_block (192 B, 48x compression) over F_{2^61-1}.",
       "url": "/proof-system_custom0_lowering.ndjson.gz",
-      "gz_bytes": 3076106,
-      "raw_bytes": 20151567
+      "gz_bytes": 2432374,
+      "raw_bytes": 15606740
     },
     {
       "key": "soc_lrat0_stage0_cic0",
@@ -1408,8 +1408,8 @@
       "decl": "PhysProofOS.SuperoptChaChaPoly.superopt_chacha20_headline_bundle",
       "summary": "RFC 8439 ChaCha20 ARX quarter-round constant-time RV64IM superopt certificate: 25->21 insns (-16.0%), official RFC 8439 §2.1.1 test vector, locked-PMP LeafFuncSysCtEquiv across all 4 words + 2 kernel-rejected mutants (rotl 15, secret beq branch; 3,793 decls, 3.14 MiB gz, 3,152 ms 1T Wasm, 0 bv_decide).",
       "url": "/proof-leanos_superopt_chacha20.ndjson.gz",
-      "gz_bytes": 3293896,
-      "raw_bytes": 21846084
+      "gz_bytes": 2625903,
+      "raw_bytes": 17168041
     },
     {
       "key": "leanos_superopt_poly1305",
@@ -1418,8 +1418,8 @@
       "decl": "PhysProofOS.SuperoptChaChaPoly.superopt_poly1305_headline_bundle",
       "summary": "RFC 8439 Poly1305 F_{2^130-5} 5x26-bit carry propagation & branchless conditional subtraction RV64IM superopt certificate: 67->55 insns (-17.9%), exact boundary c=2^130-5->0 witness, locked-PMP LeafFuncSysCtEquiv across all 5 limbs + 2 kernel-rejected mutants (2^130-4 modulus, secret ld; 3,957 decls, 3.43 MiB gz, 4,260 ms 1T Wasm, 0 bv_decide).",
       "url": "/proof-leanos_superopt_poly1305.ndjson.gz",
-      "gz_bytes": 3595027,
-      "raw_bytes": 23776148
+      "gz_bytes": 2919981,
+      "raw_bytes": 19066232
     },
     {
       "key": "simplex_envelope0_cic0",
@@ -1440,7 +1440,7 @@
       "decl": "PhysProofSoC.Q411MacTile.soc015_q411_mac_tile_headline_bundle",
       "summary": "SOC-015 Pure-CIC_0 Q4.11 Int64 MAC silicon tile: exact split-K=8..1 associativity, lane-swap invariance, universal [-32768,32767] saturation, 4,096-term Int64 headroom, constant 4-cycle timing & 4/4 hardware mutants refuted [Tier-0 Pure CIC_0: 381 cone decls, 0 axioms, 0 quots, 0 opaques, 151.1 ms in nanoda_lib Wasm].",
       "url": "/proof-soc_q411_mac_tile_cic0.ndjson.gz",
-      "gz_bytes": 107742,
+      "gz_bytes": 107712,
       "raw_bytes": 679735,
       "wasm_profile": "mobile_instant",
       "zero_axioms": true
@@ -1452,7 +1452,7 @@
       "decl": "PhysProofOS.PccWireGate0.pcc_wire_gate0_headline_bundle",
       "summary": "PP-0260 Pure-CIC_0 Stage-0 PCC wire boundary gate: exact fixed-width little-endian codec bijection, zero-authority CoT/weights invariance, pre-actuation safety, and 4/4 JSON differential attacks killed (duplicate keys, >2^53 float drift, NUL truncation) [Tier-0 Pure CIC_0: 378 cone decls, 0 axioms, 0 quots, 0 opaques, 131.8 ms in nanoda_lib Wasm].",
       "url": "/proof-leanos_pcc_wire_gate_cic0.ndjson.gz",
-      "gz_bytes": 104020,
+      "gz_bytes": 103987,
       "raw_bytes": 654421,
       "wasm_profile": "mobile_instant",
       "zero_axioms": true
@@ -1464,7 +1464,7 @@
       "decl": "PhysProofOS.Q411PcbmCompiler0.q411_pcbm_compiler0_headline_bundle",
       "summary": "PP-0260 Pure-CIC_0 straight-line branchless RV64IM Q4.11 Simplex compiler & zero-trust validator soundness (`validateQ411Pcbm0_sound`) with 3/3 compiler mutants refuted [Tier-0 Pure CIC_0: 223 cone decls, 0 axioms, 0 quots, 0 opaques, 112.0 ms in nanoda_lib Wasm].",
       "url": "/proof-leanos_q411_pcbm_compiler_cic0.ndjson.gz",
-      "gz_bytes": 94665,
+      "gz_bytes": 94627,
       "raw_bytes": 599561,
       "wasm_profile": "mobile_instant",
       "zero_axioms": true

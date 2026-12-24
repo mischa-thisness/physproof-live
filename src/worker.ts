@@ -2806,6 +2806,55 @@ async function handleGitHubWebhook(
   return jsonResponse({ ok: true, queued: true, head_sha: pushRecord.head_sha }, 202);
 }
 
+/** Pages with figures from the list of proofs. */
+const PROOF_LIST_PAGES = ['/proofs.json', '/datasets.json', '/ro-crate-metadata.json', '/llms-full.txt', ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH];
+
+type ListedProof = { key: string; gz_bytes?: number; raw_bytes?: number };
+
+/** Gives each proof the packed and the unpacked size of its stored file. Returns how many had other sizes. */
+async function correctSizes(env: Env, proofs: ListedProof[]): Promise<number> {
+  const corrected = await Promise.all(
+    proofs.map(async (proof) => {
+      const file = await env.CORPUS_R2.get(`proofs/${proof.key}.ndjson.gz`, { range: { suffix: 4 } });
+      if (!file) return false;
+      const raw_bytes = new DataView(await file.arrayBuffer()).getUint32(0, true); // a gzip file ends with its unpacked size
+      if (proof.gz_bytes === file.size && proof.raw_bytes === raw_bytes) return false;
+      Object.assign(proof, { gz_bytes: file.size, raw_bytes });
+      return true;
+    })
+  );
+  return corrected.filter(Boolean).length;
+}
+
+/**
+ * Stores the list of proofs that was `sent`, or corrects the stored one after the file of `key` was uploaded. The sizes
+ * always come from the stored files, because several publishers upload the list, and a copy can be older than the files.
+ */
+async function storeProofList(env: Env, { sent, key }: { sent?: string; key?: string }): Promise<number> {
+  for (let retries = 4; ; retries--) {
+    try {
+      const stored = await env.CORPUS_R2.get('proofs/manifest.json');
+      const storedText = await stored?.text();
+      const text = sent ?? storedText;
+      if (text === undefined) return 0;
+      const list = JSON.parse(text) as { proofs: ListedProof[] };
+      const corrected = await correctSizes(env, key ? list.proofs.filter((proof) => proof.key === key) : list.proofs);
+      const next = corrected ? `${JSON.stringify(list, null, 2)}\n` : text;
+      if (next === storedText) return corrected;
+      const written = await env.CORPUS_R2.put('proofs/manifest.json', next, {
+        httpMetadata: { contentType: 'application/json; charset=utf-8' },
+        onlyIf: stored ? { etagMatches: stored.etag } : undefined,
+      });
+      if (!written) throw new Error('another upload changed the list of proofs in the meantime');
+      return corrected;
+    } catch (err) {
+      if (retries === 0) throw err;
+      key = undefined; // If many files arrive at the same time, one upload then corrects the list for all of them.
+      await new Promise((resolve) => setTimeout(resolve, 1000)); // R2 takes one write per second for the same key
+    }
+  }
+}
+
 async function handleSyncUpload(
   request: Request,
   env: Env,
@@ -2940,15 +2989,13 @@ async function handleSyncUpload(
   if (target === 'proofs/manifest.json') {
     const text = await request.text();
     try {
-      JSON.parse(text);
+      if (!Array.isArray(JSON.parse(text).proofs)) throw new Error('no list of proofs');
     } catch (_) {
       return jsonResponse({ error: 'invalid_proofs_manifest_json' }, 400);
     }
-    await env.CORPUS_R2.put('proofs/manifest.json', text, {
-      httpMetadata: { contentType: 'application/json; charset=utf-8' },
-    });
-    ctx.waitUntil(purgeEdgeCache(url.origin, ['/proofs.json', '/datasets.json', '/ro-crate-metadata.json', '/llms-full.txt', ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH]));
-    return jsonResponse({ ok: true, file: 'proofs/manifest.json', bytes: text.length });
+    const corrected_sizes = await storeProofList(env, { sent: text });
+    ctx.waitUntil(purgeEdgeCache(url.origin, PROOF_LIST_PAGES));
+    return jsonResponse({ ok: true, file: 'proofs/manifest.json', bytes: text.length, corrected_sizes });
   }
 
   if (target && /^proofs\/[a-zA-Z0-9_-]{1,64}\.ndjson\.gz$/.test(target)) {
@@ -2960,7 +3007,8 @@ async function handleSyncUpload(
       httpMetadata: { contentType: 'application/gzip' },
     });
     const kName = target.slice('proofs/'.length, -'.ndjson.gz'.length);
-    ctx.waitUntil(purgeEdgeCache(url.origin, [`/proof-${kName}.ndjson.gz`]));
+    const corrected = await storeProofList(env, { key: kName });
+    ctx.waitUntil(purgeEdgeCache(url.origin, [`/proof-${kName}.ndjson.gz`, ...(corrected ? PROOF_LIST_PAGES : [])]));
     return jsonResponse({ ok: true, file: target, bytes: buf.byteLength });
   }
 

@@ -295,9 +295,9 @@ test('The job that publishes the proofs of physproof-system checks them first', 
 
   // A stand-in for the checkout, and one for the release that the job downloads from.
   const tmp = writeProofs(t, { leanos_a: good, soc_b: good });
-  const list = JSON.stringify({ proofs: ['leanos_a', 'soc_b', 'other'].map((key) => ({ key, decl: 'good' })) });
+  const proofs = ['leanos_a', 'soc_b', 'other'].map((key) => ({ key, decl: 'good', gz_bytes: 1, raw_bytes: 2 }));
   for (const dir of ['bin', 'scripts', 'public/data']) fs.mkdirSync(path.join(tmp, dir), { recursive: true });
-  fs.writeFileSync(path.join(tmp, 'public', 'data', 'proofs.json'), list);
+  fs.writeFileSync(path.join(tmp, 'public', 'data', 'proofs.json'), JSON.stringify({ proofs }));
   for (const file of ['scripts/publish_proofs.mjs', 'public/kernel.wasm']) fs.copyFileSync(path.join(ROOT, file), path.join(tmp, file));
   fs.writeFileSync(path.join(tmp, 'bin', 'curl'), `#!/bin/sh
 for last; do :; done
@@ -320,7 +320,131 @@ exec curl "$@"
   fs.writeFileSync(path.join(tmp, 'soc_b.ndjson.gz'), zlib.gzipSync(good));
   await run();
   assert.deepEqual([...storage.keys()], ['proofs/leanos_a.ndjson.gz', 'proofs/soc_b.ndjson.gz', 'proofs/manifest.json']);
-  assert.equal(storage.get('proofs/manifest.json'), list);
+  const sizes = { gz_bytes: zlib.gzipSync(good).length, raw_bytes: good.length };
+  assert.deepEqual(JSON.parse(storage.get('proofs/manifest.json')), { proofs: [{ ...proofs[0], ...sizes }, { ...proofs[1], ...sizes }, proofs[2]] });
+});
+
+const LIST = 'proofs/manifest.json';
+const packedFile = (key, unpackedSize, level) => zlib.gzipSync(JSON.stringify({ key, checker: 'kernel.wasm' }).padEnd(unpackedSize, '*'), { level });
+
+async function upload(site, name, body) {
+  const res = await fetch(`${site}/`, { method: 'PUT', headers: { Authorization: `Bearer ${SYNC_TOKEN}`, 'X-PhysProof-File': name }, body });
+  const answer = await res.text();
+  assert.equal(res.status, 200, answer);
+  return JSON.parse(answer);
+}
+
+/** Compares the sizes in /proofs.json with the files that the site serves, and returns the keys of the proofs. */
+async function checkSizes(site) {
+  const { proofs } = await (await fetch(`${site}/proofs.json`)).json();
+  for (const { key, gz_bytes, raw_bytes } of proofs) {
+    const packed = Buffer.from(await (await fetch(`${site}/proof-${key}.ndjson.gz`)).arrayBuffer());
+    assert.deepEqual({ key, gz_bytes, raw_bytes }, { key, gz_bytes: packed.length, raw_bytes: zlib.gunzipSync(packed).length });
+  }
+  return proofs.map(({ key }) => key);
+}
+
+test('A release cannot put wrong sizes online, whatever it uploads and in whatever order', async (t) => {
+  const storage = new Map();
+  const site = await serveSite(t, storage);
+  const released = fs.readFileSync(path.join(ROOT, 'public', 'data', 'proofs.json'), 'utf8');
+  const keys = JSON.parse(released).proofs.map(({ key }) => key);
+  const uploadFiles = async (unpackedSize, level) => {
+    for (const [i, key] of keys.entries()) await upload(site, `proofs/${key}.ndjson.gz`, packedFile(key, unpackedSize + 1000 * i, level));
+  };
+
+  // The list of this repository, although the files online have other sizes.
+  await uploadFiles(100);
+  assert.equal((await upload(site, LIST, released)).corrected_sizes, keys.length);
+  assert.deepEqual(await checkSizes(site), keys);
+  // Newer files without a list. One more byte often leaves the packed size as it is, and packing without compression changes only that one.
+  for (const level of [undefined, 0]) {
+    await uploadFiles(101, level);
+    assert.deepEqual(await checkSizes(site), keys);
+  }
+
+  // Only the sizes differ from what was sent. A list that is right is stored as it is, and a proof without a file keeps its sizes.
+  const withoutSizes = (text) => text.replace(/("(gz|raw)_bytes": )\d+/g, '$1');
+  assert.equal(withoutSizes(storage.get(LIST)), withoutSizes(released));
+  const compact = JSON.stringify({ proofs: [...JSON.parse(storage.get(LIST)).proofs, { key: 'no_file', gz_bytes: 1, raw_bytes: 2 }] });
+  assert.equal((await upload(site, LIST, compact)).corrected_sizes, 0);
+  assert.equal(storage.get(LIST), compact);
+
+  for (const wrong of ['', 'null', '{}', '{"proofs": 141}']) {
+    await assert.rejects(upload(site, LIST, wrong), /invalid_proofs_manifest_json/);
+    assert.equal(storage.get(LIST), compact);
+  }
+});
+
+test('Uploads at the same time do not undo each other', async (t) => {
+  const listOf = (...keys) => JSON.stringify({ proofs: keys.map((key) => ({ key, gz_bytes: 1, raw_bytes: 2 })) });
+  /** A site with the proofs a and b. `meanwhile` runs once, right after the Worker has read `key`. */
+  const siteWith = async (key, meanwhile) => {
+    const storage = new Map();
+    const site = await serveSite(t, storage);
+    for (const name of ['a', 'b']) await upload(site, `proofs/${name}.ndjson.gz`, packedFile(name, 100));
+    await upload(site, LIST, listOf('a', 'b'));
+    storage.get = (name) => {
+      const content = Map.prototype.get.call(storage, name);
+      if (name === key) {
+        delete storage.get;
+        meanwhile(storage);
+      }
+      return content;
+    };
+    return { site, storage };
+  };
+
+  await Promise.all([
+    // A list is uploaded. Its sizes have been read, but it isn't stored yet, when another upload replaces a file.
+    (async () => {
+      const { site } = await siteWith('proofs/a.ndjson.gz', (storage) => {
+        const file = packedFile('a', 5000);
+        const list = JSON.parse(storage.get(LIST));
+        Object.assign(list.proofs[0], { gz_bytes: file.length, raw_bytes: 5000 });
+        storage.set('proofs/a.ndjson.gz', file).set(LIST, JSON.stringify(list));
+      });
+      await upload(site, LIST, listOf('b', 'a'));
+      assert.deepEqual(await checkSizes(site), ['b', 'a']);
+    })(),
+    // A file is uploaded. While its size is corrected in the list, another upload adds a proof.
+    (async () => {
+      const { site } = await siteWith(LIST, (storage) => {
+        storage.set('proofs/c.ndjson.gz', packedFile('c', 100));
+        const { proofs } = JSON.parse(storage.get(LIST));
+        storage.set(LIST, JSON.stringify({ proofs: [...proofs, { ...proofs[0], key: 'c' }] }));
+      });
+      await upload(site, 'proofs/b.ndjson.gz', packedFile('b', 5000));
+      assert.deepEqual(await checkSizes(site), ['a', 'b', 'c']);
+    })(),
+    // The storage fails once while the sizes are read.
+    (async () => {
+      const { site, storage } = await siteWith();
+      storage.get = (name) => {
+        if (name !== 'proofs/b.ndjson.gz') return Map.prototype.get.call(storage, name);
+        delete storage.get;
+        throw new Error('We encountered an internal error. Please try again. (10001)');
+      };
+      await upload(site, LIST, listOf('b', 'a'));
+      assert.deepEqual(await checkSizes(site), ['b', 'a']);
+    })(),
+    // Twenty files are replaced at once, but the storage takes only one write per second for the same key. If the uploads
+    // took turns, the last one would need more attempts than it has.
+    (async () => {
+      const storage = new Map();
+      let lastWrite = 0;
+      storage.set = (name, content) => {
+        if (name === LIST && performance.now() - lastWrite < 900) throw new Error('Reduce your concurrent request rate for the same object. (10058)');
+        if (name === LIST) lastWrite = performance.now();
+        return Map.prototype.set.call(storage, name, content);
+      };
+      const site = await serveSite(t, storage);
+      const keys = Array.from({ length: 20 }, (_, i) => `proof_${i}`);
+      await upload(site, LIST, listOf(...keys));
+      await Promise.all(keys.map((key, i) => upload(site, `proofs/${key}.ndjson.gz`, packedFile(key, 5000 + i))));
+      assert.deepEqual(await checkSizes(site), keys);
+    })(),
+  ]);
 });
 
 test('The signing job signs nothing next to a file that does not prove its theorem', async (t) => {
