@@ -1599,7 +1599,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
         ['PER-BIT BOUND (k_B T ln 2)', `${calc.perBitZj.toFixed(4)} zJ/bit`, 'c-live', 'lab.landauer.emin'],
         ['TOTAL MINIMUM HEAT (N bits)', `${calc.totalAj.toFixed(3)} aJ (${calc.totalEv.toFixed(2)} eV)`, 'c-pure', 'lab.landauer.emin'],
         ['SKY130 CMOS EST. (~50 aJ/bit)', `${calc.cmosFj.toFixed(2)} fJ (${calc.cmosRatio.toLocaleString()}× Landauer)`, 'c-sorry', 'lab.landauer.cmos'],
-        ['JUN 2014 / BÉRUT 2012 LAB', LANDAUER_DEFAULTS.labMeasurement, 'c-pure', 'lab.landauer.emin'],
+        ['JUN 2014 LAB', LANDAUER_DEFAULTS.labMeasurement, 'c-pure', 'lab.landauer.emin'],
       ]) {
         const cell = tip(domEl('div', 'lab-kv-cell'), tk);
         cell.append(domEl('span', 'lab-kv-k', k), domEl('span', `lab-kv-v ${cls}`.trim(), v));

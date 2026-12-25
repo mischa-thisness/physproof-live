@@ -518,11 +518,9 @@ def build_price_of_forgetting(physproof_dir: pathlib.Path, live_dir: pathlib.Pat
     lab_rel = "public/lab.js"
     lean_rel = "PhysProof/Foundations/InformationThermodynamics/LandauerErasure.lean"
     ladder_rel = "PhysProof/Validation/LandauerLadderTest.lean"
-    test_rel = "PhysProof/Validation/LandauerTest.lean"
     calc_src = (live_dir / calc_rel).read_text(encoding="utf-8")
     lab_src = (live_dir / lab_rel).read_text(encoding="utf-8")
     ladder_src = (physproof_dir / ladder_rel).read_text(encoding="utf-8")
-    test_src = (physproof_dir / test_rel).read_text(encoding="utf-8")
 
     def _num(name: str) -> float:
         m = re.search(rf"export\s+const\s+{name}\s*=\s*([0-9.eE+-]+);", calc_src)
@@ -555,8 +553,7 @@ def build_price_of_forgetting(physproof_dir: pathlib.Path, live_dir: pathlib.Pat
         return int(m.group(1)) / int(m.group(2)), int(m.group(3)) / int(m.group(4))
 
     jun_v, jun_u = _parse_meas(ladder_src, "landauer_jun2014_asymptotic")
-    berut_v, berut_u = _parse_meas(test_src, "landauer_erasure_berut")
-    lab_meas = f"Measured {jun_v:.3f} ± {jun_u:.3f} k_B T ln 2 (Jun 2014 Table I; Bérut 2012: {berut_v:.2f} ± {berut_u:.2f})"
+    lab_meas = f"Measured {jun_v:.3f} ± {jun_u:.3f} k_B T ln 2 (Jun 2014: 0.71 ± 0.03 kT)"
 
     per_bit_300_zj = kb * temp_def * math.log(2.0) * 1e21
     lab_line = _find_line(lab_src, "LAB 2: Landauer Bit-Erasure Calorimeter")
