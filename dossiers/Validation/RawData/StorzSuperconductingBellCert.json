@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.RawData.StorzSuperconductingBellCert",
   "fingerprints": {
-    "decl_sig_sha256": "b6bc6a38c60b1d5cad74a8b79fdb51c6709c4ec00f9ac06598eaba965a2ef2c1",
+    "decl_sig_sha256": "3f69fa07d67f82bdd85d2054dde393580657b5c6a91745b78914d71a009a66c8",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
   },

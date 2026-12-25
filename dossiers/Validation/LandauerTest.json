@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Validation.LandauerTest",
   "fingerprints": {
-    "decl_sig_sha256": "491ba9d53955babb0d2675413065d9a5ab12159702ebcad666ef912588255888",
+    "decl_sig_sha256": "89ba68657b17d730c65eb5ba2292aca7968c7b31274d49ce37ec364c8ea173b0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "d331d64d12f14712b4e0419042781c6df294b588b3c104db30e98c6adf8ee448"
+    "empirical_links_sha256": "0fea0b248eea6d451f2cdf234a765100e18a92730cf352b03247718e37bad1c7"
   },
   "coverage_tier": "kernel_only",
   "provenance": {

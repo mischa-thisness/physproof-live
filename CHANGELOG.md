@@ -5,7 +5,7 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.19.60] - 2026-12-25
 
 ### Changed
 - **Registry of Predictions (`public/data/lab-omnibus.json`):** `178` predictions instead of `180` and `45` measured bands instead of `52`. The seven bands that left are theory values or numbers made wrong on purpose. The two predictions that left were Landauer values that their papers do not print.

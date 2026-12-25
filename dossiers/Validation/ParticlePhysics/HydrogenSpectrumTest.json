@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.HydrogenSpectrumTest",
   "fingerprints": {
-    "decl_sig_sha256": "384caa8c27feca354375620298eaa306c851b4e102078effe8db52a457ac5995",
+    "decl_sig_sha256": "06eed69dce426be1a998242819a814c7fe29742e15ce00c3b8cbeb3b53b85fc6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "116df4307c3a58cda86a7271737ac6120fa442f79c28f094abb97e3cf431fcb5"
+    "empirical_links_sha256": "3e69d990399a244710094aa00aaa0b0723cd7409148533727f242f2a46dad048"
   },
   "coverage_tier": "kernel_only",
   "provenance": {

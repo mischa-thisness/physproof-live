@@ -25,6 +25,105 @@
   },
   "milestones": [
     {
+      "id": "bands-that-were-not-measurements",
+      "short_label": "Seven bands leave the count",
+      "date_utc": "2026-12-25T22:22:19Z",
+      "title": "Seven bands that were not measurements, and seven more values without support in their papers",
+      "summary": "The registry held 52 measured bands, but seven of them were theory values or numbers made wrong on purpose. They are out, so 45 are left. The check of the pages against their papers also found stored values that the papers do not give. Three averages for the heat of erasing one bit are gone, and so are two more in other units, because Berut 2012 and Jun 2014 do not print them. The page now rests on the one printed value, 0.71 +/- 0.03 kT from Jun 2014. The relativity value beta now comes from planet orbits (INPOP10a, 2011), 0.999959, because the paper named before does not contain it. The limit on forbidden X-rays from the VIP-2 experiment is ten times smaller, as in the paper's own equation. Predictions go from 180 to 178. This version also corrects 65 references and labels of theorems, for example one that led to a governor of Maine instead of the Pauli exclusion principle.",
+      "commits": {
+        "physproof": "b43c2eda61d1cb86f8babe58eac1f841d87804c5",
+        "physproof_system": "1440442",
+        "physproof_live": "160945bd"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.60",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The full build on stock Lean v4.37.0, with all root checks, covers 70,918 audited and 59,595 generated declarations, with no errors. The ten separate shard files import none of the changed files, so their last full run, for version 0.19.57, still applies. The changed browser proof passes three independent checkers. There was no blind review.",
+        "escape_hatches": 0,
+        "print_axioms": "The replaced browser proof uses no axioms. The library still has 61 project axioms."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 34,
+        "e3_witnesses": 679,
+        "whole_headlines": 141,
+        "deep_dossiers": 1903,
+        "live_axioms": 61,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Validation.LandauerTest",
+          "PhysProof.Validation.RawData.LandauerRawTrajectoryCert",
+          "PhysProof.Validation.RawData.LandauerRawBridge",
+          "PhysProof.Validation.RawData.StorzSuperconductingBellCert",
+          "PhysProof.Validation.CosmologyGravity.PrecisionGRTest",
+          "PhysProof.Validation.CosmologyGravity.PPNSchwarzschildCassiniTie",
+          "PhysProof.Validation.ParticlePhysics.PauliExclusionTest",
+          "PhysProof.Validation.ParticlePhysics.ElectronGMinus2Test",
+          "PhysProof.Validation.ParticlePhysics.MuonGMinus2Test",
+          "PhysProof.Validation.ParticlePhysics.HydrogenSpectrumTest",
+          "PhysProof.Validation.Unified",
+          "PhysProof.Foundations.InformationThermodynamics.ThermoTriangle"
+        ],
+        "root_gates": [
+          "PhysProof.Validation.Omnibus",
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.TagRegistry",
+          "PhysProof.Validation.RootGates"
+        ]
+      },
+      "pp_tags": [
+        "PP-0285"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "BANDS-01",
+          "title": "The same unprinted number under two names",
+          "module": "PhysProof.Validation.LandauerTest",
+          "severity": "high",
+          "caught_before_merge": false,
+          "rejected_shortcut": "Removing the three averages in kT, but keeping 1.02 +/- 0.07, which is the same Berut number divided by ln 2.",
+          "kernel_fix": "It is removed, and so is 0.99 +/- 0.04, which Jun 2014 does not print. The theorems about the limit now use the printed Jun 2014 value, which was already registered once."
+        },
+        {
+          "id": "BANDS-02",
+          "title": "Mutants counted as measurements",
+          "module": "PhysProof.Validation.RootGates",
+          "severity": "medium",
+          "caught_before_merge": false,
+          "rejected_shortcut": "Counting alpha_inverse_mutant and alpha_s_5sigma_high, which exist to show what a wide band lets through, as measured bands.",
+          "kernel_fix": "They stay in the mutation test. The root build now fails if one of them returns to the list of bands."
+        }
+      ]
+    },
+    {
       "id": "exhibits-v2-13-interactive-amoled-3-cic0",
       "short_label": "Exhibits v2 · 13 Interactive & 146 Proofs",
       "date_utc": "2026-12-25T19:00:00Z",

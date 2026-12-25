@@ -90,8 +90,8 @@ import {
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.19.59';
-const ROOT_CACHE_PATH = '/__edge_root_v193';
+const ASSET_REV = '0.19.60';
+const ROOT_CACHE_PATH = '/__edge_root_v194';
 const ROOT_MD_CACHE_PATH = '/__edge_root_md_v61';
 const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v61';
 

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.Omnibus",
   "fingerprints": {
-    "decl_sig_sha256": "1558c75b45f0476daf7292c40c8094da5785597b12871dacf1d1123832cd7603",
+    "decl_sig_sha256": "39a85d90ad42793717c5a9feb5410c9cac890da653acf2cb863d8b3527f70ffd",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
   },
