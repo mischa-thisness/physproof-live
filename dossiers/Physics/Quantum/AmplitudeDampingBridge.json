@@ -25,19 +25,19 @@
   },
   "literature": {
     "bib_keys": [
-      "LiebRuskai1973",
+      "GiovannettiFazio2005",
       "OpenAIMath2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "LiebRuskai1973",
-        "ref": "Strong subadditivity and entropy concavity",
-        "role": "Background: entropy inequalities behind capacity bounds."
+        "bib_key": "GiovannettiFazio2005",
+        "ref": "Phys. Rev. A 71, 032314 (2005)",
+        "role": "Computed the one-use capacity at zero temperature and noted that the full capacity depends on additivity."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
         "ref": "OAI.GAD single-letter Holevo additivity and capacity",
-        "role": "Upstream Lean 4 proof resolving Holevo additivity and classical capacity for qubit."
+        "role": "Lean 4 proof of the main result of the OpenAI preprint \"Classical capacity and entropy inequalities for generalized amplitude damping\" (24 September 2026)."
       },
       "modern_refinements": []
     },
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "Send messages through a device that leaks energy to a warm room. Could entangling many uses of the device carry more per use? For some channels yes, as Hastings proved in 2009. For amplitude damping the answer is no at every temperature.",
     "paper_vs_kernel_trap": "Unlike zero-temperature damping, thermal parameters gamma and nu in [0, 1] require explicit interval bounds inside holevo_additive.",
-    "key_equation_ascii": "forall gamma, nu in [0,1], n >= 1: holevo(gamma, nu, n) = n * holevo(gamma, nu, 1) /\\",
+    "key_equation_ascii": "forall gamma, nu in [0,1], n >= 1: holevo(gamma, nu, n) = n * holevo(gamma, nu, 1) /\\ capacity(gamma, nu) = holevo(gamma, nu, 1)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",
@@ -117,8 +117,8 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Construct a Kraus-operator isomorphism between OAI.GAD and PhysProof.QuantumInfo.",
-  "history": "Hastings showed in 2009 that the one-use formula fails for some channels, so it has to be proved channel by channel.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "history": "Hastings showed in 2009 that the one-use formula fails for some channels, so it has to be proved channel by channel. For amplitude damping the question was still open in 2020. In September and October 2026 it was settled by Tang and others at zero temperature, and by OpenAI and by Fang at every temperature.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Two papers by other authors prove the same capacity formula: Tang, Zhu, Bai and Wang at zero temperature (arXiv:2609.28592), and Fang at every temperature (arXiv:2609.14621v2). Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
   "further_reading": [
     {
       "citation": "Hastings 2009, Superadditivity of communication capacity using entangled inputs",

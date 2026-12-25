@@ -5,6 +5,15 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.55] - 2026-12-25
+
+### Changed (Pillar Pages Checked Against Their Papers)
+- **Fixes on the Pillar Pages (`dossiers/` — 2026-12-25):** all 189 pillar pages of version `0.19.51` were compared with the papers that they cite, and each proposed fix was read a second time. 791 of 884 fixes are here. They correct 48 wrong statements and many misleading ones. 90 pages now name a different paper as the origin. The other 93 fixes change tag references and values in the Lean source and follow with its next build.
+- **Bibliography (`public/data/citation-lock.json`, `scripts/verify_dossiers.py`):** 107 new entries in `PhysProof/references.bib`, each looked up at Crossref, at arXiv or, for 17 works without a number, in the reference lists of other papers. Those 17 are in the list of sources without a DOI.
+- **Sources That the Page Never Showed (`scripts/metadata_v2.py`, `public/dossier_ui.js`):** `962` pages said only "Direct Lean 4 formalization" where the dossier names a theorem and what it is used for, and `22` left out the later papers. The browser gets both now.
+- **Label of the Elephant Tags (`scripts/extract_physproof.py`):** tags of the kind `ELEPHANT` point at this project's own paper, and the label now says so. It read like Johnstone's book.
+- 122 statements could not be settled, mostly because a paper could not be opened. They were not changed.
+
 ## [0.19.54] - 2026-12-25
 
 ### Changed (Yang–Mills and Reconstruction Axioms Restated)

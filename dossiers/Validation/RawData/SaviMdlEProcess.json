@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "A description of the data that is shorter than the rival's by k bits is evidence with odds of 2^k, and the odds stay fair when you stop at any time.",
+    "plain_thesis": "A description of the data that is shorter than the rival's by k bits is evidence with odds of 2^k. If the rival is right, such odds average at most 1. This is proved for one block of data, not yet for stopping at any time.",
     "formal_envelope": "Covers Bayesian mixtures, two-part codes and variational codes.",
     "proof_engine": "Finite sums and Jensen's inequality."
   },
@@ -25,6 +25,7 @@
   },
   "literature": {
     "bib_keys": [
+      "PhysProof2026",
       "Ville1939"
     ],
     "lineage": {
@@ -34,9 +35,9 @@
         "role": "Introduces betting tests and their stopping bound."
       },
       "direct_formalized_source": {
-        "bib_key": "Ville1939",
+        "bib_key": "PhysProof2026",
         "ref": "PP-0247",
-        "role": "Our own proof for description lengths."
+        "role": "Our own proof for the code lengths of Shaw et al., arXiv:2509.22445, Eq. (9)."
       },
       "modern_refinements": []
     },
@@ -74,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "If you can describe the data in fewer bits than your rival's theory needs, you have evidence against the rival. Ten bits shorter means odds of about a thousand to one, and with this e-process you may stop looking whenever you like.",
-    "paper_vs_kernel_trap": "The code lengths must come from a real code, one that obeys Kraft's inequality. The file shows a published shortcut that does not: its average under the rival's theory is 2^(2/5) = 1.32, above the allowed 1, so its odds would be inflated.",
-    "key_equation_ascii": "0 <= E_twoPart <= E_ELBO <= E_bayes, E_P0[E_bayes] <= 1",
+    "physical_picture": "If you can describe the data in fewer bits than your rival's theory needs, you have evidence against the rival. Ten bits shorter means odds of about a thousand to one. Here this is proved for one block of data; to stop whenever you like, the odds must be fair at every step.",
+    "paper_vs_kernel_trap": "The code lengths must come from a real code, one that obeys Kraft's inequality. Shaw et al. (arXiv:2509.22445) equate their formula (9), which does, with a shorter formula (10), which does not. In the example here the average of (10) under the rival's theory is 2^(2/5) = 1.32, above the allowed 1, so its odds would be inflated.",
+    "key_equation_ascii": "0 <= E_twoPart <= E_bayes, 0 <= E_ELBO <= E_bayes, E_P0[E_bayes] <= 1",
     "glossary_anchors": [
       "assert-pure-kernel"
     ],
@@ -104,7 +105,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Validation.RawData.SaviMdlEProcess.bayesian_redundancy_e_expectation_le_one",
-    "informal_claim": "A description of the data that is shorter than the rival's by k bits is evidence with odds of 2^k, and the odds stay fair when you stop at any time.",
+    "informal_claim": "A description of the data that is shorter than the rival's by k bits is evidence with odds of 2^k. If the rival is right, such odds average at most 1. This is proved for one block of data, not yet for stopping at any time.",
     "key_tactic_idioms": [
       "have",
       "rw"
@@ -114,7 +115,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Prove the same for data that arrive one at a time.",
-  "history": "Ville introduced betting tests in 1939. Rissanen's description lengths of 1978 and these bets turned out to be two sides of one idea.",
+  "history": "Ville proposed betting tests in 1936 and worked them out in his thesis of 1939. Rissanen's description lengths of 1978 and these bets turned out to be two sides of one idea.",
   "further_reading": [
     {
       "citation": "Ramdas, Grunwald, Vovk & Shafer 2023, Game-theoretic statistics and safe anytime-valid inference",

@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "A number is normal if every string of digits turns up as often as pure chance would have it. That is the same as asking whether a dot that jumps around a circle visits every part equally.",
-    "formal_envelope": "Holds for every base from 2 up and every real number. Also bounds how evenly the multiples of pi are spread.",
+    "formal_envelope": "Holds for every base from 2 up and every real number. Also bounds how evenly the multiples of pi are spread, given a bound on how closely fractions can approach pi.",
     "proof_engine": "Weyl's test with waves, applied to strings of digits."
   },
   "epistemic_audit": {
@@ -141,7 +141,7 @@
     ]
   },
   "open_next_step": "Prove that normality in base b and in base b^r agree.",
-  "history": "Emile Borel proved in 1909 that almost every number is normal. Donald Wall found the link to the circle in 1949.",
+  "history": "Emile Borel stated in 1909 that almost every number is normal. His proof had gaps; Faber (1910) and Hausdorff (1914) gave rigorous proofs of the law behind it. Donald Wall found the link to the circle in 1949.",
   "further_reading": [
     {
       "citation": "Champernowne 1933, The construction of decimals normal in the scale of ten",

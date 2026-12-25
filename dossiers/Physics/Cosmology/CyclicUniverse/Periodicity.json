@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "A closed quantum system with finitely many energy levels returns exactly to its start if the levels share a common measure. If two gaps between occupied levels have an irrational ratio, it never does.",
-    "formal_envelope": "Holds for any finite number of levels. The first exact return comes after a time 2 pi / omega.",
+    "formal_envelope": "Holds for any finite number of levels. The state vector first returns exactly after a time 2 pi / omega, if the occupied multiples of omega have no common factor.",
     "proof_engine": "Uses the greatest common divisor of the levels."
   },
   "epistemic_audit": {
@@ -26,13 +26,13 @@
   "literature": {
     "bib_keys": [
       "CarrollDiachenkoDulani2026",
-      "ReedSimon1975"
+      "Carroll2023"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "CarrollDiachenkoDulani2026",
-        "ref": "Sec. II",
-        "role": "Poses the question for a cyclic universe."
+        "bib_key": "Carroll2023",
+        "ref": "Eqs. (10)-(15) and the passage on cosmology",
+        "role": "Shows exact periodicity for commensurable energies and raises the question of a cyclic universe."
       },
       "direct_formalized_source": {
         "bib_key": "CarrollDiachenkoDulani2026",
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Follows the paper of Carroll, Diachenko and Dulani, with the energy levels already diagonal.",
+    "hypothesis_delta": "Follows the paper of Carroll, Diachenko and Dulani, but uses the energies themselves. The paper measures them from the lowest level, because a common shift only changes an overall phase.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib supplies the general background, not this pair of recurrence theorems.",
@@ -61,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Closed quantum systems with finitely many energy levels.",
       "where_idealization_breaks": [
-        "With infinitely many levels there may be no return at all."
+        "With a continuous range of energies there may be no return at all."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -83,13 +83,13 @@
       "headline-scope-ledger",
       "mathlib4"
     ],
-    "try_it": "Two hands with speeds 1 and 2 meet again after one full turn of the slow one. With speeds 1 and 1.41421... they never do. Draw both angles on a torus: the first path closes, the second one slowly fills the surface."
+    "try_it": "Two hands with speeds 1 and 2 are both back at the start after one full turn of the slow one. With speeds 1 and 1.41421... they are never both back at the start. Draw both angles on a torus: the first path closes, the second one slowly fills the surface."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Commensurable energy spectrum",
       "formal_binder": "(h : Commensurable E ω)",
-      "what_breaks_if_dropped": "If two occupied levels have an irrational ratio, the state never repeats.",
+      "what_breaks_if_dropped": "If two occupied levels have an irrational ratio, the state vector, with its overall phase, never repeats.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.CyclicUniverse.no_period_of_irrational",
       "witness_module": "PhysProof.Physics.Cosmology.CyclicUniverse.Periodicity"

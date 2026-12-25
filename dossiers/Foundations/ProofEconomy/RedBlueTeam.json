@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Builders are only as good as their weakest member, since every gap counts. Attackers are as good as their best, since any find helps. This writes the rule down with sets.",
+    "plain_thesis": "Builders are only as good as their weakest member, since every gap counts. Attackers add up, since any new find helps. This writes the rule down with sets.",
     "formal_envelope": "Holds for any sets of flaws, builders and attackers. A second part counts what a limited number of reviewers can handle.",
     "proof_engine": "Algebra of sets and simple inequalities."
   },
@@ -84,7 +84,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Builders, the blue team, are only as good as their weakest member, since every gap counts. Attackers, the red team, are as good as their best, since any find helps. What stays open is `residual`: the builders' flaws minus the finds.",
+    "physical_picture": "Builders, the blue team, are only as good as their weakest member, since every gap counts. Attackers, the red team, add up, since any new find helps. What stays open is `residual`: the builders' flaws minus the finds.",
     "paper_vs_kernel_trap": "More attackers never hurt if someone reads all their reports. With a limited number of readers, false alarms crowd out real ones: `dilution_iff_triage_binding`.",
     "key_equation_ascii": "open flaws = (all flaws of builders) minus (all finds of attackers)",
     "glossary_anchors": [

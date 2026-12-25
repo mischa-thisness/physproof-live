@@ -13,8 +13,8 @@
   },
   "summary": {
     "plain_thesis": "Take all programs of a given size that eventually stop, and ask how long the slowest one runs. The answer grows faster than anything a computer can calculate.",
-    "formal_envelope": "Proved for programs measured by the size of their syntax, not for Turing machines with a number of states.",
-    "proof_engine": "A formula that kept up could be used to decide which programs stop."
+    "formal_envelope": "Proved for programs measured by the size of their syntax, not for Turing machines with a number of states. \"How long\" means Mathlib's fuel, a limit on the numbers met and the depth of loops, not a count of steps.",
+    "proof_engine": "Given a computable formula, it builds a short program whose output beats that formula, as Rado did."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -48,7 +48,7 @@
       "direct_formalized_source": {
         "bib_key": "Mathlib4",
         "ref": "Computability.PartrecCode",
-        "role": "Supplies the programs and their step counter."
+        "role": "Supplies the programs and an evaluator with a budget (\"fuel\"), described in Carneiro, arXiv:1810.08380."
       },
       "modern_refinements": []
     },
@@ -94,7 +94,7 @@
       "assert-pure-kernel",
       "noncomputable"
     ],
-    "try_it": "For Turing machines the record runs are 1, 6, 21, 107 and 47,176,870 steps for 1 to 5 states. The last value was settled in 2024, with a proof checked in Coq. Nobody expects to learn the sixth."
+    "try_it": "For Turing machines the record runs are 1, 6, 21, 107 and 47,176,870 steps for 1 to 5 states. The last value was settled in 2024, with a proof checked in Coq. The sixth may never be known: to get it, one must first settle a puzzle much like the unsolved Collatz conjecture."
   },
   "counterfactuals": [
     {

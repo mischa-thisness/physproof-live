@@ -36,7 +36,7 @@
       },
       "direct_formalized_source": {
         "bib_key": "JaffeWitten2000",
-        "ref": "Sections 2-5",
+        "ref": "Sections 4 and 6.5",
         "role": "States the problem behind the toy model."
       },
       "modern_refinements": []
@@ -81,7 +81,7 @@
     "glossary_anchors": [
       "headline-scope-ledger"
     ],
-    "try_it": "For SU(3), beta_0 = 11/(16 pi^2) = 0.0697. The coupling is 1.77 at a = 0.1, 1.25 at a = 0.01 and 0.72 at a = 0.000001. A logarithm is slow."
+    "try_it": "For SU(3) without quarks, beta_0 = 11/(16 pi^2) = 0.0697. The coupling is 1.77 at a = 0.1, 1.25 at a = 0.01 and 0.72 at a = 0.000001. A logarithm is slow."
   },
   "counterfactuals": [
     {

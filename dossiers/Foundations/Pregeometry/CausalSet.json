@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "In a flat world with one dimension of space, knowing which event can influence which, plus the amount of spacetime between them, fixes the whole geometry.",
-    "formal_envelope": "Proved for two spacetime dimensions. Three or more are open here. A second theorem limits the number of events by the energy and size of a region.",
+    "formal_envelope": "Proved for two spacetime dimensions. Three or more are open here. If Bekenstein's 1981 limit on entropy holds, a second theorem limits the number of events in a family of two-layer orders.",
     "proof_engine": "Measures the area of the diamond between two events."
   },
   "epistemic_audit": {
@@ -28,18 +28,19 @@
   },
   "literature": {
     "bib_keys": [
+      "Bombelli1987",
       "Surya2019",
       "Mathlib4"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Surya2019",
-        "ref": "Sec. 2",
-        "role": "Reviews the causal set programme."
+        "bib_key": "Bombelli1987",
+        "ref": "Phys. Rev. Lett. 59, 521",
+        "role": "Proposed spacetime as a causal set."
       },
       "direct_formalized_source": {
         "bib_key": "Surya2019",
-        "ref": "Sec. 2",
+        "ref": "Sec. 3, Eqs. (4)-(5)",
         "role": "Explains order plus number equals geometry."
       },
       "modern_refinements": []
@@ -80,7 +81,7 @@
   "pedagogy": {
     "physical_picture": "Suppose space is not smooth but a cloud of events, a causal set, and all you know is which event can influence which. Order gives the shape, counting gives the size. In two dimensions `order_plus_number_eq_geometry` proves that the two together are enough.",
     "paper_vs_kernel_trap": "Order alone is not enough: stretch the picture and all influences stay the same. `order_plus_number_eq_geometry` needs the area as well, and it covers smooth spacetime, not a scattered cloud.",
-    "key_equation_ascii": "area of diamond(p, q) = (q1 - p1)(q2 - p2)",
+    "key_equation_ascii": "area of diamond(p, q) = (q1 - p1)(q2 - p2),   coordinates 1 = t - x, 2 = t + x",
     "glossary_anchors": [
       "causal-set-pregeometry"
     ],
@@ -117,7 +118,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Prove it in three and more dimensions.",
-  "history": "Malament proved in 1977 that causal order fixes the shape of spacetime up to scale. Bombelli, Lee, Meyer and Sorkin turned it around in 1987: spacetime is made of order and number.",
+  "history": "Hawking, King and McCarthy in 1976 and Malament in 1977 proved that, in well-behaved spacetimes, causal order fixes the shape up to scale. Myrheim in 1978, and Bombelli, Lee, Meyer and Sorkin in 1987, turned it around: spacetime is made of order and number.",
   "further_reading": [
     {
       "citation": "Bombelli, Lee, Meyer & Sorkin 1987, Space-time as a causal set",

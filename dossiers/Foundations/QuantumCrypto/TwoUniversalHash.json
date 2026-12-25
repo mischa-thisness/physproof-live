@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Tags of the form a x message + b, computed modulo a prime, cannot be forged by anyone who has seen a single tagged message.",
+    "plain_thesis": "Tags of the form a x message + b, computed modulo a prime, can be forged only by a lucky guess, even by someone who has seen one tagged message.",
     "formal_envelope": "Proved for every prime, and for the prime 2^61 - 1 in particular.",
     "proof_engine": "Two points determine exactly one line."
   },
@@ -35,21 +35,21 @@
       "origin": {
         "bib_key": "WegmanCarter1981",
         "ref": "J. Comput. Syst. Sci. 22, 265 (1981)",
-        "role": "Introduces such tags."
+        "role": "Defines strongly universal hash families and builds such tags from them."
       },
       "direct_formalized_source": {
         "bib_key": "Deng2026FVQKD",
         "ref": "arXiv:2610.30645",
-        "role": "Uses the same property for key distribution."
+        "role": "Uses the weaker two-universal property for error checking and privacy amplification, and assumes authenticated messages."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Uses one linear formula, not the longer polynomials needed for long messages.",
+    "hypothesis_delta": "Uses one linear formula, not the longer polynomials often used for long messages.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib supplies the general background, not this tag modulo 2^61 - 1.",
       "physlib_physlean": "No PhysLean formalization of this tag modulo 2^61 - 1 is recorded here.",
-      "coq_rocq": "Deng and Ji (2026) formalize tags for key distribution.",
+      "coq_rocq": "Deng, Ji, Zhang and Zhou (2026) formalize two-universal hashing for key distribution, including a tag that checks error correction. They assume authentication and do not formalize its tags.",
       "isabelle_afp": "The AFP contains universal hash families over general fields.",
       "other_lean": "No other Lean formalization of this tag modulo 2^61 - 1 is recorded here."
     }
@@ -64,7 +64,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Messages of one block and a secret key used once.",
       "where_idealization_breaks": [
-        "Long messages need polynomials, and the forgery chance grows with the length."
+        "Long messages need another hash. With a polynomial hash the forgery chance grows with the length."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -137,7 +137,7 @@
     ]
   },
   "open_next_step": "Extend the proof to long messages.",
-  "history": "Carter and Wegman introduced universal hashing in 1979 and unforgeable tags in 1981.",
+  "history": "Gilbert, MacWilliams and Sloane built the first authentication codes in 1974, from projective planes. Carter and Wegman introduced universal hashing in 1979 and used it for tags in 1981.",
   "further_reading": [
     {
       "citation": "Carter & Wegman 1979, Universal classes of hash functions",

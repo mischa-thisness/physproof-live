@@ -25,15 +25,15 @@
   },
   "literature": {
     "bib_keys": [
-      "MarsdenWest2001DiscreteMechanics",
+      "Logan1973",
       "Arnold1989",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "MarsdenWest2001DiscreteMechanics",
-        "ref": "Discrete mechanics",
-        "role": "Gives the discrete version of Noether's theorem."
+        "bib_key": "Logan1973",
+        "ref": "Aequationes Math. 9, 210-220",
+        "role": "Finds conserved quantities of the discrete Euler equation from the symmetries of the discrete Lagrangian."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
@@ -136,7 +136,7 @@
     ]
   },
   "open_next_step": "Treat rotations in three dimensions.",
-  "history": "Noether published her theorem in 1918. Marsden and West gave the discrete version its standard form in 2001.",
+  "history": "Noether published her theorem in 1918. Logan found a discrete version in 1973. Marsden and West gave it the form used here in 2001.",
   "further_reading": [
     {
       "citation": "Noether 1918 (English translation 1971), Invariant variation problems",

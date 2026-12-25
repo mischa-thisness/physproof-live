@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "The best explanation is the one that makes the data shortest to write down. Machine learning uses this rule through a quantity called the ELBO. Here its exact price over the ideal is proved.",
+    "plain_thesis": "The best explanation is the one that makes the data shortest to write down. Machine learning uses this rule through a quantity called the ELBO, which is minus such a length. Here the exact price of the method over the ideal is proved.",
     "formal_envelope": "Holds for countably many explanations. A two-message example shows that one published form of the formula cannot be a code length.",
     "proof_engine": "Splits the sums and uses that relative entropy is never negative."
   },
@@ -27,20 +27,20 @@
   },
   "literature": {
     "bib_keys": [
-      "Shannon1948",
+      "HintonVanCamp1993",
       "PhysProof2026",
       "CoverThomas2006"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Shannon1948",
-        "ref": "Sec. 9",
-        "role": "Limits on the length of codes."
+        "bib_key": "HintonVanCamp1993",
+        "ref": "Secs. 5.2 and 7.1",
+        "role": "The variational code length, by the bits-back argument."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
         "ref": "VariationalMDLCode",
-        "role": "Our own proof of equation (9) and the counterexample to (10) in arXiv:2509.22445v3."
+        "role": "Our own proof of equation (76), with the code length defined in (9), and the counterexample to (10), all in arXiv:2509.22445v3."
       },
       "modern_refinements": []
     },

@@ -25,20 +25,19 @@
   },
   "literature": {
     "bib_keys": [
-      "GlimmJaffe1987",
+      "Solovej2016",
       "OpenAIMath2026",
-      "Defenu2023LongRangeRMP",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "GlimmJaffe1987",
-        "ref": "General reference",
-        "role": "Background on quantum many-body systems only."
+        "bib_key": "Solovej2016",
+        "ref": "Section 3, Generalized Ionization Conjecture for Atoms, equation (1)",
+        "role": "Conjectures the m^(7/3) law for real quantum atoms, with the Thomas-Fermi constant."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
-        "ref": "OAI.CoulombAtom.MainStatement",
+        "ref": "OAI.CoulombAtom.MainStatement; formalizes \"Generalized ionization energies for full Coulomb atoms\" (OpenAI, 24 September 2026)",
         "role": "Upstream Lean 4 proof of the Thomas-Fermi characterization and joint/iterated limits."
       },
       "modern_refinements": []
@@ -77,7 +76,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "How much energy does it take to pull electrons off a heavy atom? For large atoms the ionization energy stops depending on which atom it is: the outer electrons see a universal cloud.",
+    "physical_picture": "How much energy does it take to pull electrons off a heavy atom? For one electron the answer varies from atom to atom. When many electrons are pulled off a much heavier atom, the leading cost no longer depends on which atom it is: the outer electrons form a universal cloud.",
     "paper_vs_kernel_trap": "The law is about removing many electrons from very heavy atoms. It gives no number for the first ionization energy of a real element, and the constant a is shown to exist but not computed. `MainStatement` hides all this behind one name.",
     "key_equation_ascii": "E(Z, Z - m) - E(Z, Z) ~ a * m^(7/3)   as Z/m --> infinity and m --> infinity",
     "glossary_anchors": [
@@ -127,7 +126,7 @@
     "featured_decls": []
   },
   "open_next_step": "Connect neutral_atom_ionization_deficit_limit with neutral_atom_outer_radii_asymptotic in a unified Thomas-Fermi boundary-layer bridge relating outer electron density.",
-  "history": "Lieb and Simon made Thomas-Fermi theory rigorous in 1977. Solovej proved the related ionization conjecture in Hartree-Fock theory in 2003.",
+  "history": "Lieb and Simon made Thomas-Fermi theory rigorous in 1977. Solovej proved the related ionization conjecture in Hartree-Fock theory in 2003. In 2015 he conjectured the m^(7/3) law for the full quantum model.",
   "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
   "further_reading": [
     {

@@ -360,6 +360,18 @@
    "provider": "arxiv_atom",
    "checked": "2026-12-25"
   },
+  "arxiv:2612.34460": {
+   "title": "Strong locality and sharp insertion radii for unitary vertex operator algebras",
+   "authors": [
+    "Hao Wang",
+    "Jiang Yang"
+   ],
+   "year": 2026,
+   "container": "arXiv",
+   "retracted": false,
+   "provider": "arxiv_atom",
+   "checked": "2026-12-25"
+  },
   "arxiv:math-ph/0511034": {
    "title": "Tomita-Takesaki Modular Theory",
    "authors": [
@@ -1491,6 +1503,20 @@
    "provider": "crossref",
    "checked": "2026-12-25"
   },
+  "doi:10.1088/1367-2630/16/1/013009": {
+   "title": "The resource theory of stabilizer quantum computation",
+   "authors": [
+    "Veitch, Victor",
+    "Hamed Mousavian, S A",
+    "Gottesman, Daniel",
+    "Emerson, Joseph"
+   ],
+   "year": 2014,
+   "container": "New Journal of Physics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
   "doi:10.1090/bull/1540": {
    "title": "𝐸₈, the most exceptional group",
    "authors": [
@@ -1827,6 +1853,18 @@
    "provider": "crossref",
    "checked": "2026-12-25"
   },
+  "doi:10.1103/physrevd.14.1159": {
+   "title": "Comment on gauge theories without anomalies",
+   "authors": [
+    "Banks, Jay",
+    "Georgi, Howard"
+   ],
+   "year": 1976,
+   "container": "Physical Review D",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
   "doi:10.1103/physrevd.14.870": {
    "title": "Notes on black-hole evaporation",
    "authors": [
@@ -1887,24 +1925,6 @@
    ],
    "year": 2010,
    "container": "Physical Review D",
-   "retracted": false,
-   "provider": "crossref",
-   "checked": "2026-12-25"
-  },
-  "doi:10.1103/physrevlett.100.221803": {
-   "title": "Precision Measurement of Neutrino Oscillation Parameters with KamLAND",
-   "authors": [
-    "Abe, S.",
-    "Ebihara, T.",
-    "Enomoto, S.",
-    "Furuno, K.",
-    "Gando, Y.",
-    "Ichimura, K.",
-    "Ikeda, H.",
-    "Inoue, K."
-   ],
-   "year": 2008,
-   "container": "Physical Review Letters",
    "retracted": false,
    "provider": "crossref",
    "checked": "2026-12-25"

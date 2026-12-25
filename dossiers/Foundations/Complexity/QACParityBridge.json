@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "No quantum circuit of fixed depth with polynomially many qubits can compute the parity of n bits, even with gates of unbounded width.",
+    "plain_thesis": "No quantum circuit of fixed depth with polynomially many qubits can compute the parity of n bits, even with Toffoli gates of unbounded width.",
     "formal_envelope": "Re-exports OAI.QAC.parity_lower_bound as a zero-binder pure-kernel theorem under assert_no_sorry and assert_pure_kernel.",
     "proof_engine": "Direct kernel term projection from vendored OAI.QAC combined with build-gated pure-kernel axiom verification."
   },
@@ -25,20 +25,20 @@
   },
   "literature": {
     "bib_keys": [
-      "Wheeler1990",
+      "Moore1999",
       "OpenAIMath2026",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Wheeler1990",
-        "ref": "Information, Physics, Quantum foundations",
-        "role": "Background only. The question comes from circuit complexity."
+        "bib_key": "Moore1999",
+        "ref": "Proposition 1 and Section 5, question 1",
+        "role": "Proposed the circuit class QAC0, showed that parity and fanout are equivalent, and conjectured that QAC0 can do neither."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
         "ref": "OAI.QAC.ParityStatement",
-        "role": "Upstream Lean 4 proof of the constant-depth polynomial-ancilla QAC parity lower bound"
+        "role": "Upstream Lean 4 proof of Theorem 1 of OpenAI's \"Product-projection localization and the QAC0 parity lower bound\" (September 24, 2026). A second OpenAI manuscript, \"Regular trajectories, pruning and quantum parity\", proves the same bound."
       },
       "modern_refinements": []
     },
@@ -84,7 +84,7 @@
       "headline-scope-ledger",
       "pp-pillars"
     ],
-    "try_it": "For 1,024 bits a tree of two-bit gates needs 10 layers, and doubling the input adds one more. The theorem says that no fixed number of layers works for all lengths."
+    "try_it": "For 1,024 bits a tree of two-bit gates needs 10 layers, and doubling the input adds one more. The theorem says that even with Toffoli gates of any width, no fixed number of layers works for all lengths if the number of qubits grows only polynomially."
   },
   "counterfactuals": [
     {
@@ -113,7 +113,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Foundations.Complexity.QACParity.qac_parity_lower_bound",
-    "informal_claim": "No quantum circuit of fixed depth with polynomially many qubits can compute the parity of n bits, even with gates of unbounded width.",
+    "informal_claim": "No quantum circuit of fixed depth with polynomially many qubits can compute the parity of n bits, even with Toffoli gates of unbounded width.",
     "key_tactic_idioms": [
       "exact upstream term forw",
       "assert_pure_kernel axiom"
@@ -134,8 +134,8 @@
     ]
   },
   "open_next_step": "Unpack OAI.QAC.ParityStatement into native PhysProof quantum circuit types so QAC0 gate semantics interoperate directly.",
-  "history": "Furst, Saxe and Sipser proved the classical result in 1984. Moore asked the quantum question in 1999.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "history": "Ajtai (1983) and Furst, Saxe and Sipser (1984) independently proved the classical result. Moore asked the quantum question in 1999.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. In December 2026 Grier, Morris and Vasconcelos (arXiv:2612.13040) and Gretta and Joshi (arXiv:2612.13584) published papers that explain OpenAI's proof, rewrite it and build on it. They treat the mathematics; they do not discuss the Lean file. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
   "further_reading": [
     {
       "citation": "Furst, Saxe & Sipser 1984, Parity, circuits, and the polynomial-time hierarchy",

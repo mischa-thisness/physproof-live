@@ -28,15 +28,15 @@
   },
   "literature": {
     "bib_keys": [
-      "Mathlib4",
+      "Riemann1859",
       "PrimeNumberTheoremAnd",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Mathlib4",
-        "ref": "NumberTheory.LSeries",
-        "role": "Supplies the zeta function and its symmetry."
+        "bib_key": "Riemann1859",
+        "ref": "Monatsberichte der Berliner Akademie, November 1859",
+        "role": "Finds the symmetry between s and 1 - s."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
@@ -93,7 +93,7 @@
     {
       "hypothesis_label": "Off-critical-line real-part condition",
       "formal_binder": "(hre : s.re ≠ 1 / 2)",
-      "what_breaks_if_dropped": "On the line itself the mirror image equals the conjugate, and only two are left.",
+      "what_breaks_if_dropped": "On the line itself a zero is its own mirror image, and only it and its conjugate are left.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.ZetaZeroSymmetry.not_nodup_of_re_eq_half",
       "witness_module": "PhysProof.Analysis.ComplexAnalysis.ZetaZeroSymmetry"

@@ -28,14 +28,14 @@
   },
   "literature": {
     "bib_keys": [
-      "NielsenChuang2010",
+      "BravyiKitaev2005",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "NielsenChuang2010",
-        "ref": "Chapter 10",
-        "role": "Background: stabilizer states."
+        "bib_key": "BravyiKitaev2005",
+        "ref": "Section I, Fig. 1 and Definition 1",
+        "role": "Describes the octahedron of easy one-qubit states and the magic states outside it."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
@@ -120,7 +120,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Export the certificate for a three-qubit state.",
-  "history": "Farkas proved his lemma in 1902. Bravyi and Kitaev introduced magic states in 2005.",
+  "history": "Farkas published a complete proof of his lemma in 1898 and his best-known paper on it in 1902. Bravyi and Kitaev introduced magic states in 2005.",
   "further_reading": [
     {
       "citation": "Bravyi & Kitaev 2005, Universal quantum computation with ideal Clifford gates and noisy ancillas",

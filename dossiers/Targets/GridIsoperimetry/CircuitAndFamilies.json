@@ -21,23 +21,23 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel parallel shard importing GridIsoperimetry.Core (120 declarations, 0 sorrys, 0 custom axioms)."
+    "audit_notes": "Pure-kernel parallel shard importing GridIsoperimetry.Core (153 declarations, 0 sorrys, 0 custom axioms)."
   },
   "literature": {
     "bib_keys": [
-      "Hastings2007",
+      "BennettHarrowLeungSmolin2003",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Hastings2007",
-        "ref": "Area law in one dimension",
-        "role": "Background: boundaries limit entanglement."
+        "bib_key": "BennettHarrowLeungSmolin2003",
+        "ref": "Lemma 1",
+        "role": "Shows that one gate on two q-level sites creates at most 2 ln q of entanglement."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
         "ref": "PhysProof.Targets.GridIsoperimetry.CircuitAndFamilies",
-        "role": "120-theorem hierarchy lifting 2 D log q circuit and proper-box bounds."
+        "role": "153-theorem hierarchy lifting 2 D log q circuit and proper-box bounds."
       },
       "modern_refinements": []
     },
@@ -119,7 +119,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Prove Kitaev-Preskill topological entanglement entropy cancellation I_3 = -gamma.",
-  "history": "Hastings proved an area law for chains with an energy gap in 2007. The bound for circuits is simpler and goes back to work by Bravyi and others.",
+  "history": "Hastings proved an area law for chains with an energy gap in 2007. The bound for circuits is simpler. Bennett, Harrow, Leung and Smolin showed in 2003 how much entanglement one gate can make. Bravyi, Hastings and Verstraete showed in 2006 that local evolution adds entanglement in proportion to the boundary.",
   "further_reading": [
     {
       "citation": "Bravyi 2007, Upper bounds on entangling rates of bipartite Hamiltonians",

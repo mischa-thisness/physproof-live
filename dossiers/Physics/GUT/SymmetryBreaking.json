@@ -27,15 +27,15 @@
   },
   "literature": {
     "bib_keys": [
-      "OsterwalderSeiler1978",
+      "Elitzur1975",
       "FrohlichMorchioStrocchi1981",
       "Krippendorf2026SU5Lean"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "OsterwalderSeiler1978",
-        "ref": "Sections 3-4",
-        "role": "Background: gauge theories with a Higgs field on a lattice."
+        "bib_key": "Elitzur1975",
+        "ref": "Phys. Rev. D 12, 3978 (1975)",
+        "role": "Argues that a gauge symmetry cannot break spontaneously."
       },
       "direct_formalized_source": {
         "bib_key": "FrohlichMorchioStrocchi1981",
@@ -78,7 +78,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Textbooks say the Higgs field breaks a gauge symmetry. Elitzur's theorem says it cannot: a gauge symmetry is a redundancy in the description, and the average of anything that depends on the description is zero. What is really seen are combinations that do not depend on it, as Frohlich, Morchio and Strocchi (FMS) showed.",
+    "physical_picture": "Textbooks say the Higgs field breaks a gauge symmetry. Elitzur's theorem says it cannot: a gauge symmetry is a redundancy in the description, and the average of anything that depends only on the description is zero. What is really seen are combinations that do not depend on it, as Frohlich, Morchio and Strocchi (FMS) showed.",
     "paper_vs_kernel_trap": "The usual picture, `<Phi> = v`, holds only after a gauge has been chosen. The theorem works without that choice. It covers finite lattices, where every average is a finite integral.",
     "key_equation_ascii": "|Phi|^2 = (v + eta)^2 = v^2 + 2 v eta + eta^2",
     "glossary_anchors": [
@@ -109,7 +109,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.fms_mechanism_statement",
-    "informal_claim": "The FMS composites do not depend on the gauge, and to first order in the ripple eta they equal v^2 + 2 v eta.",
+    "informal_claim": "The FMS composites do not depend on the gauge, and to first order in the ripple eta the Higgs composite |Phi|^2 equals v^2 + 2 v eta.",
     "key_tactic_idioms": [
       "simp"
     ],
@@ -118,7 +118,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Extend the result to any compact group.",
-  "history": "Elitzur proved his theorem in 1975. Frohlich, Morchio and Strocchi gave the gauge-independent picture in 1981.",
+  "history": "Georgi and Glashow proposed the SU(5) theory in 1974. Elitzur proved his theorem in 1975. Frohlich, Morchio and Strocchi gave the gauge-independent picture in 1980, and in full in 1981.",
   "further_reading": [
     {
       "citation": "Elitzur 1975, Impossibility of spontaneously breaking local symmetries",

@@ -25,6 +25,7 @@
   },
   "literature": {
     "bib_keys": [
+      "Xu2021AlphaCROWN",
       "Zhang2018CROWN",
       "PhysProof2026",
       "Mathlib4"
@@ -32,7 +33,7 @@
     "lineage": {
       "origin": {
         "bib_key": "Zhang2018CROWN",
-        "ref": "Section 2",
+        "ref": "Section 3.2",
         "role": "Describes the lines used by Alpha-CROWN."
       },
       "direct_formalized_source": {
@@ -40,9 +41,15 @@
         "ref": "AlphaCrownBridge",
         "role": "Our own proof for fixed-point numbers."
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "Xu2021AlphaCROWN",
+          "ref": "Section 3.1",
+          "role": "Tunes the lower slopes by gradient descent. This is Alpha-CROWN."
+        }
+      ]
     },
-    "hypothesis_delta": "The lower and the upper line may have different slopes.",
+    "hypothesis_delta": "Two inputs only, in fixed-point numbers, with the rounding error added to the bounds. Different slopes for the two lines are already in CROWN.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib supplies the general background, not this fixed-point version.",
@@ -60,7 +67,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Exact real-number soundness for 2-input Q4.11 fixed-point asymmetric affine ReLU bounds over closed rectangular.",
+      "validity_envelope": "Real-number soundness for two inputs in a closed rectangle, in fixed point with 20 fractional bits.",
       "where_idealization_breaks": [
         "Each neuron is treated alone, which loses accuracy in wide layers."
       ],
@@ -136,7 +143,7 @@
     ]
   },
   "open_next_step": "Allow any number of inputs.",
-  "history": "CROWN appeared in 2018 and Alpha-CROWN, with free slopes, in 2021.",
+  "history": "CROWN appeared in 2018 and picked each lower slope by a simple rule. Alpha-CROWN, in 2021, tunes the slopes by gradient descent.",
   "further_reading": [
     {
       "citation": "Xu et al. 2021, Fast and complete: enabling complete neural network verification with rapid and massively parallel incomplete verifiers",

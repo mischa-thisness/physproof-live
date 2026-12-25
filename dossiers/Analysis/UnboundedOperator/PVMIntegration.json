@@ -33,12 +33,13 @@
   },
   "literature": {
     "bib_keys": [
+      "ReedSimon1980",
       "ReedSimon1975"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. I Ch. VII.2-VII.3",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Ch. VII.1-VII.3",
         "role": "Introduces continuous versus Borel functional calculus."
       },
       "direct_formalized_source": {
@@ -68,7 +69,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Pure mathematical projection-valued measure.",
       "where_idealization_breaks": [
-        "Grid sampling stays valid for continuous functions."
+        "Grid sampling stays valid for bounded continuous functions."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -83,7 +84,7 @@
   },
   "pedagogy": {
     "physical_picture": "To integrate a function you might sample it at the grid points k / 2^n and refine the grid. For a projection-valued measure that fails. A particle that sits exactly at 1/3 is never on such a grid, however fine, so the sum misses it for ever.",
-    "paper_vs_kernel_trap": "The argument looks right for continuous functions, and there it works. It fails for a function that jumps at a single point, which `dyadic_reading_refuted` exploits.",
+    "paper_vs_kernel_trap": "The argument looks right for bounded continuous functions, and there it works. It fails for a function that jumps at a single point, which `dyadic_reading_refuted` exploits.",
     "key_equation_ascii": "E = point mass at 1/3,  f = 1 at 1/3 and 0 elsewhere:  every grid sum = 0, true value = 1",
     "glossary_anchors": [
       "assert-pure-kernel"

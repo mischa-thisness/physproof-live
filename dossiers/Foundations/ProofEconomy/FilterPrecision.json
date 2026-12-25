@@ -25,21 +25,34 @@
   },
   "literature": {
     "bib_keys": [
+      "Ioannidis2005",
+      "Bayes1763",
       "Tao2026ICM",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Tao2026ICM",
-        "ref": "Lecture",
-        "role": "Applies the idea to mathematics with computers."
+        "bib_key": "Bayes1763",
+        "ref": "Phil. Trans. 53, 370-418",
+        "role": "Source of Bayes' rule."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
         "ref": "ProofEconomy.FilterPrecision",
         "role": "Our own proof."
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "Ioannidis2005",
+          "ref": "Formula for PPV",
+          "role": "Uses the same formula for published research findings."
+        },
+        {
+          "bib_key": "Tao2026ICM",
+          "ref": "Lecture",
+          "role": "Background: reporting bias and AI filters in mathematics, without formulas."
+        }
+      ]
     },
     "hypothesis_delta": "Fixed rates, without uncertainty about them.",
     "ecosystem_parity": {

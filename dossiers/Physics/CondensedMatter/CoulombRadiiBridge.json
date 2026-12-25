@@ -25,22 +25,21 @@
   },
   "literature": {
     "bib_keys": [
-      "GlimmJaffe1987",
+      "Solovej2016",
       "OpenAIMath2026",
-      "Defenu2023LongRangeRMP",
       "Mathlib4",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "GlimmJaffe1987",
-        "ref": "General reference",
-        "role": "Background on quantum many-body systems only. The theory of heavy atoms is due to Lieb, Simon and Solovej."
+        "bib_key": "Solovej2016",
+        "ref": "Section 3, Eq. (2) (arXiv:1601.00497)",
+        "role": "States this law, with this constant, as an open conjecture. Solovej had proved it in Hartree-Fock theory in 2003 (Theorem 1.5)."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
         "ref": "OAI.NeutralAtom outer-radii theorem",
-        "role": "Upstream Lean 4 formalization of the m^(1/3) outer atomic radius limit."
+        "role": "Upstream Lean 4 formalization of OpenAI, Generalized outer-electron radii of neutral Coulomb atoms (24 September 2026): m^(1/3) times the outer radius tends to a constant."
       },
       "modern_refinements": []
     },
@@ -62,7 +61,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Non-relativistic neutral many-electron Coulomb ground states in dimensionless atomic units in the large-N and large-m outer-shell semiclassical.",
+      "validity_envelope": "Ground states of neutral atoms with non-relativistic electrons and Coulomb forces, in atomic units. First the nuclear charge goes to infinity, then m, the number of electrons left outside the radius.",
       "where_idealization_breaks": [
         "Real heavy atoms terminate at Z <= 118 where relativistic s-orbital contraction and d/f-orbital expansion reshape."
       ],
@@ -78,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Uranium has 92 electrons and hydrogen one, yet the atoms are close in size. This is a precise version: count electrons from the outside in, and the outer radius that leaves m of them outside scales as m^(-1/3), with a constant that does not depend on the element.",
+    "physical_picture": "Caesium has 55 electrons and lithium three, yet a caesium atom is less than twice as wide. This is a precise version: count electrons from the outside in, and the outer radius that leaves m of them outside scales as m^(-1/3), with a constant that does not depend on the element.",
     "paper_vs_kernel_trap": "The limits come in a fixed order: first the nuclear charge goes to infinity, then m. So the theorem describes the outer part of very heavy atoms, not any atom in the periodic table. It takes the ground states as given and does not prove that they exist.",
     "key_equation_ascii": "m^(1/3) * R(m) --> (81 pi^2 / 2)^(1/3) = 7.37, for the largest and the smallest limiting radius",
     "glossary_anchors": [
@@ -92,7 +91,7 @@
     {
       "hypothesis_label": "Normalized ground-state minimality of Psi(N)",
       "formal_binder": "(hΨ : ∀ N : ℕ, OAI.NeutralAtom.IsNormalizedGroundState)",
-      "what_breaks_if_dropped": "Without hPsi : forall N, OAI.NeutralAtom.IsNormalizedGroundState (N + 1) (Psi N), excited or unnormalized wavefunctions violate the radius limit.",
+      "what_breaks_if_dropped": "Without hPsi : forall N, OAI.NeutralAtom.IsNormalizedGroundState (N + 1) (Psi N), the wavefunction could be unnormalized or highly excited, and then the limit can fail.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -128,7 +127,7 @@
     "featured_decls": []
   },
   "open_next_step": "Pair the outer-radius m^(1/3) limit with an explicit proof of ground-state existence for neutral atoms.",
-  "history": "Lieb and Simon made Thomas-Fermi theory rigorous in 1977. Solovej proved the matching result in Hartree-Fock theory in 2003.",
+  "history": "Lieb and Simon made Thomas-Fermi theory rigorous in 1977. Solovej proved the matching result in Hartree-Fock theory in 2003. In 2016 he conjectured it, with the same constant, for the full many-electron problem; that is the statement here.",
   "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
   "further_reading": [
     {

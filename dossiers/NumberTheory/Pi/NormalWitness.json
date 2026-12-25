@@ -29,7 +29,7 @@
     "bib_keys": [
       "Stoneham1973",
       "BaileyCrandall2002",
-      "Kolmogorov1965",
+      "MartinLof1966",
       "PhysProof2026"
     ],
     "lineage": {
@@ -45,7 +45,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Covers all coprime integers b, c >= 2, without the restriction to odd primes.",
+    "hypothesis_delta": "Same range as Bailey and Crandall (2002): all coprime integers b, c >= 2. Stoneham needed an odd prime c and b a primitive root of c^2.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Has no constructed Borel-normal number.",
@@ -80,7 +80,7 @@
   },
   "pedagogy": {
     "physical_picture": "Spacing the terms at b^(-c^k) fixes ever longer windows of base-b digits.",
-    "paper_vs_kernel_trap": "Papers lift the exponent for every prime that divides c; in Lean the prime 2 needs a case of its own.",
+    "paper_vs_kernel_trap": "The order of b modulo powers of c is found prime by prime, and the prime 2 needs a case of its own. That is so in Lean, and also in the lemma of Korobov behind the paper's proof.",
     "key_equation_ascii": "stoneham(b, c) = sum_{k>=1} 1 / (c^k b^(c^k))",
     "glossary_anchors": [
       "pi-normality",
@@ -141,5 +141,5 @@
     ]
   },
   "open_next_step": "Bound the discrepancy of the digits.",
-  "history": "Borel proved in 1909 that almost all numbers are normal, without naming one. Champernowne gave 0.123456789101112... in 1933, and Stoneham his constants in 1973."
+  "history": "Borel stated in 1909 that almost all numbers are normal, without naming one; Faber (1910) and Hausdorff (1914) repaired the gaps in his proof. Champernowne gave 0.123456789101112... in 1933, and Stoneham his constants in 1973."
 }

@@ -25,22 +25,28 @@
   },
   "literature": {
     "bib_keys": [
+      "Hilbert1917",
       "EHT2019",
-      "CODATA2022",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "EHT2019",
-        "ref": "Paper I",
-        "role": "Measures the ring that surrounds the shadow."
+        "bib_key": "Hilbert1917",
+        "ref": "Second communication, circular light orbits",
+        "role": "Finds the circular orbit of light at one and a half horizon radii."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
         "ref": "PhotonSphere",
         "role": "Our own proof."
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "EHT2019",
+          "ref": "Paper I",
+          "role": "Measures the ring that surrounds the shadow."
+        }
+      ]
     },
     "hypothesis_delta": "Starts from the known barrier formula, not from the curved spacetime itself.",
     "ecosystem_parity": {
@@ -116,7 +122,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Derive the barrier from the curved spacetime.",
-  "history": "David Hilbert found the circular light orbit in 1917. Synge described the shadow in 1966, and the Event Horizon Telescope took the first picture in 2019.",
+  "history": "David Hilbert found the circular light orbit in 1917. Synge described the shadow in 1966, and the Event Horizon Telescope published the first picture in 2019, from observations made in 2017.",
   "further_reading": [
     {
       "citation": "Synge 1966, The escape of photons from gravitationally intense stars",

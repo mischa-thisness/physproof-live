@@ -78,8 +78,8 @@
   },
   "pedagogy": {
     "physical_picture": "Let a clever but unproven controller fly, with a simple proven one watching. If the clever one steps out of line, the simple one takes over in time. This works out how much margin that takes, including what happens between two clock ticks. The scheme is called Simplex.",
-    "paper_vs_kernel_trap": "Requiring that the energy-like function falls for ever is impossible, since it cannot go below zero. So the rule has two parts: fall when outside the target, and stay trapped inside it. `epsOdeMargin` is the allowance for the time between ticks.",
-    "key_equation_ascii": "deltaV(u_nn) + epsOdeMargin(p) <= -rho => V_inter(t) <= vMax",
+    "paper_vs_kernel_trap": "Requiring that the energy-like function falls by a fixed amount at every tick for ever is impossible, since it cannot go below zero. So the rule has two parts: fall when outside the target, and stay trapped inside it. `epsOdeMargin` is the allowance for the time between ticks.",
+    "key_equation_ascii": "V(now) + epsOdeMargin(p) <= vMax  &  deltaV(u_nn) + epsOdeMargin(p) <= -rho  =>  V_inter(t) <= vMax",
     "glossary_anchors": [
       "cic0",
       "lyapunov-crown",
@@ -140,7 +140,7 @@
     ]
   },
   "open_next_step": "Connect the bounds with real differential equations.",
-  "history": "Sha described the Simplex architecture in 2001.",
+  "history": "Sha described the Simplex architecture in a 1995 report. Seto, Krogh, Sha and Chutinan presented it for control system upgrades in 1998, and in 2001 Sha wrote about using simplicity to control complexity.",
   "further_reading": [
     {
       "citation": "Sha 2001, Using simplicity to control complexity",

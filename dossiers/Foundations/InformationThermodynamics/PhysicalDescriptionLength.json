@@ -33,12 +33,12 @@
     "lineage": {
       "origin": {
         "bib_key": "Landauer1961",
-        "ref": "Sec. 2",
+        "ref": "Sec. 4",
         "role": "Heat of erasing a bit."
       },
       "direct_formalized_source": {
         "bib_key": "Aurell2011OptimalLandauer",
-        "ref": "Main result",
+        "ref": "Eq. (23) in arXiv:1012.2037",
         "role": "Heat of moving a system in finite time."
       },
       "modern_refinements": []
@@ -121,11 +121,15 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Fill in measured values for a real chip.",
-  "history": "Landauer set the price of forgetting in 1961, and Bennett showed in 1973 that computing can avoid it. Aurell and colleagues found the cost of haste in 2011.",
+  "history": "Landauer set the price of forgetting in 1961, and Bennett showed in 1973 that computing can avoid it. Schmiedl and Seifert found the least cost of haste for a particle in a spring-like trap in 2007, and Aurell and colleagues solved the general case in 2011.",
   "further_reading": [
     {
       "citation": "Aurell, Gawedzki, Mejia-Monasterio, Mohayaee & Muratore-Ginanneschi 2012, Refined second law of thermodynamics for fast random processes",
       "id": "doi:10.1007/s10955-012-0478-x"
+    },
+    {
+      "citation": "Shaw, Cohan, Eisenstein & Toutanova 2025, Bridging Kolmogorov complexity and deep learning: asymptotically optimal description length objectives for Transformers",
+      "id": "arxiv:2509.22445"
     }
   ]
 }

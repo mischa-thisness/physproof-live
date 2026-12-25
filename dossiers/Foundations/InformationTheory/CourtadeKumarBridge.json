@@ -27,19 +27,19 @@
   },
   "literature": {
     "bib_keys": [
-      "NielsenChuang2010",
+      "KumarCourtade2013",
       "OpenAIMath2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "NielsenChuang2010",
-        "ref": "Ch. 11",
-        "role": "Textbook background on entropy and mutual information."
+        "bib_key": "KumarCourtade2013",
+        "ref": "Conjecture 1",
+        "role": "States the bound as a conjecture."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
         "ref": "OAI.LeanBlast.CourtadeKumar",
-        "role": "Proves the bound for flip rates up to 1/2."
+        "role": "Proves the bound for flip rates up to 1/2, as part of the OpenAI manuscript \"Sharp binary-information contraction on the discrete cube\" (24 September 2026)."
       },
       "modern_refinements": []
     },
@@ -50,7 +50,7 @@
       "physlib_physlean": "No counterpart.",
       "coq_rocq": "Infotheo covers the binary symmetric channel.",
       "isabelle_afp": "Covers Shannon coding.",
-      "other_lean": "Proved in the vendored OAI.LeanBlast."
+      "other_lean": "Proved in the vendored OAI.LeanBlast. Chen et al. (arXiv:2609.24931) and Mahdavifar and Beirami (arXiv:2609.26444) report Lean proofs of their own."
     }
   },
   "empirical": {
@@ -119,7 +119,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Identify the vendored mutual information with that of PhysProof.",
-  "history": "Courtade and Kumar made the conjecture in 2014. It was known for high noise by work of Samorodnitsky.",
+  "history": "Kumar and Courtade made the conjecture in 2013, and Samorodnitsky proved it for high noise. In September 2026 three groups posted proofs: Ky and Tran, Chen et al., and Mahdavifar and Beirami. OpenAI released its proof in October, and Kramer and Saglam posted a short one in November.",
   "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
   "further_reading": [
     {

@@ -125,7 +125,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Apply it to the import graph of the library.",
-  "history": "Cech introduced his cohomology in 1932. Penrose used his triangle to explain it in 1992.",
+  "history": "Cech published a homology theory built on open covers in 1932. Steenrod first defined the matching cohomology, which carries Cech's name, in 1936. Penrose used his triangle to explain cohomology in 1991 (reprinted in 1992).",
   "further_reading": [
     {
       "citation": "Penrose 1992, On the cohomology of impossible figures",

@@ -25,21 +25,27 @@
   },
   "literature": {
     "bib_keys": [
-      "Arnold1989",
+      "DiPernaLions1989",
       "OpenAIMath2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Arnold1989",
-        "ref": "General reference",
-        "role": "Background on the mechanics of colliding spheres."
+        "bib_key": "DiPernaLions1989",
+        "ref": "Ann. of Math. 130 (1989), 321-366",
+        "role": "Introduces this kind of weak solution and proves that it exists for all time."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
-        "ref": "OAI.BoltzmannNonuniqueness",
+        "ref": "OAI.BoltzmannNonuniqueness; formalizes \"Nonuniqueness for the periodic hard-sphere Boltzmann equation\" (OpenAI, 23 September 2026)",
         "role": "Upstream Lean 4 formalization of periodic hard-sphere Boltzmann nonuniqueness from bounded-velocity data"
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "OpenAIMath2026",
+          "ref": "\"Nonuniqueness with local conservation for the hard-sphere Boltzmann equation\", 5 October 2026",
+          "role": "Claims two solutions that also conserve mass, momentum and energy exactly at every place. Not covered by this Lean proof."
+        }
+      ]
     },
     "hypothesis_delta": "Establishes nonuniqueness inside admissible global renormalized solutions despite bounded initial velocity support.",
     "ecosystem_parity": {
@@ -59,9 +65,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Mathematical continuum Boltzmann-Grad kinetic limit on a periodic torus with idealized.",
+      "validity_envelope": "Mathematical continuum Boltzmann-Grad kinetic limit on a periodic torus with idealized hard-sphere collisions.",
       "where_idealization_breaks": [
-        "Real dilute gases have finite molecular diameter and finite particle."
+        "Real dilute gases have molecules of finite size and a finite number of them."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,7 +83,7 @@
   "pedagogy": {
     "physical_picture": "Boltzmann's equation says how a gas settles. DiPerna and Lions showed that it always has solutions of a weak kind. This says that kind is too weak: the same gas at the start can have two futures.",
     "paper_vs_kernel_trap": "Both solutions in `periodic_hard_sphere_boltzmann_nonuniqueness` have finite entropy and energy bounds, are continuous in the weak sense for all time, and are strongly continuous early on. The theorem does not say that a real gas has two futures; it says that this notion of solution does not single one out.",
-    "key_equation_ascii": "exists f0 (bounded-v), exists F != G: AdmissibleGlobal(f0, F) & AdmissibleGlobal(f0)",
+    "key_equation_ascii": "exists f0 (bounded-v), exists F != G: AdmissibleGlobal(f0, F) & AdmissibleGlobal(f0, G)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",

@@ -25,19 +25,19 @@
   },
   "literature": {
     "bib_keys": [
-      "Bhatia1997",
+      "Crouzeix2004",
       "OpenAIMath2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Bhatia1997",
-        "ref": "Ch. I & VI (Numerical Range and Operator Inequalities)",
-        "role": "Background on the numerical range and on norms of matrices."
+        "bib_key": "Crouzeix2004",
+        "ref": "Integral Equations Operator Theory 48, 461-477 (2004)",
+        "role": "States the conjecture that the best constant is 2."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
         "ref": "OAI.CrouzeixHilbert",
-        "role": "Supplies the mechanized Lean 4 definitions and proof of crouzeix_hilbert bridged."
+        "role": "Supplies the Lean 4 definitions and proof. The accompanying manuscripts are \"The complete Crouzeix theorem\" and \"A direct proof of the complete Crouzeix inequality\" (OpenAI, September 2026)."
       },
       "modern_refinements": []
     },
@@ -61,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Pure mathematical bounded operator theory on arbitrary universe-polymorphic complex Hilbert.",
       "where_idealization_breaks": [
-        "Unbounded non-self-adjoint generators whose numerical range covers half-planes."
+        "Unbounded operators are outside this Lean statement. When the numerical range fills a half-plane, von Neumann's inequality even gives the better constant 1."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -114,7 +114,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Bridge OAI.CrouzeixHilbert.Operator H directly to Mathlib ContinuousLinearMap (H ->L[C] H).",
-  "history": "Crouzeix made the conjecture in 2004. He proved it with 11.08 in 2007, and Crouzeix and Palencia reached 1 + sqrt 2 in 2017.",
+  "history": "Crouzeix made the conjecture in 2004. He proved it with 11.08 in 2007, and Crouzeix and Palencia reached 1 + sqrt 2 in 2017. Jin, then Lorist and Schwenninger, posted proofs with 2 in July and August 2026. The proof used here also covers matrix-valued functions.",
   "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
   "further_reading": [
     {

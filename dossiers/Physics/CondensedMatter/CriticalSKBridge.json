@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure-kernel bridge module exposing high-probability n^(2/3) continuous-time and n^(5/3) discrete-time Glauber mixing lower bounds, covariance norm scaling.",
+    "plain_thesis": "At the critical temperature, the Sherrington-Kirkpatrick spin glass needs at least n^(2/3 - eps) units of time, or n^(5/3 - eps) single moves, to mix, with probability tending to 1. The norm of the spin covariance matrix grows like n^(2/3).",
     "formal_envelope": "Re-exports disorder-probability convergence to 1 for n^(2/3 - eps) continuous and n^(5/3 - eps) discrete mixing lower bounds.",
     "proof_engine": "Thin bridge re-exporting three OAI.CriticalSK theorems using exact and simp under AssertPureKernel standard-axiom verification."
   },
@@ -25,22 +25,21 @@
   },
   "literature": {
     "bib_keys": [
-      "GlimmJaffe1987",
+      "SherringtonKirkpatrick1975",
       "OpenAIMath2026",
-      "Defenu2023LongRangeRMP",
       "Mathlib4",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "GlimmJaffe1987",
-        "ref": "General reference",
-        "role": "Background on statistical mechanics only."
+        "bib_key": "SherringtonKirkpatrick1975",
+        "ref": "Phys. Rev. Lett. 35, 1792 (1975)",
+        "role": "Introduced the model. The critical time scale n^(2/3) follows from scaling arguments and was seen in simulations by Billoire and Campbell (arXiv:1105.1902)."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
         "ref": "OAI.CriticalSK critical Glauber mixing formalization",
-        "role": "Upstream Lean 4 proof of n^(2/3) continuous and n^(5/3) discrete critical SK."
+        "role": "Upstream Lean 4 proof of the lower bounds n^(2/3 - eps) (continuous time) and n^(5/3 - eps) (single moves) in OpenAI, Critical slowing down in the Sherrington-Kirkpatrick model (24 September 2026)."
       },
       "modern_refinements": []
     },
@@ -62,7 +61,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Infinite-range all-to-all Ising spin glass with i.i.d.",
+      "validity_envelope": "Ising spin glass with couplings between all pairs, drawn independently from a Gaussian of mean 0 and variance 1/n, without external field, at the critical inverse temperature 1.",
       "where_idealization_breaks": [
         "Real spin glasses have short-range or decaying couplings in three dimensions, not couplings between all pairs."
       ],
@@ -79,7 +78,7 @@
   },
   "pedagogy": {
     "physical_picture": "Seat a thousand people, each of whom likes some and dislikes others at random, and let them switch tables one at a time. At a critical level of stubbornness they take extraordinarily long to settle. The Sherrington-Kirkpatrick mixing theorem says how long, at least.",
-    "paper_vs_kernel_trap": "`critical_mixing_lower_bounds` is a lower bound with a small loss: the time exceeds n^(2/3 - eps) for every eps > 0, with probability tending to 1 over the random couplings. It does not say that n^(2/3) is the right answer.",
+    "paper_vs_kernel_trap": "`critical_mixing_lower_bounds` is a lower bound with a small loss: the time exceeds n^(2/3 - eps) for every eps > 0, with probability tending to 1 over the random couplings. It does not say that n^(2/3) is the right answer. A separate OpenAI manuscript, Critical mixing in the Sherrington-Kirkpatrick model, claims that it is, but that part has no Lean proof.",
     "key_equation_ascii": "Tendsto (fun n => (OAI.CriticalSK.disorderLaw n).real {W | (n : ℝ) ^ (2 / 3 - ε) ≤ OAI.CriticalSK.continuousMixingTime W}) atTop (𝓝 1) ∧ Tendsto (fun n => (OAI.CriticalSK.disorderLaw n).real {W | (n : ℝ) ^ (5 / 3 - ε) ≤ (OAI.CriticalSK.discreteMixingTime W : ℝ)}) atTop (𝓝 1)",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -132,8 +131,8 @@
       }
     ]
   },
-  "open_next_step": "Add a matching upper bound for beta < 1, where mixing should take about n log n moves.",
-  "history": "Sherrington and Kirkpatrick introduced the model in 1975, and Parisi's solution of 1979 earned a share of the 2021 Nobel Prize.",
+  "open_next_step": "Add an upper bound for beta < 1. Mixing in about n log n moves is proved for beta < 1/2 (Wang, arXiv:2608.22159). An OpenAI manuscript claims it for every beta < 1, without a Lean proof.",
+  "history": "Sherrington and Kirkpatrick introduced the model in 1975, and Parisi's solution of 1979 earned a share of the 2021 Nobel Prize. Billoire and Campbell saw the expected time scale n^(2/3) at the critical point in simulations in 2011.",
   "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
   "further_reading": [
     {

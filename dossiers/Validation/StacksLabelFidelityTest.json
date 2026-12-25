@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "In 24 sampled labels of another project's library, 5 claimed more than the theorem says, in both of two reviews.",
+    "plain_thesis": "In 24 labels from the AI-written part of another project's library, 5 claimed more than the theorem says, in two reviews.",
     "formal_envelope": "Reviews by our AI agents, 2026.",
     "proof_engine": "Checks the counts."
   },
@@ -43,7 +43,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "32 labels in two groups.",
+    "hypothesis_delta": "24 labels by AI, 8 reviewed by people.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
       "mathlib4": "Distinct PhysProof verification or vendored PDE module.",

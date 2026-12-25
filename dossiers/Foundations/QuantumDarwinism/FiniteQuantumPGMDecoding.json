@@ -32,12 +32,12 @@
       "origin": {
         "bib_key": "HausladenWootters1994",
         "ref": "J. Mod. Opt. 41, 2385 (1994)",
-        "role": "Introduced the Pretty Good Measurement square-root POVM for distinguishing quantum states"
+        "role": "Named the pretty good measurement and gave simple error bounds. The square-root measurement itself goes back to Belavkin, Stochastics 1, 315 (1975), doi:10.1080/17442507508833114."
       },
       "direct_formalized_source": {
         "bib_key": "BarnumKnill2002",
         "ref": "J. Math. Phys. 43, 2097 (2002)",
-        "role": "Near-optimal PGM reversal/decoding fidelity and Gram-operator square-root structure"
+        "role": "Proves the measurement near-optimal with the same square-root blocks, but has no entropy bound. The closest published step is Lemma 1 of Buhrman and others, Phys. Rev. A 78, 022316 (2008), whose proof writes the success probability as an entropy."
       },
       "modern_refinements": []
     },
@@ -59,7 +59,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Arbitrary finite-alphabet discrete ensembles of finite-dimensional mixed quantum states decoded.",
+      "validity_envelope": "Any finite list of finite-dimensional mixed quantum states, decoded with the pretty good measurement.",
       "where_idealization_breaks": [
         "The recipe is good but in general not the best possible."
       ],
@@ -89,7 +89,7 @@
     {
       "hypothesis_label": "Positive-semidefinite operator spectrum",
       "formal_binder": "(hA : 0 ≤ A) in invSqrt_conj_self",
-      "what_breaks_if_dropped": "If the states do not carry full information, the bound allows for a positive error.",
+      "what_breaks_if_dropped": "If A had a negative eigenvalue, this inverse square root would be zero there, and the product would miss part of its support.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.QuantumDarwinism.FiniteQuantumPGMDecoding.invSqrt_conj_self",
       "witness_module": "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPGMDecoding"
@@ -129,5 +129,5 @@
     ]
   },
   "open_next_step": "Prove that its error is at most twice the smallest possible.",
-  "history": "Hausladen and Wootters introduced the measurement in 1994. Barnum and Knill proved in 2002 that it is never much worse than the best one."
+  "history": "Belavkin introduced the measurement in 1975, and Hausladen and Wootters reintroduced it in 1994 as the \"pretty good\" measurement. Barnum and Knill showed in 2002 that its error is at most twice the smallest possible, and repaired a gap in the proof in 2026."
 }

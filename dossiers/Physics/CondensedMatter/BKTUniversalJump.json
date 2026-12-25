@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "A thin film of helium becomes a superfluid in one sudden step, and the size of the step is the same for every film: 2/pi in natural units.",
+    "plain_thesis": "A thin film of helium becomes a superfluid in one sudden step. The size of the step, divided by the temperature where it happens, is the same for every film: 2/pi in natural units.",
     "formal_envelope": "Proved for the flow equations of Kosterlitz and Thouless, with the size of the step also given in laboratory units.",
     "proof_engine": "Finds a conserved quantity of the flow and solves the boundary case exactly."
   },
@@ -39,7 +39,7 @@
       "direct_formalized_source": {
         "bib_key": "NelsonKosterlitz1977",
         "ref": "PRL 39, 1201 (1977)",
-        "role": "States the flow equations used here."
+        "role": "Finds the step from the flow equations. The equations, and the very fast growth of the correlation length, are from Kosterlitz, J. Phys. C 7, 1046 (1974)."
       },
       "modern_refinements": []
     },
@@ -104,7 +104,7 @@
   },
   "pedagogy": {
     "physical_picture": "Cool a thin film of helium and it becomes a superfluid in one sudden step. Thicker films make the step at a higher temperature, and the step is larger; but the step divided by that temperature is the same for every film. Tiny whirlpools, bound in pairs below the Kosterlitz-Thouless transition and free above it, are the cause.",
-    "paper_vs_kernel_trap": "The theorem studies two equations that physicists derived for the stiffness and for the density of vortices. `ktSeparatrix` is the exact solution on the boundary; it ends at 2/pi.",
+    "paper_vs_kernel_trap": "The theorem studies two equations that physicists derived for the stiffness and for the fugacity of vortices, which says how easily a vortex appears. `ktSeparatrix` is the exact solution on the boundary; it ends at 2/pi.",
     "key_equation_ascii": "x' = -y^2,  y' = -x y   =>   x^2 - y^2 constant;   critical stiffness = 2/pi",
     "glossary_anchors": [
       "e-tiers"
@@ -133,9 +133,9 @@
     "si_dimensions": "kg m^-2 K^-1",
     "codata_or_pdg_anchor": "CODATA 2022 / 2019 SI exact h = 6.62607015e-34 J s, k_B.",
     "characteristic_lab_scale": "rho_s(T_KT^-)/T_KT = 3.50e-8 kg m^-2 K^-1 in adsorbed He-4 films near",
-    "breakdown_scale": "Film thickness below ~2 atomic layers (substrate pinning), thick films",
+    "breakdown_scale": "Film thickness below ~1.6 atomic layers (the helium next to the surface does not flow), and thick films, which behave like bulk helium",
     "falsification_protocol": {
-      "observable_inequality": "|rho_s(T_KT^-) / T_KT - (2 / pi) * k_B * m_He4^2 / hbar^2| <= 2.",
+      "observable_inequality": "|rho_s(T_KT^-) / T_KT - (2 / pi) * k_B * m_He4^2 / hbar^2| <= 0.455e-8 kg m^-2 K^-1",
       "apparatus_class": "High-Q torsional oscillator measuring period shift and dissipation of",
       "refuting_outcome": "Zero-frequency extrapolated superfluid jump matching half (1/pi)",
       "executable_check_ref": "PhysProof.bkt_wrong_stiffness_half_refuted"
@@ -163,7 +163,7 @@
     "featured_decls": []
   },
   "open_next_step": "Derive the flow equations from a lattice model.",
-  "history": "Kosterlitz and Thouless explained the transition in 1973 and shared the 2016 Nobel Prize. Nelson and Kosterlitz predicted the universal step in 1977, and Bishop and Reppy measured it in 1978.",
+  "history": "Berezinskii first saw that vortices could drive a transition. Kosterlitz and Thouless explained it in 1973 and shared the 2016 Nobel Prize with Haldane. Nelson and Kosterlitz predicted the universal step in 1977. In 1978 Rudnick, and Bishop and Reppy, confirmed it by experiment.",
   "further_reading": [
     {
       "citation": "Kosterlitz & Thouless 1973, Ordering, metastability and phase transitions in two-dimensional systems",

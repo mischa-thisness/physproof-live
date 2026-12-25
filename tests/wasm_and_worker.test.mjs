@@ -2511,7 +2511,8 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   // 1. Compiled chronicle.json & history.json schema + invariants
   assert.equal(chronicleDoc.schema, 'ppl-chronicle-v1');
   assert.ok(Array.isArray(chronicleDoc.milestones) && chronicleDoc.milestones.length >= 6, 'chronicle.json must have >= 6 milestones');
-  assert.equal(chronicleDoc.milestones[0].id, 'yang-mills-and-reconstruction-axioms-restated', 'Latest milestone must be yang-mills-and-reconstruction-axioms-restated');
+  assert.equal(chronicleDoc.milestones[0].id, 'pillar-pages-checked-against-their-papers', 'Latest milestone must be pillar-pages-checked-against-their-papers');
+  assert.ok(chronicleDoc.milestones.some((m) => m.id === 'yang-mills-and-reconstruction-axioms-restated'), 'yang-mills-and-reconstruction-axioms-restated must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'wrong-values-removed-grades-corrected-in-lean'), 'wrong-values-removed-grades-corrected-in-lean must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'evidence-grades-corrected-downward'), 'evidence-grades-corrected-downward must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'path-a-curated-pillar-sweep-pp0279-pp0332'), 'path-a-curated-pillar-sweep-pp0279-pp0332 must remain in chronicle milestones');
@@ -3387,7 +3388,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.19.54');
+  assert.equal(initJson.result.serverInfo.version, '0.19.55');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3420,7 +3421,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.19.54');
+    assert.equal(doc.version, '0.19.55');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -3800,7 +3801,7 @@ test('Gate 0 Contract Harness (CNL-20261208-E8E3): decoupled SSR_TOKEN_RE across
     assert.ok(m && m[1] === expectedById[id], `SSR_TOKEN_RE broke after additive class/attr refactor on #${id}`);
   }
   const withTagsMeta = { ...sampleMeta, stats: { ...sampleMeta.stats, pillar_tags: 254, pillar_modules: 189, scope_headlines: 181, max_depth: 67 } };
-  const hydratedTags = ssrInjectHeaderMetrics(htmlSrc, withTagsMeta, 'SEA', 'HTTP/3', '0.19.54');
+  const hydratedTags = ssrInjectHeaderMetrics(htmlSrc, withTagsMeta, 'SEA', 'HTTP/3', '0.19.55');
   assert.equal(hydratedTags.match(/id="stat-pillars"[^>]*>([^<]*)</)?.[1], '254 PP · L67');
   assert.equal(hydratedTags.match(/id="stat-pillars-sub"[^>]*>([^<]*)</)?.[1], '189 mod · 181 scoped');
   assert.ok(SSR_TOKEN_RE instanceof RegExp);

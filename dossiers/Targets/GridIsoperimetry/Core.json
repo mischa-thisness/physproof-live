@@ -25,14 +25,14 @@
   },
   "literature": {
     "bib_keys": [
-      "LiebRuskai1973",
+      "BollobasLeader1991",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "LiebRuskai1973",
-        "ref": "J. Math. Phys. 14, 1938 (1973)",
-        "role": "Strong subadditivity, used for the entropy part."
+        "bib_key": "BollobasLeader1991",
+        "ref": "Combinatorica 11, 299 (1991)",
+        "role": "Gives a lower bound on the boundary of any set in a grid, which implies the area-and-fence inequality used here."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",

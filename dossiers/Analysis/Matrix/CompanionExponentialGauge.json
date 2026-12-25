@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Shifting the variable of a polynomial by z changes its companion matrix in a simple way: a shifted Jordan block plus one extra row that holds the new coefficients.",
-    "formal_envelope": "Holds over any commutative ring in which matrix rank behaves well.",
+    "formal_envelope": "Holds over any commutative ring with more than one element.",
     "proof_engine": "Uses Pascal matrices and sums of binomial coefficients."
   },
   "epistemic_audit": {
@@ -82,13 +82,13 @@
       "assert-pure-kernel",
       "headline-scope-ledger"
     ],
-    "try_it": "Take p(x) = x^2 - 3x + 2 and shift by 1: p(x + 1) = x^2 - x. The roots 1 and 2 have become 0 and 1, and the extra row holds the coefficients 0 and 1."
+    "try_it": "Take p(x) = x^2 - 3x + 2 and shift by 1: p(x + 1) = x^2 - x. The roots 1 and 2 have become 0 and 1. The lower coefficients are 0 and -1, and the extra row holds them with the sign changed: 0 and 1."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "StrongRankCondition on base commutative ring",
       "formal_binder": "[StrongRankCondition K]",
-      "what_breaks_if_dropped": "Over an unusual ring the rank of a one-row matrix might not be bounded by 1.",
+      "what_breaks_if_dropped": "Very little: every commutative ring with more than one element satisfies this condition. It only sets aside the one-element ring.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -126,7 +126,7 @@
       "pascalGauge_mul"
     ]
   },
-  "history": "Pascal matrices and their addition law are classical; Call and Velleman gave a well-known account in 1993.",
+  "history": "Pascal matrices and their addition law are classical; Call and Velleman gave a well-known account in 1993. Aitken and Turnbull described in 1932 how matrices of this kind bring a companion matrix to its Jordan form.",
   "further_reading": [
     {
       "citation": "Call & Velleman 1993, Pascal's matrices",

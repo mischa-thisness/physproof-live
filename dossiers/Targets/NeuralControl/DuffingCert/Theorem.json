@@ -25,21 +25,34 @@
   },
   "literature": {
     "bib_keys": [
-      "Arnold1989",
+      "Zhang2018CROWN",
+      "Yang2024LyapunovStable",
+      "Lyapunov1992",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Arnold1989",
-        "ref": "Background",
-        "role": "Stability of mechanical systems."
+        "bib_key": "Lyapunov1992",
+        "ref": "Section 16, Theorem I",
+        "role": "Shows that an equilibrium is stable if a definite function never grows along the motion."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
         "ref": "DuffingCert",
         "role": "Our own certificate and proof."
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "Yang2024LyapunovStable",
+          "ref": "Theorem 3.3",
+          "role": "Splits a box into pieces and checks on each that V falls or lies above the level."
+        },
+        {
+          "bib_key": "Zhang2018CROWN",
+          "ref": "Section 3.2",
+          "role": "CROWN: linear bounds for the output of a neural network."
+        }
+      ]
     },
     "hypothesis_delta": "Treats the discrete-time model with whole-number network weights.",
     "ecosystem_parity": {
@@ -76,7 +89,7 @@
   },
   "pedagogy": {
     "physical_picture": "A small neural network balances a wobbly spring. Testing it a million times proves nothing about try one million and one. This proves it for every start in the region, using 592 boxes that leave no gap and a Lyapunov function that falls at each step.",
-    "paper_vs_kernel_trap": "The state ends in a small neighbourhood of rest, not exactly at rest: that is what practical stability means. `duffing_neural_zoh_practical_stability` is about the stepped model; between two steps the true spring may differ.",
+    "paper_vs_kernel_trap": "The state ends in a small neighbourhood of rest, not exactly at rest: that is what practical stability means. `duffing_neural_zoh_practical_stability` is about the stepped model. Each step is an approximation, so the true spring may differ at the steps and between them.",
     "key_equation_ascii": "V(z_0) <= C   =>   V(z_k) <= C for all k, and z_k reaches the inner region and stays trapped",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -117,7 +130,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Bound the motion between two time steps.",
-  "history": "Lyapunov introduced such functions in 1892. Certificates for neural controllers appeared in the last decade.",
+  "history": "Lyapunov introduced such functions in 1892. They were used for neural controllers in the 1990s; automatic checks of trained networks came in the last decade.",
   "further_reading": [
     {
       "citation": "Dai, Landry, Yang, Pavone & Tedrake 2021, Lyapunov-stable neural-network control",

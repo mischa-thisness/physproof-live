@@ -25,18 +25,18 @@
   },
   "literature": {
     "bib_keys": [
-      "GlimmJaffe1987",
+      "CohnKumar2007",
       "OpenAIMath2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "GlimmJaffe1987",
-        "ref": "Background",
-        "role": "General background on infinite systems."
+        "bib_key": "CohnKumar2007",
+        "ref": "Conjecture 9.4, n = 2",
+        "role": "Conjectures that the triangular lattice has the least energy of all periodic patterns, for every completely monotone potential of the squared distance."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
-        "ref": "OAI.AtomicTriangular",
+        "ref": "OAI.AtomicTriangular; formalizes \"An atomic certificate for triangular-lattice universal optimality\" (OpenAI, 26 September 2026)",
         "role": "Proves the theorem for locally finite sets of density one."
       },
       "modern_refinements": []
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Honeycombs, vortices in a superconductor and pennies on a table all settle into triangles. The triangular lattice theorem says why: for a whole family of repulsive forces, no pattern of the same density has lower energy.",
+    "physical_picture": "Vortices in a superconductor and pennies pushed together on a table settle into triangles. The triangular lattice theorem says why: for a whole family of repulsive forces, no pattern of the same density has lower energy.",
     "paper_vs_kernel_trap": "The main step of `triangular_lattice_universal_energy_minimum` is the vendored proof; only local finiteness is derived here.",
     "key_equation_ascii": "g admissible, C of density 1: E_lattice(g) <= E(g, C)",
     "glossary_anchors": [
@@ -132,8 +132,8 @@
       }
     ]
   },
-  "open_next_step": "Extend admissibility from exp(-t) to t^(-s), with t the squared distance.",
-  "history": "Montgomery proved in 1988 that the triangular lattice is best among lattices. Cohn and Kumar conjectured in 2007 that it is best among all patterns. The dimensions 8 and 24 were settled in 2022.",
+  "open_next_step": "Check in Lean that t^(-s), with s > 0 and t the squared distance, is admissible. The theorem then applies to it as it stands.",
+  "history": "Montgomery proved in 1988 that the triangular lattice is best among lattices. Cohn and Kumar conjectured in 2007 that it is best among all periodic patterns. The dimensions 8 and 24 were settled in 2022.",
   "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
   "further_reading": [
     {

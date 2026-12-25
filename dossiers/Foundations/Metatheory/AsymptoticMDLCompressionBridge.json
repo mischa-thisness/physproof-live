@@ -39,7 +39,7 @@
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
         "ref": "PP-0244 / DR-20261221-F596",
-        "role": "Formal dichotomy between global-minimum MDL existence and computable search"
+        "role": "Joins a version of Theorem 1 of Shaw, Cohan, Eisenstein and Toutanova (arXiv:2509.22445), for a finite set of inputs, to our own proof that no program finds the shortest description."
       },
       "modern_refinements": []
     },
@@ -63,7 +63,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "All computable descriptions, with no limit on running time.",
       "where_idealization_breaks": [
-        "For a fixed finite list of candidate programs the best one can be found by trying them all."
+        "With a limit on running time, one can find the best of a finite list of candidate programs by trying each one."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "The perfect summary of your data exists, and nobody can ever write a program that finds it for every input. Both halves are proved side by side, for description length measured by the shortest program.",
+    "physical_picture": "A shortest program that prints your data always exists, and nobody can ever write a program that finds it for every input. The page also proves that a best summary exists when its length is a program plus the cost of the errors the program makes. That no program can find this second kind of summary is not proved here.",
     "paper_vs_kernel_trap": "Existence is easy: among all programs that print the data, one is shortest. `no_computable_finder_up_to_additive_bits` is the hard half. It does not forbid good compressors; it forbids a perfect one with a guarantee.",
     "key_equation_ascii": "(Exists compiler achieving K_TR) /\\ (Not Exists computable c-optimal K finder)",
     "glossary_anchors": [
@@ -85,13 +85,13 @@
       "lean4",
       "mathlib4"
     ],
-    "try_it": "Which string is simpler: 1,000 digits of pi, or 1,000 coin flips? They look alike. Only one has a short program, and no general method can find it."
+    "try_it": "Which string is simpler: 1,000 digits of pi, or 1,000 coin flips? They look alike. Pi has a short program, and running all programs side by side will find it one day. The flips almost surely have none, but no general method can prove it."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Unbounded universal partial-recursive program class",
       "formal_binder": "no_computable_finder_up_to_additive_bits",
-      "what_breaks_if_dropped": "With a finite list of candidates, trying them all finds the shortest description.",
+      "what_breaks_if_dropped": "With a finite list of candidates and a limit on running time, trying them all finds the shortest description.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

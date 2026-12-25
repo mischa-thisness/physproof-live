@@ -25,17 +25,18 @@
   },
   "literature": {
     "bib_keys": [
+      "ReedSimon1980",
       "ReedSimon1975"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
+        "bib_key": "ReedSimon1980",
         "ref": "Vol. I, Ch. VIII.4",
-        "role": "The standard form of the theorem."
+        "role": "Textbook form of the theorem that Stone announced in 1930 and proved in 1932."
       },
       "direct_formalized_source": {
         "bib_key": "ReedSimon1975",
-        "ref": "Ch. 6.1 (Unitary Groups and Stone's Theorem)",
+        "ref": "Vol. I, Ch. VIII.3-VIII.4 (The spectral theorem; Stone's theorem)",
         "role": "Blueprint for the spectral measure and the group exp(i t A)."
       },
       "modern_refinements": []

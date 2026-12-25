@@ -34,7 +34,7 @@
     "lineage": {
       "origin": {
         "bib_key": "PhysLean2024",
-        "ref": "Anomaly polynomials",
+        "ref": "Section 3, Anomaly cancellation",
         "role": "Checks the charges of U(1) theories in Lean."
       },
       "direct_formalized_source": {
@@ -44,7 +44,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Tree-level matching only, with no loop corrections.",
+    "hypothesis_delta": "The coupling is matched at tree level. The only loop effect included is the shift of the muon's magnetism.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
       "mathlib4": "Mathlib supplies the general background, not this certificate.",
@@ -64,7 +64,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "One heavy neutral boson with whole-number charges.",
       "where_idealization_breaks": [
-        "Leptoquarks and loop corrections are left out."
+        "Leptoquarks are left out, and so are all loop corrections except the muon's magnetic shift."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -79,7 +79,7 @@
   },
   "pedagogy": {
     "physical_picture": "Suppose there is a heavier cousin of the Z boson, a Z-prime. Before anyone looks for it, the idea has to pass paperwork: its charges must cancel anomalies, and it must fit the known low-energy physics. This file runs that paperwork on one concrete proposal.",
-    "paper_vs_kernel_trap": "The module name promises a leptoquark, a particle that joins quarks and leptons. `candidateSpec` has none. It holds 18 fermions with whole-number charges, all typed in by hand.",
+    "paper_vs_kernel_trap": "The module name promises a leptoquark, a particle that joins quarks and leptons. `candidateSpec` has none. It holds 18 groups of fermions (48 fields in all) with whole-number charges, all typed in by hand.",
     "key_equation_ascii": "sum of (charge)^3 = 0   and   sum of charges = 0",
     "glossary_anchors": [
       "class-a-vs-c",

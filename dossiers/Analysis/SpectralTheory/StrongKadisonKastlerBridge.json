@@ -25,19 +25,19 @@
   },
   "literature": {
     "bib_keys": [
-      "Takesaki1970",
+      "KadisonKastler1972",
       "OpenAIMath2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Takesaki1970",
-        "ref": "Ch. 1 & 3",
-        "role": "Establishes spatial unitary implementation and commutant structure of von Neumann algebras."
+        "bib_key": "KadisonKastler1972",
+        "ref": "Amer. J. Math. 94, 38-54 (1972)",
+        "role": "Defines the distance between operator algebras and asks whether close ones must be small unitary perturbations of each other."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
         "ref": "OAI.KadisonKastler",
-        "role": "Provides the mechanized Lean 4 definition and proof of UniversalStrongStability.{u} bridged."
+        "role": "Provides the Lean 4 definition and proof. It formalizes Theorem 1.1 of \"Universal strong Kadison-Kastler stability\" (OpenAI, 2026)."
       },
       "modern_refinements": []
     },
@@ -89,7 +89,7 @@
     {
       "hypothesis_label": "Von Neumann double-commutant closure versus general C*-",
       "formal_binder": "VonNeumannAlgebra H (weak-operator / double-commutant c)",
-      "what_breaks_if_dropped": "No VonNeumannAlgebra H binder appears in this wrapper file.",
+      "what_breaks_if_dropped": "For general C*-algebras it is false. Choi and Christensen found close ones that are not isomorphic, and Johnson found close ones that are not linked by any unitary near the identity.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

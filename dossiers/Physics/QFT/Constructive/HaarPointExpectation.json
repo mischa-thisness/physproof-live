@@ -43,7 +43,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Formalizes exact finite-lattice SU(2) product-Haar integration at vanishing coupling beta = 0 using central flip symmetry.",
+    "hypothesis_delta": "Formalizes exact finite-lattice SU(2) product-Haar integration at infinite coupling (beta = 0) using central flip symmetry.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib supplies the general background, not this counterexample.",
@@ -119,7 +119,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Do the same for SU(N), flipping by a root of unity.",
-  "history": "Averages of this kind were first simulated by Creutz around 1980.",
+  "history": "Computer simulations of such averages began in 1979, when Creutz, Jacobs and Rebbi treated the group Z(2). Creutz then did the same for SU(2).",
   "further_reading": [
     {
       "citation": "Creutz 1980, Monte Carlo study of quantized SU(2) gauge theory",

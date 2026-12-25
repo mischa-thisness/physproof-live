@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Fully proved for classical data. `auth_key_reuse_breaks_composable_secrecy` shows what goes wrong when a tag key is used twice."
+    "audit_notes": "Fully proved for classical data. `wcMac61_two_message_key_reuse_unique_key` shows that two uses reveal the tag key, and `auth_key_reuse_breaks_composable_secrecy` shows how bad the result is once a forger always succeeds."
   },
   "literature": {
     "bib_keys": [
@@ -33,12 +33,12 @@
       "origin": {
         "bib_key": "WegmanCarter1981",
         "ref": "J. Comput. Syst. Sci. 22, 265 (1981)",
-        "role": "Introduces tags that nobody can forge."
+        "role": "Builds one-time tags from universal hashing. A forger can only guess, with a tiny chance of success."
       },
       "direct_formalized_source": {
         "bib_key": "Deng2026FVQKD",
         "ref": "arXiv:2610.30645",
-        "role": "Formalizes this step of key distribution in Rocq/Coq."
+        "role": "Formalizes the hashing step in Rocq/Coq, in its quantum version. It assumes an authenticated channel, so the tag is not part of it."
       },
       "modern_refinements": []
     },
@@ -130,7 +130,7 @@
     ]
   },
   "open_next_step": "Allow a quantum memory on the eavesdropper's side.",
-  "history": "Wegman and Carter gave unforgeable tags in 1981. Bennett, Brassard, Crepeau and Maurer developed privacy amplification up to 1995.",
+  "history": "Gilbert, MacWilliams and Sloane built the first authentication codes in 1974, and Wegman and Carter made tags from universal hashing in 1981. Bennett, Brassard and Robert introduced privacy amplification in 1988, and Bennett, Brassard, Crépeau and Maurer generalized it in 1995.",
   "further_reading": [
     {
       "citation": "Bennett, Brassard, Crépeau & Maurer 1995, Generalized privacy amplification",

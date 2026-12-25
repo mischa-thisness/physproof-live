@@ -38,8 +38,8 @@
       },
       "direct_formalized_source": {
         "bib_key": "Yoshida1990",
-        "ref": "Modified/shadow Hamiltonian conservation for symplectic",
-        "role": "Theoretical basis for modified shadow Hamiltonian invariance and bounded long-time energy oscillation"
+        "ref": "Section 1 (Introduction)",
+        "role": "States in its introduction, without proof, that the stepped motion exactly follows a slightly changed energy, so the energy error does not grow steadily. The spring formula is not in it."
       },
       "modern_refinements": []
     },
@@ -77,15 +77,15 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "The simulated pendulum is not quite the real one, but it is exactly some pendulum. Verlet follows a slightly different energy, the shadow Hamiltonian, perfectly. So the true energy can only wobble, never drift.",
-    "paper_vs_kernel_trap": "For curved forces the shadow energy is a series that usually does not converge, and the guarantee holds only for a long but finite time. `hoShadowHamiltonian` is exact because the force is linear.",
+    "physical_picture": "The simulated spring is not quite the real one, but it is exactly some spring. Verlet keeps a slightly different energy, the shadow Hamiltonian, perfectly. So the true energy can only wobble, never drift.",
+    "paper_vs_kernel_trap": "For curved forces the shadow energy is a series that usually does not converge, and the guarantee holds only for a long but finite time. `hoShadowHamiltonian` is conserved exactly because the force is linear. Multiplied by a constant that depends on h w, it also gives the speed of Verlet's motion.",
     "key_equation_ascii": "|h*w| < 2  ==>  |E(Verlet^k z) - E(z)| <= ((h*w)^2 / (4 - (h*w)^2)) * E(z)  for all k",
     "glossary_anchors": [
       "assert-pure-kernel",
       "linarith",
       "mathlib4"
     ],
-    "try_it": "Put h w = 0.1 into the bound: 0.01 / 3.99, so the energy error stays under 0.25 percent for ever. For h w = 1 it is 1/3. At h w = 2 the bound blows up, and so does the method."
+    "try_it": "Put h w = 0.1 into the bound: 0.01 / 3.99, so the energy error stays under 0.26 percent for ever. For h w = 1 it is 1/3. At h w = 2 the bound blows up, and so does the method."
   },
   "counterfactuals": [
     {

@@ -25,19 +25,19 @@
   },
   "literature": {
     "bib_keys": [
-      "Mathlib4",
+      "Turing1936",
       "OpenAIMath2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Mathlib4",
-        "ref": "Computability.PartrecCode",
-        "role": "Defines programs and what they compute in Lean."
+        "bib_key": "Turing1936",
+        "ref": "Proc. London Math. Soc. s2-42, 230 (1937)",
+        "role": "Defines computable numbers and the machines that compute them. The Lean version of programs is Mathlib's."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
         "ref": "OAI.FixedClauseThreshold.Computability",
-        "role": "Vendored Lean 4 proof that the threshold is computable."
+        "role": "Vendored Lean 4 proof of Theorem 1.1 of OpenAI, \"Computing the random 3-SAT threshold\" (27 September 2026): the threshold is computable."
       },
       "modern_refinements": []
     },
@@ -61,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Unbounded-time Turing computability of 2^(-r)-accurate rational approximations.",
       "where_idealization_breaks": [
-        "Existence of a halting Nat.Partrec.Code yields no."
+        "That a program exists gives no digits and no bound on how long it runs."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -83,11 +83,11 @@
       "assert-pure-kernel",
       "headline-scope-ledger"
     ],
-    "try_it": "Compare two numbers. For the halting probability no program can print more than finitely many correct digits. For this threshold one program prints them all, and nobody has yet run it far."
+    "try_it": "Compare two numbers. For the halting probability no program can print more than finitely many correct digits. For this threshold one program prints them all, though it is far too slow to give even the first. A much faster method gives 4.26678429402444... (arXiv:2612.21251)."
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Effective convergence rate enabling 2^(-r) halting stop",
+      "hypothesis_label": "Certified lower and upper bounds that come arbitrarily close to the threshold",
       "formal_binder": "(effective finite-size convergence modulus inside MainS)",
       "what_breaks_if_dropped": "Without a computable rate, the limit of a computable sequence need not be computable (Specker, 1949). The proof here uses no rate: the program searches for certified lower and upper bounds until they are close enough.",
       "witness_kind": "structural_boundary",
@@ -117,8 +117,8 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Expose an unpacked corollary giving the rational approximation map.",
-  "history": "Turing defined computable numbers in 1936. Ding, Sly and Sun found a formula for the threshold for large k, not for k = 3.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "history": "Turing defined computable numbers in 1936. Ding, Sly and Sun found a formula for the threshold for large k, not for k = 3. In 2026 Gaia Carenini proved that the threshold exists for every k >= 3, and in December Achlioptas and Vorobyev posted a proof of its value.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of the Lean code is recorded in PhysProof. Panchenko (arXiv:2611.35973) and Achlioptas and Vorobyev (arXiv:2612.21251) discuss the written proof and reuse one of its steps. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
   "further_reading": [
     {
       "citation": "Ding, Sly & Sun 2022, Proof of the satisfiability conjecture for large k",

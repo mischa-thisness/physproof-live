@@ -118,6 +118,6 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend the checker to ellipsoids inside boxes.",
+  "open_next_step": "Extend the checker to inputs in the overlap of an ellipsoid and a box, as in Theorem C.1 of the paper.",
   "history": "Splitting work between an untrusted finder and a trusted checker is an old idea in formal proof."
 }

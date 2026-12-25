@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Compares the predicted jump of a helium film, 3.491 x 10^-9 g/cm^2/K, with the 1978 value 3.50(46).",
+    "plain_thesis": "Compares the predicted jump of a helium film per kelvin, 3.491 x 10^-9 g/cm^2, with 3.50(46) from 1978.",
     "formal_envelope": "Two wrong predictions must fail.",
     "proof_engine": "Bounds pi between two decimals."
   },
@@ -40,7 +40,7 @@
       },
       "direct_formalized_source": {
         "bib_key": "BishopReppy1978",
-        "ref": "PRL 40, 1727",
+        "ref": "PRL 40, 1727; LT15, C6-339",
         "role": "Measurement"
       },
       "modern_refinements": []

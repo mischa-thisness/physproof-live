@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Could we prove the digits of pi fair just because the kicks in its formula shrink and pi is irrational? No. Here is another sequence with both properties that is not spread evenly.",
-    "formal_envelope": "Proved by an explicit example. The page also shows that pi's own dot never settles on finitely many places.",
+    "formal_envelope": "Proved by an explicit example. The page also shows that pi's own dot never settles on finitely many places. That follows from a theorem of Bailey and Crandall (2001, Theorem 3.1), because pi is irrational.",
     "proof_engine": "Builds a number whose digits are almost all zeros."
   },
   "epistemic_audit": {
@@ -41,7 +41,7 @@
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
         "ref": "HypothesisABarrier",
-        "role": "Our own example and proof."
+        "role": "Our own example, and a proof in Lean. Bailey and Crandall (2001, Section 4) and Lagarias (2001) had already shown that shrinking kicks alone are not enough."
       },
       "modern_refinements": []
     },
@@ -137,5 +137,5 @@
     ]
   },
   "open_next_step": "Find the property of pi's formula that the example misses.",
-  "history": "Bailey and Crandall stated Hypothesis A in 2001: such orbits are either spread evenly or end up on finitely many places."
+  "history": "Bailey and Crandall stated Hypothesis A in 2001: if the kick is a shrinking quotient of two polynomials in n, the orbit is either spread evenly or ends up on finitely many places."
 }

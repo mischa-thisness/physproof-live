@@ -25,6 +25,7 @@
   },
   "literature": {
     "bib_keys": [
+      "Meiburg2022",
       "Alekseyev2011",
       "OpenAIMath2026",
       "ZeilbergerZudilin2020",
@@ -34,14 +35,20 @@
       "origin": {
         "bib_key": "Alekseyev2011",
         "ref": "arXiv:1104.5100",
-        "role": "Shows how convergence of the series depends on the exponent of pi."
+        "role": "Shows that convergence of the series would force the exponent of pi to be at most 5/2."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
-        "ref": "OAI.PiExponent",
+        "ref": "OAI.PiExponent; manuscript 'The irrationality exponent of pi is 2' (OpenAI, 24 September 2026), family 017",
         "role": "Vendored Lean 4 proof that the exponent is 2 and that the series converges."
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "Meiburg2022",
+          "ref": "arXiv:2208.13356",
+          "role": "Proves that the series converges if the exponent of pi is below 5/2."
+        }
+      ]
     },
     "hypothesis_delta": "Re-exports the convergence of the Flint-Hills series already proved in vendored OAI.PiExponent, discharges conditional HasEffectiveIrrationalityBound premises in BorelNormality.",
     "ecosystem_parity": {
@@ -79,7 +86,7 @@
   "pedagogy": {
     "physical_picture": "355/113 gives pi to six decimals, which is absurdly good for such small numbers. Can that go on for ever? The irrationality exponent says no: beyond some point pi is no easier to approximate than an ordinary number.",
     "paper_vs_kernel_trap": "These were famous open problems. The best published bound on the exponent of pi was 7.103. The name `HasEffectiveIrrationalityBound` promises an explicit constant, but the theorem only proves that one exists, so it cannot name the q where the bound starts to hold.",
-    "key_equation_ascii": "mu(pi) = 2; Summable (fun n => 1 / ((n + 1)^3 * sin(n + 1)^2)); D_N({n * pi}) = O(N^)",
+    "key_equation_ascii": "mu(pi) = 2; Summable (fun n => 1 / ((n + 1)^3 * sin(n + 1)^2)); D_N({n * pi}) = O(N^(-1+eta)) for every eta > 0",
     "glossary_anchors": [
       "assert-pure-kernel",
       "pi-normality",
@@ -91,7 +98,7 @@
     {
       "hypothesis_label": "Strictly positive exponent slack epsilon > 0 above mu(p)",
       "formal_binder": "(hε : 0 < ε)",
-      "what_breaks_if_dropped": "At eps = 0, both OAI.PiExponent.pi_eventual_lower_bound and HasEffectiveIrrationalityBound fail their strict 2 < 2.",
+      "what_breaks_if_dropped": "At eps = 0, OAI.PiExponent.pi_eventual_lower_bound no longer applies: it needs an exponent strictly above 2. So it gives no bound C / q^2.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -136,7 +143,7 @@
     ]
   },
   "open_next_step": "Extract an explicit computable threshold Q(1) for exponent nu = 3 so pi_totalBaseDigit_unconditional yields an explicit constant C0.",
-  "history": "Mahler proved in 1953 that the exponent is finite, at most 42. Zeilberger and Zudilin reached 7.103 in 2020. Alekseyev showed in 2011 how the series depends on the exponent.",
+  "history": "Mahler proved in 1953 that the exponent is finite, at most 42. Zeilberger and Zudilin reached 7.103 in 2020. Pickover asked in 2002 whether the series converges. Alekseyev showed in 2011 that convergence needs an exponent of at most 5/2, and Meiburg in 2022 that any exponent below 5/2 is enough.",
   "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
   "further_reading": [
     {

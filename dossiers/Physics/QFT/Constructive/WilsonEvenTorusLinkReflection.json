@@ -45,7 +45,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Keeps the links that cross the cuts, where textbooks set them to 1.",
+    "hypothesis_delta": "Keeps the links that cross the cuts, where Osterwalder and Seiler set them to 1. Brydges, Fröhlich and Seiler already did without that gauge choice in 1979.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib supplies the general background, not reflection positivity for lattice gauge theory.",
@@ -122,7 +122,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Use the result to build the transfer matrix for every even side.",
-  "history": "Osterwalder and Schrader found the property for continuous space in 1973, and Osterwalder and Seiler for lattice gauge theory in 1978.",
+  "history": "Osterwalder and Schrader found the property for continuous space in 1973, and Lüscher (1977) and Osterwalder and Seiler (1978) for lattice gauge theory.",
   "further_reading": [
     {
       "citation": "Fröhlich, Israel, Lieb & Simon 1978, Phase transitions and reflection positivity I",

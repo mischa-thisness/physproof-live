@@ -27,19 +27,19 @@
   },
   "literature": {
     "bib_keys": [
-      "Defenu2023LongRangeRMP",
+      "ButtazzoDePascaleGoriGiorgi2012",
       "OpenAIMath2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Defenu2023LongRangeRMP",
-        "ref": "General reference",
-        "role": "Background on Coulomb interactions only. The problem comes from density functional theory."
+        "bib_key": "ButtazzoDePascaleGoriGiorgi2012",
+        "ref": "Sections III-V",
+        "role": "States the many-electron Coulomb problem as a Monge and a Kantorovich transport problem."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
         "ref": "OAI.Problem356",
-        "role": "Upstream Lean 4 proof of the 3D multi-marginal Coulomb Monge counterexample."
+        "role": "Lean 4 proof for OpenAI's manuscript \"A counterexample to the Monge ansatz for the three-marginal Coulomb cost\" (25 September 2026)."
       },
       "modern_refinements": []
     },
@@ -61,9 +61,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Zero-kinetic-energy strictly correlated classical limit of N-particle 3D repulsive Coulomb systems.",
+      "validity_envelope": "Zero-kinetic-energy strictly correlated classical limit of a system of three repelling particles in 3D.",
       "where_idealization_breaks": [
-        "At finite Planck constant in real atoms and molecules, quantum."
+        "In real atoms and molecules the kinetic energy of the electrons is not zero, and this model leaves it out."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -78,14 +78,14 @@
   },
   "pedagogy": {
     "physical_picture": "Place electrons as far apart as you can while keeping their average density fixed. You would expect a Coulomb transport rule: tell me where one is and I tell you the others. For some densities the best plan has no such rule, though rules get as close as you like.",
-    "paper_vs_kernel_trap": "The theorem is about three electrons, since the vendored `Triple` has three positions, and it gives one density, not all. The clause that Monge and Kantorovich values agree means that only the existence of a best rule fails, not its cost.",
+    "paper_vs_kernel_trap": "The theorem is about three electrons, since the vendored `Triple` has three positions, and it gives one density, not all. The clause that Monge and Kantorovich values agree means that only the existence of a best rule fails, not its cost. Colombo and Di Marino had already proved that agreement for every density without point masses (2015).",
     "key_equation_ascii": "exists rho, 3 electrons: inf over maps = min over plans, and no pair of maps T2, T3 attains it",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",
       "blind-lean-audit"
     ],
-    "try_it": "With two electrons on a line there is a rule: split the density into left and right halves and send each point to the matching point of the other half. Try it for a uniform density on [0, 1]: x goes to x + 1/2."
+    "try_it": "With two electrons on a line there is a rule: split the density into left and right halves and send each point to the matching point of the other half. Try it for a uniform density on [0, 1]: x goes to x + 1/2 in the left half and to x - 1/2 in the right half."
   },
   "counterfactuals": [
     {
@@ -127,7 +127,7 @@
     ]
   },
   "open_next_step": "Project the bundled OAI.Problem356 conclusion into separate unbundled PhysProof theorems.",
-  "history": "The question comes from density functional theory, where it describes strongly repelling electrons. Cotar, Friesecke and Klueppelberg set it up as a transport problem in 2013.",
+  "history": "The question comes from density functional theory, where Seidl and coworkers studied strongly repelling electrons from 1999. Cotar, Friesecke and Klueppelberg (preprint 2011, published 2013) set it up as a transport problem for pairs of electrons, and Buttazzo, De Pascale and Gori-Giorgi did so for any number in 2012.",
   "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
   "further_reading": [
     {

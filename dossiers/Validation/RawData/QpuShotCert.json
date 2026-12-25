@@ -54,7 +54,7 @@
   "empirical": {
     "tier": "E3.5",
     "modality": "direct_experiment",
-    "observable": "Counts from public archives of QuEra, trapped-ion and IBM Heron machines and of a run called Osiris.",
+    "observable": "Counts from public archives of QuEra, trapped-ion and IBM Heron machines. The noise number comes from one of them, a run called Osiris on the IBM Heron machine ibm_fez.",
     "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "How noisy is a quantum computer? Repeat, count, and turn the counts into a guaranteed lower limit on the noise. A fast program finds the best argument, and the kernel only has to check this dual certificate.",
+    "physical_picture": "How noisy is a quantum computer? Repeat, count, and turn the counts into limits on the noise. A fast program finds the best argument, and the kernel only has to check this dual certificate. Here it gives an upper limit of 0.210, while the measured rate itself corresponds to 0.161.",
     "paper_vs_kernel_trap": "The model is one qubit with simple random errors, `effectiveSingleQubitPauli`. It is not a full picture of a processor: errors that add up in step can be worse than this model allows. The certificate says so itself.",
-    "key_equation_ascii": "p_err = 0.0806  ==>  diamond norm of the error >= 2 p_err = 0.1612;  shot noise <= 0.0246 with 6,144 shots per basis",
+    "key_equation_ascii": "p_err = 0.0806 +/- 0.0246  ==>  diamond norm of the error = 2 p_err = 0.161, between 0.112 and 0.210;  6,144 shots per basis, 99.99 percent confidence",
     "glossary_anchors": [
       "diamond-sdp"
     ],
@@ -116,7 +116,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Validation.RawData.QpuShotCert.c5_qpu_dual_sdp_e35_certificate",
-    "informal_claim": "An exact certificate bounds the noise distance of one qubit from below, given published counts.",
+    "informal_claim": "For a one-qubit noise model with an error rate of 0.0806, taken from published counts, an exact certificate is checked. It puts the noise distance at 0.210 at most; twice the rate itself is 0.161.",
     "key_tactic_idioms": [
       "rw",
       "cases"

@@ -83,7 +83,7 @@
         "citation_key": "doi:10.3390/sym14050893",
         "year": 2022,
         "method_apparatus": "New electrons sent through copper deep under the Gran Sasso mountain.",
-        "measured_value": "0",
+        "measured_value": "beta^2/2 <= 6.8e-43 (90 % CL upper limit)",
         "error_budget": {
           "stat_1sigma": "6.8e-42",
           "sys_1sigma": "not_separately_reported",
@@ -142,7 +142,7 @@
   "metrology_si": {
     "si_dimensions": "1 (dimensionless Pauli-violation probability)",
     "codata_or_pdg_anchor": "CODATA 2022 h and e X-ray energy scale",
-    "characteristic_lab_scale": "~7.73 keV Pauli-forbidden Cu K-alpha shift",
+    "characteristic_lab_scale": "~7.75 keV Pauli-forbidden Cu K-alpha line, about 0.3 keV below the normal line",
     "breakdown_scale": "2D fractional-Hall braid regimes",
     "falsification_protocol": {
       "observable_inequality": "beta^2 / 2 = ||b^+(f)^2 |0>||^2 / (2 ||f||^4)",

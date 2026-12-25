@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Shows that the certificate checker says no when it should: change one number of the controller by the smallest possible amount, and the tightest box fails.",
+    "plain_thesis": "Shows that the certificate checker says no when it should: lower the controller's output bias by the smallest possible amount, and the tightest box fails.",
     "formal_envelope": "Also stores the network, the Lyapunov function and the region.",
     "proof_engine": "Lean evaluates the checker on the true and on the altered controller."
   },
@@ -27,14 +27,14 @@
   },
   "literature": {
     "bib_keys": [
-      "Arnold1989",
+      "Lyapunov1992",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Arnold1989",
-        "ref": "Background",
-        "role": "Stability of mechanical systems."
+        "bib_key": "Lyapunov1992",
+        "ref": "Section 16, Theorem I",
+        "role": "Shows that an equilibrium is stable if a definite function never grows along the motion."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
@@ -77,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A lock that opens to any key is no lock. Change one bias of the controller by the smallest possible amount and the tightest box fails. Switch the controller off and it fails again. So the certificate really depends on this controller.",
+    "physical_picture": "A lock that opens to any key is no lock. Lower the output bias of the controller by the smallest possible amount and the tightest box fails. Switch the controller off and it fails again. So the certificate really depends on this controller.",
     "paper_vs_kernel_trap": "A failed test does not prove that the altered controller is unstable. `duffing_1lsb_tamper_rejected` shows that this certificate no longer covers it.",
     "key_equation_ascii": "checkLeafPath(duffingSpec, tight) = true;  checkLeafPath(tampered1LSB, tight) = false",
     "glossary_anchors": [

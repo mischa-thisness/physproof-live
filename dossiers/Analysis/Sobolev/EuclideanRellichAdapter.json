@@ -25,17 +25,17 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
-      "PhysProof2026"
+      "ReedSimon1978",
+      "SotoFranco2026EllipticPDE"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
+        "bib_key": "ReedSimon1978",
         "ref": "Section XIII.14",
-        "role": "Compactness criteria and discrete spectra."
+        "role": "Textbook chapter on compactness criteria. Rellich proved the theorem in 1930 (Nachr. Ges. Wiss. Göttingen, 30-35)."
       },
       "direct_formalized_source": {
-        "bib_key": "PhysProof2026",
+        "bib_key": "SotoFranco2026EllipticPDE",
         "ref": "EllipticPdes, vendored",
         "role": "Supplies the main proof."
       },
@@ -61,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Bounded regions of finite-dimensional space.",
       "where_idealization_breaks": [
-        "Unbounded regions have continuous spectra and no such theorem."
+        "The theorem can fail on unbounded regions; on all of space the spectrum is continuous. Regions that narrow fast enough towards infinity still have separate notes."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Take infinitely many shapes of a drumhead whose total bending energy stays below a limit. Some of them must nearly coincide. Bounded size plus bounded energy leaves no room for endless variety, and that is why a finite drum has separate notes. This is the Rellich theorem.",
+    "physical_picture": "Take infinitely many shapes of a drumhead whose total stretching energy stays below a limit. Some of them must nearly coincide. Bounded size plus bounded energy leaves no room for endless variety, and that is why a finite drum has separate notes. This is the Rellich theorem.",
     "paper_vs_kernel_trap": "A function on the region is extended by zero outside it, and `lpExtendByZero_norm_eq` checks that its size does not change.",
     "key_equation_ascii": "|| u(. + h) - u || <= |h| * || grad u ||",
     "glossary_anchors": [

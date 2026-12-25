@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "States the PCT theorem for Wightman fields: an antiunitary operator fixes the vacuum and sends each field to its adjoint at the reflected point. Existence is an axiom here.",
     "formal_envelope": "Fields that satisfy HermitianCyclicFields; translation reversal alone is proved for every theory.",
-    "proof_engine": "Chains named steps of the textbook argument; the mass-gap results use that the energy operator has only one spectral measure."
+    "proof_engine": "Follows the names of the textbook steps, but the second axiom already states the whole conclusion; the mass-gap results use that the energy operator has only one spectral measure."
   },
   "epistemic_audit": {
     "headline_scope_grade": "conditional_on",
@@ -25,15 +25,16 @@
   },
   "literature": {
     "bib_keys": [
+      "Jost1957",
       "StreaterWightman1964",
       "BisognanoWichmann1975",
       "Haag1996"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "StreaterWightman1964",
-        "ref": "Section 4-3",
-        "role": "PCT theorem for fields"
+        "bib_key": "Jost1957",
+        "ref": "Helv. Phys. Acta 30, 409 (1957)",
+        "role": "First proof from the general axioms"
       },
       "direct_formalized_source": {
         "bib_key": "StreaterWightman1964",

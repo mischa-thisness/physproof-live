@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Hashing still yields a secret key when the eavesdropper holds a quantum memory entangled with the data, and the theorem bounds how far that key is from perfect.",
+    "plain_thesis": "Hashing still yields a secret key when the eavesdropper holds a quantum memory correlated with the data, and the theorem bounds how far that key is from perfect.",
     "formal_envelope": "Proves Theorem 8 of Dupuis (2023) in finite dimension, adds an authentication tag, and treats many independent copies.",
     "proof_engine": "Bounds operator norms by interpolation between two easy cases."
   },
@@ -44,7 +44,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Finite dimension, a parameter alpha between 1 and 2, and an exactly two-universal hash.",
+    "hypothesis_delta": "None in the core theorem: the paper also assumes finite dimension, alpha above 1 and at most 2, and an exactly two-universal hash. The headline fixes a classical raw key and a uniform seed, and adds the tag.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib supplies the general background, not this bound against quantum memories.",
@@ -78,7 +78,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Now the eavesdropper keeps a quantum memory entangled with your data. The theorem says that hashing with a random recipe still works, a step called privacy amplification, and it says exactly how many secret bits survive for a given amount of leakage.",
+    "physical_picture": "Now the eavesdropper keeps a quantum memory correlated with your data. The theorem says that hashing with a random recipe still works, a step called privacy amplification, and it gives a number of secret bits that you can safely keep for a given amount of leakage.",
     "paper_vs_kernel_trap": "Many proofs first smooth the state, which costs extra terms. Dupuis avoids that with a Renyi entropy, `sandwichedRenyiCond`. The theorem starts after the raw key is known; estimating the leakage from an experiment is a separate step.",
     "key_equation_ascii": "distance <= 2^(2/alpha - 2) * 2^( ((alpha-1)/alpha) (key bits - H_alpha) ) + 1 / (2^61 - 1)",
     "glossary_anchors": [
@@ -86,7 +86,7 @@
       "assert-pure-kernel",
       "headline-scope-ledger"
     ],
-    "try_it": "Take alpha = 2. The first factor is 1/2 and the exponent is (key bits - H) / 2. With 300 secret bits and a key of 200 bits the distance is 2^(-51). Every 2 bits given up halve it."
+    "try_it": "Take alpha = 2. The first factor is 1/2 and the exponent is (key bits - H) / 2. With 300 secret bits and a key of 200 bits the distance is at most about 2^(-51). Every 2 bits given up halve it."
   },
   "counterfactuals": [
     {
@@ -116,7 +116,7 @@
       "SVD Schatten-1 to Schatt",
       "non-diagonal cqTwoQubitW"
     ],
-    "anti_goodhart_lesson": "Testing on classical states alone would miss the difficulty, which is entanglement.",
+    "anti_goodhart_lesson": "Testing on classical states alone would miss the difficulty: a quantum memory can be measured after the hash is announced.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -136,7 +136,7 @@
     ]
   },
   "open_next_step": "Connect the bound to error rates measured in a protocol.",
-  "history": "Renner proved in 2005 that hashing works against quantum memories. Dupuis found this version without smoothing in 2021; it was published in 2023.",
+  "history": "König, Maurer and Renner proved in 2003 that hashing works against a quantum memory of limited size, and Renner's 2005 thesis gave the general bound, with smoothing. Dupuis found this version without smoothing in 2021; it was published in 2023.",
   "further_reading": [
     {
       "citation": "Dupuis 2021, Privacy amplification and decoupling without smoothing",

@@ -25,15 +25,15 @@
   },
   "literature": {
     "bib_keys": [
-      "BratteliRobinson1987",
+      "BratteliRobinson1997",
       "ReebWolf2014",
       "Witten2022CrossedProduct",
       "Chandrasekaran2023DeSitter"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "BratteliRobinson1987",
-        "ref": "Volume 2",
+        "bib_key": "BratteliRobinson1997",
+        "ref": "Volume 2, Section 6.2.3",
         "role": "Shows that thermal states minimize the free energy."
       },
       "direct_formalized_source": {
