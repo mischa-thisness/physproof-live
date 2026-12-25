@@ -72,7 +72,7 @@
           "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
-        "agreement_sigma": "2179 expected without mixing, so about a quarter is missing",
+        "agreement_sigma": "2179 reactor events expected without mixing; about 276 of the 1609 are background, so about 40 percent is missing",
         "falsifies_rivals": [
           "Neutrinos that never change kind"
         ],

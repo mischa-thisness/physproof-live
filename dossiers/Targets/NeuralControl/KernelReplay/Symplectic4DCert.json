@@ -28,7 +28,7 @@
   "literature": {
     "bib_keys": [
       "Yoshida1990",
-      "Chiu2025SDPCrown"
+      "Yang2024LyapunovStable"
     ],
     "lineage": {
       "origin": {
@@ -37,9 +37,9 @@
         "role": "Background for the passive motion."
       },
       "direct_formalized_source": {
-        "bib_key": "Chiu2025SDPCrown",
-        "ref": "Background",
-        "role": "Bounds for neural networks."
+        "bib_key": "Yang2024LyapunovStable",
+        "ref": "Theorem 3.3",
+        "role": "Splits a box into pieces and checks on each that V falls by a fixed factor or lies above the level."
       },
       "modern_refinements": []
     },

@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "From counts on real quantum computers, certifies a lower limit on the noise of one qubit: a dephasing rate of 8.06 percent gives a diamond-norm error of at least 0.161.",
+    "plain_thesis": "Counts from an IBM quantum computer gave an entangled pair with a fidelity of 91.94 percent. If the missing 8.06 percent is put into a simple one-qubit noise model, its diamond-norm error is 0.161.",
     "formal_envelope": "Checks a certificate for the noise distance and the effect of a finite number of shots.",
     "proof_engine": "Whole-number determinants."
   },
@@ -25,14 +25,14 @@
   },
   "literature": {
     "bib_keys": [
-      "Chiu2025SDPCrown",
+      "Watrous2009",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Chiu2025SDPCrown",
-        "ref": "arXiv:2506.06665",
-        "role": "Background: turning optimization results into checkable bounds."
+        "bib_key": "Watrous2009",
+        "ref": "Theory of Computing 5, 217-238 (2009)",
+        "role": "Showed that the diamond norm can be computed, and checked, by convex optimization."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",

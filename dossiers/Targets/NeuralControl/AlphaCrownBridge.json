@@ -25,13 +25,13 @@
   },
   "literature": {
     "bib_keys": [
-      "Chiu2025SDPCrown",
+      "Zhang2018CROWN",
       "PhysProof2026",
       "Mathlib4"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Chiu2025SDPCrown",
+        "bib_key": "Zhang2018CROWN",
         "ref": "Section 2",
         "role": "Describes the lines used by Alpha-CROWN."
       },

@@ -116,7 +116,7 @@
     "headline_decl": "PhysProof.Physics.CondensedMatter.CoulombIonization.neutral_atom_ionization_deficit_limit",
     "informal_claim": "Removing m electrons from a heavy neutral atom costs about a m^(7/3) in energy, with one constant a > 0 for all heavy atoms.",
     "key_tactic_idioms": [],
-    "anti_goodhart_lesson": "In large-Z atomic asymptotics, swapping joint (Z, N) limits for iterated limits or omitting neutrality changes the deficit constant.",
+    "anti_goodhart_lesson": "The law was already known in Thomas-Fermi theory. The content is that the quantum model has the same constant, both in the joint limit and in the iterated limits.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

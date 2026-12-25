@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "With the coupling switched off, the average plaquette of SU(2) lattice gauge theory is not positive. In fact it is zero.",
+    "plain_thesis": "At infinitely strong coupling (beta = 0), the average plaquette of SU(2) lattice gauge theory is not positive. In fact it is zero.",
     "formal_envelope": "Shown for a lattice with 8 links and one plaquette at beta = 0.",
     "proof_engine": "Flips the sign of one link, which leaves the average unchanged and reverses the plaquette."
   },
@@ -77,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "With the coupling switched off, every arrangement of the field is equally likely. Flip the sign of one link and the plaquette flips sign, yet nothing else changes, so its Haar average must be zero. A claim that it is positive for all beta from 0 upward is therefore false at 0.",
+    "physical_picture": "At beta = 0, where the coupling is infinitely strong, every arrangement of the field is equally likely. Flip the sign of one link and the plaquette flips sign, yet nothing else changes, so its Haar average must be zero. A claim that it is positive for all beta from 0 upward is therefore false at 0.",
     "paper_vs_kernel_trap": "One missing strict inequality was enough: beta >= 0 in place of beta > 0. `haar_point_refutes_positivity` shows why each end point of a range deserves a check of its own.",
     "key_equation_ascii": "<P> = <-P>   so   <P> = 0   at beta = 0",
     "glossary_anchors": [

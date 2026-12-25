@@ -27,7 +27,7 @@
   },
   "literature": {
     "bib_keys": [
-      "Chiu2025SDPCrown",
+      "Yang2024LyapunovStable",
       "PhysProof2026"
     ],
     "lineage": {
@@ -37,9 +37,9 @@
         "role": "Our own certificate."
       },
       "direct_formalized_source": {
-        "bib_key": "Chiu2025SDPCrown",
-        "ref": "Background",
-        "role": "Bounds for neural networks."
+        "bib_key": "Yang2024LyapunovStable",
+        "ref": "Theorem 3.3",
+        "role": "The method for the balancing half: split a box into pieces and check on each that V falls by a fixed factor."
       },
       "modern_refinements": []
     },

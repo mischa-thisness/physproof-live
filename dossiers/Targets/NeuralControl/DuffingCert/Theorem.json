@@ -59,7 +59,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "All real initial states (x0, v0) in R x R.",
+      "validity_envelope": "All real initial states with |x0| <= 0.75, |v0| <= 1 and V(x0, v0) <= 1/2.",
       "where_idealization_breaks": [
         "The motion between two time steps is not modelled."
       ],

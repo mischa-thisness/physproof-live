@@ -77,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Squeeze electrons into a plane in a strong magnetic field and they form a Laughlin liquid whose ripples carry a third of an electron's charge. Laughlin guessed its wave function. What protects it is an energy gap, and that gap is what is proved here.",
+    "physical_picture": "Squeeze electrons into a plane in a strong magnetic field and they form a Laughlin liquid whose ripples carry a third of an electron's charge. Laughlin guessed its wave function. What protects it is an energy gap. Here the gap is proved for a simplified model: electrons on a large sphere that repel only when a pair is as close as the Pauli principle allows. Real electrons repel at every distance, and this proof does not cover them.",
     "paper_vs_kernel_trap": "The statement H^2 >= gamma H is an operator inequality. For a Hamiltonian with no negative energies it says exactly that nothing lives strictly between 0 and gamma. `gammaStar` is a rational number, 0.0461..., in the units of the vendored Hamiltonian, not a measured gap.",
     "key_equation_ascii": "0 < gamma < gammaStar => exists Q_gamma >= 1, forall Q >= Q_gamma, H_Q^2 >= gamma * H",
     "glossary_anchors": [

@@ -43,7 +43,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Re-exports Alekseyev's Flint-Hills convergence already proved in vendored OAI.PiExponent, discharges conditional HasEffectiveIrrationalityBound premises in BorelNormality.",
+    "hypothesis_delta": "Re-exports the convergence of the Flint-Hills series already proved in vendored OAI.PiExponent, discharges conditional HasEffectiveIrrationalityBound premises in BorelNormality.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Upstream Mathlib4 contains Irrational Real.pi but neither mu(pi) = 2 nor Flint-Hills convergence.",

@@ -27,21 +27,28 @@
   },
   "literature": {
     "bib_keys": [
-      "Tao2026ICM",
+      "KlowdenTao2026",
+      "Tao2025Mathstodon0725",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Tao2026ICM",
-        "ref": "Remarks of July 2025",
-        "role": "Compares red and blue teams in mathematics."
+        "bib_key": "Tao2025Mathstodon0725",
+        "ref": "Post of 25 July 2025",
+        "role": "Compares blue teams, who build, with red teams, who look for flaws."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
         "ref": "ProofEconomy.RedBlueTeam",
         "role": "Our own proof."
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "KlowdenTao2026",
+          "ref": "Section 6.2",
+          "role": "Applies the comparison to AI in scholarly work, mathematics included."
+        }
+      ]
     },
     "hypothesis_delta": "Each flaw is found or not; nothing is left to chance.",
     "ecosystem_parity": {

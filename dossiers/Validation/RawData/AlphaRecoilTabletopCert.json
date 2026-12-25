@@ -123,7 +123,7 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Sub-30-ppt experimental uncertainty scale",
+      "hypothesis_label": "Experimental errors of 80 to 200 parts per trillion",
       "formal_binder": "(h : exceedsTensionTenthSigma a b k = true)",
       "what_breaks_if_dropped": "With errors ten times larger the two values agree, and the check correctly fails.",
       "witness_kind": "structural_boundary",

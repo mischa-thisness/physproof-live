@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Berry and Keating suggested that the zeros of Riemann's function are the energy levels of an undiscovered quantum system. This page writes down what such a system must satisfy. It proves neither that one exists nor the Riemann hypothesis.",
-    "formal_envelope": "A toy model. Proved: such an operator exists in this sense exactly if the Riemann hypothesis is true.",
+    "plain_thesis": "Berry and Keating suggested that the zeros of Riemann's function are the energy levels of an undiscovered quantum system. This page writes down a few things such a system must satisfy and builds an artificial example by hand. It does not find a physical system, and it does not prove the Riemann hypothesis.",
+    "formal_envelope": "A toy model. Proved: such an operator always exists. `BerryKeatingOperatorExistenceProperty` also demands that every zero lies on the line, so it holds exactly if the Riemann hypothesis is true.",
     "proof_engine": "Self-adjoint operators have real spectra; zeros on the line correspond to real numbers."
   },
   "epistemic_audit": {
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Riemann guessed in 1859 where the zeros of one function lie. Berry and Keating suggested that they are the energy levels of an undiscovered quantum system. A `BerryKeatingOperator` lists what such a system would have to satisfy. Nobody has found it.",
+    "physical_picture": "Riemann guessed in 1859 where the zeros of one function lie. Berry and Keating suggested that they are the energy levels of an undiscovered quantum system. A `BerryKeatingOperator` lists a few things such a system must satisfy. That list is easy to meet: this file builds an example by hand. Nobody has found one that comes from physics.",
     "paper_vs_kernel_trap": "`berryKeatingConjecture` only says: if you hand me such an operator, then one exists. And `diagonalBerryKeatingOperator` simply writes the wanted numbers on a diagonal, which explains nothing.",
-    "key_equation_ascii": "a suitable operator exists  <=>  the Riemann hypothesis",
+    "key_equation_ascii": "an operator exists, and every zero is 1/2 + i t  <=>  the Riemann hypothesis",
     "glossary_anchors": [
       "rh-quantum-chaos",
       "custom-axiom",
@@ -107,7 +107,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.RiemannHypothesis.berryKeatingConjecture",
-    "informal_claim": "Given an operator with the listed properties, an operator with these properties exists. The page also proves that the existence statement is equivalent to the Riemann hypothesis.",
+    "informal_claim": "Given an operator with the listed properties, an operator with these properties exists. The page also proves that such an operator exists, and that existence together with 'every zero is 1/2 + i t' is equivalent to the Riemann hypothesis.",
     "key_tactic_idioms": [
       "self-adjoint real eigenv",
       "logical equivalence",

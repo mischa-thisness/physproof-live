@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Loop a fixed transformer, feed it a program in its prompt, and it can act as any computer for as long as it may loop. Its best description of the data is then as short as the best program: that is `repaired_theorem1_encoder_asymptotic_twoPart`.",
-    "paper_vs_kernel_trap": "The original statement left out one cost: the length of the prompt is information too. `encodeSelfDelimitingTape` writes that length into the prompt, so that nothing is smuggled in for free.",
+    "paper_vs_kernel_trap": "The paper asks one limit on time and space to serve every possible input. The Lean theorem fixes a finite set of inputs instead. In the paper a program shows by itself where it ends; here `encodeSelfDelimitingTape` writes the length into the prompt.",
     "key_equation_ascii": "length of the best prompt + misfit of the data = best two-part code",
     "glossary_anchors": [
       "assert-pure-kernel",

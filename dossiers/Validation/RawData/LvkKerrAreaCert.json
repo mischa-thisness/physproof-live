@@ -79,7 +79,7 @@
   },
   "pedagogy": {
     "physical_picture": "Hawking proved that black holes together never shrink. In January 2025 the clearest gravitational wave so far came from two that merged. It tells us the areas before and after. The new Kerr black hole is bigger than the two old ones together, as he said.",
-    "paper_vs_kernel_trap": "A fit of the whole signal already assumes general relativity, so it cannot test the area theorem. The file therefore uses only the ringing after the merger for the final area. Different steps carry different strength: the time windows come from the raw strain, the areas from fits.",
+    "paper_vs_kernel_trap": "A fit of the whole signal already assumes general relativity, so it cannot test the area theorem. The file uses only the ringing after the merger for the final area. But the two masses before the merger, 33.6 and 32.2, still come from the whole-signal fit, so the test is not fully independent. The LIGO-Virgo-KAGRA paper takes the area before the merger from the inspiral alone.",
     "key_equation_ascii": "A = 8 pi (G M / c^2)^2 (1 + sqrt(1 - chi^2));  before: at most 237,000 km^2;  after: 350,000 km^2",
     "glossary_anchors": [
       "kerr-area"
@@ -119,7 +119,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Validation.RawData.LvkKerrAreaCert.schwarzschild_proxy_passes_while_spinning_kerr_fails_exact",
-    "informal_claim": "In the late windows of GW250114 the 90 percent lower limit on the final area exceeds the largest area possible before the merger.",
+    "informal_claim": "In eight of nine late windows of GW250114, the lower end of the 90 percent range for the final area is above the area before the merger. In the latest two-mode window it is below.",
     "key_tactic_idioms": [
       "cases",
       "exact"

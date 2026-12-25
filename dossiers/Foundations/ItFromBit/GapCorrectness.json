@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Two programs in the tiny language Brainfuck are proved to answer a simple question about any list of whole numbers: is there a gap above the lowest one?",
+    "plain_thesis": "Two programs in the tiny language Brainfuck are proved to answer a simple question about any list of whole numbers: does it contain 0, but not 1, and something larger? That is a gap above a lowest level of 0.",
     "formal_envelope": "Holds for every list, with a limit on the number of steps. The second program accepts numbers below 256.",
     "proof_engine": "Follows the program loop by loop."
   },

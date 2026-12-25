@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "If three pieces of the surroundings each hold a nearly perfect copy of one fact about a system, the whole state is close to a simple broadcast form.",
+    "plain_thesis": "If three pieces of the surroundings each hold a nearly perfect copy of one fact about a system, and share almost nothing else with each other, the whole state is close to a simple broadcast form.",
     "formal_envelope": "Gives an explicit bound on the distance, in terms of three measurable defects.",
     "proof_engine": "Reads each copy with the pretty good measurement and adds up the errors."
   },
@@ -79,7 +79,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Why does everyone agree on where the chair is? Because the surroundings carry many copies of that fact, and each of us reads a different copy. This is quantum Darwinism. The theorem says that three nearly perfect copies force the whole state into a broadcast form.",
+    "physical_picture": "Why does everyone agree on where the chair is? Because the surroundings carry many copies of that fact, and each of us reads a different copy. This is quantum Darwinism. The theorem says that three nearly perfect copies, which share almost nothing else, force the whole state into a broadcast form.",
     "paper_vs_kernel_trap": "Earlier work shows that perfect copies and the perfect broadcast form are equivalent. Here the copies may be imperfect, and `localLossSum` measures by how much.",
     "key_equation_ascii": "distance <= sqrt(2 (correlation + loss)) + sqrt(deficit + loss)",
     "glossary_anchors": [

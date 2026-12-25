@@ -103,7 +103,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Freeze a thin film of helium and it becomes a superfluid in one sudden step. The size of that step is the same for every film, whatever its thickness. Tiny whirlpools, bound in pairs below the Kosterlitz-Thouless transition and free above it, are the cause.",
+    "physical_picture": "Cool a thin film of helium and it becomes a superfluid in one sudden step. Thicker films make the step at a higher temperature, and the step is larger; but the step divided by that temperature is the same for every film. Tiny whirlpools, bound in pairs below the Kosterlitz-Thouless transition and free above it, are the cause.",
     "paper_vs_kernel_trap": "The theorem studies two equations that physicists derived for the stiffness and for the density of vortices. `ktSeparatrix` is the exact solution on the boundary; it ends at 2/pi.",
     "key_equation_ascii": "x' = -y^2,  y' = -x y   =>   x^2 - y^2 constant;   critical stiffness = 2/pi",
     "glossary_anchors": [

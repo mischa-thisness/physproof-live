@@ -80,7 +80,7 @@
   },
   "pedagogy": {
     "physical_picture": "Hold a mirror to the lattice. Take any measurement on one side, multiply by its mirror image on the other, and the average is never negative. This one property, reflection positivity, turns a statistical model into a quantum theory with non-negative probabilities.",
-    "paper_vs_kernel_trap": "On a ring the mirror cuts two sets of links, not one. Fixing both sets to 1 by a choice of gauge is not allowed, since a loop round the ring is measurable. `glueEven` handles both cuts.",
+    "paper_vs_kernel_trap": "On a ring the mirror cuts two sets of links, not one. From side 4 on, a choice of gauge can set both to 1, but not every link along the ring, since a loop round it is measurable. `glueEven` handles both cuts without fixing a gauge.",
     "key_equation_ascii": "<F, G>^2 <= <F, F> <G, G>,   <F, F> >= 0",
     "glossary_anchors": [
       "aqft-wightman",

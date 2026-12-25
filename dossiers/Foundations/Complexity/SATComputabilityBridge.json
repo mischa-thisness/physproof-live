@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "The point where random 3-SAT puzzles turn impossible is a number near 4.27. Nobody knows a formula. This says that some computable procedure can print it to any accuracy, though perhaps not in the life of the universe.",
+    "physical_picture": "The point where random 3-SAT puzzles turn impossible is a number near 4.27. Physicists predicted in 2002 how to calculate it, and a December 2026 preprint by Achlioptas and Vorobyev proves them right (arXiv:2612.21251). The theorem on this page says less: some computable procedure can print it to any accuracy, though perhaps not in the life of the universe.",
     "paper_vs_kernel_trap": "A number can be well defined and still not be computable; Chaitin's halting probability is one. So `three_sat_threshold_computable` says something. It gives no digits and no running time, and it covers only k = 3.",
     "key_equation_ascii": "exists a program q, forall r: |q(r) - alpha_3| <= 2^(-r)",
     "glossary_anchors": [
@@ -89,7 +89,7 @@
     {
       "hypothesis_label": "Effective convergence rate enabling 2^(-r) halting stop",
       "formal_binder": "(effective finite-size convergence modulus inside MainS)",
-      "what_breaks_if_dropped": "Without a computable 2^(-r) rate, a Cauchy limit is not Turing-computable.",
+      "what_breaks_if_dropped": "Without a computable rate, the limit of a computable sequence need not be computable (Specker, 1949). The proof here uses no rate: the program searches for certified lower and upper bounds until they are close enough.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

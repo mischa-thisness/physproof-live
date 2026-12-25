@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Any matrix that passes three simple tests gives a guaranteed upper limit on the worst-case error of a quantum gate.",
-    "formal_envelope": "Applied to dephasing noise measured on an IBM processor, with exact fractions.",
+    "formal_envelope": "Applied to a dephasing model of one qubit, with exact fractions. Its error rate, 0.0806, comes from a control run on an IBM processor, not from a measurement of dephasing.",
     "proof_engine": "Pairs the matrix with any possible experiment and compares traces."
   },
   "epistemic_audit": {

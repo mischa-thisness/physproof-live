@@ -81,7 +81,7 @@
   },
   "pedagogy": {
     "physical_picture": "Can you rewrite every program so that at least one still does the same thing? For ordinary languages yes, by a theorem of Kleene, if a computer does the rewriting. Here, in Brainfuck with a step limit, `srtDiagonal` changes the behaviour of every program.",
-    "paper_vs_kernel_trap": "It does not contradict Kleene. His theorem allows only rewritings that a computer can do; `bf_unrestrictedSRT_false` allows any function whatever.",
+    "paper_vs_kernel_trap": "It does not contradict Kleene. A computer can carry out `srtDiagonal`, because every run stops at the step limit. But his theorem is about languages that can express every computable function, and a language with such a limit cannot.",
     "key_equation_ascii": "no program c does the same as F(c), for the rewriting F = srtDiagonal",
     "glossary_anchors": [
       "assert-pure-kernel",

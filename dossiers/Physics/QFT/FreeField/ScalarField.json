@@ -27,14 +27,14 @@
   },
   "literature": {
     "bib_keys": [
-      "BisognanoWichmann1975",
+      "JordanPauli1928",
       "ReedSimon1975"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "BisognanoWichmann1975",
-        "ref": "Section II",
-        "role": "Describes the free scalar field rigorously."
+        "bib_key": "JordanPauli1928",
+        "ref": "Z. Phys. 47, 151 (1928)",
+        "role": "Gives the first Lorentz-invariant commutators of a free field, for electromagnetism."
       },
       "direct_formalized_source": {
         "bib_key": "ReedSimon1975",

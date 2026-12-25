@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Packages Spin(10) anomaly cancellation, Georgi-Glashow embedding, the Casini-Bekenstein Rindler witness (PP-0014), and a Yang-Mills mass gap that is assumed, not proved.",
+    "plain_thesis": "Packages Spin(10) anomaly cancellation, the Georgi-Glashow embedding, a finite-dimensional form of Casini's entropy bound, and a bootstrap theorem (PP-0014) whose Yang-Mills mass gap is assumed, not proved.",
     "formal_envelope": "Establishes suEquiv, suHomeomorph, and concrete SU(5), Pati-Salam, and Spin(10) embeddings.",
     "proof_engine": "Combines pure-kernel anomaly, embedding, and Rindler relative-entropy proofs; the mass gap rests on the Yang-Mills and reconstruction axioms."
   },

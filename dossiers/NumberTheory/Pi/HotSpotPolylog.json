@@ -31,7 +31,7 @@
     "bib_keys": [
       "PyateckiiShapiro1951",
       "BBP1997",
-      "BaileyCrandall2002",
+      "KuipersNiederreiter1974",
       "PhysProof2026"
     ],
     "lineage": {
@@ -41,9 +41,9 @@
         "role": "Proves the lemma."
       },
       "direct_formalized_source": {
-        "bib_key": "BaileyCrandall2002",
-        "ref": "Hot-spot lemma",
-        "role": "Applies it to digit formulas."
+        "bib_key": "KuipersNiederreiter1974",
+        "ref": "p. 77",
+        "role": "Gives the textbook form. Bailey and Misiurewicz (2006) call it the weak hot spot theorem and sharpen it."
       },
       "modern_refinements": []
     },

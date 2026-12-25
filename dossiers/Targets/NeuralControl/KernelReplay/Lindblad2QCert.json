@@ -28,7 +28,6 @@
   "literature": {
     "bib_keys": [
       "NielsenChuang2010",
-      "Chiu2025SDPCrown",
       "PhysProof2026"
     ],
     "lineage": {
@@ -38,9 +37,9 @@
         "role": "Open-quantum dissipative evolution motivating the reduced 4D deviation step"
       },
       "direct_formalized_source": {
-        "bib_key": "Chiu2025SDPCrown",
-        "ref": "Quantized Q4.11 CROWN Lyapunov certificate for reduced ",
-        "role": "Pure-CIC_0 1,670-leaf partition geometry and spot-checked leaf-path contraction replay"
+        "bib_key": "PhysProof2026",
+        "ref": "Lindblad2QCert",
+        "role": "Our own certificate: 1,670 boxes that cover the region, with key steps replayed by the kernel."
       },
       "modern_refinements": []
     },

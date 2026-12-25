@@ -137,7 +137,7 @@
     ]
   },
   "open_next_step": "Prove that the implicit midpoint step exists for small h.",
-  "history": "Stormer used the method for the northern lights in 1907 and Verlet for molecules in 1967. Yoshida found the fourth-order version in 1990.",
+  "history": "Stormer used the method for the northern lights in 1907 and Verlet for molecules in 1967. Neri (1988) and Forest and Ruth (1989) found the fourth-order version. In 1990 Yoshida built it from three Verlet steps and went on to higher orders.",
   "further_reading": [
     {
       "citation": "Verlet 1967, Computer 'experiments' on classical fluids. I",

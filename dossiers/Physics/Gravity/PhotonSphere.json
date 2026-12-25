@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Around a black hole, light can travel in a circle at one and a half times the horizon radius. Closer light falls into the hole.",
+    "plain_thesis": "Around a black hole, light can travel in a circle at one and a half times the horizon radius. Light that comes in from outside and gets closer than that falls into the hole.",
     "formal_envelope": "Proves that the barrier for light has exactly one peak, at r = 3M, for every mass, and gives the size of the shadow.",
     "proof_engine": "Factors the difference between the peak and any other point as a square."
   },

@@ -47,7 +47,7 @@
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib supplies the general background, not this composition.",
       "physlib_physlean": "No PhysLean formalization of this composition is recorded here.",
-      "coq_rocq": "Deng and Ji (2026) formalize the authentication and hashing steps of key distribution.",
+      "coq_rocq": "Deng, Ji, Zhang and Zhou (2026) formalize the hashing step inside a full BB84 security proof. They assume an authenticated channel, so authentication is not formalized there.",
       "isabelle_afp": "No Isabelle/AFP formalization of this composition is recorded here.",
       "other_lean": "No other Lean formalization of this composition is recorded here."
     }
