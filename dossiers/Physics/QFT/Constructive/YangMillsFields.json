@@ -1,8 +1,8 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.YangMillsFields",
   "fingerprints": {
-    "decl_sig_sha256": "7a46ce875a42d4a1aef7a0acd1cc472d20dcc3e3d2d4b512ff02490166e077e6",
-    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "decl_sig_sha256": "f74e6a5237f5fca5ce1d52e992c18bbb6f99a357b5243b61178839e5c78c79ef",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
   "coverage_tier": "deep",
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Says what the fields of a continuum Yang-Mills theory with a mass gap should be, as limits of lattice observables. That they exist is an open problem and is not proved here.",
-    "formal_envelope": "For each order d, a finite family of tensor fields with an action density and a stress tensor. The spacing shrinks as asymptotic freedom prescribes, and all gauge-invariant observables share one gap.",
+    "formal_envelope": "For each order d, a finite family of tensor fields with independent basis fields, an action density and a stress tensor. The spacing shrinks as asymptotic freedom prescribes, and all gauge-invariant observables share one gap.",
     "proof_engine": "Mostly definitions. One theorem turns the lattice statement into Wightman theories, given the reconstruction statement as a hypothesis."
   },
   "epistemic_audit": {
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Close to the prize problem but weaker: no operator product expansion, and only the leading prediction of perturbation theory.",
+    "hypothesis_delta": "Close to the prize problem but weaker: no operator product expansion, and little from perturbation theory beyond the shape of one two-point function.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
       "mathlib4": "Has Haar measure.",
@@ -61,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Pure gauge theory without matter, for a compact simple group.",
       "where_idealization_breaks": [
-        "No operator product expansion and no higher orders of perturbation theory.",
+        "No operator product expansion, and no perturbation theory beyond the scaling of the spacing and the shape of one two-point function.",
         "The limit may depend on the representation and the lattices chosen."
       ],
       "missing_omnibus_upgrade": null
@@ -76,7 +76,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Average polynomials of the link variables on ever finer and larger lattices. If the averages settle, they define fields, and every local gauge-invariant quantity is a combination of them.",
+    "physical_picture": "Average polynomials of the link variables on ever finer and larger lattices. If the averages settle, they define fields, and every local gauge-invariant quantity is a combination of basis fields up to a small remainder.",
     "paper_vs_kernel_trap": "`HasYangMillsFields` reads like a result. It is a definition, and the only proof of it for a group uses two axioms.",
     "key_equation_ascii": "|x|^8 (log|x|)^2 W(x) -> C > 0 as x -> 0",
     "glossary_anchors": [
@@ -100,6 +100,14 @@
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.WilsonContinuum.not_hasAsymptoticFreedomAt_of_scaling",
       "witness_module": "PhysProof.Physics.QFT.Constructive.YangMillsFieldsControls"
+    },
+    {
+      "hypothesis_label": "Independent basis fields",
+      "formal_binder": "IndependentFields S b",
+      "what_breaks_if_dropped": "Added fields could be rescaled by the lattice spacing, so that they vanish in the limit while completeness still holds.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.WilsonContinuum.not_independentFields_of_rescaled",
+      "witness_module": "PhysProof.Physics.QFT.Constructive.YangMillsFieldsControls"
     }
   ],
   "unification_pci": {
@@ -119,7 +127,7 @@
       "obtain",
       "exact"
     ],
-    "anti_goodhart_lesson": "List which requirements of the source a statement leaves out, next to the statement.",
+    "anti_goodhart_lesson": "If a clause has free coefficients, check whether they can grow and hide a zero.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

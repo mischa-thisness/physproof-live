@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.GrandUnification",
   "fingerprints": {
-    "decl_sig_sha256": "533ee492298d571365594d0701e35aa1f5d4b4c39664b7039bfe4d9345129dae",
+    "decl_sig_sha256": "46642d9038723d202b89ffb0ba2261d1d4e6893b096ef3464b3925b740532758",
     "axiom_closure_sha256": "eb4abdf8113675fc4ffb7e853529c14ee19113e6c27ce78fc91ef207570c7644",
     "empirical_links_sha256": "a8abf40035fd579a30858174d947e879e86129eeb69e344a236c81503d63c687"
   },
