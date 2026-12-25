@@ -154,6 +154,11 @@ MISQUOTED_VALUES: dict[str, str] = {
     "PhysProof.hom_dip_on_chip_modern": "the repository marks its source as unverified",
 }
 
+# Ratios of a measured value to its prediction, used as another way to write 1.
+RATIOS_USED_AS_ONE: dict[str, str] = {
+    "PhysProof.aharonov_bohm_phase_ratio": "a measured-over-predicted ratio of 1 +- 0.03, used as another way to write 1",
+}
+
 # Checks that use a real measurement but do not test the theorem with it.
 UNRELATED_CHECKS: dict[str, str] = {
     "PhysProof.cyclic_boltzmann_coarsegrained_probability_norm_below_observable_log_entropy":
@@ -277,7 +282,11 @@ def exclusion_reason(witness: dict[str, Any]) -> str | None:
     if reason:
         return reason
     measurement = str(witness.get("measurementDecl") or "")
-    value = THEORY_VALUES.get(measurement) or MISQUOTED_VALUES.get(measurement)
+    value = (
+        THEORY_VALUES.get(measurement)
+        or MISQUOTED_VALUES.get(measurement)
+        or RATIOS_USED_AS_ONE.get(measurement)
+    )
     if value:
         return value
     return UNRELATED_CHECKS.get(str(witness.get("validationTheorem") or ""))
