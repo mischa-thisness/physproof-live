@@ -75,7 +75,7 @@
         "measured_value": "121.56701 nm",
         "error_budget": {
           "stat_1sigma": "0.00021 nm",
-          "sys_1sigma": "included in the error quoted",
+          "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
         "agreement_sigma": "6.5 errors: the formula gives 121.5684 nm. The gap of 0.001 % comes from relativity and spin",
@@ -92,7 +92,7 @@
         "measured_value": "656.460 nm",
         "error_budget": {
           "stat_1sigma": "0.003 nm",
-          "sys_1sigma": "included in the error quoted",
+          "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
         "agreement_sigma": "3 errors: the formula gives 656.469 nm. The gap of 0.0014 % has the same cause",

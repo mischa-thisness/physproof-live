@@ -77,7 +77,7 @@
         "measured_value": "3.50e-9 g/(cm^2 K)",
         "error_budget": {
           "stat_1sigma": "0.455e-9 g/(cm^2 K)",
-          "sys_1sigma": "included in the error quoted",
+          "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
         "agreement_sigma": "0.02 errors from the predicted 3.49e-9",

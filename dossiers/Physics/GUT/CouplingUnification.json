@@ -78,7 +78,7 @@
         "measured_value": "59.00",
         "error_budget": {
           "stat_1sigma": "0.02",
-          "sys_1sigma": "included in the error quoted",
+          "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
         "agreement_sigma": "An input to the page, so it tests nothing alone",
@@ -95,7 +95,7 @@
         "measured_value": "29.57",
         "error_budget": {
           "stat_1sigma": "0.02",
-          "sys_1sigma": "included in the error quoted",
+          "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
         "agreement_sigma": "An input to the page, so it tests nothing alone",
@@ -112,7 +112,7 @@
         "measured_value": "8.475",
         "error_budget": {
           "stat_1sigma": "0.065",
-          "sys_1sigma": "included in the error quoted",
+          "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
         "agreement_sigma": "An input to the page, so it tests nothing alone",

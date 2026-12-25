@@ -118,7 +118,7 @@
         "measured_value": "gamma = 1.000021",
         "error_budget": {
           "stat_1sigma": "0.000023",
-          "sys_1sigma": "included in the error quoted",
+          "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
         "agreement_sigma": "0.9 errors from 1",
@@ -135,7 +135,7 @@
         "measured_value": "beta = 1.000041",
         "error_budget": {
           "stat_1sigma": "0.000078",
-          "sys_1sigma": "included in the error quoted",
+          "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
         "agreement_sigma": "0.5 errors from 1",

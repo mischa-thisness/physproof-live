@@ -101,7 +101,7 @@
         "measured_value": "1.024",
         "error_budget": {
           "stat_1sigma": "0.043",
-          "sys_1sigma": "included in the error quoted",
+          "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
         "agreement_sigma": "0.6 errors above the limit of 1",
@@ -118,7 +118,7 @@
         "measured_value": "2.09",
         "error_budget": {
           "stat_1sigma": "0.50",
-          "sys_1sigma": "included in the error quoted",
+          "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
         "agreement_sigma": "2.2 errors above the limit of 1",
@@ -135,7 +135,7 @@
         "measured_value": "1.24",
         "error_budget": {
           "stat_1sigma": "0.35",
-          "sys_1sigma": "included in the error quoted",
+          "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
         "agreement_sigma": "0.7 errors above the limit of 1",

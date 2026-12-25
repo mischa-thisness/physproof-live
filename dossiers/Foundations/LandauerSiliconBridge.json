@@ -77,7 +77,7 @@
         "measured_value": "1.024",
         "error_budget": {
           "stat_1sigma": "0.043",
-          "sys_1sigma": "included in the error quoted",
+          "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
         "agreement_sigma": "0.6 errors above the limit of 1. Tests the limit for one bit and says nothing about a chip",

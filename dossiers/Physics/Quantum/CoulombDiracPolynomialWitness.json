@@ -84,7 +84,7 @@
         "measured_value": "2466061413187018 Hz",
         "error_budget": {
           "stat_1sigma": "11 Hz",
-          "sys_1sigma": "included in the error quoted",
+          "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
         "agreement_sigma": "Used to set the one free scale",
@@ -101,7 +101,7 @@
         "measured_value": "730690248610790 Hz",
         "error_budget": {
           "stat_1sigma": "480 Hz",
-          "sys_1sigma": "included in the error quoted",
+          "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
         "agreement_sigma": "Rules out the plain formula, which misses by about 1.06 GHz",

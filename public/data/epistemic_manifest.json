@@ -67,7 +67,7 @@
         "physproof_sha": "0b23ff38a8ef85a707b46a7b261c941d9de5bfcc",
         "system_sha": "1440442f2ca2aa5f0cb72fc95b3920eb56e2027d",
         "forge_sha": "180ddbdbfb82cb41afa31ec0580cfe62bf679398",
-        "live_sha": "bac837ba4e3fcbecf0abedfdcfe328c5a36a12b3"
+        "live_sha": "1ca9ce199a6ccc1b9fdfe537b29e4d05e7bcd324"
       },
       "resolvedDependencies": [
         {

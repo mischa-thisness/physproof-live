@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Real Experiments on the Pages (`dossiers/`, `public/dossier_ui.js`, `scripts/metadata_v2.py`):** `33` pages now say what laboratories measured, with the error, the paper and how far the value lies from the theorem, including the cases that disagree. They also have full sentences, an everyday picture, a small calculation to try and a short history. The compact form left these measurements out, so most pages never showed them; now it keeps them, and it names the right source paper.
+- **Guided Tours (`public/tours.js`, `public/dossier_ui.js`):** Ten tours with `72` stops lead through the pages in a sensible order, with buttons for the next and the previous stop.
+- **Reading Lists (`scripts/reading_lock.py`, `chronicle/reading-lock.json`):** `165` pages name papers to read next. All `244` papers are looked up once, and the dossier verifier rejects a paper that is not in that file.
+
 ### Fixed
 - **Typecheck in Worktrees (`scripts/typecheck.mjs`, `package.json`):** `npm run check` now resolves `typescript/bin/tsc` from the local checkout, the parent repository's main git worktree (`git rev-parse --git-common-dir`), or `PATH` before giving a clear `npm ci` message, so clean worktrees without their own `node_modules/` can run `npm run check` directly.
 

@@ -76,7 +76,7 @@
         "measured_value": "2.07e-15 Wb",
         "error_budget": {
           "stat_1sigma": "0.03e-15 Wb",
-          "sys_1sigma": "included in the error quoted",
+          "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
         "agreement_sigma": "0.1 errors from h/(2e) = 2.0678e-15 Wb",
@@ -95,7 +95,7 @@
         "measured_value": "483597.9 GHz/V",
         "error_budget": {
           "stat_1sigma": "0.2 GHz/V",
-          "sys_1sigma": "included in the error quoted",
+          "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
         "agreement_sigma": "0.3 errors from 2e/h = 483597.85 GHz/V",

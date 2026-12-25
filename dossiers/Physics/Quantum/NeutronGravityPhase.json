@@ -110,7 +110,7 @@
         "measured_value": "0.992",
         "error_budget": {
           "stat_1sigma": "0.001",
-          "sys_1sigma": "included in the error quoted",
+          "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
         "agreement_sigma": "8 errors below the predicted 1, a known gap of 0.8 %. The check here allows 1 %",

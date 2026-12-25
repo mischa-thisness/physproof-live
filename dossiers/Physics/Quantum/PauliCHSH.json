@@ -112,7 +112,7 @@
         "measured_value": "2.578",
         "error_budget": {
           "stat_1sigma": "0.075",
-          "sys_1sigma": "included in the error quoted",
+          "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
         "agreement_sigma": "7.7 errors above 2 and below 2.83",
@@ -131,7 +131,7 @@
         "measured_value": "2.73",
         "error_budget": {
           "stat_1sigma": "0.02",
-          "sys_1sigma": "included in the error quoted",
+          "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
         "agreement_sigma": "36 errors above 2 and below 2.83",

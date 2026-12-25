@@ -90,7 +90,7 @@
         "measured_value": "0.703",
         "error_budget": {
           "stat_1sigma": "0.004",
-          "sys_1sigma": "included in the error quoted",
+          "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
         "agreement_sigma": "Below the ceiling 0.905 for this target, so this value alone does not prove entanglement",

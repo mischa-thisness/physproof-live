@@ -78,7 +78,7 @@
         "measured_value": "0.80",
         "error_budget": {
           "stat_1sigma": "0.01",
-          "sys_1sigma": "included in the error quoted",
+          "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
         "agreement_sigma": "13 errors above 2/3",

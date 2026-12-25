@@ -78,7 +78,7 @@
         "measured_value": "0",
         "error_budget": {
           "stat_1sigma": "0.000031",
-          "sys_1sigma": "included in the error quoted",
+          "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
         "agreement_sigma": "0 errors from the predicted 0",
@@ -95,7 +95,7 @@
         "measured_value": "0.0064",
         "error_budget": {
           "stat_1sigma": "0.0119",
-          "sys_1sigma": "included in the error quoted",
+          "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
         "agreement_sigma": "0.5 errors from the predicted 0",

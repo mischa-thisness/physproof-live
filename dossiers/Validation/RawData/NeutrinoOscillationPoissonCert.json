@@ -68,8 +68,8 @@
         "method_apparatus": "A tank of 1000 tons of liquid that glows, deep in a Japanese mine.",
         "measured_value": "1609 events",
         "error_budget": {
-          "stat_1sigma": "counting error of about 40",
-          "sys_1sigma": "included in the error quoted",
+          "stat_1sigma": "40",
+          "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
         "agreement_sigma": "2179 expected without mixing, so about a quarter is missing",
@@ -85,13 +85,13 @@
         "citation_key": "doi:10.1103/physrevlett.108.171803",
         "year": 2012,
         "method_apparatus": "Six identical detectors near and far from reactors in China.",
-        "measured_value": "0.940 of the expected number",
+        "measured_value": "0.940",
         "error_budget": {
-          "stat_1sigma": "0.011 and 0.004",
-          "sys_1sigma": "included in the error quoted",
+          "stat_1sigma": "0.011",
+          "sys_1sigma": "0.004",
           "theory_or_model_err": "none"
         },
-        "agreement_sigma": "5.1 errors below 1",
+        "agreement_sigma": "5.1 errors below 1, the share expected without mixing",
         "falsifies_rivals": [
           "Neutrinos that never change kind"
         ],
@@ -106,11 +106,11 @@
         "method_apparatus": "A beam sent 295 km across Japan.",
         "measured_value": "28 events",
         "error_budget": {
-          "stat_1sigma": "4.92 +- 0.55 background expected",
-          "sys_1sigma": "included in the error quoted",
+          "stat_1sigma": "5.3",
+          "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
-        "agreement_sigma": "Far above the expected background",
+        "agreement_sigma": "4.92 expected without mixing",
         "falsifies_rivals": [
           "Neutrinos that never change kind"
         ],

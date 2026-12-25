@@ -78,7 +78,7 @@
     "corpus_validation_links": [],
     "benchmarks": [
       {
-        "experiment": "Kirchmair 2009 Ca+ singlet <X_KS>",
+        "experiment": "Magic square measured on two calcium ions",
         "bib_key": "Kirchmair2009",
         "citation_key": "doi:10.1038/nature08172",
         "year": 2009,
@@ -89,7 +89,7 @@
           "sys_1sigma": "combined",
           "theory_or_model_err": "(4, 6]"
         },
-        "agreement_sigma": "36.5 sigma > NCHV 4",
+        "agreement_sigma": "36 errors above 4, the limit for prepared answers",
         "falsifies_rivals": [
           "NCHV <= 4"
         ],

@@ -113,7 +113,7 @@
         "measured_value": "0.0028",
         "error_budget": {
           "stat_1sigma": "0.0012",
-          "sys_1sigma": "included in the error quoted",
+          "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
         "agreement_sigma": "Far below 1, the least that classical light allows",

@@ -78,18 +78,18 @@
     "corpus_validation_links": [],
     "benchmarks": [
       {
-        "experiment": "VIP-2 LNGS Pauli exclusion limit (beta^2 / 2).",
+        "experiment": "Search for forbidden X-rays from copper (VIP-2)",
         "bib_key": "Napolitano2022",
         "citation_key": "doi:10.3390/sym14050893",
         "year": 2022,
-        "method_apparatus": "Napolitano et al. (VIP-2 Collaboration), Symmetry 14(5), 893 (2022)",
+        "method_apparatus": "New electrons sent through copper deep under the Gran Sasso mountain.",
         "measured_value": "0",
         "error_budget": {
-          "stat_1sigma": "68/10^43 (combined).",
+          "stat_1sigma": "6.8e-42",
           "sys_1sigma": "not_separately_reported",
           "theory_or_model_err": "Exact rational kernel bound"
         },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "agreement_sigma": "No sign of two electrons sharing one state",
         "falsifies_rivals": [],
         "indirect_downstream": false,
         "in_physproof_omnibus": true
