@@ -279,7 +279,8 @@ test('New MCP tools: physproof_lab_query (8 suites incl. silicon), physproof_con
   for (const k of ['bell', 'pi', 'omnibus', 'zeta', 'silicon', 'quest', 'campaigns', 'v2']) {
     assert.ok(suites[k], `lab summary must include ${k}`);
   }
-  assert.ok(suites.omnibus.predictions_count >= 200);
+  const registered = JSON.parse(fs.readFileSync(new URL('../public/data/counts.json', import.meta.url), 'utf8')).predictions;
+  assert.equal(suites.omnibus.predictions_count, registered);
 
   const { json: omniQ } = await mcpPost(env, {
     jsonrpc: '2.0',

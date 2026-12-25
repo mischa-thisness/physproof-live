@@ -1,13 +1,13 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2026-12-25T05:59:14Z",
+  "generated_at_utc": "2026-12-25T07:07:19Z",
   "sources": {
-    "references_bib_sha256": "bbdffd6bd5c73cd4a2fe570963ea987e183bc4fe72300f2b3e5d37d9b652536e",
-    "tag_registry_sha256": "0a099e8af88d29babb2858a7456e9e32e50c2059440ac07e9327a1b63b0fd820",
-    "validation_dois_sha256": "8171bf1c420757e4c6d237e0d6d3dd5f68e1ce78ba2871e3b247aa37f03b21b2",
-    "validation_doi_count": 214,
+    "references_bib_sha256": "fdbfc2c07a90ff84d8bcc081400743a5b504fed3653ee7ba46ead8b8ebf10f78",
+    "tag_registry_sha256": "35b59b53e3e56c6199626cb02ccd6f685a5a0b0d4df9ae38ce0bb43756c99aa3",
+    "validation_dois_sha256": "68c494158406b7c8d7d740f6d0d257812c5909f8aa4e2a8981e2b102cc433788",
+    "validation_doi_count": 204,
     "references_bib_count": 297,
-    "total_canonical_entries": 487
+    "total_canonical_entries": 480
   },
   "bib_to_canonical": {
     "Aaronson2020": "doi:10.1145/3427361.3427369",
@@ -22,7 +22,7 @@
     "AlphaProof2026Nature": "doi:10.1038/s41586-025-09833-y",
     "Anshu2023NLTS": "doi:10.1145/3564246.3585114",
     "Arnold1989": "doi:10.1007/978-1-4757-2063-1",
-    "Aspect1982": "doi:10.1103/physrevlett.49.1804",
+    "Aspect1982": "doi:10.1103/physrevlett.49.91",
     "AthenodorouTeper2020": "doi:10.1007/jhep11(2020)172",
     "Aurell2011OptimalLandauer": "doi:10.1103/physrevlett.106.250601",
     "AxiomMathStacks2026": "manual:AxiomMathStacks2026",
@@ -5112,70 +5112,6 @@
       "semantic_match": true,
       "notes": ""
     },
-    "doi:10.1038/nature04233": {
-      "canonical_key": "doi:10.1038/nature04233",
-      "kind": "doi",
-      "identifier": "10.1038/nature04233",
-      "stores": [
-        "validation"
-      ],
-      "bib_keys": [],
-      "files": [
-        "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean"
-      ],
-      "source_sha256": "477e7757b16e31f88fea62de103a83c44574c133d75e3b675f36518209a4236a",
-      "status": "verified",
-      "retracted": false,
-      "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
-      "resolved": {
-        "title": "Two-dimensional gas of massless Dirac fermions in graphene",
-        "authors": [
-          "Novoselov, K. S.",
-          "Geim, A. K.",
-          "Morozov, S. V.",
-          "Jiang, D.",
-          "Katsnelson, M. I.",
-          "Grigorieva, I. V.",
-          "Dubonos, S. V.",
-          "Firsov, A. A."
-        ],
-        "year": 2005,
-        "container": "Nature"
-      },
-      "semantic_match": true,
-      "notes": "validation_only_doi"
-    },
-    "doi:10.1038/nature04235": {
-      "canonical_key": "doi:10.1038/nature04235",
-      "kind": "doi",
-      "identifier": "10.1038/nature04235",
-      "stores": [
-        "validation"
-      ],
-      "bib_keys": [],
-      "files": [
-        "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean"
-      ],
-      "source_sha256": "11943f89b036f902b36e097d94332538f3416d8596ea6539c02a78c340e4c636",
-      "status": "verified",
-      "retracted": false,
-      "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
-      "resolved": {
-        "title": "Experimental observation of the quantum Hall effect and Berry's phase in graphene",
-        "authors": [
-          "Zhang, Yuanbo",
-          "Tan, Yan-Wen",
-          "Stormer, Horst L.",
-          "Kim, Philip"
-        ],
-        "year": 2005,
-        "container": "Nature"
-      },
-      "semantic_match": true,
-      "notes": "validation_only_doi"
-    },
     "doi:10.1038/nature06257": {
       "canonical_key": "doi:10.1038/nature06257",
       "kind": "doi",
@@ -5315,6 +5251,7 @@
       "kind": "doi",
       "identifier": "10.1038/nature10872",
       "stores": [
+        "TagRegistry.lean",
         "references.bib",
         "validation"
       ],
@@ -6096,39 +6033,6 @@
           "Ballance, C. J."
         ],
         "year": 2022,
-        "container": "Nature"
-      },
-      "semantic_match": true,
-      "notes": "validation_only_doi"
-    },
-    "doi:10.1038/s41586-023-05740-2": {
-      "canonical_key": "doi:10.1038/s41586-023-05740-2",
-      "kind": "doi",
-      "identifier": "10.1038/s41586-023-05740-2",
-      "stores": [
-        "validation"
-      ],
-      "bib_keys": [],
-      "files": [
-        "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean"
-      ],
-      "source_sha256": "62adb606639cb25e26d25413091a3a550ba278baa6cd41ca10693b0321652bcd",
-      "status": "verified",
-      "retracted": false,
-      "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
-      "resolved": {
-        "title": "Quantum-enabled millimetre wave to optical transduction using neutral atoms",
-        "authors": [
-          "Kumar, Aishwarya",
-          "Suleymanzade, Aziza",
-          "Stone, Mark",
-          "Taneja, Lavanya",
-          "Anferov, Alexander",
-          "Schuster, David I.",
-          "Simon, Jonathan"
-        ],
-        "year": 2023,
         "container": "Nature"
       },
       "semantic_match": true,
@@ -7837,7 +7741,8 @@
       ],
       "bib_keys": [],
       "files": [
-        "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean"
+        "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
+        "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean"
       ],
       "source_sha256": "30dd859d7b495e94b5007999581512846eacec24df3d7a377d8ae9c5998d3545",
       "status": "verified",
@@ -7877,34 +7782,6 @@
         "title": "Symmetries of Baryons and Mesons",
         "authors": [
           "Gell-Mann, Murray"
-        ],
-        "year": 1962,
-        "container": "Physical Review"
-      },
-      "semantic_match": true,
-      "notes": "validation_only_doi"
-    },
-    "doi:10.1103/physrev.128.591": {
-      "canonical_key": "doi:10.1103/physrev.128.591",
-      "kind": "doi",
-      "identifier": "10.1103/physrev.128.591",
-      "stores": [
-        "validation"
-      ],
-      "bib_keys": [],
-      "files": [
-        "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean"
-      ],
-      "source_sha256": "55fb0bb2b354054cc56527640b076fc08fefda4acfa74f07325919e8703b53a6",
-      "status": "verified",
-      "retracted": false,
-      "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
-      "resolved": {
-        "title": "Investigation by Electron Tunneling of the Superconducting Energy Gaps in Nb, Ta, Sn, and Pb",
-        "authors": [
-          "Townsend, P.",
-          "Sutton, J."
         ],
         "year": 1962,
         "container": "Physical Review"
@@ -8113,34 +7990,6 @@
       "semantic_match": true,
       "notes": ""
     },
-    "doi:10.1103/physreva.72.062313": {
-      "canonical_key": "doi:10.1103/physreva.72.062313",
-      "kind": "doi",
-      "identifier": "10.1103/physreva.72.062313",
-      "stores": [
-        "validation"
-      ],
-      "bib_keys": [],
-      "files": [
-        "PhysProof/Validation/QuantumCloningTest.lean"
-      ],
-      "source_sha256": "f32c67c115464d90c29e060d3ae2284ba2afbefe31660403bcd48bb2ad4efa9c",
-      "status": "verified",
-      "retracted": false,
-      "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
-      "resolved": {
-        "title": "Realization of the optimal phase-covariant quantum cloning machine",
-        "authors": [
-          "Sciarrino, Fabio",
-          "De Martini, Francesco"
-        ],
-        "year": 2005,
-        "container": "Physical Review A"
-      },
-      "semantic_match": true,
-      "notes": "validation_only_doi"
-    },
     "doi:10.1103/physreva.83.052101": {
       "canonical_key": "doi:10.1103/physreva.83.052101",
       "kind": "doi",
@@ -8207,15 +8056,12 @@
       "kind": "doi",
       "identifier": "10.1103/physreva.89.052122",
       "stores": [
-        "references.bib",
-        "validation"
+        "references.bib"
       ],
       "bib_keys": [
         "Moreva2014"
       ],
-      "files": [
-        "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean"
-      ],
+      "files": [],
       "source_sha256": "674eb76c0166e1a2793143cc813d615ffc7a3b3d5bd93fa8dcee5d95c9cc41cf",
       "status": "verified",
       "retracted": false,
@@ -8643,34 +8489,6 @@
           "Struckmann, Thorsten"
         ],
         "year": 2000,
-        "container": "Physical Review D"
-      },
-      "semantic_match": true,
-      "notes": "validation_only_doi"
-    },
-    "doi:10.1103/physrevd.67.024034": {
-      "canonical_key": "doi:10.1103/physrevd.67.024034",
-      "kind": "doi",
-      "identifier": "10.1103/physrevd.67.024034",
-      "stores": [
-        "validation"
-      ],
-      "bib_keys": [],
-      "files": [
-        "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
-        "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean"
-      ],
-      "source_sha256": "354059da406ac94a4b61f26c40bfe5e0f3a20f091469e1d0af7bca2f40051c10",
-      "status": "verified",
-      "retracted": false,
-      "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
-      "resolved": {
-        "title": "Manifold dimension of a causal set: Tests in conformally flat spacetimes",
-        "authors": [
-          "Reid, David D."
-        ],
-        "year": 2003,
         "container": "Physical Review D"
       },
       "semantic_match": true,
@@ -9193,6 +9011,7 @@
       "kind": "doi",
       "identifier": "10.1103/physrevlett.113.190601",
       "stores": [
+        "TagRegistry.lean",
         "references.bib",
         "validation"
       ],
@@ -9226,16 +9045,12 @@
       "kind": "doi",
       "identifier": "10.1103/physrevlett.115.250401",
       "stores": [
-        "references.bib",
-        "validation"
+        "references.bib"
       ],
       "bib_keys": [
         "Giustina2015"
       ],
-      "files": [
-        "PhysProof/Validation/ParticlePhysics/BellTest.lean",
-        "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean"
-      ],
+      "files": [],
       "source_sha256": "f78dccab8cab118871d15692fb221ab7606d10a9e1d37eb5e3579d34fd2189fa",
       "status": "verified",
       "retracted": false,
@@ -9265,16 +9080,12 @@
       "identifier": "10.1103/physrevlett.115.250402",
       "stores": [
         "TagRegistry.lean",
-        "references.bib",
-        "validation"
+        "references.bib"
       ],
       "bib_keys": [
         "Shalm2015"
       ],
-      "files": [
-        "PhysProof/Validation/ParticlePhysics/BellTest.lean",
-        "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean"
-      ],
+      "files": [],
       "source_sha256": "802c65cf9006b01e694ed2bc0bd4e63a9cafe7112a268d316c7409be206d1321",
       "status": "verified",
       "retracted": false,
@@ -9714,7 +9525,6 @@
       "kind": "doi",
       "identifier": "10.1103/physrevlett.126.170601",
       "stores": [
-        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -10337,10 +10147,10 @@
       "semantic_match": true,
       "notes": "validation_only_doi"
     },
-    "doi:10.1103/physrevlett.49.1804": {
-      "canonical_key": "doi:10.1103/physrevlett.49.1804",
+    "doi:10.1103/physrevlett.49.91": {
+      "canonical_key": "doi:10.1103/physrevlett.49.91",
       "kind": "doi",
-      "identifier": "10.1103/physrevlett.49.1804",
+      "identifier": "10.1103/physrevlett.49.91",
       "stores": [
         "references.bib",
         "validation"
@@ -10351,16 +10161,16 @@
       "files": [
         "PhysProof/Validation/ParticlePhysics/BellTest.lean"
       ],
-      "source_sha256": "4fbd3069d6f7798eccb739adc58c80a8a53a3d90b068570531405a1daa6e54fd",
+      "source_sha256": "b71c3ef716782dbcf6b81a9b71bc4fcd39a668a4829e381c98ea45144ae16b5a",
       "status": "verified",
       "retracted": false,
       "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
+      "checked_at_utc": "2026-12-25T03:06:37Z",
       "resolved": {
-        "title": "Experimental Test of Bell's Inequalities Using Time- Varying Analyzers",
+        "title": "Experimental Realization of Einstein-Podolsky-Rosen-Bohm\n                    <i>Gedankenexperiment</i>\n                    : A New Violation of Bell's Inequalities",
         "authors": [
           "Aspect, Alain",
-          "Dalibard, Jean",
+          "Grangier, Philippe",
           "Roger, Gérard"
         ],
         "year": 1982,
@@ -10785,39 +10595,6 @@
           "Dychkov, S."
         ],
         "year": 2000,
-        "container": "Physical Review Letters"
-      },
-      "semantic_match": true,
-      "notes": "validation_only_doi"
-    },
-    "doi:10.1103/physrevlett.88.187901": {
-      "canonical_key": "doi:10.1103/physrevlett.88.187901",
-      "kind": "doi",
-      "identifier": "10.1103/physrevlett.88.187901",
-      "stores": [
-        "validation"
-      ],
-      "bib_keys": [],
-      "files": [
-        "PhysProof/Validation/QuantumCloningTest.lean"
-      ],
-      "source_sha256": "33c6b2aac768016c1e551a6c323af189fe7c292fc8c80c850c288625a33f2af4",
-      "status": "verified",
-      "retracted": false,
-      "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
-      "resolved": {
-        "title": "Approximate Quantum Cloning with Nuclear Magnetic Resonance",
-        "authors": [
-          "Cummins, Holly K.",
-          "Jones, Claire",
-          "Furze, Alistair",
-          "Soffe, Nicholas F.",
-          "Mosca, Michele",
-          "Peach, Josephine M.",
-          "Jones, Jonathan A."
-        ],
-        "year": 2002,
         "container": "Physical Review Letters"
       },
       "semantic_match": true,
@@ -12150,7 +11927,6 @@
       ],
       "bib_keys": [],
       "files": [
-        "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
         "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean"
       ],
       "source_sha256": "e606d3665337e1698f96c176e8e1316e312613bc46501fafedc494d7601bfe65",

@@ -90,8 +90,8 @@ import {
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.19.51';
-const ROOT_CACHE_PATH = '/__edge_root_v185';
+const ASSET_REV = '0.19.52';
+const ROOT_CACHE_PATH = '/__edge_root_v186';
 const ROOT_MD_CACHE_PATH = '/__edge_root_md_v58';
 const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v58';
 
@@ -3941,7 +3941,8 @@ async function dispatchFetch(
   }
 
   if (pathname === '/exhibits.json') {
-    return handleLabShardJson(request, env, ctx, '/exhibits.json', 'head/exhibits.json', '/data/exhibits.json');
+    // null: only a site release changes this file, so stale R2 copies never shadow new exhibits.
+    return handleLabShardJson(request, env, ctx, '/exhibits.json', null, '/data/exhibits.json');
   }
 
   if (pathname === '/noetheron-fixtures.json') {

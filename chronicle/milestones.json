@@ -27,19 +27,19 @@
     {
       "id": "exhibits-v2-13-interactive-amoled-3-cic0",
       "short_label": "Exhibits v2 · 13 Interactive & 146 Proofs",
-      "date_utc": "2026-12-25T03:35:00Z",
+      "date_utc": "2026-12-25T13:00:00Z",
       "title": "Exhibits v2 (Topology D): 13 Interactive Dark-AMOLED Exhibits, #journal Gallery Wing & 3 Pure-CIC_0 Closures (146 Proofs)",
-      "summary": "Expanded PhysProof's interactive Exhibits museum from 6 to 13 dark-AMOLED dissectors (physproof-exhibits-v2) with +0 B cold boot (app.js untouched at 131,989 B), strict CSP (zero inline styles, zero innerHTML), 0 Hz idle bounded RAF settling, mobile Back-drawer integration, and a zero-CLS contextual INTERACTIVE EXHIBITS gallery wing inside #journal. Authored, blind-audited, exported, and triple-checked (nanoda_lib kernel.wasm, con-ron, con-leche: 3/3 each) three net-new zero-Mathlib, zero-axiom pure-CIC_0 companion certificates in PhysProof — PeresMerminCert (magic_peres_mermin_cic0, 201,671 B gz, Hermitian 2-qubit Pauli witness 6 I_4 vs NCHV <= 4), ThreeQutritCodeCert (holographic_three_qutrit_cic0, 180,204 B gz, [[3,1,2]]_3 GF(3) 2-of-3 recovery & no-single-shard-decoder), and GoodhartCert (goodhart_divergence_cic0, 160,872 B gz, arbitrary-S proxy alignment, unbounded decoupling & Tao faithful-proxy impossibility) — raising browser-verifiable kernel closures from 143 to 146. Upgraded Exhibits 03 (15 RTL + 6 CMOS SKY130 dissector, preserving alias eleven-broken-chips), 04 (64-bit sign-extension & arena-wrap dissector), 05 (animated Landauer calorimeter + fixed live proof key soc_landauer_zeroize), and 06 (interactive 3-mode Yang-Mills lattice dissector), added 7 net-new interactive exhibits (07 Folklore Shattered, 08 Magic & Contextuality, 09 Memory-Heat Wall, 10 Holographic Qutrit Wedge, 11 Kerr Spin Paradox, 12 Neural Polytope to CMOS Knife-Edge, 13 Try to Cheat the Kernel), and published research monograph DR-20261225-82A6 with 4 dark-AMOLED visual plates.",
+      "summary": "Expanded PhysProof's interactive Exhibits museum from 6 to 13 dark-AMOLED dissectors (physproof-exhibits-v2) with +0 B cold boot (app.js untouched at 131,989 B), strict CSP (zero inline styles, zero innerHTML), 0 Hz idle bounded RAF settling, mobile Back-drawer integration, and a zero-CLS contextual INTERACTIVE EXHIBITS gallery wing inside #journal. Authored, blind-audited, exported, and triple-checked (nanoda_lib kernel.wasm, con-ron, con-leche: 3/3 each) three net-new zero-Mathlib, zero-axiom pure-CIC_0 companion certificates in PhysProof — PeresMerminCert (magic_peres_mermin_cic0, 201,671 B gz, Hermitian 2-qubit Pauli witness 6 I_4 vs NCHV <= 4), ThreeQutritCodeCert (holographic_three_qutrit_cic0, 180,204 B gz, [[3,1,2]]_3 GF(3) 2-of-3 recovery & no-single-shard-decoder), and GoodhartCert (goodhart_divergence_cic0, 160,872 B gz, arbitrary-S proxy alignment, unbounded decoupling & Tao faithful-proxy impossibility) — raising browser-verifiable kernel closures from 143 to 146. Upgraded Exhibits 03 (15 RTL + 6 CMOS SKY130 dissector, preserving alias eleven-broken-chips), 04 (64-bit sign-extension & arena-wrap dissector), 05 (animated Landauer calorimeter, E3 grade aligned to GRADES.md, Jun 2014 / Berut 2012 Lean measurements, and fixed live proof key soc_landauer_zeroize), and 06 (interactive 3-mode Yang-Mills lattice dissector), added 7 net-new interactive exhibits (07 Folklore Shattered, 08 Magic & Contextuality, 09 Memory-Heat Wall, 10 Holographic Qutrit Wedge, 11 Kerr Spin Paradox, 12 Neural Polytope to CMOS Knife-Edge, 13 Try to Cheat the Kernel), switched /exhibits.json in src/worker.ts to serve the release asset directly (r2Key = null), and published research monograph DR-20261225-82A6 with 4 dark-AMOLED visual plates.",
       "commits": {
-        "physproof": "9415ef4e",
-        "physproof_system": "687cbd4",
-        "physproof_live": "2ef81342"
+        "physproof": "1c25401b",
+        "physproof_system": "1440442",
+        "physproof_live": "5884ad19"
       },
       "toolchain": "leanprover/lean4:v4.37.0",
-      "worker_rev": "0.19.51",
+      "worker_rev": "0.19.54",
       "audit_verdict": {
         "status": "PASS",
-        "lean_audit": "All 3 pure-CIC_0 companion certificates passed assert_zero_axioms (0 axioms, 0 Quot, 0 opaque), guards/ndjson_pin.py --tier zero_axiom, triple-checker quorum (nanoda_lib kernel.wasm proves_target=true, con-ron --verified, con-leche --verified: 3/3 each), blind 3-mode adversarial /lean-audit (red-team-verifier on Gemini Neon XHigh; added pmMat_hermitian and pruned unused helpers), check_lean_hygiene.py (0 violations across 1,847 project files), and docs_gate.py (8/8 mutants caught). physproof-live passed 382/382 unit tests, 84/84 serial/Chrome E2E tests (including #journal CLS <= 0.10, hollow-file ui_bugs checks across all views, 0 RAF idle), 13-exhibit desktop/mobile visual audit (0 overflow, 0 errors), privacy_scan.py (0 findings across 2,267 files), and 5/5 docs_gate mutants.",
+        "lean_audit": "All 3 pure-CIC_0 companion certificates passed assert_zero_axioms (0 axioms, 0 Quot, 0 opaque), guards/ndjson_pin.py --tier zero_axiom, triple-checker quorum (nanoda_lib kernel.wasm proves_target=true, con-ron --verified, con-leche --verified: 3/3 each), blind 3-mode adversarial /lean-audit (red-team-verifier on Gemini Neon XHigh; added pmMat_hermitian and pruned unused helpers), check_lean_hygiene.py (0 violations), and docs_gate.py (8/8 mutants caught). physproof-live passed full npm run verify, Chrome E2E tests (including #journal CLS <= 0.10, hollow-file ui_bugs checks across all views, 0 RAF idle), 13-exhibit desktop/mobile visual audit (0 overflow, 0 errors), privacy_scan.py (0 findings), and docs_gate mutants.",
         "escape_hatches": 0,
         "print_axioms": "PeresMerminCert.peres_mermin_cic0_certificate, ThreeQutritCodeCert.three_qutrit_cic0_certificate, GoodhartCert.goodhart_divergence_cic0_certificate: [] (strictly zero axioms, 0 Quot, 0 opaque)."
       },
@@ -47,9 +47,9 @@
         "dual_b3_e3": 2,
         "b3_edges": 19,
         "e3_modules": 34,
-        "e3_witnesses": 683,
+        "e3_witnesses": 679,
         "whole_headlines": 140,
-        "deep_dossiers": 1888,
+        "deep_dossiers": 1885,
         "live_axioms": 61,
         "vendored_axioms": 0,
         "native_decide": 0,
@@ -109,12 +109,12 @@
         },
         {
           "id": "EXHV2-AUDIT-03",
-          "title": "Eliminated #journal CLS (0.214 -> <= 0.10) & Hollow-File Leaks in Exhibits v2",
+          "title": "Eliminated #journal CLS (0.214 -> <= 0.10), Hollow-File Leaks & Stale R2 /exhibits.json Shadowing",
           "module": "PhysProof.Foundations.ProofEconomy.GoodhartCert",
           "severity": "high",
           "caught_before_merge": true,
-          "rejected_shortcut": "Async post-render injection of #journal-exhibits shifted #journal layout (CLS 0.214), and Exhibit 04 signed-byte-fix emitted fallback byte/arena text when exhibits.json was hollowed.",
-          "kernel_fix": "Moved /exhibits.json fetch into initJournal Promise.all for single-frame zero-CLS paint, guarded every exhibit figure/verdict via figures.js, and fixed stale Exhibit 05 verify_proof_key (soc_landauer_erasure -> soc_landauer_zeroize)."
+          "rejected_shortcut": "Async post-render injection of #journal-exhibits shifted #journal layout (CLS 0.214), Exhibit 04 emitted fallback byte/arena text when exhibits.json was hollowed, and src/worker.ts served a stale 5-exhibit R2 copy ahead of /data/exhibits.json.",
+          "kernel_fix": "Moved /exhibits.json fetch into initJournal Promise.all for single-frame zero-CLS paint, guarded every exhibit figure/verdict via figures.js, fixed Exhibit 05 verify_proof_key (soc_landauer_erasure -> soc_landauer_zeroize), and set /exhibits.json r2Key = null in src/worker.ts."
         }
       ],
       "links": [
@@ -138,6 +138,109 @@
           "kind": "verify",
           "label": "Verify Goodhart Cliff (CIC_0)",
           "target": "goodhart_divergence_cic0"
+        }
+      ]
+    },
+    {
+      "id": "wrong-values-removed-grades-corrected-in-lean",
+      "short_label": "Wrong values removed",
+      "date_utc": "2026-12-25T08:48:51Z",
+      "title": "Wrong values removed and evidence grades corrected in the Lean source",
+      "summary": "The Lean files now carry the evidence grades that the pages already show. Only the Hensen 2015 Bell test keeps E4, because only there does the proof kernel count published outcomes. We also checked the registered values against their papers. Fifteen were wrong or had no source, and they are gone, together with the results that used them. Two were corrected: the limit from gamma-ray burst GRB 221009A, now 1.0e20 GeV, and the CHSH value of Aspect 1982, now 2.697. Another 69 entries were theory values or estimates listed as measurements. They stay in the library but no longer count as tests. The registry goes from 264 to 180 predictions, from 99 to 83 refuted alternatives and from 60 to 52 measured bands. Seven of the remaining bands are also not measurements and will be moved next.",
+      "commits": {
+        "physproof": "f767aaddae8c17e10bdad5a5429d4dac1f70ded6",
+        "physproof_system": "1440442",
+        "physproof_live": "563d74d0"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.52",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Three rounds of independent review: the findings of the first two are fixed and the last round passed. The full build on stock Lean v4.37.0 covers 70,242 audited and 59,155 generated declarations, with no errors.",
+        "escape_hatches": 0,
+        "print_axioms": "The eight changed browser proofs use no axioms. The library still has 61 project axioms."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 34,
+        "e3_witnesses": 679,
+        "whole_headlines": 140,
+        "deep_dossiers": 1882,
+        "live_axioms": 61,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 143
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": -4,
+        "whole_headlines": 0,
+        "deep_dossiers": -3,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Validation.RawData.NistBell2015Cert",
+          "PhysProof.Validation.RawData.CmsDimuonBMinusLCert",
+          "PhysProof.Validation.RawData.StorzSuperconductingBellCert",
+          "PhysProof.Validation.RawData.LandauerRawTrajectoryCert",
+          "PhysProof.Validation.RawData.LandauerRawBridge",
+          "PhysProof.Validation.RawData.AlphaRecoilTabletopCert",
+          "PhysProof.Validation.RawData.NeutrinoOscillationPoissonCert",
+          "PhysProof.Validation.RawData.LvkKerrAreaCert",
+          "PhysProof.Validation.RawData.CosmologyLDLCert",
+          "PhysProof.Validation.QuantumGravity.LorentzViolationGRBTest",
+          "PhysProof.Validation.ParticlePhysics.BellTest"
+        ],
+        "root_gates": [
+          "PhysProof.Validation.Omnibus",
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.TagRegistry",
+          "PhysProof.Validation.RootGates"
+        ]
+      },
+      "pp_tags": [
+        "PP-0281",
+        "PP-0282",
+        "PP-0283",
+        "PP-0284",
+        "PP-0285",
+        "PP-0289"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "GRADES-AUDIT-01",
+          "title": "Theorem names that still promised removed parts",
+          "module": "PhysProof.Validation.ParticlePhysics.CHSHLoopholeFreeTest",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Shortening a theorem because one of its values was wrong, but keeping a name that tells of the removed part.",
+          "kernel_fix": "Renamed 27 theorems, removed bare numbers left over from the wrong values, and stated three clearances as inequalities."
+        },
+        {
+          "id": "GRADES-AUDIT-02",
+          "title": "A list of excluded experiments that could grow unnoticed",
+          "module": "PhysProof.Validation.Omnibus",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Silencing the completeness check for a failing measurement by adding its name to the list of values that are not measured.",
+          "kernel_fix": "The list can only shrink from 58 entries, every name on it needs a test, and the grades of all 11 certificates are pinned."
         }
       ]
     },
@@ -5627,11 +5730,11 @@
         {
           "id": "W4-AUDIT-01",
           "title": "Eliminated * 0 Vacuity in AlphabetRelativity Thermal Room-Lab E3 Bridge",
-          "module": "PhysProof.Validation.QuantumInfoEmpiricalLadderTest",
+          "module": "PhysProof.Validation.Omnibus",
           "severity": "critical",
           "caught_before_merge": true,
           "rejected_shortcut": "Multiplying execSystem.P.temperature (295 K) by 0 (simplified away by mul_zero) while claiming below_room_lab against awareness_A2_temperature = 295 +/- 5 K.",
-          "kernel_fix": "Caught by vacuity_hunter pre-compile and replaced with genuine room-temperature band agreement |execSystem.P.temperature - awareness_A2_temperature.value| < awareness_A2_temperature.uncertainty gated on IsAware execSystem 0.03."
+          "kernel_fix": "Caught by vacuity_hunter pre-compile and replaced with genuine room-temperature band agreement |execSystem.P.temperature - awareness_A2_temperature.value| < awareness_A2_temperature.uncertainty gated on IsAware execSystem 0.03. The file QuantumInfoEmpiricalLadderTest was removed on 2026-12-25."
         },
         {
           "id": "W4-AUDIT-02",
@@ -5654,11 +5757,11 @@
         {
           "id": "W4-AUDIT-04",
           "title": "Distinguished Dimensionless Entropy S_dS = 10^122 from log10(S_dS/k_B) = 122 in Boltzmann-Brain Horizon Bridge",
-          "module": "PhysProof.Validation.CosmologyComplexityEmpiricalLadderTest",
+          "module": "PhysProof.Validation.Omnibus",
           "severity": "high",
           "caught_before_merge": true,
           "rejected_shortcut": "Passing de_sitter_entropy_log10.value = 122 directly as S into exp(-S) instead of exponentiating 10^(log10 S_dS).",
-          "kernel_fix": "Passed (10 : R) ^ (de_sitter_entropy_log10.value - uncertainty) (>= 10^121 > 10) into bb_threshold_via_entropy so S_dS and log10(S_dS) are never conflated."
+          "kernel_fix": "Passed (10 : R) ^ (de_sitter_entropy_log10.value - uncertainty) (>= 10^121 > 10) into bb_threshold_via_entropy so S_dS and log10(S_dS) are never conflated. The file CosmologyComplexityEmpiricalLadderTest was removed on 2026-12-25."
         }
       ],
       "links": [
@@ -5790,11 +5893,11 @@
         {
           "id": "W4-AUDIT-01",
           "title": "Eliminated * 0 Vacuity in AlphabetRelativity Thermal Room-Lab E3 Bridge",
-          "module": "PhysProof.Validation.QuantumInfoEmpiricalLadderTest",
+          "module": "PhysProof.Validation.Omnibus",
           "severity": "critical",
           "caught_before_merge": true,
           "rejected_shortcut": "Multiplying execSystem.P.temperature (295 K) by 0 (simplified away by mul_zero) while claiming below_room_lab against awareness_A2_temperature = 295 +/- 5 K.",
-          "kernel_fix": "Caught by vacuity_hunter pre-compile and replaced with genuine room-temperature band agreement |execSystem.P.temperature - awareness_A2_temperature.value| < awareness_A2_temperature.uncertainty gated on IsAware execSystem 0.03."
+          "kernel_fix": "Caught by vacuity_hunter pre-compile and replaced with genuine room-temperature band agreement |execSystem.P.temperature - awareness_A2_temperature.value| < awareness_A2_temperature.uncertainty gated on IsAware execSystem 0.03. The file QuantumInfoEmpiricalLadderTest was removed on 2026-12-25."
         },
         {
           "id": "W4-AUDIT-02",
@@ -5817,11 +5920,11 @@
         {
           "id": "W4-AUDIT-04",
           "title": "Distinguished Dimensionless Entropy S_dS = 10^122 from log10(S_dS/k_B) = 122 in Boltzmann-Brain Horizon Bridge",
-          "module": "PhysProof.Validation.CosmologyComplexityEmpiricalLadderTest",
+          "module": "PhysProof.Validation.Omnibus",
           "severity": "high",
           "caught_before_merge": true,
           "rejected_shortcut": "Passing de_sitter_entropy_log10.value = 122 directly as S into exp(-S) instead of exponentiating 10^(log10 S_dS).",
-          "kernel_fix": "Passed (10 : R) ^ (de_sitter_entropy_log10.value - uncertainty) (>= 10^121 > 10) into bb_threshold_via_entropy so S_dS and log10(S_dS) are never conflated."
+          "kernel_fix": "Passed (10 : R) ^ (de_sitter_entropy_log10.value - uncertainty) (>= 10^121 > 10) into bb_threshold_via_entropy so S_dS and log10(S_dS) are never conflated. The file CosmologyComplexityEmpiricalLadderTest was removed on 2026-12-25."
         }
       ],
       "links": [

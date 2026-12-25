@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.PageWoottersClockPOVMBridge",
   "fingerprints": {
-    "decl_sig_sha256": "e4687f1bfb4b7df0386d6d3f53555947df3c0fb5462eaf53a1ff3c955f48dda0",
+    "decl_sig_sha256": "02e445a5f29dcc67874b467c5e357f9d0729c1bc7d4db881f322ea794d5f5e65",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -26,7 +26,7 @@
       "PhysProof.PageWoottersClockPOVMBridge.pw_povm_w26_third_turn_joint_and_noisy_sharp_probabilities_matches_derived",
       "PhysProof.PageWoottersClockPOVMBridge.pw_povm_w30_symmetric_twelfth_sixth_pythagorean_and_sharp_ceiling_matches_derived"
     ],
-    "audit_notes": "The text of Moreva 2014 does not state the recorded visibility, so it does not count as evidence."
+    "audit_notes": "No measurement is used here. A visibility recorded for Moreva 2014 was removed because its text does not state it."
   },
   "literature": {
     "bib_keys": [

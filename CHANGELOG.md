@@ -15,7 +15,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Contextual `#journal` Exhibits Wing & Mobile Back-Drawer (`public/journal.js`, `public/journal.css`, `public/phone_nav.js`, `public/index.html` — 2026-12-25):**
   - Added a lazy contextual `INTERACTIVE EXHIBITS` gallery wing (`#journal-exhibits`) inside `#journal` fetched alongside initial `Promise.all` (`CLS <= 0.10` verified in Chrome) with pillar filter chips and direct launch cards, plus registered `#exhibits-pop` in `phone_nav.js` `DRAWERS` for native mobile Back-button dismissal.
 - **3 New Pure-`CIC_0` Browser Closures (`143 → 146`), Dossiers & `DR-20261225-82A6` Indexing (`public/data/proofs.json`, `public/data/proof-checks.json`, `dossiers/`, `public/docs_data.js`, `scripts/presync_check.py`, `scripts/sync_copy_counts.py` — 2026-12-25):**
-  - Added and triple-checked (`nanoda_lib` Wasm, `con-ron`, `con-leche`: `3/3` each) `magic_peres_mermin_cic0`, `holographic_three_qutrit_cic0`, and `goodhart_divergence_cic0`, created their 3 Gate-21-verified dossiers (`PeresMerminCert.json`, `ThreeQutritCodeCert.json`, `GoodhartCert.json`), indexed `DR-20261225-82A6` in `public/docs_data.js`, wired `generate_exhibits.py --check` into `scripts/presync_check.py`, and fixed `generate_exhibits.py` `stage0_vcg.rs` `mem_op` tuple-arm parsing.
+  - Added and triple-checked (`nanoda_lib` Wasm, `con-ron`, `con-leche`: `3/3` each) `magic_peres_mermin_cic0`, `holographic_three_qutrit_cic0`, and `goodhart_divergence_cic0`, created their 3 Gate-21-verified dossiers (`PeresMerminCert.json`, `ThreeQutritCodeCert.json`, `GoodhartCert.json`), indexed `DR-20261225-82A6` in `public/docs_data.js`, wired `generate_exhibits.py --check` into `scripts/presync_check.py`, fixed `generate_exhibits.py` `stage0_vcg.rs` `mem_op` tuple-arm parsing, and switched `/exhibits.json` in `src/worker.ts` to `r2Key = null` so the release asset `/data/exhibits.json` is never shadowed by stale R2 copies.
+
+## [0.19.52] - 2026-12-25
+
+### Added
+- **Manual Job for Changed Browser Proofs (`.github/workflows/publish-proofs.yml`, `scripts/publish_proofs.mjs`):** The job takes named proof files from a release, checks them with the site's kernel and against the recorded version, and uploads them with their own list entries only. Then it reads everything back.
+
+### Changed
+- **Evidence Grades in the Lean Source (`dossiers/`, `public/data/*`, `public/data/proofs.json`):** Theorem names, tags and scope texts now carry the same grades as the pages. Only the Hensen 2015 Bell test keeps `E4`. Eight browser proofs were exported and checked again; their keys and links stay the same.
+- **Registry of Predictions (`public/data/lab-omnibus.json`, `scripts/empirical_grades.py`):** `180` predictions instead of `264`, `83` refuted alternatives instead of `99` and `52` measured bands instead of `60`. Fifteen values were wrong or had no source and are gone. Another `69` were theory values or estimates and no longer count as measurements. Seven of the remaining bands are also not measurements and will be moved in a later change. The lab page's own list had stood still since 14 December at `261`, `97` and `60`; a test now compares it with the Lean build name by name.
+
+### Fixed
+- **Corrected Values (`dossiers/Validation/`):** The limit from GRB 221009A is now `1.0e20` GeV, and the CHSH value of Aspect 1982 is `2.697`, both as in the papers.
+
+### Removed
+- **Pages of Deleted Files:** `MyrheimMeyerHighDimTest`, `QuantumInfoEmpiricalLadderTest` and `CosmologyComplexityEmpiricalLadderTest`. The first used a wrong formula; the right one is on the `MyrheimMeyerGammaRatio` page.
 
 ## [0.19.51] - 2026-12-25
 

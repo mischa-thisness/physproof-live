@@ -5,12 +5,18 @@
  *
  *   node scripts/publish_proofs.mjs KEY.ndjson.gz...            only check
  *   node scripts/publish_proofs.mjs --upload KEY.ndjson.gz...   check, then upload (SYNC_URL, SYNC_TOKEN)
+ *   node scripts/publish_proofs.mjs --upload --entries KEY.ndjson.gz...
+ *                                  also upload the entries of these proofs in the list, and read everything back
+ *
+ * With --entries, every file must be the version that public/data/proof-checks.json says all three checkers accepted.
  *
  * KEY is the key in public/data/proofs.json, where it says which theorem the file has to prove.
  */
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isDeepStrictEqual } from 'node:util';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import zlib from 'node:zlib';
 
@@ -79,9 +85,20 @@ async function gunzip(bytes) {
 export const checkPacked = (verify, packed, decl) =>
   gunzip(packed).then((ndjson) => verify(ndjson, decl), (err) => ({ objection: `cannot be unpacked (${err.message})` }));
 
+/** Whether all three checkers accepted exactly this file for this theorem. */
+function isRecorded(record, proof, body) {
+  const entry = record.files[proof.key];
+  return (
+    entry?.decl === proof.decl &&
+    entry.gz_sha256 === createHash('sha256').update(body).digest('hex') &&
+    Object.keys(record.checkers).every((checker) => entry[checker] === 'pass')
+  );
+}
+
 export async function publishProofs(files, options = {}) {
-  const { upload = false, env = process.env, fetchImpl = fetch, log = console.log } = options;
+  const { upload = false, entries = false, env = process.env, fetchImpl = fetch, log = console.log } = options;
   const list = options.proofs ?? JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'proofs.json'), 'utf8')).proofs;
+  const record = options.record ?? (entries && JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'proof-checks.json'), 'utf8')));
   if (files.length === 0) throw new Error('No proof files given');
   if (upload && !(env.SYNC_URL && env.SYNC_TOKEN)) throw new Error('SYNC_URL / SYNC_TOKEN not configured');
 
@@ -95,8 +112,10 @@ export async function publishProofs(files, options = {}) {
     const report = proof
       ? await checkPacked(verify, body, proof.decl)
       : { objection: 'public/data/proofs.json has no proof with this key' };
-    if (report.proves_target === true) {
-      good.push({ name, body });
+    if (report.proves_target === true && entries && !isRecorded(record, proof, body)) {
+      bad.push(`${name}: public/data/proof-checks.json does not say that all three checkers accepted this version`);
+    } else if (report.proves_target === true) {
+      good.push({ name, body, proof });
       log(`${name} proves ${proof.decl}: ${report.decls_checked} declarations, axioms [${report.axioms.join(', ')}]`);
     } else {
       bad.push(`${name}: ${report.objection}`);
@@ -104,20 +123,31 @@ export async function publishProofs(files, options = {}) {
   }
   if (bad.length > 0) throw new Error(`Nothing uploaded. Refused:\n  ${bad.join('\n  ')}`);
 
-  for (const { name, body } of upload ? good : []) {
-    const res = await fetchImpl(`${env.SYNC_URL.replace(/\/$/, '')}/`, {
-      method: 'PUT',
-      headers: {
-        Authorization: `Bearer ${env.SYNC_TOKEN}`,
-        'X-PhysProof-File': `proofs/${name}`,
-        'User-Agent': 'physproof-live-ci/1.0',
-      },
-      body,
-    });
+  if (!upload) return;
+  const site = env.SYNC_URL.replace(/\/$/, '');
+  const headers = { Authorization: `Bearer ${env.SYNC_TOKEN}`, 'User-Agent': 'physproof-live-ci/1.0' };
+  const put = async (name, body) => {
+    const res = await fetchImpl(`${site}/`, { method: 'PUT', headers: { ...headers, 'X-PhysProof-File': `proofs/${name}` }, body });
     const answer = await res.text();
     if (!res.ok) throw new Error(`Uploading ${name} failed (${res.status}): ${answer}`);
     log(`Uploaded ${name}: ${answer}`);
+  };
+  for (const { name, body } of good) await put(name, body);
+  if (!entries) return;
+
+  // Only these entries: other publishers have changed theirs on the site since this list was committed.
+  await put('entries.json', JSON.stringify({ proofs: good.map(({ proof }) => proof) }));
+  const get = async (name) => {
+    const res = await fetchImpl(`${site}/${name}?nocache=1`, { headers });
+    if (!res.ok) throw new Error(`Reading /${name} back failed (${res.status})`);
+    return Buffer.from(await res.arrayBuffer());
+  };
+  const online = JSON.parse(await get('proofs.json')).proofs;
+  for (const { name, body, proof } of good) {
+    if (!body.equals(await get(`proof-${name}`))) throw new Error(`The site does not serve the uploaded ${name}`);
+    if (!isDeepStrictEqual(online.find((p) => p.key === proof.key), proof)) throw new Error(`The entry of ${proof.key} on the site differs from the uploaded one`);
   }
+  log(`The site serves ${good.length} files and their entries as uploaded.`);
 }
 
 // The real path, because Node resolves symlinks in `import.meta.url`.
@@ -127,7 +157,7 @@ if (!isMainThread) {
   parentPort.postMessage(await check(workerData));
 } else if (isMain) {
   const args = process.argv.slice(2);
-  publishProofs(args.filter((a) => a !== '--upload'), { upload: args.includes('--upload') }).catch((err) => {
+  publishProofs(args.filter((a) => a !== '--upload' && a !== '--entries'), { upload: args.includes('--upload'), entries: args.includes('--entries') }).catch((err) => {
     console.error(err.message);
     process.exit(1);
   });

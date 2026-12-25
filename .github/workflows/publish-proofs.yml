@@ -1,0 +1,68 @@
+name: Publish Browser Proofs
+
+# Replaces the named proof files and their entries in the site's list of proofs. Push the new public/data/proofs.json and
+# public/data/proof-checks.json to main first, and attach the files to a release of this repository. Do not run it during
+# a corpus sync, which fails if the list changes while it runs.
+on:
+  workflow_dispatch:
+    inputs:
+      keys:
+        description: "Keys in public/data/proofs.json, separated by spaces"
+        required: true
+        type: string
+      release_tag:
+        description: "Release of physproof-live that holds KEY.ndjson.gz for each key"
+        required: true
+        type: string
+      upload:
+        description: "Upload after the check. Without it, the job only checks."
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-proofs
+  cancel-in-progress: false
+
+jobs:
+  publish-proofs:
+    name: Check the files, then upload them
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Download the files from the release
+        env:
+          KEYS: ${{ inputs.keys }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          [[ "$TAG" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "Not a release tag"; exit 1; }
+          mkdir _proofs
+          read -ra keys <<< "$KEYS"
+          for key in "${keys[@]}"; do
+            [[ "$key" =~ ^[A-Za-z0-9_-]{1,64}$ ]] || { echo "Not a proof key"; exit 1; }
+            curl -fsSL -o "_proofs/$key.ndjson.gz" "https://github.com/mischa-thisness/physproof-live/releases/download/$TAG/$key.ndjson.gz"
+          done
+
+      - name: Check every file and its recorded version
+        run: node scripts/publish_proofs.mjs --entries _proofs/*.ndjson.gz
+
+      - name: Upload the files and their entries, and read them back
+        if: inputs.upload
+        env:
+          SYNC_TOKEN: ${{ secrets.PHYSPROOF_SYNC_TOKEN }}
+          SYNC_URL: ${{ vars.PHYSPROOF_SYNC_URL }}
+        run: node scripts/publish_proofs.mjs --upload --entries _proofs/*.ndjson.gz
