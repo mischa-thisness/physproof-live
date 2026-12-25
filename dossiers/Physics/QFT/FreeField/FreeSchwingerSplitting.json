@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Standard axioms only. The rate m is an upper bound; that no larger rate works is not proved."
+    "audit_notes": "Standard axioms only. Clustering holds at rate m; that no larger rate works is not proved."
   },
   "literature": {
     "bib_keys": [
