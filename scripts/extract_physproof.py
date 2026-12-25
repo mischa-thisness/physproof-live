@@ -65,6 +65,132 @@ SCOPE_CONSERVATIVE_ORDER: dict[str, int] = {
     "more_general": 7,
 }
 
+CANONICAL_PILLAR_META: tuple[tuple[str, str, str], ...] = (
+    ("operator-spectral", "P1", "Operator & Spectral Theory"),
+    ("quantum-info", "P2", "Quantum Info & Foundations"),
+    ("qft-gauge-geometry", "P3", "QFT, Gauge & Geometry"),
+    ("many-body-condensed", "P4", "Many-Body & Condensed Matter"),
+    ("classical-pde", "P5", "Classical, PDE & Control"),
+    ("gravity-holography", "P6", "Gravity, Cosmology & Holography"),
+    ("compute-info-silicon", "P7", "Compute, Info & Silicon"),
+    ("number-theory-zeta", "P8", "Number Theory, π & Zeta"),
+    ("empirical-epistemic", "P9", "Empirical & Epistemic Validation"),
+)
+
+PILLAR_ALIAS_TO_CANONICAL: dict[str, str] = {
+    "analysis": "operator-spectral",
+    "yang-mills": "qft-gauge-geometry",
+    "gup": "qft-gauge-geometry",
+    "qft": "qft-gauge-geometry",
+    "condensed-matter": "many-body-condensed",
+    "symplectic": "classical-pde",
+    "quantum-cyclic-universe": "gravity-holography",
+    "qcu": "gravity-holography",
+    "gravity": "gravity-holography",
+    "bootstrap": "compute-info-silicon",
+    "number-theory": "number-theory-zeta",
+    "riemann": "number-theory-zeta",
+    "awareness": "empirical-epistemic",
+    "validation": "empirical-epistemic",
+}
+
+
+def build_pillar_summaries(
+    tags: list[dict[str, Any]],
+    scopes: list[dict[str, Any]],
+    proofs: list[dict[str, Any]] | None = None,
+) -> list[dict[str, Any]]:
+    """Aggregate all 9 canonical GUT-PCI pillars with per-grade counts, modules, tags, and verify targets."""
+    proofs_by_mod: dict[str, list[str]] = {}
+    proof_by_decl: dict[str, str] = {}
+    for pr in proofs or []:
+        key = str(pr.get("key") or "")
+        if not key:
+            continue
+        if pr.get("decl"):
+            proof_by_decl[str(pr["decl"])] = key
+        if pr.get("module"):
+            proofs_by_mod.setdefault(str(pr["module"]), []).append(key)
+
+    buckets: dict[str, dict[str, Any]] = {}
+    for pid, code, label in CANONICAL_PILLAR_META:
+        buckets[pid] = {
+            "id": pid,
+            "code": code,
+            "label": label,
+            "grades": {g: 0 for g in SCOPE_GRADES},
+            "grade_modules": {g: set() for g in SCOPE_GRADES},
+            "modules": set(),
+            "tag_ids": [],
+            "verify_keys": set(),
+        }
+
+    def _canon_pillar(raw: Any) -> str:
+        s = str(raw or "").strip()
+        if s in buckets:
+            return s
+        return PILLAR_ALIAS_TO_CANONICAL.get(s, "")
+
+    for t in tags or []:
+        pid = _canon_pillar((t.get("scope") or {}).get("pillar") or t.get("group"))
+        if pid not in buckets:
+            continue
+        b = buckets[pid]
+        if t.get("id"):
+            b["tag_ids"].append(str(t["id"]))
+        mod = str(t.get("module") or "")
+        if mod:
+            b["modules"].add(mod)
+            for k in proofs_by_mod.get(mod, ()):
+                b["verify_keys"].add(k)
+        decl = str(t.get("decl") or "")
+        if decl in proof_by_decl:
+            b["verify_keys"].add(proof_by_decl[decl])
+
+    for sc in scopes or []:
+        pid = _canon_pillar(sc.get("pillar"))
+        if pid not in buckets:
+            continue
+        b = buckets[pid]
+        grade = str(sc.get("grade") or "")
+        if grade in b["grades"]:
+            b["grades"][grade] += 1
+        mod = str(sc.get("module") or "")
+        if mod:
+            b["modules"].add(mod)
+            if grade in b["grade_modules"]:
+                b["grade_modules"][grade].add(mod)
+            for k in proofs_by_mod.get(mod, ()):
+                b["verify_keys"].add(k)
+        decl = str(sc.get("decl") or "")
+        if decl in proof_by_decl:
+            b["verify_keys"].add(proof_by_decl[decl])
+
+    out: list[dict[str, Any]] = []
+    for pid, _, _ in CANONICAL_PILLAR_META:
+        b = buckets[pid]
+        mods = sorted(b["modules"])
+        vkeys = sorted(b["verify_keys"])
+        tids = sorted(set(b["tag_ids"]))
+        grade_mods = {g: sorted(ms) for g, ms in b["grade_modules"].items() if ms}
+        out.append(
+            {
+                "id": b["id"],
+                "code": b["code"],
+                "label": b["label"],
+                "tag_count": len(tids),
+                "module_count": len(mods),
+                "scoped_count": sum(b["grades"].values()),
+                "grades": b["grades"],
+                "grade_modules": grade_mods,
+                "modules": mods,
+                "tag_ids": tids,
+                "verify_keys": vkeys,
+                "verify_count": len(vkeys),
+            }
+        )
+    return out
+
 LIT_WORK_LABELS: dict[str, str] = {
     "STACKS": "Stacks Project",
     "EGA": "EGA",
@@ -2550,9 +2676,20 @@ def main() -> None:
     graph_blob_len = mv2_res["graph_bytes"]
     graph_edge_count = mv2_res["graph_edges"]
 
+    repo_root_live = Path(__file__).resolve().parent.parent
+    proofs_json_p = out_dir / "proofs.json"
+    if not proofs_json_p.is_file():
+        proofs_json_p = repo_root_live / "public" / "data" / "proofs.json"
+    proofs_doc_t = json.loads(proofs_json_p.read_text(encoding="utf-8")) if proofs_json_p.is_file() else {}
+
     perm_gap_mod_list = sorted(m["path"] for m in modules if m["perm_gap"])
     tags_payload["scopes"] = scopes_list
     tags_payload["scope_counts"] = scope_counts
+    tags_payload["pillars"] = build_pillar_summaries(
+        tags_payload.get("tags") or [],
+        scopes_list,
+        proofs_doc_t.get("proofs") or [],
+    )
     tags_payload["bib"] = bib_map
     tags_payload["formalization"] = formalization_full
     tags_payload["permanent_sorry_source"] = perm_sorry_source
@@ -2565,12 +2702,7 @@ def main() -> None:
 
     sys_dir_resolved = resolve_system_dir(args.system_dir)
     trust_surface = compute_trust_surface(repo, sys_dir_resolved)
-    repo_root_live = Path(__file__).resolve().parent.parent
     forge_cand = Path(args.forge_dir or repo_root_live.parent / "physproof-forge").resolve()
-    proofs_json_p = out_dir / "proofs.json"
-    if not proofs_json_p.is_file():
-        proofs_json_p = repo_root_live / "public" / "data" / "proofs.json"
-    proofs_doc_t = json.loads(proofs_json_p.read_text(encoding="utf-8")) if proofs_json_p.is_file() else {}
     trust_contracts = compute_trust_contracts(
         physproof_dir=repo,
         system_dir=sys_dir_resolved,

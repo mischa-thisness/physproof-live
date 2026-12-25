@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "415583350fa0f7238146a684a21cc3db34bc9466c98cca01c0e1de049520ad7a",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+    "empirical_links_sha256": "35cfe680a1cc5bf34a80a5931ddaeea9a09e54e109df02fb2f426b9419dfd06e"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -17,7 +17,7 @@
     "proof_engine": "Lean's kernel counts the points."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "whole",
+    "headline_scope_grade": "special_case",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],

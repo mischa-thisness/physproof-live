@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "08078a864bd1d8c4601de8c47a0eaf58716cd59d25c5e018ac3203b82687fe32",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+    "empirical_links_sha256": "216fb3e814dadc7a672481d7ecc1b8eb571a60801d182d023d0b4cc4eb3d9684"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -17,7 +17,7 @@
     "proof_engine": "Differentiates the invariance at s = 0; the inner terms cancel step by step."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "whole",
+    "headline_scope_grade": "clauses",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],

@@ -4,13 +4,13 @@
     {
       "name": "physproof:TRUST.md",
       "digest": {
-        "sha256": "faaace5f9c5c267ae74ccaab46cbca2bfda0c775a7954150e47f64fa2556e984"
+        "sha256": "77d460bc5ad4a633083028dd11f63e38dc2dfc5b702ceb821b81a0d0a0c543ea"
       }
     },
     {
       "name": "physproof:formalization.yaml",
       "digest": {
-        "sha256": "b8f7ce4a0bc27782a191a39986a8170448cce898a66f01a6a58267ec12ab8232"
+        "sha256": "260c2030788484119d30236a3102833d39df97c18caf17e8edac562c4380b88f"
       }
     },
     {
@@ -52,7 +52,7 @@
     {
       "name": "physproof-live:public/data/meta.json",
       "digest": {
-        "sha256": "f833fea22057387a8a5c3da1526529d6a38d117fae9dcac299dbf6e348afcfb9"
+        "sha256": "c2e03ccc3652c353aa60205b74d50e71de3340acd39027d323f5c2f277902991"
       }
     }
   ],
@@ -64,22 +64,22 @@
         "council_authority": "CNL-20261220-3702",
         "toolchain": "leanprover/lean4:v4.37.0",
         "mathlib_rev": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
-        "physproof_sha": "0b23ff38a8ef85a707b46a7b261c941d9de5bfcc",
+        "physproof_sha": "c04067845eb5c7f9f91fb3fe6f45e9cfd55dc92d",
         "system_sha": "1440442f2ca2aa5f0cb72fc95b3920eb56e2027d",
         "forge_sha": "180ddbdbfb82cb41afa31ec0580cfe62bf679398",
-        "live_sha": "1ca9ce199a6ccc1b9fdfe537b29e4d05e7bcd324"
+        "live_sha": "a825c1cf7b6273e8839af6f0eddab4dcde33b74e"
       },
       "resolvedDependencies": [
         {
           "uri": "pkg:physproof/physproof:TRUST.md",
           "digest": {
-            "sha256": "faaace5f9c5c267ae74ccaab46cbca2bfda0c775a7954150e47f64fa2556e984"
+            "sha256": "77d460bc5ad4a633083028dd11f63e38dc2dfc5b702ceb821b81a0d0a0c543ea"
           }
         },
         {
           "uri": "pkg:physproof/physproof:formalization.yaml",
           "digest": {
-            "sha256": "b8f7ce4a0bc27782a191a39986a8170448cce898a66f01a6a58267ec12ab8232"
+            "sha256": "260c2030788484119d30236a3102833d39df97c18caf17e8edac562c4380b88f"
           }
         },
         {
@@ -121,7 +121,7 @@
         {
           "uri": "pkg:physproof/physproof-live:public/data/meta.json",
           "digest": {
-            "sha256": "f833fea22057387a8a5c3da1526529d6a38d117fae9dcac299dbf6e348afcfb9"
+            "sha256": "c2e03ccc3652c353aa60205b74d50e71de3340acd39027d323f5c2f277902991"
           }
         }
       ]
@@ -131,8 +131,8 @@
         "id": "https://physproof.thisness.us/scripts/extract_physproof/v1"
       },
       "metadata": {
-        "invocationId": "epistemic-0b23ff38a8ef",
-        "finishedOn": "2026-12-25T03:37:47Z"
+        "invocationId": "epistemic-c04067845eb5",
+        "finishedOn": "2026-12-25T05:59:21Z"
       }
     },
     "epistemic": {
@@ -230,14 +230,14 @@
       "trust_contracts_summary": {
         "physproof": {
           "schema": "TRUST-SCHEMA-v1",
-          "trust_md_sha256": "faaace5f9c5c267ae74ccaab46cbca2bfda0c775a7954150e47f64fa2556e984",
+          "trust_md_sha256": "77d460bc5ad4a633083028dd11f63e38dc2dfc5b702ceb821b81a0d0a0c543ea",
           "ratchets_count": 9,
           "contract_pins": {
             "pinned_sha": "a3418d307259403f0cf826dbaf59ae32a127101e",
             "toolchain": "leanprover/lean4:v4.37.0",
             "mathlib_rev": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
             "lean_files": "1844",
-            "audited_decls": "70413",
+            "audited_decls": "70511",
             "unused_physics_hyp": "4",
             "forbidden_escape_hatches": "0",
             "native_decide_hits": "0",

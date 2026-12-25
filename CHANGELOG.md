@@ -7,10 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.51] - 2026-12-25
+
 ### Added
 - **Real Experiments on the Pages (`dossiers/`, `public/dossier_ui.js`, `scripts/metadata_v2.py`):** `33` pages now say what laboratories measured, with the error, the paper and how far the value lies from the theorem, including the cases that disagree. They also have full sentences, an everyday picture, a small calculation to try and a short history. The compact form left these measurements out, so most pages never showed them; now it keeps them, and it names the right source paper.
 - **Guided Tours (`public/tours.js`, `public/dossier_ui.js`):** Ten tours with `72` stops lead through the pages in a sensible order, with buttons for the next and the previous stop.
 - **Reading Lists (`scripts/reading_lock.py`, `chronicle/reading-lock.json`):** `165` pages name papers to read next. All `244` papers are looked up once, and the dossier verifier rejects a paper that is not in that file.
+
+## [0.19.50] - 2026-12-25
+
+### Added (100% Tag-to-Scope Parity, 134/134 Native `0F5X` Witness Closure & Lazy `DEPTH & PILLARS` Popover)
+- **Lazy `DEPTH & PILLARS` Breakdown Popover (`public/pillars_popover.js`, `public/pillars_popover.css`, `public/app.js`, `public/index.html`, `public/kernel_ui.js`, `scripts/extract_physproof.py`, `tests/ui_bugs.test.mjs`):** Added strictly lazy-loaded (`?v=` cache-busted, `+0 B` `app.css`, `public/app.js <= 132,000 B`) interactive `DEPTH & PILLARS` breakdown popover rendering all 9 pillars, SVG stacked scope bars (zero inline styles / zero `innerHTML`, strict CSP, OLED `#000000`), `#index`/`#verify` jumps, ESC/outside dismiss, and `tags.json` `pillars[]` summary metadata.
+- **Full `PhysProof` `2b3dbaa2` Sync (`public/data/*`, `dossiers/*`, `chronicle/milestones.json`):** Regenerated `physproof.bin`, `graph.bin`, `tags.json` (`263/263` `PP-XXXX` tags & graded headlines: `140 whole`, `57 clauses`, `37 special_case`, `1 conditional_on`, `18 toy_model`, `10 refutes`, incl. `73` legacy tags + `PP-0333`–`PP-0341`), fresh Lean `v4.37.0` `env-manifest.json` (`107` root `0F5X` witnesses / `134/134` = `100%` project premise heads witnessed, `0` refutable, `0` bumped-universe), `19` dossier shards, minimal Rule-9 `fingerprints.*` / `headline_scope_grade` patches across `61` dossiers, and Chronicle milestone `tag-scope-parity-0f5x-closure-pillars-popover`.
+
+### Fixed
+- **`refutes` Gate Support & `public/docs_data.js` Deduplication (`scripts/check_lean_hygiene.py`, `scripts/extract_physproof.py`, `scripts/sync_formalization_yaml.py`, `public/docs_data.js`):** Added end-to-end `refutes` headline-scope support across all hygiene/extraction/manifest tools and removed duplicate keys in `public/docs_data.js` (`0` esbuild warnings on `wrangler deploy --dry-run`).
+- **Asset Revision Bump (`package.json`, `server.json`, `src/agent_interop.ts`, `src/worker.ts`, `tests/wasm_and_worker.test.mjs`):** Bumped `ASSET_REV` to `0.19.50` (`/__edge_root_v184`) and refreshed `npm run sync:copy`.
 
 ## [0.19.49] - 2026-12-24
 

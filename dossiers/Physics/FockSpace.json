@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "b4b10398c8aab9019845cf9eeae0a907d9beedfcc0d0cfed895058e0ddd3ec6c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "36214e08fe4e94c4afd6c4dd55575668b296b444ffbff5741b1e41737b712150"
+    "empirical_links_sha256": "9f00108df464cd45755907b1523b0f62f6221b3518728a6110e1f5d41bec17ed"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -17,7 +17,7 @@
     "proof_engine": "Completes a sum over particle numbers and checks each rule on every slot."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "none",
+    "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [

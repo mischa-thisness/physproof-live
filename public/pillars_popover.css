@@ -1,0 +1,84 @@
+/* Lazy-loaded OLED #000000 styles for the DEPTH & PILLARS breakdown popover (#pillars-pop).
+ * Zero cold-boot CSS bytes; loaded only when DEPTH & PILLARS (#hud-cell-pillars) is opened.
+ */
+@layer views {
+.pillars-pop{top:86px;right:14px;left:auto;bottom:auto;width:min(740px,calc(100vw - 24px));max-height:calc(100dvh - 104px);overflow-y:auto;overflow-x:hidden;padding:10px 12px;background:var(--s0);border:1px solid var(--rule-hi);box-shadow:0 16px 42px rgba(0,0,0,.95)}
+.pil-hdr{margin-bottom:7px;padding-bottom:6px}
+.pil-hdr-l{display:inline-flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+.pil-hdr-title{color:var(--pillar);font-weight:700;letter-spacing:.08em}
+.pil-hdr-pill{font-weight:600;border-color:rgba(192,132,252,.42);background:var(--s1)}
+.pil-loading{padding:14px 6px;color:var(--ink-2);font-size:11px}
+
+.pil-summary{display:flex;flex-direction:column;gap:6px;padding:7px 9px;margin-bottom:8px;background:var(--s1);border:1px solid var(--rule);border-radius:var(--radius-ctrl)}
+.pil-sum-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pil-sum-k{font-size:9.5px;font-weight:700;letter-spacing:.08em;color:var(--ink-3)}
+.pil-sum-v{font-size:10px;color:var(--ink-2)}
+
+.pil-bar-svg{display:block;width:100%;height:9px;border-radius:2px;overflow:hidden;flex:1 1 auto;min-width:80px}
+.pil-bar-global{height:10px}
+.pil-track{fill:#0e131c}
+.pil-seg{transition:opacity 100ms ease}
+.pil-seg-whole{fill:var(--pure)}
+.pil-seg-clauses{fill:var(--live)}
+.pil-seg-special_case{fill:var(--pillar)}
+.pil-seg-conditional_on{fill:var(--sorry)}
+.pil-seg-toy_model{fill:#64748b}
+.pil-seg-refutes{fill:var(--ax)}
+
+.pil-legend{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.pil-gchip{display:inline-flex;align-items:center;gap:5px;min-height:20px;padding:1px 6px;background:var(--s0);border:1px solid var(--rule-hi);border-radius:var(--radius-ctrl);color:var(--ink-1);font:inherit;font-size:9.5px;letter-spacing:.04em;cursor:pointer}
+.pil-gchip:hover:not(:disabled),.pil-gchip:focus-visible:not(:disabled){border-color:var(--live);background:var(--s2);color:var(--ink)}
+.pil-gchip.is-zero,.pil-gchip:disabled{opacity:.42;cursor:default}
+.pil-gchip-lbl{font-weight:600}
+.pil-gchip-cnt{color:var(--ink);font-weight:700}
+
+.pil-swatch{width:7px;height:7px;border-radius:1px;display:inline-block;flex-shrink:0}
+.pil-swatch-whole{background:var(--pure)}
+.pil-swatch-clauses{background:var(--live)}
+.pil-swatch-special_case{background:var(--pillar)}
+.pil-swatch-conditional_on{background:var(--sorry)}
+.pil-swatch-toy_model{background:#64748b}
+.pil-swatch-refutes{background:var(--ax)}
+
+.pil-list{display:flex;flex-direction:column;gap:4px}
+.pil-row{display:flex;flex-direction:column;gap:4px;padding:6px 8px;background:var(--s1);border:1px solid var(--rule);border-radius:var(--radius-ctrl);transition:border-color 110ms ease,background 110ms ease}
+.pil-row:hover{border-color:var(--rule-bright);background:#070a10}
+.pil-row-top{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px}
+.pil-name-btn{display:inline-flex;align-items:baseline;gap:6px;min-width:0;padding:0;background:none;border:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.pil-name-btn:hover .pil-label,.pil-name-btn:focus-visible .pil-label{color:var(--live)}
+.pil-code{display:inline-flex;align-items:center;justify-content:center;min-width:22px;padding:0 4px;border:1px solid rgba(192,132,252,.5);border-radius:var(--radius-ctrl);background:rgba(192,132,252,.09);color:var(--pillar);font-size:9.5px;font-weight:700;letter-spacing:.04em;flex-shrink:0}
+.pil-label{color:var(--ink);font-size:11px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pil-slug{color:var(--ink-3);font-size:9.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pil-counts{color:var(--ink-2);font-size:10px;white-space:nowrap;text-align:right;min-width:168px}
+.pil-acts{display:inline-flex;align-items:center;gap:4px;flex-shrink:0}
+.pil-act-btn{min-height:19px;padding:0 6px;font-size:9.5px;font-weight:600;letter-spacing:.04em}
+.pil-act-verify{min-width:78px;justify-content:center}
+
+.pil-row-bar{display:grid;grid-template-columns:minmax(0,1fr) 156px;align-items:center;gap:8px}
+.pil-row-grades{display:inline-flex;align-items:center;justify-content:flex-end;gap:3px;flex-shrink:0;flex-wrap:wrap}
+.pil-mini{display:inline-flex;align-items:center;min-height:16px;padding:0 4px;border:1px solid var(--rule-hi);border-radius:var(--radius-ctrl);background:var(--s0);color:var(--ink-2);font:inherit;font-size:9px;font-weight:700;cursor:pointer}
+.pil-mini:hover,.pil-mini:focus-visible{border-color:var(--live);background:var(--s2);color:var(--ink)}
+.pil-mini-whole{color:var(--pure);border-color:rgba(52,211,153,.35)}
+.pil-mini-clauses{color:var(--live);border-color:rgba(56,189,248,.35)}
+.pil-mini-special_case{color:var(--pillar);border-color:rgba(192,132,252,.35)}
+.pil-mini-conditional_on{color:var(--sorry);border-color:rgba(251,191,36,.35)}
+.pil-mini-toy_model{color:#94a3b8;border-color:rgba(100,116,139,.4)}
+.pil-mini-refutes{color:var(--ax);border-color:rgba(248,113,113,.45)}
+
+.pil-foot{margin-top:8px;padding-top:7px;border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pil-foot-acts{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pil-foot-note{color:var(--ink-3);font-size:9.5px}
+
+@media (max-width:1100px){
+  .pillars-pop{top:106px;right:10px;width:min(710px,calc(100vw - 20px));max-height:calc(100dvh - 118px)}
+  .pil-slug{display:none}
+}
+@media (max-width:767px){
+  .pillars-pop{top:56px;left:8px;right:8px;width:calc(100vw - 16px);max-height:calc(100dvh - 68px);padding:8px 9px}
+  .pil-row-top{grid-template-columns:minmax(0,1fr) auto;row-gap:3px}
+  .pil-counts{grid-column:1;font-size:9.5px;text-align:left;min-width:0}
+  .pil-acts{grid-column:2;grid-row:1 / span 2;align-self:center}
+  .pil-row-bar{display:flex;flex-direction:column;align-items:stretch;gap:4px}
+  .pil-row-grades{justify-content:flex-start}
+}
+}

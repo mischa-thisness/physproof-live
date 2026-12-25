@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -7,6 +8,7 @@ import zlib from 'node:zlib';
 
 import { summarizeSimMemory } from '../public/engine_ui.js';
 import { summarizeMetalStatus } from '../public/metal_status.js';
+import { PILLAR_CATALOG, STACK_GRADES, summarizePillars } from '../public/pillars_popover.js';
 import { axiomBadge, conveyorStages, ctMulBadge } from '../public/soc_ui.js';
 import { closeServer, findChromeBinary, launchChrome, openCdpPage } from './helpers/chrome.mjs';
 import { FAKE_SOCKETS, LIVE, SAME_CLOCK } from './helpers/live_messages.mjs';
@@ -1414,7 +1416,7 @@ test('every view in Chrome, by click and by address: scripts, style sheets and W
     await pressTabs('#lab-view');
     for (const selector of [
       '#ctrl-verify-all', '[data-tip-key="journal.copy_svg"]', '#live-toggle', '[data-lf-cat="dispatch"]', '#verify-toggle', '#exhibits-toggle',
-      '#vendor-toggle', '#mfp-whatif-btn', '#footer-docs-btn', 'footer [data-doc-path]', '#glossary-link', '#tab-graph', '#graph-3d-alpha', '#tab-index', '.vrow',
+      '#vendor-toggle', '#mfp-whatif-btn', '#footer-docs-btn', 'footer [data-doc-path]', '#glossary-link', '#tab-graph', '#graph-3d-alpha', '#tab-index', '#hud-expand', '#hud-cell-pillars', '#pillars-close', '.vrow',
     ]) await press(selector);
     await cdp.evalJs(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }))`);
     await loaded();
@@ -1435,4 +1437,318 @@ test('every view in Chrome, by click and by address: scripts, style sheets and W
   const names = new Set(requested.flat().map(({ pathname }) => pathname.slice(1)));
   const unchecked = fs.readdirSync(PUB).filter((name) => carriesVersion.test(name) && !names.has(name));
   assert.deepEqual(unchecked, [], 'nothing above loads these files: add what a visitor has to press');
+});
+
+test('DEPTH & PILLARS popover unit invariants: zero duplicate keys in docs_data.js, cold-boot caps, strict CSP, 9 pillars & refutes support', () => {
+  const html = fs.readFileSync(path.join(PUB, 'index.html'), 'utf8');
+  const appJs = fs.readFileSync(path.join(PUB, 'app.js'), 'utf8');
+  const appCss = fs.readFileSync(path.join(PUB, 'app.css'), 'utf8');
+  const popJs = fs.readFileSync(path.join(PUB, 'pillars_popover.js'), 'utf8');
+  const docsData = fs.readFileSync(path.join(PUB, 'docs_data.js'), 'utf8');
+
+  // 1. Zero duplicate object keys across public/docs_data.js (eliminates wrangler/esbuild warning)
+  const docKeys = [...docsData.matchAll(/^\s*'([^']+)':\s*\{/gm)].map((m) => m[1]);
+  const seenKeys = new Set();
+  const dups = [];
+  for (const k of docKeys) {
+    if (seenKeys.has(k)) dups.push(k);
+    seenKeys.add(k);
+  }
+  assert.deepEqual(dups, [], `Duplicate object keys in public/docs_data.js: ${dups.join(', ')}`);
+
+  // 2. Cold-boot hard caps & strictly lazy import with ?v= cache-busting
+  assert.ok(appJs.length <= 132_000, `public/app.js (${appJs.length} B) exceeds 132,000 B hard cap`);
+  assert.ok(appCss.length <= 145_000, `public/app.css (${appCss.length} B) exceeds 145,000 B hard cap`);
+  assert.ok(html.includes('id="pillars-pop"'), 'index.html must include hidden #pillars-pop dialog');
+  assert.ok(!/pillars_popover\.(?:js|css)/.test(html), 'index.html must not preload pillars_popover assets at cold boot');
+  assert.ok(
+    appJs.includes('import(`./pillars_popover.js${new URL(import.meta.url).search}`)'),
+    'app.js must lazily import pillars_popover.js preserving ?v= search params'
+  );
+
+  // 3. Strict CSP static check on pillars_popover.js (0 inline styles, 0 innerHTML)
+  assert.ok(!/innerHTML\s*=|outerHTML\s*=|insertAdjacentHTML/.test(popJs), 'pillars_popover.js must never use innerHTML');
+  assert.ok(!/\.style\.|setAttribute\(\s*['"]style['"]/.test(popJs), 'pillars_popover.js must never set inline styles');
+
+  // 4. summarizePillars against live public/data/tags.json + proofs.json
+  const tagsDoc = JSON.parse(fs.readFileSync(path.join(PUB, 'data', 'tags.json'), 'utf8'));
+  const proofsDoc = JSON.parse(fs.readFileSync(path.join(PUB, 'data', 'proofs.json'), 'utf8'));
+  const sum = summarizePillars(tagsDoc, proofsDoc);
+  assert.equal(sum.pillars.length, 9, 'Must aggregate all 9 canonical GUT-PCI pillars');
+  assert.deepEqual(sum.pillars.map((p) => p.id), PILLAR_CATALOG.map((p) => p.id));
+  assert.equal(sum.totalScoped, tagsDoc.scopes.length);
+  for (const p of sum.pillars) {
+    assert.ok(p.tagCount > 0, `${p.id} must have >0 PP tags`);
+    assert.ok(p.moduleCount > 0, `${p.id} must have >0 modules`);
+    assert.ok(p.verifyCount > 0, `${p.id} must link to >0 nanoda_lib proof closures`);
+  }
+
+  // 5. summarizePillars with precomputed pillars + refutes grades
+  const synthTags = {
+    count: 10,
+    pillars: PILLAR_CATALOG.map((p, idx) => ({
+      id: p.id,
+      code: p.code,
+      label: p.label,
+      tag_count: idx === 0 ? 5 : 1,
+      module_count: 1,
+      scoped_count: idx === 0 ? 5 : 1,
+      grades: {
+        whole: idx === 0 ? 2 : 1,
+        clauses: 0,
+        special_case: 0,
+        conditional_on: 0,
+        toy_model: 0,
+        refutes: idx === 0 ? 3 : 0,
+      },
+      grade_modules: {
+        whole: [`PhysProof.P${idx + 1}.Main`],
+        ...(idx === 0 ? { refutes: ['PhysProof.P1.Counterexample'] } : {}),
+      },
+      modules: [`PhysProof.P${idx + 1}.Main`, ...(idx === 0 ? ['PhysProof.P1.Counterexample'] : [])],
+      tag_ids: [`PP-900${idx}`],
+      verify_keys: idx === 0 ? ['proof_a'] : [],
+      verify_count: idx === 0 ? 1 : 0,
+    })),
+  };
+  const synthSum = summarizePillars(synthTags, { proofs: [] });
+  assert.equal(synthSum.totalGrades.refutes, 3);
+  assert.deepEqual(synthSum.gradeModules.refutes, ['PhysProof.P1.Counterexample']);
+  assert.equal(STACK_GRADES.some((g) => g.id === 'refutes'), true);
+
+  // 6. Python extract_physproof.build_pillar_summaries + check_lean_hygiene refutes parity
+  const pyOut = execFileSync(
+    'python3',
+    [
+      '-c',
+      `
+import json, pathlib, sys, tempfile
+from collections import defaultdict
+sys.path.insert(0, r'${path.join(ROOT, 'scripts')}')
+import extract_physproof as ep
+import check_lean_hygiene as hyg
+
+pillars = ep.build_pillar_summaries(
+    tags=[{"id": "PP-0119", "decl": "D.ref", "module": "PhysProof.Analysis.Ref", "group": "operator-spectral"}],
+    scopes=[{"decl": "D.ref", "module": "PhysProof.Analysis.Ref", "pillar": "operator-spectral", "grade": "refutes"}],
+    proofs=[{"key": "ref_proof", "decl": "D.ref", "module": "PhysProof.Analysis.Ref"}],
+)
+assert len(pillars) == 9
+p1 = next(x for x in pillars if x["id"] == "operator-spectral")
+assert p1["grades"]["refutes"] == 1 and p1["verify_keys"] == ["ref_proof"]
+
+repo = pathlib.Path(tempfile.mkdtemp())
+(repo / "PhysProof/Validation").mkdir(parents=True)
+(repo / "docs").mkdir()
+(repo / "PhysProof/Validation/HeadlineScopeLedger.lean").write_text(
+    'headline_scope A (grade := whole)\\nheadline_scope B (grade := refutes)\\nassert_headline_scope_count 2\\n'
+)
+(repo / "TRUST.md").write_text(
+    '| **Headline Scope Grades** | **2** pillar headlines (\`whole=1\`, \`clauses=0\`, \`special_case=0\`, \`conditional_on=0\`, \`toy_model=0\`, \`refutes=1\`) |\\n'
+)
+(repo / "docs/ATLAS.md").write_text(
+    'Complete 2-Headline Graded Scope Ledger (all: 1 <code>whole</code> · 0 <code>clauses</code> · 0 <code>special_case</code> · 0 <code>conditional_on</code> · 0 <code>toy_model</code> · 1 <code>refutes</code>)\\n'
+)
+v_ok = defaultdict(list)
+hyg.check_trust_md_parity(repo, v_ok)
+assert not v_ok, f"expected clean refutes parity, got {dict(v_ok)}"
+
+(repo / "TRUST.md").write_text(
+    '| **Headline Scope Grades** | **2** pillar headlines (\`whole=1\`, \`clauses=0\`, \`special_case=0\`, \`conditional_on=0\`, \`toy_model=0\`, \`refutes=0\`) |\\n'
+)
+v_drift = defaultdict(list)
+hyg.check_trust_md_parity(repo, v_drift)
+assert "trust_md_parity" in v_drift, "expected refutes drift violation"
+print("OK")
+`,
+    ],
+    { encoding: 'utf8' }
+  ).trim();
+  assert.equal(pyOut, 'OK');
+});
+
+test('DEPTH & PILLARS popover in Chrome: strict CSP zero violations, lazy load, 9 pillars & stacked bars, #index/#verify jumps, ESC & outside dismiss, zero clipping', async (t) => {
+  const chromeBin = findChromeBinary();
+  if (!chromeBin) {
+    t.skip('No local Chromium/Chrome binary available');
+    return;
+  }
+  const STRICT_CSP =
+    "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self' wss:; img-src 'self'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'; form-action 'self'";
+  const requests = [];
+  const srv = http.createServer((req, res) => {
+    const u = new URL(req.url, 'http://127.0.0.1');
+    requests.push(u.pathname);
+    if (u.search.startsWith('?log=')) {
+      res.writeHead(200, { 'Content-Type': 'application/json', 'Content-Security-Policy': STRICT_CSP });
+      res.end(JSON.stringify(u.searchParams.get('log') === 'status' ? { rooms: {} } : { events: [], sessions: [], totals: {} }));
+      return;
+    }
+    const p = u.pathname === '/' ? '/index.html' : u.pathname;
+    let fp = path.join(PUB, p);
+    if (!fs.existsSync(fp) || fs.statSync(fp).isDirectory()) {
+      const alt = path.join(PUB, 'data', p.replace(/^\/+/, ''));
+      if (fs.existsSync(alt) && !fs.statSync(alt).isDirectory()) fp = alt;
+    }
+    if (!fs.existsSync(fp) || fs.statSync(fp).isDirectory()) {
+      res.writeHead(404, { 'Content-Security-Policy': STRICT_CSP });
+      res.end('not found');
+      return;
+    }
+    const ext = path.extname(fp);
+    res.writeHead(200, {
+      'Content-Type': MIME[ext] || 'application/octet-stream',
+      'Content-Security-Policy': STRICT_CSP,
+    });
+    fs.createReadStream(fp).pipe(res);
+  });
+  await new Promise((resolve) => srv.listen(0, '127.0.0.1', resolve));
+  const { port } = srv.address();
+  t.after(() => closeServer(srv));
+
+  const chrome = await launchChrome(chromeBin);
+  t.after(() => chrome.shutdown());
+
+  const cdp = await openCdpPage(chrome.cdpPort, 'about:blank');
+  t.after(() => cdp.close());
+  await cdp.send('Page.bringToFront');
+  await cdp.send('Page.addScriptToEvaluateOnNewDocument', {
+    source: `
+      window.__errs = [];
+      window.__csp = [];
+      addEventListener('error', (e) => window.__errs.push(e.message || String(e)));
+      addEventListener('unhandledrejection', (e) => window.__errs.push(String(e.reason)));
+      addEventListener('securitypolicyviolation', (e) => window.__csp.push({ directive: e.violatedDirective, blocked: e.blockedURI }));
+      ${FAKE_SOCKETS}
+    `,
+  });
+  await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+  await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/` });
+
+  // Wait for cold boot
+  for (let i = 0; i < 100; i++) {
+    if (await cdp.evalJs(`Boolean(window.__pplWasm) && document.getElementById('stat-pillars')?.textContent?.includes('PP')`)) break;
+    await sleep(80);
+  }
+  // Confirm strictly lazy (+0 B cold boot)
+  assert.ok(!requests.includes('/pillars_popover.js'), 'pillars_popover.js must not load before clicking #stat-pillars');
+  assert.ok(!requests.includes('/pillars_popover.css'), 'pillars_popover.css must not load before clicking #stat-pillars');
+
+  // Expand HUD (collapsed by default at <=1440) and click #stat-pillars
+  await cdp.evalJs(`document.getElementById('hud')?.classList.contains('is-collapsed') && document.getElementById('hud-expand')?.click();`);
+  await sleep(80);
+  await cdp.evalJs(`document.getElementById('stat-pillars').click();`);
+
+  for (let i = 0; i < 80; i++) {
+    if (await cdp.evalJs(`document.querySelectorAll('#pillars-pop .pil-row').length === 9`)) break;
+    await sleep(60);
+  }
+  assert.ok(requests.includes('/pillars_popover.js'), 'pillars_popover.js must load lazily on click');
+  assert.ok(requests.includes('/pillars_popover.css'), 'pillars_popover.css must load lazily on click');
+
+  // Verify 9 pillars, stacked bars, 6 grade legend chips, zero inline styles, and zero clipping at 1440x900, 1280x800, 768x1024
+  for (const [w, h] of [[1440, 900], [1280, 800], [768, 1024]]) {
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false });
+    await sleep(100);
+    const geom = await cdp.evalJs(`(() => {
+      const pop = document.getElementById('pillars-pop');
+      const r = pop.getBoundingClientRect();
+      return {
+        hidden: pop.hidden,
+        pillars: pop.querySelectorAll('.pil-row').length,
+        bars: pop.querySelectorAll('.pil-row svg.pil-bar-svg').length,
+        segs: pop.querySelectorAll('.pil-row svg.pil-bar-svg rect.pil-seg').length,
+        legendGrades: [...pop.querySelectorAll('.pil-legend [data-grade-filter]')].map((b) => b.dataset.gradeFilter),
+        inlineStyleNodes: pop.querySelectorAll('[style]').length,
+        overflowX: pop.scrollWidth - pop.clientWidth,
+        left: r.left,
+        right: r.right,
+        bottom: r.bottom,
+        vw: window.innerWidth,
+        vh: window.innerHeight,
+      };
+    })()`);
+    assert.equal(geom.hidden, false, `${w}x${h}: #pillars-pop must be visible`);
+    assert.equal(geom.pillars, 9, `${w}x${h}: must render all 9 GUT-PCI pillars`);
+    assert.equal(geom.bars, 9, `${w}x${h}: must render 9 stacked SVG grade bars`);
+    assert.ok(geom.segs >= 18, `${w}x${h}: stacked bars must contain grade segments (got ${geom.segs})`);
+    assert.deepEqual(
+      geom.legendGrades,
+      ['whole', 'clauses', 'special_case', 'conditional_on', 'toy_model', 'refutes'],
+      `${w}x${h}: must render all 6 scope grade legend filters`
+    );
+    assert.equal(geom.inlineStyleNodes, 0, `${w}x${h}: strict CSP forbids inline style attributes inside #pillars-pop`);
+    assert.ok(geom.overflowX <= 1, `${w}x${h}: no horizontal overflow inside #pillars-pop (${geom.overflowX}px)`);
+    assert.ok(geom.left >= 0 && geom.right <= geom.vw + 1, `${w}x${h}: popover clipped horizontally (${geom.left}..${geom.right} vs ${geom.vw})`);
+    assert.ok(geom.bottom <= geom.vh + 1, `${w}x${h}: popover clipped vertically (${geom.bottom} vs ${geom.vh})`);
+  }
+
+  // Return to 1440x900 and test ESC dismiss
+  await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+  await sleep(80);
+  await cdp.evalJs(`window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));`);
+  await sleep(80);
+  assert.equal(await cdp.evalJs(`document.getElementById('pillars-pop').hidden`), true, 'ESC must close #pillars-pop');
+  assert.equal(await cdp.evalJs(`document.getElementById('hud-cell-pillars').getAttribute('aria-expanded')`), 'false');
+
+  // Reopen and test outside-click dismiss
+  await cdp.evalJs(`document.getElementById('stat-pillars').click();`);
+  await sleep(80);
+  assert.equal(await cdp.evalJs(`document.getElementById('pillars-pop').hidden`), false);
+  await cdp.evalJs(`document.getElementById('q').click();`);
+  await sleep(80);
+  assert.equal(await cdp.evalJs(`document.getElementById('pillars-pop').hidden`), true, 'Outside click must close #pillars-pop');
+
+  // Reopen and test #index pillar filter jump
+  await cdp.evalJs(`document.getElementById('stat-pillars').click();`);
+  await sleep(80);
+  await cdp.evalJs(`document.querySelector('#pillars-pop [data-pil-index-btn="operator-spectral"]').click();`);
+  await sleep(120);
+  const idxJump = await cdp.evalJs(`({
+    popHidden: document.getElementById('pillars-pop').hidden,
+    pillHidden: document.getElementById('index-cell-pill').hidden,
+    pillText: document.getElementById('index-cell-lbl').textContent,
+    matchText: document.getElementById('match-count').textContent,
+  })`);
+  assert.equal(idxJump.popHidden, true, '#index jump must close #pillars-pop');
+  assert.equal(idxJump.pillHidden, false, '#index jump must activate module filter pill');
+  assert.match(idxJump.pillText, /P1 · Operator & Spectral Theory/);
+  const [matched] = idxJump.matchText.split('/').map((s) => parseInt(s.replace(/,/g, ''), 10));
+  assert.ok(matched > 0 && matched < 100, `Expected pillar-filtered match count, got ${idxJump.matchText}`);
+
+  // Reopen and test #index grade filter jump
+  await cdp.evalJs(`document.getElementById('stat-pillars').click();`);
+  await sleep(80);
+  await cdp.evalJs(`document.querySelector('#pillars-pop [data-grade-filter="clauses"]').click();`);
+  await sleep(120);
+  const gradeJump = await cdp.evalJs(`({
+    popHidden: document.getElementById('pillars-pop').hidden,
+    pillText: document.getElementById('index-cell-lbl').textContent,
+  })`);
+  assert.equal(gradeJump.popHidden, true);
+  assert.match(gradeJump.pillText, /Scope: clauses/);
+
+  // Reopen and test #verify pillar filter jump
+  await cdp.evalJs(`document.getElementById('stat-pillars').click();`);
+  await sleep(80);
+  await cdp.evalJs(`document.querySelector('#pillars-pop [data-pil-verify="number-theory-zeta"]').click();`);
+  for (let i = 0; i < 60; i++) {
+    if (await cdp.evalJs(`Boolean(document.getElementById('kernel-pillar-filter'))`)) break;
+    await sleep(60);
+  }
+  const verJump = await cdp.evalJs(`({
+    popHidden: document.getElementById('pillars-pop').hidden,
+    kdHidden: document.getElementById('kernel-drawer').hidden,
+    filterText: document.getElementById('kernel-pillar-filter')?.textContent || '',
+    cards: document.querySelectorAll('#kernel-list .k-card').length,
+  })`);
+  assert.equal(verJump.popHidden, true, '#verify jump must close #pillars-pop');
+  assert.equal(verJump.kdHidden, false, '#verify jump must open #kernel-drawer');
+  assert.match(verJump.filterText, /P8 · Number Theory/);
+  assert.ok(verJump.cards > 0 && verJump.cards < 50, `Expected pillar-filtered proof count, got ${verJump.cards}`);
+
+  // Strict CSP & runtime errors must be 0 across the entire session
+  const health = await cdp.evalJs(`({ errs: window.__errs, csp: window.__csp })`);
+  assert.deepEqual(health.csp, [], `Strict CSP violations detected: ${JSON.stringify(health.csp)}`);
+  assert.deepEqual(health.errs, [], `Runtime errors detected: ${JSON.stringify(health.errs)}`);
 });
