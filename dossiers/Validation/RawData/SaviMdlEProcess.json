@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves Bayesian/hyper-Bayesian redundancy e-variables, pointwise.",
-    "formal_envelope": "Couples VariationalMDLCode to E4DischargeCore.",
-    "proof_engine": "Finite expectation sums, Jensen/ELBO monotonicity."
+    "plain_thesis": "A description of the data that is shorter than the rival's by k bits is evidence with odds of 2^k, and the odds stay fair when you stop at any time.",
+    "formal_envelope": "Covers Bayesian mixtures, two-part codes and variational codes.",
+    "proof_engine": "Finite sums and Jensen's inequality."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Clean-room CC0-1.0 PP-0247 module verifying 20 SAVI MDL declarations."
+    "audit_notes": "Pure mathematics. No data set is attached, although the module sits with the experiments."
   },
   "literature": {
     "bib_keys": [
@@ -31,36 +31,36 @@
       "origin": {
         "bib_key": "Ville1939",
         "ref": "Ch. 4",
-        "role": "Anytime-valid supermartingale maximal inequality"
+        "role": "Introduces betting tests and their stopping bound."
       },
       "direct_formalized_source": {
         "bib_key": "Ville1939",
-        "ref": "PP-0247 / DR-20261221-F596",
-        "role": "SAVI MDL e-process domination and UnitChart dimensional wealth boost"
+        "ref": "PP-0247",
+        "role": "Our own proof for description lengths."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Lifts single-shot real redundancy domination.",
+    "hypothesis_delta": "Treats finite sets of outcomes and one block of data.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "none",
-      "physlib_physlean": "none",
-      "coq_rocq": "none",
-      "isabelle_afp": "none",
-      "other_lean": "none"
+      "mathlib4": "Mathlib supplies the general background, not betting tests from code lengths.",
+      "physlib_physlean": "No PhysLean formalization of betting tests from code lengths is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of betting tests from code lengths is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of betting tests from code lengths is recorded here.",
+      "other_lean": "No other Lean formalization of betting tests from code lengths is recorded here."
     }
   },
   "empirical": {
     "tier": "E4",
     "modality": "direct_experiment",
-    "observable": "Empirical observable linked to SaviMdlEProcess.",
+    "observable": "None: this is a theorem about codes and bets.",
     "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Kraft-valid Bayesian, two-part, and Eq.",
+      "validity_envelope": "Finite sets of outcomes and codes that obey Kraft's inequality.",
       "where_idealization_breaks": [
-        "Non-Kraft scoring rules such as Shaw et."
+        "Scores that are not code lengths give odds that are not fair."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -74,18 +74,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Turns any Kraft-valid variational or two-part MDL compressor into an anytime-valid.",
-    "paper_vs_kernel_trap": "Using Shaw et al. Eq. (10) makes expected null wealth 2^(2/5) > 1.",
+    "physical_picture": "If you can describe the data in fewer bits than your rival's theory needs, you have evidence against the rival. Ten bits shorter means odds of about a thousand to one, and with this e-process you may stop looking whenever you like.",
+    "paper_vs_kernel_trap": "The code lengths must come from a real code, one that obeys Kraft's inequality. The file shows a published shortcut that does not: its average under the rival's theory is 2^(2/5) = 1.32, above the allowed 1, so its odds would be inflated.",
     "key_equation_ascii": "0 <= E_twoPart <= E_ELBO <= E_bayes, E_P0[E_bayes] <= 1",
     "glossary_anchors": [
       "assert-pure-kernel"
-    ]
+    ],
+    "try_it": "Turn bits saved into odds: 1 bit is 2 to 1, 10 bits are 1,024 to 1, 20 bits about a million to 1."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Kraft-valid Eq. (9) ELBO rather than Eq. (10)",
       "formal_binder": "jensen_eq10_breaks_savi_supermartingale",
-      "what_breaks_if_dropped": "Under uniform null on Fin 2, Eq.",
+      "what_breaks_if_dropped": "With the shortcut formula, a fair coin gives an average of 1.32 where at most 1 is allowed.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -100,28 +101,29 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "dimensionless / rational SI observable",
-    "codata_or_pdg_anchor": "CODATA 2022 / PDG 2024 rational constants",
-    "characteristic_lab_scale": "Published laboratory regime",
-    "breakdown_scale": "Outside certified PriorRegime domain",
+    "si_dimensions": "1 (pure number)",
+    "codata_or_pdg_anchor": "None: this is mathematics",
+    "characteristic_lab_scale": "None",
+    "breakdown_scale": "None",
     "falsification_protocol": {
-      "observable_inequality": "|y_obs - y_th| <= k * sigma",
-      "apparatus_class": "Peer-reviewed experimental setup",
-      "refuting_outcome": "Measured band disjoint from theoretical",
+      "observable_inequality": "None: no measurement tests this theorem",
+      "apparatus_class": "None",
+      "refuting_outcome": "None",
       "executable_check_ref": null
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Validation.RawData.SaviMdlEProcess.bayesian_redundancy_e_expectation_le_one",
-    "informal_claim": "Every Kraft-valid bayesRedundancyE has null expectation at most one.",
+    "informal_claim": "A description of the data that is shorter than the rival's by k bits is evidence with odds of 2^k, and the odds stay fair when you stop at any time.",
     "key_tactic_idioms": [
       "have",
       "rw"
     ],
-    "anti_goodhart_lesson": "Quarantine non-Kraft heuristics and asymptotic BIC.",
+    "anti_goodhart_lesson": "Approximate scores that ignore Kraft's inequality must not be used as odds.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Lift real-valued sequential prequential."
+  "open_next_step": "Prove the same for data that arrive one at a time.",
+  "history": "Ville introduced betting tests in 1939. Rissanen's description lengths of 1978 and these bets turned out to be two sides of one idea."
 }

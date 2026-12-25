@@ -25,35 +25,36 @@
   },
   "literature": {
     "bib_keys": [
+      "CarrollDiachenkoDulani2026",
       "LiebRuskai1973"
     ],
     "lineage": {
       "origin": {
         "bib_key": "LiebRuskai1973",
         "ref": "Sec. 1–2 (Quantum-mech)",
-        "role": "Foundational mathematical analysis of finite-dimensional."
+        "role": "Background on quantum entropy only."
       },
       "direct_formalized_source": {
-        "bib_key": "LiebRuskai1973",
-        "ref": "Sec. III (Quantum Boltzmann entropy S_QB over macrostat)",
-        "role": "Direct source for Coarsegraining, macrostate probabilities p_a(t), and periodic S_QB(t)"
+        "bib_key": "CarrollDiachenkoDulani2026",
+        "ref": "Sec. III",
+        "role": "Uses this entropy in a repeating universe."
       },
       "modern_refinements": []
     },
     "hypothesis_delta": "Splits paper orthogonal-projector coarse-graining.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Builds on Mathlib Matrix, Complex.",
-      "physlib_physlean": "Not present in PhysLean.",
-      "coq_rocq": "Shannon and von Neumann entropies.",
-      "isabelle_afp": "Quantum projective measurements exist in.",
+      "mathlib4": "Mathlib supplies the general background, not this entropy.",
+      "physlib_physlean": "No PhysLean formalization of this entropy is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this entropy is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this entropy is recorded here.",
       "other_lean": "First Lean 4 formalization of."
     }
   },
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Empirical observable linked to BoltzmannEntropy.",
+    "observable": "None of its own. The linked check compares a probability of 1 with an unrelated large number.",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.CosmologyComplexityEmpiricalLadderTest",
@@ -82,18 +83,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "While pure-state unitary von Neumann entropy stays constant, quantum Boltzmann entropy.",
-    "paper_vs_kernel_trap": "Scoped as clauses: paper prose assumes unit states and orthogonal projectors, whereas base.",
-    "key_equation_ascii": "S_QB(t) = sum_{a=1}^m p_a(t) * ln(d_a),   p_a(t)",
+    "physical_picture": "Entropy counts how many microscopic arrangements look the same from outside. In a universe that repeats, this quantum Boltzmann entropy must repeat too, so every rise is paid back by a fall.",
+    "paper_vs_kernel_trap": "Papers assume a state of length one and proper projections. `Coarsegraining` asks only for matrices that sum to the identity with nonnegative weights, so the theorem covers more. The entropy here depends on how the observer groups the states, unlike von Neumann's.",
+    "key_equation_ascii": "S_QB(t) = sum_a p_a(t) ln d_a",
     "glossary_anchors": [
       "headline-scope-ledger"
-    ]
+    ],
+    "try_it": "Take four states in two groups, of sizes 1 and 3. The entropy is 0 when the system sits in the small group and ln 3 = 1.10 in the large one. Follow it over one cycle and it must come back to its start."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Non-negativity of macrostate weights on general",
       "formal_binder": "(hpa : ∀ a, 0 ≤ pa C α E a t)",
-      "what_breaks_if_dropped": "When m = 0 on a nontrivial space 0.",
+      "what_breaks_if_dropped": "A group of states with a negative weight would make the entropy meaningless.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -131,5 +133,6 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove the upper bound S_QB(t) <= log(D)."
+  "open_next_step": "Prove the upper bound S_QB(t) <= log(D).",
+  "history": "Von Neumann introduced a quantum version of Boltzmann's entropy in 1929. Goldstein, Lebowitz, Tumulka and Zanghi revived it."
 }

@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Refutes zero neutrino mixing in KamLAND, Daya Bay, and T2K.",
-    "formal_envelope": "Proves unit survival and three-experiment bounds.",
-    "proof_engine": "Uses degree-20 Taylor lower bounds on exp(lambda), geometric-series."
+    "plain_thesis": "Published counts from three experiments rule out that neutrinos keep their kind: too few arrive at KamLAND and Daya Bay, and too many of a new kind at T2K.",
+    "formal_envelope": "Tests the hypothesis of zero mixing, for which every neutrino must survive.",
+    "proof_engine": "Bounds exponentials by whole-number Taylor sums with 20 terms."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Zero-axiom pure-CIC_0 E4 certificate (assert_zero_axioms on all 7 theorems); checks."
+    "audit_notes": "The inputs are totals and errors printed in the papers, not event files."
   },
   "literature": {
     "bib_keys": [
@@ -36,32 +36,32 @@
       },
       "direct_formalized_source": {
         "bib_key": "PDG2024",
-        "ref": "Phys. Rev. D 110, 030001 Sec. 14 & T2K PRL 112, 061802 ",
-        "role": "Combined reactor disappearance and accelerator nu_e appearance event-count exclusion"
+        "ref": "Sec. 14; PRL 100, 221803 (2008); PRL 108, 171803 (2012); PRL 112, 061802 (2014)",
+        "role": "The published counts."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Bounds the T2K Poisson upper tail via an exact degree-20.",
+    "hypothesis_delta": "Bounds the chance of the T2K excess exactly.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Zero Mathlib4 imports; pure Nat.",
-      "physlib_physlean": "PhysLean does not formalize neutrino.",
-      "coq_rocq": "No reactor/accelerator neutrino Poisson p-value.",
-      "isabelle_afp": "No analogous zero-axiom neutrino oscillation.",
-      "other_lean": "Extends Real-valued NeutrinoTest with an."
+      "mathlib4": "Mathlib supplies the general background, not neutrino event counts.",
+      "physlib_physlean": "No PhysLean formalization of neutrino event counts is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of neutrino event counts is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of neutrino event counts is recorded here.",
+      "other_lean": "No other Lean formalization of neutrino event counts is recorded here."
     }
   },
   "empirical": {
     "tier": "E4",
     "modality": "direct_experiment",
-    "observable": "Empirical observable linked to NeutrinoOscillationPoissonCert.",
+    "observable": "Published event totals: KamLAND 1609, Daya Bay far hall 10416, T2K 28.",
     "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Holds across all models satisfying the explicit Lean.",
+      "validity_envelope": "Total event counts of three experiments.",
       "where_idealization_breaks": [
-        "Fails outside the formalized domain."
+        "The background and the reactor flux are taken from the papers."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,18 +75,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Tests KamLAND, Daya Bay, and T2K event counts against zero-mixing survivalProb1e8 unit survival.",
-    "paper_vs_kernel_trap": "Replaces real exponential Poisson sums with degree-20 expTaylorNum integer Taylor lower bounds.",
-    "key_equation_ascii": "lam^n * (n + 1) * K! * alphaDen < alphaNum * n! * (n + 1 - lam) * expTaylorNum(lam, K)",
+    "physical_picture": "Reactors make a known number of neutrinos. In Japan 1,609 were counted where 2,179 were due. They had not vanished, they had changed kind on the way. This neutrino oscillation means that neutrinos have mass.",
+    "paper_vs_kernel_trap": "The certificate refutes one hypothesis, no mixing at all. It does not measure the mixing angles or the masses. For T2K it takes 6 and 7 background events, more than the published 4.92 +/- 0.55, so the conclusion is on the safe side.",
+    "key_equation_ascii": "KamLAND 1609 / 2179 = 0.74;  Daya Bay 0.940 +/- 0.011 +/- 0.004;  T2K 28 seen, 4.9 expected",
     "glossary_anchors": [
       "assert-pure-kernel"
-    ]
+    ],
+    "try_it": "Draw three bars of seen against expected: 0.74, 0.94 and 28 / 4.9 = 5.7. The first two fall short because neutrinos changed kind. The last one is high because it counts the new kind."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Observed event deficit / excess relative to no-oscillat",
       "formal_binder": "(h : checkDisappearanceDeficitSigma b k = true)",
-      "what_breaks_if_dropped": "Replacing observed counts with no-oscillation expectations (2179 KamLAND, ratio).",
+      "what_breaks_if_dropped": "With the counts set to the no-oscillation values, 2179 at KamLAND and ratio 1 at Daya Bay, the check correctly fails.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -101,21 +102,21 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "dimensionless / rational SI observable",
-    "codata_or_pdg_anchor": "CODATA 2022 / PDG 2024 rational constants",
-    "characteristic_lab_scale": "Published laboratory regime",
-    "breakdown_scale": "Outside certified PriorRegime domain",
+    "si_dimensions": "1 (event counts)",
+    "codata_or_pdg_anchor": "PDG 2024, Sec. 14",
+    "characteristic_lab_scale": "180 km (KamLAND), 1.6 km (Daya Bay), 295 km (T2K)",
+    "breakdown_scale": "Distances too short for a neutrino to change kind",
     "falsification_protocol": {
-      "observable_inequality": "|y_obs - y_th| <= k * sigma",
-      "apparatus_class": "Peer-reviewed experimental setup",
-      "refuting_outcome": "Measured band disjoint from theoretical interval",
+      "observable_inequality": "observed / expected without mixing = 1",
+      "apparatus_class": "Liquid scintillator and water Cherenkov detectors",
+      "refuting_outcome": "Counts that agree with the no-mixing expectation",
       "executable_check_ref": null
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Validation.RawData.NeutrinoOscillationPoissonCert.neutrino_oscillation_poisson_e4_certificate",
-    "informal_claim": "Zero mixing implies unit survival, refuted by data.",
+    "informal_claim": "If neutrinos did not mix, all would survive. The published counts of three experiments refute that claim.",
     "key_tactic_idioms": [
       "cases",
       "exact",
@@ -125,5 +126,6 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend NeutrinoOscillationPoissonCert bridges."
+  "open_next_step": "Fit the mixing angle and the mass difference from the same counts.",
+  "history": "KamLAND reported in 2005 and 2008, Daya Bay in 2012 and T2K in 2014. The 2015 Nobel Prize honoured the earlier discovery at Super-Kamiokande and SNO."
 }

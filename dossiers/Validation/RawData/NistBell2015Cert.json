@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Certifies Init-only zero-axiom biased-setting (tau = 1/2000) PEF.",
-    "formal_envelope": "Proves nist_01_11_pef_admissible, nist_01_11_factors_leBet.",
-    "proof_engine": "Division-free CIC_0 Nat inequalities, MicroKernel."
+    "plain_thesis": "Checks four runs of the 2015 NIST photon Bell test. Betting against local realism, a stake of 1 grows to at least 68,720 in the best run.",
+    "formal_envelope": "Covers the runs 1704, 0254, 1945 and 0343, with settings biased by up to 1 part in 2,000.",
+    "proof_engine": "Exact whole-number arithmetic from published click tables."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -23,47 +23,48 @@
     "adversarial_guards": [
       "PhysProof.Validation.RawData.NistBell2015Cert.nat_not_mem_four"
     ],
-    "audit_notes": "Init-only ZeroAxiomKit + MicroKernel certificate with 0."
+    "audit_notes": "Works from count tables of the runs. The time-tagged raw streams were summed outside Lean."
   },
   "literature": {
     "bib_keys": [
+      "Shalm2015",
       "ElkoussWehner2016",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
         "bib_key": "ElkoussWehner2016",
-        "ref": "Optimal biased-setting",
-        "role": "Provides the setting-biased supermartingale/PEF."
+        "ref": "npj Quantum Inf. 2, 16026 (2016)",
+        "role": "P-value bounds that allow memory and biased settings."
       },
       "direct_formalized_source": {
-        "bib_key": "PhysProof2026",
-        "ref": "NIST 2015 photonic Bell K=1 biased-setting holdout E4 c",
-        "role": "Defines nistCal0111Bet, holdout wealth lower bounds (0254, 0343, 1704, 1945), Merkle/SHA-256 digests."
+        "bib_key": "Shalm2015",
+        "ref": "PRL 115, 250402 (2015)",
+        "role": "The photon Bell test whose counts are checked."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Scales MicroKernel dyadic Ville verification to four.",
+    "hypothesis_delta": "Extends the 245-round Hensen check to 16 possible outcomes per round.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Runs entirely on Init.",
-      "physlib_physlean": "No quantum-optics SNSPD click-table or.",
-      "coq_rocq": "No 16-outcome Eberhard/PEF photonic Bell.",
-      "isabelle_afp": "AFP formalizes abstract Bell/CHSH inequalities.",
-      "other_lean": "First zero-axiom Lean 4 certificate."
+      "mathlib4": "Mathlib supplies the general background, not photon Bell-test counts.",
+      "physlib_physlean": "No PhysLean formalization of photon Bell-test counts is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of photon Bell-test counts is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of photon Bell-test counts is recorded here.",
+      "other_lean": "No other Lean formalization of photon Bell-test counts is recorded here."
     }
   },
   "empirical": {
     "tier": "E4",
     "modality": "direct_experiment",
-    "observable": "16-outcome spacelike-separated SNSPD.",
+    "observable": "Click tables with 16 outcomes per round, from four runs in Boulder in 2015.",
     "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "High-efficiency (>75% system detection efficiency).",
+      "validity_envelope": "Photon pairs with detectors good enough to close the detection loophole.",
       "where_idealization_breaks": [
-        "Optical loss pushing total system efficiency."
+        "Below about two thirds detection efficiency, a local theory can imitate the counts."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,18 +78,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Audits four NIST 2015 photonic Bell holdout count tables via DyadicLBInt biased-setting wealth bounds.",
-    "paper_vs_kernel_trap": "Raw time-tag streams are aggregated off-kernel, while nist0254Counts and siblings certify integer wealth bounds.",
-    "key_equation_ascii": "pDen * pow2Den d.exp ≤ pNum * d.mant * pow2Num d.exp",
+    "physical_picture": "The same Bell game as Hensen's, played with photons, a hundred thousand times a second. Most rounds see nothing at all, and the evidence comes from a few clicks in thousands of rounds, so honest book-keeping is everything. The NIST counts are checked by betting on them.",
+    "paper_vs_kernel_trap": "The bet was tuned on a separate run, 01_11, which does not count as evidence. The four runs are then judged with that fixed bet. The kernel checks the arithmetic of the bet, not the way clicks were extracted from the detectors.",
+    "key_equation_ascii": "p-value <= 1 / wealth:  1704: 1/68,720   0254: 1/79.6   1945: 1/21.5   0343: 1/3.6",
     "glossary_anchors": [
       "dyadic-lb-int"
-    ]
+    ],
+    "try_it": "Compare the run sizes: 356 million, 204 million, 183 million and 107 million rounds. The last one alone would convince nobody, since a stake of 1 grows only to 3.6."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "QRNG setting-bias admissibility margin tau.",
       "formal_binder": "nistTauNum / nistTauDen = 1 / 2000 (biased-se)",
-      "what_breaks_if_dropped": "The setting-bias parameters nistTauNum = 1.",
+      "what_breaks_if_dropped": "With a larger bias in the settings than allowed for, a local strategy could win such a bet on average.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Validation.RawData.NistBell2015Cert.negControl_bell16_biased_overBet_rejected",
       "witness_module": "PhysProof.Validation.RawData.NistBell2015Cert"
@@ -117,7 +119,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Validation.RawData.NistBell2015Cert.inv_bound_of_wealth_lb",
-    "informal_claim": "Certifies in Init-only zero-axiom Lean 4.",
+    "informal_claim": "In each of four NIST runs, a fixed bet against local realism reaches the stated wealth.",
     "key_tactic_idioms": [
       "have",
       "rw"
@@ -126,5 +128,6 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Wrap the four verified NIST holdout runs."
+  "open_next_step": "Combine the four runs into one bet.",
+  "history": "Shalm and 33 colleagues ran the test in Boulder in 2015, months after Hensen's. The same year a Vienna group reported a third."
 }

@@ -12,56 +12,57 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Certifies the Storz 2023 CHSH violation.",
-    "formal_envelope": "Proves |S| <= 2 via chsh_deterministic_lhv_bound.",
-    "proof_engine": "Uses 16-case Bool exhaustion (`chsh_deterministic_lhv_bound`), reflective Bool-to-Int/Nat soundness."
+    "plain_thesis": "Checks the published result of the 2023 superconducting Bell test, S = 2.0747 +/- 0.0033, against the local limit of 2.",
+    "formal_envelope": "Proves the local limit by trying all 16 deterministic strategies, and that S lies below the quantum limit.",
+    "proof_engine": "Squares whole numbers in place of taking square roots."
   },
   "epistemic_audit": {
     "headline_scope_grade": "special_case",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Zero-axiom pure-CIC_0 E4 certificate (\u0007ssert_zero_axioms on all 7 theorems); checks."
+    "audit_notes": "Uses published summary values. The table of wins was worked back from S; it is not the experiment's own count."
   },
   "literature": {
     "bib_keys": [
-      "Bell1964",
-      "Storz2023"
+      "Storz2023",
+      "CHSH1969",
+      "Bell1964"
     ],
     "lineage": {
       "origin": {
         "bib_key": "Bell1964",
-        "ref": "Physics 1, 195-200 & Clauser-Horne-Shimony-Holt PRL 23,",
-        "role": "Local hidden-variable inequality |S| <= 2"
+        "ref": "Physics 1, 195 (1964)",
+        "role": "The limit |S| <= 2 for local hidden variables."
       },
       "direct_formalized_source": {
         "bib_key": "Storz2023",
-        "ref": "Nature 617, 265-270 (arXiv:2303.00051)",
-        "role": "30m cryogenic superconducting transmon loophole-free Bell test."
+        "ref": "Nature 617, 265 (2023)",
+        "role": "The experiment whose published result is checked."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Checks LHV exhaustion and S = 2.0747(33).",
+    "hypothesis_delta": "Checks 16 strategies and one published average.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Zero Mathlib4 imports; verified purely.",
-      "physlib_physlean": "PhysLean contains no superconducting loophole-free.",
-      "coq_rocq": "Extends abstract Coq CHSH bounds.",
-      "isabelle_afp": "Isabelle/AFP formalizes Tsirelson bounds abstractly.",
-      "other_lean": "Complements photonic (NistBell2015Cert) and diamond."
+      "mathlib4": "Mathlib supplies the general background, not this experiment.",
+      "physlib_physlean": "No PhysLean formalization of this experiment is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this experiment is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this experiment is recorded here.",
+      "other_lean": "No other Lean formalization of this experiment is recorded here."
     }
   },
   "empirical": {
     "tier": "E4",
     "modality": "direct_experiment",
-    "observable": "Empirical observable linked to StorzSuperconductingBellCert.",
+    "observable": "Published CHSH value S = 2.0747 +/- 0.0033 from 1,048,576 rounds.",
     "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Holds across all models satisfying the explicit Lean.",
+      "validity_envelope": "Two-party Bell tests with two settings and two outcomes on each side.",
       "where_idealization_breaks": [
-        "Fails outside the formalized domain and regularity."
+        "The check says nothing about how the published average was obtained."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,18 +76,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Two superconducting qubits separated by 30 meters yield S = 2.0747 across 1,048,576 trials.",
-    "paper_vs_kernel_trap": "Proves tsirelson_rational_bracket by squaring scaled integers instead of evaluating real square roots.",
-    "key_equation_ascii": "20000 < sMean1e4 = 20747  and  sMean1e4^2 < 800000000  and  3 * 1048576 < 4 * 796223",
+    "physical_picture": "Two superconducting circuits, 30 metres apart and colder than outer space, joined by a frozen pipe. In a million rounds of a Bell test they beat the classical limit of 2 by a small margin, but so many rounds leave no doubt.",
+    "paper_vs_kernel_trap": "The file has a table with 262,144 rounds in each of four settings and wins equal to within one. Real counts are never that even. We computed the table from the published S, so it adds no evidence of its own. The published average and its error carry the result.",
+    "key_equation_ascii": "2 < S = 2.0747 < 2 sqrt 2,   (2.0747 - 2) / 0.0033 = 22 standard errors",
     "glossary_anchors": [
       "assert-pure-kernel"
-    ]
+    ],
+    "try_it": "Compare Bell tests: Hensen, 245 rounds, S = 2.42; this one, a million rounds, S = 2.0747. The first is 2 standard errors above the limit and the second is 22. A small effect seen often beats a large one seen rarely."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Quantum correlation window 2 < S < 2*sqrt(2)",
       "formal_binder": "(h : checkChshViolation c k = true)",
-      "what_breaks_if_dropped": "Both a classical LHV boundary summary (S = 2.0000).",
+      "what_breaks_if_dropped": "At S = 2 a local theory explains everything, and above 2 sqrt 2 not even quantum theory does.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -101,21 +103,21 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "dimensionless / rational SI observable",
-    "codata_or_pdg_anchor": "CODATA 2022 / PDG 2024 rational constants",
-    "characteristic_lab_scale": "Published laboratory regime",
-    "breakdown_scale": "Outside certified PriorRegime domain",
+    "si_dimensions": "1 (correlation, no unit)",
+    "codata_or_pdg_anchor": "None: S is a pure number",
+    "characteristic_lab_scale": "30 m between two superconducting circuits",
+    "breakdown_scale": "Detection and timing loopholes",
     "falsification_protocol": {
-      "observable_inequality": "|y_obs - y_th| <= k * sigma",
-      "apparatus_class": "Peer-reviewed experimental setup",
-      "refuting_outcome": "Measured band disjoint from theoretical interval",
+      "observable_inequality": "S > 2",
+      "apparatus_class": "Superconducting circuits joined by a 30 m cooled link",
+      "refuting_outcome": "A published S at or below 2 within errors",
       "executable_check_ref": null
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Validation.RawData.StorzSuperconductingBellCert.negControl_lhv_and_tsirelson_mutants_rejected",
-    "informal_claim": "Proves Storz 2023 exceeds the LHV bound.",
+    "informal_claim": "The published CHSH value of Storz et al. (2023) exceeds the local limit 2 by more than 5 standard errors.",
     "key_tactic_idioms": [
       "cases",
       "rw",
@@ -126,5 +128,6 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend StorzSuperconductingBellCert bridges toward downstream empirical and TauCeti."
+  "open_next_step": "Replace the reconstructed table with the counts from the experiment's data release.",
+  "history": "Bell derived the limit in 1964. Storz and colleagues in Zurich reported the first loophole-free test with superconducting circuits in 2023."
 }

@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves the formal dichotomy separating idealized asymptotic MDL compiler existence from the uncomputability.",
-    "formal_envelope": "Read-only bridge importing CompressionIntelligence without touching its 3 PermanentSorryRegistry sorrys, coupled.",
+    "plain_thesis": "A shortest description of your data always exists, and no program can find it for every input, not even up to a fixed number of bits.",
+    "formal_envelope": "States both halves in one theorem and uses none of the unfinished proofs in the neighbouring module on compression.",
     "proof_engine": "Synthesizes witnesses from no_computable_finder_up_to_additive_bits by exact tuple construction."
   },
   "epistemic_audit": {
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.Metatheory.AsymptoticMDLCompressionBridge.no_computable_prefix_optimal_finder"
     ],
-    "audit_notes": "Clean-room CC0-1.0 PP-0244 bridge (4 decls, pure kernel, zero sorry)."
+    "audit_notes": "All four statements here are fully proved. Three statements in the neighbouring module are still open."
   },
   "literature": {
     "bib_keys": [
@@ -46,11 +46,11 @@
     "hypothesis_delta": "Separates idealized asymptotic MDL compiler existence from uncomputable prefix-optimal finders without modifying upstream sorrys.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Computability.Halting",
-      "physlib_physlean": "none",
-      "coq_rocq": "none",
-      "isabelle_afp": "none",
-      "other_lean": "none"
+      "mathlib4": "Mathlib supplies the general background, not this pair of statements.",
+      "physlib_physlean": "No PhysLean formalization of this pair of statements is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this pair of statements is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this pair of statements is recorded here.",
+      "other_lean": "No other Lean formalization of this pair of statements is recorded here."
     }
   },
   "empirical": {
@@ -61,9 +61,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Unbounded partial recursive program search vs.",
+      "validity_envelope": "All computable descriptions, with no limit on running time.",
       "where_idealization_breaks": [
-        "Restricted decidable hypothesis classes where exact MDL minimization."
+        "For a fixed finite list of candidate programs the best one can be found by trying them all."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,20 +77,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Explains why models represent optimal predictors yet no computable finder matches Kolmogorov complexity.",
-    "paper_vs_kernel_trap": "Conflating existence of an optimal prompt z* with computability of finding z* via SGD hides.",
+    "physical_picture": "The perfect summary of your data exists, and nobody can ever write a program that finds it for every input. Both halves are proved side by side, for description length measured by the shortest program.",
+    "paper_vs_kernel_trap": "Existence is easy: among all programs that print the data, one is shortest. `no_computable_finder_up_to_additive_bits` is the hard half. It does not forbid good compressors; it forbids a perfect one with a guarantee.",
     "key_equation_ascii": "(Exists compiler achieving K_TR) /\\ (Not Exists computable c-optimal K finder)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "lean4",
       "mathlib4"
-    ]
+    ],
+    "try_it": "Which string is simpler: 1,000 digits of pi, or 1,000 coin flips? They look alike. Only one has a short program, and no general method can find it."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Unbounded universal partial-recursive program class",
       "formal_binder": "no_computable_finder_up_to_additive_bits",
-      "what_breaks_if_dropped": "Over a fixed finite hypothesis table, brute-force enumeration can compute.",
+      "what_breaks_if_dropped": "With a finite list of candidates, trying them all finds the shortest description.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -108,7 +109,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Metatheory.AsymptoticMDLCompressionBridge.asymptotic_mdl_compression_dichotomy",
-    "informal_claim": "Idealized MDL encoders attain asymptotic two-part bounds, yet no computable finder matches Kolmogorov complexity up to a constant.",
+    "informal_claim": "A shortest description of your data always exists, and no program can find it for every input, not even up to a fixed number of bits.",
     "key_tactic_idioms": [
       "obtain",
       "exact",
@@ -118,5 +119,6 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Quantify finite-horizon search regret bounds under bounded gradient-step oracles."
+  "open_next_step": "Quantify finite-horizon search regret bounds under bounded gradient-step oracles.",
+  "history": "Solomonoff, Kolmogorov and Chaitin introduced program length as a measure of information in the 1960s."
 }
