@@ -8,7 +8,6 @@ const VIEWS = { graph: '#graph', telemetry: '#telemetry', riscv: '#os', soc: '#s
 // Top-most drawer first: Back closes one at a time.
 const DRAWERS = [
   ['.lv-drawer', '.lv-drawer button[aria-label="Close Lean source viewer"]'],
-  ['#exhibits-pop', '#exhibits-close'],
   ['#mod-dossier', '#md-close'],
   ['#kernel-drawer', '#kernel-close'],
   ['#live-pane', '#live-close'],

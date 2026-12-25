@@ -861,14 +861,13 @@ export async function mountJournalView(rootEl, opts = {}) {
       .then((r) => (r.ok ? r.json() : null))
       .catch(() => null);
 
-  const [chronicleDoc, firstHistory, firstSoc, firstMeta, journalWasm, vizKit, firstExhibits] = await Promise.all([
+  const [chronicleDoc, firstHistory, firstSoc, firstMeta, journalWasm, vizKit] = await Promise.all([
     chroniclePromise || fetchJson('/chronicle.json', '/data/chronicle.json'),
     historyPromise || fetchJson('/history.json', '/data/history.json'),
     socDocPromise || fetchJson('/soc.json', '/data/soc.json'),
     fetchJson('/meta.json', '/data/meta.json'),
     ensureJournalWasm(wasm),
     import(assetUrl('./viz_kit.js')).catch(() => null),
-    fetchJson('/exhibits.json', '/data/exhibits.json'),
   ]);
   let historyDoc = firstHistory;
   let socDoc = firstSoc;
@@ -2379,89 +2378,6 @@ export async function mountJournalView(rootEl, opts = {}) {
   renderAuditHall();
   renderMilestones();
   renderAreaCoverage(rows);
-
-  // Lazy contextual Exhibits Museum Wing inside #journal (Topology D, +0 B cold boot).
-  if (shellEl && !rootEl.querySelector('#journal-exhibits')) {
-    const anchorBarEl = rootEl.querySelector('#journal-anchors');
-    if (anchorBarEl && !anchorBarEl.querySelector('[data-j-jump="journal-exhibits"]')) {
-      const exhJump = domEl('button', 'fbtn', 'EXHIBITS');
-      exhJump.type = 'button';
-      exhJump.dataset.jJump = 'journal-exhibits';
-      const firstAfter = anchorBarEl.querySelector('[data-j-jump="journal-dispatches"]');
-      if (firstAfter) anchorBarEl.insertBefore(exhJump, firstAfter);
-      else anchorBarEl.appendChild(exhJump);
-    }
-    const exhSec = domEl('section', 'j-sec j-sec-wide');
-    exhSec.id = 'journal-exhibits';
-    exhSec.setAttribute('aria-label', 'Interactive Exhibits Museum Wing');
-    const exhHdr = domEl('div', 'tel-sec-hdr');
-    const exhTitle = domEl('span', '', 'INTERACTIVE EXHIBITS ');
-    exhTitle.appendChild(domEl('small', '', '(hands-on physics, computation & silicon dissectors · click any card to launch)'));
-    const exhActions = domEl('div', 'tel-hdr-actions');
-    const openAllBtn = domEl('button', 'btn btn-xs', 'OPEN EXHIBITS GALLERY ↗');
-    openAllBtn.type = 'button';
-    openAllBtn.addEventListener('click', () => { location.hash = '#exhibits'; });
-    exhActions.appendChild(openAllBtn);
-    exhHdr.append(exhTitle, exhActions);
-    const exhFilters = domEl('div', 'j-exh-filters');
-    const exhGrid = domEl('div', 'j-exh-grid');
-    exhSec.append(exhHdr, exhFilters, exhGrid);
-    const briefSec = rootEl.querySelector('#journal-brief');
-    if (briefSec && briefSec.parentNode) briefSec.parentNode.insertBefore(exhSec, briefSec.nextSibling);
-    else shellEl.prepend(exhSec);
-
-    const mountExhibitsWing = (exhDoc) => {
-      const items = Array.isArray(exhDoc?.exhibits) ? exhDoc.exhibits : [];
-      if (!items.length) {
-        exhFilters.textContent = '';
-        exhGrid.replaceChildren(domEl('div', 'j-empty', 'Exhibits catalog unavailable.'));
-        return;
-      }
-      let activePillar = 'all';
-      const pillarList = [['all', 'ALL']];
-      const seenP = new Set();
-      for (const it of items) {
-        if (it.pillar && !seenP.has(it.pillar)) {
-          seenP.add(it.pillar);
-          pillarList.push([it.pillar, it.pillar_label || it.pillar]);
-        }
-      }
-      const renderExhWing = () => {
-        exhFilters.textContent = '';
-        for (const [pid, plbl] of pillarList) {
-          const b = domEl('button', `fbtn${pid === activePillar ? ' active' : ''}`, plbl);
-          b.type = 'button';
-          b.addEventListener('click', () => { activePillar = pid; renderExhWing(); });
-          exhFilters.appendChild(b);
-        }
-        const shown = activePillar === 'all'
-          ? items
-          : items.filter((it) => it.pillar === activePillar || (Array.isArray(it.pillars) && it.pillars.includes(activePillar)));
-        exhGrid.textContent = '';
-        for (const it of shown) {
-          const card = domEl('button', 'j-exh-card');
-          card.type = 'button';
-          card.dataset.exhibitSlug = it.slug;
-          const top = domEl('div', 'j-exh-card-top');
-          top.append(
-            domEl('span', 'j-exh-idx', it.index || ''),
-            domEl('span', 'j-exh-pillar', it.pillar_label || 'Exhibit')
-          );
-          const ttl = domEl('div', 'j-exh-title', it.title || it.slug);
-          const desc = domEl('p', 'j-exh-blurb', it.journal_blurb || '');
-          const foot = domEl('div', 'j-exh-foot');
-          foot.append(
-            domEl('span', 'j-exh-launch', 'LAUNCH INTERACTIVE ↗')
-          );
-          card.append(top, ttl, desc, foot);
-          card.addEventListener('click', () => { location.hash = `#exhibits/${it.slug}`; });
-          exhGrid.appendChild(card);
-        }
-      };
-      renderExhWing();
-    };
-    mountExhibitsWing(firstExhibits);
-  }
 
   // Best-effort background pull of any live [DISPATCH] checkpoint cards from the forever live log
   if (typeof fetch === 'function') {

@@ -219,16 +219,5 @@
 .jh-leg-traj{color:var(--ink);font-weight:600}
 #journal-expeditions .tel-hdr-actions{flex:0 1 auto;min-width:0;max-width:100%;flex-wrap:wrap}
 #journal-exp-filters{flex-wrap:wrap;max-width:100%}
-.j-exh-filters{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
-.j-exh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
-.j-exh-card{display:flex;flex-direction:column;gap:5px;padding:10px 11px;background:#0a0d13;border:1px solid var(--rule);border-radius:var(--radius-ctrl);color:#d8dee9;font-family:inherit;text-align:left;cursor:pointer;transition:border-color 110ms ease,background 110ms ease}
-.j-exh-card:hover,.j-exh-card:focus-visible{border-color:var(--live);background:#0f141e;outline:none}
-.j-exh-card-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.j-exh-idx{color:var(--live);font-size:10px;font-weight:700;letter-spacing:.07em}
-.j-exh-pillar{color:#94a3b8;font-size:9.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
-.j-exh-title{color:#eef2f8;font-size:13px;font-weight:700;line-height:1.25}
-.j-exh-blurb{margin:0;color:#cbd5e1;font-size:11.5px;line-height:1.45;flex:1}
-.j-exh-foot{display:flex;align-items:center;justify-content:flex-end;padding-top:4px;border-top:1px solid var(--rule)}
-.j-exh-launch{color:var(--live);font-size:9.5px;font-weight:700;letter-spacing:.06em}
 @container (max-width:1120px){.jh-grid{grid-template-columns:1fr}}
 }

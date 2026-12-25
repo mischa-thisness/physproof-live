@@ -138,12 +138,7 @@ const isPageVisible = () => document.visibilityState === 'visible';
 
 let latestBuild = null, latestLeanOsBuild = null, mainSessionActive = false, liveRoomsActiveCount = 0, bakedLiveSessions = null;
 const buildSnapshotsByRunId = new Map(), recentMainTraceEvents = [], recentSocTraceEvents = [];
-let setAgentsOpenRef = () => {}, closePopsRef = () => {}, exhP = null, exhC = null, pilP = null, pilC = null;
-function openExhibits(s = '', tog = false) {
-  closePopsRef('exh');
-  if (tog && exhC?.isOpen()) { exhC.close(true); return; }
-  (exhP ||= import(assetUrl('/exhibits_ui.js')).then((m) => (exhC = m.createExhibitsPop({ pop: el('exhibits-pop'), btn: null, assetUrl, openLeanViewer, ensureKernelDrawer, switchView })))).then((c) => c?.open(s));
-}
+let setAgentsOpenRef = () => {}, closePopsRef = () => {}, pilP = null, pilC = null;
 function openPillars(tog = false) {
   closePopsRef('pil');
   if (tog && pilC?.isOpen()) { pilC.close(true); return; }
@@ -1609,6 +1604,7 @@ async function ensureControlMounted() {
 
 function parseLabHash(h) {
   if (h === '#lab' || h === '#lab/hensen2015_e4' || h === '#lab/bell') return 'bell';
+  if (/^#lab\/exhibits(?:\/[a-z0-9_-]+)?$/i.test(h)) return h.slice(5);
   if (h === '#lab/pi' || h === '#lab/quest' || h === '#lab/zeta' || /^#lab\/[a-z0-9_-]+$/.test(h)) return h.slice(5);
   return null;
 }
@@ -1624,7 +1620,10 @@ function routeHash(fb = false) {
   else if (location.hash === '#engine') switchView('engine');
   else if (location.hash === '#verify' || location.hash.startsWith('#verify/')) ensureKernelDrawer(true, location.hash.length > 8 ? decodeURIComponent(location.hash.slice(8)) : null);
   else if (location.hash === '#glossary' || location.hash.startsWith('#glossary/')) openLeanViewer('glossary', { kind: 'glossary', term: decodeURIComponent(location.hash.slice(10)) });
-  else if (location.hash === '#exhibits' || location.hash.startsWith('#exhibits/')) openExhibits(decodeURIComponent(location.hash.slice(10)));
+  else if (location.hash === '#exhibits' || location.hash.startsWith('#exhibits/')) {
+    const exhSlug = location.hash.length > 10 ? decodeURIComponent(location.hash.slice(10)) : '';
+    switchView('lab', exhSlug ? `exhibits/${exhSlug}` : 'exhibits');
+  }
   else if (location.hash === '#live') toggleLive(true, 'parallel');
   else if (location.hash === '#live-physproof') toggleLive(true, 'main');
   else if (location.hash === '#live-lean-os') toggleLive(true, 'lean-os');
@@ -1646,6 +1645,7 @@ async function ensureLabMounted(initialTab = null) {
       onVerifyProof: (k) => ensureKernelDrawer(true, k),
       onOpenSource: (m, o) => openLeanViewer(m, o),
       onOpenLive: () => toggleLive(true, 'main'),
+      onSwitchView: (v, sub) => switchView(v, sub),
       getProofMap: () => proofMap,
       onOpenInIndex: openInIndex,
       onOpenInGraph: () => { switchView('graph'); setTimeout(() => document.querySelector('[data-lens="empirical"]')?.click(), 120); },
@@ -1833,7 +1833,7 @@ function wireEvents() {
   const setShortcutsOpen = (o, rf = false) => setPop(shortcutsPop, shortcutsBtn, o, rf);
   const setStackOpen = (o, rf = false) => setPop(stackPop, stackToggleBtn, o, rf);
   const setAgentsOpen = (o, rf = false) => { setPop(agentsPop, agentsToggleBtn, o, rf); if (o) ensureTelemetryUiLoaded().then((ui) => ui?.hydrateAgentsPop()); };
-  const closePops = (keep) => { if (keep !== 'prov') setProvOpen(false); if (keep !== 'short') setShortcutsOpen(false); if (keep !== 'stack') setStackOpen(false); if (keep !== 'ag') setAgentsOpen(false); if (keep !== 'exh') exhC?.close(); if (keep !== 'pil') pilC?.close(); };
+  const closePops = (keep) => { if (keep !== 'prov') setProvOpen(false); if (keep !== 'short') setShortcutsOpen(false); if (keep !== 'stack') setStackOpen(false); if (keep !== 'ag') setAgentsOpen(false); if (keep !== 'pil') pilC?.close(); };
   setAgentsOpenRef = setAgentsOpen; closePopsRef = closePops;
   if (provToggleBtn && provPop) {
     onClick(provToggleBtn, (e) => { e.stopPropagation(); closePops('prov'); setProvOpen(provPop.hidden); });
@@ -2007,7 +2007,6 @@ function wireEvents() {
       else if (provPop && !provPop.hidden) setProvOpen(false, true);
       else if (agentsPop && !agentsPop.hidden) setAgentsOpen(false, true);
       else if (stackPop && !stackPop.hidden) setStackOpen(false, true);
-      else if (exhC?.isOpen()) exhC.close(true);
       else if (pilC?.isOpen()) pilC.close(true);
       else if (shortcutsPop && !shortcutsPop.hidden) setShortcutsOpen(false, true);
       else if (moreFiltersPop && !moreFiltersPop.hidden) { moreFiltersPop.hidden = true; moreFiltersBtn?.setAttribute('aria-expanded', 'false'); moreFiltersBtn?.focus?.(); }

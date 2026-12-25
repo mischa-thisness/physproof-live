@@ -1,4 +1,4 @@
-// Lazy-loaded Interactive Exhibits Museum (#exhibits / #exhibits/<slug>).
+// Lazy-loaded Interactive Exhibits Workbench (#lab/exhibits, #lab/exhibits/<slug>, #exhibits, #exhibits/<slug>).
 // Zero cold-boot bytes; strict CSP (zero inline styles, zero HTML injection); 0 Hz idle RAF settling;
 // every numeric figure and status verdict comes strictly from /exhibits.json or landauer_calc.js.
 
@@ -58,13 +58,13 @@ const fmtSigned = (v, digits = 4) => fig(v, (n) => `${n >= 0 ? '+' : ''}${n.toFi
 const prefersReducedMotion = () => Boolean(typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
 const isMobileGuard = () => Boolean(typeof window !== 'undefined' && window.matchMedia?.('(max-width: 767px)')?.matches);
 
-export function createExhibitsPop({ pop, btn, assetUrl, openLeanViewer, ensureKernelDrawer, switchView }) {
+export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKernelDrawer, switchView, onSlugChange } = {}) {
+  const pop = host;
   let payload = null;
   let loadP = null;
   let activeSlug = '';
   let activePillar = 'all';
-  let priorHash = '';
-  let wiredDoc = false;
+  let isPaused = false;
   const teardowns = new Set();
 
   const isOpen = () => Boolean(pop && !pop.hidden);
@@ -86,30 +86,11 @@ export function createExhibitsPop({ pop, btn, assetUrl, openLeanViewer, ensureKe
     return SLUG_ALIASES[clean] || clean;
   }
 
-  function setHash(next, push = false) {
-    if (typeof location === 'undefined' || typeof history === 'undefined') return;
-    if (next) {
-      if (location.hash !== next) {
-        if (push) history.pushState(null, '', next);
-        else history.replaceState(null, '', next);
-      }
-    } else if (location.hash === '#exhibits' || location.hash.startsWith('#exhibits/')) {
-      history.replaceState(null, '', priorHash || '/');
-    }
-  }
-
-  function close(restoreFocus = false) {
-    if (!pop) return;
+  function close() {
     runTeardowns();
-    const was = !pop.hidden;
-    pop.hidden = true;
-    btn?.setAttribute('aria-expanded', 'false');
-    setHash('');
-    if (was && restoreFocus) btn?.focus?.();
   }
 
   function openSource(src) {
-    close(false);
     if (openLeanViewer && src?.path) {
       openLeanViewer(src.path, {
         repo: src.repo,
@@ -140,7 +121,6 @@ export function createExhibitsPop({ pop, btn, assetUrl, openLeanViewer, ensureKe
       b.title = 'Heavy Mathlib closure guarded on narrow viewports; open on desktop to replay in kernel.wasm';
     } else {
       b.addEventListener('click', () => {
-        close(false);
         ensureKernelDrawer?.(true, proofKey);
       });
     }
@@ -162,28 +142,51 @@ export function createExhibitsPop({ pop, btn, assetUrl, openLeanViewer, ensureKe
     return bar;
   }
 
-  function makeHeader(titleText, showBack) {
-    const hdr = el('div', 'sp-hdr');
+  function selectExhibit(nextSlug) {
+    runTeardowns();
+    activeSlug = resolveSlug(nextSlug);
+    onSlugChange?.(activeSlug);
+    render();
+    if (typeof window !== 'undefined' && pop?.scrollIntoView) {
+      const top = pop.getBoundingClientRect?.().top ?? 0;
+      if (top < 0) pop.scrollIntoView({ block: 'start', behavior: 'auto' });
+    }
+  }
+
+  function makeHeader(titleText, showBack, currentEx = null) {
+    const hdr = el('div', 'exh-inline-hdr');
     const left = el('div', 'exh-hdr-l');
+    const all = Array.isArray(payload?.exhibits) ? payload.exhibits : [];
     if (showBack) {
-      const back = el('button', 'btn btn-xs', '← ALL EXHIBITS');
+      const back = el('button', 'btn btn-xs', `← ALL EXHIBITS (${all.length || 13})`);
       back.id = 'exh-back';
       back.type = 'button';
-      back.addEventListener('click', () => {
-        runTeardowns();
-        activeSlug = '';
-        setHash('#exhibits', false);
-        render();
-      });
+      back.addEventListener('click', () => selectExhibit(''));
       left.append(back);
     }
     left.append(el('span', 'exh-hdr-title', titleText));
-    const closeBtn = el('button', 'btn btn-xs btn-round', '✕');
-    closeBtn.id = 'exhibits-close';
-    closeBtn.type = 'button';
-    closeBtn.setAttribute('aria-label', 'Close exhibits');
-    closeBtn.addEventListener('click', () => close(true));
-    hdr.append(left, closeBtn);
+    hdr.append(left);
+    if (showBack && currentEx && all.length > 1) {
+      const idx = all.findIndex((e) => e.slug === currentEx.slug);
+      if (idx >= 0) {
+        const stepper = el('div', 'exh-stepper');
+        const prevEx = all[(idx - 1 + all.length) % all.length];
+        const nextEx = all[(idx + 1) % all.length];
+        const prevBtn = el('button', 'btn btn-xs', `← ${prevEx.index}`);
+        prevBtn.type = 'button';
+        prevBtn.title = `Previous exhibit: ${prevEx.title}`;
+        prevBtn.addEventListener('click', () => selectExhibit(prevEx.slug));
+        const pos = el('span', 'exh-step-pos', `${idx + 1} / ${all.length}`);
+        const nextBtn = el('button', 'btn btn-xs', `${nextEx.index} →`);
+        nextBtn.type = 'button';
+        nextBtn.title = `Next exhibit: ${nextEx.title}`;
+        nextBtn.addEventListener('click', () => selectExhibit(nextEx.slug));
+        stepper.append(prevBtn, pos, nextBtn);
+        hdr.append(stepper);
+      }
+    } else if (!showBack) {
+      hdr.append(el('span', 'exh-hdr-sub', 'Click any card to open its full interactive dissector inline'));
+    }
     return hdr;
   }
 
@@ -252,33 +255,28 @@ export function createExhibitsPop({ pop, btn, assetUrl, openLeanViewer, ensureKe
       ? all
       : all.filter((ex) => ex.pillar === activePillar || (Array.isArray(ex.pillars) && ex.pillars.includes(activePillar)));
 
-    const list = el('div', 'exh-list');
+    const grid = el('div', 'exh-grid');
     for (const ex of shown) {
-      const row = el('button', 'exh-row');
-      row.type = 'button';
-      row.dataset.exhibitSlug = ex.slug;
-      const idx = el('span', 'exh-idx', ex.index);
-      const main = el('span', 'exh-row-main');
-      const head = el('span', 'exh-row-head');
-      head.append(el('span', 'exh-row-t', ex.title));
-      if (ex.pillar_label) head.append(el('span', 'exh-row-pillar', ex.pillar_label));
-      main.append(head, el('span', 'exh-row-s', ex.summary));
-      const right = el('span', 'exh-row-r');
-      right.append(el('span', `pill ${toneClass(ex.tone)}`.trim(), ex.metric), el('span', 'exh-arrow', '→'));
-      row.append(idx, main, right);
-      row.addEventListener('click', () => {
-        activeSlug = ex.slug;
-        setHash(`#exhibits/${ex.slug}`, true);
-        render();
-      });
-      list.append(row);
+      const card = el('button', 'exh-card');
+      card.type = 'button';
+      card.dataset.exhibitSlug = ex.slug;
+      const top = el('div', 'exh-card-top');
+      top.append(el('span', 'exh-idx', ex.index));
+      if (ex.pillar_label) top.append(el('span', 'exh-row-pillar', ex.pillar_label));
+      const ttl = el('span', 'exh-row-t', ex.title);
+      const sum = el('span', 'exh-row-s', ex.summary);
+      const footRow = el('div', 'exh-card-foot');
+      footRow.append(el('span', `pill ${toneClass(ex.tone)}`.trim(), ex.metric), el('span', 'exh-card-cta', 'OPEN DISSECTOR →'));
+      card.append(top, ttl, sum, footRow);
+      card.addEventListener('click', () => selectExhibit(ex.slug));
+      grid.append(card);
     }
     const foot = el('div', 'exh-foot');
     foot.append(
       el('span', '', 'Every figure is parsed from canonical repository files with direct source & kernel links.'),
-      el('span', '', '#exhibits/<slug>')
+      el('span', '', '#lab/exhibits/<slug> · #exhibits/<slug>')
     );
-    pop.append(pBar, list, foot);
+    pop.append(pBar, grid, foot);
   }
 
   // =========================================================================
@@ -2216,7 +2214,7 @@ export function createExhibitsPop({ pop, btn, assetUrl, openLeanViewer, ensureKe
   function renderDetail(ex) {
     runTeardowns();
     pop.textContent = '';
-    pop.append(makeHeader(`${ex.index} · ${ex.title.toUpperCase()}`, true));
+    pop.append(makeHeader(`${ex.index} · ${ex.title.toUpperCase()}`, true, ex));
     const slug = ex.slug;
     if (slug === 'almost-discovery') pop.append(renderAlmostDiscovery(ex));
     else if (slug === 'dark-energy') pop.append(renderDarkEnergy(ex));
@@ -2268,48 +2266,42 @@ export function createExhibitsPop({ pop, btn, assetUrl, openLeanViewer, ensureKe
     return loadP;
   }
 
-  function wireDismissOnce() {
-    if (wiredDoc || typeof document === 'undefined') return;
-    wiredDoc = true;
-    pop?.addEventListener('click', (e) => e.stopPropagation());
-    document.addEventListener('click', (e) => {
-      if (isOpen() && !e.target?.closest?.('#exhibits-pop,#journal-exhibits')) {
-        close(false);
-      }
-    });
-  }
-
   async function open(slug = '') {
     if (!pop) return;
     ensureExhibitsCss(assetUrl);
-    wireDismissOnce();
-    if (typeof location !== 'undefined' && location.hash && !location.hash.startsWith('#exhibits')) {
-      priorHash = location.hash;
-    }
+    pop.classList.add('exh-panel');
     activeSlug = resolveSlug(slug);
-    pop.hidden = false;
-    btn?.setAttribute('aria-expanded', 'true');
-    setHash(activeSlug ? `#exhibits/${activeSlug}` : '#exhibits', false);
     render();
     try {
       await ensureLoaded();
-      if (isOpen()) {
-        const matched = activeSlug
-          ? payload.exhibits.find((e) => e.slug === activeSlug || (Array.isArray(e.aliases) && e.aliases.includes(activeSlug)))
-          : null;
-        if (activeSlug && !matched) {
-          activeSlug = '';
-          setHash('#exhibits', false);
-        }
-        render();
+      const matched = activeSlug
+        ? payload.exhibits.find((e) => e.slug === activeSlug || (Array.isArray(e.aliases) && e.aliases.includes(activeSlug)))
+        : null;
+      if (activeSlug && !matched) {
+        activeSlug = '';
+        onSlugChange?.('');
       }
+      render();
     } catch (err) {
-      if (isOpen()) {
-        pop.textContent = '';
-        pop.append(makeHeader('EXHIBITS', false), el('p', 'exh-prose', `Could not load exhibits: ${err.message || err}`));
-      }
+      pop.textContent = '';
+      pop.append(makeHeader('EXHIBITS', false), el('p', 'exh-prose', `Could not load exhibits: ${err.message || err}`));
     }
   }
 
-  return { open, close, isOpen };
+  function setPaused(nextPaused) {
+    const p = Boolean(nextPaused);
+    if (p === isPaused) return;
+    isPaused = p;
+    if (isPaused) {
+      runTeardowns();
+    } else if (payload && activeSlug && isOpen()) {
+      render();
+    }
+  }
+
+  function destroy() {
+    runTeardowns();
+  }
+
+  return { open, close, isOpen, setPaused, destroy };
 }
