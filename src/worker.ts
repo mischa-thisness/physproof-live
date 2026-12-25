@@ -90,8 +90,8 @@ import {
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.19.45';
-const ROOT_CACHE_PATH = '/__edge_root_v179';
+const ASSET_REV = '0.19.46';
+const ROOT_CACHE_PATH = '/__edge_root_v180';
 const ROOT_MD_CACHE_PATH = '/__edge_root_md_v58';
 const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v58';
 
@@ -809,6 +809,7 @@ interface MetaSsrShape {
     total_custom_axioms?: number;
     guarded_modules?: number;
     native_decide_modules?: number;
+    pillar_tags?: number;
     pillar_modules?: number;
     scoped_modules?: number;
     scope_headlines?: number;

@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "19f8f21db2eb58fcc414fa44a3b4cd9931969e66b69df842d9c3c2f55eca86cf",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+    "empirical_links_sha256": "061dfed7f5fe10efa0a251dd53f4c8f42c5b024d5b9e068827617949e3661fba"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -17,7 +17,7 @@
     "proof_engine": "Discrete induction (exists_flip), row/column projection injections into CrossingEdge, symmetric-difference boundary."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "none",
+    "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],

@@ -88,15 +88,15 @@ LIT_WORK_LABELS: dict[str, str] = {
 }
 
 DECL_NAME_RE = re.compile(
-    r"^\s*(?:(?:private|protected|noncomputable|partial|unsafe|local|scoped|meta)\s+)*"
-    r"(?:theorem|lemma|def|abbrev|structure|class|inductive|opaque)\s+([A-Za-z_][A-Za-z0-9_.']*)",
+    r"^\s*(?:(?:public|private|protected|noncomputable|partial|unsafe|local|scoped|meta)\s+)*"
+    r"(?:theorem|lemma|def|abbrev|structure|class|inductive|instance|opaque)\s+([^\s:(\[{\"]+?)(?=[\s:(\[{]|$)",
     re.MULTILINE,
 )
-NS_OPEN_RE = re.compile(r"^\s*namespace\s+([A-Za-z0-9_.]+)", re.MULTILINE)
-NS_END_RE = re.compile(r"^\s*end(?:\s+([A-Za-z0-9_.]+))?\s*$", re.MULTILINE)
-TAG_RE = re.compile(r'^\s*add_to_phys_tag\s+"([^"]+)"\s+"([^"]+)"\s+([A-Za-z0-9_.\']+)', re.MULTILINE)
-TIER_RE = re.compile(r'^\s*add_to_phys_tier\s+([A-Za-z0-9_]+)\s+"([^"]+)"\s+([A-Za-z0-9_.\']+)', re.MULTILINE)
-LIT_REF_RE = re.compile(r'^\s*add_to_lit_ref\s+([A-Za-z0-9_]+)\s+"([^"]+)"\s+"([^"]*)"\s+([A-Za-z0-9_.\']+)', re.MULTILINE)
+NS_OPEN_RE = re.compile(r"^\s*namespace\s+([^\s]+)", re.MULTILINE)
+NS_END_RE = re.compile(r"^\s*end(?:\s+([^\s]+))?\s*$", re.MULTILINE)
+TAG_RE = re.compile(r'^\s*add_to_phys_tag\s+"([^"]+)"\s+"([^"]+)"\s+([^\s"]+)', re.MULTILINE)
+TIER_RE = re.compile(r'^\s*add_to_phys_tier\s+([A-Za-z0-9_]+)\s+"([^"]+)"\s+([^\s"]+)', re.MULTILINE)
+LIT_REF_RE = re.compile(r'^\s*add_to_lit_ref\s+([A-Za-z0-9_]+)\s+"([^"]+)"\s+"([^"]*)"\s+([^\s"]+)', re.MULTILINE)
 
 # What may stand on the same line before a declaration's keyword: `omit [Foo α] in`, attributes such as `@[simp]`, modifiers.
 # The counts of the project's modules and of the vendored ones both start with this.
@@ -844,7 +844,7 @@ def extract_headline_scopes(
     )
 
     hs_re = re.compile(
-        r"headline_scope\s+([A-Za-z0-9_.']+)\s+"
+        r"headline_scope\s+([^\s(]+)\s+"
         r'\(pillar\s*:=\s*"((?:\\.|[^"\\])*)"\)\s+'
         r'\(source\s*:=\s*"((?:\\.|[^"\\])*)"\)\s+'
         r'\(grade\s*:=\s*([a-z_]+)(?:\s+"((?:\\.|[^"\\])*)")?\)\s+'
@@ -2622,6 +2622,7 @@ def main() -> None:
             "tainted_modules": tainted_count,
             "guarded_modules": guarded_count,
             "native_decide_modules": nd_count,
+            "pillar_tags": len(tags_payload["tags"]),
             "pillar_modules": pillar_mod_count,
             "scoped_modules": scoped_mod_count,
             "scope_headlines": len(scopes_list),

@@ -1,9 +1,9 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2026-12-24T20:05:05Z",
+  "generated_at_utc": "2026-12-24T23:52:18Z",
   "sources": {
     "references_bib_sha256": "fe259669a5b8287cbb7ee9f764d5130662b993710af3cf3d25c536c9dcb27990",
-    "tag_registry_sha256": "9c8fec88a8c395ce3c5b24a4f522bac4d73d6f8444a6868c854a3051034ba4b5",
+    "tag_registry_sha256": "45e5ab621f0a6dd054c67134313b711513962be04f5de6f8b46be2c2d30545d8",
     "validation_dois_sha256": "8171bf1c420757e4c6d237e0d6d3dd5f68e1ce78ba2871e3b247aa37f03b21b2",
     "validation_doi_count": 214,
     "references_bib_count": 273,
@@ -2500,6 +2500,7 @@
       "kind": "doi",
       "identifier": "10.1007/978-1-4612-6398-2",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -2692,6 +2693,7 @@
       "kind": "doi",
       "identifier": "10.1007/978-3-319-13467-3",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -3382,6 +3384,7 @@
       "kind": "doi",
       "identifier": "10.1007/bfb0065832",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -3467,6 +3470,7 @@
       "kind": "doi",
       "identifier": "10.1007/jhep04(2015)163",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -3525,6 +3529,7 @@
       "kind": "doi",
       "identifier": "10.1007/jhep06(2015)149",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -3676,6 +3681,7 @@
       "kind": "doi",
       "identifier": "10.1007/jhep10(2022)008",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -3961,6 +3967,7 @@
       "kind": "doi",
       "identifier": "10.1007/s41114-019-0023-1",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -4046,6 +4053,7 @@
       "kind": "doi",
       "identifier": "10.1016/0166-218x(83)90017-3",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -4468,6 +4476,7 @@
       "kind": "doi",
       "identifier": "10.1016/j.physrep.2025.08.002",
       "stores": [
+        "TagRegistry.lean",
         "references.bib",
         "validation"
       ],
@@ -4832,6 +4841,7 @@
       "kind": "doi",
       "identifier": "10.1017/cbo9780511976667",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -5908,6 +5918,7 @@
       "kind": "doi",
       "identifier": "10.1038/s41586-020-2964-7",
       "stores": [
+        "TagRegistry.lean",
         "references.bib",
         "validation"
       ],
@@ -6076,6 +6087,7 @@
       "kind": "doi",
       "identifier": "10.1038/s41586-023-05885-0",
       "stores": [
+        "TagRegistry.lean",
         "references.bib",
         "validation"
       ],
@@ -6282,6 +6294,7 @@
       "kind": "doi",
       "identifier": "10.1051/0004-6361/201833910",
       "stores": [
+        "TagRegistry.lean",
         "references.bib",
         "validation"
       ],
@@ -6381,6 +6394,7 @@
       "kind": "doi",
       "identifier": "10.1063/1.1666274",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -7269,6 +7283,7 @@
       "kind": "doi",
       "identifier": "10.1088/1742-5468/2007/08/p08024",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -7408,6 +7423,7 @@
       "kind": "doi",
       "identifier": "10.1090/s0273-0979-10-01294-2",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -8312,6 +8328,7 @@
       "kind": "doi",
       "identifier": "10.1103/physrevd.110.030001",
       "stores": [
+        "TagRegistry.lean",
         "references.bib",
         "validation"
       ],
@@ -8445,6 +8462,7 @@
       "kind": "doi",
       "identifier": "10.1103/physrevd.23.287",
       "stores": [
+        "TagRegistry.lean",
         "references.bib",
         "validation"
       ],
@@ -9071,6 +9089,7 @@
       "kind": "doi",
       "identifier": "10.1103/physrevlett.115.250402",
       "stores": [
+        "TagRegistry.lean",
         "references.bib",
         "validation"
       ],
@@ -9520,6 +9539,7 @@
       "kind": "doi",
       "identifier": "10.1103/physrevlett.126.170601",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -9552,6 +9572,7 @@
       "kind": "doi",
       "identifier": "10.1103/physrevlett.127.160401",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -9942,6 +9963,7 @@
       "kind": "doi",
       "identifier": "10.1103/physrevlett.26.1344",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -11927,6 +11949,7 @@
       "kind": "doi",
       "identifier": "10.1142/s0217751x26300115",
       "stores": [
+        "TagRegistry.lean",
         "references.bib",
         "validation"
       ],
@@ -12280,6 +12303,7 @@
       "kind": "doi",
       "identifier": "10.12942/lrr-2014-4",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -12364,6 +12388,7 @@
       "kind": "doi",
       "identifier": "10.1515/9781400884230",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -12542,6 +12567,7 @@
       "kind": "doi",
       "identifier": "10.2140/pjm.1977.69.187",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -12625,6 +12651,7 @@
       "kind": "doi",
       "identifier": "10.2307/1970331",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -12904,6 +12931,7 @@
       "kind": "doi",
       "identifier": "10.3847/2041-8213/ab0ec7",
       "stores": [
+        "TagRegistry.lean",
         "references.bib",
         "validation"
       ],
@@ -14001,6 +14029,7 @@
       "kind": "manual",
       "identifier": "DLMF",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -14055,6 +14084,7 @@
       "kind": "manual",
       "identifier": "DouglasBochner2026",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -14191,6 +14221,7 @@
       "kind": "manual",
       "identifier": "KobayashiNomizu1963",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -14525,6 +14556,7 @@
       "kind": "manual",
       "identifier": "Tao2026ICM",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [

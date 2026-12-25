@@ -1271,8 +1271,8 @@ function renderHudMicroViz() {
 
 function populateHeader(edgeInfo) {
   // A figure that /meta.json lacks shows as a dash, never as 0 or another default.
-  const s = meta.stats ?? {}, setTxt = (id, v) => { const n = el(id); if (n) n.textContent = v; };
-  const pct = (n) => (n == null ? '—' : `${Number(n).toFixed(1)}%`), areas = `${s.areas ?? '—'} areas`;
+  const s = meta.stats ?? {}, f = fmtNum, setTxt = (id, v) => { const n = el(id); if (n) n.textContent = v; };
+  const pct = (n) => (n == null ? '—' : `${Number(n).toFixed(1)}%`), areas = `${s.areas ?? '—'} areas`, dep = `L${s.max_depth ?? '—'}`;
   setTxt('head-sha', meta.head_sha.slice(0, 10));
   el('head-sha').title = `${meta.head_sha} — ${meta.head_msg || ''}`;
   setTxt('toolchain', meta.toolchain.replace('leanprover/lean4:', 'lean '));
@@ -1280,41 +1280,43 @@ function populateHeader(edgeInfo) {
   setTxt('build-cmd', meta.build_cmd);
   if (edgeInfo?.colo) setTxt('edge-pill', `${edgeInfo.colo} · ${edgeInfo.httpProtocol}`);
 
-  setTxt('stat-modules', fmtNum(s.project_modules));
+  setTxt('stat-modules', f(s.project_modules));
   const modSub = el('stat-modules-sub');
   if (modSub) {
-    const sp = Object.assign(document.createElement('span'), { id: 'stat-vendored', textContent: fmtNum(s.audited_vendored_modules ?? s.vendored_modules) });
-    modSub.replaceChildren(document.createTextNode(`${areas} · `), sp, document.createTextNode(' vendor'));
+    const sp = Object.assign(document.createElement('span'), { id: 'stat-vendored', textContent: f(s.audited_vendored_modules ?? s.vendored_modules) });
+    modSub.replaceChildren(`${areas} · `, sp, ' vendor');
   }
   const pure = s.trans_pure_pct != null ? `${pct(s.pure_pct)} / ${pct(s.trans_pure_pct)}⊤` : pct(s.pure_pct);
   setTxt('stat-pure', pure);
-  el('stat-pure').title = s.trans_pure_modules != null ? `Local pure: ${fmtNum(s.pure_project_modules)}/${fmtNum(s.project_modules)} (${fmtNum(s.pure_pct)}%) | 100% Transitive pure: ${fmtNum(s.trans_pure_modules)}/${fmtNum(s.project_modules)} (${fmtNum(s.trans_pure_pct)}%)` : '';
-  const tp = s.trans_pure_pct ?? s.pure_pct;
-  if (el('hb-pure')) el('hb-pure').style.width = tp == null ? '0' : pct(tp);
-  if (el('hb-taint')) el('hb-taint').style.width = tp == null ? '0' : pct(100 - tp);
-  if (s.trans_pure_modules != null) setTxt('stat-pure-sub', `${fmtNum(s.trans_pure_modules)}/${fmtNum(s.project_modules)} trans. pure`);
-  setTxt('stat-sorry', fmtNum(s.total_sorrys));
-  setTxt('stat-sorry-sub', [s.tainted_modules != null && `${fmtNum(s.tainted_modules)} tainted`, s.max_blast != null && `max ↓${fmtNum(s.max_blast)}`].filter(Boolean).join(' · ') || 'open proof debt');
-  setTxt('stat-axioms', fmtNum(s.total_custom_axioms));
-  setTxt('stat-axioms-sub', [s.guarded_modules != null && `${fmtNum(s.guarded_modules)} guarded`, s.native_decide_modules != null && `${s.native_decide_modules} !ND`].filter(Boolean).join(' · ') || 'trust surface');
-  setTxt('stat-loc', fmtNum(s.total_loc));
-  setTxt('stat-decls', s.total_theorems != null ? `${fmtCompactNum(s.total_theorems)}t / ${fmtCompactNum(s.total_decls)}` : fmtNum(s.total_decls));
-  el('stat-decls').title = s.total_theorems != null ? `${fmtNum(s.total_theorems)} theorems+lemmas / ${fmtNum(s.total_decls)} total declarations` : '';
-  setTxt('stat-pillars', s.pillar_modules != null ? `${fmtNum(s.pillar_modules)} PP · L${s.max_depth ?? '—'}` : `L${s.max_depth ?? '—'}`);
-  setTxt('stat-pillars-sub', s.scope_headlines > 0 ? `${fmtNum(s.scope_headlines)} scoped · ${areas}` : s.scoped_modules != null ? `${fmtNum(s.scoped_modules)} scoped · ${areas}` : 'PP-XXXX pillars');
+  el('stat-pure').title = s.trans_pure_modules != null ? `Local pure: ${f(s.pure_project_modules)}/${f(s.project_modules)} (${f(s.pure_pct)}%) | 100% Transitive pure: ${f(s.trans_pure_modules)}/${f(s.project_modules)} (${f(s.trans_pure_pct)}%)` : '';
+  const tp = s.trans_pure_pct ?? s.pure_pct, hbP = el('hb-pure'), hbT = el('hb-taint');
+  if (hbP) hbP.style.width = tp == null ? '0' : pct(tp);
+  if (hbT) hbT.style.width = tp == null ? '0' : pct(100 - tp);
+  if (s.trans_pure_modules != null) setTxt('stat-pure-sub', `${f(s.trans_pure_modules)}/${f(s.project_modules)} trans. pure`);
+  setTxt('stat-sorry', f(s.total_sorrys));
+  setTxt('stat-sorry-sub', [s.tainted_modules != null && `${f(s.tainted_modules)} tainted`, s.max_blast != null && `max ↓${f(s.max_blast)}`].filter(Boolean).join(' · ') || 'open proof debt');
+  setTxt('stat-axioms', f(s.total_custom_axioms));
+  setTxt('stat-axioms-sub', [s.guarded_modules != null && `${f(s.guarded_modules)} guarded`, s.native_decide_modules != null && `${s.native_decide_modules} !ND`].filter(Boolean).join(' · ') || 'trust surface');
+  setTxt('stat-loc', f(s.total_loc));
+  const fc = fmtCompactNum, ppN = s.pillar_tags ?? s.pillar_modules, pilEl = el('stat-pillars');
+  setTxt('stat-decls', s.total_theorems != null ? `${fc(s.total_theorems)}t / ${fc(s.total_decls)}` : f(s.total_decls));
+  el('stat-decls').title = s.total_theorems != null ? `${f(s.total_theorems)} theorems+lemmas / ${f(s.total_decls)} total declarations` : '';
+  setTxt('stat-pillars', ppN != null ? `${f(ppN)} PP · ${dep}` : dep);
+  if (pilEl && ppN != null) pilEl.title = `${f(ppN)} PP-XXXX tags · ${f(s.pillar_modules)} mods · ${f(s.scope_headlines)} scoped · ${dep} · ${areas}`;
+  setTxt('stat-pillars-sub', s.pillar_tags != null && s.pillar_modules != null && s.scope_headlines > 0 ? `${f(s.pillar_modules)} mod · ${f(s.scope_headlines)} scoped` : s.scope_headlines > 0 ? `${f(s.scope_headlines)} scoped · ${areas}` : s.scoped_modules != null ? `${f(s.scoped_modules)} scoped · ${areas}` : 'PP-XXXX pillars');
 
   const { physproof, system } = meta.trust_surface ?? {}, pp = physproof ?? {}, sy = system?.scanned ? system : {};
   const forbidden = (pp.forbidden_total ?? NaN) + (sy.forbidden_total ?? NaN), pill = el('st-ratchet-pill');
   if (pill) { pill.textContent = `${forbidden >= 0 ? forbidden : '—'} FORBIDDEN HOOKS`; pill.className = `pill ${forbidden === 0 ? 'c-pure' : 'c-sorry'}`; }
-  const hooks = (x) => `${fmtNum(x.implemented_by)} impl_by · ${fmtNum(x.csimp)} csimp · ${fmtNum(x.extern)} @[extern] · ${fmtNum(x.unsafe)} unsafe · ${fmtNum(x.skip_kernel_tc)} skipKernelTC · ${fmtNum(x.trusted_arith)} trustedArith`;
-  setTxt('st-pp-line', `${hooks(pp)} · ${fmtNum(pp.native_decide_hits)}/${fmtNum(pp.native_decide_ceiling)} pinned !ND · ${fmtNum(pp.unused_physics_hyp)} unusedPhysHyp`);
-  setTxt('st-sys-line', `${hooks(sy)} · ${fmtNum(sy.native_decide_hits)} !ND · Zero-Mathlib Core (${fmtNum(sy.lean_files)} files)`);
+  const hooks = (x) => `${f(x.implemented_by)} impl_by · ${f(x.csimp)} csimp · ${f(x.extern)} @[extern] · ${f(x.unsafe)} unsafe · ${f(x.skip_kernel_tc)} skipKernelTC · ${f(x.trusted_arith)} trustedArith`;
+  setTxt('st-pp-line', `${hooks(pp)} · ${f(pp.native_decide_hits)}/${f(pp.native_decide_ceiling)} pinned !ND · ${f(pp.unused_physics_hyp)} unusedPhysHyp`);
+  setTxt('st-sys-line', `${hooks(sy)} · ${f(sy.native_decide_hits)} !ND · Zero-Mathlib Core (${f(sy.lean_files)} files)`);
   if (meta?.bin_bytes) setTxt('stat-engine-sub', `PPL3 · ${(meta.bin_bytes / 1024).toFixed(0)} KB`);
   if (hudCompactTxtEl) {
-    const declBrief = s.total_theorems != null ? `${fmtCompactNum(s.total_theorems)}t / ${fmtCompactNum(s.total_loc)} LOC` : `${fmtCompactNum(s.total_loc)} LOC`;
-    hudCompactTxtEl.textContent = `${fmtNum(s.project_modules)} mod (+${fmtNum(s.vendored_modules)}v) · ${pure} pure · ${fmtNum(s.total_sorrys)} sorry (↓${fmtNum(s.max_blast)}) · ${fmtNum(s.total_custom_axioms)} ax · ${declBrief}${s.pillar_modules != null ? ` · ${s.pillar_modules} PP · L${s.max_depth ?? '—'}` : ''}`;
+    const declBrief = s.total_theorems != null ? `${fc(s.total_theorems)}t / ${fc(s.total_loc)} LOC` : `${fc(s.total_loc)} LOC`;
+    hudCompactTxtEl.textContent = `${f(s.project_modules)} mod (+${f(s.vendored_modules)}v) · ${pure} pure · ${f(s.total_sorrys)} sorry (↓${f(s.max_blast)}) · ${f(s.total_custom_axioms)} ax · ${declBrief}${ppN != null ? ` · ${f(ppN)} PP · ${dep}` : ''}`;
   }
-  if (qInput && s.total_modules) qInput.placeholder = `Search ${fmtNum(s.total_modules)} modules, concepts, PP-0001, is:nd…`;
+  if (qInput && s.total_modules) qInput.placeholder = `Search ${f(s.total_modules)} modules, concepts, PP-0001, is:nd…`;
 
   const optFrag = document.createDocumentFragment(), wFrag = document.createDocumentFragment();
   const mkWBtn = (areaId, lbl) => { const b = Object.assign(document.createElement('button'), { type: 'button', className: areaFilter === areaId ? 'warea active' : 'warea', textContent: lbl }); b.dataset.area = String(areaId); b.dataset.tipKey = 'idx.watch_area'; return b; };
