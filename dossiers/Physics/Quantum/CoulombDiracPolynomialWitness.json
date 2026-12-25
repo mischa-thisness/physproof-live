@@ -12,50 +12,51 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "This module constructs explicit nonzero Dirac-Coulomb radial.",
-    "formal_envelope": "The proofs construct algebraic radial polynomial witnesses.",
-    "proof_engine": "Explicit Laguerre polynomial construction."
+    "plain_thesis": "The Dirac equation has explicit solutions for the four hydrogen levels used in the 1S-2S and 2S-6P laser measurements.",
+    "formal_envelope": "The two radial equations for a point nucleus of infinite mass, with solutions made of polynomials.",
+    "proof_engine": "Each solution is built from a short list of coefficients, and the equations are checked power by power."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel verified (0 sorry, 0 custom axioms)."
+    "audit_notes": "Kernel-checked with no custom axioms and no gaps."
   },
   "literature": {
     "bib_keys": [
-      "GlimmJaffe1987",
+      "Kato1976",
       "PhysProof2026",
-      "CODATA2022"
+      "Matveev2013",
+      "Maisenbacher2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "GlimmJaffe1987",
-        "ref": "Atomic bound-state eig",
-        "role": "Constructive quantum bound-state eigenfunction."
+        "bib_key": "Kato1976",
+        "ref": "Perturbation theory for linear operators",
+        "role": "Bound states of an electron near a nucleus."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PhysProof.Physics.Quantum.CoulombDiracPolynomialWitness",
-        "role": "Direct Lean 4 R[X] Laguerre radial witnesses for hydrogen 1S, 2S, 6P_1/2."
+        "ref": "PhysProof",
+        "role": "The four explicit solutions written down here."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Instead of general Laguerre recursion or L2 spinors.",
+    "hypothesis_delta": "Four levels are built. The general case and the size of the full wave function are left out.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Provides Polynomial R[X] and derivatives.",
-      "physlib_physlean": "No constructive hydrogen 1S/2S/6P Dirac.",
-      "coq_rocq": "No Dirac-Coulomb radial polynomial eigenstate.",
-      "isabelle_afp": "No relativistic hydrogen radial spinor.",
-      "other_lean": "Certifies non-vacuity of CoulombDiracQuantization for."
+      "mathlib4": "Mathlib supplies the general tools, and we know of no matching result there.",
+      "physlib_physlean": "No matching result known to us.",
+      "coq_rocq": "No matching result known to us.",
+      "isabelle_afp": "No matching result known to us.",
+      "other_lean": "No matching result known to us."
     }
   },
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Hydrogen 1S-2S two-photon and 2S-6P.",
+    "observable": "Two hydrogen line frequencies, compared with one free scale.",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.ParticlePhysics.HydrogenRecoilTest",
@@ -75,27 +76,44 @@
     "corpus_validation_links": [],
     "benchmarks": [
       {
-        "experiment": "Hydrogen 1S-2S transition (Matveev 2013)",
-        "bib_key": "CODATA2022",
+        "experiment": "Hydrogen 1S-2S line",
+        "bib_key": "Matveev2013",
         "citation_key": "doi:10.1103/physrevlett.110.230801",
         "year": 2013,
-        "method_apparatus": "Matveev et al., Phys. Rev. Lett. 110, 230801 (2013)",
-        "measured_value": "2466061413187018",
+        "method_apparatus": "Two ultraviolet photons on a cold hydrogen beam, against a cesium clock.",
+        "measured_value": "2466061413187018 Hz",
         "error_budget": {
-          "stat_1sigma": "combined_only (11)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
+          "stat_1sigma": "11 Hz",
+          "sys_1sigma": "included in the error quoted",
+          "theory_or_model_err": "none"
         },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "agreement_sigma": "Used to set the one free scale",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      },
+      {
+        "experiment": "Hydrogen 2S-6P line",
+        "bib_key": "Maisenbacher2026",
+        "citation_key": "doi:10.1038/s41586-026-10124-3",
+        "year": 2026,
+        "method_apparatus": "A laser across a cold hydrogen beam, averaged over the two 6P levels.",
+        "measured_value": "730690248610790 Hz",
+        "error_budget": {
+          "stat_1sigma": "480 Hz",
+          "sys_1sigma": "included in the error quoted",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "Rules out the plain formula, which misses by about 1.06 GHz",
         "falsifies_rivals": [],
         "indirect_downstream": false,
         "in_physproof_omnibus": true
       }
     ],
     "regime_and_breakdown": {
-      "validity_envelope": "Single-electron bound states in a subcritical.",
+      "validity_envelope": "One electron and a heavy point nucleus with charge well below 137.",
       "where_idealization_breaks": [
-        "Finite proton mass recoil, QED radiative Lamb."
+        "The proton moves, and the electron interacts with its own field (the Lamb shift)."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -109,18 +127,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Separating the Dirac equation in a Coulomb field produces coupled radial polynomials built explicitly from finiteLaguerre solutions.",
-    "paper_vs_kernel_trap": "Conditional quantization lemmas could be vacuous unless hydrogen_four_levels_exist constructs nonzero polynomial witnesses for each atomic level.",
-    "key_equation_ascii": "deg(p) = N, p(0) != 0, kappa^2 > a^2 => exists Re",
+    "physical_picture": "A formula for energy levels says little if no state has those energies. This page writes down the four electron states, so the formula speaks about something that exists.",
+    "paper_vs_kernel_trap": "A theorem of the form \"if a solution exists, its energy is E\" is true even when there is no solution. The states built here close that gap for four levels.",
+    "key_equation_ascii": "for N = 0, 1, 4, 5: there are p, q with p(0) != 0 solving the radial Dirac equations",
     "glossary_anchors": [
       "gate0-anti-goodhart"
-    ]
+    ],
+    "try_it": "The solutions start like r to the power g - 1 with g = sqrt(1 - a^2) and a = 1/137.036. Then a^2 = 5.33e-5 and g = 0.999973. The power is slightly negative, so the wave has a faint spike at the nucleus."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Subcritical Coulomb coupling",
       "formal_binder": "(hak : a ^ 2 < kappa ^ 2)",
-      "what_breaks_if_dropped": "When a^2 >= kappa^2, Real.sqrt (kappa^2 - a^2) ceases.",
+      "what_breaks_if_dropped": "The square root in the exponent stops being real, and these solutions disappear.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -135,28 +154,29 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "s^-1 (Hz optical transition frequency)",
-    "codata_or_pdg_anchor": "CODATA 2022 alpha, R_inf; Matveev 2013 H",
-    "characteristic_lab_scale": "Atomic hydrogen 1S-2S (243 nm two-photon)",
-    "breakdown_scale": "MHz-to-kHz precision floor where nuclear",
+    "si_dimensions": "Hz",
+    "codata_or_pdg_anchor": "Fine-structure constant, CODATA 2022",
+    "characteristic_lab_scale": "1S-2S at 2.466e15 Hz",
+    "breakdown_scale": "About 1 GHz, where the Lamb shift enters",
     "falsification_protocol": {
-      "observable_inequality": "|nu_2S6P / nu_1S2S - R_Dirac(alpha)|.",
-      "apparatus_class": "Cryogenic atomic hydrogen beam",
-      "refuting_outcome": "High-precision 2S-6P vs 1S-2S ratio excluding",
-      "executable_check_ref": "PhysProof.hrecoil_w6_radial_exclusion_and_fittability_matches_derived"
+      "observable_inequality": "nu(2S-6P)/nu(1S-2S) = ratio from the Dirac formula",
+      "apparatus_class": "Laser spectroscopy of a cold hydrogen beam",
+      "refuting_outcome": "The measured ratio, which already rules out the plain formula at 1.06 GHz",
+      "executable_check_ref": "PhysProof.hydrogen2026_excludes_dirac_scale"
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.CoulombDirac.hydrogen_four_levels_exist",
-    "informal_claim": "For every subcritical coupling 0 < a < 1, explicit.",
+    "informal_claim": "For every coupling between 0 and 1 the four levels have nonzero polynomial solutions.",
     "key_tactic_idioms": [
-      "have",
-      "simp"
+      "explicit polynomials",
+      "compare coefficients"
     ],
-    "anti_goodhart_lesson": "Never rely solely on conditional quantization.",
+    "anti_goodhart_lesson": "Show that the objects exist before proving facts about them.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Generalize finiteLaguerre from SupportedRadialDegree to all N by induction."
+  "open_next_step": "Build the solutions for every level by induction.",
+  "history": "Dirac published his equation in 1928, and Darwin and Gordon solved it for hydrogen in the same year."
 }

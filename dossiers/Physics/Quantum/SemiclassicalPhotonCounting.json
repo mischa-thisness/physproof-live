@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes semiclassical photodetection via finite nonnegative-rate.",
-    "formal_envelope": "Establishes infinite-series HasSum normalization, first.",
-    "proof_engine": "Exponential power-series HasSum identities, finite."
+    "plain_thesis": "If light is a wave whose brightness may vary, clicks come at random or in bunches. The number g2 is then at least 1. A lower value proves single photons.",
+    "formal_envelope": "Any finite mixture of brightness values, with random independent clicks at each value.",
+    "proof_engine": "The averages are infinite sums that are shown to converge, and g2 is 1 plus a variance over a square."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -23,41 +23,41 @@
     "adversarial_guards": [
       "PhysProof.Quantum.SemiclassicalPhotonCounting.threshold_response_counterexample"
     ],
-    "audit_notes": "Pure kernel infinite-series proof verified."
+    "audit_notes": "Kernel-checked with no custom axioms and no gaps."
   },
   "literature": {
     "bib_keys": [
       "GlimmJaffe1987",
       "PhysProof2026",
-      "CODATA2022"
+      "Somaschi2016"
     ],
     "lineage": {
       "origin": {
         "bib_key": "GlimmJaffe1987",
-        "ref": "Poisson measure moment",
-        "role": "Infinite-series exponential moment summation"
+        "ref": "Quantum Physics",
+        "role": "Moments of Poisson laws."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "Classical coherent vs multi-photon Fock statistics",
-        "role": "Semiclassical g^(2)(0) >= 1 boundary benchmark"
+        "ref": "PhysProof",
+        "role": "The limit g2 >= 1 for light of varying brightness."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces continuous Glauber intensity-measure integrals.",
+    "hypothesis_delta": "A finite mixture stands in for a general random brightness.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Derives Poisson factorial moments from.",
-      "physlib_physlean": "Not covered in PhysLean.",
-      "coq_rocq": "Absent from Coq quantum optics.",
-      "isabelle_afp": "AFP has Poisson PMFs without.",
-      "other_lean": "Foundation of PhysProof E3 single-photon."
+      "mathlib4": "Mathlib supplies the general tools, and we know of no matching result there.",
+      "physlib_physlean": "No matching result known to us.",
+      "coq_rocq": "No matching result known to us.",
+      "isabelle_afp": "No matching result known to us.",
+      "other_lean": "No matching result known to us."
     }
   },
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Zero-delay normalized second-order factorial.",
+    "observable": "How often two photons come together, compared with random clicks (g2).",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.AntibunchingSourceTest",
@@ -105,27 +105,29 @@
     "corpus_validation_links": [],
     "benchmarks": [
       {
-        "experiment": "Somaschi 2016 QD3 zero-delay photon correlation",
-        "bib_key": "CODATA2022",
+        "experiment": "A quantum dot as a source of single photons",
+        "bib_key": "Somaschi2016",
         "citation_key": "doi:10.1038/nphoton.2016.23",
         "year": 2016,
-        "method_apparatus": "Somaschi et al., Nature Photonics 10, 340 (2016), Fig. 3",
-        "measured_value": "7/2500",
+        "method_apparatus": "A dot in a tiny pillar at 4 K, excited by laser pulses.",
+        "measured_value": "0.0028",
         "error_budget": {
-          "stat_1sigma": "combined_only (3/2500)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
+          "stat_1sigma": "0.0012",
+          "sys_1sigma": "included in the error quoted",
+          "theory_or_model_err": "none"
         },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
-        "falsifies_rivals": [],
+        "agreement_sigma": "Far below 1, the least that classical light allows",
+        "falsifies_rivals": [
+          "Light of varying brightness, counted at random"
+        ],
         "indirect_downstream": false,
         "in_physproof_omnibus": true
       }
     ],
     "regime_and_breakdown": {
-      "validity_envelope": "Number-resolving or low-flux photodetection driven.",
+      "validity_envelope": "Steady or varying classical light with weak or number-counting detectors.",
       "where_idealization_breaks": [
-        "Quantum Fock emitters with negative."
+        "Single atoms and dots, which are the point of the test."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -139,18 +141,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Classical intensity fluctuations yield super-Poissonian photon counts with one_le_factorialG2 above the steady-laser shot-noise floor.",
-    "paper_vs_kernel_trap": "Textbooks differentiate generating functions formally, whereas poissonWeight_first_hasSum and countWeight_hasSum justify termwise moments.",
-    "key_equation_ascii": "Var(N) = <I> + Var(I) ==> g2(0) = <N(N-1)> / <N>^",
+    "physical_picture": "Rain falls evenly or in showers, and drops never avoid each other. If drops arrived strictly one by one, you would suspect a dripping tap. A single atom is such a tap for light.",
+    "paper_vs_kernel_trap": "A detector that only says \"something came\" gives a different number. The page shows an example where that looks like single photons.",
+    "key_equation_ascii": "g2 = <I^2>/<I>^2 >= 1",
     "glossary_anchors": [
       "assert-pure-kernel"
-    ]
+    ],
+    "try_it": "Let the brightness be 0 or 2 with equal chance. The mean is 1 and the mean square is 2, so g2 = 2: clicks come in bunches. Steady light gives exactly 1."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Nonnegative classical intensity rate",
       "formal_binder": "(hr : 0 ≤ rate)",
-      "what_breaks_if_dropped": "Allowing negative rate values makes odd-count.",
+      "what_breaks_if_dropped": "A negative brightness would give negative probabilities.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -165,28 +168,29 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless normalized factorial count)",
-    "codata_or_pdg_anchor": "Exact semiclassical Cauchy-Schwarz floor",
-    "characteristic_lab_scale": "4 K InGaAs micropillar quantum-dot emission",
-    "breakdown_scale": "High-flux binary click saturation",
+    "si_dimensions": "1",
+    "codata_or_pdg_anchor": "None, the limit is a pure number",
+    "characteristic_lab_scale": "A quantum dot at 4 K",
+    "breakdown_scale": "Bright light, where detectors miss counts",
     "falsification_protocol": {
-      "observable_inequality": "factorialG2(m) = 1 + rateVariance(m).",
-      "apparatus_class": "Low-flux or number-resolving Hanbury",
-      "refuting_outcome": "Measured g^(2)(0) = 7/2500 << 1 refutes all",
+      "observable_inequality": "g2 >= 1",
+      "apparatus_class": "A beam splitter with two single-photon detectors",
+      "refuting_outcome": "g2 below 1, which rules out classical light",
       "executable_check_ref": "PhysProof.antibunch_src_w28_six_photon_fock_step_and_two_step_fock_law_matches_derived"
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PoissonMixture.one_le_factorialG2",
-    "informal_claim": "Every finite probability mixture of nonnegative-rate.",
+    "informal_claim": "A mixture of Poisson counts with positive mean has g2 at least 1.",
     "key_tactic_idioms": [
-      "rw",
-      "have"
+      "exponential series",
+      "variance is never negative"
     ],
-    "anti_goodhart_lesson": "Defining factorialG2 from infinite count weights.",
+    "anti_goodhart_lesson": "Prove that the infinite sums converge before using them.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend finite PoissonMixture sums."
+  "open_next_step": "Allow any random brightness beyond finite mixtures.",
+  "history": "Hanbury Brown and Twiss compared two detectors in 1956. Kimble, Dagenais and Mandel saw photons arrive one by one in 1977."
 }

@@ -12,50 +12,51 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "This module derives the Sommerfeld-Dirac relativistic energy formula.",
-    "formal_envelope": "The formalization covers algebraic polynomial quantization.",
-    "proof_engine": "Extracts top-degree and degree-zero polynomial."
+    "plain_thesis": "If the radial Dirac equations for hydrogen have a polynomial solution of degree N, its energy must be the value given by the Sommerfeld-Dirac formula.",
+    "formal_envelope": "A pair of polynomials that solves the two radial equations for a point nucleus of infinite mass.",
+    "proof_engine": "Comparing the lowest and the highest powers in the two equations leaves one possible energy."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel verified (0 sorry, 0 custom axioms)."
+    "audit_notes": "Kernel-checked with no custom axioms and no gaps."
   },
   "literature": {
     "bib_keys": [
-      "GlimmJaffe1987",
+      "Kato1976",
       "PhysProof2026",
-      "CODATA2022"
+      "Matveev2013",
+      "Maisenbacher2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "GlimmJaffe1987",
-        "ref": "Relativistic and atomi",
-        "role": "Quantum bound-state differential-equation quantization."
+        "bib_key": "Kato1976",
+        "ref": "Perturbation theory for linear operators",
+        "role": "Bound states of an electron near a nucleus."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PhysProof.Physics.Quantum.CoulombDiracQuantization",
-        "role": "Direct Lean 4 derivation of Dirac-Coulomb energy from RadialPolynomialSystem"
+        "ref": "PhysProof",
+        "role": "The energy condition derived here from the radial equations."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Rather than proving series termination from L2.",
+    "hypothesis_delta": "That the solution is a polynomial is an assumption here. It is usually derived from the wave function being finite in size.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Provides Polynomial derivative and Real.sqrt.",
-      "physlib_physlean": "Lorentz/Dirac spinor algebra exists; lacks.",
-      "coq_rocq": "No Dirac-Coulomb radial quantization proof.",
-      "isabelle_afp": "No relativistic hydrogen Sommerfeld-Dirac spectrum.",
-      "other_lean": "Upstream foundation for Hydrogen2026Test and."
+      "mathlib4": "Mathlib supplies the general tools, and we know of no matching result there.",
+      "physlib_physlean": "No matching result known to us.",
+      "coq_rocq": "No matching result known to us.",
+      "isabelle_afp": "No matching result known to us.",
+      "other_lean": "No matching result known to us."
     }
   },
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Dimensionless relativistic Dirac-Coulomb.",
+    "observable": "Two hydrogen line frequencies, compared with one free scale.",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test",
@@ -103,27 +104,44 @@
     "corpus_validation_links": [],
     "benchmarks": [
       {
-        "experiment": "Hydrogen 1S-2S transition (Matveev 2013)",
-        "bib_key": "CODATA2022",
+        "experiment": "Hydrogen 1S-2S line",
+        "bib_key": "Matveev2013",
         "citation_key": "doi:10.1103/physrevlett.110.230801",
         "year": 2013,
-        "method_apparatus": "Matveev et al., Phys. Rev. Lett. 110, 230801 (2013)",
-        "measured_value": "2466061413187018",
+        "method_apparatus": "Two ultraviolet photons on a cold hydrogen beam, against a cesium clock.",
+        "measured_value": "2466061413187018 Hz",
         "error_budget": {
-          "stat_1sigma": "combined_only (11)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
+          "stat_1sigma": "11 Hz",
+          "sys_1sigma": "included in the error quoted",
+          "theory_or_model_err": "none"
         },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "agreement_sigma": "Used to set the one free scale",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      },
+      {
+        "experiment": "Hydrogen 2S-6P line",
+        "bib_key": "Maisenbacher2026",
+        "citation_key": "doi:10.1038/s41586-026-10124-3",
+        "year": 2026,
+        "method_apparatus": "A laser across a cold hydrogen beam, averaged over the two 6P levels.",
+        "measured_value": "730690248610790 Hz",
+        "error_budget": {
+          "stat_1sigma": "480 Hz",
+          "sys_1sigma": "included in the error quoted",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "Rules out the plain formula, which misses by about 1.06 GHz",
         "falsifies_rivals": [],
         "indirect_downstream": false,
         "in_physproof_omnibus": true
       }
     ],
     "regime_and_breakdown": {
-      "validity_envelope": "Stationary infinite-mass point-nucleus Dirac.",
+      "validity_envelope": "One electron and a heavy point nucleus.",
       "where_idealization_breaks": [
-        "2S_1/2 - 2P_1/2 Lamb shift (~1.058 GHz)."
+        "The Lamb shift moves 2S by about 1 GHz against 2P."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -137,18 +155,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Terminating radial polynomial solutions of a relativistic electron in a Coulomb field lock the bound-state energy to discrete quantum numbers.",
-    "paper_vs_kernel_trap": "Because energy_neg_k shows energy depends only on kappa squared, polynomial quantization alone cannot separate opposite-parity spin-orbit partners.",
-    "key_equation_ascii": "E(a,N,k) = (N + sqrt(k^2 - a^2)) / sqrt((N + sqrt))",
+    "physical_picture": "A guitar string only rings at notes that fit its length. An electron near a nucleus only settles at energies where its wave ends properly. The formula lists those energies, with relativity included.",
+    "paper_vs_kernel_trap": "The formula depends on the square of the angular number, so it gives the 2S and 2P levels with equal spin the same energy. Real hydrogen separates them by about 1 GHz.",
+    "key_equation_ascii": "E = d / sqrt(d^2 + a^2),  d = N + sqrt(k^2 - a^2)",
     "glossary_anchors": [
       "empirical-omnibus"
-    ]
+    ],
+    "try_it": "For the ground state N = 0 and k = 1, so E = sqrt(1 - a^2) = 0.99997337 with a = 1/137.036. The missing part 2.6626e-5 times 510999 eV gives 13.606 eV, the binding energy of hydrogen."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Nonzero leading radial polynomial coefficient",
       "formal_binder": "(hlead : p.coeff N ≠ 0)",
-      "what_breaks_if_dropped": "Without p.coeff N != 0, the trivial pair p.",
+      "what_breaks_if_dropped": "The zero solution then solves the equations at every energy, so no energy is singled out.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -163,28 +182,29 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (rest-mass-normalized energy E / m_e c^2)",
-    "codata_or_pdg_anchor": "CODATA 2022 alpha^-1 = 137.035999177(21); H",
-    "characteristic_lab_scale": "Hydrogen gross transitions (~0.73-2.47 PHz)",
-    "breakdown_scale": "~1 GHz Lamb shift (lifts j-degeneracy)",
+    "si_dimensions": "1 (energy over the rest energy)",
+    "codata_or_pdg_anchor": "Fine-structure constant, CODATA 2022",
+    "characteristic_lab_scale": "1S-2S at 2.466e15 Hz",
+    "breakdown_scale": "About 1 GHz, where the Lamb shift enters",
     "falsification_protocol": {
-      "observable_inequality": "energy a N (-k) = energy a N k and E(a,N,k).",
-      "apparatus_class": "Frequency-comb UV/optical hydrogen laser",
-      "refuting_outcome": "Sub-kHz 1S-2S and 2S-6P measurements refuting",
-      "executable_check_ref": "PhysProof.hydrogen_dirac_first_transition_fittable"
+      "observable_inequality": "nu(2S-6P)/nu(1S-2S) = ratio from the Dirac formula",
+      "apparatus_class": "Laser spectroscopy of a cold hydrogen beam",
+      "refuting_outcome": "The measured ratio, which already rules out the plain formula at 1.06 GHz",
+      "executable_check_ref": "PhysProof.hydrogen2026_excludes_dirac_scale"
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.CoulombDirac.polynomial_energy",
-    "informal_claim": "Any degree-N RadialPolynomialSystem solution.",
+    "informal_claim": "A polynomial solution of degree N of the radial equations has exactly the Sommerfeld-Dirac energy.",
     "key_tactic_idioms": [
-      "have",
-      "simp"
+      "compare top coefficients",
+      "positivity of the square root"
     ],
-    "anti_goodhart_lesson": "Linear homogeneous eigenvalue systems always admit.",
+    "anti_goodhart_lesson": "A formula fitted to one line with a free scale has not been tested yet. The second line is the test.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove L2 decay forces Dirac series termination."
+  "open_next_step": "Prove that a finite wave function forces a polynomial solution.",
+  "history": "Sommerfeld found the formula in 1916 with orbits. Dirac, Darwin and Gordon got it from a wave equation in 1928. Lamb and Retherford measured the 2S-2P gap in 1947."
 }

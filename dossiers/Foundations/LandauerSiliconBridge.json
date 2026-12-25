@@ -27,7 +27,8 @@
     "bib_keys": [
       "Landauer1961",
       "ReebWolf2014",
-      "PhysProof2026"
+      "PhysProof2026",
+      "Jun2014"
     ],
     "lineage": {
       "origin": {
@@ -55,7 +56,7 @@
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Empirical observable linked.",
+    "observable": "Heat released when one bit is erased, in units of k_B T ln 2.",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.SiliconThermoEmpiricalLadderTest",
@@ -66,7 +67,25 @@
       }
     ],
     "corpus_validation_links": [],
-    "benchmarks": [],
+    "benchmarks": [
+      {
+        "experiment": "Erasure in a feedback trap",
+        "bib_key": "Jun2014",
+        "citation_key": "doi:10.1103/physrevlett.113.190601",
+        "year": 2014,
+        "method_apparatus": "A micron-size bead steered by feedback, with slow and complete erasure.",
+        "measured_value": "1.024",
+        "error_budget": {
+          "stat_1sigma": "0.043",
+          "sys_1sigma": "included in the error quoted",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "0.6 errors above the limit of 1. Tests the limit for one bit and says nothing about a chip",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
     "regime_and_breakdown": {
       "validity_envelope": "A 64-bit register, wiped by overwriting with zeros.",
       "where_idealization_breaks": [

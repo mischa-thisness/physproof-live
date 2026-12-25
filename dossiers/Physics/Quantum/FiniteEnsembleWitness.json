@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Constructs finite convex density-matrix mixtures, binary.",
-    "formal_envelope": "Covers finite-dimensional unit Euclidean kets, rank-one.",
-    "proof_engine": "Uses HermitianMat trace linearity, vecMulVec."
+    "plain_thesis": "The fidelity of a mixed state with a target is the chance of a yes in one explicit measurement, and for a mixture it is the average over its parts.",
+    "formal_envelope": "Finite-dimensional states, mixtures with finitely many parts, and a target given by a unit vector.",
+    "proof_engine": "The chance is a trace, and a trace of a sum is the sum of the traces."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel E3-bridged module verified."
+    "audit_notes": "Kernel-checked with no custom axioms and no gaps."
   },
   "literature": {
     "bib_keys": [
@@ -32,30 +32,30 @@
     "lineage": {
       "origin": {
         "bib_key": "Zurek2009",
-        "ref": "Nat. Phys. 5, 181 (200)",
-        "role": "Motivates pointer-environment branching states certified."
+        "ref": "Nat. Phys. 5, 181",
+        "role": "States that branch from a system into its environment."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PhysProof Quantum.FiniteEnsembleWitness",
-        "role": "Formalizes finite density mixtures, targetPOVM acceptance, and Hermitian witness expectations"
+        "ref": "PhysProof",
+        "role": "Mixtures and the fidelity measurement as explicit matrices."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Models mixed ensembles over explicit finite index types.",
+    "hypothesis_delta": "The page connects a formula for vectors with the measurement on real, noisy states.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Provides vecMulVec and matrix trace.",
-      "physlib_physlean": "No mixed-state target-projector POVM or.",
-      "coq_rocq": "Density matrices exist in CoqQ.",
-      "isabelle_afp": "Projective measurements formalized; lacks cut-ensemble.",
-      "other_lean": "Connects TauCeti MState and POVM."
+      "mathlib4": "Mathlib supplies the general tools, and we know of no matching result there.",
+      "physlib_physlean": "No matching result known to us.",
+      "coq_rocq": "No matching result known to us.",
+      "isabelle_afp": "No matching result known to us.",
+      "other_lean": "No matching result known to us."
     }
   },
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Binary target-projector POVM acceptance fidelity.",
+    "observable": "Fidelity of a six-photon state with its target.",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.QDRepeatedWitnessBridge",
@@ -103,27 +103,27 @@
     "corpus_validation_links": [],
     "benchmarks": [
       {
-        "experiment": "Photonic quantum Darwinism branching state, setting θ→B",
+        "experiment": "Six-photon model of a shared record, setting B",
         "bib_key": "Chen2019",
         "citation_key": "doi:10.1016/j.scib.2019.03.032",
         "year": 2019,
-        "method_apparatus": "Chen et al., Science Bulletin 64, 580-585 (2019)",
-        "measured_value": "703/1000",
+        "method_apparatus": "Six photons whose polarizations and paths act as one system and its environment.",
+        "measured_value": "0.703",
         "error_budget": {
-          "stat_1sigma": "combined_only (1/250)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
+          "stat_1sigma": "0.004",
+          "sys_1sigma": "included in the error quoted",
+          "theory_or_model_err": "none"
         },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "agreement_sigma": "Reproduced by mixing explicit unentangled states, so this value alone does not prove entanglement",
         "falsifies_rivals": [],
         "indirect_downstream": false,
         "in_physproof_omnibus": true
       }
     ],
     "regime_and_breakdown": {
-      "validity_envelope": "Coincidence-gated multi-photon polarization.",
+      "validity_envelope": "Runs in which all six photons are detected.",
       "where_idealization_breaks": [
-        "Unbalanced detector efficiencies skew raw click."
+        "Detectors with different efficiencies distort the raw counts."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -137,18 +137,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Projecting a mixed multi-qubit density operator onto a branching target ket defines a linear acceptance probability for biseparable ensembles.",
-    "paper_vs_kernel_trap": "Informal arguments equate kets, projectors, and POVM effects, whereas targetPOVM and rankOne_trace separate their matrix representations explicitly.",
-    "key_equation_ascii": "acceptance(v, sum_j p_j * rho_j) = sum_j p_j * Tr",
+    "physical_picture": "A bag holds coins of different makes. The chance of heads for a random draw is the average over the coins. Quantum mixtures obey the same rule, so limits for each part carry over to the bag.",
+    "paper_vs_kernel_trap": "Vectors, projectors and measurements are three different objects. Papers use one symbol for all three, and here they are kept apart.",
+    "key_equation_ascii": "F(sum p_j rho_j) = sum p_j F(rho_j)",
     "glossary_anchors": [
       "quantum-darwinism"
-    ]
+    ],
+    "try_it": "Mix 80 % of a perfect six-photon state with 20 % pure noise. Noise matches the target with chance 1/64. So the fidelity is 0.8 + 0.2/64 = 0.803."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Unit norm of target projector ket",
       "formal_binder": "(hv : ‖v‖ = 1)",
-      "what_breaks_if_dropped": "Without unit norm ||v|| = 1, ket normalization fails.",
+      "what_breaks_if_dropped": "The target would no longer give probabilities between 0 and 1.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -163,28 +164,29 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless acceptance probability)",
-    "codata_or_pdg_anchor": "CODATA 2022 h = 6.62607015e-34 J s and c.",
-    "characteristic_lab_scale": "6-photon branching interferometer",
-    "breakdown_scale": "SPDC pair rate > 0.05 per pulse or dark",
+    "si_dimensions": "1",
+    "codata_or_pdg_anchor": "None, the quantity is a pure number",
+    "characteristic_lab_scale": "Six photons",
+    "breakdown_scale": "Too many extra photon pairs or dark counts",
     "falsification_protocol": {
-      "observable_inequality": "acceptance(v, rho_bisep) <= 1/2 (equivalently)",
-      "apparatus_class": "6-photon SPDC polarization branching",
-      "refuting_outcome": "Certified biseparable mixture achieving",
+      "observable_inequality": "F <= 1/2 for a GHZ target without entanglement of all six",
+      "apparatus_class": "Six photons in a controlled network",
+      "refuting_outcome": "A state without full entanglement above 1/2",
       "executable_check_ref": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w34_bound_ideal_matches_derived"
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.FiniteEnsembleWitness.acceptance_mixture",
-    "informal_claim": "Proves that target-projector POVM acceptance probability.",
+    "informal_claim": "The acceptance probability of a mixture is the weighted average of the acceptance probabilities.",
     "key_tactic_idioms": [
-      "simp",
-      "rw"
+      "the trace is linear",
+      "outer product of a vector"
     ],
-    "anti_goodhart_lesson": "Derive acceptance bounds in [0,1] from genuine.",
+    "anti_goodhart_lesson": "A bound for pure states needs this step before it applies to an experiment.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Apply Caratheodory's theorem to lift."
+  "open_next_step": "Include detectors with different efficiencies.",
+  "history": "Von Neumann introduced mixed states of this kind in 1927."
 }

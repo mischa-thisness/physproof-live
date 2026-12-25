@@ -12,49 +12,51 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes CODATA 2022 Eq. 30 recoil energy terms.",
-    "formal_envelope": "Covers exact real algebraic identities.",
-    "proof_engine": "Symbolic field simplification, ring identities."
+    "plain_thesis": "A hydrogen nucleus is not infinitely heavy. This page works out how its motion shifts the 1S-2S and 2S-6P lines, and which shifts cancel in their ratio.",
+    "formal_envelope": "Exact algebra on the published energy terms for two masses, with the Dirac energy from the companion page.",
+    "proof_engine": "The terms are put over a common denominator, and the averaged 6P shift is zero."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel verified (0 sorry, 0 custom axioms)."
+    "audit_notes": "Kernel-checked with no custom axioms and no gaps."
   },
   "literature": {
     "bib_keys": [
       "CODATA2022",
-      "PhysProof2026"
+      "PhysProof2026",
+      "Matveev2013",
+      "Maisenbacher2026"
     ],
     "lineage": {
       "origin": {
         "bib_key": "CODATA2022",
-        "ref": "Eq. (30) displayed rel",
-        "role": "Authoritative metrological formula for two-body."
+        "ref": "Rev. Mod. Phys. 97, 025002, Eq. 30",
+        "role": "The energy terms for an electron and a moving proton."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PhysProof.Physics.Quantum.CoulombFiniteMass",
-        "role": "Direct Lean 4 formalization of displayedEnergy, angular_centroid_cancels, and transitionRatio"
+        "ref": "PhysProof",
+        "role": "What follows from those terms for two hydrogen lines."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Defines CODATA 2022 Eq. 30 as explicit displayedEnergy formulas.",
+    "hypothesis_delta": "The energy terms are taken from the CODATA review. They are not derived here from a theory of two particles.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Provides real field_simp and ring.",
-      "physlib_physlean": "No CODATA 2022 Eq.",
-      "coq_rocq": "No relativistic atomic recoil spectroscopy.",
-      "isabelle_afp": "No hydrogen fine-structure recoil ratio.",
-      "other_lean": "Powers PhysProof HydrogenRecoilTest against 2013/2026."
+      "mathlib4": "Mathlib supplies the general tools, and we know of no matching result there.",
+      "physlib_physlean": "No matching result known to us.",
+      "coq_rocq": "No matching result known to us.",
+      "isabelle_afp": "No matching result known to us.",
+      "other_lean": "No matching result known to us."
     }
   },
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Dimensionless frequency ratio nu(2S-6P_centroid).",
+    "observable": "Ratio of the 2S-6P and 1S-2S line frequencies.",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.ParticlePhysics.HydrogenRecoilTest",
@@ -65,11 +67,46 @@
       }
     ],
     "corpus_validation_links": [],
-    "benchmarks": [],
+    "benchmarks": [
+      {
+        "experiment": "Hydrogen 1S-2S line",
+        "bib_key": "Matveev2013",
+        "citation_key": "doi:10.1103/physrevlett.110.230801",
+        "year": 2013,
+        "method_apparatus": "Two ultraviolet photons on a cold hydrogen beam, against a cesium clock.",
+        "measured_value": "2466061413187018 Hz",
+        "error_budget": {
+          "stat_1sigma": "11 Hz",
+          "sys_1sigma": "included in the error quoted",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "Used to set the one free scale",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      },
+      {
+        "experiment": "Hydrogen 2S-6P line",
+        "bib_key": "Maisenbacher2026",
+        "citation_key": "doi:10.1038/s41586-026-10124-3",
+        "year": 2026,
+        "method_apparatus": "A laser across a cold hydrogen beam, averaged over the two 6P levels.",
+        "measured_value": "730690248610790 Hz",
+        "error_budget": {
+          "stat_1sigma": "480 Hz",
+          "sys_1sigma": "included in the error quoted",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "Rules out these terms alone, which miss by about 1.07 GHz",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
     "regime_and_breakdown": {
-      "validity_envelope": "Two-body electron-proton bound states with 0 < alpha.",
+      "validity_envelope": "An electron and a point proton, without the effects of the quantized field.",
       "where_idealization_breaks": [
-        "One- and two-loop QED self-energy and vacuum."
+        "The Lamb shift, about 1 GHz, is left out."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -83,18 +120,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Finite proton recoil introduces reducedMass scaling and quadratic relativistic shifts into the displayed hydrogen transition energies.",
-    "paper_vs_kernel_trap": "Leading reduced-mass factors cancel in transitionRatio, whereas quadratic recoil terms leave residual shifts captured by ratio_shift_identity.",
-    "key_equation_ascii": "(Delta_ang(6P_1/2) + 2*Delta_ang(6P_3/2))/3 = 0;",
+    "physical_picture": "On a see-saw with an elephant, the elephant moves a little too. The proton is 1836 times heavier than the electron, so it moves 1836 times less. Lasers easily detect this finite mass in the transition frequencies.",
+    "paper_vs_kernel_trap": "Most of the mass effect divides out in the ratio of two lines, so a good ratio says little about it. Only a small quadratic part is left.",
+    "key_equation_ascii": "(shift(6P1/2) + 2*shift(6P3/2))/3 = 0",
     "glossary_anchors": [
       "empirical-omnibus"
-    ]
+    ],
+    "try_it": "The binding energy scales by 1/(1 + 1/1836.15) = 0.999456. For 13.6057 eV that is 0.0074 eV less. Heavy hydrogen has twice the nuclear mass, so there the change is half as large."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Nonzero recoiled 1S-2S denominator",
       "formal_binder": "(hd : b1 + y * b1 ^ 2 - (b2 + y * b2 ^ 2) ≠ 0)",
-      "what_breaks_if_dropped": "When b1 + y*b1^2 equals b2 + y*b2^2.",
+      "what_breaks_if_dropped": "The ratio would divide by zero.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -109,28 +147,29 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless frequency ratio, mass ratio)",
-    "codata_or_pdg_anchor": "CODATA 2022 Eq. 30, m_p/m_e.",
-    "characteristic_lab_scale": "Leading reduced-mass scaling ~5.45e-4 plus",
-    "breakdown_scale": "MHz-to-kHz radiative QED and nuclear-size",
+    "si_dimensions": "1 (ratio of frequencies)",
+    "codata_or_pdg_anchor": "Mass ratio and fine-structure constant, CODATA 2022",
+    "characteristic_lab_scale": "1S-2S at 2.466e15 Hz",
+    "breakdown_scale": "About 1 GHz, where the Lamb shift enters",
     "falsification_protocol": {
-      "observable_inequality": "|nu_2S6P / nu_1S2S - transitionRatio(alpha^2)",
-      "apparatus_class": "Phase-coherent frequency-comb 1S-2S two-photon",
-      "refuting_outcome": "Observed 2S-6P centroid to 1S-2S ratio",
+      "observable_inequality": "nu(2S-6P)/nu(1S-2S) = transitionRatio",
+      "apparatus_class": "Laser spectroscopy of a cold hydrogen beam",
+      "refuting_outcome": "The measured ratio, which already rules out these terms alone at 1.07 GHz",
       "executable_check_ref": "PhysProof.hrecoil_w9_central_calibrated_prediction_and_exclusion_matches_derived"
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.CoulombFiniteMass.angular_centroid_cancels",
-    "informal_claim": "The 1:2 multiplicity-weighted centroid of the hydrogen.",
+    "informal_claim": "Averaged with weights 1 and 2, the angular mass shifts of the two 6P levels cancel.",
     "key_tactic_idioms": [
-      "rw",
-      "ring"
+      "clear denominators",
+      "ring arithmetic"
     ],
-    "anti_goodhart_lesson": "Do not conflate CODATA displayed algebraic recoil.",
+    "anti_goodhart_lesson": "Do not call this a full theory of hydrogen, since the field corrections are missing.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Add leading one-loop radiative Bethe-logarithm."
+  "open_next_step": "Add the leading Lamb shift term.",
+  "history": "Urey found heavy hydrogen in 1931 from exactly this kind of small line shift."
 }

@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Characterizes exact three-fragment fixed-pointer Spectrum Broadcast.",
-    "formal_envelope": "Proves diagonal_sbs_iff and conditionalCorrelation_zero_iff on finite cq states.",
-    "proof_engine": "Support-guarded Gibbs inequality, cross-entropy."
+    "plain_thesis": "For states without coherence, three pieces hold perfect shared records exactly when their records never overlap and the pieces are independent once the pointer value is known.",
+    "formal_envelope": "Finite probability tables for a pointer and three environment pieces.",
+    "proof_engine": "The total correlation is a relative entropy, and that is zero for a product of the separate tables and for nothing else."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -23,40 +23,41 @@
     "adversarial_guards": [
       "PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.parity_not_sbs"
     ],
-    "audit_notes": "CC0-1.0, 0 sorrys, pure-kernel (3 standard axioms)."
+    "audit_notes": "Kernel-checked with no custom axioms and no gaps."
   },
   "literature": {
     "bib_keys": [
+      "HorodeckiKorbiczHorodecki2015",
       "LeOlayaCastro2019",
       "Chen2019"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "LeOlayaCastro2019",
-        "ref": "Phys. Rev. Lett. 122, ",
-        "role": "Equivalence of zero conditional correlation."
+        "bib_key": "HorodeckiKorbiczHorodecki2015",
+        "ref": "Phys. Rev. A 91, 032122",
+        "role": "Definition of these broadcast states."
       },
       "direct_formalized_source": {
         "bib_key": "LeOlayaCastro2019",
-        "ref": "Phys. Rev. A 91, 032122 (2015), Def. 1",
-        "role": "Exact FixedPointerSBS3 factorization and orthogonal record structure."
+        "ref": "Phys. Rev. Lett. 122, 010403",
+        "role": "The kind of criterion proved here."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Restricts record orthogonality and three-fragment.",
+    "hypothesis_delta": "Only states without coherence are covered here. The companion page on pointer dephasing covers the general case.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Uses Finset probability sums and.",
-      "physlib_physlean": "No quantum Darwinism empirical benchmarks.",
-      "coq_rocq": "No SBS characterization or photonic.",
-      "isabelle_afp": "No SBS diagonal characterization in.",
-      "other_lean": "First Lean 4 SBS criterion."
+      "mathlib4": "Mathlib supplies the general tools, and we know of no matching result there.",
+      "physlib_physlean": "No matching result known to us.",
+      "coq_rocq": "No matching result known to us.",
+      "isabelle_afp": "No matching result known to us.",
+      "other_lean": "No matching result known to us."
     }
   },
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Pointer-basis relative-entropy coherence.",
+    "observable": "Coherence left between the pointer states, in bits. A perfect shared record has 0.",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.QuantumDarwinismTest",
@@ -67,11 +68,46 @@
       }
     ],
     "corpus_validation_links": [],
-    "benchmarks": [],
+    "benchmarks": [
+      {
+        "experiment": "Coherence left, setting A",
+        "bib_key": "Chen2019",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032",
+        "year": 2019,
+        "method_apparatus": "Six photons whose polarizations and paths act as one system and its environment.",
+        "measured_value": "0.001",
+        "error_budget": {
+          "stat_1sigma": "0.004",
+          "sys_1sigma": "included in the error quoted",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "0.25 errors from 0",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      },
+      {
+        "experiment": "Coherence left, setting B",
+        "bib_key": "Chen2019",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032",
+        "year": 2019,
+        "method_apparatus": "Six photons whose polarizations and paths act as one system and its environment.",
+        "measured_value": "0.020",
+        "error_budget": {
+          "stat_1sigma": "0.006",
+          "sys_1sigma": "included in the error quoted",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "3.3 errors above 0",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
     "regime_and_breakdown": {
-      "validity_envelope": "Finite-dimensional multi-qubit photonic star-network.",
+      "validity_envelope": "States that are diagonal in the pointer basis and in the records.",
       "where_idealization_breaks": [
-        "Partial decoherence angles where residual."
+        "Settings where the pointer states are only partly dephased."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -85,18 +121,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Zero conditionalCorrelation forces three diagonal fragments into independent SBS records.",
-    "paper_vs_kernel_trap": "KL vanishing requires explicit zero-support hypotheses in kl_zero_iff_support.",
-    "key_equation_ascii": "FixedPointerSBS3(p, q) <-> ActiveOrthogonalRecord",
+    "physical_picture": "Three newspapers report the same election. If they agree on the winner and share no other rumour, each one is an independent record. A shared rumour would reveal copying.",
+    "paper_vs_kernel_trap": "It is not enough that every pair of pieces is independent. The parity example here has three pieces that look independent two by two and are still linked.",
+    "key_equation_ascii": "shared record <-> records never overlap  and  T(A:B:C | pointer) = 0",
     "glossary_anchors": [
       "quantum-darwinism"
-    ]
+    ],
+    "try_it": "Take three fair bits whose sum is even. Any two of them are independent. But the third is fixed by the other two, so the total correlation is 3 - 2 = 1 bit."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Support dominance of target distribution p",
       "formal_binder": "(hs : ∀ a, q.prob a = 0 → p.prob a = 0)",
-      "what_breaks_if_dropped": "Without support dominance hs, Lean total division.",
+      "what_breaks_if_dropped": "The logarithm of zero is set to zero in Lean, so a mismatch could go unseen.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.kl_support_essential",
       "witness_module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion"
@@ -111,28 +148,29 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless relative-entropy coherence)",
-    "codata_or_pdg_anchor": "CODATA 2022 exact Planck constant h.",
-    "characteristic_lab_scale": "Near-infrared ~780-808 nm SPDC multi-photon",
-    "breakdown_scale": "Weak system-environment coupling theta <<",
+    "si_dimensions": "1 (bits)",
+    "codata_or_pdg_anchor": "None, the quantity is a pure number",
+    "characteristic_lab_scale": "Up to 1 bit for one qubit",
+    "breakdown_scale": "Weak contact, before the records have formed",
     "falsification_protocol": {
-      "observable_inequality": "|C_exp(rho_S) - 0| <= 2 * sigma_exp (sigma_exp)",
-      "apparatus_class": "Multi-photon linear-optical star-network",
-      "refuting_outcome": "Measured pointer-basis coherence C_exp(rho_S)",
+      "observable_inequality": "gap = 0 for a perfect shared record",
+      "apparatus_class": "Several photons, one as the system and the others as its environment",
+      "refuting_outcome": "A clear gap where a perfect record is claimed",
       "executable_check_ref": "PhysProof.sbs_dephasingGap_mem_qdPhotonicPointerCoherenceA"
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "diagonal_sbs_iff",
-    "informal_claim": "Proves that a finite diagonal classical-quantum state.",
+    "informal_claim": "A finite state without coherence is a perfect shared record exactly when the records are distinct and the conditional total correlation is zero.",
     "key_tactic_idioms": [
-      "simp",
-      "have"
+      "block-diagonal matrices",
+      "relative entropy is never negative"
     ],
-    "anti_goodhart_lesson": "Orthogonality over zero-weight pointer branches.",
+    "anti_goodhart_lesson": "Checking pairs is weaker than checking all three at once.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend FixedPointerSBS3 empirical validation."
+  "open_next_step": "Bound how far a state is from a perfect record when the correlation is small.",
+  "history": "Broadcast states were defined in 2015 by Horodecki, Korbicz and Horodecki. Le and Olaya-Castro linked them to vanishing correlations in 2019."
 }

@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes the finite-ensemble ratio-of-means Sorkin.",
-    "formal_envelope": "Convex Fintype probability ensembles.",
-    "proof_engine": "Finite-sum covariance decomposition."
+    "plain_thesis": "Averaging first and dividing later gives a different number than dividing first and averaging later. This page finds the exact difference for three-path experiments.",
+    "formal_envelope": "Finitely many measurement cycles with weights, each with a contrast and a positive scale.",
+    "proof_engine": "The difference between the two averages is a covariance divided by the mean scale."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -23,41 +23,40 @@
     "adversarial_guards": [
       "PhysProof.Quantum.SorkinEnsembleEstimator.averaging_order_counterexample"
     ],
-    "audit_notes": "Pure-kernel finite-ensemble algebra."
+    "audit_notes": "Kernel-checked with no custom axioms and no gaps."
   },
   "literature": {
     "bib_keys": [
-      "Masanes2011DerivationQM",
-      "PhysProof2026",
-      "CODATA2022"
+      "Sinha2010",
+      "Kauten2017"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Masanes2011DerivationQM",
-        "ref": "Sec. 2, multi-slit sec",
-        "role": "Born-rule null hypothesis tested by multi-cycle."
+        "bib_key": "Sinha2010",
+        "ref": "Science 329, 418",
+        "role": "The three-path sum in a real experiment."
       },
       "direct_formalized_source": {
-        "bib_key": "PhysProof2026",
-        "ref": "SorkinEnsembleEstimator & SorkinEnsembleBridge",
-        "role": "Finite ratio-of-means vs mean-of-ratios decomposition matching Kauten et al. Eq. 5"
+        "bib_key": "Kauten2017",
+        "ref": "New J. Phys. 19, 033017, Eq. 5",
+        "role": "The ratio of averages used in the experiment."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces asymptotic stochastic expectation.",
+    "hypothesis_delta": "The page treats a finite list of cycles and makes no statement about random noise.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Uses Finset averages; no Sorkin.",
-      "physlib_physlean": "Absent from PhysLean.",
-      "coq_rocq": "No multi-slit ensemble ratio estimator.",
-      "isabelle_afp": "No Sorkin ratio-of-means bias theorem.",
-      "other_lean": "Unique to PhysProof E3 Sorkin."
+      "mathlib4": "Mathlib supplies the general tools, and we know of no matching result there.",
+      "physlib_physlean": "No matching result known to us.",
+      "coq_rocq": "No matching result known to us.",
+      "isabelle_afp": "No matching result known to us.",
+      "other_lean": "No matching result known to us."
     }
   },
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Ensemble ratio-of-means Sorkin.",
+    "observable": "Interference of three paths compared with that of pairs. The square rule predicts 0.",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.SorkinEnsembleBridge",
@@ -68,11 +67,46 @@
       }
     ],
     "corpus_validation_links": [],
-    "benchmarks": [],
+    "benchmarks": [
+      {
+        "experiment": "Five paths that can each be blocked",
+        "bib_key": "Kauten2017",
+        "citation_key": "doi:10.1088/1367-2630/aa5d98",
+        "year": 2017,
+        "method_apparatus": "Laser light in an interferometer with a shutter in each path.",
+        "measured_value": "0",
+        "error_budget": {
+          "stat_1sigma": "0.000031",
+          "sys_1sigma": "included in the error quoted",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "0 errors from the predicted 0",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      },
+      {
+        "experiment": "Three slits, single photons",
+        "bib_key": "Sinha2010",
+        "citation_key": "doi:10.1126/science.1190545",
+        "year": 2010,
+        "method_apparatus": "Heralded photons sent through three slits with a movable mask.",
+        "measured_value": "0.0064",
+        "error_budget": {
+          "stat_1sigma": "0.0119",
+          "sys_1sigma": "included in the error quoted",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "0.5 errors from the predicted 0",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
     "regime_and_breakdown": {
-      "validity_envelope": "Multi-cycle phase scans with positive mean.",
+      "validity_envelope": "Cycles whose average scale is positive.",
       "where_idealization_breaks": [
-        "Destructive pairwise visibility nulls."
+        "Cycles where the ordinary interference nearly vanishes."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -86,18 +120,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Dividing ensemble-averaged residual by ensemble-averaged scale produces ratioOfMeans, differing from meanOfRatios by scaleCovariance.",
-    "paper_vs_kernel_trap": "Experimental notes equate averaged κ with ratioOfMeans, whereas averaging_order_counterexample proves they diverge across cycles.",
-    "key_equation_ascii": "ratioOfMeans(e) = meanOfRatios(e) + scal",
+    "physical_picture": "Drive half the way at 30 and half at 60, or half the time at each. The average speeds differ. In the same way, two honest averages of the same data can disagree.",
+    "paper_vs_kernel_trap": "Papers may quote either average under the same name. They agree when the scale is constant, or when it does not vary together with the ratio.",
+    "key_equation_ascii": "<r>/<s> = <r/s> + Cov(r/s, s)/<s>",
     "glossary_anchors": [
       "empirical-omnibus"
-    ]
+    ],
+    "try_it": "Take two cycles with contrasts 2 and 0 and scales 4 and 1. Dividing first gives (0.5 + 0)/2 = 0.25. Averaging first gives 1/2.5 = 0.4. The covariance term is 0.375/2.5 = 0.15, the exact gap."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Constant pairwise interference scale",
       "formal_binder": "(hscale : ∀ i, (e.cycle i).pairScale)",
-      "what_breaks_if_dropped": "When pairScale varies across cycles, nonzero.",
+      "what_breaks_if_dropped": "A cycle with scale zero has no ratio, so the average of ratios is undefined.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Quantum.SorkinEnsembleEstimator.averaging_order_counterexample",
       "witness_module": "PhysProof.Physics.Quantum.SorkinEnsembleEstimator"
@@ -112,28 +147,29 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless ratio)",
-    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h.",
-    "characteristic_lab_scale": "10^2 to 10^4 phase cycles at 810 nm",
-    "breakdown_scale": "Mean pairwise visibility scaleMean",
+    "si_dimensions": "1",
+    "codata_or_pdg_anchor": "None, the quantity is a pure number",
+    "characteristic_lab_scale": "kappa known to 3e-5",
+    "breakdown_scale": "Scans where the mean scale is close to 0",
     "falsification_protocol": {
-      "observable_inequality": "|ratioOfMeans| <= 8 * average(eta).",
-      "apparatus_class": "Phase-scanned multi-path optical",
-      "refuting_outcome": "Ensemble |ratioOfMeans| > 8.",
+      "observable_inequality": "kappa = 0",
+      "apparatus_class": "Light sent through several paths, with many phase scans",
+      "refuting_outcome": "A value of kappa clearly away from 0",
       "executable_check_ref": "PhysProof.sorkin_ens_w6_covariance_discrepancy_and_two_draw_exclusion_matches_derived"
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Quantum.SorkinEnsembleEstimator.Ensemble.ratioOfMeans_eq_mean_add_covariance",
-    "informal_claim": "For a finite Sorkin Ensemble with positive scaleMean, ratioOfMeans equals meanOfRatios plus scaleCovariance.",
+    "informal_claim": "The ratio of averages equals the average of ratios plus a covariance over the mean scale.",
     "key_tactic_idioms": [
-      "rw",
-      "have"
+      "weighted sums",
+      "covariance identity"
     ],
-    "anti_goodhart_lesson": "Assuming constant pairwise visibility.",
+    "anti_goodhart_lesson": "State which average was used.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Couple deterministic Fintype averages."
+  "open_next_step": "Add random noise and find the error of each average.",
+  "history": "Kauten and colleagues used the ratio of averages for their five-path limit in 2017."
 }

@@ -12,50 +12,49 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Defines closed-form rational energy sequences for Bohr hydrogen.",
-    "formal_envelope": "Proves nonnegativity, strict monotonicity, unit spacing.",
-    "proof_engine": "Zero-import rational arithmetic discharged via ring."
+    "plain_thesis": "Three textbook energy ladders as exact fractions: hydrogen, a vibrating spring and a particle in a box. The hydrogen ladder is compared with two measured lines.",
+    "formal_envelope": "Energies given by formulas for each whole number n.",
+    "proof_engine": "Exact arithmetic with fractions, with no rounding anywhere."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Mathlib-tactic rational arithmetic (0 sorrys, 0 custom)."
+    "audit_notes": "Kernel-checked. The formulas are the starting point."
   },
   "literature": {
     "bib_keys": [
-      "Kato1976",
-      "PhysProof2026",
-      "CODATA2022"
+      "Kramida2010",
+      "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Kato1976",
-        "ref": "Ch. V, Sec. 5 (Schrodi)",
-        "role": "Analytic operator-theoretic foundation for discrete."
+        "bib_key": "Kramida2010",
+        "ref": "At. Data Nucl. Data Tables 96, 586",
+        "role": "The measured hydrogen lines."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PhysProof.Computable rational spectrum layer",
-        "role": "Computable Q encoding of closed-form hydrogen, oscillator, and box levels"
+        "ref": "PhysProof",
+        "role": "The three ladders of energies as exact fractions."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Encodes pre-solved closed-form rational sequences over N.",
+    "hypothesis_delta": "The formulas are written down. They are not derived here from the Schrodinger equation.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Uses core Lean Q arithmetic.",
-      "physlib_physlean": "PhysLean formalizes oscillator structures over.",
-      "coq_rocq": "Coquelicot and QWIRE emphasize real.",
-      "isabelle_afp": "AFP Sturm-Liouville covers 1D differential.",
-      "other_lean": "Feeds reduced-mass rational validation theorems."
+      "mathlib4": "Mathlib supplies the general tools, and we know of no matching result there.",
+      "physlib_physlean": "No matching result known to us.",
+      "coq_rocq": "No matching result known to us.",
+      "isabelle_afp": "No matching result known to us.",
+      "other_lean": "No matching result known to us."
     }
   },
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Hydrogen principal transition energies.",
+    "observable": "Wavelengths of the first Lyman and Balmer lines of hydrogen.",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.ParticlePhysics.HydrogenSpectrumTest",
@@ -68,27 +67,44 @@
     "corpus_validation_links": [],
     "benchmarks": [
       {
-        "experiment": "Proton mass (CODATA 2022)",
-        "bib_key": "CODATA2022",
-        "citation_key": "doi:10.1103/revmodphys.97.025002",
-        "year": 2025,
-        "method_apparatus": "Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)",
-        "measured_value": "93827208943/100000000",
+        "experiment": "First Lyman line of hydrogen",
+        "bib_key": "Kramida2010",
+        "citation_key": "doi:10.1016/j.adt.2010.05.001",
+        "year": 2010,
+        "method_apparatus": "A critical review of all measured hydrogen lines.",
+        "measured_value": "121.56701 nm",
         "error_budget": {
-          "stat_1sigma": "combined_only (29/100000000)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
+          "stat_1sigma": "0.00021 nm",
+          "sys_1sigma": "included in the error quoted",
+          "theory_or_model_err": "none"
         },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "agreement_sigma": "6.5 errors: the formula gives 121.5684 nm. The gap of 0.001 % comes from relativity and spin",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      },
+      {
+        "experiment": "First Balmer line of hydrogen",
+        "bib_key": "Kramida2010",
+        "citation_key": "doi:10.1016/j.adt.2010.05.001",
+        "year": 2010,
+        "method_apparatus": "The same review.",
+        "measured_value": "656.460 nm",
+        "error_budget": {
+          "stat_1sigma": "0.003 nm",
+          "sys_1sigma": "included in the error quoted",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "3 errors: the formula gives 656.469 nm. The gap of 0.0014 % has the same cause",
         "falsifies_rivals": [],
         "indirect_downstream": false,
         "in_physproof_omnibus": true
       }
     ],
     "regime_and_breakdown": {
-      "validity_envelope": "Nonrelativistic infinite-nuclear-mass Bohr scaling.",
+      "validity_envelope": "An electron that moves slowly compared with light.",
       "where_idealization_breaks": [
-        "Fine-structure, Lamb-shift QED radiative."
+        "Relativity and spin split the lines by about 1 part in 100000."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -102,18 +118,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Quantum confinement yields three discrete rational energy sequences: `hydrogenEnergy`, `harmonicOscillatorEnergy`, and `boxEnergy`.",
-    "paper_vs_kernel_trap": "Rather than solving differential equations, this module checks closed-form rational formulas like `ho_equal_spacing`.",
-    "key_equation_ascii": "harmonicOscillatorEnergy (n + 1) - harmonicOscillatorEnergy n = 1",
+    "physical_picture": "The colours of glowing hydrogen are a fingerprint. Each colour is a jump between two rungs of a ladder. Hydrogen rungs crowd together near the top, spring rungs are evenly spaced, and box rungs spread apart.",
+    "paper_vs_kernel_trap": "A formula checked against itself proves little. The real test is the comparison with measured wavelengths, where a small gap remains.",
+    "key_equation_ascii": "E_n = -13.6057 eV/n^2 (hydrogen),  n + 1/2 (spring),  n^2 (box)",
     "glossary_anchors": [
       "e-tiers"
-    ]
+    ],
+    "try_it": "The jump from 2 to 1 gives 13.6057 x 3/4 = 10.204 eV. Divide 1239.84 by it to get 121.50 nm. Correct for the moving proton, times 1.000545: 121.568 nm. Measured: 121.567 nm."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Strict quantum-number ordering",
       "formal_binder": "(h : n < m)",
-      "what_breaks_if_dropped": "Dropping (h : n < m) in ho_energy_strict_mono falsifies the strict inequality for n = m.",
+      "what_breaks_if_dropped": "For equal numbers the two energies are equal, so the strict inequality is false.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -128,26 +145,26 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "J (kg m^2 s^-2), expressed in eV (1 eV)",
-    "codata_or_pdg_anchor": "CODATA 2022: m_e = 0.51099895069(16)",
-    "characteristic_lab_scale": "13.6 eV Lyman ionization limit; 1.89 eV",
-    "breakdown_scale": "~4.5e-5 eV fine-structure splitting (alpha^2)",
+    "si_dimensions": "eV",
+    "codata_or_pdg_anchor": "Electron and proton mass, CODATA 2022",
+    "characteristic_lab_scale": "121.6 nm and 656.5 nm",
+    "breakdown_scale": "4.5e-5 eV, the splitting by relativity and spin",
     "falsification_protocol": {
-      "observable_inequality": "|E_obs(n_u -> n_l) - (m_r / m_e) * Ry.",
-      "apparatus_class": "Doppler-free two-photon laser frequency-comb",
-      "refuting_outcome": "Gross level spacing deviating from 1/n^2",
+      "observable_inequality": "wavelength(n -> m) from 1/m^2 - 1/n^2",
+      "apparatus_class": "A hydrogen lamp and a spectrograph",
+      "refuting_outcome": "Lines that do not follow 1/n^2",
       "executable_check_ref": "PhysProof.hspec_w22_nist_lyman_balmer_residuals_and_recoil_ratio_matches_derived"
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "ho_equal_spacing",
-    "informal_claim": "For the closed-form rational harmonic-oscillator.",
+    "informal_claim": "Neighbouring rungs of the spring ladder differ by exactly 1.",
     "key_tactic_idioms": [
-      "ring",
-      "linarith"
+      "exact fractions",
+      "ring arithmetic"
     ],
-    "anti_goodhart_lesson": "Algebraic identities over pre-solved eigenvalue.",
+    "anti_goodhart_lesson": "Keep the gap to the data in view, even when it is small.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -162,5 +179,6 @@
       }
     ]
   },
-  "open_next_step": "Connect hydrogenEnergy and boxEnergy to spectral operator definitions."
+  "open_next_step": "Link these ladders to the operators that produce them.",
+  "history": "Balmer found the pattern in 1885, Bohr explained it in 1913, and Schrodinger derived it from his wave equation in 1926."
 }

@@ -2178,6 +2178,18 @@
    "provider": "crossref",
    "checked": "2026-12-25"
   },
+  "doi:10.1103/physrevlett.7.43": {
+   "title": "Experimental Evidence for Quantized Flux in Superconducting Cylinders",
+   "authors": [
+    "Deaver, Bascom S.",
+    "Fairbank, William M."
+   ],
+   "year": 1961,
+   "container": "Physical Review Letters",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
   "doi:10.1103/physrevlett.80.5239": {
    "title": "Mixed-State Entanglement and Distillation: Is there a “Bound” Entanglement in Nature?",
    "authors": [

@@ -12,49 +12,51 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Instantiates the two-qubit CHSH operator from Pauli Kronecker.",
-    "formal_envelope": "Proves Hermiticity, involutivity, bipartite commutativity.",
-    "proof_engine": "Kronecker product bilinearity lemmas combined."
+    "plain_thesis": "The measurements of Bell's test, written as explicit 4 by 4 matrices, reach the quantum limit 2 sqrt(2) exactly.",
+    "formal_envelope": "Two qubits, two Pauli-type measurements on each side, and the combined CHSH matrix.",
+    "proof_engine": "The square of the CHSH matrix is 4 minus a product of commutators, and one explicit vector reaches the top."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure kernel concrete 4x4 matrix realization over Fin 2 x."
+    "audit_notes": "Kernel-checked with no custom axioms and no gaps."
   },
   "literature": {
     "bib_keys": [
+      "CHSH1969",
       "Tsirelson1980",
-      "CODATA2022"
+      "Zhang2022DIQKD",
+      "Weihs1998"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Tsirelson1980",
-        "ref": "Theorem 1",
-        "role": "Squared CHSH Landau-Tsirelson identity"
+        "bib_key": "CHSH1969",
+        "ref": "Phys. Rev. Lett. 23, 880",
+        "role": "The test with two settings on each side."
       },
       "direct_formalized_source": {
         "bib_key": "Tsirelson1980",
-        "ref": "Sec. 2.6",
-        "role": "Two-qubit Pauli settings saturating 2*sqrt(2)"
+        "ref": "Lett. Math. Phys. 4, 93",
+        "role": "The quantum limit 2 sqrt(2)."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Instantiates abstract C*-algebraic dichotomous CHSH.",
+    "hypothesis_delta": "The general limit is proved elsewhere. This page gives one concrete case that reaches it.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Adds Kronecker subtraction distributivity atop.",
-      "physlib_physlean": "Not covered in PhysLean.",
-      "coq_rocq": "Complements QWIRE/CoqQ CHSH proofs with.",
-      "isabelle_afp": "AFP proves abstract Tsirelson bounds.",
-      "other_lean": "Concrete witness inhabiting PhysProof abstract."
+      "mathlib4": "Mathlib supplies the general tools, and we know of no matching result there.",
+      "physlib_physlean": "No matching result known to us.",
+      "coq_rocq": "No matching result known to us.",
+      "isabelle_afp": "No matching result known to us.",
+      "other_lean": "No matching result known to us."
     }
   },
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Two-party CHSH correlator S across heralded.",
+    "observable": "The CHSH sum. Prepared answers give at most 2, quantum physics at most 2.83.",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.CHSHCorpusTest",
@@ -102,27 +104,48 @@
     "corpus_validation_links": [],
     "benchmarks": [
       {
-        "experiment": "Zhang 2022 CHSH (DIQKD, heralded Rb-atom entanglement, 400 m)",
-        "bib_key": "CODATA2022",
+        "experiment": "Entangled atoms 400 m apart",
+        "bib_key": "Zhang2022DIQKD",
         "citation_key": "doi:10.1038/s41586-022-04891-y",
         "year": 2022,
-        "method_apparatus": "Zhang et al., Nature 607, 687-691 (2022)",
-        "measured_value": "1289/500",
+        "method_apparatus": "Two rubidium atoms linked by an optical fibre.",
+        "measured_value": "2.578",
         "error_budget": {
-          "stat_1sigma": "combined_only (3/40)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
+          "stat_1sigma": "0.075",
+          "sys_1sigma": "included in the error quoted",
+          "theory_or_model_err": "none"
         },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
-        "falsifies_rivals": [],
+        "agreement_sigma": "7.7 errors above 2 and below 2.83",
+        "falsifies_rivals": [
+          "Prepared answers (local hidden variables)"
+        ],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      },
+      {
+        "experiment": "Photons measured under strict separation",
+        "bib_key": "Weihs1998",
+        "citation_key": "doi:10.1103/physrevlett.81.5039",
+        "year": 1998,
+        "method_apparatus": "Entangled photons with fast random settings 400 m apart.",
+        "measured_value": "2.73",
+        "error_budget": {
+          "stat_1sigma": "0.02",
+          "sys_1sigma": "included in the error quoted",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "36 errors above 2 and below 2.83",
+        "falsifies_rivals": [
+          "Prepared answers (local hidden variables)"
+        ],
         "indirect_downstream": false,
         "in_physproof_omnibus": true
       }
     ],
     "regime_and_breakdown": {
-      "validity_envelope": "Spacelike-separated two-qubit pairs with ±1 readout.",
+      "validity_envelope": "Two particles measured far apart, with two outcomes each.",
       "where_idealization_breaks": [
-        "Channel depolarization dropping visibility below."
+        "Noise and loss, which push the sum below 2."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -136,18 +159,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Two observers measure orthogonal Pauli operators A0, A1 and B0, B1 on a bipartite two-qubit Op2 space.",
-    "paper_vs_kernel_trap": "Notes abbreviate tensor factors as A0*B0, whereas A0_B0_commute embeds explicit identity Kronecker factors.",
-    "key_equation_ascii": "C_CHSH^2 = 4 * I - [A0, A1] * [B0, B1]",
+    "physical_picture": "Two people far apart each choose one of two questions and answer yes or no. Prepared answers can score at most 2. Entangled particles score up to 2.83, and these matrices give the recipe.",
+    "paper_vs_kernel_trap": "Notes write A0 B0 and leave out that each matrix acts on its own particle. Here both are written on the full system, and that they commute is proved.",
+    "key_equation_ascii": "C^2 = 4 - [A0,A1][B0,B1],  ||C|| = 2*sqrt(2)",
     "glossary_anchors": [
       "hensen-bell"
-    ]
+    ],
+    "try_it": "In the best state each of the four terms has size 1/sqrt(2) = 0.707. Four of them give 2.83. With fixed answers of +1 or -1, try all 16 cases: the sum is always 2 or -2."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Bipartite commutativity across Alice and Bob",
       "formal_binder": "(Commute A0 B0)",
-      "what_breaks_if_dropped": "Cross-terms in the squared CHSH expansion fail to cancel.",
+      "what_breaks_if_dropped": "If the two sides disturb each other, the cross terms stay and the limit 2.83 fails.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -162,28 +186,29 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless bipartite CHSH sum of four)",
-    "codata_or_pdg_anchor": "Exact Tsirelson ceiling 2*sqrt(2) ≈",
-    "characteristic_lab_scale": "400 m fiber-linked Rb-87 atoms (Zhang 2022)",
-    "breakdown_scale": "Decoherence or photon loss reducing Werner",
+    "si_dimensions": "1",
+    "codata_or_pdg_anchor": "None, the limit is a pure number",
+    "characteristic_lab_scale": "400 m between the two sides",
+    "breakdown_scale": "Noise that brings the sum below 2",
     "falsification_protocol": {
-      "observable_inequality": "2 < S_CHSH <= 2 * sqrt(2)",
-      "apparatus_class": "Heralded two-node Bell-CHSH interferometer",
-      "refuting_outcome": "No-signaling dichotomous correlator S_CHSH.",
+      "observable_inequality": "S <= 2 for prepared answers, S <= 2.83 for quantum physics",
+      "apparatus_class": "Entangled pairs of atoms or photons measured far apart",
+      "refuting_outcome": "A sum above 2.83",
       "executable_check_ref": "PhysProof.chsh_corpus_su2_commutators_and_matter_nodes_matches_derived"
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "A0_B0_commute",
-    "informal_claim": "Alice's observable A0 = sigmaZ tensor I commutes.",
+    "informal_claim": "The explicit CHSH matrix has norm exactly 2 sqrt(2).",
     "key_tactic_idioms": [
-      "rw",
-      "have"
+      "tensor products of matrices",
+      "norm of an eigenvector"
     ],
-    "anti_goodhart_lesson": "Instantiating abstract operator bounds with concrete Pauli matrices rules out vacuous hypotheses.",
+    "anti_goodhart_lesson": "An explicit example shows that the assumptions of the general theorem can be met.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend concrete Pauli Kronecker witnesses."
+  "open_next_step": "Do the same for more particles or more outcomes.",
+  "history": "Bell found his inequality in 1964, and Clauser, Horne, Shimony and Holt made it testable in 1969. Tsirelson proved the quantum limit in 1980."
 }
