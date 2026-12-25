@@ -92,6 +92,12 @@ export const OBS_ICON_SPECS = Object.freeze({
     ['circle', { cx: 7, cy: 7, r: 1.7, fill: 'currentColor', stroke: 'none' }],
     ['path', { d: 'M4.2 4.2a4 4 0 0 0 0 5.6M9.8 4.2a4 4 0 0 1 0 5.6M2.3 2.3a6.6 6.6 0 0 0 0 9.4M11.7 2.3a6.6 6.6 0 0 1 0 9.4' }],
   ],
+  'lab-exhibits': [
+    ['rect', { x: 2.1, y: 2.1, width: 4.1, height: 4.1, rx: 0.7 }],
+    ['rect', { x: 7.8, y: 2.1, width: 4.1, height: 4.1, rx: 0.7 }],
+    ['rect', { x: 2.1, y: 7.8, width: 4.1, height: 4.1, rx: 0.7 }],
+    ['path', { d: 'M9.85 7.9v4M7.85 9.9h4' }],
+  ],
   'lab-bell': [
     ['path', { d: 'M2.2 3.2L7 7 2.2 10.8M11.8 3.2L7 7l4.8 3.8' }],
     ['circle', { cx: 7, cy: 7, r: 1.2, fill: 'currentColor', stroke: 'none' }],

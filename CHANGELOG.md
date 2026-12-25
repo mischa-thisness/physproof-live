@@ -5,6 +5,13 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.59] - 2026-12-25
+
+### Changed
+- **Exhibits Moved Inline into `#lab/exhibits` (`public/lab.js`, `public/lab.css`, `public/exhibits_ui.js`, `public/exhibits.css`, `public/viz_kit.js`, `public/app.js`, `public/journal.js`, `public/journal.css`, `public/index.html`, `public/phone_nav.js`, `crates/physproof-tips/src/catalog.rs`, `tests/` — 2026-12-25):**
+  - Moved the 13 interactive dark-AMOLED Exhibits out of `#journal` into a dedicated, visually separated `EXHIBITS · 13 INTERACTIVE` front section/tab inside `#lab` (`#lab/exhibits` & `#lab/exhibits/<slug>`) with a responsive card grid, pillar filters, inline full-width dissectors, `← ALL EXHIBITS` back bar, and `← PREV` / `NEXT →` exhibit steppers.
+  - Preserved full backward compatibility for `#exhibits`, `#exhibits/<slug>`, and legacy `#exhibits/eleven-broken-chips` links (routing straight into `#lab-exhibits-panel`), removed the unused floating `#exhibits-pop` modal and `#journal-exhibits` wing (`#journal` no longer fetches `/exhibits.json`), and added dual-layer `tips.wasm` entries for `#lab-tab-exhibits` and `lab.exhibits.charter`.
+
 ## [0.19.58] - 2026-12-25
 
 ### Changed

@@ -441,7 +441,7 @@ function buildFig4aSvg(settings) {
 
 export async function mountLabCockpit(rootEl, hooks = {}) {
   ensureLabCss();
-  const { onVerifyProof, onOpenSource, onOpenInIndex, onOpenInGraph, onOpenLive, getProofMap, initialTab, onTabChange } = hooks;
+  const { onVerifyProof, onOpenSource, onOpenInIndex, onOpenInGraph, onOpenLive, onSwitchView, getProofMap, initialTab, onTabChange } = hooks;
   rootEl.textContent = '';
 
   const loadingBanner = domEl('div', 'lab-loading', 'LOADING /lab.json · ZERO DO RPCS · ZERO 4TU BUNDLED…');
@@ -520,6 +520,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   labTabBar.setAttribute('role', 'tablist');
   labTabBar.setAttribute('aria-label', 'PhysProof Experimental Verification Laboratories');
   const labTabsSpec = [
+    { id: 'lab-tab-exhibits', key: 'exhibits', icon: 'lab-exhibits', label: 'EXHIBITS · 13 INTERACTIVE', featured: true },
     { id: 'lab-tab-bell', key: 'bell', icon: 'lab-bell', label: '1. HENSEN 2015 BELL TEST (E4)' },
     { id: 'lab-tab-landauer', key: 'landauer', icon: 'lab-landauer', label: '2. LANDAUER CALORIMETER (PP-0027)' },
     { id: 'lab-tab-crypto', key: 'crypto', icon: 'lab-crypto', label: '3. ITS MAC61 CRYPTO (PP-0028)' },
@@ -546,6 +547,12 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   const labPanels = new Map();
   let activeLabKey = 'bell';
   let activeV2Lens = 'campaigns';
+  let activeExhibitSlug = '';
+  let exhibitsLabController = null;
+  let exhibitsLabPromise = null;
+  const exhibitsPanel = domEl('div', 'lab-exhibits-panel');
+  exhibitsPanel.id = 'lab-exhibits-panel';
+  exhibitsPanel.hidden = true;
   let piLabController = null;
   let piLabLoading = false;
   const piPanel = domEl('div', 'lab-pi-panel');
@@ -613,6 +620,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
 
   let labViewPaused = false;
   function syncChildLabPause() {
+    exhibitsLabController?.setPaused?.(labViewPaused || activeLabKey !== 'exhibits');
     questLabController?.setPaused?.(labViewPaused || activeLabKey !== 'quest');
     zetaLabController?.setPaused?.(labViewPaused || activeLabKey !== 'zeta');
     siliconLabController?.setPaused?.(labViewPaused || activeLabKey !== 'silicon');
@@ -743,6 +751,45 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     }
   }
 
+  async function ensureExhibitsLabMounted(slug = '') {
+    activeExhibitSlug = slug || '';
+    if (exhibitsLabController) {
+      exhibitsLabController.open?.(activeExhibitSlug);
+      syncChildLabPause();
+      return;
+    }
+    if (!exhibitsLabPromise) {
+      exhibitsLabPromise = (async () => {
+        try {
+          const { mountExhibitsPanel } = await import(`./exhibits_ui.js${new URL(import.meta.url).search}`);
+          exhibitsLabController = mountExhibitsPanel(exhibitsPanel, {
+            assetUrl,
+            openLeanViewer: onOpenSource,
+            ensureKernelDrawer: (open, k) => { if (open !== false) onVerifyProof?.(k); },
+            switchView: (view, sub) => {
+              if (view === 'lab') setActiveLab(sub || 'bell', true);
+              else onSwitchView?.(view, sub);
+            },
+            onSlugChange: (nextSlug) => {
+              activeExhibitSlug = nextSlug || '';
+              if (typeof onTabChange === 'function' && activeLabKey === 'exhibits') {
+                onTabChange(activeExhibitSlug ? `exhibits/${activeExhibitSlug}` : 'exhibits');
+              }
+            },
+          });
+          syncChildLabPause();
+        } catch (err) {
+          exhibitsPanel.textContent = `EXHIBITS ERR: ${err.message || err}`;
+        } finally {
+          exhibitsLabPromise = null;
+        }
+      })();
+    }
+    await exhibitsLabPromise;
+    exhibitsLabController?.open?.(activeExhibitSlug);
+    syncChildLabPause();
+  }
+
   async function ensureV2LabMounted(initialLens = 'campaigns') {
     activeV2Lens = initialLens || 'campaigns';
     if (v2LabController) {
@@ -780,6 +827,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   }
 
   function syncToolbarForTab(key) {
+    const isExhibits = key === 'exhibits';
     const isPi = key === 'pi';
     const isQuest = key === 'quest';
     const isZeta = key === 'zeta';
@@ -792,8 +840,10 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     const isLandauer = key === 'landauer';
     const isCrypto = key === 'crypto';
     const isSpectral = key === 'spectral';
-    const hideBellCtrls = isPi || isQuest || isZeta || isSilicon || isSweep || isGap || isMagic || isYm || isV2 || isLandauer || isCrypto || isSpectral;
-    tbBadge.textContent = isPi
+    const hideBellCtrls = isExhibits || isPi || isQuest || isZeta || isSilicon || isSweep || isGap || isMagic || isYm || isV2 || isLandauer || isCrypto || isSpectral;
+    tbBadge.textContent = isExhibits
+      ? 'INTERACTIVE EXHIBITS · 13 DISSECTORS'
+      : isPi
       ? 'THE π LAB · 3-RUNG'
       : isQuest
         ? 'EMPIRICAL QUEST · 4-WAVE'
@@ -818,7 +868,9 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
                         : isSpectral
                           ? 'SPECTRAL · LIEB-ROBINSON'
                           : 'E4 RAW-DATA LAB';
-    tbTitle.textContent = isPi
+    tbTitle.textContent = isExhibits
+      ? 'Hands-On Physics, Computation, Silicon & Kernel Dissectors'
+      : isPi
       ? 'Equidistribution, Irrationality & the Borel Normality Barrier'
       : isQuest
         ? 'Four-Wave Split-Kernel Expedition (C1–C5 · B1–B4 · room=lab)'
@@ -843,7 +895,9 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
                         : isSpectral
                           ? 'Symplectic Verlet Shadow Bound & Hastings Exponential Clustering'
                           : (manifest.title || 'Loophole-Free Bell Test');
-    tbBadge.dataset.tipKey = isPi
+    tbBadge.dataset.tipKey = isExhibits
+      ? 'lab.exhibits.charter'
+      : isPi
       ? 'lab.pi.charter'
       : isQuest
         ? 'lab.quest.charter'
@@ -884,8 +938,8 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
       jsonLink.href = shardHref;
       jsonLink.textContent = `${shardHref.slice(1).toUpperCase()} ↗`;
     } else {
-      jsonLink.href = isPi ? '/lab-pi.json' : isQuest ? '/lab-quest.json' : isZeta ? '/lab-zeta.json' : isSilicon ? '/lab-silicon.json' : isSweep ? '/lab-sweep.json' : isMagic ? '/lab-magic.json' : isYm ? '/lab-ym.json' : '/lab.json';
-      jsonLink.textContent = isPi ? 'LAB-PI.JSON ↗' : isQuest ? 'LAB-QUEST.JSON ↗' : isZeta ? 'LAB-ZETA.JSON ↗' : isSilicon ? 'LAB-SILICON.JSON ↗' : isSweep ? 'LAB-SWEEP.JSON ↗' : isMagic ? 'LAB-MAGIC.JSON ↗' : isYm ? 'LAB-YM.JSON ↗' : 'LAB.JSON ↗';
+      jsonLink.href = isExhibits ? '/exhibits.json' : isPi ? '/lab-pi.json' : isQuest ? '/lab-quest.json' : isZeta ? '/lab-zeta.json' : isSilicon ? '/lab-silicon.json' : isSweep ? '/lab-sweep.json' : isMagic ? '/lab-magic.json' : isYm ? '/lab-ym.json' : '/lab.json';
+      jsonLink.textContent = isExhibits ? 'EXHIBITS.JSON ↗' : isPi ? 'LAB-PI.JSON ↗' : isQuest ? 'LAB-QUEST.JSON ↗' : isZeta ? 'LAB-ZETA.JSON ↗' : isSilicon ? 'LAB-SILICON.JSON ↗' : isSweep ? 'LAB-SWEEP.JSON ↗' : isMagic ? 'LAB-MAGIC.JSON ↗' : isYm ? 'LAB-YM.JSON ↗' : 'LAB.JSON ↗';
     }
     jsonLink.dataset.tipLive = `Active manifest shard: ${jsonLink.href}`;
   }
@@ -902,6 +956,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
 
   // Does nothing for a tab that is there or loading, and tries a tab that failed to load again.
   function mountTab(key) {
+    if (key === 'exhibits') ensureExhibitsLabMounted(activeExhibitSlug);
     if (key === 'pi') ensurePiLabMounted();
     if (key === 'quest') ensureQuestLabMounted();
     if (key === 'zeta') ensureZetaLabMounted();
@@ -914,9 +969,13 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   }
 
   function setActiveLab(key, notify = true) {
-    const v2LensTarget = Object.prototype.hasOwnProperty.call(V2_LENS_ALIASES, key) ? V2_LENS_ALIASES[key] : null;
-    const target = v2LensTarget ? 'v2' : (labTabBtns.has(key) ? key : 'bell');
+    const rawKey = String(key || 'bell');
+    const isExh = rawKey === 'exhibits' || rawKey.startsWith('exhibits/');
+    const exhSlug = rawKey.startsWith('exhibits/') ? rawKey.slice(9) : '';
+    const v2LensTarget = Object.prototype.hasOwnProperty.call(V2_LENS_ALIASES, rawKey) ? V2_LENS_ALIASES[rawKey] : null;
+    const target = isExh ? 'exhibits' : (v2LensTarget ? 'v2' : (labTabBtns.has(rawKey) ? rawKey : 'bell'));
     activeLabKey = target;
+    if (isExh) activeExhibitSlug = exhSlug;
     if (v2LensTarget) activeV2Lens = v2LensTarget;
     for (const [k, b] of labTabBtns.entries()) {
       const on = k === target;
@@ -931,11 +990,14 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     mountTab(target);
     syncChildLabPause();
     if (notify && typeof onTabChange === 'function') {
-      onTabChange(v2LensTarget && key !== 'v2' ? key : target);
+      const routeOut = isExh
+        ? (activeExhibitSlug ? `exhibits/${activeExhibitSlug}` : 'exhibits')
+        : (v2LensTarget && rawKey !== 'v2' ? rawKey : target);
+      onTabChange(routeOut);
     }
   }
   for (const t of labTabsSpec) {
-    const b = domEl('button', `fbtn lab-suite-tab${t.key === 'bell' ? ' active' : ''}`, t.label);
+    const b = domEl('button', `fbtn lab-suite-tab${t.featured ? ' lab-suite-tab-exhibits' : ''}${t.key === 'bell' ? ' active' : ''}`, t.label);
     b.type = 'button';
     b.id = t.id;
     b.dataset.labIcon = t.icon;
@@ -944,6 +1006,11 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     b.addEventListener('click', () => setActiveLab(t.key, true));
     labTabBtns.set(t.key, b);
     labTabBar.appendChild(b);
+    if (t.featured) {
+      const sep = domEl('span', 'lab-tab-sep');
+      sep.setAttribute('aria-hidden', 'true');
+      labTabBar.appendChild(sep);
+    }
   }
   import(assetUrl('./viz_kit.js'))
     .then((vk) => {
@@ -1887,6 +1954,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     c1.append(h1, intro, slRow, kv, acts);
     specPanel.appendChild(c1);
   }
+  labPanels.set('exhibits', exhibitsPanel);
   labPanels.set('spectral', specPanel);
   labPanels.set('pi', piPanel);
   labPanels.set('quest', questPanel);
@@ -1898,7 +1966,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   labPanels.set('magic', magicPanel);
   labPanels.set('ym', ymPanel);
 
-  rootEl.append(toolbar, labTabBar, grid, landPanel, cryptoPanel, specPanel, piPanel, questPanel, zetaPanel, v2Panel, siliconPanel, sweepPanel, gapPanel, magicPanel, ymPanel);
+  rootEl.append(toolbar, labTabBar, exhibitsPanel, grid, landPanel, cryptoPanel, specPanel, piPanel, questPanel, zetaPanel, v2Panel, siliconPanel, sweepPanel, gapPanel, magicPanel, ymPanel);
   setActiveLab(initialTab || 'bell', false);
 
   return {
@@ -1914,6 +1982,10 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
       syncChildLabPause();
     },
     destroy() {
+      if (exhibitsLabController) {
+        exhibitsLabController.destroy?.();
+        exhibitsLabController = null;
+      }
       if (piLabController) {
         piLabController.destroy?.();
         piLabController = null;

@@ -77,8 +77,12 @@
 .lab-stage-item{font-size:11px;color:var(--ink-2);line-height:1.4}
 .lab-stage-k{font-weight:700;color:var(--ink);margin-right:6px}
 .lab-firewall-box{border:1px solid var(--rule-hi);background:#06090f;padding:7px 9px;font-size:10.5px;color:var(--ink-2);line-height:1.45}
-.lab-suite-tabs{display:flex;flex-wrap:wrap;gap:5px}
+.lab-suite-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
 .lab-suite-tab{gap:5px;min-height:var(--ctrl-h);border:1px solid var(--rule-hi);border-radius:var(--radius-ctrl);padding:0 10px;font-size:var(--fs-ctrl)}
+.lab-suite-tab-exhibits{border-color:rgba(56,232,255,0.45);background:#07131e;color:#dbeafe;font-weight:700}
+.lab-suite-tab-exhibits:hover,.lab-suite-tab-exhibits.active{border-color:var(--live);background:#0b2032;color:#eef2f8}
+.lab-tab-sep{display:inline-block;width:1px;height:18px;margin:0 3px;background:var(--rule-hi);flex:0 0 1px}
+.lab-exhibits-panel{width:100%}
 /* Hold the 13px icon slot until viz_kit.js supplies the icon, so tabs never re-wrap after first paint */
 .lab-suite-tab:not(:has(.lab-tab-ico))::before{content:"";flex:0 0 13px;width:13px;height:13px}
 .lab-p3-steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
