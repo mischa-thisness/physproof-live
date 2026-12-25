@@ -2,7 +2,7 @@
   "module": "PhysProof.Analysis.GreenFunction.MassiveGreen",
   "fingerprints": {
     "decl_sig_sha256": "8f398971e617688f24d2fbabad47cec347633dc3becc32d7aab0cb58492105ed",
-    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
   "coverage_tier": "standard",
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Studies the massive propagator in four Euclidean dimensions as a heat-kernel integral.",
+    "plain_thesis": "Studies the massive propagator in four Euclidean dimensions as a heat-kernel integral. It is the two-point function of the free quantum field.",
     "formal_envelope": "The function `green m q` of the squared distance q. Bounds hold for every real m; finite total mass and the momentum form need m > 0.",
     "proof_engine": "Integrates the heat kernel over time, with an explicit antiderivative for the subordination integral."
   },
