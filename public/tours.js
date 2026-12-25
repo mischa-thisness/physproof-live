@@ -16,7 +16,7 @@ export const TOURS = [
   ]),
   tour('heat-of-forgetting', 'What it costs to forget', 'Erasing information makes heat. Follow that idea from a logic gate to a real experiment and a chip.', [
     ['Foundations.InformationThermodynamics.LandauerErasureCert', 'Begin with counting: if a gate merges inputs, the lost difference must go somewhere.'],
-    ['Validation.RawData.LandauerRawTrajectoryCert', 'Two groups measured the heat of wiping one bit and found it just above the limit.'],
+    ['Validation.RawData.LandauerRawTrajectoryCert', 'The cost of wiping one bit, measured with a single bead, comes down to the limit when it is done slowly.'],
     ['Foundations.InformationThermodynamics.LandauerSiliconBridge', 'The same limit for a 64-bit register of a chip design.'],
     ['Foundations.InformationThermodynamics.SpaceBoundedCellProbeThermo', 'A program short of memory must reuse it, and reuse means erasing.'],
     ['Foundations.InformationThermodynamics.PhysicalDescriptionLength', 'Too fast wastes energy and too slow does too. Here is the cheapest speed in between.'],

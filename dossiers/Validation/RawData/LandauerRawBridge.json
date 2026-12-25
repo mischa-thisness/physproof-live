@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Joins the measured cost of erasing one bit to the proved limit: both use the entropy of a fair coin, ln 2.",
-    "formal_envelope": "Places ln 2 between 0.693147 and 0.693148 and compares two published averages with it.",
+    "formal_envelope": "Places ln 2 between 0.693147 and 0.693148 and compares one published value with it.",
     "proof_engine": "Uses Mathlib's bounds on ln 2."
   },
   "epistemic_audit": {
@@ -21,11 +21,12 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "The measured inputs are published averages with their errors, not single trajectories."
+    "audit_notes": "The measured input is one published value, the slow end of a fit in Jun 2014, not single trajectories."
   },
   "literature": {
     "bib_keys": [
-      "Berut2012"
+      "Berut2012",
+      "Jun2014"
     ],
     "lineage": {
       "origin": {
@@ -34,9 +35,9 @@
         "role": "The first measurement of the limit."
       },
       "direct_formalized_source": {
-        "bib_key": "Berut2012",
+        "bib_key": "Jun2014",
         "ref": "New J. Phys. 16, 103011 + LandauerRawTrajectoryCert",
-        "role": "The proved bound for a finite heat bath, set beside the published averages."
+        "role": "The proved bound for a finite heat bath, set beside the published value."
       },
       "modern_refinements": []
     },
@@ -53,29 +54,12 @@
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Published average work to erase one bit slowly, 0.71 kT.",
+    "observable": "Work to erase one bit, extrapolated to infinitely slow cycles: 0.71 +/- 0.03 kT.",
     "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [
       {
-        "experiment": "Slow erasure of one bit, Berut and colleagues",
-        "bib_key": "Berut2012",
-        "citation_key": "doi:10.1038/nature10872",
-        "year": 2012,
-        "method_apparatus": "Glass bead in a double well made by light",
-        "measured_value": "0.71 kT",
-        "error_budget": {
-          "stat_1sigma": "combined_only (0.05)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "none"
-        },
-        "agreement_sigma": "0.3 errors above ln 2",
-        "falsifies_rivals": [],
-        "indirect_downstream": false,
-        "in_physproof_omnibus": true
-      },
-      {
-        "experiment": "Slow erasure of one bit, Jun and colleagues",
+        "experiment": "Erasure of one bit, extrapolated to infinitely slow cycles, Jun and colleagues",
         "bib_key": "Jun2014",
         "citation_key": "doi:10.1103/physrevlett.113.190601",
         "year": 2014,
@@ -109,8 +93,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A coin toss holds ln 2 = 0.693 units of entropy. Forgetting the result must release at least that much heat, and two laboratories that erased one bit slowly measured 0.71.",
-    "paper_vs_kernel_trap": "The averages lie 0.017 above the coin entropy, with errors of 0.03 and 0.05. That is agreement with the limit, not a measured excess.",
+    "physical_picture": "A coin toss holds ln 2 = 0.693 units of entropy. Forgetting the result must release at least that much heat, and a laboratory that erased one bit ever more slowly found 0.71 +/- 0.03 at the slow end.",
+    "paper_vs_kernel_trap": "The value lies 0.017 above the coin entropy, with an error of 0.03. That is agreement with the limit, not a measured excess.",
     "key_equation_ascii": "0.693147 < H(fairCoin) = ln 2 < 0.693148 < 0.71",
     "glossary_anchors": [
       "assert-pure-kernel"
@@ -148,8 +132,8 @@
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.Validation.RawData.LandauerRawBridge.berut_and_jun_asymptotic_clear_continuum_fairCoin_floor",
-    "informal_claim": "The published slow-erasure averages of Bérut (2012) and Jun (2014) both lie above the limit ln 2.",
+    "headline_decl": "PhysProof.Validation.RawData.LandauerRawBridge.jun_asymptotic_clears_continuum_fairCoin_floor",
+    "informal_claim": "The central value of Jun (2014) for infinitely slow erasure, 0.71 kT, lies above the limit ln 2.",
     "key_tactic_idioms": [
       "linarith",
       "have"
@@ -158,5 +142,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Compute the averages from the published trajectories."
+  "open_next_step": "Compute the value from published trajectories."
 }

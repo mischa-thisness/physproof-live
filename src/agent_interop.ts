@@ -177,7 +177,7 @@ export const LAB_SUITE_CONFIG = {
     assetPath: '/data/lab-omnibus.json',
     publicPath: '/lab-omnibus.json',
     hashRoute: '/#lab',
-    title: 'Empirical Validation Omnibus (180 Predictions · 83 Refutations · 52 Bands)',
+    title: 'Empirical Validation Omnibus (178 Predictions · 83 Refutations · 45 Bands)',
   },
   zeta: {
     r2Key: 'lab/zeta-manifest.json',
@@ -6794,7 +6794,7 @@ export async function handleLlmsFullText(request: Request, env: Env): Promise<Re
     if (omniDoc) {
       const oc = (omniDoc.counts || {}) as Record<string, unknown>;
       lines.push(
-        `- **Empirical Validation Omnibus (\`/lab-omnibus.json\`)**: ${oc.predictions ?? 180} registered predictions · ${oc.refutations ?? 83} formally refuted rival bounds · ${oc.bands ?? 52} certified bands, seven of them not measurements`
+        `- **Empirical Validation Omnibus (\`/lab-omnibus.json\`)**: ${oc.predictions ?? 178} registered predictions · ${oc.refutations ?? 83} formally refuted rival bounds · ${oc.bands ?? 45} certified bands`
       );
     }
     if (piDoc) {

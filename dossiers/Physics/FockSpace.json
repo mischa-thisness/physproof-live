@@ -85,7 +85,7 @@
         "method_apparatus": "New electrons sent through copper deep under the Gran Sasso mountain.",
         "measured_value": "0",
         "error_budget": {
-          "stat_1sigma": "6.8e-42",
+          "stat_1sigma": "not reported; 90 % CL upper limit 6.8e-43 (eq. 12; the abstract prints 6.8e-42)",
           "sys_1sigma": "not_separately_reported",
           "theory_or_model_err": "Exact rational kernel bound"
         },

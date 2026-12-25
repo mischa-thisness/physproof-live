@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "The index of the project's tests: 180 predictions, each a number with its error, next to a theory.",
+    "plain_thesis": "The index of the project's tests: 178 predictions, each a number with its error, next to a theory.",
     "formal_envelope": "Counts the list and checks each entry.",
     "proof_engine": "Lean's kernel does the arithmetic."
   },

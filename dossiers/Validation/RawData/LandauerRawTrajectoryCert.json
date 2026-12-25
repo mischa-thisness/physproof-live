@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Four published averages for erasing one bit all lie above the Landauer limit of 0.693 kT, within errors for the slowest runs.",
+    "plain_thesis": "The one published figure for erasing a bit as slowly as possible, 0.71 +/- 0.03 kT (Jun 2014), agrees with the Landauer limit of 0.693 kT.",
     "formal_envelope": "Pins ln 2 between 0.693147 and 0.693148 with whole-number arithmetic.",
     "proof_engine": "Sums eight terms of a series for ln 2 and bounds the rest."
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Uses four averages from two papers, Berut 2012 and Jun 2014. Despite the module's name, no single trajectories are stored."
+    "audit_notes": "Uses one number, 0.71 +/- 0.03 kT from Table I of Jun 2014. Three other numbers stood here until December 2026; the papers do not print them, so they are gone. Despite the module's name, no single trajectories are stored."
   },
   "literature": {
     "bib_keys": [
@@ -37,13 +37,19 @@
         "role": "The limit of kT ln 2 for erasing one bit."
       },
       "direct_formalized_source": {
-        "bib_key": "Berut2012",
-        "ref": "Nature 483, 187 (2012); Jun et al., PRL 113, 190601 (2014)",
-        "role": "The published averages."
+        "bib_key": "Jun2014",
+        "ref": "PRL 113, 190601 (2014), Table I",
+        "role": "The work for infinitely slow erasure, from a fit."
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "Berut2012",
+          "ref": "Nature 483, 187 (2012)",
+          "role": "The first measurement. It shows the heat levelling off at the limit in a plot and prints no average."
+        }
+      ]
     },
-    "hypothesis_delta": "Compares averages and errors, not distributions.",
+    "hypothesis_delta": "Compares one value and its error, not distributions.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib supplies the general background, not measured erasure work.",
@@ -56,29 +62,12 @@
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Published average work to erase one bit, from Berut 2012 and Jun 2014.",
+    "observable": "Work to erase one bit, extrapolated to infinitely slow cycles: 0.71 +/- 0.03 kT (Jun 2014).",
     "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [
       {
-        "experiment": "Slow erasure of one bit, Berut and colleagues",
-        "bib_key": "Berut2012",
-        "citation_key": "doi:10.1038/nature10872",
-        "year": 2012,
-        "method_apparatus": "Glass bead in a double well made by light",
-        "measured_value": "0.71 kT",
-        "error_budget": {
-          "stat_1sigma": "combined_only (0.05)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "none"
-        },
-        "agreement_sigma": "0.3 errors above ln 2",
-        "falsifies_rivals": [],
-        "indirect_downstream": false,
-        "in_physproof_omnibus": true
-      },
-      {
-        "experiment": "Slow erasure of one bit, Jun and colleagues",
+        "experiment": "Erasure of one bit, extrapolated to infinitely slow cycles, Jun and colleagues",
         "bib_key": "Jun2014",
         "citation_key": "doi:10.1103/physrevlett.113.190601",
         "year": 2014,
@@ -112,13 +101,13 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Erase one bit as gently as you can and heat still appears, at least 0.693 kT of it. Two laboratories measured this Landauer limit with a single bead held by light or by an electric trap: 0.71 for slow erasure, and more when they hurried.",
-    "paper_vs_kernel_trap": "The name says trajectories, but the inputs are four printed averages with their errors. The slow results, 0.71 +/- 0.05 and 0.71 +/- 0.03, sit on the limit within errors. The theorem therefore shows agreement with Landauer, not a strict excess.",
-    "key_equation_ascii": "ln 2 = 0.693...:  slow 0.71 +/- 0.05 and 0.71 +/- 0.03;  fast 1.05 +/- 0.07 and 0.86 +/- 0.03   (units of kT)",
+    "physical_picture": "Erase one bit as gently as you can and heat still appears, at least 0.693 kT of it. Two laboratories tested this Landauer limit with a single bead, held by light or by an electric trap. The cost was higher when they hurried and came down to the limit when they went slowly: 0.71 +/- 0.03 in the second one.",
+    "paper_vs_kernel_trap": "The name says trajectories, but the input is one printed number, the slow end of a fit. It sits on the limit within its error, so the theorem shows agreement with Landauer and no strict excess.",
+    "key_equation_ascii": "ln 2 = 0.693...:  Jun 2014, slow limit 0.71 +/- 0.03;  at cycle time t about 0.71 + 1.39 / t   (work in kT, t in units of the bead's diffusion time)",
     "glossary_anchors": [
       "assert-pure-kernel"
     ],
-    "try_it": "Plot the four averages against erasure speed with a line at 0.693. The slow points touch the line and the fast ones float above it. No point lies below by more than its error."
+    "try_it": "Plot the fit of Jun 2014, 0.71 + 1.39 / t, against the cycle time t with a line at 0.693. It gives 2.10 at t = 1, 1.06 at t = 4 and 0.73 at t = 64. The slow end comes down to the line within the error of 0.03."
   },
   "counterfactuals": [
     {

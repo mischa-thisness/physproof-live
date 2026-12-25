@@ -642,7 +642,7 @@ export const GLOSSARY_ENTRIES = [
     {"label":"OPEN #LAB","view":"lab","subTab":"bell"},
     {"layer":"L7","trustRing":"b3-crown","prereqs":["hensen-bell"],"next":["prior-regime-firewall"],"verifyProof":"nist_neg_lhv_100m"}),
   G("empirical-omnibus", "Empirical Validation Omnibus", "empirical", ["Omnibus","lab-omnibus"], ["Omnibus","Empirical Validation Omnibus"],
-    "Unified Lean 4 ledger verifying 180 quantitative physical predictions, 83 adversarial refutations, and 52 certified uncertainty bands against peer-reviewed DOIs under `assert_pure_kernel`.",
+    "Unified Lean 4 ledger verifying 178 quantitative physical predictions, 83 adversarial refutations, and 45 certified uncertainty bands against peer-reviewed DOIs under `assert_pure_kernel`.",
     "PhysProof’s grand scoreboard comparing hundreds of formally proved physics predictions—and deliberate bad-model falsifiers—against published lab measurements.",
     [{"label":"Omnibus","target":"PhysProof.Validation.Omnibus","repo":"physproof"}],
     [{"label":"DR-20261214-CE6C","repo":"physproof","path":"docs/research/DR-20261214-CE6C_colab_gpu_empirical_bridges_and_lab_v2.md"}],

@@ -34,7 +34,7 @@
       "CODATA2022",
       "PhysProof2026",
       "Bertotti2003",
-      "Williams2012LLR"
+      "Fienga2011INPOP"
     ],
     "lineage": {
       "origin": {
@@ -66,17 +66,17 @@
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.CosmologyGravity.PPNSchwarzschildCassiniTie",
-        "validation_theorem": "PhysProof.PPNSchwarzschildCassiniTie.schwarzschild_beta_mem_llr",
+        "validation_theorem": "PhysProof.PPNSchwarzschildCassiniTie.schwarzschild_beta_mem_inpop",
         "theory_decl": "PhysProof.Physics.Gravity.SchwarzschildPPN.ppn_beta_iff",
         "measurement_decl": "PhysProof.ppn_beta",
-        "citation_key": "doi:10.1088/0264-9381/29/18/184004"
+        "citation_key": "doi:10.1007/s10569-011-9377-8"
       },
       {
         "validation_module": "PhysProof.Validation.CosmologyGravity.PPNSchwarzschildCassiniTie",
         "validation_theorem": "PhysProof.PPNSchwarzschildCassiniTie.isotropic_beta_tie_needs_positive_mass",
         "theory_decl": "PhysProof.Physics.Gravity.SchwarzschildPPN.isotropicLapse",
         "measurement_decl": "PhysProof.ppn_beta",
-        "citation_key": "doi:10.1088/0264-9381/29/18/184004"
+        "citation_key": "doi:10.1007/s10569-011-9377-8"
       },
       {
         "validation_module": "PhysProof.Validation.CosmologyGravity.PPNSchwarzschildCassiniTie",
@@ -101,10 +101,10 @@
       },
       {
         "validation_module": "PhysProof.Validation.CosmologyGravity.PPNSchwarzschildCassiniTie",
-        "validation_theorem": "PhysProof.PPNSchwarzschildCassiniTie.isotropic_lapse_beta_mem_llr",
+        "validation_theorem": "PhysProof.PPNSchwarzschildCassiniTie.isotropic_lapse_beta_mem_inpop",
         "theory_decl": "PhysProof.Physics.Gravity.SchwarzschildPPN.isotropic_ppn_beta_iff",
         "measurement_decl": "PhysProof.ppn_beta",
-        "citation_key": "doi:10.1088/0264-9381/29/18/184004"
+        "citation_key": "doi:10.1007/s10569-011-9377-8"
       }
     ],
     "corpus_validation_links": [],
@@ -127,14 +127,14 @@
         "in_physproof_omnibus": true
       },
       {
-        "experiment": "Laser ranging to the Moon",
-        "bib_key": "Williams2012LLR",
-        "citation_key": "doi:10.1088/0264-9381/29/18/184004",
-        "year": 2012,
-        "method_apparatus": "Laser pulses sent to mirrors on the Moon for four decades.",
-        "measured_value": "beta = 1.000041",
+        "experiment": "Orbits of the planets",
+        "bib_key": "Fienga2011INPOP",
+        "citation_key": "doi:10.1007/s10569-011-9377-8",
+        "year": 2011,
+        "method_apparatus": "Fits of planet positions, with spacecraft flybys of Mercury and gamma taken from Cassini.",
+        "measured_value": "beta = 0.999959",
         "error_budget": {
-          "stat_1sigma": "0.000078",
+          "stat_1sigma": "0.000078 (range that changes the fit by less than 5 %, not a standard deviation)",
           "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
@@ -196,7 +196,7 @@
       "observable_inequality": "|gamma - 1| <= 4.6e-5 and |beta - 1|.",
       "apparatus_class": "Dual-frequency X/Ka-band spacecraft Shapiro",
       "refuting_outcome": "Statistically significant solar-system",
-      "executable_check_ref": "PhysProof.PPNSchwarzschildCassiniTie.schwarzschild_beta_mem_llr"
+      "executable_check_ref": "PhysProof.PPNSchwarzschildCassiniTie.schwarzschild_beta_mem_inpop"
     }
   },
   "ai_rlvr": {

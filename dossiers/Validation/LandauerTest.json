@@ -94,7 +94,7 @@
     "os_rom": null,
     "featured_decls": [
       {
-        "decl": "landauer_erasure_berut",
+        "decl": "junLandauerDischarge",
         "role": "primary"
       }
     ]

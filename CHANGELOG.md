@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **Registry of Predictions (`public/data/lab-omnibus.json`):** `178` predictions instead of `180` and `45` measured bands instead of `52`. The seven bands that left are theory values or numbers made wrong on purpose. The two predictions that left were Landauer values that their papers do not print.
+
+### Fixed
+- **Pages That Showed Unsupported Values (`dossiers/Physics/`, `dossiers/Validation/RawData/`, `public/tours.js`, `public/vertical_ray.js`):** The Landauer pages now rest on the one printed value, `0.71 +/- 0.03` kT (Jun 2014). The PPN `beta` comes from the planetary ephemerides INPOP10a (Fienga 2011), `0.999959`, instead of a lunar laser ranging paper that does not give it. The VIP-2 limit is `6.8e-43`.
+
 ## [0.19.53] - 2026-12-25
 
 ### Fixed

@@ -1,13 +1,13 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2026-12-25T07:07:19Z",
+  "generated_at_utc": "2026-12-25T13:00:26Z",
   "sources": {
-    "references_bib_sha256": "fdbfc2c07a90ff84d8bcc081400743a5b504fed3653ee7ba46ead8b8ebf10f78",
-    "tag_registry_sha256": "35b59b53e3e56c6199626cb02ccd6f685a5a0b0d4df9ae38ce0bb43756c99aa3",
-    "validation_dois_sha256": "68c494158406b7c8d7d740f6d0d257812c5909f8aa4e2a8981e2b102cc433788",
-    "validation_doi_count": 204,
-    "references_bib_count": 297,
-    "total_canonical_entries": 480
+    "references_bib_sha256": "1ac4f10de224aaa22d90eae9f4c0d9bbbbd84f7d6de268ab8eec3b73eebb6a5d",
+    "tag_registry_sha256": "4fdb97fb2a69683f1a1bba6d1394b35d0091d319d01b125b0e3e8dd120700a44",
+    "validation_dois_sha256": "64d06a88e184f4cc4ac8a76e60eefde72e2e562bc9f0b2770fa1d6af224c5e23",
+    "validation_doi_count": 203,
+    "references_bib_count": 298,
+    "total_canonical_entries": 481
   },
   "bib_to_canonical": {
     "Aaronson2020": "doi:10.1145/3427361.3427369",
@@ -111,6 +111,7 @@
     "ErdosTuran1948": "manual:ErdosTuran1948",
     "Erven2014": "doi:10.1038/nphoton.2014.50",
     "Fan2023ElectronGMinus2": "doi:10.1103/physrevlett.130.071801",
+    "Fienga2011INPOP": "doi:10.1007/s10569-011-9377-8",
     "Fock1932": "doi:10.1007/bf01344458",
     "Folland2008": "manual:Folland2008",
     "FrancoPaull1983": "doi:10.1016/0166-218x(83)90017-3",
@@ -3966,6 +3967,43 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1007/s10569-011-9377-8": {
+      "canonical_key": "doi:10.1007/s10569-011-9377-8",
+      "kind": "doi",
+      "identifier": "10.1007/s10569-011-9377-8",
+      "stores": [
+        "references.bib",
+        "validation"
+      ],
+      "bib_keys": [
+        "Fienga2011INPOP"
+      ],
+      "files": [
+        "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean"
+      ],
+      "source_sha256": "a4f41fb94b3cd16bf14430061e49983f9f584401a77f8b86f8294998e0d7eeea",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-25T13:00:26Z",
+      "resolved": {
+        "title": "The INPOP10a planetary ephemeris and its applications in fundamental physics",
+        "authors": [
+          "Fienga, A.",
+          "Laskar, J.",
+          "Kuchynka, P.",
+          "Manche, H.",
+          "Desvignes, G.",
+          "Gastineau, M.",
+          "Cognard, I.",
+          "Theureau, G."
+        ],
+        "year": 2011,
+        "container": "Celestial Mechanics and Dynamical Astronomy"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1007/s11229-013-0279-z": {
       "canonical_key": "doi:10.1007/s11229-013-0279-z",
       "kind": "doi",
@@ -5251,16 +5289,12 @@
       "kind": "doi",
       "identifier": "10.1038/nature10872",
       "stores": [
-        "TagRegistry.lean",
-        "references.bib",
-        "validation"
+        "references.bib"
       ],
       "bib_keys": [
         "Berut2012"
       ],
-      "files": [
-        "PhysProof/Validation/LandauerTest.lean"
-      ],
+      "files": [],
       "source_sha256": "48bb7d20ac4c7179c8fd6e18a5f1463a9c45e4c6bee0be5a6cde2259d2a1973c",
       "status": "verified",
       "retracted": false,
@@ -6942,15 +6976,12 @@
       "kind": "doi",
       "identifier": "10.1088/0264-9381/29/18/184004",
       "stores": [
-        "references.bib",
-        "validation"
+        "references.bib"
       ],
       "bib_keys": [
         "Williams2012LLR"
       ],
-      "files": [
-        "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean"
-      ],
+      "files": [],
       "source_sha256": "83c410597e3d9ea1c457374a09a14af3381114aa4431286d330867c5688aefe5",
       "status": "verified",
       "retracted": false,
@@ -9019,8 +9050,7 @@
         "Jun2014"
       ],
       "files": [
-        "PhysProof/Validation/LandauerLadderTest.lean",
-        "PhysProof/Validation/LandauerTest.lean"
+        "PhysProof/Validation/LandauerLadderTest.lean"
       ],
       "source_sha256": "d07d176b1791f1c076f85625aca34b909b2735f9f60711b30adf4f0fec73e542",
       "status": "verified",
