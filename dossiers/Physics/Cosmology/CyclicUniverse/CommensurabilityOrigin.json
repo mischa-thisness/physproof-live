@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "8fc9e0fd752ebb8876b635a7b21a9e5e2810243a70e6014e2b4ec347799dfc85",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "8661718ac2f92f13a95d0b11363efbd389cdcc02ddc4b1b7e1fb3aeeedd2c195"
+    "empirical_links_sha256": "135792869d78d7ea7a4a8946a99cc2b8191d7891c3084daefb713621313d96e0"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -52,18 +52,10 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Empirical observable linked.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.CosmologyComplexityEmpiricalLadderTest",
-        "validation_theorem": "PhysProof.cyclic_commensurability_rounding_within_fixsen_cmb_uncertainty",
-        "theory_decl": "PhysProof.CyclicUniverse.commensurable_approx_error",
-        "measurement_decl": "PhysProof.cmb_temperature",
-        "citation_key": "doi:10.1088/0004-637x/707/2/916"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
@@ -108,18 +100,7 @@
     "primary_pillar": "gravity-holography",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "dimensionless / rational SI observable",
-    "codata_or_pdg_anchor": "CODATA 2022 / PDG 2024 rational constants",
-    "characteristic_lab_scale": "Published laboratory regime",
-    "breakdown_scale": "Outside certified PriorRegime domain",
-    "falsification_protocol": {
-      "observable_inequality": "|y_obs - y_th| <= k * sigma",
-      "apparatus_class": "Peer-reviewed experimental setup",
-      "refuting_outcome": "Measured band disjoint from theoretical",
-      "executable_check_ref": "PhysProof.cyclic_commensurability_rounding_within_fixsen_cmb_uncertainty"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "commensurable_dense",

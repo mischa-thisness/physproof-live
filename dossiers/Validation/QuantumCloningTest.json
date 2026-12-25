@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Bužek-Hillery, Werner, Sciarrino — Four.",
+    "plain_thesis": "Compares measured copying fidelities of single quanta with the limit of 5/6.",
     "formal_envelope": "Checks 60 kernel declarations in QuantumCloningTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, rw)."
   },
@@ -29,7 +29,7 @@
       "PhysProof.supra_buzek_hillery_falsified",
       "PhysProof.supra_derived_universal_cloner_impossible"
     ],
-    "audit_notes": "Deterministic kernel_only harness audit (60 decls, grade=none)."
+    "audit_notes": "The values recorded for Cummins 2002 and Sciarrino 2005 are theoretical limits, so they do not count as evidence. Sciarrino measured 0.76 and 0.80."
   },
   "literature": {
     "bib_keys": [

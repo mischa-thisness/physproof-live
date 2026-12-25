@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "b8b672b34efb1e26e2a6bfc9708920d9c336e9178327e2b271399d5d0ed14018",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "1f63941aae43b66fe6ae5466c16d4ed971240d36c2c06cb7369ffd40a1748f04"
+    "empirical_links_sha256": "9b4f2b3c3f0817e442215339e2b1480b27945601ed64d72720bb7f49074a2287"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -54,18 +54,10 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Entanglement-assisted classical capacity per.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.SuperDenseCodingTest",
-        "validation_theorem": "PhysProof.sdc_w31_bell_matrix_sum_matches_derived",
-        "theory_decl": "PhysProof.Quantum.SuperdenseCoding.Qubit",
-        "measurement_decl": "PhysProof.sdc_linear_optics_classical_bound",
-        "citation_key": "doi:10.1103/physreva.59.3295"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
@@ -110,18 +102,7 @@
     "primary_pillar": "quantum-info",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "1 (dimensionless bits or message count per)",
-    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h.",
-    "characteristic_lab_scale": "Single-photon polarization qubits",
-    "breakdown_scale": "Multi-photon pair-emission probability.",
-    "falsification_protocol": {
-      "observable_inequality": "sum_{a=1..M} Pr(decode = a | message = a) <= 4",
-      "apparatus_class": "Polarization-entangled photon source",
-      "refuting_outcome": "Single-shot success probability sum > 4 at.",
-      "executable_check_ref": "PhysProof.sdc_w31_bell_matrix_sum_matches_derived"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Quantum.SuperdenseCoding.sharp_single_use",

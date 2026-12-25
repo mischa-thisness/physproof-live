@@ -25,7 +25,7 @@
       "PhysProof.ybco_exceeds_bcs_limit_falsified",
       "PhysProof.ybco_exceeds_bcs_limit_violates"
     ],
-    "audit_notes": "Deterministic kernel_only harness audit (61 decls, grade=none)."
+    "audit_notes": "The recorded gap ratio 3.53 is the theoretical constant, so it does not count as evidence."
   },
   "literature": {
     "bib_keys": [

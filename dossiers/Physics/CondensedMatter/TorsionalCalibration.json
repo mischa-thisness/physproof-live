@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "e19efaf7aa555b0ab58b5c3b8d32a131a834fe22ad6efc75e2647eaa8814c592",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "fb2e03b4f05844d7cb1906568a94bee348e7d615e04090f504e6cb82468e6960"
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -52,18 +52,10 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Calibrated Casimir force-gradient uncertainty.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.CondensedMatter.CasimirCalibrationBridge",
-        "validation_theorem": "PhysProof.CasimirCalibrationBridge.cas_cal_s991_error_bound_scaling_and_qft_consistency_matches_derived",
-        "theory_decl": "PhysProof.TorsionalCalibration.gradient",
-        "measurement_decl": "PhysProof.casimir_force_decca",
-        "citation_key": "doi:10.1103/physrevlett.91.050402"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
@@ -108,18 +100,7 @@
     "primary_pillar": "many-body-condensed",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "N m^-1 (force gradient, kg s^-2); m (lever)",
-    "codata_or_pdg_anchor": "CODATA 2022 hbar*c = 3.16152677e-26 J m",
-    "characteristic_lab_scale": "MEMS torsional balance with lever b ~ 100",
-    "breakdown_scale": "Effective lever arm b <= e.lever where",
-    "falsification_protocol": {
-      "observable_inequality": "|gradient(actual) - gradient(nominal)|.",
-      "apparatus_class": "High-vacuum MEMS torsional oscillator",
-      "refuting_outcome": "Electrostatic and Casimir gradient residuals",
-      "executable_check_ref": "PhysProof.CasimirCalibrationBridge.cas_cal_s991_error_bound_scaling_and_qft_consistency_matches_derived"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.TorsionalCalibration.calibration_error_certified",

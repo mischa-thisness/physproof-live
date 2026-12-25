@@ -84,7 +84,8 @@
     "glossary_anchors": [
       "lyapunov-crown",
       "cic0"
-    ]
+    ],
+    "try_it": "Count honestly: 249 boxes cover the slice, and the kernel ran the controller check on 21 of them, about 8 percent. The other 228 passed the same check outside the kernel."
   },
   "counterfactuals": [
     {
@@ -116,5 +117,6 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Run checkLeaf on the other 228 boxes in the kernel, then prove it sound."
+  "open_next_step": "Run checkLeaf on the other 228 boxes in the kernel, then prove it sound.",
+  "history": "Alexander Lyapunov showed in 1892 how a shrinking quantity proves that a motion is stable."
 }

@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes finite-dimensional complex inner-product-space density operators, partial traces, von Neumann entropy, bipartite subadditivity, and tripartite strong subadditivity.",
-    "formal_envelope": "Covers finite-dimensional complex inner-product spaces, bipartite DensityOperator states, partialTraceLeft, partialTraceRight, and strongSubadditivity_MState.",
-    "proof_engine": "Transports positive trace-one self-adjoint operators to concrete MState matrices via stdOrthonormalBasis and discharges SSA."
+    "plain_thesis": "Proves strong subadditivity of quantum entropy: what a system leaves uncertain can only shrink when you are given one more neighbour.",
+    "formal_envelope": "Holds for any state of three finite quantum systems, with all partial states taken from one joint state.",
+    "proof_engine": "Chooses a basis and applies the matrix version."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel operator foundation (0 axioms, 0 sorrys); TripartiteEntropy stores ρ_ABC, ρ_AB, ρ_BC, and ρ_B with explicit trace compatibility."
+    "audit_notes": "Fully proved. The word axiom in one older name is historical."
   },
   "literature": {
     "bib_keys": [
@@ -37,20 +37,20 @@
         "role": "Original proof of strong subadditivity of quantum-mechanical von Neumann entropy"
       },
       "direct_formalized_source": {
-        "bib_key": "Zurek2009",
-        "ref": "Quantum Darwinism multipartite mutual-information frame",
-        "role": "Motivates coordinate-free subsystem partial traces, conditional entropy, and quantum mutual information"
+        "bib_key": "LiebRuskai1973",
+        "ref": "J. Math. Phys. 14, 1938 (1973)",
+        "role": "The theorem formalized here."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Restricts Lieb-Ruskai (1973) from infinite-dimensional trace-class Hilbert-space operators to [FiniteDimensional C H] spaces and packages tripartite.",
+    "hypothesis_delta": "Finite dimension, with states as operators on inner-product spaces.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
-      "mathlib4": "Extends Mathlib4 InnerProductSpace and algebraic TensorProduct with partial traces, von Neumann entropy, and SSA.",
-      "physlib_physlean": "Complements PhysLean quantum operator foundations with full pure-kernel tripartite SSA.",
-      "coq_rocq": "MathComp/CoqQ formalize density operators and partial traces, though full Lieb-Ruskai SSA.",
-      "isabelle_afp": "Isabelle/AFP formalizes finite-dimensional density matrices and partial traces without full tripartite SSA.",
-      "other_lean": "Bridges coordinate-free HilbertSpaceQM inner-product operators to matrix-based Lean-QuantumInfo MState SSA in PhysProof."
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Mathlib supplies the general background, not strong subadditivity.",
+      "physlib_physlean": "Physlib's QuantumInfo library also contains a proof of strong subadditivity.",
+      "coq_rocq": "No Rocq/Coq formalization of strong subadditivity is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of strong subadditivity is recorded here.",
+      "other_lean": "This is a separate proof for operators on abstract inner-product spaces."
     }
   },
   "empirical": {
@@ -77,20 +77,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Tracing out unobserved subsystem degrees of freedom maps a global density operator on a finite-dimensional tensor-product space.",
+    "physical_picture": "Learning more can never hurt, even in quantum theory: what a system and its neighbours leave uncertain only shrinks when you are given another neighbour. That simple sentence, strong subadditivity of entropy, took until 1973 to prove and carries most of quantum information theory.",
     "paper_vs_kernel_trap": "Infinite-dimensional quantum theory requires trace-class operators, whereas FiniteDimensional Complex H is required here to construct stdOrthonormalBasis partial traces.",
     "key_equation_ascii": "S_vN(rho_ABC) + S_vN(rho_B) <= S_vN(rho_AB) + S_vN(rho_BC)",
     "glossary_anchors": [
       "quantum-darwinism",
       "assert-pure-kernel",
       "classical-choice"
-    ]
+    ],
+    "try_it": "Take three qubits in (|000> + |111>) / sqrt 2. The whole has entropy 0, and every part has 1 bit. The inequality S(ABC) + S(B) <= S(AB) + S(BC) reads 0 + 1 <= 1 + 1."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Finite-dimensional Hilbert spaces",
       "formal_binder": "[FiniteDimensional ℂ H]",
-      "what_breaks_if_dropped": "If ||psi|| != 1, the rank-one outer-product operator phi |-> <psi, phi> psi has trace.",
+      "what_breaks_if_dropped": "In infinite dimension entropies can be infinite, and the traces used here need extra conditions.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -113,7 +114,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.QuantumDarwinism.strongSubadditivity",
-    "informal_claim": "For every TripartiteEntropy bundle of consistent tripartite and reduced density operators (rho_ABC, rho_AB, rho_BC, rho_B).",
+    "informal_claim": "For the partial states of any state of three finite quantum systems, S(ABC) + S(B) <= S(AB) + S(BC).",
     "key_tactic_idioms": [
       "stdOrthonormalBasis coor",
       "sesquilinear inner-produ",
@@ -134,5 +135,11 @@
       }
     ]
   },
-  "open_next_step": "Connect coordinate-free DensityOperator partial traces directly to CPTP Stinespring dilations for open-system master equations."
+  "open_next_step": "Extend the statement to channels between open systems.",
+  "history": "Lanford and Robinson conjectured it in 1968, and Lieb and Ruskai proved it in 1973.",
+  "novelty_checked": {
+    "date": "2026-12-25",
+    "searched": "The QuantumInfo part of the public Physlib repository.",
+    "found": "A proof of strong subadditivity for matrices exists there, so this page claims an independent proof."
+  }
 }

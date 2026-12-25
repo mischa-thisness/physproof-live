@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "f576d79084ad35b61138d28bc15b1ab1da0423b5edc29020a5ad0439db5aa29e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "e196922257c51a505269385e66b39e8ad221c91210ec601fdd3a62699041faf7"
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -58,73 +58,12 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Asymptotic classical bits reliably decoded per.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.IdentityCapacityBenchmark",
-        "validation_theorem": "PhysProof.idcap_w31_qkd_holevo_bands_matches_derived",
-        "theory_decl": "PhysProof.Quantum.IdentityChannel.Achievable",
-        "measurement_decl": "PhysProof.micius_qkd_rate_ratio",
-        "citation_key": "doi:10.1038/nature23655"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.IdentityCapacityBenchmark",
-        "validation_theorem": "PhysProof.idcap_w4_capacity_entropy_and_shor_preskill_lock_matches_derived",
-        "theory_decl": "PhysProof.Quantum.IdentityChannel.capacity_eq_one",
-        "measurement_decl": "PhysProof.micius_qkd_rate_ratio",
-        "citation_key": "doi:10.1038/nature23655"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.IdentityCapacityBenchmark",
-        "validation_theorem": "PhysProof.idcap_w4_capacity_entropy_and_shor_preskill_lock_matches_derived",
-        "theory_decl": "PhysProof.Quantum.IdentityChannel.capacity",
-        "measurement_decl": "PhysProof.shannon_hartley_v92",
-        "citation_key": "doi:10.1002/j.1538-7305.1948.tb01338.x"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.IdentityCapacityBenchmark",
-        "validation_theorem": "PhysProof.idcap_w27_qkd_to_superluminal_span_and_convex_unachievability_matches_derived",
-        "theory_decl": "PhysProof.Quantum.IdentityChannel.capacity",
-        "measurement_decl": "PhysProof.micius_qkd_rate_ratio",
-        "citation_key": "doi:10.1038/nature23655"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.IdentityCapacityBenchmark",
-        "validation_theorem": "PhysProof.idcap_w15_state_measurement_trace_and_qkd_headroom_matches_derived",
-        "theory_decl": "PhysProof.Quantum.IdentityChannel.capacity_eq_one",
-        "measurement_decl": "PhysProof.micius_qkd_rate_ratio",
-        "citation_key": "doi:10.1038/nature23655"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.IdentityCapacityBenchmark",
-        "validation_theorem": "PhysProof.idcap_w23_qkd_interval_headroom_and_superluminal_exclusion_band_matches_derived",
-        "theory_decl": "PhysProof.Quantum.IdentityChannel.capacity_eq_one",
-        "measurement_decl": "PhysProof.micius_qkd_rate_ratio",
-        "citation_key": "doi:10.1038/nature23655"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
-    "benchmarks": [
-      {
-        "experiment": "Micius QKD secure-rate ratio vs Lo-Chau bound (QBER ~1.1%)",
-        "bib_key": "CODATA2022",
-        "citation_key": "doi:10.1038/nature23655",
-        "year": 2017,
-        "method_apparatus": "Liao et al., Nature 549, 43-47 (2017); Shor & Preskill, PRL 85, 441 (2000)",
-        "measured_value": "3/25",
-        "error_budget": {
-          "stat_1sigma": "combined_only (3/100)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
-        },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
-        "falsifies_rivals": [],
-        "indirect_downstream": false,
-        "in_physproof_omnibus": true
-      }
-    ],
+    "benchmarks": [],
     "regime_and_breakdown": {
       "validity_envelope": "Unassisted two-level quantum carriers (dimension 2^n).",
       "where_idealization_breaks": [
@@ -167,18 +106,7 @@
     "primary_pillar": "quantum-info",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "1 (dimensionless bits per qubit channel use)",
-    "codata_or_pdg_anchor": "CODATA 2022 Boltzmann constant k_B.",
-    "characteristic_lab_scale": "Micius 1200 km 850 nm satellite-to-ground",
-    "breakdown_scale": "Channel loss >40 dB where dark counts push",
-    "falsification_protocol": {
-      "observable_inequality": "R_classical <= 1 + 1/n bits/qubit",
-      "apparatus_class": "Unassisted single-photon polarization-qubit",
-      "refuting_outcome": "Reliable unassisted transmission of R > 1.",
-      "executable_check_ref": "PhysProof.idcap_w31_qkd_holevo_bands_matches_derived"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
     "headline_decl": "PhysProof.Quantum.IdentityChannel.capacity_eq_one",

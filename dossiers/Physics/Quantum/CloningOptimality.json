@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "229b8808991fac1c2f8477fb76788c16e0f581c0dbfa1cba56b830794d551c73",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "ae2e08ebf5ecfcc54125315a45c2515b88a9e48bc3f81d40e130efa449789895"
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -53,52 +53,12 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Trace of the symmetric-subspace projector symProj times the two-clone density matrix cloneAB equals one.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.Unified",
-        "validation_theorem": "PhysProof.universal_cloning_certificate",
-        "theory_decl": "PhysProof.Quantum.CloningOptimality.symProj",
-        "measurement_decl": "PhysProof.buzek_hillery_universal_1to2_ceiling",
-        "citation_key": "doi:10.1103/physreva.54.1844"
-      },
-      {
-        "validation_module": "PhysProof.Validation.Unified",
-        "validation_theorem": "PhysProof.universal_cloning_certificate",
-        "theory_decl": "PhysProof.Quantum.CloningOptimality.symProj",
-        "measurement_decl": "PhysProof.lamas_linares_photon_cloning_fidelity",
-        "citation_key": "doi:10.1126/science.1068972"
-      },
-      {
-        "validation_module": "PhysProof.Validation.Unified",
-        "validation_theorem": "PhysProof.universal_cloning_certificate",
-        "theory_decl": "PhysProof.Quantum.CloningOptimality.symProj",
-        "measurement_decl": "PhysProof.cummins_nmr_cloning_fidelity",
-        "citation_key": "doi:10.1103/physrevlett.88.187901"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
-    "benchmarks": [
-      {
-        "experiment": "Bužek-Hillery 1->2 universal cloning ceiling F = 5/6",
-        "bib_key": "CODATA2022",
-        "citation_key": "doi:10.1103/physreva.54.1844",
-        "year": 1996,
-        "method_apparatus": "Bužek & Hillery, PRA 54, 1844 (1996); Werner, PRA 58, 1827 (1998)",
-        "measured_value": "8333/10000",
-        "error_budget": {
-          "stat_1sigma": "combined_only (1/10000)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
-        },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
-        "falsifies_rivals": [],
-        "indirect_downstream": false,
-        "in_physproof_omnibus": true
-      }
-    ],
+    "benchmarks": [],
     "regime_and_breakdown": {
       "validity_envelope": "Two-level qubit registers undergoing 1-to-2.",
       "where_idealization_breaks": [
@@ -141,18 +101,7 @@
     "primary_pillar": "quantum-info",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "1 (dimensionless Hilbert projector trace)",
-    "codata_or_pdg_anchor": "Omnibus Buzek-Hillery F = 5/6 ceiling",
-    "characteristic_lab_scale": "Stimulated SPDC two-photon polarization",
-    "breakdown_scale": "Non-trace-preserving post-selection or",
-    "falsification_protocol": {
-      "observable_inequality": "Tr(symProj) = 3 => F_universal_1to2 <= 5/6",
-      "apparatus_class": "Stimulated parametric down-conversion or NMR",
-      "refuting_outcome": "Deterministic universal 1-to-2 qubit cloning",
-      "executable_check_ref": "PhysProof.universal_cloning_certificate"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Quantum.CloningOptimality.symProj_mul_cloneAB",

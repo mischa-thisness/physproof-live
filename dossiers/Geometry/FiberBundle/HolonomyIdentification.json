@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves quantitative cubic remainder bounds for constant normed algebra rectangle holonomy alongside.",
-    "formal_envelope": "Proves constIdentification_holds with thirdOrderConst, rectangular areaConst bounds on unit intervals.",
-    "proof_engine": "Banach exponential power-series remainder bounds, noncommutative commutator algebra."
+    "plain_thesis": "Going round a small square in a constant field gives 1 minus the side squared times the commutator of the field, with an error of the order of the side cubed.",
+    "formal_envelope": "Holds in any normed algebra, with an explicit constant for the error.",
+    "proof_engine": "Bounds the tails of four exponential series."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
@@ -24,7 +24,7 @@
       "PhysProof.UnitaryBundleLift.Identification.identification_sign_refuted",
       "PhysProof.UnitaryBundleLift.Identification.unconstrained_square_refuted"
     ],
-    "audit_notes": "All seventeen theorems pass AssertNoSorry and AssertPureKernel, covering spatially constant."
+    "audit_notes": "Fully proved. A control shows that the opposite sign is wrong."
   },
   "literature": {
     "bib_keys": [
@@ -34,24 +34,24 @@
     "lineage": {
       "origin": {
         "bib_key": "KobayashiNomizu1963",
-        "ref": "Ch. II, Sec. 8",
-        "role": "Infinitesimal parallelogram holonomy and curvature commutator sign convention"
+        "ref": "Chapter II",
+        "role": "Curvature as holonomy around small loops."
       },
       "direct_formalized_source": {
         "bib_key": "Hall2015",
-        "ref": "Ch. 5, Prop. 5.1",
-        "role": "Exponential commutator expansion exp(X)exp(Y)exp(-X)exp(-Y) in normed algebras"
+        "ref": "Chapter 5",
+        "role": "Background: expansion of products of exponentials."
       },
       "modern_refinements": []
     },
     "hypothesis_delta": "Restricts to constant bounded generators on unit step intervals.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Supplies NormedSpace.exp; lacks quantitative group-commutator.",
-      "physlib_physlean": "No Banach exponential holonomy bounds.",
-      "coq_rocq": "No Banach-algebra exponential group-commutator cubic.",
-      "isabelle_afp": "Matrix exponential exists; lacks quantitative.",
-      "other_lean": "First quantitative Banach-algebra BCH plaquette."
+      "mathlib4": "Mathlib supplies the general background, not a cubic bound for small-loop holonomy.",
+      "physlib_physlean": "No PhysLean formalization of a cubic bound for small-loop holonomy is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of a cubic bound for small-loop holonomy is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of a cubic bound for small-loop holonomy is recorded here.",
+      "other_lean": "No other Lean formalization of a cubic bound for small-loop holonomy is recorded here."
     }
   },
   "empirical": {
@@ -78,14 +78,15 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Even uniform gauge potentials with noncommuting generators yield nonzero area-scaled commutator holonomy around small planar rectangles.",
-    "paper_vs_kernel_trap": "Edge ordering fixes the minus sign in rectHolonomy, and IsEdgeTransport pins initial conditions against unconstrained square witnesses.",
-    "key_equation_ascii": "||rectHolonomy a b eps eps - (1 - eps^2 * [a,b])|| <= C(m) * eps^3",
+    "physical_picture": "Carry an arrow around a small loop on a globe, never turning it, and it comes back rotated. The rotation is proportional to the area, and the rate is the curvature. Here the field is constant, so all of the holonomy comes from two directions that fail to commute.",
+    "paper_vs_kernel_trap": "The sign depends on the order in which the edges are walked. `identification_sign_refuted` proves with quaternions that the opposite sign fails.",
+    "key_equation_ascii": "|| hol(eps) - (1 - eps^2 [a,b]) || <= C eps^3",
     "glossary_anchors": [
       "assert-pure-kernel",
       "gate0-anti-goodhart",
       "mathlib4"
-    ]
+    ],
+    "try_it": "Take the quaternions a = i and b = j, with [i, j] = 2k. For side 0.1 the holonomy is about 1 - 0.02 k. Halve the side: the main term falls by 4 and the error by about 8."
   },
   "counterfactuals": [
     {
@@ -109,7 +110,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.UnitaryBundleLift.Identification.constIdentification_holds",
-    "informal_claim": "For constant real normed algebra elements a and b bounded.",
+    "informal_claim": "For constant a and b of norm at most m, the holonomy of a small square differs from its curvature term by at most a constant times the side cubed.",
     "key_tactic_idioms": [
       "refine",
       "rw",
@@ -119,5 +120,6 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Combine constant-connection commutator bounds with Dyson second-order transport."
+  "open_next_step": "Treat fields that vary in space.",
+  "history": "Curvature as holonomy around small loops goes back to Cartan and Ambrose. Wilson put it on a lattice in 1974."
 }

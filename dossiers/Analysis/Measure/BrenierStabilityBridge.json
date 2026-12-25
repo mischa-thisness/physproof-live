@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure-kernel bridge (scope=clauses, E0, no physical dynamics) re-exporting from OpenAIMath2026 sharp 1/3 Wasserstein-2 Holder L2 stability and exponent-optimality.",
+    "plain_thesis": "Move a uniform mass onto a target shape as cheaply as possible. If the target changes by W, the best map changes by at most C W^(1/3), and no larger exponent works.",
     "formal_envelope": "Covers dimension at least two for quadratic optimal maps from a uniform compact convex source to compactly supported targets.",
     "proof_engine": "Discharges both clauses from upstream OAI.Problem358 via exact and simp and gates standard three-axiom."
   },
@@ -35,7 +35,7 @@
       "origin": {
         "bib_key": "Delalande2023Brenier",
         "ref": "Theorem 1.1 & Section 4",
-        "role": "Establishes the sharp 1/3 Wasserstein-2 Holder stability exponent and optimality counterexample."
+        "role": "Proves quantitative stability of optimal maps, with a smaller exponent."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
@@ -62,7 +62,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Pure mathematical optimal-transport geometry (E0, no direct empirical observable) valid on compact convex Euclidean.",
+      "validity_envelope": "Uniform source on a compact convex body in dimension 2 or more, and targets supported in a fixed compact set.",
       "where_idealization_breaks": [
         "Unbounded source or target supports with heavy power-law tails violating compactness of K."
       ],
@@ -78,14 +78,15 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Under quadratic transport cost from a uniform law on compact convex K in dimension at least two, `brenier_one_third_stability` bounds L2 map drift.",
+    "physical_picture": "What is the cheapest way to move a pile of sand into a given shape? Under squared-distance cost there is one best transport map. If the target shape is slightly wrong, the map is slightly wrong too, but far more than you would hope: the error can grow like a cube root.",
     "paper_vs_kernel_trap": "Delalande-Merigot Theorem 1.1 allows general positive bounded source densities on K, whereas this clauses-scoped term-mode bridge fixes the source.",
     "key_equation_ascii": "||T_mu - T_nu||_{L2(P)} <= C * W_2(mu, nu)^(1/3)  (sharp for d >= 2)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",
       "gate0-anti-goodhart"
-    ]
+    ],
+    "try_it": "Take a target that is off by 0.001. The cube root of 0.001 is 0.1, so the map can move by an amount of that order. On a line there is no such loss."
   },
   "counterfactuals": [
     {
@@ -114,7 +115,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Analysis.Measure.BrenierStability.brenier_one_third_stability",
-    "informal_claim": "For d >= 2, compact convex K with nonempty interior, and compact nonempty Y in OAI.Problem358.E.",
+    "informal_claim": "Move a uniform mass onto a target shape as cheaply as possible. If the target changes by W, the best map changes by at most C W^(1/3), and no larger exponent works.",
     "key_tactic_idioms": [],
     "anti_goodhart_lesson": "Pairing an upper-bound inequality with an explicit optimality lower-bound witness (brenier_one_third_sharp) prevents trivialized constants.",
     "difficulty_tier": "grad_research"
@@ -131,5 +132,7 @@
       }
     ]
   },
-  "open_next_step": "Bridge OAI.Problem358.E d explicitly to Mathlib EuclideanSpace R (Fin d) and connect Wasserstein-2 stability."
+  "open_next_step": "Bridge OAI.Problem358.E d explicitly to Mathlib EuclideanSpace R (Fin d) and connect Wasserstein-2 stability.",
+  "history": "Delalande and Merigot proved stability with the smaller exponent 1/6 in 2023, under weaker assumptions on the source.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
 }

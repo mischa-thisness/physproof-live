@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Couples Busy Beaver halting horizons to bit-vector user-mode orbits and four-phase SocCore RTL execution.",
-    "formal_envelope": "Whole-scope pure-kernel proof (assert_pure_kernel) of BitVec B reachability < 2^B, U-mode 4-phase SocCore.",
-    "proof_engine": "Transports Fintype.card (BitVec B) = 2^B pigeonhole orbit revisits across Equiv."
+    "plain_thesis": "A real chip has finite memory, so it must repeat itself: with B bits, within 2^B steps. An ideal computer has no such leash, and its longest finite run outgrows every formula.",
+    "formal_envelope": "Proves the limit for a model of a RISC-V chip, shows with a 3-bit loop that it cannot be improved, and compares it with the Busy Beaver function.",
+    "proof_engine": "Pigeonhole: 2^B + 1 moments cannot all show different states."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -23,34 +23,35 @@
     "adversarial_guards": [
       "PhysProof.BusyBeaverHardwareBridge.counterLoopSoc_tight_3bit_horizon"
     ],
-    "audit_notes": "Pure-kernel verified (three standard Lean axioms via assert_pure_kernel, zero sorrys, scope=whole)."
+    "audit_notes": "Fully proved for the chip model. Each instruction takes four clock ticks."
   },
   "literature": {
     "bib_keys": [
-      "NielsenChuang2010",
+      "Rado1962",
+      "Aaronson2020",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "NielsenChuang2010",
-        "ref": "Ch. 3.1 (Finite-state automata periodicity vs universal)",
-        "role": "Theoretical distinction between bounded-memory periodic state spaces and unbounded halting functions"
+        "bib_key": "Rado1962",
+        "ref": "Bell Syst. Tech. J. 41, 877 (1962)",
+        "role": "Introduces the Busy Beaver function."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "Foundations.AlgorithmicInfo.BusyBeaverHardwareBridge (P)",
-        "role": "Bridges PhysProof BusyBeaver theory directly to Stage3Isa U-mode orbits and SocCore four-phase."
+        "ref": "BusyBeaverHardwareBridge",
+        "role": "Our own proof."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Factors Stage3Isa U-mode orbits through an explicit B-bit projection Stage3UmodeFactorsThrough and requires initial.",
+    "hypothesis_delta": "Assumes that the B visible bits decide the next B visible bits.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Combines Mathlib Fintype pigeonhole arguments with BitVec equivalences.",
-      "physlib_physlean": "No hardware ISA/RTL or computability watchdog bridges.",
-      "coq_rocq": "Kami verifies RISC-V RTL pipelines in Coq without.",
-      "isabelle_afp": "AFP formalizes ISA models and Turing machines separately.",
-      "other_lean": "Uniquely couples L6 computability metatheory in PhysProof."
+      "mathlib4": "Mathlib supplies the general background, not this link between chips and Busy Beaver.",
+      "physlib_physlean": "No PhysLean formalization of this link between chips and Busy Beaver is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this link between chips and Busy Beaver is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this link between chips and Busy Beaver is recorded here.",
+      "other_lean": "No other Lean formalization of this link between chips and Busy Beaver is recorded here."
     }
   },
   "empirical": {
@@ -61,9 +62,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Deterministic synchronous Stage3Isa U-mode and four-phase SocCore RTL execution with fixed.",
+      "validity_envelope": "A chip model with no input and no interrupts.",
       "where_idealization_breaks": [
-        "External MMIO inputs, DMA writes, or asynchronous timer interrupts break."
+        "Input from outside can postpone a repeat forever."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,20 +78,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A deterministic processor whose user-mode observable factors through B state bits visits at most 2^B.",
-    "paper_vs_kernel_trap": "Paper models treat one instruction as one clock tick on a finite state set, whereas SocCore.",
-    "key_equation_ascii": "card(BitVec B) = 2^B => min_reach_step < 2^B (4 * 2^B RTL cycles); eventually BBFuelS",
+    "physical_picture": "A real chip has a finite memory, so it must repeat itself: with B bits, after at most 2^B steps. An ideal computer has no such leash. Its longest finite run, the Busy Beaver number, outgrows every formula a computer can evaluate.",
+    "paper_vs_kernel_trap": "The limit holds for the bits you watch only if they decide their own future. That is the hypothesis `Stage3UmodeFactorsThrough`. With input from outside it fails.",
+    "key_equation_ascii": "first repeat <= 2^B steps = 4 x 2^B clock ticks",
     "glossary_anchors": [
       "physproof-soc",
       "computability-bb-ck",
       "pmp"
-    ]
+    ],
+    "try_it": "The proved example is a loop with a 2-bit counter and one bit for its place in the program: 8 states, first repeat at step 8. With 64 bits and a billion steps a second, the bound is 585 years."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Active non-halted and non-trapped guard in RTL phase ad",
       "formal_binder": "(hH : (st.arch.halted || st.arch.trapped) = false)",
-      "what_breaks_if_dropped": "When halted or trapped is true, rtlRun becomes a phase-preserving no-op.",
+      "what_breaks_if_dropped": "A halted chip does nothing more, and the count of steps loses its meaning.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -108,13 +110,13 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.BusyBeaverHardwareBridge.soc_umode_bitvec_horizon_and_watchdog_bound",
-    "informal_claim": "Any target predicate on a B-bit-factored Stage3Isa U-mode orbit reachable on 4-phase SocCore.",
+    "informal_claim": "If B bits decide their own next value on the chip, they repeat within 2^B steps, and any pattern that is ever reached is reached before step 2^B.",
     "key_tactic_idioms": [
       "Fintype pigeonhole cycle",
       "Function.iterate conjuga",
       "Four-phase SocState fetc"
     ],
-    "anti_goodhart_lesson": "Proving an upper bound without a concrete tight witness risks loose.",
+    "anti_goodhart_lesson": "An upper bound says little until an example meets it. The 3-bit loop does.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -129,5 +131,6 @@
       }
     ]
   },
-  "open_next_step": "Couple the SocCore RTL cycle watchdog bound with LandauerTile cumulative bit-erasure."
+  "open_next_step": "Turn the limit into a hardware watchdog.",
+  "history": "Tibor Rado invented the Busy Beaver game in 1962 to show a function that no computer can calculate."
 }

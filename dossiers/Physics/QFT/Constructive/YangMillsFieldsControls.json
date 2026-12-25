@@ -1,8 +1,8 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.YangMillsFieldsControls",
   "fingerprints": {
-    "decl_sig_sha256": "7a46ce875a42d4a1aef7a0acd1cc472d20dcc3e3d2d4b512ff02490166e077e6",
-    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "decl_sig_sha256": "91078d3a5f08d4ac2db378018de05d85b8ca9e8a49512ddeb15140a3fb81f63d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
   "coverage_tier": "deep",
@@ -13,8 +13,8 @@
   },
   "summary": {
     "plain_thesis": "Checks that clauses of the Yang-Mills statement can fail, and that its lattice clauses can be met for SU(2).",
-    "formal_envelope": "A zero field fails the four-point clause. A field whose two-point function behaves like c/|x|^8, with c positive, fails the short-distance clause. For SU(2) the Casimir number is 4.",
-    "proof_engine": "Limits near zero distance, and matrix calculations for SU(2)."
+    "formal_envelope": "A zero field fails the four-point clause. A two-point function like c/|x|^8, with c positive, fails the short-distance clause. A copied or rescaled basis field fails independence. For SU(2) the Casimir number is 4.",
+    "proof_engine": "Limits near zero distance, limits of lattice correlations, and matrix calculations for SU(2)."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -22,7 +22,8 @@
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
       "PhysProof.WilsonContinuum.not_connectedFourPointAt_of_eq_zero",
-      "PhysProof.WilsonContinuum.not_hasAsymptoticFreedomAt_of_scaling"
+      "PhysProof.WilsonContinuum.not_hasAsymptoticFreedomAt_of_scaling",
+      "PhysProof.WilsonContinuum.not_independentFields_of_rescaled"
     ],
     "audit_notes": "Standard axioms only. No theory here meets every clause; finding one would solve the open problem."
   },

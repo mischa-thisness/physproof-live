@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "06d49f2599425fafb112b06c491b3dda8759cafee90a84a4ae7e7d3578fbb0c4",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "fcc11ea502ff539109527ecf827f7bacbdcc8411d4fd37499df46eace245f715"
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -12,83 +12,57 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves from the 1D Schwarzschild radial null effective.",
-    "formal_envelope": "Proves schwarzschildLapse_at_horizon at r = 2*M.",
-    "proof_engine": "Pure-kernel real analysis."
+    "plain_thesis": "Around a black hole, light can travel in a circle at one and a half times the horizon radius. Closer light falls into the hole.",
+    "formal_envelope": "Proves that the barrier for light has exactly one peak, at r = 3M, for every mass, and gives the size of the shadow.",
+    "proof_engine": "Factors the difference between the peak and any other point as a square."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel formalization verified."
+    "audit_notes": "Fully proved from the one-dimensional equation for light rays."
   },
   "literature": {
     "bib_keys": [
-      "Witten2022CrossedProduct",
-      "PhysProof2026",
-      "CODATA2022"
+      "EHT2019",
+      "CODATA2022",
+      "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Witten2022CrossedProduct",
-        "ref": "Sec. 2 (Static Schwarz)",
-        "role": "Schwarzschild lapse geometry generating the 1D."
+        "bib_key": "EHT2019",
+        "ref": "Paper I",
+        "role": "Measures the ring that surrounds the shadow."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PhysProof.Physics.Gravity.PhotonSphere & Validation.Uni",
-        "role": "First-principles formalization of Schwarzschild null effective potential, r_ph = 3M global maximum."
+        "ref": "PhotonSphere",
+        "role": "Our own proof."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Starts directly from the G = c = 1 reduced.",
+    "hypothesis_delta": "Starts from the known barrier formula, not from the curved spacetime itself.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Uses Mathlib HasDerivAt calculus; relativistic.",
-      "physlib_physlean": "Not present in PhysLean.",
-      "coq_rocq": "No black-hole photon-sphere or shadow.",
-      "isabelle_afp": "No Schwarzschild null geodesic effective-potential.",
-      "other_lean": "First pure-kernel Lean 4 derivation."
+      "mathlib4": "Mathlib supplies the general background, not the light circle of a black hole.",
+      "physlib_physlean": "No PhysLean formalization of the light circle of a black hole is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of the light circle of a black hole is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of the light circle of a black hole is recorded here.",
+      "other_lean": "No other Lean formalization of the light circle of a black hole is recorded here."
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Dimensionless Schwarzschild critical.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.Unified",
-        "validation_theorem": "PhysProof.schwarzschild_geodesic_photon_sphere_extremum_matches_derived",
-        "theory_decl": "PhysProof.Physics.Gravity.PhotonSphere.criticalImpactParameter",
-        "measurement_decl": "PhysProof.kerr_shadow_radius_coefficient",
-        "citation_key": "doi:10.1093/mnras/131.3.463"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
-    "benchmarks": [
-      {
-        "experiment": "Kerr shadow coefficient √27 ≈ 5.196 (Schwarzschild)",
-        "bib_key": "CODATA2022",
-        "citation_key": "doi:10.1093/mnras/131.3.463",
-        "year": 1966,
-        "method_apparatus": "Bardeen 1973 Black Holes (Les Houches); Synge MNRAS 131, 463 (1966)",
-        "measured_value": "1299/250",
-        "error_budget": {
-          "stat_1sigma": "combined_only (1/200)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
-        },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
-        "falsifies_rivals": [],
-        "indirect_downstream": false,
-        "in_physproof_omnibus": true
-      }
-    ],
+    "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Geometric-optics null rays in vacuum.",
+      "validity_envelope": "Light rays around a black hole that does not spin.",
       "where_idealization_breaks": [
-        "Rapid Kerr black-hole spin deforms."
+        "Spin shifts the light circle and flattens the shadow slightly."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -102,18 +76,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In schwarzschildNullPotential, balancing the barrier against -2M/r peaks at photonSphereRadius.",
-    "paper_vs_kernel_trap": "Notes only vanish schwarzschildNullPotentialDeriv at 3M; Lean also proves global maximality via schwarzschildNullPotential_peak_sub_eq.",
-    "key_equation_ascii": "V_eff(r) = (1 - 2*M/r)/r^2 <= V_eff(3*M)",
+    "physical_picture": "At one and a half times the radius of a black hole, light can go round in a circle. Slightly closer and it falls in, slightly further out and it escapes. That knife edge, `photonSphereRadius`, draws the dark disc in the famous picture of 2019.",
+    "paper_vs_kernel_trap": "A vanishing slope at 3M could also be a dip or a bend. `schwarzschildNullPotential_peak_sub_eq` shows that every other radius lies strictly lower.",
+    "key_equation_ascii": "V(r) = (1 - 2M/r) / r^2 <= V(3M) = 1 / (27 M^2)",
     "glossary_anchors": [
       "assert-pure-kernel"
-    ]
+    ],
+    "try_it": "The light circle is at 3M, but the shadow looks larger, because gravity bends the light on its way out: its radius is 3 sqrt(3) M = 5.20 M. For the black hole in the galaxy M87 that is a disc 40 microarcseconds wide, like an orange on the Moon."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Strict displacement from",
       "formal_binder": "(hne : r ≠ photonSphereRadius M)",
-      "what_breaks_if_dropped": "At r = 3*M, the squared factor (r).",
+      "what_breaks_if_dropped": "At r = 3M itself both sides are equal, so the strict inequality fails.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Physics.Gravity.PhotonSphere.schwarzschildNullPotential_at_photonSphere",
       "witness_module": "PhysProof.Physics.Gravity.PhotonSphere"
@@ -127,29 +102,19 @@
     "primary_pillar": "gravity-holography",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "m for r_ph = 3GM/c^2 and b_c = 3√3",
-    "codata_or_pdg_anchor": "CODATA 2022 G = 6.67430(15)e-11 m^3",
-    "characteristic_lab_scale": "230 GHz (1.3 mm) EHT VLBI",
-    "breakdown_scale": "Near-extremal spin |a/M| -> 1",
-    "falsification_protocol": {
-      "observable_inequality": "|θ_sh · D · c^2 / (2 G M) - 3√3| <= 2",
-      "apparatus_class": "Millimeter/sub-millimeter Very Long",
-      "refuting_outcome": "Statistically significant deviation",
-      "executable_check_ref": "PhysProof.schwarzschild_geodesic_photon_sphere_extremum_matches_derived"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Physics.Gravity.PhotonSphere.schwarzschildNullPotential_lt_peak_of_ne",
-    "informal_claim": "For M > 0 and r > 0 with r.",
+    "informal_claim": "For M > 0 and every r > 0 other than 3M, the barrier at r is strictly lower than at 3M.",
     "key_tactic_idioms": [
       "Mathlib HasDerivAt",
       "Exact rational pea"
     ],
-    "anti_goodhart_lesson": "Checking f'(3M) = 0 alone does not prove.",
+    "anti_goodhart_lesson": "A zero derivative is not yet a maximum. Compare with every other point.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Derive the radial null effective."
+  "open_next_step": "Derive the barrier from the curved spacetime.",
+  "history": "David Hilbert found the circular light orbit in 1917. Synge described the shadow in 1966, and the Event Horizon Telescope took the first picture in 2019."
 }

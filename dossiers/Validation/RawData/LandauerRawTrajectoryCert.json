@@ -12,56 +12,93 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Certifies rational ln(2) bounds between ln2Lo1e6 and ln2Hi1e6 against erasure work.",
-    "formal_envelope": "Operates strictly in ZeroAxiomKit pure Init arithmetic.",
-    "proof_engine": "Uses 8-term odd-harmonic ln(2) series rational."
+    "plain_thesis": "Four published averages for erasing one bit all lie above the Landauer limit of 0.693 kT, within errors for the slowest runs.",
+    "formal_envelope": "Pins ln 2 between 0.693147 and 0.693148 with whole-number arithmetic.",
+    "proof_engine": "Sums eight terms of a series for ln 2 and bounds the rest."
   },
   "epistemic_audit": {
     "headline_scope_grade": "special_case",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Zero-axiom pure-CIC_0 E4 retrospective canonical."
+    "audit_notes": "Uses four averages from two papers, Berut 2012 and Jun 2014. Despite the module's name, no single trajectories are stored."
   },
   "literature": {
     "bib_keys": [
       "Landauer1961",
+      "Berut2012",
+      "Jun2014",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
         "bib_key": "Landauer1961",
-        "ref": "IBM J. Res. Dev. 5(3),",
-        "role": "k_B T ln 2 irreversible bit-erasure dissipation floor"
+        "ref": "IBM J. Res. Dev. 5, 183 (1961)",
+        "role": "The limit of kT ln 2 for erasing one bit."
       },
       "direct_formalized_source": {
-        "bib_key": "PhysProof2026",
-        "ref": "Nature 483, 187-189 & Jun et al. PRL 113, 190601 (2014)",
-        "role": "Colloidal-particle asymptotic and finite-time erasure work summary statistics"
+        "bib_key": "Berut2012",
+        "ref": "Nature 483, 187 (2012); Jun et al., PRL 113, 190601 (2014)",
+        "role": "The published averages."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Verifies exact integer-scaled summary means.",
+    "hypothesis_delta": "Compares averages and errors, not distributions.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Independent of Mathlib4; proved entirely.",
-      "physlib_physlean": "PhysLean contains no zero-axiom experimental.",
-      "coq_rocq": "Comparable in spirit to reflective.",
-      "isabelle_afp": "No analogous zero-axiom colloidal Landauer.",
-      "other_lean": "Pairs with Wasm nanoda_lib independent."
+      "mathlib4": "Mathlib supplies the general background, not measured erasure work.",
+      "physlib_physlean": "No PhysLean formalization of measured erasure work is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of measured erasure work is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of measured erasure work is recorded here.",
+      "other_lean": "No other Lean formalization of measured erasure work is recorded here."
     }
   },
   "empirical": {
-    "tier": "E4",
+    "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Empirical observable linked.",
+    "observable": "Published average work to erase one bit, from Berut 2012 and Jun 2014.",
     "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
-    "benchmarks": [],
+    "benchmarks": [
+      {
+        "experiment": "Slow erasure of one bit, Berut and colleagues",
+        "bib_key": "Berut2012",
+        "citation_key": "doi:10.1038/nature10872",
+        "year": 2012,
+        "method_apparatus": "Glass bead in a double well made by light",
+        "measured_value": "0.71 kT",
+        "error_budget": {
+          "stat_1sigma": "combined_only (0.05)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "0.3 errors above ln 2",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      },
+      {
+        "experiment": "Slow erasure of one bit, Jun and colleagues",
+        "bib_key": "Jun2014",
+        "citation_key": "doi:10.1103/physrevlett.113.190601",
+        "year": 2014,
+        "method_apparatus": "Bead in a feedback trap",
+        "measured_value": "0.71 kT",
+        "error_budget": {
+          "stat_1sigma": "combined_only (0.03)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "0.6 errors above ln 2",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
     "regime_and_breakdown": {
-      "validity_envelope": "Holds across all models satisfying the explicit Lean.",
+      "validity_envelope": "One bit stored in the position of a bead in a double well at room temperature.",
       "where_idealization_breaks": [
-        "Fails outside the formalized domain."
+        "A bit that starts out partly known can be erased for less."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,18 +112,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Checks berut2012Asymptotic and jun2014Asymptotic optical-tweezer bit-erasure means against the rational ln2Lo1e6 floor.",
-    "paper_vs_kernel_trap": "Computing ln(2) via eight-term ln2SeriesNum8 avoids importing real-analysis axioms for Real.log 2.",
-    "key_equation_ascii": "693147 / 10^6 < ln(2) < 693148 / 10^6 <= wMean1e6",
+    "physical_picture": "Erase one bit as gently as you can and heat still appears, at least 0.693 kT of it. Two laboratories measured this Landauer limit with a single bead held by light or by an electric trap: 0.71 for slow erasure, and more when they hurried.",
+    "paper_vs_kernel_trap": "The name says trajectories, but the inputs are four printed averages with their errors. The slow results, 0.71 +/- 0.05 and 0.71 +/- 0.03, sit on the limit within errors. The theorem therefore shows agreement with Landauer, not a strict excess.",
+    "key_equation_ascii": "ln 2 = 0.693...:  slow 0.71 +/- 0.05 and 0.71 +/- 0.03;  fast 1.05 +/- 0.07 and 0.86 +/- 0.03   (units of kT)",
     "glossary_anchors": [
       "assert-pure-kernel"
-    ]
+    ],
+    "try_it": "Plot the four averages against erasure speed with a line at 0.693. The slow points touch the line and the fast ones float above it. No point lies below by more than its error."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Thermodynamic Landauer floor on asymptotic mean",
       "formal_binder": "(h : checkLandauerTrajectory t = true)",
-      "what_breaks_if_dropped": "A sub-Landauer asymptotic mean wMean1e6 = 520000 +/- error violates the bound.",
+      "what_breaks_if_dropped": "An average of 0.52 +/- 0.03 would lie far below ln 2, and the check rejects it.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -101,28 +139,29 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "dimensionless / rational SI observable",
-    "codata_or_pdg_anchor": "CODATA 2022 / PDG 2024 rational constants",
-    "characteristic_lab_scale": "Published laboratory regime",
-    "breakdown_scale": "Outside certified PriorRegime domain",
+    "si_dimensions": "energy in units of kT",
+    "codata_or_pdg_anchor": "Exact Boltzmann constant, k = 1.380649e-23 J/K",
+    "characteristic_lab_scale": "One micrometre-sized bead at room temperature",
+    "breakdown_scale": "Erasure times shorter than the bead's relaxation time",
     "falsification_protocol": {
-      "observable_inequality": "|y_obs - y_th| <= k * sigma",
-      "apparatus_class": "Peer-reviewed experimental setup",
-      "refuting_outcome": "Measured band disjoint from theoretical",
+      "observable_inequality": "average work >= kT ln 2",
+      "apparatus_class": "Optical or feedback trap",
+      "refuting_outcome": "An average for slow erasure below 0.693 kT by many errors",
       "executable_check_ref": null
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Validation.RawData.LandauerRawTrajectoryCert.negControl_subLandauer_finiteTime_rejected",
-    "informal_claim": "Certifies pure-CIC_0 rational ln(2) bracketing.",
+    "informal_claim": "Four published averages for one-bit erasure respect the limit ln 2 within their errors.",
     "key_tactic_idioms": [
       "cases",
       "rw"
     ],
-    "anti_goodhart_lesson": "State every physical domain hypothesis explicitly.",
+    "anti_goodhart_lesson": "An average below the limit by many errors must be rejected, and the file tests that case.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Link LandauerRawTrajectoryCert bounds to real-valued LandauerLadderTest limits."
+  "open_next_step": "Add the trajectory data and compute the averages from them.",
+  "history": "Landauer proposed the limit in 1961. Berut and colleagues tested it in 2012, and Jun, Gavrilov and Bechhoefer sharpened the test in 2014."
 }

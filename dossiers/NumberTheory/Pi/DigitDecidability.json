@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure computability module proving base-b Table-Maker bounds under effective irrationality and unconditionally refuting Martin-Lof randomness.",
-    "formal_envelope": "Proves conditional base-b (b >= 2) totalBaseDigit under HasEffectiveIrrationalityBound, plus unconditional computability.",
-    "proof_engine": "Translates carry-boundary digit runs into rational proximity inequalities contradicting effective irrationality."
+    "plain_thesis": "Two results. If a number is not too close to simple fractions, a program can always decide each of its digits. And the digits of pi, however random they look, are not random in the strict sense.",
+    "formal_envelope": "The first needs a known bound on how close fractions can come. The second holds without conditions.",
+    "proof_engine": "Turns a long run of zeros or nines into a fraction that is too close."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -27,34 +27,36 @@
       "PhysProof.NumberTheory.Pi.piBinarySeq_not_MLRandom",
       "PhysProof.NumberTheory.Pi.piBinarySeq_not_computableMLRandom"
     ],
-    "audit_notes": "CC0-1.0 pure-kernel computability module (assert_pure_kernel; PP-0167, PP-0168; scope=whole; zero sorrys; zero custom axioms)."
+    "audit_notes": "Fully proved. No statement about the statistics of the digits of pi is made."
   },
   "literature": {
     "bib_keys": [
       "Kolmogorov1965",
+      "LiVitanyi2019",
+      "ZeilbergerZudilin2020",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
         "bib_key": "Kolmogorov1965",
-        "ref": "Plain algorithmic description complexity K(x_1...x_n) o",
-        "role": "Establishes logarithmic complexity O(log n) for prefixes of deterministic computable sequences, separating."
+        "ref": "Sec. 1",
+        "role": "Measures randomness by the length of programs."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PP-0167 and PP-0168 in PhysProof.NumberTheory.Pi.DigitD",
-        "role": "Unifies effective irrationality defeat of the Table-Maker's Dilemma with O(log n) Kolmogorov."
+        "ref": "DigitDecidability",
+        "role": "Our own proof."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Takes HasEffectiveIrrationalityBound as hypothesis for totalBaseDigit, and refutes both ComputableMLRandom and MLRandom.",
+    "hypothesis_delta": "The bound on fractions is an assumption of the first theorem.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib4 lacks ComputableReal, Martin-Lof tests, plain Kolmogorov complexity.",
-      "physlib_physlean": "No overlap; pure computable analysis, algorithmic information theory.",
-      "coq_rocq": "Coq Exact Real Arithmetic (CoRN/Flocq) studies rounding.",
-      "isabelle_afp": "Isabelle AFP formalizes Kolmogorov complexity basics and real.",
-      "other_lean": "Unifies PhysProof's ComputableReal and MartinLofRandomness foundations with diophantine."
+      "mathlib4": "Mathlib supplies the general background, not this pair of results.",
+      "physlib_physlean": "No PhysLean formalization of this pair of results is recorded here.",
+      "coq_rocq": "Has work on correct rounding of real numbers.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this pair of results is recorded here.",
+      "other_lean": "No other Lean formalization of this pair of results is recorded here."
     }
   },
   "empirical": {
@@ -65,9 +67,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Pure recursion theory, computable analysis, and diophantine approximation for ComputableReal numbers.",
+      "validity_envelope": "Computable real numbers.",
       "where_idealization_breaks": [
-        "Rationals have infinite trailing runs of 0 or (b)."
+        "Fractions such as 1/2 have endless runs of zeros and nines."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -81,20 +83,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Base-b extraction stalls only across long 0 or (b - 1) carry runs; effective irrationality.",
-    "paper_vs_kernel_trap": "ComputableReals lack decidable digits in general: fixed-depth totalBaseDigit requires HasEffectiveIrrationalityBound, while piBinarySeq is computable via irrational_pi.",
-    "key_equation_ascii": "RunLength_b(alpha, n) <= (M - 1)*n + K; K_plain(pi[0..n <= log_2(n) + c, not Comput])",
+    "physical_picture": "Is pi random? Its digits pass every test of chance we have, yet a short program prints them all, so in the strict sense they are not random. The other half shows why a computer can always decide how to round: `tableMakersDilemma_defeat`.",
+    "paper_vs_kernel_trap": "Knowing a number to any accuracy does not give its digits. Is 0.4999... going to stay below one half? `HasEffectiveIrrationalityBound` limits how long the doubt can last.",
+    "key_equation_ascii": "run of 0s or 9s starting at digit n  <=  (M - 1) n + K",
     "glossary_anchors": [
       "computability-bb-ck",
       "pi-normality",
       "assert-pure-kernel"
-    ]
+    ],
+    "try_it": "Digits 762 to 767 of pi are 999999. Feynman joked that he would recite pi up to there and end with 'nine nine nine nine nine nine and so on'. With the best known M for pi, 7.1, a run from digit n is at most about 6.1 n digits long, plus a constant."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Effective irrationality bound on ComputableReal target",
       "formal_binder": "(hα : HasEffectiveIrrationalityBound x.toReal M C)",
-      "what_breaks_if_dropped": "Rationals and Liouville reals cluster near b^(-n) boundaries, breaking fixed-depth totalBaseDigit.",
+      "what_breaks_if_dropped": "Without the bound, a number can sit so close to a fraction that no fixed effort decides the digit.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -112,13 +115,13 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.NumberTheory.Pi.tableMakersDilemma_defeat",
-    "informal_claim": "For b >= 2, irrationality exponent M caps 0/(b - 1) runs.",
+    "informal_claim": "In base b, if fractions p/q stay further from the number than C/q^M, then a run of zeros or of highest digits from place n has length at most (M-1) n + K.",
     "key_tactic_idioms": [
       "carry-boundary rational ",
       "ComputableReal alternati",
       "universal bit-machine pr"
     ],
-    "anti_goodhart_lesson": "Using classical noncomputable floor extraction hides the undecidability of base-b digits.",
+    "anti_goodhart_lesson": "A definition that picks digits by magic hides the problem. Ask for a program.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -136,5 +139,6 @@
       }
     ]
   },
-  "open_next_step": "Instantiate polynomialLookaheadDepth with sharp explicit constants from effective Padé approximations."
+  "open_next_step": "Put in the best known constants for pi.",
+  "history": "Per Martin-Lof defined random sequences in 1966. Makers of tables have feared long runs of nines much longer."
 }

@@ -12,45 +12,45 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves pure-kernel canonical symplecticity for symplectic Euler, velocity/position Störmer-Verlet, triple-jump Yoshida composition (with order-1 and order-3 weight identities).",
-    "formal_envelope": "Real InnerProductSpace Q x Q (with CompleteSpace Q for ContDiff^2 Riesz-gradient corollaries), relational IsImplicitMidpointStep steps.",
-    "proof_engine": "Composes exact momentum and position shear maps with Schwarz-symmetric gradient Jacobians, verifies real cube-root-of-two."
+    "plain_thesis": "Four step-by-step methods for simulating motion keep areas in phase space exactly: symplectic Euler, Stormer-Verlet, Yoshida's fourth-order method and the implicit midpoint rule.",
+    "formal_envelope": "The headline treats Stormer-Verlet for energies of the form T(p) + V(q) with two continuous derivatives.",
+    "proof_engine": "Each step is a chain of simple shears, and every shear keeps areas."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "In-house pure-kernel development (E0, scope=clauses, AssertPureKernel on 16 theorems, 29 local declarations); proves algebraic Yoshida weights."
+    "audit_notes": "Fully proved in exact arithmetic. For Yoshida's method the weights are checked, not its order of accuracy."
   },
   "literature": {
     "bib_keys": [
-      "Arnold1989",
       "Yoshida1990",
-      "Mathlib4",
+      "HairerLubichWanner2006",
+      "Arnold1989",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Arnold1989",
-        "ref": "Canonical transformations and Hamiltonian phase flows",
-        "role": "Defines the canonical symplectic 2-form preserved by exact Hamiltonian shears and their."
+        "bib_key": "HairerLubichWanner2006",
+        "ref": "Geometric Numerical Integration",
+        "role": "Textbook on such methods."
       },
       "direct_formalized_source": {
         "bib_key": "Yoshida1990",
-        "ref": "Equations (2.7)-(2.11), 4th-order symmetric triple-jump",
-        "role": "Direct source for the cube-root-of-two composition weights formalized in yoshida4, yoshida_order1."
+        "ref": "Equations (2.7)-(2.11)",
+        "role": "Source of the fourth-order weights."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Generalizes shear symplecticity to any real InnerProductSpace Q via HasSymmetricJacobian, adding CompleteSpace Q for C^2 Riesz gradients.",
+    "hypothesis_delta": "Works in any real inner-product space that is complete.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib4 provides Fréchet derivatives, Schwarz symmetry, and real rpow, but no symplectic integrators, Yoshida compositions.",
-      "physlib_physlean": "No geometric numerical integrators, Störmer-Verlet, Yoshida 4th-order, or Cayley implicit midpoint theorems in PhysLean.",
-      "coq_rocq": "Coq numerical ODE libraries focus on Taylor and Runge-Kutta approximations rather.",
-      "isabelle_afp": "Isabelle AFP formalizes rigorous Runge-Kutta interval enclosures (ODE_Numerics) rather than symplectic form.",
-      "other_lean": "Feeds directly into ShadowHamiltonian, NegativeControls, and Track 5B RealBridge verified neural Duffing control."
+      "mathlib4": "Mathlib supplies the general background, not symplectic integrators.",
+      "physlib_physlean": "No PhysLean formalization of symplectic integrators is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of symplectic integrators is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of symplectic integrators is recorded here.",
+      "other_lean": "No other Lean formalization of symplectic integrators is recorded here."
     }
   },
   "empirical": {
@@ -63,7 +63,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Exact real-arithmetic time stepping on Q x Q with C^2 separable kinetic and potential.",
       "where_idealization_breaks": [
-        "Position-dependent adaptive time steps h(q, p) break canonical symplecticity."
+        "Changing the step size along the way destroys the property."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,20 +77,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Splitting a separable Hamiltonian into momentum kicks and position drifts makes each update an exact symplectic shear; composing.",
-    "paper_vs_kernel_trap": "Proving yoshida_order3 requires two_sub_cbrt_two_ne_zero and cbrt_two_cube with field_simp and nlinarith, ContDiff^2 Riesz-gradient theorems require CompleteSpace Q, and scope=clauses reflects.",
-    "key_equation_ascii": "IsSymplecticMap (stormerVerlet h (rieszGrad T) (rieszGrad V))",
+    "physical_picture": "To simulate planets for a billion years, the size of each step's error matters less than its kind. Kick the momentum, drift the position, and no area in phase space is ever created or lost. That is what symplectic means.",
+    "paper_vs_kernel_trap": "Textbooks draw the shears and move on. Lean asks that the second derivatives be symmetric, which `HasSymmetricJacobian` records. Rounding errors in a real computer are not covered.",
+    "key_equation_ascii": "p <- p - (h/2) V'(q);   q <- q + h T'(p);   p <- p - (h/2) V'(q)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",
       "mathlib4"
-    ]
+    ],
+    "try_it": "One step for a spring with h = 1: start at q = 1, p = 0. Kick: p = -0.5. Drift: q = 0.5. Kick: p = -0.75. The matrix of this step is [[0.5, 1], [-0.75, 0.5]], with determinant 0.25 + 0.75 = 1."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Symmetric Fréchet Jacobians of kinetic and potential fo",
       "formal_binder": "(hT : HasSymmetricJacobian Tgrad) (hV : HasSymmetricJac)",
-      "what_breaks_if_dropped": "Dropping HasSymmetricJacobian on Tgrad or Vgrad (or dropping ContDiff R 2 / CompleteSpace Q).",
+      "what_breaks_if_dropped": "Without symmetric second derivatives a kick can create area.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -113,14 +114,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Symplectic.stormerVerlet_contDiff_isSymplectic",
-    "informal_claim": "On any complete real inner-product space Q, for twice continuously differentiable kinetic and potential functionals T.",
+    "informal_claim": "For twice continuously differentiable T and V, the Stormer-Verlet step is a symplectic map for every step size h.",
     "key_tactic_idioms": [
       "have",
       "rw",
       "simp",
       "norm_num"
     ],
-    "anti_goodhart_lesson": "Proving symplecticity only for h = 0 or quadratic 1D oscillators misses nonlinear Fréchet.",
+    "anti_goodhart_lesson": "A linear spring alone would not test the theorem. It covers nonlinear springs too.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -135,5 +136,6 @@
       }
     ]
   },
-  "open_next_step": "Prove Banach fixed-point existence and smoothness of the implicit midpoint step map for small."
+  "open_next_step": "Prove that the implicit midpoint step exists for small h.",
+  "history": "Stormer used the method for the northern lights in 1907 and Verlet for molecules in 1967. Yoshida found the fourth-order version in 1990."
 }

@@ -12,29 +12,29 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves exact quadratic shadow-Hamiltonian invariance for 1-DOF harmonic-oscillator Stormer-Verlet and all-time energy bounds for |h*omega| < 2.",
-    "formal_envelope": "1-DOF unit-mass linear harmonic oscillator on R x R: unrestricted real omega, h for shadow invariance.",
-    "proof_engine": "Constructs hoShadowHamiltonian algebraically, proves one-step invariance by ring identities, sandwiches true energy against shadow."
+    "plain_thesis": "Stormer-Verlet on a spring does not keep the true energy, but it keeps a slightly different energy exactly. So the error stays bounded for ever.",
+    "formal_envelope": "Holds for a spring of frequency w whenever |h w| < 2.",
+    "proof_engine": "Finds the conserved quantity explicitly and compares it with the energy."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "In-house pure-kernel development (E0, scope=whole, AssertPureKernel, 33 local declarations): proves exact 1-DOF HO shadow-Hamiltonian invariance, uniform."
+    "audit_notes": "Fully proved in exact arithmetic for the linear spring."
   },
   "literature": {
     "bib_keys": [
-      "Arnold1989",
+      "HairerLubichWanner2006",
       "Yoshida1990",
-      "Mathlib4",
+      "Arnold1989",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Arnold1989",
-        "ref": "Harmonic oscillator phase flow and canonical quadratic ",
-        "role": "Exact continuous-time harmonic oscillator Hamiltonian dynamics benchmarked against discrete Verlet steps"
+        "bib_key": "HairerLubichWanner2006",
+        "ref": "Geometric Numerical Integration",
+        "role": "Textbook account of modified energies."
       },
       "direct_formalized_source": {
         "bib_key": "Yoshida1990",
@@ -43,14 +43,14 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Proves an exact closed-form quadratic shadow invariant on the 1-DOF linear harmonic oscillator rather than Yoshida's.",
+    "hypothesis_delta": "The linear case, where the shadow energy has a closed form.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib4 supplies trigonometric calculus and real inequalities but no symplectic shadow Hamiltonians or all-time Verlet energy.",
-      "physlib_physlean": "PhysLean formalizes quantum/classical harmonic oscillator kinematics without numerical Verlet shadow-Hamiltonian bounds.",
-      "coq_rocq": "Coq formalizes harmonic-oscillator trigonometric identities and ODE Taylor bounds without closed-form Störmer-Verlet.",
-      "isabelle_afp": "Isabelle AFP formalizes finite-horizon ODE interval enclosures rather than infinite-horizon symplectic shadow.",
-      "other_lean": "Pairs directly with Symplectic.Integrators and Symplectic.NegativeControls to complete PhysProof's geometric integration triad."
+      "mathlib4": "Mathlib supplies the general background, not shadow energies.",
+      "physlib_physlean": "No PhysLean formalization of shadow energies is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of shadow energies is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of shadow energies is recorded here.",
+      "other_lean": "No other Lean formalization of shadow energies is recorded here."
     }
   },
   "empirical": {
@@ -63,7 +63,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Exact real-arithmetic Störmer-Verlet integration of the linear harmonic oscillator on R x R within.",
       "where_idealization_breaks": [
-        "Nonlinear anharmonic oscillators (such as cubic/quartic Duffing potentials) admit only formal asymptotic BCH."
+        "Springs with curved forces have no exact shadow energy in general."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,20 +77,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "When |h*omega| < 2, verletHO advances harmonic-oscillator states along conserved ellipses of hoShadowHamiltonian.",
-    "paper_vs_kernel_trap": "General anharmonic shadow Hamiltonians are divergent asymptotic BCH series that only bound energy over finite horizons, whereas hoShadowHamiltonian.",
+    "physical_picture": "The simulated pendulum is not quite the real one, but it is exactly some pendulum. Verlet follows a slightly different energy, the shadow Hamiltonian, perfectly. So the true energy can only wobble, never drift.",
+    "paper_vs_kernel_trap": "For curved forces the shadow energy is a series that usually does not converge, and the guarantee holds only for a long but finite time. `hoShadowHamiltonian` is exact because the force is linear.",
     "key_equation_ascii": "|h*w| < 2  ==>  |E(Verlet^k z) - E(z)| <= ((h*w)^2 / (4 - (h*w)^2)) * E(z)  for all k",
     "glossary_anchors": [
       "assert-pure-kernel",
       "linarith",
       "mathlib4"
-    ]
+    ],
+    "try_it": "Put h w = 0.1 into the bound: 0.01 / 3.99, so the energy error stays under 0.25 percent for ever. For h w = 1 it is 1/3. At h w = 2 the bound blows up, and so does the method."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Linear stability step-size threshold |h * omega| < 2",
       "formal_binder": "(hstab : |h * ω| < 2)",
-      "what_breaks_if_dropped": "At |h * omega| = 2, the denominator 4 - (h * omega)^2 vanishes, hoShadowHamiltonian.",
+      "what_breaks_if_dropped": "At |h w| = 2 the divisor vanishes and the numerical motion grows.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -113,14 +114,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Symplectic.verletHO_energy_bounded_all_time",
-    "informal_claim": "Whenever |h * omega| < 2, the 1-DOF harmonic-oscillator energy along Stormer-Verlet iterates satisfies |hoEnergy omega.",
+    "informal_claim": "For |h w| < 2 the energy after any number of Verlet steps differs from the start by at most (h w)^2 / (4 - (h w)^2) times the start energy.",
     "key_tactic_idioms": [
       "have",
       "rw",
       "linarith",
       "ring"
     ],
-    "anti_goodhart_lesson": "Bounding energy error by k * C * h^3 over k steps compiles easily.",
+    "anti_goodhart_lesson": "A bound that grows with the number of steps is easy and says nothing about long times.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -135,5 +136,6 @@
       }
     ]
   },
-  "open_next_step": "Extend exact quadratic shadow-Hamiltonian analysis to coupled multi-mode harmonic lattices via normal-mode diagonalization."
+  "open_next_step": "Treat many coupled springs.",
+  "history": "The idea of a nearby exact energy became standard in the 1990s; Hairer, Lubich and Wanner explain it in their book."
 }

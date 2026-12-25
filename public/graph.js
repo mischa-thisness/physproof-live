@@ -128,7 +128,7 @@ const SUBSECTOR_TITLES = {
   'Validation.CondensedMatter': 'Condensed Matter Certs',
   'Validation.CosmologyGravity': 'Cosmology & Gravity',
   'Validation.QuantumGravity': 'Quantum Gravity',
-  'Validation.RawData': 'Raw-Data E4 Certs',
+  'Validation.RawData': 'Measurement Certs',
   'Targets.Grid': 'Lattice Grid',
 };
 
@@ -4562,6 +4562,8 @@ function isNoiseTraceEvent(ev) {
   let cachedCalloutH = 68;
   let paused = false;
   let rafId = 0;
+  // The set-up waits for the GPU. A filter or a resize during that wait must not start the frame loop.
+  let frameLoopReady = false;
   let lastOverlayTs = 0;
   let lastCamKey = '';
   let layoutMoving = true;
@@ -7990,7 +7992,7 @@ function isNoiseTraceEvent(ev) {
   }
 
   function wakeGraph(lingerMs = 500) {
-    if (!running || paused) return;
+    if (!frameLoopReady || !running || paused) return;
     clearBeaconTimer();
     idleUntilTs = Math.max(idleUntilTs, performance.now() + lingerMs);
     lastIdleStatus = false;
@@ -8626,6 +8628,7 @@ function isNoiseTraceEvent(ev) {
   updateBreadcrumbs();
   renderFreshnessPill();
   syncScrubberUi();
+  frameLoopReady = true;
   scheduleNextFrame();
 
   return {

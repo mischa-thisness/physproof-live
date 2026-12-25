@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "2758c1a6574944867489d082d0193c66d937f65f15b529dbf915ebfd64e0f735",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "9a7a12702833f3a0fa5a9c7f79a419717a606b683d19194e8864d066e2cb1ef1"
+    "empirical_links_sha256": "499feb6dd35de5e5ca21475327aaabdc7fba3ece115007154e9cfb390d235df3"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -53,18 +53,10 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Bekenstein entropy upper bound S_max / k_B = 2π.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.QuantumGravity.BekensteinTest",
-        "validation_theorem": "PhysProof.sgrA_entropy_saturates",
-        "theory_decl": "PhysProof.bekensteinBound",
-        "measurement_decl": "PhysProof.sgrA_mass",
-        "citation_key": "doi:10.3847/2041-8213/ac6674"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
@@ -109,18 +101,7 @@
     "primary_pillar": "gravity-holography",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "J K^-1 for thermodynamic entropy S = k_B ·",
-    "codata_or_pdg_anchor": "CODATA 2022 ℏ = 1.054571817e-34 J s, c.",
-    "characteristic_lab_scale": "Room-temperature Landauer bit erasure k_B T",
-    "breakdown_scale": "Strong-gravity non-spherical collapse where",
-    "falsification_protocol": {
-      "observable_inequality": "ln(N_states) <= 2π R E / (ℏ c) and Q_erase.",
-      "apparatus_class": "Quantum-thermodynamic bit-erasure calorimetry",
-      "refuting_outcome": "Reliable storage and readout of more",
-      "executable_check_ref": "PhysProof.sgrA_entropy_saturates"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.bekenstein_bounds_finiteSpectrum",

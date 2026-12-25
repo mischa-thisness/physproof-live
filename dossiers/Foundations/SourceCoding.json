@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "47d8494f7b1ff736881a1035389145c9f50e149b591567089d98847c3f200da9",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "300c3b501892696bacbf2ffeb36d4efa348b5fda1e41742adc0d0c4593ec2cf4"
+    "empirical_links_sha256": "ddb7299cc0645ee08d5b50b2af3e700e85a40e884b91692546954898122566f6"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -53,52 +53,12 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Expected lossless coding.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.InformationTheoryBenchmarksTest",
-        "validation_theorem": "PhysProof.source_coding_dyadic_robotNew_zero_redundancy_lt_duda2013_rans",
-        "theory_decl": "PhysProof.InformationTheory.robot_Hb",
-        "measurement_decl": "PhysProof.duda_2013_rans_overhead",
-        "citation_key": "doi:10.48550/arxiv.1311.2540"
-      },
-      {
-        "validation_module": "PhysProof.Validation.InformationTheoryBenchmarksTest",
-        "validation_theorem": "PhysProof.source_coding_uniform3_kraft_redundancy_gt_duda2013_rans",
-        "theory_decl": "PhysProof.InformationTheory.kraftAdmissible",
-        "measurement_decl": "PhysProof.duda_2013_rans_overhead",
-        "citation_key": "doi:10.48550/arxiv.1311.2540"
-      },
-      {
-        "validation_module": "PhysProof.Validation.InformationTheoryBenchmarksTest",
-        "validation_theorem": "PhysProof.source_coding_uniform3_achieves_bracket_above_duda2013_rans",
-        "theory_decl": "PhysProof.InformationTheory.source_coding_theorem",
-        "measurement_decl": "PhysProof.duda_2013_rans_overhead",
-        "citation_key": "doi:10.48550/arxiv.1311.2540"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
-    "benchmarks": [
-      {
-        "experiment": "ANS/rANS stream-coding redundancy E[L] - H(p) in bits/symbol (Duda 2013).",
-        "bib_key": "Duda2013",
-        "citation_key": "doi:10.48550/arxiv.1311.2540",
-        "year": 2013,
-        "method_apparatus": "Duda, Asymmetric Numeral Systems, arXiv:1311.2540 (2013); theoretical/benchmark redundancy band ~1e-3..1e-2 bits/symbol",
-        "measured_value": "1/200",
-        "error_budget": {
-          "stat_1sigma": "combined_only (1/250)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
-        },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
-        "falsifies_rivals": [],
-        "indirect_downstream": false,
-        "in_physproof_omnibus": true
-      }
-    ],
+    "benchmarks": [],
     "regime_and_breakdown": {
       "validity_envelope": "Known finite-alphabet memoryless.",
       "where_idealization_breaks": [
@@ -139,18 +99,7 @@
     "primary_pillar": "compute-info-silicon",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "1 (dimensionless information)",
-    "codata_or_pdg_anchor": "IEC 80000-13 bit/shannon",
-    "characteristic_lab_scale": "0 bits/symbol redundancy",
-    "breakdown_scale": "Single-shot non-dyadic",
-    "falsification_protocol": {
-      "observable_inequality": "H_2(p) <= E_p[L] < H_2(p) + 1",
-      "apparatus_class": "Lossless uniquely decodable",
-      "refuting_outcome": "A lossless uniquely decodable",
-      "executable_check_ref": "PhysProof.source_coding_dyadic_robotNew_zero_redundancy_lt_duda2013_rans"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.InformationTheory.source_coding_theorem",

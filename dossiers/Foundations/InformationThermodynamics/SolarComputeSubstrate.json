@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "52f718c2ca8a93ba06204bb525bb74aae1af17926340573fa3b42d4cc1648b50",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "8ae9e06b6938cd7f58eb28c6a5a1f8432cfbdf663e2de5e3e0ce55f79da7a95e"
+    "empirical_links_sha256": "b9c6ebbe4a29f1a403eaa700457506d356b65f56ac86675c4405949aec6a3d5e"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -53,73 +53,12 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Ratio of solar Landauer bit-erasure.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.SolarComputeTest",
-        "validation_theorem": "PhysProof.solar_s1005_lloyd_to_bekenstein_refresh_and_cold_sink_headroom_matches_derived",
-        "theory_decl": "PhysProof.InformationThermodynamics.sunLloydRestEnergyCeiling_ops_per_s",
-        "measurement_decl": "PhysProof.biosphere_neuronal_rate_measurement",
-        "citation_key": "doi:10.1073/pnas.1711842115"
-      },
-      {
-        "validation_module": "PhysProof.Validation.SolarComputeTest",
-        "validation_theorem": "PhysProof.solar_s997_bekenstein_refresh_time_and_biosphere_headroom_matches_derived",
-        "theory_decl": "PhysProof.InformationThermodynamics.sunLandauerRate_ops_per_s",
-        "measurement_decl": "PhysProof.biosphere_neuronal_rate_measurement",
-        "citation_key": "doi:10.1073/pnas.1711842115"
-      },
-      {
-        "validation_module": "PhysProof.Validation.SolarComputeTest",
-        "validation_theorem": "PhysProof.solar_s1005_rest_energy_per_bekenstein_bit_and_biosphere_refresh_matches_derived",
-        "theory_decl": "PhysProof.InformationThermodynamics.sunBekensteinCapacity_bits",
-        "measurement_decl": "PhysProof.biosphere_neuronal_rate_measurement",
-        "citation_key": "doi:10.1073/pnas.1711842115"
-      },
-      {
-        "validation_module": "PhysProof.Validation.SolarComputeTest",
-        "validation_theorem": "PhysProof.solar_w5_surpass_power_and_cold_sink_matches_derived",
-        "theory_decl": "PhysProof.InformationThermodynamics.biosphereNeuronalRate_ops_per_s",
-        "measurement_decl": "PhysProof.biosphere_neuronal_rate_measurement",
-        "citation_key": "doi:10.1073/pnas.1711842115"
-      },
-      {
-        "validation_module": "PhysProof.Validation.SolarComputeTest",
-        "validation_theorem": "PhysProof.solar_s993_landauer_power_per_op_and_surpass_luminosity_fraction_matches_derived",
-        "theory_decl": "PhysProof.InformationThermodynamics.solarTeff_K",
-        "measurement_decl": "PhysProof.biosphere_neuronal_rate_measurement",
-        "citation_key": "doi:10.1073/pnas.1711842115"
-      },
-      {
-        "validation_module": "PhysProof.Validation.SolarComputeTest",
-        "validation_theorem": "PhysProof.solar_s1001_cold_sink_to_photosphere_efficiency_and_landauer_interval_matches_derived",
-        "theory_decl": "PhysProof.InformationThermodynamics.sunLandauerRate_coldSink_ops_per_s",
-        "measurement_decl": "PhysProof.biosphere_neuronal_rate_measurement",
-        "citation_key": "doi:10.1073/pnas.1711842115"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
-    "benchmarks": [
-      {
-        "experiment": "Terrestrial biosphere neuronal capacity (upper bracket)",
-        "bib_key": "CODATA2022",
-        "citation_key": "doi:10.1073/pnas.1711842115",
-        "year": 2018,
-        "method_apparatus": "~10²⁴ neurons (Herculano-Houzel isotropic fractionator for vertebrates + invertebrate counts vs Bar-On 2018 biomass).",
-        "measured_value": "100000000000000000000000000",
-        "error_budget": {
-          "stat_1sigma": "combined_only (10000000000000000000000000)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
-        },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
-        "falsifies_rivals": [],
-        "indirect_downstream": false,
-        "in_physproof_omnibus": true
-      }
-    ],
+    "benchmarks": [],
     "regime_and_breakdown": {
       "validity_envelope": "Steady-state main-sequence solar bolometric.",
       "where_idealization_breaks": [
@@ -162,18 +101,7 @@
     "primary_pillar": "compute-info-silicon",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "W (J s^-1) for power; J for rest",
-    "codata_or_pdg_anchor": "CODATA 2022 k_B = 1.380649e-23 J",
-    "characteristic_lab_scale": "L_sun = 3.828e26 W (~6.9e45)",
-    "breakdown_scale": "Radiative waste-heat bottleneck",
-    "falsification_protocol": {
-      "observable_inequality": "biosphereNeuronalRate_ops_per_s.",
-      "apparatus_class": "Spaceborne total-solar-irradiance",
-      "refuting_outcome": "Measured terrestrial biological",
-      "executable_check_ref": "PhysProof.solar_s1005_lloyd_to_bekenstein_refresh_and_cold_sink_headroom_matches_derived"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.InformationThermodynamics.restEnergy_is_radiated_over_1e20_seconds",

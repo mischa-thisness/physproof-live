@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.YangMillsMassGap",
   "fingerprints": {
-    "decl_sig_sha256": "a16f043b449e6b4297f62b2ba53befe5a507484afdd8381b550fd6acdb1e1aa5",
+    "decl_sig_sha256": "b04d3afa45b0805e47e267cc3b14c26593bc804128e03c431c17d7c2ec41a2d1",
     "axiom_closure_sha256": "872caa4db1a4fba9519b40050477e657ef5d013499a6a4086a4a36192c160e30",
     "empirical_links_sha256": "0baee9cfd964560decf1916840b053433419f20abd3e64b6d5bdabbb391d3af6"
   },
@@ -50,7 +50,7 @@
         }
       ]
     },
-    "hypothesis_delta": "Weaker than the prize problem: no operator product expansion, and only the leading prediction of perturbation theory.",
+    "hypothesis_delta": "Weaker than the prize problem: no operator product expansion, and little from perturbation theory beyond the shape of one two-point function.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
       "mathlib4": "Supplies Lie groups and Hilbert spaces.",

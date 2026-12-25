@@ -32,7 +32,7 @@
       "origin": {
         "bib_key": "GelfandVilenkin1964",
         "ref": "Vol. 4, Ch. IV",
-        "role": "Background on measures in linear spaces."
+        "role": "General background on measures. The question itself is Rokhlin's."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
@@ -75,14 +75,15 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "On a probability space, strong mixing of pairs forces mixing of every finite order.",
+    "physical_picture": "Stir cream into coffee until any two spots are unrelated. Must any three spots then be unrelated too? The theorem says yes, for every number of spots: mixing of order two gives mixing of every finite order.",
     "paper_vs_kernel_trap": "`mixing_all_finite_orders` uses the vendored proof for k >= 3; the rest is proved here.",
     "key_equation_ascii": "IsMixing(mu, T) ==> forall k, MixingOfOrder(mu, T, k)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "blind-lean-audit",
       "gate0-anti-goodhart"
-    ]
+    ],
+    "try_it": "Toss two coins and let a third result be 1 when they differ. Any two of the three results are independent, yet the three together are not. Mixing has to rule this out in the limit."
   },
   "counterfactuals": [
     {
@@ -112,5 +113,7 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Relate mixing to the spectrum of the Koopman operator."
+  "open_next_step": "Relate mixing to the spectrum of the Koopman operator.",
+  "history": "Rokhlin asked this question in 1949, and it stayed open for single transformations.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
 }

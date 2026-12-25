@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "a698e9173465e310f28a0c9d1a41d16ede9f0d49f1d59e7e29f0708fd83c0246",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "71c7319ffb6a286682b44172bf10db5e99b0d3775a4b04059577ef4b379b80b5"
+    "empirical_links_sha256": "5249977df65561f3e248fe609640e9f1be2d65c89abfba0d6f4023b2e3a5db51"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -102,18 +102,18 @@
     "corpus_validation_links": [],
     "benchmarks": [
       {
-        "experiment": "Bužek-Hillery 1->2 universal cloning ceiling F = 5/6",
+        "experiment": "Copying a single photon, Lamas-Linares and colleagues",
         "bib_key": "CODATA2022",
-        "citation_key": "doi:10.1103/physreva.54.1844",
-        "year": 1996,
-        "method_apparatus": "Bužek & Hillery, PRA 54, 1844 (1996); Werner, PRA 58, 1827 (1998)",
-        "measured_value": "8333/10000",
+        "citation_key": "doi:10.1126/science.1068972",
+        "year": 2002,
+        "method_apparatus": "Stimulated emission in a crystal; Lamas-Linares et al., Science 296, 712 (2002)",
+        "measured_value": "0.81",
         "error_budget": {
-          "stat_1sigma": "combined_only (1/10000)",
+          "stat_1sigma": "combined_only (0.01)",
           "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
+          "theory_or_model_err": "none"
         },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "agreement_sigma": "2.3 errors below the limit of 5/6",
         "falsifies_rivals": [],
         "indirect_downstream": false,
         "in_physproof_omnibus": true

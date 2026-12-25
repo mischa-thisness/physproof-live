@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "28eb4f619238a93bbc72456f6cd6a82c7ebe33137ddc264c84554b9aa4c7c16f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "143e046978c87298faef0e3248571d49b57a5901a1d87ee98a95cab5de0f4f40"
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -52,18 +52,10 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Reduced path coherence and fringe visibility.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmPhaseChannelBridge",
-        "validation_theorem": "PhysProof.AharonovBohmPhaseChannelBridge.ab_chan_w3_reduced_path_coherence_and_fringe_complement_matches_derived",
-        "theory_decl": "PhysProof.AharonovBohmPhaseChannel.recordB",
-        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
-        "citation_key": "doi:10.1103/physrevlett.56.792"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
@@ -108,18 +100,7 @@
     "primary_pillar": "quantum-info",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "1 (dimensionless complex coherence magnitude)",
-    "codata_or_pdg_anchor": "CODATA 2022 flux quantum Phi_0 = h/(2e).",
-    "characteristic_lab_scale": "Two-path electron or photonic interferometer",
-    "breakdown_scale": "Arm-asymmetric absorption exceeding",
-    "falsification_protocol": {
-      "observable_inequality": "|P_path_marginal(record_dilated)",
-      "apparatus_class": "Two-path interferometer with controllable",
-      "refuting_outcome": "Local path POVM distinguishing unread ancilla",
-      "executable_check_ref": "PhysProof.AharonovBohmPhaseChannelBridge.ab_chan_w3_reduced_path_coherence_and_fringe_complement_matches_derived"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.AharonovBohmPhaseChannel.every_path_readout",

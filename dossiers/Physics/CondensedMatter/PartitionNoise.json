@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "a9c6758d8b162d2bc689732e8a6b20dd9b8651809ce6d2e93a7157951ee19a89",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "34ba49e7cacb83d914fea91f531cf8442714a4cb6cfcd40a3cb8775f9e62e218"
+    "empirical_links_sha256": "e721d49190d811590ba2db5a21bc9b22c3fd7b38122245c7fbe9393f4bab0b12"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -53,38 +53,12 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Fano-factor quasiparticle charge e*/e.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.CondensedMatter.ThermalPartitionBridge",
-        "validation_theorem": "PhysProof.therm_part_s1011_sixths_matches_derived",
-        "theory_decl": "PhysProof.Physics.CondensedMatter.PartitionNoise.inferredCharge",
-        "measurement_decl": "PhysProof.depicciotto_1997_fqhe_quasiparticle_charge_third",
-        "citation_key": "doi:10.1038/38241"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
-    "benchmarks": [
-      {
-        "experiment": "de Picciotto 1997 FQHE quasiparticle charge at ν = 1/3 (e*/e)",
-        "bib_key": "CODATA2022",
-        "citation_key": "doi:10.1038/38241",
-        "year": 1997,
-        "method_apparatus": "de Picciotto et al., Nature 389, 162 (1997)",
-        "measured_value": "33/100",
-        "error_budget": {
-          "stat_1sigma": "combined_only (1/50)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
-        },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
-        "falsifies_rivals": [],
-        "indirect_downstream": false,
-        "in_physproof_omnibus": true
-      }
-    ],
+    "benchmarks": [],
     "regime_and_breakdown": {
       "validity_envelope": "Zero-temperature limit (e* V >> k_B T).",
       "where_idealization_breaks": [
@@ -127,18 +101,7 @@
     "primary_pillar": "many-body-condensed",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "C (carrier charge, A s); A (window)",
-    "codata_or_pdg_anchor": "CODATA 2022 e = 1.602176634e-19 C",
-    "characteristic_lab_scale": "2DEG QPC at T ~ 20 mK, B ~ 13 T, I",
-    "breakdown_scale": "k_B T >= e* V (thermal noise)",
-    "falsification_protocol": {
-      "observable_inequality": "|Var(Q) / (mean(Q) * (1 - p)) - e/3|",
-      "apparatus_class": "Cryogenic 2DEG quantum point contact",
-      "refuting_outcome": "Zero-temperature weak-backscattering",
-      "executable_check_ref": "PhysProof.therm_part_s1011_sixths_matches_derived"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Physics.CondensedMatter.PartitionNoise.Trials.inferred_charge_eq",

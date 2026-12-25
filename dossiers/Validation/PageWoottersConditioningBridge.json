@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Deterministic kernel_only harness audit (25 decls, grade=none)."
+    "audit_notes": "The text of Moreva 2014 does not state the two recorded values, so they do not count as evidence."
   },
   "literature": {
     "bib_keys": [

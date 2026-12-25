@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "21246c71ec3a67ed7ef5aaf4532511ef8332e9f3f190d937d3a2a3a62b90d326",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "3c7eeaebeba68b4d36ffe35648e338b7717485758b9849050aacc38feb7d899b"
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -52,18 +52,10 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "n-trial consecutive target-projector coincidence.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.QDRepeatedWitnessBridge",
-        "validation_theorem": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w34_bound_ideal_matches_derived",
-        "theory_decl": "PhysProof.RepeatedMeasurementWitness.allSuccess",
-        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
-        "citation_key": "doi:10.1016/j.scib.2019.03.032"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
@@ -108,18 +100,7 @@
     "primary_pillar": "quantum-info",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "1 (dimensionless n-trial joint acceptance)",
-    "codata_or_pdg_anchor": "Exact Bernoulli i.i.d. law p^n; Omnibus Chen",
-    "characteristic_lab_scale": "Linear-optical multi-photon branching",
-    "breakdown_scale": "Inter-pulse correlation faster than detector",
-    "falsification_protocol": {
-      "observable_inequality": "allSuccess(D, n) = p^n <= (c + delta)^n",
-      "apparatus_class": "Heralded multi-trial photonic polarization",
-      "refuting_outcome": "Observed n-trial all-success rate exceeding (c)",
-      "executable_check_ref": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w34_bound_ideal_matches_derived"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "calibrated_bound",

@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "d240f3e0c33c7f58290acbb9e3c68eef62e892b8138224c7060642010543495e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "80780f52670aa1a475ea538f0ff65db90c4dec08caf045662c36750635e6eb86"
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -53,38 +53,12 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Substrate ambient temperature T = 295 +/- 5 K.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfoEmpiricalLadderTest",
-        "validation_theorem": "PhysProof.alphabet_relativity_aware_thermal_temperature_within_room_lab_band",
-        "theory_decl": "PhysProof.Awareness.PhysicalAwareSystem.IsAware",
-        "measurement_decl": "PhysProof.awareness_A2_temperature",
-        "citation_key": "doi:10.1147/rd.53.0183"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
-    "benchmarks": [
-      {
-        "experiment": "AWARENESS A2 substrate temperature",
-        "bib_key": "Landauer1961",
-        "citation_key": "doi:10.1147/rd.53.0183",
-        "year": 2026,
-        "method_apparatus": "Mischa & Claude, Participatory Proof §4.2 (2026); Landauer 1961",
-        "measured_value": "295",
-        "error_budget": {
-          "stat_1sigma": "combined_only (5)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
-        },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
-        "falsifies_rivals": [],
-        "indirect_downstream": false,
-        "in_physproof_omnibus": true
-      }
-    ],
+    "benchmarks": [],
     "regime_and_breakdown": {
       "validity_envelope": "Room-temperature (295 +/- 5 K) irreversible bit.",
       "where_idealization_breaks": [
@@ -127,18 +101,7 @@
     "primary_pillar": "empirical-epistemic",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "K (substrate temperature) and J = kg m^2",
-    "codata_or_pdg_anchor": "CODATA 2022 k_B = 1.380649e-23 J K^-1",
-    "characteristic_lab_scale": "T = 295 K, Landauer floor k_B T ln 2 approx",
-    "breakdown_scale": "T < 1 K quantum-coherent bath regime",
-    "falsification_protocol": {
-      "observable_inequality": "energyPerBit >= k_B * T * ln(2) with T > 0",
-      "apparatus_class": "Calibrated room-temperature CMOS or colloidal",
-      "refuting_outcome": "Cyclic irreversible bit erasure at 295 K",
-      "executable_check_ref": "PhysProof.alphabet_relativity_aware_thermal_temperature_within_room_lab_band"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": null,
   "explorer_hooks": {
     "wasm_proof_keys": [],

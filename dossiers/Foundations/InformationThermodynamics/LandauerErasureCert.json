@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Zero-Mathlib irreversibility and reversible computation bound proving bOut >= fiberCount * bIn.",
-    "formal_envelope": "Pure Init proving pigeonhole_nat, landauer_fiber_bath_bound, 4 refutations, and 2 controls.",
-    "proof_engine": "Nat induction, omega, and decide."
+    "plain_thesis": "If several inputs of a logic gate give the same output, the difference must go somewhere. The number of states of the surroundings must grow at least by that factor.",
+    "formal_envelope": "Counts states. It says nothing about heat, which needs a temperature.",
+    "proof_engine": "Pigeonhole, in whole numbers."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -27,7 +27,7 @@
       "PhysProof.InformationThermodynamics.LandauerErasureCert.cert_landauer_4bit_clear_refutes_bath15",
       "PhysProof.InformationThermodynamics.LandauerErasureCert.landauer_refutes_sub_threshold_bath"
     ],
-    "audit_notes": "Pure Init, blind /lean-audit 3/3 PASS; microstate count bOut >= F * bIn."
+    "audit_notes": "Uses only Lean's core. Two examples show that the bound can be met."
   },
   "literature": {
     "bib_keys": [
@@ -37,24 +37,24 @@
     "lineage": {
       "origin": {
         "bib_key": "Landauer1961",
-        "ref": "IBM JRD 5",
-        "role": "Irreversibility"
+        "ref": "IBM J. Res. Dev. 5, 183 (1961)",
+        "role": "The argument from lost inputs."
       },
       "direct_formalized_source": {
         "bib_key": "Bennett1973",
-        "ref": "IBM JRD 17",
-        "role": "Reversible computation"
+        "ref": "IBM J. Res. Dev. 17, 525 (1973)",
+        "role": "Reversible gates."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Discrete microstate bound F * bIn <= bOut; omits temperature and Gibbs heat.",
+    "hypothesis_delta": "Finite gates and finite surroundings, without energy or temperature.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "none",
-      "physlib_physlean": "none",
-      "coq_rocq": "none",
-      "isabelle_afp": "none",
-      "other_lean": "none"
+      "mathlib4": "Mathlib supplies the general background, not this count of states.",
+      "physlib_physlean": "No PhysLean formalization of this count of states is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this count of states is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this count of states is recorded here.",
+      "other_lean": "No other Lean formalization of this count of states is recorded here."
     }
   },
   "empirical": {
@@ -65,9 +65,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Finite deterministic gates.",
+      "validity_envelope": "Finite logic gates inside a reversible world.",
       "where_idealization_breaks": [
-        "Bounds microstate ratio bOut / bIn >= F rather than thermal heat Q >= k_B T ln F."
+        "To turn states into heat one needs a temperature."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -81,18 +81,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Collapsing F inputs to y forces at least F * bIn output bath states.",
-    "paper_vs_kernel_trap": "Proves combinatorial bound F * bIn <= bOut; thermal heat requires a Gibbs bath.",
-    "key_equation_ascii": "fiberCount(T, y) * bIn <= bOut",
+    "physical_picture": "Three different inputs of a NAND gate give the same output. If nothing in physics truly disappears, the difference must go somewhere. So the surroundings need at least three times as many states afterwards. That is `landauer_fiber_bath_bound`.",
+    "paper_vs_kernel_trap": "The name Landauer promises heat, but this theorem counts states. Heat comes in only when the surroundings have a temperature; other pages do that part.",
+    "key_equation_ascii": "(inputs with this output) x (states before) <= (states after)",
     "glossary_anchors": [
       "landauer-principle"
-    ]
+    ],
+    "try_it": "NAND's table: the inputs 00, 01 and 10 all give 1. That is the 3 in the theorem. Surroundings that start in 1 state must be able to end in at least 3; with 2 it is impossible, with 3 it works."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Tight bath threshold",
       "formal_binder": "control_landauer_2bit_nand_admits_bath3",
-      "what_breaks_if_dropped": "Raising 2-bit NAND bOut from 2 to 3 restores satisfiability.",
+      "what_breaks_if_dropped": "With three states instead of two, the NAND gate fits.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.InformationThermodynamics.LandauerErasureCert.control_landauer_2bit_nand_admits_bath3",
       "witness_module": "PhysProof.Foundations.InformationThermodynamics.LandauerErasureCert"
@@ -110,13 +111,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.InformationThermodynamics.LandauerErasureCert.landauer_fiber_bath_bound",
-    "informal_claim": "Reversible gate embedding satisfies fiberCount T y * bIn <= bOut.",
+    "informal_claim": "If a gate is built from a reversible one, then for every output y the number of inputs that give y, times the states before, is at most the later number of states.",
     "key_tactic_idioms": [
       "pigeonhole_nat"
     ],
-    "anti_goodhart_lesson": "NOT and NAND controls prove non-vacuity and sharpness.",
+    "anti_goodhart_lesson": "Show that the bound can be met. NAND with three states does it.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Promote closures to #verify."
+  "open_next_step": "Join it to the bound for heat.",
+  "history": "Landauer argued this way in 1961. Bennett showed in 1973 how to compute without forgetting."
 }

@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "4dea4ecb2f1a608b9392ff46c4635135e95bd27bc427210dd73ccd19eb64280b",
     "axiom_closure_sha256": "487667bc9044939883afbce21099ec238296b9339498eff3c072ed12bc455abb",
-    "empirical_links_sha256": "2c14a59ece84069045330f86f985fedeb0f1fd371826a17e7ee8fdf7ae13a06d"
+    "empirical_links_sha256": "ceac9937335a0c085a60df0108e1eb4e2855c555d14d83c9492a004fed821dbb"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -52,18 +52,10 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Dimensionless LQG minimum area gap ΔA / l_P^2 calibrated.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.QuantumGravity.SpinNetworkTest",
-        "validation_theorem": "PhysProof.spin_net_s1008_casimir_second_difference_and_twelve_puncture_area_matches_derived",
-        "theory_decl": "PhysProof.Pregeometry.areaEigenvalue",
-        "measurement_decl": "PhysProof.lqg_barbero_immirzi_parameter",
-        "citation_key": "doi:10.1088/0264-9381/21/22/015"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
@@ -106,18 +98,7 @@
     "primary_pillar": "gravity-holography",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "m^2 for physical area A = γ l_P^2 · 8π ∑ √(j(j+1))",
-    "codata_or_pdg_anchor": "CODATA 2022 Planck length l_P = √(ℏG/c^3).",
-    "characteristic_lab_scale": "ΔA_min = 4π√3 γ l_P^2 ≈ 5.17 l_P^2 ≈ 1.35e-69 m^2",
-    "breakdown_scale": "Macroscopic curvature radii R >> l_P (~1.6e-35 m) where",
-    "falsification_protocol": {
-      "observable_inequality": "ΔA_min(γ) = 4π√3 γ l_P^2 > 0 with γ = 19/80 ± 1/1000",
-      "apparatus_class": "Isolated-horizon Bekenstein-Hawking state-counting",
-      "refuting_outcome": "Inconsistency of positive real γ state counting",
-      "executable_check_ref": "PhysProof.spin_net_s1008_casimir_second_difference_and_twelve_puncture_area_matches_derived"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Pregeometry.areaSpectrum_discrete",
