@@ -969,7 +969,7 @@ export function createExhibitsPop({ pop, btn, assetUrl, openLeanViewer, ensureKe
     labBtn.addEventListener('click', () => { close(false); switchView?.('lab', 'landauer'); });
     actions.append(labBtn);
     if (d.verify_proof_key) actions.append(makeVerifyBtn('VERIFY LANDAUER RTL IN KERNEL', d.verify_proof_key));
-    if (d.verify_lab_key) actions.append(makeVerifyBtn('VERIFY E4 TRAJECTORY (CIC_0)', d.verify_lab_key));
+    if (d.verify_lab_key) actions.append(makeVerifyBtn('VERIFY E3 TRAJECTORY (CIC_0)', d.verify_lab_key));
 
     wrap.append(renderMetaStrip(ex), banner, bitSec, tempSec, kv, actions, renderSourcesBar(ex.sources));
     return wrap;

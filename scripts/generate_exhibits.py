@@ -513,12 +513,16 @@ def build_signed_byte_fix(system_dir: pathlib.Path, live_dir: pathlib.Path) -> d
     }
 
 
-def build_price_of_forgetting(live_dir: pathlib.Path) -> dict:
+def build_price_of_forgetting(physproof_dir: pathlib.Path, live_dir: pathlib.Path) -> dict:
     calc_rel = "public/landauer_calc.js"
     lab_rel = "public/lab.js"
     lean_rel = "PhysProof/Foundations/InformationThermodynamics/LandauerErasure.lean"
+    ladder_rel = "PhysProof/Validation/LandauerLadderTest.lean"
+    test_rel = "PhysProof/Validation/LandauerTest.lean"
     calc_src = (live_dir / calc_rel).read_text(encoding="utf-8")
     lab_src = (live_dir / lab_rel).read_text(encoding="utf-8")
+    ladder_src = (physproof_dir / ladder_rel).read_text(encoding="utf-8")
+    test_src = (physproof_dir / test_rel).read_text(encoding="utf-8")
 
     def _num(name: str) -> float:
         m = re.search(rf"export\s+const\s+{name}\s*=\s*([0-9.eE+-]+);", calc_src)
@@ -539,11 +543,24 @@ def build_price_of_forgetting(live_dir: pathlib.Path) -> dict:
     temp_min = _def_int("tempMinK")
     temp_max = _def_int("tempMaxK")
     temp_def = _def_int("tempDefaultK")
-    meas_m = re.search(r"labMeasurement\s*:\s*'([^']+)'", calc_src)
-    lab_meas = meas_m.group(1) if meas_m else ""
+
+    def _parse_meas(src: str, def_name: str) -> tuple[float, float]:
+        m = re.search(
+            rf"def\s+{def_name}\s*:\s*Measurement\s+where.*?value\s*:=\s*(\d+)\s*/\s*(\d+).*?uncertainty\s*:=\s*(\d+)\s*/\s*(\d+)",
+            src,
+            re.S,
+        )
+        if not m:
+            raise ValueError(f"Missing Measurement {def_name}")
+        return int(m.group(1)) / int(m.group(2)), int(m.group(3)) / int(m.group(4))
+
+    jun_v, jun_u = _parse_meas(ladder_src, "landauer_jun2014_asymptotic")
+    berut_v, berut_u = _parse_meas(test_src, "landauer_erasure_berut")
+    lab_meas = f"Measured {jun_v:.3f} ± {jun_u:.3f} k_B T ln 2 (Jun 2014 Table I; Bérut 2012: {berut_v:.2f} ± {berut_u:.2f})"
 
     per_bit_300_zj = kb * temp_def * math.log(2.0) * 1e21
     lab_line = _find_line(lab_src, "LAB 2: Landauer Bit-Erasure Calorimeter")
+    jun_line = _find_line(ladder_src, "def landauer_jun2014_asymptotic")
 
     return {
         "slug": "price-of-forgetting",
@@ -556,13 +573,14 @@ def build_price_of_forgetting(live_dir: pathlib.Path) -> dict:
         "pillar": "thermo-statmech",
         "pillar_label": "Thermo & Stat-Mech",
         "pillars": ["thermo-statmech", "compute-info-silicon"],
-        "scope_badge": "Class-A + E4 Lab Witness",
+        "scope_badge": "Class-A + E3 Lab Witness",
         "spdx_cone": "CC0-1.0 / MIT",
         "verify_keys": ["soc_landauer_zeroize", "landauer_raw_trajectory_e4", "cmos0_landauer_sky130"],
         "sources": [
             _src_entry("live", lab_rel, "public/lab.js (Landauer panel)", line=lab_line),
             _src_entry("live", calc_rel, "public/landauer_calc.js", line=1),
             _src_entry("physproof", lean_rel, "LandauerErasure.lean", line=1),
+            _src_entry("physproof", ladder_rel, "LandauerLadderTest.lean (Jun 2014)", line=jun_line),
         ],
         "data": {
             "kb_j_per_k": kb,
@@ -1307,7 +1325,7 @@ def generate_payload(physproof_dir: pathlib.Path, system_dir: pathlib.Path, forg
             build_dark_energy(physproof_dir),
             build_broken_chips(system_dir, live_dir),
             build_signed_byte_fix(system_dir, live_dir),
-            build_price_of_forgetting(live_dir),
+            build_price_of_forgetting(physproof_dir, live_dir),
             build_three_ym_traps(physproof_dir, live_dir),
             build_folklore_shattered(forge_dir, live_dir),
             build_magic_and_contextuality(physproof_dir, live_dir),
