@@ -31,7 +31,7 @@
       "title": "Wrong values removed and evidence grades corrected in the Lean source",
       "summary": "The Lean files now carry the evidence grades that the pages already show. Only the Hensen 2015 Bell test keeps E4, because only there does the proof kernel count published outcomes. We also checked the registered values against their papers. Fifteen were wrong or had no source, and they are gone, together with the results that used them. Two were corrected: the limit from gamma-ray burst GRB 221009A, now 1.0e20 GeV, and the CHSH value of Aspect 1982, now 2.697. Another 69 entries were theory values or estimates listed as measurements. They stay in the library but no longer count as tests. The registry goes from 264 to 180 predictions, from 99 to 83 refuted alternatives and from 60 to 52 measured bands. Seven of the remaining bands are also not measurements and will be moved next.",
       "commits": {
-        "physproof": "984d069033f66c58c6a1693d9e964266642f9b83",
+        "physproof": "f767aaddae8c17e10bdad5a5429d4dac1f70ded6",
         "physproof_system": "1440442",
         "physproof_live": "563d74d0"
       },
