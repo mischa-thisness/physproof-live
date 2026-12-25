@@ -1183,7 +1183,7 @@ def build_neural_to_cmos_envelope(physproof_dir: pathlib.Path, system_dir: pathl
         "spdx_cone": "CC0-1.0 / MIT",
         "verify_keys": ["cartpole4d_crown_e4", "soc_q411_mac_tile_cic0", "cmos0_buridan_no_go"],
         "sources": [
-            _src_entry("physproof", cp_rel, "CartPole4DCert.lean", line=_find_line(cp_src, "theorem cartpole4d_crown_e4_certificate")),
+            _src_entry("physproof", cp_rel, "CartPole4DCert.lean", line=_find_line(cp_src, "theorem cartpole4d_crown")),
             _src_entry("system", mac_rel, "Q411MacTile.lean (SOC-015)", line=1),
             _src_entry("system", cmos0_rel, "Cmos0.lean (Buridan No-Go)", line=_find_line(cmos0_src, "theorem buridan_metastable_no_go")),
             _src_entry("live", splitk_rel, "public/data/splitk-empirical.json", line=1),

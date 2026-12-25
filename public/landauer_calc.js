@@ -10,7 +10,7 @@ export const LANDAUER_DEFAULTS = Object.freeze({
   tempMinK: 4,
   tempMaxK: 400,
   tempDefaultK: 300,
-  labMeasurement: 'Measured 1.05 ± 0.10 k_B T ln 2 (Bérut 2012 / Jun 2014 E3 kernel witness)',
+  labMeasurement: 'Measured 1.024 ± 0.043 k_B T ln 2 (Jun 2014 Table I; Bérut 2012: 1.02 ± 0.07, E3 kernel witness)',
 });
 
 export function computeLandauerHeat(bits, tempK) {
