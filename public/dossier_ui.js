@@ -71,12 +71,8 @@ export function createDossierUi(ctx) {
         },
         hypothesis_delta: String(doc.literature[2] || ''),
         ecosystem_parity: {
-          novelty_class: String(doc.literature[3] || 'first_in_lean4'),
-          mathlib4: 'None.',
-          physlib_physlean: 'Absent from Physlib.',
-          coq_rocq: 'None.',
-          isabelle_afp: 'None.',
-          other_lean: 'Standalone PhysProof formalization.',
+          // The compact form has the class only. An empty cell must not read as a search that found nothing.
+          novelty_class: String(doc.literature[3] || 'not recorded'),
         },
       };
     }
@@ -102,6 +98,7 @@ export function createDossierUi(ctx) {
         paper_vs_kernel_trap: String(doc.pedagogy[1] || ''),
         key_equation_ascii: String(doc.pedagogy[2] || ''),
         glossary_anchors: Array.isArray(doc.pedagogy[3]) ? doc.pedagogy[3] : [],
+        try_it: String(doc.pedagogy[4] || ''),
       };
     }
     if (Array.isArray(doc.counterfactuals)) {
@@ -1210,6 +1207,12 @@ export function createDossierUi(ctx) {
               ppEl.textContent = ped.physical_picture;
               pedCard.appendChild(ppEl);
             }
+            if (ped.try_it) {
+              const tiEl = document.createElement('div');
+              tiEl.className = 'md-prose-sub';
+              tiEl.textContent = `TRY IT · ${ped.try_it}`;
+              pedCard.appendChild(tiEl);
+            }
             if (ped.paper_vs_kernel_trap) {
               const trEl = document.createElement('div');
               trEl.className = 'md-v3-trap';
@@ -1335,9 +1338,39 @@ export function createDossierUi(ctx) {
               row.append(yr, txt);
               tl.appendChild(row);
             };
+            const addNote = (label, text) => {
+              if (!text) return;
+              const row = document.createElement('div');
+              row.className = 'md-tl-item';
+              row.dataset.tipKey = 'dossier.lineage';
+              const yr = document.createElement('span');
+              yr.className = 'md-tl-yr';
+              yr.textContent = label;
+              row.append(yr, document.createTextNode(text));
+              tl.appendChild(row);
+            };
+            addNote('HISTORY', rd.history);
+            addNote('OUTSIDE REVIEW', rd.outside_review);
             addTl('ORIGIN', lin.origin);
             addTl('FORMALIZED', lin.direct_formalized_source);
             for (const mr of lin.modern_refinements || []) addTl('REFINEMENT', mr);
+            for (const rf of rd.further_reading || []) {
+              const row = document.createElement('div');
+              row.className = 'md-tl-item';
+              row.dataset.tipKey = 'dossier.lineage';
+              const yr = document.createElement('span');
+              yr.className = 'md-tl-yr';
+              yr.textContent = 'READ';
+              const a = document.createElement('a');
+              a.className = 'st-link';
+              const [scheme, ...rest] = String(rf.id).split(':');
+              a.href = `${scheme === 'arxiv' ? 'https://arxiv.org/abs/' : 'https://doi.org/'}${encodeURI(rest.join(':'))}`;
+              a.target = '_blank';
+              a.rel = 'noopener';
+              a.textContent = `${rf.citation} ↗`;
+              row.append(yr, a);
+              tl.appendChild(row);
+            }
             z3.appendChild(tl);
           }
 
@@ -1352,7 +1385,15 @@ export function createDossierUi(ctx) {
             nc.textContent = `NOVELTY: ${String(epPar.novelty_class || '').replace(/_/g, ' ').toUpperCase()}`;
             novChip.appendChild(nc);
             z3.appendChild(novChip);
-
+            const nck = rd.novelty_checked;
+            const nEl = document.createElement('div');
+            nEl.className = 'md-prose-sub';
+            nEl.textContent = nck
+              ? `Checked ${nck.date} against ${nck.searched}: ${nck.found}`
+              : 'No dated search is recorded for this novelty class.';
+            z3.appendChild(nEl);
+          }
+          if (epPar?.mathlib4) {
             const ptbl = document.createElement('table');
             ptbl.className = 'md-tbl';
             const pth = document.createElement('thead');

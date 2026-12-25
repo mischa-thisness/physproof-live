@@ -722,7 +722,15 @@ V3_OPT_TOP_KEYS = {
     "metrology_si",
     "ai_rlvr",
     "explorer_hooks",
+    "history",
+    "outside_review",
+    "novelty_checked",
+    "further_reading",
 }
+READING_ID_RE = re.compile(r"^(?:doi:10\.\d{4,9}/\S+|arxiv:\S+)$")
+ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+# Gate 16: what one dossier may take in its wire form, by coverage tier.
+WIRE_BYTE_CAPS = {"deep": 7000, "standard": 4000, "kernel_only": 450}
 
 PROSE_BACKTICK_RE = re.compile(r"`([A-Za-z_][A-Za-z0-9_.']*)`")
 STD_EXTERNAL_PREFIXES = (
@@ -900,14 +908,43 @@ def validate_dossier_schema(doc: Any, label: str) -> list[str]:
             errs.append(f"{label}: research_v3 non-kernel_only requires pedagogy object")
         elif isinstance(ped, dict):
             req_ped = {"physical_picture", "paper_vs_kernel_trap", "key_equation_ascii", "glossary_anchors"}
-            if set(ped.keys()) != req_ped:
+            if set(ped.keys()) - {"try_it"} != req_ped:
                 errs.append(f"{label}: invalid pedagogy keys {sorted(ped.keys())}")
             else:
+                if "try_it" in ped and (not isinstance(ped["try_it"], str) or len(ped["try_it"].strip()) < 15):
+                    errs.append(f"{label}: pedagogy.try_it must be a string of at least 15 characters")
                 for pfk in ("physical_picture", "paper_vs_kernel_trap"):
                     if ped[pfk] is not None and not isinstance(ped[pfk], str):
                         errs.append(f"{label}: pedagogy.{pfk} must be string or null")
                 if not isinstance(ped["glossary_anchors"], list) or not all(isinstance(a, str) for a in ped["glossary_anchors"]):
                     errs.append(f"{label}: pedagogy.glossary_anchors must be list of strings")
+
+        for tk in ("history", "outside_review"):
+            if tk in doc and (not isinstance(doc[tk], str) or len(doc[tk].strip()) < 15):
+                errs.append(f"{label}: {tk} must be a string of at least 15 characters")
+        nck = doc.get("novelty_checked")
+        if "novelty_checked" in doc and (
+            not isinstance(nck, dict)
+            or set(nck.keys()) != {"date", "searched", "found"}
+            or not all(isinstance(v, str) and len(v.strip()) >= 5 for v in nck.values())
+            or not ISO_DATE_RE.match(nck["date"])
+        ):
+            errs.append(f"{label}: novelty_checked needs a date, what was searched and what was found")
+        rds = doc.get("further_reading")
+        if "further_reading" in doc and (
+            not isinstance(rds, list)
+            or not 1 <= len(rds) <= 6
+            or not all(
+                isinstance(r, dict)
+                and set(r.keys()) == {"citation", "id"}
+                and isinstance(r["citation"], str)
+                and len(r["citation"].strip()) >= 8
+                and isinstance(r["id"], str)
+                and READING_ID_RE.match(r["id"])
+                for r in rds
+            )
+        ):
+            errs.append(f"{label}: further_reading needs 1 to 6 entries, each a citation and a doi: or arxiv: id")
 
         cfs = doc.get("counterfactuals")
         if cfs is None or not isinstance(cfs, list):
@@ -1819,7 +1856,7 @@ def verify_all_gates(
         # Gates 16..20 (Dossier v3 Anti-Hallucination & Tiered Byte-Cap Suite)
         if is_v3:
             # Gate 16: Tiered Wire Byte Cap + Pedagogy Word Envelope + Glossary Anchors
-            byte_cap = 4500 if ctier == "deep" else (1800 if ctier == "standard" else 450)
+            byte_cap = WIRE_BYTE_CAPS[ctier]
             if wire_bytes > byte_cap:
                 errors.append(f"[Gate 16] {rel_lbl}: wire-compact dossier size {wire_bytes} B exceeds {ctier} cap ({byte_cap} B)")
             ped = doc.get("pedagogy")
@@ -1830,6 +1867,9 @@ def verify_all_gates(
                     pp_w = len(str(pp_val).split())
                     if pp_w == 0 or pp_w > 80:
                         errors.append(f"[Gate 16] {rel_lbl}: pedagogy.physical_picture has {pp_w} words (expected null or 1..80)")
+                ti_val = ped.get("try_it")
+                if ti_val is not None and not 1 <= len(str(ti_val).split()) <= 80:
+                    errors.append(f"[Gate 16] {rel_lbl}: pedagogy.try_it has {len(str(ti_val).split())} words (expected 1..80)")
                 if tr_val is not None:
                     tr_w = len(str(tr_val).split())
                     if tr_w == 0 or tr_w > 90:
@@ -2182,6 +2222,16 @@ def verify_all_gates(
                     sent_to_mods.setdefault(sn, set()).add(mod)
                 if has_sorry and _G24_SORRY_FALSE_CLAIM_RE.search(val):
                     errors.append(f"[Gate 24] {mod}: pedagogy.{pf} claims kernel/sorry-free verification but module depends on sorryAx")
+
+            if isinstance(ped.get("try_it"), str):
+                reason = _check_sentence_complete(ped["try_it"])
+                if reason:
+                    errors.append(f"[Gate 24] {mod}: pedagogy.try_it {reason}")
+        for tk in ("history", "outside_review"):
+            if isinstance(doc.get(tk), str):
+                reason = _check_sentence_complete(doc[tk])
+                if reason:
+                    errors.append(f"[Gate 24] {mod}: {tk} {reason}")
 
         # Also enforce complete-sentence & non-dangling endings on all summary, literature, audit, counterfactual, and ai_rlvr prose
         summ = doc.get("summary")

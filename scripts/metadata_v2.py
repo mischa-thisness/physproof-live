@@ -268,6 +268,8 @@ def wire_compact_dossier(doc: dict[str, Any]) -> dict[str, Any]:
             pd.get("key_equation_ascii") or "",
             pd.get("glossary_anchors") or [],
         ]
+        if pd.get("try_it"):
+            out["pedagogy"].append(pd["try_it"])
     if isinstance(out.get("unification_pci"), dict):
         up = dict(out["unification_pci"])
         if tier == "standard":
@@ -372,11 +374,9 @@ def hydrate_wire_dossier(
     lit.setdefault("hypothesis_delta", "Exact compile-time kernel harness check.")
     ep = dict(lit.get("ecosystem_parity") or {})
     ep.setdefault("novelty_class", "upstream_port" if prov.get("upstream_code") else "scaffolding_or_toy")
-    ep.setdefault("mathlib4", "None.")
-    ep.setdefault("physlib_physlean", "Absent from Physlib.")
-    ep.setdefault("coq_rocq", "None.")
-    ep.setdefault("isabelle_afp", "None.")
-    ep.setdefault("other_lean", "Standalone PhysProof formalization.")
+    # The compact form carries only the novelty class. Say so, instead of inventing "None." answers.
+    for lib in ("mathlib4", "physlib_physlean", "coq_rocq", "isabelle_afp", "other_lean"):
+        ep.setdefault(lib, "Not recorded in the compact form.")
     lit["ecosystem_parity"] = ep
     doc["literature"] = lit
 
@@ -451,6 +451,8 @@ def hydrate_wire_dossier(
                 "key_equation_ascii": str(pd_l[2] or ""),
                 "glossary_anchors": list(pd_l[3] or []),
             }
+            if len(pd_l) > 4 and pd_l[4]:
+                doc["pedagogy"]["try_it"] = str(pd_l[4])
         else:
             doc.setdefault("pedagogy", None)
         raw_cfs = doc.get("counterfactuals") or []
