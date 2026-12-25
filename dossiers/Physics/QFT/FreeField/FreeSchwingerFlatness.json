@@ -1,0 +1,116 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FreeSchwingerFlatness",
+  "fingerprints": {
+    "decl_sig_sha256": "268ea28121db247e78f8f2eb471e8952c72f10f129c6c41d994684e72576120c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Shows that test functions ordered in positive time vanish so fast at time zero and at equal times that they beat every inverse power of the time gaps.",
+    "formal_envelope": "Schwartz functions of n points supported where 0 < t1 < ... < tn.",
+    "proof_engine": "Moves along one time axis to the wall and applies the mean value inequality again and again."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Uses only the three standard axioms of Lean."
+  },
+  "literature": {
+    "bib_keys": [
+      "GlimmJaffe1987",
+      "OsterwalderSchrader1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSchrader1973",
+        "ref": "Commun. Math. Phys. 31 (1973)",
+        "role": "Axioms for Euclidean correlations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSchrader1975",
+        "ref": "Commun. Math. Phys. 42 (1975)",
+        "role": "Axioms with linear growth"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Bounds are stated for each power separately, with constants that depend on the test function.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not surveyed.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Time-ordered Schwartz functions.",
+      "where_idealization_breaks": [
+        "Test functions that do not vanish at the walls, for which the integrals can diverge."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "The propagator blows up when two points meet. A test function that is zero beyond the wall and smooth across it must be tiny near the wall, tiny enough to win.",
+    "paper_vs_kernel_trap": "The test function need not have a gap from the walls. Smoothness alone gives the decay.",
+    "key_equation_ascii": "|f(x)| <= C_N * gap(x)^N",
+    "glossary_anchors": []
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Time ordering",
+      "formal_binder": "(hf : PositiveTimeOrdered f)",
+      "what_breaks_if_dropped": "The function need not vanish at the walls and the bound fails.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.FreeSchwinger.exists_singular_bound",
+    "informal_claim": "A time-ordered Schwartz function times any power of the inverse time gaps is bounded and decays faster than any power.",
+    "key_tactic_idioms": [
+      "norm_image_sub_le_of_norm_deriv_le_segment'",
+      "uniqueDiffWithinAt_Ici",
+      "field_simp"
+    ],
+    "anti_goodhart_lesson": "Use the support condition for its derivatives too.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Give the constants in terms of Schwartz seminorms."
+}
