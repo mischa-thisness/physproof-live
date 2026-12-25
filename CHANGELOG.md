@@ -5,6 +5,13 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.58] - 2026-12-25
+
+### Changed
+- **Header De-Clutter & Exhibit 05 Readout Fix (`public/index.html`, `public/app.js`, `public/app.css`, `public/exhibits_ui.js`, `tests/` — 2026-12-25):**
+  - Removed the redundant `EXHIBITS` button (`#exhibits-toggle`) from the top header bar and its narrow-viewport mirror (`#prov-open-exhibits`) now that the full interactive `INTERACTIVE EXHIBITS` gallery wing lives inside `#journal` (`#journal-exhibits`); preserved `#exhibits` / `#exhibits/<slug>` deep links, mobile Back-drawer support, and click-outside protection for `#journal-exhibits`.
+  - Fixed Exhibit 05 (`price-of-forgetting`) `LAB WITNESS` readout regex in `public/exhibits_ui.js` to match both `k_B T ln 2` and `kT` (`0.71 ± 0.03 kT`, Jun 2014 Table I).
+
 ## [0.19.57] - 2026-12-25
 
 ### Added (Exhibits v2 — Topology D 13-Exhibit Interactive AMOLED Museum & 3 New Pure-`CIC_0` Closures)
