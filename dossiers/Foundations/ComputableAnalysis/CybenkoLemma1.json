@@ -12,44 +12,43 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves the pure-mathematical ReLU discriminatory property (Cybenko Lemma 1): vanishing affine ReLU ramp integrals on a compactly supported.",
-    "formal_envelope": "Signed Borel measures on Fin n -> R whose positive and negative Jordan parts vanish outside a compact set K.",
-    "proof_engine": "Approximates half-space indicators pointwise by scaled ReLU ramp differences bounded in magnitude by 1."
+    "plain_thesis": "If every hinge function averages to zero against a distribution of charge, then the positive and the negative charge in any half of space are equal.",
+    "formal_envelope": "The charge must lie in a bounded region.",
+    "proof_engine": "Two hinges make a ramp, and steeper ramps come close to a step."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel measure-theoretic analysis (E0, AssertPureKernel, AssertNoSorry, zero custom axioms, zero physical dynamics); despite the legacy identifier."
+    "audit_notes": "Fully proved. The word axiom in one older name is historical."
   },
   "literature": {
     "bib_keys": [
-      "Mathlib4",
-      "PhysProof2026",
-      "Chiu2025SDPCrown"
+      "Cybenko1989Sigmoid",
+      "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Mathlib4",
-        "ref": "MeasureTheory.Measure.SignedMeasure and Topology.Algebr",
-        "role": "Provides Jordan decomposition, dominated convergence, and finite-dimensional dual basis expansions"
+        "bib_key": "Cybenko1989Sigmoid",
+        "ref": "Lemma 1",
+        "role": "The original argument, for sigmoid neurons."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PhysProof.Foundations.ComputableAnalysis.CybenkoLemma1 ",
-        "role": "In-house pure-kernel proof of ReLU ramp indicator convergence and half-space Jordan measure."
+        "ref": "CybenkoLemma1",
+        "role": "Our own version for ReLU hinges."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Adapts Cybenko 1989 Lemma 1 from bounded sigmoids on the unit cube to linearly growing ReLU.",
+    "hypothesis_delta": "Cybenko used sigmoid neurons. This version uses ReLU hinges.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib4 supplies SignedMeasure Jordan decomposition and dominated convergence but lacks neural discriminatory measure lemmas.",
-      "physlib_physlean": "No neural approximation or discriminatory measure theory in PhysLean.",
-      "coq_rocq": "Coq UAT developments typically construct explicit step-function meshes rather than proving signed.",
-      "isabelle_afp": "Isabelle AFP UAT entries route through Stone-Weierstrass or constructive sigmoids rather.",
-      "other_lean": "Discharges the ReLU signed-measure half-space prerequisite in pure-kernel Lean 4 without external axioms."
+      "mathlib4": "Mathlib supplies the general background, not this ReLU version.",
+      "physlib_physlean": "No PhysLean formalization of this ReLU version is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this ReLU version is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this ReLU version is recorded here.",
+      "other_lean": "No other Lean formalization of this ReLU version is recorded here."
     }
   },
   "empirical": {
@@ -62,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Exact real-valued Lebesgue integration for Borel signed measures with compactly supported Jordan parts.",
       "where_idealization_breaks": [
-        "Unbounded domains without compact support or finite first moments break integrability of unbounded."
+        "Without a bounded region the averages may not exist."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -76,20 +75,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Subtracting two parallel ReLU hinges shifted by unit offset creates a continuous ramp of height one.",
-    "paper_vs_kernel_trap": "Paper proofs integrate unbounded test functions against compactly supported signed measures informally, whereas Lean SignedMeasure requires explicit K-complement vanishing.",
+    "physical_picture": "If every hinge function averages to zero against a distribution of charge, there is no net charge in any half of space. Two ReLU hinges side by side make a ramp, a steep ramp is a step, and steps can weigh any half of space.",
+    "paper_vs_kernel_trap": "Hinges grow without limit, so the averages exist only because the charge sits in a bounded region. The last step, from half-spaces to every set, is done in another module; `jordan_parts_eq_on_halfspace` stops at half-spaces.",
     "key_equation_ascii": "μ.toJordanDecomposition.posPart {x | c ≤ L x} = μ.toJordanDecomposition.negPart {x | c ≤ L x}",
     "glossary_anchors": [
       "assert-pure-kernel",
       "mathlib4",
       "lean4"
-    ]
+    ],
+    "try_it": "Draw max(x, 0) minus max(x - 1, 0): it rises from 0 to 1 and then stays at 1. Now use n max(x, 0) minus n max(x - 1/n, 0): the rise takes a distance 1/n. For large n it is a step."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Compact support of Jordan positive and negative parts",
       "formal_binder": "(hK : IsCompact K) (hKpos : μ.toJordanDecomposition.pos)",
-      "what_breaks_if_dropped": "Without compact support on both Jordan parts (hK, hKpos, hKneg), linearly growing affine ReLU ramps.",
+      "what_breaks_if_dropped": "With charge spread to infinity, hinge functions may have no finite average.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -112,14 +112,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.CybenkoLemma1.jordan_parts_eq_on_halfspace",
-    "informal_claim": "If a signed measure on Fin n -> R whose positive and negative Jordan parts vanish.",
+    "informal_claim": "If a signed measure on a bounded region gives every ReLU hinge integral 0, its positive and negative parts agree on every closed half-space.",
     "key_tactic_idioms": [
       "have",
       "rw",
       "simp",
       "exact"
     ],
-    "anti_goodhart_lesson": "Naming a theorem relu_discriminatory_axiom tempts an automated prover to declare an axiom or restrict.",
+    "anti_goodhart_lesson": "A lemma called an axiom invites an axiom. This one is proved.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -134,5 +134,6 @@
       }
     ]
   },
-  "open_next_step": "Connect half-space Jordan equality to full Borel measure extensionality via pi-system generation so Hahn-Banach."
+  "open_next_step": "Pass from half-spaces to all sets in the same module.",
+  "history": "Cybenko used such an argument in 1989 to prove that networks can approximate every continuous function."
 }

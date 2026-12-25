@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure CIC0 local functional equation, Cassini Frobenius trace positivity, conformal Gram unitarity, and finite-prime Hasse certificates for Cremona 11a1/37a1.",
-    "formal_envelope": "Formalizes 86 declarations (55 theorems) in HasseWeilSpectralBridge.",
-    "proof_engine": "Pure-kernel CIC0 certificate replay verified without axioms."
+    "plain_thesis": "Count the points of a curve over a small clock with p hours. The count is never far from p + 1. This checks the limit for two famous curves at a few primes, in whole numbers.",
+    "formal_envelope": "Two curves, 11a1 and 37a1, at the primes in the tables. The general limit is not proved.",
+    "proof_engine": "Lean's kernel counts the points."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Deterministic AST-verified certificate audit (86 decls, 55 theorems, grade=none)."
+    "audit_notes": "Uses no axioms. The algebra links the limit to a positive form."
   },
   "literature": {
     "bib_keys": [
@@ -31,23 +31,23 @@
       "origin": {
         "bib_key": "PhysProof2026",
         "ref": "HasseWeilSpectralBridge",
-        "role": "Primary repository formalization"
+        "role": "Our own check."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PhysProof.NumberTheory.Zeta.HasseWeilSpectralBridge",
-        "role": "Direct Lean 4 kernel module"
+        "ref": "HasseWeilSpectralBridge",
+        "role": "Our own check."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Zero external Mathlib/TauCeti imports; pure Lean 4 kernel proof.",
+    "hypothesis_delta": "A finite check, not Hasse's theorem for all curves.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
-      "mathlib4": "None (standalone PhysProof module).",
-      "physlib_physlean": "None.",
-      "coq_rocq": "None.",
-      "isabelle_afp": "None.",
-      "other_lean": "PhysProof repository."
+      "mathlib4": "Mathlib supplies the general background, not this check without axioms.",
+      "physlib_physlean": "No PhysLean formalization of this check without axioms is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this check without axioms is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this check without axioms is recorded here.",
+      "other_lean": "No other Lean formalization of this check without axioms is recorded here."
     }
   },
   "empirical": {
@@ -58,9 +58,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Exact Lean 4 kernel theorem scope.",
+      "validity_envelope": "Two curves at a few small primes.",
       "where_idealization_breaks": [
-        "Does not extend beyond the explicit kernel-checked hypotheses."
+        "At p = 11 the first curve is singular and the count means something else."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -74,16 +74,17 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Encodes finite-field Frobenius trace positivity, Cassini determinants, and local functional-equation symmetry as an exact pure-kernel unitarity certificate without analysis.",
-    "paper_vs_kernel_trap": "Analytic statements of the local Hasse-Weil bound assume continuum complex variables, whereas this module checks discrete exact arithmetic identities directly.",
-    "key_equation_ascii": "a_p^2 <= 4 * p  (local Frobenius trace positivity)",
-    "glossary_anchors": []
+    "physical_picture": "Count the points of a curve over a small clock with p hours. The count is never far from p + 1, and Hasse found exactly how far it may stray. It is a Riemann hypothesis for these small worlds, and here `e11a1Count` checks it by counting.",
+    "paper_vs_kernel_trap": "Hasse's theorem covers every curve. `bsd_benchmark_curves_11a1_37a1_hasse_verified` covers two curves and the primes in two tables.",
+    "key_equation_ascii": "a = p + 1 - (number of points),   a^2 < 4 p",
+    "glossary_anchors": [],
+    "try_it": "The curve 11a1 is y^2 + y = x^3 - x^2 - 10x - 20. For p = 3, count by hand: x = 0 gives none, x = 1 gives two, x = 2 gives two, and one more point lies at infinity. Total 5. For p = 5, 7 and 13 it is 5, 10 and 10: always a multiple of five."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Good-prime table membership",
       "formal_binder": "(entry in e11a1GoodPrimeTable)",
-      "what_breaks_if_dropped": "Removing the good-prime table hypothesis breaks the finite Frobenius trace inequality check.",
+      "what_breaks_if_dropped": "Outside the tables nothing has been counted.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -101,13 +102,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.NumberTheory.Zeta.HasseWeilSpectralBridge.bsd_benchmark_curves_11a1_37a1_hasse_verified",
-    "informal_claim": "Hasse-Weil Spectral Unitarity Bridge: Pure CIC0 local functional equation, Cassini Frobenius trace positivity, conformal Gram unitarity, and finite-prime Hasse certificates.",
+    "informal_claim": "At every prime in the tables, the counted points agree with the tables, a^2 < 4p holds, and for 11a1 the count is a multiple of 5.",
     "key_tactic_idioms": [
       "pure-kernel replay"
     ],
-    "anti_goodhart_lesson": "Verify full theorem bsd_benchmark_curves_11a1_37a1_hasse_verified directly inside the Lean 4 kernel without native_decide.",
+    "anti_goodhart_lesson": "A test that every curve passes shows nothing. For 37a1 the count at p = 3 is not a multiple of 5.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend verification coverage with companion runtime benchmarks."
+  "open_next_step": "Prove Hasse's limit for one whole family of curves.",
+  "history": "Emil Artin guessed the limit in his thesis of 1921, and Helmut Hasse proved it for these curves in the 1930s."
 }

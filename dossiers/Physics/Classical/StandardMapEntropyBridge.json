@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure-kernel bridge re-exporting upstream OAI.StandardMapEntropy.MainObligation, packaging positive Kolmogorov-Sinai metric entropy of the Chirikov standard map.",
+    "plain_thesis": "For all large enough kicks, the Chirikov standard map is chaotic on a set of positive area: its metric entropy is positive.",
     "formal_envelope": "Zero-argument alias for OAI.StandardMapEntropy.MainObligation stating positive metric entropy above a large-coupling threshold.",
     "proof_engine": "Directly imports the vendored upstream proof term and enforces three-axiom pure-kernel."
   },
@@ -31,8 +31,8 @@
     "lineage": {
       "origin": {
         "bib_key": "Arnold1989",
-        "ref": "Area-preserving twist maps, KAM tori, and Hamiltonian c",
-        "role": "Classical Hamiltonian framework in which kicked-rotor twist maps transition from KAM tori."
+        "ref": "General reference",
+        "role": "Background on area-preserving maps."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
@@ -75,14 +75,15 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Above a large kick-strength threshold, each area-preserving Chirikov kick-and-drift step stretches and folds phase-space filaments.",
-    "paper_vs_kernel_trap": "At this bridge surface, the theorem type is the unparameterized OAI.StandardMapEntropy.MainObligation rather than an expanded formula.",
-    "key_equation_ascii": "exists K0, forall K >= K0: h_KS(T_K, mu_Lebesgue) > 0  (packaged as MainObligation)",
+    "physical_picture": "Give a spinning wheel one kick per turn. Kick gently and the standard map repeats; kick hard and it looks random. Everyone could see the chaos on a screen since the 1970s. Proving that it fills more than a set of size zero was the hard part.",
+    "paper_vs_kernel_trap": "Positive entropy means that chaos occupies positive area, not that it fills everything: islands of order may remain. The threshold k_0 is only shown to exist. In `MainObligation` angles run from 0 to 1, so k there is the usual kick strength divided by 2 pi.",
+    "key_equation_ascii": "exists k0 > 0, forall k >= k0: h_area(standardMap k) > 0",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",
       "blind-lean-audit"
-    ]
+    ],
+    "try_it": "Iterate p' = p + K sin(x), x' = x + p' from a few starting points. At K = 0.5 you see curves, at K = 1 a mixture, at K = 5 mostly scattered dots."
   },
   "counterfactuals": [
     {
@@ -106,7 +107,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Physics.Classical.StandardMapEntropy.standard_map_positive_metric_entropy",
-    "informal_claim": "The Chirikov standard map on the two-torus has strictly positive Kolmogorov-Sinai metric entropy.",
+    "informal_claim": "For all large enough kicks, the Chirikov standard map is chaotic on a set of positive area: its metric entropy is positive.",
     "key_tactic_idioms": [],
     "anti_goodhart_lesson": "Wrapping a frontier theorem inside a zero-argument MainObligation constant passes kernel.",
     "difficulty_tier": "grad_research"
@@ -123,5 +124,7 @@
       }
     ]
   },
-  "open_next_step": "Prove an explicit specification-equivalence bridge unfolding OAI.StandardMapEntropy.MainObligation into Mathlib MeasurePreserving."
+  "open_next_step": "Prove an explicit specification-equivalence bridge unfolding OAI.StandardMapEntropy.MainObligation into Mathlib MeasurePreserving.",
+  "history": "Chirikov studied the map in 1979 as a model of particles in accelerators. Positive entropy for the natural area was open for every value of the kick.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
 }

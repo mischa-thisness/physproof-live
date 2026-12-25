@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure-kernel PVM integration and refutation module defining `pvmIntegralMap` and `pvmIntegralOp`.",
-    "formal_envelope": "Builds pvmIntegralMap, pvmIntegralOp.",
-    "proof_engine": "Combines uniform-bounded dense Cauchy extension."
+    "plain_thesis": "A tempting way to integrate against quantum projections, sampling on finer and finer grids, is wrong. A counterexample refutes it, and a correct construction is given.",
+    "formal_envelope": "The counterexample puts all the weight at the single point 1/3.",
+    "proof_engine": "1/3 is never of the form k / 2^n, so the grid always misses it."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -29,7 +29,7 @@
       "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence_general_yields_false",
       "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence_refuted"
     ],
-    "audit_notes": "Native pure-kernel CC0-1.0 PVM integration."
+    "audit_notes": "The refuted statement was once a goal of this project."
   },
   "literature": {
     "bib_keys": [
@@ -43,19 +43,19 @@
       },
       "direct_formalized_source": {
         "bib_key": "ReedSimon1975",
-        "ref": "PhysProof.Analysis.UnboundedOperator.PVMIntegration (PP)",
-        "role": "Formalizes step-approximation PVM integrals alongside the pure-kernel Dirac-at-1/3 refutation of naive dyadic."
+        "ref": "Chapter VII",
+        "role": "Background for the corrected integral."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Separates dyadic step-convergent bounded PVM integration.",
+    "hypothesis_delta": "The corrected integral uses approximations that converge everywhere.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib4 provides Bochner/Lebesgue integration for.",
-      "physlib_physlean": "Not covered in PhysLean/HepLean.",
-      "coq_rocq": "No projection-valued measure integration or.",
-      "isabelle_afp": "Not formalized in Isabelle AFP.",
-      "other_lean": "Native PhysProof pure-kernel PVM integration."
+      "mathlib4": "Mathlib supplies the general background, not this counterexample.",
+      "physlib_physlean": "No PhysLean formalization of this counterexample is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this counterexample is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this counterexample is recorded here.",
+      "other_lean": "No other Lean formalization of this counterexample is recorded here."
     }
   },
   "empirical": {
@@ -68,7 +68,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Pure mathematical projection-valued measure.",
       "where_idealization_breaks": [
-        "Point-sampled dyadic Riemann/step schemes."
+        "Grid sampling stays valid for continuous functions."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -82,18 +82,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Left-endpoint dyadic sampling misses atoms like `1/3`, motivating general measurable step convergence in `pvmIntegralOp`.",
-    "paper_vs_kernel_trap": "Informal notes conflate measurable simple-function limits with dyadic bin sampling, refuted by `dyadic_reading_refuted`.",
-    "key_equation_ascii": "E = delta_{1/3}, f = 1_{{1/3}} ==> stepApprox_dya",
+    "physical_picture": "To integrate a function you might sample it at the grid points k / 2^n and refine the grid. For a projection-valued measure that fails. A particle that sits exactly at 1/3 is never on such a grid, however fine, so the sum misses it for ever.",
+    "paper_vs_kernel_trap": "The argument looks right for continuous functions, and there it works. It fails for a function that jumps at a single point, which `dyadic_reading_refuted` exploits.",
+    "key_equation_ascii": "E = point mass at 1/3,  f = 1 at 1/3 and 0 elsewhere:  every grid sum = 0, true value = 1",
     "glossary_anchors": [
       "assert-pure-kernel"
-    ]
+    ],
+    "try_it": "Write 1/3 in binary: 0.010101..., never ending. Refine the grid: 1/4, 5/16, 21/64 come closer and closer, but none of them equals 1/3. The estimate stays 0."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Explicit strong convergence of dyadic step",
       "formal_binder": "(hconv : explicit hypothesis)",
-      "what_breaks_if_dropped": "Without hconv (pointwise strong convergence).",
+      "what_breaks_if_dropped": "Without convergence at every point the approximations can miss a single point that carries all the weight.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.ProjectionValuedMeasure.IndicatorBddRefutation.dyadic_reading_refuted",
       "witness_module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration"
@@ -111,14 +112,15 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence_refuted",
-    "informal_claim": "Constructs bounded step-approximation PVM integrals.",
+    "informal_claim": "The claim that grid sampling converges for every bounded measurable function is false.",
     "key_tactic_idioms": [
       "have",
       "rw"
     ],
-    "anti_goodhart_lesson": "Mechanizing IndicatorBddRefutation inside the kernel.",
+    "anti_goodhart_lesson": "A false goal was found by testing it on one awkward point.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Keep PP-0119 pinned as a permanent regression."
+  "open_next_step": "Keep the counterexample as a permanent test.",
+  "history": "The refutation is this project's own. The correct integral is textbook material."
 }

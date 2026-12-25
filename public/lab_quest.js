@@ -50,8 +50,8 @@ function svgEl(tag, attrs = {}) {
 export function etierBadgeMeta(etier, scopeKind = '') {
   const n = etier;
   const sk = String(scopeKind || '').toLowerCase();
-  if (n === 4) return { label: 'etier=4 (E4 · 100% RAW KERNEL)', cls: 'lq-pill lq-st-e4' };
-  if (n === 5) return { label: 'etier=5 (E3.5 · OFF-KERNEL GPU SPLIT)', cls: 'lq-pill lq-st-e5' };
+  if (n === 4) return { label: 'etier=4 (E4 · COUNTS IN KERNEL)', cls: 'lq-pill lq-st-e4' };
+  if (n === 5) return { label: 'etier=5 (E3.5 · DATA REDUCED OFF-KERNEL)', cls: 'lq-pill lq-st-e5' };
   if (n === 3) return { label: 'etier=3 (E3 · FORMAL BRIDGE)', cls: 'lq-pill lq-st-e3' };
   if (n === 0 && sk === 'pure_math') {
     return { label: 'PURE KERNEL (MATH THEOREM)', cls: 'lq-pill lq-st-done' };

@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "5b846ea369b52779cb6eac3865754b31fde60f9bfe348efb3b05dd42f8afea4e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "151e2a0b44d9a1c9d0eb2af5231acfb3b4b21007036b7492808fd835c36e263d"
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -53,73 +53,12 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Paired local path-record coincidence.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
-        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_w6_wrong_basis_diagonal_probabilities_matches_derived",
-        "theory_decl": "PhysProof.AharonovBohmLocalMeasurement.Qubit",
-        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
-        "citation_key": "doi:10.1103/physrevlett.56.792"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
-        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_w3_five_copy_likelihood_ratio_and_error_sum_matches_derived",
-        "theory_decl": "PhysProof.AharonovBohmLocalMeasurement.Qubit",
-        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
-        "citation_key": "doi:10.1103/physrevlett.56.792"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
-        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_s992_recordZ_parity_erasure_and_marginal_conservation_matches_derived",
-        "theory_decl": "PhysProof.AharonovBohmLocalMeasurement.Qubit",
-        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
-        "citation_key": "doi:10.1103/physrevlett.56.792"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
-        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_s1000_paired_total_variation_and_single_copy_odds_ratio_matches_derived",
-        "theory_decl": "PhysProof.AharonovBohmLocalMeasurement.Qubit",
-        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
-        "citation_key": "doi:10.1103/physrevlett.56.792"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
-        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_s1012_recZ_cub_matches_derived",
-        "theory_decl": "PhysProof.AharonovBohmLocalMeasurement.Qubit",
-        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
-        "citation_key": "doi:10.1103/physrevlett.56.792"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
-        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_s996_five_copy_youden_index_enclosure_and_recordZ_collision_matches_derived",
-        "theory_decl": "PhysProof.AharonovBohmLocalMeasurement.Qubit",
-        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
-        "citation_key": "doi:10.1103/physrevlett.56.792"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
-    "benchmarks": [
-      {
-        "experiment": "Aharonov-Bohm relative phase ratio (measured/predicted)",
-        "bib_key": "CODATA2022",
-        "citation_key": "doi:10.1103/physrevlett.56.792",
-        "year": 1986,
-        "method_apparatus": "Tonomura, Osakabe, Matsuda et al., Phys. Rev. Lett. 56, 792 (1986)",
-        "measured_value": "1",
-        "error_budget": {
-          "stat_1sigma": "combined_only (3/100)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
-        },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
-        "falsifies_rivals": [],
-        "indirect_downstream": false,
-        "in_physproof_omnibus": true
-      }
-    ],
+    "benchmarks": [],
     "regime_and_breakdown": {
       "validity_envelope": "Subsystem-factorized projective readout of binary.",
       "where_idealization_breaks": [
@@ -162,18 +101,7 @@
     "primary_pillar": "quantum-info",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "1 (dimensionless joint branch probability)",
-    "codata_or_pdg_anchor": "CODATA 2022 flux quantum Phi_0 = h/(2e).",
-    "characteristic_lab_scale": "Two-qubit path-ancilla interferometry",
-    "breakdown_scale": "Polarizer extinction below 20 dB or sub-ns",
-    "falsification_protocol": {
-      "observable_inequality": "|P_path_then_record(a,b)",
-      "apparatus_class": "Bipartite path-ancilla interferometer",
-      "refuting_outcome": "Order-dependent joint probabilities between",
-      "executable_check_ref": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_w6_wrong_basis_diagonal_probabilities_matches_derived"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.AharonovBohmLocalMeasurement.local_products",

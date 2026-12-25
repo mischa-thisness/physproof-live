@@ -43,11 +43,11 @@
     "hypothesis_delta": "Explicitly graded scope=toy_model.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
-      "mathlib4": "Supplies finite sets and their size.",
-      "physlib_physlean": "Nothing comparable.",
-      "coq_rocq": "MetaCoq verifies a Coq kernel.",
-      "isabelle_afp": "Nothing comparable.",
-      "other_lean": "Genuine Lean kernel metatheory resides."
+      "mathlib4": "Mathlib supplies the general background, not this combination.",
+      "physlib_physlean": "No PhysLean formalization of this combination is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this combination is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this combination is recorded here.",
+      "other_lean": "No other Lean formalization of this combination is recorded here."
     }
   },
   "empirical": {
@@ -79,7 +79,8 @@
     "key_equation_ascii": "landauerBound(n, T) = n * T * ln 2",
     "glossary_anchors": [
       "headline-scope-ledger"
-    ]
+    ],
+    "try_it": "The price of forgetting: one bit erased at room temperature costs at least 2.9 x 10^-21 joules. To warm a cup of tea by one degree this way, you would have to erase about 4 x 10^23 bits."
   },
   "counterfactuals": [
     {
@@ -112,5 +113,6 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Let the program read the computation, not its result."
+  "open_next_step": "Let the program read the computation, not its result.",
+  "history": "Landauer found the price in 1961. Wheeler's 'it from bit' dates from about 1989."
 }

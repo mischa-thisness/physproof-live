@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "1f98ba333162fb4fb20f065884022fa18bfb75e5f491928548083fabd64998a8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "8de8099011a24ef72cdff3ab811e63532756a117bbfb9fa576f6c428b6d92b9e"
+    "empirical_links_sha256": "dec800fa1475f273f2dcdc5923fb71ce7b12e45d7a907dc000f3775df4f42ec2"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -59,11 +59,11 @@
     "observable": "CHSH correlation sum tested against the local-realist ceiling of 2.",
     "e3_kernel_witnesses": [
       {
-        "validation_module": "PhysProof.Validation.PageWoottersTimeEmergenceTest",
-        "validation_theorem": "PhysProof.pw_time_malus_visibility_matches_derived",
+        "validation_module": "PhysProof.Validation.CrossValidation",
+        "validation_theorem": "PhysProof.xval_s989_bell_2015_triple_intersection_and_tsirelson_matches_derived",
         "theory_decl": "quantumCorrelation_singlet",
-        "measurement_decl": "PhysProof.moreva_2014_internal_stationarity_fidelity",
-        "citation_key": "doi:10.1103/physreva.89.052122"
+        "measurement_decl": "PhysProof.hensen2015",
+        "citation_key": "doi:10.1038/nature15759"
       }
     ],
     "corpus_validation_links": [],
@@ -119,7 +119,7 @@
       "observable_inequality": "|S_LHV| <= 2 < S_QM_singlet = 2 * sqrt(2).",
       "apparatus_class": "Loophole-free event-ready spin-entanglement",
       "refuting_outcome": "High-fidelity spacelike-separated singlet",
-      "executable_check_ref": "PhysProof.pw_time_malus_visibility_matches_derived"
+      "executable_check_ref": "PhysProof.hensen2015_chsh_long_chain"
     }
   },
   "ai_rlvr": {

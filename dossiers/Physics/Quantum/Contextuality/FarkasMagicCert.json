@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Zero-Mathlib, zero-axiom pure-CIC_0 integer Farkas kernel for truncated 1q |T>/|H>, |0>, abstract 2q |CS>, and Peres-Mermin.",
-    "formal_envelope": "Constructive Init-only integer arithmetic over Fin m x Fin d scaled hulls ({} axioms, 0 Quot).",
-    "proof_engine": "Structural induction on finSum with Int linearity lemmas and decidable checks."
+    "plain_thesis": "A short list of whole numbers proves that a point lies outside a crystal shape. Lean checks it without any axiom.",
+    "formal_envelope": "Applied to magic states of one qubit, rounded to three decimals, and to an abstract two-qubit case.",
+    "proof_engine": "Compares two sums of products."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
@@ -24,7 +24,7 @@
       "PhysProof.Quantum.Contextuality.FarkasMagicCert.farkas_convex_hull_impossibility_cic0",
       "PhysProof.Quantum.Contextuality.FarkasMagicCert.peres_mermin_no_nchv_cic0"
     ],
-    "audit_notes": "Pure CIC_0 (0 axioms/Quot/sorry); PP-0264; 5 #verify closures incl. magic_2q_cs_exact_rom."
+    "audit_notes": "Uses no axioms. Works with rounded states, not with the exact ones."
   },
   "literature": {
     "bib_keys": [
@@ -34,24 +34,24 @@
     "lineage": {
       "origin": {
         "bib_key": "NielsenChuang2010",
-        "ref": "Ch. 10",
-        "role": "Stabilizer polytopes and parity contextuality"
+        "ref": "Chapter 10",
+        "role": "Background: stabilizer states."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "FarkasMagicCert.lean",
-        "role": "Pure-CIC_0 integer Farkas magic certificate kernel"
+        "ref": "FarkasMagicCert",
+        "role": "Our own certificate."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "PP-0264 certifies 1q truncated |T> (577/1000) & |H> (707/1000) rational Farkas separation vs |0>; excludes exact states, real hulls, matrix ties & 2q |CS> (abstract hV).",
+    "hypothesis_delta": "The exact states are treated on the companion page on stabilizer states.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Zero Mathlib; pure Init CIC_0.",
-      "physlib_physlean": "Absent.",
-      "coq_rocq": "Not surveyed.",
-      "isabelle_afp": "Not surveyed.",
-      "other_lean": "Zero-axiom companion to StabilizerPolytopeFarkas."
+      "mathlib4": "Mathlib has Farkas-type theorems; this file does not use it.",
+      "physlib_physlean": "No PhysLean formalization of this axiom-free certificate is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this axiom-free certificate is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this axiom-free certificate is recorded here.",
+      "other_lean": "No other Lean formalization of this axiom-free certificate is recorded here."
     }
   },
   "empirical": {
@@ -78,19 +78,20 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Integer scaling turns rational Farkas separation into exact dot products checked axiom-free.",
-    "paper_vs_kernel_trap": "Explicit weights for |0> via ketZero_inside_stab1_cic0 prove non-vacuity.",
+    "physical_picture": "To prove that a point lies outside a crystal you need only one flat sheet of glass between them. The sheet is a short list of whole numbers, a Farkas certificate, and anyone can check it by multiplying. No axioms and no trust are needed.",
+    "paper_vs_kernel_trap": "The exact T state has irrational coordinates. The file uses the rounded point 577/1000 in each direction, which lies slightly closer to the centre. If that point is outside, so is the exact one.",
     "key_equation_ascii": "(forall i, y . V_i <= B) /\\ B * Dx < y . x -> not InScaledConvexHull V x Dx",
     "glossary_anchors": [
       "cic0",
       "nanoda-lib"
-    ]
+    ],
+    "try_it": "The T state, rounded, is 577/1000 in each of three directions. The three add up to 1731. The crystal of easy states ends where the sum is 1000. Since 1731 > 1000 the point is outside, and that is the entire proof."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Strict margin B * Dx < y . x",
       "formal_binder": "(hsep : B * Dx < dotInt y x)",
-      "what_breaks_if_dropped": "Classical |0> lies in the scaled hull and cannot be separated.",
+      "what_breaks_if_dropped": "Without a strict gap the point may lie on the boundary, as |0> does.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Quantum.Contextuality.FarkasMagicCert.ketZero_inside_stab1_cic0",
       "witness_module": "PhysProof.Physics.Quantum.Contextuality.FarkasMagicCert"
@@ -108,15 +109,16 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Quantum.Contextuality.FarkasMagicCert.farkas_convex_hull_impossibility_cic0",
-    "informal_claim": "Integer dual bounded by B with B*Dx < y.x refutes hull membership.",
+    "informal_claim": "If a whole-number list y satisfies y.V <= B at every corner and y.x > B D, then x / D is not in the shape spanned by the corners.",
     "key_tactic_idioms": [
       "induction",
       "omega",
       "decide"
     ],
-    "anti_goodhart_lesson": "Prove an inside-polytope control under zero axioms.",
+    "anti_goodhart_lesson": "A control shows that the state |0> does lie inside, so the test does not reject everything.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Export full 1,080-vertex 3q RoM(|CCZ>)=23/9 strong-duality closure in pure CIC_0."
+  "open_next_step": "Export the certificate for a three-qubit state.",
+  "history": "Farkas proved his lemma in 1902. Bravyi and Kitaev introduced magic states in 2005."
 }

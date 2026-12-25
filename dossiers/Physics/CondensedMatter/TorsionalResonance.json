@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "bac1b4e4e9332ab128fe4dba4b906cddea487926e85b84919d259caf7a5fe88c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "1f27b7aea8732db4f05606bcbf8de6a161afff5f3dd1acef23efff0d6f099189"
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -54,18 +54,10 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "MEMS torsional resonance frequency-shift.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.CondensedMatter.CasimirResonanceBridge",
-        "validation_theorem": "PhysProof.CasimirResonanceBridge.cas_res_s995_two_point_gradient_secant_in_frequency_matches_derived",
-        "theory_decl": "PhysProof.TorsionalResonance.inferredGradient",
-        "measurement_decl": "PhysProof.casimir_force_decca",
-        "citation_key": "doi:10.1103/physrevlett.91.050402"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
@@ -110,18 +102,7 @@
     "primary_pillar": "many-body-condensed",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "N m (torque); N m^-1 (stiffness/gradient, kg)",
-    "codata_or_pdg_anchor": "CODATA 2022 hbar*c = 3.16152677e-26 J m",
-    "characteristic_lab_scale": "Polysilicon MEMS torsional oscillator at z ~",
-    "breakdown_scale": "Pull-in threshold F'(z) <= -k / b^2 where",
-    "falsification_protocol": {
-      "observable_inequality": "|(I*(w^2 - w_0^2)) / b^2 - F'_Casimir(z)|.",
-      "apparatus_class": "High-vacuum phase-locked MEMS polysilicon",
-      "refuting_outcome": "Frequency-shift gradient residuals exceeding",
-      "executable_check_ref": "PhysProof.CasimirResonanceBridge.cas_res_s995_two_point_gradient_secant_in_frequency_matches_derived"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.TorsionalResonance.harmonic_frequency_forced",

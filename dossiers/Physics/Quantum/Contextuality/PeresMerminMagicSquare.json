@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Every 2-qubit state attains Peres-Mermin witness 6, while all probabilistic NCHV models stay <= 4.",
-    "formal_envelope": "4x4 complex 2q Pauli observables and finite-support probabilistic NCHV models.",
-    "proof_engine": "Matrix commutation, product identities, parity contradiction, and finite weighted bounds."
+    "plain_thesis": "In every state of two qubits, six measured products add up to 6, while any theory with fixed answers independent of context reaches at most 4.",
+    "formal_envelope": "Uses nine two-qubit measurements arranged in a square, and all finite mixtures of fixed answers.",
+    "proof_engine": "Multiplies matrices, and uses that a product of signs cannot be both +1 and -1."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -24,28 +24,28 @@
       "PhysProof.Quantum.Contextuality.PeresMermin.dichotomic_hypothesis_necessary",
       "PhysProof.Quantum.Contextuality.PeresMermin.no_deterministic_nchv"
     ],
-    "audit_notes": "Standard axioms only (0 sorry, 0 custom axioms); PP-0261 registered; E3 trapped-ion Omnibus grounded."
+    "audit_notes": "Fully proved. The linked check compares the bound 4 with a published trapped-ion value."
   },
   "literature": {
     "bib_keys": [
-      "NielsenChuang2010",
       "Kirchmair2009",
+      "NielsenChuang2010",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
         "bib_key": "NielsenChuang2010",
-        "ref": "Ch. 2 & 10",
-        "role": "Two-qubit Pauli algebra"
+        "ref": "Background",
+        "role": "Two-qubit measurements. The square itself is due to Peres and Mermin."
       },
       "direct_formalized_source": {
-        "bib_key": "PhysProof2026",
-        "ref": "PeresMerminMagicSquare.lean",
-        "role": "Quantum 6 vs classical 4 contextuality proof"
+        "bib_key": "Kirchmair2009",
+        "ref": "Nature 460, 494 (2009)",
+        "role": "Measures the square in one system."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Proves pmWitnessOp = 6*I and NCHV bound 4, grounded against Kirchmair 2009.",
+    "hypothesis_delta": "Ideal measurements, with finitely many hidden values.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Matrix algebra only.",
@@ -58,7 +58,7 @@
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Peres-Mermin witness <X_KS>.",
+    "observable": "Sum of six products measured on two trapped calcium ions: 5.46 +/- 0.04.",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.PeresMerminContextualityTest",
@@ -114,19 +114,20 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Rows and cols of the 3x3 Pauli square commute; rows and cols 0-1 give +I, col 2 gives -I.",
-    "paper_vs_kernel_trap": "Proving pmOp commutation, anticommutation, and nchvScore bounds blocks vacuity.",
-    "key_equation_ascii": "Tr(rho * pmWitnessOp) = 6 > 5.46(4) > 4 >= E[nchvScore]",
+    "physical_picture": "Try to fill a 3 x 3 grid with +1 and -1 so that every row multiplies to +1, and every column too except the last, which must give -1. It cannot be done. Quantum measurements behave as if it could, so their results cannot have been written down beforehand. This is contextuality.",
+    "paper_vs_kernel_trap": "Measurements in one row or column can be done together; others cannot. `IsDichotomic` says that each fixed answer is +1 or -1. Without that limit the bound of 4 fails.",
+    "key_equation_ascii": "quantum: 6;  experiment: 5.46 +/- 0.04;  fixed answers: at most 4",
     "glossary_anchors": [
       "hensen-bell",
       "assert-pure-kernel"
-    ]
+    ],
+    "try_it": "Fill the grid yourself. Multiply all nine entries by rows: +1. By columns: -1. The same nine numbers cannot give both. The best you can do is satisfy five of the six rules, which scores 5 - 1 = 4."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Dichotomic +/-1 assignments",
       "formal_binder": "(hv : IsDichotomic v)",
-      "what_breaks_if_dropped": "Non-dichotomic assignments breach bound 4.",
+      "what_breaks_if_dropped": "If answers could be other numbers than +1 and -1, the bound 4 would fail.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Quantum.Contextuality.PeresMermin.dichotomic_hypothesis_necessary",
       "witness_module": "PhysProof.Physics.Quantum.Contextuality.PeresMerminMagicSquare"
@@ -155,15 +156,16 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Quantum.Contextuality.PeresMermin.quantum_beats_probabilistic_nchv",
-    "informal_claim": "Every normalized 2q state scores 6 vs NCHV <= 4.",
+    "informal_claim": "Every state of two qubits scores 6, at least 2 more than any mixture of fixed answers.",
     "key_tactic_idioms": [
       "fin_cases",
       "ring",
       "linarith"
     ],
-    "anti_goodhart_lesson": "Pair impossibility with 5-context controls.",
+    "anti_goodhart_lesson": "Check that some fixed answers do satisfy five rules, so that the limit is sharp.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Add noisy-incompatibility visibility bounds."
+  "open_next_step": "Allow for measurements that are slightly incompatible.",
+  "history": "Peres and Mermin found the square in 1990. Kirchmair and colleagues measured it with trapped ions in 2009."
 }

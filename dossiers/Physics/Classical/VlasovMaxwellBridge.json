@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Thin pure-kernel bridge re-exporting vendored openai-math (OAI.RVM.global_classical_solution) global classical existence, finite-horizon smoothness, and nonnegative-time forward.",
+    "plain_thesis": "A collisionless relativistic plasma that starts smooth and bounded in space and momentum stays smooth for ever, and its future is unique.",
     "formal_envelope": "One-line re-export over unprojected OAI.RVM predicates Datum, Admissible, Solution, Classical, and SmoothOnFiniteHorizons.",
     "proof_engine": "Forwards admissible data directly into the vendored OAI.RVM proof term."
   },
@@ -31,8 +31,8 @@
     "lineage": {
       "origin": {
         "bib_key": "Arnold1989",
-        "ref": "Relativistic Hamiltonian particle transport in electrom",
-        "role": "Single-particle relativistic characteristic phase flow underlying collisionless Vlasov transport"
+        "ref": "General reference",
+        "role": "Background on the motion of single particles."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
@@ -75,14 +75,15 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Models collisionless relativistic plasma streaming under self-consistent electromagnetic fields with unique global classical solutions.",
-    "paper_vs_kernel_trap": "Unrestricted 3D large-data relativistic Vlasov-Maxwell global regularity remains open in PDE theory unless extra regime hypotheses.",
+    "physical_picture": "The solar wind is so thin that its particles hardly ever collide; they feel only the fields they make together. The question for this Vlasov-Maxwell plasma, open since 1986, is whether smooth beginnings stay smooth for ever or the fields can run away.",
+    "paper_vs_kernel_trap": "`Admissible` asks for smooth, nonnegative particle data with compact support, smooth bounded fields of finite energy, and the two constraint equations at the start. There is no smallness condition, so the claim is the full large-data problem for one species. Data with particles of arbitrarily high momentum are not covered.",
     "key_equation_ascii": "dt f + v(p) . dx f + (E + v(p) x B) . dp f = 0 & Maxwell(E, B; f)  ==>  exists! globa",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",
       "blind-lean-audit"
-    ]
+    ],
+    "try_it": "Check one ingredient by hand: the speed is v / sqrt(1 + |v|^2), so momentum 3 gives speed 0.949, below 1. Momentum can grow without limit while speed cannot, and controlling momentum is the hard part."
   },
   "counterfactuals": [
     {
@@ -106,7 +107,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Physics.Classical.VlasovMaxwell.global_classical_relativistic_vlasov_maxwell",
-    "informal_claim": "For every upstream datum d : OAI.RVM.Datum satisfying the opaque admissibility predicate OAI.RVM.Admissible.",
+    "informal_claim": "A collisionless relativistic plasma that starts smooth and bounded in space and momentum stays smooth for ever, and its future is unique.",
     "key_tactic_idioms": [],
     "anti_goodhart_lesson": "Packaging initial-datum restrictions inside an opaque Admissible predicate can silently restrict.",
     "difficulty_tier": "grad_research"
@@ -123,5 +124,7 @@
       }
     ]
   },
-  "open_next_step": "Audit and expose explicit Mathlib-typed projections for OAI.RVM.Admissible (spatial dimension, Gauss)."
+  "open_next_step": "Audit and expose explicit Mathlib-typed projections for OAI.RVM.Admissible (spatial dimension, Gauss).",
+  "history": "Glassey and Strauss showed in 1986 that a singularity can form only if some particles reach unbounded momentum.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
 }

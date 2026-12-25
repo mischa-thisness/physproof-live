@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "d4a4ef2c746f680f4ed0df57386d504b26bcc5b1d171e227784fd6792c045941",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "3d7ae9b338f6e59ccec1a94fde238e89142c63e187658222160206dca6fa6b0c"
+    "empirical_links_sha256": "232e6fd9d67b10cc2fd8ddbaba7d8f85ce34afba5775cc8ddb1b8921623728f9"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -54,38 +54,12 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Photonic branching-state fidelity F = 703/1000.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.QuantumDarwinismTest",
-        "validation_theorem": "PhysProof.qd_w26_second_fragment_discord_and_unbalanced_excess_matches_derived",
-        "theory_decl": "PhysProof.QuantumDarwinism.broadcastQubitSetup",
-        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
-        "citation_key": "doi:10.1016/j.scib.2019.03.032"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
-    "benchmarks": [
-      {
-        "experiment": "Photonic quantum Darwinism branching state, setting θ→B",
-        "bib_key": "Chen2019",
-        "citation_key": "doi:10.1016/j.scib.2019.03.032",
-        "year": 2019,
-        "method_apparatus": "Chen et al., Science Bulletin 64, 580-585 (2019)",
-        "measured_value": "703/1000",
-        "error_budget": {
-          "stat_1sigma": "combined_only (1/250)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
-        },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
-        "falsifies_rivals": [],
-        "indirect_downstream": false,
-        "in_physproof_omnibus": true
-      }
-    ],
+    "benchmarks": [],
     "regime_and_breakdown": {
       "validity_envelope": "Weak-gravity flat-space bounded regions with finite.",
       "where_idealization_breaks": [
@@ -128,18 +102,7 @@
     "primary_pillar": "quantum-info",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "1 (dimensionless entropy in nats; physical)",
-    "codata_or_pdg_anchor": "CODATA 2022 exact h = 6.62607015e-34 J*s, c",
-    "characteristic_lab_scale": "Multi-photon 780 nm polarization branching",
-    "breakdown_scale": "Planck scale l_P ~ 1.616e-35 m where",
-    "falsification_protocol": {
-      "observable_inequality": "R_delta * (1 - delta) * S_S <= 2 * (2 * pi * R)",
-      "apparatus_class": "Multi-qubit photonic interferometric quantum",
-      "refuting_outcome": "Tomographically certified environment",
-      "executable_check_ref": "PhysProof.qd_w26_second_fragment_discord_and_unbalanced_excess_matches_derived"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "system_entropy_le_bekenstein",

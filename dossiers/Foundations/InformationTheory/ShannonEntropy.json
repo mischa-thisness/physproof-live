@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "d5be69ba1960ada6d5f389cea1b3e7085423643a2a4bca4bb4e07fc72e6cf15b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "4b28d16188b03490f843224c62a7020802e9de3a064a254263e6000ed2849a4a"
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -53,73 +53,12 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Dimensionless binary entropy ln 2 governing.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.SiliconThermoEmpiricalLadderTest",
-        "validation_theorem": "PhysProof.silicon_thermo_ladder_negative_control_subfloor_refuted",
-        "theory_decl": "PhysProof.InformationTheory.H",
-        "measurement_decl": "PhysProof.landauer_jun2014_asymptotic",
-        "citation_key": "doi:10.1103/physrevlett.113.190601"
-      },
-      {
-        "validation_module": "PhysProof.Validation.SiliconThermoEmpiricalLadderTest",
-        "validation_theorem": "PhysProof.its_crypto_otp128_key_entropy_clears_rans_overhead",
-        "theory_decl": "PhysProof.InformationTheory.uniformDist",
-        "measurement_decl": "PhysProof.duda_2013_rans_overhead",
-        "citation_key": "doi:10.48550/arxiv.1311.2540"
-      },
-      {
-        "validation_module": "PhysProof.Validation.InformationEngineTest",
-        "validation_theorem": "PhysProof.canonical_binary_extraction_in_information_engine_band",
-        "theory_decl": "PhysProof.InformationTheory.FinDist",
-        "measurement_decl": "PhysProof.szilard_theoretical_ceiling",
-        "citation_key": "doi:10.1007/bf01341281"
-      },
-      {
-        "validation_module": "PhysProof.Validation.InformationTheoryBenchmarksTest",
-        "validation_theorem": "PhysProof.source_coding_dyadic_robotNew_zero_redundancy_lt_duda2013_rans",
-        "theory_decl": "PhysProof.InformationTheory.Hb",
-        "measurement_decl": "PhysProof.duda_2013_rans_overhead",
-        "citation_key": "doi:10.48550/arxiv.1311.2540"
-      },
-      {
-        "validation_module": "PhysProof.Validation.LandauerLadderTest",
-        "validation_theorem": "PhysProof.landauer_gaudenzi2018_swap_witness_mem_interval",
-        "theory_decl": "PhysProof.InformationTheory.fairCoin",
-        "measurement_decl": "PhysProof.landauer_gaudenzi2018_fe8",
-        "citation_key": "doi:10.1038/s41567-018-0070-7"
-      },
-      {
-        "validation_module": "PhysProof.Validation.LandauerLadderTest",
-        "validation_theorem": "PhysProof.landauer_jun2014_lower_edge_cleared_by_reeb_wolf",
-        "theory_decl": "PhysProof.InformationTheory.fairCoin",
-        "measurement_decl": "PhysProof.landauer_jun2014_asymptotic",
-        "citation_key": "doi:10.1103/physrevlett.113.190601"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
-    "benchmarks": [
-      {
-        "experiment": "Landauer erasure heat, nanomagnetic memory bits at 300 K (Hong 2016)",
-        "bib_key": "Hong2016",
-        "citation_key": "doi:10.1126/sciadv.1501492",
-        "year": 2016,
-        "method_apparatus": "Hong, Lambson, Dhuey, Bokor, Science Advances 2, e1501492 (2016)",
-        "measured_value": "209/100",
-        "error_budget": {
-          "stat_1sigma": "combined_only (1/2)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
-        },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
-        "falsifies_rivals": [],
-        "indirect_downstream": false,
-        "in_physproof_omnibus": true
-      }
-    ],
+    "benchmarks": [],
     "regime_and_breakdown": {
       "validity_envelope": "Memoryless classical finite-state ensembles coupled.",
       "where_idealization_breaks": [
@@ -162,18 +101,7 @@
     "primary_pillar": "compute-info-silicon",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "1 (dimensionless nat; J K^-1 under k_B)",
-    "codata_or_pdg_anchor": "CODATA 2022 exact k_B = 1.380649e-23 J K^-1",
-    "characteristic_lab_scale": "k_B T ln 2 = 2.87e-21 J per bit erased at T",
-    "breakdown_scale": "Sub-nanosecond non-equilibrium switching tau",
-    "falsification_protocol": {
-      "observable_inequality": "Q_erasure / (k_B * T) >= H(fairCoin)",
-      "apparatus_class": "Isothermal colloidal optical-tweezer",
-      "refuting_outcome": "Statistically significant mean heat",
-      "executable_check_ref": "PhysProof.silicon_thermo_ladder_negative_control_subfloor_refuted"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.InformationTheory.uniform_maximizes_entropy",

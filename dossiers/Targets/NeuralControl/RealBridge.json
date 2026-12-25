@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Lifts zero-Mathlib Q4.11 CROWN affine enclosures and BSP certificate trees to continuum R x.",
-    "formal_envelope": "Q4.11 fixed-point scale qScale = 2048 operations (edivFloor, edivCeil, Aff2, CertTree) lifted.",
-    "proof_engine": "Establishes directed floor/ceiling division error inequalities over R, proves compositional."
+    "plain_thesis": "Carries certificates checked in whole numbers over to real numbers, so that they speak about the true state of a controlled system.",
+    "formal_envelope": "The headline shows that the controller's model step is exactly one Stormer-Verlet step.",
+    "proof_engine": "Rounds every division in the safe direction and adds up the slack."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Core pure-kernel soundness bridge (E0, AssertPureKernel on 6 headline theorems, 71 local)."
+    "audit_notes": "Fully proved for one fixed-point format with 11 bits after the point."
   },
   "literature": {
     "bib_keys": [
@@ -31,24 +31,24 @@
     "lineage": {
       "origin": {
         "bib_key": "Yoshida1990",
-        "ref": "Symplectic Störmer-Verlet splitting of separable mechan",
-        "role": "Defines the velocity Störmer-Verlet map proved identical to one ZOH Duffing plant."
+        "ref": "Stormer-Verlet step",
+        "role": "Background for the model step."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PhysProof.Targets.NeuralControl.RealBridge (PP-0145, PP)",
-        "role": "Soundness of zero-Mathlib Q4.11 CROWN replay over R, Störmer-Verlet ZOH equivalence."
+        "ref": "RealBridge",
+        "role": "Our own proof."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Propagates 2-variable Q4.11 integer affine forms with explicit edivFloor/edivCeil rounding slack.",
+    "hypothesis_delta": "Bounds in two variables with whole-number coefficients.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib4 provides Int.ediv inequalities and.",
-      "physlib_physlean": "No fixed-point real soundness bridges.",
-      "coq_rocq": "Coq Flocq/Gappa verify IEEE-754 and.",
-      "isabelle_afp": "Isabelle AFP Affine_Arithmetic verifies zonotope.",
-      "other_lean": "Enables clean separation between zero-Mathlib."
+      "mathlib4": "Mathlib supplies the general background, not this bridge.",
+      "physlib_physlean": "No PhysLean formalization of this bridge is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this bridge is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this bridge is recorded here.",
+      "other_lean": "No other Lean formalization of this bridge is recorded here."
     }
   },
   "empirical": {
@@ -61,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Exact real-number semantics for Q4.11 affine enclosures, BSP tree partitions.",
       "where_idealization_breaks": [
-        "Closed-loop state feedback u = MLP(x, v) intentionally injects."
+        "With a controller in the loop, energy is removed on purpose, so the motion no longer keeps areas."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,20 +75,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Each Q4.11 integer affine form bounds a tilted real plane plus an outward error.",
-    "paper_vs_kernel_trap": "Truncated integer division toward zero violates floor bounds on negative numerators, and even Euclidean edivFloor.",
-    "key_equation_ascii": "duffingZOHStepReal(params, z, u) = stormerVerlet(dt, Tgrad, Vgrad_u)(z);  checkCertTr",
+    "physical_picture": "The checker works in whole numbers, the world in real ones. This page carries the certificate across: every rounding goes in the safe direction, so what the integers accept is true for the continuous state. The model's step is Stormer-Verlet.",
+    "paper_vs_kernel_trap": "Many computers divide by rounding toward zero. For a lower bound that is unsafe when the number is negative. `edivFloor` always rounds down.",
+    "key_equation_ascii": "floor(a / b) <= a / b <= ceil(a / b)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "dyadic-lb-int",
       "lyapunov-crown"
-    ]
+    ],
+    "try_it": "Round -7/2 toward zero and you get -3, which is above the true value -3.5 and unsafe as a lower bound. Rounding down gives -4. One example explains the module."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Accepted BSP CROWN Lyapunov certificate tree over spec.",
       "formal_binder": "(hok : checkCertTree spec spec.domain tree = true)",
-      "what_breaks_if_dropped": "Dropping checkCertTree spec b t = true removes the premise yielding the real Lyapunov decrease alternative.",
+      "what_breaks_if_dropped": "Without an accepted certificate nothing follows about the real system.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -106,16 +107,17 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.NeuralControl.duffingZOHStepReal_eq_stormerVerlet",
-    "informal_claim": "At fixed zero-order-hold control input u, one real-valued Duffing plant update step.",
+    "informal_claim": "At a fixed control input, the model step for the spring equals one Stormer-Verlet step on real numbers.",
     "key_tactic_idioms": [
       "have",
       "rw",
       "exact",
       "ring"
     ],
-    "anti_goodhart_lesson": "Proving CROWN soundness over Q4.11 grid integers alone would overlook.",
+    "anti_goodhart_lesson": "A proof about grid points alone says nothing about the points between them.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Parameterize qScale by a generic bitwidth 2^b for arbitrary fixed-point precision."
+  "open_next_step": "Allow other number formats.",
+  "history": "Interval arithmetic with safe rounding goes back to Moore in the 1960s."
 }

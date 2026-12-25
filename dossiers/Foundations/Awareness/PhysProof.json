@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Instantiates the declared-grade toy-model PhysicalAwareSystem witness physproofSystem and proves PhysProof.Awareness.physproof_isAware at tolerance 0.03 using placeholder.",
-    "formal_envelope": "Bundles siliconSubstrate, leanCharAlphabet, detectorAlphabetizer, classifyProofKindClassifier, and pdgCodataBenchmarkMinimal into PhysicalAwareSystem.IsAware physproofSystem 0.03 under pure-kernel.",
-    "proof_engine": "Discharges the four Core awareness conjuncts directly via record projection, simp."
+    "plain_thesis": "This is not a claim that software is conscious. A do-nothing system, with one state and empty output, passes a simple four-point checklist. That shows the checklist is too weak.",
+    "formal_envelope": "A toy model. The system compares 0 with 0 and prints nothing.",
+    "proof_engine": "Ticks the four boxes one by one."
   },
   "epistemic_audit": {
     "headline_scope_grade": "toy_model",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": true,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel (0 sorry, 0 custom axioms), scope=toy_model with Unit state, id evolution."
+    "audit_notes": "Fully proved, and nearly empty on purpose. The word aware in the names is only a label for the checklist."
   },
   "literature": {
     "bib_keys": [
@@ -31,24 +31,24 @@
     "lineage": {
       "origin": {
         "bib_key": "Shannon1948",
-        "ref": "Section 1 discrete symbolic channel alphabetization",
-        "role": "Conceptual origin of mapping continuous or physical states into a DiscreteAlphabet."
+        "ref": "Background",
+        "role": "Symbols and channels."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "The Participatory Proof, declared-grade capstone PP-002",
-        "role": "Direct specification of physproofSystem and paired IsAware capstone theorems."
+        "ref": "Awareness.PhysProof",
+        "role": "Our own toy example."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Formalizes the minimal declared-grade baseline of The Participatory Proof using degenerate constant witnesses.",
+    "hypothesis_delta": "The four points are definitions made up in this project.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
-      "mathlib4": "Mathlib4 supplies Real norm_num tactics and basic list.",
-      "physlib_physlean": "PhysLean formalizes high-energy gauge and spacetime structures rather.",
-      "coq_rocq": "No operational self-auditing repository predicate analogous to PhysicalAwareSystem.",
-      "isabelle_afp": "No equivalent four-condition physical-computational awareness capstone exists.",
-      "other_lean": "Unique to PhysProof; external Lean 4 formalizations do."
+      "mathlib4": "Mathlib supplies the general background, not this checklist.",
+      "physlib_physlean": "No PhysLean formalization of this checklist is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this checklist is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this checklist is recorded here.",
+      "other_lean": "No other Lean formalization of this checklist is recorded here."
     }
   },
   "empirical": {
@@ -59,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Purely mathematical E0 schematic instantiation of the four-condition Core AWARENESS record.",
+      "validity_envelope": "One made-up system with one state.",
       "where_idealization_breaks": [
-        "Constant alphabetizers pass AlphabetizationClosure while carrying zero mutual information about."
+        "It says nothing about consciousness, in machines or in people."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,20 +75,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Schematic four-part observer record with Unit substrate at 295 K, constant empty-list Char transducer, empty-word.",
-    "paper_vs_kernel_trap": "Despite names like siliconSubstrate and pdg_codata_benchmark, this scope=toy_model file uses Unit state, id evolution, constant [].",
-    "key_equation_ascii": "IsAware(physproofSystem, 0.03) <-> A1_Closure /\\ A2_Thermo /\\ A3_Honest /\\ A4_Anchore",
+    "physical_picture": "A checklist of four demands on a system that measures and reports: it must read symbols, pay for its bits, grade its claims and touch data. `physproofSystem` does nothing at all and passes. The next page repairs the list.",
+    "paper_vs_kernel_trap": "Impressive names hide small things: `siliconSubstrate` has a single state and `pdg_codata_benchmark` compares zero with zero. Unfold them before you believe them.",
+    "key_equation_ascii": "passes = reads symbols and pays for bits and grades claims and touches data",
     "glossary_anchors": [
       "assert-pure-kernel",
       "probe-degenerate",
       "landauer-principle"
-    ]
+    ],
+    "try_it": "Tick the four boxes for a machine that always prints nothing. Reads symbols: yes, it maps every input to the empty word. Pays for bits: it erases none. Grades its claims: it makes few. Touches data: 0 agrees with 0. Four ticks, no content."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Non-negative empirical tolerance margin",
       "formal_binder": "0.03 : ℝ (tolerance ε in PhysicalAwareSystem.IsAware ph)",
-      "what_breaks_if_dropped": "Replacing literal 0.03 with ε < 0 violates |predicted - measured|.",
+      "what_breaks_if_dropped": "With a negative tolerance not even 0 agrees with 0.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -106,14 +107,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Awareness.physproof_isAware",
-    "informal_claim": "The declared-grade toy-model witness physproofSystem satisfies all four operational AWARENESS conditions on siliconSubstrate, leanCharAlphabet, and pdgCodataBenchmarkMinimal.",
+    "informal_claim": "The do-nothing system satisfies all four conditions of the simple checklist with tolerance 0.03.",
     "key_tactic_idioms": [
       "intro",
       "norm_num",
       "simp",
       "refine"
     ],
-    "anti_goodhart_lesson": "A reward-hacking prover can satisfy declared-grade PhysicalAwareSystem.IsAware by supplying constant unit.",
+    "anti_goodhart_lesson": "If a do-nothing system passes your test, repair the test.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -128,5 +129,6 @@
       }
     ]
   },
-  "open_next_step": "Keep physproofSystem frozen as the negative-control declared baseline for RichWitness.stub_fails_A1Rich."
+  "open_next_step": "Keep it as the bad example for the stricter list.",
+  "history": "Goodhart's law, from 1975: when a measure becomes a target, it stops being a good measure."
 }

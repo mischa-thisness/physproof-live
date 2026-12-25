@@ -34,7 +34,7 @@
       "origin": {
         "bib_key": "NielsenChuang2010",
         "ref": "Ch. 11",
-        "role": "Defines binary entropy and mutual information."
+        "role": "Textbook background on entropy and mutual information."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
@@ -77,14 +77,15 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Each of n fair bits flips with rate eps. A yes-no function of them shares at most 1 - h(eps) bits with the noisy copy.",
+    "physical_picture": "You may ask one yes-or-no question about a secret, and all you have is a noisy copy. Which Boolean question will the copy answer best? The dullest: 'what is bit number one?' It shares 1 - h(eps) bits with the copy, and nothing does better.",
     "paper_vs_kernel_trap": "The core inequality is the vendored one. The step to flip rates above 1/2 is proved here.",
     "key_equation_ascii": "0 <= eps <= 1, f : {0,1}^n -> {0,1} => I(f(X); Y_eps) <= 1 - h_2(eps)",
     "glossary_anchors": [
       "computability-bb-ck",
       "assert-pure-kernel",
       "blind-lean-audit"
-    ]
+    ],
+    "try_it": "Flip each bit with probability 10 percent. A single bit then shares 0.531 bits with the noisy copy, the majority of three bits shares 0.457, and their parity only 0.198."
   },
   "counterfactuals": [
     {
@@ -117,5 +118,7 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Identify the vendored mutual information with that of PhysProof."
+  "open_next_step": "Identify the vendored mutual information with that of PhysProof.",
+  "history": "Courtade and Kumar made the conjecture in 2014. It was known for high noise by work of Samorodnitsky.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
 }

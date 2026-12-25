@@ -310,6 +310,10 @@ export const DOC_META = Object.freeze({
     date: '2026-12-15', docType: 'research', signal: 'Grade A · 96%', words: 3816,
     summary: 'Audits arXiv:2612.15100 dynamic dictionary lower bounds and scopes CC0-1.0 clean-room synthesis across complexity and thermodynamics.',
   },
+  'live:docs/research/DR-20261225-A8D6_3d_ray_traced_live_graph_observatory.md': {
+    date: '2026-12-24', docType: 'research', signal: 'Grade A · 89%', words: 11509,
+    summary: 'Designs the 60-240 Hz 3D Ray-Traced Live Graph Alpha (#graph): Hybrid Analytic Ray-Cast Impostors, 1,155 bundled trunks across 67 Minkowski DAG Z-strata, 8 MiB L1-SH froxels, synchrotron compute rings, and 4K Auto-Director.',
+  },
   'live:docs/research/DR-20261215-8109_physproof_trust_docs_glossary_audit.md': {
     date: '2026-12-15', docType: 'research', signal: 'Grade A · 96%', words: 6158,
     summary: 'Primary-source audit across all 5 repos designing TRUST-SCHEMA-v1, Sanctuary Markdown docs, and the SIMD128 glossary architecture.',
@@ -742,6 +746,7 @@ export const PANEL_DOCS = {
       {
         label: 'EXECUTIVE COUNCIL DECISIONS',
         items: [
+          { kind: 'DR', tag: 'DR-20261225-A8D6', title: 'Next-Gen 3D Ray-Traced Live Graph & Observatory Architecture (113 Primary Sources, 79 Audited Claims)', repo: 'live', path: 'docs/research/DR-20261225-A8D6_3d_ray_traced_live_graph_observatory.md' },
           { kind: 'CNL', tag: 'CNL-20261223-3E70', title: 'Quantum Gravity Reconciliation Governance: Unbundle Post-Fleet Vacuity Purge (PR 1: 6 Stubs) From Tripartite A-M-B Classical-Mediator BMV & CP-Generator OSSWD Prototypes (PR 2)', repo: 'physproof', path: 'docs/council/CNL-20261223-3E70_quantum_gravity_reconciliation_two_pr_pivot.md' },
           { kind: 'CNL', tag: 'CNL-20261223-CA91', title: 'GUT-PCI 4-Repo Reconciliation Charter: Time-Boxed W0-W5 Pivot, FiniteGNSBridge Leaf Isolation, Cycle-Free BennettReversibility & Exact-Meta CC0 Cone Firewall', repo: 'physproof', path: 'docs/council/CNL-20261223-CA91_gut_pci_4repo_reconciliation_charter.md' },
           { kind: 'CNL', tag: 'CNL-20261220-BEA0', title: 'Execute 4-Repo OpenAI WeakBSD / Family 386 Synthesis Wave Behind Gate-0 Soundness, VMA Sharding & Detached Replay', repo: 'physproof', path: 'docs/council/CNL-20261220-BEA0_bsd_family386_synthesis.md' },
@@ -1222,6 +1227,7 @@ export const PANEL_DOCS = {
       {
         label: 'OBSERVATORY & LIVE STREAMING SPECS',
         items: [
+          { kind: 'DR', tag: 'DR-20261225-A8D6', title: 'Next-Gen 3D Ray-Traced Live Graph & Observatory Architecture (113 Primary Sources, 79 Audited Claims)', repo: 'live', path: 'docs/research/DR-20261225-A8D6_3d_ray_traced_live_graph_observatory.md' },
           { kind: 'CNL', tag: 'CNL-20261215-64E6', title: '5-Repo TRUST-SCHEMA-v1, Sanctuary Docs & Glossary Charter', repo: 'live', path: 'docs/council/CNL-20261215-64E6_physproof_trust_docs_glossary_charter.md' },
           { kind: 'SPEC', tag: 'LOCKED SPEC', title: 'Deep Obsidian OLED UI/UX & Modular Frames Spec', repo: 'live', path: 'docs/council/CNL-20261208-E8E3_physproof_locked_ux_spec.md' },
           { kind: 'SPEC', tag: '2026-12-04', title: 'physproof-live Design Spec & Forever Append-Only Telemetry', repo: 'live', path: 'docs/research/2026-12-04_physproof_live_spec.md' },
@@ -1259,6 +1265,7 @@ export const PANEL_DOCS = {
       {
         label: 'COUNCIL & SPECIFICATIONS',
         items: [
+          { kind: 'DR', tag: 'DR-20261225-A8D6', title: 'Next-Gen 3D Ray-Traced Live Graph & Observatory Architecture (113 Primary Sources, 79 Audited Claims)', repo: 'live', path: 'docs/research/DR-20261225-A8D6_3d_ray_traced_live_graph_observatory.md' },
           { kind: 'CNL', tag: 'CNL-20261215-64E6', title: '5-Repo TRUST-SCHEMA-v1, Sanctuary Docs & Single-Source Glossary Charter', repo: 'live', path: 'docs/council/CNL-20261215-64E6_physproof_trust_docs_glossary_charter.md' },
           { kind: 'DR', tag: 'DR-20261215-8109', title: '5-Repo TRUST.md, Docs Ecosystem & Wasm SIMD128 Glossary Audit', repo: 'live', path: 'docs/research/DR-20261215-8109_physproof_trust_docs_glossary_audit.md' },
           { kind: 'CNL', tag: 'CNL-20261208-E8E3', title: 'Contract-First OLED Refit & Phased Architecture', repo: 'live', path: 'docs/council/CNL-20261208-E8E3_physproof_live_ui_redesign.md' },

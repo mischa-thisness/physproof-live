@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "99fec02ab71fa957dcaa367979e2a79d3e6582723ba779295c38edbf2bb976d1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "b9aaede88a990337f278089724c603008900c001073eb6e854fa853da7530e78"
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -53,18 +53,10 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Bidirectional thermal-plus-shot partition noise.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.CondensedMatter.ThermalPartitionBridge",
-        "validation_theorem": "PhysProof.therm_part_s1011_sixths_matches_derived",
-        "theory_decl": "PhysProof.Physics.CondensedMatter.ThermalPartitionNoise.current_eq",
-        "measurement_decl": "PhysProof.depicciotto_1997_fqhe_quasiparticle_charge_third",
-        "citation_key": "doi:10.1038/38241"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
@@ -109,18 +101,7 @@
     "primary_pillar": "many-body-condensed",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "A (mean transfer current); C^2 (window)",
-    "codata_or_pdg_anchor": "CODATA 2022 e = 1.602176634e-19 C, k_B.",
-    "characteristic_lab_scale": "Cryogenic QPC at T ~ 15-80 mK, V_sd ~ 5-50",
-    "breakdown_scale": "Thermal equilibrium f_L = f_R where net DC",
-    "falsification_protocol": {
-      "observable_inequality": "Var(transfer) = T*(f_L*(1-f_L) + f_R*(1-f_R))",
-      "apparatus_class": "Cryogenic mesoscopic QPC noise thermometer",
-      "refuting_outcome": "Measured finite-temperature bidirectional",
-      "executable_check_ref": "PhysProof.therm_part_s1011_sixths_matches_derived"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Physics.CondensedMatter.ThermalPartitionNoise.Channel.variance_transfer",

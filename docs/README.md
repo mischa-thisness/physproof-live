@@ -20,6 +20,7 @@ All documents in this archive have been scrubbed of local workstation paths, hos
 
 | Date | Scope | Document |
 | :--- | :--- | :--- |
+| `DR-20261225-A8D6` (2026-12-24) | Grade `A` · 89% · 3D Ray-Traced `#graph` Alpha, `67`-Layer Minkowski `Z`, `8 MiB` L1-SH Froxels & 4K Auto-Director | [Next-Gen 3D Ray-Traced Live Graph & Observatory Architecture for PhysProof Live](research/DR-20261225-A8D6_3d_ray_traced_live_graph_observatory.md) |
 | 2026-12-21 | Wave 3 `#lab/sweep` · `kernel_authority = 1` · 3 Live Catches | [Self-Auditing GPU Science: How 250M LHC Trials, 500k Kraft Nulls, and 12D-20D CROWN-BaB Caught 3 Textbook Shortcuts Live](research/2026-12-21_self_auditing_gpu_science_wave3_synthesis.md) |
 | `DR-20261215-8109` (2026-12-15) | Grade `A` · 96% · 5-Repo `TRUST.md`, Docs Catalog, `md_viewer.js` & `tips.wasm` Glossary | [PhysProof 5-Repo `TRUST.md`, Docs Ecosystem & Wasm SIMD128 Glossary Architecture Audit](research/DR-20261215-8109_physproof_trust_docs_glossary_audit.md) |
 | 2026-12-08 | Binary Wire Format & Hash-Chain Attestation | [Split `PPLE v1` Autonomous Engine Attestation & Ledger Specification](PPLE_V1_SPEC.md) |

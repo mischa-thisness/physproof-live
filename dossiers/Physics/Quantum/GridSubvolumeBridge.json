@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Transports the vendored 2D gapped square-box subvolume law bound into GridQuantumState.",
+    "plain_thesis": "In the ground state of a gapped two-dimensional lattice, an n x n box has entanglement entropy at most C n^(1+e), with e < 1. That is below the volume n^2.",
     "formal_envelope": "Pure-kernel definitional equivalence bridge across all grid sizes L, qudit dimensions q.",
-    "proof_engine": "Constructs lattice-edge bijection edgeEquiv and proves Hamiltonian, gappedness, and Hermitian-eigenvalue."
+    "proof_engine": "Matches the edges of the two lattices and transfers the vendored bound."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel congruence wrapper (scope=clauses, 0 custom axioms, 0 sorrys) forwarding vendored third-party."
+    "audit_notes": "The constants C and e depend only on the local dimension, the coupling and the gap."
   },
   "literature": {
     "bib_keys": [
@@ -44,11 +44,11 @@
     "hypothesis_delta": "Forwards the unconditional 2D gapped square-box bound S ≤ C n^(1+e) with 0 < e < 1.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
-      "mathlib4": "Uses Mathlib4 Hermitian matrix eigenvalues.",
+      "mathlib4": "Mathlib supplies the general background, not entanglement bounds for lattice systems.",
       "physlib_physlean": "Not covered in PhysLean/HepLean.",
-      "coq_rocq": "No 1D or 2D gapped.",
-      "isabelle_afp": "No many-body lattice Hamiltonian entanglement.",
-      "other_lean": "Transports vendored openai/math OAI.PolynomialPEPS.PinnedEntropy 2D."
+      "coq_rocq": "No Rocq/Coq formalization of entanglement bounds for lattice systems is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of entanglement bounds for lattice systems is recorded here.",
+      "other_lean": "The proof is vendored from OpenAI's openai/math repository."
     }
   },
   "empirical": {
@@ -75,23 +75,24 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In a two-dimensional lattice of locally interacting qudits protected by a uniform energy gap.",
+    "physical_picture": "In most quantum states, a region is entangled with its surroundings in proportion to its volume. In the ground state of a material with an energy gap it should grow only with the edge. The subvolume theorem gets part of the way in two dimensions: less than volume, not yet as little as the edge.",
     "paper_vs_kernel_trap": "Strict 2D perimeter area laws S <= C * n (e = 0) remain open.",
-    "key_equation_ascii": "q >= 2 /\\ J > 0 /\\ Delta > 0 => exists C > 0, 0 < e < 1, S_vN(Omega, Box_n) <= C * n^",
+    "key_equation_ascii": "S(box of side n) <= C * n^(1 + e), with C > 0 and 0 < e < 1 depending on q, J and the gap",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",
       "gate0-anti-goodhart"
-    ]
+    ],
+    "try_it": "Put n = 100. The volume is 10,000 sites and the edge is 400. An exponent of 1.5, for example, would allow entropy of order 1,000, which sits between them."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Strictly positive uniform spectral gap Delta > 0",
       "formal_binder": "(hΔ : 0 < Δ)",
-      "what_breaks_if_dropped": "Gapless 2D lattice Hamiltonians (Δ = 0) can violate uniform subvolume entropy bounds.",
-      "witness_kind": "kernel_theorem",
-      "kernel_witness_decl": "PhysProof.GridQuantumState.uniform_subvolume_square",
-      "witness_module": "PhysProof.Physics.Quantum.GridSubvolumeBridge"
+      "what_breaks_if_dropped": "Without a gap, critical and engineered ground states can carry much more entanglement, so no bound of this kind can hold with fixed constants.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
     }
   ],
   "unification_pci": {
@@ -106,7 +107,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.GridQuantumState.uniform_subvolume_square",
-    "informal_claim": "For q ≥ 2, J > 0, and Δ > 0, uniform_subvolume_square bounds box entropy by C n^(1+e).",
+    "informal_claim": "In the ground state of a gapped two-dimensional lattice, an n x n box has entanglement entropy at most C n^(1+e), with e < 1. That is below the volume n^2.",
     "key_tactic_idioms": [
       "lattice edge bijection e",
       "Hermitian eigenvalue con",
@@ -116,5 +117,7 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Pair uniform_subvolume_square with an explicit 1D Hastings O(1) area-law module."
+  "open_next_step": "Pair uniform_subvolume_square with an explicit 1D Hastings O(1) area-law module.",
+  "history": "Hastings proved the edge law in one dimension in 2007. In two dimensions it is still open.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
 }

@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes closed-form real algebraic formulas for binary filter precision, acceptance rate, benchmark reporting bias, k-trial search.",
-    "formal_envelope": "Real rational identities, strict order equivalences, Set.InjOn and Function.Injective results, and Filter.Tendsto limits.",
-    "proof_engine": "Field algebraic rewriting, cross-multiplication inequalities, linarith, and norm_num."
+    "plain_thesis": "A test that is right 95 times in 100 sounds good. If only one claim in a hundred is true, most of the claims it passes are still false. This is Bayes' rule, worked out exactly.",
+    "formal_envelope": "Exact formulas for tests with fixed error rates, and for searches with many independent tries.",
+    "proof_engine": "Algebra with fractions, and limits."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure kernel (perm_sorry=False, 0 custom axioms). Unifies proof verification, selective reporting, and literature curation."
+    "audit_notes": "Fully proved. The content is textbook probability."
   },
   "literature": {
     "bib_keys": [
@@ -31,24 +31,24 @@
     "lineage": {
       "origin": {
         "bib_key": "Tao2026ICM",
-        "ref": "Math 2.0 verification and curation",
-        "role": "Distinction between mechanical soundness checks, reporting bias, and literature curation"
+        "ref": "Lecture",
+        "role": "Applies the idea to mathematics with computers."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
         "ref": "ProofEconomy.FilterPrecision",
-        "role": "Unified precision, accept-rate injectivity, rare-signal collapse, and k-trial limits"
+        "role": "Our own proof."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Uses deterministic real parameters (p, c, ε) without sampling noise.",
+    "hypothesis_delta": "Fixed rates, without uncertainty about them.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Uses Mathlib Filter.Tendsto; verification-curation Bayes.",
-      "physlib_physlean": "none",
-      "coq_rocq": "none",
-      "isabelle_afp": "none",
-      "other_lean": "none"
+      "mathlib4": "Mathlib supplies the general background, not this set of formulas.",
+      "physlib_physlean": "No PhysLean formalization of this set of formulas is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this set of formulas is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this set of formulas is recorded here.",
+      "other_lean": "No other Lean formalization of this set of formulas is recorded here."
     }
   },
   "empirical": {
@@ -59,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Exact for binary signal-noise filtering and independent k-trial search with fixed scalar.",
+      "validity_envelope": "Tests with fixed error rates.",
       "where_idealization_breaks": [
-        "Kernel soundness gives epsilon = 0 for proof checking, yet autoformalization."
+        "Real error rates vary with the kind of claim."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,20 +75,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In a binary detector, sensitivity c scales true positives while false-positive rate ε drives background noise.",
-    "paper_vs_kernel_trap": "Setting ε = 0 in precision_sound models an error-free verifier rate, not kernel type soundness.",
-    "key_equation_ascii": "precision(p, c, eps) = p * c / (p * c + (1 - p) * eps)",
+    "physical_picture": "A test that is right 95 times in 100 sounds good. If only one claim in a hundred is true, most of what it passes is still false. `precision_sound` shows why a checker that never passes a false claim changes the game.",
+    "paper_vs_kernel_trap": "An error rate of zero is an assumption about the checker. A proof checker can be sound and the theorem can still say something other than its label; that error is not in `precision`.",
+    "key_equation_ascii": "share of true claims = p c / ( p c + (1 - p) e )",
     "glossary_anchors": [
       "assert-pure-kernel",
       "linarith",
       "blind-lean-audit"
-    ]
+    ],
+    "try_it": "Let 1 percent of claims be true, and let the test pass every true one and 5 percent of the false. Then only 17 percent of what passes is true. To reach 95 percent, false alarms must fall to 1 in 1,900."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Positive false-positive rate in rare-signal limit",
       "formal_binder": "(hε : 0 < ε)",
-      "what_breaks_if_dropped": "Dropping hε : 0 < ε in precision_tendsto_zero_of_rare permits ε = 0, where precision collapses to a constant.",
+      "what_breaks_if_dropped": "With no false alarms, rare truths do no harm; the collapse needs a positive rate.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -106,16 +107,17 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "precision_ge_iff",
-    "informal_claim": "For 0 < p < 1, c > 0, and ε >= 0, precision equals p * c / acceptRate p c ε.",
+    "informal_claim": "For 0 < p < 1 and c > 0, the share of true claims among those passed is at least a target exactly if the false-alarm rate is below an explicit limit.",
     "key_tactic_idioms": [
       "have",
       "rw",
       "linarith",
       "norm_num"
     ],
-    "anti_goodhart_lesson": "Positivity guards on p, 1 - p, c, and pi prevent degenerate.",
+    "anti_goodhart_lesson": "Reporting only successes hides the base rate. Ask how many were tried.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Replace i.i.d. search trials with beta-mixture success probabilities to capture heavy-tailed proof-search."
+  "open_next_step": "Let the error rates be uncertain.",
+  "history": "Thomas Bayes' rule was published in 1763. John Ioannidis used it in 2005 to argue that most published research findings are false."
 }

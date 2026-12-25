@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Certifies in pure CIC_0 the four-way fine-structure constant tension.",
-    "formal_envelope": "Operates over integer-scaled 10^9 alpha^-1 summary records.",
+    "plain_thesis": "Two precise measurements of the fine-structure constant, with rubidium and caesium atoms, disagree by more than 5.4 combined standard errors.",
+    "formal_envelope": "Compares four published values of 1/alpha and their errors.",
     "proof_engine": "Proves reflective Bool-to-Int soundness for pairwise tension and three-way chi-squared checks."
   },
   "epistemic_audit": {
@@ -21,10 +21,13 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Zero-axiom pure-CIC_0 E4 certificate (assert_zero_axioms)."
+    "audit_notes": "The inputs are four printed values. Lean checks the comparison and cannot tell which value is right."
   },
   "literature": {
     "bib_keys": [
+      "Morel2020RubidiumAlpha",
+      "Fan2023ElectronGMinus2",
+      "CODATA2022",
       "CODATA2018",
       "PhysProof2026"
     ],
@@ -32,36 +35,71 @@
       "origin": {
         "bib_key": "CODATA2018",
         "ref": "Rev. Mod. Phys. 93, 02",
-        "role": "Cs-133 atom-interferometry recoil baseline"
+        "role": "The accepted value before the rubidium result."
       },
       "direct_formalized_source": {
-        "bib_key": "PhysProof2026",
-        "ref": "Rev. Mod. Phys. 97, 025002 (2025); Morel 2020 Nature 58",
-        "role": "Four-way alpha^-1 tabletop metrology comparison"
+        "bib_key": "Morel2020RubidiumAlpha",
+        "ref": "Nature 588, 61 (2020); Science 360, 191 (2018); PRL 130, 071801 (2023)",
+        "role": "The published values."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Certifies exact integer-scaled summary values.",
+    "hypothesis_delta": "Works with whole numbers in units of 10^-9.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Zero Mathlib4 dependencies; runs purely.",
-      "physlib_physlean": "PhysLean does not formalize CODATA.",
-      "coq_rocq": "No four-way fine-structure recoil tension.",
-      "isabelle_afp": "No analogous tabletop precision metrology.",
-      "other_lean": "Complements Real-valued AlphaFourWayBridge with a."
+      "mathlib4": "Mathlib supplies the general background, not measurements of the fine-structure constant.",
+      "physlib_physlean": "No PhysLean formalization of measurements of the fine-structure constant is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of measurements of the fine-structure constant is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of measurements of the fine-structure constant is recorded here.",
+      "other_lean": "No other Lean formalization of measurements of the fine-structure constant is recorded here."
     }
   },
   "empirical": {
-    "tier": "E4",
+    "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Empirical observable linked.",
+    "observable": "Published 1/alpha from rubidium, caesium, the electron's magnetism, and the CODATA average.",
     "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
-    "benchmarks": [],
+    "benchmarks": [
+      {
+        "experiment": "1/alpha from rubidium recoil",
+        "bib_key": "Morel2020RubidiumAlpha",
+        "citation_key": "doi:10.1038/s41586-020-2964-7",
+        "year": 2020,
+        "method_apparatus": "Atom interferometer, Paris",
+        "measured_value": "137.035999206",
+        "error_budget": {
+          "stat_1sigma": "combined_only (0.000000011)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "5.5 errors above caesium",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      },
+      {
+        "experiment": "1/alpha from the electron magnetic moment",
+        "bib_key": "Fan2023ElectronGMinus2",
+        "citation_key": "doi:10.1103/physrevlett.130.071801",
+        "year": 2023,
+        "method_apparatus": "Single electron in a trap",
+        "measured_value": "137.035999166",
+        "error_budget": {
+          "stat_1sigma": "combined_only (0.000000015)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "2.2 errors below rubidium",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
     "regime_and_breakdown": {
-      "validity_envelope": "Holds across all models satisfying the explicit Lean.",
+      "validity_envelope": "Printed values with independent, bell-shaped errors.",
       "where_idealization_breaks": [
-        "Fails outside the formalized domain."
+        "Shared or underestimated errors would change the size of the disagreement."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,18 +113,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Rubidium-87 and cesium-133 recoil values of alpha inverse straddle aeFan2023Qed and codata2022World.",
-    "paper_vs_kernel_trap": "Cross-multiplying integer-scaled sigma1e9 bounds in exceedsTensionTenthSigma avoids floating-point rounding near 137.036.",
-    "key_equation_ascii": "54^2 * (sigma_Rb^2 + sigma_Cs^2) < 100 * (alphaIn)",
+    "physical_picture": "One number sets the strength of electricity: about 1/137.036. Paris measured this alpha with rubidium, Berkeley with caesium, each to better than one part in a billion, and they disagree by more than five standard errors. Somebody has missed something.",
+    "paper_vs_kernel_trap": "A gap of 5.4 errors is not a discovery. It says that the two printed error bars cannot both be right if nothing is new. An unknown source of error in one experiment is the usual explanation, and the theorem cannot decide.",
+    "key_equation_ascii": "(206 - 046) / sqrt(11^2 + 27^2) = 160 / 29.2 = 5.5   (last digits of 1/alpha = 137.035999...)",
     "glossary_anchors": [
       "assert-pure-kernel"
-    ]
+    ],
+    "try_it": "Draw three error bars on one line: caesium 046 +/- 27, electron magnetism 166 +/- 15, rubidium 206 +/- 11. The electron value lies between the other two, nearer to rubidium."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Sub-30-ppt experimental uncertainty scale",
       "formal_binder": "(h : exceedsTensionTenthSigma a b k = true)",
-      "what_breaks_if_dropped": "Inflating Rb-87 and Cs-133 uncertainties 10x collapses.",
+      "what_breaks_if_dropped": "With errors ten times larger the two values agree, and the check correctly fails.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -101,28 +140,29 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "dimensionless / rational SI observable",
-    "codata_or_pdg_anchor": "CODATA 2022 / PDG 2024 rational constants",
-    "characteristic_lab_scale": "Published laboratory regime",
-    "breakdown_scale": "Outside certified PriorRegime domain",
+    "si_dimensions": "1 (pure number)",
+    "codata_or_pdg_anchor": "CODATA 2022: 1/alpha = 137.035999177(21)",
+    "characteristic_lab_scale": "Atoms recoiling from laser light in free fall",
+    "breakdown_scale": "Relative errors above 1 part in a billion",
     "falsification_protocol": {
-      "observable_inequality": "|y_obs - y_th| <= k * sigma",
-      "apparatus_class": "Peer-reviewed experimental setup",
-      "refuting_outcome": "Measured band disjoint from theoretical",
+      "observable_inequality": "the values agree within errors",
+      "apparatus_class": "Atom interferometers and a single-electron trap",
+      "refuting_outcome": "A new measurement that removes the gap",
       "executable_check_ref": null
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Validation.RawData.AlphaRecoilTabletopCert.alpha_recoil_tabletop_e4_certificate",
-    "informal_claim": "Certifies in pure CIC_0 the four-way fine-structure.",
+    "informal_claim": "The published rubidium and caesium values of 1/alpha differ by more than 5.4 combined standard errors.",
     "key_tactic_idioms": [
       "cases",
       "rw"
     ],
-    "anti_goodhart_lesson": "State every physical domain hypothesis explicitly.",
+    "anti_goodhart_lesson": "With both error bars ten times larger the disagreement must vanish, and the file tests that case.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Connect AlphaRecoilTabletopCert checks to Real-valued AlphaFourWayBridge bounds."
+  "open_next_step": "Connect AlphaRecoilTabletopCert checks to Real-valued AlphaFourWayBridge bounds.",
+  "history": "The caesium value dates from 2018, the rubidium value from 2020 and the electron value from 2023."
 }

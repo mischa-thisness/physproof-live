@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.grover_sub_optimal_iterations_falsified"
     ],
-    "audit_notes": "Deterministic kernel_only harness audit (40 decls, grade=none)."
+    "audit_notes": "No source was found for the recorded magic-state fidelity, so it does not count as evidence."
   },
   "literature": {
     "bib_keys": [

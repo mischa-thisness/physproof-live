@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "f674882024736c4208f9222b3a5849564d57220eb8d7f749987cc944eed12fa6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "5c7d409ad39884a7c3624e80517f1eaa6f7de7de280e8756c0854e1527f92579"
+    "empirical_links_sha256": "a9cb7cf5e02b7e510ee40faa3818bd20911f6146c7d8e2cf1369c3c93babe8f2"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -53,38 +53,12 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Empirical observable linked.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.SiliconThermoEmpiricalLadderTest",
-        "validation_theorem": "PhysProof.margolus_levitin_action_clears_empirical_saturation_lower_bound",
-        "theory_decl": "PhysProof.InformationThermodynamics.margolus_levitin_dimensionless_form",
-        "measurement_decl": "PhysProof.margolus_levitin_saturation_coefficient",
-        "citation_key": "doi:10.1016/s0167-2789(98)00054-2"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
-    "benchmarks": [
-      {
-        "experiment": "Margolus-Levitin QSL coefficient (τ<E>/ℏ min = π/2)",
-        "bib_key": "MargolusLevitin1998",
-        "citation_key": "doi:10.1016/s0167-2789(98)00054-2",
-        "year": 1998,
-        "method_apparatus": "Margolus & Levitin, Physica D 120, 188 (1998)",
-        "measured_value": "3927/2500",
-        "error_budget": {
-          "stat_1sigma": "combined_only (1/10000)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
-        },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
-        "falsifies_rivals": [],
-        "indirect_downstream": false,
-        "in_physproof_omnibus": true
-      }
-    ],
+    "benchmarks": [],
     "regime_and_breakdown": {
       "validity_envelope": "Closed autonomous time-independent.",
       "where_idealization_breaks": [
@@ -125,18 +99,7 @@
     "primary_pillar": "compute-info-silicon",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "dimensionless / rational SI",
-    "codata_or_pdg_anchor": "CODATA 2022 / PDG 2024",
-    "characteristic_lab_scale": "Published laboratory regime",
-    "breakdown_scale": "Outside certified",
-    "falsification_protocol": {
-      "observable_inequality": "|y_obs - y_th| <= k * sigma",
-      "apparatus_class": "Peer-reviewed experimental",
-      "refuting_outcome": "Measured band disjoint",
-      "executable_check_ref": "PhysProof.margolus_levitin_action_clears_empirical_saturation_lower_bound"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.InformationThermodynamics.margolus_levitin_action_lower_bound",

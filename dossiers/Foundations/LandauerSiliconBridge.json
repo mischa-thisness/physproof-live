@@ -12,43 +12,44 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Couples PhysProof's finite-bath Reeb-Wolf Landauer heat.",
-    "formal_envelope": "Whole-scope pure-kernel verification.",
-    "proof_engine": "Identifies hardware bitErasures with Finset."
+    "plain_thesis": "Wiping a 64-bit register must release heat. The least possible amount depends only on how many ones it held.",
+    "formal_envelope": "Holds for any reversible physics that couples the register to surroundings of finite size.",
+    "proof_engine": "Counts the bits that go from 1 to 0 and applies the bound of Reeb and Wolf."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel verified via assert_pure_kernel."
+    "audit_notes": "Fully proved. The assumption is that every 1 that is wiped could equally well have been a 0."
   },
   "literature": {
     "bib_keys": [
+      "Landauer1961",
       "ReebWolf2014",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReebWolf2014",
-        "ref": "New J. Phys. 16, 10301",
-        "role": "Exact finite-bath entropy-heat bound lifted."
+        "bib_key": "Landauer1961",
+        "ref": "IBM J. Res. Dev. 5, 183 (1961)",
+        "role": "States the heat limit for erasing a bit."
       },
       "direct_formalized_source": {
-        "bib_key": "PhysProof2026",
-        "ref": "Foundations.InformationThermodynamics.LandauerSiliconBr",
-        "role": "Bridges LandauerErasure directly to PhysProofSoC LandauerTile bitErasures, bitToggles, and 64-bit Vault zeroization"
+        "bib_key": "ReebWolf2014",
+        "ref": "New J. Phys. 16, 103011 (2014)",
+        "role": "The bound for finite surroundings."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Provides both per-lane independent bath bounds.",
+    "hypothesis_delta": "Applies a known bound for one system to the 64 lanes of a chip register.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Combines Mathlib BitVec 64 and.",
-      "physlib_physlean": "No hardware-register Landauer thermodynamics in.",
-      "coq_rocq": "No formal bridge linking RTL.",
-      "isabelle_afp": "No hardware-coupled Landauer register zeroization.",
-      "other_lean": "Directly connects L6 Reeb-Wolf thermodynamics."
+      "mathlib4": "Mathlib supplies the general background, not Landauer's limit for a chip register.",
+      "physlib_physlean": "No PhysLean formalization of Landauer's limit for a chip register is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of Landauer's limit for a chip register is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of Landauer's limit for a chip register is recorded here.",
+      "other_lean": "No other Lean formalization of Landauer's limit for a chip register is recorded here."
     }
   },
   "empirical": {
@@ -67,9 +68,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Irreversible 1-to-0 bit-lane overwrites.",
+      "validity_envelope": "A 64-bit register, wiped by overwriting with zeros.",
       "where_idealization_breaks": [
-        "Conventional irreversible CMOS."
+        "Ordinary chips waste far more than this limit."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -83,18 +84,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "When a 64-bit hardware register zeroizes a k-bit secret, 2^k possible prior.",
-    "paper_vs_kernel_trap": "bitToggles mixes flips with bitErasures; register_erasure_floor_le_toggle_envelope splits them.",
-    "key_equation_ascii": "bitErasures(secret, 0#64) = popcount64(s)",
+    "physical_picture": "Wiping a secret key from a chip must make heat, however good the chip. `whole_register_zeroize_landauer_bound` computes the least possible amount for a 64-bit register from the number of ones it held.",
+    "paper_vs_kernel_trap": "A flip from 0 to 1 loses nothing, and neither does a bit that stays. Only `bitErasures`, from 1 to 0, count here; `bitToggles` counts every flip and gives only an upper envelope.",
+    "key_equation_ascii": "heat >= k T ln 2 x (number of ones wiped)   for a perfect wipe",
     "glossary_anchors": [
       "landauer-principle"
-    ]
+    ],
+    "try_it": "A key with all 64 bits set, at 300 K: 64 x 2.87 x 10^-21 = 1.8 x 10^-19 joules. A real chip spends many thousand times more to write a register."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Idle-lane identity guard in factored",
       "formal_binder": "(hIdle : forall i : Fin 64, i notin)",
-      "what_breaks_if_dropped": "Without hIdle, untouched lanes add bathHeat terms.",
+      "what_breaks_if_dropped": "If untouched lanes may act on the surroundings, they add heat terms of their own.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -123,14 +125,15 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.LandauerSiliconBridge.whole_register_reeb_wolf_landauer_bound",
-    "informal_claim": "Any joint bijective evolution collapsing.",
+    "informal_claim": "For any reversible joint evolution, heat over temperature is at least (ones wiped) x ln 2 minus the randomness that remains in the register.",
     "key_tactic_idioms": [
       "Bit-level popcount",
       "Subspace bijection"
     ],
-    "anti_goodhart_lesson": "Product models alone can miss correlated bit erasure cost.",
+    "anti_goodhart_lesson": "Adding up single bits can miss links between them. The whole register is treated at once.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Couple whole-register Vault scrub heat."
+  "open_next_step": "Add the cost of wiping quickly.",
+  "history": "Landauer stated the limit in 1961. Reeb and Wolf gave the version for finite surroundings in 2014. Berut and colleagues measured one bit in 2012."
 }

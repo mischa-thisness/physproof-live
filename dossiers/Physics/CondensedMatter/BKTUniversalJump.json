@@ -12,49 +12,50 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes the continuous Kosterlitz-Thouless renormalization-group ODE flow invariants.",
-    "formal_envelope": "Proves (x ell)^2 - (y ell)^2 invariance for HasDerivAt solutions.",
-    "proof_engine": "Combines Mathlib real derivative calculus (HasDerivAt mean-value constancy)."
+    "plain_thesis": "A thin film of helium becomes a superfluid in one sudden step, and the size of the step is the same for every film: 2/pi in natural units.",
+    "formal_envelope": "Proved for the flow equations of Kosterlitz and Thouless, with the size of the step also given in laboratory units.",
+    "proof_engine": "Finds a conserved quantity of the flow and solves the boundary case exactly."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel analytical and SI-bridged formalization (PP-0225, scope=clauses, E3)."
+    "audit_notes": "Fully proved for the flow equations. How vortices lead to these equations is taken from physics."
   },
   "literature": {
     "bib_keys": [
       "NelsonKosterlitz1977",
+      "BishopReppy1978",
       "Mathlib4"
     ],
     "lineage": {
       "origin": {
         "bib_key": "NelsonKosterlitz1977",
-        "ref": "Phys. Rev. Lett. 39, 1",
-        "role": "Discovered the universal 2/pi superfluid stiffness jump in two-dimensional."
+        "ref": "PRL 39, 1201 (1977)",
+        "role": "Predicts the universal step."
       },
       "direct_formalized_source": {
-        "bib_key": "Mathlib4",
-        "ref": "Phys. Rev. Lett. 39, 1201 (1977), Eqs. (3)-(7)",
-        "role": "Primary derivation of the Kosterlitz-Thouless RG stiffness jump K_c = 2/pi."
+        "bib_key": "NelsonKosterlitz1977",
+        "ref": "PRL 39, 1201 (1977)",
+        "role": "States the flow equations used here."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Starts from continuous planar KT RG ODEs HasDerivAt x (-y^2).",
+    "hypothesis_delta": "Starts from the flow equations, not from a lattice of spins.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Uses Mathlib4 HasDerivAt calculus and real exponential asymptotics.",
-      "physlib_physlean": "Not present in PhysLean/HepLean.",
-      "coq_rocq": "No formalization of Kosterlitz-Thouless RG flows or universal.",
-      "isabelle_afp": "Isabelle AFP has ODE library primitives but no.",
-      "other_lean": "First Lean 4 formalization combining Kosterlitz-Thouless RG ODE."
+      "mathlib4": "Mathlib supplies the general background, not the Kosterlitz-Thouless flow.",
+      "physlib_physlean": "No PhysLean formalization of the Kosterlitz-Thouless flow is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of the Kosterlitz-Thouless flow is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of the Kosterlitz-Thouless flow is recorded here.",
+      "other_lean": "No other Lean formalization of the Kosterlitz-Thouless flow is recorded here."
     }
   },
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Two-dimensional superfluid helium-4 film areal density jump divided.",
+    "observable": "Superfluid density of a helium film at the transition, divided by temperature: 3.5 x 10^-9 g per cm^2 per kelvin, within 13 percent.",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.CondensedMatter.BKTBishopReppyTest",
@@ -67,9 +68,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Macroscopic thin-film 2D superfluids and planar O(2) XY systems.",
+      "validity_envelope": "Thin superfluid films and flat magnets with a freely turning direction.",
       "where_idealization_breaks": [
-        "Finite torsional-oscillator frequency dynamically broadens the sharp."
+        "Measurements at a finite frequency smear out the step."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -83,18 +84,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Two-dimensional superfluids follow Kosterlitz-Thouless RG hyperbolas whose separatrix ends at the universal critical stiffness ktCriticalStiffness = 2/pi.",
-    "paper_vs_kernel_trap": "This module proves analytical hyperbola invariants and ktSeparatrix solutions for the continuous RG ODE rather than deriving vortex fugacity from a lattice.",
-    "key_equation_ascii": "x'(l) = -y^2, y'(l) = -x*y ==> x^2 - y^2 = const, K_c = 2/pi, rho_s(T_KT^)",
+    "physical_picture": "Freeze a thin film of helium and it becomes a superfluid in one sudden step. The size of that step is the same for every film, whatever its thickness. Tiny whirlpools, bound in pairs below the Kosterlitz-Thouless transition and free above it, are the cause.",
+    "paper_vs_kernel_trap": "The theorem studies two equations that physicists derived for the stiffness and for the density of vortices. `ktSeparatrix` is the exact solution on the boundary; it ends at 2/pi.",
+    "key_equation_ascii": "x' = -y^2,  y' = -x y   =>   x^2 - y^2 constant;   critical stiffness = 2/pi",
     "glossary_anchors": [
       "e-tiers"
-    ]
+    ],
+    "try_it": "Start points with y < x flow to y = 0: a superfluid. Points with y > x run away: a normal film. On the line y = x the solution is x0 / (1 + x0 l), which creeps to 0, and there the stiffness is exactly 2/pi."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Ordered superfluid cone initial condition |y(0)| < x(0)",
       "formal_binder": "(hsup : |y 0| < x 0)",
-      "what_breaks_if_dropped": "Dropping hsup : |y 0| < x 0 breaks kt_superfluid_phase_bound.",
+      "what_breaks_if_dropped": "Without |y| < x the start point is not in the superfluid phase and the bound fails.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -123,12 +125,12 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Physics.CondensedMatter.BKTUniversalJump.bkt_universal_jump_and_essential_singularity",
-    "informal_claim": "Continuous Kosterlitz-Thouless RG trajectories preserve x^2 - y^2, converge.",
+    "informal_claim": "Solutions of the Kosterlitz-Thouless flow keep x^2 - y^2, end at stiffness 2/pi on the boundary, and stay above it on the superfluid side.",
     "key_tactic_idioms": [
       "have",
       "rw"
     ],
-    "anti_goodhart_lesson": "Encoding K_c = 2/pi as a bare constant definition.",
+    "anti_goodhart_lesson": "Writing down 2/pi as a constant proves nothing. Here it is the limit of a solution.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -141,5 +143,6 @@
     "os_rom": null,
     "featured_decls": []
   },
-  "open_next_step": "Formalize the Villain approximation and 2D Coulomb-gas duality mapping discrete vortices to the KT RG flow."
+  "open_next_step": "Derive the flow equations from a lattice model.",
+  "history": "Kosterlitz and Thouless explained the transition in 1973 and shared the 2016 Nobel Prize. Nelson and Kosterlitz predicted the universal step in 1977, and Bishop and Reppy measured it in 1978."
 }

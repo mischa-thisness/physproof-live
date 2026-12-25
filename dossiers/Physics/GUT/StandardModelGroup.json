@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "088644a009d4e5edc14915f8a60bd4deb0c8503eb00175e167237b0e0a15a6e3",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "7546cf7d97bb4e4062557863db317503706e4184b858ea0d818ebdec00ede03b"
+    "empirical_links_sha256": "82c1fdfb36026f558fe69504846efdd3aea8b86218cf00577c5895a9bde8f9c6"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -51,45 +51,12 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "GUT-scale weak mixing angle equals 3/8.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.ParticlePhysics.GUTTest",
-        "validation_theorem": "PhysProof.gut_s994_sm_vs_mssm_beta_slope_ratios_and_weinberg_gap_matches_derived",
-        "theory_decl": "PhysProof.weinbergAngle_GUT",
-        "measurement_decl": "PhysProof.weak_mixing_angle_pdg",
-        "citation_key": "doi:10.1093/ptep/ptaa104"
-      },
-      {
-        "validation_module": "PhysProof.Validation.ParticlePhysics.GUTTest",
-        "validation_theorem": "PhysProof.gut_s998_complement_weinberg_angle_and_mz_running_complement_matches_derived",
-        "theory_decl": "PhysProof.weinbergAngle_GUT",
-        "measurement_decl": "PhysProof.weak_mixing_angle_pdg",
-        "citation_key": "doi:10.1093/ptep/ptaa104"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
-    "benchmarks": [
-      {
-        "experiment": "Weak mixing angle sin^2 theta_W(M_Z)",
-        "bib_key": "CODATA2022",
-        "citation_key": "doi:10.1093/ptep/ptaa104",
-        "year": 2020,
-        "method_apparatus": "PDG 2020 MS-bar scheme",
-        "measured_value": "23121/100000",
-        "error_budget": {
-          "stat_1sigma": "combined_only (1/25000)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
-        },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
-        "falsifies_rivals": [],
-        "indirect_downstream": false,
-        "in_physproof_omnibus": true
-      }
-    ],
+    "benchmarks": [],
     "regime_and_breakdown": {
       "validity_envelope": "One-generation (SU(3)xSU(2)xU(1))/Z6 group quotient.",
       "where_idealization_breaks": [
@@ -132,18 +99,7 @@
     "primary_pillar": "qft-gauge-geometry",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "1 (dimensionless mixing ratio; reference)",
-    "codata_or_pdg_anchor": "PDG MS-bar sin^2 theta_W(M_Z) = 0.23121(4)",
-    "characteristic_lab_scale": "Z-pole scale M_Z = 91.1876 GeV (1.461e-8 J)",
-    "breakdown_scale": "GUT threshold M_GUT ~ 1e15-1e16 GeV",
-    "falsification_protocol": {
-      "observable_inequality": "|sin^2 theta_W_obs(M_Z) - 0.23121| <= 5.",
-      "apparatus_class": "e+e- Z-pole polarization and asymmetry",
-      "refuting_outcome": "Color-singlet particles violating Q = T3 + Y",
-      "executable_check_ref": "PhysProof.gut_s994_sm_vs_mssm_beta_slope_ratios_and_weinberg_gap_matches_derived"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.circle_exp_pi_third_pow_six",

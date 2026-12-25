@@ -12,44 +12,43 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "This module formalizes finite-dimensional normalized pure state kets, computational bases, tensor products, and entanglement.",
-    "formal_envelope": "Complex vectors over Fintype basis types certified by unit squared-norm sum without axioms.",
-    "proof_engine": "Finite sum algebra, Cauchy-Schwarz/normalization identities, and witness refutation of product factorization."
+    "plain_thesis": "In every dimension above one, the evenly shared state of two particles is entangled: no choice of separate states reproduces it.",
+    "formal_envelope": "Also sets up pure states, basis states and products for finite systems.",
+    "proof_engine": "A product state would need an amplitude that is both zero and not zero."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "This pure-kernel formalization uses zero sorry and zero custom axioms, modeling finite-dimensional complex unit."
+    "audit_notes": "Fully proved."
   },
   "literature": {
     "bib_keys": [
-      "WoottersZurek1982",
       "NielsenChuang2010",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "WoottersZurek1982",
-        "ref": "p. 802",
-        "role": "Superposition and tensor-product pure-state linearity in quantum information."
+        "bib_key": "NielsenChuang2010",
+        "ref": "Section 2.2",
+        "role": "Textbook account of states and products."
       },
       "direct_formalized_source": {
         "bib_key": "NielsenChuang2010",
-        "ref": "Ch. 2.2",
-        "role": "Computational basis, tensor-product kets, and maximally entangled states."
+        "ref": "Section 2.2",
+        "role": "Textbook account of states and products."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces separable Hilbert rays modulo U(1) phase with concrete Fintype-indexed unit vectors.",
+    "hypothesis_delta": "States that differ by a phase count as different here.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib4 provides InnerProductSpace and EuclideanSpace.",
-      "physlib_physlean": "PhysLean focuses on Lorentz/gauge tensors.",
-      "coq_rocq": "CoqQ and SQIR model pure.",
-      "isabelle_afp": "Isabelle_Marries_Dirac formalizes finite column-vector kets.",
-      "other_lean": "Aligned with Lean-QuantumInfo/TauCeti finite Fintype."
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Mathlib supplies the general background, not entangled states.",
+      "physlib_physlean": "Physlib's QuantumInfo library defines maximally entangled states.",
+      "coq_rocq": "CoqQ and SQIR model pure states.",
+      "isabelle_afp": "Isabelle Marries Dirac formalizes finite kets.",
+      "other_lean": "This is a separate development."
     }
   },
   "empirical": {
@@ -62,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Finite-dimensional discrete Hilbert registers with exact l2 unit normalization.",
       "where_idealization_breaks": [
-        "Infinite-dimensional continuous-variable wavefunctions requiring L2 measure integration."
+        "Wave functions of position need infinite dimension."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -76,19 +75,20 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A pure quantum state assigns complex probability amplitudes to a finite register of basis outcomes.",
-    "paper_vs_kernel_trap": "Physics textbooks identify pure states up to global phase as rays, whereas Ket.ext equates underlying complex vectors.",
-    "key_equation_ascii": "sum_x |psi(x)|^2 = 1; MES_d(x,y) = delta_{x,y} / sqrt(|d|)",
+    "physical_picture": "Some pairs of particles have a definite joint state although neither has a state of its own. This is entanglement. The theorem gives the cleanest example in any dimension above one and proves that no choice of separate states reproduces it.",
+    "paper_vs_kernel_trap": "Physicists identify states that differ by a phase. `Ket` does not, so two kets for the same physical state can be unequal.",
+    "key_equation_ascii": "MES(x, y) = 1 / sqrt(d) if x = y, and 0 otherwise",
     "glossary_anchors": [
       "lean4",
       "mathlib4"
-    ]
+    ],
+    "try_it": "For two qubits write the four amplitudes as a 2 x 2 table. The particles are separate exactly when its determinant is 0. For (|00> + |11>) / sqrt 2 the determinant is 1/2, so they are entangled."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Nontrivial local dimension for MES entanglement",
       "formal_binder": "[Nontrivial d]",
-      "what_breaks_if_dropped": "Without Nontrivial d, empty types fail MES nonemptiness, while singleton types factor MES.",
+      "what_breaks_if_dropped": "With one basis state only, the state is a product.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -106,16 +106,22 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "Ket.MES_isEntangled",
-    "informal_claim": "The canonical maximally entangled state over any finite nontrivial basis type is genuinely entangled.",
+    "informal_claim": "The maximally entangled state on any finite set with at least two elements is entangled.",
     "key_tactic_idioms": [
       "have",
       "simp",
       "rw",
       "apply"
     ],
-    "anti_goodhart_lesson": "Defining IsEntangled without proving MES_isEntangled under Nontrivial d would leave vacuous entanglement.",
+    "anti_goodhart_lesson": "A definition of entanglement needs an example, or it might be empty.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Quotient Ket d by global U(1) phase equivalence to recover projective ray."
+  "open_next_step": "Identify states that differ by a phase.",
+  "history": "Einstein, Podolsky and Rosen drew attention to such states in 1935, and Schrodinger named the effect entanglement.",
+  "novelty_checked": {
+    "date": "2026-12-25",
+    "searched": "The QuantumInfo part of the public Physlib repository.",
+    "found": "Kets and maximally entangled states are present there, so this page claims an independent development."
+  }
 }

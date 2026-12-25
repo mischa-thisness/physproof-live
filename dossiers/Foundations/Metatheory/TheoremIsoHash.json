@@ -12,44 +12,43 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Defines a fuel-bounded syntactic normalizer (pisoNorm) and 64-bit FNV-1a hash (pisoHash) over de Bruijn.",
-    "formal_envelope": "Defines PisoTm, CommOp, SigmaKind, PisoTm.cmp, de Bruijn shifting, pisoNorm, and UInt64 FNV-1a.",
-    "proof_engine": "Structural recursion and case analysis on PisoTm tags, antisymmetric comparator."
+    "plain_thesis": "How would a library notice that two people proved the same theorem with its parts in a different order? Sort the parts, then take a fingerprint. Here 'A or B' and 'B or A' provably get the same one.",
+    "formal_envelope": "Proved for swapping the sides of 'or', of 'if and only if' and of an equation. Other rewriting rules are only tested on examples.",
+    "proof_engine": "Shows that the sorting order is consistent."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel metatheory (0 sorry, 0 custom axioms, assert_pure_kernel verified) with zero physical."
+    "audit_notes": "Fully proved for those rules. Two different theorems can still share a fingerprint."
   },
   "literature": {
     "bib_keys": [
-      "Ringer2019",
       "Lessmann2026TheoremHashing",
       "Mathlib4"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Ringer2019",
-        "ref": "Section 4 proof repair and type-isomorphism search",
-        "role": "Foundational literature on recognizing equivalent theorem statements modulo structural currying and argument."
+        "bib_key": "Lessmann2026TheoremHashing",
+        "ref": "arXiv:2611.29603",
+        "role": "Proposes fingerprints for theorems."
       },
       "direct_formalized_source": {
         "bib_key": "Lessmann2026TheoremHashing",
-        "ref": "arXiv:2611.29603 eight-rule R normalizer and canonical ",
-        "role": "Direct algorithmic specification for PisoTm rewrite rules, non-dependent premise sorting, and commBin."
+        "ref": "Eight rewriting rules",
+        "role": "The rules modelled here."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Models the off-kernel theorem-hashing normalizer of Lessmann and Henniger (2026).",
+    "hypothesis_delta": "A small model of Lean's expressions, not the real ones.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Targets deduplication across Mathlib4's 200k-theorem.",
-      "physlib_physlean": "Pure proof-engineering metatheory absent from.",
-      "coq_rocq": "Rocq search tools (Search, Pumpkin).",
-      "isabelle_afp": "Isabelle find_theorems matches term patterns.",
-      "other_lean": "First pure-kernel Lean 4 formalization."
+      "mathlib4": "Mathlib supplies the general background, not this model of theorem fingerprints.",
+      "physlib_physlean": "No PhysLean formalization of this model of theorem fingerprints is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this model of theorem fingerprints is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this model of theorem fingerprints is recorded here.",
+      "other_lean": "No other Lean formalization of this model of theorem fingerprints is recorded here."
     }
   },
   "empirical": {
@@ -60,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "E0 syntactic rewrite normalization and structural hashing over finite PisoTm.",
+      "validity_envelope": "A small language of statements, with a depth limit of 64.",
       "where_idealization_breaks": [
-        "Does not quotient modulo arbitrary definitional unfolding, beta-eta-iota reduction."
+        "Statements that are equal only after unfolding definitions are not matched."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -76,20 +75,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Purely syntactic metatheory (no physical system): normalizes de Bruijn syntax trees by sorting commuted.",
-    "paper_vs_kernel_trap": "Operates on a standalone fuel-64 PisoTm AST with UInt64 FNV-1a hashing rather than live Lean.Expr.",
-    "key_equation_ascii": "pisoHash(commBin op a b) = pisoHash(commBin op b a) for op in {or, iff}",
+    "physical_picture": "How would a library notice that two people proved the same theorem with its parts in a different order? Sort the parts, then take a fingerprint. `pisoHash_commBin_comm` proves that 'A or B' and 'B or A' get the same one.",
+    "paper_vs_kernel_trap": "Same fingerprint does not mean same theorem. `pisoHash` has only 64 bits, and the converse is not claimed.",
+    "key_equation_ascii": "fingerprint(A or B) = fingerprint(B or A)",
     "glossary_anchors": [
       "piso-audit",
       "assert-pure-kernel",
       "expr-dag"
-    ]
+    ],
+    "try_it": "How soon do chance collisions appear? With 64 bits, expect the first at about 2^32, roughly 4 billion statements. Mathlib has a few hundred thousand, so a clash there would be bad luck."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "De Bruijn non-dependency check before premise permutati",
       "formal_binder": "!b.hasBVar 0 (non-dependency guard in collectNonDepPrem)",
-      "what_breaks_if_dropped": "The guard !b.hasBVar 0 in collectNonDepPremises is an internal operational check.",
+      "what_breaks_if_dropped": "Two premises may be swapped only if the second does not mention the first.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -107,16 +107,17 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Metatheory.TheoremIsoHash.pisoHash_commBin_comm",
-    "informal_claim": "For any CommOp (or, iff) and any PisoTm subtrees a and b.",
+    "informal_claim": "For 'or' and 'if and only if', swapping the two sides does not change the fingerprint.",
     "key_tactic_idioms": [
       "cases",
       "simp",
       "rw",
       "have"
     ],
-    "anti_goodhart_lesson": "RLVR theorem provers can inflate benchmark scores by emitting alpha-renamed.",
+    "anti_goodhart_lesson": "Renaming and shuffling can pass off one theorem as many. A fingerprint helps to count them once.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove full idempotence and confluence of the eight-rule PisoTm normalizer."
+  "open_next_step": "Prove the remaining rules in general.",
+  "history": "Lessmann, Henniger, Poesia and Amin proposed such fingerprints for Mathlib in 2026."
 }

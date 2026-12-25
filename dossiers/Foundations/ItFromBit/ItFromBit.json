@@ -12,42 +12,44 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Connects FiniteSpectrumHasGap with halting output of gapDetectorUnaryAST over FiniteSpectrum.",
-    "formal_envelope": "Toy-model equivalence over finite natural-number lists using linear fuel.",
-    "proof_engine": "Extracts minimal positive list elements."
+    "plain_thesis": "A tiny program reads a list of whole numbers, standing for energy levels, and prints one bit: gap or no gap. The bit is proved to be right for every list.",
+    "formal_envelope": "A toy model. The levels are typed in by hand; no quantum system is solved.",
+    "proof_engine": "Runs the program on paper and compares it with the definition of a gap."
   },
   "epistemic_audit": {
     "headline_scope_grade": "toy_model",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": true,
     "adversarial_guards": [],
-    "audit_notes": "Verified pure-kernel via assert_pure_kernel on both it_from_bit and hasGap_iff_finiteSpectrumHasGap."
+    "audit_notes": "Fully proved, with a limit on the number of steps."
   },
   "literature": {
     "bib_keys": [
-      "Wheeler1990"
+      "Wheeler1990",
+      "CubittPerezGarciaWolf2015",
+      "PhysProof2026"
     ],
     "lineage": {
       "origin": {
         "bib_key": "Wheeler1990",
-        "ref": "Information, Physics, ",
-        "role": "Philosophical inspiration framing physical predicates."
+        "ref": "Information, Physics, Quantum",
+        "role": "Coins the slogan."
       },
       "direct_formalized_source": {
-        "bib_key": "Wheeler1990",
-        "ref": "Foundations.ItFromBit.ItFromBit (PP-0015)",
-        "role": "Proves equivalence between toy List Nat predicate FiniteSpectrumHasGap and unary Brainfuck execution."
+        "bib_key": "PhysProof2026",
+        "ref": "ItFromBit",
+        "role": "Our own toy model."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Restricts spectral gap detection to a pre-given finite.",
+    "hypothesis_delta": "A given list of whole numbers takes the place of a real energy spectrum.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
-      "mathlib4": "Elementary List.filter and List.foldl Nat.min.",
-      "physlib_physlean": "No Brainfuck or It-from-Bit toy.",
-      "coq_rocq": "Boolean reflection is standard in.",
-      "isabelle_afp": "Isabelle codegen reflects predicates into.",
-      "other_lean": "Contrasts directly inside PhysProof with."
+      "mathlib4": "Mathlib supplies the general background, not this toy model.",
+      "physlib_physlean": "No PhysLean formalization of this toy model is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this toy model is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this toy model is recorded here.",
+      "other_lean": "No other Lean formalization of this toy model is recorded here."
     }
   },
   "empirical": {
@@ -58,9 +60,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Finite lists of natural numbers encoded in unary.",
+      "validity_envelope": "Finite lists of whole numbers.",
       "where_idealization_breaks": [
-        "Continuous real quantum spectra with small."
+        "Real energy levels are not whole numbers, and no one hands you the list."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -74,18 +76,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Models discrete nonnegative energy levels as a finite list whose ground-state gap is read from a Brainfuck output byte.",
-    "paper_vs_kernel_trap": "Wheeler's slogan suggests deriving physics from bits, while it_from_bit proves a finite list-gap equivalence.",
-    "key_equation_ascii": "fuel >= 25 * |encodeUnary(spec)| + 1200 => ((exis))",
+    "physical_picture": "Wheeler's slogan was that every thing comes from yes-or-no answers. Here is a small, honest version: `gapDetectorUnaryAST` is a program in the language Brainfuck. It reads a list of energy levels and prints one bit, gap or no gap.",
+    "paper_vs_kernel_trap": "The physics is typed in beforehand. `it_from_bit` says that a program computes a property of a finite list, and nothing about the origin of the levels.",
+    "key_equation_ascii": "output = 1  <=>  the list has a gap above its lowest level",
     "glossary_anchors": [
       "headline-scope-ledger"
-    ]
+    ],
+    "try_it": "Feed it the list 0, 2, 5: the lowest level is 0, the next is 2, so the gap is 2 and the program prints 1. The proof promises an answer within 25 steps per input mark plus 1,200."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Linear fuel lower bound in theorem it_from_bit",
       "formal_binder": "(hfuel : (encodeUnary spec).length * 25 + 120)",
-      "what_breaks_if_dropped": "Without hfuel, take gapped witness spec = [0, 2].",
+      "what_breaks_if_dropped": "With too few steps the program is cut off before it prints its answer.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -103,14 +106,15 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.it_from_bit",
-    "informal_claim": "With sufficient linear fuel, FiniteSpectrumHasGap holds iff gapDetectorUnaryAST outputs byte 1.",
+    "informal_claim": "With enough steps allowed, the program prints 1 exactly when the list has a gap.",
     "key_tactic_idioms": [
       "Inductive lower-bo",
       "Witness extraction"
     ],
-    "anti_goodhart_lesson": "Philosophical theorem names like it_from_bit require.",
+    "anti_goodhart_lesson": "A poetic name is fine if the statement below it is plain.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Link certified rational eigenvalue enclosure."
+  "open_next_step": "Read rational levels with error bounds.",
+  "history": "John Wheeler coined 'it from bit' around 1989. For real quantum materials the question is far harder: Cubitt, Perez-Garcia and Wolf proved in 2015 that no program can decide it in general."
 }

@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "4db7bbf3228f867e3a4320dd715d589ecbf842d0022ed09c50f2859b2254673c",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-    "empirical_links_sha256": "c0393bf72a81eacd40cb6984366f45c59137d29158cc304fb529080c9a44393d"
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -52,73 +52,12 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Photonic quantum Darwinism branching fidelity.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmPhaseChannelBridge",
-        "validation_theorem": "PhysProof.AharonovBohmPhaseChannelBridge.ab_chan_s1000_port_collision_purity_and_linear_entropy_deficit_matches_derived",
-        "theory_decl": "MState.traceRight",
-        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
-        "citation_key": "doi:10.1103/physrevlett.56.792"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmPhaseChannelBridge",
-        "validation_theorem": "PhysProof.AharonovBohmPhaseChannelBridge.ab_chan_w3_reduced_path_coherence_and_fringe_complement_matches_derived",
-        "theory_decl": "MState.traceRight",
-        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
-        "citation_key": "doi:10.1103/physrevlett.56.792"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmPhaseChannelBridge",
-        "validation_theorem": "PhysProof.AharonovBohmPhaseChannelBridge.ab_chan_s992_record_marginal_diagonal_and_purity_matches_derived",
-        "theory_decl": "MState.traceLeft",
-        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
-        "citation_key": "doi:10.1103/physrevlett.56.792"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmPhaseChannelBridge",
-        "validation_theorem": "PhysProof.AharonovBohmPhaseChannelBridge.ab_chan_w6_both_ports_dilation_agreement_matches_derived",
-        "theory_decl": "MState.traceRight",
-        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
-        "citation_key": "doi:10.1103/physrevlett.56.792"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmPhaseChannelBridge",
-        "validation_theorem": "PhysProof.AharonovBohmPhaseChannelBridge.ab_chan_s1004_port_variance_and_contrast_pythagorean_complement_matches_derived",
-        "theory_decl": "MState.traceRight",
-        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
-        "citation_key": "doi:10.1103/physrevlett.56.792"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmPhaseChannelBridge",
-        "validation_theorem": "PhysProof.AharonovBohmPhaseChannelBridge.ab_chan_s992_phase_channel_extrema_and_visibility_ratio_matches_derived",
-        "theory_decl": "MState.traceRight",
-        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
-        "citation_key": "doi:10.1103/physrevlett.56.792"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
-    "benchmarks": [
-      {
-        "experiment": "Photonic quantum Darwinism branching state, setting θ→B",
-        "bib_key": "Chen2019",
-        "citation_key": "doi:10.1016/j.scib.2019.03.032",
-        "year": 2019,
-        "method_apparatus": "Chen et al., Science Bulletin 64, 580-585 (2019)",
-        "measured_value": "703/1000",
-        "error_budget": {
-          "stat_1sigma": "combined_only (1/250)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
-        },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
-        "falsifies_rivals": [],
-        "indirect_downstream": false,
-        "in_physproof_omnibus": true
-      }
-    ],
+    "benchmarks": [],
     "regime_and_breakdown": {
       "validity_envelope": "Finite-dimensional discrete-mode photonic and spin.",
       "where_idealization_breaks": [
@@ -161,18 +100,7 @@
     "primary_pillar": "quantum-info",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "1 (dimensionless state fidelity, purity)",
-    "codata_or_pdg_anchor": "CODATA 2022 magnetic flux quantum Phi_0.",
-    "characteristic_lab_scale": "Single-photon polarization tomography (~800)",
-    "breakdown_scale": "Infinite-dimensional bosonic modes",
-    "falsification_protocol": {
-      "observable_inequality": "|F_B_meas - 0.703| <= 2 * 0.004",
-      "apparatus_class": "Multi-photon polarization branching",
-      "refuting_outcome": "Statistically significant (>5 sigma) negative",
-      "executable_check_ref": "PhysProof.AharonovBohmPhaseChannelBridge.ab_chan_s1000_port_collision_purity_and_linear_entropy_deficit_matches_derived"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "MState.eigenvalues_eq_of_charpoly_eq",

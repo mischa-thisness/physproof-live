@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "5a7ca22ccac2bcf2be209c86f288da34d72e40266b6397c2d133c2e88a22d6f9",
     "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
-    "empirical_links_sha256": "6cc87d62284b82e32c5a479320920815e43b7bf864c734fc2e8e90b1bf7d25e6"
+    "empirical_links_sha256": "ae099f3b2f301583693fb99cc65fd68737ba991656df38f4d313fa2f6b1a69a0"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -52,73 +52,12 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Dimensionless QCD strong coupling alpha_s(Q).",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.CrossValidation",
-        "validation_theorem": "PhysProof.xval_s989_sm_gauge_couplings_and_cdf_tension_matches_derived",
-        "theory_decl": "PhysProof.Constructive.betaCoefficient_SUN",
-        "measurement_decl": "PhysProof.alpha3_inv_mz",
-        "citation_key": "doi:10.1103/physrevd.110.030001"
-      },
-      {
-        "validation_module": "PhysProof.Validation.CrossValidation",
-        "validation_theorem": "PhysProof.xval_s989_sm_gauge_couplings_and_cdf_tension_matches_derived",
-        "theory_decl": "PhysProof.Constructive.betaCoefficient_SUN",
-        "measurement_decl": "PhysProof.alpha1_inv_mz",
-        "citation_key": "doi:10.1093/ptep/ptac097"
-      },
-      {
-        "validation_module": "PhysProof.Validation.CrossValidation",
-        "validation_theorem": "PhysProof.xval_s989_sm_gauge_couplings_and_cdf_tension_matches_derived",
-        "theory_decl": "PhysProof.Constructive.betaCoefficient_SUN",
-        "measurement_decl": "PhysProof.alpha2_inv_mz",
-        "citation_key": "doi:10.1093/ptep/ptac097"
-      },
-      {
-        "validation_module": "PhysProof.Validation.CrossValidation",
-        "validation_theorem": "PhysProof.crossval_gauge_sector_resolution_matches_derived",
-        "theory_decl": "PhysProof.Constructive.betaCoefficient_SUN",
-        "measurement_decl": "PhysProof.alpha_s_tau",
-        "citation_key": "doi:10.1103/physrevd.110.030001"
-      },
-      {
-        "validation_module": "PhysProof.Validation.CrossValidation",
-        "validation_theorem": "PhysProof.crossval_gauge_sector_resolution_matches_derived",
-        "theory_decl": "PhysProof.Constructive.betaCoefficient_SUN",
-        "measurement_decl": "PhysProof.alpha_s_mz",
-        "citation_key": "doi:10.1103/physrevd.110.030001"
-      },
-      {
-        "validation_module": "PhysProof.Validation.CrossValidation",
-        "validation_theorem": "PhysProof.crossval_gauge_sector_resolution_matches_derived",
-        "theory_decl": "PhysProof.Constructive.betaCoefficient_SUN",
-        "measurement_decl": "PhysProof.alpha_s_1tev",
-        "citation_key": "doi:10.1140/epjc/s10052-015-3376-y"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
-    "benchmarks": [
-      {
-        "experiment": "Strong coupling α_s(m_τ)",
-        "bib_key": "PDG2024",
-        "citation_key": "doi:10.1103/physrevd.110.030001",
-        "year": 2024,
-        "method_apparatus": "PDG 2024, Navas et al. (Phys. Rev. D 110, 030001), tau pre-average, Sec. 9.4.1",
-        "measured_value": "157/500",
-        "error_budget": {
-          "stat_1sigma": "combined_only (7/500)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
-        },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
-        "falsifies_rivals": [],
-        "indirect_downstream": false,
-        "in_physproof_omnibus": true
-      }
-    ],
+    "benchmarks": [],
     "regime_and_breakdown": {
       "validity_envelope": "Perturbative ultraviolet regime Q >> Lambda_QCD.",
       "where_idealization_breaks": [
@@ -161,18 +100,7 @@
     "primary_pillar": "qft-gauge-geometry",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "1 (dimensionless coupling alpha_s)",
-    "codata_or_pdg_anchor": "PDG 2024 (Phys. Rev. D 110, 030001)",
-    "characteristic_lab_scale": "Q = 1.777 GeV (tau decay) through Q.",
-    "breakdown_scale": "Q ~ Lambda_QCD approx 0.25 GeV (~1 fm)",
-    "falsification_protocol": {
-      "observable_inequality": "alpha_s(1 TeV) < alpha_s(M_Z) < alpha_s(m_tau)",
-      "apparatus_class": "e+e- Z-pole jet/event-shape spectrometers",
-      "refuting_outcome": "Measuring d(alpha_s)/d(ln Q) >= 0 (failure)",
-      "executable_check_ref": "PhysProof.xval_s989_sm_gauge_couplings_and_cdf_tension_matches_derived"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "coupling_control",

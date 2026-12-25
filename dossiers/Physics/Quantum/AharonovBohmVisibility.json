@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "89adf3dd8333cc002d4e94c7ed221364960d4cbcfd2a77542867e6e9a8ad3ab3",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "cbbbf549e563398b5a7e428ca7c4502b0d09fff6c94dfb3b15baabd775e8e8e8"
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -53,73 +53,12 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Fringe contrast equals unit record-vector overlap.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmPhaseChannelBridge",
-        "validation_theorem": "PhysProof.AharonovBohmPhaseChannelBridge.ab_chan_w3_reduced_path_coherence_and_fringe_complement_matches_derived",
-        "theory_decl": "PhysProof.AharonovBohmVisibility.born",
-        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
-        "citation_key": "doi:10.1103/physrevlett.56.792"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmPhaseChannelBridge",
-        "validation_theorem": "PhysProof.AharonovBohmPhaseChannelBridge.ab_chan_s1004_port_variance_and_contrast_pythagorean_complement_matches_derived",
-        "theory_decl": "PhysProof.AharonovBohmVisibility.contrast",
-        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
-        "citation_key": "doi:10.1103/physrevlett.56.792"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmPhaseChannelBridge",
-        "validation_theorem": "PhysProof.AharonovBohmPhaseChannelBridge.ab_chan_s992_phase_channel_extrema_and_visibility_ratio_matches_derived",
-        "theory_decl": "PhysProof.AharonovBohmVisibility.contrast",
-        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
-        "citation_key": "doi:10.1103/physrevlett.56.792"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmPhaseChannelBridge",
-        "validation_theorem": "PhysProof.AharonovBohmPhaseChannelBridge.ab_chan_s1000_joint_total_variation_and_marginal_invariance_matches_derived",
-        "theory_decl": "PhysProof.AharonovBohmVisibility.contrast",
-        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
-        "citation_key": "doi:10.1103/physrevlett.56.792"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmVisibilityBridge",
-        "validation_theorem": "PhysProof.AharonovBohmVisibilityBridge.ab_vis_s992_half_fluxon_biased_extremum_and_splitter_norm_matches_derived",
-        "theory_decl": "PhysProof.AharonovBohmVisibility.referenceRecord_norm",
-        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
-        "citation_key": "doi:10.1103/physrevlett.56.792"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmVisibilityBridge",
-        "validation_theorem": "PhysProof.AharonovBohmVisibilityBridge.ab_vis_s1012_thirds_matches_derived",
-        "theory_decl": "PhysProof.AharonovBohmVisibility.records_overlap",
-        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
-        "citation_key": "doi:10.1103/physrevlett.56.792"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
-    "benchmarks": [
-      {
-        "experiment": "Aharonov-Bohm relative phase ratio (measured/predicted)",
-        "bib_key": "CODATA2022",
-        "citation_key": "doi:10.1103/physrevlett.56.792",
-        "year": 1986,
-        "method_apparatus": "Tonomura, Osakabe, Matsuda et al., Phys. Rev. Lett. 56, 792 (1986)",
-        "measured_value": "1",
-        "error_budget": {
-          "stat_1sigma": "combined_only (3/100)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
-        },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
-        "falsifies_rivals": [],
-        "indirect_downstream": false,
-        "in_physproof_omnibus": true
-      }
-    ],
+    "benchmarks": [],
     "regime_and_breakdown": {
       "validity_envelope": "Balanced 50:50 beam-splitter recombination.",
       "where_idealization_breaks": [
@@ -162,18 +101,7 @@
     "primary_pillar": "quantum-info",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "1 (dimensionless visibility contrast in [0])",
-    "codata_or_pdg_anchor": "CODATA 2022 flux quantum Phi_0 = h/(2e).",
-    "characteristic_lab_scale": "Fractional-fluxon AB or Mach-Zehnder",
-    "breakdown_scale": "Splitter reflectivity asymmetry above 1%",
-    "falsification_protocol": {
-      "observable_inequality": "|V_meas - |<a|b>_prep|| > 3 * sigma_stat",
-      "apparatus_class": "Balanced two-port interferometer",
-      "refuting_outcome": "Fringe contrast exceeding prepared environment",
-      "executable_check_ref": "PhysProof.AharonovBohmPhaseChannelBridge.ab_chan_w3_reduced_path_coherence_and_fringe_complement_matches_derived"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.AharonovBohmVisibility.born_overlap",

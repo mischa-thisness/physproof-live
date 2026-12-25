@@ -12,44 +12,44 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure mathematical analysis module (no physical string dynamics formalized) proving the 2024 Saha-Sinha one-parameter series equals pi.",
-    "formal_envelope": "Covers real parameter lambda > 0 via ascending Pochhammer terms origTerm lam n, links rational specialization.",
-    "proof_engine": "Establishes Rosengren's finite partial-fraction identity across three disjoint pole families, bounds hyperbola-shifted cutoff factors."
+    "plain_thesis": "In 2024 two physicists found a new family of formulas for pi, one for every positive number. This proves that every one of them is right.",
+    "formal_envelope": "Holds for every positive value of the parameter. No string theory is used.",
+    "proof_engine": "A finite identity between fractions, followed by a limit."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "CC0-1.0 pure-kernel real-analysis module enforced by assert_pure_kernel (tag PP-0166; scope=whole; zero sorrys; zero custom axioms; E0)."
+    "audit_notes": "Fully proved. It makes no statement about string theory."
   },
   "literature": {
     "bib_keys": [
-      "BaileyCrandall2002",
+      "SahaSinha2024",
       "PhysProof2026",
       "Mathlib4"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "BaileyCrandall2002",
-        "ref": "Accelerated and parametric series representations of pi",
-        "role": "Contextualizes fast-converging parametric pi representations alongside classical alternating Madhava-Leibniz series."
+        "bib_key": "SahaSinha2024",
+        "ref": "PRL 132, 221601 (2024)",
+        "role": "Finds the family of formulas."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PP-0166 in PhysProof.NumberTheory.Pi.SahaSinhaSeries (f)",
-        "role": "Proves sahaSinha_tsum_eq_pi for all real lambda > 0 and termwise convergence."
+        "ref": "SahaSinhaSeries",
+        "role": "Our own proof, following Rosengren's idea."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces contour-integral Beta-function dispersion arguments from the physics paper (Saha-Sinha 2024) with Rosengren's elementary finite rational.",
+    "hypothesis_delta": "Replaces the physicists' argument with an elementary one due to Rosengren.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib4 provides Wallis product and Leibniz arctan series for pi without the Saha-Sinha Pochhammer family.",
-      "physlib_physlean": "No overlap; pure special-function and infinite-series analysis inspired by scattering-amplitude dispersion formulas.",
-      "coq_rocq": "No formalization of the 2024 Saha-Sinha parametric pi series or Rosengren's finite.",
-      "isabelle_afp": "Isabelle AFP includes Wallis product and Leibniz pi series, but not.",
-      "other_lean": "Extends the rational finite-sum canary definitions in TheoPhysEvalClaude.PiSeries to a complete real-analytic proof."
+      "mathlib4": "Has the classical series, not this family.",
+      "physlib_physlean": "No PhysLean formalization of this family is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this family is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this family is recorded here.",
+      "other_lean": "No other Lean formalization of this family is recorded here."
     }
   },
   "empirical": {
@@ -60,9 +60,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Pure real-analytic infinite-series identity valid for every real parameter lambda > 0, with rational.",
+      "validity_envelope": "Every positive real parameter.",
       "where_idealization_breaks": [
-        "Nonpositive integers lambda in {0, -1, -2,...} hit denominator singularities n."
+        "At 0, -1, -2 and so on a term divides by zero."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -76,20 +76,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Originally motivated in physics by crossing-symmetric four-point scattering dispersion relations with regulator lambda, the Saha-Sinha series is proved.",
-    "paper_vs_kernel_trap": "Physics derivations extract the Saha-Sinha series from contour dispersion integrals and exchange lambda -> infinity with infinite summation heuristically.",
-    "key_equation_ascii": "4 + ∑' n : ℕ, origTerm lam (n + 1) = Real.pi",
+    "physical_picture": "In 2024 two physicists working on string theory found a new family of formulas for pi, one for every positive number. It made headlines around the world. `sahaSinha_tsum_eq_pi` proves that all of them are right, without any string theory.",
+    "paper_vs_kernel_trap": "For large parameters the formula should turn into Madhava's old series. Swapping that limit with an infinite sum needs a reason, which physics papers often skip. The proof works at a fixed parameter, `sahaSinha_tsum_eq_pi`.",
+    "key_equation_ascii": "4 + sum_{n >= 1} term(lambda, n) = pi   for every lambda > 0",
     "glossary_anchors": [
       "assert-pure-kernel",
       "mathlib4",
       "omega"
-    ]
+    ],
+    "try_it": "Turn the parameter up and the formula becomes 4 - 4/3 + 4/5 - 4/7 + ..., known in India since about 1400. That one is slow: after 1,000 terms it still misses pi by 0.001. With the parameter set to 10, ten terms already come within 0.000003."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Strictly positive regulator parameter lambda > 0",
       "formal_binder": "(hlam : 0 < lam)",
-      "what_breaks_if_dropped": "When lambda = -k is a nonpositive integer, the n = k denominator n.",
+      "what_breaks_if_dropped": "At a negative whole number one of the terms divides by zero.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -112,13 +113,13 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.NumberTheory.Pi.sahaSinha_tsum_eq_pi",
-    "informal_claim": "For every strictly positive real parameter lambda > 0, the 2024 Saha-Sinha infinite series converges absolutely.",
+    "informal_claim": "For every lambda > 0 the series converges, and 4 plus its sum equals pi.",
     "key_tactic_idioms": [
       "three-family NodeIdx Lag",
       "ascPochhammer rising-fac",
       "Wallis product asymptoti"
     ],
-    "anti_goodhart_lesson": "For 0 < lambda <= 1/2, shifted partial-fraction nodes can collide with integer poles, which nodeVal_injective excludes only for lambda > 1/2.",
+    "anti_goodhart_lesson": "Check that no term divides by zero before summing.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -135,5 +136,6 @@
       }
     ]
   },
-  "open_next_step": "Quantify the exact truncation error |pi - sahaSinhaPartial lam N| <= C(lam) / N."
+  "open_next_step": "Bound the error after N terms.",
+  "history": "Madhava of Kerala found the classical series around 1400. Saha and Sinha published the new family in 2024, and Hjalmar Rosengren gave an elementary proof."
 }

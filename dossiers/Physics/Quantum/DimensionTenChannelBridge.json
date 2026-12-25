@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Re-exports the pure-kernel refutation of the general PPT-squared conjecture from vendored OAI.DimensionTen.",
+    "plain_thesis": "There is a quantum channel on 21 levels that passes the partial-transpose test and whose square still transmits entanglement. This refutes the PPT-squared conjecture.",
     "formal_envelope": "Existential theorem on OAI.ChannelCompletion.Map (Fin 21) (Fin 21) for a PPT channel.",
-    "proof_engine": "Direct pure-kernel projection of the vendored OAI.ChannelCompletion Fin."
+    "proof_engine": "Applies the vendored construction, which starts from a map in dimension 10. That explains the module's name."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel namespace bridge (scope=whole, 0 custom axioms, 0 sorrys) forwarding."
+    "audit_notes": "One existence statement: the channel is trace preserving and PPT, and its square is not entanglement breaking."
   },
   "literature": {
     "bib_keys": [
@@ -32,7 +32,7 @@
       "origin": {
         "bib_key": "BarnumKnill2002",
         "ref": "Quantum channel entanglement transmission and fidelity",
-        "role": "Foundational quantum-channel dynamics and entanglement preservation framework"
+        "role": "Background on quantum channels and entanglement fidelity."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
@@ -44,11 +44,11 @@
     "hypothesis_delta": "Establishes the unconditional existence of a trace-preserving PPT channel Theta.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
-      "mathlib4": "Uses Mathlib4 finite-matrix linear algebra.",
+      "mathlib4": "Mathlib supplies the general background, not the PPT-squared conjecture.",
       "physlib_physlean": "Not covered in PhysLean/HepLean.",
-      "coq_rocq": "No PPT-squared conjecture counterexamples or.",
-      "isabelle_afp": "No PPT channel or entanglement-breaking.",
-      "other_lean": "Re-exports the vendored openai/math OAI.ChannelCompletion."
+      "coq_rocq": "No Rocq/Coq formalization of the PPT-squared conjecture is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of the PPT-squared conjecture is recorded here.",
+      "other_lean": "The proof is vendored from OpenAI's openai/math repository."
     }
   },
   "empirical": {
@@ -61,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Exact finite-dimensional completely positive trace-preserving linear superoperators.",
       "where_idealization_breaks": [
-        "Isotropic depolarizing noise above a small finite."
+        "Extra noise restores the conjecture's conclusion, so a laboratory version would have to be very clean."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,20 +75,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Squaring one dimension-21 PPT channel still fails to break entanglement.",
+    "physical_picture": "Some quantum channels damage entanglement so badly that what survives is useless by one important test. Christandl conjectured in 2012 that applying such a channel twice always destroys entanglement completely. Here is a counterexample in dimension 21.",
     "paper_vs_kernel_trap": "exists_ppt_channel_non_eb_square must witness a non-EB square in dimension 21.",
     "key_equation_ascii": "exists Theta : Map(Fin 21, Fin 21), PPT(Theta) /\\ TracePreserving(Theta) /\\ ~Entangle",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",
       "pp-pillars"
-    ]
+    ],
+    "try_it": "Make a table by dimension: the conjecture is true for 2 and 3 and false for 21. What happens in between is not settled by this theorem."
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "High matrix dimension d = 21 (beyond low-dimensional PP)",
+      "hypothesis_label": "Dimension 21",
       "formal_binder": "Fin 21 Hilbert-space dimension (vs Fin 2 or Fin 3)",
-      "what_breaks_if_dropped": "In low dimensions this counterexample cannot exist: for qubits.",
+      "what_breaks_if_dropped": "In dimensions 2 and 3 no such channel exists: passing the partial-transpose test twice is known to break entanglement there.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -106,7 +107,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Quantum.DimensionTenChannel.exists_ppt_channel_non_eb_square",
-    "informal_claim": "There exists a trace-preserving PPT quantum channel Theta on 21.",
+    "informal_claim": "There is a quantum channel on 21 levels that passes the partial-transpose test and whose square still transmits entanglement. This refutes the PPT-squared conjecture.",
     "key_tactic_idioms": [
       "exact upstream counterex",
       "assert_pure_kernel axiom"
@@ -115,5 +116,7 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Bridge OAI.ChannelCompletion.Map (Fin 21) (Fin 21) to PhysProof.QuantumInfo."
+  "open_next_step": "Bridge OAI.ChannelCompletion.Map (Fin 21) (Fin 21) to PhysProof.QuantumInfo.",
+  "history": "Matthias Christandl posed the PPT-squared conjecture in 2012. It was proved for qutrits in 2019.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
 }

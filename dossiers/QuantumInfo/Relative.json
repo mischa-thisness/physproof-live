@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves Lieb concavity via parallel-sum resolvent integrals and relative-entropy joint convexity.",
-    "formal_envelope": "Positive-definite and positive-semidefinite complex matrices and convex mixtures of finite-dimensional MState states.",
-    "proof_engine": "Left-right multiplication superoperators, matrix parallel sums, Bochner integral representations."
+    "plain_thesis": "Proves Lieb's concavity theorem for matrices and, from it, that mixing two pairs of quantum states cannot make them easier to tell apart.",
+    "formal_envelope": "Positive matrices of any finite size and exponents between 0 and 1.",
+    "proof_engine": "Writes matrix powers as integrals of simple fractions."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel CC0-1.0 formalization with zero sorry and zero custom axioms, extending PosDef."
+    "audit_notes": "Fully proved in our own code."
   },
   "literature": {
     "bib_keys": [
@@ -32,24 +32,24 @@
     "lineage": {
       "origin": {
         "bib_key": "LiebRuskai1973",
-        "ref": "Sec. 2",
-        "role": "Application of Lieb's 1973 concavity theorem to quantum relative and conditional entropies."
+        "ref": "Section 2",
+        "role": "Applies Lieb's concavity theorem to entropy."
       },
       "direct_formalized_source": {
         "bib_key": "NielsenChuang2010",
-        "ref": "Ch. 11.3 & App. 6",
-        "role": "Finite-dimensional proof architecture for Lieb's theorem and joint convexity of relative entropy."
+        "ref": "Section 11.4 and Appendix 6",
+        "role": "Textbook proof."
       },
       "modern_refinements": []
     },
     "hypothesis_delta": "Regularizes PSD matrices to invertible PosDef operators via A + ε • 1 for ε > 0.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib4 lacks Lieb's matrix concavity.",
-      "physlib_physlean": "Absent from PhysLean.",
-      "coq_rocq": "No complete proof of Lieb.",
-      "isabelle_afp": "Not formalized in Isabelle AFP.",
-      "other_lean": "Landmark pure-kernel Lean 4 formalization."
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Mathlib supplies the general background, not Lieb's concavity theorem.",
+      "physlib_physlean": "Physlib's QuantumInfo library proves joint convexity of relative entropy.",
+      "coq_rocq": "No Rocq/Coq formalization of Lieb's concavity theorem is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of Lieb's concavity theorem is recorded here.",
+      "other_lean": "This is a separate proof."
     }
   },
   "empirical": {
@@ -62,7 +62,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Finite-dimensional positive-semidefinite operators and mixed states satisfying kernel support containment.",
       "where_idealization_breaks": [
-        "Type-III QFT local algebras where density matrices do not."
+        "In quantum field theory local regions have no density matrices."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -76,13 +76,14 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Mixing two pairs of quantum states can never increase their Umegaki relative entropy distinguishability.",
-    "paper_vs_kernel_trap": "Papers invoke matrix inverses and logarithms as if all density matrices were full rank.",
-    "key_equation_ascii": "D(rho || sigma) = Tr(rho (ln rho - ln sigma)); (A,B) |-> Tr(K^H A^t K B^{1-t}) concav",
+    "physical_picture": "Relative entropy counts how surprised you will be if you expect one state and get another. Mixing two situations can only lower the surprise. This convexity is the root of strong subadditivity and of most limits on quantum communication.",
+    "paper_vs_kernel_trap": "`lieb_concavity` is stated for strictly positive matrices. States without full rank are reached by adding a small multiple of the identity and letting it go to zero.",
+    "key_equation_ascii": "D(rho || sigma) = Tr rho (ln rho - ln sigma)",
     "glossary_anchors": [
       "holographic-entropy",
       "mathlib4"
-    ]
+    ],
+    "try_it": "Expect a coin that never lands tails, then see tails: the surprise is infinite. In the formula, sigma gives weight 0 where rho does not. For rho = (1/2, 1/2) and sigma = (3/4, 1/4), D = 0.144."
   },
   "counterfactuals": [
     {
@@ -106,16 +107,22 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "lieb_concavity",
-    "informal_claim": "Lieb's matrix concavity holds via parallel-sum superoperator integrals, yielding joint convexity.",
+    "informal_claim": "For 0 < p < 1 and any matrix K, Tr K* A^p K B^(1-p) is jointly concave in positive matrices A and B.",
     "key_tactic_idioms": [
       "have",
       "rw",
       "simp",
       "exact"
     ],
-    "anti_goodhart_lesson": "Assuming full-rank positive-definite density matrices avoids singular kernel boundary cases.",
+    "anti_goodhart_lesson": "Testing invertible states alone would hide the infinite cases.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend finite-dimensional Umegaki relative entropy to Petz-Renyi alpha-divergences."
+  "open_next_step": "Extend the result to other relative entropies.",
+  "history": "Umegaki defined quantum relative entropy in 1962. Lieb proved the concavity theorem in 1973 and so settled a conjecture of Wigner, Yanase and Dyson.",
+  "novelty_checked": {
+    "date": "2026-12-25",
+    "searched": "The QuantumInfo part of the public Physlib repository.",
+    "found": "qRelativeEnt_joint_convexity there states the same convexity, so this page claims an independent proof."
+  }
 }

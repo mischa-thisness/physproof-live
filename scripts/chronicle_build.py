@@ -17,6 +17,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+import empirical_grades
+
 E_TIERS = ("E0", "E1", "E2", "E3")
 E_MIG_TIERS = ("E0", "E1", "E2", "E3", "E3.5", "E4")
 B_TIERS = ("B0", "B1", "B2a", "B2b", "B3")
@@ -91,6 +93,9 @@ def compute_eb_matrix(
         raw_e = str(mm.get("empiricalTier") or "E0")
         if raw_e == "E4":
             e4_mods.append(mod)
+        if raw_e in ("E4", "E3.5", "E3"):
+            # This table has no rows above E3. A validation file is the test itself, so
+            # it counts as E2, and the theorem that it tests counts as E3.
             e_tier = "E2" if mod.startswith("PhysProof.Validation.") else "E3"
         elif raw_e in E_TIERS:
             e_tier = raw_e
@@ -140,7 +145,7 @@ def compute_live_head_metrics(
     # Verified E3 witnesses & modules via 4-conjunct predicate + citation lockfile
     e3_witnesses = 0
     e3_mods: set[str] = set()
-    for w in emp_dump.get("e3Witnesses") or []:
+    for w in empirical_grades.counted_witnesses(emp_dump.get("e3Witnesses")):
         doi_norm = _normalize_doi(w.get("doi") or "")
         ckey = f"doi:{doi_norm}" if doi_norm else ""
         lent = lock_entries.get(ckey) if ckey else None

@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Instantiates the zero-Mathlib TheoryCertContract on a single-generation null-BSM Standard Model scaled-integer table.",
-    "formal_envelope": "Proves by decide that checkContract evaluates to true on candidateSpec.",
-    "proof_engine": "Deterministic pure-kernel integer evaluation via decide and positivity."
+    "plain_thesis": "A small checker accepts the Standard Model charges of one particle family and rejects three doctored tables.",
+    "formal_envelope": "Works on typed-in whole numbers and one stored value for the muon's magnetism.",
+    "proof_engine": "Lean evaluates the checker directly."
   },
   "epistemic_audit": {
     "headline_scope_grade": "special_case",
@@ -23,34 +23,36 @@
     "adversarial_guards": [
       "PhysProof.TheoryCerts.Mvw2Pilot.mutantObsoleteWp20BsmShift_refuted_gt_3sigma_wp25"
     ],
-    "audit_notes": "Init-only zero-Mathlib pure-kernel certificate verified via AssertPureKernel and ZeroAxiomKit."
+    "audit_notes": "A certificate check, not a calculation of the muon's magnetism."
   },
   "literature": {
     "bib_keys": [
       "PDG2024",
+      "Aliberti2025WP25",
+      "Aguillard2025MuonG2Final",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "PDG2024",
-        "ref": "Electroweak model and neutrino-number reviews",
-        "role": "Anchors Standard Model fermion quantum numbers and precision electroweak constraints."
+        "bib_key": "Aliberti2025WP25",
+        "ref": "Theory white paper 2025",
+        "role": "The Standard Model prediction stored in the file."
       },
       "direct_formalized_source": {
-        "bib_key": "PhysProof2026",
-        "ref": "Targets.TheoryCerts.Mvw2Pilot.Cert",
-        "role": "Instantiates candidateSpec and three refuted mutants in verifiedBundle."
+        "bib_key": "Aguillard2025MuonG2Final",
+        "ref": "Final Fermilab result",
+        "role": "The measured value stored in the file."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Encodes only one five-multiplet Standard Model fermion generation with zero.",
+    "hypothesis_delta": "One family of particles and no new physics.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
-      "mathlib4": "Zero-Mathlib CIC_0 integer proof bundle.",
-      "physlib_physlean": "PhysLean verifies SM hypercharge cancellation.",
-      "coq_rocq": "No Standard Model plus BSM.",
-      "isabelle_afp": "No particle-physics anomaly and EFT.",
-      "other_lean": "Pairs SM anomaly verification with."
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "Mathlib supplies the general background, not this certificate.",
+      "physlib_physlean": "PhysLean proves anomaly cancellation for the Standard Model charges.",
+      "coq_rocq": "No Rocq/Coq formalization of this certificate is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this certificate is recorded here.",
+      "other_lean": "No other Lean formalization of this certificate is recorded here."
     }
   },
   "empirical": {
@@ -61,9 +63,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Zero-Mathlib integer verification of one-generation/SM Weyl charge cancellation.",
+      "validity_envelope": "Charges of one particle family as whole numbers.",
       "where_idealization_breaks": [
-        "Treats WP25 muon g-2 and PDG2026 N_nu."
+        "The measured and predicted values are inputs, not results."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,20 +79,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Tests anomaly and positivity screening on null baseline candidateSpec and three broken mutant contracts.",
-    "paper_vs_kernel_trap": "Rather than computing loops, Cert compares hardcoded mutantObsoleteWp20BsmShift integers against wp25MuonResidual1e12 via decide.",
-    "key_equation_ascii": "checkContract candidateSpec = true /\\ all (!checkContract) [anom, negPos, wp20Mutant]",
+    "physical_picture": "The muon is a tiny magnet whose strength can be predicted and measured to better than a millionth. For years the two seemed to disagree; the 2025 prediction and the final Fermilab result agree. This file is a referee: it accepts the plain Standard Model table, `candidateSpec`, and rejects three doctored ones.",
+    "paper_vs_kernel_trap": "No loop diagram is computed. The checker compares whole numbers that were typed in. One doctored table uses the shift that the old 2020 prediction seemed to require, and it is now refused.",
+    "key_equation_ascii": "measured 116592071.5 +/- 14.5,  predicted 116592033 +/- 62   (units of 10^-11)",
     "glossary_anchors": [
       "class-a-vs-c",
       "gate0-anti-goodhart",
       "decide"
-    ]
+    ],
+    "try_it": "Subtract: 38.5, with a combined error of sqrt(14.5^2 + 62^2) = 63.7. The difference is 0.6 standard errors, so nothing needs explaining."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Exact Standard Model Weyl fermion hypercharge cancellat",
       "formal_binder": "candidateSpec.fermions (exact SM y6 hypercharges)",
-      "what_breaks_if_dropped": "Perturbing the right-handed charged-lepton singlet 6x-scaled hypercharge y6.",
+      "what_breaks_if_dropped": "Changing the charge of the right-handed electron spoils the cancellation, and the checker rejects the table.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.TheoryCerts.Mvw2Pilot.mutantAnomalousHypercharge_rejected",
       "witness_module": "PhysProof.Targets.TheoryCerts.Mvw2Pilot.Cert"
@@ -108,14 +111,15 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.TheoryCerts.Mvw2Pilot.cert_bundle_all_controls_pass",
-    "informal_claim": "In the packaged Mvw2Pilot VerifiedTheoryBundle, the single-generation null-BSM integer record.",
+    "informal_claim": "The checker accepts the stored Standard Model table and rejects all three doctored tables.",
     "key_tactic_idioms": [
       "decide",
       "positivity"
     ],
-    "anti_goodhart_lesson": "Test model-building verifiers against historical experimental-shift mutants like.",
+    "anti_goodhart_lesson": "Test a checker with a table that used to look right and no longer does.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend Mvw2Pilot from single-family/SM baseline records to full."
+  "open_next_step": "Store all three particle families.",
+  "history": "The theory update and Fermilab's last result both appeared in 2025."
 }

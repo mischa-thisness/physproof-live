@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Establishes per-edge-bounded nearest-neighbor circuit area-law bounds (scaling with 2 * D * Real.log q).",
-    "formal_envelope": "On finite L by L qudit grids (local dimension q), bounds S.",
-    "proof_engine": "Combines Core 2D isoperimetric dichotomies with GridCircuitBoundary cut allowances."
+    "plain_thesis": "A short quantum circuit creates little entanglement: at most 2 D ln q for every edge of the border it crosses.",
+    "formal_envelope": "Starts from a product state on a grid of q-level sites and uses each edge at most D times.",
+    "proof_engine": "A gate can raise the entanglement across a cut only if it crosses the cut."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -31,8 +31,8 @@
     "lineage": {
       "origin": {
         "bib_key": "Hastings2007",
-        "ref": "Sec. I-II (bounded-depth local unitary area laws)",
-        "role": "Establishes linear boundary scaling proportional to circuit depth D and log q."
+        "ref": "Area law in one dimension",
+        "role": "Background: boundaries limit entanglement."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
@@ -44,11 +44,11 @@
     "hypothesis_delta": "Replaces gapped-Hamiltonian or parallel-layer depth assumptions with an explicit product initial state.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Lifts Finset.biUnion boundary subadditivity to.",
-      "physlib_physlean": "No multipartite tripartite-information or CMI.",
-      "coq_rocq": "No 2D lattice circuit tripartite.",
-      "isabelle_afp": "No bounded-depth 2D lattice multipartite.",
-      "other_lean": "Elaborates in parallel with PerturbationStability."
+      "mathlib4": "Mathlib supplies the general background, not this circuit bound.",
+      "physlib_physlean": "No PhysLean formalization of this circuit bound is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this circuit bound is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this circuit bound is recorded here.",
+      "other_lean": "No other Lean formalization of this circuit bound is recorded here."
     }
   },
   "empirical": {
@@ -59,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Open L by L qudit grids for circuits with.",
+      "validity_envelope": "Square grids of q-level sites and gates between neighbours.",
       "where_idealization_breaks": [
-        "Unbounded circuit depth D = Theta(L) degrades 2 D."
+        "If the depth grows with the size of the grid, the bound becomes useless."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,20 +75,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Capping reuse at D gates per lattice edge bounds region entropy linearly by 2 D log q times cut perimeter.",
-    "paper_vs_kernel_trap": "Because conditional and tripartite information can be negative, two-sided abs bounds need both upper and lower sign proofs.",
-    "key_equation_ascii": "S_{U_i A_i}(C|c>) <= 2 D log q * sum_i |dA_i|; |I_3(A:B:C)| <= O(D log q) * (|dA|+|dB)",
+    "physical_picture": "Start with particles that know nothing of each other and let neighbours interact a few times. Entanglement can cross a border only through the interactions on the border, so a short circuit makes little of it. This is an area law for circuits.",
+    "paper_vs_kernel_trap": "Mutual information among three regions can be negative, so its size needs an upper and a lower bound. `vonNeumannEntropy_union_edge_circuit_le_add_boundary` treats plain entropy.",
+    "key_equation_ascii": "S(A and B) <= 2 D ln q (boundary A + boundary B)",
     "glossary_anchors": [
       "holographic-entropy",
       "assert-pure-kernel",
       "import-graph"
-    ]
+    ],
+    "try_it": "How much can one gate add? Take two entangled pairs, one on each side of a cut, and swap two halves across it. Before, the cut has entropy 0. After, it has 2 ln q. That is the maximum for one gate."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Bounded edge-gate reuse D",
       "formal_binder": "(hD : ∀ e : Edge L, (gs.map EdgeGate.edge).count e ≤ D)",
-      "what_breaks_if_dropped": "Without hD capping each lattice edge's gate multiplicity in gs.",
+      "what_breaks_if_dropped": "If one edge may be used without limit, entanglement across it can grow without limit in the bound.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -106,16 +107,17 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "vonNeumannEntropy_union_edge_circuit_le_add_boundary",
-    "informal_claim": "For any finite list of nearest-neighbor edge gates gs acting.",
+    "informal_claim": "After a circuit that uses each edge at most D times on a product state, the entropy of two regions together is at most 2 D ln q times the sum of their boundaries.",
     "key_tactic_idioms": [
       "have",
       "exact",
       "rw",
       "rcases"
     ],
-    "anti_goodhart_lesson": "Proving two-sided absolute-value bounds on signed quantities like conditional entropy.",
+    "anti_goodhart_lesson": "Bounds on signed quantities need both signs.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove Kitaev-Preskill topological entanglement entropy cancellation I_3 = -gamma."
+  "open_next_step": "Prove Kitaev-Preskill topological entanglement entropy cancellation I_3 = -gamma.",
+  "history": "Hastings proved an area law for chains with an energy gap in 2007. The bound for circuits is simpler and goes back to work by Bravyi and others."
 }

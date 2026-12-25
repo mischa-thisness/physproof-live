@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Bundles A1Rich, A2Rich, A3Rich, and EmpiricallyAnchoredInterval into IsAwareRich for a BF witness, separates it.",
-    "formal_envelope": "Combines A1Rich, A2Rich, A3Rich, and EmpiricallyAnchoredInterval inside RichAwareSystem, proving physproof_isAwareRich, declared_strictly_below_rich, and marker.",
-    "proof_engine": "Links imported rich component theorems by structural record refinement, witness-grade case."
+    "plain_thesis": "The first checklist was so weak that a do-nothing system passed. The stricter one asks a system to tell inputs apart and to classify them. The do-nothing system now fails, and that is proved.",
+    "formal_envelope": "Compares two checklists on two small examples. It is not a claim about consciousness.",
+    "proof_engine": "Unfolds the definitions and compares them."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.Awareness.thermostat_not_isAwareRich"
     ],
-    "audit_notes": "Pure-kernel (0 sorry, 0 custom axioms), zero physical dynamics; combines A1Rich, A2Rich, A3Rich."
+    "audit_notes": "Fully proved. Passing the strict list still leaves other properties open; the last theorem gives an example."
   },
   "literature": {
     "bib_keys": [
@@ -33,24 +33,24 @@
     "lineage": {
       "origin": {
         "bib_key": "Shannon1948",
-        "ref": "Discrete channel capacity and non-degenerate encoding",
-        "role": "Foundational information-theoretic distinction between constant and informative symbol maps."
+        "ref": "Background",
+        "role": "A constant signal carries no information."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "The Participatory Proof, Rich Witness Grade PP-0117 and",
-        "role": "Defines RichAwareSystem, IsAwareRich, declared_strictly_below_rich, and MarkedRichSystem underdetermination."
+        "ref": "Awareness.Rich",
+        "role": "Our own definitions."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Closes the degenerate-witness gap of Awareness.PhysProof by proving strict separation between WitnessGrade.declared.",
+    "hypothesis_delta": "Both checklists are definitions made up in this project.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Builds atop Mathlib4 Real order tactics while introducing.",
-      "physlib_physlean": "Orthogonal to PhysLean gauge/QFT modules; focuses on operational.",
-      "coq_rocq": "No graded witness-separation hierarchy over operational physical-information predicates.",
-      "isabelle_afp": "Isabelle AFP contains Gödel/Turing metatheory and interval arithmetic.",
-      "other_lean": "No external Lean 4 repository formalizes witness-grade anti-Goodhart."
+      "mathlib4": "Mathlib supplies the general background, not these checklists.",
+      "physlib_physlean": "No PhysLean formalization of these checklists is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of these checklists is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of these checklists is recorded here.",
+      "other_lean": "No other Lean formalization of these checklists is recorded here."
     }
   },
   "empirical": {
@@ -61,9 +61,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "E0 mathematical synthesis of rich operational predicates over executable BF bytecode.",
+      "validity_envelope": "Two toy systems and two checklists.",
       "where_idealization_breaks": [
-        "Interval constants in RichBenchmark are static literature values rather."
+        "It says nothing about consciousness, in machines or in people."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,20 +77,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Contrasts a Bool flip system with constant empty output against a static record pairing fuel-bounded.",
-    "paper_vs_kernel_trap": "IsAwareRich has zero spacetime dynamics (bfSubstrate.evolution = id), thermostatSystem fails solely via constant f = [].",
-    "key_equation_ascii": "IsAware(thermostatSystem, 0.03) /\\ (forall R, R.base = thermostatSystem -> ~IsAwareRi)",
+    "physical_picture": "The first checklist was so weak that a thermostat with no output could pass. The strict one, `IsAwareRich`, asks a system to tell inputs apart and really classify them. Now the thermostat fails, and a small program that reads energy gaps passes.",
+    "paper_vs_kernel_trap": "A strict list is still only a list. `isAwareRich_underdetermines` shows two systems that both pass and differ in a property the list does not mention.",
+    "key_equation_ascii": "strict list => simple list,   but not the other way round",
     "glossary_anchors": [
       "assert-pure-kernel",
       "probe-degenerate",
       "landauer-principle"
-    ]
+    ],
+    "try_it": "Give both systems two different inputs. The thermostat answers both with silence, so it loses the first box. The gap program answers 1 to a list with a gap and 0 to a list without one. That difference is the whole point."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Rich non-degeneracy and behavioral classifier obligatio",
       "formal_binder": "h : IsAwareRich R (vs PhysicalAwareSystem.IsAware therm)",
-      "what_breaks_if_dropped": "Weakening WitnessGrade.rich to declared drops NonDegenerate in A1Rich, letting constant-f thermostatSystem pass.",
+      "what_breaks_if_dropped": "Drop the demand to tell inputs apart, and the thermostat passes again.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Awareness.declared_strictly_below_rich",
       "witness_module": "PhysProof.Foundations.Awareness.Rich"
@@ -108,14 +109,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Awareness.physproof_isAwareRich",
-    "informal_claim": "physproofRichSystem satisfies IsAwareRich, constant-f thermostatSystem fails it, and uncoupled MarkedRichSystem admits any Bool.",
+    "informal_claim": "One small program passes the strict checklist. Every system built on the thermostat fails it.",
     "key_tactic_idioms": [
       "refine",
       "intro",
       "rw",
       "exact"
     ],
-    "anti_goodhart_lesson": "Separating WitnessGrade.declared from WitnessGrade.rich via thermostat_not_isAwareRich proves that passing a weak.",
+    "anti_goodhart_lesson": "Test a checklist with something that should fail.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -130,5 +131,6 @@
       }
     ]
   },
-  "open_next_step": "Connect RichBenchmark static intervals to live E4/E3.5 raw-data discharge certificates."
+  "open_next_step": "Add a demand to the list and test it the same way.",
+  "history": "Goodhart's law, from 1975, warns that measures used as targets go bad. This page is a small worked example."
 }

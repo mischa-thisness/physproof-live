@@ -86,7 +86,8 @@
       "pi-normality",
       "computability-bb-ck",
       "omega"
-    ]
+    ],
+    "try_it": "For b = 2 and c = 3 the number is 1/24 + 1/4608 + ... = 0.0418836808... Count its binary digits: zeros and ones, then pairs, then triples. All head for equal shares, and yet you can compute any digit you like."
   },
   "counterfactuals": [
     {
@@ -139,5 +140,6 @@
       }
     ]
   },
-  "open_next_step": "Bound the discrepancy of the digits."
+  "open_next_step": "Bound the discrepancy of the digits.",
+  "history": "Borel proved in 1909 that almost all numbers are normal, without naming one. Champernowne gave 0.123456789101112... in 1933, and Stoneham his constants in 1973."
 }

@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Certifies a pure-CIC_0 4D Stormer-Verlet contraction partition with zero axioms.",
-    "formal_envelope": "Replays Q20/Q4.11 4-state bounds over a 4->8->1 controller.",
-    "proof_engine": "Subtree congruence composition (stats_split_congr, geom_split_congr) and structural rfl."
+    "plain_thesis": "Replays, in whole numbers, key steps of a certificate that a small network brakes a system that would otherwise swing for ever.",
+    "formal_envelope": "Four state variables and 763 boxes that cover the region. Three representative boxes are checked in the headline.",
+    "proof_engine": "Lean's kernel evaluates the arithmetic."
   },
   "epistemic_audit": {
     "headline_scope_grade": "special_case",
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.NeuralControl.KernelReplay.Symplectic4DCert.symplectic_tightest_leaf_ok"
     ],
-    "audit_notes": "Stratum-0 Pure-CIC_0 replay certificate (#111 Wasm closure symplectic4d_crown_e4, 0 axioms)."
+    "audit_notes": "Uses no axioms. Altered controllers are rejected."
   },
   "literature": {
     "bib_keys": [
@@ -33,24 +33,24 @@
     "lineage": {
       "origin": {
         "bib_key": "Yoshida1990",
-        "ref": "Symplectic leapfrog / kick-drift-kick integrator struct",
-        "role": "Volume-preserving Hamiltonian time-stepping baseline before active damping control"
+        "ref": "Stormer-Verlet step",
+        "role": "Background for the passive motion."
       },
       "direct_formalized_source": {
         "bib_key": "Chiu2025SDPCrown",
-        "ref": "Q4.11 oblique-parallelotope CROWN contraction over 4D K",
-        "role": "Exact integer branch-and-bound Lyapunov decrease verification"
+        "ref": "Background",
+        "role": "Bounds for neural networks."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Verifies quantized neural damping on 4D Stormer-Verlet dynamics.",
+    "hypothesis_delta": "Four state variables and whole-number weights.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Zero Mathlib dependencies (ZeroAxiomKit only).",
-      "physlib_physlean": "Complements classical mechanics formalizations with.",
-      "coq_rocq": "Eliminates external linear-programming certificate oracles.",
-      "isabelle_afp": "Provides pure structural reduction over.",
-      "other_lean": "Pairs PhysProof's continuum Stormer-Verlet symplectic."
+      "mathlib4": "Mathlib supplies the general background, not this certificate.",
+      "physlib_physlean": "No PhysLean formalization of this certificate is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this certificate is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this certificate is recorded here.",
+      "other_lean": "No other Lean formalization of this certificate is recorded here."
     }
   },
   "empirical": {
@@ -61,9 +61,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Holds across all models satisfying the explicit Lean.",
+      "validity_envelope": "Whole-number model of two coupled motions.",
       "where_idealization_breaks": [
-        "Fails outside the formalized domain and regularity."
+        "Says nothing by itself about real numbers."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,19 +77,20 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Quantized neural damping contracts a four-state symplecticVerletStepAff oscillator with rhoQ20 = 31/32.",
-    "paper_vs_kernel_trap": "Passive Verlet stays neutral at factor 1, so Symplectic4DCert checks aff4QuadDiffUpper and rejects u = 0.",
-    "key_equation_ascii": "32 * rhoQ20 = 31 * qScale  &  symplecticCertTree.stats = <763, 758, 4, 1, 16>",
+    "physical_picture": "Verlet keeps energy, which is perfect for planets and useless if you want something to stop. Here a small network adds just enough braking, and the check is that a step shrinks the state's Lyapunov function by at least 1/32.",
+    "paper_vs_kernel_trap": "Without control the symplectic step neither grows nor shrinks, so the check must fail, and `symplectic_passive_u0_rejected` proves that it does. That all 763 boxes pass is not part of the headline.",
+    "key_equation_ascii": "V(next) <= (31/32) V(now)   on the checked boxes",
     "glossary_anchors": [
       "lyapunov-crown",
       "assert-pure-kernel"
-    ]
+    ],
+    "try_it": "Compare factor 1 with factor 31/32. After 100 steps the first is still 1. The second is 0.042."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Active quantized damping feedback (u != 0)",
       "formal_binder": "symplecticSpec (vs symplecticPassiveSpec)",
-      "what_breaks_if_dropped": "Setting control action to zero restores conservative symplectic drift.",
+      "what_breaks_if_dropped": "With no control the motion keeps its areas and does not shrink.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.NeuralControl.KernelReplay.Symplectic4DCert.symplectic_passive_u0_rejected",
       "witness_module": "PhysProof.Targets.NeuralControl.KernelReplay.Symplectic4DCert"
@@ -107,15 +108,16 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.NeuralControl.KernelReplay.Symplectic4DCert.symplectic4d_crown_e4_certificate",
-    "informal_claim": "In pure CIC_0 with zero axioms, symplecticSpec satisfies 4x4 SPD.",
+    "informal_claim": "The stored data pass their checks, the boxes cover the region, and three altered controllers fail.",
     "key_tactic_idioms": [
       "stats_split_congr and ge",
       "ZeroAxiomKit structural ",
       "Bool.noConfusion tamper "
     ],
-    "anti_goodhart_lesson": "Passive u = 0 and 1-LSB tamper checks verify active feedback drives contraction.",
+    "anti_goodhart_lesson": "With the control switched off the check fails, so the braking comes from the network.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Bridge Symplectic4DCert to PhysProof.Physics.Classical.Symplectic.Integrators real-valued Stormer-Verlet trajectories."
+  "open_next_step": "Link the certificate to the theorems on real numbers.",
+  "history": "The passive step is the Stormer-Verlet method; the braking network is our own example."
 }

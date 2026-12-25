@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Principal-bundle gauge groups, division necessity, and 3D S^3 Singer-Gribov obstruction (PP-0256).",
-    "formal_envelope": "GaugeTransformation Group, cexBundle, and gribov_no_global_gauge via pi_3(SU(2))~=Z with C^0 controls.",
-    "proof_engine": "Torsor division continuity and TauCeti.SU2 homotopy obstruction."
+    "plain_thesis": "There is no continuous way to pick one representative from every family of equivalent SU(2) gauge fields on compactified three-dimensional space.",
+    "formal_envelope": "Holds for every connected topology on the fields at least as fine as uniform closeness.",
+    "proof_engine": "A continuous choice would undo a map from the 3-sphere to SU(2) that wraps once."
   },
   "epistemic_audit": {
     "headline_scope_grade": "special_case",
@@ -25,29 +25,29 @@
       "PhysProof.gribov_connectedness_is_necessary",
       "PhysProof.gribov_c0_upper_bound_is_necessary"
     ],
-    "audit_notes": "Pure kernel (0 sorry, 0 axioms); PP-0256 retires gribov_no_global_gauge_axiom."
+    "audit_notes": "Fully proved. An earlier version assumed the result as an axiom."
   },
   "literature": {
     "bib_keys": [
-      "KobayashiNomizu1963",
-      "Singer1978",
       "Gribov1978",
+      "Singer1978",
+      "KobayashiNomizu1963",
       "DeepMindFormalPapers2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "KobayashiNomizu1963",
-        "ref": "Ch. II",
-        "role": "Principal-bundle gauge maps"
+        "bib_key": "Singer1978",
+        "ref": "CMP 60, 7 (1978)",
+        "role": "Proves that no continuous gauge choice exists."
       },
       "direct_formalized_source": {
         "bib_key": "DeepMindFormalPapers2026",
         "ref": "GaugePiThree",
-        "role": "Adjoint forms and gauge action"
+        "role": "Supplies the wrapping number of maps to SU(2)."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Requires HasContinuousDivision (cexBundle) and C^0 topology upper bound.",
+    "hypothesis_delta": "Treats three dimensions and the group SU(2).",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "FiberBundle.",
@@ -81,13 +81,14 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Boundary-trivial SU(2) gauge maps on D^3 descend to S^3 -> SU(2); nontrivial pi_3(SU(2))=Z blocks any continuous global slice.",
-    "paper_vs_kernel_trap": "Both HasContinuousDivision (cexBundle) and the C^0 topology bound are proved strictly necessary as kernel theorems.",
+    "physical_picture": "To calculate with a gauge field you pick one description out of many equivalent ones. Gribov found that the usual rule picks some fields twice, and Singer showed that no continuous rule can work, for the same kind of reason that you cannot comb a hairy ball flat.",
+    "paper_vs_kernel_trap": "The topology matters: with the discrete topology, in which every rule counts as continuous, a choice exists. `GribovAdmissibleTopology` rules that out. A second control, `cexBundle`, shows that continuous division in a bundle must be required.",
     "key_equation_ascii": "pi_3(SU(2)) ~= Z => no global slice",
     "glossary_anchors": [
       "assert-pure-kernel",
       "gate0-anti-goodhart"
-    ]
+    ],
+    "try_it": "The numbers behind it: SU(2) is a 3-sphere, and a map from the 3-sphere to itself can wrap 0, 1, 2 or more times. No smooth change turns wrapping 1 into wrapping 0."
   },
   "counterfactuals": [
     {
@@ -111,13 +112,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.gribov_no_global_gauge",
-    "informal_claim": "No continuous global Coulomb slice exists on compactified 3D SU(2) connections.",
+    "informal_claim": "No continuous global gauge slice exists for SU(2) gauge fields on compactified three-dimensional space.",
     "key_tactic_idioms": [
       "apply"
     ],
-    "anti_goodhart_lesson": "Prove necessity of both division continuity and C^0 bounds.",
+    "anti_goodhart_lesson": "Prove that each condition is needed, or a reader cannot tell whether it hides the difficulty.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend to 4D S^4 Sobolev slices."
+  "open_next_step": "Extend the result to the 4-sphere.",
+  "history": "Gribov found the ambiguity in 1978, and Singer explained it the same year."
 }

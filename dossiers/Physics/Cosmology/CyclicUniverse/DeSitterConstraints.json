@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "b5a0f479228904c42e2117d4d92b8963bbe5bf3a298e2b93b4764fc96703fb73",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "1bbbccd2651f468d8b157b7ca7fbc59ceb50ab3770a6684ddb418a3c9d8e8458"
+    "empirical_links_sha256": "135792869d78d7ea7a4a8946a99cc2b8191d7891c3084daefb713621313d96e0"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -52,73 +52,12 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Dimensionless de Sitter horizon entropy.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.CosmologyGravity.CyclicUniverseTest",
-        "validation_theorem": "PhysProof.cyclic_s1011_lambda_temp_matches_derived",
-        "theory_decl": "PhysProof.CyclicUniverse.dS_entropy",
-        "measurement_decl": "PhysProof.observable_universe_entropy_log10",
-        "citation_key": "doi:10.1088/0004-637x/710/2/1825"
-      },
-      {
-        "validation_module": "PhysProof.Validation.CosmologyGravity.CyclicUniverseTest",
-        "validation_theorem": "PhysProof.cyclic_s1011_lambda_temp_matches_derived",
-        "theory_decl": "PhysProof.CyclicUniverse.dS_entropy",
-        "measurement_decl": "PhysProof.de_sitter_entropy_log10",
-        "citation_key": "doi:10.1051/0004-6361/201833910"
-      },
-      {
-        "validation_module": "PhysProof.Validation.CosmologyGravity.CyclicUniverseTest",
-        "validation_theorem": "PhysProof.cyclic_s1007_friedmann_lambda_hubble_closure_and_log_span_difference_matches_derived",
-        "theory_decl": "PhysProof.CyclicUniverse.dS_entropy",
-        "measurement_decl": "PhysProof.de_sitter_temperature_log10_eV",
-        "citation_key": "doi:10.1103/physrevd.15.2738"
-      },
-      {
-        "validation_module": "PhysProof.Validation.CosmologyGravity.CyclicUniverseTest",
-        "validation_theorem": "PhysProof.cyclic_s1007_friedmann_lambda_hubble_closure_and_log_span_difference_matches_derived",
-        "theory_decl": "PhysProof.CyclicUniverse.dS_entropy",
-        "measurement_decl": "PhysProof.de_sitter_entropy_log10",
-        "citation_key": "doi:10.1051/0004-6361/201833910"
-      },
-      {
-        "validation_module": "PhysProof.Validation.CosmologyGravity.CyclicUniverseTest",
-        "validation_theorem": "PhysProof.cyclic_s1007_friedmann_lambda_hubble_closure_and_log_span_difference_matches_derived",
-        "theory_decl": "PhysProof.CyclicUniverse.dS_entropy",
-        "measurement_decl": "PhysProof.observable_universe_entropy_log10",
-        "citation_key": "doi:10.1088/0004-637x/710/2/1825"
-      },
-      {
-        "validation_module": "PhysProof.Validation.CosmologyGravity.CyclicUniverseTest",
-        "validation_theorem": "PhysProof.cyclic_w5_entropy_hierarchy_gap_matches_derived",
-        "theory_decl": "PhysProof.CyclicUniverse.dS_entropy",
-        "measurement_decl": "PhysProof.observable_universe_entropy_log10",
-        "citation_key": "doi:10.1088/0004-637x/710/2/1825"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
-    "benchmarks": [
-      {
-        "experiment": "Observable-universe entropy (log10 S/k_B)",
-        "bib_key": "EganLineweaver2010",
-        "citation_key": "doi:10.1088/0004-637x/710/2/1825",
-        "year": 2010,
-        "method_apparatus": "Egan & Lineweaver, ApJ 710, 1825 (2010)",
-        "measured_value": "104",
-        "error_budget": {
-          "stat_1sigma": "combined_only (1)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
-        },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
-        "falsifies_rivals": [],
-        "indirect_downstream": false,
-        "in_physproof_omnibus": true
-      }
-    ],
+    "benchmarks": [],
     "regime_and_breakdown": {
       "validity_envelope": "Semiclassical 4D asymptotically de Sitter static.",
       "where_idealization_breaks": [
@@ -161,18 +100,7 @@
     "primary_pillar": "gravity-holography",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "S_dS / k_B: dimensionless (1); S_dS: J K^-1",
-    "codata_or_pdg_anchor": "CODATA 2022 G = 6.67430(15)e-11 m^3 kg^-1",
-    "characteristic_lab_scale": "Hubble horizon R_H = c / H ~ 1.3e26 m, T_dS",
-    "breakdown_scale": "Planck length l_P = sqrt(hbar G / c^3) ~",
-    "falsification_protocol": {
-      "observable_inequality": "log10(S_obs / k_B) <= log10(3 * pi * c^5)",
-      "apparatus_class": "CMB and BAO precision cosmology surveys",
-      "refuting_outcome": "Causal-patch entropy census exceeding S_dS.",
-      "executable_check_ref": "PhysProof.cyclic_s1011_lambda_temp_matches_derived"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.CyclicUniverse.dimension_determined_by_Lambda",
