@@ -54,9 +54,9 @@
     }
   },
   "empirical": {
-    "tier": "E4",
-    "modality": "direct_experiment",
-    "observable": "Heralded CHSH trial counts, convex.",
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
     "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
@@ -102,18 +102,7 @@
     "primary_pillar": "empirical-epistemic",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "1 (dimensionless CHSH trial count)",
-    "codata_or_pdg_anchor": "CODATA 2022 exact speed of light c.",
-    "characteristic_lab_scale": "30 m cryogenic-waveguide to 1.3 km",
-    "breakdown_scale": "Sub-light-cone trial duration delta",
-    "falsification_protocol": {
-      "observable_inequality": "W_N >= 1 / alpha across all",
-      "apparatus_class": "Spacelike-separated two-station CHSH",
-      "refuting_outcome": "Certifying W_N >= 1/alpha",
-      "executable_check_ref": null
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Validation.RawData.RawDataDischarge.lhvMixture_ville_bound",

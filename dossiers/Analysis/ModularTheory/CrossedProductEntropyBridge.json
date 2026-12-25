@@ -12,43 +12,45 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves the CLPW generalized entropy deficit between Gibbs and finite-dimensional states.",
-    "formal_envelope": "Finite-dimensional density matrices, Hermitian Hamiltonians, real inverse temperature.",
-    "proof_engine": "Combines `QuantumLandauerErasure.gibbs_log_flux`, `SpectrumBroadcastQuantumCriterion.relative_inner_nonneg` / `relative_inner_eq_zero_iff`, trace normalization `ρ.tr."
+    "plain_thesis": "Among all states of a finite quantum system at fixed temperature, exactly one strikes the best balance of entropy and energy: the thermal state.",
+    "formal_envelope": "The headline shows it for one qubit: the even mixture scores strictly less than the thermal state.",
+    "proof_engine": "The deficit is a relative entropy, which is never negative."
   },
   "epistemic_audit": {
     "headline_scope_grade": "special_case",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Clean-room CC0-1.0 finite-dimensional tracial generalized-entropy bridge (5 assert_pure_kernel theorems, 0)."
+    "audit_notes": "Finite-dimensional. The crossed products of Witten and of Chandrasekaran and co-authors are the motivation and are not constructed."
   },
   "literature": {
     "bib_keys": [
       "BratteliRobinson1987",
-      "ReebWolf2014"
+      "ReebWolf2014",
+      "Witten2022CrossedProduct",
+      "Chandrasekaran2023DeSitter"
     ],
     "lineage": {
       "origin": {
         "bib_key": "BratteliRobinson1987",
-        "ref": "Operator Algebras and Quantum Statistical Mechanics 2",
-        "role": "Gibbs/KMS state uniquely minimizes free energy F(rho) = beta <H>_rho - S_vN(rho)"
+        "ref": "Volume 2",
+        "role": "Shows that thermal states minimize the free energy."
       },
       "direct_formalized_source": {
         "bib_key": "ReebWolf2014",
-        "ref": "New J. Phys. 16, 103011 & Witten / CLPW JHEP 02 (2023) ",
-        "role": "Exact relative-entropy deficit S_gen(sigma_beta) - S_gen(rho) = Tr(rho (log rho - log))."
+        "ref": "New J. Phys. 16, 103011 (2014)",
+        "role": "States the deficit as a relative entropy."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Proves relative-entropy deficit, Gibbs uniqueness, and additive shift invariance.",
+    "hypothesis_delta": "Finite systems in place of infinite operator algebras.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Builds on Mathlib4 Hermitian matrix.",
-      "physlib_physlean": "PhysLean contains no von Neumann.",
-      "coq_rocq": "No quantum relative-entropy Gibbs variational.",
-      "isabelle_afp": "Isabelle/AFP formalizes finite-dimensional von Neumann.",
-      "other_lean": "Connects PhysProof's `QuantumLandauerErasure` and `QuantumDarwinism`."
+      "mathlib4": "Mathlib supplies the general background, not this bridge.",
+      "physlib_physlean": "PhysLean treats thermal ensembles; compare its free-energy results.",
+      "coq_rocq": "No Rocq/Coq formalization of this bridge is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this bridge is recorded here.",
+      "other_lean": "No other Lean formalization of this bridge is recorded here."
     }
   },
   "empirical": {
@@ -59,9 +61,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Holds across all models satisfying the explicit Lean.",
+      "validity_envelope": "Finite quantum systems at fixed temperature.",
       "where_idealization_breaks": [
-        "Fails outside the formalized domain and regularity."
+        "Infinite systems need operator algebras, which are not treated here."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,18 +77,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "`generalizedEntropy` trades entropy against expected energy with unique Gibbs maximum.",
-    "paper_vs_kernel_trap": "Constant Hamiltonian shifts cancel in `crossed_product_trace_shift_invariance` via unit trace.",
-    "key_equation_ascii": "S_gen(sigma_beta) - S_gen(rho) = <rho, log rho - log sigma_beta> >= 0   (== 0 <-> rho)",
+    "physical_picture": "Nature at fixed temperature balances two wishes, low energy and high disorder. Exactly one state strikes the best balance, the thermal or Gibbs state. The file proves this for finite systems and phrases it the way recent work on black-hole entropy does.",
+    "paper_vs_kernel_trap": "The name suggests black holes and infinite algebras, but `generalizedEntropy` is entropy minus beta times energy for matrices. The theorem is the Gibbs variational principle.",
+    "key_equation_ascii": "S(rho) - beta <H>_rho  <=  ln Z,   equality only for the thermal state",
     "glossary_anchors": [
       "assert-pure-kernel"
-    ]
+    ],
+    "try_it": "Take two levels with energies 0 and 1 at beta = 1. The thermal state scores ln(1 + 1/e) = 0.313, the even mixture ln 2 - 0.5 = 0.193 and the ground state 0."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Thermal Gibbs alignment rho = gibbsState beta H vs maxi",
       "formal_binder": "(generalizedEntropy β H ρ = generalizedEntropy β H σ ↔)",
-      "what_breaks_if_dropped": "Replacing `gibbsState 1 qubitHamiltonian` with `MState.uniform` (which maximizes bare).",
+      "what_breaks_if_dropped": "The even mixture maximizes entropy alone, but not entropy balanced against energy.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -104,16 +107,17 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Analysis.ModularTheory.CrossedProductEntropyBridge.non_modular_uniform_qubit_strict_generalized_entropy_drop",
-    "informal_claim": "Shows Gibbs states maximize generalized entropy over finite-dimensional density matrices.",
+    "informal_claim": "For the qubit Hamiltonian at beta = 1, the even mixture has strictly smaller generalized entropy than the thermal state.",
     "key_tactic_idioms": [
       "have",
       "rw",
       "intro",
       "ring"
     ],
-    "anti_goodhart_lesson": "State every physical domain hypothesis explicitly; never weaken.",
+    "anti_goodhart_lesson": "A name from a famous paper is not its theorem. Read the definition.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend CrossedProductEntropyBridge bridges toward downstream empirical and TauCeti."
+  "open_next_step": "Treat an infinite system.",
+  "history": "Gibbs stated the principle in 1902. Witten and others used its generalization for gravity in 2022."
 }

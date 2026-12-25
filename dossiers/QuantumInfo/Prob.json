@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "1c9397ccda965d753851c132bec3cce30b20ff1ceac2cd75cf843827a08e63cb",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-    "empirical_links_sha256": "566b37464e225663942c00a6373191d408cad0d90cb8c9afc8e5d0e772e42a62"
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -52,73 +52,12 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Multi-copy binomial dominance, total-variation.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
-        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_w6_wrong_basis_diagonal_probabilities_matches_derived",
-        "theory_decl": "ProbDistribution.normalized",
-        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
-        "citation_key": "doi:10.1103/physrevlett.56.792"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
-        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_w3_five_copy_likelihood_ratio_and_error_sum_matches_derived",
-        "theory_decl": "Prob",
-        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
-        "citation_key": "doi:10.1103/physrevlett.56.792"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
-        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_s992_recordZ_parity_erasure_and_marginal_conservation_matches_derived",
-        "theory_decl": "ProbDistribution.instFunLikeElemRealProb",
-        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
-        "citation_key": "doi:10.1103/physrevlett.56.792"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
-        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_s1000_paired_total_variation_and_single_copy_odds_ratio_matches_derived",
-        "theory_decl": "ProbDistribution.instFunLikeElemRealProb",
-        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
-        "citation_key": "doi:10.1103/physrevlett.56.792"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
-        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_s1012_recZ_cub_matches_derived",
-        "theory_decl": "ProbDistribution.instFunLikeElemRealProb",
-        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
-        "citation_key": "doi:10.1103/physrevlett.56.792"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
-        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_s996_five_copy_youden_index_enclosure_and_recordZ_collision_matches_derived",
-        "theory_decl": "ProbDistribution.instFunLikeElemRealProb",
-        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
-        "citation_key": "doi:10.1103/physrevlett.56.792"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
-    "benchmarks": [
-      {
-        "experiment": "Photonic quantum Darwinism branching state, setting θ→B",
-        "bib_key": "Chen2019",
-        "citation_key": "doi:10.1016/j.scib.2019.03.032",
-        "year": 2019,
-        "method_apparatus": "Chen et al., Science Bulletin 64, 580-585 (2019)",
-        "measured_value": "703/1000",
-        "error_budget": {
-          "stat_1sigma": "combined_only (1/250)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
-        },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
-        "falsifies_rivals": [],
-        "indirect_downstream": false,
-        "in_physproof_omnibus": true
-      }
-    ],
+    "benchmarks": [],
     "regime_and_breakdown": {
       "validity_envelope": "Independent identically distributed finite-alphabet.",
       "where_idealization_breaks": [
@@ -161,18 +100,7 @@
     "primary_pillar": "quantum-info",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "1 (dimensionless probability in [0, 1])",
-    "codata_or_pdg_anchor": "CODATA 2022 exact Boltzmann constant k_B.",
-    "characteristic_lab_scale": "Repeated single-photon witness trials.",
-    "breakdown_scale": "Sub-k_B T ln 2 coherent or non-equilibrium",
-    "falsification_protocol": {
-      "observable_inequality": "0 <= H_s(p_hat) <= ln(|Omega|) and multi-copy",
-      "apparatus_class": "Calibrated finite-alphabet photon coincidence",
-      "refuting_outcome": "Empirical multi-copy discrimination error",
-      "executable_check_ref": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_w6_wrong_basis_diagonal_probabilities_matches_derived"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "Hₛ_le_log_card",

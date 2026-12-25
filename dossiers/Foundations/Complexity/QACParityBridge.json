@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Re-exports the unconditional quantum circuit-complexity lower bound separating n-bit parity from constant-depth QAC circuits with polynomial ancillas, bridging.",
+    "plain_thesis": "No quantum circuit of fixed depth with polynomially many qubits can compute the parity of n bits, even with gates of unbounded width.",
     "formal_envelope": "Re-exports OAI.QAC.parity_lower_bound as a zero-binder pure-kernel theorem under assert_no_sorry and assert_pure_kernel.",
     "proof_engine": "Direct kernel term projection from vendored OAI.QAC combined with build-gated pure-kernel axiom verification."
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Thin pure-kernel bridge (scope=whole, 0 custom axioms, 0 sorrys) aliasing third-party openai/math OAI.QAC.parity_lower_bound; all QAC circuit."
+    "audit_notes": "Covers circuits of one-qubit gates and Toffoli gates of any width, polynomially many qubits, and success probability above 1/2 by any fixed margin."
   },
   "literature": {
     "bib_keys": [
@@ -33,7 +33,7 @@
       "origin": {
         "bib_key": "Wheeler1990",
         "ref": "Information, Physics, Quantum foundations",
-        "role": "Foundational link between discrete binary parity information and physical quantum dynamics"
+        "role": "Background only. The question comes from circuit complexity."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
@@ -76,14 +76,15 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Even when a quantum processor applies unbounded-fan-in multi-qubit controlled-Z gates in constant depth alongside polynomially many clean ancilla.",
+    "physical_picture": "Is a long row of switches set to an odd or an even number of 'on'? Ordinary shallow circuits cannot tell parity, a classic result of the 1980s. Whether shallow quantum circuits could was open for over twenty years. The theorem says they cannot either.",
     "paper_vs_kernel_trap": "This file is a thin namespace bridge whose theorem body forwards directly to vendored OAI.QAC.ParityStatement.",
     "key_equation_ascii": "forall fixed depth d, poly(n) ancillas => QAC_d cannot compute Parity_n",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",
       "pp-pillars"
-    ]
+    ],
+    "try_it": "For 1,024 bits a tree of two-bit gates needs 10 layers, and doubling the input adds one more. The theorem says that no fixed number of layers works for all lengths."
   },
   "counterfactuals": [
     {
@@ -112,7 +113,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Foundations.Complexity.QACParity.qac_parity_lower_bound",
-    "informal_claim": "Re-exports the upstream OAI.QAC theorem establishing that constant-depth quantum circuits with single-qubit unitaries, unbounded-fan-in CZ gates.",
+    "informal_claim": "No quantum circuit of fixed depth with polynomially many qubits can compute the parity of n bits, even with gates of unbounded width.",
     "key_tactic_idioms": [
       "exact upstream term forw",
       "assert_pure_kernel axiom"
@@ -132,5 +133,7 @@
       }
     ]
   },
-  "open_next_step": "Unpack OAI.QAC.ParityStatement into native PhysProof quantum circuit types so QAC0 gate semantics interoperate directly."
+  "open_next_step": "Unpack OAI.QAC.ParityStatement into native PhysProof quantum circuit types so QAC0 gate semantics interoperate directly.",
+  "history": "Furst, Saxe and Sipser proved the classical result in 1984. Moore asked the quantum question in 1999.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
 }

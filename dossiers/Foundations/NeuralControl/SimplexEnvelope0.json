@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves a zero-axiom Q20 Picard-Taylor inter-sample ODE envelope and two-regime Simplex target-ball safety switch.",
-    "formal_envelope": "Covers ceiling-rounded epsOdeMargin bounds, single-step Simplex contraction, target-ball invariance, and 6D quadrotor / 4D acrobot witnesses.",
-    "proof_engine": "Pure CIC_0 induction over Int and Nat using only ZeroAxiomKit (0 axioms, 0 Quot, 0 Mathlib)."
+    "plain_thesis": "A proven simple controller can watch a clever unproven one and take over in time. This works out how much margin that needs, including between two clock ticks.",
+    "formal_envelope": "Whole-number arithmetic with safe rounding, and examples for a drone and a swinging arm.",
+    "proof_engine": "Bounds the motion between ticks and adds the bound to the safety test."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
@@ -33,8 +33,8 @@
     "lineage": {
       "origin": {
         "bib_key": "PhysProof2026",
-        "ref": "PP-0260 SimplexEnvelope0",
-        "role": "Primary Q20 Picard-Taylor and Simplex formalization"
+        "ref": "PP-0260",
+        "role": "Our own proof. The Simplex scheme is due to Sha and is named in the history."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
@@ -43,14 +43,14 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Formulates inter-sample ODE drift and Lyapunov contraction over exact Q20 integers with a target-ball trap.",
+    "hypothesis_delta": "Whole numbers with 20 bits after the point, and given bounds on speed and curvature.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Not imported; stays inside pure CIC_0.",
-      "physlib_physlean": "No Simplex ODE envelope.",
-      "coq_rocq": "Uses classical reals, not zero-axiom Q20 Simplex.",
-      "isabelle_afp": "Outside zero-axiom CIC_0 checkers.",
-      "other_lean": "Pairs AlphaCrownBridge with SOC-015 nanoda_lib cert."
+      "mathlib4": "Mathlib supplies the general background, not this margin for the time between ticks.",
+      "physlib_physlean": "No PhysLean formalization of this margin for the time between ticks is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this margin for the time between ticks is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this margin for the time between ticks is recorded here.",
+      "other_lean": "No other Lean formalization of this margin for the time between ticks is recorded here."
     }
   },
   "empirical": {
@@ -63,7 +63,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Zero-order-hold plants satisfying OdeTubeParams0 Q20 Lipschitz margins.",
       "where_idealization_breaks": [
-        "Does not prove real continuous ODE existence or unmodeled saturation."
+        "That the bounds on speed and curvature fit a real machine is an assumption."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,21 +77,22 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Between ticks, a plant can bow outward even when endpoints look safe. SimplexEnvelope0 bounds inter-sample drift via epsOdeMargin and falls back when violated.",
-    "paper_vs_kernel_trap": "Constant infinite-horizon decay V(k+1) <= V(k) - rho contradicts V(k) >= 0; splitting into outer decay and target ball vTarget avoids vacuity.",
+    "physical_picture": "Let a clever but unproven controller fly, with a simple proven one watching. If the clever one steps out of line, the simple one takes over in time. This works out how much margin that takes, including what happens between two clock ticks. The scheme is called Simplex.",
+    "paper_vs_kernel_trap": "Requiring that the energy-like function falls for ever is impossible, since it cannot go below zero. So the rule has two parts: fall when outside the target, and stay trapped inside it. `epsOdeMargin` is the allowance for the time between ticks.",
     "key_equation_ascii": "deltaV(u_nn) + epsOdeMargin(p) <= -rho => V_inter(t) <= vMax",
     "glossary_anchors": [
       "cic0",
       "lyapunov-crown",
       "physproof-soc",
       "nanoda-lib"
-    ]
+    ],
+    "try_it": "Safe at both ticks is not enough. The curve 1 + 4 t (1 - t) equals 1 at t = 0 and at t = 1, but reaches 2 in between. If the limit is 1.5, a margin of 1 is needed."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Inter-sample margin in admission guard",
       "formal_binder": "(simplexAdmitNn intersampleBorderDeltaV (epsOdeMargin quadrotor6dParams) rho = false)",
-      "what_breaks_if_dropped": "Dropping epsOdeMargin admits border proposals whose endpoints look safe while inter-sample drift exits the safe set.",
+      "what_breaks_if_dropped": "Without the margin a proposal is accepted whose end points look safe while the path between them leaves the safe set.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Foundations.NeuralControl.SimplexEnvelope0.quadrotor6d_and_acrobot4d_simplex_controls",
       "witness_module": "PhysProof.Foundations.NeuralControl.SimplexEnvelope0"
@@ -114,14 +115,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Foundations.NeuralControl.SimplexEnvelope0.simplex_envelope0_headline_bundle",
-    "informal_claim": "Ceiling-rounded Q20 Picard-Taylor margins guarantee two-regime Simplex safety with zero axioms and 6D witnesses.",
+    "informal_claim": "If the margin for the motion between ticks is included in the test, the switched system stays below its limit and is trapped near the target.",
     "key_tactic_idioms": [
       "cases",
       "induction",
       "exact",
       "rfl"
     ],
-    "anti_goodhart_lesson": "Couple uNn and uFb via deltaV and witness V >= 0 so infinite-horizon decay cannot collapse vacuously.",
+    "anti_goodhart_lesson": "A rule that no real system can satisfy would make the theorem empty.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -138,5 +139,6 @@
       }
     ]
   },
-  "open_next_step": "Bridge Q20 Picard-Taylor bounds to real continuous ODE trajectories in Mathlib."
+  "open_next_step": "Connect the bounds with real differential equations.",
+  "history": "Sha described the Simplex architecture in 2001."
 }

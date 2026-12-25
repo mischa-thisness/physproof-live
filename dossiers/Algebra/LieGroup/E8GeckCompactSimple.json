@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Certifies the identity component of the compact E8 automorphism group as a centerless compact.",
-    "formal_envelope": "Proves the Banach no-small-subgroups property, instantiates CompactSimpleLieGroup with abstract normal-subgroup simplicity.",
-    "proof_engine": "Combines faithful real Banach-algebra operator embedding for no-small-subgroups with centerless."
+    "plain_thesis": "The compact group E8, built here as the symmetries of its own Lie algebra, is simple: it has no proper nontrivial closed connected normal part.",
+    "formal_envelope": "Covers the connected component of the identity. Its centre is proved to be trivial.",
+    "proof_engine": "Represents the group faithfully by real matrices, which rules out arbitrarily small subgroups."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -24,35 +24,36 @@
       "PhysProof.E8GeckCompactSimple.abelian_excluded",
       "PhysProof.E8GeckCompactSimple.identity_neighborhood_control"
     ],
-    "audit_notes": "Pure-kernel certification instantiating CompactSimpleLieGroup on the compact E8 identity component via a faithful Banach-algebra homomorphism."
+    "audit_notes": "Fully proved. The headline `identity_neighborhood_control` is a control: the group is not discrete."
   },
   "literature": {
     "bib_keys": [
       "Humphreys1972",
       "Hall2015",
+      "Viazovska2017",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
         "bib_key": "Humphreys1972",
-        "ref": "Ch. IV",
-        "role": "Simplicity and centerless adjoint character of the E8 root system"
+        "ref": "Chapter IV",
+        "role": "Background: the root system of E8 and its simplicity."
       },
       "direct_formalized_source": {
         "bib_key": "Hall2015",
-        "ref": "Ch. 2-3",
-        "role": "No-small-subgroups property for Banach Lie groups and simple compact group structure"
+        "ref": "Chapters 2-3",
+        "role": "Background: matrix groups have no small subgroups."
       },
       "modern_refinements": []
     },
     "hypothesis_delta": "Packages compactness, connectedness, Hausdorff separation, nonabelianity, abstract normal-subgroup dichotomy, and Banach-algebra no-small-subgroups.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Defines abstract LieAlgebra.IsSimple without a.",
-      "physlib_physlean": "Focuses on classical SU(N) and.",
-      "coq_rocq": "No formalized compact simple E8.",
-      "isabelle_afp": "No compact simple E8 topological.",
-      "other_lean": "Instantiates PhysProof CompactSimple via Banach-algebra."
+      "mathlib4": "Mathlib supplies the general background, not the compact simple group E8.",
+      "physlib_physlean": "No PhysLean formalization of the compact simple group E8 is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of the compact simple group E8 is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of the compact simple group E8 is recorded here.",
+      "other_lean": "No other Lean formalization of the compact simple group E8 is recorded here."
     }
   },
   "empirical": {
@@ -65,7 +66,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Exact topological-algebraic group simplicity theorem for the compact centerless E8.",
       "where_idealization_breaks": [
-        "Pure group-theoretic simplicity without chiral fermion anomaly cancellation."
+        "Says nothing about a theory of everything based on E8."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -79,20 +80,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A centerless compact simple Lie group forms an indivisible continuous symmetry lacking proper nontrivial.",
-    "paper_vs_kernel_trap": "Simple Lie algebras alone miss connectedness, center, and normal_control at group level.",
-    "key_equation_ascii": "Subgroup.center(Carrier) = bot /\\ (Normal(N) -> N = bot \\/ N = top)",
+    "physical_picture": "E8 is the largest of the five exceptional symmetries, the ones that fit no family. It has 248 dimensions, and its 240 roots form the densest possible packing of spheres in eight dimensions. Simple means that it cannot be split into smaller symmetries.",
+    "paper_vs_kernel_trap": "Simplicity of the Lie algebra is not enough for the group, which might be disconnected or have a centre. The file therefore also proves compactness, connectedness and a trivial centre.",
+    "key_equation_ascii": "dim E8 = 248 = 8 + 240;   center(E8) = {1}",
     "glossary_anchors": [
       "lean4",
       "mathlib4",
       "gate0-anti-goodhart"
-    ]
+    ],
+    "try_it": "Each of the 240 roots has 56 nearest neighbours among the others. Check the count from any root: 1 + 56 + 126 + 56 + 1 = 240."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Nonabelian commutator structure of the carrier group",
       "formal_binder": "[CommGroup G]",
-      "what_breaks_if_dropped": "Replacing the noncommuting compact E8 carrier with any commutative topological group.",
+      "what_breaks_if_dropped": "No commutative group can take the place of E8, since E8 has elements that do not commute.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.E8GeckCompactSimple.abelian_excluded",
       "witness_module": "PhysProof.Algebra.LieGroup.E8GeckCompactSimple"
@@ -110,13 +112,13 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.E8GeckCompactSimple.identity_neighborhood_control",
-    "informal_claim": "The identity component of the compact E8 automorphism group is a centerless.",
+    "informal_claim": "The compact E8 built here is not discrete, and together with the module's other theorems it is a compact simple Lie group.",
     "key_tactic_idioms": [
       "exact",
       "obtain",
       "intro"
     ],
-    "anti_goodhart_lesson": "Enforces abelian_excluded, motion_control, and identity_neighborhood_control so neither trivial one-point groups.",
+    "anti_goodhart_lesson": "A one-point group would pass many tests. The controls exclude it.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -131,5 +133,6 @@
       }
     ]
   },
-  "open_next_step": "Prove simple connectedness of the constructed compact E8 group."
+  "open_next_step": "Prove that this group is simply connected.",
+  "history": "Killing found E8 in 1888 and Cartan confirmed it. Viazovska proved the packing result in 2017."
 }

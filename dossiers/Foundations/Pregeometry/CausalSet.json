@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Locally finite causal sets, 1+1D lightcone+Lebesgue diamond rigidity, and coupled bipartite Bekenstein bound (0 axioms).",
-    "formal_envelope": "Finset.Icc intervals plus proved order_plus_number_eq_geometry and bekenstein_constrains_causet_size.",
-    "proof_engine": "Finset.Icc, 2D MeasureTheory.volume, and CausalSetBipartiteCount."
+    "plain_thesis": "In a flat world with one dimension of space, knowing which event can influence which, plus the amount of spacetime between them, fixes the whole geometry.",
+    "formal_envelope": "Proved for two spacetime dimensions. Three or more are open here. A second theorem limits the number of events by the energy and size of a region.",
+    "proof_engine": "Measures the area of the diamond between two events."
   },
   "epistemic_audit": {
     "headline_scope_grade": "special_case",
@@ -24,35 +24,34 @@
       "PhysProof.Pregeometry.conformalDilation2D_preserves_order_violates_volume_and_metric",
       "PhysProof.Pregeometry.reflection2D_preserves_diamond_volume_violates_order_and_metric"
     ],
-    "audit_notes": "0 sorrys, 0 axioms (retired via assert_axiom_retired); blind /lean-audit 3/3 PASS."
+    "audit_notes": "Fully proved, with no extra assumptions. In 2D the area carries part of the information that order alone gives in higher dimensions."
   },
   "literature": {
     "bib_keys": [
-      "Wheeler1990",
       "Surya2019",
       "Mathlib4"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Wheeler1990",
-        "ref": "Sec. 1-3",
-        "role": "Event counting"
+        "bib_key": "Surya2019",
+        "ref": "Sec. 2",
+        "role": "Reviews the causal set programme."
       },
       "direct_formalized_source": {
         "bib_key": "Surya2019",
         "ref": "Sec. 2",
-        "role": "Posets and growth"
+        "role": "Explains order plus number equals geometry."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "1+1D continuum rigidity; labeled 2^(a*b) height-2 Bekenstein bound.",
+    "hypothesis_delta": "Smooth flat spacetime in two dimensions, not a random cloud of points.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "PartialOrder, MeasureTheory.volume.",
-      "physlib_physlean": "none",
-      "coq_rocq": "none",
-      "isabelle_afp": "none",
-      "other_lean": "none"
+      "mathlib4": "Mathlib supplies the general background, not this theorem on order and volume.",
+      "physlib_physlean": "No PhysLean formalization of this theorem on order and volume is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this theorem on order and volume is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this theorem on order and volume is recorded here.",
+      "other_lean": "No other Lean formalization of this theorem on order and volume is recorded here."
     }
   },
   "empirical": {
@@ -63,9 +62,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Locally finite posets, 1+1D diamonds, height-2 ensembles.",
+      "validity_envelope": "Flat spacetime with one dimension of space, and finite collections of events.",
       "where_idealization_breaks": [
-        "1+1D continuum rigidity (not sprinkling/d>=3 Malament); labeled 2^(a*b) posets (not quotients)."
+        "Random sprinkling and curved spacetime are not treated here."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -79,18 +78,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Causal order fixes conformal class and diamond volume fixes scale; poset growth caps cardinality.",
-    "paper_vs_kernel_trap": "1+1D continuum lightcone+Lebesgue (not sprinkling/d>=3 Malament); labeled 2^(a*b) posets (not quotients).",
-    "key_equation_ascii": "vol_2(D)=(q1-p1)(q2-p2); ln(2^(a*b))*hbar*c<=2*pi*R*E",
+    "physical_picture": "Suppose space is not smooth but a cloud of events, a causal set, and all you know is which event can influence which. Order gives the shape, counting gives the size. In two dimensions `order_plus_number_eq_geometry` proves that the two together are enough.",
+    "paper_vs_kernel_trap": "Order alone is not enough: stretch the picture and all influences stay the same. `order_plus_number_eq_geometry` needs the area as well, and it covers smooth spacetime, not a scattered cloud.",
+    "key_equation_ascii": "area of diamond(p, q) = (q1 - p1)(q2 - p2)",
     "glossary_anchors": [
       "causal-set-pregeometry"
-    ]
+    ],
+    "try_it": "Sprinkle 200 dots at random in a diamond and connect causes to effects. Now count the dots between two events: the share of all dots there is close to the share of the area. You have measured spacetime by counting."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Local finiteness",
       "formal_binder": "[CausalSet C]",
-      "what_breaks_if_dropped": "Dense continuum intervals [x, y] are infinite.",
+      "what_breaks_if_dropped": "In a smooth interval there are infinitely many events between two others, so counting is impossible.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -108,13 +108,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Pregeometry.order_plus_number_eq_geometry",
-    "informal_claim": "1+1D lightcone order-isomorphisms preserving 2D Lebesgue volume preserve minkowskiIntervalSq2D.",
+    "informal_claim": "In two-dimensional flat spacetime, a map that keeps the causal order and the areas also keeps the spacetime interval between events.",
     "key_tactic_idioms": [
       "MeasureTheory.volume"
     ],
-    "anti_goodhart_lesson": "Decouples volume with dilation/reflection controls and couples 2^(a*b) Finset.",
+    "anti_goodhart_lesson": "State the dimension in the same sentence as the result.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "d >= 3 Malament and unlabeled quotients."
+  "open_next_step": "Prove it in three and more dimensions.",
+  "history": "Malament proved in 1977 that causal order fixes the shape of spacetime up to scale. Bombelli, Lee, Meyer and Sorkin turned it around in 1987: spacetime is made of order and number."
 }

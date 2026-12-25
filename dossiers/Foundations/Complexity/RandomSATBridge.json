@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "244c65bef0293aea6b9152e96486a9d41f7adc51c4aa88bc286a6efb6a731fae",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-    "empirical_links_sha256": "fe0487882245af551abff974b887224b68195fb09aea0f829d43989334694ece"
+    "empirical_links_sha256": "e72cd1dc3483fb4f475545ff9bba749a2158f67aaf63f21497581bf95e606867"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Bridge over TauCeti establishing sharp k-SAT thresholds and variance scaling.",
+    "plain_thesis": "Random k-SAT has a sharp threshold for every k >= 3: below one density of rules almost every puzzle is solvable, above it almost none.",
     "formal_envelope": "Pure-kernel wrapper (assert_pure_kernel, scope=clauses).",
-    "proof_engine": "Projects upstream TauCeti threshold-existence."
+    "proof_engine": "Applies the vendored proofs of the threshold and of the variance bounds."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
@@ -25,51 +25,45 @@
   },
   "literature": {
     "bib_keys": [
+      "OpenAIMath2026",
+      "Mezard2002RandomSAT",
       "Mathlib4",
       "Shannon1948"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Mathlib4",
-        "ref": "Probability.Variance a",
-        "role": "Provides asymptotic filter convergence."
+        "bib_key": "Mezard2002RandomSAT",
+        "ref": "Science 297, 812 (2002)",
+        "role": "The cavity method, which predicted the threshold."
       },
       "direct_formalized_source": {
-        "bib_key": "Mathlib4",
+        "bib_key": "OpenAIMath2026",
         "ref": "OAI.FixedClauseThreshold and OAI.RandomKSAT",
-        "role": "Upstream TauCeti formalization of fixed-clause k-SAT limiting thresholds and threshold-window variance scaling"
+        "role": "Vendored Lean 4 proofs of the threshold and of the variance bounds."
       },
       "modern_refinements": []
     },
     "hypothesis_delta": "Packages uniform fixed-clause k >= 3 threshold.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
-      "mathlib4": "Uses Mathlib Filter.Tendsto and ProbabilityTheory.variance.",
+      "mathlib4": "Mathlib supplies the general background, not random satisfiability.",
       "physlib_physlean": "No spin-glass or random-CSP phase-transition.",
-      "coq_rocq": "Coq formalizes verified SAT checkers.",
-      "isabelle_afp": "AFP formalizes verified CDCL SAT.",
-      "other_lean": "Pairs directly with SATComputabilityBridge (PP-0222)."
+      "coq_rocq": "No Rocq/Coq formalization of random satisfiability is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of random satisfiability is recorded here.",
+      "other_lean": "The proof is vendored from OpenAI's openai/math repository."
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Empirical observable linked to RandomSATBridge.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.CosmologyComplexityEmpiricalLadderTest",
-        "validation_theorem": "PhysProof.random_sat_bridge_supercritical_tendsto_zero_above_shannon_scaled_density",
-        "theory_decl": "PhysProof.RandomSAT.fixed_clause_supercritical_limit",
-        "measurement_decl": "PhysProof.shannon_hartley_v92",
-        "citation_key": "doi:10.1002/j.1538-7305.1948.tb01338.x"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Asymptotic n -> infinity limit of uniform proper.",
+      "validity_envelope": "Large-size limit for rules of k distinct variables with random signs.",
       "where_idealization_breaks": [
-        "Industrial SAT benchmarks exhibit modular."
+        "Puzzles from industry have structure and are often much easier than random ones."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -83,12 +77,13 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "For random k-clause formulas with k >= 3, satisfiability drops sharply past limitingCenter k with variance growing linearly in variable count n.",
-    "paper_vs_kernel_trap": "Physics papers rely on heuristic cavity arguments, whereas fixed_clause_limiting_threshold and sat_threshold_variance_scaling forward rigorous upstream proofs.",
-    "key_equation_ascii": "k >= 3, c > limitingCenter(k) => lim_{n -> inf} p",
+    "physical_picture": "Give people random rules to satisfy. A few rules are easy, many are impossible, and the change is sudden, like water freezing. That the freezing point of random k-SAT settles down as the problem grows was unproved for k = 3.",
+    "paper_vs_kernel_trap": "`fixed_clause_limiting_threshold` shows that the threshold exists. It gives no number: the value near 4.27 for k = 3 comes from simulations and from the physicists' cavity method. Nothing is claimed exactly at the threshold.",
+    "key_equation_ascii": "k >= 3: P(solvable) --> 1 if c < alpha_k, --> 0 if c > alpha_k   (c = rules per variable)",
     "glossary_anchors": [
       "assert-pure-kernel"
-    ]
+    ],
+    "try_it": "Count for k = 3: a random rule rules out 1 of 8 cases, so about 2^n (7/8)^(cn) assignments survive. That is below 1 once c > ln 2 / ln(8/7) = 5.19, so the threshold is at most 5.19."
   },
   "counterfactuals": [
     {
@@ -108,22 +103,11 @@
     "primary_pillar": "compute-info-silicon",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "dimensionless / rational SI observable",
-    "codata_or_pdg_anchor": "CODATA 2022 / PDG 2024 rational constants",
-    "characteristic_lab_scale": "Published laboratory regime",
-    "breakdown_scale": "Outside certified PriorRegime domain",
-    "falsification_protocol": {
-      "observable_inequality": "|y_obs - y_th| <= k * sigma",
-      "apparatus_class": "Peer-reviewed experimental setup",
-      "refuting_outcome": "Measured band disjoint from theoretical",
-      "executable_check_ref": "PhysProof.random_sat_bridge_supercritical_tendsto_zero_above_shannon_scaled_density"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.RandomSAT.fixed_clause_limiting_threshold",
-    "informal_claim": "For every clause width k >= 3, random proper k-SAT.",
+    "informal_claim": "Random k-SAT has a sharp threshold for every k >= 3: below one density of rules almost every puzzle is solvable, above it almost none.",
     "key_tactic_idioms": [
       "Direct projection ",
       "Filter.Tendsto asy"
@@ -132,5 +116,7 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Surface explicit rigorous lower and upper rational."
+  "open_next_step": "Prove explicit rational lower and upper bounds for the threshold at k = 3.",
+  "history": "Friedgut proved in 1999 that the change is sharp, but its place might have wandered with n. Ding, Sly and Sun found it for large k.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
 }

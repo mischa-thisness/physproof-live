@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Moreva 2014 — Three benchmarks testing the Page-Wootters.",
+    "plain_thesis": "Checks three recorded numbers for the Page-Wootters clock.",
     "formal_envelope": "Checks 42 kernel declarations in PageWoottersTimeEmergenceTest.",
     "proof_engine": "Verified via Lean 4 kernel (rw, intro)."
   },
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.sub_coherence_visibility_falsified"
     ],
-    "audit_notes": "Deterministic kernel_only harness audit (42 decls, grade=none)."
+    "audit_notes": "The text of Moreva 2014 does not state the two recorded values, so they do not count as evidence."
   },
   "literature": {
     "bib_keys": [

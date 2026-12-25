@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves Init-only integer determinant and Hoeffding-slack checker.",
-    "formal_envelope": "Defines NoiseModelScope, QpuArchiveSummary.",
-    "proof_engine": "Constructive CIC_0 rational cross-multiplication."
+    "plain_thesis": "From counts on real quantum computers, certifies a lower limit on the noise of one qubit: a dephasing rate of 8.06 percent gives a diamond-norm error of at least 0.161.",
+    "formal_envelope": "Checks a certificate for the noise distance and the effect of a finite number of shots.",
+    "proof_engine": "Whole-number determinants."
   },
   "epistemic_audit": {
     "headline_scope_grade": "special_case",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Init-only ZeroAxiomKit pure CIC_0 arithmetic certificate."
+    "audit_notes": "Six public archives are listed and five were parsed. The counts were extracted outside Lean."
   },
   "literature": {
     "bib_keys": [
@@ -31,37 +31,37 @@
     "lineage": {
       "origin": {
         "bib_key": "Chiu2025SDPCrown",
-        "ref": "arXiv:2506.06665 analy",
-        "role": "Methodological lineage for turning semidefinite."
+        "ref": "arXiv:2506.06665",
+        "role": "Background: turning optimization results into checkable bounds."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "C5 QPU Shot E3.5 rational dual-SDP and six-archive Zeno",
-        "role": "Defines NoiseModelScope, QpuArchiveSummary, checkDephasingDualSDP, checkArchiveHonest, and c5_qpu_dual_sdp_e35_certificate."
+        "ref": "Zenodo 14641262, 17817109, 20768087, 23339851, 24031814",
+        "role": "Our own summary of five public archives."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces floating-point solver checks.",
+    "hypothesis_delta": "Checks one proposed certificate and does not search for it.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Uses ZeroAxiomKit pure CIC_0 integer.",
-      "physlib_physlean": "No quantum-channel diamond-norm dual-SDP or.",
-      "coq_rocq": "QWIRE/SQIR in Rocq verify unitary.",
-      "isabelle_afp": "AFP contains projective/matrix quantum mechanics.",
-      "other_lean": "First Init-only Lean 4 multi-platform."
+      "mathlib4": "Mathlib supplies the general background, not noise bounds from device counts.",
+      "physlib_physlean": "No PhysLean formalization of noise bounds from device counts is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of noise bounds from device counts is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of noise bounds from device counts is recorded here.",
+      "other_lean": "No other Lean formalization of noise bounds from device counts is recorded here."
     }
   },
   "empirical": {
     "tier": "E3.5",
     "modality": "direct_experiment",
-    "observable": "Empirical single-shot projective readout.",
+    "observable": "Counts from public archives of QuEra, trapped-ion and IBM Heron machines and of a run called Osiris.",
     "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Pauli-twirled or dephasing-dominated single-qubit.",
+      "validity_envelope": "One qubit with random bit and phase errors.",
       "where_idealization_breaks": [
-        "Coherent unitary calibration errors (which scale)."
+        "Miscalibrated gates cause errors that add up in step, which this model leaves out."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,18 +75,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Checks effective single-qubit Pauli dephasing via dephasingBlockDet and six QpuArchiveSummary records.",
-    "paper_vs_kernel_trap": "Locked at E3.5 via c5EmpiricalTierCode and NoiseModelScope rather than full multi-qubit process tomography.",
-    "key_equation_ascii": "y_dual feasible -> <b_obs, y_dual> <= (1/2) ||Phi",
+    "physical_picture": "How noisy is a quantum computer? Repeat, count, and turn the counts into a guaranteed lower limit on the noise. A fast program finds the best argument, and the kernel only has to check this dual certificate.",
+    "paper_vs_kernel_trap": "The model is one qubit with simple random errors, `effectiveSingleQubitPauli`. It is not a full picture of a processor: errors that add up in step can be worse than this model allows. The certificate says so itself.",
+    "key_equation_ascii": "p_err = 0.0806  ==>  diamond norm of the error >= 2 p_err = 0.1612;  shot noise <= 0.0246 with 6,144 shots per basis",
     "glossary_anchors": [
       "diamond-sdp"
-    ]
+    ],
+    "try_it": "Shot noise falls like 1 / sqrt(shots). With 6,144 shots it is 0.0246. To halve it you need four times as many shots, 24,576."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Honest effective-Pauli noise-model scope",
       "formal_binder": "NoiseModelScope.effectiveSingleQubitPauli (vs)",
-      "what_breaks_if_dropped": "Setting c5NoiseModelScopeKind to fullProcessTomography.",
+      "what_breaks_if_dropped": "If the scope is set to a full description of the device, the certificate no longer covers it.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -115,14 +116,15 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Validation.RawData.QpuShotCert.c5_qpu_dual_sdp_e35_certificate",
-    "informal_claim": "Certifies in zero-axiom Init arithmetic that six.",
+    "informal_claim": "An exact certificate bounds the noise distance of one qubit from below, given published counts.",
     "key_tactic_idioms": [
       "rw",
       "cases"
     ],
-    "anti_goodhart_lesson": "Reporting single-qubit Pauli.",
+    "anti_goodhart_lesson": "Do not report a one-qubit model as a full description of the device.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Generalize checkDephasingDualSDP from closed-form."
+  "open_next_step": "Extend the certificate from this simple noise to general one-qubit noise.",
+  "history": "The diamond distance is the standard measure for how far a noisy device is from the ideal one. Watrous showed how to compute it by convex optimization."
 }

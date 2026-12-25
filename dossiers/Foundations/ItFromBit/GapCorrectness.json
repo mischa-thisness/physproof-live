@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves unary and bitmap Brainfuck detectors compute hasGap on finite natural-number lists.",
-    "formal_envelope": "Operational verification over FiniteSpectrum for gapDetectorUnaryAST and gapDetectorBitmapAST.",
-    "proof_engine": "Combines foldl min/max list lemmas with symbolic."
+    "plain_thesis": "Two programs in the tiny language Brainfuck are proved to answer a simple question about any list of whole numbers: is there a gap above the lowest one?",
+    "formal_envelope": "Holds for every list, with a limit on the number of steps. The second program accepts numbers below 256.",
+    "proof_engine": "Follows the program loop by loop."
   },
   "epistemic_audit": {
     "headline_scope_grade": "toy_model",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": true,
     "adversarial_guards": [],
-    "audit_notes": "Zero sorrys (verified by 11 assert_no_sorry checks)."
+    "audit_notes": "Fully proved. This is a result about programs, not about physics."
   },
   "literature": {
     "bib_keys": [
@@ -31,24 +31,24 @@
     "lineage": {
       "origin": {
         "bib_key": "Ringer2019",
-        "ref": "Sec. 3-4 (Mechanized f)",
-        "role": "Verification paradigm connecting low-level loop."
+        "ref": "Survey",
+        "role": "Background: reviews the proving of programs."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "Foundations.ItFromBit.GapCorrectness (PP-0017)",
-        "role": "Proves gapDetectorUnary_correct, gapDetectorBitmap_correct, and representation independence unary_bitmap_agree"
+        "ref": "GapCorrectness",
+        "role": "Our own programs and proofs."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Establishes linear fuel sufficiency for gapDetectorUnary_correct and fixed 40000 fuel for bounded bytes.",
+    "hypothesis_delta": "The energy levels of the name are plain whole numbers.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
-      "mathlib4": "Uses basic List.foldl Nat.min/Nat.max properties.",
-      "physlib_physlean": "No tape-machine program verification in.",
-      "coq_rocq": "Low-level imperative correctness proofs exist.",
-      "isabelle_afp": "AFP verifies IMP and Turing.",
-      "other_lean": "Culminates the four-file GapCorrectness split."
+      "mathlib4": "Mathlib supplies the general background, not these two programs.",
+      "physlib_physlean": "No PhysLean formalization of these two programs is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of these two programs is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of these two programs is recorded here.",
+      "other_lean": "No other Lean formalization of these two programs is recorded here."
     }
   },
   "empirical": {
@@ -59,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Exact fuel-bounded execution of gapDetectorUnaryAST.",
+      "validity_envelope": "Finite lists of whole numbers, and enough steps.",
       "where_idealization_breaks": [
-        "Models a toy pre-discretized List Nat rather."
+        "Numbers of 256 or more do not fit the second program."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,18 +75,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Encodes a finite list as unary runs or a 32-byte bitmap so Brainfuck scans for a zero-to-positive gap.",
-    "paper_vs_kernel_trap": "FiniteSpectrum is merely List Nat, so gapDetectorBitmap_correct requires elements below 256 rather than quantum eigenvalues.",
-    "key_equation_ascii": "fuel >= 25 * |encodeUnary(spec)| + 1200 => bfRunO",
+    "physical_picture": "Brainfuck has eight commands and is nearly unreadable. That makes it a good test: `gapDetectorUnary_correct` proves that a program in it gives the right answer on every input, and promises how long it takes. The gap stands for the energy gap of a material.",
+    "paper_vs_kernel_trap": "`FiniteSpectrum` is only a name for a list of whole numbers. The programs find the smallest and the next smallest entry; they know nothing about quantum physics.",
+    "key_equation_ascii": "steps >= 25 x (marks in the input) + 1200  =>  output = has a gap",
     "glossary_anchors": [
       "headline-scope-ledger"
-    ]
+    ],
+    "try_it": "Count the promise: an input of 100 marks needs at most 25 x 100 + 1,200 = 3,700 steps. Testing would check some lists. The proof covers all of them, also those nobody will ever write down."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Byte-range upper bound e < 256",
       "formal_binder": "(hbound : forall e in spec, e < 256)",
-      "what_breaks_if_dropped": "encodeBitmap builds a fixed 32-byte (256-bit) bitset.",
+      "what_breaks_if_dropped": "A number of 256 or more falls outside the 256 slots, and the second program misses it.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -104,12 +105,12 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.gapDetectorUnary_correct",
-    "informal_claim": "For any FiniteSpectrum and sufficient fuel, unary and bitmap detectors emit hasGap as one byte.",
+    "informal_claim": "Given enough steps, the first program prints 1 if the list has a gap and 0 if not, for every finite list.",
     "key_tactic_idioms": [
       "Symbolic tape-fram",
       "Inductive List.fol"
     ],
-    "anti_goodhart_lesson": "Grand type aliases like FiniteSpectrum for List Nat.",
+    "anti_goodhart_lesson": "A grand name for a plain list invites overclaiming. Unfold the definition.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -127,5 +128,6 @@
       }
     ]
   },
-  "open_next_step": "Replace List Nat integer spectra with dyadic."
+  "open_next_step": "Accept fractions as input.",
+  "history": "Tony Hoare showed in 1969 how to prove programs correct. Urban Mueller invented Brainfuck in 1993."
 }

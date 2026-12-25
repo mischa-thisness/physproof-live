@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves pure-kernel 1-DOF harmonic-oscillator negative controls: explicit Euler energy blowup and non-symplecticity, RK4 strict energy decay and non-symplecticity.",
-    "formal_envelope": "1-DOF linear harmonic-oscillator maps on R x R: explicit Euler for h * omega != 0.",
-    "proof_engine": "Computes exact Fréchet derivatives of 2D maps, applies the unit-determinant criterion a*d - b*c."
+    "plain_thesis": "Three popular simulation methods fail to keep areas or energy: explicit Euler blows up, RK4 slowly loses energy, and Verlet breaks when its step size changes along the way.",
+    "formal_envelope": "Shown for a simple spring, with exact formulas.",
+    "proof_engine": "Computes determinants and energy factors for one step."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -23,20 +23,20 @@
     "adversarial_guards": [
       "PhysProof.Symplectic.adaptiveStormerVerletHO_not_symplectic"
     ],
-    "audit_notes": "In-house pure-kernel negative controls (E0, AssertPureKernel, 18 local declarations): proves explicit Euler energy blowup and non-symplecticity."
+    "audit_notes": "Fully proved. RK4 remains an excellent method for short runs."
   },
   "literature": {
     "bib_keys": [
-      "Arnold1989",
-      "PhysProof2026",
+      "HairerLubichWanner2006",
       "Yoshida1990",
-      "Mathlib4"
+      "Arnold1989",
+      "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Arnold1989",
-        "ref": "Phase-space area preservation in planar Hamiltonian sys",
-        "role": "Provides the 2D canonical determinant-one criterion a*d - b*c = 1 violated."
+        "bib_key": "HairerLubichWanner2006",
+        "ref": "Geometric Numerical Integration",
+        "role": "Textbook comparison of methods."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
@@ -45,14 +45,14 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Specializes integrator breakdown to the 1-DOF linear harmonic oscillator on R x R via 2D Frechet.",
+    "hypothesis_delta": "Treats one linear spring in exact arithmetic.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib4 provides Fréchet derivatives and Archimedean power growth but no numerical ODE negative controls or RK4.",
-      "physlib_physlean": "No numerical integrator non-symplecticity or adaptive-step breakdown proofs in PhysLean.",
-      "coq_rocq": "Coq ODE libraries prove positive Runge-Kutta convergence bounds rather than formal non-symplecticity.",
-      "isabelle_afp": "Isabelle AFP ODE_Numerics certifies interval enclosures for RK methods without formalizing symplectic.",
-      "other_lean": "Acts as the adversarial definition-fidelity anchor for PhysProof's symplectic integration and neural ZOH control."
+      "mathlib4": "Mathlib supplies the general background, not these failures.",
+      "physlib_physlean": "No PhysLean formalization of these failures is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of these failures is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of these failures is recorded here.",
+      "other_lean": "No other Lean formalization of these failures is recorded here."
     }
   },
   "empirical": {
@@ -65,7 +65,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Exact real-arithmetic iteration of explicit Euler, RK4, and position-adaptive Störmer-Verlet on the 1-DOF linear.",
       "where_idealization_breaks": [
-        "Over ultra-short integration horizons k << (h * omega)^(-6), RK4's sixth-order local accuracy."
+        "For short runs with small steps, RK4 is more accurate than Verlet."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -79,20 +79,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Explicit Euler spirals outward exponentially on 1-DOF harmonic oscillators, while rk4HO spirals inward under sixth-order numerical damping.",
-    "paper_vs_kernel_trap": "Positive integrator theorems alone cannot catch a vacuous IsSymplecticMap predicate; proving negations for explicitEulerHO and rk4HO rules that out.",
-    "key_equation_ascii": "E(Euler^k z) = (1 + (h*w)^2)^k E(z) -> inf;  E(RK4 z) = (1 - (h*w)^6/72 + (h*w)^8/576)",
+    "physical_picture": "What goes wrong with ordinary methods. Euler's pendulum gains energy at every swing until it flies off. The famous RK4 slowly loses it. Even Verlet breaks if you change its step along the way. These are the methods that are not symplectic.",
+    "paper_vs_kernel_trap": "These theorems also test the definitions. If `IsSymplecticMap` were too weak, Euler and RK4 would pass it. They fail.",
+    "key_equation_ascii": "Euler: E -> (1 + (h w)^2) E;   RK4: E -> (1 - (h w)^6 / 72 + (h w)^8 / 576) E",
     "glossary_anchors": [
       "assert-pure-kernel",
       "gate0-anti-goodhart",
       "mathlib4"
-    ]
+    ],
+    "try_it": "Take h w = 0.1. Euler multiplies the energy by 1.01 at each step, so 1,000 steps give 1.01^1000 = 21,000. RK4 with h w = 1 multiplies it by 1 - 1/72 + 1/576 = 0.988 at each step."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Non-zero frequency, non-zero step size, and positive in",
       "formal_binder": "(hω : ω ≠ 0) (hh : h ≠ 0) (hE : 0 < hoEnergy ω z)",
-      "what_breaks_if_dropped": "If (h * omega)^2 = 0, rk4HO reduces to the symplectic identity.",
+      "what_breaks_if_dropped": "With step size 0 nothing moves and every method keeps the energy.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -115,14 +116,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Symplectic.explicitEulerHO_energy_unbounded",
-    "informal_claim": "For any non-zero frequency omega, non-zero step size h, state z in R x R.",
+    "informal_claim": "For a spring with nonzero frequency and step, explicit Euler's energy exceeds every bound after enough steps.",
     "key_tactic_idioms": [
       "have",
       "simp",
       "rw",
       "ring"
     ],
-    "anti_goodhart_lesson": "If IsSymplecticMap were accidentally defined as trivial differentiability or zero-map equivalence, all positive integrator.",
+    "anti_goodhart_lesson": "Positive theorems alone cannot show that a definition is strong enough. Proved failures do.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -137,5 +138,6 @@
       }
     ]
   },
-  "open_next_step": "Formalize the Poincare/Sundman extended-phase-space time transformation showing how adaptive time-stepping can recover canonical symplecticity."
+  "open_next_step": "Prove that a change of time variable repairs variable steps.",
+  "history": "Euler published his method in 1768, and Runge and Kutta theirs around 1900."
 }

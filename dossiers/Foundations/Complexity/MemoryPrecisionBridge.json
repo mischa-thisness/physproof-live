@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Clause-scoped pure-kernel bridge projecting two upstream TauCeti OAI.MemoryPrecision.main theorems: a cube-prior Policy.Success.",
+    "plain_thesis": "A learner with at most d^2 bits of memory needs at least c d log(1/eps) random linear equations to find d unknowns to precision eps.",
     "formal_envelope": "Pure-kernel wrapper (assert_pure_kernel, scope=clauses) projecting components .2.2.2.2.2.2.2.2.1 and .2.2.2.2.2.2.2.2.2.",
-    "proof_engine": "Re-exports upstream TauCeti cube and sphere streaming lower-bound."
+    "proof_engine": "Extracts two clauses of the vendored theorem, one for a cube of signals and one for a sphere."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
@@ -31,24 +31,24 @@
     "lineage": {
       "origin": {
         "bib_key": "Mathlib4",
-        "ref": "MeasureTheory.Measure.ProbabilityMeasure (IsProbability)",
-        "role": "Measure-theoretic randomization space Omega and probability measure rho over streaming learning policies"
+        "ref": "MeasureTheory.Measure.ProbabilityMeasure",
+        "role": "Supplies the probability spaces. The question is due to Raz and to Sharan, Sidford and Valiant."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
-        "ref": "OAI.MemoryPrecision.Kernel (streaming Gaussian memory-p)",
-        "role": "Upstream TauCeti proof of cube and sphere sample lower bounds for M-bounded."
+        "ref": "OAI.MemoryPrecision",
+        "role": "Vendored Lean 4 proof of the two sample bounds."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Projects two existential clauses from OAI.MemoryPrecision.main for 0 < eps.",
+    "hypothesis_delta": "Keeps two clauses of the vendored theorem, for 0 < eps <= 1/10.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
-      "mathlib4": "Uses Mathlib MeasureTheory.IsProbabilityMeasure; bounded-memory streaming.",
-      "physlib_physlean": "No statistical learning or memory-sample.",
-      "coq_rocq": "EasyCrypt formalizes bounded-query cryptographic games.",
-      "isabelle_afp": "AFP PAC_Learning covers memory-unconstrained sample.",
-      "other_lean": "Integrates TauCeti continuous streaming memory."
+      "mathlib4": "Mathlib supplies the general background, not memory and sample trade-offs in learning.",
+      "physlib_physlean": "No PhysLean formalization of memory and sample trade-offs in learning is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of memory and sample trade-offs in learning is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of memory and sample trade-offs in learning is recorded here.",
+      "other_lean": "The proof is vendored from OpenAI's openai/math repository."
     }
   },
   "empirical": {
@@ -61,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "High-dimensional streaming Gaussian estimation.",
       "where_idealization_breaks": [
-        "Once working memory exceeds O(d^2 log(1/eps)), sufficient."
+        "With memory well above d^2 log(1/eps) bits, d equations are enough and the bound no longer applies."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,20 +75,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A bounded-memory learner observing Gaussian rows faces shrinking success under CubePrior and UniformSphere.",
-    "paper_vs_kernel_trap": "Projects clauses from OAI.MemoryPrecision.main, leaving constants existential inside Policy.ModelAdmissible.",
-    "key_equation_ascii": "d >= d0 >= 16, M <= d^2, 0 < eps <= 1/10 => streaming high-precision sample / success",
+    "physical_picture": "A student with a small notebook watches equations go by. With enough paper, d equations settle d unknowns. With bounded memory, the student needs far more examples, and each extra digit of precision costs more again.",
+    "paper_vs_kernel_trap": "The bound on success is explicit apart from the constants D, d_0 and c, which are only shown to exist. It applies when M <= d^2. A learner that can store all d equations to high precision needs more than that and escapes the bound.",
+    "key_equation_ascii": "M <= d^2, 0 < eps <= 1/10, success >= 2/3  ==>  T >= c * d * log(1/eps)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",
       "mathlib4"
-    ]
+    ],
+    "try_it": "Two unknowns: x + y = 3 and x - y = 1 give x = 2, y = 1 at once, if you can write down the first line. Now try it when you may keep only one rounded number between lines."
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Quadratic memory bottleneck cap in cube lower bound",
+      "hypothesis_label": "Memory at most d^2 bits",
       "formal_binder": "(M <= d^2)",
-      "what_breaks_if_dropped": "With unconstrained memory M >> d^2, a learner buffers.",
+      "what_breaks_if_dropped": "With unlimited memory the learner stores d equations and solves them, so d samples suffice at every precision.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -106,9 +107,9 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Foundations.Complexity.MemoryPrecision.memory_precision_cube_sample_lower_bound",
-    "informal_claim": "Streaming policies with M <= d^2 and eps <= 1/10 fail exponentially and need c*d*log(1/eps) samples.",
+    "informal_claim": "A learner with at most d^2 bits of memory needs at least c d log(1/eps) random linear equations to find d unknowns to precision eps.",
     "key_tactic_idioms": [
-      "Upstream TauCeti existen",
+      "vendored existence proof",
       "Universe-polymorphic Mea",
       "Pure-kernel axiom gate v"
     ],
@@ -116,5 +117,7 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extract explicit constructive constants for threshold dimension d0."
+  "open_next_step": "Extract explicit constructive constants for threshold dimension d0.",
+  "history": "Raz showed in 2016 that learning parities needs much memory or many samples. Sharan, Sidford and Valiant asked the question for real-valued equations in 2019.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
 }

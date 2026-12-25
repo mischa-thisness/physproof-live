@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "82de684f53576d535f97e1cd3c920af08bad6d05ef782fdbe896d8228104e395",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "85b4f4e716713179e0fe2e7d945fb666bc6c6fd83a7028aa20202e2c595a100a"
+    "empirical_links_sha256": "28206ce8551e3775235c2baad59a26c4a82939edfef633e982f6d35c0f789b29"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -53,45 +53,12 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Empirical observable linked to RandomSAT.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.CosmologyComplexityEmpiricalLadderTest",
-        "validation_theorem": "PhysProof.random_sat_first_moment_ceiling_exceeds_shannon_hartley_benchmark",
-        "theory_decl": "PhysProof.RandomSAT.first_moment_constant_bracket",
-        "measurement_decl": "PhysProof.shannon_hartley_v92",
-        "citation_key": "doi:10.1002/j.1538-7305.1948.tb01338.x"
-      },
-      {
-        "validation_module": "PhysProof.Validation.CosmologyComplexityEmpiricalLadderTest",
-        "validation_theorem": "PhysProof.cosmology_complexity_ladder_negative_control_subcritical_density_fails",
-        "theory_decl": "PhysProof.RandomSAT.first_moment_constant_bracket",
-        "measurement_decl": "PhysProof.shannon_hartley_v92",
-        "citation_key": "doi:10.1002/j.1538-7305.1948.tb01338.x"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
-    "benchmarks": [
-      {
-        "experiment": "V.92 modem throughput / Shannon-Hartley ceiling (3 kHz, ~50 dB SNR)",
-        "bib_key": "Shannon1948",
-        "citation_key": "doi:10.1002/j.1538-7305.1948.tb01338.x",
-        "year": 1948,
-        "method_apparatus": "Shannon, Bell Syst. Tech. J. 27, 379 (1948); ITU-T Rec. V.92 (2000)",
-        "measured_value": "53/50",
-        "error_budget": {
-          "stat_1sigma": "combined_only (1/10)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
-        },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
-        "falsifies_rivals": [],
-        "indirect_downstream": false,
-        "in_physproof_omnibus": true
-      }
-    ],
+    "benchmarks": [],
     "regime_and_breakdown": {
       "validity_envelope": "Exact finite-n union-bound rational probability.",
       "where_idealization_breaks": [
@@ -134,18 +101,7 @@
     "primary_pillar": "compute-info-silicon",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "dimensionless / rational SI observable",
-    "codata_or_pdg_anchor": "CODATA 2022 / PDG 2024 rational constants",
-    "characteristic_lab_scale": "Published laboratory regime",
-    "breakdown_scale": "Outside certified PriorRegime domain",
-    "falsification_protocol": {
-      "observable_inequality": "|y_obs - y_th| <= k * sigma",
-      "apparatus_class": "Peer-reviewed experimental setup",
-      "refuting_outcome": "Measured band disjoint from theoretical",
-      "executable_check_ref": "PhysProof.random_sat_first_moment_ceiling_exceeds_shannon_hartley_benchmark"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.RandomSAT.satProb_le",

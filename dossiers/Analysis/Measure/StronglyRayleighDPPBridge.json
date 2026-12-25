@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure-kernel bridge: every positive-contraction kernel has exactly one determinantal probability law.",
+    "plain_thesis": "Every positive-contraction kernel, on any index set, has exactly one determinantal probability law.",
     "formal_envelope": "Existence and uniqueness hold for index sets of any size; the factor theorem needs a countable group.",
     "proof_engine": "Applies the vendored extension and factor theorems."
   },
@@ -77,14 +77,15 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Like fermions, occupied sites repel: in `translation_invariant_kernel_dpp_factor` the chances are determinants.",
+    "physical_picture": "Occupied sites repel each other, as fermions do. In `translation_invariant_kernel_dpp_factor` the chance that a set of sites is occupied is a determinant. The same law describes electrons on a line, eigenvalues of random matrices, and trees that compete for light.",
     "paper_vs_kernel_trap": "Texts assume l2 operators, whereas `countable_positive_contraction_dpp_exists_unique` uses a kernel predicate.",
     "key_equation_ascii": "0 <= K <= I  ==>  exists! mu on (I -> Bool), forall F, mu(X >= F) = det(K|_F)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "classical-choice",
       "gate0-anti-goodhart"
-    ]
+    ],
+    "try_it": "Take two sites with every kernel entry equal to 1/2. Each site is occupied half the time. Both are occupied with probability 1/4 - 1/4 = 0, so never together."
   },
   "counterfactuals": [
     {
@@ -108,11 +109,12 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Analysis.Measure.StronglyRayleighDPP.countable_positive_contraction_dpp_exists_unique",
-    "informal_claim": "Every positive-contraction kernel on any index set has exactly one determinantal probability law.",
+    "informal_claim": "Every positive-contraction kernel, on any index set, has exactly one determinantal probability law.",
     "key_tactic_idioms": [],
     "anti_goodhart_lesson": "Existence alone would not fix the law; ExistsUnique does.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Add projection kernels of finite rank."
+  "open_next_step": "Add projection kernels of finite rank.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
 }

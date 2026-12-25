@@ -1753,7 +1753,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     addKv(
       kv,
       'PURE-CIC₀ KERNEL SPINE (#103 & #109)',
-      'PhysProofSoC.Lrat0 (#103) + Stage0LratValidation (#109, rustc 1.100.1 RV64GC translation validation) + CartPole4DCert (#104) & 7/7 E4 (#105–#108) live on R2',
+      'PhysProofSoC.Lrat0 (#103) + Stage0LratValidation (#109, rustc 1.100.1 RV64GC translation validation) + CartPole4DCert (#104) & 4 measurement certificates (#105–#108) live on R2',
       'eng-b-a',
       'eng.kv.cic0_spine'
     );
@@ -2948,11 +2948,11 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         ],
       },
       {
-        id: 'T5 · 568-Obs FP64 & 7/7 E4 (#105–#108)',
+        id: 'T5 · 568-Obs FP64 & 4 MEASUREMENT CERTS (#105–#108)',
         tier: TRUST_TIERS.CLASS_C_EMPIRICAL,
         pool: 'U1 Strict FP64 (<0.15 CU)',
         scope:
-          'SHIPPED: 568-obs smelli + CLASS C4 (2.51e8x FP32 breakdown proved, Delta N_eff<=0.2973, 4/4 mutants, heavy Z\' HOLD) + ALL 7/7 Pure-CIC₀ E4 certs live on R2 (#105 Landauer, #106 AlphaRecoil, #107 Neutrino, #108 Storz Bell).',
+          'SHIPPED: 568-obs smelli + CLASS C4 (2.51e8x FP32 breakdown proved, Delta N_eff<=0.2973, 4/4 mutants, heavy Z\' HOLD) + 4 Pure-CIC₀ certificates on published measurements (E3) live on R2 (#105 Landauer, #106 AlphaRecoil, #107 Neutrino, #108 Storz Bell).',
         actions: [
           makeBtn('VERIFY #108', 'btn btn-xs btn-verify', () => opts.onVerifyProof?.('storz_superconducting_bell_e4')),
           makeBtn('PHASE 2 DOC', 'btn btn-xs', () =>

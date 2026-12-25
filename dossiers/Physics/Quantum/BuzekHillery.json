@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "62cadde95f11c3245a8106ef6e3f7a2bf671f7c9c20a38a732c42773ab576a73",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "6b76cdf74f5bae54c1e04bd3f56a4b2f0d125a4292f86874c9e134212f474c2a"
+    "empirical_links_sha256": "3f2ec1d68426f664307befbf889f1d9ebf393247d1ab2b9b52614bf446e9c323"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -52,18 +52,10 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Universal symmetric 1-to-2 single-qubit cloning.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.QuantumCloningTest",
-        "validation_theorem": "PhysProof.buzek_hillery_optimality_matches_derived",
-        "theory_decl": "PhysProof.Quantum.BuzekHillery.cloneB",
-        "measurement_decl": "PhysProof.buzek_hillery_universal_1to2_ceiling",
-        "citation_key": "doi:10.1103/physreva.54.1844"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
@@ -108,18 +100,7 @@
     "primary_pillar": "quantum-info",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "1 (dimensionless single-qubit fidelity)",
-    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h.",
-    "characteristic_lab_scale": "Stimulated SPDC or superconducting",
-    "breakdown_scale": "Three-qubit circuit depolarizing error >2%",
-    "falsification_protocol": {
-      "observable_inequality": "F_avg_isotropic_1to2 > 5/6 + 3 * sigma_stat",
-      "apparatus_class": "Deterministic trace-preserving 1-to-2 qubit",
-      "refuting_outcome": "Deterministic universal 1-to-2 cloner",
-      "executable_check_ref": "PhysProof.buzek_hillery_optimality_matches_derived"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Quantum.BuzekHillery.cloneA_fidelity",

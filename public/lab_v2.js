@@ -56,8 +56,8 @@ export function etierV2Meta(etier) {
   const n = Number(etier);
   if (n === 4) {
     return {
-      label: 'etier=4 (E4 · 100% RAW KERNEL)',
-      short: 'E4 · RAW KERNEL',
+      label: 'etier=4 (E4 · COUNTS IN KERNEL)',
+      short: 'E4 · COUNTS IN KERNEL',
       cls: 'lv2-pill lv2-st-e4',
       cardCls: 'is-e4',
       tipKey: 'lab.quest.etier_e4',
@@ -65,7 +65,7 @@ export function etierV2Meta(etier) {
   }
   if (n === 5) {
     return {
-      label: 'etier=5 (E3.5 · OFF-KERNEL GPU SPLIT)',
+      label: 'etier=5 (E3.5 · DATA REDUCED OFF-KERNEL)',
       short: 'E3.5 · OFF-KERNEL',
       cls: 'lv2-pill lv2-st-e5',
       cardCls: 'is-e5',
@@ -769,7 +769,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
     ['OMNIBUS PREDICTIONS', plain(os.predictions_count), `DirectPriorFree: ${plain(os.prior_regimes?.DirectPriorFree)} · Cond: ${plain(os.prior_regimes?.ConditionalBranch)}`, 'is-pure', 'lab.v2.prior_regime'],
     ['REFUTATIONS & BANDS', `${plain(os.refutations_count)} / ${plain(os.bands_count)}`, 'Falsified rival bands / paper enclosures', 'is-live', 'lab.v2.lens_omnibus'],
     ['PADDED >10x BOUNDS', plain(os.padded_gt_10x_count), 'Exposed transparently via padding_ratio', 'is-sorry', 'lab.v2.padding_ratio'],
-    ['RAW E4 DISCHARGES', plain(os.raw_e4_count), '100% raw-count kernel closures (etier=4)', 'is-neon', 'lab.quest.etier_e4'],
+    ['RAW E4 DISCHARGES', plain(os.raw_e4_count), 'published counts, checked in the kernel (etier=4)', 'is-neon', 'lab.quest.etier_e4'],
     ['3-SHARD GZIP BUDGET', `${fmtBytes(v2Doc.shards?.lab_omnibus?.gz_bytes)} / ${fmtBytes(v2Doc.shards?.lab_campaigns?.gz_bytes)}`, 'Omnibus (<=65 KiB) / Campaigns (<=25 KiB)', 'is-pure', 'lab.v2.architecture'],
   ];
   for (const [k, v, s, cls, tk] of kpis) {
@@ -1910,7 +1910,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
     const triGrid = domEl('div', 'lv2-meta-grid');
     for (const [k, v, cls] of [
       ['3× COLAB AI ULTRA TREASURY', '00:30 --execute overnight sidecar (CEGIS crypto + Acrobot/Toffoli3Q)', 'is-pure'],
-      ['BROWSER WASM PROOFS #104–#112', 'E4 raw-data (#105–#108) · CartPole4D (#104) · RV64 TV (#109) · Quadrotor6D (#110) · Symplectic (#111) · 2-Qubit (#112)', 'is-pure'],
+      ['BROWSER WASM PROOFS #104–#112', 'Published measurements (#105–#108) · CartPole4D (#104) · RV64 TV (#109) · Quadrotor6D (#110) · Symplectic (#111) · 2-Qubit (#112)', 'is-pure'],
       ['BARE-METAL QEMU FLIGHT & QTEST BBC', 'vm-stage0-flight (CartPole & Quadrotor V->0, the bypass diverges) · qtest against real QEMU devices', 'is-neon'],
     ]) {
       const kv = tip(domEl('div', 'lv2-kv'), 'lab.quest.cu_meter');
@@ -1943,7 +1943,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
       })
     );
     const bTriStorz = tip(domEl('button', 'btn btn-xs', 'VERIFY #108 (STORZ BELL)'), 'lab.quest.verify_wasm');
-    bTriStorz.dataset.tipLive = 'storz_superconducting_bell_e4 · E4 raw superconducting Bell closure';
+    bTriStorz.dataset.tipLive = 'storz_superconducting_bell_e4 · E3 check of the published superconducting Bell result';
     bTriStorz.type = 'button';
     bTriStorz.addEventListener('click', () => onVerifyProof?.('storz_superconducting_bell_e4'));
     const aTriVm = tip(domEl('a', 'btn btn-xs', 'SILICON & METAL (#SOC) →'), 'lab.v2.metal_site');

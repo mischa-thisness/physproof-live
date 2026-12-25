@@ -18,6 +18,8 @@ from collections import Counter, defaultdict, deque
 from pathlib import Path
 from typing import Any
 
+import empirical_grades
+
 SYNTHETIC_DOI_RE = re.compile(r"^10\.0000/", re.I)
 
 BRIDGE_TIER_TO_NUM: dict[str, int] = {
@@ -268,6 +270,8 @@ def wire_compact_dossier(doc: dict[str, Any]) -> dict[str, Any]:
             pd.get("key_equation_ascii") or "",
             pd.get("glossary_anchors") or [],
         ]
+        if pd.get("try_it"):
+            out["pedagogy"].append(pd["try_it"])
     if isinstance(out.get("unification_pci"), dict):
         up = dict(out["unification_pci"])
         if tier == "standard":
@@ -372,11 +376,9 @@ def hydrate_wire_dossier(
     lit.setdefault("hypothesis_delta", "Exact compile-time kernel harness check.")
     ep = dict(lit.get("ecosystem_parity") or {})
     ep.setdefault("novelty_class", "upstream_port" if prov.get("upstream_code") else "scaffolding_or_toy")
-    ep.setdefault("mathlib4", "None.")
-    ep.setdefault("physlib_physlean", "Absent from Physlib.")
-    ep.setdefault("coq_rocq", "None.")
-    ep.setdefault("isabelle_afp", "None.")
-    ep.setdefault("other_lean", "Standalone PhysProof formalization.")
+    # The compact form carries only the novelty class. Say so, instead of inventing "None." answers.
+    for lib in ("mathlib4", "physlib_physlean", "coq_rocq", "isabelle_afp", "other_lean"):
+        ep.setdefault(lib, "Not recorded in the compact form.")
     lit["ecosystem_parity"] = ep
     doc["literature"] = lit
 
@@ -451,6 +453,8 @@ def hydrate_wire_dossier(
                 "key_equation_ascii": str(pd_l[2] or ""),
                 "glossary_anchors": list(pd_l[3] or []),
             }
+            if len(pd_l) > 4 and pd_l[4]:
+                doc["pedagogy"]["try_it"] = str(pd_l[4])
         else:
             doc.setdefault("pedagogy", None)
         raw_cfs = doc.get("counterfactuals") or []
@@ -1589,7 +1593,7 @@ def build_metadata_v2_and_pplg(
     raw_predictions: list[dict[str, Any]] = emp_dump.get("predictions") or []
     raw_discharges: list[dict[str, Any]] = emp_dump.get("discharges") or []
     raw_refutations: list[dict[str, Any]] = emp_dump.get("refutations") or []
-    raw_e3_witnesses: list[dict[str, Any]] = emp_dump.get("e3Witnesses") or []
+    raw_e3_witnesses: list[dict[str, Any]] = empirical_grades.counted_witnesses(emp_dump.get("e3Witnesses"))
     raw_e3_rejected: list[dict[str, Any]] = emp_dump.get("e3RejectedCandidates") or []
 
     meas_by_mod: dict[str, list[dict[str, Any]]] = {}
@@ -1665,46 +1669,16 @@ def build_metadata_v2_and_pplg(
         if tm:
             e3_rejected_by_mod.setdefault(tm, []).append(rj)
 
-    # 9b. Detect Track 3 E4 raw-data modules and E3.5 (etier=5) off-kernel split-kernel modules
-    e4_mods: set[str] = set()
-    e35_mods: set[str] = set(str(x) for x in (env_raw.get("e35Modules") or []) if x)
-    for mp_l3, l3d in layer3_by_mod.items():
-        if str((l3d.get("empirical") or {}).get("tier") or "") == "E3.5":
-            e35_mods.add(mp_l3)
-    for mp_rm, rm_doc in raw_mod_metrics.items():
-        if isinstance(rm_doc, dict) and str(rm_doc.get("empiricalTier") or "") == "E3.5":
-            e35_mods.add(mp_rm)
-    for m in modules:
-        mp = m["path"]
-        if mp.startswith(("PhysProof.Validation.", "PhysProof.Targets.TheoryCerts.")):
-            m_src_path = repo / str(m.get("rel") or "")
-            if m_src_path.is_file():
-                m_txt = m_src_path.read_text(encoding="utf-8", errors="replace")
-                if (
-                    "EmpiricalTier.E3_5" in m_txt
-                    or "class_c_empirical_unverified_by_kernel" in m_txt
-                    or re.search(r"\betier\s*:=\s*5\b", m_txt)
-                ):
-                    e35_mods.add(mp)
-    omnibus_src = (repo / "PhysProof" / "Validation" / "Omnibus.lean")
-    has_raw_reg = omnibus_src.is_file() and "def rawValidationRegistry" in omnibus_src.read_text(encoding="utf-8", errors="replace")
-    if has_raw_reg:
-        for m in modules:
-            mp = m["path"]
-            if mp.startswith("PhysProof.Validation.RawData.") and mp not in e35_mods:
-                e4_mods.add(mp)
-                if mp.endswith("Bridge"):
-                    for imp in mod_imports.get(mp, ()):
-                        if (
-                            imp.startswith("PhysProof.Physics.")
-                            or imp.startswith("PhysProof.Foundations.")
-                            or imp.startswith("PhysProof.Targets.")
-                        ) and imp not in e35_mods:
-                            e4_mods.add(imp)
-                            verified_e3_edges.add((mp, imp))
-                        elif imp.startswith("PhysProof.Validation.RawData."):
-                            verified_e3_edges.add((mp, imp))
-    e4_mods -= e35_mods
+    # 9b. The named grades. A folder, a file name or an import never raises a grade.
+    e4_mods: set[str] = {m["path"] for m in modules if m["path"] in empirical_grades.E4_MODULES}
+    e35_mods: set[str] = {m["path"] for m in modules if m["path"] in empirical_grades.E35_MODULES}
+    e3_certificates: set[str] = {m["path"] for m in modules if m["path"] in empirical_grades.E3_CERTIFICATES}
+    graded = e4_mods | e35_mods | e3_certificates
+    for bridge in sorted(graded):
+        if bridge.startswith("PhysProof.Validation.RawData.") and bridge.endswith("Bridge"):
+            for imp in mod_imports.get(bridge, ()):
+                if imp in graded or imp in verified_e3_by_mod:
+                    verified_e3_edges.add((bridge, imp))
 
     # Calibrate nanoda_closure_est_kb scaling factor from proofs.json real closures
     kb_ratios: list[float] = []
@@ -1972,7 +1946,7 @@ def build_metadata_v2_and_pplg(
             emp_tier = "E4"
         elif mpath in e35_mods:
             emp_tier = "E3.5"
-        elif mod_e3:
+        elif mod_e3 or mpath in e3_certificates:
             emp_tier = "E3"
         elif l3_doc and l3_doc.get("empirical", {}).get("tier"):
             emp_tier = str(l3_doc["empirical"]["tier"])

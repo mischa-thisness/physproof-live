@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "690f17fb2ead9ac543a2082f13f6e4ed6b3580f8c103924dab6a6509f7581df3",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "b5fceb644c36873c49eb747363e75f7e40d3640bde1fc2a08a9077d867573ea4"
+    "empirical_links_sha256": "135792869d78d7ea7a4a8946a99cc2b8191d7891c3084daefb713621313d96e0"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -52,18 +52,10 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Empirical observable linked to FineTuning.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.CosmologyComplexityEmpiricalLadderTest",
-        "validation_theorem": "PhysProof.cyclic_fine_tuning_boltzmann_brain_horizon_expands_at_desitter_entropy",
-        "theory_decl": "PhysProof.CyclicUniverse.bb_threshold_via_entropy",
-        "measurement_decl": "PhysProof.de_sitter_entropy_log10",
-        "citation_key": "doi:10.1051/0004-6361/201833910"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
@@ -108,18 +100,7 @@
     "primary_pillar": "gravity-holography",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "dimensionless / rational SI observable",
-    "codata_or_pdg_anchor": "CODATA 2022 / PDG 2024 rational constants",
-    "characteristic_lab_scale": "Published laboratory regime",
-    "breakdown_scale": "Outside certified PriorRegime domain",
-    "falsification_protocol": {
-      "observable_inequality": "|y_obs - y_th| <= k * sigma",
-      "apparatus_class": "Peer-reviewed experimental setup",
-      "refuting_outcome": "Measured band disjoint from theoretical",
-      "executable_check_ref": "PhysProof.cyclic_fine_tuning_boltzmann_brain_horizon_expands_at_desitter_entropy"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "past_hypothesis_is_entropy_minimum",

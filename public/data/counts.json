@@ -1,6 +1,6 @@
 {
   "schema": "ppl-counts-v1",
-  "version": "0.19.46",
+  "version": "0.19.48",
   "toolchain": "leanprover/lean4:v4.37.0",
   "lean_version": "4.37.0",
   "lean_minor": "4.37",
@@ -8,7 +8,7 @@
   "proofs_physproof": 97,
   "proofs_system": 46,
   "proofs_zero_axioms": 72,
-  "docs_indexed": 146,
+  "docs_indexed": 147,
   "predictions": 261,
   "refutations": 97,
   "bands": 60,

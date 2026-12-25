@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves finite-dimensional exact zero-defect equivalence.",
-    "formal_envelope": "Finite-dimensional tripartite density matrices with unitary pointer rotations, proving localHolevoDeficit_eq and localHolevoDeficit_zero_iff.",
-    "proof_engine": "Combines SSA weak monotonicity for weakQDDeficit."
+    "plain_thesis": "If three pieces of the surroundings each hold a nearly perfect copy of one fact about a system, the whole state is close to a simple broadcast form.",
+    "formal_envelope": "Gives an explicit bound on the distance, in terms of three measurable defects.",
+    "proof_engine": "Reads each copy with the pretty good measurement and adds up the errors."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -23,34 +23,36 @@
     "adversarial_guards": [
       "PhysProof.QuantumDarwinism.SpectrumBroadcastStrongQDApproximation.twoPairState_not_blocks_commute"
     ],
-    "audit_notes": "Pure-kernel synthesis (scope=none, 0 custom axioms, 0)."
+    "audit_notes": "Fully proved for three pieces. The approximate version is the new part."
   },
   "literature": {
     "bib_keys": [
       "Zurek2009",
+      "HorodeckiKorbiczHorodecki2015",
+      "LeOlayaCastro2019",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Zurek2009",
-        "ref": "Nat. Phys. 5, 181-188 ",
-        "role": "Original Quantum Darwinism mutual-information redundancy."
+        "bib_key": "LeOlayaCastro2019",
+        "ref": "PRL 122, 010403 (2019)",
+        "role": "Proves the exact equivalence."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "Phys. Rev. Lett. 122, 010403 (2019)",
-        "role": "Exact equivalence between Strong Quantum Darwinism plus Strong Independence and Spectrum Broadcast."
+        "ref": "Approximate version",
+        "role": "Our own bound for imperfect copies."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Specializes Le-Olaya-Castro N-fragment theory to three.",
+    "hypothesis_delta": "Three pieces, each of finite dimension.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Uses Mathlib4 unitaryGroup and finite-dimensional.",
-      "physlib_physlean": "Not covered in PhysLean/HepLean.",
-      "coq_rocq": "No Strong Quantum Darwinism or.",
-      "isabelle_afp": "No Quantum Darwinism or multipartite.",
-      "other_lean": "First machine-checked proof in any."
+      "mathlib4": "Mathlib supplies the general background, not this approximate broadcast theorem.",
+      "physlib_physlean": "No PhysLean formalization of this approximate broadcast theorem is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this approximate broadcast theorem is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this approximate broadcast theorem is recorded here.",
+      "other_lean": "No other Lean formalization of this approximate broadcast theorem is recorded here."
     }
   },
   "empirical": {
@@ -61,9 +63,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Finite-dimensional quantum system coupled to three.",
+      "validity_envelope": "A finite system with three finite pieces of surroundings.",
       "where_idealization_breaks": [
-        "Macroscopic environments with N >> 3 fragments."
+        "Real surroundings have far more than three pieces."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,18 +79,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Classical objectivity across three fragments splits into weakQDDeficit, local loss, and conditional correlation bounded via pgmLocalDilation.",
-    "paper_vs_kernel_trap": "Zero-defect Darwinism papers handle arbitrary fragment counts, while Lean restricts to three fragments and defines localHolevoDeficit explicitly.",
-    "key_equation_ascii": "exists V1,V2,V3 isometries, SBS3(sigma): TrDistan",
+    "physical_picture": "Why does everyone agree on where the chair is? Because the surroundings carry many copies of that fact, and each of us reads a different copy. This is quantum Darwinism. The theorem says that three nearly perfect copies force the whole state into a broadcast form.",
+    "paper_vs_kernel_trap": "Earlier work shows that perfect copies and the perfect broadcast form are equivalent. Here the copies may be imperfect, and `localLossSum` measures by how much.",
+    "key_equation_ascii": "distance <= sqrt(2 (correlation + loss)) + sqrt(deficit + loss)",
     "glossary_anchors": [
       "quantum-darwinism"
-    ]
+    ],
+    "try_it": "Copy a qubit a|0> + b|1> into three neighbours: a|0000> + b|1111>. Each neighbour alone tells you 0 or 1 with certainty. For |a|^2 = 1/2, each holds exactly 1 bit about the system."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Admissible pointer-basis alignment",
       "formal_binder": "(hU : AdmissiblePointer ρ U)",
-      "what_breaks_if_dropped": "Dropping conditionalTotalCorrelation ρ = 0 allows tripartite residual correlations and blocks strongQD_zero_defects_iff from producing FixedPointerSBS3.",
+      "what_breaks_if_dropped": "If the three pieces are correlated beyond their common fact, the state is not of broadcast form.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.QuantumDarwinism.SpectrumBroadcastStrongQDApproximation.admissible_pointerPrior_entropy",
       "witness_module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastStrongQDApproximation"
@@ -106,14 +109,15 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.QuantumDarwinism.SpectrumBroadcastStrongQDApproximation.strongQD_isometricSBS_approximation",
-    "informal_claim": "For every finite joint state on a system and three fragments, vanishing localHolevoDeficit characterizes exact local information saturation.",
+    "informal_claim": "Every state of a system and three fragments is, after local isometries, within the stated distance of a broadcast state.",
     "key_tactic_idioms": [
       "SSA weak-monotonic",
       "admissible unitary"
     ],
-    "anti_goodhart_lesson": "Weak Quantum Darwinism mutual-information saturation.",
+    "anti_goodhart_lesson": "Knowing much about the system is not enough. The copies must also be independent.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Generalize the tripartite fragment product (a x b)."
+  "open_next_step": "Extend the bound to any number of pieces.",
+  "history": "Zurek proposed quantum Darwinism in the 2000s. Horodecki, Korbicz and Horodecki described the broadcast form in 2015, and Le and Olaya-Castro proved the exact equivalence in 2019."
 }

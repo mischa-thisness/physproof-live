@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **Typecheck in Worktrees (`scripts/typecheck.mjs`, `package.json`):** `npm run check` now resolves `typescript/bin/tsc` from the local checkout, the parent repository's main git worktree (`git rev-parse --git-common-dir`), or `PATH` before giving a clear `npm ci` message, so clean worktrees without their own `node_modules/` can run `npm run check` directly.
+
+## [0.19.48] - 2026-12-24
+
+### Fixed
+- **Evidence Grades (`scripts/empirical_grades.py`, `scripts/metadata_v2.py`, `scripts/chronicle_build.py`, `scripts/verify_dossiers.py`):** `72` modules carry a lower grade, `62` of them `E0`. Modules with a laboratory check go from `93` to `34`, links from `2,701` to `683`, and theorems with both a laboratory check and a chip from `5` to `2`. A module earns `E4` or `E3.5` only by being named in `scripts/empirical_grades.py`, which also lists the recorded values that are theory numbers or whose number or source does not hold. No theorem or proof changed.
+- **Pillar Pages (`dossiers/`):** The pillar pages are rewritten in full sentences, with corrected novelty and credit lines, a small worked number, a short history and plain limits. The size limits are now `7,000 B` (deep) and `4,000 B` (standard).
+- **Graph Start-Up (`public/graph.js`):** The graph no longer uses two variables before they are set.
+
+## [0.19.47] - 2026-12-24
+
+### Added
+- **3D Ray-Traced Live Graph & Observatory Research Dossier (`docs/research/DR-20261225-A8D6_3d_ray_traced_live_graph_observatory.md`, `docs/README.md`, `public/docs_data.js`):** Published scrubbed Grade-A Deep Research dossier `DR-20261225-A8D6` (`89%` confidence, `113` primary/academic/codebase sources, `79` audited claims) specifying the `#graph` `3D α` toolbar mode, Hybrid Analytic Ray-Cast Impostors, `1,155` bundled 3D DAG trunks across `67` Minkowski causal `Z`-strata, `8.0 MiB` `64^3` L1-SH emissive froxels, peripheral Wasserstein-Landauer compute synchrotron rings, bi-directional `#live` fusion, and 32-inch 4K HDMI WebGPU `AUTO-DIRECTOR` Ambient Mode; indexed in Sanctuary Docs (`147` indexed docs) and bumped `ASSET_REV` to `0.19.47` (`/__edge_root_v181`).
+
 ## [0.19.46] - 2026-12-24
 
 ### Added (Path A Landmark Sweep `PP-0279`–`PP-0332` & Accurate Header Pillar Stats)

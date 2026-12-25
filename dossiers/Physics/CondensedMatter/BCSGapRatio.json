@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "2bd00b84fad64d765b64aab2c071c97c0d1d227403cf6f166f9244e67309179e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "0334e48dd5ea668a71a1733d4b97ea094b742e75a58399beaab9232f170a16fd"
+    "empirical_links_sha256": "48b4f3092b87aea0a9d060ef8136c9827d7a99548007855c504f28cec39a3f49"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -55,18 +55,10 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Dimensionless weak-coupling BCS superconducting.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.CondensedMatter.SuperconductorTest",
-        "validation_theorem": "PhysProof.sc_w12_bcs_gap_inversion_and_tc_ratio_matches_derived",
-        "theory_decl": "PhysProof.bcsGapRatio_mem_precise_band",
-        "measurement_decl": "PhysProof.ybco_critical_temp",
-        "citation_key": "doi:10.1103/physrevlett.58.908"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
@@ -111,18 +103,7 @@
     "primary_pillar": "many-body-condensed",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "1 (dimensionless energy ratio J / J)",
-    "codata_or_pdg_anchor": "CODATA 2022 exact SI Boltzmann constant k_B",
-    "characteristic_lab_scale": "2*Delta_0 ~ 0.36 to 3.05 meV and T_c ~ 1.18",
-    "breakdown_scale": "Strong electron-phonon coupling lambda_ep.",
-    "falsification_protocol": {
-      "observable_inequality": "|2 * Delta_0 / (k_B * T_c) - 3.53| <= 0.05",
-      "apparatus_class": "Cryogenic SIN/SIS Giaever quasiparticle",
-      "refuting_outcome": "Reproducible measurement outside [3.40, 3.65]",
-      "executable_check_ref": "PhysProof.sc_w12_bcs_gap_inversion_and_tc_ratio_matches_derived"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.bcsGapRatio_mem_precise_band",

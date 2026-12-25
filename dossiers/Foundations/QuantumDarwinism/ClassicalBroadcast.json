@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "3bb7f1226212e225ac93ec7bad173a6c00cb9364ae2cc7144532c471546dcf6d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "0d7a52ef5c98e79cd9702c9909d9b59dd33237e8a587c5bf179d9a2933cfe7fb"
+    "empirical_links_sha256": "6549e34343eaf79f519f8ab5dce962c4907147ce2401cd63a8b1c5e642ab7697"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -53,18 +53,10 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Empirical observable linked to ClassicalBroadcast.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfoEmpiricalLadderTest",
-        "validation_theorem": "PhysProof.classical_broadcast_sufficient_fraction_below_photonic_fidelity",
-        "theory_decl": "PhysProof.QuantumDarwinism.casBroadcast_minSufficientFraction",
-        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityA",
-        "citation_key": "doi:10.1016/j.scib.2019.03.032"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
@@ -111,18 +103,7 @@
     "primary_pillar": "quantum-info",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "dimensionless / rational SI observable",
-    "codata_or_pdg_anchor": "CODATA 2022 / PDG 2024 rational constants",
-    "characteristic_lab_scale": "Published laboratory regime",
-    "breakdown_scale": "Outside certified PriorRegime domain",
-    "falsification_protocol": {
-      "observable_inequality": "|y_obs - y_th| <= k * sigma",
-      "apparatus_class": "Peer-reviewed experimental setup",
-      "refuting_outcome": "Measured band disjoint from theoretical interval",
-      "executable_check_ref": "PhysProof.classical_broadcast_sufficient_fraction_below_photonic_fidelity"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "casBroadcast_redundancy",

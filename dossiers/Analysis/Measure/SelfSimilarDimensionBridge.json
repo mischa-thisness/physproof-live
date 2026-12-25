@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure-kernel bridge re-exporting `entropy_rate_dimension` to equate lower Hausdorff dimension with the capped entropy-rate-to-Lyapunov ratio.",
+    "plain_thesis": "The dimension of a self-similar measure on the line is its entropy rate divided by its rate of shrinking, capped at 1, even when the copies overlap.",
     "formal_envelope": "Quantifies over finite nonempty index types iota, upstream systems S : OAI.EntropyRateDimension.System.",
     "proof_engine": "Re-exports the upstream OAI.EntropyRateDimension equality via exact and simp."
   },
@@ -32,7 +32,7 @@
       "origin": {
         "bib_key": "GelfandVilenkin1964",
         "ref": "Vol. 4, Ch. I & III",
-        "role": "Classical analysis of singular versus absolutely continuous Borel probability measures on Euclidean."
+        "role": "General background on measures on the line."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
@@ -44,11 +44,11 @@
     "hypothesis_delta": "Packages all IFS contraction, weight, and separation/entropy structure inside upstream OAI.EntropyRateDimension.System iota.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
-      "mathlib4": "Mathlib4 defines Hausdorff measure and.",
+      "mathlib4": "Mathlib supplies the general background, not the dimension of self-similar measures.",
       "physlib_physlean": "Not covered in PhysLean/HepLean.",
-      "coq_rocq": "No Hausdorff dimension or self-similar.",
-      "isabelle_afp": "AFP includes basic measure theory.",
-      "other_lean": "Bridges OpenAIMath2026 OAI.EntropyRateDimension into PhysProof."
+      "coq_rocq": "No Rocq/Coq formalization of the dimension of self-similar measures is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of the dimension of self-similar measures is recorded here.",
+      "other_lean": "The proof is vendored from OpenAI's openai/math repository."
     }
   },
   "empirical": {
@@ -61,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Pure mathematical geometric measure theory on R (E0, no direct).",
       "where_idealization_breaks": [
-        "Finite pixel or experimental cutoffs where asymptotic fine-scale Hausdorff."
+        "A measured fractal has a smallest scale, so its dimension is a fit over a finite range."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,14 +75,15 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Repeated contractions of a finite 1D iterated function system concentrate probability onto a self-similar.",
-    "paper_vs_kernel_trap": "Paper treatments write dim_H(mu) = min(1, h / chi) in real arithmetic under separate contraction.",
+    "physical_picture": "Shrink a picture, make copies, and repeat for ever. The self-similar dust that is left has a dimension that need not be a whole number. It equals the information gained per step divided by how fast things shrink, capped at 1. The hard case is when the copies overlap.",
+    "paper_vs_kernel_trap": "Many papers assume that the copies stay apart, where the formula is classical. `entropy_rate_dimension` has no separation hypothesis: it uses the entropy rate, which already accounts for exact overlaps, in place of the entropy of a single step.",
     "key_equation_ascii": "dim_H_lower(mu) = min(1, h(S, mu) / chi(S, mu))",
     "glossary_anchors": [
       "assert-pure-kernel",
       "mathlib4",
       "gate0-anti-goodhart"
-    ]
+    ],
+    "try_it": "The middle-thirds Cantor set gains ln 2 per step and shrinks by ln 3, so its dimension is ln 2 / ln 3 = 0.631. Now raise the shrinking ratio past 1/2: the copies overlap, and counting alone no longer gives the answer."
   },
   "counterfactuals": [
     {
@@ -106,11 +107,12 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Analysis.Measure.SelfSimilarDimension.entropy_rate_dimension",
-    "informal_claim": "For any finite nonempty index type iota, system S : OAI.EntropyRateDimension.System iota.",
+    "informal_claim": "The dimension of a self-similar measure on the line is its entropy rate divided by its rate of shrinking, capped at 1, even when the copies overlap.",
     "key_tactic_idioms": [],
     "anti_goodhart_lesson": "Casting real-valued dimension ratios min(1, h / chi) into ENNReal.ofReal.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove compatibility between OAI.EntropyRateDimension.lowerHausdorffDimension and Mathlib's dimH of measure supports."
+  "open_next_step": "Prove compatibility between OAI.EntropyRateDimension.lowerHausdorffDimension and Mathlib's dimH of measure supports.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
 }

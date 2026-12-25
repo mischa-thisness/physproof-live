@@ -12,43 +12,44 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes analytic orbits, analytic-vector subspaces, local exponential series, and Nelson's essential self-adjointness theorem.",
-    "formal_envelope": "Defines AnalyticOrbit, analyticSubmodule, uniformAnalyticSubmodule, and expOrbit, culminating in nelson_from_route proving symmetric operators.",
-    "proof_engine": "Factorial power-series domination, Cauchy antidiagonal bilinear rearrangements, and norm continuity."
+    "plain_thesis": "If enough states can be evolved by summing the exponential series, a symmetric operator generates a true evolution. This part produces a length-preserving map at a fixed time.",
+    "formal_envelope": "Includes Nelson's theorem: enough such states make the operator essentially self-adjoint.",
+    "proof_engine": "Compares the series with a geometric series and rearranges products."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel development with zero sorrys, zero custom axioms, and scope=none; proves abstract."
+    "audit_notes": "Fully proved. The older name ending in _axiom is historical."
   },
   "literature": {
     "bib_keys": [
+      "Nelson1959AnalyticVectors",
       "ReedSimon1975",
       "Schmudgen2012"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Thm. X.39",
-        "role": "Analytic vectors and Nelson criterion for essential self-adjointness"
+        "bib_key": "Nelson1959AnalyticVectors",
+        "ref": "Ann. Math. 70, 572 (1959)",
+        "role": "Introduces analytic vectors and the criterion."
       },
       "direct_formalized_source": {
         "bib_key": "Schmudgen2012",
-        "ref": "Ch. 7.4",
-        "role": "Analytic orbit radius bounds, subspace closure, and local exponential series"
+        "ref": "Section 7.4",
+        "role": "Textbook proof followed here."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Packages an explicit sequence seq in T.domain satisfying stepwise operator recurrence seq_step.",
+    "hypothesis_delta": "A state comes with the explicit sequence T x, T^2 x and so forth.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Lacks unbounded analytic vectors and.",
-      "physlib_physlean": "Absent; no unbounded Hilbert self-adjointness.",
-      "coq_rocq": "Absent from MathComp-Analysis and Coquelicot",
-      "isabelle_afp": "Absent; AFP covers bounded operators.",
-      "other_lean": "Absent in PrimeNumberTheoremAnd and FormalConjectures"
+      "mathlib4": "Mathlib supplies the general background, not Nelson's theorem.",
+      "physlib_physlean": "No PhysLean formalization of Nelson's theorem is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of Nelson's theorem is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of Nelson's theorem is recorded here.",
+      "other_lean": "No other Lean formalization of Nelson's theorem is recorded here."
     }
   },
   "empirical": {
@@ -59,9 +60,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Complete complex inner product spaces with densely defined unbounded linear.",
+      "validity_envelope": "Symmetric operators on complex Hilbert spaces.",
       "where_idealization_breaks": [
-        "Self-adjoint operators lacking a dense analytic core on singular."
+        "An operator can be self-adjoint and still have no easy analytic vectors to exhibit."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,20 +76,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "An `AnalyticOrbit` yields a convergent short-time Taylor series within its positive radius `R`.",
-    "paper_vs_kernel_trap": "Textbooks write iterated powers casually, whereas Lean restricts T.toFun to T.domain and requires explicit seq_in_domain.",
-    "key_equation_ascii": "sum_{n>=0} (||seq_n|| * R^n / n!) < infinity, seq_{n+1} = T(seq_n)",
+    "physical_picture": "To run a quantum system forward in time its energy must be more than symmetric. Nelson found a hands-on test: if enough states, the analytic vectors, can be evolved by simply summing the exponential series, then the time evolution exists and is unique.",
+    "paper_vs_kernel_trap": "The powers T^n x make sense only while each result stays in the domain. `AnalyticOrbit` carries that sequence with it; textbooks leave it silent.",
+    "key_equation_ascii": "sum over n of  || T^n x || R^n / n!  < infinity   for some R > 0",
     "glossary_anchors": [
       "lean4",
       "mathlib4",
       "aqft-wightman"
-    ]
+    ],
+    "try_it": "For the harmonic oscillator, an energy state has T^n x = E^n x, and the sum is exp(E R): it passes for every R. Momentum on an interval, with waves that vanish at both ends, fails. It has many possible evolutions."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Positive convergence radius",
       "formal_binder": "(hR : 0 < R)",
-      "what_breaks_if_dropped": "Allowing zero radius empties the open convergence disk of expOrbit, collapsing.",
+      "what_breaks_if_dropped": "With R = 0 every vector would qualify and the test would say nothing.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -106,16 +108,17 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.UnboundedOperator.exists_global_isometry_of_dense_uniform_analytic",
-    "informal_claim": "Bundles an iterative T.domain orbit sequence starting at x whose norms satisfy.",
+    "informal_claim": "If a symmetric operator has a dense set of vectors analytic beyond |s|, its exponential series at time s extends to one length-preserving map.",
     "key_tactic_idioms": [
       "have",
       "rw",
       "exact",
       "simp"
     ],
-    "anti_goodhart_lesson": "Defining analyticity without the step-by-step domain witness seq_in_domain silently collapses.",
+    "anti_goodhart_lesson": "An analytic vector must bring its sequence of powers, or the definition is empty.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Instantiate dense analytic vectors on concrete harmonic-oscillator Fock bases."
+  "open_next_step": "Apply it to the harmonic oscillator.",
+  "history": "Nelson published the criterion in 1959."
 }

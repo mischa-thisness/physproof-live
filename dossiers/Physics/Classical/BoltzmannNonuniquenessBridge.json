@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure-kernel bridge re-exporting upstream OAI.BoltzmannNonuniqueness nonuniqueness of admissible global evolutions with strong early regularity.",
+    "plain_thesis": "The Boltzmann equation for hard spheres in a periodic box has two different global weak solutions that start from the same gas.",
     "formal_envelope": "Thin term-alias wrapper over OAI.BoltzmannNonuniqueness predicates (Density, BoundedVelocitySupport, Evolution, AdmissibleGlobal, StrongEarly) and volume-a.e.",
     "proof_engine": "Delegates all kinetic PDE construction to the vendored upstream library."
   },
@@ -31,8 +31,8 @@
     "lineage": {
       "origin": {
         "bib_key": "Arnold1989",
-        "ref": "Classical hard-sphere phase-space dynamics underlying k",
-        "role": "Foundational classical mechanics backdrop from which Boltzmann-Grad kinetic coarse-graining diverges into statistical."
+        "ref": "General reference",
+        "role": "Background on the mechanics of colliding spheres."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
@@ -44,11 +44,11 @@
     "hypothesis_delta": "Establishes nonuniqueness inside admissible global renormalized solutions despite bounded initial velocity support.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
-      "mathlib4": "Mathlib4 has measure and L1 spaces but no.",
-      "physlib_physlean": "PhysLean focuses on classical kinematics, gauge structures.",
-      "coq_rocq": "No formalization of periodic hard-sphere Boltzmann nonuniqueness exists.",
-      "isabelle_afp": "No kinetic Boltzmann PDE nonuniqueness developments in Isabelle.",
-      "other_lean": "Bridges the vendored openai-math OAI.BoltzmannNonuniqueness development under PhysProof."
+      "mathlib4": "Mathlib supplies the general background, not the Boltzmann equation.",
+      "physlib_physlean": "No PhysLean formalization of the Boltzmann equation is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of the Boltzmann equation is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of the Boltzmann equation is recorded here.",
+      "other_lean": "The proof is vendored from OpenAI's openai/math repository."
     }
   },
   "empirical": {
@@ -75,14 +75,15 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In the continuum Boltzmann-Grad limit, multi-scale collisions in a periodic hard-sphere gas branch one compactly.",
-    "paper_vs_kernel_trap": "This module is a zero-lemma term alias for OAI.BoltzmannNonuniqueness.nonuniqueness; PDE fidelity depends entirely on upstream Density.",
+    "physical_picture": "Boltzmann's equation says how a gas settles. DiPerna and Lions showed that it always has solutions of a weak kind. This says that kind is too weak: the same gas at the start can have two futures.",
+    "paper_vs_kernel_trap": "Both solutions in `periodic_hard_sphere_boltzmann_nonuniqueness` have finite entropy and energy bounds, are continuous in the weak sense for all time, and are strongly continuous early on. The theorem does not say that a real gas has two futures; it says that this notion of solution does not single one out.",
     "key_equation_ascii": "exists f0 (bounded-v), exists F != G: AdmissibleGlobal(f0, F) & AdmissibleGlobal(f0)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",
       "blind-lean-audit"
-    ]
+    ],
+    "try_it": "Compare with the ordinary equation x' = sqrt(x), x(0) = 0. Both x = 0 and x = t^2 / 4 solve it. One start and two futures is possible when the equation is not smooth enough."
   },
   "counterfactuals": [
     {
@@ -106,7 +107,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Physics.Classical.BoltzmannNonuniqueness.periodic_hard_sphere_boltzmann_nonuniqueness",
-    "informal_claim": "There exist a bounded-velocity initial density f0, horizon T, and two admissible global.",
+    "informal_claim": "The Boltzmann equation for hard spheres in a periodic box has two different global weak solutions that start from the same gas.",
     "key_tactic_idioms": [],
     "anti_goodhart_lesson": "Existential PDE nonuniqueness claims are vulnerable to weak admissibility predicates.",
     "difficulty_tier": "grad_research"
@@ -118,5 +119,7 @@
     "os_rom": null,
     "featured_decls": []
   },
-  "open_next_step": "Unpack the bundled OAI.BoltzmannNonuniqueness predicates into explicit Mathlib MeasureTheory and L1."
+  "open_next_step": "Unpack the bundled OAI.BoltzmannNonuniqueness predicates into explicit Mathlib MeasureTheory and L1.",
+  "history": "Boltzmann wrote the equation in 1872. DiPerna and Lions constructed global weak solutions in 1989 and left uniqueness open.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
 }

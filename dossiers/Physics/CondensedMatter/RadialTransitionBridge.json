@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure-kernel bridge module witnessing the existence of a bounded, continuous, algebraically decaying, thermodynamically stable radial pair potential exhibiting.",
-    "formal_envelope": "Re-exports OAI.RadialTransition.main under AssertPureKernel, witnessing p > 0 with IsPackingDensity p, bounded continuous potential phi, constants.",
+    "plain_thesis": "There is a smooth force between particles in space, depending only on distance, for which the free energy has a corner at one definite temperature: a first-order phase transition.",
+    "formal_envelope": "The potential is continuous, bounded, stable and decays algebraically. The corner sits at an inverse temperature between 7/8 and 9/8.",
     "proof_engine": "Thin wrapper discharging the existential conjunctive theorem from vendored OAI.RadialTransition via exact, simp."
   },
   "epistemic_audit": {
@@ -33,8 +33,8 @@
     "lineage": {
       "origin": {
         "bib_key": "GlimmJaffe1987",
-        "ref": "Classical and quantum statistical mechanics phase trans",
-        "role": "Foundational rigorous characterization of phase transitions via thermodynamic free-energy derivative singularities."
+        "ref": "General reference",
+        "role": "Background on phase transitions in statistical mechanics."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
@@ -77,14 +77,15 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Proving a genuine first-order phase transition in a continuum particle system with a smooth, isotropic, purely pair-wise potential.",
-    "paper_vs_kernel_trap": "This theorem is an existential mathematical construction wrapped from OAI.RadialTransition: it proves that some admissible continuous radial pair potential.",
+    "physical_picture": "Water boils at one sharp temperature. Proving a phase transition from particles pushing and pulling on each other is so hard that even one clean example is news. Here is one: a force depending only on distance, with a jump at a definite temperature.",
+    "paper_vs_kernel_trap": "`radial_pair_potential_phase_transition` says that some potential works. It is built for the purpose and is not the force between real atoms. A corner means that the slope of the free energy f jumps there, so the energy per particle jumps too.",
     "key_equation_ascii": "exists p > 0, phi continuous bounded stable radial, beta_c : D^- f(beta_c) != D^+ f(b)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",
       "lean4"
-    ]
+    ],
+    "try_it": "Sketch f against inverse temperature: a curve with a visible corner between 7/8 and 9/8. Beside it draw its slope, which steps down at the same point. The step is the latent heat."
   },
   "counterfactuals": [
     {
@@ -113,7 +114,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Physics.CondensedMatter.RadialTransition.radial_pair_potential_phase_transition",
-    "informal_claim": "There exist a positive packing density p, a bounded continuous radial pair potential with positive Ruelle.",
+    "informal_claim": "There is a smooth force between particles in space, depending only on distance, for which the free energy has a corner at one definite temperature: a first-order phase transition.",
     "key_tactic_idioms": [],
     "anti_goodhart_lesson": "Constructing a discontinuous hard-core step potential or a thermodynamically unstable collapse potential makes free-energy.",
     "difficulty_tier": "grad_research"
@@ -130,5 +131,7 @@
       }
     ]
   },
-  "open_next_step": "Complement this continuum first-order canonical free-energy corner witness with a high-temperature virial/cluster expansion uniqueness."
+  "open_next_step": "Complement this continuum first-order canonical free-energy corner witness with a high-temperature virial/cluster expansion uniqueness.",
+  "history": "Ruelle proved a transition for a two-species gas in 1971. Lebowitz, Mazel and Presutti treated long but finite-range forces in 1999.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
 }

@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves both 16-dimensional complex chiral spinor representations of Euclidean Spin(10) are irreducible, establishing pure.",
-    "formal_envelope": "Composes five diagonal Euclidean Spin(10) bit filters with paired bit-flip routing.",
-    "proof_engine": "Eigenvalue bit filters, five-bit coordinate projection, and explicit double-flip path."
+    "plain_thesis": "Each of the two 16-dimensional spinor representations of Spin(10) is irreducible: no smaller space of states is closed under the symmetry.",
+    "formal_envelope": "Works with explicit group elements and five-bit labels.",
+    "proof_engine": "Five rotations read off the bits, and paired flips connect all allowed labels."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -31,24 +31,24 @@
     "lineage": {
       "origin": {
         "bib_key": "Humphreys1972",
-        "ref": "Ch. VI, D5 half-spin modules",
-        "role": "Classical irreducibility of half-spin representations via Cartan weight separation"
+        "ref": "Chapter VI",
+        "role": "Background: half-spin representations."
       },
       "direct_formalized_source": {
         "bib_key": "BaezHuerta2010",
-        "ref": "Sec. 4.2, Spin(10) chiral 16-plets",
-        "role": "Coordinate-plane rotations separating five-bit occupation states of fixed parity"
+        "ref": "Section 4.2",
+        "role": "Describes the 16 states as five-bit labels."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces Lie algebra highest-weight machinery with constructive group-level Spin(10) Gaussian-integer phase projectors.",
+    "hypothesis_delta": "Uses explicit group elements in place of highest weights.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib4 has general Submodule irreducibility.",
-      "physlib_physlean": "PhysLean treats 16-plet representations at.",
-      "coq_rocq": "No formal proof of Spin(10).",
-      "isabelle_afp": "No Spin(10) half-spinor irreducibility theorem.",
-      "other_lean": "Builds directly on PhysProof EuclideanSpin10Spinor."
+      "mathlib4": "Mathlib supplies the general background, not the irreducibility of the Spin(10) spinors.",
+      "physlib_physlean": "No PhysLean formalization of the irreducibility of the Spin(10) spinors is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of the irreducibility of the Spin(10) spinors is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of the irreducibility of the Spin(10) spinors is recorded here.",
+      "other_lean": "No other Lean formalization of the irreducibility of the Spin(10) spinors is recorded here."
     }
   },
   "empirical": {
@@ -61,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Exact for finite-dimensional complex submodules invariant under the compact Euclidean.",
       "where_idealization_breaks": [
-        "Unbroken Spin(10) irreducibility holds only above the GUT symmetry-breaking."
+        "In nature the symmetry, if it exists, is broken at a very high energy."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,19 +75,20 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Five orthogonal coordinate-plane Spin(10) elements separate five-bit occupation states by phase, while paired bit.",
-    "paper_vs_kernel_trap": "Textbooks use complexified D5 Lie algebras, whereas Lean requires genuine Spin(10) group elements plus explicit.",
-    "key_equation_ascii": "Representation.IsIrreducible (chiralRep b)",
+    "physical_picture": "Write five yes/no answers and keep only the lists with an even number of yeses. There are 16, and they are exactly one family of matter: 1 + 10 + 5, with a right-handed neutrino included. The theorem says that no smaller set is closed under Spin(10), so the family is one object.",
+    "paper_vs_kernel_trap": "Textbooks argue with weights of the Lie algebra. Here `chiralRep` is a representation of the group itself. Single flips would mix the two halves, so only paired flips are allowed.",
+    "key_equation_ascii": "32 = 16 + 16,   16 = 1 + 10 + 5   (0, 2 or 4 yeses among five)",
     "glossary_anchors": [
       "pp-pillars",
       "constructivity"
-    ]
+    ],
+    "try_it": "Count the lists with 0, 2 and 4 yeses: 1, 10 and 5. In SU(5) language these are the right-handed neutrino, the group of 10 and the 5-bar."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Equal occupation bit-parity",
       "formal_binder": "parity s = parity t",
-      "what_breaks_if_dropped": "Dropping equal parity falsifies route_matches because paired bit-flips preserve parity, leaving opposite-chirality states unreachable.",
+      "what_breaks_if_dropped": "Labels of different parity can never be joined by paired flips.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -105,7 +106,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.EuclideanSpin10SpinorIrreducible.chiralRep_isIrreducible",
-    "informal_claim": "Both 16-dimensional complex chiral spinor representations of Euclidean Spin(10) have no proper.",
+    "informal_claim": "Both 16-dimensional spinor representations of Spin(10) are irreducible.",
     "key_tactic_idioms": [
       "have",
       "exact",
@@ -127,5 +128,6 @@
       }
     ]
   },
-  "open_next_step": "Combine chiral irreducibility and unitary structure with Schur's lemma."
+  "open_next_step": "Classify the maps between the two spinors.",
+  "history": "Georgi, and independently Fritzsch and Minkowski, proposed Spin(10) unification around 1975."
 }
