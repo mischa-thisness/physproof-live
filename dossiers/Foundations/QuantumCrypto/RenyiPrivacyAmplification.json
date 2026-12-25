@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves Dupuis (2023) Theorem 8 CQ Renyi-alpha PA, wcMac61 composition, and the i.i.d. tensor-power chain rule discharging Eq. (15) h15.",
-    "formal_envelope": "Finite alphabets X, Y, K, CQ states rho_XE, and i.i.d. tensor powers with PSD substates q*rho_cond <= rho^{otimes n}.",
-    "proof_engine": "SVD Schatten norms, Hadamard three-lines interpolation, tensor-power Renyi superadditivity, and substate monotonicity."
+    "plain_thesis": "Hashing still yields a secret key when the eavesdropper holds a quantum memory entangled with the data, and the theorem bounds how far that key is from perfect.",
+    "formal_envelope": "Proves Theorem 8 of Dupuis (2023) in finite dimension, adds an authentication tag, and treats many independent copies.",
+    "proof_engine": "Bounds operator norms by interpolation between two easy cases."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.Foundations.QuantumCrypto.constHash_not_exactTwoUniversal"
     ],
-    "audit_notes": "Clean-room CC0-1.0 CQ PA, wcMac61 composition, and i.i.d. Renyi chain rule discharging h15 (blind /lean-audit 3/3 PASS; i.i.d. lift scope)."
+    "audit_notes": "Fully proved in our own code. Covers one block of data and independent copies of it."
   },
   "literature": {
     "bib_keys": [
@@ -34,24 +34,24 @@
     "lineage": {
       "origin": {
         "bib_key": "Dupuis2021",
-        "ref": "IEEE Trans. Inf. Theory 69(12), 7784-7792 (arXiv:2105.0)",
-        "role": "Direct unsmoothed sandwiched Renyi-alpha privacy amplification against quantum side information"
+        "ref": "IEEE Trans. Inf. Theory 69, 7784 (2023)",
+        "role": "Proves privacy amplification without smoothing."
       },
       "direct_formalized_source": {
         "bib_key": "Dupuis2021",
-        "ref": "Theorem 8 CQ Renyi-alpha PA + Deng2026FVQKD wcMac61 com",
-        "role": "Formalized Schatten interpolation proof and authenticated CQ trace-distance bound"
+        "ref": "Theorem 8, arXiv:2105.05342",
+        "role": "The theorem formalized here."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Proves Dupuis (2023) Theorem 8 for finite-dimensional classical-quantum MState (X x E).",
+    "hypothesis_delta": "Finite dimension, a parameter alpha between 1 and 2, and an exactly two-universal hash.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Builds on Mathlib4 Phragmen-Lindelof complex strip analysis, inner-product.",
-      "physlib_physlean": "No quantum key distribution or sandwiched Renyi privacy.",
-      "coq_rocq": "Extends diagonal post-processing models (such as Deng 2026).",
-      "isabelle_afp": "Isabelle/AFP covers classical Carter-Wegman hashing and basic projective.",
-      "other_lean": "Upgrades Lean-QuantumInfo HermitianMat/MState infrastructure with SVD Schatten norms."
+      "mathlib4": "Mathlib supplies the general background, not this bound against quantum memories.",
+      "physlib_physlean": "No PhysLean formalization of this bound against quantum memories is recorded here.",
+      "coq_rocq": "Deng and Ji (2026) formalize the classical steps of key distribution.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this bound against quantum memories is recorded here.",
+      "other_lean": "No other Lean formalization of this bound against quantum memories is recorded here."
     }
   },
   "empirical": {
@@ -62,9 +62,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Holds across all models satisfying the explicit Lean.",
+      "validity_envelope": "Finite-dimensional states in which the raw key is classical and the eavesdropper's part is quantum.",
       "where_idealization_breaks": [
-        "Fails outside the formalized domain."
+        "The theorem does not say how to estimate the leakage from measured error rates."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -78,20 +78,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Applying a two-universal hash to Alice's raw key decouples it from Eve's entangled quantum memory up to the sandwiched Rényi error bound.",
-    "paper_vs_kernel_trap": "Textbook privacy-amplification proofs invoke operator-monotone calculus implicitly, whereas authenticated_cq_renyi_pa_composable_security constructs explicit SVD Schatten norms.",
-    "key_equation_ascii": "TrDistance (wcMac61AuthCQRenyiPAState h ρ m₁ m₂ hne t₁ t₂ ρForged) ((MState.uniform : MState (K × C)) ⊗ᴹ ρ.traceLeft) ≤ (2 : ℝ) ^ (2 / α - 2) * (2 : ℝ) ^ (((α - 1) / α) * (Real.logb 2 (Fintype.card C) - sandwichedRenyiCond α ρ.m σ.m)) + 1 / (P61 : ℝ)",
+    "physical_picture": "Now the eavesdropper keeps a quantum memory entangled with your data. The theorem says that hashing with a random recipe still works, a step called privacy amplification, and it says exactly how many secret bits survive for a given amount of leakage.",
+    "paper_vs_kernel_trap": "Many proofs first smooth the state, which costs extra terms. Dupuis avoids that with a Renyi entropy, `sandwichedRenyiCond`. The theorem starts after the raw key is known; estimating the leakage from an experiment is a separate step.",
+    "key_equation_ascii": "distance <= 2^(2/alpha - 2) * 2^( ((alpha-1)/alpha) (key bits - H_alpha) ) + 1 / (2^61 - 1)",
     "glossary_anchors": [
       "mac61",
       "assert-pure-kernel",
       "headline-scope-ledger"
-    ]
+    ],
+    "try_it": "Take alpha = 2. The first factor is 1/2 and the exponent is (key bits - H) / 2. With 300 secret bits and a key of 200 bits the distance is 2^(-51). Every 2 bits given up halve it."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Exact two-universality of the compression hash family",
       "formal_binder": "(hHash : IsExactTwoUniversal h)",
-      "what_breaks_if_dropped": "Replacing the two-universal family with constHash violates collision bounds and forces positive.",
+      "what_breaks_if_dropped": "A constant hash gives the same key every time and is as far from uniform as possible.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Foundations.QuantumCrypto.constHash_breaks_cq_pa_security",
       "witness_module": "PhysProof.Foundations.QuantumCrypto.RenyiPrivacyAmplification"
@@ -109,13 +110,13 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Foundations.QuantumCrypto.authenticated_cq_renyi_pa_composable_security",
-    "informal_claim": "For any bipartite classical-quantum state rho_XE, alpha in (1, 2], exact two-universal hash.",
+    "informal_claim": "For alpha between 1 and 2 and an exactly two-universal hash, the authenticated key is close to uniform and independent of a quantum eavesdropper, with the stated bound.",
     "key_tactic_idioms": [
       "Phragmen-Lindelof Hadama",
       "SVD Schatten-1 to Schatt",
       "non-diagonal cqTwoQubitW"
     ],
-    "anti_goodhart_lesson": "Restricting rho_XE to diagonal classical matrices would miss quantum coherence.",
+    "anti_goodhart_lesson": "Testing on classical states alone would miss the difficulty, which is entanglement.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -134,5 +135,6 @@
       }
     ]
   },
-  "open_next_step": "Connect finite-block BB84/entanglement-based parameter estimation directly to the sandwiched Renyi-alpha conditional."
+  "open_next_step": "Connect the bound to error rates measured in a protocol.",
+  "history": "Renner proved in 2005 that hashing works against quantum memories. Dupuis found this version without smoothing in 2021; it was published in 2023."
 }

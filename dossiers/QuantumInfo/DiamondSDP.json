@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes stabilized diamond distance between finite quantum channels, Watrous dual SDP upper bounds.",
-    "formal_envelope": "Pairs of CPTPMap channels over nonempty finite Fintype spaces, taking the trace-distance.",
-    "proof_engine": "Helstrom projector duality, Choi transpose identities, and rational SDP certificates."
+    "plain_thesis": "Any matrix that passes three simple tests gives a guaranteed upper limit on the worst-case error of a quantum gate.",
+    "formal_envelope": "Applied to dephasing noise measured on an IBM processor, with exact fractions.",
+    "proof_engine": "Pairs the matrix with any possible experiment and compares traces."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.QuantumInfo.DiamondSDP.negControl_infeasible_dual_sdp_rejected"
     ],
-    "audit_notes": "Pure-kernel channel-metric and SDP verifier with zero custom axioms or sorrys."
+    "audit_notes": "Fully proved. The equality between the best upper and lower limits is not proved in general."
   },
   "literature": {
     "bib_keys": [
@@ -33,24 +33,24 @@
     "lineage": {
       "origin": {
         "bib_key": "NielsenChuang2010",
-        "ref": "Ch. 9.2, Trace distance and operational channel disting",
-        "role": "Helstrom trace-distance distinguishability stabilized over ancilla systems"
+        "ref": "Chapter 9",
+        "role": "Background: distances between processes."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "DiamondSDP & RatDualSDPWitness verifier",
-        "role": "Watrous dual-SDP weak duality and rational LDL^T certificate soundness"
+        "ref": "DiamondSDP",
+        "role": "Our own checker for Watrous' conditions."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Proves weak Watrous dual SDP upper bounds rather than general strong duality.",
+    "hypothesis_delta": "Gives upper limits. For dephasing noise the exact value is also proved.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Extends Mathlib4 Matrix.PosSemidef and sSup.",
-      "physlib_physlean": "Not present in PhysLean.",
-      "coq_rocq": "No Watrous dual-SDP diamond-distance verifier.",
-      "isabelle_afp": "No diamond-norm SDP certificate checker.",
-      "other_lean": "First Lean 4 kernel-verified rational."
+      "mathlib4": "Mathlib supplies the general background, not certified diamond distances.",
+      "physlib_physlean": "No PhysLean formalization of certified diamond distances is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of certified diamond distances is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of certified diamond distances is recorded here.",
+      "other_lean": "No other Lean formalization of certified diamond distances is recorded here."
     }
   },
   "empirical": {
@@ -63,7 +63,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Worst-case single-shot distinguishability between two Markovian finite-dimensional CPTP gates.",
       "where_idealization_breaks": [
-        "SPAM errors in experimental process tomography can yield slightly."
+        "Errors in preparing and reading qubits are not separated from errors of the gate."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,20 +77,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Quantum channels acting similarly on unentangled inputs can diverge sharply when applied to one.",
-    "paper_vs_kernel_trap": "Numerical gate tomography relies on floating-point SDP solvers whose approximate dual matrices violate exact positivity.",
-    "key_equation_ascii": "Z >= 0, Z >= choi(Phi) - choi(Psi), Tr_out(Z) <= lam * I_in  ==>  diamondDistance(Phi)",
+    "physical_picture": "How wrong is a quantum gate at worst? You must test it with every possible input, including one half of an entangled pair. The diamond distance is that worst case, and this file proves upper limits on it with exact fractions, starting from real device data.",
+    "paper_vs_kernel_trap": "Numerical programs return matrices that are positive only up to rounding. `RatDualSDPWitness` uses fractions, so positivity is exact. The check on IBM data assumes that the noise is pure dephasing.",
+    "key_equation_ascii": "Z >= 0,  Z >= choi(Phi) - choi(Psi),  Tr_out Z <= lam   =>   diamond distance <= lam",
     "glossary_anchors": [
       "diamond-sdp",
       "mathlib4",
       "lean4"
-    ]
+    ],
+    "try_it": "Compare doing nothing with replacing a qubit by pure noise. With a single qubit you can tell them apart with trace distance 1/2. With half of an entangled pair the distance is 3/4. Entanglement makes you a better inspector."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Watrous dual-SDP positive domination (Z >= 0 and Z >= J)",
       "formal_binder": "(hDual : IsWatrousDualFeasible Φ Ψ Z lam)",
-      "what_breaks_if_dropped": "Without all three positivity constraints in IsWatrousDualFeasible, Choi complete positivity.",
+      "what_breaks_if_dropped": "A matrix that violates one of the conditions gives no valid limit; a control shows that it is rejected.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -108,16 +109,17 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.QuantumInfo.DiamondSDP.diamondDistance_le_of_watrous_dual",
-    "informal_claim": "Over any nonempty finite input space, any matrix Z and real lam.",
+    "informal_claim": "A matrix Z that satisfies Watrous' three conditions with value lam proves that the diamond distance is at most lam.",
     "key_tactic_idioms": [
       "have",
       "rw",
       "simp",
       "norm_num"
     ],
-    "anti_goodhart_lesson": "Bounding un-stabilized trace distance without reference ancillas underestimates coherent.",
+    "anti_goodhart_lesson": "Testing with single qubits alone would underestimate the error.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove strong Watrous SDP duality via separating hyperplanes to establish."
+  "open_next_step": "Prove that the best upper limit is always reached.",
+  "history": "Kitaev introduced the distance in 1997. Watrous wrote it as a convex optimization problem in 2009."
 }

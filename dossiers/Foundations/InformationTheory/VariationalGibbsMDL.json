@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves the beta = ln 2 finite diagonal density-matrix isomorphism between variational ELBO-MDL and generalized entropy.",
-    "formal_envelope": "Finite diagonal MState models with modular Hamiltonian H_{X,Y}(h) = -log2 alpha(h) - log2 p(Y|X,h).",
-    "proof_engine": "ProbBridge finDistToProbDist reuse, CrossedProductEntropyBridge free energy, and Real.log 2 scaling."
+    "plain_thesis": "Choosing the best explanation of data by code length and finding the thermal state of a small system are the same calculation, if the temperature is set by measuring in bits.",
+    "formal_envelope": "Finite lists of hypotheses with positive prior and likelihood.",
+    "proof_engine": "Rewrites Bayes' rule as a Boltzmann distribution."
   },
   "epistemic_audit": {
     "headline_scope_grade": "toy_model",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "CC0-1.0 toy_model PP-0245 bridge (finite diagonal Gibbs-MDL via ProbBridge; 0 sorry, 0 custom axioms)."
+    "audit_notes": "A restatement of known identities for finite lists, marked as a toy model."
   },
   "literature": {
     "bib_keys": [
@@ -31,8 +31,8 @@
     "lineage": {
       "origin": {
         "bib_key": "Witten2022CrossedProduct",
-        "ref": "Sec. 3",
-        "role": "Type II_inf crossed-product generalized entropy and trace shift"
+        "ref": "Section 3",
+        "role": "Background for the name generalized entropy."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
@@ -44,11 +44,11 @@
     "hypothesis_delta": "Specializes crossed-product generalized entropy to finite diagonal MState ensembles at beta = ln 2.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
-      "mathlib4": "none",
-      "physlib_physlean": "none",
-      "coq_rocq": "none",
-      "isabelle_afp": "none",
-      "other_lean": "none"
+      "mathlib4": "Mathlib supplies the general background, not this dictionary.",
+      "physlib_physlean": "No PhysLean formalization of this dictionary is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this dictionary is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this dictionary is recorded here.",
+      "other_lean": "No other Lean formalization of this dictionary is recorded here."
     }
   },
   "empirical": {
@@ -61,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Finite positive-prior hypothesis models embedded as diagonal density matrices.",
       "where_idealization_breaks": [
-        "Non-commuting quantum hypothesis operators with coherence off the diagonal model basis."
+        "Quantum hypotheses that do not commute are left out."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,14 +75,15 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Identifies the Bayes posterior with the thermal Gibbs state of the code-length Hamiltonian.",
-    "paper_vs_kernel_trap": "Missing 1 / Real.log 2 mixes nats and bits; exact scaling equates -S_gen(rho_q) / ln 2 with variational ELBO-MDL.",
+    "physical_picture": "Choosing the best explanation for data and a gas settling to equilibrium are the same calculation. Long, unlikely explanations play the part of high energy, and the Gibbs state plays the part of Bayes' posterior. Measuring information in bits fixes the temperature.",
+    "paper_vs_kernel_trap": "Information in bits uses base 2 and entropy in physics uses base e. The factor `Real.log 2` converts between them, and leaving it out spoils the identity.",
     "key_equation_ascii": "-S_gen(rho_q) / ln 2 = L_var_ELBO(Y|X; q),  sigma_{ln 2} = p_posterior",
     "glossary_anchors": [
       "assert-pure-kernel",
       "lean4",
       "mathlib4"
-    ]
+    ],
+    "try_it": "A coin shows 8 heads in 10. Compare p = 0.5 and p = 0.8 with equal priors. The likelihoods are 0.00098 and 0.0067, so Bayes gives 0.13 and 0.87. As code lengths: 10.0 and 7.2 bits. Now 2^(-10.0) : 2^(-7.2) gives the same odds."
   },
   "counterfactuals": [
     {
@@ -106,7 +107,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.InformationTheory.VariationalGibbsMDL.finite_diagonal_gibbs_mdl_isomorphism",
-    "informal_claim": "At beta = ln 2, the diagonal Gibbs state equals the Bayes posterior and -S_gen / ln 2 equals variational ELBO-MDL.",
+    "informal_claim": "Choosing the best explanation of data by code length and finding the thermal state of a small system are the same calculation, if the temperature is set by measuring in bits.",
     "key_tactic_idioms": [
       "rw",
       "simp",
@@ -117,5 +118,6 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Generalize the diagonal Gibbs-MDL isomorphism to non-commuting Petz recovery channels."
+  "open_next_step": "Treat hypotheses that do not commute.",
+  "history": "Jaynes connected statistical mechanics and inference in 1957. Rissanen introduced description length in 1978."
 }

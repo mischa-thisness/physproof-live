@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Constructs singular-safe Pretty Good Measurement POVMs on finite-dimensional matrix states MState d via CFC Moore-Penrose.",
-    "formal_envelope": "Holds unconditionally for all finite discrete ensembles (p : ProbDistribution iota, rho : iota → MState d) without full-rank assumptions.",
-    "proof_engine": "Equates PGM weighted success to block Frobenius norms of the Gram-state."
+    "plain_thesis": "A simple recipe, the pretty good measurement, guesses which quantum state you were sent, and its error is at most the information that the states fail to carry.",
+    "formal_envelope": "Works for any finite list of finite-dimensional states, including states of low rank.",
+    "proof_engine": "Rewrites the success probability with the square root of one matrix built from all the states."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel finite-dimensional quantum-information formalization (0 custom axioms, 0 sorrys), verified across rank-deficient inactive."
+    "audit_notes": "Fully proved for states of any rank."
   },
   "literature": {
     "bib_keys": [
@@ -41,14 +41,14 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Restricts to finite discrete alphabets and finite-dimensional matrix states MState d while removing.",
+    "hypothesis_delta": "Uses an inverse on the part where the average state is not zero.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Builds over Mathlib4 Hermitian spectral decomposition via PhysProof.",
-      "physlib_physlean": "Not covered in PhysLean/HepLean.",
-      "coq_rocq": "No Pretty Good Measurement or Holevo-deficit decoding bounds.",
-      "isabelle_afp": "No PGM POVM or Gram-state square-root duality.",
-      "other_lean": "First pure-kernel Lean 4 formalization of singular-safe PGM."
+      "mathlib4": "Mathlib supplies the general background, not this error bound.",
+      "physlib_physlean": "No PhysLean formalization of this error bound is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this error bound is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this error bound is recorded here.",
+      "other_lean": "No other Lean formalization of this error bound is recorded here."
     }
   },
   "empirical": {
@@ -61,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Arbitrary finite-alphabet discrete ensembles of finite-dimensional mixed quantum states decoded.",
       "where_idealization_breaks": [
-        "PGM is near-optimal (within quadratic/linear Holevo bounds) rather than exact."
+        "The recipe is good but in general not the best possible."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,20 +75,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Whitening a finite quantum ensemble by the Moore-Penrose inverse square root of its mean yields pgmPOVM with error bounded by the Holevo deficit.",
-    "paper_vs_kernel_trap": "Textbook PGM derivations write rho_bar^(-1/2) assuming full rank, whereas rank-deficient ensembles in Lean require CFC invSqrt.",
+    "physical_picture": "Someone sends you one of several quantum states and you must guess which. The pretty good measurement is a recipe that works for any set of states without solving an optimization problem. The theorem bounds its error by the information that is missing, known as the Holevo deficit.",
+    "paper_vs_kernel_trap": "Textbooks invert the average state. If it has no full rank, `invSqrt` inverts it only where it is not zero, and the proof must check the rest.",
     "key_equation_ascii": "1 - weightedSuccess(p, rho, pgmPOVM) <= H_S(p) - holevoInformation(p, rho)",
     "glossary_anchors": [
       "quantum-darwinism",
       "classical-choice",
       "gate0-anti-goodhart"
-    ]
+    ],
+    "try_it": "Take the states |0> and |+> with equal odds. The recipe succeeds with probability (1 + 1/sqrt 2) / 2 = 85.4 percent, which is also the best possible. If the states are perpendicular it never fails."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Positive-semidefinite operator spectrum",
       "formal_binder": "(hA : 0 ≤ A) in invSqrt_conj_self",
-      "what_breaks_if_dropped": "In the biconditional pgm_perfect_iff_holevo_saturation, when Holevo saturation fails.",
+      "what_breaks_if_dropped": "If the states do not carry full information, the bound allows for a positive error.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.QuantumDarwinism.FiniteQuantumPGMDecoding.invSqrt_conj_self",
       "witness_module": "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPGMDecoding"
@@ -106,13 +107,13 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.QuantumDarwinism.FiniteQuantumPGMDecoding.pgm_error_le_holevoDeficit",
-    "informal_claim": "For every finite probability distribution p on iota and finite-dimensional state ensemble rho.",
+    "informal_claim": "For any finite ensemble of states, the error of the pretty good measurement is at most the entropy of the choice minus the Holevo information.",
     "key_tactic_idioms": [
       "Moore-Penrose supportPro",
       "ensemblePurification ket",
       "block Frobenius norm tra"
     ],
-    "anti_goodhart_lesson": "Assuming the ensemble mean rho_bar is invertible makes PGM formulas shorter.",
+    "anti_goodhart_lesson": "Assuming that the average state is invertible would make the proof easy and the theorem weaker.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -127,5 +128,6 @@
       }
     ]
   },
-  "open_next_step": "Prove the Barnum-Knill quadratic optimality bound P_err(PGM) <= 2 * P_err(optimal)."
+  "open_next_step": "Prove that its error is at most twice the smallest possible.",
+  "history": "Hausladen and Wootters introduced the measurement in 1994. Barnum and Knill proved in 2002 that it is never much worse than the best one."
 }

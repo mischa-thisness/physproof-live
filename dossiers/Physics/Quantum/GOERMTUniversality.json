@@ -12,43 +12,42 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves 2x2 real-symmetric SO(2) gap invariance and derives the GOE Wigner surmise.",
-    "formal_envelope": "Formalizes 2x2 real symmetric matrices Matrix (Fin 2) (Fin 2) ℝ and Wigner surmise.",
-    "proof_engine": "Expresses 2x2 symmetric eigenvalue gap goeGap."
+    "plain_thesis": "Derives Wigner's formula for the gaps between neighbouring energy levels from random 2 x 2 symmetric matrices.",
+    "formal_envelope": "Exact for size 2. Real spectra of any size follow it closely, but that is not proved here.",
+    "proof_engine": "Computes the gap from the entries by integration."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Native pure-kernel formalization (scope=clauses, 0 custom axioms, 0 sorrys); pairs."
+    "audit_notes": "Fully proved for 2 x 2 matrices. The word universality in the name goes further than the theorem."
   },
   "literature": {
     "bib_keys": [
-      "GlimmJaffe1987",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "GlimmJaffe1987",
-        "ref": "Quantum Physics Gaussian measure and spectral foundatio",
-        "role": "Mathematical-physics Gaussian measure and spectral operator framework"
+        "bib_key": "PhysProof2026",
+        "ref": "PP-0226 and PP-0230",
+        "role": "Our own proof. Wigner's origin of the formula is named in the history."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PP-0226 / PP-0230 GOERMTUniversality",
-        "role": "Clean-room pure-kernel Lean 4 derivation of 2x2 GOE Gaussian pushforward, SO(2) invariance."
+        "ref": "PP-0226 and PP-0230",
+        "role": "Our own proof."
       },
       "modern_refinements": []
     },
     "hypothesis_delta": "Proves exact N = 2 2x2 matrix gap identities.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Built directly on Mathlib4 MeasureTheory.",
-      "physlib_physlean": "Not covered in PhysLean/HepLean.",
-      "coq_rocq": "No Gaussian Orthogonal Ensemble measure.",
-      "isabelle_afp": "No Random Matrix Theory GOE/GUE.",
-      "other_lean": "First pure-kernel Lean 4 derivation."
+      "mathlib4": "Mathlib supplies the general background, not random-matrix level spacing.",
+      "physlib_physlean": "No PhysLean formalization of random-matrix level spacing is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of random-matrix level spacing is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of random-matrix level spacing is recorded here.",
+      "other_lean": "No other Lean formalization of random-matrix level spacing is recorded here."
     }
   },
   "empirical": {
@@ -61,7 +60,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Exact 2x2 real symmetric Gaussian Orthogonal Ensemble matrices.",
       "where_idealization_breaks": [
-        "In the large-N limit N -> infinity."
+        "Large matrices follow a slightly different exact law."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,20 +74,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Degenerate levels require zero diagonal gap and coupling, causing linear goeGap repulsion.",
-    "paper_vs_kernel_trap": "Texts conflate the 2x2 surmise with bulk universality; this file stays strictly 2x2.",
-    "key_equation_ascii": "goeGap(a,b,c) = sqrt((a - c)^2 + 4*b^2) => p_GOE(s) = (pi / 2) * s * exp(-pi * s^2)",
+    "physical_picture": "The energy levels of a heavy nucleus look random, but they avoid one another. Two levels coincide only if two separate numbers vanish together, which is as unlikely as a dart hitting an exact point. Wigner turned this level repulsion into a formula that fits real data very well.",
+    "paper_vs_kernel_trap": "Universality means that large random matrices of many kinds share the same gap statistics. `goe_rmt_universality_and_wigner_surmise` proves the 2 x 2 case only, which is Wigner's surmise.",
+    "key_equation_ascii": "p(s) = (pi/2) s exp(-pi s^2 / 4),   gap = sqrt((a - c)^2 + 4 b^2)",
     "glossary_anchors": [
       "rh-quantum-chaos",
       "headline-scope-ledger",
       "assert-pure-kernel"
-    ]
+    ],
+    "try_it": "How often is a gap under a tenth of the average? With unrelated levels, 1 - exp(-0.1) = 9.5 percent of the time. With Wigner's law, 1 - exp(-0.01 pi / 4) = 0.8 percent."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Nonzero off-diagonal symmetric matrix coupling (codimen)",
       "formal_binder": "off-diagonal coupling b ≠ 0 in goeGap_pos_of_offdiag_ne",
-      "what_breaks_if_dropped": "When b = 0, goeGap a 0 c collapses.",
+      "what_breaks_if_dropped": "With b = 0 the gap is |a - c|, which vanishes whenever a = c, and the levels no longer repel.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Physics.Quantum.GOERMTUniversality.goeGap_pos_of_offdiag_ne_zero",
       "witness_module": "PhysProof.Physics.Quantum.GOERMTUniversality"
@@ -106,15 +106,16 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Physics.Quantum.GOERMTUniversality.goe_rmt_universality_and_wigner_surmise",
-    "informal_claim": "For 2x2 real symmetric matrices, SO(2) conjugation preserves trace, determinant.",
+    "informal_claim": "For 2 x 2 real symmetric matrices the gap does not change under rotation, vanishes only if a = c and b = 0, and has Wigner's density when the entries are Gaussian.",
     "key_tactic_idioms": [
       "2x2 characteristic discr",
       "SO(2) orthogonal conjuga",
       "Gaussian radial integral"
     ],
-    "anti_goodhart_lesson": "Stating the Wigner surmise formula wignerGOE(s) = (pi/2)*s*exp(-pi*s^2/4).",
+    "anti_goodhart_lesson": "Writing down Wigner's formula proves nothing. The theorem derives its integral, its peak and its behaviour near 0.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Formalize the 3-parameter complex Hermitian 2x2 GUE Gaussian."
+  "open_next_step": "Do the same for complex Hermitian 2 x 2 matrices.",
+  "history": "Wigner proposed the formula in the 1950s. Bohigas, Giannoni and Schmit linked it to quantum chaos in 1984."
 }

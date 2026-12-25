@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "From counts on real quantum computers, certifies a lower limit on the noise of one qubit: a dephasing rate of 8.06 percent gives a distance of at least 0.161.",
+    "plain_thesis": "From counts on real quantum computers, certifies a lower limit on the noise of one qubit: a dephasing rate of 8.06 percent gives a diamond-norm error of at least 0.161.",
     "formal_envelope": "Checks a certificate for the noise distance and the effect of a finite number of shots.",
     "proof_engine": "Whole-number determinants."
   },
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "How noisy is a quantum computer? Repeat, count, and turn the counts into a guaranteed lower limit on the noise. A fast program finds the best argument, and the kernel only has to check this dual certificate.",
     "paper_vs_kernel_trap": "The model is one qubit with simple random errors, `effectiveSingleQubitPauli`. It is not a full picture of a processor: errors that add up in step can be worse than this model allows. The certificate says so itself.",
-    "key_equation_ascii": "p_err = 0.0806  ==>  diamond distance >= 2 p_err = 0.1612;  shot noise <= 0.0246 with 6,144 shots per basis",
+    "key_equation_ascii": "p_err = 0.0806  ==>  diamond norm of the error >= 2 p_err = 0.1612;  shot noise <= 0.0246 with 6,144 shots per basis",
     "glossary_anchors": [
       "diamond-sdp"
     ],
