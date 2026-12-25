@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.RawData.CmsDimuonBMinusLCert",
   "fingerprints": {
-    "decl_sig_sha256": "175621bb4bc64c2edc8fbc77677f12eabcdb8034461966b4fc9141cc4e0f29dc",
+    "decl_sig_sha256": "bfd31845ab153ce258560f7bdc45afdb1dad0aa121b98c211a37c80400e87694",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
   },

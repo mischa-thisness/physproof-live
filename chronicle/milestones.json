@@ -25,6 +25,109 @@
   },
   "milestones": [
     {
+      "id": "wrong-values-removed-grades-corrected-in-lean",
+      "short_label": "Wrong values removed",
+      "date_utc": "2026-12-25T08:48:51Z",
+      "title": "Wrong values removed and evidence grades corrected in the Lean source",
+      "summary": "The Lean files now carry the evidence grades that the pages already show. Only the Hensen 2015 Bell test keeps E4, because only there does the proof kernel count published outcomes. We also checked the registered values against their papers. Fifteen were wrong or had no source, and they are gone, together with the results that used them. Two were corrected: the limit from gamma-ray burst GRB 221009A, now 1.0e20 GeV, and the CHSH value of Aspect 1982, now 2.697. Another 69 entries were theory values or estimates listed as measurements. They stay in the library but no longer count as tests. The registry goes from 264 to 180 predictions, from 99 to 83 refuted alternatives and from 60 to 52 measured bands. Seven of the remaining bands are also not measurements and will be moved next.",
+      "commits": {
+        "physproof": "984d069033f66c58c6a1693d9e964266642f9b83",
+        "physproof_system": "1440442",
+        "physproof_live": "563d74d0"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.52",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Three rounds of independent review: the findings of the first two are fixed and the last round passed. The full build on stock Lean v4.37.0 covers 70,242 audited and 59,155 generated declarations, with no errors.",
+        "escape_hatches": 0,
+        "print_axioms": "The eight changed browser proofs use no axioms. The library still has 61 project axioms."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 34,
+        "e3_witnesses": 679,
+        "whole_headlines": 140,
+        "deep_dossiers": 1882,
+        "live_axioms": 61,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 143
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": -4,
+        "whole_headlines": 0,
+        "deep_dossiers": -3,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Validation.RawData.NistBell2015Cert",
+          "PhysProof.Validation.RawData.CmsDimuonBMinusLCert",
+          "PhysProof.Validation.RawData.StorzSuperconductingBellCert",
+          "PhysProof.Validation.RawData.LandauerRawTrajectoryCert",
+          "PhysProof.Validation.RawData.LandauerRawBridge",
+          "PhysProof.Validation.RawData.AlphaRecoilTabletopCert",
+          "PhysProof.Validation.RawData.NeutrinoOscillationPoissonCert",
+          "PhysProof.Validation.RawData.LvkKerrAreaCert",
+          "PhysProof.Validation.RawData.CosmologyLDLCert",
+          "PhysProof.Validation.QuantumGravity.LorentzViolationGRBTest",
+          "PhysProof.Validation.ParticlePhysics.BellTest"
+        ],
+        "root_gates": [
+          "PhysProof.Validation.Omnibus",
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.TagRegistry",
+          "PhysProof.Validation.RootGates"
+        ]
+      },
+      "pp_tags": [
+        "PP-0281",
+        "PP-0282",
+        "PP-0283",
+        "PP-0284",
+        "PP-0285",
+        "PP-0289"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "GRADES-AUDIT-01",
+          "title": "Theorem names that still promised removed parts",
+          "module": "PhysProof.Validation.ParticlePhysics.CHSHLoopholeFreeTest",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Shortening a theorem because one of its values was wrong, but keeping a name that tells of the removed part.",
+          "kernel_fix": "Renamed 27 theorems, removed bare numbers left over from the wrong values, and stated three clearances as inequalities."
+        },
+        {
+          "id": "GRADES-AUDIT-02",
+          "title": "A list of excluded experiments that could grow unnoticed",
+          "module": "PhysProof.Validation.Omnibus",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Silencing the completeness check for a failing measurement by adding its name to the list of values that are not measured.",
+          "kernel_fix": "The list can only shrink from 58 entries, every name on it needs a test, and the grades of all 11 certificates are pinned."
+        }
+      ]
+    },
+    {
       "id": "real-experiments-tours-reading-lists",
       "short_label": "Real experiments & tours",
       "date_utc": "2026-12-25T05:59:00Z",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.SiliconThermoEmpiricalLadderTest",
   "fingerprints": {
-    "decl_sig_sha256": "9a081c3defbcdd7089d6a25347d8626e32ef2f22f4639cee685c333f5c0085d8",
+    "decl_sig_sha256": "1b5953cd903c26ca94c882a5166fc979ef39d508c28ca398d4b98a308e9c4167",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

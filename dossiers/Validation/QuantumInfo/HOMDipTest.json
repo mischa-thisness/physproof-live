@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Validation.QuantumInfo.HOMDipTest",
   "fingerprints": {
-    "decl_sig_sha256": "93e376657246a6c657d56c3ecdb22c9d4db26c1d9418ae956e02d8de7a185d2c",
+    "decl_sig_sha256": "90abdf897d2fe66f820813abaa8ec095a74ff3ab47fb588c08b6e6fc0ebaaf8d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "bcde8c05c41db3f7bcf120113751d909c61908eb05f2fdeda084780dd441cee1"
+    "empirical_links_sha256": "621232f7a6924cf188b7dcc55c889f34479bd7cdc380592d27c3738f811912e2"
   },
   "coverage_tier": "kernel_only",
   "provenance": {

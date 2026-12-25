@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Validation.QuantumGravity.MyrheimMeyerTest",
   "fingerprints": {
-    "decl_sig_sha256": "e48989903f970514024958f340e9abacf737a8cfdf70e4ffebaa32ea691d96a6",
+    "decl_sig_sha256": "301f3ff31efe25c9281dd8163f10d3006188f596bdd15e25f8cfd868b485c2f5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "5129201d1ed812d25b3d910bde41d1fa14dcd15ddce31f7ff7bcfbfa211b2a2f"
+    "empirical_links_sha256": "6bb0e628d8f6e7157ee2593daba41e834b075bb64c3644b57eaa785f3f0349e2"
   },
   "coverage_tier": "kernel_only",
   "provenance": {

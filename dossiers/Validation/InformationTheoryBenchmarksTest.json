@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Validation.InformationTheoryBenchmarksTest",
   "fingerprints": {
-    "decl_sig_sha256": "5166c4454afa61eb0546761b068dce5fbf45f802845447fe054f12159f109690",
+    "decl_sig_sha256": "47337a506ad1d181867d589053e0415153dc05e722a1ac3bd65167fc1ae6353b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "ef645f008de19b4083e2085a707a95ac2505c4ed81ed6da8a9b308e48fdc8f60"
+    "empirical_links_sha256": "73b8884886058c7e958cc690e9231cfd8d1e710dff92ba2e3e5bcc50408efee6"
   },
   "coverage_tier": "kernel_only",
   "provenance": {
