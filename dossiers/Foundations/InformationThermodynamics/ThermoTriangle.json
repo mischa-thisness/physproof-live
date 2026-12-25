@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationThermodynamics.ThermoTriangle",
   "fingerprints": {
-    "decl_sig_sha256": "1e1dde1f73fd6535b5bf2adb5018cf7731f7cd4a08676461be0c70ce222618bd",
+    "decl_sig_sha256": "afd924e512650c10d6e8b8f7b3a162543f6456adee339c793d91644736ca22a6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Groups four recorded benchmarks: Landauer erasure, Szilard work, the Mandelstam-Tamm limit and the Page-Wootters clock.",
+    "plain_thesis": "Groups three benchmarks: Landauer erasure, which was measured, and the Szilard and Mandelstam-Tamm limits, which come from theory.",
     "formal_envelope": "Pure-kernel structural module (assert_pure_kernel) defining.",
-    "proof_engine": "Unfolds canonical benchmark definitions from four."
+    "proof_engine": "Unfolds canonical benchmark definitions from three."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "The Page-Wootters corner uses a visibility that the text of Moreva 2014 does not state, so it does not count as evidence."
+    "audit_notes": "Only the Landauer side was measured. A fourth corner, for the Page-Wootters clock, was removed because its number is not in the text of Moreva 2014."
   },
   "literature": {
     "bib_keys": [
@@ -74,8 +74,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Triangle and Tetrahedron group four benchmark measurements for Landauer erasure, Szilard work, Mandelstam-Tamm, and Page-Wootters.",
-    "paper_vs_kernel_trap": "canonicalTriangle and canonicalTetrahedron store imported rational Measurement records rather than proving new dynamical bounds.",
+    "physical_picture": "Triangle groups three benchmarks: Landauer erasure, Szilard work and the Mandelstam-Tamm limit.",
+    "paper_vs_kernel_trap": "canonicalTriangle stores imported rational records rather than proving new dynamical bounds.",
     "key_equation_ascii": "|Jun_norm - 1| <= sigma_Jun",
     "glossary_anchors": [
       "landauer-principle"
@@ -102,13 +102,13 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.InformationThermodynamics.tetrahedron_four_vertex_hierarchy",
+    "headline_decl": "PhysProof.InformationThermodynamics.triangle_numeric_hierarchy",
     "informal_claim": "Proves the strict numerical chain.",
     "key_tactic_idioms": [
       "Record projection ",
       "Exact rational ord"
     ],
-    "anti_goodhart_lesson": "Bundling four rational benchmarks in Triangle confirms record equality, not a new physical derivation.",
+    "anti_goodhart_lesson": "Bundling three rational benchmarks in Triangle confirms record equality, not a new physical derivation.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

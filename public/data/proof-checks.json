@@ -28,8 +28,8 @@
       "con_leche_verified": "pass"
     },
     "alpha_recoil_tabletop_e4": {
-      "decl": "PhysProof.Validation.RawData.AlphaRecoilTabletopCert.alpha_recoil_tabletop_e4_certificate",
-      "gz_sha256": "d3378066fbfab50344aa460c011149aa63efe8a98e72d7c4045c965f2ac72821",
+      "decl": "PhysProof.Validation.RawData.AlphaRecoilTabletopCert.alpha_recoil_tabletop_certificate",
+      "gz_sha256": "365031ab8864ff92ffa585c12a2862ce4b116a47d718a30f580f451779885b7b",
       "nanoda_lib_hardened": "pass",
       "con_ron_verified": "pass",
       "con_leche_verified": "pass"
@@ -64,14 +64,14 @@
     },
     "c2_lvk_kerr_area_e35": {
       "decl": "PhysProof.Validation.RawData.LvkKerrAreaCert.c2_lvk_kerr_area_e35_certificate",
-      "gz_sha256": "f3202ca043a6b6328f65745c52d8909d40fc9c9c35733e42cf44d47694290da7",
+      "gz_sha256": "cae7f689059123016896523a29682582b0a8ee1c97d37cfb5dea3db21aa65482",
       "nanoda_lib_hardened": "pass",
       "con_ron_verified": "pass",
       "con_leche_verified": "pass"
     },
     "c3a_cms_bg_free_e4": {
-      "decl": "PhysProof.Validation.RawData.CmsDimuonBMinusLCert.c3a_cms_dimuon_bg_free_e4_certificate",
-      "gz_sha256": "c573659c2aaa60247251fc7643915d8848d3337df9bbd5382ca1e6bab9ed93e2",
+      "decl": "PhysProof.Validation.RawData.CmsDimuonBMinusLCert.c3a_cms_dimuon_bg_free_certificate",
+      "gz_sha256": "63fb9901d007762791203cc9930ed07549d9d3dcdf1289e191224a674e34f5ee",
       "nanoda_lib_hardened": "pass",
       "con_ron_verified": "pass",
       "con_leche_verified": "pass"
@@ -287,8 +287,8 @@
       "con_leche_verified": "pass"
     },
     "landauer_raw_trajectory_e4": {
-      "decl": "PhysProof.Validation.RawData.LandauerRawTrajectoryCert.landauer_raw_trajectory_e4_certificate",
-      "gz_sha256": "65025fbc8988243964cc32e3c809869787e9d948bf65fa5e986271d84f3b7000",
+      "decl": "PhysProof.Validation.RawData.LandauerRawTrajectoryCert.landauer_raw_trajectory_certificate",
+      "gz_sha256": "96aa4ba73e4710733b2747047d5c1b4ae5b84739554aa9e645d15809e4615d6a",
       "nanoda_lib_hardened": "pass",
       "con_ron_verified": "pass",
       "con_leche_verified": "pass"
@@ -518,22 +518,22 @@
       "con_leche_verified": "pass"
     },
     "neutrino_oscillation_poisson_e4": {
-      "decl": "PhysProof.Validation.RawData.NeutrinoOscillationPoissonCert.neutrino_oscillation_poisson_e4_certificate",
-      "gz_sha256": "cbd1c5544de6bc6b04be37eeb8fb88d5f394b3c71741577d1f9038162fa30258",
+      "decl": "PhysProof.Validation.RawData.NeutrinoOscillationPoissonCert.neutrino_oscillation_poisson_certificate",
+      "gz_sha256": "39b7a2883b7b7aea6ec5cf2f9d284defa38c3790c32b98c50b5d097bfb0974ff",
       "nanoda_lib_hardened": "pass",
       "con_ron_verified": "pass",
       "con_leche_verified": "pass"
     },
     "nist_17_04_e4": {
-      "decl": "PhysProof.Validation.RawData.NistBell2015Cert.nist_17_04_completeblind_e4_certificate",
-      "gz_sha256": "9a1ec6038aa9210372461bef707b2479a8948c3b1288c724c66a492cb8b3bc68",
+      "decl": "PhysProof.Validation.RawData.NistBell2015Cert.nist_17_04_completeblind_certificate",
+      "gz_sha256": "b4850ce3422f6d90714f5cf21fa8a79f47db1d2326a702d3d89ba456a87f46ef",
       "nanoda_lib_hardened": "pass",
       "con_ron_verified": "pass",
       "con_leche_verified": "pass"
     },
     "nist_19_45_e4": {
-      "decl": "PhysProof.Validation.RawData.NistBell2015Cert.nist_19_45_e4_certificate",
-      "gz_sha256": "38aee762a56642a500badc20dcec48ab972721ceffbd14dd79bb3ab522825b08",
+      "decl": "PhysProof.Validation.RawData.NistBell2015Cert.nist_19_45_certificate",
+      "gz_sha256": "ae03e266e47f6b69305c725d4fd36a3545271c5794738aeb163b8f88cdf6a1f1",
       "nanoda_lib_hardened": "pass",
       "con_ron_verified": "pass",
       "con_leche_verified": "pass"
@@ -861,8 +861,8 @@
       "con_leche_verified": "pass"
     },
     "storz_superconducting_bell_e4": {
-      "decl": "PhysProof.Validation.RawData.StorzSuperconductingBellCert.storz_superconducting_bell_e4_certificate",
-      "gz_sha256": "183da3e99668551b1d155dbaf9fdad716f7920630b926fa4920e73273f51b9ac",
+      "decl": "PhysProof.Validation.RawData.StorzSuperconductingBellCert.storz_superconducting_bell_certificate",
+      "gz_sha256": "427e72b2e7e37905cf3170cd63a26935687eb75b13c581647d300d53f6a1ed77",
       "nanoda_lib_hardened": "pass",
       "con_ron_verified": "pass",
       "con_leche_verified": "pass"

@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Validation.CondensedMatter.GrapheneQHETest",
   "fingerprints": {
-    "decl_sig_sha256": "a43c9cf0d30a23c399e557582145280e2d101c593032746b2abfc11b76819127",
+    "decl_sig_sha256": "e1fc89be6cbfb970e799afd2b18bf60ae161369f85148d4cacbf87c4991610e4",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "aea8cea3ee39c221f3eab984e48840de5671a52ca45c215ec793a6393998be8f"
+    "empirical_links_sha256": "4edc0b4d4e211148b9e198e352da08612fba218783b2e376c66fc46e93934450"
   },
   "coverage_tier": "kernel_only",
   "provenance": {
@@ -25,7 +25,7 @@
       "PhysProof.graphene_no_integer_nu1",
       "PhysProof.graphene_no_integer_nu1_derived"
     ],
-    "audit_notes": "The four recorded values equal the theory, with errors far too small for 2005. They do not count as evidence."
+    "audit_notes": "The four values are now stored as theory values. They were once listed as measurements, with errors far too small for 2005."
   },
   "literature": {
     "bib_keys": [

@@ -13,6 +13,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Six pages have new texts: `Reconstruction`, `YangMillsMassGap`, `GrandUnification`, `MassGapFromOS`, `MassGapFromLattice` and `HeadlineScopeLedger`. `MassGapFromOS` is now graded `conditional_on` and `MassGapFromLattice` `toy_model`, because their theorems have scope entries now (`PP-0347`–`PP-0349`).
   - `yang_mills_3d_mass_gap_unconditional` (`PP-0003`) no longer uses the reconstruction axiom. Its theory is a free scalar field in four dimensions, copied to every index, and its page says that.
 
+## [0.19.53] - 2026-12-25
+
+### Fixed
+- **Lab Page Shows the Corrected Lists (`src/worker.ts`, `src/agent_interop.ts`, `tests/live_certificate.test.mjs`):** `/lab-omnibus.json`, `/lab-v2.json` and `/lab-campaigns.json` came from stored copies of 14 December, so the lab page still listed the removed values. Only a release changes these files, so they now always come from it, for pages and for agents. An upload of one of them is refused, because nothing would read it.
+
+## [0.19.52] - 2026-12-25
+
+### Added
+- **Manual Job for Changed Browser Proofs (`.github/workflows/publish-proofs.yml`, `scripts/publish_proofs.mjs`):** The job takes named proof files from a release, checks them with the site's kernel and against the recorded version, and uploads them with their own list entries only. Then it reads everything back.
+
+### Changed
+- **Evidence Grades in the Lean Source (`dossiers/`, `public/data/*`, `public/data/proofs.json`):** Theorem names, tags and scope texts now carry the same grades as the pages. Only the Hensen 2015 Bell test keeps `E4`. Eight browser proofs were exported and checked again; their keys and links stay the same.
+- **Registry of Predictions (`public/data/lab-omnibus.json`, `scripts/empirical_grades.py`):** `180` predictions instead of `264`, `83` refuted alternatives instead of `99` and `52` measured bands instead of `60`. Fifteen values were wrong or had no source and are gone. Another `69` were theory values or estimates and no longer count as measurements. Seven of the remaining bands are also not measurements and will be moved in a later change. The lab page's own list had stood still since 14 December at `261`, `97` and `60`; a test now compares it with the Lean build name by name.
+
+### Fixed
+- **Corrected Values (`dossiers/Validation/`):** The limit from GRB 221009A is now `1.0e20` GeV, and the CHSH value of Aspect 1982 is `2.697`, both as in the papers.
+
+### Removed
+- **Pages of Deleted Files:** `MyrheimMeyerHighDimTest`, `QuantumInfoEmpiricalLadderTest` and `CosmologyComplexityEmpiricalLadderTest`. The first used a wrong formula; the right one is on the `MyrheimMeyerGammaRatio` page.
+
 ## [0.19.51] - 2026-12-25
 
 ### Added

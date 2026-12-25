@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.Omnibus",
   "fingerprints": {
-    "decl_sig_sha256": "da981c5a3e4a84c83ece900fc7e9ce6c4d014d65de65dd85cf05a02795b57609",
+    "decl_sig_sha256": "1558c75b45f0476daf7292c40c8094da5785597b12871dacf1d1123832cd7603",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "The index of the project's tests: 264 predictions, each a number with its error, next to a theory.",
+    "plain_thesis": "The index of the project's tests: 180 predictions, each a number with its error, next to a theory.",
     "formal_envelope": "Counts the list and checks each entry.",
     "proof_engine": "Lean's kernel does the arithmetic."
   },

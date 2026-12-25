@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "a698e9173465e310f28a0c9d1a41d16ede9f0d49f1d59e7e29f0708fd83c0246",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "5249977df65561f3e248fe609640e9f1be2d65c89abfba0d6f4023b2e3a5db51"
+    "empirical_links_sha256": "41953cb1a560767c8036ed3c0c8dfb208e89db8581f9ea52d8cf9a2befdf1436"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -59,7 +59,7 @@
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumCloningTest",
-        "validation_theorem": "PhysProof.cloning_cptp_six_state_and_experiments_matches_derived",
+        "validation_theorem": "PhysProof.cloning_cptp_six_state_and_photon_experiment_matches_derived",
         "theory_decl": "PhysProof.Quantum.UniversalCloning.bhChannel_fidelity",
         "measurement_decl": "PhysProof.lamas_linares_photon_cloning_fidelity",
         "citation_key": "doi:10.1126/science.1068972"
@@ -172,7 +172,7 @@
       "observable_inequality": "F <= 5/6",
       "apparatus_class": "A crystal that copies photons by stimulated emission",
       "refuting_outcome": "Copies above 5/6 with every run counted",
-      "executable_check_ref": "PhysProof.cloning_cptp_six_state_and_experiments_matches_derived"
+      "executable_check_ref": "PhysProof.cloning_cptp_six_state_and_photon_experiment_matches_derived"
     }
   },
   "ai_rlvr": {

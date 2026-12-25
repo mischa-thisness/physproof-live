@@ -77,7 +77,8 @@ test('Every stored file the agent tools read is one the site writes', async (t) 
   for (const file of fs.readdirSync(DATA)) {
     const name = uploadedAs[file] ?? file.replace(/^dossier-/, 'dossiers/');
     const { ok, error } = await upload(site, name, fs.readFileSync(path.join(DATA, file)));
-    assert.ok(ok || error === 'invalid_file_param', `${file} was refused: ${error}`); // that error: only a release changes this file
+    // Only a release changes a file that is refused for one of these reasons.
+    assert.ok(ok || ['invalid_file_param', 'only_a_site_release_changes_this_file'].includes(error), `${file} was refused: ${error}`);
     if (ok) keyOf[file] = [...storage.keys()].at(-1);
   }
   for (const file of ['engine.bin', 'engine-nodes-3.bin']) {
