@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Establishes native exponential threshold parallel repetition on PhysProof.EntangledGames by transporting vendored OAI.ThresholdParallelRepetition.",
-    "formal_envelope": "Covers all finite two-player nonlocal games G : Game x.",
-    "proof_engine": "Establishes exact Born-probability, single-round supremum entangledValue, and k-round."
+    "plain_thesis": "If two entangled players cannot win a game for certain, their chance of winning much more than their share of k parallel rounds falls exponentially in k.",
+    "formal_envelope": "Covers every finite two-player game and every finite-dimensional shared state.",
+    "proof_engine": "Translates games, strategies and winning probabilities into the vendored definitions, and then applies the vendored theorem."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel semantic bridge (scope=whole, 0 custom axioms, 0 sorrys) transporting."
+    "audit_notes": "The rate is explicit up to one constant: delta^13 divided by 1 + log of the number of answer pairs."
   },
   "literature": {
     "bib_keys": [
@@ -75,23 +75,24 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "When non-communicating players share arbitrary finite-dimensional entangled states across k parallel copies.",
-    "paper_vs_kernel_trap": "Classical Raz parallel repetition fails naively for entangled players unless quantum state-perturbation information-theoretic.",
+    "physical_picture": "Two players who cannot talk play a game they win at most some of the time. Play many rounds at once and surely they win them all only rarely. With shared entanglement that is hard to prove, because the players can correlate rounds in strange ways.",
+    "paper_vs_kernel_trap": "`threshold_parallel_repetition` bounds the chance of winning more than a fixed fraction of rounds, which is stronger than bounding the chance of winning all of them. The constant kappa_0 is only shown to exist, so the theorem gives no number for a given game.",
     "key_equation_ascii": "entangledValue(G) < 1 /\\ 0 < delta < 1 - omega*(G) => thresholdValue_k(G, delta) <= e",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",
       "gate0-anti-goodhart"
-    ]
+    ],
+    "try_it": "In the CHSH game entangled players win one round at most 85.4% of the time. That game repeats perfectly, so ten rounds are all won at most 0.854^10 = 20.5% of the time."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Imperfect single-round entangled value (< 1)",
       "formal_binder": "entangledValue G < 1",
-      "what_breaks_if_dropped": "entangledValue G < 1 keeps the interval (0, 1 - entangledValue G) nonempty.",
-      "witness_kind": "kernel_theorem",
-      "kernel_witness_decl": "PhysProof.EntangledGames.threshold_parallel_repetition",
-      "witness_module": "PhysProof.Physics.Quantum.EntangledGamesBridge"
+      "what_breaks_if_dropped": "If the entangled value is 1, the players win every round and nothing decays.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
     }
   ],
   "unification_pci": {
@@ -106,7 +107,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.EntangledGames.threshold_parallel_repetition",
-    "informal_claim": "Proves exponential thresholdValue decay for games with entangledValue < 1.",
+    "informal_claim": "If two entangled players cannot win a game for certain, their chance of winning much more than their share of k parallel rounds falls exponentially in k.",
     "key_tactic_idioms": [
       "bidirectional Strategy i",
       "Born-rule and supremum e",
@@ -116,5 +117,7 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Instantiate threshold_parallel_repetition on the CHSH game from BellTheorem."
+  "open_next_step": "Instantiate threshold_parallel_repetition on the CHSH game from BellTheorem.",
+  "history": "Raz proved the classical case in 1998. Yuen proved a slower, polynomial decay for all entangled games in 2016.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
 }

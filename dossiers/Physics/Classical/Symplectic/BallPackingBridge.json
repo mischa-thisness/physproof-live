@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure-kernel bridge re-exporting upstream OAI.HigherDimensionalBallPacking: for complex dimension n >= 3 (real dimension 2n >= 6), k closed balls pack symplectically.",
-    "formal_envelope": "Quantifies n >= 3, k >= 1, R > 0, and r : Fin k -> (0, inf), asserting.",
+    "plain_thesis": "In six or more dimensions, closed balls pack symplectically into an open ball exactly when their total volume is smaller and every two of them fit together.",
+    "formal_envelope": "Covers n >= 3 (real dimension 2n), any number of balls, and capacities r_i and R.",
     "proof_engine": "Forwards explicit dimension and positivity binders into the vendored OAI.HigherDimensionalBallPacking equivalence under AssertPureKernel."
   },
   "epistemic_audit": {
@@ -32,8 +32,8 @@
     "lineage": {
       "origin": {
         "bib_key": "Arnold1989",
-        "ref": "Canonical transformations, Liouville phase-space volume",
-        "role": "Classical phase-space conservation foundation that symplectic capacities and ball-packing obstructions refine beyond."
+        "ref": "General reference",
+        "role": "Background on phase-space volume."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
@@ -76,14 +76,15 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Symplectic embeddings preserve both 2n-dimensional Liouville volume and 2D symplectic cross-sections; in six or more real dimensions, any finite family.",
-    "paper_vs_kernel_trap": "Binder n denotes complex dimension (so hn : 3 <= n means real dimension 2n >= 6, not R^3), and HasPacking plus PackingInequalities stay opaque upstream.",
-    "key_equation_ascii": "OAI.HigherDimensionalBallPacking.HasPacking n k R r ↔ OAI.HigherDimensionalBallPacking.PackingInequalities n k R r",
+    "physical_picture": "Hamilton's flows can bend a ball into any shape, but they cannot squeeze it through too small a hole. That is Gromov's camel. How many symplectic balls fit in a bigger one? In six dimensions and up, only two simple tests matter.",
+    "paper_vs_kernel_trap": "Here r_i and R are capacities, pi times radius squared, not radii. In radii the second test reads r_i^2 + r_j^2 < R^2. The number n counts pairs of coordinates, so n >= 3 means real dimension at least 6.",
+    "key_equation_ascii": "packing exists  <=>  sum r_i^n < R^n  and  r_i + r_j < R for i != j   (r, R are capacities)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",
       "blind-lean-audit"
-    ]
+    ],
+    "try_it": "In four dimensions five equal balls fill at most 20/25 of a big one, although their volumes would allow more. From six dimensions on, that extra obstruction disappears."
   },
   "counterfactuals": [
     {
@@ -112,7 +113,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Symplectic.BallPacking.higher_dim_symplectic_ball_packing",
-    "informal_claim": "For n >= 3, k >= 1, R > 0, and positive radii r_1, ..., r_k, k disjoint closed.",
+    "informal_claim": "In six or more dimensions, closed balls pack symplectically into an open ball exactly when their total volume is smaller and every two of them fit together.",
     "key_tactic_idioms": [],
     "anti_goodhart_lesson": "Defining HasPacking as synonymous with PackingInequalities would render the biconditional tautological; upstream definition audits must verify HasPacking.",
     "difficulty_tier": "grad_research"
@@ -129,5 +130,7 @@
       }
     ]
   },
-  "open_next_step": "Bridge OAI.HigherDimensionalBallPacking symplectic embeddings to PhysProof.Symplectic.IsSymplecticMap on EuclideanSpace R (Fin n) x EuclideanSpace R (Fin n)."
+  "open_next_step": "Bridge OAI.HigherDimensionalBallPacking symplectic embeddings to PhysProof.Symplectic.IsSymplecticMap on EuclideanSpace R (Fin n) x EuclideanSpace R (Fin n).",
+  "history": "Gromov found the two-ball obstruction in 1985. McDuff and Polterovich found further obstructions in dimension four in 1994.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
 }

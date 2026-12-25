@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure-kernel bridge re-exporting upstream OAI.BalancedTransport Turing universality of forced 3D Navier-Stokes zero-data flows with manufactured.",
+    "plain_thesis": "A viscous fluid pushed by a designed, smooth force can carry out any computer program: one drop reaches a target region exactly when the program halts.",
     "formal_envelope": "Scoped to clauses (scope=clauses) over OAI.BalancedTransport predicates: EffectiveFamily, ZeroDataSolution with zero pressure, PeriodicAfterOne.",
     "proof_engine": "Re-exports the vendored upstream construction directly and verifies three-axiom kernel purity."
   },
@@ -21,23 +21,23 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Thin pure-kernel bridge (E0, scope=clauses, AssertPureKernel) aliasing OAI.BalancedTransport.balanced_three_stack_realization (TauCeti / openai-math, not DeepMind)."
+    "audit_notes": "Uses the vendored OAI.BalancedTransport theorem from openai/math. The forcing is computable from the program."
   },
   "literature": {
     "bib_keys": [
       "Arnold1989",
-      "DeepMindFormalPapers2026"
+      "OpenAIMath2026"
     ],
     "lineage": {
       "origin": {
         "bib_key": "Arnold1989",
-        "ref": "Hydrodynamic diffeomorphism flows and phase-space geome",
-        "role": "Geometric hydrodynamics backdrop for embedding discrete return maps into 3D incompressible fluid."
+        "ref": "General reference",
+        "role": "Background on flows and mechanics."
       },
       "direct_formalized_source": {
-        "bib_key": "DeepMindFormalPapers2026",
-        "ref": "Wave 1/2 formal-papers forced 3D Navier-Stokes Turing u",
-        "role": "Upstream Lean 4 formalization of effective velocity and affine-viscosity forcing families simulating."
+        "bib_key": "OpenAIMath2026",
+        "ref": "OAI.BalancedTransport",
+        "role": "Vendored Lean 4 proof of the machine-simulating flow."
       },
       "modern_refinements": []
     },
@@ -75,14 +75,15 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A compactly supported velocity field ramps from zero data to a time-periodic flow for t.",
-    "paper_vs_kernel_trap": "This theorem does not concern unforced Clay Navier-Stokes dynamics: U is constructed first at zero pressure.",
-    "key_equation_ascii": "dt u + (u . grad) u + grad p = nu * Lap u + f0 + nu * f1  ==>  flow X simulates Finit",
+    "physical_picture": "Can water compute? With a carefully designed, smooth, repeating push, the path of one drop can carry out any computer program, so no method can predict every such drop. The push is designed, so nothing follows for freely moving fluid.",
+    "paper_vs_kernel_trap": "This is not the Clay problem. The velocity U is built first, with zero pressure, and the force is then defined as whatever makes the Navier-Stokes equation true. The theorem adds that U is the only solution in a natural class, for every viscosity nu > 0.",
+    "key_equation_ascii": "dt u + (u . grad) u + grad p = nu Lap u + f0 + nu f1;  drop meets the target box  <=>  machine M halts on w",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",
       "computability-bb-ck"
-    ]
+    ],
+    "try_it": "Follow one drop through a two-step machine. The region it enters stands for the tape and the time for the step. The drop starts at (4, 0, 0) and the target is the open box from -1 to 2 in each direction."
   },
   "counterfactuals": [
     {
@@ -106,7 +107,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Physics.Classical.NavierStokesTuring.forced_navier_stokes_turing_universal",
-    "informal_claim": "There exist effective smooth compactly supported velocity and affine-viscosity forcing families solving forced.",
+    "informal_claim": "A viscous fluid pushed by a designed, smooth force can carry out any computer program: one drop reaches a target region exactly when the program halts.",
     "key_tactic_idioms": [],
     "anti_goodhart_lesson": "A Turing-universality PDE proof would be vacuous if noncomputable oracles.",
     "difficulty_tier": "grad_research"
@@ -123,5 +124,7 @@
       }
     ]
   },
-  "open_next_step": "Bridge FiniteMachine inside the upstream Navier-Stokes universality package directly to Mathlib."
+  "open_next_step": "Bridge FiniteMachine inside the upstream Navier-Stokes universality package directly to Mathlib.",
+  "history": "Cardona, Miranda, Peralta-Salas and Presas built Turing-complete flows without viscosity in 2021. Tao had suggested fluid computers as a route to blow-up.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
 }

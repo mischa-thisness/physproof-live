@@ -21,19 +21,20 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel probabilistic combinatorics theorem (scope=none, 0 custom axioms, 0 sorrys). Proves strong (seeded) extraction on K x Y directly in terms of multiplicative."
+    "audit_notes": "States strong extraction: the seed is part of the output, so publishing it costs nothing."
   },
   "literature": {
     "bib_keys": [
+      "WegmanCarter1981",
       "Mathlib4",
       "Deng2026FVQKD",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Mathlib4",
-        "ref": "Finset Cauchy-Schwarz and sum algebra",
-        "role": "Foundational finite-sum inequality machinery"
+        "bib_key": "WegmanCarter1981",
+        "ref": "Two-universal hashing",
+        "role": "Introduces the hash families that the lemma uses."
       },
       "direct_formalized_source": {
         "bib_key": "Deng2026FVQKD",
@@ -76,20 +77,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Applying a uniformly seeded two-universal hash mixes a high-entropy discrete source so thoroughly that even revealing the seed K publicly leaves the joint seed-digest pair.",
+    "physical_picture": "Hash a weak secret with a randomly chosen function and publish the choice. The result still looks almost perfectly random to anyone, as long as the output is much shorter than the uncertainty in the secret. This leftover hash lemma is the last step of quantum key distribution.",
     "paper_vs_kernel_trap": "Textbook LHL converts collision probability into logarithmic entropy, whereas classical_leftover_hash_lemma stays purely algebraic and avoids Real.log.",
-    "key_equation_ascii": "tvDist(hashJoint(h, pX), uniform(K x Y)) <= (1/2) * sqrt(|Y| * collisionProb(pX) - 1)",
+    "key_equation_ascii": "tvDist(hashJoint(h, pX), uniform(K x Y)) <= (1/2) * sqrt(|Y| * collisionProb(pX))",
     "glossary_anchors": [
       "mathlib4",
       "assert-pure-kernel",
       "pp-pillars"
-    ]
+    ],
+    "try_it": "A secret with 128 bits of collision entropy, hashed to 64 bits: the bound is (1/2) sqrt(2^64 / 2^128) = 2^-33. Keep 100 bits instead and it weakens to 2^-15."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Two-universal collision bound",
       "formal_binder": "(hu : IsTwoUniversal h)",
-      "what_breaks_if_dropped": "Dropping IsTwoUniversal allows distinct inputs x1 != x2 to collide with probability 1.",
+      "what_breaks_if_dropped": "Without two-universality the hash could send everything to one value, and the output would be constant.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -112,13 +114,13 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Foundations.QuantumCrypto.classical_leftover_hash_lemma",
-    "informal_claim": "For nonempty finite K, Y, decidable finite X, two-universal hash h, and source pX, hashJoint sits within half sqrt(|Y| collisionProb pX - 1) of the uniform distribution.",
+    "informal_claim": "For a two-universal hash family h and a source pX on finite sets, the seed and the hash together are within (1/2) sqrt(|Y| collisionProb pX) of uniform in total variation.",
     "key_tactic_idioms": [
       "pairwise collision sum r",
       "Cauchy-Schwarz L1-to-L2 ",
       "Fintype fiber indicator "
     ],
-    "anti_goodhart_lesson": "If hashJoint omitted the seed coordinate K and only bounded the marginal distribution on Y, a one-time pad without seed.",
+    "anti_goodhart_lesson": "The seed has to be part of the joint distribution. Bounding the hash alone would say nothing about security once the seed is public.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -133,5 +135,6 @@
       }
     ]
   },
-  "open_next_step": "Add epsilon-smooth Renyi-2 / min-entropy extraction by bounding total-variation perturbation under nearby auxiliary distributions."
+  "open_next_step": "Add epsilon-smooth Renyi-2 / min-entropy extraction by bounding total-variation perturbation under nearby auxiliary distributions.",
+  "history": "Impagliazzo, Levin and Luby proved the lemma in 1989, building on the two-universal hashing of Carter and Wegman."
 }
