@@ -5,7 +5,7 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.19.54] - 2026-12-25
 
 ### Added (The Free Scalar Field Meets the Reconstruction Hypotheses)
 - **Pages for the Free Field Proof (`dossiers/` — 2026-12-25):** nine new pages for `PP-0342`: `WickPairing`, `WickAmplitude`, `MassiveGreen` and `FreeSchwinger{Configurations,Hierarchy,Flatness,Splitting,Reflection,OSAxioms}`. They say what is proved for the free scalar field and what is not: the axiom itself, the sharp rate, and the link to the library's Fock-space field.
