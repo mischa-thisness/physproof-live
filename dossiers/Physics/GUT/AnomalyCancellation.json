@@ -118,5 +118,15 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Treat global anomalies such as Witten's.",
-  "history": "Georgi and Glashow proposed SU(5) in 1974 and used this cancellation. The definitions here build on DeepMind's formal-papers project."
+  "history": "Georgi and Glashow proposed SU(5) in 1974 and used this cancellation. The definitions here build on DeepMind's formal-papers project.",
+  "further_reading": [
+    {
+      "citation": "Adler 1969, Axial-vector vertex in spinor electrodynamics",
+      "id": "doi:10.1103/PhysRev.177.2426"
+    },
+    {
+      "citation": "Witten 1982, An SU(2) anomaly",
+      "id": "doi:10.1016/0370-2693(82)90728-6"
+    }
+  ]
 }

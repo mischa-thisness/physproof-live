@@ -119,5 +119,15 @@
   "explorer_hooks": null,
   "open_next_step": "Unfold OAI.SingleFold.Compiler.SF into an explicit MvPolynomial Int.",
   "history": "Davis, Putnam, Robinson and Matiyasevich solved Hilbert's tenth problem in 1970. Matiyasevich proved the single-fold version with exponentials in 1974 and asked for this one.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Davis, Putnam & Robinson 1961, The decision problem for exponential Diophantine equations",
+      "id": "doi:10.2307/1970289"
+    },
+    {
+      "citation": "Davis 1973, Hilbert's tenth problem is unsolvable",
+      "id": "doi:10.1080/00029890.1973.11993265"
+    }
+  ]
 }

@@ -129,5 +129,11 @@
     ]
   },
   "open_next_step": "Accept fractions as input.",
-  "history": "Tony Hoare showed in 1969 how to prove programs correct. Urban Mueller invented Brainfuck in 1993."
+  "history": "Tony Hoare showed in 1969 how to prove programs correct. Urban Mueller invented Brainfuck in 1993.",
+  "further_reading": [
+    {
+      "citation": "Hoare 1969, An axiomatic basis for computer programming",
+      "id": "doi:10.1145/363235.363259"
+    }
+  ]
 }

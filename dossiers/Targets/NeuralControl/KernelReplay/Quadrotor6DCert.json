@@ -120,5 +120,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Prove that all boxes pass.",
-  "history": "Certified neural controllers for such drones were published from 2021 onwards."
+  "history": "Certified neural controllers for such drones were published from 2021 onwards.",
+  "further_reading": [
+    {
+      "citation": "Dai, Landry, Yang, Pavone & Tedrake 2021, Lyapunov-stable neural-network control",
+      "id": "arxiv:2109.14152"
+    }
+  ]
 }

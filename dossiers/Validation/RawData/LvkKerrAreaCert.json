@@ -129,5 +129,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Link the certificate to the public strain files by their checksums.",
-  "history": "Hawking proved the theorem in 1971. It was first tested on a merger in 2021, with the first signal, GW150914."
+  "history": "Hawking proved the theorem in 1971. It was first tested on a merger in 2021, with the first signal, GW150914.",
+  "further_reading": [
+    {
+      "citation": "Isi, Farr, Giesler, Scheel & Teukolsky 2021, Testing the black-hole area law with GW150914",
+      "id": "doi:10.1103/PhysRevLett.127.011103"
+    }
+  ]
 }

@@ -118,5 +118,15 @@
   "explorer_hooks": null,
   "open_next_step": "Expose an unpacked corollary giving the rational approximation map.",
   "history": "Turing defined computable numbers in 1936. Ding, Sly and Sun found a formula for the threshold for large k, not for k = 3.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Ding, Sly & Sun 2022, Proof of the satisfiability conjecture for large k",
+      "id": "doi:10.4007/annals.2022.196.1.1"
+    },
+    {
+      "citation": "Turing 1937, On computable numbers, with an application to the Entscheidungsproblem",
+      "id": "doi:10.1112/plms/s2-42.1.230"
+    }
+  ]
 }

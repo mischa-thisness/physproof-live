@@ -193,5 +193,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Derive the solution from Einstein's equations.",
-  "history": "Eddington introduced such dials in 1922, after measuring the bending of starlight in 1919. Nordtvedt and Will turned them into today's standard test."
+  "history": "Eddington introduced such dials in 1922, after measuring the bending of starlight in 1919. Nordtvedt and Will turned them into today's standard test.",
+  "further_reading": [
+    {
+      "citation": "Bertotti, Iess & Tortora 2003, A test of general relativity using radio links with the Cassini spacecraft",
+      "id": "doi:10.1038/nature01997"
+    }
+  ]
 }

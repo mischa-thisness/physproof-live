@@ -119,5 +119,15 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Write the loop out as explicit matrices.",
-  "history": "Perez, Marinkovic and Barcelo showed in 2019 that idealized transformers can simulate any computer."
+  "history": "Perez, Marinkovic and Barcelo showed in 2019 that idealized transformers can simulate any computer.",
+  "further_reading": [
+    {
+      "citation": "Perez, Marinkovic & Barcelo 2019, On the Turing completeness of modern neural network architectures",
+      "id": "arxiv:1901.03429"
+    },
+    {
+      "citation": "Dehghani et al. 2018, Universal transformers",
+      "id": "arxiv:1807.03819"
+    }
+  ]
 }

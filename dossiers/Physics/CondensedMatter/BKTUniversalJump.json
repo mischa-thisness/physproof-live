@@ -144,5 +144,11 @@
     "featured_decls": []
   },
   "open_next_step": "Derive the flow equations from a lattice model.",
-  "history": "Kosterlitz and Thouless explained the transition in 1973 and shared the 2016 Nobel Prize. Nelson and Kosterlitz predicted the universal step in 1977, and Bishop and Reppy measured it in 1978."
+  "history": "Kosterlitz and Thouless explained the transition in 1973 and shared the 2016 Nobel Prize. Nelson and Kosterlitz predicted the universal step in 1977, and Bishop and Reppy measured it in 1978.",
+  "further_reading": [
+    {
+      "citation": "Kosterlitz & Thouless 1973, Ordering, metastability and phase transitions in two-dimensional systems",
+      "id": "doi:10.1088/0022-3719/6/7/010"
+    }
+  ]
 }

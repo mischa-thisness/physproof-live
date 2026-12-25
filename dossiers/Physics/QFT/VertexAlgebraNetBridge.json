@@ -117,5 +117,11 @@
   "explorer_hooks": null,
   "open_next_step": "Connect the irreducible chiral conformal net output.",
   "history": "Carpi, Kawahigashi, Longo and Weiner set up this correspondence and asked how far strong locality holds.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Carpi, Kawahigashi, Longo & Weiner 2018, From vertex operator algebras to conformal nets and back",
+      "id": "doi:10.1090/memo/1213"
+    }
+  ]
 }

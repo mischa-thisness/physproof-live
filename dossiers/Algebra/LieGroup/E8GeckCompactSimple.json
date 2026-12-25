@@ -134,5 +134,15 @@
     ]
   },
   "open_next_step": "Prove that this group is simply connected.",
-  "history": "Killing found E8 in 1888 and Cartan confirmed it. Viazovska proved the packing result in 2017."
+  "history": "Killing found E8 in 1888 and Cartan confirmed it. Viazovska proved the packing result in 2017.",
+  "further_reading": [
+    {
+      "citation": "Garibaldi 2016, E8, the most exceptional group",
+      "id": "doi:10.1090/bull/1540"
+    },
+    {
+      "citation": "Distler & Garibaldi 2010, There is no 'theory of everything' inside E8",
+      "id": "doi:10.1007/s00220-010-1006-y"
+    }
+  ]
 }

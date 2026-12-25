@@ -119,5 +119,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Extend the look-up bound to two or more probes.",
-  "history": "Landauer gave erasure its price in 1961, and Bennett showed in 1973 how to compute without erasing, at the cost of memory."
+  "history": "Landauer gave erasure its price in 1961, and Bennett showed in 1973 how to compute without erasing, at the cost of memory.",
+  "further_reading": [
+    {
+      "citation": "Fredman & Saks 1989, The cell probe complexity of dynamic data structures",
+      "id": "doi:10.1145/73007.73040"
+    }
+  ]
 }

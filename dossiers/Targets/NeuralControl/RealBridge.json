@@ -119,5 +119,15 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Allow other number formats.",
-  "history": "Interval arithmetic with safe rounding goes back to Moore in the 1960s."
+  "history": "Interval arithmetic with safe rounding goes back to Moore in the 1960s.",
+  "further_reading": [
+    {
+      "citation": "Tucker 2002, A rigorous ODE solver and Smale's 14th problem",
+      "id": "doi:10.1007/s002080010018"
+    },
+    {
+      "citation": "Zhang et al. 2018, Efficient neural network robustness certification with general activation functions",
+      "id": "arxiv:1811.00866"
+    }
+  ]
 }

@@ -135,5 +135,11 @@
     ]
   },
   "open_next_step": "Ask the same question for computable rewritings.",
-  "history": "Stephen Kleene proved his recursion theorem in 1938. Brainfuck dates from 1993."
+  "history": "Stephen Kleene proved his recursion theorem in 1938. Brainfuck dates from 1993.",
+  "further_reading": [
+    {
+      "citation": "Kleene 1938, On notation for ordinal numbers",
+      "id": "doi:10.2307/2267778"
+    }
+  ]
 }

@@ -118,5 +118,19 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Prove that the dimension is 14.",
-  "history": "Killing and Cartan found G2 before 1900. Cartan identified it with the symmetries of the octonions in 1914."
+  "history": "Killing and Cartan found G2 before 1900. Cartan identified it with the symmetries of the octonions in 1914.",
+  "further_reading": [
+    {
+      "citation": "Baez 2002, The octonions",
+      "id": "doi:10.1090/S0273-0979-01-00934-X"
+    },
+    {
+      "citation": "Baez & Huerta 2014, G2 and the rolling ball",
+      "id": "doi:10.1090/S0002-9947-2014-05977-1"
+    },
+    {
+      "citation": "Holland et al. 2003, Exceptional confinement in G(2) gauge theory",
+      "id": "doi:10.1016/S0550-3213(03)00571-6"
+    }
+  ]
 }

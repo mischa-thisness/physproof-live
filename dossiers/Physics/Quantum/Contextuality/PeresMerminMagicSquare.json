@@ -167,5 +167,15 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Allow for measurements that are slightly incompatible.",
-  "history": "Peres and Mermin found the square in 1990. Kirchmair and colleagues measured it with trapped ions in 2009."
+  "history": "Peres and Mermin found the square in 1990. Kirchmair and colleagues measured it with trapped ions in 2009.",
+  "further_reading": [
+    {
+      "citation": "Peres 1990, Incompatible results of quantum measurements",
+      "id": "doi:10.1016/0375-9601(90)90172-K"
+    },
+    {
+      "citation": "Mermin 1990, Simple unified form for the major no-hidden-variables theorems",
+      "id": "doi:10.1103/PhysRevLett.65.3373"
+    }
+  ]
 }

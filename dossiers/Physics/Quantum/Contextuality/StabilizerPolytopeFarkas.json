@@ -121,5 +121,19 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Extend the Wigner-function theorem to higher odd dimensions.",
-  "history": "Gross proved the Wigner-function theorem in 2006. Howard and Campbell introduced robustness of magic in 2017."
+  "history": "Gross proved the Wigner-function theorem in 2006. Howard and Campbell introduced robustness of magic in 2017.",
+  "further_reading": [
+    {
+      "citation": "Howard & Campbell 2017, Application of a resource theory for magic states to fault-tolerant quantum computing",
+      "id": "doi:10.1103/PhysRevLett.118.090501"
+    },
+    {
+      "citation": "Gross 2006, Hudson's theorem for finite-dimensional quantum systems",
+      "id": "doi:10.1063/1.2393152"
+    },
+    {
+      "citation": "Howard et al. 2014, Contextuality supplies the 'magic' for quantum computation",
+      "id": "doi:10.1038/nature13460"
+    }
+  ]
 }

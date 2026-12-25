@@ -121,5 +121,15 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Store all three particle families.",
-  "history": "The theory update and Fermilab's last result both appeared in 2025."
+  "history": "The theory update and Fermilab's last result both appeared in 2025.",
+  "further_reading": [
+    {
+      "citation": "Aliberti et al. 2025, The anomalous magnetic moment of the muon in the Standard Model: an update",
+      "id": "arxiv:2505.21476"
+    },
+    {
+      "citation": "Muon g-2 Collaboration 2025, Measurement of the positive muon anomalous magnetic moment to 127 ppb",
+      "id": "arxiv:2506.03069"
+    }
+  ]
 }

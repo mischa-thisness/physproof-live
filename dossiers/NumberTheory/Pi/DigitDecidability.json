@@ -140,5 +140,15 @@
     ]
   },
   "open_next_step": "Put in the best known constants for pi.",
-  "history": "Per Martin-Lof defined random sequences in 1966. Makers of tables have feared long runs of nines much longer."
+  "history": "Per Martin-Lof defined random sequences in 1966. Makers of tables have feared long runs of nines much longer.",
+  "further_reading": [
+    {
+      "citation": "Martin-Lof 1966, The definition of random sequences",
+      "id": "doi:10.1016/S0019-9958(66)80018-9"
+    },
+    {
+      "citation": "Lefevre, Muller & Tisserand 1998, Toward correctly rounded transcendentals",
+      "id": "doi:10.1109/12.736435"
+    }
+  ]
 }

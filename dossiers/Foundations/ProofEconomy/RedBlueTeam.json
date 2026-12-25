@@ -121,5 +121,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Give each attacker a chance of finding a flaw.",
-  "history": "Red teams come from military war games. Terence Tao applied the picture to mathematics with AI in 2025."
+  "history": "Red teams come from military war games. Terence Tao applied the picture to mathematics with AI in 2025.",
+  "further_reading": [
+    {
+      "citation": "Lakatos 1963, Proofs and refutations (I)",
+      "id": "doi:10.1093/bjps/XIV.53.1"
+    }
+  ]
 }

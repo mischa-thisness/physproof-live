@@ -130,5 +130,11 @@
     ]
   },
   "open_next_step": "Keep it as the bad example for the stricter list.",
-  "history": "Goodhart's law, from 1975: when a measure becomes a target, it stops being a good measure."
+  "history": "Goodhart's law, from 1975: when a measure becomes a target, it stops being a good measure.",
+  "further_reading": [
+    {
+      "citation": "Butlin et al. 2023, Consciousness in artificial intelligence: insights from the science of consciousness",
+      "id": "arxiv:2308.08708"
+    }
+  ]
 }

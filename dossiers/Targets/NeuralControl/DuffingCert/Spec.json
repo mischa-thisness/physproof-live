@@ -118,5 +118,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Allow for an uncertain spring stiffness.",
-  "history": "Such negative controls are borrowed from laboratory practice."
+  "history": "Such negative controls are borrowed from laboratory practice.",
+  "further_reading": [
+    {
+      "citation": "Dai, Landry, Yang, Pavone & Tedrake 2021, Lyapunov-stable neural-network control",
+      "id": "arxiv:2109.14152"
+    }
+  ]
 }

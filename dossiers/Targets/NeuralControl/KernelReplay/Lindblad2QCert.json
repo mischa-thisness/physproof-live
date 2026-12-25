@@ -120,5 +120,15 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Derive the four-coordinate model from the Lindblad equation.",
-  "history": "Lindblad, and Gorini, Kossakowski and Sudarshan, found the general equation for noisy quantum systems in 1976."
+  "history": "Lindblad, and Gorini, Kossakowski and Sudarshan, found the general equation for noisy quantum systems in 1976.",
+  "further_reading": [
+    {
+      "citation": "Lindblad 1976, On the generators of quantum dynamical semigroups",
+      "id": "doi:10.1007/BF01608499"
+    },
+    {
+      "citation": "Gorini, Kossakowski & Sudarshan 1976, Completely positive dynamical semigroups of N-level systems",
+      "id": "doi:10.1063/1.522979"
+    }
+  ]
 }

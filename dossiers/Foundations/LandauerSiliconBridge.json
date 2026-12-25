@@ -135,5 +135,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Add the cost of wiping quickly.",
-  "history": "Landauer stated the limit in 1961. Reeb and Wolf gave the version for finite surroundings in 2014. Berut and colleagues measured one bit in 2012."
+  "history": "Landauer stated the limit in 1961. Reeb and Wolf gave the version for finite surroundings in 2014. Berut and colleagues measured one bit in 2012.",
+  "further_reading": [
+    {
+      "citation": "Berut et al. 2012, Experimental verification of Landauer's principle linking information and thermodynamics",
+      "id": "doi:10.1038/nature10872"
+    }
+  ]
 }

@@ -119,5 +119,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Start from a positive-definite function.",
-  "history": "Minlos proved the theorem in 1959, after a conjecture of Gelfand."
+  "history": "Minlos proved the theorem in 1959, after a conjecture of Gelfand.",
+  "further_reading": [
+    {
+      "citation": "Bochner 1933, Monotone Funktionen, Stieltjessche Integrale und harmonische Analyse",
+      "id": "doi:10.1007/BF01452844"
+    }
+  ]
 }

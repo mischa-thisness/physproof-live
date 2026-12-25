@@ -136,5 +136,19 @@
   },
   "open_next_step": "Connect OAI.Heisenberg.DynamicsConverges to native PhysProof Lieb-Robinson locality velocity bounds on finite-range lattice spin algebras.",
   "history": "Dyson, Lieb and Simon proved order for quantum antiferromagnets in 1978. Their method does not reach the ferromagnet.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Dyson, Lieb & Simon 1978, Phase transitions in quantum spin systems with isotropic and nonisotropic interactions",
+      "id": "doi:10.1007/BF01106729"
+    },
+    {
+      "citation": "Mermin & Wagner 1966, Absence of ferromagnetism or antiferromagnetism in one- or two-dimensional isotropic Heisenberg models",
+      "id": "doi:10.1103/PhysRevLett.17.1133"
+    },
+    {
+      "citation": "Correggi, Giuliani & Seiringer 2015, Validity of the spin-wave approximation for the free energy of the Heisenberg ferromagnet",
+      "id": "doi:10.1007/s00220-015-2402-0"
+    }
+  ]
 }

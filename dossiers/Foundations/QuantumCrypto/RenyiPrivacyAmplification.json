@@ -136,5 +136,15 @@
     ]
   },
   "open_next_step": "Connect the bound to error rates measured in a protocol.",
-  "history": "Renner proved in 2005 that hashing works against quantum memories. Dupuis found this version without smoothing in 2021; it was published in 2023."
+  "history": "Renner proved in 2005 that hashing works against quantum memories. Dupuis found this version without smoothing in 2021; it was published in 2023.",
+  "further_reading": [
+    {
+      "citation": "Dupuis 2021, Privacy amplification and decoupling without smoothing",
+      "id": "arxiv:2105.05342"
+    },
+    {
+      "citation": "Renner 2005, Security of quantum key distribution",
+      "id": "arxiv:quant-ph/0512258"
+    }
+  ]
 }

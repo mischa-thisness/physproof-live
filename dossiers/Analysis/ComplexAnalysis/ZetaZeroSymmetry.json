@@ -133,5 +133,11 @@
     ]
   },
   "open_next_step": "Locate the first zero on the line.",
-  "history": "Bernhard Riemann found the symmetry in 1859 and guessed that all these zeros lie on the line. Computers have confirmed it for more than 10^13 zeros."
+  "history": "Bernhard Riemann found the symmetry in 1859 and guessed that all these zeros lie on the line. Computers have confirmed it for more than 10^13 zeros.",
+  "further_reading": [
+    {
+      "citation": "Platt & Trudgian 2021, The Riemann hypothesis is true up to 3 x 10^12",
+      "id": "doi:10.1112/blms.12460"
+    }
+  ]
 }

@@ -135,5 +135,11 @@
     ]
   },
   "open_next_step": "Export the check to a small checker in the browser.",
-  "history": "Searching by cutting into boxes, branch and bound, dates from 1960."
+  "history": "Searching by cutting into boxes, branch and bound, dates from 1960.",
+  "further_reading": [
+    {
+      "citation": "Wang et al. 2021, Beta-CROWN: efficient bound propagation with per-neuron split constraints",
+      "id": "arxiv:2103.06624"
+    }
+  ]
 }

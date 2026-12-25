@@ -120,5 +120,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Export the certificate for a three-qubit state.",
-  "history": "Farkas proved his lemma in 1902. Bravyi and Kitaev introduced magic states in 2005."
+  "history": "Farkas proved his lemma in 1902. Bravyi and Kitaev introduced magic states in 2005.",
+  "further_reading": [
+    {
+      "citation": "Bravyi & Kitaev 2005, Universal quantum computation with ideal Clifford gates and noisy ancillas",
+      "id": "doi:10.1103/PhysRevA.71.022316"
+    }
+  ]
 }

@@ -125,5 +125,15 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Apply it to the import graph of the library.",
-  "history": "Cech introduced his cohomology in 1932. Penrose used his triangle to explain it in 1992."
+  "history": "Cech introduced his cohomology in 1932. Penrose used his triangle to explain it in 1992.",
+  "further_reading": [
+    {
+      "citation": "Penrose 1992, On the cohomology of impossible figures",
+      "id": "doi:10.2307/1575844"
+    },
+    {
+      "citation": "Abramsky & Brandenburger 2011, sheaf-theoretic structure of non-locality and contextuality",
+      "id": "doi:10.1088/1367-2630/13/11/113036"
+    }
+  ]
 }

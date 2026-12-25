@@ -130,5 +130,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Read the rounds one at a time instead of as totals.",
-  "history": "Ville introduced such bets in 1939. Elkouss and Wehner found the best p-values for Bell tests in 2016."
+  "history": "Ville introduced such bets in 1939. Elkouss and Wehner found the best p-values for Bell tests in 2016.",
+  "further_reading": [
+    {
+      "citation": "Ramdas, Grunwald, Vovk & Shafer 2023, Game-theoretic statistics and safe anytime-valid inference",
+      "id": "doi:10.1214/23-STS894"
+    }
+  ]
 }

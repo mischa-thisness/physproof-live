@@ -129,5 +129,11 @@
     ]
   },
   "open_next_step": "Prove it in any number of variables.",
-  "history": "Paley and Wiener linked decay of the Fourier transform to strips in 1934. Hartogs treated several variables in 1906."
+  "history": "Paley and Wiener linked decay of the Fourier transform to strips in 1934. Hartogs treated several variables in 1906.",
+  "further_reading": [
+    {
+      "citation": "Trefethen & Weideman 2014, The exponentially convergent trapezoidal rule",
+      "id": "doi:10.1137/130932132"
+    }
+  ]
 }

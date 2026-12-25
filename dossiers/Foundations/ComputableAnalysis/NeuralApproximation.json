@@ -136,5 +136,11 @@
     ]
   },
   "open_next_step": "Bound the number of neurons for Lipschitz functions.",
-  "history": "Cybenko and Hornik proved such theorems around 1989 to 1991. Leshno and co-authors showed in 1993 that any non-polynomial neuron will do."
+  "history": "Cybenko and Hornik proved such theorems around 1989 to 1991. Leshno and co-authors showed in 1993 that any non-polynomial neuron will do.",
+  "further_reading": [
+    {
+      "citation": "Leshno, Lin, Pinkus & Schocken 1993, Multilayer feedforward networks with a nonpolynomial activation function can approximate any function",
+      "id": "doi:10.1016/S0893-6080(05)80131-5"
+    }
+  ]
 }

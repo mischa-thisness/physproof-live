@@ -127,5 +127,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Certify the full limit with fitted background.",
-  "history": "A force coupled to baryon number minus lepton number is one of the simplest additions to the Standard Model. Gross and Vitells gave the look-elsewhere bound in 2010."
+  "history": "A force coupled to baryon number minus lepton number is one of the simplest additions to the Standard Model. Gross and Vitells gave the look-elsewhere bound in 2010.",
+  "further_reading": [
+    {
+      "citation": "Gross & Vitells 2010, Trial factors for the look elsewhere effect in high energy physics",
+      "id": "doi:10.1140/epjc/s10052-010-1470-8"
+    }
+  ]
 }

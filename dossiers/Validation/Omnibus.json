@@ -99,5 +99,11 @@
       }
     ]
   },
-  "open_next_step": "Keep RootGates parity."
+  "open_next_step": "Keep RootGates parity.",
+  "further_reading": [
+    {
+      "citation": "Tiesinga, Mohr, Newell & Taylor 2021, CODATA recommended values of the fundamental physical constants: 2018",
+      "id": "doi:10.1103/RevModPhys.93.025010"
+    }
+  ]
 }

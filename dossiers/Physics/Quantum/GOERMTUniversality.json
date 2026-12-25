@@ -117,5 +117,15 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Do the same for complex Hermitian 2 x 2 matrices.",
-  "history": "Wigner proposed the formula in the 1950s. Bohigas, Giannoni and Schmit linked it to quantum chaos in 1984."
+  "history": "Wigner proposed the formula in the 1950s. Bohigas, Giannoni and Schmit linked it to quantum chaos in 1984.",
+  "further_reading": [
+    {
+      "citation": "Haq, Pandey & Bohigas 1982, Fluctuation properties of nuclear energy levels",
+      "id": "doi:10.1103/PhysRevLett.48.1086"
+    },
+    {
+      "citation": "Bohigas, Giannoni & Schmit 1984, Characterization of chaotic quantum spectra",
+      "id": "doi:10.1103/PhysRevLett.52.1"
+    }
+  ]
 }

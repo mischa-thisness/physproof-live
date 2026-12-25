@@ -114,5 +114,15 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Model the rate of fluctuations, then compare it with the cycle.",
-  "history": "Ludwig Boltzmann's idea that order could be a rare fluctuation led to this puzzle in the 1890s. Dyson, Kleban and Susskind sharpened it for an accelerating universe in 2002."
+  "history": "Ludwig Boltzmann's idea that order could be a rare fluctuation led to this puzzle in the 1890s. Dyson, Kleban and Susskind sharpened it for an accelerating universe in 2002.",
+  "further_reading": [
+    {
+      "citation": "Dyson, Kleban & Susskind 2002, Disturbing implications of a cosmological constant",
+      "id": "doi:10.1088/1126-6708/2002/10/011"
+    },
+    {
+      "citation": "De Simone et al. 2010, Boltzmann brains and the scale-factor cutoff measure of the multiverse",
+      "id": "doi:10.1103/PhysRevD.82.063520"
+    }
+  ]
 }

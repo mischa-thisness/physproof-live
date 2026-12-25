@@ -164,5 +164,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Connect AlphaRecoilTabletopCert checks to Real-valued AlphaFourWayBridge bounds.",
-  "history": "The caesium value dates from 2018, the rubidium value from 2020 and the electron value from 2023."
+  "history": "The caesium value dates from 2018, the rubidium value from 2020 and the electron value from 2023.",
+  "further_reading": [
+    {
+      "citation": "Parker, Yu, Zhong, Estey & Muller 2018, Measurement of the fine-structure constant as a test of the Standard Model",
+      "id": "doi:10.1126/science.aap7706"
+    }
+  ]
 }

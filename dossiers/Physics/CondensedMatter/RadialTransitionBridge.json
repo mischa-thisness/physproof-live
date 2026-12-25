@@ -133,5 +133,15 @@
   },
   "open_next_step": "Complement this continuum first-order canonical free-energy corner witness with a high-temperature virial/cluster expansion uniqueness.",
   "history": "Ruelle proved a transition for a two-species gas in 1971. Lebowitz, Mazel and Presutti treated long but finite-range forces in 1999.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Lebowitz, Mazel & Presutti 1999, Liquid-vapor phase transitions for systems with finite-range interactions",
+      "id": "doi:10.1023/A:1004591218510"
+    },
+    {
+      "citation": "Ruelle 1971, Existence of a phase transition in a continuous classical system",
+      "id": "doi:10.1103/PhysRevLett.27.1040"
+    }
+  ]
 }

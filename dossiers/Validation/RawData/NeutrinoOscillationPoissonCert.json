@@ -127,5 +127,19 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Fit the mixing angle and the mass difference from the same counts.",
-  "history": "KamLAND reported in 2005 and 2008, Daya Bay in 2012 and T2K in 2014. The 2015 Nobel Prize honoured the earlier discovery at Super-Kamiokande and SNO."
+  "history": "KamLAND reported in 2005 and 2008, Daya Bay in 2012 and T2K in 2014. The 2015 Nobel Prize honoured the earlier discovery at Super-Kamiokande and SNO.",
+  "further_reading": [
+    {
+      "citation": "KamLAND Collaboration 2008, Precision measurement of neutrino oscillation parameters with KamLAND",
+      "id": "doi:10.1103/PhysRevLett.100.221803"
+    },
+    {
+      "citation": "Daya Bay Collaboration 2012, Observation of electron-antineutrino disappearance at Daya Bay",
+      "id": "doi:10.1103/PhysRevLett.108.171803"
+    },
+    {
+      "citation": "T2K Collaboration 2014, Observation of electron neutrino appearance in a muon neutrino beam",
+      "id": "doi:10.1103/PhysRevLett.112.061802"
+    }
+  ]
 }

@@ -118,5 +118,15 @@
   "explorer_hooks": null,
   "open_next_step": "Prove explicit rational lower and upper bounds for the threshold at k = 3.",
   "history": "Friedgut proved in 1999 that the change is sharp, but its place might have wandered with n. Ding, Sly and Sun found it for large k.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Friedgut 1999, Sharp thresholds of graph properties, and the k-SAT problem",
+      "id": "doi:10.1090/S0894-0347-99-00305-7"
+    },
+    {
+      "citation": "Ding, Sly & Sun 2022, Proof of the satisfiability conjecture for large k",
+      "id": "doi:10.4007/annals.2022.196.1.1"
+    }
+  ]
 }

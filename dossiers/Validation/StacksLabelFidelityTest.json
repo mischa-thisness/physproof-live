@@ -100,5 +100,11 @@
       }
     ]
   },
-  "open_next_step": "Keep RootGates parity."
+  "open_next_step": "Keep RootGates parity.",
+  "further_reading": [
+    {
+      "citation": "Bursuc et al. 2025, A benchmark for vericoding: formally verified program synthesis",
+      "id": "arxiv:2509.22908"
+    }
+  ]
 }

@@ -113,5 +113,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Extend the test to larger matrices.",
-  "history": "Sylvester gave the test by determinants in 1852. Bareiss showed in 1968 how to stay within whole numbers."
+  "history": "Sylvester gave the test by determinants in 1852. Bareiss showed in 1968 how to stay within whole numbers.",
+  "further_reading": [
+    {
+      "citation": "Bareiss 1968, Sylvester's identity and multistep integer-preserving Gaussian elimination",
+      "id": "doi:10.1090/S0025-5718-1968-0226829-0"
+    }
+  ]
 }

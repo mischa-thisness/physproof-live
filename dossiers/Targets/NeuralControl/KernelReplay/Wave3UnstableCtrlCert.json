@@ -118,5 +118,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Run checkLeaf on the other 228 boxes in the kernel, then prove it sound.",
-  "history": "Alexander Lyapunov showed in 1892 how a shrinking quantity proves that a motion is stable."
+  "history": "Alexander Lyapunov showed in 1892 how a shrinking quantity proves that a motion is stable.",
+  "further_reading": [
+    {
+      "citation": "Yang et al. 2024, Lyapunov-stable neural control for state and output feedback",
+      "id": "arxiv:2404.07956"
+    }
+  ]
 }

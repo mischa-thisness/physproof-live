@@ -123,5 +123,11 @@
     "date": "2026-12-25",
     "searched": "The QuantumInfo part of the public Physlib repository.",
     "found": "Kets and maximally entangled states are present there, so this page claims an independent development."
-  }
+  },
+  "further_reading": [
+    {
+      "citation": "Einstein, Podolsky & Rosen 1935, Can quantum-mechanical description of physical reality be considered complete?",
+      "id": "doi:10.1103/PhysRev.47.777"
+    }
+  ]
 }

@@ -136,5 +136,15 @@
     ]
   },
   "open_next_step": "Give explicit sizes for the network.",
-  "history": "Weyl proved the inequality in 1912, in work on how drums and rooms vibrate."
+  "history": "Weyl proved the inequality in 1912, in work on how drums and rooms vibrate.",
+  "further_reading": [
+    {
+      "citation": "Weyl 1912, Das asymptotische Verteilungsgesetz der Eigenwerte linearer partieller Differentialgleichungen",
+      "id": "doi:10.1007/BF01456804"
+    },
+    {
+      "citation": "Cubitt, Perez-Garcia & Wolf 2015, Undecidability of the spectral gap",
+      "id": "doi:10.1038/nature16059"
+    }
+  ]
 }

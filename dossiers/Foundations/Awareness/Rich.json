@@ -132,5 +132,11 @@
     ]
   },
   "open_next_step": "Add a demand to the list and test it the same way.",
-  "history": "Goodhart's law, from 1975, warns that measures used as targets go bad. This page is a small worked example."
+  "history": "Goodhart's law, from 1975, warns that measures used as targets go bad. This page is a small worked example.",
+  "further_reading": [
+    {
+      "citation": "Butlin et al. 2023, Consciousness in artificial intelligence: insights from the science of consciousness",
+      "id": "arxiv:2308.08708"
+    }
+  ]
 }

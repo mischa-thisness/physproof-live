@@ -120,5 +120,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Quantify finite-horizon search regret bounds under bounded gradient-step oracles.",
-  "history": "Solomonoff, Kolmogorov and Chaitin introduced program length as a measure of information in the 1960s."
+  "history": "Solomonoff, Kolmogorov and Chaitin introduced program length as a measure of information in the 1960s.",
+  "further_reading": [
+    {
+      "citation": "Chaitin 1966, On the length of programs for computing finite binary sequences",
+      "id": "doi:10.1145/321356.321363"
+    }
+  ]
 }

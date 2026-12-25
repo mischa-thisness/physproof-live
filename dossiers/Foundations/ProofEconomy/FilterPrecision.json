@@ -119,5 +119,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Let the error rates be uncertain.",
-  "history": "Thomas Bayes' rule was published in 1763. John Ioannidis used it in 2005 to argue that most published research findings are false."
+  "history": "Thomas Bayes' rule was published in 1763. John Ioannidis used it in 2005 to argue that most published research findings are false.",
+  "further_reading": [
+    {
+      "citation": "Ioannidis 2005, Why most published research findings are false",
+      "id": "doi:10.1371/journal.pmed.0020124"
+    }
+  ]
 }

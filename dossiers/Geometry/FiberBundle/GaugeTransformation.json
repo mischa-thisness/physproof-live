@@ -121,5 +121,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Extend the result to the 4-sphere.",
-  "history": "Gribov found the ambiguity in 1978, and Singer explained it the same year."
+  "history": "Gribov found the ambiguity in 1978, and Singer explained it the same year.",
+  "further_reading": [
+    {
+      "citation": "Vandersickel & Zwanziger 2012, The Gribov problem and QCD dynamics",
+      "id": "doi:10.1016/j.physrep.2012.07.003"
+    }
+  ]
 }

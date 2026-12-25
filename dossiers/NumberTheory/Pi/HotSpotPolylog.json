@@ -140,5 +140,11 @@
     ]
   },
   "open_next_step": "Look for a cap in a simpler family of numbers.",
-  "history": "Pyateckii-Shapiro proved the lemma in 1951. Bailey, Borwein and Plouffe published the formulas in 1997."
+  "history": "Pyateckii-Shapiro proved the lemma in 1951. Bailey, Borwein and Plouffe published the formulas in 1997.",
+  "further_reading": [
+    {
+      "citation": "Bailey & Misiurewicz 2006, A strong hot spot theorem",
+      "id": "doi:10.1090/S0002-9939-06-08551-0"
+    }
+  ]
 }

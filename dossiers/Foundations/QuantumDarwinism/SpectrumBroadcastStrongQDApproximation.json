@@ -119,5 +119,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Extend the bound to any number of pieces.",
-  "history": "Zurek proposed quantum Darwinism in the 2000s. Horodecki, Korbicz and Horodecki described the broadcast form in 2015, and Le and Olaya-Castro proved the exact equivalence in 2019."
+  "history": "Zurek proposed quantum Darwinism in the 2000s. Horodecki, Korbicz and Horodecki described the broadcast form in 2015, and Le and Olaya-Castro proved the exact equivalence in 2019.",
+  "further_reading": [
+    {
+      "citation": "Unden et al. 2019, Revealing the emergence of classicality using nitrogen-vacancy centers",
+      "id": "doi:10.1103/PhysRevLett.123.140402"
+    }
+  ]
 }

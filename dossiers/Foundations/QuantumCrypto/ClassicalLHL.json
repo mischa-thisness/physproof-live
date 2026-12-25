@@ -136,5 +136,15 @@
     ]
   },
   "open_next_step": "Add epsilon-smooth Renyi-2 / min-entropy extraction by bounding total-variation perturbation under nearby auxiliary distributions.",
-  "history": "Impagliazzo, Levin and Luby proved the lemma in 1989, building on the two-universal hashing of Carter and Wegman."
+  "history": "Impagliazzo, Levin and Luby proved the lemma in 1989, building on the two-universal hashing of Carter and Wegman.",
+  "further_reading": [
+    {
+      "citation": "Impagliazzo, Levin & Luby 1989, Pseudo-random generation from one-way functions",
+      "id": "doi:10.1145/73007.73009"
+    },
+    {
+      "citation": "Bennett, Brassard, Crépeau & Maurer 1995, Generalized privacy amplification",
+      "id": "doi:10.1109/18.476316"
+    }
+  ]
 }

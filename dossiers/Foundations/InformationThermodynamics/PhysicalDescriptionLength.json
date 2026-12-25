@@ -121,5 +121,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Fill in measured values for a real chip.",
-  "history": "Landauer set the price of forgetting in 1961, and Bennett showed in 1973 that computing can avoid it. Aurell and colleagues found the cost of haste in 2011."
+  "history": "Landauer set the price of forgetting in 1961, and Bennett showed in 1973 that computing can avoid it. Aurell and colleagues found the cost of haste in 2011.",
+  "further_reading": [
+    {
+      "citation": "Aurell, Gawedzki, Mejia-Monasterio, Mohayaee & Muratore-Ginanneschi 2012, Refined second law of thermodynamics for fast random processes",
+      "id": "doi:10.1007/s10955-012-0478-x"
+    }
+  ]
 }

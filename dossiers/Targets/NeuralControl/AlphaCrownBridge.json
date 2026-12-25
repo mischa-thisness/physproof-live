@@ -136,5 +136,11 @@
     ]
   },
   "open_next_step": "Allow any number of inputs.",
-  "history": "CROWN appeared in 2018 and Alpha-CROWN, with free slopes, in 2021."
+  "history": "CROWN appeared in 2018 and Alpha-CROWN, with free slopes, in 2021.",
+  "further_reading": [
+    {
+      "citation": "Xu et al. 2021, Fast and complete: enabling complete neural network verification with rapid and massively parallel incomplete verifiers",
+      "id": "arxiv:2011.13824"
+    }
+  ]
 }

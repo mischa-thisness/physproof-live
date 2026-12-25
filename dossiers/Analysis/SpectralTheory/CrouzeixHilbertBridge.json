@@ -115,5 +115,15 @@
   "explorer_hooks": null,
   "open_next_step": "Bridge OAI.CrouzeixHilbert.Operator H directly to Mathlib ContinuousLinearMap (H ->L[C] H).",
   "history": "Crouzeix made the conjecture in 2004. He proved it with 11.08 in 2007, and Crouzeix and Palencia reached 1 + sqrt 2 in 2017.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Crouzeix 2007, Numerical range and functional calculus in Hilbert space",
+      "id": "doi:10.1016/j.jfa.2006.10.013"
+    },
+    {
+      "citation": "Crouzeix & Palencia 2017, The numerical range is a (1+√2)-spectral set",
+      "id": "doi:10.1137/17M1116672"
+    }
+  ]
 }

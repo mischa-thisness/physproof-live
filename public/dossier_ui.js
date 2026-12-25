@@ -40,6 +40,42 @@ export function createDossierUi(ctx) {
     document.head.appendChild(link);
   }
 
+  /** The topic tours that stop at this page: where it stands, and the way to the stops around it. */
+  async function appendTours(host, modPath) {
+    const slot = document.createElement('div');
+    slot.className = 'md-tours';
+    host.appendChild(slot);
+    const { toursOf } = await import(ctx.assetUrl('/tours.js')).catch(() => ({}));
+    for (const { tour, at } of toursOf?.(modPath) || []) {
+      const card = document.createElement('div');
+      card.className = 'md-v3-card is-tour';
+      const hdr = document.createElement('div');
+      hdr.className = 'md-sec-hdr';
+      hdr.textContent = `TOUR · ${tour.title} · STOP ${at + 1} OF ${tour.stops.length}`;
+      const about = document.createElement('div');
+      about.className = 'md-prose-sub';
+      about.textContent = tour.about;
+      const why = document.createElement('div');
+      why.className = 'md-prose';
+      why.textContent = tour.stops[at].why;
+      const nav = document.createElement('div');
+      nav.className = 'md-v3-gloss-row';
+      for (const [label, stop] of [['← BACK', tour.stops[at - 1]], ['NEXT →', tour.stops[at + 1]]]) {
+        const id = stop && ctx.getPathToRowId()?.get(stop.module);
+        if (id === undefined) continue;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'md-v3-gloss-btn';
+        btn.textContent = `${label} ${stop.why}`;
+        btn.setAttribute('aria-label', `${label === 'NEXT →' ? 'Next' : 'Previous'} stop of the tour: ${stop.why}`);
+        btn.addEventListener('click', () => ctx.openModuleDossier(id));
+        nav.appendChild(btn);
+      }
+      card.append(hdr, about, why, nav);
+      slot.appendChild(card);
+    }
+  }
+
   function hydrateWireDossierJs(rawRd, modPath, kt = {}, ek = {}) {
     if (!rawRd || typeof rawRd !== 'object') return null;
     const doc = { ...rawRd };
@@ -1183,6 +1219,7 @@ export function createDossierUi(ctx) {
           sSub.className = 'md-prose-sub';
           sSub.textContent = `${rd.summary?.formal_envelope || ''} ${rd.summary?.proof_engine || ''}`.trim();
           z3.append(sBox, sSub);
+          appendTours(z3, m.path);
 
           // Pedagogy & "Paper-vs-Kernel Trap" Callout + Clickable #glossary/<term> Pills (Dossier v3)
           if (rd.pedagogy) {

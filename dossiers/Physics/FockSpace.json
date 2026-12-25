@@ -163,5 +163,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Extend the bosonic rules to the largest natural domain.",
-  "history": "Fock introduced the space in 1932. Cook gave it a rigorous form in 1953."
+  "history": "Fock introduced the space in 1932. Cook gave it a rigorous form in 1953.",
+  "further_reading": [
+    {
+      "citation": "Cook 1953, The mathematics of second quantization",
+      "id": "doi:10.1090/S0002-9947-1953-0053784-4"
+    }
+  ]
 }
