@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **Typecheck in Worktrees (`scripts/typecheck.mjs`, `package.json`):** `npm run check` now resolves `typescript/bin/tsc` from the local checkout, the parent repository's main git worktree (`git rev-parse --git-common-dir`), or `PATH` before giving a clear `npm ci` message, so clean worktrees without their own `node_modules/` can run `npm run check` directly.
+
 ## [0.19.48] - 2026-12-24
 
 ### Fixed
