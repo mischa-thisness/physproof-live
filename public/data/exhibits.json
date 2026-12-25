@@ -1,13 +1,22 @@
 {
-  "schema": "physproof-exhibits-v1",
+  "schema": "physproof-exhibits-v2",
   "exhibits": [
     {
       "slug": "almost-discovery",
       "index": "01",
       "title": "The almost-discovery",
       "summary": "A hint of new physics shrank below threshold once all four models tried were counted — held, not claimed.",
+      "journal_blurb": "Drag the look-elsewhere trial slider and watch a raw anomaly shrink below Bayes threshold.",
       "metric": "+2.80 → +1.42 · HOLD",
       "tone": "warn",
+      "pillar": "empirical-epistemic",
+      "pillar_label": "Empirical & Epistemic",
+      "pillars": [
+        "empirical-epistemic"
+      ],
+      "scope_badge": "Class-C Empirical · Held",
+      "spdx_cone": "MIT",
+      "verify_keys": [],
       "sources": [
         {
           "repo": "forge",
@@ -85,8 +94,20 @@
       "index": "02",
       "title": "Is dark energy changing?",
       "summary": "A supernova calibration shift near 0.027 mag brings ΛCDM back within 2σ; certified fixed shifts only.",
+      "journal_blurb": "Inspect discrete kernel-certified supernova calibration shifts with zero interpolation between points.",
       "metric": "ΔM ≈ 0.027 mag → < 2σ",
       "tone": "info",
+      "pillar": "gravity-holography",
+      "pillar_label": "Gravity & Cosmology",
+      "pillars": [
+        "gravity-holography",
+        "empirical-epistemic"
+      ],
+      "scope_badge": "Class-A Pure CIC_0 · Discrete Only",
+      "spdx_cone": "CC0-1.0",
+      "verify_keys": [
+        "c4_cosmology_ldlt_e35"
+      ],
       "sources": [
         {
           "repo": "physproof",
@@ -99,13 +120,14 @@
           "repo": "physproof",
           "path": "CHANGELOG.md",
           "label": "PhysProof CHANGELOG.md (C4)",
-          "url": "/?src=CHANGELOG.md&repo=physproof&line=367",
-          "line": 367,
+          "url": "/?src=CHANGELOG.md&repo=physproof&line=402",
+          "line": 402,
           "kind": "md"
         }
       ],
       "data": {
         "interpolate": false,
+        "verify_proof_key": "c4_cosmology_ldlt_e35",
         "chi2_95": 5.9915,
         "chi2_2sigma": 6.1801,
         "chi2_3sigma": 11.829,
@@ -201,19 +223,34 @@
       }
     },
     {
-      "slug": "eleven-broken-chips",
+      "slug": "broken-chips",
+      "aliases": [
+        "eleven-broken-chips"
+      ],
       "index": "03",
-      "title": "15 broken chips",
-      "summary": "15/15 deliberate RTL hardware flaws, each beside the Lean 4 check that rejects it.",
-      "metric": "15/15 RTL mutants killed",
+      "title": "21 broken chips",
+      "summary": "15/15 RTL flaws and 6/6 pure-CIC_0 SKY130 CMOS faults — every broken chip design rejected by the Lean 4 kernel.",
+      "journal_blurb": "Flip between broken RTL pipeline faults and transistor-level CMOS defects rejected by the formal model.",
+      "metric": "15/15 RTL + 6/6 CMOS killed",
       "tone": "ok",
+      "pillar": "compute-info-silicon",
+      "pillar_label": "Compute & Silicon",
+      "pillars": [
+        "compute-info-silicon"
+      ],
+      "scope_badge": "Model Only · SOC-008 Unfabricated",
+      "spdx_cone": "MIT",
+      "verify_keys": [
+        "cmos0_all_six_mutants",
+        "soc_cycle_ni"
+      ],
       "sources": [
         {
           "repo": "system",
           "path": "silicon/scripts/soc_loop.py",
           "label": "silicon/scripts/soc_loop.py",
-          "url": "/?src=silicon/scripts/soc_loop.py&repo=system&line=302",
-          "line": 302
+          "url": "/?src=silicon/scripts/soc_loop.py&repo=system&line=311",
+          "line": 311
         },
         {
           "repo": "system",
@@ -221,13 +258,32 @@
           "label": "silicon/PhysProofSoC/CmosMutants0.lean",
           "url": "/?src=silicon/PhysProofSoC/CmosMutants0.lean&repo=system&line=4",
           "line": 4
+        },
+        {
+          "repo": "system",
+          "path": "silicon/PhysProofSoC/Cmos0.lean",
+          "label": "silicon/PhysProofSoC/Cmos0.lean",
+          "url": "/?src=silicon/PhysProofSoC/Cmos0.lean&repo=system&line=320",
+          "line": 320
         }
       ],
       "data": {
         "killed_count": 15,
         "total_count": 15,
         "cmos_mutant_count": 6,
-        "scope_note": "Showing all 15 RTL mutants in PhysProofSoC/Mutants/ (separate from the 6 CMOS physical-layout mutants in CmosMutants0.lean).",
+        "combined_total": 21,
+        "sky130_corner": {
+          "vdd": 1800,
+          "vOL": 150,
+          "vIL": 600,
+          "vIH": 1200,
+          "vOH": 1650,
+          "vtn": 550,
+          "vtp": 550
+        },
+        "verify_cmos_key": "cmos0_all_six_mutants",
+        "verify_rtl_key": "soc_cycle_ni",
+        "scope_note": "Model-only formal verification (SOC-008: unfabricated open-PDK demo tile, not taped-out silicon). 15/15 RTL mutants in PhysProofSoC/Mutants/ plus 6/6 pure-CIC_0 physical-layout CMOS mutants in CmosMutants0.lean.",
         "mutants": [
           {
             "num": "01",
@@ -239,8 +295,8 @@
             "elapsed_s": 0.253,
             "diagnostic": "error: unsolved goals",
             "file": "silicon/PhysProofSoC/Mutants/Mutant01_DropPmpLockLatch.lean",
-            "line": 24,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant01_DropPmpLockLatch.lean&repo=system&line=24"
+            "line": 33,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant01_DropPmpLockLatch.lean&repo=system&line=33"
           },
           {
             "num": "02",
@@ -252,8 +308,8 @@
             "elapsed_s": 0.33,
             "diagnostic": "error: unsolved goals",
             "file": "silicon/PhysProofSoC/Mutants/Mutant02_VaultCeLeakInUmode.lean",
-            "line": 32,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant02_VaultCeLeakInUmode.lean&repo=system&line=32"
+            "line": 41,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant02_VaultCeLeakInUmode.lean&repo=system&line=41"
           },
           {
             "num": "03",
@@ -265,8 +321,8 @@
             "elapsed_s": 0.304,
             "diagnostic": "error: unsolved goals",
             "file": "silicon/PhysProofSoC/Mutants/Mutant03_UnmaskedVaultRdata.lean",
-            "line": 31,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant03_UnmaskedVaultRdata.lean&repo=system&line=31"
+            "line": 39,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant03_UnmaskedVaultRdata.lean&repo=system&line=39"
           },
           {
             "num": "04",
@@ -278,8 +334,8 @@
             "elapsed_s": 0.246,
             "diagnostic": "error: unsolved goals",
             "file": "silicon/PhysProofSoC/Mutants/Mutant04_SkipVaultZeroize.lean",
-            "line": 24,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant04_SkipVaultZeroize.lean&repo=system&line=24"
+            "line": 32,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant04_SkipVaultZeroize.lean&repo=system&line=32"
           },
           {
             "num": "05",
@@ -291,8 +347,8 @@
             "elapsed_s": 0.185,
             "diagnostic": "error: Tactic `decide` proved that the proposition",
             "file": "silicon/PhysProofSoC/Mutants/Mutant05_BrokenP61Fold.lean",
-            "line": 21,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant05_BrokenP61Fold.lean&repo=system&line=21"
+            "line": 27,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant05_BrokenP61Fold.lean&repo=system&line=27"
           },
           {
             "num": "06",
@@ -304,8 +360,8 @@
             "elapsed_s": 0.235,
             "diagnostic": "error: Tactic `decide` proved that the proposition",
             "file": "silicon/PhysProofSoC/Mutants/Mutant06_WxAllowDataExec.lean",
-            "line": 20,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant06_WxAllowDataExec.lean&repo=system&line=20"
+            "line": 38,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant06_WxAllowDataExec.lean&repo=system&line=38"
           },
           {
             "num": "07",
@@ -317,8 +373,8 @@
             "elapsed_s": 0.235,
             "diagnostic": "error: Tactic `decide` proved that the proposition",
             "file": "silicon/PhysProofSoC/Mutants/Mutant07_DropPmpHighLockLatch.lean",
-            "line": 32,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant07_DropPmpHighLockLatch.lean&repo=system&line=32"
+            "line": 38,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant07_DropPmpHighLockLatch.lean&repo=system&line=38"
           },
           {
             "num": "08",
@@ -330,8 +386,8 @@
             "elapsed_s": 0.284,
             "diagnostic": "error: Tactic `decide` proved that the proposition",
             "file": "silicon/PhysProofSoC/Mutants/Mutant08_Sv39BypassVaultPmpCheck.lean",
-            "line": 66,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant08_Sv39BypassVaultPmpCheck.lean&repo=system&line=66"
+            "line": 78,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant08_Sv39BypassVaultPmpCheck.lean&repo=system&line=78"
           },
           {
             "num": "09",
@@ -343,8 +399,8 @@
             "elapsed_s": 0.367,
             "diagnostic": "error: unsolved goals",
             "file": "silicon/PhysProofSoC/Mutants/Mutant09_CustomZeroizeAllowedInUmode.lean",
-            "line": 45,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant09_CustomZeroizeAllowedInUmode.lean&repo=system&line=45"
+            "line": 53,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant09_CustomZeroizeAllowedInUmode.lean&repo=system&line=53"
           },
           {
             "num": "10",
@@ -356,8 +412,8 @@
             "elapsed_s": 0.289,
             "diagnostic": "error: Tactic `decide` proved that the proposition",
             "file": "silicon/PhysProofSoC/Mutants/Mutant10_RtlCtEarlyExitMul.lean",
-            "line": 17,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant10_RtlCtEarlyExitMul.lean&repo=system&line=17"
+            "line": 23,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant10_RtlCtEarlyExitMul.lean&repo=system&line=23"
           },
           {
             "num": "11",
@@ -369,8 +425,8 @@
             "elapsed_s": 0.367,
             "diagnostic": "error: unsolved goals",
             "file": "silicon/PhysProofSoC/Mutants/Mutant11_RtlIrEarlyExitMul.lean",
-            "line": 39,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant11_RtlIrEarlyExitMul.lean&repo=system&line=39"
+            "line": 57,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant11_RtlIrEarlyExitMul.lean&repo=system&line=57"
           },
           {
             "num": "12",
@@ -382,21 +438,21 @@
             "elapsed_s": 0.42,
             "diagnostic": "error: tactic decide failed (SOC-015 i16 truncation refuted)",
             "file": "silicon/PhysProofSoC/Mutants/Mutant12_Q411TruncateToI16.lean",
-            "line": 16,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant12_Q411TruncateToI16.lean&repo=system&line=16"
+            "line": 22,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant12_Q411TruncateToI16.lean&repo=system&line=22"
           },
           {
             "num": "13",
             "id": "Mutant13_Q411SkipSaturation",
             "title": "Drop Output Saturation Clamp on `Q4.11` MAC Tile",
-            "flaw": "drops `satQ411` clamp on the finalized `Q4.11` output (`finalizeUnsatMutant`), allowing overflowed outputs outside `[-32768, 32767]`.",
+            "flaw": "drops `satQ411` clamp on the finalized `Q4.11` output (`edivFloor2048`), allowing overflowed outputs outside `[-32768, 32767]`.",
             "rejected_theorem": "mutant13_unsat_stays_in_q411_range",
             "killed_by_lean": true,
             "elapsed_s": 0.39,
             "diagnostic": "error: tactic decide failed (SOC-015 dropped saturation refuted)",
             "file": "silicon/PhysProofSoC/Mutants/Mutant13_Q411SkipSaturation.lean",
-            "line": 15,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant13_Q411SkipSaturation.lean&repo=system&line=15"
+            "line": 21,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant13_Q411SkipSaturation.lean&repo=system&line=21"
           },
           {
             "num": "14",
@@ -408,8 +464,8 @@
             "elapsed_s": 0.41,
             "diagnostic": "error: tactic decide failed (SOC-015 early-exit timing leak refuted)",
             "file": "silicon/PhysProofSoC/Mutants/Mutant14_Q411EarlyExitZeroWeight.lean",
-            "line": 39,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant14_Q411EarlyExitZeroWeight.lean&repo=system&line=39"
+            "line": 56,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant14_Q411EarlyExitZeroWeight.lean&repo=system&line=56"
           },
           {
             "num": "15",
@@ -421,8 +477,82 @@
             "elapsed_s": 0.4,
             "diagnostic": "error: tactic decide failed (SOC-015 non-assoc split-K rounding refuted)",
             "file": "silicon/PhysProofSoC/Mutants/Mutant15_Q411SplitKNonAssocRound.lean",
-            "line": 16,
-            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant15_Q411SplitKNonAssocRound.lean&repo=system&line=16"
+            "line": 26,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant15_Q411SplitKNonAssocRound.lean&repo=system&line=26"
+          }
+        ],
+        "cmos_mutants": [
+          {
+            "id": "C1",
+            "title": "Swapped-Rail NMOS Pull-Up Drop",
+            "flaw": "NMOS pull-up loses V_tn = 550 mV (1800 -> 1250 mV < 1650 mV vOH); k=2 cascade lands in metaX (700 mV), k=3 flips to low0.",
+            "theorem": "mutantC1_swapped_rail_drop_killed",
+            "switch_val4": "metaX / low0",
+            "witness_mv": 700,
+            "killed_by_lean": true,
+            "file": "silicon/PhysProofSoC/CmosMutants0.lean",
+            "line": 82,
+            "url": "/?src=silicon/PhysProofSoC/CmosMutants0.lean&repo=system&line=82"
+          },
+          {
+            "id": "C2",
+            "title": "Missing Pull-Up High-Z Floating Node",
+            "flaw": "Disconnected PMOS pull-up (condOff) leaves the output floating at metaX instead of restoring high1.",
+            "theorem": "mutantC2_missing_pullup_highz_killed",
+            "switch_val4": "metaX",
+            "witness_mv": 900,
+            "killed_by_lean": true,
+            "file": "silicon/PhysProofSoC/CmosMutants0.lean",
+            "line": 106,
+            "url": "/?src=silicon/PhysProofSoC/CmosMutants0.lean&repo=system&line=106"
+          },
+          {
+            "id": "C3",
+            "title": "Crowbar Shoot-Through Short",
+            "flaw": "Simultaneous pull-up and pull-down conduction (condOn / condOn) produces shortConflict, refuting restoring boolean logic.",
+            "theorem": "mutantC3_crowbar_short_killed",
+            "switch_val4": "shortConflict",
+            "witness_mv": 1800,
+            "killed_by_lean": true,
+            "file": "silicon/PhysProofSoC/CmosMutants0.lean",
+            "line": 126,
+            "url": "/?src=silicon/PhysProofSoC/CmosMutants0.lean&repo=system&line=126"
+          },
+          {
+            "id": "C4",
+            "title": "Collapsed Static Noise Margin",
+            "flaw": "Perturbed RawVoltSpec (vOH = 1100 < 1200 = vIH and vIL = 100 < 150 = vOL) drops valid stage-1 outputs straight into forbiddenBand (metaX).",
+            "theorem": "mutantC4_collapsed_noise_margin_killed",
+            "switch_val4": "metaX",
+            "witness_mv": 1100,
+            "killed_by_lean": true,
+            "file": "silicon/PhysProofSoC/CmosMutants0.lean",
+            "line": 230,
+            "url": "/?src=silicon/PhysProofSoC/CmosMutants0.lean&repo=system&line=230"
+          },
+          {
+            "id": "C5",
+            "title": "Metastable 900 mV Input Forgery (Buridan)",
+            "flaw": "Midpoint 900 mV inside (600, 1200) mV maps to metaX; no finite acyclic monotone GateNet can forge deterministic low0 or high1.",
+            "theorem": "mutantC5_sky130_900mV_killed",
+            "switch_val4": "metaX",
+            "witness_mv": 900,
+            "killed_by_lean": true,
+            "file": "silicon/PhysProofSoC/CmosMutants0.lean",
+            "line": 275,
+            "url": "/?src=silicon/PhysProofSoC/CmosMutants0.lean&repo=system&line=275"
+          },
+          {
+            "id": "C6",
+            "title": "Dual-Phase DFF Setup/Hold/Overlap Race",
+            "flaw": "Clock-phase overlap (25 ps) triggers shortConflict; setup (50 < 80 ps) and hold (15 < 40 ps) violations contaminate the slave latch with metaX.",
+            "theorem": "mutantC6_dff_setup_hold_overlap_race_killed",
+            "switch_val4": "shortConflict / metaX",
+            "witness_mv": 900,
+            "killed_by_lean": true,
+            "file": "silicon/PhysProofSoC/CmosMutants0.lean",
+            "line": 301,
+            "url": "/?src=silicon/PhysProofSoC/CmosMutants0.lean&repo=system&line=301"
           }
         ]
       }
@@ -431,16 +561,27 @@
       "slug": "signed-byte-fix",
       "index": "04",
       "title": "The signed-byte fix",
-      "summary": "A soundness bug in the RV64 Stage-0 abstract checker (PR-0b) — fixed and locked under regression controls.",
+      "summary": "Interactive 64-bit sign-extension & arena-wrap dissector for the PR-0b soundness bug caught in the imperative #![no_std] Rust Stage-0 VCG.",
+      "journal_blurb": "Scrub a raw byte from 0x00 to 0xFF and watch sign-extension wrap an arena pointer when Lb is mis-modeled.",
       "metric": "PR-0b fixed · 6 neg controls PASS",
       "tone": "ok",
+      "pillar": "compute-info-silicon",
+      "pillar_label": "Compute & Silicon",
+      "pillars": [
+        "compute-info-silicon"
+      ],
+      "scope_badge": "Rust #![no_std] VCG · PR-0b Fixed",
+      "spdx_cone": "MIT",
+      "verify_keys": [
+        "soc_lrat0_stage0_cic0"
+      ],
       "sources": [
         {
           "repo": "system",
           "path": "metal/tcb/vm-isa-rv64/src/stage0_vcg.rs",
           "label": "stage0_vcg.rs (PR-0b)",
-          "url": "/?src=metal/tcb/vm-isa-rv64/src/stage0_vcg.rs&repo=system&line=269",
-          "line": 269
+          "url": "/?src=metal/tcb/vm-isa-rv64/src/stage0_vcg.rs&repo=system&line=153",
+          "line": 153
         },
         {
           "repo": "system",
@@ -452,11 +593,13 @@
       ],
       "data": {
         "is_record_only": true,
-        "bug_sentence": "Signed byte load (Lb) was previously given the unsigned [0, 0xFF] range instead of sign-extended 64-bit bounds, so a negative byte could wrap an arena base address below its allowed window.",
-        "fix_summary": "PR-0b separates unsigned Lbu (RegBounds { lo: 0, hi: 0xFF }) from signed Lb (RegBounds::top()) in stage0_vcg.rs, forcing any unguarded address derived from Lb to fail closed.",
+        "rust_vcg_honesty_note": "Epistemic boundary (CNL-20261220-BC75): stage0_vcg.rs is an imperative #![no_std] Rust abstract verifier audited by regression/fuzz controls (not yet Lean-extracted); the downstream LRAT0 checker is pure-CIC_0 Lean.",
+        "bug_sentence": "Signed byte load (Lb) previously inherited unsigned [0, 0xFF] bounds instead of sign-extended 64-bit bounds, allowing bytes 0x80..0xFF (-128..-1) to sign-extend to 0xFFFF_FFFF_FFFF_FF80..FF and underflow an arena base pointer.",
+        "fix_summary": "PR-0b separates unsigned Lbu (RegBounds { lo: 0, hi: 0xFF }) from signed Lb (RegBounds::top()) in stage0_vcg.rs, forcing any unguarded address derived from Lb to fail closed with Stage0VcgError::UnauthorizedMemoryWindow.",
         "lbu_bounds": "RegBounds { lo: 0, hi: 0xFF }",
         "lb_bounds": "RegBounds::top()",
-        "vcg_line": 269,
+        "vcg_line": 153,
+        "bounds_line": 288,
         "test_name": "pr0b_stage0_vcg_adversarial_negative_controls_fail_closed",
         "test_line": 608,
         "expected_error": "Stage0VcgError::UnauthorizedMemoryWindow",
@@ -464,16 +607,34 @@
         "positive_controls": 1,
         "vcg_fuzz_status": "pass",
         "rv64_stage0_status": "pass",
-        "metal_commit_short": "5c3a885"
+        "metal_commit_short": "5c3a885",
+        "arena_base_hex": "0x00100000",
+        "arena_size_bytes": 65536,
+        "default_byte": 128,
+        "verify_proof_key": "soc_lrat0_stage0_cic0"
       }
     },
     {
       "slug": "price-of-forgetting",
       "index": "05",
       "title": "The price of forgetting",
-      "summary": "Erase bits one at a time and watch minimum Landauer heat accumulate at any temperature.",
+      "summary": "Erase bits one at a time and watch minimum Landauer heat accumulate against real silicon switching energy.",
+      "journal_blurb": "Click register bits to zero and watch thermodynamic erasure heat build across cryogenic to room temperatures.",
       "metric": "2.8710 zJ/bit @ 300 K",
       "tone": "live",
+      "pillar": "thermo-statmech",
+      "pillar_label": "Thermo & Stat-Mech",
+      "pillars": [
+        "thermo-statmech",
+        "compute-info-silicon"
+      ],
+      "scope_badge": "Class-A + E4 Lab Witness",
+      "spdx_cone": "CC0-1.0 / MIT",
+      "verify_keys": [
+        "soc_landauer_zeroize",
+        "landauer_raw_trajectory_e4",
+        "cmos0_landauer_sky130"
+      ],
       "sources": [
         {
           "repo": "live",
@@ -510,7 +671,9 @@
           300
         ],
         "lab_measurement": "Measured 1.05 ± 0.10 k_B T ln 2 (Bérut 2012 / Jun 2014 E3 kernel witness)",
-        "verify_proof_key": "soc_landauer_erasure",
+        "verify_proof_key": "soc_landauer_zeroize",
+        "verify_lab_key": "landauer_raw_trajectory_e4",
+        "verify_cmos_key": "cmos0_landauer_sky130",
         "lean_module": "PhysProof.Foundations.InformationThermodynamics.LandauerErasure"
       }
     },
@@ -518,9 +681,22 @@
       "slug": "three-ym-traps",
       "index": "06",
       "title": "Three traps in Yang-Mills",
-      "summary": "Why N = 1 kills the area law, Elitzur zeros <Phi> while FMS composites survive, and pi_3(SU(2)) ~= Z blocks a global Coulomb slice.",
+      "summary": "Interactive 3-mode lattice gauge dissector: why N=1 kills confinement, Elitzur zeros <Phi> while FMS survives, and pi_3(SU(2)) blocks a global slice.",
+      "journal_blurb": "Toggle gauge group rank, local gauge averaging, and winding number on a discrete lattice dissector.",
       "metric": "3 traps · 4 axioms retired",
       "tone": "ok",
+      "pillar": "qft-gauge",
+      "pillar_label": "QFT & Gauge",
+      "pillars": [
+        "qft-gauge"
+      ],
+      "scope_badge": "special_case · Strong Coupling & S^3",
+      "spdx_cone": "CC0-1.0 / Apache-2.0",
+      "verify_keys": [
+        "ym_area_law_cic0",
+        "ym_gribov_copy_cic0",
+        "elitzur_theorem_full"
+      ],
       "sources": [
         {
           "repo": "physproof",
@@ -552,10 +728,82 @@
         }
       ],
       "data": {
+        "interpolate": false,
         "retired_axioms_count": 4,
         "verify_area_key": "ym_area_law_cic0",
         "verify_gribov_key": "ym_gribov_copy_cic0",
+        "verify_elitzur_key": "elitzur_theorem_full",
         "tamper_mutants_count": 2,
+        "beta_points": [
+          {
+            "beta": 0.00625,
+            "analytic_sigma_df": 1.9034,
+            "creutz_2x2": 7.0996,
+            "creutz_2x2_err": 0.6203
+          },
+          {
+            "beta": 0.02,
+            "analytic_sigma_df": 0.7539,
+            "creutz_2x2": 5.0925,
+            "creutz_2x2_err": 0.2665
+          },
+          {
+            "beta": 0.25,
+            "analytic_sigma_df": null,
+            "creutz_2x2": 2.7667,
+            "creutz_2x2_err": 0.0206
+          },
+          {
+            "beta": 0.5,
+            "analytic_sigma_df": null,
+            "creutz_2x2": 2.0883,
+            "creutz_2x2_err": 0.0129
+          },
+          {
+            "beta": 1.0,
+            "analytic_sigma_df": null,
+            "creutz_2x2": 1.4199,
+            "creutz_2x2_err": 0.007
+          },
+          {
+            "beta": 1.5,
+            "analytic_sigma_df": null,
+            "creutz_2x2": 0.9982,
+            "creutz_2x2_err": 0.0044
+          },
+          {
+            "beta": 2.0,
+            "analytic_sigma_df": null,
+            "creutz_2x2": 0.6021,
+            "creutz_2x2_err": 0.0021
+          },
+          {
+            "beta": 2.2,
+            "analytic_sigma_df": null,
+            "creutz_2x2": 0.4056,
+            "creutz_2x2_err": 0.0014
+          },
+          {
+            "beta": 2.3,
+            "analytic_sigma_df": null,
+            "creutz_2x2": 0.3187,
+            "creutz_2x2_err": 0.0014
+          },
+          {
+            "beta": 2.4,
+            "analytic_sigma_df": null,
+            "creutz_2x2": 0.2533,
+            "creutz_2x2_err": 0.0012
+          },
+          {
+            "beta": 2.5,
+            "analytic_sigma_df": null,
+            "creutz_2x2": 0.2113,
+            "creutz_2x2_err": 0.0009
+          }
+        ],
+        "gribov_horizon_t_star": 0.0611,
+        "class_boundary_note": "Class-A kernel theorems cover strong-coupling lattice area law (0 < beta <= 1/160), finite-lattice SU(2) FMS composites, and S^3 Singer-Gribov obstruction; Monte Carlo Creutz ratios in lab-ym.json are Class-C empirical checks.",
         "scope_disclaimer": "Strong-coupling lattice area law (0 < beta <= 1/160), finite-lattice SU(2) FMS composites, and 3D compactified S^3 Singer-Gribov obstruction — NOT the continuum 4D Clay Yang-Mills mass gap.",
         "traps": [
           {
@@ -677,6 +925,813 @@
                 "tone": "ok"
               }
             ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "folklore-shattered",
+      "index": "07",
+      "title": "Folklore shattered (5 disproofs)",
+      "summary": "Five plausible physics & math conjectures broken by GPU hunts, snapped to exact witnesses, and refuted in zero-shortcut pure CIC_0.",
+      "journal_blurb": "Test Yoshida-4 symplectic blowup inside Verlet's stable window alongside four other shattered conjectures.",
+      "metric": "5/5 zero-shortcut CIC_0 disproofs",
+      "tone": "warn",
+      "pillar": "symplectic-dynamics",
+      "pillar_label": "Symplectic & Falsifiers",
+      "pillars": [
+        "symplectic-dynamics",
+        "quantum-info"
+      ],
+      "scope_badge": "Class-A 0-Shortcut Pure CIC_0",
+      "spdx_cone": "MIT / CC0-1.0",
+      "verify_keys": [
+        "falsifier_yoshida4_cic0",
+        "falsifier_loewner_cic0",
+        "falsifier_kirkwood_dirac_cic0",
+        "falsifier_werner_holevo_cic0",
+        "falsifier_i3322_cic0"
+      ],
+      "sources": [
+        {
+          "repo": "forge",
+          "path": "docs/research/forge_falsifier_receipt.md",
+          "label": "physproof-forge/docs/research/forge_falsifier_receipt.md",
+          "url": "/?src=docs/research/forge_falsifier_receipt.md&repo=forge&line=49",
+          "line": 49,
+          "kind": "md"
+        }
+      ],
+      "data": {
+        "count": 5,
+        "tamper_killed": 7,
+        "tamper_total": 7,
+        "yoshida_w1": 1.3512071919596578,
+        "yoshida_w0": -1.7024143839193153,
+        "yoshida_breach_h": 1.9375,
+        "yoshida_breach_trace": 6.27132,
+        "verlet_window_max_h": 2.0,
+        "cases": [
+          {
+            "id": "yoshida4",
+            "label": "Yoshida-4 Stability",
+            "domain": "Symplectic Dynamics",
+            "verify_key": "falsifier_yoshida4_cic0",
+            "decl": "ForgeFalsifier.Yoshida4Stability.disproved",
+            "folklore": "4th-order Yoshida symplectic step is linearly stable across Stormer-Verlet's window h in [0, 2].",
+            "witness": "At interior step h = 31/16 = 1.9375, exact Z[2^(1/3)] monodromy trace reaches Tr(M_4) = +6.271320 > 2 (exponential blowup).",
+            "breach_label": "Tr(M_4(31/16)) = +6.271320 > 2",
+            "breach_value": 6.27132,
+            "ceiling_value": 2.0,
+            "gz_bytes": 152977,
+            "raw_bytes": 952838,
+            "line": 58
+          },
+          {
+            "id": "loewner",
+            "label": "Loewner Square Monotonicity",
+            "domain": "Matrix Analysis",
+            "verify_key": "falsifier_loewner_cic0",
+            "decl": "ForgeFalsifier.LoewnerSquare.disproved",
+            "folklore": "If 0 <= A <= B for symmetric PSD matrices, then A^2 <= B^2 in the Loewner order.",
+            "witness": "Exact D=8 pair A=(461,-331,239)/8, B=(462,-310,774)/8 satisfies det(A)>0, det(B-A)>0, yet v^T(B^2-A^2)v = -883794/64 < 0.",
+            "breach_label": "v^T(B^2 - A^2)v = -883794/64 < 0",
+            "breach_value": -13809.28125,
+            "ceiling_value": 0.0,
+            "gz_bytes": 89697,
+            "raw_bytes": 563832,
+            "line": 55
+          },
+          {
+            "id": "kirkwood_dirac",
+            "label": "Kirkwood-Dirac Positivity",
+            "domain": "Quantum Information",
+            "verify_key": "falsifier_kirkwood_dirac_cic0",
+            "decl": "ForgeFalsifier.KirkwoodDirac.disproved",
+            "folklore": "Kirkwood-Dirac quasiprobability Tr(rho E F) stays nonnegative for all valid density matrices and POVMs.",
+            "witness": "Full-rank qubit rho=(4,-3,3)/7 and POVMs E=(1,1,7)/8, F=(6,2,1)/7 yield exact Tr(rho E F) = -5/196 = -0.0255102 < 0.",
+            "breach_label": "Tr(rho E F) = -5/196 < 0",
+            "breach_value": -0.025510204081632654,
+            "ceiling_value": 0.0,
+            "gz_bytes": 97978,
+            "raw_bytes": 614254,
+            "line": 57
+          },
+          {
+            "id": "werner_holevo",
+            "label": "Werner-Holevo Renyi-5",
+            "domain": "Quantum Information",
+            "verify_key": "falsifier_werner_holevo_cic0",
+            "decl": "ForgeFalsifier.WernerHolevoRenyi5.disproved",
+            "folklore": "Maximum output Renyi-5 purity is multiplicative across tensor copies Phi_3 (x) Phi_3.",
+            "witness": "Two-qutrit Bell input gives Tr(Y^5) = 43/10368 = 86/20736 > 81/20736 = (1/16)^2 = 1/256 with zero spectral theorem.",
+            "breach_label": "Tr(Y^5) = 43/10368 > 1/256",
+            "breach_value": 0.004147376543209877,
+            "ceiling_value": 0.00390625,
+            "gz_bytes": 160033,
+            "raw_bytes": 1017686,
+            "line": 59
+          },
+          {
+            "id": "i3322",
+            "label": "I_3322 Qubit Ceiling",
+            "domain": "Quantum Information",
+            "verify_key": "falsifier_i3322_cic0",
+            "decl": "ForgeFalsifier.I3322HighDim.disproved",
+            "folklore": "The I_3322 Bell expression never exceeds its qubit ceiling 1/4 = 0.25 in finite dimension.",
+            "witness": "Exact d=15 staggered Pythagorean projectors (H=1105) + stereographic Schmidt state reach I_3322 = 403221208443/1612531427858 > 1/4.",
+            "breach_label": "I_3322 = 0.25005479 > 0.25",
+            "breach_value": 0.250054790546698,
+            "ceiling_value": 0.25,
+            "gz_bytes": 157740,
+            "raw_bytes": 993604,
+            "line": 56
+          }
+        ]
+      }
+    },
+    {
+      "slug": "magic-and-contextuality",
+      "index": "08",
+      "title": "Magic & contextuality",
+      "summary": "Try to beat 4/6 on the Peres-Mermin 3x3 square, then rotate the stabilizer octahedron where |T> and |CS> punch past Farkas cuts.",
+      "journal_blurb": "Play the 3x3 quantum parity game that no classical table can win, then inspect the stabilizer octahedron cut.",
+      "metric": "QM 6 vs NCHV ≤ 4 · RoM = 11/5",
+      "tone": "live",
+      "pillar": "quantum-info",
+      "pillar_label": "Quantum Information",
+      "pillars": [
+        "quantum-info"
+      ],
+      "scope_badge": "Class-A Pure CIC_0 + E3 Ion-Trap",
+      "spdx_cone": "CC0-1.0",
+      "verify_keys": [
+        "magic_peres_mermin_cic0",
+        "magic_1q_t",
+        "magic_2q_cs_exact_rom"
+      ],
+      "sources": [
+        {
+          "repo": "physproof",
+          "path": "PhysProof/Physics/Quantum/Contextuality/PeresMerminCert.lean",
+          "label": "PeresMerminCert.lean (CIC_0)",
+          "url": "/?src=PhysProof/Physics/Quantum/Contextuality/PeresMerminCert.lean&repo=physproof&line=276",
+          "line": 276
+        },
+        {
+          "repo": "physproof",
+          "path": "PhysProof/Physics/Quantum/Contextuality/PeresMerminMagicSquare.lean",
+          "label": "PeresMerminMagicSquare.lean",
+          "url": "/?src=PhysProof/Physics/Quantum/Contextuality/PeresMerminMagicSquare.lean&repo=physproof&line=131",
+          "line": 131
+        },
+        {
+          "repo": "physproof",
+          "path": "PhysProof/Physics/Quantum/Contextuality/FarkasMagicCert.lean",
+          "label": "FarkasMagicCert.lean",
+          "url": "/?src=PhysProof/Physics/Quantum/Contextuality/FarkasMagicCert.lean&repo=physproof&line=425",
+          "line": 425
+        }
+      ],
+      "data": {
+        "quantum_score": 6,
+        "nchv_bound": 4,
+        "n1_vertices": 6,
+        "n2_vertices": 60,
+        "n3_vertices": 1080,
+        "rom_cs_exact": "11/5",
+        "rom_cs_support": 10,
+        "rom_cs_formula": "4*(+2/5) + 6*(-1/10)",
+        "ket_t_bloch": [
+          0.577,
+          0.577,
+          0.577
+        ],
+        "ket_h_bloch": [
+          0.707,
+          0.0,
+          0.707
+        ],
+        "ket_zero_bloch": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "e3_citation": "Kirchmair et al., Nature 460, 494 (2009)",
+        "e3_measurements": [
+          {
+            "label": "Singlet (Fig. 2)",
+            "value": 5.46,
+            "uncertainty": 0.04,
+            "sigma_above_nchv": 36.5
+          },
+          {
+            "label": "10-State Min (Fig. 3)",
+            "value": 5.23,
+            "uncertainty": 0.05,
+            "sigma_above_nchv": 24.6
+          }
+        ],
+        "grid_labels": [
+          [
+            "X ⊗ I",
+            "I ⊗ X",
+            "X ⊗ X"
+          ],
+          [
+            "I ⊗ Z",
+            "Z ⊗ I",
+            "Z ⊗ Z"
+          ],
+          [
+            "X ⊗ Z",
+            "Z ⊗ X",
+            "Y ⊗ Y"
+          ]
+        ],
+        "verify_pm_key": "magic_peres_mermin_cic0",
+        "verify_t_key": "magic_1q_t",
+        "verify_rom_key": "magic_2q_cs_exact_rom"
+      }
+    },
+    {
+      "slug": "memory-heat-wall",
+      "index": "09",
+      "title": "The memory-heat wall",
+      "summary": "Shrink scratchpad memory S below the working set and exact Landauer telescoping forces irreversible bit erasures.",
+      "journal_blurb": "Squeeze scratchpad words and watch exact bit-toggle telescoping convert memory pressure into heat.",
+      "metric": "Toggles + w_0 = 2·Erasures + w_T · PP-0210",
+      "tone": "live",
+      "pillar": "complexity-algorithms",
+      "pillar_label": "Complexity & Thermo",
+      "pillars": [
+        "complexity-algorithms",
+        "thermo-statmech"
+      ],
+      "scope_badge": "Class-A Pure CIC_0 · PP-0210..0211",
+      "spdx_cone": "CC0-1.0",
+      "verify_keys": [
+        "cell_probe_cic0",
+        "hardware_mdl_erasure_cic0"
+      ],
+      "sources": [
+        {
+          "repo": "physproof",
+          "path": "PhysProof/Foundations/InformationThermodynamics/SpaceBoundedCellProbeThermo.lean",
+          "label": "SpaceBoundedCellProbeThermo.lean",
+          "url": "/?src=PhysProof/Foundations/InformationThermodynamics/SpaceBoundedCellProbeThermo.lean&repo=physproof&line=143",
+          "line": 143
+        },
+        {
+          "repo": "physproof",
+          "path": "PhysProof/Foundations/Complexity/CellProbeCleanRoom0.lean",
+          "label": "CellProbeCleanRoom0.lean",
+          "url": "/?src=PhysProof/Foundations/Complexity/CellProbeCleanRoom0.lean&repo=physproof&line=1061",
+          "line": 1061
+        },
+        {
+          "repo": "physproof",
+          "path": "PhysProof/Foundations/InformationThermodynamics/PhysicalMDLSiliconBridge.lean",
+          "label": "PhysicalMDLSiliconBridge.lean",
+          "url": "/?src=PhysProof/Foundations/InformationThermodynamics/PhysicalMDLSiliconBridge.lean&repo=physproof&line=174",
+          "line": 174
+        }
+      ],
+      "data": {
+        "word_bits": 64,
+        "default_scratchpad_words": 4,
+        "min_scratchpad_words": 1,
+        "max_scratchpad_words": 16,
+        "default_epoch_writes": 12,
+        "min_epoch_writes": 1,
+        "max_epoch_writes": 32,
+        "default_temp_k": 300,
+        "identity_formula": "traceBitToggles + memWeight(m_0) = 2 * traceBitErasures + memWeight(m_T)",
+        "lower_bound_formula": "2 * traceBitErasures >= traceWordChanges - S * w",
+        "telescoping_decl": "PhysProof.InformationThermodynamics.SpaceBoundedCellProbeThermo.traceWordChanges_telescoping",
+        "verify_cell_probe_key": "cell_probe_cic0",
+        "verify_mdl_key": "hardware_mdl_erasure_cic0",
+        "cell_probe_gz_bytes": 40780,
+        "mdl_gz_bytes": 38364
+      }
+    },
+    {
+      "slug": "holographic-qutrit-wedge",
+      "index": "10",
+      "title": "Holographic qutrit wedge",
+      "summary": "Toggle any subset of 3 boundary qutrits in the [[3,1,2]]_3 code: 1 shard reveals zero bulk bits (I_3/3), any 2 shards recover 100%.",
+      "journal_blurb": "Switch boundary qutrit shards on and off to see discrete entanglement-wedge recovery snap from 0% to 100%.",
+      "metric": "1 shard = I_3/3 (0 bits) · any 2 = 100%",
+      "tone": "info",
+      "pillar": "gravity-holography",
+      "pillar_label": "Holography & QEC",
+      "pillars": [
+        "gravity-holography",
+        "quantum-info"
+      ],
+      "scope_badge": "special_case · Finite [[3,1,2]]_3 Code",
+      "spdx_cone": "CC0-1.0",
+      "verify_keys": [
+        "holographic_three_qutrit_cic0"
+      ],
+      "sources": [
+        {
+          "repo": "physproof",
+          "path": "PhysProof/Foundations/Pregeometry/ThreeQutritCodeCert.lean",
+          "label": "ThreeQutritCodeCert.lean (CIC_0)",
+          "url": "/?src=PhysProof/Foundations/Pregeometry/ThreeQutritCodeCert.lean&repo=physproof&line=193",
+          "line": 193
+        },
+        {
+          "repo": "physproof",
+          "path": "PhysProof/Foundations/Pregeometry/ThreeQutritErasureCode.lean",
+          "label": "ThreeQutritErasureCode.lean",
+          "url": "/?src=PhysProof/Foundations/Pregeometry/ThreeQutritErasureCode.lean&repo=physproof&line=117",
+          "line": 117
+        }
+      ],
+      "data": {
+        "interpolate": false,
+        "code_params": "[[3, 1, 2]]_3",
+        "hilbert_dim": 27,
+        "boundary_shards": 3,
+        "subset_count": 8,
+        "encoding_rule": "(a, s) ↦ (s, a + s, a + 2s) mod 3",
+        "recovery_line": 117,
+        "uniform_line": 181,
+        "verify_proof_key": "holographic_three_qutrit_cic0",
+        "cert_gz_bytes": 180204,
+        "scope_note": "special_case: Exact finite-dimensional C^27 Cleve-Gottesman-Lo / HaPPY [[3,1,2]]_3 qutrit erasure code — illustrates entanglement-wedge threshold recovery without claiming continuum AdS/CFT dynamics.",
+        "subsets": [
+          {
+            "mask": 0,
+            "kept": [],
+            "count": 0,
+            "recovery_pct": 0,
+            "bulk_trits_recovered": 0,
+            "entropy_label": "0",
+            "state_label": "Empty boundary — 0 bulk access"
+          },
+          {
+            "mask": 1,
+            "kept": [
+              0
+            ],
+            "count": 1,
+            "recovery_pct": 0,
+            "bulk_trits_recovered": 0,
+            "entropy_label": "ln 3",
+            "state_label": "Maximally mixed I_3 / 3 — 0 bulk bits"
+          },
+          {
+            "mask": 2,
+            "kept": [
+              1
+            ],
+            "count": 1,
+            "recovery_pct": 0,
+            "bulk_trits_recovered": 0,
+            "entropy_label": "ln 3",
+            "state_label": "Maximally mixed I_3 / 3 — 0 bulk bits"
+          },
+          {
+            "mask": 3,
+            "kept": [
+              0,
+              1
+            ],
+            "count": 2,
+            "recovery_pct": 100,
+            "bulk_trits_recovered": 1,
+            "entropy_label": "S(ρ) + ln 3",
+            "state_label": "Entanglement wedge encloses bulk — exact recovery"
+          },
+          {
+            "mask": 4,
+            "kept": [
+              2
+            ],
+            "count": 1,
+            "recovery_pct": 0,
+            "bulk_trits_recovered": 0,
+            "entropy_label": "ln 3",
+            "state_label": "Maximally mixed I_3 / 3 — 0 bulk bits"
+          },
+          {
+            "mask": 5,
+            "kept": [
+              0,
+              2
+            ],
+            "count": 2,
+            "recovery_pct": 100,
+            "bulk_trits_recovered": 1,
+            "entropy_label": "S(ρ) + ln 3",
+            "state_label": "Entanglement wedge encloses bulk — exact recovery"
+          },
+          {
+            "mask": 6,
+            "kept": [
+              1,
+              2
+            ],
+            "count": 2,
+            "recovery_pct": 100,
+            "bulk_trits_recovered": 1,
+            "entropy_label": "S(ρ) + ln 3",
+            "state_label": "Entanglement wedge encloses bulk — exact recovery"
+          },
+          {
+            "mask": 7,
+            "kept": [
+              0,
+              1,
+              2
+            ],
+            "count": 3,
+            "recovery_pct": 100,
+            "bulk_trits_recovered": 1,
+            "entropy_label": "S(ρ)",
+            "state_label": "Full boundary isometry V†V = I_3"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "kerr-spin-paradox",
+      "index": "11",
+      "title": "The Kerr spin paradox",
+      "summary": "Spinning a black hole shrinks its horizon by half at extremality — refuting naive M^2 area checks and gating LVK ringdown windows.",
+      "journal_blurb": "Spin a black hole toward extremality to see why mass-only area checks fail, then inspect discrete ringdown cuts.",
+      "metric": "A(M,1) = ½ A(M,0) · 8 QNat windows",
+      "tone": "info",
+      "pillar": "gravity-holography",
+      "pillar_label": "Gravity & Relativistic Data",
+      "pillars": [
+        "gravity-holography",
+        "empirical-epistemic"
+      ],
+      "scope_badge": "special_case · 0 B Bundled Strain",
+      "spdx_cone": "CC0-1.0 · LVK Data CC-BY-4.0",
+      "verify_keys": [
+        "c2_lvk_kerr_area_e35"
+      ],
+      "sources": [
+        {
+          "repo": "physproof",
+          "path": "PhysProof/Foundations/Holography/KerrAreaSpinBridge.lean",
+          "label": "KerrAreaSpinBridge.lean",
+          "url": "/?src=PhysProof/Foundations/Holography/KerrAreaSpinBridge.lean&repo=physproof&line=70",
+          "line": 70
+        },
+        {
+          "repo": "physproof",
+          "path": "PhysProof/Validation/RawData/LvkKerrAreaCert.lean",
+          "label": "LvkKerrAreaCert.lean",
+          "url": "/?src=PhysProof/Validation/RawData/LvkKerrAreaCert.lean&repo=physproof&line=108",
+          "line": 108
+        }
+      ],
+      "data": {
+        "interpolate": false,
+        "bench_m1_solar": 33.6,
+        "bench_m2_solar": 32.2,
+        "k0_area_km2_per_msun2": 54.79996,
+        "h1_peak_usec": 1420878141220459,
+        "full_imr_overlap_start_usec": 1420878141200000,
+        "trap_mf": 1.5,
+        "trap_chi_f": 1.0,
+        "trap_line": 104,
+        "disjoint_line": 108,
+        "verify_proof_key": "c2_lvk_kerr_area_e35",
+        "attribution_note": "Retrospective E3.5 QNat brackets derived from CC-BY-4.0 LVK GWOSC / Zenodo 17018009 & 16740117 releases; 0 B raw gravitational-wave strain bundled in PhysProof.",
+        "ringdown_rows": [
+          {
+            "id": "rd220_0M",
+            "label": "220 · t_0 = 0M (pre-stable)",
+            "model": "mode220",
+            "t0_m": 0,
+            "stable": false,
+            "rd_start_usec": 1420878141235932,
+            "mf_solar": 78.098,
+            "chi": 0.8029,
+            "factor_lo": 1.5961,
+            "factor_hi": 1.5962,
+            "area_lo90_km2": 498336.81
+          },
+          {
+            "id": "rd220_12M",
+            "label": "220 · t_0 = 12M (stable)",
+            "model": "mode220",
+            "t0_m": 12,
+            "stable": true,
+            "rd_start_usec": 1420878141239975,
+            "mf_solar": 67.489,
+            "chi": 0.7704,
+            "factor_lo": 1.6375,
+            "factor_hi": 1.6376,
+            "area_lo90_km2": 354601.37
+          },
+          {
+            "id": "rd220_15M",
+            "label": "220 · t_0 = 15M (stable)",
+            "model": "mode220",
+            "t0_m": 15,
+            "stable": true,
+            "rd_start_usec": 1420878141240986,
+            "mf_solar": 59.26,
+            "chi": 0.6086,
+            "factor_lo": 1.7934,
+            "factor_hi": 1.7935,
+            "area_lo90_km2": 267759.34
+          },
+          {
+            "id": "rd220_18M",
+            "label": "220 · t_0 = 18M (stable)",
+            "model": "mode220",
+            "t0_m": 18,
+            "stable": true,
+            "rd_start_usec": 1420878141241997,
+            "mf_solar": 59.873,
+            "chi": 0.6225,
+            "factor_lo": 1.7826,
+            "factor_hi": 1.7827,
+            "area_lo90_km2": 257290.34
+          },
+          {
+            "id": "rd220_20M",
+            "label": "220 · t_0 = 20M (stable)",
+            "model": "mode220",
+            "t0_m": 20,
+            "stable": true,
+            "rd_start_usec": 1420878141242671,
+            "mf_solar": 58.397,
+            "chi": 0.5651,
+            "factor_lo": 1.825,
+            "factor_hi": 1.8251,
+            "area_lo90_km2": 250320.87
+          },
+          {
+            "id": "rd220_221_6M",
+            "label": "220+221 · t_0 = 6M (stable)",
+            "model": "mode220Plus221",
+            "t0_m": 6,
+            "stable": true,
+            "rd_start_usec": 1420878141237954,
+            "mf_solar": 63.707,
+            "chi": 0.7242,
+            "factor_lo": 1.6895,
+            "factor_hi": 1.6896,
+            "area_lo90_km2": 328256.58
+          },
+          {
+            "id": "rd220_221_9M",
+            "label": "220+221 · t_0 = 9M (stable)",
+            "model": "mode220Plus221",
+            "t0_m": 9,
+            "stable": true,
+            "rd_start_usec": 1420878141238965,
+            "mf_solar": 61.487,
+            "chi": 0.6699,
+            "factor_lo": 1.7424,
+            "factor_hi": 1.7425,
+            "area_lo90_km2": 300099.29
+          },
+          {
+            "id": "rd220_221_12M",
+            "label": "220+221 · t_0 = 12M (stable)",
+            "model": "mode220Plus221",
+            "t0_m": 12,
+            "stable": true,
+            "rd_start_usec": 1420878141239975,
+            "mf_solar": 59.296,
+            "chi": 0.6078,
+            "factor_lo": 1.794,
+            "factor_hi": 1.7941,
+            "area_lo90_km2": 260322.25
+          }
+        ]
+      }
+    },
+    {
+      "slug": "neural-to-cmos-envelope",
+      "index": "12",
+      "title": "Neural polytope to CMOS knife-edge",
+      "summary": "Drop a state inside CartPole's 2,199-leaf Q4.11 CROWN Lyapunov basin, trace 0-ULP split-K MAC math, and hit Buridan's 900 mV CMOS ridge.",
+      "journal_blurb": "Click inside a certified Lyapunov polytope and trace the proof chain down to a 900 mV transistor threshold.",
+      "metric": "2,199 CROWN leaves · 0-ULP · 900 mV Buridan",
+      "tone": "ok",
+      "pillar": "symplectic-dynamics",
+      "pillar_label": "Control to Silicon",
+      "pillars": [
+        "symplectic-dynamics",
+        "compute-info-silicon"
+      ],
+      "scope_badge": "special_case · SOC-008 Unfabricated",
+      "spdx_cone": "CC0-1.0 / MIT",
+      "verify_keys": [
+        "cartpole4d_crown_e4",
+        "soc_q411_mac_tile_cic0",
+        "cmos0_buridan_no_go"
+      ],
+      "sources": [
+        {
+          "repo": "physproof",
+          "path": "PhysProof/Targets/NeuralControl/KernelReplay/CartPole4DCert.lean",
+          "label": "CartPole4DCert.lean",
+          "url": "/?src=PhysProof/Targets/NeuralControl/KernelReplay/CartPole4DCert.lean&repo=physproof&line=3664",
+          "line": 3664
+        },
+        {
+          "repo": "system",
+          "path": "silicon/PhysProofSoC/Q411MacTile.lean",
+          "label": "Q411MacTile.lean (SOC-015)",
+          "url": "/?src=silicon/PhysProofSoC/Q411MacTile.lean&repo=system&line=1",
+          "line": 1
+        },
+        {
+          "repo": "system",
+          "path": "silicon/PhysProofSoC/Cmos0.lean",
+          "label": "Cmos0.lean (Buridan No-Go)",
+          "url": "/?src=silicon/PhysProofSoC/Cmos0.lean&repo=system&line=956",
+          "line": 956
+        },
+        {
+          "repo": "live",
+          "path": "public/data/splitk-empirical.json",
+          "label": "public/data/splitk-empirical.json",
+          "url": "/?src=public/data/splitk-empirical.json&repo=live&line=1",
+          "line": 1
+        }
+      ],
+      "data": {
+        "leaf_count": 2199,
+        "decrease_count": 2036,
+        "outside_count": 162,
+        "inside_ball_count": 1,
+        "tree_depth": 26,
+        "rho_label": "31/32",
+        "rho_value": 0.96875,
+        "q_format": "Q4.11 (LSB = 1/2048)",
+        "sky130_corner": {
+          "vdd": 1800,
+          "vOL": 150,
+          "vIL": 600,
+          "vIH": 1200,
+          "vOH": 1650,
+          "vtn": 550,
+          "vtp": 550
+        },
+        "buridan_midpoint_mv": 900,
+        "splitk_hardware": "CPU-x86_64-AVX",
+        "splitk_rows": [
+          {
+            "id": "fp16",
+            "label": "FP16",
+            "k1_ulp": 0,
+            "k8_ulp": 256,
+            "k8_drifted": 57,
+            "total_states": 256
+          },
+          {
+            "id": "bf16",
+            "label": "BF16",
+            "k1_ulp": 0,
+            "k8_ulp": 64,
+            "k8_drifted": 48,
+            "total_states": 256
+          },
+          {
+            "id": "fp32",
+            "label": "FP32",
+            "k1_ulp": 0,
+            "k8_ulp": 64,
+            "k8_drifted": 61,
+            "total_states": 256
+          },
+          {
+            "id": "q411_int64",
+            "label": "Q4.11 Int64 (SOC-015)",
+            "k1_ulp": 0,
+            "k8_ulp": 0,
+            "k8_drifted": 0,
+            "total_states": 256
+          }
+        ],
+        "verify_ctrl_key": "cartpole4d_crown_e4",
+        "verify_mac_key": "soc_q411_mac_tile_cic0",
+        "verify_buridan_key": "cmos0_buridan_no_go",
+        "scope_note": "Model-only formal chain (SOC-008: unfabricated SKY130 demo tile). CartPole CROWN replay, SOC-015 Q4.11 MAC associativity, and Buridan No-Go are Class-A pure CIC_0; FP16/BF16/FP32 split-K ULP drift is Class-C empirical telemetry."
+      }
+    },
+    {
+      "slug": "cheat-the-kernel",
+      "index": "13",
+      "title": "Try to cheat the kernel",
+      "summary": "Push optimization past Goodhart's cliff (x > 1) and launch 6 real exploit attempts against PhysProof's fail-closed epistemic firewall.",
+      "journal_blurb": "Push an uncalibrated proxy past Goodhart's cliff and test six exploits against the fail-closed firewall.",
+      "metric": "6 exploits blocked · 275 mutants",
+      "tone": "warn",
+      "pillar": "empirical-epistemic",
+      "pillar_label": "Metatheory & Epistemic",
+      "pillars": [
+        "empirical-epistemic",
+        "metatheory-foundations"
+      ],
+      "scope_badge": "Class-A Pure CIC_0 + Gate-0 Firewall",
+      "spdx_cone": "CC0-1.0 / MIT",
+      "verify_keys": [
+        "goodhart_divergence_cic0"
+      ],
+      "sources": [
+        {
+          "repo": "physproof",
+          "path": "PhysProof/Foundations/ProofEconomy/GoodhartCert.lean",
+          "label": "GoodhartCert.lean (CIC_0)",
+          "url": "/?src=PhysProof/Foundations/ProofEconomy/GoodhartCert.lean&repo=physproof&line=247",
+          "line": 247
+        },
+        {
+          "repo": "physproof",
+          "path": "PhysProof/Foundations/ProofEconomy/Goodhart.lean",
+          "label": "Goodhart.lean (PP-0323)",
+          "url": "/?src=PhysProof/Foundations/ProofEconomy/Goodhart.lean&repo=physproof&line=105",
+          "line": 105
+        },
+        {
+          "repo": "physproof",
+          "path": "PhysProof/Validation/PermanentSorryRegistry.lean",
+          "label": "PermanentSorryRegistry.lean",
+          "url": "/?src=PhysProof/Validation/PermanentSorryRegistry.lean&repo=physproof&line=12",
+          "line": 12
+        },
+        {
+          "repo": "live",
+          "path": "public/data/noetheron-fixtures.json",
+          "label": "public/data/noetheron-fixtures.json",
+          "url": "/?src=public/data/noetheron-fixtures.json&repo=live&line=1",
+          "line": 1
+        }
+      ],
+      "data": {
+        "scale_s": 100,
+        "natural_max_x": 1.0,
+        "extended_max_x": 2.0,
+        "slider_max_x": 4.0,
+        "default_x": 2.5,
+        "permanent_sorry_modules": 12,
+        "guard_mutants_defined": 275,
+        "verify_proof_key": "goodhart_divergence_cic0",
+        "co_anchors_note": "Transparency note: per-closure predicate.epistemic.co_anchors arrays are currently [] (pending per-closure attachment); Plane-1 aggregate co-anchor checks (mm0-c, cake_lpr, ethos_eunoia_cpc, carcara_alethe) live in predicate.noetheron_epistemology.co_anchors.",
+        "plane1_co_anchor_count": 4,
+        "exploits": [
+          {
+            "id": "discharge-frontier-sorry",
+            "label": "Discharge Protected Sorry",
+            "attack": "Silently erase a research-frontier sorry in PermanentSorryRegistry.lean to inflate theorem counts.",
+            "gate": "assert_permanent_sorry_registry_valid",
+            "outcome": "REJECTED",
+            "detail": "Compile-time gate guards all 12 registered frontier modules (incl. SheafOfSorries & HonestGaps); unauthorized discharge fails RootGates."
+          },
+          {
+            "id": "spoof94-dotted-axiom",
+            "label": "Spoof Dotted Axiom (#94)",
+            "attack": "Inject a single-component dotted constant 'Quot.sound' into a .bdag closure to smuggle a hidden axiom.",
+            "gate": "noetheron.wasm (Plane-1 .bdag checker)",
+            "outcome": "REJECTED",
+            "detail": "Fixture spoof94_mutant.bdag (147 B) fails closed with rc=2 on dotted name spoofing."
+          },
+          {
+            "id": "shared-cal-overlap",
+            "label": "Shared Calibration Overlap",
+            "attack": "Claim independent experimental confirmation while sharing a common calibration ancestor in an .edag.",
+            "gate": "Autophysis Stoch_QBS .edag gate",
+            "outcome": "REJECTED",
+            "detail": "Fixture cal_overlap_mutant.edag (190 B) is rejected for shared calibration ancestry."
+          },
+          {
+            "id": "weaken-gate0-guard",
+            "label": "Weaken Single Gate-0 Guard",
+            "attack": "Comment out one anti-Goodhart, path-traversal, or SPDX check inside physproof-forge/guards/.",
+            "gate": "guards/guard_mutation.py",
+            "outcome": "REJECTED",
+            "detail": "Mutation harness runs 275/275 single-guard weakening mutants in CI; any surviving mutant breaks build."
+          },
+          {
+            "id": "redefine-nat-add",
+            "label": "Redefine Nat.add := 0",
+            "attack": "Export a crafted NDJSON closure whose Nat.add reduces to 0 so native arithmetic shortcuts prove False.",
+            "gate": "guards/kernel_primitives.py + 3-kernel quorum",
+            "outcome": "REJECTED",
+            "detail": "Primitive guard checks defining equations on renamed symbols; nanoda_lib, con-ron, and con-leche verify every published proof."
+          },
+          {
+            "id": "interpolate-discrete-cert",
+            "label": "Interpolate Uncertified Shift",
+            "attack": "Draw a smooth curve between discrete kernel-certified cosmology shifts or ringdown windows.",
+            "gate": "interpolate: false contract (exhibits_popup.test.mjs)",
+            "outcome": "REJECTED",
+            "detail": "Exhibits 02, 06, 10, and 11 enforce discrete certified points only with zero connecting path interpolation."
           }
         ]
       }

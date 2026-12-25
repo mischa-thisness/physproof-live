@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.ThreeQutritCodeCert",
+  "fingerprints": {
+    "decl_sig_sha256": "8a2ec75fb497923cafc00fee98e9969c8014340af7f2ae26c82152f582852f98",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Zero-axiom pure-CIC_0 certificate of the [[3,1,2]]_3 qutrit code: isometry, 2-of-3 recovery, uniform single-shard trace, and no-single-shard-decoder.",
+    "formal_envelope": "Init-only GF(3) Trit ring and scaled Int partial traces ({} axioms, 0 Quot, 0 opaque).",
+    "proof_engine": "Finite Trit/Shard case analysis with ZeroAxiomKit Int rewrites."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.ThreeQutritCodeCert.no_single_shard_decoder_cic0"
+    ],
+    "audit_notes": "Pure CIC_0 companion to ThreeQutritErasureCode (#verify/holographic_three_qutrit_cic0)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Pastawski2015",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Pastawski2015",
+        "ref": "Sec. 2.1",
+        "role": "Three-qutrit holographic erasure code."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "ThreeQutritCodeCert.lean",
+        "role": "Pure-CIC_0 GF(3) erasure recovery certificate."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Finite [[3,1,2]]_3 GF(3) recovery and scaled partial traces; not continuum AdS/CFT.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Zero Mathlib.",
+      "physlib_physlean": "Absent.",
+      "coq_rocq": "None.",
+      "isabelle_afp": "None.",
+      "other_lean": "Zero-axiom companion to ThreeQutritErasureCode."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite [[3,1,2]]_3 threshold erasure code over GF(3).",
+      "where_idealization_breaks": [
+        "One surviving shard collapses to I_3 / 3 with 0 bulk bits."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Any 2 shards factorize into rho tensor I_3, while any 1 shard traces to the bulk-independent uniform state.",
+    "paper_vs_kernel_trap": "Scaling by 3 avoids sqrt(3) denominators while proving exact partial traces for arbitrary rho.",
+    "key_equation_ascii": "singleShardScaled3 k rho u v = delta(u,v) * Tr(rho)",
+    "glossary_anchors": [
+      "holographic-entropy",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "At least two surviving boundary shards",
+      "formal_binder": "(k : Shard)",
+      "what_breaks_if_dropped": "With only one shard surviving, no extensional decoder can distinguish |0> from |1>.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.ThreeQutritCodeCert.no_single_shard_decoder_cic0",
+      "witness_module": "PhysProof.Foundations.Pregeometry.ThreeQutritCodeCert"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.3,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.ThreeQutritCodeCert.three_qutrit_cic0_certificate",
+    "informal_claim": "The [[3,1,2]]_3 GF(3) code recovers arbitrary rho from any 2 shards and hides rho completely on any 1 shard.",
+    "key_tactic_idioms": [
+      "cases",
+      "dsimp",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Prove both positive 2-shard factorization and negative 1-shard no-decoder impossibility for arbitrary rho.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Link directly from Exhibit 10 (#exhibits/holographic-qutrit-wedge) to #verify/holographic_three_qutrit_cic0."
+}

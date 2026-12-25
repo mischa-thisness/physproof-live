@@ -6125,7 +6125,7 @@ test('v0.18.56 significant-session live-feed DISPATCH destination links (#journa
   const manifestDoc = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   assert.equal(manifestDoc._type, 'https://in-toto.io/Statement/v1');
   assert.equal(manifestDoc.predicateType, 'https://slsa.dev/provenance/v1');
-  assert.equal(manifestDoc.predicate.epistemic.closures.total, 143);
+  assert.equal(manifestDoc.predicate.epistemic.closures.total, 146);
   assert.equal(manifestDoc.predicate.epistemic.security_advisories.length, 7);
   const bsdMs = milestonesDoc.milestones.find((m) => m.id === 'bsd-w01-soundness-zeta-cic0');
   assert.ok(bsdMs && bsdMs.adversarial_audit_catches.length >= 4 && Array.isArray(bsdMs.links) && bsdMs.links.length >= 5);

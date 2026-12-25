@@ -1612,8 +1612,44 @@
       "raw_bytes": 563262,
       "wasm_profile": "mobile_instant",
       "zero_axioms": true
+    },
+    {
+      "key": "magic_peres_mermin_cic0",
+      "tier": "PhysProof · Exhibits v2 Pure CIC_0 (<1s)",
+      "module": "PhysProof.Physics.Quantum.Contextuality.PeresMerminCert",
+      "decl": "PhysProof.Quantum.Contextuality.PeresMerminCert.peres_mermin_cic0_certificate",
+      "summary": "Pure CIC_0 Peres-Mermin 3x3 magic square certificate: exact 4x4 Gaussian-integer 2-qubit Pauli matrices (Hermitian, involutory, row/col commuting, cross-anticommuting, witness = 6 I_4), NCHV parity impossibility, sharp nchvScore <= 4 bound, and +4 attainment [Tier-0 Pure CIC_0: 0 axioms, 0 quots, 0 opaques].",
+      "url": "/proof-magic_peres_mermin_cic0.ndjson.gz",
+      "gz_bytes": 201671,
+      "raw_bytes": 1313433,
+      "wasm_profile": "mobile_instant",
+      "zero_axioms": true
+    },
+    {
+      "key": "holographic_three_qutrit_cic0",
+      "tier": "PhysProof · Exhibits v2 Pure CIC_0 (<200ms)",
+      "module": "PhysProof.Foundations.Pregeometry.ThreeQutritCodeCert",
+      "decl": "PhysProof.Pregeometry.ThreeQutritCodeCert.three_qutrit_cic0_certificate",
+      "summary": "Pure CIC_0 [[3,1,2]]_3 holographic three-qutrit erasure code certificate: exact GF(3) isometry, 2-of-3 boundary recovery, arbitrary-rho two-shard factorization (rho x I_3), single-shard uniform partial trace (3 rho_single = Tr(rho) I_3), and constructive no-single-shard-decoder impossibility [Tier-0 Pure CIC_0: 0 axioms, 0 quots, 0 opaques].",
+      "url": "/proof-holographic_three_qutrit_cic0.ndjson.gz",
+      "gz_bytes": 180204,
+      "raw_bytes": 1148854,
+      "wasm_profile": "mobile_instant",
+      "zero_axioms": true
+    },
+    {
+      "key": "goodhart_divergence_cic0",
+      "tier": "PhysProof · Exhibits v2 Pure CIC_0 (<100ms)",
+      "module": "PhysProof.Foundations.ProofEconomy.GoodhartCert",
+      "decl": "PhysProof.ProofEconomy.GoodhartCert.goodhart_divergence_cic0_certificate",
+      "summary": "Pure CIC_0 Goodhart goal-divergence certificate over arbitrary integer scale S > 0: proxy-value alignment on [0, S], joint optimum at S, unbounded divergence past S, nonexistence of common optima on [0, 2S], Tao faithful-proxy impossibility, and concrete S=100 cliff witnesses [Tier-0 Pure CIC_0: 0 axioms, 0 quots, 0 opaques].",
+      "url": "/proof-goodhart_divergence_cic0.ndjson.gz",
+      "gz_bytes": 160872,
+      "raw_bytes": 998642,
+      "wasm_profile": "mobile_instant",
+      "zero_axioms": true
     }
   ],
-  "proof_count": 136,
-  "total": 143
+  "proof_count": 139,
+  "total": 146
 }

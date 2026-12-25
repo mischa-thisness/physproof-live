@@ -244,6 +244,13 @@
       "con_ron_verified": "pass",
       "con_leche_verified": "pass"
     },
+    "goodhart_divergence_cic0": {
+      "decl": "PhysProof.ProofEconomy.GoodhartCert.goodhart_divergence_cic0_certificate",
+      "gz_sha256": "83ea6d65478177388afe25cf7dfda19b68191ee05f71a72fcdc9781c930cfe27",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
     "grid_exists_flip": {
       "decl": "PhysProof.GridAreaLaw.exists_flip",
       "gz_sha256": "a7952ef504128d2cce17560454bf8f0fa472c7fab381a7f052db110c52d8e81f",
@@ -261,6 +268,13 @@
     "hensen2015_e4": {
       "decl": "PhysProof.Validation.RawData.MicroKernel.hensen2015_e4_certificate",
       "gz_sha256": "7c880070bbeedc7889f3e61f175dac6659681d1875826aa65744211f793a7377",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "holographic_three_qutrit_cic0": {
+      "decl": "PhysProof.Pregeometry.ThreeQutritCodeCert.three_qutrit_cic0_certificate",
+      "gz_sha256": "d790d3536d1d3381da2516cdaeb9dbc2a9719c616c358d87f5a766a90be738b8",
       "nanoda_lib_hardened": "pass",
       "con_ron_verified": "pass",
       "con_leche_verified": "pass"
@@ -485,6 +499,13 @@
     "magic_3q_ccz": {
       "decl": "MagicFarkas.cert_magic_3q_ccz",
       "gz_sha256": "f68146605c426d305a5467921c0ab7ba7a9dee25c0eb138f3f04a8746757ba41",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "magic_peres_mermin_cic0": {
+      "decl": "PhysProof.Quantum.Contextuality.PeresMerminCert.peres_mermin_cic0_certificate",
+      "gz_sha256": "cc588aca0afde720cd2ab1187ce5b98db782df0a66c24c60816764c062edb4fb",
       "nanoda_lib_hardened": "pass",
       "con_ron_verified": "pass",
       "con_leche_verified": "pass"

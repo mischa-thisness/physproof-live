@@ -10,6 +10,7 @@ Canonical sources of truth:
   - public/data/lab.json          -> hensen2015_e4 decls_checked
   - public/data/lab-omnibus.json  -> predictions, refutations, bands
   - public/data/citation-lock.json-> locked scientific citations (total, verified, manual, banned_control)
+  - public/data/exhibits.json     -> curated interactive exhibits count
   - public/docs_data.js           -> ALL_DOCS indexed document count
   - public/glossary_data.js       -> GLOSSARY_ENTRIES count
   - src/agent_interop.ts          -> MCP_TOOLS & MCP_RESOURCES counts
@@ -72,6 +73,8 @@ def load_truth(root: pathlib.Path) -> dict:
     lab = json.loads(read_text(root, "public/data/lab.json"))
     omnibus = json.loads(read_text(root, "public/data/lab-omnibus.json"))
     citations_doc = json.loads(read_text(root, "public/data/citation-lock.json"))
+    exhibits_path = root / "public" / "data" / "exhibits.json"
+    exhibits_doc = json.loads(exhibits_path.read_text(encoding="utf-8")) if exhibits_path.is_file() else {}
     docs_src = read_text(root, "public/docs_data.js")
     gloss_src = read_text(root, "public/glossary_data.js")
     agent_ts = read_text(root, "src/agent_interop.ts")
@@ -118,6 +121,7 @@ def load_truth(root: pathlib.Path) -> dict:
 
     docs_indexed = _count_js_docs(docs_src)
     glossary_terms = _count_js_glossary(gloss_src)
+    exhibits_total = len(exhibits_doc.get("exhibits", []))
 
     return {
         "schema": "ppl-counts-v1",
@@ -129,6 +133,7 @@ def load_truth(root: pathlib.Path) -> dict:
         "proofs_physproof": proofs_physproof,
         "proofs_system": proofs_system,
         "proofs_zero_axioms": proofs_zero_axioms,
+        "exhibits_total": exhibits_total,
         "docs_indexed": docs_indexed,
         "predictions": predictions,
         "refutations": refutations,

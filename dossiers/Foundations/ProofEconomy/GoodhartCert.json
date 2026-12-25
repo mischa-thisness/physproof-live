@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Foundations.ProofEconomy.GoodhartCert",
+  "fingerprints": {
+    "decl_sig_sha256": "b86648e4454d40a3c4fa030a6691a97b8e17de2dd1da5238211b96e5451bb57e",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Zero-axiom pure-CIC_0 certificate of Goodhart alignment on [0,S], unbounded decoupling, and Tao faithful-proxy impossibility.",
+    "formal_envelope": "Init-only scaled-integer regime predicates and ZeroAxiomKit order proofs ({} axioms, 0 Quot, 0 opaque).",
+    "proof_engine": "Constructive Int.NonNeg witnesses and piecewise integer rewrites."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ProofEconomy.GoodhartCert.no_common_max_extended_cic0",
+      "PhysProof.ProofEconomy.GoodhartCert.goodhart_decoupling_cic0"
+    ],
+    "audit_notes": "Pure CIC_0 companion to ProofEconomy.Goodhart (#verify/goodhart_divergence_cic0)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Tao2026ICM",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Tao2026ICM",
+        "ref": "Math 2.0",
+        "role": "Proxy misalignment outside calibrated regimes."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "GoodhartCert.lean",
+        "role": "Pure-CIC_0 scaled-integer Goodhart divergence certificate."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Piecewise-linear scaled-integer proxy decoupling for arbitrary S > 0; companion to Goodhart.lean.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Zero Mathlib.",
+      "physlib_physlean": "Absent.",
+      "coq_rocq": "None.",
+      "isabelle_afp": "None.",
+      "other_lean": "Zero-axiom companion to ProofEconomy.Goodhart."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Deterministic piecewise-linear proxy and value over scaled S > 0.",
+      "where_idealization_breaks": [
+        "Isolates deterministic regime-shift obstruction without stochastic RL dynamics."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Inside [0,S], proxy and true value align; past S into [0,2S], no faithful scalar proxy exists.",
+    "paper_vs_kernel_trap": "Witnesses at S=100 (x = 0, 100, 200, 400) anchor the Goodhart cliff exhibit.",
+    "key_equation_ascii": "forall S>0 B, exists x, B < countProxy(x) /\\ regimeValue(S,x) < -B",
+    "glossary_anchors": [
+      "gate0-anti-goodhart",
+      "assert-pure-kernel",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Optimization confined to the natural regime [0, S]",
+      "formal_binder": "(hx : InNatural S x)",
+      "what_breaks_if_dropped": "Extending the domain to [0, 2S] destroys any common maximizer and rules out every faithful proxy.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ProofEconomy.GoodhartCert.no_common_max_extended_cic0",
+      "witness_module": "PhysProof.Foundations.ProofEconomy.GoodhartCert"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.5,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ProofEconomy.GoodhartCert.goodhart_divergence_cic0_certificate",
+    "informal_claim": "Proxy and true value align on [0, S] but decouple arbitrarily and admit no faithful proxy on [0, 2S].",
+    "key_tactic_idioms": [
+      "cases",
+      "rw",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Bundle positive alignment on [0, S] with negative no-common-optimum impossibility on [0, 2S] under zero axioms.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Link directly from Exhibit 13 (#exhibits/cheat-the-kernel) to #verify/goodhart_divergence_cic0."
+}
