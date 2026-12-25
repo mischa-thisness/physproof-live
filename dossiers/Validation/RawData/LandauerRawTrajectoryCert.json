@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "The one published figure for erasing a bit as slowly as possible, 0.71 +/- 0.03 kT (Jun 2014), agrees with the Landauer limit of 0.693 kT.",
+    "plain_thesis": "A published figure for erasing a bit as slowly as possible, 0.71 +/- 0.03 kT (Jun 2014), agrees with the Landauer limit of 0.693 kT.",
     "formal_envelope": "Pins ln 2 between 0.693147 and 0.693148 with whole-number arithmetic.",
     "proof_engine": "Sums eight terms of a series for ln 2 and bounds the rest."
   },
@@ -130,7 +130,7 @@
   "metrology_si": {
     "si_dimensions": "energy in units of kT",
     "codata_or_pdg_anchor": "Exact Boltzmann constant, k = 1.380649e-23 J/K",
-    "characteristic_lab_scale": "One micrometre-sized bead at room temperature",
+    "characteristic_lab_scale": "One bead, 200 nanometres across, at room temperature",
     "breakdown_scale": "Erasure times shorter than the bead's relaxation time",
     "falsification_protocol": {
       "observable_inequality": "average work >= kT ln 2",
@@ -142,7 +142,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Validation.RawData.LandauerRawTrajectoryCert.negControl_subLandauer_finiteTime_rejected",
-    "informal_claim": "Four published averages for one-bit erasure respect the limit ln 2 within their errors.",
+    "informal_claim": "The check rejects an invented average of 0.70 +/- 0.03 for fast erasure, because three errors less gives 0.61, which is below ln 2.",
     "key_tactic_idioms": [
       "cases",
       "rw"
