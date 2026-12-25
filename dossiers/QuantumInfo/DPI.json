@@ -124,5 +124,15 @@
     "date": "2026-12-25",
     "searched": "The QuantumInfo part of the public Physlib repository.",
     "found": "sandwichedRenyiEntropy_DPI there proves the same inequality, so this page claims an independent proof."
-  }
+  },
+  "further_reading": [
+    {
+      "citation": "Müller-Lennert et al. 2013, On quantum Rényi entropies: a new generalization and some properties",
+      "id": "doi:10.1063/1.4838856"
+    },
+    {
+      "citation": "Frank & Lieb 2013, Monotonicity of a relative Rényi entropy",
+      "id": "doi:10.1063/1.4838835"
+    }
+  ]
 }

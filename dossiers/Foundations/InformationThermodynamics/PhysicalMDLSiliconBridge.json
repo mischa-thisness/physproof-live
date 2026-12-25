@@ -120,5 +120,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Use the recorded steps of a real processor model.",
-  "history": "Rolf Landauer wrote in 1961 that forgetting costs heat, and later that information is physical."
+  "history": "Rolf Landauer wrote in 1961 that forgetting costs heat, and later that information is physical.",
+  "further_reading": [
+    {
+      "citation": "Shaw, Cohan, Eisenstein & Toutanova 2025, Bridging Kolmogorov complexity and deep learning",
+      "id": "arxiv:2509.22445"
+    }
+  ]
 }

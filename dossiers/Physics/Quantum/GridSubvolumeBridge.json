@@ -119,5 +119,11 @@
   "explorer_hooks": null,
   "open_next_step": "Pair uniform_subvolume_square with an explicit 1D Hastings O(1) area-law module.",
   "history": "Hastings proved the edge law in one dimension in 2007. In two dimensions it is still open.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Eisert, Cramer & Plenio 2010, Area laws for the entanglement entropy",
+      "id": "doi:10.1103/RevModPhys.82.277"
+    }
+  ]
 }

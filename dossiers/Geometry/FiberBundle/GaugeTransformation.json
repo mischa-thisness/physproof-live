@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "c434c35da283fa60e30818d381c0271886c26d7e3a7a231fe92673ffa04d8afd",
     "axiom_closure_sha256": "00b23c1a5b56aa554336332928ba2802e9f79839f8b04a275b3fd9da115522c3",
-    "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
+    "empirical_links_sha256": "1acd7b7317e26e0e42c19bbe21f1f85fe1d60134c38dfc8d2ca0770fcc422a44"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -121,5 +121,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Extend the result to the 4-sphere.",
-  "history": "Gribov found the ambiguity in 1978, and Singer explained it the same year."
+  "history": "Gribov found the ambiguity in 1978, and Singer explained it the same year.",
+  "further_reading": [
+    {
+      "citation": "Vandersickel & Zwanziger 2012, The Gribov problem and QCD dynamics",
+      "id": "doi:10.1016/j.physrep.2012.07.003"
+    }
+  ]
 }

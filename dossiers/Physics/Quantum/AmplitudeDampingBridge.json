@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "eb54886c9946da5e6affaba05fa31ad42790db3fa598f811c75f8f2b87bfc357",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-    "empirical_links_sha256": "3bb5cde9a6d2a409c47e99a71588f45e88eb81959f0c8953fa37395847f7c6a8"
+    "empirical_links_sha256": "d6b1706836719174d493cf86b03a725a20893e9d8dab387dfbfcd66139744770"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -118,5 +118,15 @@
   "explorer_hooks": null,
   "open_next_step": "Construct a Kraus-operator isomorphism between OAI.GAD and PhysProof.QuantumInfo.",
   "history": "Hastings showed in 2009 that the one-use formula fails for some channels, so it has to be proved channel by channel.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Hastings 2009, Superadditivity of communication capacity using entangled inputs",
+      "id": "doi:10.1038/nphys1224"
+    },
+    {
+      "citation": "Khatri, Sharma & Wilde 2020, Information-theoretic aspects of the generalized amplitude-damping channel",
+      "id": "doi:10.1103/PhysRevA.102.012401"
+    }
+  ]
 }

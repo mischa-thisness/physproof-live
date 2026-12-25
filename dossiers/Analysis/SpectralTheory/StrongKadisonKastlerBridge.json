@@ -115,5 +115,15 @@
   "explorer_hooks": null,
   "open_next_step": "Instantiate OAI.KadisonKastler.UniversalStrongStability on concrete pairs of Mathlib VonNeumannAlgebra.",
   "history": "Kadison and Kastler asked the question in 1972. Christensen and others proved it for many classes of algebras.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Kadison & Kastler 1972, Perturbations of von Neumann algebras I",
+      "id": "doi:10.2307/2373592"
+    },
+    {
+      "citation": "Cameron et al. 2014, Kadison-Kastler stable factors",
+      "id": "doi:10.1215/00127094-2819736"
+    }
+  ]
 }

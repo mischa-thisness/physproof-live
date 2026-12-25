@@ -44,6 +44,7 @@ import gate15_trust_parity as g15  # noqa: E402
 import metadata_v2 as mv2  # noqa: E402
 import privacy_scan as pscan  # noqa: E402
 import sibling_repos  # noqa: E402
+from reading_lock import canonical, load as load_reading_lock, reading_problem  # noqa: E402
 
 USER_AGENT = "PhysProof-CitationLock/1.0 (https://physproof.thisness.us)"
 SYNTHETIC_DOI_RE = re.compile(r"^10\.0000/", re.IGNORECASE)
@@ -1435,6 +1436,24 @@ def _module_to_lean_rel(mod: str) -> str:
     return "vendor/elliptic-pde/" + mod.replace(".", "/") + ".lean"
 
 
+def c4_ceiling_faults(env_doc: dict[str, Any], extra_witnesses: list[dict[str, Any]] | None = None) -> list[str]:
+    """Evidence links that ignore the ceiling, with the capped modules worked out again from the grades in the manifest."""
+    capped = set(env_doc.get("permanentSorryModules") or [])
+    capped |= {str(h["module"]) for h in env_doc.get("headlineScopes") or [] if h.get("module") and h.get("grade") in ("toy_model", "statement_only")}
+    dump = env_doc.get("empiricalDump") or {}
+    faults = [
+        f"{w.get('validationTheorem')} counts as evidence for the capped module {w['theoryModule']}"
+        for w in [*(dump.get("e3Witnesses") or []), *(extra_witnesses or [])]
+        if w.get("theoryModule") in capped
+    ]
+    faults += [
+        f"rejected candidate {r.get('validationTheorem')} has the wrong c4Blocked mark for {r.get('theoryModule')}"
+        for r in dump.get("e3RejectedCandidates") or []
+        if (r.get("theoryModule") in capped) is not (r.get("c4Blocked") is True)
+    ]
+    return faults
+
+
 def verify_all_gates(
     dossiers_dir: Path,
     env_manifest_path: Path,
@@ -1479,6 +1498,7 @@ def verify_all_gates(
     emp_dump: dict[str, Any] = env_doc.get("empiricalDump") or {}
     lock_entries: dict[str, Any] = lock_doc.get("entries") or {}
     bib_to_canon: dict[str, str] = lock_doc.get("bib_to_canonical") or {}
+    reading_papers = load_reading_lock()["papers"]
 
     # Build declaration indices from env-manifest + lazy area shards (if present)
     all_decls: set[str] = set()
@@ -1718,6 +1738,11 @@ def verify_all_gates(
                 errors.append(f"[Gate 4] {rel_lbl}: bib_key {bk!r} not in citation_lock.json bib_to_canonical")
             else:
                 referenced_ckeys.add(ck)
+
+        for reading in doc.get("further_reading") or []:
+            problem = reading_problem(reading["citation"], reading_papers.get(canonical(reading["id"])))
+            if problem:
+                errors.append(f"[Gate 4] {rel_lbl}: further_reading {reading['id']} ({reading['citation']!r}) {problem}")
 
         cit_titles_blob: list[str] = []
         has_manual_repo_anchor = False
@@ -2368,17 +2393,18 @@ def verify_all_gates(
     if not p3_ok:
         errors.append("[Gate 11] Calibration Pair 3 FAILED: demoCertificate / 10.0000/ synthetic DOI was not rejected by C2 + citation_lock")
 
-    # Pair 4: Awareness.PhysProof <-> AwarenessTest AND YangMillsMassGap <-> GlueballTest -> E3 REJECT (C4)
-    p4_aw = verified_e3_by_mod.get("PhysProof.Foundations.Awareness.PhysProof", [])
-    p4_ym = verified_e3_by_mod.get("PhysProof.Targets.YangMillsMassGap", [])
-    p4_aw_rej_c4 = any(
-        r.get("theoryModule") == "PhysProof.Foundations.Awareness.PhysProof" and r.get("c4Blocked") is True
-        for r in (emp_dump.get("e3RejectedCandidates") or [])
-    )
-    p4_ok = (len(p4_aw) == 0) and (len(p4_ym) == 0) and p4_aw_rej_c4
-    calibration.append({"pair": "Pair 4 (Awareness.PhysProof & YangMillsMassGap toy_model ceiling)", "expected": "E3 REJECT (C4)", "passed": p4_ok, "awareness_c4_rejected": p4_aw_rej_c4})
+    # Pair 4: a module graded toy_model or statement_only, or with a permanent sorry, gets no E3 witness -> E3 REJECT (C4)
+    p4_faults = c4_ceiling_faults(env_doc)
+    # No registered test names such a module any more, so the check also has to catch a witness that is put in here.
+    p4_control = [
+        c4_ceiling_faults(env_doc, [{"theoryModule": m, "validationTheorem": "control", "c4Pass": True}])
+        for m in ("PhysProof.Foundations.Awareness.PhysProof", "PhysProof.Targets.YangMillsMassGap")
+    ]
+    p4_caught = all(len(faults) > len(p4_faults) for faults in p4_control)
+    p4_ok = not p4_faults and p4_caught
+    calibration.append({"pair": "Pair 4 (Awareness.PhysProof & YangMillsMassGap toy_model ceiling)", "expected": "E3 REJECT (C4)", "passed": p4_ok, "control_witnesses_caught": p4_caught})
     if not p4_ok:
-        errors.append(f"[Gate 11] Calibration Pair 4 FAILED: Awareness ({len(p4_aw)}) or YangMillsMassGap ({len(p4_ym)}) escaped C4 ceiling (c4_rejected_witness={p4_aw_rej_c4})")
+        errors.append(f"[Gate 11] Calibration Pair 4 FAILED: {p4_faults or 'a witness for Awareness or YangMillsMassGap would escape the C4 ceiling'}")
 
     # Negative-control assertions across pilot dossiers
     fp_bridges = 0

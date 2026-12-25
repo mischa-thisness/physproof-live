@@ -32,7 +32,9 @@
     "bib_keys": [
       "Will2014",
       "CODATA2022",
-      "PhysProof2026"
+      "PhysProof2026",
+      "Bertotti2003",
+      "Williams2012LLR"
     ],
     "lineage": {
       "origin": {
@@ -108,18 +110,35 @@
     "corpus_validation_links": [],
     "benchmarks": [
       {
-        "experiment": "PPN parameter β (Lunar Laser Ranging)",
-        "bib_key": "CODATA2022",
+        "experiment": "Radio signals passing the Sun",
+        "bib_key": "Bertotti2003",
+        "citation_key": "doi:10.1038/nature01997",
+        "year": 2003,
+        "method_apparatus": "Radio links with the Cassini spacecraft on its way to Saturn.",
+        "measured_value": "gamma = 1.000021",
+        "error_budget": {
+          "stat_1sigma": "0.000023",
+          "sys_1sigma": "combined",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "0.9 errors from 1",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      },
+      {
+        "experiment": "Laser ranging to the Moon",
+        "bib_key": "Williams2012LLR",
         "citation_key": "doi:10.1088/0264-9381/29/18/184004",
         "year": 2012,
-        "method_apparatus": "Williams, Turyshev, Boggs, Class. Quantum Grav. 29, 184004 (2012)",
-        "measured_value": "1000041/1000000",
+        "method_apparatus": "Laser pulses sent to mirrors on the Moon for four decades.",
+        "measured_value": "beta = 1.000041",
         "error_budget": {
-          "stat_1sigma": "combined_only (39/500000)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
+          "stat_1sigma": "0.000078",
+          "sys_1sigma": "combined",
+          "theory_or_model_err": "none"
         },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "agreement_sigma": "0.5 errors from 1",
         "falsifies_rivals": [],
         "indirect_downstream": false,
         "in_physproof_omnibus": true
@@ -193,5 +212,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Derive the solution from Einstein's equations.",
-  "history": "Eddington introduced such dials in 1922, after measuring the bending of starlight in 1919. Nordtvedt and Will turned them into today's standard test."
+  "history": "Eddington introduced such dials in 1922, after measuring the bending of starlight in 1919. Nordtvedt and Will turned them into today's standard test.",
+  "further_reading": [
+    {
+      "citation": "Bertotti, Iess & Tortora 2003, A test of general relativity using radio links with the Cassini spacecraft",
+      "id": "doi:10.1038/nature01997"
+    }
+  ]
 }

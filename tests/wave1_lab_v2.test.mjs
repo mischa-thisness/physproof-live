@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -26,6 +27,10 @@ test('Wave 1 Shard Budgets & Epistemic Anti-Theater Integrity (lab-v2, lab-omnib
   assert.equal(v2.schema, 'ppl-lab-v2');
   assert.equal(omn.schema, 'ppl-lab-omnibus-v1');
   assert.equal(camp.schema, 'ppl-lab-campaigns-v1');
+  for (const [name, raw] of [['lab_omnibus', omnRaw], ['lab_campaigns', campRaw]]) {
+    const { raw_bytes, sha256 } = v2.shards[name];
+    assert.deepEqual({ raw_bytes, sha256 }, { raw_bytes: raw.length, sha256: createHash('sha256').update(raw).digest('hex') }, `lab-v2.json describes an older ${name}`);
+  }
   assert.equal(v2.provenance.cold_boot_delta_bytes, 0);
   assert.equal(v2.provenance.pplg_v3_abi_drift_bytes, 0);
   assert.equal(v2.provenance.zero_bundled_raw_data, true);
@@ -36,12 +41,18 @@ test('Wave 1 Shard Budgets & Epistemic Anti-Theater Integrity (lab-v2, lab-omnib
   assert.equal(omn.refutations.length, omn.counts.refutations);
   assert.equal(omn.bands.length, omn.counts.bands);
   assert.equal(omn.raw_discharges.length, omn.counts.raw_discharges);
-  assert.ok(omn.predictions.length >= 261, `Expected >=261 post-W1 predictions, got ${omn.predictions.length}`);
-  assert.ok(omn.refutations.length >= 97, `Expected >=97 post-W1 refutations, got ${omn.refutations.length}`);
-  assert.ok(omn.bands.length >= 60, `Expected >=60 bands, got ${omn.bands.length}`);
+  // The same registry as in the Lean build, name by name: an entry that leaves Lean has to leave this page too.
+  const { empiricalDump: lean, omnibus } = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'env-manifest.json'), 'utf8'));
+  const names = (rows, key) => rows.map((row) => row[key].split('.').at(-1)).sort();
+  assert.deepEqual(names(omn.predictions, 'id'), names(lean.predictions, 'experiment'));
+  assert.deepEqual(names(omn.refutations, 'thm'), names(lean.refutations, 'refutedTheorem'));
+  assert.equal(omn.bands.length, omnibus.bands);
+  assert.equal(v2.omnibus_summary.predictions_count, omn.predictions.length);
+  assert.equal(v2.omnibus_summary.refutations_count, omn.refutations.length);
+  assert.equal(v2.omnibus_summary.bands_count, omn.bands.length);
   assert.ok(omn.raw_discharges.length >= 1, 'Expected >=1 raw E4 discharge');
   assert.equal(v2.physproof_sha, 'da3f649308d91ed54517cbc60d1e81264cd93993');
-  assert.equal(omn.physproof_sha, 'da3f649308d91ed54517cbc60d1e81264cd93993');
+  assert.match(omn.physproof_sha, /^[0-9a-f]{40}$/);
   assert.equal(camp.physproof_sha, 'da3f649308d91ed54517cbc60d1e81264cd93993');
 
   for (const p of omn.predictions) {

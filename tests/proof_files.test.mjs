@@ -1,6 +1,7 @@
 // A check mark next to a theorem has to mean that its file proves it. That the kernel accepts every declaration is not
 // enough: it also accepts files with other axioms, and files that define `Nat.add` differently, although it adds by itself.
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -278,6 +279,47 @@ test('Proof files are uploaded only if every one of them proves its theorem', as
 
   env.SYNC_TOKEN = 'wrong';
   await assert.rejects(run(['good']), /Uploading good\.ndjson\.gz failed \(40[13]\)/);
+});
+
+test('With --entries, only versions that all three checkers accepted go online, with their entries and no others', async (t) => {
+  const dir = writeProofs(t, { good, other: good });
+  const file = path.join(dir, 'good.ndjson.gz');
+  const packed = fs.readFileSync(file);
+  const sha = createHash('sha256').update(packed).digest('hex');
+  const entry = { key: 'good', decl: 'good', gz_bytes: packed.length, raw_bytes: Buffer.byteLength(good) };
+  const elsewhere = { key: 'system', decl: 'changed by another publisher' };
+  const list = JSON.stringify({ proofs: [{ key: 'good', decl: 'old' }, elsewhere] });
+  const storage = new Map([['proofs/manifest.json', list]]);
+  const env = { SYNC_URL: await serveSite(t, storage), SYNC_TOKEN };
+  const proofs = [entry, { key: 'system', decl: 'as on main' }];
+  const run = (accepted, options) =>
+    publishProofs([file], {
+      upload: true, entries: true, env, proofs, log: () => {},
+      record: { checkers: { a: 'v1', b: 'v1' }, files: { good: { decl: 'good', gz_sha256: sha, a: 'pass', b: 'pass', ...accepted } } },
+      ...options,
+    });
+
+  for (const accepted of [{ gz_sha256: 'f'.repeat(64) }, { decl: 'old' }, { b: 'not_checked' }]) {
+    await assert.rejects(run(accepted), /Nothing uploaded[^]*all three checkers accepted this version/);
+  }
+  await run({}, { upload: false });
+  assert.deepEqual([...storage], [['proofs/manifest.json', list]]);
+
+  await run({});
+  assert.deepEqual(JSON.parse(storage.get('proofs/manifest.json')).proofs, [entry, elsewhere]);
+  assert.deepEqual(Buffer.from(storage.get('proofs/good.ndjson.gz')), packed);
+
+  // The site keeps an older file.
+  const stale = (url, init) => (/proof-good/.test(url) ? new Response('old') : fetch(url, init));
+  await assert.rejects(run({}, { fetchImpl: stale }), /does not serve the uploaded good/);
+});
+
+test('The manual job for proofs takes its inputs only through the environment and uploads only when asked', () => {
+  const job = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'publish-proofs.yml'), 'utf8');
+  for (const [, script] of job.matchAll(/\n {8}run: ([^]*?)(?=\n\n|\n {6}- |$)/g)) assert.doesNotMatch(script, /\$\{\{/);
+  assert.match(job, /\n {4}if: github\.ref == 'refs\/heads\/main'\n/);
+  assert.match(job, /\n {8}if: inputs\.upload\n(?=[^]*secrets\.PHYSPROOF_SYNC_TOKEN)/);
+  assert.equal(job.match(/secrets\./g).length, 1);
 });
 
 test('The scripts also run when they are started through a symlink', { skip: process.platform === 'win32' && 'needs special rights' }, async (t) => {

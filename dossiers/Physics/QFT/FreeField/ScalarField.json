@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "ebc2f19ab8ab177053dfc2d512fefc741414ab38c47d1f2bd597f7742275e4d8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -17,7 +17,7 @@
     "proof_engine": "Lifts the one-particle space and its symmetries to Fock space."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "none",
+    "headline_scope_grade": "clauses",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
@@ -119,5 +119,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Construct the bounded operators exp(i Phi(f)).",
-  "history": "Jordan and Pauli worked out the commutator for free fields in 1928. Wightman's axioms came in the 1950s."
+  "history": "Jordan and Pauli worked out the commutator for free fields in 1928. Wightman's axioms came in the 1950s.",
+  "further_reading": [
+    {
+      "citation": "Jordan & Pauli 1928, Zur Quantenelektrodynamik ladungsfreier Felder",
+      "id": "doi:10.1007/BF02055793"
+    }
+  ]
 }

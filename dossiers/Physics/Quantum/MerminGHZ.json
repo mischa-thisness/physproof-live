@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "3dde6ffcd85ed1a6349987fec4eae08532e4859c558e9f2e2e15e596658254a5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "38395fa8d19ab73cf847440f68401099f611b1177a54d3ef2d80e14414216a91"
+    "empirical_links_sha256": "a5441cd3fe35f3dd7b00020c9b76fd731fce5995b2f43043ca9ad4f0f1bee095"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -12,49 +12,50 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes the three-qubit Mermin-GHZ Pauli observables.",
-    "formal_envelope": "Eight-by-eight complex matrices over three-fold Fin 2.",
-    "proof_engine": "Lifts single-qubit Pauli anticommutation identities."
+    "plain_thesis": "Three entangled particles contradict prepared answers in a single perfect round, and the matching sum reaches 4 where prepared answers stop at 2.",
+    "formal_envelope": "Three qubits, with products of the Pauli X and Y measurements written as 8 by 8 matrices.",
+    "proof_engine": "X and Y anticommute, which gives one minus sign that no list of prepared answers can copy."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel eight-by-eight and four-by-four complex."
+    "audit_notes": "Kernel-checked with no custom axioms and no gaps."
   },
   "literature": {
     "bib_keys": [
-      "Tsirelson1980",
-      "CODATA2022"
+      "Pan2000GHZ",
+      "PhysProof2026",
+      "Erven2014"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Tsirelson1980",
-        "ref": "Operator-norm bounds o",
-        "role": "C*-norm ceiling methodology for Bell-type operators"
+        "bib_key": "Pan2000GHZ",
+        "ref": "Nature 403, 515",
+        "role": "First laboratory test with three photons."
       },
       "direct_formalized_source": {
-        "bib_key": "Tsirelson1980",
-        "ref": "Sec. 2.6 & 10.5 GHZ stabilizer algebra",
-        "role": "Three-qubit Pauli stabilizer and Mermin identity"
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof",
+        "role": "The matrices and the bound proved here."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Encodes tripartite observables concretely.",
+    "hypothesis_delta": "The page treats three particles. The version for any number is left out.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Uses Matrix.kroneckerMap; Pauli GHZ algebra.",
-      "physlib_physlean": "Absent in PhysLean",
-      "coq_rocq": "QWIRE covers GHZ circuits, not.",
-      "isabelle_afp": "CHSH formalized; 3-qubit Mermin operator.",
-      "other_lean": "Complements CHSH games in Lean."
+      "mathlib4": "Mathlib supplies the general tools, and we know of no matching result there.",
+      "physlib_physlean": "No matching result known to us.",
+      "coq_rocq": "No matching result known to us.",
+      "isabelle_afp": "No matching result known to us.",
+      "other_lean": "No matching result known to us."
     }
   },
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Three-photon Mermin parameter M with quantum value 4.",
+    "observable": "The three-particle Mermin sum. Prepared answers give at most 2, quantum physics at most 4.",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.MerminCorpusTest",
@@ -86,7 +87,7 @@
       },
       {
         "validation_module": "PhysProof.Validation.CrossValidation",
-        "validation_theorem": "PhysProof.xval_s989_bell_2015_triple_intersection_and_tsirelson_matches_derived",
+        "validation_theorem": "PhysProof.xval_s989_hensen_interval_between_local_and_tsirelson_matches_derived",
         "theory_decl": "PhysProof.Quantum.MerminGHZ.singletState",
         "measurement_decl": "PhysProof.hensen2015",
         "citation_key": "doi:10.1038/nature15759"
@@ -102,27 +103,48 @@
     "corpus_validation_links": [],
     "benchmarks": [
       {
-        "experiment": "Erven 2014 three-photon Mermin parameter",
-        "bib_key": "CODATA2022",
+        "experiment": "Three photons under strict separation",
+        "bib_key": "Erven2014",
         "citation_key": "doi:10.1038/nphoton.2014.50",
         "year": 2014,
-        "method_apparatus": "Erven et al., Nature Photonics 8, 292 (2014), Fig. 2",
-        "measured_value": "277/100",
+        "method_apparatus": "Entangled photons sent to three separate stations.",
+        "measured_value": "2.77",
         "error_budget": {
-          "stat_1sigma": "combined_only (2/25)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
+          "stat_1sigma": "0.08",
+          "sys_1sigma": "combined",
+          "theory_or_model_err": "none"
         },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
-        "falsifies_rivals": [],
+        "agreement_sigma": "9.6 errors above 2",
+        "falsifies_rivals": [
+          "Prepared answers (local hidden variables)"
+        ],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      },
+      {
+        "experiment": "First three-photon test",
+        "bib_key": "Pan2000GHZ",
+        "citation_key": "doi:10.1038/35000514",
+        "year": 2000,
+        "method_apparatus": "Three entangled photons from two pairs.",
+        "measured_value": "2.83",
+        "error_budget": {
+          "stat_1sigma": "0.09",
+          "sys_1sigma": "combined",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "9.2 errors above 2",
+        "falsifies_rivals": [
+          "Prepared answers (local hidden variables)"
+        ],
         "indirect_downstream": false,
         "in_physproof_omnibus": true
       }
     ],
     "regime_and_breakdown": {
-      "validity_envelope": "Projective Pauli X and Y measurements on isolated.",
+      "validity_envelope": "Three separate particles, each measured along X or Y.",
       "where_idealization_breaks": [
-        "Multi-pair emissions and optical loss degrade."
+        "Extra photon pairs and loss lower the sum."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -136,18 +158,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A three-qubit GHZ state satisfies joint Pauli parity operators XYY, YXY, YYX, and XXX with eigenvalue 4 on merminOp.",
-    "paper_vs_kernel_trap": "Papers drop tensor-product associators and sign phases, whereas mermin_all_versus_nothing tracks explicit Op3 Kronecker products.",
-    "key_equation_ascii": "XYY * YXY * YYX = -XXX; ||XYY + YXY + YYX - XXX||",
+    "physical_picture": "Three friends hold sealed envelopes with their answers. Three rules hold every time, and they force a fourth. Quantum physics always gives the opposite of the fourth, so there were no envelopes.",
+    "paper_vs_kernel_trap": "The perfect contradiction is for perfect particles. Real photons are noisy, so experiments use the sum, with 2 as the ceiling for prepared answers.",
+    "key_equation_ascii": "XYY * YXY * YYX = -XXX,  ||XYY + YXY + YYX - XXX|| = 4",
     "glossary_anchors": [
       "hensen-bell"
-    ]
+    ],
+    "try_it": "Give every particle fixed values +1 or -1 for X and Y. Multiply XYY, YXY and YYX: every Y appears twice, so the product is XXX. Quantum physics gives minus XXX."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Odd-Pauli-Y sign inversion",
       "formal_binder": "mermin_all_versus_nothing: XYY * YXY * YYX",
-      "what_breaks_if_dropped": "Without the minus sign from Y*X*Y = -X, classical.",
+      "what_breaks_if_dropped": "Without the minus sign from swapping X and Y, prepared answers would agree with quantum physics.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -162,28 +185,29 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless tripartite correlation sum)",
-    "codata_or_pdg_anchor": "Exact quantum operator norm ceiling M_QM = 4",
-    "characteristic_lab_scale": "776-810 nm three-photon triplets achieving M",
-    "breakdown_scale": "Depolarizing visibility V <= 0.5 drops",
+    "si_dimensions": "1",
+    "codata_or_pdg_anchor": "None, the limit is a pure number",
+    "characteristic_lab_scale": "Three photons near 800 nm",
+    "breakdown_scale": "Contrast below one half, where the sum drops under 2",
     "falsification_protocol": {
-      "observable_inequality": "|<XYY + YXY + YYX - XXX>| <= 4",
-      "apparatus_class": "Three-party polarization-entangled",
-      "refuting_outcome": "Calibrated projective Pauli measurements",
+      "observable_inequality": "|M| <= 2 for prepared answers, |M| <= 4 for quantum physics",
+      "apparatus_class": "Three entangled photons measured at separate stations",
+      "refuting_outcome": "A sum above 4",
       "executable_check_ref": "PhysProof.mermin_corpus_ghz_eigenvalue_matches_derived"
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Quantum.MerminGHZ.XYY_YXY_commute",
-    "informal_claim": "The three-qubit Kronecker Pauli observables XYY and YXY.",
+    "informal_claim": "The product of XYY, YXY and YYX is minus XXX, and the Mermin sum has norm 4.",
     "key_tactic_idioms": [
-      "simp",
-      "rw"
+      "tensor products of matrices",
+      "eigenvector computation"
     ],
-    "anti_goodhart_lesson": "Simultaneous Hermiticity, involution, commutativity.",
+    "anti_goodhart_lesson": "Check the signs against an explicit state.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Connect the algebraic Mermin operator norm 4."
+  "open_next_step": "Extend the argument to any number of particles.",
+  "history": "Greenberger, Horne and Zeilinger found the argument in 1989, and Mermin simplified it in 1990. Pan and colleagues tested it with photons in 2000."
 }

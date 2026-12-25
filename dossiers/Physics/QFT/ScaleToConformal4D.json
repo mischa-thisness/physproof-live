@@ -117,5 +117,15 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Treat the two-dimensional case, where the full implication is a theorem.",
-  "history": "Polchinski gave the criterion in 1988 and proved the implication in two dimensions, building on Zamolodchikov."
+  "history": "Polchinski gave the criterion in 1988 and proved the implication in two dimensions, building on Zamolodchikov.",
+  "further_reading": [
+    {
+      "citation": "Riva & Cardy 2005, Scale and conformal invariance in field theory: a physical counterexample",
+      "id": "doi:10.1016/j.physletb.2005.07.010"
+    },
+    {
+      "citation": "Dymarsky et al. 2015, On scale and conformal invariance in four dimensions",
+      "id": "doi:10.1007/JHEP10(2015)171"
+    }
+  ]
 }

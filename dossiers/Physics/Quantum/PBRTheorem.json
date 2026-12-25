@@ -120,5 +120,15 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Prove the noise-robust bound, Eq. (7).",
-  "history": "Pusey, Barrett and Rudolph published the theorem in 2012. It sharpened a debate that goes back to Einstein."
+  "history": "Pusey, Barrett and Rudolph published the theorem in 2012. It sharpened a debate that goes back to Einstein.",
+  "further_reading": [
+    {
+      "citation": "Harrigan & Spekkens 2010, Einstein, incompleteness, and the epistemic view of quantum states",
+      "id": "doi:10.1007/s10701-009-9347-0"
+    },
+    {
+      "citation": "Leifer 2014, Is the quantum state real?",
+      "id": "doi:10.12743/quanta.v3i1.22"
+    }
+  ]
 }

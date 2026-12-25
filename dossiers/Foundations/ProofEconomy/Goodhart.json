@@ -122,5 +122,15 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Add noise to the score.",
-  "history": "Charles Goodhart made the remark about monetary policy in 1975. Marilyn Strathern gave it the famous short form in 1997."
+  "history": "Charles Goodhart made the remark about monetary policy in 1975. Marilyn Strathern gave it the famous short form in 1997.",
+  "further_reading": [
+    {
+      "citation": "Manheim & Garrabrant 2018, Categorizing variants of Goodhart's law",
+      "id": "arxiv:1803.04585"
+    },
+    {
+      "citation": "Skalse, Howe, Krasheninnikov & Krueger 2022, Defining and characterizing reward hacking",
+      "id": "arxiv:2209.13085"
+    }
+  ]
 }

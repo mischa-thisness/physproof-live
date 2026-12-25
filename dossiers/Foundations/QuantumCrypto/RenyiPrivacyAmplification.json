@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "09bcf551a7872a4107886d270daf475b6e497b41b494006ee7aa997d6b6977df",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+    "empirical_links_sha256": "061dfed7f5fe10efa0a251dd53f4c8f42c5b024d5b9e068827617949e3661fba"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -136,5 +136,15 @@
     ]
   },
   "open_next_step": "Connect the bound to error rates measured in a protocol.",
-  "history": "Renner proved in 2005 that hashing works against quantum memories. Dupuis found this version without smoothing in 2021; it was published in 2023."
+  "history": "Renner proved in 2005 that hashing works against quantum memories. Dupuis found this version without smoothing in 2021; it was published in 2023.",
+  "further_reading": [
+    {
+      "citation": "Dupuis 2021, Privacy amplification and decoupling without smoothing",
+      "id": "arxiv:2105.05342"
+    },
+    {
+      "citation": "Renner 2005, Security of quantum key distribution",
+      "id": "arxiv:quant-ph/0512258"
+    }
+  ]
 }

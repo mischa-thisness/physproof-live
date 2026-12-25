@@ -27,7 +27,8 @@
     "bib_keys": [
       "NelsonKosterlitz1977",
       "BishopReppy1978",
-      "Mathlib4"
+      "Mathlib4",
+      "BishopReppy1978LT15"
     ],
     "lineage": {
       "origin": {
@@ -66,7 +67,25 @@
       }
     ],
     "corpus_validation_links": [],
-    "benchmarks": [],
+    "benchmarks": [
+      {
+        "experiment": "Superfluid helium films",
+        "bib_key": "BishopReppy1978LT15",
+        "citation_key": "doi:10.1051/jphyscol:19786151",
+        "year": 1978,
+        "method_apparatus": "A film of helium on a rolled plastic sheet that twists back and forth.",
+        "measured_value": "3.50e-9 g/(cm^2 K)",
+        "error_budget": {
+          "stat_1sigma": "0.455e-9 g/(cm^2 K)",
+          "sys_1sigma": "combined",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "0.02 errors from the predicted 3.49e-9",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
     "regime_and_breakdown": {
       "validity_envelope": "Thin superfluid films and flat magnets with a freely turning direction.",
       "where_idealization_breaks": [
@@ -144,5 +163,11 @@
     "featured_decls": []
   },
   "open_next_step": "Derive the flow equations from a lattice model.",
-  "history": "Kosterlitz and Thouless explained the transition in 1973 and shared the 2016 Nobel Prize. Nelson and Kosterlitz predicted the universal step in 1977, and Bishop and Reppy measured it in 1978."
+  "history": "Kosterlitz and Thouless explained the transition in 1973 and shared the 2016 Nobel Prize. Nelson and Kosterlitz predicted the universal step in 1977, and Bishop and Reppy measured it in 1978.",
+  "further_reading": [
+    {
+      "citation": "Kosterlitz & Thouless 1973, Ordering, metastability and phase transitions in two-dimensional systems",
+      "id": "doi:10.1088/0022-3719/6/7/010"
+    }
+  ]
 }

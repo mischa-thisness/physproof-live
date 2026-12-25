@@ -122,5 +122,19 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Allow continuous parameters.",
-  "history": "Jorma Rissanen proposed the principle of minimum description length in 1978. Hinton and van Camp linked it to neural networks in 1993."
+  "history": "Jorma Rissanen proposed the principle of minimum description length in 1978. Hinton and van Camp linked it to neural networks in 1993.",
+  "further_reading": [
+    {
+      "citation": "Rissanen 1978, Modeling by shortest data description",
+      "id": "doi:10.1016/0005-1098(78)90005-5"
+    },
+    {
+      "citation": "Kingma & Welling 2013, Auto-encoding variational Bayes",
+      "id": "arxiv:1312.6114"
+    },
+    {
+      "citation": "Shaw, Cohan, Eisenstein & Toutanova 2025, Bridging Kolmogorov complexity and deep learning",
+      "id": "arxiv:2509.22445"
+    }
+  ]
 }

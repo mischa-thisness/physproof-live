@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "631db7a9545400c80ce9bdc8b7d0839ff10bb8bd1fcaac7eb902ec1e591f3556",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+    "empirical_links_sha256": "4168aa2df2056e49b51ea2b30380c74bee34f2e1de9693d6a2f8562f29db5938"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -118,5 +118,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Allow a small information leak.",
-  "history": "Shannon proved in 1949 that perfect secrecy needs a key as long as the message."
+  "history": "Shannon proved in 1949 that perfect secrecy needs a key as long as the message.",
+  "further_reading": [
+    {
+      "citation": "Wegman & Carter 1981, New hash functions and their use in authentication and set equality",
+      "id": "doi:10.1016/0022-0000(81)90033-7"
+    }
+  ]
 }

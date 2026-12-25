@@ -119,5 +119,15 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Prove Kitaev-Preskill topological entanglement entropy cancellation I_3 = -gamma.",
-  "history": "Hastings proved an area law for chains with an energy gap in 2007. The bound for circuits is simpler and goes back to work by Bravyi and others."
+  "history": "Hastings proved an area law for chains with an energy gap in 2007. The bound for circuits is simpler and goes back to work by Bravyi and others.",
+  "further_reading": [
+    {
+      "citation": "Bravyi 2007, Upper bounds on entangling rates of bipartite Hamiltonians",
+      "id": "doi:10.1103/PhysRevA.76.052319"
+    },
+    {
+      "citation": "Kitaev & Preskill 2006, Topological entanglement entropy",
+      "id": "doi:10.1103/PhysRevLett.96.110404"
+    }
+  ]
 }

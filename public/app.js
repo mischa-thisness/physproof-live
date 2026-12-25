@@ -21,8 +21,8 @@ const SCOPE_SHORT = { whole: 'WHOLE', more_general: 'MORE+', clauses: 'CLAUSE', 
 function scopeGradeClass(grade) {
   if (grade === 'whole' || grade === 'more_general') return 'c-pure';
   if (grade === 'clauses' || grade === 'special_case') return 'c-pillar';
-  if (grade) return 'c-sorry';
-  return '';
+  if (grade === 'refutes') return 'c-ax';
+  return grade ? 'c-sorry' : '';
 }
 
 const AG_EX = { 'vendor/EllipticPdes': 'elliptic', QuantumInfo: 'quantum', CategoryTheory: 'category', 'vendor/openai-math': 'openai', 'vendor/openai-pi-exponent': 'pi' };
@@ -136,97 +136,40 @@ const compactMq = window.matchMedia('(max-width: 767px)');
 const isCompactViewport = () => compactMq.matches;
 const isPageVisible = () => document.visibilityState === 'visible';
 
-let latestBuild = null;
-let latestLeanOsBuild = null;
-const buildSnapshotsByRunId = new Map();
-const recentMainTraceEvents = [];
-const recentSocTraceEvents = [];
-let mainSessionActive = false;
-let liveRoomsActiveCount = 0;
-let bakedLiveSessions = null;
-let setAgentsOpenRef = () => {}, closePopsRef = () => {}, exhP = null, exhC = null;
+let latestBuild = null, latestLeanOsBuild = null, mainSessionActive = false, liveRoomsActiveCount = 0, bakedLiveSessions = null;
+const buildSnapshotsByRunId = new Map(), recentMainTraceEvents = [], recentSocTraceEvents = [];
+let setAgentsOpenRef = () => {}, closePopsRef = () => {}, exhP = null, exhC = null, pilP = null, pilC = null;
 function openExhibits(s = '', tog = false) {
   closePopsRef('exh');
   if (tog && exhC?.isOpen()) { exhC.close(true); return; }
   (exhP ||= import(assetUrl('/exhibits_ui.js')).then((m) => (exhC = m.createExhibitsPop({ pop: el('exhibits-pop'), btn: el('exhibits-toggle'), assetUrl, openLeanViewer, ensureKernelDrawer, switchView })))).then((c) => c?.open(s));
 }
+function openPillars(tog = false) {
+  closePopsRef('pil');
+  if (tog && pilC?.isOpen()) { pilC.close(true); return; }
+  (pilP ||= import(`./pillars_popover.js${new URL(import.meta.url).search}`).then((m) => (pilC = m.createPillarsPop({
+    pop: el('pillars-pop'), btn: el('hud-cell-pillars'), assetUrl, ensureTagsManifestLoaded, ensureProofsManifestLoaded,
+    filterIndexByModuleSet, applyAuditPreset, ensureKernelDrawer, getMeta: () => meta,
+  })))).then((c) => c?.open());
+}
 
-let wasmInstance = null;
-let wasmMemory = null;
-let queryView = null;
-let outU32 = null;
-let activeIds = new Uint32Array(8192);
-let rows = [];
-let pathToRowId = new Map();
-let meta = null;
-
-let activeCount = 0;
-let activeCursor = 0;
-let areaFilter = -1;
-let reqFlags = 0;
-let forbidFlags = 0;
-let scopeFilter = -1;
-let liveOnlyFilter = false;
-let colPreset = 'core'; // effective preset: 'wide' | 'core' | 'audit' | 'live'
-let userColOverride = null; // manual override: null | 'wide' | 'core' | 'audit' | 'live'
-let wideAuto = false;
+let wasmInstance = null, wasmMemory = null, queryView = null, outU32 = null, activeIds = new Uint32Array(8192), rows = [], pathToRowId = new Map(), meta = null;
+let activeCount = 0, activeCursor = 0, areaFilter = -1, reqFlags = 0, forbidFlags = 0, scopeFilter = -1, liveOnlyFilter = false;
+let colPreset = 'core', userColOverride = null, wideAuto = false, liveQueryOnly = false;
 let autoLiveCols = true;
-let liveQueryOnly = false;
-let toolbarMod = null, toolbarCtl = null, toolbarP = null;
-const selectedVendors = new Set(CORE_VENDOR_KEYS);
-let soloVendorKey = '';
-let vendorOnlyMode = false;
-const WIDE_INDEX_MIN_PX = 1480;
-let searchLatencyHist = [];
-let coldBootMsLast = 0, wasmComputeMsLast = 0;
 let sortMode = 13;
-let sortDir = 0; // 0 = default (desc / A-Z), 1 = reversed (asc / Z-A)
-let openDossierId = -1;
-let lastSpacerCount = -1;
-let lastKnownScrollTop = 0;
-let engineVizScheduled = false;
-let rowHeight = 28;
-let scrollScheduled = false;
-let currentMode = 'index'; // 'index' | 'graph' | 'telemetry' | 'riscv' | 'soc' | 'journal'
-let graphController = null;
-let graphMountPromise = null;
-let riscvController = null;
-let riscvMountPromise = null;
-let socController = null;
-let socMountPromise = null;
-let journalController = null;
-let journalMountPromise = null;
-let customModuleSet = null; // { label: string, paths: Set<string> } | null
-let controlController = null;
-let controlLoading = false;
-let labController = null;
-let labLoading = false;
-let pendingLabTab = null;
-let engineController = null;
-let engineLoading = false;
-let kernelVerifier = null;
-let dossierUi = null;
-let dossierUiPromise = null;
-let liveUi = null;
-let liveUiPromise = null;
-let telemetryUi = null;
-let telemetryUiPromise = null;
-let leanViewer = null;
-let leanViewerP = null;
-let proofMap = new Map();
-let tagsByModPath = new Map();
-let scopesByModPath = new Map();
-let dossiersByModPath = new Map();
-let bibByKey = new Map();
-let formalizationMeta = null;
-let tagsManifestPromise = null;
-const colabByMod = new Map();
-const builtWallByMod = new Map();
-const liveTracesByMod = new Map();
-const liveActiveByMod = new Map();
-let virtualRows = [];
-let vendorIdx = null, vendorOn = false, vendorLoadP = null;
-const VENDOR_AREA_BASE = 1000;
+let toolbarMod = null, toolbarCtl = null, toolbarP = null, soloVendorKey = '', vendorOnlyMode = false;
+const selectedVendors = new Set(CORE_VENDOR_KEYS), WIDE_INDEX_MIN_PX = 1480;
+let searchLatencyHist = [], coldBootMsLast = 0, wasmComputeMsLast = 0, sortDir = 0, openDossierId = -1;
+let lastSpacerCount = -1, lastKnownScrollTop = 0, engineVizScheduled = false, rowHeight = 28, scrollScheduled = false, currentMode = 'index';
+let graphController = null, graphMountPromise = null, riscvController = null, riscvMountPromise = null, socController = null, socMountPromise = null;
+let journalController = null, journalMountPromise = null, customModuleSet = null, controlController = null, controlLoading = false;
+let labController = null, labLoading = false, pendingLabTab = null, engineController = null, engineLoading = false;
+let kernelVerifier = null, dossierUi = null, dossierUiPromise = null, liveUi = null, liveUiPromise = null;
+let telemetryUi = null, telemetryUiPromise = null, leanViewer = null, leanViewerP = null;
+let proofMap = new Map(), tagsByModPath = new Map(), scopesByModPath = new Map(), dossiersByModPath = new Map(), bibByKey = new Map();
+let formalizationMeta = null, tagsManifestPromise = null, virtualRows = [], vendorIdx = null, vendorOn = false, vendorLoadP = null;
+const colabByMod = new Map(), builtWallByMod = new Map(), liveTracesByMod = new Map(), liveActiveByMod = new Map(), VENDOR_AREA_BASE = 1000;
 const rowAt = (id) => {
   if (id < rows.length) return rows[id];
   const vn = vendorIdx ? vendorIdx.count : 0;
@@ -415,95 +358,53 @@ function ensureSocManifestLoaded() {
   }));
 }
 
-function ensureChronicleLoaded() {
-  return (chronicleManifestPromise ||= fetchJsonFb('/chronicle.json').then((d) => {
-    if (!d) chronicleManifestPromise = null;
-    return d;
-  }));
-}
-
-function ensureHistoryLoaded() {
-  return (historyManifestPromise ||= fetchJsonFb('/history.json').then((d) => {
-    if (!d) historyManifestPromise = null;
-    return d;
-  }));
-}
+const ensureChronicleLoaded = () => (chronicleManifestPromise ||= fetchJsonFb('/chronicle.json').then((d) => (d || ((chronicleManifestPromise = null), d))));
+const ensureHistoryLoaded = () => (historyManifestPromise ||= fetchJsonFb('/history.json').then((d) => (d || ((historyManifestPromise = null), d))));
 
 function setCustomModuleFilter(paths, label) {
   if (Array.isArray(paths) && paths.length > 0) {
     customModuleSet = { label: String(label || 'Cell Filter'), paths: new Set(paths) };
     if (indexCellLblEl) indexCellLblEl.textContent = `${customModuleSet.label} (${customModuleSet.paths.size})`;
     if (indexCellPillEl) indexCellPillEl.hidden = false;
-  } else {
-    customModuleSet = null;
-    if (indexCellPillEl) indexCellPillEl.hidden = true;
-  }
+  } else { customModuleSet = null; if (indexCellPillEl) indexCellPillEl.hidden = true; }
 }
 
 function openModuleDossierByPath(modPath) {
   if (!modPath) return;
   switchView('index');
   const id = pathToRowId.get(modPath);
-  if (id != null && id >= 0) {
-    openModuleDossier(id);
-  } else {
-    setCustomModuleFilter(null);
-    qInput.value = modPath;
-    runSearch(true);
-  }
+  if (id != null && id >= 0) openModuleDossier(id);
+  else { setCustomModuleFilter(null); qInput.value = modPath; runSearch(true); }
 }
 
 function filterIndexByModuleSet(paths, label) {
-  reqFlags = 0;
-  forbidFlags = 0;
-  scopeFilter = -1;
-  liveOnlyFilter = false;
-  areaFilter = -1;
-  areaSelect.value = '-1';
-  qInput.value = '';
-  setCustomModuleFilter(paths, label);
-  switchView('index');
-  syncFilterUi();
-  syncLiveConnections();
-  runSearch(true);
+  reqFlags = forbidFlags = 0; scopeFilter = areaFilter = -1; liveOnlyFilter = false;
+  areaSelect.value = '-1'; qInput.value = ''; setCustomModuleFilter(paths, label);
+  switchView('index'); syncFilterUi(); syncLiveConnections(); runSearch(true);
 }
 
 async function openGraphDelta(milestoneId, chronicleDoc = null) {
-  switchView('graph');
-  await ensureGraphMounted();
+  switchView('graph'); await ensureGraphMounted();
   const doc = chronicleDoc || (await ensureChronicleLoaded());
-  if (currentMode === 'graph' && graphController?.setDeltaMilestone && doc) {
-    graphController.setDeltaMilestone(milestoneId, doc);
-  }
+  if (currentMode === 'graph' && graphController?.setDeltaMilestone && doc) graphController.setDeltaMilestone(milestoneId, doc);
 }
 
 async function isolateGraphModuleSet(paths, label) {
-  switchView('graph');
-  await ensureGraphMounted();
-  if (currentMode === 'graph' && graphController?.isolateModuleSet && Array.isArray(paths) && paths.length) {
-    graphController.isolateModuleSet(paths, label);
-  }
+  switchView('graph'); await ensureGraphMounted();
+  if (currentMode === 'graph' && graphController?.isolateModuleSet && Array.isArray(paths) && paths.length) graphController.isolateModuleSet(paths, label);
 }
 
 async function openJournalFocus(opts = {}) {
-  switchView('journal');
-  await ensureJournalMounted();
+  switchView('journal'); await ensureJournalMounted();
   if (currentMode !== 'journal' || !journalController) return;
-  if (opts.sectionId) {
-    journalController.focusSection(opts.sectionId);
-  } else if (opts.latestMilestone) {
-    journalController.focusMilestone();
-  } else if (opts.milestoneId) {
-    journalController.focusMilestone(opts.milestoneId);
-  }
+  if (opts.sectionId) journalController.focusSection(opts.sectionId);
+  else if (opts.latestMilestone) journalController.focusMilestone();
+  else if (opts.milestoneId) journalController.focusMilestone(opts.milestoneId);
 }
 
 async function flyToGraphModule(modPath) {
-  switchView('graph');
-  await ensureGraphMounted();
-  if (currentMode === 'graph' && graphController?.flyToModule) {
-    graphController.flyToModule(modPath, { select: true, targetZoom: 2.5 });
-  }
+  switchView('graph'); await ensureGraphMounted();
+  if (currentMode === 'graph' && graphController?.flyToModule) graphController.flyToModule(modPath, { select: true, targetZoom: 2.5 });
 }
 
 async function openLeanViewer(modPath, opts = {}) {
@@ -523,11 +424,8 @@ async function openLeanViewer(modPath, opts = {}) {
 }
 
 async function openSiliconView(blockId = null, targetView = 'block', targetLens = null) {
-  switchView('soc');
-  await ensureSocMounted();
-  if (currentMode === 'soc' && socController?.focusBlock && blockId) {
-    socController.focusBlock(blockId, targetView, targetLens);
-  }
+  switchView('soc'); await ensureSocMounted();
+  if (currentMode === 'soc' && socController?.focusBlock && blockId) socController.focusBlock(blockId, targetView, targetLens);
 }
 
 const pool = [];
@@ -1396,69 +1294,37 @@ function stampFreshBatch(freshMap, evList, keyFn, isInitial = false) {
   }
 }
 
-let indexLiveTimer = null;
-let indexLiveDirty = false;
-let indexLiveNeedsSearch = false;
-let indexLiveNeedsPulse = false;
+let indexLiveTimer = null, indexLiveDirty = false, indexLiveNeedsSearch = false, indexLiveNeedsPulse = false;
 
 function flushIndexLiveRefresh() {
   if (!indexLiveDirty || !isPageVisible()) return;
-  const needsSearch = indexLiveNeedsSearch;
-  const needsPulse = indexLiveNeedsPulse;
-  indexLiveDirty = false;
-  indexLiveNeedsSearch = false;
-  indexLiveNeedsPulse = false;
-  if (needsPulse) syncIndexLivePresetChrome();
-  if (currentMode === 'index' && rows.length) {
-    if (needsSearch) runSearch(false);
-    else renderPool(true);
-  }
+  const ns = indexLiveNeedsSearch, np = indexLiveNeedsPulse;
+  indexLiveDirty = indexLiveNeedsSearch = indexLiveNeedsPulse = false;
+  if (np) syncIndexLivePresetChrome();
+  if (currentMode === 'index' && rows.length) ns ? runSearch(false) : renderPool(true);
 }
 
 function scheduleIndexLiveRefresh(needsSearch = false, pulse = false) {
   indexLiveDirty = true;
   if (needsSearch) indexLiveNeedsSearch = true;
   if (pulse) indexLiveNeedsPulse = true;
-  if (!isPageVisible()) return;
-  if (indexLiveTimer) return;
-  indexLiveTimer = setTimeout(() => {
-    indexLiveTimer = null;
-    requestAnimationFrame(flushIndexLiveRefresh);
-  }, 140);
+  if (!isPageVisible() || indexLiveTimer) return;
+  indexLiveTimer = setTimeout(() => { indexLiveTimer = null; requestAnimationFrame(flushIndexLiveRefresh); }, 140);
 }
 
 function syncLiveButtonChrome() {
-  const buildHot =
-    effectiveRunStatus(latestBuild) === 'running' ||
-    effectiveRunStatus(latestLeanOsBuild) === 'running';
-  const hot = liveRoomsActiveCount > 0 || mainSessionActive || buildHot;
-  if (liveToggleBtn) {
-    liveToggleBtn.classList.toggle('is-live-hot', hot);
-    liveToggleBtn.dataset.liveState = hot ? 'live' : 'standby';
-  }
+  const hot = liveRoomsActiveCount > 0 || mainSessionActive || effectiveRunStatus(latestBuild) === 'running' || effectiveRunStatus(latestLeanOsBuild) === 'running';
+  if (liveToggleBtn) { liveToggleBtn.classList.toggle('is-live-hot', hot); liveToggleBtn.dataset.liveState = hot ? 'live' : 'standby'; }
   const dot = el('live-dot');
   if (dot) dot.className = hot ? 'dot streaming' : 'dot';
 }
-
-function syncIndexLivePresetChrome() {
-  syncLiveButtonChrome();
-}
-
-function isSessionFresh(s) {
-  if (!s?.active) return false;
-  const last = Number(s.updated_at || s.started_at || 0);
-  return !(last > 0 && Date.now() - last > BUILD_STALE_MS);
-}
+const syncIndexLivePresetChrome = () => syncLiveButtonChrome();
+function isSessionFresh(s) { if (!s?.active) return false; const last = Number(s.updated_at || s.started_at || 0); return !(last > 0 && Date.now() - last > BUILD_STALE_MS); }
 
 function applyBakedLiveHeader(mainSession, leanOsSession, socSession) {
   bakedLiveSessions = { main: mainSession || null, leanOs: leanOsSession || null, soc: socSession || null };
-  if (liveUi) {
-    liveUi.updateLiveHeader(mainSession, leanOsSession, socSession);
-    return;
-  }
-  const mainOn = isSessionFresh(mainSession);
-  const loOn = isSessionFresh(leanOsSession);
-  const socOn = isSessionFresh(socSession);
+  if (liveUi) { liveUi.updateLiveHeader(mainSession, leanOsSession, socSession); return; }
+  const mainOn = isSessionFresh(mainSession), loOn = isSessionFresh(leanOsSession), socOn = isSessionFresh(socSession);
   mainSessionActive = mainOn;
   const activeCnt = (mainOn ? 1 : 0) + (loOn ? 1 : 0) + (socOn ? 1 : 0);
   liveRoomsActiveCount = activeCnt;
@@ -1651,11 +1517,15 @@ async function ensureKernelDrawer(openState, autoProof = null) {
   if (!mf) return;
   setProofMap(mf.proofs);
   if (req !== kernelReqSeq || kernelDrawerEl.hidden) return;
-  if (autoProof) {
-    const target = typeof autoProof === 'string'
-      ? (mf.proofs || []).find((p) => p.key === autoProof || p.decl === autoProof)
-      : autoProof;
-    if (target) kernelVerifier.verifyProof(target);
+  if (autoProof?.filterKeys) kernelVerifier.setKeyFilter?.(autoProof.filterKeys, autoProof.label);
+  else {
+    kernelVerifier.setKeyFilter?.(null);
+    if (autoProof) {
+      const target = typeof autoProof === 'string'
+        ? (mf.proofs || []).find((p) => p.key === autoProof || p.decl === autoProof)
+        : autoProof;
+      if (target) kernelVerifier.verifyProof(target);
+    }
   }
 }
 
@@ -1963,7 +1833,7 @@ function wireEvents() {
   const setShortcutsOpen = (o, rf = false) => setPop(shortcutsPop, shortcutsBtn, o, rf);
   const setStackOpen = (o, rf = false) => setPop(stackPop, stackToggleBtn, o, rf);
   const setAgentsOpen = (o, rf = false) => { setPop(agentsPop, agentsToggleBtn, o, rf); if (o) ensureTelemetryUiLoaded().then((ui) => ui?.hydrateAgentsPop()); };
-  const closePops = (keep) => { if (keep !== 'prov') setProvOpen(false); if (keep !== 'short') setShortcutsOpen(false); if (keep !== 'stack') setStackOpen(false); if (keep !== 'ag') setAgentsOpen(false); if (keep !== 'exh') exhC?.close(); };
+  const closePops = (keep) => { if (keep !== 'prov') setProvOpen(false); if (keep !== 'short') setShortcutsOpen(false); if (keep !== 'stack') setStackOpen(false); if (keep !== 'ag') setAgentsOpen(false); if (keep !== 'exh') exhC?.close(); if (keep !== 'pil') pilC?.close(); };
   setAgentsOpenRef = setAgentsOpen; closePopsRef = closePops;
   onClick(el('exhibits-toggle'), (e) => { e.stopPropagation(); openExhibits('', true); });
   onClick(el('prov-open-exhibits'), () => { setProvOpen(false); openExhibits(''); });
@@ -2085,7 +1955,7 @@ function wireEvents() {
   onClick(el('hud-cell-sorry'), () => applyAuditPreset('top-sorry'));
   onClick(el('hud-cell-axioms'), toggleHudFlag(FLAG_AXIOM));
   onClick(el('hud-cell-decls'), () => { sortMode = sortMode === 8 ? 1 : 8; sortDir = 0; if (sortSelect) sortSelect.value = String(sortMode); syncFilterUi(); runSearch(true); });
-  onClick(el('hud-cell-pillars'), () => applyAuditPreset('pillars'));
+  onClick(el('hud-cell-pillars'), (e) => { e.stopPropagation(); openPillars(true); });
   onClick(el('hud-cell-engine'), () => el('tel-wasm-diag')?.scrollIntoView({ behavior: 'smooth', block: 'center' }));
 
   for (const [b, v, cl] of [[tabIndexBtn, 'index', false], [tabGraphBtn, 'graph', true], [tabTelBtn, 'telemetry', true], [tabRiscvBtn, 'riscv', true], [tabSocBtn, 'soc', true], [tabJournalBtn, 'journal', true], [tabControlBtn, 'control', true], [tabLabBtn, 'lab', true], [tabEngineBtn, 'engine', true]]) onClick(b, () => openTabView(v, cl));
@@ -2140,6 +2010,7 @@ function wireEvents() {
       else if (agentsPop && !agentsPop.hidden) setAgentsOpen(false, true);
       else if (stackPop && !stackPop.hidden) setStackOpen(false, true);
       else if (exhC?.isOpen()) exhC.close(true);
+      else if (pilC?.isOpen()) pilC.close(true);
       else if (shortcutsPop && !shortcutsPop.hidden) setShortcutsOpen(false, true);
       else if (moreFiltersPop && !moreFiltersPop.hidden) { moreFiltersPop.hidden = true; moreFiltersBtn?.setAttribute('aria-expanded', 'false'); moreFiltersBtn?.focus?.(); }
       else if (frameManager?.isMaximized()) frameManager.exitMaximize();

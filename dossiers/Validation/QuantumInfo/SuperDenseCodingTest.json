@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Validation.QuantumInfo.SuperDenseCodingTest",
   "fingerprints": {
-    "decl_sig_sha256": "e0c4103d022b5a5dbc4206e009e69bc0ba4c67f4e7455eed4fc47062db17198d",
+    "decl_sig_sha256": "854f0c041825511efa9d8d8e76571fab64ccdbaf766320046b36938414b01cc0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "8531803b23613acc7fc3f620bf534190d5f15e83f13827f7b3b4f251277d6d9b"
+    "empirical_links_sha256": "f7efc9cfc0809c2d0cbdd4841fb63cb3092df54ff9794f4494ab6d261ebd1f66"
   },
   "coverage_tier": "kernel_only",
   "provenance": {

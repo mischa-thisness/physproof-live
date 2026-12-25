@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "5be8aec44a07de35c166c1be3b0292d1d17b1c9e8e5877ac6ac37f6a1e4e1012",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -17,7 +17,7 @@
     "proof_engine": "Compares the measure with ordinary volume through the bound 1 / (2m)."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "none",
+    "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
@@ -117,5 +117,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Extend the construction to massless particles.",
-  "history": "Wigner classified particles by mass and spin in 1939, and this is his space for spin 0."
+  "history": "Wigner classified particles by mass and spin in 1939, and this is his space for spin 0.",
+  "further_reading": [
+    {
+      "citation": "Wigner 1939, On unitary representations of the inhomogeneous Lorentz group",
+      "id": "doi:10.2307/1968551"
+    }
+  ]
 }

@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "757a320c2c5b089e590a4059c7f10252cb7a08111c1c629fa650536853f867ea",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+    "empirical_links_sha256": "216fb3e814dadc7a672481d7ecc1b8eb571a60801d182d023d0b4cc4eb3d9684"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -17,7 +17,7 @@
     "proof_engine": "Products of cosine ridge functions are sums of such functions, so they span an algebra."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "none",
+    "headline_scope_grade": "clauses",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
@@ -136,5 +136,11 @@
     ]
   },
   "open_next_step": "Bound the number of neurons for Lipschitz functions.",
-  "history": "Cybenko and Hornik proved such theorems around 1989 to 1991. Leshno and co-authors showed in 1993 that any non-polynomial neuron will do."
+  "history": "Cybenko and Hornik proved such theorems around 1989 to 1991. Leshno and co-authors showed in 1993 that any non-polynomial neuron will do.",
+  "further_reading": [
+    {
+      "citation": "Leshno, Lin, Pinkus & Schocken 1993, Multilayer feedforward networks with a nonpolynomial activation function can approximate any function",
+      "id": "doi:10.1016/S0893-6080(05)80131-5"
+    }
+  ]
 }

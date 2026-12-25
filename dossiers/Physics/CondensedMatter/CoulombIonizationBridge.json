@@ -128,5 +128,15 @@
   },
   "open_next_step": "Connect neutral_atom_ionization_deficit_limit with neutral_atom_outer_radii_asymptotic in a unified Thomas-Fermi boundary-layer bridge relating outer electron density.",
   "history": "Lieb and Simon made Thomas-Fermi theory rigorous in 1977. Solovej proved the related ionization conjecture in Hartree-Fock theory in 2003.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Solovej 2003, The ionization conjecture in Hartree-Fock theory",
+      "id": "doi:10.4007/annals.2003.158.509"
+    },
+    {
+      "citation": "Lieb & Simon 1977, The Thomas-Fermi theory of atoms, molecules and solids",
+      "id": "doi:10.1016/0001-8708(77)90108-6"
+    }
+  ]
 }

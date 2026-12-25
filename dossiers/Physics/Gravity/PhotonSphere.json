@@ -116,5 +116,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Derive the barrier from the curved spacetime.",
-  "history": "David Hilbert found the circular light orbit in 1917. Synge described the shadow in 1966, and the Event Horizon Telescope took the first picture in 2019."
+  "history": "David Hilbert found the circular light orbit in 1917. Synge described the shadow in 1966, and the Event Horizon Telescope took the first picture in 2019.",
+  "further_reading": [
+    {
+      "citation": "Synge 1966, The escape of photons from gravitationally intense stars",
+      "id": "doi:10.1093/mnras/131.3.463"
+    }
+  ]
 }

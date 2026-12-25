@@ -119,5 +119,15 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Treat hypotheses that do not commute.",
-  "history": "Jaynes connected statistical mechanics and inference in 1957. Rissanen introduced description length in 1978."
+  "history": "Jaynes connected statistical mechanics and inference in 1957. Rissanen introduced description length in 1978.",
+  "further_reading": [
+    {
+      "citation": "Rissanen 1978, Modeling by shortest data description",
+      "id": "doi:10.1016/0005-1098(78)90005-5"
+    },
+    {
+      "citation": "Jaynes 1957, Information theory and statistical mechanics",
+      "id": "doi:10.1103/PhysRev.106.620"
+    }
+  ]
 }

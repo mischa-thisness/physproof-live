@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "f50a36c781847d944829ca98aa59916bb4dc9ecf464b0bcc8f9a7ea7cbc96e06",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+    "empirical_links_sha256": "5d9743625eaad5b0ae21cb93cb6d8b0bc85c51a9dc4d39e704c8b9f286b32ecc"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -17,7 +17,7 @@
     "proof_engine": "Integrates Cauchy's formula over a product of circles."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "none",
+    "headline_scope_grade": "clauses",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
@@ -121,5 +121,15 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Extend the result to other free fields.",
-  "history": "Reeh and Schlieder published the theorem in 1961."
+  "history": "Reeh and Schlieder published the theorem in 1961.",
+  "further_reading": [
+    {
+      "citation": "Witten 2018, Notes on some entanglement properties of quantum field theory",
+      "id": "doi:10.1103/RevModPhys.90.045003"
+    },
+    {
+      "citation": "Hartogs 1906, Zur Theorie der analytischen Funktionen mehrerer unabhängiger Veränderlichen",
+      "id": "doi:10.1007/BF01448415"
+    }
+  ]
 }

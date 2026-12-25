@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "a9cc8d30024af04eae4a825149fca3ff5393257f96f9819a273c349e286f9333",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+    "empirical_links_sha256": "09c472ee54395c72580ec4e65b773ae95b6f25b6e72ce64f1808cc55553ceebd"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -17,7 +17,7 @@
     "proof_engine": "Counts sign changes of determinants, as in Sturm's method."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "none",
+    "headline_scope_grade": "refutes",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
@@ -137,5 +137,11 @@
     ]
   },
   "open_next_step": "Bring the matrix to tridiagonal form first, where the recipe is safe.",
-  "history": "Sturm counted roots by sign changes in 1829. Givens turned this into a method for matrices in 1954."
+  "history": "Sturm counted roots by sign changes in 1829. Givens turned this into a method for matrices in 1954.",
+  "further_reading": [
+    {
+      "citation": "Golub & van der Vorst 2000, Eigenvalue computation in the 20th century",
+      "id": "doi:10.1016/S0377-0427(00)00413-1"
+    }
+  ]
 }

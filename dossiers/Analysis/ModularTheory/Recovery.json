@@ -124,5 +124,11 @@
   "explorer_hooks": null,
   "open_next_step": "Relate the condition to the type of the algebra.",
   "history": "Takesaki worked out modular theory in 1970, building on Tomita. The recovery theorem comes from OpenAI's 2026 release.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Connes & Rovelli 1994, Von Neumann algebra automorphisms and time-thermodynamics relation",
+      "id": "doi:10.1088/0264-9381/11/12/007"
+    }
+  ]
 }

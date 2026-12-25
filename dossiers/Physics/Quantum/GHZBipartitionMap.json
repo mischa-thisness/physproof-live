@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Constructs computational-basis bipartition isometries on n-qubit.",
-    "formal_envelope": "Covers Finset qubit cuts, tensor-product linear isometries.",
-    "proof_engine": "Combines assignmentSplit bijections, basis."
+    "plain_thesis": "However you cut a GHZ state in two, it stays one half all zeros and one half all ones, so a state without entanglement across some cut matches it at most half way.",
+    "formal_envelope": "Any number of qubits and every way of dividing them into two groups that are not empty.",
+    "proof_engine": "An explicit map sends each qubit to its side, and the state becomes two perpendicular branches."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -23,40 +23,41 @@
     "adversarial_guards": [
       "PhysProof.GHZBipartitionMap.three_qubit_not_product"
     ],
-    "audit_notes": "Pure-kernel E3-bridged multipartite module with zero."
+    "audit_notes": "Kernel-checked with no custom axioms and no gaps."
   },
   "literature": {
     "bib_keys": [
       "Zurek2009",
-      "PhysProof2026"
+      "PhysProof2026",
+      "Chen2019"
     ],
     "lineage": {
       "origin": {
         "bib_key": "Zurek2009",
-        "ref": "Nat. Phys. 5, 181 (200)",
-        "role": "Analyzes GHZ-like pointer-environment branching states."
+        "ref": "Nat. Phys. 5, 181",
+        "role": "States that branch from a system into its environment."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PhysProof Quantum.GHZBipartitionMap",
-        "role": "Constructs cutIsometry S and proves 1/2 biseparable fidelity ceilings across all nontrivial."
+        "ref": "PhysProof",
+        "role": "The map for every cut and the bound 1/2."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Realizes every subset bipartition S of Fin n.",
+    "hypothesis_delta": "The page covers the balanced GHZ state.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Has EuclideanSpace and TensorProduct; lacks.",
-      "physlib_physlean": "No arbitrary-cut n-qubit GHZ biseparable.",
-      "coq_rocq": "Fixed-size GHZ circuits in SQIR.",
-      "isabelle_afp": "Small tensor states exist; no.",
-      "other_lean": "Bypasses nested tensor-associativity pain by."
+      "mathlib4": "Mathlib supplies the general tools, and we know of no matching result there.",
+      "physlib_physlean": "No matching result known to us.",
+      "coq_rocq": "No matching result known to us.",
+      "isabelle_afp": "No matching result known to us.",
+      "other_lean": "No matching result known to us."
     }
   },
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Multi-qubit GHZ/branching state fidelity F.",
+    "observable": "Fidelity of a six-photon state with the GHZ state.",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.GHZBipartitionBridge",
@@ -67,11 +68,29 @@
       }
     ],
     "corpus_validation_links": [],
-    "benchmarks": [],
+    "benchmarks": [
+      {
+        "experiment": "Six-photon model of a shared record, setting A",
+        "bib_key": "Chen2019",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032",
+        "year": 2019,
+        "method_apparatus": "Six photons whose polarizations and paths act as one system and its environment.",
+        "measured_value": "0.859",
+        "error_budget": {
+          "stat_1sigma": "0.002",
+          "sys_1sigma": "combined",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "180 errors above the limit of 1/2",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
     "regime_and_breakdown": {
-      "validity_envelope": "n-qubit registers (n >= 2) tested across mixtures.",
+      "validity_envelope": "Mixtures of states that are each unentangled across some cut.",
       "where_idealization_breaks": [
-        "Collective dephasing scales linearly with n."
+        "Noise that acts on all photons together lowers the fidelity faster for more photons."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -85,18 +104,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Applying cutIsometry splits an n-qubit GHZ state into two orthogonal product branches.",
-    "paper_vs_kernel_trap": "Papers permute tensor factors informally; assignmentSplit builds explicit bijections.",
-    "key_equation_ascii": "cutIsometry_S(GHZ_n) = (|0..0>_S (x) |0..0>_{S^c})",
+    "physical_picture": "A GHZ state is like coins that always land all heads or all tails. Split the coins into any two piles, and each pile still reveals the other one.",
+    "paper_vs_kernel_trap": "If one side of the cut is empty there is nothing to entangle, and the bound fails. The page includes that case as a check.",
+    "key_equation_ascii": "GHZ_n = (|0..0>|0..0> + |1..1>|1..1>)/sqrt(2) at every cut",
     "glossary_anchors": [
       "quantum-darwinism"
-    ]
+    ],
+    "try_it": "Six qubits can be cut in two in 2^5 - 1 = 31 ways. The bound 1/2 holds for all 31, and so for any mixture of states that are each unentangled across some cut."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Nontriviality of both sides of the qubit cut",
       "formal_binder": "[Nonempty α]",
-      "what_breaks_if_dropped": "On an empty cut side, the all-zero and all-one.",
+      "what_breaks_if_dropped": "With an empty side the GHZ state itself counts as unentangled, with fidelity 1.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.GHZBipartitionMap.empty_cut_product_control",
       "witness_module": "PhysProof.Physics.Quantum.GHZBipartitionMap"
@@ -111,28 +131,29 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless state fidelity; 6-fold)",
-    "codata_or_pdg_anchor": "CODATA 2022 h = 6.62607015e-34 J s and c.",
-    "characteristic_lab_scale": "6-photon branching benchmark",
-    "breakdown_scale": "Collective phase noise gamma * n >= ln(2)",
+    "si_dimensions": "1",
+    "codata_or_pdg_anchor": "None, the quantity is a pure number",
+    "characteristic_lab_scale": "Six photons",
+    "breakdown_scale": "Noise that brings the fidelity under 1/2",
     "falsification_protocol": {
-      "observable_inequality": "F(ghz_n, rho_bisep) <= 1/2 over mixtures",
-      "apparatus_class": "6-photon SPDC polarization register",
-      "refuting_outcome": "Biseparable multi-cut state achieving",
+      "observable_inequality": "F <= 1/2 without entanglement of all six",
+      "apparatus_class": "Six photons in a controlled network",
+      "refuting_outcome": "A state without full entanglement above 1/2",
       "executable_check_ref": "PhysProof.ghz_bip_w26_cut_product_headroom_and_setting_a_lower_excess_matches_derived"
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.GHZBipartitionMap.cutIsometry_ghz",
-    "informal_claim": "Proves that cutIsometry S maps the n-qubit ghz state.",
+    "informal_claim": "At every cut the GHZ state is a balanced sum of two perpendicular product branches.",
     "key_tactic_idioms": [
-      "exact",
-      "rw"
+      "split an index set",
+      "two basis vectors"
     ],
-    "anti_goodhart_lesson": "Include empty_cut_product_control alongside.",
+    "anti_goodhart_lesson": "Include the empty cut, where the claim must fail.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Generalize cutIsometry_ghz from equal-weight GHZ."
+  "open_next_step": "Do the same for states with unequal branches.",
+  "history": "Greenberger, Horne and Zeilinger introduced the state in 1989."
 }

@@ -47,10 +47,7 @@ E3_CERTIFICATES: frozenset[str] = frozenset({
 
 # Certificates from the list above whose papers are not in citation_lock.json yet.
 # Remove an entry as soon as its papers are locked.
-E3_AWAITING_CITATION_LOCK: dict[str, str] = {
-    _RAW + "NeutrinoOscillationPoissonCert":
-        "The KamLAND, Daya Bay and T2K papers are not in PhysProof's citation_lock.json.",
-}
+E3_AWAITING_CITATION_LOCK: dict[str, str] = {}
 
 # Entries typed as measurements whose value comes from theory or is assumed.
 THEORY_VALUES: dict[str, str] = {
@@ -73,14 +70,14 @@ THEORY_VALUES: dict[str, str] = {
     "PhysProof.heisenberg_to_sql_ratio_n3": "1/sqrt(3), from theory",
     "PhysProof.heisenberg_to_sql_ratio_n4": "1/2, from theory",
     "PhysProof.mm_ratio_dim2": "computed for causal sets",
-    "PhysProof.mm_ratio_dim4": "computed for causal sets, and wrong: the formula gives 1/20",
-    "PhysProof.mm_ratio_dim5": "computed for causal sets, and wrong: the formula gives about 0.0213",
-    "PhysProof.mm_ratio_dim6": "computed for causal sets, and wrong: the formula gives 1/112",
-    "PhysProof.mm_ratio_dim7": "computed for causal sets, and wrong: the formula gives about 0.0037",
-    "PhysProof.mm_dim_inferred_from_ratio": "computed for causal sets",
     "PhysProof.bbn_deuterium_predicted_yeh2021": "a prediction, not an observation",
     "PhysProof.de_sitter_temperature_log10_eV": "computed from theory",
     "PhysProof.duda_2013_rans_overhead": "a theoretical range for a code, not a measurement",
+    "PhysProof.graphene_rxy_nu2": "h/(2e^2), from theory",
+    "PhysProof.graphene_rxy_nu6": "h/(6e^2), from theory",
+    "PhysProof.graphene_rxy_nu10": "h/(10e^2), from theory",
+    "PhysProof.graphene_berry_phase": "pi, from theory",
+    "PhysProof.bcs_gap_ratio": "3.53, from the 1957 theory paper",
     "PhysProof.biosphere_neuronal_rate_measurement": "an order-of-magnitude estimate",
     **dict.fromkeys((
         "PhysProof.bd_2d_chain_action",
@@ -136,22 +133,6 @@ THEORY_VALUES: dict[str, str] = {
 
 # Entries whose value or source does not hold.
 MISQUOTED_VALUES: dict[str, str] = {
-    "PhysProof.giustina_chsh": "the paper gives no CHSH value; it reports J = 7.27e-6",
-    "PhysProof.giustina2015": "the paper gives no CHSH value; it reports J = 7.27e-6",
-    "PhysProof.shalm_chsh": "the paper gives no CHSH value; it reports p-values",
-    "PhysProof.shalm2015": "the paper gives no CHSH value; it reports p-values",
-    "PhysProof.cummins_nmr_cloning_fidelity": "0.8333 is the ideal 5/6; the paper gives no measured fidelity",
-    "PhysProof.sciarrino_1to3_phase_covariant_cloning": "0.833 is the theoretical optimum; the paper measured 0.76 and 0.80",
-    "PhysProof.eqg_lower_bound_linear": "ten times below the limit that the paper gives",
-    "PhysProof.magic_state_input_fidelity": "the DOI belongs to another paper, and no source was found",
-    "PhysProof.moreva_2014_external_visibility": "the text of the paper does not state this number",
-    "PhysProof.moreva_2014_internal_stationarity_fidelity": "the text of the paper does not state this number",
-    "PhysProof.graphene_rxy_nu2": "equal to the theory value, with an error far too small for 2005",
-    "PhysProof.graphene_rxy_nu6": "equal to the theory value, with an error far too small for 2005",
-    "PhysProof.graphene_rxy_nu10": "equal to the theory value, with an error far too small for 2005",
-    "PhysProof.graphene_berry_phase": "equal to the theory value, with an error far too small for 2005",
-    "PhysProof.bcs_gap_ratio": "3.53 is the theoretical constant",
-    "PhysProof.hom_dip_on_chip_modern": "the repository marks its source as unverified",
 }
 
 # Ratios of a measured value to its prediction, used as another way to write 1.
@@ -161,32 +142,8 @@ RATIOS_USED_AS_ONE: dict[str, str] = {
 
 # Checks that use a real measurement but do not test the theorem with it.
 UNRELATED_CHECKS: dict[str, str] = {
-    "PhysProof.cyclic_boltzmann_coarsegrained_probability_norm_below_observable_log_entropy":
-        "says that a total probability of 1 is below the log entropy of the universe",
-    "PhysProof.cyclic_commensurability_rounding_within_fixsen_cmb_uncertainty":
-        "rounds the CMB temperature to its own error, which works for any number",
-    "PhysProof.cyclic_fine_tuning_boltzmann_brain_horizon_expands_at_desitter_entropy":
-        "says that exp(10) is below exp of an unrelated large number",
-    "PhysProof.random_sat_first_moment_ceiling_exceeds_shannon_hartley_benchmark":
-        "compares the density of logic puzzles with the capacity of a modem",
-    "PhysProof.cosmology_complexity_ladder_negative_control_subcritical_density_fails":
-        "compares the density of logic puzzles with the capacity of a modem",
-    "PhysProof.random_sat_bridge_supercritical_tendsto_zero_above_shannon_scaled_density":
-        "sets the density of logic puzzles to five times the capacity of a modem",
-    "PhysProof.proof_economy_tao_chain_saturates_at_shannon_hartley_bottleneck":
-        "puts the capacity of a modem into a model of mathematical work",
-    "PhysProof.its_crypto_otp128_key_entropy_clears_rans_overhead":
-        "compares the entropy of a 128-bit key with the overhead of a compression code",
-    "PhysProof.cell_probe_p61_extraction_leakage_below_micius_qkd_floor":
-        "compares a leakage bound with the key rate of a satellite link",
-    "PhysProof.harmonic_oscillator_unit_zero_point_within_decca_casimir_ratio_band":
-        "sets an energy to 1 and matches it to a force ratio of 1",
-    "PhysProof.classical_broadcast_sufficient_fraction_below_photonic_fidelity":
-        "compares a fraction of fragments with the fidelity of a photon state",
     "PhysProof.sdc_w6_operational_bell_ceiling_above_williams_matches_derived":
         "compares two theory values; the measurement is joined only by 'and'",
-    "PhysProof.born_orthogonal_transition_within_kauten2017_sorkin_null":
-        "matches a probability of 0 to an interference test",
 }
 
 # General tools. They appear inside real tests, but no measurement tests them.

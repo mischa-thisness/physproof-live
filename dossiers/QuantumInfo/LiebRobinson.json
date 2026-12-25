@@ -120,5 +120,15 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Extend the bound to interactions that fall off with a power of the distance.",
-  "history": "Lieb and Robinson proved the bound in 1972. In 2012 Cheneau and colleagues watched such a cone in a gas of cold atoms."
+  "history": "Lieb and Robinson proved the bound in 1972. In 2012 Cheneau and colleagues watched such a cone in a gas of cold atoms.",
+  "further_reading": [
+    {
+      "citation": "Lieb & Robinson 1972, The finite group velocity of quantum spin systems",
+      "id": "doi:10.1007/BF01645779"
+    },
+    {
+      "citation": "Cheneau et al. 2012, Light-cone-like spreading of correlations in a quantum many-body system",
+      "id": "doi:10.1038/nature10748"
+    }
+  ]
 }

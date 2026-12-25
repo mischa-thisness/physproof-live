@@ -118,5 +118,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Say how long one must wait for a near return.",
-  "history": "Poincare proved in 1890 that a mechanical system in a bounded space comes back close to its start. Bocchieri and Loinger gave the quantum version in 1957."
+  "history": "Poincare proved in 1890 that a mechanical system in a bounded space comes back close to its start. Bocchieri and Loinger gave the quantum version in 1957.",
+  "further_reading": [
+    {
+      "citation": "Bocchieri & Loinger 1957, Quantum recurrence theorem",
+      "id": "doi:10.1103/PhysRev.107.337"
+    }
+  ]
 }

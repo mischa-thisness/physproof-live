@@ -23,7 +23,8 @@
     "adversarial_guards": [
       "PhysProof.WilsonContinuum.not_connectedFourPointAt_of_eq_zero",
       "PhysProof.WilsonContinuum.not_hasAsymptoticFreedomAt_of_scaling",
-      "PhysProof.WilsonContinuum.not_independentFields_of_rescaled"
+      "PhysProof.WilsonContinuum.not_independentFields_of_rescaled",
+      "PhysProof.WilsonContinuum.not_isFieldFamily_of_empty_basis"
     ],
     "audit_notes": "Standard axioms only. No theory here meets every clause; finding one would solve the open problem."
   },

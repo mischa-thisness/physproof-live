@@ -126,5 +126,19 @@
   },
   "open_next_step": "Prove an explicit specification-equivalence bridge unfolding OAI.StandardMapEntropy.MainObligation into Mathlib MeasurePreserving.",
   "history": "Chirikov studied the map in 1979 as a model of particles in accelerators. Positive entropy for the natural area was open for every value of the kick.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Chirikov 1979, A universal instability of many-dimensional oscillator systems",
+      "id": "doi:10.1016/0370-1573(79)90023-1"
+    },
+    {
+      "citation": "Duarte 1994, Plenty of elliptic islands for the standard family of area preserving maps",
+      "id": "doi:10.1016/S0294-1449(16)30180-9"
+    },
+    {
+      "citation": "Gorodetski 2012, On stochastic sea of the standard map",
+      "id": "doi:10.1007/s00220-011-1365-z"
+    }
+  ]
 }

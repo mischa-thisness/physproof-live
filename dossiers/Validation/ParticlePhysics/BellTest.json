@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.BellTest",
   "fingerprints": {
-    "decl_sig_sha256": "712ff4c2d3579eaff62f72abf0670467772c3169dee703b49f31f77974de0a9d",
+    "decl_sig_sha256": "aa46350c406c00662dc31e311a00f5e5171339d4c25612fd9f6b32f68ff45659",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "cefc2615a255408bf89d2cfaff2cd468610d2c847e63995d4cbf80a1d38e9788"
+    "empirical_links_sha256": "acbe3a90c2cf71b9b545cf7f80c52e0786f82d88cea1f8dfc150db34cc889891"
   },
   "coverage_tier": "kernel_only",
   "provenance": {
@@ -26,7 +26,7 @@
       "PhysProof.lhv_falsified_by_hensen",
       "PhysProof.violates_lhv_of_lower_gt_two"
     ],
-    "audit_notes": "The file also holds CHSH values for Giustina 2015 and Shalm 2015. Those papers report no CHSH value, so the two entries do not count as evidence."
+    "audit_notes": "CHSH values for Giustina 2015 and Shalm 2015 were removed because those papers report none. The Aspect value is now 2.697, as in the July 1982 paper."
   },
   "literature": {
     "bib_keys": [

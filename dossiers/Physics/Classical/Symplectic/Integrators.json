@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "302ada57d6c7273148c71133a7e9f5f0773b028fb7708f19c75536dd76a83417",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "216fb3e814dadc7a672481d7ecc1b8eb571a60801d182d023d0b4cc4eb3d9684"
+    "empirical_links_sha256": "369077d238f772672f0b08656c05a3c1322e402f19bc93c861f2e6e613a0dcdd"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -137,5 +137,15 @@
     ]
   },
   "open_next_step": "Prove that the implicit midpoint step exists for small h.",
-  "history": "Stormer used the method for the northern lights in 1907 and Verlet for molecules in 1967. Yoshida found the fourth-order version in 1990."
+  "history": "Stormer used the method for the northern lights in 1907 and Verlet for molecules in 1967. Yoshida found the fourth-order version in 1990.",
+  "further_reading": [
+    {
+      "citation": "Verlet 1967, Computer 'experiments' on classical fluids. I",
+      "id": "doi:10.1103/PhysRev.159.98"
+    },
+    {
+      "citation": "Wisdom & Holman 1991, Symplectic maps for the N-body problem",
+      "id": "doi:10.1086/115978"
+    }
+  ]
 }

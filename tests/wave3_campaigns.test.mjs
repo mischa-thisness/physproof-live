@@ -18,8 +18,8 @@ const WAVE3_CLOSURES = [
     key: 'c2_lvk_kerr_area_e35',
     decl: 'PhysProof.Validation.RawData.LvkKerrAreaCert.c2_lvk_kerr_area_e35_certificate',
     url: '/proof-c2_lvk_kerr_area_e35.ndjson.gz',
-    gz_bytes: 28092,
-    raw_bytes: 176829,
+    gz_bytes: 28106,
+    raw_bytes: 176682,
   },
 ];
 

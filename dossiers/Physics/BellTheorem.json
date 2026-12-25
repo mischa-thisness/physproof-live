@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "1f98ba333162fb4fb20f065884022fa18bfb75e5f491928548083fabd64998a8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "dec800fa1475f273f2dcdc5923fb71ce7b12e45d7a907dc000f3775df4f42ec2"
+    "empirical_links_sha256": "9d39bde3662c12cd5cbd0c390482bd75896a5a118068bb3a39acd536d8ded6b3"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves the measure-theoretic CHSH inequality |S| <= 2 for all local.",
-    "formal_envelope": "Covers arbitrary Mathlib probability-measure.",
-    "proof_engine": "Combines the four-variable real inequality."
+    "plain_thesis": "No theory in which each particle carries prepared answers can match all the predictions of quantum physics for an entangled pair.",
+    "formal_envelope": "Any probability law for the hidden instructions, with answers between -1 and 1 that depend on the local setting alone.",
+    "proof_engine": "Four numbers between -1 and 1 obey a simple bound, and averaging keeps it. The quantum values at four angles break it."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -23,55 +23,76 @@
     "adversarial_guards": [
       "bells_theorem"
     ],
-    "audit_notes": "Pure-kernel (scope=none, 0 custom axioms, 0 sorrys)."
+    "audit_notes": "Kernel-checked with no custom axioms and no gaps."
   },
   "literature": {
     "bib_keys": [
-      "Tsirelson1980",
-      "PhysProof2026"
+      "Bell1964",
+      "CHSH1969",
+      "Hensen2015"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Tsirelson1980",
-        "ref": "CHSH / Tsirelson corre",
-        "role": "Foundational algebraic and operator bound separating."
+        "bib_key": "Bell1964",
+        "ref": "Physics 1, 195",
+        "role": "The first inequality of this kind."
       },
       "direct_formalized_source": {
-        "bib_key": "PhysProof2026",
-        "ref": "Lett. Math. Phys. 4, 93-100 (1980)",
-        "role": "Classical |S| <= 2 separation vs quantum singlet violation and universal 2*sqrt(2)."
+        "bib_key": "CHSH1969",
+        "ref": "Phys. Rev. Lett. 23, 880",
+        "role": "The version with two settings on each side."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Proves |S| <= 2 over arbitrary Mathlib probability.",
+    "hypothesis_delta": "The quantum correlation enters as the formula -cos(a - b). It is not derived here from the state.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Uses Mathlib4 MeasureTheory.Integrable and real.",
-      "physlib_physlean": "Not covered in PhysLean/HepLean.",
-      "coq_rocq": "Coq/Rocq formalizations cover finite-sum CHSH.",
-      "isabelle_afp": "Isabelle/AFP formalizes finite-dimensional Tsirelson bounds.",
-      "other_lean": "Combines general measure-theoretic LHV CHSH."
+      "mathlib4": "Mathlib supplies the general tools, and we know of no matching result there.",
+      "physlib_physlean": "No matching result known to us.",
+      "coq_rocq": "No matching result known to us.",
+      "isabelle_afp": "No matching result known to us.",
+      "other_lean": "No matching result known to us."
     }
   },
   "empirical": {
     "tier": "E4",
     "modality": "direct_experiment",
-    "observable": "CHSH correlation sum tested against the local-realist ceiling of 2.",
+    "observable": "The CHSH sum. Prepared answers give at most 2, quantum physics at most 2.83.",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.CrossValidation",
-        "validation_theorem": "PhysProof.xval_s989_bell_2015_triple_intersection_and_tsirelson_matches_derived",
+        "validation_theorem": "PhysProof.xval_s989_hensen_interval_between_local_and_tsirelson_matches_derived",
         "theory_decl": "quantumCorrelation_singlet",
         "measurement_decl": "PhysProof.hensen2015",
         "citation_key": "doi:10.1038/nature15759"
       }
     ],
     "corpus_validation_links": [],
-    "benchmarks": [],
+    "benchmarks": [
+      {
+        "experiment": "First Bell test without the main loopholes",
+        "bib_key": "Hensen2015",
+        "citation_key": "doi:10.1038/nature15759",
+        "year": 2015,
+        "method_apparatus": "Electron spins in two diamonds 1.3 km apart, 245 trials.",
+        "measured_value": "2.42",
+        "error_budget": {
+          "stat_1sigma": "0.20",
+          "sys_1sigma": "combined",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "2.1 errors above 2",
+        "falsifies_rivals": [
+          "Prepared answers (local hidden variables)"
+        ],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
     "regime_and_breakdown": {
-      "validity_envelope": "Spacelike-separated bipartite dichotomic.",
+      "validity_envelope": "Settings chosen freely, and the two sides too far apart to signal.",
       "where_idealization_breaks": [
-        "Timelike separation Delta_x <= c * Delta_t."
+        "If a signal at light speed could link the two sides, prepared answers could cheat."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -85,18 +106,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Local hidden variables assign bounded responses in [-1, 1], capping CHSH below 2.",
-    "paper_vs_kernel_trap": "Texts skip measurability and non-emptiness; product_integrable proves integrability.",
-    "key_equation_ascii": "|E(0,0) + E(0,1) + E(1,0) - E(1,1)| <= 2 < 2 * sq",
+    "physical_picture": "Two students are questioned in separate rooms. If they only agreed on answers beforehand, their joint score has a ceiling. Entangled particles beat that ceiling, and they do not carry an answer sheet.",
+    "paper_vs_kernel_trap": "The bound needs the averages to exist. The page proves that from the assumptions, where many texts pass over it.",
+    "key_equation_ascii": "|E00 + E01 + E10 - E11| <= 2 < 2*sqrt(2)",
     "glossary_anchors": [
       "hensen-bell"
-    ]
+    ],
+    "try_it": "Use angles 0 and 90 degrees on one side and 45 and -45 on the other. Every angle difference is 45 or 135 degrees, so each term has size 0.707, and the four add up to 2.83."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Bell factorizability / no superluminal setting",
       "formal_binder": "product factorizability model.A a l * model.B",
-      "what_breaks_if_dropped": "Allowing Alice's response A(a, b, l) to depend.",
+      "what_breaks_if_dropped": "If one side's answer may depend on the other side's setting, a sum of 4 is possible.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "chsh_inequality",
       "witness_module": "PhysProof.Physics.Quantum.BellTheorem"
@@ -111,28 +133,29 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless normalized two-party)",
-    "codata_or_pdg_anchor": "CODATA 2022 exact speed of light in vacuum c",
-    "characteristic_lab_scale": "Spacelike baseline L = 1.28 km (Hensen 2015)",
-    "breakdown_scale": "Timelike light-travel overlap Delta_x <= c.",
+    "si_dimensions": "1",
+    "codata_or_pdg_anchor": "None, the limit is a pure number",
+    "characteristic_lab_scale": "1.3 km between the two sides",
+    "breakdown_scale": "Sides close enough for a light signal",
     "falsification_protocol": {
-      "observable_inequality": "|S_LHV| <= 2 < S_QM_singlet = 2 * sqrt(2).",
-      "apparatus_class": "Loophole-free event-ready spin-entanglement",
-      "refuting_outcome": "High-fidelity spacelike-separated singlet",
+      "observable_inequality": "S <= 2 for prepared answers",
+      "apparatus_class": "Entangled electron spins in diamonds 1.3 km apart",
+      "refuting_outcome": "Sums that never rise above 2 in clean experiments",
       "executable_check_ref": "PhysProof.hensen2015_chsh_long_chain"
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "bells_theorem",
-    "informal_claim": "Every probability-measure LocalHiddenVariableModel.",
+    "informal_claim": "No local hidden variable model gives the four singlet correlations at these angles.",
     "key_tactic_idioms": [
-      "pointwise four-var",
-      "Bochner integral m"
+      "pointwise bound, then integrate",
+      "cosine of 45 degrees"
     ],
-    "anti_goodhart_lesson": "An unsatisfiable LocalHiddenVariableModel structure.",
+    "anti_goodhart_lesson": "Show that such models exist at all, or the theorem would be empty.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Derive quantumCorrelation_singlet directly."
+  "open_next_step": "Derive the correlation -cos(a - b) from the entangled state.",
+  "history": "Bell wrote his paper in 1964. Aspect's team tested it in 1982. In 2015 Hensen and colleagues closed the main loopholes in one experiment."
 }

@@ -129,5 +129,11 @@
     ]
   },
   "open_next_step": "Classify the maps between the two spinors.",
-  "history": "Georgi, and independently Fritzsch and Minkowski, proposed Spin(10) unification around 1975."
+  "history": "Georgi, and independently Fritzsch and Minkowski, proposed Spin(10) unification around 1975.",
+  "further_reading": [
+    {
+      "citation": "Fritzsch & Minkowski 1975, Unified interactions of leptons and hadrons",
+      "id": "doi:10.1016/0003-4916(75)90211-0"
+    }
+  ]
 }

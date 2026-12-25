@@ -119,5 +119,19 @@
   "explorer_hooks": null,
   "open_next_step": "Instantiate threshold_parallel_repetition on the CHSH game from BellTheorem.",
   "history": "Raz proved the classical case in 1998. Yuen proved a slower, polynomial decay for all entangled games in 2016.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Raz 1998, A parallel repetition theorem",
+      "id": "doi:10.1137/S0097539795280895"
+    },
+    {
+      "citation": "Yuen 2016, A parallel repetition theorem for all entangled games",
+      "id": "arxiv:1604.04340"
+    },
+    {
+      "citation": "Cleve, Slofstra, Unger & Upadhyay 2008, Perfect parallel repetition theorem for quantum XOR proof systems",
+      "id": "doi:10.1007/s00037-008-0250-4"
+    }
+  ]
 }

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.RawData.LvkKerrAreaCert",
   "fingerprints": {
-    "decl_sig_sha256": "bdf414ad4a762f999cf3420d89e5583b4e65e5947cb870dc2f58fe362012905e",
+    "decl_sig_sha256": "2435bac4073f518fd3c45f28c17af86a86a536aa62b7b2eab3a5cd2eee07b573",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
   },
@@ -129,5 +129,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Link the certificate to the public strain files by their checksums.",
-  "history": "Hawking proved the theorem in 1971. It was first tested on a merger in 2021, with the first signal, GW150914."
+  "history": "Hawking proved the theorem in 1971. It was first tested on a merger in 2021, with the first signal, GW150914.",
+  "further_reading": [
+    {
+      "citation": "Isi, Farr, Giesler, Scheel & Teukolsky 2021, Testing the black-hole area law with GW150914",
+      "id": "doi:10.1103/PhysRevLett.127.011103"
+    }
+  ]
 }

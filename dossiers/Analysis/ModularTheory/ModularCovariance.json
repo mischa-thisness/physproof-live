@@ -124,5 +124,19 @@
   "explorer_hooks": null,
   "open_next_step": "Connect it with observers who accelerate.",
   "history": "Tomita announced the theorem in 1967 and Takesaki published a full account in 1970. Rieffel and Van Daele gave the bounded proof in 1977.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Unruh 1976, Notes on black-hole evaporation",
+      "id": "doi:10.1103/PhysRevD.14.870"
+    },
+    {
+      "citation": "Bisognano & Wichmann 1975, On the duality condition for a Hermitian scalar field",
+      "id": "doi:10.1063/1.522605"
+    },
+    {
+      "citation": "Summers 2005, Tomita-Takesaki modular theory",
+      "id": "arxiv:math-ph/0511034"
+    }
+  ]
 }

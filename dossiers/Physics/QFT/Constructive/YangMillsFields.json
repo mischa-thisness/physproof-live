@@ -62,7 +62,8 @@
       "validity_envelope": "Pure gauge theory without matter, for a compact simple group.",
       "where_idealization_breaks": [
         "No operator product expansion, and no perturbation theory beyond the scaling of the spacing and the shape of one two-point function.",
-        "The limit may depend on the representation and the lattices chosen."
+        "The limit may depend on the representation and the lattices chosen.",
+        "Each order d gives its own Wightman theory. That one theory carries the fields of all orders is not asserted."
       ],
       "missing_omnibus_upgrade": null
     }

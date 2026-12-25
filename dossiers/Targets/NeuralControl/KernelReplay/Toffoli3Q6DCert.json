@@ -117,5 +117,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Prove that all boxes pass, and derive the model from the gate.",
-  "history": "Tommaso Toffoli described the gate in 1980. Alone it can carry out any classical computation without erasing anything."
+  "history": "Tommaso Toffoli described the gate in 1980. Alone it can carry out any classical computation without erasing anything.",
+  "further_reading": [
+    {
+      "citation": "Barenco et al. 1995, Elementary gates for quantum computation",
+      "id": "doi:10.1103/PhysRevA.52.3457"
+    }
+  ]
 }

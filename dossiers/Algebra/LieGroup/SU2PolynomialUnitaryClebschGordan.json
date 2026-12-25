@@ -118,5 +118,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Derive closed formulas for the entries.",
-  "history": "Clebsch and Gordan found the decomposition for polynomials in the 1860s and 1870s, long before spin was known."
+  "history": "Clebsch and Gordan found the decomposition for polynomials in the 1860s and 1870s, long before spin was known.",
+  "further_reading": [
+    {
+      "citation": "Ewen & Purcell 1951, Observation of a line in the galactic radio spectrum",
+      "id": "doi:10.1038/168356a0"
+    }
+  ]
 }

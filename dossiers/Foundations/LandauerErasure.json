@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves the classical finite-bath Reeb-Wolf Landauer.",
-    "formal_envelope": "Pure-kernel proof (assert_pure_kernel).",
-    "proof_engine": "Decomposes beta * bathHeat exactly."
+    "plain_thesis": "Erasing one bit must heat the surroundings. With an erasure error e, the bath gains at least k_B T times ln 2 - h(e), where h is the entropy of the error.",
+    "formal_envelope": "One fair classical bit and any finite bath at one temperature, moved by any reversible map of their joint states.",
+    "proof_engine": "An exact balance splits the heat into lost entropy, new correlations and a relative entropy. The last two are never negative."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -30,40 +30,43 @@
       "PhysProof.LandauerErasure.pure_bath_violates_bound",
       "PhysProof.LandauerErasure.resetMap_not_injective"
     ],
-    "audit_notes": "Pure-kernel (assert_pure_kernel: 0 sorrys)."
+    "audit_notes": "Kernel-checked with no custom axioms and no gaps."
   },
   "literature": {
     "bib_keys": [
-      "Berut2012",
+      "Landauer1961",
+      "ReebWolf2014",
+      "Jun2014",
+      "Hong2016",
       "Gaudenzi2018"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Berut2012",
-        "ref": "Nature 483, 187 (Exper)",
-        "role": "Landmark colloidal-trap verification anchoring."
+        "bib_key": "Landauer1961",
+        "ref": "IBM J. Res. Dev. 5, 183",
+        "role": "Erasing a bit must produce heat."
       },
       "direct_formalized_source": {
-        "bib_key": "Berut2012",
-        "ref": "New J. Phys. 16, 103011, Thm. 2 and Eq. (4) (Exact fini)",
-        "role": "Direct mathematical identity formalized in reeb_wolf_identity for finite classical bijections"
+        "bib_key": "ReebWolf2014",
+        "ref": "New J. Phys. 16, 103011",
+        "role": "The exact balance for a finite bath."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Specializes Reeb-Wolf finite-bath bounds to a classical bit and Gibbs bath.",
+    "hypothesis_delta": "The general theorem is quantum. This page proves the classical case for one bit and a finite bath.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib lacks Gibbs partition thermodynamics.",
-      "physlib_physlean": "No finite-bath statistical mechanics or.",
-      "coq_rocq": "No machine-checked Reeb-Wolf finite-bath Landauer.",
-      "isabelle_afp": "Isabelle AFP covers discrete Shannon.",
-      "other_lean": "Forms the classical thermodynamic root."
+      "mathlib4": "Mathlib supplies the general tools, and we know of no matching result there.",
+      "physlib_physlean": "No matching result known to us.",
+      "coq_rocq": "No matching result known to us.",
+      "isabelle_afp": "No matching result known to us.",
+      "other_lean": "No matching result known to us."
     }
   },
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Mean heat dissipated into a thermal.",
+    "observable": "Heat released into the surroundings when one bit is erased, in units of k_B T ln 2.",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.LandauerLadderTest",
@@ -90,27 +93,61 @@
     "corpus_validation_links": [],
     "benchmarks": [
       {
-        "experiment": "Fe8 erasure at 1 K (Gaudenzi 2018).",
+        "experiment": "Erasure in a feedback trap",
+        "bib_key": "Jun2014",
+        "citation_key": "doi:10.1103/physrevlett.113.190601",
+        "year": 2014,
+        "method_apparatus": "A micron-size bead steered by feedback, with slow and complete erasure.",
+        "measured_value": "1.024",
+        "error_budget": {
+          "stat_1sigma": "0.043",
+          "sys_1sigma": "combined",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "0.6 errors above the limit of 1",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      },
+      {
+        "experiment": "Erasure of a magnetic memory bit",
+        "bib_key": "Hong2016",
+        "citation_key": "doi:10.1126/sciadv.1501492",
+        "year": 2016,
+        "method_apparatus": "Nanomagnets at room temperature.",
+        "measured_value": "2.09",
+        "error_budget": {
+          "stat_1sigma": "0.50",
+          "sys_1sigma": "combined",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "2.2 errors above the limit of 1",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      },
+      {
+        "experiment": "Erasure of a molecular magnet",
         "bib_key": "Gaudenzi2018",
         "citation_key": "doi:10.1038/s41567-018-0070-7",
         "year": 2018,
-        "method_apparatus": "Gaudenzi, Burzurí, Maegawa, van der Zant, Luis, Nature Physics 14, 565 (2018)",
-        "measured_value": "31/25",
+        "method_apparatus": "Fe8 crystals at 1 K.",
+        "measured_value": "1.24",
         "error_budget": {
-          "stat_1sigma": "combined_only (7/20)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
+          "stat_1sigma": "0.35",
+          "sys_1sigma": "combined",
+          "theory_or_model_err": "none"
         },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "agreement_sigma": "0.7 errors above the limit of 1",
         "falsifies_rivals": [],
         "indirect_downstream": false,
         "in_physproof_omnibus": true
       }
     ],
     "regime_and_breakdown": {
-      "validity_envelope": "Initially uncorrelated system-bath state p.",
+      "validity_envelope": "The bit and the bath start out uncorrelated, and the bath starts at one temperature.",
       "where_idealization_breaks": [
-        "Pre-existing system-bath correlations."
+        "Correlations between the bit and the bath before the erasure."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -124,16 +161,17 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Bijective dynamics conserve joint system-bath entropy, balancing bit entropy loss against heat in bathHeat.",
-    "paper_vs_kernel_trap": "Nonzero erasure error lowers the k_B T ln 2 bound by binary entropy.",
-    "key_equation_ascii": "beta * Q_bath = (H(S) - H(S')) + I(S'; B)",
-    "glossary_anchors": []
+    "physical_picture": "Reversible laws never merge two histories. If a memory forgets which of two states it held, that record has to move into the surroundings, where it shows up as heat.",
+    "paper_vs_kernel_trap": "The familiar k_B T ln 2 holds for perfect erasure, which no finite bath can reach. For the two magnet experiments the energy gap of the model bath is chosen to fit, so they show consistency and do not test a prediction.",
+    "key_equation_ascii": "beta*Q = (H(S) - H(S')) + I(S';B') + D(B'||B)",
+    "glossary_anchors": [],
+    "try_it": "At 300 K, k_B T ln 2 = 1.38e-23 x 300 x 0.693 = 2.87e-21 J. Now allow 10 % errors: h(0.1) = 0.325, so the limit drops from 0.693 to 0.368 in units of k_B T."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Positive inverse temperature",
       "formal_binder": "(h_beta : 0 < beta)",
-      "what_breaks_if_dropped": "While the dimensionless product bounds.",
+      "what_breaks_if_dropped": "The balance itself survives, but dividing by the temperature factor no longer gives a lower limit on the heat.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.LandauerErasure.heat_form_needs_positive_beta",
       "witness_module": "PhysProof.Foundations.InformationThermodynamics.LandauerErasure"
@@ -148,27 +186,29 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "kg m^2 s^-2 (energy in joules J)",
-    "codata_or_pdg_anchor": "CODATA 2022 exact Boltzmann",
-    "characteristic_lab_scale": "2.87 zJ/bit at 300 K (Jun 2014 ~1.0)",
-    "breakdown_scale": "Sub-picosecond CMOS or fast",
+    "si_dimensions": "J, or units of k_B T",
+    "codata_or_pdg_anchor": "Boltzmann constant, exact in the SI",
+    "characteristic_lab_scale": "2.87e-21 J per bit at 300 K",
+    "breakdown_scale": "Erasure too fast for the bath to stay at one temperature",
     "falsification_protocol": {
-      "observable_inequality": "beta * Q_bath >= ln 2 - h_2(eps)",
-      "apparatus_class": "Isolated memory bit coupled",
-      "refuting_outcome": "Repeatable ensemble-averaged bath",
+      "observable_inequality": "beta*Q >= ln 2 - h(e)",
+      "apparatus_class": "One memory bit with a heat bath, erased many times",
+      "refuting_outcome": "An average heat below the limit for the measured error rate",
       "executable_check_ref": "PhysProof.landauer_gaudenzi2018_swap_witness_mem_interval"
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.LandauerErasure.landauer_bit_erasure_bound",
-    "informal_claim": "For any nonempty finite bath B with energy E.",
+    "informal_claim": "Any reversible map that resets a fair bit with error at most e gives the bath at least ln 2 - h(e) of heat, in units of k_B T.",
     "key_tactic_idioms": [
-      "Bijective sum rein"
+      "sums over a bijection",
+      "relative entropy is never negative"
     ],
-    "anti_goodhart_lesson": "Demanding exact zero-error bit reset.",
+    "anti_goodhart_lesson": "A model that resets a bit perfectly with a finite bath has broken reversibility somewhere.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Layer finite-time optimal-transport."
+  "open_next_step": "Add the extra heat that a reset in finite time costs.",
+  "history": "Landauer argued for the limit in 1961. Berut and colleagues approached it with a trapped bead in 2012. Reeb and Wolf gave the exact finite-bath form in 2014."
 }

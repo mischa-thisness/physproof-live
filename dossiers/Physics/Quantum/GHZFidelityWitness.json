@@ -12,49 +12,50 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves product-state and heterogeneous biseparable-mixture.",
-    "formal_envelope": "Covers explicit orthonormal Schmidt states.",
-    "proof_engine": "Uses Cauchy-Schwarz sum bounds, Pythagorean."
+    "plain_thesis": "A mixture of states that are each unentangled across some cut can match a target state no better than the largest squared weight of the target at any cut.",
+    "formal_envelope": "Any target with a known two-sided expansion at each cut, and any finite mixture over cuts.",
+    "proof_engine": "Cauchy-Schwarz bounds each product state, and averaging keeps the bound."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel E3-bridged module with zero custom."
+    "audit_notes": "Kernel-checked with no custom axioms and no gaps."
   },
   "literature": {
     "bib_keys": [
-      "BarnumKnill2002",
-      "PhysProof2026"
+      "Zurek2009",
+      "PhysProof2026",
+      "Chen2019"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "BarnumKnill2002",
-        "ref": "J. Math. Phys. 43, 209",
-        "role": "Bounds quantum state overlap fidelity."
+        "bib_key": "Zurek2009",
+        "ref": "Nat. Phys. 5, 181",
+        "role": "States that branch from a system into its environment."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PhysProof Quantum.GHZFidelityWitness",
-        "role": "Proves schmidt_product_fidelity_le, finite_biseparable_fidelity_le, and sharp 1/2 balanced bounds"
+        "ref": "PhysProof",
+        "role": "The bound for mixtures over different cuts."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Takes finite orthonormal Schmidt families.",
+    "hypothesis_delta": "The two-sided expansion of the target is supplied. The page does not prove that one always exists.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Has Orthonormal and TensorProduct.inner; lacks.",
-      "physlib_physlean": "No biseparable multipartite Schmidt fidelity-witness.",
-      "coq_rocq": "Bipartite tensor states exist; lacks.",
-      "isabelle_afp": "Tensor inner products formalized; no.",
-      "other_lean": "Zero-custom-axiom engine powering all PhysProof."
+      "mathlib4": "Mathlib supplies the general tools, and we know of no matching result there.",
+      "physlib_physlean": "No matching result known to us.",
+      "coq_rocq": "No matching result known to us.",
+      "isabelle_afp": "No matching result known to us.",
+      "other_lean": "No matching result known to us."
     }
   },
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Ensemble overlap fidelity F = sum_j w_j.",
+    "observable": "Fidelity of a six-photon state with its target.",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.GHZBipartitionBridge",
@@ -65,11 +66,29 @@
       }
     ],
     "corpus_validation_links": [],
-    "benchmarks": [],
+    "benchmarks": [
+      {
+        "experiment": "Six-photon model of a shared record, setting A",
+        "bib_key": "Chen2019",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032",
+        "year": 2019,
+        "method_apparatus": "Six photons whose polarizations and paths act as one system and its environment.",
+        "measured_value": "0.859",
+        "error_budget": {
+          "stat_1sigma": "0.002",
+          "sys_1sigma": "combined",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "180 errors above the limit of 1/2",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
     "regime_and_breakdown": {
-      "validity_envelope": "Convex ensembles of unit product states.",
+      "validity_envelope": "Mixtures of states that are each unentangled across some cut.",
       "where_idealization_breaks": [
-        "Nonorthogonal branch states lift."
+        "Branches that overlap raise the limit above 1/2."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -83,18 +102,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A factorized cut state aligns no better than the largest squared Schmidt.",
-    "paper_vs_kernel_trap": "This module supplies explicit orthonormal Schmidt expansions for each cut isometry.",
-    "key_equation_ascii": "ensembleFidelity target weight state ≤ ceiling",
+    "physical_picture": "To prove that six people truly work as one team, compare them with every crowd made of two separate groups. If they score higher than any such crowd can, they must be linked.",
+    "paper_vs_kernel_trap": "A high score against one cut is not enough. The bound here covers mixtures in which every part is split in a different place.",
+    "key_equation_ascii": "F(mixture) <= max over cuts of (largest weight)^2",
     "glossary_anchors": [
       "assert-pure-kernel"
-    ]
+    ],
+    "try_it": "The GHZ state has two branches with weight 1/sqrt(2) = 0.707 at every cut. The square is 1/2. A measured fidelity of 0.859 is above it, so all six photons are entangled."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Orthonormality of Schmidt branch",
       "formal_binder": "(ha : Orthonormal ℂ a) (hb : Orthono)",
-      "what_breaks_if_dropped": "If branch vectors are nonorthogonal, Bessel's.",
+      "what_breaks_if_dropped": "The bound fails, and the page gives an example with two equal branches.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.GHZFidelityWitness.nonorthogonal_branch_control",
       "witness_module": "PhysProof.Physics.Quantum.GHZFidelityWitness"
@@ -109,28 +129,29 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless squared overlap)",
-    "codata_or_pdg_anchor": "CODATA 2022 h = 6.62607015e-34 J s",
-    "characteristic_lab_scale": "6-photon branching benchmark",
-    "breakdown_scale": "Nonzero branch overlap |<a_0, a_1>|",
+    "si_dimensions": "1",
+    "codata_or_pdg_anchor": "None, the quantity is a pure number",
+    "characteristic_lab_scale": "Six photons",
+    "breakdown_scale": "Overlapping branches, where the limit rises",
     "falsification_protocol": {
-      "observable_inequality": "ensembleFidelity(balancedTarget, w)",
-      "apparatus_class": "Multi-photon polarization",
-      "refuting_outcome": "Prepared incoherent mixture",
+      "observable_inequality": "F <= 1/2 for a GHZ target without entanglement of all six",
+      "apparatus_class": "Six photons in a controlled network",
+      "refuting_outcome": "A state without full entanglement above 1/2",
       "executable_check_ref": "PhysProof.ghz_bip_w26_cut_product_headroom_and_setting_a_lower_excess_matches_derived"
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.GHZFidelityWitness.finite_biseparable_fidelity_le",
-    "informal_claim": "Proves that any convex ensemble of unit.",
+    "informal_claim": "A mixture of product states over any cuts has fidelity at most the largest squared weight.",
     "key_tactic_idioms": [
-      "rw",
-      "have"
+      "Cauchy-Schwarz",
+      "weighted average of bounds"
     ],
-    "anti_goodhart_lesson": "Pair the 1/2 upper bound.",
+    "anti_goodhart_lesson": "Test the bound with branches that are not perpendicular, where it must fail.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove finite-dimensional SVD."
+  "open_next_step": "Prove that the two-sided expansion exists for every state.",
+  "history": "Fidelity tests for entanglement of many particles came into use around the first GHZ experiments, about 2000."
 }

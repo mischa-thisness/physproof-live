@@ -117,5 +117,15 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Bound the motion between two time steps.",
-  "history": "Lyapunov introduced such functions in 1892. Certificates for neural controllers appeared in the last decade."
+  "history": "Lyapunov introduced such functions in 1892. Certificates for neural controllers appeared in the last decade.",
+  "further_reading": [
+    {
+      "citation": "Dai, Landry, Yang, Pavone & Tedrake 2021, Lyapunov-stable neural-network control",
+      "id": "arxiv:2109.14152"
+    },
+    {
+      "citation": "Yang et al. 2024, Lyapunov-stable neural control for state and output feedback",
+      "id": "arxiv:2404.07956"
+    }
+  ]
 }

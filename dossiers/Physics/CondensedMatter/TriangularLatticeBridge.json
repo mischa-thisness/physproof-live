@@ -134,5 +134,19 @@
   },
   "open_next_step": "Extend admissibility from exp(-t) to t^(-s), with t the squared distance.",
   "history": "Montgomery proved in 1988 that the triangular lattice is best among lattices. Cohn and Kumar conjectured in 2007 that it is best among all patterns. The dimensions 8 and 24 were settled in 2022.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Cohn & Kumar 2007, Universally optimal distribution of points on spheres",
+      "id": "doi:10.1090/S0894-0347-06-00546-7"
+    },
+    {
+      "citation": "Montgomery 1988, Minimal theta functions",
+      "id": "doi:10.1017/S0017089500007047"
+    },
+    {
+      "citation": "Cohn, Kumar, Miller, Radchenko & Viazovska 2022, Universal optimality of the E8 and Leech lattices and interpolation formulas",
+      "id": "doi:10.4007/annals.2022.196.3.3"
+    }
+  ]
 }

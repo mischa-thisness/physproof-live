@@ -118,5 +118,15 @@
   "explorer_hooks": null,
   "open_next_step": "Bridge OAI.ChannelCompletion.Map (Fin 21) (Fin 21) to PhysProof.QuantumInfo.",
   "history": "Matthias Christandl posed the PPT-squared conjecture in 2012. It was proved for qutrits in 2019.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Christandl, Müller-Hermes & Wolf 2019, When do composed maps become entanglement breaking?",
+      "id": "doi:10.1007/s00023-019-00774-7"
+    },
+    {
+      "citation": "Chen, Yang & Tang 2019, Positive-partial-transpose square conjecture for n=3",
+      "id": "doi:10.1103/PhysRevA.99.012337"
+    }
+  ]
 }

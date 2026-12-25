@@ -16,6 +16,50 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Six pages have new texts: `Reconstruction`, `YangMillsMassGap`, `GrandUnification`, `MassGapFromOS`, `MassGapFromLattice` and `HeadlineScopeLedger`. `MassGapFromOS` is now graded `conditional_on` and `MassGapFromLattice` `toy_model`, because their theorems have scope entries now (`PP-0347`–`PP-0349`).
   - `yang_mills_3d_mass_gap_unconditional` (`PP-0003`) no longer uses the reconstruction axiom. Its theory is a free scalar field in four dimensions, copied to every index, and its page says that.
 
+## [0.19.53] - 2026-12-25
+
+### Fixed
+- **Lab Page Shows the Corrected Lists (`src/worker.ts`, `src/agent_interop.ts`, `tests/live_certificate.test.mjs`):** `/lab-omnibus.json`, `/lab-v2.json` and `/lab-campaigns.json` came from stored copies of 14 December, so the lab page still listed the removed values. Only a release changes these files, so they now always come from it, for pages and for agents. An upload of one of them is refused, because nothing would read it.
+
+## [0.19.52] - 2026-12-25
+
+### Added
+- **Manual Job for Changed Browser Proofs (`.github/workflows/publish-proofs.yml`, `scripts/publish_proofs.mjs`):** The job takes named proof files from a release, checks them with the site's kernel and against the recorded version, and uploads them with their own list entries only. Then it reads everything back.
+
+### Changed
+- **Evidence Grades in the Lean Source (`dossiers/`, `public/data/*`, `public/data/proofs.json`):** Theorem names, tags and scope texts now carry the same grades as the pages. Only the Hensen 2015 Bell test keeps `E4`. Eight browser proofs were exported and checked again; their keys and links stay the same.
+- **Registry of Predictions (`public/data/lab-omnibus.json`, `scripts/empirical_grades.py`):** `180` predictions instead of `264`, `83` refuted alternatives instead of `99` and `52` measured bands instead of `60`. Fifteen values were wrong or had no source and are gone. Another `69` were theory values or estimates and no longer count as measurements. Seven of the remaining bands are also not measurements and will be moved in a later change. The lab page's own list had stood still since 14 December at `261`, `97` and `60`; a test now compares it with the Lean build name by name.
+
+### Fixed
+- **Corrected Values (`dossiers/Validation/`):** The limit from GRB 221009A is now `1.0e20` GeV, and the CHSH value of Aspect 1982 is `2.697`, both as in the papers.
+
+### Removed
+- **Pages of Deleted Files:** `MyrheimMeyerHighDimTest`, `QuantumInfoEmpiricalLadderTest` and `CosmologyComplexityEmpiricalLadderTest`. The first used a wrong formula; the right one is on the `MyrheimMeyerGammaRatio` page.
+
+## [0.19.51] - 2026-12-25
+
+### Added
+- **Real Experiments on the Pages (`dossiers/`, `public/dossier_ui.js`, `scripts/metadata_v2.py`):** `33` pages now say what laboratories measured, with the error, the paper and how far the value lies from the theorem, including the cases that disagree. They also have full sentences, an everyday picture, a small calculation to try and a short history. The compact form left these measurements out, so most pages never showed them; now it keeps them, and it names the right source paper.
+- **Guided Tours (`public/tours.js`, `public/dossier_ui.js`):** Ten tours with `72` stops lead through the pages in a sensible order, with buttons for the next and the previous stop.
+- **Reading Lists (`scripts/reading_lock.py`, `chronicle/reading-lock.json`):** `165` pages name papers to read next. All `244` papers are looked up once, and the dossier verifier rejects a paper that is not in that file.
+
+## [0.19.50] - 2026-12-25
+
+### Added (100% Tag-to-Scope Parity, 134/134 Native `0F5X` Witness Closure & Lazy `DEPTH & PILLARS` Popover)
+- **Lazy `DEPTH & PILLARS` Breakdown Popover (`public/pillars_popover.js`, `public/pillars_popover.css`, `public/app.js`, `public/index.html`, `public/kernel_ui.js`, `scripts/extract_physproof.py`, `tests/ui_bugs.test.mjs`):** Added strictly lazy-loaded (`?v=` cache-busted, `+0 B` `app.css`, `public/app.js <= 132,000 B`) interactive `DEPTH & PILLARS` breakdown popover rendering all 9 pillars, SVG stacked scope bars (zero inline styles / zero `innerHTML`, strict CSP, OLED `#000000`), `#index`/`#verify` jumps, ESC/outside dismiss, and `tags.json` `pillars[]` summary metadata.
+- **Full `PhysProof` `2b3dbaa2` Sync (`public/data/*`, `dossiers/*`, `chronicle/milestones.json`):** Regenerated `physproof.bin`, `graph.bin`, `tags.json` (`263/263` `PP-XXXX` tags & graded headlines: `140 whole`, `57 clauses`, `37 special_case`, `1 conditional_on`, `18 toy_model`, `10 refutes`, incl. `73` legacy tags + `PP-0333`–`PP-0341`), fresh Lean `v4.37.0` `env-manifest.json` (`107` root `0F5X` witnesses / `134/134` = `100%` project premise heads witnessed, `0` refutable, `0` bumped-universe), `19` dossier shards, minimal Rule-9 `fingerprints.*` / `headline_scope_grade` patches across `61` dossiers, and Chronicle milestone `tag-scope-parity-0f5x-closure-pillars-popover`.
+
+### Fixed
+- **`refutes` Gate Support & `public/docs_data.js` Deduplication (`scripts/check_lean_hygiene.py`, `scripts/extract_physproof.py`, `scripts/sync_formalization_yaml.py`, `public/docs_data.js`):** Added end-to-end `refutes` headline-scope support across all hygiene/extraction/manifest tools and removed duplicate keys in `public/docs_data.js` (`0` esbuild warnings on `wrangler deploy --dry-run`).
+- **Asset Revision Bump (`package.json`, `server.json`, `src/agent_interop.ts`, `src/worker.ts`, `tests/wasm_and_worker.test.mjs`):** Bumped `ASSET_REV` to `0.19.50` (`/__edge_root_v184`) and refreshed `npm run sync:copy`.
+
+## [0.19.49] - 2026-12-24
+
+### Added (`#graph` `3D α` Ray-Traced Live Observatory & 4K Auto-Director — `DR-20261225-A8D6`)
+- **SIMD128 `#![no_std]` 3D Minkowski Kernel (`crates/physproof-graph/src/lib.rs`, `public/graph.wasm` `29,936 B` raw / `10,557 B` Brotli-11):** Added monotonic 67-layer Minkowski Causal DAG Depth (`Z: CAUSAL`), `8-STACK`, and `DEBT` potential-well 3D layouts (`4,610/4,610` non-barrel imports strictly $\Delta z > 0$), barrel exclusion (`PhysProof.All` / `PhysProof.Omnibus`), `1,120–1,155` Murray's-law 3D cubic Bezier vascular trunks (`3.99\times` compression), `set_z_clip_3d`, and `6.9 \mu\text{s}` SIMD128 `pick_node_3d` ray-cone hit-testing (`+0 B` cold boot).
+- **Clean-Room WGSL Hybrid Analytic Ray-Cast Crystal Observatory & `64^3` L1-SH Froxel GI (`public/graph_3d_shaders.js`, `public/graph_3d.js`, `public/graph.js`, `public/graph.css`):** Added opt-in `#graph-3d-alpha` (`3D α`) toolbar toggle with `800 ms` `2D <-> 3D` continuous morphing (`0.131 ms` p50 / `0.197 ms` p99 4K GPU pass time, `228–236 FPS` at `3840x2160` on RTX 5090), 6 analytic ray-cast polyhedral hulls decoupled from Sellmeier `CIC_0` cubic-diamond dispersion (`IOR 2.417`), equatorial `E3/E4` rings, CSR-masked Minkowski double causal light cones ($J^-(u)$ / $J^+(u)$), per-frame `64^3` (`8.0 MiB` desktop) / `32^3` (`0.5 MiB` mobile) L1-SH emissive froxel compute GI, and a Tier-M2 WebGL2 (`GLSL ES 3.00`) fallback.
+- **Live `#live` Physics Choreography, Compute Synchrotrons & 4K `DIRECTOR` / `⛶ AMBIENT` Mode (`public/graph_3d.js`, `tests/graph_3d_alpha.test.mjs`):** Wired `4,096`-slot Lake build wavefronts, `1,024`-arc Feynman path-integral thinking splines (`0.16 s` geodesic collapse), WCAG-safe `0.55 Hz` hollow Fresnel Kilonova shockwaves + Avrami cone crystallization + sanitized Dispatch Monuments / verbatim scrub-inspector, 5 Wasserstein-Landauer compute synchrotron rings (`Colab U1–U3`, `RTX 5090`, `Workstation`), 5 `/?log=status` sibling-repo room stations, `BoundedDirector` (`8.0 s` dwell, `0 ms` manual override), chromeless 4K `⛶ AMBIENT` active-screensaver mode with `180 s` Lissajous OLED shift, and 2-stage `<=767px` mobile touch LOD (`0 px` overflow across `280px–3840px`).
+
 ### Fixed
 - **Typecheck in Worktrees (`scripts/typecheck.mjs`, `package.json`):** `npm run check` now resolves `typescript/bin/tsc` from the local checkout, the parent repository's main git worktree (`git rev-parse --git-common-dir`), or `PATH` before giving a clear `npm ci` message, so clean worktrees without their own `node_modules/` can run `npm run check` directly.
 

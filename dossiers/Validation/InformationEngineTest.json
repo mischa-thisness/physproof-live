@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Validation.InformationEngineTest",
   "fingerprints": {
-    "decl_sig_sha256": "f0b92231c96109b54b56ae929273c3b0ee36146e856d05382b9cc033f757e874",
+    "decl_sig_sha256": "1b1af480fc4942a259082e74aeaaa1f1abde924095db806c11d3596d46d78324",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "1e6b9b1ee016c6342b82d32f8d213fed0eb1d5a7c04f410b296639841932ca16"
+    "empirical_links_sha256": "251fbb103b9d342b66953dc50408f53d9b8c6e7a2714b0f7ba9aa28ac0787d04"
   },
   "coverage_tier": "kernel_only",
   "provenance": {

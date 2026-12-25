@@ -114,5 +114,15 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Let the program read the computation, not its result.",
-  "history": "Landauer found the price in 1961. Wheeler's 'it from bit' dates from about 1989."
+  "history": "Landauer found the price in 1961. Wheeler's 'it from bit' dates from about 1989.",
+  "further_reading": [
+    {
+      "citation": "Carneiro 2024, Lean4Lean: towards a verified typechecker for Lean, in Lean",
+      "id": "arxiv:2403.14064"
+    },
+    {
+      "citation": "Landauer 1961, Irreversibility and heat generation in the computing process",
+      "id": "doi:10.1147/rd.53.0183"
+    }
+  ]
 }

@@ -90,8 +90,8 @@ import {
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.19.48';
-const ROOT_CACHE_PATH = '/__edge_root_v182';
+const ASSET_REV = '0.19.53';
+const ROOT_CACHE_PATH = '/__edge_root_v187';
 const ROOT_MD_CACHE_PATH = '/__edge_root_md_v58';
 const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v58';
 
@@ -3139,78 +3139,9 @@ async function handleSyncUpload(
     return jsonResponse(res.body, res.status);
   }
 
-  if (target === 'head/lab-v2.json' || target === 'lab-v2.json') {
-    const text = await request.text();
-    if (text.length > 262144) {
-      return jsonResponse({ error: 'lab_v2_too_large' }, 400);
-    }
-    let parsed: { schema?: string };
-    try {
-      parsed = JSON.parse(text);
-    } catch {
-      return jsonResponse({ error: 'invalid_lab_v2_json' }, 400);
-    }
-    if (parsed.schema !== 'ppl-lab-v2') {
-      return jsonResponse({ error: 'invalid_lab_v2_schema' }, 400);
-    }
-    const crc = crc32HexWasm(text);
-    await env.CORPUS_R2.put('head/lab-v2.json', text, {
-      httpMetadata: { contentType: 'application/json; charset=utf-8' },
-      customMetadata: { crc32: crc },
-    });
-    ctx.waitUntil(purgeEdgeCache(url.origin, ['/lab-v2.json', '/datasets.json']));
-    return jsonResponse({ ok: true, file: 'head/lab-v2.json', bytes: text.length, crc32: crc });
-  }
-
-  if (target === 'head/lab-omnibus.json' || target === 'lab-omnibus.json') {
-    const text = await request.text();
-    if (text.length > 1048576) {
-      return jsonResponse({ error: 'lab_omnibus_too_large' }, 400);
-    }
-    let parsed: { schema?: string; predictions?: unknown[]; refutations?: unknown[]; bands?: unknown[] };
-    try {
-      parsed = JSON.parse(text);
-    } catch {
-      return jsonResponse({ error: 'invalid_lab_omnibus_json' }, 400);
-    }
-    if (
-      parsed.schema !== 'ppl-lab-omnibus-v1' ||
-      !Array.isArray(parsed.predictions) ||
-      !Array.isArray(parsed.refutations) ||
-      !Array.isArray(parsed.bands)
-    ) {
-      return jsonResponse({ error: 'invalid_lab_omnibus_schema' }, 400);
-    }
-    const crc = crc32HexWasm(text);
-    await env.CORPUS_R2.put('head/lab-omnibus.json', text, {
-      httpMetadata: { contentType: 'application/json; charset=utf-8' },
-      customMetadata: { crc32: crc },
-    });
-    ctx.waitUntil(purgeEdgeCache(url.origin, ['/lab-omnibus.json', '/datasets.json']));
-    return jsonResponse({ ok: true, file: 'head/lab-omnibus.json', bytes: text.length, crc32: crc });
-  }
-
-  if (target === 'head/lab-campaigns.json' || target === 'lab-campaigns.json') {
-    const text = await request.text();
-    if (text.length > 524288) {
-      return jsonResponse({ error: 'lab_campaigns_too_large' }, 400);
-    }
-    let parsed: { schema?: string; campaigns?: unknown[] };
-    try {
-      parsed = JSON.parse(text);
-    } catch {
-      return jsonResponse({ error: 'invalid_lab_campaigns_json' }, 400);
-    }
-    if (parsed.schema !== 'ppl-lab-campaigns-v1' || !Array.isArray(parsed.campaigns)) {
-      return jsonResponse({ error: 'invalid_lab_campaigns_schema' }, 400);
-    }
-    const crc = crc32HexWasm(text);
-    await env.CORPUS_R2.put('head/lab-campaigns.json', text, {
-      httpMetadata: { contentType: 'application/json; charset=utf-8' },
-      customMetadata: { crc32: crc },
-    });
-    ctx.waitUntil(purgeEdgeCache(url.origin, ['/lab-campaigns.json', '/datasets.json']));
-    return jsonResponse({ ok: true, file: 'head/lab-campaigns.json', bytes: text.length, crc32: crc });
+  // Only a site release changes these three lists, so nothing would read a stored copy.
+  if (target && /^(head\/)?lab-(v2|omnibus|campaigns)\.json$/.test(target)) {
+    return jsonResponse({ error: 'only_a_site_release_changes_this_file', commit_it_as: `public/data/${target.replace('head/', '')}` }, 409);
   }
 
   if (isMetalStatusTarget) {
@@ -3893,15 +3824,15 @@ async function dispatchFetch(
   }
 
   if (pathname === '/lab-v2.json') {
-    return handleLabShardJson(request, env, ctx, '/lab-v2.json', 'head/lab-v2.json', '/data/lab-v2.json');
+    return handleLabShardJson(request, env, ctx, '/lab-v2.json', null, '/data/lab-v2.json');
   }
 
   if (pathname === '/lab-omnibus.json') {
-    return handleLabShardJson(request, env, ctx, '/lab-omnibus.json', 'head/lab-omnibus.json', '/data/lab-omnibus.json');
+    return handleLabShardJson(request, env, ctx, '/lab-omnibus.json', null, '/data/lab-omnibus.json');
   }
 
   if (pathname === '/lab-campaigns.json') {
-    return handleLabShardJson(request, env, ctx, '/lab-campaigns.json', 'head/lab-campaigns.json', '/data/lab-campaigns.json');
+    return handleLabShardJson(request, env, ctx, '/lab-campaigns.json', null, '/data/lab-campaigns.json');
   }
 
   if (pathname === '/soc.json') {

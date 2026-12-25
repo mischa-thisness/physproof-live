@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "106504506fae2722d6809d485819b60176f901163cb61e65bb370e996cb51a93",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+    "empirical_links_sha256": "061dfed7f5fe10efa0a251dd53f4c8f42c5b024d5b9e068827617949e3661fba"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -140,5 +140,15 @@
     ]
   },
   "open_next_step": "Put in the best known constants for pi.",
-  "history": "Per Martin-Lof defined random sequences in 1966. Makers of tables have feared long runs of nines much longer."
+  "history": "Per Martin-Lof defined random sequences in 1966. Makers of tables have feared long runs of nines much longer.",
+  "further_reading": [
+    {
+      "citation": "Martin-Lof 1966, The definition of random sequences",
+      "id": "doi:10.1016/S0019-9958(66)80018-9"
+    },
+    {
+      "citation": "Lefevre, Muller & Tisserand 1998, Toward correctly rounded transcendentals",
+      "id": "doi:10.1109/12.736435"
+    }
+  ]
 }

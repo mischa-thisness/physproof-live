@@ -120,5 +120,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Add a leptoquark, or rename the module.",
-  "history": "He, Joshi, Lew and Volkas studied such charges in 1991."
+  "history": "He, Joshi, Lew and Volkas studied such charges in 1991.",
+  "further_reading": [
+    {
+      "citation": "He, Joshi, Lew & Volkas 1991, New-Z' phenomenology",
+      "id": "doi:10.1103/PhysRevD.43.R22"
+    }
+  ]
 }

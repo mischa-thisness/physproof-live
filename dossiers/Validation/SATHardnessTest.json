@@ -104,5 +104,15 @@
       }
     ]
   },
-  "open_next_step": "Keep RootGates parity."
+  "open_next_step": "Keep RootGates parity.",
+  "further_reading": [
+    {
+      "citation": "Franco & Paull 1983, Probabilistic analysis of the Davis Putnam procedure for solving the satisfiability problem",
+      "id": "doi:10.1016/0166-218X(83)90017-3"
+    },
+    {
+      "citation": "Selman, Mitchell & Levesque 1996, Generating hard satisfiability problems",
+      "id": "doi:10.1016/0004-3702(95)00045-3"
+    }
+  ]
 }

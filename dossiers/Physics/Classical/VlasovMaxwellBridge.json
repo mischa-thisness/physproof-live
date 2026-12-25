@@ -126,5 +126,15 @@
   },
   "open_next_step": "Audit and expose explicit Mathlib-typed projections for OAI.RVM.Admissible (spatial dimension, Gauss).",
   "history": "Glassey and Strauss showed in 1986 that a singularity can form only if some particles reach unbounded momentum.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Glassey & Strauss 1986, Singularity formation in a collisionless plasma could occur only at high velocities",
+      "id": "doi:10.1007/BF00250732"
+    },
+    {
+      "citation": "Luk & Strain 2016, Strichartz estimates and moment bounds for the relativistic Vlasov-Maxwell system",
+      "id": "doi:10.1007/s00205-015-0899-1"
+    }
+  ]
 }

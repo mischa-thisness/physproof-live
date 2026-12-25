@@ -119,5 +119,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Deduce the separate notes of a bounded drum.",
-  "history": "Rellich proved the theorem in 1930, and Kondrachov extended it in 1945."
+  "history": "Rellich proved the theorem in 1930, and Kondrachov extended it in 1945.",
+  "further_reading": [
+    {
+      "citation": "Kac 1966, Can one hear the shape of a drum?",
+      "id": "doi:10.2307/2313748"
+    }
+  ]
 }

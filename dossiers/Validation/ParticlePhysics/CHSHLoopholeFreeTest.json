@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.CHSHLoopholeFreeTest",
   "fingerprints": {
-    "decl_sig_sha256": "17ac0b9c1cccb8dc4cf289963f1ee3d0d79eb6d3101e4cbf0ef65fde292b3f0e",
+    "decl_sig_sha256": "851c6f619201d2c67cc01d0f02ed0e72917a91224e59a093aba2cf2586649051",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "f9197d396cc55556c7df13b1684619b895554e3b5c83237337e34fe7eec2f99d"
+    "empirical_links_sha256": "b72aa781687037e236421c2f4a23b9a60b6ec318fc4a96ec2dc52eab280fabb0"
   },
   "coverage_tier": "kernel_only",
   "provenance": {
@@ -24,7 +24,7 @@
       "PhysProof.hensen_falsifies_lhv",
       "PhysProof.storz_falsifies_lhv"
     ],
-    "audit_notes": "The file also holds CHSH values for Giustina 2015 and Shalm 2015. Those papers report no CHSH value, so the two entries do not count as evidence."
+    "audit_notes": "CHSH values for Giustina 2015 and Shalm 2015 were removed because those papers report none."
   },
   "literature": {
     "bib_keys": [

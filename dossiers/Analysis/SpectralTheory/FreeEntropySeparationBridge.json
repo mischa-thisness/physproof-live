@@ -115,5 +115,15 @@
   "explorer_hooks": null,
   "open_next_step": "Prove in Lean that the two entropies agree for a single self-adjoint operator.",
   "history": "Voiculescu introduced both definitions in the 1990s. One inequality between them was proved by Biane, Capitaine and Guionnet; whether they are equal was open.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Biane, Capitaine & Guionnet 2003, Large deviation bounds for matrix Brownian motion",
+      "id": "doi:10.1007/s00222-002-0281-4"
+    },
+    {
+      "citation": "Ji, Natarajan, Vidick, Wright & Yuen 2020, MIP*=RE",
+      "id": "arxiv:2001.04383"
+    }
+  ]
 }

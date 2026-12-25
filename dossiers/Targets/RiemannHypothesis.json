@@ -129,5 +129,11 @@
     ]
   },
   "open_next_step": "Replace the two placeholder axioms with real definitions.",
-  "history": "Riemann stated the hypothesis in 1859. Montgomery and Dyson noticed the likeness to random matrices in 1972, and Berry and Keating proposed their operator in 1999."
+  "history": "Riemann stated the hypothesis in 1859. Montgomery and Dyson noticed the likeness to random matrices in 1972, and Berry and Keating proposed their operator in 1999.",
+  "further_reading": [
+    {
+      "citation": "Connes 1999, Trace formula in noncommutative geometry and the zeros of the Riemann zeta function",
+      "id": "doi:10.1007/s000290050042"
+    }
+  ]
 }

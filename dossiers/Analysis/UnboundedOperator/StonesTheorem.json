@@ -114,5 +114,15 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Apply the theorem to differential Hamiltonians.",
-  "history": "Stone announced the theorem in 1930 and proved it in 1932, in the years when quantum mechanics got its mathematical form."
+  "history": "Stone announced the theorem in 1930 and proved it in 1932, in the years when quantum mechanics got its mathematical form.",
+  "further_reading": [
+    {
+      "citation": "Stone 1932, On one-parameter unitary groups in Hilbert space",
+      "id": "doi:10.2307/1968538"
+    },
+    {
+      "citation": "von Neumann 1932, Über einen Satz von Herrn M. H. Stone",
+      "id": "doi:10.2307/1968535"
+    }
+  ]
 }

@@ -121,5 +121,15 @@
   },
   "open_next_step": "Unpack the bundled OAI.BoltzmannNonuniqueness predicates into explicit Mathlib MeasureTheory and L1.",
   "history": "Boltzmann wrote the equation in 1872. DiPerna and Lions constructed global weak solutions in 1989 and left uniqueness open.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "DiPerna & Lions 1989, On the Cauchy problem for Boltzmann equations: global existence and weak stability",
+      "id": "doi:10.2307/1971423"
+    },
+    {
+      "citation": "De Lellis & Szekelyhidi 2009, The Euler equations as a differential inclusion",
+      "id": "doi:10.4007/annals.2009.170.1417"
+    }
+  ]
 }

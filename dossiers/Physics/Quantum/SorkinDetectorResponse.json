@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes an eight-reading three-path detector contrast model.",
-    "formal_envelope": "Proves ideal three-amplitude residual vanishing, affine gain.",
-    "proof_engine": "Eight-slit inclusion-exclusion polynomial."
+    "plain_thesis": "Before a three-path experiment can test quantum physics, the detector must be trusted. This page shows which detector faults cancel and which ones fake a signal.",
+    "formal_envelope": "Eight readings, one for each way of opening three shutters, for any three amplitudes.",
+    "proof_engine": "A constant gain and a constant background drop out of the eight-term sum, and small errors add up to at most eight times their size."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -23,40 +23,41 @@
     "adversarial_guards": [
       "PhysProof.Quantum.SorkinDetectorResponse.omitted_background_counterexample"
     ],
-    "audit_notes": "Pure-kernel algebra certified via AssertPureKernel."
+    "audit_notes": "Kernel-checked with no custom axioms and no gaps."
   },
   "literature": {
     "bib_keys": [
-      "Masanes2011DerivationQM",
-      "PhysProof2026"
+      "Sinha2010",
+      "PhysProof2026",
+      "Kauten2017"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Masanes2011DerivationQM",
-        "ref": "Sec. 2, second-order i",
-        "role": "Operational role of vanishing third-order interference."
+        "bib_key": "Sinha2010",
+        "ref": "Science 329, 418",
+        "role": "The three-path sum in a real experiment."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "SorkinDetectorResponse & SorkinThreeSlitTest",
-        "role": "Operational eight-reading affine invariance and nonlinear false-positive formalization"
+        "ref": "PhysProof",
+        "role": "How gain, background and detector errors enter that sum."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces pre-normalized transition probabilities.",
+    "hypothesis_delta": "The readings are treated as given numbers. How light bends at the slits is left out.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Uses real/complex rings; no Sorkin.",
-      "physlib_physlean": "Not covered in PhysLean.",
-      "coq_rocq": "No operational Sorkin calibration model.",
-      "isabelle_afp": "No three-slit detector nonlinearity bound.",
-      "other_lean": "Unique to PhysProof E3 Born-rule."
+      "mathlib4": "Mathlib supplies the general tools, and we know of no matching result there.",
+      "physlib_physlean": "No matching result known to us.",
+      "coq_rocq": "No matching result known to us.",
+      "isabelle_afp": "No matching result known to us.",
+      "other_lean": "No matching result known to us."
     }
   },
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Normalized three-path Sorkin contrast kappa.",
+    "observable": "Interference of three paths compared with that of pairs. The square rule predicts 0.",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.SorkinThreeSlitTest",
@@ -67,11 +68,46 @@
       }
     ],
     "corpus_validation_links": [],
-    "benchmarks": [],
+    "benchmarks": [
+      {
+        "experiment": "Five paths that can each be blocked",
+        "bib_key": "Kauten2017",
+        "citation_key": "doi:10.1088/1367-2630/aa5d98",
+        "year": 2017,
+        "method_apparatus": "Laser light in an interferometer with a shutter in each path.",
+        "measured_value": "0",
+        "error_budget": {
+          "stat_1sigma": "0.000031",
+          "sys_1sigma": "combined",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "0 errors from the predicted 0",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      },
+      {
+        "experiment": "Three slits, single photons",
+        "bib_key": "Sinha2010",
+        "citation_key": "doi:10.1126/science.1190545",
+        "year": 2010,
+        "method_apparatus": "Heralded photons sent through three slits with a movable mask.",
+        "measured_value": "0.0064",
+        "error_budget": {
+          "stat_1sigma": "0.0119",
+          "sys_1sigma": "combined",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "0.5 errors from the predicted 0",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
     "regime_and_breakdown": {
-      "validity_envelope": "Linear single-photon or photodiode flux regime.",
+      "validity_envelope": "Detectors that respond in proportion to the light.",
       "where_idealization_breaks": [
-        "APD dead-time saturation induces quadratic."
+        "Bright light, where detectors miss counts."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -85,18 +121,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Three shutters in eight open-closed states isolate triple-slit interference.",
-    "paper_vs_kernel_trap": "Dropping the closed reading biases residual, shown by omitted_background_counterexample.",
-    "key_equation_ascii": "kappa(affine(r, g, d)) = (g * residual(r)) / (g)",
+    "physical_picture": "Weigh three parcels in all combinations. If the scale always adds the same 50 grams, the sums still work out. If it exaggerates heavy loads, you will find a phantom fourth parcel.",
+    "paper_vs_kernel_trap": "The reading with all paths closed must be included. Leaving it out turns plain background light into a false signal.",
+    "key_equation_ascii": "kappa(g*r + d) = kappa(r) for g > 0",
     "glossary_anchors": [
       "assert-pure-kernel"
-    ]
+    ],
+    "try_it": "With amplitude 1 on each path the true readings are 9, 4, 4, 4, 1, 1, 1, 0. Suppose the detector adds 1 % of the square. The true sum is 0, but the squares give 81 - 48 + 3 = 36, so you see a false 0.36."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Affine detector linearity (r.affine g d vs)",
       "formal_binder": "(g d : ℝ)",
-      "what_breaks_if_dropped": "Quadratic detector response creates nonzero kappa without interference.",
+      "what_breaks_if_dropped": "A detector that adds the square of the signal shows three-path interference that is not there.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Quantum.SorkinDetectorResponse.quadratic_counterexample",
       "witness_module": "PhysProof.Physics.Quantum.SorkinDetectorResponse"
@@ -111,28 +148,29 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless ratio of photon count rates)",
-    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h.",
-    "characteristic_lab_scale": "810 nm photons at 10^3 to 10^6 s^-1, |kappa|",
-    "breakdown_scale": "APD dead-time nonlinearity above ~10^6 s^-1",
+    "si_dimensions": "1",
+    "codata_or_pdg_anchor": "None, the quantity is a pure number",
+    "characteristic_lab_scale": "kappa known to 3e-5",
+    "breakdown_scale": "Count rates where the detector saturates",
     "falsification_protocol": {
-      "observable_inequality": "|kappa_meas| <= 8 * eta / pairScale",
-      "apparatus_class": "Three-slit single-photon or stabilized laser",
-      "refuting_outcome": "Calibrated linear-regime |kappa_meas| > 8.",
+      "observable_inequality": "|kappa| <= 8*error/scale",
+      "apparatus_class": "Light sent through several paths that can each be blocked",
+      "refuting_outcome": "A value of kappa above that bound with a tested detector",
       "executable_check_ref": "PhysProof.sorkin_three_background_and_shutter_controls_matches_derived"
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Quantum.SorkinDetectorResponse.Readings.kappa_affine",
-    "informal_claim": "For strictly positive detector gain and positive.",
+    "informal_claim": "A constant gain and a constant background leave the three-path ratio unchanged.",
     "key_tactic_idioms": [
-      "rw",
-      "ring"
+      "ring arithmetic",
+      "bound eight errors by their sum"
     ],
-    "anti_goodhart_lesson": "Defining residual with only seven shutter terms.",
+    "anti_goodhart_lesson": "Try a faulty detector on perfect data and see whether it fakes a discovery.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Connect near-field boundary-diffraction."
+  "open_next_step": "Add light that winds through several slits.",
+  "history": "Sinha and colleagues tested three slits in 2010. Later teams found that detector response was the main worry, and Kauten and colleagues reached 3e-5 in 2017."
 }

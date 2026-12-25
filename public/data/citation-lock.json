@@ -1,13 +1,13 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2026-12-24T23:52:18Z",
+  "generated_at_utc": "2026-12-25T07:07:19Z",
   "sources": {
-    "references_bib_sha256": "fe259669a5b8287cbb7ee9f764d5130662b993710af3cf3d25c536c9dcb27990",
-    "tag_registry_sha256": "45e5ab621f0a6dd054c67134313b711513962be04f5de6f8b46be2c2d30545d8",
-    "validation_dois_sha256": "8171bf1c420757e4c6d237e0d6d3dd5f68e1ce78ba2871e3b247aa37f03b21b2",
-    "validation_doi_count": 214,
-    "references_bib_count": 273,
-    "total_canonical_entries": 483
+    "references_bib_sha256": "fdbfc2c07a90ff84d8bcc081400743a5b504fed3653ee7ba46ead8b8ebf10f78",
+    "tag_registry_sha256": "35b59b53e3e56c6199626cb02ccd6f685a5a0b0d4df9ae38ce0bb43756c99aa3",
+    "validation_dois_sha256": "68c494158406b7c8d7d740f6d0d257812c5909f8aa4e2a8981e2b102cc433788",
+    "validation_doi_count": 204,
+    "references_bib_count": 297,
+    "total_canonical_entries": 480
   },
   "bib_to_canonical": {
     "Aaronson2020": "doi:10.1145/3427361.3427369",
@@ -22,7 +22,7 @@
     "AlphaProof2026Nature": "doi:10.1038/s41586-025-09833-y",
     "Anshu2023NLTS": "doi:10.1145/3564246.3585114",
     "Arnold1989": "doi:10.1007/978-1-4757-2063-1",
-    "Aspect1982": "doi:10.1103/physrevlett.49.1804",
+    "Aspect1982": "doi:10.1103/physrevlett.49.91",
     "AthenodorouTeper2020": "doi:10.1007/jhep11(2020)172",
     "Aurell2011OptimalLandauer": "doi:10.1103/physrevlett.106.250601",
     "AxiomMathStacks2026": "manual:AxiomMathStacks2026",
@@ -44,6 +44,7 @@
     "BenincasaDowker2010": "doi:10.1103/physrevlett.104.181301",
     "Bennett1973": "doi:10.1147/rd.176.0525",
     "BerryKeating1999": "doi:10.1137/s0036144598347497",
+    "Bertotti2003": "doi:10.1038/nature01997",
     "Berut2012": "doi:10.1038/nature10872",
     "Bhatia1997": "doi:10.1007/978-1-4612-0653-8",
     "BishopReppy1978": "doi:10.1103/physrevlett.40.1727",
@@ -89,8 +90,10 @@
     "DafermosLuk2017": "arxiv:1710.01722",
     "Dago2021": "doi:10.1103/physrevlett.126.170601",
     "Dago2021LandauerPRL": "doi:10.1103/physrevlett.126.170601",
+    "DayaBay2012": "doi:10.1103/physrevlett.108.171803",
     "DeGrey2018ChromaticPlane": "arxiv:1804.02385",
     "DeMouraUllrich2021": "doi:10.1007/978-3-030-79876-5_37",
+    "DeaverFairbank1961": "doi:10.1103/physrevlett.7.43",
     "DeepMindFormalPapers2026": "manual:DeepMindFormalPapers2026",
     "Defenu2023LongRangeRMP": "doi:10.1103/revmodphys.95.035002",
     "Delalande2023Brenier": "doi:10.1215/00127094-2022-0106",
@@ -106,6 +109,7 @@
     "EganLineweaver2010": "doi:10.1088/0004-637x/710/2/1825",
     "ElkoussWehner2016": "doi:10.1038/npjqi.2016.26",
     "ErdosTuran1948": "manual:ErdosTuran1948",
+    "Erven2014": "doi:10.1038/nphoton.2014.50",
     "Fan2023ElectronGMinus2": "doi:10.1103/physrevlett.130.071801",
     "Fock1932": "doi:10.1007/bf01344458",
     "Folland2008": "manual:Folland2008",
@@ -136,6 +140,7 @@
     "Hensen2015": "doi:10.1038/nature15759",
     "HernandezCuenca2022Cone": "doi:10.1007/jhep09(2022)190",
     "Hong2016": "doi:10.1126/sciadv.1501492",
+    "HongOuMandel1987": "doi:10.1103/physrevlett.59.2044",
     "Hornik1991": "doi:10.1016/0893-6080(91)90009-t",
     "HorodeckiKorbiczHorodecki2015": "doi:10.1103/physreva.91.032122",
     "Huang2026DistributedABCrown": "arxiv:2612.06067",
@@ -148,20 +153,25 @@
     "Ji2021MIPStarRE": "doi:10.1145/3485628",
     "Joshi2023": "doi:10.1038/s41586-023-06768-0",
     "Jun2014": "doi:10.1103/physrevlett.113.190601",
+    "KamLAND2005": "doi:10.1103/physrevlett.94.081801",
+    "KamLAND2008": "doi:10.1103/physrevlett.100.221803",
     "KaoMaSipserYin1998": "arxiv:cs/0101028",
     "Kato1951Hydrogen": "doi:10.1090/s0002-9947-1951-0041010-x",
     "Kato1976": "doi:10.1007/978-3-642-66282-9",
+    "Kauten2017": "doi:10.1088/1367-2630/aa5d98",
     "Kirchmair2009": "doi:10.1038/nature08172",
     "KobayashiNomizu1963": "manual:KobayashiNomizu1963",
     "Kolchinsky2017Mismatch": "doi:10.1088/1742-5468/aa7ee1",
     "Kolchinsky2020Turing": "doi:10.1103/physrevresearch.2.033312",
     "Kolchinsky2021PRX": "doi:10.1103/physrevx.11.041024",
     "Kolmogorov1965": "doi:10.1080/00207166808803030",
+    "Koski2014": "doi:10.1103/physrevlett.113.030601",
     "Kraft1949": "manual:Kraft1949",
     "Kramida2010": "doi:10.1016/j.adt.2010.05.001",
     "Krippendorf2026SU5Lean": "arxiv:2603.28406",
     "KuipersNiederreiter1974": "manual:KuipersNiederreiter1974",
     "LairdLebiereRosenbloom2017": "doi:10.1609/aimag.v38i4.2744",
+    "LamasLinares2002": "doi:10.1126/science.1068972",
     "Landauer1961": "doi:10.1147/rd.53.0183",
     "LeOlayaCastro2019": "doi:10.1103/physrevlett.122.010403",
     "Lessmann2026TheoremHashing": "arxiv:2611.29603",
@@ -169,9 +179,11 @@
     "LiVitanyi2019": "doi:10.1007/978-3-030-11298-1",
     "LiebRuskai1973": "doi:10.1063/1.1666274",
     "Lindley1956": "doi:10.1214/aoms/1177728069",
+    "Littrell1997": "doi:10.1103/physreva.56.1767",
     "Lloyd2000": "doi:10.1038/35023282",
     "LopezOrtizAngelopoulosHamel2014": "doi:10.1613/jair.4360",
     "MagnenRivasseauSeneor1993": "doi:10.1007/bf02097397",
+    "Maisenbacher2026": "doi:10.1038/s41586-026-10124-3",
     "MansurogluSahlmann2023": "doi:10.1007/jhep02(2023)062",
     "Manzano2024PRX": "doi:10.1103/physrevx.14.021026",
     "MargolusLevitin1998": "doi:10.1016/s0167-2789(98)00054-2",
@@ -180,6 +192,7 @@
     "MartinLof1966": "doi:10.1016/s0019-9958(66)80018-9",
     "Masanes2011DerivationQM": "doi:10.1088/1367-2630/13/6/063001",
     "Mathlib4": "manual:Mathlib4",
+    "Matveev2013": "doi:10.1103/physrevlett.110.230801",
     "McMillan1956": "doi:10.1109/tit.1956.1056818",
     "Mezard2002RandomSAT": "doi:10.1126/science.1073287",
     "Minsky1961": "doi:10.2307/1970290",
@@ -188,6 +201,7 @@
     "Moreva2014": "doi:10.1103/physreva.89.052122",
     "Mossa2020LUNA": "doi:10.1038/s41586-020-2878-4",
     "Muller1993": "manual:Muller1993",
+    "Nagata2007": "doi:10.1126/science.1138007",
     "Nakahara2003": "doi:10.1201/9781315275826",
     "Nakazato2021GeometricThermo": "doi:10.1103/physrevresearch.3.043093",
     "Napolitano2022": "doi:10.3390/sym14050893",
@@ -204,6 +218,7 @@
     "PDG2024": "doi:10.1103/physrevd.110.030001",
     "PDG2026BBN": "doi:10.1142/s0217751x26300115",
     "PageWootters1983": "doi:10.1103/physrevd.27.2885",
+    "Pan2000GHZ": "doi:10.1038/35000514",
     "Pastawski2015": "doi:10.1007/jhep06(2015)149",
     "Pauli1925": "doi:10.1007/bf02980631",
     "Pazy1983": "doi:10.1007/978-1-4612-5561-1",
@@ -227,6 +242,7 @@
     "ReedSimon1975": "manual:ReedSimon1975",
     "ReedSimon1980": "doi:10.1016/b978-0-12-585001-8.x5001-6",
     "ReehSchlieder1961": "doi:10.1007/bf02787889",
+    "Ren2017": "doi:10.1038/nature23675",
     "Riechers2021Landauer": "doi:10.1103/physreva.104.012214",
     "RieffelVanDaele1977": "doi:10.2140/pjm.1977.69.187",
     "Ringer2019": "doi:10.1561/2500000045",
@@ -240,22 +256,27 @@
     "Shannon1949": "doi:10.1002/j.1538-7305.1949.tb00928.x",
     "ShepherdsonSturgis1963": "doi:10.1145/321160.321170",
     "Singer1978": "doi:10.1007/bf01609471",
+    "Sinha2010": "doi:10.1126/science.1190545",
     "Solomonoff1964": "doi:10.1016/s0019-9958(64)90223-2",
+    "Somaschi2016": "doi:10.1038/nphoton.2016.23",
     "SotoFranco2026EllipticPDE": "arxiv:2609.32561",
     "StacksProject": "manual:StacksProject",
     "Stoneham1973": "doi:10.4064/aa-22-3-277-286",
     "Storz2023": "doi:10.1038/s41586-023-05885-0",
     "StreaterWightman1964": "doi:10.1515/9781400884230",
     "Surya2019": "doi:10.1007/s41114-019-0023-1",
+    "T2K2014": "doi:10.1103/physrevlett.112.061802",
     "Takesaki1970": "doi:10.1007/bfb0065832",
     "Tao2026ICM": "manual:Tao2026ICM",
     "Taylor1997": "manual:Taylor1997",
+    "TaylorWitt1989": "doi:10.1088/0026-1394/26/1/004",
     "Tegmark2026IPAM": "manual:Tegmark2026IPAM",
     "Thangavelu1993": "doi:10.2307/j.ctv10crg8w",
     "TheoPhysEval2026": "arxiv:2610.16733",
     "ToobySmith2024IndexNotation": "arxiv:2411.07667",
     "ToobySmith2025Wick": "arxiv:2505.07939",
     "ToobySmith2026TwoHiggs": "arxiv:2603.08139",
+    "Toyabe2010": "doi:10.1038/nphys1821",
     "Tran2021PowerLawLR": "doi:10.1103/physrevlett.127.160401",
     "Treves1967": "manual:Treves1967",
     "Tsirelson1980": "doi:10.1007/bf00417500",
@@ -265,10 +286,12 @@
     "Ville1939": "manual:Ville1939",
     "Wall1949": "manual:Wall1949",
     "WegmanCarter1981": "doi:10.1016/0022-0000(81)90033-7",
+    "Weihs1998": "doi:10.1103/physrevlett.81.5039",
     "Weyl1916": "doi:10.1007/bf01475864",
     "Wheeler1990": "manual:Wheeler1990",
     "Wigner1958": "doi:10.2307/1970008",
     "Will2014": "doi:10.12942/lrr-2014-4",
+    "Williams2012LLR": "doi:10.1088/0264-9381/29/18/184004",
     "Wilson1974": "doi:10.1103/physrevd.10.2445",
     "Witten2018QFTEntanglement": "doi:10.1103/revmodphys.90.045003",
     "Witten2022CrossedProduct": "doi:10.1007/jhep10(2022)008",
@@ -280,6 +303,7 @@
     "Yeh2021BBN": "doi:10.1088/1475-7516/2021/03/046",
     "Yoshida1990": "doi:10.1016/0375-9601(90)90092-3",
     "ZeilbergerZudilin2020": "doi:10.2140/moscow.2020.9.407",
+    "Zhang2022DIQKD": "doi:10.1038/s41586-022-04891-y",
     "Zurek2009": "doi:10.1038/nphys1202",
     "bbchallenge2025": "arxiv:2509.12337",
     "vonNeumann1930": "doi:10.1007/bf01782338"
@@ -1488,6 +1512,7 @@
       "kind": "arxiv",
       "identifier": "2508.15907",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -2445,6 +2470,7 @@
       "kind": "doi",
       "identifier": "10.1007/978-1-4612-4728-9",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -2637,6 +2663,7 @@
       "kind": "doi",
       "identifier": "10.1007/978-3-030-11298-1",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -3160,6 +3187,7 @@
       "kind": "doi",
       "identifier": "10.1007/bf01700692",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -3214,6 +3242,7 @@
       "kind": "doi",
       "identifier": "10.1007/bf01877742",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -3412,6 +3441,7 @@
       "kind": "doi",
       "identifier": "10.1007/jhep02(2023)062",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -3881,6 +3911,7 @@
       "kind": "doi",
       "identifier": "10.1007/s00220-023-04919-y",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -4957,17 +4988,20 @@
       "kind": "doi",
       "identifier": "10.1038/35000514",
       "stores": [
+        "references.bib",
         "validation"
       ],
-      "bib_keys": [],
+      "bib_keys": [
+        "Pan2000GHZ"
+      ],
       "files": [
         "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean"
       ],
-      "source_sha256": "7e119bc8d8095a056ca639d818cd4cde2c95de7e41174b6c9ccad900e8ec68af",
+      "source_sha256": "737eff96ff1a74f3c709620e41298d3c2b3ba61ec114a205cf837bdc0df270f0",
       "status": "verified",
       "retracted": false,
       "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
+      "checked_at_utc": "2026-12-25T05:58:27Z",
       "resolved": {
         "title": "Experimental test of quantum nonlocality in three-photon Greenberger–Horne–Zeilinger entanglement",
         "authors": [
@@ -4981,7 +5015,7 @@
         "container": "Nature"
       },
       "semantic_match": true,
-      "notes": "validation_only_doi"
+      "notes": ""
     },
     "doi:10.1038/35023282": {
       "canonical_key": "doi:10.1038/35023282",
@@ -5051,17 +5085,20 @@
       "kind": "doi",
       "identifier": "10.1038/nature01997",
       "stores": [
+        "references.bib",
         "validation"
       ],
-      "bib_keys": [],
+      "bib_keys": [
+        "Bertotti2003"
+      ],
       "files": [
         "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean"
       ],
-      "source_sha256": "4f1df5a47871a79696beeb0cb091b240274119a0a35648723e2b16a2f4d56603",
+      "source_sha256": "3fde73ee679488da226dbf313178da5ce4d0473fcb6b224341971f3d84b2d532",
       "status": "verified",
       "retracted": false,
       "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
+      "checked_at_utc": "2026-12-25T05:58:27Z",
       "resolved": {
         "title": "A test of general relativity using radio links with the Cassini spacecraft",
         "authors": [
@@ -5073,71 +5110,7 @@
         "container": "Nature"
       },
       "semantic_match": true,
-      "notes": "validation_only_doi"
-    },
-    "doi:10.1038/nature04233": {
-      "canonical_key": "doi:10.1038/nature04233",
-      "kind": "doi",
-      "identifier": "10.1038/nature04233",
-      "stores": [
-        "validation"
-      ],
-      "bib_keys": [],
-      "files": [
-        "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean"
-      ],
-      "source_sha256": "477e7757b16e31f88fea62de103a83c44574c133d75e3b675f36518209a4236a",
-      "status": "verified",
-      "retracted": false,
-      "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
-      "resolved": {
-        "title": "Two-dimensional gas of massless Dirac fermions in graphene",
-        "authors": [
-          "Novoselov, K. S.",
-          "Geim, A. K.",
-          "Morozov, S. V.",
-          "Jiang, D.",
-          "Katsnelson, M. I.",
-          "Grigorieva, I. V.",
-          "Dubonos, S. V.",
-          "Firsov, A. A."
-        ],
-        "year": 2005,
-        "container": "Nature"
-      },
-      "semantic_match": true,
-      "notes": "validation_only_doi"
-    },
-    "doi:10.1038/nature04235": {
-      "canonical_key": "doi:10.1038/nature04235",
-      "kind": "doi",
-      "identifier": "10.1038/nature04235",
-      "stores": [
-        "validation"
-      ],
-      "bib_keys": [],
-      "files": [
-        "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean"
-      ],
-      "source_sha256": "11943f89b036f902b36e097d94332538f3416d8596ea6539c02a78c340e4c636",
-      "status": "verified",
-      "retracted": false,
-      "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
-      "resolved": {
-        "title": "Experimental observation of the quantum Hall effect and Berry's phase in graphene",
-        "authors": [
-          "Zhang, Yuanbo",
-          "Tan, Yan-Wen",
-          "Stormer, Horst L.",
-          "Kim, Philip"
-        ],
-        "year": 2005,
-        "container": "Nature"
-      },
-      "semantic_match": true,
-      "notes": "validation_only_doi"
+      "notes": ""
     },
     "doi:10.1038/nature06257": {
       "canonical_key": "doi:10.1038/nature06257",
@@ -5278,6 +5251,7 @@
       "kind": "doi",
       "identifier": "10.1038/nature10872",
       "stores": [
+        "TagRegistry.lean",
         "references.bib",
         "validation"
       ],
@@ -5416,17 +5390,20 @@
       "kind": "doi",
       "identifier": "10.1038/nature23675",
       "stores": [
+        "references.bib",
         "validation"
       ],
-      "bib_keys": [],
+      "bib_keys": [
+        "Ren2017"
+      ],
       "files": [
         "PhysProof/Validation/QuantumInfo/TeleportationTest.lean"
       ],
-      "source_sha256": "fbbe92038f1e81118692da50e15cdf3e8230d5c32b0b10729c4f640d50407949",
+      "source_sha256": "9c00615f643207ede4c984ccfbfb90d78b174a6302ca6cbe0e452698865eb47d",
       "status": "verified",
       "retracted": false,
       "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
+      "checked_at_utc": "2026-12-25T05:58:27Z",
       "resolved": {
         "title": "Ground-to-satellite quantum teleportation",
         "authors": [
@@ -5443,7 +5420,7 @@
         "container": "Nature"
       },
       "semantic_match": true,
-      "notes": "validation_only_doi"
+      "notes": ""
     },
     "doi:10.1038/nphoton.2014.218": {
       "canonical_key": "doi:10.1038/nphoton.2014.218",
@@ -5484,17 +5461,20 @@
       "kind": "doi",
       "identifier": "10.1038/nphoton.2014.50",
       "stores": [
+        "references.bib",
         "validation"
       ],
-      "bib_keys": [],
+      "bib_keys": [
+        "Erven2014"
+      ],
       "files": [
         "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean"
       ],
-      "source_sha256": "6111f9fde1724495f16af525ef11a2b0581183ab465d8173eeef6e055ba0e542",
+      "source_sha256": "3960fd7d9394f5e1399d3809220a658b6faedcf815d4b2911ceb27fc1353cff8",
       "status": "verified",
       "retracted": false,
       "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
+      "checked_at_utc": "2026-12-25T05:58:27Z",
       "resolved": {
         "title": "Experimental three-photon quantum nonlocality under strict locality conditions",
         "authors": [
@@ -5511,24 +5491,27 @@
         "container": "Nature Photonics"
       },
       "semantic_match": true,
-      "notes": "validation_only_doi"
+      "notes": ""
     },
     "doi:10.1038/nphoton.2016.23": {
       "canonical_key": "doi:10.1038/nphoton.2016.23",
       "kind": "doi",
       "identifier": "10.1038/nphoton.2016.23",
       "stores": [
+        "references.bib",
         "validation"
       ],
-      "bib_keys": [],
+      "bib_keys": [
+        "Somaschi2016"
+      ],
       "files": [
         "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean"
       ],
-      "source_sha256": "fa2f06263477d0123e42727cfb4dfc04c25b4004a1ce0e47cf5940834f8ab315",
+      "source_sha256": "395532b7dccedf5d7f17423006a7017217bf470b98ae075fc8b021877220de91",
       "status": "verified",
       "retracted": false,
       "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
+      "checked_at_utc": "2026-12-25T05:59:14Z",
       "resolved": {
         "title": "Near-optimal single-photon sources in the solid state",
         "authors": [
@@ -5545,7 +5528,7 @@
         "container": "Nature Photonics"
       },
       "semantic_match": true,
-      "notes": "validation_only_doi"
+      "notes": ""
     },
     "doi:10.1038/nphys1202": {
       "canonical_key": "doi:10.1038/nphys1202",
@@ -5579,17 +5562,20 @@
       "kind": "doi",
       "identifier": "10.1038/nphys1821",
       "stores": [
+        "references.bib",
         "validation"
       ],
-      "bib_keys": [],
+      "bib_keys": [
+        "Toyabe2010"
+      ],
       "files": [
         "PhysProof/Validation/InformationEngineTest.lean"
       ],
-      "source_sha256": "ecccaa9a411aa65ae7839f1fe7d95b57b9e9acfd3e7876ff97d97a6e8c4fb8b1",
+      "source_sha256": "a8ee3e31b61a083ee0af14a2feab4ddf8815d3230d434ad3b3c08dd7733088aa",
       "status": "verified",
       "retracted": false,
       "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
+      "checked_at_utc": "2026-12-25T05:58:27Z",
       "resolved": {
         "title": "Experimental demonstration of information-to-energy conversion and validation of the generalized Jarzynski equality",
         "authors": [
@@ -5603,7 +5589,7 @@
         "container": "Nature Physics"
       },
       "semantic_match": true,
-      "notes": "validation_only_doi"
+      "notes": ""
     },
     "doi:10.1038/nphys2309": {
       "canonical_key": "doi:10.1038/nphys2309",
@@ -5986,17 +5972,20 @@
       "kind": "doi",
       "identifier": "10.1038/s41586-022-04891-y",
       "stores": [
+        "references.bib",
         "validation"
       ],
-      "bib_keys": [],
+      "bib_keys": [
+        "Zhang2022DIQKD"
+      ],
       "files": [
         "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean"
       ],
-      "source_sha256": "a0d88747d09bf9dde5ec5fc65b49b81e4ade7530505f62fb20f2912a6870cfa6",
+      "source_sha256": "33addaeb10d0221bd232d69f41b894783327af41638e10cb102514cda8af4848",
       "status": "verified",
       "retracted": false,
       "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
+      "checked_at_utc": "2026-12-25T05:58:27Z",
       "resolved": {
         "title": "A device-independent quantum key distribution system for distant users",
         "authors": [
@@ -6013,7 +6002,7 @@
         "container": "Nature"
       },
       "semantic_match": true,
-      "notes": "validation_only_doi"
+      "notes": ""
     },
     "doi:10.1038/s41586-022-04941-5": {
       "canonical_key": "doi:10.1038/s41586-022-04941-5",
@@ -6044,39 +6033,6 @@
           "Ballance, C. J."
         ],
         "year": 2022,
-        "container": "Nature"
-      },
-      "semantic_match": true,
-      "notes": "validation_only_doi"
-    },
-    "doi:10.1038/s41586-023-05740-2": {
-      "canonical_key": "doi:10.1038/s41586-023-05740-2",
-      "kind": "doi",
-      "identifier": "10.1038/s41586-023-05740-2",
-      "stores": [
-        "validation"
-      ],
-      "bib_keys": [],
-      "files": [
-        "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean"
-      ],
-      "source_sha256": "62adb606639cb25e26d25413091a3a550ba278baa6cd41ca10693b0321652bcd",
-      "status": "verified",
-      "retracted": false,
-      "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
-      "resolved": {
-        "title": "Quantum-enabled millimetre wave to optical transduction using neutral atoms",
-        "authors": [
-          "Kumar, Aishwarya",
-          "Suleymanzade, Aziza",
-          "Stone, Mark",
-          "Taneja, Lavanya",
-          "Anferov, Alexander",
-          "Schuster, David I.",
-          "Simon, Jonathan"
-        ],
-        "year": 2023,
         "container": "Nature"
       },
       "semantic_match": true,
@@ -6193,17 +6149,20 @@
       "kind": "doi",
       "identifier": "10.1038/s41586-026-10124-3",
       "stores": [
+        "references.bib",
         "validation"
       ],
-      "bib_keys": [],
+      "bib_keys": [
+        "Maisenbacher2026"
+      ],
       "files": [
         "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean"
       ],
-      "source_sha256": "89416e3b67a3ccb298254dbf04cca3066e3a3c4df112040fb0c8d0d61fca7b01",
+      "source_sha256": "f0473706e9e2f58f9a13fb23e105b7ed224a0e5cb33f54d2e889e24ba8f6a0de",
       "status": "verified",
       "retracted": false,
       "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
+      "checked_at_utc": "2026-12-25T05:58:27Z",
       "resolved": {
         "title": "Sub-part-per-trillion test of the Standard Model with atomic hydrogen",
         "authors": [
@@ -6219,7 +6178,7 @@
         "container": "Nature"
       },
       "semantic_match": true,
-      "notes": "validation_only_doi"
+      "notes": ""
     },
     "doi:10.1038/srep30289": {
       "canonical_key": "doi:10.1038/srep30289",
@@ -6835,17 +6794,20 @@
       "kind": "doi",
       "identifier": "10.1088/0026-1394/26/1/004",
       "stores": [
+        "references.bib",
         "validation"
       ],
-      "bib_keys": [],
+      "bib_keys": [
+        "TaylorWitt1989"
+      ],
       "files": [
         "PhysProof/Validation/CondensedMatter/JosephsonTest.lean"
       ],
-      "source_sha256": "84c283b7ebf51a7055bd0307b44d40c34b7a1faef2204db3d6bc11629a0e93f4",
+      "source_sha256": "b27eb284912357895e683a4d6e6b50ee0cc0d63a3e86acdf319a4b2c98eafdf0",
       "status": "verified",
       "retracted": false,
       "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
+      "checked_at_utc": "2026-12-25T05:58:27Z",
       "resolved": {
         "title": "New International Electrical Reference Standards Based on the Josephson and Quantum Hall Effects",
         "authors": [
@@ -6856,7 +6818,7 @@
         "container": "Metrologia"
       },
       "semantic_match": true,
-      "notes": "validation_only_doi"
+      "notes": ""
     },
     "doi:10.1088/0026-1394/35/2/3": {
       "canonical_key": "doi:10.1088/0026-1394/35/2/3",
@@ -6980,17 +6942,20 @@
       "kind": "doi",
       "identifier": "10.1088/0264-9381/29/18/184004",
       "stores": [
+        "references.bib",
         "validation"
       ],
-      "bib_keys": [],
+      "bib_keys": [
+        "Williams2012LLR"
+      ],
       "files": [
         "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean"
       ],
-      "source_sha256": "21fa081f7f5df51152b6c803cac0c631080bfa523689633d85114db2c89b0c9b",
+      "source_sha256": "83c410597e3d9ea1c457374a09a14af3381114aa4431286d330867c5688aefe5",
       "status": "verified",
       "retracted": false,
       "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
+      "checked_at_utc": "2026-12-25T05:58:27Z",
       "resolved": {
         "title": "Lunar laser ranging tests of the equivalence principle",
         "authors": [
@@ -7002,7 +6967,7 @@
         "container": "Classical and Quantum Gravity"
       },
       "semantic_match": true,
-      "notes": "validation_only_doi"
+      "notes": ""
     },
     "doi:10.1088/1126-6708/1999/07/004": {
       "canonical_key": "doi:10.1088/1126-6708/1999/07/004",
@@ -7154,17 +7119,20 @@
       "kind": "doi",
       "identifier": "10.1088/1367-2630/aa5d98",
       "stores": [
+        "references.bib",
         "validation"
       ],
-      "bib_keys": [],
+      "bib_keys": [
+        "Kauten2017"
+      ],
       "files": [
         "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean"
       ],
-      "source_sha256": "16f299da52d9c80a04e91a061e27189067c03f2003cab1bd927d3b523693cac9",
+      "source_sha256": "fc086b3ca364badb9f9255b3b6bb516fdf4c6ac3a41429a38d181ebb7e9e99f3",
       "status": "verified",
       "retracted": false,
       "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
+      "checked_at_utc": "2026-12-25T05:58:27Z",
       "resolved": {
         "title": "Obtaining tight bounds on higher-order interferences with a 5-path interferometer",
         "authors": [
@@ -7179,7 +7147,7 @@
         "container": "New Journal of Physics"
       },
       "semantic_match": true,
-      "notes": "validation_only_doi"
+      "notes": ""
     },
     "doi:10.1088/1475-7516/2021/03/027": {
       "canonical_key": "doi:10.1088/1475-7516/2021/03/027",
@@ -7773,7 +7741,8 @@
       ],
       "bib_keys": [],
       "files": [
-        "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean"
+        "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
+        "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean"
       ],
       "source_sha256": "30dd859d7b495e94b5007999581512846eacec24df3d7a377d8ae9c5998d3545",
       "status": "verified",
@@ -7813,34 +7782,6 @@
         "title": "Symmetries of Baryons and Mesons",
         "authors": [
           "Gell-Mann, Murray"
-        ],
-        "year": 1962,
-        "container": "Physical Review"
-      },
-      "semantic_match": true,
-      "notes": "validation_only_doi"
-    },
-    "doi:10.1103/physrev.128.591": {
-      "canonical_key": "doi:10.1103/physrev.128.591",
-      "kind": "doi",
-      "identifier": "10.1103/physrev.128.591",
-      "stores": [
-        "validation"
-      ],
-      "bib_keys": [],
-      "files": [
-        "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean"
-      ],
-      "source_sha256": "55fb0bb2b354054cc56527640b076fc08fefda4acfa74f07325919e8703b53a6",
-      "status": "verified",
-      "retracted": false,
-      "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
-      "resolved": {
-        "title": "Investigation by Electron Tunneling of the Superconducting Energy Gaps in Nb, Ta, Sn, and Pb",
-        "authors": [
-          "Townsend, P.",
-          "Sutton, J."
         ],
         "year": 1962,
         "container": "Physical Review"
@@ -7964,17 +7905,20 @@
       "kind": "doi",
       "identifier": "10.1103/physreva.56.1767",
       "stores": [
+        "references.bib",
         "validation"
       ],
-      "bib_keys": [],
+      "bib_keys": [
+        "Littrell1997"
+      ],
       "files": [
         "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean"
       ],
-      "source_sha256": "03863ba2a6376a9ba026cd6303d259bea05dbb800643c350b487aaf60bc7d8a4",
+      "source_sha256": "3413706da2a00d8ff8c4fdc525fa344368497e74c8d0a094a62a5f0e068fe28c",
       "status": "verified",
       "retracted": false,
       "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
+      "checked_at_utc": "2026-12-25T05:59:14Z",
       "resolved": {
         "title": "Two-wavelength-difference measurement of gravitationally induced quantum interference phases",
         "authors": [
@@ -7986,7 +7930,7 @@
         "container": "Physical Review A"
       },
       "semantic_match": true,
-      "notes": "validation_only_doi"
+      "notes": ""
     },
     "doi:10.1103/physreva.59.3295": {
       "canonical_key": "doi:10.1103/physreva.59.3295",
@@ -8045,34 +7989,6 @@
       },
       "semantic_match": true,
       "notes": ""
-    },
-    "doi:10.1103/physreva.72.062313": {
-      "canonical_key": "doi:10.1103/physreva.72.062313",
-      "kind": "doi",
-      "identifier": "10.1103/physreva.72.062313",
-      "stores": [
-        "validation"
-      ],
-      "bib_keys": [],
-      "files": [
-        "PhysProof/Validation/QuantumCloningTest.lean"
-      ],
-      "source_sha256": "f32c67c115464d90c29e060d3ae2284ba2afbefe31660403bcd48bb2ad4efa9c",
-      "status": "verified",
-      "retracted": false,
-      "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
-      "resolved": {
-        "title": "Realization of the optimal phase-covariant quantum cloning machine",
-        "authors": [
-          "Sciarrino, Fabio",
-          "De Martini, Francesco"
-        ],
-        "year": 2005,
-        "container": "Physical Review A"
-      },
-      "semantic_match": true,
-      "notes": "validation_only_doi"
     },
     "doi:10.1103/physreva.83.052101": {
       "canonical_key": "doi:10.1103/physreva.83.052101",
@@ -8140,15 +8056,12 @@
       "kind": "doi",
       "identifier": "10.1103/physreva.89.052122",
       "stores": [
-        "references.bib",
-        "validation"
+        "references.bib"
       ],
       "bib_keys": [
         "Moreva2014"
       ],
-      "files": [
-        "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean"
-      ],
+      "files": [],
       "source_sha256": "674eb76c0166e1a2793143cc813d615ffc7a3b3d5bd93fa8dcee5d95c9cc41cf",
       "status": "verified",
       "retracted": false,
@@ -8581,34 +8494,6 @@
       "semantic_match": true,
       "notes": "validation_only_doi"
     },
-    "doi:10.1103/physrevd.67.024034": {
-      "canonical_key": "doi:10.1103/physrevd.67.024034",
-      "kind": "doi",
-      "identifier": "10.1103/physrevd.67.024034",
-      "stores": [
-        "validation"
-      ],
-      "bib_keys": [],
-      "files": [
-        "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
-        "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean"
-      ],
-      "source_sha256": "354059da406ac94a4b61f26c40bfe5e0f3a20f091469e1d0af7bca2f40051c10",
-      "status": "verified",
-      "retracted": false,
-      "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
-      "resolved": {
-        "title": "Manifold dimension of a causal set: Tests in conformally flat spacetimes",
-        "authors": [
-          "Reid, David D."
-        ],
-        "year": 2003,
-        "container": "Physical Review D"
-      },
-      "semantic_match": true,
-      "notes": "validation_only_doi"
-    },
     "doi:10.1103/physrevd.7.2333": {
       "canonical_key": "doi:10.1103/physrevd.7.2333",
       "kind": "doi",
@@ -8828,6 +8713,40 @@
       "semantic_match": true,
       "notes": "validation_only_doi"
     },
+    "doi:10.1103/physrevlett.100.221803": {
+      "canonical_key": "doi:10.1103/physrevlett.100.221803",
+      "kind": "doi",
+      "identifier": "10.1103/physrevlett.100.221803",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "KamLAND2008"
+      ],
+      "files": [],
+      "source_sha256": "b7a3489a266012fb106ccf02fd81da0a6ec132c2481b381b5ea32da282e2fbef",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-25T05:58:27Z",
+      "resolved": {
+        "title": "Precision Measurement of Neutrino Oscillation Parameters with KamLAND",
+        "authors": [
+          "Abe, S.",
+          "Ebihara, T.",
+          "Enomoto, S.",
+          "Furuno, K.",
+          "Gando, Y.",
+          "Ichimura, K.",
+          "Ikeda, H.",
+          "Inoue, K."
+        ],
+        "year": 2008,
+        "container": "Physical Review Letters"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1103/physrevlett.104.181301": {
       "canonical_key": "doi:10.1103/physrevlett.104.181301",
       "kind": "doi",
@@ -8888,6 +8807,40 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1103/physrevlett.108.171803": {
+      "canonical_key": "doi:10.1103/physrevlett.108.171803",
+      "kind": "doi",
+      "identifier": "10.1103/physrevlett.108.171803",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "DayaBay2012"
+      ],
+      "files": [],
+      "source_sha256": "edc00b885f9edfee8a2182b9ac86cc2eb4563b28549231eb17d45dbba51812bf",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-25T05:58:27Z",
+      "resolved": {
+        "title": "Observation of Electron-Antineutrino Disappearance at Daya Bay",
+        "authors": [
+          "An, F. P.",
+          "Bai, J. Z.",
+          "Balantekin, A. B.",
+          "Band, H. R.",
+          "Beavis, D.",
+          "Beriguete, W.",
+          "Bishai, M.",
+          "Blyth, S."
+        ],
+        "year": 2012,
+        "container": "Physical Review Letters"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1103/physrevlett.11.80": {
       "canonical_key": "doi:10.1103/physrevlett.11.80",
       "kind": "doi",
@@ -8920,17 +8873,20 @@
       "kind": "doi",
       "identifier": "10.1103/physrevlett.110.230801",
       "stores": [
+        "references.bib",
         "validation"
       ],
-      "bib_keys": [],
+      "bib_keys": [
+        "Matveev2013"
+      ],
       "files": [
         "PhysProof/Validation/ParticlePhysics/SpectralTest.lean"
       ],
-      "source_sha256": "e6def8ae8b51560180c5b8da2d1b2f2aaa2361169a225b817b061abddd082988",
+      "source_sha256": "4eca05d800f4e70cfbf2b576d65d22720a90b74971b7f839aa8607569a03b7a5",
       "status": "verified",
       "retracted": false,
       "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
+      "checked_at_utc": "2026-12-25T05:58:27Z",
       "resolved": {
         "title": "Precision Measurement of the Hydrogen\n                    <mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\">\n                      <mml:mn>1</mml:mn>\n                      <mml:mi>S</mml:mi>\n                      <mml:mtext mathvariant=\"normal\">−</mml:mtext>\n                      <mml:mn>2</mml:mn>\n                      <mml:mi>S</mml:mi>\n                    </mml:math>\n                    Frequency via a 920-km Fiber Link",
         "authors": [
@@ -8947,7 +8903,7 @@
         "container": "Physical Review Letters"
       },
       "semantic_match": true,
-      "notes": "validation_only_doi"
+      "notes": ""
     },
     "doi:10.1103/physrevlett.111.222501": {
       "canonical_key": "doi:10.1103/physrevlett.111.222501",
@@ -8983,22 +8939,59 @@
       "semantic_match": true,
       "notes": "validation_only_doi"
     },
+    "doi:10.1103/physrevlett.112.061802": {
+      "canonical_key": "doi:10.1103/physrevlett.112.061802",
+      "kind": "doi",
+      "identifier": "10.1103/physrevlett.112.061802",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "T2K2014"
+      ],
+      "files": [],
+      "source_sha256": "cf3b0fd08194e0e2a981334e0ef8b13bd698217ed736808db80eee26439ba817",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-25T05:58:27Z",
+      "resolved": {
+        "title": "Observation of Electron Neutrino Appearance in a Muon Neutrino Beam",
+        "authors": [
+          "Abe, K.",
+          "Adam, J.",
+          "Aihara, H.",
+          "Akiri, T.",
+          "Andreopoulos, C.",
+          "Aoki, S.",
+          "Ariga, A.",
+          "Ariga, T."
+        ],
+        "year": 2014,
+        "container": "Physical Review Letters"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1103/physrevlett.113.030601": {
       "canonical_key": "doi:10.1103/physrevlett.113.030601",
       "kind": "doi",
       "identifier": "10.1103/physrevlett.113.030601",
       "stores": [
+        "references.bib",
         "validation"
       ],
-      "bib_keys": [],
+      "bib_keys": [
+        "Koski2014"
+      ],
       "files": [
         "PhysProof/Validation/InformationEngineTest.lean"
       ],
-      "source_sha256": "1fb6a8d7ca1c2b9635ba576652e2f6ec3f0a543c0311bfc6ae369dc8c799be63",
+      "source_sha256": "96c11c2cb150f2888af5bc755ed2682d7840a0d437b06db64c826bba9e3f1a70",
       "status": "verified",
       "retracted": false,
       "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
+      "checked_at_utc": "2026-12-25T05:58:27Z",
       "resolved": {
         "title": "Experimental Observation of the Role of Mutual Information in the Nonequilibrium Dynamics of a Maxwell Demon",
         "authors": [
@@ -9011,13 +9004,14 @@
         "container": "Physical Review Letters"
       },
       "semantic_match": true,
-      "notes": "validation_only_doi"
+      "notes": ""
     },
     "doi:10.1103/physrevlett.113.190601": {
       "canonical_key": "doi:10.1103/physrevlett.113.190601",
       "kind": "doi",
       "identifier": "10.1103/physrevlett.113.190601",
       "stores": [
+        "TagRegistry.lean",
         "references.bib",
         "validation"
       ],
@@ -9051,16 +9045,12 @@
       "kind": "doi",
       "identifier": "10.1103/physrevlett.115.250401",
       "stores": [
-        "references.bib",
-        "validation"
+        "references.bib"
       ],
       "bib_keys": [
         "Giustina2015"
       ],
-      "files": [
-        "PhysProof/Validation/ParticlePhysics/BellTest.lean",
-        "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean"
-      ],
+      "files": [],
       "source_sha256": "f78dccab8cab118871d15692fb221ab7606d10a9e1d37eb5e3579d34fd2189fa",
       "status": "verified",
       "retracted": false,
@@ -9090,16 +9080,12 @@
       "identifier": "10.1103/physrevlett.115.250402",
       "stores": [
         "TagRegistry.lean",
-        "references.bib",
-        "validation"
+        "references.bib"
       ],
       "bib_keys": [
         "Shalm2015"
       ],
-      "files": [
-        "PhysProof/Validation/ParticlePhysics/BellTest.lean",
-        "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean"
-      ],
+      "files": [],
       "source_sha256": "802c65cf9006b01e694ed2bc0bd4e63a9cafe7112a268d316c7409be206d1321",
       "status": "verified",
       "retracted": false,
@@ -9539,7 +9525,6 @@
       "kind": "doi",
       "identifier": "10.1103/physrevlett.126.170601",
       "stores": [
-        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -10162,10 +10147,10 @@
       "semantic_match": true,
       "notes": "validation_only_doi"
     },
-    "doi:10.1103/physrevlett.49.1804": {
-      "canonical_key": "doi:10.1103/physrevlett.49.1804",
+    "doi:10.1103/physrevlett.49.91": {
+      "canonical_key": "doi:10.1103/physrevlett.49.91",
       "kind": "doi",
-      "identifier": "10.1103/physrevlett.49.1804",
+      "identifier": "10.1103/physrevlett.49.91",
       "stores": [
         "references.bib",
         "validation"
@@ -10176,16 +10161,16 @@
       "files": [
         "PhysProof/Validation/ParticlePhysics/BellTest.lean"
       ],
-      "source_sha256": "4fbd3069d6f7798eccb739adc58c80a8a53a3d90b068570531405a1daa6e54fd",
+      "source_sha256": "b71c3ef716782dbcf6b81a9b71bc4fcd39a668a4829e381c98ea45144ae16b5a",
       "status": "verified",
       "retracted": false,
       "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
+      "checked_at_utc": "2026-12-25T03:06:37Z",
       "resolved": {
-        "title": "Experimental Test of Bell's Inequalities Using Time- Varying Analyzers",
+        "title": "Experimental Realization of Einstein-Podolsky-Rosen-Bohm\n                    <i>Gedankenexperiment</i>\n                    : A New Violation of Bell's Inequalities",
         "authors": [
           "Aspect, Alain",
-          "Dalibard, Jean",
+          "Grangier, Philippe",
           "Roger, Gérard"
         ],
         "year": 1982,
@@ -10293,17 +10278,20 @@
       "kind": "doi",
       "identifier": "10.1103/physrevlett.59.2044",
       "stores": [
+        "references.bib",
         "validation"
       ],
-      "bib_keys": [],
+      "bib_keys": [
+        "HongOuMandel1987"
+      ],
       "files": [
         "PhysProof/Validation/QuantumInfo/HOMDipTest.lean"
       ],
-      "source_sha256": "e0b4dc26129e17c4f5c6b4dd6d52249341f2f900aefc73a2fa348664f67b962f",
+      "source_sha256": "0fd80d59b9f5ce7dba91958ddef8df9712858f706cffc5622ad3b52a83e7012d",
       "status": "verified",
       "retracted": false,
       "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
+      "checked_at_utc": "2026-12-25T05:59:14Z",
       "resolved": {
         "title": "Measurement of subpicosecond time intervals between two photons by interference",
         "authors": [
@@ -10315,7 +10303,7 @@
         "container": "Physical Review Letters"
       },
       "semantic_match": true,
-      "notes": "validation_only_doi"
+      "notes": ""
     },
     "doi:10.1103/physrevlett.65.1838": {
       "canonical_key": "doi:10.1103/physrevlett.65.1838",
@@ -10402,17 +10390,20 @@
       "kind": "doi",
       "identifier": "10.1103/physrevlett.7.43",
       "stores": [
+        "references.bib",
         "validation"
       ],
-      "bib_keys": [],
+      "bib_keys": [
+        "DeaverFairbank1961"
+      ],
       "files": [
         "PhysProof/Validation/CondensedMatter/JosephsonTest.lean"
       ],
-      "source_sha256": "53cb1363b8fbfa02708933c10ec61d8bff7932a92d369e2bad42dd0804d8daed",
+      "source_sha256": "0beea761c921f8db848bcee4e92ebeca158e7d2716062d9fd0d405411874ad78",
       "status": "verified",
       "retracted": false,
       "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
+      "checked_at_utc": "2026-12-25T05:58:27Z",
       "resolved": {
         "title": "Experimental Evidence for Quantized Flux in Superconducting Cylinders",
         "authors": [
@@ -10423,7 +10414,7 @@
         "container": "Physical Review Letters"
       },
       "semantic_match": true,
-      "notes": "validation_only_doi"
+      "notes": ""
     },
     "doi:10.1103/physrevlett.70.1397": {
       "canonical_key": "doi:10.1103/physrevlett.70.1397",
@@ -10546,17 +10537,20 @@
       "kind": "doi",
       "identifier": "10.1103/physrevlett.81.5039",
       "stores": [
+        "references.bib",
         "validation"
       ],
-      "bib_keys": [],
+      "bib_keys": [
+        "Weihs1998"
+      ],
       "files": [
         "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean"
       ],
-      "source_sha256": "a98f81c53c77c23f55ddc7308ae0324b89c72ca80606858f9f21090ae923f7e7",
+      "source_sha256": "2546bd7b693134a1bbb42f21d7211809076f9483f4950d47273eaa0cd88d80ae",
       "status": "verified",
       "retracted": false,
       "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
+      "checked_at_utc": "2026-12-25T05:58:27Z",
       "resolved": {
         "title": "Violation of Bell's Inequality under Strict Einstein Locality Conditions",
         "authors": [
@@ -10570,7 +10564,7 @@
         "container": "Physical Review Letters"
       },
       "semantic_match": true,
-      "notes": "validation_only_doi"
+      "notes": ""
     },
     "doi:10.1103/physrevlett.84.1136": {
       "canonical_key": "doi:10.1103/physrevlett.84.1136",
@@ -10601,39 +10595,6 @@
           "Dychkov, S."
         ],
         "year": 2000,
-        "container": "Physical Review Letters"
-      },
-      "semantic_match": true,
-      "notes": "validation_only_doi"
-    },
-    "doi:10.1103/physrevlett.88.187901": {
-      "canonical_key": "doi:10.1103/physrevlett.88.187901",
-      "kind": "doi",
-      "identifier": "10.1103/physrevlett.88.187901",
-      "stores": [
-        "validation"
-      ],
-      "bib_keys": [],
-      "files": [
-        "PhysProof/Validation/QuantumCloningTest.lean"
-      ],
-      "source_sha256": "33c6b2aac768016c1e551a6c323af189fe7c292fc8c80c850c288625a33f2af4",
-      "status": "verified",
-      "retracted": false,
-      "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
-      "resolved": {
-        "title": "Approximate Quantum Cloning with Nuclear Magnetic Resonance",
-        "authors": [
-          "Cummins, Holly K.",
-          "Jones, Claire",
-          "Furze, Alistair",
-          "Soffe, Nicholas F.",
-          "Mosca, Michele",
-          "Peach, Josephine M.",
-          "Jones, Jonathan A."
-        ],
-        "year": 2002,
         "container": "Physical Review Letters"
       },
       "semantic_match": true,
@@ -10727,6 +10688,40 @@
       },
       "semantic_match": true,
       "notes": "validation_only_doi"
+    },
+    "doi:10.1103/physrevlett.94.081801": {
+      "canonical_key": "doi:10.1103/physrevlett.94.081801",
+      "kind": "doi",
+      "identifier": "10.1103/physrevlett.94.081801",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "KamLAND2005"
+      ],
+      "files": [],
+      "source_sha256": "80d5ffd472feaa62d7107a772d0db8415da0c4b218799641076c0c5ae3873c85",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-25T05:58:27Z",
+      "resolved": {
+        "title": "Measurement of Neutrino Oscillation with KamLAND: Evidence of Spectral Distortion",
+        "authors": [
+          "Araki, T.",
+          "Eguchi, K.",
+          "Enomoto, S.",
+          "Furuno, K.",
+          "Ichimura, K.",
+          "Ikeda, H.",
+          "Inoue, K.",
+          "Ishihara, K."
+        ],
+        "year": 2005,
+        "container": "Physical Review Letters"
+      },
+      "semantic_match": true,
+      "notes": ""
     },
     "doi:10.1103/physrevlett.96.141301": {
       "canonical_key": "doi:10.1103/physrevlett.96.141301",
@@ -11415,17 +11410,20 @@
       "kind": "doi",
       "identifier": "10.1126/science.1068972",
       "stores": [
+        "references.bib",
         "validation"
       ],
-      "bib_keys": [],
+      "bib_keys": [
+        "LamasLinares2002"
+      ],
       "files": [
         "PhysProof/Validation/QuantumCloningTest.lean"
       ],
-      "source_sha256": "08b8ccb8ab9cbbd8d819de21e9fcd81522b9737ea873ea1bf100b9bd81e114d9",
+      "source_sha256": "bb6035ab4e5d0789e9bcbf9933515964054927268fc69d69e3b62020e6248ded",
       "status": "verified",
       "retracted": false,
       "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
+      "checked_at_utc": "2026-12-25T05:58:27Z",
       "resolved": {
         "title": "Experimental Quantum Cloning of Single Photons",
         "authors": [
@@ -11438,7 +11436,7 @@
         "container": "Science"
       },
       "semantic_match": true,
-      "notes": "validation_only_doi"
+      "notes": ""
     },
     "doi:10.1126/science.1073287": {
       "canonical_key": "doi:10.1126/science.1073287",
@@ -11503,17 +11501,20 @@
       "kind": "doi",
       "identifier": "10.1126/science.1138007",
       "stores": [
+        "references.bib",
         "validation"
       ],
-      "bib_keys": [],
+      "bib_keys": [
+        "Nagata2007"
+      ],
       "files": [
         "PhysProof/Validation/HeisenbergMetrologyTest.lean"
       ],
-      "source_sha256": "bf5710a8eb5a7511560288ce5fd0db92e21f9fa156a207081868968e25e268b8",
+      "source_sha256": "c7304701eab50a841b03d005ef3dc56d1ac952de1dafebc05941e692d39db812",
       "status": "verified",
       "retracted": false,
       "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
+      "checked_at_utc": "2026-12-25T05:58:27Z",
       "resolved": {
         "title": "Beating the Standard Quantum Limit with Four-Entangled Photons",
         "authors": [
@@ -11527,24 +11528,27 @@
         "container": "Science"
       },
       "semantic_match": true,
-      "notes": "validation_only_doi"
+      "notes": ""
     },
     "doi:10.1126/science.1190545": {
       "canonical_key": "doi:10.1126/science.1190545",
       "kind": "doi",
       "identifier": "10.1126/science.1190545",
       "stores": [
+        "references.bib",
         "validation"
       ],
-      "bib_keys": [],
+      "bib_keys": [
+        "Sinha2010"
+      ],
       "files": [
         "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean"
       ],
-      "source_sha256": "992b74ff442110d970a85b98f11332ac2aaf9ec438c9ba2c21dd7cc1f361699b",
+      "source_sha256": "8e485b6a5437b07efafa39a661b1a0cbf9a18120fd484694d7843a02554b4655",
       "status": "verified",
       "retracted": false,
       "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
+      "checked_at_utc": "2026-12-25T05:58:27Z",
       "resolved": {
         "title": "Ruling Out Multi-Order Interference in Quantum Mechanics",
         "authors": [
@@ -11558,7 +11562,7 @@
         "container": "Science"
       },
       "semantic_match": true,
-      "notes": "validation_only_doi"
+      "notes": ""
     },
     "doi:10.1126/science.1230016": {
       "canonical_key": "doi:10.1126/science.1230016",
@@ -11923,7 +11927,6 @@
       ],
       "bib_keys": [],
       "files": [
-        "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
         "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean"
       ],
       "source_sha256": "e606d3665337e1698f96c176e8e1316e312613bc46501fafedc494d7601bfe65",

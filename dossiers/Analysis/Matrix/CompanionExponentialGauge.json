@@ -126,5 +126,11 @@
       "pascalGauge_mul"
     ]
   },
-  "history": "Pascal matrices and their addition law are classical; Call and Velleman gave a well-known account in 1993."
+  "history": "Pascal matrices and their addition law are classical; Call and Velleman gave a well-known account in 1993.",
+  "further_reading": [
+    {
+      "citation": "Call & Velleman 1993, Pascal's matrices",
+      "id": "doi:10.1080/00029890.1993.11990415"
+    }
+  ]
 }

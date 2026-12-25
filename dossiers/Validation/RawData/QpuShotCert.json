@@ -126,5 +126,15 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Extend the certificate from this simple noise to general one-qubit noise.",
-  "history": "The diamond distance is the standard measure for how far a noisy device is from the ideal one. Watrous showed how to compute it by convex optimization."
+  "history": "The diamond distance is the standard measure for how far a noisy device is from the ideal one. Watrous showed how to compute it by convex optimization.",
+  "further_reading": [
+    {
+      "citation": "Watrous 2012, Simpler semidefinite programs for completely bounded norms",
+      "id": "arxiv:1207.5726"
+    },
+    {
+      "citation": "Flammia & Wallman 2020, Efficient estimation of Pauli channels",
+      "id": "doi:10.1145/3408039"
+    }
+  ]
 }

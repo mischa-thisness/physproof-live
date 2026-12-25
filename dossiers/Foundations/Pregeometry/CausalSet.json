@@ -117,5 +117,15 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Prove it in three and more dimensions.",
-  "history": "Malament proved in 1977 that causal order fixes the shape of spacetime up to scale. Bombelli, Lee, Meyer and Sorkin turned it around in 1987: spacetime is made of order and number."
+  "history": "Malament proved in 1977 that causal order fixes the shape of spacetime up to scale. Bombelli, Lee, Meyer and Sorkin turned it around in 1987: spacetime is made of order and number.",
+  "further_reading": [
+    {
+      "citation": "Bombelli, Lee, Meyer & Sorkin 1987, Space-time as a causal set",
+      "id": "doi:10.1103/PhysRevLett.59.521"
+    },
+    {
+      "citation": "Malament 1977, The class of continuous timelike curves determines the topology of spacetime",
+      "id": "doi:10.1063/1.523436"
+    }
+  ]
 }

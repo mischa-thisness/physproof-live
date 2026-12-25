@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "45a64a657e462be4e122cb041964323fd07181ad67985794eda1f282359d0ab3",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -17,7 +17,7 @@
     "proof_engine": "Expands the L2 squared deviation of hashJoint from uniformDist using pairwise two-universal collision cancellation, then bridges L1 total variation to L2."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "none",
+    "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
@@ -136,5 +136,15 @@
     ]
   },
   "open_next_step": "Add epsilon-smooth Renyi-2 / min-entropy extraction by bounding total-variation perturbation under nearby auxiliary distributions.",
-  "history": "Impagliazzo, Levin and Luby proved the lemma in 1989, building on the two-universal hashing of Carter and Wegman."
+  "history": "Impagliazzo, Levin and Luby proved the lemma in 1989, building on the two-universal hashing of Carter and Wegman.",
+  "further_reading": [
+    {
+      "citation": "Impagliazzo, Levin & Luby 1989, Pseudo-random generation from one-way functions",
+      "id": "doi:10.1145/73007.73009"
+    },
+    {
+      "citation": "Bennett, Brassard, Crépeau & Maurer 1995, Generalized privacy amplification",
+      "id": "doi:10.1109/18.476316"
+    }
+  ]
 }
