@@ -142,7 +142,7 @@ let setAgentsOpenRef = () => {}, closePopsRef = () => {}, exhP = null, exhC = nu
 function openExhibits(s = '', tog = false) {
   closePopsRef('exh');
   if (tog && exhC?.isOpen()) { exhC.close(true); return; }
-  (exhP ||= import(assetUrl('/exhibits_ui.js')).then((m) => (exhC = m.createExhibitsPop({ pop: el('exhibits-pop'), btn: el('exhibits-toggle'), assetUrl, openLeanViewer, ensureKernelDrawer, switchView })))).then((c) => c?.open(s));
+  (exhP ||= import(assetUrl('/exhibits_ui.js')).then((m) => (exhC = m.createExhibitsPop({ pop: el('exhibits-pop'), btn: null, assetUrl, openLeanViewer, ensureKernelDrawer, switchView })))).then((c) => c?.open(s));
 }
 function openPillars(tog = false) {
   closePopsRef('pil');
@@ -1835,8 +1835,6 @@ function wireEvents() {
   const setAgentsOpen = (o, rf = false) => { setPop(agentsPop, agentsToggleBtn, o, rf); if (o) ensureTelemetryUiLoaded().then((ui) => ui?.hydrateAgentsPop()); };
   const closePops = (keep) => { if (keep !== 'prov') setProvOpen(false); if (keep !== 'short') setShortcutsOpen(false); if (keep !== 'stack') setStackOpen(false); if (keep !== 'ag') setAgentsOpen(false); if (keep !== 'exh') exhC?.close(); if (keep !== 'pil') pilC?.close(); };
   setAgentsOpenRef = setAgentsOpen; closePopsRef = closePops;
-  onClick(el('exhibits-toggle'), (e) => { e.stopPropagation(); openExhibits('', true); });
-  onClick(el('prov-open-exhibits'), () => { setProvOpen(false); openExhibits(''); });
   if (provToggleBtn && provPop) {
     onClick(provToggleBtn, (e) => { e.stopPropagation(); closePops('prov'); setProvOpen(provPop.hidden); });
     onClick(el('prov-close'), () => setProvOpen(false, true));

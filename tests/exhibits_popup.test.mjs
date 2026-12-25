@@ -250,13 +250,10 @@ test('Package 7 / Exhibits v2: cold-boot +0 B, strict CSP, mobile drawer, #journ
   const workerTs = read('src/worker.ts');
   const wrangler = read('wrangler.jsonc');
 
-  // Button beside STACK, narrow-width mirror in prov-mobile-tools, hidden dialog
-  assert.ok(html.includes('id="exhibits-toggle"'), 'index.html must add #exhibits-toggle beside #stack-toggle');
-  assert.ok(html.includes('id="prov-open-exhibits"'), 'index.html must mirror #exhibits-toggle inside .prov-mobile-tools');
+  // Header button removed (Exhibits lives in #journal wing + #exhibits deep links); hidden dialog stays
+  assert.ok(!html.includes('id="exhibits-toggle"'), 'index.html must not include header #exhibits-toggle button (Exhibits lives in #journal)');
+  assert.ok(!html.includes('id="prov-open-exhibits"'), 'index.html must not include stale #prov-open-exhibits mirror');
   assert.ok(html.includes('id="exhibits-pop"'), 'index.html must include hidden #exhibits-pop dialog');
-  const stackIdx = html.indexOf('id="stack-toggle"');
-  const exhIdx = html.indexOf('id="exhibits-toggle"');
-  assert.ok(stackIdx > 0 && exhIdx > stackIdx && exhIdx - stackIdx < 600, '#exhibits-toggle must sit right beside #stack-toggle');
 
   // Zero cold-boot preload/script/link for exhibits assets
   assert.ok(!/exhibits_ui\.js|exhibits\.css|exhibits\.json|landauer_calc\.js/.test(html), 'index.html must not preload exhibits assets at cold boot');

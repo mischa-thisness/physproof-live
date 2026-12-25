@@ -950,7 +950,7 @@ export function createExhibitsPop({ pop, btn, assetUrl, openLeanViewer, ensureKe
         ['PER-BIT MINIMUM', heat(calc.perBitZj, fixed(4, ' zJ/bit')), 'c-live', `at T = ${plain(tempK)} K`],
         ['CUMULATIVE HEAT', heatStr, 'c-pure', heat(calc.totalEv, (n) => `${n.toExponential(2)} eV`)],
         ['SKY130 CMOS EST.', heat(calc.cmosFj, fixed(4, ' fJ')), 'c-sorry', `${heat(calc.cmosRatio)}× Landauer limit`],
-        ['LAB WITNESS', /[\d.]+ ± [\d.]+ (?:kT|k_B T)(?: ln 2)?/.exec(d.lab_measurement)?.[0] ?? MISSING, 'c-pure', d.lab_measurement || MISSING],
+        ['LAB WITNESS', /[\d.]+ ± [\d.]+ (?:k_B T ln 2|kT)/.exec(d.lab_measurement)?.[0] ?? MISSING, 'c-pure', d.lab_measurement || MISSING],
       ]) {
         const cell = el('div', 'exh-kv');
         cell.append(el('span', 'exh-kv-k', k), el('span', `exh-kv-v ${cls}`.trim(), v), el('span', 'exh-kv-sub', sub));
@@ -2273,7 +2273,7 @@ export function createExhibitsPop({ pop, btn, assetUrl, openLeanViewer, ensureKe
     wiredDoc = true;
     pop?.addEventListener('click', (e) => e.stopPropagation());
     document.addEventListener('click', (e) => {
-      if (isOpen() && !e.target?.closest?.('#exhibits-pop,#exhibits-toggle,#prov-open-exhibits')) {
+      if (isOpen() && !e.target?.closest?.('#exhibits-pop,#journal-exhibits')) {
         close(false);
       }
     });

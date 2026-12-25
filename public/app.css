@@ -1328,7 +1328,7 @@ body:not(.has-lv-dossier) .workspace:has(#live-pane:not([hidden],.is-parallel),#
 .prov-mobile-tools{display:flex}
 }
 @media (min-width:961px) and (max-width:1100px){
-#head-sha,#stack-toggle span,#exhibits-toggle span{display:none}
+#head-sha,#stack-toggle span{display:none}
 .hdr-top{gap:8px;padding-inline:10px}
 }
 @media (min-width:768px) and (max-width:960px){
@@ -1360,7 +1360,7 @@ body:not(.has-lv-dossier) .workspace:has(#live-pane:not([hidden],.is-parallel),#
 }
 @media (max-height:500px) and (min-width:640px){
 .hdr-top{flex-wrap:nowrap;min-height:0;padding:3px 8px;gap:6px}
-#head-sha,#stack-toggle,#exhibits-toggle,.ftr{display:none}
+#head-sha,#stack-toggle,.ftr{display:none}
 .brand{order:-1}
 .hdr-actions{display:flex;gap:6px}
 .mode-group{order:0;flex:0 1 auto;width:auto;border-top:0;padding-top:0}
