@@ -1728,6 +1728,19 @@ export async function mountGraphBlueprinter({
   const toursBtn = el('graph-tours-btn');
   const tourBarEl = el('graph-tour-bar');
   let showCandidates = false;
+  let beaconTimer = 0;
+  let idleUntilTs = performance.now() + 900;
+  let lastIdleStatus = false;
+  let lastFrameTs = performance.now();
+  let graph3d = null;
+  let graph3dLoading = false;
+  let want3DAlpha = false;
+  let pendingDirectorOn = null;
+  let pendingAmbientOn = null;
+  let activeZMode3D = 0;
+  function notify3DDirty(opts) {
+    if (graph3d?.isActive()) graph3d.markDirty(opts);
+  }
   const hudDotEl = el('ghud-dot');
   const hudStreamEl = el('ghud-stream');
   const hudPureEl = el('ghud-pure');
@@ -2195,6 +2208,35 @@ export async function mountGraphBlueprinter({
     lbF32[l * 2] = laneBounds[l].yBot;
     lbF32[l * 2 + 1] = laneBounds[l].yTop;
   }
+  // Populate 8-Layer Silicon-to-Cosmos Trust Stack plane indices in graph.wasm (0..7)
+  if (graphWasm.node_stack_ptr) {
+    const nsU8 = new Uint8Array(graphWasm.memory.buffer, graphWasm.node_stack_ptr(), nodeCount);
+    for (let i = 0; i < nodeCount; i++) {
+      const aRaw = (areaNames.get(areaIds[i]) || '').replace(/^vendor\//, '');
+      const p = nodePaths[i] || '';
+      let plane = 0;
+      if (aRaw === 'Util' || aRaw === 'Axioms' || aRaw === 'Mathlib' || aRaw === '(Root)' || aRaw === 'Computable' || aRaw === 'ThirdParty') {
+        plane = 0;
+      } else if (aRaw === 'Logic' || aRaw === 'Meta' || aRaw === 'CategoryTheory') {
+        plane = 1;
+      } else if (aRaw === 'Algebra' || aRaw === 'NumberTheory' || aRaw === 'Combinatorics') {
+        plane = 2;
+      } else if (aRaw === 'Topology' || aRaw === 'Geometry' || aRaw === 'Probability' || aRaw === 'Targets') {
+        plane = 3;
+      } else if (aRaw === 'Analysis' || aRaw === 'EllipticPdes') {
+        plane = 4;
+      } else if (aRaw === 'QuantumInfo' || aRaw === 'Foundations') {
+        plane = 5;
+      } else if (aRaw === 'Validation' || p.startsWith('PhysProof.Physics.QFT.') || p.startsWith('PhysProof.Physics.Cosmology.') || p.startsWith('PhysProof.Physics.GUT.')) {
+        plane = 7;
+      } else if (aRaw === 'Physics') {
+        plane = 6;
+      } else {
+        plane = 3;
+      }
+      nsU8[i] = plane;
+    }
+  }
   graphWasm.analyze_and_layout(Math.max(1, laneBounds.length));
   const sumU32 = new Uint32Array(graphWasm.memory.buffer, graphWasm.summary_ptr(), 8);
   const maxLayer = sumU32[0] || 1;
@@ -2457,6 +2499,7 @@ function isNoiseTraceEvent(ev) {
       else searchCntEl.textContent = '';
     }
     stateDirty = true;
+    notify3DDirty({ nodes: true });
     return matchCount;
   }
 
@@ -3237,6 +3280,7 @@ function isNoiseTraceEvent(ev) {
     for (let i = 0; i < nodeCount; i++) stateF32[i * 4] = tags[i];
     refreshFlagBits();
     rebuildParticles();
+    notify3DDirty({ nodes: true, capsules: true });
     return { up: (packed >>> 16) & 0xffff, down: packed & 0xffff };
   }
 
@@ -3631,6 +3675,7 @@ function isNoiseTraceEvent(ev) {
     if (flash > 0) liveF32[id * 4 + 1] = Math.max(liveF32[id * 4 + 1], flash);
     liveF32[id * 4 + 3] = Math.max(liveF32[id * 4 + 3], recency);
     liveDirty = true;
+    notify3DDirty({ nodes: true });
 
     const now = performance.now();
     if (triggerImpulse && (statusChanged || now - nextRec.lastImpulseAt > 450)) {
@@ -3792,6 +3837,7 @@ function isNoiseTraceEvent(ev) {
       updateInspector(id, stats);
       updateBreadcrumbs();
     }
+    if (graph3d?.isActive()) graph3d.flyToNode(id);
   }
 
   function updateVirtualInspector(modPath) {
@@ -3966,6 +4012,9 @@ function isNoiseTraceEvent(ev) {
   function animateEventOnGraph(ev, { followCamera = false, paintCallout = true, resolved = null } = {}) {
     const res = resolved || resolveEventTargets(ev);
     const { primaryId: id, primaryVirt: vMod, allIds, allVirts, op, carriedOver } = res;
+    if (graph3d?.isActive() && (id >= 0 || op.kind === 'fail' || op.kind === 'dispatch')) {
+      graph3d.ingestLiveEvent(ev, { primaryId: id, allIds, op });
+    }
     if (id < 0 && !vMod) return -1;
     const now = performance.now();
     const pk = op.pulseKind;
@@ -4897,6 +4946,7 @@ function isNoiseTraceEvent(ev) {
       liveRailFocusBtn.setAttribute('aria-pressed', liveFocusEnabled ? 'true' : 'false');
     }
     lastOverlayTs = 0;
+    notify3DDirty({ nodes: true });
   }
 
   function setSizeMetric(name) {
@@ -4907,6 +4957,7 @@ function isNoiseTraceEvent(ev) {
             : SIZE_LOC;
     sizeMode = next;
     computeNodeRadii(next);
+    notify3DDirty({ nodes: true });
     if (sizeGroupEl) {
       for (const b of sizeGroupEl.querySelectorAll('.fbtn')) {
         const on = b.dataset.sizeMetric === name;
@@ -4971,6 +5022,7 @@ function isNoiseTraceEvent(ev) {
     if (lensMode === LENS_UNIFICATION) {
       ensurePciSimplexLoaded();
     }
+    notify3DDirty({ nodes: true, trunks: true });
     if (lensGroupEl) {
       let activeLabel = name.toUpperCase();
       for (const b of lensGroupEl.querySelectorAll('.fbtn')) {
@@ -5544,6 +5596,10 @@ function isNoiseTraceEvent(ev) {
   }
   if (zoomInBtn) {
     zoomInBtn.addEventListener('click', () => {
+      if (graph3d?.isActive()) {
+        graph3d.zoomStep(0.76);
+        return;
+      }
       disableFollowOnUserInput();
       camTarget = { panX, panY, zoom: Math.min(18, zoom * 1.38) };
       wakeGraph(700);
@@ -5551,13 +5607,23 @@ function isNoiseTraceEvent(ev) {
   }
   if (zoomOutBtn) {
     zoomOutBtn.addEventListener('click', () => {
+      if (graph3d?.isActive()) {
+        graph3d.zoomStep(1.32);
+        return;
+      }
       disableFollowOnUserInput();
       camTarget = { panX, panY, zoom: Math.max(0.35, zoom / 1.38) };
       wakeGraph(700);
     }, { signal: sig });
   }
   if (zoomFitBtn) {
-    zoomFitBtn.addEventListener('click', () => exitDrillToAtlas(), { signal: sig });
+    zoomFitBtn.addEventListener('click', () => {
+      if (graph3d?.isActive()) {
+        graph3d.resetCamera();
+        return;
+      }
+      exitDrillToAtlas();
+    }, { signal: sig });
   }
   const onGraphKeyDown = (e) => {
     if (paused || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -6371,7 +6437,7 @@ function isNoiseTraceEvent(ev) {
   const o2d = overlayCanvas.getContext('2d');
   let frames = 0;
   let fpsTs = performance.now();
-  let lastFrameTs = fpsTs;
+  lastFrameTs = fpsTs;
   let fps = 0;
 
   // Pre-sorted hub/pillar label priority list for O(k) Meso semantic zoom
@@ -7974,9 +8040,6 @@ function isNoiseTraceEvent(ev) {
 
   const reducedMotion = typeof window !== 'undefined' && Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
   const BEACON_THROTTLE_MS = 55; // ~18 FPS for passive live-beacon pulsing when user is idle
-  let idleUntilTs = performance.now() + 900;
-  let lastIdleStatus = false;
-  let beaconTimer = 0;
 
   function clearBeaconTimer() {
     if (beaconTimer) {
@@ -7985,8 +8048,275 @@ function isNoiseTraceEvent(ev) {
     }
   }
 
+  // =========================================================================
+  // Lazy 3D α Minkowski Causal Observatory Toggle & Toolbar Controls (+0 B cold boot)
+  // =========================================================================
+  let btn3dAlpha = el('graph-3d-alpha');
+  let zGroup3dEl = el('graph-3d-z-group');
+  let btnDirector3d = el('graph-director');
+  let btnAmbient3d = el('graph-ambient');
+  if (layoutGroupEl && !btn3dAlpha) {
+    btn3dAlpha = document.createElement('button');
+    btn3dAlpha.id = 'graph-3d-alpha';
+    btn3dAlpha.className = 'btn g-3d-alpha-btn';
+    btn3dAlpha.type = 'button';
+    btn3dAlpha.setAttribute('aria-pressed', 'false');
+    btn3dAlpha.title = '3D α Ray-Traced Minkowski Causal Observatory (lazy WebGPU / WebGL2)';
+    btn3dAlpha.textContent = '3D α';
+    layoutGroupEl.insertAdjacentElement('afterend', btn3dAlpha);
+  }
+  if (btn3dAlpha && !zGroup3dEl) {
+    zGroup3dEl = document.createElement('div');
+    zGroup3dEl.id = 'graph-3d-z-group';
+    zGroup3dEl.className = 'flag-group g-seg g-3d-z-group';
+    zGroup3dEl.setAttribute('role', 'group');
+    zGroup3dEl.setAttribute('aria-label', '3D Z-axis invariant');
+    zGroup3dEl.hidden = true;
+    for (const [zm, lbl, tip] of [
+      [0, 'Z: CAUSAL', 'Minkowski Causal DAG Depth (67 strictly monotonic strata)'],
+      [1, '8-STACK', '8-Layer Silicon-to-Cosmos Trust Stack planes'],
+      [2, 'DEBT', 'Epistemic Debt Potential Well (pure upper crown, debt pulled downward)'],
+    ]) {
+      const b = document.createElement('button');
+      b.className = zm === 0 ? 'fbtn active' : 'fbtn';
+      b.type = 'button';
+      b.dataset.zmode = String(zm);
+      b.setAttribute('aria-pressed', zm === 0 ? 'true' : 'false');
+      b.title = tip;
+      b.textContent = lbl;
+      zGroup3dEl.appendChild(b);
+    }
+    btn3dAlpha.insertAdjacentElement('afterend', zGroup3dEl);
+  }
+  if (zGroup3dEl && !btnDirector3d) {
+    btnDirector3d = document.createElement('button');
+    btnDirector3d.id = 'graph-director';
+    btnDirector3d.className = 'btn g-3d-sub-btn';
+    btnDirector3d.type = 'button';
+    btnDirector3d.setAttribute('aria-pressed', 'false');
+    btnDirector3d.title = 'Bounded Kinematic Hysteresis Auto-Director (D)';
+    btnDirector3d.textContent = 'DIRECTOR';
+    btnDirector3d.hidden = true;
+    zGroup3dEl.insertAdjacentElement('afterend', btnDirector3d);
+  }
+  if (btnDirector3d && !btnAmbient3d) {
+    btnAmbient3d = document.createElement('button');
+    btnAmbient3d.id = 'graph-ambient';
+    btnAmbient3d.className = 'btn g-3d-sub-btn g-3d-ambient-btn';
+    btnAmbient3d.type = 'button';
+    btnAmbient3d.setAttribute('aria-pressed', 'false');
+    btnAmbient3d.title = '32-inch 4K Chromeless Ambient Active-Screensaver Mode (V)';
+    btnAmbient3d.textContent = '⛶ AMBIENT';
+    btnDirector3d.insertAdjacentElement('afterend', btnAmbient3d);
+  }
+
+  function sync3DToolbarUi(on) {
+    if (btn3dAlpha) {
+      btn3dAlpha.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn3dAlpha.classList.toggle('active', on);
+    }
+    if (zGroup3dEl) zGroup3dEl.hidden = !on;
+    if (btnDirector3d) {
+      btnDirector3d.hidden = !on;
+      if (!on) {
+        btnDirector3d.classList.remove('active');
+        btnDirector3d.setAttribute('aria-pressed', 'false');
+      }
+    }
+  }
+
+  function syncDirectorBtn(on) {
+    if (!btnDirector3d) return;
+    btnDirector3d.classList.toggle('active', Boolean(on));
+    btnDirector3d.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+
+  function syncAmbientBtn(on) {
+    if (!btnAmbient3d) return;
+    btnAmbient3d.classList.toggle('active', Boolean(on));
+    btnAmbient3d.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+
+  function set3DZMode(mode) {
+    const m = mode === 1 ? 1 : mode === 2 ? 2 : 0;
+    activeZMode3D = m;
+    if (zGroup3dEl) {
+      for (const b of zGroup3dEl.querySelectorAll('.fbtn')) {
+        const isAct = Number(b.dataset.zmode) === m;
+        b.classList.toggle('active', isAct);
+        b.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+      }
+    }
+    graph3d?.setZMode(m);
+  }
+
+  async function set3DAlpha(enable, { directorOn = null, ambientOn = null } = {}) {
+    const next = Boolean(enable);
+    want3DAlpha = next;
+    if (next) {
+      if (directorOn !== null) pendingDirectorOn = directorOn;
+      if (ambientOn !== null) pendingAmbientOn = ambientOn;
+      sync3DToolbarUi(true);
+      if (!graph3d && !graph3dLoading) {
+        graph3dLoading = true;
+        try {
+          const { createGraph3DEngine } = await import(`./graph_3d.js${new URL(import.meta.url).search}`);
+          if (!running) return;
+          graph3d = await createGraph3DEngine({
+            stageEl,
+            labelsEl,
+            calloutEl,
+            graphWasm,
+            nodeCount,
+            edgeCount,
+            rows,
+            nodePaths,
+            areaIds,
+            nodeFlags,
+            nodeRadii,
+            nodeShapes,
+            nodeAxiomMask,
+            nodeScopeGrade,
+            nodeEmpTier,
+            nodeBridgeTier,
+            nodeConstrPct,
+            nodeElabMs,
+            nodeDagNodes,
+            epistF32,
+            metricsF32,
+            extMetaF32,
+            stateF32,
+            liveF32,
+            layerDepth,
+            debtHop,
+            blastSize,
+            outAdj,
+            inAdj,
+            barrelIds,
+            pillarIds,
+            siliconDirectIds,
+            siliconConeIds,
+            areaSectorLabels,
+            subSectorMeta,
+            resolveModuleId,
+            onOpenLiveFeed,
+            onOpenSource,
+            onDirectorChange: syncDirectorBtn,
+            onAmbientChange: syncAmbientBtn,
+            getViewState: () => ({
+              lensMode,
+              sizeMode,
+              selectedId,
+              hoveredId,
+              hasSearch,
+              liveFocusEnabled,
+            }),
+            getActiveCallout: () => activeCalloutEvent,
+            onHoverNode: (hit) => {
+              if (hit === hoveredId) return;
+              hoveredId = hit;
+              if (graphWasm.compute_hover_hood) {
+                graphWasm.compute_hover_hood(selectedId < 0 ? hit : -1);
+                for (let i = 0; i < nodeCount; i++) liveF32[i * 4 + 2] = hoverTagU8[i];
+                liveDirty = true;
+              }
+              if (selectedId < 0 && !selectedVirtualMod) {
+                updateInspector(hit, null);
+              }
+              notify3DDirty({ nodes: true, capsules: true });
+            },
+            onSelectNode: (hit) => {
+              selectedVirtualMod = '';
+              selectedId = hit;
+              if (hit >= 0) {
+                drilledDomainAid = areaIds[hit];
+                const ssId = subSectorOfNode[hit];
+                drilledSubSectorId = ssId < subSectorMeta.length && subSectorMeta[ssId]?.isSub ? ssId : -1;
+              }
+              const stats = computeCone(selectedId);
+              updateInspector(selectedId, selectedId >= 0 ? stats : null);
+              updateBreadcrumbs();
+              notify3DDirty({ nodes: true, capsules: true });
+            },
+            onStatusText: (txt) => {
+              if (statusEl) statusEl.textContent = txt;
+            },
+          });
+          if (!running) {
+            graph3d.destroy();
+            graph3d = null;
+            return;
+          }
+          if (activeZMode3D !== 0) graph3d.setZMode(activeZMode3D);
+          if (rawLatestBuild) graph3d.ingestBuildSnapshot(rawLatestBuild);
+        } catch (err) {
+          console.warn('[graph] Failed to mount 3D α:', err?.message || err);
+          want3DAlpha = false;
+          pendingDirectorOn = null;
+          pendingAmbientOn = null;
+          sync3DToolbarUi(false);
+          return;
+        } finally {
+          graph3dLoading = false;
+        }
+      }
+      if (graph3d && want3DAlpha) {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        graph3d.setPaused(paused);
+        if (!graph3d.isActive() || graph3d.isExiting()) graph3d.enter3D({ panX, panY, zoom });
+        if (pendingDirectorOn !== null) {
+          const dVal = pendingDirectorOn;
+          pendingDirectorOn = null;
+          graph3d.setDirectorEnabled(dVal);
+        }
+        if (pendingAmbientOn !== null) {
+          const aVal = pendingAmbientOn;
+          pendingAmbientOn = null;
+          graph3d.setAmbientMode(aVal);
+        }
+      }
+    } else {
+      pendingDirectorOn = null;
+      pendingAmbientOn = null;
+      sync3DToolbarUi(false);
+      syncAmbientBtn(false);
+      if (graph3d?.isActive()) {
+        graph3d.exit3D({ panX, panY, zoom }, () => {
+          lastOverlayTs = 0;
+          lastCamKey = '';
+          wakeGraph(900);
+        });
+      }
+    }
+  }
+
+  btn3dAlpha?.addEventListener('click', () => {
+    set3DAlpha(!want3DAlpha);
+  }, { signal: sig });
+  zGroup3dEl?.addEventListener('click', (e) => {
+    const b = e.target.closest('.fbtn');
+    if (b?.dataset.zmode != null) set3DZMode(Number(b.dataset.zmode));
+  }, { signal: sig });
+  btnDirector3d?.addEventListener('click', () => {
+    if (!graph3d?.isActive() || graph3d.isExiting()) {
+      set3DAlpha(true, { directorOn: true });
+    } else {
+      graph3d.setDirectorEnabled(!graph3d.isDirectorEnabled());
+    }
+  }, { signal: sig });
+  btnAmbient3d?.addEventListener('click', () => {
+    if (graph3d?.isAmbientMode()) {
+      graph3d.setAmbientMode(false);
+    } else {
+      set3DAlpha(true, { directorOn: true, ambientOn: true });
+    }
+  }, { signal: sig });
+
   function scheduleNextFrame() {
-    if (!running || paused || document.hidden || rafId) return;
+    if (!frameLoopReady || !running || paused || document.hidden || rafId || graph3d?.isActive()) return;
     clearBeaconTimer();
     rafId = requestAnimationFrame(frame);
   }
@@ -8602,6 +8932,7 @@ function isNoiseTraceEvent(ev) {
       updateInspector(selectedId, computeCone(selectedId));
     }
     lastOverlayTs = 0;
+    if (graph3d?.isActive()) graph3d.ingestBuildSnapshot(build);
     wakeGraph(600);
   }
 
@@ -8630,12 +8961,21 @@ function isNoiseTraceEvent(ev) {
   syncScrubberUi();
   frameLoopReady = true;
   scheduleNextFrame();
+  if (typeof location !== 'undefined') {
+    const sp = new URLSearchParams(location.search);
+    if (sp.get('ambient') === '1' || sp.get('tv') === '1') {
+      set3DAlpha(true, { directorOn: true, ambientOn: true });
+    } else if (sp.get('3d') === '1') {
+      set3DAlpha(true);
+    }
+  }
 
   return {
     setPaused(nextPaused) {
       const p = Boolean(nextPaused);
       if (paused === p) return;
       paused = p;
+      graph3d?.setPaused(p);
       if (paused) {
         if (rafId) {
           cancelAnimationFrame(rafId);
@@ -8650,6 +8990,9 @@ function isNoiseTraceEvent(ev) {
         wakeGraph(700);
       }
     },
+    set3DAlpha,
+    set3DZMode,
+    get3DState: () => graph3d?.getDebugState() || null,
     pulseModule(modPath) {
       animateEventOnGraph({ seq: 0, ts: Date.now(), kind: 'thinking', module: modPath, text: 'Active module pulse' }, { followCamera: followEnabled, paintCallout: false });
       wakeGraph(800);
@@ -8785,10 +9128,12 @@ function isNoiseTraceEvent(ev) {
       if (!Array.isArray(prevInFlightList) || !prevInFlightList.length) return 0;
       let landed = 0;
       const now = performance.now();
+      const landedIds = [];
       for (const modPath of prevInFlightList) {
         const id = resolveModuleId(modPath);
         if (id < 0 || isHiddenBarrel(id)) continue;
         landed++;
+        landedIds.push(id);
         setNodeLiveStatus(id, LIVE_BUILT, {
           ts: Date.now(),
           flash: 1.0,
@@ -8799,6 +9144,7 @@ function isNoiseTraceEvent(ev) {
         if (builtToasts.length > 12) builtToasts.shift();
       }
       if (landed > 0) {
+        if (graph3d?.isActive()) graph3d.celebrateLanded(landedIds);
         renderLiveSignalRail();
         rebuildParticles();
         lastOverlayTs = 0;
@@ -8849,6 +9195,10 @@ function isNoiseTraceEvent(ev) {
       computeCone(-1);
       updateInspector(-1, null);
       updateBreadcrumbs();
+      if (graph3d?.isActive()) {
+        graph3d.resetCamera();
+        notify3DDirty({ nodes: true, capsules: true });
+      }
     },
     destroy() {
       running = false;
@@ -8858,6 +9208,12 @@ function isNoiseTraceEvent(ev) {
         cancelAnimationFrame(rafId);
         rafId = 0;
       }
+      try { graph3d?.destroy(); } catch (_) {}
+      graph3d = null;
+      try { btn3dAlpha?.remove(); } catch (_) {}
+      try { zGroup3dEl?.remove(); } catch (_) {}
+      try { btnDirector3d?.remove(); } catch (_) {}
+      try { btnAmbient3d?.remove(); } catch (_) {}
       mountAbort.abort();
       if (labelsEl) labelsEl.replaceChildren();
       canvasRO?.disconnect();
