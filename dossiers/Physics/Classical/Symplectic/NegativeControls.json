@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "de3902a3fe89bf04b3a72ad0e07a5e9e9c34e6cd3dfdaaa029b9237f7f27492f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+    "empirical_links_sha256": "7269faf1d4167226e44afff879e05b3cbc249a3deecc521419540c96a3bd05f7"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -17,7 +17,7 @@
     "proof_engine": "Computes determinants and energy factors for one step."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "none",
+    "headline_scope_grade": "refutes",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [

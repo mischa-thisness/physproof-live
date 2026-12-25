@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "4587fd996d57f77c42ce13c1da7bd93be3af910274aa7723175bead36692a3f0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+    "empirical_links_sha256": "cca9cebabf6b84c1411834b5a89e1c64729f124aa7f020d535f79aa3733d3ac4"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -17,7 +17,7 @@
     "proof_engine": "Completes the square in each coordinate."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "whole",
+    "headline_scope_grade": "refutes",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
