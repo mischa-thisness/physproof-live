@@ -25,6 +25,117 @@
   },
   "milestones": [
     {
+      "id": "yang-mills-and-reconstruction-axioms-restated",
+      "short_label": "Two axioms restated",
+      "date_utc": "2026-12-25T16:20:00Z",
+      "title": "The Yang–Mills and reconstruction axioms now say something",
+      "summary": "Lean could prove two of the library's axioms from the rest of it, so they assumed nothing and said nothing. Both now have a real statement. The Yang–Mills axiom assumes a form of the open prize problem: for every compact simple group, limits of Wilson lattices give local fields with one mass gap. The reconstruction axiom assumes the Osterwalder–Schrader theorem for a finite family of tensor fields, and the version for one field now follows from it. Neither axiom is proved, and a review that finds no contradiction doesn't show that they are true. Five headlines rest on both and stay graded toy_model. Their pages name what the Yang–Mills axiom leaves out, such as the operator product expansion.",
+      "commits": {
+        "physproof": "325688e4103a07bdca62f5837ca44b617061f82f",
+        "physproof_system": "1440442",
+        "physproof_live": "b59dc5b0"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.54",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Four blind reviews: the first three rejected earlier versions, and three separate reviewers passed the last one. They read the code and argued by hand. The full build on stock Lean v4.37.0 covers 70,547 audited and 59,328 generated declarations, with no errors.",
+        "escape_hatches": 0,
+        "print_axioms": "The five Yang–Mills headlines use both restated axioms and Lean's three standard ones. The library still has 61 project axioms."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 34,
+        "e3_witnesses": 679,
+        "whole_headlines": 140,
+        "deep_dossiers": 1891,
+        "live_axioms": 61,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 143
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 9,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.QFT.Axioms.SchwingerFamily",
+          "PhysProof.Physics.QFT.Axioms.SchwingerFamilyControls",
+          "PhysProof.Physics.QFT.Axioms.SchwingerFamilyOneField",
+          "PhysProof.Physics.QFT.Axioms.SchwingerHierarchy",
+          "PhysProof.Physics.QFT.Axioms.SchwingerHierarchyControls",
+          "PhysProof.Physics.QFT.Constructive.WilsonContinuumLimit",
+          "PhysProof.Physics.QFT.Constructive.YangMillsFields",
+          "PhysProof.Physics.QFT.Constructive.YangMillsFieldsControls",
+          "PhysProof.Physics.QFT.FreeField.FreeScalarTwoPointTube"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Physics.QFT.Axioms.Reconstruction",
+          "PhysProof.Targets.GrandUnification",
+          "PhysProof.Targets.MassGapFromLattice",
+          "PhysProof.Targets.MassGapFromOS",
+          "PhysProof.Targets.YangMillsMassGap"
+        ],
+        "root_gates": [
+          "PhysProof.Axioms.AxiomLists",
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.TagRegistry",
+          "PhysProof.Validation.RootGates"
+        ]
+      },
+      "pp_tags": [
+        "PP-0002",
+        "PP-0003",
+        "PP-0011",
+        "PP-0012",
+        "PP-0013",
+        "PP-0014",
+        "PP-0346",
+        "PP-0347",
+        "PP-0348",
+        "PP-0349"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "YM-AXIOM-AUDIT-01",
+          "title": "Added fields that could all vanish",
+          "module": "PhysProof.Physics.QFT.Constructive.YangMillsFields",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Asking that every local lattice quantity is a combination of the fields, with coefficients that may grow as the spacing shrinks. Fields multiplied by the spacing met this and were zero in the limit.",
+          "kernel_fix": "Each family now has independent basis fields, and remainders are also tested against each other. Lean proves that a field rescaled by the spacing fails."
+        },
+        {
+          "id": "YM-AXIOM-AUDIT-02",
+          "title": "A statement too far from the prize problem",
+          "module": "PhysProof.Targets.YangMillsMassGap",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Stating the axiom for the action density alone and still naming it after Yang–Mills existence and mass gap.",
+          "kernel_fix": "The axiom now covers a stress tensor, asymptotic freedom, one gap for all bounded gauge-invariant observables and a field for every local one."
+        }
+      ]
+    },
+    {
       "id": "wrong-values-removed-grades-corrected-in-lean",
       "short_label": "Wrong values removed",
       "date_utc": "2026-12-25T08:48:51Z",
