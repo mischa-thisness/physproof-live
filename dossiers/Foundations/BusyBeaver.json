@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "6dbb2521aa5769a3c326d30786f86004467f354acbdf84b953878d5bf072159c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+    "empirical_links_sha256": "4168aa2df2056e49b51ea2b30380c74bee34f2e1de9693d6a2f8562f29db5938"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -17,7 +17,7 @@
     "proof_engine": "A formula that kept up could be used to decide which programs stop."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "none",
+    "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [

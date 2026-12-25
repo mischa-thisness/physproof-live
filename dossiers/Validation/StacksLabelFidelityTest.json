@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "3d29481561be1da96b1117e725143e8b576362077cceb10d73a313b6d1511669",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "5d2986576cd2a234c712bf9a7b27e2e611d9029cf6ca9fa642cbb13ee110109a"
+    "empirical_links_sha256": "fd41085a643c16b43fb5c38b8550ed1678e10c2ae385cddc2ecc94c7893aaf9e"
   },
   "coverage_tier": "kernel_only",
   "provenance": {
@@ -17,7 +17,7 @@
     "proof_engine": "Checks the counts."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "none",
+    "headline_scope_grade": "refutes",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [

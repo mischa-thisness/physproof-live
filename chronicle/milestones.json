@@ -25,6 +25,105 @@
   },
   "milestones": [
     {
+      "id": "tag-scope-parity-0f5x-closure-pillars-popover",
+      "short_label": "100% 0F5X & 263/263 Scopes",
+      "date_utc": "2026-12-25T05:35:00Z",
+      "title": "100% Tag-to-Scope Parity (263/263), 134/134 Native 0F5X Premise Closure, Bumped-Universe Repairs & Lazy Pillars Popover",
+      "summary": "Closed every remaining unscoped legacy landmark (73 tags) plus 9 DeepMind root landmarks (PP-0333–PP-0341) in HeadlineScopeLedger.lean for 100% 1:1 Tag-to-Scope parity (227 root / 263 total: 140 whole, 57 clauses, 37 special_case, 1 conditional_on, 18 toy_model, 10 refutes), repaired both bumped-universe headline catches (MState.pure_separable_iff_traceLeft_pure and PP-0127 strongQD_isometricSBS_approximation), added 58 pure-kernel 0F5X premise witnesses (69→127 total / 107 root) reaching 134/134 = 100% project premise heads witnessed across all 227 root headlines with 0 refutable and 0 bumped-universe, and shipped the lazy-loaded DEPTH & PILLARS breakdown popover (strict CSP, SVG stacked bars, app.js <= 132 KB) plus docs_data.js deduplication and refutes gate parity.",
+      "commits": {
+        "physproof": "2b3dbaa257e12a6f08dccbf365f027ab5305fc51",
+        "physproof_system": "687cbd4",
+        "physproof_live": "d5a23dfb"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.50",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Unanimous blind 3-mode /lean-audit PASS across all 3 workstreams (vacuity_hunter, warrant_fidelity_auditor, axiom_and_def_surface_auditor); Colab stock Lean v4.37.0 RootGates exit 0 (25,467 jobs, 0 errors across 8 strict root linters over 70,511 audited + 59,495 auto-generated decls, 227 headlines probed: 0 refutable, 0 bumped-universe, 134/134 project premise heads witnessed).",
+        "escape_hatches": 0,
+        "print_axioms": "Strictly [propext, Classical.choice, Quot.sound] on repaired universe-polymorphic headlines and all 58 new 0F5X witnesses (assert_pure_kernel); 61 live / 62 retired project axioms; 0 vendored axioms."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 34,
+        "e3_witnesses": 683,
+        "whole_headlines": 140,
+        "deep_dossiers": 1885,
+        "live_axioms": 61,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 143
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 46,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.QuantumInfo.Entanglement",
+          "PhysProof.Physics.Quantum.PureMarginal",
+          "PhysProof.Physics.Quantum.MultipartiteGramEntropy",
+          "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastStrongQDApproximation"
+        ],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.TagRegistry",
+          "PhysProof.Validation.RootGates"
+        ]
+      },
+      "pp_tags": [
+        "PP-0127",
+        "PP-0333",
+        "PP-0334",
+        "PP-0335",
+        "PP-0336",
+        "PP-0337",
+        "PP-0338",
+        "PP-0339",
+        "PP-0340",
+        "PP-0341"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "0F5X-AUDIT-01",
+          "title": "Eliminated bumped-universe trivialization surfaces in Entanglement and PP-0127 strongQD",
+          "module": "PhysProof.QuantumInfo.Entanglement",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Leaving heterogeneous universe parameters (u, v) on MState.pure_separable_iff_traceLeft_pure and strongQD_isometricSBS_approximation where #probe_premises flagged bumped-universe instantiations, or duplicating strongQD and inflating partialDomainJunk.",
+          "kernel_fix": "Aligned both headlines cleanly to single universe .{u} (keeping internal _het bridge callers in PureMarginal & MultipartiteGramEntropy) with zero semantic weakening and zero new partialDomainJunk pins; verified 0 bumped-universe across all 227 root headlines."
+        },
+        {
+          "id": "0F5X-AUDIT-02",
+          "title": "Graded all 10 formal refutations and negative controls explicitly as refutes instead of overstating positive scope",
+          "module": "PhysProof.Validation.HeadlineScopeLedger",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Grading negative controls and refutation witnesses (PP-0119..0123, PP-0125, PP-0142..0144, PP-0154) as whole/clauses or leaving 73 legacy tags unscoped.",
+          "kernel_fix": "Added explicit refutes support end-to-end across HeadlineScopeLedger, formalization.yaml, check_lean_hygiene.py, extract_physproof.py, sync_formalization_yaml.py, and docs_gate.json; closed 263/263 1:1 Tag-to-Scope parity with honest not_verified clauses."
+        }
+      ]
+    },
+    {
       "id": "evidence-grades-corrected-downward",
       "short_label": "Evidence grades corrected",
       "date_utc": "2026-12-25T02:18:00Z",

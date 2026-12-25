@@ -130,7 +130,7 @@
           </span>
           <span class="hud-viz" id="hud-viz-decls" aria-hidden="true"></span>
         </button>
-        <button class="hud-cell hud-btn hide-sm" id="hud-cell-pillars" data-hud-act="filter" type="button" title="Filter to permanent PP-XXXX pillar modules">
+        <button class="hud-cell hud-btn hide-sm" id="hud-cell-pillars" data-hud-act="filter" type="button" aria-expanded="false" aria-controls="pillars-pop" title="Inspect 9 GUT-PCI pillars, honest scope grades &amp; filter jumps">
           <span class="hud-main">
             <span class="k">DEPTH &amp; PILLARS</span>
             <span class="v c-pillar" id="stat-pillars">—</span>
@@ -1648,6 +1648,8 @@ LIMIT 50</pre>
   </div>
 
   <div id="exhibits-pop" class="shortcuts-pop stack-pop stack-pop-left exhibits-pop" hidden role="dialog" aria-label="Five concrete repository exhibits"></div>
+
+  <div id="pillars-pop" class="shortcuts-pop stack-pop pillars-pop" hidden role="dialog" aria-label="Depth &amp; Pillars breakdown"></div>
 
   <div id="shortcuts-pop" class="shortcuts-pop" hidden role="dialog" aria-label="Keyboard shortcuts">
     <div class="sp-hdr" data-tip-key="shortcuts.hdr">
