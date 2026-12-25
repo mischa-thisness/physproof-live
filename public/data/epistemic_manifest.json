@@ -4,13 +4,13 @@
     {
       "name": "physproof:TRUST.md",
       "digest": {
-        "sha256": "77d460bc5ad4a633083028dd11f63e38dc2dfc5b702ceb821b81a0d0a0c543ea"
+        "sha256": "0a332c3093d8b6cbb89f5f36ba78d018e96c4317cadd95cdd2f1e662166c69b8"
       }
     },
     {
       "name": "physproof:formalization.yaml",
       "digest": {
-        "sha256": "260c2030788484119d30236a3102833d39df97c18caf17e8edac562c4380b88f"
+        "sha256": "fb9cfd115d6a196610b810e8201ff613623805a4772482428f2ae48dd9f861bb"
       }
     },
     {
@@ -34,7 +34,7 @@
     {
       "name": "physproof-live:public/data/proofs.json",
       "digest": {
-        "sha256": "273f6e37e38874dae0f5919492af53f9d897d916d0a33bc5d080e123a6aa318c"
+        "sha256": "7b66d91ed783853a71f64a6999eacbb8919f51952b31d35dd1e229cdc41b03d0"
       }
     },
     {
@@ -52,7 +52,7 @@
     {
       "name": "physproof-live:public/data/meta.json",
       "digest": {
-        "sha256": "c2e03ccc3652c353aa60205b74d50e71de3340acd39027d323f5c2f277902991"
+        "sha256": "9fb6913d88b8acbc52152cd1ebb7ae0553b9bed99c18f68bbd4ae5977ad5871b"
       }
     }
   ],
@@ -64,22 +64,22 @@
         "council_authority": "CNL-20261220-3702",
         "toolchain": "leanprover/lean4:v4.37.0",
         "mathlib_rev": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
-        "physproof_sha": "c04067845eb5c7f9f91fb3fe6f45e9cfd55dc92d",
+        "physproof_sha": "70d14589271f9ad03c2e4fac4085bdf49c25698b",
         "system_sha": "1440442f2ca2aa5f0cb72fc95b3920eb56e2027d",
         "forge_sha": "180ddbdbfb82cb41afa31ec0580cfe62bf679398",
-        "live_sha": "a825c1cf7b6273e8839af6f0eddab4dcde33b74e"
+        "live_sha": "1e24aa6e007cd4002e8c57ddf7f13f77ecf15685"
       },
       "resolvedDependencies": [
         {
           "uri": "pkg:physproof/physproof:TRUST.md",
           "digest": {
-            "sha256": "77d460bc5ad4a633083028dd11f63e38dc2dfc5b702ceb821b81a0d0a0c543ea"
+            "sha256": "0a332c3093d8b6cbb89f5f36ba78d018e96c4317cadd95cdd2f1e662166c69b8"
           }
         },
         {
           "uri": "pkg:physproof/physproof:formalization.yaml",
           "digest": {
-            "sha256": "260c2030788484119d30236a3102833d39df97c18caf17e8edac562c4380b88f"
+            "sha256": "fb9cfd115d6a196610b810e8201ff613623805a4772482428f2ae48dd9f861bb"
           }
         },
         {
@@ -103,7 +103,7 @@
         {
           "uri": "pkg:physproof/physproof-live:public/data/proofs.json",
           "digest": {
-            "sha256": "273f6e37e38874dae0f5919492af53f9d897d916d0a33bc5d080e123a6aa318c"
+            "sha256": "7b66d91ed783853a71f64a6999eacbb8919f51952b31d35dd1e229cdc41b03d0"
           }
         },
         {
@@ -121,7 +121,7 @@
         {
           "uri": "pkg:physproof/physproof-live:public/data/meta.json",
           "digest": {
-            "sha256": "c2e03ccc3652c353aa60205b74d50e71de3340acd39027d323f5c2f277902991"
+            "sha256": "9fb6913d88b8acbc52152cd1ebb7ae0553b9bed99c18f68bbd4ae5977ad5871b"
           }
         }
       ]
@@ -131,8 +131,8 @@
         "id": "https://physproof.thisness.us/scripts/extract_physproof/v1"
       },
       "metadata": {
-        "invocationId": "epistemic-c04067845eb5",
-        "finishedOn": "2026-12-25T05:59:21Z"
+        "invocationId": "epistemic-70d14589271f",
+        "finishedOn": "2026-12-25T07:09:05Z"
       }
     },
     "epistemic": {
@@ -142,7 +142,7 @@
         "physproof": 97,
         "system": 46,
         "zero_axioms": 72,
-        "proofs_json_sha256": "273f6e37e38874dae0f5919492af53f9d897d916d0a33bc5d080e123a6aa318c",
+        "proofs_json_sha256": "7b66d91ed783853a71f64a6999eacbb8919f51952b31d35dd1e229cdc41b03d0",
         "checked_versions": "physproof-live:public/data/proof-checks.json"
       },
       "security_advisories": [
@@ -230,7 +230,7 @@
       "trust_contracts_summary": {
         "physproof": {
           "schema": "TRUST-SCHEMA-v1",
-          "trust_md_sha256": "77d460bc5ad4a633083028dd11f63e38dc2dfc5b702ceb821b81a0d0a0c543ea",
+          "trust_md_sha256": "0a332c3093d8b6cbb89f5f36ba78d018e96c4317cadd95cdd2f1e662166c69b8",
           "ratchets_count": 9,
           "contract_pins": {
             "pinned_sha": "a3418d307259403f0cf826dbaf59ae32a127101e",
