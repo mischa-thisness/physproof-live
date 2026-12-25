@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - **Evidence Grades in the Lean Source (`dossiers/`, `public/data/*`, `public/data/proofs.json`):** Theorem names, tags and scope texts now carry the same grades as the pages. Only the Hensen 2015 Bell test keeps `E4`. Eight browser proofs were exported and checked again; their keys and links stay the same.
-- **Registry of Predictions (`public/data/lab-omnibus.json`, `scripts/empirical_grades.py`):** `180` predictions instead of `264`, `83` refuted alternatives instead of `99` and `52` measured bands instead of `60`. Fifteen values were wrong or had no source and are gone. Another `69` were theory values or estimates and no longer count as measurements. Seven of the remaining bands are also not measurements and will be moved in a later change.
+- **Registry of Predictions (`public/data/lab-omnibus.json`, `scripts/empirical_grades.py`):** `180` predictions instead of `264`, `83` refuted alternatives instead of `99` and `52` measured bands instead of `60`. Fifteen values were wrong or had no source and are gone. Another `69` were theory values or estimates and no longer count as measurements. Seven of the remaining bands are also not measurements and will be moved in a later change. The lab page's own list had stood still since 14 December at `261`, `97` and `60`; a test now compares it with the Lean build name by name.
 
 ### Fixed
 - **Corrected Values (`dossiers/Validation/`):** The limit from GRB 221009A is now `1.0e20` GeV, and the CHSH value of Aspect 1982 is `2.697`, both as in the papers.

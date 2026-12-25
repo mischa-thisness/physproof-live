@@ -177,7 +177,7 @@ export const LAB_SUITE_CONFIG = {
     assetPath: '/data/lab-omnibus.json',
     publicPath: '/lab-omnibus.json',
     hashRoute: '/#lab',
-    title: 'Empirical Validation Omnibus (261 Predictions · 97 Refutations · 60 Bands)',
+    title: 'Empirical Validation Omnibus (180 Predictions · 83 Refutations · 52 Bands)',
   },
   zeta: {
     r2Key: 'lab/zeta-manifest.json',
@@ -6446,7 +6446,7 @@ export async function handleDiscoveryRoute(
           '/exhibits.json': { get: { summary: 'Curated observatory exhibits', responses: { '200': { description: 'JSON observatory exhibits' } } } },
           '/lab.json': { get: { summary: 'Track 3 v1 E4 raw-data experimental verification manifest (Hensen 2015 8 published Fig. 4a counts, zero-4TU CC0 boundary, 3-state Causal Firewall)', responses: { '200': { description: 'JSON E4 lab manifest' } } } },
           '/lab-pi.json': { get: { summary: 'The π Lab forever append-only manifest (μ(π)=2, Stoneham, BBP, Hot-Spot & Borel normality counter-barrier)', responses: { '200': { description: 'JSON π lab manifest' } } } },
-          '/lab-omnibus.json': { get: { summary: `Empirical Validation Omnibus manifest (${COUNTS.predictions} DirectPriorFree predictions, ${COUNTS.refutations} formal refutations & ${COUNTS.bands} experimental bands)`, responses: { '200': { description: 'JSON empirical omnibus manifest' } } } },
+          '/lab-omnibus.json': { get: { summary: `Empirical Validation Omnibus manifest (${COUNTS.predictions} predictions, ${COUNTS.refutations} formal refutations & ${COUNTS.bands} experimental bands)`, responses: { '200': { description: 'JSON empirical omnibus manifest' } } } },
           '/lab-zeta.json': { get: { summary: 'Zeta, Quantum Chaos & Multipartite Entanglement Lab manifest', responses: { '200': { description: 'JSON zeta lab manifest' } } } },
           '/lab-silicon.json': { get: { summary: 'Formally Modelled Silicon & Zero-Axiom Archaeology Lab manifest (#lab/silicon)', responses: { '200': { description: 'JSON silicon lab manifest' } } } },
           '/lab-quest.json': { get: { summary: 'Empirical Grounding Quest split-kernel expedition manifest', responses: { '200': { description: 'JSON quest lab manifest' } } } },
@@ -6794,7 +6794,7 @@ export async function handleLlmsFullText(request: Request, env: Env): Promise<Re
     if (omniDoc) {
       const oc = (omniDoc.counts || {}) as Record<string, unknown>;
       lines.push(
-        `- **Empirical Validation Omnibus (\`/lab-omnibus.json\`)**: ${oc.predictions ?? 261} DirectPriorFree experimental predictions · ${oc.refutations ?? 97} formally refuted rival bounds · ${oc.bands ?? 60} certified experimental bands`
+        `- **Empirical Validation Omnibus (\`/lab-omnibus.json\`)**: ${oc.predictions ?? 180} registered predictions · ${oc.refutations ?? 83} formally refuted rival bounds · ${oc.bands ?? 52} certified bands, seven of them not measurements`
       );
     }
     if (piDoc) {
