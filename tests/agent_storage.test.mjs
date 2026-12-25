@@ -133,3 +133,25 @@ test('Dossiers come and go with the areas in meta.json, without a deployment', a
   await sync(undefined);
   assert.deepEqual(await answers(), { page: 200, tool: modules, resource: 1 }, 'without a list, nothing may disappear');
 });
+
+test('An old stored copy does not hide the released results of the finished lab runs', async (t) => {
+  const storage = new Map();
+  const site = await serveSite(t, storage);
+  for (const name of ['lab-quest.json', 'lab-sweep.json']) {
+    storage.set(`head/${name}`, JSON.stringify({ title: 'an old copy' }));
+    const released = JSON.parse(fs.readFileSync(path.join(DATA, name), 'utf8'));
+    assert.deepEqual(await (await fetch(`${site}/${name}`)).json(), released);
+
+    // Nothing would read an upload, so the site refuses it and says where the file belongs.
+    for (const target of [name, `head/${name}`]) {
+      assert.equal((await upload(site, target, JSON.stringify(released))).commit_it_as, `public/data/${name}`);
+    }
+  }
+});
+
+test('In the expedition list, only the Bell test of 2015 with its printed counts has grade E4', () => {
+  const quest = JSON.parse(fs.readFileSync(path.join(DATA, 'lab-quest.json'), 'utf8'));
+  const e4 = [...quest.solved, ...quest.discoveries].filter(({ etier }) => etier === 4);
+  assert.deepEqual(e4.map(({ id }) => id), ['sol-hensen2015-e4']);
+  assert.ok(quest.waves.every(({ status }) => status === 'DONE'), 'the list shows a finished expedition as unfinished');
+});

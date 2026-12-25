@@ -361,7 +361,6 @@ test('worker.ts: edge-caches /datasets.json and purges it on every upstream data
     "'/lean-os.json', '/datasets.json'",
     "'/metal-status.json', '/datasets.json'",
     "'/rlvr-dossiers.jsonl', '/datasets.json'",
-    "'/lab-sweep.json', '/datasets.json'",
     "'/lab-magic.json', '/datasets.json'",
     "'/lab-ym.json', '/datasets.json'",
     "'/bench-v1.json', '/datasets.json'",

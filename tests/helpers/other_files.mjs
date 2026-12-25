@@ -62,8 +62,8 @@ export function withOtherFigures(doc, { missing = false } = {}) {
 }
 
 /**
- * The sweep file with everything that its view can show. The released file lacks two of the instruments and some results
- * that the live one has, so these values are invented.
+ * The sweep file with everything that its view can show. Two of the instruments and some results have invented values here,
+ * so that a view with fixed figures in its code is noticed.
  */
 export function wholeSweep() {
   const doc = released('lab-sweep.json');

@@ -297,7 +297,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
   kpiFeed.append(
     domEl('div', 'lq-kpi-k', 'FOREVER APPEND-ONLY LIVE FEED'),
     wsKpiVal,
-    domEl('div', 'lq-kpi-sub', 'wss://physproof.thisness.us/?ch=live&room=lab · 409 monotonic guard on /lab-quest.json')
+    domEl('div', 'lq-kpi-sub', 'wss://physproof.thisness.us/?ch=live&room=lab · results of the finished run in /lab-quest.json')
   );
 
   hudGrid.append(kpiCu, kpiRes, kpiSolved, kpiFeed);

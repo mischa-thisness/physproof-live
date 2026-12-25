@@ -438,7 +438,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
 
   const frameCard = tip(domEl('div', 'lsw-pool-card'), 'lab.sweep.replay');
   const frameVal = domEl('div', 'lsw-pool-v is-amber', MISSING);
-  const frameSub = domEl('div', 'lsw-pool-s', 'Append-only room=lab + R2 monotonic timeline');
+  const frameSub = domEl('div', 'lsw-pool-s', 'Append-only room=lab + results of the finished run');
   frameCard.append(domEl('div', 'lsw-pool-k', 'OBSERVATORY TIMELINE & WITNESSES'), frameVal, frameSub);
   poolGrid.append(u1Card, u2Card, u3Card, cuCard, frameCard);
 

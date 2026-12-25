@@ -194,14 +194,14 @@ export const LAB_SUITE_CONFIG = {
     title: 'Formally Modelled Silicon & Zero-Axiom Archaeology Lab (#lab/silicon)',
   },
   quest: {
-    r2Key: 'head/lab-quest.json',
+    r2Key: null, // only a site release changes it
     assetPath: '/data/lab-quest.json',
     publicPath: '/lab-quest.json',
     hashRoute: '/#lab/quest',
     title: 'Empirical Grounding Quest Split-Kernel Expedition',
   },
   sweep: {
-    r2Key: 'head/lab-sweep.json',
+    r2Key: null, // only a site release changes it
     assetPath: '/data/lab-sweep.json',
     publicPath: '/lab-sweep.json',
     hashRoute: '/#lab/sweep',
@@ -937,9 +937,9 @@ export async function runUnifiedAgentSearch(
       readJsonR2OrAsset<Record<string, unknown>>(env, request, 'lab/pi-manifest.json', '/data/lab-pi.json'),
       readJsonR2OrAsset<Record<string, unknown>>(env, request, 'lab/zeta-manifest.json', '/data/lab-zeta.json'),
       readJsonR2OrAsset<Record<string, unknown>>(env, request, 'lab/silicon-manifest.json', '/data/lab-silicon.json'),
-      readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/lab-quest.json', '/data/lab-quest.json'),
+      readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/data/lab-quest.json'),
       readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/data/lab.json'),
-      readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/lab-sweep.json', '/data/lab-sweep.json'),
+      readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/data/lab-sweep.json'),
       readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/metal-status.json', '/data/metal-status.json'),
       readJsonR2OrAsset<Record<string, unknown>>(env, request, 'forge/status.json', '/data/forge-status.json'),
       readBinaryR2OrAsset(env, request, 'head/physproof.bin', '/data/physproof.bin'),
@@ -3106,7 +3106,7 @@ export async function buildDatasetsCatalog(
     readJsonR2OrAsset<unknown>(env, request, 'head/history.json', '/data/history.json'),
     readJsonR2OrAsset<unknown>(env, request, 'forge/bench-v1.json', '/data/bench-v1.json'),
     readJsonR2OrAsset<unknown>(env, request, null, '/data/lab-omnibus.json'),
-    readJsonR2OrAsset<unknown>(env, request, 'head/lab-sweep.json', '/data/lab-sweep.json'),
+    readJsonR2OrAsset<unknown>(env, request, null, '/data/lab-sweep.json'),
     readJsonR2OrAsset<unknown>(env, request, 'head/lab-magic.json', '/data/lab-magic.json'),
     readJsonR2OrAsset<unknown>(env, request, 'soc/manifest.json', '/data/soc.json'),
     readJsonR2OrAsset<unknown>(env, request, 'riscv/lean-os.json', '/data/lean-os.json'),
@@ -6644,7 +6644,7 @@ export async function handleLlmsFullText(request: Request, env: Env): Promise<Re
     readJsonR2OrAsset<Record<string, unknown>>(env, request, 'lab/pi-manifest.json', '/data/lab-pi.json'),
     readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/data/lab-omnibus.json'),
     readJsonR2OrAsset<Record<string, unknown>>(env, request, 'lab/zeta-manifest.json', '/data/lab-zeta.json'),
-    readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/lab-quest.json', '/data/lab-quest.json'),
+    readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/data/lab-quest.json'),
   ]);
 
   const lines: string[] = [

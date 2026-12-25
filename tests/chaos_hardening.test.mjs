@@ -9,7 +9,6 @@ import {
   handleMcpRequest,
 } from '../src/agent_interop.ts';
 import { processLabPiManifestPut } from '../src/lab_pi_guard.ts';
-import { processLabQuestManifestPut } from '../src/lab_quest_guard.ts';
 import { processLabZetaManifestPut } from '../src/lab_zeta_guard.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -234,28 +233,6 @@ test('Chaos 4: R2 append-only manifest guards enforce optimistic ETag onlyIf loc
   );
   assert.equal(zetaRace.status, 409);
   assert.deepEqual(zetaOpts?.onlyIf, { etagDoesNotMatch: '*' });
-
-  let questOpts = null;
-  const questRace = await processLabQuestManifestPut(
-    JSON.stringify({
-      schema: 'ppl-lab-quest-v1',
-      append_only: true,
-      entries: [],
-      solved: [],
-      blockers: [],
-      discoveries: [],
-    }),
-    {
-      get: async () => null,
-      put: async (_k, _v, opts) => {
-        questOpts = opts;
-        return null;
-      },
-    },
-    dummyCrc
-  );
-  assert.equal(questRace.status, 409);
-  assert.deepEqual(questOpts?.onlyIf, { etagDoesNotMatch: '*' });
 });
 
 test('Chaos 5: md_viewer isSafeHref blocks control chars, protocol-relative // & dangerous schemes', () => {

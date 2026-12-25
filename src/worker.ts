@@ -52,9 +52,7 @@ import {
   metalStatusFeedLine,
   validateMetalStatusPayload,
 } from './metal_status_policy';
-import { processLabQuestManifestPut } from './lab_quest_guard';
 import { processLabSiliconManifestPut } from './lab_silicon_guard';
-import { processLabSweepManifestPut } from './lab_sweep_guard';
 import { processLabZetaManifestPut } from './lab_zeta_guard';
 import {
   crc32HexWasm,
@@ -3121,26 +3119,10 @@ async function handleSyncUpload(
     return jsonResponse(res.body, res.status);
   }
 
-  if (target === 'head/lab-quest.json' || target === 'lab-quest.json' || target === 'lab/quest.json') {
-    const text = await request.text();
-    const res = await processLabQuestManifestPut(text, env.CORPUS_R2, crc32HexWasm);
-    if (res.status === 200) {
-      ctx.waitUntil(purgeEdgeCache(url.origin, ['/lab-quest.json', '/datasets.json']));
-    }
-    return jsonResponse(res.body, res.status);
-  }
 
-  if (target === 'head/lab-sweep.json' || target === 'lab-sweep.json' || target === 'lab/sweep.json') {
-    const text = await request.text();
-    const res = await processLabSweepManifestPut(text, env.CORPUS_R2, crc32HexWasm);
-    if (res.status === 200) {
-      ctx.waitUntil(purgeEdgeCache(url.origin, ['/lab-sweep.json', '/datasets.json']));
-    }
-    return jsonResponse(res.body, res.status);
-  }
 
   // Only a site release changes these lists, so nothing would read a stored copy.
-  if (target && /^(head\/)?(lab-(v2|omnibus|campaigns)|exhibits)\.json$/.test(target)) {
+  if (target && /^(head\/)?(lab-(v2|omnibus|campaigns|quest|sweep)|exhibits)\.json$/.test(target)) {
     return jsonResponse({ error: 'only_a_site_release_changes_this_file', commit_it_as: `public/data/${target.replace('head/', '')}` }, 409);
   }
 
@@ -3803,11 +3785,11 @@ async function dispatchFetch(
   }
 
   if (pathname === '/lab-quest.json') {
-    return handleLabShardJson(request, env, ctx, '/lab-quest.json', 'head/lab-quest.json', '/data/lab-quest.json');
+    return handleLabShardJson(request, env, ctx, '/lab-quest.json', null, '/data/lab-quest.json');
   }
 
   if (pathname === '/lab-sweep.json') {
-    return handleLabShardJson(request, env, ctx, '/lab-sweep.json', 'head/lab-sweep.json', '/data/lab-sweep.json');
+    return handleLabShardJson(request, env, ctx, '/lab-sweep.json', null, '/data/lab-sweep.json');
   }
 
   if (pathname === '/lab-magic.json') {
