@@ -1155,10 +1155,10 @@
       "tier": "PhysProof · Tier-0 CIC₀ E3 Published Data",
       "module": "PhysProof.Validation.RawData.LandauerRawTrajectoryCert",
       "decl": "PhysProof.Validation.RawData.LandauerRawTrajectoryCert.landauer_raw_trajectory_certificate",
-      "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) Landauer erasure certificate on four published averages (E3) from Berut (2012) & Jun-Gavrilov-Bechhoefer (2014) exact rational ln 2 arctanh brackets + sub-Landauer forgery mutants (403 decls, 127.7 KiB gz, 53.9 ms Wasm).",
+      "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) Landauer erasure certificate on the one printed value (E3), 0.71 +/- 0.03 kT from Jun-Gavrilov-Bechhoefer (2014), Table I: exact rational ln 2 arctanh brackets + sub-Landauer forgery mutants (397 decls, 125.6 KiB gz).",
       "url": "/proof-landauer_raw_trajectory_e4.ndjson.gz",
-      "gz_bytes": 130761,
-      "raw_bytes": 817243,
+      "gz_bytes": 128657,
+      "raw_bytes": 805254,
       "zero_axioms": true,
       "wasm_profile": "mobile_instant"
     },
