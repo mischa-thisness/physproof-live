@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.GrandUnification",
   "fingerprints": {
-    "decl_sig_sha256": "28a010339f02328e336beba6fb883ef5074fb5874dd6acc1380a5740285ada62",
+    "decl_sig_sha256": "46642d9038723d202b89ffb0ba2261d1d4e6893b096ef3464b3925b740532758",
     "axiom_closure_sha256": "eb4abdf8113675fc4ffb7e853529c14ee19113e6c27ce78fc91ef207570c7644",
     "empirical_links_sha256": "a8abf40035fd579a30858174d947e879e86129eeb69e344a236c81503d63c687"
   },
@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Packages Spin(10) anomaly cancellation, Georgi-Glashow embedding, proved Casini-Bekenstein Rindler witness (PP-0014), and a placeholder-free Yang-Mills bootstrap.",
+    "plain_thesis": "Packages Spin(10) anomaly cancellation, Georgi-Glashow embedding, the Casini-Bekenstein Rindler witness (PP-0014), and a Yang-Mills mass gap that is assumed, not proved.",
     "formal_envelope": "Establishes suEquiv, suHomeomorph, and concrete SU(5), Pati-Salam, and Spin(10) embeddings.",
-    "proof_engine": "Combines pure-kernel anomaly, embedding, and Rindler relative-entropy proofs; only the Clay mass-gap and classification axioms remain."
+    "proof_engine": "Combines pure-kernel anomaly, embedding, and Rindler relative-entropy proofs; the mass gap rests on the Yang-Mills and reconstruction axioms."
   },
   "epistemic_audit": {
     "headline_scope_grade": "toy_model",
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Standard Model gauge groups embed cleanly into SU(5) and Spin(10), suHomeomorph links SU(n) realizations, and the Rindler witness replaces the Bekenstein placeholder.",
-    "paper_vs_kernel_trap": "grand_unified_bootstrap_unconditional is placeholder-free, but still depends explicitly on the continuum Yang-Mills existence and compact-simple classification axioms.",
+    "paper_vs_kernel_trap": "grand_unified_bootstrap_unconditional is placeholder-free, but its mass-gap clause rests on the Yang-Mills and reconstruction axioms. The first assumes an open problem.",
     "key_equation_ascii": "SM/Z_6 -> SU(5) -> Spin(10); 0 < 2 pi R",
     "glossary_anchors": [
       "headline-scope-ledger"
@@ -104,7 +104,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.grand_unified_proof_su5_unconditional",
-    "informal_claim": "SM/Z_6 embeds in SU(5), anomalies cancel, and YM axiom gives gap.",
+    "informal_claim": "SM/Z_6 embeds in SU(5), anomalies cancel, and two axioms give the gap.",
     "key_tactic_idioms": [
       "refine"
     ],

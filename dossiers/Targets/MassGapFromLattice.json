@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "ee4f9c630e940f8eeec9767fd0a3951795010a2fb9e5ffd82ce6b6cd77049404",
     "axiom_closure_sha256": "b93a5931cf110acd821e598a12abae4808cffbae3ff0687d3930faffbc88ebbe",
-    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+    "empirical_links_sha256": "d3688b4fa7cf8f226d7d394b08ad0349bc4e03b879eb77c86c54f9c1a6982892"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -17,13 +17,13 @@
     "proof_engine": "Normalizes Mathlib's Haar measure and bounds the transfer kernel by 1."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "none",
+    "headline_scope_grade": "toy_model",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
       "PhysProof.lattice_massGap_uniform_hbound_unsatisfiable"
     ],
-    "audit_notes": "The lattice bounds use only the standard axioms; the two continuum theorems rest on custom axioms."
+    "audit_notes": "The lattice bounds use only the standard axioms. The two continuum theorems use a free scalar field, not a lattice limit."
   },
   "literature": {
     "bib_keys": [
@@ -43,9 +43,9 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Assumes a gap between the two largest eigenvalues, and takes the continuum theory from an axiom.",
+    "hypothesis_delta": "Assumes a gap between the two largest eigenvalues.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "scaffolding_or_toy",
       "mathlib4": "Has Haar measure, but no lattice gauge theory.",
       "physlib_physlean": "Covers gauge kinematics in the continuum only.",
       "coq_rocq": "No lattice gauge theory.",

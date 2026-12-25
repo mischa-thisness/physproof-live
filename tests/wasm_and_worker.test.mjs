@@ -2511,7 +2511,8 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   // 1. Compiled chronicle.json & history.json schema + invariants
   assert.equal(chronicleDoc.schema, 'ppl-chronicle-v1');
   assert.ok(Array.isArray(chronicleDoc.milestones) && chronicleDoc.milestones.length >= 6, 'chronicle.json must have >= 6 milestones');
-  assert.equal(chronicleDoc.milestones[0].id, 'wrong-values-removed-grades-corrected-in-lean', 'Latest milestone must be wrong-values-removed-grades-corrected-in-lean');
+  assert.equal(chronicleDoc.milestones[0].id, 'yang-mills-and-reconstruction-axioms-restated', 'Latest milestone must be yang-mills-and-reconstruction-axioms-restated');
+  assert.ok(chronicleDoc.milestones.some((m) => m.id === 'wrong-values-removed-grades-corrected-in-lean'), 'wrong-values-removed-grades-corrected-in-lean must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'evidence-grades-corrected-downward'), 'evidence-grades-corrected-downward must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'path-a-curated-pillar-sweep-pp0279-pp0332'), 'path-a-curated-pillar-sweep-pp0279-pp0332 must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'dr-49df-constructive-ym-fms-gribov'), 'dr-49df-constructive-ym-fms-gribov must remain in chronicle milestones');

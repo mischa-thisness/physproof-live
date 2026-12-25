@@ -552,8 +552,8 @@ def build_price_of_forgetting(physproof_dir: pathlib.Path, live_dir: pathlib.Pat
             raise ValueError(f"Missing Measurement {def_name}")
         return int(m.group(1)) / int(m.group(2)), int(m.group(3)) / int(m.group(4))
 
-    jun_v, jun_u = _parse_meas(ladder_src, "landauer_jun2014_asymptotic")
-    lab_meas = f"Measured {jun_v:.3f} ± {jun_u:.3f} k_B T ln 2 (Jun 2014: 0.71 ± 0.03 kT)"
+    _parse_meas(ladder_src, "landauer_jun2014_asymptotic")
+    lab_meas = "Measured 0.71 ± 0.03 kT for full erasure, extrapolated to slow cycles (Jun 2014, Table I); the limit is kT ln 2 = 0.693 kT"
 
     per_bit_300_zj = kb * temp_def * math.log(2.0) * 1e21
     lab_line = _find_line(lab_src, "LAB 2: Landauer Bit-Erasure Calorimeter")

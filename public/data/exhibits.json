@@ -120,8 +120,8 @@
           "repo": "physproof",
           "path": "CHANGELOG.md",
           "label": "PhysProof CHANGELOG.md (C4)",
-          "url": "/?src=CHANGELOG.md&repo=physproof&line=431",
-          "line": 431,
+          "url": "/?src=CHANGELOG.md&repo=physproof&line=453",
+          "line": 453,
           "kind": "md"
         }
       ],
@@ -677,7 +677,7 @@
           77,
           300
         ],
-        "lab_measurement": "Measured 1.024 ± 0.043 k_B T ln 2 (Jun 2014 Table I; Bérut 2012: 1.02 ± 0.07)",
+        "lab_measurement": "Measured 0.71 ± 0.03 kT for full erasure, extrapolated to slow cycles (Jun 2014, Table I); the limit is kT ln 2 = 0.693 kT",
         "verify_proof_key": "soc_landauer_zeroize",
         "verify_lab_key": "landauer_raw_trajectory_e4",
         "verify_cmos_key": "cmos0_landauer_sky130",
@@ -1082,8 +1082,8 @@
           "repo": "physproof",
           "path": "PhysProof/Physics/Quantum/Contextuality/PeresMerminCert.lean",
           "label": "PeresMerminCert.lean (CIC_0)",
-          "url": "/?src=PhysProof/Physics/Quantum/Contextuality/PeresMerminCert.lean&repo=physproof&line=276",
-          "line": 276
+          "url": "/?src=PhysProof/Physics/Quantum/Contextuality/PeresMerminCert.lean&repo=physproof&line=282",
+          "line": 282
         },
         {
           "repo": "physproof",
@@ -1246,8 +1246,8 @@
           "repo": "physproof",
           "path": "PhysProof/Foundations/Pregeometry/ThreeQutritCodeCert.lean",
           "label": "ThreeQutritCodeCert.lean (CIC_0)",
-          "url": "/?src=PhysProof/Foundations/Pregeometry/ThreeQutritCodeCert.lean&repo=physproof&line=193",
-          "line": 193
+          "url": "/?src=PhysProof/Foundations/Pregeometry/ThreeQutritCodeCert.lean&repo=physproof&line=195",
+          "line": 195
         },
         {
           "repo": "physproof",
