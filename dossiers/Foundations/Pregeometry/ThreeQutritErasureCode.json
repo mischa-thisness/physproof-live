@@ -132,5 +132,11 @@
     ]
   },
   "open_next_step": "Join many such codes into a network.",
-  "history": "Cleve, Gottesman and Lo published this code in 1999 as a way to share a quantum secret. Almheiri, Dong and Harlow used it in 2015 to explain holography."
+  "history": "Cleve, Gottesman and Lo published this code in 1999 as a way to share a quantum secret. Almheiri, Dong and Harlow used it in 2015 to explain holography.",
+  "further_reading": [
+    {
+      "citation": "Cleve, Gottesman & Lo 1999, How to share a quantum secret",
+      "id": "doi:10.1103/PhysRevLett.83.648"
+    }
+  ]
 }

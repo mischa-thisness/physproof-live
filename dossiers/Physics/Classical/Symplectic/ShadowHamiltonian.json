@@ -137,5 +137,11 @@
     ]
   },
   "open_next_step": "Treat many coupled springs.",
-  "history": "The idea of a nearby exact energy became standard in the 1990s; Hairer, Lubich and Wanner explain it in their book."
+  "history": "The idea of a nearby exact energy became standard in the 1990s; Hairer, Lubich and Wanner explain it in their book.",
+  "further_reading": [
+    {
+      "citation": "Hairer, Lubich & Wanner 2003, Geometric numerical integration illustrated by the Stormer-Verlet method",
+      "id": "doi:10.1017/S0962492902000144"
+    }
+  ]
 }

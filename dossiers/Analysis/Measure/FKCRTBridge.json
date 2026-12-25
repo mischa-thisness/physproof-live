@@ -126,5 +126,15 @@
   },
   "open_next_step": "Unpack individual Gromov-Hausdorff distance and Prokhorov measure projections from OAI.FKCRT.MainStatement.",
   "history": "Aldous introduced the continuum random tree in 1991. Sheffield's bijection of 2016 made FK-weighted maps tractable and pointed to a change of behaviour at q = 4.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Aldous 1991, The continuum random tree I",
+      "id": "doi:10.1214/aop/1176990534"
+    },
+    {
+      "citation": "Sheffield 2016, Quantum gravity and inventory accumulation",
+      "id": "doi:10.1214/15-AOP1061"
+    }
+  ]
 }

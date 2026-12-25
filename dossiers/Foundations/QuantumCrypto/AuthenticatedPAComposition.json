@@ -130,5 +130,11 @@
     ]
   },
   "open_next_step": "Allow a quantum memory on the eavesdropper's side.",
-  "history": "Wegman and Carter gave unforgeable tags in 1981. Bennett, Brassard, Crepeau and Maurer developed privacy amplification up to 1995."
+  "history": "Wegman and Carter gave unforgeable tags in 1981. Bennett, Brassard, Crepeau and Maurer developed privacy amplification up to 1995.",
+  "further_reading": [
+    {
+      "citation": "Bennett, Brassard, Crépeau & Maurer 1995, Generalized privacy amplification",
+      "id": "doi:10.1109/18.476316"
+    }
+  ]
 }

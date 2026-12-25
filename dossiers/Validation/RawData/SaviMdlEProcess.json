@@ -114,5 +114,15 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Prove the same for data that arrive one at a time.",
-  "history": "Ville introduced betting tests in 1939. Rissanen's description lengths of 1978 and these bets turned out to be two sides of one idea."
+  "history": "Ville introduced betting tests in 1939. Rissanen's description lengths of 1978 and these bets turned out to be two sides of one idea.",
+  "further_reading": [
+    {
+      "citation": "Ramdas, Grunwald, Vovk & Shafer 2023, Game-theoretic statistics and safe anytime-valid inference",
+      "id": "doi:10.1214/23-STS894"
+    },
+    {
+      "citation": "Grunwald, de Heide & Koolen 2024, Safe testing",
+      "id": "doi:10.1093/jrsssb/qkae011"
+    }
+  ]
 }

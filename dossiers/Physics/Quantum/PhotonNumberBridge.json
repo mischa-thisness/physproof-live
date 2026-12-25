@@ -118,5 +118,15 @@
   "explorer_hooks": null,
   "open_next_step": "Derive the exact classical capacity of multi-mode phase-insensitive.",
   "history": "Guha, Erkmen and Shapiro conjectured the inequality in 2008. It is the quantum relative of Shannon's entropy power inequality.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Guha, Erkmen & Shapiro 2008, The entropy photon-number inequality and its consequences",
+      "id": "arxiv:0710.5666"
+    },
+    {
+      "citation": "De Palma, Trevisan & Giovannetti 2017, Gaussian states minimize the output entropy of one-mode quantum Gaussian channels",
+      "id": "doi:10.1103/PhysRevLett.118.160503"
+    }
+  ]
 }

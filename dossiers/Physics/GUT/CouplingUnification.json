@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes one-loop coupling running, proving the 3/8 GUT Weinberg.",
-    "formal_envelope": "Covers rational beta signs, real inverse coupling running, and exact non-unification.",
-    "proof_engine": "Uses exact rational-real arithmetic via simp."
+    "plain_thesis": "The strengths of three forces change slowly with energy. With the known particles their lines do not meet in one point. With supersymmetric partners they nearly do.",
+    "formal_envelope": "Straight lines for the inverse strengths against the logarithm of the energy, at the leading (one-loop) order.",
+    "proof_engine": "Each pair of lines crosses at one energy, and the crossing points are compared."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -23,40 +23,41 @@
     "adversarial_guards": [
       "PhysProof.mssm_couplings_do_not_unify_exactly"
     ],
-    "audit_notes": "Pure-kernel real/rational one-loop RG algebra certified."
+    "audit_notes": "Kernel-checked. The slopes and the starting values are inputs."
   },
   "literature": {
     "bib_keys": [
-      "CODATA2022",
-      "PDG2022"
+      "GeorgiGlashow1974",
+      "PhysProof2026",
+      "PDG2024"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "CODATA2022",
-        "ref": "Fundamental electrowea",
-        "role": "Metrological constant baseline"
+        "bib_key": "GeorgiGlashow1974",
+        "ref": "Phys. Rev. Lett. 32, 438",
+        "role": "One group for three forces."
       },
       "direct_formalized_source": {
-        "bib_key": "CODATA2022",
-        "ref": "SU(5) GUT unification framework",
-        "role": "GUT normalization and sin^2(theta_W)=3/8 limit"
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof",
+        "role": "The running at one loop and the crossing points."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Assumes integrated linear running in log(mu/mu_0).",
+    "hypothesis_delta": "The slopes are taken as given. They are not computed here from the particles.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Real.log calculus only; no RG.",
-      "physlib_physlean": "Complements SU(5) group scans with.",
-      "coq_rocq": "None",
-      "isabelle_afp": "None",
-      "other_lean": "None"
+      "mathlib4": "Mathlib supplies the general tools, and we know of no matching result there.",
+      "physlib_physlean": "No matching result known to us.",
+      "coq_rocq": "No matching result known to us.",
+      "isabelle_afp": "No matching result known to us.",
+      "other_lean": "No matching result known to us."
     }
   },
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Inverse MS-bar SM gauge couplings.",
+    "observable": "Three inverse coupling strengths at the mass of the Z boson.",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.CrossValidation",
@@ -67,11 +68,63 @@
       }
     ],
     "corpus_validation_links": [],
-    "benchmarks": [],
+    "benchmarks": [
+      {
+        "experiment": "Inverse strength of the first force",
+        "bib_key": "PDG2024",
+        "citation_key": "doi:10.1103/physrevd.110.030001",
+        "year": 2024,
+        "method_apparatus": "World average at the mass of the Z boson.",
+        "measured_value": "59.00",
+        "error_budget": {
+          "stat_1sigma": "0.02",
+          "sys_1sigma": "combined",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "An input to the page, so it tests nothing alone",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      },
+      {
+        "experiment": "Inverse strength of the weak force",
+        "bib_key": "PDG2024",
+        "citation_key": "doi:10.1103/physrevd.110.030001",
+        "year": 2024,
+        "method_apparatus": "World average at the mass of the Z boson.",
+        "measured_value": "29.57",
+        "error_budget": {
+          "stat_1sigma": "0.02",
+          "sys_1sigma": "combined",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "An input to the page, so it tests nothing alone",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      },
+      {
+        "experiment": "Inverse strength of the strong force",
+        "bib_key": "PDG2024",
+        "citation_key": "doi:10.1103/physrevd.110.030001",
+        "year": 2024,
+        "method_apparatus": "World average at the mass of the Z boson.",
+        "measured_value": "8.475",
+        "error_budget": {
+          "stat_1sigma": "0.065",
+          "sys_1sigma": "combined",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "An input to the page, so it tests nothing alone",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
     "regime_and_breakdown": {
-      "validity_envelope": "One-loop logarithmic MS-bar running between M_Z.",
+      "validity_envelope": "Leading order, with no new particles between 91 GeV and the crossing.",
       "where_idealization_breaks": [
-        "Two-loop and GUT/SUSY threshold corrections."
+        "Second-order running, and new particles on the way."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -85,18 +138,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Vacuum polarization shifts inverse couplings linearly in runningCouplingInverse, giving 3/8 at unification.",
-    "paper_vs_kernel_trap": "mssm_couplings_do_not_unify_exactly refutes exact one-loop unification while mssm_crossing_scales_agree bounds the gap.",
-    "key_equation_ascii": "alpha_i^-1(mu) = alpha_i^-1(mu_0) + (b_i / (2*pi))",
+    "physical_picture": "Three hikers start at different heights and climb or descend at steady rates. Do they all meet at one spot? With the known particles they miss each other. With extra partners they come very close.",
+    "paper_vs_kernel_trap": "Close is not exact. The page proves that even the lines with partners miss at this order, so small corrections have to do the rest.",
+    "key_equation_ascii": "1/a_i(E) = 1/a_i(M_Z) + b_i/(2*pi) * ln(E/M_Z);  sin^2 = 3/8 where the first two meet",
     "glossary_anchors": [
       "e-tiers"
-    ]
+    ],
+    "try_it": "Use 59.00 and 29.57. Today sin^2 = 3 x 29.57/(5 x 59.00 + 3 x 29.57) = 0.2312. Where the two are equal it is 3/8 = 0.375. With partners the pairs cross at 2.0e16 and 2.2e16 GeV."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Positivity of unified inverse coupling",
       "formal_binder": "(hα : α_inv > 0)",
-      "what_breaks_if_dropped": "When alpha_inv vanishes, Lean real division evaluates 0 / 0 = 0 instead of the GUT ratio 3/8.",
+      "what_breaks_if_dropped": "With zero for both strengths Lean reads 0/0 as 0, and the value 3/8 is lost.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -111,28 +165,29 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless inverse couplings and sin^2)",
-    "codata_or_pdg_anchor": "PDG EW Z-pole: alpha_1^-1(M_Z) = 59.00.",
-    "characteristic_lab_scale": "M_Z = 91.1876 GeV (~1.461e-8 J, LEP/LHC)",
-    "breakdown_scale": "Lambda_QCD ~ 0.2 GeV (IR confinement)",
+    "si_dimensions": "1",
+    "codata_or_pdg_anchor": "Couplings from the Particle Data Group",
+    "characteristic_lab_scale": "91.19 GeV",
+    "breakdown_scale": "Below 1 GeV, where the strong force is too strong for this method",
     "falsification_protocol": {
-      "observable_inequality": "0.231 <= weinbergAngle_running(59.0, 29.57).",
-      "apparatus_class": "e+e- Z-pole collider (LEP/SLD/FCC-ee)",
-      "refuting_outcome": "Z-pole MS-bar sin^2(theta_W) outside [0.2310]",
+      "observable_inequality": "sin^2 = 0.231 at the Z mass from the two inputs",
+      "apparatus_class": "Electron-positron colliders at the Z mass",
+      "refuting_outcome": "A mixing value that disagrees with the two strengths",
       "executable_check_ref": "PhysProof.xval_s989_sm_gauge_couplings_and_cdf_tension_matches_derived"
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.weinbergAngle_at_GUT",
-    "informal_claim": "Equal positive GUT-normalized U(1) and SU(2) inverse.",
+    "informal_claim": "If the first two inverse couplings are equal and positive, the mixing value is 3/8.",
     "key_tactic_idioms": [
-      "simp",
-      "norm_num"
+      "linear functions of a logarithm",
+      "interval arithmetic"
     ],
-    "anti_goodhart_lesson": "Proves both near-agreement of MSSM crossing logs.",
+    "anti_goodhart_lesson": "Report how far the lines miss, and do not say that they meet.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Add coupled two-loop beta matrices and heavy."
+  "open_next_step": "Add the second-order running.",
+  "history": "Georgi and Glashow proposed one group in 1974, and Georgi, Quinn and Weinberg computed the running in the same year. LEP data showed around 1991 that the lines need help to meet."
 }

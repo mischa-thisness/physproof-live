@@ -139,5 +139,15 @@
     ]
   },
   "open_next_step": "Prove that a change of time variable repairs variable steps.",
-  "history": "Euler published his method in 1768, and Runge and Kutta theirs around 1900."
+  "history": "Euler published his method in 1768, and Runge and Kutta theirs around 1900.",
+  "further_reading": [
+    {
+      "citation": "Calvo & Sanz-Serna 1993, The development of variable-step symplectic integrators, with application to the two-body problem",
+      "id": "doi:10.1137/0914057"
+    },
+    {
+      "citation": "Ge Zhong & Marsden 1988, Lie-Poisson Hamilton-Jacobi theory and Lie-Poisson integrators",
+      "id": "doi:10.1016/0375-9601(88)90773-6"
+    }
+  ]
 }

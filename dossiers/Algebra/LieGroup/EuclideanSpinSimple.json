@@ -121,5 +121,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Pair CompactSimpleLieGroup (Spin 10) with principal-bundle Ehresmann connections to type-check.",
-  "history": "Cartan found spinors in 1913. The splitting in four dimensions is a classical fact about quaternions."
+  "history": "Cartan found spinors in 1913. The splitting in four dimensions is a classical fact about quaternions.",
+  "further_reading": [
+    {
+      "citation": "Baez & Huerta 2010, The algebra of grand unified theories",
+      "id": "doi:10.1090/S0273-0979-10-01294-2"
+    }
+  ]
 }

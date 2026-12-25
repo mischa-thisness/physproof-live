@@ -21,23 +21,25 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "The inputs are totals and errors printed in the papers, not event files. The KamLAND, Daya Bay and T2K papers are still to be added here as benchmarks."
+    "audit_notes": "The inputs are totals and errors printed in the papers, not event files."
   },
   "literature": {
     "bib_keys": [
-      "PDG2024",
-      "PhysProof2026"
+      "PhysProof2026",
+      "KamLAND2008",
+      "DayaBay2012",
+      "T2K2014"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "PDG2024",
-        "ref": "KamLAND PRL 94, 081801 (2005) & PRL 100, 221803 (2008);",
-        "role": "Reactor antineutrino disappearance deficits"
+        "bib_key": "KamLAND2005",
+        "ref": "Phys. Rev. Lett. 94, 081801",
+        "role": "Reactor neutrinos that go missing."
       },
       "direct_formalized_source": {
-        "bib_key": "PDG2024",
-        "ref": "Sec. 14; PRL 100, 221803 (2008); PRL 108, 171803 (2012); PRL 112, 061802 (2014)",
-        "role": "The published counts."
+        "bib_key": "KamLAND2008",
+        "ref": "Phys. Rev. Lett. 100, 221803",
+        "role": "The published counts of KamLAND."
       },
       "modern_refinements": []
     },
@@ -57,7 +59,65 @@
     "observable": "Published event totals: KamLAND 1609, Daya Bay far hall 10416, T2K 28.",
     "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
-    "benchmarks": [],
+    "benchmarks": [
+      {
+        "experiment": "Reactor neutrinos after about 180 km",
+        "bib_key": "KamLAND2008",
+        "citation_key": "doi:10.1103/physrevlett.100.221803",
+        "year": 2008,
+        "method_apparatus": "A tank of 1000 tons of liquid that glows, deep in a Japanese mine.",
+        "measured_value": "1609 events",
+        "error_budget": {
+          "stat_1sigma": "40",
+          "sys_1sigma": "combined",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "2179 expected without mixing, so about a quarter is missing",
+        "falsifies_rivals": [
+          "Neutrinos that never change kind"
+        ],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": false
+      },
+      {
+        "experiment": "Reactor neutrinos after 1.6 km",
+        "bib_key": "DayaBay2012",
+        "citation_key": "doi:10.1103/physrevlett.108.171803",
+        "year": 2012,
+        "method_apparatus": "Six identical detectors near and far from reactors in China.",
+        "measured_value": "0.940",
+        "error_budget": {
+          "stat_1sigma": "0.011",
+          "sys_1sigma": "0.004",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "5.1 errors below 1, the share expected without mixing",
+        "falsifies_rivals": [
+          "Neutrinos that never change kind"
+        ],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": false
+      },
+      {
+        "experiment": "Electron neutrinos in a muon neutrino beam",
+        "bib_key": "T2K2014",
+        "citation_key": "doi:10.1103/physrevlett.112.061802",
+        "year": 2014,
+        "method_apparatus": "A beam sent 295 km across Japan.",
+        "measured_value": "28 events",
+        "error_budget": {
+          "stat_1sigma": "5.3",
+          "sys_1sigma": "combined",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "4.92 expected without mixing",
+        "falsifies_rivals": [
+          "Neutrinos that never change kind"
+        ],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": false
+      }
+    ],
     "regime_and_breakdown": {
       "validity_envelope": "Total event counts of three experiments.",
       "where_idealization_breaks": [
@@ -127,5 +187,19 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Fit the mixing angle and the mass difference from the same counts.",
-  "history": "KamLAND reported in 2005 and 2008, Daya Bay in 2012 and T2K in 2014. The 2015 Nobel Prize honoured the earlier discovery at Super-Kamiokande and SNO."
+  "history": "KamLAND reported in 2005 and 2008, Daya Bay in 2012 and T2K in 2014. The 2015 Nobel Prize honoured the earlier discovery at Super-Kamiokande and SNO.",
+  "further_reading": [
+    {
+      "citation": "KamLAND Collaboration 2008, Precision measurement of neutrino oscillation parameters with KamLAND",
+      "id": "doi:10.1103/PhysRevLett.100.221803"
+    },
+    {
+      "citation": "Daya Bay Collaboration 2012, Observation of electron-antineutrino disappearance at Daya Bay",
+      "id": "doi:10.1103/PhysRevLett.108.171803"
+    },
+    {
+      "citation": "T2K Collaboration 2014, Observation of electron neutrino appearance in a muon neutrino beam",
+      "id": "doi:10.1103/PhysRevLett.112.061802"
+    }
+  ]
 }

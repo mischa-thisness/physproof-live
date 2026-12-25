@@ -137,5 +137,11 @@
     ]
   },
   "open_next_step": "Extend the proof to long messages.",
-  "history": "Carter and Wegman introduced universal hashing in 1979 and unforgeable tags in 1981."
+  "history": "Carter and Wegman introduced universal hashing in 1979 and unforgeable tags in 1981.",
+  "further_reading": [
+    {
+      "citation": "Carter & Wegman 1979, Universal classes of hash functions",
+      "id": "doi:10.1016/0022-0000(79)90044-8"
+    }
+  ]
 }

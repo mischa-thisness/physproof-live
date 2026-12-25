@@ -119,5 +119,19 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Prove the field law for generalized free fields, then from the Wightman functions.",
-  "history": "Luders and Pauli proved the theorem in the 1950s, and Jost gave the proof from general axioms in 1957."
+  "history": "Luders and Pauli proved the theorem in the 1950s, and Jost gave the proof from general axioms in 1957.",
+  "further_reading": [
+    {
+      "citation": "Borchert et al. 2022, antiproton-to-proton charge-mass ratio",
+      "id": "doi:10.1038/s41586-021-04203-w"
+    },
+    {
+      "citation": "Ahmadi et al. 2018, 1S-2S transition in antihydrogen",
+      "id": "doi:10.1038/s41586-018-0017-2"
+    },
+    {
+      "citation": "Lüders 1957, Proof of the TCP theorem",
+      "id": "doi:10.1016/0003-4916(57)90032-5"
+    }
+  ]
 }

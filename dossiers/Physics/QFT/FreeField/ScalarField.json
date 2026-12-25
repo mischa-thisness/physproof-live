@@ -119,5 +119,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Construct the bounded operators exp(i Phi(f)).",
-  "history": "Jordan and Pauli worked out the commutator for free fields in 1928. Wightman's axioms came in the 1950s."
+  "history": "Jordan and Pauli worked out the commutator for free fields in 1928. Wightman's axioms came in the 1950s.",
+  "further_reading": [
+    {
+      "citation": "Jordan & Pauli 1928, Zur Quantenelektrodynamik ladungsfreier Felder",
+      "id": "doi:10.1007/BF02055793"
+    }
+  ]
 }

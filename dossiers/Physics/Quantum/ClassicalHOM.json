@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves that classical pulse mixtures with per-pulse randomized phase.",
-    "formal_envelope": "Covers Fintype mixtures over classical pulse energies.",
-    "proof_engine": "Algebraic deficit identity on pulse mixing combined."
+    "plain_thesis": "When two ordinary light pulses with random phases meet at a beam splitter, joint clicks can drop by at most one half. A deeper drop shows that light comes in photons.",
+    "formal_envelope": "Any finite mixture of pulses with positive energy and random relative phase.",
+    "proof_engine": "The joint signal is a square minus a squared cosine, and the average of the squared cosine is 1/2."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -24,41 +24,40 @@
       "PhysProof.Quantum.ClassicalHOM.first_moment_alone_counterexample",
       "PhysProof.Quantum.ClassicalHOM.marginal_randomization_counterexample"
     ],
-    "audit_notes": "Pure-kernel verified (0 sorry, 0 custom axioms)."
+    "audit_notes": "Kernel-checked with no custom axioms and no gaps."
   },
   "literature": {
     "bib_keys": [
-      "Okamoto2008",
-      "PhysProof2026",
-      "CODATA2022"
+      "HongOuMandel1987",
+      "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Okamoto2008",
-        "ref": "Sec. 2 classical vs mu",
-        "role": "Quantum-optical benchmark contrasting phase-averaged."
+        "bib_key": "HongOuMandel1987",
+        "ref": "Phys. Rev. Lett. 59, 2044",
+        "role": "The dip seen with pairs of photons."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PhysProof.Physics.Quantum.ClassicalHOM",
-        "role": "Direct Lean 4 formalization of Pulse deficit algebra and randomized classical HOM."
+        "ref": "PhysProof",
+        "role": "The limit 1/2 for ordinary light waves."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces continuous uniform phase integrals.",
+    "hypothesis_delta": "The random phase is written as a finite list with the right averages.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Provides Fintype sums and real.",
-      "physlib_physlean": "No classical vs quantum Hong-Ou-Mandel.",
-      "coq_rocq": "No formalized classical pulse-mixture HOM.",
-      "isabelle_afp": "No quantum-optical coincidence visibility formalization.",
-      "other_lean": "Unique to PhysProof; feeds HOMMeasurementBridge."
+      "mathlib4": "Mathlib supplies the general tools, and we know of no matching result there.",
+      "physlib_physlean": "No matching result known to us.",
+      "coq_rocq": "No matching result known to us.",
+      "isabelle_afp": "No matching result known to us.",
+      "other_lean": "No matching result known to us."
     }
   },
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Normalized two-port coincidence visibility V.",
+    "observable": "Depth of the dip in joint clicks behind a beam splitter.",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.HOMDipTest",
@@ -78,27 +77,29 @@
     "corpus_validation_links": [],
     "benchmarks": [
       {
-        "experiment": "HOM dip visibility (Hong-Ou-Mandel 1987)",
-        "bib_key": "CODATA2022",
+        "experiment": "The first photon dip",
+        "bib_key": "HongOuMandel1987",
         "citation_key": "doi:10.1103/physrevlett.59.2044",
         "year": 1987,
-        "method_apparatus": "Hong, Ou & Mandel, PRL 59, 2044 (1987)",
-        "measured_value": "83/100",
+        "method_apparatus": "Photon pairs from a crystal, with an adjustable delay.",
+        "measured_value": "0.83",
         "error_budget": {
-          "stat_1sigma": "combined_only (1/20)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
+          "stat_1sigma": "0.05",
+          "sys_1sigma": "combined",
+          "theory_or_model_err": "none"
         },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
-        "falsifies_rivals": [],
+        "agreement_sigma": "6.6 errors above the classical limit of 1/2",
+        "falsifies_rivals": [
+          "Light as classical waves with random phase"
+        ],
         "indirect_downstream": false,
         "in_physproof_omnibus": true
       }
     ],
     "regime_and_breakdown": {
-      "validity_envelope": "Classical electromagnetic pulse mixtures.",
+      "validity_envelope": "Ordinary light waves with random relative phase.",
       "where_idealization_breaks": [
-        "Indistinguishable single-photon Fock states."
+        "Single photons, which go beyond the limit."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -112,18 +113,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Classical pulses interfere at a beam splitter according to relative phase and overlap q.",
-    "paper_vs_kernel_trap": "The 1/2 visibility bound requires explicit PhaseLaw normalization and second moments.",
-    "key_equation_ascii": "I_+(phi)*I_-(phi) = center^2 - mixing*cos^2(phi)",
+    "physical_picture": "Two water waves on a half-open gate split in many ways, and both sides get some. Two identical photons always leave together through the same side. Joint clicks then vanish, which waves cannot do.",
+    "paper_vs_kernel_trap": "The limit needs the phase to be random for each pulse. Two examples here show that weaker conditions are not enough.",
+    "key_equation_ascii": "visibility <= 1/2 for classical light",
     "glossary_anchors": [
       "hong-ou-mandel"
-    ]
+    ],
+    "try_it": "Two equal pulses give outputs 1 + cos(x) and 1 - cos(x). Their product is 1 - cos(x)^2, with average 1/2. Pulses that do not overlap give 1. So the drop is one half."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Orthogonal mode overlap",
       "formal_binder": "(hq : p.q = 0)",
-      "what_breaks_if_dropped": "Positive overlap with nonzero energies creates a cos(phi)^2 interference term in outputs_product.",
+      "what_breaks_if_dropped": "Pulses that overlap would add an interference term to the baseline.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -138,28 +140,29 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless visibility ratio)",
-    "codata_or_pdg_anchor": "Omnibus HOM 1987 benchmark V_exp = 83/100",
-    "characteristic_lab_scale": "Sub-picosecond SPDC biphoton wavepackets",
-    "breakdown_scale": "Single-photon quantum interference regime (V)",
+    "si_dimensions": "1",
+    "codata_or_pdg_anchor": "None, the limit is a pure number",
+    "characteristic_lab_scale": "Wave packets shorter than a picosecond",
+    "breakdown_scale": "Photons that differ in colour or arrival time",
     "falsification_protocol": {
-      "observable_inequality": "Mixture.visibility <= 1/2",
-      "apparatus_class": "Balanced 50:50 optical beam splitter",
-      "refuting_outcome": "Observing coincidence dip visibility strictly",
+      "observable_inequality": "visibility <= 1/2",
+      "apparatus_class": "A half-silvered mirror with a detector on each side",
+      "refuting_outcome": "Classical pulses with a dip deeper than 1/2",
       "executable_check_ref": "PhysProof.hom_w7_randomized_mixture_and_phase_average_matches_derived"
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Quantum.ClassicalHOM.Mixture.visibility_bounds",
-    "informal_claim": "Every randomized classical pulse mixture with positive baseline has visibility in [0, 1/2].",
+    "informal_claim": "A mixture of classical pulses with random phase has visibility between 0 and 1/2.",
     "key_tactic_idioms": [
-      "norm_num",
-      "have"
+      "average of a squared cosine",
+      "weighted sums"
     ],
-    "anti_goodhart_lesson": "Do not divide by baseline coincidence without positivity and phase-randomization checks.",
+    "anti_goodhart_lesson": "Check the phase condition before using the limit.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend finite PhaseLaw.Randomized mixtures."
+  "open_next_step": "Replace the finite list of phases by a continuous one.",
+  "history": "Hong, Ou and Mandel saw the deep dip in 1987 while measuring the length of photon wave packets."
 }

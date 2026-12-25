@@ -125,5 +125,15 @@
     "date": "2026-12-25",
     "searched": "The QuantumInfo part of the public Physlib repository.",
     "found": "Channels and matrix maps are present there, so this page claims an independent development."
-  }
+  },
+  "further_reading": [
+    {
+      "citation": "Choi 1975, Completely positive linear maps on complex matrices",
+      "id": "doi:10.1016/0024-3795(75)90075-0"
+    },
+    {
+      "citation": "Jamiołkowski 1972, Linear transformations which preserve trace and positive semidefiniteness of operators",
+      "id": "doi:10.1016/0034-4877(72)90011-0"
+    }
+  ]
 }

@@ -118,5 +118,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Do the same for smooth bundles.",
-  "history": "Wu and Yang described gauge fields as bundles in 1975, with the monopole as their example."
+  "history": "Wu and Yang described gauge fields as bundles in 1975, with the monopole as their example.",
+  "further_reading": [
+    {
+      "citation": "Wu & Yang 1975, Concept of nonintegrable phase factors and global formulation of gauge fields",
+      "id": "doi:10.1103/PhysRevD.12.3845"
+    }
+  ]
 }

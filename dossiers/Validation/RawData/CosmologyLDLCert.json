@@ -129,5 +129,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Run the test announced in advance on the next DESI data release.",
-  "history": "The accelerating universe was discovered with supernovae in 1998. The DESI survey reported hints of changing dark energy in 2024 and 2025."
+  "history": "The accelerating universe was discovered with supernovae in 1998. The DESI survey reported hints of changing dark energy in 2024 and 2025.",
+  "further_reading": [
+    {
+      "citation": "DESI Collaboration 2025, DESI DR2 results II: measurements of baryon acoustic oscillations and cosmological constraints",
+      "id": "arxiv:2503.14738"
+    }
+  ]
 }

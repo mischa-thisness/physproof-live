@@ -119,5 +119,15 @@
   "explorer_hooks": null,
   "open_next_step": "Extract explicit constructive constants for threshold dimension d0.",
   "history": "Raz showed in 2016 that learning parities needs much memory or many samples. Sharan, Sidford and Valiant asked the question for real-valued equations in 2019.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Raz 2018, Fast learning requires good memory: a time-space lower bound for parity learning",
+      "id": "doi:10.1145/3186563"
+    },
+    {
+      "citation": "Sharan, Sidford & Valiant 2019, Memory-sample tradeoffs for linear regression with small error",
+      "id": "doi:10.1145/3313276.3316403"
+    }
+  ]
 }

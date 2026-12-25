@@ -127,5 +127,11 @@
       "companion_exponential_gauge_cic0_certificate"
     ]
   },
-  "history": "The zero-axiom version is this project's own work."
+  "history": "The zero-axiom version is this project's own work.",
+  "further_reading": [
+    {
+      "citation": "Call & Velleman 1993, Pascal's matrices",
+      "id": "doi:10.1080/00029890.1993.11990415"
+    }
+  ]
 }

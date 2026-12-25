@@ -137,5 +137,11 @@
     ]
   },
   "open_next_step": "Bring the matrix to tridiagonal form first, where the recipe is safe.",
-  "history": "Sturm counted roots by sign changes in 1829. Givens turned this into a method for matrices in 1954."
+  "history": "Sturm counted roots by sign changes in 1829. Givens turned this into a method for matrices in 1954.",
+  "further_reading": [
+    {
+      "citation": "Golub & van der Vorst 2000, Eigenvalue computation in the 20th century",
+      "id": "doi:10.1016/S0377-0427(00)00413-1"
+    }
+  ]
 }

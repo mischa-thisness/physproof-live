@@ -115,5 +115,11 @@
   "explorer_hooks": null,
   "open_next_step": "Connect OAI.Generator.IsII1Factor to Mathlib VonNeumannAlgebra H and relate single-generator existence.",
   "history": "Von Neumann showed that commutative algebras have a single generator. The question for factors of type II1 stayed open.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Sherman 2012, On cardinal invariants and generators for von Neumann algebras",
+      "id": "doi:10.4153/CJM-2011-048-2"
+    }
+  ]
 }

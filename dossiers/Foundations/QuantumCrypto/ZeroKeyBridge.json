@@ -129,5 +129,15 @@
   },
   "open_next_step": "Bridge OAI.ZeroKey.Density rhoFin onto PhysProof.QuantumInfo.MState to connect zero-key bound entanglement.",
   "history": "The Horodeckis found bound entanglement in 1998, and with Oppenheim they found in 2005 that some of it still gives a key.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Horodecki, Horodecki & Horodecki 1998, Mixed-state entanglement and distillation",
+      "id": "doi:10.1103/PhysRevLett.80.5239"
+    },
+    {
+      "citation": "Horodecki, Horodecki, Horodecki & Oppenheim 2005, Secure key from bound entanglement",
+      "id": "doi:10.1103/PhysRevLett.94.160502"
+    }
+  ]
 }

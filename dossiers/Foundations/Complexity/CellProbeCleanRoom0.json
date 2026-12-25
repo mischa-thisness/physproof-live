@@ -136,5 +136,15 @@
     ]
   },
   "open_next_step": "Prove lower bounds for two looks.",
-  "history": "Andrew Yao introduced this way of counting in 1981, asking whether tables should be sorted."
+  "history": "Andrew Yao introduced this way of counting in 1981, asking whether tables should be sorted.",
+  "further_reading": [
+    {
+      "citation": "Yao 1981, Should tables be sorted?",
+      "id": "doi:10.1145/322261.322274"
+    },
+    {
+      "citation": "Fredman & Saks 1989, The cell probe complexity of dynamic data structures",
+      "id": "doi:10.1145/73007.73040"
+    }
+  ]
 }

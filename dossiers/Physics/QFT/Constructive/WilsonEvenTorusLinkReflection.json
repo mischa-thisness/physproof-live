@@ -122,5 +122,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Use the result to build the transfer matrix for every even side.",
-  "history": "Osterwalder and Schrader found the property for continuous space in 1973, and Osterwalder and Seiler for lattice gauge theory in 1978."
+  "history": "Osterwalder and Schrader found the property for continuous space in 1973, and Osterwalder and Seiler for lattice gauge theory in 1978.",
+  "further_reading": [
+    {
+      "citation": "Fröhlich, Israel, Lieb & Simon 1978, Phase transitions and reflection positivity I",
+      "id": "doi:10.1007/BF01940327"
+    }
+  ]
 }

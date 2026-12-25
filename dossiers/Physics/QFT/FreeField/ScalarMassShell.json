@@ -117,5 +117,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Extend the construction to massless particles.",
-  "history": "Wigner classified particles by mass and spin in 1939, and this is his space for spin 0."
+  "history": "Wigner classified particles by mass and spin in 1939, and this is his space for spin 0.",
+  "further_reading": [
+    {
+      "citation": "Wigner 1939, On unitary representations of the inhomogeneous Lorentz group",
+      "id": "doi:10.2307/1968551"
+    }
+  ]
 }

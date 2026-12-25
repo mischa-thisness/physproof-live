@@ -114,5 +114,15 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Prove that all 981 boxes pass.",
-  "history": "Mark Spong described the swing-up problem for the acrobot in 1995."
+  "history": "Mark Spong described the swing-up problem for the acrobot in 1995.",
+  "further_reading": [
+    {
+      "citation": "Spong 1995, The swing up control problem for the Acrobot",
+      "id": "doi:10.1109/37.341864"
+    },
+    {
+      "citation": "Yang et al. 2024, Lyapunov-stable neural control for state and output feedback",
+      "id": "arxiv:2404.07956"
+    }
+  ]
 }

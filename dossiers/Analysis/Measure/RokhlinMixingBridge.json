@@ -115,5 +115,15 @@
   "explorer_hooks": null,
   "open_next_step": "Relate mixing to the spectrum of the Koopman operator.",
   "history": "Rokhlin asked this question in 1949, and it stayed open for single transformations.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Kalikow 1984, Twofold mixing implies threefold mixing for rank one transformations",
+      "id": "doi:10.1017/S014338570000242X"
+    },
+    {
+      "citation": "Host 1991, Mixing of all orders and pairwise independent joinings of systems with singular spectrum",
+      "id": "doi:10.1007/BF02773866"
+    }
+  ]
 }

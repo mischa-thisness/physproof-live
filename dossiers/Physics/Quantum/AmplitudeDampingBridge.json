@@ -118,5 +118,15 @@
   "explorer_hooks": null,
   "open_next_step": "Construct a Kraus-operator isomorphism between OAI.GAD and PhysProof.QuantumInfo.",
   "history": "Hastings showed in 2009 that the one-use formula fails for some channels, so it has to be proved channel by channel.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Hastings 2009, Superadditivity of communication capacity using entangled inputs",
+      "id": "doi:10.1038/nphys1224"
+    },
+    {
+      "citation": "Khatri, Sharma & Wilde 2020, Information-theoretic aspects of the generalized amplitude-damping channel",
+      "id": "doi:10.1103/PhysRevA.102.012401"
+    }
+  ]
 }

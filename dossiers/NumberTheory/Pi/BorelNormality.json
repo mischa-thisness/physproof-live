@@ -141,5 +141,11 @@
     ]
   },
   "open_next_step": "Prove that normality in base b and in base b^r agree.",
-  "history": "Emile Borel proved in 1909 that almost every number is normal. Donald Wall found the link to the circle in 1949."
+  "history": "Emile Borel proved in 1909 that almost every number is normal. Donald Wall found the link to the circle in 1949.",
+  "further_reading": [
+    {
+      "citation": "Champernowne 1933, The construction of decimals normal in the scale of ten",
+      "id": "doi:10.1112/jlms/s1-8.4.254"
+    }
+  ]
 }

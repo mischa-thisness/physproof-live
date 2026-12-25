@@ -132,5 +132,15 @@
   },
   "open_next_step": "Derive the volume inequality vol(K) vol(K polar) >= 4^n / n! as a Lean corollary.",
   "history": "Mahler made his conjecture in 1939. Artstein-Avidan, Karasev and Ostrover linked it to symplectic size in 2014, and Iriyeh and Shibata proved it in dimension 3 in 2020.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Artstein-Avidan, Karasev & Ostrover 2014, From symplectic measurements to the Mahler conjecture",
+      "id": "doi:10.1215/00127094-2794999"
+    },
+    {
+      "citation": "Iriyeh & Shibata 2020, Symmetric Mahler's conjecture for the volume product in the 3-dimensional case",
+      "id": "doi:10.1215/00127094-2019-0072"
+    }
+  ]
 }

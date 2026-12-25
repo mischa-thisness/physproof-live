@@ -121,5 +121,15 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Prove that the best upper limit is always reached.",
-  "history": "Kitaev introduced the distance in 1997. Watrous wrote it as a convex optimization problem in 2009."
+  "history": "Kitaev introduced the distance in 1997. Watrous wrote it as a convex optimization problem in 2009.",
+  "further_reading": [
+    {
+      "citation": "Watrous 2009, Semidefinite programs for completely bounded norms",
+      "id": "arxiv:0901.4709"
+    },
+    {
+      "citation": "Kitaev 1997, Quantum computations: algorithms and error correction",
+      "id": "doi:10.1070/RM1997v052n06ABEH002155"
+    }
+  ]
 }

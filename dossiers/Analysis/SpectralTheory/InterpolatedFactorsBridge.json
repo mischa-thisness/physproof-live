@@ -115,5 +115,15 @@
   "explorer_hooks": null,
   "open_next_step": "Audit and bridge concrete group von Neumann algebra instantiations L(F_n).",
   "history": "The question goes back to Murray and von Neumann in the 1940s. Dykema and Radulescu showed in the 1990s that these factors are either all isomorphic or pairwise different.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Dykema 1994, Interpolated free group factors",
+      "id": "doi:10.2140/pjm.1994.163.123"
+    },
+    {
+      "citation": "Rădulescu 1994, Random matrices, amalgamated free products and subfactors of the von Neumann algebra of a free group",
+      "id": "doi:10.1007/BF01231764"
+    }
+  ]
 }

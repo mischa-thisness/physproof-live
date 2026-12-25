@@ -134,5 +134,15 @@
   },
   "open_next_step": "Add a matching upper bound for beta < 1, where mixing should take about n log n moves.",
   "history": "Sherrington and Kirkpatrick introduced the model in 1975, and Parisi's solution of 1979 earned a share of the 2021 Nobel Prize.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Sherrington & Kirkpatrick 1975, Solvable model of a spin-glass",
+      "id": "doi:10.1103/PhysRevLett.35.1792"
+    },
+    {
+      "citation": "Parisi 1979, Infinite number of order parameters for spin-glasses",
+      "id": "doi:10.1103/PhysRevLett.43.1754"
+    }
+  ]
 }

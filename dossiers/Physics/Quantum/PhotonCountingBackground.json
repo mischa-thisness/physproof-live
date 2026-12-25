@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Derives zero-delay g2 dilution laws under independent Poisson background.",
-    "formal_envelope": "Proves infinite-series mean and factorial second-moment.",
-    "proof_engine": "Nonnegative double-series HasSum product theorems."
+    "plain_thesis": "Stray light makes a single-photon source look worse than it is. This page gives the exact rule, and shows how to undo the damage.",
+    "formal_envelope": "Any two independent sources of counts with finite averages.",
+    "proof_engine": "The sums over both sources are shown to converge, and the cross term is twice the product of the means."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -23,40 +23,41 @@
     "adversarial_guards": [
       "PhysProof.Quantum.PhotonCountingBackground.correlated_poisson_counterexample"
     ],
-    "audit_notes": "Pure kernel infinite-series probability proof with zero."
+    "audit_notes": "Kernel-checked with no custom axioms and no gaps."
   },
   "literature": {
     "bib_keys": [
       "GlimmJaffe1987",
-      "PhysProof2026"
+      "PhysProof2026",
+      "Somaschi2016"
     ],
     "lineage": {
       "origin": {
         "bib_key": "GlimmJaffe1987",
-        "ref": "Bosonic correlation mo",
-        "role": "Infinite-series moment summability foundation"
+        "ref": "Quantum Physics",
+        "role": "Moments of Poisson laws."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "Multi-photon coincidence noise sensitivity",
-        "role": "Coincidence moment dilution under background counts"
+        "ref": "PhysProof",
+        "role": "How independent background changes g2."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Bundles explicit infinite-series normalization and first.",
+    "hypothesis_delta": "Signal and background are independent by assumption.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Proves nonnegative double-series HasSum products.",
-      "physlib_physlean": "Not covered in PhysLean.",
-      "coq_rocq": "Absent from Coq quantum optics.",
-      "isabelle_afp": "Absent from Isabelle AFP.",
-      "other_lean": "Unique to PhysProof quantum-optics antibunching."
+      "mathlib4": "Mathlib supplies the general tools, and we know of no matching result there.",
+      "physlib_physlean": "No matching result known to us.",
+      "coq_rocq": "No matching result known to us.",
+      "isabelle_afp": "No matching result known to us.",
+      "other_lean": "No matching result known to us."
     }
   },
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Observed zero-delay second-order photon.",
+    "observable": "How often two photons come together, compared with random clicks (g2).",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.AntibunchingBackgroundBridge",
@@ -67,11 +68,31 @@
       }
     ],
     "corpus_validation_links": [],
-    "benchmarks": [],
+    "benchmarks": [
+      {
+        "experiment": "A quantum dot as a source of single photons",
+        "bib_key": "Somaschi2016",
+        "citation_key": "doi:10.1038/nphoton.2016.23",
+        "year": 2016,
+        "method_apparatus": "A dot in a tiny pillar at 4 K, excited by laser pulses.",
+        "measured_value": "0.0028",
+        "error_budget": {
+          "stat_1sigma": "0.0012",
+          "sys_1sigma": "combined",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "Far below 1, so no classical source with random background fits",
+        "falsifies_rivals": [
+          "Light of varying brightness, counted at random"
+        ],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
     "regime_and_breakdown": {
-      "validity_envelope": "Low-flux or number-resolved Hanbury Brown-Twiss.",
+      "validity_envelope": "Weak light, with a background that does not depend on the signal.",
       "where_idealization_breaks": [
-        "Pump-correlated stray fluorescence"
+        "Stray light that arrives together with the signal."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -85,18 +106,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Background counts dilute antibunching in observedG2 toward unit value.",
-    "paper_vs_kernel_trap": "Unlike formal ratios, jointWeight_hasSum proves double-series convergence first.",
-    "key_equation_ascii": "g2_obs = (G2_s + 2 * mu_s * mu_b + G2_b) / (mu_s)",
+    "physical_picture": "Listen for a solo singer in a noisy street. The more street noise you record, the less it sounds like one voice. If you know how loud the street is, you can work out the purity of the voice.",
+    "paper_vs_kernel_trap": "The rule fails when the background follows the signal, such as stray light from the same laser pulse. The page gives an example.",
+    "key_equation_ascii": "g2_seen = 1 - f^2 (1 - g2),  f = signal/(signal + background)",
     "glossary_anchors": [
       "empirical-omnibus"
-    ]
+    ],
+    "try_it": "Take a perfect source, g2 = 0, that gives 90 % of the light. Then g2_seen = 1 - 0.81 = 0.19. So 10 % of stray light alone brings the reading to 0.19."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Product-measure independence of signal",
       "formal_binder": "(jointWeight s b nm)",
-      "what_breaks_if_dropped": "Correlated counts violate product-measure factorization.",
+      "what_breaks_if_dropped": "Counts that rise and fall together change the cross term, and the rule gives the wrong value.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Quantum.PhotonCountingBackground.correlated_poisson_counterexample",
       "witness_module": "PhysProof.Physics.Quantum.PhotonCountingBackground"
@@ -111,28 +133,29 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless normalized factorial)",
-    "codata_or_pdg_anchor": "Classical background floor > 0; Omnibus",
-    "characteristic_lab_scale": "4 K InGaAs micropillar quantum-dot",
-    "breakdown_scale": "Pump-correlated fluorescence or count rates",
+    "si_dimensions": "1",
+    "codata_or_pdg_anchor": "None, the limit is a pure number",
+    "characteristic_lab_scale": "A quantum dot at 4 K",
+    "breakdown_scale": "Stray light at the same moment as the signal",
     "falsification_protocol": {
-      "observable_inequality": "observedG2(s, b) >= (2 * mean_s * mean_b)",
-      "apparatus_class": "Cryogenic Hanbury Brown-Twiss coincidence",
-      "refuting_outcome": "Observed g^(2)(0) below the calibrated",
+      "observable_inequality": "g2_seen = 1 - f^2 (1 - g2)",
+      "apparatus_class": "A beam splitter with two single-photon detectors",
+      "refuting_outcome": "A reading below what the known background allows",
       "executable_check_ref": "PhysProof.somaschi2016_excludes_independent_poisson_background"
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "independent_second_hasSum",
-    "informal_claim": "For independent count laws, the summed-count factorial.",
+    "informal_claim": "For independent counts the second moment of the sum is s2 + 2 s b + b2.",
     "key_tactic_idioms": [
-      "norm_num",
-      "have"
+      "product of two series",
+      "ring arithmetic"
     ],
-    "anti_goodhart_lesson": "Proving HasSum over infinite N x N counts.",
+    "anti_goodhart_lesson": "Test the rule with a background that follows the signal, where it must fail.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Incorporate non-paralyzable detector dead-time."
+  "open_next_step": "Add the short time in which a detector is blind.",
+  "history": "Hanbury Brown and Twiss compared two detectors in 1956. Kimble, Dagenais and Mandel saw photons arrive one by one in 1977."
 }

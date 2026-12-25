@@ -115,5 +115,15 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Prove that the entropy never exceeds ln D.",
-  "history": "Ludwig Boltzmann linked entropy to counting in 1877. Poincare's theorem of 1890 led Zermelo to object that it cannot rise forever."
+  "history": "Ludwig Boltzmann linked entropy to counting in 1877. Poincare's theorem of 1890 led Zermelo to object that it cannot rise forever.",
+  "further_reading": [
+    {
+      "citation": "Goldstein, Lebowitz, Tumulka & Zanghi 2019, Gibbs and Boltzmann entropy in classical and quantum mechanics",
+      "id": "arxiv:1903.11870"
+    },
+    {
+      "citation": "von Neumann 1929 (English 2010), Proof of the ergodic theorem and the H-theorem in quantum mechanics",
+      "id": "doi:10.1140/epjh/e2010-00008-5"
+    }
+  ]
 }

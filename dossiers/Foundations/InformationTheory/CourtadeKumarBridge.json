@@ -120,5 +120,15 @@
   "explorer_hooks": null,
   "open_next_step": "Identify the vendored mutual information with that of PhysProof.",
   "history": "Courtade and Kumar made the conjecture in 2014. It was known for high noise by work of Samorodnitsky.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Courtade & Kumar 2014, Which Boolean functions maximize mutual information on noisy inputs?",
+      "id": "doi:10.1109/TIT.2014.2326877"
+    },
+    {
+      "citation": "Samorodnitsky 2016, On the entropy of a noisy function",
+      "id": "doi:10.1109/TIT.2016.2584625"
+    }
+  ]
 }

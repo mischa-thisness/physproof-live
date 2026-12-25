@@ -141,5 +141,11 @@
     ]
   },
   "open_next_step": "Fix the number of levels per site, as in Theorem 3.",
-  "history": "Cubitt, Perez-Garcia and Wolf proved the result in 2015. It rests on Turing's halting problem of 1936 and on Robinson's tilings of 1971."
+  "history": "Cubitt, Perez-Garcia and Wolf proved the result in 2015. It rests on Turing's halting problem of 1936 and on Robinson's tilings of 1971.",
+  "further_reading": [
+    {
+      "citation": "Robinson 1971, Undecidability and nonperiodicity for tilings of the plane",
+      "id": "doi:10.1007/BF01418780"
+    }
+  ]
 }

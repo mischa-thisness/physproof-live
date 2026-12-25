@@ -12,49 +12,50 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Establishes the sharp 5/6 universal 1-to-2 qubit cloning fidelity.",
-    "formal_envelope": "All CPTPMap channels from one Fin 2 qubit to two.",
-    "proof_engine": "Choi-matrix pairing against a sum-of-squares dual."
+    "plain_thesis": "No machine can copy an unknown qubit perfectly. This page proves the best possible average quality of two copies, 5/6, and gives a machine that reaches it.",
+    "formal_envelope": "Every physically allowed operation that turns one qubit into two.",
+    "proof_engine": "The average quality is a trace against one fixed matrix, and a sum of squares shows that this trace is at most 5/6."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel proof certified by AssertPureKernel."
+    "audit_notes": "Kernel-checked with no custom axioms and no gaps."
   },
   "literature": {
     "bib_keys": [
       "WoottersZurek1982",
-      "CODATA2022"
+      "PhysProof2026",
+      "LamasLinares2002"
     ],
     "lineage": {
       "origin": {
         "bib_key": "WoottersZurek1982",
-        "ref": "Main text, impossibili",
-        "role": "Foundational no-cloning theorem motivating optimal."
+        "ref": "Nature 299, 802",
+        "role": "An unknown quantum state cannot be copied perfectly."
       },
       "direct_formalized_source": {
-        "bib_key": "WoottersZurek1982",
-        "ref": "Box 12.1, approximate quantum cloning limits",
-        "role": "CPTP formulation and 5/6 universal 1-to-2 qubit cloning benchmark"
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof",
+        "role": "The limit 5/6 for every machine that makes two copies."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces continuous SU(2) Haar integration.",
+    "hypothesis_delta": "Six input states stand in for all directions.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Uses finite matrices; no quantum.",
-      "physlib_physlean": "Absent from PhysLean.",
-      "coq_rocq": "Coq covers exact unitary no-cloning.",
-      "isabelle_afp": "AFP covers basic unitary no-cloning.",
-      "other_lean": "Upgrades PhysProof three-qubit BuzekHillery amplitude."
+      "mathlib4": "Mathlib supplies the general tools, and we know of no matching result there.",
+      "physlib_physlean": "No matching result known to us.",
+      "coq_rocq": "No matching result known to us.",
+      "isabelle_afp": "No matching result known to us.",
+      "other_lean": "No matching result known to us."
     }
   },
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Single-copy output fidelity F of 1-to-2.",
+    "observable": "Quality of each of two copies of an unknown qubit.",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumCloningTest",
@@ -102,15 +103,15 @@
     "corpus_validation_links": [],
     "benchmarks": [
       {
-        "experiment": "Copying a single photon, Lamas-Linares and colleagues",
-        "bib_key": "CODATA2022",
+        "experiment": "Copying a single photon",
+        "bib_key": "LamasLinares2002",
         "citation_key": "doi:10.1126/science.1068972",
         "year": 2002,
-        "method_apparatus": "Stimulated emission in a crystal; Lamas-Linares et al., Science 296, 712 (2002)",
+        "method_apparatus": "Stimulated emission in a crystal pumped by a laser.",
         "measured_value": "0.81",
         "error_budget": {
-          "stat_1sigma": "combined_only (0.01)",
-          "sys_1sigma": "not_separately_reported",
+          "stat_1sigma": "0.01",
+          "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
         "agreement_sigma": "2.3 errors below the limit of 5/6",
@@ -120,9 +121,9 @@
       }
     ],
     "regime_and_breakdown": {
-      "validity_envelope": "Trace-preserving completely positive 1-to-2 qubit.",
+      "validity_envelope": "Machines that always deliver two copies.",
       "where_idealization_breaks": [
-        "Unfair post-selection on probabilistic."
+        "Machines that may refuse to answer can do better on the runs they keep."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -136,18 +137,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Cloning an unknown qubit equally across all Bloch axes hits the optimal 5/6 fidelity via bhChannel_fidelity.",
-    "paper_vs_kernel_trap": "Analytic proofs integrate over SU(2) Haar measure, whereas choi_pairing certifies optimality via a finite sum-of-squares scoreOperator.",
-    "key_equation_ascii": "sixStateFidelity(C) = Re(Tr(scoreOperator * choi))",
+    "physical_picture": "A photocopier for quantum states cannot exist, but a blurry one can. This page finds the sharpest blurry copier: each copy points the right way five times out of six.",
+    "paper_vs_kernel_trap": "A machine that copies up and down perfectly looks ideal, until you feed it a state pointing sideways. The limit is for all directions.",
+    "key_equation_ascii": "average F of the two copies <= 5/6",
     "glossary_anchors": [
       "assert-pure-kernel"
-    ]
+    ],
+    "try_it": "A copier made for up and down gets those 2 states right and the 4 sideways states half right: (2 + 4 x 0.5)/6 = 0.667. The best machine gives 5/6 = 0.833 for every state."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Trace-preserving CPTP constraint (choi traceLeft)",
       "formal_binder": "(C : Channel)",
-      "what_breaks_if_dropped": "Relaxing C from a trace-preserving CPTPMap breaks.",
+      "what_breaks_if_dropped": "A machine that may discard bad runs can exceed 5/6 on the rest.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -162,28 +164,29 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless state overlap fidelity Tr(P))",
-    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h.",
-    "characteristic_lab_scale": "780 nm stimulated parametric down-conversion",
-    "breakdown_scale": "Post-selected detector efficiency",
+    "si_dimensions": "1",
+    "codata_or_pdg_anchor": "None, the limit is a pure number",
+    "characteristic_lab_scale": "Single photons",
+    "breakdown_scale": "Runs dropped because a detector missed them",
     "falsification_protocol": {
-      "observable_inequality": "sixStateFidelity(C) = (1/12) * sum_{s=1..6}",
-      "apparatus_class": "Six-state Pauli tomographic characterization",
-      "refuting_outcome": "Fair-sampled trace-preserving six-state",
+      "observable_inequality": "F <= 5/6",
+      "apparatus_class": "A crystal that copies photons by stimulated emission",
+      "refuting_outcome": "Copies above 5/6 with every run counted",
       "executable_check_ref": "PhysProof.cloning_cptp_six_state_and_experiments_matches_derived"
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Quantum.UniversalCloning.bhChannel_fidelity",
-    "informal_claim": "The Buzek-Hillery CPTP cloning channel achieves exact.",
+    "informal_claim": "The machine of Buzek and Hillery gives both copies fidelity 5/6 for every pure input.",
     "key_tactic_idioms": [
-      "norm_num",
-      "rw"
+      "sum of squares",
+      "positive matrices"
     ],
-    "anti_goodhart_lesson": "Evaluating cloning fidelity only on computational basis states misses Pauli superposition loss.",
+    "anti_goodhart_lesson": "Test a copier on sideways states too, since up and down alone can flatter it.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Generalize the 1-to-2 Choi dual certificate."
+  "open_next_step": "Extend the limit to more copies.",
+  "history": "Wootters and Zurek, and Dieks, proved in 1982 that perfect copies are impossible. Buzek and Hillery built the best machine on paper in 1996."
 }

@@ -126,5 +126,15 @@
   },
   "open_next_step": "Bridge FiniteMachine inside the upstream Navier-Stokes universality package directly to Mathlib.",
   "history": "Cardona, Miranda, Peralta-Salas and Presas built Turing-complete flows without viscosity in 2021. Tao had suggested fluid computers as a route to blow-up.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Cardona, Miranda, Peralta-Salas & Presas 2021, Constructing Turing complete Euler flows in dimension 3",
+      "id": "doi:10.1073/pnas.2026818118"
+    },
+    {
+      "citation": "Tao 2016, Finite time blowup for an averaged three-dimensional Navier-Stokes equation",
+      "id": "doi:10.1090/jams/838"
+    }
+  ]
 }

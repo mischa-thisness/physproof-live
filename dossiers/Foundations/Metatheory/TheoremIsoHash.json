@@ -119,5 +119,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Prove the remaining rules in general.",
-  "history": "Lessmann, Henniger, Poesia and Amin proposed such fingerprints for Mathlib in 2026."
+  "history": "Lessmann, Henniger, Poesia and Amin proposed such fingerprints for Mathlib in 2026.",
+  "further_reading": [
+    {
+      "citation": "Di Cosmo 1995, Isomorphisms of types",
+      "id": "doi:10.1007/978-1-4612-2572-0"
+    }
+  ]
 }

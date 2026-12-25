@@ -142,3 +142,28 @@ print(json.dumps({
   const ui = readFileSync(path.join(ROOT, 'public', 'dossier_ui.js'), 'utf8');
   assert.ok(!ui.includes('Absent from Physlib'), 'the page must not claim a search that was not recorded');
 });
+
+test('the compact form keeps the laboratory comparisons and names the right source', () => {
+  const out = runPy(`
+import json, metadata_v2 as mv2
+doc = json.load(open("dossiers/Physics/Quantum/MerminGHZ.json", encoding="utf-8"))
+wire = mv2.wire_compact_dossier(doc)
+back = mv2.hydrate_wire_dossier(wire, doc["module"])
+print(json.dumps({
+    "tier": doc["coverage_tier"],
+    "full": doc["empirical"]["benchmarks"], "back": back["empirical"]["benchmarks"],
+    "source": doc["literature"]["lineage"]["direct_formalized_source"],
+    "back_source": back["literature"]["lineage"]["direct_formalized_source"],
+}))
+`);
+  assert.equal(out.tier, 'standard');
+  assert.ok(out.full.length > 1);
+  assert.equal(out.back.length, out.full.length);
+  for (const [i, b] of out.full.entries()) {
+    for (const key of ['experiment', 'method_apparatus', 'measured_value', 'agreement_sigma', 'year', 'bib_key', 'citation_key']) {
+      assert.equal(out.back[i][key], b[key], key);
+    }
+    assert.equal(out.back[i].error_budget.stat_1sigma, b.error_budget.stat_1sigma);
+  }
+  assert.deepEqual(out.back_source, out.source);
+});

@@ -127,5 +127,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Apply `sdpCrown_ellipsoid_box_lb` layer by layer.",
-  "history": "Bound propagation for ReLU networks grew from the CROWN method of 2018. SDP-CROWN added ellipsoids in 2025."
+  "history": "Bound propagation for ReLU networks grew from the CROWN method of 2018. SDP-CROWN added ellipsoids in 2025.",
+  "further_reading": [
+    {
+      "citation": "Zhang et al. 2018, Efficient neural network robustness certification with general activation functions",
+      "id": "arxiv:1811.00866"
+    }
+  ]
 }

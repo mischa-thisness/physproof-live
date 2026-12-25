@@ -78,7 +78,7 @@
     "corpus_validation_links": [],
     "benchmarks": [
       {
-        "experiment": "Kirchmair 2009 Ca+ singlet <X_KS>",
+        "experiment": "Magic square measured on two calcium ions",
         "bib_key": "Kirchmair2009",
         "citation_key": "doi:10.1038/nature08172",
         "year": 2009,
@@ -89,7 +89,7 @@
           "sys_1sigma": "combined",
           "theory_or_model_err": "(4, 6]"
         },
-        "agreement_sigma": "36.5 sigma > NCHV 4",
+        "agreement_sigma": "36 errors above 4, the limit for prepared answers",
         "falsifies_rivals": [
           "NCHV <= 4"
         ],
@@ -167,5 +167,15 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Allow for measurements that are slightly incompatible.",
-  "history": "Peres and Mermin found the square in 1990. Kirchmair and colleagues measured it with trapped ions in 2009."
+  "history": "Peres and Mermin found the square in 1990. Kirchmair and colleagues measured it with trapped ions in 2009.",
+  "further_reading": [
+    {
+      "citation": "Peres 1990, Incompatible results of quantum measurements",
+      "id": "doi:10.1016/0375-9601(90)90172-K"
+    },
+    {
+      "citation": "Mermin 1990, Simple unified form for the major no-hidden-variables theorems",
+      "id": "doi:10.1103/PhysRevLett.65.3373"
+    }
+  ]
 }

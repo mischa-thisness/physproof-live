@@ -144,6 +144,16 @@ def infer_canonical_pillar(mpath: str, mod_scopes: list[dict[str, Any]] | None =
     return "operator-spectral"
 
 
+def _wire_benchmark(b: dict[str, Any]) -> list[Any]:
+    """One laboratory comparison as a row. `hydrateWireDossierJs` in public/dossier_ui.js reads the same order."""
+    eb = b.get("error_budget") or {}
+    return [
+        b.get("experiment", ""), b.get("method_apparatus", ""), b.get("measured_value", ""),
+        eb.get("stat_1sigma", ""), eb.get("sys_1sigma", ""), b.get("agreement_sigma", ""),
+        b.get("year"), b.get("bib_key", ""), b.get("citation_key", ""), 1 if b.get("indirect_downstream") else 0,
+    ]
+
+
 def wire_compact_dossier(doc: dict[str, Any]) -> dict[str, Any]:
     """Strip duplicate fingerprints and null/empty optional fields for compact wire shard packing."""
     tier = doc.get("coverage_tier", "standard")
@@ -211,6 +221,8 @@ def wire_compact_dossier(doc: dict[str, Any]) -> dict[str, Any]:
                 rb_in.get("validity_envelope", ""),
                 rb_in.get("where_idealization_breaks") or [],
             ]
+            if emp.get("benchmarks"):
+                out["empirical"].append([_wire_benchmark(b) for b in emp["benchmarks"]])
         else:
             for ek_opt in ("e3_kernel_witnesses", "corpus_validation_links", "benchmarks"):
                 if isinstance(emp.get(ek_opt), list) and len(emp[ek_opt]) == 0:
@@ -244,6 +256,10 @@ def wire_compact_dossier(doc: dict[str, Any]) -> dict[str, Any]:
                 lit.get("hypothesis_delta", ""),
                 nov_c,
             ]
+            # Without this entry the reader is told that the last paper of the list is the source.
+            src_d = ((lit.get("lineage") or {}).get("direct_formalized_source") or {})
+            if src_d.get("bib_key") and src_d["bib_key"] != out["literature"][0][-1]:
+                out["literature"].append([src_d["bib_key"], src_d.get("ref", ""), src_d.get("role", "")])
         else:
             if isinstance(lit.get("lineage"), dict):
                 lin = dict(lit["lineage"])
@@ -354,11 +370,12 @@ def hydrate_wire_dossier(
         lit_l = doc["literature"]
         orig_l = lit_l[1] if isinstance(lit_l[1], list) and len(lit_l[1]) >= 3 else ["PhysProof2026", "Sec. 1", "Foundational origin"]
         bks_l = list(lit_l[0] or ["PhysProof2026"])
+        src_l = lit_l[4] if len(lit_l) > 4 and isinstance(lit_l[4], list) and len(lit_l[4]) >= 3 else [bks_l[-1], mod.split(".")[-1], "Direct Lean 4 formalization"]
         lit = {
             "bib_keys": bks_l,
             "lineage": {
                 "origin": {"bib_key": str(orig_l[0] or bks_l[0]), "ref": str(orig_l[1] or "Sec. 1"), "role": str(orig_l[2] or "Foundational origin")},
-                "direct_formalized_source": {"bib_key": bks_l[-1], "ref": mod.split(".")[-1], "role": "Direct Lean 4 formalization"},
+                "direct_formalized_source": {"bib_key": str(src_l[0]), "ref": str(src_l[1]), "role": str(src_l[2])},
                 "modern_refinements": [],
             },
             "hypothesis_delta": str(lit_l[2] or ""),
@@ -395,6 +412,16 @@ def hydrate_wire_dossier(
                 "missing_omnibus_upgrade": None,
             },
         }
+        if len(emp_l) > 5:
+            emp["benchmarks"] = [
+                {
+                    "experiment": r[0], "method_apparatus": r[1], "measured_value": r[2],
+                    "error_budget": {"stat_1sigma": r[3], "sys_1sigma": r[4], "theory_or_model_err": "none"},
+                    "agreement_sigma": r[5], "year": r[6], "bib_key": r[7], "citation_key": r[8],
+                    "indirect_downstream": bool(r[9]), "falsifies_rivals": [], "in_physproof_omnibus": False,
+                }
+                for r in emp_l[5]
+            ]
     else:
         emp = dict(doc.get("empirical") or {})
     etier = str(emp.get("tier") or ek.get("tier") or "E0")

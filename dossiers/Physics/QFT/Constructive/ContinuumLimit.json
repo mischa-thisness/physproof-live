@@ -115,5 +115,15 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Tie gapAtSpacing to the gaps of a real lattice.",
-  "history": "Gross, Wilczek and Politzer discovered asymptotic freedom in 1973 and shared the 2004 Nobel Prize."
+  "history": "Gross, Wilczek and Politzer discovered asymptotic freedom in 1973 and shared the 2004 Nobel Prize.",
+  "further_reading": [
+    {
+      "citation": "Gross & Wilczek 1973, asymptotic freedom",
+      "id": "doi:10.1103/PhysRevLett.30.1343"
+    },
+    {
+      "citation": "Politzer 1973, asymptotic freedom",
+      "id": "doi:10.1103/PhysRevLett.30.1346"
+    }
+  ]
 }

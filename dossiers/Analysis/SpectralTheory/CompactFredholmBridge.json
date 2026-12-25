@@ -120,5 +120,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Apply the result to traces of products of operators.",
-  "history": "Fredholm found the alternative for integral equations in 1903."
+  "history": "Fredholm found the alternative for integral equations in 1903.",
+  "further_reading": [
+    {
+      "citation": "Fredholm 1903, Sur une classe d'équations fonctionnelles",
+      "id": "doi:10.1007/BF02421317"
+    }
+  ]
 }

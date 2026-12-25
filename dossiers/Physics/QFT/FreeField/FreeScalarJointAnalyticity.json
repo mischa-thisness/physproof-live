@@ -121,5 +121,15 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Extend the result to other free fields.",
-  "history": "Reeh and Schlieder published the theorem in 1961."
+  "history": "Reeh and Schlieder published the theorem in 1961.",
+  "further_reading": [
+    {
+      "citation": "Witten 2018, Notes on some entanglement properties of quantum field theory",
+      "id": "doi:10.1103/RevModPhys.90.045003"
+    },
+    {
+      "citation": "Hartogs 1906, Zur Theorie der analytischen Funktionen mehrerer unabhängiger Veränderlichen",
+      "id": "doi:10.1007/BF01448415"
+    }
+  ]
 }

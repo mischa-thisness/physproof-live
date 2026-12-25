@@ -44,6 +44,7 @@ import gate15_trust_parity as g15  # noqa: E402
 import metadata_v2 as mv2  # noqa: E402
 import privacy_scan as pscan  # noqa: E402
 import sibling_repos  # noqa: E402
+from reading_lock import canonical, load as load_reading_lock, reading_problem  # noqa: E402
 
 USER_AGENT = "PhysProof-CitationLock/1.0 (https://physproof.thisness.us)"
 SYNTHETIC_DOI_RE = re.compile(r"^10\.0000/", re.IGNORECASE)
@@ -1479,6 +1480,7 @@ def verify_all_gates(
     emp_dump: dict[str, Any] = env_doc.get("empiricalDump") or {}
     lock_entries: dict[str, Any] = lock_doc.get("entries") or {}
     bib_to_canon: dict[str, str] = lock_doc.get("bib_to_canonical") or {}
+    reading_papers = load_reading_lock()["papers"]
 
     # Build declaration indices from env-manifest + lazy area shards (if present)
     all_decls: set[str] = set()
@@ -1718,6 +1720,11 @@ def verify_all_gates(
                 errors.append(f"[Gate 4] {rel_lbl}: bib_key {bk!r} not in citation_lock.json bib_to_canonical")
             else:
                 referenced_ckeys.add(ck)
+
+        for reading in doc.get("further_reading") or []:
+            problem = reading_problem(reading["citation"], reading_papers.get(canonical(reading["id"])))
+            if problem:
+                errors.append(f"[Gate 4] {rel_lbl}: further_reading {reading['id']} ({reading['citation']!r}) {problem}")
 
         cit_titles_blob: list[str] = []
         has_manual_repo_anchor = False

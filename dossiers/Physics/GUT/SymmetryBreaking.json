@@ -118,5 +118,15 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Extend the result to any compact group.",
-  "history": "Elitzur proved his theorem in 1975. Frohlich, Morchio and Strocchi gave the gauge-independent picture in 1981."
+  "history": "Elitzur proved his theorem in 1975. Frohlich, Morchio and Strocchi gave the gauge-independent picture in 1981.",
+  "further_reading": [
+    {
+      "citation": "Elitzur 1975, Impossibility of spontaneously breaking local symmetries",
+      "id": "doi:10.1103/PhysRevD.12.3978"
+    },
+    {
+      "citation": "Maas 2019, Brout-Englert-Higgs physics: from foundations to phenomenology",
+      "id": "doi:10.1016/j.ppnp.2019.02.003"
+    }
+  ]
 }

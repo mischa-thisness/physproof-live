@@ -47,10 +47,7 @@ E3_CERTIFICATES: frozenset[str] = frozenset({
 
 # Certificates from the list above whose papers are not in citation_lock.json yet.
 # Remove an entry as soon as its papers are locked.
-E3_AWAITING_CITATION_LOCK: dict[str, str] = {
-    _RAW + "NeutrinoOscillationPoissonCert":
-        "The KamLAND, Daya Bay and T2K papers are not in PhysProof's citation_lock.json.",
-}
+E3_AWAITING_CITATION_LOCK: dict[str, str] = {}
 
 # Entries typed as measurements whose value comes from theory or is assumed.
 THEORY_VALUES: dict[str, str] = {

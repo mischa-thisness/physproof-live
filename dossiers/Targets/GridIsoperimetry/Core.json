@@ -119,5 +119,15 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Combine the bounds for strips and boxes.",
-  "history": "Inequalities between area and boundary are ancient. For grids, Bollobas and Leader studied them in 1991."
+  "history": "Inequalities between area and boundary are ancient. For grids, Bollobas and Leader studied them in 1991.",
+  "further_reading": [
+    {
+      "citation": "Bollobás & Leader 1991, Edge-isoperimetric inequalities in the grid",
+      "id": "doi:10.1007/BF01275667"
+    },
+    {
+      "citation": "Eisert, Cramer & Plenio 2010, Area laws for the entanglement entropy",
+      "id": "doi:10.1103/RevModPhys.82.277"
+    }
+  ]
 }

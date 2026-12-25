@@ -120,5 +120,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Join it to the bound for heat.",
-  "history": "Landauer argued this way in 1961. Bennett showed in 1973 how to compute without forgetting."
+  "history": "Landauer argued this way in 1961. Bennett showed in 1973 how to compute without forgetting.",
+  "further_reading": [
+    {
+      "citation": "Bennett 1982, The thermodynamics of computation: a review",
+      "id": "doi:10.1007/BF02084158"
+    }
+  ]
 }

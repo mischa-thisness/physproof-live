@@ -137,5 +137,15 @@
   },
   "open_next_step": "Extract an explicit computable threshold Q(1) for exponent nu = 3 so pi_totalBaseDigit_unconditional yields an explicit constant C0.",
   "history": "Mahler proved in 1953 that the exponent is finite, at most 42. Zeilberger and Zudilin reached 7.103 in 2020. Alekseyev showed in 2011 how the series depends on the exponent.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Zeilberger & Zudilin 2020, The irrationality measure of pi is at most 7.103205334137",
+      "id": "arxiv:1912.06345"
+    },
+    {
+      "citation": "Mahler 1953, On the approximation of pi",
+      "id": "doi:10.1016/S1385-7258(53)50005-8"
+    }
+  ]
 }

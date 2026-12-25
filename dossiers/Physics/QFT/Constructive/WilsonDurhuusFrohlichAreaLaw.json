@@ -120,5 +120,11 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Extend the proof to a wider range of beta.",
-  "history": "Wilson proposed the area law as the sign of confinement in 1974. Durhuus and Frohlich found the slice argument in 1980."
+  "history": "Wilson proposed the area law as the sign of confinement in 1974. Durhuus and Frohlich found the slice argument in 1980.",
+  "further_reading": [
+    {
+      "citation": "Creutz 1980, Monte Carlo study of quantized SU(2) gauge theory",
+      "id": "doi:10.1103/PhysRevD.21.2308"
+    }
+  ]
 }

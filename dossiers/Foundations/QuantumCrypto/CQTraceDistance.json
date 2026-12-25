@@ -135,5 +135,11 @@
     ]
   },
   "open_next_step": "Extend the result to data correlated with a quantum system.",
-  "history": "Helstrom gave the meaning of the trace distance for guessing in the 1960s."
+  "history": "Helstrom gave the meaning of the trace distance for guessing in the 1960s.",
+  "further_reading": [
+    {
+      "citation": "Fuchs & van de Graaf 1999, Cryptographic distinguishability measures for quantum-mechanical states",
+      "id": "doi:10.1109/18.761271"
+    }
+  ]
 }

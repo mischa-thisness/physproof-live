@@ -118,5 +118,15 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Treat black holes in an expanding universe.",
-  "history": "Roy Kerr found the spinning solution in 1963. Penrose pointed out the trouble at the inner horizon in 1968, and Poisson and Israel described it in 1990. Dafermos and Luk proved in 2017 how much of the interior survives."
+  "history": "Roy Kerr found the spinning solution in 1963. Penrose pointed out the trouble at the inner horizon in 1968, and Poisson and Israel described it in 1990. Dafermos and Luk proved in 2017 how much of the interior survives.",
+  "further_reading": [
+    {
+      "citation": "Kerr 1963, Gravitational field of a spinning mass as an example of algebraically special metrics",
+      "id": "doi:10.1103/PhysRevLett.11.237"
+    },
+    {
+      "citation": "Poisson & Israel 1990, Internal structure of black holes",
+      "id": "doi:10.1103/PhysRevD.41.1796"
+    }
+  ]
 }

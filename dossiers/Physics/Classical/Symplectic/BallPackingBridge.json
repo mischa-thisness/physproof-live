@@ -132,5 +132,15 @@
   },
   "open_next_step": "Bridge OAI.HigherDimensionalBallPacking symplectic embeddings to PhysProof.Symplectic.IsSymplecticMap on EuclideanSpace R (Fin n) x EuclideanSpace R (Fin n).",
   "history": "Gromov found the two-ball obstruction in 1985. McDuff and Polterovich found further obstructions in dimension four in 1994.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Gromov 1985, Pseudo holomorphic curves in symplectic manifolds",
+      "id": "doi:10.1007/BF01388806"
+    },
+    {
+      "citation": "McDuff & Polterovich 1994, Symplectic packings and algebraic geometry",
+      "id": "doi:10.1007/BF01231766"
+    }
+  ]
 }

@@ -135,5 +135,19 @@
   },
   "open_next_step": "Unpack OAI.QAC.ParityStatement into native PhysProof quantum circuit types so QAC0 gate semantics interoperate directly.",
   "history": "Furst, Saxe and Sipser proved the classical result in 1984. Moore asked the quantum question in 1999.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge."
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Furst, Saxe & Sipser 1984, Parity, circuits, and the polynomial-time hierarchy",
+      "id": "doi:10.1007/BF01744431"
+    },
+    {
+      "citation": "Moore 1999, Quantum circuits: fanout, parity, and counting",
+      "id": "arxiv:quant-ph/9903046"
+    },
+    {
+      "citation": "Nadimpalli, Parham, Vasconcelos & Yuen 2024, On the Pauli spectrum of QAC0",
+      "id": "doi:10.1145/3618260.3649662"
+    }
+  ]
 }
