@@ -5,6 +5,15 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.61] - 2026-12-25
+
+### Fixed
+- **Results of the Two Finished Lab Runs (`public/data/lab-quest.json`, `public/data/lab-sweep.json`):** the released lists hold the full results of 14 and 22 December instead of the starting versions, with the evidence grades corrected on 24 December. The NIST Bell test of 2015 and the CMS dimuon count are E3.5, not E4. No measured value changed.
+- **Old Stored Copies (`src/worker.ts`, `src/agent_interop.ts`):** `/lab-quest.json` and `/lab-sweep.json` come from the release, so a stored copy can't hide a correction any more. A new run still shows its live messages, and its saved results come with a site release.
+
+### Removed
+- **Unused Upload Guards (`src/lab_quest_guard.ts`, `src/lab_sweep_guard.ts`):** the site refuses uploads of these two lists and names the file to commit instead.
+
 ## [0.19.60] - 2026-12-25
 
 ### Changed
