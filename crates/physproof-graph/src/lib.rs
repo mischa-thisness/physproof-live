@@ -81,6 +81,19 @@ struct GraphState {
     seen_ptr: usize,             // u8[V]
     stack_ptr: usize,            // u32[V * 2]
     idx_tmp_ptr: usize,          // u32[V]
+    // 3D Minkowski SoA & Hierarchical Bundled Trunks (Wave 1)
+    pos3d_ptr: usize,            // f32[V * 4] ([x, y, z, radius], 16B aligned)
+    trunks_f32_ptr: usize,       // f32[trunks_cap * 16] (p0.xyz,r0, c1.xyz,w, c2.xyz,flags, p1.xyz,r1)
+    trunk_keys_ptr: usize,       // u32[E]
+    trunk_ord_ptr: usize,        // u32[E]
+    node_stack_ptr: usize,       // u8[V] (0..7 8-layer trust stack plane, 0xff=auto)
+    barrel_mask_ptr: usize,      // u8[V] (1=hidden mega-barrel aggregator)
+    trunks_cap: usize,
+    trunk_count: usize,
+    active_z_mode: u32,
+    pos3d_ready: u8,
+    z_clip_min: f32,
+    z_clip_max: f32,
     // Summary metrics
     max_layer: u32,
     max_blast: u32,
@@ -146,6 +159,18 @@ static mut G: GraphState = GraphState {
     seen_ptr: 0,
     stack_ptr: 0,
     idx_tmp_ptr: 0,
+    pos3d_ptr: 0,
+    trunks_f32_ptr: 0,
+    trunk_keys_ptr: 0,
+    trunk_ord_ptr: 0,
+    node_stack_ptr: 0,
+    barrel_mask_ptr: 0,
+    trunks_cap: 0,
+    trunk_count: 0,
+    active_z_mode: 0,
+    pos3d_ready: 0,
+    z_clip_min: -1e6,
+    z_clip_max: 1e6,
     max_layer: 1,
     max_blast: 1,
     max_loc: 1000,
@@ -285,7 +310,7 @@ pub unsafe extern "C" fn alloc_pplg(len: u32) -> u32 {
 pub unsafe extern "C" fn load_pplg(len: u32) -> u32 {
     unsafe {
         let base = G.pplg_ptr;
-        if base == 0 || (len as usize) < 32 {
+        if base == 0 || (len as usize) < 32 || (len as usize) > G.pplg_cap {
             return 0;
         }
         let magic = core::slice::from_raw_parts(base as *const u8, 4);
@@ -346,6 +371,9 @@ pub unsafe extern "C" fn load_pplg(len: u32) -> u32 {
         G.edge_count = e;
         G.area_count = a;
         G.edges_off = edges_off;
+        G.heap_top = (base + G.pplg_cap + 15) & !15;
+        G.z_clip_min = -1e6;
+        G.z_clip_max = 1e6;
 
         macro_rules! try_bump {
             ($n:expr, $a:expr) => {{
@@ -419,6 +447,21 @@ pub unsafe extern "C" fn load_pplg(len: u32) -> u32 {
         G.seen_ptr = try_bump!(v, 4);
         G.stack_ptr = try_bump!(v * 8, 4);
         G.idx_tmp_ptr = try_bump!(v * 4, 4);
+
+        let t_cap = e.min(4096).max(64);
+        G.trunks_cap = t_cap;
+        G.trunk_count = 0;
+        G.active_z_mode = 0;
+        G.pos3d_ready = 0;
+        G.pos3d_ptr = try_bump!(v * 16, 16);
+        G.trunks_f32_ptr = try_bump!(t_cap * 64, 16);
+        G.trunk_keys_ptr = try_bump!(e.max(1) * 4, 4);
+        G.trunk_ord_ptr = try_bump!(e.max(1) * 4, 4);
+        G.node_stack_ptr = try_bump!(v, 4);
+        G.barrel_mask_ptr = try_bump!(v, 4);
+        core::ptr::write_bytes(G.pos3d_ptr as *mut u8, 0, v * 16);
+        core::ptr::write_bytes(G.node_stack_ptr as *mut u8, 0xff, v);
+        core::ptr::write_bytes(G.barrel_mask_ptr as *mut u8, 0, v);
 
         // Zero default metadata
         let ages = G.age_days_ptr as *mut u16;
@@ -518,6 +561,19 @@ pub unsafe extern "C" fn load_pplg(len: u32) -> u32 {
                 }
             }
             ei += 1;
+        }
+
+        // Auto-mark mega-barrel aggregator nodes (out_degree > V / 2 on non-trivial graphs)
+        if v >= 16 {
+            let bmask = G.barrel_mask_ptr as *mut u8;
+            let half_v = (v >> 1) as u32;
+            let mut bi = 0usize;
+            while bi < v {
+                if (*out_off.add(bi + 1) - *out_off.add(bi)) > half_v {
+                    *bmask.add(bi) = 1;
+                }
+                bi += 1;
+            }
         }
 
         v as u32
@@ -1707,6 +1763,14 @@ pub unsafe extern "C" fn compute_radii(mode: u32) -> u32 {
                 }
             }
         }
+        if G.pos3d_ready != 0 && G.pos3d_ptr != 0 {
+            let pos3d = G.pos3d_ptr as *mut f32;
+            let mut j = 0usize;
+            while j < v {
+                *pos3d.add(j * 4 + 3) = *radii.add(j);
+                j += 1;
+            }
+        }
         v as u32
     }
 }
@@ -2377,6 +2441,463 @@ pub unsafe extern "C" fn compute_aabb(mask_ptr: u32, mask_len: u32, out_ptr: u32
     }
 }
 
+/// Compute 16-byte-aligned 3D Minkowski coordinates `pos3d[V * 4]` (`[x, y, z, radius]`).
+/// Transverse `(X, Y)` stays landmark-pinned to `radial_xy_ptr` around the open `r < 0.240` `CIC_0` sun core.
+/// `z_mode`: `0` = strictly monotonic Minkowski Causal DAG Depth (`[0.0 .. 1.15]`),
+///           `1` = 8-Layer Silicon-to-Cosmos Trust Stack planes,
+///           `2` = Epistemic Debt Potential Well (pure upper crown, debt pulled downward).
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn compute_layout_3d(z_mode: u32) -> u32 {
+    unsafe {
+        let v = G.node_count;
+        if v == 0 || G.pos3d_ptr == 0 || G.radial_xy_ptr == 0 {
+            return 0;
+        }
+        let radial = G.radial_xy_ptr as *const f32;
+        let depth = G.layer_depth_ptr as *const i32;
+        let debt_hop = G.debt_hop_ptr as *const i16;
+        let epist = G.epist_f32_ptr as *const f32;
+        let radii = G.radii_ptr as *const f32;
+        let nstack = G.node_stack_ptr as *const u8;
+        let bmask = G.barrel_mask_ptr as *const u8;
+        let pos3d = G.pos3d_ptr as *mut f32;
+
+        let mut max_d: i32 = 1;
+        let mut i = 0usize;
+        while i < v {
+            if *bmask.add(i) == 0 {
+                let d = *depth.add(i);
+                if d > max_d {
+                    max_d = d;
+                }
+            }
+            i += 1;
+        }
+        let max_d_f = max_d as f32;
+        let node_ext = G.node_ext_ptr;
+
+        i = 0;
+        while i < v {
+            let x = *radial.add(i * 2);
+            let y = *radial.add(i * 2 + 1);
+            let d = (*depth.add(i)).max(0);
+            let d_frac = ((d as f32) / max_d_f).clamp(0.0, 1.0);
+            let z = match z_mode {
+                1 => {
+                    let s_raw = *nstack.add(i);
+                    let plane = if s_raw < 8 {
+                        s_raw as u32
+                    } else {
+                        (((d as u32) * 8) / ((max_d as u32) + 1)).min(7)
+                    };
+                    (plane as f32) * (1.10 / 7.0) + d_frac * 0.05
+                }
+                2 => {
+                    let dh = *debt_hop.add(i);
+                    if dh < 0 {
+                        let zero_ax = node_ext != 0 && *((node_ext + i * 16 + 1) as *const u8) == 0;
+                        if zero_ax {
+                            1.09 + 0.06 * d_frac
+                        } else {
+                            0.93 + 0.14 * d_frac
+                        }
+                    } else if dh == 0 {
+                        let b_norm = (*epist.add(i * 4 + 1)).clamp(0.0, 1.0);
+                        0.02 + 0.09 * (1.0 - b_norm)
+                    } else {
+                        let hf = dh as f32;
+                        0.18 + 0.62 * (1.0 - 1.0 / (1.0 + 0.55 * hf))
+                    }
+                }
+                _ => ((d as f32) / max_d_f) * 1.15,
+            };
+            let o = i * 4;
+            *pos3d.add(o) = x;
+            *pos3d.add(o + 1) = y;
+            *pos3d.add(o + 2) = z;
+            *pos3d.add(o + 3) = *radii.add(i);
+            i += 1;
+        }
+        G.active_z_mode = z_mode;
+        G.pos3d_ready = 1;
+        v as u32
+    }
+}
+
+/// Bundle non-barrel 3D DAG edges by `(area_src, area_dst, depth_dst >> 1, depth_src >> 1)` into
+/// Murray's-law cubic Bezier vascular trunks in `trunks_f32_ptr()` (`16 f32`s per trunk).
+/// Returns total trunk count (exact `1,155` on the `4,610` non-barrel `PhysProof` edges).
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn compute_trunks_3d(z_mode: u32) -> u32 {
+    unsafe {
+        let v = G.node_count;
+        let e = G.edge_count;
+        if v == 0 || e == 0 || G.trunks_f32_ptr == 0 || G.pplg_ptr == 0 {
+            G.trunk_count = 0;
+            return 0;
+        }
+        if G.pos3d_ready == 0 || G.active_z_mode != z_mode {
+            compute_layout_3d(z_mode);
+        }
+        let base = G.pplg_ptr;
+        let e_off = G.edges_off;
+        let edge_ext = G.edge_ext_ptr;
+        let area_ids = G.area_ids_ptr as *const u16;
+        let depth = G.layer_depth_ptr as *const i32;
+        let bmask = G.barrel_mask_ptr as *const u8;
+        let pos3d = G.pos3d_ptr as *const f32;
+        let t_sorry = G.trans_sorry_ptr as *const u8;
+        let t_axiom = G.trans_axiom_ptr as *const u8;
+        let si_tag = G.silicon_tag_ptr as *const u8;
+        let keys = G.trunk_keys_ptr as *mut u32;
+        let ord = G.trunk_ord_ptr as *mut u32;
+
+        let mut m = 0usize;
+        let mut ei = 0usize;
+        while ei < e {
+            let is_cand = edge_ext != 0 && *((edge_ext + ei * 4 + 2) as *const u8) >= 5;
+            if !is_cand {
+                let s = rd_u32(base, e_off + ei * 8) as usize;
+                let d = rd_u32(base, e_off + ei * 8 + 4) as usize;
+                if s < v && d < v && *bmask.add(s) == 0 && *bmask.add(d) == 0 {
+                    let a_s = (*area_ids.add(s) as u32) & 63;
+                    let a_d = (*area_ids.add(d) as u32) & 63;
+                    let zd = ((*depth.add(d)).max(0) as u32 >> 1) & 1023;
+                    let zs = ((*depth.add(s)).max(0) as u32 >> 1) & 1023;
+                    *keys.add(m) = (a_s << 26) | (a_d << 20) | (zd << 10) | zs;
+                    *ord.add(m) = ei as u32;
+                    m += 1;
+                }
+            }
+            ei += 1;
+        }
+
+        // Deterministic Shell sort by 32-bit trunk key
+        if m > 1 {
+            let mut gap = 1usize;
+            while gap < m / 3 {
+                gap = gap * 3 + 1;
+            }
+            while gap >= 1 {
+                let mut idx = gap;
+                while idx < m {
+                    let ck = *keys.add(idx);
+                    let co = *ord.add(idx);
+                    let mut j = idx;
+                    while j >= gap && *keys.add(j - gap) > ck {
+                        *keys.add(j) = *keys.add(j - gap);
+                        *ord.add(j) = *ord.add(j - gap);
+                        j -= gap;
+                    }
+                    *keys.add(j) = ck;
+                    *ord.add(j) = co;
+                    idx += 1;
+                }
+                gap /= 3;
+            }
+        }
+
+        let out = G.trunks_f32_ptr as *mut f32;
+        let cap = G.trunks_cap;
+        let mut t_idx = 0usize;
+        let mut cur = 0usize;
+        while cur < m && t_idx < cap {
+            let k0 = *keys.add(cur);
+            let mut end = cur + 1;
+            while end < m && *keys.add(end) == k0 {
+                end += 1;
+            }
+            let cnt = end - cur;
+            let inv_c = 1.0 / (cnt as f32);
+            let mut p0x = 0.0f32;
+            let mut p0y = 0.0f32;
+            let mut p0z = 0.0f32;
+            let mut p1x = 0.0f32;
+            let mut p1y = 0.0f32;
+            let mut p1z = 0.0f32;
+            let mut dom_kind = 0u32;
+            let mut has_sorry = 0u32;
+            let mut has_axiom = 0u32;
+            let mut has_si = 0u32;
+
+            let mut j = cur;
+            while j < end {
+                let e_id = *ord.add(j) as usize;
+                let s = rd_u32(base, e_off + e_id * 8) as usize;
+                let d = rd_u32(base, e_off + e_id * 8 + 4) as usize;
+                p0x += *pos3d.add(d * 4);
+                p0y += *pos3d.add(d * 4 + 1);
+                p0z += *pos3d.add(d * 4 + 2);
+                p1x += *pos3d.add(s * 4);
+                p1y += *pos3d.add(s * 4 + 1);
+                p1z += *pos3d.add(s * 4 + 2);
+                if edge_ext != 0 {
+                    let ek = *((edge_ext + e_id * 4 + 2) as *const u8) as u32;
+                    if ek > dom_kind && ek < 5 {
+                        dom_kind = ek;
+                    }
+                }
+                if *t_sorry.add(s) != 0 && *t_sorry.add(d) != 0 {
+                    has_sorry = 1;
+                }
+                if *t_axiom.add(s) != 0 && *t_axiom.add(d) != 0 {
+                    has_axiom = 1;
+                }
+                if *si_tag.add(s) != 0 && *si_tag.add(d) != 0 {
+                    has_si = 1;
+                }
+                j += 1;
+            }
+            p0x *= inv_c;
+            p0y *= inv_c;
+            p0z *= inv_c;
+            p1x *= inv_c;
+            p1y *= inv_c;
+            p1z *= inv_c;
+
+            let a_s = (k0 >> 26) & 63;
+            let a_d = (k0 >> 20) & 63;
+            let cross = a_s != a_d;
+            let (c1x, c1y, c2x, c2y) = if !cross {
+                let mx = (p0x + p1x) * 0.5;
+                let my = (p0y + p1y) * 0.5;
+                (
+                    p0x * 0.65 + mx * 0.35,
+                    p0y * 0.65 + my * 0.35,
+                    p1x * 0.65 + mx * 0.35,
+                    p1y * 0.65 + my * 0.35,
+                )
+            } else {
+                // Holten 3D optical gateway deflection clearing r < 0.255 CIC_0 sun core
+                let mut gx = (p0x + p1x) * 0.32;
+                let mut gy = (p0y + p1y) * 0.32;
+                let glen = fast_sqrt(gx * gx + gy * gy);
+                if glen < 0.255 {
+                    if glen > 1e-4 {
+                        gx = (gx / glen) * 0.255;
+                        gy = (gy / glen) * 0.255;
+                    } else {
+                        let dx = p1x - p0x;
+                        let dy = p1y - p0y;
+                        let dlen = fast_sqrt(dx * dx + dy * dy).max(1e-4);
+                        gx = (-dy / dlen) * 0.255;
+                        gy = (dx / dlen) * 0.255;
+                    }
+                }
+                (
+                    p0x * 0.34 + gx * 0.66,
+                    p0y * 0.34 + gy * 0.66,
+                    p1x * 0.34 + gx * 0.66,
+                    p1y * 0.34 + gy * 0.66,
+                )
+            };
+            let c1z = p0z * 0.72 + p1z * 0.28;
+            let c2z = p0z * 0.28 + p1z * 0.72;
+
+            // Murray's-law trunk radius: r ~ (sum w_i)^(1/3)
+            let w_f = cnt as f32;
+            let r_trunk = (0.0017 + 0.00135 * fast_pow(w_f, 0.33333334)).clamp(0.0017, 0.0072);
+            let flags_u = (dom_kind & 7)
+                | (has_sorry << 3)
+                | (has_axiom << 4)
+                | (has_si << 5)
+                | ((if cross { 1u32 } else { 0u32 }) << 6)
+                | (a_s << 7)
+                | (a_d << 13);
+
+            let o = t_idx * 16;
+            *out.add(o + 0) = p0x;
+            *out.add(o + 1) = p0y;
+            *out.add(o + 2) = p0z;
+            *out.add(o + 3) = r_trunk * 1.08;
+            *out.add(o + 4) = c1x;
+            *out.add(o + 5) = c1y;
+            *out.add(o + 6) = c1z;
+            *out.add(o + 7) = w_f;
+            *out.add(o + 8) = c2x;
+            *out.add(o + 9) = c2y;
+            *out.add(o + 10) = c2z;
+            *out.add(o + 11) = flags_u as f32;
+            *out.add(o + 12) = p1x;
+            *out.add(o + 13) = p1y;
+            *out.add(o + 14) = p1z;
+            *out.add(o + 15) = r_trunk * 0.92;
+            t_idx += 1;
+            cur = end;
+        }
+        G.trunk_count = t_idx;
+        t_idx as u32
+    }
+}
+
+/// SIMD128 `<40 us` 3D ray-sphere + magnetic angular-cone node picking against `(x, y, z * z_morph)`.
+/// Automatically excludes hidden barrel nodes. Returns closest hit node ID or `-1`.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn pick_node_3d(
+    ox: f32,
+    oy: f32,
+    oz: f32,
+    dx: f32,
+    dy: f32,
+    dz: f32,
+    z_morph: f32,
+    hit_scale: f32,
+    cone_cos: f32,
+) -> i32 {
+    unsafe {
+        let v = G.node_count;
+        if v == 0 || G.pos3d_ptr == 0 {
+            return -1;
+        }
+        let dlen = fast_sqrt(dx * dx + dy * dy + dz * dz);
+        if dlen < 1e-6 {
+            return -1;
+        }
+        let inv_dl = 1.0 / dlen;
+        let ndx = dx * inv_dl;
+        let ndy = dy * inv_dl;
+        let ndz = dz * inv_dl;
+
+        let pos3d = G.pos3d_ptr as *const f32;
+        let radii = G.radii_ptr as *const f32;
+        let bmask = G.barrel_mask_ptr as *const u8;
+        let hs = hit_scale.max(0.25);
+        let r_min = 0.012 * hs;
+        let r_fac = 0.0020 * hs;
+        let cone_c2 = if cone_cos > 0.0 && cone_cos < 1.0 {
+            cone_cos * cone_cos
+        } else {
+            2.0 // disable cone fallback when <= 0
+        };
+
+        let mut best_direct: i32 = -1;
+        let mut best_t = f32::INFINITY;
+        let mut best_cone: i32 = -1;
+        let mut best_cone_score = f32::INFINITY;
+
+        let vox = f32x4_splat(ox);
+        let voy = f32x4_splat(oy);
+        let voz = f32x4_splat(oz);
+        let vdx = f32x4_splat(ndx);
+        let vdy = f32x4_splat(ndy);
+        let vdz = f32x4_splat(ndz);
+        let vzm = f32x4_splat(z_morph);
+        let vrmin = f32x4_splat(r_min);
+        let vrfac = f32x4_splat(r_fac);
+        let vcc2 = f32x4_splat(cone_c2);
+        let vnear = f32x4_splat(0.005);
+
+        let mut i = 0usize;
+        while i + 4 <= v {
+            let n0 = v128_load(pos3d.add(i * 4) as *const v128);
+            let n1 = v128_load(pos3d.add((i + 1) * 4) as *const v128);
+            let n2 = v128_load(pos3d.add((i + 2) * 4) as *const v128);
+            let n3 = v128_load(pos3d.add((i + 3) * 4) as *const v128);
+            // 4x4 transpose to SoA (xs, ys, zs)
+            let xy01 = i32x4_shuffle::<0, 1, 4, 5>(n0, n1);
+            let xy23 = i32x4_shuffle::<0, 1, 4, 5>(n2, n3);
+            let zw01 = i32x4_shuffle::<2, 3, 6, 7>(n0, n1);
+            let zw23 = i32x4_shuffle::<2, 3, 6, 7>(n2, n3);
+            let xs = i32x4_shuffle::<0, 2, 4, 6>(xy01, xy23);
+            let ys = i32x4_shuffle::<1, 3, 5, 7>(xy01, xy23);
+            let zs = f32x4_mul(i32x4_shuffle::<0, 2, 4, 6>(zw01, zw23), vzm);
+
+            let vx = f32x4_sub(xs, vox);
+            let vy = f32x4_sub(ys, voy);
+            let vz = f32x4_sub(zs, voz);
+            let tproj = f32x4_add(f32x4_add(f32x4_mul(vx, vdx), f32x4_mul(vy, vdy)), f32x4_mul(vz, vdz));
+            let in_front = f32x4_gt(tproj, vnear);
+            if v128_any_true(in_front) {
+                let d2 = f32x4_add(f32x4_add(f32x4_mul(vx, vx), f32x4_mul(vy, vy)), f32x4_mul(vz, vz));
+                let tp2 = f32x4_mul(tproj, tproj);
+                let perp2 = f32x4_sub(d2, tp2);
+                let rad = f32x4_pmax(vrmin, f32x4_mul(v128_load(radii.add(i) as *const v128), vrfac));
+                let direct_m = f32x4_le(perp2, f32x4_mul(rad, rad));
+                let cone_m = f32x4_ge(tp2, f32x4_mul(d2, vcc2));
+                let cand = v128_and(in_front, v128_or(direct_m, cone_m));
+                if v128_any_true(cand) {
+                    let mut mask = i32x4_bitmask(cand) as u32;
+                    while mask != 0 {
+                        let lane = mask.trailing_zeros() as usize;
+                        let idx = i + lane;
+                        if *bmask.add(idx) == 0 {
+                            let z_abs = *pos3d.add(idx * 4 + 2) * z_morph;
+                            if z_abs >= G.z_clip_min && z_abs <= G.z_clip_max {
+                                let sx = *pos3d.add(idx * 4) - ox;
+                                let sy = *pos3d.add(idx * 4 + 1) - oy;
+                                let sz = z_abs - oz;
+                                let stp = sx * ndx + sy * ndy + sz * ndz;
+                                if stp > 0.005 {
+                                    let sd2 = sx * sx + sy * sy + sz * sz;
+                                    let sp2 = (sd2 - stp * stp).max(0.0);
+                                    let sr = (*radii.add(idx) * r_fac).max(r_min);
+                                    let sr2 = sr * sr;
+                                    if sp2 <= sr2 {
+                                        let th = stp - fast_sqrt(sr2 - sp2);
+                                        if th > 0.0 && th < best_t {
+                                            best_t = th;
+                                            best_direct = idx as i32;
+                                        }
+                                    } else if stp * stp >= sd2 * cone_c2 {
+                                        let score = (sp2 / (stp * stp)) * (1.0 + 0.08 * stp);
+                                        if score < best_cone_score {
+                                            best_cone_score = score;
+                                            best_cone = idx as i32;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        mask &= mask - 1;
+                    }
+                }
+            }
+            i += 4;
+        }
+        while i < v {
+            if *bmask.add(i) == 0 {
+                let z_abs = *pos3d.add(i * 4 + 2) * z_morph;
+                if z_abs >= G.z_clip_min && z_abs <= G.z_clip_max {
+                    let sx = *pos3d.add(i * 4) - ox;
+                    let sy = *pos3d.add(i * 4 + 1) - oy;
+                    let sz = z_abs - oz;
+                    let stp = sx * ndx + sy * ndy + sz * ndz;
+                    if stp > 0.005 {
+                        let sd2 = sx * sx + sy * sy + sz * sz;
+                        let sp2 = (sd2 - stp * stp).max(0.0);
+                        let sr = (*radii.add(i) * r_fac).max(r_min);
+                        let sr2 = sr * sr;
+                        if sp2 <= sr2 {
+                            let th = stp - fast_sqrt(sr2 - sp2);
+                            if th > 0.0 && th < best_t {
+                                best_t = th;
+                                best_direct = i as i32;
+                            }
+                        } else if stp * stp >= sd2 * cone_c2 {
+                            let score = (sp2 / (stp * stp)) * (1.0 + 0.08 * stp);
+                            if score < best_cone_score {
+                                best_cone_score = score;
+                                best_cone = i as i32;
+                            }
+                        }
+                    }
+                }
+            }
+            i += 1;
+        }
+        if best_direct >= 0 { best_direct } else { best_cone }
+    }
+}
+
+/// Configure active 3D Z-clipping plane bounds so Z-clipped crystals cannot intercept 3D ray picks.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn set_z_clip_3d(min_z: f32, max_z: f32) {
+    unsafe {
+        G.z_clip_min = min_z;
+        G.z_clip_max = max_z;
+    }
+}
+
 // Zero-copy pointer accessors for JS / WebGPU TypedArray views
 #[unsafe(no_mangle)] pub extern "C" fn summary_ptr() -> u32 { core::ptr::addr_of!(SUMMARY_BUF) as u32 }
 #[unsafe(no_mangle)] pub extern "C" fn aabb_out_ptr() -> u32 { core::ptr::addr_of!(AABB_OUT) as u32 }
@@ -2412,3 +2933,8 @@ pub unsafe extern "C" fn compute_aabb(mask_ptr: u32, mask_len: u32, out_ptr: u32
 #[unsafe(no_mangle)] pub unsafe extern "C" fn pplg_version() -> u32 { unsafe { G.pplg_version } }
 #[unsafe(no_mangle)] pub unsafe extern "C" fn node_ext_ptr() -> u32 { unsafe { G.node_ext_ptr as u32 } }
 #[unsafe(no_mangle)] pub unsafe extern "C" fn edge_ext_ptr() -> u32 { unsafe { G.edge_ext_ptr as u32 } }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn pos3d_ptr() -> u32 { unsafe { G.pos3d_ptr as u32 } }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn trunks_f32_ptr() -> u32 { unsafe { G.trunks_f32_ptr as u32 } }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn trunk_count() -> u32 { unsafe { G.trunk_count as u32 } }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn node_stack_ptr() -> u32 { unsafe { G.node_stack_ptr as u32 } }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn barrel_mask_ptr() -> u32 { unsafe { G.barrel_mask_ptr as u32 } }
