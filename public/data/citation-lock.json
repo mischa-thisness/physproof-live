@@ -1,6 +1,6 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2026-12-25T18:35:19Z",
+  "generated_at_utc": "2026-12-25T18:43:39Z",
   "sources": {
     "references_bib_sha256": "2a4eec3d5d14c796e45f209727e54dbcea31f6ca77b24e8e6513e778902abec7",
     "tag_registry_sha256": "776d55e03aa9674f400b45323ba7098f7c5d6cf22751fe8a283b30b2dfc38f62",
@@ -16685,13 +16685,20 @@
       "bib_keys": [],
       "files": [],
       "source_sha256": "754e3ac8e942fd59473000d6a86be86d83d96ae486125dd7b266c3441950d0b3",
-      "status": "network_error",
+      "status": "verified",
       "retracted": false,
       "provider": "datacite",
-      "checked_at_utc": "2026-12-25T18:35:19Z",
-      "resolved": null,
-      "semantic_match": false,
-      "notes": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+      "checked_at_utc": "2026-12-25T18:43:16Z",
+      "resolved": {
+        "title": "/DoubleMuon/Run2016H-UL2016_MiniAODv2_NanoAODv9-v1/NANOAOD",
+        "authors": [
+          "CMS Collaboration"
+        ],
+        "year": 2024,
+        "container": "CERN Open Data Portal"
+      },
+      "semantic_match": true,
+      "notes": "validation_only_doi"
     },
     "doi:10.7483/opendata.cms.zqs3.lglp": {
       "canonical_key": "doi:10.7483/opendata.cms.zqs3.lglp",
@@ -16703,13 +16710,20 @@
       "bib_keys": [],
       "files": [],
       "source_sha256": "39a9f1d743041b76918a0a711cba1ae97ce9693fbd196532190f67b6d3113572",
-      "status": "network_error",
+      "status": "verified",
       "retracted": false,
       "provider": "datacite",
-      "checked_at_utc": "2026-12-25T18:35:19Z",
-      "resolved": null,
-      "semantic_match": false,
-      "notes": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+      "checked_at_utc": "2026-12-25T18:43:16Z",
+      "resolved": {
+        "title": "/DoubleMuon/Run2016G-UL2016_MiniAODv2_NanoAODv9-v2/NANOAOD",
+        "authors": [
+          "CMS Collaboration"
+        ],
+        "year": 2024,
+        "container": "CERN Open Data Portal"
+      },
+      "semantic_match": true,
+      "notes": "validation_only_doi"
     },
     "manual:AxiomMathStacks2026": {
       "canonical_key": "manual:AxiomMathStacks2026",
