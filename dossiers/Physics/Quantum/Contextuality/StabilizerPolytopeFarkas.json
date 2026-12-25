@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves 1q RoM(|T>)=sqrt(3)/|H>, exact 60v 2q RoM(|CS>)=11/5, and qutrit Gross Hudson iff + RoM(|Strange>)=3.",
-    "formal_envelope": "Real hulls, 2q stabilizer projectors (Fin 60), and 3x3 qutrit Gross operators (Fin 12).",
-    "proof_engine": "Tomography, Farkas duality, primal L1 attainment, column cubic identity, and Clifford induction."
+    "plain_thesis": "Measures how far some quantum states lie outside the easily simulated ones: exactly 11/5 for one two-qubit state and 3 for one three-level state.",
+    "formal_envelope": "For one three-level system, a pure state has a nonnegative Wigner function exactly when it is an easy state.",
+    "proof_engine": "Gives a matching pair of certificates, an upper and a lower bound."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
@@ -35,24 +35,24 @@
     "lineage": {
       "origin": {
         "bib_key": "NielsenChuang2010",
-        "ref": "Ch. 10",
-        "role": "Stabilizer states and Clifford group"
+        "ref": "Chapter 10",
+        "role": "Background: stabilizer states."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "StabilizerPolytopeFarkas.lean",
-        "role": "Exact 60v RoM(|CS>)=11/5 & qutrit Hudson iff"
+        "ref": "StabilizerPolytopeFarkas",
+        "role": "Our own certificates. The sources for the ideas are named in the history."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Proves 60v 2q RoM(|CS>)=11/5 (PP-0262) & qutrit pure-state Hudson iff + RoM(|Strange>)=3 (PP-0263); excludes d>3, mixed states & n>=2 facets.",
+    "hypothesis_delta": "Covers one or two qubits and one three-level system.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Matrix algebra only.",
-      "physlib_physlean": "Absent.",
-      "coq_rocq": "Not surveyed.",
-      "isabelle_afp": "Not surveyed.",
-      "other_lean": "Pairs with FarkasMagicCert."
+      "mathlib4": "Mathlib supplies the general background, not exact robustness values.",
+      "physlib_physlean": "No PhysLean formalization of exact robustness values is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of exact robustness values is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of exact robustness values is recorded here.",
+      "other_lean": "No other Lean formalization of exact robustness values is recorded here."
     }
   },
   "empirical": {
@@ -65,7 +65,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "1q/2q stabilizer polytopes and single-qutrit Gross phase space.",
       "where_idealization_breaks": [
-        "Even d, odd d > 3, and mixed-state Wigner-positive boundaries remain open."
+        "Even dimensions and mixed states behave differently."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -79,19 +79,20 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "60 2q stabilizers separate |CS> at L1=11/5; pure qutrit W>=0 on (Z/3Z)^2 iff stabilizer, while |Strange> hits -1/3 (RoM=3).",
-    "paper_vs_kernel_trap": "Explicit rhoStab2 (Fin 60), rhoQutritStab (Fin 12), ketZero3_norm, and rhoStrange3_not_qutritStab block vacuity.",
-    "key_equation_ascii": "RoM(|CS>)=11/5; pure W_qutrit(rho)>=0 <-> exists i:Fin 12, rho=rhoQutritStab i",
+    "physical_picture": "Some quantum operations are easy to simulate on a laptop, and those alone give no quantum advantage. The extra ingredient is called magic. Picture the easy stabilizer states as the corners of a crystal: a state outside it has magic, and how far outside sets the cost of simulating it.",
+    "paper_vs_kernel_trap": "The measure is called robustness of magic, RoM for short: the least total weight, signs ignored, needed to write a state as a combination of easy ones. `rhoStab2` lists all 60 easy two-qubit states.",
+    "key_equation_ascii": "RoM(|CS>) = 11/5;   RoM(|Strange>) = 3;   easy states have RoM = 1",
     "glossary_anchors": [
       "assert-pure-kernel",
       "gate0-anti-goodhart"
-    ]
+    ],
+    "try_it": "One qubit is easy to draw: an octahedron inside a ball. The T state sticks out through a face, at sqrt 3 = 1.73. Simulation cost grows with the square: for 11/5 it takes about 4.8 times more samples per use."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Stabilizer vertices inside polytopes",
       "formal_binder": "(i : Fin 60)",
-      "what_breaks_if_dropped": "All 60 2q and 12 qutrit vertices lie inside their hulls, blocking vacuity.",
+      "what_breaks_if_dropped": "All corner states lie inside the crystal, as they must, so the test does not call everything magic.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Quantum.Contextuality.StabilizerPolytope.rhoStab2_mem_stab2_polytope",
       "witness_module": "PhysProof.Physics.Quantum.Contextuality.StabilizerPolytopeFarkas"
@@ -109,15 +110,30 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Quantum.Contextuality.StabilizerPolytope.gross_discrete_hudson_qutrit_iff",
-    "informal_claim": "Exact 60v 2q RoM(|CS>)=11/5 and qutrit pure-state Gross Hudson iff + RoM(|Strange>)=3.",
+    "informal_claim": "A pure state of one three-level system has a nonnegative Wigner function exactly when it is one of the 12 stabilizer states.",
     "key_tactic_idioms": [
       "fin_cases",
       "ring",
       "nlinarith"
     ],
-    "anti_goodhart_lesson": "Pair iff directions with positive/negative controls and primal attainment.",
+    "anti_goodhart_lesson": "Both certificates are needed: one shows that 11/5 is reached, the other that nothing smaller works.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Generalize Hudson iff to odd d > 3 and matrix-level 3q RoM(|CCZ>)=23/9."
+  "open_next_step": "Extend the Wigner-function theorem to higher odd dimensions.",
+  "history": "Gross proved the Wigner-function theorem in 2006. Howard and Campbell introduced robustness of magic in 2017.",
+  "further_reading": [
+    {
+      "citation": "Howard & Campbell 2017, Application of a resource theory for magic states to fault-tolerant quantum computing",
+      "id": "doi:10.1103/PhysRevLett.118.090501"
+    },
+    {
+      "citation": "Gross 2006, Hudson's theorem for finite-dimensional quantum systems",
+      "id": "doi:10.1063/1.2393152"
+    },
+    {
+      "citation": "Howard et al. 2014, Contextuality supplies the 'magic' for quantum computation",
+      "id": "doi:10.1038/nature13460"
+    }
+  ]
 }

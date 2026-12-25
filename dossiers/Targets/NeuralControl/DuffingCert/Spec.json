@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "ca90e23a11eb12e62d938cd9cecb7bb5e996e7b6b409c6b9eabd1b16417a81a6",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+    "empirical_links_sha256": "a6187d476020713ae10371899dbac03a48fd7bf1f052e036133e659dc632f2c0"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -12,12 +12,12 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Defines the Track 5B Q4.11 Duffing controller and quadratic Lyapunov spec, verifying.",
-    "formal_envelope": "Zero-Mathlib integer boolean checks checkBallInDomain, checkBallTrap at level 16384.",
-    "proof_engine": "Evaluates checkBallInDomain, checkBallTrap, and checkLeafPath on authentic, 1-LSB-tampered."
+    "plain_thesis": "Shows that the certificate checker says no when it should: change one number of the controller by the smallest possible amount, and the tightest box fails.",
+    "formal_envelope": "Also stores the network, the Lyapunov function and the region.",
+    "proof_engine": "Lean evaluates the checker on the true and on the altered controller."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "none",
+    "headline_scope_grade": "special_case",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
@@ -33,24 +33,24 @@
     "lineage": {
       "origin": {
         "bib_key": "Arnold1989",
-        "ref": "Nonlinear oscillator phase portraits and quadratic Lyap",
-        "role": "Classical nonlinear oscillator dynamics governed by the controlled Duffing specification"
+        "ref": "Background",
+        "role": "Stability of mechanical systems."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PhysProof.Targets.NeuralControl.DuffingCert.Spec (PP-01)",
-        "role": "Q4.11 Duffing neural controller spec, inner ball-trap check, and 1-LSB tamper plus."
+        "ref": "DuffingCert",
+        "role": "Our own specification."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Encodes exact deployed Q4.11 integer MLP parameters and pairs positive.",
+    "hypothesis_delta": "Stores the exact whole-number weights that would be used in practice.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Uses zero-Mathlib KernelReplay.CertTree integer structures.",
-      "physlib_physlean": "No quantized neural feedback specifications.",
-      "coq_rocq": "No Q4.11 dyadic neural Duffing.",
-      "isabelle_afp": "No fixed-point neural controller specifications.",
-      "other_lean": "Introduces bit-exact 1-LSB tamper and."
+      "mathlib4": "Mathlib supplies the general background, not this specification.",
+      "physlib_physlean": "No PhysLean formalization of this specification is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this specification is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this specification is recorded here.",
+      "other_lean": "No other Lean formalization of this specification is recorded here."
     }
   },
   "empirical": {
@@ -63,7 +63,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Exact Q4.11 fixed-point controller parameters, quadratic Lyapunov matrix.",
       "where_idealization_breaks": [
-        "Hardware DAC/ADC quantization noise or actuator saturation."
+        "Sensors and motors with their own errors are not modelled."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,20 +77,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Specifies the Q4.11 Duffing MLP controller, Lyapunov level 16384, and tightest boundary leaf path duffingTightestPath.",
-    "paper_vs_kernel_trap": "A vacuous checker accepts bad controllers, so duffing_1lsb_tamper_rejected and duffing_passive_u0_rejected test negative controls.",
+    "physical_picture": "A lock that opens to any key is no lock. Change one bias of the controller by the smallest possible amount and the tightest box fails. Switch the controller off and it fails again. So the certificate really depends on this controller.",
+    "paper_vs_kernel_trap": "A failed test does not prove that the altered controller is unstable. `duffing_1lsb_tamper_rejected` shows that this certificate no longer covers it.",
     "key_equation_ascii": "checkLeafPath(duffingSpec, tight) = true;  checkLeafPath(tampered1LSB, tight) = false",
     "glossary_anchors": [
       "assert-pure-kernel",
       "gate0-anti-goodhart",
       "dyadic-lb-int"
-    ]
+    ],
+    "try_it": "The numbers have 11 bits after the point, so the smallest change is 1/2048 = 0.0005. The tightest box has less slack than that change uses up."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Exact untampered Q4.11 neural feedback controller weigh",
       "formal_binder": "duffingController : DyadicMLP",
-      "what_breaks_if_dropped": "Replacing duffingController with zeroMLP in duffingPassiveSpec fails the CROWN.",
+      "what_breaks_if_dropped": "With the controller switched off or slightly changed, the tightest box fails.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.NeuralControl.DuffingCert.duffing_1lsb_tamper_rejected",
       "witness_module": "PhysProof.Targets.NeuralControl.DuffingCert.Spec"
@@ -108,13 +109,20 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.NeuralControl.DuffingCert.duffing_1lsb_tamper_rejected",
-    "informal_claim": "Subtracting qWeightStep from duffingController.outBias in duffingTampered1LSBSpec causes checkLeafPath to return false.",
+    "informal_claim": "After lowering the output bias by one smallest step, the check of the tightest box returns false.",
     "key_tactic_idioms": [
       "decide"
     ],
-    "anti_goodhart_lesson": "Certifying a naturally damped open-loop plant where u.",
+    "anti_goodhart_lesson": "A checker that accepts everything would also accept the right controller.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend LyapCertSpec with interval bounds on cubic stiffness uncertainty."
+  "open_next_step": "Allow for an uncertain spring stiffness.",
+  "history": "Such negative controls are borrowed from laboratory practice.",
+  "further_reading": [
+    {
+      "citation": "Dai, Landry, Yang, Pavone & Tedrake 2021, Lyapunov-stable neural-network control",
+      "id": "arxiv:2109.14152"
+    }
+  ]
 }

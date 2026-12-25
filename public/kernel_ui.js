@@ -179,6 +179,7 @@ export function createKernelVerifier({
   let activeKey = null;
   let activeDomain = 'all';
   let searchQuery = '';
+  let keyFilter = null;
   let sortBy = 'default';
   const expandedKeys = new Set();
   let batchRunning = false;
@@ -196,6 +197,9 @@ export function createKernelVerifier({
   function visibleProofs() {
     const all = manifest?.proofs || [];
     let list = activeDomain === 'all' ? all.slice() : all.filter((p) => proofDomain(p) === activeDomain);
+    if (keyFilter?.keys?.size) {
+      list = list.filter((p) => keyFilter.keys.has(p.key || p.decl));
+    }
     const q = searchQuery.trim().toLowerCase();
     if (q) {
       list = list.filter((p) =>
@@ -503,6 +507,20 @@ export function createKernelVerifier({
     itemByKey.clear();
     const frag = document.createDocumentFragment();
     const items = visibleProofs();
+    if (keyFilter?.keys?.size) {
+      const bar = document.createElement('div');
+      bar.className = 'k-banner k-ok';
+      bar.id = 'kernel-pillar-filter';
+      const lbl = document.createElement('span');
+      lbl.textContent = `PILLAR FILTER · ${keyFilter.label} (${items.length} closure${items.length === 1 ? '' : 's'})`;
+      const clr = document.createElement('button');
+      clr.type = 'button';
+      clr.className = 'btn btn-xs';
+      clr.textContent = 'SHOW ALL ✕';
+      clr.addEventListener('click', () => setKeyFilter(null));
+      bar.append(lbl, clr);
+      frag.appendChild(bar);
+    }
     if (!items.length) {
       const empty = document.createElement('div');
       empty.className = 'k-empty';
@@ -933,5 +951,18 @@ export function createKernelVerifier({
     });
   }
 
-  return { loadManifest, verifyProof };
+  function setKeyFilter(keys, label = '') {
+    if (Array.isArray(keys) && keys.length > 0) {
+      keyFilter = { keys: new Set(keys), label: String(label || 'Pillar Filter') };
+      activeDomain = 'all';
+      searchQuery = '';
+      if (searchInput) searchInput.value = '';
+      syncDomainCounts();
+    } else {
+      keyFilter = null;
+    }
+    renderProofList();
+  }
+
+  return { loadManifest, verifyProof, setKeyFilter };
 }

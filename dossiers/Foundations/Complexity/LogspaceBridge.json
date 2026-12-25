@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Thin zero-parameter pure-kernel bridge re-exporting upstream TauCeti.",
+    "plain_thesis": "L = RL = BPL: with logarithmic memory, coin flips give no extra power.",
     "formal_envelope": "Whole-scope pure-kernel wrapper asserting three standard axioms for L = RL = BPL.",
-    "proof_engine": "Directly delegates to upstream."
+    "proof_engine": "Applies the vendored theorem, which simulates the coin flips with logarithmic memory."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -31,13 +31,13 @@
     "lineage": {
       "origin": {
         "bib_key": "NielsenChuang2010",
-        "ref": "Ch. 3.2 (Deterministic)",
-        "role": "Foundational textbook hierarchy for logarithmic-space."
+        "ref": "Sec. 3.2",
+        "role": "Textbook background on complexity classes."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
-        "ref": "OAI.ExactDerandomization (exact logarithmic-space deran)",
-        "role": "Upstream TauCeti proof of OAI.ExactDerandomization.L = RL and RL = BPL"
+        "ref": "OAI.ExactDerandomization",
+        "role": "Vendored Lean 4 proof of L = RL = BPL."
       },
       "modern_refinements": []
     },
@@ -48,7 +48,7 @@
       "physlib_physlean": "No computational complexity class formalizations.",
       "coq_rocq": "Coq complexity libraries cover time/space.",
       "isabelle_afp": "AFP formalizes Cook-Levin and deterministic.",
-      "other_lean": "Bridges TauCeti (openai/math) complexity metatheory."
+      "other_lean": "The proof is vendored from OpenAI's openai/math repository."
     }
   },
   "empirical": {
@@ -59,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Asymptotic O(log n)-space Turing and state-graph.",
+      "validity_envelope": "Decision problems and Turing machines with logarithmic work space.",
       "where_idealization_breaks": [
-        "Asymptotic logspace constants conceal large."
+        "The hidden constants can be enormous, so the theorem does not make programs smaller in practice."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,12 +75,13 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A memory-starved verifier with logarithmic scratchpad bits gains zero extra asymptotic power from unbiased random coin flips in exact_logarithmic_space_derandomization.",
-    "paper_vs_kernel_trap": "This bridge re-exports OAI.ExactDerandomization directly, so the underlying complexity collapse lives upstream rather than being proved in bpl_subset_l.",
-    "key_equation_ascii": "OAI.ExactDerandomization.L = OAI.ExactDerandomiza",
+    "physical_picture": "Can coin flips help a computer that is almost out of memory? Most experts guessed not, and with logarithmic space it stayed unproved for forty years. Walking a maze at random is the classic case: you will get out, using almost no memory.",
+    "paper_vs_kernel_trap": "This was a famous open problem, so the definitions matter. In `exact_logarithmic_space_derandomization` the random machines must halt in polynomial time on every run, as is usual. L = P is a different question, and nothing here bears on it.",
+    "key_equation_ascii": "L = RL = BPL",
     "glossary_anchors": [
       "assert-pure-kernel"
-    ]
+    ],
+    "try_it": "A maze with 1,000 junctions: a random walker has to remember only the current junction, 10 bits. A systematic explorer who marks junctions needs 1,000 bits."
   },
   "counterfactuals": [
     {
@@ -104,7 +105,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Foundations.Complexity.Logspace.exact_logarithmic_space_derandomization",
-    "informal_claim": "Within the upstream OAI.ExactDerandomization model.",
+    "informal_claim": "L = RL = BPL: with logarithmic memory, coin flips give no extra power.",
     "key_tactic_idioms": [
       "Direct upstream th",
       "Set-inclusion redu"
@@ -113,5 +114,21 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove an explicit definition-equivalence bridge."
+  "open_next_step": "Prove an explicit definition-equivalence bridge.",
+  "history": "Savitch showed in 1970 that log^2 n memory suffices. Saks and Zhou reached log^(3/2) n in 1999, and Reingold settled undirected mazes with log n in 2005.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Reingold 2008, Undirected connectivity in log-space",
+      "id": "doi:10.1145/1391289.1391291"
+    },
+    {
+      "citation": "Nisan 1992, Pseudorandom generators for space-bounded computation",
+      "id": "doi:10.1007/BF01305237"
+    },
+    {
+      "citation": "Saks & Zhou 1999, BPHSPACE(S) is contained in DSPACE(S^(3/2))",
+      "id": "doi:10.1006/jcss.1998.1616"
+    }
+  ]
 }

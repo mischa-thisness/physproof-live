@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Toy-model spectral target (scope=toy_model; does NOT prove RH) proving pure-kernel equivalence between an explicit critical-line.",
-    "formal_envelope": "Pure-kernel theorems localize nontrivial zeta zeros to 0 < Re(s) < 1, prove.",
-    "proof_engine": "Combines unbounded self-adjoint real-spectrum reality, clamp-grade diagonal PVM representation, and imported."
+    "plain_thesis": "Berry and Keating suggested that the zeros of Riemann's function are the energy levels of an undiscovered quantum system. This page writes down what such a system must satisfy. It proves neither that one exists nor the Riemann hypothesis.",
+    "formal_envelope": "A toy model. Proved: such an operator exists in this sense exactly if the Riemann hypothesis is true.",
+    "proof_engine": "Self-adjoint operators have real spectra; zeros on the line correspond to real numbers."
   },
   "epistemic_audit": {
     "headline_scope_grade": "toy_model",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": true,
     "adversarial_guards": [],
-    "audit_notes": "HONESTY NOTICE: scope=toy_model (PP-0018, PP-0019; CC0-1.0; zero sorrys; 3 custom axioms: riemann_hypothesis_axiom, MontgomeryPairCorrelationHolds.placeholder)."
+    "audit_notes": "Not a proof of the Riemann hypothesis. The file also contains three axioms, one of them the hypothesis itself, and theorems built on them say nothing new. The equivalence does not use them."
   },
   "literature": {
     "bib_keys": [
@@ -31,24 +31,24 @@
     "lineage": {
       "origin": {
         "bib_key": "BerryKeating1999",
-        "ref": "The Riemann Zeros and Eigenvalue Asymptotics, SIAM Revi",
-        "role": "Originates the semiclassical xp dilation spectral interpretation of Riemann zeta zeros."
+        "ref": "SIAM Rev. 41, 236 (1999)",
+        "role": "Proposes the operator."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PP-0018 and PP-0019 in PhysProof.Targets.RiemannHypothe",
-        "role": "Formalizes the conditional Hilbert-Polya / Berry-Keating spectral bridge, diagonal PVM witness."
+        "ref": "RiemannHypothesis",
+        "role": "Our own toy model."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Separates pure-kernel strip localization, kinematic diagonal ordinate PVM realization, and imported DeepMind continuum.",
+    "hypothesis_delta": "Asks only for an operator that has the right numbers in its spectrum, not for one that comes from physics.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
-      "mathlib4": "Mathlib4 defines RiemannHypothesis analytically for riemannZeta but lacks.",
-      "physlib_physlean": "No overlap; spectral quantum-chaos metatheory of the Riemann.",
-      "coq_rocq": "No Coq formalization of the Berry-Keating Hilbert-Polya spectral.",
-      "isabelle_afp": "Isabelle AFP states the Riemann Hypothesis analytically.",
-      "other_lean": "Connects PhysProof's axiom-free clamped unbounded spectral theorem."
+      "mathlib4": "States the Riemann hypothesis.",
+      "physlib_physlean": "No PhysLean formalization of this toy model is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this toy model is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this toy model is recorded here.",
+      "other_lean": "No other Lean formalization of this toy model is recorded here."
     }
   },
   "empirical": {
@@ -59,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Toy-model mathematical operator-theoretic equivalence on abstract complex Hilbert spaces and l^2(N).",
+      "validity_envelope": "Abstract operators on Hilbert spaces.",
       "where_idealization_breaks": [
-        "The synthetic l^2 diagonal operator diagonalBerryKeatingOperator hardcodes real spectral entries."
+        "An operator built from the zeros themselves gives no insight into them."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,20 +75,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Berry-Keating envisions nontrivial Riemann zeta ordinates as real eigenvalues of a self-adjoint xp Hamiltonian.",
-    "paper_vs_kernel_trap": "Heuristic xp papers assume eigenvalues -i(z - 1/2) force Re(z) = 1/2 via self-adjointness; here BerryKeatingOperator.",
-    "key_equation_ascii": "BerryKeatingOperatorExistenceProperty <-> RiemannHypothesis (scope=toy_model; uncondi)",
+    "physical_picture": "Riemann guessed in 1859 where the zeros of one function lie. Berry and Keating suggested that they are the energy levels of an undiscovered quantum system. A `BerryKeatingOperator` lists what such a system would have to satisfy. Nobody has found it.",
+    "paper_vs_kernel_trap": "`berryKeatingConjecture` only says: if you hand me such an operator, then one exists. And `diagonalBerryKeatingOperator` simply writes the wanted numbers on a diagonal, which explains nothing.",
+    "key_equation_ascii": "a suitable operator exists  <=>  the Riemann hypothesis",
     "glossary_anchors": [
       "rh-quantum-chaos",
       "custom-axiom",
       "headline-scope-ledger"
-    ]
+    ],
+    "try_it": "The first three levels are 14.13, 21.02 and 25.01. Compare the spacings of thousands of zeros with the levels of a heavy atomic nucleus or of a random matrix: they follow the same statistics."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Assumed existence of a self-adjoint Berry-Keating spect",
       "formal_binder": "(bk : BerryKeatingOperator H)",
-      "what_breaks_if_dropped": "In berryKeatingConjecture, dropping bk removes the witness for the caller-supplied Hilbert space.",
+      "what_breaks_if_dropped": "Without the given operator there is nothing to show that one exists.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -106,13 +107,13 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.RiemannHypothesis.berryKeatingConjecture",
-    "informal_claim": "Given a Hilbert space H and BerryKeatingOperator H mapping imaginary parts of nontrivial zeta zeros into point spectrum, BerryKeatingOperatorExistenceProperty states critical-line alignment.",
+    "informal_claim": "Given an operator with the listed properties, an operator with these properties exists. The page also proves that the existence statement is equivalent to the Riemann hypothesis.",
     "key_tactic_idioms": [
       "self-adjoint real eigenv",
       "logical equivalence",
       "clamp-grade diagonal PVM"
     ],
-    "anti_goodhart_lesson": "A formal target file for an open Millennium Problem can easily.",
+    "anti_goodhart_lesson": "A file about a famous problem can look like a solution. Check the axioms behind each theorem.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -127,5 +128,12 @@
       }
     ]
   },
-  "open_next_step": "Replace ConnesTraceFormulaHolds.placeholder and MontgomeryPairCorrelationHolds.placeholder with genuine non-placeholder adele-class cutoff trace."
+  "open_next_step": "Replace the two placeholder axioms with real definitions.",
+  "history": "Riemann stated the hypothesis in 1859. Montgomery and Dyson noticed the likeness to random matrices in 1972, and Berry and Keating proposed their operator in 1999.",
+  "further_reading": [
+    {
+      "citation": "Connes 1999, Trace formula in noncommutative geometry and the zeros of the Riemann zeta function",
+      "id": "doi:10.1007/s000290050042"
+    }
+  ]
 }

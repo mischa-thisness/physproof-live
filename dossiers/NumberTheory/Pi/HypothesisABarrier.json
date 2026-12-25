@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure number-theory and dynamical-systems module (no physical dynamics) proving exact 1/(64 n^2) BBP tail asymptotics.",
-    "formal_envelope": "Characterizes BaileyCrandallHypothesisA via Weyl sums; proves pi's orbit has infinite range and cannot tend to a finite set.",
-    "proof_engine": "Uses odd-denominator 2-adic valuation growth under multiplication by 16 to exclude."
+    "plain_thesis": "Could we prove the digits of pi fair just because the kicks in its formula shrink and pi is irrational? No. Here is another sequence with both properties that is not spread evenly.",
+    "formal_envelope": "Proved by an explicit example. The page also shows that pi's own dot never settles on finitely many places.",
+    "proof_engine": "Builds a number whose digits are almost all zeros."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -25,35 +25,34 @@
       "PhysProof.NumberTheory.Pi.HypothesisABarrier.baileyCrandallOrbit_not_tendsto_finite_set",
       "PhysProof.NumberTheory.Pi.HypothesisABarrier.baileyCrandallOrbit_not_tendsto_modOne"
     ],
-    "audit_notes": "CC0-1.0 pure-kernel dynamical number theory (PP-0169; 0 sorrys; 0 custom axioms; no physics)."
+    "audit_notes": "Fully proved. It blocks one road to a proof and does not say that pi is unfair."
   },
   "literature": {
     "bib_keys": [
-      "Stoneham1973",
-      "BaileyCrandall2002",
+      "BaileyCrandall2001",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Stoneham1973",
-        "ref": "Sparse exponential denominators and rational-fraction m",
-        "role": "Demonstrates how exponential spacing of denominators controls mod-1 clustering versus equidistribution."
+        "bib_key": "BaileyCrandall2001",
+        "ref": "Hypothesis A",
+        "role": "States the hypothesis."
       },
       "direct_formalized_source": {
-        "bib_key": "BaileyCrandall2002",
-        "ref": "Hypothesis A for BBP-type dynamical systems x_{n+1}.",
-        "role": "Formulates Hypothesis A for rational polynomial-quotient kicks r_n = P(n)/Q(n) governing BBP."
+        "bib_key": "PhysProof2026",
+        "ref": "HypothesisABarrier",
+        "role": "Our own example and proof."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Proves 1/(64 n^2) BBP tail bounds, finite-attractor and well-distribution exclusions for pi's BBP.",
+    "hypothesis_delta": "The example keeps the size of the kicks and gives up their exact formula.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib4 lacks BBP tail asymptotics, Bailey-Crandall dynamical orbits.",
-      "physlib_physlean": "No overlap; pure discrete mod-1 dynamical number theory.",
-      "coq_rocq": "No Coq formalization of Bailey-Crandall Hypothesis A dynamical.",
-      "isabelle_afp": "No Isabelle AFP formalization of BBP dynamical Hypothesis.",
-      "other_lean": "Original PhysProof pure-kernel Lean 4 formalization building atop."
+      "mathlib4": "Mathlib supplies the general background, not this barrier.",
+      "physlib_physlean": "No PhysLean formalization of this barrier is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this barrier is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this barrier is recorded here.",
+      "other_lean": "No other Lean formalization of this barrier is recorded here."
     }
   },
   "empirical": {
@@ -64,9 +63,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Pure mathematical dynamical analysis of base-16 BBP recurrences x_{n+1} = fract(16).",
+      "validity_envelope": "Orbits in base 16 with small positive kicks.",
       "where_idealization_breaks": [
-        "Proves pi's Bailey-Crandall orbit is NOT well-distributed modulo one (uniformly)."
+        "The example does not have the simple formula that pi has."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -80,20 +79,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In decay_and_irrationality_insufficient_for_hypothesisA, multiplying x_n by 16 in x_{n+1} = fract(16 * x_n + r_{n+1}) deepens 2-adic valuation on the barrierAlpha witness.",
-    "paper_vs_kernel_trap": "Naive magnitude heuristics suggest positive kicks bounded by baileyCrandallR (~15/(64 n^2)) with an irrational BBP sum.",
-    "key_equation_ascii": "bbpTail(n) ~ 1/(64 * n^2); exists irrational barrierAlpha with 0 < r_n <= C/n^2 and n",
+    "physical_picture": "Could we prove pi normal just because the kicks in its formula get smaller and the total is irrational? No: `barrierAlpha` has both properties and is not spread out. A barrier theorem like this tells us which proofs cannot work.",
+    "paper_vs_kernel_trap": "It is tempting to argue from the size of the kicks. `decay_and_irrationality_insufficient_for_hypothesisA` shows that size is not enough; a proof must use the exact form of pi's fractions.",
+    "key_equation_ascii": "x -> 16 x + kick   (mod 1),   0 < kick < C / n^2",
     "glossary_anchors": [
       "pi-normality",
       "gate0-anti-goodhart",
       "linarith"
-    ]
+    ],
+    "try_it": "Draw both orbits as histograms. Pi's looks flat as far as anyone has computed. The impostor's has one tall spike near zero, because nearly all of its digits are zero. Yet their kicks are of the same small size."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Algebraic polynomial-rational perturbation structure vs",
       "formal_binder": "(r_n = P(n) / Q(n) polynomial-rational structure of Bai)",
-      "what_breaks_if_dropped": "Dropping the odd-denominator rational structure of baileyCrandallR and keeping only 0.",
+      "what_breaks_if_dropped": "Keep only the size of the kicks and forget their formula, and the conclusion fails.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.NumberTheory.Pi.HypothesisABarrier.decay_and_irrationality_insufficient_for_hypothesisA",
       "witness_module": "PhysProof.NumberTheory.Pi.HypothesisABarrier"
@@ -111,13 +111,13 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.NumberTheory.Pi.HypothesisABarrier.decay_and_irrationality_insufficient_for_hypothesisA",
-    "informal_claim": "There exist an irrational constant barrierAlpha and positive kicks bounded by C over n squared whose orbit fails equidistribution.",
+    "informal_claim": "There is an irrational number whose orbit has positive kicks below those of pi, is not evenly spread and does not settle on finitely many places.",
     "key_tactic_idioms": [
       "odd-denominator 2-adic v",
       "positivity and linarith ",
       "lacunary super-exponenti"
     ],
-    "anti_goodhart_lesson": "Constructing barrierAlpha shows coarse bounds on positive kicks and tail decay cannot imply Hypothesis A alone.",
+    "anti_goodhart_lesson": "Before attacking a hard problem, test whether your tools can tell it from a false one.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -136,5 +136,6 @@
       }
     ]
   },
-  "open_next_step": "Prove lower bounds on the box-counting dimension or step-count residence times."
+  "open_next_step": "Find the property of pi's formula that the example misses.",
+  "history": "Bailey and Crandall stated Hypothesis A in 2001: such orbits are either spread evenly or end up on finitely many places."
 }

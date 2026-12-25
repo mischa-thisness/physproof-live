@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "4a0122d34f0738b3935b01362931e09564a5a322a35ff86a5e2e26294f481af4",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-    "empirical_links_sha256": "9b6709770e8678a85bb3b22d23355fbeb4435a769ff1875b05da7933f5432345"
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Clause-scoped pure-kernel synthesis coupling zero-axiom cell-probe.",
-    "formal_envelope": "Pure-kernel telescoping identities over BitMem and WordMem64.",
-    "proof_engine": "Telescopes Hamming-weight and bit-erasure identities."
+    "plain_thesis": "In a memory of fixed size, bit flips and erasures obey an exact law, so a program that must reuse its memory has to pay heat for its erasures.",
+    "formal_envelope": "Twelve clauses link the law to the heat bound, to memory look-ups and to key extraction.",
+    "proof_engine": "Adds up the number of ones before and after every step."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
@@ -23,55 +23,49 @@
     "adversarial_guards": [
       "PhysProof.InformationThermodynamics.SpaceBoundedCellProbeThermo.rv64_headroom_sharp_witness"
     ],
-    "audit_notes": "Pure-kernel (assert_pure_kernel: 0 sorrys)."
+    "audit_notes": "The clauses are separate results put into one theorem."
   },
   "literature": {
     "bib_keys": [
+      "Landauer1961",
+      "Bennett1973",
       "Wheeler1990",
       "CODATA2022"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Wheeler1990",
-        "ref": "Information, Physics, ",
-        "role": "Conceptual synthesis connecting memory irreversibility."
+        "bib_key": "Bennett1973",
+        "ref": "Logical reversibility of computation",
+        "role": "Shows how to compute without erasing."
       },
       "direct_formalized_source": {
-        "bib_key": "Wheeler1990",
-        "ref": "Foundations.InformationThermodynamics.SpaceBoundedCellP",
-        "role": "Unifies CellProbeCleanRoom0, LandauerSiliconBridge, Wheeler.Reversibility, ClassicalLHL, and PhysicalSearchBudget"
+        "bib_key": "Landauer1961",
+        "ref": "Our own synthesis",
+        "role": "Gives erasure its price in heat."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Introduces the exact algebraic telescoping law.",
+    "hypothesis_delta": "The exact law for flips and erasures is new here as a Lean statement.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Combines bit-register combinatorics, Shannon/collision entropy.",
-      "physlib_physlean": "No cell-probe thermodynamics or Bennett.",
-      "coq_rocq": "Reversible circuits and LHL exist.",
-      "isabelle_afp": "No formal unification of cell-probe.",
-      "other_lean": "Cone 07 multi-module synthesis hub."
+      "mathlib4": "Mathlib supplies the general background, not the thermodynamics of memory look-ups.",
+      "physlib_physlean": "No PhysLean formalization of the thermodynamics of memory look-ups is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of the thermodynamics of memory look-ups is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of the thermodynamics of memory look-ups is recorded here.",
+      "other_lean": "No other Lean formalization of the thermodynamics of memory look-ups is recorded here."
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Empirical observable linked.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.SiliconThermoEmpiricalLadderTest",
-        "validation_theorem": "PhysProof.cell_probe_p61_extraction_leakage_below_micius_qkd_floor",
-        "theory_decl": "PhysProof.InformationThermodynamics.SpaceBoundedCellProbeThermo.p61_sqrt_extraction_bound",
-        "measurement_decl": "PhysProof.micius_qkd_rate_ratio",
-        "citation_key": "doi:10.1038/nature23655"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Multi-epoch deterministic mutations of S words.",
+      "validity_envelope": "Finite memories updated step by step.",
       "where_idealization_breaks": [
-        "Bennett's zero-heat bijection."
+        "With unlimited memory nothing has to be erased, and Bennett's method avoids the heat."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -85,18 +79,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A finite history register lets bennettTapeBijection run reversibly with zero bath heat in SpaceBoundedCellProbeThermo.",
-    "paper_vs_kernel_trap": "Flipping zero to one incurs zero bitEraseNat, and system bijections pay zero heat in bathHeat_system_bijection.",
-    "key_equation_ascii": "Toggles(m0..mT) + Weight(m0) = 2 * Erasures(m0..m)",
+    "physical_picture": "A computer that never forgets need not make heat, but it runs out of room. One that reuses its memory must pay for every one it turns into a zero. A neat bookkeeping law ties flips and erasures together.",
+    "paper_vs_kernel_trap": "Turning a 0 into a 1 counts as free here, and only 1 to 0 counts as an erasure. That is a convention of `bitEraseNat`, not a law of physics. A reversible step pays nothing, whatever it flips.",
+    "key_equation_ascii": "flips + (ones before) = 2 * erasures + (ones after)",
     "glossary_anchors": [
       "landauer-principle"
-    ]
+    ],
+    "try_it": "Let 0110 become 1010: two flips, one erasure, two ones before and two after. The law says 2 + 2 = 2 x 1 + 2. Try 1111 to 0000: 4 + 4 = 2 x 4 + 0."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Bounded S*w-bit working memory forcing overwrite",
       "formal_binder": "(m : BitMem S w) -- memWeight m <= S * w",
-      "what_breaks_if_dropped": "Without lane-local oblivious reset or entropy overflow H.",
+      "what_breaks_if_dropped": "With unlimited room, every old value can be kept and nothing need be erased.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -110,29 +105,25 @@
     "primary_pillar": "compute-info-silicon",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "dimensionless / rational SI observable",
-    "codata_or_pdg_anchor": "CODATA 2022 / PDG 2024 rational constants",
-    "characteristic_lab_scale": "Published laboratory regime",
-    "breakdown_scale": "Outside certified PriorRegime domain",
-    "falsification_protocol": {
-      "observable_inequality": "|y_obs - y_th| <= k * sigma",
-      "apparatus_class": "Peer-reviewed experimental setup",
-      "refuting_outcome": "Measured band disjoint from theoretical",
-      "executable_check_ref": "PhysProof.cell_probe_p61_extraction_leakage_below_micius_qkd_floor"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.InformationThermodynamics.SpaceBoundedCellProbeThermo.space_bounded_cell_probe_thermo_synthesis",
-    "informal_claim": "Across 12 pure-kernel clauses, d=1 64-bit cell-probe.",
+    "informal_claim": "In a finite memory, flips plus ones before equal twice the erasures plus ones after, and erasures cost heat.",
     "key_tactic_idioms": [
       "Telescoping Nat id",
       "Injective BitVec-t"
     ],
-    "anti_goodhart_lesson": "Bounding bit toggles without the weight-conservation.",
+    "anti_goodhart_lesson": "Counting flips alone does not bound the heat. The number of ones before and after is needed too.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Compose chronogram d >= 2 dynamic cell-probe query."
+  "open_next_step": "Extend the look-up bound to two or more probes.",
+  "history": "Landauer gave erasure its price in 1961, and Bennett showed in 1973 how to compute without erasing, at the cost of memory.",
+  "further_reading": [
+    {
+      "citation": "Fredman & Saks 1989, The cell probe complexity of dynamic data structures",
+      "id": "doi:10.1145/73007.73040"
+    }
+  ]
 }

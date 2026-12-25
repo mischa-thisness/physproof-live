@@ -914,7 +914,7 @@ test('Wave 0 #lab/quest, room=lab, append-only /lab-quest.json, #lab/pi coexiste
   assert.equal(w0FixCard?.scope_kind, 'runtime_harness');
   const c3aDisc = qDoc.discoveries.find((d) => d.id === 'disc-c3a-cms-u1-bml');
   const c3bDisc = qDoc.discoveries.find((d) => d.id === 'disc-c3b-lq-and-lmu-ltau-hold');
-  assert.equal(c3aDisc?.etier, 4, 'Autonomous CC0 C3a must be etier=4');
+  assert.equal(c3aDisc?.etier, 5, 'C3a counts events outside the kernel, so it must be etier=5');
   assert.equal(c3bDisc?.etier, 5, 'Off-kernel pyhf C3b + u1_lmu_ltau HOLD must be strictly etier=5');
 
   // 4. Wave 0 shard fallback files parse with valid schemas

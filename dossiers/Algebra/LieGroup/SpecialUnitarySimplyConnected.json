@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves by induction on dimension that every complex special unitary matrix group SU(n) for n.",
-    "formal_envelope": "Establishes singleton contractibility of SU(1) and inducts via north and south sphere product charts.",
-    "proof_engine": "Inducts on matrix dimension across punctured odd-sphere caps with path-connected overlap."
+    "plain_thesis": "Every closed loop in SU(n) can be shrunk to a point, for every n >= 1.",
+    "formal_envelope": "Induction on n, starting from the one-element group SU(1).",
+    "proof_engine": "Covers the group by two overlapping pieces, one for each cap of a sphere."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -31,24 +31,24 @@
     "lineage": {
       "origin": {
         "bib_key": "Hall2015",
-        "ref": "Ch. 13, Prop. 13.11",
-        "role": "Inductive proof that SU(n) is simply connected for all n >= 1"
+        "ref": "Chapter 13",
+        "role": "Proves that SU(n) is simply connected."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "Topology.TwoChartSimplyConnected",
-        "role": "Two-chart product-cover simple connectivity avoiding long exact homotopy sequences"
+        "ref": "TwoChartSimplyConnected",
+        "role": "Our own argument with two pieces."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces the long exact homotopy sequence of the sphere fibration with an explicit two-chart.",
+    "hypothesis_delta": "Replaces the long exact sequence of a fibration by two explicit pieces.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Defines SimplyConnectedSpace, lacks proof that.",
-      "physlib_physlean": "Assumes or omits global homotopy.",
-      "coq_rocq": "No standard classical topology proof.",
-      "isabelle_afp": "Homotopy library covers spheres pi_1(S^n).",
-      "other_lean": "Unlocks unconditional covering-space lifting from."
+      "mathlib4": "Mathlib supplies the general background, not the simple connectedness of SU(n).",
+      "physlib_physlean": "No PhysLean formalization of the simple connectedness of SU(n) is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of the simple connectedness of SU(n) is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of the simple connectedness of SU(n) is recorded here.",
+      "other_lean": "No other Lean formalization of the simple connectedness of SU(n) is recorded here."
     }
   },
   "empirical": {
@@ -61,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Compact finite-dimensional special unitary matrix groups SU(n) for all integers n.",
       "where_idealization_breaks": [
-        "Center quotients PSU(n) = SU(n)/(Z/nZ) acquire nontrivial pi_1 = Z/nZ."
+        "Dividing by the centre destroys the property: loops in PSU(n) can be stuck."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,19 +75,20 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Because every loop in SU(n) contracts continuously to the identity, gauge transformations encounter no winding obstruction.",
-    "paper_vs_kernel_trap": "Textbooks invoke the fibration long exact homotopy sequence, whereas Lean lacks it and instead glues two explicit.",
+    "physical_picture": "Every closed loop in SU(n) can be shrunk to a point, so nothing gets snagged: the group is simply connected. Ordinary rotations differ. One full turn cannot be undone, but two full turns can. SU(2) is the 3-sphere, where the claim is easy to picture.",
+    "paper_vs_kernel_trap": "Loops contract, but that does not remove every kind of winding: maps from the 3-sphere into SU(2) can still wrap, which causes the Gribov problem. `simplyConnected` concerns loops alone.",
     "key_equation_ascii": "SimplyConnectedSpace(SU(n))  for all n >= 1  (pi_1(SU(n)) = 1)",
     "glossary_anchors": [
       "omega",
       "mathlib4"
-    ]
+    ],
+    "try_it": "The belt trick: fix one end of a belt and twist the other by one full turn. You cannot straighten it without turning the end. Twist it twice, and you can pass the end around the belt and free it."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Unit-determinant base case n >= 1",
       "formal_binder": "(hn : 1 ≤ n)",
-      "what_breaks_if_dropped": "Dropping the positive-dimension hypothesis requires a separate singleton proof for SU(0), whereas simplyConnected_succ inducts from SU(1).",
+      "what_breaks_if_dropped": "The induction starts at n = 1; the case n = 0 is not needed.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -105,7 +106,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.SpecialUnitarySimplyConnected.simplyConnected",
-    "informal_claim": "For every natural number n at least one, the complex special unitary matrix group.",
+    "informal_claim": "For every n >= 1 the group SU(n) is simply connected.",
     "key_tactic_idioms": [
       "omega",
       "exact",
@@ -116,5 +117,6 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Combine simple connectivity with local path connectivity of SU(n) to lift realification."
+  "open_next_step": "Use the result to lift maps to covering groups.",
+  "history": "Weyl and Cartan studied the topology of these groups in the 1920s."
 }

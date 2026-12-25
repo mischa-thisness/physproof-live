@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "5de77724ee12b2f9dd37bea2306607cdf48ab6bdf3778043149ed07656e58f68",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "ca938c13849cc1fdf0dad8bbdabe5b2970ec8f164f1a47ad6bc31922af0c9abb"
+    "empirical_links_sha256": "6fc5505fe639735594c994044758b6c858c613f87b5680d0de0de5e7c420fab0"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -53,45 +53,12 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Two-photon output coincidence probability.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.HOMDipTest",
-        "validation_theorem": "PhysProof.hom_s1002_polarization_endpoint_bands_and_uncertainty_ratio_matches_derived",
-        "theory_decl": "PhysProof.Quantum.HongOuMandel.polarizedCoincidence",
-        "measurement_decl": "PhysProof.hom_dip_hom_1987",
-        "citation_key": "doi:10.1103/physrevlett.59.2044"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.HOMDipTest",
-        "validation_theorem": "PhysProof.hom_s998_polarization_match_1987_and_modern_central_matches_derived",
-        "theory_decl": "PhysProof.Quantum.HongOuMandel.polarizedCoincidence",
-        "measurement_decl": "PhysProof.hom_dip_hom_1987",
-        "citation_key": "doi:10.1103/physrevlett.59.2044"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
-    "benchmarks": [
-      {
-        "experiment": "HOM dip visibility (Hong-Ou-Mandel 1987)",
-        "bib_key": "CODATA2022",
-        "citation_key": "doi:10.1103/physrevlett.59.2044",
-        "year": 1987,
-        "method_apparatus": "Hong, Ou & Mandel, PRL 59, 2044 (1987)",
-        "measured_value": "83/100",
-        "error_budget": {
-          "stat_1sigma": "combined_only (1/20)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
-        },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
-        "falsifies_rivals": [],
-        "indirect_downstream": false,
-        "in_physproof_omnibus": true
-      }
-    ],
+    "benchmarks": [],
     "regime_and_breakdown": {
       "validity_envelope": "Lossless two-port linear beam splitter (t^2 + r^2).",
       "where_idealization_breaks": [
@@ -134,18 +101,7 @@
     "primary_pillar": "quantum-info",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "1 (dimensionless coincidence probability)",
-    "codata_or_pdg_anchor": "CODATA 2022 speed of light c = 299792458 m/s",
-    "characteristic_lab_scale": "700-810 nm SPDC twin photons over ~10-100 um",
-    "breakdown_scale": "Path delays exceeding ~30-100 um photon",
-    "falsification_protocol": {
-      "observable_inequality": "|V_meas - V_theory(theta)| <= 2 * sigma_comb",
-      "apparatus_class": "Balanced 50:50 beam splitter with SPDC",
-      "refuting_outcome": "Coincidence probability P_coinc > 1/2",
-      "executable_check_ref": "PhysProof.hom_s1002_polarization_endpoint_bands_and_uncertainty_ratio_matches_derived"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Quantum.HongOuMandel.boson_coincidence",

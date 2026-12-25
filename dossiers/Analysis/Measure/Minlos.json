@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pushes Kolmogorov law through measurableProjection onto WeakDual.",
-    "formal_envelope": "Proves minlos_extension on separable Hilbert-nuclear spaces for continuous charFn.",
-    "proof_engine": "Combines CylindricalExtension product law with measurableProjection from MinlosProjection so pushforward."
+    "plain_thesis": "Given consistent odds for every finite set of measurements of a field, varying continuously, there is a true probability law for the whole random field.",
+    "formal_envelope": "Holds for separable real spaces of test functions that are Hilbert-nuclear.",
+    "proof_engine": "Builds a law on all functions, then maps it to the well-behaved ones."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel synthesis verified by assert_pure_kernel with zero sorrys or custom axioms, joining."
+    "audit_notes": "Fully proved in this project. The two-step plan follows a separate Lean repository on the Bochner-Minlos theorem."
   },
   "literature": {
     "bib_keys": [
@@ -31,24 +31,24 @@
     "lineage": {
       "origin": {
         "bib_key": "GelfandVilenkin1964",
-        "ref": "Vol. 4, Ch. IV, Sec. 2, Theorem 2 (Minlos theorem)",
-        "role": "Original nuclear-space countable-additivity theorem for continuous characteristic functionals"
+        "ref": "Volume 4, Chapter IV",
+        "role": "Textbook form of Minlos' theorem."
       },
       "direct_formalized_source": {
         "bib_key": "DouglasBochner2026",
-        "ref": "Measurable projection pushforward from E -> R to WeakDu",
-        "role": "Two-stage architecture pushing Kolmogorov product measure through a measurable almost-sure identity projection"
+        "ref": "Bochner-Minlos in Lean",
+        "role": "A separate Lean project whose two-step plan is followed."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Specializes Gelfand-Vilenkin nuclear spaces to separable real IsHilbertNuclear spaces and assumes consistent.",
+    "hypothesis_delta": "Starts from consistent finite-dimensional laws, not from a positive-definite function.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
-      "mathlib4": "No Bochner-Minlos theorem on nuclear.",
-      "physlib_physlean": "No Minlos functional-measure theorem",
-      "coq_rocq": "No Bochner-Minlos nuclear measure theorem",
-      "isabelle_afp": "No nuclear-space Minlos theorem",
-      "other_lean": "Joins PhysProof CylindricalExtension with MinlosProjection."
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Mathlib supplies the general background, not Minlos' theorem.",
+      "physlib_physlean": "No PhysLean formalization of Minlos' theorem is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of Minlos' theorem is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of Minlos' theorem is recorded here.",
+      "other_lean": "The Bochner-Minlos project cited here is a separate Lean development."
     }
   },
   "empirical": {
@@ -59,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Valid on separable real Hilbert-nuclear spaces for cylindrical probability measures.",
+      "validity_envelope": "Separable real Hilbert-nuclear spaces.",
       "where_idealization_breaks": [
-        "Drops down to finitely additive cylinder measures on non-nuclear."
+        "On an infinite-dimensional Hilbert space the same odds need not give a true measure."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,20 +75,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Kolmogorov builds a measure on arbitrary real functions on E, and nuclearity projects samples.",
-    "paper_vs_kernel_trap": "WeakDual is non-measurable in product space, so Lean maps Kolmogorov law along measurableProjection.",
-    "key_equation_ascii": "nu_WeakDual := nu_prod.map(measurableProjection)  ==>  CylindricalMeasure.Extends nu_",
+    "physical_picture": "How do you roll dice for a whole field, with infinitely many values at once? You specify the odds for every finite set of measurements and ask for a genuine random object behind them. Minlos' theorem says that this works when the odds vary continuously and the test functions are smooth enough.",
+    "paper_vs_kernel_trap": "The well-behaved functions do not form a measurable set among all functions. The proof uses `measurableProjection`, a map that corrects each sample and changes it with probability zero.",
+    "key_equation_ascii": "consistent laws + continuity   =>   one probability measure on the dual space",
     "glossary_anchors": [
       "aqft-wightman",
       "mathlib4",
       "lean4"
-    ]
+    ],
+    "try_it": "Take white noise: independent values of equal strength at every point. On a grid with n cells the average square is n, which grows without limit. No ordinary function can do this, and the random object is a distribution."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Continuity of characteristic functional",
       "formal_binder": "(hcont : Continuous μ.charFn)",
-      "what_breaks_if_dropped": "Without Continuous charFn, projection_ae_eq fails because coordinate evaluations stop concentrating.",
+      "what_breaks_if_dropped": "Without continuity the samples need not be continuous functionals.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -106,16 +107,23 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.minlos_extension",
-    "informal_claim": "Every cylindrical measure on a separable real Hilbert-nuclear space with continuous characteristic.",
+    "informal_claim": "On a separable real Hilbert-nuclear space, consistent finite-dimensional laws with a continuous characteristic functional come from a probability measure on the dual space.",
     "key_tactic_idioms": [
       "have",
       "intro",
       "exact",
       "rw"
     ],
-    "anti_goodhart_lesson": "Include minlos_gaussianLine != dirac 0 so existential measure theorems.",
+    "anti_goodhart_lesson": "A Gaussian example shows that the measure need not sit at a single point.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Derive Bochner-Minlos directly from positive-definite continuous functionals Phi : E."
+  "open_next_step": "Start from a positive-definite function.",
+  "history": "Minlos proved the theorem in 1959, after a conjecture of Gelfand.",
+  "further_reading": [
+    {
+      "citation": "Bochner 1933, Monotone Funktionen, Stieltjessche Integrale und harmonische Analyse",
+      "id": "doi:10.1007/BF01452844"
+    }
+  ]
 }

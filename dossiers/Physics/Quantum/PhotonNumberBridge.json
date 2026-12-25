@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Re-exports the vendored openai/math pure-kernel n-mode bosonic Entropy-Photon-Number Inequality and its entropy-closed.",
+    "plain_thesis": "Mix two finite-energy light beams on a beam splitter. The effective photon number of the output is at least the weighted average of the inputs.",
     "formal_envelope": "Direct pure-kernel re-export across all n >= 1 modes, transmittance.",
     "proof_engine": "Forwards the vendored multi-mode bosonic EPNI proof."
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel pass-through re-export (scope=whole, 0 custom axioms, 0 sorrys) forwarding."
+    "audit_notes": "Covers n modes and every transmittance from 0 to 1, with a second form of the bound solved for the entropy."
   },
   "literature": {
     "bib_keys": [
@@ -32,7 +32,7 @@
       "origin": {
         "bib_key": "Okamoto2008",
         "ref": "New J. Phys. 10, 073033 (2008) multi-photon beam-splitt",
-        "role": "Physical bosonic multi-photon beam-splitter mixing and quantum optical information limits"
+        "role": "Background: a multi-photon beam-splitter experiment. The inequality has its own literature."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
@@ -44,11 +44,11 @@
     "hypothesis_delta": "Full n-mode bosonic EPNI, sharper than the scalar exponential EPI.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
-      "mathlib4": "Uses Mathlib4 real analysis and.",
+      "mathlib4": "Mathlib supplies the general background, not the entropy photon-number inequality.",
       "physlib_physlean": "Not covered in PhysLean/HepLean.",
-      "coq_rocq": "No infinite-dimensional bosonic Entropy-Photon-Number Inequality.",
-      "isabelle_afp": "No continuous-variable bosonic beam-splitter entropy.",
-      "other_lean": "Re-exports the complete vendored openai/math."
+      "coq_rocq": "No Rocq/Coq formalization of the entropy photon-number inequality is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of the entropy photon-number inequality is recorded here.",
+      "other_lean": "The proof is vendored from OpenAI's openai/math repository."
     }
   },
   "empirical": {
@@ -59,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Arbitrary finite-energy n-mode continuous-variable bosonic optical or microwave.",
+      "validity_envelope": "States of n modes of light with finite mean energy.",
       "where_idealization_breaks": [
-        "Kerr chi^(3) optical nonlinearities inside waveguides distort."
+        "Nonlinear media and detectors with memory are not beam splitters."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,14 +75,15 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Mixing n-mode bosonic beams at transmittance η obeys entropy_photon_number_inequality.",
+    "physical_picture": "Mix two light beams on a half-silvered mirror. How noisy must the output be? The entropy photon-number inequality gives the least possible noise, with thermal light as the extreme case, and it fixes the ultimate limits of optical communication.",
     "paper_vs_kernel_trap": "Proving epni_entropy_closed needs explicit FiniteEnergy hypotheses.",
-    "key_equation_ascii": "eta in [0,1] /\\ FiniteEnergy(rhoA, rhoB) => eta * gInv(S(rhoA)/n) + (1 - eta) * gInv",
+    "key_equation_ascii": "eta * gInv(S(A)/n) + (1 - eta) * gInv(S(B)/n) <= gInv(S(C)/n)",
     "glossary_anchors": [
       "hong-ou-mandel",
       "assert-pure-kernel",
       "headline-scope-ledger"
-    ]
+    ],
+    "try_it": "Mix thermal beams with 1 and 3 photons on average, half and half. The output is thermal with 2 photons, exactly the average, so equality holds."
   },
   "counterfactuals": [
     {
@@ -106,7 +107,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Quantum.PhotonNumber.entropy_photon_number_inequality",
-    "informal_claim": "For n ≥ 1 modes and η ∈ [0,1], finite-energy states obey bosonic EPNI.",
+    "informal_claim": "Mix two finite-energy light beams on a beam splitter. The effective photon number of the output is at least the weighted average of the inputs.",
     "key_tactic_idioms": [
       "exact upstream EPNI forw",
       "monotone bosonic thermal"
@@ -115,5 +116,17 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Derive the exact classical capacity of multi-mode phase-insensitive."
+  "open_next_step": "Derive the exact classical capacity of multi-mode phase-insensitive.",
+  "history": "Guha, Erkmen and Shapiro conjectured the inequality in 2008. It is the quantum relative of Shannon's entropy power inequality.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Guha, Erkmen & Shapiro 2008, The entropy photon-number inequality and its consequences",
+      "id": "arxiv:0710.5666"
+    },
+    {
+      "citation": "De Palma, Trevisan & Giovannetti 2017, Gaussian states minimize the output entropy of one-mode quantum Gaussian channels",
+      "id": "doi:10.1103/PhysRevLett.118.160503"
+    }
+  ]
 }

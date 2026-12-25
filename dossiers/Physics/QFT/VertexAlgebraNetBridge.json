@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Re-exports OAI.MinimalVertex.main for the one-way CKLW bridge from unitary VOAs.",
+    "plain_thesis": "For a well-behaved unitary vertex algebra, the smeared fields obey energy bounds, commute at a distance, and generate an irreducible conformal net.",
     "formal_envelope": "Forwards U, hSimple, and hSR on CFTTypeVOA V.",
     "proof_engine": "Delegates directly via exact and simp."
   },
@@ -44,11 +44,11 @@
     "hypothesis_delta": "Re-exports the upstream OAI.MinimalVertex.main one-way VOA-to-net conjunction with hSR.2.2 indexing.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
-      "mathlib4": "Mathlib4 has general Lie/associative algebras.",
+      "mathlib4": "Mathlib supplies the general background, not vertex operator algebras.",
       "physlib_physlean": "Not covered in HepLean/PhysLean.",
-      "coq_rocq": "No vertex operator algebra or.",
-      "isabelle_afp": "No vertex operator algebra or.",
-      "other_lean": "Bridges the vendored OpenAI StronglyRationalVOA."
+      "coq_rocq": "No Rocq/Coq formalization of vertex operator algebras is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of vertex operator algebras is recorded here.",
+      "other_lean": "The proof is vendored from OpenAI's openai/math repository."
     }
   },
   "empirical": {
@@ -59,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Unitary, simple, strongly rational (C2-cofinite, regular, CFT-type) 2D.",
+      "validity_envelope": "Simple, unitary, strongly rational vertex algebras of conformal field theory type.",
       "where_idealization_breaks": [
-        "Breaks for non-unitary or logarithmic CFTs (such)."
+        "Non-unitary and logarithmic conformal field theories have no such net."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,14 +75,15 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A strongly rational unitary vertex algebra on the circle yields polynomial energy bounds and an irreducible chiral conformal net.",
+    "physical_picture": "Two communities describe the same two-dimensional physics in different languages. One writes algebraic rules for fields at points, the vertex algebra. The other assigns an algebra of measurements to each interval, the conformal net. The theorem translates from the first to the second for the best-behaved theories.",
     "paper_vs_kernel_trap": "This wrapper delegates directly to OAI.MinimalVertex.main, so its contribution is packaging CKLW strong locality rather than new proof steps.",
     "key_equation_ascii": "A.PolynomialEnergyBounds ∧ OAI.MinimalVertex.CKLWStrongLocal U hSR.2.2 ∧ Nonempty (OAI.MinimalVertex.IrreducibleConformalNetStructure (OAI.MinimalVertex.intervalAlgebra U hSR.2.2))",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",
       "aqft-wightman"
-    ]
+    ],
+    "try_it": "Make a two-column dictionary: field at a point and algebra of an interval, vacuum vector and vacuum vector, modules and superselection sectors. Then ask which column makes locality easier to state."
   },
   "counterfactuals": [
     {
@@ -106,7 +107,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Physics.QFT.VertexAlgebraNet.strongly_rational_voa_conformal_net",
-    "informal_claim": "Re-exports from OAI.MinimalVertex.main that every simple, strongly rational, unitary CFT-type.",
+    "informal_claim": "For a well-behaved unitary vertex algebra, the smeared fields obey energy bounds, commute at a distance, and generate an irreducible conformal net.",
     "key_tactic_idioms": [
       "zero-axiom pure-kernel n"
     ],
@@ -114,5 +115,13 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Connect the irreducible chiral conformal net output."
+  "open_next_step": "Connect the irreducible chiral conformal net output.",
+  "history": "Carpi, Kawahigashi, Longo and Weiner set up this correspondence and asked how far strong locality holds.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Carpi, Kawahigashi, Longo & Weiner 2018, From vertex operator algebras to conformal nets and back",
+      "id": "doi:10.1090/memo/1213"
+    }
+  ]
 }

@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "1252ab355aa812a73f2fdf940bb7c9dc3b6ca566aeb809b44ebe8b9620fcc755",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -12,12 +12,12 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Native pure-kernel module (E0 pure spectral math, perm_sorry=False) constructing the unbounded Borel functional calculus.",
-    "formal_envelope": "Constructs unbOperatorB E f hf on unbDomainB E f for every complex.",
-    "proof_engine": "Forms strong Cauchy limits of amplitude truncations symTrunc using tail-integral."
+    "plain_thesis": "The spectral theorem for unbounded operators: every self-adjoint operator comes from exactly one family of projections, one projection for each set of possible readings.",
+    "formal_envelope": "Also defines f(T) for every measurable function f, with its exact domain.",
+    "proof_engine": "Cuts large values off and takes limits."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "none",
+    "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
@@ -27,34 +27,35 @@
       "PhysProof.BothSlotsControl.not_integrable_fsq",
       "PhysProof.BothSlotsControl.yC_not_mem"
     ],
-    "audit_notes": "Native pure-kernel CC0-1.0 module (scope=none full theorem, perm_sorry=False, E0 pure operator theory)."
+    "audit_notes": "Fully proved. The word none in the scope field means that no restriction is recorded."
   },
   "literature": {
     "bib_keys": [
+      "vonNeumann1930",
       "ReedSimon1975",
       "Schmudgen2012"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. I Ch. VIII.3 & Vol. II",
-        "role": "Classical mathematical-physics formulation of unbounded self-adjoint projection-valued spectral representations."
+        "bib_key": "vonNeumann1930",
+        "ref": "Allgemeine Eigenwerttheorie",
+        "role": "Proves the spectral theorem for unbounded operators."
       },
       "direct_formalized_source": {
         "bib_key": "Schmudgen2012",
-        "ref": "Ch. 4.3 & Ch. 5.",
-        "role": "Primary mathematical blueprint for constructing int f dE via amplitude truncations."
+        "ref": "Chapters 4-5",
+        "role": "Construction by cutting off large values."
       },
       "modern_refinements": []
     },
     "hypothesis_delta": "Proves exact domain-and-action equality `T = unbOperatorB E idℂ idℂ_measurable` for every self-adjoint `T`.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib4 provides bounded C*-algebraic continuous.",
-      "physlib_physlean": "Not formalized in PhysLean/HepLean.",
-      "coq_rocq": "No unbounded Borel PVM functional.",
-      "isabelle_afp": "Isabelle AFP covers bounded continuous.",
-      "other_lean": "Native PhysProof pure-kernel culmination combining."
+      "mathlib4": "Mathlib supplies the general background, not the spectral theorem for unbounded operators.",
+      "physlib_physlean": "PhysLean uses unbounded operators for quantum mechanics; no full spectral theorem is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of the spectral theorem for unbounded operators is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of the spectral theorem for unbounded operators is recorded here.",
+      "other_lean": "No other Lean formalization of the spectral theorem for unbounded operators is recorded here."
     }
   },
   "empirical": {
@@ -65,9 +66,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Pure mathematical unbounded operator calculus on arbitrary complete complex Hilbert.",
+      "validity_envelope": "Operators on complex Hilbert spaces.",
       "where_idealization_breaks": [
-        "Distributional symbols (such as Dirac delta functions delta(E))."
+        "A delta function of the energy is not a function of the operator in this sense."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -81,20 +82,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Applying an unbounded measurable symbol `f` to `BorelPVM` clips amplitudes and takes Cauchy limits via `unbOpB`.",
-    "paper_vs_kernel_trap": "Textbooks assert Borel domain linearity casually, whereas spectral_theoremB_operator constructs D(int f dE) with explicit L2 bounds.",
-    "key_equation_ascii": "D(int f dE) = {x in H | int_R |f(t)|^2 d<x, E(t)x> < inf} ;  T = int_R t dE_T(t)",
+    "physical_picture": "Every quantum observable, however wild, is a list of possible readings with a projection for each set of readings. The spectral theorem says that this is a complete description: the operator has exactly one such list, and the list gives the operator back.",
+    "paper_vs_kernel_trap": "Two operators with the same formula but different domains are different. `spectral_theoremB_operator` therefore proves equality of domain and action, not of formulas alone.",
+    "key_equation_ascii": "T = integral of t dE(t),   domain = { x : integral of t^2 d<x, E(t) x> < infinity }",
     "glossary_anchors": [
       "assert-pure-kernel",
       "mathlib4",
       "noncomputable"
-    ]
+    ],
+    "try_it": "Take position on a line. A state with density proportional to 1 / (1 + x^2) is legal: its total probability is finite. But the average of x^2 is infinite, so this state is outside the domain of position."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "L2 square-integrability of symbol f against scalar spec",
       "formal_binder": "(hx : x ∈ unbDomainB E f)",
-      "what_breaks_if_dropped": "Without hx : x in unbDomainB E f (L2 integrability).",
+      "what_breaks_if_dropped": "Outside the domain the defining integral is infinite.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -112,16 +114,17 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.BorelPVM.spectral_theoremB_operator",
-    "informal_claim": "Constructs the unbounded Borel functional calculus unbOperatorB E f hf on unbDomainB.",
+    "informal_claim": "Every self-adjoint operator on a nonzero Hilbert space has exactly one spectral family, and the integral of t against it is the operator.",
     "key_tactic_idioms": [
       "have",
       "rw",
       "exact",
       "refine"
     ],
-    "anti_goodhart_lesson": "Including explicit Dirac PVM calibration controls (idOp_eq_unbOperatorB_dirac_one, idOp_ne_unbOperatorB_dirac_neg, iIdC_not_real) alongside.",
+    "anti_goodhart_lesson": "Simple test cases with a single reading check the sign and size conventions.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend unbOpB to prove the full Borel spectral mapping theorem."
+  "open_next_step": "Prove how the spectrum of f(T) follows from that of T.",
+  "history": "Von Neumann proved the theorem around 1930 to put quantum mechanics on firm ground."
 }

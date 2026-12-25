@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "79cf11593a2a2197671427441ffccf3c348356b9e3f7f20ea287381808a134da",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+    "empirical_links_sha256": "996830b8d0aee715ae0ea910ad2bc8f4f9820c5d87199eb4fbf2f96157d0ef9e"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -12,12 +12,12 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes set-level Cech gluing and low-degree cochain obstructions over the principal down-set nerve.",
-    "formal_envelope": "Proves unique gluing on covered vertices and total gluing for inhabited coefficient.",
-    "proof_engine": "Combines constructive witness extraction along cover membership with finite case."
+    "plain_thesis": "Local pieces that agree wherever they overlap can be glued into one whole, over any finite list of vertices.",
+    "formal_envelope": "Also gives the smallest obstructions: a hollow triangle and a hollow tetrahedron.",
+    "proof_engine": "Picks the value at each vertex from any piece that covers it."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "none",
+    "headline_scope_grade": "special_case",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
@@ -40,24 +40,24 @@
     "lineage": {
       "origin": {
         "bib_key": "Mathlib4",
-        "ref": "Presheaf gluing and finite nerve conventions in depende",
-        "role": "Provides the constructive logic and list/type primitives for set-valued local families"
+        "ref": "Background",
+        "role": "General sheaves and finite sets."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PP-0114 through PP-0116 down-set nerve Cech cohomology ",
-        "role": "Defines principal down-set covers, gluing uniqueness, and triangle/tetrahedron H1/H2 obstruction witnesses"
+        "ref": "PP-0114 to PP-0116",
+        "role": "Our own finite proof and examples."
       },
       "modern_refinements": []
     },
     "hypothesis_delta": "Replaces topological open covers with reflexive-transitive down-sets (ReflTransGen imp) and uses Inhabited.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib4 contains general category-theoretic sheaves.",
-      "physlib_physlean": "Not covered in HepLean/PhysLean.",
-      "coq_rocq": "Coq presheaf libraries formalize Grothendieck.",
-      "isabelle_afp": "AFP simplicial and sheaf developments.",
-      "other_lean": "Tailored specifically to metatheoretic import-cone."
+      "mathlib4": "Mathlib has general sheaves and sheaf cohomology.",
+      "physlib_physlean": "No PhysLean formalization of these finite obstructions is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of these finite obstructions is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of these finite obstructions is recorded here.",
+      "other_lean": "No other Lean formalization of these finite obstructions is recorded here."
     }
   },
   "empirical": {
@@ -70,7 +70,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Exact discrete combinatorics over arbitrary directed binary relations and finite.",
       "where_idealization_breaks": [
-        "Models non-abelian set-level gluing and finite nerve witnesses."
+        "Covers finite examples, not general spaces."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -84,19 +84,20 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Local data on dependency cones glue under pairwise agreement, while group-valued cocycles witness obstructions.",
-    "paper_vs_kernel_trap": "Covers use reflexive-transitive down-sets `MemDown`, and global maps totalize functions over all vertices.",
-    "key_equation_ascii": "IsCompatible(imp, M, fam) => exists c, GluesTo(imp, M, fam, c); H1Nontrivial(triangle)",
+    "physical_picture": "The Penrose triangle looks right at every corner and impossible as a whole. Cech cohomology measures exactly that: pieces that agree in pairs and still cannot be put together. The file proves that gluing works when nothing stands in the way, and then builds the smallest obstructions.",
+    "paper_vs_kernel_trap": "In `gluingProperty_holds` pieces are plain functions, and for them agreement in pairs is enough. The triangle uses labels in a group instead, and there agreement in pairs is not enough.",
+    "key_equation_ascii": "hollow triangle:  g_12 g_23 g_31 != 1  means no global choice exists",
     "glossary_anchors": [
       "import-graph",
       "mathlib4"
-    ]
+    ],
+    "try_it": "Label the three edges of a triangle with +1 or -1. If the product round the loop is +1, you can choose signs at the corners that explain all edges. Try +1, +1, -1: no choice works."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Pairwise overlap agreement of local down-set assignment",
       "formal_binder": "(h : GluesTo imp M fam c)",
-      "what_breaks_if_dropped": "Conflicting assignments on a shared vertex w in MemDown x1.",
+      "what_breaks_if_dropped": "If two pieces disagree on a shared vertex, no single function fits both pieces.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.CategoryTheory.CechSet.PairWitness.phantomFamily_not_gluable",
       "witness_module": "PhysProof.CategoryTheory.CechSetCohomology"
@@ -114,14 +115,25 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.CategoryTheory.CechSet.gluingProperty_holds",
-    "informal_claim": "For Inhabited A, every compatible LocalFamily over a finite list M.",
+    "informal_claim": "Over any finite list of vertices, every family of local functions that agree on overlaps glues to one function.",
     "key_tactic_idioms": [
       "constructive cover-index",
       "explicit finite-nerve 1-"
     ],
-    "anti_goodhart_lesson": "Proving gluing alone can degenerate if overlaps are trivial; pairing.",
+    "anti_goodhart_lesson": "Gluing alone is easy. The obstructions show that the notion can fail.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Connect transitive closure of the Lean module import DAG."
+  "open_next_step": "Apply it to the import graph of the library.",
+  "history": "Cech introduced his cohomology in 1932. Penrose used his triangle to explain it in 1992.",
+  "further_reading": [
+    {
+      "citation": "Penrose 1992, On the cohomology of impossible figures",
+      "id": "doi:10.2307/1575844"
+    },
+    {
+      "citation": "Abramsky & Brandenburger 2011, sheaf-theoretic structure of non-locality and contextuality",
+      "id": "doi:10.1088/1367-2630/13/11/113036"
+    }
+  ]
 }

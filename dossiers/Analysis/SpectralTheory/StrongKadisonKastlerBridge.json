@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure-kernel operator-algebra wrapper (scope=whole, E0, no physical dynamics) re-exporting as a 1-line.",
+    "plain_thesis": "If two von Neumann algebras are close enough in norm, a unitary near the identity carries one to the other. One tolerance works for every algebra.",
     "formal_envelope": "Exposes the closed zero-argument universe-polymorphic proposition OAI.KadisonKastler.UniversalStrongStability.{u} via direct term.",
     "proof_engine": "Forwards OAI.KadisonKastler.universal_strong_stability directly as a term proof."
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel CC0-1.0 wrapper (1 theorem, scope=whole, perm_sorry=False, E0 von Neumann)."
+    "audit_notes": "Whole statement of universal strong stability, for every Hilbert space at a fixed universe level."
   },
   "literature": {
     "bib_keys": [
@@ -44,11 +44,11 @@
     "hypothesis_delta": "Exposes zero explicit algebra binders, aliasing upstream universe-polymorphic `OAI.KadisonKastler.UniversalStrongStability.{u}` directly.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
-      "mathlib4": "Mathlib4 defines VonNeumannAlgebra via double.",
+      "mathlib4": "Mathlib supplies the general background, not perturbations of operator algebras.",
       "physlib_physlean": "Not covered in PhysLean/HepLean.",
-      "coq_rocq": "No Kadison-Kastler perturbation theory or.",
-      "isabelle_afp": "Not formalized in Isabelle AFP.",
-      "other_lean": "Pure-kernel PhysProof bridge over OpenAIMath2026."
+      "coq_rocq": "No Rocq/Coq formalization of perturbations of operator algebras is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of perturbations of operator algebras is recorded here.",
+      "other_lean": "The proof is vendored from OpenAI's openai/math repository."
     }
   },
   "empirical": {
@@ -61,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Pure mathematical von Neumann algebra perturbation theory.",
       "where_idealization_breaks": [
-        "Strong-operator or ultraweak perturbations of local QFT."
+        "Closeness is measured in operator norm. Weaker notions of closeness, natural for local measurements, are not covered."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,14 +75,15 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Nearby unital von Neumann subalgebras on a Hilbert space enjoy uniform unitary near-conjugacy stability.",
-    "paper_vs_kernel_trap": "The bridge wrapper `universal_strong_kadison_kastler_stability` delegates every von Neumann hypothesis to upstream `OAI.KadisonKastler`.",
-    "key_equation_ascii": "OAI.KadisonKastler.UniversalStrongStability.{u}",
+    "physical_picture": "If two algebras of observables are nearly the same, are they the same up to a small change of viewpoint? Kadison and Kastler asked this. The theorem says yes: a unitary close to the identity turns one into the other, with a tolerance that does not depend on the algebra.",
+    "paper_vs_kernel_trap": "The order of the quantifiers is the content of `universal_strong_kadison_kastler_stability`: delta is chosen from epsilon alone, before the Hilbert space and the algebras M and N. Earlier results fixed the kind of algebra first.",
+    "key_equation_ascii": "forall eps > 0, exists delta > 0, forall H, M, N: d(M, N) < delta ==> exists unitary u, ||u - 1|| < eps and u M u* = N",
     "glossary_anchors": [
       "assert-pure-kernel",
       "blind-lean-audit",
       "gate0-anti-goodhart"
-    ]
+    ],
+    "try_it": "Take two lines through the origin at a small angle. A small rotation matches them. At 90 degrees no small rotation does, which shows why closeness is needed."
   },
   "counterfactuals": [
     {
@@ -106,11 +107,23 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Analysis.SpectralTheory.StrongKadisonKastler.universal_strong_kadison_kastler_stability",
-    "informal_claim": "Re-exports and verifies kernel purity of OAI.KadisonKastler.UniversalStrongStability.{u}, the bundled universe-polymorphic.",
+    "informal_claim": "If two von Neumann algebras are close enough in norm, a unitary near the identity carries one to the other. One tolerance works for every algebra.",
     "key_tactic_idioms": [],
     "anti_goodhart_lesson": "Exposing a bundled universe-polymorphic predicate OAI.KadisonKastler.UniversalStrongStability.{u}.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Instantiate OAI.KadisonKastler.UniversalStrongStability on concrete pairs of Mathlib VonNeumannAlgebra."
+  "open_next_step": "Instantiate OAI.KadisonKastler.UniversalStrongStability on concrete pairs of Mathlib VonNeumannAlgebra.",
+  "history": "Kadison and Kastler asked the question in 1972. Christensen and others proved it for many classes of algebras.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Kadison & Kastler 1972, Perturbations of von Neumann algebras I",
+      "id": "doi:10.2307/2373592"
+    },
+    {
+      "citation": "Cameron et al. 2014, Kadison-Kastler stable factors",
+      "id": "doi:10.1215/00127094-2819736"
+    }
+  ]
 }

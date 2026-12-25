@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "56e882de4d831ab88b7094dbc8ca0a09bee306bf9e98bf3eeefc0084cad0c76f",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -12,46 +12,46 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes two-universal and strongly two-universal hash families and proves that affine Wegman-Carter authentication over any prime field—and concretely.",
-    "formal_envelope": "Applies to finite types with [Fintype K] [Fintype Y] [DecidableEq Y] and prime moduli p with [NeZero p] and Fact p.Prime.",
-    "proof_engine": "Solves the two-point linear system modulo prime p uniquely via multiplicative inverses of m1."
+    "plain_thesis": "Tags of the form a x message + b, computed modulo a prime, cannot be forged by anyone who has seen a single tagged message.",
+    "formal_envelope": "Proved for every prime, and for the prime 2^61 - 1 in particular.",
+    "proof_engine": "Two points determine exactly one line."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "none",
+    "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
       "PhysProof.Foundations.QuantumCrypto.constHash_not_twoUniversal"
     ],
-    "audit_notes": "Pure-kernel finite-field MAC formalization (scope=none, 0 custom axioms, 0 sorrys); delegates prime-field unique-key solvability to imported."
+    "audit_notes": "Fully proved for messages of one block."
   },
   "literature": {
     "bib_keys": [
-      "Mathlib4",
+      "WegmanCarter1981",
       "Deng2026FVQKD",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Mathlib4",
-        "ref": "Prime-field Fin/ZMod linear bijection",
-        "role": "Algebraic invertibility of nonzero differences modulo a prime"
+        "bib_key": "WegmanCarter1981",
+        "ref": "J. Comput. Syst. Sci. 22, 265 (1981)",
+        "role": "Introduces such tags."
       },
       "direct_formalized_source": {
         "bib_key": "Deng2026FVQKD",
-        "ref": "arXiv:2610.30645 strong two-universal MAC stage",
-        "role": "Formal specification of strong two-universality and conditional forgery probability for QKD"
+        "ref": "arXiv:2610.30645",
+        "role": "Uses the same property for key distribution."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Models single-field affine evaluation over Fin p (concretely P61 = 2^61 - 1) rather than polynomial multi-block Wegman-Carter hashing.",
+    "hypothesis_delta": "Uses one linear formula, not the longer polynomials needed for long messages.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Leverages Mathlib4 prime-field ZMod/Fin arithmetic and Finset cardinality lemmas.",
-      "physlib_physlean": "Not covered in PhysLean/HepLean.",
-      "coq_rocq": "Complements Rocq QKD authentication formalizations in Deng and Ji (2026) FVQKD.",
-      "isabelle_afp": "Isabelle/AFP Carter-Wegman entries cover general finite fields without P61 ITS-crypto bridge integration.",
-      "other_lean": "Links PhysProof P61 ITS authentication directly to pure-kernel strong two-universality and QKD leftover hashing."
+      "mathlib4": "Mathlib supplies the general background, not this tag modulo 2^61 - 1.",
+      "physlib_physlean": "No PhysLean formalization of this tag modulo 2^61 - 1 is recorded here.",
+      "coq_rocq": "Deng and Ji (2026) formalize tags for key distribution.",
+      "isabelle_afp": "The AFP contains universal hash families over general fields.",
+      "other_lean": "No other Lean formalization of this tag modulo 2^61 - 1 is recorded here."
     }
   },
   "empirical": {
@@ -62,9 +62,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Single-block messages in Fin P61 authenticated with fresh uniform key pairs in Fin P61.",
+      "validity_envelope": "Messages of one block and a secret key used once.",
       "where_idealization_breaks": [
-        "Multi-block messages of length L > 1 evaluated as degree-L polynomials degrade substitution."
+        "Long messages need polynomials, and the forgery chance grows with the length."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -78,20 +78,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "An affine line y = a*m + b over a prime field passes through any two distinct message-tag.",
-    "paper_vs_kernel_trap": "Summaries often conflate collision-bounding IsTwoUniversal with pairwise-independent IsStronglyTwoUniversal, yet only the latter proves wcMac61_forgery_prob_eq.",
-    "key_equation_ascii": "m1 != m2 => Pr_k[wcMacHash(p, k, m2) = t2 | wcMacHash(p, k, m1) = t1] = 1 / p",
+    "physical_picture": "Give a message a tag computed from a secret straight line: tag = a times message + b. Someone who sees one message and its tag knows one point on the line. Any other point is still equally likely, so a forger can only guess. This is strong two-universality.",
+    "paper_vs_kernel_trap": "A weaker property, few collisions, is enough for hash tables but not for tags. `IsStronglyTwoUniversal` asks that any two tags look independent.",
+    "key_equation_ascii": "P(tag of m2 is t2, given that the tag of m1 is t1) = 1 / p   for m1 != m2",
     "glossary_anchors": [
       "mac61",
       "assert-pure-kernel",
       "gate0-anti-goodhart"
-    ]
+    ],
+    "try_it": "Work modulo 7. Pick a secret line and reveal one point on it. Seven lines still pass through that point, one for each possible tag of another message. Reveal a second point and the line is known."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Distinct message inputs and one-time key discipline",
       "formal_binder": "(hne : m₁ ≠ m₂)",
-      "what_breaks_if_dropped": "When m1 = m2, the two tag equalities in wcMac61_two_message_key_reuse_unique_key collapse to one affine equation.",
+      "what_breaks_if_dropped": "If both messages are the same, the second tag is known and nothing is left to guess.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Foundations.QuantumCrypto.wcMac61_two_message_key_reuse_unique_key",
       "witness_module": "PhysProof.Foundations.QuantumCrypto.TwoUniversalHash"
@@ -114,13 +115,13 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Foundations.QuantumCrypto.wcMac61_isStronglyTwoUniversal",
-    "informal_claim": "Affine Wegman-Carter hashing wcMacHash P61 modulo Mersenne prime P61 = 2^61 - 1 is strongly two-universal.",
+    "informal_claim": "Tags a m + b modulo 2^61 - 1 are strongly two-universal.",
     "key_tactic_idioms": [
       "prime-field linear syste",
       "Finset.filter fiber card",
       "negative-control counter"
     ],
-    "anti_goodhart_lesson": "Conflating weak two-universality (collision probability <= 1/|Y|) with strong two-universality (pairwise uniform tag independence).",
+    "anti_goodhart_lesson": "Few collisions do not imply unforgeable tags.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -135,5 +136,12 @@
       }
     ]
   },
-  "open_next_step": "Extend single-block wcMacHash to length-prefixed polynomial evaluation over Fin P61 with L / P61."
+  "open_next_step": "Extend the proof to long messages.",
+  "history": "Carter and Wegman introduced universal hashing in 1979 and unforgeable tags in 1981.",
+  "further_reading": [
+    {
+      "citation": "Carter & Wegman 1979, Universal classes of hash functions",
+      "id": "doi:10.1016/0022-0000(79)90044-8"
+    }
+  ]
 }

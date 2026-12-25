@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Constructs multi-qubit branching states with explicit cut.",
-    "formal_envelope": "Operates on finite n-qubit complex EuclideanSpace registers.",
-    "proof_engine": "Product-sum exchange, computational-basis."
+    "plain_thesis": "A state that branches from one system into many parts can be split at any place, and this page finds how far an unentangled state can imitate it.",
+    "formal_envelope": "Any number of qubits, with a separate rotation angle for each one and every way of cutting them in two.",
+    "proof_engine": "A product over all qubits is regrouped into a product over each side of the cut."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel verified with zero sorry and zero custom."
+    "audit_notes": "Kernel-checked with no custom axioms and no gaps."
   },
   "literature": {
     "bib_keys": [
@@ -32,30 +32,30 @@
     "lineage": {
       "origin": {
         "bib_key": "Zurek2009",
-        "ref": "Sec. II",
-        "role": "Singly-branching system-environment states in quantum."
+        "ref": "Nat. Phys. 5, 181",
+        "role": "States that branch from a system into its environment."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "BranchingStateCuts.lean",
-        "role": "All-cut product factorization and biseparable mixture fidelity ceilings"
+        "ref": "PhysProof",
+        "role": "The cuts and the bound proved here."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Supports heterogeneous site-dependent rotation angles.",
+    "hypothesis_delta": "Every site may have its own angle. The two branches have equal weight.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "EuclideanSpace and Finset prod only.",
-      "physlib_physlean": "Absent in PhysLean",
-      "coq_rocq": "Multi-qubit tensors in CoqQ; no.",
-      "isabelle_afp": "No multipartite branching biseparability witness.",
-      "other_lean": "Builds on GHZBipartitionMap and BranchingStateFidelity"
+      "mathlib4": "Mathlib supplies the general tools, and we know of no matching result there.",
+      "physlib_physlean": "No matching result known to us.",
+      "coq_rocq": "No matching result known to us.",
+      "isabelle_afp": "No matching result known to us.",
+      "other_lean": "No matching result known to us."
     }
   },
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Multi-photon branching-state fidelity exceeding.",
+    "observable": "Fidelity of a six-photon branching state with its target.",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.QDBiseparableBridge",
@@ -103,27 +103,27 @@
     "corpus_validation_links": [],
     "benchmarks": [
       {
-        "experiment": "Photonic quantum Darwinism branching state, setting θ→B",
+        "experiment": "Six-photon model of a shared record, setting B",
         "bib_key": "Chen2019",
         "citation_key": "doi:10.1016/j.scib.2019.03.032",
         "year": 2019,
-        "method_apparatus": "Chen et al., Science Bulletin 64, 580-585 (2019)",
-        "measured_value": "703/1000",
+        "method_apparatus": "Six photons whose polarizations and paths act as one system and its environment.",
+        "measured_value": "0.703",
         "error_budget": {
-          "stat_1sigma": "combined_only (1/250)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
+          "stat_1sigma": "0.004",
+          "sys_1sigma": "combined",
+          "theory_or_model_err": "none"
         },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "agreement_sigma": "Below the bound 0.905 for this target, so this value alone does not prove entanglement",
         "falsifies_rivals": [],
         "indirect_downstream": false,
         "in_physproof_omnibus": true
       }
     ],
     "regime_and_breakdown": {
-      "validity_envelope": "Coherent n-qubit star-topology controlled-rotation.",
+      "validity_envelope": "Equal branches and one qubit that tells them apart perfectly.",
       "where_idealization_breaks": [
-        "Pointer dephasing degrades superposition toward."
+        "Loss of coherence between the branches."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -137,18 +137,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Superposing an all-zero state with rotated product states containing one orthogonal pointer site bounds fidelity across every cut.",
-    "paper_vs_kernel_trap": "Informal proofs reorder qubit factors freely, whereas cut_branchingVector and cut_productVector track explicit index factorizations.",
-    "key_equation_ascii": "<zeroVector, rotatedProduct(theta)> = prod_i cos",
+    "physical_picture": "A rumour starts with one person and is passed to many. Cut the crowd in two anywhere, and both halves still tell the same story. The page measures how much a crowd without real links could fake.",
+    "paper_vs_kernel_trap": "Papers reorder particles freely. Here each cut comes with an explicit map, so no reordering is hidden.",
+    "key_equation_ascii": "<zero|rotated(theta)> = product of cos(theta_i)",
     "glossary_anchors": [
       "quantum-darwinism"
-    ]
+    ],
+    "try_it": "Turn two environment qubits by 60 degrees each. The branches overlap by 0.5 x 0.5 = 0.25. A third qubit lowers it to 0.125, so more witnesses make the branches easier to tell apart."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Nonnegative per-site cosine overlaps",
       "formal_binder": "(h0 : ∀ i, 0 ≤ Real.cos (θ i))",
-      "what_breaks_if_dropped": "Negative site cosines invalidate overlap nonnegativity.",
+      "what_breaks_if_dropped": "Overlaps could change sign, and the bound (1 + r)/2 would need a new proof.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -163,28 +164,29 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless state overlap fidelity)",
-    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h.",
-    "characteristic_lab_scale": "Multi-photon polarization branching circuits",
-    "breakdown_scale": "System dephasing exceeding biseparable gap",
+    "si_dimensions": "1",
+    "codata_or_pdg_anchor": "None, the quantity is a pure number",
+    "characteristic_lab_scale": "Six photons",
+    "breakdown_scale": "Coherence lost before the photons are measured",
     "falsification_protocol": {
-      "observable_inequality": "F_meas(rho_prep, psi_branch).",
-      "apparatus_class": "Multi-photon controlled-rotation branching",
-      "refuting_outcome": "State failing to exceed the all-cut ceiling",
+      "observable_inequality": "F <= 0.905 without entanglement across the weakest cut, setting B",
+      "apparatus_class": "Six photons in a controlled network",
+      "refuting_outcome": "An unentangled state above the bound",
       "executable_check_ref": "PhysProof.Validation.QDBiseparableBridge.qd_bis_w34_het_b_gaps_matches_derived"
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.BranchingStateCuts.cut_productVector",
-    "informal_claim": "For every subset S of an n-qubit register, cutIsometry S.",
+    "informal_claim": "For every cut, a product vector splits into a product of its two parts.",
     "key_tactic_idioms": [
-      "simp",
-      "rw"
+      "exchange a product and a sum",
+      "split an index set"
     ],
-    "anti_goodhart_lesson": "Quantifies universally over all nontrivial Finset.",
+    "anti_goodhart_lesson": "Prove the statement for every cut and not for one convenient cut.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Link all-cut branching fidelity bounds to Holevo."
+  "open_next_step": "Treat branches with unequal weights.",
+  "history": "Zurek and colleagues studied such branching states in the 2000s. Chen and colleagues made one with six photons in 2019."
 }

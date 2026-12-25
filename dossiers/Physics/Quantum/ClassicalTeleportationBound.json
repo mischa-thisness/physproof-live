@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves the sharp 2/3 six-state and universal pure-state.",
-    "formal_envelope": "Covers arbitrary Fintype-indexed qubit POVMs paired.",
-    "proof_engine": "Uses the six-state Pauli second-moment."
+    "plain_thesis": "Without entanglement, the best you can do is measure an unknown qubit and rebuild it from the answer. On average the copy is right with fidelity 2/3 and never better.",
+    "formal_envelope": "Any measurement with finitely many outcomes on one qubit, followed by any prepared state for each outcome.",
+    "proof_engine": "Six states along three axes stand in for all directions, and the average over them is bounded outcome by outcome."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -23,40 +23,41 @@
     "adversarial_guards": [
       "PhysProof.Quantum.ClassicalTeleportation.ceiling_below_two_thirds_rejected"
     ],
-    "audit_notes": "Pure-kernel verified (0 sorry, 0 custom axioms)."
+    "audit_notes": "Kernel-checked with no custom axioms and no gaps."
   },
   "literature": {
     "bib_keys": [
       "BarnumKnill2002",
-      "PhysProof2026"
+      "PhysProof2026",
+      "Ren2017"
     ],
     "lineage": {
       "origin": {
         "bib_key": "BarnumKnill2002",
-        "ref": "Classical vs quantum c",
-        "role": "Foundational CPTP and classical recovery."
+        "ref": "J. Math. Phys. 43, 2097",
+        "role": "Fidelity of recovered quantum states."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PhysProof.Physics.Quantum.ClassicalTeleportationBound",
-        "role": "Direct Lean 4 proof of the 2/3 measure-and-prepare six-state qubit fidelity bound."
+        "ref": "PhysProof",
+        "role": "The limit 2/3 and a strategy that reaches it."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces continuous Bloch-sphere Haar.",
+    "hypothesis_delta": "The average over all directions is replaced by six states, which gives the same number.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Provides 2x2 complex matrices and.",
-      "physlib_physlean": "No quantum teleportation classical fidelity.",
-      "coq_rocq": "Teleportation circuits exist in SQIR/QWIRE.",
-      "isabelle_afp": "Ideal teleportation formalized; lacks general.",
-      "other_lean": "Complements TauCeti CPTP structures with."
+      "mathlib4": "Mathlib supplies the general tools, and we know of no matching result there.",
+      "physlib_physlean": "No matching result known to us.",
+      "coq_rocq": "No matching result known to us.",
+      "isabelle_afp": "No matching result known to us.",
+      "other_lean": "No matching result known to us."
     }
   },
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Six-state average qubit teleportation.",
+    "observable": "Average fidelity of a teleported qubit over six states.",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.TeleportationTest",
@@ -67,11 +68,31 @@
       }
     ],
     "corpus_validation_links": [],
-    "benchmarks": [],
+    "benchmarks": [
+      {
+        "experiment": "Teleportation from ground to satellite",
+        "bib_key": "Ren2017",
+        "citation_key": "doi:10.1038/nature23675",
+        "year": 2017,
+        "method_apparatus": "Single photons sent up to the Micius satellite, six input states.",
+        "measured_value": "0.80",
+        "error_budget": {
+          "stat_1sigma": "0.01",
+          "sys_1sigma": "combined",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "13 errors above 2/3",
+        "falsifies_rivals": [
+          "Measuring and rebuilding without entanglement"
+        ],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
     "regime_and_breakdown": {
-      "validity_envelope": "Two-level qubit systems transmitted solely.",
+      "validity_envelope": "One unknown qubit and an ordinary message as the only link.",
       "where_idealization_breaks": [
-        "Shared EPR entanglement enabling."
+        "Shared entanglement, which is how teleportation beats the limit."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -85,18 +106,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Without entanglement, measuring an unknown qubit and re-preparing a classical state caps average six-state fidelity at 2/3.",
-    "paper_vs_kernel_trap": "Textbooks evaluate Haar integrals over the Bloch sphere, whereas classical_teleportation_optimal proves the 2/3 ceiling via finite Pauli-frame averaging.",
-    "key_equation_ascii": "F_6(C) = (1/6) * sum_i (Tr(E_i) + Tr(E_i))",
+    "physical_picture": "You may describe a painting by telephone, and a painter at the other end copies it. A quantum state is a painting you may look at only once, so the copy is good but never perfect.",
+    "paper_vs_kernel_trap": "The limit is for an unknown state. If the sender knows the state, a copy can be perfect, and the page gives such an example.",
+    "key_equation_ascii": "average F(measure and rebuild) <= 2/3",
     "glossary_anchors": [
       "empirical-omnibus"
-    ]
+    ],
+    "try_it": "Measure along z and rebuild what you saw. States up and down come back perfectly. The four states along x and y match half the time. The average is (2 x 1 + 4 x 0.5)/6 = 2/3."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Universal pure-input quantification",
       "formal_binder": "(hF : ∀ P : QMatrix, IsPureInput P →)",
-      "what_breaks_if_dropped": "Restricting evaluation to a single known pure.",
+      "what_breaks_if_dropped": "A single known state can be rebuilt perfectly, so no limit below 1 holds.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Quantum.ClassicalTeleportation.individual_input_can_exceed_ceiling",
       "witness_module": "PhysProof.Physics.Quantum.ClassicalTeleportationBound"
@@ -111,28 +133,29 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless quantum state)",
-    "codata_or_pdg_anchor": "Omnibus Micius 2017 satellite",
-    "characteristic_lab_scale": "Single-photon polarization qubits",
-    "breakdown_scale": "Quantum entanglement threshold F.",
+    "si_dimensions": "1",
+    "codata_or_pdg_anchor": "None, the limit is a pure number",
+    "characteristic_lab_scale": "Up to 1400 km from ground to satellite",
+    "breakdown_scale": "Noise that brings teleportation below 2/3",
     "falsification_protocol": {
-      "observable_inequality": "sixStateFidelity C <= 2/3",
-      "apparatus_class": "Six-state Pauli polarization source",
-      "refuting_outcome": "Measuring certified six-state",
+      "observable_inequality": "F <= 2/3 without entanglement",
+      "apparatus_class": "Photons in six polarization states, sent and compared",
+      "refuting_outcome": "A strategy without entanglement above 2/3",
       "executable_check_ref": "PhysProof.tele_val_pauli_second_moment_and_effect_resolution_matches_derived"
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Quantum.ClassicalTeleportation.sixStateFidelity_le",
-    "informal_claim": "For every finite qubit measure-and-prepare.",
+    "informal_claim": "Every measure-and-rebuild strategy has average fidelity at most 2/3 over the six states.",
     "key_tactic_idioms": [
-      "rw",
-      "simp"
+      "average over six states",
+      "positive matrices"
     ],
-    "anti_goodhart_lesson": "Include constructive saturation.",
+    "anti_goodhart_lesson": "Give a strategy that reaches the limit, so it cannot be lowered.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove equivalence between finite Channel realizations and general entanglement-breaking CPTPMap channels."
+  "open_next_step": "Prove the same limit for every channel that breaks entanglement.",
+  "history": "Bennett and colleagues proposed teleportation in 1993. Massar and Popescu found the limit 2/3 in 1995. The Micius satellite beat it over 1400 km in 2017."
 }

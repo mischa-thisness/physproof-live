@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Certifies pure-CIC_0 (zero axioms, zero Quot, zero opaque, zero native_decide) 4D CartPole.",
-    "formal_envelope": "Exact integer Q20/Q4.11 fixed-point verification over Vec4/QBox4 with 2,199 tree-geometry.",
-    "proof_engine": "Structural kernel reduction over ZeroAxiomKit integer interval arithmetic."
+    "plain_thesis": "Replays, in whole numbers, key steps of a certificate for a small neural network that balances a pole on a cart.",
+    "formal_envelope": "Checks three representative boxes, including the tightest, the shape data and the count of 2,199 boxes. It is not yet a stability theorem for the real cart.",
+    "proof_engine": "Lean's kernel evaluates the arithmetic."
   },
   "epistemic_audit": {
     "headline_scope_grade": "special_case",
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.NeuralControl.KernelReplay.CartPole4DCert.cartpole_tightest_leaf_ok"
     ],
-    "audit_notes": "Stratum-0 Pure-CIC_0 replay certificate (#104 Wasm closure cartpole4d_crown_e4, 0 axioms)."
+    "audit_notes": "Uses no axioms. Altered controllers are rejected."
   },
   "literature": {
     "bib_keys": [
@@ -34,24 +34,24 @@
     "lineage": {
       "origin": {
         "bib_key": "Arnold1989",
-        "ref": "Lyapunov sublevel trapping for nonlinear mechanical sys",
-        "role": "Discrete-time Lyapunov contraction and trapping-ball stability principle"
+        "ref": "Background",
+        "role": "Stability of mechanical systems."
       },
       "direct_formalized_source": {
         "bib_key": "Chiu2025SDPCrown",
-        "ref": "Oblique-parallelotope CROWN neural Lyapunov verificatio",
-        "role": "Branch-and-bound linear relaxation of quantized closed-loop neural feedback"
+        "ref": "Background",
+        "role": "Bounds for neural networks."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Eliminates floating-point solver trust and Lean.ofReduceBool by replaying Q4.11 4D.",
+    "hypothesis_delta": "Four state variables and whole-number weights.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Imports only ZeroAxiomKit and AssertPureKernel.",
-      "physlib_physlean": "No quantized neural Lyapunov or.",
-      "coq_rocq": "Avoids external LP/MIP oracle axioms.",
-      "isabelle_afp": "Provides executable zero-axiom structural fixed-point.",
-      "other_lean": "Extends 2D Duffing Q4.11 certificates."
+      "mathlib4": "Mathlib supplies the general background, not this certificate.",
+      "physlib_physlean": "No PhysLean formalization of this certificate is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this certificate is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this certificate is recorded here.",
+      "other_lean": "No other Lean formalization of this certificate is recorded here."
     }
   },
   "empirical": {
@@ -62,9 +62,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Holds across all models satisfying the explicit Lean.",
+      "validity_envelope": "Whole-number model of the cart and the network.",
       "where_idealization_breaks": [
-        "Fails outside the formalized domain and regularity."
+        "Says nothing by itself about the real cart."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -78,19 +78,20 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Certifies a 4D CartPole QBox4 partition and contraction factor 31/32 using exact integer affine forms.",
-    "paper_vs_kernel_trap": "Float64 SDP solvers can miss rounding drift, whereas Aff4 tracks exact integer Q4.11 slack.",
-    "key_equation_ascii": "32 * rhoQ20 = 31 * qScale  &  checkTreeGeometry4(ballZ, domainZ, tree_2199) = true",
+    "physical_picture": "Balancing a broom on a moving cart is the classic test for learning machines. This CartPole certificate replays, in exact whole numbers, the arithmetic behind a proof for a small network that does it.",
+    "paper_vs_kernel_trap": "The headline checks the tightest box, one box outside the certified region and one inside. `cartpoleCertTree` holds all 2,199 boxes, but that every one passes is not part of the statement.",
+    "key_equation_ascii": "V(next) <= (31/32) V(now)   on the checked boxes",
     "glossary_anchors": [
       "lyapunov-crown",
       "assert-pure-kernel"
-    ]
+    ],
+    "try_it": "With a factor 31/32 per step, the bound halves after ln 2 / ln(32/31) = 22 steps and falls to a thousandth after about 218."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Untampered Q4.11 controller weights and active feedback",
       "formal_binder": "cartpoleSpec (vs cartpoleTampered1LSBWeightSpec / cartp)",
-      "what_breaks_if_dropped": "Perturbing a single weight or bias by 1 LSB.",
+      "what_breaks_if_dropped": "With a slightly altered weight, the tightest box no longer passes.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.NeuralControl.KernelReplay.CartPole4DCert.cartpole_1lsb_weight_tamper_rejected",
       "witness_module": "PhysProof.Targets.NeuralControl.KernelReplay.CartPole4DCert"
@@ -108,15 +109,26 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.NeuralControl.KernelReplay.CartPole4DCert.cartpole4d_crown_e4_certificate",
-    "informal_claim": "In pure CIC_0 with zero axioms, cartpoleSpec satisfies 4x4 SPD.",
+    "informal_claim": "The stored data for the cart-pole pass their checks, and three altered controllers fail.",
     "key_tactic_idioms": [
       "pure-CIC_0 structural rf",
       "Bool.noConfusion negativ",
       "assert_zero_axioms gate"
     ],
-    "anti_goodhart_lesson": "Negative controls reject 1-LSB weight/bias tampers and passive u = 0.",
+    "anti_goodhart_lesson": "Changing a weight by the smallest step makes the check fail.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Bridge CartPole4DCert integer Q20 contraction inequalities."
+  "open_next_step": "Prove that all boxes pass and link them to the real cart.",
+  "history": "Barto, Sutton and Anderson made the balancing pole a standard test in 1983.",
+  "further_reading": [
+    {
+      "citation": "Barto, Sutton & Anderson 1983, Neuronlike adaptive elements that can solve difficult learning control problems",
+      "id": "doi:10.1109/TSMC.1983.6313077"
+    },
+    {
+      "citation": "Yang et al. 2024, Lyapunov-stable neural control for state and output feedback",
+      "id": "arxiv:2404.07956"
+    }
+  ]
 }

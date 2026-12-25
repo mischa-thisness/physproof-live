@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure-kernel bridge re-exporting OAI.Problem356 existence of a 3D density satisfying HasFullCoulombConclusion with no optimal Monge map.",
-    "formal_envelope": "Single existential term alias over OAI.Problem356.E3 -> R bundling all density regularity, Monge.",
+    "plain_thesis": "For some smooth charge density in space, the cheapest arrangement of three repelling electrons cannot be described by letting one position fix the others.",
+    "formal_envelope": "One density satisfies three clauses: a best plan exists, no rule attains it, and rules come as close as one likes.",
     "proof_engine": "Imports the vendored upstream construction directly and enforces three-axiom kernel purity."
   },
   "epistemic_audit": {
@@ -33,8 +33,8 @@
     "lineage": {
       "origin": {
         "bib_key": "Defenu2023LongRangeRMP",
-        "ref": "Long-range 1/r Coulomb interaction energetics in correl",
-        "role": "Physical backdrop for repulsive long-range Coulomb variational problems and strictly correlated particles"
+        "ref": "General reference",
+        "role": "Background on Coulomb interactions only. The problem comes from density functional theory."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
@@ -77,14 +77,15 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In 3D Coulomb optimal transport, minimizing mutual repulsion for certain charge densities requires correlated Kantorovich plans instead of Monge maps.",
-    "paper_vs_kernel_trap": "The local theorem exposes only the opaque bundled predicate OAI.Problem356.HasFullCoulombConclusion on E3 -> R; verifying L1.",
-    "key_equation_ascii": "exists rho on R^3: inf_Monge E_Coulomb(rho) = inf_Kantorovich E_Coulomb(rho) & no Mon",
+    "physical_picture": "Place electrons as far apart as you can while keeping their average density fixed. You would expect a Coulomb transport rule: tell me where one is and I tell you the others. For some densities the best plan has no such rule, though rules get as close as you like.",
+    "paper_vs_kernel_trap": "The theorem is about three electrons, since the vendored `Triple` has three positions, and it gives one density, not all. The clause that Monge and Kantorovich values agree means that only the existence of a best rule fails, not its cost.",
+    "key_equation_ascii": "exists rho, 3 electrons: inf over maps = min over plans, and no pair of maps T2, T3 attains it",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",
       "blind-lean-audit"
-    ]
+    ],
+    "try_it": "With two electrons on a line there is a rule: split the density into left and right halves and send each point to the matching point of the other half. Try it for a uniform density on [0, 1]: x goes to x + 1/2."
   },
   "counterfactuals": [
     {
@@ -108,7 +109,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Physics.Classical.CoulombTransport.coulomb_counterexample_and_equal_infima",
-    "informal_claim": "There exists a 3D scalar density rho : E3 -> R satisfying OAI.Problem356.HasFullCoulombConclusion.",
+    "informal_claim": "For some smooth charge density in space, the cheapest arrangement of three repelling electrons cannot be described by letting one position fix the others.",
     "key_tactic_idioms": [],
     "anti_goodhart_lesson": "Bundling a multi-clause theorem into a single HasFullCoulombConclusion predicate hides hypothesis.",
     "difficulty_tier": "grad_research"
@@ -125,5 +126,17 @@
       }
     ]
   },
-  "open_next_step": "Project the bundled OAI.Problem356 conclusion into separate unbundled PhysProof theorems."
+  "open_next_step": "Project the bundled OAI.Problem356 conclusion into separate unbundled PhysProof theorems.",
+  "history": "The question comes from density functional theory, where it describes strongly repelling electrons. Cotar, Friesecke and Klueppelberg set it up as a transport problem in 2013.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Cotar, Friesecke & Kluppelberg 2013, Density functional theory and optimal transportation with Coulomb cost",
+      "id": "doi:10.1002/cpa.21437"
+    },
+    {
+      "citation": "Buttazzo, De Pascale & Gori-Giorgi 2012, Optimal-transport formulation of electronic density-functional theory",
+      "id": "doi:10.1103/PhysRevA.85.062502"
+    }
+  ]
 }

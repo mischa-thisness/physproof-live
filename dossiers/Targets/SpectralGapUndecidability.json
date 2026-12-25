@@ -88,13 +88,14 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Each program becomes a material. If it never stops, the gap stays open; if it stops, spin waves close it.",
+    "physical_picture": "Each program becomes a material. If it never stops, the spectral gap stays open; if it stops, spin waves close it. The description of the material is finite, and still no computer program can always tell what the infinite material does.",
     "paper_vs_kernel_trap": "Here halting means gapless, the opposite of the paper's Theorem 3, and `finite_lattice_gap_decidable` shows any single size is decidable.",
     "key_equation_ascii": "program halts <-> material is gapless",
     "glossary_anchors": [
       "spectral-gap",
       "computability-bb-ck"
-    ]
+    ],
+    "try_it": "Take a program nobody has settled, for example one that searches for an even number that is not a sum of two primes. The theorem turns it into a material. Knowing its gap would settle the question."
   },
   "counterfactuals": [
     {
@@ -139,5 +140,12 @@
       }
     ]
   },
-  "open_next_step": "Fix the number of levels per site, as in Theorem 3."
+  "open_next_step": "Fix the number of levels per site, as in Theorem 3.",
+  "history": "Cubitt, Perez-Garcia and Wolf proved the result in 2015. It rests on Turing's halting problem of 1936 and on Robinson's tilings of 1971.",
+  "further_reading": [
+    {
+      "citation": "Robinson 1971, Undecidability and nonperiodicity for tilings of the plane",
+      "id": "doi:10.1007/BF01418780"
+    }
+  ]
 }

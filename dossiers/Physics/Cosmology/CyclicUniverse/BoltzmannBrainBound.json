@@ -12,42 +12,42 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Establishes the toy-model capstone of the Carroll-Diachenko-Dulani.",
-    "formal_envelope": "Proves bb_window_nonempty (10^10 < exp(10^66)), pairs psi.",
-    "proof_engine": "Pure-kernel proof combining imported periodicity."
+    "plain_thesis": "In a toy cyclic universe the state and its entropy both repeat. The proof also checks that 10^10 is smaller than e^(10^66), so the allowed range of cycle lengths is not empty.",
+    "formal_envelope": "The theorem's name says BB_safe, but safety from Boltzmann brains is not proved.",
+    "proof_engine": "Combines two periodicity results with one comparison of numbers."
   },
   "epistemic_audit": {
     "headline_scope_grade": "toy_model",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": true,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel formalization (0 sorrys, 0 custom axioms)."
+    "audit_notes": "Fully proved as stated. The two end points are numbers taken from the literature."
   },
   "literature": {
     "bib_keys": [
-      "Wheeler1990"
+      "CarrollDiachenkoDulani2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Wheeler1990",
-        "ref": "Sec. 2 (Finite-state q)",
-        "role": "Conceptual backdrop linking finite cosmological state."
+        "bib_key": "CarrollDiachenkoDulani2026",
+        "ref": "Sec. IV",
+        "role": "Proposes the allowed range of cycle lengths."
       },
       "direct_formalized_source": {
-        "bib_key": "Wheeler1990",
-        "ref": "Sec. IV (Boltzmann-Brain-avoidance cycle-period window)",
-        "role": "Direct source for the [10^10, exp(10^66)] cycle-period window and joint wavefunction/entropy periodicity."
+        "bib_key": "CarrollDiachenkoDulani2026",
+        "ref": "Sec. IV",
+        "role": "Gives the two end points."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Encodes the 10^10 lower bound and exp(10^66) de Sitter.",
+    "hypothesis_delta": "The end points enter as plain numbers, without a model of random fluctuations.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
-      "mathlib4": "Uses Mathlib Real.exp inequalities; cosmological.",
-      "physlib_physlean": "Not present in PhysLean.",
-      "coq_rocq": "No formalization of quantum cyclic.",
-      "isabelle_afp": "No cyclic quantum cosmology formalization.",
-      "other_lean": "First Lean 4 formalization of."
+      "mathlib4": "Mathlib supplies the general background, not this toy model.",
+      "physlib_physlean": "No PhysLean formalization of this toy model is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this toy model is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this toy model is recorded here.",
+      "other_lean": "No other Lean formalization of this toy model is recorded here."
     }
   },
   "empirical": {
@@ -58,9 +58,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Finite-dimensional unitary quantum cosmology models.",
+      "validity_envelope": "A finite quantum toy model with coarse-grained entropy.",
       "where_idealization_breaks": [
-        "Assumes a finite-dimensional universal Hilbert."
+        "Real space expands, and the number of its quantum states may be infinite."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -74,18 +74,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A periodic quantum universe avoids Boltzmann-Brain domination when its recurrence period stays inside the bb_window_nonempty bound.",
-    "paper_vs_kernel_trap": "Scoped as toy_model: the theorems prove finite-dimensional recurrence bounds without modeling cosmological expansion or nucleation rates.",
-    "key_equation_ascii": "10^10 <= T_cycle = 2*pi/omega <= exp(10^66),   S_",
+    "physical_picture": "In a universe that lasts far too long, random flickers would make more observers than stars and planets do: Boltzmann brains. A universe that starts over in time avoids them. What `bb_window_nonempty` proves is only that such a time exists.",
+    "paper_vs_kernel_trap": "Read the last clause of the theorem: it compares two bare numbers. No brain, no rate and no observer occurs in the Lean statement, so 'BB_safe' in the name is a hope and not a result.",
+    "key_equation_ascii": "period(omega) = 2 pi / omega;   10^10 < exp(10^66)",
     "glossary_anchors": [
       "headline-scope-ledger"
-    ]
+    ],
+    "try_it": "Write both ends on one line. The lower one is 10 billion years, about the age of the universe. The upper one is a number with about 4 x 10^65 digits. Almost any cycle fits between them."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Commensurability of the universal energy spectrum",
       "formal_binder": "(hcomm : Commensurable E ω)",
-      "what_breaks_if_dropped": "Dropping hcomm : Commensurable E omega breaks exact.",
+      "what_breaks_if_dropped": "Without a common measure of the energies, the exact period is lost.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -103,14 +104,25 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.CyclicUniverse.quantum_cyclic_universe_periodic_and_BB_safe",
-    "informal_claim": "Under commensurable energy eigenvalues with fundamental.",
+    "informal_claim": "If the energies share a common measure, the state and its coarse-grained entropy both repeat after 2 pi / omega, and 10^10 < e^(10^66).",
     "key_tactic_idioms": [
       "Real.add_one_lt_ex",
       "norm_num and linar"
     ],
-    "anti_goodhart_lesson": "Respect the toy_model scope classification.",
+    "anti_goodhart_lesson": "A theorem's name can promise more than its statement. Read the statement.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Formalize a time-averaged observer-to-fluctuation."
+  "open_next_step": "Model the rate of fluctuations, then compare it with the cycle.",
+  "history": "Ludwig Boltzmann's idea that order could be a rare fluctuation led to this puzzle in the 1890s. Dyson, Kleban and Susskind sharpened it for an accelerating universe in 2002.",
+  "further_reading": [
+    {
+      "citation": "Dyson, Kleban & Susskind 2002, Disturbing implications of a cosmological constant",
+      "id": "doi:10.1088/1126-6708/2002/10/011"
+    },
+    {
+      "citation": "De Simone et al. 2010, Boltzmann brains and the scale-factor cutoff measure of the multiverse",
+      "id": "doi:10.1103/PhysRevD.82.063520"
+    }
+  ]
 }

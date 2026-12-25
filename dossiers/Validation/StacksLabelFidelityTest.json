@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "3d29481561be1da96b1117e725143e8b576362077cceb10d73a313b6d1511669",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "5d2986576cd2a234c712bf9a7b27e2e611d9029cf6ca9fa642cbb13ee110109a"
+    "empirical_links_sha256": "fd41085a643c16b43fb5c38b8550ed1678e10c2ae385cddc2ecc94c7893aaf9e"
   },
   "coverage_tier": "kernel_only",
   "provenance": {
@@ -12,37 +12,38 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Records a two-pass tag-label fidelity review of Axiom Math's Stacks formalization.",
-    "formal_envelope": "Checks 24 kernel declarations in StacksLabelFidelityTest.",
-    "proof_engine": "Verified via Lean 4 kernel (norm_num, refine)."
+    "plain_thesis": "In 24 sampled labels of another project's library, 5 claimed more than the theorem says, in both of two reviews.",
+    "formal_envelope": "Reviews by our AI agents, 2026.",
+    "proof_engine": "Checks the counts."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "none",
+    "headline_scope_grade": "refutes",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
       "PhysProof.stacksFidelity_falsifies_label_means_scope"
     ],
-    "audit_notes": "Deterministic kernel_only harness audit (24 decls, grade=none)."
+    "audit_notes": "A small sample."
   },
   "literature": {
     "bib_keys": [
-      "PhysProof2026"
+      "PhysProof2026",
+      "AxiomMathStacks2026"
     ],
     "lineage": {
       "origin": {
         "bib_key": "PhysProof2026",
-        "ref": "StacksLabelFidelityTest",
-        "role": "Primary repository formalization"
+        "ref": "Label review",
+        "role": "Our count"
       },
       "direct_formalized_source": {
-        "bib_key": "PhysProof2026",
-        "ref": "PhysProof.Validation.StacksLabelFidelityTest",
-        "role": "Direct Lean 4 kernel module"
+        "bib_key": "AxiomMathStacks2026",
+        "ref": "5ed82d14",
+        "role": "Labels"
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Exact kernel verification harness matching repository specification.",
+    "hypothesis_delta": "32 labels in two groups.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
       "mathlib4": "Distinct PhysProof verification or vendored PDE module.",
@@ -60,9 +61,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Compile-time Lean 4.36 kernel verification scope.",
+      "validity_envelope": "One version of the library.",
       "where_idealization_breaks": [
-        "Applies only within declared formal hypothesis regime."
+        "No human reviewer took part."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -99,5 +100,11 @@
       }
     ]
   },
-  "open_next_step": "Keep RootGates parity."
+  "open_next_step": "Keep RootGates parity.",
+  "further_reading": [
+    {
+      "citation": "Bursuc et al. 2025, A benchmark for vericoding: formally verified program synthesis",
+      "id": "arxiv:2509.22908"
+    }
+  ]
 }

@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Anchors empirical 3-SAT phase-transition data to polynomial verification asymmetry.",
-    "formal_envelope": "Checks 68 kernel declarations in SATHardnessTest.",
-    "proof_engine": "Kernel proofs via norm_num, unfold."
+    "plain_thesis": "Of 200 random puzzles with 60 choices and 330 rules none was solvable. Theory allows at most 8.4 percent.",
+    "formal_envelope": "Tests our own computer run.",
+    "proof_engine": "2^60 (7/8)^330 = 0.084."
   },
   "epistemic_audit": {
     "headline_scope_grade": "special_case",
@@ -25,26 +25,27 @@
       "PhysProof.sat3_p4_refuted_on_decisions",
       "PhysProof.sat3_p4_refuted_on_propagations"
     ],
-    "audit_notes": "Deterministic kernel_only harness audit (68 decls, grade=none)."
+    "audit_notes": "Data made by this project."
   },
   "literature": {
     "bib_keys": [
-      "PhysProof2026"
+      "PhysProof2026",
+      "Mezard2002RandomSAT"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "PhysProof2026",
-        "ref": "SATHardnessTest",
-        "role": "Primary repository formalization"
+        "bib_key": "Mezard2002RandomSAT",
+        "ref": "Science 297",
+        "role": "Threshold"
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PhysProof.Validation.SATHardnessTest",
-        "role": "Direct Lean 4 kernel module"
+        "ref": "SAT run",
+        "role": "Our data"
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Exact kernel verification harness matching repository specification.",
+    "hypothesis_delta": "One size, five densities.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
       "mathlib4": "Distinct PhysProof verification or vendored PDE module.",
@@ -62,9 +63,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Compile-time Lean 4.36 kernel verification scope.",
+      "validity_envelope": "60 choices per puzzle.",
       "where_idealization_breaks": [
-        "Applies only within declared formal hypothesis regime."
+        "Large puzzles are untested."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -103,5 +104,15 @@
       }
     ]
   },
-  "open_next_step": "Keep RootGates parity."
+  "open_next_step": "Keep RootGates parity.",
+  "further_reading": [
+    {
+      "citation": "Franco & Paull 1983, Probabilistic analysis of the Davis Putnam procedure for solving the satisfiability problem",
+      "id": "doi:10.1016/0166-218X(83)90017-3"
+    },
+    {
+      "citation": "Selman, Mitchell & Levesque 1996, Generating hard satisfiability problems",
+      "id": "doi:10.1016/0004-3702(95)00045-3"
+    }
+  ]
 }

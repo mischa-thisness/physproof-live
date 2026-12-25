@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Establishes the strong law of large numbers for prefix ordering fractions (limit 1/2).",
-    "formal_envelope": "Pure-kernel measure theory proves almost-sure convergence of prefixFraction n to 1/2.",
-    "proof_engine": "Summable Borel-Cantelli subsequence bounds and monotone prefix-count sandwiching."
+    "plain_thesis": "Scatter events at random in a two-dimensional spacetime diamond and ask how many pairs can influence each other. As events are added one by one, the fraction settles at exactly one half.",
+    "formal_envelope": "Holds for almost every infinite sequence of events, in flat two-dimensional diamonds.",
+    "proof_engine": "Controls a sparse subsequence and squeezes the steps in the gaps."
   },
   "epistemic_audit": {
     "headline_scope_grade": "special_case",
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.MyrheimMeyerStrongLaw.constant_stream_not_consistent"
     ],
-    "audit_notes": "100% pure kernel (0 custom axioms, 0 sorry)."
+    "audit_notes": "Fully proved. A companion page covers the average and the spread for finite numbers."
   },
   "literature": {
     "bib_keys": [
@@ -34,23 +34,23 @@
       "origin": {
         "bib_key": "Surya2019",
         "ref": "Sec. 4.1",
-        "role": "Asymptotic ordering-fraction convergence in causal-set diamonds"
+        "role": "Describes the dimension estimate."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
         "ref": "MyrheimMeyerStrongLaw",
-        "role": "Subsequence Borel-Cantelli and monotone sandwiching strong law for 2D causal ordering fractions"
+        "role": "Our own proof."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Avoids exponential Hoeffding or U-statistic martingale machinery by applying Borel-Cantelli to O(1/n).",
+    "hypothesis_delta": "Only two spacetime dimensions; the events are independent and evenly spread.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Uses MeasureTheory Borel-Cantelli style summable.",
-      "physlib_physlean": "No strong law for causal-set.",
-      "coq_rocq": "None",
-      "isabelle_afp": "None",
-      "other_lean": "None"
+      "mathlib4": "Mathlib supplies the general background, not this law for causal sets.",
+      "physlib_physlean": "No PhysLean formalization of this law for causal sets is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this law for causal sets is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this law for causal sets is recorded here.",
+      "other_lean": "No other Lean formalization of this law for causal sets is recorded here."
     }
   },
   "empirical": {
@@ -61,9 +61,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Infinite i.i.d. uniform coordinate streams on flat 1+1D Minkowski causal.",
+      "validity_envelope": "Endless streams of independent random events in a flat two-dimensional diamond.",
       "where_idealization_breaks": [
-        "Degenerate atomic or constant placement streams violate 1/2 convergence."
+        "A stream that repeats one event forever breaks the law."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,19 +77,20 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Along almost every infinite i.i.d. stream of uniformly sampled events in a flat 2D.",
-    "paper_vs_kernel_trap": "Because O(1/n) Chebyshev variance bounds from MyrheimMeyerConcentration are not summable over all n, the kernel.",
-    "key_equation_ascii": "prefixCount_n(w) / n^2 -> 1/4 a.s.  and  prefixFraction_n(w) -> 1/2 a.s.",
+    "physical_picture": "How can a cloud of events know how many dimensions it lives in? Pick pairs and ask how often one can influence the other. The answer depends on the dimension. In two dimensions `prefixFraction` settles at one half, almost surely.",
+    "paper_vs_kernel_trap": "The spread shrinks like 1/n, too slowly to add up over every n. So the proof looks only at n = (k+2)^4, and `full_fraction_of_subsequence` carries the limit to all other steps.",
+    "key_equation_ascii": "related pairs / all pairs -> 1/2   (almost surely)",
     "glossary_anchors": [
       "causal-set-pregeometry",
       "mathlib4"
-    ]
+    ],
+    "try_it": "Drop random points in a diamond and watch the fraction of related pairs. After 10 points it jumps about, after 1,000 it hardly leaves 0.5. In four dimensions it would settle at 1/10, and that is how a causal set reveals its dimension."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Subsequence convergence to 1/2",
       "formal_binder": "(hf : Tendsto (fun k => prefixFraction (subsequence k)))",
-      "what_breaks_if_dropped": "Without subsequence convergence hf to 1/2 along subsequence k = (k+2)^4, full_fraction_of_subsequence fails: a deterministic stream violates the limit.",
+      "what_breaks_if_dropped": "A stream that always places the same event does not tend to 1/2.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.MyrheimMeyerStrongLaw.constant_stream_not_consistent",
       "witness_module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerStrongLaw"
@@ -107,14 +108,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.MyrheimMeyerStrongLaw.ae_prefixFraction_tendsto",
-    "informal_claim": "Under placementLaw D.law on a transported 2D causal diamond D, summable Borel-Cantelli.",
+    "informal_claim": "For events placed independently and evenly in a two-dimensional causal diamond, the fraction of related pairs tends to 1/2 with probability one.",
     "key_tactic_idioms": [
       "have",
       "exact",
       "apply",
       "rw"
     ],
-    "anti_goodhart_lesson": "O(1/n) variance is too slow for direct whole-sequence Borel-Cantelli summation.",
+    "anti_goodhart_lesson": "A bound for each n does not give a limit for the whole sequence. The sum of the bounds must be finite.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -129,5 +130,12 @@
       }
     ]
   },
-  "open_next_step": "Lift almost-sure normalized count convergence from d = 2 (limit)."
+  "open_next_step": "Prove the limit 1/10 in four dimensions.",
+  "history": "Myrheim in 1978 and Meyer in 1988 found that the fraction of related pairs reveals the dimension.",
+  "further_reading": [
+    {
+      "citation": "Bombelli, Lee, Meyer & Sorkin 1987, Space-time as a causal set",
+      "id": "doi:10.1103/PhysRevLett.59.521"
+    }
+  ]
 }

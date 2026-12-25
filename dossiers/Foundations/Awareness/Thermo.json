@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "3f4d6bf84a2a2d92f4044d5c761f769309694ccf2475ede7ffcb4af8c8f14233",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "a907fbe17654ad6f34c8e67474012499f47e584e1b08e854c7184eee146de143"
+    "empirical_links_sha256": "c8aec4b486b6c48eb39e4d26a48127c86ff55565824f7d8adfde29e19f269479"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -54,18 +54,10 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Minimum energy dissipated per bit erasure.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.SolarComputeTest",
-        "validation_theorem": "PhysProof.solar_w5_surpass_power_and_cold_sink_matches_derived",
-        "theory_decl": "PhysProof.Awareness.kB_J_per_K",
-        "measurement_decl": "PhysProof.biosphere_neuronal_rate_measurement",
-        "citation_key": "doi:10.1073/pnas.1711842115"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
@@ -110,18 +102,7 @@
     "primary_pillar": "empirical-epistemic",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "k_B: J K^-1 (kg m^2 s^-2 K^-1); erasure",
-    "codata_or_pdg_anchor": "CODATA 2022 exact defining constant k_B.",
-    "characteristic_lab_scale": "k_B T ln 2 approx 2.82e-21 J/bit at 295 K",
-    "breakdown_scale": "Adiabatic floor underestimates heat when",
-    "falsification_protocol": {
-      "observable_inequality": "Mean cyclic 1-bit erasure heat Q_erase.",
-      "apparatus_class": "Colloidal optical feedback trap",
-      "refuting_outcome": "Repeatable cyclic 1-bit erasure",
-      "executable_check_ref": "PhysProof.solar_w5_surpass_power_and_cold_sink_matches_derived"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Awareness.LandauerAccounted.real_bound",

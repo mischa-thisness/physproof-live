@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "a86e481a9205782d8b010f130554be30b5f3c08c4aa74642d85e0e7642481385",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "71c46574b0e626f755dd796991209eff83bbf289e688c75d827fc7850ddc3adb"
+    "empirical_links_sha256": "5eee73203dd920c9142497b99cffed5b9eacdf27e6cb46ce86c01a08501ed429"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -54,18 +54,10 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Empirical observable linked to Pipeline.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.SiliconThermoEmpiricalLadderTest",
-        "validation_theorem": "PhysProof.proof_economy_tao_chain_saturates_at_shannon_hartley_bottleneck",
-        "theory_decl": "PhysProof.ProofEconomy.taoChain_generation_saturates",
-        "measurement_decl": "PhysProof.shannon_hartley_v92",
-        "citation_key": "doi:10.1002/j.1538-7305.1948.tb01338.x"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
@@ -110,18 +102,7 @@
     "primary_pillar": "empirical-epistemic",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "dimensionless / rational SI observable",
-    "codata_or_pdg_anchor": "CODATA 2022 / PDG 2024 rational constants",
-    "characteristic_lab_scale": "Published laboratory regime",
-    "breakdown_scale": "Outside certified PriorRegime domain",
-    "falsification_protocol": {
-      "observable_inequality": "|y_obs - y_th| <= k * sigma",
-      "apparatus_class": "Peer-reviewed experimental setup",
-      "refuting_outcome": "Measured band disjoint from theoretical",
-      "executable_check_ref": "PhysProof.proof_economy_tao_chain_saturates_at_shannon_hartley_bottleneck"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "Net.chain_capacity_isLeast",

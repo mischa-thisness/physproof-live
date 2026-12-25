@@ -31,12 +31,12 @@
       "title": "Exhibits v2 (Topology D): 13 Interactive Dark-AMOLED Exhibits, #journal Gallery Wing & 3 Pure-CIC_0 Closures (146 Proofs)",
       "summary": "Expanded PhysProof's interactive Exhibits museum from 6 to 13 dark-AMOLED dissectors (physproof-exhibits-v2) with +0 B cold boot (app.js untouched at 131,989 B), strict CSP (zero inline styles, zero innerHTML), 0 Hz idle bounded RAF settling, mobile Back-drawer integration, and a zero-CLS contextual INTERACTIVE EXHIBITS gallery wing inside #journal. Authored, blind-audited, exported, and triple-checked (nanoda_lib kernel.wasm, con-ron, con-leche: 3/3 each) three net-new zero-Mathlib, zero-axiom pure-CIC_0 companion certificates in PhysProof — PeresMerminCert (magic_peres_mermin_cic0, 201,671 B gz, Hermitian 2-qubit Pauli witness 6 I_4 vs NCHV <= 4), ThreeQutritCodeCert (holographic_three_qutrit_cic0, 180,204 B gz, [[3,1,2]]_3 GF(3) 2-of-3 recovery & no-single-shard-decoder), and GoodhartCert (goodhart_divergence_cic0, 160,872 B gz, arbitrary-S proxy alignment, unbounded decoupling & Tao faithful-proxy impossibility) — raising browser-verifiable kernel closures from 143 to 146. Upgraded Exhibits 03 (15 RTL + 6 CMOS SKY130 dissector, preserving alias eleven-broken-chips), 04 (64-bit sign-extension & arena-wrap dissector), 05 (animated Landauer calorimeter + fixed live proof key soc_landauer_zeroize), and 06 (interactive 3-mode Yang-Mills lattice dissector), added 7 net-new interactive exhibits (07 Folklore Shattered, 08 Magic & Contextuality, 09 Memory-Heat Wall, 10 Holographic Qutrit Wedge, 11 Kerr Spin Paradox, 12 Neural Polytope to CMOS Knife-Edge, 13 Try to Cheat the Kernel), and published research monograph DR-20261225-82A6 with 4 dark-AMOLED visual plates.",
       "commits": {
-        "physproof": "bdefc086",
+        "physproof": "9415ef4e",
         "physproof_system": "687cbd4",
-        "physproof_live": "7b8e60c4"
+        "physproof_live": "2ef81342"
       },
       "toolchain": "leanprover/lean4:v4.37.0",
-      "worker_rev": "0.19.46",
+      "worker_rev": "0.19.51",
       "audit_verdict": {
         "status": "PASS",
         "lean_audit": "All 3 pure-CIC_0 companion certificates passed assert_zero_axioms (0 axioms, 0 Quot, 0 opaque), guards/ndjson_pin.py --tier zero_axiom, triple-checker quorum (nanoda_lib kernel.wasm proves_target=true, con-ron --verified, con-leche --verified: 3/3 each), blind 3-mode adversarial /lean-audit (red-team-verifier on Gemini Neon XHigh; added pmMat_hermitian and pruned unused helpers), check_lean_hygiene.py (0 violations across 1,847 project files), and docs_gate.py (8/8 mutants caught). physproof-live passed 382/382 unit tests, 84/84 serial/Chrome E2E tests (including #journal CLS <= 0.10, hollow-file ui_bugs checks across all views, 0 RAF idle), 13-exhibit desktop/mobile visual audit (0 overflow, 0 errors), privacy_scan.py (0 findings across 2,267 files), and 5/5 docs_gate mutants.",
@@ -44,11 +44,11 @@
         "print_axioms": "PeresMerminCert.peres_mermin_cic0_certificate, ThreeQutritCodeCert.three_qutrit_cic0_certificate, GoodhartCert.goodhart_divergence_cic0_certificate: [] (strictly zero axioms, 0 Quot, 0 opaque)."
       },
       "metrics": {
-        "dual_b3_e3": 5,
+        "dual_b3_e3": 2,
         "b3_edges": 19,
-        "e3_modules": 93,
-        "e3_witnesses": 2701,
-        "whole_headlines": 94,
+        "e3_modules": 34,
+        "e3_witnesses": 683,
+        "whole_headlines": 140,
         "deep_dossiers": 1888,
         "live_axioms": 61,
         "vendored_axioms": 0,
@@ -138,6 +138,873 @@
           "kind": "verify",
           "label": "Verify Goodhart Cliff (CIC_0)",
           "target": "goodhart_divergence_cic0"
+        }
+      ]
+    },
+    {
+      "id": "real-experiments-tours-reading-lists",
+      "short_label": "Real experiments & tours",
+      "date_utc": "2026-12-25T05:59:00Z",
+      "title": "Real experiments, ten guided tours and reading lists on the pages",
+      "summary": "33 pages now say what laboratories measured, with the error, the paper and how far the value lies from the theorem. Disagreements are named: the plain Dirac formula misses the 2026 hydrogen line by about 1.06 GHz, and the neutron gravity phase came out 0.8 % too small. Until now the site left these measured values out on most pages. Ten tours with 72 stops lead through the pages in a sensible order, and 165 pages name papers to read next, each one looked up. No theorem, no proof and no evidence grade changed.",
+      "commits": {
+        "physproof": "c040678",
+        "physproof_system": "687cbd4",
+        "physproof_live": "4c2b6e5a"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.51",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "No Lean file changed, so the last full build still stands.",
+        "escape_hatches": 0,
+        "print_axioms": "Unchanged."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 34,
+        "e3_witnesses": 683,
+        "whole_headlines": 140,
+        "deep_dossiers": 1885,
+        "live_axioms": 61,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 143
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Computable.HydrogenSpectrum",
+          "PhysProof.Foundations.InformationThermodynamics.CanonicalFeedback",
+          "PhysProof.Foundations.InformationThermodynamics.LandauerErasure",
+          "PhysProof.Foundations.InformationThermodynamics.LandauerSiliconBridge",
+          "PhysProof.Foundations.Probability.BornRuleFromBits",
+          "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion",
+          "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerDephasing",
+          "PhysProof.Physics.CondensedMatter.BKTUniversalJump",
+          "PhysProof.Physics.CondensedMatter.JosephsonRelation",
+          "PhysProof.Physics.GUT.CouplingUnification",
+          "PhysProof.Physics.Gravity.SchwarzschildPPN",
+          "PhysProof.Physics.Quantum.BellTheorem",
+          "PhysProof.Physics.Quantum.BranchingStateCuts",
+          "PhysProof.Physics.Quantum.BranchingStateFidelity",
+          "PhysProof.Physics.Quantum.ClassicalHOM",
+          "PhysProof.Physics.Quantum.ClassicalTeleportationBound",
+          "PhysProof.Physics.Quantum.CoulombDiracPolynomialWitness",
+          "PhysProof.Physics.Quantum.CoulombDiracQuantization",
+          "PhysProof.Physics.Quantum.CoulombFiniteMass",
+          "PhysProof.Physics.Quantum.FiniteEnsembleWitness",
+          "PhysProof.Physics.Quantum.GHZBipartitionMap",
+          "PhysProof.Physics.Quantum.GHZFidelityWitness",
+          "PhysProof.Physics.Quantum.MerminGHZ",
+          "PhysProof.Physics.Quantum.MetrologyOptimalPhase",
+          "PhysProof.Physics.Quantum.MetrologySensitivity",
+          "PhysProof.Physics.Quantum.NeutronGravityPhase",
+          "PhysProof.Physics.Quantum.PauliCHSH",
+          "PhysProof.Physics.Quantum.PhotonCountingBackground",
+          "PhysProof.Physics.Quantum.SemiclassicalPhotonCounting",
+          "PhysProof.Physics.Quantum.SorkinDetectorResponse",
+          "PhysProof.Physics.Quantum.SorkinEnsembleEstimator",
+          "PhysProof.Physics.Quantum.UniversalCloningBound",
+          "PhysProof.Validation.RawData.NeutrinoOscillationPoissonCert"
+        ],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": []
+    },
+    {
+      "id": "tag-scope-parity-0f5x-closure-pillars-popover",
+      "short_label": "100% 0F5X & 263/263 Scopes",
+      "date_utc": "2026-12-25T05:35:00Z",
+      "title": "100% Tag-to-Scope Parity (263/263), 134/134 Native 0F5X Premise Closure, Bumped-Universe Repairs & Lazy Pillars Popover",
+      "summary": "Closed every remaining unscoped legacy landmark (73 tags) plus 9 DeepMind root landmarks (PP-0333–PP-0341) in HeadlineScopeLedger.lean for 100% 1:1 Tag-to-Scope parity (227 root / 263 total: 140 whole, 57 clauses, 37 special_case, 1 conditional_on, 18 toy_model, 10 refutes), repaired both bumped-universe headline catches (MState.pure_separable_iff_traceLeft_pure and PP-0127 strongQD_isometricSBS_approximation), added 58 pure-kernel 0F5X premise witnesses (69→127 total / 107 root) reaching 134/134 = 100% project premise heads witnessed across all 227 root headlines with 0 refutable and 0 bumped-universe, and shipped the lazy-loaded DEPTH & PILLARS breakdown popover (strict CSP, SVG stacked bars, app.js <= 132 KB) plus docs_data.js deduplication and refutes gate parity.",
+      "commits": {
+        "physproof": "2b3dbaa257e12a6f08dccbf365f027ab5305fc51",
+        "physproof_system": "687cbd4",
+        "physproof_live": "d5a23dfb"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.50",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Unanimous blind 3-mode /lean-audit PASS across all 3 workstreams (vacuity_hunter, warrant_fidelity_auditor, axiom_and_def_surface_auditor); Colab stock Lean v4.37.0 RootGates exit 0 (25,467 jobs, 0 errors across 8 strict root linters over 70,511 audited + 59,495 auto-generated decls, 227 headlines probed: 0 refutable, 0 bumped-universe, 134/134 project premise heads witnessed).",
+        "escape_hatches": 0,
+        "print_axioms": "Strictly [propext, Classical.choice, Quot.sound] on repaired universe-polymorphic headlines and all 58 new 0F5X witnesses (assert_pure_kernel); 61 live / 62 retired project axioms; 0 vendored axioms."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 34,
+        "e3_witnesses": 683,
+        "whole_headlines": 140,
+        "deep_dossiers": 1885,
+        "live_axioms": 61,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 143
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 46,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.QuantumInfo.Entanglement",
+          "PhysProof.Physics.Quantum.PureMarginal",
+          "PhysProof.Physics.Quantum.MultipartiteGramEntropy",
+          "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastStrongQDApproximation"
+        ],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.TagRegistry",
+          "PhysProof.Validation.RootGates"
+        ]
+      },
+      "pp_tags": [
+        "PP-0127",
+        "PP-0333",
+        "PP-0334",
+        "PP-0335",
+        "PP-0336",
+        "PP-0337",
+        "PP-0338",
+        "PP-0339",
+        "PP-0340",
+        "PP-0341"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "0F5X-AUDIT-01",
+          "title": "Eliminated bumped-universe trivialization surfaces in Entanglement and PP-0127 strongQD",
+          "module": "PhysProof.QuantumInfo.Entanglement",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Leaving heterogeneous universe parameters (u, v) on MState.pure_separable_iff_traceLeft_pure and strongQD_isometricSBS_approximation where #probe_premises flagged bumped-universe instantiations, or duplicating strongQD and inflating partialDomainJunk.",
+          "kernel_fix": "Aligned both headlines cleanly to single universe .{u} (keeping internal _het bridge callers in PureMarginal & MultipartiteGramEntropy) with zero semantic weakening and zero new partialDomainJunk pins; verified 0 bumped-universe across all 227 root headlines."
+        },
+        {
+          "id": "0F5X-AUDIT-02",
+          "title": "Graded all 10 formal refutations and negative controls explicitly as refutes instead of overstating positive scope",
+          "module": "PhysProof.Validation.HeadlineScopeLedger",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Grading negative controls and refutation witnesses (PP-0119..0123, PP-0125, PP-0142..0144, PP-0154) as whole/clauses or leaving 73 legacy tags unscoped.",
+          "kernel_fix": "Added explicit refutes support end-to-end across HeadlineScopeLedger, formalization.yaml, check_lean_hygiene.py, extract_physproof.py, sync_formalization_yaml.py, and docs_gate.json; closed 263/263 1:1 Tag-to-Scope parity with honest not_verified clauses."
+        }
+      ]
+    },
+    {
+      "id": "evidence-grades-corrected-downward",
+      "short_label": "Evidence grades corrected",
+      "date_utc": "2026-12-25T02:18:00Z",
+      "title": "Evidence grades corrected downward on 72 modules",
+      "summary": "A review of every page found that many evidence grades were too high, and 72 modules now carry a lower one. E4 is reserved for the 2015 Hensen Bell test, because only there do the printed outcome counts go into the kernel and the statistic is computed there. Five certificates whose data were counted or fitted outside the kernel are E3.5. Certificates that compare published values and errors are E3. 62 modules fall to E0: they hold no data, or the measurement beside the theorem does not test it, or the number comes from theory. The totals fall from 93 to 34 modules with a laboratory check, from 2,701 to 683 links, and from 5 to 2 theorems with both a laboratory check and a chip. No theorem and no proof changed. From now on a module earns E4 or E3.5 only by being named in scripts/empirical_grades.py, and never by its folder or file name.",
+      "commits": {
+        "physproof": "e34a484d",
+        "physproof_system": "687cbd4",
+        "physproof_live": "b9dca743"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.47",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "No Lean file changed, so the last full build still stands.",
+        "escape_hatches": 0,
+        "print_axioms": "Unchanged."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 34,
+        "e3_witnesses": 683,
+        "whole_headlines": 94,
+        "deep_dossiers": 1885,
+        "live_axioms": 61,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 143
+      },
+      "deltas": {
+        "dual_b3_e3": -3,
+        "b3_edges": 0,
+        "e3_modules": -59,
+        "e3_witnesses": -2018,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [
+        {
+          "module": "PhysProof.Algebra.LieGroup.SU2Irreps",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The number behind the grade comes from theory or is an estimate, not a measurement."
+        },
+        {
+          "module": "PhysProof.Algebra.LieGroup.SU2PolynomialRepresentation",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The number behind the grade comes from theory or is an estimate, not a measurement."
+        },
+        {
+          "module": "PhysProof.Analysis.OrthogonalizingSpectralEvolution",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The number behind the grade comes from theory or is an estimate, not a measurement."
+        },
+        {
+          "module": "PhysProof.Axioms.MathLibDebt",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The number behind the grade comes from theory or is an estimate, not a measurement."
+        },
+        {
+          "module": "PhysProof.Foundations.Awareness.AlphabetRelativity",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The number behind the grade comes from theory or is an estimate, not a measurement."
+        },
+        {
+          "module": "PhysProof.Foundations.Awareness.Core",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The number behind the grade comes from theory or is an estimate, not a measurement."
+        },
+        {
+          "module": "PhysProof.Foundations.Awareness.Thermo",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The number behind the grade comes from theory or is an estimate, not a measurement."
+        },
+        {
+          "module": "PhysProof.Foundations.Complexity.RandomSAT",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The measurement used had nothing to do with the theorem."
+        },
+        {
+          "module": "PhysProof.Foundations.Complexity.RandomSATBridge",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The measurement used had nothing to do with the theorem."
+        },
+        {
+          "module": "PhysProof.Foundations.InformationTheory.ShannonEntropy",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "A general tool that no measurement tests."
+        },
+        {
+          "module": "PhysProof.Foundations.InformationTheory.SourceCoding",
+          "from_e": "E3",
+          "from_b": "B3",
+          "to_e": "E0",
+          "to_b": "B3",
+          "note": "The number behind the grade comes from theory or is an estimate, not a measurement."
+        },
+        {
+          "module": "PhysProof.Foundations.InformationTheory.SourceCodingItsCryptoBridge",
+          "from_e": "E3",
+          "from_b": "B3",
+          "to_e": "E0",
+          "to_b": "B3",
+          "note": "The measurement used had nothing to do with the theorem."
+        },
+        {
+          "module": "PhysProof.Foundations.InformationThermodynamics.LandauerErasure",
+          "from_e": "E4",
+          "from_b": "B3",
+          "to_e": "E3",
+          "to_b": "B3",
+          "note": "The inputs are published values and errors, not raw data."
+        },
+        {
+          "module": "PhysProof.Foundations.InformationThermodynamics.MargolusLevitin",
+          "from_e": "E3",
+          "from_b": "B3",
+          "to_e": "E0",
+          "to_b": "B3",
+          "note": "The number behind the grade comes from theory or is an estimate, not a measurement."
+        },
+        {
+          "module": "PhysProof.Foundations.InformationThermodynamics.SolarComputeSubstrate",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The number behind the grade comes from theory or is an estimate, not a measurement."
+        },
+        {
+          "module": "PhysProof.Foundations.InformationThermodynamics.SpaceBoundedCellProbeThermo",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The measurement used had nothing to do with the theorem."
+        },
+        {
+          "module": "PhysProof.Foundations.Pregeometry.SpinNetwork",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The number behind the grade comes from theory or is an estimate, not a measurement."
+        },
+        {
+          "module": "PhysProof.Foundations.ProofEconomy.Pipeline",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The measurement used had nothing to do with the theorem."
+        },
+        {
+          "module": "PhysProof.Foundations.QuantumDarwinism.ClassicalBroadcast",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The measurement used had nothing to do with the theorem."
+        },
+        {
+          "module": "PhysProof.Foundations.QuantumDarwinism.ObjectivityBound",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The theorem and the photon measurement are joined only by 'and'."
+        },
+        {
+          "module": "PhysProof.Foundations.QuantumDarwinism.Redundancy",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The theorem and the photon measurement are joined only by 'and'."
+        },
+        {
+          "module": "PhysProof.Foundations.Units",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "A general tool that no measurement tests."
+        },
+        {
+          "module": "PhysProof.Physics.CondensedMatter.BCSGapRatio",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The values compared are the theoretical constant or cite the 1957 theory paper."
+        },
+        {
+          "module": "PhysProof.Physics.CondensedMatter.PartitionNoise",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "A chosen charge is put into a formula that gives the same charge back."
+        },
+        {
+          "module": "PhysProof.Physics.CondensedMatter.ThermalPartitionNoise",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "A chosen charge is put into a formula that gives the same charge back."
+        },
+        {
+          "module": "PhysProof.Physics.CondensedMatter.TorsionalCalibration",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "Invented inputs give exactly 1, which is set beside a force ratio near 1."
+        },
+        {
+          "module": "PhysProof.Physics.CondensedMatter.TorsionalResonance",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "Invented inputs give exactly 1, which is set beside a force ratio near 1."
+        },
+        {
+          "module": "PhysProof.Physics.Cosmology.CyclicUniverse.BoltzmannEntropy",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The measurement used had nothing to do with the theorem."
+        },
+        {
+          "module": "PhysProof.Physics.Cosmology.CyclicUniverse.CommensurabilityOrigin",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The measurement used had nothing to do with the theorem."
+        },
+        {
+          "module": "PhysProof.Physics.Cosmology.CyclicUniverse.DeSitterConstraints",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The entropies and the temperature are estimates from theory."
+        },
+        {
+          "module": "PhysProof.Physics.Cosmology.CyclicUniverse.FineTuning",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The measurement used had nothing to do with the theorem."
+        },
+        {
+          "module": "PhysProof.Physics.GUT.StandardModelGroup",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The test shows the gap between 3/8 and the measured mixing angle, and tests nothing."
+        },
+        {
+          "module": "PhysProof.Physics.Gravity.PhotonSphere",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The number behind the grade comes from theory or is an estimate, not a measurement."
+        },
+        {
+          "module": "PhysProof.Physics.QFT.Constructive.RenormalizationGroup",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The theorem and the measured couplings are joined only by 'and'."
+        },
+        {
+          "module": "PhysProof.Physics.Quantum.AharonovBohmInterference",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The measured ratio is only another way to write 1."
+        },
+        {
+          "module": "PhysProof.Physics.Quantum.AharonovBohmLocalMeasurement",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The measured ratio is only another way to write 1."
+        },
+        {
+          "module": "PhysProof.Physics.Quantum.AharonovBohmPhaseChannel",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The measured ratio is only another way to write 1."
+        },
+        {
+          "module": "PhysProof.Physics.Quantum.AharonovBohmVisibility",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The measured ratio is only another way to write 1."
+        },
+        {
+          "module": "PhysProof.Physics.Quantum.AttemptedMeasurementTrials",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "A measured value is put into an invented protocol, and nothing is measured on the other side."
+        },
+        {
+          "module": "PhysProof.Physics.Quantum.BekensteinBound",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "A measured mass is put into the formula, and nothing is measured on the other side."
+        },
+        {
+          "module": "PhysProof.Physics.Quantum.BinaryReadoutChannel",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "A measured value is put into an invented protocol, and nothing is measured on the other side."
+        },
+        {
+          "module": "PhysProof.Physics.Quantum.BuzekHillery",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The number behind the grade comes from theory or is an estimate, not a measurement."
+        },
+        {
+          "module": "PhysProof.Physics.Quantum.CloningOptimality",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The theorem and the cloning measurement are joined only by 'and'."
+        },
+        {
+          "module": "PhysProof.Physics.Quantum.HarmonicOscillator",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The measurement used had nothing to do with the theorem."
+        },
+        {
+          "module": "PhysProof.Physics.Quantum.HilbertSpaceQM",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The number behind the grade comes from theory or is an estimate, not a measurement."
+        },
+        {
+          "module": "PhysProof.Physics.Quantum.HongOuMandel",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The 1987 visibility is put back into its own formula."
+        },
+        {
+          "module": "PhysProof.Physics.Quantum.IdentityChannelCapacity",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "A capacity of 1 is compared with the key rate of a satellite link."
+        },
+        {
+          "module": "PhysProof.Physics.Quantum.MandelstamTammConstant",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The number behind the grade comes from theory or is an estimate, not a measurement."
+        },
+        {
+          "module": "PhysProof.Physics.Quantum.MargolusLevitinFinite",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The number behind the grade comes from theory or is an estimate, not a measurement."
+        },
+        {
+          "module": "PhysProof.Physics.Quantum.MetrologyDetectionChannel",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "A measured value is put into an invented protocol, and nothing is measured on the other side."
+        },
+        {
+          "module": "PhysProof.Physics.Quantum.PageWoottersClockPOVM",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "Chosen angles land in the interval of an unrelated quantity."
+        },
+        {
+          "module": "PhysProof.Physics.Quantum.PageWoottersConditioning",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "Chosen angles land in the interval of an unrelated quantity."
+        },
+        {
+          "module": "PhysProof.Physics.Quantum.PageWoottersTwoTimeInstrument",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The text of the cited paper does not state the measured value."
+        },
+        {
+          "module": "PhysProof.Physics.Quantum.Pauli",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "A general tool that no measurement tests."
+        },
+        {
+          "module": "PhysProof.Physics.Quantum.RepeatedMeasurementWitness",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "A measured value is put into an invented protocol, and nothing is measured on the other side."
+        },
+        {
+          "module": "PhysProof.Physics.Quantum.SuperdenseCoding",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "The number behind the grade comes from theory or is an estimate, not a measurement."
+        },
+        {
+          "module": "PhysProof.QuantumInfo.HermitianMat",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "A general tool that no measurement tests."
+        },
+        {
+          "module": "PhysProof.QuantumInfo.MState",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "A general tool that no measurement tests."
+        },
+        {
+          "module": "PhysProof.QuantumInfo.POVM",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "A general tool that no measurement tests."
+        },
+        {
+          "module": "PhysProof.QuantumInfo.Prob",
+          "from_e": "E3",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "A general tool that no measurement tests."
+        },
+        {
+          "module": "PhysProof.Validation.RawData.AlphaRecoilTabletopCert",
+          "from_e": "E4",
+          "from_b": "B0",
+          "to_e": "E3",
+          "to_b": "B0",
+          "note": "The inputs are published values and errors, not raw data."
+        },
+        {
+          "module": "PhysProof.Validation.RawData.CmsDimuonBMinusLCert",
+          "from_e": "E4",
+          "from_b": "B0",
+          "to_e": "E3.5",
+          "to_b": "B0",
+          "note": "The data were counted or fitted outside the kernel, and the kernel checks the result."
+        },
+        {
+          "module": "PhysProof.Validation.RawData.CosmologyLDLCert",
+          "from_e": "E4",
+          "from_b": "B0",
+          "to_e": "E3.5",
+          "to_b": "B0",
+          "note": "The data were counted or fitted outside the kernel, and the kernel checks the result."
+        },
+        {
+          "module": "PhysProof.Validation.RawData.E4DischargeCore",
+          "from_e": "E3.5",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "No measurement is attached to this file."
+        },
+        {
+          "module": "PhysProof.Validation.RawData.LandauerRawBridge",
+          "from_e": "E4",
+          "from_b": "B0",
+          "to_e": "E3",
+          "to_b": "B0",
+          "note": "The inputs are published values and errors, not raw data."
+        },
+        {
+          "module": "PhysProof.Validation.RawData.LandauerRawTrajectoryCert",
+          "from_e": "E4",
+          "from_b": "B0",
+          "to_e": "E3",
+          "to_b": "B0",
+          "note": "The inputs are published values and errors, not raw data."
+        },
+        {
+          "module": "PhysProof.Validation.RawData.LvkKerrAreaCert",
+          "from_e": "E4",
+          "from_b": "B0",
+          "to_e": "E3.5",
+          "to_b": "B0",
+          "note": "The data were counted or fitted outside the kernel, and the kernel checks the result."
+        },
+        {
+          "module": "PhysProof.Validation.RawData.NeutrinoOscillationPoissonCert",
+          "from_e": "E4",
+          "from_b": "B0",
+          "to_e": "E3",
+          "to_b": "B0",
+          "note": "The inputs are published values and errors, not raw data."
+        },
+        {
+          "module": "PhysProof.Validation.RawData.NistBell2015Cert",
+          "from_e": "E4",
+          "from_b": "B0",
+          "to_e": "E3.5",
+          "to_b": "B0",
+          "note": "The data were counted or fitted outside the kernel, and the kernel checks the result."
+        },
+        {
+          "module": "PhysProof.Validation.RawData.RawDataDischarge",
+          "from_e": "E4",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "No measurement is attached to this file."
+        },
+        {
+          "module": "PhysProof.Validation.RawData.SaviMdlEProcess",
+          "from_e": "E4",
+          "from_b": "B0",
+          "to_e": "E0",
+          "to_b": "B0",
+          "note": "No measurement is attached to this file."
+        },
+        {
+          "module": "PhysProof.Validation.RawData.StorzSuperconductingBellCert",
+          "from_e": "E4",
+          "from_b": "B0",
+          "to_e": "E3",
+          "to_b": "B0",
+          "note": "The inputs are published values and errors, not raw data."
+        }
+      ],
+      "adversarial_audit_catches": [
+        {
+          "id": "GRADES-01",
+          "title": "The folder name decided the grade",
+          "module": "PhysProof.Validation.RawData.RawDataDischarge",
+          "severity": "high",
+          "caught_before_merge": false,
+          "rejected_shortcut": "Every file in Validation/RawData counted as E4, even files that hold no data.",
+          "kernel_fix": "The grades are now a named list that the pages, this log and the checks all read."
+        },
+        {
+          "id": "GRADES-02",
+          "title": "Theory numbers counted as measurements",
+          "module": "PhysProof.Physics.Quantum.MandelstamTammConstant",
+          "severity": "high",
+          "caught_before_merge": false,
+          "rejected_shortcut": "Comparing a theorem with a coefficient from a theory paper earned E3.",
+          "kernel_fix": "Numbers from theory are listed with a reason and no longer count."
+        },
+        {
+          "id": "GRADES-03",
+          "title": "Published values that are not in the papers",
+          "module": "PhysProof.Physics.Quantum.PauliCHSH",
+          "severity": "high",
+          "caught_before_merge": false,
+          "rejected_shortcut": "CHSH values were recorded for Giustina 2015 and Shalm 2015, and the ideal cloning fidelity for Cummins 2002. The papers do not report these values.",
+          "kernel_fix": "The links no longer count. PauliCHSH keeps its grade through other experiments."
+        },
+        {
+          "id": "GRADES-04",
+          "title": "A theorem and a measurement joined only by \"and\"",
+          "module": "PhysProof.Foundations.QuantumDarwinism.ObjectivityBound",
+          "severity": "high",
+          "caught_before_merge": false,
+          "rejected_shortcut": "A statement that puts a true theorem beside a measurement counted as a comparison.",
+          "kernel_fix": "Such statements are listed with a reason and no longer count."
         }
       ]
     },
@@ -7334,8 +8201,8 @@
       "bridge_num": 2,
       "pp_tag": "PP-0028",
       "title": "SourceCoding → ITS Crypto → custom-0 pp.mac61",
-      "tier_badge": "DUAL B3 + E3",
-      "dual_grounded": true,
+      "tier_badge": "B3 VERIFIED",
+      "dual_grounded": false,
       "theory_module": "PhysProof.Foundations.InformationTheory.SourceCoding",
       "bridge_module": "PhysProof.Foundations.InformationTheory.SourceCodingItsCryptoBridge",
       "rtl_block": "pp_mac61_unit",
@@ -7343,8 +8210,8 @@
       "layers": [
         {
           "layer": "L6",
-          "label": "SourceCoding (E3)",
-          "detail": "Duda 2013 rANS overhead · kraftAdmissible Fin 3 vs dyadic robotNew witnesses",
+          "label": "SourceCoding (E0)",
+          "detail": "Kraft inequality and entropy bound · kraftAdmissible Fin 3 and dyadic robotNew examples",
           "jump_kind": "module",
           "jump_target": "PhysProof.Foundations.InformationTheory.SourceCoding"
         },

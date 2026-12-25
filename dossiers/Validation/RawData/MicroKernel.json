@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "adadd9c622374826bd005e70768cb3eb6ff21635c39f815edcd65e54ada71704",
     "axiom_closure_sha256": "81657e02572e4cc2b5ba3b117b03dd405fea9e270a1dee0c62fd634d81ff744c",
-    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+    "empirical_links_sha256": "1acd7b7317e26e0e42c19bbe21f1f85fe1d60134c38dfc8d2ca0770fcc422a44"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -12,22 +12,24 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Implements an Init-only zero-axiom micro-kernel for downward-rounded.",
-    "formal_envelope": "Proves DyadicLBInt.mulLB_le, DyadicLBInt.powLB32_le.",
-    "proof_engine": "Constructive CIC_0 Nat binary exponentiation."
+    "plain_thesis": "Checks Bell experiments by betting: a stake of 1, bet at odds that are fair in any local theory, and its final value, computed exactly and rounded down.",
+    "formal_envelope": "Includes the 245 rounds of the 2015 Delft experiment.",
+    "proof_engine": "Exact arithmetic with fractions whose denominators are powers of two."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "none",
+    "headline_scope_grade": "special_case",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
       "PhysProof.Validation.RawData.MicroKernel.negControl_bell16_inadmissible_bet_rejected"
     ],
-    "audit_notes": "Init-only ZeroAxiomKit micro-kernel with 0 sorry and 0."
+    "audit_notes": "Uses only the core of Lean, with no library, so the check is small enough to read."
   },
   "literature": {
     "bib_keys": [
       "ElkoussWehner2016",
+      "Hensen2015",
+      "Ville1939",
       "PhysProof2026"
     ],
     "lineage": {
@@ -37,33 +39,33 @@
         "role": "Theoretical foundation for memory-robust non-i.i.d."
       },
       "direct_formalized_source": {
-        "bib_key": "PhysProof2026",
-        "ref": "Figure 4a 245-trial heralded NV-center loophole-free Be",
-        "role": "Primary experimental trial dataset certified at E4 by hensen2015_e4_certificate."
+        "bib_key": "Hensen2015",
+        "ref": "Nature 526, 682 (2015), Fig. 4a",
+        "role": "The 245 rounds that are checked."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces measure-theoretic supermartingale filtrations.",
+    "hypothesis_delta": "Replaces the general theory of fair games by a finite tree of bets.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Deliberately avoids Mathlib4 measure theory.",
-      "physlib_physlean": "PhysLean contains no Bell-experiment martingale.",
-      "coq_rocq": "Rocq quantum-information developments prove abstract.",
-      "isabelle_afp": "AFP formalizes CHSH algebraic/quantum bounds.",
-      "other_lean": "First zero-axiom Init-only Lean 4."
+      "mathlib4": "Mathlib supplies the general background, not Bell-test betting.",
+      "physlib_physlean": "No PhysLean formalization of Bell-test betting is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of Bell-test betting is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of Bell-test betting is recorded here.",
+      "other_lean": "No other Lean formalization of Bell-test betting is recorded here."
     }
   },
   "empirical": {
     "tier": "E4",
     "modality": "direct_experiment",
-    "observable": "Heralded spacelike-separated CHSH and 16-state.",
+    "observable": "Published win counts of two Bell experiments.",
     "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Finite sequential Bell experiments with arbitrary.",
+      "validity_envelope": "Finite sequences of rounds that may depend on the past.",
       "where_idealization_breaks": [
-        "Readout durations exceeding L / c (~4.27)."
+        "If a signal could travel between the two stations during a round, the bet would prove nothing."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,18 +79,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Models sequential Bell trials as finite-horizon betting games bounded by DyadicLBInt wealth products.",
-    "paper_vs_kernel_trap": "Computes downward-rounded Bell16Counts wealthLB bounds in Init without measure-theoretic filtrations.",
-    "key_equation_ascii": "W_LB <= prod_{t=1}^N f(a_t, b_t, x_t, y_t) = W_ex",
+    "physical_picture": "Test a theory by betting against it. Start with one coin and bet on every Bell round, at odds that are fair if the world is classical. If you end up rich, the world is not. You may stop whenever you like.",
+    "paper_vs_kernel_trap": "All rounding goes down, so `wealthLB` is never more than the true wealth. The proof covers finite sequences of rounds and allows each round to depend on the past. It says nothing about how the rounds were recorded.",
+    "key_equation_ascii": "p-value <= 1 / wealth;  Delft 2015: wealth >= 5.23, so p <= 0.191 by this bet",
     "glossary_anchors": [
       "dyadic-lb-int"
-    ]
+    ],
+    "try_it": "Replay the bet: each of 196 wins multiplies the stake by 1092/1024, each of 49 losses by 819/1024. The result is 5.24. The exact count of outcomes gives a stronger p-value, 0.039."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Strictly downward-rounded dyadic mantissa",
       "formal_binder": "Bell16Factors.leBet (downward factor inequali)",
-      "what_breaks_if_dropped": "Bell16Counts.wealthLB_sound loses its safe wealth lower bound over exact products.",
+      "what_breaks_if_dropped": "Without downward rounding the computed wealth could exceed the true one, and the evidence would be overstated.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Validation.RawData.MicroKernel.Bell16Counts.wealthLB_sound",
       "witness_module": "PhysProof.Validation.RawData.MicroKernel"
@@ -117,14 +120,21 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Validation.RawData.MicroKernel.hensen2015_e4_certificate",
-    "informal_claim": "Proves in Init-only zero-axiom Lean 4 that 64/128-bit.",
+    "informal_claim": "The downward-rounded wealth never exceeds the true wealth of the bet.",
     "key_tactic_idioms": [
       "rw",
       "have"
     ],
-    "anti_goodhart_lesson": "Floating-point or nearest-rounded log-likelihood.",
+    "anti_goodhart_lesson": "Rounding to the nearest number could overstate the evidence. Always round down.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend DyadicLBInt streaming fold combinators."
+  "open_next_step": "Read the rounds one at a time instead of as totals.",
+  "history": "Ville introduced such bets in 1939. Elkouss and Wehner found the best p-values for Bell tests in 2016.",
+  "further_reading": [
+    {
+      "citation": "Ramdas, Grunwald, Vovk & Shafer 2023, Game-theoretic statistics and safe anytime-valid inference",
+      "id": "doi:10.1214/23-STS894"
+    }
+  ]
 }

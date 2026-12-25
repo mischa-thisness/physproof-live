@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Encodes four Bell test experiments consistent with QM and violating LHV.",
+    "plain_thesis": "Checks that the CHSH values recorded for Aspect 1982 and Hensen 2015 lie above the local limit of 2.",
     "formal_envelope": "Checks 52 kernel declarations in BellTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, simp)."
   },
@@ -22,13 +22,11 @@
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
       "PhysProof.aspect_violates_lhv",
-      "PhysProof.giustina_violates_lhv",
       "PhysProof.hensen_violates_lhv",
       "PhysProof.lhv_falsified_by_hensen",
-      "PhysProof.shalm_violates_lhv",
       "PhysProof.violates_lhv_of_lower_gt_two"
     ],
-    "audit_notes": "Deterministic kernel_only harness audit (52 decls, grade=none)."
+    "audit_notes": "The file also holds CHSH values for Giustina 2015 and Shalm 2015. Those papers report no CHSH value, so the two entries do not count as evidence."
   },
   "literature": {
     "bib_keys": [

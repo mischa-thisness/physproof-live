@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "4f97e44463ed419b9f11d7a7eb645e90b1fca12171959f74f30dde7e8bec2784",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+    "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Assembles the complete 592-leaf binary-space-partition CROWN certificate tree for the Track 5B neural-controlled Duffing oscillator from sharded pure-kernel.",
-    "formal_envelope": "Covers the finite CertTree over duffingSpec.domain in zero-Mathlib CIC_0; real lifting sits in Theorem.",
-    "proof_engine": "Grafts pre-verified regional shard subtrees into duffingCertTree and discharges both full tree validity."
+    "plain_thesis": "Shows that 592 boxes cover the region without a gap and that each passes its test. This is the computing half of the proof that a neural network stabilizes a nonlinear spring.",
+    "formal_envelope": "Whole-number arithmetic only. The step to real numbers is on the page of the main theorem.",
+    "proof_engine": "Checks parts of the tree separately and joins them."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "none",
+    "headline_scope_grade": "special_case",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Zero-Mathlib pure-kernel certificate assembly (E0, 3 local declarations, zero axioms, zero native_decide)."
+    "audit_notes": "Uses no axioms and no compiled code."
   },
   "literature": {
     "bib_keys": [
@@ -32,24 +32,24 @@
     "lineage": {
       "origin": {
         "bib_key": "Arnold1989",
-        "ref": "Lyapunov direct method for nonlinear oscillator stabili",
-        "role": "Classical energy-like sublevel trapping principle discretized into a finite BSP cover"
+        "ref": "Background",
+        "role": "Stability of mechanical systems."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PhysProof.Targets.NeuralControl.DuffingCert.Assembly (P)",
-        "role": "Zero-Mathlib sharded composition and pure-kernel decide discharge of the 592-leaf Duffing CROWN."
+        "ref": "DuffingCert",
+        "role": "Our own certificate."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Separates off-kernel branch-and-bound discovery from in-kernel replay: the Lean kernel checks only the compact 592-leaf tree.",
+    "hypothesis_delta": "An outside program finds the boxes, and the kernel checks them.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Zero-Mathlib module importing only sharded certificate trees; independent of Mathlib4.",
-      "physlib_physlean": "No branch-and-bound neural Lyapunov stability certificates in PhysLean.",
-      "coq_rocq": "Coq formalizes interval branch-and-bound global optimizers via vm_compute/native_compute rather than sharded zero-dependency.",
-      "isabelle_afp": "Isabelle AFP evaluates verified ODE certificates via code generation or ML reflection.",
-      "other_lean": "Demonstrates native_decide-free parallel sharded pure-kernel replay of a 592-leaf neural control Lyapunov BaB tree."
+      "mathlib4": "Mathlib supplies the general background, not this certificate.",
+      "physlib_physlean": "No PhysLean formalization of this certificate is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this certificate is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this certificate is recorded here.",
+      "other_lean": "No other Lean formalization of this certificate is recorded here."
     }
   },
   "empirical": {
@@ -62,7 +62,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Exact deterministic integer replay of the 592-leaf BSP CROWN Lyapunov certificate over duffingSpec.domain inside.",
       "where_idealization_breaks": [
-        "Boolean checkCertTree acceptance carries no physical guarantees unless paired with verified soundness proofs."
+        "An accepted tree says something about the spring only through the soundness proof."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -76,20 +76,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Partitioning the 2D position-velocity state box of the nonlinear Duffing oscillator into 592 adaptive rectangular cells lets linear.",
-    "paper_vs_kernel_trap": "Monolithic branch-and-bound certificates either hit kernel heartbeat timeouts or tempt authors to bypass the kernel with native_decide; sharding.",
+    "physical_picture": "The region is cut into 592 boxes, small where the controller is nearly wrong and large where it is safe. This module proves that the pieces of the certificate fit with no gap and that every one passes.",
+    "paper_vs_kernel_trap": "An outside program found the boxes. Lean does not trust it: `checkCertTree` goes through every box again.",
     "key_equation_ascii": "checkCertTree(duffingSpec, domain, duffingCertTree) = true  &  leafCount(duffingCertT)",
     "glossary_anchors": [
       "decide",
       "lyapunov-crown",
       "cic0"
-    ]
+    ],
+    "try_it": "Why so many boxes? Cut a square in two whenever its test fails. Halving a box roughly halves the error of a straight-line estimate, so difficult places need many cuts. Easy places need none."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Complete gap-free 592-leaf BSP partition covering duffi",
       "formal_binder": "duffingCertTree : CertTree",
-      "what_breaks_if_dropped": "Replacing any uncertified split subtree with a coarse unsplit leaf over an unstable ReLU crossing.",
+      "what_breaks_if_dropped": "If a difficult box were left uncut, its test would fail.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -112,11 +113,11 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.NeuralControl.DuffingCert.duffing_cert_tree_ok",
-    "informal_claim": "The assembled 592-leaf binary-space-partition CROWN certificate tree for the Q4.11 neural-controlled Duffing oscillator passes checkCertTree.",
+    "informal_claim": "The tree of 592 boxes passes the certificate checker on the whole region.",
     "key_tactic_idioms": [
       "decide"
     ],
-    "anti_goodhart_lesson": "Discharging large branch-and-bound trees with native_decide trusts the unverified compiler runtime; sharding into parallel.",
+    "anti_goodhart_lesson": "Running compiled code would be faster but adds the compiler to what must be trusted.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -133,5 +134,12 @@
       }
     ]
   },
-  "open_next_step": "Export duffing_cert_tree_ok through lean4export to nanoda_lib Wasm for independent browser-verifiable CIC_0 replay alongside physproof-system."
+  "open_next_step": "Export the check to a small checker in the browser.",
+  "history": "Searching by cutting into boxes, branch and bound, dates from 1960.",
+  "further_reading": [
+    {
+      "citation": "Wang et al. 2021, Beta-CROWN: efficient bound propagation with per-neuron split constraints",
+      "id": "arxiv:2103.06624"
+    }
+  ]
 }

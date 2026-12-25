@@ -12,56 +12,57 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Verifies Init-only division-free Nat Taylor-polynomial arithmetic.",
-    "formal_envelope": "In ZeroAxiomKit (zero axioms), proves Nat polynomial bounds.",
-    "proof_engine": "Constructive CIC_0 Nat and Int cross-multiplication."
+    "plain_thesis": "In 12 million muon pairs from public CMS data, the highest-mass bins are empty, so a new particle that would add 3 events there is ruled out at 95 percent.",
+    "formal_envelope": "Certifies the counts in 56 mass bins, the empty bins at the top, and a correction for looking in many places.",
+    "proof_engine": "Bounds exponentials by whole-number Taylor sums."
   },
   "epistemic_audit": {
     "headline_scope_grade": "special_case",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Init-only ZeroAxiomKit arithmetic certificate (0 sorry)."
+    "audit_notes": "The empty-bin limits use counts alone. The limits at lower mass need a fitted background and are weaker evidence."
   },
   "literature": {
     "bib_keys": [
+      "PDG2024",
       "CODATA2022",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "CODATA2022",
-        "ref": "Fundamental electrowea",
-        "role": "Metrological anchor calibrating GeV collider energy."
+        "bib_key": "PDG2024",
+        "ref": "Z boson, m_Z = 91.19 GeV",
+        "role": "The known peak that dominates the counts."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "C3a CMS Dimuon U(1)_{B-L} E4/E3.5 raw-data certificate",
-        "role": "Specifies ZeroAxiomKit Poisson/Chernoff/Gross-Vitells soundness theorems and CERN Open Data recid provenance metadata."
+        "ref": "CERN Open Data 30522 and 30555",
+        "role": "Our own count of muon pairs from the public files."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces floating-point tail-probability evaluation.",
+    "hypothesis_delta": "Uses exact Poisson sums, not a computed approximation.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Deliberately bypasses Mathlib4 via ZeroAxiomKit.",
-      "physlib_physlean": "Complements PhysLean and SU(5) anomaly.",
-      "coq_rocq": "No collider Poisson CL_s or.",
-      "isabelle_afp": "AFP contains probability inequalities (Markov/Chernoff).",
-      "other_lean": "First Init-only Lean 4 collider."
+      "mathlib4": "Mathlib supplies the general background, not collider search limits.",
+      "physlib_physlean": "No PhysLean formalization of collider search limits is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of collider search limits is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of collider search limits is recorded here.",
+      "other_lean": "No other Lean formalization of collider search limits is recorded here."
     }
   },
   "empirical": {
-    "tier": "E4",
+    "tier": "E3.5",
     "modality": "direct_experiment",
-    "observable": "Opposite-sign dimuon invariant-mass bin counts.",
+    "observable": "Counts of muon pairs in 56 mass bins from CMS open data.",
     "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "High-mass opposite-sign dimuon search windows.",
+      "validity_envelope": "Pairs of opposite-sign muons in CERN open data sets 30522 and 30555.",
       "where_idealization_breaks": [
-        "Intermediate-mass windows remain dominated."
+        "In the middle of the mass range known processes dominate, and the limit depends on how well they are modelled."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,18 +76,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Checks 56 LHC dimuon bins in cmsDimuonCounts for Poisson and upcrossing bounds.",
-    "paper_vs_kernel_trap": "Uses expTaylorScaledNum over Nat while Drell-Yan CL_s stays graded at tier E3.5.",
-    "key_equation_ascii": "P_Poisson(N >= n_obs | mu_bg) + E[N_upcross(u_0)]",
+    "physical_picture": "Smash protons together and look for pairs of muons. Each known particle makes a bump at its own mass. A new force carrier would make another one further out. In 12 million dimuon pairs from public CMS data there is none.",
+    "paper_vs_kernel_trap": "The strongest local wiggle has a chance of 2.5 percent, which sounds interesting. But 32 places were searched, and the certified chance of such a wiggle somewhere is only bounded by 75 percent. That is the look-elsewhere effect.",
+    "key_equation_ascii": "expected signal of 3 events, none seen:  P(0 | 3) = e^-3 = 0.0498 < 0.05",
     "glossary_anchors": [
       "gross-vitells-lee"
-    ]
+    ],
+    "try_it": "Add up the six bins around the Z particle: 9.3 million of 11.9 million pairs, or 79 percent. Then look at the last three bins: 0, 0, 0."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Gross-Vitells look-elsewhere trial-factor bound",
       "formal_binder": "checkGrossVitellsUpper (upcrossing trial-fact)",
-      "what_breaks_if_dropped": "In checkGrossVitellsUpper_sound, dropping the additive.",
+      "what_breaks_if_dropped": "Without the added upcrossing term, a chance wiggle in one of many bins would be mistaken for a discovery.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Validation.RawData.CmsDimuonBMinusLCert.checkGrossVitellsUpper_sound",
       "witness_module": "PhysProof.Validation.RawData.CmsDimuonBMinusLCert"
@@ -115,14 +117,21 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Validation.RawData.CmsDimuonBMinusLCert.c3a_cms_dimuon_bg_free_e4_certificate",
-    "informal_claim": "Verifies by rfl and Nat boolean reflection on hardcoded.",
+    "informal_claim": "In 12 million muon pairs from public CMS data, the highest-mass bins are empty, so a new particle that would add 3 events there is ruled out at 95 percent.",
     "key_tactic_idioms": [
       "rw",
       "exact"
     ],
-    "anti_goodhart_lesson": "Claiming E4 raw-kernel status on a parametric.",
+    "anti_goodhart_lesson": "Limits that rest on a fitted background are weaker evidence than limits from empty bins. Keep the two apart.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Link c3a_cms_dimuon_bg_free_e4_certificate to full CL_s checks."
+  "open_next_step": "Certify the full limit with fitted background.",
+  "history": "A force coupled to baryon number minus lepton number is one of the simplest additions to the Standard Model. Gross and Vitells gave the look-elsewhere bound in 2010.",
+  "further_reading": [
+    {
+      "citation": "Gross & Vitells 2010, Trial factors for the look elsewhere effect in high energy physics",
+      "id": "doi:10.1140/epjc/s10052-010-1470-8"
+    }
+  ]
 }

@@ -78,13 +78,14 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Suppose one hidden real state could come from either of two quantum states. Prepare several copies independently and every copy may land there, yet some joint measurement gives each outcome probability zero for one of the preparations.",
+    "physical_picture": "Suppose one hidden real state could come from either of two quantum states. Prepare several copies independently: a joint measurement exists whose every outcome is impossible for one of the preparations. So the overlap cannot be. It narrows down whether a quantum state is a fact or only our knowledge.",
     "paper_vs_kernel_trap": "This does not prove the quantum state is real. It rules out overlap only for models with independent preparations; without that premise, overlapping models exist.",
     "key_equation_ascii": "psi != phi ==> mu_psi and mu_phi are mutually singular",
     "glossary_anchors": [
       "assert-pure-kernel",
       "warrant-fidelity"
-    ]
+    ],
+    "try_it": "Take two qubits, each prepared as |0> or |+>. One joint measurement has four outcomes. The first never occurs for 00, the second never for 0+, the third never for +0 and the fourth never for ++. If the hidden state fits all four preparations, no outcome is left."
   },
   "counterfactuals": [
     {
@@ -118,5 +119,16 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove the noise-robust bound, Eq. (7)."
+  "open_next_step": "Prove the noise-robust bound, Eq. (7).",
+  "history": "Pusey, Barrett and Rudolph published the theorem in 2012. It sharpened a debate that goes back to Einstein.",
+  "further_reading": [
+    {
+      "citation": "Harrigan & Spekkens 2010, Einstein, incompleteness, and the epistemic view of quantum states",
+      "id": "doi:10.1007/s10701-009-9347-0"
+    },
+    {
+      "citation": "Leifer 2014, Is the quantum state real?",
+      "id": "doi:10.12743/quanta.v3i1.22"
+    }
+  ]
 }

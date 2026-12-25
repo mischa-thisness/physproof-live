@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Re-exports the pure-kernel 3D periodic-torus thermodynamic-limit theorem from vendored OAI.HardSphere showing macroscopic zero-momentum condensation for all existing pure.",
+    "plain_thesis": "In a dilute gas of quantum hard spheres in a large periodic box, a fixed share of the particles occupies one state, in every possible ground state.",
     "formal_envelope": "Covers dilute 3D periodic-torus sequences with N_k / L_k^3 tending to rho and rho*a^3 below eps0.",
     "proof_engine": "Direct pure-kernel projection of the vendored OAI.HardSphere condensation theorem verified via AssertPureKernel to depend."
   },
@@ -33,8 +33,8 @@
     "lineage": {
       "origin": {
         "bib_key": "GlimmJaffe1987",
-        "ref": "Quantum Physics constructive many-body foundations",
-        "role": "Foundational mathematical-physics framework for thermodynamic limits and symmetry breaking/ordering in continuum quantum."
+        "ref": "General reference",
+        "role": "Background on infinite-volume limits."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
@@ -43,7 +43,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Verbatim pure-kernel re-export of OAI.HardSphere.condensation_all_ground_states for T = 0 periodic-torus thermodynamic limits in 0 < rho.",
+    "hypothesis_delta": "Repeats the vendored statement for pure states, mixed states and the ground-state projection, at zero temperature.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Uses Mathlib4 Filter.Tendsto and real analysis foundations via upstream OAI.HardSphere; no many-body BEC in Mathlib4.",
@@ -77,14 +77,15 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In a three-dimensional periodic box of bosonic hard spheres with diameter a and density rho in the ultra-dilute.",
-    "paper_vs_kernel_trap": "Positive-temperature 3D interacting BEC remains open, and in the kernel statement all three clauses are universal implications over assumed.",
-    "key_equation_ascii": "0 < rho * a^3 < eps_0 /\\ N_k, L_k -> infty (N_k / L_k^3 -> rho) => condensate_fractio",
+    "physical_picture": "Cool a gas far enough and a fixed share of its atoms fall into the same quantum state and move as one. Einstein predicted this without forces. The hard case, billiard-ball atoms at finite density in an ever larger box, stayed open long after the 1995 experiments.",
+    "paper_vs_kernel_trap": "All three clauses are of the form: if these are ground states, then they condense. `hard_sphere_condensation_all_ground_states` does not prove that ground states exist in each box, so the result is conditional on that. It concerns only zero temperature.",
+    "key_equation_ascii": "0 < rho a^3 < eps_0, N/L^3 --> rho  ==>  liminf (share of particles in the zero-momentum state) >= c_0 > 0",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",
       "pp-pillars"
-    ]
+    ],
+    "try_it": "Check that a real gas is dilute. Rubidium at 10^14 atoms per cubic centimetre with a = 5.3 nm gives rho a^3 = 1.5 x 10^-5."
   },
   "counterfactuals": [
     {
@@ -113,7 +114,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Physics.CondensedMatter.HardSphereBEC.hard_sphere_condensation_all_ground_states",
-    "informal_claim": "There exist eps_0 > 0 and c_0 > 0 such that for any hard-sphere diameter.",
+    "informal_claim": "In a dilute gas of quantum hard spheres in a large periodic box, a fixed share of the particles occupies one state, in every possible ground state.",
     "key_tactic_idioms": [
       "exact upstream thermodyn",
       "assert_pure_kernel axiom"
@@ -128,5 +129,17 @@
     "os_rom": null,
     "featured_decls": []
   },
-  "open_next_step": "Add an explicit non-emptiness witness theorem in PhysProof proving existence of a normalized-projection ground."
+  "open_next_step": "Prove in Lean that a ground state exists in every box, which would make the result unconditional.",
+  "history": "Bose and Einstein predicted condensation in 1924 and 1925. Lieb and Seiringer proved it in 2002 for trapped gases in a limit where the interaction gets weaker as the gas grows.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Anderson et al. 1995, Observation of Bose-Einstein condensation in a dilute atomic vapor",
+      "id": "doi:10.1126/science.269.5221.198"
+    },
+    {
+      "citation": "Lieb & Seiringer 2002, Proof of Bose-Einstein condensation for dilute trapped gases",
+      "id": "doi:10.1103/PhysRevLett.88.170409"
+    }
+  ]
 }

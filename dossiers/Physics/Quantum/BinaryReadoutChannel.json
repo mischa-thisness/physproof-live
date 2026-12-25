@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "87d611d77ca13940541cb7a0c074a3d5a8d414fa1599baec81e953fe569960ee",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "7217d9e96320e5552593280c8bdcd6499db5f401327803fb271e6a6c41ccc52a"
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -52,18 +52,10 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Calibrated binary witness probability.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.QDAttemptedTrialsBridge",
-        "validation_theorem": "PhysProof.Validation.QDAttemptedTrialsBridge.qd_att_w18_center_fair_acceptance_and_raw_outcome_conservation_matches_derived",
-        "theory_decl": "PhysProof.BinaryReadoutChannel.lossy",
-        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
-        "citation_key": "doi:10.1016/j.scib.2019.03.032"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
@@ -108,18 +100,7 @@
     "primary_pillar": "quantum-info",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "1 (dimensionless readout probability)",
-    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h.",
-    "characteristic_lab_scale": "Single-photon polarization analyzer with <1%",
-    "breakdown_scale": "Coherent basis rotation exceeding classical",
-    "falsification_protocol": {
-      "observable_inequality": "|P_yes_confused(rho) - P_yes_ideal(rho)|.",
-      "apparatus_class": "Calibrated two-channel single-photon analyzer",
-      "refuting_outcome": "Readout bias exceeding max(alpha, beta)",
-      "executable_check_ref": "PhysProof.Validation.QDAttemptedTrialsBridge.qd_att_w18_center_fair_acceptance_and_raw_outcome_conservation_matches_derived"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.BinaryReadoutChannel.calibration_bound",

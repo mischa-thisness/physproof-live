@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Verifies Init-only exact rational 2x2 covariance C = L D L^T.",
-    "formal_envelope": "In ZeroAxiomKit (zero axioms), proves general Int/Bool.",
-    "proof_engine": "Exact rational QPair/Sym2Q arithmetic, division-free."
+    "plain_thesis": "Rechecks how far four data sets put dark energy from a constant: 2.4 to 4.0 standard errors, depending on the list of supernovae.",
+    "formal_envelope": "Proves the last step exactly: from an average and a 2 x 2 table of errors to a distance.",
+    "proof_engine": "Splits each error table into a product of simple matrices with fractions."
   },
   "epistemic_audit": {
     "headline_scope_grade": "special_case",
@@ -23,47 +23,48 @@
     "adversarial_guards": [
       "PhysProof.Validation.RawData.CosmologyLDLCert.intLtBool_asym"
     ],
-    "audit_notes": "Init-only ZeroAxiomKit E3.5 certificate (0 sorry, 0)."
+    "audit_notes": "The averages and errors come from fits outside Lean. The certificate counts itself as weaker than raw data."
   },
   "literature": {
     "bib_keys": [
+      "Planck2018VI",
       "CODATA2022",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "CODATA2022",
-        "ref": "Speed of light c, Bolt",
-        "role": "Fundamental SI constants converting spectroscopic."
+        "bib_key": "Planck2018VI",
+        "ref": "Cosmological parameters",
+        "role": "The microwave-background results that enter every combination."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "Cosmology C4 Init-only rational LDL^T and DES-Y5/DESI a",
-        "role": "Defines LDL2Witness, four-compilation prior-reversal theorems, DES-Y5 zero-point ablation, and DESI DR3 pre-registration."
+        "ref": "DESI DR2 with four supernova lists",
+        "role": "Our own check on published fits."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Takes 2x2 (w_0, w_a) Gaussian covariance matrices, shift.",
+    "hypothesis_delta": "Replaces the full fit by its best point and error ellipse.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Avoids Mathlib4 entirely via ZeroAxiomKit.",
-      "physlib_physlean": "PhysLean covers FLRW/spacetime kinematics in.",
-      "coq_rocq": "Rocq libraries formalize general Sylvester/Cholesky.",
-      "isabelle_afp": "AFP includes LDL^T and Sylvester.",
-      "other_lean": "Unique Lean 4 observational-cosmology audit."
+      "mathlib4": "Mathlib supplies the general background, not fits of dark energy.",
+      "physlib_physlean": "No PhysLean formalization of fits of dark energy is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of fits of dark energy is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of fits of dark energy is recorded here.",
+      "other_lean": "No other Lean formalization of fits of dark energy is recorded here."
     }
   },
   "empirical": {
-    "tier": "E4",
+    "tier": "E3.5",
     "modality": "direct_experiment",
-    "observable": "Compressed rationalized 2x2 (w_0, w_a).",
+    "observable": "Fitted (w0, wa) and their errors for four combinations of galaxies, supernovae and the microwave background.",
     "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Gaussianized 2D dark-energy CPL equation-of-state.",
+      "validity_envelope": "Two-parameter dark energy, w = w0 + wa (1 - a), with nearly Gaussian errors.",
       "where_idealization_breaks": [
-        "Quadratic 2x2 Gaussian compression loses."
+        "The real error region is not exactly an ellipse, and this shortcut loses that shape."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,18 +78,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Audits 2x2 BAO, SNe, and CMB covariances using exact QPair LDL2Witness ellipsoids across four compilations.",
-    "paper_vs_kernel_trap": "Graded E3.5 via c4EmpiricalTierCode and c4ZeroBundledRawData because likelihood fitting stays off-kernel.",
-    "key_equation_ascii": "C^-1 = L * D * L^T (d_1 > 0, d_2 > 0) /\\ chi^2(w_)",
+    "physical_picture": "Is dark energy fading? In 2025 a map of millions of galaxies, combined with supernovae, hinted that it is. The strength of the hint depends on which supernova list you use. This redoes the last step of that cosmology sum exactly, for four lists.",
+    "paper_vs_kernel_trap": "Lean checks an ellipse and a distance, not the fit that produced them. The result also depends on the assumed starting range: for two of the four lists the preference changes sign when that range is widened. The file records this as `hasPriorSignReversal`.",
+    "key_equation_ascii": "chi^2 from (w0, wa) = (-1, 0):  Union3 13.3, Pantheon+ 8.4, Dovekie 11.0, DES-Y5 19.1",
     "glossary_anchors": [
       "cosmology-distance-bridge"
-    ]
+    ],
+    "try_it": "Turn chi^2 into odds with e^(-chi^2 / 2): 13.3 gives 0.0013 and 19.1 gives 0.00007. Then shift the nearby DES supernovae by 0.036 magnitudes: 19.1 drops to 4.5, and the hint is gone."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Exact (D_M/r_d, D_H/r_d) vector-to-covariance",
       "formal_binder": "(c4DesiDr2LyaDM1e4, c4DesiDr2LyaDH1e4) orderi",
-      "what_breaks_if_dropped": "In the kernel.",
+      "what_breaks_if_dropped": "With the two distances in the wrong order the comparison would be between different quantities.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Validation.RawData.CosmologyLDLCert.c4_desi_dr2_lya_aligned_and_transpose_rejected",
       "witness_module": "PhysProof.Validation.RawData.CosmologyLDLCert"
@@ -117,14 +119,21 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Validation.RawData.CosmologyLDLCert.c4_cosmology_ldlt_e35_certificate",
-    "informal_claim": "Verifies by rfl in zero-axiom rational arithmetic.",
+    "informal_claim": "For four combinations of data the exact distance from a cosmological constant is certified.",
     "key_tactic_idioms": [
       "cases",
       "exact"
     ],
-    "anti_goodhart_lesson": "Cosmological likelihood claims break under silent.",
+    "anti_goodhart_lesson": "Swapping two columns of the data can change a cosmology result without any warning, so the order is checked.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Execute the prospectively locked DESI DR3."
+  "open_next_step": "Run the test announced in advance on the next DESI data release.",
+  "history": "The accelerating universe was discovered with supernovae in 1998. The DESI survey reported hints of changing dark energy in 2024 and 2025.",
+  "further_reading": [
+    {
+      "citation": "DESI Collaboration 2025, DESI DR2 results II: measurements of baryon acoustic oscillations and cosmological constraints",
+      "id": "arxiv:2503.14738"
+    }
+  ]
 }

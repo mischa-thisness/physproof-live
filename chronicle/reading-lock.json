@@ -1,0 +1,3035 @@
+{
+ "schema": "physproof-reading-lock-v1",
+ "papers": {
+  "arxiv:0710.5666": {
+   "title": "The Entropy Photon-Number Inequality and its Consequences",
+   "authors": [
+    "Saikat Guha",
+    "Baris I. Erkmen",
+    "Jeffrey H. Shapiro"
+   ],
+   "year": 2007,
+   "container": "arXiv",
+   "retracted": false,
+   "provider": "arxiv_atom",
+   "checked": "2026-12-25"
+  },
+  "arxiv:0901.4709": {
+   "title": "Semidefinite programs for completely bounded norms",
+   "authors": [
+    "John Watrous"
+   ],
+   "year": 2009,
+   "container": "arXiv",
+   "retracted": false,
+   "provider": "arxiv_atom",
+   "checked": "2026-12-25"
+  },
+  "arxiv:1207.5726": {
+   "title": "Simpler semidefinite programs for completely bounded norms",
+   "authors": [
+    "John Watrous"
+   ],
+   "year": 2012,
+   "container": "arXiv",
+   "retracted": false,
+   "provider": "arxiv_atom",
+   "checked": "2026-12-25"
+  },
+  "arxiv:1312.6114": {
+   "title": "Auto-Encoding Variational Bayes",
+   "authors": [
+    "Diederik P Kingma",
+    "Max Welling"
+   ],
+   "year": 2013,
+   "container": "arXiv",
+   "retracted": false,
+   "provider": "arxiv_atom",
+   "checked": "2026-12-25"
+  },
+  "arxiv:1604.04340": {
+   "title": "A parallel repetition theorem for all entangled games",
+   "authors": [
+    "Henry Yuen"
+   ],
+   "year": 2016,
+   "container": "arXiv",
+   "retracted": false,
+   "provider": "arxiv_atom",
+   "checked": "2026-12-25"
+  },
+  "arxiv:1803.04585": {
+   "title": "Categorizing Variants of Goodhart's Law",
+   "authors": [
+    "David Manheim",
+    "Scott Garrabrant"
+   ],
+   "year": 2018,
+   "container": "arXiv",
+   "retracted": false,
+   "provider": "arxiv_atom",
+   "checked": "2026-12-25"
+  },
+  "arxiv:1807.03819": {
+   "title": "Universal Transformers",
+   "authors": [
+    "Mostafa Dehghani",
+    "Stephan Gouws",
+    "Oriol Vinyals",
+    "Jakob Uszkoreit",
+    "Łukasz Kaiser"
+   ],
+   "year": 2018,
+   "container": "arXiv",
+   "retracted": false,
+   "provider": "arxiv_atom",
+   "checked": "2026-12-25"
+  },
+  "arxiv:1811.00866": {
+   "title": "Efficient Neural Network Robustness Certification with General Activation Functions",
+   "authors": [
+    "Huan Zhang",
+    "Tsui-Wei Weng",
+    "Pin-Yu Chen",
+    "Cho-Jui Hsieh",
+    "Luca Daniel"
+   ],
+   "year": 2018,
+   "container": "arXiv",
+   "retracted": false,
+   "provider": "arxiv_atom",
+   "checked": "2026-12-25"
+  },
+  "arxiv:1901.03429": {
+   "title": "On the Turing Completeness of Modern Neural Network Architectures",
+   "authors": [
+    "Jorge Pérez",
+    "Javier Marinković",
+    "Pablo Barceló"
+   ],
+   "year": 2019,
+   "container": "arXiv",
+   "retracted": false,
+   "provider": "arxiv_atom",
+   "checked": "2026-12-25"
+  },
+  "arxiv:1903.11870": {
+   "title": "Gibbs and Boltzmann Entropy in Classical and Quantum Mechanics",
+   "authors": [
+    "Sheldon Goldstein",
+    "Joel L. Lebowitz",
+    "Roderich Tumulka",
+    "Nino Zanghi"
+   ],
+   "year": 2019,
+   "container": "arXiv",
+   "retracted": false,
+   "provider": "arxiv_atom",
+   "checked": "2026-12-25"
+  },
+  "arxiv:1912.06345": {
+   "title": "The Irrationality Measure of Pi is at most 7.103205334137...",
+   "authors": [
+    "Doron Zeilberger",
+    "Wadim Zudilin"
+   ],
+   "year": 2019,
+   "container": "arXiv",
+   "retracted": false,
+   "provider": "arxiv_atom",
+   "checked": "2026-12-25"
+  },
+  "arxiv:2001.04383": {
+   "title": "MIP*=RE",
+   "authors": [
+    "Zhengfeng Ji",
+    "Anand Natarajan",
+    "Thomas Vidick",
+    "John Wright",
+    "Henry Yuen"
+   ],
+   "year": 2020,
+   "container": "arXiv",
+   "retracted": false,
+   "provider": "arxiv_atom",
+   "checked": "2026-12-25"
+  },
+  "arxiv:2011.13824": {
+   "title": "Fast and Complete: Enabling Complete Neural Network Verification with Rapid and Massively Parallel Incomplete Verifiers",
+   "authors": [
+    "Kaidi Xu",
+    "Huan Zhang",
+    "Shiqi Wang",
+    "Yihan Wang",
+    "Suman Jana",
+    "Xue Lin",
+    "Cho-Jui Hsieh"
+   ],
+   "year": 2020,
+   "container": "arXiv",
+   "retracted": false,
+   "provider": "arxiv_atom",
+   "checked": "2026-12-25"
+  },
+  "arxiv:2103.06624": {
+   "title": "Beta-CROWN: Efficient Bound Propagation with Per-neuron Split Constraints for Complete and Incomplete Neural Network Robustness Verification",
+   "authors": [
+    "Shiqi Wang",
+    "Huan Zhang",
+    "Kaidi Xu",
+    "Xue Lin",
+    "Suman Jana",
+    "Cho-Jui Hsieh",
+    "J. Zico Kolter"
+   ],
+   "year": 2021,
+   "container": "arXiv",
+   "retracted": false,
+   "provider": "arxiv_atom",
+   "checked": "2026-12-25"
+  },
+  "arxiv:2105.05342": {
+   "title": "Privacy amplification and decoupling without smoothing",
+   "authors": [
+    "Frédéric Dupuis"
+   ],
+   "year": 2021,
+   "container": "arXiv",
+   "retracted": false,
+   "provider": "arxiv_atom",
+   "checked": "2026-12-25"
+  },
+  "arxiv:2109.14152": {
+   "title": "Lyapunov-stable neural-network control",
+   "authors": [
+    "Hongkai Dai",
+    "Benoit Landry",
+    "Lujie Yang",
+    "Marco Pavone",
+    "Russ Tedrake"
+   ],
+   "year": 2021,
+   "container": "arXiv",
+   "retracted": false,
+   "provider": "arxiv_atom",
+   "checked": "2026-12-25"
+  },
+  "arxiv:2209.13085": {
+   "title": "Defining and Characterizing Reward Hacking",
+   "authors": [
+    "Joar Skalse",
+    "Nikolaus H. R. Howe",
+    "Dmitrii Krasheninnikov",
+    "David Krueger"
+   ],
+   "year": 2022,
+   "container": "arXiv",
+   "retracted": false,
+   "provider": "arxiv_atom",
+   "checked": "2026-12-25"
+  },
+  "arxiv:2308.08708": {
+   "title": "Consciousness in Artificial Intelligence: Insights from the Science of Consciousness",
+   "authors": [
+    "Patrick Butlin",
+    "Robert Long",
+    "Eric Elmoznino",
+    "Yoshua Bengio",
+    "Jonathan Birch",
+    "Axel Constant",
+    "George Deane",
+    "Stephen M. Fleming"
+   ],
+   "year": 2023,
+   "container": "arXiv",
+   "retracted": false,
+   "provider": "arxiv_atom",
+   "checked": "2026-12-25"
+  },
+  "arxiv:2403.14064": {
+   "title": "Lean4Lean: Verifying a Typechecker for Lean, in Lean",
+   "authors": [
+    "Mario Carneiro"
+   ],
+   "year": 2024,
+   "container": "arXiv",
+   "retracted": false,
+   "provider": "arxiv_atom",
+   "checked": "2026-12-25"
+  },
+  "arxiv:2404.07956": {
+   "title": "Lyapunov-stable Neural Control for State and Output Feedback: A Novel Formulation",
+   "authors": [
+    "Lujie Yang",
+    "Hongkai Dai",
+    "Zhouxing Shi",
+    "Cho-Jui Hsieh",
+    "Russ Tedrake",
+    "Huan Zhang"
+   ],
+   "year": 2024,
+   "container": "arXiv",
+   "retracted": false,
+   "provider": "arxiv_atom",
+   "checked": "2026-12-25"
+  },
+  "arxiv:2503.14738": {
+   "title": "DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints",
+   "authors": [
+    " DESI Collaboration",
+    "M. Abdul-Karim",
+    "J. Aguilar",
+    "S. Ahlen",
+    "S. Alam",
+    "L. Allen",
+    "C. Allende Prieto",
+    "O. Alves"
+   ],
+   "year": 2025,
+   "container": "arXiv",
+   "retracted": false,
+   "provider": "arxiv_atom",
+   "checked": "2026-12-25"
+  },
+  "arxiv:2505.21476": {
+   "title": "The anomalous magnetic moment of the muon in the Standard Model: an update",
+   "authors": [
+    "R. Aliberti",
+    "T. Aoyama",
+    "E. Balzani",
+    "A. Bashir",
+    "G. Benton",
+    "J. Bijnens",
+    "V. Biloshytskyi",
+    "T. Blum"
+   ],
+   "year": 2025,
+   "container": "arXiv",
+   "retracted": false,
+   "provider": "arxiv_atom",
+   "checked": "2026-12-25"
+  },
+  "arxiv:2506.03069": {
+   "title": "Measurement of the Positive Muon Anomalous Magnetic Moment to 127 ppb",
+   "authors": [
+    "The Muon $g-2$ Collaboration",
+    " :",
+    "D. P. Aguillard",
+    "T. Albahri",
+    "D. Allspach",
+    "J. Annala",
+    "K. Badgley",
+    "S. Baeßler"
+   ],
+   "year": 2025,
+   "container": "arXiv",
+   "retracted": false,
+   "provider": "arxiv_atom",
+   "checked": "2026-12-25"
+  },
+  "arxiv:2509.22445": {
+   "title": "Bridging Kolmogorov Complexity and Deep Learning: Asymptotically Optimal Description Length Objectives for Transformers",
+   "authors": [
+    "Peter Shaw",
+    "James Cohan",
+    "Jacob Eisenstein",
+    "Kristina Toutanova"
+   ],
+   "year": 2025,
+   "container": "arXiv",
+   "retracted": false,
+   "provider": "arxiv_atom",
+   "checked": "2026-12-25"
+  },
+  "arxiv:2509.22908": {
+   "title": "A benchmark for vericoding: formally verified program synthesis",
+   "authors": [
+    "Sergiu Bursuc",
+    "Theodore Ehrenborg",
+    "Shaowei Lin",
+    "Lacramioara Astefanoaei",
+    "Ionel Emilian Chiosa",
+    "Jure Kukovec",
+    "Alok Singh",
+    "Oliver Butterley"
+   ],
+   "year": 2025,
+   "container": "arXiv",
+   "retracted": false,
+   "provider": "arxiv_atom",
+   "checked": "2026-12-25"
+  },
+  "arxiv:math-ph/0511034": {
+   "title": "Tomita-Takesaki Modular Theory",
+   "authors": [
+    "Stephen J. Summers"
+   ],
+   "year": 2005,
+   "container": "arXiv",
+   "retracted": false,
+   "provider": "arxiv_atom",
+   "checked": "2026-12-25"
+  },
+  "arxiv:quant-ph/0512258": {
+   "title": "Security of Quantum Key Distribution",
+   "authors": [
+    "Renato Renner"
+   ],
+   "year": 2005,
+   "container": "arXiv",
+   "retracted": false,
+   "provider": "arxiv_atom",
+   "checked": "2026-12-25"
+  },
+  "arxiv:quant-ph/9903046": {
+   "title": "Quantum Circuits: Fanout, Parity, and Counting",
+   "authors": [
+    "Cristopher Moore"
+   ],
+   "year": 1999,
+   "container": "arXiv",
+   "retracted": false,
+   "provider": "arxiv_atom",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1002/cpa.21437": {
+   "title": "Density Functional Theory and Optimal Transportation with Coulomb Cost",
+   "authors": [
+    "Cotar, Codina",
+    "Friesecke, Gero",
+    "Klüppelberg, Claudia"
+   ],
+   "year": 2012,
+   "container": "Communications on Pure and Applied Mathematics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1002/cpa.3160440402": {
+   "title": "Polar factorization and monotone rearrangement of vector‐valued functions",
+   "authors": [
+    "Brenier, Yann"
+   ],
+   "year": 1991,
+   "container": "Communications on Pure and Applied Mathematics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1006/jcss.1998.1616": {
+   "title": "BPHSPACE(S)⊆DSPACE(S3/2)",
+   "authors": [
+    "Saks, Michael",
+    "Zhou, Shiyu"
+   ],
+   "year": 1999,
+   "container": "Journal of Computer and System Sciences",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1007/978-1-4612-2572-0": {
+   "title": "Isomorphisms of Types: from λ-calculus to information retrieval and language design",
+   "authors": [
+    "Di Cosmo, Roberto"
+   ],
+   "year": 1995,
+   "container": "",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1007/bf00250732": {
+   "title": "Singularity formation in a collisionless plasma could occur only at high velocities",
+   "authors": [
+    "Glassey, Robert T.",
+    "Strauss, Walter A."
+   ],
+   "year": 1986,
+   "container": "Archive for Rational Mechanics and Analysis",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1007/bf01106729": {
+   "title": "Phase transitions in quantum spin systems with isotropic and nonisotropic interactions",
+   "authors": [
+    "Dyson, Freeman J.",
+    "Lieb, Elliott H.",
+    "Simon, Barry"
+   ],
+   "year": 1978,
+   "container": "Journal of Statistical Physics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1007/bf01231764": {
+   "title": "Random matrices, amalgamated free products and subfactors of the von Neumann algebra of a free group, of noninteger index",
+   "authors": [
+    "R�dulescu, Florin"
+   ],
+   "year": 1994,
+   "container": "Inventiones Mathematicae",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1007/bf01231766": {
+   "title": "Symplectic packings and algebraic geometry",
+   "authors": [
+    "McDuff, Dusa",
+    "Polterovich, Leonid"
+   ],
+   "year": 1994,
+   "container": "Inventiones Mathematicae",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1007/bf01275667": {
+   "title": "Edge-isoperimetric inequalities in the grid",
+   "authors": [
+    "Bollob�s, B�la",
+    "Leader, Imre"
+   ],
+   "year": 1991,
+   "container": "Combinatorica",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1007/bf01305237": {
+   "title": "Pseudorandom generators for space-bounded computation",
+   "authors": [
+    "Nisan, Noam"
+   ],
+   "year": 1992,
+   "container": "Combinatorica",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1007/bf01388806": {
+   "title": "Pseudo holomorphic curves in symplectic manifolds",
+   "authors": [
+    "Gromov, M."
+   ],
+   "year": 1985,
+   "container": "Inventiones Mathematicae",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1007/bf01418780": {
+   "title": "Undecidability and nonperiodicity for tilings of the plane",
+   "authors": [
+    "Robinson, Raphael M."
+   ],
+   "year": 1971,
+   "container": "Inventiones Mathematicae",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1007/bf01448415": {
+   "title": "Zur Theorie der analytischen Funktionen mehrerer unabh�ngiger Ver�nderlichen, insbesondere �ber die Darstellung derselben durch Reihen, welche nach Potenzen einer Ver�nderlichen fortschreiten",
+   "authors": [
+    "Hartogs, Fritz"
+   ],
+   "year": 1906,
+   "container": "Mathematische Annalen",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1007/bf01452844": {
+   "title": "Monotone Funktionen, Stieltjessche Integrale und harmonische Analyse",
+   "authors": [
+    "Bochner, S."
+   ],
+   "year": 1933,
+   "container": "Mathematische Annalen",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1007/bf01456804": {
+   "title": "Das asymptotische Verteilungsgesetz der Eigenwerte linearer partieller Differentialgleichungen (mit einer Anwendung auf die Theorie der Hohlraumstrahlung)",
+   "authors": [
+    "Weyl, Hermann"
+   ],
+   "year": 1912,
+   "container": "Mathematische Annalen",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1007/bf01608499": {
+   "title": "On the generators of quantum dynamical semigroups",
+   "authors": [
+    "Lindblad, G."
+   ],
+   "year": 1976,
+   "container": "Communications in Mathematical Physics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1007/bf01645779": {
+   "title": "The finite group velocity of quantum spin systems",
+   "authors": [
+    "Lieb, Elliott H.",
+    "Robinson, Derek W."
+   ],
+   "year": 1972,
+   "container": "Communications in Mathematical Physics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1007/bf01744431": {
+   "title": "Parity, circuits, and the polynomial-time hierarchy",
+   "authors": [
+    "Furst, Merrick",
+    "Saxe, James B.",
+    "Sipser, Michael"
+   ],
+   "year": 1984,
+   "container": "Mathematical Systems Theory",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1007/bf01940327": {
+   "title": "Phase transitions and reflection positivity. I. General theory and long range lattice models",
+   "authors": [
+    "Fröhlich, Jürg",
+    "Israel, Robert",
+    "Lieb, Elliot H.",
+    "Simon, Barry"
+   ],
+   "year": 1978,
+   "container": "Communications in Mathematical Physics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1007/bf02055793": {
+   "title": "Zur Quantenelektrodynamik ladungsfreier Felder",
+   "authors": [
+    "Jordan, P.",
+    "Pauli, W."
+   ],
+   "year": 1928,
+   "container": "Zeitschrift für Physik",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1007/bf02084158": {
+   "title": "The thermodynamics of computation—a review",
+   "authors": [
+    "Bennett, Charles H."
+   ],
+   "year": 1982,
+   "container": "International Journal of Theoretical Physics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1007/bf02392782": {
+   "title": "Sharp Lieb-Thirring inequalities in high dimensions",
+   "authors": [
+    "Laptev, Ari",
+    "Weidl, Timo"
+   ],
+   "year": 2000,
+   "container": "Acta Mathematica",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1007/bf02421317": {
+   "title": "Sur une classe d’équations fonctionnelles",
+   "authors": [
+    "Fredholm, Ivar"
+   ],
+   "year": 1903,
+   "container": "Acta Mathematica",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1007/bf02773866": {
+   "title": "Mixing of all orders and pairwise independent joinings of systems with singular spectrum",
+   "authors": [
+    "Host, Bernard"
+   ],
+   "year": 1991,
+   "container": "Israel Journal of Mathematics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1007/jhep10(2015)171": {
+   "title": "On scale and conformal invariance in four dimensions",
+   "authors": [
+    "Dymarsky, Anatoly",
+    "Komargodski, Zohar",
+    "Schwimmer, Adam",
+    "Theisen, Stefan"
+   ],
+   "year": 2015,
+   "container": "Journal of High Energy Physics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1007/s00023-019-00774-7": {
+   "title": "When Do Composed Maps Become Entanglement Breaking?",
+   "authors": [
+    "Christandl, Matthias",
+    "Müller-Hermes, Alexander",
+    "Wolf, Michael M."
+   ],
+   "year": 2019,
+   "container": "Annales Henri Poincaré",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1007/s000290050042": {
+   "title": "Trace formula in noncommutative geometry and the zeros of the Riemann zeta function",
+   "authors": [
+    "Connes, A."
+   ],
+   "year": 1999,
+   "container": "Selecta Mathematica",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1007/s00037-008-0250-4": {
+   "title": "Perfect Parallel Repetition Theorem for Quantum Xor Proof Systems",
+   "authors": [
+    "Cleve, Richard",
+    "Slofstra, William",
+    "Unger, Falk",
+    "Upadhyay, Sarvagya"
+   ],
+   "year": 2008,
+   "container": "computational complexity",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1007/s00205-015-0899-1": {
+   "title": "Strichartz Estimates and Moment Bounds for the Relativistic Vlasov–Maxwell System",
+   "authors": [
+    "Luk, Jonathan",
+    "Strain, Robert M."
+   ],
+   "year": 2015,
+   "container": "Archive for Rational Mechanics and Analysis",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1007/s002080010018": {
+   "title": "A Rigorous ODE Solver and Smale’s 14th Problem",
+   "authors": [
+    "Tucker, Warwick"
+   ],
+   "year": 2002,
+   "container": "Foundations of Computational Mathematics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1007/s00220-010-1006-y": {
+   "title": "There is No “Theory of Everything” Inside E8",
+   "authors": [
+    "Distler, Jacques",
+    "Garibaldi, Skip"
+   ],
+   "year": 2010,
+   "container": "Communications in Mathematical Physics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1007/s00220-011-1365-z": {
+   "title": "On Stochastic Sea of the Standard Map",
+   "authors": [
+    "Gorodetski, Anton"
+   ],
+   "year": 2011,
+   "container": "Communications in Mathematical Physics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1007/s00220-015-2402-0": {
+   "title": "Validity of the Spin-Wave Approximation for the Free Energy of the Heisenberg Ferromagnet",
+   "authors": [
+    "Correggi, Michele",
+    "Giuliani, Alessandro",
+    "Seiringer, Robert"
+   ],
+   "year": 2015,
+   "container": "Communications in Mathematical Physics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1007/s00222-002-0281-4": {
+   "title": "Large deviation bounds for matrix Brownian motion",
+   "authors": [
+    "Biane, P.",
+    "Capitaine, M.",
+    "Guionnet, A."
+   ],
+   "year": 2003,
+   "container": "Inventiones Mathematicae",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1007/s10701-009-9347-0": {
+   "title": "Einstein, Incompleteness, and the Epistemic View of Quantum States",
+   "authors": [
+    "Harrigan, Nicholas",
+    "Spekkens, Robert W."
+   ],
+   "year": 2010,
+   "container": "Foundations of Physics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1007/s10955-012-0478-x": {
+   "title": "Refined Second Law of Thermodynamics for Fast Random Processes",
+   "authors": [
+    "Aurell, Erik",
+    "Gawȩdzki, Krzysztof",
+    "Mejía-Monasterio, Carlos",
+    "Mohayaee, Roya",
+    "Muratore-Ginanneschi, Paolo"
+   ],
+   "year": 2012,
+   "container": "Journal of Statistical Physics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1016/0001-8708(73)90011-x": {
+   "title": "Convex trace functions and the Wigner-Yanase-Dyson conjecture",
+   "authors": [
+    "Lieb, Elliott H"
+   ],
+   "year": 1973,
+   "container": "Advances in Mathematics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1016/0001-8708(77)90108-6": {
+   "title": "The Thomas-Fermi theory of atoms, molecules and solids",
+   "authors": [
+    "Lieb, Elliott H",
+    "Simon, Barry"
+   ],
+   "year": 1977,
+   "container": "Advances in Mathematics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1016/0003-4916(57)90032-5": {
+   "title": "Proof of the TCP theorem",
+   "authors": [
+    "Lüders, Gerhart"
+   ],
+   "year": 1957,
+   "container": "Annals of Physics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1016/0003-4916(75)90211-0": {
+   "title": "Unified interactions of leptons and hadrons",
+   "authors": [
+    "Fritzsch, Harald",
+    "Minkowski, Peter"
+   ],
+   "year": 1975,
+   "container": "Annals of Physics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1016/0004-3702(95)00045-3": {
+   "title": "Generating hard satisfiability problems",
+   "authors": [
+    "Selman, Bart",
+    "Mitchell, David G.",
+    "Levesque, Hector J."
+   ],
+   "year": 1996,
+   "container": "Artificial Intelligence",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1016/0005-1098(78)90005-5": {
+   "title": "Modeling by shortest data description",
+   "authors": [
+    "Rissanen, J."
+   ],
+   "year": 1978,
+   "container": "Automatica",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1016/0022-0000(79)90044-8": {
+   "title": "Universal classes of hash functions",
+   "authors": [
+    "Carter, J.Lawrence",
+    "Wegman, Mark N."
+   ],
+   "year": 1979,
+   "container": "Journal of Computer and System Sciences",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1016/0022-0000(81)90033-7": {
+   "title": "New hash functions and their use in authentication and set equality",
+   "authors": [
+    "Wegman, Mark N.",
+    "Carter, J.Lawrence"
+   ],
+   "year": 1981,
+   "container": "Journal of Computer and System Sciences",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1016/0024-3795(75)90075-0": {
+   "title": "Completely positive linear maps on complex matrices",
+   "authors": [
+    "Choi, Man-Duen"
+   ],
+   "year": 1975,
+   "container": "Linear Algebra and its Applications",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1016/0034-4877(72)90011-0": {
+   "title": "Linear transformations which preserve trace and positive semidefiniteness of operators",
+   "authors": [
+    "Jamiołkowski, A."
+   ],
+   "year": 1972,
+   "container": "Reports on Mathematical Physics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1016/0166-218x(83)90017-3": {
+   "title": "Probabilistic analysis of the Davis Putnam procedure for solving the satisfiability problem",
+   "authors": [
+    "Franco, John",
+    "Paull, Marvin"
+   ],
+   "year": 1983,
+   "container": "Discrete Applied Mathematics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1016/0370-1573(79)90023-1": {
+   "title": "A universal instability of many-dimensional oscillator systems",
+   "authors": [
+    "Chirikov, Boris V"
+   ],
+   "year": 1979,
+   "container": "Physics Reports",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1016/0370-2693(82)90728-6": {
+   "title": "An SU(2) anomaly",
+   "authors": [
+    "Witten, Edward"
+   ],
+   "year": 1982,
+   "container": "Physics Letters B",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1016/0375-9601(88)90773-6": {
+   "title": "Lie-Poisson Hamilton-Jacobi theory and Lie-Poisson integrators",
+   "authors": [
+    "Zhong, Ge",
+    "Marsden, Jerrold E."
+   ],
+   "year": 1988,
+   "container": "Physics Letters A",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1016/0375-9601(90)90172-k": {
+   "title": "Incompatible results of quantum measurements",
+   "authors": [
+    "Peres, Asher"
+   ],
+   "year": 1990,
+   "container": "Physics Letters A",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1016/j.jfa.2006.10.013": {
+   "title": "Numerical range and functional calculus in Hilbert space",
+   "authors": [
+    "Crouzeix, Michel"
+   ],
+   "year": 2007,
+   "container": "Journal of Functional Analysis",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1016/j.physletb.2005.07.010": {
+   "title": "Scale and conformal invariance in field theory: a physical counterexample",
+   "authors": [
+    "Riva, V.",
+    "Cardy, J."
+   ],
+   "year": 2005,
+   "container": "Physics Letters B",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1016/j.physrep.2012.07.003": {
+   "title": "The Gribov problem and QCD dynamics",
+   "authors": [
+    "Vandersickel, N.",
+    "Zwanziger, Daniel"
+   ],
+   "year": 2012,
+   "container": "Physics Reports",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1016/j.ppnp.2019.02.003": {
+   "title": "Brout–Englert–Higgs physics: From foundations to phenomenology",
+   "authors": [
+    "Maas, Axel"
+   ],
+   "year": 2019,
+   "container": "Progress in Particle and Nuclear Physics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1016/s0019-9958(66)80018-9": {
+   "title": "The definition of random sequences",
+   "authors": [
+    "Martin-Löf, Per"
+   ],
+   "year": 1966,
+   "container": "Information and Control",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1016/s0294-1449(16)30180-9": {
+   "title": "Plenty of elliptic islands for the standard family of area preserving maps",
+   "authors": [
+    "Duarte, Pedro"
+   ],
+   "year": 1994,
+   "container": "Annales de l'Institut Henri Poincaré C, Analyse non linéaire",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1016/s0377-0427(00)00413-1": {
+   "title": "Eigenvalue computation in the 20th century",
+   "authors": [
+    "Golub, Gene H.",
+    "van der Vorst, Henk A."
+   ],
+   "year": 2000,
+   "container": "Journal of Computational and Applied Mathematics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1016/s0550-3213(03)00571-6": {
+   "title": "Exceptional confinement in G(2) gauge theory",
+   "authors": [
+    "Holland, K.",
+    "Minkowski, P.",
+    "Pepe, M.",
+    "Wiese, U.-J."
+   ],
+   "year": 2003,
+   "container": "Nuclear Physics B",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1016/s0893-6080(05)80131-5": {
+   "title": "Multilayer feedforward networks with a nonpolynomial activation function can approximate any function",
+   "authors": [
+    "Leshno, Moshe",
+    "Lin, Vladimir Ya.",
+    "Pinkus, Allan",
+    "Schocken, Shimon"
+   ],
+   "year": 1993,
+   "container": "Neural Networks",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1016/s1385-7258(53)50005-8": {
+   "title": "On the Approximation of π",
+   "authors": [
+    "Mahler, K."
+   ],
+   "year": 1953,
+   "container": "Indagationes Mathematicae (Proceedings)",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1017/s0017089500007047": {
+   "title": "Minimal theta functions",
+   "authors": [
+    "Montgomery, Hugh L."
+   ],
+   "year": 1988,
+   "container": "Glasgow Mathematical Journal",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1017/s014338570000242x": {
+   "title": "Twofold mixing implies threefold mixing for rank one transformations",
+   "authors": [
+    "Kalikow, Steven Arthur"
+   ],
+   "year": 1984,
+   "container": "Ergodic Theory and Dynamical Systems",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1017/s0962492902000144": {
+   "title": "Geometric numerical integration illustrated by the Störmer–Verlet method",
+   "authors": [
+    "Hairer, Ernst",
+    "Lubich, Christian",
+    "Wanner, Gerhard"
+   ],
+   "year": 2003,
+   "container": "Acta Numerica",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1023/a:1004591218510": {
+   "title": "Liquid–Vapor Phase Transitions for Systems with Finite-Range Interactions",
+   "authors": [
+    "Lebowitz, J. L.",
+    "Mazel, A.",
+    "Presutti, E."
+   ],
+   "year": 1999,
+   "container": "Journal of Statistical Physics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1038/168356a0": {
+   "title": "Observation of a Line in the Galactic Radio Spectrum: Radiation from Galactic Hydrogen at 1,420 Mc./sec.",
+   "authors": [
+    "Ewen, H. I.",
+    "Purcell, E. M."
+   ],
+   "year": 1951,
+   "container": "Nature",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1038/nature01997": {
+   "title": "A test of general relativity using radio links with the Cassini spacecraft",
+   "authors": [
+    "Bertotti, B.",
+    "Iess, L.",
+    "Tortora, P."
+   ],
+   "year": 2003,
+   "container": "Nature",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1038/nature10748": {
+   "title": "Light-cone-like spreading of correlations in a quantum many-body system",
+   "authors": [
+    "Cheneau, Marc",
+    "Barmettler, Peter",
+    "Poletti, Dario",
+    "Endres, Manuel",
+    "Schauß, Peter",
+    "Fukuhara, Takeshi",
+    "Gross, Christian",
+    "Bloch, Immanuel"
+   ],
+   "year": 2012,
+   "container": "Nature",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1038/nature10872": {
+   "title": "Experimental verification of Landauer’s principle linking information and thermodynamics",
+   "authors": [
+    "Bérut, Antoine",
+    "Arakelyan, Artak",
+    "Petrosyan, Artyom",
+    "Ciliberto, Sergio",
+    "Dillenschneider, Raoul",
+    "Lutz, Eric"
+   ],
+   "year": 2012,
+   "container": "Nature",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1038/nature13460": {
+   "title": "Contextuality supplies the ‘magic’ for quantum computation",
+   "authors": [
+    "Howard, Mark",
+    "Wallman, Joel",
+    "Veitch, Victor",
+    "Emerson, Joseph"
+   ],
+   "year": 2014,
+   "container": "Nature",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1038/nature16059": {
+   "title": "Undecidability of the spectral gap",
+   "authors": [
+    "Cubitt, Toby S.",
+    "Perez-Garcia, David",
+    "Wolf, Michael M."
+   ],
+   "year": 2015,
+   "container": "Nature",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1038/nphys1224": {
+   "title": "Superadditivity of communication capacity using entangled inputs",
+   "authors": [
+    "Hastings, M. B."
+   ],
+   "year": 2009,
+   "container": "Nature Physics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1038/s41586-018-0017-2": {
+   "title": "Characterization of the 1S–2S transition in antihydrogen",
+   "authors": [
+    "Ahmadi, M.",
+    "Alves, B. X. R.",
+    "Baker, C. J.",
+    "Bertsche, W.",
+    "Capra, A.",
+    "Carruth, C.",
+    "Cesar, C. L.",
+    "Charlton, M."
+   ],
+   "year": 2018,
+   "container": "Nature",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1038/s41586-021-04203-w": {
+   "title": "A 16-parts-per-trillion measurement of the antiproton-to-proton charge–mass ratio",
+   "authors": [
+    "Borchert, M. J.",
+    "Devlin, J. A.",
+    "Erlewein, S. R.",
+    "Fleck, M.",
+    "Harrington, J. A.",
+    "Higuchi, T.",
+    "Latacz, B. M.",
+    "Voelksen, F."
+   ],
+   "year": 2022,
+   "container": "Nature",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1063/1.2393152": {
+   "title": "Hudson’s theorem for finite-dimensional quantum systems",
+   "authors": [
+    "Gross, D."
+   ],
+   "year": 2006,
+   "container": "Journal of Mathematical Physics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1063/1.4838835": {
+   "title": "Monotonicity of a relative Rényi entropy",
+   "authors": [
+    "Frank, Rupert L.",
+    "Lieb, Elliott H."
+   ],
+   "year": 2013,
+   "container": "Journal of Mathematical Physics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1063/1.4838856": {
+   "title": "On quantum Rényi entropies: A new generalization and some properties",
+   "authors": [
+    "Müller-Lennert, Martin",
+    "Dupuis, Frédéric",
+    "Szehr, Oleg",
+    "Fehr, Serge",
+    "Tomamichel, Marco"
+   ],
+   "year": 2013,
+   "container": "Journal of Mathematical Physics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1063/1.522605": {
+   "title": "On the duality condition for a Hermitian scalar field",
+   "authors": [
+    "Bisognano, Joseph J.",
+    "Wichmann, Eyvind H."
+   ],
+   "year": 1975,
+   "container": "Journal of Mathematical Physics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1063/1.522979": {
+   "title": "Completely positive dynamical semigroups of N -level systems",
+   "authors": [
+    "Gorini, Vittorio",
+    "Kossakowski, Andrzej",
+    "Sudarshan, E. C. G."
+   ],
+   "year": 1976,
+   "container": "Journal of Mathematical Physics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1063/1.523436": {
+   "title": "The class of continuous timelike curves determines the topology of spacetime",
+   "authors": [
+    "Malament, David B."
+   ],
+   "year": 1977,
+   "container": "Journal of Mathematical Physics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1070/rm1997v052n06abeh002155": {
+   "title": "Quantum computations: algorithms and error correction",
+   "authors": [
+    "Kitaev, A Yu"
+   ],
+   "year": 1997,
+   "container": "Russian Mathematical Surveys",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1073/pnas.2026818118": {
+   "title": "Constructing Turing complete Euler flows in dimension 3",
+   "authors": [
+    "Cardona, Robert",
+    "Miranda, Eva",
+    "Peralta-Salas, Daniel",
+    "Presas, Francisco"
+   ],
+   "year": 2021,
+   "container": "Proceedings of the National Academy of Sciences",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1080/00029890.1973.11993265": {
+   "title": "Hilbert's Tenth Problem is Unsolvable",
+   "authors": [
+    "Davis, Martin"
+   ],
+   "year": 1973,
+   "container": "The American Mathematical Monthly",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1080/00029890.1993.11990415": {
+   "title": "Pascal's Matrices",
+   "authors": [
+    "Call, Gregory S.",
+    "Velleman, Daniel J."
+   ],
+   "year": 1993,
+   "container": "The American Mathematical Monthly",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1080/00411457108231446": {
+   "title": "Invariant variation problems",
+   "authors": [
+    "Noether, Emmy"
+   ],
+   "year": 1971,
+   "container": "Transport Theory and Statistical Physics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1086/115978": {
+   "title": "Symplectic maps for the n-body problem",
+   "authors": [
+    "Wisdom, Jack",
+    "Holman, Matthew"
+   ],
+   "year": 1991,
+   "container": "The Astronomical Journal",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1088/0022-3719/6/7/010": {
+   "title": "Ordering, metastability and phase transitions in two-dimensional systems",
+   "authors": [
+    "Kosterlitz, J M",
+    "Thouless, D J"
+   ],
+   "year": 1973,
+   "container": "Journal of Physics C: Solid State Physics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1088/0264-9381/11/12/007": {
+   "title": "Von Neumann algebra automorphisms and time-thermodynamics relation in generally covariant quantum theories",
+   "authors": [
+    "Connes, A",
+    "Rovelli, C"
+   ],
+   "year": 1994,
+   "container": "Classical and Quantum Gravity",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1088/1126-6708/2002/10/011": {
+   "title": "Disturbing Implications of a Cosmological Constant",
+   "authors": [
+    "Dyson, Lisa",
+    "Kleban, Matthew",
+    "Susskind, Leonard"
+   ],
+   "year": 2002,
+   "container": "Journal of High Energy Physics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1088/1367-2630/13/11/113036": {
+   "title": "The sheaf-theoretic structure of non-locality and contextuality",
+   "authors": [
+    "Abramsky, Samson",
+    "Brandenburger, Adam"
+   ],
+   "year": 2011,
+   "container": "New Journal of Physics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1090/bull/1540": {
+   "title": "𝐸₈, the most exceptional group",
+   "authors": [
+    "Garibaldi, Skip"
+   ],
+   "year": 2016,
+   "container": "Bulletin of the American Mathematical Society",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1090/jams/838": {
+   "title": "Finite time blowup for an averaged three-dimensional Navier-Stokes equation",
+   "authors": [
+    "Tao, Terence"
+   ],
+   "year": 2015,
+   "container": "Journal of the American Mathematical Society",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1090/memo/1213": {
+   "title": "From Vertex Operator Algebras to Conformal Nets and Back",
+   "authors": [
+    "Carpi, Sebastiano",
+    "Kawahigashi, Yasuyuki",
+    "Longo, Roberto",
+    "Weiner, Mihály"
+   ],
+   "year": 2018,
+   "container": "Memoirs of the American Mathematical Society",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1090/s0002-9939-06-08551-0": {
+   "title": "A strong hot spot theorem",
+   "authors": [
+    "Bailey, David",
+    "Misiurewicz, Michał"
+   ],
+   "year": 2006,
+   "container": "Proceedings of the American Mathematical Society",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1090/s0002-9947-1953-0053784-4": {
+   "title": "The mathematics of second quantization",
+   "authors": [
+    "Cook, J. M."
+   ],
+   "year": 1953,
+   "container": "Transactions of the American Mathematical Society",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1090/s0002-9947-2014-05977-1": {
+   "title": "G₂ and the rolling ball",
+   "authors": [
+    "Baez, John",
+    "Huerta, John"
+   ],
+   "year": 2014,
+   "container": "Transactions of the American Mathematical Society",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1090/s0025-5718-1968-0226829-0": {
+   "title": "Sylvester’s identity and multistep integer-preserving Gaussian elimination",
+   "authors": [
+    "Bareiss, Erwin H."
+   ],
+   "year": 1968,
+   "container": "Mathematics of Computation",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1090/s0273-0979-01-00934-x": {
+   "title": "The octonions",
+   "authors": [
+    "Baez, John"
+   ],
+   "year": 2001,
+   "container": "Bulletin of the American Mathematical Society",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1090/s0273-0979-10-01294-2": {
+   "title": "The algebra of grand unified theories",
+   "authors": [
+    "Baez, John",
+    "Huerta, John"
+   ],
+   "year": 2010,
+   "container": "Bulletin of the American Mathematical Society",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1090/s0894-0347-06-00546-7": {
+   "title": "Universally optimal distribution of points on spheres",
+   "authors": [
+    "Cohn, Henry",
+    "Kumar, Abhinav"
+   ],
+   "year": 2006,
+   "container": "Journal of the American Mathematical Society",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1090/s0894-0347-99-00305-7": {
+   "title": "Sharp thresholds of graph properties, and the $k$-sat problem",
+   "authors": [
+    "Friedgut, Ehud",
+    "Jean Bourgain, appendix by"
+   ],
+   "year": 1999,
+   "container": "Journal of the American Mathematical Society",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1093/bjps/xiv.53.1": {
+   "title": "PROOFS AND REFUTATIONS (I)",
+   "authors": [
+    "LAKATOS, I."
+   ],
+   "year": 1963,
+   "container": "The British Journal for the Philosophy of Science",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1093/jrsssb/qkae011": {
+   "title": "Safe testing",
+   "authors": [
+    "Grünwald, Peter",
+    "de Heide, Rianne",
+    "Koolen, Wouter"
+   ],
+   "year": 2024,
+   "container": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1093/mnras/131.3.463": {
+   "title": "The Escape of Photons from Gravitationally Intense Stars",
+   "authors": [
+    "Synge, J. L."
+   ],
+   "year": 1966,
+   "container": "Monthly Notices of the Royal Astronomical Society",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrev.106.620": {
+   "title": "Information Theory and Statistical Mechanics",
+   "authors": [
+    "Jaynes, E. T."
+   ],
+   "year": 1957,
+   "container": "Physical Review",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrev.107.337": {
+   "title": "Quantum Recurrence Theorem",
+   "authors": [
+    "Bocchieri, P.",
+    "Loinger, A."
+   ],
+   "year": 1957,
+   "container": "Physical Review",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrev.159.98": {
+   "title": "Computer \"Experiments\" on Classical Fluids. I. Thermodynamical Properties of Lennard-Jones Molecules",
+   "authors": [
+    "Verlet, Loup"
+   ],
+   "year": 1967,
+   "container": "Physical Review",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrev.177.2426": {
+   "title": "Axial-Vector Vertex in Spinor Electrodynamics",
+   "authors": [
+    "Adler, Stephen L."
+   ],
+   "year": 1969,
+   "container": "Physical Review",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrev.47.777": {
+   "title": "Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?",
+   "authors": [
+    "Einstein, A.",
+    "Podolsky, B.",
+    "Rosen, N."
+   ],
+   "year": 1935,
+   "container": "Physical Review",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physreva.102.012401": {
+   "title": "Information-theoretic aspects of the generalized amplitude-damping channel",
+   "authors": [
+    "Khatri, Sumeet",
+    "Sharma, Kunal",
+    "Wilde, Mark M."
+   ],
+   "year": 2020,
+   "container": "Physical Review A",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physreva.52.3457": {
+   "title": "Elementary gates for quantum computation",
+   "authors": [
+    "Barenco, Adriano",
+    "Bennett, Charles H.",
+    "Cleve, Richard",
+    "DiVincenzo, David P.",
+    "Margolus, Norman",
+    "Shor, Peter",
+    "Sleator, Tycho",
+    "Smolin, John A."
+   ],
+   "year": 1995,
+   "container": "Physical Review A",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physreva.71.022316": {
+   "title": "Universal quantum computation with ideal Clifford gates and noisy ancillas",
+   "authors": [
+    "Bravyi, Sergey",
+    "Kitaev, Alexei"
+   ],
+   "year": 2005,
+   "container": "Physical Review A",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physreva.76.052319": {
+   "title": "Upper bounds on entangling rates of bipartite Hamiltonians",
+   "authors": [
+    "Bravyi, Sergey"
+   ],
+   "year": 2007,
+   "container": "Physical Review A",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physreva.85.062502": {
+   "title": "Optimal-transport formulation of electronic density-functional theory",
+   "authors": [
+    "Buttazzo, Giuseppe",
+    "De Pascale, Luigi",
+    "Gori-Giorgi, Paola"
+   ],
+   "year": 2012,
+   "container": "Physical Review A",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physreva.99.012337": {
+   "title": "Positive-partial-transpose square conjecture for n=3",
+   "authors": [
+    "Chen, Lin",
+    "Yang, Yu",
+    "Tang, Wai-Shing"
+   ],
+   "year": 2019,
+   "container": "Physical Review A",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevd.10.2445": {
+   "title": "Confinement of quarks",
+   "authors": [
+    "Wilson, Kenneth G."
+   ],
+   "year": 1974,
+   "container": "Physical Review D",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevd.12.3845": {
+   "title": "Concept of nonintegrable phase factors and global formulation of gauge fields",
+   "authors": [
+    "Wu, Tai Tsun",
+    "Yang, Chen Ning"
+   ],
+   "year": 1975,
+   "container": "Physical Review D",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevd.12.3978": {
+   "title": "Impossibility of spontaneously breaking local symmetries",
+   "authors": [
+    "Elitzur, S."
+   ],
+   "year": 1975,
+   "container": "Physical Review D",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevd.14.870": {
+   "title": "Notes on black-hole evaporation",
+   "authors": [
+    "Unruh, W. G."
+   ],
+   "year": 1976,
+   "container": "Physical Review D",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevd.21.2308": {
+   "title": "Monte Carlo study of quantized SU(2) gauge theory",
+   "authors": [
+    "Creutz, Michael"
+   ],
+   "year": 1980,
+   "container": "Physical Review D",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevd.41.1796": {
+   "title": "Internal structure of black holes",
+   "authors": [
+    "Poisson, Eric",
+    "Israel, Werner"
+   ],
+   "year": 1990,
+   "container": "Physical Review D",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevd.43.r22": {
+   "title": "New-Z′phenomenology",
+   "authors": [
+    "He, X. -G.",
+    "Joshi, G. C.",
+    "Lew, H.",
+    "Volkas, R. R."
+   ],
+   "year": 1991,
+   "container": "Physical Review D",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevd.82.063520": {
+   "title": "Boltzmann brains and the scale-factor cutoff measure of the multiverse",
+   "authors": [
+    "De Simone, Andrea",
+    "Guth, Alan H.",
+    "Linde, Andrei",
+    "Noorbala, Mahdiyar",
+    "Salem, Michael P.",
+    "Vilenkin, Alexander"
+   ],
+   "year": 2010,
+   "container": "Physical Review D",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevlett.100.221803": {
+   "title": "Precision Measurement of Neutrino Oscillation Parameters with KamLAND",
+   "authors": [
+    "Abe, S.",
+    "Ebihara, T.",
+    "Enomoto, S.",
+    "Furuno, K.",
+    "Gando, Y.",
+    "Ichimura, K.",
+    "Ikeda, H.",
+    "Inoue, K."
+   ],
+   "year": 2008,
+   "container": "Physical Review Letters",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevlett.108.171803": {
+   "title": "Observation of Electron-Antineutrino Disappearance at Daya Bay",
+   "authors": [
+    "An, F. P.",
+    "Bai, J. Z.",
+    "Balantekin, A. B.",
+    "Band, H. R.",
+    "Beavis, D.",
+    "Beriguete, W.",
+    "Bishai, M.",
+    "Blyth, S."
+   ],
+   "year": 2012,
+   "container": "Physical Review Letters",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevlett.11.237": {
+   "title": "Gravitational Field of a Spinning Mass as an Example of Algebraically Special Metrics",
+   "authors": [
+    "Kerr, Roy P."
+   ],
+   "year": 1963,
+   "container": "Physical Review Letters",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevlett.112.061802": {
+   "title": "Observation of Electron Neutrino Appearance in a Muon Neutrino Beam",
+   "authors": [
+    "Abe, K.",
+    "Adam, J.",
+    "Aihara, H.",
+    "Akiri, T.",
+    "Andreopoulos, C.",
+    "Aoki, S.",
+    "Ariga, A.",
+    "Ariga, T."
+   ],
+   "year": 2014,
+   "container": "Physical Review Letters",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevlett.118.090501": {
+   "title": "Application of a Resource Theory for Magic States to Fault-Tolerant Quantum Computing",
+   "authors": [
+    "Howard, Mark",
+    "Campbell, Earl"
+   ],
+   "year": 2017,
+   "container": "Physical Review Letters",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevlett.118.160503": {
+   "title": "Gaussian States Minimize the Output Entropy of One-Mode Quantum Gaussian Channels",
+   "authors": [
+    "De Palma, Giacomo",
+    "Trevisan, Dario",
+    "Giovannetti, Vittorio"
+   ],
+   "year": 2017,
+   "container": "Physical Review Letters",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevlett.123.140402": {
+   "title": "Revealing the Emergence of Classicality Using Nitrogen-Vacancy Centers",
+   "authors": [
+    "Unden, T. K.",
+    "Louzon, D.",
+    "Zwolak, M.",
+    "Zurek, W. H.",
+    "Jelezko, F."
+   ],
+   "year": 2019,
+   "container": "Physical Review Letters",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevlett.127.011103": {
+   "title": "Testing the Black-Hole Area Law with GW150914",
+   "authors": [
+    "Isi, Maximiliano",
+    "Farr, Will M.",
+    "Giesler, Matthew",
+    "Scheel, Mark A.",
+    "Teukolsky, Saul A."
+   ],
+   "year": 2021,
+   "container": "Physical Review Letters",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevlett.17.1133": {
+   "title": "Absence of Ferromagnetism or Antiferromagnetism in One- or Two-Dimensional Isotropic Heisenberg Models",
+   "authors": [
+    "Mermin, N. D.",
+    "Wagner, H."
+   ],
+   "year": 1966,
+   "container": "Physical Review Letters",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevlett.27.1040": {
+   "title": "Existence of a Phase Transition in a Continuous Classical System",
+   "authors": [
+    "Ruelle, David"
+   ],
+   "year": 1971,
+   "container": "Physical Review Letters",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevlett.30.1343": {
+   "title": "Ultraviolet Behavior of Non-Abelian Gauge Theories",
+   "authors": [
+    "Gross, David J.",
+    "Wilczek, Frank"
+   ],
+   "year": 1973,
+   "container": "Physical Review Letters",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevlett.30.1346": {
+   "title": "Reliable Perturbative Results for Strong Interactions?",
+   "authors": [
+    "Politzer, H. David"
+   ],
+   "year": 1973,
+   "container": "Physical Review Letters",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevlett.35.1792": {
+   "title": "Solvable Model of a Spin-Glass",
+   "authors": [
+    "Sherrington, David",
+    "Kirkpatrick, Scott"
+   ],
+   "year": 1975,
+   "container": "Physical Review Letters",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevlett.35.687": {
+   "title": "Bound for the Kinetic Energy of Fermions Which Proves the Stability of Matter",
+   "authors": [
+    "Lieb, Elliott H.",
+    "Thirring, Walter E."
+   ],
+   "year": 1975,
+   "container": "Physical Review Letters",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevlett.43.1754": {
+   "title": "Infinite Number of Order Parameters for Spin-Glasses",
+   "authors": [
+    "Parisi, G."
+   ],
+   "year": 1979,
+   "container": "Physical Review Letters",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevlett.48.1086": {
+   "title": "Fluctuation Properties of Nuclear Energy Levels: Do Theory and Experiment Agree?",
+   "authors": [
+    "Haq, R. U.",
+    "Pandey, A.",
+    "Bohigas, O."
+   ],
+   "year": 1982,
+   "container": "Physical Review Letters",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevlett.48.1559": {
+   "title": "Two-Dimensional Magnetotransport in the Extreme Quantum Limit",
+   "authors": [
+    "Tsui, D. C.",
+    "Stormer, H. L.",
+    "Gossard, A. C."
+   ],
+   "year": 1982,
+   "container": "Physical Review Letters",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevlett.50.1395": {
+   "title": "Anomalous Quantum Hall Effect: An Incompressible Quantum Fluid with Fractionally Charged Excitations",
+   "authors": [
+    "Laughlin, R. B."
+   ],
+   "year": 1983,
+   "container": "Physical Review Letters",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevlett.51.605": {
+   "title": "Fractional Quantization of the Hall Effect: A Hierarchy of Incompressible Quantum Fluid States",
+   "authors": [
+    "Haldane, F. D. M."
+   ],
+   "year": 1983,
+   "container": "Physical Review Letters",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevlett.52.1": {
+   "title": "Characterization of Chaotic Quantum Spectra and Universality of Level Fluctuation Laws",
+   "authors": [
+    "Bohigas, O.",
+    "Giannoni, M. J.",
+    "Schmit, C."
+   ],
+   "year": 1984,
+   "container": "Physical Review Letters",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevlett.59.521": {
+   "title": "Space-time as a causal set",
+   "authors": [
+    "Bombelli, Luca",
+    "Lee, Joohan",
+    "Meyer, David",
+    "Sorkin, Rafael D."
+   ],
+   "year": 1987,
+   "container": "Physical Review Letters",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevlett.65.3373": {
+   "title": "Simple unified form for the major no-hidden-variables theorems",
+   "authors": [
+    "Mermin, N. David"
+   ],
+   "year": 1990,
+   "container": "Physical Review Letters",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevlett.7.43": {
+   "title": "Experimental Evidence for Quantized Flux in Superconducting Cylinders",
+   "authors": [
+    "Deaver, Bascom S.",
+    "Fairbank, William M."
+   ],
+   "year": 1961,
+   "container": "Physical Review Letters",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevlett.80.5239": {
+   "title": "Mixed-State Entanglement and Distillation: Is there a “Bound” Entanglement in Nature?",
+   "authors": [
+    "Horodecki, Michał",
+    "Horodecki, Paweł",
+    "Horodecki, Ryszard"
+   ],
+   "year": 1998,
+   "container": "Physical Review Letters",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevlett.83.648": {
+   "title": "How to Share a Quantum Secret",
+   "authors": [
+    "Cleve, Richard",
+    "Gottesman, Daniel",
+    "Lo, Hoi-Kwong"
+   ],
+   "year": 1999,
+   "container": "Physical Review Letters",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevlett.88.170409": {
+   "title": "Proof of Bose-Einstein Condensation for Dilute Trapped Gases",
+   "authors": [
+    "Lieb, Elliott H.",
+    "Seiringer, Robert"
+   ],
+   "year": 2002,
+   "container": "Physical Review Letters",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevlett.94.160502": {
+   "title": "Secure Key from Bound Entanglement",
+   "authors": [
+    "Horodecki, Karol",
+    "Horodecki, Michał",
+    "Horodecki, Paweł",
+    "Oppenheim, Jonathan"
+   ],
+   "year": 2005,
+   "container": "Physical Review Letters",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrevlett.96.110404": {
+   "title": "Topological Entanglement Entropy",
+   "authors": [
+    "Kitaev, Alexei",
+    "Preskill, John"
+   ],
+   "year": 2006,
+   "container": "Physical Review Letters",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/revmodphys.53.603": {
+   "title": "Thomas-fermi and related theories of atoms and molecules",
+   "authors": [
+    "Lieb, Elliott H."
+   ],
+   "year": 1981,
+   "container": "Reviews of Modern Physics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/revmodphys.82.277": {
+   "title": "Colloquium : Area laws for the entanglement entropy",
+   "authors": [
+    "Eisert, J.",
+    "Cramer, M.",
+    "Plenio, M. B."
+   ],
+   "year": 2010,
+   "container": "Reviews of Modern Physics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/revmodphys.90.045003": {
+   "title": "APS Medal for Exceptional Achievement in Research: Invited article on entanglement properties of quantum field theory",
+   "authors": [
+    "Witten, Edward"
+   ],
+   "year": 2018,
+   "container": "Reviews of Modern Physics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1103/revmodphys.93.025010": {
+   "title": "CODATA recommended values of the fundamental physical constants: 2018",
+   "authors": [
+    "Tiesinga, Eite",
+    "Mohr, Peter J.",
+    "Newell, David B.",
+    "Taylor, Barry N."
+   ],
+   "year": 2021,
+   "container": "Reviews of Modern Physics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1109/12.736435": {
+   "title": "Toward correctly rounded transcendentals",
+   "authors": [
+    "Lefevre, V.",
+    "Muller, J.-M.",
+    "Tisserand, A."
+   ],
+   "year": 1998,
+   "container": "IEEE Transactions on Computers",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1109/18.476316": {
+   "title": "Generalized privacy amplification",
+   "authors": [
+    "Bennett, C.H.",
+    "Brassard, G.",
+    "Crepeau, C.",
+    "Maurer, U.M."
+   ],
+   "year": 1995,
+   "container": "IEEE Transactions on Information Theory",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1109/18.761271": {
+   "title": "Cryptographic distinguishability measures for quantum-mechanical states",
+   "authors": [
+    "Fuchs, C.A.",
+    "van de Graaf, J."
+   ],
+   "year": 1999,
+   "container": "IEEE Transactions on Information Theory",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1109/37.341864": {
+   "title": "The swing up control problem for the Acrobot",
+   "authors": [],
+   "year": 1995,
+   "container": "IEEE Control Systems",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1109/ms.2001.936213": {
+   "title": "Using simplicity to control complexity",
+   "authors": [
+    "Lui Sha"
+   ],
+   "year": 2001,
+   "container": "IEEE Software",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1109/tit.2004.838346": {
+   "title": "Kolmogorov's Structure Functions and Model Selection",
+   "authors": [
+    "Vereshchagin, N.K.",
+    "Vitanyi, P.M.B."
+   ],
+   "year": 2004,
+   "container": "IEEE Transactions on Information Theory",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1109/tit.2014.2326877": {
+   "title": "Which Boolean Functions Maximize Mutual Information on Noisy Inputs?",
+   "authors": [
+    "Courtade, Thomas A.",
+    "Kumar, Gowtham R."
+   ],
+   "year": 2014,
+   "container": "IEEE Transactions on Information Theory",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1109/tit.2016.2584625": {
+   "title": "On the Entropy of a Noisy Function",
+   "authors": [
+    "Samorodnitsky, Alex"
+   ],
+   "year": 2016,
+   "container": "IEEE Transactions on Information Theory",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1109/tsmc.1983.6313077": {
+   "title": "Neuronlike adaptive elements that can solve difficult learning control problems",
+   "authors": [
+    "Barto, Andrew G.",
+    "Sutton, Richard S.",
+    "Anderson, Charles W."
+   ],
+   "year": 1983,
+   "container": "IEEE Transactions on Systems, Man, and Cybernetics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1112/blms.12460": {
+   "title": "The Riemann hypothesis is true up to 3·1012",
+   "authors": [
+    "Platt, Dave",
+    "Trudgian, Tim"
+   ],
+   "year": 2021,
+   "container": "Bulletin of the London Mathematical Society",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1112/jlms/s1-8.4.254": {
+   "title": "The Construction of Decimals Normal in the Scale of Ten",
+   "authors": [
+    "Champernowne, D. G."
+   ],
+   "year": 1933,
+   "container": "Journal of the London Mathematical Society",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1112/plms/s2-42.1.230": {
+   "title": "On Computable Numbers, with an Application to the Entscheidungsproblem",
+   "authors": [
+    "Turing, A. M."
+   ],
+   "year": 1937,
+   "container": "Proceedings of the London Mathematical Society",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1126/science.269.5221.198": {
+   "title": "Observation of Bose-Einstein Condensation in a Dilute Atomic Vapor",
+   "authors": [
+    "Anderson, M. H.",
+    "Ensher, J. R.",
+    "Matthews, M. R.",
+    "Wieman, C. E.",
+    "Cornell, E. A."
+   ],
+   "year": 1995,
+   "container": "Science",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1126/science.aap7706": {
+   "title": "Measurement of the fine-structure constant as a test of the Standard Model",
+   "authors": [
+    "Parker, Richard H.",
+    "Yu, Chenghui",
+    "Zhong, Weicheng",
+    "Estey, Brian",
+    "Müller, Holger"
+   ],
+   "year": 2018,
+   "container": "Science",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1137/0914057": {
+   "title": "The Development of Variable-Step Symplectic Integrators, with Application to the Two-Body Problem",
+   "authors": [
+    "Calvo, M. P.",
+    "Sanz-Serna, J. M."
+   ],
+   "year": 1993,
+   "container": "SIAM Journal on Scientific Computing",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1137/130932132": {
+   "title": "The Exponentially Convergent Trapezoidal Rule",
+   "authors": [
+    "Trefethen, Lloyd N.",
+    "Weideman, J. A. C."
+   ],
+   "year": 2014,
+   "container": "SIAM Review",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1137/17m1116672": {
+   "title": "The Numerical Range is a $(1+\\sqrt{2})$-Spectral Set",
+   "authors": [
+    "Crouzeix, M.",
+    "Palencia, C."
+   ],
+   "year": 2017,
+   "container": "SIAM Journal on Matrix Analysis and Applications",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1137/s0097539795280895": {
+   "title": "A Parallel Repetition Theorem",
+   "authors": [
+    "Raz, Ran"
+   ],
+   "year": 1998,
+   "container": "SIAM Journal on Computing",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1140/epjc/s10052-010-1470-8": {
+   "title": "Trial factors for the look elsewhere effect in high energy physics",
+   "authors": [
+    "Gross, Eilam",
+    "Vitells, Ofer"
+   ],
+   "year": 2010,
+   "container": "The European Physical Journal C",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1140/epjh/e2010-00008-5": {
+   "title": "Proof of the ergodic theorem and the H-theorem in quantum mechanics",
+   "authors": [
+    "von Neumann, J."
+   ],
+   "year": 2010,
+   "container": "The European Physical Journal H",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1145/1391289.1391291": {
+   "title": "Undirected connectivity in log-space",
+   "authors": [
+    "Reingold, Omer"
+   ],
+   "year": 2008,
+   "container": "Journal of the ACM",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1145/3186563": {
+   "title": "Fast Learning Requires Good Memory",
+   "authors": [
+    "Raz, Ran"
+   ],
+   "year": 2018,
+   "container": "Journal of the ACM",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1145/321356.321363": {
+   "title": "On the Length of Programs for Computing Finite Binary Sequences",
+   "authors": [
+    "Chaitin, Gregory J."
+   ],
+   "year": 1966,
+   "container": "Journal of the ACM",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1145/322261.322274": {
+   "title": "Should Tables Be Sorted?",
+   "authors": [
+    "Yao, Andrew Chi-Chih"
+   ],
+   "year": 1981,
+   "container": "Journal of the ACM",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1145/3313276.3316403": {
+   "title": "Memory-sample tradeoffs for linear regression with small error",
+   "authors": [
+    "Sharan, Vatsal",
+    "Sidford, Aaron",
+    "Valiant, Gregory"
+   ],
+   "year": 2019,
+   "container": "Proceedings of the 51st Annual ACM SIGACT Symposium on Theory of Computing",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1145/3408039": {
+   "title": "Efficient Estimation of Pauli Channels",
+   "authors": [
+    "Flammia, Steven T.",
+    "Wallman, Joel J."
+   ],
+   "year": 2020,
+   "container": "ACM Transactions on Quantum Computing",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1145/3618260.3649662": {
+   "title": "On the Pauli Spectrum of QAC0",
+   "authors": [
+    "Nadimpalli, Shivam",
+    "Parham, Natalie",
+    "Vasconcelos, Francisca",
+    "Yuen, Henry"
+   ],
+   "year": 2024,
+   "container": "Proceedings of the 56th Annual ACM Symposium on Theory of Computing",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1145/363235.363259": {
+   "title": "An axiomatic basis for computer programming",
+   "authors": [
+    "Hoare, C. A. R."
+   ],
+   "year": 1969,
+   "container": "Communications of the ACM",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1145/73007.73009": {
+   "title": "Pseudo-random generation from one-way functions",
+   "authors": [
+    "Impagliazzo, R.",
+    "Levin, L. A.",
+    "Luby, M."
+   ],
+   "year": 1989,
+   "container": "Proceedings of the twenty-first annual ACM symposium on Theory of computing  - STOC '89",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1145/73007.73040": {
+   "title": "The cell probe complexity of dynamic data structures",
+   "authors": [
+    "Fredman, M.",
+    "Saks, M."
+   ],
+   "year": 1989,
+   "container": "Proceedings of the twenty-first annual ACM symposium on Theory of computing  - STOC '89",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1147/rd.53.0183": {
+   "title": "Irreversibility and Heat Generation in the Computing Process",
+   "authors": [
+    "Landauer, R."
+   ],
+   "year": 1961,
+   "container": "IBM Journal of Research and Development",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1214/15-aop1061": {
+   "title": "Quantum gravity and inventory accumulation",
+   "authors": [
+    "Sheffield, Scott"
+   ],
+   "year": 2016,
+   "container": "The Annals of Probability",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1214/154957806000000078": {
+   "title": "Determinantal Processes and Independence",
+   "authors": [
+    "Hough, J. Ben",
+    "Krishnapur, Manjunath",
+    "Peres, Yuval",
+    "Virág, Bálint"
+   ],
+   "year": 2006,
+   "container": "Probability Surveys",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1214/23-sts894": {
+   "title": "Game-Theoretic Statistics and Safe Anytime-Valid Inference",
+   "authors": [
+    "Ramdas, Aaditya",
+    "Grünwald, Peter",
+    "Vovk, Vladimir",
+    "Shafer, Glenn"
+   ],
+   "year": 2023,
+   "container": "Statistical Science",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1214/aop/1176990534": {
+   "title": "The Continuum Random Tree. I",
+   "authors": [
+    "Aldous, David"
+   ],
+   "year": 1991,
+   "container": "The Annals of Probability",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1215/00127094-2019-0072": {
+   "title": "Symmetric Mahler’s conjecture for the volume product in the 3-dimensional case",
+   "authors": [
+    "Iriyeh, Hiroshi",
+    "Shibata, Masataka"
+   ],
+   "year": 2020,
+   "container": "Duke Mathematical Journal",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1215/00127094-2794999": {
+   "title": "From symplectic measurements to the Mahler conjecture",
+   "authors": [
+    "Artstein-Avidan, Shiri",
+    "Karasev, Roman",
+    "Ostrover, Yaron"
+   ],
+   "year": 2014,
+   "container": "Duke Mathematical Journal",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1215/00127094-2819736": {
+   "title": "Kadison–Kastler stable factors",
+   "authors": [
+    "Cameron, Jan",
+    "Christensen, Erik",
+    "Sinclair, Allan M.",
+    "Smith, Roger R.",
+    "White, Stuart",
+    "Wiggins, Alan D."
+   ],
+   "year": 2014,
+   "container": "Duke Mathematical Journal",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.12743/quanta.v3i1.22": {
+   "title": "Is the Quantum State Real? An Extended Review of ψ-Ontology Theorems",
+   "authors": [
+    "Leifer, Matthew Saul"
+   ],
+   "year": 2014,
+   "container": "Quanta",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1353/ajm.2011.0027": {
+   "title": "The cone of lower semicontinuous traces on a C*-algebra",
+   "authors": [
+    "Elliott, George A.",
+    "Robert, Leonel",
+    "Santiago, Luis"
+   ],
+   "year": 2011,
+   "container": "American Journal of Mathematics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1371/journal.pmed.0020124": {
+   "title": "Why Most Published Research Findings Are False",
+   "authors": [
+    "Ioannidis, John P. A."
+   ],
+   "year": 2005,
+   "container": "PLoS Medicine",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.1515/crll.1936.175.193": {
+   "title": "Zur Theorie der abstrakten elliptischen Funktionenkörper III. Die Struktur des Meromorphismenrings. Die Riemannsche Vermutung.",
+   "authors": [
+    "Hasse, Helmut"
+   ],
+   "year": 1936,
+   "container": "crll",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.2140/pjm.1994.163.123": {
+   "title": "Interpolated free group factors",
+   "authors": [
+    "Dykema, Kenneth"
+   ],
+   "year": 1994,
+   "container": "Pacific Journal of Mathematics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.2307/1425855": {
+   "title": "The coincidence approach to stochastic point processes",
+   "authors": [
+    "Macchi, Odile"
+   ],
+   "year": 1975,
+   "container": "Advances in Applied Probability",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.2307/1575844": {
+   "title": "On the Cohomology of Impossible Figures",
+   "authors": [
+    "Penrose, Roger"
+   ],
+   "year": 1992,
+   "container": "Leonardo",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.2307/1968535": {
+   "title": "Uber Einen Satz Von Herrn M. H. Stone",
+   "authors": [
+    "v. Neumann, J."
+   ],
+   "year": 1932,
+   "container": "The Annals of Mathematics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.2307/1968538": {
+   "title": "On One-Parameter Unitary Groups in Hilbert Space",
+   "authors": [
+    "Stone, M. H."
+   ],
+   "year": 1932,
+   "container": "The Annals of Mathematics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.2307/1968551": {
+   "title": "On Unitary Representations of the Inhomogeneous Lorentz Group",
+   "authors": [
+    "Wigner, E."
+   ],
+   "year": 1939,
+   "container": "The Annals of Mathematics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.2307/1970289": {
+   "title": "The Decision Problem for Exponential Diophantine Equations",
+   "authors": [
+    "Davis, Martin",
+    "Putnam, Hilary",
+    "Robinson, Julia"
+   ],
+   "year": 1961,
+   "container": "The Annals of Mathematics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.2307/1971423": {
+   "title": "On the Cauchy Problem for Boltzmann Equations: Global Existence and Weak Stability",
+   "authors": [
+    "DiPerna, R. J.",
+    "Lions, P. L."
+   ],
+   "year": 1989,
+   "container": "The Annals of Mathematics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.2307/2267778": {
+   "title": "On notation for ordinal numbers",
+   "authors": [
+    "Kleene, S. C."
+   ],
+   "year": 1938,
+   "container": "Journal of Symbolic Logic",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.2307/2313748": {
+   "title": "Can One Hear the Shape of a Drum?",
+   "authors": [
+    "Kac, Mark"
+   ],
+   "year": 1966,
+   "container": "The American Mathematical Monthly",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.2307/2373592": {
+   "title": "Perturbations of Von Neumann Algebras I Stability of Type",
+   "authors": [
+    "Kadison, Richard V.",
+    "Kastler, Daniel"
+   ],
+   "year": 1972,
+   "container": "American Journal of Mathematics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.2996/kmj/1138844604": {
+   "title": "Conditional expectation in an operator algebra. IV. Entropy and information",
+   "authors": [
+    "Umegaki, Hisaharu"
+   ],
+   "year": 1962,
+   "container": "Kodai Mathematical Journal",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.4007/annals.2003.158.509": {
+   "title": "The ionization conjecture in Hartree–Fock theory",
+   "authors": [
+    "Solovej, Jan"
+   ],
+   "year": 2003,
+   "container": "Annals of Mathematics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.4007/annals.2009.170.1417": {
+   "title": "The Euler equations as a differential inclusion",
+   "authors": [
+    "De Lellis, Camillo",
+    "Székelyhidi, László"
+   ],
+   "year": 2009,
+   "container": "Annals of Mathematics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.4007/annals.2014.180.2.7": {
+   "title": "On self-similar sets with overlaps and inverse theorems for entropy",
+   "authors": [
+    "Hochman, Michael"
+   ],
+   "year": 2014,
+   "container": "Annals of Mathematics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.4007/annals.2019.189.3.9": {
+   "title": "On the dimension of Bernoulli convolutions for all transcendental parameters",
+   "authors": [
+    "Varjú, Péter"
+   ],
+   "year": 2019,
+   "container": "Annals of Mathematics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.4007/annals.2022.196.1.1": {
+   "title": "Proof of the satisfiability conjecture for large $k$",
+   "authors": [
+    "Ding, Jian",
+    "Sly, Allan",
+    "Sun, Nike"
+   ],
+   "year": 2022,
+   "container": "Annals of Mathematics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.4007/annals.2022.196.3.3": {
+   "title": "Universal optimality of the $E_8$ and Leech lattices and interpolation formulas",
+   "authors": [
+    "Cohn, Henry",
+    "Kumar, Abhinav",
+    "Miller, Stephen",
+    "Radchenko, Danylo",
+    "Viazovska, Maryna"
+   ],
+   "year": 2022,
+   "container": "Annals of Mathematics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  },
+  "doi:10.4153/cjm-2011-048-2": {
+   "title": "On Cardinal Invariants and Generators for von Neumann Algebras",
+   "authors": [
+    "Sherman, David"
+   ],
+   "year": 2012,
+   "container": "Canadian Journal of Mathematics",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-25"
+  }
+ }
+}

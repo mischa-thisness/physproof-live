@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.QuantumInfo.Entanglement",
   "fingerprints": {
-    "decl_sig_sha256": "6e8654772a7c973a23bf7dd4ab92f01fe390b811f2eff84a9e1c1f677b43c4aa",
+    "decl_sig_sha256": "b3a179e7a129972af6a197b39a22af6152d085d1521cc55d2c193455746ecdb1",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

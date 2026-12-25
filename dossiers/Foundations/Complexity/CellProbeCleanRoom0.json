@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Zero-axiom CIC_0 clean-room cell-probe micro-kernel proving general-L mutable-to-read-once decision-tree compilation, d=1 OneProbeScheme0 pigeonhole word-domain lower.",
-    "formal_envelope": "Zero-axiom CIC_0 proof (assert_zero_axioms, scope=special_case) over Mem0, MutProbeTree0, ReadOnlyTree0, HasProbeBudget0 L, ReadDepthLe0 1.",
-    "proof_engine": "Uses pure structural induction on MutProbeTree0, constructive boolean Fin equality finEq."
+    "plain_thesis": "Count how often a computer must look into its memory to answer a question, and give away all thinking for free. A routine that also writes can be turned into one that only reads, with no more looks.",
+    "formal_envelope": "Works for any number of looks. The lower bounds cover routines with a single look.",
+    "proof_engine": "Induction over the decision tree, without axioms."
   },
   "epistemic_audit": {
     "headline_scope_grade": "special_case",
@@ -27,34 +27,33 @@
       "PhysProof.Complexity.CellProbeCleanRoom0.oneProbe_word_lt_four_incomplete_of_lt",
       "PhysProof.Complexity.CellProbeCleanRoom0.some_ne_none0"
     ],
-    "audit_notes": "Verified pure CIC_0 via assert_zero_axioms (0 axioms, 0 quotients, 0 sorrys)."
+    "audit_notes": "Uses no axioms. The strong lower bounds of the field are not proved here."
   },
   "literature": {
     "bib_keys": [
-      "NielsenChuang2010",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "NielsenChuang2010",
-        "ref": "Ch. 3.2 (Query and decision-tree complexity models)",
-        "role": "Foundational bounded-probe decision-tree abstraction underlying cell-probe lower bounds"
+        "bib_key": "PhysProof2026",
+        "ref": "CellProbeCleanRoom0",
+        "role": "Our own proof."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "Foundations.Complexity.CellProbeCleanRoom0 (PP-0210)",
-        "role": "Zero-axiom CIC_0 constructive formalization of mutable cell-probe trees, epoch flips, and d=1."
+        "ref": "CellProbeCleanRoom0",
+        "role": "Our own proof."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Eliminates Mathlib Fintype, Classical.choice, funext, and propext entirely, encoding cell addresses via constructive.",
+    "hypothesis_delta": "Only fixed routines without chance; the bounds are for one look.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib lacks Yao cell-probe decision-tree complexity; this module.",
-      "physlib_physlean": "No cell-probe or data-structure complexity models in PhysLean.",
-      "coq_rocq": "Decision-tree query bounds exist in Coq complexity libraries.",
-      "isabelle_afp": "AFP Decision_Tree formalizes static query trees over classical.",
-      "other_lean": "Serves as the zero-axiom computational leaf feeding SpaceBoundedCellProbeThermo."
+      "mathlib4": "Mathlib supplies the general background, not this cell-probe model.",
+      "physlib_physlean": "No PhysLean formalization of this cell-probe model is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this cell-probe model is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this cell-probe model is recorded here.",
+      "other_lean": "No other Lean formalization of this cell-probe model is recorded here."
     }
   },
   "empirical": {
@@ -65,9 +64,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Deterministic finite-address read-write cell-probe decision trees within explicit inductive probe budgets.",
+      "validity_envelope": "Fixed routines on a finite memory.",
       "where_idealization_breaks": [
-        "Multi-probe adaptive or randomized data structures (d >= 2) require."
+        "With two or more looks the lower bounds need other ideas."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -81,20 +80,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Any L-probe read-write memory transaction compiles into a depth-L read-once decision tree without extra probes.",
-    "paper_vs_kernel_trap": "Paper cell-probe reductions freely invoke function extensionality and classical pigeonhole arguments, whereas zero-axiom CIC_0 forbids funext.",
-    "key_equation_ascii": "HasProbeBudget0(1, tree) => single-cell dependency (d=1 lower bound); EpochFlipsFrom0",
+    "physical_picture": "How many times must you look into memory to answer a question? In the cell-probe model only the looks count, and all thinking is free. The first step proved here: any routine that also writes can be turned into one that only reads, with no more looks.",
+    "paper_vs_kernel_trap": "`compileReadOnly0` keeps a list of what was read or written before. So a cell that was seen once is never probed twice.",
+    "key_equation_ascii": "S cells < U items  =>  two items share a cell   (one look)",
     "glossary_anchors": [
       "cic0",
       "constructivity",
       "headline-scope-ledger"
-    ]
+    ],
+    "try_it": "Store the answers for 4 items in 2 cells. With one look each, two items must use the same cell. To serve every combination, that cell must tell 4 cases apart, so it needs at least 2 bits."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Unit probe budget constraint on OneProbeScheme0",
       "formal_binder": "(HasProbeBudget0 1 tree)",
-      "what_breaks_if_dropped": "Relaxing ReadDepthLe0 1 (in readDepthOne_to_oneProbe0) to depth >= 2 breaks reduction.",
+      "what_breaks_if_dropped": "With two looks a routine is no longer a one-look scheme.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -112,13 +112,13 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Complexity.CellProbeCleanRoom0.cellProbe0_master_certificate",
-    "informal_claim": "In zero-axiom CIC_0, L-probe mutable cell-probe trees compile soundly to depth-L read-once trees.",
+    "informal_claim": "Routines with L looks that also write can be replaced by read-only ones with at most L looks. With one look, sharing k free answers needs cells with 2^k values.",
     "key_tactic_idioms": [
       "Structural induction on ",
       "Constructive case-splitt",
       "Pointwise MemEq0 congrue"
     ],
-    "anti_goodhart_lesson": "Calling simp or decide lemmas that silently pull in propext.",
+    "anti_goodhart_lesson": "One careless tactic can bring in an axiom. The build checks for zero.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -135,5 +135,16 @@
       }
     ]
   },
-  "open_next_step": "Extend the clean-room cell-probe tree model from d=1 to chronogram-based d."
+  "open_next_step": "Prove lower bounds for two looks.",
+  "history": "Andrew Yao introduced this way of counting in 1981, asking whether tables should be sorted.",
+  "further_reading": [
+    {
+      "citation": "Yao 1981, Should tables be sorted?",
+      "id": "doi:10.1145/322261.322274"
+    },
+    {
+      "citation": "Fredman & Saks 1989, The cell probe complexity of dynamic data structures",
+      "id": "doi:10.1145/73007.73040"
+    }
+  ]
 }

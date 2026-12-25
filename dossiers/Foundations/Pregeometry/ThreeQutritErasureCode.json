@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes the [[3,1,2]]_3 three-qutrit quantum erasure code from the sqrt 3-rescaled four-qutrit perfect tensor.",
-    "formal_envelope": "Pure-kernel ZMod 3 matrix proofs establish encoder_isometry (encoder.conjTranspose * encoder = 1) and exact two-share recovery.",
-    "proof_engine": "ZMod 3 coordinate bijections, complex matrix multiplication, and ring."
+    "plain_thesis": "A quantum secret can be spread over three particles so that any two recover it exactly and any single one reveals nothing.",
+    "formal_envelope": "Proved for the code with three three-level particles, for every state of the secret.",
+    "proof_engine": "Exact arithmetic with 27 by 27 matrices."
   },
   "epistemic_audit": {
     "headline_scope_grade": "special_case",
@@ -23,35 +23,35 @@
     "adversarial_guards": [
       "PhysProof.ThreeQutritErasureCode.no_single_share_decoder"
     ],
-    "audit_notes": "100% pure kernel (0 custom axioms, 0 sorry); finite-dimensional [[3,1,2]]_3 qutrit erasure."
+    "audit_notes": "Fully proved for this one code. Nothing about gravity is proved."
   },
   "literature": {
     "bib_keys": [
+      "Almheiri2015QEC",
       "Pastawski2015",
-      "Almheiri2019Islands",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Pastawski2015",
-        "ref": "Eq. (2.3)-(2.6)",
-        "role": "Isometric 1-to-3 qutrit encoder from the 4-qutrit perfect tensor"
+        "bib_key": "Almheiri2015QEC",
+        "ref": "Sec. 3",
+        "role": "Uses the code to explain holography."
       },
       "direct_formalized_source": {
         "bib_key": "Pastawski2015",
-        "ref": "Sec. 2.1 (Cleve-Gottesman-Lo 3-qutrit code)",
-        "role": "Canonical 3-qutrit AdS/CFT entanglement-wedge reconstruction toy model"
+        "ref": "Sec. 2",
+        "role": "Builds the code from a four-particle state."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Formalizes the Cleve-Gottesman-Lo [[3,1,2]]_3 qutrit erasure code used in Pastawski et al.",
+    "hypothesis_delta": "The code of Cleve, Gottesman and Lo, written with a four-particle state used in models of holography.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Uses ZMod 3 equivalences and.",
-      "physlib_physlean": "No quantum erasure/secret-sharing holographic codes.",
-      "coq_rocq": "None",
-      "isabelle_afp": "None",
-      "other_lean": "None"
+      "mathlib4": "Mathlib supplies the general background, not this three-particle code.",
+      "physlib_physlean": "No PhysLean formalization of this three-particle code is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this three-particle code is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this three-particle code is recorded here.",
+      "other_lean": "No other Lean formalization of this three-particle code is recorded here."
     }
   },
   "empirical": {
@@ -62,9 +62,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Exact [[3,1,2]]_3 quantum threshold erasure channel with known erasure location.",
+      "validity_envelope": "Three three-level particles, one of them lost at a known place.",
       "where_idealization_breaks": [
-        "Erasing two of the three boundary qutrits leaves."
+        "Lose two particles and the secret is gone."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -78,19 +78,20 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Encoding one logical qutrit into three boundary qutrits via encoder conceals all bulk data from any single erased share.",
-    "paper_vs_kernel_trap": "Flattening the unit-normalized four-qutrit state permutationKet abCD across a 1-to-3 leg split does not directly.",
-    "key_equation_ascii": "encoder(x_0, a + x_0, a + 2*x_0; a) = 1 / sqrt(3),  decoded_k(encode(rho)) = rho x (I)",
+    "physical_picture": "Hide a quantum secret in three particles so that any one of them knows nothing and any two know everything. Lose one and the secret is still safe: `encoder` spreads it over what the particles share. Some physicists think space itself is stitched together this way.",
+    "paper_vs_kernel_trap": "Copying would be simpler, and quantum physics forbids it. The secret is not in any single share, as `no_single_share_decoder` proves; it lives only in their connection.",
+    "key_equation_ascii": "|a> -> ( |0, a, a> + |1, a+1, a+2> + |2, a+2, a+1> ) / sqrt(3)   (mod 3)",
     "glossary_anchors": [
       "holographic-entropy",
       "assert-pure-kernel"
-    ]
+    ],
+    "try_it": "Take the secret 0. It becomes an equal mix of 000, 112 and 221. The secret 1 becomes 011, 120 and 202. Look at any one particle: 0, 1 or 2 with equal chance. Compare the first two: equal means 0, one step apart means 1."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Access to two complementary boundary shares (Pair)",
       "formal_binder": "(k : Fin 3)",
-      "what_breaks_if_dropped": "The binder (k : Fin 3) selects which boundary qutrit.",
+      "what_breaks_if_dropped": "With one share only, no method recovers the secret.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.ThreeQutritErasureCode.no_single_share_decoder",
       "witness_module": "PhysProof.Foundations.Pregeometry.ThreeQutritErasureCode"
@@ -108,14 +109,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.ThreeQutritErasureCode.decoded_eq_prod",
-    "informal_claim": "For every erased boundary index k : Fin 3 and every mixed.",
+    "informal_claim": "Whichever one particle is lost, the other two give back every state of the secret exactly, together with a fully random remainder.",
     "key_tactic_idioms": [
       "simp",
       "rw",
       "have",
       "ring"
     ],
-    "anti_goodhart_lesson": "Verify both exact two-share recovery (decoded_eq_prod) and single-share impossibility (no_single_share_decoder).",
+    "anti_goodhart_lesson": "Prove both halves: two shares are enough, and one share is useless.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -130,5 +131,12 @@
       }
     ]
   },
-  "open_next_step": "Use the reversible pair decoders to pull back bulk observables."
+  "open_next_step": "Join many such codes into a network.",
+  "history": "Cleve, Gottesman and Lo published this code in 1999 as a way to share a quantum secret. Almheiri, Dong and Harlow used it in 2015 to explain holography.",
+  "further_reading": [
+    {
+      "citation": "Cleve, Gottesman & Lo 1999, How to share a quantum secret",
+      "id": "doi:10.1103/PhysRevLett.83.648"
+    }
+  ]
 }

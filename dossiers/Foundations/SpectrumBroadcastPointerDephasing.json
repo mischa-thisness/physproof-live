@@ -12,49 +12,50 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes finite-dimensional projective pointer CPTP dephasing.",
-    "formal_envelope": "Finite-dimensional MState (iota x d) with no pointer-support.",
-    "proof_engine": "Block-diagonal star-projection pinching, Umegaki."
+    "plain_thesis": "Three pieces of an environment hold a perfect shared record of a system exactly when no coherence is left, each piece knows the full answer, and the pieces are otherwise independent.",
+    "formal_envelope": "Finite-dimensional states of one system and three environment pieces, for one fixed set of pointer states.",
+    "proof_engine": "Removing the coherence is written as a measurement nobody reads, and the entropy it adds is a relative entropy."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel (scope=none, 0 custom axioms, 0 sorrys, 51)."
+    "audit_notes": "Kernel-checked with no custom axioms and no gaps."
   },
   "literature": {
     "bib_keys": [
-      "Zurek2009",
-      "PhysProof2026"
+      "HorodeckiKorbiczHorodecki2015",
+      "LeOlayaCastro2019",
+      "Chen2019"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Zurek2009",
-        "ref": "Nat. Phys. 5, 181-188 ",
-        "role": "Foundational theory of pointer-basis einselection."
+        "bib_key": "HorodeckiKorbiczHorodecki2015",
+        "ref": "Phys. Rev. A 91, 032122",
+        "role": "Definition of these broadcast states."
       },
       "direct_formalized_source": {
-        "bib_key": "PhysProof2026",
-        "ref": "Phys. Rev. Lett. 122, 010403 (2019)",
-        "role": "Structural characterization of Spectrum Broadcast Structure via pointer decoherence and record orthogonality"
+        "bib_key": "LeOlayaCastro2019",
+        "ref": "Phys. Rev. Lett. 122, 010403",
+        "role": "The kind of criterion proved here."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Fixes the pointer basis on finite MState (ι × d) spaces.",
+    "hypothesis_delta": "The pointer states are given from the start. The page does not derive why nature picks them.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Builds on Mathlib4 Hermitian matrices.",
-      "physlib_physlean": "Not covered in PhysLean/HepLean.",
-      "coq_rocq": "No Spectrum Broadcast Structure or.",
-      "isabelle_afp": "No pointer-dephasing CPTP or SBS.",
-      "other_lean": "First formal verification in any."
+      "mathlib4": "Mathlib supplies the general tools, and we know of no matching result there.",
+      "physlib_physlean": "No matching result known to us.",
+      "coq_rocq": "No matching result known to us.",
+      "isabelle_afp": "No matching result known to us.",
+      "other_lean": "No matching result known to us."
     }
   },
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Pointer-basis relative-entropy coherence.",
+    "observable": "Coherence left between the pointer states, in bits. A perfect shared record has 0.",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.QuantumDarwinismTest",
@@ -65,11 +66,46 @@
       }
     ],
     "corpus_validation_links": [],
-    "benchmarks": [],
+    "benchmarks": [
+      {
+        "experiment": "Coherence left, setting A",
+        "bib_key": "Chen2019",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032",
+        "year": 2019,
+        "method_apparatus": "Six photons whose polarizations and paths act as one system and its environment.",
+        "measured_value": "0.001",
+        "error_budget": {
+          "stat_1sigma": "0.004",
+          "sys_1sigma": "combined",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "0.25 errors from 0, and far from 1 bit",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      },
+      {
+        "experiment": "Coherence left, setting B",
+        "bib_key": "Chen2019",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032",
+        "year": 2019,
+        "method_apparatus": "Six photons whose polarizations and paths act as one system and its environment.",
+        "measured_value": "0.020",
+        "error_budget": {
+          "stat_1sigma": "0.006",
+          "sys_1sigma": "combined",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "3.3 errors above 0, and far from 1 bit",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
     "regime_and_breakdown": {
-      "validity_envelope": "Finite-dimensional discrete pointer-system.",
+      "validity_envelope": "A finite system with a fixed set of pointer states.",
       "where_idealization_breaks": [
-        "Strong non-commuting system self-Hamiltonians."
+        "A system whose own motion keeps mixing the pointer states."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -83,16 +119,17 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Unread projective measurement in the pointer basis acts as a Luders CPTP.",
-    "paper_vs_kernel_trap": "Papers assume positive pointer weights; principalBlock_zero handles zero-mass pointers.",
-    "key_equation_ascii": "dephasingGap(rho) = S_vN(pointerDephase(rho)) - S",
-    "glossary_anchors": []
+    "physical_picture": "Everyone in a room sees the same chair, because light carries many copies of where it stands. This page says when a quantum environment holds such copies, so that anyone can read one without disturbing the chair.",
+    "paper_vs_kernel_trap": "Papers divide by the weight of each pointer state. The proof also covers pointer states with weight zero, where that division makes no sense.",
+    "key_equation_ascii": "gap(rho) = S(dephased rho) - S(rho),  shared record requires gap = 0",
+    "glossary_anchors": [],
+    "try_it": "Take an equal superposition of two pointer states. Dephasing turns it into a fair coin, so the entropy goes from 0 to 1 bit and the gap is 1 bit. The laboratory found 0.001 +- 0.004 bit."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Zero-probability pointer branch guard",
       "formal_binder": "(hi : pointerPrior ρ i = 0) branch in pointer",
-      "what_breaks_if_dropped": "Without dephasingGap rho = 0, coherent superpositions.",
+      "what_breaks_if_dropped": "The conditional state of a pointer value that never occurs would need a division by zero.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.inactive_control",
       "witness_module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerDephasing"
@@ -107,27 +144,29 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless von Neumann)",
-    "codata_or_pdg_anchor": "CODATA 2022 exact Boltzmann constant k_B.",
-    "characteristic_lab_scale": "Optical single-photon polarization-path",
-    "breakdown_scale": "Weak-coupling pre-decoherence regime",
+    "si_dimensions": "1 (bits)",
+    "codata_or_pdg_anchor": "None, the quantity is a pure number",
+    "characteristic_lab_scale": "Up to 1 bit for one qubit",
+    "breakdown_scale": "Weak contact, before the records have formed",
     "falsification_protocol": {
-      "observable_inequality": "0 = dephasingGap(rho_SBS) in [0, 0.009] bits",
-      "apparatus_class": "Multi-photon linear-optical Quantum Darwinism",
-      "refuting_outcome": "Tomographic observation of negative dephasing",
+      "observable_inequality": "gap = 0 for a perfect shared record, 1 bit for a coherent pair",
+      "apparatus_class": "Several photons, one as the system and the others as its environment",
+      "refuting_outcome": "A clear gap where a perfect record is claimed",
       "executable_check_ref": "PhysProof.coherent_dephasingGap_bits_not_mem_qdPhotonicPointerCoherenceB"
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.arbitrary_state_sbs_iff",
-    "informal_claim": "Finite states admit projective pointerDephase and zero-safe pointerConditional states.",
+    "informal_claim": "A state is a perfect shared record exactly when its coherence gap and its leftover correlations vanish and each piece is fully informed.",
     "key_tactic_idioms": [
-      "star-projection bl"
+      "block-diagonal matrices",
+      "relative entropy is never negative"
     ],
-    "anti_goodhart_lesson": "Defining SBS only on strictly positive pointer.",
+    "anti_goodhart_lesson": "Test pointer states with weight zero as well as the ordinary ones.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Couple projective pointer dephasing."
+  "open_next_step": "Derive the pointer states from a model of the interaction.",
+  "history": "Zurek proposed quantum Darwinism in the early 2000s. Horodecki, Korbicz and Horodecki defined these broadcast states in 2015. Le and Olaya-Castro found this kind of test in 2019."
 }

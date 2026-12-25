@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "757a320c2c5b089e590a4059c7f10252cb7a08111c1c629fa650536853f867ea",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+    "empirical_links_sha256": "216fb3e814dadc7a672481d7ecc1b8eb571a60801d182d023d0b4cc4eb3d9684"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -17,29 +17,28 @@
     "proof_engine": "Products of cosine ridge functions are sums of such functions, so they span an algebra."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "none",
+    "headline_scope_grade": "clauses",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel approximation theory (E0, AssertPureKernel, zero custom axioms)."
+    "audit_notes": "Fully proved. It shows that a network exists; it gives no size and no training method."
   },
   "literature": {
     "bib_keys": [
-      "Mathlib4",
-      "PhysProof2026",
-      "Chiu2025SDPCrown",
-      "Wheeler1990"
+      "Cybenko1989",
+      "Hornik1991",
+      "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Mathlib4",
-        "ref": "Topology.ContinuousMap.StoneWeierstrass",
-        "role": "Gives density of algebras that separate points."
+        "bib_key": "Cybenko1989",
+        "ref": "Math. Control Signals Syst. 2, 303 (1989)",
+        "role": "First theorem of this kind, for sigmoid neurons."
       },
       "direct_formalized_source": {
-        "bib_key": "PhysProof2026",
-        "ref": "NeuralApproximation",
-        "role": "The proof for several variables, and Yarotsky's networks for squares and products."
+        "bib_key": "Hornik1991",
+        "ref": "Neural Networks 4, 251 (1991)",
+        "role": "Extends it to general neurons."
       },
       "modern_refinements": []
     },
@@ -77,14 +76,15 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Sums of cosine waves come close to every continuous function on a compact set.",
+    "physical_picture": "A wide enough layer of simple hinges can draw any continuous curve as closely as you like. This universal approximation is the reason neural networks can work. It says nothing about how to find the right network or what size it needs.",
     "paper_vs_kernel_trap": "`universal_approximation_certified_unconditional` needs continuity and compactness, although both names carry an underscore.",
     "key_equation_ascii": "forall x in K, ||reluMLP(W1, b1, W2, b2, x) - f(x)|| <= eps  (K compact, f continuous)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "mathlib-linter",
       "mathlib4"
-    ]
+    ],
+    "try_it": "Fit sin(x) with straight pieces. With n equal pieces the error is about 1/n^2 times a constant. Four times as many hinges cut the error sixteenfold."
   },
   "counterfactuals": [
     {
@@ -135,5 +135,12 @@
       }
     ]
   },
-  "open_next_step": "Bound the number of neurons for Lipschitz functions."
+  "open_next_step": "Bound the number of neurons for Lipschitz functions.",
+  "history": "Cybenko and Hornik proved such theorems around 1989 to 1991. Leshno and co-authors showed in 1993 that any non-polynomial neuron will do.",
+  "further_reading": [
+    {
+      "citation": "Leshno, Lin, Pinkus & Schocken 1993, Multilayer feedforward networks with a nonpolynomial activation function can approximate any function",
+      "id": "doi:10.1016/S0893-6080(05)80131-5"
+    }
+  ]
 }

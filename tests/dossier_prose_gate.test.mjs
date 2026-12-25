@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 
@@ -81,4 +82,88 @@ print(json.dumps({
   assert.equal(out.boiler_wip, true);
   assert.equal(out.sorry_false_claim, true);
   assert.equal(out.sorry_honest, false);
+});
+
+test('try_it, history, outside_review, novelty_checked and further_reading are validated', () => {
+  const out = runPy(`
+import copy, glob, json, verify_dossiers as vd
+base = json.load(open("dossiers/Physics/Gravity/PhotonSphere.json", encoding="utf-8"))
+good = copy.deepcopy(base)
+good["pedagogy"]["try_it"] = "Put r = 3M into V_eff and compare the value at r = 2.9M."
+good["history"] = "Schwarzschild found the metric in 1916."
+good["outside_review"] = "No outside review of this proof is recorded."
+good["novelty_checked"] = {"date": "2026-12-25", "searched": "Mathlib master", "found": "No matching theorem."}
+good["further_reading"] = [{"citation": "Synge 1966, The escape of photons", "id": "doi:10.1093/mnras/131.3.463"}]
+def errs(**kw):
+    d = copy.deepcopy(good)
+    for k, v in kw.items():
+        d[k] = v
+    return vd.validate_dossier_schema(d, "t")
+bad_try = copy.deepcopy(good); bad_try["pedagogy"]["try_it"] = "Short."
+bad_key = copy.deepcopy(good); bad_key["pedagogy"]["extra"] = "Not a known pedagogy field."
+print(json.dumps({
+    "base": vd.validate_dossier_schema(base, "t"),
+    "good": errs(),
+    "try_it": len(vd.validate_dossier_schema(bad_try, "t")),
+    "ped_key": len(vd.validate_dossier_schema(bad_key, "t")),
+    "history": len(errs(history="x")),
+    "date": len(errs(novelty_checked={"date": "yesterday", "searched": "Mathlib", "found": "Nothing."})),
+    "reading_url": len(errs(further_reading=[{"citation": "Some paper 1999", "id": "https://example.org"}])),
+    "reading_empty": len(errs(further_reading=[])),
+}))
+`);
+  assert.deepEqual(out.base, []);
+  assert.deepEqual(out.good, []);
+  for (const k of ['try_it', 'ped_key', 'history', 'date', 'reading_url', 'reading_empty']) {
+    assert.ok(out[k] > 0, `${k} must be rejected`);
+  }
+});
+
+test('the compact form keeps try_it and never invents novelty answers', () => {
+  const out = runPy(`
+import json, metadata_v2 as mv2
+doc = json.load(open("dossiers/Physics/Gravity/PhotonSphere.json", encoding="utf-8"))
+doc["coverage_tier"] = "standard"
+doc["pedagogy"]["try_it"] = "Put r = 3M into V_eff and compare the value at r = 2.9M."
+doc["further_reading"] = [{"citation": "Synge 1966, The escape of photons", "id": "doi:10.1093/mnras/131.3.463"}]
+wire = mv2.wire_compact_dossier(doc)
+back = mv2.hydrate_wire_dossier(wire, doc["module"])
+print(json.dumps({
+    "wire_ped": len(wire["pedagogy"]),
+    "try_it": back["pedagogy"].get("try_it"),
+    "reading": back.get("further_reading"),
+    "parity": sorted({v for k, v in back["literature"]["ecosystem_parity"].items() if k != "novelty_class"}),
+}))
+`);
+  assert.equal(out.wire_ped, 5);
+  assert.match(out.try_it, /r = 2\.9M/);
+  assert.equal(out.reading.length, 1);
+  assert.deepEqual(out.parity, ['Not recorded in the compact form.']);
+  const ui = readFileSync(path.join(ROOT, 'public', 'dossier_ui.js'), 'utf8');
+  assert.ok(!ui.includes('Absent from Physlib'), 'the page must not claim a search that was not recorded');
+});
+
+test('the compact form keeps the laboratory comparisons and names the right source', () => {
+  const out = runPy(`
+import json, metadata_v2 as mv2
+doc = json.load(open("dossiers/Physics/Quantum/MerminGHZ.json", encoding="utf-8"))
+wire = mv2.wire_compact_dossier(doc)
+back = mv2.hydrate_wire_dossier(wire, doc["module"])
+print(json.dumps({
+    "tier": doc["coverage_tier"],
+    "full": doc["empirical"]["benchmarks"], "back": back["empirical"]["benchmarks"],
+    "source": doc["literature"]["lineage"]["direct_formalized_source"],
+    "back_source": back["literature"]["lineage"]["direct_formalized_source"],
+}))
+`);
+  assert.equal(out.tier, 'standard');
+  assert.ok(out.full.length > 1);
+  assert.equal(out.back.length, out.full.length);
+  for (const [i, b] of out.full.entries()) {
+    for (const key of ['experiment', 'method_apparatus', 'measured_value', 'agreement_sigma', 'year', 'bib_key', 'citation_key']) {
+      assert.equal(out.back[i][key], b[key], key);
+    }
+    assert.equal(out.back[i].error_budget.stat_1sigma, b.error_budget.stat_1sigma);
+  }
+  assert.deepEqual(out.back_source, out.source);
 });

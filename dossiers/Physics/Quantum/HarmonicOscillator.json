@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "36934a4ba1b7909a03374996913fa4955fb9f3fff4a0f71f1175939a68b68d47",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "7a28def159e8b1d7a23710eb35ec9500d96930c737b168f4cb46f3b7baa1d9da"
+    "empirical_links_sha256": "efc4d8fe23eee9e3bded8d83c30801535c5b6768d623401d5d83251f6a716dee"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -52,18 +52,10 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Empirical observable linked.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfoEmpiricalLadderTest",
-        "validation_theorem": "PhysProof.harmonic_oscillator_unit_zero_point_within_decca_casimir_ratio_band",
-        "theory_decl": "PhysProof.HO_ground_state_energy",
-        "measurement_decl": "PhysProof.casimir_force_decca",
-        "citation_key": "doi:10.1103/physrevlett.91.050402"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
@@ -108,18 +100,7 @@
     "primary_pillar": "quantum-info",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "dimensionless / rational SI observable",
-    "codata_or_pdg_anchor": "CODATA 2022 / PDG 2024 rational constants",
-    "characteristic_lab_scale": "Published laboratory regime",
-    "breakdown_scale": "Outside certified PriorRegime domain",
-    "falsification_protocol": {
-      "observable_inequality": "|y_obs - y_th| <= k * sigma",
-      "apparatus_class": "Peer-reviewed experimental setup",
-      "refuting_outcome": "Measured band disjoint from theoretical",
-      "executable_check_ref": "PhysProof.harmonic_oscillator_unit_zero_point_within_decca_casimir_ratio_band"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.HO_energy_eigenstate",

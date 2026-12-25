@@ -17,16 +17,16 @@
     }
   },
   "summary": {
-    "plain_thesis": "Proves in bounded_recovery that ScalarCentralizer and positive modular orbit defects yield uniformly bounded algebra.",
-    "formal_envelope": "Given StandardModularData H, ScalarCentralizer, a free Ultrafilter on Nat, and shrinking bands.",
-    "proof_engine": "Four-phase polarization sums, narrow-band fourth-moment bounds, C*-polar cutoffs, and ultrafilter."
+    "plain_thesis": "Under a condition on the state, vectors that nearly stand still under modular flow, and on which an operator still acts, can be replaced by bounded elements of the algebra.",
+    "formal_envelope": "Needs that only multiples of the identity commute with the state.",
+    "proof_engine": "Averages over the flow, cuts off large values and smooths the result."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Apache-2.0 OpenAI math BoundedRecovery capstone module with zero custom axioms, zero sorrys."
+    "audit_notes": "Vendored from OpenAI's library. The conclusion is packed in the definition `RecoveryConclusion`."
   },
   "literature": {
     "bib_keys": [
@@ -36,24 +36,24 @@
     "lineage": {
       "origin": {
         "bib_key": "Takesaki1970",
-        "ref": "Ch. 10-15",
-        "role": "Spectral subspaces of modular automorphism groups and centralizer structure"
+        "ref": "Modular theory",
+        "role": "Background: the modular flow of a state."
       },
       "direct_formalized_source": {
         "bib_key": "RieffelVanDaele1977",
-        "ref": "Sec. 3-4",
-        "role": "Bounded spectral-subspace approximation in Tomita-Takesaki modular theory"
+        "ref": "Bounded-operator approach",
+        "role": "Background: modular theory with bounded operators."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Enforces narrow-band width twice rho at most one for fourth-moment estimates.",
+    "hypothesis_delta": "Works with frequency bands that shrink to one value.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
-      "mathlib4": "Culminating narrow-band bounded modular recovery.",
-      "physlib_physlean": "Absent in PhysLean/HepLean.",
-      "coq_rocq": "No formalization of spectral-band bounded.",
-      "isabelle_afp": "Absent in Isabelle AFP.",
-      "other_lean": "Capstone recovery theorem of the."
+      "mathlib4": "Mathlib supplies the general background, not this recovery theorem.",
+      "physlib_physlean": "No PhysLean formalization of this recovery theorem is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this recovery theorem is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this recovery theorem is recorded here.",
+      "other_lean": "The proof is vendored from OpenAI's openai/math repository."
     }
   },
   "empirical": {
@@ -66,7 +66,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Pure mathematical von Neumann algebra theory on complex Hilbert spaces.",
       "where_idealization_breaks": [
-        "Algebras with large non-trivial modular centralizers (such as abelian)."
+        "Fails when many elements commute with the state, as in a commutative algebra."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -80,20 +80,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Averages modular phases across narrow spectral bands, clips operator norms via polarCutoff, and re-localizes.",
-    "paper_vs_kernel_trap": "Nonlinear amplitude clipping via polarCutoff destroys compact spectral support, requiring explicit bandFilter smoothing that dilates.",
-    "key_equation_ascii": "ScalarCentralizer S /\\ delta_n -> 0 -> RecoveryConclusion S T s delta",
+    "physical_picture": "Every state of a quantum system carries its own clock, the modular flow. If a sequence of nearly stationary vectors still responds to an operator on average, the theorem finds bounded elements of the algebra itself that do the same job. You recover honest observables from limiting behaviour.",
+    "paper_vs_kernel_trap": "Cutting an operator off to keep it bounded spoils its frequency band. The proof has to smooth it again with `bandFilter`, which widens the band slightly.",
+    "key_equation_ascii": "nearly stationary vectors h_n with T-response > 0   =>   bounded v_n in M with the same frequency and response",
     "glossary_anchors": [
       "classical-choice",
       "mathlib4",
       "omega"
-    ]
+    ],
+    "try_it": "See the clock on one qubit. For a thermal state with energies 0 and E the modular flow turns the off-diagonal entries by the phase exp(i t beta E): ordinary precession, with time measured in units of temperature."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Scalar modular centralizer hypothesis",
       "formal_binder": "(hscalar : S.ScalarCentralizer)",
-      "what_breaks_if_dropped": "Without S.ScalarCentralizer, modular time averages fail to collapse to scalar state.",
+      "what_breaks_if_dropped": "If more than the multiples of the identity commute with the state, averaging over the flow need not give a number.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -111,15 +112,23 @@
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
     "headline_decl": "bounded_recovery",
-    "informal_claim": "Under ScalarCentralizer and positive ultrafilter-averaged modular orbit defect, extracts uniformly norm-bounded algebra.",
+    "informal_claim": "Under the stated condition, a sequence of narrow-band unit vectors with positive average response can be replaced by a uniformly bounded sequence from the algebra.",
     "key_tactic_idioms": [
       "four-phase polarization ",
       "narrow-band fourth-momen",
       "C*-polar cutoff tuning w"
     ],
-    "anti_goodhart_lesson": "Omitting uniform norm control on the recovered algebra sequence.",
+    "anti_goodhart_lesson": "Without a uniform bound the recovered elements would be useless.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Connect scalar-centralizer bounded spectral-band recovery to Connes spectral invariant S(M)."
+  "open_next_step": "Relate the condition to the type of the algebra.",
+  "history": "Takesaki worked out modular theory in 1970, building on Tomita. The recovery theorem comes from OpenAI's 2026 release.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Connes & Rovelli 1994, Von Neumann algebra automorphisms and time-thermodynamics relation",
+      "id": "doi:10.1088/0264-9381/11/12/007"
+    }
+  ]
 }

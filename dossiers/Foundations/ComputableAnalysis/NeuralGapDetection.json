@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "4e97a2b83103baa16c7b52c99c040f213137f4190f92ed44eab2d9118b7b2622",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -12,45 +12,44 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves Weyl's eigenvalue perturbation inequality for real symmetric (IsHermitian over R) matrices from first principles to establish spectral-gap.",
-    "formal_envelope": "Real symmetric n x n matrices (Matrix (Fin n) (Fin n) R with IsHermitian) for Weyl.",
-    "proof_engine": "Compares eigenvalue-below-threshold counts via negative-definite quadratic-form subspaces of matching finite rank, deduces Lipschitz continuity."
+    "plain_thesis": "Weyl's inequality: change a symmetric matrix by a small amount, and no eigenvalue moves by more than the size of the change.",
+    "formal_envelope": "Real symmetric matrices of any finite size. A second part shows that a neural network can approximate the gap between eigenvalues.",
+    "proof_engine": "Counts how many eigenvalues lie below a threshold."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "none",
+    "headline_scope_grade": "clauses",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel finite-dimensional matrix analysis over R (E0, AssertPureKernel, zero custom axioms); formalizes IsHermitian on real matrices."
+    "audit_notes": "Fully proved from first principles."
   },
   "literature": {
     "bib_keys": [
-      "Mathlib4",
-      "PhysProof2026",
+      "Bhatia1997",
       "HastingsKoma2006",
-      "Chiu2025SDPCrown"
+      "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Mathlib4",
-        "ref": "LinearAlgebra.Matrix.Spectrum and EuclideanSpace eigenv",
-        "role": "Supplies orthonormal eigenvector decompositions and sorted eigenvalues0 for Hermitian matrices"
+        "bib_key": "Bhatia1997",
+        "ref": "Matrix Analysis, Chapter III",
+        "role": "Textbook proof of Weyl's inequality."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PhysProof.Foundations.ComputableAnalysis.NeuralGapDetec",
-        "role": "First-principles Weyl perturbation proof, continuous spectral-gap extension, and certified ReLU MLP gap."
+        "ref": "NeuralGapDetection",
+        "role": "Our own proof."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Specializes Weyl perturbation to real symmetric matrices (IsHermitian over R) and extends spectralGapMatrix from the dependent.",
+    "hypothesis_delta": "Treats real symmetric matrices with sorted eigenvalues.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib4 provides Hermitian diagonalization but lacks Weyl eigenvalue perturbation bounds and neural spectral-gap approximation.",
-      "physlib_physlean": "No Weyl matrix perturbation bounds or neural spectral-gap approximators in PhysLean.",
-      "coq_rocq": "Coq MathComp develops Hermitian spectral theory without coupling Weyl Lipschitz continuity.",
-      "isabelle_afp": "Isabelle AFP formalizes matrix diagonalization and Gershgorin bounds, not end-to-end ReLU MLP.",
-      "other_lean": "Unifies matrix perturbation theory and multivariate neural UAT in a single axiom-free Lean 4."
+      "mathlib4": "Mathlib supplies the general background, not Weyl's inequality with the network result.",
+      "physlib_physlean": "No PhysLean formalization of Weyl's inequality with the network result is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of Weyl's inequality with the network result is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of Weyl's inequality with the network result is recorded here.",
+      "other_lean": "No other Lean formalization of Weyl's inequality with the network result is recorded here."
     }
   },
   "empirical": {
@@ -63,7 +62,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Finite-dimensional n x n real symmetric matrices with entries bounded in a fixed compact.",
       "where_idealization_breaks": [
-        "Thermodynamic-limit spectral gap undecidability prevents any single fixed-architecture MLP from deciding infinite-volume gappedness."
+        "For infinite systems no algorithm can decide whether there is a gap."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,20 +76,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Perturbing a real symmetric matrix shifts its quadratic form qf by at most the operator norm, confining each ordered eigenvalue via Weyl's inequality.",
-    "paper_vs_kernel_trap": "Mathlib indexes unsorted eigenvalues over Fin n while sorting eigenvalues0 in antitone descending order over Fin (Fintype.card (Fin n)).",
-    "key_equation_ascii": "qf(B, x) <= qf(A, x) + delta * ||x||^2  ==>  |lambda_k(B) - lambda_k(A)| <= ||B - A||",
+    "physical_picture": "Nudge a symmetric matrix and its eigenvalues move no further than the size of the nudge. That is Weyl's inequality, and it is why a spectral gap can be certified from imperfect data.",
+    "paper_vs_kernel_trap": "The page's name speaks of neural networks, but the headline `weyl` is a theorem on matrices. The network result says that a suitable network exists for matrices of a fixed size; it does not say how to train it.",
+    "key_equation_ascii": "|lambda_k(B) - lambda_k(A)| <= ||B - A||",
     "glossary_anchors": [
       "assert-pure-kernel",
       "mathlib4",
       "omega"
-    ]
+    ],
+    "try_it": "Take the diagonal matrix with entries 2 and 1, and add 0.1 off the diagonal. The eigenvalues become 1.5 +/- sqrt(0.25 + 0.01), that is 2.0099 and 0.9901. Each moved by 0.0099, well under 0.1."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Hermitian symmetry of perturbed matrices A and B",
       "formal_binder": "(hA : A.IsHermitian) (hB : B.IsHermitian)",
-      "what_breaks_if_dropped": "Without IsHermitian, real n x n matrices need not admit real spectra or orthonormal eigenvectorBasis.",
+      "what_breaks_if_dropped": "A matrix that is not symmetric may have complex eigenvalues that jump by much more than the change.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -113,14 +113,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.WeylPerturbation.weyl",
-    "informal_claim": "For any two n x n real symmetric (IsHermitian) matrices A and B, each sorted eigenvalue.",
+    "informal_claim": "For real symmetric matrices A and B, the k-th sorted eigenvalues differ by at most the norm of the change.",
     "key_tactic_idioms": [
       "have",
       "rw",
       "omega",
       "exact"
     ],
-    "anti_goodhart_lesson": "Proving eigenvalue perturbation only for unsorted eigenvector indices permits trivial index swaps across level.",
+    "anti_goodhart_lesson": "Without sorting, one could swap eigenvalues and claim a smaller change.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -135,5 +135,16 @@
       }
     ]
   },
-  "open_next_step": "Derive explicit Frobenius-norm Lipschitz constants for the extended spectral-gap map to extract concrete hidden-neuron."
+  "open_next_step": "Give explicit sizes for the network.",
+  "history": "Weyl proved the inequality in 1912, in work on how drums and rooms vibrate.",
+  "further_reading": [
+    {
+      "citation": "Weyl 1912, Das asymptotische Verteilungsgesetz der Eigenwerte linearer partieller Differentialgleichungen",
+      "id": "doi:10.1007/BF01456804"
+    },
+    {
+      "citation": "Cubitt, Perez-Garcia & Wolf 2015, Undecidability of the spectral gap",
+      "id": "doi:10.1038/nature16059"
+    }
+  ]
 }

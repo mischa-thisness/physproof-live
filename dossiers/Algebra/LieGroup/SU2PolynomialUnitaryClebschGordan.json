@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure mathematical module without physical dynamics upgrading native SU(2) polynomial Clebsch-Gordan injections.",
-    "formal_envelope": "Proves productMatrix unitarity, componentMatrix_equivariant, Schur crossGram orthogonality, two-sided cgMatrix unitarity.",
-    "proof_engine": "Cross-Gram intertwiner orthogonality across distinct irreducible SU(2) degrees."
+    "plain_thesis": "Gives the exact change of basis that sorts two combined spins by total spin, for every pair of spins, and proves that it preserves probabilities.",
+    "formal_envelope": "Covers all pairs of SU(2) representations, built from polynomials.",
+    "proof_engine": "Different total spins are orthogonal because no nonzero map connects them."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Every declaration passes assert_pure_kernel cleanly with zero custom axioms, zero."
+    "audit_notes": "Fully proved for all spins."
   },
   "literature": {
     "bib_keys": [
@@ -32,24 +32,24 @@
     "lineage": {
       "origin": {
         "bib_key": "Humphreys1972",
-        "ref": "Sec. 22.4",
-        "role": "Clebsch-Gordan tensor-product decomposition for sl(2)"
+        "ref": "Section 22",
+        "role": "Background: decomposition of tensor products."
       },
       "direct_formalized_source": {
         "bib_key": "Hall2015",
-        "ref": "App. C",
-        "role": "Unitary Clebsch-Gordan decomposition and channel orthogonality for SU(2)"
+        "ref": "Appendix C",
+        "role": "Clebsch-Gordan theory for SU(2)."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Applies algebraic Schur irreducibility over complex intertwiners crossIntertwiner plus zero-entry.",
+    "hypothesis_delta": "Proves the existence of the unitary matrix; closed formulas for its entries are not derived.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Provides concrete unitary SU(2) Clebsch-Gordan.",
-      "physlib_physlean": "Goes beyond fixed low-dimensional spinor.",
-      "coq_rocq": "No constructive arbitrary-(n,m) unitary SU(2).",
-      "isabelle_afp": "AFP lacks arbitrary-spin unitary SU(2).",
-      "other_lean": "Global compact-group unitary CG matrix."
+      "mathlib4": "Mathlib supplies the general background, not Clebsch-Gordan matrices for all pairs of spins.",
+      "physlib_physlean": "No PhysLean formalization of Clebsch-Gordan matrices for all pairs of spins is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of Clebsch-Gordan matrices for all pairs of spins is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of Clebsch-Gordan matrices for all pairs of spins is recorded here.",
+      "other_lean": "No other Lean formalization of Clebsch-Gordan matrices for all pairs of spins is recorded here."
     }
   },
   "empirical": {
@@ -76,20 +76,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Coupling two SU(2) spin representations decomposes their tensor product into mutually orthogonal channels via cgMatrix.",
-    "paper_vs_kernel_trap": "Raw polynomial injections fail isometry per raw_triplet_not_isometric, requiring Schur cross-Gram orthogonality in cgMatrix.",
-    "key_equation_ascii": "componentMatrix n m r * normalizedMatrix d U = productMatrix n m U * componentMatrix ",
+    "physical_picture": "Two spinning things, taken together, spin in only a few allowed ways. Two spin-1/2 particles make either a triplet of total spin 1 or a single state of spin 0: 2 x 2 = 3 + 1. The Clebsch-Gordan matrix is the exact change of basis for every pair of spins.",
+    "paper_vs_kernel_trap": "The natural formula with polynomials has the right symmetry but the wrong lengths, as `raw_triplet_not_isometric` shows. It must be rescaled for each total spin.",
+    "key_equation_ascii": "(n+1)(m+1) = sum over r = 0..min(n,m) of (n + m - 2r + 1)",
     "glossary_anchors": [
       "mathlib4",
       "isdefeq",
       "pp-pillars"
-    ]
+    ],
+    "try_it": "Use hydrogen: the electron's and the proton's spin form the triplet and the singlet. The tiny energy difference between them gives the 21-centimetre radio line used to map galaxies."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Special unitary determinant-one constraint on U",
       "formal_binder": "(U : SU2)",
-      "what_breaks_if_dropped": "For general unitary matrices in U(2) with non-unit determinant.",
+      "what_breaks_if_dropped": "For matrices with determinant other than 1, the sum rule picks up extra factors.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -107,14 +108,21 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "componentMatrix_equivariant",
-    "informal_claim": "For every coupled channel r and element U in SU2.",
+    "informal_claim": "Gives the exact change of basis that sorts two combined spins by total spin, for every pair of spins, and proves that it preserves probabilities.",
     "key_tactic_idioms": [
       "matrix extensionality ov",
       "Schur cross-Gram intertw"
     ],
-    "anti_goodhart_lesson": "Proving both cgMatrix * cgMatrix^H = 1.",
+    "anti_goodhart_lesson": "Prove that the matrix is unitary on both sides, not only that the dimensions match.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extract closed-form rational-root Wigner 3j matrix entries."
+  "open_next_step": "Derive closed formulas for the entries.",
+  "history": "Clebsch and Gordan found the decomposition for polynomials in the 1860s and 1870s, long before spin was known.",
+  "further_reading": [
+    {
+      "citation": "Ewen & Purcell 1951, Observation of a line in the galactic radio spectrum",
+      "id": "doi:10.1038/168356a0"
+    }
+  ]
 }

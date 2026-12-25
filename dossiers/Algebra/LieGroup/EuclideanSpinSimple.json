@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves Spin(n) has no proper nontrivial connected closed normal subgroups for n >= 3 with n != 4.",
-    "formal_envelope": "Proves continuous_toSpecialOrthogonal, spin_connected_closed_normal_eq_bot_or_top for 3 <= n and n != 4, spin10_compactSimple.",
-    "proof_engine": "Projects N into SO(n), applies SO(n) normal simplicity, and rules."
+    "plain_thesis": "For n >= 3 and n != 4, the group Spin(n) has no proper nontrivial closed connected normal subgroup. In particular Spin(10) is simple.",
+    "formal_envelope": "Holds at the level of groups, built from Clifford algebras.",
+    "proof_engine": "Projects to rotations and uses that SO(n) has the same property."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -34,24 +34,24 @@
     "lineage": {
       "origin": {
         "bib_key": "Humphreys1972",
-        "ref": "Ch. 3",
-        "role": "Simplicity of B_n / D_n series excluding D_2 = A_1 x A_1."
+        "ref": "Chapter 3",
+        "role": "Background: which orthogonal Lie algebras are simple."
       },
       "direct_formalized_source": {
         "bib_key": "Hall2015",
-        "ref": "Ch. 1-2",
-        "role": "Compact connected Lie groups with finite discrete center"
+        "ref": "Chapters 1-2",
+        "role": "Background: compact groups with a finite centre."
       },
       "modern_refinements": []
     },
     "hypothesis_delta": "Encodes compact Lie simplicity topologically via CompactSpace, ConnectedSpace, T2Space, and no small subgroups rather than Lie ideals.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Has abstract LieAlgebra.IsSimple; lacks global.",
-      "physlib_physlean": "Discusses so(10) algebra; lacks global.",
-      "coq_rocq": "Finite simple groups in MathComp.",
-      "isabelle_afp": "Lacks global Spin(n).",
-      "other_lean": "Crowns the concrete Clifford Spin(10)."
+      "mathlib4": "Mathlib supplies the general background, not the simplicity of Spin(n) as a group.",
+      "physlib_physlean": "No PhysLean formalization of the simplicity of Spin(n) as a group is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of the simplicity of Spin(n) as a group is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of the simplicity of Spin(n) as a group is recorded here.",
+      "other_lean": "No other Lean formalization of the simplicity of Spin(n) as a group is recorded here."
     }
   },
   "empirical": {
@@ -64,7 +64,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Holds for all dimensions n >= 3 with n.",
       "where_idealization_breaks": [
-        "Certifies mathematical group simplicity without formalizing RG beta-functions, coupling."
+        "Says nothing about whether nature uses Spin(10)."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -78,19 +78,20 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Because Spin(n) covers SO(n) with a discrete sign kernel, every nontrivial connected normal deformation.",
-    "paper_vs_kernel_trap": "Calling Spin(10) a simple Lie group still permits its discrete two-element center, so kernel simplicity.",
+    "physical_picture": "Rotate a cup held on your palm by one full turn and your arm is twisted; turn again and it comes free. Spin(n) keeps track of that difference. For almost every n it is one indivisible symmetry, but in four dimensions it splits into two copies of SU(2).",
+    "paper_vs_kernel_trap": "Spin(10) has the subgroup {1, -1}, so it is not simple as an abstract group. Lie theory ignores such discrete parts, which is why `ConnectedSpace N` appears. The control `spin10_kernel_nontrivial_proper_control` proves the point.",
     "key_equation_ascii": "n >= 3, n != 4, N <| Spin(n) closed & connected => N = {1} or N = Spin(n)",
     "glossary_anchors": [
       "mathlib4",
       "pp-pillars"
-    ]
+    ],
+    "try_it": "Why exclude n = 4? Write a point of 4-space as a quaternion q. Every rotation is q -> a q b with unit a and b. The left factors and the right factors commute, so the group splits in two."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Connectedness of normal subgroup N in Spin(n) Lie-simpl",
       "formal_binder": "(hconnected : ConnectedSpace N)",
-      "what_breaks_if_dropped": "Without ConnectedSpace N, the discrete sign kernel containing minusOne 0 forms.",
+      "what_breaks_if_dropped": "Without connectedness, {1, -1} is a normal subgroup and the claim fails.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.EuclideanSpin.spin10_kernel_nontrivial_proper_control",
       "witness_module": "PhysProof.Algebra.LieGroup.EuclideanSpinSimple"
@@ -108,16 +109,23 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.EuclideanSpin.spin10_compactSimple",
-    "informal_claim": "Concrete Euclidean Clifford spin group Spin(10) satisfies all seven topological and algebraic fields of CompactSimpleLieGroup.",
+    "informal_claim": "Spin(10) is compact, connected, not commutative, and has no proper nontrivial closed connected normal subgroup.",
     "key_tactic_idioms": [
       "have",
       "exact",
       "rw",
       "apply"
     ],
-    "anti_goodhart_lesson": "Requires ConnectedSpace N rather than abstract group simplicity—which fails.",
+    "anti_goodhart_lesson": "Stating plain group simplicity would be false. The control keeps the claim honest.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Pair CompactSimpleLieGroup (Spin 10) with principal-bundle Ehresmann connections to type-check."
+  "open_next_step": "Pair CompactSimpleLieGroup (Spin 10) with principal-bundle Ehresmann connections to type-check.",
+  "history": "Cartan found spinors in 1913. The splitting in four dimensions is a classical fact about quaternions.",
+  "further_reading": [
+    {
+      "citation": "Baez & Huerta 2010, The algebra of grand unified theories",
+      "id": "doi:10.1090/S0273-0979-10-01294-2"
+    }
+  ]
 }

@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Verifies in Lean Init rational arithmetic (QNat) an E3.5.",
-    "formal_envelope": "Defines QNat rational arithmetic, checkKerrFactorBracket.",
-    "proof_engine": "Pure Init rational-natural cross-multiplication."
+    "plain_thesis": "For the black-hole merger GW250114, the final black hole has a larger area than the two before it, as Hawking's area theorem demands.",
+    "formal_envelope": "Checks nine late time windows, and that they do not overlap with the signal before the merger.",
+    "proof_engine": "Fractions of whole numbers, with brackets for square roots."
   },
   "epistemic_audit": {
     "headline_scope_grade": "special_case",
@@ -23,47 +23,48 @@
     "adversarial_guards": [
       "PhysProof.Validation.RawData.LvkKerrAreaCert.schwarzschild_proxy_passes_while_spinning_kerr_fails_exact"
     ],
-    "audit_notes": "Init-only zero-axiom arithmetic certificate."
+    "audit_notes": "The masses and spins come from fits made outside Lean. Lean checks the areas, not the fits."
   },
   "literature": {
     "bib_keys": [
+      "Hawking1971",
       "DafermosLuk2017",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "DafermosLuk2017",
-        "ref": "arXiv:1710.01722 dynam",
-        "role": "Mathematical general-relativity foundation for dynamical."
+        "bib_key": "Hawking1971",
+        "ref": "PRL 26, 1344 (1971)",
+        "role": "The area theorem."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "LVK C2 split-tier E4 strain gate and E3.5 disjoint-ring",
-        "role": "Specifies QNat area bounds, RingdownModel mode220/mode220Plus221 sweep checks, and full-IMR/pickle quarantine invariants."
+        "ref": "GWOSC strain for GW250114; Zenodo 17018009 and 16740117",
+        "role": "Our own check on public data."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Contains no Lorentzian geometry or Einstein vacuum PDE.",
+    "hypothesis_delta": "Uses the area formula for spinning black holes. The area theorem itself is not proved here.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Bypasses Mathlib4 reals entirely, verifying.",
-      "physlib_physlean": "PhysLean formalizes Lorentz/spacetime algebra rather.",
-      "coq_rocq": "No Kerr black-hole horizon area.",
-      "isabelle_afp": "AFP contains Schwarzschild/geodesic fragments without.",
-      "other_lean": "First Init-only Lean 4 gravitational-wave."
+      "mathlib4": "Mathlib supplies the general background, not black-hole area tests.",
+      "physlib_physlean": "No PhysLean formalization of black-hole area tests is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of black-hole area tests is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of black-hole area tests is recorded here.",
+      "other_lean": "No other Lean formalization of black-hole area tests is recorded here."
     }
   },
   "empirical": {
-    "tier": "E4",
+    "tier": "E3.5",
     "modality": "direct_experiment",
-    "observable": "GWOSC H1/L1 laser-interferometer strain h(t).",
+    "observable": "Strain at the two LIGO detectors for GW250114, and fitted masses and spins.",
     "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "High-SNR stellar-mass binary black-hole coalescences.",
+      "validity_envelope": "Loud mergers of black holes of stellar mass, long enough after the peak.",
       "where_idealization_breaks": [
-        "Near-peak merger regime (t - t_peak ~)."
+        "Close to the peak the final black hole is still settling, and the simple formula does not describe it."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,18 +78,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Checks Hawking Kerr-area bounds in QNat arithmetic across stable ringdown sweeps and disjoint windows.",
-    "paper_vs_kernel_trap": "Strain whitening and MCMC posteriors stay off-kernel, keeping c2PeTierCode at E3.5 with zero bundled raw data.",
-    "key_equation_ascii": "A(M, chi) = 8 * pi * (G*M/c^2)^2 * (1 + sqrt(1))",
+    "physical_picture": "Hawking proved that black holes together never shrink. In January 2025 the clearest gravitational wave so far came from two that merged. It tells us the areas before and after. The new Kerr black hole is bigger than the two old ones together, as he said.",
+    "paper_vs_kernel_trap": "A fit of the whole signal already assumes general relativity, so it cannot test the area theorem. The file therefore uses only the ringing after the merger for the final area. Different steps carry different strength: the time windows come from the raw strain, the areas from fits.",
+    "key_equation_ascii": "A = 8 pi (G M / c^2)^2 (1 + sqrt(1 - chi^2));  before: at most 237,000 km^2;  after: 350,000 km^2",
     "glossary_anchors": [
       "kerr-area"
-    ]
+    ],
+    "try_it": "Use masses 33.6 and 32.2 before and 59.9 after, with spin 0.62. Squares: 2,166 against 3,588. The spin factor lowers the last by 11 percent, to 3,195, still far above the first."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Quarantine of circular full-IMR",
       "formal_binder": "c2FullImrBilbyQuarantined = true (quarantine)",
-      "what_breaks_if_dropped": "c2FullImrBilbyQuarantined is only a static Bool := true.",
+      "what_breaks_if_dropped": "If the full-signal fit were let in, the test would assume its own conclusion.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -117,14 +119,21 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Validation.RawData.LvkKerrAreaCert.schwarzschild_proxy_passes_while_spinning_kerr_fails_exact",
-    "informal_claim": "Declares c2StrainTierCode = 4 and c2PeTierCode = 5.",
+    "informal_claim": "In the late windows of GW250114 the 90 percent lower limit on the final area exceeds the largest area possible before the merger.",
     "key_tactic_idioms": [
       "cases",
       "exact"
     ],
-    "anti_goodhart_lesson": "Testing Hawking's area theorem on full-IMR GR.",
+    "anti_goodhart_lesson": "A test on the full signal would be circular, because the fit assumes the theory that it tests.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Wire LvkKerrAreaCert GWOSC SHA-256 digests."
+  "open_next_step": "Link the certificate to the public strain files by their checksums.",
+  "history": "Hawking proved the theorem in 1971. It was first tested on a merger in 2021, with the first signal, GW150914.",
+  "further_reading": [
+    {
+      "citation": "Isi, Farr, Giesler, Scheel & Teukolsky 2021, Testing the black-hole area law with GW150914",
+      "id": "doi:10.1103/PhysRevLett.127.011103"
+    }
+  ]
 }

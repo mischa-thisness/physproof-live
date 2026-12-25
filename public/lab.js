@@ -1658,7 +1658,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
         ['COMPUTED TAG (k₁·m + k₂ mod p)', tag === undefined ? MISSING : `${tag} (0x${tag.toString(16)})`, 'c-pure', 'lab.crypto.tag'],
         ['EXACT FORGERY BOUND ε', '≤ 1 / (2⁶¹ − 1) ≈ 4.3368 × 10⁻¹⁹ (unconditional)', 'c-live', 'lab.crypto.tag'],
         ['BRANCHLESS RTL FOLD', 'Single-cycle Mersenne fold (hi + lo) proved in pp_mac61_unit', 'c-pure', 'lab.crypto.rtl'],
-        ['SHANNON / rANS BOUND', 'SourceCoding.lean (Dual B3+E3) · zero computational axioms', '', 'lab.crypto.rtl'],
+        ['SHANNON / rANS BOUND', 'SourceCoding.lean (B3) · zero computational axioms', '', 'lab.crypto.rtl'],
       ]) {
         const cell = tip(domEl('div', 'lab-kv-cell'), tk);
         cell.append(domEl('span', 'lab-kv-k', k), domEl('span', `lab-kv-v ${cls}`.trim(), v));

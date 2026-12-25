@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Constructs three two-qutrit boundary star-algebra representations of 3x3 bulk qutrit operators on the 27-dimensional.",
-    "formal_envelope": "Pure-kernel 27×27 matrix theorems prove code-subspace intertwining (reconstruct_encoder: reconstruct k A * encoder = encoder * A) and adjoint stability.",
-    "proof_engine": "Reversible joint decoders, conjugate-transpose matrix identities, and norm_num."
+    "plain_thesis": "In a quantum code with three particles, any change to the hidden message can be made by acting on any two of them. Three different operations do the same thing.",
+    "formal_envelope": "Proved for every operation on the hidden message. No single particle can do it.",
+    "proof_engine": "Exact arithmetic with 27 by 27 matrices."
   },
   "epistemic_audit": {
     "headline_scope_grade": "special_case",
@@ -23,35 +23,35 @@
     "adversarial_guards": [
       "PhysProof.ThreeQutritOperatorReconstruction.no_single_logicalX"
     ],
-    "audit_notes": "100% pure kernel (0 custom axioms, 0 sorry); pairwise distinctness across k."
+    "audit_notes": "Fully proved for this one code. Nothing about gravity is proved."
   },
   "literature": {
     "bib_keys": [
-      "Almheiri2019Islands",
+      "Almheiri2015QEC",
       "Pastawski2015",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Almheiri2019Islands",
-        "ref": "Sec. 1 (entanglement-wedge reconstruction)",
-        "role": "Subregion duality and bulk operator reconstruction on overlapping boundary wedges"
+        "bib_key": "Almheiri2015QEC",
+        "ref": "Secs. 3-4",
+        "role": "Holography as an error-correcting code."
       },
       "direct_formalized_source": {
         "bib_key": "Pastawski2015",
-        "ref": "Sec. 2.1, Eq. (2.7)-(2.9)",
-        "role": "Three-qutrit holographic toy model of Almheiri-Dong-Harlow bulk operator reconstruction"
+        "ref": "Sec. 2",
+        "role": "Pushes operations from the inside to the edge."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Formalizes Almheiri-Dong-Harlow / Pastawski et al. (2015) Sec.",
+    "hypothesis_delta": "The smallest example of an idea from holography, with exact and not approximate recovery.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Uses Matrix.conjTranspose and ZMod 3.",
-      "physlib_physlean": "No AdS/CFT bulk operator reconstruction.",
-      "coq_rocq": "None",
-      "isabelle_afp": "None",
-      "other_lean": "None"
+      "mathlib4": "Mathlib supplies the general background, not this example of holographic recovery.",
+      "physlib_physlean": "No PhysLean formalization of this example of holographic recovery is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this example of holographic recovery is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this example of holographic recovery is recorded here.",
+      "other_lean": "No other Lean formalization of this example of holographic recovery is recorded here."
     }
   },
   "empirical": {
@@ -62,9 +62,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Exact code-subspace operator algebra reconstruction on the 27-dimensional 3-qutrit boundary.",
+      "validity_envelope": "The code with three three-level particles.",
       "where_idealization_breaks": [
-        "Approximate holographic codes with gravitational 1/N tails require Petz-map."
+        "Real holographic codes recover the message only approximately."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -78,19 +78,20 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In holographic quantum error correction, a bulk logical observable like logicalZ admits three distinct two-qutrit boundary representations via reconstruct k.",
-    "paper_vs_kernel_trap": "Informal accounts treat wedge reconstructions as equal globally, whereas reconstruct k A agrees across overlapping pairs only after intertwining with encoder.",
-    "key_equation_ascii": "reconstruct_k(A) * V = V * A  (k in {0,1,2}),  V^H * liftSingle_k(B) * V = (Tr(B)/3) ",
+    "physical_picture": "In holography one event deep inside can be described from different parts of the edge. It sounds impossible until you see it in three particles: `reconstruct` gives three different operations, on three different pairs, that do the same to the hidden message.",
+    "paper_vs_kernel_trap": "The three operations are not equal. They agree only on states of the code, and `off_code_diagonal_control` shows a state outside the code where they differ.",
+    "key_equation_ascii": "reconstruct_k(A) V = V A,   k = 0, 1, 2",
     "glossary_anchors": [
       "holographic-entropy",
       "assert-pure-kernel"
-    ]
+    ],
+    "try_it": "The secret 0 is stored as 000 + 112 + 221, the secret 1 as 011 + 120 + 202. To turn 0 into 1, shift each of the last two particles by 1, counting 2 + 1 as 0. Or leave the last one alone and shift the first two by 1 and 2. Both give the same three terms."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Hermiticity of bulk logical observable A",
       "formal_binder": "(hA : A.IsHermitian)",
-      "what_breaks_if_dropped": "In reconstruct_hermitian, dropping hA : A.IsHermitian invalidates (reconstruct k A).IsHermitian because reconstruct_adjoint maps A to its conjugate transpose.",
+      "what_breaks_if_dropped": "If the operation is not its own mirror image, neither is the rebuilt one.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -108,14 +109,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.ThreeQutritOperatorReconstruction.reconstruct_encoder",
-    "informal_claim": "For every two-qutrit boundary pair index k in Fin 3 and operator A, reconstruct k A * encoder equals encoder * A on the code subspace.",
+    "informal_claim": "For each of the three pairs and every operation A on the message, the operation rebuilt on that pair acts on coded states exactly as A does.",
     "key_tactic_idioms": [
       "simp",
       "have",
       "rw",
       "norm_num"
     ],
-    "anti_goodhart_lesson": "Verify both on-code equivalence (reconstruct_encoder) and off-code distinctness (off_code_diagonal_control) so distinct boundary representatives cannot collapse.",
+    "anti_goodhart_lesson": "Two things that agree on the code need not be equal. Test them outside it too.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -130,5 +131,6 @@
       }
     ]
   },
-  "open_next_step": "Generalize exact reversible-decoder operator pushing to multi-layer HaPPY tensor trees."
+  "open_next_step": "Extend it to networks with several layers.",
+  "history": "Almheiri, Dong and Harlow explained in 2015 that holography works like an error-correcting code. Pastawski, Yoshida, Harlow and Preskill built network models the same year."
 }

@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Re-exports the pure-kernel vendored OAI.Heisenberg theorem (scope=clauses) establishing convergent lattice dynamics and low-temperature translation-invariant KMS states with spontaneous.",
-    "formal_envelope": "Covers d >= 3, ell >= 1, and beta >= beta0.",
-    "proof_engine": "Direct pure-kernel projection of the vendored OAI.Heisenberg dynamics and KMS existence theorem verified."
+    "plain_thesis": "In three or more dimensions, the nearest-neighbour quantum Heisenberg ferromagnet has a magnetized thermal state at every low enough temperature.",
+    "formal_envelope": "Covers every spin from 1/2 up, every dimension d >= 3, and every inverse temperature beyond some beta_0. The magnetization is at least a quarter of its maximum.",
+    "proof_engine": "Applies the vendored theorem, which also proves that the time evolution of the infinite lattice exists."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
@@ -39,7 +39,7 @@
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
         "ref": "OAI.Heisenberg KMS ordering and dynamics",
-        "role": "Vendored Lean 4 proof of convergent lattice dynamics and low-temperature ferromagnetic KMS."
+        "role": "Vendored Lean 4 proof of the lattice dynamics and of the ordered low-temperature states."
       },
       "modern_refinements": []
     },
@@ -63,7 +63,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Infinite-volume d-dimensional (d >= 3) translation-invariant quantum Heisenberg lattice systems in thermal KMS equilibrium.",
       "where_idealization_breaks": [
-        "Real ferromagnetic crystals possess dipolar demagnetizing fields and magnetocrystalline spin-orbit anisotropy that break."
+        "Real magnets also have dipole forces and preferred crystal directions, which this model leaves out."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,20 +77,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In three or more spatial dimensions below a critical Curie temperature, quantum spin-wave fluctuations remain bounded.",
-    "paper_vs_kernel_trap": "Unconditional nearest-neighbor spin-1/2 3D Heisenberg ferromagnet spontaneous magnetization remains a famous open problem; scope=clauses flags that this theorem holds.",
+    "physical_picture": "Every fridge magnet relies on this, and it resisted proof for decades. Cool a three-dimensional grid of tiny quantum magnets, each preferring to line up with its neighbours, and below some temperature a spontaneous magnetization appears: they all agree on a direction.",
+    "paper_vs_kernel_trap": "This is a large claim. Long-range order was proved for the antiferromagnet in 1978, but for the quantum ferromagnet it stayed open. The vendored Hamiltonian is H = -sum of S.S over nearest neighbours, so `spontaneous_magnetization` states exactly that problem. It gives no value for the critical temperature.",
     "key_equation_ascii": "DynamicsConverges d ℓ ∧ ∃ β₀ : ℝ, 0 < β₀ ∧ ∀ β : ℝ, β₀ ≤ β → ∃ ω : State d ℓ, TranslationInvariant ω ∧ IsKMS β ω ∧ (ω.functional (spinZ d ℓ 0)).im = 0 ∧ (ℓ : ℝ) / 8 ≤ (ω.functional (spinZ d ℓ 0)).re",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",
       "pp-pillars"
-    ]
+    ],
+    "try_it": "Vary the dimension. In one and two dimensions thermal ripples destroy the order, as Mermin and Wagner proved. From three on it survives. The proved floor is l/8, a quarter of the full magnetization l/2."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Spatial lattice dimension at least three",
       "formal_binder": "(hd : 3 ≤ d)",
-      "what_breaks_if_dropped": "In dimensions d = 1 and d = 2, the Mermin-Wagner-Hohenberg theorem forbids continuous SU(2).",
+      "what_breaks_if_dropped": "In one and two dimensions the Mermin-Wagner theorem forbids spontaneous magnetization at any positive temperature.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -113,12 +114,12 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Physics.CondensedMatter.HeisenbergKMS.spontaneous_magnetization",
-    "informal_claim": "For every spatial dimension d >= 3 and integer parameter ell >= 1 in OAI.Heisenberg, lattice.",
+    "informal_claim": "In three or more dimensions, the nearest-neighbour quantum Heisenberg ferromagnet has a magnetized thermal state at every low enough temperature.",
     "key_tactic_idioms": [
       "exact upstream KMS state",
       "assert_pure_kernel axiom"
     ],
-    "anti_goodhart_lesson": "Proving KMS state existence without a nonzero spontaneous magnetization order parameter would trivially succeed.",
+    "anti_goodhart_lesson": "A thermal state without order always exists. The content is the lower bound on the magnetization.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -133,5 +134,21 @@
       }
     ]
   },
-  "open_next_step": "Connect OAI.Heisenberg.DynamicsConverges to native PhysProof Lieb-Robinson locality velocity bounds on finite-range lattice spin algebras."
+  "open_next_step": "Connect OAI.Heisenberg.DynamicsConverges to native PhysProof Lieb-Robinson locality velocity bounds on finite-range lattice spin algebras.",
+  "history": "Dyson, Lieb and Simon proved order for quantum antiferromagnets in 1978. Their method does not reach the ferromagnet.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Dyson, Lieb & Simon 1978, Phase transitions in quantum spin systems with isotropic and nonisotropic interactions",
+      "id": "doi:10.1007/BF01106729"
+    },
+    {
+      "citation": "Mermin & Wagner 1966, Absence of ferromagnetism or antiferromagnetism in one- or two-dimensional isotropic Heisenberg models",
+      "id": "doi:10.1103/PhysRevLett.17.1133"
+    },
+    {
+      "citation": "Correggi, Giuliani & Seiringer 2015, Validity of the spin-wave approximation for the free energy of the Heisenberg ferromagnet",
+      "id": "doi:10.1007/s00220-015-2402-0"
+    }
+  ]
 }

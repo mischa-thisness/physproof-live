@@ -12,43 +12,44 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Vertical L6-to-L0 bridge coupling C_twoPart_TR and 3-channel encoder dissipation directly to PhysProofSoC.LandauerTile 64-bit hardware.",
-    "formal_envelope": "Pure-CIC_0 register-bank erasure envelope, exact bitVec64ToBits correspondence to LandauerTile, finite-bath Reeb-Wolf heat.",
-    "proof_engine": "Single-scrutinee structural induction (0 axioms), Fin.sum_univ_def flatten identities, Reeb-Wolf register."
+    "plain_thesis": "Follows an idea down to a joule: a description has a length in bits, the bits sit in registers, registers get overwritten, and each 1 that becomes a 0 costs heat.",
+    "formal_envelope": "Proved for a model of a layered network on 64-bit registers.",
+    "proof_engine": "Joins the results of four other pages in one inequality."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Clean-room CC0-1.0 PP-0248 vertical bridge with explicit (hw : 0 < P.wMin) hypothesis threaded after AF-1 (pure kernel, zero sorry)."
+    "audit_notes": "Proved for the model, under its listed assumptions. No chip was measured."
   },
   "literature": {
     "bib_keys": [
       "Landauer1961",
+      "ReebWolf2014",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
         "bib_key": "Landauer1961",
         "ref": "Sec. 2",
-        "role": "Physical heat lower bound on irreversible logical erasure"
+        "role": "Heat of erasing a bit."
       },
       "direct_formalized_source": {
-        "bib_key": "PhysProof2026",
-        "ref": "PP-0248 / Vertical Thread #4",
-        "role": "Coupling PP-0246/PP-0242 MDL Pareto fronts directly to PhysProofSoC.LandauerTile"
+        "bib_key": "ReebWolf2014",
+        "ref": "New J. Phys. 16, 103011 (2014)",
+        "role": "The bound for finite surroundings."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Guards finite-bath Reeb-Wolf bounds with 0 < epsilon <= 1/2 against Nernst.",
+    "hypothesis_delta": "A small error in erasing is allowed. Perfect erasing with finite surroundings is impossible.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "none",
-      "physlib_physlean": "none",
-      "coq_rocq": "none",
-      "isabelle_afp": "none",
-      "other_lean": "none"
+      "mathlib4": "Mathlib supplies the general background, not this chain from description to heat.",
+      "physlib_physlean": "No PhysLean formalization of this chain from description to heat is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this chain from description to heat is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this chain from description to heat is recorded here.",
+      "other_lean": "No other Lean formalization of this chain from description to heat is recorded here."
     }
   },
   "empirical": {
@@ -59,9 +60,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Register-grid (R_t + 2) x (|V| + R_s + 3).",
+      "validity_envelope": "Networks written out on a grid of 64-bit registers.",
       "where_idealization_breaks": [
-        "Unconstrained trace families without cycle-accurate RTL execution semantics."
+        "Real chips waste far more heat than this minimum."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,20 +76,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Links abstract Kolmogorov two-part compression all the way down to bit-level 1->0 flip-flop erasures.",
-    "paper_vs_kernel_trap": "Allowing epsilon = 0 in a finite-dimensional bath is vacuously unsatisfiable by Nernst's Third Law.",
-    "key_equation_ascii": "bankListErasures(traceToBankList T) = traceTotalBitErasures T <= 64*(R_t+2)*(|V|+R_s+3)",
+    "physical_picture": "From an idea to a joule. A description has a length in bits, the bits sit in registers, registers get overwritten, and `traceTotalBitErasures` counts every 1 that becomes a 0. Each of them costs heat. One inequality joins all the links.",
+    "paper_vs_kernel_trap": "Asking for perfect erasure would make the theorem empty: no finite surroundings can do it. So the statement asks for an error between 0 and 1/2.",
+    "key_equation_ascii": "ones wiped <= 64 x (loops + 2) x (vocabulary + prompt + 3)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "lean4",
       "mathlib4"
-    ]
+    ],
+    "try_it": "A small case: 2 loops, a vocabulary of 10 and a prompt of 3 fill 4 x 16 = 64 registers of 64 bits. That is at most 4,096 bits wiped, or 1.2 x 10^-17 joules at room temperature."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Strictly positive finite-bath erasure error tolerance 0",
       "formal_binder": "(hε0 : 0 < ε) (hε : ε ≤ 1 / 2)",
-      "what_breaks_if_dropped": "In any finite-dimensional Gibbs bath, erasureError > 0 by Nernst's Third.",
+      "what_breaks_if_dropped": "With an allowed error of zero the hypothesis can never be met.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -106,16 +108,23 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.InformationThermodynamics.PhysicalMDLSiliconBridge.physical_mdl_silicon_vertical_bridge",
-    "informal_claim": "64-bit LandauerTile register-bank erasures equal the pure-CIC_0 bit-list erasure counter, lower-bound finite-bath.",
+    "informal_claim": "In the model, the best trade-off between short descriptions and little heat exists, and its heat covers at least the bits wiped from the registers.",
     "key_tactic_idioms": [
       "induction",
       "rw",
       "simp",
       "linarith"
     ],
-    "anti_goodhart_lesson": "Couple hardware erasure terms directly inside the Pareto objective.",
+    "anti_goodhart_lesson": "A hypothesis that nothing can satisfy makes a theorem empty. Check that it can be met.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Bind EncoderHardwareTrace transitions directly to cycle-accurate PhysProofOS/PhysProofSoC RV64I instruction traces."
+  "open_next_step": "Use the recorded steps of a real processor model.",
+  "history": "Rolf Landauer wrote in 1961 that forgetting costs heat, and later that information is physical.",
+  "further_reading": [
+    {
+      "citation": "Shaw, Cohan, Eisenstein & Toutanova 2025, Bridging Kolmogorov complexity and deep learning",
+      "id": "arxiv:2509.22445"
+    }
+  ]
 }

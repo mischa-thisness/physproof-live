@@ -27,7 +27,7 @@
       "PhysProof.hom_1987_excludes_randomized_classical_model",
       "PhysProof.hom_modern_excludes_randomized_classical_model"
     ],
-    "audit_notes": "Deterministic kernel_only harness audit (49 decls, grade=none)."
+    "audit_notes": "The source of the recorded modern visibility is unverified, so that entry does not count as evidence."
   },
   "literature": {
     "bib_keys": [

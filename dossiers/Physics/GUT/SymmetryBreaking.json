@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves the SU(5) adjoint stabilizer isomorphism and SU(2) FMS gauge-invariant composite Higgs (PP-0255), retiring FmsMechanismHolds.placeholder.",
-    "formal_envelope": "5x5 SU(5) centralizers, Z2 Elitzur bounds, and pure-kernel SU(2) FMS composites with radial and two-link hopping controls.",
-    "proof_engine": "Distinct eigenvalues -v/3 and v/2 annihilate off-diagonal 3x2 blocks; center-shift Haar symmetry powers FMS."
+    "plain_thesis": "Builds combinations of the Higgs field that do not depend on the gauge, and shows that small ripples in them are the usual Higgs particle.",
+    "formal_envelope": "Treats SU(2) on a lattice, Elitzur's bound on a finite lattice, and the part of SU(5) that leaves a chosen Higgs value fixed.",
+    "proof_engine": "Uses symmetry of the averages under a sign flip, and distinct eigenvalues of a 5 x 5 matrix."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.fms_countercontrols_nonvacuous"
     ],
-    "audit_notes": "Pure kernel (0 sorry, 0 custom axioms); PP-0255 cleanly retires FmsMechanismHolds.placeholder."
+    "audit_notes": "Fully proved for finite lattices. No statement about the continuum."
   },
   "literature": {
     "bib_keys": [
@@ -34,17 +34,17 @@
     "lineage": {
       "origin": {
         "bib_key": "OsterwalderSeiler1978",
-        "ref": "Sec. 3-4",
-        "role": "Lattice gauge-Higgs"
+        "ref": "Sections 3-4",
+        "role": "Background: gauge theories with a Higgs field on a lattice."
       },
       "direct_formalized_source": {
-        "bib_key": "Krippendorf2026SU5Lean",
-        "ref": "Sec. 2-3",
-        "role": "SU(5) stabilizer"
+        "bib_key": "FrohlichMorchioStrocchi1981",
+        "ref": "Gauge-independent composites",
+        "role": "Describes the Higgs effect without breaking the gauge symmetry."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "5x5 centralizer and finite-lattice FMS.",
+    "hypothesis_delta": "Finite lattices and one 5 x 5 matrix.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Matrix/Subgroup.",
@@ -78,13 +78,14 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Hypercharge VEV splits eigenvalues (-v/3, v/2) to restrict SU(5) to the Standard Model, while gauge-invariant FMS composites bypass Elitzur's <Phi> = 0 theorem.",
-    "paper_vs_kernel_trap": "Textbooks invoke spontaneous local gauge breaking despite Elitzur forbidding nonzero local VEVs; FMS replaces naive VEVs with gauge-invariant composites.",
-    "key_equation_ascii": "inclSM.range = vevStabilizer(v != 0) <= SU(5); <Phi> = 0",
+    "physical_picture": "Textbooks say the Higgs field breaks a gauge symmetry. Elitzur's theorem says it cannot: a gauge symmetry is a redundancy in the description, and the average of anything that depends on the description is zero. What is really seen are combinations that do not depend on it, as Frohlich, Morchio and Strocchi (FMS) showed.",
+    "paper_vs_kernel_trap": "The usual picture, `<Phi> = v`, holds only after a gauge has been chosen. The theorem works without that choice. It covers finite lattices, where every average is a finite integral.",
+    "key_equation_ascii": "|Phi|^2 = (v + eta)^2 = v^2 + 2 v eta + eta^2",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger"
-    ]
+    ],
+    "try_it": "Give everyone their own compass, free to turn. The average direction of an arrow then means nothing. The angle between two neighbouring arrows, compared through the link between them, still does."
   },
   "counterfactuals": [
     {
@@ -108,13 +109,24 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.fms_mechanism_statement",
-    "informal_claim": "Gauge-invariant FMS composites replace naive local Higgs VEVs.",
+    "informal_claim": "The FMS composites do not depend on the gauge, and to first order in the ripple eta they equal v^2 + 2 v eta.",
     "key_tactic_idioms": [
       "simp"
     ],
-    "anti_goodhart_lesson": "Avoid placeholder symmetry-breaking axioms.",
+    "anti_goodhart_lesson": "An axiom that assumes a nonzero Higgs average would contradict Elitzur's theorem.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Generalize Elitzur to arbitrary compact groups."
+  "open_next_step": "Extend the result to any compact group.",
+  "history": "Elitzur proved his theorem in 1975. Frohlich, Morchio and Strocchi gave the gauge-independent picture in 1981.",
+  "further_reading": [
+    {
+      "citation": "Elitzur 1975, Impossibility of spontaneously breaking local symmetries",
+      "id": "doi:10.1103/PhysRevD.12.3978"
+    },
+    {
+      "citation": "Maas 2019, Brout-Englert-Higgs physics: from foundations to phenomenology",
+      "id": "doi:10.1016/j.ppnp.2019.02.003"
+    }
+  ]
 }

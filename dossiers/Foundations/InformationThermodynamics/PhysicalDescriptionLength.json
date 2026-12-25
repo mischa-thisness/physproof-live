@@ -12,43 +12,45 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves the three-channel physical dissipation floor (Landauer overwrite, W_2 layer clock transport, register retention AM-GM).",
-    "formal_envelope": "Couples Landauer, cell-probe, and W2 bounds over (R_t + 2) layers.",
-    "proof_engine": "Cauchy-Schwarz over nonuniform layer durations, AM-GM lower bound, coercivity box truncation."
+    "plain_thesis": "Run a computer fast and it wastes energy pushing charge around. Run it slowly and it wastes energy staying awake. This finds the cheapest speed in between, and links it to how well data can be compressed.",
+    "formal_envelope": "Proved for a model with three kinds of heat: erasing, moving and holding.",
+    "proof_engine": "Uses that a sum a/t + b t is smallest where both parts are equal."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Clean-room CC0-1.0 whole-graded PP-0246 module (AF-1 relaxed hwMin : 0 <= wMin with zero-work identity witnesses; 0 sorry, 0 custom axioms)."
+    "audit_notes": "Fully proved for the model. Its parameters are not measured."
   },
   "literature": {
     "bib_keys": [
       "Landauer1961",
+      "Bennett1973",
+      "Aurell2011OptimalLandauer",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
         "bib_key": "Landauer1961",
         "ref": "Sec. 2",
-        "role": "Thermodynamic cost of irreversible bit erasure"
+        "role": "Heat of erasing a bit."
       },
       "direct_formalized_source": {
-        "bib_key": "PhysProof2026",
-        "ref": "PP-0246 / DR-20261221-F596",
-        "role": "Three-channel physical dissipation and finite thermo-MDL Pareto optimum"
+        "bib_key": "Aurell2011OptimalLandauer",
+        "ref": "Main result",
+        "role": "Heat of moving a system in finite time."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Refuses unconditional R_t * k_B T ln 2 Landauer heat; isolates overwrite erasure.",
+    "hypothesis_delta": "A smooth cost for moving charge in finite time, taken from the theory of optimal transport.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "none",
-      "physlib_physlean": "none",
-      "coq_rocq": "none",
-      "isabelle_afp": "none",
-      "other_lean": "none"
+      "mathlib4": "Mathlib supplies the general background, not this model of computing heat.",
+      "physlib_physlean": "No PhysLean formalization of this model of computing heat is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this model of computing heat is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this model of computing heat is recorded here.",
+      "other_lean": "No other Lean formalization of this model of computing heat is recorded here."
     }
   },
   "empirical": {
@@ -59,9 +61,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Overdamped finite-time layer transport with positive mobility and non-negative W_2 shift w_min >= 0 (strict positivity w_min > 0 required explicitly for AM-GM optimum and divergence bounds).",
+      "validity_envelope": "A model of a layered computer with friction.",
       "where_idealization_breaks": [
-        "Ballistic adiabatic superconducting circuits where P_hold approaches zero"
+        "Superconducting circuits can hold data almost for free, and then slower is always better."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,20 +77,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Running a deeper or wider looped encoder faster lowers register-retention leakage but spikes Wasserstein-2 clock transport.",
-    "paper_vs_kernel_trap": "Reversible bijections pay zero heat in bennett_reversible_channelA_zero; only irreversible bit erasure triggers Landauer cost.",
-    "key_equation_ascii": "E_dyn(R_t, R_s, tau) >= 2*(R_t+2)*w_min*sqrt((|V|+R_s+3)*P_hold/mu)",
+    "physical_picture": "Run a computer fast and it wastes energy pushing charge around. Run it slowly and its registers leak while they wait. Somewhere between lies the cheapest speed, `optimalLayerDuration`, and the page proves that it is the best one.",
+    "paper_vs_kernel_trap": "Computing itself need not cost anything. `bennett_reversible_channelA_zero` shows that a reversible step pays no erasure heat; only forgetting does.",
+    "key_equation_ascii": "cost(t) = a/t + b t >= 2 sqrt(a b),   best at t = sqrt(a/b)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "lean4",
       "mathlib4"
-    ]
+    ],
+    "try_it": "Take a = 4 and b = 1. At t = 1 the cost is 5, at t = 4 it is 5 again, and at t = 2 it is 4, the lowest. The two curves cross exactly there."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Positive register holding power P_hold > 0",
       "formal_binder": "(hholdPower : 0 < holdPower)",
-      "what_breaks_if_dropped": "If P_hold = 0, sending layer duration tau -> infinity drives dynamic transport.",
+      "what_breaks_if_dropped": "If holding data costs nothing, the cheapest speed is infinitely slow.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -106,16 +109,23 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.InformationThermodynamics.PhysicalDescriptionLength.physical_description_length_synthesis",
-    "informal_claim": "The three-channel encoder dissipation satisfies the AM-GM lower bound attained at optimalLayerDuration, contrasts zero-heat.",
+    "informal_claim": "In this model the heat is at least the cost of erasing plus the best running cost, and the best running cost is reached at one definite speed.",
     "key_tactic_idioms": [
       "have",
       "nlinarith",
       "field_simp",
       "linarith"
     ],
-    "anti_goodhart_lesson": "Never claim k_B T ln 2 heat per step without erasure.",
+    "anti_goodhart_lesson": "Not every step costs k T ln 2. Only erasing does.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Couple the abstract PhysicalEncoderThermoSpec parameters directly to measured CMOS gate capacitance."
+  "open_next_step": "Fill in measured values for a real chip.",
+  "history": "Landauer set the price of forgetting in 1961, and Bennett showed in 1973 that computing can avoid it. Aurell and colleagues found the cost of haste in 2011.",
+  "further_reading": [
+    {
+      "citation": "Aurell, Gawedzki, Mejia-Monasterio, Mohayaee & Muratore-Ginanneschi 2012, Refined second law of thermodynamics for fast random processes",
+      "id": "doi:10.1007/s10955-012-0478-x"
+    }
+  ]
 }

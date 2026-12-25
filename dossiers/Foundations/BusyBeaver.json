@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "6dbb2521aa5769a3c326d30786f86004467f354acbdf84b953878d5bf072159c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+    "empirical_links_sha256": "4168aa2df2056e49b51ea2b30380c74bee34f2e1de9693d6a2f8562f29db5938"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -12,12 +12,12 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Defines computable AST-size Busy Beaver functions over Mathlib partial recursive codes and proves they eventually.",
-    "formal_envelope": "Pure-kernel formalization (three standard Lean axioms via assert_pure_kernel) over finite sets of Nat.Partrec.Code.",
-    "proof_engine": "Constructs explicit finite code enumerations codesOfSizeLe, extracts minimal evaln halting witnesses."
+    "plain_thesis": "Take all programs of a given size that eventually stop, and ask how long the slowest one runs. The answer grows faster than anything a computer can calculate.",
+    "formal_envelope": "Proved for programs measured by the size of their syntax, not for Turing machines with a number of states.",
+    "proof_engine": "A formula that kept up could be used to decide which programs stop."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "none",
+    "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
@@ -30,34 +30,36 @@
       "PhysProof.BusyBeaver.KcSettle_not_bounded_by_computable",
       "PhysProof.BusyBeaver.no_computable_spectral_gap_stabilization_horizon"
     ],
-    "audit_notes": "Verified pure-kernel under assert_pure_kernel (propext, Classical.choice, Quot.sound only; zero sorrys, zero custom axioms)."
+    "audit_notes": "Fully proved. No single value of the function is computed here."
   },
   "literature": {
     "bib_keys": [
-      "NielsenChuang2010",
+      "Rado1962",
+      "Aaronson2020",
+      "bbchallenge2025",
       "Mathlib4"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "NielsenChuang2010",
-        "ref": "Ch. 3.1 (Turing computability, halting undecidability)",
-        "role": "Foundational computability treatment underlying Rado-style Busy Beaver non-computability and dominance"
+        "bib_key": "Rado1962",
+        "ref": "Bell Syst. Tech. J. 41, 877 (1962)",
+        "role": "Introduces the function and proves its growth."
       },
       "direct_formalized_source": {
         "bib_key": "Mathlib4",
-        "ref": "Computability.PartrecCode (Nat.Partrec.Code, eval, eval)",
-        "role": "Concrete partial-recursive code syntax and step-indexed evaluator over which codeSize and BBFuelSize."
+        "ref": "Computability.PartrecCode",
+        "role": "Supplies the programs and their step counter."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces Turing-machine state-symbol counting with structural AST node count codeSize over Mathlib Nat.Partrec.Code.",
+    "hypothesis_delta": "Size is the number of symbols in Mathlib's own programming language, so the famous values do not apply.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Extends Mathlib Computability.PartrecCode with decidable finite AST-size enumerations.",
-      "physlib_physlean": "No computability or Busy Beaver formalizations in PhysLean.",
-      "coq_rocq": "Coq Library of Undecidability Proofs covers halting undecidability.",
-      "isabelle_afp": "AFP Universal_Turing_Machine proves halting undecidability on TMs rather.",
-      "other_lean": "Complements bbchallenge small-TM deciders with asymptotic computable dominance."
+      "mathlib4": "Mathlib supplies the general background, not the growth of this Busy Beaver function.",
+      "physlib_physlean": "No PhysLean formalization of the growth of this Busy Beaver function is recorded here.",
+      "coq_rocq": "A Coq proof gives the value for five states.",
+      "isabelle_afp": "No Isabelle/AFP formalization of the growth of this Busy Beaver function is recorded here.",
+      "other_lean": "No other Lean formalization of the growth of this Busy Beaver function is recorded here."
     }
   },
   "empirical": {
@@ -68,9 +70,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Exact mathematical metatheory for unbounded natural-number partial-recursive computations evaluated on input.",
+      "validity_envelope": "Mathlib's partial recursive programs, run on input 0.",
       "where_idealization_breaks": [
-        "Finite-memory hardware with B state bits must revisit configurations before."
+        "Real machines have finite memory and must repeat themselves."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -84,20 +86,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Among all programs up to a fixed syntactic size that eventually halt, the Busy Beaver.",
-    "paper_vs_kernel_trap": "Paper treatments take the maximum over halting programs informally, whereas the Lean kernel requires a total.",
-    "key_equation_ascii": "∃ N : ℕ, ∀ k : ℕ, N ≤ k → f k < BBFuelSize k",
+    "physical_picture": "Take all programs of a given size that eventually stop. How long can the slowest run? This is the Busy Beaver number. It grows faster than anything a computer could ever calculate, or it could be used to decide which programs stop.",
+    "paper_vs_kernel_trap": "The function is perfectly well defined, `BBFuelSize`, and still no program computes it. It exists; it is just out of reach.",
+    "key_equation_ascii": "for every computable f:  f(k) < BB(k)  for all large k",
     "glossary_anchors": [
       "computability-bb-ck",
       "assert-pure-kernel",
       "noncomputable"
-    ]
+    ],
+    "try_it": "For Turing machines the record runs are 1, 6, 21, 107 and 47,176,870 steps for 1 to 5 states. The last value was settled in 2024, with a proof checked in Coq. Nobody expects to learn the sixth."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Halting domain premise in haltFuelCode_isSome",
       "formal_binder": "(h : (eval c 0).Dom)",
-      "what_breaks_if_dropped": "For a diverging code, haltFuelCode defaults to 0 while evaln 0 c.",
+      "what_breaks_if_dropped": "For a program that never stops, no number of steps is enough.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -115,13 +118,13 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.BusyBeaver.BBFuelSize_eventually_gt",
-    "informal_claim": "For every total computable function on natural numbers, the AST-size Busy Beaver halting.",
+    "informal_claim": "For every computable function f there is a size beyond which the longest halting run always exceeds f.",
     "key_tactic_idioms": [
       "Classical.by_cases on (e)",
       "Finset.le_sup over codes",
       "Nat.Partrec.Code.evaln f"
     ],
-    "anti_goodhart_lesson": "Defining Busy Beaver over all codes without assigning a finite fallback.",
+    "anti_goodhart_lesson": "A maximum over programs that stop needs a proof that they stop. The definition demands it.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -136,5 +139,6 @@
       }
     ]
   },
-  "open_next_step": "Connect BBFuelSize growth at small concrete AST thresholds to explicit multi-tape."
+  "open_next_step": "Compute the function for the smallest sizes.",
+  "history": "Tibor Rado invented the game in 1962. A volunteer project, the bbchallenge, settled five states in 2024."
 }

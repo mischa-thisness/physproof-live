@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure CIC_0 global energy-pumping handoff and upright Aff4 contraction replay.",
-    "formal_envelope": "Formalizes 189 declarations (35 theorems) in AcrobotHybrid4DCert.",
-    "proof_engine": "Pure-kernel CIC0 certificate replay verified without axioms."
+    "plain_thesis": "Replays, in whole numbers, key steps of a certificate for a controller that swings a two-link pendulum up and then balances it.",
+    "formal_envelope": "The energy half is checked on all 216 boxes of its grid. Of the 981 boxes for balancing, the headline checks two, among them the tightest.",
+    "proof_engine": "Lean's kernel evaluates the arithmetic."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
@@ -23,33 +23,34 @@
     "adversarial_guards": [
       "PhysProof.NeuralControl.KernelReplay.AcrobotHybrid4DCert.acrobot_tightest_leaf_ok"
     ],
-    "audit_notes": "Deterministic AST-verified certificate audit (189 decls, 35 theorems, grade=none)."
+    "audit_notes": "Uses no axioms. Altered controllers are rejected."
   },
   "literature": {
     "bib_keys": [
+      "Chiu2025SDPCrown",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
         "bib_key": "PhysProof2026",
         "ref": "AcrobotHybrid4DCert",
-        "role": "Primary repository formalization"
+        "role": "Our own certificate."
       },
       "direct_formalized_source": {
-        "bib_key": "PhysProof2026",
-        "ref": "PhysProof.Targets.NeuralControl.KernelReplay.AcrobotHybrid4DCert",
-        "role": "Direct Lean 4 kernel module"
+        "bib_key": "Chiu2025SDPCrown",
+        "ref": "Background",
+        "role": "Bounds for neural networks."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Zero external Mathlib/TauCeti imports; pure Lean 4 kernel proof.",
+    "hypothesis_delta": "Whole-number models of the two halves, with one check that the first hands over inside the region of the second.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
-      "mathlib4": "None (standalone PhysProof module).",
-      "physlib_physlean": "None.",
-      "coq_rocq": "None.",
-      "isabelle_afp": "None.",
-      "other_lean": "PhysProof repository."
+      "mathlib4": "Mathlib supplies the general background, not this certificate.",
+      "physlib_physlean": "No PhysLean formalization of this certificate is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this certificate is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this certificate is recorded here.",
+      "other_lean": "No other Lean formalization of this certificate is recorded here."
     }
   },
   "empirical": {
@@ -60,9 +61,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Exact Lean 4 kernel theorem scope.",
+      "validity_envelope": "Whole-number models of a two-link pendulum with one motor.",
       "where_idealization_breaks": [
-        "Does not extend beyond the explicit kernel-checked hypotheses."
+        "Says nothing by itself about a real robot."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -76,16 +77,17 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Certifies a four-dimensional hybrid acrobot controller by replaying Q4.11 polytope energy-pumping handoff and upright affine contraction steps inside the kernel.",
-    "paper_vs_kernel_trap": "Empirical simulation trajectories test finitely many rollouts, whereas polytope interval arithmetic covers every continuous state inside the certified region.",
-    "key_equation_ascii": "x in P => A_aff * x + b_aff in P_next",
-    "glossary_anchors": []
+    "physical_picture": "Swinging a gymnast, or an acrobot, up to a handstand takes two skills: pumping energy, then balancing. The hard moment is the handover. This page checks the arithmetic of the first half, of the catch and of a sample of the second.",
+    "paper_vs_kernel_trap": "`checkTreeGeometry4` shows that the 981 boxes fill the region without gaps. That the controller passes in each of them is not part of the statement.",
+    "key_equation_ascii": "energy error(next) <= (127/128) energy error(now);   V(next) <= (31/32) V(now)",
+    "glossary_anchors": [],
+    "try_it": "Read the two factors as speeds. The energy error halves in about 89 steps, the balancing error in 22. So swinging up is slow and catching is quick."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Energy-pumping control grid check",
       "formal_binder": "(checkEnergyGrid 0 0 energyWEdges energyEEdges = false)",
-      "what_breaks_if_dropped": "With zero torque (zeroMLP4), checkLeafPath4 rejects acrobotPassiveSpec on acrobotTightestPath.",
+      "what_breaks_if_dropped": "With zero torque nothing pumps energy, and the grid check returns false.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -103,13 +105,24 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.NeuralControl.KernelReplay.AcrobotHybrid4DCert.acrobot_global_energy_passive_u0_rejected",
-    "informal_claim": "4D Hybrid Acrobot Q4.11 Polytope CROWN Cert: Pure CIC_0 global energy-pumping handoff and upright Aff4 contraction replay.",
+    "informal_claim": "Without any torque, the check of the energy grid fails.",
     "key_tactic_idioms": [
       "pure-kernel replay"
     ],
-    "anti_goodhart_lesson": "Verify full theorem acrobot_global_energy_passive_u0_rejected directly inside the Lean 4 kernel without native_decide.",
+    "anti_goodhart_lesson": "Turn the motor off and the check must fail. It does.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend verification coverage with companion runtime benchmarks."
+  "open_next_step": "Prove that all 981 boxes pass.",
+  "history": "Mark Spong described the swing-up problem for the acrobot in 1995.",
+  "further_reading": [
+    {
+      "citation": "Spong 1995, The swing up control problem for the Acrobot",
+      "id": "doi:10.1109/37.341864"
+    },
+    {
+      "citation": "Yang et al. 2024, Lyapunov-stable neural control for state and output feedback",
+      "id": "arxiv:2404.07956"
+    }
+  ]
 }

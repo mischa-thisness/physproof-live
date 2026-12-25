@@ -1,6 +1,6 @@
 {
   "name": "physproof-live",
-  "version": "0.19.46",
+  "version": "0.19.51",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -17,7 +17,7 @@
     "deploy": "wrangler deploy",
     "deploy:verify": "node scripts/deploy_check.mjs",
     "types": "wrangler types",
-    "check": "tsc --noEmit",
+    "check": "node scripts/typecheck.mjs",
     "test": "npm run test:unit && npm run test:serial",
     "test:unit": "node --test --test-timeout=180000 \"tests/!(ui_bugs|speed_legibility|trust_proxy_docs_glossary).test.mjs\"",
     "test:serial": "node --test --test-timeout=180000 --test-concurrency=1 tests/trust_proxy_docs_glossary.test.mjs tests/ui_bugs.test.mjs tests/speed_legibility.test.mjs",

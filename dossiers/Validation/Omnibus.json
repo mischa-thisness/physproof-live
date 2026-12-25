@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "da981c5a3e4a84c83ece900fc7e9ce6c4d014d65de65dd85cf05a02795b57609",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+    "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
   },
   "coverage_tier": "kernel_only",
   "provenance": {
@@ -12,18 +12,18 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Aggregates all 264 predictions, raw discharges, and the pi Lab.",
-    "formal_envelope": "Checks 69 kernel declarations in Omnibus.",
-    "proof_engine": "Verified via Lean 4 kernel (simp, intro)."
+    "plain_thesis": "The index of the project's tests: 264 predictions, each a number with its error, next to a theory.",
+    "formal_envelope": "Counts the list and checks each entry.",
+    "proof_engine": "Lean's kernel does the arithmetic."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "none",
+    "headline_scope_grade": "special_case",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
       "PhysProof.refutation_omnibus"
     ],
-    "audit_notes": "Deterministic kernel_only harness audit (69 decls, grade=none)."
+    "audit_notes": "An index, not a new result."
   },
   "literature": {
     "bib_keys": [
@@ -33,16 +33,16 @@
       "origin": {
         "bib_key": "PhysProof2026",
         "ref": "Omnibus",
-        "role": "Primary repository formalization"
+        "role": "Index of tests"
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PhysProof.Validation.Omnibus",
-        "role": "Direct Lean 4 kernel module"
+        "ref": "Omnibus",
+        "role": "Index of tests"
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Exact kernel verification harness matching repository specification.",
+    "hypothesis_delta": "Quality varies between entries.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
       "mathlib4": "Distinct PhysProof verification or vendored PDE module.",
@@ -60,9 +60,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Compile-time Lean 4.36 kernel verification scope.",
+      "validity_envelope": "As good as the published numbers.",
       "where_idealization_breaks": [
-        "Applies only within declared formal hypothesis regime."
+        "Agreement does not prove a theory."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -99,5 +99,11 @@
       }
     ]
   },
-  "open_next_step": "Keep RootGates parity."
+  "open_next_step": "Keep RootGates parity.",
+  "further_reading": [
+    {
+      "citation": "Tiesinga, Mohr, Newell & Taylor 2021, CODATA recommended values of the fundamental physical constants: 2018",
+      "id": "doi:10.1103/RevModPhys.93.025010"
+    }
+  ]
 }

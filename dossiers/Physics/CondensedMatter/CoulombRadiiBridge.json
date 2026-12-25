@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure-kernel bridge module re-exporting the Thomas-Fermi outer atomic radii theorem from OAI.NeutralAtom: for any sequence of normalized (N+1)-electron neutral Coulomb ground.",
+    "plain_thesis": "In a heavy neutral atom, the radius that leaves m electrons outside scales like m^(-1/3), with a constant that is the same for every element.",
     "formal_envelope": "Quantifies over normalized (N+1)-electron ground-state sequences and proves EReal convergence to OAI.NeutralAtom.bTF for upper and lower radii.",
     "proof_engine": "Thin bridge discharging the asymptotic Tendsto statement from vendored OAI.NeutralAtom via exact, simp, and AssertPureKernel."
   },
@@ -34,8 +34,8 @@
     "lineage": {
       "origin": {
         "bib_key": "GlimmJaffe1987",
-        "ref": "Quantum Coulomb many-body bounds and semiclassical dens",
-        "role": "Rigorous mathematical physics heritage underlying universal atomic size bounds."
+        "ref": "General reference",
+        "role": "Background on quantum many-body systems only. The theory of heavy atoms is due to Lieb, Simon and Solovej."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
@@ -78,14 +78,15 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Electrostatic screening gives heavy neutral atoms a universal outer electron tail whose upper and lower radii scale with m^(-1/3) toward bTF.",
-    "paper_vs_kernel_trap": "This bridge file uses zero tactics (neither exact nor simp), delegating directly via term application OAI.NeutralAtom.generalized_outer_radii Psi hPsi; existence of normalized ground.",
-    "key_equation_ascii": "lim_{m -> inf} [ m^(1/3) * R_upper(Psi, m) ] = C_TF (in EReal, neutral Z = N + 1)",
+    "physical_picture": "Uranium has 92 electrons and hydrogen one, yet the atoms are close in size. This is a precise version: count electrons from the outside in, and the outer radius that leaves m of them outside scales as m^(-1/3), with a constant that does not depend on the element.",
+    "paper_vs_kernel_trap": "The limits come in a fixed order: first the nuclear charge goes to infinity, then m. So the theorem describes the outer part of very heavy atoms, not any atom in the periodic table. It takes the ground states as given and does not prove that they exist.",
+    "key_equation_ascii": "m^(1/3) * R(m) --> (81 pi^2 / 2)^(1/3) = 7.37, for the largest and the smallest limiting radius",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",
       "mathlib4"
-    ]
+    ],
+    "try_it": "Put m = 8 into the formula: R = 7.37 / 2 = 3.7 in atomic units. Then m = 27 gives 2.5. The element never enters."
   },
   "counterfactuals": [
     {
@@ -114,7 +115,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Physics.CondensedMatter.CoulombRadii.neutral_atom_outer_radii_asymptotic",
-    "informal_claim": "For every sequence Psi of normalized ground-state wavefunctions of neutral (N+1)-electron non-relativistic Coulomb atoms, both m^(1/3) * upperRadius Psi.",
+    "informal_claim": "In a heavy neutral atom, the radius that leaves m electrons outside scales like m^(-1/3), with a constant that is the same for every element.",
     "key_tactic_idioms": [],
     "anti_goodhart_lesson": "Defining outer atomic radius over real numbers with silent zero-fallback on unbounded tails could hide divergence; formulating.",
     "difficulty_tier": "grad_research"
@@ -126,5 +127,17 @@
     "os_rom": null,
     "featured_decls": []
   },
-  "open_next_step": "Pair the outer-radius m^(1/3) limit with an explicit proof of ground-state existence for neutral atoms."
+  "open_next_step": "Pair the outer-radius m^(1/3) limit with an explicit proof of ground-state existence for neutral atoms.",
+  "history": "Lieb and Simon made Thomas-Fermi theory rigorous in 1977. Solovej proved the matching result in Hartree-Fock theory in 2003.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Solovej 2003, The ionization conjecture in Hartree-Fock theory",
+      "id": "doi:10.4007/annals.2003.158.509"
+    },
+    {
+      "citation": "Lieb 1981, Thomas-Fermi and related theories of atoms and molecules",
+      "id": "doi:10.1103/RevModPhys.53.603"
+    }
+  ]
 }

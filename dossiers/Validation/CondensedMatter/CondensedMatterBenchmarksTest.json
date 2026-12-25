@@ -24,7 +24,7 @@
       "PhysProof.high_tc_cuprate_strong_coupling_falsified",
       "PhysProof.pre2019_KJ_excluded"
     ],
-    "audit_notes": "Deterministic kernel_only harness audit (58 decls, grade=none)."
+    "audit_notes": "Its gap ratio, 3.53, is the theoretical constant, so it does not count as evidence."
   },
   "literature": {
     "bib_keys": [

@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes norm-continuous unitary Heisenberg evolution and Lieb-Robinson commutator light-cone bounds for quantum operator algebras.",
-    "formal_envelope": "Bounded continuous linear operators on complete complex Hilbert spaces.",
-    "proof_engine": "Normed-algebra operator exponentials, Frechet time-derivative interaction representations."
+    "plain_thesis": "In a quantum system on a lattice, a disturbance needs time to travel: outside a widening cone its effect is exponentially small.",
+    "formal_envelope": "The headline is the first step, a bound on commutators. The cone itself is another theorem of the module.",
+    "proof_engine": "Expands the time evolution and counts paths between two places."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.QuantumInfo.LiebRobinson.negControl_overlapping_support_refutes_zero_time_lightcone"
     ],
-    "audit_notes": "Pure-kernel CC0-1.0 proof with zero sorry and zero custom axioms."
+    "audit_notes": "Fully proved for finite lattices with bounded interactions."
   },
   "literature": {
     "bib_keys": [
@@ -33,24 +33,24 @@
     "lineage": {
       "origin": {
         "bib_key": "BratteliRobinson1987",
-        "ref": "Thm. 6.2.4",
-        "role": "Operator-algebraic formulation of the Lieb-Robinson propagation bound."
+        "ref": "Section 6.2",
+        "role": "Textbook proof of the Lieb-Robinson bound."
       },
       "direct_formalized_source": {
         "bib_key": "BratteliRobinson1987",
-        "ref": "Ch. 6.2",
-        "role": "Bounded-derivation Duhamel expansion and finite-group-velocity commutator series."
+        "ref": "Section 6.2",
+        "role": "Textbook proof of the Lieb-Robinson bound."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Uses norm-continuous NormedSpace.exp on bounded operators over Fintype interaction hypergraphs.",
+    "hypothesis_delta": "Finite lattices and bounded operators.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib4 supplies NormedSpace.exp and ContinuousLinearMap.",
-      "physlib_physlean": "Absent from PhysLean/HepLean.",
-      "coq_rocq": "No formalized Lieb-Robinson lattice light-cone.",
-      "isabelle_afp": "AFP covers bounded operators but.",
-      "other_lean": "First pure-kernel Lean 4 formalization."
+      "mathlib4": "Mathlib supplies the general background, not Lieb-Robinson bounds.",
+      "physlib_physlean": "No PhysLean formalization of Lieb-Robinson bounds is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of Lieb-Robinson bounds is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of Lieb-Robinson bounds is recorded here.",
+      "other_lean": "No other Lean formalization of Lieb-Robinson bounds is recorded here."
     }
   },
   "empirical": {
@@ -61,9 +61,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Bounded local lattice Hamiltonians with finite interaction degree.",
+      "validity_envelope": "Finite lattices with interactions between nearby sites.",
       "where_idealization_breaks": [
-        "Long-range power-law interactions with small decay exponents."
+        "Interactions that reach far can break the cone."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,19 +77,20 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Finite-range interactions constrain non-relativistic operator spreading inside an effective light cone via commOp_norm_le.",
-    "paper_vs_kernel_trap": "Lattice papers differentiate infinite-volume exponentials formally, whereas heisenbergEvo works over bounded operators on complete Hilbert spaces.",
-    "key_equation_ascii": "||[exp(itH) A exp(-itH), B]|| <= 2 ||A|| ||B|| (c |t|)^d / d!",
+    "physical_picture": "Quantum systems on a lattice have their own speed limit. Disturb one site and for a while the distant sites cannot know. Outside a widening light cone the effect is not exactly zero, but it is smaller than anything you could measure.",
+    "paper_vs_kernel_trap": "The headline `commOp_norm_le` is a simple inequality that holds at any time. The physics is in the count of paths, which gives the factor (c t)^d / d!.",
+    "key_equation_ascii": "|| [A(t), B] || <= 2 |A| |B| (c t)^d / d!   for sites at distance d",
     "glossary_anchors": [
       "causal-firewall",
       "mathlib4"
-    ]
+    ],
+    "try_it": "Take c t = 2. At distance 5 the factor is 2^5 / 5! = 0.27, at distance 10 it is 0.0003, and at distance 20 it is 4 x 10^-13. The effect falls off a cliff."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Self-adjointness of bounded Hamiltonian generator",
       "formal_binder": "(hK : IsSelfAdjoint K)",
-      "what_breaks_if_dropped": "Dropping IsSelfAdjoint breaks unitaryExp_mem_unitary and norm_heisenbergEvo, permitting exponential operator-norm.",
+      "what_breaks_if_dropped": "Without a self-adjoint generator the evolution can blow up, and the norms are not kept.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -107,16 +108,27 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.QuantumInfo.LiebRobinson.commOp_norm_le",
-    "informal_claim": "Bounded Hilbert-space operators satisfy the submultiplicative commutator norm bound, enabling.",
+    "informal_claim": "The commutator of two bounded operators has norm at most twice the product of their norms.",
     "key_tactic_idioms": [
       "have",
       "rw",
       "exact",
       "simp"
     ],
-    "anti_goodhart_lesson": "Proving commutator bounds only at t = 0.",
+    "anti_goodhart_lesson": "A bound at time zero alone would say nothing about speed.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend finite-hypergraph hop bounds to power-law decaying interactions."
+  "open_next_step": "Extend the bound to interactions that fall off with a power of the distance.",
+  "history": "Lieb and Robinson proved the bound in 1972. In 2012 Cheneau and colleagues watched such a cone in a gas of cold atoms.",
+  "further_reading": [
+    {
+      "citation": "Lieb & Robinson 1972, The finite group velocity of quantum spin systems",
+      "id": "doi:10.1007/BF01645779"
+    },
+    {
+      "citation": "Cheneau et al. 2012, Light-cone-like spreading of correlations in a quantum many-body system",
+      "id": "doi:10.1038/nature10748"
+    }
+  ]
 }

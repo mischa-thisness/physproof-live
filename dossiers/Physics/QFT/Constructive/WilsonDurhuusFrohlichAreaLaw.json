@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves the 4D Durhuus-Frohlich Wilson area law (PP-0254) and bounded L^2 transfer square roots (PP-0007).",
-    "formal_envelope": "4D SU(N) (N>=2) tori at 0<beta<=1/160 with sigma(beta)>log 2 and explicit N=1 control.",
-    "proof_engine": "Temporal slab factorization, Haar fiber vanishing, Frobenius contraction, and WilsonTransferL2SquareRoot."
+    "plain_thesis": "In four dimensions, for every SU(N) with N at least 2, the average of a Wilson loop falls exponentially with the area it encloses, if the coupling is strong enough.",
+    "formal_envelope": "Periodic lattices of any size with 0 < beta <= 1/160. The case N = 1 is a proved control with no decay.",
+    "proof_engine": "Cuts the lattice into time slices and shows that each slice contributes a small factor."
   },
   "epistemic_audit": {
     "headline_scope_grade": "special_case",
@@ -29,13 +29,14 @@
   "literature": {
     "bib_keys": [
       "OsterwalderSeiler1978",
-      "DurhuusFrohlich1980"
+      "DurhuusFrohlich1980",
+      "Wilson1974"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "OsterwalderSeiler1978",
-        "ref": "Sec. 3-5",
-        "role": "Lattice reflection positivity and confinement"
+        "bib_key": "Wilson1974",
+        "ref": "PRD 10, 2445 (1974)",
+        "role": "Proposes the area law as the sign of quark confinement."
       },
       "direct_formalized_source": {
         "bib_key": "DurhuusFrohlich1980",
@@ -78,13 +79,14 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Each temporal slab contracts a spatial Wilson line by <= (12(1-exp(-2 beta)))^R uniformly in box size L.",
-    "paper_vs_kernel_trap": "At N=1, W(R,T)=1 identically with zero decay; wilsonW_N_one_violates_area_law proves N>=2 is sharp.",
+    "physical_picture": "Pull two quarks apart and the field between them stays a narrow tube with a constant pull, so the energy grows with distance and the quarks never come free. On the lattice this shows up as a Wilson loop that falls with its area. The theorem proves that fall when the coupling is strong.",
+    "paper_vs_kernel_trap": "The range beta <= 1/160 is far from the couplings used in simulations, near beta = 6 for SU(3). Nothing here reaches weak coupling or the continuum. The control `wilsonW_N_one_violates_area_law` shows that N = 1 has no decay.",
     "key_equation_ascii": "|<W(R,T)>| <= exp(-sigma(beta) R T)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger"
-    ]
+    ],
+    "try_it": "Compare two laws for a loop with sides R and T: area decay falls with R x T, perimeter decay with 2(R + T). For R = T = 10 that is 100 against 40. Only the first keeps quarks bound."
   },
   "counterfactuals": [
     {
@@ -108,7 +110,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.WilsonDurhuusFrohlichAreaLaw.wilsonW_durhuusFrohlich_area_law_beta",
-    "informal_claim": "4D SU(N) (N>=2) strong-coupling Wilson loops satisfy |<W(R,T)>| <= exp(-sigma(beta) R T) uniformly in L.",
+    "informal_claim": "For N >= 2 and 0 < beta <= 1/160, four-dimensional SU(N) Wilson loops obey |<W(R,T)>| <= exp(-sigma(beta) R T) on every periodic lattice.",
     "key_tactic_idioms": [
       "calc",
       "linarith"
@@ -117,5 +119,12 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Widen beta convergence radius via polymer expansion."
+  "open_next_step": "Extend the proof to a wider range of beta.",
+  "history": "Wilson proposed the area law as the sign of confinement in 1974. Durhuus and Frohlich found the slice argument in 1980.",
+  "further_reading": [
+    {
+      "citation": "Creutz 1980, Monte Carlo study of quantized SU(2) gauge theory",
+      "id": "doi:10.1103/PhysRevD.21.2308"
+    }
+  ]
 }

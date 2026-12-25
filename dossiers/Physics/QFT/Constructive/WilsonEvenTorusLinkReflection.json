@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves Osterwalder-Seiler link reflection positivity and matrix Cauchy-Schwarz inequalities on periodic SU(N) d-tori of even side length.",
-    "formal_envelope": "Covers periodic even-side 2m d-tori, antipodal Haar link doubling, scalar reflection positivity, matrix pairing.",
-    "proof_engine": "Splits torus links across two antipodal link cuts, applies crossing-link Haar doubling."
+    "plain_thesis": "In lattice gauge theory on a ring of even length, correlations across a mirror obey a Cauchy-Schwarz inequality, and a pattern times its mirror image never averages below zero.",
+    "formal_envelope": "Covers SU(N) in any dimension with side 2m and beta >= 0.",
+    "proof_engine": "Splits the lattice at two opposite cuts and treats the links that cross them."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -25,7 +25,7 @@
       "PhysProof.WilsonEvenTorusLinkReflection.crossingPlaqEven_not_positive",
       "PhysProof.WilsonEvenTorusLinkReflection.even_crossing_not_normal"
     ],
-    "audit_notes": "Pure-kernel verified across 127 asserted declarations with zero sorrys or custom axioms, generalizing side-four."
+    "audit_notes": "Fully proved for every even side."
   },
   "literature": {
     "bib_keys": [
@@ -35,24 +35,24 @@
     "lineage": {
       "origin": {
         "bib_key": "OsterwalderSeiler1978",
-        "ref": "Sec. 2, Thm. 2.1",
-        "role": "Link-plane reflection positivity of Wilson lattice gauge theory"
+        "ref": "Section 2",
+        "role": "Proves reflection positivity for lattice gauge theory."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
         "ref": "WilsonLinkReflection",
-        "role": "Generalizes L=4 crossing-link Haar doubling and matrix pairings to L=2m"
+        "role": "Our own proof, extended from side 4 to every even side."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Textbook proofs gauge-fix open crossing links to identity, whereas Lean preserves periodic torus holonomy.",
+    "hypothesis_delta": "Keeps the links that cross the cuts, where textbooks set them to 1.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Has ZMod(2m) and Bochner integrals.",
-      "physlib_physlean": "No Osterwalder-Seiler link reflection positivity.",
-      "coq_rocq": "None.",
-      "isabelle_afp": "None.",
-      "other_lean": "First general even-torus SU(N) link."
+      "mathlib4": "Mathlib supplies the general background, not reflection positivity for lattice gauge theory.",
+      "physlib_physlean": "No PhysLean formalization of reflection positivity for lattice gauge theory is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of reflection positivity for lattice gauge theory is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of reflection positivity for lattice gauge theory is recorded here.",
+      "other_lean": "No other Lean formalization of reflection positivity for lattice gauge theory is recorded here."
     }
   },
   "empirical": {
@@ -65,7 +65,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Single-plaquette SU(N) Wilson measures on periodic d-tori of even side L.",
       "where_idealization_breaks": [
-        "Odd-side periodic tori lacking two symmetric link-bisecting cut planes"
+        "A ring of odd length has no such mirror."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -79,19 +79,20 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Bisecting an even periodic torus along antipodal link cuts at coordinates 0 and m splits configurations.",
-    "paper_vs_kernel_trap": "Closed periodic loops prevent gauge-fixing both antipodal crossing planes to identity, so glueEven factors crossing links.",
-    "key_equation_ascii": "E[F * conj(theta_link F)] >= 0; |<F, G>_RP|^2 <= <F, F>_RP * <G, G>_RP",
+    "physical_picture": "Hold a mirror to the lattice. Take any measurement on one side, multiply by its mirror image on the other, and the average is never negative. This one property, reflection positivity, turns a statistical model into a quantum theory with non-negative probabilities.",
+    "paper_vs_kernel_trap": "On a ring the mirror cuts two sets of links, not one. Fixing both sets to 1 by a choice of gauge is not allowed, since a loop round the ring is measurable. `glueEven` handles both cuts.",
+    "key_equation_ascii": "<F, G>^2 <= <F, F> <G, G>,   <F, F> >= 0",
     "glossary_anchors": [
       "aqft-wightman",
       "mathlib4"
-    ]
+    ],
+    "try_it": "Draw rings of 5 and 6 sites and look for a mirror that cuts two links and passes through no site. The ring of 6 has one. The ring of 5 does not: its mirror always hits a site."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Even periodic side length",
       "formal_binder": "(z : ZMod (2 * m))",
-      "what_breaks_if_dropped": "On odd periodic cycles, negation fixes only zero while tangent reflection fixes one.",
+      "what_breaks_if_dropped": "On a ring of odd length, a mirror that cuts a link on one side passes through a site on the opposite side.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -109,7 +110,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "actual_matrix_sq_le_even",
-    "informal_claim": "At nonnegative coupling on periodic d-tori of even side 2m, bounded measurable half-space matrix.",
+    "informal_claim": "For SU(N) lattice gauge theory on a ring of even length with beta >= 0, the mirror pairing obeys the Cauchy-Schwarz inequality.",
     "key_tactic_idioms": [
       "have",
       "exact",
@@ -120,5 +121,12 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Link arbitrary even-side L=2m link reflection positivity to the self-adjoint temporal transfer."
+  "open_next_step": "Use the result to build the transfer matrix for every even side.",
+  "history": "Osterwalder and Schrader found the property for continuous space in 1973, and Osterwalder and Seiler for lattice gauge theory in 1978.",
+  "further_reading": [
+    {
+      "citation": "Fröhlich, Israel, Lieb & Simon 1978, Phase transitions and reflection positivity I",
+      "id": "doi:10.1007/BF01940327"
+    }
+  ]
 }

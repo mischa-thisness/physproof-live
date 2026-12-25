@@ -32,7 +32,7 @@
       "origin": {
         "bib_key": "GlimmJaffe1987",
         "ref": "Background",
-        "role": "Context for the energy per site in infinite volume."
+        "role": "General background on infinite systems."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
@@ -75,14 +75,15 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Particles that repel each other settle into triangles, like vortices in a superconductor.",
+    "physical_picture": "Honeycombs, vortices in a superconductor and pennies on a table all settle into triangles. The triangular lattice theorem says why: for a whole family of repulsive forces, no pattern of the same density has lower energy.",
     "paper_vs_kernel_trap": "The main step of `triangular_lattice_universal_energy_minimum` is the vendored proof; only local finiteness is derived here.",
     "key_equation_ascii": "g admissible, C of density 1: E_lattice(g) <= E(g, C)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",
       "mathlib4"
-    ]
+    ],
+    "try_it": "Take the square lattice of density one as a first rival. Its nearest neighbours are at distance 1. In the triangular lattice of the same density they are at 1.075, so a short-range repulsion costs less."
   },
   "counterfactuals": [
     {
@@ -131,5 +132,21 @@
       }
     ]
   },
-  "open_next_step": "Extend admissibility from exp(-t) to t^(-s), with t the squared distance."
+  "open_next_step": "Extend admissibility from exp(-t) to t^(-s), with t the squared distance.",
+  "history": "Montgomery proved in 1988 that the triangular lattice is best among lattices. Cohn and Kumar conjectured in 2007 that it is best among all patterns. The dimensions 8 and 24 were settled in 2022.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Cohn & Kumar 2007, Universally optimal distribution of points on spheres",
+      "id": "doi:10.1090/S0894-0347-06-00546-7"
+    },
+    {
+      "citation": "Montgomery 1988, Minimal theta functions",
+      "id": "doi:10.1017/S0017089500007047"
+    },
+    {
+      "citation": "Cohn, Kumar, Miller, Radchenko & Viazovska 2022, Universal optimality of the E8 and Leech lattices and interpolation formulas",
+      "id": "doi:10.4007/annals.2022.196.3.3"
+    }
+  ]
 }

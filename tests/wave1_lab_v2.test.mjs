@@ -87,9 +87,9 @@ test('Wave 1 Shard Budgets & Epistemic Anti-Theater Integrity (lab-v2, lab-omnib
     assert.ok(typeof c.spdx_tier === 'string' && c.spdx_tier.length > 3, `${c.id} missing spdx_tier`);
     const targetTier = c.target_etier ?? c.etier;
     if (c.id === 'C1' || c.id === 'C3a') {
-      assert.equal(targetTier, 4, `${c.id} target_etier must be 4`);
+      assert.equal(targetTier, 5, `${c.id} counts its data outside the kernel, so target_etier must be 5`);
       assert.equal(c.status, 'VERIFIED', `${c.id} Wave 2 campaign must be VERIFIED`);
-      assert.equal(c.achieved_etier, 4, `${c.id} achieved_etier must be 4`);
+      assert.equal(c.achieved_etier, 5, `${c.id} counts its data outside the kernel, so achieved_etier must be 5`);
       assert.ok(typeof c.run_receipt === 'string' && c.run_receipt.includes('colab:exp-'), `${c.id} must carry Colab run_receipt`);
       assert.equal(c.attestation_receipt, null, `${c.id} must keep attestation_receipt null until Ed25519 sign`);
       assert.ok(Array.isArray(c.proof_keys) && c.proof_keys.length >= 2, `${c.id} must wire >=2 Wasm proof_keys`);
@@ -153,7 +153,7 @@ test('Wave 1 #lab v2 Pure Logic, Anti-Theater Badges, Bridge Evaluators (B1-B4) 
   );
 
   // Epistemic tier & anti-theater planned/pending honesty (#90 GW1)
-  assert.ok(etierV2Meta(4).label.includes('E4') && etierV2Meta(4).label.includes('RAW KERNEL'));
+  assert.ok(etierV2Meta(4).label.includes('E4') && etierV2Meta(4).label.includes('COUNTS IN KERNEL'));
   assert.ok(etierV2Meta(5).label.includes('E3.5') && etierV2Meta(5).label.includes('OFF-KERNEL'));
   assert.ok(etierV2Meta(3).label.includes('E3'));
   const unrunC1 = campaignTierMeta({ id: 'C1', wave: 'W2', etier: 4, status: 'planned_w2' });
@@ -161,7 +161,7 @@ test('Wave 1 #lab v2 Pure Logic, Anti-Theater Badges, Bridge Evaluators (B1-B4) 
   assert.ok(unrunC1.label.includes('TARGET etier=4') && unrunC1.label.includes('PLANNED W2'));
   const achievedC1 = campaignTierMeta({ id: 'C1', wave: 'W2', etier: 4, status: 'VERIFIED', attestation_receipt: 'ed25519:abc' });
   assert.equal(achievedC1.achieved, true);
-  assert.ok(achievedC1.label.includes('E4 · 100% RAW KERNEL'));
+  assert.ok(achievedC1.label.includes('E4 · COUNTS IN KERNEL'));
   const pendingB1 = bridgeTierMeta({ id: 'B1', wave: 'W1', etier: 3, lean_status: 'pending' });
   assert.equal(pendingB1.merged, false);
   assert.ok(pendingB1.label.includes('LEAN PENDING') && pendingB1.label.includes('ILLUSTRATIVE UI PREVIEW'));

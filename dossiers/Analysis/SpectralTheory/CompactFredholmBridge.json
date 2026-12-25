@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "1bf8e5ce6d9ddf22d3a7705febe9a5a7fc6ff439be6a32764bde7f6c556f977d",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+    "empirical_links_sha256": "061dfed7f5fe10efa0a251dd53f4c8f42c5b024d5b9e068827617949e3661fba"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure-kernel spectral bridge (scope=whole, E0, no physical dynamics).",
-    "formal_envelope": "Proves traceClass_isCompact, the 5-clause Fredholm.",
-    "proof_engine": "Bridges PhysProof.Analysis.HilbertSchmidt to EllipticPdes compact Fredholm and discrete spectrum theorems."
+    "plain_thesis": "For a Hilbert-Schmidt operator T, the equation x - T x = y either has exactly one solution for every y, or x = T x has a nonzero solution.",
+    "formal_envelope": "Also shows that the solution spaces are finite-dimensional and that the nonzero spectrum consists of separate values.",
+    "proof_engine": "Shows that these operators are compact and applies Fredholm theory from the elliptic-equations library."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -26,7 +26,7 @@
       "PhysProof.Analysis.SpectralTheory.id_not_hilbertSchmidt_of_infinite_dim",
       "PhysProof.Analysis.SpectralTheory.id_zero_not_mem_spectrum"
     ],
-    "audit_notes": "Pure-kernel CC0-1.0 bridge (10 theorems, scope=whole)."
+    "audit_notes": "Fully proved. The Fredholm theory comes from a vendored library; the bridge to it is our own."
   },
   "literature": {
     "bib_keys": [
@@ -36,24 +36,24 @@
     "lineage": {
       "origin": {
         "bib_key": "Conway1990",
-        "ref": "Ch. VII, Sections 4.",
-        "role": "Canonical functional-analytic proofs of the Fredholm."
+        "ref": "Chapter VII",
+        "role": "Compact operators and the Fredholm alternative."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PhysProof.Analysis.HilbertSchmidt & EllipticPdes.Spectr",
-        "role": "Combines PhysProof Schatten-class compactness proofs with EllipticPdes Fredholm alternative and compact spectrum."
+        "ref": "HilbertSchmidt and EllipticPdes",
+        "role": "Joins our operator classes to the vendored Fredholm theory."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Specializes EllipticPdes compact-operator Fredholm.",
+    "hypothesis_delta": "Covers Hilbert-Schmidt and trace-class operators.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib4 defines IsCompactOperator and spectrum.",
-      "physlib_physlean": "Not covered in PhysLean/HepLean.",
-      "coq_rocq": "Coq/Rocq Coquelicot and MathComp-Analysis cover.",
-      "isabelle_afp": "Isabelle AFP covers bounded operators.",
-      "other_lean": "Unifies PhysProof complex Hilbert-Schmidt/trace-class ideals."
+      "mathlib4": "Mathlib has compact operators and a growing Fredholm theory.",
+      "physlib_physlean": "No PhysLean formalization of this bridge for Hilbert-Schmidt operators is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this bridge for Hilbert-Schmidt operators is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this bridge for Hilbert-Schmidt operators is recorded here.",
+      "other_lean": "No other Lean formalization of this bridge for Hilbert-Schmidt operators is recorded here."
     }
   },
   "empirical": {
@@ -64,9 +64,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Pure mathematical operator theory on complex Hilbert.",
+      "validity_envelope": "Operators on complex Hilbert spaces.",
       "where_idealization_breaks": [
-        "Unconfined scattering Hamiltonians."
+        "Free particles have a continuous spectrum, and their operators are not compact."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -80,18 +80,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Hilbert-Schmidt and trace-class operators inherit compactness, giving `1 - T` Fredholm structure and discrete nonzero spectrum.",
-    "paper_vs_kernel_trap": "Compact-operator statements require infinite dimension for `0` in the spectrum, witnessed by `id_zero_not_mem_spectrum`.",
-    "key_equation_ascii": "T in S_2(H), dim(H)=inf ==> 0 in spec(T), spec(T)",
+    "physical_picture": "For a finite system of equations there are two cases: one answer for every right-hand side, or a nonzero solution with zero on the right. In infinite dimensions this Fredholm alternative usually fails. It survives when the operator squeezes nearly everything towards zero, which is why a drum has separate notes.",
+    "paper_vs_kernel_trap": "The identity operator is not Hilbert-Schmidt in infinite dimensions. The control `id_ker_one_sub_not_finiteDimensional` shows that the theorem fails for it.",
+    "key_equation_ascii": "x - T x = y is solvable for every y   <=>   x = T x only for x = 0",
     "glossary_anchors": [
       "assert-pure-kernel"
-    ]
+    ],
+    "try_it": "Solve f(x) - c times the integral of x y f(y) over [0,1] = g(x). Put A for the integral of y f(y). Then A (1 - c/3) = integral of y g(y). There is one solution for every g unless c = 3, where f(x) = x solves the case g = 0."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Hilbert-Schmidt compactness hypothesis on T",
       "formal_binder": "(hT : IsHilbertSchmidt T)",
-      "what_breaks_if_dropped": "Dropping IsHilbertSchmidt T allows T.",
+      "what_breaks_if_dropped": "For T equal to the identity in infinite dimensions, 1 - T is zero and its kernel is the whole space.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Analysis.SpectralTheory.id_ker_one_sub_not_finiteDimensional",
       "witness_module": "PhysProof.Analysis.SpectralTheory.CompactFredholmBridge"
@@ -109,14 +110,21 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Analysis.SpectralTheory.hilbertSchmidt_fredholm_alternative",
-    "informal_claim": "For any Hilbert-Schmidt (or trace-class) operator T.",
+    "informal_claim": "If T is Hilbert-Schmidt, then 1 - T has a finite-dimensional kernel and closed range, and being injective is equivalent to being surjective.",
     "key_tactic_idioms": [
       "exact",
       "have"
     ],
-    "anti_goodhart_lesson": "Including in-file kernel refutation theorems.",
+    "anti_goodhart_lesson": "Controls with the identity operator show that the hypothesis is needed.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Combine traceClass_discrete_spectrum with von."
+  "open_next_step": "Apply the result to traces of products of operators.",
+  "history": "Fredholm found the alternative for integral equations in 1903.",
+  "further_reading": [
+    {
+      "citation": "Fredholm 1903, Sur une classe d'équations fonctionnelles",
+      "id": "doi:10.1007/BF02421317"
+    }
+  ]
 }

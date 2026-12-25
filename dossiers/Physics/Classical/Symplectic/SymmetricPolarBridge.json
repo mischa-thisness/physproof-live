@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Thin pure-kernel bridge re-exporting the vendored openai-math (OAI.SymmetricPolar) theorem that any centrally symmetric convex body K in dimension.",
-    "formal_envelope": "One-line re-export over OAI.SymmetricPolar types giving gromovWidth = 4 and symplectic capacityBall embeddings for symmetric convex bodies.",
-    "proof_engine": "Delegates geometric capacity and embedding proofs to the vendored formal-papers library and certifies three-axiom."
+    "plain_thesis": "For every centrally symmetric convex body K, the largest symplectic ball that fits into K times its polar has capacity exactly 4.",
+    "formal_envelope": "Holds in every dimension n >= 2. Balls of every capacity below 4 embed.",
+    "proof_engine": "Applies the vendored main theorem from openai/math."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -26,30 +26,30 @@
   "literature": {
     "bib_keys": [
       "Arnold1989",
-      "DeepMindFormalPapers2026",
+      "OpenAIMath2026",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
         "bib_key": "Arnold1989",
-        "ref": "Cotangent phase-space geometry and canonical symplectic",
-        "role": "Classical duality between configuration vectors and conjugate dual covectors generalized by K."
+        "ref": "General reference",
+        "role": "Background on phase space and symplectic maps."
       },
       "direct_formalized_source": {
-        "bib_key": "DeepMindFormalPapers2026",
-        "ref": "Wave 1/2 formal-papers symmetric polar Gromov width for",
-        "role": "Upstream Lean 4 proof that c_G(K x K^o) = 4 with explicit."
+        "bib_key": "OpenAIMath2026",
+        "ref": "OAI.Geometry.PolarProducts",
+        "role": "Vendored Lean 4 proof that the width is 4."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Directly forwards n >= 2 and OAI.SymmetricPolar.IsSymmetricConvexBody K to vendored OAI.SymmetricPolar.symmetric_polar_main; all convexity, polar-body, and symplectic-embedding.",
+    "hypothesis_delta": "Repeats the vendored statement for n >= 2 and symmetric convex bodies.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
-      "mathlib4": "Mathlib4 formalizes Convex, Balanced, and polar sets in topological vector spaces, but lacks Gromov width.",
-      "physlib_physlean": "No convex-geometry symplectic capacity theorems in PhysLean.",
+      "mathlib4": "Mathlib supplies the general background, not Gromov width.",
+      "physlib_physlean": "No PhysLean formalization of Gromov width is recorded here.",
       "coq_rocq": "No formalization of Gromov width or polar convex-body symplectic embeddings in Coq/Rocq.",
-      "isabelle_afp": "Isabelle AFP formalizes convex bodies and support functions without Gromov symplectic capacities.",
-      "other_lean": "Bridges the vendored Wave 1/2 formal-papers symmetric polar Gromov-width proof into PhysProof under AssertPureKernel."
+      "isabelle_afp": "Isabelle/AFP has convex bodies; no symplectic capacities are recorded here.",
+      "other_lean": "The proof is vendored from OpenAI's openai/math repository."
     }
   },
   "empirical": {
@@ -76,20 +76,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In pure cotangent phase-space geometry on R^n x R^n (n >= 2), pairing an origin-symmetric convex configuration body.",
-    "paper_vs_kernel_trap": "Proving Gromov symplectic width c_G(K x K^o) = 4 must not be conflated with the open Mahler volume conjecture.",
-    "key_equation_ascii": "K = -K convex body in R^n (n >= 2)  ==>  c_G(K x K^o) = 4 & forall 0 < c < 4, B^(2n)",
+    "physical_picture": "Take a balanced shape and its polar, its mirror in the world of directions. However you squash the first, the second swells to match, and the largest round ball that phase-space motion can fit into the pair always has the same size: 4.",
+    "paper_vs_kernel_trap": "This looks unrelated to volume, but it is not. Symplectic maps keep volume, and a ball of capacity c has volume c^n / n!. So balls of every capacity below 4 give vol(K) vol(K polar) >= 4^n / n!, which is Mahler's conjecture for symmetric bodies. We derived that step by hand; Lean does not check it here.",
+    "key_equation_ascii": "K = -K convex body in R^n, n >= 2  ==>  c_Gromov(K x K_polar) = 4",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",
       "blind-lean-audit"
-    ]
+    ],
+    "try_it": "Take the square and the diamond in the plane: areas 4 and 2, product 8, which equals 4^2 / 2!, the smallest possible. The disc gives pi^2, about 9.87."
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Central symmetry (K = -K) and convex-body regularity of",
+      "hypothesis_label": "K is a convex body with K = -K",
       "formal_binder": "(hK : IsSymmetricConvexBody K)",
-      "what_breaks_if_dropped": "Without IsSymmetricConvexBody K (which bundles convexity, compact non-empty interior, and central symmetry K = -K).",
+      "what_breaks_if_dropped": "Without symmetry the polar depends on the chosen centre, and the value 4 is not claimed.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -112,9 +113,9 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Symplectic.SymmetricPolar.symmetric_polar_gromov_width",
-    "informal_claim": "For every dimension n >= 2 and set K : Set (Position n) satisfying OAI.SymmetricPolar.IsSymmetricConvexBody K.",
+    "informal_claim": "For every centrally symmetric convex body K, the largest symplectic ball that fits into K times its polar has capacity exactly 4.",
     "key_tactic_idioms": [],
-    "anti_goodhart_lesson": "Defining gromovWidth as a constant function returning 4 on polar products would trivialize.",
+    "anti_goodhart_lesson": "Check that gromovWidth is a supremum over embedded balls. A definition fixed at 4 would make the theorem empty.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -129,5 +130,17 @@
       }
     ]
   },
-  "open_next_step": "Connect upstream IsSymmetricConvexBody and polarProduct definitions directly to Mathlib Convex, Balanced, and NormedSpace unit-ball/dual-ball."
+  "open_next_step": "Derive the volume inequality vol(K) vol(K polar) >= 4^n / n! as a Lean corollary.",
+  "history": "Mahler made his conjecture in 1939. Artstein-Avidan, Karasev and Ostrover linked it to symplectic size in 2014, and Iriyeh and Shibata proved it in dimension 3 in 2020.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Artstein-Avidan, Karasev & Ostrover 2014, From symplectic measurements to the Mahler conjecture",
+      "id": "doi:10.1215/00127094-2794999"
+    },
+    {
+      "citation": "Iriyeh & Shibata 2020, Symmetric Mahler's conjecture for the volume product in the 3-dimensional case",
+      "id": "doi:10.1215/00127094-2019-0072"
+    }
+  ]
 }

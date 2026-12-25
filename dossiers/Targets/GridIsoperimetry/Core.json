@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves discrete edge-crossing lemmas and finite open 2D square-grid quadratic isoperimetry, upgrading pure-state volume.",
-    "formal_envelope": "On open Fin L x Fin L grids, proves 4*|A| <= |partial.",
-    "proof_engine": "Discrete induction (exists_flip), row/column projection injections into CrossingEdge, symmetric-difference boundary."
+    "plain_thesis": "To cut a region out of a square sheet of graph paper you need a certain length of fence. That length also limits how much quantum information two regions can share.",
+    "formal_envelope": "Holds for regions of any shape on an L by L grid with free edges.",
+    "proof_engine": "In every row that is partly inside and partly outside, the fence is crossed at least once."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel shard verified end-to-end by assert_pure_kernel across all exported theorems (0 sorrys)."
+    "audit_notes": "Fully proved, with explicit constants."
   },
   "literature": {
     "bib_keys": [
@@ -31,24 +31,24 @@
     "lineage": {
       "origin": {
         "bib_key": "LiebRuskai1973",
-        "ref": "J. Math. Phys. 14, 1938 (1973) strong subadditivity and",
-        "role": "Foundational strong subadditivity (submodularity) and Araki-Lieb conditional entropy inequalities consumed throughout sections."
+        "ref": "J. Math. Phys. 14, 1938 (1973)",
+        "role": "Strong subadditivity, used for the entropy part."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PhysProof.Targets.GridIsoperimetry.Core (sections 1-10)",
-        "role": "Direct Lean 4 proof of exists_flip, row/column crossing projections, 2*min(|A|,|A^c|) <= |partial."
+        "ref": "GridIsoperimetry",
+        "role": "Our own proof."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Proves exact finite-L open-grid crossing inequalities for arbitrary disconnected Finsets without big-O.",
+    "hypothesis_delta": "Finite grids, with no unspecified constants.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Uses Mathlib4 Finset cardinality, symmetric.",
-      "physlib_physlean": "Not present in PhysLean/HepLean.",
-      "coq_rocq": "No formalization of 2D discrete.",
-      "isabelle_afp": "Isabelle AFP formalizes selected graph.",
-      "other_lean": "First Lean 4 unified library."
+      "mathlib4": "Mathlib supplies the general background, not these grid inequalities.",
+      "physlib_physlean": "No PhysLean formalization of these grid inequalities is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of these grid inequalities is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of these grid inequalities is recorded here.",
+      "other_lean": "No other Lean formalization of these grid inequalities is recorded here."
     }
   },
   "empirical": {
@@ -59,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "All normalized pure states on finite open-boundary L-by-L two-dimensional square.",
+      "validity_envelope": "Pure states on finite square grids with free edges.",
       "where_idealization_breaks": [
-        "In spatial dimensions D >= 3, isoperimetry scales."
+        "In three dimensions the power of the boundary changes."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,20 +75,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Every mixed grid row or column switches between A and A^c across at least.",
-    "paper_vs_kernel_trap": "Do not confuse these boundary-squared bounds ((log q / 2)*|partial A|^2) or width-capped strip/box bounds.",
-    "key_equation_ascii": "2 * min(|A|, |A^c|) <= |partial A|^2  ==>  |I(A : C | B)| <= (1/2) * log(q) * (|parti)",
+    "physical_picture": "To fence off a field on graph paper you need a certain length of fence. The first theorem says how much at least, for any shape, with the paper's edge counting as free. The rest turns the length of the boundary into a limit on quantum entanglement.",
+    "paper_vs_kernel_trap": "The bound grows with the square of the fence, not with the fence itself. A true area law, linear in the boundary, needs more knowledge about the state. `abs_conditionalMutualInformation_le_half_log_boundary_sq` holds for every state.",
+    "key_equation_ascii": "2 min(|A|, |outside A|) <= (fence)^2",
     "glossary_anchors": [
       "assert-pure-kernel",
       "linarith",
       "holographic-entropy"
-    ]
+    ],
+    "try_it": "Fence off half of an L by L sheet: area L^2 / 2, fence L, and 2 x L^2 / 2 = L^2. The bound is met exactly. A k by k corner has area k^2 and fence 2k, so 2 k^2 <= 4 k^2."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "No full row and no full column contained inside region ",
       "formal_binder": "(hrow : ∀ i : Fin L, ∃ j, (i, j) ∉ A) (hcol : ∀ j : Fin)",
-      "what_breaks_if_dropped": "For L >= 1 on open grids, A = univ has empty boundary and fails proper-subset bounds.",
+      "what_breaks_if_dropped": "The whole sheet has fence 0 and area L^2, so the stronger form must exclude full rows and columns.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -106,16 +107,27 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.GridAreaLaw.abs_conditionalMutualInformation_le_half_log_boundary_sq",
-    "informal_claim": "On an open L-by-L grid of q-level sites, mixed rows and columns.",
+    "informal_claim": "For every unit state on an L by L grid of q-level sites, the conditional mutual information is at most (ln q / 2) times a sum of squared boundary lengths.",
     "key_tactic_idioms": [
       "have",
       "rw",
       "exact",
       "linarith"
     ],
-    "anti_goodhart_lesson": "A careless formalization might state 4 * |A| <= |partial.",
+    "anti_goodhart_lesson": "The whole sheet has no fence at all. A careless statement would fail there.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Combine strip and proper-box conditional mutual information bounds here."
+  "open_next_step": "Combine the bounds for strips and boxes.",
+  "history": "Inequalities between area and boundary are ancient. For grids, Bollobas and Leader studied them in 1991.",
+  "further_reading": [
+    {
+      "citation": "Bollobás & Leader 1991, Edge-isoperimetric inequalities in the grid",
+      "id": "doi:10.1007/BF01275667"
+    },
+    {
+      "citation": "Eisert, Cramer & Plenio 2010, Area laws for the entanglement entropy",
+      "id": "doi:10.1103/RevModPhys.82.277"
+    }
+  ]
 }

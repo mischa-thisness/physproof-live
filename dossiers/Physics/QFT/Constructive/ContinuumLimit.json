@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Defines a toy model of a coupling that runs with the lattice spacing.",
+    "plain_thesis": "Defines the running coupling of the strong force, which fades at short distance. Its headline theorem says only that a positive number exists.",
     "formal_envelope": "Defines RGFlow, oneLoopRGFlow, SchwingerFamily and ContinuumMassGap.",
     "proof_engine": "Positivity of real numbers and logarithms."
   },
@@ -75,12 +75,13 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In `oneLoopRGFlow` the coupling fades logarithmically as the lattice spacing goes to 0: asymptotic freedom.",
+    "physical_picture": "Look closer at a quark and its colour charge seems to weaken. That is asymptotic freedom, and it is why the coupling must be turned down as the lattice gets finer. The file defines that formula, `oneLoopRGFlow`, and does not yet attach it to a lattice.",
     "paper_vs_kernel_trap": "`yang_mills_continuum_limit_unconditional` only asks for some positive number; the gauge group plays no part.",
     "key_equation_ascii": "g(a) = 1 / sqrt(2 * beta_0 * ln(1/a))  for 0 < a < 1",
     "glossary_anchors": [
       "headline-scope-ledger"
-    ]
+    ],
+    "try_it": "For SU(3), beta_0 = 11/(16 pi^2) = 0.0697. The coupling is 1.77 at a = 0.1, 1.25 at a = 0.01 and 0.72 at a = 0.000001. A logarithm is slow."
   },
   "counterfactuals": [
     {
@@ -104,7 +105,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Constructive.yang_mills_continuum_limit_unconditional",
-    "informal_claim": "For every compact group, 1 is a positive number.",
+    "informal_claim": "Defines the running coupling of the strong force, which fades at short distance. Its headline theorem says only that a positive number exists.",
     "key_tactic_idioms": [
       "positivity",
       "nhdsWithin"
@@ -113,5 +114,16 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Tie gapAtSpacing to the gaps of a real lattice."
+  "open_next_step": "Tie gapAtSpacing to the gaps of a real lattice.",
+  "history": "Gross, Wilczek and Politzer discovered asymptotic freedom in 1973 and shared the 2004 Nobel Prize.",
+  "further_reading": [
+    {
+      "citation": "Gross & Wilczek 1973, asymptotic freedom",
+      "id": "doi:10.1103/PhysRevLett.30.1343"
+    },
+    {
+      "citation": "Politzer 1973, asymptotic freedom",
+      "id": "doi:10.1103/PhysRevLett.30.1346"
+    }
+  ]
 }

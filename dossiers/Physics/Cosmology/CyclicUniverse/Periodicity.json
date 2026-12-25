@@ -12,43 +12,43 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves the finite-dimensional diagonal unitary periodicity dichotomy of Carroll-Diachenko-Dulani on Fin D.",
-    "formal_envelope": "Proves psi_periodic with period 2*pi/omega and minimal-period optimality via Finset.gcd Bezout coefficients.",
-    "proof_engine": "Pure-kernel synthesis of complex exponential roots, Finset integer."
+    "plain_thesis": "A closed quantum system with finitely many energy levels returns exactly to its start if the levels share a common measure. If two occupied levels have an irrational ratio, it never does.",
+    "formal_envelope": "Holds for any finite number of levels. The first exact return comes after a time 2 pi / omega.",
+    "proof_engine": "Uses the greatest common divisor of the levels."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel formalization verified by AssertPureKernel (0 sorrys, 0 custom axioms)."
+    "audit_notes": "Fully proved. It says nothing about the expansion of space."
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
-      "CarrollDiachenkoDulani2026"
+      "CarrollDiachenkoDulani2026",
+      "ReedSimon1975"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Ch. VIII (One-parameter unitary groups and spectral pha)",
-        "role": "Spectral decomposition foundation for diagonal unitary phase evolution exp(-i E_k t)"
+        "bib_key": "CarrollDiachenkoDulani2026",
+        "ref": "Sec. II",
+        "role": "Poses the question for a cyclic universe."
       },
       "direct_formalized_source": {
         "bib_key": "CarrollDiachenkoDulani2026",
-        "ref": "Sec. II (Commensurable spectra, exact cyclic recurrence)",
-        "role": "Direct source for psi_periodic, minimal-period coprimality, and no_period_of_irrational"
+        "ref": "Sec. II",
+        "role": "States exact recurrence for commensurable levels."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Models diagonal phase evolution psi(t)_k = alpha_k * exp(-i*E_k*t).",
+    "hypothesis_delta": "Follows the paper of Carroll, Diachenko and Dulani, with the energy levels already diagonal.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Extends Mathlib Function.Periodic and Finset.gcd.",
-      "physlib_physlean": "Not present in PhysLean.",
-      "coq_rocq": "Periodic functions and 1D Kronecker.",
-      "isabelle_afp": "Kronecker approximation exists in AFP.",
-      "other_lean": "Integrates DeepMind PaperLib KroneckerContinuous and."
+      "mathlib4": "Mathlib supplies the general background, not this pair of recurrence theorems.",
+      "physlib_physlean": "No PhysLean formalization of this pair of recurrence theorems is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this pair of recurrence theorems is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this pair of recurrence theorems is recorded here.",
+      "other_lean": "No other Lean formalization of this pair of recurrence theorems is recorded here."
     }
   },
   "empirical": {
@@ -59,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Exact closed unitary Schrödinger evolution on arbitrary finite-dimensional.",
+      "validity_envelope": "Closed quantum systems with finitely many energy levels.",
       "where_idealization_breaks": [
-        "Applies strictly to discrete finite-dimensional spectra; infinite-dimensional."
+        "With infinitely many levels there may be no return at all."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,20 +75,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Diagonal unitary evolution winds eigenstate phases around a torus, closing exactly when frequencies are commensurable.",
-    "paper_vs_kernel_trap": "Informal proofs skip zero-amplitude modes; period_forces_rational_ratio requires nonzero amplitudes on both compared modes.",
-    "key_equation_ascii": "psi_k(t) = alpha_k * exp(-i * E_k * t);   (exists T != 0, psi(T) = psi(0)) => E_k / E",
+    "physical_picture": "Picture a finite quantum universe as a set of clock hands, each turning at its own speed. If the speeds share a common measure, everything returns exactly, as `psi_periodic` proves. If not, it never does, but it comes as close as you like, again and again.",
+    "paper_vs_kernel_trap": "Two hands count only if both are in use. `period_forces_rational_ratio` needs nonzero amplitudes on both levels: a hand that is missing from the clock cannot spoil the period.",
+    "key_equation_ascii": "psi_k(t) = alpha_k exp(-i E_k t);   E_k = p_k omega  =>  period 2 pi / omega",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",
       "mathlib4"
-    ]
+    ],
+    "try_it": "Two hands with speeds 1 and 2 meet again after one full turn of the slow one. With speeds 1 and 1.41421... they never do. Draw both angles on a torus: the first path closes, the second one slowly fills the surface."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Commensurable energy spectrum",
       "formal_binder": "(h : Commensurable E ω)",
-      "what_breaks_if_dropped": "If two occupied eigenstates.",
+      "what_breaks_if_dropped": "If two occupied levels have an irrational ratio, the state never repeats.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.CyclicUniverse.no_period_of_irrational",
       "witness_module": "PhysProof.Physics.Cosmology.CyclicUniverse.Periodicity"
@@ -106,15 +107,22 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.CyclicUniverse.psi_periodic",
-    "informal_claim": "Under commensurable energies E_k = p_k * omega with omega.",
+    "informal_claim": "If all energies are whole multiples of omega, the state repeats with period 2 pi / omega. If the occupied multiples have no common factor, no shorter period works.",
     "key_tactic_idioms": [
       "Complex.exp_eq_one_iff i",
       "Finset.gcd Bezout linear",
       "Continuous Kronecker Dio"
     ],
-    "anti_goodhart_lesson": "Proving psi(t + T) = psi(t) is trivial.",
+    "anti_goodhart_lesson": "That some period exists is easy. That it is the shortest one is the real content.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend finite-dimensional Poincaré recurrence psi_recurrence_coord_aux to quantitative Diophantine."
+  "open_next_step": "Say how long one must wait for a near return.",
+  "history": "Poincare proved in 1890 that a mechanical system in a bounded space comes back close to its start. Bocchieri and Loinger gave the quantum version in 1957.",
+  "further_reading": [
+    {
+      "citation": "Bocchieri & Loinger 1957, Quantum recurrence theorem",
+      "id": "doi:10.1103/PhysRev.107.337"
+    }
+  ]
 }

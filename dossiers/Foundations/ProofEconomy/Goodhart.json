@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes Goodhart proxy-goal divergence via set-theoretic maximization predicates (AlignedOn, FaithfulProxy) and a 1D piecewise-linear.",
-    "formal_envelope": "Order-alignment predicate AlignedOn, IsMaxOn-based FaithfulProxy impossibility lemmas over arbitrary types S.",
-    "proof_engine": "IsMaxOn order unfolding, piecewise case splits, simp, and norm_num."
+    "plain_thesis": "Pay by the nail and you get tiny nails. A score that tracks the goal in normal use can part from it when pushed. If several goals have no common best choice, no single score can serve every one of them.",
+    "formal_envelope": "Two exact statements and one elementary example. No learning or chance is involved.",
+    "proof_engine": "Compares where functions take their largest values."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -24,7 +24,7 @@
       "PhysProof.ProofEconomy.goals_have_no_common_max_on_extended",
       "PhysProof.ProofEconomy.no_faithful_proxy_of_no_common_optimum"
     ],
-    "audit_notes": "Pure kernel (perm_sorry=False, 0 custom axioms)."
+    "audit_notes": "Fully proved. The mathematics is simple; the point is the warning."
   },
   "literature": {
     "bib_keys": [
@@ -34,24 +34,24 @@
     "lineage": {
       "origin": {
         "bib_key": "Tao2026ICM",
-        "ref": "Math 2.0 proxy misalignment",
-        "role": "Thesis that optimizing narrow problem-solving proxies diverges from mathematical understanding"
+        "ref": "Lecture",
+        "role": "Applies the idea to mathematics with computers."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
         "ref": "ProofEconomy.Goodhart",
-        "role": "AlignedOn, FaithfulProxy impossibility lemma, and unbounded decoupling witness"
+        "role": "Our own proof."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Models Goodhart breakdown statically via domain expansion from naturalRegime = Icc 0.",
+    "hypothesis_delta": "Says exactly when a score is faithful to several goals.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Uses Mathlib IsMaxOn; Goodhart proxy-alignment.",
-      "physlib_physlean": "none",
-      "coq_rocq": "none",
-      "isabelle_afp": "none",
-      "other_lean": "none"
+      "mathlib4": "Mathlib supplies the general background, not this form of Goodhart's law.",
+      "physlib_physlean": "No PhysLean formalization of this form of Goodhart's law is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this form of Goodhart's law is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this form of Goodhart's law is recorded here.",
+      "other_lean": "No other Lean formalization of this form of Goodhart's law is recorded here."
     }
   },
   "empirical": {
@@ -62,9 +62,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Exact for deterministic real-valued objective families maximized over subsets.",
+      "validity_envelope": "Fixed scores and goals, without chance.",
       "where_idealization_breaks": [
-        "Omits Pareto-frontier trade-offs where weighted scalarizations replace strict simultaneous."
+        "Real goals can be traded against each other; this treats only a common best choice."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -78,20 +78,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Analogy to a linear sensor calibrated only within a safe operating window [0, 1].",
-    "paper_vs_kernel_trap": "goodhart_decoupling does not model reinforcement-learning or statistical optimization dynamics—it exhibits the static real witness x.",
-    "key_equation_ascii": "forall B, exists x, countProxy(x) > B & regimeValue(x) < -B",
+    "physical_picture": "Pay by the nail and you get tiny nails. In the smallest example, `goodhart_decoupling`, the score is honest up to 1. Beyond it every extra point of score does harm, without limit.",
+    "paper_vs_kernel_trap": "Agreement on the usual range proves nothing outside it. `alignedOn_naturalRegime` holds between 0 and 1, and just there.",
+    "key_equation_ascii": "score(x) = x;   value(x) = x up to 1,  2 - x beyond",
     "glossary_anchors": [
       "gate0-anti-goodhart",
       "assert-pure-kernel",
       "lean4"
-    ]
+    ],
+    "try_it": "At x = 1 the score and the value are both 1. At x = 101 the score is 101 and the value is -99. Whoever sees only the score reports a triumph."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Confinement to the calibrated natural regime",
       "formal_binder": "(hx : x ∈ naturalRegime)",
-      "what_breaks_if_dropped": "In regimeValue_eq_on_natural, dropping hx : x ∈ naturalRegime (Icc 0 1).",
+      "what_breaks_if_dropped": "Beyond 1 the score and the value part ways.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -109,16 +110,27 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "no_faithful_proxy_of_no_common_optimum",
-    "informal_claim": "If an indexed family of goals G i : S → Real shares no common maximizer on A, then no FaithfulProxy p exists over that domain.",
+    "informal_claim": "If several goals have no common best choice on a set, a score that is faithful to all of them has no best choice there either.",
     "key_tactic_idioms": [
       "have",
       "rw",
       "simp",
       "norm_num"
     ],
-    "anti_goodhart_lesson": "Optimizing raw declaration counts or build proxies without verifying AlignedOn breaks joint goal maximization on extendedRegime.",
+    "anti_goodhart_lesson": "Counting theorems is a score. This project should not confuse it with the goal.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Formalize distributional Goodhart regress under sub-Gaussian noise on finite sets."
+  "open_next_step": "Add noise to the score.",
+  "history": "Charles Goodhart made the remark about monetary policy in 1975. Marilyn Strathern gave it the famous short form in 1997.",
+  "further_reading": [
+    {
+      "citation": "Manheim & Garrabrant 2018, Categorizing variants of Goodhart's law",
+      "id": "arxiv:1803.04585"
+    },
+    {
+      "citation": "Skalse, Howe, Krasheninnikov & Krueger 2022, Defining and characterizing reward hacking",
+      "id": "arxiv:2209.13085"
+    }
+  ]
 }

@@ -89,7 +89,7 @@ test('Wave 2 Anti-Theater Campaign State Machine (C1/C3a E4, C5 E3.5, C3b G1-Hum
   const c1 = campaignTierMeta({ id: 'C1', wave: 'W2', etier: 4, achieved_etier: 4, status: 'VERIFIED', run_receipt: 'sha256:abc123' });
   assert.equal(c1.achieved, true);
   assert.equal(c1.gated, false);
-  assert.ok(c1.label.includes('E4') && c1.label.includes('RAW KERNEL'));
+  assert.ok(c1.label.includes('E4') && c1.label.includes('COUNTS IN KERNEL'));
 
   const c5 = campaignTierMeta({ id: 'C5', wave: 'W2', etier: 5, achieved_etier: 5, status: 'VERIFIED', run_receipt: 'sha256:def456' });
   assert.equal(c5.achieved, true);

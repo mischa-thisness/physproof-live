@@ -12,43 +12,44 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Bounds diagonal Schatten-1 trace distance from uniform for a convex authentication mixture of two-universal privacy.",
-    "formal_envelope": "Holds for finite nonempty alphabets K, Y and finite X via MState.ofClassical, two-universal.",
-    "proof_engine": "Applies diagonal quantum trace-distance triangle inequality across honest and forged authentication."
+    "plain_thesis": "Two people can turn a partly leaked secret into a nearly perfect short key, even if someone tampers with their messages. The two small risks simply add up.",
+    "formal_envelope": "Treats classical data: the eavesdropper has no quantum memory in this version.",
+    "proof_engine": "Splits the case of an honest message from the case of a forged one and uses the triangle inequality."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel diagonal QKD post-processing model (scope=clauses, 0 custom axioms, 0 sorrys); note auth_key_reuse_breaks_composable_secrecy."
+    "audit_notes": "Fully proved for classical data. `auth_key_reuse_breaks_composable_secrecy` shows what goes wrong when a tag key is used twice."
   },
   "literature": {
     "bib_keys": [
+      "WegmanCarter1981",
       "Deng2026FVQKD",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Deng2026FVQKD",
-        "ref": "Information-theoretic QKD post-processing composition",
-        "role": "Composable trace-distance security framework for authenticated privacy amplification"
+        "bib_key": "WegmanCarter1981",
+        "ref": "J. Comput. Syst. Sci. 22, 265 (1981)",
+        "role": "Introduces tags that nobody can forge."
       },
       "direct_formalized_source": {
         "bib_key": "Deng2026FVQKD",
-        "ref": "arXiv:2610.30645 authenticated PA composition",
-        "role": "Direct formal blueprint for composing Wegman-Carter MAC forgery bounds with trace-distance privacy."
+        "ref": "arXiv:2610.30645",
+        "role": "Formalizes this step of key distribution in Rocq/Coq."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Specializes Deng2026FVQKD authenticated PA to diagonal MState.ofClassical embeddings (scope=clauses) with Mersenne prime P61.",
+    "hypothesis_delta": "Finite alphabets, a uniform random recipe and a one-time tag key.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Builds on Mathlib4 Fintype sums and real square-root.",
-      "physlib_physlean": "Not present in PhysLean/HepLean.",
-      "coq_rocq": "Parallels the authenticated privacy-amplification composition layer in Deng.",
-      "isabelle_afp": "Isabelle/AFP formalizes classical leftover hashing and Carter-Wegman primitives.",
-      "other_lean": "First pure-kernel Lean 4 composition of Mersenne-prime wcMac61."
+      "mathlib4": "Mathlib supplies the general background, not this composition.",
+      "physlib_physlean": "No PhysLean formalization of this composition is recorded here.",
+      "coq_rocq": "Deng and Ji (2026) formalize the authentication and hashing steps of key distribution.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this composition is recorded here.",
+      "other_lean": "No other Lean formalization of this composition is recorded here."
     }
   },
   "empirical": {
@@ -59,9 +60,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Finite-alphabet classical post-processing with independent uniform seed K, one-time Wegman-Carter P61.",
+      "validity_envelope": "Classical data on finite alphabets, a fresh random recipe and a tag key used once.",
       "where_idealization_breaks": [
-        "Coherent quantum adversaries holding entangled side-information registers require quantum leftover."
+        "An eavesdropper with entangled quantum memory needs the quantum version."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,20 +76,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In classical QKD post-processing, Alice and Bob compress raw key bits with a seeded hash.",
-    "paper_vs_kernel_trap": "Full QKD proofs bound smooth min-entropy against entangled quantum side information and interactive channels.",
-    "key_equation_ascii": "TrDistance(ofClassical(wcMac61AuthPAState), uniform) <= (1/2)*sqrt(|Y|*collisionProb)",
+    "physical_picture": "Two people hold a long, partly leaked secret and want a short, perfect one. Hashing it with a random recipe washes out what the eavesdropper knows, a step called privacy amplification. A one-time tag stops anyone tampering with the recipe. The theorem adds up the two small risks.",
+    "paper_vs_kernel_trap": "Full quantum key distribution must also handle an eavesdropper with a quantum memory. That case is on the page for `RenyiPrivacyAmplification`. Here everything is an ordinary probability distribution written as a diagonal quantum state.",
+    "key_equation_ascii": "distance from a perfect key <= (1/2) sqrt(|Y| * P(collision)) + 1 / (2^61 - 1)",
     "glossary_anchors": [
       "mac61",
       "assert-pure-kernel",
       "headline-scope-ledger"
-    ]
+    ],
+    "try_it": "The forgery term is 1 / (2^61 - 1), about 4 in 10^19. For the other term, take 80 uniformly random unknown bits and a key of 40: sqrt(2^40 / 2^80) / 2 is about 5 in 10^7."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Fresh one-time authentication key",
       "formal_binder": "one-time MAC key (violated in auth_key_reuse_breaks_com)",
-      "what_breaks_if_dropped": "If pForge reaches 1 (as when an adversary substitutes pointDist ky0).",
+      "what_breaks_if_dropped": "If the tag key is used twice, a forger can learn it and pass off a chosen message as genuine.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Foundations.QuantumCrypto.auth_key_reuse_breaks_composable_secrecy",
       "witness_module": "PhysProof.Foundations.QuantumCrypto.AuthenticatedPAComposition"
@@ -106,13 +108,13 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Foundations.QuantumCrypto.authenticated_pa_composable_security",
-    "informal_claim": "For any two-universal hash family and distinct messages in Fin P61, the diagonal.",
+    "informal_claim": "For a two-universal hash and two distinct messages, the authenticated key differs from a uniform one by at most (1/2) sqrt(|Y| P_coll) + 1/(2^61 - 1).",
     "key_tactic_idioms": [
       "triangle inequality over",
       "convex authMixture total",
       "ring and algebraic bound"
     ],
-    "anti_goodhart_lesson": "A prover could trivially satisfy an unconditional secrecy bound by hardcoding.",
+    "anti_goodhart_lesson": "A security bound means little unless a broken protocol violates it. The key-reuse example does.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -127,5 +129,12 @@
       }
     ]
   },
-  "open_next_step": "Upgrade FinDist X to bipartite classical-quantum states rho_XE so privacy amplification."
+  "open_next_step": "Allow a quantum memory on the eavesdropper's side.",
+  "history": "Wegman and Carter gave unforgeable tags in 1981. Bennett, Brassard, Crepeau and Maurer developed privacy amplification up to 1995.",
+  "further_reading": [
+    {
+      "citation": "Bennett, Brassard, Crépeau & Maurer 1995, Generalized privacy amplification",
+      "id": "doi:10.1109/18.476316"
+    }
+  ]
 }

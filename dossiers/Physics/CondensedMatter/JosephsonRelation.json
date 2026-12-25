@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "bf3ad75ad8127bfe710a9ba471e87dd789ea0ba1952490170a7e1426e9b512af",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "5236cfa42ba467a4b32bc6ae3d29ccf4cefe53c4e1bbe68b77e82d3e515f56e3"
+    "empirical_links_sha256": "7ce631dde2d5ab8e5eaf249e407da4e452511008a7e515f6fed5544657cd5e04"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -12,64 +12,102 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes scalar complex-exponential phase quantization, derivative recovery of voltage from an affine.",
-    "formal_envelope": "Proves exp(I * (qOverHbar * Phi)) = 1 <-> exists n.",
-    "proof_engine": "Uses Mathlib complex exponential periodicity, real HasDerivAt linear calculus."
+    "plain_thesis": "Magnetic flux through a superconducting ring comes in steps of h/(2e), and a steady voltage across a thin gap makes a current swing at the frequency 2eV/h.",
+    "formal_envelope": "One phase that must return to itself after a trip around the ring, and a phase that grows evenly in time.",
+    "proof_engine": "A complex exponential equals 1 exactly at whole multiples of 2 pi. Exact values of h and e then give the numbers."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-Mathlib algebraic and rational-metrology module (E3 via external JosephsonTest, 0 sorrys)."
+    "audit_notes": "Kernel-checked. The charge 2e is an input, and the ring itself is not modelled."
   },
   "literature": {
     "bib_keys": [
-      "GlimmJaffe1987",
-      "Mathlib4"
+      "DeaverFairbank1961",
+      "PhysProof2026",
+      "TaylorWitt1989"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "GlimmJaffe1987",
-        "ref": "U(1) gauge phase facto",
-        "role": "Mathematical physics foundation for electromagnetic U(1) holonomy and integer winding numbers."
+        "bib_key": "DeaverFairbank1961",
+        "ref": "Phys. Rev. Lett. 7, 43",
+        "role": "The first measurement of the flux quantum."
       },
       "direct_formalized_source": {
-        "bib_key": "Mathlib4",
-        "ref": "2019-SI / CODATA 2022 exact h, e, K_J = 2e/h, Phi_0 = h",
-        "role": "Provides the exact defining rational values and quantum-metrology triangle identities formalized."
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof",
+        "role": "The whole-number rule and the values of the constants."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Models phase periodicity via scalar Complex.exp_eq_one_iff without spatial loop integrals.",
+    "hypothesis_delta": "The page uses the condition on the phase. It does not derive superconductivity or the pairing of electrons.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Uses Mathlib4 Complex.exp_eq_one_iff and HasDerivAt; quantum electrical metrology.",
-      "physlib_physlean": "PhysLean covers U(1) gauge groups abstractly without SI.",
-      "coq_rocq": "No formalization of superconducting flux quantization, AC Josephson.",
-      "isabelle_afp": "Absent from Isabelle AFP.",
-      "other_lean": "First Lean 4 derivation linking U(1) complex phase."
+      "mathlib4": "Mathlib supplies the general tools, and we know of no matching result there.",
+      "physlib_physlean": "No matching result known to us.",
+      "coq_rocq": "No matching result known to us.",
+      "isabelle_afp": "No matching result known to us.",
+      "other_lean": "No matching result known to us."
     }
   },
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Superconducting Cooper-pair magnetic flux quantum Phi_0 = h/(2e) in femtowebers.",
+    "observable": "Smallest step of magnetic flux in a superconducting ring, and frequency per volt of a junction.",
     "e3_kernel_witnesses": [
       {
-        "validation_module": "PhysProof.Validation.CondensedMatter.CondensedMatterBenchmarksTest",
-        "validation_theorem": "PhysProof.cmbench_w28_graphene_channel_conductance_and_metrology_reciprocity_matches_derived",
-        "theory_decl": "PhysProof.vonKlitzingConstantOhm",
-        "measurement_decl": "PhysProof.graphene_rxy_nu10",
-        "citation_key": "doi:10.1038/nature04233"
+        "validation_module": "PhysProof.Validation.CondensedMatter.JosephsonTest",
+        "validation_theorem": "PhysProof.flux_quantum_literal_encloses_derived",
+        "theory_decl": "PhysProof.fluxQuantumFemtoWeber_mem_band",
+        "measurement_decl": "PhysProof.flux_quantum_deaver_fairbank",
+        "citation_key": "doi:10.1103/physrevlett.7.43"
       }
     ],
     "corpus_validation_links": [],
-    "benchmarks": [],
+    "benchmarks": [
+      {
+        "experiment": "Magnetic flux trapped in a tin cylinder",
+        "bib_key": "DeaverFairbank1961",
+        "citation_key": "doi:10.1103/physrevlett.7.43",
+        "year": 1961,
+        "method_apparatus": "Tiny plated cylinders cooled in a weak field and then shaken.",
+        "measured_value": "2.07e-15 Wb",
+        "error_budget": {
+          "stat_1sigma": "0.03e-15 Wb",
+          "sys_1sigma": "combined",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "0.1 errors from h/(2e) = 2.0678e-15 Wb",
+        "falsifies_rivals": [
+          "Steps of h/e, twice as large"
+        ],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      },
+      {
+        "experiment": "Voltage steps of Josephson junctions",
+        "bib_key": "TaylorWitt1989",
+        "citation_key": "doi:10.1088/0026-1394/26/1/004",
+        "year": 1989,
+        "method_apparatus": "A review of national voltage standards.",
+        "measured_value": "483597.9 GHz/V",
+        "error_budget": {
+          "stat_1sigma": "0.2 GHz/V",
+          "sys_1sigma": "combined",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "0.3 errors from 2e/h = 483597.85 GHz/V",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
     "regime_and_breakdown": {
-      "validity_envelope": "Macroscopic BCS or unconventional spin-singlet/triplet Cooper-pair superconductors well.",
+      "validity_envelope": "A ring thick enough that no current flows deep inside it.",
       "where_idealization_breaks": [
-        "Thin-walled superconducting cylinders shorter or thinner."
+        "Very thin or short rings, where the current reaches the inside."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -83,18 +121,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A macroscopic superconducting Cooper-pair condensate carries charge 2e and a single-valued complex wavefunction.",
-    "paper_vs_kernel_trap": "condensate_singlevalued_iff wraps scalar complex-exponential periodicity without modeling superconducting loop holonomy or deriving the charge 2e.",
-    "key_equation_ascii": "exp(i*(q/hbar)*Phi) = 1 <==> exists n : Z, Phi = n*(2*pi*hbar/q);  Phi_0 = h/(2e),  K",
+    "physical_picture": "Paint waves around a closed belt. The pattern meets itself without a jump only if a whole number of waves fits. In a superconducting ring the magnetic flux sets the number of waves, so it can only take certain values.",
+    "paper_vs_kernel_trap": "The factor 2 comes from electrons travelling in pairs. It is put in by hand here. Experiments decide between h/(2e) and h/e.",
+    "key_equation_ascii": "exp(i*q*Phi/hbar) = 1  <=>  Phi = n*h/q;  with q = 2e: Phi_0 = h/(2e), K_J = 2e/h",
     "glossary_anchors": [
       "e-tiers"
-    ]
+    ],
+    "try_it": "Divide h = 6.626e-34 by 2e = 3.204e-19 to get 2.068e-15 Wb. Turn it over: one microvolt across a junction makes the current swing 483.6 million times per second."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Nonzero charge-to-hbar coupling q/hbar != 0",
       "formal_binder": "(hq : qOverHbar ≠ 0)",
-      "what_breaks_if_dropped": "If qOverHbar = 0 (neutral condensate without electromagnetic coupling), Complex.exp(0).",
+      "what_breaks_if_dropped": "Without charge the condition holds for every flux, so nothing comes in steps.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -109,28 +148,35 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "Wb (kg m^2 s^-2 A^-1) for Phi_0; Hz V^-1 (kg^-1 m^-2 s^2 A) for K",
-    "codata_or_pdg_anchor": "CODATA 2022 / 2019 SI exact h = 6.62607015e-34 J s and e = 1.602176634e-19",
-    "characteristic_lab_scale": "Phi_0 = 2.067833848 fWb (Deaver-Fairbank: 2.07 +/- 0.03 fWb), K_J = 48",
-    "breakdown_scale": "Superconducting ring wall thickness below London penetration depth lam",
+    "si_dimensions": "Wb, and Hz/V",
+    "codata_or_pdg_anchor": "h and e, exact in the SI since 2019",
+    "characteristic_lab_scale": "2.07e-15 Wb, and 483.6 THz per volt",
+    "breakdown_scale": "Rings thinner than the magnetic penetration depth",
     "falsification_protocol": {
-      "observable_inequality": "|Phi_trapped - n * (h / (2 * e))| <= 2 * sigma_flux (0.06 fWb) and |V_step",
-      "apparatus_class": "Microwave-driven superconducting Josephson junction array (quantum vol)",
-      "refuting_outcome": "Flux quanta or Shapiro steps quantized in single-electron units h/e (~4.14)",
-      "executable_check_ref": "PhysProof.cmbench_w28_graphene_channel_conductance_and_metrology_reciprocity_matches_derived"
+      "observable_inequality": "Phi = n*h/(2e)",
+      "apparatus_class": "Superconducting rings, and chains of Josephson junctions under microwaves",
+      "refuting_outcome": "Flux steps of h/e = 4.14e-15 Wb",
+      "executable_check_ref": "PhysProof.flux_quantum_literal_encloses_derived"
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.condensate_singlevalued_iff",
-    "informal_claim": "For real scalars qOverHbar and Phi, Complex.exp(I * (qOverHbar * Phi)).",
+    "informal_claim": "The phase factor exp(i q Phi/hbar) equals 1 exactly when q Phi/hbar is a whole multiple of 2 pi.",
     "key_tactic_idioms": [
-      "rw",
-      "have"
+      "period of the complex exponential",
+      "derivative of a linear function"
     ],
-    "anti_goodhart_lesson": "Hardcoding Phi_0 = h/(2e) bypasses deriving flux quantization from exponential periodicity.",
+    "anti_goodhart_lesson": "Writing down h/(2e) as a definition would skip the step that makes flux come in whole numbers.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend the affine constant-voltage josephsonPhase model to nonlinear AC dynamics."
+  "open_next_step": "Treat a junction driven by an oscillating voltage.",
+  "history": "London expected the effect in 1950. Deaver and Fairbank, and Doll and Nabauer, measured it in 1961 and found the 2. Josephson predicted the voltage effect in 1962. Volts are now realized this way.",
+  "further_reading": [
+    {
+      "citation": "Deaver & Fairbank 1961, Experimental evidence for quantized flux in superconducting cylinders",
+      "id": "doi:10.1103/PhysRevLett.7.43"
+    }
+  ]
 }

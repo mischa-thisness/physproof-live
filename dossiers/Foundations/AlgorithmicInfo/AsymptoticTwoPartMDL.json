@@ -12,43 +12,44 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Constructs clean-room CIC_0 self-delimiting prefix coding over Nat.Partrec.Code, finite-domain K_TR stabilization, and the 4-level.",
-    "formal_envelope": "Pure CIC_0 unary+payload prefix code (0 axioms), Sigma^0_1 prefix prior, Finset-bounded K_TR.",
-    "proof_engine": "Structural induction on BitList, Nat.Partrec.Code.evaln completeness, Finset.sup, and EReal infima."
+    "plain_thesis": "There are four ways to measure how much there is to learn from data, from an ideal one that nobody can compute to the practical one engineers use. This puts them in order.",
+    "formal_envelope": "The first step assumes that the ideal length is at most the Bayesian one plus a constant. The other steps are proved.",
+    "proof_engine": "Chains three inequalities."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Clean-room CC0-1.0 PP-0242 module (clauses grade; 0 sorry, 0 custom axioms)."
+    "audit_notes": "Proved under the stated assumptions. The link to the ideal length is a hypothesis, `PriorDominatedBy`."
   },
   "literature": {
     "bib_keys": [
       "Kolmogorov1965",
+      "Solomonoff1964",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
         "bib_key": "Kolmogorov1965",
-        "ref": "Sec. 1-3",
-        "role": "Algorithmic complexity and universal description length"
+        "ref": "Secs. 1-3",
+        "role": "Defines the ideal length."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PP-0242 / DR-20261221-F596",
-        "role": "Repaired finite-domain K_TR and Sigma^0_1 prefix-MDL sandwich"
+        "ref": "AsymptoticTwoPartMDL",
+        "role": "Our own proof, for a repaired statement in arXiv:2509.22445v3."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Repairs the empty infinite-domain uniform resource set Z_{T,R} using finite query sets.",
+    "hypothesis_delta": "Asks programs to stop only on a finite list of questions.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Computability.PartrecCode",
-      "physlib_physlean": "none",
-      "coq_rocq": "none",
-      "isabelle_afp": "none",
-      "other_lean": "none"
+      "mathlib4": "Mathlib supplies the general background, not this chain of code lengths.",
+      "physlib_physlean": "No PhysLean formalization of this chain of code lengths is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this chain of code lengths is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this chain of code lengths is recorded here.",
+      "other_lean": "No other Lean formalization of this chain of code lengths is recorded here."
     }
   },
   "empirical": {
@@ -59,9 +60,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Partial recursive predictors evaluated on finite input sets S .",
+      "validity_envelope": "Predictors that stop on a finite set of questions.",
       "where_idealization_breaks": [
-        "Uniform fuel bounds over infinite input domains without domain."
+        "The constant can be large, and then the ladder says little about short data."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,20 +76,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Connects finite-resource model compression to universal algorithmic complexity via self-delimiting programs whose resource-bounded MDL.",
-    "paper_vs_kernel_trap": "Uniform halting over infinite domains empties resource-bounded sets, so `HaltsOnSet` restricts inputs to a `Finset`.",
-    "key_equation_ascii": "K(Y|X) <=+ C_bayes(Y|X) <=+ L_var*(Y|X) <=+ C_twoPart(Y|X)",
+    "physical_picture": "Four ways to measure how much there is to learn from data form a ladder. At the bottom is Kolmogorov's ideal, which nobody can compute. Then come the Bayesian code, the variational code and the two-part code that engineers use.",
+    "paper_vs_kernel_trap": "Demanding that one time limit works for all infinitely many questions leaves almost no programs. `HaltsOnSet` asks it only for a finite set.",
+    "key_equation_ascii": "K - c <= L_Bayes <= L_variational <= L_two-part",
     "glossary_anchors": [
       "assert-pure-kernel",
       "lean4",
       "mathlib4"
-    ]
+    ],
+    "try_it": "Take the string 0101...01 of length 1,000. At the bottom of the ladder it costs about 10 bits for the length plus a constant for 'repeat 01'. Without any model it costs 1,000 bits."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Finite input domain S : Finset X for uniform fuel bound",
       "formal_binder": "(S : Finset X)",
-      "what_breaks_if_dropped": "Over an infinite input domain, halting programs with unbounded runtime.",
+      "what_breaks_if_dropped": "On infinitely many questions a program may need more and more time, and no limit fits.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -106,16 +108,27 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.AlgorithmicInfo.AsymptoticTwoPartMDL.codelength_four_level_sandwich",
-    "informal_claim": "Under a prior dominated by the universal Sigma^0_1 prefix prior, prefix Kolmogorov.",
+    "informal_claim": "If the ideal length is at most the Bayesian one plus a constant, then ideal, Bayesian, variational and two-part lengths follow in this order.",
     "key_tactic_idioms": [
       "induction",
       "rw",
       "have",
       "calc"
     ],
-    "anti_goodhart_lesson": "Avoid non-prefix plain Kolmogorov complexity in Bayes sums; prove Kraft.",
+    "anti_goodhart_lesson": "An assumption hidden in a structure is still an assumption. Unfold the structure.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Discharge the PriorDominatedBy constant explicitly for universal semimeasures constructed."
+  "open_next_step": "Prove the assumption for one universal machine.",
+  "history": "Solomonoff in 1964 and Kolmogorov in 1965 defined the ideal length. Rissanen's practical version dates from 1978.",
+  "further_reading": [
+    {
+      "citation": "Vereshchagin & Vitanyi 2004, Kolmogorov's structure functions and model selection",
+      "id": "doi:10.1109/TIT.2004.838346"
+    },
+    {
+      "citation": "Shaw, Cohan, Eisenstein & Toutanova 2025, Bridging Kolmogorov complexity and deep learning",
+      "id": "arxiv:2509.22445"
+    }
+  ]
 }

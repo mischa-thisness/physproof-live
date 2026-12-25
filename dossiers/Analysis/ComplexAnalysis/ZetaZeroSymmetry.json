@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves critical-strip zero reflection, bounded-height finiteness, off-line quartet distinctness, Hardy-Z zero criteria.",
-    "formal_envelope": "Covers complex zeros with real part strictly between zero.",
-    "proof_engine": "Proves functional-equation Gamma-cosine factors never vanish on 0."
+    "plain_thesis": "If the Riemann hypothesis fails, it fails four times at once: a zero off the critical line always comes with three partners. The page also shows that the zeta function is negative between -2 and 1.",
+    "formal_envelope": "Holds for all zeros strictly between the lines 0 and 1.",
+    "proof_engine": "Uses the mirror symmetry of the zeta function and a sign argument."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -24,34 +24,35 @@
       "PhysProof.ZetaZeroSymmetry.negativity_fails_below_neg_two",
       "PhysProof.ZetaZeroSymmetry.not_nodup_of_re_eq_half"
     ],
-    "audit_notes": "CC0-1.0 pure-kernel module verified via AssertPureKernel with zero sorrys, zero."
+    "audit_notes": "Fully proved. It takes no side on the Riemann hypothesis."
   },
   "literature": {
     "bib_keys": [
+      "Mathlib4",
       "PrimeNumberTheoremAnd",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "PrimeNumberTheoremAnd",
-        "ref": "Zeta functional equation and critical-strip symmetry",
-        "role": "Classical reflection and conjugation quartet structure of nontrivial zeros"
+        "bib_key": "Mathlib4",
+        "ref": "NumberTheory.LSeries",
+        "role": "Supplies the zeta function and its symmetry."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PhysProof.Analysis.ComplexAnalysis.ZetaZeroSymmetry",
-        "role": "Clean-room Lean 4 critical-zero quartet symmetry, height finiteness, and Hardy-Z criteria"
+        "ref": "ZetaZeroSymmetry",
+        "role": "Our own proof."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Extends Mathlib HardyZ and zeta results, proving reflection_iff_needs_both_bounds requires both critical-strip inequalities.",
+    "hypothesis_delta": "Builds on Mathlib's zeta function and its functional equation.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Has functional equation, lacked critical-zero.",
-      "physlib_physlean": "Not formalized",
-      "coq_rocq": "Not formalized",
-      "isabelle_afp": "Functional equation exists; Hardy-Z sign-change.",
-      "other_lean": "Links Mathlib4 riemannZeta to constructive."
+      "mathlib4": "Has the functional equation, not these consequences.",
+      "physlib_physlean": "No PhysLean formalization of the four partners and the sign is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of the four partners and the sign is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of the four partners and the sign is recorded here.",
+      "other_lean": "No other Lean formalization of the four partners and the sign is recorded here."
     }
   },
   "empirical": {
@@ -62,9 +63,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Pure mathematical theorem valid across the open critical.",
+      "validity_envelope": "The strip between the lines 0 and 1.",
       "where_idealization_breaks": [
-        "Outside 0 < Re(s) < 1, vanishing."
+        "At the negative even numbers there are zeros without a partner."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -78,20 +79,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Reflection across Re(s) = 1/2 and complex conjugation split any off-line zero in criticalZeros into a quartet of distinct zeros.",
-    "paper_vs_kernel_trap": "Informal proofs apply the functional equation globally, whereas Lean proves functionalEquation_factor_ne_zero inside the open strip.",
-    "key_equation_ascii": "s in criticalZeros /\\ Re(s) != 1/2 => Nodup [s, conj s, 1 - s, 1 - conj s]; hardyZ(0)",
+    "physical_picture": "If the Riemann hypothesis fails, it fails four times at once. A zero off the critical line comes with a mirror image across the line, one across the real axis, and one across both. `offLine_criticalZero_four_distinct` proves that the four are different.",
+    "paper_vs_kernel_trap": "The mirror works only between the lines 0 and 1. Outside, the extra factor can vanish: zeta(-2) = 0, but zeta(3) is not. `reflection_iff_needs_both_bounds` shows that both borders matter.",
+    "key_equation_ascii": "s, 1 - s, conj(s), 1 - conj(s)   are four different zeros if Re(s) is not 1/2",
     "glossary_anchors": [
       "rh-quantum-chaos",
       "assert-pure-kernel",
       "gate0-anti-goodhart"
-    ]
+    ],
+    "try_it": "Pick a point such as 0.6 + 5i. Its partners are 0.4 - 5i, 0.6 - 5i and 0.4 + 5i. Slide it to 0.5 + 5i and the four melt into two. For the sign: zeta(0) = -1/2 and zeta(-1) = -1/12."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Off-critical-line real-part condition",
       "formal_binder": "(hre : s.re ≠ 1 / 2)",
-      "what_breaks_if_dropped": "When s.re = 1 / 2, reflection equals conjugation.",
+      "what_breaks_if_dropped": "On the line itself the mirror image equals the conjugate, and only two are left.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.ZetaZeroSymmetry.not_nodup_of_re_eq_half",
       "witness_module": "PhysProof.Analysis.ComplexAnalysis.ZetaZeroSymmetry"
@@ -109,13 +111,13 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.ZetaZeroSymmetry.offLine_criticalZero_four_distinct",
-    "informal_claim": "Every zero of riemannZeta in criticalZeros off the critical line generates four distinct symmetric zeros.",
+    "informal_claim": "For a zero s in the strip with real part other than 1/2, the numbers s, its conjugate, 1 - s and 1 minus the conjugate are four different zeros.",
     "key_tactic_idioms": [
       "Gamma and cosine prefact",
       "compactness plus isolate",
       "Hardy-Z intermediate val"
     ],
-    "anti_goodhart_lesson": "Proving forall_nodup_iff_not_exists_zero_on_critical_line exposes that assuming universal 4-tuple distinctness.",
+    "anti_goodhart_lesson": "Assume four different zeros for every zero and you have assumed that no zero lies on the line, which is false.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -130,5 +132,12 @@
       }
     ]
   },
-  "open_next_step": "Prove hardyZ t >= 0 near t."
+  "open_next_step": "Locate the first zero on the line.",
+  "history": "Bernhard Riemann found the symmetry in 1859 and guessed that all these zeros lie on the line. Computers have confirmed it for more than 10^13 zeros.",
+  "further_reading": [
+    {
+      "citation": "Platt & Trudgian 2021, The Riemann hypothesis is true up to 3 x 10^12",
+      "id": "doi:10.1112/blms.12460"
+    }
+  ]
 }

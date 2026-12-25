@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Lorentz-invariance violation (LIV) is a generic low-energy.",
+    "plain_thesis": "Checks a recorded lower limit for the energy at which space could slow light.",
     "formal_envelope": "Checks 46 kernel declarations in LorentzViolationGRBTest.",
     "proof_engine": "Verified via Lean 4 kernel (rw, simp)."
   },
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.liv_falsifier_superluminal"
     ],
-    "audit_notes": "Deterministic kernel_only harness audit (46 decls, grade=none)."
+    "audit_notes": "The recorded limit is ten times below the one in the 2024 paper. It stays a valid but weaker limit until the Lean file is corrected."
   },
   "literature": {
     "bib_keys": [

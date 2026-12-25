@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "An additive bijection between extended trace cones of two non-unital C*-algebras induces an order isomorphism between their closed two-sided *-ideals.",
-    "formal_envelope": "Proves `traceConeEquiv_induces_closedIdeal_orderIso` in a unified universe `u` via hereditary ideal closure and indicator-trace idempotence.",
-    "proof_engine": "Lean 4 continuous functional calculus (`cfcₙ`) and Mathlib non-unital C*-algebra order theory."
+    "plain_thesis": "If two operator algebras have matching families of traces, then their closed two-sided ideals match as well, in the same order.",
+    "formal_envelope": "Holds for every C*-algebra, with or without a unit. Traces may take the value infinity.",
+    "proof_engine": "Each ideal is the zero set of a trace that takes only the values 0 and infinity."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -31,7 +31,7 @@
       "origin": {
         "bib_key": "PhysProof2026",
         "ref": "PP-0249",
-        "role": "Clean-room operator-algebraic characterization of closed two-sided ideals from extended trace cones."
+        "role": "Our own Lean proof. The published source, from 2011, is named in the history."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
@@ -42,11 +42,11 @@
     },
     "hypothesis_delta": "Works directly on general non-unital C*-algebras with `StarOrderedRing` and `LowerSemicontinuous` extended traces without assuming separability or unitality.",
     "ecosystem_parity": {
-      "mathlib4": "None: Mathlib lacks extended lower-semicontinuous trace cones and ideal-lattice reconstruction.",
-      "coq_rocq": "None.",
-      "isabelle_afp": "None.",
-      "physlib_physlean": "None.",
-      "other_lean": "None.",
+      "mathlib4": "Mathlib supplies the general background, not the link between traces and ideals.",
+      "coq_rocq": "No Rocq/Coq formalization of the link between traces and ideals is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of the link between traces and ideals is recorded here.",
+      "physlib_physlean": "No PhysLean formalization of the link between traces and ideals is recorded here.",
+      "other_lean": "No other Lean formalization of the link between traces and ideals is recorded here.",
       "novelty_class": "first_known_formalization"
     }
   },
@@ -60,7 +60,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Pure operator-algebraic structure on arbitrary non-unital C*-algebras.",
       "where_idealization_breaks": [
-        "Does not extend to Cuntz-semigroup or full Elliott classification beyond the closed two-sided ideal poset."
+        "Recovers the ideals, not the whole algebra."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -73,15 +73,16 @@
     "rationale": null,
     "lean_sketch": null
   },
-  "open_next_step": "Connect closed two-sided ideal transport to von Neumann factor decomposition and modular trace classification.",
+  "open_next_step": "Relate the result to types of von Neumann algebras.",
   "pedagogy": {
-    "physical_picture": "Every closed two-sided *-ideal of a non-unital C*-algebra corresponds uniquely to an idempotent extended trace taking values in {0, ∞}, so any additive trace-cone equivalence preserves the entire ideal lattice.",
-    "paper_vs_kernel_trap": "Informal proofs treat `ClosedTwoSidedIdeal` hereditarily and apply `cfcₙ` cutoffs implicitly, whereas Lean requires proving `closedIdeal_hereditary` via `epsCut_le` and scoping `CoeFun`/`SetLike`/`PartialOrder` instances to avoid global typeclass diamonds.",
-    "key_equation_ascii": "Equiv (ExtendedTrace A) (ExtendedTrace B) -> ClosedTwoSidedIdeal A ≃o ClosedTwoSidedIdeal B",
+    "physical_picture": "A trace on a C*-algebra measures size and ignores the order of a product. Some traces only ever answer zero or infinity, and each of those marks out a self-contained part of the algebra. So if two algebras have matching families of traces, their internal parts match too.",
+    "paper_vs_kernel_trap": "The match must respect addition of traces. Continuity from below, `LowerSemicontinuous`, is part of the definition; without it the zero set of a trace need not be closed.",
+    "key_equation_ascii": "ideal I   <->   trace that is 0 on I and infinite outside it",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger"
-    ]
+    ],
+    "try_it": "In the algebra of n x n matrices only two such traces exist: zero everywhere, and infinite on every nonzero positive element. So there are only two ideals: nothing and everything."
   },
   "counterfactuals": [
     {
@@ -105,14 +106,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "traceConeEquiv_induces_closedIdeal_orderIso",
-    "informal_claim": "An additive equivalence of extended lower-semicontinuous trace cones between non-unital C*-algebras induces an order isomorphism of closed two-sided *-ideals.",
+    "informal_claim": "An addition-preserving bijection between the traces of two C*-algebras gives an order-preserving bijection between their closed two-sided ideals.",
     "key_tactic_idioms": [
       "cfcₙ_mono",
       "SetLike.ext",
       "LowerSemicontinuous.add",
       "calc"
     ],
-    "anti_goodhart_lesson": "Unify universe parameters `{A B : Type u}` and scope `CoeFun`/`SetLike`/`PartialOrder` instances to avoid bumped `max u v` universes and global instance diamonds.",
+    "anti_goodhart_lesson": "The theorem compares ideals only through traces that are 0 or infinity.",
     "difficulty_tier": "frontier_research"
   },
   "explorer_hooks": {
@@ -124,5 +125,12 @@
       "traceConeEquiv_induces_closedIdeal_orderIso",
       "idempotent_eq_indicatorTrace"
     ]
-  }
+  },
+  "history": "Elliott, Robert and Santiago studied the cone of such traces in 2011. The Lean proof here is our own.",
+  "further_reading": [
+    {
+      "citation": "Elliott, Robert & Santiago 2011, The cone of lower semicontinuous traces defined on a C*-algebra",
+      "id": "doi:10.1353/ajm.2011.0027"
+    }
+  ]
 }

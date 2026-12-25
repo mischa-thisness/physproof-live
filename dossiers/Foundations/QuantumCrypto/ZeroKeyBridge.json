@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Re-exports from vendored OAI.ZeroKey.Explicit an explicit finite-dimensional entangled bipartite quantum state with identically zero distillable.",
-    "formal_envelope": "Universe-polymorphic pure-kernel bridge (scope=whole, 0 custom axioms, 0 sorrys) re-exporting OAI.ZeroKey.Explicit.MainClaim.{u} and unpacking.",
+    "plain_thesis": "One explicit state of two finite systems is entangled, yet no secret key can be distilled from it, however many copies are used.",
+    "formal_envelope": "States that `rhoFin` is a density matrix, is not separable, has zero distillable key, and that every protocol keeps an error of at least 1/5.",
     "proof_engine": "Direct kernel projection and conjunction unpacking from vendored OAI.ZeroKey verified."
   },
   "epistemic_audit": {
@@ -32,7 +32,7 @@
       "origin": {
         "bib_key": "Deng2026FVQKD",
         "ref": "Formal quantum secret-key security semantics",
-        "role": "Cryptographic secret-key distinguishability context in formal verification"
+        "role": "Background: formal definitions of secret-key security."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
@@ -75,14 +75,15 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Bound-entangled bipartite states like rhoFin remain genuinely non-separable yet yield identically zero distillableSecretKey under local operations and classical communication.",
-    "paper_vs_kernel_trap": "Early QKD literature conjectured all entangled states yield secret key; because this module is a thin.",
+    "physical_picture": "Entanglement was thought to be the raw material of secret keys. This is a state that is truly entangled and yet yields no secret at all, however many copies you have and however clever your protocol.",
+    "paper_vs_kernel_trap": "In 2005 some bound entangled states were shown to give a secret key although no pure entanglement can be distilled from them. `rhoFin` is worse: it gives neither. The meaning of zero key rests on the vendored definition `distillableSecretKey`, which fixes what a protocol may do.",
     "key_equation_ascii": "Density(rhoFin) /\\ ~Separable(rhoFin) /\\ distillableSecretKey(rhoFin) = 0",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",
       "pp-pillars"
-    ]
+    ],
+    "try_it": "Draw three boxes: separable, entangled but useless for keys, and useful for keys. This state goes in the middle box. The bound entangled states of 2005 go in the third."
   },
   "counterfactuals": [
     {
@@ -106,7 +107,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Foundations.QuantumCrypto.ZeroKey.explicit_zero_distillable_secret_key",
-    "informal_claim": "Re-exports the upstream OAI.ZeroKey theorem that the explicit finite-dimensional bipartite state rhoFin.",
+    "informal_claim": "One explicit state of two finite systems is entangled, yet no secret key can be distilled from it, however many copies are used.",
     "key_tactic_idioms": [
       "exact universe-polymorph",
       "conjunction clause unpac"
@@ -126,5 +127,17 @@
       }
     ]
   },
-  "open_next_step": "Bridge OAI.ZeroKey.Density rhoFin onto PhysProof.QuantumInfo.MState to connect zero-key bound entanglement."
+  "open_next_step": "Bridge OAI.ZeroKey.Density rhoFin onto PhysProof.QuantumInfo.MState to connect zero-key bound entanglement.",
+  "history": "The Horodeckis found bound entanglement in 1998, and with Oppenheim they found in 2005 that some of it still gives a key.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Horodecki, Horodecki & Horodecki 1998, Mixed-state entanglement and distillation",
+      "id": "doi:10.1103/PhysRevLett.80.5239"
+    },
+    {
+      "citation": "Horodecki, Horodecki, Horodecki & Oppenheim 2005, Secure key from bound entanglement",
+      "id": "doi:10.1103/PhysRevLett.94.160502"
+    }
+  ]
 }

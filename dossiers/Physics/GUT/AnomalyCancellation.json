@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves pure-kernel algebraic cubic gauge anomaly trace cancellation for su(5) (5-bar plus 10).",
-    "formal_envelope": "Derives su(N) antisymmetric cubic traces via wedge projectors; proves su(5) 5-bar+10 cancellation.",
+    "plain_thesis": "In SU(5) unification, the two groups of particles that make up one family have equal and opposite anomalies, so the theory survives.",
+    "formal_envelope": "Proves the cubic trace formula for antisymmetric matrices of su(N) and the cancellation for the 5-bar and the 10.",
     "proof_engine": "Conjugates antisymmetric derivations by wedge projectors and evaluates cubic traces."
   },
   "epistemic_audit": {
@@ -21,34 +21,35 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "All headline theorems (anomaly_cancels_su5, gravitational_anomaly_cancels, anomaly_cancels_spin10_spinor, and alias Spin10SpinorAnomalyFreeHolds.placeholder) pass assert_pure_kernel."
+    "audit_notes": "Fully proved. The analogous result for Spin(10) is also proved; `Spin10SpinorAnomalyFreeHolds.placeholder` is only its old name."
   },
   "literature": {
     "bib_keys": [
+      "GeorgiGlashow1974",
       "BaezHuerta2010",
       "DeepMindFormalPapers2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "BaezHuerta2010",
-        "ref": "Sections 3-4, exterior-power decomposition 5-bar + 10 o",
-        "role": "Establishes the representation-theoretic embedding of one chiral fermion generation into SU(5)."
+        "bib_key": "GeorgiGlashow1974",
+        "ref": "PRL 32, 438 (1974)",
+        "role": "Proposes SU(5) with the 5-bar and the 10."
       },
       "direct_formalized_source": {
         "bib_key": "DeepMindFormalPapers2026",
-        "ref": "GUTAnomaly.ConcreteReps su(N) fundamental and antisymme",
-        "role": "Supplies concrete su(N) matrix representation definitions bridged into cubicTrace_suAntisymRep"
+        "ref": "GUTAnomaly",
+        "role": "Supplies the matrix representations used here."
       },
       "modern_refinements": []
     },
     "hypothesis_delta": "Replaces 4D triangle loop integrals with finite-dimensional Lie-algebra matrix trace identities.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib4 supplies Matrix.trace and LieAlgebra.",
-      "physlib_physlean": "HepLean formalizes U(1)/SM polynomial hypercharge.",
-      "coq_rocq": "No comparable concrete su(5)/Spin(10) GUT.",
-      "isabelle_afp": "No GUT chiral-anomaly representation cancellation.",
-      "other_lean": "Integrates and extends DeepMind GUTAnomaly."
+      "mathlib4": "Mathlib supplies the general background, not anomaly cancellation in SU(5).",
+      "physlib_physlean": "PhysLean treats anomaly cancellation for the Standard Model charges.",
+      "coq_rocq": "No Rocq/Coq formalization of anomaly cancellation in SU(5) is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of anomaly cancellation in SU(5) is recorded here.",
+      "other_lean": "Builds on DeepMind's formal-papers definitions."
     }
   },
   "empirical": {
@@ -59,9 +60,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Exact perturbation-all-orders Lie-algebraic Ward-identity consistency condition for 4D chiral gauge.",
+      "validity_envelope": "Gauge theories of left-handed fermions in four dimensions, to every order of perturbation theory.",
       "where_idealization_breaks": [
-        "Covers local perturbative Lie-algebra trace anomalies only, omitting global."
+        "Global anomalies, such as Witten's for SU(2), are not covered."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,20 +76,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Chiral fermions stay anomaly-free when cubic traces cancel across su(5) reps in anomaly_cancels_su5.",
-    "paper_vs_kernel_trap": "QFT anomalies arise from 4D chiral fermion loop integrals; the kernel proves finite-dimensional matrix trace.",
-    "key_equation_ascii": "A(5_bar) + A(10) = -1 + (5 - 4) = 0; Tr(suAntisymRep(5, X)^3) + Tr((-X^T)^3) = 0 for ",
+    "physical_picture": "A quantum theory of left-handed particles can quietly destroy its own charge conservation. Each particle contributes the cube of its charge, and the theory survives only if the cubes add up to zero. In su(5) one family splits into a group of 5 and a group of 10 that cancel exactly.",
+    "paper_vs_kernel_trap": "Physics gets the anomaly from a loop diagram. `anomaly_cancels_su5` proves the matrix identity that the diagram reduces to; the reduction itself is taken from physics.",
+    "key_equation_ascii": "tr(X_10^3) + tr(X_5bar^3) = (5 - 4) tr(X^3) - tr(X^3) = 0",
     "glossary_anchors": [
       "custom-axiom",
       "headline-scope-ledger",
       "pp-pillars"
-    ]
+    ],
+    "try_it": "Check with hypercharge. The 5-bar gives 3 (1/3)^3 + 2 (-1/2)^3 = -5/36. The 10 gives 6 (1/6)^3 + 3 (-2/3)^3 + 1^3 = +5/36."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Tracelessness of su(N) generators vs general u(N) matri",
       "formal_binder": "(X : su (Fin N))",
-      "what_breaks_if_dropped": "For general u(5) matrices with Tr(X) != 0, the Kronecker expansion.",
+      "what_breaks_if_dropped": "For matrices with nonzero trace the formula gains extra terms, and the cancellation fails.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -106,7 +108,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.anomaly_cancels_su5",
-    "informal_claim": "In su(5), antifundamental and antisymmetric representations have nonzero opposite cubic anomaly traces.",
+    "informal_claim": "In SU(5) unification, the two groups of particles that make up one family have equal and opposite anomalies, so the theory survives.",
     "key_tactic_idioms": [
       "partial-isometry intertw",
       "cyclic matrix-trace conj"
@@ -115,5 +117,16 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Discharge Spin10SpinorAnomalyFreeHolds.placeholder by proving vanishings of cubic so(10) spinor traces."
+  "open_next_step": "Treat global anomalies such as Witten's.",
+  "history": "Georgi and Glashow proposed SU(5) in 1974 and used this cancellation. The definitions here build on DeepMind's formal-papers project.",
+  "further_reading": [
+    {
+      "citation": "Adler 1969, Axial-vector vertex in spinor electrodynamics",
+      "id": "doi:10.1103/PhysRev.177.2426"
+    },
+    {
+      "citation": "Witten 1982, An SU(2) anomaly",
+      "id": "doi:10.1016/0370-2693(82)90728-6"
+    }
+  ]
 }

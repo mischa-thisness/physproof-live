@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "f50d6ce89f2a545a1f516f0e0f3c2e36e492197bc2ed60cc647c36ca3c02441f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "75e88a42f5ff5bb2e9b5d0932171c0f7ca57fcbbb50e19edeb927f153cb1ada1"
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -12,57 +12,50 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes finite-dimensional quantum Boltzmann entropy clauses.",
-    "formal_envelope": "Constructs inhabited trivial and fine coarse-grainings.",
-    "proof_engine": "Pure-kernel matrix quadratic-form and complex."
+    "plain_thesis": "Entropy counts how many microscopic arrangements look the same from outside. In a quantum universe that repeats, this entropy repeats too.",
+    "formal_envelope": "Finitely many energy levels with a common measure, and any fixed way of grouping states.",
+    "proof_engine": "The entropy depends only on the state, and the state repeats."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel formalization verified by AssertPureKernel."
+    "audit_notes": "Fully proved. An upper bound for this entropy is not yet proved here."
   },
   "literature": {
     "bib_keys": [
+      "CarrollDiachenkoDulani2026",
       "LiebRuskai1973"
     ],
     "lineage": {
       "origin": {
         "bib_key": "LiebRuskai1973",
         "ref": "Sec. 1–2 (Quantum-mech)",
-        "role": "Foundational mathematical analysis of finite-dimensional."
+        "role": "Background on quantum entropy only."
       },
       "direct_formalized_source": {
-        "bib_key": "LiebRuskai1973",
-        "ref": "Sec. III (Quantum Boltzmann entropy S_QB over macrostat)",
-        "role": "Direct source for Coarsegraining, macrostate probabilities p_a(t), and periodic S_QB(t)"
+        "bib_key": "CarrollDiachenkoDulani2026",
+        "ref": "Sec. III",
+        "role": "Uses this entropy in a repeating universe."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Splits paper orthogonal-projector coarse-graining.",
+    "hypothesis_delta": "Allows groupings more general than the paper's, with a condition on their weights.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Builds on Mathlib Matrix, Complex.",
-      "physlib_physlean": "Not present in PhysLean.",
-      "coq_rocq": "Shannon and von Neumann entropies.",
-      "isabelle_afp": "Quantum projective measurements exist in.",
-      "other_lean": "First Lean 4 formalization of."
+      "mathlib4": "Mathlib supplies the general background, not this entropy.",
+      "physlib_physlean": "No PhysLean formalization of this entropy is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this entropy is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this entropy is recorded here.",
+      "other_lean": "No other Lean formalization of this entropy is recorded here."
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Empirical observable linked to BoltzmannEntropy.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.CosmologyComplexityEmpiricalLadderTest",
-        "validation_theorem": "PhysProof.cyclic_boltzmann_coarsegrained_probability_norm_below_observable_log_entropy",
-        "theory_decl": "PhysProof.CyclicUniverse.pa_sum",
-        "measurement_decl": "PhysProof.observable_universe_entropy_log10",
-        "citation_key": "doi:10.1088/0004-637x/710/2/1825"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
@@ -82,18 +75,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "While pure-state unitary von Neumann entropy stays constant, quantum Boltzmann entropy.",
-    "paper_vs_kernel_trap": "Scoped as clauses: paper prose assumes unit states and orthogonal projectors, whereas base.",
-    "key_equation_ascii": "S_QB(t) = sum_{a=1}^m p_a(t) * ln(d_a),   p_a(t)",
+    "physical_picture": "Entropy counts how many microscopic arrangements look the same from outside. In a universe that repeats, this quantum Boltzmann entropy must repeat too, so every rise is paid back by a fall.",
+    "paper_vs_kernel_trap": "Papers assume a state of length one and proper projections. `Coarsegraining` asks only for matrices that sum to the identity with nonnegative weights, so the theorem covers more. The entropy here depends on how the observer groups the states, unlike von Neumann's.",
+    "key_equation_ascii": "S_QB(t) = sum_a p_a(t) ln d_a",
     "glossary_anchors": [
       "headline-scope-ledger"
-    ]
+    ],
+    "try_it": "Four states in two groups of sizes 1 and 3. If the system sits in the small group the entropy is ln 1 = 0, in the large one it is ln 3 = 1.10. Follow one cycle: every rise is paid back by a fall."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Non-negativity of macrostate weights on general",
       "formal_binder": "(hpa : ∀ a, 0 ≤ pa C α E a t)",
-      "what_breaks_if_dropped": "When m = 0 on a nontrivial space 0.",
+      "what_breaks_if_dropped": "A group of states with a negative weight would make the entropy meaningless.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -107,29 +101,29 @@
     "primary_pillar": "gravity-holography",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "dimensionless / rational SI observable",
-    "codata_or_pdg_anchor": "CODATA 2022 / PDG 2024 rational constants",
-    "characteristic_lab_scale": "Published laboratory regime",
-    "breakdown_scale": "Outside certified PriorRegime domain",
-    "falsification_protocol": {
-      "observable_inequality": "|y_obs - y_th| <= k * sigma",
-      "apparatus_class": "Peer-reviewed experimental setup",
-      "refuting_outcome": "Measured band disjoint from theoretical",
-      "executable_check_ref": "PhysProof.cyclic_boltzmann_coarsegrained_probability_norm_below_observable_log_entropy"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.CyclicUniverse.SQB_periodic",
-    "informal_claim": "For any finite-dimensional Hermitian macrostate.",
+    "informal_claim": "If the energies share a common measure omega, the entropy at time t + 2 pi / omega equals the entropy at time t.",
     "key_tactic_idioms": [
       "Hermitian matrix q",
       "Idempotent project"
     ],
-    "anti_goodhart_lesson": "Hermitian operators summing to the identity need not be positive semidefinite, so Coarsegraining requires explicit non-negativity.",
+    "anti_goodhart_lesson": "Matrices that add up to the identity can still have negative weights. The positive case needs its own condition.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove the upper bound S_QB(t) <= log(D)."
+  "open_next_step": "Prove that the entropy never exceeds ln D.",
+  "history": "Ludwig Boltzmann linked entropy to counting in 1877. Poincare's theorem of 1890 led Zermelo to object that it cannot rise forever.",
+  "further_reading": [
+    {
+      "citation": "Goldstein, Lebowitz, Tumulka & Zanghi 2019, Gibbs and Boltzmann entropy in classical and quantum mechanics",
+      "id": "arxiv:1903.11870"
+    },
+    {
+      "citation": "von Neumann 1929 (English 2010), Proof of the ergodic theorem and the H-theorem in quantum mechanics",
+      "id": "doi:10.1140/epjh/e2010-00008-5"
+    }
+  ]
 }

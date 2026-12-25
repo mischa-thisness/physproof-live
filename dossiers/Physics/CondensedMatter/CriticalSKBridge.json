@@ -34,8 +34,8 @@
     "lineage": {
       "origin": {
         "bib_key": "GlimmJaffe1987",
-        "ref": "Statistical-mechanics correlation inequalities and spec",
-        "role": "Foundational mathematical physics framework linking static spin covariances to dynamical relaxation bounds."
+        "ref": "General reference",
+        "role": "Background on statistical mechanics only."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
@@ -64,7 +64,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Infinite-range all-to-all Ising spin glass with i.i.d.",
       "where_idealization_breaks": [
-        "Finite-dimensional laboratory spin glasses (such as CuMn or Eu_xSr_{1-x}S) have short-range or 1/r^3."
+        "Real spin glasses have short-range or decaying couplings in three dimensions, not couplings between all pairs."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -78,14 +78,15 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "At the critical inverse temperature beta = 1 of the all-to-all Sherrington-Kirkpatrick spin glass, collective spin fluctuations soften.",
-    "paper_vs_kernel_trap": "Contains zero local tactics (neither exact nor simp), delegating directly to upstream OAI.CriticalSK declarations under AssertPureKernel; critical_mixing_lower_bounds requires positive.",
+    "physical_picture": "Seat a thousand people, each of whom likes some and dislikes others at random, and let them switch tables one at a time. At a critical level of stubbornness they take extraordinarily long to settle. The Sherrington-Kirkpatrick mixing theorem says how long, at least.",
+    "paper_vs_kernel_trap": "`critical_mixing_lower_bounds` is a lower bound with a small loss: the time exceeds n^(2/3 - eps) for every eps > 0, with probability tending to 1 over the random couplings. It does not say that n^(2/3) is the right answer.",
     "key_equation_ascii": "Tendsto (fun n => (OAI.CriticalSK.disorderLaw n).real {W | (n : ℝ) ^ (2 / 3 - ε) ≤ OAI.CriticalSK.continuousMixingTime W}) atTop (𝓝 1) ∧ Tendsto (fun n => (OAI.CriticalSK.disorderLaw n).real {W | (n : ℝ) ^ (5 / 3 - ε) ≤ (OAI.CriticalSK.discreteMixingTime W : ℝ)}) atTop (𝓝 1)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",
       "mathlib4"
-    ]
+    ],
+    "try_it": "For n = 1,000 the two exponents give about 100 units of time, or 100,000 single moves. When things are easy, about n log n, or 7,000 moves, are enough."
   },
   "counterfactuals": [
     {
@@ -131,5 +132,17 @@
       }
     ]
   },
-  "open_next_step": "Pair these critical Glauber mixing lower bounds with matching high-temperature beta < 1 O(n)."
+  "open_next_step": "Add a matching upper bound for beta < 1, where mixing should take about n log n moves.",
+  "history": "Sherrington and Kirkpatrick introduced the model in 1975, and Parisi's solution of 1979 earned a share of the 2021 Nobel Prize.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Sherrington & Kirkpatrick 1975, Solvable model of a spin-glass",
+      "id": "doi:10.1103/PhysRevLett.35.1792"
+    },
+    {
+      "citation": "Parisi 1979, Infinite number of order parameters for spin-glasses",
+      "id": "doi:10.1103/PhysRevLett.43.1754"
+    }
+  ]
 }

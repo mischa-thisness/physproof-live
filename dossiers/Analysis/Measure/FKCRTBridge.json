@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure-kernel bridge module re-exporting the clause-packaged theorem that finite Fortuin-Kasteleyn weighted random planar maps converge.",
-    "formal_envelope": "Re-exports OAI.FKCRT.finite_fk_maps_converge_to_brownian_crt : OAI.FKCRT.MainStatement as a zero-binder term-mode alias and certifies zero sorrys.",
+    "plain_thesis": "Random planar maps weighted by FK clusters with q > 4 converge, after distances are divided by sqrt(n), to the Brownian continuum random tree.",
+    "formal_envelope": "For each q > 4 there is a scale c > 0 for which the law of the rescaled map converges in the Gromov-Hausdorff-Prokhorov sense.",
     "proof_engine": "Delegates directly to the upstream vendored OAI.FKCRT proof term via a zero-binder term-mode alias."
   },
   "epistemic_audit": {
@@ -31,8 +31,8 @@
     "lineage": {
       "origin": {
         "bib_key": "GlimmJaffe1987",
-        "ref": "Ch. 19-20 lattice statistical mechanics and continuum s",
-        "role": "Foundational mathematical physics framework for critical lattice cluster models and continuum scaling."
+        "ref": "General reference",
+        "role": "Background on statistical mechanics only. The limit object is due to Aldous."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
@@ -59,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Asymptotic continuum scaling limit of finite critical Fortuin-Kasteleyn weighted random planar.",
+      "validity_envelope": "Large-size limit of rooted planar maps with FK weight q > 4.",
       "where_idealization_breaks": [
-        "Finite-size discrete planar graphs exhibit subleading lattice corrections prior."
+        "A map with finitely many edges is a graph, and the limit says nothing about how fast it approaches the tree."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,20 +75,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Large random planar graphs weighted by critical Fortuin-Kasteleyn cluster factors develop fractal tree-like geometry.",
-    "paper_vs_kernel_trap": "This bridge file contains no tactics (neither exact nor simp) and no local binders: finite_fk_maps_converge_to_brownian_crt.",
-    "key_equation_ascii": "(M_n, c * n^(-1/4) * d_gr, mu_n) --GHP--> (T_e, d_e, mu_e)",
+    "physical_picture": "Glue thousands of polygons together at random and weight the result by the FK clusters it contains. For strong weights the surface stops being a surface and collapses into a branching, tree-like shape, the same random tree that appears in family histories.",
+    "paper_vs_kernel_trap": "Two limits are easy to confuse. Uniform planar maps shrink distances by n^(-1/4) and converge to a sphere-like surface. This theorem has q > 4, shrinks by 1/sqrt(n), and converges to a tree. It says nothing about q <= 4.",
+    "key_equation_ascii": "q > 4:  (M_n, (c / sqrt(n)) * d_graph, degree measure)  --GHP-->  Brownian continuum random tree",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",
       "mathlib4"
-    ]
+    ],
+    "try_it": "Compare sizes: with n = 1,000,000 edges, a sphere-like map has diameter of order n^(1/4), about 32, while a tree-like one has order sqrt(n), about 1,000."
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Critical Fortuin-Kasteleyn weighting and n^(-1/4) dista",
+      "hypothesis_label": "Weight q > 4",
       "formal_binder": "OAI.FKCRT.MainStatement (critical FK cluster weight q i)",
-      "what_breaks_if_dropped": "finite_fk_maps_converge_to_brownian_crt has zero local binders in FKCRTBridge.lean; all critical FK cluster-weight.",
+      "what_breaks_if_dropped": "For q <= 4 the clusters are expected to give a genuine random surface, not a tree, and the theorem is silent there.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -106,7 +107,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Analysis.Measure.FKCRT.finite_fk_maps_converge_to_brownian_crt",
-    "informal_claim": "Re-exports and pure-kernel certifies the clause-packaged upstream proposition OAI.FKCRT.MainStatement packaging Gromov-Hausdorff-Prokhorov scaling clauses.",
+    "informal_claim": "Random planar maps weighted by FK clusters with q > 4 converge, after distances are divided by sqrt(n), to the Brownian continuum random tree.",
     "key_tactic_idioms": [],
     "anti_goodhart_lesson": "A wrapper theorem over an opaque upstream proposition could trivially pass.",
     "difficulty_tier": "grad_research"
@@ -123,5 +124,17 @@
       }
     ]
   },
-  "open_next_step": "Unpack individual Gromov-Hausdorff distance and Prokhorov measure projections from OAI.FKCRT.MainStatement."
+  "open_next_step": "Unpack individual Gromov-Hausdorff distance and Prokhorov measure projections from OAI.FKCRT.MainStatement.",
+  "history": "Aldous introduced the continuum random tree in 1991. Sheffield's bijection of 2016 made FK-weighted maps tractable and pointed to a change of behaviour at q = 4.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Aldous 1991, The continuum random tree I",
+      "id": "doi:10.1214/aop/1176990534"
+    },
+    {
+      "citation": "Sheffield 2016, Quantum gravity and inventory accumulation",
+      "id": "doi:10.1214/15-AOP1061"
+    }
+  ]
 }

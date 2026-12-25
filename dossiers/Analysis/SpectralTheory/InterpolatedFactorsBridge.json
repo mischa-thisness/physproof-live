@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure-kernel operator-algebra wrapper (scope=whole, E0, no physical dynamics) re-exporting as 1-line term aliases.",
+    "plain_thesis": "All interpolated free group factors are isomorphic, so the free groups on 2 and on 3 generators give the same von Neumann algebra.",
     "formal_envelope": "Proves Nonempty (m.Iso n) and m.fundamentalGroup = Set.Ioi (0 : R).",
     "proof_engine": "Forwards all three upstream OAI.FreeGroupFactorMain.Interpolation theorems via exact and simp."
   },
@@ -32,23 +32,23 @@
       "origin": {
         "bib_key": "Takesaki1970",
         "ref": "Ch. 1 & 4",
-        "role": "Establishes Type II factor trace-scaling automorphisms and projection compression theory underlying fundamental."
+        "role": "Background on factors, traces and projections."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
         "ref": "OAI.FreeGroupFactorMain.Interpolation",
-        "role": "Supplies the mechanized Lean 4 proofs of interpolated free group factor isomorphism."
+        "role": "Proves the isomorphism, the fundamental group and the compression formula."
       },
       "modern_refinements": []
     },
     "hypothesis_delta": "The isomorphism and fundamental-group theorems take no parameter r > 1.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
-      "mathlib4": "Mathlib4 provides IsStarProjection, ENNReal, and.",
+      "mathlib4": "Mathlib supplies the general background, not free group factors.",
       "physlib_physlean": "Not covered in PhysLean/HepLean.",
-      "coq_rocq": "No free group factor or.",
-      "isabelle_afp": "Not formalized in Isabelle AFP.",
-      "other_lean": "Pure-kernel PhysProof bridge over OpenAIMath2026."
+      "coq_rocq": "No Rocq/Coq formalization of free group factors is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of free group factors is recorded here.",
+      "other_lean": "The proof is vendored from OpenAI's openai/math repository."
     }
   },
   "empirical": {
@@ -59,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Pure mathematical Type II1 von Neumann factor theory (E0, no).",
+      "validity_envelope": "Free group factors with real parameter r > 1, including r infinite.",
       "where_idealization_breaks": [
-        "Abelian boundary r = 1 where non-commutative free independence."
+        "At r = 1 the algebra is commutative and is not a factor."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,20 +75,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Compressing the stabilized interpolated factor model at parameter r > 1 by a star-projection.",
-    "paper_vs_kernel_trap": "Because the Free Group Factor Isomorphism Problem is a famous frontier question in operator algebras.",
+    "physical_picture": "Take random walks where every step has 4 choices, or 6, or 8. The free groups behind them are different and easily told apart. Are the algebras of observables built from them different too? The interpolated free group factors theorem says they are all the same.",
+    "paper_vs_kernel_trap": "The free group factor isomorphism problem was among the best-known open questions about operator algebras. The theorem claims to settle it, so the wording of `interpolated_free_group_factors_all_isomorphic` and its vendored definitions deserves the reader's first look.",
     "key_equation_ascii": "p L(F_r) p ~= L(F_{1 + (r - 1)/t^2}) ;  F(L(F_r)) = (0, +inf) ;  L(F_r) ~= L(F_s) (r)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "blind-lean-audit",
       "gate0-anti-goodhart"
-    ]
+    ],
+    "try_it": "Tell the free group on 2 generators from the one on 3: make everything commute and count the independent directions. Then ask why that test is lost once you pass to the algebra."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Super-abelian free parameter regime r > 1",
       "formal_binder": "(hr : 1 < r)",
-      "what_breaks_if_dropped": "In interpolated_free_group_factor_amplification_formula, dropping hr : 1 < r allows the boundary.",
+      "what_breaks_if_dropped": "At r = 1 the group is the integers, whose algebra is commutative, so the compression formula does not apply.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -106,11 +107,23 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Analysis.SpectralTheory.InterpolatedFactors.interpolated_free_group_factors_all_isomorphic",
-    "informal_claim": "Valid interpolated free group factor models are mutually isomorphic and have fundamental group `(0, +inf)`.",
+    "informal_claim": "All interpolated free group factors are isomorphic, so the free groups on 2 and on 3 generators give the same von Neumann algebra.",
     "key_tactic_idioms": [],
     "anti_goodhart_lesson": "Because universal isomorphism of free group factors L(F_r) is one.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Audit and bridge concrete group von Neumann algebra instantiations L(F_n)."
+  "open_next_step": "Audit and bridge concrete group von Neumann algebra instantiations L(F_n).",
+  "history": "The question goes back to Murray and von Neumann in the 1940s. Dykema and Radulescu showed in the 1990s that these factors are either all isomorphic or pairwise different.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Dykema 1994, Interpolated free group factors",
+      "id": "doi:10.2140/pjm.1994.163.123"
+    },
+    {
+      "citation": "Rădulescu 1994, Random matrices, amalgamated free products and subfactors of the von Neumann algebra of a free group",
+      "id": "doi:10.1007/BF01231764"
+    }
+  ]
 }

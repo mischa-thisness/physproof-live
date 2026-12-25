@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes countable sub-unit two-part MDL, exact ELBO posterior-KL decomposition, and the rational Fin 2 Kraft refutation of Eq.",
-    "formal_envelope": "Countable sub-probability priors (tsum <= 1), exact PDF Eq.",
-    "proof_engine": "Countable tsum splitting, Jensen inequality, exact rational arithmetic, and Pareto dominance via rw, calc."
+    "plain_thesis": "The best explanation is the one that makes the data shortest to write down. Machine learning uses this rule through a quantity called the ELBO. Here its exact price over the ideal is proved.",
+    "formal_envelope": "Holds for countably many explanations. A two-message example shows that one published form of the formula cannot be a code length.",
+    "proof_engine": "Splits the sums and uses that relative entropy is never negative."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.InformationTheory.VariationalMDL.jensen_log_marginal_kraft_counterexample"
     ],
-    "audit_notes": "Clean-room CC0-1.0 whole-graded PP-0241 kernel_pure module (72 decls, 0 sorry, 0 custom axioms)."
+    "audit_notes": "Fully proved, with the conditions for all sums written out."
   },
   "literature": {
     "bib_keys": [
@@ -35,23 +35,23 @@
       "origin": {
         "bib_key": "Shannon1948",
         "ref": "Sec. 9",
-        "role": "Source coding, Kraft inequality, and codelength lower bounds"
+        "role": "Limits on the length of codes."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PP-0241 / DR-20261221-F596",
-        "role": "Repaired variational ELBO-MDL foundation for arXiv:2509.22445v3"
+        "ref": "VariationalMDLCode",
+        "role": "Our own proof of equation (9) and the counterexample to (10) in arXiv:2509.22445v3."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces the defective log-marginal swap in Eq. (10)/(86) with strict PDF Eq.",
+    "hypothesis_delta": "Keeps the logarithm inside the average, as in equation (9) of the preprint, not outside it as in equation (10).",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "none",
-      "physlib_physlean": "none",
-      "coq_rocq": "Infotheo",
-      "isabelle_afp": "none",
-      "other_lean": "none"
+      "mathlib4": "Has the Kraft inequality and relative entropy.",
+      "physlib_physlean": "No PhysLean formalization of this decomposition for two-part codes is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this decomposition for two-part codes is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this decomposition for two-part codes is recorded here.",
+      "other_lean": "No other Lean formalization of this decomposition for two-part codes is recorded here."
     }
   },
   "empirical": {
@@ -62,9 +62,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Countable hypothesis spaces with sub-unit priors and finite discrete label alphabets.",
+      "validity_envelope": "Countably many explanations and finitely many labels.",
       "where_idealization_breaks": [
-        "Continuous differential-entropy posteriors without finite discretization"
+        "Explanations with continuous parameters must first be rounded."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -78,20 +78,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Model selection acts as prefix coding: variationalELBO sums KL divergence to the prior and expected NLL in bits.",
-    "paper_vs_kernel_trap": "Swapping log outside the expectation (Eq. 10) violates Jensen in the wrong direction, breaking Kraft sum <= 1.",
-    "key_equation_ascii": "L_var(Y|X; beta) = KL_2(beta || posterior) + L_bayes(Y|X)",
+    "physical_picture": "The best explanation is the one that makes the data shortest to write down. Modern machine learning uses this rule through `variationalELBO`: the message length is the ideal one plus a penalty for guessing the explanation badly.",
+    "paper_vs_kernel_trap": "Move one logarithm outside the average and the code becomes impossible: it beats the limit that every code obeys. `jensen_log_marginal_kraft_counterexample` shows it with two messages.",
+    "key_equation_ascii": "L(beta) = KL(beta || posterior) + L_Bayes >= L_Bayes",
     "glossary_anchors": [
       "assert-pure-kernel",
       "lean4",
       "mathlib4"
-    ]
+    ],
+    "try_it": "Two possible messages, each with a claimed length of 3/5 of a bit. Any real code needs the sum of 2^(-length) to stay at or below 1. Here it is 2 x 2^(-3/5) = 1.32. No such code exists."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Strict Eq. (9) ELBO ordering instead of Eq. (10) log-ma",
       "formal_binder": "variationalCodeLength (Eq. 9)",
-      "what_breaks_if_dropped": "Putting -log2 outside E_beta gives L(0)=L(1)=3/5 bits on Fin 2 and Kraft sum 2^(2/5) > 1.",
+      "what_breaks_if_dropped": "With the logarithm outside the average, two messages of 3/5 bit break the limit for codes.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -109,16 +110,31 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.InformationTheory.VariationalMDL.variational_eq_kl_posterior_add_bayes",
-    "informal_claim": "For any countable sub-unit two-part code and variational posterior beta, the Eq.",
+    "informal_claim": "The variational code length equals the relative entropy to the true posterior plus the Bayesian code length, so it is never shorter than the latter.",
     "key_tactic_idioms": [
       "rw",
       "have",
       "calc",
       "linarith"
     ],
-    "anti_goodhart_lesson": "Keep logs inside expectations; verify Kraft sums <= 1 directly over finite supports.",
+    "anti_goodhart_lesson": "Before trusting a code length, add up 2^(-length). The sum must not exceed 1.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend countable sub-unit ELBO identities to measurable continuous parameter priors via Radon-Nikodym derivatives."
+  "open_next_step": "Allow continuous parameters.",
+  "history": "Jorma Rissanen proposed the principle of minimum description length in 1978. Hinton and van Camp linked it to neural networks in 1993.",
+  "further_reading": [
+    {
+      "citation": "Rissanen 1978, Modeling by shortest data description",
+      "id": "doi:10.1016/0005-1098(78)90005-5"
+    },
+    {
+      "citation": "Kingma & Welling 2013, Auto-encoding variational Bayes",
+      "id": "arxiv:1312.6114"
+    },
+    {
+      "citation": "Shaw, Cohan, Eisenstein & Toutanova 2025, Bridging Kolmogorov complexity and deep learning",
+      "id": "arxiv:2509.22445"
+    }
+  ]
 }

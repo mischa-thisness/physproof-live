@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "High-Dimensional Extension (d=5,6,7) — Rational closed-form.",
+    "plain_thesis": "Holds wrong Myrheim-Meyer ratios for 5, 6 and 7 dimensions, due for removal.",
     "formal_envelope": "Checks 68 kernel declarations in MyrheimMeyerHighDimTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, rw)."
   },
@@ -26,7 +26,7 @@
       "PhysProof.mm_hi_ratio_falsifier",
       "PhysProof.mm_hi_ratio_falsifier_closed_form"
     ],
-    "audit_notes": "Deterministic kernel_only harness audit (68 decls, grade=none)."
+    "audit_notes": "The formula in this file differs from the one in the literature. The correct ratios are about 0.0213, 1/112 and 0.0037, and MyrheimMeyerGammaRatio uses the right formula."
   },
   "literature": {
     "bib_keys": [

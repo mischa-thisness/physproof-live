@@ -12,49 +12,49 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Derives the exact global maximum and optimal bias phase.",
-    "formal_envelope": "Global optimization of real sinusoidal binary fringe score.",
-    "proof_engine": "Algebraic sum-of-squares certificate over sin(N*phi)."
+    "plain_thesis": "For a light fringe with loss and limited contrast, there is one best phase to work at, and this page finds it exactly.",
+    "formal_envelope": "A click probability of eta/2 times (1 + V sin(N phi)), with contrast V below 1.",
+    "proof_engine": "The gap to the best value is written as a perfect square, so it can never be negative."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel algebraic optimization and dark-port filter."
+    "audit_notes": "Kernel-checked with no custom axioms and no gaps."
   },
   "literature": {
     "bib_keys": [
-      "NielsenChuang2010",
-      "CODATA2022"
+      "Nagata2007",
+      "Okamoto2008"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "NielsenChuang2010",
-        "ref": "Interferometric phase ",
-        "role": "Quantum metrology bias-point optimization"
+        "bib_key": "Nagata2007",
+        "ref": "Science 316, 726",
+        "role": "Four entangled photons beat the usual limit."
       },
       "direct_formalized_source": {
-        "bib_key": "NielsenChuang2010",
-        "ref": "Eq. 1-4 phase sensitivity optimization",
-        "role": "Effective N-photon lossy binary fringe Fisher information"
+        "bib_key": "Okamoto2008",
+        "ref": "arXiv:0804.0087, Eq. 1",
+        "role": "The fringe with loss and limited contrast."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces derivative root-finding with a square_certificate identity.",
+    "hypothesis_delta": "The usual search with derivatives is replaced by one identity that proves the best point is the best everywhere.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Uses Real.arcsin and IsGreatest; fringe.",
-      "physlib_physlean": "Absent in PhysLean",
-      "coq_rocq": "Absent in Coq libraries",
-      "isabelle_afp": "Absent in AFP",
-      "other_lean": "Absent in other Lean repos"
+      "mathlib4": "Mathlib supplies the general tools, and we know of no matching result there.",
+      "physlib_physlean": "No matching result known to us.",
+      "coq_rocq": "No matching result known to us.",
+      "isabelle_afp": "No matching result known to us.",
+      "other_lean": "No matching result known to us."
     }
   },
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Optimal phase-biased per-photon Fisher gain.",
+    "observable": "Phase sensitivity compared with the same number of independent photons.",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.MetrologyOptimalPhaseBridge",
@@ -65,11 +65,46 @@
       }
     ],
     "corpus_validation_links": [],
-    "benchmarks": [],
+    "benchmarks": [
+      {
+        "experiment": "Contrast of a four-photon fringe",
+        "bib_key": "Nagata2007",
+        "citation_key": "doi:10.1126/science.1138007",
+        "year": 2007,
+        "method_apparatus": "Four entangled photons in a stable two-path interferometer.",
+        "measured_value": "0.82",
+        "error_budget": {
+          "stat_1sigma": "0.06",
+          "sys_1sigma": "combined",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "1.9 errors above the classical limit of 0.707",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      },
+      {
+        "experiment": "Phase sensitivity over the limit for independent photons",
+        "bib_key": "Nagata2007",
+        "citation_key": "doi:10.1126/science.1138007",
+        "year": 2007,
+        "method_apparatus": "The same fringe with four photons.",
+        "measured_value": "1.3",
+        "error_budget": {
+          "stat_1sigma": "0.1",
+          "sys_1sigma": "combined",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "0 errors from the 1.30 given here for efficiency 0.75 and contrast 0.82",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
     "regime_and_breakdown": {
-      "validity_envelope": "Single-parameter binary sinusoidal fringe with 0.",
+      "validity_envelope": "One fringe, two outcomes, efficiency above 0 and contrast below 1.",
       "where_idealization_breaks": [
-        "Unit visibility V = 1 exhibits."
+        "Dark counts, which spoil the advantage near the dark point."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -83,18 +118,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Loss and imperfect visibility shift optimal phase bias away from mid-fringe quadrature to optimalSine.",
-    "paper_vs_kernel_trap": "Calculus proofs cancel 0/0 at unit-visibility dark ports, whereas exact_dark_totalized_information treats the singular point explicitly.",
-    "key_equation_ascii": "eta < 1 & 0 < V < 1 -> optimalSine(eta,V) < 0; ma",
+    "physical_picture": "To notice a small change, sit where the needle moves most for the least jitter. For a clean fringe that is halfway up the slope. With loss, a slightly darker spot is better, because fewer clicks also mean less noise.",
+    "paper_vs_kernel_trap": "At perfect contrast the formula reads 0/0 at the darkest point. The limit there and the assigned value differ, so the theorem asks for V below 1.",
+    "key_equation_ascii": "sin(N*phi_best) = -B/(A + sqrt(A^2 - B^2)),  A = 2 - eta(1+V^2),  B = 2(1-eta)V",
     "glossary_anchors": [
       "gate0-anti-goodhart"
-    ]
+    ],
+    "try_it": "Take N = 4, eta = 0.75 and V = 0.82. Then A = 0.746 and B = 0.41, so sin = -0.30. Halfway up the slope the gain over independent photons is 1.27, and at the best point it is 1.30."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Sub-unity fringe visibility",
       "formal_binder": "(hv1 : V < 1)",
-      "what_breaks_if_dropped": "At unit visibility, dark-port information jumps.",
+      "what_breaks_if_dropped": "At perfect contrast the information jumps at the dark point, so the best value is not reached.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.MetrologyOptimalPhase.dark_limit_differs_from_value",
       "witness_module": "PhysProof.Physics.Quantum.MetrologyOptimalPhase"
@@ -109,28 +145,29 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "rad (optimalPhase) and rad^-2",
-    "codata_or_pdg_anchor": "Nagata 2007 four-photon NOON visibility V.",
-    "characteristic_lab_scale": "N = 4 optical NOON Mach-Zehnder fringe scan",
-    "breakdown_scale": "Dark-count floor exceeding (1 - V) dark-port",
+    "si_dimensions": "1/rad^2 for information per photon",
+    "codata_or_pdg_anchor": "None, the inputs are contrast and efficiency",
+    "characteristic_lab_scale": "Four photons near 780 nm",
+    "breakdown_scale": "Dark counts comparable to the clicks at the dark point",
     "falsification_protocol": {
-      "observable_inequality": "informationPerPhoton(N, eta, V, phi).",
-      "apparatus_class": "Phase-scanned N-photon Mach-Zehnder",
-      "refuting_outcome": "Calibrated binary sinusoidal fringe exceeding",
+      "observable_inequality": "gain^2 <= maximumInformation(N, eta, V)",
+      "apparatus_class": "A two-path interferometer with N entangled photons",
+      "refuting_outcome": "A gain above the maximum for the measured contrast and efficiency",
       "executable_check_ref": "PhysProof.MetrologyOptimalPhaseBridge.metrology_optimal_stored_interval_matches_derived"
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.MetrologyOptimalPhase.information_global_maximum",
-    "informal_claim": "For positive N, efficiency in (0, 1], and visibility.",
+    "informal_claim": "For contrast below 1 the information per photon has a greatest value, and it is reached at the stated phase.",
     "key_tactic_idioms": [
-      "have",
-      "rw"
+      "complete the square",
+      "bound a quotient"
     ],
-    "anti_goodhart_lesson": "Proving both global upper bound and attainment.",
+    "anti_goodhart_lesson": "Prove both that nothing is better and that the best is reached.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Combine dark-count noise floors."
+  "open_next_step": "Add dark counts to the fringe.",
+  "history": "Caves showed in 1981 how special light can beat the usual limit. Nagata and colleagues did it with four photons in 2007."
 }

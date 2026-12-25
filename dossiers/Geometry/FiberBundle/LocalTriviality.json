@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "10f96b14fc171e01e9e21d44d1ed15b66d4caaf20e6f19d0ea8372f543765a65",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+    "empirical_links_sha256": "061dfed7f5fe10efa0a251dd53f4c8f42c5b024d5b9e068827617949e3661fba"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -12,12 +12,12 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Develops pure-kernel C0 local trivializations, transition cocycles, path subdivisions, and relatively compact.",
-    "formal_envelope": "Proves equivariant fiber coordinate laws, continuous local sections, transition cocycles.",
-    "proof_engine": "Combines topological-group division continuity with compact-interval Lebesgue-number covering."
+    "plain_thesis": "Along any continuous path, a principal bundle can be cut into finitely many pieces, each lying in one simple patch.",
+    "formal_envelope": "Also proves that patches can be shrunk to smaller ones and that gluing rules are consistent.",
+    "proof_engine": "Uses compactness of the interval."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "none",
+    "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
@@ -25,30 +25,32 @@
   },
   "literature": {
     "bib_keys": [
+      "Husemoller1994",
+      "KobayashiNomizu1963",
       "BaezHuerta2010",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "BaezHuerta2010",
-        "ref": "Section 2, gauge symmetry groups and fiberwise principa",
-        "role": "Motivates principal G-bundle transition cocycles as the geometric language of gauge fields"
+        "bib_key": "Husemoller1994",
+        "ref": "Fibre Bundles",
+        "role": "The standard theory of principal bundles."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PP-0112 and PP-0113 principal-bundle chart transitions ",
-        "role": "Formalizes C0 principal-bundle local sections, cocycle laws, path subdivisions, and relatively compact."
+        "ref": "PP-0112 and PP-0113",
+        "role": "Our own proof for continuous bundles."
       },
       "modern_refinements": []
     },
     "hypothesis_delta": "Uses C0 point-set topology without smooth manifolds, requiring division continuity.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib4 has FiberBundle and VectorBundle.",
-      "physlib_physlean": "Complements HepLean algebraic gauge-group definitions.",
-      "coq_rocq": "Coq/HoTT formalizes synthetic fiber sequences.",
-      "isabelle_afp": "AFP smooth manifolds cover tangent/vector.",
-      "other_lean": "Self-contained C0 principal-bundle atlas layer."
+      "mathlib4": "Mathlib has fibre bundles, covering maps and lifting of paths; the subdivision is close to its lifting lemmas.",
+      "physlib_physlean": "No PhysLean formalization of subdividing a path along bundle patches is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of subdividing a path along bundle patches is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of subdividing a path along bundle patches is recorded here.",
+      "other_lean": "No other Lean formalization of subdividing a path along bundle patches is recorded here."
     }
   },
   "empirical": {
@@ -75,19 +77,20 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A principal bundle models gauge fibers locally as product charts patched by transition cocycles.",
-    "paper_vs_kernel_trap": "LocalTrivialization proves transition_cocycle from coordinate continuity without partitions of unity.",
-    "key_equation_ascii": "coord_i(p) = coord_j(p) * g_{ji}(proj(p)); g_{ik}(x) = g_{ij}(x) * g_{jk}(x) on U_i c",
+    "physical_picture": "A Mobius strip looks like a plain band anywhere you hold it; the twist only shows when you go all the way round. A gauge field lives on such a space, a principal bundle: simple in every patch, with the physics hidden in how the patches are glued.",
+    "paper_vs_kernel_trap": "Everything here is continuous, not smooth, so there is no curvature yet. `exists_subdivision_along_path` is the topological step that comes before transporting anything along a path.",
+    "key_equation_ascii": "0 = t_0 <= t_1 <= ... <= t_N = 1,  with path([t_n, t_(n+1)]) inside one patch",
     "glossary_anchors": [
       "assert-pure-kernel",
       "mathlib4"
-    ]
+    ],
+    "try_it": "Build a magnetic monopole: two patches on a sphere, glued along the equator by exp(i n phi). Walk once round the equator and the phase turns n times. The whole number n is the magnetic charge."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Joint continuity of multiplication and inversion in str",
       "formal_binder": "[IsTopologicalGroup G]",
-      "what_breaks_if_dropped": "PrincipalBundle requires IsTopologicalGroup G, and deriving HasContinuousDivision from local trivializations breaks without continuous group operations.",
+      "what_breaks_if_dropped": "Without continuous multiplication and inversion, the gluing maps need not be continuous.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -105,14 +108,21 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.LocallyTrivialPrincipalBundle.exists_subdivision_along_path",
-    "informal_claim": "For any continuous gamma : R -> M, [0, 1].",
+    "informal_claim": "Every continuous path in the base can be cut into finitely many pieces, each inside one patch of the bundle.",
     "key_tactic_idioms": [
       "totalized coordinate-and",
       "compact unit-interval pu"
     ],
-    "anti_goodhart_lesson": "Defining LocalTrivialization via total maps P -> M.",
+    "anti_goodhart_lesson": "A bundle with one global patch would make the theorem trivial. The point is several patches.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Lift C0 chart path subdivisions to C1/smooth principal."
+  "open_next_step": "Do the same for smooth bundles.",
+  "history": "Wu and Yang described gauge fields as bundles in 1975, with the monopole as their example.",
+  "further_reading": [
+    {
+      "citation": "Wu & Yang 1975, Concept of nonintegrable phase factors and global formulation of gauge fields",
+      "id": "doi:10.1103/PhysRevD.12.3845"
+    }
+  ]
 }

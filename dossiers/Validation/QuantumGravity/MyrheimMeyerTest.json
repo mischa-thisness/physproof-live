@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Chain Abundance Ratio — Rational values of the Myrheim-Meyer.",
+    "plain_thesis": "Records values of the Myrheim-Meyer ratio, which tells the dimension of a causal set.",
     "formal_envelope": "Checks 55 kernel declarations in MyrheimMeyerTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, rw)."
   },
@@ -24,7 +24,7 @@
       "PhysProof.mm_ratio_falsifier",
       "PhysProof.mm_ratio_falsifier_closed_form"
     ],
-    "audit_notes": "Deterministic kernel_only harness audit (55 decls, grade=none)."
+    "audit_notes": "The formula in this file is right in two dimensions, 1/4, and wrong above. In four dimensions it gives 1/60, and the correct value is 1/20. The correct formula, with proofs, is in MyrheimMeyerGammaRatio. All values come from theory."
   },
   "literature": {
     "bib_keys": [

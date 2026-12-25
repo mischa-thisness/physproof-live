@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "ebc2f19ab8ab177053dfc2d512fefc741414ab38c47d1f2bd597f7742275e4d8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -12,18 +12,18 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Constructs the non-interacting 4D massive free scalar field as a complete zero-axiom.",
-    "formal_envelope": "Verifies Fock separability, unitary SL(2,C) Poincare covariance, vacuum invariance.",
-    "proof_engine": "Lifts measure-preserving mass-shell Lorentz actions through second quantization."
+    "plain_thesis": "Builds the free quantum field of mass m > 0 in four dimensions with no unproved assumption. This theorem says when two field measurements commute.",
+    "formal_envelope": "Covers the vacuum, the symmetries of relativity and the fields smeared with smooth functions.",
+    "proof_engine": "Lifts the one-particle space and its symmetries to Fock space."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "none",
+    "headline_scope_grade": "clauses",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
       "PhysProof.freeScalarField_fieldMap_map_add_yields_false"
     ],
-    "audit_notes": "Constructs freeScalarField (m > 0 in 3+1D) as a pure-kernel."
+    "audit_notes": "Fully proved. It satisfies all the axioms listed in the project's `WightmanTheory`."
   },
   "literature": {
     "bib_keys": [
@@ -33,24 +33,24 @@
     "lineage": {
       "origin": {
         "bib_key": "BisognanoWichmann1975",
-        "ref": "Section II, massive Hermitian scalar Wightman field and",
-        "role": "Establishes rigorous domain and Poincare-covariance properties for massive scalar Wightman fields"
+        "ref": "Section II",
+        "role": "Describes the free scalar field rigorously."
       },
       "direct_formalized_source": {
         "bib_key": "ReedSimon1975",
-        "ref": "Section X.7, free Hermitian scalar fields on symmetric ",
-        "role": "Supplies the concrete Fock-Segal construction and spacelike imaginary-inner-product commutator criterion formalized here"
+        "ref": "Section X.7",
+        "role": "Supplies the construction on Fock space."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Inhabits every field of WightmanTheory without project axioms using explicit.",
+    "hypothesis_delta": "Gives an explicit example of every field in the axioms.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib4 provides SchwartzMap, MeasureTheory, and.",
-      "physlib_physlean": "HepLean formalizes finite-dimensional Lorentz kinematics.",
-      "coq_rocq": "No full 4D Wightman-axiom inhabitant.",
-      "isabelle_afp": "No relativistic Fock-Wightman field construction.",
-      "other_lean": "First project-axiom-free inhabitant of the."
+      "mathlib4": "Mathlib supplies the general background, not a complete Wightman field in four dimensions.",
+      "physlib_physlean": "PhysLean treats Lorentz symmetry and Wick's theorem.",
+      "coq_rocq": "No Rocq/Coq formalization of a complete Wightman field in four dimensions is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of a complete Wightman field in four dimensions is recorded here.",
+      "other_lean": "No other Lean formalization of a complete Wightman field in four dimensions is recorded here."
     }
   },
   "empirical": {
@@ -61,9 +61,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Free relativistic spin-0 bosons of positive mass m.",
+      "validity_envelope": "Free particles of spin 0 and mass m > 0.",
       "where_idealization_breaks": [
-        "Omits non-linear self-interactions (e.g)."
+        "Interactions are left out."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,20 +77,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Free Klein-Gordon quanta live on the positive mass shell and commute at spacelike separation.",
-    "paper_vs_kernel_trap": "This freeScalarField inhabitant is non-interacting; totalized field maps still require explicit domain checks.",
-    "key_equation_ascii": "[Phi(f), Phi(g)] Psi = 2i Im(<f_shell, g_shell>) Psi = 0 for spacelike supp(f), supp",
+    "physical_picture": "This is the hydrogen atom of quantum field theory: the simplest field that obeys every rule at once. Measurements at places that light cannot connect never disturb each other, a rule called locality, even though the vacuum there is correlated.",
+    "paper_vs_kernel_trap": "The field `freeScalarField` does not interact, so its particles never scatter. The project's field operators return 0 outside their domain, so every identity needs a check that the state is allowed.",
+    "key_equation_ascii": "[Phi(f), Phi(g)] = 2i Im <f, g>,   which is 0 when f and g are spacelike separated",
     "glossary_anchors": [
       "aqft-wightman",
       "assert-pure-kernel",
       "gate0-anti-goodhart"
-    ]
+    ],
+    "try_it": "Draw two curves against distance at equal times: the commutator, exactly 0, and the correlation, which fades like exp(-m r) but is never 0. The gap between them is the difference between being correlated and sending a signal."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Dense finite-particle domain guard on Segal field addit",
       "formal_binder": "(hx : x ∈ scalarFPDomain m hm)",
-      "what_breaks_if_dropped": "Because bosonic creation returns 0 outside Memℓp 2, asserting.",
+      "what_breaks_if_dropped": "Outside states with finitely many particles, additivity of the field fails and yields a contradiction.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.freeScalarField_fieldMap_map_add_yields_false",
       "witness_module": "PhysProof.Physics.QFT.FreeField.ScalarField"
@@ -108,14 +109,21 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.freeScalarField_locality_iff_im_massShell_inner_eq_zero",
-    "informal_claim": "Spacelike commutativity of 4D free massive Segal scalar fields.",
+    "informal_claim": "Free-field measurements at spacelike separation commute exactly when the imaginary part of the one-particle overlap vanishes.",
     "key_tactic_idioms": [
       "SL(2,C)-to-Lorentz measu",
       "reduction of dense-domai"
     ],
-    "anti_goodhart_lesson": "Totalizing unbounded field operators outside lp-2 makes naive.",
+    "anti_goodhart_lesson": "Check every identity on the domain. Outside it, sums of field operators can fail to add up.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Construct bounded unitary Weyl operators W(f) = exp(i)."
+  "open_next_step": "Construct the bounded operators exp(i Phi(f)).",
+  "history": "Jordan and Pauli worked out the commutator for free fields in 1928. Wightman's axioms came in the 1950s.",
+  "further_reading": [
+    {
+      "citation": "Jordan & Pauli 1928, Zur Quantenelektrodynamik ladungsfreier Felder",
+      "id": "doi:10.1007/BF02055793"
+    }
+  ]
 }

@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure CIC_0 universal sum-of-squares positivity, Bareiss-Sylvester SPD controls, and indefinite refutations.",
-    "formal_envelope": "Formalizes 105 declarations (60 theorems) in IntegerGramPSDCert.",
-    "proof_engine": "Pure-kernel CIC0 certificate replay verified without axioms."
+    "plain_thesis": "Shows with whole numbers alone that certain quadratic forms are never negative, by writing them as sums of squares.",
+    "formal_envelope": "Includes 3 x 3 and 4 x 4 examples that pass and three that must fail.",
+    "proof_engine": "Recomputes determinants without fractions, by Bareiss's method."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.Analysis.Operator.IntegerGramPSDCert.int_not_nonneg_of_lt_zero"
     ],
-    "audit_notes": "Deterministic AST-verified certificate audit (105 decls, 60 theorems, grade=none)."
+    "audit_notes": "The stored headline name is a small helper; the main statement is `integer_gram_psd_cic0_certificate`."
   },
   "literature": {
     "bib_keys": [
@@ -42,14 +42,14 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Zero external Mathlib/TauCeti imports; pure Lean 4 kernel proof.",
+    "hypothesis_delta": "Uses no library beyond Lean's core.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
-      "mathlib4": "None (standalone PhysProof module).",
-      "physlib_physlean": "None.",
-      "coq_rocq": "None.",
-      "isabelle_afp": "None.",
-      "other_lean": "PhysProof repository."
+      "mathlib4": "Mathlib has positive semidefinite matrices; this file does not use it.",
+      "physlib_physlean": "No PhysLean formalization of this certificate is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this certificate is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this certificate is recorded here.",
+      "other_lean": "No other Lean formalization of this certificate is recorded here."
     }
   },
   "empirical": {
@@ -60,9 +60,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Exact Lean 4 kernel theorem scope.",
+      "validity_envelope": "Matrices of whole numbers.",
       "where_idealization_breaks": [
-        "Does not extend beyond the explicit kernel-checked hypotheses."
+        "The determinant test is run for sizes 3 and 4."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -76,16 +76,17 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Verifies positive semidefiniteness of finite integer Gram matrices using exact sum-of-squares and Bareiss-Sylvester principal minor arithmetic inside the kernel.",
-    "paper_vs_kernel_trap": "Floating-point Cholesky checks can hide tiny negative eigenvalues near zero, whereas exact integer Gram and Bareiss replays rule out rounding drift.",
+    "physical_picture": "To show that a quantity can never be negative, write it as a sum of squares. That is a proof a child can check, and it survives where rounding errors do not. The file does this for whole-number matrices using nothing but exact arithmetic.",
+    "paper_vs_kernel_trap": "A computer working with decimals can call a tiny negative eigenvalue zero. Exact whole numbers cannot make that mistake. `gramSingular3x3` sits exactly on the edge.",
     "key_equation_ascii": "v^T * G * v = sum_i (L * v)_i^2 >= 0",
-    "glossary_anchors": []
+    "glossary_anchors": [],
+    "try_it": "Try 2x^2 + 2xy + 2y^2 = x^2 + y^2 + (x + y)^2, which is never negative. Then try x^2 + 4xy + y^2 at x = 1, y = -1: it gives -2, so no sum of squares exists."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Finite integer weight vector w",
       "formal_binder": "(w : Fin n -> Int)",
-      "what_breaks_if_dropped": "Without exact integer finiteness, rounding drift can mask a nonzero negative quadratic form.",
+      "what_breaks_if_dropped": "With rounded numbers a small negative value can be lost.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -103,13 +104,20 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Analysis.Operator.IntegerGramPSDCert.fin_exists_ne_zero_or_forall_eq_zero",
-    "informal_claim": "Integer Gram PSD Certificate: Pure CIC_0 universal sum-of-squares positivity, Bareiss-Sylvester SPD controls, and indefinite refutations.",
+    "informal_claim": "Any quadratic form given as a sum of squares of whole-number linear forms is nonnegative, and the listed examples pass or fail as claimed.",
     "key_tactic_idioms": [
       "pure-kernel replay"
     ],
-    "anti_goodhart_lesson": "Verify full theorem fin_exists_ne_zero_or_forall_eq_zero directly inside the Lean 4 kernel without native_decide.",
+    "anti_goodhart_lesson": "Tests that must fail are as important as tests that pass.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend verification coverage with companion runtime benchmarks."
+  "open_next_step": "Extend the test to larger matrices.",
+  "history": "Sylvester gave the test by determinants in 1852. Bareiss showed in 1968 how to stay within whole numbers.",
+  "further_reading": [
+    {
+      "citation": "Bareiss 1968, Sylvester's identity and multistep integer-preserving Gaussian elimination",
+      "id": "doi:10.1090/S0025-5718-1968-0226829-0"
+    }
+  ]
 }

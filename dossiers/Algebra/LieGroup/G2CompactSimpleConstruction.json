@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Constructs a pure-kernel CompactSimpleLieGroup structure and trivial-center theorem for exceptional group G2 realized.",
-    "formal_envelope": "Proves G₂_compactSimple_constructed across all seven CompactSimpleLieGroup fields together with finite-center theorem G₂_center_finite_constructed.",
-    "proof_engine": "Record synthesis discharging all seven CompactSimpleLieGroup obligations from upstream octonion."
+    "plain_thesis": "The symmetries of octonion multiplication form a compact simple group, G2.",
+    "formal_envelope": "Proves all seven required properties and that the centre is trivial.",
+    "proof_engine": "Puts together results on octonions proved in other modules."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Verified by assert_pure_kernel and assert_not_axiom excluding placeholder instCompactSimpleLieGroupG₂, with zero sorrys."
+    "audit_notes": "Fully proved and free of the older placeholder. That the group has dimension 14 is still to be proved."
   },
   "literature": {
     "bib_keys": [
@@ -31,24 +31,24 @@
     "lineage": {
       "origin": {
         "bib_key": "Humphreys1972",
-        "ref": "Ch. 19, Exceptional simple Lie algebras",
-        "role": "Classification of G2 as the rank-2 centerless exceptional simple type"
+        "ref": "Chapter 19",
+        "role": "Background: G2 among the exceptional simple types."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "Algebra.LieGroup.G2CompactSimpleConstruction",
-        "role": "Seven-field topological Lie group synthesis from Cayley-Dickson octonion automorphisms"
+        "ref": "G2CompactSimpleConstruction",
+        "role": "Our own construction from the octonions."
       },
       "modern_refinements": []
     },
     "hypothesis_delta": "Certifies G2 simplicity at the global compact topological group level via NoSmallSubgroups.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Contains abstract Killing/Cartan Lie-algebra theory.",
-      "physlib_physlean": "Does not construct exceptional compact.",
-      "coq_rocq": "No verified proof that Aut(O).",
-      "isabelle_afp": "Octonions exist in AFP without.",
-      "other_lean": "Supplies the concrete G2 witness."
+      "mathlib4": "Mathlib supplies the general background, not the compact group G2.",
+      "physlib_physlean": "No PhysLean formalization of the compact group G2 is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of the compact group G2 is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of the compact group G2 is recorded here.",
+      "other_lean": "No other Lean formalization of the compact group G2 is recorded here."
     }
   },
   "empirical": {
@@ -61,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Exact global group-theoretic theorem for the real division-algebra automorphism group.",
       "where_idealization_breaks": [
-        "G2 has only real representations, so un-Higgsed pure G2."
+        "The dimension 14 is quoted here, not proved."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,20 +75,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Just as three-dimensional rotations preserve quaternion multiplication, G2 is the compact simple symmetry group.",
-    "paper_vs_kernel_trap": "Papers treat G2 as a smooth 14-dimensional manifold, whereas CompactSimpleLieGroup encodes Lie structure topologically.",
+    "physical_picture": "The octonions are the last number system in which lengths still multiply, and they pay for it by losing associativity. G2 is the group of moves that leave octonion multiplication intact. It sits inside the 21 rotations of seven-dimensional space.",
+    "paper_vs_kernel_trap": "Papers call G2 a smooth 14-dimensional group. `CompactSimpleLieGroup` asks for topological properties instead: compact, connected and without small subgroups.",
     "key_equation_ascii": "G2 := Aut(O), Center(G2) = {1}, CompactSimpleLieGroup(G2)",
     "glossary_anchors": [
       "lean4",
       "assert-pure-kernel",
       "pp-pillars"
-    ]
+    ],
+    "try_it": "Octonions are not associative: for the quaternion units i, j and a new unit l, the products (i j) l and i (j l) differ by a sign. A symmetry in G2 must respect every such product. That is why only 14 of the 21 rotations survive."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Connectedness of candidate normal subgroup",
       "formal_binder": "[ConnectedSpace N]",
-      "what_breaks_if_dropped": "Although G2 is centerless, Octonion.normal_connected_eq_bot_or_top requires explicit argument hconn of type.",
+      "what_breaks_if_dropped": "A normal subgroup must be connected for the argument to apply.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -106,15 +107,30 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.G₂_compactSimple_constructed",
-    "informal_claim": "The concrete automorphism group of the real octonions satisfies all seven CompactSimpleLieGroup.",
+    "informal_claim": "The group of symmetries of the real octonions is compact, connected, not commutative and simple.",
     "key_tactic_idioms": [
       "refine",
       "rw",
       "exact"
     ],
-    "anti_goodhart_lesson": "The non-commutativity and nontriviality witnesses inside CompactSimpleLieGroup explicitly exhibit non-commuting.",
+    "anti_goodhart_lesson": "The proof shows two symmetries that do not commute, so the group is not trivial.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove finrank R (Der(O)) = 14 for the derivation Lie."
+  "open_next_step": "Prove that the dimension is 14.",
+  "history": "Killing and Cartan found G2 before 1900. Cartan identified it with the symmetries of the octonions in 1914.",
+  "further_reading": [
+    {
+      "citation": "Baez 2002, The octonions",
+      "id": "doi:10.1090/S0273-0979-01-00934-X"
+    },
+    {
+      "citation": "Baez & Huerta 2014, G2 and the rolling ball",
+      "id": "doi:10.1090/S0002-9947-2014-05977-1"
+    },
+    {
+      "citation": "Holland et al. 2003, Exceptional confinement in G(2) gauge theory",
+      "id": "doi:10.1016/S0550-3213(03)00571-6"
+    }
+  ]
 }

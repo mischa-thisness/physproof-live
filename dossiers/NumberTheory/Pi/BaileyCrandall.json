@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "285343deaab32a88f686daa144fb11d7d72dabb4a7800f74d809c77f6fb7e020",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+    "empirical_links_sha256": "061dfed7f5fe10efa0a251dd53f4c8f42c5b024d5b9e068827617949e3661fba"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -12,44 +12,44 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure number-theory module proving the Bailey-Borwein-Plouffe base-16 series identity for pi and reducing base-16 normality to orbit equidistribution.",
-    "formal_envelope": "Proves exact BBP series convergence to Real.pi and shows equidistribution mod 1 of baileyCrandallOrbit implies base-16.",
-    "proof_engine": "Evaluates integral_bbpIntegrand via explicit antiderivative differentiation, bounds geometric BBP tails, transfers Weyl sums."
+    "plain_thesis": "A formula found by computer in 1995 gives far-away digits of pi in base 16. If a simple jumping dot built from that formula spreads evenly, then the digits of pi are perfectly fair in base 16 and in base 2.",
+    "formal_envelope": "The formula and the link are proved. That the dot spreads evenly is open.",
+    "proof_engine": "Integrates a fraction, then compares two orbits that draw together."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "CC0-1.0 pure-kernel number-theory module (tags PP-0164, PP-0165; scope=whole; zero sorrys; zero custom axioms; no physical dynamics)."
+    "audit_notes": "Fully proved. It does not show that pi is normal."
   },
   "literature": {
     "bib_keys": [
-      "Stoneham1973",
-      "BaileyCrandall2002",
+      "BBP1997",
+      "BaileyCrandall2001",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Stoneham1973",
-        "ref": "Base-specific rational series expansions and normal num",
-        "role": "Established the rational-series approach to base-specific digit distribution extended to pi."
+        "bib_key": "BBP1997",
+        "ref": "Math. Comp. 66, 903 (1997)",
+        "role": "Finds the formula."
       },
       "direct_formalized_source": {
-        "bib_key": "BaileyCrandall2002",
-        "ref": "Secs. 2–4, BBP Formula for Pi and Orbit Iteration x_.",
-        "role": "Direct source for the Bailey-Crandall recurrence, quartic rational perturbation r_n, and reduction."
+        "bib_key": "BaileyCrandall2001",
+        "ref": "Exp. Math. 10, 175 (2001)",
+        "role": "Links it to normality."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Proves both directions baileyCrandall_equidistributed_iff_borelNormal_16 and base-2 descent baileyCrandall_equidistributed_implies_borelNormal_2 purely via Real.distInt tail bounds and Wall's Weyl-sum.",
+    "hypothesis_delta": "The link is proved in both directions for base 16.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib4 provides Real.pi and interval integrals but lacks both bbp_pi_identity and the Bailey-Crandall orbit reduction.",
-      "physlib_physlean": "No overlap; pure transcendental and dynamical number theory.",
-      "coq_rocq": "Coq formalizations include BBP hexadecimal pi formulas in numeric libraries without.",
-      "isabelle_afp": "Isabelle AFP formalizes pi irrationality and series approximations but not the Bailey-Crandall.",
-      "other_lean": "First complete pure-kernel Lean 4 formalization coupling the BBP pi series to the base-16."
+      "mathlib4": "Mathlib supplies the general background, not the link to normality.",
+      "physlib_physlean": "No PhysLean formalization of the link to normality is recorded here.",
+      "coq_rocq": "Has proofs of the formula itself, not of the link.",
+      "isabelle_afp": "No Isabelle/AFP formalization of the link to normality is recorded here.",
+      "other_lean": "No other Lean formalization of the link to normality is recorded here."
     }
   },
   "empirical": {
@@ -60,9 +60,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Pure analytic and dynamical number theory over R; unconditionally valid for base-16 and base-2.",
+      "validity_envelope": "Base 16 and base 2.",
       "where_idealization_breaks": [
-        "Does not prove baileyCrandallOrbit is equidistributed mod 1, which remains an open conjecture."
+        "Nobody can prove that the dot spreads evenly."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -76,20 +76,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Multiplying pi by 16^n in the BBP series isolates a kicked mod-1 recurrence plus a quadratically decaying 8/(15*(n+2)^2).",
-    "paper_vs_kernel_trap": "Popular expositions conflate the BBP digit formula with normality of pi, whereas baileyCrandallOrbit differs from fractional powers of pi by a decaying tail.",
-    "key_equation_ascii": "pi = sum_{k>=0} 16^(-k) * (4/(8k+1) - 2/(8k+4) - 1/(8k+5) - 1/(8k+6)); Equidist(x_n) ",
+    "physical_picture": "In 1995 a computer search found a formula that gives a far-away binary digit of pi without the ones before it. The same formula, `bbp_pi_identity`, turns the question whether the digits of pi are random into one about a simple jumping dot.",
+    "paper_vs_kernel_trap": "The dot is not at the digits of pi itself; it is a little behind. `baileyCrandallOrbit` differs from them by a gap that shrinks like 1/n^2, and that is enough.",
+    "key_equation_ascii": "pi = sum 16^(-k) ( 4/(8k+1) - 2/(8k+4) - 1/(8k+5) - 1/(8k+6) )",
     "glossary_anchors": [
       "pi-normality",
       "mathlib4",
       "linarith"
-    ]
+    ],
+    "try_it": "Add the terms one by one: 3.1333, then 3.14142, then 3.141587. Three terms give 3.1415, five correct digits. Each further term adds a little more than one."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Positive index n >= 1 for Bailey-Crandall perturbation ",
       "formal_binder": "(hn : 1 ≤ n)",
-      "what_breaks_if_dropped": "At n = 0 four negative factors give baileyCrandallR 0 = 16/21 > 0, breaking.",
+      "what_breaks_if_dropped": "At n = 0 the kick is positive for another reason and the estimate fails.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -112,13 +113,13 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.NumberTheory.Pi.bbp_pi_identity",
-    "informal_claim": "Proves the exact 1995 Bailey-Borwein-Plouffe hexadecimal infinite series identity for pi and proves unconditionally that equidistribution.",
+    "informal_claim": "The series equals pi. And the Bailey-Crandall orbit is evenly spread exactly if pi is normal in base 16.",
     "key_tactic_idioms": [
       "explicit antiderivative ",
       "ring quartic denominator",
       "Weyl exponential-sum tor"
     ],
-    "anti_goodhart_lesson": "Pointwise convergence |x_n - fract(16^n pi)| -> 0 fails when 16^n pi nears.",
+    "anti_goodhart_lesson": "Keep the if. The theorem links two open questions and answers neither.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -136,5 +137,6 @@
       }
     ]
   },
-  "open_next_step": "Formalize the spigot-style modular exponentiation algorithm extracting the n-th hexadecimal digit of pi directly."
+  "open_next_step": "Verify a program that computes the n-th digit.",
+  "history": "Bailey, Borwein and Plouffe published the formula in 1997. Bailey and Crandall linked it to the fairness of the digits in 2001."
 }

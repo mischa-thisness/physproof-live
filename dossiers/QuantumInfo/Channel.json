@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes finite-dimensional quantum channels as completely positive trace-preserving matrix maps and proves the Choi.",
-    "formal_envelope": "Covers linear MatrixMap superoperators between finite Fintype complex matrix algebras with DecidableEq.",
-    "proof_engine": "Single-entry matrix basis expansion, Kronecker index reindexing, and ancilla-positivity equivalence."
+    "plain_thesis": "A quantum process is physically possible exactly when its picture on half of an entangled pair is a positive matrix.",
+    "formal_envelope": "Holds for any linear map between matrices of finite size.",
+    "proof_engine": "Writes a matrix as a sum over single entries."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel clean-room superoperator library with zero custom axioms or sorrys."
+    "audit_notes": "Fully proved, in both directions."
   },
   "literature": {
     "bib_keys": [
@@ -32,24 +32,24 @@
     "lineage": {
       "origin": {
         "bib_key": "NielsenChuang2010",
-        "ref": "Ch. 8.2, Quantum operations and Kraus representation",
-        "role": "Foundational CPTP superoperator and operator-sum formalism"
+        "ref": "Section 8.2",
+        "role": "Textbook account of quantum processes."
       },
       "direct_formalized_source": {
-        "bib_key": "BarnumKnill2002",
-        "ref": "Sec. II, Choi-Jamiolkowski channel-state isomorphism",
-        "role": "Direct Choi PSD and partial-trace characterization over finite spaces"
+        "bib_key": "NielsenChuang2010",
+        "ref": "Section 8.2",
+        "role": "Textbook account. The correspondence is due to Choi and Jamiolkowski."
       },
       "modern_refinements": []
     },
     "hypothesis_delta": "Indexes input and output matrix spaces over arbitrary Fintype types with DecidableEq.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
-      "mathlib4": "Extends Mathlib4 Matrix and PosSemidef.",
-      "physlib_physlean": "Not covered in PhysLean.",
-      "coq_rocq": "Comparable to MathComp-Analysis / CoqQ.",
-      "isabelle_afp": "Parallels Isabelle AFP finite CPTP.",
-      "other_lean": "CC0 superoperator core powering PhysProof."
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Mathlib supplies the general background, not Choi's theorem.",
+      "physlib_physlean": "Physlib's QuantumInfo library has quantum channels and matrix maps.",
+      "coq_rocq": "No Rocq/Coq formalization of Choi's theorem is recorded here.",
+      "isabelle_afp": "The AFP has libraries on finite quantum channels.",
+      "other_lean": "This is a separate development."
     }
   },
   "empirical": {
@@ -76,20 +76,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Applying a channel to half of a maximally entangled state encodes it in choi.",
-    "paper_vs_kernel_trap": "Papers define CP by Choi positivity, whereas CPMap quantifies over all ancillas.",
-    "key_equation_ascii": "Phi in CPTPMap(dIn, dOut)  <==>  choi(Phi) >= 0  and  Tr_out(choi(Phi)) = I_dIn",
+    "physical_picture": "A quantum process can be recorded as a single picture, its Choi matrix: feed it half of an entangled pair and keep the result. The process is physically possible exactly when that picture is itself a legal quantum state, up to normalization.",
+    "paper_vs_kernel_trap": "Being possible means staying positive when the system is entangled with anything else. `IsCompletelyPositive` asks this for every size of partner, and the theorem reduces it to one matrix.",
+    "key_equation_ascii": "Phi completely positive  <=>  choi(Phi) >= 0",
     "glossary_anchors": [
       "mathlib4",
       "lean4",
       "pp-pillars"
-    ]
+    ],
+    "try_it": "The transpose looks harmless on one qubit: it turns states into states. Apply it to half of the pair (|00> + |11>) / sqrt 2, and the resulting matrix has eigenvalue -1/2, a negative probability. So transposition is not a possible process."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Choi-matrix positive semidefiniteness on bipartite dOut",
       "formal_binder": "(J : Matrix (dOut × dIn) (dOut × dIn) ℂ)",
-      "what_breaks_if_dropped": "Without positive semidefiniteness of J, of_choi_matrix J fails complete positivity.",
+      "what_breaks_if_dropped": "If the matrix has a negative eigenvalue, the process gives a negative probability on some entangled state.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -107,16 +108,32 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "MatrixMap.isCompletelyPositive_iff_choi_posSemidef",
-    "informal_claim": "Every positive semidefinite bipartite complex matrix whose left partial trace equals.",
+    "informal_claim": "A linear map on matrices is completely positive exactly when its Choi matrix is positive semidefinite.",
     "key_tactic_idioms": [
       "simp",
       "have",
       "rw",
       "ext"
     ],
-    "anti_goodhart_lesson": "Defining CPTPMap directly as a Choi-PSD subtype makes Choi characterization.",
+    "anti_goodhart_lesson": "Defining possible processes by the Choi matrix would make the theorem empty.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Formalize minimal-rank Kraus operator extraction from Choi eigenvectors and Stinespring."
+  "open_next_step": "Extract the smallest set of Kraus operators.",
+  "history": "Jamiolkowski in 1972 and Choi in 1975 found the correspondence.",
+  "novelty_checked": {
+    "date": "2026-12-25",
+    "searched": "The QuantumInfo part of the public Physlib repository.",
+    "found": "Channels and matrix maps are present there, so this page claims an independent development."
+  },
+  "further_reading": [
+    {
+      "citation": "Choi 1975, Completely positive linear maps on complex matrices",
+      "id": "doi:10.1016/0024-3795(75)90075-0"
+    },
+    {
+      "citation": "Jamiołkowski 1972, Linear transformations which preserve trace and positive semidefiniteness of operators",
+      "id": "doi:10.1016/0034-4877(72)90011-0"
+    }
+  ]
 }

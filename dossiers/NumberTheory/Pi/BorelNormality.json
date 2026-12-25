@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "cf25338dee88c46caf9fc756841c28279a16f8a7cff34bda035168bd1c53252c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+    "empirical_links_sha256": "061dfed7f5fe10efa0a251dd53f4c8f42c5b024d5b9e068827617949e3661fba"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -12,45 +12,48 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure analytic number-theory module proving Wall's equivalence between base-b Borel normality and mod-one equidistribution of powers of b times alpha.",
-    "formal_envelope": "Covers bases b >= 2, length-k words, fixed-interval O(K^(-1/2)) trapezoidal Erdos-Turan bounds, and (C*N)^(-1/(2*M-1)) {n*alpha} discrepancy.",
-    "proof_engine": "Approximates discontinuous interval indicators by continuous trapezoidal functions with explicit Fourier decay, applies Weyl's."
+    "plain_thesis": "A number is normal if every string of digits turns up as often as pure chance would have it. That is the same as asking whether a dot that jumps around a circle visits every part equally.",
+    "formal_envelope": "Holds for every base from 2 up and every real number. Also bounds how evenly the multiples of pi are spread.",
+    "proof_engine": "Weyl's test with waves, applied to strings of digits."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "CC0-1.0 pure-kernel number theory (PP-0162, PP-0163; 0 sorrys; 0 custom axioms; no physics)."
+    "audit_notes": "Fully proved. Whether pi itself is normal remains open."
   },
   "literature": {
     "bib_keys": [
-      "Stoneham1973",
-      "BaileyCrandall2002",
+      "Borel1909",
+      "Wall1949",
+      "Weyl1916",
+      "ErdosTuran1948",
+      "KuipersNiederreiter1974",
       "ZeilbergerZudilin2020",
       "DeepMindFormalPapers2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Stoneham1973",
-        "ref": "Block-frequency normality and quantitative exponential-",
-        "role": "Connects base-b word counts to interval discrepancy and Weyl exponential sums."
+        "bib_key": "Borel1909",
+        "ref": "Main result",
+        "role": "Defines normal numbers."
       },
       "direct_formalized_source": {
-        "bib_key": "BaileyCrandall2002",
-        "ref": "Sec. 2, Base-b Normality and Equidistribution of {b^n a}",
-        "role": "Formulates base-b block normality via mod-1 equidistribution and exponential-sum bounds."
+        "bib_key": "Wall1949",
+        "ref": "Thesis",
+        "role": "Links them to even spreading."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces Beurling-Selberg polynomials by width-delta trapezoids, trading O(1/K) star-discrepancy for O(K^(-1/2)) interval bounds.",
+    "hypothesis_delta": "Uses simple trapezoids in place of the best known curves, and so gets a weaker error bound.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib4 has irrationality of pi but lacks IsBorelNormal, Wall's theorem, and the quantitative Erdos-Turan inequality.",
-      "physlib_physlean": "No overlap; pure diophantine approximation and uniform distribution modulo one.",
-      "coq_rocq": "No full Wall theorem plus quantitative Erdos-Turan irrationality-to-discrepancy pipeline in standard Coq.",
-      "isabelle_afp": "Isabelle AFP covers Roth/Liouville approximation and Weyl's criterion in separate developments without.",
-      "other_lean": "Builds atop DeepMind PaperLib Weyl/van der Corput polynomial equidistribution to deliver Wall's theorem."
+      "mathlib4": "Mathlib supplies the general background, not Wall's theorem.",
+      "physlib_physlean": "No PhysLean formalization of Wall's theorem is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of Wall's theorem is recorded here.",
+      "isabelle_afp": "Has related work on normal numbers; not surveyed in detail.",
+      "other_lean": "No other Lean formalization of Wall's theorem is recorded here."
     }
   },
   "empirical": {
@@ -61,9 +64,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Pure analytic number theory valid for all real numbers alpha, bases b >= 2.",
+      "validity_envelope": "All real numbers and all bases from 2 up.",
       "where_idealization_breaks": [
-        "Polynomial Weyl-Lawton equidistribution covers {P(n) * pi} for nonconstant real polynomials P."
+        "For pi, e and the square root of 2 nobody knows the answer."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,20 +80,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Every length-k digit block in base b corresponds to a subinterval of width b^(-k) on the unit circle.",
-    "paper_vs_kernel_trap": "Trapezoidal Fourier majorants yield O(K^(-1/2)) rather than Beurling-Selberg O(1/K) cutoff decay, and proved polynomial {P(n)*pi} equidistribution leaves exponential {b^n*pi}.",
-    "key_equation_ascii": "IsBorelNormal b alpha <-> IsEquidistributedModOne (fun n => b^n * alpha); D_N <= C_1 ",
+    "physical_picture": "A number is normal if every string of digits turns up as often as pure chance would have it. This is a question about a dot jumping round a circle: multiply by ten, drop the whole part, repeat. On circles, Fourier analysis is strong.",
+    "paper_vs_kernel_trap": "Counting single digits is not enough: 0.0123456789 repeated has perfect shares and is not normal. `IsBorelNormal` asks for strings of every length.",
+    "key_equation_ascii": "alpha normal in base b  <=>  b^n alpha evenly spread on the circle",
     "glossary_anchors": [
       "pi-normality",
       "mathlib4",
       "linarith"
-    ]
+    ],
+    "try_it": "Multiply pi by ten again and again and keep the part after the point: 0.1415..., 0.4159..., 0.1592... The first digit of each is the next digit of pi. Do the same with 1/7 and the dot visits only six places."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Nontrivial radix base b >= 2",
       "formal_binder": "(hb : 2 ≤ b)",
-      "what_breaks_if_dropped": "Rationals fail equidistribution (distInt = 0) and Liouville alphas break algebraic Weyl-sum decay.",
+      "what_breaks_if_dropped": "In base 1 there are no digits to count.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -113,13 +117,13 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.NumberTheory.Pi.isBorelNormal_iff_isEquidistributedModOne_pow",
-    "informal_claim": "alpha is base-b Borel normal (b >= 2) iff b^n * alpha equidistributes mod 1.",
+    "informal_claim": "For b >= 2, a real number is normal in base b exactly if its multiples by powers of b are evenly spread modulo one.",
     "key_tactic_idioms": [
       "trapezoidal Fourier seri",
       "induction on word length",
       "harmonic cutoff optimiza"
     ],
-    "anti_goodhart_lesson": "Defining Borel normality only via single-digit frequencies (IsSimplyNormal) misses multi-digit block correlations; formalizing arbitrary.",
+    "anti_goodhart_lesson": "A definition that looks only at single digits would be too weak.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -136,5 +140,12 @@
       }
     ]
   },
-  "open_next_step": "Prove base-independence preservation IsBorelNormal (b^r) alpha <-> IsBorelNormal b alpha (Maxfield-Schmidt multiplicative dependence direction)."
+  "open_next_step": "Prove that normality in base b and in base b^r agree.",
+  "history": "Emile Borel proved in 1909 that almost every number is normal. Donald Wall found the link to the circle in 1949.",
+  "further_reading": [
+    {
+      "citation": "Champernowne 1933, The construction of decimals normal in the scale of ten",
+      "id": "doi:10.1112/jlms/s1-8.4.254"
+    }
+  ]
 }

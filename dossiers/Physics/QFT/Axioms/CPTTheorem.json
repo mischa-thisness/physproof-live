@@ -76,14 +76,15 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Reflect space, reverse time and replace every field by its adjoint: a local relativistic theory with positive energy looks the same afterwards.",
+    "physical_picture": "Reflect space, reverse time and replace every field by its adjoint: a local relativistic theory with positive energy looks the same afterwards. One consequence is easy to remember: a particle and its antiparticle must have exactly the same mass and lifetime.",
     "paper_vs_kernel_trap": "The name cpt_theorem_unconditional promises no extra hypotheses, but two axioms remain. An earlier axiom asked the operator to keep the whole common domain and was false.",
     "key_equation_ascii": "Theta phi_a(f) v = sum_b T(a*, b) phi_b(f(-x)) Theta v",
     "glossary_anchors": [
       "cpt-theorem",
       "aqft-wightman",
       "custom-axiom"
-    ]
+    ],
+    "try_it": "Test it: compare the charge-to-mass ratios of proton and antiproton. Experiments at CERN find them equal to 16 parts in a trillion. One confirmed difference would break an assumption behind every field theory."
   },
   "counterfactuals": [
     {
@@ -117,5 +118,20 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove the field law for generalized free fields, then from the Wightman functions."
+  "open_next_step": "Prove the field law for generalized free fields, then from the Wightman functions.",
+  "history": "Luders and Pauli proved the theorem in the 1950s, and Jost gave the proof from general axioms in 1957.",
+  "further_reading": [
+    {
+      "citation": "Borchert et al. 2022, antiproton-to-proton charge-mass ratio",
+      "id": "doi:10.1038/s41586-021-04203-w"
+    },
+    {
+      "citation": "Ahmadi et al. 2018, 1S-2S transition in antihydrogen",
+      "id": "doi:10.1038/s41586-018-0017-2"
+    },
+    {
+      "citation": "Lüders 1957, Proof of the TCP theorem",
+      "id": "doi:10.1016/0003-4916(57)90032-5"
+    }
+  ]
 }

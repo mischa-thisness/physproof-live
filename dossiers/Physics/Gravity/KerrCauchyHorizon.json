@@ -12,43 +12,43 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes algebraic and asymptotic blueshift clauses of Kerr Cauchy-horizon instability.",
-    "formal_envelope": "Proves kerrDelta roots, horizon ordering, and surface-gravity blueshift dominance.",
-    "proof_engine": "Pure-kernel real radical algebra and exponential-over-polynomial growth bounds."
+    "plain_thesis": "A spinning black hole has a second horizon inside the first. Infalling light is squeezed there exponentially, and faster than it is stretched at the outer one.",
+    "formal_envelope": "Proves the sizes, areas and surface gravities of both horizons below maximal spin, and the exponential growth.",
+    "proof_engine": "Algebra with square roots, and growth of exponentials against powers."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel formalization verified by AssertPureKernel (0 sorrys, 0 custom axioms)."
+    "audit_notes": "Fully proved as formulas. That the inside really breaks down is not proved here."
   },
   "literature": {
     "bib_keys": [
-      "Witten2022CrossedProduct",
+      "DafermosLuk2017",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Witten2022CrossedProduct",
-        "ref": "Sec. 2–3 (Stationary black-hole horizon area and surfac)",
-        "role": "Horizon surface-gravity and area thermodynamics underlying Kerr outer and inner horizon invariants"
+        "bib_key": "DafermosLuk2017",
+        "ref": "Introduction",
+        "role": "Background: explains the squeezing at the inner horizon."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PhysProof.Physics.Gravity.KerrCauchyHorizon (PP-0227 SC)",
-        "role": "Direct pure-kernel formalization of Kerr horizon roots, surface-gravity dominance kappa_- > kappa_+."
+        "ref": "KerrCauchyHorizon",
+        "role": "Our own proof."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Defines Kerr horizon radii, surface gravities, and areas directly.",
+    "hypothesis_delta": "Starts from the known formulas for the horizons, not from Einstein's equations.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Uses Mathlib Real.sqrt and exponential.",
-      "physlib_physlean": "Not present in PhysLean.",
-      "coq_rocq": "No Kerr Cauchy-horizon surface-gravity or.",
-      "isabelle_afp": "No rotating black-hole horizon thermodynamics.",
-      "other_lean": "First Lean 4 formalization of."
+      "mathlib4": "Mathlib supplies the general background, not the formulas for the inner Kerr horizon.",
+      "physlib_physlean": "No PhysLean formalization of the formulas for the inner Kerr horizon is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of the formulas for the inner Kerr horizon is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of the formulas for the inner Kerr horizon is recorded here.",
+      "other_lean": "No other Lean formalization of the formulas for the inner Kerr horizon is recorded here."
     }
   },
   "empirical": {
@@ -59,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Asymptotically flat vacuum sub-extremal Kerr black holes (0).",
+      "validity_envelope": "Kerr black holes in empty space, spinning below the maximum.",
       "where_idealization_breaks": [
-        "In positive cosmological-constant Kerr-de Sitter spacetimes, exterior."
+        "In an expanding universe the outside light fades exponentially too, and the race is open."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,20 +75,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Exponential blueshift scaled by kappaMinus amplifies perturbations approaching the inner horizon rMinus.",
-    "paper_vs_kernel_trap": "Full Strong Cosmic Censorship needs wave decay; here Lean isolates kerr_horizon_ordering and cauchy_blueshift_beats_price_tail.",
-    "key_equation_ascii": "0 < r_- < r_+,   kappa_- > kappa_+ > 0,   kappa_+ * A_+ = kappa_- * A_-,   exp(kappa_)",
+    "physical_picture": "Fall into a spinning black hole and there is a second horizon inside, at `rMinus`. Light from the whole future of the outside universe piles up there, squeezed without limit. That is why physicists expect the calm interior of the textbook solution to be a fiction.",
+    "paper_vs_kernel_trap": "The word instability in the name refers to a wave equation that is not on this page. `cauchy_blueshift_beats_price_tail` compares two growth laws: the squeezing beats any power at which the light fades.",
+    "key_equation_ascii": "r+- = M +- sqrt(M^2 - a^2);   kappa- / kappa+ = r+ / r-",
     "glossary_anchors": [
       "kerr-area",
       "headline-scope-ledger",
       "assert-pure-kernel"
-    ]
+    ],
+    "try_it": "For a spin of 0.7 the horizons lie at 1.714 M and 0.286 M. The inner one squeezes light 6.0 times as fast as the outer one stretches it. Let the spin go to zero and the ratio grows without limit."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Strict sub-extremal Kerr spin bound",
       "formal_binder": "(hsub : |a| < M)",
-      "what_breaks_if_dropped": "At extremal spin |a| = M.",
+      "what_breaks_if_dropped": "At maximal spin the horizons merge and the squeezing stops.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Physics.Gravity.KerrCauchyHorizon.extremal_kerr_cauchy_collapse",
       "witness_module": "PhysProof.Physics.Gravity.KerrCauchyHorizon"
@@ -106,15 +107,26 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Physics.Gravity.KerrCauchyHorizon.kerr_cauchy_horizon_scc_blueshift_instability",
-    "informal_claim": "For 0 < |a| < M, Kerr horizon roots satisfy.",
+    "informal_claim": "For 0 < |a| < M the two horizons are ordered, the inner surface gravity is larger, the products of area and surface gravity agree, and e^(kappa- v) outgrows every power of v.",
     "key_tactic_idioms": [
       "Sub-extremal discriminan",
       "Vieta root identities r_",
       "Asymptotic exponential g"
     ],
-    "anti_goodhart_lesson": "Do not overclaim full nonlinear PDE Strong Cosmic.",
+    "anti_goodhart_lesson": "Growth of a formula is not yet a theorem about spacetime. Say which one was proved.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Formalize the Kerr-de Sitter triple-horizon surface-gravity ratio beta."
+  "open_next_step": "Treat black holes in an expanding universe.",
+  "history": "Roy Kerr found the spinning solution in 1963. Penrose pointed out the trouble at the inner horizon in 1968, and Poisson and Israel described it in 1990. Dafermos and Luk proved in 2017 how much of the interior survives.",
+  "further_reading": [
+    {
+      "citation": "Kerr 1963, Gravitational field of a spinning mass as an example of algebraically special metrics",
+      "id": "doi:10.1103/PhysRevLett.11.237"
+    },
+    {
+      "citation": "Poisson & Israel 1990, Internal structure of black holes",
+      "id": "doi:10.1103/PhysRevD.41.1796"
+    }
+  ]
 }

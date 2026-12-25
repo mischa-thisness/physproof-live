@@ -28,18 +28,18 @@ export const VERTICAL_PROOF_RAYS = Object.freeze([
     summary: 'Exact Q4.11 Polytope CROWN Lyapunov synthesis (4D CartPole + 6D Quadrotor / 2-Qubit Lindblad) verified in Pure-CIC₀, admitted by Stage-0 LRAT, and locked by CMOS PMP hardware.',
     layers: Object.freeze([
       { id: 'alpha_crown', layer: 'L1 · α-CROWN SPEC', label: 'Alpha-CROWN Beats Chord', kind: 'nanoda', proofKey: 'alpha_crown_beats_chord', decl: 'PhysProof.NeuralControl.KernelReplay.alpha_zero_slope_beats_symmetric_chord_lower', url: '/proof-alpha_crown_beats_chord.ndjson.gz', detail: 'Exact integer affine relaxation beats symmetric chord lower bound (0 axioms)' },
-      { id: 'cartpole4d', layer: 'L2 · 4D CARTPOLE E4', label: 'CartPole4D Cert (#104)', kind: 'nanoda', proofKey: 'cartpole4d_crown_e4', decl: 'PhysProof.NeuralControl.KernelReplay.CartPole4DCert.cartpole4d_crown_e4_certificate', url: '/proof-cartpole4d_crown_e4.ndjson.gz', detail: '2,199/2,199 Q4.11 Aff4 leaves, 1-LSB & u=0 rejected, lowered to 242-insn .pcbm' },
+      { id: 'cartpole4d', layer: 'L2 · 4D CARTPOLE', label: 'CartPole4D Cert (#104)', kind: 'nanoda', proofKey: 'cartpole4d_crown_e4', decl: 'PhysProof.NeuralControl.KernelReplay.CartPole4DCert.cartpole4d_crown_e4_certificate', url: '/proof-cartpole4d_crown_e4.ndjson.gz', detail: '2,199/2,199 Q4.11 Aff4 leaves, 1-LSB & u=0 rejected, lowered to 242-insn .pcbm' },
       { id: 'lrat_gate', layer: 'L3 · .pcbm ADMISSION', label: 'stage0_lrat.wasm Gate', kind: 'lrat_wasm', detail: 'Linear-time O(|P|) VMP1 admission gate enforcing bounded WCET & locked arena' },
       { id: 'pmp_lock', layer: 'L4 · CMOS PMP LOCK', label: 'Cmos0 PMP Lock-Byte', kind: 'nanoda', proofKey: 'cmos0_pmp_lock_byte', decl: 'PhysProofSoC.Cmos0.cmos0_pmp_lock_byte_immutable', url: '/proof-cmos0_pmp_lock_byte.ndjson.gz', detail: 'Irreversible hardware PMP lock-byte enforcing W^X actuator memory envelope' },
     ]),
   }),
   Object.freeze({
     id: 'landauer_silicon',
-    label: 'LANDAUER THERMODYNAMICS (E4 LAB → RTL → SKY130)',
-    badge: 'DUAL B3+E4 · 300 K CMOS',
-    summary: 'Raw experimental trajectory metrology (E4) bridged through zeroize hardware RTL down to a 300 K SKY130 CMOS dissipation slice.',
+    label: 'LANDAUER THERMODYNAMICS (E3 LAB → RTL → SKY130)',
+    badge: 'DUAL B3+E3 · 300 K CMOS',
+    summary: 'Published bit-erasure measurements (E3) bridged through zeroize hardware RTL down to a 300 K SKY130 CMOS dissipation slice.',
     layers: Object.freeze([
-      { id: 'landauer_e4', layer: 'L1 · E4 LAB DATA', label: 'Landauer Trajectory E4', kind: 'nanoda', proofKey: 'landauer_raw_trajectory_e4', decl: 'PhysProof.Validation.RawData.LandauerRawTrajectoryCert.landauer_raw_trajectory_e4_certificate', url: '/proof-landauer_raw_trajectory_e4.ndjson.gz', detail: 'Zero-axiom Lean E4 certificate over raw colloidal erasure trajectories' },
+      { id: 'landauer_e4', layer: 'L1 · E3 LAB DATA', label: 'Landauer Erasure E3', kind: 'nanoda', proofKey: 'landauer_raw_trajectory_e4', decl: 'PhysProof.Validation.RawData.LandauerRawTrajectoryCert.landauer_raw_trajectory_e4_certificate', url: '/proof-landauer_raw_trajectory_e4.ndjson.gz', detail: 'Zero-axiom Lean certificate over four published averages' },
       { id: 'landauer_rtl', layer: 'L2 · SILICON RTL', label: 'LandauerTile Zeroize', kind: 'nanoda', proofKey: 'soc_landauer_zeroize', decl: 'PhysProofSoC.LandauerTile.bitErasures_zeroize_exact', url: '/proof-soc_landauer_zeroize.ndjson.gz', detail: 'Exact hardware bit-erasure counter on CUSTOM0 zeroize instruction' },
       { id: 'landauer_cmos', layer: 'L3 · SKY130 300 K', label: 'Cmos0 Landauer Slice', kind: 'nanoda', proofKey: 'cmos0_landauer_sky130', decl: 'PhysProofSoC.Cmos0.cmos0_landauer_slice_sky130_300k', url: '/proof-cmos0_landauer_sky130.ndjson.gz', detail: 'Transistor-level SKY130 300 K thermodynamic lower-bound compliance (0 axioms)' },
       { id: 'lrat_gate', layer: 'L4 · STAGE-0 GATE', label: 'stage0_lrat.wasm Gate', kind: 'lrat_wasm', detail: 'In-TCB bare-metal proof admission gate verified locally on visitor CPU' },

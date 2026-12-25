@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Conjugating any companion matrix by the lower-triangular Pascal unipotent gauge `pascalGauge m z` yields a shifted Jordan block plus a rank-at-most-one Taylor-shifted last-row defect.",
-    "formal_envelope": "Proves `companion_exponential_gauge_synthesis` bundling the additive group law, unit determinant, conjugation identity, Taylor polynomial shift, and `rank <= 1` defect over `[CommRing K] [StrongRankCondition K]`.",
-    "proof_engine": "Finite-dimensional Mathlib matrix algebra, Vandermonde binomial sums, and rank bounds."
+    "plain_thesis": "Shifting the variable of a polynomial by z changes its companion matrix in a simple way: a shifted Jordan block plus one extra row that holds the new coefficients.",
+    "formal_envelope": "Holds over any commutative ring in which matrix rank behaves well.",
+    "proof_engine": "Uses Pascal matrices and sums of binomial coefficients."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -31,7 +31,7 @@
       "origin": {
         "bib_key": "PhysProof2026",
         "ref": "PP-0250",
-        "role": "Clean-room finite-dimensional Pascal unipotent gauge transformation of companion matrices."
+        "role": "Our own Lean proof. The classical source is named in the history."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
@@ -42,12 +42,12 @@
     },
     "hypothesis_delta": "Replaces analytic matrix exponential `exp(z N)` over Q-algebras with exact polynomial Pascal matrices valid over any commutative ring with `StrongRankCondition`.",
     "ecosystem_parity": {
-      "mathlib4": "None: Mathlib lacks Pascal gauge companion conjugation and Taylor-defect rank synthesis.",
-      "coq_rocq": "None.",
-      "isabelle_afp": "None.",
-      "physlib_physlean": "None.",
-      "other_lean": "None.",
-      "novelty_class": "first_known_formalization"
+      "mathlib4": "Mathlib supplies the general background, not this statement on companion matrices.",
+      "coq_rocq": "No Rocq/Coq formalization of this statement on companion matrices is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this statement on companion matrices is recorded here.",
+      "physlib_physlean": "No PhysLean formalization of this statement on companion matrices is recorded here.",
+      "other_lean": "No other Lean formalization of this statement on companion matrices is recorded here.",
+      "novelty_class": "first_in_lean4"
     }
   },
   "empirical": {
@@ -60,7 +60,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Finite-dimensional companion matrices over commutative rings with StrongRankCondition.",
       "where_idealization_breaks": [
-        "Does not identify pascalGauge with Matrix.exp(z N) over infinite-dimensional shift spaces."
+        "Treats finite matrices."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -73,21 +73,22 @@
     "rationale": null,
     "lean_sketch": null
   },
-  "open_next_step": "Bridge Pascal gauge companion conjugation to spectral-radius and rational Krylov bounds over Q-algebras.",
+  "open_next_step": "Use the shift to study eigenvalues.",
   "pedagogy": {
-    "physical_picture": "Lower-triangular Pascal matrices `pascalGauge m z` form an exact one-parameter unipotent similarity group that shifts a companion matrix's characteristic polynomial by `z` while isolating all parameter dependence into a rank-at-most-one bottom-row defect.",
-    "paper_vs_kernel_trap": "Paper derivations invoke `exp(z N)` and assume outer products have rank at most one over arbitrary rings, whereas Lean proves `pascalGauge_mul` via binomial index re-indexing and explicitly requires `StrongRankCondition K` for `Matrix.rank`.",
+    "physical_picture": "Pascal's triangle, written as a matrix, is a machine for shifting a polynomial: apply it, and p(x) becomes p(x + z). The theorem says that shifting a companion matrix this way leaves a simple block plus one extra row, and that row holds the Taylor coefficients.",
+    "paper_vs_kernel_trap": "Textbooks write the Pascal matrix as exp(z N), which needs division by whole numbers. `pascalGauge` uses binomial coefficients and works over any ring.",
     "key_equation_ascii": "P(-z) * C(a) * P(z) = z * I + J + gaugeDefect a z",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger"
-    ]
+    ],
+    "try_it": "Take p(x) = x^2 - 3x + 2 and shift by 1: p(x + 1) = x^2 - x. The roots 1 and 2 have become 0 and 1, and the extra row holds the coefficients 0 and 1."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "StrongRankCondition on base commutative ring",
       "formal_binder": "[StrongRankCondition K]",
-      "what_breaks_if_dropped": "Without StrongRankCondition, Mathlib's `Matrix.rank` of the rank-one outer product `gaugeDefect a z` cannot be bounded by 1.",
+      "what_breaks_if_dropped": "Over an unusual ring the rank of a one-row matrix might not be bounded by 1.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -105,14 +106,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "companion_exponential_gauge_synthesis",
-    "informal_claim": "Over any commutative ring with strong rank condition, Pascal unipotent gauges form a determinant-one additive group that conjugates any companion matrix into a shifted Jordan block plus a rank-at-most-one defect.",
+    "informal_claim": "Conjugating a companion matrix by the Pascal matrix gives a shifted Jordan block plus a matrix of rank at most one that holds the shifted coefficients.",
     "key_tactic_idioms": [
       "Finset.sum_nbij",
       "Nat.choose_mul",
       "ring",
       "Matrix.mul_apply"
     ],
-    "anti_goodhart_lesson": "Bundle every claimed property (group law, determinant, conjugation, Taylor shift, rank bound) inside the headline theorem signature instead of narrating unbundled lemmas.",
+    "anti_goodhart_lesson": "All six parts are stated in the headline, so none is hidden.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -124,5 +125,12 @@
       "companion_exponential_gauge_synthesis",
       "pascalGauge_mul"
     ]
-  }
+  },
+  "history": "Pascal matrices and their addition law are classical; Call and Velleman gave a well-known account in 1993.",
+  "further_reading": [
+    {
+      "citation": "Call & Velleman 1993, Pascal's matrices",
+      "id": "doi:10.1080/00029890.1993.11990415"
+    }
+  ]
 }

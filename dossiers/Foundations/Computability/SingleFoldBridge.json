@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Thin pure-kernel bridge over upstream TauCeti certifying that every recursively enumerable relation.",
+    "plain_thesis": "Every recursively enumerable set of numbers is described by a polynomial equation that has at most one solution for each input.",
     "formal_envelope": "Whole-scope pure-kernel wrapper (assert_pure_kernel) proving OAI.SingleFold.MainStatement and compiling any REPred.",
-    "proof_engine": "Projects upstream TauCeti single-fold Diophantine compiler theorems."
+    "proof_engine": "Applies the vendored compiler from recursively enumerable sets to equations."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -31,13 +31,13 @@
     "lineage": {
       "origin": {
         "bib_key": "Mathlib4",
-        "ref": "Computability.Partrec (REPred recursively enumerable pr)",
-        "role": "Supplies the foundational Lean 4 definition of recursively enumerable predicates over natural-number."
+        "ref": "Computability.Partrec",
+        "role": "Defines recursively enumerable predicates in Lean."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
-        "ref": "OAI.SingleFold (MainStatement and Compiler.SF)",
-        "role": "Upstream TauCeti formalization of exponential-free single-fold Diophantine compilation"
+        "ref": "OAI.SingleFold",
+        "role": "Vendored Lean 4 proof of the single-fold representation."
       },
       "modern_refinements": []
     },
@@ -48,7 +48,7 @@
       "physlib_physlean": "No Diophantine or computability formalizations.",
       "coq_rocq": "Larchey-Wendling and Forster formalized DPRM.",
       "isabelle_afp": "AFP DPRM_Theorem formalizes classical existential.",
-      "other_lean": "Bridges TauCeti's single-fold compiler directly."
+      "other_lean": "The proof is vendored from OpenAI's openai/math repository."
     }
   },
   "empirical": {
@@ -61,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Unbounded natural-number polynomial equations representing recursively enumerable predicates.",
       "where_idealization_breaks": [
-        "Compiled Diophantine polynomials incur large degree."
+        "The equations are far too large to write down or solve; the theorem is about existence."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,14 +75,15 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Every RE relation has an exponential-free polynomial whose witness solution is unique when satisfied.",
-    "paper_vs_kernel_trap": "Wraps OAI.SingleFold.Compiler.SF for REPred directly, delegating exponential elimination upstream.",
-    "key_equation_ascii": "REPred(p) => exists polynomial P, (p(x) <-> exists! w : Nat^m, P(x, w) = 0)  (Compile)",
+    "physical_picture": "Hilbert asked for a method to decide whether an equation has whole-number solutions, and there is none. Matiyasevich then asked for a single-fold version: can the equation be built so that a solution, if there is one, is the only one?",
+    "paper_vs_kernel_trap": "Existence of some equation for every such set is the classical theorem of 1970. The new part is uniqueness of the whole list of witnesses w for every input, without exponentials. The unknowns are natural numbers and the coefficients are integers.",
+    "key_equation_ascii": "x in S  <=>  exists w in N^m, P(x, w) = 0;  and such a w is unique",
     "glossary_anchors": [
       "computability-bb-ck",
       "assert-pure-kernel",
       "blind-lean-audit"
-    ]
+    ],
+    "try_it": "x is a perfect square when x - w^2 = 0 has a solution, and w is then unique. x is composite when (a+2)(b+2) = x has a solution, and there 12 has four: 2x6, 3x4, 4x3, 6x2. Only the first equation is single-fold."
   },
   "counterfactuals": [
     {
@@ -106,7 +107,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Foundations.Computability.SingleFold.single_fold_diophantine_universality",
-    "informal_claim": "Every recursively enumerable n-ary relation over natural numbers compiles.",
+    "informal_claim": "Every recursively enumerable set of numbers is described by a polynomial equation that has at most one solution for each input.",
     "key_tactic_idioms": [
       "Direct upstream OAI.Sing",
       "Mathlib REPred binder sp",
@@ -116,5 +117,17 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Unfold OAI.SingleFold.Compiler.SF into an explicit MvPolynomial Int."
+  "open_next_step": "Unfold OAI.SingleFold.Compiler.SF into an explicit MvPolynomial Int.",
+  "history": "Davis, Putnam, Robinson and Matiyasevich solved Hilbert's tenth problem in 1970. Matiyasevich proved the single-fold version with exponentials in 1974 and asked for this one.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "further_reading": [
+    {
+      "citation": "Davis, Putnam & Robinson 1961, The decision problem for exponential Diophantine equations",
+      "id": "doi:10.2307/1970289"
+    },
+    {
+      "citation": "Davis 1973, Hilbert's tenth problem is unsolvable",
+      "id": "doi:10.1080/00029890.1973.11993265"
+    }
+  ]
 }

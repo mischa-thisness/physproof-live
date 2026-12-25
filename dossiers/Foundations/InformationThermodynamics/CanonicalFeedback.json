@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "e4cb2d71d5bdbde9754d6453790f7785962109f06804cdedd0c6516a063d5990",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "bdfe1ffdaa3b44823bf50c3b4501efa5230a7b35f237484975fd89bd6c247f2d"
+    "empirical_links_sha256": "faf600ad9cc477a81d07617483c4a3684e46a939a352b7675f4ba5b0c2ee30cc"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves the finite single-shot Sagawa-Ueda feedback.",
-    "formal_envelope": "Finite nonempty state space X, finite outcome.",
-    "proof_engine": "Exact KL reference-joint identity and Gibbs."
+    "plain_thesis": "A demon that measures a system and then acts on the answer gains at most k_B T times the information it learned.",
+    "formal_envelope": "A finite system that starts at one temperature, a noisy measurement with finitely many outcomes, and one reversible move per outcome.",
+    "proof_engine": "The joint law of state and outcome is compared with a reference law, and the relative entropy between them is never negative."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -24,41 +24,42 @@
       "PhysProof.CanonicalFeedback.constant_reset_not_bijective",
       "PhysProof.CanonicalFeedback.illegal_reset_counterexample"
     ],
-    "audit_notes": "CC0-1.0 AssertPureKernel finite discrete."
+    "audit_notes": "Kernel-checked with no custom axioms and no gaps."
   },
   "literature": {
     "bib_keys": [
       "ReebWolf2014",
       "PhysProof2026",
-      "Hong2016"
+      "Toyabe2010",
+      "Koski2014"
     ],
     "lineage": {
       "origin": {
         "bib_key": "ReebWolf2014",
-        "ref": "Sec. 2",
-        "role": "Finite-dimensional Gibbs states and KL."
+        "ref": "New J. Phys. 16, 103011",
+        "role": "Gibbs states and relative entropy on finite sets."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "InformationThermodynamics.CanonicalFeedback",
-        "role": "Discrete canonical feedback work-information bound and non-bijective reset counterexample"
+        "ref": "PhysProof",
+        "role": "The finite, one-shot feedback limit proved here."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces continuous Hamiltonian phase-space.",
+    "hypothesis_delta": "The original results treat continuous motion. This page proves the case of finitely many states and one round of feedback.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "InformationTheory.KullbackLeibler",
-      "physlib_physlean": "none",
-      "coq_rocq": "none",
-      "isabelle_afp": "none",
-      "other_lean": "none"
+      "mathlib4": "Mathlib supplies the general tools, and we know of no matching result there.",
+      "physlib_physlean": "No matching result known to us.",
+      "coq_rocq": "No matching result known to us.",
+      "isabelle_afp": "No matching result known to us.",
+      "other_lean": "No matching result known to us."
     }
   },
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Extracted cyclic feedback work ratio.",
+    "observable": "Work gained per cycle from one measured bit, in units of k_B T.",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.InformationEngineTest",
@@ -89,44 +90,61 @@
         "citation_key": "doi:10.1103/physrevlett.113.030601"
       },
       {
-        "validation_module": "PhysProof.Validation.InformationEngineTest",
-        "validation_theorem": "PhysProof.canonical_binary_extraction_in_information_engine_band",
-        "theory_decl": "PhysProof.CanonicalFeedback.joint",
-        "measurement_decl": "PhysProof.szilard_theoretical_ceiling",
-        "citation_key": "doi:10.1007/bf01341281"
-      },
-      {
         "validation_module": "PhysProof.Validation.LandauerLadderTest",
         "validation_theorem": "PhysProof.landauer_gaudenzi2018_swap_witness_mem_interval",
         "theory_decl": "PhysProof.CanonicalFeedback.gibbs",
         "measurement_decl": "PhysProof.landauer_gaudenzi2018_fe8",
         "citation_key": "doi:10.1038/s41567-018-0070-7"
+      },
+      {
+        "validation_module": "PhysProof.Validation.LandauerLadderTest",
+        "validation_theorem": "PhysProof.landauer_hong2016_swap_witness_mem_interval",
+        "theory_decl": "PhysProof.CanonicalFeedback.gibbs",
+        "measurement_decl": "PhysProof.landauer_hong2016_nanomagnet",
+        "citation_key": "doi:10.1126/sciadv.1501492"
       }
     ],
     "corpus_validation_links": [],
     "benchmarks": [
       {
-        "experiment": "Landauer erasure heat, nanomagnetic memory bits at 300 K (Hong 2016)",
-        "bib_key": "Hong2016",
-        "citation_key": "doi:10.1126/sciadv.1501492",
-        "year": 2016,
-        "method_apparatus": "Hong, Lambson, Dhuey, Bokor, Science Advances 2, e1501492 (2016)",
-        "measured_value": "209/100",
+        "experiment": "A bead climbing a spiral staircase by feedback",
+        "bib_key": "Toyabe2010",
+        "citation_key": "doi:10.1038/nphys1821",
+        "year": 2010,
+        "method_apparatus": "A bead in a tilted electric potential, watched by a camera.",
+        "measured_value": "0.28",
         "error_budget": {
-          "stat_1sigma": "combined_only (1/2)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
+          "stat_1sigma": "0.04",
+          "sys_1sigma": "combined",
+          "theory_or_model_err": "none"
         },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "agreement_sigma": "10 errors below the limit of 0.693",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      },
+      {
+        "experiment": "A single-electron demon",
+        "bib_key": "Koski2014",
+        "citation_key": "doi:10.1103/physrevlett.113.030601",
+        "year": 2014,
+        "method_apparatus": "An electron box read out by a sensitive transistor.",
+        "measured_value": "0.30",
+        "error_budget": {
+          "stat_1sigma": "0.15",
+          "sys_1sigma": "combined",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "2.6 errors below the limit of 0.693",
         "falsifies_rivals": [],
         "indirect_downstream": false,
         "in_physproof_omnibus": true
       }
     ],
     "regime_and_breakdown": {
-      "validity_envelope": "Initial canonical Gibbs equilibrium at beta.",
+      "validity_envelope": "The system starts in thermal equilibrium and goes through one round of feedback.",
       "where_idealization_breaks": [
-        "Non-bijective dissipative phase-space."
+        "Moves that lose information without counting the heat they release."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -140,18 +158,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Discrete Maxwell-demon feedback measures a canonical Gibbs state and applies an outcome-indexed microstate permutation f, trading mutual information for extracted work.",
-    "paper_vs_kernel_trap": "Omitting bijectivity on f allows illegal many-to-one resets like illegal_reset_counterexample that break the normalized Gibbs reference joint and fake free work.",
-    "key_equation_ascii": "Delta F - <W> <= I(M; X) / beta  (for be)",
+    "physical_picture": "A demon watches a molecule and shuts a piston at the right moment. Knowing where the molecule is has a price in work, and the demon can never cash in more than it knows.",
+    "paper_vs_kernel_trap": "Each move must be reversible. The counterexample here sends two states to one, which erases a record for free and seems to beat the limit.",
+    "key_equation_ascii": "Delta F - <W> <= k_B T * I(M;X)",
     "glossary_anchors": [
       "landauer-principle"
-    ]
+    ],
+    "try_it": "A perfect yes/no measurement of a fair bit yields ln 2 = 0.693. It can pay for at most 0.693 k_B T of work. The bead experiment got 0.28, which is 40 % of the limit."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Bijective microstate evolution",
       "formal_binder": "(f : M → X ≃ X)",
-      "what_breaks_if_dropped": "Without bijectivity of f m : X equiv X.",
+      "what_breaks_if_dropped": "A many-to-one reset would then count as free work, and the limit fails.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.CanonicalFeedback.illegal_reset_counterexample",
       "witness_module": "PhysProof.Foundations.InformationThermodynamics.CanonicalFeedback"
@@ -166,28 +185,29 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "J for work W and free energy F; J^-1",
-    "codata_or_pdg_anchor": "CODATA 2022 exact k_B.",
-    "characteristic_lab_scale": "W_ext ~ 0.28 k_B T (~1.16e-21 J)",
-    "breakdown_scale": "Control step faster than bath",
+    "si_dimensions": "J, or units of k_B T",
+    "codata_or_pdg_anchor": "Boltzmann constant, exact in the SI",
+    "characteristic_lab_scale": "0.28 k_B T, about 1.2e-21 J at 300 K",
+    "breakdown_scale": "Feedback faster than the system returns to equilibrium",
     "falsification_protocol": {
-      "observable_inequality": "Delta F - <W> <= (k_B * T) * I(M; X)",
-      "apparatus_class": "Single-electron-transistor (SET)",
-      "refuting_outcome": "Cyclic ensemble-averaged work",
+      "observable_inequality": "W_gained <= k_B T * I(M;X)",
+      "apparatus_class": "A bead or a single electron steered by measurements",
+      "refuting_outcome": "Average work above the information gained",
       "executable_check_ref": "PhysProof.info_w16_szilard_utilization_partition_and_canonical_headroom_matches_derived"
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.CanonicalFeedback.feedback_work_bound",
-    "informal_claim": "For 0 < beta on a finite nonempty microstate.",
+    "informal_claim": "For a finite system in equilibrium, the work gained by feedback is at most k_B T times the information gained.",
     "key_tactic_idioms": [
-      "have",
-      "rw"
+      "relative entropy to a reference state",
+      "sums over a permutation"
     ],
-    "anti_goodhart_lesson": "Verify Liouville bijectivity via Equiv.",
+    "anti_goodhart_lesson": "Check that every feedback move is a permutation before trusting a gain in work.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend CanonicalFeedback from single-shot."
+  "open_next_step": "Extend the limit from one round of feedback to many.",
+  "history": "Szilard imagined a one-molecule engine in 1929. Sagawa and Ueda proved general limits with feedback from 2008 on. Toyabe and colleagues built a working demon in 2010."
 }

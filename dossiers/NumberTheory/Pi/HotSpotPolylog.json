@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "9176f41ecc6d868d5263b531a20f7abae58b593787e92a51281c6b699272ea44",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "061dfed7f5fe10efa0a251dd53f4c8f42c5b024d5b9e068827617949e3661fba"
+    "empirical_links_sha256": "86258949e85805d0faf148aac11fbea183ffc39ae427bf8840b5f176151f5cda"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure number-theory module (no physical dynamics) proving the Pyateckii-Shapiro Hot-Spot Lemma, BBP series and orbit.",
-    "formal_envelope": "For bases b >= 2, equates Borel normality to C * b^(-k) limsup.",
-    "proof_engine": "Propagates cylinder density caps via ergodic subadditivity and variance contraction."
+    "plain_thesis": "To show that digits are fair you need not check for exact shares. It is enough that no string of digits is ever wildly over-represented. The page also proves digit formulas for pi squared and for log 2.",
+    "formal_envelope": "Holds for every base from 2 up. Whether log 2 or pi squared is normal stays open.",
+    "proof_engine": "A cap on the frequency of all long strings forces the exact shares of the short ones."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -25,35 +25,36 @@
       "PhysProof.NumberTheory.Pi.baileyCrandallOrbit_sub_eventually_periodic_not_tendsto_finite_set",
       "PhysProof.NumberTheory.Pi.baileyCrandallOrbit_sub_pow_rat_not_tendsto_finite_set"
     ],
-    "audit_notes": "CC0-1.0 pure-kernel number-theory module (tags PP-0175 through PP-0181; scope=whole; zero sorrys; zero custom)."
+    "audit_notes": "Fully proved. For log 2 and pi squared only links between open questions are shown."
   },
   "literature": {
     "bib_keys": [
-      "Stoneham1973",
+      "PyateckiiShapiro1951",
+      "BBP1997",
       "BaileyCrandall2002",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Stoneham1973",
-        "ref": "Quantitative block-density normality inequalities follo",
-        "role": "Classical analytic normality criterion relaxing two-sided frequency limits to a uniform linear."
+        "bib_key": "PyateckiiShapiro1951",
+        "ref": "Main result",
+        "role": "Proves the lemma."
       },
       "direct_formalized_source": {
         "bib_key": "BaileyCrandall2002",
-        "ref": "Hot-Spot Lemma and BBP Polylogarithmic Constants log 2 ",
-        "role": "Formulates the interval/cylinder Hot-Spot reduction for base-2 log 2 and base-16 pi^2."
+        "ref": "Hot-spot lemma",
+        "role": "Applies it to digit formulas."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Proves Pyateckii-Shapiro's Hot-Spot Lemma via dyadic-to-interval density equivalence, L2 orthogonality of lacunary Weyl.",
+    "hypothesis_delta": "Works with whole strings of digits, where the original speaks of intervals.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib4 does not include Pyateckii-Shapiro's Hot-Spot Lemma, BBP.",
-      "physlib_physlean": "No overlap; pure analytic number theory and symbolic.",
-      "coq_rocq": "No formalization of the Pyateckii-Shapiro Hot-Spot Lemma.",
-      "isabelle_afp": "Isabelle AFP contains irrationality of log 2.",
-      "other_lean": "First pure-kernel Lean 4 proof of the Pyateckii-Shapiro."
+      "mathlib4": "Mathlib supplies the general background, not the hot-spot lemma.",
+      "physlib_physlean": "No PhysLean formalization of the hot-spot lemma is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of the hot-spot lemma is recorded here.",
+      "isabelle_afp": "Has the irrationality of log 2, not the lemma.",
+      "other_lean": "No other Lean formalization of the hot-spot lemma is recorded here."
     }
   },
   "empirical": {
@@ -64,9 +65,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Pure analytic and ergodic number theory over R for general base-b.",
+      "validity_envelope": "All bases from 2 up and all real numbers.",
       "where_idealization_breaks": [
-        "The Hot-Spot Lemma reduces exact asymptotic frequency to an upper."
+        "No one has shown such a cap for log 2 or for pi."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -80,20 +81,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "The Hot-Spot Lemma shows uniform digit normality for b >= 2 follows once no interval.",
-    "paper_vs_kernel_trap": "Ergodic proofs invoke invariant-measure decomposition, while BBP papers leave log 2 and pi^2 normality open.",
-    "key_equation_ascii": "IsBorelNormal b α ↔ ∃ C : ℝ, 0 < C ∧ HasBoundedCylinderDensity b α C",
+    "physical_picture": "To prove digits fair you would think every string must be checked for its exact share. The hot-spot lemma says it is enough that no string is ever wildly over-represented. No hot spots, no bias: `isBorelNormal_iff_exists_boundedCylinderDensity`.",
+    "paper_vs_kernel_trap": "The cap C must be the same for strings of every length. The number `barrierAlpha` has small kicks and is irrational, but its zeros break every cap.",
+    "key_equation_ascii": "normal in base b  <=>  every string of k digits has frequency <= C / b^k, for one C",
     "glossary_anchors": [
       "pi-normality",
       "mathlib4",
       "gate0-anti-goodhart"
-    ]
+    ],
+    "try_it": "A digit formula for log 2: 1/2 + 1/8 + 1/24 + 1/64 + ..., with terms 1/(n 2^n). Ten terms give 0.69306, and the true value is 0.69315. In binary, each term reaches one place further."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Uniform linear Hot-Spot cylinder-density cap C",
       "formal_binder": "(hC : HasBoundedCylinderDensity 16 barrierAlpha C)",
-      "what_breaks_if_dropped": "Without a finite cylinder-density cap C, irrational barrierAlpha still has positive O(1/n^2)-bounded.",
+      "what_breaks_if_dropped": "Without the cap, an irrational number with tiny kicks can have digits that are nearly all zero.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.NumberTheory.Pi.decay_and_irrationality_insufficient_for_hotSpot",
       "witness_module": "PhysProof.NumberTheory.Pi.HotSpotPolylog"
@@ -111,13 +113,13 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.NumberTheory.Pi.isBorelNormal_iff_exists_boundedCylinderDensity",
-    "informal_claim": "For any integer base b >= 2, base-b Borel normality is equivalent.",
+    "informal_claim": "For b >= 2, a number is normal in base b exactly if there is one constant C such that every string of k digits has upper frequency at most C / b^k.",
     "key_tactic_idioms": [
       "finite-block variance am",
       "polylogarithmic definite",
       "2-adic denominator valua"
     ],
-    "anti_goodhart_lesson": "Proving decay_and_irrationality_insufficient_for_hotSpot alongside the Hot-Spot Lemma demonstrates that bounding perturbation magnitude.",
+    "anti_goodhart_lesson": "Small kicks do not prevent hot spots. The page includes an example.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -137,5 +139,12 @@
       }
     ]
   },
-  "open_next_step": "Extend finite-attractor exclusion from finite point sets to rational-denominator periodic Cantor."
+  "open_next_step": "Look for a cap in a simpler family of numbers.",
+  "history": "Pyateckii-Shapiro proved the lemma in 1951. Bailey, Borwein and Plouffe published the formulas in 1997.",
+  "further_reading": [
+    {
+      "citation": "Bailey & Misiurewicz 2006, A strong hot spot theorem",
+      "id": "doi:10.1090/S0002-9939-06-08551-0"
+    }
+  ]
 }

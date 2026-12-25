@@ -40,6 +40,51 @@ export function createDossierUi(ctx) {
     document.head.appendChild(link);
   }
 
+  /** The topic tours that stop at this page: where it stands, and the way to the stops around it. */
+  async function appendTours(host, modPath) {
+    const slot = document.createElement('div');
+    slot.className = 'md-tours';
+    host.appendChild(slot);
+    const { toursOf } = await import(ctx.assetUrl('/tours.js')).catch(() => ({}));
+    for (const { tour, at } of toursOf?.(modPath) || []) {
+      const card = document.createElement('div');
+      card.className = 'md-v3-card is-tour';
+      const hdr = document.createElement('div');
+      hdr.className = 'md-sec-hdr';
+      hdr.textContent = `TOUR · ${tour.title} · STOP ${at + 1} OF ${tour.stops.length}`;
+      const about = document.createElement('div');
+      about.className = 'md-prose-sub';
+      about.textContent = tour.about;
+      const why = document.createElement('div');
+      why.className = 'md-prose';
+      why.textContent = tour.stops[at].why;
+      const nav = document.createElement('div');
+      nav.className = 'md-v3-gloss-row';
+      for (const [label, stop] of [['← BACK', tour.stops[at - 1]], ['NEXT →', tour.stops[at + 1]]]) {
+        const id = stop && ctx.getPathToRowId()?.get(stop.module);
+        if (id === undefined) continue;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'md-v3-gloss-btn';
+        btn.textContent = `${label} ${stop.why}`;
+        btn.setAttribute('aria-label', `${label === 'NEXT →' ? 'Next' : 'Previous'} stop of the tour: ${stop.why}`);
+        btn.addEventListener('click', () => ctx.openModuleDossier(id));
+        nav.appendChild(btn);
+      }
+      card.append(hdr, about, why, nav);
+      slot.appendChild(card);
+    }
+  }
+
+  /** `0.940 ± 0.011 ± 0.004`: the value, then the errors that the paper gives. */
+  function measuredText(b) {
+    const eb = b.error_budget || {};
+    const errors = [eb.stat_1sigma, eb.sys_1sigma]
+      .map((e) => String(e || '').replace(/^combined_only \((.*)\)$/, '$1'))
+      .filter((e) => /\d/.test(e));
+    return [b.measured_value, ...errors].join(' ± ');
+  }
+
   function hydrateWireDossierJs(rawRd, modPath, kt = {}, ek = {}) {
     if (!rawRd || typeof rawRd !== 'object') return null;
     const doc = { ...rawRd };
@@ -62,21 +107,18 @@ export function createDossierUi(ctx) {
     if (Array.isArray(doc.literature) && doc.literature.length >= 4) {
       const bks = Array.isArray(doc.literature[0]) && doc.literature[0].length ? doc.literature[0] : ['PhysProof2026'];
       const orig = Array.isArray(doc.literature[1]) ? doc.literature[1] : [bks[0], 'Sec. 1', 'Foundational origin'];
+      const src = Array.isArray(doc.literature[4]) ? doc.literature[4] : [bks[bks.length - 1], modPath.split('.').pop(), 'Direct Lean 4 formalization'];
       doc.literature = {
         bib_keys: bks,
         lineage: {
           origin: { bib_key: String(orig[0] || bks[0]), ref: String(orig[1] || 'Sec. 1'), role: String(orig[2] || 'Foundational origin') },
-          direct_formalized_source: { bib_key: String(bks[bks.length - 1] || bks[0]), ref: modPath.split('.').pop() || modPath, role: 'Direct Lean 4 formalization' },
+          direct_formalized_source: { bib_key: String(src[0]), ref: String(src[1]), role: String(src[2]) },
           modern_refinements: [],
         },
         hypothesis_delta: String(doc.literature[2] || ''),
         ecosystem_parity: {
-          novelty_class: String(doc.literature[3] || 'first_in_lean4'),
-          mathlib4: 'None.',
-          physlib_physlean: 'Absent from Physlib.',
-          coq_rocq: 'None.',
-          isabelle_afp: 'None.',
-          other_lean: 'Standalone PhysProof formalization.',
+          // The compact form has the class only. An empty cell must not read as a search that found nothing.
+          novelty_class: String(doc.literature[3] || 'not recorded'),
         },
       };
     }
@@ -88,7 +130,12 @@ export function createDossierUi(ctx) {
         observable: et === 'E0' ? null : doc.empirical[2],
         e3_kernel_witnesses: Array.isArray(ek?.e3_witnesses) ? ek.e3_witnesses : [],
         corpus_validation_links: [],
-        benchmarks: [],
+        // Same order as `_wire_benchmark` in scripts/metadata_v2.py.
+        benchmarks: (Array.isArray(doc.empirical[5]) ? doc.empirical[5] : []).map((r) => ({
+          experiment: r[0], method_apparatus: r[1], measured_value: r[2],
+          error_budget: { stat_1sigma: r[3], sys_1sigma: r[4] },
+          agreement_sigma: r[5], year: r[6], bib_key: r[7], citation_key: r[8], indirect_downstream: Boolean(r[9]),
+        })),
         regime_and_breakdown: {
           validity_envelope: String(doc.empirical[3] || ''),
           where_idealization_breaks: Array.isArray(doc.empirical[4]) ? doc.empirical[4] : [],
@@ -102,6 +149,7 @@ export function createDossierUi(ctx) {
         paper_vs_kernel_trap: String(doc.pedagogy[1] || ''),
         key_equation_ascii: String(doc.pedagogy[2] || ''),
         glossary_anchors: Array.isArray(doc.pedagogy[3]) ? doc.pedagogy[3] : [],
+        try_it: String(doc.pedagogy[4] || ''),
       };
     }
     if (Array.isArray(doc.counterfactuals)) {
@@ -1001,29 +1049,13 @@ export function createDossierUi(ctx) {
           z2.appendChild(cb2);
         }
 
-        // E3 Kernel-Discharged Witnesses (Emerald)
-        const e3List = rd?.empirical?.e3_kernel_witnesses?.length ? rd.empirical.e3_kernel_witnesses : ek.e3_witnesses || [];
-        if (e3List.length) {
-          for (const w of e3List.slice(0, 5)) {
-            const card = document.createElement('div');
-            card.className = 'md-e3-card';
-            const vm = w.validation_module || w.validationModule || '';
-            const vt = w.validation_theorem || w.validationTheorem || '';
-            const td = w.theory_decl || w.theoryDecl || '';
-            const md = w.measurement_decl || w.measurementDecl || '';
-            const ck = w.citation_key || (w.doi ? `doi:${w.doi}` : '');
-            card.textContent = `✓ E3 KERNEL WITNESS: ${vm.split('.').slice(-1)[0]}.${vt.split('.').slice(-1)[0]} couples ${td.split('.').slice(-1)[0]} ↔ ${md.split('.').slice(-1)[0]} (${ck})`;
-            z2.appendChild(card);
-          }
-        }
-
-        // GUM Error-Budget Benchmarks Table
+        // What laboratories measured, next to what the theorem says
         if (rd?.empirical?.benchmarks?.length) {
           const tbl = document.createElement('table');
           tbl.className = 'md-tbl';
           const thead = document.createElement('thead');
           const htr = document.createElement('tr');
-          for (const h of ['Experiment', 'GUM Measured (Stat / Sys / Model)', 'Yr', 'Source']) {
+          for (const h of ['Experiment', 'GUM Measured', 'Against the theorem', 'Source']) {
             const th = document.createElement('th');
             th.textContent = h;
             htr.appendChild(th);
@@ -1034,13 +1066,12 @@ export function createDossierUi(ctx) {
           for (const b of rd.empirical.benchmarks) {
             const tr2 = document.createElement('tr');
             const td1 = document.createElement('td');
-            const flagsB = [b.indirect_downstream ? 'indirect' : '', b.in_physproof_omnibus ? 'Omnibus' : ''].filter(Boolean).join(', ');
-            td1.textContent = `${b.experiment}${flagsB ? ` [${flagsB}]` : ''}`;
+            td1.textContent = `${b.experiment}${b.year ? ` (${b.year})` : ''}${b.indirect_downstream ? ' [indirect]' : ''}`;
+            td1.title = String(b.method_apparatus || '');
             const td2 = document.createElement('td');
-            const eb = b.error_budget || {};
-            td2.textContent = `${b.measured_value} (${b.agreement_sigma}; stat: ${eb.stat_1sigma || '—'}; sys: ${eb.sys_1sigma || '—'}; model: ${eb.theory_or_model_err || '—'})`;
+            td2.textContent = measuredText(b);
             const td3 = document.createElement('td');
-            td3.textContent = String(b.year || '');
+            td3.textContent = String(b.agreement_sigma || '');
             const td4 = document.createElement('td');
             const ck = String(b.citation_key || '');
             if (ck.startsWith('doi:')) {
@@ -1067,7 +1098,25 @@ export function createDossierUi(ctx) {
           }
           tbl.appendChild(tbody);
           z2.appendChild(tbl);
-        } else if (empTier === 'E0') {
+        }
+
+        // E3 Kernel-Discharged Witnesses (Emerald)
+        const e3List = rd?.empirical?.e3_kernel_witnesses?.length ? rd.empirical.e3_kernel_witnesses : ek.e3_witnesses || [];
+        if (e3List.length) {
+          for (const w of e3List.slice(0, 5)) {
+            const card = document.createElement('div');
+            card.className = 'md-e3-card';
+            const vm = w.validation_module || w.validationModule || '';
+            const vt = w.validation_theorem || w.validationTheorem || '';
+            const td = w.theory_decl || w.theoryDecl || '';
+            const md = w.measurement_decl || w.measurementDecl || '';
+            const ck = w.citation_key || (w.doi ? `doi:${w.doi}` : '');
+            card.textContent = `✓ E3 KERNEL WITNESS: ${vm.split('.').slice(-1)[0]}.${vt.split('.').slice(-1)[0]} couples ${td.split('.').slice(-1)[0]} ↔ ${md.split('.').slice(-1)[0]} (${ck})`;
+            z2.appendChild(card);
+          }
+        }
+
+        if (!rd?.empirical?.benchmarks?.length && empTier === 'E0') {
           const e0Txt = document.createElement('div');
           e0Txt.className = 'md-prose-sub';
           e0Txt.textContent = 'E0 (honored default) — Pure mathematical / metatheoretic / logical module. No physical observable or laboratory benchmark claimed.';
@@ -1186,6 +1235,7 @@ export function createDossierUi(ctx) {
           sSub.className = 'md-prose-sub';
           sSub.textContent = `${rd.summary?.formal_envelope || ''} ${rd.summary?.proof_engine || ''}`.trim();
           z3.append(sBox, sSub);
+          appendTours(z3, m.path);
 
           // Pedagogy & "Paper-vs-Kernel Trap" Callout + Clickable #glossary/<term> Pills (Dossier v3)
           if (rd.pedagogy) {
@@ -1209,6 +1259,12 @@ export function createDossierUi(ctx) {
               ppEl.className = 'md-prose';
               ppEl.textContent = ped.physical_picture;
               pedCard.appendChild(ppEl);
+            }
+            if (ped.try_it) {
+              const tiEl = document.createElement('div');
+              tiEl.className = 'md-prose-sub';
+              tiEl.textContent = `TRY IT · ${ped.try_it}`;
+              pedCard.appendChild(tiEl);
             }
             if (ped.paper_vs_kernel_trap) {
               const trEl = document.createElement('div');
@@ -1335,9 +1391,39 @@ export function createDossierUi(ctx) {
               row.append(yr, txt);
               tl.appendChild(row);
             };
+            const addNote = (label, text) => {
+              if (!text) return;
+              const row = document.createElement('div');
+              row.className = 'md-tl-item';
+              row.dataset.tipKey = 'dossier.lineage';
+              const yr = document.createElement('span');
+              yr.className = 'md-tl-yr';
+              yr.textContent = label;
+              row.append(yr, document.createTextNode(text));
+              tl.appendChild(row);
+            };
+            addNote('HISTORY', rd.history);
+            addNote('OUTSIDE REVIEW', rd.outside_review);
             addTl('ORIGIN', lin.origin);
             addTl('FORMALIZED', lin.direct_formalized_source);
             for (const mr of lin.modern_refinements || []) addTl('REFINEMENT', mr);
+            for (const rf of rd.further_reading || []) {
+              const row = document.createElement('div');
+              row.className = 'md-tl-item';
+              row.dataset.tipKey = 'dossier.lineage';
+              const yr = document.createElement('span');
+              yr.className = 'md-tl-yr';
+              yr.textContent = 'READ';
+              const a = document.createElement('a');
+              a.className = 'st-link';
+              const [scheme, ...rest] = String(rf.id).split(':');
+              a.href = `${scheme === 'arxiv' ? 'https://arxiv.org/abs/' : 'https://doi.org/'}${encodeURI(rest.join(':'))}`;
+              a.target = '_blank';
+              a.rel = 'noopener';
+              a.textContent = `${rf.citation} ↗`;
+              row.append(yr, a);
+              tl.appendChild(row);
+            }
             z3.appendChild(tl);
           }
 
@@ -1352,7 +1438,15 @@ export function createDossierUi(ctx) {
             nc.textContent = `NOVELTY: ${String(epPar.novelty_class || '').replace(/_/g, ' ').toUpperCase()}`;
             novChip.appendChild(nc);
             z3.appendChild(novChip);
-
+            const nck = rd.novelty_checked;
+            const nEl = document.createElement('div');
+            nEl.className = 'md-prose-sub';
+            nEl.textContent = nck
+              ? `Checked ${nck.date} against ${nck.searched}: ${nck.found}`
+              : 'No dated search is recorded for this novelty class.';
+            z3.appendChild(nEl);
+          }
+          if (epPar?.mathlib4) {
             const ptbl = document.createElement('table');
             ptbl.className = 'md-tbl';
             const pth = document.createElement('thead');
