@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "The threshold of random 3-SAT is a computable number: one program prints it to any accuracy.",
     "formal_envelope": "Gives a program that returns a rational number within 2^(-r) of the threshold, and proves that this number is the threshold.",
-    "proof_engine": "Directly forwards the upstream TauCeti MainStatement certificate."
+    "proof_engine": "Applies the vendored proof directly."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",

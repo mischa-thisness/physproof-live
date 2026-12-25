@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Every recursively enumerable set of numbers is described by a polynomial equation that has at most one solution for each input.",
     "formal_envelope": "Whole-scope pure-kernel wrapper (assert_pure_kernel) proving OAI.SingleFold.MainStatement and compiling any REPred.",
-    "proof_engine": "Projects upstream TauCeti single-fold Diophantine compiler theorems."
+    "proof_engine": "Applies the vendored compiler from recursively enumerable sets to equations."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -48,7 +48,7 @@
       "physlib_physlean": "No Diophantine or computability formalizations.",
       "coq_rocq": "Larchey-Wendling and Forster formalized DPRM.",
       "isabelle_afp": "AFP DPRM_Theorem formalizes classical existential.",
-      "other_lean": "Bridges TauCeti's single-fold compiler directly."
+      "other_lean": "The proof is vendored from OpenAI's openai/math repository."
     }
   },
   "empirical": {

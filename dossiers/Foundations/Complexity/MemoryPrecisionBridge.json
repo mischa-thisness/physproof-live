@@ -109,7 +109,7 @@
     "headline_decl": "PhysProof.Foundations.Complexity.MemoryPrecision.memory_precision_cube_sample_lower_bound",
     "informal_claim": "A learner with at most d^2 bits of memory needs at least c d log(1/eps) random linear equations to find d unknowns to precision eps.",
     "key_tactic_idioms": [
-      "Upstream TauCeti existen",
+      "vendored existence proof",
       "Universe-polymorphic Mea",
       "Pure-kernel axiom gate v"
     ],

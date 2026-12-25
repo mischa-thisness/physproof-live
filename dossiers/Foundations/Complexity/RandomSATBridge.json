@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Random k-SAT has a sharp threshold for every k >= 3: below one density of rules almost every puzzle is solvable, above it almost none.",
     "formal_envelope": "Pure-kernel wrapper (assert_pure_kernel, scope=clauses).",
-    "proof_engine": "Projects upstream TauCeti threshold-existence."
+    "proof_engine": "Applies the vendored proofs of the threshold and of the variance bounds."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
