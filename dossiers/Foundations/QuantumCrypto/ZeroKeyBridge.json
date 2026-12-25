@@ -25,28 +25,41 @@
   },
   "literature": {
     "bib_keys": [
-      "Deng2026FVQKD",
+      "Blakaj2026",
+      "DasBaumlHorodecki2026",
+      "HorodeckiHorodeckiHorodeckiOppenheim2005",
       "OpenAIMath2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Deng2026FVQKD",
-        "ref": "Formal quantum secret-key security semantics",
-        "role": "Background: formal definitions of secret-key security."
+        "bib_key": "HorodeckiHorodeckiHorodeckiOppenheim2005",
+        "ref": "Phys. Rev. Lett. 94, 160502 (2005), abstract",
+        "role": "Showed that some bound entangled states give a secret key. Whether every entangled state does was then listed as an open problem (Krueger and Werner, arXiv:quant-ph/0504166, Problem 24)."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
         "ref": "OAI.ZeroKey.Explicit.MainClaim",
-        "role": "Upstream Lean 4 construction of an explicit entangled state with zero distillable."
+        "role": "Upstream Lean 4 construction of an explicit entangled state with zero distillable key. The related manuscript is OpenAI, \"Entanglement with zero distillable secret key in local dimension ten\" (September 27, 2026)."
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "DasBaumlHorodecki2026",
+          "ref": "arXiv:2612.02372, Theorem 1",
+          "role": "Proves that two PPT channels in a row never carry any secret key, in every finite dimension."
+        },
+        {
+          "bib_key": "Blakaj2026",
+          "ref": "arXiv:2611.37775",
+          "role": "Finds zero-key entangled states whose partial transpose is not positive."
+        }
+      ]
     },
     "hypothesis_delta": "Matches upstream OAI.ZeroKey.Explicit.MainClaim.{u} verbatim and unpacks all five explicit clauses on rhoFin: Density.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Uses Mathlib4 linear algebra foundations via upstream OAI.ZeroKey.",
       "physlib_physlean": "Not covered in PhysLean/HepLean.",
-      "coq_rocq": "Rocq FVQKD formalizes positive QKD key rates.",
+      "coq_rocq": "Rocq FVQKD proves composable finite-key security of the BB84 protocol. It does not treat states that yield no key.",
       "isabelle_afp": "No bound-entangled secret-key distillation theory in Isabelle/AFP.",
       "other_lean": "Re-exports the vendored openai/math OAI.ZeroKey explicit zero-distillable-secret-key formalization."
     }
@@ -59,7 +72,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Exact finite-dimensional bipartite density matrix rhoFin under asymptotic local quantum operations.",
+      "validity_envelope": "Exact finite-dimensional bipartite density matrix rhoFin, with local quantum operations on any number of copies and public messages in both directions.",
       "where_idealization_breaks": [
         "Experimental preparation errors can perturb a boundary PPT/bound-entangled state."
       ],
@@ -76,7 +89,7 @@
   },
   "pedagogy": {
     "physical_picture": "Entanglement was thought to be the raw material of secret keys. This is a state that is truly entangled and yet yields no secret at all, however many copies you have and however clever your protocol.",
-    "paper_vs_kernel_trap": "In 2005 some bound entangled states were shown to give a secret key although no pure entanglement can be distilled from them. `rhoFin` is worse: it gives neither. The meaning of zero key rests on the vendored definition `distillableSecretKey`, which fixes what a protocol may do.",
+    "paper_vs_kernel_trap": "In 2005 some bound entangled states were shown to give a secret key although no pure entanglement can be distilled from them. `rhoFin` is worse: it gives neither. It is not the state of OpenAI's paper, whose local dimension is 10; the local dimension of `rhoFin` is finite but far too large to write out. The meaning of zero key rests on the vendored definition `distillableSecretKey`, which fixes what a protocol may do.",
     "key_equation_ascii": "Density(rhoFin) /\\ ~Separable(rhoFin) /\\ distillableSecretKey(rhoFin) = 0",
     "glossary_anchors": [
       "assert-pure-kernel",

@@ -34,7 +34,7 @@
     "lineage": {
       "origin": {
         "bib_key": "Humphreys1972",
-        "ref": "Chapter 3",
+        "ref": "Chapter V, Section 19",
         "role": "Background: which orthogonal Lie algebras are simple."
       },
       "direct_formalized_source": {
@@ -62,7 +62,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Holds for all dimensions n >= 3 with n.",
+      "validity_envelope": "Holds for all dimensions n >= 3 with n != 4.",
       "where_idealization_breaks": [
         "Says nothing about whether nature uses Spin(10)."
       ],

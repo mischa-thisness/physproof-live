@@ -25,21 +25,28 @@
   },
   "literature": {
     "bib_keys": [
+      "Penrose1968",
       "DafermosLuk2017",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "DafermosLuk2017",
-        "ref": "Introduction",
-        "role": "Background: explains the squeezing at the inner horizon."
+        "bib_key": "Penrose1968",
+        "ref": "p. 222, as cited by Dafermos and Luk 2017, Sec. 1.2.3",
+        "role": "First observed the unlimited squeezing of light at the inner horizon."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
         "ref": "KerrCauchyHorizon",
         "role": "Our own proof."
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "DafermosLuk2017",
+          "ref": "Sec. 1.2.3",
+          "role": "Explains the squeezing at the inner horizon and studies what survives of the interior."
+        }
+      ]
     },
     "hypothesis_delta": "Starts from the known formulas for the horizons, not from Einstein's equations.",
     "ecosystem_parity": {
@@ -61,7 +68,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Kerr black holes in empty space, spinning below the maximum.",
       "where_idealization_breaks": [
-        "In an expanding universe the outside light fades exponentially too, and the race is open."
+        "In an expanding universe the outside light fades exponentially too. For spinning holes the squeezing still wins in studies of small disturbances; for charged holes near the maximum the fading can win."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -89,7 +96,7 @@
     {
       "hypothesis_label": "Strict sub-extremal Kerr spin bound",
       "formal_binder": "(hsub : |a| < M)",
-      "what_breaks_if_dropped": "At maximal spin the horizons merge and the squeezing stops.",
+      "what_breaks_if_dropped": "At maximal spin the horizons merge and the exponential squeezing stops.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Physics.Gravity.KerrCauchyHorizon.extremal_kerr_cauchy_collapse",
       "witness_module": "PhysProof.Physics.Gravity.KerrCauchyHorizon"
@@ -118,7 +125,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Treat black holes in an expanding universe.",
-  "history": "Roy Kerr found the spinning solution in 1963. Penrose pointed out the trouble at the inner horizon in 1968, and Poisson and Israel described it in 1990. Dafermos and Luk proved in 2017 how much of the interior survives.",
+  "history": "Roy Kerr found the spinning solution in 1963. Penrose pointed out the trouble at the inner horizon in 1968, and Poisson and Israel described it in 1990. Dafermos and Luk proved in 2017 that spacetime continues without a break across part of the inner horizon, if the hole settles down to a Kerr hole as expected.",
   "further_reading": [
     {
       "citation": "Kerr 1963, Gravitational field of a spinning mass as an example of algebraically special metrics",

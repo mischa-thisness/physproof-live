@@ -25,13 +25,14 @@
   },
   "literature": {
     "bib_keys": [
+      "Hasse1936",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "PhysProof2026",
-        "ref": "HasseWeilSpectralBridge",
-        "role": "Our own check."
+        "bib_key": "Hasse1936",
+        "ref": "J. reine angew. Math. 175, 193-208 (1936)",
+        "role": "Proves the limit for every such curve."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
@@ -111,7 +112,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Prove Hasse's limit for one whole family of curves.",
-  "history": "Emil Artin guessed the limit in his thesis of 1921, and Helmut Hasse proved it for these curves in the 1930s.",
+  "history": "In his thesis, finished in 1921, Emil Artin put forward a Riemann hypothesis for a family of curves and checked it in about 40 cases. For the curves on this page it amounts to this limit, which Helmut Hasse proved in the 1930s.",
   "further_reading": [
     {
       "citation": "Hasse 1936, Zur Theorie der abstrakten elliptischen Funktionenkorper III",

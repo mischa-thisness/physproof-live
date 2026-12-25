@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Going round a small square in a constant field gives 1 minus the side squared times the commutator of the field, with an error of the order of the side cubed.",
-    "formal_envelope": "Holds in any normed algebra, with an explicit constant for the error.",
+    "formal_envelope": "Holds in any complete real normed algebra with a continuous star operation, with an explicit constant for the error.",
     "proof_engine": "Bounds the tails of four exponential series."
   },
   "epistemic_audit": {
@@ -121,7 +121,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Treat fields that vary in space.",
-  "history": "Curvature as holonomy around small loops goes back to Cartan and Ambrose. Wilson put it on a lattice in 1974.",
+  "history": "Curvature as holonomy around small loops goes back to Cartan. Ambrose and Singer proved the general theorem linking the two in 1953. Wilson put small loops on a lattice in 1974.",
   "further_reading": [
     {
       "citation": "Wilson 1974, Confinement of quarks",

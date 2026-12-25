@@ -25,23 +25,23 @@
   },
   "literature": {
     "bib_keys": [
-      "Arnold1989",
+      "CardonaMirandaPeraltaSalasPresas2021",
       "OpenAIMath2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Arnold1989",
-        "ref": "General reference",
-        "role": "Background on flows and mechanics."
+        "bib_key": "CardonaMirandaPeraltaSalasPresas2021",
+        "ref": "Theorem 7.1",
+        "role": "Builds the first steady three-dimensional flow, without viscosity, that can run any program. Moore had asked in the early 1990s whether fluids can compute."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
-        "ref": "OAI.BalancedTransport",
+        "ref": "OAI.BalancedTransport; manuscript \"Incompressible Box Transport and Finite Computation\" (27 September 2026)",
         "role": "Vendored Lean 4 proof of the machine-simulating flow."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Manufactures compactly supported forcing f = f0 + nu*f1 from inertialCoefficient U.",
+    "hypothesis_delta": "Builds the compactly supported force f = f0 + nu*f1 from U: f0 is the acceleration of the flow, f1 is minus its Laplacian.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Mathlib4 formalizes Turing machines and vector calculus.",
@@ -59,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Idealized noise-free continuum 3D incompressible Navier-Stokes PDE with infinitely precise external.",
+      "validity_envelope": "Idealized noise-free continuum 3D incompressible Navier-Stokes PDE with an infinitely precise external force.",
       "where_idealization_breaks": [
-        "Thermal molecular fluctuations (fluctuating hydrodynamics) wash out arbitrarily fine Cantor-like."
+        "Thermal molecular fluctuations (fluctuating hydrodynamics) wash out arbitrarily fine structure."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -125,7 +125,7 @@
     ]
   },
   "open_next_step": "Bridge FiniteMachine inside the upstream Navier-Stokes universality package directly to Mathlib.",
-  "history": "Cardona, Miranda, Peralta-Salas and Presas built Turing-complete flows without viscosity in 2021. Tao had suggested fluid computers as a route to blow-up.",
+  "history": "Cardona, Miranda, Peralta-Salas and Presas built a Turing-complete flow without viscosity on a curved 3-sphere in 2021. Dyhr, González-Prieto, Miranda and Peralta-Salas built viscous ones on some curved spaces in 2025, with no outside push. Tao had suggested fluid computers as a route to blow-up.",
   "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
   "further_reading": [
     {

@@ -25,14 +25,15 @@
   },
   "literature": {
     "bib_keys": [
+      "Schrodinger1935",
       "NielsenChuang2010",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "NielsenChuang2010",
-        "ref": "Section 2.2",
-        "role": "Textbook account of states and products."
+        "bib_key": "Schrodinger1935",
+        "ref": "Proc. Camb. Phil. Soc. 31, 555 (1935)",
+        "role": "Named entanglement: a joint state of two systems that have no separate states."
       },
       "direct_formalized_source": {
         "bib_key": "NielsenChuang2010",

@@ -30,7 +30,8 @@
       "Landauer1961",
       "Bennett1973",
       "Wheeler1990",
-      "CODATA2022"
+      "CODATA2022",
+      "Lloyd2002"
     ],
     "lineage": {
       "origin": {
@@ -40,7 +41,7 @@
       },
       "direct_formalized_source": {
         "bib_key": "Landauer1961",
-        "ref": "Our own synthesis",
+        "ref": "Sec. 4",
         "role": "Gives erasure its price in heat."
       },
       "modern_refinements": []
@@ -79,7 +80,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A computer that never forgets need not make heat, but it runs out of room. One that reuses its memory must pay for every one it turns into a zero. A neat bookkeeping law ties flips and erasures together.",
+    "physical_picture": "A computer that never forgets need not make heat, but it runs out of room. One that overwrites its memory, with no way back, must pay; in this model it pays for every one it turns into a zero. A neat bookkeeping law ties flips and erasures together.",
     "paper_vs_kernel_trap": "Turning a 0 into a 1 counts as free here, and only 1 to 0 counts as an erasure. That is a convention of `bitEraseNat`, not a law of physics. A reversible step pays nothing, whatever it flips.",
     "key_equation_ascii": "flips + (ones before) = 2 * erasures + (ones after)",
     "glossary_anchors": [
@@ -118,7 +119,7 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend the look-up bound to two or more probes.",
+  "open_next_step": "Extend the look-up bound here to two or more probes. Yingchareonthawornchai and Zuzic proved a bound of this kind for dictionaries in 2026 (arXiv:2612.15100).",
   "history": "Landauer gave erasure its price in 1961, and Bennett showed in 1973 how to compute without erasing, at the cost of memory.",
   "further_reading": [
     {

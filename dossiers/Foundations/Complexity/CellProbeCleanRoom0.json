@@ -31,18 +31,19 @@
   },
   "literature": {
     "bib_keys": [
+      "YingchareonthawornchaiZuzic2026",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "PhysProof2026",
-        "ref": "CellProbeCleanRoom0",
-        "role": "Our own proof."
+        "bib_key": "YingchareonthawornchaiZuzic2026",
+        "ref": "arXiv:2612.15100, Lemma 2.1",
+        "role": "Shows that every lookup can be replaced by a read-only one with no more probes. The cell-probe model is Yao's, from 1981."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
         "ref": "CellProbeCleanRoom0",
-        "role": "Our own proof."
+        "role": "Our own Lean proof, written after arXiv:2612.15100 but without using that paper's Lean code."
       },
       "modern_refinements": []
     },
@@ -53,7 +54,7 @@
       "physlib_physlean": "No PhysLean formalization of this cell-probe model is recorded here.",
       "coq_rocq": "No Rocq/Coq formalization of this cell-probe model is recorded here.",
       "isabelle_afp": "No Isabelle/AFP formalization of this cell-probe model is recorded here.",
-      "other_lean": "No other Lean formalization of this cell-probe model is recorded here."
+      "other_lean": "arXiv:2612.15100 comes with a Lean 4 proof of much stronger cell-probe bounds, using the cell-probe definitions of cslib-frontier. It uses the standard axioms; the version here uses none."
     }
   },
   "empirical": {
@@ -80,7 +81,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "How many times must you look into memory to answer a question? In the cell-probe model only the looks count, and all thinking is free. The first step proved here: any routine that also writes can be turned into one that only reads, with no more looks.",
+    "physical_picture": "How many times must you look into memory to answer a question? In the cell-probe model only reading and writing cells cost anything, and all thinking is free. Here only the reads are counted. The first step proved: any routine that also writes can be turned into one that only reads and gives the same answer, with no more looks.",
     "paper_vs_kernel_trap": "`compileReadOnly0` keeps a list of what was read or written before. So a cell that was seen once is never probed twice.",
     "key_equation_ascii": "S cells < U items  =>  two items share a cell   (one look)",
     "glossary_anchors": [

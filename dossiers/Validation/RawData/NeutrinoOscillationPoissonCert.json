@@ -25,6 +25,8 @@
   },
   "literature": {
     "bib_keys": [
+      "KamLAND2005",
+      "KamLAND2003",
       "PhysProof2026",
       "KamLAND2008",
       "DayaBay2012",
@@ -32,16 +34,22 @@
     ],
     "lineage": {
       "origin": {
-        "bib_key": "KamLAND2005",
-        "ref": "Phys. Rev. Lett. 94, 081801",
+        "bib_key": "KamLAND2003",
+        "ref": "Phys. Rev. Lett. 90, 021802",
         "role": "Reactor neutrinos that go missing."
       },
       "direct_formalized_source": {
         "bib_key": "KamLAND2008",
         "ref": "Phys. Rev. Lett. 100, 221803",
-        "role": "The published counts of KamLAND."
+        "role": "The KamLAND counts."
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "KamLAND2005",
+          "ref": "Phys. Rev. Lett. 94, 081801 (2005)",
+          "role": "The distorted spectrum."
+        }
+      ]
     },
     "hypothesis_delta": "Bounds the chance of the T2K excess exactly.",
     "ecosystem_parity": {
@@ -69,10 +77,10 @@
         "measured_value": "1609 events",
         "error_budget": {
           "stat_1sigma": "40",
-          "sys_1sigma": "combined",
+          "sys_1sigma": "89 on the expected 2179",
           "theory_or_model_err": "none"
         },
-        "agreement_sigma": "2179 expected without mixing, so about a quarter is missing",
+        "agreement_sigma": "2179 expected without mixing; about 276 of the 1609 are background",
         "falsifies_rivals": [
           "Neutrinos that never change kind"
         ],
@@ -107,10 +115,10 @@
         "measured_value": "28 events",
         "error_budget": {
           "stat_1sigma": "5.3",
-          "sys_1sigma": "combined",
+          "sys_1sigma": "0.55 on the expected 4.92",
           "theory_or_model_err": "none"
         },
-        "agreement_sigma": "4.92 expected without mixing",
+        "agreement_sigma": "4.92 +/- 0.55 expected if the mixing angle theta_13 were zero",
         "falsifies_rivals": [
           "Neutrinos that never change kind"
         ],
@@ -135,13 +143,13 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Reactors make a known number of neutrinos. In Japan 1,609 were counted where 2,179 were due. They had not vanished, they had changed kind on the way. This neutrino oscillation means that neutrinos have mass.",
+    "physical_picture": "Reactors make a known number of neutrinos. In Japan 2,179 events were due. Only 1,609 were counted, and about 276 of those were background. The missing neutrinos had not vanished, they had changed kind on the way. This neutrino oscillation means that neutrinos have mass.",
     "paper_vs_kernel_trap": "The certificate refutes one hypothesis, no mixing at all. It does not measure the mixing angles or the masses. For T2K it takes 6 and 7 background events, more than the published 4.92 +/- 0.55, so the conclusion is on the safe side.",
-    "key_equation_ascii": "KamLAND 1609 / 2179 = 0.74;  Daya Bay 0.940 +/- 0.011 +/- 0.004;  T2K 28 seen, 4.9 expected",
+    "key_equation_ascii": "KamLAND (1609 - 276 background) / 2179 = 0.61;  Daya Bay 0.940 +/- 0.011 +/- 0.004;  T2K 28 seen, 4.9 expected",
     "glossary_anchors": [
       "assert-pure-kernel"
     ],
-    "try_it": "Draw three bars of seen against expected: 0.74, 0.94 and 28 / 4.9 = 5.7. The first two fall short because neutrinos changed kind. The last one is high because it counts the new kind."
+    "try_it": "Draw bars of seen against expected: 0.61 (KamLAND), 0.94 and 28 / 4.9 = 5.7. The first two fall short because neutrinos changed kind. The last counts the new kind."
   },
   "counterfactuals": [
     {
@@ -187,12 +195,8 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Fit the mixing angle and the mass difference from the same counts.",
-  "history": "KamLAND reported in 2005 and 2008, Daya Bay in 2012 and T2K in 2014. The 2015 Nobel Prize honoured the earlier discovery at Super-Kamiokande and SNO.",
+  "history": "KamLAND reported in 2003, 2005 and 2008, Daya Bay in 2012 and T2K in 2014. The 2015 Nobel Prize honoured the earlier discovery at Super-Kamiokande and SNO.",
   "further_reading": [
-    {
-      "citation": "KamLAND Collaboration 2008, Precision measurement of neutrino oscillation parameters with KamLAND",
-      "id": "doi:10.1103/PhysRevLett.100.221803"
-    },
     {
       "citation": "Daya Bay Collaboration 2012, Observation of electron-antineutrino disappearance at Daya Bay",
       "id": "doi:10.1103/PhysRevLett.108.171803"

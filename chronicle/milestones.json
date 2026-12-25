@@ -25,6 +25,173 @@
   },
   "milestones": [
     {
+      "id": "pillar-pages-checked-against-their-papers",
+      "short_label": "Pages checked against papers",
+      "date_utc": "2026-12-25T18:20:09Z",
+      "title": "189 pillar pages checked against the papers they cite",
+      "summary": "The 189 pillar pages of version 0.19.51 were compared with the papers that they cite, and each proposed fix was read a second time. 791 of the 884 fixes are in this version: 48 wrong statements, and many pages that left out who first had an idea. 90 pages now name a different paper as the origin. The bibliography has 107 new entries. The other fixes touch the Lean source and follow with its next build. 122 statements could not be settled, mostly because a paper could not be opened, and they stay as they are. No theorem and no evidence grade changed.",
+      "commits": {
+        "physproof": "6b10fb6fec7fcee494bc9c4bbb81952f672b7fdd",
+        "physproof_system": "1440442",
+        "physproof_live": "5466a669"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.56",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "No Lean file changed, so nothing was built again.",
+        "escape_hatches": 0,
+        "print_axioms": "Unchanged: 61 project axioms."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 34,
+        "e3_witnesses": 679,
+        "whole_headlines": 141,
+        "deep_dossiers": 1900,
+        "live_axioms": 61,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 143
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "FACT-CHECK-01",
+          "title": "Textbooks named as the origin",
+          "module": "PhysProof.Physics.Quantum.Contextuality.PeresMerminMagicSquare",
+          "severity": "medium",
+          "caught_before_merge": false,
+          "rejected_shortcut": "Naming a general textbook, or a paper on a neighbouring subject, as the origin of a result.",
+          "kernel_fix": "The origin is now the paper that first had the result, for example Mermin (1990) here. Every new DOI and arXiv number was looked up."
+        },
+        {
+          "id": "FACT-CHECK-02",
+          "title": "A coupling the wrong way round",
+          "module": "PhysProof.Physics.QFT.Constructive.HaarPointExpectation",
+          "severity": "high",
+          "caught_before_merge": false,
+          "rejected_shortcut": "Calling beta = 0 in lattice gauge theory the case with the coupling switched off.",
+          "kernel_fix": "The page now says that beta = 0 is infinitely strong coupling. The theorem was right and did not change."
+        }
+      ]
+    },
+    {
+      "id": "free-scalar-field-meets-reconstruction-hypotheses",
+      "short_label": "Free field meets the axiom",
+      "date_utc": "2026-12-25T18:08:46Z",
+      "title": "The free scalar field meets every hypothesis of the reconstruction axiom",
+      "summary": "The reconstruction axiom assumes the Osterwalder–Schrader theorem: correlation functions with certain properties give a quantum field theory with a mass gap. Until now the library had no example with all these properties. Lean now proves them for the free scalar field of any mass m > 0 in four dimensions: the axioms with linear growth, correlations that die off at least as fast as exp(-mt), and a two-point function that isn't zero. This shows that the hypotheses can be met, not that the axiom's conclusion is true. It doesn't cover several fields, nonzero spin or fields that are odd under time reflection.",
+      "commits": {
+        "physproof": "4a3fec740c68cba1233ca76862462f40e760e5e6",
+        "physproof_system": "1440442",
+        "physproof_live": "27c9349c"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.55",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "An independent review read the statements and found no gap in what they claim; its wording corrections are in. The full build on stock Lean v4.37.0 covers 70,794 audited and 59,516 generated declarations, with no errors.",
+        "escape_hatches": 0,
+        "print_axioms": "The free field theorems use Lean's three standard axioms and no others. The library still has 61 project axioms."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 34,
+        "e3_witnesses": 679,
+        "whole_headlines": 141,
+        "deep_dossiers": 1900,
+        "live_axioms": 61,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 143
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 1,
+        "deep_dossiers": 9,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Analysis.GreenFunction.MassiveGreen",
+          "PhysProof.Combinatorics.WickAmplitude",
+          "PhysProof.Combinatorics.WickPairing",
+          "PhysProof.Physics.QFT.FreeField.FreeSchwingerConfigurations",
+          "PhysProof.Physics.QFT.FreeField.FreeSchwingerFlatness",
+          "PhysProof.Physics.QFT.FreeField.FreeSchwingerHierarchy",
+          "PhysProof.Physics.QFT.FreeField.FreeSchwingerOSAxioms",
+          "PhysProof.Physics.QFT.FreeField.FreeSchwingerReflection",
+          "PhysProof.Physics.QFT.FreeField.FreeSchwingerSplitting"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.TagRegistry",
+          "PhysProof.Validation.RootGates"
+        ]
+      },
+      "pp_tags": [
+        "PP-0342",
+        "PP-0346",
+        "PP-0347"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "FREE-FIELD-AUDIT-01",
+          "title": "A decay rate that sounded sharper than the proof",
+          "module": "PhysProof.Physics.QFT.FreeField.FreeSchwingerOSAxioms",
+          "severity": "low",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Calling the mass m an upper bound for the decay rate, although Lean proves only that the correlations decay at least that fast.",
+          "kernel_fix": "The scope entry and the page now say that no result about faster rates is proved."
+        }
+      ]
+    },
+    {
       "id": "yang-mills-and-reconstruction-axioms-restated",
       "short_label": "Two axioms restated",
       "date_utc": "2026-12-25T16:20:00Z",

@@ -149,11 +149,16 @@ import json, metadata_v2 as mv2
 doc = json.load(open("dossiers/Physics/Quantum/MerminGHZ.json", encoding="utf-8"))
 wire = mv2.wire_compact_dossier(doc)
 back = mv2.hydrate_wire_dossier(wire, doc["module"])
+later = json.load(open("dossiers/Physics/Quantum/PBRTheorem.json", encoding="utf-8"))
+later["coverage_tier"] = "standard"
+later_back = mv2.hydrate_wire_dossier(mv2.wire_compact_dossier(later), later["module"])
 print(json.dumps({
     "tier": doc["coverage_tier"],
     "full": doc["empirical"]["benchmarks"], "back": back["empirical"]["benchmarks"],
     "source": doc["literature"]["lineage"]["direct_formalized_source"],
     "back_source": back["literature"]["lineage"]["direct_formalized_source"],
+    "later": later["literature"]["lineage"]["modern_refinements"],
+    "back_later": later_back["literature"]["lineage"]["modern_refinements"],
 }))
 `);
   assert.equal(out.tier, 'standard');
@@ -166,4 +171,6 @@ print(json.dumps({
     assert.equal(out.back[i].error_budget.stat_1sigma, b.error_budget.stat_1sigma);
   }
   assert.deepEqual(out.back_source, out.source);
+  assert.ok(out.later.length > 0);
+  assert.deepEqual(out.back_later, out.later);
 });

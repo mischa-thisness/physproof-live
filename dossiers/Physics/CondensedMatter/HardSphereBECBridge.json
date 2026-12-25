@@ -25,20 +25,19 @@
   },
   "literature": {
     "bib_keys": [
-      "GlimmJaffe1987",
+      "PenroseOnsager1956",
       "OpenAIMath2026",
-      "Adhikari2025",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "GlimmJaffe1987",
-        "ref": "General reference",
-        "role": "Background on infinite-volume limits."
+        "bib_key": "PenroseOnsager1956",
+        "ref": "Definition of condensation for interacting particles",
+        "role": "Defines condensation as a fixed share of particles in one state, and estimates that share with hard spheres."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
-        "ref": "OAI.HardSphere ground-state condensation",
+        "ref": "OAI.HardSphere; formalizes \"Ground-state condensation in the dilute hard-sphere gas\" (OpenAI, 24 September 2026)",
         "role": "Vendored Lean 4 formalization of 3D dilute hard-sphere periodic-torus ground-state BEC"
       },
       "modern_refinements": []
@@ -129,8 +128,8 @@
     "os_rom": null,
     "featured_decls": []
   },
-  "open_next_step": "Prove in Lean that a ground state exists in every box, which would make the result unconditional.",
-  "history": "Bose and Einstein predicted condensation in 1924 and 1925. Lieb and Seiringer proved it in 2002 for trapped gases in a limit where the interaction gets weaker as the gas grows.",
+  "open_next_step": "Prove in Lean that a ground state exists in every box that can hold the spheres, which would make the result unconditional for such boxes.",
+  "history": "In 1924 Bose found a new way to count light quanta. Einstein applied it to atoms and predicted condensation in 1925. Dyson, Lieb and Simon proved it in 1978 for hard-core bosons that half fill a lattice. Lieb and Seiringer proved it in 2002 for trapped gases in a limit where the interaction gets weaker as the gas grows.",
   "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
   "further_reading": [
     {

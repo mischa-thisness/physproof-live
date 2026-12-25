@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "For electrons in the lowest Landau level with the Laughlin interaction, no energy level lies between 0 and any gamma below gammaStar, once the flux is large.",
+    "plain_thesis": "For electrons on a sphere in the lowest Landau level, with Haldane's short-range interaction that makes Laughlin's state exact, no energy level lies between 0 and any gamma below gammaStar, once the flux is large.",
     "formal_envelope": "Covers every 0 < gamma < OAI.LaughlinFock.gammaStar with a gamma-dependent integer flux threshold Q_gamma >= 1.",
     "proof_engine": "Direct pure-kernel projection of the vendored OAI.LaughlinFock spectral inequality verified via AssertPureKernel."
   },
@@ -25,21 +25,20 @@
   },
   "literature": {
     "bib_keys": [
-      "GlimmJaffe1987",
+      "Haldane1983",
       "OpenAIMath2026",
-      "Hastings2007",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "GlimmJaffe1987",
-        "ref": "General reference",
-        "role": "Background on operators on Fock space."
+        "bib_key": "Haldane1983",
+        "ref": "Phys. Rev. Lett. 51, 605 (1983)",
+        "role": "Puts the problem on a sphere, with a short-range interaction for which Laughlin's state is exact."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
         "ref": "OAI.LaughlinFock.FockInequality",
-        "role": "Vendored Lean 4 proof of the large-flux Haldane-pseudopotential Fock-space quadratic gap inequality"
+        "role": "Lean 4 proof of the main inequality in the OpenAI preprint \"A Fock-space inequality and the Laughlin spectral gap\" (24 September 2026)"
       },
       "modern_refinements": []
     },
@@ -61,7 +60,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Lowest-Landau-level projected bosonic/fermionic Fock spaces governed by truncated short-range Haldane two-body pseudopotential parent Hamiltonians.",
+      "validity_envelope": "Fermions in the lowest Landau level on a sphere with large flux, with only the first Haldane pseudopotential V1.",
       "where_idealization_breaks": [
         "Experimental 2D electron gases in GaAs or graphene interact via unscreened 1/r Coulomb."
       ],
@@ -77,7 +76,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Squeeze electrons into a plane in a strong magnetic field and they form a Laughlin liquid whose ripples carry a third of an electron's charge. Laughlin guessed its wave function. What protects it is an energy gap, and that gap is what is proved here.",
+    "physical_picture": "Squeeze electrons into a plane in a strong magnetic field and they form a Laughlin liquid whose ripples carry a third of an electron's charge. Laughlin guessed its wave function. What protects it is an energy gap. Here the gap is proved for a simplified model: electrons on a large sphere that repel only when a pair is as close as the Pauli principle allows. Real electrons repel at every distance, and this proof does not cover them.",
     "paper_vs_kernel_trap": "The statement H^2 >= gamma H is an operator inequality. For a Hamiltonian with no negative energies it says exactly that nothing lives strictly between 0 and gamma. `gammaStar` is a rational number, 0.0461..., in the units of the vendored Hamiltonian, not a measured gap.",
     "key_equation_ascii": "0 < gamma < gammaStar => exists Q_gamma >= 1, forall Q >= Q_gamma, H_Q^2 >= gamma * H",
     "glossary_anchors": [
@@ -114,7 +113,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Physics.CondensedMatter.LaughlinFock.laughlin_fock_spectral_gap_inequality",
-    "informal_claim": "For electrons in the lowest Landau level with the Laughlin interaction, no energy level lies between 0 and any gamma below gammaStar, once the flux is large.",
+    "informal_claim": "For electrons on a sphere in the lowest Landau level, with Haldane's short-range interaction that makes Laughlin's state exact, no energy level lies between 0 and any gamma below gammaStar, once the flux is large.",
     "key_tactic_idioms": [
       "exact upstream Fock-ineq",
       "assert_pure_kernel axiom"
@@ -136,7 +135,7 @@
   },
   "open_next_step": "Prove explicit kernel non-triviality of both ker(H_Q) (Laughlin zero-mode subspace) and its orthogonal complement.",
   "history": "Tsui, Stormer and Gossard saw the effect in 1982, and Laughlin explained it in 1983. Laughlin, Stormer and Tsui shared the 1998 Nobel Prize.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of the Lean file is recorded in PhysProof, but Scheer and Khalaf proved a gap above 1/100 independently (arXiv:2610.18854), and Gao raised the constant to 0.219 (arXiv:2610.12700). Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
   "further_reading": [
     {
       "citation": "Laughlin 1983, Anomalous quantum Hall effect",

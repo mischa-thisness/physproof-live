@@ -113,7 +113,7 @@ export function createDossierUi(ctx) {
         lineage: {
           origin: { bib_key: String(orig[0] || bks[0]), ref: String(orig[1] || 'Sec. 1'), role: String(orig[2] || 'Foundational origin') },
           direct_formalized_source: { bib_key: String(src[0]), ref: String(src[1]), role: String(src[2]) },
-          modern_refinements: [],
+          modern_refinements: (Array.isArray(doc.literature[5]) ? doc.literature[5] : []).map((r) => ({ bib_key: String(r[0]), ref: String(r[1]), role: String(r[2]) })),
         },
         hypothesis_delta: String(doc.literature[2] || ''),
         ecosystem_parity: {

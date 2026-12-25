@@ -27,14 +27,14 @@
   },
   "literature": {
     "bib_keys": [
-      "BisognanoWichmann1975",
+      "JordanPauli1928",
       "ReedSimon1975"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "BisognanoWichmann1975",
-        "ref": "Section II",
-        "role": "Describes the free scalar field rigorously."
+        "bib_key": "JordanPauli1928",
+        "ref": "Z. Phys. 47, 151 (1928)",
+        "role": "Gives the first Lorentz-invariant commutators of a free field, for electromagnetism."
       },
       "direct_formalized_source": {
         "bib_key": "ReedSimon1975",
@@ -119,7 +119,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Construct the bounded operators exp(i Phi(f)).",
-  "history": "Jordan and Pauli worked out the commutator for free fields in 1928. Wightman's axioms came in the 1950s.",
+  "history": "Jordan and Pauli worked out the commutator of the free electromagnetic field in 1928. Wightman's axioms came in the 1950s.",
   "further_reading": [
     {
       "citation": "Jordan & Pauli 1928, Zur Quantenelektrodynamik ladungsfreier Felder",

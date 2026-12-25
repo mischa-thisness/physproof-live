@@ -39,8 +39,8 @@
     "lineage": {
       "origin": {
         "bib_key": "Will2014",
-        "ref": "Sec. 3",
-        "role": "Explains the two dials and the tests."
+        "ref": "Secs. 3.2 and 4",
+        "role": "Review of the two dials and the tests. It traces the dials to Eddington, Robertson, Schiff and Nordtvedt."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
@@ -188,14 +188,14 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless PPN parameters gamma)",
-    "codata_or_pdg_anchor": "CODATA 2022 G = 6.67430(15)e-11 m^3 kg^-1",
+    "si_dimensions": "1 (dimensionless PPN parameters gamma and beta)",
+    "codata_or_pdg_anchor": "CODATA 2022 G = 6.67430(15)e-11 m^3 kg^-1 s^-2",
     "characteristic_lab_scale": "Solar limb grazing Cassini link",
-    "breakdown_scale": "Isotropic horizon rho = G*M/(2*c^2) (~1.48)",
+    "breakdown_scale": "Isotropic horizon rho = G*M/(2*c^2) (~0.74 km for the Sun)",
     "falsification_protocol": {
-      "observable_inequality": "|gamma - 1| <= 4.6e-5 and |beta - 1|.",
+      "observable_inequality": "-2.5e-5 <= gamma - 1 <= 6.7e-5 (Cassini, two errors) and -1.2e-4 <= beta - 1 <= 3.7e-5 (planet orbits).",
       "apparatus_class": "Dual-frequency X/Ka-band spacecraft Shapiro",
-      "refuting_outcome": "Statistically significant solar-system",
+      "refuting_outcome": "A statistically significant deviation of gamma or beta from 1 in the solar system.",
       "executable_check_ref": "PhysProof.PPNSchwarzschildCassiniTie.schwarzschild_beta_mem_inpop"
     }
   },
@@ -212,7 +212,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Derive the solution from Einstein's equations.",
-  "history": "Eddington introduced such dials in 1922, after measuring the bending of starlight in 1919. Nordtvedt and Will turned them into today's standard test.",
+  "history": "Eddington introduced such dials in 1922, after measuring the bending of starlight in 1919. Nordtvedt and Will turned them into today's standard test. The first law for black holes is due to Bardeen, Carter and Hawking in 1973.",
   "further_reading": [
     {
       "citation": "Bertotti, Iess & Tortora 2003, A test of general relativity using radio links with the Cassini spacecraft",

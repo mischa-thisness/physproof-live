@@ -32,7 +32,7 @@
       "origin": {
         "bib_key": "Polchinski1988",
         "ref": "Nucl. Phys. B 303, 226 (1988)",
-        "role": "States the criterion."
+        "role": "Studies the criterion of Coleman and Jackiw (1971) in any dimension."
       },
       "direct_formalized_source": {
         "bib_key": "Polchinski1988",
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Assumes the special form of the trace; whether every quantum theory has it is open.",
+    "hypothesis_delta": "Assumes the special form of the trace. A few special theories are known not to have it; whether ordinary unitary theories always do is the hard question.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib supplies the general background, not Polchinski's criterion.",
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Zoom in on a coastline and it looks the same: that is scale symmetry. Conformal symmetry asks for more. You may zoom by different amounts at different points as long as angles survive. Physicists find that the first almost always brings the second, and the stress tensor shows when that happens.",
-    "paper_vs_kernel_trap": "It is an open question whether every sensible four-dimensional quantum theory with scale symmetry is conformal. `StressTensor4D` takes the needed property of the trace as given, so the theorem is the easy direction.",
+    "paper_vs_kernel_trap": "It was long an open question whether every sensible four-dimensional quantum theory with scale symmetry is conformal. A 2026 OpenAI preprint claims a proof for one class of unitary theories. `PolchinskiVirialJet` takes the needed property of the trace as given, so the theorem is the easy direction.",
     "key_equation_ascii": "d_mu (x_nu T^{mu nu}) = T^mu_mu",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -89,7 +89,7 @@
     {
       "hypothesis_label": "Directional differentiability and double-divergence exa",
       "formal_binder": "(hT : ∀ ν : Fin 4, HasDerivAt (fun s : ℝ => T (coordShi)))",
-      "what_breaks_if_dropped": "If the trace is not a double divergence, the improvement fails and only the zoom symmetry is left.",
+      "what_breaks_if_dropped": "If the trace is a divergence but not a double divergence, the improvement fails and only the zoom symmetry is left.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -107,7 +107,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Physics.QFT.ScaleToConformal4D.scale_to_conformal_4d_and_so42_lie_algebra",
-    "informal_claim": "The scale current's divergence is the trace of the stress tensor, a double-divergence trace can be improved away, and 15 matrices close the conformal algebra.",
+    "informal_claim": "The scale current's divergence is the trace of the stress tensor, and 15 matrices close the conformal algebra. A second theorem shows that a double-divergence trace can be improved away.",
     "key_tactic_idioms": [
       "coordinate-shift directi",
       "explicit 6D ambient pseu"
@@ -116,8 +116,8 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Treat the two-dimensional case, where the full implication is a theorem.",
-  "history": "Polchinski gave the criterion in 1988 and proved the implication in two dimensions, building on Zamolodchikov.",
+  "open_next_step": "Treat the two-dimensional case, where the full implication is a theorem for unitary theories with a discrete spectrum.",
+  "history": "Callan, Coleman and Jackiw improved the stress tensor in 1970, and Coleman and Jackiw gave the criterion in 1971. Polchinski studied it in any dimension in 1988 and proved the implication in two dimensions, building on Zamolodchikov.",
   "further_reading": [
     {
       "citation": "Riva & Cardy 2005, Scale and conformal invariance in field theory: a physical counterexample",

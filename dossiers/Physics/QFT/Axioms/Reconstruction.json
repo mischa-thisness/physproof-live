@@ -38,13 +38,13 @@
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
         "ref": "Sections II-IV",
-        "role": "The contraction argument."
+        "role": "The Lean version of the contraction argument in Section 4.1 of the 1973 paper."
       },
       "modern_refinements": [
         {
           "bib_key": "OsterwalderSchrader1975",
           "ref": "Commun. Math. Phys. 42 (1975)",
-          "role": "Growth condition in the axiom."
+          "role": "Corrects an error in the 1973 proof by adding the growth condition that the axiom uses."
         }
       ]
     },
@@ -128,5 +128,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Show that the free scalar field meets every hypothesis of the axiom."
+  "open_next_step": "Prove for the free scalar field that the theory the axiom gives is the free Wightman field of the library. The field already meets every hypothesis (FreeSchwingerOSAxioms)."
 }

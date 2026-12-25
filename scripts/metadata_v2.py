@@ -256,10 +256,17 @@ def wire_compact_dossier(doc: dict[str, Any]) -> dict[str, Any]:
                 lit.get("hypothesis_delta", ""),
                 nov_c,
             ]
-            # Without this entry the reader is told that the last paper of the list is the source.
+            # Without this entry the reader is told that the last paper of the list is the source, and never
+            # which theorem of it or for what.
             src_d = ((lit.get("lineage") or {}).get("direct_formalized_source") or {})
-            if src_d.get("bib_key") and src_d["bib_key"] != out["literature"][0][-1]:
+            later = [
+                [r.get("bib_key", ""), r.get("ref", ""), r.get("role", "")]
+                for r in (lit.get("lineage") or {}).get("modern_refinements") or []
+            ]
+            if src_d.get("bib_key"):
                 out["literature"].append([src_d["bib_key"], src_d.get("ref", ""), src_d.get("role", "")])
+                if later:
+                    out["literature"].append(later)
         else:
             if isinstance(lit.get("lineage"), dict):
                 lin = dict(lit["lineage"])
@@ -371,12 +378,13 @@ def hydrate_wire_dossier(
         orig_l = lit_l[1] if isinstance(lit_l[1], list) and len(lit_l[1]) >= 3 else ["PhysProof2026", "Sec. 1", "Foundational origin"]
         bks_l = list(lit_l[0] or ["PhysProof2026"])
         src_l = lit_l[4] if len(lit_l) > 4 and isinstance(lit_l[4], list) and len(lit_l[4]) >= 3 else [bks_l[-1], mod.split(".")[-1], "Direct Lean 4 formalization"]
+        later_l = lit_l[5] if len(lit_l) > 5 and isinstance(lit_l[5], list) else []
         lit = {
             "bib_keys": bks_l,
             "lineage": {
                 "origin": {"bib_key": str(orig_l[0] or bks_l[0]), "ref": str(orig_l[1] or "Sec. 1"), "role": str(orig_l[2] or "Foundational origin")},
                 "direct_formalized_source": {"bib_key": str(src_l[0]), "ref": str(src_l[1]), "role": str(src_l[2])},
-                "modern_refinements": [],
+                "modern_refinements": [{"bib_key": str(r[0]), "ref": str(r[1]), "role": str(r[2])} for r in later_l],
             },
             "hypothesis_delta": str(lit_l[2] or ""),
             "ecosystem_parity": {"novelty_class": str(lit_l[3] or "first_in_lean4")},

@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Any matrix that passes three simple tests gives a guaranteed upper limit on the worst-case error of a quantum gate.",
-    "formal_envelope": "Applied to dephasing noise measured on an IBM processor, with exact fractions.",
+    "formal_envelope": "Applied to a dephasing model of one qubit, with exact fractions. Its error rate, 0.0806, comes from a control run on an IBM processor, not from a measurement of dephasing.",
     "proof_engine": "Pairs the matrix with any possible experiment and compares traces."
   },
   "epistemic_audit": {
@@ -27,14 +27,14 @@
   },
   "literature": {
     "bib_keys": [
-      "NielsenChuang2010",
+      "Watrous2009",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "NielsenChuang2010",
-        "ref": "Chapter 9",
-        "role": "Background: distances between processes."
+        "bib_key": "Watrous2009",
+        "ref": "Section 4",
+        "role": "Gives the semidefinite program whose three conditions this file checks."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
@@ -77,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "How wrong is a quantum gate at worst? You must test it with every possible input, including one half of an entangled pair. The diamond distance is that worst case, and this file proves upper limits on it with exact fractions, starting from real device data.",
+    "physical_picture": "How wrong is a quantum gate at worst? You must test it with every possible input, including one half of an entangled pair. The diamond distance is that worst case, and this file proves upper limits on it with exact fractions, for an error rate taken from a public data package (Davis 2026, doi:10.5281/zenodo.24031814).",
     "paper_vs_kernel_trap": "Numerical programs return matrices that are positive only up to rounding. `RatDualSDPWitness` uses fractions, so positivity is exact. The check on IBM data assumes that the noise is pure dephasing.",
     "key_equation_ascii": "Z >= 0,  Z >= choi(Phi) - choi(Psi),  Tr_out Z <= lam   =>   diamond distance <= lam",
     "glossary_anchors": [
@@ -121,7 +121,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Prove that the best upper limit is always reached.",
-  "history": "Kitaev introduced the distance in 1997. Watrous wrote it as a convex optimization problem in 2009.",
+  "history": "Kitaev introduced the distance in 1997. Gilchrist, Langford and Nielsen showed in 2005 that computing it is a convex optimization problem. Watrous wrote it as a semidefinite program in 2009.",
   "further_reading": [
     {
       "citation": "Watrous 2009, Semidefinite programs for completely bounded norms",

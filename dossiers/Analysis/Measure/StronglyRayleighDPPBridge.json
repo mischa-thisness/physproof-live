@@ -27,19 +27,19 @@
   },
   "literature": {
     "bib_keys": [
-      "Bhatia1997",
+      "Macchi1975",
       "OpenAIMath2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Bhatia1997",
-        "ref": "Ch. I & IV",
-        "role": "Background on determinants and positive matrices."
+        "bib_key": "Macchi1975",
+        "ref": "Adv. Appl. Probab. 7, 83-122 (1975)",
+        "role": "Introduces these processes. Soshnikov (2000, Theorem 3) proves existence and uniqueness for 0 <= K <= 1, and Lyons (2003, Sections 1 and 8) treats countable sets."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
         "ref": "OAI.Problem336AdditiveD139",
-        "role": "Proves both theorems for countable index sets."
+        "role": "Proves both theorems in Lean for countable index sets. The first was known, and so was the second for amenable groups (Lyons and Steif 2003 on Z^d, Lyons and Thom 2016)."
       },
       "modern_refinements": []
     },
@@ -77,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Occupied sites repel each other, as fermions do. In `translation_invariant_kernel_dpp_factor` the chance that a set of sites is occupied is a determinant. The same law describes electrons on a line, eigenvalues of random matrices, and trees that compete for light.",
+    "physical_picture": "Occupied sites repel each other, as fermions do. In `translation_invariant_kernel_dpp_factor` the chance that a set of sites is occupied is a determinant. Laws of the same kind describe free electrons on a line and the eigenvalues of random Hermitian matrices, and have been fitted to maps of trees in a forest.",
     "paper_vs_kernel_trap": "Texts assume l2 operators, whereas `countable_positive_contraction_dpp_exists_unique` uses a kernel predicate.",
     "key_equation_ascii": "0 <= K <= I  ==>  exists! mu on (I -> Bool), forall F, mu(X >= F) = det(K|_F)",
     "glossary_anchors": [

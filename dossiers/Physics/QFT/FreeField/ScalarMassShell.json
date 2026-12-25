@@ -25,14 +25,14 @@
   },
   "literature": {
     "bib_keys": [
-      "Haag1996",
+      "Wigner1939",
       "ReedSimon1975"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Haag1996",
-        "ref": "Chapter I.3",
-        "role": "Describes the spin-0 particle of positive mass."
+        "bib_key": "Wigner1939",
+        "ref": "Sections 6 and 7",
+        "role": "Classifies the one-particle spaces by mass and spin; spin 0 is the simplest case."
       },
       "direct_formalized_source": {
         "bib_key": "ReedSimon1975",

@@ -34,11 +34,11 @@
       "origin": {
         "bib_key": "HairerLubichWanner2006",
         "ref": "Geometric Numerical Integration",
-        "role": "Textbook on such methods."
+        "role": "Textbook on such methods. The first proof is in a 1956 report by De Vogelaere, reprinted in arXiv:2003.12268."
       },
       "direct_formalized_source": {
         "bib_key": "Yoshida1990",
-        "ref": "Equations (2.7)-(2.11)",
+        "ref": "Section 4, Equations (4.1)-(4.6); the same weights appear in (2.11)",
         "role": "Source of the fourth-order weights."
       },
       "modern_refinements": []
@@ -63,7 +63,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Exact real-arithmetic time stepping on Q x Q with C^2 separable kinetic and potential.",
       "where_idealization_breaks": [
-        "Changing the step size along the way destroys the property."
+        "Choosing each step size from the current state destroys the property in general."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -137,7 +137,7 @@
     ]
   },
   "open_next_step": "Prove that the implicit midpoint step exists for small h.",
-  "history": "Stormer used the method for the northern lights in 1907 and Verlet for molecules in 1967. Yoshida found the fourth-order version in 1990.",
+  "history": "Stormer used higher-order variants for the northern lights in 1907, and Verlet used the method for molecules in 1967. Neri (1988) and Forest and Ruth (1989) found the fourth-order version. In 1990 Yoshida built it from three Verlet steps and went on to higher orders.",
   "further_reading": [
     {
       "citation": "Verlet 1967, Computer 'experiments' on classical fluids. I",

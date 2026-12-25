@@ -25,20 +25,20 @@
   },
   "literature": {
     "bib_keys": [
-      "Arnold1989",
+      "ArtsteinAvidanKarasevOstrover2014",
       "OpenAIMath2026",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Arnold1989",
-        "ref": "General reference",
-        "role": "Background on phase space and symplectic maps."
+        "bib_key": "ArtsteinAvidanKarasevOstrover2014",
+        "ref": "Theorem 1.7",
+        "role": "Proves that another symplectic size, the Hofer-Zehnder capacity, of K times its polar is 4."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
         "ref": "OAI.Geometry.PolarProducts",
-        "role": "Vendored Lean 4 proof that the width is 4."
+        "role": "Vendored Lean 4 proof that the width is 4, for OpenAI's manuscript \"Symplectic Balls in Symmetric Polar Products\" (22 September 2026)."
       },
       "modern_refinements": []
     },
@@ -60,7 +60,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Exact mathematical symplectic embeddings into Lagrangian polar products K x K^o of centrally symmetric.",
+      "validity_envelope": "Exact mathematical symplectic embeddings into Lagrangian polar products K x K^o of centrally symmetric convex bodies K in R^n, n >= 2.",
       "where_idealization_breaks": [
         "Asymmetric convex bodies lacking K = -K break universal Gromov width 4."
       ],
@@ -131,7 +131,7 @@
     ]
   },
   "open_next_step": "Derive the volume inequality vol(K) vol(K polar) >= 4^n / n! as a Lean corollary.",
-  "history": "Mahler made his conjecture in 1939. Artstein-Avidan, Karasev and Ostrover linked it to symplectic size in 2014, and Iriyeh and Shibata proved it in dimension 3 in 2020.",
+  "history": "Mahler made his conjecture in 1939 and proved the symmetric case in dimension 2. Artstein-Avidan, Karasev and Ostrover linked it to symplectic size in 2014, and Iriyeh and Shibata proved the symmetric case in dimension 3 in 2020. A companion OpenAI manuscript of September 2026, \"The symmetric Mahler conjecture and its equality cases\", claims it in every dimension.",
   "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
   "further_reading": [
     {

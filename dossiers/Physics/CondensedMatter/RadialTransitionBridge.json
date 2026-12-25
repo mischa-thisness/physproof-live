@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "There is a smooth force between particles in space, depending only on distance, for which the free energy has a corner at one definite temperature: a first-order phase transition.",
+    "plain_thesis": "There is a continuous, bounded pair potential in three-dimensional space, depending only on distance, for which the free energy at a fixed density has a corner at one definite temperature: a first-order phase transition.",
     "formal_envelope": "The potential is continuous, bounded, stable and decays algebraically. The corner sits at an inverse temperature between 7/8 and 9/8.",
     "proof_engine": "Thin wrapper discharging the existential conjunctive theorem from vendored OAI.RadialTransition via exact, simp."
   },
@@ -25,21 +25,20 @@
   },
   "literature": {
     "bib_keys": [
-      "GlimmJaffe1987",
+      "Simon1984",
       "OpenAIMath2026",
-      "Defenu2023LongRangeRMP",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "GlimmJaffe1987",
-        "ref": "General reference",
-        "role": "Background on phase transitions in statistical mechanics."
+        "bib_key": "Simon1984",
+        "ref": "Problem 7",
+        "role": "Asks for a proof that, for some pair potential and density, the free energy has a break in its temperature slope. The theorem here gives one such potential."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
         "ref": "OAI.RadialTransition phase-transition theorem",
-        "role": "Upstream Lean 4 construction of a continuous radial algebraically decaying pair potential."
+        "role": "Upstream Lean 4 formalization of OpenAI, A radial continuum phase transition with algebraic decay (24 September 2026)."
       },
       "modern_refinements": []
     },
@@ -61,9 +60,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Classical continuum canonical ensemble in the infinite-volume thermodynamic limit at fixed packing density p.",
+      "validity_envelope": "Classical particles in infinite volume at the fixed density 5p/3, where p is the largest density of points that stay at least distance 1 apart.",
       "where_idealization_breaks": [
-        "Constructive tailored pair potential is an existential mathematical model rather than an ab."
+        "The potential is built for the proof. It is not the force between real atoms."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,15 +76,15 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Water boils at one sharp temperature. Proving a phase transition from particles pushing and pulling on each other is so hard that even one clean example is news. Here is one: a force depending only on distance, with a jump at a definite temperature.",
+    "physical_picture": "At a given pressure, water boils at one sharp temperature. Proving a phase transition from particles pushing and pulling on each other is so hard that even one clean example is news. Here is one: a force depending only on distance, with a jump at a definite temperature.",
     "paper_vs_kernel_trap": "`radial_pair_potential_phase_transition` says that some potential works. It is built for the purpose and is not the force between real atoms. A corner means that the slope of the free energy f jumps there, so the energy per particle jumps too.",
-    "key_equation_ascii": "exists p > 0, phi continuous bounded stable radial, beta_c : D^- f(beta_c) != D^+ f(b)",
+    "key_equation_ascii": "exists p > 0, phi continuous bounded stable radial, beta_c in [7/8, 9/8] : D^+ f(beta_c) < D^- f(beta_c)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",
       "lean4"
     ],
-    "try_it": "Sketch f against inverse temperature: a curve with a visible corner between 7/8 and 9/8. Beside it draw its slope, which steps down at the same point. The step is the latent heat."
+    "try_it": "Sketch f against inverse temperature: a curve with a visible corner between 7/8 and 9/8. Beside it draw its slope, which steps down at the same point. The step times beta_c is the jump in energy per volume, the counterpart of latent heat."
   },
   "counterfactuals": [
     {
@@ -132,7 +131,7 @@
     ]
   },
   "open_next_step": "Complement this continuum first-order canonical free-energy corner witness with a high-temperature virial/cluster expansion uniqueness.",
-  "history": "Ruelle proved a transition for a two-species gas in 1971. Lebowitz, Mazel and Presutti treated long but finite-range forces in 1999.",
+  "history": "Ruelle proved a transition for a two-species gas in 1971, and Johansson for a one-dimensional gas with slowly decaying pair forces in 1995. Lebowitz, Mazel and Presutti treated long but finite-range forces in 1999, with an added repulsion among four particles at a time. He, Jauslin, Lebowitz and Peled removed that repulsion in 2025, using a pair force tied to a grid of boxes (arXiv:2510.24825).",
   "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
   "further_reading": [
     {

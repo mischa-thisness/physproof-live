@@ -25,15 +25,15 @@
   },
   "literature": {
     "bib_keys": [
-      "Arnold1989",
+      "Dai2021LyapunovStable",
       "PhysProof2026",
-      "Chiu2025SDPCrown"
+      "Yang2024LyapunovStable"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Arnold1989",
-        "ref": "Background",
-        "role": "Stability of mechanical systems."
+        "bib_key": "Dai2021LyapunovStable",
+        "ref": "Eq. (2)",
+        "role": "Certifies neural-network controllers with a function that falls at every time step."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
@@ -78,13 +78,13 @@
   "pedagogy": {
     "physical_picture": "The region is cut into 592 boxes, small where the controller is nearly wrong and large where it is safe. This module proves that the pieces of the certificate fit with no gap and that every one passes.",
     "paper_vs_kernel_trap": "An outside program found the boxes. Lean does not trust it: `checkCertTree` goes through every box again.",
-    "key_equation_ascii": "checkCertTree(duffingSpec, domain, duffingCertTree) = true  &  leafCount(duffingCertT)",
+    "key_equation_ascii": "checkCertTree(duffingSpec, domain, duffingCertTree) = true  &  leafCount(duffingCertTree) = 592",
     "glossary_anchors": [
       "decide",
       "lyapunov-crown",
       "cic0"
     ],
-    "try_it": "Why so many boxes? Cut a square in two whenever its test fails. Halving a box roughly halves the error of a straight-line estimate, so difficult places need many cuts. Easy places need none."
+    "try_it": "Why so many boxes? Cut a square in two whenever its test fails. Halving the width of a box halves the error of a straight-line estimate at a neuron's kink and quarters it on a smooth curve. Difficult places need many cuts. Easy places need none."
   },
   "counterfactuals": [
     {

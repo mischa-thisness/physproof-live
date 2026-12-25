@@ -25,23 +25,23 @@
   },
   "literature": {
     "bib_keys": [
-      "Mathlib4",
+      "SharanSidfordValiant2019",
       "OpenAIMath2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Mathlib4",
-        "ref": "MeasureTheory.Measure.ProbabilityMeasure",
-        "role": "Supplies the probability spaces. The question is due to Raz and to Sharan, Sidford and Valiant."
+        "bib_key": "SharanSidfordValiant2019",
+        "ref": "Theorem 1 and Sec. 1.1",
+        "role": "First sample bound for real-valued equations with more than linear memory; leaves open whether d log(1/eps) is optimal. Raz's 2016 bound for parities started this line of work."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
         "ref": "OAI.MemoryPrecision",
-        "role": "Vendored Lean 4 proof of the two sample bounds."
+        "role": "Vendored Lean 4 proof of the two sample bounds in OpenAI's manuscript \"Memory and precision in noiseless Gaussian regression\" (27 September 2026)."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Keeps two clauses of the vendored theorem, for 0 < eps <= 1/10.",
+    "hypothesis_delta": "Keeps two clauses of the vendored theorem, for 0 < eps <= 1/10. The equations are exact, while the 2019 paper lets them carry a small random error.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Mathlib supplies the general background, not memory and sample trade-offs in learning.",
@@ -113,12 +113,12 @@
       "Universe-polymorphic Mea",
       "Pure-kernel axiom gate v"
     ],
-    "anti_goodhart_lesson": "Omitting the IsProbabilityMeasure rho normalization guard would let.",
+    "anti_goodhart_lesson": "Success is an average over the measure rho. Without the guard IsProbabilityMeasure rho, a heavy rho could pass the 2/3 test by its weight alone.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
   "open_next_step": "Extract explicit constructive constants for threshold dimension d0.",
-  "history": "Raz showed in 2016 that learning parities needs much memory or many samples. Sharan, Sidford and Valiant asked the question for real-valued equations in 2019.",
+  "history": "Raz showed in 2016 that learning parities needs much memory or many samples. In 2019 Sharan, Sidford and Valiant proved a first bound for real-valued equations with a little noise, of order d log log(1/eps), and left open whether d log(1/eps) is right.",
   "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
   "further_reading": [
     {

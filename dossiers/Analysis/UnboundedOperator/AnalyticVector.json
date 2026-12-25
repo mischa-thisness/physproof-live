@@ -77,7 +77,7 @@
   },
   "pedagogy": {
     "physical_picture": "To run a quantum system forward in time its energy must be more than symmetric. Nelson found a hands-on test: if enough states, the analytic vectors, can be evolved by simply summing the exponential series, then the time evolution exists and is unique.",
-    "paper_vs_kernel_trap": "The powers T^n x make sense only while each result stays in the domain. `AnalyticOrbit` carries that sequence with it; textbooks leave it silent.",
+    "paper_vs_kernel_trap": "The powers T^n x make sense only while each result stays in the domain. `AnalyticOrbit` carries that sequence with it; textbooks write it as one condition, that x lies in the domain of every power of T.",
     "key_equation_ascii": "sum over n of  || T^n x || R^n / n!  < infinity   for some R > 0",
     "glossary_anchors": [
       "lean4",

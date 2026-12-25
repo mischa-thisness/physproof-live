@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Berry and Keating suggested that the zeros of Riemann's function are the energy levels of an undiscovered quantum system. This page writes down what such a system must satisfy. It proves neither that one exists nor the Riemann hypothesis.",
-    "formal_envelope": "A toy model. Proved: such an operator exists in this sense exactly if the Riemann hypothesis is true.",
-    "proof_engine": "Self-adjoint operators have real spectra; zeros on the line correspond to real numbers."
+    "plain_thesis": "An old idea, credited to Hilbert and Polya, says that the zeros of Riemann's function are the energy levels of an undiscovered quantum system. Berry and Keating suggested that its classical version is H = xp. This page lists some conditions on such a system and builds an artificial example. It finds no physical system and does not prove the Riemann hypothesis.",
+    "formal_envelope": "A toy model. Proved: such an operator always exists. `BerryKeatingOperatorExistenceProperty` also demands that every zero lies on the line, so it holds exactly if the Riemann hypothesis is true.",
+    "proof_engine": "Writes the heights of the zeros on a diagonal, which gives a self-adjoint operator. The functional equation places the nontrivial zeros in the strip between 0 and 1."
   },
   "epistemic_audit": {
     "headline_scope_grade": "toy_model",
@@ -25,6 +25,7 @@
   },
   "literature": {
     "bib_keys": [
+      "Liu2026",
       "BerryKeating1999",
       "PhysProof2026"
     ],
@@ -32,14 +33,20 @@
       "origin": {
         "bib_key": "BerryKeating1999",
         "ref": "SIAM Rev. 41, 236 (1999)",
-        "role": "Proposes the operator."
+        "role": "Suggests that the operator is a quantum version of H = xp. Credits the general idea to Hilbert and Polya."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
         "ref": "RiemannHypothesis",
         "role": "Our own toy model."
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "Liu2026",
+          "ref": "arXiv:2607.19067",
+          "role": "Shows that the Bender-Brody-Mueller operator has no states at the zeros in its natural space. Formalized by Google DeepMind and re-exported here."
+        }
+      ]
     },
     "hypothesis_delta": "Asks only for an operator that has the right numbers in its spectrum, not for one that comes from physics.",
     "ecosystem_parity": {
@@ -75,21 +82,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Riemann guessed in 1859 where the zeros of one function lie. Berry and Keating suggested that they are the energy levels of an undiscovered quantum system. A `BerryKeatingOperator` lists what such a system would have to satisfy. Nobody has found it.",
+    "physical_picture": "Riemann guessed in 1859 where the zeros of one function lie. Hilbert and Polya are credited with the idea that they are the energy levels of an undiscovered quantum system. Berry and Keating suggested that its classical version is H = xp. A `BerryKeatingOperator` lists a few things such a system must satisfy. That list is easy to meet: this file builds an example by hand. Nobody has found one that comes from physics.",
     "paper_vs_kernel_trap": "`berryKeatingConjecture` only says: if you hand me such an operator, then one exists. And `diagonalBerryKeatingOperator` simply writes the wanted numbers on a diagonal, which explains nothing.",
-    "key_equation_ascii": "a suitable operator exists  <=>  the Riemann hypothesis",
+    "key_equation_ascii": "an operator exists, and every zero is 1/2 + i t  <=>  the Riemann hypothesis",
     "glossary_anchors": [
       "rh-quantum-chaos",
       "custom-axiom",
       "headline-scope-ledger"
     ],
-    "try_it": "The first three levels are 14.13, 21.02 and 25.01. Compare the spacings of thousands of zeros with the levels of a heavy atomic nucleus or of a random matrix: they follow the same statistics."
+    "try_it": "The first three levels are 14.13, 21.02 and 25.01. Compare the spacings of thousands of zeros with those of the eigenvalues of a large random complex Hermitian matrix: they follow the same statistics (GUE). Heavy atomic nuclei follow a close relative (GOE)."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Assumed existence of a self-adjoint Berry-Keating spect",
       "formal_binder": "(bk : BerryKeatingOperator H)",
-      "what_breaks_if_dropped": "Without the given operator there is nothing to show that one exists.",
+      "what_breaks_if_dropped": "Nothing: `berryKeatingConjecture_unconditional` reaches the same conclusion without it, with the diagonal operator.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -107,7 +114,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.RiemannHypothesis.berryKeatingConjecture",
-    "informal_claim": "Given an operator with the listed properties, an operator with these properties exists. The page also proves that the existence statement is equivalent to the Riemann hypothesis.",
+    "informal_claim": "Given an operator with the listed properties, an operator with these properties exists. The page also proves that such an operator exists, and that existence together with 'every zero is 1/2 + i t' is equivalent to the Riemann hypothesis.",
     "key_tactic_idioms": [
       "self-adjoint real eigenv",
       "logical equivalence",

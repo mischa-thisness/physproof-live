@@ -25,7 +25,10 @@
   },
   "literature": {
     "bib_keys": [
-      "Wheeler1990"
+      "Wheeler1990",
+      "Landauer1961",
+      "Bell1964",
+      "PhysProof2026"
     ],
     "lineage": {
       "origin": {
@@ -34,7 +37,7 @@
         "role": "Coins \"it from bit\"."
       },
       "direct_formalized_source": {
-        "bib_key": "Wheeler1990",
+        "bib_key": "PhysProof2026",
         "ref": "Targets.DigitalPhysicsBootstrap (PP-0016)",
         "role": "Sets the three facts side by side."
       },
@@ -74,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Erasing a bit costs at least T ln 2 of heat, as `landauerBound` writes down.",
+    "physical_picture": "Erasing a bit costs at least k T ln 2 of heat. `landauerBound` writes it as T ln 2, with units chosen so that Boltzmann's constant k is 1.",
     "paper_vs_kernel_trap": "`universe_is_typechecker` is a poetic name: it lists five kernel reductions and says nothing about a digital universe.",
     "key_equation_ascii": "landauerBound(n, T) = n * T * ln 2",
     "glossary_anchors": [

@@ -29,6 +29,8 @@
   },
   "literature": {
     "bib_keys": [
+      "AaronsonBoulandChuaLowther2013",
+      "LewisJenningsBarrettRudolph2012",
       "PuseyBarrettRudolph2012"
     ],
     "lineage": {
@@ -42,7 +44,18 @@
         "ref": "arXiv:1111.3328",
         "role": "Exact zero-noise case"
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "LewisJenningsBarrettRudolph2012",
+          "ref": "Phys. Rev. Lett. 109, 150404",
+          "role": "Built models with overlapping distributions, without the independence assumption."
+        },
+        {
+          "bib_key": "AaronsonBoulandChuaLowther2013",
+          "ref": "Lemma 1",
+          "role": "Built such a model for any two non-orthogonal states."
+        }
+      ]
     },
     "hypothesis_delta": "States are compared as density matrices, so kets differing by a phase count as equal.",
     "ecosystem_parity": {

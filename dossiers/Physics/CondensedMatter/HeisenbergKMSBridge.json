@@ -25,20 +25,19 @@
   },
   "literature": {
     "bib_keys": [
-      "Haag1996",
+      "Bloch1930",
       "OpenAIMath2026",
-      "Adhikari2025",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Haag1996",
-        "ref": "Local Quantum Physics KMS equilibrium theory",
-        "role": "Operator-algebraic Kubo-Martin-Schwinger characterization of infinite-volume thermal equilibrium and symmetry breaking"
+        "bib_key": "Bloch1930",
+        "ref": "Summary (Zusammenfassung)",
+        "role": "Predicted with spin waves that a ferromagnet is ordered at low temperature only in three-dimensional lattices. Haag1996 is background for the thermal-equilibrium (KMS) condition."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
-        "ref": "OAI.Heisenberg KMS ordering and dynamics",
+        "ref": "OAI.Heisenberg; formalizes \"Spontaneous magnetization in the quantum Heisenberg ferromagnet\" (OpenAI, 24 September 2026)",
         "role": "Vendored Lean 4 proof of the lattice dynamics and of the ordered low-temperature states."
       },
       "modern_refinements": []
@@ -77,7 +76,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Every fridge magnet relies on this, and it resisted proof for decades. Cool a three-dimensional grid of tiny quantum magnets, each preferring to line up with its neighbours, and below some temperature a spontaneous magnetization appears: they all agree on a direction.",
+    "physical_picture": "The Heisenberg model is the standard quantum model of a ferromagnet, yet its order at low temperature resisted proof for decades. Cool a three-dimensional grid of tiny quantum magnets, each preferring to line up with its neighbours, and below some temperature a spontaneous magnetization appears: they all agree on a direction.",
     "paper_vs_kernel_trap": "This is a large claim. Long-range order was proved for the antiferromagnet in 1978, but for the quantum ferromagnet it stayed open. The vendored Hamiltonian is H = -sum of S.S over nearest neighbours, so `spontaneous_magnetization` states exactly that problem. It gives no value for the critical temperature.",
     "key_equation_ascii": "DynamicsConverges d ℓ ∧ ∃ β₀ : ℝ, 0 < β₀ ∧ ∀ β : ℝ, β₀ ≤ β → ∃ ω : State d ℓ, TranslationInvariant ω ∧ IsKMS β ω ∧ (ω.functional (spinZ d ℓ 0)).im = 0 ∧ (ℓ : ℝ) / 8 ≤ (ω.functional (spinZ d ℓ 0)).re",
     "glossary_anchors": [
@@ -135,7 +134,7 @@
     ]
   },
   "open_next_step": "Connect OAI.Heisenberg.DynamicsConverges to native PhysProof Lieb-Robinson locality velocity bounds on finite-range lattice spin algebras.",
-  "history": "Dyson, Lieb and Simon proved order for quantum antiferromagnets in 1978. Their method does not reach the ferromagnet.",
+  "history": "Dyson, Lieb and Simon proved order for quantum antiferromagnets in 1978, in three dimensions for spin 1 or more. Kennedy, Lieb and Shastry added spin 1/2 in 1988. Their method does not reach the ferromagnet.",
   "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
   "further_reading": [
     {

@@ -26,22 +26,22 @@
   "literature": {
     "bib_keys": [
       "CarrollDiachenkoDulani2026",
-      "LiebRuskai1973"
+      "vonNeumann1929"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "LiebRuskai1973",
-        "ref": "Sec. 1–2 (Quantum-mech)",
-        "role": "Background on quantum entropy only."
+        "bib_key": "vonNeumann1929",
+        "ref": "Sec. 1.3, eqs. (29) and (34)",
+        "role": "Splits the states into macroscopic groups and gives each quantum state an entropy from the sizes of the groups. His formula has one extra term, for the spread over the groups."
       },
       "direct_formalized_source": {
         "bib_key": "CarrollDiachenkoDulani2026",
-        "ref": "Sec. III",
-        "role": "Uses this entropy in a repeating universe."
+        "ref": "Sec. III, eq. (12); Sec. IV, Fig. 1",
+        "role": "Defines this entropy and follows it in a repeating universe."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Allows groupings more general than the paper's, with a condition on their weights.",
+    "hypothesis_delta": "Allows groupings more general than the paper's: any Hermitian matrices that sum to the identity.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib supplies the general background, not this entropy.",
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Entropy counts how many microscopic arrangements look the same from outside. In a universe that repeats, this quantum Boltzmann entropy must repeat too, so every rise is paid back by a fall.",
-    "paper_vs_kernel_trap": "Papers assume a state of length one and proper projections. `Coarsegraining` asks only for matrices that sum to the identity with nonnegative weights, so the theorem covers more. The entropy here depends on how the observer groups the states, unlike von Neumann's.",
+    "paper_vs_kernel_trap": "Papers assume a state of length one and proper projections. `Coarsegraining` asks only for Hermitian matrices that sum to the identity, and the group sizes are free numbers, so the theorem covers more. Nonnegative weights are a separate condition. The entropy here depends on how the observer groups the states, unlike von Neumann's.",
     "key_equation_ascii": "S_QB(t) = sum_a p_a(t) ln d_a",
     "glossary_anchors": [
       "headline-scope-ledger"

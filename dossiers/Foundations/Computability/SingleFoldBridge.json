@@ -25,19 +25,19 @@
   },
   "literature": {
     "bib_keys": [
-      "Mathlib4",
+      "Matiyasevich1974",
       "OpenAIMath2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Mathlib4",
-        "ref": "Computability.Partrec",
-        "role": "Defines recursively enumerable predicates in Lean."
+        "bib_key": "Matiyasevich1974",
+        "ref": "Zap. Nauchn. Sem. LOMI 40, 77 (1974)",
+        "role": "Single-fold equations with exponentials, and the question whether polynomials are enough."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
         "ref": "OAI.SingleFold",
-        "role": "Vendored Lean 4 proof of the single-fold representation."
+        "role": "Vendored Lean 4 proof of the theorem in OpenAI's manuscript \"Single-fold Diophantine representations\" (24 September 2026)."
       },
       "modern_refinements": []
     },
@@ -61,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Unbounded natural-number polynomial equations representing recursively enumerable predicates.",
       "where_idealization_breaks": [
-        "The equations are far too large to write down or solve; the theorem is about existence."
+        "The theorem says only that such an equation exists, and no single method can solve them all. For the key relation c = 2^n, a system with 79 further unknowns has since been written out (arXiv:2611.38234)."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -89,7 +89,7 @@
     {
       "hypothesis_label": "Recursively enumerable predicate hypothesis on p",
       "formal_binder": "(hp : REPred p)",
-      "what_breaks_if_dropped": "Every Diophantine relation is recursively enumerable by dovetailed witness.",
+      "what_breaks_if_dropped": "The theorem becomes false. A set described by such an equation can always be listed by trying all candidate solutions in turn, so a set that cannot be listed has no such equation.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -119,7 +119,7 @@
   "explorer_hooks": null,
   "open_next_step": "Unfold OAI.SingleFold.Compiler.SF into an explicit MvPolynomial Int.",
   "history": "Davis, Putnam, Robinson and Matiyasevich solved Hilbert's tenth problem in 1970. Matiyasevich proved the single-fold version with exponentials in 1974 and asked for this one.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. Cantone and Omodeo have since given a simpler proof of the same theorem in a preprint (arXiv:2611.38234, 2026). They note that public records show no independent human review of the Lean statement. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
   "further_reading": [
     {
       "citation": "Davis, Putnam & Robinson 1961, The decision problem for exponential Diophantine equations",

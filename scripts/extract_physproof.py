@@ -204,7 +204,7 @@ LIT_WORK_LABELS: dict[str, str] = {
     "BIB": "BibTeX",
     "ITFROMBIT": "It from Bit",
     "AWARENESS": "AWARENESS",
-    "ELEPHANT": "Elephant",
+    "ELEPHANT": "In-Verse Elephant (project paper)",
     "WIKIDATA": "Wikidata",
     "DLMF": "DLMF",
     "ARXIV": "arXiv",

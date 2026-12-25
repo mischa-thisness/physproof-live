@@ -21,18 +21,18 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "States five clauses: the bound for every admissible well, the value of the best constant, its value with a single bound state, and attainment by an explicit well."
+    "audit_notes": "States six clauses: the bound for every admissible well, the value of the best constant, its value with a single bound state, and, for an explicit well, that it is admissible, has positive integral and attains the bound."
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "LiebThirring1976",
       "OpenAIMath2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. II & Vol. IV Ch. XIII (Bound States of Schrodinger)",
-        "role": "Foundational spectral theory of 1D Schrodinger operators and semiclassical phase-space bounds."
+        "bib_key": "LiebThirring1976",
+        "ref": "Studies in Mathematical Physics, Princeton University Press, pp. 269-303 (1976)",
+        "role": "Proves the inequality for gamma > 1/2 in one dimension and conjectures the best constants."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Bundles the range of gamma, the admissible wells and all five clauses in one proposition.",
+    "hypothesis_delta": "Bundles the range of gamma, the admissible wells and all six clauses in one proposition.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Mathlib supplies the general background, not Lieb-Thirring inequalities.",
@@ -114,7 +114,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Unpack OAI.SharpLiebThirring.MainClaim into explicit unbundled inequalities over PhysProof.",
-  "history": "Lieb and Thirring asked for the best constants in 1976. In one dimension the open range was between 1/2 and 3/2.",
+  "history": "Lieb and Thirring asked for the best constants in 1976. In one dimension the open range was between 1/2 and 3/2. Read and Schulz proved the case gamma = 1 in September 2026, shortly before OpenAI released a proof for the whole range.",
   "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
   "further_reading": [
     {

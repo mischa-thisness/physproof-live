@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Carries certificates checked in whole numbers over to real numbers, so that they speak about the true state of a controlled system.",
-    "formal_envelope": "The headline shows that the controller's model step is exactly one Stormer-Verlet step.",
+    "formal_envelope": "The headline shows that the model step with the control and the damping switched off is exactly one Stormer-Verlet step.",
     "proof_engine": "Rounds every division in the safe direction and adds up the slack."
   },
   "epistemic_audit": {
@@ -21,18 +21,18 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Fully proved for one fixed-point format with 11 bits after the point."
+    "audit_notes": "Fully proved for one fixed-point format: 20 bits after the point, of which the network's weights and biases use 11."
   },
   "literature": {
     "bib_keys": [
-      "Yoshida1990",
+      "Verlet1967",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Yoshida1990",
-        "ref": "Stormer-Verlet step",
-        "role": "Background for the model step."
+        "bib_key": "Verlet1967",
+        "ref": "Phys. Rev. 159, 98",
+        "role": "Made the model step standard for simulating molecules. The step itself is older."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "The checker works in whole numbers, the world in real ones. This page carries the certificate across: every rounding goes in the safe direction, so what the integers accept is true for the continuous state. The model's step is Stormer-Verlet.",
+    "physical_picture": "The checker works in whole numbers, the world in real ones. This page carries the certificate across: every rounding goes in the safe direction, so what the integers accept is true for the continuous state. Without control and damping, the model's step is Stormer-Verlet.",
     "paper_vs_kernel_trap": "Many computers divide by rounding toward zero. For a lower bound that is unsafe when the number is negative. `edivFloor` always rounds down.",
     "key_equation_ascii": "floor(a / b) <= a / b <= ceil(a / b)",
     "glossary_anchors": [
@@ -107,7 +107,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.NeuralControl.duffingZOHStepReal_eq_stormerVerlet",
-    "informal_claim": "At a fixed control input, the model step for the spring equals one Stormer-Verlet step on real numbers.",
+    "informal_claim": "With zero control and no damping, the model step for the spring equals one Stormer-Verlet step on real numbers.",
     "key_tactic_idioms": [
       "have",
       "rw",
@@ -119,7 +119,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Allow other number formats.",
-  "history": "Interval arithmetic with safe rounding goes back to Moore in the 1960s.",
+  "history": "Interval arithmetic on computers goes back to a report by Moore from 1959 and his book of 1966.",
   "further_reading": [
     {
       "citation": "Tucker 2002, A rigorous ODE solver and Smale's 14th problem",

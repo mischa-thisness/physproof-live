@@ -37,7 +37,7 @@
       },
       "direct_formalized_source": {
         "bib_key": "DeepMindFormalPapers2026",
-        "ref": "GUTAnomaly",
+        "ref": "GUTAnomaly, a formalization of Podo & Revello, arXiv:2205.03428",
         "role": "Supplies the matrix representations used here."
       },
       "modern_refinements": []
@@ -127,6 +127,10 @@
     {
       "citation": "Witten 1982, An SU(2) anomaly",
       "id": "doi:10.1016/0370-2693(82)90728-6"
+    },
+    {
+      "citation": "Banks & Georgi 1976, Comment on gauge theories without anomalies",
+      "id": "doi:10.1103/PhysRevD.14.1159"
     }
   ]
 }

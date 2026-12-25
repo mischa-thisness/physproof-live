@@ -78,7 +78,7 @@
   },
   "pedagogy": {
     "physical_picture": "The first checklist was so weak that a thermostat with no output could pass. The strict one, `IsAwareRich`, asks a system to tell inputs apart and really classify them. Now the thermostat fails, and a small program that reads energy gaps passes.",
-    "paper_vs_kernel_trap": "A strict list is still only a list. `isAwareRich_underdetermines` shows two systems that both pass and differ in a property the list does not mention.",
+    "paper_vs_kernel_trap": "A strict list is still only a list. `isAwareRich_underdetermines` takes one system that passes and labels it once \"sentient\" and once \"not sentient\". The list cannot tell which label is right.",
     "key_equation_ascii": "strict list => simple list,   but not the other way round",
     "glossary_anchors": [
       "assert-pure-kernel",

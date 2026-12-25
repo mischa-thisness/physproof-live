@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Replays fixed-point safety checks for neural controllers of 12D quadrotor, 16D maglev and 20D orbital models.",
-    "formal_envelope": "All 249 boxes are proved to tile a 2D slice; the controller check runs on 7 boxes per plant.",
+    "plain_thesis": "Replays fixed-point safety checks for neural controllers of three toy plants with 12, 16 and 20 variables. Each plant is a ring of coupled unstable cells; the names quadrotor, maglev and orbital are only labels.",
+    "formal_envelope": "All 249 boxes are proved to tile a 2D slice; the box check runs on 7 boxes per plant and evaluates the controller on 6 of them.",
     "proof_engine": "36 theorems by rfl on integer checkers, bundled by one more; zero axioms."
   },
   "epistemic_audit": {
@@ -78,14 +78,14 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "On a box of safe states, checkLeaf bounds one step of a plant steered by a small Q4.11 ReLU network, and asks that the Lyapunov value shrink by 63/64 while the safety barrier holds.",
+    "physical_picture": "On a box of safe states, checkLeaf bounds one step of a plant steered by a small Q4.11 ReLU network, and asks that the Lyapunov value shrink to 63/64 of itself or less while the safety barrier holds.",
     "paper_vs_kernel_trap": "A complete tiling is not a stability proof: only 7 boxes per plant go through checkLeaf in the kernel. A rejected zero-torque mutant shows the check fails, not that the plant diverges.",
     "key_equation_ascii": "V(x_next) <= (63/64) * V(x) - eta",
     "glossary_anchors": [
       "lyapunov-crown",
       "cic0"
     ],
-    "try_it": "Count honestly: 249 boxes cover the slice, and the kernel ran the controller check on 21 of them, about 8 percent. The other 228 passed the same check outside the kernel."
+    "try_it": "Count honestly: 249 boxes cover the slice, and the kernel ran its check on 21 of them, about 8 percent. In 15 of these it checks that V shrinks and the barrier holds, in 3 that the state stays near the centre, and 3 are only confirmed as unsafe. The other 228 passed the same check outside the kernel."
   },
   "counterfactuals": [
     {
@@ -123,6 +123,10 @@
     {
       "citation": "Yang et al. 2024, Lyapunov-stable neural control for state and output feedback",
       "id": "arxiv:2404.07956"
+    },
+    {
+      "citation": "Zhang et al. 2018, Efficient neural network robustness certification with general activation functions",
+      "id": "arxiv:1811.00866"
     }
   ]
 }

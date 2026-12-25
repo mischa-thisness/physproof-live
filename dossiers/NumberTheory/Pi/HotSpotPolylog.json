@@ -31,19 +31,19 @@
     "bib_keys": [
       "PyateckiiShapiro1951",
       "BBP1997",
-      "BaileyCrandall2002",
+      "KuipersNiederreiter1974",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
         "bib_key": "PyateckiiShapiro1951",
-        "ref": "Main result",
+        "ref": "Izv. Akad. Nauk SSSR Ser. Mat. 15, 47 (1951)",
         "role": "Proves the lemma."
       },
       "direct_formalized_source": {
-        "bib_key": "BaileyCrandall2002",
-        "ref": "Hot-spot lemma",
-        "role": "Applies it to digit formulas."
+        "bib_key": "KuipersNiederreiter1974",
+        "ref": "p. 77",
+        "role": "Gives the textbook form. Bailey and Misiurewicz (2006) call it the weak hot spot theorem and sharpen it."
       },
       "modern_refinements": []
     },
@@ -140,7 +140,7 @@
     ]
   },
   "open_next_step": "Look for a cap in a simpler family of numbers.",
-  "history": "Pyateckii-Shapiro proved the lemma in 1951. Bailey, Borwein and Plouffe published the formulas in 1997.",
+  "history": "Pyateckii-Shapiro proved the lemma in 1951. The sum for log 2 is centuries old. Bailey, Borwein and Plouffe published the one for pi squared in 1997 and computed far-away digits of both numbers.",
   "further_reading": [
     {
       "citation": "Bailey & Misiurewicz 2006, A strong hot spot theorem",

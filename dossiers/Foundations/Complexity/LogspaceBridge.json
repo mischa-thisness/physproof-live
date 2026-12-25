@@ -25,19 +25,19 @@
   },
   "literature": {
     "bib_keys": [
-      "NielsenChuang2010",
+      "AleliunasEtAl1979",
       "OpenAIMath2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "NielsenChuang2010",
-        "ref": "Sec. 3.2",
-        "role": "Textbook background on complexity classes."
+        "bib_key": "AleliunasEtAl1979",
+        "ref": "20th FOCS (1979), pp. 218-223",
+        "role": "Solves undirected mazes by a random walk with logarithmic memory."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
         "ref": "OAI.ExactDerandomization",
-        "role": "Vendored Lean 4 proof of L = RL = BPL."
+        "role": "Vendored Lean 4 proof, from the OpenAI manuscript \"Exact Derandomization of Logarithmic Space: L = RL = BPL\" (23 September 2026)."
       },
       "modern_refinements": []
     },
@@ -115,7 +115,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Prove an explicit definition-equivalence bridge.",
-  "history": "Savitch showed in 1970 that log^2 n memory suffices. Saks and Zhou reached log^(3/2) n in 1999, and Reingold settled undirected mazes with log n in 2005.",
+  "history": "Savitch's theorem of 1970 gives log^2 n memory for RL; Jung (1981) and Borodin, Cook and Pippenger (1983) gave the same for BPL. Saks and Zhou reached log^(3/2) n in 1999, and Reingold settled undirected mazes with log n in 2005.",
   "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
   "further_reading": [
     {

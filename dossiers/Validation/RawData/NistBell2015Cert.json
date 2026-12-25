@@ -13,8 +13,8 @@
   },
   "summary": {
     "plain_thesis": "Checks four runs of the 2015 NIST photon Bell test. Betting against local realism, a stake of 1 grows to at least 68,720 in the best run.",
-    "formal_envelope": "Covers the runs 1704, 0254, 1945 and 0343, with settings biased by up to 1 part in 2,000.",
-    "proof_engine": "Exact whole-number arithmetic from published click tables."
+    "formal_envelope": "Covers the runs 17_04, 02_54, 19_45 and 03_43; the paper's main result comes from another run, XOR 3. Settings may be biased by up to 1 part in 2,000, a third of the paper's allowance.",
+    "proof_engine": "Exact whole-number arithmetic on click tables that we summed from NIST's public data files."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -23,26 +23,33 @@
     "adversarial_guards": [
       "PhysProof.Validation.RawData.NistBell2015Cert.nat_not_mem_four"
     ],
-    "audit_notes": "Works from count tables of the runs. The time-tagged raw streams were summed outside Lean."
+    "audit_notes": "Works from count tables of the runs. The time-tagged raw streams were summed outside Lean, over all 16 pulse slots of a round. The paper keeps at most 7, because in the last slots a light signal could have linked the two sides. So these counts leave the locality loophole open."
   },
   "literature": {
     "bib_keys": [
+      "ZhangGlancyKnill2011",
       "Shalm2015",
       "ElkoussWehner2016",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ElkoussWehner2016",
-        "ref": "npj Quantum Inf. 2, 16026 (2016)",
-        "role": "P-value bounds that allow memory and biased settings."
+        "bib_key": "ZhangGlancyKnill2011",
+        "ref": "PRA 84, 062118 (2011), Eq. (9)",
+        "role": "Bets tuned on earlier data; the p-value is one over the winnings."
       },
       "direct_formalized_source": {
         "bib_key": "Shalm2015",
         "ref": "PRL 115, 250402 (2015)",
         "role": "The photon Bell test whose counts are checked."
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "ElkoussWehner2016",
+          "ref": "npj Quantum Inf. 2, 16026 (2016)",
+          "role": "P-value bounds that allow memory and biased settings."
+        }
+      ]
     },
     "hypothesis_delta": "Extends the 245-round Hensen check to 16 possible outcomes per round.",
     "ecosystem_parity": {
@@ -84,7 +91,7 @@
     "glossary_anchors": [
       "dyadic-lb-int"
     ],
-    "try_it": "Compare the run sizes: 356 million, 204 million, 183 million and 107 million rounds. The last one alone would convince nobody, since a stake of 1 grows only to 3.6."
+    "try_it": "Compare the run sizes: 356 million, 204 million, 183 million and 107 million rounds. With this bet the last one says little: a stake of 1 grows only to 3.6. The paper's own test gives p-values down to 0.0017 for that run, so a weak result can come from the bet and not from the data."
   },
   "counterfactuals": [
     {
@@ -110,24 +117,24 @@
     "characteristic_lab_scale": "~185 m Boulder laboratory baseline (~617 ns)",
     "breakdown_scale": "System photon-detection efficiency eta.",
     "falsification_protocol": {
-      "observable_inequality": "W_LB(holdout) >= W_0 >> 1 (giving p_LHV <= 1)",
+      "observable_inequality": "W_LB(holdout) >= W_0 >> 1 (giving p_LHV <= 1/W_0)",
       "apparatus_class": "Down-conversion telecom entangled-photon",
-      "refuting_outcome": "Out-of-sample holdout dyadic wealth W_LB >>",
+      "refuting_outcome": "Out-of-sample holdout dyadic wealth W_LB >> 1",
       "executable_check_ref": null
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.Validation.RawData.NistBell2015Cert.inv_bound_of_wealth_lb",
-    "informal_claim": "In each of four NIST runs, a fixed bet against local realism reaches the stated wealth.",
+    "headline_decl": "PhysProof.Validation.RawData.NistBell2015Cert.nist_combined_four_holdouts_certificate",
+    "informal_claim": "Over four NIST runs together, a bet fixed beforehand against local realism turns a stake of 1 into at least 427,209,645.",
     "key_tactic_idioms": [
       "have",
       "rw"
     ],
-    "anti_goodhart_lesson": "Optimizing 16-outcome probability-estimation factors.",
+    "anti_goodhart_lesson": "Fix the bet on separate data first. A bet tuned on the same counts that it judges would inflate the winnings.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Combine the four runs into one bet.",
+  "open_next_step": "Repeat the check with the paper's own choice of pulse slots.",
   "history": "Shalm and 33 colleagues ran the test in Boulder in 2015, months after Hensen's. The same year a Vienna group reported a third."
 }

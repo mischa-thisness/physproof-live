@@ -43,11 +43,11 @@
       "direct_formalized_source": {
         "bib_key": "DeepMindFormalPapers2026",
         "ref": "GaugePiThree",
-        "role": "Supplies the wrapping number of maps to SU(2)."
+        "role": "Supplies the wrapping number of maps to SU(2), from a formalization of Borsboom and Posthuma (arXiv:2502.16151)."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Treats three dimensions and the group SU(2).",
+    "hypothesis_delta": "Treats three dimensions and the group SU(2), with gauge transformations that equal 1 at infinity.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "FiberBundle.",
@@ -121,7 +121,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Extend the result to the 4-sphere.",
-  "history": "Gribov found the ambiguity in 1978, and Singer explained it the same year.",
+  "history": "Gribov found the ambiguity in 1978, and Singer explained it the same year. Narasimhan and Ramadas proved the case treated here, SU(2) on the 3-sphere, independently in 1979.",
   "further_reading": [
     {
       "citation": "Vandersickel & Zwanziger 2012, The Gribov problem and QCD dynamics",

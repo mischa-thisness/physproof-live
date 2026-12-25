@@ -36,7 +36,7 @@
       },
       "direct_formalized_source": {
         "bib_key": "Lessmann2026TheoremHashing",
-        "ref": "Eight rewriting rules",
+        "ref": "Fig. 4 (eight rewriting rules) and Fig. 3 (Flip and FlipEq, the swaps proved here)",
         "role": "The rules modelled here."
       },
       "modern_refinements": []
@@ -48,7 +48,7 @@
       "physlib_physlean": "No PhysLean formalization of this model of theorem fingerprints is recorded here.",
       "coq_rocq": "No Rocq/Coq formalization of this model of theorem fingerprints is recorded here.",
       "isabelle_afp": "No Isabelle/AFP formalization of this model of theorem fingerprints is recorded here.",
-      "other_lean": "No other Lean formalization of this model of theorem fingerprints is recorded here."
+      "other_lean": "The authors of the cited paper formalized their own rules in Lean. They proved that the rewriting stops, that its result is unique up to reordering and renaming, and that their fingerprint does not change under reordering."
     }
   },
   "empirical": {

@@ -5,6 +5,28 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- **Registry of Predictions (`public/data/lab-omnibus.json`):** `178` predictions instead of `180` and `45` measured bands instead of `52`. The seven bands that left are theory values or numbers made wrong on purpose. The two predictions that left were Landauer values that their papers do not print.
+
+### Fixed
+- **Pages That Showed Unsupported Values (`dossiers/Physics/`, `dossiers/Validation/RawData/`, `public/tours.js`, `public/vertical_ray.js`):** The Landauer pages now rest on the one printed value, `0.71 +/- 0.03` kT (Jun 2014). The PPN `beta` comes from the planetary ephemerides INPOP10a (Fienga 2011), `0.999959`, instead of a lunar laser ranging paper that does not give it. The VIP-2 limit is `6.8e-43`.
+
+## [0.19.56] - 2026-12-25
+
+### Changed (Pillar Pages Checked Against Their Papers)
+- **Fixes on the Pillar Pages (`dossiers/` — 2026-12-25):** all 189 pillar pages of version `0.19.51` were compared with the papers that they cite, and each proposed fix was read a second time. 791 of 884 fixes are here. They correct 48 wrong statements and many misleading ones. 90 pages now name a different paper as the origin. The other 93 fixes change tag references and values in the Lean source and follow with its next build.
+- **Bibliography (`public/data/citation-lock.json`, `scripts/verify_dossiers.py`):** 107 new entries in `PhysProof/references.bib`, each looked up at Crossref, at arXiv or, for 17 works without a number, in the reference lists of other papers. Those 17 are in the list of sources without a DOI.
+- **Sources That the Page Never Showed (`scripts/metadata_v2.py`, `public/dossier_ui.js`):** `962` pages said only "Direct Lean 4 formalization" where the dossier names a theorem and what it is used for, and `22` left out the later papers. The browser gets both now.
+- **Label of the Elephant Tags (`scripts/extract_physproof.py`):** tags of the kind `ELEPHANT` point at this project's own paper, and the label now says so. It read like Johnstone's book.
+- 122 statements could not be settled, mostly because a paper could not be opened. They were not changed.
+
+## [0.19.55] - 2026-12-25
+
+### Added (The Free Scalar Field Meets the Reconstruction Hypotheses)
+- **Pages for the Free Field Proof (`dossiers/` — 2026-12-25):** nine new pages for `PP-0342`: `WickPairing`, `WickAmplitude`, `MassiveGreen` and `FreeSchwinger{Configurations,Hierarchy,Flatness,Splitting,Reflection,OSAxioms}`. They say what is proved for the free scalar field and what is not: the axiom itself, the sharp rate, and the link to the library's Fock-space field.
+
 ## [0.19.54] - 2026-12-25
 
 ### Changed (Yang–Mills and Reconstruction Axioms Restated)
@@ -12,12 +34,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Nine new pages: `SchwingerHierarchy`, `SchwingerHierarchyControls`, `SchwingerFamily`, `SchwingerFamilyControls`, `SchwingerFamilyOneField`, `WilsonContinuumLimit`, `YangMillsFields`, `YangMillsFieldsControls` and `FreeScalarTwoPointTube`.
   - Six pages have new texts: `Reconstruction`, `YangMillsMassGap`, `GrandUnification`, `MassGapFromOS`, `MassGapFromLattice` and `HeadlineScopeLedger`. `MassGapFromOS` is now graded `conditional_on` and `MassGapFromLattice` `toy_model`, because their theorems have scope entries now (`PP-0347`–`PP-0349`).
   - `yang_mills_3d_mass_gap_unconditional` (`PP-0003`) no longer uses the reconstruction axiom. Its theory is a free scalar field in four dimensions, copied to every index, and its page says that.
-
-### Changed
-- **Registry of Predictions (`public/data/lab-omnibus.json`):** `178` predictions instead of `180` and `45` measured bands instead of `52`. The seven bands that left are theory values or numbers made wrong on purpose. The two predictions that left were Landauer values that their papers do not print.
-
-### Fixed
-- **Pages That Showed Unsupported Values (`dossiers/Physics/`, `dossiers/Validation/RawData/`, `public/tours.js`, `public/vertical_ray.js`):** The Landauer pages now rest on the one printed value, `0.71 +/- 0.03` kT (Jun 2014). The PPN `beta` comes from the planetary ephemerides INPOP10a (Fienga 2011), `0.999959`, instead of a lunar laser ranging paper that does not give it. The VIP-2 limit is `6.8e-43`.
 
 ## [0.19.53] - 2026-12-25
 

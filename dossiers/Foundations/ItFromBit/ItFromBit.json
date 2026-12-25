@@ -78,7 +78,7 @@
   "pedagogy": {
     "physical_picture": "Wheeler's slogan was that every thing comes from yes-or-no answers. Here is a small, honest version: `gapDetectorUnaryAST` is a program in the language Brainfuck. It reads a list of energy levels and prints one bit, gap or no gap.",
     "paper_vs_kernel_trap": "The physics is typed in beforehand. `it_from_bit` says that a program computes a property of a finite list, and nothing about the origin of the levels.",
-    "key_equation_ascii": "output = 1  <=>  the list has a gap above its lowest level",
+    "key_equation_ascii": "output = 1  <=>  0 is on the list, some level is above it, and the next level is 2 or more",
     "glossary_anchors": [
       "headline-scope-ledger"
     ],
@@ -87,7 +87,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Linear fuel lower bound in theorem it_from_bit",
-      "formal_binder": "(hfuel : (encodeUnary spec).length * 25 + 120)",
+      "formal_binder": "(hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel)",
       "what_breaks_if_dropped": "With too few steps the program is cut off before it prints its answer.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
@@ -116,5 +116,5 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Read rational levels with error bounds.",
-  "history": "John Wheeler coined 'it from bit' around 1989. For real quantum materials the question is far harder: Cubitt, Perez-Garcia and Wolf proved in 2015 that no program can decide it in general."
+  "history": "John Wheeler coined 'it from bit' around 1989. For models of quantum matter on an endless flat grid the question is far harder: Cubitt, Perez-Garcia and Wolf proved in 2015 that no program can decide it in general."
 }

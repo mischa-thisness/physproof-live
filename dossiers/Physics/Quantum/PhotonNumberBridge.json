@@ -25,18 +25,18 @@
   },
   "literature": {
     "bib_keys": [
-      "Okamoto2008",
+      "GuhaErkmenShapiro2008",
       "OpenAIMath2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Okamoto2008",
-        "ref": "New J. Phys. 10, 073033 (2008) multi-photon beam-splitt",
-        "role": "Background: a multi-photon beam-splitter experiment. The inequality has its own literature."
+        "bib_key": "GuhaErkmenShapiro2008",
+        "ref": "Section II.B, Eq. (13)",
+        "role": "Conjectured the inequality."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
-        "ref": "Upstream n-mode bosonic EPNI formalization",
+        "ref": "OpenAI, The entropy photon-number inequality, manuscript of 24 September 2026 (Lean proof: openai/math, lean/docs/273.md)",
         "role": "Vendored Lean 4 proof of the exact Guha-Erkmen-Shapiro bosonic Entropy-Photon-Number Inequality"
       },
       "modern_refinements": []
@@ -89,7 +89,7 @@
     {
       "hypothesis_label": "Finite mean photon-number energy constraint",
       "formal_binder": "(hA : FiniteEnergy ρA) (hB : FiniteEnergy ρB)",
-      "what_breaks_if_dropped": "Without FiniteEnergy hypotheses (hρ, hσ in epni_entropy_closed; hA, hB).",
+      "what_breaks_if_dropped": "The inequality itself does not need finite energy (Li 2026, arXiv:2612.28990). The Lean version needs some such limit, because its entropy must be a finite number.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Quantum.PhotonNumber.epni_entropy_closed",
       "witness_module": "PhysProof.Physics.Quantum.PhotonNumberBridge"
@@ -112,13 +112,13 @@
       "exact upstream EPNI forw",
       "monotone bosonic thermal"
     ],
-    "anti_goodhart_lesson": "Restricting inputs to Gaussian thermal states would reduce.",
+    "anti_goodhart_lesson": "Restricting the inputs to thermal states, with the same temperature in every mode, would reduce the inequality to an equality.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Derive the exact classical capacity of multi-mode phase-insensitive.",
-  "history": "Guha, Erkmen and Shapiro conjectured the inequality in 2008. It is the quantum relative of Shannon's entropy power inequality.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "open_next_step": "Derive in Lean the classical capacity of phase-insensitive Gaussian channels, which is already known on paper for a fixed input energy.",
+  "history": "Guha, Erkmen and Shapiro conjectured the inequality in 2007. An OpenAI manuscript of September 2026 gives a proof. It is the quantum relative of Shannon's entropy power inequality.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of the Lean file is recorded in PhysProof, but Yonglong Li posted a proof of the same inequality by another method in December 2026 (arXiv:2612.28990). Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
   "further_reading": [
     {
       "citation": "Guha, Erkmen & Shapiro 2008, The entropy photon-number inequality and its consequences",

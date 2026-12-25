@@ -26,14 +26,14 @@
   "literature": {
     "bib_keys": [
       "Bhatia1997",
-      "HastingsKoma2006",
+      "Weyl1912",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Bhatia1997",
-        "ref": "Matrix Analysis, Chapter III",
-        "role": "Textbook proof of Weyl's inequality."
+        "bib_key": "Weyl1912",
+        "ref": "Math. Ann. 71, 441 (1912)",
+        "role": "Proves the inequality. A textbook proof is Corollary III.2.6 in Bhatia's Matrix Analysis."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
@@ -136,7 +136,7 @@
     ]
   },
   "open_next_step": "Give explicit sizes for the network.",
-  "history": "Weyl proved the inequality in 1912, in work on how drums and rooms vibrate.",
+  "history": "Weyl proved the inequality in 1912, in a paper on the eigenvalues of partial differential equations and their use for heat radiation in a cavity.",
   "further_reading": [
     {
       "citation": "Weyl 1912, Das asymptotische Verteilungsgesetz der Eigenwerte linearer partieller Differentialgleichungen",

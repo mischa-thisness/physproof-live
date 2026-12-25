@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Loop a fixed neural network over a program written in its prompt, and it can act as any computer for as long as you let it loop. Its best description of data then matches the best program's.",
     "formal_envelope": "Holds once the number of loops and the prompt are large enough, for finitely many questions.",
-    "proof_engine": "Builds the network by hand and reads a program from the prompt."
+    "proof_engine": "Describes the network as abstract layers and reads a program from the prompt."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
@@ -31,17 +31,17 @@
     "lineage": {
       "origin": {
         "bib_key": "Kolmogorov1965",
-        "ref": "Sec. 2",
-        "role": "One universal machine simulates all others."
+        "ref": "Sec. 3",
+        "role": "There is one best way to describe data: no other is shorter by more than a constant."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
         "ref": "AsymptoticEncoderMDL",
-        "role": "Our own proof, for a repaired Theorem 1 of arXiv:2509.22445v3."
+        "role": "Our own proof of a version of Theorem 1 of Shaw, Cohan, Eisenstein and Toutanova (ICLR 2026, arXiv:2509.22445v3), for a finite set of inputs and abstract layers."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Attention picks exact winners instead of soft averages, and all numbers are fractions.",
+    "hypothesis_delta": "The inputs form a finite set. Each layer is an abstract step that runs a program interpreter, and its weights are not written out. The last layer picks an exact winner, which the paper reaches as a limit.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib supplies the general background, not this looped network.",
@@ -76,14 +76,14 @@
   },
   "pedagogy": {
     "physical_picture": "Loop a fixed transformer, feed it a program in its prompt, and it can act as any computer for as long as it may loop. Its best description of the data is then as short as the best program: that is `repaired_theorem1_encoder_asymptotic_twoPart`.",
-    "paper_vs_kernel_trap": "The original statement left out one cost: the length of the prompt is information too. `encodeSelfDelimitingTape` writes that length into the prompt, so that nothing is smuggled in for free.",
+    "paper_vs_kernel_trap": "The paper asks one limit on time and space to serve every possible input. The Lean theorem fixes a finite set of inputs instead. In the paper a program shows by itself where it ends; here `encodeSelfDelimitingTape` writes the length into the prompt.",
     "key_equation_ascii": "length of the best prompt + misfit of the data = best two-part code",
     "glossary_anchors": [
       "assert-pure-kernel",
       "lean4",
       "mathlib4"
     ],
-    "try_it": "What does it cost to say how long the message is? For a prompt of 1,000 symbols about 2 x log2(1001) = 20 extra bits. Small, but not free."
+    "try_it": "What does it cost to say how long the message is? In this theorem the length is written as a row of zeros and a one: 1,001 extra bits for a prompt of 1,000 symbols. A shorter header, the Elias gamma code, needs only 19. Small, but not free."
   },
   "counterfactuals": [
     {

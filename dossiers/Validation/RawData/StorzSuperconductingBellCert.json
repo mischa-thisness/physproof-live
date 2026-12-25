@@ -26,14 +26,13 @@
   "literature": {
     "bib_keys": [
       "Storz2023",
-      "CHSH1969",
-      "Bell1964"
+      "CHSH1969"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Bell1964",
-        "ref": "Physics 1, 195 (1964)",
-        "role": "The limit |S| <= 2 for local hidden variables."
+        "bib_key": "CHSH1969",
+        "ref": "Phys. Rev. Lett. 23, 880 (1969)",
+        "role": "The limit |S| <= 2 for local hidden variables, a form of Bell's 1964 theorem that can be tested."
       },
       "direct_formalized_source": {
         "bib_key": "Storz2023",
@@ -134,7 +133,7 @@
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.Validation.RawData.StorzSuperconductingBellCert.negControl_lhv_and_tsirelson_mutants_rejected",
+    "headline_decl": "PhysProof.Validation.RawData.StorzSuperconductingBellCert.storz_superconducting_bell_certificate",
     "informal_claim": "The published CHSH value of Storz et al. (2023) exceeds the local limit 2 by more than 5 standard errors.",
     "key_tactic_idioms": [
       "cases",
@@ -146,6 +145,6 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Replace the reconstructed table with the counts from the experiment's data release.",
-  "history": "Bell derived the limit in 1964. Storz and colleagues in Zurich reported the first loophole-free test with superconducting circuits in 2023."
+  "open_next_step": "Replace the reconstructed table with the experiment's own counts, which the authors offer on request.",
+  "history": "Bell proved in 1964 that local theories obey limits which quantum theory breaks. Clauser, Horne, Shimony and Holt gave the limit of 2 used here in 1969. Storz and colleagues in Zurich reported the first loophole-free test with superconducting circuits in 2023."
 }

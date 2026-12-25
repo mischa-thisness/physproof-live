@@ -78,7 +78,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "The one-time pad is the only cipher proved unbreakable, and this is its price: the key must be at least as long as what the message can say. No cleverness gets around it.",
+    "physical_picture": "The one-time pad is the best-known cipher with perfect secrecy, and this is the price every such cipher pays: the key must be at least as long as what the message can say. No cleverness gets around it.",
     "paper_vs_kernel_trap": "The bound assumes perfect secrecy, zero information leaked. Everyday ciphers give up exactly that: they use short keys and are safe only against limited computing power. `otp_key_min_expected_length` also needs a uniform key.",
     "key_equation_ascii": "I(M; M xor K) = 0  implies  H(M) <= E[code length of K]",
     "glossary_anchors": [
@@ -118,7 +118,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Allow a small information leak.",
-  "history": "Shannon proved in 1949 that perfect secrecy needs a key as long as the message.",
+  "history": "Shannon proved in 1949 that perfect secrecy needs at least as many possible keys as possible messages.",
   "further_reading": [
     {
       "citation": "Wegman & Carter 1981, New hash functions and their use in authentication and set equality",

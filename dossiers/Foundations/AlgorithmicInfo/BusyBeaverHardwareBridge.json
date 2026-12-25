@@ -44,7 +44,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Assumes that the B visible bits decide the next B visible bits.",
+    "hypothesis_delta": "Assumes that the B visible bits decide the next B visible bits. Its Busy Beaver function is the largest evaluation budget that a halting program of size B needs, not Rado's step count for Turing machines with n states.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib supplies the general background, not this link between chips and Busy Beaver.",

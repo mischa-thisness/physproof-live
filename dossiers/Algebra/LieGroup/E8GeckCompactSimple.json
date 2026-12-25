@@ -28,6 +28,7 @@
   },
   "literature": {
     "bib_keys": [
+      "Geck2017",
       "Humphreys1972",
       "Hall2015",
       "Viazovska2017",
@@ -36,7 +37,7 @@
     "lineage": {
       "origin": {
         "bib_key": "Humphreys1972",
-        "ref": "Chapter IV",
+        "ref": "Chapter III, Sections 11-12, and Chapter V",
         "role": "Background: the root system of E8 and its simplicity."
       },
       "direct_formalized_source": {
@@ -44,7 +45,13 @@
         "ref": "Chapters 2-3",
         "role": "Background: matrix groups have no small subgroups."
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "Geck2017",
+          "ref": "Section 3 and Theorem 4.6",
+          "role": "Builds the simple Lie algebra directly from its root system; used here for E8."
+        }
+      ]
     },
     "hypothesis_delta": "Packages compactness, connectedness, Hausdorff separation, nonabelianity, abstract normal-subgroup dichotomy, and Banach-algebra no-small-subgroups.",
     "ecosystem_parity": {
@@ -80,7 +87,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "E8 is the largest of the five exceptional symmetries, the ones that fit no family. It has 248 dimensions, and its 240 roots form the densest possible packing of spheres in eight dimensions. Simple means that it cannot be split into smaller symmetries.",
+    "physical_picture": "E8 is the largest of the five exceptional symmetries, the ones that fit no family. It has 248 dimensions. Its 240 roots generate the E8 lattice, which gives the densest possible packing of spheres in eight dimensions. Simple means that it cannot be split into smaller symmetries.",
     "paper_vs_kernel_trap": "Simplicity of the Lie algebra is not enough for the group, which might be disconnected or have a centre. The file therefore also proves compactness, connectedness and a trivial centre.",
     "key_equation_ascii": "dim E8 = 248 = 8 + 240;   center(E8) = {1}",
     "glossary_anchors": [
@@ -134,7 +141,7 @@
     ]
   },
   "open_next_step": "Prove that this group is simply connected.",
-  "history": "Killing found E8 in 1888 and Cartan confirmed it. Viazovska proved the packing result in 2017.",
+  "history": "Killing found E8 in 1887 and published it in the next years, and Cartan confirmed it. Viazovska proved the packing result in 2016 and published it in 2017.",
   "further_reading": [
     {
       "citation": "Garibaldi 2016, E8, the most exceptional group",

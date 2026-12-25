@@ -39,7 +39,7 @@
       },
       "direct_formalized_source": {
         "bib_key": "Pastawski2015",
-        "ref": "Sec. 2",
+        "ref": "Secs. 2 and 5.3",
         "role": "Pushes operations from the inside to the edge."
       },
       "modern_refinements": []
@@ -64,7 +64,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "The code with three three-level particles.",
       "where_idealization_breaks": [
-        "Real holographic codes recover the message only approximately."
+        "In holography itself the message is expected to be recovered only approximately."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -132,5 +132,5 @@
     ]
   },
   "open_next_step": "Extend it to networks with several layers.",
-  "history": "Almheiri, Dong and Harlow explained in 2015 that holography works like an error-correcting code. Pastawski, Yoshida, Harlow and Preskill built network models the same year."
+  "history": "Cleve, Gottesman and Lo gave this three-particle code in 1999, to share a quantum secret. Almheiri, Dong and Harlow explained in 2015 that holography works like an error-correcting code. Pastawski, Yoshida, Harlow and Preskill built network models the same year."
 }

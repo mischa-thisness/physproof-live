@@ -31,7 +31,7 @@
     "lineage": {
       "origin": {
         "bib_key": "Humphreys1972",
-        "ref": "Chapter 19",
+        "ref": "Section 19.3, The algebra G2",
         "role": "Background: G2 among the exceptional simple types."
       },
       "direct_formalized_source": {
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Certifies G2 simplicity at the global compact topological group level via NoSmallSubgroups.",
+    "hypothesis_delta": "Proves simplicity for the compact topological group itself: its only closed connected normal subgroups are the trivial one and the whole group. NoSmallSubgroups takes the place of smoothness.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib supplies the general background, not the compact group G2.",
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "The octonions are the last number system in which lengths still multiply, and they pay for it by losing associativity. G2 is the group of moves that leave octonion multiplication intact. It sits inside the 21 rotations of seven-dimensional space.",
+    "physical_picture": "The octonions are the last number system in which lengths still multiply, and they pay for it by losing associativity. G2 is the group of moves that leave octonion multiplication intact. It sits inside the 21-dimensional group of rotations of seven-dimensional space.",
     "paper_vs_kernel_trap": "Papers call G2 a smooth 14-dimensional group. `CompactSimpleLieGroup` asks for topological properties instead: compact, connected and without small subgroups.",
     "key_equation_ascii": "G2 := Aut(O), Center(G2) = {1}, CompactSimpleLieGroup(G2)",
     "glossary_anchors": [
@@ -83,7 +83,7 @@
       "assert-pure-kernel",
       "pp-pillars"
     ],
-    "try_it": "Octonions are not associative: for the quaternion units i, j and a new unit l, the products (i j) l and i (j l) differ by a sign. A symmetry in G2 must respect every such product. That is why only 14 of the 21 rotations survive."
+    "try_it": "Octonions are not associative: for the quaternion units i, j and a new unit l, the products (i j) l and i (j l) differ by a sign. A symmetry in G2 must respect every such product. That is why only 14 of the 21 independent directions of rotation survive."
   },
   "counterfactuals": [
     {
@@ -118,7 +118,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Prove that the dimension is 14.",
-  "history": "Killing and Cartan found G2 before 1900. Cartan identified it with the symmetries of the octonions in 1914.",
+  "history": "Killing and Cartan found G2 before 1900. Cartan noted in 1908 that the symmetries of the octonions form a simple group of dimension 14, and in 1914 that this group is the compact form of G2.",
   "further_reading": [
     {
       "citation": "Baez 2002, The octonions",

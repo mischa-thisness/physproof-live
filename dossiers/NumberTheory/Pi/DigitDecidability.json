@@ -39,7 +39,7 @@
     "lineage": {
       "origin": {
         "bib_key": "Kolmogorov1965",
-        "ref": "Sec. 1",
+        "ref": "Sec. 3",
         "role": "Measures randomness by the length of programs."
       },
       "direct_formalized_source": {
@@ -83,7 +83,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Is pi random? Its digits pass every test of chance we have, yet a short program prints them all, so in the strict sense they are not random. The other half shows why a computer can always decide how to round: `tableMakersDilemma_defeat`.",
+    "physical_picture": "Is pi random? Its digits pass the usual counts of how often each short string turns up, yet a short program prints them all, so in the strict sense they are not random. The other half shows why a computer can always decide how to round: `tableMakersDilemma_defeat`.",
     "paper_vs_kernel_trap": "Knowing a number to any accuracy does not give its digits. Is 0.4999... going to stay below one half? `HasEffectiveIrrationalityBound` limits how long the doubt can last.",
     "key_equation_ascii": "run of 0s or 9s starting at digit n  <=  (M - 1) n + K",
     "glossary_anchors": [
@@ -91,7 +91,7 @@
       "pi-normality",
       "assert-pure-kernel"
     ],
-    "try_it": "Digits 762 to 767 of pi are 999999. Feynman joked that he would recite pi up to there and end with 'nine nine nine nine nine nine and so on'. With the best known M for pi, 7.1, a run from digit n is at most about 6.1 n digits long, plus a constant."
+    "try_it": "Digits 762 to 767 of pi are 999999. Douglas Hofstadter wrote that as a schoolboy he dreamed of reciting pi up to there and then saying 'and so on!'. The joke is often credited to Feynman, without a clear source. With M about 7.1, the value published in 2020, a run from digit n is at most about 6.1 n digits long, plus a constant. The PiExponentBridge page allows any M above 2, which gives about n digits."
   },
   "counterfactuals": [
     {

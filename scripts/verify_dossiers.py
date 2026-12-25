@@ -86,6 +86,23 @@ MANUAL_PRIMARY_SOURCE_EXEMPTIONS: dict[str, str] = {
     "PrimeNumberTheoremAnd": "Open-source Lean 4 complex analysis repository",
     "BatteriesLean": "Open-source Lean 4 Batteries repository",
     "PhysProof2026": "Primary PhysProof Lean 4 repository",
+    "Givens1954": "Oak Ridge National Laboratory report ORNL-1574 (1954, no DOI)",
+    "Goodhart1975": "Papers in Monetary Economics Vol. I, Reserve Bank of Australia (1975, no DOI)",
+    "Hilbert1917": "Nachrichten der Gesellschaft der Wissenschaften zu Goettingen (1917, no DOI)",
+    "HintonZemel1993": "NeurIPS 6 proceedings paper (1993, publisher assigns no DOI)",
+    "Jost1957": "Helvetica Physica Acta 30, 409-416 (1957, no DOI)",
+    "LiebThirring1976": "Princeton University Press festschrift chapter (1976, no DOI)",
+    "Meyer1988": "MIT Ph.D. thesis (1988, no DOI)",
+    "Myrheim1978": "CERN preprint CERN-TH-2538 (1978, no DOI)",
+    "Penrose1968": "Battelle Rencontres lecture notes, W. A. Benjamin (1968, no DOI)",
+    "ReedSimon1978": "Classic 1978 monograph (Academic Press Vol. IV, pre-DOI)",
+    "Riemann1859": "Monatsberichte der Berliner Akademie (1859, pre-DOI)",
+    "Rokhlin1949": "Izvestiya Akademii Nauk SSSR Ser. Mat. 13, 329-340 (1949, pre-DOI)",
+    "Simon1984": "Perspectives in Mathematics chapter (Birkhaeuser 1984, no DOI)",
+    "Sinai1994": "Princeton Mathematical Series Vol. 44 monograph (1994, no DOI)",
+    "Tao2025Mathstodon0725": "Public Mathstodon post of 25 July 2025 (primary web release)",
+    "Tao2026Mathstodon0827": "Public Mathstodon post of 27 August 2026 (primary web release)",
+    "Wigner1957": "Oak Ridge National Laboratory report ORNL-2309, pp. 59-70 (1957, no DOI)",
 }
 
 

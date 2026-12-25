@@ -25,24 +25,24 @@
   },
   "literature": {
     "bib_keys": [
-      "Arnold1989",
+      "SiegelYao2025",
       "OpenAIMath2026",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Arnold1989",
-        "ref": "General reference",
-        "role": "Background on phase-space volume."
+        "bib_key": "SiegelYao2025",
+        "ref": "Conjecture A",
+        "role": "States as a conjecture the exact rule proved here."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
-        "ref": "OAI.HigherDimensionalBallPacking",
+        "ref": "OAI.HigherDimensionalBallPacking; formalizes \"Symplectic Ball Packings in Higher Dimensions\" (OpenAI, 23 September 2026)",
         "role": "Upstream Lean 4 proof of the volume plus pairwise-capacity characterization for symplectic."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Requires complex dimension n >= 3 (real phase-space dimension 2n >= 6), where higher-dimensional symplectic flexibility makes strict total-volume.",
+    "hypothesis_delta": "Requires complex dimension n >= 3 (real phase-space dimension 2n >= 6), where total volume and the two-ball test are the only obstructions.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Mathlib4 has alternating bilinear forms and manifolds but no Gromov non-squeezing or symplectic ball-packing theorems.",
@@ -62,7 +62,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Pure mathematical symplectic embeddings of k closed Euclidean balls into an open ball in standard symplectic R^(2n).",
       "where_idealization_breaks": [
-        "In real dimension 4 (2-DOF Hamiltonian systems, n = 2), intermediate ECH and J-holomorphic curve obstructions."
+        "In real dimension 4 (2-DOF Hamiltonian systems, n = 2), further obstructions appear, for example for five equal balls. They can be derived from J-holomorphic curves or from ECH capacities."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -76,7 +76,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Hamilton's flows can bend a ball into any shape, but they cannot squeeze it through too small a hole. That is Gromov's camel. How many symplectic balls fit in a bigger one? In six dimensions and up, only two simple tests matter.",
+    "physical_picture": "Hamilton's flows can bend a ball into many strange shapes, but they can never make it fit into a narrower tube, nor squeeze it through too small a hole. The hole is Gromov's camel. How many symplectic balls fit in a bigger one? In six dimensions and up, only two simple tests matter.",
     "paper_vs_kernel_trap": "Here r_i and R are capacities, pi times radius squared, not radii. In radii the second test reads r_i^2 + r_j^2 < R^2. The number n counts pairs of coordinates, so n >= 3 means real dimension at least 6.",
     "key_equation_ascii": "packing exists  <=>  sum r_i^n < R^n  and  r_i + r_j < R for i != j   (r, R are capacities)",
     "glossary_anchors": [
@@ -90,7 +90,7 @@
     {
       "hypothesis_label": "Higher complex dimension threshold n >= 3 (real dimensi)",
       "formal_binder": "(hn : 3 ≤ n)",
-      "what_breaks_if_dropped": "At n = 2 (symplectic R^4), volume and pairwise two-ball capacity bounds remain necessary, but sufficiency.",
+      "what_breaks_if_dropped": "At n = 2 (symplectic R^4), volume and pairwise two-ball capacity bounds remain necessary, but they are no longer sufficient.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -131,7 +131,7 @@
     ]
   },
   "open_next_step": "Bridge OAI.HigherDimensionalBallPacking symplectic embeddings to PhysProof.Symplectic.IsSymplecticMap on EuclideanSpace R (Fin n) x EuclideanSpace R (Fin n).",
-  "history": "Gromov found the two-ball obstruction in 1985. McDuff and Polterovich found further obstructions in dimension four in 1994.",
+  "history": "Gromov found the two-ball obstruction in 1985, and the limit for five equal balls in dimension four. McDuff and Polterovich settled six, seven and eight equal balls in 1994, and Biran the remaining numbers in 1997. Siegel and Yao conjectured the rule on this page in 2023.",
   "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
   "further_reading": [
     {

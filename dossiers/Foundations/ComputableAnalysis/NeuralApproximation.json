@@ -25,24 +25,31 @@
   },
   "literature": {
     "bib_keys": [
+      "Yarotsky2017",
       "Cybenko1989",
-      "Hornik1991",
+      "HornikStinchcombeWhite1989",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
         "bib_key": "Cybenko1989",
         "ref": "Math. Control Signals Syst. 2, 303 (1989)",
-        "role": "First theorem of this kind, for sigmoid neurons."
+        "role": "One of the first theorems of this kind, for sigmoid neurons. Funahashi, and Hornik, Stinchcombe and White, published similar ones the same year."
       },
       "direct_formalized_source": {
-        "bib_key": "Hornik1991",
-        "ref": "Neural Networks 4, 251 (1991)",
-        "role": "Extends it to general neurons."
+        "bib_key": "HornikStinchcombeWhite1989",
+        "ref": "Neural Networks 2, 359 (1989), Lemmas A.3 to A.5",
+        "role": "Same route, by Stone-Weierstrass and products of cosines, for squashing neurons. The difference of two ReLU hinges is such a neuron."
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "Yarotsky2017",
+          "ref": "arXiv:1610.01145, Proposition 2",
+          "role": "Deep ReLU networks approximate x^2 with an error that falls exponentially in the depth. Also formalized in this module."
+        }
+      ]
     },
-    "hypothesis_delta": "Uses Stone-Weierstrass instead of Hahn-Banach and Fourier transforms of measures.",
+    "hypothesis_delta": "Uses Stone-Weierstrass and products of cosines, as Hornik, Stinchcombe and White did in 1989, instead of Cybenko's Hahn-Banach and Fourier transforms of measures.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Has Stone-Weierstrass, but no neural networks.",
@@ -136,7 +143,7 @@
     ]
   },
   "open_next_step": "Bound the number of neurons for Lipschitz functions.",
-  "history": "Cybenko and Hornik proved such theorems around 1989 to 1991. Leshno and co-authors showed in 1993 that any non-polynomial neuron will do.",
+  "history": "Funahashi, Cybenko, and Hornik with Stinchcombe and White proved such theorems in 1989; in 1991 Hornik extended them to every continuous, bounded, non-constant neuron. Leshno and co-authors showed in 1993 that any non-polynomial neuron will do.",
   "further_reading": [
     {
       "citation": "Leshno, Lin, Pinkus & Schocken 1993, Multilayer feedforward networks with a nonpolynomial activation function can approximate any function",
