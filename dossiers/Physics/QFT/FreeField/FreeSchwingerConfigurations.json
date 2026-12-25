@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Standard axioms only."
+    "audit_notes": "Uses only the three standard axioms of Lean."
   },
   "literature": {
     "bib_keys": [

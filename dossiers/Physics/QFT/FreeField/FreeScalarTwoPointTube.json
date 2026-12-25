@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Turning real time into imaginary time turns oscillation into decay. Here this is exact, because the free field creates one particle of mass m.",
-    "paper_vs_kernel_trap": "`twoPoint_control` tests the direction of the tube. It does not show that the free field meets the hypotheses of the reconstruction axiom; FreeSchwingerOSAxioms does that.",
+    "paper_vs_kernel_trap": "`twoPoint_control` tests the direction of the tube. It does not show that the free field meets the hypotheses of the reconstruction axiom; FreeSchwingerOSAxioms contains the proof.",
     "key_equation_ascii": "F(z) = <phi(f) Omega, U(z1 - z0) phi(g) Omega>",
     "glossary_anchors": [
       "aqft-wightman"
