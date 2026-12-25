@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.48] - 2026-12-24
+
+### Fixed
+- **Evidence Grades (`scripts/empirical_grades.py`, `scripts/metadata_v2.py`, `scripts/chronicle_build.py`, `scripts/verify_dossiers.py`):** `72` modules carry a lower grade, `62` of them `E0`. Modules with a laboratory check go from `93` to `34`, links from `2,701` to `683`, and theorems with both a laboratory check and a chip from `5` to `2`. A module earns `E4` or `E3.5` only by being named in `scripts/empirical_grades.py`, which also lists the recorded values that are theory numbers or whose number or source does not hold. No theorem or proof changed.
+- **Pillar Pages (`dossiers/`):** The pillar pages are rewritten in full sentences, with corrected novelty and credit lines, a small worked number, a short history and plain limits. The size limits are now `7,000 B` (deep) and `4,000 B` (standard).
+- **Graph Start-Up (`public/graph.js`):** The graph no longer uses two variables before they are set.
+
 ## [0.19.47] - 2026-12-24
 
 ### Added
