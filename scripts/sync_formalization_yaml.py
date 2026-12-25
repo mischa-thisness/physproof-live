@@ -260,7 +260,7 @@ DEFAULT_STATIC_METADATA: dict[str, Any] = {
             "into one of the 9 canonical GUT-PCI unification pillars (operator-spectral, quantum-info, "
             "qft-gauge-geometry, many-body-condensed, classical-pde, gravity-holography, compute-info-silicon, "
             "number-theory-zeta, empirical-epistemic) with honest scope grades (whole, clauses, special_case, "
-            "conditional_on, toy_model) and exact kernel axiom closures recorded in alignment.statements. "
+            "conditional_on, toy_model, refutes) and exact kernel axiom closures recorded in alignment.statements. "
             "Pure-kernel flagship mathematical landmarks are promoted in status.main_results and verified at "
             "compile time to depend only on propext, Classical.choice, and Quot.sound. status.axioms includes "
             "live project axioms, vendored axioms (0 across all vendored trees), and native_decide compiler-trust "

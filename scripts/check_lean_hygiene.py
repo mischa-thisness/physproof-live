@@ -308,13 +308,15 @@ APACHE_FORBIDDEN_SUBLICENSE_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
 
 TRUST_HEADLINE_RE = re.compile(
     r"\*\*Headline Scope Grades\*\*[^\n]*\*\*(\d+)\*\*\s+pillar headlines\s*\("
-    r"`whole=(\d+)`,\s*`clauses=(\d+)`,\s*(?:`special_case=(\d+)`,\s*)?`conditional_on=(\d+)`,\s*`toy_model=(\d+)`\)"
+    r"`whole=(\d+)`,\s*`clauses=(\d+)`,\s*(?:`special_case=(\d+)`,\s*)?`conditional_on=(\d+)`,\s*`toy_model=(\d+)`"
+    r"(?:,\s*`refutes=(\d+)`)?\)"
 )
 README_HEADLINE_RE = re.compile(
     r"Complete\s+(\d+)-Headline\s+Graded\s+Scope\s+Ledger\s*\([^\n]*?:\s*"
     r"(\d+)\s+<code>whole</code>\s*·\s*(\d+)\s+<code>clauses</code>\s*·\s*"
     r"(?:(\d+)\s+<code>special_case</code>\s*·\s*)?"
-    r"(\d+)\s+<code>conditional_on</code>\s*·\s*(\d+)\s+<code>toy_model</code>\)"
+    r"(\d+)\s+<code>conditional_on</code>\s*·\s*(\d+)\s+<code>toy_model</code>"
+    r"(?:\s*·\s*(\d+)\s+<code>refutes</code>)?\)"
 )
 
 
@@ -884,7 +886,7 @@ def check_trust_md_parity(repo: Path, violations: dict[str, list[str]]) -> None:
     trust_txt = trust_p.read_text(encoding="utf-8", errors="replace")
 
     ledger_total = 0
-    ledger_grades = {g: 0 for g in ("whole", "clauses", "special_case", "conditional_on", "toy_model")}
+    ledger_grades = {g: 0 for g in ("whole", "clauses", "special_case", "conditional_on", "toy_model", "refutes")}
     for src_p in [ledger_p, *_shard_gate_files(repo)]:
         src_txt = src_p.read_text(encoding="utf-8", errors="replace")
         rel_lbl = src_p.relative_to(repo).as_posix()
@@ -896,11 +898,11 @@ def check_trust_md_parity(repo: Path, violations: dict[str, list[str]]) -> None:
         active = re.split(r"/--\r?\nerror:", src_txt.split("assert_headline_scope_count")[0])[0]
         file_grades = {
             g: len(re.findall(rf"\(grade\s*:=\s*{g}\b", active))
-            for g in ("whole", "clauses", "special_case", "conditional_on", "toy_model")
+            for g in ("whole", "clauses", "special_case", "conditional_on", "toy_model", "refutes")
         }
         other_grades_total = sum(
             len(re.findall(rf"\(grade\s*:=\s*{g}\b", active))
-            for g in ("more_general", "statement_only", "refutes")
+            for g in ("more_general", "statement_only")
         )
         if sum(file_grades.values()) + other_grades_total != file_total:
             violations["trust_md_parity"].append(
@@ -910,6 +912,9 @@ def check_trust_md_parity(repo: Path, violations: dict[str, list[str]]) -> None:
         ledger_total += file_total
         for g in ledger_grades:
             ledger_grades[g] += file_grades[g]
+
+    def _opt_int(match: re.Match[str], idx: int) -> int:
+        return int(match.group(idx)) if (match.lastindex or 0) >= idx and match.group(idx) is not None else 0
 
     m_trust = TRUST_HEADLINE_RE.search(trust_txt)
     if not m_trust:
@@ -921,9 +926,10 @@ def check_trust_md_parity(repo: Path, violations: dict[str, list[str]]) -> None:
     t_grades = {
         "whole": int(m_trust.group(2)),
         "clauses": int(m_trust.group(3)),
-        "special_case": int(m_trust.group(4)) if m_trust.group(4) is not None else 0,
+        "special_case": _opt_int(m_trust, 4),
         "conditional_on": int(m_trust.group(5)),
         "toy_model": int(m_trust.group(6)),
+        "refutes": _opt_int(m_trust, 7),
     }
     if t_total != ledger_total or t_grades != ledger_grades:
         violations["trust_md_parity"].append(
@@ -949,9 +955,10 @@ def check_trust_md_parity(repo: Path, violations: dict[str, list[str]]) -> None:
         p_grades = {
             "whole": int(m_page.group(2)),
             "clauses": int(m_page.group(3)),
-            "special_case": int(m_page.group(4)) if m_page.group(4) is not None else 0,
+            "special_case": _opt_int(m_page, 4),
             "conditional_on": int(m_page.group(5)),
             "toy_model": int(m_page.group(6)),
+            "refutes": _opt_int(m_page, 7),
         }
         if p_total != ledger_total or p_grades != ledger_grades:
             violations["readme_md_parity"].append(

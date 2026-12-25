@@ -251,8 +251,8 @@ export const DOC_META = Object.freeze({
     summary: 'End-to-end 4-repo kernel, taxonomy, simplex, SPDX Gate-20 firewall, and primary-literature reconciliation blueprint across 114 non-snippet sources and 70 audited claims.',
   },
   'physproof:docs/research/DR-20261223-49DF_physproof_12h_flagship_expedition.md': {
-    date: '2026-12-23', docType: 'research', signal: 'Grade A · 96%', words: 4354,
-    summary: '4-repo epistemic audit and primary literature synthesis ranking four 12-hour flagship formalization arenas across PhysProof.',
+    date: '2026-12-22', docType: 'research', signal: 'Grade A · 96% · 97/100', words: 4354,
+    summary: 'Grade-A 4-repo epistemic audit and primary-literature synthesis crowning the Constructive Yang-Mills, FMS Higgs, 3D Singer-Gribov & GrandUnification Capstone flagship expedition.',
   },
   'forge:docs/research/2026-12-23_tauceti_t1_pr_readiness_receipt.md': {
     date: '2026-12-23', docType: 'research', signal: 'TauCeti · 7/7', words: 1755,
@@ -555,10 +555,6 @@ export const DOC_META = Object.freeze({
   'physproof:docs/research/2026-12-23_constructive_ym_fms_gribov_expedition.md': {
     date: '2026-12-23', docType: 'research', signal: 'DR-20261223-49DF · 4 Axioms Retired · #lab/ym', words: 1200,
     summary: 'Synthesis monograph for the DR-20261223-49DF Flagship Expedition: 4D Durhuus-Frohlich Wilson loop area law (PP-0254), FMS composite Higgs (PP-0255), 3D S^3 Singer-Gribov obstruction (PP-0256), 4 live axioms retired (67 -> 63), FP64 SU(2)/SU(3) lattice MC & 3D Gribov horizon discovery, pure-CIC_0 dual-Wasm certs, and lazy #lab/ym.',
-  },
-  'physproof:docs/research/DR-20261223-49DF_physproof_12h_flagship_expedition.md': {
-    date: '2026-12-22', docType: 'research', signal: 'Grade A · 96% · 97/100', words: 5100,
-    summary: 'Grade-A 4-repo epistemic audit and primary-literature synthesis crowning the Constructive Yang-Mills, FMS Higgs, 3D Singer-Gribov & GrandUnification Capstone flagship expedition.',
   },
   'physproof:docs/research/2026-12-21_weakbsd_wave3_radcom_multikernel_gems_receipt.md': {
     date: '2026-12-21', docType: 'receipt', signal: 'con-ron · 142G Cliff · PP-0249..0251', words: 2899,
