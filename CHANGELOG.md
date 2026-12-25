@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.49] - 2026-12-24
+
 ### Added (`#graph` `3D α` Ray-Traced Live Observatory & 4K Auto-Director — `DR-20261225-A8D6`)
 - **SIMD128 `#![no_std]` 3D Minkowski Kernel (`crates/physproof-graph/src/lib.rs`, `public/graph.wasm` `29,936 B` raw / `10,557 B` Brotli-11):** Added monotonic 67-layer Minkowski Causal DAG Depth (`Z: CAUSAL`), `8-STACK`, and `DEBT` potential-well 3D layouts (`4,610/4,610` non-barrel imports strictly $\Delta z > 0$), barrel exclusion (`PhysProof.All` / `PhysProof.Omnibus`), `1,120–1,155` Murray's-law 3D cubic Bezier vascular trunks (`3.99\times` compression), `set_z_clip_3d`, and `6.9 \mu\text{s}` SIMD128 `pick_node_3d` ray-cone hit-testing (`+0 B` cold boot).
 - **Clean-Room WGSL Hybrid Analytic Ray-Cast Crystal Observatory & `64^3` L1-SH Froxel GI (`public/graph_3d_shaders.js`, `public/graph_3d.js`, `public/graph.js`, `public/graph.css`):** Added opt-in `#graph-3d-alpha` (`3D α`) toolbar toggle with `800 ms` `2D <-> 3D` continuous morphing (`0.131 ms` p50 / `0.197 ms` p99 4K GPU pass time, `228–236 FPS` at `3840x2160` on RTX 5090), 6 analytic ray-cast polyhedral hulls decoupled from Sellmeier `CIC_0` cubic-diamond dispersion (`IOR 2.417`), equatorial `E3/E4` rings, CSR-masked Minkowski double causal light cones ($J^-(u)$ / $J^+(u)$), per-frame `64^3` (`8.0 MiB` desktop) / `32^3` (`0.5 MiB` mobile) L1-SH emissive froxel compute GI, and a Tier-M2 WebGL2 (`GLSL ES 3.00`) fallback.

@@ -13,7 +13,7 @@ repository-code: "https://github.com/mischa-thisness/physproof-live"
 url: "https://physproof.thisness.us/"
 license: MIT
 license-url: "https://github.com/mischa-thisness/physproof-live/blob/main/LICENSE"
-version: "0.19.48"
+version: "0.19.49"
 date-released: 2026-12-24
 identifiers:
   - type: url
