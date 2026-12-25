@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Models Tao's red-team/blue-team review asymmetry as pure indexed-set algebra paired with a real-valued finite-budget.",
-    "formal_envelope": "Covers indexed union vulnerability and detection operators (blueVuln, redFound), set-difference residual monotone-antitone.",
-    "proof_engine": "Pure-kernel set extensionality, De Morgan intersections, and linarith bounds."
+    "plain_thesis": "Builders are only as good as their weakest member, since every gap counts. Attackers are as good as their best, since any find helps. This writes the rule down with sets.",
+    "formal_envelope": "Holds for any sets of flaws, builders and attackers. A second part counts what a limited number of reviewers can handle.",
+    "proof_engine": "Algebra of sets and simple inequalities."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.ProofEconomy.coverage_not_necessary"
     ],
-    "audit_notes": "Pure-kernel CC0-1.0 set-theoretic and real-arithmetic formalization gated by assert_no_sorry and assert_pure_kernel."
+    "audit_notes": "Fully proved. The mathematics is elementary."
   },
   "literature": {
     "bib_keys": [
@@ -33,24 +33,24 @@
     "lineage": {
       "origin": {
         "bib_key": "Tao2026ICM",
-        "ref": "Mastodon 2025-07-25 / ICM 2026 lecture",
-        "role": "Articulates red-team versus blue-team asymmetry in AI-assisted mathematics"
+        "ref": "Remarks of July 2025",
+        "role": "Compares red and blue teams in mathematics."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "Math 2.0, Compiled companion RedBlueTeam",
-        "role": "Formalizes weakest-link flaw unions, additive detections, and triage dilution in Lean 4"
+        "ref": "ProofEconomy.RedBlueTeam",
+        "role": "Our own proof."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Models defects and detections as static indexed set unions (blueVuln, redFound) instead of stochastic audits.",
+    "hypothesis_delta": "Each flaw is found or not; nothing is left to chance.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Uses Mathlib Set and Order.",
-      "physlib_physlean": "Absent",
-      "coq_rocq": "Absent",
-      "isabelle_afp": "Absent",
-      "other_lean": "In-house Math 2.0 companion formalization"
+      "mathlib4": "Mathlib supplies the general background, not this small model.",
+      "physlib_physlean": "No PhysLean formalization of this small model is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this small model is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this small model is recorded here.",
+      "other_lean": "No other Lean formalization of this small model is recorded here."
     }
   },
   "empirical": {
@@ -61,9 +61,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Arbitrary indexed set families with deterministic flaw membership and scalar.",
+      "validity_envelope": "Fixed sets of flaws and finds.",
       "where_idealization_breaks": [
-        "Correlated multi-step bugs requiring joint contributor interaction"
+        "Flaws that arise only when two parts meet are not covered."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,20 +77,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Workflow analogy: blue-team vulnerabilities union into blueVuln while red-team finds subtract out in residual.",
-    "paper_vs_kernel_trap": "In the unbudgeted set model, expanding the red team is unconditionally antitone on residual flaws.",
-    "key_equation_ascii": "residual(B, R) = (U_{i in B} vuln(i)) \\ (U_{j in R} finds(j))",
+    "physical_picture": "Builders, the blue team, are only as good as their weakest member, since every gap counts. Attackers, the red team, are as good as their best, since any find helps. What stays open is `residual`: the builders' flaws minus the finds.",
+    "paper_vs_kernel_trap": "More attackers never hurt if someone reads all their reports. With a limited number of readers, false alarms crowd out real ones: `dilution_iff_triage_binding`.",
+    "key_equation_ascii": "open flaws = (all flaws of builders) minus (all finds of attackers)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "blind-lean-audit",
       "linarith"
-    ]
+    ],
+    "try_it": "Suppose reviewers can read 100 reports. Ten real finds and 90 false ones: all ten are read. Add 100 more false alarms and, reading at random, only about five of the ten are seen."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Disjointness of false red-team findings from blue vulne",
       "formal_binder": "(hfalse : Disjoint (finds j) (blueVuln vuln B))",
-      "what_breaks_if_dropped": "In false_findings_absorbed, dropping (hfalse : Disjoint (finds j) (blueVuln vuln B)).",
+      "what_breaks_if_dropped": "If a supposedly false find hits a real flaw, it changes what stays open.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -108,16 +109,17 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.ProofEconomy.mem_blueVuln_iff",
-    "informal_claim": "Defines blueVuln vuln B as the indexed union of vulnerability sets vuln.",
+    "informal_claim": "A flaw is among the builders' flaws exactly if at least one builder has it.",
     "key_tactic_idioms": [
       "exact",
       "rw",
       "have",
       "linarith"
     ],
-    "anti_goodhart_lesson": "Counterexample witnesses coverage_not_necessary and replace_can_hurt prevent conflating full union coverage.",
+    "anti_goodhart_lesson": "A single careless builder can undo the work of many. Adding people is not always progress.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend deterministic flaw sets to stochastic detection rates and Bayesian."
+  "open_next_step": "Give each attacker a chance of finding a flaw.",
+  "history": "Red teams come from military war games. Terence Tao applied the picture to mathematics with AI in 2025."
 }
