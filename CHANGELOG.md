@@ -5,7 +5,13 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.19.54] - 2026-12-25
+
+### Changed (Yang–Mills and Reconstruction Axioms Restated)
+- **Pages for the Two Restated Axioms (`dossiers/`, `public/data/` — 2026-12-25):** for `PhysProof` PR #39. The old Yang–Mills axiom and the old reconstruction axiom could both be proved from the rest of the library, so they assumed nothing. The new ones are real assumptions, and the first one assumes a form of an open problem. The pages say so, and say which parts of the prize problem it leaves out.
+  - Nine new pages: `SchwingerHierarchy`, `SchwingerHierarchyControls`, `SchwingerFamily`, `SchwingerFamilyControls`, `SchwingerFamilyOneField`, `WilsonContinuumLimit`, `YangMillsFields`, `YangMillsFieldsControls` and `FreeScalarTwoPointTube`.
+  - Six pages have new texts: `Reconstruction`, `YangMillsMassGap`, `GrandUnification`, `MassGapFromOS`, `MassGapFromLattice` and `HeadlineScopeLedger`. `MassGapFromOS` is now graded `conditional_on` and `MassGapFromLattice` `toy_model`, because their theorems have scope entries now (`PP-0347`–`PP-0349`).
+  - `yang_mills_3d_mass_gap_unconditional` (`PP-0003`) no longer uses the reconstruction axiom. Its theory is a free scalar field in four dimensions, copied to every index, and its page says that.
 
 ### Changed
 - **Registry of Predictions (`public/data/lab-omnibus.json`):** `178` predictions instead of `180` and `45` measured bands instead of `52`. The seven bands that left are theory values or numbers made wrong on purpose. The two predictions that left were Landauer values that their papers do not print.

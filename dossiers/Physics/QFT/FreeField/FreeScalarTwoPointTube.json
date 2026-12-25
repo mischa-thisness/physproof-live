@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FreeScalarTwoPointTube",
+  "fingerprints": {
+    "decl_sig_sha256": "78259690217f8fdf9154548828cb0c46016fef6416f937550b831b2db82af4be",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Shows for the free scalar field that its smeared two-point function has some of the analytic properties that the reconstruction axiom promises.",
+    "formal_envelope": "Mass m > 0. The function is holomorphic on the ordered tube, has the Wightman functions as boundary values and decays in imaginary time.",
+    "proof_engine": "Restates known facts about the future tube in the coordinates of the Schwinger tie."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard axioms only. Two points and smeared fields; the link for n points, which `SchwingerTie` asks for, is not proved."
+  },
+  "literature": {
+    "bib_keys": [
+      "StreaterWightman1964",
+      "OsterwalderSchrader1973"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "StreaterWightman1964",
+        "ref": "Section 3-3",
+        "role": "Wightman functions as boundary values of analytic functions"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSchrader1973",
+        "ref": "Commun. Math. Phys. 31 (1973)",
+        "role": "Link to Euclidean correlations"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Two points only, with test functions already applied.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not surveyed.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Builds on FreeScalarFutureTubeCorrelation and FreeScalarSchwartzTie."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Free scalar field of mass m > 0 in four dimensions.",
+      "where_idealization_breaks": [
+        "Nothing is said about interacting fields or about more than two points."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Turning real time into imaginary time turns oscillation into decay. Here this is exact, because the free field creates one particle of mass m.",
+    "paper_vs_kernel_trap": "`twoPoint_control` tests the direction of the tube. It does not show that the free field meets the hypotheses of the reconstruction axiom.",
+    "key_equation_ascii": "F(z) = <phi(f) Omega, U(z1 - z0) phi(g) Omega>",
+    "glossary_anchors": [
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive mass",
+      "formal_binder": "(hm : 0 < m)",
+      "what_breaks_if_dropped": "The module inherits this condition from the free field; massless fields are not treated.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.FreeScalarTwoPointTube.twoPoint_control",
+    "informal_claim": "For some test function the free two-point function is holomorphic on the tube, has the right boundary values and is smaller at a positive imaginary time than at 0.",
+    "key_tactic_idioms": [
+      "DifferentiableAt.comp",
+      "Tendsto.congr'",
+      "Pi.single_eq_same"
+    ],
+    "anti_goodhart_lesson": "Test the direction of an analytic continuation on a field you know.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend this from two points to all n-point functions."
+}

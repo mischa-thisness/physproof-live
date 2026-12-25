@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Physics.QFT.Axioms.SchwingerFamilyOneField",
+  "fingerprints": {
+    "decl_sig_sha256": "433b713c351377a9d25d1124b654f71690f3a78fab77d89aef54fb38dd0a7119",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves the reconstruction statement for one scalar field from the statement for families of tensor fields.",
+    "formal_envelope": "The family version is a hypothesis here, not a proved fact. One scalar field is treated as a family with one label and sign 1.",
+    "proof_engine": "Rewrites each condition for one field as the family condition with one label."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard axioms only, because the family version is a hypothesis."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSchrader1973",
+      "OsterwalderSchrader1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSchrader1973",
+        "ref": "Commun. Math. Phys. 31 (1973)",
+        "role": "Axioms for Euclidean correlations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSchrader1975",
+        "ref": "Commun. Math. Phys. 42 (1975)",
+        "role": "Linear growth condition"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The one-field case is the theorem of 1975; here it follows from the wider statement.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has Schwartz space.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Connects PhysProof's SchwingerHierarchy and SchwingerFamily."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One real scalar field in four Euclidean dimensions.",
+      "where_idealization_breaks": [
+        "The result is only as good as the family statement it assumes."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A scalar field looks the same after a rotation, so its rotation matrix is the number 1.",
+    "paper_vs_kernel_trap": "`FamilyReconstruction.oneField` is a proof that one statement implies another. The reconstruction itself is still assumed.",
+    "key_equation_ascii": "FamilyReconstruction -> one-field reconstruction",
+    "glossary_anchors": [
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Connected two-point function",
+      "formal_binder": "(hconnected : OSSchwartz.HasConnectedTwoPoint S)",
+      "what_breaks_if_dropped": "The reconstruction axiom would be false: the hierarchy that is zero in every positive degree meets its other hypotheses.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.SchwingerHierarchyControls.zeroHierarchy_not_hasConnectedTwoPoint",
+      "witness_module": "PhysProof.Physics.QFT.Axioms.SchwingerHierarchyControls"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.OSSchwartz.FamilyReconstruction.oneField",
+    "informal_claim": "Reconstruction for tensor fields implies reconstruction for one scalar field.",
+    "key_tactic_idioms": [
+      "obtain",
+      "Fintype.sum_eq_single"
+    ],
+    "anti_goodhart_lesson": "When an axiom is widened, prove the old statement from the new one.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Apply it to the free scalar field."
+}

@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Graded scope and kernel axiom ledger for 66 root headlines.",
+    "plain_thesis": "Graded scope and kernel axiom ledger for the root headlines.",
     "formal_envelope": "Checks 0 kernel declarations in HeadlineScopeLedger.",
     "proof_engine": "Verified via Lean 4 kernel (exact, positivity)."
   },
