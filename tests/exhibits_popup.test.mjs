@@ -173,6 +173,9 @@ test('Package 7 / Exhibits v2: exhibits.json matches all 13 canonical repository
   assert.equal(ex5.data.kb_j_per_k, 1.380649e-23);
   assert.equal(ex5.data.default_temp_k, 300);
   assert.equal(ex5.data.verify_proof_key, 'soc_landauer_zeroize');
+  const witness = /\['LAB WITNESS', \/(.+?)\/\.exec\(/.exec(fs.readFileSync(path.join(PUBLIC, 'exhibits_ui.js'), 'utf8'));
+  assert.ok(witness, 'exhibit 05 must read its measured value from lab_measurement');
+  assert.equal(new RegExp(witness[1]).exec(ex5.data.lab_measurement)?.[0], '0.71 ± 0.03 kT', 'the measured value must not show as missing');
 
   // Exhibit 06: Three traps in Yang-Mills (strictly discrete)
   const ex6 = bySlug['three-ym-traps'];
