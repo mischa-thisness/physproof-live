@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Standard axioms only. The reconstruction axiom and the Yang-Mills axiom are stated with these definitions."
+    "audit_notes": "Standard axioms only. The one-field reconstruction theorem is stated with these definitions; the axiom behind it covers families of fields."
   },
   "literature": {
     "bib_keys": [
@@ -77,7 +77,7 @@
   },
   "pedagogy": {
     "physical_picture": "In imaginary time, the correlation between two groups of points falls off like exp(-Delta t) as the groups move apart. Delta is the energy gap above the vacuum.",
-    "paper_vs_kernel_trap": "`OSAxioms` and `HasReconstructedTheory` are definitions. That the first leads to the second is assumed by an axiom in the module Reconstruction, not proved.",
+    "paper_vs_kernel_trap": "`OSAxioms` and `HasReconstructedTheory` are definitions. That the first leads to the second rests on an axiom in the module Reconstruction.",
     "key_equation_ascii": "|S(Theta f x T_t g) - S(f) S(g)| <= C exp(-Delta t), t >= 0",
     "glossary_anchors": [
       "aqft-wightman"
@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Connected two-point function",
       "formal_binder": "(hconnected : OSSchwartz.HasConnectedTwoPoint S)",
-      "what_breaks_if_dropped": "The reconstruction axiom would be false: the hierarchy that is zero in every positive degree meets its other hypotheses.",
+      "what_breaks_if_dropped": "The reconstruction theorem would be false: the hierarchy that is zero in every positive degree meets its other hypotheses.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.SchwingerHierarchyControls.zeroHierarchy_not_hasConnectedTwoPoint",
       "witness_module": "PhysProof.Physics.QFT.Axioms.SchwingerHierarchyControls"
@@ -115,5 +115,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Show that the Schwinger functions of the free scalar field satisfy `OSAxioms`."
+  "open_next_step": "Prove the reconstruction for the free scalar field, whose Schwinger functions satisfy `OSAxioms` (FreeSchwingerOSAxioms)."
 }

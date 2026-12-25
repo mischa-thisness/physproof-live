@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.YangMillsFieldsControls",
+  "fingerprints": {
+    "decl_sig_sha256": "7a46ce875a42d4a1aef7a0acd1cc472d20dcc3e3d2d4b512ff02490166e077e6",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Checks that clauses of the Yang-Mills statement can fail, and that its lattice clauses can be met for SU(2).",
+    "formal_envelope": "A zero field fails the four-point clause. A field whose two-point function behaves like c/|x|^8, with c positive, fails the short-distance clause. For SU(2) the Casimir number is 4.",
+    "proof_engine": "Limits near zero distance, and matrix calculations for SU(2)."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.WilsonContinuum.not_connectedFourPointAt_of_eq_zero",
+      "PhysProof.WilsonContinuum.not_hasAsymptoticFreedomAt_of_scaling"
+    ],
+    "audit_notes": "Standard axioms only. No theory here meets every clause; finding one would solve the open problem."
+  },
+  "literature": {
+    "bib_keys": [
+      "Wilson1974",
+      "JaffeWitten2000"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Wilson1974",
+        "ref": "Sec. III",
+        "role": "Plaquette action for lattice gauge fields"
+      },
+      "direct_formalized_source": {
+        "bib_key": "JaffeWitten2000",
+        "ref": "Official problem statement",
+        "role": "Existence and mass gap for compact simple groups"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The checks are PhysProof's own and do not come from the problem statement.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "Has Haar measure.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Tests PhysProof's YangMillsFields."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "The clauses taken one at a time.",
+      "where_idealization_breaks": [
+        "Nothing here shows that all clauses hold together."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Asymptotic freedom makes the force weaker at short distances, but only slowly. As two points approach each other, the correlation grows slightly slower than a pure power.",
+    "paper_vs_kernel_trap": "`nonempty_latticeSequence_su2` only says that spacing, size and coupling can be chosen as required. It says nothing about a continuum limit.",
+    "key_equation_ascii": "b0 g^2 = 11/(6 pi^2 beta) for SU(2)",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "headline-scope-ledger"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Short-distance behavior",
+      "formal_binder": "HasAsymptoticFreedomAt S i",
+      "what_breaks_if_dropped": "Two-point functions that behave like c/|x|^8 would be allowed. Asymptotic freedom predicts an extra factor 1/(log|x|)^2.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.WilsonContinuum.not_hasAsymptoticFreedomAt_of_scaling",
+      "witness_module": "PhysProof.Physics.QFT.Constructive.YangMillsFieldsControls"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.WilsonContinuum.not_hasAsymptoticFreedomAt_of_scaling",
+    "informal_claim": "A two-point function that behaves like c/|x|^8 with c > 0 does not satisfy the short-distance clause.",
+    "key_tactic_idioms": [
+      "not_tendsto_nhds_of_tendsto_atTop",
+      "Filter.Tendsto.mono_left"
+    ],
+    "anti_goodhart_lesson": "For every clause of an assumption, show something that fails it.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Compute the Casimir number for SU(n)."
+}

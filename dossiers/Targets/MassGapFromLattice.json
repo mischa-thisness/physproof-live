@@ -17,7 +17,7 @@
     "proof_engine": "Normalizes Mathlib's Haar measure and bounds the transfer kernel by 1."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "none",
+    "headline_scope_grade": "toy_model",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [

@@ -17,11 +17,11 @@
     "proof_engine": "With all correlations equal to 0, each axiom becomes simple arithmetic."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "none",
+    "headline_scope_grade": "conditional_on",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "No sorry. The reconstruction theorem rests on one custom axiom, gives the gap and a link to the given Schwinger functions, and does not apply to this toy theory."
+    "audit_notes": "No sorry. The reconstruction theorem is the one-field case of a custom axiom, gives the gap and a link to the given Schwinger functions, and does not apply to this toy theory."
   },
   "literature": {
     "bib_keys": [

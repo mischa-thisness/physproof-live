@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Proves a gap on each finite lattice. The continuum problem is open: its solution is assumed here as an axiom, not proved.",
-    "formal_envelope": "The axiom says that the Wilson action density of every compact simple group has a continuum limit with a mass gap. Together with the reconstruction axiom it gives a Wightman theory.",
+    "formal_envelope": "The axiom says that lattice observables of every compact simple group have continuum limits: families of tensor fields with a mass gap and the short-distance behavior of asymptotic freedom. With the reconstruction axiom this gives Wightman theories.",
     "proof_engine": "Jentzsch's theorem on the lattice."
   },
   "epistemic_audit": {
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.constructive_yang_mills_existence_unbounded_action_yields_false"
     ],
-    "audit_notes": "toy_model. The lattice gap may shrink with size. The old axiom did not mention a gauge field and could be proved; the new one assumes the open problem for one field."
+    "audit_notes": "toy_model. The lattice gap may shrink with size. The old axiom did not mention a gauge field and could be proved; the new one assumes a form of the open problem."
   },
   "literature": {
     "bib_keys": [
@@ -50,7 +50,7 @@
         }
       ]
     },
-    "hypothesis_delta": "Weaker than the prize problem: one gauge-invariant field, and no condition on short distances.",
+    "hypothesis_delta": "Weaker than the prize problem: no operator product expansion, and only the leading prediction of perturbation theory.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
       "mathlib4": "Supplies Lie groups and Hilbert spaces.",
@@ -99,12 +99,20 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Connected two-point function",
-      "formal_binder": "HasConnectedTwoPoint S",
-      "what_breaks_if_dropped": "The zero theory would qualify as a Yang-Mills theory for SU(n), n at least 2.",
+      "hypothesis_label": "Connected four-point function",
+      "formal_binder": "ConnectedFourPointAt S i",
+      "what_breaks_if_dropped": "A free field shifted by a constant would pass as interacting.",
       "witness_kind": "kernel_theorem",
-      "kernel_witness_decl": "PhysProof.WilsonContinuum.zeroHierarchy_meets_all_but_connected",
-      "witness_module": "PhysProof.Physics.QFT.Constructive.WilsonContinuumControls"
+      "kernel_witness_decl": "PhysProof.OSSchwartz.not_connectedFourPointAt_of_shifted_gaussian",
+      "witness_module": "PhysProof.Physics.QFT.Axioms.SchwingerFamilyControls"
+    },
+    {
+      "hypothesis_label": "Short-distance behavior",
+      "formal_binder": "HasAsymptoticFreedomAt S i",
+      "what_breaks_if_dropped": "Two-point functions that behave like c/|x|^8 would be allowed. Asymptotic freedom predicts an extra factor 1/(log|x|)^2.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.WilsonContinuum.not_hasAsymptoticFreedomAt_of_scaling",
+      "witness_module": "PhysProof.Physics.QFT.Constructive.YangMillsFieldsControls"
     }
   ],
   "unification_pci": {
