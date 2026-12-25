@@ -141,6 +141,8 @@ MISQUOTED_VALUES: dict[str, str] = {
     "PhysProof.shalm_chsh": "the paper gives no CHSH value; it reports p-values",
     "PhysProof.shalm2015": "the paper gives no CHSH value; it reports p-values",
     "PhysProof.cummins_nmr_cloning_fidelity": "0.8333 is the ideal 5/6; the paper gives no measured fidelity",
+    "PhysProof.sciarrino_1to3_phase_covariant_cloning": "0.833 is the theoretical optimum; the paper measured 0.76 and 0.80",
+    "PhysProof.eqg_lower_bound_linear": "ten times below the limit that the paper gives",
     "PhysProof.magic_state_input_fidelity": "the DOI belongs to another paper, and no source was found",
     "PhysProof.moreva_2014_external_visibility": "the text of the paper does not state this number",
     "PhysProof.moreva_2014_internal_stationarity_fidelity": "the text of the paper does not state this number",

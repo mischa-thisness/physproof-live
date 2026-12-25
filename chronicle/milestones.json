@@ -36,7 +36,7 @@
         "physproof_live": "b9dca743"
       },
       "toolchain": "leanprover/lean4:v4.37.0",
-      "worker_rev": "0.19.46",
+      "worker_rev": "0.19.47",
       "audit_verdict": {
         "status": "PASS",
         "lean_audit": "No Lean file changed, so the last full build still stands.",
