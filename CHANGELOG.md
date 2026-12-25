@@ -5,10 +5,12 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.19.54] - 2026-12-25
+## [0.19.55] - 2026-12-25
 
 ### Added (The Free Scalar Field Meets the Reconstruction Hypotheses)
 - **Pages for the Free Field Proof (`dossiers/` — 2026-12-25):** nine new pages for `PP-0342`: `WickPairing`, `WickAmplitude`, `MassiveGreen` and `FreeSchwinger{Configurations,Hierarchy,Flatness,Splitting,Reflection,OSAxioms}`. They say what is proved for the free scalar field and what is not: the axiom itself, the sharp rate, and the link to the library's Fock-space field.
+
+## [0.19.54] - 2026-12-25
 
 ### Changed (Yang–Mills and Reconstruction Axioms Restated)
 - **Pages for the Two Restated Axioms (`dossiers/`, `public/data/` — 2026-12-25):** for `PhysProof` PR #39. The old Yang–Mills axiom and the old reconstruction axiom could both be proved from the rest of the library, so they assumed nothing. The new ones are real assumptions, and the first one assumes a form of an open problem. The pages say so, and say which parts of the prize problem it leaves out.
