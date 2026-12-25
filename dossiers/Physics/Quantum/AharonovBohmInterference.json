@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "d63e7e2bf9083365f2044ce5bc8c5a3a08cd8c280d94bfb218c48d3b08c5e30a",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "3ff9befb2fada82c155e05722149511123bf8cd3e4b0dece77f1d70e304dcdd5"
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -53,59 +53,12 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Aharonov-Bohm relative phase ratio and two-port.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmInterferenceBridge",
-        "validation_theorem": "PhysProof.AharonovBohmInterferenceBridge.ab_int_w3_diamond_loop_and_complementary_port_matches_derived",
-        "theory_decl": "PhysProof.AharonovBohmInterference.populated_diamond",
-        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
-        "citation_key": "doi:10.1103/physrevlett.56.792"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmInterferenceBridge",
-        "validation_theorem": "PhysProof.AharonovBohmInterferenceBridge.ab_int_s1000_four_point_fluxon_quadrature_average_and_recorded_invariant_matches_derived",
-        "theory_decl": "PhysProof.AharonovBohmInterference.recordedProbability",
-        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
-        "citation_key": "doi:10.1103/physrevlett.56.792"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmInterferenceBridge",
-        "validation_theorem": "PhysProof.AharonovBohmInterferenceBridge.ab_int_w6_gauge_invariant_fluxon_transport_matches_derived",
-        "theory_decl": "PhysProof.AharonovBohmInterference.action",
-        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
-        "citation_key": "doi:10.1103/physrevlett.56.792"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmInterferenceBridge",
-        "validation_theorem": "PhysProof.AharonovBohmInterferenceBridge.ab_int_s992_odd_even_fluxon_port_values_and_bounds_matches_derived",
-        "theory_decl": "PhysProof.AharonovBohmInterference.probability_bounds",
-        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
-        "citation_key": "doi:10.1103/physrevlett.56.792"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
-    "benchmarks": [
-      {
-        "experiment": "Aharonov-Bohm relative phase ratio (measured/predicted)",
-        "bib_key": "CODATA2022",
-        "citation_key": "doi:10.1103/physrevlett.56.792",
-        "year": 1986,
-        "method_apparatus": "Tonomura, Osakabe, Matsuda et al., Phys. Rev. Lett. 56, 792 (1986)",
-        "measured_value": "1",
-        "error_budget": {
-          "stat_1sigma": "combined_only (3/100)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
-        },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
-        "falsifies_rivals": [],
-        "indirect_downstream": false,
-        "in_physproof_omnibus": true
-      }
-    ],
+    "benchmarks": [],
     "regime_and_breakdown": {
       "validity_envelope": "Coherent single-particle two-path interferometry.",
       "where_idealization_breaks": [
@@ -148,18 +101,7 @@
     "primary_pillar": "quantum-info",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "1 (dimensionless phase rad and Born)",
-    "codata_or_pdg_anchor": "CODATA 2022 flux quantum Phi_0 = h/(2e).",
-    "characteristic_lab_scale": "150 keV electron holography around",
-    "breakdown_scale": "Thermal coherence length below micrometre",
-    "falsification_protocol": {
-      "observable_inequality": "|phi_meas / (e * Phi / hbar) - 1| > 0.06",
-      "apparatus_class": "Superconducting-shielded toroidal",
-      "refuting_outcome": "Shielded half-fluxon fringe deviation",
-      "executable_check_ref": "PhysProof.AharonovBohmInterferenceBridge.ab_int_w3_diamond_loop_and_complementary_port_matches_derived"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.AharonovBohmInterference.born_fringe",

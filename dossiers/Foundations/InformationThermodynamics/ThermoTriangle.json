@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Packages four verified PhysProof validation benchmarks—Landauer.",
+    "plain_thesis": "Groups four recorded benchmarks: Landauer erasure, Szilard work, the Mandelstam-Tamm limit and the Page-Wootters clock.",
     "formal_envelope": "Pure-kernel structural module (assert_pure_kernel) defining.",
     "proof_engine": "Unfolds canonical benchmark definitions from four."
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel (assert_pure_kernel: 0 sorrys). Honest."
+    "audit_notes": "The Page-Wootters corner uses a visibility that the text of Moreva 2014 does not state, so it does not count as evidence."
   },
   "literature": {
     "bib_keys": [
@@ -76,7 +76,7 @@
   "pedagogy": {
     "physical_picture": "Triangle and Tetrahedron group four benchmark measurements for Landauer erasure, Szilard work, Mandelstam-Tamm, and Page-Wootters.",
     "paper_vs_kernel_trap": "canonicalTriangle and canonicalTetrahedron store imported rational Measurement records rather than proving new dynamical bounds.",
-    "key_equation_ascii": "|Jun_norm - 1| <= sigma_Jun;  Moreva_vis < PW_cei",
+    "key_equation_ascii": "|Jun_norm - 1| <= sigma_Jun",
     "glossary_anchors": [
       "landauer-principle"
     ]

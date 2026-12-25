@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "631db7a9545400c80ce9bdc8b7d0839ff10bb8bd1fcaac7eb902ec1e591f3556",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "7e58043e3fdc0ff962828b8a2a0524e0c8e594e089389ec5ffd71c4bc8beb80c"
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -55,18 +55,10 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "None of its own. The linked check compares the entropy of a 128-bit key with an unrelated number.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.SiliconThermoEmpiricalLadderTest",
-        "validation_theorem": "PhysProof.its_crypto_otp128_key_entropy_clears_rans_overhead",
-        "theory_decl": "PhysProof.InformationTheory.ItsCryptoBridge.instNonemptyBitVec",
-        "measurement_decl": "PhysProof.duda_2013_rans_overhead",
-        "citation_key": "doi:10.48550/arxiv.1311.2540"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
@@ -112,18 +104,7 @@
     "primary_pillar": "compute-info-silicon",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "dimensionless / rational SI",
-    "codata_or_pdg_anchor": "CODATA 2022 / PDG 2024 rational",
-    "characteristic_lab_scale": "Published laboratory regime",
-    "breakdown_scale": "Outside certified PriorRegime domain",
-    "falsification_protocol": {
-      "observable_inequality": "|y_obs - y_th| <= k * sigma",
-      "apparatus_class": "Peer-reviewed experimental setup",
-      "refuting_outcome": "Measured band disjoint",
-      "executable_check_ref": "PhysProof.its_crypto_otp128_key_entropy_clears_rans_overhead"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.InformationTheory.ItsCryptoBridge.otp_perfect_secrecy_key_min_expected_length",

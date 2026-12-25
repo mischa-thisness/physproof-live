@@ -54,12 +54,47 @@
     }
   },
   "empirical": {
-    "tier": "E4",
+    "tier": "E3",
     "modality": "direct_experiment",
     "observable": "Published average work to erase one bit, from Berut 2012 and Jun 2014.",
     "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
-    "benchmarks": [],
+    "benchmarks": [
+      {
+        "experiment": "Slow erasure of one bit, Berut and colleagues",
+        "bib_key": "Berut2012",
+        "citation_key": "doi:10.1038/nature10872",
+        "year": 2012,
+        "method_apparatus": "Glass bead in a double well made by light",
+        "measured_value": "0.71 kT",
+        "error_budget": {
+          "stat_1sigma": "combined_only (0.05)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "0.3 errors above ln 2",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      },
+      {
+        "experiment": "Slow erasure of one bit, Jun and colleagues",
+        "bib_key": "Jun2014",
+        "citation_key": "doi:10.1103/physrevlett.113.190601",
+        "year": 2014,
+        "method_apparatus": "Bead in a feedback trap",
+        "measured_value": "0.71 kT",
+        "error_budget": {
+          "stat_1sigma": "combined_only (0.03)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "0.6 errors above ln 2",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
     "regime_and_breakdown": {
       "validity_envelope": "One bit stored in the position of a bead in a double well at room temperature.",
       "where_idealization_breaks": [

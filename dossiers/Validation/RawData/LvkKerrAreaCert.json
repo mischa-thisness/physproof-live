@@ -55,7 +55,7 @@
     }
   },
   "empirical": {
-    "tier": "E4",
+    "tier": "E3.5",
     "modality": "direct_experiment",
     "observable": "Strain at the two LIGO detectors for GW250114, and fitted masses and spins.",
     "e3_kernel_witnesses": [],

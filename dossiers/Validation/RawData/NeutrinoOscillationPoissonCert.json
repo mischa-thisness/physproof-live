@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "The inputs are totals and errors printed in the papers, not event files."
+    "audit_notes": "The inputs are totals and errors printed in the papers, not event files. The KamLAND, Daya Bay and T2K papers are still to be added here as benchmarks."
   },
   "literature": {
     "bib_keys": [
@@ -52,7 +52,7 @@
     }
   },
   "empirical": {
-    "tier": "E4",
+    "tier": "E3",
     "modality": "direct_experiment",
     "observable": "Published event totals: KamLAND 1609, Daya Bay far hall 10416, T2K 28.",
     "e3_kernel_witnesses": [],

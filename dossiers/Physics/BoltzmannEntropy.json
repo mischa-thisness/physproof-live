@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "f50d6ce89f2a545a1f516f0e0f3c2e36e492197bc2ed60cc647c36ca3c02441f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "75e88a42f5ff5bb2e9b5d0932171c0f7ca57fcbbb50e19edeb927f153cb1ada1"
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -52,18 +52,10 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "None of its own. The linked check compares a probability of 1 with an unrelated large number.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.CosmologyComplexityEmpiricalLadderTest",
-        "validation_theorem": "PhysProof.cyclic_boltzmann_coarsegrained_probability_norm_below_observable_log_entropy",
-        "theory_decl": "PhysProof.CyclicUniverse.pa_sum",
-        "measurement_decl": "PhysProof.observable_universe_entropy_log10",
-        "citation_key": "doi:10.1088/0004-637x/710/2/1825"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
@@ -109,18 +101,7 @@
     "primary_pillar": "gravity-holography",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "dimensionless / rational SI observable",
-    "codata_or_pdg_anchor": "CODATA 2022 / PDG 2024 rational constants",
-    "characteristic_lab_scale": "Published laboratory regime",
-    "breakdown_scale": "Outside certified PriorRegime domain",
-    "falsification_protocol": {
-      "observable_inequality": "|y_obs - y_th| <= k * sigma",
-      "apparatus_class": "Peer-reviewed experimental setup",
-      "refuting_outcome": "Measured band disjoint from theoretical",
-      "executable_check_ref": "PhysProof.cyclic_boltzmann_coarsegrained_probability_norm_below_observable_log_entropy"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.CyclicUniverse.SQB_periodic",

@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "244c65bef0293aea6b9152e96486a9d41f7adc51c4aa88bc286a6efb6a731fae",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-    "empirical_links_sha256": "fe0487882245af551abff974b887224b68195fb09aea0f829d43989334694ece"
+    "empirical_links_sha256": "e72cd1dc3483fb4f475545ff9bba749a2158f67aaf63f21497581bf95e606867"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -54,18 +54,10 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "None of its own. The linked check compares a density of clauses with an unrelated number.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.CosmologyComplexityEmpiricalLadderTest",
-        "validation_theorem": "PhysProof.random_sat_bridge_supercritical_tendsto_zero_above_shannon_scaled_density",
-        "theory_decl": "PhysProof.RandomSAT.fixed_clause_supercritical_limit",
-        "measurement_decl": "PhysProof.shannon_hartley_v92",
-        "citation_key": "doi:10.1002/j.1538-7305.1948.tb01338.x"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
@@ -111,18 +103,7 @@
     "primary_pillar": "compute-info-silicon",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "dimensionless / rational SI observable",
-    "codata_or_pdg_anchor": "CODATA 2022 / PDG 2024 rational constants",
-    "characteristic_lab_scale": "Published laboratory regime",
-    "breakdown_scale": "Outside certified PriorRegime domain",
-    "falsification_protocol": {
-      "observable_inequality": "|y_obs - y_th| <= k * sigma",
-      "apparatus_class": "Peer-reviewed experimental setup",
-      "refuting_outcome": "Measured band disjoint from theoretical",
-      "executable_check_ref": "PhysProof.random_sat_bridge_supercritical_tendsto_zero_above_shannon_scaled_density"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.RandomSAT.fixed_clause_limiting_threshold",

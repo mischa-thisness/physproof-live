@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "2c9e49809e7b559d39542be526d581a15daa64a1920aeeb2ce50493feb2cf02c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "f7d904d2c3f6feb55d3709177eb97e070541da4823fd2c64041b0b20292883ca"
+    "empirical_links_sha256": "0359fe3ec26ad2bb1a1d57cdbf958f796c7898f1fa0609710cd4afd3291d962b"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -52,52 +52,12 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Two-time Lüders-collapsed Michelson.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.PageWoottersTimeEmergenceTest",
-        "validation_theorem": "PhysProof.pw_twoTime_michelson_contrast_below_moreva_external_visibility",
-        "theory_decl": "PhysProof.Quantum.PageWoottersTwoTimeInstrument.conditional_HV",
-        "measurement_decl": "PhysProof.moreva_2014_external_visibility",
-        "citation_key": "doi:10.1103/physreva.89.052122"
-      },
-      {
-        "validation_module": "PhysProof.Validation.PageWoottersTimeEmergenceTest",
-        "validation_theorem": "PhysProof.pw_twoTime_VV_michelson_contrast_below_moreva_external_visibility",
-        "theory_decl": "PhysProof.Quantum.PageWoottersTwoTimeInstrument.conditional_VV",
-        "measurement_decl": "PhysProof.moreva_2014_external_visibility",
-        "citation_key": "doi:10.1103/physreva.89.052122"
-      },
-      {
-        "validation_module": "PhysProof.Validation.PageWoottersTimeEmergenceTest",
-        "validation_theorem": "PhysProof.pw_twoTime_luders_visibility_deficit_exceeds_moreva_deficit",
-        "theory_decl": "PhysProof.Quantum.PageWoottersTwoTimeInstrument.initial_measurement_changes_protocol",
-        "measurement_decl": "PhysProof.moreva_2014_external_visibility",
-        "citation_key": "doi:10.1103/physreva.89.052122"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
-    "benchmarks": [
-      {
-        "experiment": "Moreva 2014 Page-Wootters external visibility",
-        "bib_key": "Moreva2014",
-        "citation_key": "doi:10.1103/physreva.89.052122",
-        "year": 2014,
-        "method_apparatus": "Moreva et al., Phys. Rev. A 89, 052122 (2014)",
-        "measured_value": "17/20",
-        "error_budget": {
-          "stat_1sigma": "combined_only (1/10)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
-        },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
-        "falsifies_rivals": [],
-        "indirect_downstream": false,
-        "in_physproof_omnibus": true
-      }
-    ],
+    "benchmarks": [],
     "regime_and_breakdown": {
       "validity_envelope": "Sequential two-time projective polarization.",
       "where_idealization_breaks": [
@@ -138,18 +98,7 @@
     "primary_pillar": "gravity-holography",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "Dimensionless Kraus branch",
-    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h.",
-    "characteristic_lab_scale": "808 nm degenerate SPDC photon pairs",
-    "breakdown_scale": "Ancilla-entangled non-demolition",
-    "falsification_protocol": {
-      "observable_inequality": "C_Michelson(two-time Lüders HV/VV).",
-      "apparatus_class": "Two-stage sequential",
-      "refuting_outcome": "Observation of unattenuated",
-      "executable_check_ref": "PhysProof.pw_twoTime_michelson_contrast_below_moreva_external_visibility"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Quantum.PageWoottersTwoTimeInstrument.branch_completelyPositive",

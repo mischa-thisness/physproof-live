@@ -55,7 +55,7 @@
     }
   },
   "empirical": {
-    "tier": "E4",
+    "tier": "E3.5",
     "modality": "direct_experiment",
     "observable": "Click tables with 16 outcomes per round, from four runs in Boulder in 2015.",
     "e3_kernel_witnesses": [],

@@ -34,7 +34,7 @@
     {
       "name": "physproof-live:public/data/proofs.json",
       "digest": {
-        "sha256": "bb7236eb828060478f391a3271bc8ba927517ac32775740fd104830a7e60c4c1"
+        "sha256": "273f6e37e38874dae0f5919492af53f9d897d916d0a33bc5d080e123a6aa318c"
       }
     },
     {
@@ -52,7 +52,7 @@
     {
       "name": "physproof-live:public/data/meta.json",
       "digest": {
-        "sha256": "aa407e87b464dd0e9e8ee74714c92f84939d0db48f6158c82886ae82e067f54a"
+        "sha256": "57166796dda665cdb6b2eb75fe8b681aedd12f5064009b3b7f8d65901fd55461"
       }
     }
   ],
@@ -67,7 +67,7 @@
         "physproof_sha": "e34a484d318cb25db26626f4b0051c7a423b93de",
         "system_sha": "1440442f2ca2aa5f0cb72fc95b3920eb56e2027d",
         "forge_sha": "180ddbdbfb82cb41afa31ec0580cfe62bf679398",
-        "live_sha": "4e1bb9040ef3190eab0a52b450f156049f5f6f09"
+        "live_sha": "e58cbd895fb0597d3d6e3445438f76eda79f77d7"
       },
       "resolvedDependencies": [
         {
@@ -103,7 +103,7 @@
         {
           "uri": "pkg:physproof/physproof-live:public/data/proofs.json",
           "digest": {
-            "sha256": "bb7236eb828060478f391a3271bc8ba927517ac32775740fd104830a7e60c4c1"
+            "sha256": "273f6e37e38874dae0f5919492af53f9d897d916d0a33bc5d080e123a6aa318c"
           }
         },
         {
@@ -121,7 +121,7 @@
         {
           "uri": "pkg:physproof/physproof-live:public/data/meta.json",
           "digest": {
-            "sha256": "aa407e87b464dd0e9e8ee74714c92f84939d0db48f6158c82886ae82e067f54a"
+            "sha256": "57166796dda665cdb6b2eb75fe8b681aedd12f5064009b3b7f8d65901fd55461"
           }
         }
       ]
@@ -142,7 +142,7 @@
         "physproof": 97,
         "system": 46,
         "zero_axioms": 72,
-        "proofs_json_sha256": "bb7236eb828060478f391a3271bc8ba927517ac32775740fd104830a7e60c4c1",
+        "proofs_json_sha256": "273f6e37e38874dae0f5919492af53f9d897d916d0a33bc5d080e123a6aa318c",
         "checked_versions": "physproof-live:public/data/proof-checks.json"
       },
       "security_advisories": [

@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "bd7d5b5dff270bd3ade5dac18b8f25ba4cc8a8a539d398faf4baece04a981006",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "6bfb97926dd4cc26f42b7e65ee715be23655dba322aa28fb5fa4d259a792d022"
+    "empirical_links_sha256": "00f95b5ac7b70f04cae8f7d496268ac758ca2d84504d946e14c4b33bf490c348"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -52,18 +52,10 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Empirical observable linked to HilbertSpaceQM.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfoEmpiricalLadderTest",
-        "validation_theorem": "PhysProof.hilbert_space_orthogonalization_clears_mandelstam_tamm_floor",
-        "theory_decl": "PhysProof.orthogonalization_time_bound",
-        "measurement_decl": "PhysProof.mandelstam_tamm_saturation_coefficient",
-        "citation_key": "doi:10.1007/978-3-642-74626-0_8"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
@@ -108,18 +100,7 @@
     "primary_pillar": "quantum-info",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "dimensionless / rational SI observable",
-    "codata_or_pdg_anchor": "CODATA 2022 / PDG 2024 rational constants",
-    "characteristic_lab_scale": "Published laboratory regime",
-    "breakdown_scale": "Outside certified PriorRegime domain",
-    "falsification_protocol": {
-      "observable_inequality": "|y_obs - y_th| <= k * sigma",
-      "apparatus_class": "Peer-reviewed experimental setup",
-      "refuting_outcome": "Measured band disjoint from theoretical",
-      "executable_check_ref": "PhysProof.hilbert_space_orthogonalization_clears_mandelstam_tamm_floor"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Observable.spectrum_real",

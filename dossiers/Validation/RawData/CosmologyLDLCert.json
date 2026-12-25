@@ -55,7 +55,7 @@
     }
   },
   "empirical": {
-    "tier": "E4",
+    "tier": "E3.5",
     "modality": "direct_experiment",
     "observable": "Fitted (w0, wa) and their errors for four combinations of galaxies, supernovae and the microwave background.",
     "e3_kernel_witnesses": [],

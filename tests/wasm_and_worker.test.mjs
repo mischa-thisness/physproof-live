@@ -2511,7 +2511,8 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   // 1. Compiled chronicle.json & history.json schema + invariants
   assert.equal(chronicleDoc.schema, 'ppl-chronicle-v1');
   assert.ok(Array.isArray(chronicleDoc.milestones) && chronicleDoc.milestones.length >= 6, 'chronicle.json must have >= 6 milestones');
-  assert.equal(chronicleDoc.milestones[0].id, 'path-a-curated-pillar-sweep-pp0279-pp0332', 'Latest milestone must be path-a-curated-pillar-sweep-pp0279-pp0332');
+  assert.equal(chronicleDoc.milestones[0].id, 'evidence-grades-corrected-downward', 'Latest milestone must be evidence-grades-corrected-downward');
+  assert.ok(chronicleDoc.milestones.some((m) => m.id === 'path-a-curated-pillar-sweep-pp0279-pp0332'), 'path-a-curated-pillar-sweep-pp0279-pp0332 must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'dr-49df-constructive-ym-fms-gribov'), 'dr-49df-constructive-ym-fms-gribov must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'forge-falsifier-zero-shortcut-cic0'), 'forge-falsifier-zero-shortcut-cic0 must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'quantum-magic-wave3-hudson-iff-cic0-rom'), 'quantum-magic-wave3-hudson-iff-cic0-rom must remain in chronicle milestones');
@@ -2580,9 +2581,10 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   const dualCrowns = chronicleDoc.eb_matrix.dual_b3_e3_modules;
   assert.ok(
     dualCrowns.length >= 2 &&
-      dualCrowns.includes('PhysProof.Foundations.InformationTheory.SourceCoding') &&
-      dualCrowns.includes('PhysProof.Foundations.InformationThermodynamics.LandauerErasure'),
-    `Dual (E3, B3) crown must include LandauerErasure and SourceCoding, got ${JSON.stringify(dualCrowns)}`
+      dualCrowns.includes('PhysProof.Foundations.InformationThermodynamics.LandauerSiliconBridge') &&
+      dualCrowns.includes('PhysProof.Foundations.InformationThermodynamics.LandauerErasure') &&
+      !dualCrowns.includes('PhysProof.Foundations.InformationTheory.SourceCoding'),
+    `Dual (E3, B3) crown must hold LandauerErasure and LandauerSiliconBridge, and not SourceCoding, which no measurement tests, got ${JSON.stringify(dualCrowns)}`
   );
 
   // 2. Longitudinal history.json burn-down + grounding climb monotonicity
@@ -2593,7 +2595,8 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   assert.ok(firstPt.live_axioms >= 91 && lastPt.live_axioms < firstPt.live_axioms, `Project axioms must remain below initial ${firstPt.live_axioms}, got ${lastPt.live_axioms}`);
   assert.equal(firstPt.vendored_axioms, 1);
   assert.equal(lastPt.vendored_axioms, 0);
-  assert.ok(lastPt.e3_modules >= 70 && lastPt.b3_edges >= 18 && lastPt.dual_b3_e3 >= 2, 'Grounding climb must reach >=70 E3, >=18 B3, >=2 Dual');
+  assert.equal(lastPt.e3_modules, chronicleDoc.milestones[0].metrics.e3_modules, 'The newest milestone must state the live number of E3 modules');
+  assert.ok(lastPt.b3_edges >= 18 && lastPt.dual_b3_e3 >= 2, 'Grounding climb must reach >=18 B3, >=2 Dual');
 
   // 3. Execute computeLiveEbMatrix directly from public/journal.js + strict-CSP check
   const { computeLiveEbMatrix, renderHistoryCurves, mountJournalView } = await import('../public/journal.js');
@@ -2601,7 +2604,8 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   assert.equal(typeof renderHistoryCurves, 'function');
   assert.equal(typeof mountJournalView, 'function');
   const liveEb = computeLiveEbMatrix(chronicleDoc, socDoc, []);
-  assert.ok(liveEb.e3Total >= 70, `Expected >=70 live E3 modules, got ${liveEb.e3Total}`);
+  assert.ok(liveEb.e3Total > 0, 'The live matrix must count the E3 modules');
+  assert.equal(liveEb.e3Total, lastPt.e3_modules, 'The live matrix must agree with the newest milestone on the number of E3 modules');
   assert.ok(liveEb.b3Total >= 18, `Expected >=18 live B3 modules, got ${liveEb.b3Total}`);
   assert.ok(liveEb.dualMods.length >= 2, `Expected >=2 Dual B3+E3 crown modules, got ${liveEb.dualMods.length}`);
   assert.ok(!/innerHTML\s*=/.test(journalSrc), 'journal.js must never use innerHTML');
@@ -3485,7 +3489,7 @@ test('Track 3 v1: PPLG v3 E4 corpus extraction, zero-DO /lab.json, lazy #lab coc
   assert.equal(labDoc.proof.decls_checked, 768);
   assert.deepEqual(labDoc.proof.expected_axioms, []);
 
-  // 2. proofs.json registers hensen2015_e4 and committed graph.bin is PPLG v3 with 4 E4 nodes & 18 intact B3 nodes
+  // 2. proofs.json registers hensen2015_e4 and committed graph.bin is PPLG v3 with exactly 3 E4 nodes & 18 intact B3 nodes
   const proofsDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'proofs.json'), 'utf8'));
   const hensenProof = proofsDoc.proofs.find((p) => p.key === 'hensen2015_e4');
   assert.ok(hensenProof, 'proofs.json must register hensen2015_e4');
@@ -3506,7 +3510,7 @@ test('Track 3 v1: PPLG v3 E4 corpus extraction, zero-DO /lab.json, lazy #lab coc
     if (et === 4) e4Cnt++;
     if ((bp & 0x07) === 4) b3Cnt++;
   }
-  assert.ok(e4Cnt >= 5, `Expected >=5 E4 nodes in PPLG v3 graph.bin (incl. E4DischargeCore), got ${e4Cnt}`);
+  assert.equal(e4Cnt, 3, `Only the Hensen 2015 modules in scripts/empirical_grades.py are E4, so graph.bin must hold 3 E4 nodes, got ${e4Cnt}`);
   assert.ok(b3Cnt >= 18, `Expected >=18 intact B3 nodes in PPLG v3 graph.bin, got ${b3Cnt}`);
 
   // 3. Zero-DO Worker route, zero /lab.wasm, lazy #lab import & strict CSP

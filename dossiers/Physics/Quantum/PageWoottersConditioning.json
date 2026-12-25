@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "8b78d6c74581c8f507709691c812f925f61ea59ed490ec01440a6a1e698ba954",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "cdf9b4e73a95b391990cde45d555f6e3838e55119b5eef442da0bb38a08e0b1c"
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -52,73 +52,12 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Two-photon SPDC singlet conditional.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.PageWoottersConditioningBridge",
-        "validation_theorem": "PhysProof.PageWoottersConditioningBridge.pw_cond_w30_product_variance_bound_and_quadrature_saturation_matches_derived",
-        "theory_decl": "PhysProof.Quantum.PageWoottersConditioning.singlet",
-        "measurement_decl": "PhysProof.moreva_2014_external_visibility",
-        "citation_key": "doi:10.1103/physreva.89.052122"
-      },
-      {
-        "validation_module": "PhysProof.Validation.PageWoottersConditioningBridge",
-        "validation_theorem": "PhysProof.PageWoottersConditioningBridge.pw_cond_s987_separable_stationary_vs_unequal_generator_matches_derived",
-        "theory_decl": "PhysProof.Quantum.PageWoottersConditioning.conditionalProb",
-        "measurement_decl": "PhysProof.moreva_2014_external_visibility",
-        "citation_key": "doi:10.1103/physreva.89.052122"
-      },
-      {
-        "validation_module": "PhysProof.Validation.PageWoottersConditioningBridge",
-        "validation_theorem": "PhysProof.PageWoottersConditioningBridge.pw_cond_s987_separable_stationary_vs_unequal_generator_matches_derived",
-        "theory_decl": "PhysProof.Quantum.PageWoottersConditioning.conditionalProb",
-        "measurement_decl": "PhysProof.moreva_2014_internal_stationarity_fidelity",
-        "citation_key": "doi:10.1103/physreva.89.052122"
-      },
-      {
-        "validation_module": "PhysProof.Validation.PageWoottersConditioningBridge",
-        "validation_theorem": "PhysProof.PageWoottersConditioningBridge.pw_cond_w26_v_branch_parity_and_supplementary_angle_symmetry_matches_derived",
-        "theory_decl": "PhysProof.Quantum.PageWoottersConditioning.singlet_prob_H",
-        "measurement_decl": "PhysProof.moreva_2014_external_visibility",
-        "citation_key": "doi:10.1103/physreva.89.052122"
-      },
-      {
-        "validation_module": "PhysProof.Validation.PageWoottersConditioningBridge",
-        "validation_theorem": "PhysProof.PageWoottersConditioningBridge.pw_cond_w30_five_sixth_turn_and_three_quarter_turn_conditional_matches_derived",
-        "theory_decl": "PhysProof.Quantum.PageWoottersConditioning.singlet",
-        "measurement_decl": "PhysProof.moreva_2014_external_visibility",
-        "citation_key": "doi:10.1103/physreva.89.052122"
-      },
-      {
-        "validation_module": "PhysProof.Validation.PageWoottersConditioningBridge",
-        "validation_theorem": "PhysProof.PageWoottersConditioningBridge.pw_cond_w26_squared_probability_sum_and_quadrature_variance_matches_derived",
-        "theory_decl": "PhysProof.Quantum.PageWoottersConditioning.singlet",
-        "measurement_decl": "PhysProof.moreva_2014_external_visibility",
-        "citation_key": "doi:10.1103/physreva.89.052122"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
-    "benchmarks": [
-      {
-        "experiment": "Moreva 2014 Page-Wootters external visibility",
-        "bib_key": "Moreva2014",
-        "citation_key": "doi:10.1103/physreva.89.052122",
-        "year": 2014,
-        "method_apparatus": "Moreva et al., Phys. Rev. A 89, 052122 (2014)",
-        "measured_value": "17/20",
-        "error_budget": {
-          "stat_1sigma": "combined_only (1/10)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
-        },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
-        "falsifies_rivals": [],
-        "indirect_downstream": false,
-        "in_physproof_omnibus": true
-      }
-    ],
+    "benchmarks": [],
     "regime_and_breakdown": {
       "validity_envelope": "Two-qubit degenerate polarization-entangled.",
       "where_idealization_breaks": [
@@ -159,18 +98,7 @@
     "primary_pillar": "gravity-holography",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "Dimensionless conditional",
-    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h.",
-    "characteristic_lab_scale": "808 nm polarization-entangled SPDC",
-    "breakdown_scale": "Multi-pair SPDC pump regimes",
-    "falsification_protocol": {
-      "observable_inequality": "|P_cond(V | θ) - cos^2(θ)| <= 2 σ_exp",
-      "apparatus_class": "Polarization-entangled two-photon SPDC",
-      "refuting_outcome": "Observation of phase-dependent",
-      "executable_check_ref": "PhysProof.PageWoottersConditioningBridge.pw_cond_w30_product_variance_bound_and_quadrature_saturation_matches_derived"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Quantum.PageWoottersConditioning.conditional_schrodinger",

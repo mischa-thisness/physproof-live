@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "4b31bc38bc7b4feca1ba4c3e0d885fd5da8a97d7d39737c3c5a3618569594e92",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "a7ab1900db4896abb5f2ea9fd54e03c7fec46a56a57e5aa4255bbe651e720454"
+    "empirical_links_sha256": "dd4727a174bc834d97b51008c79b2a614bcfa5966501a21d3dece7169d4231ee"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -54,12 +54,12 @@
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Empirical observable linked to BornRuleFromBits.",
+    "observable": "Third-order interference in a five-path experiment, relative to the ordinary kind.",
     "e3_kernel_witnesses": [
       {
-        "validation_module": "PhysProof.Validation.QuantumInfoEmpiricalLadderTest",
-        "validation_theorem": "PhysProof.born_orthogonal_transition_within_kauten2017_sorkin_null",
-        "theory_decl": "PhysProof.bornProbability_orthogonal",
+        "validation_module": "PhysProof.Validation.QuantumInfo.SorkinThreeSlitTest",
+        "validation_theorem": "PhysProof.sorkin_kappa_kauten_matches_derived",
+        "theory_decl": "PhysProof.sorkin_third_order_vanishes",
         "measurement_decl": "PhysProof.sorkin_kappa_kauten2017",
         "citation_key": "doi:10.1088/1367-2630/aa5d98"
       }
@@ -132,10 +132,10 @@
     "characteristic_lab_scale": "Published laboratory regime",
     "breakdown_scale": "Outside certified PriorRegime domain",
     "falsification_protocol": {
-      "observable_inequality": "|y_obs - y_th| <= k * sigma",
-      "apparatus_class": "Peer-reviewed experimental setup",
-      "refuting_outcome": "Measured band disjoint from theoretical",
-      "executable_check_ref": "PhysProof.born_orthogonal_transition_within_kauten2017_sorkin_null"
+      "observable_inequality": "|kappa| > 0 beyond the error of 0.000031",
+      "apparatus_class": "Light sent through up to five paths that can each be blocked",
+      "refuting_outcome": "Interference that pairs of paths cannot explain",
+      "executable_check_ref": "PhysProof.sorkin_kappa_kauten_matches_derived"
     }
   },
   "ai_rlvr": {

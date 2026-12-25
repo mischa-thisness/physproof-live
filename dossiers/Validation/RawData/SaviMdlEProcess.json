@@ -51,9 +51,9 @@
     }
   },
   "empirical": {
-    "tier": "E4",
-    "modality": "direct_experiment",
-    "observable": "None: this is a theorem about codes and bets.",
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
     "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
@@ -100,18 +100,7 @@
     "primary_pillar": "empirical-epistemic",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "1 (pure number)",
-    "codata_or_pdg_anchor": "None: this is mathematics",
-    "characteristic_lab_scale": "None",
-    "breakdown_scale": "None",
-    "falsification_protocol": {
-      "observable_inequality": "None: no measurement tests this theorem",
-      "apparatus_class": "None",
-      "refuting_outcome": "None",
-      "executable_check_ref": null
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Validation.RawData.SaviMdlEProcess.bayesian_redundancy_e_expectation_le_one",

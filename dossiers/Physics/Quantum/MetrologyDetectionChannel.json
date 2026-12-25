@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "375930a1e9a1e8c2d0fc5020ded5151020bfac76469bb47ac22a39211b4587c5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "0ec2eb4978071aaff655ea30530545fe80d0214bc06196e37e7ac4f01117b412"
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -52,18 +52,10 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Heralded vs unheralded per-photon Fisher.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.MetrologyEstimatorBridge",
-        "validation_theorem": "PhysProof.MetrologyEstimatorBridge.recorded_visibility_law",
-        "theory_decl": "PhysProof.MetrologyDetectionChannel.observedProbability",
-        "measurement_decl": "PhysProof.nagata_four_photon_visibility",
-        "citation_key": "doi:10.1126/science.1138007"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
@@ -108,18 +100,7 @@
     "primary_pillar": "quantum-info",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "rad^-2 (Fisher phase information per photon)",
-    "codata_or_pdg_anchor": "Nagata 2007 four-photon NOON visibility V.",
-    "characteristic_lab_scale": "780 nm 4-photon SPDC coincidence detection",
-    "breakdown_scale": "Dark rate dark -> 1 or eff -> 0 extinguishes",
-    "falsification_protocol": {
-      "observable_inequality": "I_obs(p, eff, dark) <= eff * I_ideal(p)",
-      "apparatus_class": "Heralded multi-photon Mach-Zehnder coincidence",
-      "refuting_outcome": "Memoryless loss-plus-dark binary detector",
-      "executable_check_ref": "PhysProof.MetrologyEstimatorBridge.recorded_visibility_law"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.MetrologyDetectionChannel.channel_data_processing",

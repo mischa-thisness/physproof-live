@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "bf3ad75ad8127bfe710a9ba471e87dd789ea0ba1952490170a7e1426e9b512af",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "5236cfa42ba467a4b32bc6ae3d29ccf4cefe53c4e1bbe68b77e82d3e515f56e3"
+    "empirical_links_sha256": "9cd1ffde2270a622651b56fb910de9f620497a8f8c0b9ad5d322ea00f2ebb62e"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -57,11 +57,11 @@
     "observable": "Superconducting Cooper-pair magnetic flux quantum Phi_0 = h/(2e) in femtowebers.",
     "e3_kernel_witnesses": [
       {
-        "validation_module": "PhysProof.Validation.CondensedMatter.CondensedMatterBenchmarksTest",
-        "validation_theorem": "PhysProof.cmbench_w28_graphene_channel_conductance_and_metrology_reciprocity_matches_derived",
-        "theory_decl": "PhysProof.vonKlitzingConstantOhm",
-        "measurement_decl": "PhysProof.graphene_rxy_nu10",
-        "citation_key": "doi:10.1038/nature04233"
+        "validation_module": "PhysProof.Validation.CondensedMatter.JosephsonTest",
+        "validation_theorem": "PhysProof.flux_quantum_literal_encloses_derived",
+        "theory_decl": "PhysProof.fluxQuantumFemtoWeber_mem_band",
+        "measurement_decl": "PhysProof.flux_quantum_deaver_fairbank",
+        "citation_key": "doi:10.1103/physrevlett.7.43"
       }
     ],
     "corpus_validation_links": [],
@@ -117,7 +117,7 @@
       "observable_inequality": "|Phi_trapped - n * (h / (2 * e))| <= 2 * sigma_flux (0.06 fWb) and |V_step",
       "apparatus_class": "Microwave-driven superconducting Josephson junction array (quantum vol)",
       "refuting_outcome": "Flux quanta or Shapiro steps quantized in single-electron units h/e (~4.14)",
-      "executable_check_ref": "PhysProof.cmbench_w28_graphene_channel_conductance_and_metrology_reciprocity_matches_derived"
+      "executable_check_ref": "PhysProof.flux_quantum_literal_encloses_derived"
     }
   },
   "ai_rlvr": {

@@ -38,6 +38,7 @@ REPO_ROOT = SCRIPT_DIR.parent
 sys.path.insert(0, str(SCRIPT_DIR))
 
 import chronicle_build as cb  # noqa: E402
+import empirical_grades  # noqa: E402
 import extract_physproof as ep  # noqa: E402
 import gate15_trust_parity as g15  # noqa: E402
 import metadata_v2 as mv2  # noqa: E402
@@ -1557,7 +1558,7 @@ def verify_all_gates(
 
     # Index Engine 2A E3 witnesses filtered by Citation Lockfile C2 verification!
     verified_e3_by_mod: dict[str, list[dict[str, Any]]] = {}
-    for w in emp_dump.get("e3Witnesses") or []:
+    for w in empirical_grades.counted_witnesses(emp_dump.get("e3Witnesses")):
         doi_norm = normalize_doi(str(w.get("doi") or ""))
         ckey = f"doi:{doi_norm}" if doi_norm else ""
         l_ent = lock_entries.get(ckey) if ckey else None
@@ -1820,13 +1821,25 @@ def verify_all_gates(
             if not isinstance(upg_ym, dict) or upg_ym.get("status") != "permanently_ineligible":
                 errors.append(f"[Gate 10] {rel_lbl}: YangMillsMassGap missing_omnibus_upgrade.status must be 'permanently_ineligible'")
 
+        named = empirical_grades.named_grade(mod)
+        if named and tier != named:
+            errors.append(f"[Gate 10] {rel_lbl}: scripts/empirical_grades.py sets {named} for this module, but the page says {tier}")
+        elif tier in ("E3.5", "E4") and not named:
+            errors.append(f"[Gate 10] {rel_lbl}: {tier} is only for the modules named in scripts/empirical_grades.py")
+
         if tier == "E3":
+            is_certificate = mod in empirical_grades.E3_CERTIFICATES
             if has_toy_or_stmt or exp_perm or doc["epistemic_audit"]["permanent_e3_ceiling"]:
                 errors.append(f"[Gate 10] {rel_lbl}: E3 FORBIDDEN on toy_model / statement_only / PermanentSorryRegistry / permanent_e3_ceiling module")
-            if not mod_e3:
+            if is_certificate:
+                # The certificate holds the published values itself, so there is no link to find.
+                if not emp["benchmarks"] and mod not in empirical_grades.E3_AWAITING_CITATION_LOCK:
+                    errors.append(f"[Gate 10] {rel_lbl}: an E3 certificate must list the published values it checks as benchmarks")
+            elif not mod_e3:
                 errors.append(f"[Gate 10] {rel_lbl}: E3 claimed but Engine 2A 4-conjunct predicate found 0 verified E3 witnesses")
             if not emp["e3_kernel_witnesses"]:
-                errors.append(f"[Gate 10] {rel_lbl}: E3 requires non-empty e3_kernel_witnesses")
+                if not is_certificate:
+                    errors.append(f"[Gate 10] {rel_lbl}: E3 requires non-empty e3_kernel_witnesses")
             else:
                 valid_pairs = {(w["validationModule"], w["validationTheorem"], w["measurementDecl"]) for w in mod_e3}
                 for cw in emp["e3_kernel_witnesses"]:

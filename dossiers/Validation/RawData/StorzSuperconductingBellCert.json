@@ -53,12 +53,30 @@
     }
   },
   "empirical": {
-    "tier": "E4",
+    "tier": "E3",
     "modality": "direct_experiment",
     "observable": "Published CHSH value S = 2.0747 +/- 0.0033 from 1,048,576 rounds.",
     "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
-    "benchmarks": [],
+    "benchmarks": [
+      {
+        "experiment": "Bell test with superconducting circuits",
+        "bib_key": "Storz2023",
+        "citation_key": "doi:10.1038/s41586-023-05885-0",
+        "year": 2023,
+        "method_apparatus": "Two circuits joined by a 30 m cooled link",
+        "measured_value": "S = 2.0747",
+        "error_budget": {
+          "stat_1sigma": "combined_only (0.0033)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "none"
+        },
+        "agreement_sigma": "22 errors above the local limit of 2",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
     "regime_and_breakdown": {
       "validity_envelope": "Two-party Bell tests with two settings and two outcomes on each side.",
       "where_idealization_breaks": [
