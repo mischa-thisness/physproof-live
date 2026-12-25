@@ -153,7 +153,7 @@
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.Validation.RawData.AlphaRecoilTabletopCert.alpha_recoil_tabletop_e4_certificate",
+    "headline_decl": "PhysProof.Validation.RawData.AlphaRecoilTabletopCert.alpha_recoil_tabletop_certificate",
     "informal_claim": "The published rubidium and caesium values of 1/alpha differ by more than 5.4 combined standard errors.",
     "key_tactic_idioms": [
       "cases",

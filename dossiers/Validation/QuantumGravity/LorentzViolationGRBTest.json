@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.liv_falsifier_superluminal"
     ],
-    "audit_notes": "The recorded limit is ten times below the one in the 2024 paper. It stays a valid but weaker limit until the Lean file is corrected."
+    "audit_notes": "The limit is the one in the 2024 paper: more than 1.0 x 10^20 GeV at 95% confidence, if light with more energy is slower."
   },
   "literature": {
     "bib_keys": [

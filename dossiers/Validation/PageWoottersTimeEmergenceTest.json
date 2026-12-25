@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Checks three recorded numbers for the Page-Wootters clock.",
+    "plain_thesis": "Checks formulas of the Page-Wootters clock against its ideal visibility of 1.",
     "formal_envelope": "Checks 42 kernel declarations in PageWoottersTimeEmergenceTest.",
     "proof_engine": "Verified via Lean 4 kernel (rw, intro)."
   },
@@ -20,10 +20,8 @@
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
-    "adversarial_guards": [
-      "PhysProof.sub_coherence_visibility_falsified"
-    ],
-    "audit_notes": "The text of Moreva 2014 does not state the two recorded values, so they do not count as evidence."
+    "adversarial_guards": [],
+    "audit_notes": "The ideal visibility comes from theory. Two values recorded for Moreva 2014 were removed because its text does not state them."
   },
   "literature": {
     "bib_keys": [
@@ -94,7 +92,7 @@
     "os_rom": null,
     "featured_decls": [
       {
-        "decl": "moreva_2014_external_visibility",
+        "decl": "page_wootters_qm_ceiling",
         "role": "primary"
       }
     ]

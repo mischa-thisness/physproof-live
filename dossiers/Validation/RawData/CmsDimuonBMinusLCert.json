@@ -116,7 +116,7 @@
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.Validation.RawData.CmsDimuonBMinusLCert.c3a_cms_dimuon_bg_free_e4_certificate",
+    "headline_decl": "PhysProof.Validation.RawData.CmsDimuonBMinusLCert.c3a_cms_dimuon_bg_free_certificate",
     "informal_claim": "In 12 million muon pairs from public CMS data, the highest-mass bins are empty, so a new particle that would add 3 events there is ruled out at 95 percent.",
     "key_tactic_idioms": [
       "rw",

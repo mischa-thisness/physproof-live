@@ -149,7 +149,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Validation.RawData.LandauerRawBridge.berut_and_jun_asymptotic_clear_continuum_fairCoin_floor",
-    "informal_claim": "Couples pure-CIC_0 Bérut (2012) and Jun (2014) Tier-E4.",
+    "informal_claim": "The published slow-erasure averages of Bérut (2012) and Jun (2014) both lie above the limit ln 2.",
     "key_tactic_idioms": [
       "linarith",
       "have"

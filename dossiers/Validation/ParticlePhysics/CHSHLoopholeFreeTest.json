@@ -24,7 +24,7 @@
       "PhysProof.hensen_falsifies_lhv",
       "PhysProof.storz_falsifies_lhv"
     ],
-    "audit_notes": "The file also holds CHSH values for Giustina 2015 and Shalm 2015. Those papers report no CHSH value, so the two entries do not count as evidence."
+    "audit_notes": "CHSH values for Giustina 2015 and Shalm 2015 were removed because those papers report none."
   },
   "literature": {
     "bib_keys": [

@@ -25,11 +25,10 @@
       "PhysProof.no_perfect_cloning_tensor",
       "PhysProof.perfect_cloning_falsified",
       "PhysProof.perfect_cloning_impossible_structural_and_empirical",
-      "PhysProof.sciarrino_yaml_085_bound_unprovable",
       "PhysProof.supra_buzek_hillery_falsified",
       "PhysProof.supra_derived_universal_cloner_impossible"
     ],
-    "audit_notes": "The values recorded for Cummins 2002 and Sciarrino 2005 are theoretical limits, so they do not count as evidence. Sciarrino measured 0.76 and 0.80."
+    "audit_notes": "The limit of 5/6 comes from theory. The values recorded for Cummins 2002 and Sciarrino 2005 were removed because they were also theoretical."
   },
   "literature": {
     "bib_keys": [

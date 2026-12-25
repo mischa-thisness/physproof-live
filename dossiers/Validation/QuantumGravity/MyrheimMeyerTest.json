@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Records values of the Myrheim-Meyer ratio, which tells the dimension of a causal set.",
+    "plain_thesis": "Records the Myrheim-Meyer ratio in two dimensions, 1/4, which tells the dimension of a causal set.",
     "formal_envelope": "Checks 55 kernel declarations in MyrheimMeyerTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, rw)."
   },
@@ -21,10 +21,9 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
-      "PhysProof.mm_ratio_falsifier",
-      "PhysProof.mm_ratio_falsifier_closed_form"
+      "PhysProof.mm_ratio_falsifier"
     ],
-    "audit_notes": "The formula in this file is right in two dimensions, 1/4, and wrong above. In four dimensions it gives 1/60, and the correct value is 1/20. The correct formula, with proofs, is in MyrheimMeyerGammaRatio. All values come from theory."
+    "audit_notes": "The value comes from theory. Values for four to seven dimensions were removed because their formula was wrong. The correct formula, with proofs, is in MyrheimMeyerGammaRatio."
   },
   "literature": {
     "bib_keys": [

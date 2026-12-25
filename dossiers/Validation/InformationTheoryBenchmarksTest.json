@@ -21,7 +21,6 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
-      "PhysProof.duda_2013_sub_entropy_falsified",
       "PhysProof.holevo_sub_capacity_falsified",
       "PhysProof.holevo_superluminal_rate_falsified"
     ],

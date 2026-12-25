@@ -5510,11 +5510,11 @@
         {
           "id": "W4-AUDIT-01",
           "title": "Eliminated * 0 Vacuity in AlphabetRelativity Thermal Room-Lab E3 Bridge",
-          "module": "PhysProof.Validation.QuantumInfoEmpiricalLadderTest",
+          "module": "PhysProof.Validation.Omnibus",
           "severity": "critical",
           "caught_before_merge": true,
           "rejected_shortcut": "Multiplying execSystem.P.temperature (295 K) by 0 (simplified away by mul_zero) while claiming below_room_lab against awareness_A2_temperature = 295 +/- 5 K.",
-          "kernel_fix": "Caught by vacuity_hunter pre-compile and replaced with genuine room-temperature band agreement |execSystem.P.temperature - awareness_A2_temperature.value| < awareness_A2_temperature.uncertainty gated on IsAware execSystem 0.03."
+          "kernel_fix": "Caught by vacuity_hunter pre-compile and replaced with genuine room-temperature band agreement |execSystem.P.temperature - awareness_A2_temperature.value| < awareness_A2_temperature.uncertainty gated on IsAware execSystem 0.03. The file QuantumInfoEmpiricalLadderTest was removed on 2026-12-25."
         },
         {
           "id": "W4-AUDIT-02",
@@ -5537,11 +5537,11 @@
         {
           "id": "W4-AUDIT-04",
           "title": "Distinguished Dimensionless Entropy S_dS = 10^122 from log10(S_dS/k_B) = 122 in Boltzmann-Brain Horizon Bridge",
-          "module": "PhysProof.Validation.CosmologyComplexityEmpiricalLadderTest",
+          "module": "PhysProof.Validation.Omnibus",
           "severity": "high",
           "caught_before_merge": true,
           "rejected_shortcut": "Passing de_sitter_entropy_log10.value = 122 directly as S into exp(-S) instead of exponentiating 10^(log10 S_dS).",
-          "kernel_fix": "Passed (10 : R) ^ (de_sitter_entropy_log10.value - uncertainty) (>= 10^121 > 10) into bb_threshold_via_entropy so S_dS and log10(S_dS) are never conflated."
+          "kernel_fix": "Passed (10 : R) ^ (de_sitter_entropy_log10.value - uncertainty) (>= 10^121 > 10) into bb_threshold_via_entropy so S_dS and log10(S_dS) are never conflated. The file CosmologyComplexityEmpiricalLadderTest was removed on 2026-12-25."
         }
       ],
       "links": [
@@ -5673,11 +5673,11 @@
         {
           "id": "W4-AUDIT-01",
           "title": "Eliminated * 0 Vacuity in AlphabetRelativity Thermal Room-Lab E3 Bridge",
-          "module": "PhysProof.Validation.QuantumInfoEmpiricalLadderTest",
+          "module": "PhysProof.Validation.Omnibus",
           "severity": "critical",
           "caught_before_merge": true,
           "rejected_shortcut": "Multiplying execSystem.P.temperature (295 K) by 0 (simplified away by mul_zero) while claiming below_room_lab against awareness_A2_temperature = 295 +/- 5 K.",
-          "kernel_fix": "Caught by vacuity_hunter pre-compile and replaced with genuine room-temperature band agreement |execSystem.P.temperature - awareness_A2_temperature.value| < awareness_A2_temperature.uncertainty gated on IsAware execSystem 0.03."
+          "kernel_fix": "Caught by vacuity_hunter pre-compile and replaced with genuine room-temperature band agreement |execSystem.P.temperature - awareness_A2_temperature.value| < awareness_A2_temperature.uncertainty gated on IsAware execSystem 0.03. The file QuantumInfoEmpiricalLadderTest was removed on 2026-12-25."
         },
         {
           "id": "W4-AUDIT-02",
@@ -5700,11 +5700,11 @@
         {
           "id": "W4-AUDIT-04",
           "title": "Distinguished Dimensionless Entropy S_dS = 10^122 from log10(S_dS/k_B) = 122 in Boltzmann-Brain Horizon Bridge",
-          "module": "PhysProof.Validation.CosmologyComplexityEmpiricalLadderTest",
+          "module": "PhysProof.Validation.Omnibus",
           "severity": "high",
           "caught_before_merge": true,
           "rejected_shortcut": "Passing de_sitter_entropy_log10.value = 122 directly as S into exp(-S) instead of exponentiating 10^(log10 S_dS).",
-          "kernel_fix": "Passed (10 : R) ^ (de_sitter_entropy_log10.value - uncertainty) (>= 10^121 > 10) into bb_threshold_via_entropy so S_dS and log10(S_dS) are never conflated."
+          "kernel_fix": "Passed (10 : R) ^ (de_sitter_entropy_log10.value - uncertainty) (>= 10^121 > 10) into bb_threshold_via_entropy so S_dS and log10(S_dS) are never conflated. The file CosmologyComplexityEmpiricalLadderTest was removed on 2026-12-25."
         }
       ],
       "links": [

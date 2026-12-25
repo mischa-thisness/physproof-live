@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Grover, Heisenberg, Magic-State — Three canonical.",
+    "plain_thesis": "Checks the optimal number of Grover steps and a measured Heisenberg scaling.",
     "formal_envelope": "Checks 40 kernel declarations in QuantumAlgorithmBenchmarksTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, rw)."
   },
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.grover_sub_optimal_iterations_falsified"
     ],
-    "audit_notes": "No source was found for the recorded magic-state fidelity, so it does not count as evidence."
+    "audit_notes": "The Grover step count comes from theory. A magic-state fidelity was removed because no source was found for it."
   },
   "literature": {
     "bib_keys": [

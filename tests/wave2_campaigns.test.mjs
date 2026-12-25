@@ -9,17 +9,17 @@ const MAX_WASM_CLOSURE_BYTES = 64 * 1024 * 1024;
 const WAVE2_CLOSURES = [
   {
     key: 'nist_19_45_e4',
-    decl: 'PhysProof.Validation.RawData.NistBell2015Cert.nist_19_45_e4_certificate',
+    decl: 'PhysProof.Validation.RawData.NistBell2015Cert.nist_19_45_certificate',
     url: '/proof-nist_19_45_e4.ndjson.gz',
-    gz_bytes: 398751,
-    raw_bytes: 2514499,
+    gz_bytes: 398750,
+    raw_bytes: 2514495,
   },
   {
     key: 'nist_17_04_e4',
-    decl: 'PhysProof.Validation.RawData.NistBell2015Cert.nist_17_04_completeblind_e4_certificate',
+    decl: 'PhysProof.Validation.RawData.NistBell2015Cert.nist_17_04_completeblind_certificate',
     url: '/proof-nist_17_04_e4.ndjson.gz',
-    gz_bytes: 396868,
-    raw_bytes: 2504065,
+    gz_bytes: 396865,
+    raw_bytes: 2504062,
   },
   {
     key: 'nist_neg_lhv_100m',
@@ -37,10 +37,10 @@ const WAVE2_CLOSURES = [
   },
   {
     key: 'c3a_cms_bg_free_e4',
-    decl: 'PhysProof.Validation.RawData.CmsDimuonBMinusLCert.c3a_cms_dimuon_bg_free_e4_certificate',
+    decl: 'PhysProof.Validation.RawData.CmsDimuonBMinusLCert.c3a_cms_dimuon_bg_free_certificate',
     url: '/proof-c3a_cms_bg_free_e4.ndjson.gz',
-    gz_bytes: 67988,
-    raw_bytes: 428805,
+    gz_bytes: 67935,
+    raw_bytes: 428802,
   },
   {
     key: 'c3a_cms_drell_yan_e35',

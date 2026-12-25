@@ -87,7 +87,7 @@
       },
       {
         "validation_module": "PhysProof.Validation.CrossValidation",
-        "validation_theorem": "PhysProof.xval_s989_bell_2015_triple_intersection_and_tsirelson_matches_derived",
+        "validation_theorem": "PhysProof.xval_s989_hensen_interval_between_local_and_tsirelson_matches_derived",
         "theory_decl": "PhysProof.Quantum.MerminGHZ.singletState",
         "measurement_decl": "PhysProof.hensen2015",
         "citation_key": "doi:10.1038/nature15759"

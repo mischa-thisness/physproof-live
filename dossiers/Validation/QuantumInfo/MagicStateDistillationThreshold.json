@@ -24,10 +24,9 @@
       "PhysProof.MagicStateDistillation.bkThreshold_mem_Icc_tight",
       "PhysProof.MagicStateDistillation.epsOut_lt_self_iff_needs_range",
       "PhysProof.MagicStateDistillation.leadingOrder_criterion_false",
-      "PhysProof.MagicStateDistillation.node_record_interval_misses_ye2023_values",
       "PhysProof.MagicStateDistillation.ye2023_quoted_threshold_not_four_digits"
     ],
-    "audit_notes": "No source was found for the recorded input fidelity, so it does not count as evidence."
+    "audit_notes": "A recorded input fidelity was removed because no source was found for it."
   },
   "literature": {
     "bib_keys": [

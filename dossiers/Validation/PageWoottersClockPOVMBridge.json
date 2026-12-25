@@ -26,7 +26,7 @@
       "PhysProof.PageWoottersClockPOVMBridge.pw_povm_w26_third_turn_joint_and_noisy_sharp_probabilities_matches_derived",
       "PhysProof.PageWoottersClockPOVMBridge.pw_povm_w30_symmetric_twelfth_sixth_pythagorean_and_sharp_ceiling_matches_derived"
     ],
-    "audit_notes": "The text of Moreva 2014 does not state the recorded visibility, so it does not count as evidence."
+    "audit_notes": "No measurement is used here. A visibility recorded for Moreva 2014 was removed because its text does not state it."
   },
   "literature": {
     "bib_keys": [

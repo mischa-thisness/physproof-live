@@ -25,7 +25,7 @@
       "PhysProof.graphene_no_integer_nu1",
       "PhysProof.graphene_no_integer_nu1_derived"
     ],
-    "audit_notes": "The four recorded values equal the theory, with errors far too small for 2005. They do not count as evidence."
+    "audit_notes": "The four values are now stored as theory values. They were once listed as measurements, with errors far too small for 2005."
   },
   "literature": {
     "bib_keys": [

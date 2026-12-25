@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "The text of Moreva 2014 does not state the two recorded values, so they do not count as evidence."
+    "audit_notes": "No measurement is used here. Two values recorded for Moreva 2014 were removed because its text does not state them."
   },
   "literature": {
     "bib_keys": [

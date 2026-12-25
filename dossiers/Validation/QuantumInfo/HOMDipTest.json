@@ -23,11 +23,9 @@
     "adversarial_guards": [
       "PhysProof.classical_falsified_by_1987",
       "PhysProof.classical_hom_interval_falsified",
-      "PhysProof.classical_strongly_falsified",
-      "PhysProof.hom_1987_excludes_randomized_classical_model",
-      "PhysProof.hom_modern_excludes_randomized_classical_model"
+      "PhysProof.hom_1987_excludes_randomized_classical_model"
     ],
-    "audit_notes": "The source of the recorded modern visibility is unverified, so that entry does not count as evidence."
+    "audit_notes": "A modern visibility of 0.99 was removed because no source could be found for it."
   },
   "literature": {
     "bib_keys": [

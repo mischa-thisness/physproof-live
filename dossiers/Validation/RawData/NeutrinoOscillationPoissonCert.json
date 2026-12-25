@@ -175,7 +175,7 @@
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.Validation.RawData.NeutrinoOscillationPoissonCert.neutrino_oscillation_poisson_e4_certificate",
+    "headline_decl": "PhysProof.Validation.RawData.NeutrinoOscillationPoissonCert.neutrino_oscillation_poisson_certificate",
     "informal_claim": "If neutrinos did not mix, all would survive. The published counts of three experiments refute that claim.",
     "key_tactic_idioms": [
       "cases",
