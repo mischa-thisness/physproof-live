@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Certifies a pure-CIC_0 6D planar quadrotor partition with zero axioms.",
-    "formal_envelope": "Replays Q20/Q4.11 6-state bounds over 6->12->2 feedback.",
-    "proof_engine": "DAG-factored congruence lemmas (stats_split_congr, geom_bisect_congr, checkLeafPath6_cached_eq) over ZeroAxiomKit."
+    "plain_thesis": "Replays, in whole numbers, key steps of a certificate for a neural network that holds a flying drone level.",
+    "formal_envelope": "Six state variables and 16,726 boxes. The headline checks three representative boxes, the shape data and the count.",
+    "proof_engine": "Shares repeated parts so that the kernel does not run out of memory."
   },
   "epistemic_audit": {
     "headline_scope_grade": "special_case",
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.NeuralControl.KernelReplay.Quadrotor6DCert.quadrotor_tightest_box_exact"
     ],
-    "audit_notes": "Stratum-0 Pure-CIC_0 6D replay certificate (#110 Wasm closure quadrotor6d_crown_e4, 0)."
+    "audit_notes": "Uses no axioms. Altered controllers are rejected."
   },
   "literature": {
     "bib_keys": [
@@ -34,24 +34,24 @@
     "lineage": {
       "origin": {
         "bib_key": "Arnold1989",
-        "ref": "Nonlinear phase-space Lyapunov invariance",
-        "role": "Sublevel trapping and discrete contraction stability foundation"
+        "ref": "Background",
+        "role": "Stability of mechanical systems."
       },
       "direct_formalized_source": {
         "bib_key": "Chiu2025SDPCrown",
-        "ref": "6D planar quadrotor CROWN Lyapunov partition replayed i",
-        "role": "Quantized 6->12->2 neural controller relaxation over oblique 6D boxes"
+        "ref": "Background",
+        "role": "Bounds for neural networks."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Scales zero-Mathlib pure-CIC_0 kernel replay to 6D planar quadrotor 16,726-leaf.",
+    "hypothesis_delta": "Six state variables and whole-number weights.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Zero Mathlib imports (ZeroAxiomKit only).",
-      "physlib_physlean": "No 6D underactuated aerial vehicle.",
-      "coq_rocq": "Replaces external SMT/MIP oracle axioms.",
-      "isabelle_afp": "Scales constructive fixed-point branch-and-bound tree.",
-      "other_lean": "Largest pure-CIC_0 neural Lyapunov replay."
+      "mathlib4": "Mathlib supplies the general background, not this certificate.",
+      "physlib_physlean": "No PhysLean formalization of this certificate is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this certificate is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this certificate is recorded here.",
+      "other_lean": "No other Lean formalization of this certificate is recorded here."
     }
   },
   "empirical": {
@@ -62,9 +62,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Holds across all models satisfying the explicit Lean.",
+      "validity_envelope": "Whole-number model of a drone moving in a vertical plane.",
       "where_idealization_breaks": [
-        "Fails outside the formalized domain and regularity."
+        "Says nothing by itself about a real drone."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -78,19 +78,20 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Verifies a 16,726-cell 6D phase-space partition and trapping ball for a quantized.",
-    "paper_vs_kernel_trap": "Naively unfolding 16,726-leaf 6D tree geometry or unfactored 6->12->2 tightest-path evaluations blows up.",
-    "key_equation_ascii": "32 * rhoQ20 = 31 * qScale  &  quadrotorCertTree.stats = <16726, 15679, 1046, 1, 24>",
+    "physical_picture": "A flying drone, a quadrotor, has six numbers to keep in line at once: two positions, one angle and their speeds. Cutting that space finely takes 16,726 boxes here, and the clever part is how the kernel checks them without running out of memory.",
+    "paper_vs_kernel_trap": "The headline checks the tightest box, one outside and one inside. That each of the 16,726 boxes in `quadrotorCertTree` passes is not part of the statement.",
+    "key_equation_ascii": "V(next) <= (31/32) V(now)   on the checked boxes",
     "glossary_anchors": [
       "lyapunov-crown",
       "assert-pure-kernel"
-    ]
+    ],
+    "try_it": "Count boxes in our certificates: 592 for a spring with 2 variables, 2,199 for a cart-pole with 4 and 16,726 for a drone with 6. A grid of 10 cells per axis would need 100, 10,000 and 1,000,000."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Exact Q4.11 feedback gains on tightest 6D leaf",
       "formal_binder": "quadrotorSpec (vs quadrotorTampered1LSBBiasSpec / quadr)",
-      "what_breaks_if_dropped": "A 1-LSB bias or weight perturbation or zeroing control.",
+      "what_breaks_if_dropped": "With a slightly altered bias or weight, or no control, the tightest box no longer passes.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.NeuralControl.KernelReplay.Quadrotor6DCert.quadrotor_1lsb_bias_tamper_rejected",
       "witness_module": "PhysProof.Targets.NeuralControl.KernelReplay.Quadrotor6DCert"
@@ -108,15 +109,16 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.NeuralControl.KernelReplay.Quadrotor6DCert.quadrotor6d_crown_e4_certificate",
-    "informal_claim": "In pure CIC_0 with zero axioms, quadrotorSpec satisfies 6x6 SPD.",
+    "informal_claim": "The stored data for the planar quadrotor pass their checks, and three altered controllers fail.",
     "key_tactic_idioms": [
       "DAG-factored stats_split",
       "checkLeafPath6_cached_eq",
       "assert_zero_axioms pure-"
     ],
-    "anti_goodhart_lesson": "Rejects 1-LSB bias, 1-LSB weight, and passive u = 0 mutants.",
+    "anti_goodhart_lesson": "Changing a weight or a bias by the smallest step makes the check fail.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Couple Quadrotor6DCert with bare-metal Stage-0 RV64IM fixed-point execution."
+  "open_next_step": "Prove that all boxes pass.",
+  "history": "Certified neural controllers for such drones were published from 2021 onwards."
 }

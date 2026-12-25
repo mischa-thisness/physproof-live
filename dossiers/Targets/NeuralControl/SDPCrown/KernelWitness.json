@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves Mathlib real-number soundness for the zero-Mathlib integer-scaled SDP-CROWN dual witness checker checkRatBallWitness.",
-    "formal_envelope": "Covers arbitrary dimension n : Nat integer-scaled RatBallWitness certificates with checkRatBallWitness w.",
-    "proof_engine": "Equates tail-recursive integer sums sumFin with Finset sums, divides checked."
+    "plain_thesis": "If a small whole-number checker accepts a proposed bound for a layer of ReLU neurons, then the bound is true for real numbers.",
+    "formal_envelope": "Any number of neurons, with inputs in a ball.",
+    "proof_engine": "Turns whole-number sums into real sums and divides by the scale."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -36,19 +36,19 @@
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PhysProof.Targets.NeuralControl.SDPCrown.KernelWitness ",
-        "role": "Mathlib real soundness proof for zero-Mathlib checkRatBallWitness and 4-neuron strict tightness superiority."
+        "ref": "KernelWitness",
+        "role": "Our own soundness proof."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces real arithmetic and irrational square-root optimization over the dual multiplier.",
+    "hypothesis_delta": "Needs no square roots, since the multiplier is given.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib4 provides Finset.sum and real.",
-      "physlib_physlean": "No SDP-CROWN dual witness checkers.",
-      "coq_rocq": "Coq SDP checkers (such as).",
-      "isabelle_afp": "Isabelle AFP SDP/SOS tools check.",
-      "other_lean": "Completes the zero-Mathlib-checker + Mathlib-real-soundness."
+      "mathlib4": "Mathlib supplies the general background, not this checker.",
+      "physlib_physlean": "No PhysLean formalization of this checker is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this checker is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this checker is recorded here.",
+      "other_lean": "No other Lean formalization of this checker is recorded here."
     }
   },
   "empirical": {
@@ -59,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Exact integer-scaled dual witnesses w : RatBallWitness n lifted.",
+      "validity_envelope": "One layer of ReLU neurons with inputs in a ball.",
       "where_idealization_breaks": [
-        "Certifying a single ReLU layer over an L2 ball."
+        "Deep networks need the argument layer by layer."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,20 +75,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Translates accepted integer SDP-CROWN dual bounds into real l2-ball inequalities via checkRatBallWitness_sound.",
-    "paper_vs_kernel_trap": "Closed-form optimization over lambda > 0 in SDP-CROWN introduces square roots that cannot be evaluated.",
-    "key_equation_ascii": "checkRatBallWitness(w) = true  ==>  forall ||x - xhat||_2 <= rho, g . x + marginNum/m",
+    "physical_picture": "Finding the best bound takes square roots and search. Checking a proposed bound takes multiplication. So a fast untrusted program searches for a dual witness, and a tiny trusted one checks its answer in whole numbers.",
+    "paper_vs_kernel_trap": "A dual witness is a number lambda that turns a hard minimum into a simple sum. Any positive lambda gives a valid bound; a good one gives a tight bound. `checkRatBallWitness` only checks.",
+    "key_equation_ascii": "checker says true   =>   g . x + margin <= sum c_i relu(x_i)   on the whole ball",
     "glossary_anchors": [
       "assert-pure-kernel",
       "lyapunov-crown",
       "cic0"
-    ]
+    ],
+    "try_it": "One neuron, c = 1, input |x| <= 1. For slope 1/2, relu(x) - x/2 = |x|/2, which is at least 0. So margin 0 is valid and margin 0.1 is not: x = 0 breaks it."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Boolean acceptance of scale positivity, lambda positivi",
       "formal_binder": "(hok : checkRatBallWitness w = true)",
-      "what_breaks_if_dropped": "Dropping hok : checkRatBallWitness w = true loses positivity of scale, lamNum, lamDen, marginDen and the dual bound.",
+      "what_breaks_if_dropped": "Without acceptance, the scale or the multiplier may be zero or negative and nothing follows.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -106,16 +107,17 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.NeuralControl.SDPCrown.checkRatBallWitness_sound",
-    "informal_claim": "Whenever the zero-Mathlib integer checker checkRatBallWitness returns true on w : RatBallWitness.",
+    "informal_claim": "If the checker accepts a witness, the stated lower bound holds at every point of the ball.",
     "key_tactic_idioms": [
       "have",
       "rw",
       "simp",
       "refine"
     ],
-    "anti_goodhart_lesson": "Checking only that an integer witness satisfies checkRatBallWitness = true.",
+    "anti_goodhart_lesson": "A checker must reject something. One example with four neurons shows the bound is strictly better than a box bound.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend RatBallWitness and checkRatBallWitness_sound to the ellipsoid-inter-box formulation (Theorem C.1)."
+  "open_next_step": "Extend the checker to ellipsoids inside boxes.",
+  "history": "Splitting work between an untrusted finder and a trusted checker is an old idea in formal proof."
 }

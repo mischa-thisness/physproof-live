@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves real-number soundness for the zero-Mathlib Q4.11 fixed-point asymmetric Alpha-CROWN bound propagator: whenever an integer affine enclosure Aff2Bounds.",
-    "formal_envelope": "Covers 2D state perturbation boxes |dx| <= toReal rx, |dv| <= toReal rv and quantized slope.",
-    "proof_engine": "Bounds fixed-point ceiling-division rounding slack non-negatively, separates asymmetric lower-slope and chord upper-slope affine forms."
+    "plain_thesis": "Traps a ReLU neuron between two straight lines, in whole-number arithmetic, and proves that the trap is valid for real inputs.",
+    "formal_envelope": "Two inputs, with bounds in a fixed-point format.",
+    "proof_engine": "Checks the two sides of the hinge separately and adds the rounding slack."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "In-house pure-kernel soundness bridge (E0, AssertPureKernel, 13 local declarations) connecting the zero-Mathlib integer checker KernelReplay.AlphaCrown."
+    "audit_notes": "Fully proved."
   },
   "literature": {
     "bib_keys": [
@@ -32,24 +32,24 @@
     "lineage": {
       "origin": {
         "bib_key": "Chiu2025SDPCrown",
-        "ref": "Linear CROWN and tunable-slope Alpha-CROWN ReLU baselin",
-        "role": "Documents the box-wise linear chord upper bound and tunable [0, 1]-slope lower."
+        "ref": "Section 2",
+        "role": "Describes the lines used by Alpha-CROWN."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PhysProof.Targets.NeuralControl.AlphaCrownBridge (PP-01)",
-        "role": "Real-number soundness proof for zero-Mathlib Q4.11 asymmetric affReLUWithAlpha and checkAlphaReLUWitness"
+        "ref": "AlphaCrownBridge",
+        "role": "Our own proof for fixed-point numbers."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces floating-point Alpha-CROWN propagation with directed-rounding Q4.11 arithmetic in Aff2Bounds separating lower and upper slopes.",
+    "hypothesis_delta": "The lower and the upper line may have different slopes.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib4 supplies linear ordered real rings and max algebra, without neural CROWN or Alpha-CROWN bound propagation.",
-      "physlib_physlean": "No formal neural network bound propagation in PhysLean.",
-      "coq_rocq": "Coq interval-arithmetic libraries verify Taylor and zonotope enclosures rather than quantized Q4.11.",
-      "isabelle_afp": "Isabelle AFP formalizes affine arithmetic for ODEs (Affine_Arithmetic) without tunable-alpha asymmetric ReLU.",
-      "other_lean": "Extends PhysProof's symmetric RealBridge CROWN checker to asymmetric tunable-slope Alpha-CROWN witnesses without external dependencies."
+      "mathlib4": "Mathlib supplies the general background, not this fixed-point version.",
+      "physlib_physlean": "No PhysLean formalization of this fixed-point version is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this fixed-point version is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this fixed-point version is recorded here.",
+      "other_lean": "No other Lean formalization of this fixed-point version is recorded here."
     }
   },
   "empirical": {
@@ -62,7 +62,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Exact real-number soundness for 2-input Q4.11 fixed-point asymmetric affine ReLU bounds over closed rectangular.",
       "where_idealization_breaks": [
-        "Independent per-neuron box relaxations lose inter-neuron correlation tightness scaling as sqrt(n) compared."
+        "Each neuron is treated alone, which loses accuracy in wide layers."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -76,20 +76,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "An unstable ReLU neuron straddling zero is trapped from above by the secant chord connecting its box endpoints.",
-    "paper_vs_kernel_trap": "Floating-point Alpha-CROWN ignores ULP rounding errors that can silently flip a negative pre-activation bound into an unsound enclosure.",
-    "key_equation_ascii": "Aff2BoundsContains out dx dv (max y 0)",
+    "physical_picture": "A ReLU neuron that might be on or off is caught between two straight lines. The upper line is fixed. The slope of the lower one is free, and choosing it well is the whole art of Alpha-CROWN.",
+    "paper_vs_kernel_trap": "The slope must lie between 0 and 1. `affReLUWithAlpha` refuses other values, because the line would then cut through the hinge.",
+    "key_equation_ascii": "alpha x <= relu(x) <= u (x - l) / (u - l)   for l <= x <= u,  0 <= alpha <= 1",
     "glossary_anchors": [
       "assert-pure-kernel",
       "lyapunov-crown",
       "dyadic-lb-int"
-    ]
+    ],
+    "try_it": "Take a neuron on [-1, 2]. The upper line is (2/3)(x + 1). At x = 0 it gives 0.67, while the neuron gives 0. Below, slope 1 is exact for x > 0 and wrong by 1 at x = -1; slope 0 is exact for x < 0 and wrong by 2 at x = 2."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Successful slope-range and radius validation in affReLU",
       "formal_binder": "(hok : affReLUWithAlpha rx rv b α = some out)",
-      "what_breaks_if_dropped": "If alpha < 0 or alpha > qScale (rejected when affReLUWithAlpha returns none), alpha.",
+      "what_breaks_if_dropped": "With a negative slope the lower line lies above the hinge for negative inputs.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -112,14 +113,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.NeuralControl.affReLUWithAlpha_sound",
-    "informal_claim": "Whenever a Q4.11 asymmetric affine-bound pair encloses a real pre-activation value over a 2D state box.",
+    "informal_claim": "If the inputs of a ReLU neuron lie within given affine bounds, its output lies within the bounds that the whole-number routine returns.",
     "key_tactic_idioms": [
       "have",
       "rw",
       "linarith",
       "simp"
     ],
-    "anti_goodhart_lesson": "Allowing unconstrained integer alpha slopes outside [0, qScale] breaks ReLU convexity on negative inputs.",
+    "anti_goodhart_lesson": "A slope outside 0 to 1 would look better and be wrong.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -134,5 +135,6 @@
       }
     ]
   },
-  "open_next_step": "Generalize 2D Aff2Bounds Alpha-CROWN propagation to arbitrary n-dimensional state vectors Fin n -> Int."
+  "open_next_step": "Allow any number of inputs.",
+  "history": "CROWN appeared in 2018 and Alpha-CROWN, with free slopes, in 2021."
 }

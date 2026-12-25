@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Nelson-Kosterlitz universal jump vs 1978 ⁴He film experiment.",
-    "formal_envelope": "Checks 20 kernel declarations in BKTBishopReppyTest.",
-    "proof_engine": "Verified via Lean 4 kernel (have, rw)."
+    "plain_thesis": "Compares the predicted jump of a helium film, 3.491 x 10^-9 g/cm^2/K, with the 1978 value 3.50 x 10^-9, uncertain by 13 percent.",
+    "formal_envelope": "Two wrong predictions must fail.",
+    "proof_engine": "Bounds pi between two decimals."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -24,26 +24,28 @@
       "PhysProof.bkt_wrong_stiffness_double_refuted",
       "PhysProof.bkt_wrong_stiffness_half_refuted"
     ],
-    "audit_notes": "Deterministic kernel_only harness audit (20 decls, grade=whole)."
+    "audit_notes": "Tests one number."
   },
   "literature": {
     "bib_keys": [
+      "BishopReppy1978",
+      "NelsonKosterlitz1977",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "PhysProof2026",
-        "ref": "BKTBishopReppyTest",
-        "role": "Primary repository formalization"
+        "bib_key": "NelsonKosterlitz1977",
+        "ref": "PRL 39, 1201",
+        "role": "Prediction"
       },
       "direct_formalized_source": {
-        "bib_key": "PhysProof2026",
-        "ref": "PhysProof.Validation.CondensedMatter.BKTBishopReppyTest",
-        "role": "Direct Lean 4 kernel module"
+        "bib_key": "BishopReppy1978",
+        "ref": "PRL 40, 1727",
+        "role": "Measurement"
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Exact kernel verification harness matching repository specification.",
+    "hypothesis_delta": "One published value.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
       "mathlib4": "Distinct PhysProof verification or vendored PDE module.",
@@ -61,9 +63,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Compile-time Lean 4.36 kernel verification scope.",
+      "validity_envelope": "Published 1978 value for helium films.",
       "where_idealization_breaks": [
-        "Applies only within declared formal hypothesis regime."
+        "The error bar is 13 percent."
       ],
       "missing_omnibus_upgrade": null
     }

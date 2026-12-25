@@ -25,16 +25,15 @@
   },
   "literature": {
     "bib_keys": [
+      "MarsdenWest2001DiscreteMechanics",
       "Arnold1989",
-      "PhysProof2026",
-      "Yoshida1990",
-      "Mathlib4"
+      "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Arnold1989",
-        "ref": "Chapter 4, Lagrangian Mechanics and Noether's Theorem",
-        "role": "The continuum theorem that is adapted here to discrete sums."
+        "bib_key": "MarsdenWest2001DiscreteMechanics",
+        "ref": "Discrete mechanics",
+        "role": "Gives the discrete version of Noether's theorem."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
@@ -77,14 +76,15 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "When a symmetry leaves every step of the Lagrangian unchanged, the inner terms cancel in pairs.",
+    "physical_picture": "Emmy Noether showed that every symmetry has a conserved quantity. This is the same idea for a computer that moves in steps: if each step respects the symmetry, the discrete momentum survives exactly, whatever the step size.",
     "paper_vs_kernel_trap": "Papers use the chain rule for Ld(q0, q1) silently; Lean asks that the uncurried Lagrangian be differentiable.",
     "key_equation_ascii": "J(q_k, q_{k+1}) = J(q_0, q_1)  for all k <= N",
     "glossary_anchors": [
       "assert-pure-kernel",
       "mathlib4",
       "lean4"
-    ]
+    ],
+    "try_it": "Simulate a planet with Verlet. Each kick points at the Sun, so it does not change q x p, and each drift moves q along p, so it does not change it either. Angular momentum stays exact, while the energy wobbles."
   },
   "counterfactuals": [
     {
@@ -135,5 +135,6 @@
       }
     ]
   },
-  "open_next_step": "Treat rotations in three dimensions."
+  "open_next_step": "Treat rotations in three dimensions.",
+  "history": "Noether published her theorem in 1918. Marsden and West gave the discrete version its standard form in 2001."
 }

@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Constructs computable rational Gershgorin-bracket dyadic bisection for rational symmetric matrices, proves convergence to real eigenvalues.",
-    "formal_envelope": "Finite-dimensional rational symmetric matrices (RatHermitian n), computable rational Gershgorin bisection sequences, certified Sturm.",
-    "proof_engine": "Combines dyadic rational interval halving with Courant-Fischer interlacing invariants and explicit Gershgorin enclosure radii."
+    "plain_thesis": "A standard recipe for finding eigenvalues by halving an interval is wrong without a guard: a 3 x 3 matrix makes it return -1, which is not an eigenvalue.",
+    "formal_envelope": "Also builds the recipe for matrices of fractions and proves when it does work.",
+    "proof_engine": "Counts sign changes of determinants, as in Sturm's method."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -28,7 +28,7 @@
       "PhysProof.no_eigenvalue_labelling_matches_countEigsBelow",
       "PhysProof.sturmCounterexample_not_unreducedTridiagonal"
     ],
-    "audit_notes": "Pure-kernel spectral theory (E0, AssertPureKernel, AssertNoSorry). RatHermitian.computableEigenvalues computes Cauchy approximations over Q without classical choice in the algorithm."
+    "audit_notes": "Fully proved. The refuted statement was once an assumption of this project."
   },
   "literature": {
     "bib_keys": [
@@ -48,14 +48,14 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Refutes universal rational-shift minor-nonvanishing as inconsistent (yields False), proves leading principal minors fail.",
+    "hypothesis_delta": "Matrices of fractions, with determinants computed exactly.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib4 defines Matrix.IsHermitian.eigenvalues noncomputably via Classical.choice rather.",
-      "physlib_physlean": "PhysLean does not formalize computable rational matrix eigenvalue.",
-      "coq_rocq": "Coq MathComp formalizes real closed fields and Cauchy.",
-      "isabelle_afp": "Isabelle AFP Sturm-Tarski counts real polynomial roots; PhysProof.",
-      "other_lean": "Provides constructive rational spectral approximations paired with permanent."
+      "mathlib4": "Mathlib supplies the general background, not this refutation.",
+      "physlib_physlean": "No PhysLean formalization of this refutation is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this refutation is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this refutation is recorded here.",
+      "other_lean": "No other Lean formalization of this refutation is recorded here."
     }
   },
   "empirical": {
@@ -68,7 +68,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Exact arbitrary-precision rational symmetric matrices of finite dimension n with certified.",
       "where_idealization_breaks": [
-        "Infinite-dimensional operators with continuous or essential spectra cannot be bracketed."
+        "Infinite systems need other methods."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -82,20 +82,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Gershgorin disks enclose every eigenvalue of a finite rational symmetric matrix inside an explicit rational.",
-    "paper_vs_kernel_trap": "Assuming shifted leading principal minors never vanish looks harmless informally, yet bisectLimit_is_eigenvalue_hypothesis_yields_false catches the unguarded bisection bug.",
-    "key_equation_ascii": "width(bisectInterval(A, i, lo, hi, s)) = (hi - lo) / 2^s;  forall_t_minors_nonzero(A)",
+    "physical_picture": "Find an eigenvalue by halving an interval again and again: a textbook recipe, bisection, with a trap. Used without its guard it finds eigenvalues that are not there. Here the claim that the unguarded recipe always works is proved to imply false.",
+    "paper_vs_kernel_trap": "The recipe counts sign changes among determinants of growing corners. If one of them is zero the count can be wrong. `bisectLimit_is_eigenvalue_hypothesis_yields_false` shows that this really happens.",
+    "key_equation_ascii": "A = [[-1, 0, -2], [0, -2, 0], [-2, 0, 1]]:  eigenvalues -2.236, -2, 2.236;  recipe returns -1",
     "glossary_anchors": [
       "classical-choice",
       "constructivity",
       "gate0-anti-goodhart"
-    ]
+    ],
+    "try_it": "Check it. The middle row gives the eigenvalue -2. The rest is [[-1, -2], [-2, 1]], with square 5 times the identity, so the eigenvalues are plus and minus sqrt 5. The number -1 is not among them, yet at -1 the first corner determinant is 0."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Ordered initial bisection bracket",
       "formal_binder": "(hle : lo ≤ hi)",
-      "what_breaks_if_dropped": "If lo > hi (dropping hle : lo <= hi), the interval.",
+      "what_breaks_if_dropped": "If the interval is given with its ends reversed, halving it means nothing.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -113,14 +114,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.bisectLimit_is_eigenvalue_hypothesis_yields_false",
-    "informal_claim": "Demanding nonzero rational-shifted leading principal minors at every shift t is contradictory and proves False.",
+    "informal_claim": "The claim that unguarded bisection returns an eigenvalue for every symmetric matrix of fractions is false.",
     "key_tactic_idioms": [
       "rw",
       "have",
       "simp",
       "omega"
     ],
-    "anti_goodhart_lesson": "Automated provers can vacuously discharge spectral claims if an unguarded nonzero-minor premise excludes eigenvalue shifts.",
+    "anti_goodhart_lesson": "Assuming that the determinants never vanish is contradictory, since each has a zero somewhere.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -135,5 +136,6 @@
       }
     ]
   },
-  "open_next_step": "Implement computable Givens or Householder rational tridiagonalization with certified error radii."
+  "open_next_step": "Bring the matrix to tridiagonal form first, where the recipe is safe.",
+  "history": "Sturm counted roots by sign changes in 1829. Givens turned this into a method for matrices in 1954."
 }

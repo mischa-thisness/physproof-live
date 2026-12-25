@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.NeuralControl.SDPCrown.sdpCrown_ext_counterexample_without_crossing_box"
     ],
-    "audit_notes": "Clean-room proof; no sorry and no custom axiom."
+    "audit_notes": "Clean-room proof, fully checked. It found that Theorem C.1 of the paper needs an extra hypothesis."
   },
   "literature": {
     "bib_keys": [
@@ -32,9 +32,9 @@
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Mathlib4",
-        "ref": "Data.Real.Sqrt and Finset sum quadratic inequalities",
-        "role": "Supplies the square root and sums of squares."
+        "bib_key": "Chiu2025SDPCrown",
+        "ref": "arXiv:2506.06665",
+        "role": "Introduces the bounds."
       },
       "direct_formalized_source": {
         "bib_key": "Chiu2025SDPCrown",
@@ -77,14 +77,15 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "One ball holds all n inputs together, so the ReLU neurons cannot all take their worst case at once.",
+    "physical_picture": "One ball holds all inputs of a layer together, so the ReLU neurons cannot all hit their worst case at once. Box methods ignore that and lose a factor of about the square root of the number of neurons.",
     "paper_vs_kernel_trap": "Theorem C.1 of the paper needs every box to contain 0 but does not say so: `sdpCrown_ext_counterexample_without_crossing_box`.",
     "key_equation_ascii": "||x - xhat|| <= rho, lam > 0  ==>  g . x + sdpH(lam) <= sum_i c_i relu(x_i)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "lyapunov-crown",
       "linarith"
-    ]
+    ],
+    "try_it": "Take 100 neurons and inputs in a ball of radius 1. A box around the ball allows every input to reach 1, a sum of 100. In the ball the largest sum is sqrt(100) = 10. The box is 10 times too pessimistic."
   },
   "counterfactuals": [
     {
@@ -125,5 +126,6 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Apply `sdpCrown_ellipsoid_box_lb` layer by layer."
+  "open_next_step": "Apply `sdpCrown_ellipsoid_box_lb` layer by layer.",
+  "history": "Bound propagation for ReLU networks grew from the CROWN method of 2018. SDP-CROWN added ellipsoids in 2025."
 }

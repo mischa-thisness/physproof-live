@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves real-number ZOH practical stability inside duffingSpec.domain and sublevelC with trapping at 16384.",
-    "formal_envelope": "All z0 in R x R satisfying MemBox2 duffingSpec.domain z0.1 z0.2.",
-    "proof_engine": "Combines the pure-kernel 592-leaf certificate duffing_cert_tree_ok and inner trapping-ball check."
+    "plain_thesis": "A small neural network provably steers a nonlinear spring into a small neighbourhood of rest, from every start in a certified region.",
+    "formal_envelope": "Covers all real start points in the region, not only grid points. The network acts once per time step.",
+    "proof_engine": "Combines a certificate made of 592 boxes with a check of the inner region."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Track 5B capstone theorem (E0, scope=whole, AssertPureKernel, 1 local declaration, zero custom)."
+    "audit_notes": "Fully proved by the kernel, without running compiled code."
   },
   "literature": {
     "bib_keys": [
@@ -31,24 +31,24 @@
     "lineage": {
       "origin": {
         "bib_key": "Arnold1989",
-        "ref": "Phase-space trapping and Lyapunov stability of nonlinea",
-        "role": "Foundational Lyapunov sublevel invariance principle for nonlinear mechanical oscillators"
+        "ref": "Background",
+        "role": "Stability of mechanical systems."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PhysProof.Targets.NeuralControl.DuffingCert.Theorem (PP)",
-        "role": "Headline Track 5B theorem connecting Q4.11 592-leaf CROWN replay to R x."
+        "ref": "DuffingCert",
+        "role": "Our own certificate and proof."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Lifts the 592-leaf Q4.11 certificate to continuum R x R with all-time trapping.",
+    "hypothesis_delta": "Treats the discrete-time model with whole-number network weights.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib4 has real analysis and.",
-      "physlib_physlean": "No closed-loop neural feedback stability.",
-      "coq_rocq": "Coq control verifications cover linear/polynomial.",
-      "isabelle_afp": "Isabelle AFP Differential_Dynamic_Logic verifies hybrid.",
-      "other_lean": "Achieves end-to-end pure-kernel (zero native_decide)."
+      "mathlib4": "Mathlib supplies the general background, not this certified neural controller.",
+      "physlib_physlean": "No PhysLean formalization of this certified neural controller is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this certified neural controller is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this certified neural controller is recorded here.",
+      "other_lean": "No other Lean formalization of this certified neural controller is recorded here."
     }
   },
   "empirical": {
@@ -61,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "All real initial states (x0, v0) in R x R.",
       "where_idealization_breaks": [
-        "Continuous-time Duffing ODE evolution between ZOH sample ticks differs."
+        "The motion between two time steps is not modelled."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,20 +75,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Every real state in the certified Lyapunov ellipse inside duffingSpec.domain stays in the sublevel.",
-    "paper_vs_kernel_trap": "Proving duffing_neural_zoh_practical_stability over all real z0 prevents discrete grid gaps between checked boxes.",
-    "key_equation_ascii": "z0 in Domain & V(z0) <= C  ==>  forall j in N, z_j in Domain & V(z_j) <= C & (outside)",
+    "physical_picture": "A small neural network balances a wobbly spring. Testing it a million times proves nothing about try one million and one. This proves it for every start in the region, using 592 boxes that leave no gap and a Lyapunov function that falls at each step.",
+    "paper_vs_kernel_trap": "The state ends in a small neighbourhood of rest, not exactly at rest: that is what practical stability means. `duffing_neural_zoh_practical_stability` is about the stepped model; between two steps the true spring may differ.",
+    "key_equation_ascii": "V(z_0) <= C   =>   V(z_k) <= C for all k, and z_k reaches the inner region and stays trapped",
     "glossary_anchors": [
       "assert-pure-kernel",
       "lyapunov-crown",
       "decide"
-    ]
+    ],
+    "try_it": "Think of V as height in a bowl. Outside the inner region each step loses at least a fixed amount. From height C with loss d per step, the state is inside after at most C / d steps."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Initial state containment within certified quadratic Ly",
       "formal_binder": "(hsub : lyapFn duffingSpec z0 ≤ toReal duffingSpec.subl)",
-      "what_breaks_if_dropped": "States in duffingSpec.domain with lyapFn z0 > toReal duffingSpec.sublevelC near box.",
+      "what_breaks_if_dropped": "A start point outside the certified ellipse may leave the region.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -106,14 +107,15 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.NeuralControl.DuffingCert.duffing_neural_zoh_practical_stability",
-    "informal_claim": "Every z0 in duffingSpec.domain with lyapFn duffingSpec z0 <= toReal duffingSpec.sublevelC stays.",
+    "informal_claim": "Every start point in the certified region stays in it, reaches the inner box after finitely many steps, and remains trapped near rest.",
     "key_tactic_idioms": [
       "exact",
       "simp"
     ],
-    "anti_goodhart_lesson": "Checks continuum states in R x R instead of only finite rational grid samples.",
+    "anti_goodhart_lesson": "Grid points alone leave gaps. The theorem covers all real points.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Couple the discrete ZOH Störmer-Verlet stability margin with continuous-time Taylor/Grönwall."
+  "open_next_step": "Bound the motion between two time steps.",
+  "history": "Lyapunov introduced such functions in 1892. Certificates for neural controllers appeared in the last decade."
 }
