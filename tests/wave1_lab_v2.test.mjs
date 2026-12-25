@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -26,6 +27,10 @@ test('Wave 1 Shard Budgets & Epistemic Anti-Theater Integrity (lab-v2, lab-omnib
   assert.equal(v2.schema, 'ppl-lab-v2');
   assert.equal(omn.schema, 'ppl-lab-omnibus-v1');
   assert.equal(camp.schema, 'ppl-lab-campaigns-v1');
+  for (const [name, raw] of [['lab_omnibus', omnRaw], ['lab_campaigns', campRaw]]) {
+    const { raw_bytes, sha256 } = v2.shards[name];
+    assert.deepEqual({ raw_bytes, sha256 }, { raw_bytes: raw.length, sha256: createHash('sha256').update(raw).digest('hex') }, `lab-v2.json describes an older ${name}`);
+  }
   assert.equal(v2.provenance.cold_boot_delta_bytes, 0);
   assert.equal(v2.provenance.pplg_v3_abi_drift_bytes, 0);
   assert.equal(v2.provenance.zero_bundled_raw_data, true);
