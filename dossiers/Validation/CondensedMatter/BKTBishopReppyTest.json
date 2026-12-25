@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Compares the predicted jump of a helium film, 3.491 x 10^-9 g/cm^2/K, with the 1978 value 3.50 x 10^-9, uncertain by 13 percent.",
+    "plain_thesis": "Compares the predicted jump of a helium film, 3.491 x 10^-9 g/cm^2/K, with the 1978 value 3.50(46).",
     "formal_envelope": "Two wrong predictions must fail.",
     "proof_engine": "Bounds pi between two decimals."
   },
@@ -65,7 +65,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Published 1978 value for helium films.",
       "where_idealization_breaks": [
-        "The error bar is 13 percent."
+        "The error is 13 percent."
       ],
       "missing_omnibus_upgrade": null
     }
