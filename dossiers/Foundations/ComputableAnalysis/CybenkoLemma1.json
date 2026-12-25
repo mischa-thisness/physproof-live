@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "If every hinge function averages to zero against a distribution of charge, there is no net charge in any half of space. Two ReLU hinges side by side make a ramp, a steep ramp is a step, and steps can weigh any half of space.",
-    "paper_vs_kernel_trap": "Hinges grow without limit, so the averages exist only because the charge sits in a bounded region. The last step, from half-spaces to every set, is done in another module; `jordan_parts_eq_on_halfspace` stops at half-spaces.",
+    "paper_vs_kernel_trap": "Hinges grow without limit, so the averages exist only because the charge sits in a bounded region. `jordan_parts_eq_on_halfspace` stops at half-spaces; the last step, from half-spaces to every set, is `relu_discriminatory_axiom` in the same module, a proved theorem despite its name.",
     "key_equation_ascii": "μ.toJordanDecomposition.posPart {x | c ≤ L x} = μ.toJordanDecomposition.negPart {x | c ≤ L x}",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -134,6 +134,6 @@
       }
     ]
   },
-  "open_next_step": "Pass from half-spaces to all sets in the same module.",
+  "open_next_step": "Extend the result from ReLU to every non-polynomial neuron, as in the 1993 theorem of Leshno and co-authors.",
   "history": "Cybenko used such an argument in 1989 to prove that networks can approximate every continuous function."
 }

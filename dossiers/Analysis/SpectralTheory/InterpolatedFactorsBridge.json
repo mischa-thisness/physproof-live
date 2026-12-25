@@ -25,23 +25,23 @@
   },
   "literature": {
     "bib_keys": [
-      "Takesaki1970",
+      "Dykema1994",
       "OpenAIMath2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Takesaki1970",
-        "ref": "Ch. 1 & 4",
-        "role": "Background on factors, traces and projections."
+        "bib_key": "Dykema1994",
+        "ref": "Definition 2.1, Eq. (2) and Corollary 4.2 (arXiv numbering)",
+        "role": "Defines the interpolated factors, independently of Radulescu, and proves the compression formula and the alternative: all isomorphic or pairwise different."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
         "ref": "OAI.FreeGroupFactorMain.Interpolation",
-        "role": "Proves the isomorphism, the fundamental group and the compression formula."
+        "role": "Proves the isomorphism, the fundamental group and the compression formula. The accompanying manuscript is \"An isomorphism of the free group factors\" (OpenAI, 23 September 2026)."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "The isomorphism and fundamental-group theorems take no parameter r > 1.",
+    "hypothesis_delta": "The isomorphism and fundamental-group theorems state the condition r > 1 (or n >= 2) through a hypothesis named Valid.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Mathlib supplies the general background, not free group factors.",
@@ -114,8 +114,8 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Audit and bridge concrete group von Neumann algebra instantiations L(F_n).",
-  "history": "The question goes back to Murray and von Neumann in the 1940s. Dykema and Radulescu showed in the 1990s that these factors are either all isomorphic or pairwise different.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "history": "Murray and von Neumann introduced the free group factors in 1943, and Kadison later asked whether they differ. Dykema and Radulescu showed in the 1990s that these factors are either all isomorphic or pairwise different.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. Shlyakhtenko has since given a self-contained proof that builds on OpenAI's (arXiv:2610.19590), and he calls the result correct. No outside review of this Lean file is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
   "further_reading": [
     {
       "citation": "Dykema 1994, Interpolated free group factors",

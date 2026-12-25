@@ -25,14 +25,14 @@
   },
   "literature": {
     "bib_keys": [
-      "GelfandVilenkin1964",
+      "Hochman2014",
       "OpenAIMath2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "GelfandVilenkin1964",
-        "ref": "Vol. 4, Ch. I & III",
-        "role": "General background on measures on the line."
+        "bib_key": "Hochman2014",
+        "ref": "Theorems 1.1 and 1.5",
+        "role": "Shows that the dimension can fall below the expected value only if copies come super-exponentially close, which settles algebraic parameters."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Packages all IFS contraction, weight, and separation/entropy structure inside upstream OAI.EntropyRateDimension.System iota.",
+    "hypothesis_delta": "System holds only the contraction ratios (0 < |r| < 1), the shifts and the positive weights with sum 1. No separation of the copies is assumed, unlike in the classical formula.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Mathlib supplies the general background, not the dimension of self-similar measures.",
@@ -113,8 +113,8 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove compatibility between OAI.EntropyRateDimension.lowerHausdorffDimension and Mathlib's dimH of measure supports.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "open_next_step": "Prove that OAI.EntropyRateDimension.lowerHausdorffDimension is at most Mathlib's dimH of the support, with an example where it is smaller.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of the Lean file is recorded in PhysProof, but Kittle and Kogler proved the same theorem independently (arXiv:2610.10511, 7 October 2026). Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
   "further_reading": [
     {
       "citation": "Hochman 2014, On self-similar sets with overlaps and inverse theorems for entropy",

@@ -27,19 +27,19 @@
   },
   "literature": {
     "bib_keys": [
-      "BratteliRobinson1987",
-      "Hastings2007"
+      "LiebRobinson1972",
+      "HastingsKoma2006"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "BratteliRobinson1987",
-        "ref": "Section 6.2",
-        "role": "Textbook proof of the Lieb-Robinson bound."
+        "bib_key": "LiebRobinson1972",
+        "ref": "Commun. Math. Phys. 28, 251-257",
+        "role": "First proof that disturbances in a quantum spin system spread at a finite speed."
       },
       "direct_formalized_source": {
-        "bib_key": "BratteliRobinson1987",
-        "ref": "Section 6.2",
-        "role": "Textbook proof of the Lieb-Robinson bound."
+        "bib_key": "HastingsKoma2006",
+        "ref": "Appendix A, Eq. (A.16)",
+        "role": "Proof by a sum over chains of overlapping terms, the route taken here."
       },
       "modern_refinements": []
     },
@@ -77,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Quantum systems on a lattice have their own speed limit. Disturb one site and for a while the distant sites cannot know. Outside a widening light cone the effect is not exactly zero, but it is smaller than anything you could measure.",
+    "physical_picture": "Quantum systems on a lattice have their own speed limit. Disturb one site and for a while the distant sites cannot know. Outside a widening light cone the effect is not exactly zero, but it shrinks so fast with distance that it soon becomes too small to measure.",
     "paper_vs_kernel_trap": "The headline `commOp_norm_le` is a simple inequality that holds at any time. The physics is in the count of paths, which gives the factor (c t)^d / d!.",
     "key_equation_ascii": "|| [A(t), B] || <= 2 |A| |B| (c t)^d / d!   for sites at distance d",
     "glossary_anchors": [

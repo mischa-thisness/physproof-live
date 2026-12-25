@@ -32,7 +32,7 @@
   "literature": {
     "bib_keys": [
       "vonNeumann1930",
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Schmudgen2012"
     ],
     "lineage": {
@@ -44,7 +44,7 @@
       "direct_formalized_source": {
         "bib_key": "Schmudgen2012",
         "ref": "Chapters 4-5",
-        "role": "Construction by cutting off large values."
+        "role": "Integrals of unbounded functions (Section 4.3.2) and the spectral theorem by way of the bounded transform (Chapter 5)."
       },
       "modern_refinements": []
     },

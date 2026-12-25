@@ -21,25 +21,32 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "The rate is explicit up to one constant: delta^13 divided by 1 + log of the number of answer pairs."
+    "audit_notes": "The rate is explicit up to one constant: delta^13 divided by 1 + log of the number of answer pairs. OpenAI's paper has the better power delta^5."
   },
   "literature": {
     "bib_keys": [
-      "Tsirelson1980",
+      "Jain2026",
+      "Raz1998",
       "OpenAIMath2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Tsirelson1980",
-        "ref": "Quantum entangled correlation bounds in two-party games",
-        "role": "Foundational operator formulation of entangled two-player correlation values"
+        "bib_key": "Raz1998",
+        "ref": "SIAM J. Comput. 27(3), 763-803 (1998)",
+        "role": "Proved exponential decay for repeated two-player games without entanglement. The theorem here is an entangled version."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
         "ref": "OAI.ThresholdParallelRepetition",
-        "role": "Upstream Lean 4 proof of exponential threshold parallel repetition for general entangled."
+        "role": "Upstream Lean 4 proof of a threshold theorem from OpenAI, \"Threshold parallel repetition for finite-dimensional entangled games\" (September 25, 2026), with a weaker exponent than in the paper."
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "Jain2026",
+          "ref": "arXiv:2610.21410, Theorem 1.1 and Corollary 5.2",
+          "role": "Different proof by relative entropy, with a better rate for the threshold bound."
+        }
+      ]
     },
     "hypothesis_delta": "Covers general finite two-player games with value < 1, not only XOR or free games.",
     "ecosystem_parity": {
@@ -83,13 +90,13 @@
       "headline-scope-ledger",
       "gate0-anti-goodhart"
     ],
-    "try_it": "In the CHSH game entangled players win one round at most 85.4% of the time. That game repeats perfectly, so ten rounds are all won at most 0.854^10 = 20.5% of the time."
+    "try_it": "In the CHSH game entangled players win one round at most 85.4% of the time. That game repeats perfectly, so ten rounds are all won at most 0.8536^10 = 20.5% of the time."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Imperfect single-round entangled value (< 1)",
       "formal_binder": "entangledValue G < 1",
-      "what_breaks_if_dropped": "If the entangled value is 1, the players win every round and nothing decays.",
+      "what_breaks_if_dropped": "If the entangled value is 1, the players can win every round with a chance as close to 1 as they like, and nothing decays. The Lean condition is implied by 0 < delta < 1 - value, so dropping it alone changes nothing.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -118,7 +125,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Instantiate threshold_parallel_repetition on the CHSH game from BellTheorem.",
-  "history": "Raz proved the classical case in 1998. Yuen proved a slower, polynomial decay for all entangled games in 2016.",
+  "history": "Raz proved the classical case (conference 1995, journal 1998). Yuen proved a slower, polynomial decay for all entangled games in 2016. In 2026 OpenAI gave the first exponential bound for all of them, and Zhao Song and Rahul Jain improved the rates the same year.",
   "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
   "further_reading": [
     {

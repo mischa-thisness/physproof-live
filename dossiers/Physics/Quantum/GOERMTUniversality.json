@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Derives Wigner's formula for the gaps between neighbouring energy levels from random 2 x 2 symmetric matrices.",
-    "formal_envelope": "Exact for size 2. Real spectra of any size follow it closely, but that is not proved here.",
+    "formal_envelope": "Exact for size 2. Large matrices of this kind and many chaotic systems follow it closely, but that is not proved here.",
     "proof_engine": "Computes the gap from the entries by integration."
   },
   "epistemic_audit": {
@@ -25,13 +25,14 @@
   },
   "literature": {
     "bib_keys": [
+      "Wigner1957",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "PhysProof2026",
-        "ref": "PP-0226 and PP-0230",
-        "role": "Our own proof. Wigner's origin of the formula is named in the history."
+        "bib_key": "Wigner1957",
+        "ref": "ORNL-2309, pp. 59-70",
+        "role": "Proposed the formula, guided by the 2 x 2 matrix."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
@@ -106,7 +107,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Physics.Quantum.GOERMTUniversality.goe_rmt_universality_and_wigner_surmise",
-    "informal_claim": "For 2 x 2 real symmetric matrices the gap does not change under rotation, vanishes only if a = c and b = 0, and has Wigner's density when the entries are Gaussian.",
+    "informal_claim": "For 2 x 2 real symmetric matrices the gap does not change under rotation and vanishes only if a = c and b = 0. Wigner's formula has total 1 and a single peak. A second theorem derives it when a - c and 2b are independent Gaussian variables of equal spread.",
     "key_tactic_idioms": [
       "2x2 characteristic discr",
       "SO(2) orthogonal conjuga",

@@ -5,13 +5,7 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.19.54] - 2026-12-25
-
-### Changed (Yang–Mills and Reconstruction Axioms Restated)
-- **Pages for the Two Restated Axioms (`dossiers/`, `public/data/` — 2026-12-25):** for `PhysProof` PR #39. The old Yang–Mills axiom and the old reconstruction axiom could both be proved from the rest of the library, so they assumed nothing. The new ones are real assumptions, and the first one assumes a form of an open problem. The pages say so, and say which parts of the prize problem it leaves out.
-  - Nine new pages: `SchwingerHierarchy`, `SchwingerHierarchyControls`, `SchwingerFamily`, `SchwingerFamilyControls`, `SchwingerFamilyOneField`, `WilsonContinuumLimit`, `YangMillsFields`, `YangMillsFieldsControls` and `FreeScalarTwoPointTube`.
-  - Six pages have new texts: `Reconstruction`, `YangMillsMassGap`, `GrandUnification`, `MassGapFromOS`, `MassGapFromLattice` and `HeadlineScopeLedger`. `MassGapFromOS` is now graded `conditional_on` and `MassGapFromLattice` `toy_model`, because their theorems have scope entries now (`PP-0347`–`PP-0349`).
-  - `yang_mills_3d_mass_gap_unconditional` (`PP-0003`) no longer uses the reconstruction axiom. Its theory is a free scalar field in four dimensions, copied to every index, and its page says that.
+## [0.19.57] - 2026-12-25
 
 ### Added (Exhibits v2 — Topology D 13-Exhibit Interactive AMOLED Museum & 3 New Pure-`CIC_0` Closures)
 - **13 Interactive Dark-AMOLED Exhibits (`scripts/generate_exhibits.py`, `public/data/exhibits.json`, `public/exhibits_ui.js`, `public/exhibits.css`, `tests/exhibits_popup.test.mjs` — 2026-12-25):**
@@ -22,6 +16,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Added a lazy contextual `INTERACTIVE EXHIBITS` gallery wing (`#journal-exhibits`) inside `#journal` fetched alongside initial `Promise.all` (`CLS <= 0.10` verified in Chrome) with pillar filter chips and direct launch cards, plus registered `#exhibits-pop` in `phone_nav.js` `DRAWERS` for native mobile Back-button dismissal.
 - **3 New Pure-`CIC_0` Browser Closures (`143 → 146`), Dossiers & `DR-20261225-82A6` Indexing (`public/data/proofs.json`, `public/data/proof-checks.json`, `dossiers/`, `public/docs_data.js`, `scripts/presync_check.py`, `scripts/sync_copy_counts.py` — 2026-12-25):**
   - Added and triple-checked (`nanoda_lib` Wasm, `con-ron`, `con-leche`: `3/3` each) `magic_peres_mermin_cic0`, `holographic_three_qutrit_cic0`, and `goodhart_divergence_cic0`, created their 3 Gate-21-verified dossiers (`PeresMerminCert.json`, `ThreeQutritCodeCert.json`, `GoodhartCert.json`), indexed `DR-20261225-82A6` in `public/docs_data.js`, wired `generate_exhibits.py --check` into `scripts/presync_check.py`, fixed `generate_exhibits.py` `stage0_vcg.rs` `mem_op` tuple-arm parsing, and switched `/exhibits.json` in `src/worker.ts` to `r2Key = null` (refusing stale R2 uploads with `409 only_a_site_release_changes_this_file`) so the release asset `/data/exhibits.json` is never shadowed by stale R2 copies.
+
+## [0.19.56] - 2026-12-25
+
+### Changed (Pillar Pages Checked Against Their Papers)
+- **Fixes on the Pillar Pages (`dossiers/` — 2026-12-25):** all 189 pillar pages of version `0.19.51` were compared with the papers that they cite, and each proposed fix was read a second time. 791 of 884 fixes are here. They correct 48 wrong statements and many misleading ones. 90 pages now name a different paper as the origin. The other 93 fixes change tag references and values in the Lean source and follow with its next build.
+- **Bibliography (`public/data/citation-lock.json`, `scripts/verify_dossiers.py`):** 107 new entries in `PhysProof/references.bib`, each looked up at Crossref, at arXiv or, for 17 works without a number, in the reference lists of other papers. Those 17 are in the list of sources without a DOI.
+- **Sources That the Page Never Showed (`scripts/metadata_v2.py`, `public/dossier_ui.js`):** `962` pages said only "Direct Lean 4 formalization" where the dossier names a theorem and what it is used for, and `22` left out the later papers. The browser gets both now.
+- **Label of the Elephant Tags (`scripts/extract_physproof.py`):** tags of the kind `ELEPHANT` point at this project's own paper, and the label now says so. It read like Johnstone's book.
+- 122 statements could not be settled, mostly because a paper could not be opened. They were not changed.
+
+## [0.19.55] - 2026-12-25
+
+### Added (The Free Scalar Field Meets the Reconstruction Hypotheses)
+- **Pages for the Free Field Proof (`dossiers/` — 2026-12-25):** nine new pages for `PP-0342`: `WickPairing`, `WickAmplitude`, `MassiveGreen` and `FreeSchwinger{Configurations,Hierarchy,Flatness,Splitting,Reflection,OSAxioms}`. They say what is proved for the free scalar field and what is not: the axiom itself, the sharp rate, and the link to the library's Fock-space field.
+
+## [0.19.54] - 2026-12-25
+
+### Changed (Yang–Mills and Reconstruction Axioms Restated)
+- **Pages for the Two Restated Axioms (`dossiers/`, `public/data/` — 2026-12-25):** for `PhysProof` PR #39. The old Yang–Mills axiom and the old reconstruction axiom could both be proved from the rest of the library, so they assumed nothing. The new ones are real assumptions, and the first one assumes a form of an open problem. The pages say so, and say which parts of the prize problem it leaves out.
+  - Nine new pages: `SchwingerHierarchy`, `SchwingerHierarchyControls`, `SchwingerFamily`, `SchwingerFamilyControls`, `SchwingerFamilyOneField`, `WilsonContinuumLimit`, `YangMillsFields`, `YangMillsFieldsControls` and `FreeScalarTwoPointTube`.
+  - Six pages have new texts: `Reconstruction`, `YangMillsMassGap`, `GrandUnification`, `MassGapFromOS`, `MassGapFromLattice` and `HeadlineScopeLedger`. `MassGapFromOS` is now graded `conditional_on` and `MassGapFromLattice` `toy_model`, because their theorems have scope entries now (`PP-0347`–`PP-0349`).
+  - `yang_mills_3d_mass_gap_unconditional` (`PP-0003`) no longer uses the reconstruction axiom. Its theory is a free scalar field in four dimensions, copied to every index, and its page says that.
 
 ## [0.19.53] - 2026-12-25
 

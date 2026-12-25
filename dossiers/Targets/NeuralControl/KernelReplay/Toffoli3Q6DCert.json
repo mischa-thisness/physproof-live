@@ -30,7 +30,7 @@
   },
   "literature": {
     "bib_keys": [
-      "Chiu2025SDPCrown",
+      "Yang2024LyapunovStable",
       "PhysProof2026"
     ],
     "lineage": {
@@ -40,13 +40,13 @@
         "role": "Our own certificate."
       },
       "direct_formalized_source": {
-        "bib_key": "Chiu2025SDPCrown",
-        "ref": "Background",
-        "role": "Bounds for neural networks."
+        "bib_key": "Yang2024LyapunovStable",
+        "ref": "Theorem 3.3",
+        "role": "Splits a box into pieces and checks on each that V falls by a fixed factor or lies above the level."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Six whole-number error variables stand for the gate. The step from quantum physics to them is not proved.",
+    "hypothesis_delta": "Six whole-number error variables stand for the gate. The step from quantum physics to them is not proved. In the model the term named for dephasing makes errors grow; real dephasing never drives two quantum states apart.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
       "mathlib4": "Mathlib supplies the general background, not this certificate.",
@@ -84,7 +84,7 @@
     "paper_vs_kernel_trap": "`checkTreeGeometry6` covers all 17,847 boxes, but only their shapes. The controller itself is tested on the tightest box and a handful of others.",
     "key_equation_ascii": "V(next) <= (31/32) V(now)   on the checked boxes",
     "glossary_anchors": [],
-    "try_it": "With a factor 31/32 per step, the bound on the error halves after 22 steps. Of the 17,847 boxes, 15,554 are to be shown by shrinking, 2,292 lie outside the region and 1 sits at the centre."
+    "try_it": "The region reaches up to V = 0.0283. With a factor 31/32 per step, V falls to 0.0221 within 8 steps, if every box passes. From there the certificate only says that V stays at or below 0.0221. Of the 17,847 boxes, 15,554 are to be shown by shrinking, 2,292 lie outside the region and 1 sits at the centre."
   },
   "counterfactuals": [
     {

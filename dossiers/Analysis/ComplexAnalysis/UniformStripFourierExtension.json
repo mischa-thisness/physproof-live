@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "A uniform bound on the strips replaces Hartogs' deeper theorem.",
+    "hypothesis_delta": "A uniform bound on the strips replaces the deeper theorem of Siciak (1969), a relative of Hartogs' theorem in which the other variables stay real.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib has Fourier coefficients on tori.",

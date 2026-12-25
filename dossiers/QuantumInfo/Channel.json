@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "A quantum process is physically possible exactly when its picture on half of an entangled pair is a positive matrix.",
+    "plain_thesis": "A linear map keeps all probabilities at zero or above, even for part of an entangled system, exactly when its picture on half of an entangled pair is a positive matrix.",
     "formal_envelope": "Holds for any linear map between matrices of finite size.",
     "proof_engine": "Writes a matrix as a sum over single entries."
   },
@@ -25,15 +25,16 @@
   },
   "literature": {
     "bib_keys": [
+      "Choi1975",
       "NielsenChuang2010",
       "BarnumKnill2002",
       "Mathlib4"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "NielsenChuang2010",
-        "ref": "Section 8.2",
-        "role": "Textbook account of quantum processes."
+        "bib_key": "Choi1975",
+        "ref": "Linear Algebra Appl. 10, 285 (1975)",
+        "role": "Proved the theorem."
       },
       "direct_formalized_source": {
         "bib_key": "NielsenChuang2010",
@@ -60,9 +61,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Markovian open quantum evolutions initially factorized from their environment.",
+      "validity_envelope": "Open quantum evolutions, Markovian or not, that start uncorrelated with a fixed state of the environment.",
       "where_idealization_breaks": [
-        "Initial system-bath entanglement yields non-completely-positive reduced dynamical maps."
+        "Initial correlations with the environment, such as entanglement, can give reduced dynamics that is not completely positive."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -76,8 +77,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A quantum process can be recorded as a single picture, its Choi matrix: feed it half of an entangled pair and keep the result. The process is physically possible exactly when that picture is itself a legal quantum state, up to normalization.",
-    "paper_vs_kernel_trap": "Being possible means staying positive when the system is entangled with anything else. `IsCompletelyPositive` asks this for every size of partner, and the theorem reduces it to one matrix.",
+    "physical_picture": "A quantum process can be recorded as a single picture, its Choi matrix: feed it half of an entangled pair and keep the result. The process gives no negative probabilities, even with entangled partners, exactly when that picture is a positive matrix. A complete process must also conserve total probability, which is a second condition on the same matrix.",
+    "paper_vs_kernel_trap": "Being possible requires staying positive when the system is entangled with anything else. `IsCompletelyPositive` asks this for every size of partner, and the theorem reduces it to one matrix.",
     "key_equation_ascii": "Phi completely positive  <=>  choi(Phi) >= 0",
     "glossary_anchors": [
       "mathlib4",
@@ -120,7 +121,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Extract the smallest set of Kraus operators.",
-  "history": "Jamiolkowski in 1972 and Choi in 1975 found the correspondence.",
+  "history": "De Pillis wrote down a form of this matrix in 1967. Jamiolkowski used one in 1972 to describe positive maps, and Choi proved the theorem on this page in 1975.",
   "novelty_checked": {
     "date": "2026-12-25",
     "searched": "The QuantumInfo part of the public Physlib repository.",

@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Three popular simulation methods fail to keep areas or energy: explicit Euler blows up, RK4 slowly loses energy, and Verlet breaks when its step size changes along the way.",
+    "plain_thesis": "Three popular simulation methods fail to keep areas or energy: explicit Euler blows up, RK4 slowly loses energy, and Verlet breaks when its step size is chosen from the current position.",
     "formal_envelope": "Shown for a simple spring, with exact formulas.",
     "proof_engine": "Computes determinants and energy factors for one step."
   },
@@ -79,7 +79,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "What goes wrong with ordinary methods. Euler's pendulum gains energy at every swing until it flies off. The famous RK4 slowly loses it. Even Verlet breaks if you change its step along the way. These are the methods that are not symplectic.",
+    "physical_picture": "What goes wrong with ordinary methods. Euler's pendulum gains energy at every swing until it flies off. The famous RK4 slowly loses it. Even Verlet breaks if you choose each step from the current position. These are the methods that are not symplectic.",
     "paper_vs_kernel_trap": "These theorems also test the definitions. If `IsSymplecticMap` were too weak, Euler and RK4 would pass it. They fail.",
     "key_equation_ascii": "Euler: E -> (1 + (h w)^2) E;   RK4: E -> (1 - (h w)^6 / 72 + (h w)^8 / 576) E",
     "glossary_anchors": [
@@ -139,7 +139,7 @@
     ]
   },
   "open_next_step": "Prove that a change of time variable repairs variable steps.",
-  "history": "Euler published his method in 1768, and Runge and Kutta theirs around 1900.",
+  "history": "Euler published his method in 1768, and Runge and Kutta theirs around 1900. Skeel and Gear proved in 1992 that varying the step can cost a method its symplectic property.",
   "further_reading": [
     {
       "citation": "Calvo & Sanz-Serna 1993, The development of variable-step symplectic integrators, with application to the two-body problem",

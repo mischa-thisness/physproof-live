@@ -29,7 +29,7 @@ Endpoint (Streamable HTTP, JSON-RPC 2.0, MCP-Protocol-Version: 2025-11-25):
  18. physproof_metal_status     — Consolidated physproof-system/metal/ bare-metal workbench (18 crates on upstream main, RV64GC E1 vs x86_64/AArch64 E0)
  19. physproof_forge_status     — Layer 6.5 physproof-forge status (kernel_authority == 0, Gate-0 guards, 112 mutants, 357 stdlib tests, campaigns)
  20. physproof_engine_status    — Edge-decoded PPLE v1 Autonomous Engine & Autophysis OED JSON (/engine.json + optional epoch shard)
- 21. physproof_citations        — Search/lookup 480 locked scientific citations & BibTeX-to-canonical provenance (/citation-lock.json)
+ 21. physproof_citations        — Search/lookup 584 locked scientific citations & BibTeX-to-canonical provenance (/citation-lock.json)
  22. physproof_rlvr_query       — Sample/filter CC0-1.0 RLVR formal-physics dossier training corpus (/rlvr-dossiers.jsonl)
  23. physproof_bench_status     — Live PhysProof-Bench Anti-Goodhart 3-Axis Arena leaderboard (/bench-v1.json)
 
@@ -71,7 +71,7 @@ Live Structured JSON Manifests:
   /engine.json             — Edge-decoded PPLE v1 Autonomous Synthesis Engine JSON (?epoch=N)
   /phase2-controllers.json — 5-system Phase-2 RV64IM neural/quantum controller bundle
   /grad-frontier.json      — Zero-external / zero-Mathlib graduation frontier
-  /citation-lock.json      — 480 locked scientific citations & BibTeX provenance
+  /citation-lock.json      — 584 locked scientific citations & BibTeX provenance
   /rlvr-dossiers.jsonl     — CC0-1.0 RLVR formal-physics training corpus (/datasets.json for DataCatalog)
   /changes.json, /feed.xml — Longitudinal milestone diff & Atom 1.0 syndication feed
   /CITATION.cff, /formalization.yaml, /.well-known/graph?module=<Module>&direction=both&depth=1

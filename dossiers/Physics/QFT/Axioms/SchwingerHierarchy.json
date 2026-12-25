@@ -115,5 +115,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Show that the Schwinger functions of the free scalar field satisfy `OSAxioms`."
+  "open_next_step": "Prove the reconstruction for the free scalar field, whose Schwinger functions satisfy `OSAxioms` (FreeSchwingerOSAxioms)."
 }

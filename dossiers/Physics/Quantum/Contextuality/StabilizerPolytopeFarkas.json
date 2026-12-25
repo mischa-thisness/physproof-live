@@ -29,14 +29,14 @@
   },
   "literature": {
     "bib_keys": [
-      "NielsenChuang2010",
+      "Gross2006",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "NielsenChuang2010",
-        "ref": "Chapter 10",
-        "role": "Background: stabilizer states."
+        "bib_key": "Gross2006",
+        "ref": "Theorem 2",
+        "role": "Proves, in every odd dimension, that a pure state has a nonnegative Wigner function exactly when it is a stabilizer state."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
@@ -81,12 +81,12 @@
   "pedagogy": {
     "physical_picture": "Some quantum operations are easy to simulate on a laptop, and those alone give no quantum advantage. The extra ingredient is called magic. Picture the easy stabilizer states as the corners of a crystal: a state outside it has magic, and how far outside sets the cost of simulating it.",
     "paper_vs_kernel_trap": "The measure is called robustness of magic, RoM for short: the least total weight, signs ignored, needed to write a state as a combination of easy ones. `rhoStab2` lists all 60 easy two-qubit states.",
-    "key_equation_ascii": "RoM(|CS>) = 11/5;   RoM(|Strange>) = 3;   easy states have RoM = 1",
+    "key_equation_ascii": "RoM(|CS>) = 11/5;   RoM(|Strange>) = 3 for |Strange> = (0, 1, -1)/sqrt 2;   easy states have RoM = 1",
     "glossary_anchors": [
       "assert-pure-kernel",
       "gate0-anti-goodhart"
     ],
-    "try_it": "One qubit is easy to draw: an octahedron inside a ball. The T state sticks out through a face, at sqrt 3 = 1.73. Simulation cost grows with the square: for 11/5 it takes about 4.8 times more samples per use."
+    "try_it": "One qubit is easy to draw: an octahedron inside a ball. The T-type state of Bravyi and Kitaev sticks out through a face, at sqrt 3 = 1.73. (The state that drives the T gate is another one, at sqrt 2 = 1.41.) Simulation cost grows with the square: for 11/5 it takes about 4.8 times more samples per use."
   },
   "counterfactuals": [
     {
@@ -121,7 +121,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Extend the Wigner-function theorem to higher odd dimensions.",
-  "history": "Gross proved the Wigner-function theorem in 2006. Howard and Campbell introduced robustness of magic in 2017.",
+  "history": "Gross proved the Wigner-function theorem in 2006. Howard and Campbell introduced robustness of magic in 2017 and gave the value 2.2 for the CS state.",
   "further_reading": [
     {
       "citation": "Howard & Campbell 2017, Application of a resource theory for magic states to fault-tolerant quantum computing",
@@ -134,6 +134,10 @@
     {
       "citation": "Howard et al. 2014, Contextuality supplies the 'magic' for quantum computation",
       "id": "doi:10.1038/nature13460"
+    },
+    {
+      "citation": "Veitch et al. 2014, The resource theory of stabilizer computation",
+      "id": "doi:10.1088/1367-2630/16/1/013009"
     }
   ]
 }

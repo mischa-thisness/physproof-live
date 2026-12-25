@@ -25,6 +25,7 @@
   },
   "literature": {
     "bib_keys": [
+      "AnshuAradGosset2022",
       "Hastings2007",
       "OpenAIMath2026"
     ],
@@ -36,10 +37,16 @@
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
-        "ref": "OAI.PolynomialPEPS.PinnedEntropy 2D subvolume bound",
-        "role": "Upstream Lean 4 proof of uniform subvolume entanglement scaling via approximate ground-state."
+        "ref": "OAI.PolynomialPEPS.Subvolume.RectangleTiling.uniform_subvolume_square",
+        "role": "Upstream Lean 4 proof for square boxes, by nested positive filters and strong subadditivity. It covers one early step of OpenAI's manuscript \"A two-dimensional area law from a global spectral gap\" (September 24, 2026)."
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "AnshuAradGosset2022",
+          "ref": "Abstract; Commun. Math. Phys. (2022), arXiv:1905.11337",
+          "role": "First bound below volume for frustration-free systems in two dimensions, assuming a local gap."
+        }
+      ]
     },
     "hypothesis_delta": "Forwards the unconditional 2D gapped square-box bound S ≤ C n^(1+e) with 0 < e < 1.",
     "ecosystem_parity": {
@@ -59,7 +66,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Unique/frustration-bounded gapped ground states (spectral gap >= Delta > 0).",
+      "validity_envelope": "Unique ground states of nearest-neighbor grid Hamiltonians with a gap of the whole system (>= Delta > 0). Frustration is allowed.",
       "where_idealization_breaks": [
         "Power-law long-range interactions (1/r^alpha with small alpha, e.g)."
       ],
@@ -76,7 +83,7 @@
   },
   "pedagogy": {
     "physical_picture": "In most quantum states, a region is entangled with its surroundings in proportion to its volume. In the ground state of a material with an energy gap it should grow only with the edge. The subvolume theorem gets part of the way in two dimensions: less than volume, not yet as little as the edge.",
-    "paper_vs_kernel_trap": "Strict 2D perimeter area laws S <= C * n (e = 0) remain open.",
+    "paper_vs_kernel_trap": "This module proves only a bound with 0 < e < 1. OpenAI's manuscript claims the strict perimeter law S <= C * n (e = 0), and that stronger law is not proved here.",
     "key_equation_ascii": "S(box of side n) <= C * n^(1 + e), with C > 0 and 0 < e < 1 depending on q, J and the gap",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -118,8 +125,8 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Pair uniform_subvolume_square with an explicit 1D Hastings O(1) area-law module.",
-  "history": "Hastings proved the edge law in one dimension in 2007. In two dimensions it is still open.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "history": "Hastings proved the edge law in one dimension in 2007. For two dimensions, an OpenAI manuscript dated September 2026 claims a proof, and in October 2026 Axiom published a Lean proof of its main theorem. That stronger result is not part of this page.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No referee report on it is known here. In October 2026 Axiom published a separate Lean proof of the stronger area law in OpenAI's manuscript. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
   "further_reading": [
     {
       "citation": "Eisert, Cramer & Plenio 2010, Area laws for the entanglement entropy",

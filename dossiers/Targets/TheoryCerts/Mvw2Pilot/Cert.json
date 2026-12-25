@@ -36,12 +36,12 @@
       "origin": {
         "bib_key": "Aliberti2025WP25",
         "ref": "Theory white paper 2025",
-        "role": "The Standard Model prediction stored in the file."
+        "role": "The Standard Model prediction behind the stored difference."
       },
       "direct_formalized_source": {
         "bib_key": "Aguillard2025MuonG2Final",
-        "ref": "Final Fermilab result",
-        "role": "The measured value stored in the file."
+        "ref": "World average, given in the final Fermilab paper",
+        "role": "The measured value behind the stored difference."
       },
       "modern_refinements": []
     },
@@ -81,13 +81,13 @@
   "pedagogy": {
     "physical_picture": "The muon is a tiny magnet whose strength can be predicted and measured to better than a millionth. For years the two seemed to disagree; the 2025 prediction and the final Fermilab result agree. This file is a referee: it accepts the plain Standard Model table, `candidateSpec`, and rejects three doctored ones.",
     "paper_vs_kernel_trap": "No loop diagram is computed. The checker compares whole numbers that were typed in. One doctored table uses the shift that the old 2020 prediction seemed to require, and it is now refused.",
-    "key_equation_ascii": "measured 116592071.5 +/- 14.5,  predicted 116592033 +/- 62   (units of 10^-11)",
+    "key_equation_ascii": "measured (world average) 116592071.5 +/- 14.5,  predicted 116592033 +/- 62   (units of 10^-11)",
     "glossary_anchors": [
       "class-a-vs-c",
       "gate0-anti-goodhart",
       "decide"
     ],
-    "try_it": "Subtract: 38.5, with a combined error of sqrt(14.5^2 + 62^2) = 63.7. The difference is 0.6 standard errors, so nothing needs explaining."
+    "try_it": "Subtract: 38.5, with a combined error of sqrt(14.5^2 + 62^2) = 63.7. The difference is 0.6 standard errors, so the two agree. One puzzle remains: predictions based on electron-positron data disagree with each other, so the 2025 value relies on lattice calculations."
   },
   "counterfactuals": [
     {

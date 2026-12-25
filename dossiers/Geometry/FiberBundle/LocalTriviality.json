@@ -61,7 +61,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Pure topological principal G-bundles over arbitrary topological spaces.",
+      "validity_envelope": "Pure topological principal G-bundles. Cutting a path works over any base; shrinking the patches needs a compact Hausdorff base.",
       "where_idealization_breaks": [
         "C0 topological trivializations cannot differentiate gauge potentials."
       ],

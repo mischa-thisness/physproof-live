@@ -94,7 +94,7 @@
     {
       "hypothesis_label": "Positive Fourier transform window near zero",
       "formal_binder": "(ht : 0 < (kernelFourier t).re)",
-      "what_breaks_if_dropped": "For larger times the Fourier factor may vanish, and one cannot divide by it. Those times are reached step by step.",
+      "what_breaks_if_dropped": "The proof divides by a Fourier factor and shows that it is positive for times near zero. Larger times are then reached step by step. (The factor is in fact pi/cosh(pi t), which is never zero.)",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

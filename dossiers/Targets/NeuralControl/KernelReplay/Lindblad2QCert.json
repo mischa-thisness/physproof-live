@@ -27,22 +27,28 @@
   },
   "literature": {
     "bib_keys": [
-      "NielsenChuang2010",
-      "Chiu2025SDPCrown",
+      "Yang2024LyapunovStable",
+      "Lindblad1976",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "NielsenChuang2010",
-        "ref": "Ch. 8 Markovian open-system master equation (Lindblad 1)",
-        "role": "Open-quantum dissipative evolution motivating the reduced 4D deviation step"
+        "bib_key": "Lindblad1976",
+        "ref": "Commun. Math. Phys. 48, 119 (1976)",
+        "role": "Gives the general equation for quantum systems with memoryless noise, as Gorini, Kossakowski and Sudarshan did in the same year."
       },
       "direct_formalized_source": {
-        "bib_key": "Chiu2025SDPCrown",
-        "ref": "Quantized Q4.11 CROWN Lyapunov certificate for reduced ",
-        "role": "Pure-CIC_0 1,670-leaf partition geometry and spot-checked leaf-path contraction replay"
+        "bib_key": "PhysProof2026",
+        "ref": "Lindblad2QCert",
+        "role": "Our own certificate: 1,670 boxes that cover the region, with key steps replayed by the kernel."
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "Yang2024LyapunovStable",
+          "ref": "Section 3.2",
+          "role": "Checks the falling error function of neural-network controllers box by box with CROWN bounds."
+        }
+      ]
     },
     "hypothesis_delta": "A simplified model with four coordinates.",
     "ecosystem_parity": {
@@ -78,14 +84,14 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Entanglement leaks away through noise, described by a Lindblad equation. This checks a controller that steers two qubits back toward a perfectly entangled pair, with the error function shrinking by a sixteenth at each step.",
+    "physical_picture": "Entanglement leaks away through noise, described by a Lindblad equation. This checks a controller that steers two qubits back toward a perfectly entangled pair, with the error function shrinking by a sixteenth at each step until it is small, and then staying small.",
     "paper_vs_kernel_trap": "The state is described by four error coordinates in a simplified model, not by the full 4 x 4 density matrix. `lindbladSpec` stores the model; its link to the quantum equation is not proved here.",
     "key_equation_ascii": "V(next) <= (15/16) V(now)   on the checked boxes",
     "glossary_anchors": [
       "lyapunov-crown",
       "assert-pure-kernel"
     ],
-    "try_it": "With a factor 15/16 per step, the bound halves after ln 2 / ln(16/15) = 10.7, so 11 steps. After 100 steps it is down to 0.0016."
+    "try_it": "The region reaches up to V = 0.029. With a factor 15/16 per step, V falls to 0.016 after ln(0.029/0.016) / ln(16/15) = 9.2, so at most 10 steps. From there the certificate only says that V stays at or below 0.016."
   },
   "counterfactuals": [
     {
@@ -120,7 +126,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Derive the four-coordinate model from the Lindblad equation.",
-  "history": "Lindblad, and Gorini, Kossakowski and Sudarshan, found the general equation for noisy quantum systems in 1976.",
+  "history": "Lindblad, and Gorini, Kossakowski and Sudarshan, found the general equation for quantum systems with memoryless noise in 1976.",
   "further_reading": [
     {
       "citation": "Lindblad 1976, On the generators of quantum dynamical semigroups",

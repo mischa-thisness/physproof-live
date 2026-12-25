@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "For the black-hole merger GW250114, the final black hole has a larger area than the two before it, as Hawking's area theorem demands.",
-    "formal_envelope": "Checks nine late time windows, and that they do not overlap with the signal before the merger.",
+    "formal_envelope": "Checks nine late time windows; eight pass the area test. It also compares their start times with the peak at Hanford, but the start times are for the centre of the Earth, which is 17 ms off.",
     "proof_engine": "Fractions of whole numbers, with brackets for square roots."
   },
   "epistemic_audit": {
@@ -28,7 +28,7 @@
   "literature": {
     "bib_keys": [
       "Hawking1971",
-      "DafermosLuk2017",
+      "LVK2025GW250114",
       "PhysProof2026"
     ],
     "lineage": {
@@ -39,10 +39,16 @@
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "GWOSC strain for GW250114; Zenodo 17018009 and 16740117",
-        "role": "Our own check on public data."
+        "ref": "GWOSC strain for GW250114; ringdown fits of arXiv:2509.08099 (Zenodo 17018009); search sensitivity (Zenodo 16740117)",
+        "role": "Our own check. The event, the masses and the fits are from LIGO-Virgo-KAGRA."
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "LVK2025GW250114",
+          "ref": "arXiv:2509.08054",
+          "role": "Announced GW250114 and tested the area theorem with it."
+        }
+      ]
     },
     "hypothesis_delta": "Uses the area formula for spinning black holes. The area theorem itself is not proved here.",
     "ecosystem_parity": {
@@ -79,18 +85,18 @@
   },
   "pedagogy": {
     "physical_picture": "Hawking proved that black holes together never shrink. In January 2025 the clearest gravitational wave so far came from two that merged. It tells us the areas before and after. The new Kerr black hole is bigger than the two old ones together, as he said.",
-    "paper_vs_kernel_trap": "A fit of the whole signal already assumes general relativity, so it cannot test the area theorem. The file therefore uses only the ringing after the merger for the final area. Different steps carry different strength: the time windows come from the raw strain, the areas from fits.",
-    "key_equation_ascii": "A = 8 pi (G M / c^2)^2 (1 + sqrt(1 - chi^2));  before: at most 237,000 km^2;  after: 350,000 km^2",
+    "paper_vs_kernel_trap": "A fit of the whole signal already assumes general relativity, so it cannot test the area theorem. The file uses only the ringing after the merger for the final area. But the two masses before the merger, 33.6 and 32.2, still come from the whole-signal fit, so the test is not fully independent. The LIGO-Virgo-KAGRA paper takes the area before the merger from the inspiral alone.",
+    "key_equation_ascii": "A = 8 pi (G M / c^2)^2 (1 + sqrt(1 - chi^2));  before: 237,000 km^2 for the central masses without spin;  after: 350,000 km^2 (90 percent range 257,000 to 430,000, one window)",
     "glossary_anchors": [
       "kerr-area"
     ],
-    "try_it": "Use masses 33.6 and 32.2 before and 59.9 after, with spin 0.62. Squares: 2,166 against 3,588. The spin factor lowers the last by 11 percent, to 3,195, still far above the first."
+    "try_it": "Use masses 33.6 and 32.2 before and 59.9 after, with spin 0.62. Squares: 2,166 against 3,588. The spin factor lowers the last by 11 percent, to about 3,200, still far above the first."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Quarantine of circular full-IMR",
       "formal_binder": "c2FullImrBilbyQuarantined = true (quarantine)",
-      "what_breaks_if_dropped": "If the full-signal fit were let in, the test would assume its own conclusion.",
+      "what_breaks_if_dropped": "If the whole-signal fit also gave the final area, the test would assume its own conclusion. The two masses before the merger do still come from that fit.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -118,8 +124,8 @@
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.Validation.RawData.LvkKerrAreaCert.schwarzschild_proxy_passes_while_spinning_kerr_fails_exact",
-    "informal_claim": "In the late windows of GW250114 the 90 percent lower limit on the final area exceeds the largest area possible before the merger.",
+    "headline_decl": "PhysProof.Validation.RawData.LvkKerrAreaCert.c2_stable_t0_sweeps_kerr_area_verified",
+    "informal_claim": "In eight of nine late windows of GW250114, the lower end of the 90 percent range for the final area is above the area before the merger. In the latest two-mode window it is below.",
     "key_tactic_idioms": [
       "cases",
       "exact"
@@ -129,7 +135,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Link the certificate to the public strain files by their checksums.",
-  "history": "Hawking proved the theorem in 1971. It was first tested on a merger in 2021, with the first signal, GW150914.",
+  "history": "Hawking proved the theorem in 1971. It was first tested on a merger in 2021, with the first signal, GW150914. In 2025 the LIGO-Virgo-KAGRA collaboration tested it with GW250114, at 4.4 sigma.",
   "further_reading": [
     {
       "citation": "Isi, Farr, Giesler, Scheel & Teukolsky 2021, Testing the black-hole area law with GW150914",

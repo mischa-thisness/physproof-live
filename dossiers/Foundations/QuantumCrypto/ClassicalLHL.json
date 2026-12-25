@@ -25,21 +25,21 @@
   },
   "literature": {
     "bib_keys": [
-      "WegmanCarter1981",
+      "ImpagliazzoLevinLuby1989",
       "Mathlib4",
       "Deng2026FVQKD",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "WegmanCarter1981",
-        "ref": "Two-universal hashing",
-        "role": "Introduces the hash families that the lemma uses."
+        "bib_key": "ImpagliazzoLevinLuby1989",
+        "ref": "STOC 1989, 12-24",
+        "role": "Proves the lemma, using the two-universal hash families of Carter and Wegman (1979)."
       },
       "direct_formalized_source": {
         "bib_key": "Deng2026FVQKD",
-        "ref": "arXiv:2610.30645 classical LHL stage",
-        "role": "Direct formal design for finite-distribution strong seeded extraction"
+        "ref": "arXiv:2610.30645, Theorem 5 (Quantum Leftover Hash Lemma)",
+        "role": "Formalizes the stronger quantum version, with the hash seed kept in the output; this page is the classical counterpart."
       },
       "modern_refinements": []
     },
@@ -48,7 +48,7 @@
       "novelty_class": "first_in_lean4",
       "mathlib4": "Built purely over Mathlib4 Finset/Fintype algebra without external measure-theory overhead.",
       "physlib_physlean": "Not covered in PhysLean/HepLean.",
-      "coq_rocq": "Matches the classical L2 collision-entropy extractor stage in Deng and Ji (2026).",
+      "coq_rocq": "Classical counterpart of the quantum collision-entropy step (`privacy_amp`) in Deng, Ji, Zhang and Zhou (2026).",
       "isabelle_afp": "Comparable to Isabelle/AFP universal-hashing leftover hash lemma formalizations.",
       "other_lean": "Self-contained pure-kernel finite-distribution LHL tailored for zero-sorry QKD composition in PhysProof."
     }
@@ -77,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Hash a weak secret with a randomly chosen function and publish the choice. The result still looks almost perfectly random to anyone, as long as the output is much shorter than the uncertainty in the secret. This leftover hash lemma is the last step of quantum key distribution.",
+    "physical_picture": "Hash a weak secret with a randomly chosen function and publish the choice. The result still looks almost perfectly random to anyone, as long as the output is much shorter than the uncertainty in the secret. This is the leftover hash lemma. Its quantum version secures the last step of quantum key distribution.",
     "paper_vs_kernel_trap": "Textbook LHL converts collision probability into logarithmic entropy, whereas classical_leftover_hash_lemma stays purely algebraic and avoids Real.log.",
     "key_equation_ascii": "tvDist(hashJoint(h, pX), uniform(K x Y)) <= (1/2) * sqrt(|Y| * collisionProb(pX))",
     "glossary_anchors": [
@@ -136,7 +136,7 @@
     ]
   },
   "open_next_step": "Add epsilon-smooth Renyi-2 / min-entropy extraction by bounding total-variation perturbation under nearby auxiliary distributions.",
-  "history": "Impagliazzo, Levin and Luby proved the lemma in 1989, building on the two-universal hashing of Carter and Wegman.",
+  "history": "Impagliazzo, Levin and Luby proved the lemma in 1989, building on the two-universal hashing of Carter and Wegman. Bennett, Brassard and Robert had a closely related result for privacy amplification in 1988.",
   "further_reading": [
     {
       "citation": "Impagliazzo, Levin & Luby 1989, Pseudo-random generation from one-way functions",

@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "In the 2015 Delft experiment, 196 of 245 rounds were won, and no local hidden-variable theory can expect more than 3 in 4.",
-    "formal_envelope": "Shows that every deterministic local strategy wins at most 3 of the 4 settings, and that chance alone gives the data with probability at most 0.0392.",
+    "formal_envelope": "Shows that every deterministic local strategy wins at most 3 of the 4 settings. By the formula of Elkouss and Wehner, even the best local strategy wins 196 or more of 245 rounds with probability at most 0.0392.",
     "proof_engine": "Embeds Boolean LHV vertices via lhvVertexToModel."
   },
   "epistemic_audit": {

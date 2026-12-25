@@ -38,7 +38,7 @@
       "direct_formalized_source": {
         "bib_key": "Deng2026FVQKD",
         "ref": "arXiv:2610.30645",
-        "role": "Uses the same step for key distribution."
+        "role": "Context, not the source of this identity: it uses the trace distance to define secrecy in key distribution."
       },
       "modern_refinements": []
     },
@@ -47,7 +47,7 @@
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib supplies the general background, not this bridge.",
       "physlib_physlean": "No PhysLean formalization of this bridge is recorded here.",
-      "coq_rocq": "Deng and Ji (2026) use the analogous step.",
+      "coq_rocq": "Deng, Ji, Zhang and Zhou (2026) formalize trace-distance secrecy in Rocq; this identity was not found in their paper.",
       "isabelle_afp": "No Isabelle/AFP formalization of this bridge is recorded here.",
       "other_lean": "No other Lean formalization of this bridge is recorded here."
     }
@@ -84,13 +84,13 @@
       "mathlib4",
       "gate0-anti-goodhart"
     ],
-    "try_it": "A fair coin and a 60/40 coin are at distance 0.1. With one toss you can guess which coin it was with probability (1 + 0.1) / 2 = 55 percent, and no trick does better."
+    "try_it": "A fair coin and a 60/40 coin are at distance 0.1. If both coins are equally likely, one toss lets you guess which it was with probability (1 + 0.1) / 2 = 55 percent, and no trick does better."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Commuting diagonal basis embedding",
       "formal_binder": "MState.ofClassical diagonal embedding (commuting states)",
-      "what_breaks_if_dropped": "For states that are not diagonal in the same basis, the sum over the diagonal is too small.",
+      "what_breaks_if_dropped": "For states that are not diagonal in the same basis, the sum over the diagonal can be too small.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

@@ -31,8 +31,7 @@
   },
   "literature": {
     "bib_keys": [
-      "Landauer1961",
-      "Bennett1973"
+      "Landauer1961"
     ],
     "lineage": {
       "origin": {
@@ -41,9 +40,9 @@
         "role": "The argument from lost inputs."
       },
       "direct_formalized_source": {
-        "bib_key": "Bennett1973",
-        "ref": "IBM J. Res. Dev. 17, 525 (1973)",
-        "role": "Reversible gates."
+        "bib_key": "Landauer1961",
+        "ref": "IBM J. Res. Dev. 5, 183 (1961), Sec. 3",
+        "role": "An irreversible logic function becomes reversible when extra outputs keep the lost information."
       },
       "modern_refinements": []
     },

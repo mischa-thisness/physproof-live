@@ -113,5 +113,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Apply it to the free scalar field."
+  "open_next_step": "State the converse: a family with one scalar member gives a one-field hierarchy. The lemmas here are already applied to the free scalar field (FreeSchwingerOSAxioms)."
 }

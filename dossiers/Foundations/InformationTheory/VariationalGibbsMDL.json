@@ -25,23 +25,23 @@
   },
   "literature": {
     "bib_keys": [
-      "Witten2022CrossedProduct",
+      "HintonZemel1993",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Witten2022CrossedProduct",
-        "ref": "Section 3",
-        "role": "Background for the name generalized entropy."
+        "bib_key": "HintonZemel1993",
+        "ref": "Section 2.1, Eqs. (4)-(5)",
+        "role": "Shows that expected code length is a free energy, least for the Boltzmann distribution."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
         "ref": "PP-0245 / DR-20261221-F596",
-        "role": "Exact beta = ln 2 Witten-CLPW Gibbs-state isomorphism for variational MDL"
+        "role": "Our own proof that the Gibbs state at beta = ln 2 is Bayes' posterior, with code lengths in bits."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Specializes crossed-product generalized entropy to finite diagonal MState ensembles at beta = ln 2.",
+    "hypothesis_delta": "Uses S - beta <H> for finite diagonal matrices at beta = ln 2. This is a finite analogue of the generalized entropy in the crossed-product papers, without the crossed product itself.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
       "mathlib4": "Mathlib supplies the general background, not this dictionary.",

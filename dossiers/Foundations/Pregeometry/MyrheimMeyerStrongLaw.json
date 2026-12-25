@@ -27,21 +27,34 @@
   },
   "literature": {
     "bib_keys": [
+      "Meyer1988",
+      "Myrheim1978",
       "Surya2019",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Surya2019",
-        "ref": "Sec. 4.1",
-        "role": "Describes the dimension estimate."
+        "bib_key": "Myrheim1978",
+        "ref": "CERN preprint TH-2538",
+        "role": "First used the fraction of related pairs to find the dimension."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
         "ref": "MyrheimMeyerStrongLaw",
         "role": "Our own proof."
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "Meyer1988",
+          "ref": "PhD thesis, MIT",
+          "role": "Gives a closely related estimate of the dimension."
+        },
+        {
+          "bib_key": "Surya2019",
+          "ref": "Sec. 4.1",
+          "role": "Reviews the dimension estimate."
+        }
+      ]
     },
     "hypothesis_delta": "Only two spacetime dimensions; the events are independent and evenly spread.",
     "ecosystem_parity": {

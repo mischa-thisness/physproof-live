@@ -27,22 +27,29 @@
   },
   "literature": {
     "bib_keys": [
+      "Cleve1999",
       "Almheiri2015QEC",
       "Pastawski2015",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Almheiri2015QEC",
-        "ref": "Sec. 3",
-        "role": "Uses the code to explain holography."
+        "bib_key": "Cleve1999",
+        "ref": "Eq. (1)",
+        "role": "First gave this code, up to renaming the levels of one particle, to share a quantum secret."
       },
       "direct_formalized_source": {
         "bib_key": "Pastawski2015",
-        "ref": "Sec. 2",
+        "ref": "App. A.2 (general rule in Sec. 2)",
         "role": "Builds the code from a four-particle state."
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "Almheiri2015QEC",
+          "ref": "Secs. 3.1 and 4",
+          "role": "Uses the code to explain holography."
+        }
+      ]
     },
     "hypothesis_delta": "The code of Cleve, Gottesman and Lo, written with a four-particle state used in models of holography.",
     "ecosystem_parity": {
@@ -85,7 +92,7 @@
       "holographic-entropy",
       "assert-pure-kernel"
     ],
-    "try_it": "Take the secret 0. It becomes an equal mix of 000, 112 and 221. The secret 1 becomes 011, 120 and 202. Look at any one particle: 0, 1 or 2 with equal chance. Compare the first two: equal means 0, one step apart means 1."
+    "try_it": "Take the secret 0. It becomes an equal mix of 000, 112 and 221. The secret 1 becomes 011, 120 and 202. Look at any one particle: 0, 1 or 2 with equal chance. Compare the first two, counting round from 2 to 0: equal means 0, the second one step ahead means 1, two steps ahead means 2."
   },
   "counterfactuals": [
     {

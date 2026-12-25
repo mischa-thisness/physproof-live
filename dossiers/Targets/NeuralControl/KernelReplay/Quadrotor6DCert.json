@@ -27,20 +27,19 @@
   },
   "literature": {
     "bib_keys": [
-      "Arnold1989",
-      "Chiu2025SDPCrown",
+      "Dai2021LyapunovStable",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Arnold1989",
-        "ref": "Background",
-        "role": "Stability of mechanical systems."
+        "bib_key": "Dai2021LyapunovStable",
+        "ref": "Eq. (2) and the 2D quadrotor example",
+        "role": "Certifies neural-network controllers with a function that falls at every step, among them one for a planar quadrotor with six state variables."
       },
       "direct_formalized_source": {
-        "bib_key": "Chiu2025SDPCrown",
-        "ref": "Background",
-        "role": "Bounds for neural networks."
+        "bib_key": "PhysProof2026",
+        "ref": "Quadrotor6DCert",
+        "role": "Our own certificate."
       },
       "modern_refinements": []
     },
@@ -78,9 +77,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A flying drone, a quadrotor, has six numbers to keep in line at once: two positions, one angle and their speeds. Cutting that space finely takes 16,726 boxes here, and the clever part is how the kernel checks them without running out of memory.",
+    "physical_picture": "A drone that moves in one vertical plane, a planar quadrotor, has six numbers to keep in line at once: two positions, one angle and their speeds. A real one has twelve. Cutting that space finely takes 16,726 boxes here, and the clever part is how the kernel counts them and checks that they fit together without running out of memory. It tests only a few of them in full.",
     "paper_vs_kernel_trap": "The headline checks the tightest box, one outside and one inside. That each of the 16,726 boxes in `quadrotorCertTree` passes is not part of the statement.",
-    "key_equation_ascii": "V(next) <= (31/32) V(now)   on the checked boxes",
+    "key_equation_ascii": "V(next) <= (31/32) V(now)   on the tightest box",
     "glossary_anchors": [
       "lyapunov-crown",
       "assert-pure-kernel"

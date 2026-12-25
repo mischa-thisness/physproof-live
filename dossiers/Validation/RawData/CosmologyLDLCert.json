@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Rechecks how far four data sets put dark energy from a constant: 2.4 to 4.0 standard errors, depending on the list of supernovae.",
+    "plain_thesis": "Rechecks how far dark energy is from a constant: 2.4 to 4.0 standard errors in our simplified fits, 2.8 to 4.2 in the published ones. The largest value uses a supernova list that has since been recalibrated.",
     "formal_envelope": "Proves the last step exactly: from an average and a 2 x 2 table of errors to a distance.",
     "proof_engine": "Splits each error table into a product of simple matrices with fractions."
   },
@@ -35,12 +35,12 @@
       "origin": {
         "bib_key": "Planck2018VI",
         "ref": "Cosmological parameters",
-        "role": "The microwave-background results that enter every combination."
+        "role": "Background: the Planck satellite's results. The numbers used here are a short summary of a later analysis of Planck data, printed in the DESI paper. The formula w0 + wa (1 - a) is due to Chevallier and Polarski (2001) and Linder (2003)."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
         "ref": "DESI DR2 with four supernova lists",
-        "role": "Our own check on published fits."
+        "role": "Our own fits to the published data, close to the published ones."
       },
       "modern_refinements": []
     },
@@ -84,7 +84,7 @@
     "glossary_anchors": [
       "cosmology-distance-bridge"
     ],
-    "try_it": "Turn chi^2 into odds with e^(-chi^2 / 2): 13.3 gives 0.0013 and 19.1 gives 0.00007. Then shift the nearby DES supernovae by 0.036 magnitudes: 19.1 drops to 4.5, and the hint is gone."
+    "try_it": "Turn chi^2 into a chance with e^(-chi^2 / 2): 13.3 gives 0.0013 and 19.1 gives 0.00007. George Efstathiou found signs that the nearby supernovae in the DES list are off by about 0.04 magnitudes. Shift them by 0.036: 19.1 drops to 4.5, and the hint is gone. The DES team disagrees and explains most of the offset by better modelling and an uneven comparison."
   },
   "counterfactuals": [
     {

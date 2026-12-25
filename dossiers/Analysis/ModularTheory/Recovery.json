@@ -17,7 +17,7 @@
     }
   },
   "summary": {
-    "plain_thesis": "Under a condition on the state, vectors that nearly stand still under modular flow, and on which an operator still acts, can be replaced by bounded elements of the algebra.",
+    "plain_thesis": "Under a condition on the state, vectors that turn at nearly one frequency under modular flow, and on which an operator still acts, can be replaced by bounded elements of the algebra.",
     "formal_envelope": "Needs that only multiples of the identity commute with the state.",
     "proof_engine": "Averages over the flow, cuts off large values and smooths the result."
   },
@@ -31,7 +31,7 @@
   "literature": {
     "bib_keys": [
       "Takesaki1970",
-      "RieffelVanDaele1977"
+      "OpenAIMath2026"
     ],
     "lineage": {
       "origin": {
@@ -40,9 +40,9 @@
         "role": "Background: the modular flow of a state."
       },
       "direct_formalized_source": {
-        "bib_key": "RieffelVanDaele1977",
-        "ref": "Bounded-operator approach",
-        "role": "Background: modular theory with bounded operators."
+        "bib_key": "OpenAIMath2026",
+        "ref": "OAI.BoundedRecovery",
+        "role": "Supplies the theorem and its Lean proof. The manuscript is \"Bounded recovery for modular spectral averages\" (OpenAI, 2026)."
       },
       "modern_refinements": []
     },
@@ -66,7 +66,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Pure mathematical von Neumann algebra theory on complex Hilbert spaces.",
       "where_idealization_breaks": [
-        "Fails when many elements commute with the state, as in a commutative algebra."
+        "The theorem does not apply when many elements commute with the state, as in a commutative algebra."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -88,7 +88,7 @@
       "mathlib4",
       "omega"
     ],
-    "try_it": "See the clock on one qubit. For a thermal state with energies 0 and E the modular flow turns the off-diagonal entries by the phase exp(i t beta E): ordinary precession, with time measured in units of temperature."
+    "try_it": "See the clock on one qubit. For a thermal state with energies 0 and E the modular flow turns the off-diagonal entries by the phase exp(i t beta E): ordinary precession, with time measured in units of hbar/(kT)."
   },
   "counterfactuals": [
     {

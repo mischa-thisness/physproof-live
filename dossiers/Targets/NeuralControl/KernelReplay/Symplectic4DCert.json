@@ -27,19 +27,19 @@
   },
   "literature": {
     "bib_keys": [
-      "Yoshida1990",
-      "Chiu2025SDPCrown"
+      "HairerLubichWanner2006",
+      "Yang2024LyapunovStable"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Yoshida1990",
-        "ref": "Stormer-Verlet step",
-        "role": "Background for the passive motion."
+        "bib_key": "HairerLubichWanner2006",
+        "ref": "Section I.1.4",
+        "role": "Background for the passive motion: the Stormer-Verlet step."
       },
       "direct_formalized_source": {
-        "bib_key": "Chiu2025SDPCrown",
-        "ref": "Background",
-        "role": "Bounds for neural networks."
+        "bib_key": "Yang2024LyapunovStable",
+        "ref": "Theorem 3.3",
+        "role": "Splits a box into pieces and checks on each that V falls by a fixed factor or lies above the level."
       },
       "modern_refinements": []
     },
@@ -77,9 +77,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Verlet keeps energy, which is perfect for planets and useless if you want something to stop. Here a small network adds just enough braking, and the check is that a step shrinks the state's Lyapunov function by at least 1/32.",
+    "physical_picture": "Verlet nearly keeps energy for very long times, which is perfect for planets and useless if you want something to stop. Here a small network adds just enough braking, and the check is that a step shrinks the state's Lyapunov function by at least 1/32.",
     "paper_vs_kernel_trap": "Without control the symplectic step neither grows nor shrinks, so the check must fail, and `symplectic_passive_u0_rejected` proves that it does. That all 763 boxes pass is not part of the headline.",
-    "key_equation_ascii": "V(next) <= (31/32) V(now)   on the checked boxes",
+    "key_equation_ascii": "V(next) <= (31/32) V(now)   on the tightest box",
     "glossary_anchors": [
       "lyapunov-crown",
       "assert-pure-kernel"

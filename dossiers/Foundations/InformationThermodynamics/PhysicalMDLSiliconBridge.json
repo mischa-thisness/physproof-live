@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Follows an idea down to a joule: a description has a length in bits, the bits sit in registers, registers get overwritten, and each 1 that becomes a 0 costs heat.",
+    "plain_thesis": "Follows an idea down to a joule: a description has a length in bits, the bits sit in registers, registers get overwritten, and each 1 that becomes a 0 costs heat, provided that it could equally well have been a 0.",
     "formal_envelope": "Proved for a model of a layered network on 64-bit registers.",
     "proof_engine": "Joins the results of four other pages in one inequality."
   },
@@ -25,6 +25,7 @@
   },
   "literature": {
     "bib_keys": [
+      "ShawEtAl2025",
       "Landauer1961",
       "ReebWolf2014",
       "PhysProof2026"
@@ -32,7 +33,7 @@
     "lineage": {
       "origin": {
         "bib_key": "Landauer1961",
-        "ref": "Sec. 2",
+        "ref": "Sec. 4",
         "role": "Heat of erasing a bit."
       },
       "direct_formalized_source": {
@@ -40,7 +41,13 @@
         "ref": "New J. Phys. 16, 103011 (2014)",
         "role": "The bound for finite surroundings."
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "ShawEtAl2025",
+          "ref": "App. B.5",
+          "role": "The network model with limits on time and space, and its description length."
+        }
+      ]
     },
     "hypothesis_delta": "A small error in erasing is allowed. Perfect erasing with finite surroundings is impossible.",
     "ecosystem_parity": {
@@ -76,7 +83,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "From an idea to a joule. A description has a length in bits, the bits sit in registers, registers get overwritten, and `traceTotalBitErasures` counts every 1 that becomes a 0. Each of them costs heat. One inequality joins all the links.",
+    "physical_picture": "From an idea to a joule. A description has a length in bits, the bits sit in registers, registers get overwritten, and `traceTotalBitErasures` counts every 1 that becomes a 0. Each of them costs heat, if it could equally well have been a 0 before. One inequality joins all the links.",
     "paper_vs_kernel_trap": "Asking for perfect erasure would make the theorem empty: no finite surroundings can do it. So the statement asks for an error between 0 and 1/2.",
     "key_equation_ascii": "ones wiped <= 64 x (loops + 2) x (vocabulary + prompt + 3)",
     "glossary_anchors": [

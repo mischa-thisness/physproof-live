@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FreeSchwingerOSAxioms",
+  "fingerprints": {
+    "decl_sig_sha256": "1310f7e918ec630aa2d053e997ad752785c02eaa80c56811ac8bd31170ddab42",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Shows that the free massive scalar field meets every hypothesis of the library's Osterwalder-Schrader reconstruction axiom.",
+    "formal_envelope": "Every mass m > 0 in four dimensions: the axioms with linear growth (1975 form), exponential clustering with error at most C exp(-m t), and a connected two-point function that is not zero.",
+    "proof_engine": "Collects the growth, symmetry, clustering and positivity theorems, and uses a bump at time one for the two-point function."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.FreeSchwinger.hierarchy_hasConnectedTwoPoint"
+    ],
+    "audit_notes": "Headline PP-0342. Standard axioms only; the reconstruction axiom is not used. A second theorem states the same for the field as a family with one member, the form that axiom asks for. Three blind audits passed for the first. Real test functions. Sharpness of the rate m and a link to the library's Fock-space field are not proved."
+  },
+  "literature": {
+    "bib_keys": [
+      "GlimmJaffe1987",
+      "OsterwalderSchrader1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSchrader1973",
+        "ref": "Commun. Math. Phys. 31 (1973)",
+        "role": "Axioms for Euclidean correlations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSchrader1975",
+        "ref": "Commun. Math. Phys. 42 (1975)",
+        "role": "Axioms with linear growth"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The axioms are those of `SchwingerHierarchy`: real Schwinger functions with invariance under time reflection as an extra clause.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not surveyed.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "OSforGFF (arXiv:2603.15770) proves the Glimm-Jaffe form of the axioms, for a measure on distributions, for the same field."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Free real scalar field of mass m > 0 in four Euclidean dimensions.",
+      "where_idealization_breaks": [
+        "It says nothing about interacting fields such as Yang-Mills."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "An axiom about quantum fields would be empty if no field met its conditions. The simplest field does.",
+    "paper_vs_kernel_trap": "This shows that the hypotheses can be met. It does not prove the axiom or its conclusion.",
+    "key_equation_ascii": "OSAxioms S and clustering at rate m and S_2(theta f x f) != S_1(f)^2",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "spectral-gap"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive mass",
+      "formal_binder": "(hm : 0 < m)",
+      "what_breaks_if_dropped": "There is no exponential clustering, so one hypothesis of the axiom fails.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.FreeSchwinger.freeField_meets_reconstruction_hypotheses",
+    "informal_claim": "For every m > 0 the free scalar field in four dimensions satisfies the Osterwalder-Schrader axioms with linear growth, clusters exponentially with rate m, and has a nonzero connected two-point function.",
+    "key_tactic_idioms": [
+      "integral_pos_iff_support_of_nonneg",
+      "IsOpen.measure_pos",
+      "ContDiffBump"
+    ],
+    "anti_goodhart_lesson": "Before using an axiom, exhibit an example that meets its hypotheses.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove that the reconstructed theory is the free Wightman field of the library."
+}

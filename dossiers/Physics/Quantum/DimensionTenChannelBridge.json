@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "There is a quantum channel on 21 levels that passes the partial-transpose test and whose square still transmits entanglement. This refutes the PPT-squared conjecture.",
     "formal_envelope": "Existential theorem on OAI.ChannelCompletion.Map (Fin 21) (Fin 21) for a PPT channel.",
-    "proof_engine": "Applies the vendored construction, which starts from a map in dimension 10. That explains the module's name."
+    "proof_engine": "Applies the vendored construction, which joins two maps in dimension 10 and one extra level into a channel on 21 levels. The module is named after that dimension 10."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -25,21 +25,28 @@
   },
   "literature": {
     "bib_keys": [
-      "BarnumKnill2002",
+      "CorreiaFaisal2026",
+      "ChristandlMullerHermesWolf2019",
       "OpenAIMath2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "BarnumKnill2002",
-        "ref": "Quantum channel entanglement transmission and fidelity",
-        "role": "Background on quantum channels and entanglement fidelity."
+        "bib_key": "ChristandlMullerHermesWolf2019",
+        "ref": "arXiv:1807.01266, Conjecture I.1",
+        "role": "States the PPT-squared conjecture, which Christandl posed in 2012, and proves it in dimension three."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
         "ref": "OAI.ChannelCompletion Fin 21 PPT^2 counterexample",
-        "role": "Upstream Lean 4 construction and proof refuting the PPT-squared conjecture on M_21(C)"
+        "role": "Lean 4 proof of Theorem 1.3 in OpenAI, \"Entanglement with zero distillable secret key in local dimension ten\", 27 September 2026: a PPT channel on M_21(C) whose square is not entanglement breaking."
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "CorreiaFaisal2026",
+          "ref": "arXiv:2612.27195, Theorem 1",
+          "role": "Preprint. Shows that no fixed number of repetitions always breaks entanglement, and reports a counterexample to the squared case already in dimension 10."
+        }
+      ]
     },
     "hypothesis_delta": "Establishes the unconditional existence of a trace-preserving PPT channel Theta.",
     "ecosystem_parity": {
@@ -61,7 +68,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Exact finite-dimensional completely positive trace-preserving linear superoperators.",
       "where_idealization_breaks": [
-        "Extra noise restores the conjecture's conclusion, so a laboratory version would have to be very clean."
+        "Enough extra noise restores the conjecture's conclusion. How much noise this channel can stand is not worked out here."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -112,13 +119,13 @@
       "exact upstream counterex",
       "assert_pure_kernel axiom"
     ],
-    "anti_goodhart_lesson": "Dropping TracePreserving or complete positivity admits trivial counterexamples.",
+    "anti_goodhart_lesson": "Dropping complete positivity admits a trivial counterexample, the transpose map. Dropping TracePreserving does not: the conjecture was posed for all PPT maps.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
   "open_next_step": "Bridge OAI.ChannelCompletion.Map (Fin 21) (Fin 21) to PhysProof.QuantumInfo.",
   "history": "Matthias Christandl posed the PPT-squared conjecture in 2012. It was proved for qutrits in 2019.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of the Lean code is recorded in PhysProof. Das, Bäuml and Horodecki rechecked the construction itself with their own exact computation (arXiv:2612.02372). Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
   "further_reading": [
     {
       "citation": "Christandl, Müller-Hermes & Wolf 2019, When do composed maps become entanglement breaking?",

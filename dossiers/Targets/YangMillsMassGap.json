@@ -27,6 +27,7 @@
   },
   "literature": {
     "bib_keys": [
+      "Luscher1977",
       "Wilson1974",
       "OsterwalderSchrader1975",
       "JaffeWitten2000"
@@ -47,6 +48,11 @@
           "bib_key": "Wilson1974",
           "ref": "Sec. III",
           "role": "Lattice action in the axiom."
+        },
+        {
+          "bib_key": "Luscher1977",
+          "ref": "CMP 54, 283 (1977)",
+          "role": "Constructs the transfer matrix for Wilson's lattice theory."
         }
       ]
     },

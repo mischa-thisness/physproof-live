@@ -28,21 +28,28 @@
   },
   "literature": {
     "bib_keys": [
+      "Goodhart1975",
       "Tao2026ICM",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Tao2026ICM",
-        "ref": "Lecture",
-        "role": "Applies the idea to mathematics with computers."
+        "bib_key": "Goodhart1975",
+        "ref": "Papers in Monetary Economics, Vol. I",
+        "role": "First stated the remark, about monetary policy."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
         "ref": "ProofEconomy.Goodhart",
         "role": "Our own proof."
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "Tao2026ICM",
+          "ref": "Slide \"Goodhart's law (1975)\"; written version arXiv:2608.16753, Section 5",
+          "role": "Applies the law to mathematics with AI: goals that once agreed drift apart."
+        }
+      ]
     },
     "hypothesis_delta": "Says exactly when a score is faithful to several goals.",
     "ecosystem_parity": {
@@ -79,7 +86,7 @@
   },
   "pedagogy": {
     "physical_picture": "Pay by the nail and you get tiny nails. In the smallest example, `goodhart_decoupling`, the score is honest up to 1. Beyond it every extra point of score does harm, without limit.",
-    "paper_vs_kernel_trap": "Agreement on the usual range proves nothing outside it. `alignedOn_naturalRegime` holds between 0 and 1, and just there.",
+    "paper_vs_kernel_trap": "Agreement on the usual range proves nothing outside it. `alignedOn_naturalRegime` is proved between 0 and 1, and beyond 1 the agreement ends.",
     "key_equation_ascii": "score(x) = x;   value(x) = x up to 1,  2 - x beyond",
     "glossary_anchors": [
       "gate0-anti-goodhart",

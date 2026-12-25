@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Two programs in the tiny language Brainfuck are proved to answer a simple question about any list of whole numbers: is there a gap above the lowest one?",
+    "plain_thesis": "Two programs in the tiny language Brainfuck are proved to answer a simple question about any list of whole numbers: does it contain 0, but not 1, and something larger? That is a gap above a lowest level of 0.",
     "formal_envelope": "Holds for every list, with a limit on the number of steps. The second program accepts numbers below 256.",
     "proof_engine": "Follows the program loop by loop."
   },
@@ -25,21 +25,28 @@
   },
   "literature": {
     "bib_keys": [
+      "Muller1993",
       "Ringer2019",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Ringer2019",
-        "ref": "Survey",
-        "role": "Background: reviews the proving of programs."
+        "bib_key": "Muller1993",
+        "ref": "Aminet dev/lang/brainfuck-2.lha",
+        "role": "Defines the language Brainfuck."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
         "ref": "GapCorrectness",
         "role": "Our own programs and proofs."
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "Ringer2019",
+          "ref": "Survey",
+          "role": "Background: reviews the proving of programs."
+        }
+      ]
     },
     "hypothesis_delta": "The energy levels of the name are plain whole numbers.",
     "ecosystem_parity": {
@@ -76,7 +83,7 @@
   },
   "pedagogy": {
     "physical_picture": "Brainfuck has eight commands and is nearly unreadable. That makes it a good test: `gapDetectorUnary_correct` proves that a program in it gives the right answer on every input, and promises how long it takes. The gap stands for the energy gap of a material.",
-    "paper_vs_kernel_trap": "`FiniteSpectrum` is only a name for a list of whole numbers. The programs find the smallest and the next smallest entry; they know nothing about quantum physics.",
+    "paper_vs_kernel_trap": "`FiniteSpectrum` is only a name for a list of whole numbers. The programs check that 0 is in the list, that 1 is not, and that something larger is; they know nothing about quantum physics.",
     "key_equation_ascii": "steps >= 25 x (marks in the input) + 1200  =>  output = has a gap",
     "glossary_anchors": [
       "headline-scope-ledger"
@@ -129,7 +136,7 @@
     ]
   },
   "open_next_step": "Accept fractions as input.",
-  "history": "Tony Hoare showed in 1969 how to prove programs correct. Urban Mueller invented Brainfuck in 1993.",
+  "history": "Robert Floyd showed in 1967 how to prove flowchart programs correct, and Tony Hoare turned this into rules for program text in 1969. Urban Mueller invented Brainfuck in 1993.",
   "further_reading": [
     {
       "citation": "Hoare 1969, An axiomatic basis for computer programming",

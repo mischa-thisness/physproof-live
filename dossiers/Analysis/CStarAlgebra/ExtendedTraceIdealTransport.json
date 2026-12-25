@@ -126,10 +126,10 @@
       "idempotent_eq_indicatorTrace"
     ]
   },
-  "history": "Elliott, Robert and Santiago studied the cone of such traces in 2011. The Lean proof here is our own.",
+  "history": "Elliott, Robert and Santiago studied the cone of such traces in 2011. They also noted that the traces with only the values 0 and infinity match the closed two-sided ideals. The Lean proof here is our own.",
   "further_reading": [
     {
-      "citation": "Elliott, Robert & Santiago 2011, The cone of lower semicontinuous traces defined on a C*-algebra",
+      "citation": "Elliott, Robert & Santiago 2011, The cone of lower semicontinuous traces on a C*-algebra",
       "id": "doi:10.1353/ajm.2011.0027"
     }
   ]

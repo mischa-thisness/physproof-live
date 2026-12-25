@@ -29,23 +29,30 @@
   },
   "literature": {
     "bib_keys": [
+      "FrancoPaull1983",
       "PhysProof2026",
       "Mezard2002RandomSAT"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Mezard2002RandomSAT",
-        "ref": "Science 297",
-        "role": "Threshold"
+        "bib_key": "FrancoPaull1983",
+        "ref": "Discrete Appl. Math. 5, 77",
+        "role": "Counting bound"
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
         "ref": "SAT run",
         "role": "Our data"
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "Mezard2002RandomSAT",
+          "ref": "Science 297, 812",
+          "role": "Threshold computed by statistical physics"
+        }
+      ]
     },
-    "hypothesis_delta": "One size, five densities.",
+    "hypothesis_delta": "Five densities at 60 choices. At 20 and 100 choices, only the density where half the puzzles are solvable and the growth of the work.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
       "mathlib4": "Distinct PhysProof verification or vendored PDE module.",

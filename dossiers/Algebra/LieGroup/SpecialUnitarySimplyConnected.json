@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Every closed loop in SU(n) can be shrunk to a point, so nothing gets snagged: the group is simply connected. Ordinary rotations differ. One full turn cannot be undone, but two full turns can. SU(2) is the 3-sphere, where the claim is easy to picture.",
-    "paper_vs_kernel_trap": "Loops contract, but that does not remove every kind of winding: maps from the 3-sphere into SU(2) can still wrap, which causes the Gribov problem. `simplyConnected` concerns loops alone.",
+    "paper_vs_kernel_trap": "Loops contract, but that does not remove every kind of winding: maps from the 3-sphere into SU(2) can still wrap, which is how instantons are classified. `simplyConnected` concerns loops alone.",
     "key_equation_ascii": "SimplyConnectedSpace(SU(n))  for all n >= 1  (pi_1(SU(n)) = 1)",
     "glossary_anchors": [
       "omega",

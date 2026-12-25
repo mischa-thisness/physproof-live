@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "In four dimensions, for every SU(N) with N at least 2, the average of a Wilson loop falls exponentially with the area it encloses, if the coupling is strong enough.",
-    "formal_envelope": "Periodic lattices of any size with 0 < beta <= 1/160. The case N = 1 is a proved control with no decay.",
+    "formal_envelope": "Periodic lattices of any side L with 0 < beta <= 1/160, for loops with 2R <= L and T <= L. The case N = 1 is a proved control with no decay.",
     "proof_engine": "Cuts the lattice into time slices and shows that each slice contributes a small factor."
   },
   "epistemic_audit": {
@@ -110,7 +110,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.WilsonDurhuusFrohlichAreaLaw.wilsonW_durhuusFrohlich_area_law_beta",
-    "informal_claim": "For N >= 2 and 0 < beta <= 1/160, four-dimensional SU(N) Wilson loops obey |<W(R,T)>| <= exp(-sigma(beta) R T) on every periodic lattice.",
+    "informal_claim": "For N >= 2 and 0 < beta <= 1/160, four-dimensional SU(N) Wilson loops obey |<W(R,T)>| <= exp(-sigma(beta) R T) on periodic lattices of side L with 2R <= L and T <= L.",
     "key_tactic_idioms": [
       "calc",
       "linarith"
@@ -120,7 +120,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Extend the proof to a wider range of beta.",
-  "history": "Wilson proposed the area law as the sign of confinement in 1974. Durhuus and Frohlich found the slice argument in 1980.",
+  "history": "Wilson proposed the area law as the sign of confinement in 1974. Osterwalder and Seiler proved it for strong coupling in 1978. Durhuus and Frohlich found the slice argument in 1980.",
   "further_reading": [
     {
       "citation": "Creutz 1980, Monte Carlo study of quantized SU(2) gauge theory",

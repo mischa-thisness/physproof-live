@@ -25,14 +25,14 @@
   },
   "literature": {
     "bib_keys": [
-      "GelfandVilenkin1964",
+      "Rokhlin1949",
       "OpenAIMath2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "GelfandVilenkin1964",
-        "ref": "Vol. 4, Ch. IV",
-        "role": "General background on measures. The question itself is Rokhlin's."
+        "bib_key": "Rokhlin1949",
+        "ref": "Izv. Akad. Nauk SSSR Ser. Mat. 13, 329-340 (1949)",
+        "role": "Introduces mixing of higher order, proves it for ergodic automorphisms of compact commutative groups, and is the source of the question."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Stir cream into coffee until any two spots are unrelated. Must any three spots then be unrelated too? The theorem says yes, for every number of spots: mixing of order two gives mixing of every finite order.",
+    "physical_picture": "Stir cream into coffee until where a speck is now tells you nothing about where it is much later. Must its places at three widely spaced times then be unrelated too? The theorem says yes, for every number of times: mixing of order two gives mixing of every finite order.",
     "paper_vs_kernel_trap": "`mixing_all_finite_orders` uses the vendored proof for k >= 3; the rest is proved here.",
     "key_equation_ascii": "IsMixing(mu, T) ==> forall k, MixingOfOrder(mu, T, k)",
     "glossary_anchors": [

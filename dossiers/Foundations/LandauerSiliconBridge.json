@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Wiping a 64-bit register must release heat. The least possible amount depends only on how many ones it held.",
-    "formal_envelope": "Holds for any reversible physics that couples the register to surroundings of finite size.",
+    "plain_thesis": "Wiping a 64-bit register must release heat if its content is uncertain. In the model here, each 1 could equally have been a 0 and each 0 is certain, so the least possible amount depends only on the number of ones.",
+    "formal_envelope": "Holds for any classical reversible process that couples the register to finite surroundings, if these start at one temperature and uncorrelated with the register.",
     "proof_engine": "Counts the bits that go from 1 to 0 and applies the bound of Reeb and Wolf."
   },
   "epistemic_audit": {
@@ -56,7 +56,7 @@
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Heat released when one bit is erased, in units of k_B T ln 2.",
+    "observable": "Average work needed to erase one bit, in units of k_B T ln 2; over a full cycle it equals the heat released.",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.SiliconThermoEmpiricalLadderTest",
@@ -73,7 +73,7 @@
         "bib_key": "Jun2014",
         "citation_key": "doi:10.1103/physrevlett.113.190601",
         "year": 2014,
-        "method_apparatus": "A micron-size bead steered by feedback, with slow and complete erasure.",
+        "method_apparatus": "A fluorescent particle 200 nanometres across, steered by feedback, with complete erasure; the value is extrapolated to infinitely slow cycles.",
         "measured_value": "1.024",
         "error_budget": {
           "stat_1sigma": "0.043",
@@ -103,9 +103,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Wiping a secret key from a chip must make heat, however good the chip. `whole_register_zeroize_landauer_bound` computes the least possible amount for a 64-bit register from the number of ones it held.",
-    "paper_vs_kernel_trap": "A flip from 0 to 1 loses nothing, and neither does a bit that stays. Only `bitErasures`, from 1 to 0, count here; `bitToggles` counts every flip and gives only an upper envelope.",
-    "key_equation_ascii": "heat >= k T ln 2 x (number of ones wiped)   for a perfect wipe",
+    "physical_picture": "Wiping a secret key from a chip must make heat, however good the chip. `whole_register_zeroize_landauer_bound` computes a least amount for a 64-bit register from the number of ones, taking only those bits as uncertain. For a fully random key it would be 64 bits' worth, whatever its number of ones.",
+    "paper_vs_kernel_trap": "Landauer's limit is about lost uncertainty, not about the direction of a flip; he himself reset bits to 1. This model treats only the bits that go from 1 to 0 as uncertain, and `bitErasures` counts them; `bitToggles` counts every flip and gives only an upper envelope.",
+    "key_equation_ascii": "heat >= k T x (ln 2 x (number of ones wiped) - randomness left in the register)",
     "glossary_anchors": [
       "landauer-principle"
     ],

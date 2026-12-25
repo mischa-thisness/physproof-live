@@ -80,7 +80,7 @@
     "glossary_anchors": [
       "headline-scope-ledger"
     ],
-    "try_it": "Write both ends on one line. The lower one is 10 billion years, about the age of the universe. The upper one is a number with about 4 x 10^65 digits. Almost any cycle fits between them."
+    "try_it": "Write both ends on one line. The lower one is 10 billion years, about the age of the universe. The upper one is a number with about 4 x 10^65 digits. The range is huge, but the paper names even longer cycles, up to about e^(10^122), and those would not fit."
   },
   "counterfactuals": [
     {
@@ -114,7 +114,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Model the rate of fluctuations, then compare it with the cycle.",
-  "history": "Ludwig Boltzmann's idea that order could be a rare fluctuation led to this puzzle in the 1890s. Dyson, Kleban and Susskind sharpened it for an accelerating universe in 2002.",
+  "history": "In the 1890s Ludwig Boltzmann suggested that the order around us could be a rare fluctuation. Arthur Eddington pointed out the puzzle in 1931: small fluctuations are far more common than large ones. Dyson, Kleban and Susskind sharpened it for an accelerating universe in 2002.",
   "further_reading": [
     {
       "citation": "Dyson, Kleban & Susskind 2002, Disturbing implications of a cosmological constant",

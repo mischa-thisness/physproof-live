@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "If three pieces of the surroundings each hold a nearly perfect copy of one fact about a system, the whole state is close to a simple broadcast form.",
+    "plain_thesis": "If three pieces of the surroundings each hold a nearly perfect copy of one fact about a system, and share almost nothing else with each other, the whole state is close to a simple broadcast form.",
     "formal_envelope": "Gives an explicit bound on the distance, in terms of three measurable defects.",
     "proof_engine": "Reads each copy with the pretty good measurement and adds up the errors."
   },
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.QuantumDarwinism.SpectrumBroadcastStrongQDApproximation.twoPairState_not_blocks_commute"
     ],
-    "audit_notes": "Fully proved for three pieces. The approximate version is the new part."
+    "audit_notes": "Fully proved for three pieces. An earlier bound on the distance to the broadcast form, for a class of interaction models, is due to Mironowicz, Korbicz and Horodecki (2017, doi:10.1103/PhysRevLett.118.150501). The bound for any state in terms of three entropy defects is our own."
   },
   "literature": {
     "bib_keys": [
@@ -36,7 +36,7 @@
       "origin": {
         "bib_key": "LeOlayaCastro2019",
         "ref": "PRL 122, 010403 (2019)",
-        "role": "Proves the exact equivalence."
+        "role": "Proves that the broadcast form is equivalent to strong quantum Darwinism plus strong independence of the pieces. The formula for independence, corrected in 2021, is used here in its corrected form."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
@@ -79,19 +79,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Why does everyone agree on where the chair is? Because the surroundings carry many copies of that fact, and each of us reads a different copy. This is quantum Darwinism. The theorem says that three nearly perfect copies force the whole state into a broadcast form.",
-    "paper_vs_kernel_trap": "Earlier work shows that perfect copies and the perfect broadcast form are equivalent. Here the copies may be imperfect, and `localLossSum` measures by how much.",
+    "physical_picture": "Why does everyone agree on where the chair is? Because the surroundings carry many copies of that fact, and each of us reads a different copy. This is quantum Darwinism. The theorem says that three nearly perfect copies, which share almost nothing else, force the whole state into a broadcast form.",
+    "paper_vs_kernel_trap": "Earlier work shows that perfect copies that are also independent are equivalent to the perfect broadcast form. Here all of this may hold only nearly. `weakQDDeficit` measures how imperfect the copies are, `localLossSum` the information lost by reading the system in one basis, and `conditionalTotalCorrelation` the dependence between pieces.",
     "key_equation_ascii": "distance <= sqrt(2 (correlation + loss)) + sqrt(deficit + loss)",
     "glossary_anchors": [
       "quantum-darwinism"
     ],
-    "try_it": "Copy a qubit a|0> + b|1> into three neighbours: a|0000> + b|1111>. Each neighbour alone tells you 0 or 1 with certainty. For |a|^2 = 1/2, each holds exactly 1 bit about the system."
+    "try_it": "Copy a qubit a|0> + b|1> into three neighbours: a|0000> + b|1111>. Each neighbour alone tells you 0 or 1 with certainty. For |a|^2 = 1/2, each holds exactly 1 bit about the system. The four together are still entangled, so this is not yet a broadcast form. Copy once more into a fifth qubit and ignore it, and the other four are in broadcast form."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Admissible pointer-basis alignment",
       "formal_binder": "(hU : AdmissiblePointer ρ U)",
-      "what_breaks_if_dropped": "If the three pieces are correlated beyond their common fact, the state is not of broadcast form.",
+      "what_breaks_if_dropped": "In a basis where the system's own state is not diagonal, the outcomes have more entropy than the system, and the bookkeeping behind the bound fails.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.QuantumDarwinism.SpectrumBroadcastStrongQDApproximation.admissible_pointerPrior_entropy",
       "witness_module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastStrongQDApproximation"
@@ -119,7 +119,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Extend the bound to any number of pieces.",
-  "history": "Zurek proposed quantum Darwinism in the 2000s. Horodecki, Korbicz and Horodecki described the broadcast form in 2015, and Le and Olaya-Castro proved the exact equivalence in 2019.",
+  "history": "Zurek proposed quantum Darwinism in the 2000s. Horodecki, Korbicz and Horodecki described the broadcast form in 2015. Le and Olaya-Castro proved in 2019 that it is equivalent to strong quantum Darwinism plus independence of the pieces, and Feller and others corrected the formula for independence in 2021.",
   "further_reading": [
     {
       "citation": "Unden et al. 2019, Revealing the emergence of classicality using nitrogen-vacancy centers",

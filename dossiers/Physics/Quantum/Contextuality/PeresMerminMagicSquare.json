@@ -29,19 +29,19 @@
   "literature": {
     "bib_keys": [
       "Kirchmair2009",
-      "NielsenChuang2010",
+      "Mermin1990",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "NielsenChuang2010",
-        "ref": "Background",
-        "role": "Two-qubit measurements. The square itself is due to Peres and Mermin."
+        "bib_key": "Mermin1990",
+        "ref": "Phys. Rev. Lett. 65, 3373 (1990)",
+        "role": "Gave the square of nine measurements, building on Peres, Phys. Lett. A 151, 107 (1990)."
       },
       "direct_formalized_source": {
         "bib_key": "Kirchmair2009",
         "ref": "Nature 460, 494 (2009)",
-        "role": "Measures the square in one system."
+        "role": "Measures the square on two trapped ions. The inequality it tests, 4 against 6, is from Cabello, Phys. Rev. Lett. 101, 210401 (2008), doi:10.1103/PhysRevLett.101.210401."
       },
       "modern_refinements": []
     },
@@ -58,7 +58,7 @@
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Sum of six products measured on two trapped calcium ions: 5.46 +/- 0.04.",
+    "observable": "Sum of six products measured on two trapped calcium ions: 5.46 +/- 0.04 in the singlet state; ten different states gave 5.23 +/- 0.05 to 5.46 +/- 0.04.",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.PeresMerminContextualityTest",
@@ -86,7 +86,7 @@
         "measured_value": "5.46",
         "error_budget": {
           "stat_1sigma": "0.04",
-          "sys_1sigma": "combined",
+          "sys_1sigma": "not stated",
           "theory_or_model_err": "(4, 6]"
         },
         "agreement_sigma": "36 errors above 4, the limit for prepared answers",
@@ -114,7 +114,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Try to fill a 3 x 3 grid with +1 and -1 so that every row multiplies to +1, and every column too except the last, which must give -1. It cannot be done. Quantum measurements behave as if it could, so their results cannot have been written down beforehand. This is contextuality.",
+    "physical_picture": "Try to fill a 3 x 3 grid with +1 and -1 so that every row multiplies to +1, and every column too except the last, which must give -1. It cannot be done. Quantum measurements behave as if it could, so their results cannot have been written down beforehand, unless the answers depend on which other measurements are made alongside. This is contextuality.",
     "paper_vs_kernel_trap": "Measurements in one row or column can be done together; others cannot. `IsDichotomic` says that each fixed answer is +1 or -1. Without that limit the bound of 4 fails.",
     "key_equation_ascii": "quantum: 6;  experiment: 5.46 +/- 0.04;  fixed answers: at most 4",
     "glossary_anchors": [
@@ -167,7 +167,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Allow for measurements that are slightly incompatible.",
-  "history": "Peres and Mermin found the square in 1990. Kirchmair and colleagues measured it with trapped ions in 2009.",
+  "history": "Peres gave an argument for one particular state in 1990. In the same year Mermin extended it to the square, which works for every state. Kirchmair and colleagues measured it with trapped ions in 2009.",
   "further_reading": [
     {
       "citation": "Peres 1990, Incompatible results of quantum measurements",

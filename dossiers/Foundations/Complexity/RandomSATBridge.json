@@ -27,19 +27,18 @@
     "bib_keys": [
       "OpenAIMath2026",
       "Mezard2002RandomSAT",
-      "Mathlib4",
-      "Shannon1948"
+      "Mathlib4"
     ],
     "lineage": {
       "origin": {
         "bib_key": "Mezard2002RandomSAT",
         "ref": "Science 297, 812 (2002)",
-        "role": "The cavity method, which predicted the threshold."
+        "role": "The cavity method, used to predict where the threshold lies. That a fixed threshold exists for every k was conjectured by Chvatal and Reed in 1992 (doi:10.1109/SFCS.1992.267789)."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
         "ref": "OAI.FixedClauseThreshold and OAI.RandomKSAT",
-        "role": "Vendored Lean 4 proofs of the threshold and of the variance bounds."
+        "role": "Vendored Lean 4 proofs for two OpenAI manuscripts: \"A limiting satisfiability threshold for every fixed clause size\" (25 September 2026) and \"Variance of the random k-SAT hitting time\" (27 September 2026)."
       },
       "modern_refinements": []
     },
@@ -78,7 +77,7 @@
   },
   "pedagogy": {
     "physical_picture": "Give people random rules to satisfy. A few rules are easy, many are impossible, and the change is sudden, like water freezing. That the freezing point of random k-SAT settles down as the problem grows was unproved for k = 3.",
-    "paper_vs_kernel_trap": "`fixed_clause_limiting_threshold` shows that the threshold exists. It gives no number: the value near 4.27 for k = 3 comes from simulations and from the physicists' cavity method. Nothing is claimed exactly at the threshold.",
+    "paper_vs_kernel_trap": "`fixed_clause_limiting_threshold` shows that the threshold exists. It gives no number. The value near 4.27 for k = 3 came from simulations and from the physicists' cavity method; a December 2026 preprint by Achlioptas and Vorobyev proves it (4.26678..., arXiv:2612.21251). Nothing is claimed exactly at the threshold.",
     "key_equation_ascii": "k >= 3: P(solvable) --> 1 if c < alpha_k, --> 0 if c > alpha_k   (c = rules per variable)",
     "glossary_anchors": [
       "assert-pure-kernel"
@@ -89,7 +88,7 @@
     {
       "hypothesis_label": "Minimum clause-width condition k >= 3",
       "formal_binder": "(hk : 3 <= k)",
-      "what_breaks_if_dropped": "At k = 1, random unit-clause satisfiability decays.",
+      "what_breaks_if_dropped": "At k = 1 the chance of a solution tends to 0 for every positive density, so there is no positive threshold. At k = 2 the threshold does exist and equals 1 (Chvatal and Reed, 1992), but this proof does not cover it.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -116,9 +115,9 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove explicit rational lower and upper bounds for the threshold at k = 3.",
-  "history": "Friedgut proved in 1999 that the change is sharp, but its place might have wandered with n. Ding, Sly and Sun found it for large k.",
-  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
+  "open_next_step": "Bring in explicit bounds for the threshold at k = 3. Lean 4 proofs exist outside this library: an upper bound of 4.268 (arXiv:2610.10599) and the value itself (arXiv:2612.21251).",
+  "history": "Friedgut proved in 1999 that the change is sharp, but its place might have wandered with n. Ding, Sly and Sun found it for large k. In 2026 Gaia Carenini was the first to prove that it settles for every k >= 3 (ECCC TR26-229). OpenAI followed with another proof, the one used here.",
+  "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of the Lean code is recorded in PhysProof, but David Gamarnik has rewritten OpenAI's threshold proof in detail for human readers (arXiv:2611.10139). Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
   "further_reading": [
     {
       "citation": "Friedgut 1999, Sharp thresholds of graph properties, and the k-SAT problem",

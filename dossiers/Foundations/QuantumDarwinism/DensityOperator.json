@@ -77,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Learning more can never hurt, even in quantum theory: what a system and its neighbours leave uncertain only shrinks when you are given another neighbour. That simple sentence, strong subadditivity of entropy, took until 1973 to prove and carries most of quantum information theory.",
+    "physical_picture": "Learning more can never hurt, even in quantum theory: what you do not know about a system, given its neighbours, never grows when you are given another neighbour. That simple sentence, strong subadditivity of entropy, took until 1973 to prove and carries most of quantum information theory.",
     "paper_vs_kernel_trap": "Infinite-dimensional quantum theory requires trace-class operators, whereas FiniteDimensional Complex H is required here to construct stdOrthonormalBasis partial traces.",
     "key_equation_ascii": "S_vN(rho_ABC) + S_vN(rho_B) <= S_vN(rho_AB) + S_vN(rho_BC)",
     "glossary_anchors": [

@@ -27,6 +27,7 @@
   },
   "literature": {
     "bib_keys": [
+      "ZhangGlancyKnill2011",
       "ElkoussWehner2016",
       "Hensen2015",
       "Ville1939",
@@ -34,16 +35,27 @@
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ElkoussWehner2016",
-        "ref": "Theorem 1 optimal mart",
-        "role": "Theoretical foundation for memory-robust non-i.i.d."
+        "bib_key": "Ville1939",
+        "ref": "Book, 1939",
+        "role": "Betting against a theory: large winnings are unlikely if the theory is true."
       },
       "direct_formalized_source": {
         "bib_key": "Hensen2015",
         "ref": "Nature 526, 682 (2015), Fig. 4a",
         "role": "The 245 rounds that are checked."
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "ZhangGlancyKnill2011",
+          "ref": "Eq. (9) and Sec. III C",
+          "role": "Uses this kind of product for Bell tests, with p-value 1 over the result and memory allowed."
+        },
+        {
+          "bib_key": "ElkoussWehner2016",
+          "ref": "Eq. (22) of arXiv:1510.07233v3",
+          "role": "The exact p-value, 0.039 for the Delft counts, with memory allowed."
+        }
+      ]
     },
     "hypothesis_delta": "Replaces the general theory of fair games by a finite tree of bets.",
     "ecosystem_parity": {
@@ -58,7 +70,7 @@
   "empirical": {
     "tier": "E4",
     "modality": "direct_experiment",
-    "observable": "Published win counts of two Bell experiments.",
+    "observable": "Published win counts of one Bell experiment, Hensen et al. (2015): 196 of 245 rounds.",
     "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
@@ -109,10 +121,10 @@
     "si_dimensions": "1 (dimensionless trial counts N, rational)",
     "codata_or_pdg_anchor": "CODATA 2022 exact speed of light in vacuum c",
     "characteristic_lab_scale": "L = 1.28 km Delft campus separation.",
-    "breakdown_scale": "Spin/photon readout windows >= L / c = 4.27",
+    "breakdown_scale": "Spin/photon readout windows >= L / c = 4.27 µs",
     "falsification_protocol": {
       "observable_inequality": "W_LB >= 1 / alpha (certified)",
-      "apparatus_class": "Spacelike-separated heralded diamond",
+      "apparatus_class": "Two electron spins in diamond, 1280 m apart, with heralded entanglement",
       "refuting_outcome": "Achieving W_LB >= 1/alpha",
       "executable_check_ref": null
     }
@@ -130,7 +142,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Read the rounds one at a time instead of as totals.",
-  "history": "Ville introduced such bets in 1939. Elkouss and Wehner found the best p-values for Bell tests in 2016.",
+  "history": "Ville introduced such bets in 1939. Zhang, Glancy and Knill used the idea for Bell tests in 2011. In 2016 Elkouss and Wehner gave the best p-values for win-or-lose tests such as CHSH, and close bounds for the others.",
   "further_reading": [
     {
       "citation": "Ramdas, Grunwald, Vovk & Shafer 2023, Game-theoretic statistics and safe anytime-valid inference",

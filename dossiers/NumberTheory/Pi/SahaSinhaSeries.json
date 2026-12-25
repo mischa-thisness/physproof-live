@@ -25,6 +25,7 @@
   },
   "literature": {
     "bib_keys": [
+      "Rosengren2025",
       "SahaSinha2024",
       "PhysProof2026",
       "Mathlib4"
@@ -40,9 +41,15 @@
         "ref": "SahaSinhaSeries",
         "role": "Our own proof, following Rosengren's idea."
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "Rosengren2025",
+          "ref": "Section 3, Corollary 3.1",
+          "role": "Gives the elementary proof that ours follows."
+        }
+      ]
     },
-    "hypothesis_delta": "Replaces the physicists' argument with an elementary one due to Rosengren.",
+    "hypothesis_delta": "Replaces the physicists' argument with an elementary one due to Rosengren. Covers positive values; the paper allows every value above -1.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Has the classical series, not this family.",
@@ -62,7 +69,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Every positive real parameter.",
       "where_idealization_breaks": [
-        "At 0, -1, -2 and so on a term divides by zero."
+        "At -1, -2, -3 and so on a term divides by zero."
       ],
       "missing_omnibus_upgrade": null
     }
