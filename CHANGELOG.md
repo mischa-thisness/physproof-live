@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.47] - 2026-12-24
+
+### Added
+- **3D Ray-Traced Live Graph & Observatory Research Dossier (`docs/research/DR-20261225-A8D6_3d_ray_traced_live_graph_observatory.md`, `docs/README.md`, `public/docs_data.js`):** Published scrubbed Grade-A Deep Research dossier `DR-20261225-A8D6` (`89%` confidence, `113` primary/academic/codebase sources, `79` audited claims) specifying the `#graph` `3D α` toolbar mode, Hybrid Analytic Ray-Cast Impostors, `1,155` bundled 3D DAG trunks across `67` Minkowski causal `Z`-strata, `8.0 MiB` `64^3` L1-SH emissive froxels, peripheral Wasserstein-Landauer compute synchrotron rings, bi-directional `#live` fusion, and 32-inch 4K HDMI WebGPU `AUTO-DIRECTOR` Ambient Mode; indexed in Sanctuary Docs (`147` indexed docs) and bumped `ASSET_REV` to `0.19.47` (`/__edge_root_v181`).
+
 ## [0.19.46] - 2026-12-24
 
 ### Added (Path A Landmark Sweep `PP-0279`–`PP-0332` & Accurate Header Pillar Stats)
