@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.53] - 2026-12-25
+
+### Fixed
+- **Lab Page Shows the Corrected Lists (`src/worker.ts`, `src/agent_interop.ts`, `tests/live_certificate.test.mjs`):** `/lab-omnibus.json`, `/lab-v2.json` and `/lab-campaigns.json` came from stored copies of 14 December, so the lab page still listed the removed values. Only a release changes these files, so they now always come from it, for pages and for agents. An upload of one of them is refused, because nothing would read it.
+
 ## [0.19.52] - 2026-12-25
 
 ### Added
