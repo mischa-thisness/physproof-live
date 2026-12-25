@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FreeSchwingerHierarchy",
+  "fingerprints": {
+    "decl_sig_sha256": "dc8d29a0061276e92162e8eb3c5e71b08f6e5ff8e219fb68fa01a56dd8e9f823",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines the Schwinger functions of the free massive scalar field and proves their growth bound and symmetries.",
+    "formal_envelope": "Free real scalar field of mass m > 0 in four Euclidean dimensions. The growth bound holds for every Schwartz test function.",
+    "proof_engine": "Integrates out one point at a time and bounds each step by the total mass of the propagator."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard axioms only. The hierarchy is the free field by definition: the pairing sum of the massive propagator. No theorem links it to the library's Fock-space field."
+  },
+  "literature": {
+    "bib_keys": [
+      "GlimmJaffe1987",
+      "OsterwalderSchrader1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GlimmJaffe1987",
+        "ref": "Chapter 6",
+        "role": "Gaussian fields and the free covariance"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSchrader1975",
+        "ref": "Commun. Math. Phys. 42 (1975)",
+        "role": "Axioms with linear growth"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The bound also holds for test functions that do not vanish at coincident points.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not surveyed.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "OSforGFF (arXiv:2603.15770) proves the Glimm-Jaffe form of the axioms, for a measure on distributions, for the same field."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Free real scalar field of mass m > 0 in four Euclidean dimensions.",
+      "where_idealization_breaks": [
+        "Interacting fields, whose correlations are not sums over pairs."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "The correlation of n measurements of a free field is a sum over pairings, with one propagator for each pair.",
+    "paper_vs_kernel_trap": "The hierarchy is an integral against a density. The proof that the integral converges is part of the construction.",
+    "key_equation_ascii": "S_n(f) = int f(x) sum_pairings prod G(xi - xj) dx",
+    "glossary_anchors": [
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive mass",
+      "formal_binder": "(hm : 0 < m)",
+      "what_breaks_if_dropped": "The growth constant is infinite, so the bound says nothing.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.FreeSchwinger.hierarchy_growth",
+    "informal_claim": "|S_n(f)| is at most A (n!)^2 times a Schwartz norm of f of order 5n, with A independent of n and f.",
+    "key_tactic_idioms": [
+      "lmarginal_erase'",
+      "lintegral_mono",
+      "SchwartzMap.integralCLM"
+    ],
+    "anti_goodhart_lesson": "Prove convergence before using an integral.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove the same bound for massless fields in terms of a weaker norm."
+}

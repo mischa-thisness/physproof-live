@@ -1,0 +1,127 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FreeSchwingerSplitting",
+  "fingerprints": {
+    "decl_sig_sha256": "b9c0fefa24065963bdb1a3fb3e869b3d38f47bb0bf47b03b6a75ee382adecdf0",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Splits a correlation between two groups of points by the number of propagators that join them, and derives clustering.",
+    "formal_envelope": "Free real scalar field of mass m > 0 in four Euclidean dimensions. The error in the exponential bound is at most C exp(-m t), with C depending on the two test functions.",
+    "proof_engine": "The term with no joining pair is the product of the two correlations. Every other term carries at least one factor exp(-m t)."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard axioms only. The rate m is an upper bound; that no larger rate works is not proved."
+  },
+  "literature": {
+    "bib_keys": [
+      "GlimmJaffe1987",
+      "OsterwalderSchrader1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GlimmJaffe1987",
+        "ref": "Chapter 6",
+        "role": "Gaussian fields and the free covariance"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSchrader1975",
+        "ref": "Commun. Math. Phys. 42 (1975)",
+        "role": "Axioms with linear growth"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Separation in Euclidean time for the exponential bound, and in space for the plain limit.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not surveyed.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "OSforGFF (arXiv:2603.15770) proves the Glimm-Jaffe form of the axioms, for a measure on distributions, for the same field."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Free real scalar field of mass m > 0 in four Euclidean dimensions.",
+      "where_idealization_breaks": [
+        "Massless fields, whose correlations decay only as a power."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Move two groups of points apart. Every line between them costs a factor that shrinks with the distance, so only the drawing with no such lines survives.",
+    "paper_vs_kernel_trap": "Clustering at rate m holds for every smaller rate as well. The statement does not say that m is the mass gap.",
+    "key_equation_ascii": "|S(f x g_t) - S(f) S(g)| <= C exp(-m t)",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "spectral-gap"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive mass",
+      "formal_binder": "(hm : 0 < m)",
+      "what_breaks_if_dropped": "There is no exponential rate.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    },
+    {
+      "hypothesis_label": "Nonzero spatial shift",
+      "formal_binder": "(ha : a ≠ 0)",
+      "what_breaks_if_dropped": "With no shift the points do not separate and there is no limit to take.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.FreeSchwinger.hierarchy_hasExponentialClustering",
+    "informal_claim": "Correlations of time-ordered test functions factorize up to an error C exp(-m t) when one group is moved by t in Euclidean time.",
+    "key_tactic_idioms": [
+      "sum_range_succ'",
+      "tendsto_integral_filter_of_dominated_convergence",
+      "norm_integral_le_of_norm_le"
+    ],
+    "anti_goodhart_lesson": "Say whether a decay rate is a bound or the exact rate.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove that no rate above m works."
+}

@@ -1,0 +1,115 @@
+{
+  "module": "PhysProof.Combinatorics.WickPairing",
+  "fingerprints": {
+    "decl_sig_sha256": "1aa385f4b66c6a9681913129a45f4c76a8dc562f04c5e7d3f2575ff879b510f0",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines the sum over all ways to pair up points and proves how it splits when the points fall into two groups.",
+    "formal_envelope": "Finite sets of points and real symmetric kernels. Each pairing counts once; an odd number of points gives zero.",
+    "proof_engine": "A recursion that removes one pair at a time and averages over all choices of the pair."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard axioms only. The sum is defined by the averaged recursion; its expansion at any point is proved, but no theorem writes it as an explicit sum over the set of pairings."
+  },
+  "literature": {
+    "bib_keys": [
+      "GlimmJaffe1987"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GlimmJaffe1987",
+        "ref": "Chapter 6",
+        "role": "Gaussian fields and the free covariance"
+      },
+      "direct_formalized_source": {
+        "bib_key": "GlimmJaffe1987",
+        "ref": "Chapter 6",
+        "role": "Gaussian fields and the free covariance"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Stated for real kernels that need not be bounded or positive, except where a bound asks for it.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not surveyed.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite sets and real kernels.",
+      "where_idealization_breaks": [
+        "No statement about infinitely many points."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A free field's correlations are built from pairs only. Drawing a line between every two partners gives one pairing, and the correlation adds up all such drawings.",
+    "paper_vs_kernel_trap": "`cross C1 C2 D l` counts ordered choices of the l joining pairs, so each pairing appears l! times. `wick_union` divides by l!.",
+    "key_equation_ascii": "wick(X u Y) = sum_l cross_l(X, Y) / l!",
+    "glossary_anchors": []
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Symmetric kernel",
+      "formal_binder": "(hC : ∀ a b, C a b = C b a)",
+      "what_breaks_if_dropped": "The expansion would depend on the chosen point.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.4,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.WickPairing.wick_union",
+    "informal_claim": "The pairing sum over two disjoint groups is the sum over l of the terms with exactly l pairs joining the groups.",
+    "key_tactic_idioms": [
+      "Finset.sum_congr",
+      "Finset.sum_comm'",
+      "erase_right_comm"
+    ],
+    "anti_goodhart_lesson": "Check a recursive definition by its expansion at an arbitrary element.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Write the sum over the set of perfect matchings and prove that both definitions agree."
+}

@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (The Free Scalar Field Meets the Reconstruction Hypotheses)
+- **Pages for the Free Field Proof (`dossiers/` — 2026-12-25):** nine new pages for `PP-0342`: `WickPairing`, `WickAmplitude`, `MassiveGreen` and `FreeSchwinger{Configurations,Hierarchy,Flatness,Splitting,Reflection,OSAxioms}`. They say what is proved for the free scalar field and what is not: the axiom itself, the sharp rate, and the link to the library's Fock-space field.
+
 ### Changed (Yang–Mills and Reconstruction Axioms Restated)
 - **Pages for the Two Restated Axioms (`dossiers/`, `public/data/` — 2026-12-24):** for `PhysProof` PR #39. The old Yang–Mills axiom and the old reconstruction axiom could both be proved from the rest of the library, so they assumed nothing. The new ones are real assumptions, and the first one assumes an open problem. The pages say so.
   - Five new pages: `SchwingerHierarchy`, `SchwingerHierarchyControls`, `WilsonContinuumLimit`, `WilsonContinuumControls` and `FreeScalarTwoPointTube`.

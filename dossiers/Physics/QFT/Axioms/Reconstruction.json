@@ -128,5 +128,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Show that the free scalar field meets every hypothesis of the axiom."
+  "open_next_step": "Prove for the free scalar field that the theory the axiom gives is the free Wightman field of the library. The field already meets every hypothesis (FreeSchwingerOSAxioms)."
 }

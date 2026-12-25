@@ -24,7 +24,7 @@
       "PhysProof.SchwingerHierarchyControls.zeroHierarchy_not_hasConnectedTwoPoint",
       "PhysProof.SchwingerHierarchyControls.rankOneTheory_not_hermitianCyclic"
     ],
-    "audit_notes": "Standard axioms only. No example here meets every hypothesis of the reconstruction axiom."
+    "audit_notes": "Standard axioms only. No example here meets every hypothesis of the reconstruction axiom; the free scalar field does (FreeSchwingerOSAxioms)."
   },
   "literature": {
     "bib_keys": [
@@ -117,5 +117,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Add an example that meets every hypothesis, such as the free scalar field."
+  "open_next_step": "Add an example with a connected two-point function that fails only the clustering hypothesis."
 }
