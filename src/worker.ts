@@ -90,8 +90,8 @@ import {
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.19.56';
-const ROOT_CACHE_PATH = '/__edge_root_v190';
+const ASSET_REV = '0.19.57';
+const ROOT_CACHE_PATH = '/__edge_root_v191';
 const ROOT_MD_CACHE_PATH = '/__edge_root_md_v61';
 const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v61';
 
@@ -3139,8 +3139,8 @@ async function handleSyncUpload(
     return jsonResponse(res.body, res.status);
   }
 
-  // Only a site release changes these three lists, so nothing would read a stored copy.
-  if (target && /^(head\/)?lab-(v2|omnibus|campaigns)\.json$/.test(target)) {
+  // Only a site release changes these lists, so nothing would read a stored copy.
+  if (target && /^(head\/)?(lab-(v2|omnibus|campaigns)|exhibits)\.json$/.test(target)) {
     return jsonResponse({ error: 'only_a_site_release_changes_this_file', commit_it_as: `public/data/${target.replace('head/', '')}` }, 409);
   }
 
@@ -3607,11 +3607,6 @@ async function handleSyncUpload(
       purge: ['/tours.json', '/datasets.json'],
       maxBytes: 512 * 1024,
     },
-    'exhibits.json': {
-      r2Key: 'head/exhibits.json',
-      purge: ['/exhibits.json', '/datasets.json'],
-      maxBytes: 512 * 1024,
-    },
     'noetheron-fixtures.json': {
       r2Key: 'soc/noetheron-fixtures.json',
       purge: ['/noetheron-fixtures.json', '/datasets.json'],
@@ -3872,7 +3867,8 @@ async function dispatchFetch(
   }
 
   if (pathname === '/exhibits.json') {
-    return handleLabShardJson(request, env, ctx, '/exhibits.json', 'head/exhibits.json', '/data/exhibits.json');
+    // null: only a site release changes this file, so stale R2 copies never shadow new exhibits.
+    return handleLabShardJson(request, env, ctx, '/exhibits.json', null, '/data/exhibits.json');
   }
 
   if (pathname === '/noetheron-fixtures.json') {

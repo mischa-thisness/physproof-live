@@ -1,7 +1,7 @@
 // PhysProof Live — Lazy-Loaded Track 3 v1 Raw-Data Experimental Verification Cockpit (#lab)
 // Zero cold-boot bytes on / · Zero DO RPCs · Zero /lab.wasm (reuses ui.wasm + kernel.wasm) · Zero 4TU bytes on R2/Git · Strict CSP.
 const { loadUiWasm } = await import(`./ui_wasm.js${new URL(import.meta.url).search}`);
-const { computeLandauerHeat } = await import(`./landauer_calc.js${new URL(import.meta.url).search}`);
+const { LANDAUER_DEFAULTS, computeLandauerHeat } = await import(`./landauer_calc.js${new URL(import.meta.url).search}`);
 const { MISSING, fig, fixed, has, plain, ratioOf } = await import(`./figures.js${new URL(import.meta.url).search}`);
 
 export { computeLandauerHeat };
@@ -1599,7 +1599,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
         ['PER-BIT BOUND (k_B T ln 2)', `${calc.perBitZj.toFixed(4)} zJ/bit`, 'c-live', 'lab.landauer.emin'],
         ['TOTAL MINIMUM HEAT (N bits)', `${calc.totalAj.toFixed(3)} aJ (${calc.totalEv.toFixed(2)} eV)`, 'c-pure', 'lab.landauer.emin'],
         ['SKY130 CMOS EST. (~50 aJ/bit)', `${calc.cmosFj.toFixed(2)} fJ (${calc.cmosRatio.toLocaleString()}× Landauer)`, 'c-sorry', 'lab.landauer.cmos'],
-        ['BÉRUT 2012 / JUN 2014 LAB', 'Measured 1.05 ± 0.10 k_B T ln 2 (E3 kernel witness)', 'c-pure', 'lab.landauer.emin'],
+        ['JUN 2014 LAB', LANDAUER_DEFAULTS.labMeasurement, 'c-pure', 'lab.landauer.emin'],
       ]) {
         const cell = tip(domEl('div', 'lab-kv-cell'), tk);
         cell.append(domEl('span', 'lab-kv-k', k), domEl('span', `lab-kv-v ${cls}`.trim(), v));
@@ -1615,9 +1615,9 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     bSrc.dataset.leanMod = 'PhysProof.Foundations.InformationThermodynamics.LandauerErasure';
     bSrc.addEventListener('click', () => onOpenSource?.('PhysProof.Foundations.InformationThermodynamics.LandauerErasure'));
     const bVer = tip(domEl('button', 'btn btn-xs btn-verify', 'VERIFY LANDAUER RTL IN KERNEL'), 'lab.quest.verify_wasm');
-    bVer.dataset.tipLive = 'soc_landauer_erasure · PhysProof-SoC Landauer RTL closure';
+    bVer.dataset.tipLive = 'soc_landauer_zeroize · PhysProof-SoC Landauer RTL closure';
     bVer.type = 'button';
-    bVer.addEventListener('click', () => onVerifyProof?.('soc_landauer_erasure'));
+    bVer.addEventListener('click', () => onVerifyProof?.('soc_landauer_zeroize'));
     acts.append(bSrc, bVer);
     c1.append(h1, intro, slRow, kv, acts);
     landPanel.appendChild(c1);

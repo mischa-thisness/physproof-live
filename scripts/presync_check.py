@@ -202,6 +202,9 @@ def check(physproof: Path, live: Path, system: Path, forge: Path, ref: str, live
                   "--env-manifest", "_fresh/env-manifest.json", "--citation-lock", f"{pp.name}/citation_lock.json"]
         pins = [py, f"{fo.name}/guards/rsi_guard.py", "verify-pin", "--repo", pp.name, "--pins-dir", f"{pp.name}/{PINS_DIR}"]
         stages = [("Lean hygiene", [hygiene]), ("dossiers and citation lock", [extract, verify]), (PINS_STAGE, [pins])]
+        if (root / "scripts" / "generate_exhibits.py").is_file():
+            exhibits_chk = [py, "scripts/generate_exhibits.py", "--check", "--physproof-dir", pp.name, "--system-dir", sy.name, "--forge-dir", fo.name]
+            stages.append(("exhibits", [exhibits_chk]))
         schema = shutil.which("check-jsonschema", path=ENV.get("PATH"))
         if schema:
             stages.append(("formalization.yaml", [[schema, "--schemafile", "scripts/formalization.schema.json", f"{pp.name}/formalization.yaml"]]))

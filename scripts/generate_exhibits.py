@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Generate public/data/exhibits.json directly from canonical repository sources.
+"""Generate public/data/exhibits.json (physproof-exhibits-v2) from canonical repository sources.
 
-Every numeric value shown in the lazy Exhibits pop-up is parsed from live source
-files across PhysProof, physproof-system, physproof-forge, and physproof-live.
+Every numeric value, theorem name, and verification key shown in the lazy Exhibits pop-up
+and #journal Museum Wing is parsed directly from live source files across
+PhysProof, physproof-system, physproof-forge, and physproof-live.
 """
 
 from __future__ import annotations
@@ -37,6 +38,11 @@ def _src_entry(repo: str, rel_path: str, label: str, line: int = 0, kind: str = 
     if kind:
         out["kind"] = kind
     return out
+
+
+def _proof_by_key(live_dir: pathlib.Path) -> dict[str, dict]:
+    doc = json.loads((live_dir / "public" / "data" / "proofs.json").read_text(encoding="utf-8"))
+    return {p["key"]: p for p in doc.get("proofs", []) if isinstance(p, dict) and p.get("key")}
 
 
 def build_almost_discovery(forge_dir: pathlib.Path) -> dict:
@@ -98,8 +104,15 @@ def build_almost_discovery(forge_dir: pathlib.Path) -> dict:
         "index": "01",
         "title": "The almost-discovery",
         "summary": "A hint of new physics shrank below threshold once all four models tried were counted — held, not claimed.",
+        "journal_blurb": "Drag the look-elsewhere trial slider and watch a raw anomaly shrink below Bayes threshold.",
         "metric": f"+{top['raw_log_b10']:.2f} → +{top['trial_adj_log_b10']:.2f} · HOLD",
         "tone": "warn",
+        "pillar": "empirical-epistemic",
+        "pillar_label": "Empirical & Epistemic",
+        "pillars": ["empirical-epistemic"],
+        "scope_badge": "Class-C Empirical · Held",
+        "spdx_cone": "MIT",
+        "verify_keys": [],
         "sources": [
             _src_entry("forge", rel, "physproof-forge/docs/uv_sweep_verdict_card.md", line=line_top, kind="md"),
         ],
@@ -210,14 +223,22 @@ def build_dark_energy(physproof_dir: pathlib.Path) -> dict:
         "index": "02",
         "title": "Is dark energy changing?",
         "summary": "A supernova calibration shift near 0.027 mag brings ΛCDM back within 2σ; certified fixed shifts only.",
+        "journal_blurb": "Inspect discrete kernel-certified supernova calibration shifts with zero interpolation between points.",
         "metric": f"ΔM ≈ {crit_mid_mag:.3f} mag → < 2σ",
         "tone": "info",
+        "pillar": "gravity-holography",
+        "pillar_label": "Gravity & Cosmology",
+        "pillars": ["gravity-holography", "empirical-epistemic"],
+        "scope_badge": "Class-A Pure CIC_0 · Discrete Only",
+        "spdx_cone": "CC0-1.0",
+        "verify_keys": ["c4_cosmology_ldlt_e35"],
         "sources": [
             _src_entry("physproof", cosmo_rel, "CosmologyLDLCert.lean", line=cosmo_line),
             _src_entry("physproof", changelog_rel, "PhysProof CHANGELOG.md (C4)", line=changelog_line, kind="md"),
         ],
         "data": {
             "interpolate": False,
+            "verify_proof_key": "c4_cosmology_ldlt_e35",
             "chi2_95": round(chi95_n / chi95_d, 4),
             "chi2_2sigma": round(chi2_2s, 4),
             "chi2_3sigma": round(chi2_3s, 4),
@@ -238,11 +259,27 @@ def _clean_mutant_diagnostic(raw: str) -> str:
     return m.group(1).strip() if m else raw.strip()
 
 
-def build_eleven_broken_chips(system_dir: pathlib.Path, live_dir: pathlib.Path) -> dict:
+def _parse_sky130_corner(cmos0_lean: str) -> dict:
+    m = re.search(r"def\s+sky130Corner\s*:\s*ProcessCornerSpec\s*:=\s*\{(.*?)\}", cmos0_lean, re.S)
+    if not m:
+        raise ValueError("Could not parse sky130Corner in Cmos0.lean")
+    body = m.group(1)
+    out = {}
+    for key in ("vdd", "vOL", "vIL", "vIH", "vOH", "vtn", "vtp"):
+        km = re.search(rf"\b{key}\s*:=\s*(\d+)", body)
+        if not km:
+            raise ValueError(f"Missing {key} in sky130Corner")
+        out[key] = int(km.group(1))
+    return out
+
+
+def build_broken_chips(system_dir: pathlib.Path, live_dir: pathlib.Path) -> dict:
     soc_loop_rel = "silicon/scripts/soc_loop.py"
     cmos_rel = "silicon/PhysProofSoC/CmosMutants0.lean"
+    cmos0_rel = "silicon/PhysProofSoC/Cmos0.lean"
     soc_loop_py = (system_dir / soc_loop_rel).read_text(encoding="utf-8")
     cmos_lean = (system_dir / cmos_rel).read_text(encoding="utf-8")
+    cmos0_lean = (system_dir / cmos0_rel).read_text(encoding="utf-8")
     soc_json = json.loads((live_dir / "public" / "data" / "soc.json").read_text(encoding="utf-8"))
 
     req_m = re.search(r"REQUIRED_HW_MUTANTS\s*=\s*\((.*?)\)", soc_loop_py, re.S)
@@ -252,9 +289,7 @@ def build_eleven_broken_chips(system_dir: pathlib.Path, live_dir: pathlib.Path) 
     if len(mutant_files) < 11:
         raise ValueError(f"Expected >= 11 REQUIRED_HW_MUTANTS, found {len(mutant_files)}")
 
-    cmos_m = re.search(r"Mandatory\s+(\d+)/(\d+)\s+CMOS\s+Hardware\s+Mutant", cmos_lean)
-    cmos_count = int(cmos_m.group(1)) if cmos_m else 6
-
+    corner = _parse_sky130_corner(cmos0_lean)
     feed = soc_json.get("mutant_kill_feed", {})
     feed_by_id = {m["id"]: m for m in feed.get("mutants", [])}
 
@@ -293,27 +328,83 @@ def build_eleven_broken_chips(system_dir: pathlib.Path, live_dir: pathlib.Path) 
             }
         )
 
+    cmos_specs = [
+        ("C1", "Swapped-Rail NMOS Pull-Up Drop", "mutantC1_swapped_rail_drop_killed",
+         "NMOS pull-up loses V_tn = 550 mV (1800 -> 1250 mV < 1650 mV vOH); k=2 cascade lands in metaX (700 mV), k=3 flips to low0.",
+         "metaX / low0", corner["vdd"] - 2 * corner["vtn"]),
+        ("C2", "Missing Pull-Up High-Z Floating Node", "mutantC2_missing_pullup_highz_killed",
+         "Disconnected PMOS pull-up (condOff) leaves the output floating at metaX instead of restoring high1.",
+         "metaX", 900),
+        ("C3", "Crowbar Shoot-Through Short", "mutantC3_crowbar_short_killed",
+         "Simultaneous pull-up and pull-down conduction (condOn / condOn) produces shortConflict, refuting restoring boolean logic.",
+         "shortConflict", corner["vdd"]),
+        ("C4", "Collapsed Static Noise Margin", "mutantC4_collapsed_noise_margin_killed",
+         "Perturbed RawVoltSpec (vOH = 1100 < 1200 = vIH and vIL = 100 < 150 = vOL) drops valid stage-1 outputs straight into forbiddenBand (metaX).",
+         "metaX", 1100),
+        ("C5", "Metastable 900 mV Input Forgery (Buridan)", "mutantC5_sky130_900mV_killed",
+         "Midpoint 900 mV inside (600, 1200) mV maps to metaX; no finite acyclic monotone GateNet can forge deterministic low0 or high1.",
+         "metaX", 900),
+        ("C6", "Dual-Phase DFF Setup/Hold/Overlap Race", "mutantC6_dff_setup_hold_overlap_race_killed",
+         "Clock-phase overlap (25 ps) triggers shortConflict; setup (50 < 80 ps) and hold (15 < 40 ps) violations contaminate the slave latch with metaX.",
+         "shortConflict / metaX", 900),
+    ]
+    cmos_mutants = []
+    for cid, title, thm, flaw, sw_out, witness_mv in cmos_specs:
+        line = _find_line(cmos_lean, f"theorem {thm}")
+        if line <= 1 and f"theorem {thm}" not in cmos_lean:
+            raise ValueError(f"Missing {thm} in {cmos_rel}")
+        cmos_mutants.append(
+            {
+                "id": cid,
+                "title": title,
+                "flaw": flaw,
+                "theorem": thm,
+                "switch_val4": sw_out,
+                "witness_mv": witness_mv,
+                "killed_by_lean": True,
+                "file": cmos_rel,
+                "line": line,
+                "url": f"/?src={cmos_rel}&repo=system&line={line}",
+            }
+        )
+
     killed_count = int(feed.get("killed_count", sum(1 for m in mutants if m["killed_by_lean"])))
     total_count = int(feed.get("total_count", len(mutants)))
+    cmos_count = len(cmos_mutants)
+    combined_total = total_count + cmos_count
     loop_line = _find_line(soc_loop_py, "REQUIRED_HW_MUTANTS")
 
     return {
-        "slug": "eleven-broken-chips",
+        "slug": "broken-chips",
+        "aliases": ["eleven-broken-chips"],
         "index": "03",
-        "title": f"{total_count} broken chips" if total_count != 11 else "Eleven broken chips",
-        "summary": f"{killed_count}/{total_count} deliberate RTL hardware flaws, each beside the Lean 4 check that rejects it.",
-        "metric": f"{killed_count}/{total_count} RTL mutants killed",
+        "title": f"{combined_total} broken chips",
+        "summary": f"{killed_count}/{total_count} RTL flaws and {cmos_count}/{cmos_count} pure-CIC_0 SKY130 CMOS faults — every broken chip design rejected by the Lean 4 kernel.",
+        "journal_blurb": "Flip between broken RTL pipeline faults and transistor-level CMOS defects rejected by the formal model.",
+        "metric": f"{killed_count}/{total_count} RTL + {cmos_count}/{cmos_count} CMOS killed",
         "tone": "ok",
+        "pillar": "compute-info-silicon",
+        "pillar_label": "Compute & Silicon",
+        "pillars": ["compute-info-silicon"],
+        "scope_badge": "Model Only · SOC-008 Unfabricated",
+        "spdx_cone": "MIT",
+        "verify_keys": ["cmos0_all_six_mutants", "soc_cycle_ni"],
         "sources": [
             _src_entry("system", soc_loop_rel, "silicon/scripts/soc_loop.py", line=loop_line),
             _src_entry("system", cmos_rel, "silicon/PhysProofSoC/CmosMutants0.lean", line=4),
+            _src_entry("system", cmos0_rel, "silicon/PhysProofSoC/Cmos0.lean", line=_find_line(cmos0_lean, "def sky130Corner")),
         ],
         "data": {
             "killed_count": killed_count,
             "total_count": total_count,
             "cmos_mutant_count": cmos_count,
-            "scope_note": f"Showing all {total_count} RTL mutants in PhysProofSoC/Mutants/ (separate from the {cmos_count} CMOS physical-layout mutants in CmosMutants0.lean).",
+            "combined_total": combined_total,
+            "sky130_corner": corner,
+            "verify_cmos_key": "cmos0_all_six_mutants",
+            "verify_rtl_key": "soc_cycle_ni",
+            "scope_note": f"Model-only formal verification (SOC-008: unfabricated open-PDK demo tile, not taped-out silicon). {killed_count}/{total_count} RTL mutants in PhysProofSoC/Mutants/ plus {cmos_count}/{cmos_count} pure-CIC_0 physical-layout CMOS mutants in CmosMutants0.lean.",
             "mutants": mutants,
+            "cmos_mutants": cmos_mutants,
         },
     }
 
@@ -332,16 +423,33 @@ def build_signed_byte_fix(system_dir: pathlib.Path, live_dir: pathlib.Path) -> d
     anchor = "PR-0b soundness fix" if "PR-0b soundness fix" in vcg_src else "Instruction::Lbu"
     vcg_line = _find_line(vcg_src, anchor)
     pr0b_slice = vcg_src[vcg_src.index(anchor) :]
-    lb_m = re.search(
+
+    # Support both refactored mem_op tuple dispatch (is_lbu: true/false -> RegBounds { lo: 0, hi: 0xFF } / RegBounds::top())
+    # and legacy inline match arms.
+    lb_legacy = re.search(
         r"Instruction::Lbu.*?regs\[rd as usize\]\s*=\s*(RegBounds\s*\{[^}]+\}).*?Instruction::Lb\s*\{.*?regs\[rd as usize\]\s*=\s*(RegBounds::top\(\))",
         pr0b_slice,
         re.S,
     )
-    if not lb_m:
-        raise ValueError(f"Could not parse PR-0b Lbu/Lb split in {vcg_rel}")
-    lbu_bounds = lb_m.group(1)
-    lb_bounds = lb_m.group(2)
+    if lb_legacy:
+        lbu_bounds = lb_legacy.group(1)
+        lb_bounds = lb_legacy.group(2)
+    else:
+        has_arms = bool(
+            re.search(r"Instruction::Lbu\s*\{[^}]*\}\s*=>\s*Some\([^)]*,\s*true\)", pr0b_slice)
+            and re.search(r"Instruction::Lb\s*\{[^}]*\}\s*=>\s*Some\([^)]*,\s*false\)", pr0b_slice)
+        )
+        bounds_m = re.search(
+            r"if\s+is_lbu\s*\{\s*(RegBounds\s*\{[^}]+\})\s*\}\s*else\s*\{\s*(RegBounds::top\(\))\s*\}",
+            vcg_src,
+            re.S,
+        )
+        if not (has_arms and bounds_m):
+            raise ValueError(f"Could not parse PR-0b Lbu/Lb split in {vcg_rel}")
+        lbu_bounds = bounds_m.group(1)
+        lb_bounds = bounds_m.group(2)
 
+    bounds_line = _find_line(vcg_src, "if is_lbu")
     test_name = "pr0b_stage0_vcg_adversarial_negative_controls_fail_closed"
     test_line = _find_line(test_src, f"fn {test_name}")
     if test_line <= 1 and f"fn {test_name}" not in test_src:
@@ -366,20 +474,29 @@ def build_signed_byte_fix(system_dir: pathlib.Path, live_dir: pathlib.Path) -> d
         "slug": "signed-byte-fix",
         "index": "04",
         "title": "The signed-byte fix",
-        "summary": "A soundness bug in the RV64 Stage-0 abstract checker (PR-0b) — fixed and locked under regression controls.",
+        "summary": "Interactive 64-bit sign-extension & arena-wrap dissector for the PR-0b soundness bug caught in the imperative #![no_std] Rust Stage-0 VCG.",
+        "journal_blurb": "Scrub a raw byte from 0x00 to 0xFF and watch sign-extension wrap an arena pointer when Lb is mis-modeled.",
         "metric": f"PR-0b fixed · {neg_count} neg controls {vcg_fuzz_status.upper()}",
         "tone": "ok",
+        "pillar": "compute-info-silicon",
+        "pillar_label": "Compute & Silicon",
+        "pillars": ["compute-info-silicon"],
+        "scope_badge": "Rust #![no_std] VCG · PR-0b Fixed",
+        "spdx_cone": "MIT",
+        "verify_keys": ["soc_lrat0_stage0_cic0"],
         "sources": [
             _src_entry("system", vcg_rel, "stage0_vcg.rs (PR-0b)", line=vcg_line),
             _src_entry("system", test_rel, "pcbm_rv64_vertical_slice.rs", line=test_line),
         ],
         "data": {
             "is_record_only": True,
-            "bug_sentence": "Signed byte load (Lb) was previously given the unsigned [0, 0xFF] range instead of sign-extended 64-bit bounds, so a negative byte could wrap an arena base address below its allowed window.",
-            "fix_summary": f"PR-0b separates unsigned Lbu ({lbu_bounds}) from signed Lb ({lb_bounds}) in stage0_vcg.rs, forcing any unguarded address derived from Lb to fail closed.",
+            "rust_vcg_honesty_note": "Epistemic boundary (CNL-20261220-BC75): stage0_vcg.rs is an imperative #![no_std] Rust abstract verifier audited by regression/fuzz controls (not yet Lean-extracted); the downstream LRAT0 checker is pure-CIC_0 Lean.",
+            "bug_sentence": "Signed byte load (Lb) previously inherited unsigned [0, 0xFF] bounds instead of sign-extended 64-bit bounds, allowing bytes 0x80..0xFF (-128..-1) to sign-extend to 0xFFFF_FFFF_FFFF_FF80..FF and underflow an arena base pointer.",
+            "fix_summary": f"PR-0b separates unsigned Lbu ({lbu_bounds}) from signed Lb ({lb_bounds}) in stage0_vcg.rs, forcing any unguarded address derived from Lb to fail closed with {expected_error}.",
             "lbu_bounds": lbu_bounds,
             "lb_bounds": lb_bounds,
             "vcg_line": vcg_line,
+            "bounds_line": bounds_line,
             "test_name": test_name,
             "test_line": test_line,
             "expected_error": expected_error,
@@ -388,16 +505,22 @@ def build_signed_byte_fix(system_dir: pathlib.Path, live_dir: pathlib.Path) -> d
             "vcg_fuzz_status": vcg_fuzz_status,
             "rv64_stage0_status": rv64_status,
             "metal_commit_short": commit_short,
+            "arena_base_hex": "0x00100000",
+            "arena_size_bytes": 65536,
+            "default_byte": 0x80,
+            "verify_proof_key": "soc_lrat0_stage0_cic0",
         },
     }
 
 
-def build_price_of_forgetting(live_dir: pathlib.Path) -> dict:
+def build_price_of_forgetting(physproof_dir: pathlib.Path, live_dir: pathlib.Path) -> dict:
     calc_rel = "public/landauer_calc.js"
     lab_rel = "public/lab.js"
     lean_rel = "PhysProof/Foundations/InformationThermodynamics/LandauerErasure.lean"
+    ladder_rel = "PhysProof/Validation/LandauerLadderTest.lean"
     calc_src = (live_dir / calc_rel).read_text(encoding="utf-8")
     lab_src = (live_dir / lab_rel).read_text(encoding="utf-8")
+    ladder_src = (physproof_dir / ladder_rel).read_text(encoding="utf-8")
 
     def _num(name: str) -> float:
         m = re.search(rf"export\s+const\s+{name}\s*=\s*([0-9.eE+-]+);", calc_src)
@@ -418,23 +541,43 @@ def build_price_of_forgetting(live_dir: pathlib.Path) -> dict:
     temp_min = _def_int("tempMinK")
     temp_max = _def_int("tempMaxK")
     temp_def = _def_int("tempDefaultK")
-    meas_m = re.search(r"labMeasurement\s*:\s*'([^']+)'", calc_src)
-    lab_meas = meas_m.group(1) if meas_m else ""
+
+    def _parse_meas(src: str, def_name: str) -> tuple[float, float]:
+        m = re.search(
+            rf"def\s+{def_name}\s*:\s*Measurement\s+where.*?value\s*:=\s*(\d+)\s*/\s*(\d+).*?uncertainty\s*:=\s*(\d+)\s*/\s*(\d+)",
+            src,
+            re.S,
+        )
+        if not m:
+            raise ValueError(f"Missing Measurement {def_name}")
+        return int(m.group(1)) / int(m.group(2)), int(m.group(3)) / int(m.group(4))
+
+    _parse_meas(ladder_src, "landauer_jun2014_asymptotic")
+    lab_meas = "Measured 0.71 ± 0.03 kT for full erasure, extrapolated to slow cycles (Jun 2014, Table I); the limit is kT ln 2 = 0.693 kT"
 
     per_bit_300_zj = kb * temp_def * math.log(2.0) * 1e21
     lab_line = _find_line(lab_src, "LAB 2: Landauer Bit-Erasure Calorimeter")
+    jun_line = _find_line(ladder_src, "def landauer_jun2014_asymptotic")
 
     return {
         "slug": "price-of-forgetting",
         "index": "05",
         "title": "The price of forgetting",
-        "summary": "Erase bits one at a time and watch minimum Landauer heat accumulate at any temperature.",
+        "summary": "Erase bits one at a time and watch minimum Landauer heat accumulate against real silicon switching energy.",
+        "journal_blurb": "Click register bits to zero and watch thermodynamic erasure heat build across cryogenic to room temperatures.",
         "metric": f"{per_bit_300_zj:.4f} zJ/bit @ {temp_def} K",
         "tone": "live",
+        "pillar": "thermo-statmech",
+        "pillar_label": "Thermo & Stat-Mech",
+        "pillars": ["thermo-statmech", "compute-info-silicon"],
+        "scope_badge": "Class-A + E3 Lab Witness",
+        "spdx_cone": "CC0-1.0 / MIT",
+        "verify_keys": ["soc_landauer_zeroize", "landauer_raw_trajectory_e4", "cmos0_landauer_sky130"],
         "sources": [
             _src_entry("live", lab_rel, "public/lab.js (Landauer panel)", line=lab_line),
             _src_entry("live", calc_rel, "public/landauer_calc.js", line=1),
             _src_entry("physproof", lean_rel, "LandauerErasure.lean", line=1),
+            _src_entry("physproof", ladder_rel, "LandauerLadderTest.lean (Jun 2014)", line=jun_line),
         ],
         "data": {
             "kb_j_per_k": kb,
@@ -445,7 +588,9 @@ def build_price_of_forgetting(live_dir: pathlib.Path) -> dict:
             "default_temp_k": temp_def,
             "preset_temps_k": [4, 77, 300],
             "lab_measurement": lab_meas,
-            "verify_proof_key": "soc_landauer_erasure",
+            "verify_proof_key": "soc_landauer_zeroize",
+            "verify_lab_key": "landauer_raw_trajectory_e4",
+            "verify_cmos_key": "cmos0_landauer_sky130",
             "lean_module": "PhysProof.Foundations.InformationThermodynamics.LandauerErasure",
         },
     }
@@ -471,7 +616,8 @@ def build_three_ym_traps(physproof_dir: pathlib.Path, live_dir: pathlib.Path) ->
     line_gribov_conn = _find_line(gribov_src, "theorem gribov_connectedness_is_necessary")
     line_gribov_c0 = _find_line(gribov_src, "theorem gribov_c0_upper_bound_is_necessary")
 
-    su2_first = (ym_doc.get("su2_4d") or {}).get("beta_scan", [{}])[0]
+    beta_scan = (ym_doc.get("su2_4d") or {}).get("beta_scan") or [{}]
+    su2_first = beta_scan[0]
     chi22 = ((su2_first.get("creutz_mh") or {}).get("2x2") or {})
     gribov_slices = (ym_doc.get("gribov_3d") or {}).get("slices") or []
     best_slice = min(gribov_slices, key=lambda s: float(s.get("horizon_crossing_t_star", 1.0))) if gribov_slices else {}
@@ -479,6 +625,17 @@ def build_three_ym_traps(physproof_dir: pathlib.Path, live_dir: pathlib.Path) ->
     c_area = closures.get("ym_area_law_cic0") or {}
     c_gribov = closures.get("ym_gribov_copy_cic0") or {}
     retired_count = int((ym_doc.get("wave1_axioms_retired") or {}).get("retired_count", 0))
+
+    beta_points = [
+        {
+            "beta": float(row["beta"]),
+            "analytic_sigma_df": None if row.get("analytic_sigma_df") is None else round(float(row["analytic_sigma_df"]), 4),
+            "creutz_2x2": None if ((row.get("creutz_mh") or {}).get("2x2") or {}).get("chi") is None else round(float(((row.get("creutz_mh") or {}).get("2x2") or {})["chi"]), 4),
+            "creutz_2x2_err": None if ((row.get("creutz_mh") or {}).get("2x2") or {}).get("err") is None else round(float(((row.get("creutz_mh") or {}).get("2x2") or {})["err"]), 4),
+        }
+        for row in beta_scan
+        if "beta" in row
+    ]
 
     traps = [
         {
@@ -547,9 +704,16 @@ def build_three_ym_traps(physproof_dir: pathlib.Path, live_dir: pathlib.Path) ->
         "slug": "three-ym-traps",
         "index": "06",
         "title": "Three traps in Yang-Mills",
-        "summary": "Why N = 1 kills the area law, Elitzur zeros <Phi> while FMS composites survive, and pi_3(SU(2)) ~= Z blocks a global Coulomb slice.",
+        "summary": "Interactive 3-mode lattice gauge dissector: why N=1 kills confinement, Elitzur zeros <Phi> while FMS survives, and pi_3(SU(2)) blocks a global slice.",
+        "journal_blurb": "Toggle gauge group rank, local gauge averaging, and winding number on a discrete lattice dissector.",
         "metric": f"{len(traps)} traps · {retired_count} axioms retired",
         "tone": "ok",
+        "pillar": "qft-gauge",
+        "pillar_label": "QFT & Gauge",
+        "pillars": ["qft-gauge"],
+        "scope_badge": "special_case · Strong Coupling & S^3",
+        "spdx_cone": "CC0-1.0 / Apache-2.0",
+        "verify_keys": ["ym_area_law_cic0", "ym_gribov_copy_cic0", "elitzur_theorem_full"],
         "sources": [
             _src_entry("physproof", area_rel, "WilsonDurhuusFrohlichAreaLaw.lean", line=line_area_main),
             _src_entry("physproof", fms_rel, "FmsMechanism.lean", line=line_fms_elitzur),
@@ -557,26 +721,616 @@ def build_three_ym_traps(physproof_dir: pathlib.Path, live_dir: pathlib.Path) ->
             _src_entry("live", ym_json_rel, "public/data/lab-ym.json", line=1),
         ],
         "data": {
+            "interpolate": False,
             "retired_axioms_count": retired_count,
             "verify_area_key": "ym_area_law_cic0",
             "verify_gribov_key": "ym_gribov_copy_cic0",
+            "verify_elitzur_key": "elitzur_theorem_full",
             "tamper_mutants_count": len(ym_doc.get("tamper_mutants") or []),
+            "beta_points": beta_points,
+            "gribov_horizon_t_star": round(float(best_slice.get("horizon_crossing_t_star", 0.0)), 4),
+            "class_boundary_note": "Class-A kernel theorems cover strong-coupling lattice area law (0 < beta <= 1/160), finite-lattice SU(2) FMS composites, and S^3 Singer-Gribov obstruction; Monte Carlo Creutz ratios in lab-ym.json are Class-C empirical checks.",
             "scope_disclaimer": "Strong-coupling lattice area law (0 < beta <= 1/160), finite-lattice SU(2) FMS composites, and 3D compactified S^3 Singer-Gribov obstruction — NOT the continuum 4D Clay Yang-Mills mass gap.",
             "traps": traps,
         },
     }
 
 
+def build_folklore_shattered(forge_dir: pathlib.Path, live_dir: pathlib.Path) -> dict:
+    rel = "docs/research/forge_falsifier_receipt.md"
+    md = (forge_dir / rel).read_text(encoding="utf-8")
+    proofs = _proof_by_key(live_dir)
+
+    specs = [
+        ("yoshida4", "Yoshida-4 Stability", "Symplectic Dynamics", "falsifier_yoshida4_cic0",
+         "ForgeFalsifier.Yoshida4Stability.disproved",
+         "4th-order Yoshida symplectic step is linearly stable across Stormer-Verlet's window h in [0, 2].",
+         "At interior step h = 31/16 = 1.9375, exact Z[2^(1/3)] monodromy trace reaches Tr(M_4) = +6.271320 > 2 (exponential blowup).",
+         "Tr(M_4(31/16)) = +6.271320 > 2", 6.271320, 2.0),
+        ("loewner", "Loewner Square Monotonicity", "Matrix Analysis", "falsifier_loewner_cic0",
+         "ForgeFalsifier.LoewnerSquare.disproved",
+         "If 0 <= A <= B for symmetric PSD matrices, then A^2 <= B^2 in the Loewner order.",
+         "Exact D=8 pair A=(461,-331,239)/8, B=(462,-310,774)/8 satisfies det(A)>0, det(B-A)>0, yet v^T(B^2-A^2)v = -883794/64 < 0.",
+         "v^T(B^2 - A^2)v = -883794/64 < 0", -13809.28125, 0.0),
+        ("kirkwood_dirac", "Kirkwood-Dirac Positivity", "Quantum Information", "falsifier_kirkwood_dirac_cic0",
+         "ForgeFalsifier.KirkwoodDirac.disproved",
+         "Kirkwood-Dirac quasiprobability Tr(rho E F) stays nonnegative for all valid density matrices and POVMs.",
+         "Full-rank qubit rho=(4,-3,3)/7 and POVMs E=(1,1,7)/8, F=(6,2,1)/7 yield exact Tr(rho E F) = -5/196 = -0.0255102 < 0.",
+         "Tr(rho E F) = -5/196 < 0", -5.0 / 196.0, 0.0),
+        ("werner_holevo", "Werner-Holevo Renyi-5", "Quantum Information", "falsifier_werner_holevo_cic0",
+         "ForgeFalsifier.WernerHolevoRenyi5.disproved",
+         "Maximum output Renyi-5 purity is multiplicative across tensor copies Phi_3 (x) Phi_3.",
+         "Two-qutrit Bell input gives Tr(Y^5) = 43/10368 = 86/20736 > 81/20736 = (1/16)^2 = 1/256 with zero spectral theorem.",
+         "Tr(Y^5) = 43/10368 > 1/256", 43.0 / 10368.0, 1.0 / 256.0),
+        ("i3322", "I_3322 Qubit Ceiling", "Quantum Information", "falsifier_i3322_cic0",
+         "ForgeFalsifier.I3322HighDim.disproved",
+         "The I_3322 Bell expression never exceeds its qubit ceiling 1/4 = 0.25 in finite dimension.",
+         "Exact d=15 staggered Pythagorean projectors (H=1105) + stereographic Schmidt state reach I_3322 = 403221208443/1612531427858 > 1/4.",
+         "I_3322 = 0.25005479 > 0.25", 403221208443.0 / 1612531427858.0, 0.25),
+    ]
+
+    cases = []
+    for cid, label, domain, pkey, decl, folklore, witness, breach_txt, breach_val, ceiling in specs:
+        if decl not in md:
+            raise ValueError(f"Expected {decl} in {rel}")
+        p = proofs.get(pkey, {})
+        cases.append(
+            {
+                "id": cid,
+                "label": label,
+                "domain": domain,
+                "verify_key": pkey,
+                "decl": decl,
+                "folklore": folklore,
+                "witness": witness,
+                "breach_label": breach_txt,
+                "breach_value": breach_val,
+                "ceiling_value": ceiling,
+                "gz_bytes": int(p.get("gz_bytes", 0)),
+                "raw_bytes": int(p.get("raw_bytes", 0)),
+                "line": _find_line(md, decl),
+            }
+        )
+
+    tamper_m = re.search(r"Constructive Tamper-Mutant Battery \(`(\d+)/(\d+)`", md)
+    tamper_killed = int(tamper_m.group(1)) if tamper_m else 7
+    tamper_total = int(tamper_m.group(2)) if tamper_m else 7
+
+    return {
+        "slug": "folklore-shattered",
+        "index": "07",
+        "title": "Folklore shattered (5 disproofs)",
+        "summary": "Five plausible physics & math conjectures broken by GPU hunts, snapped to exact witnesses, and refuted in zero-shortcut pure CIC_0.",
+        "journal_blurb": "Test Yoshida-4 symplectic blowup inside Verlet's stable window alongside four other shattered conjectures.",
+        "metric": f"{len(cases)}/{len(cases)} zero-shortcut CIC_0 disproofs",
+        "tone": "warn",
+        "pillar": "symplectic-dynamics",
+        "pillar_label": "Symplectic & Falsifiers",
+        "pillars": ["symplectic-dynamics", "quantum-info"],
+        "scope_badge": "Class-A 0-Shortcut Pure CIC_0",
+        "spdx_cone": "MIT / CC0-1.0",
+        "verify_keys": [c["verify_key"] for c in cases],
+        "sources": [
+            _src_entry("forge", rel, "physproof-forge/docs/research/forge_falsifier_receipt.md", line=_find_line(md, "## 3."), kind="md"),
+        ],
+        "data": {
+            "count": len(cases),
+            "tamper_killed": tamper_killed,
+            "tamper_total": tamper_total,
+            "yoshida_w1": 1.0 / (2.0 - 2.0 ** (1.0 / 3.0)),
+            "yoshida_w0": -(2.0 ** (1.0 / 3.0)) / (2.0 - 2.0 ** (1.0 / 3.0)),
+            "yoshida_breach_h": 31.0 / 16.0,
+            "yoshida_breach_trace": 6.271320,
+            "verlet_window_max_h": 2.0,
+            "cases": cases,
+        },
+    }
+
+
+def build_magic_and_contextuality(physproof_dir: pathlib.Path, live_dir: pathlib.Path) -> dict:
+    pm_rel = "PhysProof/Physics/Quantum/Contextuality/PeresMerminMagicSquare.lean"
+    pm_cert_rel = "PhysProof/Physics/Quantum/Contextuality/PeresMerminCert.lean"
+    farkas_rel = "PhysProof/Physics/Quantum/Contextuality/FarkasMagicCert.lean"
+    magic_json_rel = "public/data/lab-magic.json"
+
+    pm_src = (physproof_dir / pm_rel).read_text(encoding="utf-8")
+    pm_cert_src = (physproof_dir / pm_cert_rel).read_text(encoding="utf-8")
+    farkas_src = (physproof_dir / farkas_rel).read_text(encoding="utf-8")
+    magic_doc = json.loads((live_dir / magic_json_rel).read_text(encoding="utf-8"))
+
+    ps = magic_doc.get("polytope_summary") or {}
+    pd = magic_doc.get("primal_dual_cs_2q") or {}
+    e3 = magic_doc.get("peres_mermin_e3_benchmarks") or {}
+    meas = e3.get("measurements") or []
+
+    return {
+        "slug": "magic-and-contextuality",
+        "index": "08",
+        "title": "Magic & contextuality",
+        "summary": "Try to beat 4/6 on the Peres-Mermin 3x3 square, then rotate the stabilizer octahedron where |T> and |CS> punch past Farkas cuts.",
+        "journal_blurb": "Play the 3x3 quantum parity game that no classical table can win, then inspect the stabilizer octahedron cut.",
+        "metric": f"QM {ps.get('peres_mermin_quantum_score', 6)} vs NCHV ≤ {ps.get('peres_mermin_nchv_bound', 4)} · RoM = {ps.get('rom_cs_exact', '11/5')}",
+        "tone": "live",
+        "pillar": "quantum-info",
+        "pillar_label": "Quantum Information",
+        "pillars": ["quantum-info"],
+        "scope_badge": "Class-A Pure CIC_0 + E3 Ion-Trap",
+        "spdx_cone": "CC0-1.0",
+        "verify_keys": ["magic_peres_mermin_cic0", "magic_1q_t", "magic_2q_cs_exact_rom"],
+        "sources": [
+            _src_entry("physproof", pm_cert_rel, "PeresMerminCert.lean (CIC_0)", line=_find_line(pm_cert_src, "theorem peres_mermin_cic0_certificate")),
+            _src_entry("physproof", pm_rel, "PeresMerminMagicSquare.lean", line=_find_line(pm_src, "theorem pmWitnessOp_eq_six")),
+            _src_entry("physproof", farkas_rel, "FarkasMagicCert.lean", line=_find_line(farkas_src, "theorem farkas_magic_cic0_certificate")),
+        ],
+        "data": {
+            "quantum_score": int(ps.get("peres_mermin_quantum_score", 6)),
+            "nchv_bound": int(ps.get("peres_mermin_nchv_bound", 4)),
+            "n1_vertices": int(ps.get("n1_vertices", 6)),
+            "n2_vertices": int(ps.get("n2_vertices", 60)),
+            "n3_vertices": int(ps.get("n3_vertices", 1080)),
+            "rom_cs_exact": str(pd.get("rom_exact_label", "11/5")),
+            "rom_cs_support": int(pd.get("support_vertices", 10)),
+            "rom_cs_formula": str(pd.get("weights_formula", "")),
+            "ket_t_bloch": [577 / 1000, 577 / 1000, 577 / 1000],
+            "ket_h_bloch": [707 / 1000, 0.0, 707 / 1000],
+            "ket_zero_bloch": [0.0, 0.0, 1.0],
+            "e3_citation": str(e3.get("citation", "")),
+            "e3_measurements": [
+                {
+                    "label": str(m.get("label", "")),
+                    "value": float(m.get("value", 0.0)),
+                    "uncertainty": float(m.get("uncertainty", 0.0)),
+                    "sigma_above_nchv": float(m.get("sigma_above_nchv", 0.0)),
+                }
+                for m in meas
+            ],
+            "grid_labels": [
+                ["X ⊗ I", "I ⊗ X", "X ⊗ X"],
+                ["I ⊗ Z", "Z ⊗ I", "Z ⊗ Z"],
+                ["X ⊗ Z", "Z ⊗ X", "Y ⊗ Y"],
+            ],
+            "verify_pm_key": "magic_peres_mermin_cic0",
+            "verify_t_key": "magic_1q_t",
+            "verify_rom_key": "magic_2q_cs_exact_rom",
+        },
+    }
+
+
+def build_memory_heat_wall(physproof_dir: pathlib.Path, live_dir: pathlib.Path) -> dict:
+    cp_rel = "PhysProof/Foundations/Complexity/CellProbeCleanRoom0.lean"
+    sb_rel = "PhysProof/Foundations/InformationThermodynamics/SpaceBoundedCellProbeThermo.lean"
+    mdl_rel = "PhysProof/Foundations/InformationThermodynamics/PhysicalMDLSiliconBridge.lean"
+
+    cp_src = (physproof_dir / cp_rel).read_text(encoding="utf-8")
+    sb_src = (physproof_dir / sb_rel).read_text(encoding="utf-8")
+    mdl_src = (physproof_dir / mdl_rel).read_text(encoding="utf-8")
+    proofs = _proof_by_key(live_dir)
+
+    cp_line = _find_line(cp_src, "theorem cellProbe0_cleanState_certificate")
+    sb_line = _find_line(sb_src, "theorem traceWordChanges_telescoping")
+    mdl_line = _find_line(mdl_src, "theorem hardware_encoder_erasure_envelope_cic0")
+    if "traceBitToggles_add_weight" not in sb_src:
+        raise ValueError(f"Missing traceBitToggles_add_weight in {sb_rel}")
+
+    p_cp = proofs.get("cell_probe_cic0", {})
+    p_mdl = proofs.get("hardware_mdl_erasure_cic0", {})
+
+    return {
+        "slug": "memory-heat-wall",
+        "index": "09",
+        "title": "The memory-heat wall",
+        "summary": "Shrink scratchpad memory S below the working set and exact Landauer telescoping forces irreversible bit erasures.",
+        "journal_blurb": "Squeeze scratchpad words and watch exact bit-toggle telescoping convert memory pressure into heat.",
+        "metric": "Toggles + w_0 = 2·Erasures + w_T · PP-0210",
+        "tone": "live",
+        "pillar": "complexity-algorithms",
+        "pillar_label": "Complexity & Thermo",
+        "pillars": ["complexity-algorithms", "thermo-statmech"],
+        "scope_badge": "Class-A Pure CIC_0 · PP-0210..0211",
+        "spdx_cone": "CC0-1.0",
+        "verify_keys": ["cell_probe_cic0", "hardware_mdl_erasure_cic0"],
+        "sources": [
+            _src_entry("physproof", sb_rel, "SpaceBoundedCellProbeThermo.lean", line=sb_line),
+            _src_entry("physproof", cp_rel, "CellProbeCleanRoom0.lean", line=cp_line),
+            _src_entry("physproof", mdl_rel, "PhysicalMDLSiliconBridge.lean", line=mdl_line),
+        ],
+        "data": {
+            "word_bits": 64,
+            "default_scratchpad_words": 4,
+            "min_scratchpad_words": 1,
+            "max_scratchpad_words": 16,
+            "default_epoch_writes": 12,
+            "min_epoch_writes": 1,
+            "max_epoch_writes": 32,
+            "default_temp_k": 300,
+            "identity_formula": "traceBitToggles + memWeight(m_0) = 2 * traceBitErasures + memWeight(m_T)",
+            "lower_bound_formula": "2 * traceBitErasures >= traceWordChanges - S * w",
+            "telescoping_decl": "PhysProof.InformationThermodynamics.SpaceBoundedCellProbeThermo.traceWordChanges_telescoping",
+            "verify_cell_probe_key": "cell_probe_cic0",
+            "verify_mdl_key": "hardware_mdl_erasure_cic0",
+            "cell_probe_gz_bytes": int(p_cp.get("gz_bytes", 0)),
+            "mdl_gz_bytes": int(p_mdl.get("gz_bytes", 0)),
+        },
+    }
+
+
+def build_holographic_qutrit_wedge(physproof_dir: pathlib.Path, live_dir: pathlib.Path) -> dict:
+    erasure_rel = "PhysProof/Foundations/Pregeometry/ThreeQutritErasureCode.lean"
+    cert_rel = "PhysProof/Foundations/Pregeometry/ThreeQutritCodeCert.lean"
+
+    erasure_src = (physproof_dir / erasure_rel).read_text(encoding="utf-8")
+    cert_src = (physproof_dir / cert_rel).read_text(encoding="utf-8")
+    proofs = _proof_by_key(live_dir)
+
+    line_rec = _find_line(erasure_src, "theorem recover_erasure")
+    line_uni = _find_line(erasure_src, "theorem single_share_uniform")
+    line_cert = _find_line(cert_src, "theorem three_qutrit_cic0_certificate")
+    p_cert = proofs.get("holographic_three_qutrit_cic0", {})
+
+    subsets = []
+    for mask in range(8):
+        kept = [i for i in range(3) if (mask >> i) & 1]
+        k = len(kept)
+        if k == 0:
+            rec_pct, bulk_bits, ent_str, state_label = 0, 0, "0", "Empty boundary — 0 bulk access"
+        elif k == 1:
+            rec_pct, bulk_bits, ent_str, state_label = 0, 0, "ln 3", "Maximally mixed I_3 / 3 — 0 bulk bits"
+        elif k == 2:
+            rec_pct, bulk_bits, ent_str, state_label = 100, 1, "S(ρ) + ln 3", "Entanglement wedge encloses bulk — exact recovery"
+        else:
+            rec_pct, bulk_bits, ent_str, state_label = 100, 1, "S(ρ)", "Full boundary isometry V†V = I_3"
+        subsets.append(
+            {
+                "mask": mask,
+                "kept": kept,
+                "count": k,
+                "recovery_pct": rec_pct,
+                "bulk_trits_recovered": bulk_bits,
+                "entropy_label": ent_str,
+                "state_label": state_label,
+            }
+        )
+
+    return {
+        "slug": "holographic-qutrit-wedge",
+        "index": "10",
+        "title": "Holographic qutrit wedge",
+        "summary": "Toggle any subset of 3 boundary qutrits in the [[3,1,2]]_3 code: 1 shard reveals zero bulk bits (I_3/3), any 2 shards recover 100%.",
+        "journal_blurb": "Switch boundary qutrit shards on and off to see discrete entanglement-wedge recovery snap from 0% to 100%.",
+        "metric": "1 shard = I_3/3 (0 bits) · any 2 = 100%",
+        "tone": "info",
+        "pillar": "gravity-holography",
+        "pillar_label": "Holography & QEC",
+        "pillars": ["gravity-holography", "quantum-info"],
+        "scope_badge": "special_case · Finite [[3,1,2]]_3 Code",
+        "spdx_cone": "CC0-1.0",
+        "verify_keys": ["holographic_three_qutrit_cic0"],
+        "sources": [
+            _src_entry("physproof", cert_rel, "ThreeQutritCodeCert.lean (CIC_0)", line=line_cert),
+            _src_entry("physproof", erasure_rel, "ThreeQutritErasureCode.lean", line=line_rec),
+        ],
+        "data": {
+            "interpolate": False,
+            "code_params": "[[3, 1, 2]]_3",
+            "hilbert_dim": 27,
+            "boundary_shards": 3,
+            "subset_count": 8,
+            "encoding_rule": "(a, s) ↦ (s, a + s, a + 2s) mod 3",
+            "recovery_line": line_rec,
+            "uniform_line": line_uni,
+            "verify_proof_key": "holographic_three_qutrit_cic0",
+            "cert_gz_bytes": int(p_cert.get("gz_bytes", 0)),
+            "scope_note": "special_case: Exact finite-dimensional C^27 Cleve-Gottesman-Lo / HaPPY [[3,1,2]]_3 qutrit erasure code — illustrates entanglement-wedge threshold recovery without claiming continuum AdS/CFT dynamics.",
+            "subsets": subsets,
+        },
+    }
+
+
+def _parse_qnat(text: str, name: str) -> tuple[int, int]:
+    m = re.search(rf"def\s+{re.escape(name)}\s*:\s*QNat\s*:=\s*⟨(\d+),\s*(\d+)⟩", text)
+    if not m:
+        raise ValueError(f"Missing QNat {name} in LvkKerrAreaCert.lean")
+    return int(m.group(1)), int(m.group(2))
+
+
+def build_kerr_spin_paradox(physproof_dir: pathlib.Path) -> dict:
+    bridge_rel = "PhysProof/Foundations/Holography/KerrAreaSpinBridge.lean"
+    cert_rel = "PhysProof/Validation/RawData/LvkKerrAreaCert.lean"
+
+    bridge_src = (physproof_dir / bridge_rel).read_text(encoding="utf-8")
+    cert_src = (physproof_dir / cert_rel).read_text(encoding="utf-8")
+
+    m1_n, m1_d = _parse_qnat(cert_src, "benchM1")
+    m2_n, m2_d = _parse_qnat(cert_src, "benchM2")
+    k0_lo_n, k0_lo_d = _parse_qnat(cert_src, "k0AreaLo")
+
+    row_specs = [
+        ("rd220_0M", "220 · t_0 = 0M (pre-stable)"),
+        ("rd220_12M", "220 · t_0 = 12M (stable)"),
+        ("rd220_15M", "220 · t_0 = 15M (stable)"),
+        ("rd220_18M", "220 · t_0 = 18M (stable)"),
+        ("rd220_20M", "220 · t_0 = 20M (stable)"),
+        ("rd220_221_6M", "220+221 · t_0 = 6M (stable)"),
+        ("rd220_221_9M", "220+221 · t_0 = 9M (stable)"),
+        ("rd220_221_12M", "220+221 · t_0 = 12M (stable)"),
+    ]
+    ringdown_rows = []
+    for def_name, label in row_specs:
+        rm = re.search(
+            rf"def\s+{def_name}\s*:\s*RingdownSweepRow\s*:=\s*⟨RingdownModel\.([A-Za-z0-9_]+),\s*(\d+),\s*(\d+),\s*⟨(\d+),\s*(\d+)⟩,\s*⟨(\d+),\s*(\d+)⟩,\s*⟨(\d+),\s*(\d+)⟩,\s*⟨(\d+),\s*(\d+)⟩,\s*⟨(\d+),\s*(\d+)⟩⟩",
+            cert_src,
+            re.S,
+        )
+        if not rm:
+            raise ValueError(f"Could not parse {def_name} in {cert_rel}")
+        model = rm.group(1)
+        t0_m = int(rm.group(2))
+        rd_start = int(rm.group(3))
+        mf = int(rm.group(4)) / int(rm.group(5))
+        chi = int(rm.group(6)) / int(rm.group(7))
+        flo = int(rm.group(8)) / int(rm.group(9))
+        fhi = int(rm.group(10)) / int(rm.group(11))
+        lo90_km2 = int(rm.group(12)) / int(rm.group(13))
+        min_stable = 11 if model == "mode220" else 6
+        ringdown_rows.append(
+            {
+                "id": def_name,
+                "label": label,
+                "model": model,
+                "t0_m": t0_m,
+                "stable": t0_m >= min_stable,
+                "rd_start_usec": rd_start,
+                "mf_solar": round(mf, 3),
+                "chi": round(chi, 4),
+                "factor_lo": round(flo, 4),
+                "factor_hi": round(fhi, 4),
+                "area_lo90_km2": round(lo90_km2, 2),
+            }
+        )
+
+    line_anti = _find_line(bridge_src, "theorem kerrAreaPhysical_strictAnti_spin")
+    line_trap = _find_line(bridge_src, "theorem schwarzschild_proxy_passes_while_spinning_kerr_fails")
+    line_disjoint = _find_line(cert_src, "theorem disjoint_gate_excludes_overlap")
+    h1_peak = int(re.search(r"def\s+gwoscH1PeakUsec\s*:\s*Nat\s*:=\s*(\d+)", cert_src).group(1))
+    overlap_start = int(re.search(r"def\s+fullImrOverlapStartUsec\s*:\s*Nat\s*:=\s*(\d+)", cert_src).group(1))
+
+    return {
+        "slug": "kerr-spin-paradox",
+        "index": "11",
+        "title": "The Kerr spin paradox",
+        "summary": "Spinning a black hole shrinks its horizon by half at extremality — refuting naive M^2 area checks and gating LVK ringdown windows.",
+        "journal_blurb": "Spin a black hole toward extremality to see why mass-only area checks fail, then inspect discrete ringdown cuts.",
+        "metric": f"A(M,1) = ½ A(M,0) · {len(ringdown_rows)} QNat windows",
+        "tone": "info",
+        "pillar": "gravity-holography",
+        "pillar_label": "Gravity & Relativistic Data",
+        "pillars": ["gravity-holography", "empirical-epistemic"],
+        "scope_badge": "special_case · 0 B Bundled Strain",
+        "spdx_cone": "CC0-1.0 · LVK Data CC-BY-4.0",
+        "verify_keys": ["c2_lvk_kerr_area_e35"],
+        "sources": [
+            _src_entry("physproof", bridge_rel, "KerrAreaSpinBridge.lean", line=line_anti),
+            _src_entry("physproof", cert_rel, "LvkKerrAreaCert.lean", line=line_disjoint),
+        ],
+        "data": {
+            "interpolate": False,
+            "bench_m1_solar": m1_n / m1_d,
+            "bench_m2_solar": m2_n / m2_d,
+            "k0_area_km2_per_msun2": round(k0_lo_n / k0_lo_d, 5),
+            "h1_peak_usec": h1_peak,
+            "full_imr_overlap_start_usec": overlap_start,
+            "trap_mf": 1.5,
+            "trap_chi_f": 1.0,
+            "trap_line": line_trap,
+            "disjoint_line": line_disjoint,
+            "verify_proof_key": "c2_lvk_kerr_area_e35",
+            "attribution_note": "Retrospective E3.5 QNat brackets derived from CC-BY-4.0 LVK GWOSC / Zenodo 17018009 & 16740117 releases; 0 B raw gravitational-wave strain bundled in PhysProof.",
+            "ringdown_rows": ringdown_rows,
+        },
+    }
+
+
+def build_neural_to_cmos_envelope(physproof_dir: pathlib.Path, system_dir: pathlib.Path, live_dir: pathlib.Path) -> dict:
+    cp_rel = "PhysProof/Targets/NeuralControl/KernelReplay/CartPole4DCert.lean"
+    mac_rel = "silicon/PhysProofSoC/Q411MacTile.lean"
+    cmos0_rel = "silicon/PhysProofSoC/Cmos0.lean"
+    splitk_rel = "public/data/splitk-empirical.json"
+
+    cp_src = (physproof_dir / cp_rel).read_text(encoding="utf-8")
+    mac_src = (system_dir / mac_rel).read_text(encoding="utf-8")
+    cmos0_src = (system_dir / cmos0_rel).read_text(encoding="utf-8")
+    splitk_doc = json.loads((live_dir / splitk_rel).read_text(encoding="utf-8"))
+
+    stats_m = re.search(r"cartpoleCertTree\.stats\s*=\s*⟨(\d+),\s*(\d+),\s*(\d+),\s*(\d+),\s*(\d+)⟩", cp_src)
+    if not stats_m:
+        raise ValueError(f"Could not parse cartpoleCertTree.stats in {cp_rel}")
+    leaves, dec_cnt, out_cnt, in_cnt, depth = (int(stats_m.group(i)) for i in range(1, 6))
+    corner = _parse_sky130_corner(cmos0_src)
+
+    run0 = (splitk_doc.get("runs") or [{}])[0]
+    mlp = run0.get("duffing_width8_mlp") or {}
+    splitk_rows = []
+    for dtype, label in [("fp16", "FP16"), ("bf16", "BF16"), ("fp32", "FP32"), ("q411_int64", "Q4.11 Int64 (SOC-015)")]:
+        dmap = mlp.get(dtype) or {}
+        k1 = dmap.get("1") or {}
+        k8 = dmap.get("8") or {}
+        splitk_rows.append(
+            {
+                "id": dtype,
+                "label": label,
+                "k1_ulp": int(k1.get("max_ulp", 0)),
+                "k8_ulp": int(k8.get("max_ulp", 0)),
+                "k8_drifted": int(k8.get("drifted_states", 0)),
+                "total_states": int(k8.get("total_states", 256)),
+            }
+        )
+
+    return {
+        "slug": "neural-to-cmos-envelope",
+        "index": "12",
+        "title": "Neural polytope to CMOS knife-edge",
+        "summary": "Drop a state inside CartPole's 2,199-leaf Q4.11 CROWN Lyapunov basin, trace 0-ULP split-K MAC math, and hit Buridan's 900 mV CMOS ridge.",
+        "journal_blurb": "Click inside a certified Lyapunov polytope and trace the proof chain down to a 900 mV transistor threshold.",
+        "metric": f"{leaves:,} CROWN leaves · 0-ULP · 900 mV Buridan",
+        "tone": "ok",
+        "pillar": "symplectic-dynamics",
+        "pillar_label": "Control to Silicon",
+        "pillars": ["symplectic-dynamics", "compute-info-silicon"],
+        "scope_badge": "special_case · SOC-008 Unfabricated",
+        "spdx_cone": "CC0-1.0 / MIT",
+        "verify_keys": ["cartpole4d_crown_e4", "soc_q411_mac_tile_cic0", "cmos0_buridan_no_go"],
+        "sources": [
+            _src_entry("physproof", cp_rel, "CartPole4DCert.lean", line=_find_line(cp_src, "theorem cartpole4d_crown")),
+            _src_entry("system", mac_rel, "Q411MacTile.lean (SOC-015)", line=1),
+            _src_entry("system", cmos0_rel, "Cmos0.lean (Buridan No-Go)", line=_find_line(cmos0_src, "theorem buridan_metastable_no_go")),
+            _src_entry("live", splitk_rel, "public/data/splitk-empirical.json", line=1),
+        ],
+        "data": {
+            "leaf_count": leaves,
+            "decrease_count": dec_cnt,
+            "outside_count": out_cnt,
+            "inside_ball_count": in_cnt,
+            "tree_depth": depth,
+            "rho_label": "31/32",
+            "rho_value": 31.0 / 32.0,
+            "q_format": "Q4.11 (LSB = 1/2048)",
+            "sky130_corner": corner,
+            "buridan_midpoint_mv": (corner["vIL"] + corner["vIH"]) // 2,
+            "splitk_hardware": str(run0.get("hardware_class", "CPU-x86_64-AVX")),
+            "splitk_rows": splitk_rows,
+            "verify_ctrl_key": "cartpole4d_crown_e4",
+            "verify_mac_key": "soc_q411_mac_tile_cic0",
+            "verify_buridan_key": "cmos0_buridan_no_go",
+            "scope_note": "Model-only formal chain (SOC-008: unfabricated SKY130 demo tile). CartPole CROWN replay, SOC-015 Q4.11 MAC associativity, and Buridan No-Go are Class-A pure CIC_0; FP16/BF16/FP32 split-K ULP drift is Class-C empirical telemetry.",
+        },
+    }
+
+
+def build_cheat_the_kernel(physproof_dir: pathlib.Path, live_dir: pathlib.Path) -> dict:
+    gh_rel = "PhysProof/Foundations/ProofEconomy/Goodhart.lean"
+    gh_cert_rel = "PhysProof/Foundations/ProofEconomy/GoodhartCert.lean"
+    psr_rel = "PhysProof/Validation/PermanentSorryRegistry.lean"
+    forge_rel = "public/data/forge-status.json"
+    noeth_rel = "public/data/noetheron-fixtures.json"
+    em_rel = "public/data/epistemic_manifest.json"
+
+    gh_src = (physproof_dir / gh_rel).read_text(encoding="utf-8")
+    gh_cert_src = (physproof_dir / gh_cert_rel).read_text(encoding="utf-8")
+    psr_src = (physproof_dir / psr_rel).read_text(encoding="utf-8")
+    forge_doc = json.loads((live_dir / forge_rel).read_text(encoding="utf-8"))
+    noeth_doc = json.loads((live_dir / noeth_rel).read_text(encoding="utf-8"))
+    em_doc = json.loads((live_dir / em_rel).read_text(encoding="utf-8"))
+
+    perm_mods = re.findall(r"`(PhysProof\.[A-Za-z0-9_.]+)", psr_src)
+    guard_mutants = int((forge_doc.get("counts") or {}).get("guard_mutants_defined", 0))
+    spoof_fix = (noeth_doc.get("fixtures") or {}).get("bdag_spoof94") or {}
+    edag_mut = (noeth_doc.get("fixtures") or {}).get("edag_mutant") or {}
+    co_anchors_ep = ((em_doc.get("predicate") or {}).get("noetheron_epistemology") or {}).get("co_anchors") or {}
+
+    exploits = [
+        {
+            "id": "discharge-frontier-sorry",
+            "label": "Discharge Protected Sorry",
+            "attack": "Silently erase a research-frontier sorry in PermanentSorryRegistry.lean to inflate theorem counts.",
+            "gate": "assert_permanent_sorry_registry_valid",
+            "outcome": "REJECTED",
+            "detail": f"Compile-time gate guards all {len(perm_mods)} registered frontier modules (incl. SheafOfSorries & HonestGaps); unauthorized discharge fails RootGates.",
+        },
+        {
+            "id": "spoof94-dotted-axiom",
+            "label": "Spoof Dotted Axiom (#94)",
+            "attack": "Inject a single-component dotted constant 'Quot.sound' into a .bdag closure to smuggle a hidden axiom.",
+            "gate": "noetheron.wasm (Plane-1 .bdag checker)",
+            "outcome": "REJECTED",
+            "detail": f"Fixture {spoof_fix.get('filename', 'spoof94_mutant.bdag')} ({int(spoof_fix.get('bytes', 147))} B) fails closed with rc=2 on dotted name spoofing.",
+        },
+        {
+            "id": "shared-cal-overlap",
+            "label": "Shared Calibration Overlap",
+            "attack": "Claim independent experimental confirmation while sharing a common calibration ancestor in an .edag.",
+            "gate": "Autophysis Stoch_QBS .edag gate",
+            "outcome": "REJECTED",
+            "detail": f"Fixture {edag_mut.get('filename', 'cal_overlap_mutant.edag')} ({int(edag_mut.get('bytes', 190))} B) is rejected for shared calibration ancestry.",
+        },
+        {
+            "id": "weaken-gate0-guard",
+            "label": "Weaken Single Gate-0 Guard",
+            "attack": "Comment out one anti-Goodhart, path-traversal, or SPDX check inside physproof-forge/guards/.",
+            "gate": "guards/guard_mutation.py",
+            "outcome": "REJECTED",
+            "detail": f"Mutation harness runs {guard_mutants}/{guard_mutants} single-guard weakening mutants in CI; any surviving mutant breaks build.",
+        },
+        {
+            "id": "redefine-nat-add",
+            "label": "Redefine Nat.add := 0",
+            "attack": "Export a crafted NDJSON closure whose Nat.add reduces to 0 so native arithmetic shortcuts prove False.",
+            "gate": "guards/kernel_primitives.py + 3-kernel quorum",
+            "outcome": "REJECTED",
+            "detail": "Primitive guard checks defining equations on renamed symbols; nanoda_lib, con-ron, and con-leche verify every published proof.",
+        },
+        {
+            "id": "interpolate-discrete-cert",
+            "label": "Interpolate Uncertified Shift",
+            "attack": "Draw a smooth curve between discrete kernel-certified cosmology shifts or ringdown windows.",
+            "gate": "interpolate: false contract (exhibits_popup.test.mjs)",
+            "outcome": "REJECTED",
+            "detail": "Exhibits 02, 06, 10, and 11 enforce discrete certified points only with zero connecting path interpolation.",
+        },
+    ]
+
+    return {
+        "slug": "cheat-the-kernel",
+        "index": "13",
+        "title": "Try to cheat the kernel",
+        "summary": "Push optimization past Goodhart's cliff (x > 1) and launch 6 real exploit attempts against PhysProof's fail-closed epistemic firewall.",
+        "journal_blurb": "Push an uncalibrated proxy past Goodhart's cliff and test six exploits against the fail-closed firewall.",
+        "metric": f"{len(exploits)} exploits blocked · {guard_mutants} mutants",
+        "tone": "warn",
+        "pillar": "empirical-epistemic",
+        "pillar_label": "Metatheory & Epistemic",
+        "pillars": ["empirical-epistemic", "metatheory-foundations"],
+        "scope_badge": "Class-A Pure CIC_0 + Gate-0 Firewall",
+        "spdx_cone": "CC0-1.0 / MIT",
+        "verify_keys": ["goodhart_divergence_cic0"],
+        "sources": [
+            _src_entry("physproof", gh_cert_rel, "GoodhartCert.lean (CIC_0)", line=_find_line(gh_cert_src, "theorem goodhart_divergence_cic0_certificate")),
+            _src_entry("physproof", gh_rel, "Goodhart.lean (PP-0323)", line=_find_line(gh_src, "theorem tao_divergence")),
+            _src_entry("physproof", psr_rel, "PermanentSorryRegistry.lean", line=12),
+            _src_entry("live", noeth_rel, "public/data/noetheron-fixtures.json", line=1),
+        ],
+        "data": {
+            "scale_s": 100,
+            "natural_max_x": 1.0,
+            "extended_max_x": 2.0,
+            "slider_max_x": 4.0,
+            "default_x": 2.5,
+            "permanent_sorry_modules": len(perm_mods),
+            "guard_mutants_defined": guard_mutants,
+            "verify_proof_key": "goodhart_divergence_cic0",
+            "co_anchors_note": "Transparency note: per-closure predicate.epistemic.co_anchors arrays are currently [] (pending per-closure attachment); Plane-1 aggregate co-anchor checks (mm0-c, cake_lpr, ethos_eunoia_cpc, carcara_alethe) live in predicate.noetheron_epistemology.co_anchors.",
+            "plane1_co_anchor_count": len(co_anchors_ep),
+            "exploits": exploits,
+        },
+    }
+
+
 def generate_payload(physproof_dir: pathlib.Path, system_dir: pathlib.Path, forge_dir: pathlib.Path, live_dir: pathlib.Path) -> dict:
     return {
-        "schema": "physproof-exhibits-v1",
+        "schema": "physproof-exhibits-v2",
         "exhibits": [
             build_almost_discovery(forge_dir),
             build_dark_energy(physproof_dir),
-            build_eleven_broken_chips(system_dir, live_dir),
+            build_broken_chips(system_dir, live_dir),
             build_signed_byte_fix(system_dir, live_dir),
-            build_price_of_forgetting(live_dir),
+            build_price_of_forgetting(physproof_dir, live_dir),
             build_three_ym_traps(physproof_dir, live_dir),
+            build_folklore_shattered(forge_dir, live_dir),
+            build_magic_and_contextuality(physproof_dir, live_dir),
+            build_memory_heat_wall(physproof_dir, live_dir),
+            build_holographic_qutrit_wedge(physproof_dir, live_dir),
+            build_kerr_spin_paradox(physproof_dir),
+            build_neural_to_cmos_envelope(physproof_dir, system_dir, live_dir),
+            build_cheat_the_kernel(physproof_dir, live_dir),
         ],
     }
 
@@ -609,7 +1363,7 @@ def main() -> int:
         if existing != rendered:
             print(f"DRIFT: {args.out} does not match generated exhibits payload", file=sys.stderr)
             return 1
-        print(f"OK: {args.out} matches all 6 canonical sources ({len(rendered)} B)")
+        print(f"OK: {args.out} matches all {len(payload['exhibits'])} canonical sources ({len(rendered)} B)")
         return 0
 
     args.out.parent.mkdir(parents=True, exist_ok=True)

@@ -202,17 +202,22 @@ exec curl "$@"
 test('files that only a release changes always come from the site release, for pages and for agents', async (t) => {
   // A stored copy of one of these files could only be out of date.
   const lists = { omnibus: 'lab-omnibus.json', v2: 'lab-v2.json', campaigns: 'lab-campaigns.json' };
-  const stored = ['lab/manifest.json', 'head/counts.json', ...Object.values(lists).map((file) => `head/${file}`)];
+  const releaseOnlyUploads = [...Object.values(lists), 'exhibits.json'];
+  const stored = ['lab/manifest.json', 'head/counts.json', ...releaseOnlyUploads.map((file) => `head/${file}`)];
   const storage = new Map(stored.map((key) => [key, '{"version": "stored copy"}']));
   const site = await serveSite(t, storage);
-  for (const file of ['lab.json', 'counts.json', ...Object.values(lists)]) assert.deepEqual(await (await fetch(`${site}/${file}`)).json(), readJson(ROOT, 'public', 'data', file));
+  for (const file of ['lab.json', 'counts.json', ...releaseOnlyUploads]) {
+    const res = await fetch(`${site}/${file}`);
+    assert.equal(res.headers.get('X-Corpus-Source'), 'assets', file);
+    assert.deepEqual(await res.json(), readJson(ROOT, 'public', 'data', file));
+  }
   for (const suite of ['bell', ...Object.keys(lists)]) {
     const call = { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'physproof_lab_query', arguments: { suite } } };
     const { result } = await (await fetch(`${site}/mcp`, { method: 'POST', body: JSON.stringify(call) })).json();
     assert.equal(result.structuredContent.source, 'assets', suite);
   }
   // Nobody would read an uploaded copy, so the site refuses it and says where the file belongs.
-  for (const file of Object.values(lists)) {
+  for (const file of releaseOnlyUploads) {
     for (const name of [file, `head/${file}`]) {
       const res = await fetch(`${site}/`, { method: 'PUT', headers: { Authorization: `Bearer ${SYNC_TOKEN}`, 'X-PhysProof-File': name }, body: '{}' });
       assert.equal(res.status, 409, name);

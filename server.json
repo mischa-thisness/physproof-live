@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.mischa-thisness/physproof-live",
   "title": "PhysProof Live Observatory (Read-Only MCP)",
-  "description": "Open, AI-welcoming read-only live MCP server (CC0-1.0 corpus · MIT stack · ai-train=yes) exposing 23 read-only tools, 20 static resources, 6 URI templates, 5 prompts, and completions/complete inspecting Lean 4 mathematical physics, raw Lean/Markdown sources, semantic graph cones, prover-independent quorum & Plane-1 Noetheron co-anchor records (per-closure co_anchors currently [] pending attachment), formally modelled Silicon RTL & bare-metal metal/, formally modelled RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, 143 nanoda_lib kernel proofs, 13 #lab panels (incl. sweep, gap, magic & ym), 584 citations, RLVR JSONL corpus, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.",
+  "description": "Open, AI-welcoming read-only live MCP server (CC0-1.0 corpus · MIT stack · ai-train=yes) exposing 23 read-only tools, 20 static resources, 6 URI templates, 5 prompts, and completions/complete inspecting Lean 4 mathematical physics, raw Lean/Markdown sources, semantic graph cones, prover-independent quorum & Plane-1 Noetheron co-anchor records (per-closure co_anchors currently [] pending attachment), formally modelled Silicon RTL & bare-metal metal/, formally modelled RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, 146 nanoda_lib kernel proofs, 13 #lab panels (incl. sweep, gap, magic & ym), 584 citations, RLVR JSONL corpus, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.",
   "websiteUrl": "https://physproof.thisness.us/",
   "repository": {
     "url": "https://github.com/mischa-thisness/physproof-live",
     "source": "github"
   },
-  "version": "0.19.56",
+  "version": "0.19.57",
   "remotes": [
     {
       "type": "streamable-http",

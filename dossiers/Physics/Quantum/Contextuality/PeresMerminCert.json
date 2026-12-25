@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.Quantum.Contextuality.PeresMerminCert",
+  "fingerprints": {
+    "decl_sig_sha256": "37158adc844e299f87e782f07152b511aa4b78b4ad019eeae82740e4c7dbc33a",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Zero-axiom pure-CIC_0 certificate of the 2-qubit Peres-Mermin magic square (pmWitnessMat = 6 I_4) and sharp NCHV bound <= 4.",
+    "formal_envelope": "Init-only 4x4 Gaussian-integer Pauli matrices and Sign parity ({} axioms, 0 Quot, 0 opaque).",
+    "proof_engine": "Structural case analysis on Idx3, Idx4, and Sign."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Quantum.Contextuality.PeresMerminCert.pmMat_cross_anticommute",
+      "PhysProof.Quantum.Contextuality.PeresMerminCert.peres_mermin_nchv_attains_four"
+    ],
+    "audit_notes": "Pure CIC_0 companion to PeresMerminMagicSquare (#verify/magic_peres_mermin_cic0)."
+  },
+  "literature": {
+    "bib_keys": [
+      "NielsenChuang2010",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "NielsenChuang2010",
+        "ref": "Ch. 10",
+        "role": "2-qubit Pauli contextuality."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PeresMerminCert.lean",
+        "role": "Pure-CIC_0 witness and NCHV bound."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Finite 4x4 Z[i] Pauli algebra and discrete +-1 NCHV tables; companion to PeresMerminMagicSquare.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Zero Mathlib.",
+      "physlib_physlean": "Absent.",
+      "coq_rocq": "None.",
+      "isabelle_afp": "None.",
+      "other_lean": "Zero-axiom companion to PeresMerminMagicSquare."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact 2-qubit Paulis over Z[i] and +-1 NCHV tables.",
+      "where_idealization_breaks": [
+        "Ion-trap noise lives in PeresMerminContextualityTest."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "2-qubit Pauli rows and columns commute internally yet cross-anticommute, hitting witness 6 I_4 above NCHV <= 4.",
+    "paper_vs_kernel_trap": "Attainment nchvScore = 4 and {X x I, Z x I} = 0 exclude degenerate commuting models.",
+    "key_equation_ascii": "pmWitnessMat = 6 I_4 vs nchvScore(v) <= 4",
+    "glossary_anchors": [
+      "hensen-bell",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Non-commutativity across row and column contexts",
+      "formal_binder": "(pmMat_cross_anticommute)",
+      "what_breaks_if_dropped": "Jointly commuting classical +-1 observables cannot exceed score 4, attained by the all-+1 table.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Quantum.Contextuality.PeresMerminCert.peres_mermin_nchv_attains_four",
+      "witness_module": "PhysProof.Physics.Quantum.Contextuality.PeresMerminCert"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.3,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Quantum.Contextuality.PeresMerminCert.peres_mermin_cic0_certificate",
+    "informal_claim": "Exact 2-qubit Pauli witness equals 6 I_4 while every classical +-1 assignment scores at most 4 (attained).",
+    "key_tactic_idioms": [
+      "cases",
+      "rw",
+      "rfl"
+    ],
+    "anti_goodhart_lesson": "Bundle both non-commuting quantum anticommutator and sharp classical attainment under zero axioms.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Link directly from Exhibit 08 (#exhibits/magic-and-contextuality) to #verify/magic_peres_mermin_cic0."
+}

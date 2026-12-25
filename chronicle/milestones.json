@@ -25,6 +25,123 @@
   },
   "milestones": [
     {
+      "id": "exhibits-v2-13-interactive-amoled-3-cic0",
+      "short_label": "Exhibits v2 · 13 Interactive & 146 Proofs",
+      "date_utc": "2026-12-25T19:00:00Z",
+      "title": "Exhibits v2 (Topology D): 13 Interactive Dark-AMOLED Exhibits, #journal Gallery Wing & 3 Pure-CIC_0 Closures (146 Proofs)",
+      "summary": "Expanded PhysProof's interactive Exhibits museum from 6 to 13 dark-AMOLED dissectors (physproof-exhibits-v2) with +0 B cold boot (app.js untouched at 131,989 B), strict CSP (zero inline styles, zero innerHTML), 0 Hz idle bounded RAF settling, mobile Back-drawer integration, and a zero-CLS contextual INTERACTIVE EXHIBITS gallery wing inside #journal. Authored, blind-audited, exported, and triple-checked (nanoda_lib kernel.wasm, con-ron, con-leche: 3/3 each) three net-new zero-Mathlib, zero-axiom pure-CIC_0 companion certificates in PhysProof — PeresMerminCert (magic_peres_mermin_cic0, 201,671 B gz, Hermitian 2-qubit Pauli witness 6 I_4 vs NCHV <= 4), ThreeQutritCodeCert (holographic_three_qutrit_cic0, 180,204 B gz, [[3,1,2]]_3 GF(3) 2-of-3 recovery & no-single-shard-decoder), and GoodhartCert (goodhart_divergence_cic0, 160,872 B gz, arbitrary-S proxy alignment, unbounded decoupling & Tao faithful-proxy impossibility) — raising browser-verifiable kernel closures from 143 to 146 with 0 added simp rules (genSizeOfSpec/genInjectivity suppressed). Upgraded Exhibits 03 (15 RTL + 6 CMOS SKY130 dissector, preserving alias eleven-broken-chips), 04 (64-bit sign-extension & arena-wrap dissector), 05 (animated Landauer calorimeter, E3 grade aligned to GRADES.md, Jun 2014 Table I 0.71 +/- 0.03 kT, and fixed live proof key soc_landauer_zeroize), and 06 (interactive 3-mode Yang-Mills lattice dissector), added 7 net-new interactive exhibits (07 Folklore Shattered, 08 Magic & Contextuality, 09 Memory-Heat Wall, 10 Holographic Qutrit Wedge, 11 Kerr Spin Paradox, 12 Neural Polytope to CMOS Knife-Edge, 13 Try to Cheat the Kernel), switched /exhibits.json in src/worker.ts to serve the release asset directly (r2Key = null), and published research monograph DR-20261225-82A6 with 4 dark-AMOLED visual plates.",
+      "commits": {
+        "physproof": "6a06eab1cf73a25e0c3c80c748221a8cdfd0461a",
+        "physproof_system": "1440442",
+        "physproof_live": "9e4b6e69"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.57",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "All 3 pure-CIC_0 companion certificates passed assert_zero_axioms (0 axioms, 0 Quot, 0 opaque), guards/ndjson_pin.py --tier zero_axiom, triple-checker quorum (nanoda_lib kernel.wasm proves_target=true, con-ron --verified, con-leche --verified: 3/3 each), blind 3-mode adversarial /lean-audit (red-team-verifier on Gemini Neon XHigh; added pmMat_hermitian and pruned unused helpers), full stock Lean v4.37.0 RootGates + PhysProof.All + default lake build (70,946 audited + 59,625 auto-generated decls, 0 strict-linter errors, all 10 shards 0 errors, simpAll 6013), check_lean_hygiene.py (0 violations), and docs_gate.py (8/8 mutants caught). physproof-live passed full npm run verify, Chrome E2E tests (including #journal CLS <= 0.10, hollow-file ui_bugs checks across all views, 0 RAF idle), 13-exhibit desktop/mobile visual audit (0 overflow, 0 errors), privacy_scan.py (0 findings), and docs_gate mutants.",
+        "escape_hatches": 0,
+        "print_axioms": "PeresMerminCert.peres_mermin_cic0_certificate, ThreeQutritCodeCert.three_qutrit_cic0_certificate, GoodhartCert.goodhart_divergence_cic0_certificate: [] (strictly zero axioms, 0 Quot, 0 opaque)."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 34,
+        "e3_witnesses": 679,
+        "whole_headlines": 141,
+        "deep_dossiers": 1903,
+        "live_axioms": 61,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 3,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 3
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.Quantum.Contextuality.PeresMerminCert",
+          "PhysProof.Foundations.Pregeometry.ThreeQutritCodeCert",
+          "PhysProof.Foundations.ProofEconomy.GoodhartCert"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.RootGates"
+        ]
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "EXHV2-AUDIT-01",
+          "title": "Eliminated propext/Classical.choice Leaks in Pure-CIC_0 Pattern Matches",
+          "module": "PhysProof.Physics.Quantum.Contextuality.PeresMerminCert",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Initial draft used if-then-else, wildcard _ match arms, and simp only inside CIC_0 certificates, pulling propext and Classical.choice into Lean v4.37.0 splitter lemmas.",
+          "kernel_fix": "Replaced all splitters with exhaustive non-overlapping match arms, custom bsel/band, and pure Eq.rec rw loops, clearing assert_zero_axioms and ndjson_pin --tier zero_axiom with 0 axioms and 0 Quot."
+        },
+        {
+          "id": "EXHV2-AUDIT-02",
+          "title": "Added Explicit Hermiticity Lemma, Pruned Dead Helpers & Suppressed 21 Auto-Simp Rules",
+          "module": "PhysProof.Physics.Quantum.Contextuality.PeresMerminCert",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Blind red-team-verifier noted missing explicit Hermiticity witness for 2-qubit Pauli matrices, a >240-char header in ThreeQutritCodeCert, and 7 dead helpers; RootGates also caught 21 compiler-generated sizeOf_spec/injEq simp rules exceeding simpAll ceiling 6014.",
+          "kernel_fix": "Added gconj and pmMat_hermitian directly into peres_mermin_cic0_certificate, shortened ThreeQutritCodeCert header under 240 chars, pruned all dead helpers, and added scoped genSizeOfSpec/genInjectivity false so simpAll stayed 6013 <= 6014 without touching Linter.lean."
+        },
+        {
+          "id": "EXHV2-AUDIT-03",
+          "title": "Eliminated #journal CLS (0.214 -> <= 0.10), Hollow-File Leaks & Stale R2 /exhibits.json Shadowing",
+          "module": "PhysProof.Foundations.ProofEconomy.GoodhartCert",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Async post-render injection of #journal-exhibits shifted #journal layout (CLS 0.214), Exhibit 04 emitted fallback byte/arena text when exhibits.json was hollowed, and src/worker.ts served a stale 5-exhibit R2 copy ahead of /data/exhibits.json.",
+          "kernel_fix": "Moved /exhibits.json fetch into initJournal Promise.all for single-frame zero-CLS paint, guarded every exhibit figure/verdict via figures.js, fixed Exhibit 05 verify_proof_key (soc_landauer_erasure -> soc_landauer_zeroize), and set /exhibits.json r2Key = null in src/worker.ts."
+        }
+      ],
+      "links": [
+        {
+          "kind": "article",
+          "repo": "physproof",
+          "label": "DR-20261225-82A6 Exhibits v2 Research Monograph",
+          "target": "docs/research/DR-20261225-82A6_physproof_interactive_exhibits_v2.md"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Peres-Mermin (CIC_0)",
+          "target": "magic_peres_mermin_cic0"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify 3-Qutrit Code (CIC_0)",
+          "target": "holographic_three_qutrit_cic0"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Goodhart Cliff (CIC_0)",
+          "target": "goodhart_divergence_cic0"
+        }
+      ]
+    },
+    {
       "id": "pillar-pages-checked-against-their-papers",
       "short_label": "Pages checked against papers",
       "date_utc": "2026-12-25T18:20:09Z",
