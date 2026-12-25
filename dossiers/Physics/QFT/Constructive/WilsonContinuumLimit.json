@@ -12,21 +12,20 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Says what it means for the lattice gauge theory of a compact group to have a continuum limit with a mass gap. That such a limit exists is an open problem and is not proved here.",
-    "formal_envelope": "One field, the Wilson action density, on periodic four-dimensional lattices. Spacing goes to 0; volume and inverse coupling go to infinity.",
-    "proof_engine": "Compactness and continuity make the lattice averages well defined. With field strength 0, no limit has a connected two-point function."
+    "plain_thesis": "Defines the Wilson action and the averages of lattice gauge theory for a compact group.",
+    "formal_envelope": "Periodic four-dimensional lattices of any finite size, with a unitary representation of the group. No limit is taken here.",
+    "proof_engine": "Compactness and continuity make the lattice averages well defined."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Standard axioms only. `YangMillsMassGap` is a definition here; an axiom in the module YangMillsMassGap assumes it for every compact simple group."
+    "audit_notes": "Standard axioms only. The continuum limit is stated in the module YangMillsFields."
   },
   "literature": {
     "bib_keys": [
-      "Wilson1974",
-      "JaffeWitten2000"
+      "Wilson1974"
     ],
     "lineage": {
       "origin": {
@@ -35,13 +34,13 @@
         "role": "Plaquette action for lattice gauge fields"
       },
       "direct_formalized_source": {
-        "bib_key": "JaffeWitten2000",
-        "ref": "Official problem statement",
-        "role": "Existence and mass gap for compact simple groups"
+        "bib_key": "Wilson1974",
+        "ref": "Sec. III",
+        "role": "Action and measure on a lattice"
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Weaker than the prize problem: one gauge-invariant field instead of all, and no condition on short distances.",
+    "hypothesis_delta": "Any faithful unitary representation is allowed.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
       "mathlib4": "Has Haar measure.",
@@ -59,10 +58,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Pure gauge theory without matter, seen through its action density.",
+      "validity_envelope": "Pure gauge theory without matter on a finite lattice.",
       "where_idealization_breaks": [
-        "Other gauge-invariant fields, asymptotic freedom at short distances and a stress tensor are not required.",
-        "A Gaussian limit is not excluded."
+        "The lattice spacing stays fixed; nothing is said about the continuum."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -76,22 +74,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Put group elements on the links of a lattice and average the energy of small squares. The question is whether these averages settle to a field theory as the lattice gets finer and larger.",
-    "paper_vs_kernel_trap": "`HasYangMillsTheory` reads like a result. It is a definition, and the only proof of it for a group uses two axioms.",
-    "key_equation_ascii": "S_n(f) = lim a^(4n) sum_x f(a x) <prod_k Z (s(x_k) - c)>",
+    "physical_picture": "Put group elements on the links of a lattice. The product around each small square measures the field strength, and its energy sets the weight.",
+    "paper_vs_kernel_trap": "The name says continuum limit, but `wilsonExpectation` is an average on one finite lattice.",
+    "key_equation_ascii": "<F> = int F(U) exp(-beta S(U)) dU / int exp(-beta S(U)) dU",
     "glossary_anchors": [
-      "aqft-wightman",
       "headline-scope-ledger"
     ]
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Connected two-point function",
-      "formal_binder": "HasConnectedTwoPoint S",
-      "what_breaks_if_dropped": "The zero theory would qualify: for SU(n) with n at least 2 it meets every other clause.",
-      "witness_kind": "kernel_theorem",
-      "kernel_witness_decl": "PhysProof.WilsonContinuum.zeroHierarchy_meets_all_but_connected",
-      "witness_module": "PhysProof.Physics.QFT.Constructive.WilsonContinuumControls"
+      "hypothesis_label": "Compact group",
+      "formal_binder": "[CompactSpace G]",
+      "what_breaks_if_dropped": "Haar measure would be infinite, so the averages could not be normalized.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
     }
   ],
   "unification_pci": {
@@ -105,16 +102,15 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.WilsonContinuum.IsWilsonContinuumLimit.not_hasConnectedTwoPoint",
-    "informal_claim": "If all field-strength constants are 0, the continuum limit has no connected two-point function.",
+    "headline_decl": "PhysProof.WilsonContinuum.wilsonExpectation_one",
+    "informal_claim": "The average of the constant 1 on the lattice is 1.",
     "key_tactic_idioms": [
-      "tendsto_nhds_unique",
-      "Finset.prod_eq_zero",
+      "div_self",
       "continuous_finsetSum"
     ],
     "anti_goodhart_lesson": "A statement about a gauge group has to use the group, not only its dimension.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove that the lattice correlations stay bounded for some couplings and a field strength that is not 0."
+  "open_next_step": "Show that lattice averages of gauge-invariant polynomials stay bounded as the spacing shrinks."
 }

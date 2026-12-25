@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Proves that forward time translation contracts the two-point form of a Euclidean theory.",
-    "formal_envelope": "The step from Schwinger functions to a Wightman theory with a mass gap is a custom axiom, not a proof.",
+    "formal_envelope": "The step from Schwinger functions to a Wightman theory with a mass gap is a custom axiom, not a proof. The axiom covers finite families of tensor fields; the case of one scalar field follows from it.",
     "proof_engine": "Applies Cauchy-Schwarz again and again, doubling the time at each step."
   },
   "epistemic_audit": {
@@ -48,7 +48,7 @@
         }
       ]
     },
-    "hypothesis_delta": "The contraction treats two-point functions; the axiom covers all n for one scalar field.",
+    "hypothesis_delta": "The contraction treats two-point functions. The axiom extends the one-field theorem of 1975 to tensor fields, which was not checked against a source.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
       "mathlib4": "Supplies inner product spaces.",
@@ -100,7 +100,7 @@
     },
     {
       "hypothesis_label": "Connected two-point function",
-      "formal_binder": "(hconnected : OSSchwartz.HasConnectedTwoPoint S)",
+      "formal_binder": "(∃ i, ConnectedTwoPointAt S i)",
       "what_breaks_if_dropped": "The reconstruction axiom would be false: the hierarchy that is zero in every positive degree meets its other hypotheses.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.SchwingerHierarchyControls.zeroHierarchy_not_hasConnectedTwoPoint",

@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.QFT.Axioms.SchwingerFamilyControls",
+  "fingerprints": {
+    "decl_sig_sha256": "2e4307089fd6e9eac02ae53785e07c7618805a9f5ead94f984e5ee13fe3f601c",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Tests two clauses of the family axioms: the connected four-point condition and the time-reflection sign.",
+    "formal_envelope": "A free field shifted by a constant has no connected four-point function in the sense used here. If a reflected two-point function is negative, the reflection sign must be -1.",
+    "proof_engine": "Test functions with mean zero remove the shift, and Wick's formula removes the rest."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.OSSchwartz.not_connectedFourPointAt_of_shifted_gaussian"
+    ],
+    "audit_notes": "Standard axioms only. No example here meets every hypothesis of the reconstruction axiom."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSchrader1973",
+      "OsterwalderSchrader1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSchrader1973",
+        "ref": "Commun. Math. Phys. 31 (1973)",
+        "role": "Axioms for Euclidean correlations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSchrader1975",
+        "ref": "Commun. Math. Phys. 42 (1975)",
+        "role": "Linear growth condition"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The tests are PhysProof's own and do not come from these papers.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has Schwartz space.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Tests PhysProof's SchwingerFamily."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Statements about any family with the given two-point and four-point functions.",
+      "where_idealization_breaks": [
+        "No interacting theory is constructed."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In a free field every correlation splits into pairs. What is left of four points after removing the pairs measures interaction.",
+    "paper_vs_kernel_trap": "`not_connectedFourPointAt_of_shifted_gaussian` takes the shifted Gaussian formulas as hypotheses. It does not construct the field.",
+    "key_equation_ascii": "S4 - S2 S2 - S2 S2 - S2 S2 = 0 for a free field",
+    "glossary_anchors": [
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Connected four-point function",
+      "formal_binder": "ConnectedFourPointAt S i",
+      "what_breaks_if_dropped": "A free field shifted by a constant would pass as interacting.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.OSSchwartz.not_connectedFourPointAt_of_shifted_gaussian",
+      "witness_module": "PhysProof.Physics.QFT.Axioms.SchwingerFamilyControls"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.OSSchwartz.not_connectedFourPointAt_of_shifted_gaussian",
+    "informal_claim": "A free field plus a constant has no connected four-point function on test functions with mean zero.",
+    "key_tactic_idioms": [
+      "Finset.sum_eq_single",
+      "split_ifs"
+    ],
+    "anti_goodhart_lesson": "Test a non-triviality condition on a shifted free field, not only on the zero field.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Show that the free scalar field satisfies the family axioms."
+}
