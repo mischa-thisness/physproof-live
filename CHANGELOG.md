@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - **Pages That Showed Unsupported Values (`dossiers/Physics/`, `dossiers/Validation/RawData/`, `public/tours.js`, `public/vertical_ray.js`):** The Landauer pages now rest on the one printed value, `0.71 +/- 0.03` kT (Jun 2014). The PPN `beta` comes from the planetary ephemerides INPOP10a (Fienga 2011), `0.999959`, instead of a lunar laser ranging paper that does not give it. The VIP-2 limit is `6.8e-43`.
+- **References of Theorems (`public/data/tags.json`):** 65 references and labels on theorem tags now lead to the right source, for example the Pauli exclusion principle, whose link opened the page of a governor of Maine. They are the last part of the check of the pillar pages against their papers.
 - **Missing Number in the Exhibit "The Price of Forgetting" (`public/exhibits_ui.js`):** the measured value `0.71 ± 0.03 kT` showed as a dash, because the page looked for the unit of the earlier text. A test now covers it.
 
 ## [0.19.57] - 2026-12-25
