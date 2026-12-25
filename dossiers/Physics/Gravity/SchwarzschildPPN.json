@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves the exterior isotropic-to-Schwarzschild radial coordinate.",
-    "formal_envelope": "Pure-kernel 1D real calculus (HasDerivAt) and filter.",
-    "proof_engine": "Filter little-o coefficient uniqueness, HasDerivAt."
+    "plain_thesis": "Tests of gravity in the solar system turn two dials, beta and gamma. Einstein's solution for a round mass fits only one setting: both equal to 1. The page also proves the first law for a black hole's mass and area.",
+    "formal_envelope": "Proves that no other values of beta and gamma fit the solution.",
+    "proof_engine": "Compares expansions with error terms that vanish fast enough."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -26,34 +26,35 @@
       "PhysProof.Physics.Gravity.SchwarzschildPPN.first_law_fails_at_zero_mass",
       "PhysProof.Physics.Gravity.SchwarzschildPPN.isotropic_spatial_conformal_fails_at_isotropic_horizon"
     ],
-    "audit_notes": "100% pure kernel (assert_pure_kernel verified on all 52)."
+    "audit_notes": "Fully proved, from the solution in closed form."
   },
   "literature": {
     "bib_keys": [
-      "KobayashiNomizu1963",
-      "CODATA2022"
+      "Will2014",
+      "CODATA2022",
+      "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "KobayashiNomizu1963",
-        "ref": "Vol. I (Riemannian/pse)",
-        "role": "Coordinate pullback and conformal spatial metric."
+        "bib_key": "Will2014",
+        "ref": "Sec. 3",
+        "role": "Explains the two dials and the tests."
       },
       "direct_formalized_source": {
-        "bib_key": "KobayashiNomizu1963",
-        "ref": "Physics.Gravity.SchwarzschildPPN",
-        "role": "Isotropic Schwarzschild metric PPN little-o coefficient extraction and first-law thermodynamics"
+        "bib_key": "PhysProof2026",
+        "ref": "SchwarzschildPPN",
+        "role": "Our own proof."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Works on closed-form 1D scalar radial functions.",
+    "hypothesis_delta": "Starts from the known solution, not from Einstein's equations.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Uses Mathlib4 Asymptotics.IsLittleO and HasDerivAt.",
-      "physlib_physlean": "No isotropic Schwarzschild PPN asymptotic.",
-      "coq_rocq": "None",
-      "isabelle_afp": "None",
-      "other_lean": "None"
+      "mathlib4": "Mathlib supplies the general background, not beta and gamma of Einstein's solution.",
+      "physlib_physlean": "No PhysLean formalization of beta and gamma of Einstein's solution is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of beta and gamma of Einstein's solution is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of beta and gamma of Einstein's solution is recorded here.",
+      "other_lean": "No other Lean formalization of beta and gamma of Einstein's solution is recorded here."
     }
   },
   "empirical": {
@@ -125,9 +126,9 @@
       }
     ],
     "regime_and_breakdown": {
-      "validity_envelope": "Static spherically symmetric vacuum exterior rho.",
+      "validity_envelope": "The empty space around one round mass at rest.",
       "where_idealization_breaks": [
-        "At the isotropic horizon rho = M/2."
+        "Spinning or moving bodies need more dials than these two."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -141,18 +142,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Exterior Schwarzschild radius rewritten via isotropicRadius reveals inversion symmetry across M/2.",
-    "paper_vs_kernel_trap": "Rather than loose Taylor truncations, this module fixes PPN coefficients via coeff_eq_of_isLittleO.",
-    "key_equation_ascii": "surfaceGravity M / (8 * Real.pi) * deriv horizonArea M = 1",
+    "physical_picture": "How do you test Einstein against his rivals? Describe gravity near the Sun with two dials: beta for how gravity adds to itself, gamma for how much space bends. `ppn_beta_iff` and `ppn_gamma_iff` show that Einstein's solution sets both to exactly 1.",
+    "paper_vs_kernel_trap": "Cutting off a series proves nothing about the coefficients. `coeff_eq_of_isLittleO` shows that two expansions with small enough errors must have the same coefficient.",
+    "key_equation_ascii": "g_tt = 1 - 2u + 2 beta u^2,  g_space = 1 + 2 gamma u,  u = M/r;   beta = gamma = 1",
     "glossary_anchors": [
       "empirical-omnibus"
-    ]
+    ],
+    "try_it": "Starlight that grazes the Sun bends by 1.75 arcseconds if gamma = 1, and by only 0.87 if gamma = 0. The Cassini space probe found in 2003 that gamma is 1 to about two parts in 100,000."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Nonzero black-hole mass M",
       "formal_binder": "(hM : M ≠ 0)",
-      "what_breaks_if_dropped": "At M = 0, deriv horizonArea 0 = 0.",
+      "what_breaks_if_dropped": "At M = 0 the area does not change with mass, and the first law fails.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Physics.Gravity.SchwarzschildPPN.first_law_fails_at_zero_mass",
       "witness_module": "PhysProof.Physics.Gravity.SchwarzschildPPN"
@@ -181,14 +183,15 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Physics.Gravity.SchwarzschildPPN.first_law",
-    "informal_claim": "For any nonzero mass M != 0 in geometric units.",
+    "informal_claim": "For every nonzero mass in units with G = c = 1, the surface gravity divided by 8 pi, times the change of area with mass, equals 1.",
     "key_tactic_idioms": [
       "have",
       "rw"
     ],
-    "anti_goodhart_lesson": "Extract PPN parameters via little-o asymptotic.",
+    "anti_goodhart_lesson": "To claim that a coefficient has one value, rule out every other value.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Derive the isotropic Schwarzschild lapse."
+  "open_next_step": "Derive the solution from Einstein's equations.",
+  "history": "Eddington introduced such dials in 1922, after measuring the bending of starlight in 1919. Nordtvedt and Will turned them into today's standard test."
 }
