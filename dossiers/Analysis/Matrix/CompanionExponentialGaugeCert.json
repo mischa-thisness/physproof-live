@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Provides a pure-CIC_0 zero-axiom integer certificate proving unit diagonal, universal companion-Pascal intertwining into a bottom-row defect, and an exact 3x3 z=2 Jordan witness.",
-    "formal_envelope": "Proves companion_exponential_gauge_cic0_certificate over ZeroAxiomKit with strictly empty axiom closure, zero Quot, and zero opaque.",
-    "proof_engine": "Tier-0 structural induction over Init and ZeroAxiomKit with browser nanoda_lib Wasm closure #125."
+    "plain_thesis": "The same shift of a companion matrix, for whole numbers, proved without any axiom.",
+    "formal_envelope": "Holds for matrices of every size, with one 3 x 3 example worked out.",
+    "proof_engine": "Plain induction on whole numbers, using only Lean's core."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure CIC_0 zero-axiom certificate exported as browser Wasm closure #125 (companion_exponential_gauge_cic0)."
+    "audit_notes": "Uses no axioms. The proof is exported for checking in the browser."
   },
   "literature": {
     "bib_keys": [
@@ -31,7 +31,7 @@
       "origin": {
         "bib_key": "PhysProof2026",
         "ref": "PP-0251",
-        "role": "Tier-0 zero-axiom integer companion-Pascal gauge intertwining certificate."
+        "role": "Our own zero-axiom proof."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
@@ -40,14 +40,14 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Eliminates Mathlib, `propext`, `Classical.choice`, and `Quot.sound` by proving the integer intertwining equation directly over `ZeroAxiomKit`.",
+    "hypothesis_delta": "Uses no library and no axiom.",
     "ecosystem_parity": {
-      "mathlib4": "None: zero-axiom pure-CIC_0 integer Pascal-companion intertwining certificate is absent from Mathlib.",
-      "coq_rocq": "None.",
-      "isabelle_afp": "None.",
-      "physlib_physlean": "None.",
-      "other_lean": "None.",
-      "novelty_class": "first_known_formalization"
+      "mathlib4": "Mathlib supplies the general background, not this zero-axiom certificate.",
+      "coq_rocq": "No Rocq/Coq formalization of this zero-axiom certificate is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this zero-axiom certificate is recorded here.",
+      "physlib_physlean": "No PhysLean formalization of this zero-axiom certificate is recorded here.",
+      "other_lean": "No other Lean formalization of this zero-axiom certificate is recorded here.",
+      "novelty_class": "first_in_lean4"
     }
   },
   "empirical": {
@@ -60,7 +60,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Exact integer companion and Pascal matrices of arbitrary finite dimension m+1.",
       "where_idealization_breaks": [
-        "Proves one-sided intertwining C(a)P(z) = P(z)(zI+J) + defect rather than two-sided inversion or matrix rank over general CommRings."
+        "States the relation in one direction, without inverting the Pascal matrix."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -73,21 +73,22 @@
     "rationale": null,
     "lean_sketch": null
   },
-  "open_next_step": "Extend pure-CIC_0 integer matrix certificates to two-sided Pascal inversion and unimodular determinant checks.",
+  "open_next_step": "Prove the inverse and the determinant the same way.",
   "pedagogy": {
-    "physical_picture": "Every integer companion matrix `companionEntry a` intertwines with the lower-triangular integer Pascal matrix `pascalEntry z` into a shifted Jordan step plus a defect supported solely on the final row `m`, verified down to a concrete 3x3 `z = 2` Jordan block.",
-    "paper_vs_kernel_trap": "In pure CIC_0 with zero axioms, even `Init`'s `Nat.succ_ne_zero` drags `propext` into the axiom closure, so the intertwining proof replaces it with structural `Nat.noConfusion` and custom `bcond`/`finSum` recursion.",
+    "physical_picture": "The same story as its companion page, retold with nothing but whole numbers. The interest is in the trust: no axiom is used, so a very small independent checker can confirm the proof in your browser. The Pascal matrix again does the shifting.",
+    "paper_vs_kernel_trap": "Even the fact that n + 1 is not 0 uses an axiom in Lean's core library. The file proves it again without one, using `Nat.noConfusion`.",
     "key_equation_ascii": "(C(a) * P(z))_{i,j} = (P(z) * (z*I + J))_{i,j} + defectEntry a z i j",
     "glossary_anchors": [
       "assert-pure-kernel",
       "nanoda-lib"
-    ]
+    ],
+    "try_it": "Take x^3 - 6x^2 + 12x - 8, which is (x - 2)^3. Shift by 2 and only x^3 is left, so the extra row is all zeros. The file checks this 3 x 3 case."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Unit-diagonal lower-triangular Pascal recurrence",
       "formal_binder": "binom",
-      "what_breaks_if_dropped": "Altering Pascal's identity `binom (n+1) (k+1) = binom n k + binom n (k+1)` breaks the superdiagonal cancellation in `companionEntry` intertwining.",
+      "what_breaks_if_dropped": "If one entry of Pascal's triangle is changed, the two sides no longer agree.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -105,14 +106,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "companion_exponential_gauge_cic0_certificate",
-    "informal_claim": "Over pure CIC_0 with zero axioms, integer Pascal matrices have unit diagonal, intertwine every companion matrix into a shifted Jordan step plus bottom-row defect, and match an explicit 3x3 z=2 Jordan witness.",
+    "informal_claim": "For whole numbers, the companion matrix times the Pascal matrix equals the Pascal matrix times a shifted Jordan block plus one extra row, with no axiom used.",
     "key_tactic_idioms": [
       "Nat.noConfusion",
       "unfold",
       "rw",
       "cases"
     ],
-    "anti_goodhart_lesson": "Check `#print axioms` and `assert_zero_axioms` on every helper because even `Nat.succ_ne_zero` leaks `propext` in Lean v4.37.",
+    "anti_goodhart_lesson": "Print the axioms of every helper. One careless lemma brings them all back.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -125,5 +126,6 @@
     "featured_decls": [
       "companion_exponential_gauge_cic0_certificate"
     ]
-  }
+  },
+  "history": "The zero-axiom version is this project's own work."
 }

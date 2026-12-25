@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves purely in the kernel via Z2 center symmetry that on any finite edge set.",
-    "formal_envelope": "Proves gibbsMeasure mu S 0 = mu for any probability measure mu, specializes wilsonGibbs.",
-    "proof_engine": "Applies compact-group Haar left-translation invariance to equate the plaquette integral with its center-flipped negation."
+    "plain_thesis": "With the coupling switched off, the average plaquette of SU(2) lattice gauge theory is not positive. In fact it is zero.",
+    "formal_envelope": "Shown for a lattice with 8 links and one plaquette at beta = 0.",
+    "proof_engine": "Flips the sign of one link, which leaves the average unchanged and reverses the plaquette."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.WilsonGibbs.haar_point_refutes_positivity"
     ],
-    "audit_notes": "Pure-kernel measure-theoretic refutation theorem (zero custom axioms, zero sorrys, PP-0122) born from road-003 U4/U5."
+    "audit_notes": "A counterexample, found while checking a claimed positivity statement that forgot the condition beta > 0."
   },
   "literature": {
     "bib_keys": [
@@ -33,24 +33,24 @@
     "lineage": {
       "origin": {
         "bib_key": "OsterwalderSeiler1978",
-        "ref": "Sections 2-3, Haar link integration and strong-coupling",
-        "role": "Establishes Haar product integration for compact-group lattice gauge observables"
+        "ref": "Sections 2-3",
+        "role": "Sets up averages over the group for lattice gauge theory."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PP-0122 road-003 U5 center-trick refutation of beta = 0",
-        "role": "Upgrades the beta = 0 statement-audit counterexample into a verified SU(2) MeasureTheory."
+        "ref": "PP-0122",
+        "role": "Our own counterexample."
       },
       "modern_refinements": []
     },
     "hypothesis_delta": "Formalizes exact finite-lattice SU(2) product-Haar integration at vanishing coupling beta = 0 using central flip symmetry.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Builds directly on Mathlib4 compact-group.",
-      "physlib_physlean": "Not covered in HepLean/PhysLean.",
-      "coq_rocq": "No SU(N) Haar lattice-gauge Wilson-Gibbs.",
-      "isabelle_afp": "Isabelle AFP has general Haar.",
-      "other_lean": "First machine-checked Haar-measure Wilson-Gibbs plaquette."
+      "mathlib4": "Mathlib supplies the general background, not this counterexample.",
+      "physlib_physlean": "No PhysLean formalization of this counterexample is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this counterexample is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this counterexample is recorded here.",
+      "other_lean": "No other Lean formalization of this counterexample is recorded here."
     }
   },
   "empirical": {
@@ -63,7 +63,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Exact compact-group Haar measure identity at infinite gauge coupling (beta = 0).",
       "where_idealization_breaks": [
-        "Applies strictly at beta = 0."
+        "Says nothing about beta > 0."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,20 +77,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "At infinite gauge coupling (beta = 0), the Boltzmann weight exp(-0 * S(U)) = 1 disappears.",
-    "paper_vs_kernel_trap": "Informal lattice notes sometimes state <Re Tr U_p> > 0 for non-negative coupling beta >= 0; formalizing.",
-    "key_equation_ascii": "plaqObservable(p, centerFlip(e0) * U) = -plaqObservable(p, U) => <plaqObservable(p)>_",
+    "physical_picture": "With the coupling switched off, every arrangement of the field is equally likely. Flip the sign of one link and the plaquette flips sign, yet nothing else changes, so its Haar average must be zero. A claim that it is positive for all beta from 0 upward is therefore false at 0.",
+    "paper_vs_kernel_trap": "One missing strict inequality was enough: beta >= 0 in place of beta > 0. `haar_point_refutes_positivity` shows why each end point of a range deserves a check of its own.",
+    "key_equation_ascii": "<P> = <-P>   so   <P> = 0   at beta = 0",
     "glossary_anchors": [
       "blind-lean-audit",
       "gate0-anti-goodhart",
       "mathlib4"
-    ]
+    ],
+    "try_it": "For one SU(2) plaquette the average of half the trace is I_2(2b) / I_1(2b) in the weight exp(b tr U). It is 0 at b = 0 and near b / 2 for small b. Try b = 0.1: about 0.05."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Single non-backtracking traversal of the flipped edge e",
       "formal_binder": "(h1 : (p 1).1 ≠ e₀)",
-      "what_breaks_if_dropped": "If h1 : (p 1).1 != e0 is dropped while hp0 : p.",
+      "what_breaks_if_dropped": "If the plaquette crossed the flipped link twice, the two signs would cancel and nothing would follow.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -108,7 +109,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.WilsonGibbs.haar_point_refutes_positivity",
-    "informal_claim": "On the 8-link SU(2) lattice configuration space ConfigSpace 2 (Fin 8) with plaquette set.",
+    "informal_claim": "For SU(2) on 8 links with one plaquette, the average plaquette at beta = 0 is not positive.",
     "key_tactic_idioms": [
       "measure-preserving singl",
       "integral self-negation I"
@@ -117,5 +118,6 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Generalize negOneSU2 to the Z_N root-of-unity center exp(2 pi i / N)."
+  "open_next_step": "Do the same for SU(N), flipping by a root of unity.",
+  "history": "Averages of this kind were first simulated by Creutz around 1980."
 }

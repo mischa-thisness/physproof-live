@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves pure-kernel C^d polydisc power-series analyticity from joint complex differentiability.",
-    "formal_envelope": "Derives d-dimensional torus Cauchy integral power-series.",
-    "proof_engine": "Integrates product Cauchy kernels over UnitAddTorus."
+    "plain_thesis": "A function of several complex variables that has a complex derivative everywhere is given by a power series near every point.",
+    "formal_envelope": "Used for the free scalar field: operations in any small region, applied to the vacuum, come close to every state.",
+    "proof_engine": "Integrates Cauchy's formula over a product of circles."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -26,34 +26,35 @@
       "PhysProof.FreeScalarJointAnalyticity.empty_regionAlgebra_not_cyclic",
       "PhysProof.FreeScalarJointAnalyticity.zero_not_mem_continuationDomain_hyperbola"
     ],
-    "audit_notes": "Landmark pure-kernel complex-analysis and AQFT module."
+    "audit_notes": "Fully proved, including the consequence for the free field of mass m > 0."
   },
   "literature": {
     "bib_keys": [
+      "ReehSchlieder1961",
       "BisognanoWichmann1975",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "BisognanoWichmann1975",
-        "ref": "Section II, tube analy",
-        "role": "Establishes explicit scalar-field tube continuation."
+        "bib_key": "ReehSchlieder1961",
+        "ref": "Nuovo Cimento 22, 1051 (1961)",
+        "role": "Proves that local operations on the vacuum reach every state."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "Chapter II.2.2 and Theorem II.3.2, tube holomorphy and ",
-        "role": "Supplies the tube-continuation and real-open uniqueness blueprint proving local vacuum cyclicity."
+        "ref": "Chapter II.2",
+        "role": "Our own proof for the free scalar field."
       },
       "modern_refinements": []
     },
     "hypothesis_delta": "Proves multivariable Cauchy polydisc analyticity.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib4 has AnalyticOnNhd via FormalMultilinearSeries.",
-      "physlib_physlean": "Not covered in HepLean/PhysLean.",
-      "coq_rocq": "No multivariable Cauchy-torus joint analyticity.",
-      "isabelle_afp": "Isabelle AFP formalizes 1D complex.",
-      "other_lean": "First pure-kernel Lean 4 proof."
+      "mathlib4": "Mathlib has the Cauchy integral formula and analytic functions.",
+      "physlib_physlean": "No PhysLean formalization of the Reeh-Schlieder theorem is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of the Reeh-Schlieder theorem is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of the Reeh-Schlieder theorem is recorded here.",
+      "other_lean": "No other Lean formalization of the Reeh-Schlieder theorem is recorded here."
     }
   },
   "empirical": {
@@ -66,7 +67,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Massive free relativistic Klein-Gordon scalar.",
       "where_idealization_breaks": [
-        "Reeh-Schlieder cyclicity reflects ubiquitous."
+        "Interacting fields are not covered."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -80,12 +81,13 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Positive-energy vacuum states let smeared free-scalar correlations continue holomorphically via multidimensional polydisc Cauchy integrals.",
-    "paper_vs_kernel_trap": "AQFT proofs invoke Hartogs separate-to-joint analyticity silently, whereas Lean constructs torus cauchyKernel power series explicitly.",
-    "key_equation_ascii": "g(c + h) = int_{T^d} prod_i K_r(h_i, theta_i) g(c)",
+    "physical_picture": "In principle an operation confined to a laboratory can bring the vacuum close to any state anywhere, even one behind the Moon. It is no recipe for signalling, since it cannot be done with certainty. This is the Reeh-Schlieder theorem, and it works because positive energy makes correlations analytic.",
+    "paper_vs_kernel_trap": "The headline is the mathematical engine, not the physical statement. Papers skip the step from one variable at a time to all together; `analyticOnNhd_of_differentiableOn` assumes the joint derivative and does not prove Hartogs' harder theorem.",
+    "key_equation_ascii": "f(c + h) = average over circles of  prod_i 1 / (1 - h_i / z_i) * f(c + z)",
     "glossary_anchors": [
       "aqft-wightman"
-    ]
+    ],
+    "try_it": "Two power series that agree on a tiny interval agree everywhere. Test it: 1 + x + x^2 + ... and 1 / (1 - x) agree near 0, hence on all of (-1, 1). That rigidity is the whole mechanism."
   },
   "counterfactuals": [
     {
@@ -109,7 +111,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.FreeScalarJointAnalyticity.analyticOnNhd_of_differentiableOn",
-    "informal_claim": "Every jointly complex Frechet-differentiable function.",
+    "informal_claim": "A function on an open set of complex space-time that is complex differentiable there is analytic there.",
     "key_tactic_idioms": [
       "d-fold product Cau",
       "tube analytic cont"
@@ -118,5 +120,6 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Use the pure-kernel polydisc tube analyticity."
+  "open_next_step": "Extend the result to other free fields.",
+  "history": "Reeh and Schlieder published the theorem in 1961."
 }

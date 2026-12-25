@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves continuous four-torus functions with uniformly bounded analytic coordinate strip slices extend.",
-    "formal_envelope": "Covers continuous four-torus functions with uniformly bounded analytic periodic slices.",
-    "proof_engine": "Shifts one-variable periodic contour integrals to height plus-or-minus."
+    "plain_thesis": "If a periodic function of four variables extends to a strip in each variable separately, with one common bound, then it extends to a region in all four together.",
+    "formal_envelope": "The strips have half-width sigma > 0; the common region is smaller.",
+    "proof_engine": "Shifts the path of integration, which makes high frequencies small, and sums the series."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "CC0-1.0 pure-kernel module with zero sorrys, zero custom axioms."
+    "audit_notes": "Fully proved in our own code."
   },
   "literature": {
     "bib_keys": [
@@ -31,24 +31,24 @@
     "lineage": {
       "origin": {
         "bib_key": "ReedSimon1975",
-        "ref": "Vol. II, Sec. IX.3 strip-analytic Fourier decay",
-        "role": "Contour-shifted exponential Fourier bounds for strip-analytic functions"
+        "ref": "Section IX.3",
+        "role": "Links strips to exponential decay."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PhysProof.Analysis.ComplexAnalysis.UniformStripFourierE",
-        "role": "Clean-room Lean 4 joint strip Fourier extension on UnitAddTorus (Fin 4)"
+        "ref": "UniformStripFourierExtension",
+        "role": "Our own proof in four variables."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces Hartogs separate analyticity with uniform closed-strip slice bounds.",
+    "hypothesis_delta": "A uniform bound on the strips replaces Hartogs' deeper theorem.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Has UnitAddTorus.mFourierCoeff, lacks strip contour-shifted.",
-      "physlib_physlean": "Not formalized",
-      "coq_rocq": "Not formalized",
-      "isabelle_afp": "1D Fourier series exist without.",
-      "other_lean": "Original PhysProof separate-to-joint 4-torus strip."
+      "mathlib4": "Mathlib has Fourier coefficients on tori.",
+      "physlib_physlean": "No PhysLean formalization of this four-variable extension is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of this four-variable extension is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of this four-variable extension is recorded here.",
+      "other_lean": "No other Lean formalization of this four-variable extension is recorded here."
     }
   },
   "empirical": {
@@ -59,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Pure mathematical theorem valid for continuous UnitAddTorus (Fin).",
+      "validity_envelope": "Continuous periodic functions of four variables.",
       "where_idealization_breaks": [
-        "Zero strip width sigma = 0 yields."
+        "With sigma = 0 there is no decay and nothing to extend."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,20 +75,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Shifting periodic coordinate contours into closedStrip exponentially damps high-frequency Fourier modes via norm_coefficient_le.",
-    "paper_vs_kernel_trap": "One-variable strip bounds do not control the full product strip, so eqOn_smallStrip_of_real restricts to smallStrip.",
-    "key_equation_ascii": "||mFourierCoeff(g, n)|| <= C * exp(-2*pi*sigma*max_i |n_i|) => DifferentiableOn C (ex)",
+    "physical_picture": "The smoother a sound, the faster its overtones die away. If a periodic signal stays well-behaved when its time is nudged into the complex plane by a distance sigma, its Fourier overtones fall off exponentially at a rate set by sigma, and the signal extends to a whole region.",
+    "paper_vs_kernel_trap": "Good behaviour in each variable alone does not give the full product of strips. The sum of the series converges on `smallStrip`.",
+    "key_equation_ascii": "|g_n| <= C exp(-2 pi sigma max|n_i|)",
     "glossary_anchors": [
       "aqft-wightman",
       "assert-pure-kernel",
       "mathlib4"
-    ]
+    ],
+    "try_it": "The function 3 / (5 - 4 cos t) has overtones 1, 1/2, 1/4, 1/8 for frequencies 0, 1, 2, 3. It first blows up at height ln 2 above the real line, and exp(-n ln 2) = 1 / 2^n. The decay rate and the height are the same number."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Uniform coordinate strip-slice holomorphy and norm boun",
       "formal_binder": "(hs : HasStripSlices g σ C)",
-      "what_breaks_if_dropped": "Dropping uniform positive-width analytic strip slice bounds destroys exponential.",
+      "what_breaks_if_dropped": "Without a strip of positive width the overtones need not fall exponentially, and the series may diverge off the real torus.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -106,13 +107,13 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.UniformStripFourierExtension.differentiableOn_extension",
-    "informal_claim": "Continuous four-torus functions with nonnegative C-bounded analytic periodic slices.",
+    "informal_claim": "A continuous function on the four-dimensional torus with uniformly bounded extensions to strips in each variable extends to a complex differentiable function near the torus.",
     "key_tactic_idioms": [
       "horizontal periodic cont",
       "Fin.insertNth iterated t",
       "exponential M-test termw"
     ],
-    "anti_goodhart_lesson": "Proving extension_monomial and extension_pow guarantees the joint Fourier.",
+    "anti_goodhart_lesson": "Test the extension on single waves and their powers, where the answer is known.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -127,5 +128,6 @@
       }
     ]
   },
-  "open_next_step": "Generalize UnitAddTorus (Fin 4) joint strip Fourier extension."
+  "open_next_step": "Prove it in any number of variables.",
+  "history": "Paley and Wiener linked decay of the Fourier transform to strips in 1934. Hartogs treated several variables in 1906."
 }

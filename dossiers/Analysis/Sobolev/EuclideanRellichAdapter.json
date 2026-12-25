@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure-kernel Sobolev analysis adapter (scope=whole, E0, no physical dynamics) wrapping upstream EllipticPdes.",
-    "formal_envelope": "Re-exports IsCompactOperator for EllipticPdes.H1Graph.embL2 (volume : Measure E) Omega.",
-    "proof_engine": "Combines C^1_c Frechet-derivative L^2 translation bounds, isometric zero-extension."
+    "plain_thesis": "On a bounded region, functions with bounded total energy cannot keep varying for ever: every such sequence has a part that converges.",
+    "formal_envelope": "Holds in any finite dimension for functions that vanish at the edge.",
+    "proof_engine": "Bounds how much a function changes when it is shifted a little."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel CC0-1.0 adapter (12 theorems, scope=whole, perm_sorry=False, E0 pure Sobolev)."
+    "audit_notes": "Fully proved. The main proof comes from the vendored EllipticPdes library; this file adapts it."
   },
   "literature": {
     "bib_keys": [
@@ -31,24 +31,24 @@
     "lineage": {
       "origin": {
         "bib_key": "ReedSimon1975",
-        "ref": "Vol. II, Sections IX.2 & XIII.4",
-        "role": "Develops Sobolev L2 translation estimates and Rellich compactness criteria yielding discrete spectra."
+        "ref": "Section XIII.14",
+        "role": "Compactness criteria and discrete spectra."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "EllipticPdes.Spectrum.RellichGeneral & EuclideanRellich",
-        "role": "Adapts the Evans Appendix D Frechet-Kolmogorov and Rellich proof in EllipticPdes."
+        "ref": "EllipticPdes, vendored",
+        "role": "Supplies the main proof."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Isometric zero-extension lemmas (lpExtendByZero_norm_eq, h01_extendByZero_translation_modulus) require only MeasurableSet Omega.",
+    "hypothesis_delta": "Needs only that the region is measurable and bounded.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
-      "mathlib4": "Mathlib4 provides Lp, ContDiff, Haar.",
-      "physlib_physlean": "Not present in PhysLean/HepLean.",
-      "coq_rocq": "Coq/Rocq numerical PDE libraries formalize.",
-      "isabelle_afp": "Isabelle AFP covers Lp spaces.",
-      "other_lean": "Adapts vendored EllipticPdes Evans Appendix."
+      "mathlib4": "Mathlib has the function spaces and related inequalities.",
+      "physlib_physlean": "No PhysLean formalization of the Rellich theorem is recorded here.",
+      "coq_rocq": "No Rocq/Coq formalization of the Rellich theorem is recorded here.",
+      "isabelle_afp": "No Isabelle/AFP formalization of the Rellich theorem is recorded here.",
+      "other_lean": "No other Lean formalization of the Rellich theorem is recorded here."
     }
   },
   "empirical": {
@@ -59,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Pure mathematical Sobolev embedding theory (E0, no direct).",
+      "validity_envelope": "Bounded regions of finite-dimensional space.",
       "where_idealization_breaks": [
-        "Unbounded scattering domains (such as exterior regions)."
+        "Unbounded regions have continuous spectra and no such theorem."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,20 +75,21 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Bounding Dirichlet energy on a measurable domain controls translation moduli in `h01_extendByZero_translation_modulus` for compactness.",
-    "paper_vs_kernel_trap": "Textbooks identify H01 maps with zero-extended L2 functions implicitly, whereas `lpExtendByZero_norm_eq` keeps the extension explicit.",
-    "key_equation_ascii": "||tau_h(ext0 u) - ext0 u||_{L2(R^d)} <= ||h|| * ||u||_{H01(Omega)} ==> embL2(Omega) c",
+    "physical_picture": "Take infinitely many shapes of a drumhead whose total bending energy stays below a limit. Some of them must nearly coincide. Bounded size plus bounded energy leaves no room for endless variety, and that is why a finite drum has separate notes. This is the Rellich theorem.",
+    "paper_vs_kernel_trap": "A function on the region is extended by zero outside it, and `lpExtendByZero_norm_eq` checks that its size does not change.",
+    "key_equation_ascii": "|| u(. + h) - u || <= |h| * || grad u ||",
     "glossary_anchors": [
       "assert-pure-kernel",
       "mathlib4",
       "classical-choice"
-    ]
+    ],
+    "try_it": "Play a square drum. Its pitches are proportional to sqrt(m^2 + n^2) with m, n = 1, 2, 3 and so forth. Relative to the lowest they are 1, 1.58, 1.58, 2. Double the side and all notes move closer together."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Boundedness of spatial domain Omega",
       "formal_binder": "(hΩb : Bornology.IsBounded Ω)",
-      "what_breaks_if_dropped": "Without hOmegab : Bornology.IsBounded Omega (for example on Omega).",
+      "what_breaks_if_dropped": "On all of space a single bump can wander off to infinity, and no part of that sequence converges.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -106,16 +107,17 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Analysis.Sobolev.rellich_kondrachov_H01_isCompact",
-    "informal_claim": "For any measurable bounded subset Omega of a finite-dimensional real.",
+    "informal_claim": "For a bounded measurable region, the map from finite-energy functions vanishing at the edge into square-integrable functions is compact.",
     "key_tactic_idioms": [
       "have",
       "rw",
       "exact",
       "refine"
     ],
-    "anti_goodhart_lesson": "Proving IsCompactOperator (EllipticPdes.Sobolev.embL2 Omega) via genuine C^1_c Frechet-derivative.",
+    "anti_goodhart_lesson": "The proof uses the energy bound, not an assumed compactness.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Compose rellich_kondrachov_H01_isCompact with the Dirichlet Laplacian resolvent."
+  "open_next_step": "Deduce the separate notes of a bounded drum.",
+  "history": "Rellich proved the theorem in 1930, and Kondrachov extended it in 1945."
 }
