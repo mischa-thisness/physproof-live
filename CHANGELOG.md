@@ -5,6 +5,11 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- **One Verification per PhysProof Push (`.github/workflows/ci.yml`):** a push to PhysProof started the full verification of this repository twice, once for data that hadn't changed. Only the run on the new data is left. The data sync also ran the Lean hygiene check twice and now runs it once, with `--vendor-audit`.
+
 ## [0.19.63] - 2026-12-25
 
 ### Fixed
