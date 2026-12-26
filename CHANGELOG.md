@@ -5,6 +5,15 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.76] - 2026-12-26
+
+### Fixed
+- **Lean Source View (`public/live_panel.css`, `public/live_visits.js`):** since 0.19.70 the code stood at the right edge, because the LIVE panel used the same class name for one of its lines. The class of the panel has its own name now.
+- **"OPEN #LIVE" on the Lab Pages (`public/app.js`):** since 0.19.75 the button was missing on three pages and did nothing on `#lab/sweep`.
+
+### Added
+- **Two Tests (`tests/ui_consistency.test.mjs`):** the lab gets every function that it asks for, and the LIVE panel and the source view share no class name.
+
 ## [0.19.75] - 2026-12-26
 
 ### Removed
