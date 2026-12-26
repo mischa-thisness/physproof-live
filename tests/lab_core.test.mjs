@@ -15,7 +15,7 @@ const bytes = (name) => fs.readFileSync(path.join(PUB, name));
 const text = (name) => fs.readFileSync(path.join(PUB, name), 'utf8');
 const machine = await createMachine(bytes('core64.wasm'), bytes('riscv.wasm'));
 
-const [HALTED, TRAPPED, UNSUPPORTED] = [4, 5, 6];
+const [HALTED, TRAPPED, UNSUPPORTED] = [5, 6, 7];
 const words = (program) => {
   const view = new DataView(program.bytes.buffer);
   return Array.from({ length: program.bytes.length / 4 }, (_, i) => view.getUint32(4 * i, true));
@@ -126,7 +126,7 @@ test('rv64_asm.js gives the same words as LLVM', () => {
   assert.deepEqual(program.errors, []);
   assert.deepEqual(words(program).map(hex), LLVM.flatMap(([expected]) => expected.trim().split(' ')));
   const tested = new Set(LLVM.map(([, statement]) => statement.split(' ')[0]));
-  assert.deepEqual(INSTRUCTIONS.filter((name) => !tested.has(name)), ['call', 'la', 'tail'], 'LLVM uses two instructions for call and tail');
+  assert.deepEqual(INSTRUCTIONS.filter((name) => !tested.has(name) && !/^(mul|div|rem)/.test(name)), ['call', 'la', 'tail'], 'LLVM uses two instructions for call and tail');
 });
 
 test('rv64_asm.js: constants, addresses, data and labels', () => {
@@ -150,7 +150,7 @@ test('rv64_asm.js: constants, addresses, data and labels', () => {
 
 test('rv64_asm.js names the line and the problem', () => {
   for (const [statement, message] of [
-    ['mul a0, a1, a2', /This processor has no mul/],
+    ['mret', /This processor has no mret/],
     ['csrrw a0, mstatus, a1', /This processor has no csrrw/],
     ['add a0, a1', /add needs 3 operands, not 2/],
     ['addi a0, a0, 2048', /outside -2048 to 2047/],
@@ -185,7 +185,7 @@ test('core64.wasm is the file that was compared with the Lean model', () => {
 test('#lab/core: every example runs as it says, and circuit and emulator agree', () => {
   const results = Object.fromEntries(PROGRAMS.map(({ key, source }) => [key, run(source)]));
   for (const [key, { difference, memory }] of Object.entries(results)) assert.deepEqual([key, difference, memory], [key, null, -1]);
-  const { hello, sierpinski, mandelbrot, fibonacci, edges, multiply } = results;
+  const { hello, sierpinski, mandelbrot, fibonacci, edges, missing } = results;
   for (const result of [hello, sierpinski, mandelbrot, fibonacci]) assert.equal(result.phase, HALTED);
   assert.equal(hello.output, 'Hello from a circuit with a proof.\n');
 
@@ -210,7 +210,7 @@ test('#lab/core: every example runs as it says, and circuit and emulator agree',
   run(PROGRAMS.find(({ key }) => key === 'edges').source);
   assert.deepEqual([value('t1'), value('t2'), value('t3'), value('t4')], [0x1122334455667788n, 0x33445566n, 0x1122n, 0x11n]);
 
-  assert.deepEqual([multiply.phase, multiply.pc, multiply.instructions], [UNSUPPORTED, ORIGIN + 8, 2]);
+  assert.deepEqual([missing.phase, missing.pc, missing.instructions], [UNSUPPORTED, ORIGIN + 8, 2]);
 });
 
 test('#lab/core: the circuit and riscv.wasm agree on random programs, also on words that are no instruction', () => {
@@ -220,7 +220,7 @@ test('#lab/core: the circuit and riscv.wasm agree on random programs, also on wo
     return (seed >>> 8) % n;
   };
   const register = () => `x${random(32)}`;
-  const three = 'add sub sll slt sltu xor srl sra or and addw subw sllw srlw sraw'.split(' ');
+  const three = 'add sub sll slt sltu xor srl sra or and addw subw sllw srlw sraw mul mulh mulhsu mulhu div divu rem remu mulw divw divuw remw remuw'.split(' ');
   const immediate = 'addi slti sltiu xori ori andi addiw'.split(' ');
   const branches = 'beq bne blt bge bltu bgeu'.split(' ');
   const pick = (list) => list[random(list.length)];
@@ -243,7 +243,7 @@ test('#lab/core: the circuit and riscv.wasm agree on random programs, also on wo
         return `sb ${register()}, 0(x30)`;
       default:
         // Mostly a short instruction, sometimes one that the circuit lacks, a word close to an instruction or any word.
-        if (!random(8)) return `.word ${pick([0x02000033, 0x0200003b, 0x00001073, 0x30200073])}`;
+        if (!random(8)) return `.word ${pick([0x00001073, 0x30200073])}`;
         return random(3) ? `${pick(immediate)} x${random(30)}, ${register()}, 1` : `.word ${random(4) ? pick([0x00000067, 0x0000006f, 0x00001013, 0x0000101b, 0x0000501b, 0x0000000f, 0x00000063]) + (random(1 << 20) << 7) * 2 ** 5 : random(1 << 24) * 256 + random(256)}`;
     }
   };
@@ -341,7 +341,7 @@ test('#lab/core in Chrome: type, step, run, flip a bit, and stand still afterwar
     await until(() => status().includes('FINISHED'));
     out.finished = status();
     out.output = get('cr-output').textContent;
-    type('li a0, 1\\nmul a0, a0, a0');
+    type('li a0, 1\\nmret');
     out.errors = get('cr-errors').innerText;
     out.changed = status();
     type('loop: addi a0, a0, 1\\nj loop');
@@ -365,7 +365,7 @@ test('#lab/core in Chrome: type, step, run, flip a bit, and stand still afterwar
   assert.deepEqual(seen.lit.sort(), ['advance', 'operands', 'result']);
   assert.match(seen.finished, /All registers and all 64 KB of memory agree[^]*183 instructions · 585 clock cycles/);
   assert.equal(seen.output, 'Hello from a circuit with a proof.\n');
-  assert.match(seen.errors, /LINE 2[^]*This processor has no mul/);
+  assert.match(seen.errors, /LINE 2[^]*This processor has no mret/);
   assert.match(seen.changed, /The program has errors/);
   assert.match(seen.running, /RUNNING/);
   assert.match(seen.paused, /PAUSED/);

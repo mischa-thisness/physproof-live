@@ -58,10 +58,86 @@ send:
 `,
   },
   {
+    key: 'pi',
+    label: '200 digits of pi',
+    source: `# Prints 200 digits of pi with whole numbers only (the spigot of Rabinowitz and Wagon).
+# Every four digits take one pass over the table, with four
+# multiplications or divisions per entry.
+.equ TERMS, 700             # 14 entries for every 4 digits
+    li   s0, 0x10000000     # UART
+    la   s1, table
+    li   s4, 10000
+    li   s5, '.'            # printed after the first digit
+    li   s6, 0              # digits in this line
+
+    li   t0, 2000
+    li   t1, TERMS
+    mv   t2, s1
+fill:
+    sw   t0, 0(t2)
+    addi t2, t2, 4
+    addi t1, t1, -1
+    bgez t1, fill
+
+    li   s2, TERMS          # entries that still matter
+    li   s3, 0              # four digits that wait for a carry
+group:
+    li   a0, 0
+    mv   t1, s2
+    slli t2, s2, 1
+entry:
+    slli t3, t1, 2
+    add  t3, t3, s1
+    lw   t4, 0(t3)
+    mul  t4, t4, s4
+    add  a0, a0, t4
+    addi t2, t2, -1
+    remu t5, a0, t2
+    sw   t5, 0(t3)
+    divu a0, a0, t2
+    addi t2, t2, -1
+    addi t1, t1, -1
+    beqz t1, print
+    mul  a0, a0, t1
+    j    entry
+
+print:
+    divu a1, a0, s4
+    add  a1, a1, s3
+    remu s3, a0, s4
+    li   t0, 1000
+digit:
+    divu t1, a1, t0
+    remu a1, a1, t0
+    addi t1, t1, '0'
+    sb   t1, 0(s0)
+    beqz s5, no_point
+    sb   s5, 0(s0)
+    li   s5, 0
+no_point:
+    li   t1, 10
+    divu t0, t0, t1
+    bnez t0, digit
+
+    addi s6, s6, 4
+    li   t1, 40
+    blt  s6, t1, same_line
+    li   t1, '\\n'
+    sb   t1, 0(s0)
+    li   s6, 0
+same_line:
+    addi s2, s2, -14
+    bgtz s2, group
+    wfi
+
+.align 2
+table:                      # the entries go behind the program
+`,
+  },
+  {
     key: 'mandelbrot',
     label: 'Mandelbrot set',
-    source: `# The Mandelbrot set. There is no multiplier: 'times' adds and shifts.
-# Numbers have 10 binary places.
+    source: `# The Mandelbrot set. Numbers have 10 binary places, so a product needs a shift by 10.
 .equ FOUR, 4096             # 4 * 2^10
 .equ LIMIT, 40
     li   s0, 0x10000000     # UART
@@ -73,21 +149,16 @@ point:
     li   s4, 0
     li   s5, 0              # steps
 step:
-    mv   a0, s3
-    mv   a1, s3
-    call times
-    mv   s6, a2             # square of the real part
-    mv   a0, s4
-    mv   a1, s4
-    call times
-    mv   s7, a2             # square of the imaginary part
+    mul  s6, s3, s3         # square of the real part
+    srai s6, s6, 10
+    mul  s7, s4, s4         # square of the imaginary part
+    srai s7, s7, 10
     add  t0, s6, s7
     li   t1, FOUR
     bgt  t0, t1, draw       # |z| > 2: the point is outside
-    mv   a0, s3
-    mv   a1, s4
-    call times
-    slli s4, a2, 1
+    mul  s4, s3, s4
+    srai s4, s4, 10
+    slli s4, s4, 1
     add  s4, s4, s1
     sub  s3, s6, s7
     add  s3, s3, s2
@@ -110,23 +181,6 @@ draw:
     blt  s1, t0, line
     wfi
 
-# a2 = a0 * a1, with 10 binary places
-times:
-    li   a2, 0
-    bgez a1, bits
-    neg  a0, a0
-    neg  a1, a1
-bits:
-    andi t0, a1, 1
-    beqz t0, skip
-    add  a2, a2, a0
-skip:
-    slli a0, a0, 1
-    srli a1, a1, 1
-    bnez a1, bits
-    srai a2, a2, 10
-    ret
-
 shades: .ascii " .,:;=+*%#@"
 `,
   },
@@ -134,7 +188,6 @@ shades: .ascii " .,:;=+*%#@"
     key: 'fibonacci',
     label: 'Fibonacci numbers',
     source: `# Prints Fibonacci numbers up to the largest one that fits into 64 bits.
-    li   s0, 0x10000000     # UART
     li   s1, 0
     li   s2, 1
 again:
@@ -148,38 +201,50 @@ again:
     call decimal
     wfi
 
-# Prints a0. Without a divider: subtract powers of ten and count.
+# Prints a0. The digits come from the right, so they go into a buffer first.
 decimal:
-    la   t1, powers
-    li   t2, 0              # has a digit been printed?
+    li   t0, 0x10000000     # UART
+    la   t1, line_end
+    li   t2, 10
 digit:
-    ld   t3, 0(t1)
-    li   t4, '0'
-subtract:
-    bltu a0, t3, counted
-    sub  a0, a0, t3
-    addi t4, t4, 1
-    li   t2, 1
-    j    subtract
-counted:
-    beqz t2, leading_zero
-    sb   t4, 0(s0)
-leading_zero:
-    addi t1, t1, 8
-    li   t5, 10
-    bne  t3, t5, digit
-    addi a0, a0, '0'        # the last digit
-    sb   a0, 0(s0)
-    li   t4, '\\n'
-    sb   t4, 0(s0)
+    remu t3, a0, t2
+    divu a0, a0, t2
+    addi t3, t3, '0'
+    addi t1, t1, -1
+    sb   t3, 0(t1)
+    bnez a0, digit
+send:
+    lbu  t3, 0(t1)
+    beqz t3, sent
+    sb   t3, 0(t0)
+    addi t1, t1, 1
+    j    send
+sent:
     ret
 
-.align 3
-powers:
-    .dword 10000000000000000000, 1000000000000000000, 100000000000000000
-    .dword 10000000000000000, 1000000000000000, 100000000000000, 10000000000000
-    .dword 1000000000000, 100000000000, 10000000000, 1000000000, 100000000
-    .dword 10000000, 1000000, 100000, 10000, 1000, 100, 10
+buffer: .zero 20            # the largest number has 20 digits
+line_end: .asciz "\\n"
+`,
+  },
+  {
+    key: 'division',
+    label: 'Division by zero',
+    source: `# On RISC-V a division never stops the program. The results are in the registers below.
+    li   s0, 7
+    li   s1, 0
+    div  a0, s0, s1         # 7 / 0 gives -1: all 64 bits are 1
+    rem  a1, s0, s1         # the remainder is the first number: 7
+    li   s2, 1
+    slli s2, s2, 63         # the smallest signed number, -2^63
+    li   s3, -1
+    div  a2, s2, s3         # 2^63 does not fit into 64 bits: the result is -2^63 again
+    rem  a3, s2, s3         # 0
+    li   s4, -7
+    li   s5, 2
+    div  a4, s4, s5         # -3: rounded towards zero
+    rem  a5, s4, s5         # -1: the sign of the first number
+    mulh a6, s2, s2         # the upper 64 bits of 2^126
+    wfi
 `,
   },
   {
@@ -202,12 +267,12 @@ data: .zero 16
 `,
   },
   {
-    key: 'multiply',
+    key: 'missing',
     label: 'An instruction it lacks',
-    source: `# The processor has no multiplier. It stops before the instruction and changes nothing.
+    source: `# The processor has no control registers. It stops before the instruction and changes nothing.
     li   a0, 6
     li   a1, 7
-    .word 0x02b50533        # mul a0, a0, a1
+    .word 0xc0002573        # csrr a0, cycle
     wfi
 `,
   },

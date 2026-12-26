@@ -75,6 +75,7 @@ export function activeConnections(phase, on) {
   if (phase === 0) return ['fetch'];
   if (phase === 1) return ['word', 'numbers'];
   if (phase === 3) return ['loaded', 'advance'];
+  if (phase === 4) return on('md_done') ? ['operands', 'result', 'advance'] : ['operands', 'result'];
   if (phase !== 2) return [];
   const active = ['operands'];
   if (on('is_load') || on('is_store')) active.push('address');
@@ -82,7 +83,7 @@ export function activeConnections(phase, on) {
   if (on('uart_we')) active.push('sent');
   if (on('write_rd')) active.push('result');
   if (on('jump')) active.push('target');
-  if (!on('unsupported') && !on('trap') && !on('start_load')) active.push('advance');
+  if (!on('unsupported') && !on('trap') && !on('start_load') && !on('md_start')) active.push('advance');
   return active;
 }
 
@@ -105,6 +106,7 @@ export function describeCycle({ phase, wire, disassemble, cause, value }) {
       if (on('is_wfi')) return 'Execute: wfi stops the processor.';
       if (on('is_fence')) return 'Execute: a fence has nothing to do here, because the memory is always in order.';
       if (on('uart_we')) return `Execute: the byte ${hex(wire('uart_data'), 2)} goes to the output.`;
+      if (on('md_start')) return 'Execute: the unit for multiplication and division takes the absolute values of both numbers. 64 rounds with one bit each follow.';
       if (on('is_store')) return on('store') ? `Execute: ${count(Number(wire('size')) + 1)} byte${on('is_byte') ? '' : 's'} of ${hex(wire('b'))} go to address ${at}.` : `Execute: the store to ${at} has no effect.`;
       if (on('start_load')) return `Execute: the address is ${at}. The memory starts to read there.`;
       if (on('is_branch')) return on('taken') ? `Execute: the condition holds. The program goes on at ${hex(wire('target'))}.` : 'Execute: the condition does not hold. The program goes on with the next instruction.';
@@ -113,6 +115,12 @@ export function describeCycle({ phase, wire, disassemble, cause, value }) {
     }
     case 'memory':
       return `Memory: the loaded value ${hex(wire('loaded'))} goes ${destination()}.`;
+    case 'multiply or divide': {
+      const round = `Round ${65 - Number(wire('cnt'))} of 64`;
+      if (on('md_done')) return `Last cycle: the result ${hex(wire('md_val'))}, with its sign, goes ${destination()}.`;
+      if (wire('f3') & 4n) return on('md_fits') ? `${round}: the divisor ${hex(wire('b'))} fits into ${hex(wire('md_rest'))} and is subtracted. The next bit of the quotient is 1.` : `${round}: the divisor ${hex(wire('b'))} does not fit into ${hex(wire('md_rest'))}. The next bit of the quotient is 0.`;
+      return `${round}: the lowest bit of a is ${wire('a') & 1n}, so ${wire('a') & 1n ? hex(wire('b')) : 'nothing'} is added to hi. Then hi and a move one place to the right.`;
+    }
     case 'halted':
       return 'The program has ended with wfi.';
     case 'trapped':
@@ -282,7 +290,7 @@ export async function mountCoreLabPanel(container) {
   // Circuit
   const circuit = card('THE CIRCUIT IN THIS CLOCK CYCLE');
   const phases = el('ol', 'cr-phases');
-  const phaseItems = ['FETCH', 'DECODE', 'EXECUTE', 'MEMORY'].map((label) => el('li', 'cr-phase', label));
+  const phaseItems = ['FETCH', 'DECODE', 'EXECUTE', 'MEMORY', 'MULTIPLY OR DIVIDE'].map((label) => el('li', 'cr-phase', label));
   phases.append(...phaseItems);
   circuit.head.append(phases);
   const sentence = el('p', 'cr-p cr-sentence');
@@ -345,11 +353,12 @@ export async function mountCoreLabPanel(container) {
   const list = el('dl', 'cr-claims');
   const claim = (term, text) => list.append(el('dt', '', term), el('dd', '', text));
   claim('Proved', 'After a reset, for every content of the memory and of the registers and for every number of instructions, the circuit described in Lean has the program counter, registers, memory and output of the RISC-V model. Or it has stopped earlier: at wfi, at an exception with the same cause and value, or before an instruction that it lacks. The proof uses only the three standard axioms of Lean (propext, Classical.choice, Quot.sound).');
+  claim('Same time for all numbers', 'A multiplication or division always takes 68 clock cycles, whatever the numbers are. This is part of the proof, division by zero included.');
   claim('Tested', `The way from Lean to this page: a printer writes the circuit as Verilog, Yosys and clang turn that into WebAssembly. None of the three is verified. The result ran ${count(compared?.programs)} programs, most of them random, and was compared with the Lean model after each of ${count(compared?.instructions)} instructions. Differences: ${count(compared?.differences)}.`);
   claim('Compared here', 'While your program runs, a separate RISC-V emulator written in Rust runs it too. After every instruction the page compares all registers, the program counter, the output and exceptions, and at the end the whole memory. The emulator is not the Lean model.');
-  claim('Not covered', 'The processor has no multiplication, division, interrupts, exception handlers, control registers or memory protection. It has not run on an FPGA, and nobody has made a chip of it.');
+  claim('Not covered', 'The processor has no interrupts, exception handlers, control registers or memory protection. It has not run on an FPGA, and nobody has made a chip of it.');
   const links = el('div', 'cr-row');
-  for (const [label, path] of [['CIRCUIT IN LEAN ↗', 'PhysProofSoC/Core64.lean'], ['THEOREM ↗', 'PhysProofSoC/Core64Correct.lean'], ['VERILOG ↗', 'rtl/pp_rv64i_core.v']]) {
+  for (const [label, path] of [['CIRCUIT IN LEAN ↗', 'PhysProofSoC/Core64.lean'], ['THEOREM ↗', 'PhysProofSoC/Core64Correct.lean'], ['VERILOG ↗', 'rtl/pp_rv64im_core.v']]) {
     const link = el('a', 'btn btn-xs', label);
     link.href = REPOSITORY + path;
     link.target = '_blank';
@@ -529,6 +538,7 @@ export async function mountCoreLabPanel(container) {
     const text = machine.disassemble(word);
     const register = (shift) => REGISTERS[(word >>> shift) & 31];
     const executing = state.phase === 2;
+    const inRounds = PHASES[state.phase] === 'multiply or divide';
     const isAccess = executing && (on('is_load') || on('is_store'));
     put(values.pc, hex(wire('pc')));
     put(values.phase, PHASES[state.phase]);
@@ -538,13 +548,13 @@ export async function mountCoreLabPanel(container) {
     put(values.word, state.cycles ? hex(word, 8) : MISSING);
     put(values.text, state.cycles ? text : 'nothing read yet');
     put(values.a, hex(wire('a')));
-    put(values.aNote, `a: value of ${register(15)}`);
+    put(values.aNote, inRounds ? 'a: lower half of the pair' : `a: value of ${register(15)}`);
     put(values.b, hex(wire('b')));
-    put(values.bNote, `b: value of ${register(20)}`);
+    put(values.bNote, inRounds ? (wire('f3') & 4n ? 'b: divisor' : 'b: added number') : `b: value of ${register(20)}`);
     put(values.result, hex(wire('result')));
     put(values.resultNote, on('write_rd') ? `result, goes to ${REGISTERS[Number(wire('rd'))]}` : 'result, not stored');
-    put(values.address, hex(wire('addr')));
-    put(values.addressNote, isAccess ? 'address in memory' : 'address, not used');
+    put(values.address, hex(wire(inRounds ? 'hi' : 'addr')));
+    put(values.addressNote, inRounds ? 'hi: upper half of the pair' : isAccess ? 'address in memory' : 'address, not used');
     put(values.sent, on('uart_we') ? hex(wire('uart_data'), 2) : 'nothing');
     put(values.sentNote, on('uart_we') ? 'byte sent' : 'in this cycle');
     const active = new Set(activeConnections(state.phase, on));

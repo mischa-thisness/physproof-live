@@ -1,4 +1,4 @@
-// A small assembler for RV64I, for the programs that a visitor types on #lab/core. It has no DOM access.
+// A small assembler for RV64IM, for the programs that a visitor types on #lab/core. It has no DOM access.
 // It follows the syntax of the GNU assembler for what it knows and reports everything else with a line number.
 
 export const ORIGIN = 0x80000000;
@@ -23,6 +23,8 @@ const OPS = {
   slli: SHIFT(1), srli: SHIFT(5), srai: SHIFT(5, 0x400), slliw: SHIFT(1, 0, 0x1b), srliw: SHIFT(5, 0, 0x1b), sraiw: SHIFT(5, 0x400, 0x1b),
   add: R(0), sub: R(0, 0x20), sll: R(1), slt: R(2), sltu: R(3), xor: R(4), srl: R(5), sra: R(5, 0x20), or: R(6), and: R(7),
   addw: R(0, 0, 0x3b), subw: R(0, 0x20, 0x3b), sllw: R(1, 0, 0x3b), srlw: R(5, 0, 0x3b), sraw: R(5, 0x20, 0x3b),
+  mul: R(0, 1), mulh: R(1, 1), mulhsu: R(2, 1), mulhu: R(3, 1), div: R(4, 1), divu: R(5, 1), rem: R(6, 1), remu: R(7, 1),
+  mulw: R(0, 1, 0x3b), divw: R(4, 1, 0x3b), divuw: R(5, 1, 0x3b), remw: R(6, 1, 0x3b), remuw: R(7, 1, 0x3b),
   fence: FIXED(0x0ff0000f), 'fence.i': FIXED(0x0000100f), ecall: FIXED(0x00000073), ebreak: FIXED(0x00100073), wfi: FIXED(0x10500073),
 };
 
@@ -38,7 +40,7 @@ const PSEUDO = {
   j: [1, 'jal zero, $1'], call: [1, 'jal ra, $1'], tail: [1, 'jal zero, $1'], jr: [1, 'jalr zero, 0($1)'], ret: [0, 'jalr zero, 0(ra)'],
 };
 const DATA = { '.byte': 1, '.half': 2, '.short': 2, '.word': 4, '.dword': 8, '.quad': 8 };
-const MISSING = /^(mul|mulh|mulhu|mulhsu|mulw|div|divu|divw|divuw|rem|remu|remw|remuw|csr\w+|mret|sret|sfence\.vma)$/;
+const MISSING = /^(csr\w+|rdcycle|rdtime|rdinstret|mret|sret|sfence\.vma)$/;
 export const INSTRUCTIONS = Object.freeze([...Object.keys(OPS), ...Object.keys(PSEUDO), 'li', 'la'].sort());
 
 const sext = (value, bits) => BigInt.asIntN(bits, value);
@@ -259,7 +261,7 @@ function statement(name, rest, args, pc, symbols) {
     return words([[op, ...operands.split(', ').map((o) => o.replace(/\$(\d)/, (_, i) => args[i - 1]))]]);
   }
   if (Object.hasOwn(OPS, name)) return words([[name, ...args]]);
-  if (MISSING.test(name)) fault(`This processor has no ${name}. The proof covers RV64I without multiplication, division and control registers.`);
+  if (MISSING.test(name)) fault(`This processor has no ${name}. The proof covers RV64IM without control registers.`);
   return fault(`I don't know "${name}".`);
 }
 

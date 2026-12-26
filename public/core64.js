@@ -1,12 +1,12 @@
-// Runs a program on the RV64I circuit of physproof-system (`core64.wasm`, compiled from the printed Verilog) and on the RISC-V
+// Runs a program on the RV64IM circuit of physproof-system (`core64.wasm`, compiled from the printed Verilog) and on the RISC-V
 // emulator of this site (`riscv.wasm`), and compares the two after every instruction. It has no DOM access.
 const { ORIGIN, RAM_BYTES } = await import(`./rv64_asm.js${new URL(import.meta.url).search}`);
 
-export const PHASES = Object.freeze(['fetch', 'decode', 'execute', 'memory', 'halted', 'trapped', 'unsupported']);
+export const PHASES = Object.freeze(['fetch', 'decode', 'execute', 'memory', 'multiply or divide', 'halted', 'trapped', 'unsupported']);
 const FETCH = 0;
-const HALTED = 4;
-const TRAPPED = 5;
-const UNSUPPORTED = 6;
+const HALTED = 5;
+const TRAPPED = 6;
+const UNSUPPORTED = 7;
 
 export const CAUSES = Object.freeze({
   0: 'jump to an address that is not a multiple of 4',
@@ -44,7 +44,10 @@ export async function createMachine(coreBytes, modelBytes) {
     wires.push({ name: new TextDecoder().decode(memory.subarray(start, memory.indexOf(0, start))), width: core.core_signal_width(i), index: i });
   }
   const wireIndex = new Map(wires.map((wire) => [wire.name, wire.index]));
-  const wire = (name) => unsigned(core.core_signal(wireIndex.get(name)));
+  const wire = (name) => {
+    const i = wireIndex.get(name);
+    return unsigned(core.core_signal(i)) | (unsigned(core.core_signal_high(i)) << 64n);
+  };
 
   // The memories of both programs have their final size now, so these views stay valid.
   const coreWords = new Uint32Array(core.memory.buffer, core.core_regs(), 64);

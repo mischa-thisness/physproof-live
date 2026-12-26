@@ -5,6 +5,14 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- **The Processor Multiplies and Divides (`public/core64.wasm`, `public/core64.js`, `public/lab_core.js`, `public/rv64_asm.js`, `public/core64_programs.js`, `tests/lab_core_muldiv.test.mjs`):** the circuit on `#lab/core` now has all 13 instructions of the RISC-V M extension, and its proof covers them, division by zero and overflow included. Each takes 68 clock cycles, whatever the numbers. ONE CYCLE goes through the 64 rounds and says what each one does. Two new examples print 200 digits of pi and show what a division by zero gives; the Mandelbrot set and the Fibonacci numbers use the new instructions. The browser version agreed with the Lean model on 1,037,984 instructions.
+
+### Changed
+- **Texts About the Processor (`crates/physproof-tips/src/catalog.rs`, `public/tips.wasm`, `public/lab.js`):** they said that it has no multiplication.
+
 ## [0.19.69] - 2026-12-26
 
 ### Changed

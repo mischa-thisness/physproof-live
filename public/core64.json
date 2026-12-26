@@ -1,14 +1,14 @@
 {
-  "verilog": "silicon/rtl/pp_rv64i_core.v",
-  "verilog_sha256": "c69c058e146336dcbbd6aa6f7b2b355b41510ae02e01169431ff4f4061b9d3b8",
-  "wasm_sha256": "093a5b5f8589500f02dea62724dd5561d26293a2cafa819dc2dcacfaf65a3a31",
-  "wasm_bytes": 83551,
+  "verilog": "silicon/rtl/pp_rv64im_core.v",
+  "verilog_sha256": "61a796c734c2ed66a2024d960eeba1d6454deec5181e6d21530a190da73b9f15",
+  "wasm_sha256": "7135d76bd169c55ba7650f61dea3af526a01c9c859b0f15f6ed8031ab9c62e69",
+  "wasm_bytes": 90459,
   "yosys": "yowasp-yosys 0.72.0.0.post1310",
   "clang": "Ubuntu clang version 18.1.3 (1ubuntu1)",
   "wasm_opt": "wasm-opt version 108",
   "compared": {
-    "programs": 20328,
-    "instructions": 1040551,
+    "programs": 20329,
+    "instructions": 1037984,
     "differences": 0
   }
 }
