@@ -5,6 +5,11 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- **Faster Lean Hygiene Check (`scripts/check_lean_hygiene.py`):** the lexer jumps over plain text instead of reading each character in Python, each file is read once instead of twice, and a rule about a forbidden word is skipped where the word doesn't occur. With `--vendor-audit` it needs 40 instead of 149 seconds. The report is the same, also for a copy of PhysProof with 1,200 damaged files.
+
 ## [0.19.63] - 2026-12-25
 
 ### Fixed
