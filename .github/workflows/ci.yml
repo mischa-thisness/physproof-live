@@ -32,7 +32,8 @@ concurrency:
 
 jobs:
   verify:
-    if: github.event_name != 'schedule'
+    # A push to PhysProof changes nothing in this repository, and sync-corpus runs the same `npm run verify` on the new data.
+    if: github.event_name != 'schedule' && github.event_name != 'repository_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -242,7 +243,8 @@ jobs:
         if: steps.drift.outputs.needs_sync == 'true'
         run: |
           set -o pipefail
-          python scripts/verify_dossiers.py --physproof-dir _physproof_src --system-dir _physproof_system_src --env-manifest _fresh/env-manifest.json --citation-lock _physproof_src/citation_lock.json 2>&1 | tee "$RUNNER_TEMP/verify.log"
+          # The hygiene step above already ran the same check with --vendor-audit.
+          python scripts/verify_dossiers.py --skip-hygiene --physproof-dir _physproof_src --system-dir _physproof_system_src --env-manifest _fresh/env-manifest.json --citation-lock _physproof_src/citation_lock.json 2>&1 | tee "$RUNNER_TEMP/verify.log"
 
       - name: Gate R2 upload behind full npm run verify against _fresh artifacts
         if: steps.drift.outputs.needs_sync == 'true'
