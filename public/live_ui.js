@@ -3894,7 +3894,8 @@ export function createLiveUi(ctx) {
 
   const livePaneEl = ctx.livePaneEl;
   // The header shows with its style, and the parts under it once the first message says which machines are at work.
-  // Without the wait, everything on the panel jumps down when they come. After 700 ms it shows what it has.
+  // Without the wait, everything on the panel jumps down when they come. After 700 ms it shows what it has, and after
+  // 3 s also without a style sheet that could not be loaded.
   let hasFirstMessage = false;
   let hasCss = false;
   const showParts = () => {
@@ -3904,10 +3905,12 @@ export function createLiveUi(ctx) {
     hasFirstMessage = true;
     showParts();
   };
-  ensureLiveIntelCss().then(() => {
+  const cssDone = () => {
     hasCss = true;
     showParts();
-  });
+  };
+  ensureLiveIntelCss().then(cssDone);
+  setTimeout(cssDone, 3000);
   setTimeout(firstMessageDone, 700);
   const liveFeedEl = el('live-feed');
   const liveFeedLeanOsEl = el('live-feed-lean-os');
