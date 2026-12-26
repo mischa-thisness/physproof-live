@@ -28,6 +28,9 @@ Read `README.md`, `CHANGELOG.md`, and `public/llms.txt` for full architecture, r
 - **Here, Claude May Also Deploy:** the policy above covers `npm run deploy` as well, under the deploy rules in this file.
 - **One Source for Shared Texts:** `docs/shared/*.md` holds the texts that the repositories share (authorship, Do Not Claim, the repository table, the model policy). Change them there, then run `python scripts/docs_gate.py write --repo DIR` in every repository. `docs_gate.py check` also compares figures with `docs/facts.json` and strong hardware words with `docs/CLAIMS.md`.
 
+- **Page Texts Say Only What the Theorem Says:** Before you write `plain_thesis`, `formal_envelope`, a tooltip or a journal entry, read the statement of the theorem with every hypothesis. Name each hypothesis that carries part of the result ("if ...", "assuming ..."), also when it is hidden in a structure or in an argument such as `h_opt`. Say it with "if" or "assuming": describing an object so that it happens to meet the hypothesis ("the best blend") is not enough. A physical law or bound that the theorem takes as a hypothesis is an "if", not a fact: "if the bound holds, then ...", also for a second result. A small probability is not "never", and one example is not the general case. Never write a number, a checker result or an identifier for which you have no record: say that it is not recorded.
+- **A Live Feed Card Needs a Title, a Summary and a Link:** `python scripts/emit_session_dispatch.py --title "..." --summary "..."` plus at least one of `--journal ID`, `--doc PATH`, `--verify KEY`, `--lab SUITE`, `--soc VIEW`, `--os VIEW`, `--engine VIEW`, `--metal PATH`. Add `--dry-run` to read the card without sending it. A card that was sent can't be taken back.
+
 ## Verification Gate
 ```bash
 npm run verify   # Builds all 12 repo Rust->Wasm crates, typechecks Worker, runs 200+ unit tests, 20-Gate dossiers, and zero-PII scan

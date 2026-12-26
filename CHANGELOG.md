@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.71] - 2026-12-26
+
+### Added
+- **Lean Style Check (`scripts/check_lean_hygiene.py`, `tests/check_lean_hygiene.test.mjs`):** finds `--` comments and registry texts over their limit, which so far only the two-hour root build noticed. `--files` checks single files in seconds.
+- **Citation Copy (`scripts/verify_dossiers.py`):** stops when `public/data/citation-lock.json` differs from PhysProof's list. GitHub's check reads the copy, so a stale one passed here and failed there.
+- **Rules for Agents (`AGENTS.md`):** page texts name every hypothesis, and what a live feed card needs.
+
 ### Fixed
 - **GPU Sweep Page (`public/data/lab-sweep.json`, `public/lab_sweep.js`):** numbers that the run did not measure are gone: the final black-hole masses and areas and the area-law evidence built on them, R-hat, the float64 comparison, the Bayes factors for shifted supernova data, a curve that was another one times 0.42, and 14 canaries that compared typed-in values with themselves. The limit on the new particle is called an expected limit, because it uses no observed counts. The page says that Lean checks 21 of the 249 control regions.
 - **Check Mark on the Wrong Proof (`public/kernel_ui.js`):** clicking a heavy proof while another one was running gave the heavy one the other's result.
