@@ -152,7 +152,7 @@ const BLOCK_DEFS = [
     id: 'tt_um_physproof_guard',
     title: 'Tiny Tapeout Guard Tile (SKY130)',
     short: 'TT GUARD WRAPPER',
-    sub: 'SKY130A Sign-Off · Physical TCB Target',
+    sub: 'SKY130A demo layout · never made',
     x: 0.3625, y: 0.725, w: 0.275, h: 0.235,
     tier: 'physical_tcb',
     ecp5Key: 'tt_um_physproof_guard',
@@ -371,13 +371,24 @@ export function ctMulBadge(manifest) {
   return { audited: badges.every((badge) => badge.audited), text: [...new Set(badges.map((badge) => badge.text))].join(' / ') };
 }
 
+/** Whether the layout is clean (DRC, LVS, antenna). Its timing can still be missed: see dieTiming. */
+const isLaidOut = (sky) => sky?.status === 'pass' || sky?.status === 'timing_missed';
+
+/** Whether the layout keeps its target clock, in words. */
+export function dieTiming(sky) {
+  if (sky?.status === 'pass') return `timing met, up to ${shown(sky.fmax_mhz)} MHz`;
+  if (sky?.status !== 'timing_missed') return 'timing not known';
+  const target = sky.clock_period_ns ? ` of ${Math.round(1000 / sky.clock_period_ns)}` : '';
+  return `TIMING NOT MET: ${shown(sky.fmax_mhz)}${target} MHz`;
+}
+
 /** The two result lines of the die view while /soc-die.bin is missing. */
 export function dieResultLines(manifest) {
   const sky = manifest?.eda?.sky130_librelane;
   const guard = manifest?.eda?.yosys_ecp5?.modules?.tt_um_physproof_guard;
   return [
     sky
-      ? `SKY130A: ${shown(sky.ppls_cell_count)} cells · ${shown(sky.die_w_um)}×${shown(sky.die_h_um)} µm · DRC=${shown(sky.magic_drc_errors)}`
+      ? `SKY130A: ${dieTiming(sky)} · ${shown(sky.ppls_cell_count)} cells · DRC=${shown(sky.magic_drc_errors)}`
       : 'SKY130A: no sign-off in /soc.json',
     guard
       ? `ECP5: tt_um_physproof_guard · ${shown(guard.lut4)} LUT4 · ${shown(guard.ccu2c)} CCU2C · ${shown(guard.ff)} FF · ${shown(guard.dsp_mult18)} DSP`
@@ -398,7 +409,7 @@ export function conveyorStages(manifest, { wasmBytes, die, liveStage } = {}) {
   const pure = countWhere(ax.theorems, 'pure_kernel', Boolean);
   const sorries = countWhere(ax.theorems, 'axioms', (axioms) => axioms.includes('sorryAx'));
   const seconds = (run) => `${shown(run?.elapsed_s)}s`;
-  const signedOff = sky?.status === 'pass';
+  const laidOut = isLaidOut(sky);
 
   const stages = [
     {
@@ -430,13 +441,13 @@ export function conveyorStages(manifest, { wasmBytes, die, liveStage } = {}) {
       ok: lint?.status === 'pass' && sim?.status === 'pass',
     },
     {
-      title: signedOff ? 'ECP5 + SKY130 GDSII' : 'YOSYS ECP5 + EQUIV',
+      title: laidOut ? 'ECP5 + SKY130 GDSII' : 'YOSYS ECP5 + EQUIV',
       needs: [proved, equivRuns?.length, tiles],
-      metric: signedOff
+      metric: laidOut
         ? `${proved}/${equivRuns?.length} EQ · ${shown(sky.die_w_um)}×${shown(sky.die_h_um)}µm`
         : `${proved}/${equivRuns?.length} EQUIV · ${tiles} TILES`,
-      sub: signedOff
-        ? `SKY130 ${shown(sky.ppls_cell_count)} cells · DRC=${shown(sky.magic_drc_errors)} LVS=${shown(sky.netgen_lvs_errors)}`
+      sub: laidOut
+        ? `${shown(sky.ppls_cell_count)} cells · ${sky.status === 'pass' ? 'TIMING MET' : 'TIMING NOT MET'}`
         : liveStage || (die ? `SKY130 PPLS ${die.cellCount} cells` : 'SKY130 PPLS not loaded'),
       ok: equiv?.status === 'pass' && ecp5?.status === 'pass',
     },
@@ -1285,10 +1296,11 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         ? `SKY130A Physical Silicon — ${sky.design_name}`
         : 'SKY130A Physical Silicon Die (tt_um_physproof_guard)';
       const badge = document.createElement('span');
-      if (dieData && sky?.status === 'pass') {
-        badge.className = 'badge c-pure';
-        badge.dataset.tipKey = 'soc.badge.gdsii';
-        badge.textContent = `GDSII + PPLS · DRC=${shown(sky.magic_drc_errors)} · LVS=${shown(sky.netgen_lvs_errors)}`;
+      if (dieData && isLaidOut(sky)) {
+        const met = sky.status === 'pass';
+        badge.className = met ? 'badge c-pure' : 'badge c-sorry';
+        badge.dataset.tipKey = met ? 'soc.badge.gdsii' : 'soc.badge.ppls_live';
+        badge.textContent = `DRC=${shown(sky.magic_drc_errors)} · LVS=${shown(sky.netgen_lvs_errors)} · ${met ? 'TIMING MET' : 'TIMING NOT MET'}`;
       } else if (dieData) {
         badge.className = 'badge c-pure';
         badge.dataset.tipKey = 'soc.badge.ppls_live';
@@ -1301,14 +1313,14 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       hdr.append(title, badge);
       frag.appendChild(hdr);
 
-      if (sky?.status === 'pass') {
+      if (isLaidOut(sky)) {
         const sub = document.createElement('div');
         sub.className = 'g-mod-desc';
         sub.textContent = `${sky.flow || 'LibreLane'} · ${sky.pdk || 'sky130A'} (${sky.std_cell_library || 'sky130_fd_sc_hd'}) · ${shown(sky.die_w_um)}×${shown(sky.die_h_um)} µm (${shown(sky.die_area_um2)} µm²) · util ${shown(sky.utilization_pct)}% · wirelength ${shown(sky.wirelength_um)} µm`;
         const ppa = document.createElement('div');
         ppa.className = 'g-mod-colab';
         const bd = sky.module_breakdown || {};
-        ppa.textContent = `REAL SIGN-OFF: ${shown(sky.ppls_cell_count)} placed cells (${shown(sky.active_logic_cells)} logic · ${shown(sky.sequential_ff_count)} FF · ${shown(bd.cts_and_io)} CTS/IO · ${shown(bd.physical_taps_decaps)} taps/decaps) · ${shown(sky.routed_nets)} nets · Fmax ${shown(sky.fmax_mhz)} MHz (WNS ${shown(sky.setup_wns_ns)} ns) · GDS ${(sky.gds_size_bytes ? (sky.gds_size_bytes / 1024).toFixed(1) + ' KB' : '—')} (${(sky.gds_sha256 || '').slice(0, 10)})`;
+        ppa.textContent = `DEMO TILE, NEVER MADE · ${dieTiming(sky)} · ${shown(sky.ppls_cell_count)} placed cells (${shown(sky.active_logic_cells)} logic · ${shown(sky.sequential_ff_count)} FF · ${shown(bd.cts_and_io)} CTS/IO · ${shown(bd.physical_taps_decaps)} taps/decaps) · ${shown(sky.routed_nets)} nets · setup slack ${shown(sky.setup_wns_ns)} ns · GDS ${(sky.gds_size_bytes ? (sky.gds_size_bytes / 1024).toFixed(1) + ' KB' : '—')} (${(sky.gds_sha256 || '').slice(0, 10)})`;
         const modLine = document.createElement('div');
         modLine.className = 'g-mod-meta';
         modLine.textContent = `RTL PROVENANCE: pp_vault_gate=${shown(bd.pp_vault_gate)} · pp_pmp_lock_byte=${shown(bd.pp_pmp_lock_byte)} · pp_mac61_unit=${shown(bd.pp_mac61_unit)} · wrapper=${shown(bd.wrapper_logic)} · Scroll to zoom (1×–16×), drag to pan, double-click to reset`;
@@ -2763,10 +2775,10 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         const ecp5 = n.ecp5Key ? manifest?.eda?.yosys_ecp5?.modules?.[n.ecp5Key] : null;
         const sky = manifest?.eda?.sky130_librelane;
         octx.font = '600 10px "Google Sans Code", ui-monospace, Consolas, monospace';
-        if (n.id === 'tt_um_physproof_guard' && sky?.status === 'pass') {
+        if (n.id === 'tt_um_physproof_guard' && isLaidOut(sky)) {
           octx.fillStyle = tc.css;
           octx.fillText(
-            ellipsize(octx, `SKY130 ${shown(sky.ppls_cell_count)} cells · ${shown(sky.die_w_um)}×${shown(sky.die_h_um)}µm · DRC=${shown(sky.magic_drc_errors)}`, innerW),
+            ellipsize(octx, `${dieTiming(sky)} · ${shown(sky.ppls_cell_count)} cells · DRC=${shown(sky.magic_drc_errors)}`, innerW),
             rx + pad,
             line3Y
           );

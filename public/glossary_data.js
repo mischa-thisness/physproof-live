@@ -1461,7 +1461,7 @@ export const GLOSSARY_ENTRIES = [
     null,
     {"layer":"Cross","trustRing":"concept","prereqs":["escape-hatches","lake"],"next":["proof-gate-leanchecker"]}),
   G("tiny-tapeout-ppls", "`tt_um_physproof_guard` & `PPLS v1` Die Extractor", "silicon", ["tt_um_physproof_guard","Tiny Tapeout","extract_sky130_ppls"], ["tt_um_physproof_guard","extract_sky130_ppls","Tiny Tapeout"],
-    "Compact SKY130A Tiny Tapeout-shaped wrapper (`185.515 × 196.235 μm`, 5,692 PPLS placed standard cells, 1,246 active logic, 0 DRC/LVS/antenna, 28.94 MHz Fmax, 5.35 mW via LibreLane 3.0.17) packed by `extract_sky130_ppls.py` into 159.4 KB `PPLS v1` binary geometry rendered live in `#soc`.",
+    "Compact SKY130A Tiny Tapeout-shaped wrapper (`185.515 × 196.235 μm`, 5,692 PPLS placed standard cells, 1,246 active logic, 0 DRC/LVS/antenna errors, 5.35 mW via LibreLane 3.0.17; it misses its 50 MHz target with 28.94 MHz and has not been made) packed by `extract_sky130_ppls.py` into 159.4 KB `PPLS v1` binary geometry rendered live in `#soc`.",
     "The miniature microchip tile holding our vault gate, PMP lock, and MAC61 unit—shrunk smaller than a speck of dust and exported so you can zoom down to individual transistors in the browser.",
     [{"label":"physproof_soc.v","target":"silicon/rtl/physproof_soc.v","repo":"system"},{"label":"extract_sky130_ppls.py","target":"silicon/scripts/extract_sky130_ppls.py","repo":"system"}],
     [{"label":"system README","repo":"system","path":"README.md"}],

@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - **User Mode and Memory Protection on the Proved Processor (`public/core64.wasm`, `public/core64.js`, `public/lab_core.js`, `public/lab_core.css`, `public/core64_programs.js`, `tests/lab_core_pmp.test.mjs`, `tests/fixtures/os_images.json`):** the circuit on `#lab/core` now has user and supervisor mode and checks the eight memory protection entries at every instruction, load and store. The proof covers this for every program. Two test images of the project's own operating system run on it, bit for bit: one shows that a program cannot reach protected memory, the other is a tiny kernel that answers calls from user mode. The page lists what each address range allows. The circuit still lacks address translation and stops before the first instruction that needs it.
 
+### Fixed
+- **The Chip Pages Say That the Demo Tile Misses Its Clock (`public/soc_ui.js`, `public/glossary_data.js`, `public/index.html`, `tests/chip_timing.test.mjs`):** the SKY130 tile reaches 28.94 MHz instead of its 50 MHz target. The die view dropped its whole result line when the timing was missed instead of saying so. The die view, the block view and the conveyor now name it, and the glossary says that the tile has not been made.
+
 ## [0.19.77] - 2026-12-26
 
 ### Added
