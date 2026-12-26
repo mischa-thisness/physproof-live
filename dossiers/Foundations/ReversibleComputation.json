@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ReversibleComputation",
   "fingerprints": {
-    "decl_sig_sha256": "1f236066555ba71b6cecfd6175a6973cb881a031e77b97eb50348c6470af41b4",
+    "decl_sig_sha256": "dbfb693c653de4d69a757c89fe070d44bb05f96f9af9bf4da0c4436fbc9b374b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Formalizes the 3-bit Fredkin and Toffoli gates: both are bijective and their own inverse, and the Fredkin gate keeps the number of ones.",
-    "formal_envelope": "Truth-table functions on 3-bit Boolean triples (Bool x Bool x Bool).",
+    "formal_envelope": "Two gates of reversible computation, as truth-table functions on 3-bit Boolean triples (Bool x Bool x Bool).",
     "proof_engine": "Finite case analysis over the eight Boolean inputs."
   },
   "epistemic_audit": {

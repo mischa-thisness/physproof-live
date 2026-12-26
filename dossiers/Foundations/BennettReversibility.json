@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Foundations.BennettReversibility",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "dddf8c40361e6a9ca5a26c7f87abc457937968ff0a81a1d06e8fc0dd95971b5d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "A list of 2T + 1 permutations keeps the input, adds the result of T steps of any map to the output register and clears the scratch registers.",
+    "plain_thesis": "A list of 2T + 1 permutations keeps the input, adds the result of a T-step computation to the output register and clears the scratch registers.",
     "formal_envelope": "Register model: a finite history of states and an output in a commutative group; each step is one permutation.",
     "proof_engine": "Induction over the list of steps; the second half is the first half reversed."
   },
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.Foundations.BennettReversibility.andShiftMachine_not_injective"
     ],
-    "audit_notes": "No count of gates, bits or heat. The example machine isn't injective, so the statement isn't about reversible maps only."
+    "audit_notes": "No count of gates, bits or heat. The example machine isn't injective, so the statement also covers maps that lose information."
   },
   "literature": {
     "bib_keys": [

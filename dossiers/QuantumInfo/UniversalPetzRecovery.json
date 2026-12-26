@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.QuantumInfo.UniversalPetzRecovery",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "81cfb49852f4b3b96227cd7f9a84c1e5427df25139a87266df743b9d97d77cc5",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "One averaged Petz map recovers every input state up to the relative entropy it lost; for three systems a channel on B rebuilds C within the conditional mutual information.",
     "formal_envelope": "Finite dimension, states and images of full rank, with a reference system and for three-part states.",
-    "proof_engine": "Average of the rotated maps, joint concavity of the fidelity, and a proof that the map acts on B only."
+    "proof_engine": "Average of the rotated maps, joint concavity of the fidelity, and a proof that the map leaves A alone."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
@@ -77,8 +77,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "If A and C are related almost only through B, then C can be rebuilt from B without touching A.",
-    "paper_vs_kernel_trap": "The channel depends on the BC part of the state only, not on A.",
+    "physical_picture": "If A and C are related almost only through B, then a recovery map can rebuild C from B alone, and A stays untouched.",
+    "paper_vs_kernel_trap": "The channel depends on the BC part of the state and not on the rest.",
     "key_equation_ascii": "-2 log F(rho_ABC, R_(B->BC)(rho_AB)) <= I(A:C|B)",
     "glossary_anchors": [
       "assert-pure-kernel"
@@ -112,7 +112,7 @@
       "refine",
       "simp"
     ],
-    "anti_goodhart_lesson": "Prove that the recovery map acts on B only.",
+    "anti_goodhart_lesson": "Prove that the recovery map leaves the system A alone.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

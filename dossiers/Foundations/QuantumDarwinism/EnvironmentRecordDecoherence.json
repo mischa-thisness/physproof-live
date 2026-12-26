@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.EnvironmentRecordDecoherence",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "1abe794f7daab0ea6c572559c4e046cb86e496ac3f26ab24e2d249c4386ef3c8",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "If a measurement on the environment finds the pointer values i and j with error at most eps, the coherence between them is at most sqrt(p_i p_j) 2 sqrt(eps (1 - eps)).",
-    "formal_envelope": "Finite-dimensional system and environment, any joint density matrix, any measurement on the environment, eps at most 1/2.",
+    "formal_envelope": "Finite-dimensional quantum system and environment, any joint density matrix, any measurement on the environment, eps at most 1/2.",
     "proof_engine": "Cauchy-Schwarz for the trace of pointer blocks, split over the outcomes of the measurement."
   },
   "epistemic_audit": {
@@ -43,7 +43,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Finite dimension, and a bound for one pair of pointer values with errors for these two values only.",
+    "hypothesis_delta": "Finite dimension, and a bound for one pair of pointer values that uses the errors for these two values.",
     "ecosystem_parity": {
       "novelty_class": "independent_reformalization",
       "mathlib4": "No such result in the pinned Mathlib (text search, 2026-12-25).",
@@ -81,8 +81,7 @@
     "paper_vs_kernel_trap": "It is a statement about a state at one time, not about a process that destroys coherence.",
     "key_equation_ascii": "|rho_ij| <= sqrt(p_i p_j) 2 sqrt(eps (1 - eps))",
     "glossary_anchors": [
-      "quantum-darwinism",
-      "decoherence"
+      "quantum-darwinism"
     ]
   },
   "counterfactuals": [

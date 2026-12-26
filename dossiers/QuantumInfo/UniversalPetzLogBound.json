@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.QuantumInfo.UniversalPetzLogBound",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "29594cb064b8186e6f7e1170977d0baac6ceba918eaeb046e88466f47b366cb1",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -74,7 +74,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "If noise costs only a little distinguishability, it can almost be undone. The loss measures how well.",
+    "physical_picture": "If noise costs only a little relative entropy, it can almost be undone. The loss bounds how well.",
     "paper_vs_kernel_trap": "F is the root fidelity. With the squared fidelity the factor 2 would be wrong.",
     "key_equation_ascii": "D(rho||sigma) - D(N rho||N sigma) >= - int beta0(t) 2 log F_t dt",
     "glossary_anchors": [
@@ -109,7 +109,7 @@
       "filter_upwards",
       "positivity"
     ],
-    "anti_goodhart_lesson": "Say which fidelity a bound uses.",
+    "anti_goodhart_lesson": "State whether a bound means the root fidelity or its square.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
