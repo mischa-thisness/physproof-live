@@ -5,6 +5,14 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- **A Processor With a Proof (`#lab/core`: `public/lab_core.js`, `public/lab_core.css`, `public/core64.js`, `public/core64_programs.js`, `public/rv64_asm.js`, `public/core64.wasm`, `public/core64.json`):** a visitor types a RISC-V program, and the RV64I circuit of `physproof-system` runs it. A drawing shows what happens in each clock cycle, and all wires can be read. `core64_correct` proves in Lean that the circuit does what the RISC-V model does for every program. `core64.wasm` is compiled from the printed Verilog with `silicon/scripts/core_wasm.py`; those tools are not verified, and `core64.json` records on how many programs the result was compared with the Lean model. The page runs `riscv.wasm` next to the circuit and compares both after every instruction. "Flip a bit" changes a register of the circuit only, to show that the comparison notices it. Nothing of this loads before the tab is opened.
+
+### Fixed
+- **RISC-V Emulator (`crates/physproof-riscv/src/lib.rs`, `public/riscv.wasm`):** it ran some words that are not RISC-V instructions, which the Lean model refuses: `jalr` and `fence` with a wrong `funct3`, and shifts by a constant with a wrong bit above the distance. A jump to an address that is not a multiple of 4 now stops at the jump, before the link register is written, and `ebreak` saves 0 in `mtval` as the model does. The comparison with the circuit found this.
+
 ## [0.19.63] - 2026-12-25
 
 ### Fixed
