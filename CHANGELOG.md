@@ -16,6 +16,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Statements That the Fact-Check Had Left Open (`dossiers/`):** 13 more statements are corrected after reading the sources. Statements whose source could not be opened are unchanged.
 - **Entries for `physproof-system` Proofs (`public/data/proofs.json`):** 15 descriptions now use the wording that `physproof-system` publishes. Three pure-kernel proofs are labelled "under 200 ms", because they were measured at 112, 132 and 151 ms, not under 70.
 
+## [0.19.70] - 2026-12-26
+
+### Added
+- **Visits in Plain Rows (`public/live_visits.js`, `src/visits.ts`):** the TELEMETRY room says who came by and what they read: people, questions to an AI, search and training robots, directories, and visitors without a name. Visits that seem to belong together share a row, and a row says so where that is a guess. At the top are the numbers from outside for today and for each quarter of an hour. Filters: PEOPLE, AI, SEARCH, UNNAMED, ACTIONS, OURS, and RAW with every stored event as before.
+- **Our Own Visits:** they are marked and folded into one row, because most events come from our own browsers, tests and scripts. The Worker tells them by program name, and by the networks and devices in its secret `OWN_VISITS`. The answers contain the mark and nothing from the secret. If the secret is missing or broken, only the program names count. Every stored detail stays public as it was.
+- **Short View (`/?log=visits`):** the stored events in a few numbers each, with their visitors, for pages in both directions. It changes nothing that is stored.
+
+### Changed
+- **TELEMETRY Alone (`public/live_intel.css`, `public/live_panel.css`):** the panel is as wide as for the other rooms, without the machines and filters that belong to those.
+
+### Fixed
+- **Missing Values:** a first text after "0 ms" was never measured, and a refresh rate taken while the page loads says nothing about the screen. The rows leave both out.
+- **Tooltips (`crates/physproof-tips/src/catalog.rs`, `public/tips.wasm`):** they say that the site doesn't record which view a person opens.
+
+## [0.19.69] - 2026-12-26
+
+### Changed
+- **Faster Checks of the Lean Files (`scripts/check_lean_hygiene.py`):** the hygiene check takes about 40 seconds instead of 149 and gives the same findings.
+- **Faster Data Extraction (`scripts/extract_physproof.py`, `scripts/metadata_v2.py`):** about 62 seconds instead of 76, with the same output.
+- **One Verification for Each PhysProof Push (`.github/workflows/ci.yml`):** the site was verified twice, once without any change in this repository. Now only `sync-corpus` does it, on the new data. The hygiene check also runs once there instead of twice.
+
+### Fixed
+- **Tooltip (`public/trust_explainers.js`):** physproof-forge no longer tests its guards on Windows.
+
 ## [0.19.68] - 2026-12-26
 
 ### Added

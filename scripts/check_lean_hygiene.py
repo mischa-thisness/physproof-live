@@ -30,6 +30,7 @@ and `PhysProof/**/*.lean` (leaving `vendor/lean-quantuminfo/` untouched):
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import os
 import re
@@ -37,6 +38,7 @@ import subprocess
 import sys
 import time
 from collections import defaultdict
+from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -261,6 +263,24 @@ BACKTICK_NAME_LIT_RE = re.compile(
 )
 
 
+# A pattern that starts with plain text, perhaps after a look-behind, `\b` and an optional group.
+_LITERAL_START_RE = re.compile(r"(?:\(\?<![^)]*\))?(?:\\b)?(?:\(\?:[^()]*\)\?)?([A-Za-z_/#]+)(?=\\b|\\\.|\[|\(\?:|$)")
+
+
+@functools.cache
+def _required_text(rx: re.Pattern[str]) -> str:
+    """Text that every match contains because the pattern starts with it, or "" if that isn't clear."""
+    if "|" in rx.pattern or rx.flags & (re.IGNORECASE | re.VERBOSE):
+        return ""
+    m = _LITERAL_START_RE.match(rx.pattern)
+    return m.group(1) if m else ""
+
+
+def find_all(rx: re.Pattern[str], text: str) -> Iterator[re.Match[str]]:
+    """Like `rx.finditer(text)`, but most files lack the word that a rule forbids, and looking for that is much faster."""
+    return rx.finditer(text) if _required_text(rx) in text else iter(())
+
+
 def mask_backtick_names(code_only: str) -> str:
     """Mask pure Lean `Name` literals (e.g. `` `Lean.ofReduceBool ``) while keeping syntax quotations `` `(...) ``."""
     return BACKTICK_NAME_LIT_RE.sub(lambda m: " " * len(m.group(0)), code_only)
@@ -293,6 +313,8 @@ def is_immutable_path(rel: str) -> bool:
 
 def mask_aesop_unsafe(code_only: str) -> str:
     """Replace ONLY `unsafe` priority keywords inside valid Aesop rules/attributes."""
+    if "unsafe" not in code_only:
+        return code_only
     return AESOP_ATTR_RE.sub(
         lambda m: re.sub(r"\bunsafe\b", "      ", m.group(0)),
         code_only,
@@ -331,7 +353,19 @@ class BlockComment:
     body: str
 
 
-_CHAR_LIT_RE = re.compile(r"^'(?:\\x[0-9a-fA-F]{2}|\\u[0-9a-fA-F]{4}|\\.|[^'\\\n])'")
+_CHAR_LIT_RE = re.compile(r"'(?:\\x[0-9a-fA-F]{2}|\\u[0-9a-fA-F]{4}|\\.|[^'\\\n])'")
+
+
+# Text that the lexer can copy or blank out in one step, because it holds no character that could start something.
+_PLAIN_CODE_RE = re.compile(r"[^{}/\-r'\"«]*(?:r(?!#)[^{}/\-r'\"«]*)*")
+_PLAIN_COMMENT_RE = re.compile(r"[^/\-]*")
+_PLAIN_STRING_RE = re.compile(r"[^\\\"{]*")
+_NOT_NEWLINE_RE = re.compile(r"[^\n]+")
+
+
+def _blank(text: str) -> str:
+    """Replace everything except line breaks with spaces."""
+    return _NOT_NEWLINE_RE.sub(lambda m: " " * len(m.group(0)), text)
 
 
 def _is_lean_ident_char(ch: str) -> bool:
@@ -358,11 +392,27 @@ def lex_lean(src: str) -> tuple[list[BlockComment], str]:
     code_chars: list[str] = []
     blocks: list[BlockComment] = []
 
+    def blank_until(i: int, end: int) -> int:
+        """Blank out `src[i:end]`, but keep its line breaks."""
+        nonlocal line
+        line += src.count("\n", i, end)
+        code_chars.append(_blank(src[i:end]))
+        return end
+
     def lex_span(i: int, stop_on_rbrace: bool) -> int:
         nonlocal line
         stack: list[tuple[str, int, int, int, int]] = []
         brace_depth = 1 if stop_on_rbrace else 0
         while i < n:
+            if stack:
+                i = blank_until(i, _PLAIN_COMMENT_RE.match(src, i).end())
+            else:
+                end = _PLAIN_CODE_RE.match(src, i).end()
+                line += src.count("\n", i, end)
+                code_chars.append(src[i:end])
+                i = end
+            if i >= n:
+                break
             ch = src[i]
             nxt = src[i + 1] if i + 1 < n else ""
             if stack:
@@ -393,11 +443,7 @@ def lex_lean(src: str) -> tuple[list[BlockComment], str]:
                     code_chars.append("  ")
                     i += 2
                 else:
-                    if ch == "\n":
-                        line += 1
-                        code_chars.append("\n")
-                    else:
-                        code_chars.append(" ")
+                    code_chars.append(" ")
                     i += 1
                 continue
 
@@ -429,9 +475,8 @@ def lex_lean(src: str) -> tuple[list[BlockComment], str]:
                 continue
 
             if ch == "-" and nxt == "-":
-                while i < n and src[i] != "\n":
-                    code_chars.append(" ")
-                    i += 1
+                end = src.find("\n", i)
+                i = blank_until(i, n if end < 0 else end)
                 continue
 
             raw_k = _raw_str_hashes(src, i)
@@ -440,21 +485,15 @@ def lex_lean(src: str) -> tuple[list[BlockComment], str]:
                 open_len = 2 + raw_k
                 code_chars.append('"' + (" " * (open_len - 1)))
                 i += open_len
-                while i < n:
-                    if src.startswith(end_tok, i):
-                        code_chars.append((" " * (len(end_tok) - 1)) + '"')
-                        i += len(end_tok)
-                        break
-                    if src[i] == "\n":
-                        line += 1
-                        code_chars.append("\n")
-                    else:
-                        code_chars.append(" ")
-                    i += 1
+                end = src.find(end_tok, i)
+                i = blank_until(i, n if end < 0 else end)
+                if end >= 0:
+                    code_chars.append((" " * (len(end_tok) - 1)) + '"')
+                    i += len(end_tok)
                 continue
 
             if ch == "'" and (i == 0 or not _is_lean_ident_char(src[i - 1])):
-                m_ch = _CHAR_LIT_RE.match(src[i:])
+                m_ch = _CHAR_LIT_RE.match(src, i)
                 if m_ch:
                     code_chars.append(" " * len(m_ch.group(0)))
                     i += len(m_ch.group(0))
@@ -465,6 +504,9 @@ def lex_lean(src: str) -> tuple[list[BlockComment], str]:
                 code_chars.append('"')
                 i += 1
                 while i < n:
+                    i = blank_until(i, _PLAIN_STRING_RE.match(src, i).end())
+                    if i >= n:
+                        break
                     c2 = src[i]
                     if c2 == "\\" and i + 1 < n:
                         if src[i + 1] == "\n":
@@ -481,29 +523,18 @@ def lex_lean(src: str) -> tuple[list[BlockComment], str]:
                         code_chars.append("{")
                         i = lex_span(i + 1, stop_on_rbrace=True)
                     else:
-                        if c2 == "\n":
-                            line += 1
-                            code_chars.append("\n")
-                        else:
-                            code_chars.append(" ")
+                        code_chars.append(" ")
                         i += 1
                 continue
 
             if ch == "«":
-                code_chars.append(ch)
-                i += 1
-                while i < n and src[i] != "»":
-                    if src[i] == "\n":
-                        line += 1
-                    code_chars.append(src[i])
-                    i += 1
-                if i < n:
-                    code_chars.append(src[i])
-                    i += 1
+                end = src.find("»", i)
+                end = n if end < 0 else end + 1
+                line += src.count("\n", i, end)
+                code_chars.append(src[i:end])
+                i = end
                 continue
 
-            if ch == "\n":
-                line += 1
             code_chars.append(ch)
             i += 1
         return i
@@ -684,7 +715,8 @@ def check_file(
     src: str,
     protected_apache: set[str],
     violations: dict[str, list[str]],
-) -> None:
+) -> str:
+    """Add the violations of one file to `violations`. Returns its code with comments and strings blanked out."""
     blocks, code_only = lex_lean(src)
 
     # 1. Zero v1 CMS blocks (at any nesting depth) & zero <svg>
@@ -776,7 +808,7 @@ def check_file(
     src_no_urls = URL_SPAN_RE.sub(lambda m: " " * len(m.group(0)), src)
     for label, rx in DEAD_PATH_PATTERNS:
         target = src if label == "broken Clay URL" else src_no_urls
-        for m in rx.finditer(target):
+        for m in find_all(rx, target):
             ln = target.count("\n", 0, m.start()) + 1
             violations["dead_early_path"].append(f"{rel}:{ln}: dead path `{m.group(0)}` ({label})")
 
@@ -791,7 +823,7 @@ def check_file(
     # 8. Zero PII / local paths / secrets (mask http(s):// URLs for POSIX /home/ path checks like math.ucr.edu/home/baez/)
     for label, rx in PII_PATTERNS:
         target = src_no_urls if label in ("macOS home path", "Linux home path") else src
-        for m in rx.finditer(target):
+        for m in find_all(rx, target):
             ln = target.count("\n", 0, m.start()) + 1
             violations["pii_or_secret"].append(f"{rel}:{ln}: [{label}] `{m.group(0)[:40]}`")
 
@@ -802,7 +834,7 @@ def check_file(
         if label == "modifyEnv" and rel in MODIFY_ENV_TCB_ALLOWLIST:
             continue
         target = code_no_aesop if label == "unsafe" else code_scan
-        for m in rx.finditer(target):
+        for m in find_all(rx, target):
             pos = m.start("kw") if "kw" in rx.groupindex else m.start()
             tok = (m.group("kw") if "kw" in rx.groupindex else m.group(0)).strip()
             ln = target.count("\n", 0, pos) + 1
@@ -813,19 +845,19 @@ def check_file(
     # 9b. Ban elaborator-time IO / metaprogramming hooks outside the TCB allowlist
     if rel not in META_IO_TCB_ALLOWLIST:
         for label, rx in NON_TCB_META_IO_PATTERNS:
-            for m in rx.finditer(code_scan):
+            for m in find_all(rx, code_scan):
                 ln = code_scan.count("\n", 0, m.start()) + 1
                 violations["non_tcb_meta_io"].append(
                     f"{rel}:{ln}: forbidden non-TCB elaborator/IO hook `{label}` (`{m.group(0).strip()}`)"
                 )
         if rel not in EVAL_LEGACY_ALLOWLIST:
-            for m in EVAL_CMD_RE.finditer(code_scan):
+            for m in find_all(EVAL_CMD_RE, code_scan):
                 ln = code_scan.count("\n", 0, m.start()) + 1
                 violations["non_tcb_meta_io"].append(
                     f"{rel}:{ln}: forbidden non-TCB `#eval` compile-time execution hook"
                 )
 
-    nd_matches = list(NATIVE_DECIDE_RE.finditer(code_scan))
+    nd_matches = list(find_all(NATIVE_DECIDE_RE, code_scan))
     if nd_matches:
         pinned = NATIVE_DECIDE_PINNED_COUNTS.get(rel, 0)
         if len(nd_matches) > pinned:
@@ -833,6 +865,7 @@ def check_file(
             violations["unpinned_native_decide"].append(
                 f"{rel}:{first_ln}: {len(nd_matches)} `native_decide` hit(s) exceeds pinned ceiling {pinned}"
             )
+    return code_only
 
 
 def check_lakefiles(repo: Path, violations: dict[str, list[str]]) -> int:
@@ -856,7 +889,7 @@ def check_lakefiles(repo: Path, violations: dict[str, list[str]]) -> int:
         else:
             scan_code = re.sub(r"#[^\n]*", lambda m: " " * len(m.group(0)), src)
         for label, rx in LAKEFILE_FORBIDDEN_PATTERNS:
-            for m in rx.finditer(scan_code):
+            for m in find_all(rx, scan_code):
                 ln = scan_code.count("\n", 0, m.start()) + 1
                 violations["lakefile_escape_hatch"].append(
                     f"{rel}:{ln}: forbidden lakefile token `{label}` (`{m.group(0).strip()}`)"
@@ -864,7 +897,7 @@ def check_lakefiles(repo: Path, violations: dict[str, list[str]]) -> int:
         src_no_urls = URL_SPAN_RE.sub(lambda m: " " * len(m.group(0)), src)
         for label, rx in PII_PATTERNS:
             target = src_no_urls if label in ("macOS home path", "Linux home path") else src
-            for m in rx.finditer(target):
+            for m in find_all(rx, target):
                 ln = target.count("\n", 0, m.start()) + 1
                 violations["pii_or_secret"].append(f"{rel}:{ln}: [{label}] `{m.group(0)[:40]}`")
     return scanned
@@ -1060,7 +1093,7 @@ def check_vendor_tree(
         # 1. Zero PII / local paths / secrets
         for label, rx in PII_PATTERNS:
             target = src_no_urls if label in ("macOS home path", "Linux home path") else src
-            for m in rx.finditer(target):
+            for m in find_all(rx, target):
                 ln = target.count("\n", 0, m.start()) + 1
                 violations["vendor_pii_or_secret"].append(f"{rel}:{ln}: [{label}] `{m.group(0)[:40]}`")
 
@@ -1068,7 +1101,7 @@ def check_vendor_tree(
         code_no_aesop = mask_aesop_unsafe(code_scan)
         for label, rx in ZERO_ESCAPE_HATCH_PATTERNS:
             target = code_no_aesop if label == "unsafe" else code_scan
-            for m in rx.finditer(target):
+            for m in find_all(rx, target):
                 pos = m.start("kw") if "kw" in rx.groupindex else m.start()
                 tok = (m.group("kw") if "kw" in rx.groupindex else m.group(0)).strip()
                 ln = target.count("\n", 0, pos) + 1
@@ -1076,17 +1109,17 @@ def check_vendor_tree(
                     f"{rel}:{ln}: forbidden escape hatch `{label}` in vendor/ (`{tok}`)"
                 )
         for label, rx in NON_TCB_META_IO_PATTERNS:
-            for m in rx.finditer(code_scan):
+            for m in find_all(rx, code_scan):
                 ln = code_scan.count("\n", 0, m.start()) + 1
                 violations["vendor_meta_io"].append(
                     f"{rel}:{ln}: forbidden elaborator/IO hook `{label}` in vendor/ (`{m.group(0).strip()}`)"
                 )
-        for m in EVAL_CMD_RE.finditer(code_scan):
+        for m in find_all(EVAL_CMD_RE, code_scan):
             ln = code_scan.count("\n", 0, m.start()) + 1
             violations["vendor_meta_io"].append(
                 f"{rel}:{ln}: forbidden `#eval` compile-time execution hook in vendor/"
             )
-        nd_matches = list(NATIVE_DECIDE_RE.finditer(code_scan))
+        nd_matches = list(find_all(NATIVE_DECIDE_RE, code_scan))
         if nd_matches:
             first_ln = code_scan.count("\n", 0, nd_matches[0].start()) + 1
             violations["vendor_native_decide"].append(
@@ -1096,7 +1129,7 @@ def check_vendor_tree(
         # 3. Sub-license purity & per-tree vendored sorry ceiling ratchet
         parts = rel.split("/")
         tree_key = f"vendor/{parts[1]}" if len(parts) >= 2 else ""
-        sorry_hits = len(SORRY_TOKEN_RE.findall(code_scan))
+        sorry_hits = sum(1 for _ in find_all(SORRY_TOKEN_RE, code_scan))
         if sorry_hits:
             sorry_by_tree[tree_key] += sorry_hits
         tree_meta = registered.get(tree_key)
@@ -1377,8 +1410,7 @@ def main() -> int:
     for p in lean_files:
         rel = p.relative_to(repo).as_posix()
         src = p.read_text(encoding="utf-8", errors="replace")
-        check_file(rel, src, protected_apache, violations)
-        _, code_only = lex_lean(src)
+        code_only = check_file(rel, src, protected_apache, violations)
         for _ln, kind, _raw in find_unscoped_simp_hits(code_only):
             if kind == "at":
                 unscoped_at_simp_all += 1
