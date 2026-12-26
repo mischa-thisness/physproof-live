@@ -5,6 +5,17 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.64] - 2026-12-26
+
+### Changed
+- **Registry of Measured Values (`public/data/lab-omnibus.json`, `public/data/lab-v2.json`, `dossiers/`, `scripts/empirical_grades.py`):** 156 predictions, 72 refutations and 43 bands, before 178, 83 and 45. Thirteen of the 22 predictions that leave only repeated a measurement that stays. The other nine had no support for the stored value. One of these nine, the jump temperature of a helium film (Bishop and Reppy), left because its paper could not be opened, not because it is known to be wrong.
+- **Feedback Page (`dossiers/Foundations/InformationThermodynamics/CanonicalFeedback.json`):** it goes from E3 to E0. Toyabe's 28 % is an efficiency per unit of information, not a work in `kT`, so no measurement on the page tests the theorem. The page now says what the experiment measured.
+- **Two-Photon Dip (`dossiers/Physics/Quantum/ClassicalHOM.json`):** the measured visibility is now `0.80 ± 0.09` (Zhang 2010). The paper of 1987 states none.
+
+### Fixed
+- **Statements That the Fact-Check Had Left Open (`dossiers/`):** 13 more statements are corrected after reading the sources. Statements whose source could not be opened are unchanged.
+- **Entries for `physproof-system` Proofs (`public/data/proofs.json`):** 15 descriptions now use the wording that `physproof-system` publishes. Three pure-kernel proofs are labelled "under 200 ms", because they were measured at 112, 132 and 151 ms, not under 70.
+
 ## [0.19.63] - 2026-12-25
 
 ### Fixed
