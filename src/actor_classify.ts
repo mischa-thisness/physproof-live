@@ -1,4 +1,4 @@
-// Zero-dependency, zero-PII deterministic actor, AI agent, bot & scanner classifier.
+// Zero-dependency, deterministic actor, AI agent, bot & scanner classifier.
 // In Cloudflare Workers, `edge_wasm.ts` registers the bare-metal #![no_std] Rust `edge.wasm`
 // `classify_actor` kernel at module load so every Worker + TelemetryHub DO classification runs
 // in Wasm; direct Node unit tests without a `.wasm` loader seamlessly use the identical JS reference path.

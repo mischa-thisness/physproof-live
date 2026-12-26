@@ -8,7 +8,7 @@
  * - RFC 9727 /.well-known/api-catalog, /.well-known/mcp/server-card.json,
  *   /.well-known/agent-skills/index.json (+ SHA-256 verified SKILL.md),
  *   /.well-known/agent.json (A2A), /.well-known/search, /openapi.json, /sitemap.xml
- * - Open read-only CORS + Content-Signal headers + zero PII / zero write mutations.
+ * - Open read-only CORS + Content-Signal headers + zero write mutations. Session records hold visitor details and are public.
  */
 
 import { ALLOWLISTED_REPO_IDS, fetchAllowlistedSource } from './source_registry.ts';
