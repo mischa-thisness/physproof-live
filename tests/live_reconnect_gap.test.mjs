@@ -94,6 +94,9 @@ function makeMockElement(tag = 'div', id = '') {
     append(...nodes) {
       for (const n of nodes) el.appendChild(n);
     },
+    before(node) {
+      node.parentElement = el.parentElement;
+    },
     insertBefore(node, ref) {
       if (node && typeof node === 'object') node.parentElement = el;
       const idx = el.children.indexOf(ref);
@@ -522,6 +525,7 @@ test('Package 2: reconnect after 2,500 missed events closes forward gap exact-on
     );
 
     // Assert hydratedAll was NOT set to true by reconnect: clicking jump-start MUST fetch older seq 1..1700!
+    ui.setLiveFilter('RAW');
     harness.getEl('live-jump-start').click();
     await waitFor(() => mainStore.minSeq() === 1 && mainStore.count() === 4540, 2500);
     const allSeqs = mainStore.sortedSeqs();
