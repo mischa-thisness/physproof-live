@@ -125,3 +125,21 @@ test('the day chart spreads the files of a build over its time', () => {
   const bins = binsOfDay([{ started_at: NOW - 60 * MIN, finished_at: NOW, tally: { built: 100 } }], NOW);
   assert.deepEqual(bins.slice(-5).map(Math.round), [0, 25, 25, 25, 25]);
 });
+
+test('lines: a theorem that needs more, and a statement without a proof, have entries of their own', () => {
+  const lines = createLineStories('main');
+  const ev = (seq, text) => lines.note({ seq, ts: NOW + seq, kind: 'lean', text, run_id: 'r1' });
+  ev(1, "'PhysProof.A.ok' depends on axioms: [propext]");
+  ev(2, "'PhysProof.A.extra' depends on axioms: [propext, PhysProof.Gravity.assumed_law]");
+  ev(3, "'PhysProof.A.open' depends on axioms: [sorryAx]");
+  ev(4, 'warning: PhysProof/Known.lean:12:8: declaration uses `sorry`');
+  ev(5, 'warning: PhysProof/Known.lean:20:8: declaration uses `sorry`');
+  ev(6, 'warning: PhysProof\\Fresh.lean:7:8: declaration uses `sorry`');
+  const got = lines.stories((mod) => ({ desc: '', gap: mod === 'PhysProof.Known' }));
+  const titles = got.map((s) => s.title);
+  assert.equal(titles.filter((t) => /checked down to/.test(t)).length, 1);
+  assert.ok(titles.some((t) => /^The theorem “.*” needs more than the assumptions of Lean\.$/.test(t)));
+  assert.ok(titles.some((t) => /^The theorem “.*” rests on a statement without a proof\.$/.test(t)));
+  assert.ok(titles.includes('2 statements still have no proof.'));
+  assert.deepEqual(got.filter((s) => s.tag === 'FAILED').map((s) => s.title), ['Fresh has 1 statement without a proof.']);
+});

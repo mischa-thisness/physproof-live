@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **One Line for the Last 24 Hours:** files compiled in each quarter of an hour.
 
 ### Changed
+- **Known Gaps:** statements without a proof share one entry if the site already marks them. A gap that the site does not list, and a theorem that needs more than the three basic assumptions of Lean, get entries of their own.
 - **Breakthrough and Stopped:** a file counts as a breakthrough only if it compiled after at least three failed tries. A build is called failed only if it printed an error, otherwise it ended early.
 - **Something Missing:** if news or builds could not be loaded, the list says so, and choosing a filter tries again.
 - **Hover Texts of the Panel:** rewritten in plain words.

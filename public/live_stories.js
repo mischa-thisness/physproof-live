@@ -214,24 +214,37 @@ const NO_AXIOM_RE = /'([^']+)' does not depend on any axioms/;
 const AXIOM_TAIL_RE = /^\s*[\w.]+[,\]]\s*$/;
 const LAKE_RE = /^(✔|⚠|ℹ|✖)\s*\[\d+\/\d+\]\s+(?:\(Optional\)\s+)?(?:Built|Building|Replayed)\s+([\w.'-]+)/;
 const ERROR_RE = /^error: (\S+\.lean):(\d+):\d+: (.+)/s;
+const SORRY_RE = /^warning: (\S+\.lean):(\d+):\d+: declaration uses ['`"]sorry/;
 const LEAN_AXIOMS = new Set(['propext', 'Classical.choice', 'Quot.sound']);
 const TOOL_KINDS = [[/^(read|view|open)_/, 'read'], [/^(edit|write|replace|create)_/, 'edit'], [/^run_/, 'run']];
+
+/** `vendor/lib/OAI/Number/Pi.lean` is the module `OAI.Number.Pi`. */
+const moduleOfPath = (path) => path.replace(/\\/g, '/').replace(/^(\.\/)*(?:(?:vendor|\.lake\/packages)\/[^/]+\/)?/, '').replace(/\.lean$/, '').replace(/\//g, '.');
 
 /** Collects what one room's lines say. `note` takes them in any order, `stories` puts them in words. */
 export function createLineStories(room) {
   const agent = new Map(); // tool calls and thoughts
   const axioms = new Map();
   const files = new Map(); // per file: error lines and the first time it compiled afterwards
+  const gaps = new Map(); // per file: the lines of statements without a proof
   const passes = new Map(); // finished runs of the operating system and chip checks
   const news = new Map();
 
   function noteLean(ev) {
     const text = ev.text;
     if (AXIOM_RE.test(text) || NO_AXIOM_RE.test(text) || AXIOM_TAIL_RE.test(text)) return void axioms.set(ev.seq, ev);
+    const gap = SORRY_RE.exec(text);
+    if (gap) {
+      const mod = moduleOfPath(gap[1]);
+      const g = gaps.get(mod) || { ts: 0, lines: new Set(), model: ev.model };
+      g.ts = Math.max(g.ts, ev.ts);
+      g.lines.add(gap[2]);
+      return void gaps.set(mod, g);
+    }
     const lake = LAKE_RE.exec(text);
     const err = lake ? null : ERROR_RE.exec(text);
     if (!lake && !err) return;
-    const mod = lake ? lake[2] : err[1].replace(/\.lean$/, '').replace(/\//g, '.');
+    const mod = lake ? lake[2] : moduleOfPath(err[1]);
     if (!isOurs(mod) || (lake && lake[1] !== '✖' && !files.has(mod))) {
       // A success only counts after a failure, but lines can arrive newest first, so keep its time.
       if (isOurs(mod)) files.set(mod, { fails: new Map(), oks: [ev.ts], first: '', model: '' });
@@ -258,7 +271,7 @@ export function createLineStories(room) {
       }
       // The name says where the theorem lives. The label of the line often names another file.
       const file = /(\S+\.lean):\d+/.exec(ev.text)?.[1];
-      const home = file ? file.replace(/\.lean$/, '').replace(/\//g, '.') : m[1].split('.').slice(0, -1).join('.');
+      const home = file ? moduleOfPath(file) : m[1].split('.').slice(0, -1).join('.');
       const key = `${ev.run_id || Math.floor(ev.ts / (10 * MIN))}`;
       const g = groups.get(key) || { ts: ev.ts, homes: new Map(), items: [], model: ev.model };
       open = { name: m[1], list: m[2] || '' };
@@ -267,21 +280,70 @@ export function createLineStories(room) {
       g.homes.set(home, (g.homes.get(home) || 0) + 1);
       groups.set(key, g);
     }
-    return [...groups].map(([key, g]) => {
-      const extra = new Set(g.items.flatMap((x) => x.list.replace(/[[\]\s]/g, '').split(',')).filter((a) => a && !LEAN_AXIOMS.has(a)));
-      const names = [...new Set(g.items.map((x) => plainName(x.name)))];
-      const [top] = [...g.homes].sort((a, b) => b[1] - a[1])[0];
-      return {
-        id: `x${key}`, ts: g.ts, tag: 'CHECKED', model: g.model,
-        title: names.length === 1 ? `The theorem “${names[0]}” was checked down to its assumptions.` : `${num(names.length)} theorems were checked down to their assumptions.`,
-        body: extra.size ? `Besides the three basic assumptions of Lean they use ${plural(extra.size, 'axiom')} of this library: ${[...extra].map(plainName).join(', ')}.`
-          : `${names.length === 1 ? 'It rests' : 'They rest'} only on the three basic assumptions of Lean, or on fewer.`,
-        more: [
-          ['What the three say', 'Statements that imply each other are equal. From any collection that is not empty, one thing can be picked. Things declared equivalent become equal in the quotient.'],
-          ...(names.length > 1 ? [[`Most are from ${plainName(top)}`, `${names.slice(0, 30).join(', ')}${names.length > 30 ? `, and ${num(names.length - 30)} more` : ''}.`]] : []),
-        ],
-      };
+    const beyond = (x) => x.list.replace(/[[\]\s]/g, '').split(',').filter((a) => a && !LEAN_AXIOMS.has(a));
+    const listed = (names) => `${names.slice(0, 30).join(', ')}${names.length > 30 ? `, and ${num(names.length - 30)} more` : ''}.`;
+    return [...groups].flatMap(([key, g]) => {
+      const out = [];
+      const namesOf = (items) => [...new Set(items.map((x) => plainName(x.name)))];
+      const fine = namesOf(g.items.filter((x) => !beyond(x).length));
+      const more = g.items.filter((x) => beyond(x).length);
+      if (fine.length) {
+        const [top] = [...g.homes].sort((a, b) => b[1] - a[1])[0];
+        out.push({
+          id: `x${key}`, ts: g.ts, tag: 'CHECKED', model: g.model,
+          title: fine.length === 1 ? `The theorem “${fine[0]}” was checked down to its assumptions.` : `${num(fine.length)} theorems were checked down to their assumptions.`,
+          body: `${fine.length === 1 ? 'It rests' : 'They rest'} only on the three basic assumptions of Lean, or on fewer.`,
+          more: [
+            ['What the three say', 'Statements that imply each other are equal. From any collection that is not empty, one thing can be picked. Things declared equivalent become equal in the quotient.'],
+            ...(fine.length > 1 ? [[`Most are from ${plainName(top)}`, listed(fine)]] : []),
+          ],
+        });
+      }
+      // Never hidden among the others: a theorem that needs more than Lean itself.
+      const open = namesOf(more.filter((x) => beyond(x).includes('sorryAx')));
+      if (open.length) {
+        out.push({
+          id: `z${key}`, ts: g.ts, tag: 'CHECKED', model: g.model,
+          title: `${open.length === 1 ? `The theorem “${open[0]}” rests` : `${num(open.length)} theorems rest`} on a statement without a proof.`,
+          body: 'Until that proof exists, this counts as open.', more: open.length > 1 ? [['Which', listed(open)]] : [],
+        });
+      }
+      const extra = [...new Set(more.flatMap(beyond))].filter((a) => a !== 'sorryAx');
+      if (extra.length) {
+        const which = namesOf(more.filter((x) => beyond(x).some((a) => a !== 'sorryAx')));
+        out.push({
+          id: `y${key}`, ts: g.ts, tag: 'CHECKED', model: g.model,
+          title: `${which.length === 1 ? `The theorem “${which[0]}” needs` : `${num(which.length)} theorems need`} more than the assumptions of Lean.`,
+          body: `${extra.length === 1 ? 'It is an axiom' : `They are ${num(extra.length)} axioms`} of this library: ${listed(extra.map(plainName))}`,
+          more: which.length > 1 ? [['Which', listed(which)]] : [],
+        });
+      }
+      return out;
     });
+  }
+
+  /** Statements without a proof: one entry for the gaps that the site knows and marks, and one for each other file. */
+  function gapStories(lookup) {
+    const out = [];
+    const known = [];
+    for (const [mod, g] of gaps) {
+      if (lookup(mod)?.gap) known.push([mod, g]);
+      else {
+        out.push({
+          id: `g${mod}`, ts: g.ts, model: g.model, module: mod, tag: 'FAILED', title: `${plainName(mod)} has ${plural(g.lines.size, 'statement')} without a proof.`,
+          body: 'The site doesn’t list this gap yet.', more: [['Where', `${mod}, line ${[...g.lines].join(', ')}.`]],
+        });
+      }
+    }
+    if (known.length) {
+      const n = known.reduce((sum, [, g]) => sum + g.lines.size, 0);
+      out.push({
+        id: 'gaps', ts: Math.max(...known.map(([, g]) => g.ts)), tag: 'CHECKED', title: `${plural(n, 'statement')} still ${n === 1 ? 'has' : 'have'} no proof.`,
+        body: `${n === 1 ? 'It is' : 'They are'} in ${plural(known.length, 'file')}, and the site marks each of them as open.`,
+        more: [['Where', `${known.map(([mod, g]) => `${plainName(mod)} (${g.lines.size})`).join(', ')}.`]],
+      });
+    }
+    return out;
   }
 
   function fileStories(lookup) {
@@ -358,7 +420,7 @@ export function createLineStories(room) {
       if (ev.kind === 'lean') noteLean(ev);
     },
     news,
-    stories: (lookup) => [...checkStories(), ...fileStories(lookup), ...workStories(), ...passStories()],
+    stories: (lookup) => [...checkStories(), ...gapStories(lookup), ...fileStories(lookup), ...workStories(), ...passStories()],
   };
 }
 
