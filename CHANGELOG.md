@@ -5,6 +5,19 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.80] - 2026-12-26
+
+### Added
+- **Pages for 13 New Modules (`dossiers/`, `public/data/`):** Petz recovery and its three relatives, Hudson's theorem for one qudit of odd prime dimension, records in the environment, Bennett's reversible schedule, and five modules on the crossed product by a flow. With them the site shows 14 new tagged theorems (`PP-0266` to `PP-0268`, `PP-0270` to `PP-0278`, `PP-0350`, `PP-0351`) and 19 more checked citations.
+- **Journal Entry (`chronicle/milestones.json`):** the six finished projects, with the two parts that were dropped.
+
+### Changed
+- **Page Data (`public/data/`):** from the full build of PhysProof `14e207be`. Two axioms without content are gone, 59 are left. 21 pages of changed modules have new fingerprints and new lists of theorem names.
+
+### Fixed
+- **Pages of Four Corrected Calculations (`dossiers/`):** the Benincasa-Dowker action, hydrogen 2S-6P, the proton mass and the Apple M4 Max estimate follow the corrected Lean files.
+- **Statements That the New Theorems Make Outdated (`dossiers/`, `public/glossary_data.js`):** the glossary called the entropy bound for MERA networks an axiom and said that rotated Petz maps were missing. The page on tensor networks now leads with the bound by the narrowest cut, and the page on the axiom list counts 59.
+
 ## [0.19.79] - 2026-12-26
 
 ### Added
