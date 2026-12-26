@@ -5,6 +5,13 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.73] - 2026-12-26
+
+### Fixed
+- **Live Rooms on Phones (`public/live_intel.css`, `public/live_ui.js`):** TELEMETRY next to three other rooms squeezed those three to 27 pixels. Open rooms now stand under each other at full width, each at least 180 pixels high and the visits 360, and scroll together. A room that opens below the others is brought into sight.
+- **Page Jumps From the LIVE Panel (`public/live_ui.js`, `public/app.js`, `public/app.css`, `public/live_machines.js`):** opened at `#live`, the panel changed its width and moved down while its style and first message came. It now shows its parts once they have their place, after 700 ms at the latest. The row of a machine keeps its height when the name of the current file is long or short.
+- **Tests (`tests/live_rooms_layout.test.mjs`):** all 31 choices of rooms at 390 pixels, and no movement on the panel while it loads.
+
 ## [0.19.72] - 2026-12-26
 
 ### Changed
