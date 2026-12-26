@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Standard axioms only. `exists_complexBoost` gives the entire extension for continuous boost matrices, so a continuous spin representation meets this premise of the PCT theorem."
+    "audit_notes": "Standard axioms only. `exists_complexBoost` gives the entire extension for boost matrices that form a continuous one-parameter group, so a continuous spin representation meets this premise of the PCT theorem."
   },
   "literature": {
     "bib_keys": [
@@ -48,7 +48,7 @@
       "physlib_physlean": "Not surveyed.",
       "coq_rocq": "Not surveyed.",
       "isabelle_afp": "Not surveyed.",
-      "other_lean": "P3r0o0/AxiomaticConstructiveQuantumFieldTheory: PCT for vacuum expectation values from weak local commutativity, Fermi fields included, and spin and statistics. Read, not built here."
+      "other_lean": "P3r0o0/AxiomaticConstructiveQuantumFieldTheory: PCT for vacuum expectation values from weak local commutativity, and the converse; the antiunitary PCT operator on the Hilbert space; Fermi fields included; spin and statistics. Read, not built here."
     }
   },
   "empirical": {
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "A boost is a rotation through an imaginary angle. Half a turn of that kind, together with a half turn in space, reverses all four coordinates.",
-    "paper_vs_kernel_trap": "The extension is an assumption of the PCT theorem in this library. It follows from continuity but is not derived there from the other axioms.",
+    "paper_vs_kernel_trap": "The extension is an assumption of the PCT theorem in this library. It holds for linearly independent fields with continuous boost matrices. The library's definition of a Wightman theory asks for neither.",
     "key_equation_ascii": "b(2 pi i) = rho(-1),  b(pi i) rho(R(pi)) commutes with rho",
     "glossary_anchors": [
       "cpt-theorem",

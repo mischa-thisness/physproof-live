@@ -21,10 +21,11 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Standard axioms only. The proof was planned here and follows the idea of Jost."
+    "audit_notes": "Standard axioms only. The proof follows the idea of Jost. Complex boosts on the points of a wedge are a known method (Bisognano and Wichmann 1975)."
   },
   "literature": {
     "bib_keys": [
+      "BisognanoWichmann1975",
       "Jost1957",
       "StreaterWightman1964"
     ],
@@ -48,7 +49,7 @@
       "physlib_physlean": "Not surveyed.",
       "coq_rocq": "Not surveyed.",
       "isabelle_afp": "Not surveyed.",
-      "other_lean": "P3r0o0/AxiomaticConstructiveQuantumFieldTheory: PCT for vacuum expectation values from weak local commutativity, Fermi fields included, and spin and statistics. Read, not built here."
+      "other_lean": "P3r0o0/AxiomaticConstructiveQuantumFieldTheory: PCT for vacuum expectation values from weak local commutativity, and the converse; the antiunitary PCT operator on the Hilbert space; Fermi fields included; spin and statistics. Read, not built here."
     }
   },
   "empirical": {

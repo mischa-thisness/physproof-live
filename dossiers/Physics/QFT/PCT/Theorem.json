@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Standard axioms only (propext, Classical.choice, Quot.sound). It replaces the axiom `wightman_reconstruction_antiunitary_axiom` with the same statement. The uniqueness of the vacuum is not used."
+    "audit_notes": "Standard axioms only (propext, Classical.choice, Quot.sound). It replaces an axiom that asserted the same conclusion. The uniqueness of the vacuum is not used. The field law holds on the states that finitely many fields make from the vacuum."
   },
   "literature": {
     "bib_keys": [
@@ -41,14 +41,14 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Same as in the book: tempered fields, common domain, cyclic vacuum, spectral condition. Narrower: fields that commute only, no converse, and the entire boost matrices are an assumption that continuity gives.",
+    "hypothesis_delta": "Same as in the book: tempered fields, common domain, cyclic vacuum, spectral condition. Narrower: commuting fields only; full locality, where the book needs only weak local commutativity; no converse; and entire boost matrices are assumed, which holds for a continuous representation.",
     "ecosystem_parity": {
       "novelty_class": "independent_reformalization",
       "mathlib4": "Not in Mathlib.",
       "physlib_physlean": "Not surveyed.",
       "coq_rocq": "Not surveyed.",
       "isabelle_afp": "Not surveyed.",
-      "other_lean": "P3r0o0/AxiomaticConstructiveQuantumFieldTheory: PCT for vacuum expectation values from weak local commutativity, Fermi fields included, and spin and statistics. Read, not built here."
+      "other_lean": "P3r0o0/AxiomaticConstructiveQuantumFieldTheory: PCT for vacuum expectation values from weak local commutativity, and the converse; the antiunitary PCT operator on the Hilbert space; Fermi fields included; spin and statistics. Read, not built here."
     }
   },
   "empirical": {
@@ -87,10 +87,10 @@
     {
       "hypothesis_label": "Hermitian cyclic fields",
       "formal_binder": "(hF : HermitianCyclicFields qft)",
-      "what_breaks_if_dropped": "Without a cyclic vacuum the domain can contain states that no field reaches, and the statement for the whole domain is false.",
-      "witness_kind": "kernel_theorem",
-      "kernel_witness_decl": "PhysProof.FreeScalarCPTDomainRefuted.not_forall_domain_preserving_cpt",
-      "witness_module": "PhysProof.Physics.QFT.FreeField.FreeScalarCPTDomainRefuted"
+      "what_breaks_if_dropped": "The fields fix the operator only on the states they reach. No theorem here shows that the statement fails without this hypothesis.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
     }
   ],
   "unification_pci": {

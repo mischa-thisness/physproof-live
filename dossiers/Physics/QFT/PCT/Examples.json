@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Applies the PCT theorem to the free field, to a field with a vector component and to every reconstructed theory.",
-    "formal_envelope": "The free scalar field of mass m > 0, the same field with its gradient, and theories that the reconstruction theorem returns.",
+    "plain_thesis": "Applies the PCT theorem to the free field, to the free field with its gradient, to the charged free field and to every reconstructed theory.",
+    "formal_envelope": "The free scalar field of mass m > 0, the same field with its gradient, the charged free field, and theories that the reconstruction theorem returns.",
     "proof_engine": "Checks the hypotheses with existing constructions and uses that the PCT operator is unique."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Standard axioms only. The gradient example has spin matrices that are not trivial, but its fields all come from one free field."
+    "audit_notes": "Standard axioms only. The gradient example has spin matrices that are not trivial, but its fields all come from one free field. The charged field has a separate adjoint. A last theorem shows when the boost condition holds."
   },
   "literature": {
     "bib_keys": [
@@ -48,7 +48,7 @@
       "physlib_physlean": "Not surveyed.",
       "coq_rocq": "Not surveyed.",
       "isabelle_afp": "Not surveyed.",
-      "other_lean": "P3r0o0/AxiomaticConstructiveQuantumFieldTheory: PCT for vacuum expectation values from weak local commutativity, Fermi fields included, and spin and statistics. Read, not built here."
+      "other_lean": "P3r0o0/AxiomaticConstructiveQuantumFieldTheory: PCT for vacuum expectation values from weak local commutativity, and the converse; the antiunitary PCT operator on the Hilbert space; Fermi fields included; spin and statistics. Read, not built here."
     }
   },
   "empirical": {
@@ -61,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Free fields and reconstructed theories.",
       "where_idealization_breaks": [
-        "None of the examples interacts."
+        "No interacting example is given."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -104,7 +104,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.PCTExamples.scalarVector_exists_unique",
+    "headline_decl": "PhysProof.PCTExamples.scalarVector_operator",
     "informal_claim": "For the free scalar field with its gradient, the operator from the theorem is the one built by hand.",
     "key_tactic_idioms": [
       "obtain",
