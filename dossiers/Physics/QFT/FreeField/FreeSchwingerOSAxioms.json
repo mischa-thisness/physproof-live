@@ -78,7 +78,7 @@
   },
   "pedagogy": {
     "physical_picture": "A theorem about quantum fields would be empty if no field met its conditions. The simplest field does.",
-    "paper_vs_kernel_trap": "This shows that the hypotheses can be met. The conclusion for the free field is `Bridge.freeField_hasReconstructedTheory` in `Reconstruction/Theorem`.",
+    "paper_vs_kernel_trap": "This shows that the hypotheses can be met. The conclusion for the free field is PhysProof.Bridge.freeField_hasReconstructedTheory in `Reconstruction/Theorem`.",
     "key_equation_ascii": "OSAxioms S and clustering at rate m and S_2(theta f x f) != S_1(f)^2",
     "glossary_anchors": [
       "aqft-wightman",
