@@ -5,6 +5,17 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.64] - 2026-12-26
+
+### Changed
+- **Live Feed, Top of the Panel (`public/index.html`, `public/live_ui.js`, `public/live_machines.js`, `public/live_panel.css`):** the panel is called LIVE. The block on the left of a tab throbs while something happens there, also in rooms that are not open. The page asks `/?log=status` every 30 seconds for this, only while the panel is open.
+- **Build Card (`public/live_machines.js`):** one row for each machine, up to several at once. It says what is being built, how many files are compiled, how many jobs wait, how fast it goes and which file was last. The blocks of the bar always add up to the compiled files, and a long file name can't squeeze them.
+- **Speed:** compiled files divided by the time that passed. The old figure divided by the added-up compile times of eight cores, so it was several times too low.
+- **Finished Builds:** they stay for 15 minutes and say whether they finished, failed on an error, or only stopped.
+
+### Removed
+- **FOCUS Row and Its Label:** with the tactic mix, the cost per module and the rate that counted one event as a speed. No stored event was changed or deleted.
+
 ## [0.19.63] - 2026-12-25
 
 ### Fixed

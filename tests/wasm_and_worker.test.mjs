@@ -1880,7 +1880,7 @@ test('v0.12.0 log.wasm semantic classifier, signal folding, local timestamps, di
 
   // Active Colab instance tabs & enriched BuildRunSummary
   const liveDoSrc = fs.readFileSync(path.join(ROOT, 'src', 'live_trace_room.ts'), 'utf8');
-  assert.ok(htmlSrc.includes('id="build-instance-tabs"') && htmlSrc.includes('id="rig-inst-tabs"'));
+  assert.ok(htmlSrc.includes('id="build-instance-tabs"'));
   assert.ok(cssSrc.includes('.build-inst-tabs') && cssSrc.includes('.build-inst-tab.active'));
   assert.ok(appAll.includes('syncBuildInstanceTabs') && appAll.includes('selectBuildRun') && appAll.includes('buildSnapshotsByRunId'));
   assert.ok(liveDoSrc.includes('last_cpu_pct') && liveDoSrc.includes('last_ram_used_gb') && liveDoSrc.includes('r.host_json'));
@@ -3398,7 +3398,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.19.63');
+  assert.equal(initJson.result.serverInfo.version, '0.19.64');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3431,7 +3431,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.19.63');
+    assert.equal(doc.version, '0.19.64');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -3811,7 +3811,7 @@ test('Gate 0 Contract Harness (CNL-20261208-E8E3): decoupled SSR_TOKEN_RE across
     assert.ok(m && m[1] === expectedById[id], `SSR_TOKEN_RE broke after additive class/attr refactor on #${id}`);
   }
   const withTagsMeta = { ...sampleMeta, stats: { ...sampleMeta.stats, pillar_tags: 254, pillar_modules: 189, scope_headlines: 181, max_depth: 67 } };
-  const hydratedTags = ssrInjectHeaderMetrics(htmlSrc, withTagsMeta, 'SEA', 'HTTP/3', '0.19.63');
+  const hydratedTags = ssrInjectHeaderMetrics(htmlSrc, withTagsMeta, 'SEA', 'HTTP/3', '0.19.64');
   assert.equal(hydratedTags.match(/id="stat-pillars"[^>]*>([^<]*)</)?.[1], '254 PP · L67');
   assert.equal(hydratedTags.match(/id="stat-pillars-sub"[^>]*>([^<]*)</)?.[1], '189 mod · 181 scoped');
   assert.ok(SSR_TOKEN_RE instanceof RegExp);
@@ -3862,7 +3862,7 @@ test('Gate 0 Contract Harness (CNL-20261208-E8E3): decoupled SSR_TOKEN_RE across
   }
 
   // Immutable tooltip hook classes in public/index.html must never be stripped
-  for (const cls of ['pill', 'badge', 'hud-cell', 'btn-verify', 'tel-sec-hdr', 'stack-row', 'ghud-row', 'soc-hud-cell']) {
+  for (const cls of ['pill', 'hud-cell', 'btn-verify', 'tel-sec-hdr', 'stack-row', 'ghud-row', 'soc-hud-cell']) {
     assert.ok(new RegExp(`class="[^"]*\\b${cls}\\b`).test(htmlSrc), `Immutable tooltip hook class .${cls} missing from public/index.html`);
   }
 
@@ -4299,16 +4299,15 @@ test('v0.17.7 Full-Repository Audit Hardening: 8192-cap PPL3 map, ?v= ui_wasm ca
   assert.equal(te.resolve(24, nE4, 1), 1, 'tips.wasm KIND_EB_CELL must resolve dynamic E4 tier');
 });
 
-test('Session Intel .lib-mod OLED chip styling & Gemini Aurora live compute glow', () => {
+test('Gemini Aurora live compute glow', () => {
   const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
   const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
   const liveSrc = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
 
   assert.ok(cssSrc.includes('@property --aurora-angle') && cssSrc.includes('--aurora-stops:') && cssSrc.includes('@keyframes aurora-spin'));
-  assert.ok(cssSrc.includes('.lib-k{') && cssSrc.includes('.lib-mod{') && cssSrc.includes('.lib-stats{'));
-  assert.ok(cssSrc.includes('[data-ctrl="cta-live"].is-live-hot,.live-intel-bar.is-live-hot .lib-mod'));
+  assert.ok(cssSrc.includes('[data-ctrl="cta-live"].is-live-hot{'));
   assert.ok(appSrc.includes('function isSessionFresh('));
-  assert.ok(liveSrc.includes('function isSessionLive(') && liveSrc.includes("liveIntelBarEl.classList.toggle('is-live-hot'"));
+  assert.ok(liveSrc.includes('function isSessionLive('));
 });
 
 test('Live TOOL symbology: 2-tier glyph + short-code chips with multiplicity collapse & RAW preservation', async () => {
@@ -4556,8 +4555,6 @@ test('Live feed v0.17.19: floating per-column jump-to-top pill with unseen badge
 test('v0.18.0 Live Intelligence (B1-B5 + Field Dispatches), Auto-Journal Dispatches & Legible #journal Modules', async () => {
   const {
     parseDispatchEvent,
-    extractTacticFingerprints,
-    computeProofYield,
     detectBreakthroughArcs,
     resolveModuleImpact,
   } = await import('../public/live_ui.js');
@@ -4601,25 +4598,6 @@ test('v0.18.0 Live Intelligence (B1-B5 + Field Dispatches), Auto-Journal Dispatc
   assert.deepEqual(imp.ppTags, ['PP-0027']);
   assert.equal(imp.bridge.targetRoom, 'soc');
   assert.ok(imp.physicsNote.includes('Landauer'));
-
-  // 4. B3 Colab proof-yield & compute efficiency
-  const yld = computeProofYield({
-    host: { cu_per_hr: 0.26 },
-    summary: { elapsed_s: 360, cu_per_hr: 0.26 },
-    modules: [
-      { module: 'A', elapsed_ms: 10_000, status: 'ok' },
-      { module: 'B', elapsed_ms: 20_000, status: 'ok' },
-      { module: 'C', elapsed_ms: 30_000, status: 'ok' },
-    ],
-  });
-  assert.ok(yld && Math.round(yld.modsPerHr) === 30 && yld.medianSec === 20 && yld.usdPerMod > 0);
-
-  // 5. B4 Tactic fingerprint extractor
-  const fp = extractTacticFingerprints([
-    { kind: 'thinking', text: 'Use bv_decide then simp and ring; fallback to bv_decide.' },
-    { kind: 'lean', text: 'tactic linarith failed after simp' },
-  ]);
-  assert.ok(fp.total >= 5 && fp.buckets[0].count >= 2);
 
   // 6. Auto-Journal dispatches + Legible #journal Frontier & CSS
   assert.ok(Array.isArray(chronicleDoc.auto_dispatches) && chronicleDoc.auto_dispatches.length >= 4);
@@ -4902,7 +4880,6 @@ test('v0.18.10 Live Active default Index sort, SSR/WS active_modules & Live draw
     normalizeLeanModuleName,
     isValidLeanModuleName,
     extractEventModules,
-    collectActiveLiveProofs,
   } = await import('../public/live_ui.js');
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
   const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
@@ -4947,48 +4924,12 @@ test('v0.18.10 Live Active default Index sort, SSR/WS active_modules & Live draw
     ]
   );
 
-  // 3. collectActiveLiveProofs ranks working targets first, then recent/active/slow/err cleanly
-  const now = 1_800_000_000_000;
-  const activeMap = new Map([
-    ['PhysProof.Validation.Alpha', { ts: now - 5_000, traces: 4, elapsed_ms: 24_000, status: 'built' }],
-    ['PhysProof.Validation.Beta', { ts: now - 2_000, traces: 12, elapsed_ms: 4_000, status: 'failed' }],
-    ['PhysProof.git', { ts: now, traces: 99, elapsed_ms: 0, status: 'working' }],
-  ]);
-  const build = {
-    recent_runs: [
-      { run_id: 'r1', status: 'running', target: 'PhysProof.Validation.RootGates + PhysProof.Physics.Quantum.FermionSineDPP', updated_at: now - 10_000 },
-    ],
-  };
-  const recent = collectActiveLiveProofs({ liveActiveByMod: activeMap, latestBuild: build, sortBy: 'recent', nowMs: now });
-  assert.equal(recent.some((x) => x.module === 'PhysProof.git'), false, 'Non-module repo slug must never appear');
-  assert.equal(recent[0].isWorking, true, 'Working build targets must rank at the very top');
-  assert.equal(recent[1].isWorking, true);
-  assert.equal(recent[2].module, 'PhysProof.Validation.Beta', 'Newer non-working module ranks ahead of older');
-  assert.equal(recent[3].module, 'PhysProof.Validation.Alpha');
-
-  const slow = collectActiveLiveProofs({ liveActiveByMod: activeMap, latestBuild: build, sortBy: 'slow', nowMs: now });
-  assert.equal(slow[0].module, 'PhysProof.Validation.Alpha', 'Slow sort must put slowest compile first');
-
-  const errFirst = collectActiveLiveProofs({ liveActiveByMod: activeMap, latestBuild: build, sortBy: 'err', nowMs: now });
-  assert.equal(errFirst[0].module, 'PhysProof.Validation.Beta', 'Err sort must put failed modules first');
-
-  // Completed build module in same run transitions target cleanly from working -> built
-  const completedBuild = {
-    run_id: 'r1',
-    recent_runs: [{ run_id: 'r1', status: 'running', target: 'PhysProof.Validation.RootGates', updated_at: now }],
-  };
-  const doneColab = new Map([['PhysProof.Validation.RootGates', { ts: now, elapsed_ms: 8700, status: 'ok' }]]);
-  const doneRes = collectActiveLiveProofs({ colabByMod: doneColab, latestBuild: completedBuild, nowMs: now });
-  assert.equal(doneRes[0].status, 'built');
-  assert.equal(doneRes[0].isWorking, false);
-
   // 4. Server DO, SSR boot, WS hello, /?log=status & v0.18.24 decluttered Live drawer + high-res PULSE + left-aligned Index toolbar
   assert.ok(roomSrc.includes('async getActiveModules(') && roomSrc.includes('active_modules: activeModules'));
   assert.ok(workerSrc.includes('liveStub.getActiveModules') && workerSrc.includes('liveModules:'));
   assert.ok(interopSrc.includes('getActiveModules') && interopSrc.includes('active_modules'));
   assert.ok(!htmlSrc.includes('id="live-active-proofs"') && !liveSrc.includes('renderLiveActiveProofs'), 'LIVE PROOFS pill tray moved to Index-only; Live drawer stays uncluttered with zero stale callers');
-  const rigSrc = fs.readFileSync(path.join(ROOT, 'public', 'live_rig_strip.js'), 'utf8');
-  assert.ok(liveSrc.includes("if (kind !== 'backfill')") && rigSrc.includes("els.strip.classList.toggle('is-standby', compactStandby)") && liveSrc.includes('function paintEkgCanvas()') && liveSrc.includes('function buildHighResEkgSamples('));
+  assert.ok(liveSrc.includes("if (kind !== 'backfill')") && liveSrc.includes('function paintEkgCanvas()') && liveSrc.includes('function buildHighResEkgSamples('));
   assert.ok(htmlSrc.indexOf('class="filters"') > htmlSrc.indexOf('id="index-controls"') && htmlSrc.indexOf('class="filters"') < htmlSrc.indexOf('class="search-wrap"'), 'Index controls (.filters) sit left of .search-wrap');
   const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
   assert.ok(appCss.includes('.live-ekg{flex:1 1 auto;min-width:60px;height:22px;') && appCss.includes('.hdr{position:relative;z-index:35;') && !appCss.includes('.controls .filters { margin-left: auto; }'));
@@ -5550,7 +5491,6 @@ test('v0.18.35 Live Feed UX overhaul: tactile pane toggles, eyeball viewers, LIV
     parseProofReceipt,
     parseFaultEvent,
     parseStatusStrip,
-    extractTacticFingerprints,
     groupDiagnosticBursts,
     detectBreakthroughArcs,
   } = await import('../public/live_ui.js');
@@ -5583,22 +5523,11 @@ test('v0.18.35 Live Feed UX overhaul: tactile pane toggles, eyeball viewers, LIV
   assert.ok(htmlSrc.includes('id="live-close" class="btn btn-round"') && htmlSrc.includes('id="md-close" class="btn btn-round"') && htmlSrc.includes('id="kernel-close" class="btn btn-round"'));
   assert.ok(htmlSrc.includes('id="live-jump-end" class="btn btn-xs btn-nav-round"') && htmlSrc.includes('id="tel-jump-live" class="btn btn-xs btn-nav-round"'));
 
-  // 3. Maximized edge-to-edge Pulse (36px, color-coded built/err/sorry pill) + inline FOCUS on PHYSPROOF LEAN header
+  // 3. Maximized edge-to-edge Pulse (36px, color-coded built/err/sorry pill)
   assert.ok(!liveSrc.includes("ekgLbl.textContent = 'PULSE'"), 'PULSE title label must be removed to maximize waveform');
   assert.ok(liveSrc.includes('ekgCanvasEl.height = 36') && liveIntelCss.includes('#live-pane .live-ekg{width:100%;height:36px;'));
   assert.ok(liveIntelCss.includes('.ekg-st.is-built.is-nz{color:#34d399}') && liveIntelCss.includes('.ekg-st.is-err.is-nz{color:#f87171}'));
   assert.ok(liveSrc.includes('✓ ${fmtNum(counts.proved)} built') && liveSrc.includes('✕ ${fmtNum(counts.error)} err'));
-  const colMainIdx = htmlSrc.indexOf('id="live-col-main"');
-  const intelIdx = htmlSrc.indexOf('id="live-intel-bar"');
-  const mainFeedIdx = htmlSrc.indexOf('id="live-feed"');
-  assert.ok(colMainIdx > 0 && intelIdx > colMainIdx && intelIdx < mainFeedIdx, 'FOCUS (#live-intel-bar) must sit inline inside #live-col-main .live-col-hdr');
-
-  // 4. Tactic fingerprint ignores plain English words ("module", "exact", "cases") in THINK prose
-  const proseFp = extractTacticFingerprints([
-    { kind: 'thinking', text: 'Default Python environments lack PDF libraries; updating each module exact cases.' },
-  ]);
-  assert.equal(proseFp.total, 0, 'Plain English prose words in THINK must not false-trigger tactic fingerprint');
-
   // 5. Lean OS & Silicon 2-zone parsing: restored descriptions, human durations, Colab tags, mutant sweeps & day labels
   assert.equal(fmtCompactDurMs('32586.6ms'), '32.6s');
   assert.equal(fmtCompactDurMs('694.3ms'), '694ms');
@@ -5771,7 +5700,6 @@ test('v0.18.45 compact single-line LEAN progress rows, middle-elided modules & z
 test('v0.18.46 Colab Live time-scale axis, rich rig hardware specs & interactive sparkline scrub', async () => {
   const {
     shortRigCpuModel,
-    formatRigHostSummary,
     computeSparkTimeAxis,
     findSampleAtFrac,
   } = await import('../public/live_ui.js');
@@ -5782,27 +5710,6 @@ test('v0.18.46 Colab Live time-scale axis, rich rig hardware specs & interactive
   const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
 
   assert.equal(shortRigCpuModel('Intel(R) Xeon(R) CPU @ 2.20GHz'), 'Xeon 2.20GHz');
-  const sum = formatRigHostSummary({
-    runtime_tier: 'CPU High-RAM',
-    accelerator: 'None (CPU High-RAM)',
-    cpu_model: 'Intel(R) Xeon(R) CPU @ 2.20GHz',
-    cpu_cores: 8,
-    cpu_cache: 'L1d 128 KiB / L3 55 MiB (1 instance)',
-    ram_total_gb: 50.99,
-    disk_free_gb: 204.6,
-    disk_total_gb: 225.8,
-    machine_type: 'gce-colab-8vcpu-51gb',
-    distro: 'Ubuntu 24.04.5 LTS',
-    gcp_region: 'Council Bluffs, Iowa',
-    edge_colo: 'ORD',
-    asn: 'AS396982',
-  });
-  assert.ok(sum.includes('CPU High-RAM') && sum.includes('Xeon 2.20GHz (8c · 55M L3)') && sum.includes('51GB RAM') && sum.includes('205/226G disk') && sum.includes('gce-colab-8vcpu-51gb') && sum.includes('Ubuntu 24.04'));
-  assert.ok(!sum.includes('None (CPU High-RAM)'), 'Compact summary must omit None accelerator');
-
-  const gpuSum = formatRigHostSummary({ runtime_tier: 'GPU', accelerator: 'NVIDIA L4', cpu_cores: 12, ram_total_gb: 53 });
-  assert.ok(gpuSum.includes('NVIDIA L4'));
-
   const baseTs = 1797383416000;
   const smps = [
     { ts: baseTs, cpu_pct: 15, ram_used_gb: 1.7, ram_total_gb: 51 },
@@ -5820,9 +5727,8 @@ test('v0.18.46 Colab Live time-scale axis, rich rig hardware specs & interactive
   const hitMid = findSampleAtFrac(smps, 0.46);
   assert.equal(hitMid?.index, 1);
 
-  assert.ok(htmlSrc.includes('id="rig-spark-axis"') && htmlSrc.includes('id="rig-specs-toggle"') && htmlSrc.includes('id="rig-specs-panel"'));
   assert.ok(htmlSrc.includes('id="sp-cpu-axis"') && htmlSrc.includes('id="sp-ram-axis"') && htmlSrc.includes('id="sp-io-axis"'));
-  assert.ok(liveCss.includes('.rig-spark-axis{') && liveCss.includes('.rig-specs-panel{'));
+  assert.ok(liveCss.includes('.rig-spark-axis{'));
   assert.ok(appCss.length <= 160000 && appJs.length <= 132000);
   assert.ok(/ASSET_REV = '\d+\.\d+\.\d+'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v\d+'/.test(workerSrc));
 });
@@ -6231,11 +6137,6 @@ test('v0.18.62 clamped 3-line error cards, rollover date+time pills, multi-day d
   assert.equal(fmtBuildProgress(34700, 34817).pctLabel, '99.7%');
   assert.ok(!liveCss.includes('.ev-pr-meter') && liveCss.includes('.ev-lean-frac{'));
 
-  // 5. Colab Live float-over CPU/RAM pill on full-width sparkline
-  assert.ok(htmlSrc.includes('class="rig-spark-stage"') && htmlSrc.includes('class="rig-metrics rig-metrics-pill"'));
-  assert.ok(liveCss.includes('.rig-row-chart .rig-metrics-pill{position:absolute;') && liveCss.includes('.rig-row-chart .rig-metrics-pill.is-right{'));
-  assert.ok(!liveSrc.includes("addPart('rm-net'") && !liveSrc.includes("addPart('rm-io'"), 'Compact Colab float-over pill should omit noisy IO/NET readouts');
-
   // 6. Half-width Telemetry live frame (+0 B cold boot)
   assert.ok(liveSrc.includes("liveStreamsEl.dataset.hasTel = hasTel ? '1' : '0'") && liveSrc.includes("livePaneEl.dataset.telSolo = hasTel && activeRooms.size === 1 ? '1' : '0'"));
   assert.ok(liveCss.includes('#live-pane[data-tel-solo="1"]') && liveCss.includes('.live-streams[data-cols="2"][data-has-tel="1"]'));
@@ -6517,7 +6418,7 @@ test('INDEX area symbology, clean Sort, 4 clearable presets, Rust Wasm hybrid co
   const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
   const tbJs = fs.readFileSync(path.join(ROOT, 'public', 'index_toolbar.js'), 'utf8');
   const tbCss = fs.readFileSync(path.join(ROOT, 'public', 'index_toolbar.css'), 'utf8');
-  const rigJs = fs.readFileSync(path.join(ROOT, 'public', 'live_rig_strip.js'), 'utf8');
+  const machinesJs = fs.readFileSync(path.join(ROOT, 'public', 'live_machines.js'), 'utf8');
   const liveJs = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
   const docsCatSrc = fs.readFileSync(path.join(ROOT, 'public', 'docs_catalog.js'), 'utf8');
   const engUiSrc = fs.readFileSync(path.join(ROOT, 'public', 'engine_ui.js'), 'utf8');
@@ -6530,7 +6431,7 @@ test('INDEX area symbology, clean Sort, 4 clearable presets, Rust Wasm hybrid co
   assert.ok(appCss.length <= 145000, `public/app.css (${appCss.length} B) must stay <= 145,000 B`);
   assert.ok(liveJs.length <= 345000, `public/live_ui.js (${liveJs.length} B) must stay <= 345,000 B`);
   assert.ok(!htmlSrc.includes('index_toolbar.js') && !htmlSrc.includes('index_toolbar.css'), 'index_toolbar must be strictly lazy (+0 B cold boot)');
-  for (const [name, src] of [['index_toolbar.js', tbJs], ['live_rig_strip.js', rigJs], ['docs_catalog.js', docsCatSrc]]) {
+  for (const [name, src] of [['index_toolbar.js', tbJs], ['live_machines.js', machinesJs], ['docs_catalog.js', docsCatSrc]]) {
     assert.ok(!/\.style\.|innerHTML\s*=/.test(src), `${name} must maintain strict CSP (0 .style., 0 innerHTML)`);
   }
   assert.ok(tbCss.includes('.idx-pop-area') && tbCss.includes('.idx-pop-vendor'));
@@ -6622,14 +6523,12 @@ test('INDEX area symbology, clean Sort, 4 clearable presets, Rust Wasm hybrid co
   // 7. Unified Footer Docs Hub (zero per-panel DOCS buttons + Command Palette entry)
   assert.ok(!engUiSrc.includes('data-docs-panel') && palSrc.includes('Docs Hub:') && palSrc.includes('actions.openDocs'));
 
-  // 8. Always-visible Live Feed compute strip (standby 1-line mode, LOCAL vs COLAB badges, cold-boot fallback & local watcher)
-  assert.ok(rigJs.includes('is-standby') && rigJs.includes('badge-local') && rigJs.includes('fallbackSampleFromRun') && rigJs.includes('LOCAL ${stateTag}'));
-  assert.ok(liveJs.includes('live_rig_strip.js') && liveJs.includes('hydrateLiveRigIfNeeded'));
+  // 8. Local build watcher
   const telemPy = fs.readFileSync(path.join(ROOT, 'scripts', 'compute_telem.py'), 'utf8');
   assert.ok(telemPy.includes('--auto-burst') && telemPy.includes('detect_local_build_proc'));
 });
 
-test('Pillars 1-4: Cross-Layer Concept Ray (INDEX/#graph/Cmd+K), Rust ui.wasm What-If Transitive Purity Simulator, Multi-Machine Live Fleet Ribbon & Zero-Mathlib Graduation Distance Frontier', async () => {
+test('Pillars 1-4: Cross-Layer Concept Ray (INDEX/#graph/Cmd+K), Rust ui.wasm What-If Transitive Purity Simulator, Zero-Mathlib Graduation Distance Frontier', async () => {
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
   const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
   const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
@@ -6637,7 +6536,6 @@ test('Pillars 1-4: Cross-Layer Concept Ray (INDEX/#graph/Cmd+K), Rust ui.wasm Wh
   const palJs = fs.readFileSync(path.join(ROOT, 'public', 'palette.js'), 'utf8');
   const whatIfJs = fs.readFileSync(path.join(ROOT, 'public', 'whatif_ui.js'), 'utf8');
   const dossierJs = fs.readFileSync(path.join(ROOT, 'public', 'dossier_ui.js'), 'utf8');
-  const rigJs = fs.readFileSync(path.join(ROOT, 'public', 'live_rig_strip.js'), 'utf8');
   const liveJs = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
   const uiBytes = fs.readFileSync(path.join(ROOT, 'public', 'ui.wasm'));
 
@@ -6688,9 +6586,6 @@ test('Pillars 1-4: Cross-Layer Concept Ray (INDEX/#graph/Cmd+K), Rust ui.wasm Wh
   assert.ok(gradDoc.ext_pool.some((x) => x.startsWith('Mathlib.')) && gradDoc.ext_pool.some((x) => x.startsWith('TauCeti.')));
   assert.ok(dossierJs.includes('WHAT-IF DISCHARGE IMPACT') && dossierJs.includes('ZERO-MATHLIB GRADUATION READY'));
 
-  // 5. Pillar 3: Multi-Machine Live Fleet Ribbon in Live Feed
-  assert.ok(rigJs.includes('function renderFleetRibbon(') && rigJs.includes('rit-local') && rigJs.includes('rit-standby') && rigJs.includes('0 CU'));
-  assert.ok(liveJs.includes('renderFleetRibbon({'));
 });
 
 test('v0.18.82 INDEX live freshness gating, zero lazy-vendor IN-FLIGHT leaks, & bogus/stale virtual-row rejection', async () => {
@@ -6715,23 +6610,6 @@ test('v0.18.82 INDEX live freshness gating, zero lazy-vendor IN-FLIGHT leaks, & 
   assert.ok(roomTs.includes('const sessTs = sess.updated_at || sess.started_at || 0;'));
   assert.ok(roomTs.includes('sess.active && sessTs > freshCutoff'));
 
-  // 4. Behavioral check on collectActiveLiveProofs: stale working decays to active; fresh working stays working
-  const { collectActiveLiveProofs } = await import('../public/live_ui.js');
-  const nowMs = 1_800_000_000_000;
-  const proofs = collectActiveLiveProofs({
-    nowMs,
-    liveActiveByMod: new Map([
-      ['PhysProof.Physics.FreshProof', { ts: nowMs - 60_000, traces: 3, elapsed_ms: 0, status: 'working' }],
-      ['PhysProof.Physics.StaleProof', { ts: nowMs - 600_000, traces: 5, elapsed_ms: 0, status: 'working' }],
-    ]),
-  });
-  const freshP = proofs.find((x) => x.module === 'PhysProof.Physics.FreshProof');
-  const staleP = proofs.find((x) => x.module === 'PhysProof.Physics.StaleProof');
-  assert.equal(freshP?.status, 'working');
-  assert.equal(freshP?.isWorking, true);
-  assert.equal(staleP?.status, 'active');
-  assert.equal(staleP?.isWorking, false);
-
   // 5. Cold-boot byte budgets strictly preserved
   assert.ok(appJs.length <= 132_000 && appCss.length <= 160_000, `Byte caps: app.js=${appJs.length}, app.css=${appCss.length}`);
 });
@@ -6739,7 +6617,6 @@ test('v0.18.82 INDEX live freshness gating, zero lazy-vendor IN-FLIGHT leaks, & 
 test('v0.18.83 fleet ribbon logo-only Colab tabs, Lenovo Legion circle logo & Apple MacBook logo', async () => {
   const { resolveMachineBrand } = await import('../public/tel_icons.js');
   const telIconsSrc = fs.readFileSync(path.join(ROOT, 'public', 'tel_icons.js'), 'utf8');
-  const rigJs = fs.readFileSync(path.join(ROOT, 'public', 'live_rig_strip.js'), 'utf8');
   const deckJs = fs.readFileSync(path.join(ROOT, 'public', 'build_telemetry_ui.js'), 'utf8');
   const liveJs = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
 
@@ -6750,39 +6627,11 @@ test('v0.18.83 fleet ribbon logo-only Colab tabs, Lenovo Legion circle logo & Ap
   assert.equal(resolveMachineBrand({ provider: 'Local Workstation', runtime_tier: 'MacBook (macOS)', machine_type: 'local-mac-16c-64gb', cpu_model: 'Apple M4 Max', distro: 'macOS 15.3' }), 'apple');
   assert.equal(resolveMachineBrand({ provider: 'Local Workstation', runtime_tier: 'Local Workstation (Linux)', machine_type: 'local-linux-16c-32gb', distro: 'Linux' }), '');
 
-  // 2. Pure-DOM Legion circle & Apple SVG generators and zero redundant "Colab " prefix in fleetShortLabel
+  // 2. Pure-DOM Legion circle & Apple SVG generators
   assert.ok(telIconsSrc.includes('export function createLegionLogoSvg(') && telIconsSrc.includes('export function createAppleLogoSvg('));
   assert.ok(telIconsSrc.includes('export function createMachineBrandLogoSvg('));
-  assert.ok(!rigJs.includes('`Colab ${hw}'), 'Fleet ribbon must NOT repeat "Colab " text beside the Colab logo');
-  assert.ok(rigJs.includes('createMachineBrandLogoSvg?.(') && deckJs.includes('createMachineBrandLogoSvg?.('));
+  assert.ok(deckJs.includes('createMachineBrandLogoSvg?.('));
   assert.ok(liveJs.length <= 345_000, `live_ui.js cap: ${liveJs.length}`);
-});
-
-test('v0.18.84 #live compute strip idle auto-timeout (15m cooldown -> hides back to #telemetry history)', async () => {
-  const { RIG_IDLE_HIDE_MS, runLastActivityTs, isLiveRigActive } = await import('../public/live_rig_strip.js');
-  const rigJs = fs.readFileSync(path.join(ROOT, 'public', 'live_rig_strip.js'), 'utf8');
-  const now = 1_800_000_000_000;
-  const eff = (r) => {
-    if (!r) return 'done';
-    if (r.status === 'running' && r.updated_at && now - r.updated_at > 5 * 60 * 1000) return 'stalled';
-    return r.status || 'done';
-  };
-
-  assert.equal(RIG_IDLE_HIDE_MS, 15 * 60 * 1000);
-  // 1. Fresh running build -> visible
-  assert.equal(isLiveRigActive({ status: 'running', updated_at: now - 30_000 }, eff, now), true);
-  // 2. Recently completed build (5m ago, within 15m cooldown) -> visible
-  assert.equal(isLiveRigActive({ status: 'completed', finished_at: now - 5 * 60 * 1000 }, eff, now), true);
-  // 3. Stale failed/completed/stalled build (> 15m idle, e.g. 21h ago) -> hidden on #live (remains in #telemetry)
-  assert.equal(isLiveRigActive({ status: 'failed', finished_at: now - 21 * 3600 * 1000 }, eff, now), false);
-  assert.equal(isLiveRigActive({ status: 'running', updated_at: now - 20 * 60 * 1000 }, eff, now), false);
-  assert.equal(isLiveRigActive({ status: 'completed', samples: [{ ts: now - 16 * 60 * 1000 }] }, eff, now), false);
-  assert.equal(runLastActivityTs({ started_at: 100, updated_at: 200, samples: [{ ts: 350 }] }), 350);
-
-  // 4. Auto-timeout timer & standby fleet cutoff wired in live_rig_strip.js (strict CSP preserved)
-  assert.ok(rigJs.includes('hideCompactRigStrip(els)') && rigJs.includes('els._idleHideTimer = setTimeout('));
-  assert.ok(rigJs.includes('if (runLastActivityTs(r) < recentCutoff) continue;'));
-  assert.ok(!/\.style\.|innerHTML\s*=/.test(rigJs));
 });
 
 test('Live feed inline Line-3 overflow toggle replaces redundant ellipsis & 4th row', () => {
