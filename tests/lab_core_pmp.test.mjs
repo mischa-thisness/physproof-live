@@ -138,7 +138,7 @@ test('#lab/core in Chrome: the page explains why an access was refused and lists
   assert.equal(seen.refused, 'Execute: this is an exception. Memory protection does not allow user mode to read 0x80001000. The instruction changes nothing, and the next cycle prepares the handler.');
   assert.deepEqual(seen.ranges, [
     '0x80000000 to 0x80000fff: nothing', '0x80001000 to 0x80001fff: nothing',
-    '0x80002000 to 0x80002fff: read, run (machine mode too)', '0x80003000 to 0x80003fff: read, write (all modes)',
+    '0x80002000 to 0x80002fff: read, run (machine mode too)', '0x80003000 to 0x80003fff: read, write (machine mode too)',
   ]);
   assert.equal(seen.output, 'PMP_OK\n');
   assert.equal(seen.fetch, 'Fetch: memory protection does not allow user mode to run the instruction at 0x8000001c. This is an exception.');
