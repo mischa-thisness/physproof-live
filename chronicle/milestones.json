@@ -32,7 +32,7 @@
       "summary": "The processor whose circuit is proved in Lean now runs programs in three modes and protects memory. Up to eight address ranges say what a program in user or supervisor mode may read, write and run. The circuit checks every instruction, load and store against them, and a refused one is an exception. The proof covers this for every program. Two test images of the project's own operating system now run on the circuit, bit for bit: one tries to reach protected memory and is stopped, the other is a tiny kernel that answers calls from user mode. This is the second of three steps towards running the whole operating system on the proved circuit. Address translation is still missing, so the circuit stops before the first instruction that needs it. Neither the circuit nor the model has interrupts. The circuit grew from about 7,000 to 16,500 logic cells (LUT4 of an ECP5 FPGA, estimated by Yosys). The steps from Lean to Verilog and on to the browser are tested, not proved: the browser version agreed with the Lean model on all 3,276,075 compared instructions. No chip was made, and the design has not run on an FPGA.",
       "commits": {
         "physproof": "6afc8c94961ebd45a3fd4993ee5a8e44d11aa717",
-        "physproof_system": "0000000000000000000000000000000000000000",
+        "physproof_system": "cc68fcc3abfa37cea8c2931c5b88b5e40c04d2b2",
         "physproof_live": "05fb56be6cd43d5c0900be6c6bc08e839aaffadd"
       },
       "toolchain": "leanprover/lean4:v4.37.0",
