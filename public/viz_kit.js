@@ -154,6 +154,11 @@ export const OBS_ICON_SPECS = Object.freeze({
     ['path', { d: 'M2.3 7h9.4M7 2.3v9.4' }],
     ['circle', { cx: 7, cy: 7, r: 1.2, fill: 'currentColor', stroke: 'none' }],
   ],
+  'lab-cone': [
+    ['path', { d: 'M2.6 2.9L11.4 11.1M11.4 2.9L2.6 11.1' }],
+    ['ellipse', { cx: 7, cy: 2.9, rx: 4.4, ry: 1.2 }],
+    ['ellipse', { cx: 7, cy: 11.1, rx: 4.4, ry: 1.2 }],
+  ],
   goal: [
     ['circle', { cx: 7, cy: 7, r: 5.1 }],
     ['circle', { cx: 7, cy: 7, r: 2.6 }],
