@@ -111,6 +111,12 @@ function stageBytes(memView, ...chunks) {
   return regions;
 }
 
+/** Runs the proof checker on a proof (`lrat`) and a formula (`cnf`), which has to equal the expected one (`exp`). */
+function verifyVcg(e, lrat, numVars = 6, cnf = STAGE0_VCG_CNF, exp = STAGE0_VCG_CNF) {
+  const [expR, cnfR, lratR] = stageBytes(new Uint8Array(e.memory.buffer, e.lrat_buf_ptr(), e.lrat_buf_cap()), exp, cnf, lrat);
+  return e.lrat_verify_stage0_vcg(expR.off, expR.len, cnfR.off, cnfR.len, lratR.off, lratR.len, numVars);
+}
+
 test('stage0_lrat.wasm C-ABI exports, scratch capacity >= 16384, +0 B cold boot, and IEEE 802.3 CRC32 vector', async () => {
   const { e, cap, mem, bytes } = await loadLratWasm();
 
@@ -193,47 +199,26 @@ test('Stage-0 mutants L1..L4 deterministically killed with exact return codes', 
 
   // Mutant L2: tampered RUP hint order [7, 1, 2, 3, 4, 5, 6] -> HintNotUnit (2)
   const l2Lrat = encodeLratSteps([{ kind: 'add', id: 8, lits: [], hints: [7, 1, 2, 3, 4, 5, 6] }]);
-  {
-    const [expR, cnfR, lratR] = stageBytes(mem(), STAGE0_VCG_CNF, STAGE0_VCG_CNF, l2Lrat);
-    assert.equal(
-      e.lrat_verify_stage0_vcg(expR.off, expR.len, cnfR.off, cnfR.len, lratR.off, lratR.len, 6),
-      RC.HINT_NOT_UNIT
-    );
-  }
+  assert.equal(verifyVcg(e, l2Lrat), RC.HINT_NOT_UNIT);
 
   // Mutant L3: delete clause 1 then cite hint 1 -> InvalidHintClause (3)
   const l3Lrat = encodeLratSteps([
     { kind: 'delete', ids: [1] },
     { kind: 'add', id: 8, lits: [], hints: [1, 2, 3, 4, 5, 6, 7] },
   ]);
-  {
-    const [expR, cnfR, lratR] = stageBytes(mem(), STAGE0_VCG_CNF, STAGE0_VCG_CNF, l3Lrat);
-    assert.equal(
-      e.lrat_verify_stage0_vcg(expR.off, expR.len, cnfR.off, cnfR.len, lratR.off, lratR.len, 6),
-      RC.INVALID_HINT_CLAUSE
-    );
-  }
+  assert.equal(verifyVcg(e, l3Lrat), RC.INVALID_HINT_CLAUSE);
 
   // Mutant L4: valid RUP Add deriving [+1] without empty clause [] -> MissingEmptyClause (4)
   const l4Lrat = encodeLratSteps([{ kind: 'add', id: 8, lits: [1], hints: [1] }]);
-  {
-    const [expR, cnfR, lratR] = stageBytes(mem(), STAGE0_VCG_CNF, STAGE0_VCG_CNF, l4Lrat);
-    assert.equal(
-      e.lrat_verify_stage0_vcg(expR.off, expR.len, cnfR.off, cnfR.len, lratR.off, lratR.len, 6),
-      RC.MISSING_EMPTY_CLAUSE
-    );
-    assert.equal(e.lrat_last_steps(), 1);
-    assert.equal(e.lrat_last_derived_id(), 8);
-  }
+  assert.equal(verifyVcg(e, l4Lrat), RC.MISSING_EMPTY_CLAUSE);
+  assert.equal(e.lrat_last_steps(), 1);
+  assert.equal(e.lrat_last_derived_id(), 8);
 });
 
 test('All structural & wire error codes: NonMonotonicId (5), InvalidDeleteClause (6), TrailingHints (7), TruncatedWire (8), InvalidLiteral (9), CapacityExceeded (10), MalformedStepTag (11)', async () => {
-  const { e, cap, mem } = await loadLratWasm();
+  const { e, cap } = await loadLratWasm();
 
-  const runVcg = (lrat, numVars = 6, cnf = STAGE0_VCG_CNF, exp = STAGE0_VCG_CNF) => {
-    const [expR, cnfR, lratR] = stageBytes(mem(), exp, cnf, lrat);
-    return e.lrat_verify_stage0_vcg(expR.off, expR.len, cnfR.off, cnfR.len, lratR.off, lratR.len, numVars);
-  };
+  const runVcg = (...args) => verifyVcg(e, ...args);
 
   // 5: NonMonotonicId (reusing original clause ID 7, or ID 0, or skipping ID in Stage-0 VCG)
   assert.equal(
@@ -318,23 +303,14 @@ test('Multi-step PHP(3,2) + Add/Delete proof passes cleanly in linear time', asy
 });
 
 test('Adversarial bit-flip chaos sweep: 100% of 152 CNF bit-flips and 88 LRAT bit-flips rejected (!== 0)', async () => {
-  const { e, mem } = await loadLratWasm();
+  const { e } = await loadLratWasm();
 
   // 1. Flip every single bit in the 19 B Stage-0 CNF (19 * 8 = 152 mutations)
   for (let byteIdx = 0; byteIdx < STAGE0_VCG_CNF.length; byteIdx++) {
     for (let bit = 0; bit < 8; bit++) {
       const mutatedCnf = STAGE0_VCG_CNF.slice();
       mutatedCnf[byteIdx] ^= 1 << bit;
-      const [expR, cnfR, lratR] = stageBytes(mem(), STAGE0_VCG_CNF, mutatedCnf, STAGE0_VCG_LRAT);
-      const rc = e.lrat_verify_stage0_vcg(
-        expR.off,
-        expR.len,
-        cnfR.off,
-        cnfR.len,
-        lratR.off,
-        lratR.len,
-        6
-      );
+      const rc = verifyVcg(e, STAGE0_VCG_LRAT, 6, mutatedCnf);
       assert.equal(
         rc,
         RC.EXPECTED_CNF_MISMATCH,
@@ -348,16 +324,7 @@ test('Adversarial bit-flip chaos sweep: 100% of 152 CNF bit-flips and 88 LRAT bi
     for (let bit = 0; bit < 8; bit++) {
       const mutatedLrat = STAGE0_VCG_LRAT.slice();
       mutatedLrat[byteIdx] ^= 1 << bit;
-      const [expR, cnfR, lratR] = stageBytes(mem(), STAGE0_VCG_CNF, STAGE0_VCG_CNF, mutatedLrat);
-      const rc = e.lrat_verify_stage0_vcg(
-        expR.off,
-        expR.len,
-        cnfR.off,
-        cnfR.len,
-        lratR.off,
-        lratR.len,
-        6
-      );
+      const rc = verifyVcg(e, mutatedLrat);
       assert.notEqual(
         rc,
         RC.VERIFIED,

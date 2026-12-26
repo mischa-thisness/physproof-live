@@ -3,28 +3,16 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { checkLabModule } from './helpers/lab_module.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const EMOJI_RE = /\p{Extended_Pictographic}/u;
 
 test('lab_sweep module: strict CSP, zero cold-boot overhead, OLED #000000, zero emojis, zero keyframes', () => {
-  const jsSrc = fs.readFileSync(path.join(ROOT, 'public', 'lab_sweep.js'), 'utf8');
-  const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'lab_sweep.css'), 'utf8');
-  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
-  const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
-  const labSrc = fs.readFileSync(path.join(ROOT, 'public', 'lab.js'), 'utf8');
-  const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
-
-  assert.ok(!htmlSrc.includes('lab_sweep.js') && !htmlSrc.includes('lab_sweep.css'), 'strictly lazy (+0 B cold boot)');
-  assert.ok(!appSrc.includes('lab_sweep.js') && !appSrc.includes('lab-sweep.json'), 'app.js must not eagerly load #lab/sweep');
-  assert.ok(labSrc.includes('lab-tab-sweep') && labSrc.includes('./lab_sweep.js') && labSrc.includes('/lab-sweep.json'));
-  assert.ok(!/\.style\.|innerHTML\s*=/.test(jsSrc), 'public/lab_sweep.js must have zero inline styles and zero innerHTML');
-  assert.ok(!EMOJI_RE.test(jsSrc) && !EMOJI_RE.test(cssSrc), 'zero emojis in lab_sweep assets');
-  assert.ok(cssSrc.includes('#000000'), 'OLED #000000 base required');
-  assert.ok(!cssSrc.includes('@keyframes'), '0 Hz CSS: zero @keyframes in lab_sweep.css');
-  assert.ok(jsSrc.includes('prefers-reduced-motion'), 'must honor prefers-reduced-motion');
-  assert.ok(workerSrc.includes("pathname === '/lab-sweep.json'"));
-
+  checkLabModule('sweep');
+  const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+  assert.ok(!read('public/app.js').includes('lab-sweep.json') && read('public/lab.js').includes('/lab-sweep.json'), 'only lab.js may load the results');
+  assert.ok(read('public/lab_sweep.js').includes('prefers-reduced-motion'));
+  assert.ok(read('src/worker.ts').includes("pathname === '/lab-sweep.json'"));
 });
 
 test('The sweep results hold nothing that the run did not measure', () => {

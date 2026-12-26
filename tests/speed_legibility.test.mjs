@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
-import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -10,6 +9,7 @@ import test from 'node:test';
 import { parseAvailableDictionaryHex, produceBinaryCorpusResponse, resolveCorpusDeltaRequest, selectDeltaEncoding } from '../src/corpus_delta.ts';
 import { createRoomServerSearcher } from '../public/live_search.js';
 import { closeServer, findChromeBinary, launchChrome, openCdpPage } from './helpers/chrome.mjs';
+import { startStaticServer } from './helpers/static_server.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const PUB = path.join(ROOT, 'public');
@@ -312,31 +312,8 @@ test('Package 6A: direct links achieve CLS <= 0.1 across all 9 views at 1440x900
     t.skip('No local Chrome binary available');
     return;
   }
-  const MIME = {
-    '.html': 'text/html; charset=utf-8', '.js': 'application/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
-    '.json': 'application/json; charset=utf-8', '.wasm': 'application/wasm', '.bin': 'application/octet-stream',
-    '.svg': 'image/svg+xml', '.woff2': 'font/woff2',
-  };
-  const srv = http.createServer((req, res) => {
-    const u = new URL(req.url, 'http://127.0.0.1');
-    if (u.searchParams.has('log')) {
-      res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(u.searchParams.get('log') === 'status' ? '{"rooms":{}}' : '{"events":[],"sessions":[],"human_totals":{},"agent_totals":{},"totals":{}}');
-      return;
-    }
-    let p = u.pathname === '/' ? '/index.html' : u.pathname;
-    let fp = path.join(PUB, p);
-    if (!fs.existsSync(fp) || fs.statSync(fp).isDirectory()) {
-      const alt = path.join(PUB, 'data', p.replace(/^\/+/, ''));
-      if (fs.existsSync(alt) && !fs.statSync(alt).isDirectory()) fp = alt;
-    }
-    if (!fs.existsSync(fp) || fs.statSync(fp).isDirectory()) { res.writeHead(404); res.end('not found'); return; }
-    res.writeHead(200, { 'Content-Type': MIME[path.extname(fp)] || 'application/octet-stream' });
-    fs.createReadStream(fp).pipe(res);
-  });
-  await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+  const { srv, port } = await startStaticServer();
   t.after(() => closeServer(srv));
-  const port = srv.address().port;
   const chrome = await launchChrome(chromeBin);
   t.after(() => chrome.shutdown());
 

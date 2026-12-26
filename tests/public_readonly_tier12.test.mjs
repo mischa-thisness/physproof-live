@@ -15,10 +15,11 @@ import {
   handleMcpRequest,
 } from '../src/agent_interop.ts';
 import { decodePpleIndex, decodePpleShard } from '../src/pple_decode.ts';
+import { ASSETS } from './helpers/worker.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-function makeTier12MockEnv() {
+function makeTier12MockEnv(crc32 = { index: '78474319', shard: 'e80dfa75' }) {
   const engineBin = fs.readFileSync(path.join(ROOT, 'fixtures', 'engine.bin'));
   const shard3Bin = fs.readFileSync(path.join(ROOT, 'fixtures', 'engine-nodes-3.bin'));
   return {
@@ -27,29 +28,19 @@ function makeTier12MockEnv() {
         if (key === 'engine/engine.bin') {
           return {
             arrayBuffer: async () => engineBin.buffer.slice(engineBin.byteOffset, engineBin.byteOffset + engineBin.byteLength),
-            customMetadata: { crc32: '78474319', ed25519_sig: 'deadbeef'.repeat(16) },
+            customMetadata: { crc32: crc32.index, ed25519_sig: 'deadbeef'.repeat(16) },
           };
         }
         if (key === 'engine/engine-nodes-3.bin') {
           return {
             arrayBuffer: async () => shard3Bin.buffer.slice(shard3Bin.byteOffset, shard3Bin.byteOffset + shard3Bin.byteLength),
-            customMetadata: { crc32: 'e80dfa75', ed25519_sig: 'cafebabe'.repeat(16) },
+            customMetadata: { crc32: crc32.shard, ed25519_sig: 'cafebabe'.repeat(16) },
           };
         }
         return null;
       },
     },
-    ASSETS: {
-      fetch: async (req) => {
-        const u = new URL(req.url);
-        const filePath = path.join(ROOT, 'public', u.pathname.replace(/^\/+/, ''));
-        if (!fs.existsSync(filePath)) return new Response('Not Found', { status: 404 });
-        return new Response(fs.readFileSync(filePath), {
-          status: 200,
-          headers: { 'Content-Type': 'application/json; charset=utf-8' },
-        });
-      },
-    },
+    ASSETS,
     LIVE_TRACE: {
       getByName: (room) => ({
         getStatus: async () => ({ session_id: `${room}-s`, active: false, total_events: 1 }),
@@ -106,29 +97,7 @@ test('Tier 1+2: PPLE v1 edge decoder handles real fixtures and fails closed on C
 });
 
 test('Tier 1+2: PPLE v1 X-PhysProof-CRC32 & crc32_meta heal legacy IEEE residue 2144df1c and hash payload[0..n-4]', async () => {
-  const engineBin = fs.readFileSync(path.join(ROOT, 'fixtures', 'engine.bin'));
-  const shard3Bin = fs.readFileSync(path.join(ROOT, 'fixtures', 'engine-nodes-3.bin'));
-  const baseEnv = makeTier12MockEnv();
-  const legacyResidueEnv = {
-    ...baseEnv,
-    CORPUS_R2: {
-      get: async (key) => {
-        if (key === 'engine/engine.bin') {
-          return {
-            arrayBuffer: async () => engineBin.buffer.slice(engineBin.byteOffset, engineBin.byteOffset + engineBin.byteLength),
-            customMetadata: { crc32: '2144df1c', ed25519_sig: 'deadbeef'.repeat(16) },
-          };
-        }
-        if (key === 'engine/engine-nodes-3.bin') {
-          return {
-            arrayBuffer: async () => shard3Bin.buffer.slice(shard3Bin.byteOffset, shard3Bin.byteOffset + shard3Bin.byteLength),
-            customMetadata: { crc32: '2144df1c', ed25519_sig: 'cafebabe'.repeat(16) },
-          };
-        }
-        return null;
-      },
-    },
-  };
+  const legacyResidueEnv = makeTier12MockEnv({ index: '2144df1c', shard: '2144df1c' });
 
   const { json: engJ } = await callMcp(legacyResidueEnv, 'tools/call', {
     name: 'physproof_engine_status',
@@ -374,58 +343,12 @@ test('Tier 1+2: New public discovery & HTTP routes (/.well-known/graph, ro-crate
 
 test('Tier 1+2 Analytics Telemetry: edge.wasm classify_actor == JS actor_classify parity across all new endpoints & session_agg prompt tracking', async () => {
   const { classifyTelemetryActorFallback } = await import('../src/actor_classify.ts');
+  const { classifyActorWasm } = await import('../src/edge_wasm.ts');
   const { applySessionDelta, createSessionAggState, finalizeSessionAgg } = await import('../src/session_agg.ts');
 
   // Load real compiled src/edge.wasm and verify exact parity with JS fallback
   const edgeBytes = fs.readFileSync(path.join(ROOT, 'src', 'edge.wasm'));
   assert.ok(edgeBytes.length < 16384, `src/edge.wasm must stay < 16 KB, got ${edgeBytes.length}`);
-  const { instance } = await WebAssembly.instantiate(edgeBytes);
-  const e = instance.exports;
-  const enc = new TextEncoder();
-
-  const callEdgeClassify = (info) => {
-    const bBytes = enc.encode(info.browser || '');
-    const uBytes = enc.encode(info.ua || '');
-    const aBytes = enc.encode(info.accept || '');
-    const saBytes = enc.encode(info.signature_agent || '');
-    const mpBytes = enc.encode(info.mcp_protocol || '');
-    const vcBytes = enc.encode(info.verified_bot_category || '');
-    const pBytes = enc.encode(info.path || '');
-    const gBytes = enc.encode(info.gpu_summary || '');
-    const aoBytes = enc.encode(info.as_org || '');
-    const total = 24 + bBytes.length + 1 + uBytes.length + aBytes.length + saBytes.length + mpBytes.length + vcBytes.length + pBytes.length + gBytes.length + aoBytes.length;
-    const ptr = e.scratch_ptr(total);
-    assert.ok(ptr > 0, 'edge.wasm scratch_ptr failed');
-    const mem = new Uint8Array(e.memory.buffer);
-    const dv = new DataView(e.memory.buffer);
-    const modeCode = info.access_mode === 'mcp' ? 3 : info.access_mode === 'edge-http' ? 2 : info.access_mode === 'browser' ? 1 : 0;
-    const flags = modeCode << 10;
-    dv.setUint16(ptr + 0, flags, true);
-    dv.setUint16(ptr + 2, bBytes.length, true);
-    dv.setUint16(ptr + 4, uBytes.length, true);
-    dv.setUint16(ptr + 6, aBytes.length, true);
-    dv.setUint16(ptr + 8, saBytes.length, true);
-    dv.setUint16(ptr + 10, mpBytes.length, true);
-    dv.setUint16(ptr + 12, vcBytes.length, true);
-    dv.setUint16(ptr + 14, pBytes.length, true);
-    dv.setUint16(ptr + 16, gBytes.length, true);
-    dv.setUint16(ptr + 18, aoBytes.length, true);
-    dv.setUint16(ptr + 20, 0, true);
-    dv.setUint16(ptr + 22, 0, true);
-    let pos = ptr + 24;
-    mem.set(bBytes, pos); pos += bBytes.length;
-    mem[pos++] = 0x20;
-    for (const seg of [uBytes, aBytes, saBytes, mpBytes, vcBytes, pBytes, gBytes, aoBytes]) {
-      mem.set(seg, pos);
-      pos += seg.length;
-    }
-    const packed = BigInt.asUintN(64, e.classify_actor(ptr, total));
-    return {
-      actor_class: ['human', 'agent', 'bot'][Number(packed & 3n)],
-      agent_kind: ['', 'ai-agent', 'ai-search', 'ai-training', 'mcp-client', 'markdown-agent', 'browser-agent', 'api-agent'][Number((packed >> 5n) & 7n)],
-    };
-  };
-
   // Every new discovery endpoint must classify as actor_class=agent, agent_kind=ai-agent in BOTH Wasm and JS
   const discoveryPaths = [
     '/agent-prompt.txt',
@@ -440,7 +363,7 @@ test('Tier 1+2 Analytics Telemetry: edge.wasm classify_actor == JS actor_classif
   for (const p of discoveryPaths) {
     const inp = { ua: 'Mozilla/5.0', accept: '*/*', path: p, access_mode: 'edge-http' };
     const jsRes = classifyTelemetryActorFallback(inp);
-    const wasmRes = callEdgeClassify(inp);
+    const wasmRes = classifyActorWasm(inp);
     assert.equal(jsRes.actor_class, 'agent', `JS must classify discovery ${p} as agent`);
     assert.equal(wasmRes.actor_class, jsRes.actor_class, `edge.wasm actor_class mismatch on ${p}`);
     assert.equal(wasmRes.agent_kind, jsRes.agent_kind, `edge.wasm agent_kind mismatch on ${p}`);
@@ -468,7 +391,7 @@ test('Tier 1+2 Analytics Telemetry: edge.wasm classify_actor == JS actor_classif
   for (const c of liveDataCases) {
     const inp = { ua: 'CustomResearchClient/1.0', accept: c.accept, path: c.path, access_mode: 'edge-http' };
     const jsRes = classifyTelemetryActorFallback(inp);
-    const wasmRes = callEdgeClassify(inp);
+    const wasmRes = classifyActorWasm(inp);
     assert.equal(jsRes.actor_class, 'agent', `JS must classify ${c.path} (${c.accept}) as agent`);
     assert.equal(jsRes.agent_kind, 'api-agent', `JS must classify ${c.path} as api-agent`);
     assert.equal(wasmRes.actor_class, jsRes.actor_class, `edge.wasm actor_class mismatch on ${c.path}`);

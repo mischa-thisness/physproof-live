@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
+import { loadTips } from './helpers/tips.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
@@ -273,22 +274,8 @@ test('Wave 1 Strict CSP, +0 B Cold Boot, Labs 1-8 Coexistence & tips.wasm Rollov
   assert.equal(omnibusCalls.length, 1, 'ensureOmnibusDoc() must only be called inside Lens 3 (mountLens3)');
 
   // Exhaustive tips.wasm dual-layer rollover parity for Lab 8 (#lab/v2)
-  const tipsBytes = fs.readFileSync(path.join(ROOT, 'public', 'tips.wasm'));
-  assert.ok(tipsBytes.length <= 640_000, `tips.wasm ${tipsBytes.length} B exceeded 640 KB lazy cap (+0 B cold boot)`);
-  const { instance } = await WebAssembly.instantiate(tipsBytes);
-  const e = instance.exports;
-  const mem = new Uint8Array(e.memory.buffer);
-  const inBuf = new Uint8Array(e.memory.buffer, e.in_ptr(), e.in_cap());
-  const enc = new TextEncoder();
-  const dec = new TextDecoder();
-  const resolve = (kind, key) => {
-    const { written } = enc.encodeInto(String(key), inBuf);
-    if (!e.resolve(kind, written, 0)) return null;
-    return {
-      title: dec.decode(mem.subarray(e.res_title_ptr(), e.res_title_ptr() + e.res_title_len())),
-      body: dec.decode(mem.subarray(e.res_body_ptr(), e.res_body_ptr() + e.res_body_len())),
-    };
-  };
+  const { bytes, resolveTip: resolve } = await loadTips();
+  assert.ok(bytes <= 640_000, `tips.wasm ${bytes} B exceeded 640 KB lazy cap (+0 B cold boot)`);
 
   const tabTip = resolve(1, 'lab-tab-v2');
   assert.ok(tabTip && tabTip.title.length >= 6 && tabTip.body.includes('\x1e'), 'Missing dual-layer KIND_ID tip for #lab-tab-v2');

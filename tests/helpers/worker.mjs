@@ -23,6 +23,14 @@ registerHooks({
   },
 });
 
+/** Answers with the files in `public/`, as Cloudflare does for the Worker. */
+export const ASSETS = {
+  fetch: async (request) => {
+    const file = path.join(PUBLIC, new URL(request.url).pathname);
+    return fs.existsSync(file) ? new Response(fs.readFileSync(file)) : new Response('not found', { status: 404 });
+  },
+};
+
 /** Serves the site on a local port until test `t` ends. `storage` maps each R2 key to its content, `secrets` are further tokens and keys. */
 export async function serveSite(t, storage, secrets = {}) {
   const { default: worker } = await import('../../src/worker.ts');
@@ -43,12 +51,7 @@ export async function serveSite(t, storage, secrets = {}) {
         return { key };
       },
     },
-    ASSETS: {
-      fetch: async (request) => {
-        const file = path.join(PUBLIC, new URL(request.url).pathname);
-        return fs.existsSync(file) ? new Response(fs.readFileSync(file)) : new Response('not found', { status: 404 });
-      },
-    },
+    ASSETS,
     LIVE_TRACE: {
       getByName: () => ({ ingest: async ({ build }) => ({ ok: true, build }), getStatus: async () => ({}), getBuildHeader: async () => null }),
     },

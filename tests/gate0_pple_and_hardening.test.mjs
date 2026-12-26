@@ -10,164 +10,10 @@ import {
   parseArtifactPaths,
   runEngineAttest,
 } from '../scripts/engine_attest.mjs';
+import { buildPpleIndex, buildPpleShard, EDGE_WASM_PATH, loadEdgeWasm, resealCrc, runValidatePple } from './helpers/pple.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const EDGE_WASM_PATH = path.join(ROOT, 'src', 'edge.wasm');
 const KERNEL_WASM_PATH = path.join(ROOT, 'public', 'kernel.wasm');
-
-async function loadEdgeWasm() {
-  const bytes = fs.readFileSync(EDGE_WASM_PATH);
-  const { instance } = await WebAssembly.instantiate(bytes);
-  return instance.exports;
-}
-
-function ieeeCrc32(u8) {
-  let crc = 0xffffffff;
-  for (let i = 0; i < u8.length; i++) {
-    crc ^= u8[i];
-    for (let k = 0; k < 8; k++) {
-      crc = (crc & 1) !== 0 ? 0xedb88320 ^ (crc >>> 1) : crc >>> 1;
-    }
-  }
-  return (crc ^ 0xffffffff) >>> 0;
-}
-
-/** Build a valid split PPLE v1 rolling index (`engine.bin`, kind=0). */
-export function buildPpleIndex({ episodes = [], cells = [] } = {}) {
-  const enc = new TextEncoder();
-  const strChunks = [];
-  let strCursor = 0;
-  const intern = (s) => {
-    const b = enc.encode(s);
-    const off = strCursor;
-    strChunks.push(b);
-    strCursor += b.length;
-    return { off, len: b.length };
-  };
-
-  const epStrs = episodes.map((ep) => intern(ep.target || 'PhysProof.All'));
-  const cellStrs = cells.map((c) => intern(c.label || 'cell-0'));
-
-  const epOff = 64;
-  const cellsOff = epOff + episodes.length * 96;
-  const strOff = cellsOff + cells.length * 32;
-  const totalLen = strOff + strCursor + 4;
-  const buf = new ArrayBuffer(totalLen);
-  const u8 = new Uint8Array(buf);
-  const dv = new DataView(buf);
-
-  u8[0] = 0x50; u8[1] = 0x50; u8[2] = 0x4c; u8[3] = 0x45; // "PPLE"
-  dv.setUint16(4, 1, true); // version = 1
-  dv.setUint16(6, 0, true); // kind = 0 (engine.bin)
-  dv.setUint32(8, episodes.length, true);
-  dv.setUint32(12, cells.length, true);
-  dv.setUint32(16, epOff, true);
-  dv.setUint32(20, cellsOff, true);
-  dv.setUint32(24, strOff, true);
-  dv.setUint32(28, strCursor, true);
-
-  // Chain tip SHA-256 in header [32..64]
-  let chain = Buffer.alloc(32, 0);
-  for (let i = 0; i < episodes.length; i++) {
-    const ep = episodes[i];
-    const base = epOff + i * 96;
-    dv.setBigUint64(base + 0, BigInt(ep.id ?? i + 1), true);
-    dv.setBigUint64(base + 8, BigInt(ep.ts ?? Date.now()), true);
-    dv.setUint32(base + 16, ep.epoch ?? 1, true);
-    dv.setUint32(base + 20, epStrs[i].off, true);
-    dv.setUint16(base + 24, epStrs[i].len, true);
-    dv.setUint16(base + 26, ep.flags ?? 0x0007, true);
-    dv.setFloat32(base + 28, ep.cu ?? 0.01167, true);
-    const commitHash = crypto.createHash('sha256').update(`commit-${i}`).digest();
-    u8.set(commitHash, base + 32);
-    u8.set(chain, base + 64);
-    chain = crypto.createHash('sha256').update(chain).update(commitHash).digest();
-  }
-  u8.set(chain, 32);
-
-  for (let c = 0; c < cells.length; c++) {
-    const cell = cells[c];
-    const base = cellsOff + c * 32;
-    dv.setUint32(base + 0, cell.cellId ?? c, true);
-    dv.setUint32(base + 4, cell.bestEpIdx ?? 0, true);
-    dv.setFloat32(base + 8, cell.fitness ?? 1.0, true);
-    dv.setFloat32(base + 12, cell.novelty ?? 0.5, true);
-    dv.setUint32(base + 16, cellStrs[c].off, true);
-    dv.setUint16(base + 20, cellStrs[c].len, true);
-    dv.setUint16(base + 22, cell.layerMask ?? 0x0040, true);
-    dv.setBigUint64(base + 24, BigInt(cell.updatedMs ?? Date.now()), true);
-  }
-
-  let p = strOff;
-  for (const ch of strChunks) {
-    u8.set(ch, p);
-    p += ch.length;
-  }
-  const crc = ieeeCrc32(u8.subarray(0, totalLen - 4));
-  dv.setUint32(totalLen - 4, crc, true);
-  return u8;
-}
-
-/** Build a valid split PPLE v1 epoch node shard (`engine-nodes-<epoch>.bin`, kind=1). */
-export function buildPpleShard({ epoch = 1, nodes = [] } = {}) {
-  const enc = new TextEncoder();
-  const strChunks = [];
-  let strCursor = 0;
-  const intern = (s) => {
-    const b = enc.encode(s);
-    const off = strCursor;
-    strChunks.push(b);
-    strCursor += b.length;
-    return { off, len: b.length };
-  };
-  const nodeStrs = nodes.map((nd) => intern(nd.summary || 'tactic: grind'));
-  const nodesOff = 64;
-  const strOff = nodesOff + nodes.length * 48;
-  const totalLen = strOff + strCursor + 4;
-  const buf = new ArrayBuffer(totalLen);
-  const u8 = new Uint8Array(buf);
-  const dv = new DataView(buf);
-
-  u8[0] = 0x50; u8[1] = 0x50; u8[2] = 0x4c; u8[3] = 0x45; // "PPLE"
-  dv.setUint16(4, 1, true);
-  dv.setUint16(6, 1, true); // kind = 1 (epoch node shard)
-  dv.setUint32(8, nodes.length, true);
-  dv.setUint32(12, epoch, true);
-  dv.setUint32(16, nodesOff, true);
-  dv.setUint32(20, strOff, true);
-  dv.setUint32(24, strCursor, true);
-  dv.setUint32(28, 0, true); // reserved = 0
-  u8.set(crypto.createHash('sha256').update(`shard-${epoch}`).digest(), 32);
-
-  for (let i = 0; i < nodes.length; i++) {
-    const nd = nodes[i];
-    const base = nodesOff + i * 48;
-    dv.setBigUint64(base + 0, BigInt(nd.episodeId ?? 1), true);
-    dv.setUint32(base + 8, nd.nodeId ?? i, true);
-    dv.setUint32(base + 12, nd.parentId ?? 0xffffffff, true);
-    dv.setUint32(base + 16, nodeStrs[i].off, true);
-    dv.setUint16(base + 20, nodeStrs[i].len, true);
-    dv.setUint16(base + 22, nd.flags ?? 1, true);
-    dv.setFloat32(base + 24, nd.score ?? 0.9, true);
-    dv.setUint32(base + 28, nd.elapsedMs ?? 120, true);
-  }
-
-  let p = strOff;
-  for (const ch of strChunks) {
-    u8.set(ch, p);
-    p += ch.length;
-  }
-  const crc = ieeeCrc32(u8.subarray(0, totalLen - 4));
-  dv.setUint32(totalLen - 4, crc, true);
-  return u8;
-}
-
-function runValidatePple(e, u8) {
-  const ptr = e.scratch_ptr(Math.max(1, u8.length));
-  assert.ok(ptr > 0, 'scratch_ptr must succeed');
-  new Uint8Array(e.memory.buffer, ptr, u8.length).set(u8);
-  return e.validate_pple(u8.length);
-}
 
 test('edge.wasm validate_pple accepts valid split PPLE v1 index and epoch shards', async () => {
   const e = await loadEdgeWasm();
@@ -211,27 +57,20 @@ test('edge.wasm validate_pple rejects malformed headers, OOB tables, and fuzz mu
   new DataView(badKind.buffer).setUint16(6, 9, true);
   assert.equal(runValidatePple(e, badKind), 3);
 
-  // Helper to re-seal CRC32 after structural corruption
-  const reseal = (arr) => {
-    const dv = new DataView(arr.buffer, arr.byteOffset, arr.byteLength);
-    dv.setUint32(arr.length - 4, ieeeCrc32(arr.subarray(0, arr.length - 4)), true);
-    return arr;
-  };
-
   // 4. Misaligned ep_off
   const badAlign = baseIdx.slice();
   new DataView(badAlign.buffer).setUint32(16, 66, true);
-  assert.equal(runValidatePple(e, reseal(badAlign)), 4);
+  assert.equal(runValidatePple(e, resealCrc(badAlign)), 4);
 
   // 5. cells_off overlapping episodes
   const badCellsOff = baseIdx.slice();
   new DataView(badCellsOff.buffer).setUint32(20, 64, true);
-  assert.equal(runValidatePple(e, reseal(badCellsOff)), 5);
+  assert.equal(runValidatePple(e, resealCrc(badCellsOff)), 5);
 
   // 6. String pool trailing size mismatch
   const badStrLen = baseIdx.slice();
   new DataView(badStrLen.buffer).setUint32(28, 1, true);
-  assert.equal(runValidatePple(e, reseal(badStrLen)), 6);
+  assert.equal(runValidatePple(e, resealCrc(badStrLen)), 6);
 
   // Deterministic fuzz: 200 pseudo-random malformed buffers must NEVER trap Wasm and must return non-zero
   let seed = 0x1337c0de;
@@ -246,7 +85,7 @@ test('edge.wasm validate_pple rejects malformed headers, OOB tables, and fuzz mu
     if (trial % 2 === 0) {
       fuzz[0] = 0x50; fuzz[1] = 0x50; fuzz[2] = 0x4c; fuzz[3] = 0x45;
       fuzz[4] = 1; fuzz[5] = 0; fuzz[6] = trial % 4 === 0 ? 0 : 1; fuzz[7] = 0;
-      reseal(fuzz);
+      resealCrc(fuzz);
     }
     const rc = runValidatePple(e, fuzz);
     assert.notEqual(rc, 0, `Random fuzz trial ${trial} unexpectedly returned 0`);

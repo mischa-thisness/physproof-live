@@ -119,7 +119,7 @@ test('#lab/silicon: ui.wasm SKY130 CMOS VTC, butterfly margins, 6 hardware mutan
 });
 
 for (const lab of ['silicon', 'zeta']) test(`#lab/${lab}: fail-closed manifest PUT append-only guard & ETag conflict checks`, async () => {
-  const guard = await import(`../src/lab_${lab}_guard.ts`);
+  const guard = await import('../src/lab_manifest_guard.ts');
   const manifestPut = lab === 'silicon' ? guard.processLabSiliconManifestPut : guard.processLabZetaManifestPut;
 
   const r2Mem = new Map();

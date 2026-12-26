@@ -4746,7 +4746,7 @@ test('v0.18.5 The pi Lab (#lab/pi): ui.wasm BBP spigot & Bailey-Crandall attract
   assert.equal(statusPillMeta('PINNED FRONTIER OBSTRUCTION').key, 'obstruction');
 
   // 4. Fail-closed PUT / lab-pi.json append-only guard (200 initial, 409 shrink, 409 mutate, 503 R2 err, 200 append)
-  const { processLabPiManifestPut } = await import('../src/lab_pi_guard.ts');
+  const { processLabPiManifestPut } = await import('../src/lab_manifest_guard.ts');
   const r2Mem = new Map();
   let forceR2Err = false;
   const mockR2 = {

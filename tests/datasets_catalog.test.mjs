@@ -11,6 +11,7 @@ import {
   handleMcpRequest,
   MCP_TOOLS,
 } from '../src/agent_interop.ts';
+import { ASSETS } from './helpers/worker.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ORIGIN = 'https://physproof.thisness.us';
@@ -50,17 +51,7 @@ function makeAssetsEnv(r2Overrides = {}, r2Heads = {}) {
         return null;
       },
     },
-    ASSETS: {
-      fetch: async (req) => {
-        const u = new URL(req.url);
-        const filePath = path.join(ROOT, 'public', u.pathname.replace(/^\/+/, ''));
-        if (!fs.existsSync(filePath)) return new Response('Not Found', { status: 404 });
-        return new Response(fs.readFileSync(filePath), {
-          status: 200,
-          headers: { 'Content-Type': 'application/json; charset=utf-8' },
-        });
-      },
-    },
+    ASSETS,
   };
 }
 

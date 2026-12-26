@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
+import { loadTips } from './helpers/tips.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const readText = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
@@ -71,22 +72,7 @@ test('v0.18.55 automated copy, counter, version & tooltip sync-parity gate', asy
   const expectedDecls = String(lab.proof.decls_checked);
 
   // Verify compiled public/tips.wasm itself reflects live hensen2015_e4 decl count & size
-  const tipsBytes = fs.readFileSync(path.join(ROOT, 'public', 'tips.wasm'));
-  const { instance: tipsInst } = await WebAssembly.instantiate(tipsBytes);
-  const te = tipsInst.exports;
-  const tMem = new Uint8Array(te.memory.buffer);
-  const tIn = new Uint8Array(te.memory.buffer, te.in_ptr(), te.in_cap());
-  const dec = new TextDecoder();
-  const enc = new TextEncoder();
-  const resolveTip = (kind, key) => {
-    const n = enc.encodeInto(key, tIn).written;
-    if (!te.resolve(kind, n, 0)) return null;
-    return {
-      title: dec.decode(tMem.subarray(te.res_title_ptr(), te.res_title_ptr() + te.res_title_len())),
-      tag: dec.decode(tMem.subarray(te.res_tag_ptr(), te.res_tag_ptr() + te.res_tag_len())),
-      body: dec.decode(tMem.subarray(te.res_body_ptr(), te.res_body_ptr() + te.res_body_len())),
-    };
-  };
+  const { resolveTip } = await loadTips();
   const labVerifyTip = resolveTip(1, 'lab-verify-btn');
   assert.ok(labVerifyTip, 'tips.wasm must resolve lab-verify-btn');
   assert.ok(labVerifyTip.tag.includes(expectedDecls), `tips.wasm lab-verify-btn tag must mention ${expectedDecls} decls, got ${labVerifyTip.tag}`);
@@ -111,7 +97,7 @@ test('v0.18.55 automated copy, counter, version & tooltip sync-parity gate', asy
       assert.match(body, /anyone can read it/);
     }
     assert.match(session(22, 'dl.sessions'), /not anonymized/);
-    assert.doesNotMatch(dec.decode(tipsBytes), /anonymized visitor|strictly city\/region|zero invasive tracking|without leaking precision/);
+    assert.doesNotMatch(fs.readFileSync(path.join(ROOT, 'public', 'tips.wasm'), 'latin1'), /anonymized visitor|strictly city\/region|zero invasive tracking|without leaking precision/);
   }
 
   // 5. Dynamic corpus count & unversioned favicon in index.html
@@ -331,23 +317,8 @@ test('v0.18.59 Wave 4 structural performance: O(1) incremental session_agg, lazy
 });
 
 test('tips.wasm exhaustive dual-layer hygiene, forbidden meta-label guard & literal tip-key resolution', async () => {
-  const tipsBytes = fs.readFileSync(path.join(ROOT, 'public', 'tips.wasm'));
-  const { instance } = await WebAssembly.instantiate(tipsBytes);
-  const te = instance.exports;
-  const tMem = new Uint8Array(te.memory.buffer);
-  const tIn = new Uint8Array(te.memory.buffer, te.in_ptr(), te.in_cap());
-  const enc = new TextEncoder();
-  const dec = new TextDecoder();
-
-  const readRes = () => ({
-    title: dec.decode(tMem.subarray(te.res_title_ptr(), te.res_title_ptr() + te.res_title_len())),
-    tag: dec.decode(tMem.subarray(te.res_tag_ptr(), te.res_tag_ptr() + te.res_tag_len())),
-    body: dec.decode(tMem.subarray(te.res_body_ptr(), te.res_body_ptr() + te.res_body_len())),
-  });
-  const resolveTip = (kind, key, flags = 0) => {
-    const n = enc.encodeInto(String(key), tIn).written;
-    return n && te.resolve(kind, n, flags) ? readRes() : null;
-  };
+  const { bytes, tips: te, readRes, resolveTip } = await loadTips();
+  assert.ok(bytes <= 640_000, `public/tips.wasm ${bytes} B exceeds 640,000 B lazy cap (+0 B cold boot)`);
 
   const FORBIDDEN_META_RE =
     /plain language explainer|plain-language explainer|plain english:|in plain english|plain-english|plain-language|plain guide:|plain-spoken|\beli5\b|tl;dr:/i;

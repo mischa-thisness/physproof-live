@@ -8,25 +8,15 @@ import {
   handleDiscoveryRoute,
   handleMcpRequest,
 } from '../src/agent_interop.ts';
-import { processLabPiManifestPut } from '../src/lab_pi_guard.ts';
-import { processLabZetaManifestPut } from '../src/lab_zeta_guard.ts';
+import { processLabPiManifestPut, processLabZetaManifestPut } from '../src/lab_manifest_guard.ts';
+import { ASSETS } from './helpers/worker.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
 function makeMockEnv() {
   return {
     CORPUS_R2: { get: async () => null },
-    ASSETS: {
-      fetch: async (req) => {
-        const u = new URL(req.url);
-        const filePath = path.join(ROOT, 'public', u.pathname.replace(/^\/+/, ''));
-        if (!fs.existsSync(filePath)) return new Response('Not Found', { status: 404 });
-        return new Response(fs.readFileSync(filePath), {
-          status: 200,
-          headers: { 'Content-Type': 'application/json; charset=utf-8' },
-        });
-      },
-    },
+    ASSETS,
     LIVE_TRACE: {
       getByName: (room) => ({
         getStatus: async () => ({ active: false, total_events: 7, active_module: '', room }),

@@ -1,7 +1,7 @@
-// Pure fail-closed Forever Append-Only guard for PUT / (lab/silicon-manifest.json).
-// Imported directly by src/worker.ts and verified in Node 22 unit tests.
+// Fail-closed append-only guard for PUT / of lab/pi-manifest.json, lab/silicon-manifest.json and lab/zeta-manifest.json.
+// Imported directly by src/worker.ts and tested in Node.
 
-export interface LabSiliconR2Like {
+export interface LabManifestR2Like {
   get(key: string): Promise<{ text(): Promise<string>; etag?: string } | null>;
   put(
     key: string,
@@ -14,18 +14,20 @@ export interface LabSiliconR2Like {
   ): Promise<unknown>;
 }
 
-export interface LabSiliconPutResult {
+export interface LabManifestPutResult {
   status: number;
   body: Record<string, unknown>;
 }
 
-export async function processLabSiliconManifestPut(
+async function processLabManifestPut(
+  lab: 'pi' | 'silicon' | 'zeta',
   text: string,
-  r2: LabSiliconR2Like,
+  r2: LabManifestR2Like,
   crc32Hex: (s: string) => string
-): Promise<LabSiliconPutResult> {
+): Promise<LabManifestPutResult> {
+  const file = `lab/${lab}-manifest.json`;
   if (text.length > 524288) {
-    return { status: 400, body: { error: 'lab_silicon_manifest_too_large' } };
+    return { status: 400, body: { error: `lab_${lab}_manifest_too_large` } };
   }
   let parsed: {
     schema?: string;
@@ -35,30 +37,30 @@ export async function processLabSiliconManifestPut(
   try {
     parsed = JSON.parse(text);
   } catch {
-    return { status: 400, body: { error: 'invalid_lab_silicon_manifest_json' } };
+    return { status: 400, body: { error: `invalid_lab_${lab}_manifest_json` } };
   }
   if (
-    parsed.schema !== 'ppl-lab-silicon-v1' ||
+    parsed.schema !== `ppl-lab-${lab}-v1` ||
     parsed.append_only !== true ||
     !Array.isArray(parsed.dispatches)
   ) {
-    return { status: 400, body: { error: 'invalid_lab_silicon_manifest_schema' } };
+    return { status: 400, body: { error: `invalid_lab_${lab}_manifest_schema` } };
   }
   let prevSeq = 0;
   for (const dp of parsed.dispatches) {
     const seq = typeof dp?.seq === 'number' && Number.isInteger(dp.seq) ? dp.seq : 0;
     const id = typeof dp?.id === 'string' ? dp.id.trim() : '';
     if (seq <= prevSeq || !id) {
-      return { status: 400, body: { error: 'invalid_lab_silicon_dispatches' } };
+      return { status: 400, body: { error: `invalid_lab_${lab}_dispatches` } };
     }
     prevSeq = seq;
   }
 
   let prevObj: { text(): Promise<string>; etag?: string } | null;
   try {
-    prevObj = await r2.get('lab/silicon-manifest.json');
+    prevObj = await r2.get(file);
   } catch {
-    return { status: 503, body: { error: 'lab_silicon_r2_read_failed' } };
+    return { status: 503, body: { error: `lab_${lab}_r2_read_failed` } };
   }
   if (prevObj !== null) {
     let prevDoc: { dispatches?: Array<{ seq?: unknown; id?: unknown }> };
@@ -67,18 +69,18 @@ export async function processLabSiliconManifestPut(
         dispatches?: Array<{ seq?: unknown; id?: unknown }>;
       };
     } catch {
-      return { status: 503, body: { error: 'lab_silicon_r2_corrupt' } };
+      return { status: 503, body: { error: `lab_${lab}_r2_corrupt` } };
     }
     const prevList = Array.isArray(prevDoc.dispatches) ? prevDoc.dispatches : [];
     if (parsed.dispatches.length < prevList.length) {
-      return { status: 409, body: { error: 'lab_silicon_append_only_violation' } };
+      return { status: 409, body: { error: `lab_${lab}_append_only_violation` } };
     }
     for (let i = 0; i < prevList.length; i++) {
       if (
         parsed.dispatches[i]?.seq !== prevList[i]?.seq ||
         parsed.dispatches[i]?.id !== prevList[i]?.id
       ) {
-        return { status: 409, body: { error: 'lab_silicon_append_only_violation' } };
+        return { status: 409, body: { error: `lab_${lab}_append_only_violation` } };
       }
     }
   }
@@ -90,16 +92,26 @@ export async function processLabSiliconManifestPut(
       : typeof prevObj.etag === 'string' && prevObj.etag
         ? { etagMatches: prevObj.etag }
         : undefined;
-  const putRes = await r2.put('lab/silicon-manifest.json', text, {
+  const putRes = await r2.put(file, text, {
     httpMetadata: { contentType: 'application/json; charset=utf-8' },
     customMetadata: { crc32: crc },
     ...(onlyIf ? { onlyIf } : {}),
   });
   if (putRes === null) {
-    return { status: 409, body: { error: 'lab_silicon_concurrent_write_conflict' } };
+    return { status: 409, body: { error: `lab_${lab}_concurrent_write_conflict` } };
   }
   return {
     status: 200,
-    body: { ok: true, file: 'lab/silicon-manifest.json', bytes: text.length, crc32: crc },
+    body: { ok: true, file, bytes: text.length, crc32: crc },
   };
 }
+
+type ManifestPut = (
+  text: string,
+  r2: LabManifestR2Like,
+  crc32Hex: (s: string) => string
+) => Promise<LabManifestPutResult>;
+
+export const processLabPiManifestPut: ManifestPut = (...args) => processLabManifestPut('pi', ...args);
+export const processLabSiliconManifestPut: ManifestPut = (...args) => processLabManifestPut('silicon', ...args);
+export const processLabZetaManifestPut: ManifestPut = (...args) => processLabManifestPut('zeta', ...args);

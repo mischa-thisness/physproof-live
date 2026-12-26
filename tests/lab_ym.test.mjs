@@ -10,10 +10,10 @@ import {
   summarizeYmManifest,
   tamperNdjsonTargetProof,
 } from '../public/lab_ym.js';
+import { checkLabModule } from './helpers/lab_module.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
-const EMOJI_RE = /\p{Extended_Pictographic}/u;
 
 test('lab_ym pure math helpers: Creutz extraction, horizon interpolation & summary', () => {
   const sample = {
@@ -74,15 +74,7 @@ test('lab_ym pure math helpers: Creutz extraction, horizon interpolation & summa
 
 test('lab_ym module: +0 B cold boot, strict CSP, OLED black, zero emojis/keyframes, figures.js & tips parity', () => {
   const js = read('public/lab_ym.js');
-  const css = read('public/lab_ym.css');
-  const lab = read('public/lab.js');
-  for (const cold of ['public/index.html', 'public/app.js']) {
-    assert.ok(!read(cold).includes('lab_ym'), `${cold} must not mention lab_ym (+0 B cold boot)`);
-  }
-  assert.ok(lab.includes('lab-tab-ym') && lab.includes('./lab_ym.js'));
-  assert.ok(!/\.style\.|innerHTML\s*=/.test(js), 'no inline styles and no innerHTML');
-  assert.ok(!EMOJI_RE.test(js) && !EMOJI_RE.test(css), 'no emojis');
-  assert.ok(css.includes('#000000') && !css.includes('@keyframes'));
+  checkLabModule('ym', ['lab-tab-ym', 'lab.ym.scope']);
   assert.ok(js.includes("await import(assetUrl('./figures.js'))"), 'must use versioned figures.js');
   assert.ok(
     js.includes('target_found') && js.includes('target_is_proof') && js.includes('proves_target === true'),
@@ -91,10 +83,6 @@ test('lab_ym module: +0 B cold boot, strict CSP, OLED black, zero emojis/keyfram
   assert.ok(js.includes('What this panel does not claim'), 'panel must state honest scope boundaries');
   assert.equal(YM_LEAN_CLAIMS.length, 5);
 
-  const tips = fs.readFileSync(path.join(ROOT, 'public', 'tips.wasm'));
-  for (const key of ['lab-tab-ym', 'lab.ym.scope']) {
-    assert.ok(lab.includes(`'${key}'`) && tips.includes(`${key}\x1f`), `tips.wasm must explain ${key}`);
-  }
 });
 
 test('lab_ym manifest and pure-CIC_0 closures pass kernel.wasm proves_target & noetheron.wasm tamper check', async () => {

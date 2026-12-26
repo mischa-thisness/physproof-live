@@ -45,15 +45,17 @@ import {
 } from './agent_interop';
 import { isScannerProbePath } from './actor_classify';
 import { produceBinaryCorpusResponse, resolveCorpusDeltaRequest } from './corpus_delta';
-import { processLabPiManifestPut } from './lab_pi_guard';
+import {
+  processLabPiManifestPut,
+  processLabSiliconManifestPut,
+  processLabZetaManifestPut,
+} from './lab_manifest_guard';
 import {
   authorizeSyncPutTarget,
   isMetalStatusTarget as isMetalStatusTargetName,
   metalStatusFeedLine,
   validateMetalStatusPayload,
 } from './metal_status_policy';
-import { processLabSiliconManifestPut } from './lab_silicon_guard';
-import { processLabZetaManifestPut } from './lab_zeta_guard';
 import {
   crc32HexWasm,
   validatePpl2Wasm,

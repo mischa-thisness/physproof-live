@@ -379,6 +379,15 @@ function buildNatBleLeNdjson({ lhs, rhs, illTypedProp = false }) {
     cNat,
     pi(nM, cNat, pi(nH, app(app(cLe, b1), b0), app(app(cLe, b2), app(cSucc, b1))))
   );
+  const stepCase = pi(
+    nM,
+    cNat,
+    pi(
+      nH,
+      app(app(cLe, b3), b0),
+      pi(nIh, app(app(b3, b1), b0), app(app(b4, app(cSucc, b2)), app(app(app(cLeStep, b5), b2), b1)))
+    )
+  );
   const leRecTy = pi(
     nN,
     cNat,
@@ -390,19 +399,7 @@ function buildNatBleLeNdjson({ lhs, rhs, illTypedProp = false }) {
         app(app(b0, b1), app(cLeRefl, b1)),
         pi(
           nB,
-          pi(
-            nM,
-            cNat,
-            pi(
-              nH,
-              app(app(cLe, b3), b0),
-              pi(
-                nIh,
-                app(app(b3, b1), b0),
-                app(app(b4, app(cSucc, b2)), app(app(app(cLeStep, b5), b2), b1))
-              )
-            )
-          ),
+          stepCase,
           pi(nM, cNat, pi(nH, app(app(cLe, b4), b0), app(app(b4, b1), b0)))
         )
       )
@@ -419,19 +416,7 @@ function buildNatBleLeNdjson({ lhs, rhs, illTypedProp = false }) {
         app(app(b0, b1), app(cLeRefl, b1)),
         lam(
           nB,
-          pi(
-            nM,
-            cNat,
-            pi(
-              nH,
-              app(app(cLe, b3), b0),
-              pi(
-                nIh,
-                app(app(b3, b1), b0),
-                app(app(b4, app(cSucc, b2)), app(app(app(cLeStep, b5), b2), b1))
-              )
-            )
-          ),
+          stepCase,
           b1
         )
       )
@@ -448,19 +433,7 @@ function buildNatBleLeNdjson({ lhs, rhs, illTypedProp = false }) {
         app(app(b0, b1), app(cLeRefl, b1)),
         lam(
           nB,
-          pi(
-            nM,
-            cNat,
-            pi(
-              nH,
-              app(app(cLe, b3), b0),
-              pi(
-                nIh,
-                app(app(b3, b1), b0),
-                app(app(b4, app(cSucc, b2)), app(app(app(cLeStep, b5), b2), b1))
-              )
-            )
-          ),
+          stepCase,
           lam(
             nM,
             cNat,
