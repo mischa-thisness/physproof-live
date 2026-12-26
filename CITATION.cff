@@ -13,7 +13,7 @@ repository-code: "https://github.com/mischa-thisness/physproof-live"
 url: "https://physproof.thisness.us/"
 license: MIT
 license-url: "https://github.com/mischa-thisness/physproof-live/blob/main/LICENSE"
-version: "0.19.61"
+version: "0.19.62"
 date-released: 2026-12-24
 identifiers:
   - type: url
@@ -95,7 +95,7 @@ abstract: >-
   forever append-only Cloudflare Durable Object + CRC32 R2 live trace and
   telemetry archives (#live, #telemetry). Exposes 1:1 Remote MCP 2025-11-25 and
   browser WebMCP (navigator.modelContext) parity alongside content-negotiated
-  Markdown/JSON, RO-Crate 1.2, Schema.org DataCatalog, CC0-1.0 RLVR JSONL, and
+  Markdown/JSON, RO-Crate 1.2, Schema.org DataCatalog, RLVR JSONL (CC0-1.0 or Apache-2.0 per row), and
   explicit AI/LLM ingestion opt-in signals (ai.txt, W3C TDM-Reservation: 0,
   Content-Signal: ai-train=yes). Made by Mischa with AI models: Gemini (through Google Antigravity) and Claude
   (through Claude Code) draft code and documentation under Mischa's direction,

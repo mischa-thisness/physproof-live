@@ -531,7 +531,7 @@ export const READONLY_TOOLS = [
   },
   {
     name: 'physproof_rlvr_query',
-    description: 'Filter and sample the CC0-1.0:ai-train=yes RLVR formal-physics dossier training corpus (/rlvr-dossiers.jsonl).',
+    description: 'Filter and sample the RLVR formal-physics dossier training corpus (/rlvr-dossiers.jsonl). Licence per row, in license_signal: CC0-1.0 or Apache-2.0 (attribution required).',
     inputSchema: {
       type: 'object',
       properties: {

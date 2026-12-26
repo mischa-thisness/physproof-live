@@ -9,10 +9,16 @@ import {
   buildDatasetsCatalog,
   handleDiscoveryRoute,
   handleMcpRequest,
+  MCP_TOOLS,
 } from '../src/agent_interop.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ORIGIN = 'https://physproof.thisness.us';
+const LICENCE_URL = {
+  'CC0-1.0': 'https://creativecommons.org/publicdomain/zero/1.0/',
+  'Apache-2.0': 'https://www.apache.org/licenses/LICENSE-2.0',
+  MIT: 'https://opensource.org/licenses/MIT',
+};
 
 function makeAssetsEnv(r2Overrides = {}, r2Heads = {}) {
   return {
@@ -115,7 +121,7 @@ test('/datasets.json: Schema.org DataCatalog & Dataset completeness, live parity
     assert.ok(typeof ds.description === 'string' && ds.description.length > 20, `missing description on ${ds.identifier}`);
     assert.ok(typeof ds.url === 'string' && ds.url.startsWith(`${ORIGIN}/`));
     assert.equal(ds.isAccessibleForFree, true);
-    assert.ok(ds.license === 'https://creativecommons.org/publicdomain/zero/1.0/' || ds.license === 'https://opensource.org/licenses/MIT');
+    for (const lic of [ds.license].flat()) assert.ok(Object.values(LICENCE_URL).includes(lic), `unknown licence on ${ds.identifier}: ${lic}`);
     assert.ok(Array.isArray(ds.distribution) && ds.distribution.length >= 1, `missing distribution on ${ds.identifier}`);
     advertisedPaths.add(new URL(ds.url).pathname);
 
@@ -368,5 +374,36 @@ test('worker.ts: edge-caches /datasets.json and purges it on every upstream data
     "'/epistemic-manifest.json', '/ro-crate-metadata.json', '/datasets.json'",
   ]) {
     assert.ok(workerSrc.includes(token), `worker.ts missing purgeEdgeCache entry for ${token}`);
+  }
+});
+
+test('/rlvr-dossiers.jsonl: every description names exactly the licences that the rows carry', async () => {
+  const rows = fs.readFileSync(path.join(ROOT, 'public', 'data', 'rlvr-dossiers.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+  const inRows = [...new Set(rows.map((r) => r.license_signal.split(':')[0]))].sort();
+  assert.ok(rows.length > 1000);
+
+  const doc = await buildDatasetsCatalog(new Request(`${ORIGIN}/datasets.json`), makeAssetsEnv());
+  const ds = doc.dataset.find((d) => d.identifier === 'physproof:rlvr-dossiers');
+  assert.deepEqual([ds.license].flat().sort(), inRows.map((l) => LICENCE_URL[l]).sort());
+
+  const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+  const tool = MCP_TOOLS.find((t) => t.name === 'physproof_rlvr_query');
+  const around = (f, needle) => {
+    const hits = read(f).split('\n').filter((l) => l.includes(needle));
+    assert.ok(hits.length > 0, `${f} no longer describes ${needle}`);
+    return hits.map((l) => { const i = l.indexOf(needle); return l.slice(Math.max(0, i - 160), i + 260); });
+  };
+  const texts = [
+    ds.description,
+    tool.description,
+    ...around('public/webmcp.js', 'RLVR formal-physics dossier training corpus'),
+    ...around('public/agent-prompt.txt', '/rlvr-dossiers.jsonl'),
+    ...around('public/llms.txt', 'RLVR training export'),
+    ...around('README.md', 'RLVR training export'),
+    ...around('src/agent_interop.ts', 'RLVR formal-physics dossier training corpus'),
+    ...around('src/agent_interop.ts', 'RLVR Formal-Physics Training Corpus (JSONL'),
+  ];
+  for (const text of texts) {
+    for (const lic of inRows) assert.ok(text.includes(lic), `"${text.slice(0, 120)}" does not name ${lic}`);
   }
 });
