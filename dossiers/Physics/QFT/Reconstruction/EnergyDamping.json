@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.QFT.Reconstruction.EnergyDamping",
+  "fingerprints": {
+    "decl_sig_sha256": "",
+    "axiom_closure_sha256": "",
+    "empirical_links_sha256": ""
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Links vectors of the quantum theory to correlation functions at imaginary times.",
+    "formal_envelope": "Families of distributions with spectrum in the forward cone, for any number of points with ordered times.",
+    "proof_engine": "Smears vectors with functions whose Fourier transform is an exponential damping in the energy."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "The proofs use standard axioms only. The spectrum condition is a hypothesis here."
+  },
+  "literature": {
+    "bib_keys": [
+      "GlimmJaffe1987",
+      "OsterwalderSchrader1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSchrader1973",
+        "ref": "Commun. Math. Phys. 31 (1973)",
+        "role": "Axioms for Euclidean correlations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSchrader1975",
+        "ref": "Commun. Math. Phys. 42 (1975)",
+        "role": "Reconstruction with linear growth"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Written for words of tensor fields and for blocks of points that are reflected and joined.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not in Mathlib.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Nothing found in a web search on 26 December 2026.",
+      "isabelle_afp": "Nothing found in a web search on 26 December 2026.",
+      "other_lean": "xiyin137/OSreconstruction: one scalar field, up to the Wightman functions. P3r0o0/AxiomaticConstructiveQuantumFieldTheory: several fields with spin, fermions included, from pointwise bounds. Neither was checked here beyond reading."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Time-ordered points with positive gaps.",
+      "where_idealization_breaks": [
+        "At coinciding times the exponential no longer damps and the estimates fail."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Letting imaginary time pass makes states of high energy fade first. What remains after a long time shows the lowest energies.",
+    "paper_vs_kernel_trap": "This module is a toolbox. The mass gap itself is in `MassGap`.",
+    "key_equation_ascii": "W(z) = integral exp(i p.z) dW~(p), Im z in the cone",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "spectral-gap"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive time gaps",
+      "formal_binder": "(hy : y ∈ orderedCone n)",
+      "what_breaks_if_dropped": "The Laplace transform need not converge at the edge of the cone.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Gap.low_null_of_decay",
+    "informal_claim": "A vector whose damped norm decays like exp(-Delta t) has no part with energy below Delta.",
+    "key_tactic_idioms": [
+      "Real.exp_le_exp",
+      "SchwartzMap.fourierTransformCLE",
+      "MeasureTheory.integral_prod"
+    ],
+    "anti_goodhart_lesson": "Keep the analytic toolbox apart from the physical claim.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Reuse the damping functions for a lower bound on the decay rate."
+}

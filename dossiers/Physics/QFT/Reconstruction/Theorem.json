@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.QFT.Reconstruction.Theorem",
+  "fingerprints": {
+    "decl_sig_sha256": "",
+    "axiom_closure_sha256": "",
+    "empirical_links_sha256": ""
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Euclidean correlation functions with a mass gap come from a quantum field theory in Minkowski space.",
+    "formal_envelope": "Real Schwinger functions of finitely many bosonic tensor fields in four dimensions, covariant under O(4), with linear growth, exponential clustering at a rate Delta > 0 and a connected two-point function that is not zero.",
+    "proof_engine": "Joins the continuation, positivity, locality and mass gap modules and builds the theory from the boundary values."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard axioms only (propext, Classical.choice, Quot.sound); checked again with nanoda. It replaces the axiom `os_reconstruction_family_axiom` with the same statement. Four blind audits found no fatal objection. The analytic core is ported from the public project OSreconstruction by Xi Yin, Michael R. Douglas, Anna Mei and other contributors (Apache-2.0)."
+  },
+  "literature": {
+    "bib_keys": [
+      "GlimmJaffe1987",
+      "OsterwalderSchrader1973",
+      "OsterwalderSchrader1975",
+      "StreaterWightman1964"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSchrader1973",
+        "ref": "Commun. Math. Phys. 31 (1973)",
+        "role": "Axioms for Euclidean correlations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSchrader1975",
+        "ref": "Commun. Math. Phys. 42 (1975)",
+        "role": "Reconstruction with linear growth"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Narrower than the paper: real functions, covariance under reflections too, and exponential clustering assumed. Wider: tensor fields, the Hilbert space, the spin matrices and the mass gap are written out.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not in Mathlib.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Nothing found in a web search on 26 December 2026.",
+      "isabelle_afp": "Nothing found in a web search on 26 December 2026.",
+      "other_lean": "xiyin137/OSreconstruction: one scalar field, up to the Wightman functions. P3r0o0/AxiomaticConstructiveQuantumFieldTheory: several fields with spin, fermions included, from pointwise bounds. Neither was checked here beyond reading."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Bosonic tensor fields in four dimensions with a mass gap.",
+      "where_idealization_breaks": [
+        "Not covered: fermions, spinors, massless theories, theories without reflection symmetry, other dimensions, infinitely many fields."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Statistical physics in four space dimensions and quantum physics in space and time are two views of one object. The theorem goes from the first to the second.",
+    "paper_vs_kernel_trap": "The mass gap is an input. The theorem does not construct an interacting theory and does not solve the Yang-Mills problem. The gap is at least the clustering rate, not equal to it. A Euclidean vector becomes a field with a lower index. The older `OS_reconstruction_unconditional` ignores its input and returns the free field; this theorem uses its input.",
+    "key_equation_ascii": "{S_n}  ->  (H, U, Omega, phi) with W_n continuing S_n",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "spectral-gap"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Exponential clustering",
+      "formal_binder": "(hC : FamilyExponentialClustering S Δ)",
+      "what_breaks_if_dropped": "Without a rate Delta there is no gap clause, and this proof of the unique vacuum does not apply.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Bridge.exists_reconstruction",
+    "informal_claim": "A real tensor family with the Osterwalder-Schrader properties, linear growth, exponential clustering at rate Delta and a connected two-point function comes from a Wightman theory with Hermitian fields, the matching spin matrices, one vacuum and mass gap Delta.",
+    "key_tactic_idioms": [
+      "tendsto_nhds_unique",
+      "MvPolynomial.eval",
+      "EqOn"
+    ],
+    "anti_goodhart_lesson": "Tie the output to the input: show that the data fix every vacuum expectation value.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Drop the clustering hypothesis and the reflection symmetry."
+}

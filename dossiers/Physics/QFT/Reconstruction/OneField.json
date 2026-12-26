@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Physics.QFT.Reconstruction.OneField",
+  "fingerprints": {
+    "decl_sig_sha256": "",
+    "axiom_closure_sha256": "",
+    "empirical_links_sha256": ""
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "States the reconstruction for one scalar field, where the library used to assume it.",
+    "formal_envelope": "One real scalar field in four dimensions with linear growth, exponential clustering at rate Delta > 0 and a connected two-point function that is not zero.",
+    "proof_engine": "Reads the scalar field as a family with one member and applies the theorem for families."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard axioms only. `os_reconstruction_family` has the statement of the former axiom `os_reconstruction_family_axiom`. The analytic core is ported from OSreconstruction by Xi Yin, Michael R. Douglas, Anna Mei and other contributors (Apache-2.0)."
+  },
+  "literature": {
+    "bib_keys": [
+      "GlimmJaffe1987",
+      "OsterwalderSchrader1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSchrader1973",
+        "ref": "Commun. Math. Phys. 31 (1973)",
+        "role": "Axioms for Euclidean correlations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSchrader1975",
+        "ref": "Commun. Math. Phys. 42 (1975)",
+        "role": "Reconstruction with linear growth"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Real functions with reflection symmetry; clustering is an extra hypothesis that gives the mass gap.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not in Mathlib.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Nothing found in a web search on 26 December 2026.",
+      "isabelle_afp": "Nothing found in a web search on 26 December 2026.",
+      "other_lean": "xiyin137/OSreconstruction: one scalar field, up to the Wightman functions. P3r0o0/AxiomaticConstructiveQuantumFieldTheory: several fields with spin, fermions included, from pointwise bounds. Neither was checked here beyond reading."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One real scalar field with a mass gap.",
+      "where_idealization_breaks": [
+        "Massless fields do not cluster exponentially."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "For one field without components the general theorem becomes the classical statement of the two papers.",
+    "paper_vs_kernel_trap": "It turns a Euclidean mass gap into one for the quantum theory. It does not produce a Euclidean theory.",
+    "key_equation_ascii": "S with clustering rate Delta  ->  Wightman theory with gap Delta",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "spectral-gap"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Exponential clustering",
+      "formal_binder": "(hgap : OSSchwartz.HasExponentialClustering S Δ)",
+      "what_breaks_if_dropped": "No gap clause follows.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.OS_massGap_implies_Wightman_massGap_unconditional",
+    "informal_claim": "A real scalar hierarchy with exponential clustering at rate Delta comes from a Wightman theory with Hermitian field and no energies between zero and Delta.",
+    "key_tactic_idioms": [
+      "obtain",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "When an axiom is proved, keep its statement word for word.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Give the reconstructed theory of the free field explicitly."
+}

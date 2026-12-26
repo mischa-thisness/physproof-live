@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "States the Osterwalder-Schrader axioms for a finite family of real tensor fields, and what it means for a Wightman theory to come from such a family.",
-    "formal_envelope": "Finitely many real fields of integer spin in four dimensions. Definitions only: the step from Euclidean to Wightman fields is an axiom in the module Reconstruction.",
+    "formal_envelope": "Finitely many real fields of integer spin in four dimensions. Definitions only: the step from Euclidean to Wightman fields is proved in the module `Reconstruction/Theorem`.",
     "proof_engine": "Rotations act on field labels by a matrix; a field that is odd under time reflection gets a sign."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Standard axioms only. `FamilyReconstruction` is a definition here; an axiom elsewhere assumes it."
+    "audit_notes": "Standard axioms only. `FamilyReconstruction` is a definition here; `os_reconstruction_family` proves it."
   },
   "literature": {
     "bib_keys": [
@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Connected two-point function",
       "formal_binder": "(∃ i, ConnectedTwoPointAt S i)",
-      "what_breaks_if_dropped": "The reconstruction axiom would be false: the hierarchy that is zero in every positive degree meets its other hypotheses.",
+      "what_breaks_if_dropped": "The reconstruction theorem would be false: the hierarchy that is zero in every positive degree meets its other hypotheses.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.SchwingerHierarchyControls.zeroHierarchy_not_hasConnectedTwoPoint",
       "witness_module": "PhysProof.Physics.QFT.Axioms.SchwingerHierarchyControls"

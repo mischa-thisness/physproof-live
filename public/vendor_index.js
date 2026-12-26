@@ -81,7 +81,9 @@ function vendorSourceInfo(modPath, areaName, sha) {
       ? `vendor/openai-math/${rel}`
       : modPath.startsWith('EllipticPdes.')
         ? `vendor/elliptic-pde/${rel}`
-        : rel;
+        : /^vendor\/(?:os-reconstruction|gaussian-field)$/.test(areaName)
+          ? `${areaName}/${rel}`
+          : rel;
   return {
     repo: 'physproof',
     relPath,

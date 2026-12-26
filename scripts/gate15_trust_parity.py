@@ -23,6 +23,8 @@ TRUST_PINS_RE = re.compile(
 RATCHET_ROW_RE = re.compile(r"^\|\s*`([^`]+)`\s*\|\s*`(==|<=|>=)`\s*\|\s*`([^`]+)`\s*\|")
 PIN_ROW_RE = re.compile(r"^\|\s*`([^`]+)`\s*\|\s*`([^`]+)`\s*\|")
 
+GAUSSIAN_FIELD_ROOTS = frozenset({"GaussianField", "GeneralResults", "HeatKernel", "Lattice", "Nuclear", "SchwartzNuclear", "SmoothCircle"})
+
 # Constitutional Tier-A minimum safety floors (cannot be weakened even by editing TRUST.md).
 CONSTITUTIONAL_FLOORS: dict[str, dict[str, tuple[str, Any]]] = {
     "physproof": {
@@ -362,6 +364,10 @@ def _resolve_target_repo_path(target: str, explicit_repo: str = "") -> tuple[str
             return ("physproof", f"{prefix}/{rel}")
         if rel.startswith("EllipticPdes/"):
             return ("physproof", f"vendor/elliptic-pde/{rel}")
+        if rel.startswith("OSReconstruction/"):
+            return ("physproof", f"vendor/os-reconstruction/{rel}")
+        if rel.split("/")[0] in GAUSSIAN_FIELD_ROOTS:
+            return ("physproof", f"vendor/gaussian-field/{rel}")
         return (explicit_repo or "physproof", rel)
 
     slash = p.replace(".", "/") + ".lean"
@@ -405,6 +411,10 @@ def _resolve_target_repo_path(target: str, explicit_repo: str = "") -> tuple[str
         return ("physproof", f"{prefix}/{slash}")
     if p.startswith("EllipticPdes."):
         return ("physproof", f"vendor/elliptic-pde/{slash}")
+    if p.startswith("OSReconstruction."):
+        return ("physproof", f"vendor/os-reconstruction/{slash}")
+    if p.split(".")[0] in GAUSSIAN_FIELD_ROOTS:
+        return ("physproof", f"vendor/gaussian-field/{slash}")
     if p.startswith("QuantumInfo."):
         return ("physproof", f"PhysProof/{slash}")
     return (explicit_repo or "physproof", slash)
@@ -455,6 +465,8 @@ def verify_target_existence(
                             mod_dot = mod_dot[len("vendor.openai-pi-exponent."):]
                         elif mod_dot.startswith("vendor.elliptic-pde."):
                             mod_dot = mod_dot[len("vendor.elliptic-pde."):]
+                        elif mod_dot.startswith(("vendor.os-reconstruction.", "vendor.gaussian-field.")):
+                            mod_dot = mod_dot.split(".", 2)[2]
                         if mod_dot not in corpus_modules and rel != "PhysProof.lean" and f"{rid}:{rel}" not in lock_targets:
                             errs.append(f"[Gate 15] Glossary {eid}.{field_name} module `{mod_dot}` not in PPL3 corpus")
     return errs

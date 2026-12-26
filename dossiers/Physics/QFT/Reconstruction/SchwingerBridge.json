@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Physics.QFT.Reconstruction.SchwingerBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "",
+    "axiom_closure_sha256": "",
+    "empirical_links_sha256": ""
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Extends real Euclidean correlation functions to complex test functions.",
+    "formal_envelope": "Real Schwinger functions of a finite tensor family that satisfy the family axioms.",
+    "proof_engine": "Splits test functions into real and imaginary parts and carries positivity, growth and symmetry over to the complex form."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "The proof uses standard axioms only. The family axioms are hypotheses on the data."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSchrader1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSchrader1973",
+        "ref": "Commun. Math. Phys. 31 (1973)",
+        "role": "Axioms for Euclidean correlations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSchrader1975",
+        "ref": "Commun. Math. Phys. 42 (1975)",
+        "role": "Reconstruction with linear growth"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The library states the axioms for real test functions; the paper uses complex ones.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not in Mathlib.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Nothing found in a web search on 26 December 2026.",
+      "isabelle_afp": "Nothing found in a web search on 26 December 2026.",
+      "other_lean": "xiyin137/OSreconstruction: one scalar field, up to the Wightman functions. P3r0o0/AxiomaticConstructiveQuantumFieldTheory: several fields with spin, fermions included, from pointwise bounds. Neither was checked here beyond reading."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Real Schwinger functions.",
+      "where_idealization_breaks": [
+        "Complex-valued Schwinger functions, as for theories without reflection symmetry, do not fit."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Correlations measured with real probes already determine those with complex ones.",
+    "paper_vs_kernel_trap": "The growth constant changes in this step; only its form is kept.",
+    "key_equation_ascii": "S(f + i g) = S(f) + i S(g)",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "spectral-gap"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Real Schwinger functions",
+      "formal_binder": "(hA : FamilyOSAxioms T S)",
+      "what_breaks_if_dropped": "The complex extension would not be compatible with complex conjugation.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Bridge.complexFamily_of",
+    "informal_claim": "A real tensor family that meets the axioms extends to a complex one with the same properties.",
+    "key_tactic_idioms": [
+      "ContinuousLinearMap.restrictScalars",
+      "SchwartzMap.compCLMOfContinuousLinearEquiv"
+    ],
+    "anti_goodhart_lesson": "When a hypothesis is stated for real data, prove the complex version instead of assuming it.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "State the family axioms for complex Schwinger functions without reflection symmetry."
+}

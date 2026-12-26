@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "No sorry. The reconstruction theorem is the one-field case of a custom axiom, gives the gap and a link to the given Schwinger functions, and does not apply to this toy theory."
+    "audit_notes": "No sorry and no custom axiom. The reconstruction theorem is the one-field case of the proved theorem for families, gives the gap and a link to the given Schwinger functions, and does not apply to this toy theory."
   },
   "literature": {
     "bib_keys": [

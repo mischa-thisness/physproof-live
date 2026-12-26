@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Physics.QFT.Reconstruction.PseudoscalarExample",
+  "fingerprints": {
+    "decl_sig_sha256": "",
+    "axiom_closure_sha256": "",
+    "empirical_links_sha256": ""
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Shows that the reconstruction applies to more than one field and to a nontrivial symmetry.",
+    "formal_envelope": "Finitely many pseudoscalar components built from the free scalar field of mass m > 0 in four dimensions.",
+    "proof_engine": "Multiplies the free correlations by signs that keep reflection positivity when the fields change sign under reflection."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard axioms only. All components are multiples of one free field, so this is a test of the hypotheses, not new physics."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSchrader1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSchrader1973",
+        "ref": "Commun. Math. Phys. 31 (1973)",
+        "role": "Axioms for Euclidean correlations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSchrader1975",
+        "ref": "Commun. Math. Phys. 42 (1975)",
+        "role": "Reconstruction with linear growth"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Not in the paper; an example for the hypotheses.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not in Mathlib.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Nothing found in a web search on 26 December 2026.",
+      "isabelle_afp": "Nothing found in a web search on 26 December 2026.",
+      "other_lean": "xiyin137/OSreconstruction: one scalar field, up to the Wightman functions. P3r0o0/AxiomaticConstructiveQuantumFieldTheory: several fields with spin, fermions included, from pointwise bounds. Neither was checked here beyond reading."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Free fields of positive mass.",
+      "where_idealization_breaks": [
+        "A nonzero vector field has no formal example yet."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A field that flips its sign in a mirror still passes the mirror test, if the signs are kept with care.",
+    "paper_vs_kernel_trap": "The components are not independent fields. They are copies of one field.",
+    "key_equation_ascii": "S_n -> (-1)^(n/2) v_a1 ... v_an S_n",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "spectral-gap"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Odd correlations vanish",
+      "formal_binder": "(hodd : ∀ n, ¬ Even n → S n = 0)",
+      "what_breaks_if_dropped": "The signs then spoil reflection positivity.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Bridge.Pseudoscalar.pseudoscalar_reconstruction",
+    "informal_claim": "For every m > 0 several pseudoscalar copies of the free field come from a Wightman theory with mass gap m.",
+    "key_tactic_idioms": [
+      "Finset.prod_neg",
+      "Fintype.prod_sum"
+    ],
+    "anti_goodhart_lesson": "Test a general theorem on an example where the general part is not trivial.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add the free massive vector field as an example."
+}

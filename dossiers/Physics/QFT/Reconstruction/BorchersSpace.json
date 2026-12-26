@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.QFT.Reconstruction.BorchersSpace",
+  "fingerprints": {
+    "decl_sig_sha256": "",
+    "axiom_closure_sha256": "",
+    "empirical_links_sha256": ""
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Builds the Hilbert space, the symmetry operators and the fields from a list of Wightman distributions.",
+    "formal_envelope": "Tempered distributions for all words of finitely many fields in four dimensions, with positivity, covariance and Hermitian symmetry.",
+    "proof_engine": "Takes finite sequences of test functions, divides out the vectors of length zero and completes the space."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard axioms only. This is Wightman's reconstruction, for tensor-valued fields."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSchrader1975",
+      "StreaterWightman1964"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "StreaterWightman1964",
+        "ref": "Benjamin (1964)",
+        "role": "Axioms for quantum fields"
+      },
+      "direct_formalized_source": {
+        "bib_key": "StreaterWightman1964",
+        "ref": "Benjamin (1964)",
+        "role": "Reconstruction from vacuum expectation values"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The distributions carry a finite index for the field component. Fields are defined on the span of the smeared vacuum vectors.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not in Mathlib.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Nothing found in a web search on 26 December 2026.",
+      "isabelle_afp": "Nothing found in a web search on 26 December 2026.",
+      "other_lean": "xiyin137/OSreconstruction: one scalar field, up to the Wightman functions. P3r0o0/AxiomaticConstructiveQuantumFieldTheory: several fields with spin, fermions included, from pointwise bounds. Neither was checked here beyond reading."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finitely many fields.",
+      "where_idealization_breaks": [
+        "Without positivity there is no Hilbert space, as in gauge theories with ghost fields."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Every state is made by letting fields act on the vacuum. The correlation functions say how long each such vector is and what angle two of them form.",
+    "paper_vs_kernel_trap": "The space is defined by the given distributions. Whether they exist is not shown here.",
+    "key_equation_ascii": "<F,G> = sum W(F* x G)",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "spectral-gap"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positivity",
+      "formal_binder": "(D : WightmanData ι)",
+      "what_breaks_if_dropped": "The form is then not an inner product and the quotient is not a Hilbert space.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.GNS.WightmanData.actB_mul",
+    "informal_claim": "The Poincaré cover acts on the space of test sequences by a representation that keeps the form.",
+    "key_tactic_idioms": [
+      "DFinsupp.lsum",
+      "UniformSpace.Completion",
+      "SchwartzMap.compCLMOfContinuousLinearEquiv"
+    ],
+    "anti_goodhart_lesson": "Prove that operators are well defined on the quotient before using them.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Show that the space is separable."
+}

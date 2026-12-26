@@ -453,7 +453,7 @@ export const GLOSSARY_ENTRIES = [
     null,
     {"layer":"L6","trustRing":"concept","prereqs":["elaboration","batteries"],"next":["unused-phys-hyp"]}),
   G("vendored-slice", "Vendored Closure (OAI.* & EllipticPdes.*)", "lean", ["vendored","OAI","OAIMath","EllipticPdes","third-party-manifest"], ["EllipticPdes","OAIMath","third-party-manifest","vendored"],
-    "Pinned Apache-2.0 external Lean 4 slices vendored directly under `vendor/` ({{vendored_files}} files total: `vendor/openai-math/` 8,185 `module`-sealed files, `vendor/openai-pi-exponent/` 869 files, and `vendor/elliptic-pde/` 41 files) with SPDX provenance, 0 `sorry`, and 0 axioms.",
+    "Pinned Apache-2.0 external Lean 4 slices vendored directly under `vendor/` ({{vendored_files}} files total: `vendor/openai-math/` 8,185 `module`-sealed files, `vendor/openai-pi-exponent/` 869 files, `vendor/elliptic-pde/` 41 files, `vendor/os-reconstruction/` 682 files, and `vendor/gaussian-field/` 35 files) with SPDX provenance, 0 `sorry`, and 0 axioms.",
     "Carefully vetted external Lean math packages bundled inside PhysProof with exact commit hashes and licenses so builds never break if upstream moves.",
     [{"label":"OAI.PiExponent.Main","target":"OAI.NumberTheory.PiExponent.Main","repo":"physproof"}],
     [{"label":"DR-20261215-E0D7","repo":"physproof","path":"docs/research/DR-20261215-E0D7_openai_math_physproof_unification_audit.md"}],

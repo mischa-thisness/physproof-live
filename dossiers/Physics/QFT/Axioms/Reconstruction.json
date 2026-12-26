@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves that forward time translation contracts the two-point form of a Euclidean theory.",
-    "formal_envelope": "The step from Schwinger functions to a Wightman theory with a mass gap is a custom axiom, not a proof. The axiom covers finite families of tensor fields; the case of one scalar field follows from it.",
+    "plain_thesis": "Shows that shifting imaginary time forward shrinks the two-point form of a Euclidean theory. The structure used here has one member, the trivial theory, so this covers no theory with correlations.",
+    "formal_envelope": "The step from Schwinger functions to a Wightman theory with a mass gap used to be an axiom in this module. Since December 2026 it is a theorem, `os_reconstruction_family`, proved in the modules under `Physics/QFT/Reconstruction`.",
     "proof_engine": "Applies Cauchy-Schwarz again and again, doubling the time at each step."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": true,
     "adversarial_guards": [],
-    "audit_notes": "Uses two custom axioms and a sorry; the contraction is proved. The old reconstruction axiom could be proved and said nothing; the new one is a real assumption."
+    "audit_notes": "No custom axiom. One sorry, `Wightman_massGap_implies_OS_massGap`. The contraction is proved, but only for `OSTheory`, whose one member is trivial (`OSTheory_eq_trivial`). The proved reconstruction uses `OSSchwartz.OSAxioms`, which the free scalar field meets."
   },
   "literature": {
     "bib_keys": [
@@ -44,11 +44,11 @@
         {
           "bib_key": "OsterwalderSchrader1975",
           "ref": "Commun. Math. Phys. 42 (1975)",
-          "role": "Corrects an error in the 1973 proof by adding the growth condition that the axiom uses."
+          "role": "Corrects an error in the 1973 proof by adding a growth condition, which the proved reconstruction uses."
         }
       ]
     },
-    "hypothesis_delta": "The contraction treats two-point functions. The axiom extends the one-field theorem of 1975 to tensor fields, which was not checked against a source.",
+    "hypothesis_delta": "The contraction theorems use test functions without any decay condition, which leaves only the trivial theory.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
       "mathlib4": "Supplies inner product spaces.",
@@ -83,7 +83,7 @@
   },
   "pedagogy": {
     "physical_picture": "In imaginary time a state is damped, not rotated: by `OS_contraction_property` it never grows.",
-    "paper_vs_kernel_trap": "`OS_reconstruction_unconditional` ignores the theory it is given. `OS_massGap_implies_Wightman_massGap_unconditional` does use it, but rests on the axiom.",
+    "paper_vs_kernel_trap": "`OS_reconstruction_unconditional` in this module ignores the theory it is given and returns the free field. The real reconstruction is `os_reconstruction_family` in `Reconstruction/OneField`: its result depends on the data.",
     "key_equation_ascii": "||T(t)f||^2 <= ||f|| ||T(2t)f||, t >= 0",
     "glossary_anchors": [
       "aqft-wightman"
@@ -101,7 +101,7 @@
     {
       "hypothesis_label": "Connected two-point function",
       "formal_binder": "(∃ i, ConnectedTwoPointAt S i)",
-      "what_breaks_if_dropped": "The reconstruction axiom would be false: the hierarchy that is zero in every positive degree meets its other hypotheses.",
+      "what_breaks_if_dropped": "The reconstruction theorem would be false: the hierarchy that is zero in every positive degree meets its other hypotheses.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.SchwingerHierarchyControls.zeroHierarchy_not_hasConnectedTwoPoint",
       "witness_module": "PhysProof.Physics.QFT.Axioms.SchwingerHierarchyControls"
@@ -128,5 +128,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove for the free scalar field that the theory the axiom gives is the free Wightman field of the library. The field already meets every hypothesis (FreeSchwingerOSAxioms)."
+  "open_next_step": "Move the contraction theorems from `OSTheory` to `OSSchwartz.OSAxioms`, which has nontrivial members."
 }

@@ -285,14 +285,14 @@ const KEY_TIPS = new Map([
     'Zero Custom Axioms in Vendored Code',
     'TIER-A RATCHET',
     'pure',
-    'Verifies that third-party vendored Lean code (vendor/elliptic-pde and vendor/openai-pi-exponent) introduces strictly 0 custom axioms beyond standard Lean logic.',
+    'Verifies that third-party vendored Lean code (every folder under vendor/) introduces strictly 0 custom axioms beyond standard Lean logic.',
     'External math libraries copied into the repo are held to the exact same zero-extra-assumptions standard.'
   )],
   ['vendored_sorrys', tip(
     'Zero sorrys in Vendored Code',
     'TIER-A RATCHET',
     'pure',
-    'Compile-time environment checks prove all vendored files under vendor/elliptic-pde and vendor/openai-pi-exponent contain strictly 0 unfinished sorry placeholders.',
+    'Compile-time environment checks prove all vendored files under vendor/ contain strictly 0 unfinished sorry placeholders.',
     'Every third-party proof bundled in the repo is 100% complete—zero gaps.'
   )],
   ['permanent_sorry_registry_valid', tip(

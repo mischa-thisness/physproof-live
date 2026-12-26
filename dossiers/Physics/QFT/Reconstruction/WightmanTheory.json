@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Physics.QFT.Reconstruction.WightmanTheory",
+  "fingerprints": {
+    "decl_sig_sha256": "",
+    "axiom_closure_sha256": "",
+    "empirical_links_sha256": ""
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Shows that the reconstructed space carries a quantum field theory in the sense of Wightman.",
+    "formal_envelope": "A positive family of distributions with spectrum in the forward cone and one vacuum; finitely many Hermitian tensor fields in four dimensions.",
+    "proof_engine": "Collects the operators of the previous module, their joint spectral measure and the continuity of the group action."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard axioms only. The strong continuity covers translations and Lorentz transformations together."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSchrader1975",
+      "StreaterWightman1964"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "StreaterWightman1964",
+        "ref": "Benjamin (1964)",
+        "role": "Axioms for quantum fields"
+      },
+      "direct_formalized_source": {
+        "bib_key": "StreaterWightman1964",
+        "ref": "Benjamin (1964)",
+        "role": "Reconstruction from vacuum expectation values"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The library's structure `WightmanTheory` asks for continuity of translations; this module also proves continuity in the whole group.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not in Mathlib.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Nothing found in a web search on 26 December 2026.",
+      "isabelle_afp": "Nothing found in a web search on 26 December 2026.",
+      "other_lean": "xiyin137/OSreconstruction: one scalar field, up to the Wightman functions. P3r0o0/AxiomaticConstructiveQuantumFieldTheory: several fields with spin, fermions included, from pointwise bounds. Neither was checked here beyond reading."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Bosonic tensor fields with spectrum in the closed forward cone.",
+      "where_idealization_breaks": [
+        "It says nothing about whether particles interact."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Once the list of correlation functions is good enough, the whole theory comes with it: states, energy, symmetry and fields.",
+    "paper_vs_kernel_trap": "The fields are Hermitian in the matrix-element sense on a dense domain. Self-adjointness is not claimed.",
+    "key_equation_ascii": "<Omega, phi(f1)...phi(fn) Omega> = W_n(f1 x ... x fn)",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "spectral-gap"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Spectrum condition",
+      "formal_binder": "(hS : D.Spectral)",
+      "what_breaks_if_dropped": "Without it the energy has no lower bound and the structure's spectrum clause fails.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.GNS.WightmanData.exists_hermitianCyclicFields",
+    "informal_claim": "The reconstructed fields are Hermitian and the vacuum is cyclic for them.",
+    "key_tactic_idioms": [
+      "ContinuousLinearMap.isometryOfInner",
+      "tendsto_iff_norm_sub_tendsto_zero"
+    ],
+    "anti_goodhart_lesson": "State which continuity is proved: in translations only, or in the whole group.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Show that two such theories with the same distributions are unitarily equivalent."
+}

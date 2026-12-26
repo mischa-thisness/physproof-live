@@ -25,9 +25,9 @@ function scopeGradeClass(grade) {
   return grade ? 'c-sorry' : '';
 }
 
-const AG_EX = { 'vendor/EllipticPdes': 'elliptic', QuantumInfo: 'quantum', CategoryTheory: 'category', 'vendor/openai-math': 'openai', 'vendor/openai-pi-exponent': 'pi' };
+const AG_EX = { 'vendor/EllipticPdes': 'elliptic', QuantumInfo: 'quantum', CategoryTheory: 'category', 'vendor/openai-math': 'openai', 'vendor/openai-pi-exponent': 'pi', 'vendor/os-reconstruction': 'physics', 'vendor/gaussian-field': 'physics' };
 const areaGlyph = (n) => `#ag-${AG_EX[n] || String(n || 'all').replace(/^(?:vendor|lake)\/|[()]/g, '').toLowerCase()}`;
-const LAZY_VENDOR_KEYS = ['vendor/openai-math', 'vendor/openai-pi-exponent', 'lake/Mathlib', 'lake/TauCeti'];
+const LAZY_VENDOR_KEYS = ['vendor/openai-math', 'vendor/openai-pi-exponent', 'vendor/os-reconstruction', 'vendor/gaussian-field', 'lake/Mathlib', 'lake/TauCeti'];
 const CORE_VENDOR_KEYS = ['ThirdParty', 'vendor/EllipticPdes'];
 
 const SOC_BLOCK_LABELS = {
