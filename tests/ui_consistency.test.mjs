@@ -216,12 +216,15 @@ test('The lab pages get every function that lab.js asks for', () => {
   assert.deepEqual(missing, [], `app.js does not pass: ${missing.join(', ')}. A button of the lab then does nothing, without an error.`);
 });
 
-test('The LIVE panel and the source view share no class name', () => {
+test('The LIVE panel shares no class name with another part of the site', () => {
   const names = (file) => {
     const css = stripComments(fs.readFileSync(path.join(PUBLIC, file), 'utf8'));
-    return new Set([...css.matchAll(/([^{}]+)\{/g)].flatMap((m) => [...m[1].matchAll(/\.(lv-[\w-]+)/g)].map((c) => c[1])));
+    return new Set([...css.matchAll(/([^{}]+)\{/g)].flatMap((m) => [...m[1].matchAll(/\.([a-z][\w-]*)/gi)].map((c) => c[1])));
   };
-  const viewer = names('lean_viewer.css');
-  const shared = [...names('live_panel.css')].filter((c) => viewer.has(c));
-  assert.deepEqual(shared, [], `in both style sheets: ${shared.join(', ')}. The one loaded last changes the other view.`);
+  // app.css and live_intel.css style the panel too. States are used together with a name.
+  const others = fs.readdirSync(PUBLIC).filter((f) => f.endsWith('.css') && !['live_panel.css', 'live_intel.css', 'app.css'].includes(f));
+  const ofPanel = [...names('live_panel.css')].filter((c) => !/^(is-.*|active|fbtn)$/.test(c));
+  assert.ok(ofPanel.includes('ls-row') && others.includes('lean_viewer.css'));
+  const shared = others.flatMap((f) => [...names(f)].filter((c) => ofPanel.includes(c)).map((c) => `.${c} in ${f}`));
+  assert.deepEqual(shared, [], `also in live_panel.css: ${shared.join(', ')}. The sheet loaded last changes the other view.`);
 });

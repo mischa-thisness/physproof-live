@@ -1610,6 +1610,7 @@ body.has-lv-dossier #md-gh-link {
   background: transparent;
   color: #7dd3fc;
   font: inherit;
+  text-align: left; /* a button centres a name that needs two lines */
   cursor: pointer;
   border-radius: 2px;
 }

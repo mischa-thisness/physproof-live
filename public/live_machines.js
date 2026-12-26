@@ -244,6 +244,7 @@ export function createLiveMachines(root, d) {
       h.ram_total_gb ? `${Number.isFinite(ram) ? `${fig(ram, fixed(0))} of ` : ''}${fig(h.ram_total_gb, fixed(0))} GB memory` : '',
       cu ? `about ${usd < 0.995 ? `${Math.max(1, Math.round(usd * 100))} cents` : `$${usd.toFixed(2)}`} so far` : '',
     ].filter(Boolean).join(', ') + '.');
+    if (m.seen?.model && !makeWhoNode(m.seen.model)?.classList.contains('ev-mdl-logo')) add('Started by', `${m.seen.model}.`);
     if (m.modules.length) {
       const legend = [per === 1 ? 'Each is one file' : `Each is ${per} files`, ', in the order they finished. '];
       const colour = (cls, word, rest) => legend.push(node('span', cls, word), rest);
@@ -310,7 +311,7 @@ export function createLiveMachines(root, d) {
       head.append(clock);
     }
     const who = makeWhoNode(m.seen?.model || '');
-    if (who) head.append(who);
+    if (who?.classList.contains('ev-mdl-logo')) head.append(who); // a name is under "More", in full
     head.addEventListener('click', () => {
       picked = open ? '' : m.run.run_id;
       if (!open) onNeedRun(m.run.run_id);

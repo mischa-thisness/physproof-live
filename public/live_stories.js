@@ -567,6 +567,11 @@ export function createStoryList(root, d) {
     time.title = t.toLocaleString('en-US', { dateStyle: 'full', timeStyle: 'short' });
     const text = node('div', 'ls-text');
     text.append(node('span', 'ls-tag', s.tag), ' ', node('b', '', s.title), s.body ? ` ${s.body}` : '');
+    // The column at the end is as wide as a logo. A name goes into the text, in full.
+    const model = s.who === 'c' ? 'Claude' : s.who === 'a' ? 'Antigravity' : s.model || '';
+    const who = makeWhoNode(model);
+    const hasLogo = Boolean(who?.classList.contains('ev-mdl-logo'));
+    if (who && !hasLogo) text.append(' ', node('span', 'ls-by', `by ${model}`));
     if (s.go) {
       const btn = node('button', 'ls-more', 'Show');
       btn.type = 'button';
@@ -611,8 +616,7 @@ export function createStoryList(root, d) {
       }
     }
     row.append(time, text);
-    const who = makeWhoNode(s.who === 'c' ? 'Claude' : s.who === 'a' ? 'Antigravity' : s.model || '');
-    if (who) row.append(who);
+    if (hasLogo) row.append(who);
     return row;
   }
 
