@@ -673,49 +673,38 @@ _LEAN_NS_RE = re.compile(rf"^[ \t]*(namespace|section|end)(?:\s+({_LEAN_IDENT}))
 _LEAN_SIG_END_RE = re.compile(r":=|\bwhere\b")
 
 
-def strip_lean_comments_keep_strings(src: str) -> str:
-    """Strip Lean line (`--`) and nested block (`/- ... -/`) comments while preserving string literals and newlines."""
+# The start of a block comment, a line comment, or a string. A string without an end runs to the end of the file.
+_LEAN_COMMENT_OR_STRING_RE = re.compile(r'/-|--[^\n]*|"[^"\\]*(?:\\.[^"\\]*)*("|\\?\Z)', re.DOTALL)
+_LEAN_COMMENT_EDGE_RE = re.compile(r"/-|-/")
+
+
+def strip_lean_comments(src: str, keep_strings: bool) -> str:
+    """Remove line (`--`) and nested block (`/- ... -/`) comments, and the text of strings unless `keep_strings`.
+
+    All line breaks stay, so line numbers stay the same.
+    """
     out: list[str] = []
     i = 0
-    n = len(src)
-    while i < n:
-        ch = src[i]
-        nxt = src[i + 1] if i + 1 < n else ""
-        if ch == "/" and nxt == "-":
+    while m := _LEAN_COMMENT_OR_STRING_RE.search(src, i):
+        out.append(src[i : m.start()])
+        i = m.end()
+        if m[0] == "/-":
             depth = 1
-            i += 2
-            while i < n and depth > 0:
-                if i + 1 < n and src[i] == "/" and src[i + 1] == "-":
-                    depth += 1
-                    i += 2
-                elif i + 1 < n and src[i] == "-" and src[i + 1] == "/":
-                    depth -= 1
-                    i += 2
-                else:
-                    if src[i] == "\n":
-                        out.append("\n")
-                    i += 1
-        elif ch == "-" and nxt == "-":
-            while i < n and src[i] != "\n":
-                i += 1
-        elif ch == '"':
-            out.append(ch)
-            i += 1
-            while i < n:
-                c = src[i]
-                out.append(c)
-                if c == "\\" and i + 1 < n:
-                    out.append(src[i + 1])
-                    i += 2
-                elif c == '"':
-                    i += 1
-                    break
-                else:
-                    i += 1
-        else:
-            out.append(ch)
-            i += 1
+            while depth and (edge := _LEAN_COMMENT_EDGE_RE.search(src, i)):
+                depth += 1 if edge[0] == "/-" else -1
+                i = edge.end()
+            if depth:
+                i = len(src)
+            out.append("\n" * src.count("\n", m.start(), i))
+        elif m[0][0] == '"':
+            out.append(m[0] if keep_strings else '"' + "\n" * m[0].count("\n") + ('"' if m[1] == '"' else ""))
+    out.append(src[i:])
     return "".join(out)
+
+
+def strip_lean_comments_keep_strings(src: str) -> str:
+    """Strip Lean line (`--`) and nested block (`/- ... -/`) comments while preserving string literals and newlines."""
+    return strip_lean_comments(src, keep_strings=True)
 
 
 def _find_lean_sig_end(text: str) -> int | None:
