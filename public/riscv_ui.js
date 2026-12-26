@@ -323,7 +323,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       if (/DISASSEMBLY/i.test(txt)) return 'wire';
       if (/SUPEROPT/i.test(txt)) return 'superopt';
       if (/REGISTER/i.test(txt)) return 'soc';
-      if (/PRIVILEGED|CSR/i.test(txt)) return 'pmp';
+      if (/PRIVILEGED|CSR/i.test(txt)) return 'lab-crypto';
       if (/THEOREM|SECURITY/i.test(txt)) return 'verify';
       if (/MEMORY MAP/i.test(txt)) return 'matrix';
       return 'os';
@@ -962,7 +962,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
         const on = p.a !== 0;
         pmpTiles.push({
           code: `PMP${i}`,
-          icon: on ? 'pmp' : 'wire',
+          icon: on ? 'lab-crypto' : 'wire',
           label: on ? `${p.perms.replace(/\s+/g, '')}${p.locked ? ' · L' : ''}` : 'OFF',
           tone: !on ? 'muted' : p.mOnly ? 'ax' : p.wxSafe ? 'pure' : 'live',
           title: on ? `PMP${i} (${p.role || 'REGION'}): ${p.range}` : `PMP${i}: OFF`,
@@ -971,7 +971,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       frag.appendChild(
         vizKit.buildMatrixTiles({
           title: 'LIVE 8-REGION PMP PRIVILEGE & LOCK RIBBON',
-          icon: 'pmp',
+          icon: 'lab-crypto',
           badge: `${activeRegions}/${pmpCount} ARMED`,
           badgeCls: activeRegions > 0 ? 'c-pure' : 'pill-muted',
           tiles: pmpTiles,

@@ -187,14 +187,6 @@ export const OBS_ICON_SPECS = Object.freeze({
     ['circle', { cx: 7, cy: 7, r: 5 }],
     ['path', { d: 'M7 2v5l3.6 3.5' }],
   ],
-  fault: [
-    ['path', { d: 'M7 1.7l4.6 1.7v3.4c0 2.9-1.9 4.8-4.6 5.6-2.7-.8-4.6-2.7-4.6-5.6V3.4z' }],
-    ['path', { d: 'M5.2 5.2l3.6 3.6M8.8 5.2L5.2 8.8' }],
-  ],
-  pmp: [
-    ['rect', { x: 3.1, y: 6.2, width: 7.8, height: 5.8 }],
-    ['path', { d: 'M4.8 6.2V4.4a2.2 2.2 0 0 1 4.4 0v1.8M7 8.4v1.7' }],
-  ],
   superopt: [
     ['path', { d: 'M8 1.6L3.2 7.8h3.6L6 12.4l4.8-6.2H7.2z' }],
   ],

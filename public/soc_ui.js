@@ -1447,7 +1447,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     if (vizKit && list.length) {
       const mTiles = list.map((m, idx) => ({
         code: `M${idx + 1}`,
-        icon: m.killed_by_lean ? 'mutant' : 'fault',
+        icon: 'mutant',
         label: String(m.id || '').replace(/^M\d+_?/i, '').slice(0, 14) || m.id,
         tone: m.killed_by_lean ? 'pure' : 'ax',
         title: `${m.id} · ${mutantResult(m)} (${shownMs(m.elapsed_s)})`,

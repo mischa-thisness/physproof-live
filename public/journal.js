@@ -2172,7 +2172,7 @@ export async function mountJournalView(rootEl, opts = {}) {
       const statusMeta = {
         active: ['IN FLIGHT', 'c-live', 'expedition'],
         next: ['READY · NEXT', 'c-pure', 'frontier'],
-        gated: ['GATED', 'c-sorry', 'pmp'],
+        gated: ['GATED', 'c-sorry', 'lab-crypto'],
         planned: ['PLANNED', 'pill-muted', 'clock'],
         council: ['COUNCIL REVISIT', 'c-pillar', 'council'],
       };
