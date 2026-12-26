@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - **Entries Instead of Lines (`public/live_stories.js`, `public/live_panel.css`):** the live feed shows one short entry for each thing that happened, with a tag, a plain title and a sentence or two. "More" stands at the end of the text. An entry comes from a dispatch, from the records of the builds, or from the lines of a room: checks of assumptions, files that fail or work again, and what the agents did.
 - **Filters:** ALL, PHYSICS, AHA, DISPATCH, ACTIONS, BUILDS and AGENTS. RAW shows every stored line exactly as it was sent. The search looks through the entries, and through all stored lines under RAW.
-- **News So Far in Plain Words (`public/data/live-stories.json`):** 82 entries, one for every milestone and some for things that no milestone covers. A test asks for an entry for each milestone.
+- **News So Far in Plain Words (`public/data/live-stories.json`):** 83 entries, one for every milestone and some for things that no milestone covers. A test asks for an entry for each milestone.
 - **Pictures of the Physics (`public/data/live-pictures.json`, `scripts/build_live_pictures.mjs`):** when a large build has checked a landmark file again, the feed shows the everyday picture from its page. `npm run sync:copy` writes the file from the reviewed pages.
 - **Things Worth Doing:** entries that say what was counted, such as two machines that compiled the same files, or a build that goes on after an error.
 - **One Line for the Last 24 Hours:** files compiled in each quarter of an hour.
@@ -22,6 +22,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 - **SIGNAL and CLEAN, the four category chips and the switch for build cards:** the filters replace them. No stored event was changed or deleted.
+
+## [0.19.65] - 2026-12-26
+
+### Added
+- **A Processor With a Proof (`#lab/core`: `public/lab_core.js`, `public/lab_core.css`, `public/core64.js`, `public/core64_programs.js`, `public/rv64_asm.js`, `public/core64.wasm`, `public/core64.json`):** a visitor types a RISC-V program, and the RV64I circuit of `physproof-system` runs it. A drawing shows what happens in each clock cycle, and all wires can be read. `core64_correct` proves in Lean that the circuit does what the RISC-V model does for every program. `core64.wasm` is compiled from the printed Verilog with `silicon/scripts/core_wasm.py`; those tools are not verified, and `core64.json` records on how many programs the result was compared with the Lean model. The page runs `riscv.wasm` next to the circuit and compares both after every instruction. "Flip a bit" changes a register of the circuit only, to show that the comparison notices it. Nothing of this loads before the tab is opened.
+
+### Fixed
+- **RISC-V Emulator (`crates/physproof-riscv/src/lib.rs`, `public/riscv.wasm`):** it ran some words that are not RISC-V instructions, which the Lean model refuses: `jalr` and `fence` with a wrong `funct3`, and shifts by a constant with a wrong bit above the distance. A jump to an address that is not a multiple of 4 now stops at the jump, before the link register is written, and `ebreak` saves 0 in `mtval` as the model does. The comparison with the circuit found this.
 
 ## [0.19.64] - 2026-12-26
 
