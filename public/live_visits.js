@@ -407,6 +407,7 @@ export function createVisitSource({ isVisible, onChange }) {
   let total = 0;
   let firstTs = 0;
   let asking = null;
+  let isWanted = false; // asked for once more while the first answer was on its way
   let newer = null;
   let timer = 0;
   let askedAt = 0;
@@ -445,8 +446,13 @@ export function createVisitSource({ isVisible, onChange }) {
     if (before < 0) return Promise.resolve();
     asking ||= (async () => {
       const had = since();
+      isWanted = false;
       do {
-        const page = await ask(before ? `&before_seq=${before}` : '');
+        let page = await ask(before ? `&before_seq=${before}` : '');
+        while (!page && isWanted) {
+          isWanted = false;
+          page = await ask('');
+        }
         if (!page) break;
         before = page.has_more_before && page.events.length ? page.next_before_seq : -1;
       } while (before > 0 && (isAll || since() === had || since() > dayStart(events.at(-1)[1])));
@@ -538,8 +544,9 @@ export function createVisitSource({ isVisible, onChange }) {
     drawTop,
     isWaiting: () => Boolean(asking) || before > 0,
     start() {
-      if (!events.length) older();
-      else follow();
+      if (events.length) return follow();
+      isWanted = Boolean(asking);
+      older();
     },
     more: () => void older(),
     all: () => older(true),
