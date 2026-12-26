@@ -2608,6 +2608,17 @@ def main() -> int:
         sibling_notes.append(note)
     for note in filter(None, sibling_notes):
         print(f"NOTE {note}")
+    # GitHub's check has no PhysProof beside it and reads the copy in public/data. Without this comparison a stale copy passes
+    # here and fails there.
+    if mirror_path.is_file() and lock_path.is_file() and lock_path.resolve() != mirror_path.resolve() and not args.single:
+        ours, theirs = (json.loads(p.read_text(encoding="utf-8")).get("entries") for p in (mirror_path, lock_path))
+        if ours != theirs:
+            print(
+                f"FAILED: public/data/citation-lock.json ({len(ours or [])} entries) differs from {lock_path} ({len(theirs or [])} entries). "
+                f"GitHub's check reads the copy. Copy the file over it, then run `npm run sync:copy`.",
+                file=sys.stderr,
+            )
+            return 1
     lean_os_cand = (REPO_ROOT.parent / "lean-os").resolve()
     soc_cand = (REPO_ROOT.parent / "physproof-soc").resolve()
     single_paths = [Path(p).resolve() for p in args.single] if args.single else None

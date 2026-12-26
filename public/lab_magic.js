@@ -801,12 +801,16 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
     for (const cert of manifestState.data.certificates) {
       const btn = el('button', `mg-cert-card${cert.id === selectedCertId ? ' active' : ''}`);
       btn.type = 'button';
+      const provedHere = cert.kind === 'strong_duality_exact_rom'
+        ? 'Proved here: this exact value'
+        : `Proved here: RoM >= ${fig(cert.spec_summary?.rom_lower_bound, fixed(4))}, not the exact value`;
       const detailLine = cert.kind === 'strong_duality_exact_rom'
         ? `CIC_0 full ${plain(cert.full_dim)} dim: ${plain(cert.full_vertex_count)}v dual + ${plain(cert.primal_support_vertices)}v primal · ${plain(cert.axioms?.length)} axioms`
         : `CIC_0 proj: ${plain(cert.projected_vertex_count)} verts · ${plain(cert.kernel_decls)} decls · ${plain(cert.axioms?.length)} axioms`;
       btn.append(
         el('div', 'mg-cert-card-h', `${cert.state_symbol ?? MISSING} · ${plain(cert.n_qubits)}q (${plain(cert.full_vertex_count)} verts)`),
         el('div', 'mg-cert-card-m', `RoM = ${cert.full_rom_exact_label ?? MISSING} (${fig(cert.full_rom_exact_value, fixed(4))})`),
+        el('div', 'mg-cert-card-m', provedHere),
         el('div', 'mg-cert-card-m', detailLine)
       );
       btn.addEventListener('click', () => {
@@ -854,6 +858,11 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
       lines.push(`CERTIFICATE : ${cert.id} (${cert.decl})`);
       lines.push(`POLYTOPE    : ${plain(cert.n_qubits)}-qubit stabilizer hull (${plain(cert.full_vertex_count)} exact vertices -> ${plain(cert.projected_vertex_count)} support-projected vertices)`);
       lines.push(`EXACT RoM   : ${cert.full_rom_exact_label ?? MISSING} (${fig(cert.full_rom_exact_value, fixed(4))})`);
+      lines.push(
+        cert.kind === 'strong_duality_exact_rom'
+          ? 'PROVED HERE : this exact value'
+          : `PROVED HERE : RoM >= ${fig(cert.spec_summary?.rom_lower_bound, fixed(4))} for the projected state; this certificate does not prove the exact value`
+      );
 
       if (breakFarkasTamper) {
         // Tamper mode: run real noetheron.wasm against the corrupted .bdag fixture AND verify guard rejects |0>

@@ -127,10 +127,12 @@ function hydrateGlossaryTipOnHover(btn, id) {
   }, { once: true });
 }
 
+/** Adds the style sheets of the panel. The promise is kept once both are there. */
 function ensureLiveIntelCss() {
-  if (typeof document === 'undefined' || document.getElementById('live-intel-css-link')) return;
-  for (const name of ['intel', 'panel']) {
+  if (typeof document === 'undefined' || document.getElementById('live-intel-css-link')) return Promise.resolve();
+  return Promise.all(['intel', 'panel'].map((name) => new Promise((loaded) => {
     const link = document.createElement('link');
+    link.onload = loaded;
     link.id = `live-${name}-css-link`;
     link.rel = 'stylesheet';
     link.href = liveAssetUrl(`/live_${name}.css`);
@@ -140,7 +142,7 @@ function ensureLiveIntelCss() {
       setTimeout(() => (link.href += `${link.href.includes('?') ? '&' : '?'}again=1`), 2000);
     };
     document.head.appendChild(link);
-  }
+  })));
 }
 
 // Geometric 14x14 monochrome stroke glyphs for TOOL live-feed chips (strict-CSP DOM-built SVG)
@@ -3891,7 +3893,22 @@ export function createLiveUi(ctx) {
   } = ctx;
 
   const livePaneEl = ctx.livePaneEl;
-  ensureLiveIntelCss();
+  // The header shows with its style, and the parts under it once the first message says which machines are at work.
+  // Without the wait, everything on the panel jumps down when they come. After 700 ms it shows what it has.
+  let hasFirstMessage = false;
+  let hasCss = false;
+  const showParts = () => {
+    if (hasCss) livePaneEl.dataset.wait = hasFirstMessage ? '' : 'rows';
+  };
+  const firstMessageDone = () => {
+    hasFirstMessage = true;
+    showParts();
+  };
+  ensureLiveIntelCss().then(() => {
+    hasCss = true;
+    showParts();
+  });
+  setTimeout(firstMessageDone, 700);
   const liveFeedEl = el('live-feed');
   const liveFeedLeanOsEl = el('live-feed-lean-os');
   const liveFeedSocEl = el('live-feed-soc');
@@ -6984,6 +7001,8 @@ export function createLiveUi(ctx) {
     },
     onBuildDelta: (delta) => applyBuildDelta(delta, false),
     onEvents: (events, kind) => {
+      // Two frames: the machines are drawn in the next one.
+      if (kind === 'hello' && !hasFirstMessage) requestAnimationFrame(() => requestAnimationFrame(firstMessageDone));
       let touchedIndex = false;
       let needsSort = false;
       let maxSeq = recentMainTraceEvents.length ? (recentMainTraceEvents[recentMainTraceEvents.length - 1].seq || 0) : 0;
@@ -7372,6 +7391,9 @@ export function createLiveUi(ctx) {
           if (newlyOpenedCol.offsetLeft >= visR - 120) {
             liveStreamsEl.scrollTo({ left: Math.max(0, newlyOpenedCol.offsetLeft), behavior: reducedMotion ? 'auto' : 'smooth' });
           }
+        } else if (newlyOpenedCol && liveStreamsEl && liveStreamsEl.scrollHeight > liveStreamsEl.clientHeight + 4) {
+          // On a phone the rooms stand under each other, and a new one can be out of sight.
+          newlyOpenedCol.scrollIntoView({ block: 'nearest', behavior: reducedMotion ? 'auto' : 'smooth' });
         }
         syncStreamsPanChrome();
       });

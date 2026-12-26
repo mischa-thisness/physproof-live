@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.QuantumInfo.TeleportationTest",
   "fingerprints": {
-    "decl_sig_sha256": "cf5bec1114e8430ad49b3cbde1ca79b2467536fa1287b78573c698300d7dfa22",
+    "decl_sig_sha256": "f976bcf52d83240d8404b62f1a5a7cb1930143edb62f05046d8a4150b166c62d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "71da136d92e6b73b5432381dce6e5982ddd9a44695206ee0c3916d10c772f77d"
   },

@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Validation.CondensedMatter.CondensedMatterBenchmarksTest",
   "fingerprints": {
-    "decl_sig_sha256": "374c404da4ff0ba226df92888311acf350fdc0a080086ef26b50b7d3881637de",
+    "decl_sig_sha256": "20376f73711812d99b10d77d8ba581b246cc6100bcfd571d32255914d7c4453a",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "f17ba3dea645869a8cf200f043d89204eb419438499bc191e1b1de51cc9a5cd5"
+    "empirical_links_sha256": "99e2a828cb3ed5cbd5b68a9708460b7e02db90042728407c13eacf16c4a72dd1"
   },
   "coverage_tier": "kernel_only",
   "provenance": {
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Josephson, von Klitzing, BCS — Four condensed-matter.",
-    "formal_envelope": "Checks 58 kernel declarations in CondensedMatterBenchmarksTest.",
+    "formal_envelope": "Checks 51 kernel declarations in CondensedMatterBenchmarksTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, simp)."
   },
   "epistemic_audit": {

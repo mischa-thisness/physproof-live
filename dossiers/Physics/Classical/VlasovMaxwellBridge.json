@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "The solar wind is so thin that its particles hardly ever collide; they feel only the fields they make together. The question for this Vlasov-Maxwell plasma, open since 1986, is whether smooth beginnings stay smooth for ever or the fields can run away.",
+    "physical_picture": "The solar wind is so thin that its particles hardly ever collide; they feel only the fields they make together. The question for this Vlasov-Maxwell plasma, open since the 1980s, is whether smooth beginnings stay smooth for ever or the fields can run away.",
     "paper_vs_kernel_trap": "`Admissible` asks for smooth, nonnegative particle data with compact support, smooth bounded fields of finite energy, and the two constraint equations at the start. There is no smallness condition, so the claim is the full large-data problem for one species. Data with particles of arbitrarily high momentum are not covered.",
     "key_equation_ascii": "dt f + v(p) . dx f + (E + v(p) x B) . dp f = 0 & Maxwell(E, B; f)  ==>  exists! global smooth (f, E, B), t >= 0",
     "glossary_anchors": [

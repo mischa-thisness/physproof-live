@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.RootGates",
   "fingerprints": {
-    "decl_sig_sha256": "3246878c8db20eb101ac89d0ef26d8726372da7f940053d4a225742650277289",
+    "decl_sig_sha256": "5cbb402e1cbe675d1b75afbd9661c3fedc0c347ba9642356c2e2ca75aa18f9d0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

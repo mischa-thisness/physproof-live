@@ -194,7 +194,8 @@ test('Wave 1 #lab v2 Pure Logic, Anti-Theater Badges, Bridge Evaluators (B1-B4) 
   const gt10 = filterOmnibusRows(omn.predictions, { paddingBand: 'gt10' });
   assert.equal(gt10.length, omn.counts.padded_gt_10x, 'gt10 filter must match padded_gt_10x count exactly');
   const condOnly = filterOmnibusRows(omn.predictions, { priorRegime: 'ConditionalBranch' });
-  assert.ok(condOnly.length >= 9, `Expected >=9 ConditionalBranch predictions, got ${condOnly.length}`);
+  // Eight since the repeated entry for the energy of GW150914 left the registry.
+  assert.equal(condOnly.length, 8, 'ConditionalBranch predictions');
   const strictOnly = filterOmnibusRows(omn.predictions, { containmentMode: 'strict_subset' });
   assert.equal(strictOnly.length, omn.predictions.length);
 

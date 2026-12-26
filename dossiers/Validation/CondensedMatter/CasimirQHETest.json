@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Validation.CondensedMatter.CasimirQHETest",
   "fingerprints": {
-    "decl_sig_sha256": "55221b7b1b0514eba00ac9298315dc7a2466aa131245610ba462e320897272ad",
+    "decl_sig_sha256": "9fffb1072bf61cfc2fb9b8cd35f0880c26b4ad5788b026b615153a2a50340314",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "dcba78139dbb1e8df7f67ac2d98876f14f52d59bb6e6434d83702b4d1c3ef829"
+    "empirical_links_sha256": "c8ef8993d62fd402d11e39370e779e9c4a44afbf064bf92642bcbdc609c5d44c"
   },
   "coverage_tier": "kernel_only",
   "provenance": {
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Casimir force and QHE resistance quantization; CODATA-2018.",
-    "formal_envelope": "Checks 47 kernel declarations in CasimirQHETest.",
+    "formal_envelope": "Checks 36 kernel declarations in CasimirQHETest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, ring)."
   },
   "epistemic_audit": {

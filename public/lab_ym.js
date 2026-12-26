@@ -730,11 +730,11 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
 
   const gribMetrics = el('div', 'ym-metrics');
   const mGribF1 = mkMetric(gribMetrics, 'COPY 1 F[U^(1)] / max |div A|');
-  const mGribF2 = mkMetric(gribMetrics, 'COPY 2 F[U^(2)] / |dF|');
+  const mGribF2 = mkMetric(gribMetrics, 'SECOND START F[U^(2)] / |dF|');
   const mGribLam = mkMetric(gribMetrics, 'lambda_1(t) AT CURSOR');
   const mGribTstar = mkMetric(gribMetrics, 'HORIZON CROSSING t*');
   const mGribOrbit = mkMetric(gribMetrics, 'GAUGE ORBIT / HESSIAN FD ERR');
-  const mGribCompact = mkMetric(gribMetrics, '2^3 CIC_0 WITNESS RAYLEIGH');
+  const mGribCompact = mkMetric(gribMetrics, '2^3 CIC_0 WITNESS RAYLEIGH (ITS OWN LINKS)');
 
   gribSide.append(gribStatus, slWrap, gribMetrics);
   gribStage.append(gribSvgWrap, gribSide);
@@ -790,8 +790,11 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
         : inside
           ? 'INSIDE FIRST GRIBOV REGION OMEGA (M_FP > 0)'
           : 'OUTSIDE GRIBOV HORIZON dOMEGA (NEGATIVE MODE lambda_1 < 0)';
+    const found = slice.genuine_distinct_gribov_copies
+      ? 'finds distinct gauge-equivalent copies, all with'
+      : 'reached the same gauge copy from every start here, so this slice shows no second copy. That copy has';
     gribStatusP.textContent =
-      'Multi-start overrelaxed 3D Coulomb gauge fixing finds distinct gauge-equivalent copies satisfying max ||div A|| < 1e-12 inside Omega, while geodesic continuation crosses the Faddeev-Popov horizon dOmega at t* where lambda_1(t*) = 0.';
+      `Multi-start overrelaxed 3D Coulomb gauge fixing ${found} max ||div A|| < 1e-12 inside Omega. Geodesic continuation crosses the Faddeev-Popov horizon dOmega at t* where lambda_1(t*) = 0. The browser proof of two copies uses its own built-in 2^3 links, not these simulated ones.`;
 
     const c1 = slice.copy1 || {};
     const c2 = slice.copy2 || {};
@@ -957,14 +960,16 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
         const t0 = performance.now();
         const rc = ex.noetheron_verify_bdag(bytes.length, 0);
         const dt = performance.now() - t0;
-        const kernelRejected = !(kRes.ok && kRes.report?.proves_target === true);
+        // A kernel that did not load has rejected nothing.
+        const kernelRan = Boolean(kRes.report) || kRes.trapped === true;
+        const kernelRejected = kernelRan && kRes.report?.proves_target !== true;
         const noethRejected = rc !== 0;
         const bothRejected = kernelRejected && noethRejected;
         const mutantMeta = (manifestState.data?.tamper_mutants || []).find((m) => m.key === cert.key);
         lines.push('');
         lines.push(`[2x2 TAMPER ARENA ACTIVE] ${mutantMeta?.description || `Corrupted ${cert.key} proof term + ${bdagPath}`}`);
         lines.push(
-          `[1] nanoda_lib 0.4.33 (kernel.wasm)  : ${kernelRejected ? `REJECTED FAIL-CLOSED (proves_target=false · ${kRes.report?.objection || kRes.error || 'typecheck rejected'})` : 'UNEXPECTED ACCEPT'}`
+          `[1] nanoda_lib 0.4.33 (kernel.wasm)  : ${kernelRejected ? `REJECTED FAIL-CLOSED (proves_target=false · ${kRes.report?.objection || kRes.error || 'typecheck rejected'})` : kernelRan ? 'UNEXPECTED ACCEPT' : `DID NOT RUN (${kRes.error || 'no report from the kernel'})`}`
         );
         lines.push(
           `[2] noetheron-core-bdag (wasm32)     : ${noethRejected ? `REJECTED FAIL-CLOSED (rc=${rc}, ${dt.toFixed(2)} ms, ${bytes.length} B)` : `UNEXPECTED ACCEPT (rc=${rc})`}`
@@ -972,7 +977,7 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
         verifyConsole.textContent = lines.join('\n');
         verifyConsole.className = 'ym-console is-fail';
         verifyStatusBadge.className = 'ym-badge is-fail';
-        verifyStatusBadge.textContent = bothRejected ? `2x2 MUTANT REJECTED (kernel + rc=${rc})` : 'MUTANT ERROR';
+        verifyStatusBadge.textContent = bothRejected ? `2x2 MUTANT REJECTED (kernel + rc=${rc})` : kernelRan ? 'MUTANT ERROR' : 'KERNEL DID NOT RUN';
       } else {
         const [kRes, inst, bdagBuf] = await Promise.all([
           verifyProofInSharedWorker({

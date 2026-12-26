@@ -119,7 +119,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Start from a positive-definite function.",
-  "history": "Gelfand conjectured the theorem in 1955. Minlos published a proof in 1958, with a full account in 1959.",
+  "history": "Gelfand posed the problem and was the first to conjecture the theorem. Minlos published a proof in 1958, with a full account in 1959.",
   "further_reading": [
     {
       "citation": "Bochner 1933, Monotone Funktionen, Stieltjessche Integrale und harmonische Analyse",

@@ -8,7 +8,7 @@ const SMT_RULE_NAMES = ['NONE', 'ARENA_BOUNDS', 'FB_MMIO_WRAP', 'CAP_MMIO_FIREWA
 const TRACE_STATE_NAMES = ['RESET', 'INIT', 'IOMMU_LOCK', 'ARMED', 'IO_ACTIVE', 'IRQ_ACK', 'FAULT'];
 
 const SMT_PRESETS = [
-  { id: 'safe', label: 'PROVE SAFE PCBM (0x1F)', mask: 0x1f, arena: 262144, pkt: 1500, fb: 1024, wcet: 4096, cls: 'btn btn-xs btn-verify' },
+  { id: 'safe', label: 'CHECK SAFE LIMITS (0x1F)', mask: 0x1f, arena: 262144, pkt: 1500, fb: 1024, wcet: 4096, cls: 'btn btn-xs btn-verify' },
   { id: 'm1', label: 'MUTANT 1 · DROP CLAMP', mask: 0x1e, arena: 262144, pkt: 1500, fb: 1024, wcet: 4096, cls: 'btn btn-xs' },
   { id: 'm2', label: 'MUTANT 2 · ROGUE MMIO', mask: 0x1d, arena: 262144, pkt: 1500, fb: 1024, wcet: 4096, cls: 'btn btn-xs' },
   { id: 'm3', label: 'MUTANT 3 · DMA ALIAS', mask: 0x1b, arena: 262144, pkt: 1500, fb: 1024, wcet: 4096, cls: 'btn btn-xs' },
@@ -17,10 +17,10 @@ const SMT_PRESETS = [
 ];
 
 const TRACE_PRESETS = [
-  { id: 'apple_ok', label: 'APPLE SILICON DART (CLEAN)', profile: 0, fault: 0, cls: 'btn btn-xs btn-verify' },
+  { id: 'apple_ok', label: 'APPLE DART ADDRESSES (CLEAN)', profile: 0, fault: 0, cls: 'btn btn-xs btn-verify' },
   { id: 'cx7_bar', label: 'CONNECTX-7 (MISSING BARRIER)', profile: 1, fault: 1, cls: 'btn btn-xs' },
   { id: 'nvme_dma', label: 'PCIE GEN5 NVME (DMA ALIAS)', profile: 2, fault: 2, cls: 'btn btn-xs' },
-  { id: 'qcom_ok', label: 'SNAPDRAGON SMMUv3 (CLEAN)', profile: 3, fault: 0, cls: 'btn btn-xs btn-verify' },
+  { id: 'qcom_ok', label: 'SNAPDRAGON SMMUv3 ADDRESSES (CLEAN)', profile: 3, fault: 0, cls: 'btn btn-xs btn-verify' },
 ];
 
 const METAL_CRATE_ROWS = [
@@ -272,7 +272,8 @@ export async function mountSocMetalPanel(hostEl, { onOpenSource, onVerifyProof }
         smtOut.textContent =
           `[UNSAT PROVED · ${dt} ms] ${preset.label}\n` +
           `  properties=${r.propertiesChecked}/5 · vars=${r.numVars} · clauses=${r.numClauses} · decisions=${r.decisions} · conflicts=${r.conflicts}\n` +
-          `  LRAT steps=${r.lratSteps} · stage0-lrat-check independent verdict=${r.lratVerified === 1 ? 'VERIFIED (empty clause □)' : 'FAILED'}`;
+          `  LRAT steps=${r.lratSteps} · stage0-lrat-check independent verdict=${r.lratVerified === 1 ? 'VERIFIED (empty clause □)' : 'FAILED'}\n` +
+          '  scope: built-in example limits; no .pcbm file is read, and four of the five properties take their limit as an assumption';
       } else {
         smtOut.className = 'soc-metal-out is-cex';
         const ruleName = SMT_RULE_NAMES[r.violatedRule] || `RULE_${r.violatedRule}`;
@@ -299,7 +300,7 @@ export async function mountSocMetalPanel(hostEl, { onOpenSource, onVerifyProof }
   const traceBox = el('section', 'soc-metal-lab');
   const traceHdr = el('div', 'soc-metal-card-top');
   traceHdr.append(
-    el('span', 'soc-metal-card-name', 'IN-BROWSER METAL-TRACE.WASM (TRACE2FSM .VMT -> .HCD VERIFIER)'),
+    el('span', 'soc-metal-card-name', 'IN-BROWSER METAL-TRACE.WASM (TRACE2FSM RULES ON A SCRIPTED TRACE)'),
     el('span', 'badge c-live', '5.5 KB RAW · 2.1 KB BR-11')
   );
   const traceBtns = el('div', 'soc-metal-btn-row');
@@ -317,13 +318,14 @@ export async function mountSocMetalPanel(hostEl, { onOpenSource, onVerifyProof }
       if (ok === 1) {
         traceOut.className = 'soc-metal-out is-ok';
         traceOut.textContent =
-          `[.HCD CONTRACT VALID · ${dt} ms] ${preset.label}\n` +
+          `[SCRIPTED TRACE ACCEPTED · ${dt} ms] ${preset.label}\n` +
           `  events=${st.eventCount} · registers_classified=${st.regCount} · fsm_transitions=${st.transitionCount} · final_state=${stateName}\n` +
-          `  barrier_violations=${st.barrierViolations} · iommu_violations=${st.iommuViolations} · poll_loops_bounded=${st.pollLoopsBounded}`;
+          `  barrier_violations=${st.barrierViolations} · iommu_violations=${st.iommuViolations} · poll_loops_bounded=${st.pollLoopsBounded}\n` +
+          '  scope: the same scripted events for every chip, only the addresses differ; no trace from real hardware';
       } else {
         traceOut.className = 'soc-metal-out is-cex';
         traceOut.textContent =
-          `[HARDWARE FAULT TRAPPED · ${dt} ms] ${preset.label}\n` +
+          `[PLANTED FAULT CAUGHT · ${dt} ms] ${preset.label}\n` +
           `  events=${st.eventCount} · final_state=${stateName} · hcd_valid=${st.hcdValid}\n` +
           `  barrier_violations=${st.barrierViolations} · iommu_violations=${st.iommuViolations} (rejected fail-closed before Stage-0 admission)`;
       }

@@ -62,6 +62,8 @@ THEORY_VALUES: dict[str, str] = {
     "PhysProof.immirzi_dreyer_2003": "fixed by a calculation, since replaced",
     "PhysProof.awareness_A2_temperature": "an assumed room temperature, from this project's own paper",
     "PhysProof.szilard_theoretical_ceiling": "ln 2, from theory",
+    "PhysProof.hogan_holographic_noise_prediction": "a predicted noise level",
+    "PhysProof.HistoricalWP20.muon_amu_sm": "a prediction of the Standard Model",
     "PhysProof.buzek_hillery_universal_1to2_ceiling": "5/6, from theory",
     "PhysProof.sdc_linear_optics_classical_bound": "log2(3), from theory",
     "PhysProof.kerr_shadow_radius_coefficient": "sqrt(27), from theory",
@@ -137,7 +139,7 @@ MISQUOTED_VALUES: dict[str, str] = {
 
 # Ratios of a measured value to its prediction, used as another way to write 1.
 RATIOS_USED_AS_ONE: dict[str, str] = {
-    "PhysProof.aharonov_bohm_phase_ratio": "a measured-over-predicted ratio of 1 +- 0.03, used as another way to write 1",
+    "PhysProof.aharonov_bohm_flux_period_ratio": "a measured flux period of 0.99 +- 0.07 in units of h/e, used as another way to write 1",
 }
 
 # Checks that use a real measurement but do not test the theorem with it.
@@ -180,12 +182,14 @@ NOT_COMPARED: dict[str, str] = {
         "the theorem and the cloning measurement are joined only by 'and'",
     "PhysProof.Physics.Quantum.BekensteinBound":
         "a measured mass is put into the formula, and nothing is measured on the other side",
+    "PhysProof.Foundations.InformationThermodynamics.CanonicalFeedback":
+        "the tests left use only its definition of thermal equilibrium, for the limit on erasing a bit",
     "PhysProof.Physics.Quantum.HongOuMandel":
-        "the 1987 visibility is put back into its own formula",
+        "the measured visibility is put back into its own formula",
     "PhysProof.Physics.Quantum.IdentityChannelCapacity":
         "a capacity of 1 is compared with the key rate of a satellite link",
     "PhysProof.Physics.CondensedMatter.BCSGapRatio":
-        "the values compared are the theoretical constant or cite the 1957 theory paper",
+        "held at the lower grade: the derived ratio lies inside the measured intervals for tin and aluminium, but this page has not been reviewed since those values were corrected",
     "PhysProof.Physics.CondensedMatter.PartitionNoise":
         "a chosen charge is put into a formula that gives the same charge back",
     "PhysProof.Physics.CondensedMatter.ThermalPartitionNoise":

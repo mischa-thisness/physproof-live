@@ -31,7 +31,7 @@
     "lineage": {
       "origin": {
         "bib_key": "Ville1939",
-        "ref": "Ch. 4",
+        "ref": "Ch. 4 (tests) and Ch. 5, p. 100 (bound)",
         "role": "Introduces betting tests and their stopping bound."
       },
       "direct_formalized_source": {

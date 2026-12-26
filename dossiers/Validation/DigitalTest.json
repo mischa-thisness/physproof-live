@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Validation.DigitalTest",
   "fingerprints": {
-    "decl_sig_sha256": "5b79f1c4c777303a04e462ce26f9245be68795955bb3669b1b748762be1cef86",
+    "decl_sig_sha256": "3a934b51f7072a1c60ab0610f9c2ddd79cf97070213d801724bb2ce3ae4d1e48",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "21435b0db585f1bccc29c3400de4a76202f9596c2e13837a6b82e8f34dec95a8"
+    "empirical_links_sha256": "c73e258ef82175d4dfca945b3913d32308add05e45c7a87c5e263002fb7ab291"
   },
   "coverage_tier": "kernel_only",
   "provenance": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
-      "PhysProof.hogan_prediction_not_consistent_with_null_band"
+      "PhysProof.hogan_noise_level_falsified"
     ],
     "audit_notes": "Deterministic kernel_only harness audit (42 decls, grade=none)."
   },

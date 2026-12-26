@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Validation.CondensedMatter.FQHEFractionalChargeTest",
   "fingerprints": {
-    "decl_sig_sha256": "a5222fca8f19b851f086bec610f0b8146e03ce2693a296ecbe2f4282e6be7a69",
+    "decl_sig_sha256": "4a9693b231c2d81463017f3b4f903098824fbb00813d711f70683b6b5ef56f9b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "bec6fd6979dede2e3c5b5f19fef0f0becaf30adf8eb276fa9212a07eecb067e0"
+    "empirical_links_sha256": "fc8e0b0f6b7b393b7ab57c37646985a24730906acfd787371ee8a04e012b5bf5"
   },
   "coverage_tier": "kernel_only",
   "provenance": {
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Quasiparticle Fractional Charge — Three.",
-    "formal_envelope": "Checks 49 kernel declarations in FQHEFractionalChargeTest.",
+    "formal_envelope": "Checks 38 kernel declarations in FQHEFractionalChargeTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, rw)."
   },
   "epistemic_audit": {
@@ -96,7 +96,7 @@
     "os_rom": null,
     "featured_decls": [
       {
-        "decl": "depicciotto_1997_fqhe_quasiparticle_charge_third",
+        "decl": "goldman_su_1995_fqhe_quasiparticle_charge_third",
         "role": "primary"
       }
     ]

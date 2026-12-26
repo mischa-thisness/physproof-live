@@ -1471,7 +1471,9 @@ function toggleLive(forceState, forceMode = null) {
   syncResponsiveIndexPreset(false);
   if (next && wasmInstance) { syncFilterUi(); runSearch(true); }
   if (next) {
+    if (!liveUi) livePaneEl.classList.toggle('is-parallel', forceMode === 'parallel');
     ensureLiveUiLoaded().then((ui) => {
+      if (!ui) livePaneEl.dataset.wait = '';
       if (!ui || livePaneEl.hidden) return;
       if (forceMode) ui.setLiveMode(forceMode);
       else ui.syncLiveConnections();

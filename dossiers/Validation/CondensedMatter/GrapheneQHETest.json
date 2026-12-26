@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "e1fc89be6cbfb970e799afd2b18bf60ae161369f85148d4cacbf87c4991610e4",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "4edc0b4d4e211148b9e198e352da08612fba218783b2e376c66fc46e93934450"
+    "empirical_links_sha256": "c7ce7dd49f9d1287c4dc8f4afcac7a822a385eab235c5e583e84a4d46e021a2a"
   },
   "coverage_tier": "kernel_only",
   "provenance": {
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Checks monolayer graphene's quantum Hall sequence σ_xy = 4(N + 1/2)·e²/h.",
-    "formal_envelope": "Checks 65 kernel declarations in GrapheneQHETest.",
+    "formal_envelope": "Checks 57 kernel declarations in GrapheneQHETest.",
     "proof_engine": "Verified via Lean 4 kernel (have, norm_num)."
   },
   "epistemic_audit": {
