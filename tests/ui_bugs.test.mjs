@@ -227,6 +227,11 @@ test('stats strip in Chrome: every label and number is fully visible at any wind
       if (lost > 0.6) out.push(c.id + ' ' + sel + ' loses ' + Math.round(lost) + 'px of "' + box.textContent.trim() + '"');
     }
     const viz = c.querySelector('.hud-viz');
+    if (viz.id === 'hud-viz-mods' && innerWidth >= 1680) {
+      const cap = viz.querySelector('.hud-viz-cap'), text = document.createRange();
+      text.selectNodeContents(cap);
+      if (cap.offsetParent && text.getClientRects().length > 1) out.push(c.id + ' caption takes ' + text.getClientRects().length + ' lines');
+    }
     if (viz.offsetParent && viz.offsetWidth < 48) out.push(c.id + ' chart is only ' + viz.offsetWidth + 'px wide');
     return out;
   }))()`;
@@ -1493,6 +1498,15 @@ test('Menus, module page and documents in Chrome: nothing to scroll in the area 
       await cdp.evalJs(`document.getElementById('md-close').click(); document.getElementById('footer-docs-btn').click()`);
       await until(`document.querySelector('.docs-card .docs-pop-title') && getComputedStyle(document.querySelector('.docs-pop')).position === 'fixed'`);
       const docsW = await cdp.evalJs(`document.querySelector('.docs-pop').offsetWidth`);
+      const ages = await cdp.evalJs(`(() => {
+        const now = new Date(), today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+        return [...document.querySelectorAll('.docs-card')].flatMap((c) => {
+          const age = c.querySelector('.docs-recency').textContent, days = (today - Date.parse(c.dataset.docDate)) / 864e5;
+          const said = age === 'Today' ? 0 : /^\\d+d ago$/.test(age) ? parseInt(age, 10) : null;
+          return (said === null ? days < 7 && age !== 'Living' : said !== Math.max(0, days)) ? [c.dataset.docDate + ' says ' + age] : [];
+        });
+      })()`);
+      assert.deepEqual(ages, [], 'the age of a document counts from today');
       await cdp.evalJs(`document.querySelector('.docs-card').click()`);
       await until(`document.querySelector('.lv-drawer:not([hidden])')`);
       assert.equal(await cdp.evalJs(`document.querySelector('.lv-drawer').offsetWidth`), docsW, 'the list of documents is as wide as an open document');
