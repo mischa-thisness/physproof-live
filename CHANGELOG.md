@@ -5,6 +5,16 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.76] - 2026-12-26
+
+### Added
+- **Control Registers and Exceptions on the Proved Processor (`public/core64.wasm`, `public/core64.js`, `public/lab_core.js`, `public/rv64_asm.js`, `public/core64_programs.js`, `tests/lab_core_csr.test.mjs`):** the circuit on `#lab/core` now has the control registers of the RISC-V model and jumps to the program's own handler at an exception. The proof covers this for every program. New examples: a handler that carries out an instruction which the circuit lacks, and six exceptions in a row. The page shows the control registers and compares them after every instruction too. The circuit still runs only in machine mode without memory protection, and neither it nor the model has interrupts. The page says so.
+- **The Emulator Against the Lean Model (`tests/riscv_model.test.mjs`, `tests/fixtures/riscv_model.txt.gz`):** `riscv.wasm` runs programs in all three modes, with memory protection and address translation, and the five images of the operating system. After each step it must have the state of the Lean model.
+
+### Fixed
+- **Control Registers of the RISC-V Emulator (`crates/physproof-riscv`, `public/riscv.wasm`):** it accepted values that the model does not allow, lacked the registers of supervisor mode, and differed in counters, `mret` and the edges of memory protection. The images of the operating system on `#os` run as before, except for bits of `mstatus`.
+- **Names of Unknown Instructions (`crates/physproof-riscv`):** some words that are no instruction were shown as a shift or an addition. They are now shown as `.word`.
+
 ## [0.19.75] - 2026-12-26
 
 ### Removed
