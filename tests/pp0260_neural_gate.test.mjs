@@ -169,7 +169,14 @@ test('PP-0260 manifests, cold-boot budget, and CSP/DOM hygiene', () => {
   const soc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'soc.json'), 'utf8'));
   const soc015 = (soc.silicon_scope_ledger || []).find((x) => x.id === 'SOC-015');
   assert.ok(soc015, 'soc.json must include SOC-015 ledger entry');
-  assert.equal(soc015.lean_theorem, 'PhysProofSoC.Q411MacTile.soc015_q411_mac_tile_headline_bundle');
+  // The corrected ledger names the theorem about the printed circuit. The old name is that of the
+  // theorem about integers; drop it here once the corrected soc.json is bundled.
+  assert.ok(
+    ['PhysProofSoC.Q411Ir.ir_q411_tile_exact', 'PhysProofSoC.Q411MacTile.soc015_q411_mac_tile_headline_bundle'].includes(
+      soc015.lean_theorem
+    ),
+    `unexpected SOC-015 theorem: ${soc015.lean_theorem}`
+  );
   const q411Chain = (soc.theorem_to_silicon_chain || []).find((x) => x.proof_key === 'soc_q411_mac_tile_cic0');
   assert.ok(q411Chain, 'soc.json theorem_to_silicon_chain must link SOC-015 to SimplexEnvelope0');
   assert.equal(q411Chain.physproof_module, 'PhysProof.Foundations.NeuralControl.SimplexEnvelope0');

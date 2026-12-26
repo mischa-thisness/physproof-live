@@ -61,6 +61,8 @@ export function storiesFromDispatches(events, { through = 0, entries = new Set()
     if (!(ev.seq > through)) continue;
     const dp = parseDispatchEvent(ev.text, ev.module);
     if (!dp || entries.has(dp.journal)) continue;
+    // Posts that the build scripts write by themselves say what the entries for builds and files say better.
+    if (!dp.title && /^(build_wave|checkpoint|focus_checkpoint|breakthrough)$/.test(dp.trigger)) continue;
     const field = (name) => (new RegExp(`\\|\\s*${name}=([^|]+)`).exec(ev.text)?.[1] || '').trim();
     const plain = field('plain');
     const tag = Object.hasOwn(FILTER_OF_TAG, field('tag')) ? field('tag') : 'DISPATCH';
@@ -458,11 +460,12 @@ function node(tag, cls = '', text = '') {
 }
 
 const PAGE = 60;
+const WAIT_MS = 10_000;
 const SVG = 'http://www.w3.org/2000/svg';
 
 /** The list of one room. */
 export function createStoryList(root, d) {
-  const { room, assetUrl, isVisible, lines, statusOf, notesOf, getSnapshot, loadRun, lookupModule, makeWhoNode, openModule, onCount, onSearchRaw, loadLines } = d;
+  const { room, assetUrl, isVisible, lines, statusOf, notesOf, getSnapshot, loadRun, lookupModule, makeWhoNode, openModule, onCount, onSearchRaw, loadLines, hasLines } = d;
   const strip = node('div', 'ls-day-strip');
   const list = node('div', 'ls-list');
   list.tabIndex = 0;
@@ -484,11 +487,15 @@ export function createStoryList(root, d) {
   let asking = false;
   let agentsAsking = false;
   let agentPages = 0;
+  let newsKnown = false; // whether the question for the latest news has an answer
+  let waitUntil = 0;
   let shown = [];
   let agentsBefore = 0; // where the next older page of agent lines ends, once the first is here
   let drawn = '';
   let drawnAt = 0;
 
+  /** Whether an empty list only means that an answer is still missing. A room that can't be reached stops waiting. */
+  const isWaiting = () => asking || (filter === 'AGENTS' && agentsAsking) || ((!newsKnown || !hasLines()) && performance.now() < waitUntil);
   const mark = (what, isMissing) => (isMissing ? failed.add(what) : failed.delete(what));
 
   async function loadRuns() {
@@ -640,7 +647,7 @@ export function createStoryList(root, d) {
     if (filter === 'AGENTS' && !agentsBefore) loadAgents();
     drawnAt = performance.now();
     // Leave the page alone while nothing changed, so that a click or a selection is never lost.
-    const now = JSON.stringify([filter, query, [...failed], agentsAsking && !shown.length, dayText(nowMs, nowMs), shown.length > limit, shown.slice(0, limit)]);
+    const now = JSON.stringify([filter, query, [...failed], !shown.length && isWaiting(), dayText(nowMs, nowMs), shown.length > limit, shown.slice(0, limit)]);
     if (now === drawn) return;
     drawn = now;
     // Keep the entry at the top of the view where it is when new ones arrive above it.
@@ -657,7 +664,7 @@ export function createStoryList(root, d) {
       if (d2 !== day) frag.append(node('div', 'ls-day', (day = d2)));
       frag.append(storyNode(s));
     }
-    if (!shown.length && !failed.size) frag.append(node('p', 'ls-empty', query ? 'No entry has these words.' : filter === 'AGENTS' && agentsAsking ? 'Loading …' : 'Nothing of this kind yet.'));
+    if (!shown.length && !failed.size) frag.append(node('p', 'ls-empty', isWaiting() ? 'Loading …' : query ? 'No entry has these words.' : 'Nothing of this kind yet.'));
     if (query) {
       const raw = node('button', 'ls-link', 'Search every stored line');
       raw.type = 'button';
@@ -691,6 +698,10 @@ export function createStoryList(root, d) {
 
   return {
     async start() {
+      if (!waitUntil) {
+        waitUntil = performance.now() + WAIT_MS;
+        setTimeout(update, WAIT_MS + 50);
+      }
       if (doc && !failed.size) return draw();
       if (!doc || failed.has('the news so far')) {
         const got = await loadFiles(assetUrl);
@@ -703,7 +714,12 @@ export function createStoryList(root, d) {
     },
     /** Whether the dispatches of the room could be loaded. */
     newsState(st) {
-      if (!st.loading && mark('the latest news', !st.loadedInitial)) draw();
+      if (st.loading) return;
+      const changed = mark('the latest news', !st.loadedInitial);
+      if (!newsKnown || changed) {
+        newsKnown = true;
+        draw();
+      }
     },
     update,
     addRuns(build) {
