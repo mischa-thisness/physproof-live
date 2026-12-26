@@ -73,7 +73,6 @@ export function wholeSweep() {
   return {
     ...doc,
     pools: { ...doc.pools, u3: { pool: 'U3', sku: 'T4', status: 'COMPLETE', lane: 'Instrument 4', cu_used: 0.34, vram_used_mb: 5120, vram_total_mb: 15360 } },
-    canaries: [...doc.canaries, { id: 'non-kraft', lane: 'MDL', name: 'non_kraft_weights', verdict: 'KILLED', detail: 'The weights add up to too much: sum(2^-d) = 517.5' }],
     frames: [...doc.frames, scan('Exact Poisson LLR', 379), scan('Profiled CUDA LEE', 78917)],
     ctrl: {
       status: 'KERNEL_VERIFIED',
@@ -91,14 +90,13 @@ export function wholeSweep() {
       phase: '29 of 31 models are trained',
       models_done: 29,
       models_total: 31,
-      kl_collapse_ratio: 14.5,
       uz_inv_boost: 2.75,
-      bdag_mdl_bits: 0.375,
+      nonkraft_sum: 517.5,
       null_trials_done: 475000,
       null_trials_target: 525000,
       pareto_points: [2, 4, 8].map((r, i) => ({ r_t: r, r_s: 16 * r, mdl_bits: 3.5 - i, nll_bits: 3.25 - i, kl_bits: 626, val_acc: 14.5, e_phys: 3, is_pareto_opt: i === 2 })),
       null_calibration: [['non_kraft', 0.305], ['plain_bdag', 0.0115], ['unit_chart', 0.0095]].map(([id, fpr]) => ({ id, label: id, fpr })),
-      savi_race: [1, 2, 3].map((t) => ({ t, unit_bdag: t / 8, plain_bdag: t / 16, var_ut: 0 })),
+      savi_race: [1, 2, 3].map((t) => ({ t, unit_bdag: t / 8, plain_bdag: t / 16 })),
     },
   };
 }

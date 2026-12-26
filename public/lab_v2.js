@@ -91,8 +91,8 @@ export function etierV2Meta(etier) {
 }
 
 /**
- * Honest campaign badge: a campaign's etier is its TARGET until a signed run receipt exists.
- * Achieved only when status is DONE/VERIFIED AND an attestation/run receipt is present.
+ * Honest campaign badge: a campaign's etier is its TARGET until a run receipt exists.
+ * Achieved only when status is DONE/VERIFIED AND an attestation/run receipt is present. A run receipt need not be signed.
  */
 export function campaignTierMeta(c = {}) {
   const tierVal = c.achieved_etier ?? c.target_etier ?? c.etier;
@@ -849,7 +849,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
     const hdr = tip(domEl('div', 'lv2-panel-hdr'), 'lab.v2.lens_campaigns');
     hdr.append(
       domEl('span', 'lv2-panel-title', 'LENS 1 · COLAB-GPU CAMPAIGNS (C1–C5 · SPLIT C3a/C3b)'),
-      domEl('span', 'lv2-panel-sub', 'Target 4-tuple (etier, causal_status, kernel_scope, off_kernel_scope) · achieved badge requires signed run receipt')
+      domEl('span', 'lv2-panel-sub', 'Target 4-tuple (etier, causal_status, kernel_scope, off_kernel_scope) · achieved badge requires a run receipt; the receipts are not signed')
     );
 
     // Lane-B budget & G0-SPDX 4-tier firewall bar

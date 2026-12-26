@@ -2863,7 +2863,9 @@ test('v0.13.13 Agent Telemetry Identification: runtime actor classifier, zero-la
     access_mode: 'edge-http',
   });
   assert.equal(rfcSigned.actor_class, 'agent');
-  assert.equal(rfcSigned.agent_verified, true);
+  assert.equal(rfcSigned.agent_verified, false, 'a signature header that nobody checks verifies nothing');
+  assert.equal(rfcSigned.agent_name, 'OpenAI Agent (unchecked)');
+  assert.equal(classifyTelemetryActor({ ua: 'x', verified_bot_category: 'AI Assistant' }).agent_verified, true);
   assert.equal(rfcSigned.agent_vendor, 'OpenAI');
 
   const mdAgent = classifyTelemetryActor({

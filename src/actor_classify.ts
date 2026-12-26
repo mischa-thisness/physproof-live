@@ -254,7 +254,7 @@ const CLI_NAME_TABLE: readonly string[] = [
 
 function inferSignatureAgentHost(sigAgent: string): string {
   const clean = sigAgent.replace(/^["'\s]+|["'\s]+$/g, '');
-  if (!clean) return 'Signed Agent';
+  if (!clean) return 'Unchecked Agent';
   try {
     return new URL(clean).hostname.replace(/^www\./, '');
   } catch (_) {
@@ -264,12 +264,12 @@ function inferSignatureAgentHost(sigAgent: string): string {
 
 function inferSignatureAgent(sigAgent: string): { name: string; vendor: string } {
   const clean = sigAgent.replace(/^["'\s]+|["'\s]+$/g, '');
-  if (!clean) return { name: 'Signed Agent', vendor: 'Web Bot Auth' };
+  if (!clean) return { name: 'Unchecked Agent', vendor: 'Web Bot Auth' };
   const lower = clean.toLowerCase();
-  if (lower.includes('openai') || lower.includes('chatgpt')) return { name: 'OpenAI Signed Agent', vendor: 'OpenAI' };
-  if (lower.includes('anthropic') || lower.includes('claude')) return { name: 'Claude Signed Agent', vendor: 'Anthropic' };
-  if (lower.includes('google') || lower.includes('gemini')) return { name: 'Google Signed Agent', vendor: 'Google' };
-  if (lower.includes('perplexity')) return { name: 'Perplexity Signed Agent', vendor: 'Perplexity' };
+  if (lower.includes('openai') || lower.includes('chatgpt')) return { name: 'OpenAI Agent (unchecked)', vendor: 'OpenAI' };
+  if (lower.includes('anthropic') || lower.includes('claude')) return { name: 'Claude Agent (unchecked)', vendor: 'Anthropic' };
+  if (lower.includes('google') || lower.includes('gemini')) return { name: 'Google Agent (unchecked)', vendor: 'Google' };
+  if (lower.includes('perplexity')) return { name: 'Perplexity Agent (unchecked)', vendor: 'Perplexity' };
   if (lower.includes('cloudflare')) return { name: 'Cloudflare Agent', vendor: 'Cloudflare' };
   return { name: inferSignatureAgentHost(clean), vendor: 'Web Bot Auth' };
 }
@@ -313,13 +313,13 @@ export function decodeEdgeActorResult(packed: bigint, info: ActorTelemetryInput)
     agentName = KNOWN_AGENT_SIGNATURES[nameCode - 1].name;
   } else {
     switch (nameCode) {
-      case 40: agentName = 'OpenAI Signed Agent'; break;
-      case 41: agentName = 'Claude Signed Agent'; break;
-      case 42: agentName = 'Google Signed Agent'; break;
-      case 43: agentName = 'Perplexity Signed Agent'; break;
+      case 40: agentName = 'OpenAI Agent (unchecked)'; break;
+      case 41: agentName = 'Claude Agent (unchecked)'; break;
+      case 42: agentName = 'Google Agent (unchecked)'; break;
+      case 43: agentName = 'Perplexity Agent (unchecked)'; break;
       case 44: agentName = 'Cloudflare Agent'; break;
       case 45: agentName = inferSignatureAgentHost(sigAgent); break;
-      case 46: agentName = 'Signed Agent'; break;
+      case 46: agentName = 'Unchecked Agent'; break;
       case 47: agentName = cliName ? `MCP (${cliName})` : 'MCP Client'; break;
       case 48: agentName = cliName ? `${cliName} (Markdown)` : 'Markdown Agent'; break;
       case 49: agentName = verifiedCat.slice(0, 48); break;
@@ -446,8 +446,8 @@ export function classifyTelemetryActorFallback(info: ActorTelemetryInput): Actor
 
   // 2. RFC 9421 Web Bot Auth (Signature-Agent)
   if (sigAgent || info.has_web_bot_auth) {
+    // The Worker doesn't check the signature, so the header alone doesn't make an agent verified.
     actorClass = 'agent';
-    agentVerified = true;
     signals.push(
       sigAgent
         ? `rfc9421:${sigAgent.replace(/^["']|["']$/g, '').slice(0, 64)}`

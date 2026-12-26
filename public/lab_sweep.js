@@ -11,7 +11,6 @@ const ASSET_SEARCH = (() => {
 
 const { MISSING, fig, fixed, has, ratioOf, sumOf, unit, verdict } = await import(`./figures.js${ASSET_SEARCH}`);
 
-const KERR_RG_KM = 1.476625038050125; // IAU 2015 nominal GM_sun/c^2 in km
 const REDUCED_MOTION =
   typeof window !== 'undefined' && typeof window.matchMedia === 'function'
     ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -105,13 +104,6 @@ function leeVerdict(c3) {
 
 /** The false-alarm rate of one scoring rule in the null calibration. */
 const nullFpr = (mdl, id) => (Array.isArray(mdl?.null_calibration) ? mdl.null_calibration : []).find((b) => b.id === id)?.fpr;
-
-/** The sum of 2^-d of the scoring rule that is no prefix code. The file states it only in the text of a canary. */
-function nonKraftSum(doc) {
-  const texts = (Array.isArray(doc?.canaries) ? doc.canaries : []).map((c) => String(c?.detail || ''));
-  const found = texts.map((text) => text.match(/sum\(2\^-d\) = ([\d.]+)/)).find(Boolean);
-  return found ? Number(found[1]) : undefined;
-}
 
 /** How often a null test raised a false alarm, against the limit that Ville's inequality sets. */
 function villeVerdict(fpr) {
@@ -445,10 +437,10 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   // Circuit Breaker + Time-Lapse Scrubber Rail
   const rail = domEl('div', 'lsw-rail');
   const breakers = domEl('div', 'lsw-breakers');
-  const brkFp64 = tip(domEl('span', 'lsw-pill is-live', `FP64 LOCK · eps ${MISSING}`), 'lab.sweep.breaker_fp64');
+  const brkFp64 = tip(domEl('span', 'lsw-pill is-live', 'C2 AND C4 IN FP64'), 'lab.sweep.breaker_fp64');
   const brkSpdx = tip(domEl('span', 'lsw-pill is-cyan', 'G0-SPDX · CC0 DATASETS ONLY'), 'lab.sweep.breaker_spdx');
   const brkCanary = tip(domEl('span', 'lsw-pill is-rose', `CANARIES · ${MISSING}`), 'lab.sweep.canaries');
-  const brkClass = tip(domEl('span', 'lsw-pill is-amber', 'CLASS-C -> CLASS-A RATIONAL'), 'lab.sweep.epistemic');
+  const brkClass = tip(domEl('span', 'lsw-pill is-amber', 'CLASS C · OFF-KERNEL'), 'lab.sweep.epistemic');
   breakers.append(brkFp64, brkSpdx, brkCanary, brkClass);
 
   const replayBar = tip(domEl('div', 'lsw-replay'), 'lab.sweep.replay');
@@ -471,22 +463,22 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     domEl(
       'div',
       'lsw-notice',
-      'EPISTEMIC BOUNDARY: Off-kernel GPU empirical compute. Rational ArbBall, LDL^T, and Poisson CL_s witness digests are emitted alongside every completed step for independent Lean 4 / nanoda_lib verification.'
+      'EPISTEMIC BOUNDARY: Off-kernel GPU computations, not machine-checked unless a card says so.'
     ),
     'lab.sweep.epistemic'
   );
   hero.append(heroTop, poolGrid, rail, noticeEl);
 
   // =========================================================================
-  // INSTRUMENT 1: C2-FULL SPINNING KERR MANIFOLD & MALMQUIST REWEIGHTING
+  // INSTRUMENT 1: C2-FULL INITIAL HORIZON AREAS & MALMQUIST REWEIGHTING
   // =========================================================================
   const inst1 = domEl('section', 'lsw-inst');
-  inst1.setAttribute('aria-label', 'Instrument 1: Spinning Kerr Horizon Manifold and Malmquist Reweighting');
+  inst1.setAttribute('aria-label', 'Instrument 1: Initial Horizon Areas and Malmquist Reweighting');
   const inst1Hdr = domEl('div', 'lsw-inst-hdr');
   const inst1HL = domEl('div', 'lsw-inst-hleft');
   const c2PhaseEl = domEl('div', 'lsw-inst-sub', MISSING);
   inst1HL.append(
-    tip(domEl('div', 'lsw-inst-title', 'INSTRUMENT 1 · C2-FULL SPINNING KERR MANIFOLD & MALMQUIST REWEIGHTING (U1 FP64)'), 'lab.sweep.c2_kerr'),
+    tip(domEl('div', 'lsw-inst-title', 'INSTRUMENT 1 · C2-FULL INITIAL HORIZON AREAS & MALMQUIST REWEIGHTING (U1 FP64)'), 'lab.sweep.c2_kerr'),
     c2PhaseEl
   );
   const inst1HR = domEl('div', 'lsw-inst-hright');
@@ -500,13 +492,9 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
 
   const c2Kpis = domEl('div', 'lsw-mini-kpis');
   const c2KpiEv = domEl('span', 'lsw-mini-v is-emerald', MISSING);
-  const c2KpiSavi = domEl('span', 'lsw-mini-v is-cyan', MISSING);
-  const c2KpiSchw = domEl('span', 'lsw-mini-v is-amber', MISSING);
   const c2KpiO4b = domEl('span', 'lsw-mini-v', MISSING);
   for (const [k, vEl] of [
     ['O4 EVENTS REWEIGHTED', c2KpiEv],
-    ['SAVI LOG10(E_N) WEALTH', c2KpiSavi],
-    ['MEAN SCHW. PROXY BIAS', c2KpiSchw],
     ['ZENODO O4B QUANTILE', c2KpiO4b],
   ]) {
     const c = domEl('div', 'lsw-mini-kpi');
@@ -516,35 +504,35 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
 
   const c2Dual = domEl('div', 'lsw-dual');
   const c2BoxL = domEl('div', 'lsw-chart-box');
-  const c2MetaL = domEl('span', 'lsw-chart-meta', 'Ghost cyan = raw -> Neon arrow = Malmquist 1/P_det');
+  const c2MetaL = domEl('span', 'lsw-chart-meta', 'Dot size = signal-to-noise ratio');
   c2BoxL.append(
     (() => {
       const h = domEl('div', 'lsw-chart-hdr');
-      h.append(tip(domEl('span', 'lsw-chart-title', 'KERR PHASE PLANE (M_F vs CHI_F) & ISO-AREA CONTOURS'), 'lab.sweep.c2_kerr'), c2MetaL);
+      h.append(tip(domEl('span', 'lsw-chart-title', 'DETECTION PROBABILITY vs INITIAL HORIZON AREA'), 'lab.sweep.c2_kerr'), c2MetaL);
       return h;
     })()
   );
-  const kerrWrap = domEl('div', 'lsw-canvas-wrap is-tall');
-  const kerrCanvas = document.createElement('canvas');
-  kerrCanvas.className = 'lsw-canvas';
-  kerrWrap.appendChild(kerrCanvas);
-  const c2Readout = domEl('div', 'lsw-readout', 'Hover any O4 event in the Kerr phase plane to inspect raw -> Malmquist 1/P_det reweighting and exact rational ArbBall witness.');
-  c2BoxL.append(kerrWrap, c2Readout);
+  const areaWrap = domEl('div', 'lsw-canvas-wrap is-tall');
+  const areaCanvas = document.createElement('canvas');
+  areaCanvas.className = 'lsw-canvas';
+  areaWrap.appendChild(areaCanvas);
+  const c2Readout = domEl('div', 'lsw-readout', 'Hover any merger for its Malmquist weight 1/P_det. The final masses, spins and area gains are withdrawn: the formula for the remnant lost about twice too much mass.');
+  c2BoxL.append(areaWrap, c2Readout);
 
   const c2BoxR = domEl('div', 'lsw-chart-box');
-  const c2MetaR = domEl('span', 'lsw-chart-meta', 'Top: GW250114 t0 plateau | Bottom: Population SAVI log10(E_n)');
+  const c2MetaR = domEl('span', 'lsw-chart-meta', 'GW250114, 90% intervals');
   c2BoxR.append(
     (() => {
       const h = domEl('div', 'lsw-chart-hdr');
-      h.append(tip(domEl('span', 'lsw-chart-title', 'POST-TRANSIENT t0 RIBBON & HAWKING SAVI WEALTH'), 'lab.sweep.c2_savi'), c2MetaR);
+      h.append(tip(domEl('span', 'lsw-chart-title', 'POST-TRANSIENT t0 RIBBON'), 'lab.sweep.c2_savi'), c2MetaR);
       return h;
     })()
   );
   const t0Wrap = domEl('div', 'lsw-canvas-wrap is-tall');
-  const t0SaviCanvas = document.createElement('canvas');
-  t0SaviCanvas.className = 'lsw-canvas';
-  t0Wrap.appendChild(t0SaviCanvas);
-  const c2RightNote = domEl('div', 'lsw-readout', 'Disjoint window guard strictly active: full-IMR posteriors quarantined; Schwarzschild M^2 proxy error tracked per event.');
+  const t0Canvas = document.createElement('canvas');
+  t0Canvas.className = 'lsw-canvas';
+  t0Wrap.appendChild(t0Canvas);
+  const c2RightNote = domEl('div', 'lsw-readout', 'The evidence curve for the area law over all 50 mergers is withdrawn: its final areas came from general relativity itself, so the test was circular.');
   c2BoxR.append(t0Wrap, c2RightNote);
   c2Dual.append(c2BoxL, c2BoxR);
   inst1.append(inst1Hdr, c2Kpis, c2Dual);
@@ -572,13 +560,9 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
 
   const c4Kpis = domEl('div', 'lsw-mini-kpis');
   const c4KpiMod = domEl('span', 'lsw-mini-v is-amber', MISSING);
-  const c4KpiFp64 = domEl('span', 'lsw-mini-v is-cyan', MISSING);
-  const c4KpiStar = domEl('span', 'lsw-mini-v is-emerald', MISSING);
   const c4KpiLdl = domEl('span', 'lsw-mini-v', MISSING);
   for (const [k, vEl] of [
     ['FP64 MODELS CONVERGED', c4KpiMod],
-    ['FP64 vs FP32 ACCURACY', c4KpiFp64],
-    ['BREAK-EVEN dM_zp*', c4KpiStar],
     ['EXACT RATIONAL LDL^T', c4KpiLdl],
   ]) {
     const c = domEl('div', 'lsw-mini-kpi');
@@ -600,7 +584,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   const nssRaceCanvas = document.createElement('canvas');
   nssRaceCanvas.className = 'lsw-canvas';
   nssWrap.appendChild(nssRaceCanvas);
-  const c4LeftNote = domEl('div', 'lsw-readout', 'Tracks shrinking prior volume -ln(X_i), typical-set weight pulse, running ln(Z), Bayesian dimensionality d_G, and Split R-hat.');
+  const c4LeftNote = domEl('div', 'lsw-readout', 'Tracks shrinking prior volume -ln(X_i), typical-set weight pulse, running ln(Z) and Bayesian dimensionality d_G. The Bayes factors hold for unshifted supernova data (dM_zp = 0).');
   c4BoxL.append(nssWrap, c4LeftNote);
 
   const c4BoxR = domEl('div', 'lsw-chart-box');
@@ -642,15 +626,15 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   inst2.append(inst2Hdr, c4Kpis, c4Dual);
 
   // =========================================================================
-  // INSTRUMENT 3: C3a-FULL CERN CMS 94.15M DIMUON CRYSTALLIZER & CL_s FRONTIER
+  // INSTRUMENT 3: C3a CERN CMS DIMUON CRYSTALLIZER & EXPECTED CL_s LIMIT
   // =========================================================================
   const inst3 = domEl('section', 'lsw-inst');
-  inst3.setAttribute('aria-label', 'Instrument 3: CERN CMS Dimuon Resonance Crystallizer and Profile-Likelihood CL_s Frontier');
+  inst3.setAttribute('aria-label', 'Instrument 3: CERN CMS Dimuon Resonance Crystallizer and Expected CL_s Limit');
   const inst3Hdr = domEl('div', 'lsw-inst-hdr');
   const inst3HL = domEl('div', 'lsw-inst-hleft');
   const c3PhaseEl = domEl('div', 'lsw-inst-sub', MISSING);
   inst3HL.append(
-    tip(domEl('div', 'lsw-inst-title', 'INSTRUMENT 3 · C3a-FULL CERN CMS DIMUON CRYSTALLIZER & 2D CL_s FRONTIER (U2 GPU)'), 'lab.sweep.c3a_spec'),
+    tip(domEl('div', 'lsw-inst-title', 'INSTRUMENT 3 · C3a CERN CMS DIMUON CRYSTALLIZER & EXPECTED CL_s LIMIT (U2 GPU)'), 'lab.sweep.c3a_spec'),
     c3PhaseEl
   );
   const inst3HR = domEl('div', 'lsw-inst-hright');
@@ -697,11 +681,11 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   c3BoxL.append(dimWrap, c3LeftReadout);
 
   const c3BoxR = domEl('div', 'lsw-chart-box');
-  const c3MetaR = domEl('span', 'lsw-chart-meta', 'Top: u1_b_minus_l 95% CL_s frontier | Bottom: Empirical MC vs Gross-Vitells');
+  const c3MetaR = domEl('span', 'lsw-chart-meta', 'Top: expected u1_b_minus_l limit, no observed counts | Bottom: Empirical MC vs Gross-Vitells');
   c3BoxR.append(
     (() => {
       const h = domEl('div', 'lsw-chart-hdr');
-      h.append(tip(domEl('span', 'lsw-chart-title', '2D CL_s EXCLUSION FRONTIER & GPU MC LEE CALIBRATION'), 'lab.sweep.c3a_cls'), c3MetaR);
+      h.append(tip(domEl('span', 'lsw-chart-title', 'EXPECTED 95% CL_s LIMIT & GPU MC LEE CALIBRATION'), 'lab.sweep.c3a_cls'), c3MetaR);
       return h;
     })()
   );
@@ -709,7 +693,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   const clsLeeCanvas = document.createElement('canvas');
   clsLeeCanvas.className = 'lsw-canvas';
   clsWrap.appendChild(clsLeeCanvas);
-  const c3RightReadout = domEl('div', 'lsw-readout', 'Off-kernel Drell-Yan CL_s swept across a dense M_Z\' grid, and the look-elsewhere tail of the Monte Carlo trials against the Gross-Vitells bound.');
+  const c3RightReadout = domEl('div', 'lsw-readout', 'The coupling limit that a background-only spectrum would give across a dense M_Z\' grid, and the look-elsewhere tail of the Monte Carlo trials against the Gross-Vitells bound.');
   c3BoxR.append(clsWrap, c3RightReadout);
   c3Dual.append(c3BoxL, c3BoxR);
 
@@ -787,7 +771,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   const ctrlKpiMut = domEl('span', 'lsw-mini-v is-rose', MISSING);
   for (const [k, vEl] of [
     ['EXACT Q4.11 BaB LEAVES', ctrlKpiLeaves],
-    ['CERTIFIED SAFE COVERAGE', ctrlKpiCov],
+    ['PASSED BY THE PYTHON CHECKER', ctrlKpiCov],
     ['GPU PGD-CEGIS STEPS', ctrlKpiRound],
     ['FORGERY MUTANT GUARD', ctrlKpiMut],
   ]) {
@@ -854,12 +838,10 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
 
   const mdlKpis = domEl('div', 'lsw-mini-kpis');
   const mdlKpiGrid = domEl('span', 'lsw-mini-v is-amber', MISSING);
-  const mdlKpiCollapse = domEl('span', 'lsw-mini-v is-rose', MISSING);
   const mdlKpiUz = domEl('span', 'lsw-mini-v is-cyan', MISSING);
   const mdlKpiNull = domEl('span', 'lsw-mini-v is-emerald', MISSING);
   for (const [k, vEl] of [
     ['UT (R_t, R_s) MODELS TRAINED', mdlKpiGrid],
-    ['VARIATIONAL KL COLLAPSE', mdlKpiCollapse],
     ['UNIT-CHART U_Z^-1 BOOST', mdlKpiUz],
     ['GPU NULL CALIBRATION TRIALS', mdlKpiNull],
   ]) {
@@ -874,7 +856,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   mdlBoxL.append(
     (() => {
       const h = domEl('div', 'lsw-chart-hdr');
-      h.append(tip(domEl('span', 'lsw-chart-title', 'THERMODYNAMIC-MDL PARETO FRONTIER (LOOPED UT vs .bdag)'), 'lab.sweep.mdl_pareto'), mdlMetaL);
+      h.append(tip(domEl('span', 'lsw-chart-title', 'THERMODYNAMIC-MDL PARETO FRONTIER (LOOPED UT)'), 'lab.sweep.mdl_pareto'), mdlMetaL);
       return h;
     })()
   );
@@ -985,9 +967,6 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     const c2Take = state.mode === 'replay' ? Math.max(1, Math.ceil(c2All.length * ratio)) : c2All.length;
     const c2Events = c2All.slice(0, c2Take);
 
-    const saviAll = Array.isArray(doc.c2?.savi_trajectory) ? doc.c2.savi_trajectory : [];
-    const saviTake = state.mode === 'replay' ? Math.max(1, Math.ceil(saviAll.length * ratio)) : saviAll.length;
-
     const nssAll = Array.isArray(doc.c4?.nss_trace) ? doc.c4.nss_trace : [];
     const nssTake = state.mode === 'replay' ? Math.max(1, Math.ceil(nssAll.length * ratio)) : nssAll.length;
 
@@ -995,7 +974,6 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       doc,
       ratio,
       c2Events,
-      saviTraj: saviAll.slice(0, saviTake),
       nssTrace: nssAll.slice(0, nssTake),
     };
   }
@@ -1006,148 +984,66 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     ctx.fillText(text, x, y);
   }
 
-  function drawKerrManifold(slice) {
-    const p = prepCanvas(kerrCanvas);
+  function drawInitialAreas(slice) {
+    const p = prepCanvas(areaCanvas);
     if (!p || !slice) return;
     const { ctx, w, h } = p;
     const padL = 48, padR = 16, padT = 16, padB = 34;
     const pw = w - padL - padR;
     const ph = h - padT - padB;
-    const mMin = 10, mMax = 140;
-    const chiMin = 0.0, chiMax = 1.05;
-    const toX = (m) => padL + ((m - mMin) / (mMax - mMin)) * pw;
-    const toY = (c) => padT + ph - ((c - chiMin) / (chiMax - chiMin)) * ph;
-
     drawGrid(ctx, padL, padT, pw, ph, 6, 5);
 
-    // Forbidden extremal Kerr wall |chi| >= 1.0
-    const yExt = toY(1.0);
-    ctx.fillStyle = 'rgba(255, 59, 92, 0.14)';
-    ctx.fillRect(padL, padT, pw, Math.max(0, yExt - padT));
-    ctx.strokeStyle = '#ff3b5c';
-    ctx.lineWidth = 1.4;
-    ctx.setLineDash([5, 4]);
-    ctx.beginPath();
-    ctx.moveTo(padL, yExt);
-    ctx.lineTo(padL + pw, yExt);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.fillStyle = '#ff6b85';
-    ctx.font = '10px "Google Sans Code", ui-monospace, monospace';
-    ctx.fillText('EXTREMAL KERR HORIZON WALL |chi_f| = 1', padL + 6, Math.max(padT + 10, yExt - 4));
-
-    // Analytical iso-area contours A_Kerr(M, chi) = const
-    const contours = [
-      { a: 1e5, lbl: '1e5 km^2' },
-      { a: 2.5e5, lbl: '2.5e5' },
-      { a: 5e5, lbl: '5e5' },
-      { a: 1e6, lbl: '1e6' },
-      { a: 2e6, lbl: '2e6 km^2' },
-    ];
-    for (const c of contours) {
-      ctx.save();
-      ctx.strokeStyle = '#193247';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      let started = false;
-      let lblPt = null;
-      for (let chi = 0; chi <= 0.999; chi += 0.02) {
-        const denom = 8 * Math.PI * KERR_RG_KM * KERR_RG_KM * (1 + Math.sqrt(Math.max(0, 1 - chi * chi)));
-        const m = Math.sqrt(c.a / denom);
-        if (m >= mMin && m <= mMax) {
-          const x = toX(m);
-          const y = toY(chi);
-          if (!started) {
-            ctx.moveTo(x, y);
-            started = true;
-          } else {
-            ctx.lineTo(x, y);
-          }
-          if (Math.abs(chi - 0.18) < 0.025) lblPt = { x, y };
-        }
-      }
-      ctx.stroke();
-      if (lblPt) {
-        ctx.fillStyle = '#3c688c';
-        ctx.font = '9px "Google Sans Code", ui-monospace, monospace';
-        ctx.fillText(c.lbl, lblPt.x + 3, lblPt.y - 3);
-      }
-      ctx.restore();
-    }
-
-    // Plot each O4 event: ghost cyan raw -> Malmquist 1/P_det arrow -> neon emerald/amber reweighted
     state.c2PointsScreen = [];
-    for (const ev of slice.c2Events) {
-      if (!has(ev.m_rew, ev.chi_rew)) continue;
-      const x2 = toX(Math.max(mMin, Math.min(mMax, ev.m_rew)));
-      const y2 = toY(Math.max(chiMin, Math.min(0.995, ev.chi_rew)));
+    const events = slice.c2Events.filter((ev) => has(ev.a_init_km2, ev.p_det) && ev.a_init_km2 > 0);
+    if (!events.length) drawMissing(ctx, `EVENTS ${NOT_IN_FILE}`, padL + 14, padT + ph * 0.5);
+    const logs = slice.doc.c2?.events?.filter((ev) => ev.a_init_km2 > 0).map((ev) => Math.log10(ev.a_init_km2)) || [];
+    const lMin = Math.floor(Math.min(...logs) * 2) / 2;
+    const lMax = Math.ceil(Math.max(...logs) * 2) / 2;
+    const toX = (l) => padL + ((l - lMin) / Math.max(0.5, lMax - lMin)) * pw;
+    const toY = (pDet) => padT + ph - Math.max(0, Math.min(1, pDet)) * ph;
+
+    ctx.font = '9.5px "Google Sans Code", ui-monospace, monospace';
+    for (const ev of events) {
+      const x = toX(Math.log10(ev.a_init_km2));
+      const y = toY(ev.p_det);
       const isHot = state.hoveredC2Id === ev.id;
-
-      if (has(ev.m_raw, ev.chi_raw)) {
-        const x1 = toX(Math.max(mMin, Math.min(mMax, ev.m_raw)));
-        const y1 = toY(Math.max(chiMin, Math.min(0.995, ev.chi_raw)));
-        // Ghost raw point
-        ctx.fillStyle = 'rgba(0, 240, 255, 0.35)';
-        ctx.strokeStyle = 'rgba(0, 240, 255, 0.7)';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.arc(x1, y1, isHot ? 4.5 : 3.2, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-
-        // Malmquist shift vector
-        drawArrow(ctx, x1, y1, x2, y2, isHot ? '#ffb800' : 'rgba(255, 184, 0, 0.72)');
-      }
-
-      // Reweighted final point: green if the horizon area grew, red if it shrank, grey if the file does not say
-      const size = has(ev.snr) ? 2.5 + Math.log10(Math.max(5, ev.snr)) * 2.1 : 0;
-      const r = isHot ? 6 : Math.max(3.6, Math.min(6.5, size));
-      ctx.fillStyle = !has(ev.delta_a_km2) ? '#8b9eb5' : ev.delta_a_km2 >= 0 ? '#00ff94' : '#ff3b5c';
+      const r = has(ev.snr) ? Math.max(3.2, Math.min(6.5, 1.2 + Math.log10(Math.max(5, ev.snr)) * 2.6)) : 3.2;
+      ctx.fillStyle = isHot ? '#ffb800' : 'rgba(0, 240, 255, 0.75)';
       ctx.beginPath();
-      ctx.arc(x2, y2, r, 0, Math.PI * 2);
+      ctx.arc(x, y, r, 0, Math.PI * 2);
       ctx.fill();
       if (isHot || ev.id === 'GW250114_082203') {
         ctx.strokeStyle = '#ffffff';
         ctx.lineWidth = 1.2;
         ctx.stroke();
         ctx.fillStyle = '#e8f7ff';
-        ctx.font = '9.5px "Google Sans Code", ui-monospace, monospace';
-        ctx.fillText(String(ev.id).slice(0, 12), Math.min(padL + pw - 78, x2 + 8), Math.max(padT + 22, y2 - 5));
+        ctx.fillText(String(ev.id).slice(0, 12), Math.min(padL + pw - 78, x + 8), Math.max(padT + 10, y - 7));
       }
-      state.c2PointsScreen.push({ x: x2, y: y2, ev });
+      state.c2PointsScreen.push({ x, y, ev });
     }
 
-    // Axes labels
     ctx.fillStyle = '#7e93ad';
     ctx.font = '10px "Google Sans Code", ui-monospace, monospace';
-    for (let m = 20; m <= 140; m += 20) {
-      const x = toX(m);
-      ctx.fillText(`${m}`, x - 8, padT + ph + 14);
-    }
-    ctx.fillText('SOURCE-FRAME REMNANT MASS M_f (M_sun)', padL + pw * 0.25, h - 5);
-    for (let c = 0; c <= 1.001; c += 0.25) {
-      ctx.fillText(c.toFixed(2), 8, toY(c) + 3);
-    }
+    for (let l = Math.ceil(lMin); l <= lMax; l += 1) ctx.fillText(`10^${l}`, toX(l) - 12, padT + ph + 14);
+    ctx.fillText('INITIAL HORIZON AREA OF BOTH HOLES (km^2)', padL + pw * 0.2, h - 5);
+    for (let pDet = 0; pDet <= 1.001; pDet += 0.25) ctx.fillText(pDet.toFixed(2), 8, toY(pDet) + 3);
   }
 
-  function drawT0AndSavi(slice) {
-    const p = prepCanvas(t0SaviCanvas);
+  function drawT0Sweep(slice) {
+    const p = prepCanvas(t0Canvas);
     if (!p || !slice) return;
     const { ctx, w, h } = p;
-    const padL = 54, padR = 14, padT = 14, padB = 26, midGap = 24;
+    const padL = 54, padR = 14, padT = 14, padB = 30;
     const pw = w - padL - padR;
-    const hTop = Math.floor((h - padT - padB - midGap) * 0.54);
-    const hBot = h - padT - padB - midGap - hTop;
-    const yBot0 = padT + hTop + midGap;
+    const ph = h - padT - padB;
 
-    // --- TOP: GW250114 t0-sweep plateau ---
-    drawGrid(ctx, padL, padT, pw, hTop, 5, 4);
+    drawGrid(ctx, padL, padT, pw, ph, 5, 4);
     const sweeps = (Array.isArray(slice.doc.c2?.t0_sweeps) ? slice.doc.c2.t0_sweeps : [])
       .filter((s) => has(s.t0_m, s.af_med, s.af_lo90, s.af_hi90));
     const aBench = slice.doc.c2?.a_init_bench_km2;
     const aMin = 150000, aMax = 580000;
     const toX1 = (t0) => padL + (Math.max(0, Math.min(21, t0)) / 21) * pw;
-    const toY1 = (a) => padT + hTop - ((Math.max(aMin, Math.min(aMax, a)) - aMin) / (aMax - aMin)) * hTop;
+    const toY1 = (a) => padT + ph - ((Math.max(aMin, Math.min(aMax, a)) - aMin) / (aMax - aMin)) * ph;
 
     // A_init benchmark floor
     if (has(aBench)) {
@@ -1164,7 +1060,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       ctx.font = '9px "Google Sans Code", ui-monospace, monospace';
       ctx.fillText(`A_init = ${fmtInt(aBench)} km^2`, padL + 6, yBench - 4);
     }
-    if (!sweeps.length) drawMissing(ctx, `t0 SWEEP ${NOT_IN_FILE}`, padL + 14, padT + hTop * 0.4);
+    if (!sweeps.length) drawMissing(ctx, `t0 SWEEP ${NOT_IN_FILE}`, padL + 14, padT + ph * 0.4);
 
     for (const [mode, color, dx] of [
       ['220', '#00f0ff', -2],
@@ -1202,64 +1098,15 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     ctx.fillStyle = '#7e93ad';
     ctx.font = '9px "Google Sans Code", ui-monospace, monospace';
     ctx.fillText('580k', 6, padT + 9);
-    ctx.fillText('365k', 6, padT + hTop * 0.52);
-    ctx.fillText('150k', 6, padT + hTop);
+    ctx.fillText('365k', 6, padT + ph * 0.52);
+    ctx.fillText('150k', 6, padT + ph);
     ctx.fillStyle = '#00f0ff';
     ctx.fillText('(2,2,0)', padL + pw - 96, padT + 11);
     ctx.fillStyle = '#ffb800';
     ctx.fillText('(2,2,0)+(2,2,1)', padL + pw - 96, padT + 22);
-
-    // --- BOTTOM: Running Population SAVI Wealth log10(E_n) ---
-    drawGrid(ctx, padL, yBot0, pw, hBot, 5, 3);
-    const traj = slice.saviTraj.filter((pt) => has(pt.log10_e));
-    const maxN = Math.max(5, traj.length - 1);
-    let maxE = 2.0;
-    for (const pt of traj) {
-      if (pt.log10_e > maxE) maxE = pt.log10_e;
-    }
-    maxE = Math.ceil(maxE * 1.15 * 10) / 10;
-    const toX2 = (n) => padL + (n / maxN) * pw;
-    const toY2 = (e) => yBot0 + hBot - (Math.max(0, Math.min(maxE, e)) / maxE) * hBot;
-
-    // Ville alpha=0.05 threshold log10(20) = 1.301
-    const yVille = toY2(1.301);
-    ctx.strokeStyle = '#ff3b5c';
-    ctx.lineWidth = 1;
-    ctx.setLineDash([4, 3]);
-    ctx.beginPath();
-    ctx.moveTo(padL, yVille);
-    ctx.lineTo(padL + pw, yVille);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.fillStyle = '#ff6b85';
-    ctx.fillText('VILLE p<=0.05 (log10 E = 1.30)', padL + 6, Math.max(yBot0 + 10, yVille - 3));
-
-    if (traj.length >= 2) {
-      ctx.fillStyle = 'rgba(0, 255, 148, 0.14)';
-      ctx.beginPath();
-      ctx.moveTo(toX2(0), yBot0 + hBot);
-      traj.forEach((pt, idx) => ctx.lineTo(toX2(idx), toY2(pt.log10_e)));
-      ctx.lineTo(toX2(traj.length - 1), yBot0 + hBot);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.strokeStyle = '#00ff94';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      traj.forEach((pt, idx) => {
-        const x = toX2(idx);
-        const y = toY2(pt.log10_e);
-        if (idx === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      });
-      ctx.stroke();
-    } else {
-      drawMissing(ctx, `SAVI TRAJECTORY ${NOT_IN_FILE}`, padL + 14, yBot0 + hBot * 0.4);
-    }
     ctx.fillStyle = '#7e93ad';
-    if (traj.length >= 2) ctx.fillText(maxE.toFixed(1), 10, yBot0 + 9);
-    ctx.fillText('0.0', 14, yBot0 + hBot);
-    ctx.fillText('POPULATION HAWKING AREA SAVI log10(E_n) vs EVENT N', padL + 8, h - 6);
+    for (let t0 = 0; t0 <= 21; t0 += 7) ctx.fillText(`${t0}`, toX1(t0) - 4, padT + ph + 12);
+    ctx.fillText('GW250114 FINAL AREA (km^2) vs RINGDOWN START t0 (M_f)', padL + 8, h - 5);
   }
 
   function drawNssAndModelRace(slice) {
@@ -1635,7 +1482,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     const yBot0 = padT + hTop + midGap;
 
     const c3 = slice.doc.c3a || {};
-    // --- TOP: u1_b_minus_l 95% CL_s exclusion curve g_excl(M_Z') ---
+    // --- TOP: expected u1_b_minus_l 95% CL_s limit g_excl(M_Z'), from the rounded background instead of observed counts ---
     drawGrid(ctx, padL, padT, pw, hTop, 5, 3);
     const curve = (Array.isArray(c3.cls_grid?.cls_95_g_curve) ? c3.cls_grid.cls_95_g_curve : [])
       .filter((pt) => has(pt.mass_gev, pt.g_excl_95));
@@ -1668,9 +1515,9 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     }
     ctx.fillStyle = '#ff6b85';
     ctx.font = '9px "Google Sans Code", ui-monospace, monospace';
-    ctx.fillText('EXCLUDED 95% CL_s (u1_b_minus_l)', padL + 6, padT + 11);
+    ctx.fillText('EXPECTED 95% CL_s LIMIT, NO OBSERVED COUNTS (u1_b_minus_l)', padL + 6, padT + 11);
     ctx.fillStyle = '#00ff94';
-    ctx.fillText('ALLOWED', padL + pw - 56, padT + hTop - 6);
+    ctx.fillText('NOT TESTED', padL + pw - 70, padT + hTop - 6);
     ctx.fillStyle = '#7e93ad';
     ctx.fillText('0.80', 10, padT + 9);
     ctx.fillText('0.00', 10, padT + hTop);
@@ -2049,22 +1896,6 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       const toX = (lx) => padL + ((lx - xMin) / Math.max(0.1, xMax - xMin)) * pw;
       const toY = (v) => padT + ph - ((v - yMin) / Math.max(0.05, yMax - yMin)) * ph;
 
-      // Discrete prefix-free .bdag reference line
-      if (has(mdl.bdag_mdl_bits)) {
-        const yb = toY(mdl.bdag_mdl_bits);
-        ctx.strokeStyle = '#00ff94';
-        ctx.lineWidth = 1.4;
-        ctx.setLineDash([4, 3]);
-        ctx.beginPath();
-        ctx.moveTo(padL, yb);
-        ctx.lineTo(padL + pw, yb);
-        ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.fillStyle = '#00ff94';
-        ctx.font = '9px "Google Sans Code", ui-monospace, monospace';
-        ctx.fillText(`PREFIX-FREE .bdag + UnitChart = ${fmtNum(mdl.bdag_mdl_bits, 2)} bits`, padL + 6, Math.max(padT + 11, yb - 4));
-      }
-
       // Compute Pareto front (min y as x increases)
       const sorted = [...pts].sort((a, b) => Number(a.e_phys) - Number(b.e_phys));
       const front = [];
@@ -2167,17 +1998,12 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
 
     // BOTTOM: Cumulative SAVI log10(E_n) race on real dimensional physics laws
     drawGrid(ctx, padL, yBot0, pw, hBot, 5, 3);
-    const race = (Array.isArray(mdl.savi_race) ? mdl.savi_race : []).filter((r) => has(r.unit_bdag, r.plain_bdag, r.var_ut));
+    const race = (Array.isArray(mdl.savi_race) ? mdl.savi_race : []).filter((r) => has(r.unit_bdag, r.plain_bdag));
     if (race.length >= 2) {
-      const nkSum = nonKraftSum(slice.doc);
-      const nkBoost = nkSum > 1 ? Math.log10(nkSum) : undefined; // how far the illegal Kraft sum inflates the wealth
-      const maxE = Math.max(
-        2.5,
-        ...race.flatMap((r) => [r.unit_bdag + (isMdlShort && has(nkBoost) ? nkBoost : 0), r.plain_bdag, r.var_ut])
-      ) * 1.12;
+      const maxE = Math.max(2.5, ...race.flatMap((r) => [r.unit_bdag, r.plain_bdag])) * 1.12;
       const toX2 = (i) => padL + (i / (race.length - 1)) * pw;
       const toY2 = (e) => yBot0 + hBot - (Math.max(0, Math.min(maxE, e)) / maxE) * (hBot - 8);
-      for (const [k, col] of [['unit_bdag', '#00f0ff'], ['plain_bdag', '#00ff94'], ['var_ut', '#ffb800']]) {
+      for (const [k, col] of [['unit_bdag', '#00f0ff'], ['plain_bdag', '#00ff94']]) {
         ctx.strokeStyle = isMdlShort ? 'rgba(130, 155, 185, 0.45)' : col;
         ctx.lineWidth = !isMdlShort && k === 'unit_bdag' ? 2.1 : 1.4;
         ctx.beginPath();
@@ -2189,27 +2015,14 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
         });
         ctx.stroke();
       }
-      if (isMdlShort) {
-        if (has(nkBoost)) {
-          ctx.strokeStyle = '#ff3b5c';
-          ctx.lineWidth = 2.3;
-          ctx.setLineDash([5, 3]);
-          ctx.beginPath();
-          race.forEach((pt, idx) => {
-            const x = toX2(idx);
-            const y = toY2(Math.max(0, pt.plain_bdag + nkBoost * ((idx + 1) / race.length)));
-            if (idx === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-          });
-          ctx.stroke();
-          ctx.setLineDash([]);
-        }
-        ctx.fillStyle = '#ff6b85';
-        ctx.fillText(`NON-KRAFT AST: sum 2^-d = ${fmtNum(nkSum, 1)} -> ${fmtPct(nullFpr(mdl, 'non_kraft'))} NULL FPR`, padL + 6, yBot0 + 12);
-      } else {
-        ctx.fillStyle = '#00f0ff';
-        ctx.fillText('UnitChart .bdag (cyan) > .bdag (green) > Var UT (amber)', padL + 6, yBot0 + 11);
-      }
+      ctx.fillStyle = isMdlShort ? '#ff6b85' : '#00f0ff';
+      ctx.fillText(
+        isMdlShort
+          ? `NON-KRAFT AST: sum 2^-d = ${fmtNum(mdl.nonkraft_sum, 1)} -> ${fmtPct(nullFpr(mdl, 'non_kraft'))} NULL FPR (its wealth was not recorded)`
+          : 'UnitChart .bdag (cyan) > .bdag (green)',
+        padL + 6,
+        yBot0 + 12
+      );
     } else {
       drawMissing(ctx, `SAVI RACE ${NOT_IN_FILE}`, padL + 14, yBot0 + hBot * 0.5);
     }
@@ -2243,7 +2056,6 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     const totalCu = pools.length ? sumOf(pools, ([, pool]) => poolCu(pool)) : undefined;
     cuVal.textContent = `${fmtNum(totalCu, 2)} / ${fmtNum(bud.cu_cap_total, 1)} CU`;
     cuSub.textContent = `${pools.map(([key, pool]) => `${key.toUpperCase()} ${fmtNum(poolCu(pool), 2)}`).join(' + ') || MISSING} CU · ${fig(bud.hours_cap, fixed(1, 'h'))} cap`;
-    brkFp64.textContent = `FP64 LOCK · eps ${fmtExp(doc.pools?.u1?.fp64_eps)}`;
 
     const frames = Array.isArray(doc.frames) ? doc.frames : [];
     const maxIdx = Math.max(0, frames.length - 1);
@@ -2259,7 +2071,8 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
 
     // Canaries
     const canaries = Array.isArray(doc.canaries) ? doc.canaries : [];
-    const isKilled = (c) => verdict(c.verdict) === 'KILLED';
+    const verdictOf = (c) => verdict(c.verdict ?? c.status);
+    const isKilled = (c) => verdictOf(c) === 'KILLED';
     const killedText = canaries.length ? fmtKilled(canaries.filter(isKilled).length, canaries.length) : MISSING;
     brkCanary.textContent = `CANARIES · ${killedText}`;
     canaryCountEl.textContent = killedText;
@@ -2269,7 +2082,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       const top = domEl('div', 'lsw-canary-top');
       top.append(
         domEl('span', '', `[${c.lane || 'GUARD'}] ${c.name || c.id}`),
-        domEl('span', isKilled(c) ? 'lsw-pill is-rose' : 'lsw-pill is-amber', verdict(c.verdict))
+        domEl('span', isKilled(c) ? 'lsw-pill is-rose' : 'lsw-pill is-amber', verdictOf(c))
       );
       row.append(top, domEl('div', 'lsw-canary-sub', c.detail || ''));
       canaryList.appendChild(row);
@@ -2281,9 +2094,6 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     c2PhaseEl.textContent = c2.phase || MISSING;
     const eventCount = slice.c2Events.length;
     c2KpiEv.textContent = `${Array.isArray(c2.events) ? eventCount : MISSING} / ${fmtInt(c2.events_total)}`;
-    c2KpiSavi.textContent = fmtSigned(slice.saviTraj.at(-1)?.log10_e);
-    const schwSum = eventCount ? sumOf(slice.c2Events, (e) => e.schw_overest_pct) : undefined;
-    c2KpiSchw.textContent = fmtSigned(ratioOf(schwSum, eventCount), 1, '%');
     const o4bRange = /[\d.]+%-[\d.]+%/.exec(c2.o4b_gr_concordance || '');
     c2KpiO4b.textContent = o4bRange ? `${o4bRange[0]} GR` : MISSING;
 
@@ -2292,9 +2102,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     c4StatusPill.textContent = `C4 · ${c4.status || MISSING}`;
     c4PhaseEl.textContent = c4.phase || MISSING;
     c4KpiMod.textContent = `${fmtInt(c4.models_done)} / ${fmtInt(c4.models_total)}`;
-    c4KpiFp64.textContent = `${fmtExp(c4.fp64_vs_fp32_ratio)}x`;
-    c4KpiStar.textContent = `${fmtNum(c4.ellipsoid?.dm_zp_star, 5)} mag`;
-    c4KpiLdl.textContent = String(c4.ellipsoid?.ldl_witness || MISSING).slice(0, 26);
+    c4KpiLdl.textContent = String(c4.ellipsoid?.ldl_witness || MISSING);
 
     // C3a KPIs & Break-the-Physics UI state
     const c3 = doc.c3a || {};
@@ -2330,7 +2138,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     const ctrlBroken = state.ctrlMode === 'shortcut';
     const kAuth = ctrl.kernel_authority;
     ctrlKernelPill.textContent = kAuth === 1
-      ? `KERNEL AUTH = 1 · ${ctrl.lean_toolchain || MISSING} · ${fmtInt(ctrl.lean_axioms)} AXIOMS`
+      ? `KERNEL AUTH = 1 · ${ctrl.lean_toolchain || MISSING} · ${fmtInt(ctrl.lean_axioms)} AXIOMS · ${fmtInt(ctrl.leaves_checked_by_lean)}/${fmtInt(ctrl.leaves_total)} LEAVES IN LEAN`
       : `KERNEL AUTH = ${fmtInt(kAuth)}${kAuth === 0 ? ' (OFF-KERNEL)' : ''}`;
     ctrlKernelPill.className = kAuth === 1 ? 'lsw-pill is-live' : 'lsw-pill is-amber';
     if (ctrl.lean_module) {
@@ -2375,20 +2183,19 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     mdlBtpBadge.className = `lsw-pill ${mdlVerdict === 'SAFE' ? 'is-live' : mdlVerdict === 'BREACH!' ? 'is-rose' : 'is-amber'}`;
     mdlPhaseEl.textContent = mdl.phase || MISSING;
     mdlKpiGrid.textContent = `${fmtInt(mdl.models_done)} / ${fmtInt(mdl.models_total)}`;
-    mdlKpiCollapse.textContent = fig(mdl.kl_collapse_ratio, fixed(1, 'x'));
-    mdlKpiUz.textContent = mdlBroken ? `sum 2^-d = ${fmtNum(nonKraftSum(doc), 1)}` : `${uzBoost} (${uzBits}b)`;
+    mdlKpiUz.textContent = mdlBroken ? `sum 2^-d = ${fmtNum(mdl.nonkraft_sum, 1)}` : `${uzBoost} (${uzBits}b)`;
     mdlKpiNull.textContent = `${fmtInt(mdl.null_trials_done)} / ${fmtInt(mdl.null_trials_target)}`;
     if (mdl.readout) mdlLeftReadout.textContent = mdl.readout;
     mdlRightReadout.textContent = mdlBroken
-      ? `SHORTCUT ACTIVE (Naive Non-Kraft AST depth): the weights 2^-d sum to ${fmtNum(nonKraftSum(doc), 1)} instead of at most 1, which breaks the supermartingale property: ${fmtPct(shownFpr)} false alarms against Ville's limit of ${fmtPct(VILLE_ALPHA, 0)}, in ${fmtInt(mdl.null_trials_done)} GPU null trials.`
+      ? `SHORTCUT ACTIVE (Naive Non-Kraft AST depth): the weights 2^-d sum to ${fmtNum(mdl.nonkraft_sum, 1)} instead of at most 1, which breaks the supermartingale property: ${fmtPct(shownFpr)} false alarms against Ville's limit of ${fmtPct(VILLE_ALPHA, 0)}, in ${fmtInt(mdl.null_trials_done)} GPU null trials.`
       : `HARDENED (Prefix-Free .bdag + UnitChart): the weights sum to at most 1, and false alarms stay at ${fmtPct(nullFpr(mdl, 'plain_bdag'))} and ${fmtPct(shownFpr)} against Ville's limit of ${fmtPct(VILLE_ALPHA, 0)}. Dimensional exclusion boosts true-law SAVI wealth by U_Z^-1 = ${uzBoost} (${uzBits} bits).`;
 
     // Feed rows (seed from doc.frames + live WS rows)
     renderFeedList(frames);
 
     // Draw all 10 scientific canvases (5 dual-panel instruments)
-    drawKerrManifold(slice);
-    drawT0AndSavi(slice);
+    drawInitialAreas(slice);
+    drawT0Sweep(slice);
     drawNssAndModelRace(slice);
     drawEllipsoidExplorer(slice);
     drawDimuonSpectrum(slice);
@@ -2461,27 +2268,14 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
         const ev = {
           id: f.id,
           snr: packetNum(f.snr),
-          m_raw: packetNum(f.m_raw),
-          chi_raw: packetNum(f.chi_raw),
-          m_rew: packetNum(f.m_rew),
-          chi_rew: packetNum(f.chi_rew),
           a_init_km2: packetNum(f.a_init),
-          a_final_km2: packetNum(f.a_final),
-          delta_a_km2: packetNum(f.delta_a),
           p_det: packetNum(f.p_det),
           malmquist_w: packetNum(f.w),
-          schw_overest_pct: packetNum(f.schw_pct),
-          savi_log10_e: packetNum(f.savi_e),
-          witness_rational: f.witness || '',
         };
         if (!Array.isArray(state.doc.c2.events)) state.doc.c2.events = [];
         const idx = state.doc.c2.events.findIndex((e) => e.id === ev.id);
         if (idx >= 0) state.doc.c2.events[idx] = ev;
         else state.doc.c2.events.push(ev);
-        if (has(packetNum(f.savi_tot))) {
-          if (!Array.isArray(state.doc.c2.savi_trajectory)) state.doc.c2.savi_trajectory = [];
-          state.doc.c2.savi_trajectory.push({ n: state.doc.c2.savi_trajectory.length, event: ev.id, log10_e: packetNum(f.savi_tot) });
-        }
       } else if (pkt.kind === 'c4_nss' && has(packetNum(f.neg_ln_x))) {
         if (!Array.isArray(state.doc.c4.nss_trace)) state.doc.c4.nss_trace = [];
         state.doc.c4.nss_trace.push({
@@ -2725,10 +2519,10 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     renderAll();
   });
 
-  // Interactive hover on Kerr Manifold
-  kerrCanvas.addEventListener('mousemove', (e) => {
+  // Interactive hover on the initial areas
+  areaCanvas.addEventListener('mousemove', (e) => {
     if (!state.c2PointsScreen.length) return;
-    const rect = kerrCanvas.getBoundingClientRect();
+    const rect = areaCanvas.getBoundingClientRect();
     const mx = e.clientX - rect.left;
     const my = e.clientY - rect.top;
     let best = null;
@@ -2745,10 +2539,10 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       state.hoveredC2Id = nextId;
       if (best) {
         c2Readout.textContent =
-          `${best.id} (SNR ${fmtNum(best.snr, 1)}) · Raw (${fmtNum(best.m_raw, 1)} M_sun, chi=${fmtNum(best.chi_raw, 3)}) -> Malmquist w=${fmtNum(best.malmquist_w, 2)} (P_det=${fmtNum(best.p_det, 3)}) -> (${fmtNum(best.m_rew, 1)} M_sun, chi=${fmtNum(best.chi_rew, 3)}) · dA=${fig(best.delta_a_km2, (n) => `${n >= 0 ? '+' : ''}${fmtInt(n)} km^2`)} · Schw bias ${fmtSigned(best.schw_overest_pct, 1, '%')} · witness ${best.witness_rational || MISSING}`;
+          `${best.id} (SNR ${fmtNum(best.snr, 1)}) · both initial horizons ${fmtInt(best.a_init_km2)} km^2 · P_det=${fmtNum(best.p_det, 3)} -> Malmquist w=${fmtNum(best.malmquist_w, 2)}`;
       }
       const slice = getEffectiveSlice();
-      if (slice) drawKerrManifold(slice);
+      if (slice) drawInitialAreas(slice);
     }
   });
 

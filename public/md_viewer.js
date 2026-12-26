@@ -253,7 +253,10 @@ export function evaluateTrustContractHud(content, liveMeta = null, liveProofMap 
   else if (isAhead) state = 'R2_AHEAD';
   else state = 'R2_MATCH';
 
-  const verdict = state === 'RAT_FAIL' ? 'RATCHET BREACH' : 'CONTRACT VERIFIED';
+  const verdict =
+    state === 'RAT_FAIL' ? 'RATCHET BREACH' :
+    checked === 0 ? 'NOT CHECKED' :
+    checked < ratchets.length ? `${checked} OF ${ratchets.length} LIMITS CHECKED` : 'CONTRACT VERIFIED';
   const provenanceLabel = hasLiveR2
     ? `SOURCE: LIVE R2 @ ${liveSha}`
     : `SOURCE: STATIC FALLBACK @ ${pinnedSha ? pinnedSha.slice(0, 7) : String(ref).slice(0, 7)}`;
@@ -1026,7 +1029,7 @@ export function renderMarkdownDocument(analysis, opts = {}) {
       const stateCls =
         hud.state === 'RAT_FAIL' ? 'is-breach' :
         hud.state === 'R2_AHEAD' ? 'is-ahead' :
-        hud.state === 'FALLBACK' ? 'is-fallback' : 'is-verified';
+        hud.state === 'FALLBACK' || hud.checked < hud.ratchetCount ? 'is-fallback' : 'is-verified';
       hudEl.className = `lv-trust-hud ${stateCls}`;
       hudEl.dataset.trustState = hud.state;
 

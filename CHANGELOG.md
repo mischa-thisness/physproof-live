@@ -5,6 +5,18 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- **GPU Sweep Page (`public/data/lab-sweep.json`, `public/lab_sweep.js`):** numbers that the run did not measure are gone: the final black-hole masses and areas and the area-law evidence built on them, R-hat, the float64 comparison, the Bayes factors for shifted supernova data, a curve that was another one times 0.42, and 14 canaries that compared typed-in values with themselves. The limit on the new particle is called an expected limit, because it uses no observed counts. The page says that Lean checks 21 of the 249 control regions.
+- **Check Mark on the Wrong Proof (`public/kernel_ui.js`):** clicking a heavy proof while another one was running gave the heavy one the other's result.
+- **Labels That Claimed a Check (`public/neural_gate_ui.js`, `public/lab_ym.js`, `public/lab_magic.js`, `public/noetheron_ui.js`, `public/soc_metal_panel.js`, `public/lean_viewer.js`, `public/md_viewer.js`, `public/lab_v2.js`, `public/exhibits_ui.js`):** the pages now say when numbers are made up for a demo, when a kernel did not run, which certificates prove only a lower bound, that `cake_lpr` checked one test formula eight times, that no hardware trace is read, that only Lean files are linted, how many limits of `TRUST.md` were checked, that run receipts are not signed, and which paths are only a sketch.
+- **Unchecked Signatures (`crates/physproof-edge`, `src/actor_classify.ts`, `public/telemetry_ui.js`):** sending a `Signature-Agent` header no longer makes a visitor a verified agent, because nobody checks the signature. Only Cloudflare's list of known bots does.
+- **Proof Search Results (`public/engine_ui.js`, `public/docs_data.js`, `public/data/bench-v1.json`):** the held-out result 1 to 8 of 12 is no longer called a blind gain. The rules were written for these theorems and no AI model ran. The typed-in count of false greens per contestant is gone.
+- **News and Project Log (`public/data/live-stories.json`, `chronicle/milestones.json`):** five news entries and seven log entries carry a correction with its date.
+- **Colab Machines (`scripts/compute_telem.py`):** processor, core count and memory of a Colab session were fixed text. They are left out where the session list does not name them.
+- **Gate 15 (`scripts/gate15_trust_parity.py`):** it read no link of the glossary, because the keys there have quotes. It now reads all of them.
+
 ## [0.19.68] - 2026-12-26
 
 ### Added

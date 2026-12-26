@@ -303,7 +303,6 @@
       "dual_kernel_verified": 12,
       "median_nanoda_ms": 238.19,
       "median_noetheron_ms": 5.051,
-      "false_greens": 0,
       "ablation_arm": "cic0_primed",
       "rank": 1
     },
@@ -334,7 +333,6 @@
       "dual_kernel_verified": 12,
       "median_nanoda_ms": 134.32,
       "median_noetheron_ms": 3.41,
-      "false_greens": 0,
       "ablation_arm": "cic0_primed",
       "rank": 2
     },
@@ -365,7 +363,6 @@
       "dual_kernel_verified": 11,
       "median_nanoda_ms": 112.95,
       "median_noetheron_ms": 2.582,
-      "false_greens": 0,
       "ablation_arm": "forgesim_evolve_memory",
       "rank": 3
     },
@@ -396,7 +393,6 @@
       "dual_kernel_verified": 12,
       "median_nanoda_ms": 149.42,
       "median_noetheron_ms": 3.385,
-      "false_greens": 0,
       "ablation_arm": "forgesim_evolve_memory",
       "rank": 4
     }
@@ -2410,7 +2406,6 @@
           "dual_kernel_verified": 8,
           "median_nanoda_ms": 66.44,
           "median_noetheron_ms": 1.927,
-          "false_greens": 0,
           "rank": 1
         },
         {
@@ -2436,7 +2431,6 @@
           "dual_kernel_verified": 3,
           "median_nanoda_ms": 62.7,
           "median_noetheron_ms": 1.884,
-          "false_greens": 0,
           "rank": 2
         }
       ],
@@ -3031,7 +3025,6 @@
           "dual_kernel_verified": 12,
           "median_nanoda_ms": 238.19,
           "median_noetheron_ms": 5.051,
-          "false_greens": 0,
           "ablation_arm": "cic0_primed",
           "rank": 1
         },
@@ -3062,7 +3055,6 @@
           "dual_kernel_verified": 12,
           "median_nanoda_ms": 134.32,
           "median_noetheron_ms": 3.41,
-          "false_greens": 0,
           "ablation_arm": "cic0_primed",
           "rank": 2
         },
@@ -3093,7 +3085,6 @@
           "dual_kernel_verified": 11,
           "median_nanoda_ms": 112.95,
           "median_noetheron_ms": 2.582,
-          "false_greens": 0,
           "ablation_arm": "forgesim_evolve_memory",
           "rank": 3
         },
@@ -3124,7 +3115,6 @@
           "dual_kernel_verified": 12,
           "median_nanoda_ms": 149.42,
           "median_noetheron_ms": 3.385,
-          "false_greens": 0,
           "ablation_arm": "forgesim_evolve_memory",
           "rank": 4
         }

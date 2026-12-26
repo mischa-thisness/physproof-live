@@ -301,7 +301,7 @@ export function buildNoetheronCoAnchorPanel({
           icon: 'quorum',
           tiles: [
             { code: 'mm0-c', icon: 'audit', label: `${s.mm0Count}/${s.mm0Total} · ${s.mm0Ms}ms`, tone: 'pure', title: 'CC0 819-LOC C verifier.c (mm0-c -DBARE)' },
-            { code: 'cake_lpr', icon: 'audit', label: `${s.cakeCount}/${s.cakeTotal} · ${s.cakeMs}ms`, tone: 'pure', title: 'HOL4/CakeML verified LRAT checker' },
+            { code: 'cake_lpr', icon: 'audit', label: `1 test formula · ${s.cakeMs}ms`, tone: 'sorry', title: `HOL4/CakeML verified LRAT checker. All ${s.cakeTotal} runs checked the same fixed four-clause formula, so they say nothing about the ${s.cakeTotal} certificates.` },
             { code: 'Ethos', icon: 'verify', label: `${s.ethosCount}/${s.ethosTotal} strict`, tone: 'live', title: 'Ethos 0.3.0 Eunoia CPC checker' },
             { code: 'Carcara', icon: 'verify', label: `${s.carcaraCount}/${s.carcaraTotal} (${s.carcaraStrict} 0-hole)`, tone: 'neon', title: 'Carcara 1.2.0 Alethe SMT checker' },
           ],
@@ -321,8 +321,8 @@ export function buildNoetheronCoAnchorPanel({
     },
     {
       label: 'CC0 mm0-c -DBARE + CakeML',
-      val: `${s.mm0Count}/${s.mm0Total} + ${s.cakeCount}/${s.cakeTotal} PASS`,
-      meta: `819-LOC C mm0-c (0 Sorry, ${s.mm0Ms} ms) + HOL4/CakeML cake_lpr (${s.cakeMs} ms) · tampered controls rejected`,
+      val: `${s.mm0Count}/${s.mm0Total} PASS + 1 TEST FORMULA`,
+      meta: `819-LOC C mm0-c (0 Sorry, ${s.mm0Ms} ms) · tampered controls rejected · HOL4/CakeML cake_lpr (${s.cakeMs} ms) checked the same fixed formula ${s.cakeCount} times, not the certificates`,
       cls: 'is-e1',
     },
     {

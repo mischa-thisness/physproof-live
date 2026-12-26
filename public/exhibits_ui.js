@@ -1920,7 +1920,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
       for (const [mid, mlbl] of [
         ['crown', `ACTIVE Q4.11 CROWN (ρ=${d.rho_label || '31/32'})`],
         ['u0', 'DEAD-STICK u = 0 (UNSTABLE)'],
-        ['tamper', '1-LSB BIAS TAMPER (REJECTED)'],
+        ['tamper', '1-LSB BIAS TAMPER (SKETCH)'],
       ]) {
         const b = el('button', `exh-chip${ctrlMode === mid ? ' is-active' : ''}`, mlbl);
         b.type = 'button';
@@ -1941,7 +1941,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
           pts.push([x * 1.03 + 0.14 * v + 0.03, v * 1.03 - 0.18 * x + 0.02]);
         }
       }
-      ctrlPill.textContent = ctrlMode === 'crown' ? 'V(x\') <= (31/32) V(x) CONTRACTING' : ctrlMode === 'u0' ? 'DEAD-STICK DIVERGES' : '1-LSB TAMPER BREACHES LEAF';
+      ctrlPill.textContent = ctrlMode === 'crown' ? 'V(x\') <= (31/32) V(x) CONTRACTING' : ctrlMode === 'u0' ? 'DRAWING: NO CONTROL' : 'DRAWING: TAMPERED CONTROLLER';
       ctrlPill.className = `pill ${ctrlMode === 'crown' ? 'c-pure' : 'c-sorry'}`;
 
       const drawStep = (k) => {
@@ -1982,6 +1982,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
         ctx.fillStyle = '#94a3b8';
         ctx.fillText(`Format: ${d.q_format || MISSING}`, 374, 118);
         ctx.fillText('Click anywhere in ellipse to re-drop.', 374, 142);
+        ctx.fillText('Paths are a sketch, not a simulation.', 374, 160);
       };
 
       stopTraj = startBoundedAnim((f, instant) => {

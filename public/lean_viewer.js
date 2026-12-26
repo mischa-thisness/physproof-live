@@ -1537,7 +1537,7 @@ export function createLeanViewer(ctx = {}) {
     liveStrip.replaceChildren(frag);
   }
 
-  function renderLintBar(analysis) {
+  function renderLintBar(analysis, isLean) {
     const { lint, lines } = analysis;
     const frag = document.createDocumentFragment();
     const addChip = (label, cls, line = 0, tipKey = 'lv.lint.metrics') => {
@@ -1550,11 +1550,13 @@ export function createLeanViewer(ctx = {}) {
       frag.appendChild(b);
     };
 
-    addChip(`${lines.length} LOC · ${lint.theorems} thms / ${lint.decls} decls`, '', 0, 'lv.lint.metrics');
+    addChip(isLean ? `${lines.length} LOC · ${lint.theorems} thms / ${lint.decls} decls` : `${lines.length} LOC`, '', 0, 'lv.lint.metrics');
     if (analysis.imports?.length > 0) {
       addChip(`IMPORTS ×${analysis.imports.length}`, 'is-info', analysis.imports[0].line, 'lv.lint.imports');
     }
-    if (lint.sorrys.length === 0 && lint.axioms.length === 0 && lint.escapes.length === 0) {
+    if (!isLean) {
+      addChip('NO LINT FOR THIS LANGUAGE', '', 0, 'lv.lint.metrics');
+    } else if (lint.sorrys.length === 0 && lint.axioms.length === 0 && lint.escapes.length === 0) {
       addChip('LINT PASS · 0 SORRY · 0 ESCAPES', 'is-pure', 0, 'lv.lint.pass');
     } else {
       if (lint.sorrys.length > 0) addChip(`SORRY ×${lint.sorrys.length} (L${lint.sorrys[0]})`, 'is-warn', lint.sorrys[0], 'lv.lint.sorry');
@@ -2158,7 +2160,7 @@ export function createLeanViewer(ctx = {}) {
     }
     outlineSel.replaceChildren(oFrag);
 
-    renderLintBar(data.analysis);
+    renderLintBar(data.analysis, /\.lean$/i.test(data.relPath || ''));
     renderCode();
     if (lastPairedTarget && lastPairedTarget.modId < 0 && (lastPairedTarget.relPath === data.relPath || lastPairedTarget.modPath === data.modPath)) {
       lastPairedTarget = {
