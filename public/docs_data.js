@@ -92,16 +92,7 @@ export const DOC_TYPES = Object.freeze({
   },
 });
 
-export const DOC_TYPE_ORDER = Object.freeze([
-  'council',
-  'research',
-  'blueprint',
-  'receipt',
-  'launch',
-  'audit',
-  'trust',
-  'archive',
-]);
+export const DOC_TYPE_ORDER = Object.freeze(Object.keys(DOC_TYPES));
 
 export const DOC_SORT_MODES = Object.freeze([
   { id: 'newest', label: 'Newest First', desc: 'Chronological timeline grouped by recency (latest publications first).' },

@@ -1,7 +1,7 @@
 // PhysProof Live — Lazy Forever Cloudflare & Browser Telemetry Observatory
 // Loaded strictly on demand via import(assetUrl('/telemetry_ui.js')) when #telemetry or #agents-pop opens.
 
-const [{ loadUiWasm, uiHistogramEdges, uiHistogramLinear }, { createTelIcon, createGeoFlagPair, iconForFormFactor, iconForOs }, { stackSlices }, { MISSING, add, fig, fixed, has, percentOf, plain, ratioOf, sumOf }] = await Promise.all([
+const [{ loadUiWasm, uiHistogramEdges, uiHistogramLinear }, { createTelIcon, createGeoFlagPair, iconForFormFactor, iconForOs, svgNode: svgEl }, { stackSlices }, { MISSING, add, fig, fixed, has, percentOf, plain, ratioOf, sumOf }] = await Promise.all([
   import(`./ui_wasm.js${new URL(import.meta.url).search}`),
   import(`./tel_icons.js${new URL(import.meta.url).search}`),
   import(`./index_toolbar.js${new URL(import.meta.url).search}`),
@@ -18,7 +18,6 @@ const searchTime = (us) => fig(us, (n) => (n === 0 ? '<100µs' : `${n}µs`));
 const TEL_KIND_NUM = { boot: 0, resize: 1, gpu: 2, vitals: 3, heartbeat: 4, leave: 5, agent_req: 6 };
 const TEL_ROW_H = 24;
 const TEL_POOL_SIZE = 64;
-const SVG_NS = 'http://www.w3.org/2000/svg';
 const TTFB_EDGES = [25, 50, 75, 100, 150, 250, 400, 700, 1200];
 const TTFB_LABELS = ['<25ms', '25–50ms', '50–75ms', '75–100ms', '100–150ms', '150–250ms', '250–400ms', '400–700ms', '700–1.2s', '1.2s+'];
 const BOOT_EDGES = [10, 20, 30, 45, 70, 110, 180, 300, 600];
@@ -32,10 +31,10 @@ const RECENCY_LABELS = ['≤90s LIVE', '≤10m', '≤1h', '≤6h', '≤24h', '�
 /** Only Cloudflare's bot list checks who an agent is. Older records also count a signature header that nobody checked. */
 const isCheckedAgent = (s) => Boolean(s.agent_verified) && (s.agent_signals || []).some((signal) => signal.startsWith('cf:'));
 
-function svgEl(tag, attrs = {}) {
-  const n = document.createElementNS(SVG_NS, tag);
-  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
-  return n;
+/** "Name (Vendor)" of an AI agent, or '' if it has no name. */
+function agentLabel(s) {
+  if (!s.agent_name) return '';
+  return s.agent_vendor ? `${s.agent_name} (${s.agent_vendor})` : s.agent_name;
 }
 
 function edgePosX(val, edges, W) {
@@ -308,11 +307,7 @@ export function createTelemetryUi(ctx) {
             const m = new Map();
             for (const s of nonHuman) {
               if (getSessionActorClass(s) !== 'agent') continue;
-              const lbl = s.agent_name
-                ? s.agent_vendor
-                  ? `${s.agent_name} (${s.agent_vendor})`
-                  : s.agent_name
-                : s.browser || 'AI Agent';
+              const lbl = agentLabel(s) || s.browser || 'AI Agent';
               m.set(lbl, (m.get(lbl) || 0) + 1);
             }
             return [...m.entries()].sort((a, b) => b[1] - a[1]);
@@ -333,11 +328,7 @@ export function createTelemetryUi(ctx) {
           telCohort = 'agents';
           telCohortUserPicked = true;
           const match = nonHuman.find((s) => {
-            const sLbl = s.agent_name
-              ? s.agent_vendor
-                ? `${s.agent_name} (${s.agent_vendor})`
-                : s.agent_name
-              : s.browser || '';
+            const sLbl = agentLabel(s) || s.browser || '';
             return sLbl === lbl || (s.agent_name && lbl.startsWith(s.agent_name));
           });
           if (match) selectedSid = match.sid;
@@ -588,21 +579,8 @@ export function createTelemetryUi(ctx) {
     try {
       const mod = await loadLogWasmFactory();
       const st = await mod.createWasmLogStore();
-      if (telFallbackEvents.length) {
-        const items = telFallbackEvents.map((ev) => {
-          const seq = Number(ev.seq) || 0;
-          return {
-            seq,
-            ts: ev.ts || 0,
-            kindNum: TEL_KIND_NUM[ev.kind] ?? 0,
-            flags: ev.source === 'ae_backfill' ? 1 : 0,
-            searchText: telEventSearchText(ev, seq),
-            obj: ev,
-          };
-        });
-        st.pushBatch(items);
-      }
       telLogStore = st;
+      ingestTelBatch(telFallbackEvents);
       ctx.setSharedSparkWasm(st);
       telFallbackEvents = [];
       telFallbackSeqSet.clear();
@@ -817,6 +795,22 @@ export function createTelemetryUi(ctx) {
       return svg;
     };
 
+    const histogramSvg = (hist, clsOf, { minWidth = 4, gap = 2 } = {}) => {
+      const svg = makeBaseSvg();
+      const slotW = W / hist.counts.length;
+      hist.counts.forEach((c, i) => {
+        const height = c > 0 ? Math.max(2.5, Math.round(((H - 4) * c) / Math.max(1, hist.maxBin))) : 1;
+        svg.appendChild(svgEl('rect', {
+          x: (i * slotW + gap / 2).toFixed(1),
+          y: H - 1 - height,
+          width: Math.max(minWidth, slotW - gap).toFixed(1),
+          height,
+          class: c > 0 ? clsOf(i) : 'hsvg-bar-muted',
+        }));
+      });
+      return svg;
+    };
+
     // 1. ACTIVE NOW — 7-bucket session recency decay histogram
     const recAges = arr.map((s) => (s.live ? 1 : Math.max(1000, now - (s.last_seen || now))));
     const recHist = calcHistEdges(recAges, RECENCY_EDGES, false);
@@ -955,17 +949,7 @@ export function createTelemetryUi(ctx) {
     const ttfbVals = arr.map((s) => Number(s.ttfb_ms) || 0).filter((v) => v > 0);
     const ttfbHist = calcHistEdges(ttfbVals, TTFB_EDGES, true);
     {
-      const svg = makeBaseSvg();
-      const B = ttfbHist.counts.length;
-      const maxC = Math.max(1, ttfbHist.maxBin);
-      const slotW = W / B;
-      const bw = Math.max(4, slotW - 2);
-      for (let i = 0; i < B; i++) {
-        const c = ttfbHist.counts[i];
-        const bh = c > 0 ? Math.max(2.5, Math.round(((H - 4) * c) / maxC)) : 1;
-        const cls = c === 0 ? 'hsvg-bar-muted' : i <= 3 ? 'hsvg-bar-pure' : i <= 5 ? 'hsvg-bar-live' : 'hsvg-bar-sorry';
-        svg.appendChild(svgEl('rect', { x: (i * slotW + 1).toFixed(1), y: H - 1 - bh, width: bw.toFixed(1), height: bh, class: cls }));
-      }
+      const svg = histogramSvg(ttfbHist, (i) => (i <= 3 ? 'hsvg-bar-pure' : i <= 5 ? 'hsvg-bar-live' : 'hsvg-bar-sorry'));
       const x50 = edgePosX(qTtfb.p50, TTFB_EDGES, W);
       const x95 = edgePosX(qTtfb.p95, TTFB_EDGES, W);
       if (x95 > 0) svg.appendChild(svgEl('line', { x1: x95.toFixed(1), y1: 1, x2: x95.toFixed(1), y2: H - 1, class: 'hsvg-cursor-p95' }));
@@ -979,17 +963,7 @@ export function createTelemetryUi(ctx) {
     const bootVals = arr.map((s) => Number(s.cold_boot_ms) || 0).filter((v) => v > 0);
     const bootHist = calcHistEdges(bootVals, BOOT_EDGES, true);
     {
-      const svg = makeBaseSvg();
-      const B = bootHist.counts.length;
-      const maxC = Math.max(1, bootHist.maxBin);
-      const slotW = W / B;
-      const bw = Math.max(4, slotW - 2);
-      for (let i = 0; i < B; i++) {
-        const c = bootHist.counts[i];
-        const bh = c > 0 ? Math.max(2.5, Math.round(((H - 4) * c) / maxC)) : 1;
-        const cls = c === 0 ? 'hsvg-bar-muted' : i <= 1 ? 'hsvg-bar-pure' : i <= 4 ? 'hsvg-bar-live' : 'hsvg-bar-sorry';
-        svg.appendChild(svgEl('rect', { x: (i * slotW + 1).toFixed(1), y: H - 1 - bh, width: bw.toFixed(1), height: bh, class: cls }));
-      }
+      const svg = histogramSvg(bootHist, (i) => (i <= 1 ? 'hsvg-bar-pure' : i <= 4 ? 'hsvg-bar-live' : 'hsvg-bar-sorry'));
       const xSla = edgePosX(20, BOOT_EDGES, W);
       const x50 = edgePosX(qBoot.p50, BOOT_EDGES, W);
       if (xSla > 0) svg.appendChild(svgEl('line', { x1: xSla.toFixed(1), y1: 0.5, x2: xSla.toFixed(1), y2: H - 1, class: 'hsvg-cursor-sla' }));
@@ -1072,23 +1046,8 @@ export function createTelemetryUi(ctx) {
     const hzVals = arr.map((s) => Number(s.hz) || 0).filter((v) => v > 0);
     const hzHist = calcHistEdges(hzVals, HZ_EDGES, true);
     {
-      const svg = makeBaseSvg();
-      const B = hzHist.counts.length;
-      const maxC = Math.max(1, hzHist.maxBin);
-      const slotW = W / B;
-      const bw = Math.max(7, slotW - 3.5);
       const hzCls = ['hsvg-bar-slate', 'hsvg-bar', 'hsvg-bar-live', 'hsvg-bar-live', 'hsvg-bar-neon'];
-      for (let i = 0; i < B; i++) {
-        const c = hzHist.counts[i];
-        const bh = c > 0 ? Math.max(2.5, Math.round(((H - 4) * c) / maxC)) : 1;
-        svg.appendChild(svgEl('rect', {
-          x: (i * slotW + 1.75).toFixed(1),
-          y: H - 1 - bh,
-          width: bw.toFixed(1),
-          height: bh,
-          class: c > 0 ? hzCls[i] : 'hsvg-bar-muted',
-        }));
-      }
+      const svg = histogramSvg(hzHist, (i) => hzCls[i], { minWidth: 7, gap: 3.5 });
       const tip = HZ_LABELS.map((l, i) => `${l}: ${inBins(hzHist, i)}`).join(' · ');
       mountTelViz('tel-viz-hz', svg, `${inBins(hzHist, 4)} @240 · ${inBins(hzHist, 2, 3)} @120Hz`, hudTelHzBtn, tip);
     }
@@ -1739,26 +1698,11 @@ export function createTelemetryUi(ctx) {
       inspectorEl.replaceChildren();
     }
 
-    const tally = (fn) => {
-      const m = new Map();
-      for (const x of arr) {
-        const k = fn(x) || 'unknown';
-        m.set(k, (m.get(k) || 0) + 1);
-      }
-      return [...m.entries()].sort((a, b) => b[1] - a[1]);
-    };
+    const tally = (fn) => aggTally(fn).pairs;
     const fromSnapPairs = (list) => (Array.isArray(list) ? list.map((x) => [x.label, x.count]) : []);
     const agentPairs = useSnapTotals && snapCohortBreakdowns
       ? fromSnapPairs(snapCohortBreakdowns.agents)
-      : tally((x) =>
-          x.agent_name
-            ? x.agent_vendor
-              ? `${x.agent_name} (${x.agent_vendor})`
-              : x.agent_name
-            : getSessionActorClass(x) === 'agent'
-              ? x.browser
-              : ''
-        ).filter(([k]) => k && k !== 'unknown');
+      : tally((x) => agentLabel(x) || (getSessionActorClass(x) === 'agent' ? x.browser : '')).filter(([k]) => k && k !== 'unknown');
     const agentKindPairs = useSnapTotals && snapCohortBreakdowns
       ? fromSnapPairs(snapCohortBreakdowns.agent_kinds)
       : tally((x) => x.agent_kind || '').filter(([k]) => k && k !== 'unknown');
@@ -1787,18 +1731,21 @@ export function createTelemetryUi(ctx) {
       return [...m.entries()].sort((a, b) => b[1] - a[1]);
     })();
 
+    const agentCards = [
+      ...(effectiveCohort !== 'human' && (agentPairs.length || effectiveCohort === 'agents')
+        ? [
+            ['AI AGENTS', agentPairs.length ? agentPairs : [['none recorded yet', 0]]],
+            ['AGENT KINDS', agentKindPairs.length ? agentKindPairs : [['none recorded yet', 0]]],
+            ...(mcpToolPairs.length || effectiveCohort === 'agents'
+              ? [['TOP MCP TOOLS', mcpToolPairs.length ? mcpToolPairs : [['no tool calls yet', 0]]]]
+              : []),
+          ]
+        : []),
+      ...(effectiveCohort === 'all' ? [['ACTOR MIX', actorMixPairs]] : []),
+    ];
     const cards = useSnapTotals && snapCohortBreakdowns
       ? [
-          ...(effectiveCohort !== 'human' && (agentPairs.length || effectiveCohort === 'agents')
-            ? [
-                ['AI AGENTS', agentPairs.length ? agentPairs : [['none recorded yet', 0]]],
-                ['AGENT KINDS', agentKindPairs.length ? agentKindPairs : [['none recorded yet', 0]]],
-                ...(mcpToolPairs.length || effectiveCohort === 'agents'
-                  ? [['TOP MCP TOOLS', mcpToolPairs.length ? mcpToolPairs : [['no tool calls yet', 0]]]]
-                  : []),
-              ]
-            : []),
-          ...(effectiveCohort === 'all' ? [['ACTOR MIX', actorMixPairs]] : []),
+          ...agentCards,
           ['BROWSERS / CLIENTS', fromSnapPairs(snapCohortBreakdowns.browsers)],
           ['OS / VENDORS', fromSnapPairs(snapCohortBreakdowns.os)],
           ['FORM FACTORS', fromSnapPairs(snapCohortBreakdowns.form_factors)],
@@ -1808,16 +1755,7 @@ export function createTelemetryUi(ctx) {
           ['PROTOCOLS', fromSnapPairs(snapCohortBreakdowns.protocols)],
         ]
       : [
-          ...(effectiveCohort !== 'human' && (agentPairs.length || effectiveCohort === 'agents')
-            ? [
-                ['AI AGENTS', agentPairs.length ? agentPairs : [['none recorded yet', 0]]],
-                ['AGENT KINDS', agentKindPairs.length ? agentKindPairs : [['none recorded yet', 0]]],
-                ...(mcpToolPairs.length || effectiveCohort === 'agents'
-                  ? [['TOP MCP TOOLS', mcpToolPairs.length ? mcpToolPairs : [['no tool calls yet', 0]]]]
-                  : []),
-              ]
-            : []),
-          ...(effectiveCohort === 'all' ? [['ACTOR MIX', actorMixPairs]] : []),
+          ...agentCards,
           ['BROWSERS / CLIENTS', tally((x) => x.browser)],
           ['OS / VENDORS', tally((x) => (getSessionActorClass(x) === 'agent' && x.agent_vendor ? x.agent_vendor : `${x.os} (${x.cpu_arch})`))],
           ['FORM FACTORS', tally((x) => x.form_factor)],

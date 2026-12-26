@@ -417,11 +417,6 @@ export interface FetchedSourceErr {
 
 export type FetchedSourceResult = FetchedSourceOk | FetchedSourceErr;
 
-export const SOURCE_RESPONSE_LOCK_HEADERS: Readonly<Record<string, string>> = {
-  'Content-Type': 'application/json; charset=utf-8',
-  'X-Content-Type-Options': 'nosniff',
-};
-
 export function buildSourceJsonResponse(
   data: unknown,
   status = 200,

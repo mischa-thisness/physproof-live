@@ -1769,11 +1769,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       } else {
         retryMissingFiles();
         drawAll(true);
-        if (playBtn && !running) {
-    playBtn.textContent = 'PLAY';
-    playBtn.setAttribute('aria-pressed', 'false');
-  }
-  startLoop();
+        startLoop();
         if (liveOn && !liveWs) setLiveStream(true);
       }
     },

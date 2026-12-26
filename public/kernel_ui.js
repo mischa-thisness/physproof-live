@@ -285,24 +285,7 @@ export function createKernelVerifier({
       const targets = allVisible.filter((it) => !isHeavyAuditProfile(it));
       if (!targets.length) {
         if (heavySkipped.length) {
-          const cert = document.createElement('div');
-          cert.className = 'k-cert';
-          const banner = document.createElement('div');
-          banner.className = 'k-banner k-err';
-          const sp = document.createElement('span');
-          sp.textContent = `${heavySkipped.length} Desktop Heavy Audit closure(s) skipped by Verify All — click an item to confirm.`;
-          const xBtn = document.createElement('button');
-          xBtn.type = 'button';
-          xBtn.className = 'k-banner-x';
-          xBtn.dataset.tipKey = 'kernel.dismiss';
-          xBtn.textContent = '✕';
-          xBtn.addEventListener('click', () => {
-            renderResult([]);
-            statusEl.textContent = 'READY';
-          });
-          banner.append(sp, xBtn);
-          cert.appendChild(banner);
-          renderResult([cert]);
+          renderResult([bannerCert('err', `${heavySkipped.length} Desktop Heavy Audit closure(s) skipped by Verify All — click an item to confirm.`)]);
           statusEl.textContent = 'HEAVY AUDIT SKIPPED';
         }
         return;
@@ -329,30 +312,18 @@ export function createKernelVerifier({
       batchCancel = false;
       verifyAllBtn.textContent = 'VERIFY ALL';
       if (okCount > 0) {
-        const cert = document.createElement('div');
-        cert.className = 'k-cert';
-        const banner = document.createElement('div');
-        banner.className = okCount === targets.length && !stopped ? 'k-banner k-ok' : 'k-banner k-err';
-        const sp = document.createElement('span');
         const totStr = fmtMs(totalMs);
         const heavyNote = heavySkipped.length
           ? ` · ${heavySkipped.length} heavy audit skipped (click to confirm)`
           : '';
-        sp.textContent = stopped
-          ? `BATCH STOPPED · ${okCount}/${targets.length} verified (${fig(totalDecls)} decls · ${totStr} CPU)${heavyNote}`
-          : `✓ BATCH VERIFIED ${okCount}/${targets.length} CLOSURES ON YOUR CPU (${fig(totalDecls)} decls · ${totStr})${heavyNote}`;
-        const xBtn = document.createElement('button');
-        xBtn.type = 'button';
-        xBtn.className = 'k-banner-x';
-        xBtn.dataset.tipKey = 'kernel.dismiss';
-        xBtn.textContent = '✕';
-        xBtn.addEventListener('click', () => {
-          renderResult([]);
-          statusEl.textContent = 'READY';
-        });
-        banner.append(sp, xBtn);
-        cert.appendChild(banner);
-        renderResult([cert]);
+        renderResult([
+          bannerCert(
+            okCount === targets.length && !stopped ? 'ok' : 'err',
+            stopped
+              ? `BATCH STOPPED · ${okCount}/${targets.length} verified (${fig(totalDecls)} decls · ${totStr} CPU)${heavyNote}`
+              : `✓ BATCH VERIFIED ${okCount}/${targets.length} CLOSURES ON YOUR CPU (${fig(totalDecls)} decls · ${totStr})${heavyNote}`
+          ),
+        ]);
         statusEl.textContent = `${okCount}/${targets.length} OK · ${totStr}`;
       }
     });
@@ -460,6 +431,36 @@ export function createKernelVerifier({
     return manifest;
   }
 
+  /** A result card whose banner has a button that closes it. `state` is ok or err. */
+  function bannerCert(state, text) {
+    const cert = document.createElement('div');
+    cert.className = 'k-cert';
+    const banner = document.createElement('div');
+    banner.className = `k-banner k-${state}`;
+    const txt = document.createElement('span');
+    txt.textContent = text;
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'k-banner-x';
+    close.dataset.tipKey = 'kernel.dismiss';
+    close.setAttribute('aria-label', 'Dismiss result');
+    close.textContent = '✕';
+    close.addEventListener('click', () => {
+      renderResult([]);
+      statusEl.textContent = 'READY';
+    });
+    banner.append(txt, close);
+    cert.appendChild(banner);
+    return cert;
+  }
+
+  function cancelHeavyAudit() {
+    activeKey = null;
+    syncCardHighlights(null);
+    renderResult([]);
+    statusEl.textContent = 'READY';
+  }
+
   function syncCardHighlights(busyPct = null) {
     for (const [k, card] of cardByKey.entries()) {
       const isAct = k === activeKey;
@@ -551,15 +552,6 @@ export function createKernelVerifier({
       tier.className = 'pill';
       tier.textContent = item.tier || proofDomain(item).toUpperCase();
       right.appendChild(tier);
-
-      if (item.zero_axioms === true || verifiedStats.get(key)?.zero_axioms === true) {
-        const cic0Pill = document.createElement('span');
-        cic0Pill.className = 'pill k-pill-cic0';
-        cic0Pill.dataset.tipKey = 'kernel.pill.cic0';
-        cic0Pill.textContent = 'CIC_0';
-        right.appendChild(cic0Pill);
-        cic0PillByKey.set(key, cic0Pill);
-      }
 
       if (isHeavy) {
         const heavyPill = document.createElement('span');
@@ -685,12 +677,7 @@ export function createKernelVerifier({
       dismissBtn.dataset.tipKey = 'kernel.dismiss';
       dismissBtn.setAttribute('aria-label', 'Cancel heavy audit');
       dismissBtn.textContent = '✕';
-      dismissBtn.addEventListener('click', () => {
-        activeKey = null;
-        syncCardHighlights(null);
-        renderResult([]);
-        statusEl.textContent = 'READY';
-      });
+      dismissBtn.addEventListener('click', cancelHeavyAudit);
       head.append(title, dismissBtn);
 
       const body = document.createElement('div');
@@ -713,12 +700,7 @@ export function createKernelVerifier({
       cancelBtn.className = 'btn btn-xs';
       cancelBtn.dataset.tipKey = 'kernel.heavy.cancel';
       cancelBtn.textContent = 'CANCEL';
-      cancelBtn.addEventListener('click', () => {
-        activeKey = null;
-        syncCardHighlights(null);
-        renderResult([]);
-        statusEl.textContent = 'READY';
-      });
+      cancelBtn.addEventListener('click', cancelHeavyAudit);
       actions.append(confirmBtn, cancelBtn);
 
       guard.append(head, body, actions);
@@ -789,27 +771,13 @@ export function createKernelVerifier({
             else activeKey = null;
             syncCardHighlights(null);
 
-            const cert = document.createElement('div');
-            cert.className = tier0 ? 'k-cert is-tier0' : 'k-cert';
-
-            const banner = document.createElement('div');
-            banner.className = proved ? 'k-banner k-ok' : 'k-banner k-err';
-            const bannerTxt = document.createElement('span');
-            bannerTxt.textContent = proved
-              ? `✓ KERNEL VERIFIED IN BROWSER (${fig(r.decls_checked)} declarations, 0 errors)`
-              : `✗ ${r.ok ? 'NOT PROVED' : 'KERNEL REJECTED'}: ${r.objection || 'unknown error'}`;
-            const clearBtn = document.createElement('button');
-            clearBtn.type = 'button';
-            clearBtn.className = 'k-banner-x';
-            clearBtn.dataset.tipKey = 'kernel.dismiss';
-            clearBtn.setAttribute('aria-label', 'Dismiss certificate');
-            clearBtn.textContent = '✕';
-            clearBtn.addEventListener('click', () => {
-              renderResult([]);
-              statusEl.textContent = 'READY';
-            });
-            banner.append(bannerTxt, clearBtn);
-            cert.appendChild(banner);
+            const cert = bannerCert(
+              proved ? 'ok' : 'err',
+              proved
+                ? `✓ KERNEL VERIFIED IN BROWSER (${fig(r.decls_checked)} declarations, 0 errors)`
+                : `✗ ${r.ok ? 'NOT PROVED' : 'KERNEL REJECTED'}: ${r.objection || 'unknown error'}`
+            );
+            if (tier0) cert.classList.add('is-tier0');
 
             if (tier0) {
               const tier0Badge = document.createElement('div');
@@ -897,12 +865,7 @@ export function createKernelVerifier({
                 url: `https://physproof.thisness.us/#verify/${encodeURIComponent(item.key || item.decl)}`,
                 filename: `physproof-proof-${item.key || 'verified'}`,
               });
-              const loadReceipt = () => {
-                const v = (() => {
-                  try { return new URL(import.meta.url).searchParams.get('v') || ''; } catch { return ''; }
-                })();
-                return import(v ? `./receipt_card.js?v=${encodeURIComponent(v)}` : './receipt_card.js');
-              };
+              const loadReceipt = () => import(assetUrl('./receipt_card.js'));
               const copySvgBtn = document.createElement('button');
               copySvgBtn.type = 'button';
               copySvgBtn.className = 'btn btn-xs';

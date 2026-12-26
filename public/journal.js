@@ -115,10 +115,7 @@ const GROUNDING_SERIES = [
 let _receiptModPromise = null;
 function loadReceiptCardMod() {
   if (!_receiptModPromise) {
-    const v = (() => {
-      try { return new URL(import.meta.url).searchParams.get('v') || ''; } catch { return ''; }
-    })();
-    _receiptModPromise = import(v ? `./receipt_card.js?v=${encodeURIComponent(v)}` : './receipt_card.js');
+    _receiptModPromise = import(assetUrl('./receipt_card.js'));
   }
   return _receiptModPromise;
 }
@@ -935,6 +932,28 @@ export async function mountJournalView(rootEl, opts = {}) {
     rootEl.appendChild(topFab);
   }
 
+  function makeLinkButton(lk) {
+    const k = String(lk.kind);
+    const prefix = k === 'article' ? '⊢ ' : k === 'verify' ? '✓ ' : k === 'lab' ? '⚗ ' : k === 'soc' ? '⬡ ' : k === 'engine' ? '⚡ ' : '⚙ ';
+    const btn = domEl('button', `btn btn-xs j-ms-link is-${k}`, `${prefix}${lk.label} ↗`);
+    btn.type = 'button';
+    btn.dataset.tipKey = 'journal.ms_link';
+    if (k === 'article' && lk.repo) {
+      btn.dataset.docRepo = lk.repo;
+      btn.dataset.docPath = lk.target;
+    } else {
+      btn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        if (k === 'verify') onVerifyProof?.(lk.target);
+        else if (k === 'soc') onOpenSiliconBlock?.(lk.target === 'soc' ? null : lk.target);
+        else if (k === 'os') onOpenRiscv?.();
+        else if (k === 'engine') { location.hash = '#engine'; }
+        else if (k === 'lab') { location.hash = lk.target === 'bell' ? '#lab' : `#lab/${lk.target}`; }
+      });
+    }
+    return btn;
+  }
+
   function jumpToSection(secId) {
     const tgt = rootEl.querySelector(`#${secId}`);
     if (tgt) tgt.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -960,12 +979,7 @@ export async function mountJournalView(rootEl, opts = {}) {
     anchorBar.dataset.wired = '1';
     anchorBar.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-j-jump]');
-      if (!btn) return;
-      for (const b of anchorBar.querySelectorAll('[data-j-jump]')) {
-        b.classList.toggle('active', b === btn);
-      }
-      const tgt = rootEl.querySelector(`#${btn.dataset.jJump}`);
-      if (tgt) tgt.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (btn) jumpToSection(btn.dataset.jJump);
     });
   }
 
@@ -1658,25 +1672,7 @@ export async function mountJournalView(rootEl, opts = {}) {
       if (Array.isArray(m.links) && m.links.length > 0) {
         for (const lk of m.links) {
           if (!lk?.kind || !lk?.target) continue;
-          const k = String(lk.kind);
-          const prefix = k === 'article' ? '⊢ ' : k === 'verify' ? '✓ ' : k === 'lab' ? '⚗ ' : k === 'soc' ? '⬡ ' : k === 'engine' ? '⚡ ' : '⚙ ';
-          const btn = domEl('button', `btn btn-xs j-ms-link is-${k}`, `${prefix}${lk.label} ↗`);
-          btn.type = 'button';
-          btn.dataset.tipKey = 'journal.ms_link';
-          if (k === 'article' && lk.repo) {
-            btn.dataset.docRepo = lk.repo;
-            btn.dataset.docPath = lk.target;
-          } else {
-            btn.addEventListener('click', (ev) => {
-              ev.stopPropagation();
-              if (k === 'verify') onVerifyProof?.(lk.target);
-              else if (k === 'soc') onOpenSiliconBlock?.(lk.target === 'soc' ? null : lk.target);
-              else if (k === 'os') onOpenRiscv?.();
-              else if (k === 'engine') { location.hash = '#engine'; }
-              else if (k === 'lab') { location.hash = lk.target === 'bell' ? '#lab' : `#lab/${lk.target}`; }
-            });
-          }
-          linksRow.appendChild(btn);
+          linksRow.appendChild(makeLinkButton(lk));
         }
       }
       const msReceiptSpec = () => ({
@@ -2232,24 +2228,7 @@ export async function mountJournalView(rootEl, opts = {}) {
           const linksRow = domEl('div', 'j-ms-links');
           for (const lk of ex.links) {
             if (!lk?.kind || !lk?.target) continue;
-            const k = String(lk.kind);
-            const prefix = k === 'article' ? '⊢ ' : k === 'verify' ? '✓ ' : k === 'lab' ? '⚗ ' : k === 'soc' ? '⬡ ' : '⚙ ';
-            const btn = domEl('button', `btn btn-xs j-ms-link is-${k}`, `${prefix}${lk.label} ↗`);
-            btn.type = 'button';
-            btn.dataset.tipKey = 'journal.ms_link';
-            if (k === 'article' && lk.repo) {
-              btn.dataset.docRepo = lk.repo;
-              btn.dataset.docPath = lk.target;
-            } else {
-              btn.addEventListener('click', (ev) => {
-                ev.stopPropagation();
-                if (k === 'verify') onVerifyProof?.(lk.target);
-                else if (k === 'soc') onOpenSiliconBlock?.(lk.target === 'soc' ? null : lk.target);
-                else if (k === 'os') onOpenRiscv?.();
-                else if (k === 'lab') { location.hash = lk.target === 'bell' ? '#lab' : `#lab/${lk.target}`; }
-              });
-            }
-            linksRow.appendChild(btn);
+            linksRow.appendChild(makeLinkButton(lk));
           }
           if (linksRow.childNodes.length) card.appendChild(linksRow);
         }

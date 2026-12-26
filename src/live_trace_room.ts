@@ -193,6 +193,23 @@ export interface BuildSnapshot {
   recent_runs: BuildRunSummary[];
 }
 
+/** The columns of `build_runs` that are read back. A query may select fewer of them. */
+interface BuildRunRow extends Record<string, SqlStorageValue> {
+  run_id: string;
+  status: string;
+  target: string;
+  started_at: number;
+  updated_at: number;
+  finished_at: number;
+  host_json: string;
+  summary_json: string;
+  sample_count: number;
+  module_count: number;
+  last_cpu_pct: number | null;
+  last_ram_used_gb: number | null;
+  tally_json: string;
+}
+
 export interface BuildDelta {
   run_id: string;
   status: string;
@@ -206,18 +223,7 @@ export interface BuildDelta {
   total_samples?: number;
   samples_downsampled?: boolean;
   tally?: BuildTally;
-  modules: Array<{
-    id: number;
-    ts: number;
-    module: string;
-    phase: string;
-    elapsed_ms: number;
-    elab_ms: number;
-    kernel_ms: number;
-    heartbeats: number;
-    axioms: string[];
-    status: string;
-  }>;
+  modules: BuildSnapshot['modules'];
   last_cpu_pct?: number;
   last_ram_used_gb?: number;
 }
@@ -1239,21 +1245,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
     return { status, build };
   }
 
-  private mapBuildRunSummary(r: {
-    run_id: string;
-    status: string;
-    target: string;
-    started_at: number;
-    updated_at: number;
-    finished_at: number;
-    host_json: string;
-    summary_json: string;
-    sample_count: number;
-    module_count: number;
-    last_cpu_pct: number | null;
-    last_ram_used_gb: number | null;
-    tally_json: string;
-  }): BuildRunSummary {
+  private mapBuildRunSummary(r: BuildRunRow): BuildRunSummary {
     let host: BuildHostInfo = {};
     let sm: BuildSummaryInfo = {};
     try { host = JSON.parse(r.host_json) as BuildHostInfo; } catch (_) {}
@@ -1299,21 +1291,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
     const safeLimit = Math.max(1, Math.min(MAX_RUN_SUMMARIES, Math.floor(limit) || MAX_RUN_SUMMARIES));
     const safeOffset = Math.max(0, Math.floor(offset) || 0);
     const rows = this.ctx.storage.sql
-      .exec<{
-        run_id: string;
-        status: string;
-        target: string;
-        started_at: number;
-        updated_at: number;
-        finished_at: number;
-        host_json: string;
-        summary_json: string;
-        sample_count: number;
-        module_count: number;
-        last_cpu_pct: number | null;
-        last_ram_used_gb: number | null;
-        tally_json: string;
-      }>(
+      .exec<BuildRunRow>(
         `SELECT run_id, status, target, started_at, updated_at, finished_at, host_json, summary_json,
                 sample_count, module_count, last_cpu_pct, last_ram_used_gb, tally_json
          FROM build_runs
@@ -1328,33 +1306,12 @@ export class LiveTraceRoom extends DurableObject<Env> {
   }
 
   private readBuildSnapshot(targetRunId?: string, includeRecentRuns = true, wireSafe = false): BuildSnapshot | null {
-    const latest = targetRunId
-      ? this.ctx.storage.sql
-          .exec<{
-            run_id: string;
-            status: string;
-            target: string;
-            started_at: number;
-            updated_at: number;
-            finished_at: number;
-            host_json: string;
-            summary_json: string;
-            tally_json: string;
-          }>('SELECT * FROM build_runs WHERE run_id = ? LIMIT 1', targetRunId)
-          .toArray()[0]
-      : this.ctx.storage.sql
-          .exec<{
-            run_id: string;
-            status: string;
-            target: string;
-            started_at: number;
-            updated_at: number;
-            finished_at: number;
-            host_json: string;
-            summary_json: string;
-            tally_json: string;
-          }>('SELECT * FROM build_runs ORDER BY updated_at DESC LIMIT 1')
-          .toArray()[0];
+    const latest = this.ctx.storage.sql
+      .exec<BuildRunRow>(
+        `SELECT * FROM build_runs ${targetRunId ? 'WHERE run_id = ?' : 'ORDER BY updated_at DESC'} LIMIT 1`,
+        ...(targetRunId ? [targetRunId] : [])
+      )
+      .toArray()[0];
 
     if (!latest) return null;
 
@@ -1458,18 +1415,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
     recent_runs: BuildRunSummary[];
   } | null> {
     const latest = this.ctx.storage.sql
-      .exec<{
-        run_id: string;
-        status: string;
-        target: string;
-        started_at: number;
-        updated_at: number;
-        finished_at: number;
-        host_json: string;
-        summary_json: string;
-        sample_count: number;
-        module_count: number;
-      }>('SELECT run_id, status, target, started_at, updated_at, finished_at, host_json, summary_json, sample_count, module_count FROM build_runs ORDER BY updated_at DESC LIMIT 1')
+      .exec<BuildRunRow>('SELECT run_id, status, target, started_at, updated_at, finished_at, host_json, summary_json, sample_count, module_count FROM build_runs ORDER BY updated_at DESC LIMIT 1')
       .toArray()[0];
     if (!latest) return null;
     let host: BuildHostInfo = {};
@@ -1479,21 +1425,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
 
     const activeCutoff = Date.now() - 5 * 60 * 1000;
     const activeRows = this.ctx.storage.sql
-      .exec<{
-        run_id: string;
-        status: string;
-        target: string;
-        started_at: number;
-        updated_at: number;
-        finished_at: number;
-        host_json: string;
-        summary_json: string;
-        sample_count: number;
-        module_count: number;
-        last_cpu_pct: number | null;
-        last_ram_used_gb: number | null;
-        tally_json: string;
-      }>(
+      .exec<BuildRunRow>(
         `SELECT run_id, status, target, started_at, updated_at, finished_at, host_json, summary_json,
                 sample_count, module_count, last_cpu_pct, last_ram_used_gb, tally_json
          FROM build_runs

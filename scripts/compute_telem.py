@@ -1103,24 +1103,15 @@ def _flush_queues(
     final_status: str | None = None,
     summary: dict[str, Any] | None = None,
 ) -> None:
-    samples: list[dict[str, Any]] = []
-    mods: list[dict[str, Any]] = []
-    events: list[dict[str, Any]] = []
-    while True:
-        try:
-            samples.append(sample_q.get_nowait())
-        except queue.Empty:
-            break
-    while True:
-        try:
-            mods.append(mod_q.get_nowait())
-        except queue.Empty:
-            break
-    while True:
-        try:
-            events.append(ev_q.get_nowait())
-        except queue.Empty:
-            break
+    def drain(q: queue.Queue[dict[str, Any]]) -> list[dict[str, Any]]:
+        items: list[dict[str, Any]] = []
+        while True:
+            try:
+                items.append(q.get_nowait())
+            except queue.Empty:
+                return items
+
+    samples, mods, events = drain(sample_q), drain(mod_q), drain(ev_q)
     if not samples and not mods and not events and not final_status:
         return
     build_part: dict[str, Any] = {"run_id": run_id, "target": target_label}

@@ -40,6 +40,71 @@ export function createDossierUi(ctx) {
     document.head.appendChild(link);
   }
 
+  function appendBadge(host, txt, cls = '') {
+    const b = document.createElement('span');
+    b.className = `badge ${cls}`.trim();
+    b.textContent = txt;
+    host.appendChild(b);
+  }
+
+  /** One element with a label (class `labelCls`) and its value (class `valueCls`). */
+  function labelled(cls, label, labelCls, value, valueCls) {
+    const row = document.createElement('div');
+    row.className = cls;
+    const k = document.createElement('span');
+    k.className = labelCls;
+    k.textContent = label;
+    const v = document.createElement('span');
+    v.className = valueCls;
+    v.textContent = value;
+    row.append(k, v);
+    return row;
+  }
+
+  function appendContractRow(host, label, value, cls = '') {
+    host.appendChild(labelled('md-contract-row', label, 'md-ck', value, `md-cv ${cls}`.trim()));
+  }
+
+  function appendKpis(host, cells) {
+    for (const [k, v] of cells) host.appendChild(labelled('md-kpi', k, 'k', v, 'v'));
+  }
+
+  function tableHead(titles) {
+    const head = document.createElement('thead');
+    const row = document.createElement('tr');
+    for (const title of titles) {
+      const th = document.createElement('th');
+      th.textContent = title;
+      row.appendChild(th);
+    }
+    head.appendChild(row);
+    return head;
+  }
+
+  /** The newest live messages about this module, if there are any. */
+  function appendRecentTraces(frag, modPath) {
+    const tr = ctx.liveTracesByMod?.get(modPath);
+    if (tr?.length) {
+      const sec = document.createElement('div');
+      sec.className = 'md-sec';
+      const hdr = document.createElement('div');
+      hdr.className = 'md-sec-hdr';
+      hdr.dataset.tipKey = 'dossier.sec.traces';
+      hdr.textContent = `RECENT LIVE TRACES (${tr.length})`;
+      sec.appendChild(hdr);
+      for (const ev of tr.slice(-4).reverse()) {
+        const r = document.createElement('div');
+        r.className = `g-trace-mini kind-${ev.kind || 'status'}`;
+        if (ev.seq > 0) ctx.applyFreshGlow(r, ctx.mainTraceFreshAt, ev.seq, 'ev-fresh');
+        const st = document.createElement('strong');
+        st.textContent = `${(ev.kind || 'status').toUpperCase()} #${plain(ev.seq)} `;
+        r.append(st, document.createTextNode((ev.text || '').replace(/\s+/g, ' ').slice(0, 140)));
+        sec.appendChild(r);
+      }
+      frag.appendChild(sec);
+    }
+  }
+
   /** The topic tours that stop at this page: where it stands, and the way to the stops around it. */
   async function appendTours(host, modPath) {
     const slot = document.createElement('div');
@@ -277,12 +342,7 @@ export function createDossierUi(ctx) {
       // Epistemic & trust badge strip
       const badges = document.createElement('div');
       badges.className = 'md-badges';
-      const addBadge = (txt, cls = '') => {
-        const b = document.createElement('span');
-        b.className = `badge ${cls}`.trim();
-        b.textContent = txt;
-        badges.appendChild(b);
-      };
+      const addBadge = (txt, cls) => appendBadge(badges, txt, cls);
       if (m.sorrys > 0) addBadge(`ROOT SORRY:${m.sorrys} · BLAST ↓${m.blast}`, 'c-sorry');
       else if (m.axioms > 0) addBadge(`ROOT AXIOM:${m.axioms} · BLAST ↓${m.blast}`, 'c-ax');
       else if (m.flags & FLAG_TRANS_TAINT) addBadge(`TRANSITIVELY TAINTED · ${m.debtHop} HOP${m.debtHop === 1 ? '' : 'S'}`, 'c-sorry');
@@ -310,18 +370,7 @@ export function createDossierUi(ctx) {
         ['BLAST / CONE', m.blastStr],
         ['AGE / CHURN', `${m.ageStr} · ${m.commits} rev`],
       ];
-      for (const [k, v] of cells) {
-        const c = document.createElement('div');
-        c.className = 'md-kpi';
-        const ek = document.createElement('span');
-        ek.className = 'k';
-        ek.textContent = k;
-        const ev = document.createElement('span');
-        ev.className = 'v';
-        ev.textContent = v;
-        c.append(ek, ev);
-        kpis.appendChild(c);
-      }
+      appendKpis(kpis, cells);
       frag.appendChild(kpis);
 
       // Compile-Time Assumption & Trust Contract Card (100% deterministic from PPL3 + shards + meta.trust_surface)
@@ -346,18 +395,7 @@ export function createDossierUi(ctx) {
       cHdr.append(cTitle, cTrustLink);
       contractCard.appendChild(cHdr);
 
-      const addContractRow = (label, value, cls = '') => {
-        const row = document.createElement('div');
-        row.className = 'md-contract-row';
-        const kEl = document.createElement('span');
-        kEl.className = 'md-ck';
-        kEl.textContent = label;
-        const vEl = document.createElement('span');
-        vEl.className = `md-cv ${cls}`.trim();
-        vEl.textContent = value;
-        row.append(kEl, vEl);
-        contractCard.appendChild(row);
-      };
+      const addContractRow = (label, value, cls) => appendContractRow(contractCard, label, value, cls);
 
       const axRaw = ktEarly?.axioms;
       const nonStdAx = customAxioms(axRaw);
@@ -642,26 +680,7 @@ export function createDossierUi(ctx) {
       }
 
       // Recent Live Traces on this module (newest at top)
-      const tr = ctx.liveTracesByMod.get(m.path);
-      if (tr?.length) {
-        const sec = document.createElement('div');
-        sec.className = 'md-sec';
-        const hdr = document.createElement('div');
-        hdr.className = 'md-sec-hdr';
-        hdr.dataset.tipKey = 'dossier.sec.traces';
-        hdr.textContent = `RECENT LIVE TRACES (${tr.length})`;
-        sec.appendChild(hdr);
-        for (const ev of tr.slice(-4).reverse()) {
-          const r = document.createElement('div');
-          r.className = `g-trace-mini kind-${ev.kind || 'status'}`;
-          if (ev.seq > 0) ctx.applyFreshGlow(r, ctx.mainTraceFreshAt, ev.seq, 'ev-fresh');
-          const st = document.createElement('strong');
-          st.textContent = `${(ev.kind || 'status').toUpperCase()} #${plain(ev.seq)} `;
-          r.append(st, document.createTextNode((ev.text || '').replace(/\s+/g, ' ').slice(0, 140)));
-          sec.appendChild(r);
-        }
-        frag.appendChild(sec);
-      }
+      appendRecentTraces(frag, m.path);
 
       // Actions row (duplicate GRAPH and redundant LIVE FEED removed; header hosts GRAPH & SOURCE)
       const acts = document.createElement('div');
@@ -865,18 +884,7 @@ export function createDossierUi(ctx) {
           ['BLAST / REV', `↓${plain(topo.blast_size)} / ↑${plain(topo.reverse_blast_size)}`],
           ['TYPE HUB / PR', `${plain(topo.type_pagerank_q16 ?? topo.pagerank_q16)}${topo.articulation_point ? ' · AP' : ''}`],
         ];
-        for (const [k, v] of kCells) {
-          const c = document.createElement('div');
-          c.className = 'md-kpi';
-          const ek2 = document.createElement('span');
-          ek2.className = 'k';
-          ek2.textContent = k;
-          const ev2 = document.createElement('span');
-          ev2.className = 'v';
-          ev2.textContent = v;
-          c.append(ek2, ev2);
-          kGrid.appendChild(c);
-        }
+        appendKpis(kGrid, kCells);
         z1.appendChild(kGrid);
 
         // Exact Axioms + SPDX Provenance
@@ -1028,15 +1036,7 @@ export function createDossierUi(ctx) {
         if (rd?.empirical?.benchmarks?.length) {
           const tbl = document.createElement('table');
           tbl.className = 'md-tbl';
-          const thead = document.createElement('thead');
-          const htr = document.createElement('tr');
-          for (const h of ['Experiment', 'GUM Measured', 'Against the theorem', 'Source']) {
-            const th = document.createElement('th');
-            th.textContent = h;
-            htr.appendChild(th);
-          }
-          thead.appendChild(htr);
-          tbl.appendChild(thead);
+          tbl.appendChild(tableHead(['Experiment', 'GUM Measured', 'Against the theorem', 'Source']));
           const tbody = document.createElement('tbody');
           for (const b of rd.empirical.benchmarks) {
             const tr2 = document.createElement('tr');
@@ -1049,18 +1049,15 @@ export function createDossierUi(ctx) {
             td3.textContent = String(b.agreement_sigma || '');
             const td4 = document.createElement('td');
             const ck = String(b.citation_key || '');
-            if (ck.startsWith('doi:')) {
+            const url = ck.startsWith('doi:')
+              ? `https://doi.org/${ck.slice(4)}`
+              : ck.startsWith('arxiv:')
+                ? `https://arxiv.org/abs/${ck.slice(6)}`
+                : '';
+            if (url) {
               const a = document.createElement('a');
               a.className = 'g-ref-chip';
-              a.href = `https://doi.org/${ck.slice(4)}`;
-              a.target = '_blank';
-              a.rel = 'noopener';
-              a.textContent = `${b.bib_key} ↗`;
-              td4.appendChild(a);
-            } else if (ck.startsWith('arxiv:')) {
-              const a = document.createElement('a');
-              a.className = 'g-ref-chip';
-              a.href = `https://arxiv.org/abs/${ck.slice(6)}`;
+              a.href = url;
               a.target = '_blank';
               a.rel = 'noopener';
               a.textContent = `${b.bib_key} ↗`;
@@ -1286,15 +1283,7 @@ export function createDossierUi(ctx) {
 
             const ctbl = document.createElement('table');
             ctbl.className = 'md-tbl';
-            const cth = document.createElement('thead');
-            const chr = document.createElement('tr');
-            for (const h of ['Hypothesis / Binder', 'What Breaks If Dropped', 'Verify']) {
-              const th = document.createElement('th');
-              th.textContent = h;
-              chr.appendChild(th);
-            }
-            cth.appendChild(chr);
-            ctbl.appendChild(cth);
+            ctbl.appendChild(tableHead(['Hypothesis / Binder', 'What Breaks If Dropped', 'Verify']));
             const ctb = document.createElement('tbody');
             for (const cf of rd.counterfactuals) {
               const trCf = document.createElement('tr');
@@ -1343,18 +1332,6 @@ export function createDossierUi(ctx) {
           if (lin) {
             const tl = document.createElement('div');
             tl.className = 'md-timeline';
-            const addTl = (role, item) => {
-              if (!item) return;
-              const row = document.createElement('div');
-              row.className = 'md-tl-item';
-              row.dataset.tipKey = 'dossier.lineage';
-              const yr = document.createElement('span');
-              yr.className = 'md-tl-yr';
-              yr.textContent = `${role} [${item.bib_key || ''}]`;
-              const txt = document.createTextNode(`${item.ref || ''} — ${item.role || ''}`);
-              row.append(yr, txt);
-              tl.appendChild(row);
-            };
             const addNote = (label, text) => {
               if (!text) return;
               const row = document.createElement('div');
@@ -1365,6 +1342,9 @@ export function createDossierUi(ctx) {
               yr.textContent = label;
               row.append(yr, document.createTextNode(text));
               tl.appendChild(row);
+            };
+            const addTl = (role, item) => {
+              if (item) addNote(`${role} [${item.bib_key || ''}]`, `${item.ref || ''} — ${item.role || ''}`);
             };
             addNote('HISTORY', rd.history);
             addNote('OUTSIDE REVIEW', rd.outside_review);
@@ -1413,15 +1393,7 @@ export function createDossierUi(ctx) {
           if (epPar?.mathlib4) {
             const ptbl = document.createElement('table');
             ptbl.className = 'md-tbl';
-            const pth = document.createElement('thead');
-            const phr = document.createElement('tr');
-            for (const h of ['Ecosystem', 'Parity / Prior Formalization']) {
-              const th = document.createElement('th');
-              th.textContent = h;
-              phr.appendChild(th);
-            }
-            pth.appendChild(phr);
-            ptbl.appendChild(pth);
+            ptbl.appendChild(tableHead(['Ecosystem', 'Parity / Prior Formalization']));
             const ptb = document.createElement('tbody');
             for (const [label, val] of [
               ['Mathlib4', epPar.mathlib4],
@@ -1807,12 +1779,7 @@ export function createDossierUi(ctx) {
 
     const badges = document.createElement('div');
     badges.className = 'md-badges';
-    const addBadge = (txt, cls = '') => {
-      const b = document.createElement('span');
-      b.className = `badge ${cls}`.trim();
-      b.textContent = txt;
-      badges.appendChild(b);
-    };
+    const addBadge = (txt, cls) => appendBadge(badges, txt, cls);
     addBadge(`${repoSlug.toUpperCase()} · ${layerShort}`, 'c-live');
     if (lint) {
       if (lint.sorrys.length > 0) addBadge(`SORRY:${lint.sorrys.length}`, 'c-sorry');
@@ -1837,18 +1804,7 @@ export function createDossierUi(ctx) {
       ['SORRY / AXIOM', lint ? `${lint.sorrys.length} / ${lint.axioms.length}` : '…'],
       ['GUARDS / !ND', lint ? `${lint.guards.length} / ${lint.nativeDecide.length}` : '…'],
     ];
-    for (const [k, v] of cells) {
-      const c = document.createElement('div');
-      c.className = 'md-kpi';
-      const ek = document.createElement('span');
-      ek.className = 'k';
-      ek.textContent = k;
-      const ev = document.createElement('span');
-      ev.className = 'v';
-      ev.textContent = v;
-      c.append(ek, ev);
-      kpis.appendChild(c);
-    }
+    appendKpis(kpis, cells);
     frag.appendChild(kpis);
 
     // Assumption & Trust Contract Card
@@ -1871,18 +1827,7 @@ export function createDossierUi(ctx) {
     cHdr.append(cTitle, cTrustLink);
     contractCard.appendChild(cHdr);
 
-    const addContractRow = (label, value, cls = '') => {
-      const row = document.createElement('div');
-      row.className = 'md-contract-row';
-      const kEl = document.createElement('span');
-      kEl.className = 'md-ck';
-      kEl.textContent = label;
-      const vEl = document.createElement('span');
-      vEl.className = `md-cv ${cls}`.trim();
-      vEl.textContent = value;
-      row.append(kEl, vEl);
-      contractCard.appendChild(row);
-    };
+    const addContractRow = (label, value, cls) => appendContractRow(contractCard, label, value, cls);
     addContractRow('FILE', relPath || modPath);
     addContractRow(
       'AXIOMS',
@@ -1995,25 +1940,7 @@ export function createDossierUi(ctx) {
     }
 
     // Recent live traces on this module if present
-    const tr = ctx.liveTracesByMod?.get(modPath);
-    if (tr?.length) {
-      const sec = document.createElement('div');
-      sec.className = 'md-sec';
-      const hdr = document.createElement('div');
-      hdr.className = 'md-sec-hdr';
-      hdr.textContent = `RECENT LIVE TRACES (${tr.length})`;
-      sec.appendChild(hdr);
-      for (const ev of tr.slice(-4).reverse()) {
-        const r = document.createElement('div');
-        r.className = `g-trace-mini kind-${ev.kind || 'status'}`;
-        if (ev.seq > 0) ctx.applyFreshGlow(r, ctx.mainTraceFreshAt, ev.seq, 'ev-fresh');
-        const st = document.createElement('strong');
-        st.textContent = `${(ev.kind || 'status').toUpperCase()} #${plain(ev.seq)} `;
-        r.append(st, document.createTextNode((ev.text || '').replace(/\s+/g, ' ').slice(0, 140)));
-        sec.appendChild(r);
-      }
-      frag.appendChild(sec);
-    }
+    appendRecentTraces(frag, modPath);
 
     mdBodyEl.replaceChildren(frag);
   }

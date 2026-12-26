@@ -988,14 +988,14 @@ body.has-lv-dossier #md-gh-link {
 }
 .docs-rail-btn.is-zero { opacity: 0.42; }
 .docs-rail-ico { width: 14px; height: 14px; color: var(--ink-2, #8a97ac); }
-.docs-rail-btn.is-council .docs-rail-ico { color: #c084fc; }
-.docs-rail-btn.is-research .docs-rail-ico { color: #38bdf8; }
-.docs-rail-btn.is-blueprint .docs-rail-ico { color: #34d399; }
-.docs-rail-btn.is-receipt .docs-rail-ico { color: #fbbf24; }
-.docs-rail-btn.is-launch .docs-rail-ico { color: #22d3ee; }
-.docs-rail-btn.is-audit .docs-rail-ico { color: #fb7185; }
-.docs-rail-btn.is-trust .docs-rail-ico { color: #10b981; }
-.docs-rail-btn.is-archive .docs-rail-ico { color: #94a3b8; }
+.docs-rail-btn.is-council .docs-rail-ico, .docs-pop-lbl.is-council .docs-sec-ico { color: #c084fc; }
+.docs-rail-btn.is-research .docs-rail-ico, .docs-pop-lbl.is-research .docs-sec-ico { color: #38bdf8; }
+.docs-rail-btn.is-blueprint .docs-rail-ico, .docs-pop-lbl.is-blueprint .docs-sec-ico { color: #34d399; }
+.docs-rail-btn.is-receipt .docs-rail-ico, .docs-pop-lbl.is-receipt .docs-sec-ico { color: #fbbf24; }
+.docs-rail-btn.is-launch .docs-rail-ico, .docs-pop-lbl.is-launch .docs-sec-ico { color: #22d3ee; }
+.docs-rail-btn.is-audit .docs-rail-ico, .docs-pop-lbl.is-audit .docs-sec-ico { color: #fb7185; }
+.docs-rail-btn.is-trust .docs-rail-ico, .docs-pop-lbl.is-trust .docs-sec-ico { color: #10b981; }
+.docs-rail-btn.is-archive .docs-rail-ico, .docs-pop-lbl.is-archive .docs-sec-ico { color: #94a3b8; }
 
 .docs-rail-btn.is-council.active { border-color: rgba(192, 132, 252, 0.65); background: rgba(192, 132, 252, 0.12); }
 .docs-rail-btn.is-research.active { border-color: rgba(56, 189, 248, 0.65); background: rgba(56, 189, 248, 0.12); }
@@ -1260,14 +1260,6 @@ body.has-lv-dossier #md-gh-link {
   gap: 6px;
 }
 .docs-sec-ico { width: 13px; height: 13px; color: var(--live, #38bdf8); }
-.docs-pop-lbl.is-council .docs-sec-ico { color: #c084fc; }
-.docs-pop-lbl.is-research .docs-sec-ico { color: #38bdf8; }
-.docs-pop-lbl.is-blueprint .docs-sec-ico { color: #34d399; }
-.docs-pop-lbl.is-receipt .docs-sec-ico { color: #fbbf24; }
-.docs-pop-lbl.is-launch .docs-sec-ico { color: #22d3ee; }
-.docs-pop-lbl.is-audit .docs-sec-ico { color: #fb7185; }
-.docs-pop-lbl.is-trust .docs-sec-ico { color: #10b981; }
-.docs-pop-lbl.is-archive .docs-sec-ico { color: #94a3b8; }
 
 .docs-sec-cnt {
   font-size: 9.5px;

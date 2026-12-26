@@ -78,7 +78,6 @@ import {
 } from './telemetry_hub';
 import { SSR_TOKEN_RE, ssrInjectHeaderMetrics } from './ssr_hydrate';
 import {
-  SOURCE_RESPONSE_LOCK_HEADERS,
   buildSourceJsonResponse,
   buildSourceRefCandidates,
   fetchAllowlistedSource,
@@ -1593,7 +1592,7 @@ async function handleSourceQuery(
   const repoParam = (url.searchParams.get('repo') || 'physproof').trim().toLowerCase();
   const shaParam = (url.searchParams.get('sha') || '').trim();
 
-  const baseHeaders = { ...SECURITY_HEADERS, ...READONLY_AGENT_HEADERS, ...SOURCE_RESPONSE_LOCK_HEADERS };
+  const baseHeaders = { ...SECURITY_HEADERS, ...READONLY_AGENT_HEADERS };
 
   const repoSpec = resolveSourceRepo(repoParam);
   if (!repoSpec) {

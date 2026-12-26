@@ -77,6 +77,21 @@ function sext13(u) {
   return (u & 0x1000) ? (u - 0x2000) : u;
 }
 
+function appendCsrRows(box, rows) {
+  for (const [name, value, cls] of rows) {
+    const row = document.createElement('div');
+    row.className = 'insp-kv';
+    const k = document.createElement('span');
+    k.className = 'insp-k';
+    k.textContent = name;
+    const v = document.createElement('span');
+    v.className = cls ? `insp-v ${cls}` : 'insp-v';
+    v.textContent = value;
+    row.append(k, v);
+    box.appendChild(row);
+  }
+}
+
 export function disassembleRv64(word) {
   const w = word >>> 0;
   if (w === 0x10500073) return 'wfi';
@@ -664,51 +679,39 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     }
   }
 
+  function sectionHeader(cls, tipKey, title, tag) {
+    const hdr = document.createElement('div');
+    hdr.className = cls;
+    hdr.dataset.tipKey = tipKey;
+    const titleEl = document.createElement('span');
+    titleEl.textContent = title;
+    const tagEl = document.createElement('span');
+    tagEl.textContent = tag;
+    hdr.append(titleEl, tagEl);
+    return hdr;
+  }
+
   function rebuildDisasmDom() {
     disasmRowByAddr.clear();
     activePcRowEl = null;
     activeFaultEntry = null;
     const dFrag = document.createDocumentFragment();
     if (activeUmodeWords.length) {
-      const mHdr = document.createElement('div');
-      mHdr.className = 'rv-sec-div';
-      mHdr.dataset.tipKey = 'rv.sec.mmode';
-      const mTitle = document.createElement('span');
-      mTitle.textContent = `M-MODE FIRMWARE + TRAP HANDLER (0x80000000 · ${activeWords.length} insns)`;
-      const mTag = document.createElement('span');
-      mTag.textContent = 'PMP0 M-ONLY';
-      mHdr.append(mTitle, mTag);
-      dFrag.appendChild(mHdr);
+      dFrag.appendChild(sectionHeader('rv-sec-div', 'rv.sec.mmode', `M-MODE FIRMWARE + TRAP HANDLER (0x80000000 · ${activeWords.length} insns)`, 'PMP0 M-ONLY'));
     }
     appendDisasmRows(dFrag, activeWords, 0x80000000n);
 
     if (activeUmodeWords.length) {
       const uBase = 0x80000000n + BigInt(activeUmodeOffset);
-      const uHdr = document.createElement('div');
-      uHdr.className = 'rv-sec-div is-umode';
-      uHdr.dataset.tipKey = 'rv.sec.umode';
-      const uTitle = document.createElement('span');
       const defaultUmodeTitle = activeDomainBWords.length
         ? 'DOMAIN A U-MODE PAYLOAD'
         : 'UNTRUSTED U-MODE ADVERSARIAL PAYLOAD';
-      uTitle.textContent = `${activeUmodeLabel || defaultUmodeTitle} (0x${uBase.toString(16)} · ${activeUmodeWords.length} insns)`;
-      const uTag = document.createElement('span');
-      uTag.textContent = 'PMP2 LOCKED R+X';
-      uHdr.append(uTitle, uTag);
-      dFrag.appendChild(uHdr);
+      dFrag.appendChild(sectionHeader('rv-sec-div is-umode', 'rv.sec.umode', `${activeUmodeLabel || defaultUmodeTitle} (0x${uBase.toString(16)} · ${activeUmodeWords.length} insns)`, 'PMP2 LOCKED R+X'));
       appendDisasmRows(dFrag, activeUmodeWords, uBase);
     }
     if (activeDomainBWords.length) {
       const bBase = 0x80000000n + BigInt(activeDomainBOffset);
-      const bHdr = document.createElement('div');
-      bHdr.className = 'rv-sec-div is-domb';
-      bHdr.dataset.tipKey = 'rv.sec.domb';
-      const bTitle = document.createElement('span');
-      bTitle.textContent = `DOMAIN B U-MODE PAYLOAD (0x${bBase.toString(16)} · ${activeDomainBWords.length} insns)`;
-      const bTag = document.createElement('span');
-      bTag.textContent = 'PMP4 LOCKED R+X';
-      bHdr.append(bTitle, bTag);
-      dFrag.appendChild(bHdr);
+      dFrag.appendChild(sectionHeader('rv-sec-div is-domb', 'rv.sec.domb', `DOMAIN B U-MODE PAYLOAD (0x${bBase.toString(16)} · ${activeDomainBWords.length} insns)`, 'PMP4 LOCKED R+X'));
       appendDisasmRows(dFrag, activeDomainBWords, bBase);
     }
     disasmEl.replaceChildren(dFrag);
@@ -836,18 +839,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     ];
 
     const cFrag = document.createDocumentFragment();
-    for (const [ck, cv, cls] of topCsrs) {
-      const row = document.createElement('div');
-      row.className = 'insp-kv';
-      const ek = document.createElement('span');
-      ek.className = 'insp-k';
-      ek.textContent = ck;
-      const ev = document.createElement('span');
-      ev.className = cls ? `insp-v ${cls}` : 'insp-v';
-      ev.textContent = cv;
-      row.append(ek, ev);
-      cFrag.appendChild(row);
-    }
+    appendCsrRows(cFrag, topCsrs);
 
     // 4-Entry or 8-Entry PMP region table (pmp0..pmp3 always; pmp4..pmp7 when any upper entry is configured)
     let hasUpperPmp = false;
@@ -924,18 +916,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       ['mcycle / minstret', `${s.mcycle} / ${s.minstret}`],
       ['misa', `${hex64(s.misa)} (RV64IM + Zicsr + S/U)`],
     ];
-    for (const [ck, cv] of botCsrs) {
-      const row = document.createElement('div');
-      row.className = 'insp-kv';
-      const ek = document.createElement('span');
-      ek.className = 'insp-k';
-      ek.textContent = ck;
-      const ev = document.createElement('span');
-      ev.className = 'insp-v';
-      ev.textContent = cv;
-      row.append(ek, ev);
-      cFrag.appendChild(row);
-    }
+    appendCsrRows(cFrag, botCsrs);
     csrsEl.replaceChildren(cFrag);
     renderMemmapPanel(s, pmpCount, hasUpperPmp);
   }
@@ -1360,64 +1341,46 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
           : defaultRomKey();
     const dec = new TextDecoder('utf-8');
 
-    if (attackId === 'vault_read') {
+    const memoryAttack = {
+      vault_read: {
+        words: ['0xfffff517', '0x00050583', '0xffdff06f'],
+        label: 'VAULT READ (PMP1)',
+        proof: 'leanos_noninterference',
+        summary: (s) => {
+          const vault0 = new Uint8Array(e.memory.buffer, e.dram_ptr() + 0x1000, 1)[0];
+          const uart = dec.decode(s.uartBytes).trim();
+          return `U-mode lb a1, 0(0x80001000) blocked by PMP1 M-only · a1=${hex64(s.regs[11])} · Vault canary=0x${vault0.toString(16).toUpperCase()} shielded · pmpcfg0=${hex64(s.pmpcfg0)}${uart ? ` · UART="${uart}"` : ''}`;
+        },
+      },
+      pmp_lock_bypass: {
+        words: ['0x3a0012f3', '0xffdff06f'],
+        label: 'PMP LOCK BYPASS (L=1)',
+        trapAt: 'mepc',
+        proof: 'leanos_isolation_opt',
+        summary: (s) => `U-mode csrrw t0, pmpcfg0, zero rejected (mtval=${hex32(Number(s.mtval & 0xffffffffn))}) · pmpcfg0=${hex64(s.pmpcfg0)} 100% immutable (L=1 locked) · halted in M-mode`,
+      },
+      wx_exec_data: {
+        words: ['0x00001517', '0x00050067', '0xffdff06f'],
+        label: 'W^X EXEC DATA (PMP3)',
+        proof: 'leanos_noninterference',
+        summary: (s) => `U-mode jalr into writable U-Data (0x80003000) blocked by hardware W^X (PMP3 L|R|W, X=0) · pmpcfg0=${hex64(s.pmpcfg0)} · halted in M-mode`,
+      },
+    }[attackId];
+    if (memoryAttack) {
       loadRom(pickIso(), {
-        umodeWords: ['0xfffff517', '0x00050583', '0xffdff06f'],
+        umodeWords: memoryAttack.words,
         umodeOffset: 0x2000,
-        umodeLabel: 'INJECTED U-MODE ATTACK · VAULT READ (PMP1)',
+        umodeLabel: `INJECTED U-MODE ATTACK · ${memoryAttack.label}`,
         keepAttackBanner: true,
       });
       e.step(activeMaxSteps);
       render(true);
       const s = readSnap();
-      const vault0 = new Uint8Array(e.memory.buffer, e.dram_ptr() + 0x1000, 1)[0];
-      const uart = dec.decode(s.uartBytes).trim();
-      const causeName = MCAUSE_NAMES[s.mcause] || 'Fault';
       renderAttackBanner({
         attackId,
-        pill: `TRAP mcause=${s.mcause} ${causeName} @ 0x${s.mtval.toString(16)}`,
-        summary: `U-mode lb a1, 0(0x80001000) blocked by PMP1 M-only · a1=${hex64(s.regs[11])} · Vault canary=0x${vault0.toString(16).toUpperCase()} shielded · pmpcfg0=${hex64(s.pmpcfg0)}${uart ? ` · UART="${uart}"` : ''}`,
-        proofs: [{ label: 'VERIFY PROOF IN WASM', key: 'leanos_noninterference' }],
-      });
-      return;
-    }
-
-    if (attackId === 'pmp_lock_bypass') {
-      loadRom(pickIso(), {
-        umodeWords: ['0x3a0012f3', '0xffdff06f'],
-        umodeOffset: 0x2000,
-        umodeLabel: 'INJECTED U-MODE ATTACK · PMP LOCK BYPASS (L=1)',
-        keepAttackBanner: true,
-      });
-      e.step(activeMaxSteps);
-      render(true);
-      const s = readSnap();
-      const causeName = MCAUSE_NAMES[s.mcause] || 'Fault';
-      renderAttackBanner({
-        attackId,
-        pill: `TRAP mcause=${s.mcause} ${causeName} @ 0x${s.mepc.toString(16)}`,
-        summary: `U-mode csrrw t0, pmpcfg0, zero rejected (mtval=${hex32(Number(s.mtval & 0xffffffffn))}) · pmpcfg0=${hex64(s.pmpcfg0)} 100% immutable (L=1 locked) · halted in M-mode`,
-        proofs: [{ label: 'VERIFY PROOF IN WASM', key: 'leanos_isolation_opt' }],
-      });
-      return;
-    }
-
-    if (attackId === 'wx_exec_data') {
-      loadRom(pickIso(), {
-        umodeWords: ['0x00001517', '0x00050067', '0xffdff06f'],
-        umodeOffset: 0x2000,
-        umodeLabel: 'INJECTED U-MODE ATTACK · W^X EXEC DATA (PMP3)',
-        keepAttackBanner: true,
-      });
-      e.step(activeMaxSteps);
-      render(true);
-      const s = readSnap();
-      const causeName = MCAUSE_NAMES[s.mcause] || 'Fault';
-      renderAttackBanner({
-        attackId,
-        pill: `TRAP mcause=${s.mcause} ${causeName} @ 0x${s.mtval.toString(16)}`,
-        summary: `U-mode jalr into writable U-Data (0x80003000) blocked by hardware W^X (PMP3 L|R|W, X=0) · pmpcfg0=${hex64(s.pmpcfg0)} · halted in M-mode`,
-        proofs: [{ label: 'VERIFY PROOF IN WASM', key: 'leanos_noninterference' }],
+        pill: `TRAP mcause=${s.mcause} ${MCAUSE_NAMES[s.mcause] || 'Fault'} @ 0x${s[memoryAttack.trapAt ?? 'mtval'].toString(16)}`,
+        summary: memoryAttack.summary(s),
+        proofs: [{ label: 'VERIFY PROOF IN WASM', key: memoryAttack.proof }],
       });
       return;
     }

@@ -1204,17 +1204,32 @@ export function createLeanViewer(ctx = {}) {
     return false;
   }
 
+  function lintChip(label, cls, line, tipKey) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = `lv-lint-chip ${cls}`.trim();
+    b.dataset.tipKey = tipKey;
+    b.textContent = label;
+    if (line > 0) b.addEventListener('click', () => jumpToLine(line));
+    return b;
+  }
+
+  /** Marks the lines that hold the search text, and returns that text in lower case. */
+  function findMatches(lines) {
+    const qLow = searchQuery.trim().toLowerCase();
+    matchLines = [];
+    if (qLow) {
+      for (let i = 0; i < lines.length; i++) {
+        if (lines[i].toLowerCase().includes(qLow)) matchLines.push(i + 1);
+      }
+    }
+    matchCntEl.textContent = qLow ? `${matchLines.length ? `${Math.min(matchCursor + 1, matchLines.length)}/${matchLines.length}` : '0'}` : '';
+    return qLow;
+  }
+
   function renderMdSummaryBar(mdAnalysis) {
     const frag = document.createDocumentFragment();
-    const addChip = (label, cls, line = 0, tipKey = 'lv.lint.md_section') => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = `lv-lint-chip ${cls}`.trim();
-      b.dataset.tipKey = tipKey;
-      b.textContent = label;
-      if (line > 0) b.addEventListener('click', () => jumpToLine(line));
-      frag.appendChild(b);
-    };
+    const addChip = (label, cls, line = 0, tipKey = 'lv.lint.md_section') => frag.appendChild(lintChip(label, cls, line, tipKey));
     addChip(`MARKDOWN · ~${mdAnalysis.readMins} min read · ${mdAnalysis.lines.length} lines · ${mdAnalysis.words.toLocaleString()} words`, 'is-info', 0, 'lv.lint.md_meta');
     if (mdAnalysis.headings.length) addChip(`${mdAnalysis.headings.length} sections`, '', 0, 'lv.lint.md_meta');
     if (mdAnalysis.tables > 0) addChip(`${mdAnalysis.tables} table${mdAnalysis.tables === 1 ? '' : 's'}`, 'is-pure', 0, 'lv.lint.md_meta');
@@ -1358,14 +1373,7 @@ export function createLeanViewer(ctx = {}) {
   function renderMarkdownBody() {
     if (!curSource?.mdAnalysis || !curSource?.mdMod) return;
     const { lines } = curSource.mdAnalysis;
-    const qLow = searchQuery.trim().toLowerCase();
-    matchLines = [];
-    if (qLow) {
-      for (let i = 0; i < lines.length; i++) {
-        if (lines[i].toLowerCase().includes(qLow)) matchLines.push(i + 1);
-      }
-    }
-    matchCntEl.textContent = qLow ? `${matchLines.length ? `${Math.min(matchCursor + 1, matchLines.length)}/${matchLines.length}` : '0'}` : '';
+    const qLow = findMatches(lines);
 
     if (beautified) {
       disconnectTocObserver();
@@ -1479,15 +1487,7 @@ export function createLeanViewer(ctx = {}) {
   function renderLintBar(analysis, isLean) {
     const { lint, lines } = analysis;
     const frag = document.createDocumentFragment();
-    const addChip = (label, cls, line = 0, tipKey = 'lv.lint.metrics') => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = `lv-lint-chip ${cls}`.trim();
-      b.dataset.tipKey = tipKey;
-      b.textContent = label;
-      if (line > 0) b.addEventListener('click', () => jumpToLine(line));
-      frag.appendChild(b);
-    };
+    const addChip = (label, cls, line = 0, tipKey = 'lv.lint.metrics') => frag.appendChild(lintChip(label, cls, line, tipKey));
 
     addChip(isLean ? `${lines.length} LOC · ${lint.theorems} thms / ${lint.decls} decls` : `${lines.length} LOC`, '', 0, 'lv.lint.metrics');
     if (analysis.imports?.length > 0) {
@@ -1512,14 +1512,7 @@ export function createLeanViewer(ctx = {}) {
   function renderCode() {
     if (!curSource?.analysis) return;
     const { lines, docBlocks, proofRanges, lint } = curSource.analysis;
-    const qLow = searchQuery.trim().toLowerCase();
-    matchLines = [];
-    if (qLow) {
-      for (let i = 0; i < lines.length; i++) {
-        if (lines[i].toLowerCase().includes(qLow)) matchLines.push(i + 1);
-      }
-    }
-    matchCntEl.textContent = qLow ? `${matchLines.length ? `${Math.min(matchCursor + 1, matchLines.length)}/${matchLines.length}` : '0'}` : '';
+    const qLow = findMatches(lines);
 
     const docByStart = new Map();
     const hiddenDocLines = new Set();
@@ -1775,20 +1768,15 @@ export function createLeanViewer(ctx = {}) {
 
   function abortPendingOpen() {
     openSeq++;
-    if (openAbortCtl) {
-      try { openAbortCtl.abort(); } catch (_) {}
-      openAbortCtl = null;
-    }
+    openAbortCtl?.abort();
+    openAbortCtl = null;
   }
 
   let openSeq = 0;
   let openAbortCtl = null;
   async function open(modPath, opts = {}) {
-    const reqId = ++openSeq;
-    if (openAbortCtl) {
-      try { openAbortCtl.abort(); } catch (_) {}
-      openAbortCtl = null;
-    }
+    abortPendingOpen();
+    const reqId = openSeq;
     const wasDrawerHidden = drawerEl.hidden;
     const dElBefore = ctx.getModDossierEl?.() || document.getElementById('mod-dossier');
     if (wasDrawerHidden) {

@@ -16,7 +16,7 @@ import struct
 import subprocess
 from collections import Counter, defaultdict, deque
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterable
 
 import empirical_grades
 
@@ -941,6 +941,42 @@ def load_third_party_manifest(repo: Path) -> dict[str, dict[str, Any]]:
     return out
 
 
+def _reach_count(adj: list[list[int]], start: int) -> int:
+    """How many other nodes can be reached from `start`."""
+    seen = {start}
+    stack = [start]
+    while stack:
+        for nxt in adj[stack.pop()]:
+            if nxt not in seen:
+                seen.add(nxt)
+                stack.append(nxt)
+    return len(seen) - 1
+
+
+def _pagerank(rows: list[list[tuple[int, float]]], nodes: Iterable[int]) -> list[float]:
+    """PageRank (d=0.85, 40 rounds) over the weighted links between `nodes`; every other node gets 0."""
+    ids = list(nodes)
+    d = 0.85
+    inv_n = 1.0 / max(1, len(ids))
+    totals = {u: sum(w for _, w in rows[u]) for u in ids}
+    pr = [0.0] * len(rows)
+    for u in ids:
+        pr[u] = inv_n
+    for _ in range(40):
+        sink_mass = sum(pr[u] for u in ids if totals[u] <= 0.0) * d * inv_n
+        base = (1.0 - d) * inv_n + sink_mass
+        nxt_pr = [0.0] * len(rows)
+        for u in ids:
+            nxt_pr[u] = base
+        for u in ids:
+            if totals[u] > 0.0:
+                scale = d * pr[u] / totals[u]
+                for v, w in rows[u]:
+                    nxt_pr[v] += scale * w
+        pr = nxt_pr
+    return pr
+
+
 def compute_graph_topology(
     n_mods: int,
     out_adj: list[list[int]],
@@ -961,33 +997,8 @@ def compute_graph_topology(
 
     # 1. Exact downstream & upstream reachability per node
     for u in range(n_mods):
-        # Downstream
-        seen = bytearray(n_mods)
-        seen[u] = 1
-        st = [u]
-        cnt = 0
-        while st:
-            cur = st.pop()
-            for nxt in in_adj[cur]:
-                if not seen[nxt]:
-                    seen[nxt] = 1
-                    cnt += 1
-                    st.append(nxt)
-        full_blast[u] = cnt
-
-        # Upstream
-        seen2 = bytearray(n_mods)
-        seen2[u] = 1
-        st2 = [u]
-        cnt2 = 0
-        while st2:
-            cur = st2.pop()
-            for nxt in out_adj[cur]:
-                if not seen2[nxt]:
-                    seen2[nxt] = 1
-                    cnt2 += 1
-                    st2.append(nxt)
-        rev_blast[u] = cnt2
+        full_blast[u] = _reach_count(in_adj, u)
+        rev_blast[u] = _reach_count(out_adj, u)
 
     # 2. Iterative Tarjan articulation points on undirected projection
     undir: list[list[int]] = [sorted(set(out_adj[u]) | set(in_adj[u])) for u in range(n_mods)]
@@ -1069,22 +1080,7 @@ def compute_graph_topology(
     betweenness_q16 = [min(65535, int(round(65535.0 * (v / max_bc)))) for v in bc]
 
     # 4. PageRank (src -> dst import endorsement; foundational hubs score highest)
-    d = 0.85
-    inv_n = 1.0 / max(1, n_mods)
-    pr = [inv_n] * n_mods
-    out_deg = [len(out_adj[u]) for u in range(n_mods)]
-    sinks = [u for u in range(n_mods) if out_deg[u] == 0]
-    for _ in range(40):
-        sink_mass = sum(pr[u] for u in sinks) * d * inv_n
-        base = (1.0 - d) * inv_n + sink_mass
-        nxt_pr = [base] * n_mods
-        for u in range(n_mods):
-            deg = out_deg[u]
-            if deg > 0:
-                share = d * pr[u] / deg
-                for v in out_adj[u]:
-                    nxt_pr[v] += share
-        pr = nxt_pr
+    pr = _pagerank([[(v, 1.0) for v in row] for row in out_adj], range(n_mods))
 
     max_pr = max(pr) if pr else 1.0
     if max_pr <= 0.0:
@@ -1305,11 +1301,9 @@ def compute_network_audit(
     is_plumb = [_is_plumbing_module(m) for m in modules]
     non_plumb_ids = [i for i in range(n_mods) if not is_plumb[i]]
     w_out: list[list[tuple[int, float]]] = [[] for _ in range(n_mods)]
-    w_sum: list[float] = [0.0] * n_mods
     for u in non_plumb_ids:
         um = modules[u]["path"]
         rows: list[tuple[int, float]] = []
-        ws = 0.0
         for v in out_adj[u]:
             if is_plumb[v]:
                 continue
@@ -1319,26 +1313,9 @@ def compute_network_audit(
                 w = 0.02
             if w > 0.0:
                 rows.append((v, w))
-                ws += w
         w_out[u] = rows
-        w_sum[u] = ws
 
-    d = 0.85
-    n_np = max(1, len(non_plumb_ids))
-    inv_np = 1.0 / n_np
-    tpr = [0.0 if is_plumb[i] else inv_np for i in range(n_mods)]
-    np_sinks = [u for u in non_plumb_ids if w_sum[u] <= 0.0]
-    for _ in range(40):
-        sink_mass = sum(tpr[u] for u in np_sinks) * d * inv_np
-        base = (1.0 - d) * inv_np + sink_mass
-        nxt = [0.0 if is_plumb[i] else base for i in range(n_mods)]
-        for u in non_plumb_ids:
-            ws = w_sum[u]
-            if ws > 0.0:
-                scale = d * tpr[u] / ws
-                for v, w in w_out[u]:
-                    nxt[v] += scale * w
-        tpr = nxt
+    tpr = _pagerank(w_out, non_plumb_ids)
 
     max_tpr = max((tpr[i] for i in non_plumb_ids), default=1.0)
     if max_tpr <= 0.0:
@@ -1960,18 +1937,9 @@ def build_metadata_v2_and_pplg(
         else:
             bridge_tier = "B0"
 
-        if mpath in e4_mods:
-            emp_tier = "E4"
-        elif mpath in e35_mods:
-            emp_tier = "E3.5"
-        elif mod_e3 or mpath in e3_certificates:
-            emp_tier = "E3"
-        elif l3_doc and l3_doc.get("empirical", {}).get("tier"):
-            emp_tier = str(l3_doc["empirical"]["tier"])
-        elif own_meas or importing_val_meas:
-            emp_tier = "E2"
-        else:
-            emp_tier = "E0"
+        emp_tier = resolve_empirical_tier(
+            mpath, e4_mods, e35_mods, mod_e3 or mpath in e3_certificates, l3_doc, own_meas, importing_val_meas
+        )
 
         # Scope grade nibble
         if mod_scopes:

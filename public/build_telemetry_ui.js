@@ -2,11 +2,11 @@
 // Loaded strictly on demand via import(liveAssetUrl('/build_telemetry_ui.js')) ONLY when #telemetry opens.
 // Keeps #live (~86 KB lighter) and cold-boot #index completely free of telemetry build-deck DOM code.
 
-const { MISSING, add, checkedAxioms, fig, fixed, plain, sumOf } = await import(`./figures.js${new URL(import.meta.url).search}`);
+const { MISSING, add, checkedAxioms, customAxioms, fig, fixed, plain, sumOf } = await import(`./figures.js${new URL(import.meta.url).search}`);
 
-const STANDARD_AXIOMS = new Set(['propext', 'Classical.choice', 'Quot.sound']);
-
-const isCustom = (m) => Boolean(checkedAxioms(m)?.some((a) => !STANDARD_AXIOMS.has(a)));
+const isCustom = (m) => Boolean(customAxioms(checkedAxioms(m))?.length);
+/** The names in a build's target, such as `PhysProof.All + PhysProof.RootGates`. */
+const targetNames = (target) => String(target || '').split(/[\s+]+/).filter(Boolean);
 
 /** Values for a line chart. A missing one leaves a gap; null would draw a 0. */
 const line = (samples, pick) => samples.map((s) => pick(s) ?? NaN);
@@ -396,19 +396,8 @@ export function createBuildTelemetryDeck(d) {
       if (ts > 0) prevTs = ts;
     }
 
-    const rawTargets = String(build.target || '')
-      .split(/\s*\+\s*|\s+/)
-      .map((s) => s.trim())
-      .filter(Boolean);
-    const targetMatchSet = new Set(rawTargets);
-    const isRootTargetMod = (modName) => {
-      if (!modName || !rawTargets.length) return false;
-      if (targetMatchSet.has(modName)) return true;
-      for (const tg of rawTargets) {
-        if (modName === tg || modName.endsWith(`.${tg}`)) return true;
-      }
-      return false;
-    };
+    const rawTargets = targetNames(build.target);
+    const isRootTargetMod = (modName) => Boolean(modName) && rawTargets.some((tg) => modName === tg || modName.endsWith(`.${tg}`));
 
     let okCnt = 0;
     let failCnt = 0;
@@ -873,10 +862,7 @@ export function createBuildTelemetryDeck(d) {
           cell.append(ek, ev);
           frag.appendChild(cell);
         }
-        const rawTargets = String(build.target || 'PhysProof')
-          .split(/\s*\+\s*|\s+/)
-          .map((s) => s.trim())
-          .filter(Boolean);
+        const rawTargets = targetNames(build.target || 'PhysProof');
         const tgtCell = document.createElement('div');
         tgtCell.className = 'build-spec-cell is-wide';
         tgtCell.dataset.tipKey = 'colab.spec.targets';
@@ -1269,7 +1255,7 @@ export function createBuildTelemetryDeck(d) {
       refs.spIo.valEl.textContent = ioValStr;
       refs.spIo.valEl.title = ioValStr;
 
-      const tgts = String(r.target || 'PhysProof').split(/\s*\+\s*|\s+/).map((x) => x.trim()).filter(Boolean);
+      const tgts = targetNames(r.target || 'PhysProof');
       const tgtText = `TARGETS: ${tgts.slice(0, 4).join(' + ')}${tgts.length > 4 ? ` (+${tgts.length - 4})` : ''}`;
       if (refs.tgtKey !== tgtText) {
         refs.tgtKey = tgtText;
@@ -1790,7 +1776,7 @@ export function createBuildTelemetryDeck(d) {
         tdRig.appendChild(rigCell);
 
         const tdTgt = document.createElement('td');
-        const tgts = String(r.target || 'PhysProof').split(/\s*\+\s*|\s+/).filter(Boolean);
+        const tgts = targetNames(r.target || 'PhysProof');
         tdTgt.textContent = tgts.map((t) => t.split('.').slice(-1)[0]).join(' + ');
         tdTgt.title = r.target || 'PhysProof';
 

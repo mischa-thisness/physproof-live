@@ -964,35 +964,14 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     return { text: utf8Dec.decode(bytes), bytes };
   }
 
-  function updateBlockActivityFromSamples(nowSec) {
+  /** Adds the pulses and heat that only the last sample gives; stepCycles sets the others while it scans. */
+  function updateBlockActivityFromSamples() {
     if (!wireRing.len || !wireRing.dv) return;
     const dv = wireRing.dv;
     const o = wireByteOff(wireRing.len - 1);
     const pmpLock = dv.getUint8(o + 6);
-    const flags = dv.getUint8(o + 7);
-    const vaultZeroize = (flags & 4) !== 0;
-    const mac61Active = (flags & 8) !== 0;
-    const uartValid = (flags & 16) !== 0;
     const erasureDelta = dv.getUint16(o + 52, true);
     const toggleDelta = dv.getUint8(o + 54);
-    if (vaultZeroize) {
-      lastZeroizeAt = nowSec;
-      blockPulse.set('vault_sram_bank1', 1.0);
-      blockPulse.set('pp_vault_gate', 1.0);
-      blockPulse.set('pp_landauer_counter', 1.0);
-    }
-    if (mac61Active) {
-      lastMacPulseAt = nowSec;
-      blockPulse.set('pp_mac61_unit', 1.0);
-    }
-    if (uartValid) {
-      blockPulse.set('uart0_mmio', 1.0);
-    }
-    if (isFirewallMcause(dv, o)) {
-      lastFirewallTrapAt = nowSec;
-      blockPulse.set('pp_pmp_firewall', 1.0);
-      blockPulse.set('pp_vault_gate', 1.0);
-    }
     if (pmpLock !== 0) {
       blockPulse.set('pp_pmp_lock_byte', Math.max(blockPulse.get('pp_pmp_lock_byte') || 0, 0.55));
     }
@@ -1000,12 +979,6 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       const h = clamp01(toggleDelta / 40);
       blockHeat.set('physproof_rv64_fsm', Math.min(1, (blockHeat.get('physproof_rv64_fsm') || 0) * 0.75 + h));
       blockHeat.set('pp_landauer_counter', Math.min(1, (blockHeat.get('pp_landauer_counter') || 0) * 0.72 + clamp01(erasureDelta / 24)));
-      if (vaultZeroize) {
-        blockHeat.set('vault_sram_bank1', 1.0);
-      }
-      if (mac61Active) {
-        blockHeat.set('pp_mac61_unit', 0.9);
-      }
     }
     blockPulse.set('physproof_rv64_fsm', Math.max(blockPulse.get('physproof_rv64_fsm') || 0, 0.45));
   }
@@ -1095,7 +1068,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       blockHeat.set('physproof_rv64_fsm', Math.min(1, 0.25 + maxT / 48));
       blockHeat.set('pp_landauer_counter', Math.min(1, 0.2 + maxE / 24));
     }
-    if (!silentPulse) updateBlockActivityFromSamples(nowSec);
+    if (!silentPulse) updateBlockActivityFromSamples();
     syncAllReadouts();
     requestRender();
   }
@@ -1279,6 +1252,26 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     conveyorEl.replaceChildren(frag);
   }
 
+  function resetDieZoom() {
+    dieZoom = 1;
+    diePanX = 0;
+    diePanY = 0;
+    renderBlockInspector();
+    requestRender();
+  }
+
+  /** Opens the block that belongs to a module of the ECP5 table. */
+  function selectBlockOf(mod) {
+    const block = BLOCK_DEFS.find((b) => b.ecp5Key === mod);
+    if (!block) return;
+    selectedId = block.id;
+    viewMode = 'block';
+    syncSegButtons();
+    renderBlockInspector();
+    renderParetoAndEcp5();
+    requestRender();
+  }
+
   function renderBlockInspector() {
     if (!blockInspEl) return;
     if (viewMode === 'die') {
@@ -1339,13 +1332,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         rz.type = 'button';
         rz.className = 'btn';
         rz.textContent = `RESET ZOOM (${dieZoom.toFixed(1)}×)`;
-        rz.addEventListener('click', () => {
-          dieZoom = 1;
-          diePanX = 0;
-          diePanY = 0;
-          renderBlockInspector();
-          requestRender();
-        });
+        rz.addEventListener('click', resetDieZoom);
         acts.appendChild(rz);
       }
       if (onVerifyProof) {
@@ -1606,15 +1593,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
           tr.classList.add('selected');
         }
         tr.addEventListener('click', () => {
-          const hit = BLOCK_DEFS.find((b) => b.ecp5Key === mod);
-          if (hit) {
-            selectedId = hit.id;
-            viewMode = 'block';
-            syncSegButtons();
-            renderBlockInspector();
-            renderParetoAndEcp5();
-            requestRender();
-          }
+          selectBlockOf(mod);
         });
         tr.addEventListener('pointerenter', () => {
           hoveredParetoMod = mod;
@@ -3242,11 +3221,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     }, { passive: false });
     canvasEl.addEventListener('dblclick', () => {
       if (viewMode !== 'die' || !dieData) return;
-      dieZoom = 1;
-      diePanX = 0;
-      diePanY = 0;
-      renderBlockInspector();
-      requestRender();
+      resetDieZoom();
     });
     canvasEl.addEventListener('click', (ev) => {
       if (viewMode === 'die') return;
@@ -3294,16 +3269,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     });
     paretoCanvasEl.addEventListener('click', (ev) => {
       const hit = pickPareto(ev.clientX, ev.clientY);
-      if (!hit) return;
-      const blk = BLOCK_DEFS.find((b) => b.ecp5Key === hit.mod);
-      if (blk) {
-        selectedId = blk.id;
-        viewMode = 'block';
-        syncSegButtons();
-        renderBlockInspector();
-        renderParetoAndEcp5();
-        requestRender();
-      }
+      if (hit) selectBlockOf(hit.mod);
     });
   }
   if (waveCanvasEl) {
@@ -3320,18 +3286,6 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     });
   }
 
-  let ro = null;
-  if (typeof ResizeObserver !== 'undefined' && canvasEl) {
-    ro = new ResizeObserver(() => {
-      if (!paused) {
-        resizeStage();
-        drawWaveform();
-        renderParetoAndEcp5();
-        requestRender();
-      }
-    });
-    ro.observe(canvasEl);
-  }
   const onResize = () => {
     if (!paused) {
       resizeStage();
@@ -3340,6 +3294,11 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       requestRender();
     }
   };
+  let ro = null;
+  if (typeof ResizeObserver !== 'undefined' && canvasEl) {
+    ro = new ResizeObserver(onResize);
+    ro.observe(canvasEl);
+  }
   window.addEventListener('resize', onResize, { passive: true });
 
   // Initial mount: initialize WebGPU BEFORE first canvas draw so getContext('2d') never locks out WebGPU!
@@ -3422,10 +3381,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
           rafId = 0;
         }
       } else {
-        resizeStage();
-        drawWaveform();
-        renderParetoAndEcp5();
-        requestRender();
+        onResize();
       }
     },
     reloadManifest,

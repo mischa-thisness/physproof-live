@@ -3,11 +3,13 @@
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
-function svgNode(tag, attrs = {}) {
+export function svgNode(tag, attrs = {}) {
   const n = document.createElementNS(SVG_NS, tag);
   for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
   return n;
 }
+
+const iconSvg = (cls) => svgNode('svg', { class: cls, viewBox: '0 0 16 16', width: 13, height: 13, 'aria-hidden': 'true' });
 
 const TEL_ICON_SHAPES = {
   cpu: [
@@ -112,13 +114,7 @@ const TEL_ICON_SHAPES = {
 };
 
 export function createTelIcon(name, cls = 'tel-ico') {
-  const svg = svgNode('svg', {
-    class: cls,
-    viewBox: '0 0 16 16',
-    width: 13,
-    height: 13,
-    'aria-hidden': 'true',
-  });
+  const svg = iconSvg(cls);
   const shapes = TEL_ICON_SHAPES[name] || TEL_ICON_SHAPES.cpu;
   for (const [tag, attrs] of shapes) svg.appendChild(svgNode(tag, attrs));
   return svg;
@@ -584,13 +580,7 @@ export function createColabLogoSvg(cls = 'colab-logo-svg') {
 
 // Lenovo Legion iconic segmented "O" circle emblem (3 beveled ring arcs split by 120-deg Y channels + cyan core)
 export function createLegionLogoSvg(cls = 'legion-logo-svg') {
-  const svg = svgNode('svg', {
-    class: cls,
-    viewBox: '0 0 16 16',
-    width: 13,
-    height: 13,
-    'aria-hidden': 'true',
-  });
+  const svg = iconSvg(cls);
   const arc = { fill: 'none', 'stroke-width': 2.35, 'stroke-linecap': 'butt' };
   svg.appendChild(svgNode('path', { ...arc, d: 'M3.99 4.39 A5.4 5.4 0 0 1 12.01 4.39', stroke: '#38e8ff' }));
   svg.appendChild(svgNode('path', { ...arc, d: 'M13.14 6.33 A5.4 5.4 0 0 1 9.12 13.28', stroke: '#e2e8f0' }));
@@ -601,13 +591,7 @@ export function createLegionLogoSvg(cls = 'legion-logo-svg') {
 
 // Classic Apple silhouette logo for MacBook / Apple Silicon hosts (pure DOM SVG, zero external assets)
 export function createAppleLogoSvg(cls = 'apple-logo-svg') {
-  const svg = svgNode('svg', {
-    class: cls,
-    viewBox: '0 0 16 16',
-    width: 13,
-    height: 13,
-    'aria-hidden': 'true',
-  });
+  const svg = iconSvg(cls);
   svg.appendChild(svgNode('path', {
     d: 'M10.45 3.6c.55-.68.92-1.6.82-2.55-.8.04-1.78.54-2.34 1.2-.5.58-.95 1.53-.83 2.45.9.07 1.8-.44 2.35-1.1z',
     fill: '#e2e8f0',
@@ -660,13 +644,7 @@ const GEMINI_PALETTES = {
 // Iconic cute Gemini 4-point sparkle + twin mini-sparkle logo (pure DOM SVG, zero <defs> ID collisions)
 export function createGeminiLogoSvg(variant = 'neon', cls = 'ev-mdl-svg') {
   const [primary, accent, core] = GEMINI_PALETTES[variant] || GEMINI_PALETTES.neon;
-  const svg = svgNode('svg', {
-    class: `${cls} is-gemini is-gem-${variant}`,
-    viewBox: '0 0 16 16',
-    width: 13,
-    height: 13,
-    'aria-hidden': 'true',
-  });
+  const svg = iconSvg(`${cls} is-gemini is-gem-${variant}`);
   svg.appendChild(svgNode('path', {
     d: 'M7.1 1.4 C7.75 5.4 9.8 7.45 13.8 8.1 C9.8 8.75 7.75 10.8 7.1 14.8 C6.45 10.8 4.4 8.75 0.4 8.1 C4.4 7.45 6.45 5.4 7.1 1.4 Z',
     fill: primary,
@@ -685,13 +663,7 @@ export function createGeminiLogoSvg(variant = 'neon', cls = 'ev-mdl-svg') {
 
 // Cute Antigravity soaring floating-A delta arch cradling a hovering Gemini micro-star
 export function createAntigravityLogoSvg(cls = 'ev-mdl-svg') {
-  const svg = svgNode('svg', {
-    class: `${cls} is-agy`,
-    viewBox: '0 0 16 16',
-    width: 13,
-    height: 13,
-    'aria-hidden': 'true',
-  });
+  const svg = iconSvg(`${cls} is-agy`);
   svg.appendChild(svgNode('path', {
     d: 'M2.9 13.1 C4.6 8.2 6.3 3.8 8 2.3 C9.7 3.8 11.4 8.2 13.1 13.1',
     fill: 'none',
@@ -716,13 +688,7 @@ export function createAntigravityLogoSvg(cls = 'ev-mdl-svg') {
 
 // Claude hand-drawn 11-ray clay burst with a warm core (original drawing, pure DOM SVG)
 export function createClaudeLogoSvg(cls = 'ev-mdl-svg') {
-  const svg = svgNode('svg', {
-    class: `${cls} is-claude`,
-    viewBox: '0 0 16 16',
-    width: 13,
-    height: 13,
-    'aria-hidden': 'true',
-  });
+  const svg = iconSvg(`${cls} is-claude`);
   svg.appendChild(svgNode('path', {
     d: 'M8 6.9 L8 1.1 M8.63 7.1 L11.47 2.99 M8.98 7.49 L13.94 4.9 M9.08 8.21 L13.89 9.16 M8.84 8.71 L13.22 12.36 M8.27 9.07 L9.56 14.1 M7.73 9.07 L6.36 14.39 M7.13 8.68 L3.27 11.69 M6.91 8.16 L1.17 8.98 M6.98 7.6 L2.23 5.72 M7.44 7.05 L4.68 2.41',
     fill: 'none',

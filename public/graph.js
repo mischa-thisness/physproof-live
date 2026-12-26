@@ -47,6 +47,7 @@ const LAYOUT_LAYERS = 1;
 const LAYOUT_DEBT = 2;
 const LAYOUT_PILLARS = 3;
 const LAYOUT_SCALE = 4;
+const LAYOUT_NAMES = ['radial', 'layers', 'debt', 'pillars', 'scale'];
 
 const LENS_STATUS = 0;
 const LENS_BLAST = 1;
@@ -60,11 +61,27 @@ const LENS_SCOPE = 8;
 const LENS_COST = 9;
 const LENS_EMPIRICAL = 10;
 const LENS_UNIFICATION = 11;
+const LENS_NAMES = ['status', 'blast', 'heat', 'silicon', 'mass', 'trust', 'churn', 'constructive', 'scope', 'cost', 'empirical', 'unification'];
+const LENS_HEADERS = [
+  'COLOR · STATUS LENS (LOCAL EPISTEMIC)',
+  'COLOR · BLAST LENS (TRANSITIVE TAINT)',
+  'COLOR · HEAT LENS (LIVE & COLAB)',
+  'COLOR · SILICON LENS (PHYSPROOF-SOC RTL)',
+  'COLOR · MASS LENS (LOC & DECLARATIONS)',
+  'COLOR · TRUST SURFACE (GUARDS & SCOPE)',
+  'COLOR · CHURN LENS (GIT VELOCITY)',
+  'COLOR · CONSTRUCTIVE (DATA VS PROP)',
+  'COLOR · SCOPE LEDGER (HONEST GRADES)',
+  'COLOR · KERNEL COST (ELAB / EXPR DAG)',
+  'COLOR · EMPIRICAL TIERS (E0..E3)',
+  'COLOR · UNIFICATION SIMPLEX (GUT-PCI)',
+];
 
 const SIZE_LOC = 0;
 const SIZE_DECLS = 1;
 const SIZE_HUB = 2;
 const SIZE_COST = 3;
+const SIZE_NAMES = ['loc', 'decls', 'hub', 'cost'];
 
 const EDGE_KIND_TYPE_INTERFACE = 2;
 const EDGE_KIND_EMPIRICAL_VALIDATES = 3;
@@ -222,7 +239,7 @@ function fmtShortClockSpan(minTs, maxTs) {
 
 const WIRE_SMART = 0;
 const WIRE_BUNDLED = 1;
-const WIRE_ALL = 2;
+const WIRE_NAMES = ['smart', 'bundled', 'all'];
 
 const LIVE_NONE = 0;
 const LIVE_ACTIVE = 1;
@@ -236,18 +253,55 @@ const FIBER_PARTICLES = 1024;
 const SPARK_PARTICLES = 1024;
 const PARTICLE_COUNT = FIBER_PARTICLES + SPARK_PARTICLES;
 
+// Shared by the shaders below: these must match the GPU buffers.
+const NODE_STRUCT = `struct Node {
+  x: f32,
+  y: f32,
+  flags_meta: u32,
+  radius: f32,
+};`;
+const VIEW_STRUCT = `struct View {
+  pan: vec2<f32>,
+  zoom: f32,
+  aspect: f32,
+  has_sel: f32,
+  time: f32,
+  vp_w: f32,
+  vp_h: f32,
+  layout_mode: f32,
+  lens_mode: f32,
+  has_search: f32,
+  size_mode: f32,
+  show_candidates: f32,
+  wire_mode: f32,
+  has_hover: f32,
+  live_focus: f32,
+};`;
+const FULLSCREEN_VS = `struct VSOut {
+  @builtin(position) pos: vec4<f32>,
+  @location(0) uv: vec2<f32>,
+};
+
+@vertex
+fn vs(@builtin(vertex_index) vid: u32) -> VSOut {
+  var p = array<vec2<f32>, 3>(
+    vec2<f32>(-1.0, -1.0), vec2<f32>(3.0, -1.0), vec2<f32>(-1.0, 3.0)
+  );
+  let xy = p[vid];
+  var out: VSOut;
+  out.pos = vec4<f32>(xy, 0.0, 1.0);
+  out.uv = vec2<f32>(xy.x * 0.5 + 0.5, 0.5 - xy.y * 0.5);
+  return out;
+}
+`;
+
 function makeComputeWgsl(useSubgroups) {
   const enableLine = useSubgroups ? 'enable subgroups;\n' : '';
   const sgLine = useSubgroups
     ? 'let safe_i = min(i, params.count - 1u); let active_lane = select(0u, 1u, ((state[safe_i].y > 0.05) || (live[safe_i].y > 0.05)) & in_bounds); let sg_hits = subgroupAdd(active_lane);'
     : 'let sg_hits = 0u;';
   return `${enableLine}
-struct Node {
-  x: f32,
-  y: f32,
-  flags_meta: u32,
-  radius: f32,
-};
+${NODE_STRUCT}
 struct Params {
   count: u32,
   relax: f32,
@@ -350,29 +404,8 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
 // [8] layout_mode, [9] lens_mode, [10] has_search, [11] size_mode, [12] show_candidates,
 // [13] wire_mode (0=SMART,1=BUNDLED,2=ALL), [14] has_hover, [15] live_focus
 const EDGE_WGSL = `
-struct Node {
-  x: f32,
-  y: f32,
-  flags_meta: u32,
-  radius: f32,
-};
-struct View {
-  pan: vec2<f32>,
-  zoom: f32,
-  aspect: f32,
-  has_sel: f32,
-  time: f32,
-  vp_w: f32,
-  vp_h: f32,
-  layout_mode: f32,
-  lens_mode: f32,
-  has_search: f32,
-  size_mode: f32,
-  show_candidates: f32,
-  wire_mode: f32,
-  has_hover: f32,
-  live_focus: f32,
-};
+${NODE_STRUCT}
+${VIEW_STRUCT}
 @group(0) @binding(0) var<storage, read> nodes: array<Node>;
 @group(0) @binding(1) var<storage, read> edges: array<vec2<u32>>;
 @group(0) @binding(2) var<storage, read> state: array<vec4<f32>>;
@@ -589,33 +622,12 @@ fn fs(in: VSOut) -> @location(0) vec4<f32> {
 // mode=0: tangent-aligned tapered light streaks gliding along Holten-bundled Bezier fibers
 // mode=1: velocity-stretched free-physics micro-sparks emitted on BUILT / FAILED / WORKING events
 const PARTICLE_RENDER_WGSL = `
-struct Node {
-  x: f32,
-  y: f32,
-  flags_meta: u32,
-  radius: f32,
-};
+${NODE_STRUCT}
 struct Particle {
   p0: vec4<f32>,
   p1: vec4<f32>,
 };
-struct View {
-  pan: vec2<f32>,
-  zoom: f32,
-  aspect: f32,
-  has_sel: f32,
-  time: f32,
-  vp_w: f32,
-  vp_h: f32,
-  layout_mode: f32,
-  lens_mode: f32,
-  has_search: f32,
-  size_mode: f32,
-  show_candidates: f32,
-  wire_mode: f32,
-  has_hover: f32,
-  live_focus: f32,
-};
+${VIEW_STRUCT}
 @group(0) @binding(0) var<storage, read> nodes: array<Node>;
 @group(0) @binding(1) var<storage, read> edges: array<vec2<u32>>;
 @group(0) @binding(2) var<storage, read> particles: array<Particle>;
@@ -729,29 +741,8 @@ fn fs(in: VSOut) -> @location(0) vec4<f32> {
 `;
 
 const NODE_WGSL = `
-struct Node {
-  x: f32,
-  y: f32,
-  flags_meta: u32,
-  radius: f32,
-};
-struct View {
-  pan: vec2<f32>,
-  zoom: f32,
-  aspect: f32,
-  has_sel: f32,
-  time: f32,
-  vp_w: f32,
-  vp_h: f32,
-  layout_mode: f32,
-  lens_mode: f32,
-  has_search: f32,
-  size_mode: f32,
-  show_candidates: f32,
-  wire_mode: f32,
-  has_hover: f32,
-  live_focus: f32,
-};
+${NODE_STRUCT}
+${VIEW_STRUCT}
 @group(0) @binding(0) var<storage, read> nodes: array<Node>;
 @group(0) @binding(1) var<storage, read> state: array<vec4<f32>>;
 @group(0) @binding(2) var<storage, read> epist: array<vec4<f32>>;
@@ -1081,29 +1072,8 @@ fn fs(in: VSOut) -> @location(0) vec4<f32> {
 
 // Restrained Half-Res OLED Bloom Emitter Pass (renders ONLY active live / hover / landmark optical halos)
 const GLOW_NODE_WGSL = `
-struct Node {
-  x: f32,
-  y: f32,
-  flags_meta: u32,
-  radius: f32,
-};
-struct View {
-  pan: vec2<f32>,
-  zoom: f32,
-  aspect: f32,
-  has_sel: f32,
-  time: f32,
-  vp_w: f32,
-  vp_h: f32,
-  layout_mode: f32,
-  lens_mode: f32,
-  has_search: f32,
-  size_mode: f32,
-  show_candidates: f32,
-  wire_mode: f32,
-  has_hover: f32,
-  live_focus: f32,
-};
+${NODE_STRUCT}
+${VIEW_STRUCT}
 @group(0) @binding(0) var<storage, read> nodes: array<Node>;
 @group(0) @binding(1) var<storage, read> state: array<vec4<f32>>;
 @group(0) @binding(2) var<uniform> view: View;
@@ -1234,23 +1204,7 @@ struct BlurDir {
 @group(0) @binding(1) var src_smp: sampler;
 @group(0) @binding(2) var<uniform> bdir: BlurDir;
 
-struct VSOut {
-  @builtin(position) pos: vec4<f32>,
-  @location(0) uv: vec2<f32>,
-};
-
-@vertex
-fn vs(@builtin(vertex_index) vid: u32) -> VSOut {
-  var p = array<vec2<f32>, 3>(
-    vec2<f32>(-1.0, -1.0), vec2<f32>(3.0, -1.0), vec2<f32>(-1.0, 3.0)
-  );
-  let xy = p[vid];
-  var out: VSOut;
-  out.pos = vec4<f32>(xy, 0.0, 1.0);
-  out.uv = vec2<f32>(xy.x * 0.5 + 0.5, 0.5 - xy.y * 0.5);
-  return out;
-}
-
+${FULLSCREEN_VS}
 @fragment
 fn fs(in: VSOut) -> @location(0) vec4<f32> {
   let d = bdir.step;
@@ -1266,23 +1220,7 @@ const BLOOM_COMP_WGSL = `
 @group(0) @binding(0) var bloom_tex: texture_2d<f32>;
 @group(0) @binding(1) var bloom_smp: sampler;
 
-struct VSOut {
-  @builtin(position) pos: vec4<f32>,
-  @location(0) uv: vec2<f32>,
-};
-
-@vertex
-fn vs(@builtin(vertex_index) vid: u32) -> VSOut {
-  var p = array<vec2<f32>, 3>(
-    vec2<f32>(-1.0, -1.0), vec2<f32>(3.0, -1.0), vec2<f32>(-1.0, 3.0)
-  );
-  let xy = p[vid];
-  var out: VSOut;
-  out.pos = vec4<f32>(xy, 0.0, 1.0);
-  out.uv = vec2<f32>(xy.x * 0.5 + 0.5, 0.5 - xy.y * 0.5);
-  return out;
-}
-
+${FULLSCREEN_VS}
 @fragment
 fn fs(in: VSOut) -> @location(0) vec4<f32> {
   let raw = textureSample(bloom_tex, bloom_smp, in.uv).rgb;
@@ -1451,60 +1389,20 @@ export function classifyLiveActivityOp(ev) {
       else counts.other++;
     }
     const total = rawNames.length || 1;
-    if (counts.agent > 0) {
+    for (const [kind, code, pulseKind] of [['agent', 'AGNT', 4], ['edit', 'EDIT', 1], ['exec', 'EXEC', 2], ['read', 'READ', 0]]) {
+      const count = counts[kind];
+      if (!count) continue;
       return {
-        kind: 'agent',
-        code: 'AGNT',
-        label: counts.agent > 1 ? `AGNT ×${counts.agent}` : 'AGNT',
-        count: counts.agent,
+        kind,
+        code,
+        label: count > 1 ? `${code} ×${count}` : code,
+        count,
         allCounts: counts,
-        pulseKind: 4,
-        inward: false,
+        pulseKind,
+        inward: kind === 'read',
         tactics,
         isAudit: false,
-        isExpeditionFanout: true,
-      };
-    }
-    if (counts.edit > 0) {
-      return {
-        kind: 'edit',
-        code: 'EDIT',
-        label: counts.edit > 1 ? `EDIT ×${counts.edit}` : 'EDIT',
-        count: counts.edit,
-        allCounts: counts,
-        pulseKind: 1,
-        inward: false,
-        tactics,
-        isAudit: false,
-        isExpeditionFanout: false,
-      };
-    }
-    if (counts.exec > 0) {
-      return {
-        kind: 'exec',
-        code: 'EXEC',
-        label: counts.exec > 1 ? `EXEC ×${counts.exec}` : 'EXEC',
-        count: counts.exec,
-        allCounts: counts,
-        pulseKind: 2,
-        inward: false,
-        tactics,
-        isAudit: false,
-        isExpeditionFanout: false,
-      };
-    }
-    if (counts.read > 0) {
-      return {
-        kind: 'read',
-        code: 'READ',
-        label: counts.read > 1 ? `READ ×${counts.read}` : 'READ',
-        count: counts.read,
-        allCounts: counts,
-        pulseKind: 0,
-        inward: true,
-        tactics,
-        isAudit: false,
-        isExpeditionFanout: false,
+        isExpeditionFanout: kind === 'agent',
       };
     }
     return {
@@ -2329,25 +2227,7 @@ export async function mountGraphBlueprinter({
   rebuildSiliconAndShapes(siliconMap);
 
   // Sector metadata for RADIAL astrolabe sectors, seamless washes & editorial headers
-  const areaSectorLabels = parentSectorMeta.map((p) => ({
-    aid: p.aid,
-    rawName: p.rawName,
-    name: p.name,
-    title: p.title,
-    count: p.count,
-    pureCount: p.pureCount,
-    purePct: p.purePct,
-    memberIds: p.memberIds,
-    subs: p.subs,
-    a0: p.a0,
-    span: p.span,
-    fullA0: p.fullA0,
-    fullSpan: p.fullSpan,
-    ang: p.ang,
-    hasSubs: p.hasSubs,
-    showMacroLabel: p.showMacroLabel,
-    r: p.hasSubs ? 1.07 : 1.04,
-  }));
+  const areaSectorLabels = parentSectorMeta.map((p) => ({ ...p, r: p.hasSubs ? 1.07 : 1.04 }));
 
   const layouts = [radialXY, layersXY, debtXY, pillarsXY, scaleXY];
   const curPos = new Float32Array(graphWasm.memory.buffer, graphWasm.cur_pos_ptr(), nodeCount * 2);
@@ -3797,6 +3677,18 @@ function isNoiseTraceEvent(ev) {
     if (callTxtEl) callTxtEl.textContent = (ev.text || '').replace(/\s+/g, ' ').trim().slice(0, 180);
   }
 
+  function selectNode(id) {
+    selectedId = id;
+    if (id >= 0) {
+      drilledDomainAid = areaIds[id];
+      const ssId = subSectorOfNode[id];
+      drilledSubSectorId = ssId < subSectorMeta.length && subSectorMeta[ssId]?.isSub ? ssId : -1;
+    }
+    const stats = computeCone(id);
+    updateInspector(id, id >= 0 ? stats : null);
+    updateBreadcrumbs();
+  }
+
   function flyToNode(id, targetZoom = 2.6, select = false) {
     if (id < 0 || id >= nodeCount) return;
     selectedVirtualMod = '';
@@ -3807,13 +3699,7 @@ function isNoiseTraceEvent(ev) {
     const yShift = isMobile && select ? 0.44 / finalZoom : 0;
     camTarget = { panX: -wx, panY: -wy + yShift, zoom: finalZoom };
     if (select) {
-      selectedId = id;
-      drilledDomainAid = areaIds[id];
-      const ssId = subSectorOfNode[id];
-      drilledSubSectorId = ssId < subSectorMeta.length && subSectorMeta[ssId]?.isSub ? ssId : -1;
-      const stats = computeCone(id);
-      updateInspector(id, stats);
-      updateBreadcrumbs();
+      selectNode(id);
     }
     if (graph3d?.isActive()) graph3d.flyToNode(id);
   }
@@ -4648,11 +4534,7 @@ function isNoiseTraceEvent(ev) {
       if (hit !== hoveredId) {
         hoveredId = hit;
         // O(deg) zero-drift hover 1-hop spotlight in graph.wasm (nodes stay rock-steady for clicking!)
-        if (graphWasm.compute_hover_hood) {
-          graphWasm.compute_hover_hood(selectedId < 0 ? hit : -1);
-          for (let i = 0; i < nodeCount; i++) liveF32[i * 4 + 2] = hoverTagU8[i];
-          liveDirty = true;
-        }
+        setHoverHood(selectedId < 0 ? hit : -1);
         if (selectedId < 0 && !selectedVirtualMod) {
           rebuildParticles();
           updateInspector(hit, null);
@@ -4667,11 +4549,7 @@ function isNoiseTraceEvent(ev) {
     }
     if (hoveredId >= 0) {
       hoveredId = -1;
-      if (graphWasm.compute_hover_hood) {
-        graphWasm.compute_hover_hood(-1);
-        for (let i = 0; i < nodeCount; i++) liveF32[i * 4 + 2] = 0;
-        liveDirty = true;
-      }
+      setHoverHood(-1);
       if (selectedId < 0 && !selectedVirtualMod) {
         rebuildParticles();
         updateInspector(-1, null);
@@ -4690,15 +4568,7 @@ function isNoiseTraceEvent(ev) {
       } else {
         selectedVirtualMod = '';
         const hit = pickNode(e.clientX, e.clientY, rScale);
-        selectedId = hit;
-        if (hit >= 0) {
-          drilledDomainAid = areaIds[hit];
-          const ssId = subSectorOfNode[hit];
-          drilledSubSectorId = ssId < subSectorMeta.length && subSectorMeta[ssId]?.isSub ? ssId : -1;
-        }
-        const stats = computeCone(selectedId);
-        updateInspector(selectedId, selectedId >= 0 ? stats : null);
-        updateBreadcrumbs();
+        selectNode(hit);
         if (selectedId >= 0 && window.matchMedia('(max-width: 767px)').matches) {
           const rect = canvas.getBoundingClientRect();
           if (e.clientY - rect.top > rect.height * 0.50) {
@@ -4735,14 +4605,23 @@ function isNoiseTraceEvent(ev) {
     { passive: false, signal: sig }
   );
 
+  function setHoverHood(id) {
+    graphWasm.compute_hover_hood(id);
+    for (let i = 0; i < nodeCount; i++) liveF32[i * 4 + 2] = hoverTagU8[i];
+    liveDirty = true;
+  }
+
+  function syncSeg(groupEl, key, value) {
+    for (const b of groupEl?.querySelectorAll('.fbtn') || []) {
+      const on = b.dataset[key] === String(value);
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
   // Wire Graph Cockpit Controls
   function setLayout(name) {
-    const idx =
-      name === 'layers' ? LAYOUT_LAYERS
-        : name === 'debt' ? LAYOUT_DEBT
-          : name === 'pillars' ? LAYOUT_PILLARS
-            : name === 'scale' ? LAYOUT_SCALE
-              : LAYOUT_RADIAL;
+    const idx = Math.max(0, LAYOUT_NAMES.indexOf(name));
     layoutMode = idx;
     targetPos = layouts[idx] || radialXY;
     graphWasm.set_layout_mode(idx);
@@ -4750,13 +4629,7 @@ function isNoiseTraceEvent(ev) {
     edgeCtrlDirty = true;
     homeDirty = true;
     layoutMoving = true;
-    if (layoutGroupEl) {
-      for (const b of layoutGroupEl.querySelectorAll('.fbtn')) {
-        const on = b.dataset.layout === name;
-        b.classList.toggle('active', on);
-        b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      }
-    }
+    syncSeg(layoutGroupEl, 'layout', name);
     if (!followEnabled) {
       camTarget = defaultCameraForLayout(idx);
     }
@@ -4764,15 +4637,8 @@ function isNoiseTraceEvent(ev) {
   }
 
   function setWireMode(name) {
-    const next = name === 'bundled' ? WIRE_BUNDLED : name === 'all' ? WIRE_ALL : WIRE_SMART;
-    wireMode = next;
-    if (wireGroupEl) {
-      for (const b of wireGroupEl.querySelectorAll('.fbtn')) {
-        const on = b.dataset.wires === name;
-        b.classList.toggle('active', on);
-        b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      }
-    }
+    wireMode = Math.max(0, WIRE_NAMES.indexOf(name));
+    syncSeg(wireGroupEl, 'wires', name);
     lastOverlayTs = 0;
   }
 
@@ -4790,21 +4656,11 @@ function isNoiseTraceEvent(ev) {
   }
 
   function setSizeMetric(name) {
-    const next =
-      name === 'decls' ? SIZE_DECLS
-        : name === 'hub' ? SIZE_HUB
-          : name === 'cost' ? SIZE_COST
-            : SIZE_LOC;
+    const next = Math.max(0, SIZE_NAMES.indexOf(name));
     sizeMode = next;
     computeNodeRadii(next);
     notify3DDirty({ nodes: true });
-    if (sizeGroupEl) {
-      for (const b of sizeGroupEl.querySelectorAll('.fbtn')) {
-        const on = b.dataset.sizeMetric === name;
-        b.classList.toggle('active', on);
-        b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      }
-    }
+    syncSeg(sizeGroupEl, 'sizeMetric', name);
     if (legFootEl) {
       legFootEl.textContent =
         next === SIZE_DECLS
@@ -4846,19 +4702,7 @@ function isNoiseTraceEvent(ev) {
   }
 
   function setLens(name) {
-    lensMode =
-      name === 'blast' ? LENS_BLAST
-        : name === 'heat' ? LENS_HEAT
-          : name === 'silicon' ? LENS_SILICON
-            : name === 'mass' ? LENS_MASS
-              : name === 'trust' ? LENS_TRUST
-                : name === 'churn' ? LENS_CHURN
-                  : name === 'constructive' ? LENS_CONSTRUCTIVE
-                    : name === 'scope' ? LENS_SCOPE
-                      : name === 'cost' ? LENS_COST
-                        : name === 'empirical' ? LENS_EMPIRICAL
-                          : name === 'unification' ? LENS_UNIFICATION
-                            : LENS_STATUS;
+    lensMode = Math.max(0, LENS_NAMES.indexOf(name));
     if (lensMode === LENS_UNIFICATION) {
       ensurePciSimplexLoaded();
     }
@@ -4874,30 +4718,9 @@ function isNoiseTraceEvent(ev) {
     }
     if (hudColorHdrEl) {
       hudColorHdrEl.dataset.tipKey = 'graph.color_hdr';
-      hudColorHdrEl.textContent =
-        lensMode === LENS_BLAST
-          ? 'COLOR · BLAST LENS (TRANSITIVE TAINT)'
-          : lensMode === LENS_HEAT
-            ? 'COLOR · HEAT LENS (LIVE & COLAB)'
-            : lensMode === LENS_SILICON
-              ? 'COLOR · SILICON LENS (PHYSPROOF-SOC RTL)'
-              : lensMode === LENS_MASS
-                ? 'COLOR · MASS LENS (LOC & DECLARATIONS)'
-                : lensMode === LENS_TRUST
-                  ? 'COLOR · TRUST SURFACE (GUARDS & SCOPE)'
-                  : lensMode === LENS_CHURN
-                    ? 'COLOR · CHURN LENS (GIT VELOCITY)'
-                    : lensMode === LENS_CONSTRUCTIVE
-                      ? 'COLOR · CONSTRUCTIVE (DATA VS PROP)'
-                      : lensMode === LENS_SCOPE
-                        ? 'COLOR · SCOPE LEDGER (HONEST GRADES)'
-                        : lensMode === LENS_COST
-                          ? 'COLOR · KERNEL COST (ELAB / EXPR DAG)'
-                          : lensMode === LENS_EMPIRICAL
-                            ? (e4NodeIds.size > 0 ? 'COLOR · EMPIRICAL TIERS (E0..E4)' : 'COLOR · EMPIRICAL TIERS (E0..E3)')
-                            : lensMode === LENS_UNIFICATION
-                              ? 'COLOR · UNIFICATION SIMPLEX (GUT-PCI)'
-                              : 'COLOR · STATUS LENS (LOCAL EPISTEMIC)';
+      hudColorHdrEl.textContent = lensMode === LENS_EMPIRICAL && e4NodeIds.size > 0
+        ? 'COLOR · EMPIRICAL TIERS (E0..E4)'
+        : LENS_HEADERS[lensMode];
     }
     if (hudLegendEl) {
       const items =
@@ -5189,38 +5012,29 @@ function isNoiseTraceEvent(ev) {
     wakeGraph(900);
   }
 
-  function drillToDomain(aid) {
-    const sec = areaSectorLabels.find((s) => s.aid === aid);
-    if (!sec) return;
+  function drillTo(aid, sid, memberIds) {
     disableFollowOnUserInput();
     drilledDomainAid = aid;
-    drilledSubSectorId = -1;
-    selectedId = -1;
-    selectedVirtualMod = '';
-    computeCone(-1);
-    updateInspector(-1, null);
-    if (layoutMode !== LAYOUT_RADIAL) setLayout('radial');
-    frameNodeIdSet(new Set(sec.memberIds));
-    updateBreadcrumbs();
-    lastOverlayTs = 0;
-    wakeGraph(900);
-  }
-
-  function drillToSubSector(sid) {
-    const ss = subSectorMeta[sid];
-    if (!ss) return;
-    disableFollowOnUserInput();
-    drilledDomainAid = ss.aid;
     drilledSubSectorId = sid;
     selectedId = -1;
     selectedVirtualMod = '';
     computeCone(-1);
     updateInspector(-1, null);
     if (layoutMode !== LAYOUT_RADIAL) setLayout('radial');
-    frameNodeIdSet(new Set(ss.memberIds));
+    frameNodeIdSet(new Set(memberIds));
     updateBreadcrumbs();
     lastOverlayTs = 0;
     wakeGraph(900);
+  }
+
+  function drillToDomain(aid) {
+    const sec = areaSectorLabels.find((s) => s.aid === aid);
+    if (sec) drillTo(aid, -1, sec.memberIds);
+  }
+
+  function drillToSubSector(sid) {
+    const ss = subSectorMeta[sid];
+    if (ss) drillTo(ss.aid, sid, ss.memberIds);
   }
 
   function syncAtlasActiveRow() {
@@ -5356,7 +5170,7 @@ function isNoiseTraceEvent(ev) {
     wakeGraph(400);
   }
 
-  function recomputeSessionProjection() {
+  function clearSessionState() {
     traceTimeline.length = 0;
     seenSeqs.clear();
     tracesByModId.clear();
@@ -5375,7 +5189,10 @@ function isNoiseTraceEvent(ev) {
     replayCursor = -1;
     lastTraceNode = -1;
     lastTraceVirt = '';
+  }
 
+  function recomputeSessionProjection() {
+    clearSessionState();
     if (rawActiveByMod.size > 0) {
       ingestActiveModules([...rawActiveByMod.values()], { triggerImpulses: false, skipRawStore: true });
     }
@@ -5399,13 +5216,7 @@ function isNoiseTraceEvent(ev) {
   function setHorizon(mode) {
     const next = mode === '24h' ? '24h' : mode === 'commit' ? 'commit' : 'session';
     horizonMode = next;
-    if (horizonGroupEl) {
-      for (const b of horizonGroupEl.querySelectorAll('.fbtn')) {
-        const on = b.dataset.horizon === next;
-        b.classList.toggle('active', on);
-        b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      }
-    }
+    syncSeg(horizonGroupEl, 'horizon', next);
     recomputeSessionProjection();
   }
 
@@ -5957,12 +5768,20 @@ function isNoiseTraceEvent(ev) {
           gpuCtx = null;
           backendName = '2D Canvas Fallback';
         });
-        device.lost?.then((info) => {
-          if (info?.reason === 'destroyed') return;
-          console.warn('WebGPU device lost:', info?.message || info?.reason || 'unknown');
-          gpuCtx = null;
-          backendName = '2D Canvas Fallback';
-        }).catch(() => {});
+        const storageBuffer = (data) => {
+          const buffer = device.createBuffer({
+            size: Math.max(16, data.byteLength),
+            usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
+          });
+          device.queue.writeBuffer(buffer, 0, data);
+          return buffer;
+        };
+        const shaderModule = async (code, errorLabel) => {
+          const mod = device.createShaderModule({ code });
+          const err = (await mod.getCompilationInfo()).messages.find((m) => m.type === 'error');
+          if (err) throw new Error(`${errorLabel}: ${err.message}`);
+          return mod;
+        };
 
         const nodeInitBuf = bin.slice(nodesOff, nodesOff + nodeCount * 16);
         const nodeInitF32 = new Float32Array(nodeInitBuf);
@@ -5971,81 +5790,33 @@ function isNoiseTraceEvent(ev) {
           nodeInitF32[i * 4 + 1] = radialXY[i * 2 + 1];
           nodeInitF32[i * 4 + 3] = nodeRadii[i];
         }
-        const nodeBuf = device.createBuffer({
-          size: nodeCount * 16,
-          usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
-        });
-        device.queue.writeBuffer(nodeBuf, 0, nodeInitBuf);
+        const nodeBuf = storageBuffer(nodeInitBuf);
 
-        const homeBuf = device.createBuffer({
-          size: radialXY.byteLength,
-          usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
-        });
-        device.queue.writeBuffer(homeBuf, 0, radialXY);
+        const homeBuf = storageBuffer(radialXY);
 
-        const edgeBuf = device.createBuffer({
-          size: Math.max(16, edgeCount * 8),
-          usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
-        });
-        device.queue.writeBuffer(edgeBuf, 0, bin, edgesOff, edgeCount * 8);
+        const edgeBuf = storageBuffer(new Uint8Array(bin, edgesOff, edgeCount * 8));
 
-        const stateBuf = device.createBuffer({
-          size: stateF32.byteLength,
-          usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
-        });
-        device.queue.writeBuffer(stateBuf, 0, stateF32);
+        const stateBuf = storageBuffer(stateF32);
 
-        const liveBuf = device.createBuffer({
-          size: liveF32.byteLength,
-          usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
-        });
-        device.queue.writeBuffer(liveBuf, 0, liveF32);
+        const liveBuf = storageBuffer(liveF32);
         liveDirty = false;
 
-        const edgeCtrlBuf = device.createBuffer({
-          size: Math.max(16, edgeCtrlF32.byteLength),
-          usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
-        });
-        device.queue.writeBuffer(edgeCtrlBuf, 0, edgeCtrlF32);
+        const edgeCtrlBuf = storageBuffer(edgeCtrlF32);
         edgeCtrlDirty = false;
 
-        const epistBuf = device.createBuffer({
-          size: epistF32.byteLength,
-          usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
-        });
-        device.queue.writeBuffer(epistBuf, 0, epistF32);
+        const epistBuf = storageBuffer(epistF32);
 
-        const metricsBuf = device.createBuffer({
-          size: metricsF32.byteLength,
-          usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
-        });
-        device.queue.writeBuffer(metricsBuf, 0, metricsF32);
+        const metricsBuf = storageBuffer(metricsF32);
         metricsDirty = false;
 
-        const radiiBuf = device.createBuffer({
-          size: nodeRadii.byteLength,
-          usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
-        });
-        device.queue.writeBuffer(radiiBuf, 0, nodeRadii);
+        const radiiBuf = storageBuffer(nodeRadii);
         radiiDirty = false;
 
-        const extMetaBuf = device.createBuffer({
-          size: Math.max(16, extMetaF32.byteLength),
-          usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
-        });
-        device.queue.writeBuffer(extMetaBuf, 0, extMetaF32);
+        const extMetaBuf = storageBuffer(extMetaF32);
 
-        const edgeExtBuf = device.createBuffer({
-          size: Math.max(16, edgeExtU32.byteLength),
-          usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
-        });
-        device.queue.writeBuffer(edgeExtBuf, 0, edgeExtU32);
+        const edgeExtBuf = storageBuffer(edgeExtU32);
 
-        const particleBuf = device.createBuffer({
-          size: particleBufRaw.byteLength,
-          usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
-        });
-        device.queue.writeBuffer(particleBuf, 0, particleBufRaw);
+        const particleBuf = storageBuffer(particleBufRaw);
 
         const computeParamBuf = device.createBuffer({ size: 16, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
         const particleParamBuf = device.createBuffer({ size: 16, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
@@ -6053,9 +5824,7 @@ function isNoiseTraceEvent(ev) {
         const blurDirHBuf = device.createBuffer({ size: 16, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
         const blurDirVBuf = device.createBuffer({ size: 16, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
 
-        const computeMod = device.createShaderModule({ code: makeComputeWgsl(subgroupsEnabled) });
-        const compErr = (await computeMod.getCompilationInfo()).messages.find((m) => m.type === 'error');
-        if (compErr) throw new Error(`WGSL compute error: ${compErr.message}`);
+        const computeMod = await shaderModule(makeComputeWgsl(subgroupsEnabled), 'WGSL compute error');
         const computePipe = await device.createComputePipelineAsync({
           layout: 'auto',
           compute: { module: computeMod, entryPoint: 'main' },
@@ -6071,9 +5840,7 @@ function isNoiseTraceEvent(ev) {
           ],
         });
 
-        const pCompMod = device.createShaderModule({ code: PARTICLE_COMPUTE_WGSL });
-        const pCompErr = (await pCompMod.getCompilationInfo()).messages.find((m) => m.type === 'error');
-        if (pCompErr) throw new Error(`WGSL particle compute error: ${pCompErr.message}`);
+        const pCompMod = await shaderModule(PARTICLE_COMPUTE_WGSL, 'WGSL particle compute error');
         const pCompPipe = await device.createComputePipelineAsync({
           layout: 'auto',
           compute: { module: pCompMod, entryPoint: 'main' },
@@ -6099,9 +5866,7 @@ function isNoiseTraceEvent(ev) {
           alpha: { srcFactor: 'zero', dstFactor: 'one', operation: 'add' },
         };
 
-        const edgeMod = device.createShaderModule({ code: EDGE_WGSL });
-        const edgeErr = (await edgeMod.getCompilationInfo()).messages.find((m) => m.type === 'error');
-        if (edgeErr) throw new Error(`WGSL edge error: ${edgeErr.message}`);
+        const edgeMod = await shaderModule(EDGE_WGSL, 'WGSL edge error');
         const edgePipe = await device.createRenderPipelineAsync({
           layout: 'auto',
           vertex: { module: edgeMod, entryPoint: 'vs' },
@@ -6123,9 +5888,7 @@ function isNoiseTraceEvent(ev) {
           ],
         });
 
-        const pRendMod = device.createShaderModule({ code: PARTICLE_RENDER_WGSL });
-        const pRendErr = (await pRendMod.getCompilationInfo()).messages.find((m) => m.type === 'error');
-        if (pRendErr) throw new Error(`WGSL particle render error: ${pRendErr.message}`);
+        const pRendMod = await shaderModule(PARTICLE_RENDER_WGSL, 'WGSL particle render error');
         const pRendPipe = await device.createRenderPipelineAsync({
           layout: 'auto',
           vertex: { module: pRendMod, entryPoint: 'vs' },
@@ -6143,9 +5906,7 @@ function isNoiseTraceEvent(ev) {
           ],
         });
 
-        const nodeMod = device.createShaderModule({ code: NODE_WGSL });
-        const nodeErr = (await nodeMod.getCompilationInfo()).messages.find((m) => m.type === 'error');
-        if (nodeErr) throw new Error(`WGSL node error: ${nodeErr.message}`);
+        const nodeMod = await shaderModule(NODE_WGSL, 'WGSL node error');
         const nodePipe = await device.createRenderPipelineAsync({
           layout: 'auto',
           vertex: { module: nodeMod, entryPoint: 'vs' },
@@ -6244,8 +6005,9 @@ function isNoiseTraceEvent(ev) {
         resizeCanvases();
         const ctx = canvas.getContext('webgpu');
         ctx.configure({ device, format, alphaMode: 'opaque' });
-        device.lost?.then?.(() => {
+        device.lost?.then?.((info) => {
           if (!running) return;
+          if (info?.reason !== 'destroyed') console.warn('WebGPU device lost:', info?.message || info?.reason || 'unknown');
           gpuCtx = null;
           backendName = 'Canvas 2D';
           lastOverlayTs = 0;
@@ -6394,6 +6156,24 @@ function isNoiseTraceEvent(ev) {
     const toPxX = (wx) => (wx + panX) * sxMul + halfW;
     const toPxY = (wy) => halfH - (wy + panY) * syMul;
     const toPx = (wx, wy) => [toPxX(wx), toPxY(wy)];
+    const drawLabelledRings = (specs) => {
+      const [cx, cy] = toPx(0, 0);
+      o2d.textAlign = 'center';
+      o2d.textBaseline = 'bottom';
+      for (const [radW, lbl, col, lineWidth = 1] of specs) {
+        const rPx = Math.abs(toPxX(radW) - cx);
+        o2d.strokeStyle = col;
+        o2d.lineWidth = lineWidth;
+        o2d.setLineDash([4 * dpr, 4 * dpr]);
+        o2d.beginPath();
+        o2d.arc(cx, cy, rPx, 0, Math.PI * 2);
+        o2d.stroke();
+        o2d.setLineDash([]);
+        o2d.fillStyle = col;
+        o2d.fillText(lbl, cx, cy - rPx - 4 * dpr);
+      }
+      return [cx, cy];
+    };
     const hasHover = hoveredId >= 0 && selectedId < 0;
 
     // 1. Full-parity 2D fallback renderer when WebGPU is unavailable (Holten bundles, SMART/BUNDLED/ALL, hover X-ray, additive sparks)
@@ -6887,49 +6667,17 @@ function isNoiseTraceEvent(ev) {
         o2d.fillText(lbl, gx, 8 * dpr);
       }
     } else if (layoutMode === LAYOUT_DEBT) {
-      const [cx, cy] = toPx(0, 0);
-      const ringSpecs = [
+      drawLabelledRings([
         [0.37, 'ROOT DEBT EPICENTER', 'rgba(251, 191, 36, 0.45)'],
         [0.78, 'TRANSITIVE TAINT SHELL', 'rgba(248, 113, 113, 0.35)'],
         [1.08, '100% TRANSITIVE PURE HALO', 'rgba(52, 211, 153, 0.42)'],
-      ];
-      o2d.textAlign = 'center';
-      o2d.textBaseline = 'bottom';
-      for (const [radW, lbl, col] of ringSpecs) {
-        const [rx] = toPx(radW, 0);
-        const rPx = Math.abs(rx - cx);
-        o2d.strokeStyle = col;
-        o2d.lineWidth = 1;
-        o2d.setLineDash([4 * dpr, 4 * dpr]);
-        o2d.beginPath();
-        o2d.arc(cx, cy, rPx, 0, Math.PI * 2);
-        o2d.stroke();
-        o2d.setLineDash([]);
-        o2d.fillStyle = col;
-        o2d.fillText(lbl, cx, cy - rPx - 4 * dpr);
-      }
+      ]);
     } else if (layoutMode === LAYOUT_PILLARS) {
-      const [cx, cy] = toPx(0, 0);
-      const ringSpecs = [
-        [0.46, 'PP-XXXX PILLAR CONSTELLATION', 'rgba(192, 132, 252, 0.62)'],
+      const [cx, cy] = drawLabelledRings([
+        [0.46, 'PP-XXXX PILLAR CONSTELLATION', 'rgba(192, 132, 252, 0.62)', 1.3 * dpr],
         [0.88, 'DOWNSTREAM DEPENDENTS', 'rgba(52, 211, 153, 0.34)'],
         [1.06, 'UNATTACHED SATELLITES', 'rgba(148, 163, 184, 0.28)'],
-      ];
-      o2d.textAlign = 'center';
-      o2d.textBaseline = 'bottom';
-      for (const [radW, lbl, col] of ringSpecs) {
-        const [rx] = toPx(radW, 0);
-        const rPx = Math.abs(rx - cx);
-        o2d.strokeStyle = col;
-        o2d.lineWidth = radW === 0.46 ? 1.3 * dpr : 1;
-        o2d.setLineDash([4 * dpr, 4 * dpr]);
-        o2d.beginPath();
-        o2d.arc(cx, cy, rPx, 0, Math.PI * 2);
-        o2d.stroke();
-        o2d.setLineDash([]);
-        o2d.fillStyle = col;
-        o2d.fillText(lbl, cx, cy - rPx - 4 * dpr);
-      }
+      ]);
       o2d.fillStyle = 'rgba(56, 189, 248, 0.45)';
       o2d.textBaseline = 'middle';
       o2d.fillText('UPSTREAM PROOF BEDROCK', cx, cy);
@@ -7310,29 +7058,14 @@ function isNoiseTraceEvent(ev) {
         o2d.lineWidth = (wantAllE3 ? 1.2 : 1.5) * dpr;
         o2d.setLineDash([]);
         o2d.strokeStyle = wantAllE3 ? 'rgba(16, 224, 143, 0.44)' : 'rgba(16, 224, 143, 0.85)';
-        o2d.beginPath();
-        let hasE4Arc = false;
-        for (const ei of e3EdgeIds) {
-          const s = edgesU32[ei * 2];
-          const d = edgesU32[ei * 2 + 1];
-          if (focusNode >= 0 && s !== focusNode && d !== focusNode) continue;
-          if (nodeEmpTier[s] === 4 || nodeEmpTier[d] === 4) { hasE4Arc = true; continue; }
-          const [x0, y0] = toPx(curPos[d * 2], curPos[d * 2 + 1]);
-          const [x1, y1] = toPx(curPos[s * 2], curPos[s * 2 + 1]);
-          const [cx, cy] = toPx(edgeCtrlF32[ei * 2], edgeCtrlF32[ei * 2 + 1]);
-          o2d.moveTo(x0, y0);
-          o2d.quadraticCurveTo(cx, cy, x1, y1);
-        }
-        o2d.stroke();
-        if (hasE4Arc) {
-          o2d.strokeStyle = 'rgba(5, 245, 255, 0.92)';
-          o2d.lineWidth = (wantAllE3 ? 2.0 : 1.8) * dpr;
+        const strokeArcs = (e4) => {
+          let skipped = false;
           o2d.beginPath();
           for (const ei of e3EdgeIds) {
             const s = edgesU32[ei * 2];
             const d = edgesU32[ei * 2 + 1];
             if (focusNode >= 0 && s !== focusNode && d !== focusNode) continue;
-            if (nodeEmpTier[s] !== 4 && nodeEmpTier[d] !== 4) continue;
+            if ((nodeEmpTier[s] === 4 || nodeEmpTier[d] === 4) !== e4) { skipped = true; continue; }
             const [x0, y0] = toPx(curPos[d * 2], curPos[d * 2 + 1]);
             const [x1, y1] = toPx(curPos[s * 2], curPos[s * 2 + 1]);
             const [cx, cy] = toPx(edgeCtrlF32[ei * 2], edgeCtrlF32[ei * 2 + 1]);
@@ -7340,6 +7073,12 @@ function isNoiseTraceEvent(ev) {
             o2d.quadraticCurveTo(cx, cy, x1, y1);
           }
           o2d.stroke();
+          return skipped;
+        };
+        if (strokeArcs(false)) {
+          o2d.strokeStyle = 'rgba(5, 245, 255, 0.92)';
+          o2d.lineWidth = (wantAllE3 ? 2.0 : 1.8) * dpr;
+          strokeArcs(true);
         }
       }
       // Electric-Cyan E4 raw-data verified halos (strictly E4 under PPLG v3!)
@@ -7959,13 +7698,7 @@ function isNoiseTraceEvent(ev) {
   function set3DZMode(mode) {
     const m = mode === 1 ? 1 : mode === 2 ? 2 : 0;
     activeZMode3D = m;
-    if (zGroup3dEl) {
-      for (const b of zGroup3dEl.querySelectorAll('.fbtn')) {
-        const isAct = Number(b.dataset.zmode) === m;
-        b.classList.toggle('active', isAct);
-        b.setAttribute('aria-pressed', isAct ? 'true' : 'false');
-      }
-    }
+    syncSeg(zGroup3dEl, 'zmode', m);
     graph3d?.setZMode(m);
   }
 
@@ -8021,11 +7754,7 @@ function isNoiseTraceEvent(ev) {
             onHoverNode: (hit) => {
               if (hit === hoveredId) return;
               hoveredId = hit;
-              if (graphWasm.compute_hover_hood) {
-                graphWasm.compute_hover_hood(selectedId < 0 ? hit : -1);
-                for (let i = 0; i < nodeCount; i++) liveF32[i * 4 + 2] = hoverTagU8[i];
-                liveDirty = true;
-              }
+              setHoverHood(selectedId < 0 ? hit : -1);
               if (selectedId < 0 && !selectedVirtualMod) {
                 updateInspector(hit, null);
               }
@@ -8033,15 +7762,7 @@ function isNoiseTraceEvent(ev) {
             },
             onSelectNode: (hit) => {
               selectedVirtualMod = '';
-              selectedId = hit;
-              if (hit >= 0) {
-                drilledDomainAid = areaIds[hit];
-                const ssId = subSectorOfNode[hit];
-                drilledSubSectorId = ssId < subSectorMeta.length && subSectorMeta[ssId]?.isSub ? ssId : -1;
-              }
-              const stats = computeCone(selectedId);
-              updateInspector(selectedId, selectedId >= 0 ? stats : null);
-              updateBreadcrumbs();
+              selectNode(hit);
               notify3DDirty({ nodes: true, capsules: true });
             },
             onStatusText: (txt) => {
@@ -8505,26 +8226,9 @@ function isNoiseTraceEvent(ev) {
         rawTraceEvents.length = 0;
         rawSeenSeqs.clear();
       }
-      traceTimeline.length = 0;
-      seenSeqs.clear();
+      clearSessionState();
       traceArcs.length = 0;
       builtToasts.length = 0;
-      tracesByModId.clear();
-      tracesByVirtualMod.clear();
-      sessionLiveById.clear();
-      frontierVirtualByMod.clear();
-      virtualLeafToPath.clear();
-      recentFocusRing.length = 0;
-      lastFocusTarget = { id: -1, virtualMod: '' };
-      liveTacticCounts.clear();
-      for (const k of Object.keys(liveOpCounts)) liveOpCounts[k] = 0;
-      latestExpeditionHeadline = null;
-      nodeHeat.fill(0);
-      liveF32.fill(0);
-      for (let i = 0; i < nodeCount; i++) stateF32[i * 4 + 3] = 0;
-      replayCursor = -1;
-      lastTraceNode = -1;
-      lastTraceVirt = '';
       stateDirty = true;
       liveDirty = true;
       renderLiveSignalRail();
@@ -8864,18 +8568,14 @@ function isNoiseTraceEvent(ev) {
       recomputeSessionProjection();
     },
     getCameraState() {
-      const layoutNames = ['radial', 'layers', 'debt', 'pillars', 'scale'];
-      const lensNames = ['status', 'blast', 'heat', 'silicon', 'mass', 'trust', 'churn', 'constructive', 'scope', 'cost', 'empirical', 'unification'];
-      const sizeNames = ['loc', 'decls', 'hub', 'cost'];
-      const wireNames = ['smart', 'bundled', 'all'];
       return {
         panX,
         panY,
         zoom,
-        layout: layoutNames[layoutMode] || 'radial',
-        lens: lensNames[lensMode] || 'status',
-        sizeMetric: sizeNames[sizeMode] || 'loc',
-        wireMode: wireNames[wireMode] || 'smart',
+        layout: LAYOUT_NAMES[layoutMode] || 'radial',
+        lens: LENS_NAMES[lensMode] || 'status',
+        sizeMetric: SIZE_NAMES[sizeMode] || 'loc',
+        wireMode: WIRE_NAMES[wireMode] || 'smart',
         liveFocusEnabled,
         horizonMode,
         atlasOpen,
@@ -8965,11 +8665,7 @@ function isNoiseTraceEvent(ev) {
       deltaRoleById.clear();
       deltaGhostEdges = [];
       renderDeltaScrubber();
-      if (graphWasm.compute_hover_hood) {
-        graphWasm.compute_hover_hood(-1);
-        for (let i = 0; i < nodeCount; i++) liveF32[i * 4 + 2] = 0;
-        liveDirty = true;
-      }
+      setHoverHood(-1);
       if (groupSelectEl) groupSelectEl.value = '';
       if (frontierBtn) {
         frontierBtn.setAttribute('aria-pressed', 'false');

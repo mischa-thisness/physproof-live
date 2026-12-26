@@ -678,13 +678,7 @@ export class TelemetryHub extends DurableObject<Env> {
     const viewers = this.ctx.getWebSockets();
     if (viewers.length > 0) {
       const frame = JSON.stringify({ type: 'build', now, build: safeBuild });
-      for (const ws of viewers) {
-        try {
-          ws.send(frame);
-        } catch (_) {
-          try { ws.close(1011, 'send_failed'); } catch (_) {}
-        }
-      }
+      this.broadcast(viewers, frame);
     }
     return { ok: true };
   }
@@ -743,15 +737,19 @@ export class TelemetryHub extends DurableObject<Env> {
     const viewers = this.ctx.getWebSockets();
     if (viewers.length > 0) {
       const frame = JSON.stringify({ type: 'build_delta', now, build_delta: delta });
-      for (const ws of viewers) {
-        try {
-          ws.send(frame);
-        } catch (_) {
-          try { ws.close(1011, 'send_failed'); } catch (_) {}
-        }
-      }
+      this.broadcast(viewers, frame);
     }
     return { ok: true };
+  }
+
+  private broadcast(viewers: WebSocket[], frame: string): void {
+    for (const ws of viewers) {
+      try {
+        ws.send(frame);
+      } catch (_) {
+        try { ws.close(1011, 'send_failed'); } catch (_) {}
+      }
+    }
   }
 
   private readLatestBuild(): BuildSnapshot | null {
@@ -1075,15 +1073,7 @@ export class TelemetryHub extends DurableObject<Env> {
           source: 'live',
         },
       });
-      for (const ws of viewers) {
-        try {
-          ws.send(frame);
-        } catch (_) {
-          try {
-            ws.close(1011, 'send_failed');
-          } catch (_) {}
-        }
-      }
+      this.broadcast(viewers, frame);
     }
 
     return { ok: true, sid, seq: evRow.seq, should_archive: shouldArchive };
@@ -1350,33 +1340,21 @@ export class TelemetryHub extends DurableObject<Env> {
       ? 'seq, ts, sid, kind, vw, vh, dpr, hz, browser, colo, summary, source, payload_json'
       : 'seq, ts, sid, kind, vw, vh, dpr, hz, browser, colo, summary, source';
 
-    if (!qFilter) {
-      let events: StoredTelemetryEvent[];
-      if (typeof opts.before_seq === 'number' && opts.before_seq > 0) {
-        events = this.ctx.storage.sql
-          .exec<StoredTelemetryEvent>(
-            `SELECT ${cols} FROM telemetry_events WHERE seq < ? ORDER BY seq DESC LIMIT ?`,
-            Math.floor(opts.before_seq),
-            lim
-          )
-          .toArray();
-      } else if (typeof opts.after_seq === 'number' && opts.after_seq >= 0) {
-        events = this.ctx.storage.sql
-          .exec<StoredTelemetryEvent>(
-            `SELECT ${cols} FROM telemetry_events WHERE seq > ? ORDER BY seq ASC LIMIT ?`,
-            Math.floor(opts.after_seq),
-            lim
-          )
-          .toArray();
-      } else {
-        events = this.ctx.storage.sql
-          .exec<StoredTelemetryEvent>(
-            `SELECT ${cols} FROM telemetry_events ORDER BY seq DESC LIMIT ?`,
-            lim
-          )
-          .toArray();
-      }
+    const SCAN_WINDOW = 5000;
+    const isBackward = typeof opts.before_seq === 'number' && opts.before_seq > 0;
+    const isForward = !isBackward && typeof opts.after_seq === 'number' && opts.after_seq >= 0;
+    const cursor = isBackward ? opts.before_seq : isForward ? opts.after_seq : undefined;
+    const rawWindow = this.ctx.storage.sql
+      .exec<StoredTelemetryEvent>(
+        `SELECT ${cols} FROM telemetry_events ${isBackward ? 'WHERE seq < ?' : isForward ? 'WHERE seq > ?' : ''}
+         ORDER BY seq ${isForward ? 'ASC' : 'DESC'} LIMIT ?`,
+        ...(cursor === undefined ? [] : [Math.floor(cursor)]),
+        qFilter ? SCAN_WINDOW : lim
+      )
+      .toArray();
 
+    if (!qFilter) {
+      const events = rawWindow;
       let minSeqInPage = Infinity;
       let maxSeqInPage = 0;
       for (const e of events) {
@@ -1392,35 +1370,6 @@ export class TelemetryHub extends DurableObject<Env> {
         next_after_seq: maxSeqInPage,
         events,
       };
-    }
-
-    const SCAN_WINDOW = 5000;
-    const isForward = !(typeof opts.before_seq === 'number' && opts.before_seq > 0) &&
-      typeof opts.after_seq === 'number' && opts.after_seq >= 0;
-    let rawWindow: StoredTelemetryEvent[];
-    if (typeof opts.before_seq === 'number' && opts.before_seq > 0) {
-      rawWindow = this.ctx.storage.sql
-        .exec<StoredTelemetryEvent>(
-          `SELECT ${cols} FROM telemetry_events WHERE seq < ? ORDER BY seq DESC LIMIT ?`,
-          Math.floor(opts.before_seq),
-          SCAN_WINDOW
-        )
-        .toArray();
-    } else if (isForward) {
-      rawWindow = this.ctx.storage.sql
-        .exec<StoredTelemetryEvent>(
-          `SELECT ${cols} FROM telemetry_events WHERE seq > ? ORDER BY seq ASC LIMIT ?`,
-          Math.floor(opts.after_seq!),
-          SCAN_WINDOW
-        )
-        .toArray();
-    } else {
-      rawWindow = this.ctx.storage.sql
-        .exec<StoredTelemetryEvent>(
-          `SELECT ${cols} FROM telemetry_events ORDER BY seq DESC LIMIT ?`,
-          SCAN_WINDOW
-        )
-        .toArray();
     }
 
     let winMin = Infinity;

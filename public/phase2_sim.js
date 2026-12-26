@@ -503,6 +503,21 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
       : 'pill eng-tier-a';
   }
 
+  /** Draws the path of two state variables around (ox, oy), with a dot at the current state. */
+  function drawTrail(ox, oy, rad, ix, iy, { scale, clamp, width, dot }, col) {
+    const c = ctx2d;
+    const at = (v) => Math.max(-clamp, Math.min(clamp, v * scale)) * rad;
+    c.strokeStyle = col;
+    c.lineWidth = width;
+    c.beginPath();
+    for (const s of trail) c.lineTo(ox + at(s[ix]), oy - at(s[iy]));
+    c.stroke();
+    c.fillStyle = col;
+    c.beginPath();
+    c.arc(ox + at(curState[ix]), oy - at(curState[iy]), dot, 0, Math.PI * 2);
+    c.fill();
+  }
+
   function drawFrame() {
     const sys = activeSys();
     if (!sys || !canvasEl || !ctx2d) return;
@@ -516,6 +531,7 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
     const c = ctx2d;
     c.save();
     c.scale(dpr, dpr);
+    c.font = '10px "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, monospace';
     c.fillStyle = '#000000';
     c.fillRect(0, 0, cssW, cssH);
 
@@ -593,7 +609,6 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
       c.restore();
 
       c.fillStyle = '#94a3b8';
-      c.font = '10px "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, monospace';
       c.fillText(`6D QUADROTOR · x=${qx.toFixed(3)} z=${qz.toFixed(3)} θ=${th.toFixed(3)} rad`, 12, 18);
     } else if (sys.id === 'acrobot_hybrid4d') {
       // 4D Global Acrobot Swing-Up + Upright Catch (2-link arm around upright θ1=θ2=0)
@@ -657,7 +672,6 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
       c.fill();
 
       c.fillStyle = '#94a3b8';
-      c.font = '10px "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, monospace';
       c.fillText(`4D ACROBOT CATCH · θ1=${th1.toFixed(3)} θ2=${th2.toFixed(3)} ω=[${w1.toFixed(2)},${w2.toFixed(2)}]`, 12, 18);
     } else if (sys.id === 'toffoli3q6d') {
       // 6D 3-Qubit Toffoli Stabilizer: 3 coupled Pauli planes (x1,y1), (x2,y2), (x3,y3)
@@ -685,30 +699,13 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
         c.beginPath();
         c.arc(qx, qy, rad * 0.38, 0, Math.PI * 2);
         c.stroke();
-        c.strokeStyle = col;
-        c.lineWidth = 1.5;
-        c.beginPath();
-        for (let i = 0; i < trail.length; i++) {
-          const px = qx + Math.max(-1.1, Math.min(1.1, trail[i][ix] * 5.0)) * rad;
-          const py = qy - Math.max(-1.1, Math.min(1.1, trail[i][iy] * 5.0)) * rad;
-          if (i === 0) c.moveTo(px, py);
-          else c.lineTo(px, py);
-        }
-        c.stroke();
-        const lx = qx + Math.max(-1.1, Math.min(1.1, curState[ix] * 5.0)) * rad;
-        const ly = qy - Math.max(-1.1, Math.min(1.1, curState[iy] * 5.0)) * rad;
-        c.fillStyle = col;
-        c.beginPath();
-        c.arc(lx, ly, 3.8, 0, Math.PI * 2);
-        c.fill();
+        drawTrail(qx, qy, rad, ix, iy, { scale: 5, clamp: 1.1, width: 1.5, dot: 3.8 }, col);
         c.fillStyle = '#94a3b8';
-        c.font = '10px "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, monospace';
         c.fillText(lbl, qx - 7, qy + rad + 14);
       }
       const r2 = curState.reduce((a, b) => a + b * b, 0);
       const fidelity = Math.max(0, Math.min(1, 1 - 0.5 * r2));
       c.fillStyle = '#94a3b8';
-      c.font = '10px "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, monospace';
       c.fillText(`6D 3-QUBIT TOFFOLI STABILIZER · ${fig(sys.cert?.leaf_count)} LEAVES · F=${(fidelity * 100).toFixed(2)}%`, 12, 18);
     } else if (sys.id === 'lindblad2q4d') {
       // Bell-manifold coherence disk + fidelity ring
@@ -724,56 +721,20 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
       c.stroke();
 
       // Qubit A (q1, q2) trail + Qubit B (q3, q4) trail
-      const drawPair = (i0, i1, col) => {
-        c.strokeStyle = col;
-        c.lineWidth = 1.6;
-        c.beginPath();
-        for (let i = 0; i < trail.length; i++) {
-          const px = cx + Math.max(-1.2, Math.min(1.2, trail[i][i0] * 3.2)) * rad;
-          const py = cy - Math.max(-1.2, Math.min(1.2, trail[i][i1] * 3.2)) * rad;
-          if (i === 0) c.moveTo(px, py);
-          else c.lineTo(px, py);
-        }
-        c.stroke();
-        const lx = cx + Math.max(-1.2, Math.min(1.2, curState[i0] * 3.2)) * rad;
-        const ly = cy - Math.max(-1.2, Math.min(1.2, curState[i1] * 3.2)) * rad;
-        c.fillStyle = col;
-        c.beginPath();
-        c.arc(lx, ly, 4.2, 0, Math.PI * 2);
-        c.fill();
-      };
-      drawPair(0, 1, modeColor);
-      drawPair(2, 3, '#38bdf8');
+      const pair = { scale: 3.2, clamp: 1.2, width: 1.6, dot: 4.2 };
+      drawTrail(cx, cy, rad, 0, 1, pair, modeColor);
+      drawTrail(cx, cy, rad, 2, 3, pair, '#38bdf8');
       const r2 = curState.reduce((a, b) => a + b * b, 0);
       const fidelity = Math.max(0, Math.min(1, 1 - 0.5 * r2));
       c.fillStyle = '#94a3b8';
-      c.font = '10px "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, monospace';
       c.fillText(`2-QUBIT |Φ+⟩ BELL MANIFOLD · Fidelity F=${(fidelity * 100).toFixed(2)}%`, 12, 18);
     } else {
       // 4D Symplectic Verlet phase portraits (q1, p1) & (q2, p2)
       const rad = Math.min(splitX * 0.36, cssH * 0.36);
-      const drawPhase = (qi, pi, col) => {
-        c.strokeStyle = col;
-        c.lineWidth = 1.7;
-        c.beginPath();
-        for (let i = 0; i < trail.length; i++) {
-          const px = cx + Math.max(-1.2, Math.min(1.2, trail[i][qi] * 4.0)) * rad;
-          const py = cy - Math.max(-1.2, Math.min(1.2, trail[i][pi] * 4.0)) * rad;
-          if (i === 0) c.moveTo(px, py);
-          else c.lineTo(px, py);
-        }
-        c.stroke();
-        const lx = cx + Math.max(-1.2, Math.min(1.2, curState[qi] * 4.0)) * rad;
-        const ly = cy - Math.max(-1.2, Math.min(1.2, curState[pi] * 4.0)) * rad;
-        c.fillStyle = col;
-        c.beginPath();
-        c.arc(lx, ly, 4, 0, Math.PI * 2);
-        c.fill();
-      };
-      drawPhase(0, 2, modeColor);
-      drawPhase(1, 3, '#38bdf8');
+      const phase = { scale: 4, clamp: 1.2, width: 1.7, dot: 4 };
+      drawTrail(cx, cy, rad, 0, 2, phase, modeColor);
+      drawTrail(cx, cy, rad, 1, 3, phase, '#38bdf8');
       c.fillStyle = '#94a3b8';
-      c.font = '10px "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, monospace';
       c.fillText(`4D SYMPLECTIC VERLET · (q1,p1) & (q2,p2) PHASE ORBIT`, 12, 18);
     }
 
@@ -783,7 +744,6 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
     const ry = 30;
     const rh = cssH - 48;
     c.fillStyle = '#94a3b8';
-    c.font = '10px "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, monospace';
     c.fillText(`LYAPUNOV V(x) = xᵀPx · ρ=${sys.rho_fraction}`, rx, 18);
 
     c.strokeStyle = '#1e293b';

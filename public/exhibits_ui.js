@@ -16,6 +16,32 @@ function el(tag, cls, text) {
   return n;
 }
 
+function mkButton(cls, label, onClick) {
+  const b = el('button', cls, label);
+  b.type = 'button';
+  b.addEventListener('click', onClick);
+  return b;
+}
+
+function mkSlider(min, max, step, value, ariaLabel) {
+  const s = el('input', 'exh-slider');
+  s.type = 'range';
+  s.min = String(min);
+  s.max = String(max);
+  s.step = String(step);
+  if (has(value)) s.value = String(value);
+  s.setAttribute('aria-label', ariaLabel);
+  return s;
+}
+
+function fillKv(box, rows) {
+  box.replaceChildren(...rows.map(([k, v, cls, sub]) => {
+    const cell = el('div', 'exh-kv');
+    cell.append(el('span', 'exh-kv-k', k), el('span', `exh-kv-v ${cls}`.trim(), v), el('span', 'exh-kv-sub', sub));
+    return cell;
+  }));
+}
+
 function svgEl(tag, attrs = {}, text) {
   const n = document.createElementNS(SVG_NS, tag);
   for (const [k, v] of Object.entries(attrs)) {
@@ -288,23 +314,13 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     secHdr.append(el('span', '', 'LOOK-ELSEWHERE PENALTY · log B_10 − ln(N)'), trialsPill);
 
     const ctrlRow = el('div', 'exh-ctrl-row');
-    const slider = document.createElement('input');
-    slider.type = 'range';
-    slider.className = 'exh-slider';
-    slider.id = 'exh-trials-slider';
-    slider.min = '1';
-    slider.max = String(d.max_slider_trials || 50);
-    slider.step = '1';
     let tried = d.trials;
-    if (has(tried)) slider.value = String(tried);
-    slider.setAttribute('aria-label', 'Number of models tried');
+    const slider = mkSlider(1, d.max_slider_trials || 50, 1, tried, 'Number of models tried');
 
     const presets = el('div', 'exh-chip-row');
     const presetBtns = [];
     for (const n of [1, d.trials, 10, 25].filter((n) => has(n))) {
-      const b = el('button', 'exh-chip', n === d.trials ? `${n} (actual)` : `${n}`);
-      b.type = 'button';
-      b.addEventListener('click', () => { tried = n; slider.value = String(n); update(); });
+      const b = mkButton('exh-chip', n === d.trials ? `${n} (actual)` : `${n}`, () => { tried = n; slider.value = String(n); update(); });
       presets.append(b);
       presetBtns.push([n, b]);
     }
@@ -322,17 +338,12 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
       trialsPill.textContent = `N = ${n} model${tried === 1 ? '' : 's'} tried`;
       for (const [val, b] of presetBtns) b.classList.toggle('is-active', val === tried);
 
-      kv.textContent = '';
-      for (const [k, v, cls, sub] of [
+      fillKv(kv, [
         ['RAW log B_10', fmtSigned(d.raw_log_b10, 4), 'c-live', `dynesty ${fmtSigned(d.dynesty_log_b10, 4)}`],
         ['TRIAL PENALTY (−ln N)', fmtSigned(pen, 4), 'c-sorry', `nats for N = ${n}`],
         ['ADJUSTED log B_10', fmtSigned(adj, 4), passes ? 'c-pure' : 'c-sorry', passes === undefined ? 'NO VERDICT' : passes ? `≥ +${limit} threshold` : `< +${limit} → HOLD`],
         ['SM-NULL CONTROL', fmtSigned(d.sm_null_control_log_b10, 4), 'c-pure', `d_G = ${fig(d.d_g, fixed(3))}`],
-      ]) {
-        const cell = el('div', 'exh-kv');
-        cell.append(el('span', 'exh-kv-k', k), el('span', `exh-kv-v ${cls}`.trim(), v), el('span', 'exh-kv-sub', sub));
-        kv.append(cell);
-      }
+      ]);
 
       svgHost.textContent = '';
       const W = 560, H = 98, padL = 124, padR = 54, lo = -1.5, hi = 3.5;
@@ -420,9 +431,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     const renderPointView = () => {
       chipRow.textContent = '';
       shifts.forEach((pt, idx) => {
-        const c = el('button', `exh-chip${idx === selectedIdx ? ' is-active' : ''}`, `${pt.label} (D²=${fig(pt.d2, fixed(2))})`);
-        c.type = 'button';
-        c.addEventListener('click', () => { selectedIdx = idx; renderPointView(); });
+        const c = mkButton(`exh-chip${idx === selectedIdx ? ' is-active' : ''}`, `${pt.label} (D²=${fig(pt.d2, fixed(2))})`, () => { selectedIdx = idx; renderPointView(); });
         chipRow.append(c);
       });
 
@@ -474,17 +483,12 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
       svgHost.append(svg);
 
       const sel = shifts[selectedIdx] || {};
-      detailKv.textContent = '';
-      for (const [k, v, cls, sub] of [
+      fillKv(detailKv, [
         ['SELECTED SHIFT', sel.label ?? MISSING, 'c-live', sel.note ?? MISSING],
         ['CERTIFIED D²', fig(sel.d2, fixed(4)), sel.regime === 'within_2sigma' ? 'c-pure' : 'c-sorry', `exact ${plain(sel.d2_num)} / ${plain(sel.d2_den)}`],
         ['2σ BRACKET (ΔM)', `[${mag(d.dm_crit_2sigma_lo)}, ${mag(d.dm_crit_2sigma_hi)}]`, 'c-live', `95% CL [${mag(d.dm_crit_95_lo)}, ${mag(d.dm_crit_95_hi)}]`],
         ['BAYES SHIFT Δln B', sel.dln_b !== null && has(sel.dln_b) ? fmtSigned(sel.dln_b, 3) : 'unshifted / control', has(sel.dln_b) && sel.dln_b < 0 ? 'c-pure' : '', `Efstathiou ${fig(d.efstathiou_measured_mag, fixed(3))} mag`],
-      ]) {
-        const cell = el('div', 'exh-kv');
-        cell.append(el('span', 'exh-kv-k', k), el('span', `exh-kv-v ${cls}`.trim(), v), el('span', 'exh-kv-sub', sub));
-        detailKv.append(cell);
-      }
+      ]);
     };
     renderPointView();
     sec.append(hdr, chipRow, svgHost, detailKv);
@@ -532,9 +536,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
         ['rtl', `RTL PIPELINE MUTANTS (${plain(d.total_count)})`],
         ['cmos', `SKY130 CMOS FAULTS · CIC_0 (${plain(d.cmos_mutant_count)})`],
       ]) {
-        const b = el('button', `exh-chip${tab === tid ? ' is-active' : ''}`, tlbl);
-        b.type = 'button';
-        b.addEventListener('click', () => { tab = tid; renderTab(); });
+        const b = mkButton(`exh-chip${tab === tid ? ' is-active' : ''}`, tlbl, () => { tab = tid; renderTab(); });
         tabRow.append(b);
       }
 
@@ -647,9 +649,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     const acts = el('div', 'exh-chip-row');
     if (d.verify_cmos_key) acts.append(makeVerifyBtn('VERIFY 6 CMOS MUTANTS (CIC_0)', d.verify_cmos_key));
     if (d.verify_rtl_key) acts.append(makeVerifyBtn('VERIFY RTL NONINTERFERENCE', d.verify_rtl_key));
-    const socBtn = el('button', 'btn btn-xs', 'OPEN SILICON OBSERVATORY (#soc) ↗');
-    socBtn.type = 'button';
-    socBtn.addEventListener('click', () => { runTeardowns(); switchView?.('soc'); });
+    const socBtn = mkButton('btn btn-xs', 'OPEN SILICON OBSERVATORY (#soc) ↗', () => { runTeardowns(); switchView?.('soc'); });
     acts.append(socBtn);
 
     wrap.append(renderMetaStrip(ex), banner, tabRow, host, acts, renderSourcesBar(ex.sources));
@@ -681,27 +681,16 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
       ['lb_fixed', 'PR-0b FIXED Lb (RegBounds::top())'],
       ['lbu', 'UNSIGNED Lbu ([0, 0xFF])'],
     ]) {
-      const b = el('button', 'exh-chip', mlbl);
-      b.type = 'button';
-      b.addEventListener('click', () => { mode = mid; update(); });
+      const b = mkButton('exh-chip', mlbl, () => { mode = mid; update(); });
       modeRow.append(b);
       modeBtns.push([mid, b]);
     }
 
     const ctrlRow = el('div', 'exh-ctrl-row');
-    const sl = document.createElement('input');
-    sl.type = 'range';
-    sl.className = 'exh-slider';
-    sl.min = '0';
-    sl.max = '255';
-    sl.step = '1';
-    sl.value = String(byteVal);
-    sl.setAttribute('aria-label', 'Loaded byte value 0 to 255');
+    const sl = mkSlider(0, 255, 1, byteVal, 'Loaded byte value 0 to 255');
     const presets = el('div', 'exh-chip-row');
     for (const [bv, bl] of [[0x00, '0x00 (+0)'], [0x7f, '0x7F (+127)'], [0x80, '0x80 (-128)'], [0xff, '0xFF (-1)']]) {
-      const pb = el('button', 'exh-chip', bl);
-      pb.type = 'button';
-      pb.addEventListener('click', () => { byteVal = bv; sl.value = String(bv); update(); });
+      const pb = mkButton('exh-chip', bl, () => { byteVal = bv; sl.value = String(bv); update(); });
       presets.append(pb);
     }
     ctrlRow.append(sl, presets);
@@ -741,19 +730,14 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
         strip.append(box);
       }
 
-      kv.textContent = '';
       const boundsStr = mode === 'lbu' ? (d.lbu_bounds || MISSING) : mode === 'lb_fixed' ? (d.lb_bounds || MISSING) : (d.lbu_bounds || MISSING);
       const addrHex = Number.isFinite(effAddr) ? `0x${effAddr.toString(16).toUpperCase().padStart(8, '0')}` : MISSING;
-      for (const [k, v, cls, sub] of [
+      fillKv(kv, [
         ['REGISTER x_rd (64-BIT)', hasSignedData ? fullHex : MISSING, signExt ? 'c-sorry' : 'c-live', hasSignedData ? (isSignedInsn ? `signed i8 = ${signedVal}` : `unsigned u8 = +${byteVal}`) : MISSING],
         ['VCG ABSTRACT BOUNDS', boundsStr, mode === 'lb_buggy' && signExt ? 'c-sorry' : 'c-pure', `stage0_vcg.rs line ${plain(d.bounds_line || d.vcg_line)}`],
         ['ARENA BASE + OFFSET', addrHex, underflows ? 'c-sorry' : 'c-pure', !hasSignedData ? MISSING : underflows ? `BELOW ARENA BASE ${d.arena_base_hex}` : `inside [${d.arena_base_hex}, +${plain(d.arena_size_bytes)} B)`],
         ['REGRESSION SUITE', `${plain(d.negative_controls)} neg · ${plain(d.positive_controls)} pos`, verdict(d.vcg_fuzz_status) === 'PASS' ? 'c-pure' : '', `metal ${d.metal_commit_short ?? MISSING}`],
-      ]) {
-        const cell = el('div', 'exh-kv');
-        cell.append(el('span', 'exh-kv-k', k), el('span', `exh-kv-v ${cls}`.trim(), v), el('span', 'exh-kv-sub', sub));
-        kv.append(cell);
-      }
+      ]);
     };
 
     sl.addEventListener('input', () => { byteVal = Number(sl.value); update(); });
@@ -851,22 +835,12 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     const tempPill = el('span', 'pill c-live', '');
     tempHdr.append(el('span', '', 'RESERVOIR TEMPERATURE (T)'), tempPill);
     const tempRow = el('div', 'exh-ctrl-row');
-    const tSl = document.createElement('input');
-    tSl.type = 'range';
-    tSl.className = 'exh-slider';
-    tSl.id = 'exh-temp-slider';
-    tSl.min = String(d.temp_min_k ?? 1);
-    tSl.max = String(d.temp_max_k ?? 400);
-    tSl.step = '1';
-    if (has(tempK)) tSl.value = String(tempK);
-    tSl.setAttribute('aria-label', 'Reservoir temperature in Kelvin');
+    const tSl = mkSlider(d.temp_min_k ?? 1, d.temp_max_k ?? 400, 1, tempK, 'Reservoir temperature in Kelvin');
 
     const tPresets = el('div', 'exh-chip-row');
     const tPresetBtns = [];
     for (const tk of (d.preset_temps_k || []).filter((k) => has(k))) {
-      const pb = el('button', 'exh-chip', `${tk} K`);
-      pb.type = 'button';
-      pb.addEventListener('click', () => { tempK = tk; tSl.value = String(tk); update(); });
+      const pb = mkButton('exh-chip', `${tk} K`, () => { tempK = tk; tSl.value = String(tk); update(); });
       tPresets.append(pb);
       tPresetBtns.push([tk, pb]);
     }
@@ -885,19 +859,12 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
       triggerPulse();
     };
 
-    const mkAct = (label, fn, id) => {
-      const b = el('button', 'exh-chip', label);
-      b.type = 'button';
-      if (id) b.id = id;
-      b.addEventListener('click', fn);
-      return b;
-    };
     actRow.append(
-      mkAct('ERASE 1 BIT', () => eraseCount(1), 'exh-erase-one'),
-      mkAct('+10 BITS', () => eraseCount(10)),
-      mkAct('+100 BITS', () => eraseCount(100)),
-      mkAct('REFILL 1s', () => { bitsState = [1, 1, 1, 1, 1, 1, 1, 1]; update(); }),
-      mkAct('RESET COUNTER', () => { erasedTotal = 0; bitsState = [1, 1, 1, 1, 1, 1, 1, 1]; update(); })
+      mkButton('exh-chip', 'ERASE 1 BIT', () => eraseCount(1)),
+      mkButton('exh-chip', '+10 BITS', () => eraseCount(10)),
+      mkButton('exh-chip', '+100 BITS', () => eraseCount(100)),
+      mkButton('exh-chip', 'REFILL 1s', () => { bitsState = [1, 1, 1, 1, 1, 1, 1, 1]; update(); }),
+      mkButton('exh-chip', 'RESET COUNTER', () => { erasedTotal = 0; bitsState = [1, 1, 1, 1, 1, 1, 1, 1]; update(); })
     );
 
     const update = () => {
@@ -922,17 +889,12 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
       });
 
       const heatStr = calc.totalZj >= 1000 ? heat(calc.totalAj, fixed(4, ' aJ')) : heat(calc.totalZj, fixed(4, ' zJ'));
-      kv.textContent = '';
-      for (const [k, v, cls, sub] of [
+      fillKv(kv, [
         ['PER-BIT MINIMUM', heat(calc.perBitZj, fixed(4, ' zJ/bit')), 'c-live', `at T = ${plain(tempK)} K`],
         ['CUMULATIVE HEAT', heatStr, 'c-pure', heat(calc.totalEv, (n) => `${n.toExponential(2)} eV`)],
         ['SKY130 CMOS EST.', heat(calc.cmosFj, fixed(4, ' fJ')), 'c-sorry', `${heat(calc.cmosRatio)}× Landauer limit`],
         ['LAB WITNESS', /[\d.]+ ± [\d.]+ (?:k_B T ln 2|kT)/.exec(d.lab_measurement)?.[0] ?? MISSING, 'c-pure', d.lab_measurement || MISSING],
-      ]) {
-        const cell = el('div', 'exh-kv');
-        cell.append(el('span', 'exh-kv-k', k), el('span', `exh-kv-v ${cls}`.trim(), v), el('span', 'exh-kv-sub', sub));
-        kv.append(cell);
-      }
+      ]);
       drawCalorimeter(0);
     };
 
@@ -941,9 +903,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     bitSec.append(bitHdr, bank, actRow, heatCanvas);
 
     const actions = el('div', 'exh-chip-row');
-    const labBtn = el('button', 'btn btn-xs', 'OPEN LANDAUER LAB ↗');
-    labBtn.type = 'button';
-    labBtn.addEventListener('click', () => { runTeardowns(); switchView?.('lab', 'landauer'); });
+    const labBtn = mkButton('btn btn-xs', 'OPEN LANDAUER LAB ↗', () => { runTeardowns(); switchView?.('lab', 'landauer'); });
     actions.append(labBtn);
     if (d.verify_proof_key) actions.append(makeVerifyBtn('VERIFY LANDAUER RTL IN KERNEL', d.verify_proof_key));
     if (d.verify_lab_key) actions.append(makeVerifyBtn('VERIFY E3 TRAJECTORY (CIC_0)', d.verify_lab_key));
@@ -1079,9 +1039,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
         ['SU(2) pi_3 ~= Z (OBSTRUCTED)', 'U(1) ABELIAN CONTROL'],
       ][selectedIdx] || ['MODE A', 'MODE B'];
       toggleLabels.forEach((lbl, ti) => {
-        const b = el('button', `exh-chip${(ti === 1) === altToggle ? ' is-active' : ''}`, lbl);
-        b.type = 'button';
-        b.addEventListener('click', () => { altToggle = ti === 1; update(); });
+        const b = mkButton(`exh-chip${(ti === 1) === altToggle ? ' is-active' : ''}`, lbl, () => { altToggle = ti === 1; update(); });
         toggleRow.append(b);
       });
 
@@ -1093,16 +1051,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
           el('span', 'pill c-sorry', `GUARD · ${tr.guard_decl || MISSING}`)
         );
       }
-      kv.textContent = '';
-      for (const item of tr?.kv || []) {
-        const cell = el('div', 'exh-kv');
-        cell.append(
-          el('span', 'exh-kv-k', item.k || MISSING),
-          el('span', `exh-kv-v ${toneClass(item.tone)}`.trim(), item.v ?? MISSING),
-          el('span', 'exh-kv-sub', item.sub || '')
-        );
-        kv.append(cell);
-      }
+      fillKv(kv, (tr?.kv || []).map((item) => [item.k || MISSING, item.v ?? MISSING, toneClass(item.tone), item.sub || '']));
     };
 
     traps.forEach((tr, idx) => {
@@ -1119,9 +1068,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     const boundaryNote = el('p', 'exh-note', d.class_boundary_note || MISSING);
     const scopeNote = el('p', 'exh-prose', d.scope_disclaimer || MISSING);
     const actions = el('div', 'exh-chip-row');
-    const labBtn = el('button', 'btn btn-xs', 'OPEN YANG-MILLS LAB (#lab/ym) ↗');
-    labBtn.type = 'button';
-    labBtn.addEventListener('click', () => { runTeardowns(); switchView?.('lab', 'ym'); });
+    const labBtn = mkButton('btn btn-xs', 'OPEN YANG-MILLS LAB (#lab/ym) ↗', () => { runTeardowns(); switchView?.('lab', 'ym'); });
     actions.append(labBtn);
     if (d.verify_area_key) actions.append(makeVerifyBtn('VERIFY AREA LAW (CIC_0)', d.verify_area_key));
     if (d.verify_gribov_key) actions.append(makeVerifyBtn('VERIFY GRIBOV COPY (CIC_0)', d.verify_gribov_key));
@@ -1152,22 +1099,13 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     simHdr.append(el('span', '', 'YOSHIDA-4 VS. STORMER-VERLET HARMONIC OSCILLATOR PHASE SPACE'), trPill);
 
     const ctrlRow = el('div', 'exh-ctrl-row');
-    const hSl = document.createElement('input');
-    hSl.type = 'range';
-    hSl.className = 'exh-slider';
-    hSl.min = '0.20';
-    hSl.max = '2.00';
-    hSl.step = '0.0125';
-    hSl.value = String(stepH);
-    hSl.setAttribute('aria-label', 'Symplectic integrator step size h');
+    const hSl = mkSlider(0.2, 2, 0.0125, stepH, 'Symplectic integrator step size h');
     const snapRow = el('div', 'exh-chip-row');
     const snapList = hasYoshida
       ? [[0.8, 'h = 0.80 (both stable)'], [1.5, 'h = 1.50'], [d.yoshida_breach_h, `h = ${fig(d.yoshida_breach_h, fixed(4))} (BREACH)`]]
       : [];
     for (const [hv, hl] of snapList) {
-      const b = el('button', 'exh-chip', hl);
-      b.type = 'button';
-      b.addEventListener('click', () => { stepH = hv; hSl.value = String(hv); runOrbit(); });
+      const b = mkButton('exh-chip', hl, () => { stepH = hv; hSl.value = String(hv); runOrbit(); });
       snapRow.append(b);
     }
     ctrlRow.append(hSl, snapRow);
@@ -1278,9 +1216,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     const renderCase = () => {
       caseChips.textContent = '';
       cases.forEach((c, idx) => {
-        const b = el('button', `exh-chip${idx === selCase ? ' is-active' : ''}`, c.label);
-        b.type = 'button';
-        b.addEventListener('click', () => { selCase = idx; renderCase(); });
+        const b = mkButton(`exh-chip${idx === selCase ? ' is-active' : ''}`, c.label, () => { selCase = idx; renderCase(); });
         caseChips.append(b);
       });
       const cur = cases[selCase] || null;
@@ -1333,9 +1269,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
       stop3d();
       modeRow.textContent = '';
       for (const [mid, mlbl] of [['pm', '1 · PERES-MERMIN 3×3 GAME'], ['bloch', '2 · STABILIZER OCTAHEDRON & FARKAS CUT']]) {
-        const b = el('button', `exh-chip${mode === mid ? ' is-active' : ''}`, mlbl);
-        b.type = 'button';
-        b.addEventListener('click', () => { mode = mid; renderMode(); });
+        const b = mkButton(`exh-chip${mode === mid ? ' is-active' : ''}`, mlbl, () => { mode = mid; renderMode(); });
         modeRow.append(b);
       }
 
@@ -1381,21 +1315,15 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
 
         const kv = el('div', 'exh-kv-grid');
         const m0 = (d.e3_measurements || [])[0];
-        for (const [k, v, cls, sub] of [
+        fillKv(kv, [
           ['CLASSICAL NCHV CEILING', `≤ ${plain(d.nchv_bound)}`, 'c-sorry', 'attained by all-+1 table'],
           ['2-QUBIT QUANTUM WITNESS', `${plain(d.quantum_score)} · I_4`, 'c-pure', 'state-independent'],
           ['ION-TRAP E3 WITNESS', m0 ? `${fig(m0.value, fixed(2))} ± ${fig(m0.uncertainty, fixed(2))}` : MISSING, 'c-live', m0 ? `${fig(m0.sigma_above_nchv, fixed(1))}σ above NCHV` : MISSING],
-        ]) {
-          const cell = el('div', 'exh-kv');
-          cell.append(el('span', 'exh-kv-k', k), el('span', `exh-kv-v ${cls}`.trim(), v), el('span', 'exh-kv-sub', sub));
-          kv.append(cell);
-        }
+        ]);
         host.append(hdr, grid, kv);
       } else {
         const hdr = el('div', 'exh-sec-hdr');
-        const playBtn = el('button', 'exh-chip', playing3d ? 'PAUSE ROTATION' : 'PLAY ROTATION');
-        playBtn.type = 'button';
-        playBtn.addEventListener('click', () => { playing3d = !playing3d; renderMode(); });
+        const playBtn = mkButton('exh-chip', playing3d ? 'PAUSE ROTATION' : 'PLAY ROTATION', () => { playing3d = !playing3d; renderMode(); });
         hdr.append(el('span', '', `BLOCH SPHERE & ${plain(d.n1_vertices)}-VERTEX STABILIZER OCTAHEDRON (FARKAS CUT x+y+z=1)`), playBtn);
 
         const canvas = makeCanvas(640, 196, 'exh-canvas', 'Rotating 3D Bloch stabilizer octahedron and magic state T outside Farkas plane');
@@ -1483,9 +1411,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     if (d.verify_pm_key) acts.append(makeVerifyBtn('VERIFY PERES-MERMIN (CIC_0)', d.verify_pm_key));
     if (d.verify_t_key) acts.append(makeVerifyBtn('VERIFY |T> MAGIC CUT', d.verify_t_key));
     if (d.verify_rom_key) acts.append(makeVerifyBtn('VERIFY RoM(|CS>)=11/5', d.verify_rom_key));
-    const labBtn = el('button', 'btn btn-xs', 'OPEN MAGIC LAB (#lab/magic) ↗');
-    labBtn.type = 'button';
-    labBtn.addEventListener('click', () => { runTeardowns(); switchView?.('lab', 'magic'); });
+    const labBtn = mkButton('btn btn-xs', 'OPEN MAGIC LAB (#lab/magic) ↗', () => { runTeardowns(); switchView?.('lab', 'magic'); });
     acts.append(labBtn);
 
     wrap.append(renderMetaStrip(ex), banner, modeRow, host, acts, renderSourcesBar(ex.sources));
@@ -1514,22 +1440,12 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
 
     const r1 = el('div', 'exh-ctrl-row');
     const sLbl = el('span', 'exh-slider-lbl', '');
-    const sSl = document.createElement('input');
-    sSl.type = 'range'; sSl.className = 'exh-slider';
-    sSl.min = String(d.min_scratchpad_words || 1);
-    sSl.max = String(d.max_scratchpad_words || 16);
-    sSl.value = String(wordsS);
-    sSl.setAttribute('aria-label', 'Scratchpad words S');
+    const sSl = mkSlider(d.min_scratchpad_words || 1, d.max_scratchpad_words || 16, 1, wordsS, 'Scratchpad words S');
     r1.append(sLbl, sSl);
 
     const r2 = el('div', 'exh-ctrl-row');
     const tLbl = el('span', 'exh-slider-lbl', '');
-    const tSl = document.createElement('input');
-    tSl.type = 'range'; tSl.className = 'exh-slider';
-    tSl.min = String(d.min_epoch_writes || 1);
-    tSl.max = String(d.max_epoch_writes || 32);
-    tSl.value = String(epochsT);
-    tSl.setAttribute('aria-label', 'Write epochs T');
+    const tSl = mkSlider(d.min_epoch_writes || 1, d.max_epoch_writes || 32, 1, epochsT, 'Write epochs T');
     r2.append(tLbl, tSl);
 
     const canvas = makeCanvas(640, 134, 'exh-canvas', 'Scratchpad memory overwrite and forced erasure heatmap');
@@ -1571,17 +1487,12 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
         ctx.fillText(`Bit toggles (${toggles}) − Capacity S·w (${capacityBits}) ⇒ 2·Erasures ≥ ${Math.max(0, toggles - capacityBits)}`, 20, 114);
       }
 
-      kv.textContent = '';
-      for (const [k, v, cls, sub] of [
+      fillKv(kv, [
         ['SCRATCHPAD CAPACITY', hasData ? `${capacityBits} bits` : MISSING, 'c-live', `${wordsS} × ${plain(d.word_bits)}-bit words`],
         ['FORCED ERASURE FLOOR', hasData ? `≥ ${minErasures} bits` : MISSING, minErasures > 0 ? 'c-sorry' : 'c-pure', 'from traceWordChanges_telescoping'],
         ['MIN LANDAUER HEAT', hasData ? `${heat.totalZj.toFixed(3)} zJ` : MISSING, 'c-pure', `at T = ${plain(d.default_temp_k)} K`],
         ['CIC_0 CLOSURE SIZE', `${fig(d.cell_probe_gz_bytes)} B gz`, 'c-live', `MDL bridge ${fig(d.mdl_gz_bytes)} B gz`],
-      ]) {
-        const cell = el('div', 'exh-kv');
-        cell.append(el('span', 'exh-kv-k', k), el('span', `exh-kv-v ${cls}`.trim(), v), el('span', 'exh-kv-sub', sub));
-        kv.append(cell);
-      }
+      ]);
     };
 
     sSl.addEventListener('input', () => { wordsS = Number(sSl.value); update(); });
@@ -1634,16 +1545,12 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
       stateRow.textContent = '';
       stateRow.append(el('span', 'exh-slider-lbl', 'Bulk trit a:'));
       for (const a of [0, 1, 2]) {
-        const b = el('button', `exh-chip${bulkA === a ? ' is-active' : ''}`, `|${a}⟩`);
-        b.type = 'button';
-        b.addEventListener('click', () => { bulkA = a; update(); });
+        const b = mkButton(`exh-chip${bulkA === a ? ' is-active' : ''}`, `|${a}⟩`, () => { bulkA = a; update(); });
         stateRow.append(b);
       }
       stateRow.append(el('span', 'exh-slider-lbl', 'Ancilla s:'));
       for (const s of [0, 1, 2]) {
-        const b = el('button', `exh-chip${gaugeS === s ? ' is-active' : ''}`, `${s}`);
-        b.type = 'button';
-        b.addEventListener('click', () => { gaugeS = s; update(); });
+        const b = mkButton(`exh-chip${gaugeS === s ? ' is-active' : ''}`, `${s}`, () => { gaugeS = s; update(); });
         stateRow.append(b);
       }
 
@@ -1715,17 +1622,12 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
         ctx.fillText(`Entropy S(A) = ${sub.entropy_label || MISSING}   Recovered: ${plain(sub.recovery_pct)}%`, 282, 172);
       }
 
-      kv.textContent = '';
-      for (const [k, v, cls, subTxt] of [
+      fillKv(kv, [
         ['ACTIVE BOUNDARY SHARDS', `${plain(sub.count)} / ${plain(d.boundary_shards)}`, rec ? 'c-pure' : 'c-sorry', `subset mask ${mask}`],
         ['BULK RECOVERY', has(sub.recovery_pct) ? `${sub.recovery_pct}%` : MISSING, rec ? 'c-pure' : 'c-sorry', rec ? `decoded |${bulkA}⟩ exactly` : 'no single-shard decoder'],
         ['REDUCED ENTROPY S(A)', sub.entropy_label || MISSING, 'c-live', `Hilbert dim C^${plain(d.hilbert_dim)}`],
         ['CIC_0 CLOSURE', `${fig(d.cert_gz_bytes)} B gz`, 'c-pure', '0 axioms · 0 Quot'],
-      ]) {
-        const cell = el('div', 'exh-kv');
-        cell.append(el('span', 'exh-kv-k', k), el('span', `exh-kv-v ${cls}`.trim(), v), el('span', 'exh-kv-sub', subTxt));
-        kv.append(cell);
-      }
+      ]);
     };
     update();
     sec.append(hdr, stateRow, shardRow, canvas, kv);
@@ -1759,13 +1661,8 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     spinHdr.append(el('span', '', 'KERR HORIZON ANTI-MONOTONICITY & SCHWARZSCHILD PROXY TRAP'), spinPill);
 
     const sRow = el('div', 'exh-ctrl-row');
-    const sl = document.createElement('input');
-    sl.type = 'range'; sl.className = 'exh-slider';
-    sl.min = '0'; sl.max = '1'; sl.step = '0.01'; sl.value = String(chi);
-    sl.setAttribute('aria-label', 'Dimensionless Kerr spin chi');
-    const trapBtn = el('button', 'exh-chip is-warn', 'TRIGGER SCHWARZSCHILD TRAP (M_f=1.5, χ_f=1)');
-    trapBtn.type = 'button';
-    trapBtn.addEventListener('click', () => { chi = 1.0; sl.value = '1'; updateSpin(); });
+    const sl = mkSlider(0, 1, 0.01, chi, 'Dimensionless Kerr spin chi');
+    const trapBtn = mkButton('exh-chip is-warn', 'TRIGGER SCHWARZSCHILD TRAP (M_f=1.5, χ_f=1)', () => { chi = 1.0; sl.value = '1'; updateSpin(); });
     sRow.append(sl, trapBtn);
 
     const canvas = makeCanvas(640, 146, 'exh-canvas', 'Kerr black hole horizon area versus dimensionless spin');
@@ -1824,23 +1721,16 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
       gateBtn.className = `exh-chip ${rows.length === 0 ? '' : overlapTest ? 'is-warn' : 'is-ok'}`.trim();
       rdChips.textContent = '';
       rows.forEach((r, idx) => {
-        const b = el('button', `exh-chip${idx === selRow ? ' is-active' : ''}`, r.label);
-        b.type = 'button';
-        b.addEventListener('click', () => { selRow = idx; updateRd(); });
+        const b = mkButton(`exh-chip${idx === selRow ? ' is-active' : ''}`, r.label, () => { selRow = idx; updateRd(); });
         rdChips.append(b);
       });
       const cur = rows[selRow] || {};
-      rdKv.textContent = '';
-      for (const [k, v, cls, sub] of [
+      fillKv(rdKv, [
         ['BENCHMARK INSPIRAL', `${fig(d.bench_m1_solar, fixed(1))} + ${fig(d.bench_m2_solar, fixed(1))} M_☉`, 'c-live', 'discrete QNat masses'],
         ['RINGDOWN M_f / χ_f', `${fig(cur.mf_solar, fixed(2))} M_☉ · χ=${fig(cur.chi, fixed(3))}`, cur.stable ? 'c-pure' : 'c-sorry', cur.stable ? 'stable QNM regime' : 'pre-stable t_0 < 11M'],
         ['90% AREA LOWER BOUND', `${fig(cur.area_lo90_km2, fixed(0))} km²`, 'c-pure', `factor [${fig(cur.factor_lo, fixed(3))}, ${fig(cur.factor_hi, fixed(3))}]`],
         ['DISJOINT GATE', rows.length === 0 ? 'NO VERDICT' : (overlapTest ? 'REJECTED (OVERLAP)' : 'DISJOINT (t_rd > t_insp)'), rows.length === 0 ? '' : (overlapTest ? 'c-sorry' : 'c-pure'), overlapTest ? 't_rd <= t_insp -> false' : 'rdStart > H1 peak'],
-      ]) {
-        const cell = el('div', 'exh-kv');
-        cell.append(el('span', 'exh-kv-k', k), el('span', `exh-kv-v ${cls}`.trim(), v), el('span', 'exh-kv-sub', sub));
-        rdKv.append(cell);
-      }
+      ]);
     };
     gateBtn.addEventListener('click', () => { overlapTest = !overlapTest; updateRd(); });
     updateRd();
@@ -1887,9 +1777,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
         ['u0', 'DEAD-STICK u = 0 (UNSTABLE)'],
         ['tamper', '1-LSB BIAS TAMPER (SKETCH)'],
       ]) {
-        const b = el('button', `exh-chip${ctrlMode === mid ? ' is-active' : ''}`, mlbl);
-        b.type = 'button';
-        b.addEventListener('click', () => { ctrlMode = mid; runDrop(); });
+        const b = mkButton(`exh-chip${ctrlMode === mid ? ' is-active' : ''}`, mlbl, () => { ctrlMode = mid; runDrop(); });
         ctrlModes.append(b);
       }
       const rho = has(d.rho_value) ? d.rho_value : 31 / 32;
@@ -1996,18 +1884,13 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     const cmosPill = el('span', 'pill c-sorry', '');
     cmosHdr.append(el('span', '', `LAYER C · SKY130 BURIDAN METASTABILITY KNIFE-EDGE (0..${plain(corner.vdd)} mV)`), cmosPill);
     const mvRow = el('div', 'exh-ctrl-row');
-    const mvSl = document.createElement('input');
-    mvSl.type = 'range'; mvSl.className = 'exh-slider';
-    mvSl.min = '0'; mvSl.max = String(corner.vdd || 1800); mvSl.step = '10'; mvSl.value = String(cmosMv);
-    mvSl.setAttribute('aria-label', 'CMOS input voltage in millivolts');
+    const mvSl = mkSlider(0, corner.vdd || 1800, 10, cmosMv, 'CMOS input voltage in millivolts');
     const mvPresets = el('div', 'exh-chip-row');
     const hasCorner = has(corner.vdd, corner.vIL, corner.vIH);
     if (hasCorner) {
       const midMv = has(d.buridan_midpoint_mv) ? d.buridan_midpoint_mv : Math.round((corner.vIL + corner.vIH) / 2);
       for (const [mv, lbl] of [[Math.round(corner.vIL / 4), `${Math.round(corner.vIL / 4)} mV (low0)`], [midMv, `${midMv} mV (Buridan metaX)`], [Math.round((corner.vIH + corner.vdd) / 2), `${Math.round((corner.vIH + corner.vdd) / 2)} mV (high1)`]]) {
-        const b = el('button', 'exh-chip', lbl);
-        b.type = 'button';
-        b.addEventListener('click', () => { cmosMv = mv; mvSl.value = String(mv); updateMv(); });
+        const b = mkButton('exh-chip', lbl, () => { cmosMv = mv; mvSl.value = String(mv); updateMv(); });
         mvPresets.append(b);
       }
     }
@@ -2038,9 +1921,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     if (d.verify_ctrl_key) acts.append(makeVerifyBtn('VERIFY CARTPOLE CROWN (CIC_0)', d.verify_ctrl_key));
     if (d.verify_mac_key) acts.append(makeVerifyBtn('VERIFY Q4.11 MAC TILE (CIC_0)', d.verify_mac_key));
     if (d.verify_buridan_key) acts.append(makeVerifyBtn('VERIFY BURIDAN NO-GO (CIC_0)', d.verify_buridan_key));
-    const ctrlBtn = el('button', 'btn btn-xs', 'OPEN CONTROL LAB (#control) ↗');
-    ctrlBtn.type = 'button';
-    ctrlBtn.addEventListener('click', () => { runTeardowns(); switchView?.('control'); });
+    const ctrlBtn = mkButton('btn btn-xs', 'OPEN CONTROL LAB (#control) ↗', () => { runTeardowns(); switchView?.('control'); });
     acts.append(ctrlBtn);
 
     wrap.append(renderMetaStrip(ex), banner, ctrlSec, macSec, cmosSec, scopeNote, acts, renderSourcesBar(ex.sources));
@@ -2067,15 +1948,10 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     ghHdr.append(el('span', '', 'GOODHART CLIFF · PROXY countProxy(x) VS. TRUE regimeValue(x)'), ghPill);
 
     const ctrlRow = el('div', 'exh-ctrl-row');
-    const sl = document.createElement('input');
-    sl.type = 'range'; sl.className = 'exh-slider';
-    sl.min = '0'; sl.max = String(d.slider_max_x || 4); sl.step = '0.05'; sl.value = String(pressureX);
-    sl.setAttribute('aria-label', 'Optimization pressure x');
+    const sl = mkSlider(0, d.slider_max_x || 4, 0.05, pressureX, 'Optimization pressure x');
     const presets = el('div', 'exh-chip-row');
     for (const [xv, lbl] of [[0.75, '0.75 (aligned)'], [1.0, '1.00 (joint peak)'], [2.0, '2.00 (zero value)'], [4.0, '4.00 (collapse)']]) {
-      const b = el('button', 'exh-chip', lbl);
-      b.type = 'button';
-      b.addEventListener('click', () => { pressureX = xv; sl.value = String(xv); updateGh(); });
+      const b = mkButton('exh-chip', lbl, () => { pressureX = xv; sl.value = String(xv); updateGh(); });
       presets.append(b);
     }
     ctrlRow.append(sl, presets);
@@ -2122,17 +1998,12 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
         ctx.fillStyle = '#fca5a5'; ctx.fillText('regimeValue(x) = 2 - x', sx(1.55), sy(-1.65));
       }
 
-      ghKv.textContent = '';
-      for (const [k, v, cls, sub] of [
+      fillKv(ghKv, [
         ['PROXY countProxy(x)', hasS ? `+${proxy.toFixed(2)}` : MISSING, 'c-live', 'monotonically rising'],
         ['TRUE regimeValue(x)', hasS ? `${val >= 0 ? '+' : ''}${val.toFixed(2)}` : MISSING, val >= 0 ? 'c-pure' : 'c-sorry', 'peaks at x = 1.00'],
         ['PROTECTED SORRYS', `${plain(d.permanent_sorry_modules)} modules`, 'c-live', 'PermanentSorryRegistry.lean'],
         ['GATE-0 MUTANTS', `${plain(d.guard_mutants_defined)} / ${plain(d.guard_mutants_defined)}`, 'c-pure', 'guards/guard_mutation.py'],
-      ]) {
-        const cell = el('div', 'exh-kv');
-        cell.append(el('span', 'exh-kv-k', k), el('span', `exh-kv-v ${cls}`.trim(), v), el('span', 'exh-kv-sub', sub));
-        ghKv.append(cell);
-      }
+      ]);
     };
     sl.addEventListener('input', () => { pressureX = Number(sl.value); updateGh(); });
     updateGh();

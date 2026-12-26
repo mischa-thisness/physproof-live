@@ -31,37 +31,28 @@ DCB_MAGIC = b"\xffDCB"
 DCZ_MAGIC = b"\x5e\x2a\x4d\x18\x20\x00\x00\x00"
 
 
-def build_dcb(current_path: pathlib.Path, dict_path: pathlib.Path, dict_sha256: bytes) -> bytes | None:
-    if not shutil.which("brotli"):
+def build_delta(
+    tool: str, args: list[str], magic: bytes, current_path: pathlib.Path, dict_path: pathlib.Path, dict_sha256: bytes
+) -> bytes | None:
+    """Compress against the dictionary and check that it unpacks to the same bytes. None if the tool is missing."""
+    if not shutil.which(tool):
         return None
-    raw = subprocess.check_output(["brotli", "-q", "11", "-D", str(dict_path), "-c", str(current_path)])
-    # Round-trip verify byte-for-byte
-    with tempfile.NamedTemporaryFile(delete=False) as tf:
+    raw = subprocess.check_output([tool, *args, "-D", str(dict_path), "-c", str(current_path)])
+    with tempfile.NamedTemporaryFile() as tf:
         tf.write(raw)
-        tf_path = pathlib.Path(tf.name)
-    try:
-        dec = subprocess.check_output(["brotli", "-d", "-D", str(dict_path), "-c", str(tf_path)])
-        if dec != current_path.read_bytes():
-            raise RuntimeError("dcb round-trip mismatch")
-    finally:
-        tf_path.unlink(missing_ok=True)
-    return DCB_MAGIC + dict_sha256 + raw
+        tf.flush()
+        dec = subprocess.check_output([tool, "-d", "-D", str(dict_path), "-c", tf.name])
+    if dec != current_path.read_bytes():
+        raise RuntimeError(f"{tool} round-trip mismatch")
+    return magic + dict_sha256 + raw
+
+
+def build_dcb(current_path: pathlib.Path, dict_path: pathlib.Path, dict_sha256: bytes) -> bytes | None:
+    return build_delta("brotli", ["-q", "11"], DCB_MAGIC, current_path, dict_path, dict_sha256)
 
 
 def build_dcz(current_path: pathlib.Path, dict_path: pathlib.Path, dict_sha256: bytes) -> bytes | None:
-    if not shutil.which("zstd"):
-        return None
-    raw = subprocess.check_output(["zstd", "-19", "-q", "--no-dictID", "-D", str(dict_path), "-c", str(current_path)])
-    with tempfile.NamedTemporaryFile(delete=False) as tf:
-        tf.write(raw)
-        tf_path = pathlib.Path(tf.name)
-    try:
-        dec = subprocess.check_output(["zstd", "-d", "-q", "-D", str(dict_path), "-c", str(tf_path)])
-        if dec != current_path.read_bytes():
-            raise RuntimeError("dcz round-trip mismatch")
-    finally:
-        tf_path.unlink(missing_ok=True)
-    return DCZ_MAGIC + dict_sha256 + raw
+    return build_delta("zstd", ["-19", "-q", "--no-dictID"], DCZ_MAGIC, current_path, dict_path, dict_sha256)
 
 
 def collect_git_history(repo_root: pathlib.Path, rel_path: str, limit: int, current_sha256: str) -> list[tuple[str, bytes]]:

@@ -61,6 +61,7 @@ const REPO_FILTERS = [
 ];
 
 const TYPE_SHORT_DESC = Object.freeze({
+  all: 'Every document class',
   council: 'Rulings & charters',
   research: 'Dossiers & monographs',
   blueprint: 'Plans & locked specs',
@@ -805,37 +806,13 @@ function updateDocsFrame() {
   for (const d of typeFacetPool) typeCounts.set(d.doc_type, (typeCounts.get(d.doc_type) || 0) + 1);
   const typeFrag = document.createDocumentFragment();
 
-  const allTypeBtn = document.createElement('button');
-  allTypeBtn.type = 'button';
-  allTypeBtn.className = activeType === 'all' ? 'docs-rail-btn active' : 'docs-rail-btn';
-  allTypeBtn.dataset.tipKey = 'docs.type_all';
-  allTypeBtn.appendChild(makeIcon('all', 'docs-rail-ico'));
-  const allTxt = document.createElement('span');
-  allTxt.className = 'docs-rail-txt';
-  const allMain = document.createElement('span');
-  allMain.className = 'docs-rail-name';
-  allMain.textContent = 'All Types';
-  const allSub = document.createElement('span');
-  allSub.className = 'docs-rail-desc';
-  allSub.textContent = 'Every document class';
-  allTxt.append(allMain, allSub);
-  const allCnt = document.createElement('span');
-  allCnt.className = 'docs-rail-cnt';
-  allCnt.textContent = String(typeFacetPool.length);
-  allTypeBtn.append(allTxt, allCnt);
-  allTypeBtn.addEventListener('click', () => {
-    activeType = 'all';
-    updateDocsFrame();
-  });
-  typeFrag.appendChild(allTypeBtn);
-
-  for (const tid of DOC_TYPE_ORDER) {
-    const meta = DOC_TYPES[tid];
-    const cnt = typeCounts.get(tid) || 0;
+  for (const tid of ['all', ...DOC_TYPE_ORDER]) {
+    const meta = DOC_TYPES[tid] ?? { label: 'All Types', badgeClass: 'is-all' };
+    const cnt = tid === 'all' ? typeFacetPool.length : typeCounts.get(tid) || 0;
     const b = document.createElement('button');
     b.type = 'button';
     b.className = `docs-rail-btn ${meta.badgeClass}${activeType === tid ? ' active' : ''}${cnt === 0 ? ' is-zero' : ''}`;
-    b.dataset.docType = tid;
+    if (tid !== 'all') b.dataset.docType = tid;
     b.dataset.tipKey = `docs.type_${tid}`;
     b.appendChild(makeIcon(tid, 'docs-rail-ico'));
     const txt = document.createElement('span');

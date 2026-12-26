@@ -579,7 +579,7 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
   const mMargin = mkMetric('SEPARATION MARGIN y.r - 1');
 
   const slidersBox = el('div', 'mg-sliders');
-  const mkSlider = (label, min, max, step, initVal, onInput) => {
+  const mkSlider = (label, min, max, step, initVal, onInput, parent = slidersBox) => {
     const wrap = el('label', 'mg-range');
     const top = el('div', 'mg-range-top');
     const lbl = el('span', '', label);
@@ -593,7 +593,7 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
     inp.value = String(initVal);
     inp.addEventListener('input', () => onInput(Number(inp.value)));
     wrap.append(top, inp);
-    slidersBox.appendChild(wrap);
+    parent.appendChild(wrap);
     return { inp, out };
   };
   const slTheta = mkSlider('Polar angle theta (deg)', 0, 180, 0.5, stateSph.thetaDeg.toFixed(1), (v) => {
@@ -1138,21 +1138,13 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
   const wigHudsonNote = el('div', 'mg-note', '');
   const wigStabStrip = el('div', 'mg-stab-strip');
   const wigGridEl = el('div', 'mg-wig-grid');
-  const wigMixWrap = el('label', 'mg-range');
-  const wigMixTop = el('div', 'mg-range-top');
-  const wigMixLbl = el('span', '', 'Depolarizing stochastic channel p');
-  const wigMixOut = el('span', '', '0.00');
-  wigMixTop.append(wigMixLbl, wigMixOut);
-  const wigMixInp = document.createElement('input');
-  wigMixInp.type = 'range';
-  wigMixInp.min = '0';
-  wigMixInp.max = '1';
-  wigMixInp.step = '0.05';
-  wigMixInp.value = '0';
-  wigMixWrap.append(wigMixTop, wigMixInp);
-
   const wigReadout = el('div', 'mg-note', '');
-  cWig.append(hWig, wigBtns, wigHudsonNote, wigStabStrip, wigGridEl, wigMixWrap, wigReadout);
+  cWig.append(hWig, wigBtns, wigHudsonNote, wigStabStrip, wigGridEl);
+  const { out: wigMixOut } = mkSlider('Depolarizing stochastic channel p', 0, 1, 0.05, '0.00', (v) => {
+    wignerDepol = v;
+    renderWigner();
+  }, cWig);
+  cWig.append(wigReadout);
 
   function getActiveQutritLine() {
     const lines = manifestState.ok ? manifestState.data?.qutrit_hudson_witness?.lines : null;
@@ -1231,11 +1223,6 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
     wignerSympIdx = (wignerSympIdx + 1) % QUTRIT_SYMPLECTIC_OPS.length;
     renderWigner();
   });
-  wigMixInp.addEventListener('input', () => {
-    wignerDepol = Number(wigMixInp.value);
-    renderWigner();
-  });
-
   duo.append(cPm, cWig);
 
   /* ===== SECTION 5: LEAN 4.37.0 FORMALIZATION LEDGER & HONEST SCOPE BOUNDARIES ===== */
