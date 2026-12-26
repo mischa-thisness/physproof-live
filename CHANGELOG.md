@@ -5,6 +5,16 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- **Initial-Load Layout Shifts Across Desktop and Phone (`public/pre_route.js`, `public/app.css`, `public/app.js`, `public/lab.css`, `public/graph.css`, `public/kernel_ui.js`):** reserve space before first paint and hydration so the page no longer jumps while loading:
+  - Set `data-hud-collapsed` and `data-init-preset` pre-paint in `pre_route.js` so the compact HUD bar and responsive index table columns (`wide` / `live` / `core`) match their post-boot layout from frame 1 (fixing `#workspace`, `#index-controls`, and `#tbl-hdr` jumps).
+  - Hide `#head-sha` on phone widths (`<=767px`, reserving `min-width: 74px` above) and reserve `#live-toggle` width/alignment (`min-width: 90px` desktop, `82px` phone, with base transparent `text-shadow` ink box) so `VERIFY KERNEL` no longer wraps onto a second row on 360–412 px phones and `LIVE` -> `LIVE (2)` no longer shifts `.hdr-actions`.
+  - Lock expanded HUD micro-viz height (`26px`, right-aligned via `margin-left: auto`), turn `#hb-taint` into a full-width backdrop behind `#hb-pure`, add a metric-matched `@font-face` fallback for `Google Sans Code`, reserve `PP-····` pillar pills via `FLAG_PILLAR` before `tags.json`, overlay `.c-ldot` without pushing `.c-path`, move `.c-sil` after `.c-path`, unify `.c-stat` height, and lock mobile `.vrow` column 2 width (`118px`).
+  - Pre-open `#kernel-drawer` and preload `/viz_kit.css` + `/metal_soc.css` on direct `#verify` hashes, insert `.k-coverage-viz` (`min-height: 281px` / `305px` mobile) and `.k-coanchor-host` (`min-height: 68px` / `83px` mobile) before `#kernel-list`, reserve `#kernel-domain-group` button widths, route `#exhibits` in `pre_route.js`, match pre-frame `.lab-card-hdr` and `FRAMES` button spacing in `lab.css` while prefetching `frames.js`, and keep `#graph-status` fixed-width (`92px`) on narrow `#graph` viewports.
+- **Browser CLS Regression Suite (`tests/cls_layout_shift.test.mjs`, `package.json`):** dedicated headless-Chrome `PerformanceObserver` CLS checks for desktop, wide, tablet, and phone viewports (cold, warm, paint-before-JS, and raw non-SSR) plus direct hash routes.
+
 ## [0.19.73] - 2026-12-26
 
 ### Fixed
