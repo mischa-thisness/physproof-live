@@ -947,7 +947,7 @@ const ROW_RULES = [
     'TCB STRATUM',
     'pure',
     'Locks down browser execution (zero inline scripts/styles, zero innerHTML, 0 Hz static UI), enforces offline Gate 15 parity, and scans every commit for zero PII/secrets.',
-    'Keeps the observatory fast, calm, private, and locked down against browser script injection.'
+    'Keeps the observatory fast, calm, and locked down against browser script injection. The scan covers the files in the repository, not the visitor records, which are public.'
   )],
   ['anti-goodhart confinement', tip(
     'Anti-Goodhart Confinement & Premise Probes',

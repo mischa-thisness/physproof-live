@@ -119,6 +119,17 @@ test('v0.18.55 automated copy, counter, version & tooltip sync-parity gate', asy
   const agentsTip = resolveTip(1, 'agents-toggle');
   assert.ok(agentsTip?.body.includes(`${toolCount} strictly read-only`), `tips.wasm agents-toggle must mention ${toolCount} tools`);
 
+  // The site stores and publishes these details of every visit, so no tooltip may say that it does not.
+  if (readText('src/worker.ts').includes('cf.postalCode')) {
+    const session = (kind, key) => resolveTip(kind, key)?.body ?? assert.fail(`tips.wasm must resolve ${key}`);
+    for (const body of [session(17, 'POP / LOCATION'), session(3, 'insp.grp.edge'), session(1, 'insp-sid')]) {
+      assert.match(body, /postal code/);
+      assert.match(body, /anyone can read it/);
+    }
+    assert.match(session(22, 'dl.sessions'), /not anonymized/);
+    assert.doesNotMatch(dec.decode(tipsBytes), /anonymized visitor|strictly city\/region|zero invasive tracking|without leaking precision/);
+  }
+
   // 5. Dynamic corpus count & unversioned favicon in index.html
   assert.ok(!htmlSrc.includes('1,719-module corpus'), 'public/index.html must not hardcode stale 1,719-module corpus count');
   assert.ok(htmlSrc.includes('id="j-frontier-mod-cnt"'), 'public/index.html must expose #j-frontier-mod-cnt for live hydration');

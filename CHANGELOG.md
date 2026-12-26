@@ -5,6 +5,29 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.68] - 2026-12-26
+
+### Added
+- **Plain Words for News:** a milestone in the project log can carry `feed` with a tag, a title and one or two sentences (`scripts/chronicle_build.py`), and the automatic announcement uses them. `scripts/emit_session_dispatch.py` takes the same as `--tag`, `--plain` and `--say`.
+
+### Changed
+- **Whole Messages (`scripts/physproof_streamd.py`, `scripts/colab_profiled_build.py`):** a message from Lean is stored as one event with its goal and its notes, instead of one event for each line. In six real builds this gives about half as many events, with the same text. The page reads both forms, and a build that is running keeps its sender.
+- **Kind of a Message (`crates/physproof-log`, `public/log.wasm`):** the first line of a message decides whether it is an error, a warning or a compiled file, so the counts of errors, warnings and compiled files stay the same.
+
+### Fixed
+- **File Names (`src/lean_line.ts`):** a line that names its file is stored under that file, not under the file that was active before.
+- **Loading Is Not Empty (`public/live_stories.js`):** a column of the live feed says "Loading …" until the first answers are in, and not "Nothing of this kind yet."
+- **Right After an Update of the Site (`public/app.js`, `public/live_ui.js`):** if a script or style sheet of the live feed is missing for a moment, the page asks for it again after two seconds.
+
+### Security
+- **Keys and Passwords (`src/scrub.ts`, `scripts/physproof_streamd.py`):** private keys that are printed over several lines are removed, and so are keys of AWS, Slack, Google and more services, passwords in web addresses, values with names such as `db_password`, and Windows home folders inside JSON. The server now cleans everything that reaches the feed, so an older sender is covered too. `scripts/emit_session_dispatch.py` cleans its text as well. A search through all stored events and build records found none of these.
+
+## [0.19.67] - 2026-12-26
+
+### Fixed
+- **What the Site Says About the `SOC-015` Multiplier Tile (`public/neural_gate_ui.js`, `public/soc_ui.js`, `public/glossary_data.js`, `public/data/proofs.json`, `chronicle/milestones.json`, `public/data/chronicle.json`):** the first Verilog of this tile, in `physproof-system`, was wrong for almost every product with a negative factor. The site called the tile proved, but the theorem is about integers. The texts now say what is proved about integers and what about the circuit, that the tile does not saturate, and that the comparison on the neural-gate page runs two Rust models and no Verilog. The results in the browser were always right, because `soc.wasm` is separate code.
+- **What the Site Says About Visitor Records (`crates/physproof-tips/src/catalog.rs`, `public/tips.wasm`, `public/trust_explainers.js`, `public/llms.txt`, `README.md`, comments in `src/`):** tooltips on `#telemetry` said the location was "strictly city/region level", the sessions were anonymized and there were no personal identifiers. The site stores the postal code, network provider and full browser string of each visit as well, and `/?log=sessions` returns them to anyone. The texts now say so. What is stored and returned has not changed.
+
 ## [0.19.66] - 2026-12-26
 
 ### Added

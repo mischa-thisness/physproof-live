@@ -1,7 +1,7 @@
 // PhysProof Live — Strictly Lazy PP-0260 Deterministic Neural Compute & <2,500-SLOC PCC Gate Workbench
 // Dynamically imported ONLY from public/engine_ui.js (+0 B cold boot on app.js / app.css).
 // Strict CSP: zero inline styles, zero innerHTML. Zero hardcoded/synthetic telemetry: every ULP,
-// 3-way RV64IM/SOC-015 lockstep, TOPLOC commitment, Simplex decision, PCA1/VCG/wire audit,
+// 3-way comparison of integer and floating-point sums (RV64IM and SOC-015 models), TOPLOC commitment, Simplex decision, PCA1/VCG/wire audit,
 // forged-Nat.add check, and Class-C empirical matrix row runs LIVE in Wasm or loads from JSON.
 
 const ASSET_V = (() => {
@@ -206,8 +206,9 @@ export function runSplitKProbeWasm(lratWasm, splitK, seed = 42) {
 
 // CI-2: True 3-Way Browser Lockstep:
 // Runs the exact 64-lane Q4.11 (wa, wb, xs) vectors from stage0_lrat.wasm through:
-//   (1) RV64IM widened Int64 dot-product (stage0_lrat.wasm::q411_rv64_dot_exec),
-//   (2) SOC-015 pp_q411_mac_tile Verilog gate model (soc.wasm::soc_q411_mac_*),
+//   (1) Rust version of the RV64IM Int64 dot product (stage0_lrat.wasm::q411_rv64_dot_exec),
+//   (2) Rust model of the SOC-015 pp_q411_mac_tile (soc.wasm::soc_q411_mac_*), written by hand and
+//       not compiled from the Verilog,
 //   (3) IEEE-754 FP32 / BF16 Split-K K=1..8 reduction.
 export function runThreeWayLockstep(lratWasm, socWasm, splitK, seed = 42) {
   if (
@@ -671,7 +672,7 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
       el(
         'div',
         'ng-subtitle',
-        'Untrusted neural policies & chain-of-thought have zero kernel authority. Compare real IEEE-754 FP32/BF16 split-K drift against 3-way RV64IM / SOC-015 silicon lockstep, fire live byte/JSON/NDJSON tamper payloads at the Stage-0 PCC gate, and inspect Class-C multi-hardware drift vs Class-A kernel proofs.'
+        'Untrusted neural policies & chain-of-thought have zero kernel authority. Compare real IEEE-754 FP32/BF16 split-K drift against exact 64-bit integer sums (Rust models of the RV64IM routine and of the SOC-015 tile), fire live byte/JSON/NDJSON tamper payloads at the Stage-0 PCC gate, and inspect Class-C multi-hardware drift vs Class-A kernel proofs.'
       )
     );
 
@@ -681,7 +682,7 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
     const s1 = el('div', 'ng-panel');
     const s1Hdr = el('div', 'ng-panel-hdr');
     s1Hdr.append(
-      el('span', null, 'STAGE 1 · SPLIT-K REDUCTION DRIFT & 3-WAY SILICON LOCKSTEP'),
+      el('span', null, 'STAGE 1 · SPLIT-K REDUCTION DRIFT & 3-WAY COMPARISON'),
       el('span', null, probe ? `${probe.elapsedUs.toFixed(1)} µs live` : 'WASM LOADING…')
     );
     s1.append(s1Hdr);
@@ -740,8 +741,8 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
       state.lockstepLoading
         ? 'LOADING LAZY /soc.wasm (SOC-015)…'
         : state.lockstepEnabled
-          ? '3-WAY LOCKSTEP ACTIVE (HIDE SILICON TWIN)'
-          : 'VERIFY BIT-EXACT SILICON (SOC-015 · 3-WAY LOCKSTEP)'
+          ? 'HIDE 3-WAY COMPARISON'
+          : 'COMPARE WITH THE SOC-015 MODEL (3-WAY)'
     );
     lsBtn.type = 'button';
     lsBtn.setAttribute('data-ng-action', 'toggle-lockstep');
@@ -753,7 +754,7 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
           'span',
           `ng-badge ${lockstep.lockstepOk ? 'is-ok' : 'is-fail'}`,
           lockstep.lockstepOk
-            ? `${lockstep.lsbDiff}-LSB LOCKSTEP · RV64IM == SOC-015 SILICON`
+            ? `${lockstep.lsbDiff}-LSB DIFFERENCE · RV64IM MODEL == SOC-015 MODEL`
             : `DRIFT DETECTED (${lockstep.lsbDiff} LSB)`
         )
       );
@@ -762,7 +763,7 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
 
     if (state.lockstepEnabled) {
       if (state.lockstepLoading) {
-        s1.append(el('div', 'ng-lockstep-box', 'Instantiating lazy #![no_std] soc.wasm (SOC-015 pp_q411_mac_tile Verilog gate model)…'));
+        s1.append(el('div', 'ng-lockstep-box', 'Instantiating lazy #![no_std] soc.wasm (Rust model of the SOC-015 tile)…'));
       } else if (state.lockstepError) {
         s1.append(el('div', 'ng-lockstep-box is-fail', `Unable to load /soc.wasm: ${state.lockstepError}`));
       } else if (lockstep) {
@@ -770,11 +771,12 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
           el(
             'div',
             `ng-lockstep-box${lockstep.lockstepOk ? '' : ' is-fail'}`,
-            `3-WAY LIVE BROWSER LOCKSTEP (K=${lockstep.splitK}, 64-lane Q4.11 dot-product, ${lockstep.elapsedUs.toFixed(1)} µs):\n` +
-            `  1) stage0_lrat.wasm (RV64IM .pcbm)  : out=(${lockstep.rv64A}, ${lockstep.rv64B})  acc64=(${lockstep.rv64AccA}, ${lockstep.rv64AccB})  insns=${lockstep.rv64Insns}/dot\n` +
-            `  2) soc.wasm (SOC-015 Verilog tile)  : out=(${lockstep.socA}, ${lockstep.socB})  acc64=(${lockstep.socAccA}, ${lockstep.socAccB})  cycles=${lockstep.socCyclesA}/dot  early_exit_en=${lockstep.socEarlyExit}\n` +
+            `3-WAY COMPARISON IN YOUR BROWSER (K=${lockstep.splitK}, 64-lane Q4.11 dot-product, ${lockstep.elapsedUs.toFixed(1)} µs):\n` +
+            `  1) stage0_lrat.wasm (RV64IM model)  : out=(${lockstep.rv64A}, ${lockstep.rv64B})  acc64=(${lockstep.rv64AccA}, ${lockstep.rv64AccB})  insns=${lockstep.rv64Insns}/dot (calculated)\n` +
+            `  2) soc.wasm (SOC-015 model)         : out=(${lockstep.socA}, ${lockstep.socB})  acc64=(${lockstep.socAccA}, ${lockstep.socAccB})  cycles=${lockstep.socCyclesA}/dot  early_exit_en=${lockstep.socEarlyExit}\n` +
             `  3) IEEE-754 Split-K (FP32 / BF16)   : fp32=${lockstep.f32Ulp} ULP (${lockstep.f32Flipped ? 'FLIP' : 'no flip'})  bf16=${lockstep.bf16Ulp} ULP (${lockstep.bf16Flipped ? 'FLIP' : 'no flip'})\n` +
-            `  Δ(RV64IM, SOC-015 Silicon) = ${lockstep.lsbDiff} LSB · 64-bit accumulator exact=${lockstep.accExact}`
+            `  Δ(1, 2) = ${lockstep.lsbDiff} LSB · 64-bit accumulator exact=${lockstep.accExact}\n` +
+            `Both integer models are Rust code written by hand. No Verilog runs here. The first Verilog of the SOC-015 tile was wrong for negative factors, which this comparison could not show. The corrected multiplier is proved in Lean. The tile only adds: scaling and saturation follow in software.`
           )
         );
       }
@@ -1160,7 +1162,7 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
       el(
         'div',
         'ng-class-copy',
-        'Class-C empirical rows (left, amber) observe real ULP divergence on specific silicon and carry zero kernel authority. Class-A proofs (green) universally quantify over ALL partition counts K, ALL Q4.11 weights/states, and constant-time hardware cycles in pure CIC_0.'
+        'Class-C empirical rows (left, amber) observe real ULP divergence on specific silicon and carry zero kernel authority. Class-A proofs (green) universally quantify over ALL partition counts K, ALL Q4.11 weights/states, and the tile’s 4-cycle schedule in pure CIC_0. They are about integers. A separate Lean proof connects them to the printed circuit of the tile.'
       )
     );
     const aLinks = el('div', 'ng-links');

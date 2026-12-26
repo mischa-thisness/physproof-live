@@ -18,9 +18,11 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import queue
 import re
 import subprocess
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -30,15 +32,35 @@ from typing import Any
 
 DEFAULT_ENDPOINT = "https://physproof.thisness.us/"
 
+# src/scrub.ts holds the same rules for the server. tests/scrub.test.mjs checks that both clean the same text.
+_KEY_GAP = r"(?:\s|\\+[nrt])+"
+_KEY_BODY = rf"(?:{_KEY_GAP}(?:Proc-Type|DEK-Info|Comment|Version): ?[^\\\r\n]*|{_KEY_GAP}[A-Za-z0-9+/=]{{16,}})*(?:{_KEY_GAP}[A-Za-z0-9+/]*=)?"
+KEY_BEGIN = r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY(?: BLOCK)?-----"
+KEY_END = r"-----END [A-Z0-9 ]*PRIVATE KEY(?: BLOCK)?-----"
+
 SCRUB_RULES: list[tuple[re.Pattern[str], str]] = [
-    (re.compile(r"[A-Za-z]:\\Users\\[^\\\s\"'`]+", re.IGNORECASE), "<home>"),
+    # A whole key, then one whose end is missing, then one whose start is missing.
+    (re.compile(rf"{KEY_BEGIN}(?:(?!-----BEGIN )[\s\S])*?{KEY_END}"), "[REDACTED_KEY]"),
+    (re.compile(rf"{KEY_BEGIN}{_KEY_BODY}"), "[REDACTED_KEY]"),
+    (re.compile(rf"(?<![A-Za-z0-9+/=\\])(?:[A-Za-z0-9+/=]{{16,}}{_KEY_GAP}){{0,200}}(?:[A-Za-z0-9+/=]+{_KEY_GAP})?{KEY_END}"), "[REDACTED_KEY]"),
+    (re.compile(r"\bAGE-SECRET-KEY-1[A-Z0-9]{20,}"), "[REDACTED_KEY]"),
+    (re.compile(r"[A-Za-z]:(?:\\+|/)Users(?:\\+|/)(?:[^\\/\s\"'`<>|]+(?: [^\\/\s\"'`<>|]+){1,2}(?=[\\/])|[^\\/\s\"'`<>|]+)", re.IGNORECASE), "<home>"),
     (re.compile(r"/Users/[A-Za-z0-9._-]+"), "<home>"),
     (re.compile(r"/home/[A-Za-z0-9._-]+"), "<home>"),
-    (re.compile(r"\b(?:ghp_|gho_|github_pat_|cfut_|op_service_account_|crsr_|whsec_|sk-|ya29\.)[A-Za-z0-9_.-]{10,}"), "[REDACTED_TOKEN]"),
+    (re.compile(r"\b([a-z][a-z0-9+.-]{1,20}://)[^\s/:@\"'<>]*:[^\s/@\"'<>]+@", re.IGNORECASE), r"\1[REDACTED]@"),
+    (re.compile(r"\b(?:gh[pousr]_|github_pat_|glpat-|cf(?:ut|at|k|oat)_|op_service_account_|ops_eyJ|crsr_|whsec_|sk-|[sr]k_(?:live|test)_|xai-|hf_|npm_|pypi-|dop_v1_|tskey-|xox[a-z]-|xapp-|ya29\.|GOCSPX-)[A-Za-z0-9_.-]{10,}"), "[REDACTED_TOKEN]"),
+    (re.compile(r"\b(?:AKIA|ASIA|ABIA|ACCA)[A-Z0-9]{16}\b"), "[REDACTED_TOKEN]"),
+    (re.compile(r"\bAIza[A-Za-z0-9_-]{30,}"), "[REDACTED_TOKEN]"),
+    (re.compile(r"\b1//0[A-Za-z0-9_-]{20,}"), "[REDACTED_TOKEN]"),
+    (re.compile(r"\bSG\.[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{16,}"), "[REDACTED_TOKEN]"),
+    (re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}(?:\.[A-Za-z0-9_-]*)?"), "[REDACTED_TOKEN]"),
+    (re.compile(r"\bhooks\.slack\.com/(?:services|workflows)/[A-Za-z0-9/_-]+"), "[REDACTED_TOKEN]"),
     (re.compile(r"Bearer\s+[A-Za-z0-9._~+/=-]{16,}", re.IGNORECASE), "Bearer [REDACTED]"),
-    (re.compile(r"\b[A-Za-z0-9._%+-]+@(?!users\.noreply\.github\.com)[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"), "[REDACTED_EMAIL]"),
+    (re.compile(r"\b(authorization\\*[\"']?\s*[:=]\s*\\*[\"']?(?:basic|token))\s+[A-Za-z0-9+/=._-]{8,}", re.IGNORECASE), r"\1 [REDACTED]"),
+    # A name such as DB_PASSWORD or api-key with its value, also in a web address and in JSON.
+    (re.compile(r"((?:password|passwd|secret|(?:api|access|private|secret|signing)[_-]?key|(?:auth|access|ingest|refresh|api|session|bot)[_-]?token|_token|[?&](?:token|key|sig|signature)|[?&]x-(?:amz|goog)-signature)\\*[\"']?\s*[=:]\s*\\*[\"']?)(?!\[REDACTED)[A-Za-z0-9+/_.=~%-]{12,}", re.IGNORECASE), r"\1[REDACTED]"),
+    (re.compile(r"\b[A-Za-z0-9._%+-]{1,64}@(?!users\.noreply\.github\.com)[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"), "[REDACTED_EMAIL]"),
     (re.compile(r"\b(?:100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3})\b"), "[REDACTED_IP]"),
-    (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----"), "[REDACTED_KEY]"),
 ]
 
 LEAN_MODULE_RE = re.compile(r"\b(PhysProof(?:\.[A-Za-z0-9_]+)+)\b")
@@ -355,6 +377,95 @@ def detect_module(text: str) -> str:
     return ""
 
 
+LAKE_JOB_RE = re.compile(r"^[✔✓⚠ℹ✖]\s*(?:\[\d+/\d+\]\s*)?(?:\(Optional\)\s+)?(?:Built|Building|Ran|Replayed|Compiling)\s+([A-Za-z0-9_.'-]+)")
+LINE_PATH_RE = re.compile(r"^(?:(?:error|warning|info|trace):\s+)?((?:\.?[\w.+-]+[/\\])*[\w'-]+)\.lean:")
+PACKAGE_DIR_RE = re.compile(r"^(?:\./)*(?:(?:vendor|\.lake/packages)/[^/]+/)?")
+
+
+def module_of_line(text: str) -> str:
+    """The module a line of Lean or Lake is about, read from the line itself. Empty if it names none."""
+    m = LAKE_JOB_RE.match(text)
+    if m:
+        return m.group(1)
+    m = LINE_PATH_RE.match(text)
+    if m:
+        return PACKAGE_DIR_RE.sub("", m.group(1).replace("\\", "/")).replace("/", ".")
+    return detect_module(text.split("\n", 1)[0])
+
+
+# A message of Lean starts with one of these. Everything up to the next start belongs to it: the goal, the notes and the
+# rest of a list of axioms.
+MESSAGE_START_RE = re.compile(
+    r"^(?:[✔✓⚠ℹ✖]\s|(?:error|warning|info|trace):\s|\S+\.lean:\d+:\d+:\s|'[^']+' (?:depends on axioms|does not depend)|\$\s"
+    r"|Build completed|Some required targets|Downloaded|Decompress|Attempting to download|Cloning into|remote:|Receiving objects|Updating files)"
+)
+MESSAGE_WITH_MORE_RE = re.compile(
+    r"^(?:(?:error|warning|info|trace):\s|\S+\.lean:\d+:\d+:\s|Some required targets|'[^']+' depends on axioms: \[[^\]]*$)"
+)
+MAX_MESSAGE_CHARS = 60_000
+
+
+KEY_START_RE = re.compile(KEY_BEGIN)
+KEY_STOP_RE = re.compile(KEY_END)
+KEY_LINE_RE = re.compile(r"\s*(?:[A-Za-z0-9+/=]*|(?:Proc-Type|DEK-Info|Comment|Version): .*)\s*")
+
+
+class KeyLines:
+    """Removes a private key that comes as several lines. One line alone doesn't show that it is part of a key."""
+
+    def __init__(self) -> None:
+        self._inside = False
+
+    def clean(self, line: str) -> str | None:
+        """Returns the line without the key, or None if the whole line is part of one."""
+        if self._inside:
+            stop = KEY_STOP_RE.search(line)
+            if stop:
+                self._inside = False
+                return self.clean(line[stop.end():]) if line[stop.end():].strip() else None
+            if KEY_LINE_RE.fullmatch(line):
+                return None
+        starts = list(KEY_START_RE.finditer(line))
+        self._inside = bool(starts) and not KEY_STOP_RE.search(line, starts[-1].end())
+        return scrub_text(line) if self._inside else line
+
+
+class LeanMessageJoiner:
+    """Puts the lines of one Lean message together, so that it is sent as one event. Only private keys are removed."""
+
+    def __init__(self) -> None:
+        self._open: list[str] = []
+        self._size = 0
+        self._keys = KeyLines()
+
+    def add(self, line: str) -> list[str]:
+        """Takes the next line and returns the messages that are complete now."""
+        without_key = self._keys.clean(line)
+        if without_key is None:
+            return []
+        line = without_key
+        if self._open and not MESSAGE_START_RE.match(line) and self._size + len(line) < MAX_MESSAGE_CHARS:
+            self._open.append(line)
+            self._size += len(line) + 1
+            if self._open[0].startswith("'") and "]" in line:
+                return self.flush()
+            return []
+        out = self.flush()
+        if MESSAGE_WITH_MORE_RE.match(line):
+            self._open = [line]
+            self._size = len(line)
+        elif line.strip():
+            out.append(line)
+        return out
+
+    def flush(self) -> list[str]:
+        """Returns the open message, if there is one. Call it when no more lines are coming."""
+        text = "\n".join(self._open).rstrip()
+        self._open = []
+        self._size = 0
+        return [text] if text else []
+
+
 def build_room_endpoint(endpoint: str, room: str) -> str:
     safe_room = re.sub(r"[^a-zA-Z0-9_-]", "", (room or "main"))[:32] or "main"
     parsed = urllib.parse.urlsplit(endpoint)
@@ -657,13 +768,34 @@ def stream_command(
         },
     )
 
-    for line in proc.stdout:
-        sys.stdout.write(line)
-        clean = scrub_text(line.rstrip("\r\n"), extra_terms)
-        if clean:
+    # Another thread reads, so that a message is sent soon even if no further line follows it.
+    incoming: queue.Queue[str | None] = queue.Queue()
+
+    def read_lines() -> None:
+        for raw in proc.stdout:
+            incoming.put(raw)
+        incoming.put(None)
+
+    threading.Thread(target=read_lines, daemon=True).start()
+    joiner = LeanMessageJoiner()
+    done = False
+    while not done:
+        try:
+            line = incoming.get(timeout=0.5)
+        except queue.Empty:
+            messages = joiner.flush()
+        else:
+            if line is None:
+                done = True
+                messages = joiner.flush()
+            else:
+                sys.stdout.write(line)
+                messages = joiner.add(line.rstrip("\r\n"))
+        for message in messages:
+            clean = scrub_text(message, extra_terms)
             ev = {
                 "kind": "lean",
-                "module": detect_module(clean),
+                "module": module_of_line(clean),
                 "text": clean,
                 "ts": int(time.time() * 1000),
             }
@@ -673,7 +805,7 @@ def stream_command(
                 if disp:
                     buf.append(disp)
         now = time.monotonic()
-        if buf and (len(buf) >= 12 or now - last_flush >= 0.08):
+        if buf and (done or len(buf) >= 12 or now - last_flush >= 0.08):
             mod = next((e["module"] for e in reversed(buf) if e.get("module")), "")
             post_batch(endpoint, token, {"session_id": session_id, "active": True, "active_module": mod, "events": buf})
             buf.clear()

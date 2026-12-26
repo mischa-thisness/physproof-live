@@ -900,6 +900,51 @@ test('Entries of the live feed in Chrome: news that could not be loaded is not m
   assert.deepEqual(raw, [true, true], 'RAW shows the stored lines instead of the entries');
 });
 
+test('The live feed in Chrome right after an update of the site: a file that is missing for a moment is asked for again, and an answer that is still missing is not an empty list', async (t) => {
+  const chromeBin = findChromeBinary();
+  if (!chromeBin) {
+    t.skip('No local Chromium/Chrome binary available');
+    return;
+  }
+  const chrome = await launchChrome(chromeBin);
+  t.after(() => chrome.shutdown());
+  const live = { ...LIVE, '/live_stories.js': null, '/live_panel.css': null };
+  const { srv, port, requests } = await startStaticServer(live);
+  t.after(() => closeServer(srv));
+  const cdp = await openCdpPage(chrome.cdpPort, 'about:blank');
+  t.after(() => cdp.close());
+  await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: FAKE_SOCKETS });
+  await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/#live` });
+  const waitFor = async (what, ready) => {
+    for (let i = 0; i < 400 && !(await ready()); i++) await new Promise((r) => setTimeout(r, 25));
+    assert.ok(await ready(), what);
+  };
+  const asked = (file) => requests.filter((r) => r.pathname.includes(file)).length;
+  await waitFor('the script is asked for', () => asked('live_stories.js') === 1);
+  delete live['/live_stories.js'];
+  await waitFor('the script is asked for again', () => asked('live_stories.js') === 2);
+  await waitFor('the style sheet is asked for', () => asked('live_panel.css') === 1);
+  delete live['/live_panel.css'];
+  await waitFor('the entries are there', () => cdp.evalJs("Boolean(document.querySelector('#live-col-main .ls-row'))"));
+  await waitFor('the entries have their style', () => cdp.evalJs("getComputedStyle(document.querySelector('#live-col-main .ls-row')).display === 'grid'"));
+
+  const empty = await cdp.evalJs(`(async () => {
+    const { createLineStories, createStoryList } = await import('/live_stories.js');
+    const root = document.body.appendChild(document.createElement('div'));
+    let hello = false;
+    const list = createStoryList(root, { room: 'soc', assetUrl: (p) => p, isVisible: () => true, lines: createLineStories('soc'), hasLines: () => hello, onCount() {}, makeWhoNode() {}, statusOf() {}, notesOf() {}, getSnapshot() {} });
+    const text = () => root.querySelector('.ls-empty')?.textContent;
+    await list.start();
+    const seen = [text()];
+    list.newsState({ loadedInitial: true });
+    seen.push(text());
+    hello = true;
+    list.show('PHYSICS', '');
+    return [...seen, text()];
+  })()`);
+  assert.deepEqual(empty, ['Loading …', 'Loading …', 'Nothing of this kind yet.']);
+});
+
 test('stats strip in Chrome: the page starts without some figures of meta.json and shows dashes for them', async (t) => {
   const chromeBin = findChromeBinary();
   if (!chromeBin) {

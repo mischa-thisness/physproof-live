@@ -233,10 +233,10 @@ const MUTANT_EXPLAINERS = {
   Mutant11_RtlIrEarlyExitMul: 'Bug injected: wire rs1_val == 0 early-exit bypass directly into emitted pp_ct_mul_ctrl AST -> Lean rejects ir_ct_mul_ctrl_operand_independent.',
   Mutant12_RtlIrRs2ZeroSkipStall: 'Bug injected: drop mul_stall when secret rs2_val == 0 in pp_ct_mul_ctrl -> Lean refutes in mutant2_rs2_zero_leaks_timing.',
   Mutant13_RtlIrMsbBranchLatency: 'Bug injected: retire pp_ct_mul_ctrl 2 cycles early when secret rs1_val[63] == 0 -> Lean refutes in mutant3_msb_branch_leaks_timing.',
-  Mutant12_Q411TruncateToI16: 'Bug injected: truncate intermediate Q4.11 MAC accumulator to signed i16 before final shift -> Lean refutes in mutant12_q411_truncate_breaks_exactness (SOC-015).',
-  Mutant13_Q411SkipSaturation: 'Bug injected: omit signed [-32768, 32767] saturation clamp on Q4.11 tile output -> Lean refutes in mutant13_q411_drop_sat_breaks_range (SOC-015).',
+  Mutant12_Q411TruncateToI16: 'Bug injected: truncate the Q4.11 sum to signed i16 in the integer model of SOC-015 -> Lean refutes in mutant12_q411_truncate_breaks_exactness.',
+  Mutant13_Q411SkipSaturation: 'Bug injected: omit the [-32768, 32767] clamp in the integer model of SOC-015 (the tile itself does not saturate) -> Lean refutes in mutant13_q411_drop_sat_breaks_range.',
   Mutant14_Q411EarlyExitZeroWeight: 'Bug injected: short-circuit zero-weight MAC lane in 1 cycle instead of constant 4 cycles -> Lean refutes in mutant14_q411_early_exit_breaks_ct (SOC-015).',
-  Mutant15_Q411SplitKNonAssocRound: 'Bug injected: shift/round intermediate split-K=2 sub-accumulators before summing -> Lean refutes in mutant15_q411_splitk_nonassoc_drifts (SOC-015).',
+  Mutant15_Q411SplitKNonAssocRound: 'Bug injected: round the two partial sums before adding them, in the integer model of SOC-015 -> Lean refutes in mutant15_q411_splitk_nonassoc_drifts.',
 };
 
 const WEBGPU_RECT_WGSL = `

@@ -1056,7 +1056,7 @@ def cmd_local(args: argparse.Namespace, shipper: BatchShipper) -> int:
                 if mi:
                     mod_q.put(mi)
                 if mi or re.search(r"\berror\b|warning:|sorry|Build completed|\[\d+/\d+\]", ln, re.I):
-                    ev_q.put({"kind": "lean", "module": mi["module"] if mi else "", "text": ln[:300]})
+                    ev_q.put({"kind": "lean", "module": mi["module"] if mi else "", "text": streamd.scrub_text(ln)[:300]})
             rc = proc.wait()
         else:
             duration = float(args.duration or 0)
@@ -1377,7 +1377,7 @@ def cmd_colab_exec(args: argparse.Namespace, shipper: BatchShipper) -> int:
                 if mi:
                     pending_mods.append(mi)
                 if mi or re.search(r"\berror\b|Built |\[\d+/\d+\]", ln):
-                    pending_events.append({"kind": "lean", "module": mi["module"] if mi else "", "text": ln[:280]})
+                    pending_events.append({"kind": "lean", "module": mi["module"] if mi else "", "text": streamd.scrub_text(ln)[:280]})
             if time.monotonic() - last_flush >= 1.2:
                 flush()
         rc = proc.wait()

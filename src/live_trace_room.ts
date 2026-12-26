@@ -1,3 +1,5 @@
+import { moduleOfLeanLine } from './lean_line';
+import { KeyLines, scrubValue } from './scrub';
 import { DurableObject } from 'cloudflare:workers';
 import {
   BUILD_WIRE_ENVELOPE_SAMPLES,
@@ -432,6 +434,8 @@ function padSeq(n: number): string {
 
 export class LiveTraceRoom extends DurableObject<Env> {
   private archiveInFlight: Promise<LiveArchiveSyncResult> | null = null;
+  /** For each session whose last line was inside a private key. */
+  private openKeys = new Map<string, KeyLines>();
   private activeModulesCache: { at: number; modules: LiveActiveModule[] } | null = null;
   private pendingArchiveRoom: string | null = null;
   private dispatchIdxDone: boolean | null = null;
@@ -2247,6 +2251,22 @@ export class LiveTraceRoom extends DurableObject<Env> {
     return known ? known.run_id : '';
   }
 
+  /** The batch as it is stored and shown: without keys, tokens, addresses and home folders. */
+  private withoutSecrets(raw: IngestBatch): IngestBatch {
+    const session = String(raw.session_id || '');
+    const keys = this.openKeys.get(session) ?? new KeyLines();
+    const events = Array.isArray(raw.events)
+      ? raw.events.flatMap((ev) => {
+          if (ev?.kind !== 'lean' || typeof ev.text !== 'string') return [ev];
+          const text = keys.clean(ev.text);
+          return text === null ? [] : [{ ...ev, text }];
+        })
+      : raw.events;
+    if (keys.open && raw.active !== false) this.openKeys.set(session, keys);
+    else this.openKeys.delete(session);
+    return scrubValue({ ...raw, events });
+  }
+
   async ingest(batch: IngestBatch): Promise<{
     ok: boolean;
     error?: string;
@@ -2257,6 +2277,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
     build?: BuildSnapshot | null;
     build_delta?: BuildDelta | null;
   }> {
+    batch = this.withoutSecrets(batch);
     const now = Date.now();
     const prev = this.readSessionState();
 
@@ -2325,7 +2346,8 @@ export class LiveTraceRoom extends DurableObject<Env> {
       if (!ev || typeof ev.text !== 'string' || !ev.text.length) continue;
       const kind = ['thinking', 'tool', 'lean', 'status'].includes(ev.kind) ? ev.kind : 'status';
       const ts = typeof ev.ts === 'number' && ev.ts > 0 ? Math.floor(ev.ts) : now;
-      const mod = ev.module || activeModule || '';
+      // A line of Lean names its file. The module that a sender adds is often another one, or only the target of the build.
+      const mod = kind === 'lean' ? moduleOfLeanLine(ev.text) || ev.module || '' : ev.module || activeModule || '';
       const mdl = ev.model || model || '';
       // Never truncate text: split only if a single event exceeds 512 KiB SQLite comfort size
       for (let off = 0; off < ev.text.length; off += MAX_SINGLE_ROW_CHARS) {
