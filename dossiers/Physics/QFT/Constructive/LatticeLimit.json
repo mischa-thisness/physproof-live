@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.LatticeLimit",
   "fingerprints": {
-    "decl_sig_sha256": "b2de6ff4830101279fa22ce50e7d7cc02212985aa360da5ad40e233672ad4ced",
+    "decl_sig_sha256": "ca68947d2f755b7e612a13c861d78b73d106002abb546ff1c50557ee91e606e2",
     "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
