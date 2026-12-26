@@ -3,7 +3,7 @@
 
 const VERSION = new URL(import.meta.url).search;
 const assetUrl = (path) => `${path}${VERSION}`;
-const [{ assemble, REGISTERS, ORIGIN }, { createMachine, csrName, CAUSES, CSRS, MODES, PHASES }, { PROGRAMS }, { MISSING }] = await Promise.all([
+const [{ assemble, REGISTERS, ORIGIN }, { createMachine, csrName, CAUSES, CSRS, MODES, PHASES, protectedRanges }, { PROGRAMS }, { MISSING }] = await Promise.all([
   import(assetUrl('./rv64_asm.js')),
   import(assetUrl('./core64.js')),
   import(assetUrl('./core64_programs.js')),
@@ -92,10 +92,12 @@ export function activeConnections(phase, on) {
 
 const modeName = (wire) => MODES[Number(wire('priv'))];
 /** Why the circuit stops before the next instruction, or '' if it doesn't. */
-function missingMode(wire) {
-  if (wire('unsupported') !== 1n) return '';
-  if (wire('priv') !== 3n) return `the program is in ${modeName(wire)} now`;
-  return wire('pmpcfg0') ? 'the program has switched on memory protection' : 'the program has set mstatus.MPRV';
+const missingPart = (wire) => (wire('unsupported') === 1n ? `the program has switched on address translation for ${wire('priv') === 3n ? 'its data' : modeName(wire)}` : '');
+/** Why a load or store of this cycle is an exception. */
+function refusal(wire) {
+  const store = wire('is_store') === 1n;
+  if (wire('permitted') === 1n) return `There is no memory at ${hex(wire('addr'))}.`;
+  return `Memory protection does not allow ${MODES[Number(wire('acc_priv'))]} to ${store ? 'write to' : 'read'} ${hex(wire('fault_addr'))}.`;
 }
 
 /** One sentence on what the circuit does in this cycle. */
@@ -106,7 +108,9 @@ export function describeCycle({ phase, wire, disassemble, unhandled = false }) {
   switch (PHASES[phase]) {
     case 'fetch':
       if (unhandled) return 'Stopped: the program has no handler for the exception. The circuit itself would go on at address 0, where there is no memory.';
-      if (missingMode(wire)) return `Fetch: ${missingMode(wire)}, and this circuit does not have that. It stops.`;
+      if (missingPart(wire)) return `Fetch: ${missingPart(wire)}, and this circuit does not have that. It stops.`;
+      if (!on('permitted')) return `Fetch: memory protection does not allow ${modeName(wire)} to run the instruction at ${hex(wire('pc'))}. This is an exception.`;
+      if (!on('in_ram')) return `Fetch: there is no memory at ${hex(wire('pc'))}. This is an exception.`;
       return `Fetch: the memory reads the instruction at ${hex(wire('pc'))}.`;
     case 'decode': {
       const word = Number(wire('word'));
@@ -114,7 +118,7 @@ export function describeCycle({ phase, wire, disassemble, unhandled = false }) {
     }
     case 'execute': {
       const at = hex(wire('addr'));
-      if (on('trap')) return 'Execute: this is an exception. The instruction changes nothing, and the next cycle prepares the handler.';
+      if (on('trap')) return `Execute: this is an exception. ${on('mem_fault') ? `${refusal(wire)} ` : ''}The instruction changes nothing, and the next cycle prepares the handler.`;
       if (on('is_mret') || on('is_sret')) return `Execute: back from the exception. The program goes on at ${hex(wire('npc'))}.`;
       if (on('is_csr')) {
         const csr = csrName(Number(wire('csr_no')));
@@ -143,7 +147,7 @@ export function describeCycle({ phase, wire, disassemble, unhandled = false }) {
     case 'exception':
       return `Exception: cause ${wire('cause')} (${CAUSES[Number(wire('cause'))]}) goes to mcause, ${hex(wire('tval'))} to mtval and ${hex(wire('pc'))} to mepc. The handler starts at the address in mtvec, ${hex(wire('mtvec') & ~3n)}.`;
     default:
-      return `Stopped: ${missingMode(wire)}, and this circuit does not have that.`;
+      return `Stopped: ${missingPart(wire)}, and this circuit does not have that.`;
   }
 }
 
@@ -222,6 +226,7 @@ export async function mountCoreLabPanel(container) {
   let listing = [];
   let flipped = '';
   let fault = '';
+  let protectionShown = null;
 
   const card = (title) => {
     const section = el('section', 'lab-card cr-card');
@@ -335,7 +340,9 @@ export async function mountCoreLabPanel(container) {
   const controlGrid = el('div', 'cr-registers');
   controlGrid.id = 'cr-control';
   const controlCells = SHOWN_CSRS.map((name) => ({ ...registerCell(controlGrid, name), index: CSRS.indexOf(name) }));
-  registers.section.append(registerGrid, el('div', 'cr-label', 'CONTROL REGISTERS'), controlGrid);
+  const protection = el('div', 'cr-protection');
+  protection.id = 'cr-protection';
+  registers.section.append(registerGrid, el('div', 'cr-label', 'CONTROL REGISTERS'), controlGrid, el('div', 'cr-label', 'WHAT USER AND SUPERVISOR MODE MAY DO'), protection);
   const instructions = card('INSTRUCTIONS IN MEMORY');
   const table = el('table', 'cr-listing');
   const body = el('tbody');
@@ -376,12 +383,13 @@ export async function mountCoreLabPanel(container) {
   const compared = record?.compared;
   const list = el('dl', 'cr-claims');
   const claim = (term, text) => list.append(el('dt', '', term), el('dd', '', text));
-  claim('Proved', 'After a reset, for every content of the memory and of the registers and for every number of instructions, the circuit described in Lean has the program counter, registers, memory, control registers, mode and output of the RISC-V model. This includes exceptions and the handler of the program. The circuit stops only at wfi, or before the first instruction in a mode that it lacks. The proof uses only the three standard axioms of Lean (propext, Classical.choice, Quot.sound).');
+  claim('Proved', 'After a reset, for every content of the memory and of the registers and for every number of instructions, the circuit described in Lean has the program counter, registers, memory, control registers, mode and output of the RISC-V model. This includes exceptions and the handler of the program, user and supervisor mode, and memory protection for every instruction, load and store. The circuit stops only at wfi, or before the first instruction that needs address translation, which it lacks. The proof uses only the three standard axioms of Lean (propext, Classical.choice, Quot.sound).');
   claim('Same time for all numbers', 'A multiplication or division always takes 68 clock cycles, whatever the numbers are. This is part of the proof, division by zero included.');
-  claim('Slow, but small', 'Most other instructions take 3 cycles, so a multiplication takes as long as about 23 additions. The unit works on one bit per cycle, which saves space. The whole circuit needs about 7,000 logic cells (LUT4) and 1,700 one-bit registers of an ECP5 FPGA. Without control registers and exceptions it was 4,800 and 370. These sizes come from the synthesis tool Yosys.');
+  claim('Slow, but small', 'Most other instructions take 3 cycles, so a multiplication takes as long as about 23 additions. The unit works on one bit per cycle, which saves space. The whole circuit needs about 16,500 logic cells (LUT4) and 1,700 one-bit registers of an ECP5 FPGA. More than a third of the cells check the memory protection. These sizes come from the synthesis tool Yosys 0.33.');
   claim('Tested', `The way from Lean to this page: a printer writes the circuit as Verilog, Yosys and clang turn that into WebAssembly. None of the three is verified. The result ran ${count(compared?.programs)} programs, most of them random, and was compared with the Lean model after each of ${count(compared?.instructions)} instructions. Differences: ${count(compared?.differences)}.`);
   claim('Compared here', 'While your program runs, a separate RISC-V emulator written in Rust runs it too. After every instruction the page compares all registers, the control registers, the program counter and the output, and at the end the whole memory. The emulator is not the Lean model.');
-  claim('Not covered', 'Neither the circuit nor the RISC-V model has interrupts. Their counters mcycle and minstret count instructions, not clock cycles. The circuit runs only in machine mode without memory protection. After an exception without a handler this page stops, although the circuit would go on at address 0. The circuit has not run on an FPGA, and nobody has made a chip of it.');
+  claim('Operating system', '“Protected memory” and “A tiny kernel” are two test images of the project\'s own operating system, bit for bit. Lean theorems say that both end with their message, and that the kernel answers every call as its specification says. Those theorems are about another RISC-V model of the project, not about this circuit. The complete system also needs address translation.');
+  claim('Not covered', 'Neither the circuit nor the RISC-V model has interrupts. Their counters mcycle and minstret count instructions, not clock cycles. The circuit has no address translation. After an exception without a handler this page stops, although the circuit would go on at address 0. The circuit has not run on an FPGA, and nobody has made a chip of it.');
   const links = el('div', 'cr-row');
   for (const [label, path] of [['CIRCUIT IN LEAN ↗', 'PhysProofSoC/Core64.lean'], ['THEOREM ↗', 'PhysProofSoC/Core64Correct.lean'], ['VERILOG ↗', 'rtl/pp_rv64im_core.v']]) {
     const link = el('a', 'btn btn-xs', label);
@@ -546,8 +554,8 @@ export async function mountCoreLabPanel(container) {
       const at = machine.memoryDifference();
       const memory = at < 0 ? 'All registers and all 64 KB of memory agree with the emulator.' : `The memories differ at ${hex(at)}.`;
       kind = at < 0 ? 'is-good' : 'is-bad';
-      const reason = missingMode(machine.wire);
-      title = state.unhandled ? 'STOPPED AT AN EXCEPTION' : reason ? 'STOPPED: A MODE THE CIRCUIT LACKS' : 'FINISHED';
+      const reason = missingPart(machine.wire);
+      title = state.unhandled ? 'STOPPED AT AN EXCEPTION' : reason ? 'STOPPED: NO ADDRESS TRANSLATION' : 'FINISHED';
       if (state.unhandled) text = `Cause: ${CAUSES[state.cause] ?? state.cause}, value ${hex(state.value)}. The program has set no handler in mtvec. ${memory}`;
       else text = reason ? `${reason[0].toUpperCase()}${reason.slice(1)}. This circuit does not have that yet. ${memory}` : memory;
     } else if (running) [kind, title, text] = ['is-good', 'RUNNING', 'The emulator agrees after every instruction so far.'];
@@ -609,6 +617,20 @@ export async function mountCoreLabPanel(container) {
     }
   }
 
+  function drawProtection() {
+    const at = CSRS.indexOf('pmpcfg0');
+    const key = machine.csrs.slice(at, at + 9).join();
+    if (key === protectionShown) return;
+    protectionShown = key;
+    const ranges = protectedRanges(machine.csrs[at], [...machine.csrs.slice(at + 1, at + 9)]);
+    const lines = ranges.map(({ first, last, rights, locked }) => {
+      const line = el('div', 'cr-range');
+      line.append(el('span', '', last < first ? 'empty range' : `${hex(first)} to ${hex(last)}`), el('span', '', `${rights.join(', ') || 'nothing'}${locked ? ' (machine mode too)' : ''}`));
+      return line;
+    });
+    protection.replaceChildren(...(lines.length ? lines : [el('div', 'cr-note', 'No rules. Machine mode may do everything, the other modes nothing.')]));
+  }
+
   function drawListing() {
     const { pc, phase, unhandled } = machine.state;
     // wfi has moved the program counter on. After an exception without a handler it is 0.
@@ -638,6 +660,7 @@ export async function mountCoreLabPanel(container) {
     drawControls();
     drawCircuitValues();
     drawRegisters();
+    drawProtection();
     drawListing();
     drawWires();
   }

@@ -381,12 +381,182 @@ digits: .ascii "0123456789abcdef"
 `,
   },
   {
-    key: 'mode',
-    label: 'A mode it lacks',
-    source: `# mret can lead to user mode, where a program has fewer rights.
-# This circuit has only machine mode, so it stops there.
+    key: 'isolation',
+    label: 'Protected memory',
+    source: `# The protection test of the project's own operating system, word for word.
+# A program in user mode tries to read a secret, and the circuit refuses.
+    auipc t0, 2
+    csrw mepc, t0           # the user program starts at 0x80002000
+    auipc t0, 1
+    li   t1, 0xa5
+    sb   t1, -8(t0)         # the secret, at 0x80001000
+    auipc t0, 0
+    addi t0, t0, handler - . + 4
+    csrw mtvec, t0
+    lui  t0, 0x20000        # four areas of 4 KB, one behind the other
+    addi t0, t0, 0x1ff
+    csrw pmpaddr0, t0       # 0x80000000: this code
+    addi t0, t0, 0x400
+    csrw pmpaddr1, t0       # 0x80001000: the vault
+    addi t0, t0, 0x400
+    csrw pmpaddr2, t0       # 0x80002000: the user program
+    addi t0, t0, 0x400
+    csrw pmpaddr3, t0       # 0x80003000: its data
+    lui  t0, 0x4dce9
+    addi t0, t0, -0x3f4
+    slli t0, t0, 1          # 0x9b9d1818, a byte for each area:
+    csrw pmpcfg0, t0        # nothing, nothing, read and run, read and write
+    csrc mstatus, t0        # clears MPP too: mret goes to user mode
+    li   t0, 0              # the user program must not see these values
+    li   t1, 0
+    mret
+
+handler:
+    csrr t0, mcause
+    addi t0, t0, -5         # 5: load that is not allowed
+    bnez t0, stop
+    lui  a0, 0x10000        # UART
+    li   a1, 'P'
+    sb   a1, 0(a0)
+    li   t0, 'M'
+    sb   t0, 0(a0)
+    sb   a1, 0(a0)
+    li   a1, '_'
+    sb   a1, 0(a0)
+    li   a1, 'O'
+    sb   a1, 0(a0)
+    li   a1, 'K'
+    sb   a1, 0(a0)
+    li   a1, '\\n'
+    sb   a1, 0(a0)
+stop:
+    wfi
+    j    stop
+
+.balign 0x2000              # the user program
+    auipc a0, 0xfffff       # 0x80001000
+    lb   a1, 0(a0)          # refused: goes to the handler
+    j    . - 4
+`,
+  },
+  {
+    key: 'microkernel',
+    label: 'A tiny kernel',
+    source: `# The microkernel of the project's own operating system, word for word.
+# A user program may ask it for two things: print a byte, and encrypt one
+# byte with a secret key that works only once.
+    auipc t0, 2
+    csrw mepc, t0           # the user program starts at 0x80002000
+    auipc t0, 1
+    li   t1, 0xa5
+    sb   t1, -8(t0)         # 0x80001000: a secret that nobody may read
+    li   t1, 0x5a
+    sb   t1, 0(t0)          # 0x80001008: the key
+    li   t1, 3
+    sb   t1, 8(t0)          # 0x80001010: rights, 1 = print, 2 = encrypt
+    auipc t0, 0
+    addi t0, t0, handler - . + 4
+    csrw mtvec, t0
+    lui  t0, 0x20000        # four areas of 4 KB, one behind the other
+    addi t0, t0, 0x1ff
+    csrw pmpaddr0, t0       # 0x80000000: this code
+    addi t0, t0, 0x400
+    csrw pmpaddr1, t0       # 0x80001000: the vault
+    addi t0, t0, 0x400
+    csrw pmpaddr2, t0       # 0x80002000: the user program
+    addi t0, t0, 0x400
+    csrw pmpaddr3, t0       # 0x80003000: its data
+    lui  t0, 0x4dce9
+    addi t0, t0, -0x3f4
+    slli t0, t0, 1          # 0x9b9d1818, a byte for each area:
+    csrw pmpcfg0, t0        # nothing, nothing, read and run, read and write
+    csrc mstatus, t0        # clears MPP too: mret goes to user mode
+    li   t0, 0              # the user program must not see these values
+    li   t1, 0
+    mret
+
+handler:
+    csrr t0, mcause
+    addi t0, t0, -8         # 8: call from user mode
+    bnez t0, not_a_call
+    csrr t0, mepc
+    addi t0, t0, 4
+    csrw mepc, t0           # go on behind the ecall
+    auipc t0, 1             # the vault, a bit behind its start
+    addi t1, a7, -1         # a7 = 1: print the byte in a0
+    bnez t1, encrypt
+    lbu  t0, -0x7c(t0)
+    andi t0, t0, 1
+    beqz t0, refuse
+    lui  t0, 0x10000        # UART
+    sb   a0, 0(t0)
+    li   a0, 0
+back:
+    li   t0, 0
+    mret
+encrypt:
+    addi t1, t1, -1         # a7 = 2: encrypt the byte in a0
+    bnez t1, refuse
+    lbu  t1, -0x7c(t0)
+    andi t1, t1, 2
+    beqz t1, refuse
+    lbu  t1, -0x7c(t0)
+    andi t1, t1, -3
+    sb   t1, -0x7c(t0)      # takes the right away
+    lbu  t1, -0x84(t0)      # reads the key
+    sb   zero, -0x84(t0)    # and deletes it
+    andi a0, a0, 0xff
+    xor  a0, a0, t1
+clean:
+    li   t1, 0
+    j    back
+refuse:
+    li   a0, -1
+    j    clean
+not_a_call:
+    addi t0, t0, 3          # 5: load that is not allowed
+    bnez t0, stop
+    lui  a0, 0x10000
+    li   a1, '_'
+    sb   a1, 0(a0)
+    li   a1, 'O'
+    sb   a1, 0(a0)
+    li   a1, 'K'
+    sb   a1, 0(a0)
+    li   a1, '\\n'
+    sb   a1, 0(a0)
+stop:
+    wfi
+    j    stop
+
+.balign 0x2000              # the user program
+    li   a7, 2
+    li   a0, 9
+    ecall                   # encrypts 9: the answer is 'S'
+    li   a7, 1
+    ecall                   # prints it
+    li   a0, 'Y'
+    ecall
+    li   a0, 'S'
+    ecall
+    auipc a0, 0xfffff
+    lb   a1, -0x24(a0)      # reads the secret: refused
+    j    . - 4
+`,
+  },
+  {
+    key: 'translation',
+    label: 'What it lacks',
+    source: `# satp switches on address translation for user mode.
+# This circuit does not have that yet, so it stops there.
     la   t0, program
     csrw mepc, t0
+    li   t0, 0x1f
+    csrw pmpcfg0, t0        # allow everything
+    li   t0, -1
+    csrw pmpaddr0, t0       # everywhere
+    li   t0, 0x8000000000080001
+    csrw satp, t0           # page table at 0x80001000
     li   t0, 0x1800
     csrc mstatus, t0        # MPP = 0: mret goes to user mode
     mret

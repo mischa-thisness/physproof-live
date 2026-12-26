@@ -19,15 +19,33 @@ export const csrName = (number) => CSR_NAMES.get(number) ?? `0x${number.toString
 
 export const CAUSES = Object.freeze({
   0: 'jump to an address that is not a multiple of 4',
-  1: 'no memory at the address of the instruction',
+  1: 'the instruction cannot be read: no memory there, or not allowed',
   2: 'not a RISC-V instruction',
   3: 'breakpoint (ebreak)',
-  5: 'load from an address without memory',
-  7: 'store to an address without memory',
+  5: 'load from an address without memory, or not allowed',
+  7: 'store to an address without memory, or not allowed',
   8: 'call to the system (ecall) from user mode',
   9: 'call to the system (ecall) from supervisor mode',
-  11: 'call to the system (ecall)',
+  11: 'call to the system (ecall) from machine mode',
 });
+
+/** The address ranges that memory protection knows, from `pmpcfg0` and the eight `pmpaddr` registers. `last` is included. */
+export function protectedRanges(config, addresses) {
+  return addresses.flatMap((address, i) => {
+    const bits = Number((config >> BigInt(8 * i)) & 255n);
+    const kind = (bits >> 3) & 3;
+    if (!kind) return [];
+    let first = address << 2n;
+    let last = first + 3n; // kind 2: four bytes
+    if (kind === 1) [first, last] = [i ? addresses[i - 1] << 2n : 0n, first - 1n];
+    if (kind === 3) {
+      const inside = ((address ^ (address + 1n)) << 2n) | 3n; // the ones at the end of the address give the size
+      [first, last] = [first & ~inside, first | inside];
+    }
+    const rights = ['read', 'write', 'run'].filter((_, bit) => (bits >> bit) & 1);
+    return [{ entry: i, first, last, rights, locked: bits > 127 }];
+  });
+}
 
 // Offsets in the snapshot of riscv.wasm (CpuSnapshot in crates/physproof-riscv/src/lib.rs).
 const SNAPSHOT = { bytes: 440, pc: 256, halted: 384, trapped: 388, uartLength: 392 };

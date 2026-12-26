@@ -211,7 +211,7 @@ test('core64.wasm is the file that was compared with the Lean model', () => {
 test('#lab/core: every example runs as it says, and circuit and emulator agree', () => {
   const results = Object.fromEntries(PROGRAMS.map(({ key, source }) => [key, run(source)]));
   for (const [key, { difference, memory }] of Object.entries(results)) assert.deepEqual([key, difference, memory], [key, null, -1]);
-  const { hello, sierpinski, mandelbrot, fibonacci, edges, mode } = results;
+  const { hello, sierpinski, mandelbrot, fibonacci, edges, translation } = results;
   for (const result of [hello, sierpinski, mandelbrot, fibonacci]) assert.equal(result.phase, HALTED);
   assert.equal(hello.output, 'Hello from a circuit with a proof.\n');
 
@@ -236,7 +236,7 @@ test('#lab/core: every example runs as it says, and circuit and emulator agree',
   run(PROGRAMS.find(({ key }) => key === 'edges').source);
   assert.deepEqual([value('t1'), value('t2'), value('t3'), value('t4')], [0x1122334455667788n, 0x33445566n, 0x1122n, 0x11n]);
 
-  assert.deepEqual([mode.phase, mode.pc, mode.instructions], [UNSUPPORTED, ORIGIN + 28, 7]);
+  assert.deepEqual([translation.phase, translation.pc, translation.instructions], [UNSUPPORTED, ORIGIN + 68, 17]);
 });
 
 test('#lab/core: the circuit and riscv.wasm agree on random programs, also on words that are no instruction', () => {
@@ -280,7 +280,11 @@ test('#lab/core: the circuit and riscv.wasm agree on random programs, also on wo
     const constants = Array.from({ length: 29 }, (_, i) => `li x${i + 1}, ${(BigInt(random(1 << 24)) << 40n | BigInt(random(1 << 24)) << 16n | BigInt(random(65536))) >> BigInt(random(64))}`);
     // Two of three programs have a handler, which goes on behind the instruction. It ends the program after a wild jump.
     const handler = n % 3 ? 'la x1, handler\ncsrw mtvec, x1\n' : '';
-    const result = run(`${handler}${constants.join('\n')}\nla x31, data\nli x30, 0x10000000\n${body.join('\n')}\nskip4: wfi\nhandler: csrw sscratch, x1\ncsrr x1, mcause\naddi x1, x1, -1\nbeqz x1, skip4\ncsrr x1, mepc\naddi x1, x1, 4\ncsrw mepc, x1\ncsrr x1, sscratch\nmret\n.align 3\n.zero 32\ndata: .dword 0x8182838485868788, -1, 1, 0x7fffffffffffffff\n.zero 32`, 2000);
+    // Some open the memory to all modes, so that the program goes on after a mret, and some switch on address translation.
+    const open = n % 2 ? 'li x1, 31\ncsrw pmpcfg0, x1\nli x1, -1\ncsrw pmpaddr0, x1\n' : '';
+    const translate = n % 5 ? '' : 'li x1, 0x8000000000000000\ncsrw satp, x1\n';
+    const lower = n % 4 === 1 ? 'la x1, below\ncsrw mepc, x1\nli x1, 0x1800\ncsrc mstatus, x1\nmret\nbelow:\n' : '';
+    const result = run(`${handler}${open}${translate}${lower}${constants.join('\n')}\nla x31, data\nli x30, 0x10000000\n${body.join('\n')}\nskip4: wfi\nhandler: csrw sscratch, x1\ncsrr x1, mcause\naddi x1, x1, -1\nbeqz x1, skip4\ncsrr x1, mepc\naddi x1, x1, 4\ncsrw mepc, x1\ncsrr x1, sscratch\nmret\n.align 3\n.zero 32\ndata: .dword 0x8182838485868788, -1, 1, 0x7fffffffffffffff\n.zero 32`, 2000);
     assert.equal(result.difference, null, `program ${n}: ${JSON.stringify(result.difference)}\n${body.join('\n')}`);
     assert.equal(result.memory, -1, `program ${n}`);
     instructions += result.instructions;
