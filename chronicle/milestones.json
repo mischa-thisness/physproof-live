@@ -2603,7 +2603,7 @@
       "short_label": "PP-0260 · <2.5k-SLOC PCC Gate",
       "date_utc": "2026-12-23T10:30:00Z",
       "title": "PP-0260: Deterministic Neural Compute, <2,500-SLOC PCC Gate, Q4.11 MAC Silicon & Verified ROM #9",
-      "summary": "Delivered Vertical Full-Stack Proof Thread PP-0260 across all four repositories: split the compiled #![no_std] #![forbid(unsafe_code)] Stage-0 PCC verifier core in physproof-system/metal/tcb/ below 2,500 SLOC (2,433/<2,500 SLOC) with constant-time PCA1 Wegman-Carter F_{2^61-1} MAC + optional Ed25519 authentication; proved three pure-CIC_0 (0 axioms, 0 Quot, 0 sorry) Layer 1-4 modules (Q411MacTile SOC-015 with 0-ULP split-K associativity and 4 CONTROL-verified mutants, PccWireGate0 + Verified ROM #9 printing PCC_REJ_GATE_OK under locked PMP, and Q411PcbmCompiler0 translation validation); proved pure-CIC_0 SimplexEnvelope0 (Q20 Picard-Taylor inter-sample tubes & two-regime target-ball safety with non-vacuous 6D quadrotor witnesses) in PhysProof; added zero-dep dual-controller emitter + 8 guard mutants (238/238 killed) + 2 MM0 co-anchors in physproof-forge; and shipped strictly lazy (+0 B cold boot, wasm_cores=14) live Wasm demos in #engine, #control, #os, #soc, and #journal with 131/131 3-kernel quorum (nanoda_lib + con-ron + con-leche) and 100/100 active chaos red-team trajectories blocked.",
+      "summary": "Delivered Vertical Full-Stack Proof Thread PP-0260 across all four repositories: split the compiled #![no_std] #![forbid(unsafe_code)] Stage-0 PCC verifier core in physproof-system/metal/tcb/ below 2,500 SLOC (2,433/<2,500 SLOC) with constant-time PCA1 Wegman-Carter F_{2^61-1} MAC + optional Ed25519 authentication; proved three pure-CIC_0 (0 axioms, 0 Quot, 0 sorry) Layer 1-4 modules (Q411MacTile SOC-015 with 0-ULP split-K associativity and 4 CONTROL-verified mutants, PccWireGate0 + Verified ROM #9 printing PCC_REJ_GATE_OK under locked PMP, and Q411PcbmCompiler0 translation validation); proved pure-CIC_0 SimplexEnvelope0 (Q20 Picard-Taylor inter-sample tubes & two-regime target-ball safety with non-vacuous 6D quadrotor witnesses) in PhysProof; added zero-dep dual-controller emitter + 8 guard mutants (238/238 killed) + 2 MM0 co-anchors in physproof-forge; and shipped strictly lazy (+0 B cold boot, wasm_cores=14) live Wasm demos in #engine, #control, #os, #soc, and #journal with 131/131 3-kernel quorum (nanoda_lib + con-ron + con-leche) and 100/100 active chaos red-team trajectories blocked. Correction of 2026-12-26: the Q411MacTile theorems are about integers, not about the circuit. The first Verilog of the tile was wrong for negative factors, and no test had multiplied with it. It is corrected in physproof-system, with a Lean proof about the printed multiplier and accumulator. The browser version is separate code and was always right.",
       "commits": {
         "physproof": "c19011b7",
         "physproof_system": "f467692",
@@ -8926,7 +8926,7 @@
         {
           "layer": "L2",
           "label": "Q411MacTile (SOC-015 · pp_q411_mac_tile)",
-          "detail": "0-ULP split-K=1..8 associativity · 38 ECP5 cells (1 MULT18X18D) · 15/15 RTL + 6/6 CMOS mutants killed",
+          "detail": "The printed multiplier and accumulator add up to 4,096 signed products exactly, in any grouping (0-ULP split-K=1..8) · no saturation in the circuit · 1 MULT18X18D · 15/15 RTL + 6/6 CMOS mutants killed",
           "jump_kind": "soc",
           "jump_target": "pp_q411_mac_tile"
         },
