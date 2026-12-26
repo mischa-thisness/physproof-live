@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.QFT.Reconstruction.SpinMatrices",
+  "fingerprints": {
+    "decl_sig_sha256": "",
+    "axiom_closure_sha256": "",
+    "empirical_links_sha256": ""
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Turns the way Euclidean tensor fields rotate into the way Minkowski fields transform.",
+    "formal_envelope": "Any finite tensor type: a continuous real representation of O(4) with signs under time reflection, four dimensions.",
+    "proof_engine": "Averages over O(4) to show that the matrix entries are polynomials, then continues them to complex Lorentz matrices by density of the real rotations."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard axioms only. The complex representation is fixed by three conditions; `IsLorentzForm.unique` in `Theorem` proves that. Tensor types only, no spinors."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSchrader1975",
+      "StreaterWightman1964"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSchrader1973",
+        "ref": "Commun. Math. Phys. 31 (1973)",
+        "role": "Axioms for Euclidean correlations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSchrader1975",
+        "ref": "Commun. Math. Phys. 42 (1975)",
+        "role": "Reconstruction with linear growth"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The paper treats covariance by reference to general theory; here the polynomial form is proved for every continuous representation.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not in Mathlib.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Nothing found in a web search on 26 December 2026.",
+      "isabelle_afp": "Nothing found in a web search on 26 December 2026.",
+      "other_lean": "xiyin137/OSreconstruction: one scalar field, up to the Wightman functions. P3r0o0/AxiomaticConstructiveQuantumFieldTheory: several fields with spin, fermions included, from pointwise bounds. Neither was checked here beyond reading."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-dimensional tensor representations of O(4).",
+      "where_idealization_breaks": [
+        "Half-integer spin needs the double cover of the rotations and is not covered."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A field with components mixes them when space is rotated. The same mixing, continued to imaginary angles, tells how the components change under a boost.",
+    "paper_vs_kernel_trap": "The representation is of all of O(4), reflections included. A theory that is not symmetric under reflections does not fit.",
+    "key_equation_ascii": "D(A)_ij = w_i^-1 rho(W^-1 L(A)^-1 W)_ij w_j",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "spectral-gap"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Continuity of the representation",
+      "formal_binder": "(T : TensorType ι)",
+      "what_breaks_if_dropped": "A discontinuous representation need not have polynomial entries, so it has no continuation.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Spin.lorentzRep_rotation",
+    "informal_claim": "The continued representation agrees with the Euclidean one on the Wick rotated rotations.",
+    "key_tactic_idioms": [
+      "Matrix.det_mul",
+      "MvPolynomial.induction_on",
+      "MeasureTheory.Measure.haar"
+    ],
+    "anti_goodhart_lesson": "Say how a matrix is tied to the data, not only that some matrix exists.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Treat spinor fields through the double cover of SO(4)."
+}

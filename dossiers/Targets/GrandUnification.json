@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Packages Spin(10) anomaly cancellation, the Georgi-Glashow embedding, a finite-dimensional form of Casini's entropy bound, and a bootstrap theorem (PP-0014) whose Yang-Mills mass gap is assumed, not proved.",
     "formal_envelope": "Establishes suEquiv, suHomeomorph, and concrete SU(5), Pati-Salam, and Spin(10) embeddings.",
-    "proof_engine": "Combines pure-kernel anomaly, embedding, and finite-dimensional relative-entropy proofs; the mass gap rests on the Yang-Mills and reconstruction axioms."
+    "proof_engine": "Combines pure-kernel anomaly, embedding, and finite-dimensional relative-entropy proofs; the mass gap rests on the Yang-Mills axiom."
   },
   "epistemic_audit": {
     "headline_scope_grade": "toy_model",
@@ -83,7 +83,7 @@
   },
   "pedagogy": {
     "physical_picture": "The Standard Model gauge group, after dividing by Z_6, embeds into SU(5) and Spin(10), suHomeomorph links SU(n) realizations, and an entropy bound relative to finite-dimensional thermal states replaces the Bekenstein placeholder.",
-    "paper_vs_kernel_trap": "The fourth clause of grand_unified_bootstrap_unconditional only asks for some numbers with S <= A/(4G), which S = A = 0 already satisfies. Its mass-gap clause rests on the Yang-Mills and reconstruction axioms. The first assumes an open problem.",
+    "paper_vs_kernel_trap": "The fourth clause of grand_unified_bootstrap_unconditional only asks for some numbers with S <= A/(4G), which S = A = 0 already satisfies. Its mass-gap clause rests on the Yang-Mills axiom, which assumes an open problem.",
     "key_equation_ascii": "SM/Z_6 -> SU(5) -> Spin(10); 0 < 2 pi R",
     "glossary_anchors": [
       "headline-scope-ledger"
@@ -111,7 +111,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.grand_unified_proof_su5_unconditional",
-    "informal_claim": "SM/Z_6 embeds in SU(5), anomalies cancel, and two axioms give the gap.",
+    "informal_claim": "SM/Z_6 embeds in SU(5), anomalies cancel, and an axiom gives the gap.",
     "key_tactic_idioms": [
       "refine"
     ],

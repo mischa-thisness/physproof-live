@@ -307,6 +307,8 @@ export function buildSourcePathCandidates(spec: SourceRepoSpec, rawPath: string)
       }
     }
     if (rawPath.startsWith('EllipticPdes/')) push(`vendor/elliptic-pde/${rawPath}`);
+    if (rawPath.startsWith('OSReconstruction/')) push(`vendor/os-reconstruction/${rawPath}`);
+    if (/^(?:GaussianField|GeneralResults|HeatKernel|Lattice|Nuclear|SchwartzNuclear|SmoothCircle)\//.test(rawPath)) push(`vendor/gaussian-field/${rawPath}`);
     push(rawPath);
     if (rawPath.startsWith('QuantumInfo/')) {
       push(`PhysProof/${rawPath}`);

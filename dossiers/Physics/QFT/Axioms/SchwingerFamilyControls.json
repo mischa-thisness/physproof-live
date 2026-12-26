@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.OSSchwartz.not_connectedFourPointAt_of_shifted_gaussian"
     ],
-    "audit_notes": "Standard axioms only. No example here meets every hypothesis of the reconstruction axiom; the free scalar field does (FreeSchwingerOSAxioms)."
+    "audit_notes": "Standard axioms only. No example here meets every hypothesis of the reconstruction theorem; the free scalar field does (FreeSchwingerOSAxioms), and so do pseudoscalar copies of it (Reconstruction/PseudoscalarExample)."
   },
   "literature": {
     "bib_keys": [
@@ -115,5 +115,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Show that a family with more than one field, such as several free fields, satisfies the family axioms. One free scalar field does (FreeSchwingerOSAxioms)."
+  "open_next_step": "Show that several independent free fields, or the gradient of the free field, satisfy the family axioms. Copies of one free field do (Reconstruction/PseudoscalarExample)."
 }

@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.QFT.Reconstruction.Locality",
+  "fingerprints": {
+    "decl_sig_sha256": "",
+    "axiom_closure_sha256": "",
+    "empirical_links_sha256": ""
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Fields at points that light cannot connect commute, because Euclidean correlations do not depend on the order of the points.",
+    "formal_envelope": "Boundary values of the continued functions of a bosonic tensor family.",
+    "proof_engine": "Continues along a path through common Euclidean points and compares the two orders there."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "The proof uses standard axioms only. Fermions are not covered."
+  },
+  "literature": {
+    "bib_keys": [
+      "Jost1957",
+      "OsterwalderSchrader1975",
+      "StreaterWightman1964"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "StreaterWightman1964",
+        "ref": "Benjamin (1964)",
+        "role": "Axioms for quantum fields"
+      },
+      "direct_formalized_source": {
+        "bib_key": "StreaterWightman1964",
+        "ref": "Benjamin (1964)",
+        "role": "Reconstruction from vacuum expectation values"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Uses the common Euclidean points directly for neighbouring fields and does not build the full permuted extended tube.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not in Mathlib.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Nothing found in a web search on 26 December 2026.",
+      "isabelle_afp": "Nothing found in a web search on 26 December 2026.",
+      "other_lean": "xiyin137/OSreconstruction: one scalar field, up to the Wightman functions. P3r0o0/AxiomaticConstructiveQuantumFieldTheory: several fields with spin, fermions included, from pointwise bounds. Neither was checked here beyond reading."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Bosonic tensor fields.",
+      "where_idealization_breaks": [
+        "Fermions need a sign and the double cover; they are not covered."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Swapping two Euclidean points changes nothing. Continued to real times this says that two measurements out of reach of each other do not interfere.",
+    "paper_vs_kernel_trap": "Locality is derived here, not put in. The permutation symmetry of the Euclidean functions is the input.",
+    "key_equation_ascii": "[phi(x), phi(y)] = 0 for (x - y)^2 < 0",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "spectral-gap"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Permutation symmetry",
+      "formal_binder": "(hA : FamilyOSAxioms T S)",
+      "what_breaks_if_dropped": "The two orders of the fields need not agree at Euclidean points, so the commutator need not vanish.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Bridge.TubeFamily.W_locality",
+    "informal_claim": "The boundary values of a tensor family do not change when neighbouring spacelike separated fields are swapped.",
+    "key_tactic_idioms": [
+      "AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq",
+      "SchwartzMap"
+    ],
+    "anti_goodhart_lesson": "Name the Euclidean symmetry behind each Minkowski property.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Cover fermionic fields with a sign rule."
+}

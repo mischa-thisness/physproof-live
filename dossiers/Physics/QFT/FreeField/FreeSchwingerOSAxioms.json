@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Shows that the free massive scalar field meets every hypothesis of the library's Osterwalder-Schrader reconstruction axiom.",
+    "plain_thesis": "Shows that the free massive scalar field meets every hypothesis of the library's Osterwalder-Schrader reconstruction theorem.",
     "formal_envelope": "Every mass m > 0 in four dimensions: the axioms with linear growth (1975 form), exponential clustering with error at most C exp(-m t), and a connected two-point function that is not zero.",
     "proof_engine": "Collects the growth, symmetry, clustering and positivity theorems, and uses a bump at time one for the two-point function."
   },
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.FreeSchwinger.hierarchy_hasConnectedTwoPoint"
     ],
-    "audit_notes": "Headline PP-0342. Standard axioms only; the reconstruction axiom is not used. A second theorem states the same for the field as a family with one member, the form that axiom asks for. Three blind audits passed for the first. Real test functions. Sharpness of the rate m and a link to the library's Fock-space field are not proved."
+    "audit_notes": "Headline PP-0342. Standard axioms only; the reconstruction theorem is not used. A second theorem states the same for the field as a family with one member. Three blind audits passed for the first. Real test functions. Sharpness of the rate m and a link to the library's Fock-space field are not proved."
   },
   "literature": {
     "bib_keys": [
@@ -77,8 +77,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "An axiom about quantum fields would be empty if no field met its conditions. The simplest field does.",
-    "paper_vs_kernel_trap": "This shows that the hypotheses can be met. It does not prove the axiom or its conclusion.",
+    "physical_picture": "A theorem about quantum fields would be empty if no field met its conditions. The simplest field does.",
+    "paper_vs_kernel_trap": "This shows that the hypotheses can be met. The conclusion for the free field is `Bridge.freeField_hasReconstructedTheory` in `Reconstruction/Theorem`.",
     "key_equation_ascii": "OSAxioms S and clustering at rate m and S_2(theta f x f) != S_1(f)^2",
     "glossary_anchors": [
       "aqft-wightman",
@@ -89,7 +89,7 @@
     {
       "hypothesis_label": "Positive mass",
       "formal_binder": "(hm : 0 < m)",
-      "what_breaks_if_dropped": "There is no exponential clustering, so one hypothesis of the axiom fails.",
+      "what_breaks_if_dropped": "There is no exponential clustering, so one hypothesis of the theorem fails.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -113,7 +113,7 @@
       "IsOpen.measure_pos",
       "ContDiffBump"
     ],
-    "anti_goodhart_lesson": "Before using an axiom, exhibit an example that meets its hypotheses.",
+    "anti_goodhart_lesson": "Before using a theorem with many hypotheses, exhibit an example that meets them.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

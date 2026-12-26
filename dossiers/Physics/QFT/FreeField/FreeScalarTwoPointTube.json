@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Shows for the free scalar field that its smeared two-point function has some of the analytic properties that the reconstruction axiom promises.",
+    "plain_thesis": "Shows for the free scalar field that its smeared two-point function has some of the analytic properties that the reconstruction theorem promises.",
     "formal_envelope": "Mass m > 0. The function is holomorphic on the ordered tube, has the Wightman functions as boundary values and decays in imaginary time.",
     "proof_engine": "Restates known facts about the future tube in the coordinates of the Schwinger tie."
   },
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Turning real time into imaginary time turns oscillation into decay. Here this is exact, because the free field creates one particle of mass m.",
-    "paper_vs_kernel_trap": "`twoPoint_control` tests the direction of the tube. It does not show that the free field meets the hypotheses of the reconstruction axiom; FreeSchwingerOSAxioms contains the proof.",
+    "paper_vs_kernel_trap": "`twoPoint_control` tests the direction of the tube. It does not show that the free field meets the hypotheses of the reconstruction theorem; FreeSchwingerOSAxioms contains the proof.",
     "key_equation_ascii": "F(z) = <phi(f) Omega, U(z1 - z0) phi(g) Omega>",
     "glossary_anchors": [
       "aqft-wightman"

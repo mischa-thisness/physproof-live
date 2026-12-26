@@ -1100,7 +1100,7 @@ _G22_BOILER_RE = re.compile(
 _G22_TRAILING_ELLIP_RE = re.compile(r"(?:\.\.\.|…)\s*$")
 _G22_EQ_SKIP_PROSE_SUFFIXES = ("key_equation_ascii", "observable_inequality", "upstream_code.repo", "citation_key")
 _G23_OAI_IMPORT_RE = re.compile(r"^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?OAI\.", re.M)
-_G23_VENDOR_ALIAS_RE = re.compile(r":=\s*@?(?:OAI|EllipticPdes)\.")
+_G23_VENDOR_ALIAS_RE = re.compile(r":=\s*@?(?:OAI|EllipticPdes|OSReconstruction)\.")
 
 _G24_SENT_END_RE = re.compile(r"""[.!?](?:["')\]`]*)$""")
 _G24_DANGLING_LAST_WORDS = frozenset({

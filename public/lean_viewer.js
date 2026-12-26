@@ -687,6 +687,12 @@ function oaiVendorPrefix(pathOrMod) {
     : 'vendor/openai-math/';
 }
 
+const RECONSTRUCTION_ROOT_RE = /^(?:OSReconstruction|GaussianField|GeneralResults|HeatKernel|Lattice|Nuclear|SchwartzNuclear|SmoothCircle)[./]/;
+
+function reconstructionVendorPrefix(pathOrMod) {
+  return pathOrMod.startsWith('OSReconstruction') ? 'vendor/os-reconstruction/' : 'vendor/gaussian-field/';
+}
+
 export function repoAndRelPathForModule(modPath, opts = {}, corpusRows = null) {
   const urlParsed = parseGitHubSourceUrl(opts.url || modPath);
   if (urlParsed) {
@@ -816,6 +822,7 @@ export function repoAndRelPathForModule(modPath, opts = {}, corpusRows = null) {
     if (/^Lake\//i.test(cleanRel)) return mk('lean4', `src/lake/${cleanRel}`);
     if (/^OAI\//i.test(cleanRel)) return mk('physproof', `${oaiVendorPrefix(cleanRel)}${cleanRel}`);
     if (/^EllipticPdes\//i.test(cleanRel)) return mk('physproof', `vendor/elliptic-pde/${cleanRel}`);
+    if (RECONSTRUCTION_ROOT_RE.test(cleanRel)) return mk('physproof', `${reconstructionVendorPrefix(cleanRel)}${cleanRel}`);
     const repo = opts.repo || 'physproof';
     return mk(repo, cleanRel);
   }
@@ -856,6 +863,7 @@ export function repoAndRelPathForModule(modPath, opts = {}, corpusRows = null) {
 
   if (p.startsWith('OAI.')) return mk('physproof', `${oaiVendorPrefix(p)}${slashPath}`);
   if (p.startsWith('EllipticPdes.')) return mk('physproof', `vendor/elliptic-pde/${slashPath}`);
+  if (RECONSTRUCTION_ROOT_RE.test(p)) return mk('physproof', `${reconstructionVendorPrefix(p)}${slashPath}`);
   if (p.startsWith('QuantumInfo.')) return mk('physproof', `PhysProof/${slashPath}`);
   if (opts.repo) return mk(opts.repo, slashPath);
   return mk('physproof', slashPath);
@@ -870,7 +878,7 @@ export function normalizeLeanModuleName(modPath, relPath = '', title = '') {
   }
   const clean = String(relPath || modPath || '')
     .replace(/^\/+/, '')
-    .replace(/^vendor\/(?:lean-quantuminfo|openai-math|openai-pi-exponent|elliptic-pde)\//i, '')
+    .replace(/^vendor\/(?:lean-quantuminfo|openai-math|openai-pi-exponent|elliptic-pde|os-reconstruction|gaussian-field)\//i, '')
     .replace(/^(?:os-aeneas|os|isa|silicon|integration|src\/lake|src)\//i, '')
     .replace(/\.lean$/i, '');
   return clean ? clean.replace(/\//g, '.') : String(modPath || relPath || '');

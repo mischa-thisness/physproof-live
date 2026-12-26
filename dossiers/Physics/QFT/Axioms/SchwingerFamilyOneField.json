@@ -86,7 +86,7 @@
     {
       "hypothesis_label": "Connected two-point function",
       "formal_binder": "(hconnected : OSSchwartz.HasConnectedTwoPoint S)",
-      "what_breaks_if_dropped": "The reconstruction axiom would be false: the hierarchy that is zero in every positive degree meets its other hypotheses.",
+      "what_breaks_if_dropped": "The reconstruction theorem would be false: the hierarchy that is zero in every positive degree meets its other hypotheses.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.SchwingerHierarchyControls.zeroHierarchy_not_hasConnectedTwoPoint",
       "witness_module": "PhysProof.Physics.QFT.Axioms.SchwingerHierarchyControls"
@@ -109,7 +109,7 @@
       "obtain",
       "Fintype.sum_eq_single"
     ],
-    "anti_goodhart_lesson": "When an axiom is widened, prove the old statement from the new one.",
+    "anti_goodhart_lesson": "When a statement is widened, prove the old one from the new one.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

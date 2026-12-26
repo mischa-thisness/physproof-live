@@ -202,6 +202,16 @@ DEFAULT_STATIC_METADATA: dict[str, Any] = {
             "note": "Adapted Coulomb form, plane coloring, complexity, quantum, and measure modules plus vendored vendor/openai-pi-exponent/ (869 files) and vendor/openai-math/ (8,185 module-sealed files across all 41 unification cones, commit d8a83e95; Apache-2.0, see NOTICE.md).",
         },
         {
+            "id": "https://github.com/xiyin137/OSreconstruction",
+            "relationship": "adapts",
+            "note": "Vendored adapted slice for one scalar field (682 files, commit cf0904e3) in vendor/os-reconstruction/, used by PhysProof/Physics/QFT/Reconstruction/ (Apache-2.0, see NOTICE.md).",
+        },
+        {
+            "id": "https://github.com/mrdouglasny/gaussian-field",
+            "relationship": "adapts",
+            "note": "Vendored adapted slice (35 files, commit e28a3812) in vendor/gaussian-field/, used by vendor/os-reconstruction/ (Apache-2.0, see NOTICE.md).",
+        },
+        {
             "id": "https://github.com/mrdouglasny/bochner",
             "relationship": "adapts",
             "note": "Adapted Minlos projection/support/concentration measure modules (Apache-2.0, see NOTICE.md).",
@@ -281,7 +291,9 @@ DEFAULT_STATIC_METADATA: dict[str, Any] = {
     "acknowledgements": (
         "Builds on Mathlib4, TauCeti, physproof-system (MIT), vendored zero-MIT EllipticPDE A1c "
         "(41 files, Apache-2.0), vendored openai/math OAI.NumberTheory.PiExponent (869 files, Apache-2.0), "
-        "and vendored openai/math OAIMath unification cones (8,185 files across 41 cones, Apache-2.0); "
+        "vendored openai/math OAIMath unification cones (8,185 files across 41 cones, Apache-2.0), and "
+        "adapted slices of xiyin137/OSreconstruction (682 files, Apache-2.0) and mrdouglasny/gaussian-field "
+        "(35 files, Apache-2.0); "
         "adapts verified components from AxiomMath/Stacks, google-deepmind/formal-papers*, openai/math, "
         "mrdouglasny/bochner, PrimeNumberTheoremAnd, and Batteries under Apache-2.0 as detailed in "
         "NOTICE.md and LICENSES/third-party-manifest.json."

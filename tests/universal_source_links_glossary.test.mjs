@@ -56,6 +56,8 @@ test('Universal 16-repo Lean/Mathlib/leanprover-community/system module, facet &
     ['OAI/MeasureTheory/SelfSimilar/SuffixLaw.lean', 'physproof', 'vendor/openai-math/OAI/MeasureTheory/SelfSimilar/SuffixLaw.lean'],
     ['OAI/NumberTheory/PiExponent/Main.lean', 'physproof', 'vendor/openai-pi-exponent/OAI/NumberTheory/PiExponent/Main.lean'],
     ['EllipticPdes.Basic', 'physproof', 'vendor/elliptic-pde/EllipticPdes/Basic.lean'],
+    ['OSReconstruction.PhysProofBridge.Generators', 'physproof', 'vendor/os-reconstruction/OSReconstruction/PhysProofBridge/Generators.lean'],
+    ['HeatKernel/Axioms.lean', 'physproof', 'vendor/gaussian-field/HeatKernel/Axioms.lean'],
     ['PhysProofOS.Firmware', 'system', 'os-aeneas/PhysProofOS/Firmware.lean'],
     ['PhysProofOS.FirmwareRefinement', 'system', 'os-aeneas/PhysProofOS/FirmwareRefinement.lean'],
     ['PhysProofSoC.Mutants', 'system', 'silicon/PhysProofSoC/Mutants/Mutant01_DropPmpLockLatch.lean'],

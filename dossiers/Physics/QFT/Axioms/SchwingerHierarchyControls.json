@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Tests the definitions behind the reconstruction axiom on three simple examples.",
+    "plain_thesis": "Tests the definitions behind the reconstruction theorem on three simple examples.",
     "formal_envelope": "The hierarchy that is zero in every positive degree satisfies the Osterwalder-Schrader axioms but has no connected two-point function. The constant field has the analytic link to its Schwinger functions. Rank-one fields are not Hermitian with a cyclic vacuum.",
     "proof_engine": "If correlations factorize, the reflection-positivity sum is a square."
   },
@@ -24,7 +24,7 @@
       "PhysProof.SchwingerHierarchyControls.zeroHierarchy_not_hasConnectedTwoPoint",
       "PhysProof.SchwingerHierarchyControls.rankOneTheory_not_hermitianCyclic"
     ],
-    "audit_notes": "Standard axioms only. No example here meets every hypothesis of the reconstruction axiom; the free scalar field does (FreeSchwingerOSAxioms)."
+    "audit_notes": "Standard axioms only. No example here meets every hypothesis of the reconstruction theorem; the free scalar field does (FreeSchwingerOSAxioms)."
   },
   "literature": {
     "bib_keys": [
@@ -79,7 +79,7 @@
   },
   "pedagogy": {
     "physical_picture": "If all points are uncorrelated, moving them apart changes nothing, so exponential decay holds for any rate. A mass gap means something only if a connected correlation exists.",
-    "paper_vs_kernel_trap": "`zeroHierarchy_osAxioms` does not show that the reconstruction axiom applies to anything: the same hierarchy fails the connected two-point condition.",
+    "paper_vs_kernel_trap": "`zeroHierarchy_osAxioms` does not show that the reconstruction theorem applies to anything: the same hierarchy fails the connected two-point condition.",
     "key_equation_ascii": "S_(j+k)(Theta f x g) = S_j(f) S_k(g)",
     "glossary_anchors": [
       "aqft-wightman"
@@ -89,7 +89,7 @@
     {
       "hypothesis_label": "Connected two-point function",
       "formal_binder": "(hconnected : OSSchwartz.HasConnectedTwoPoint S)",
-      "what_breaks_if_dropped": "The reconstruction axiom would be false: the hierarchy that is zero in every positive degree meets its other hypotheses.",
+      "what_breaks_if_dropped": "The reconstruction theorem would be false: the hierarchy that is zero in every positive degree meets its other hypotheses.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.SchwingerHierarchyControls.zeroHierarchy_not_hasConnectedTwoPoint",
       "witness_module": "PhysProof.Physics.QFT.Axioms.SchwingerHierarchyControls"

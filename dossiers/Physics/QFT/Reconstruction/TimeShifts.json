@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Physics.QFT.Reconstruction.TimeShifts",
+  "fingerprints": {
+    "decl_sig_sha256": "",
+    "axiom_closure_sha256": "",
+    "empirical_links_sha256": ""
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Reflection positivity turns Euclidean correlations into a Hilbert space on which time shifts contract.",
+    "formal_envelope": "All words of finitely many tensor fields, with test functions supported at positive ordered times.",
+    "proof_engine": "Uses the growth condition and repeated Schwarz inequalities to bound the shift by one."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "The proof uses standard axioms only. The growth condition is a hypothesis on the data."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSchrader1973",
+      "OsterwalderSchrader1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSchrader1973",
+        "ref": "Commun. Math. Phys. 31 (1973)",
+        "role": "Axioms for Euclidean correlations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSchrader1975",
+        "ref": "Commun. Math. Phys. 42 (1975)",
+        "role": "Reconstruction with linear growth"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Applied to all words of fields at once, so that the matrix elements between different words can be continued.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not in Mathlib.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Nothing found in a web search on 26 December 2026.",
+      "isabelle_afp": "Nothing found in a web search on 26 December 2026.",
+      "other_lean": "xiyin137/OSreconstruction: one scalar field, up to the Wightman functions. P3r0o0/AxiomaticConstructiveQuantumFieldTheory: several fields with spin, fermions included, from pointwise bounds. Neither was checked here beyond reading."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Test functions at strictly positive, ordered times.",
+      "where_idealization_breaks": [
+        "Without linear growth the bound on the shift can fail; the 1973 paper was corrected on this point in 1975."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Mirror symmetry in time gives a notion of length. Letting time pass can only shorten vectors.",
+    "paper_vs_kernel_trap": "A contraction in imaginary time is not yet unitary evolution in real time. That needs the continuation.",
+    "key_equation_ascii": "||exp(-tH) v|| <= ||v||, t >= 0",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "spectral-gap"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Linear growth",
+      "formal_binder": "(hA : FamilyOSAxioms T S)",
+      "what_breaks_if_dropped": "The iterated Schwarz bound no longer converges to one.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Bridge.exists_familyHilbert",
+    "informal_claim": "A tensor family has a Hilbert space with contracting time shifts and unitary space shifts.",
+    "key_tactic_idioms": [
+      "inner_mul_le_norm_mul_norm",
+      "DirectSum"
+    ],
+    "anti_goodhart_lesson": "Say where the growth condition is used.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Give the generator of the time shifts as a positive operator."
+}
