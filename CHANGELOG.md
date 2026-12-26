@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- **The Processor Multiplies and Divides (`public/core64.wasm`, `public/core64.js`, `public/lab_core.js`, `public/rv64_asm.js`, `public/core64_programs.js`, `tests/lab_core_muldiv.test.mjs`):** the circuit on `#lab/core` now has all 13 instructions of the RISC-V M extension, and its proof covers them, division by zero and overflow included. Each takes 68 clock cycles, whatever the numbers. ONE CYCLE goes through the 64 rounds and says what each one does. Two new examples print 200 digits of pi and show what a division by zero gives; the Mandelbrot set and the Fibonacci numbers use the new instructions. The browser version agreed with the Lean model on 1,037,984 instructions.
+- **The Processor Multiplies and Divides (`public/core64.wasm`, `public/core64.js`, `public/lab_core.js`, `public/rv64_asm.js`, `public/core64_programs.js`, `tests/lab_core_muldiv.test.mjs`):** the circuit on `#lab/core` now has all 13 instructions of the RISC-V M extension, and its proof covers them, division by zero and overflow included. Each takes 68 clock cycles, whatever the numbers. The page also says that this is slow, and that the circuit grew from about 3,900 to 4,800 logic cells. ONE CYCLE goes through the 64 rounds and says what each one does. Two new examples print 200 digits of pi and show what a division by zero gives; the Mandelbrot set and the Fibonacci numbers use the new instructions. The browser version agreed with the Lean model on 1,037,984 instructions.
 
 ### Changed
 - **Texts About the Processor (`crates/physproof-tips/src/catalog.rs`, `public/tips.wasm`, `public/lab.js`):** they said that it has no multiplication.
