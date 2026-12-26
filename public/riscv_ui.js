@@ -1,5 +1,5 @@
 // PhysProof Live — Lazy-Loaded In-Browser RISC-V rv64gc Emulator & lean-os Cockpit
-// Executes the byte-identical Lean 4 bv_decide + Charon/Aeneas + QEMU virt verified ROMs
+// Executes the ROMs that the Lean 4 kernel checks and QEMU virt boots, byte for byte
 // (Phase 1 M-mode boot, Stage 1 locked-PMP isolation, Stage 2 ECALL microkernel,
 //  and Stage 3 8-entry PMP + live Sv39 MMU + 2-domain Wegman-Carter IPC) live via /riscv.wasm.
 
@@ -551,14 +551,18 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       }
     }
     if (disasmSub) {
+      // An attack replaces the U-mode program of the ROM, and neither Lean nor QEMU has seen that one.
+      const same = overrideOpts?.umodeWords
+        ? 'the kernel is the ROM of QEMU virt & Lean 4, the U-mode program is the injected attack'
+        : 'byte-identical to QEMU virt & Lean 4';
       if (activeDomainBWords.length) {
         disasmSub.textContent =
-          `M-mode 0x80000000 + Dom-A 0x${(0x80000000 + activeUmodeOffset).toString(16)} + Dom-B 0x${(0x80000000 + activeDomainBOffset).toString(16)} · byte-identical to QEMU virt & Lean 4`;
+          `M-mode 0x80000000 + Dom-A 0x${(0x80000000 + activeUmodeOffset).toString(16)} + Dom-B 0x${(0x80000000 + activeDomainBOffset).toString(16)} · ${same}`;
       } else if (activeUmodeWords.length) {
         disasmSub.textContent =
-          `M-mode 0x80000000 + U-mode 0x${(0x80000000 + activeUmodeOffset).toString(16)} · byte-identical to QEMU virt & Lean 4`;
+          `M-mode 0x80000000 + U-mode 0x${(0x80000000 + activeUmodeOffset).toString(16)} · ${same}`;
       } else {
-        disasmSub.textContent = '0x80000000 · byte-identical to QEMU virt & Lean 4 bv_decide';
+        disasmSub.textContent = `0x80000000 · ${same}`;
       }
     }
     rebuildDisasmDom();
@@ -1238,7 +1242,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
           : hasStage1
             ? `P=NP-invariant locked-PMP isolation + `
             : '') +
-      `Charon+Aeneas Rust->Lean + bv_decide + QEMU virt ${uartSummary}`;
+      `Charon+Aeneas Rust->Lean + ROM contracts checked by the Lean kernel + QEMU virt ${uartSummary}`;
     sFrag.appendChild(hdr);
 
     if (vizKit) {

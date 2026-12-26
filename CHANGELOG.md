@@ -5,6 +5,13 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.63] - 2026-12-25
+
+### Fixed
+- **Silicon Page (`public/metal_soc.css`, `public/soc_ui.js`, `public/soc_metal_panel.js`):** the chip view, the logic analyser and the mutant list were squeezed to a height of zero by the bare-metal workbench below them. They now come first and the workbench scrolls beneath them. On a phone, a finger on the chip view scrolls the page again. A test in real Chrome fails on the old layout.
+- **Old Copies of `physproof-system` Data (`public/data/lean-os.json`, `public/data/soc.json`, `public/soc.wasm`, `public/data/exhibits.json`):** all nine kernel images match `os/build` again, and the chip figures describe the present Verilog file. The label "byte-identical to QEMU virt & Lean 4" no longer covers a program that a visitor's attack has replaced.
+- **Finished Runs (`public/lab_quest.js`, `public/lab_sweep.js`):** the expedition and the GPU sweep are called finished, not live.
+
 ## [0.19.62] - 2026-12-25
 
 ### Fixed

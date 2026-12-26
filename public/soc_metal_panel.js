@@ -87,16 +87,26 @@ const ASSET_V = (() => {
 })();
 const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
 
-let cssLoaded = false;
-function ensureCssLoaded() {
-  if (cssLoaded || typeof document === 'undefined') return;
-  cssLoaded = true;
-  if (document.querySelector('link[data-metal-soc-css="1"]')) return;
-  const link = document.createElement('link');
-  link.rel = 'stylesheet';
-  link.href = assetUrl('/metal_soc.css');
-  link.dataset.metalSocCss = '1';
-  document.head.appendChild(link);
+let cssReady = null;
+/** Loads /metal_soc.css, which also lays out #soc itself. Resolves to true once it applies, to false if it did not load. */
+export function ensureMetalSocCss() {
+  if (typeof document === 'undefined') return Promise.resolve(true);
+  const present = document.querySelectorAll('#metal-soc-css-link, link[data-metal-soc-css="1"]');
+  // A link that failed to load has a sheet too, but an empty one.
+  if ([...present].some((link) => link.sheet?.cssRules.length > 0)) return Promise.resolve(true);
+  return (cssReady ||= new Promise((resolve) => {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = assetUrl('/metal_soc.css');
+    link.dataset.metalSocCss = '1';
+    link.addEventListener('load', () => resolve(true), { once: true });
+    link.addEventListener('error', () => {
+      link.remove();
+      cssReady = null;
+      resolve(false);
+    }, { once: true });
+    document.head.appendChild(link);
+  }));
 }
 
 function el(tag, cls, text) {
@@ -155,15 +165,18 @@ export function readTraceStatsFromMemory(memory, ptr) {
   };
 }
 
-/** Mounts the panel. Resolves to false if /metal-status.json could not be read, so the caller can mount it again later. */
+/**
+ * Mounts the panel. Resolves to false if /metal-status.json or the stylesheet could not be read, so the caller can mount it
+ * again later. Without the stylesheet it stays empty, because its height would take all the room of the cockpit above it.
+ */
 export async function mountSocMetalPanel(hostEl, { onOpenSource, onVerifyProof } = {}) {
   if (!hostEl) return false;
-  ensureCssLoaded();
-
-  const [metal, vizKit] = await Promise.all([
+  const [cssOk, metal, vizKit] = await Promise.all([
+    ensureMetalSocCss(),
     import(assetUrl('./metal_status.js')).then((m) => m.loadMetalStatus()).catch(() => null),
     import(assetUrl('./viz_kit.js')).catch(() => null),
   ]);
+  if (!cssOk) return false;
 
   let smtInst = null;
   let traceInst = null;

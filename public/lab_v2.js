@@ -1887,10 +1887,10 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
     }
 
     const ctaRow = domEl('div', 'lv2-actions');
-    const bFull = tip(domEl('button', 'btn btn-verify', 'OPEN FULL #LAB/QUEST COCKPIT (LIVE room=lab WS & CARDS) ->'), 'lab.v2.lens_telemetry');
+    const bFull = tip(domEl('button', 'btn btn-verify', 'OPEN #LAB/QUEST (FINISHED EXPEDITION) ->'), 'lab.v2.lens_telemetry');
     bFull.type = 'button';
     bFull.addEventListener('click', () => onSwitchLabTab?.('quest'));
-    const bSweep = tip(domEl('button', 'btn btn-verify', 'OPEN #LAB/SWEEP LIVE GPU OBSERVATORY ->'), 'lab.sweep.epistemic');
+    const bSweep = tip(domEl('button', 'btn btn-verify', 'OPEN #LAB/SWEEP (FINISHED GPU RUN) ->'), 'lab.sweep.epistemic');
     bSweep.type = 'button';
     bSweep.addEventListener('click', () => onSwitchLabTab?.('sweep'));
     const bIdx = tip(domEl('button', 'btn btn-xs', 'OPEN VALIDATION IN #INDEX'), 'lab.v2.lens_omnibus');

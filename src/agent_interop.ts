@@ -205,7 +205,7 @@ export const LAB_SUITE_CONFIG = {
     assetPath: '/data/lab-sweep.json',
     publicPath: '/lab-sweep.json',
     hashRoute: '/#lab/sweep',
-    title: 'Live Empirical GPU Observatory — Combo A (C2 Kerr + C4 FP64 Cosmology + C3a CERN Dimuon + CROWN-BaB + MDL)',
+    title: 'GPU Sweep Results — Combo A (C2 Kerr + C4 FP64 Cosmology + C3a CERN Dimuon + CROWN-BaB + MDL)',
   },
   campaigns: {
     r2Key: null, // only a site release changes it
@@ -1245,7 +1245,7 @@ export async function runUnifiedAgentSearch(
       hits.push({
         layer: 'lab-sweep',
         id: String(sweepDoc.run_id || 'lab-sweep'),
-        title: `Live GPU Sweep: ${String(sweepDoc.title || 'Combo A')}`,
+        title: `GPU sweep: ${String(sweepDoc.title || 'Combo A')}`,
         snippet: String(sweepDoc.subtitle || '').slice(0, 220),
         url: `${origin}/lab-sweep.json`,
         score: sc + 2,
@@ -1332,7 +1332,7 @@ export function buildInspectorSkillMarkdown(origin: string): string {
     `- **Formally Modelled RISC-V OS**: \`GET ${origin}/lean-os.json\``,
     `- **Layer 6.5 Forge & Autonomous Synthesis Engine**: \`GET ${origin}/forge-status.json\`, \`GET ${origin}/engine.json\``,
     `- **Track 5B & Phase-2 Control Certificates**: \`GET ${origin}/control-cert.json\`, \`GET ${origin}/phase2-controllers.json\`, \`GET ${origin}/tours.json\``,
-    `- **Experimental & Mathematical Physics Labs (9 suites)**: \`GET ${origin}/lab.json\` (Hensen 2015 \`E4\`), \`GET ${origin}/lab-pi.json\` (The π Lab), \`GET ${origin}/lab-omnibus.json\` (${COUNTS.predictions} predictions & ${COUNTS.refutations} refutations), \`GET ${origin}/lab-zeta.json\` (Zeta & Quantum Chaos), \`GET ${origin}/lab-silicon.json\`, \`GET ${origin}/lab-quest.json\`, \`GET ${origin}/lab-sweep.json\` (Live GPU Observatory), \`GET ${origin}/lab-campaigns.json\`, \`GET ${origin}/lab-v2.json\``,
+    `- **Experimental & Mathematical Physics Labs (9 suites)**: \`GET ${origin}/lab.json\` (Hensen 2015 \`E4\`), \`GET ${origin}/lab-pi.json\` (The π Lab), \`GET ${origin}/lab-omnibus.json\` (${COUNTS.predictions} predictions & ${COUNTS.refutations} refutations), \`GET ${origin}/lab-zeta.json\` (Zeta & Quantum Chaos), \`GET ${origin}/lab-silicon.json\`, \`GET ${origin}/lab-quest.json\`, \`GET ${origin}/lab-sweep.json\` (GPU sweep results), \`GET ${origin}/lab-campaigns.json\`, \`GET ${origin}/lab-v2.json\``,
     `- **Kernel Proofs (\`nanoda_lib\` + \`con-ron\`)**: \`GET ${origin}/proofs.json\` and \`GET ${origin}/proof-<key>.ndjson.gz\``,
     `- **Epistemic Chronicle, History, Deltas & Syndication**: \`GET ${origin}/chronicle.json\`, \`GET ${origin}/history.json\`, \`GET ${origin}/changes.json\`, \`GET ${origin}/feed.xml\``,
     `- **Datasets, Citation & AI Training Opt-In**: \`GET ${origin}/datasets.json\`, \`GET ${origin}/CITATION.cff\`, \`GET ${origin}/formalization.yaml\`, \`GET ${origin}/ai.txt\`, \`GET ${origin}/.well-known/tdmrep.json\`, \`GET ${origin}/robots.txt\`, \`GET ${origin}/sitemap.xml\``,
@@ -1428,7 +1428,7 @@ export const MCP_TOOLS = [
     name: 'physproof_silicon_status',
     title: 'Inspect Formally Modelled Silicon RTL (PhysProof-SoC)',
     description:
-      'Return live formally modelled Silicon RTL & pure-CIC_0 CMOS0 manifest (/soc.json): 48 RTL + 111 Cmos0 + 23 CmosBridge theorems, 21/21 hardware mutant kill feed (15 RTL + 6 CMOS), Yosys Lattice ECP5 PPA & 9/9 equivalence proofs, 15-entry SiliconScopeLedger (SOC-001..SOC-015), 18-edge theorem_to_silicon_chain, SKY130 metrics, and Pareto frontier.',
+      'Return live formally modelled Silicon RTL & pure-CIC_0 CMOS0 manifest (/soc.json): 54 SoC & integration + 111 Cmos0 + 23 CmosBridge theorems, 21/21 hardware mutant kill feed (15 RTL + 6 CMOS), Yosys Lattice ECP5 PPA & 11/11 equivalence proofs, 15-entry SiliconScopeLedger (SOC-001..SOC-015), 19-edge theorem_to_silicon_chain, SKY130 metrics, and Pareto frontier.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -1624,7 +1624,7 @@ export const MCP_TOOLS = [
     name: 'physproof_lab_query',
     title: 'Query Experimental & Mathematical Physics Labs',
     description:
-      `Inspect and filter all 9 PhysProof Lab manifests: summary dashboard, Empirical Validation Omnibus (${COUNTS.predictions} predictions, ${COUNTS.refutations} refutations, ${COUNTS.bands} certified bands), The π Lab (BBP, Stoneham, normality barrier), Zeta & Quantum Chaos Lab, Formally Modelled Silicon & Zero-Axiom Lab (#lab/silicon), Empirical Grounding Quest, Live Empirical GPU Sweep (#lab/sweep), Track 3 E4 Bell Test (Hensen 2015), Campaigns & Measure Bridges, and Lab v2 index.`,
+      `Inspect and filter all 9 PhysProof Lab manifests: summary dashboard, Empirical Validation Omnibus (${COUNTS.predictions} predictions, ${COUNTS.refutations} refutations, ${COUNTS.bands} certified bands), The π Lab (BBP, Stoneham, normality barrier), Zeta & Quantum Chaos Lab, Formally Modelled Silicon & Zero-Axiom Lab (#lab/silicon), Empirical Grounding Quest, GPU Sweep results (#lab/sweep), Track 3 E4 Bell Test (Hensen 2015), Campaigns & Measure Bridges, and Lab v2 index.`,
     inputSchema: {
       type: 'object',
       properties: {
@@ -2397,7 +2397,7 @@ async function readSourceFromRepo(
     rawPath,
     repoParam: repoArg,
     shaParam: refArg,
-    userAgent: 'physproof-live/0.19.62 (+https://physproof.thisness.us)',
+    userAgent: 'physproof-live/0.19.63 (+https://physproof.thisness.us)',
   });
   if (!out.ok) {
     throw new Error(out.error.startsWith('upstream_') ? `source_${out.error}` : out.error);
@@ -2948,7 +2948,7 @@ export async function buildRoCrateDocument(
           'Mechanically generated RO-Crate 1.2 export of PhysProof 4-repo TRUST contracts, Lean 4 / nanoda_lib / con-ron / con-leche closure quorum, Plane-1 Noetheron aggregate co-anchor runs (per-closure predicate.epistemic.co_anchors currently [] pending attachment), and Autophysis epistemology manifest.',
         license: 'https://creativecommons.org/publicdomain/zero/1.0/',
         datePublished: published,
-        version: String(meta.head_sha || '').slice(0, 12) || '0.19.62',
+        version: String(meta.head_sha || '').slice(0, 12) || '0.19.63',
         hasPart: [
           { '@id': `${origin}/epistemic-manifest.json` },
           { '@id': `${origin}/rlvr-dossiers.jsonl` },
@@ -3328,7 +3328,7 @@ export async function buildDatasetsCatalog(
 
   const labDistributions = [
     makeDownload('Empirical Validation Omnibus (lab-omnibus.json)', '/lab-omnibus.json', 'application/json'),
-    makeDownload('Live Empirical GPU Observatory (lab-sweep.json)', '/lab-sweep.json', 'application/json'),
+    makeDownload('GPU Sweep Results (lab-sweep.json)', '/lab-sweep.json', 'application/json'),
     makeDownload('Quantum Contextuality & Pure-Peano CIC_0 Farkas Lab (lab-magic.json)', '/lab-magic.json', 'application/json'),
     makeDownload('Constructive Yang-Mills, FMS Higgs & 3D Singer-Gribov Lab (lab-ym.json)', '/lab-ym.json', 'application/json'),
     makeDownload('Colab-GPU Empirical Grounding Campaigns & Bridges (lab-campaigns.json)', '/lab-campaigns.json', 'application/json'),
@@ -3526,9 +3526,9 @@ export async function buildDatasetsCatalog(
       '@type': 'Dataset',
       '@id': `${origin}/datasets.json#empirical-labs`,
       identifier: 'physproof:empirical-labs',
-      name: `Empirical Validation Omnibus, Live GPU Sweep & Interactive Physics Labs (${labDistributions.length} manifests)`,
+      name: `Empirical Validation Omnibus, GPU Sweep & Interactive Physics Labs (${labDistributions.length} manifests)`,
       description:
-        'Experimental verification manifests spanning the DirectPriorFree empirical omnibus, live GPU sweep observatory, Bell test E4 raw data, Pi/Zeta/Silicon/Quest labs, and pure-Peano CIC_0 quantum contextuality Farkas certificates.',
+        'Experimental verification manifests spanning the DirectPriorFree empirical omnibus, GPU sweep results, Bell test E4 raw data, Pi/Zeta/Silicon/Quest labs, and pure-Peano CIC_0 quantum contextuality Farkas certificates.',
       url: `${origin}/lab-omnibus.json`,
       liveSweepUrl: `${origin}/lab-sweep.json`,
       count: labDistributions.length,
@@ -5480,7 +5480,7 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
     return agentJsonResponse(
       {
         name: 'physproof-live-readonly-mcp',
-        version: '0.19.62',
+        version: '0.19.63',
         transport: 'streamable-http',
         stateless: true,
         read_only: true,
@@ -5594,7 +5594,7 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
           serverInfo: {
             name: 'physproof-live',
             title: 'PhysProof Live Observatory (Read-Only MCP)',
-            version: '0.19.62',
+            version: '0.19.63',
             websiteUrl: 'https://physproof.thisness.us/',
           },
           instructions:
@@ -5971,7 +5971,7 @@ export async function handleDiscoveryRoute(
           url: 'https://github.com/mischa-thisness/physproof-live',
           source: 'github',
         },
-        version: '0.19.62',
+        version: '0.19.63',
         remotes: [
           { type: 'streamable-http', url: 'https://mcp.physproof.thisness.us/' },
           { type: 'streamable-http', url: 'https://physproof.thisness.us/mcp' },
@@ -5991,7 +5991,7 @@ export async function handleDiscoveryRoute(
         serverInfo: {
           name: 'physproof-live',
           title: 'PhysProof Live Observatory (Read-Only MCP)',
-          version: '0.19.62',
+          version: '0.19.63',
           description:
             `Open, AI-welcoming read-only live MCP server (CC0-1.0 corpus · MIT stack · ai-train=yes) inspecting Lean 4 mathematical physics, raw Lean/Markdown sources, semantic graph cones, prover-independent quorum & Plane-1 Noetheron co-anchor records (per-closure co_anchors currently [] pending attachment), formally modelled Silicon RTL & bare-metal metal/, RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib/con-ron proofs, 13 #lab panels (incl. sweep, gap, magic & ym), ${COUNTS.citations} locked citations, RLVR JSONL corpus, Epistemic Chronicle, forever Live Feeds, and Cloudflare edge/agent telemetry.`,
           websiteUrl: `${origin}/`,
@@ -6059,7 +6059,7 @@ export async function handleDiscoveryRoute(
             { href: `${origin}/lab-zeta.json`, type: 'application/json', title: 'Zeta, Quantum Chaos & Multipartite Entanglement Lab Manifest' },
             { href: `${origin}/lab-silicon.json`, type: 'application/json', title: 'Formally Modelled Silicon & Zero-Axiom Archaeology Lab Manifest' },
             { href: `${origin}/lab-quest.json`, type: 'application/json', title: 'Empirical Grounding Quest Split-Kernel Expedition Manifest' },
-            { href: `${origin}/lab-sweep.json`, type: 'application/json', title: 'Live Empirical GPU Sweep Observatory Manifest (#lab/sweep)' },
+            { href: `${origin}/lab-sweep.json`, type: 'application/json', title: 'GPU Sweep Results (#lab/sweep)' },
             { href: `${origin}/lab-campaigns.json`, type: 'application/json', title: 'Empirical Grounding Campaigns & Measure Bridges Manifest' },
             { href: `${origin}/lab-v2.json`, type: 'application/json', title: 'Experimental Verification Multi-Lab v2 Index' },
             { href: `${origin}/proofs.json`, type: 'application/json', title: `${COUNTS.proofs_total} nanoda_lib + con-ron Kernel Proof Closures` },
@@ -6133,7 +6133,7 @@ export async function handleDiscoveryRoute(
         description:
           `Read-only live formal verification observatory exposing Lean 4 mathematical physics, semantic graph traversal, prover-independent quorum & Plane-1 Noetheron co-anchor records, formally modelled Silicon RTL & bare-metal metal/, formally modelled RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib/con-ron proofs, 13 #lab panels (incl. sweep, gap, magic & ym), ${COUNTS.citations} citations, RLVR corpus, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.`,
         url: `${origin}/`,
-        version: '0.19.62',
+        version: '0.19.63',
         documentationUrl: `${origin}/llms-full.txt`,
         capabilities: {
           streaming: true,
@@ -6276,7 +6276,7 @@ export async function handleDiscoveryRoute(
     const fetched = await fetchAllowlistedSource({
       rawPath: 'CITATION.cff',
       repoParam: safeRepo,
-      userAgent: 'physproof-live/0.19.62 (+https://physproof.thisness.us)',
+      userAgent: 'physproof-live/0.19.63 (+https://physproof.thisness.us)',
     });
     const text = fetched.ok
       ? fetched.content
@@ -6302,7 +6302,7 @@ export async function handleDiscoveryRoute(
     const fetched = await fetchAllowlistedSource({
       rawPath: 'formalization.yaml',
       repoParam: safeRepo,
-      userAgent: 'physproof-live/0.19.62 (+https://physproof.thisness.us)',
+      userAgent: 'physproof-live/0.19.63 (+https://physproof.thisness.us)',
     });
     if (!fetched.ok) {
       return agentJsonResponse({ error: fetched.error, repo: safeRepo, path: 'formalization.yaml' }, fetched.status, {
@@ -6375,7 +6375,7 @@ export async function handleDiscoveryRoute(
         openapi: '3.1.0',
         info: {
           title: 'PhysProof Live Read-Only Observatory API',
-          version: '0.19.62',
+          version: '0.19.63',
           description:
             'Open, AI-welcoming read-only live data, Lean 4 source proxy, telemetry, forever append-only feeds (JSON/NDJSON/SSE), formally modelled Silicon RTL, formally modelled RISC-V OS, Track 3/5/Pi/Zeta labs, and Lean 4 mathematical physics corpus APIs for PhysProof Live (CC0-1.0 / MIT · ai-train=yes · TDM-Reservation: 0).',
           license: { name: 'MIT / CC0-1.0' },
@@ -6425,7 +6425,7 @@ export async function handleDiscoveryRoute(
           },
           '/proofs.json': { get: { summary: `${COUNTS.proofs_total} curated lean4export v3.1.0 proof closures manifest verified by nanoda_lib + con-ron`, responses: { '200': { description: 'JSON proofs manifest' } } } },
           '/lean-os.json': { get: { summary: 'Verified RISC-V rv64gc OS ROMs (9 Wasm / 10 ledger / 12 QEMU), QEMU UART outputs & security theorems', responses: { '200': { description: 'JSON OS manifest' } } } },
-          '/soc.json': { get: { summary: 'Formally Modelled Silicon RTL & pure-CIC_0 CMOS0 manifest (48 RTL + 111 Cmos0 + 23 CmosBridge theorems, 21/21 mutants, 9/9 yosys equiv, ECP5 PPA, 15-entry SiliconScopeLedger SOC-001..SOC-015)', responses: { '200': { description: 'JSON SoC manifest' } } } },
+          '/soc.json': { get: { summary: 'Formally Modelled Silicon RTL & pure-CIC_0 CMOS0 manifest (54 SoC & integration + 111 Cmos0 + 23 CmosBridge theorems, 21/21 mutants, 11/11 yosys equiv, ECP5 PPA, 15-entry SiliconScopeLedger SOC-001..SOC-015)', responses: { '200': { description: 'JSON SoC manifest' } } } },
           '/metal-status.json': { get: { summary: 'Consolidated physproof-system/metal/ bare-metal enclave workbench manifest (18 zero-dep crates on upstream main, RV64GC E1 vs x86_64/AArch64 E0)', responses: { '200': { description: 'JSON metal workbench status' } } } },
           '/noetheron-fixtures.json': { get: { summary: 'Noetheron Plane-1 binary parity & negative-control verification fixtures', responses: { '200': { description: 'JSON Noetheron fixtures' } } } },
           '/forge-status.json': { get: { summary: 'Layer 6.5 physproof-forge status manifest (kernel_authority == 0, Gate-0 guards, mutation kill rates, stdlib tests, campaigns)', responses: { '200': { description: 'JSON Forge status' } } } },
@@ -6451,7 +6451,7 @@ export async function handleDiscoveryRoute(
           '/lab-zeta.json': { get: { summary: 'Zeta, Quantum Chaos & Multipartite Entanglement Lab manifest', responses: { '200': { description: 'JSON zeta lab manifest' } } } },
           '/lab-silicon.json': { get: { summary: 'Formally Modelled Silicon & Zero-Axiom Archaeology Lab manifest (#lab/silicon)', responses: { '200': { description: 'JSON silicon lab manifest' } } } },
           '/lab-quest.json': { get: { summary: 'Empirical Grounding Quest split-kernel expedition manifest', responses: { '200': { description: 'JSON quest lab manifest' } } } },
-          '/lab-sweep.json': { get: { summary: 'Live Empirical GPU Observatory manifest (#lab/sweep — C2 Kerr, C4 FP64 Cosmology, C3a CERN Dimuon, CROWN-BaB, MDL)', responses: { '200': { description: 'JSON live GPU sweep manifest' } } } },
+          '/lab-sweep.json': { get: { summary: 'Results of the finished GPU sweep (#lab/sweep — C2 Kerr, C4 FP64 Cosmology, C3a CERN Dimuon, CROWN-BaB, MDL)', responses: { '200': { description: 'JSON GPU sweep results' } } } },
           '/lab-magic.json': { get: { summary: 'Quantum Contextuality, Stabilizer Polytopes & Pure-Peano CIC_0 Farkas Lab manifest (#lab/magic)', responses: { '200': { description: 'JSON quantum magic lab manifest' } } } },
           '/lab-ym.json': { get: { summary: 'Constructive Yang-Mills Area Law, FMS Higgs, 3D Singer-Gribov & Pure-CIC_0 Lab manifest (#lab/ym)', responses: { '200': { description: 'JSON Yang-Mills & Gribov lab manifest' } } } },
           '/lab-campaigns.json': { get: { summary: 'Colab-GPU Empirical Grounding Campaigns & 4 Measure Bridges manifest', responses: { '200': { description: 'JSON campaigns manifest' } } } },

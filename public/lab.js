@@ -530,7 +530,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     { id: 'lab-tab-zeta', key: 'zeta', icon: 'lab-zeta', label: '7. ZETA & CHAOS · DPP & SLOCC' },
     { id: 'lab-tab-v2', key: 'v2', icon: 'lab-v2', label: '8. EMPIRICAL LAB v2 · 5-LENS ATLAS' },
     { id: 'lab-tab-silicon', key: 'silicon', icon: 'lab-silicon', label: '9. SILICON · CIC₀' },
-    { id: 'lab-tab-sweep', key: 'sweep', icon: 'lab-sweep', label: '10. LIVE SWEEP · GPU OBSERVATORY' },
+    { id: 'lab-tab-sweep', key: 'sweep', icon: 'lab-sweep', label: '10. GPU SWEEP · RUN RECORD' },
     { id: 'lab-tab-gap', key: 'gap', icon: 'lab-gap', label: '11. UNDECIDABLE SPECTRAL GAP (PP-0253)' },
     { id: 'lab-tab-magic', key: 'magic', icon: 'lab-magic', label: '12. QUANTUM MAGIC · CONTEXTUALITY & FARKAS' },
     { id: 'lab-tab-ym', key: 'ym', icon: 'lab-ym', label: '13. YANG-MILLS & GRIBOV (PP-0254–0256)' },
@@ -703,7 +703,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
       });
       syncChildLabPause();
     } catch (err) {
-      sweepPanel.textContent = `LIVE GPU OBSERVATORY ERR: ${err.message || err}`;
+      sweepPanel.textContent = `GPU sweep did not load: ${err.message || err}`;
     } finally {
       sweepLabLoading = false;
     }
@@ -852,7 +852,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
           : isSilicon
             ? 'SILICON · CIC₀ (axioms = ∅)'
             : isSweep
-              ? 'LIVE GPU OBSERVATORY · COMBO A'
+              ? 'GPU SWEEP · FINISHED RUN'
               : isGap
               ? 'UNDECIDABILITY · PP-0253'
               : isMagic
@@ -879,7 +879,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
           : isSilicon
             ? 'Bit from Electron → It from Bit · SKY130 CMOS & Axiom Archaeology'
             : isSweep
-              ? 'Real-Time Kerr Horizon, FP64 Cosmology & CERN CMS Dimuon Sweep (U1 + U2)'
+              ? 'Kerr Horizon, FP64 Cosmology & CERN CMS Dimuon Sweep (U1 + U2)'
               : isGap
               ? 'Which Materials Have an Energy Gap? No Program Can Always Tell'
               : isMagic

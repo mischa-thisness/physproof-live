@@ -20,7 +20,7 @@ let cssLoaded = false;
 export function ensureNoetheronCssLoaded() {
   if (cssLoaded || typeof document === 'undefined') return;
   cssLoaded = true;
-  if (document.querySelector('link[data-metal-soc-css="1"]')) return;
+  if (document.querySelector('#metal-soc-css-link, link[data-metal-soc-css="1"]')) return;
   const link = document.createElement('link');
   link.rel = 'stylesheet';
   link.href = assetUrl('/metal_soc.css');

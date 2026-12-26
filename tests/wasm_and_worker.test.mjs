@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -584,7 +585,7 @@ test('riscv.wasm boots all 8 verified lean-os.json ROMs (Phase 1 + Stage 1 + Sta
       if (key.startsWith('microkernel')) {
         assert.equal(mepc, 0x80002028n, `${key}: expected trap mepc at U-mode vault load`);
         assert.equal(vaultMem[8], 0x00, `${key}: consumed OTP slot 0x80001008 must be zeroized`);
-        assert.equal(vaultMem[16], 0x03, `${key}: Domain-0 capability mask must remain 0x03`);
+        assert.equal(vaultMem[16], 0x01, `${key}: the seal uses up its capability (0x02), the UART capability (0x01) stays`);
       } else {
         assert.equal(mepc, 0x80002004n, `${key}: expected trap mepc at U-mode vault load`);
       }
@@ -1435,7 +1436,7 @@ test('PhysProof-SoC v0.2 manifest (soc.json) + soc.wasm cycle-accurate Stage-3/c
   assert.equal(socDoc.schema, 'physproof-soc-manifest/v1');
   assert.equal(socDoc.version, '0.2.0');
   assert.equal(socDoc.axiom_audit.passed, true);
-  assert.equal(socDoc.axiom_audit.theorem_count, 50);
+  assert.equal(socDoc.axiom_audit.theorem_count, 54);
   assert.equal(socDoc.mutant_kill_feed.passed, true);
   assert.equal(socDoc.mutant_kill_feed.killed_count, 15);
   assert.equal(socDoc.mutant_kill_feed.total_count, 15);
@@ -1447,6 +1448,13 @@ test('PhysProof-SoC v0.2 manifest (soc.json) + soc.wasm cycle-accurate Stage-3/c
   assert.equal(Object.keys(socDoc.eda.yosys_equiv.modules).length, 11);
   assert.equal(socDoc.silicon_scope_ledger.length, 15);
   assert.equal(Object.keys(socDoc.roms).length, 10);
+  // physproof-system writes the ROMs into both files. A difference means that one of them is from an older version.
+  const { roms } = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'lean-os.json'), 'utf8'));
+  for (const [name, rom] of Object.entries(roms).filter(([name]) => socDoc.roms[`boot_${name}`])) {
+    const { m_rom, u_rom, dom_b_rom } = socDoc.roms[`boot_${name}`];
+    assert.deepEqual([m_rom, u_rom, dom_b_rom], [rom.words, rom.umode_words ?? [], rom.domain_b_words ?? []], `soc.json and lean-os.json have different ${name} ROMs`);
+  }
+  assert.equal(socDoc.soc_wasm.wasm_sha256, createHash('sha256').update(socWasm).digest('hex'), 'soc.json describes another soc.wasm');
   assert.ok(socWasm.length < 32 * 1024, `Expected compact zero-bss soc.wasm <32 KB, got ${socWasm.length}`);
 
   const proofKeys = new Set(proofsDoc.proofs.map((p) => p.key));
@@ -1513,7 +1521,7 @@ test('PhysProof-SoC v0.2 manifest (soc.json) + soc.wasm cycle-accurate Stage-3/c
 
   // 4. Stage-3 Superopt Sv39 + 8-PMP -> IPC_MAC_REJ_MMU_OK\n (23 walks, mcause=5)
   loadRom(socDoc.roms.boot_stage3_superopt);
-  e.soc_step_cycles(1220);
+  e.soc_step_cycles(socDoc.roms.boot_stage3_superopt.cycles);
   assert.equal(readUart(), 'IPC_MAC_REJ_MMU_OK\n');
   assert.equal(BigInt(e.soc_mcause()), 5n);
   assert.equal(BigInt(e.soc_mmu_walks()), 23n);
@@ -3390,7 +3398,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.19.62');
+  assert.equal(initJson.result.serverInfo.version, '0.19.63');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3423,7 +3431,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.19.62');
+    assert.equal(doc.version, '0.19.63');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -3803,7 +3811,7 @@ test('Gate 0 Contract Harness (CNL-20261208-E8E3): decoupled SSR_TOKEN_RE across
     assert.ok(m && m[1] === expectedById[id], `SSR_TOKEN_RE broke after additive class/attr refactor on #${id}`);
   }
   const withTagsMeta = { ...sampleMeta, stats: { ...sampleMeta.stats, pillar_tags: 254, pillar_modules: 189, scope_headlines: 181, max_depth: 67 } };
-  const hydratedTags = ssrInjectHeaderMetrics(htmlSrc, withTagsMeta, 'SEA', 'HTTP/3', '0.19.62');
+  const hydratedTags = ssrInjectHeaderMetrics(htmlSrc, withTagsMeta, 'SEA', 'HTTP/3', '0.19.63');
   assert.equal(hydratedTags.match(/id="stat-pillars"[^>]*>([^<]*)</)?.[1], '254 PP · L67');
   assert.equal(hydratedTags.match(/id="stat-pillars-sub"[^>]*>([^<]*)</)?.[1], '189 mod · 181 scoped');
   assert.ok(SSR_TOKEN_RE instanceof RegExp);

@@ -1,4 +1,4 @@
-// PhysProof #lab/sweep — Live Empirical GPU Observatory (Combo A: C2 Kerr + C4 FP64 Cosmology + C3a CERN Dimuon)
+// PhysProof #lab/sweep — record of the finished GPU sweep (Combo A: C2 Kerr + C4 FP64 Cosmology + C3a CERN Dimuon)
 // Zero cold-boot bytes on / · Forever append-only room=lab WS · Strict CSP (0 inline styles, 0 innerHTML, 0 emojis).
 
 const ASSET_SEARCH = (() => {
@@ -395,12 +395,12 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   const heroTop = domEl('div', 'lsw-hero-top');
   const titleWrap = domEl('div', 'lsw-title-wrap');
   titleWrap.append(
-    domEl('div', 'lsw-kicker', 'LAB 10 · LIVE EMPIRICAL GPU OBSERVATORY · COMBO A (U1 + U2)'),
-    domEl('div', 'lsw-title', 'Real-Time Kerr Horizon, FP64 Cosmology & CERN CMS Dimuon Sweep'),
+    domEl('div', 'lsw-kicker', 'LAB 10 · GPU SWEEP · FINISHED RUN · COMBO A (U1 + U2)'),
+    domEl('div', 'lsw-title', 'Kerr Horizon, FP64 Cosmology & CERN CMS Dimuon Sweep'),
     domEl(
       'div',
       'lsw-sub',
-      'Streams every GWTC-4.0 Malmquist reweighting vector, BlackJAX FP64 NSS compression step, and CMS dimuon file live over room=lab'
+      'Shows the results of a finished GPU run: GWTC-4.0 Malmquist reweighting, BlackJAX FP64 nested sampling and CMS dimuon files. Drag the slider to replay it.'
     )
   );
   const statusRow = domEl('div', 'lsw-status-row');
@@ -452,7 +452,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   breakers.append(brkFp64, brkSpdx, brkCanary, brkClass);
 
   const replayBar = tip(domEl('div', 'lsw-replay'), 'lab.sweep.replay');
-  const btnMode = domEl('button', 'btn btn-xs', 'MODE: LIVE');
+  const btnMode = domEl('button', 'btn btn-xs', 'MODE: LATEST');
   btnMode.type = 'button';
   const btnPlay = domEl('button', 'btn btn-xs', 'REPLAY');
   btnPlay.type = 'button';
@@ -471,7 +471,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     domEl(
       'div',
       'lsw-notice',
-      'EPISTEMIC BOUNDARY: Off-kernel GPU empirical compute. Rational ArbBall, LDL^T, and Poisson CL_s witness digests are emitted live alongside every completed step for independent Lean 4 / nanoda_lib verification.'
+      'EPISTEMIC BOUNDARY: Off-kernel GPU empirical compute. Rational ArbBall, LDL^T, and Poisson CL_s witness digests are emitted alongside every completed step for independent Lean 4 / nanoda_lib verification.'
     ),
     'lab.sweep.epistemic'
   );
@@ -685,7 +685,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   c3BoxL.append(
     (() => {
       const h = domEl('div', 'lsw-chart-hdr');
-      h.append(tip(domEl('span', 'lsw-chart-title', 'LIVE DIMUON INVARIANT-MASS SPECTROGRAM'), 'lab.sweep.c3a_spec'), c3MetaL);
+      h.append(tip(domEl('span', 'lsw-chart-title', 'DIMUON INVARIANT-MASS SPECTROGRAM'), 'lab.sweep.c3a_spec'), c3MetaL);
       return h;
     })()
   );
@@ -882,7 +882,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   const paretoCanvas = document.createElement('canvas');
   paretoCanvas.className = 'lsw-canvas';
   paretoWrap.appendChild(paretoCanvas);
-  const mdlLeftReadout = domEl('div', 'lsw-readout', 'Tests DR-20261221-F596 live on GPU: plots Landauer + Wasserstein-2 + retention dissipation against achieved MDL compression.');
+  const mdlLeftReadout = domEl('div', 'lsw-readout', 'Tests DR-20261221-F596 on a GPU: plots Landauer + Wasserstein-2 + retention dissipation against achieved MDL compression.');
   mdlBoxL.append(paretoWrap, mdlLeftReadout);
 
   const mdlBoxR = domEl('div', 'lsw-chart-box');
@@ -917,7 +917,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   instMdl.append(instMdlHdr, mdlBtpBar, mdlKpis, mdlDual);
 
   // =========================================================================
-  // INSTRUMENT 6: APPEND-ONLY TELEMETRY LOG & LIVE MUTANT CANARY LEDGER
+  // INSTRUMENT 6: APPEND-ONLY TELEMETRY LOG & MUTANT CANARY LEDGER
   // =========================================================================
   const inst4 = domEl('section', 'lsw-inst');
   inst4.setAttribute('aria-label', 'Live room=lab Telemetry Stream and Planted-Mutant Canary Ledger');
@@ -933,7 +933,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   const canaryBox = domEl('div', 'lsw-chart-box');
   const canaryHdr = domEl('div', 'lsw-chart-hdr');
   const canaryCountEl = domEl('span', 'lsw-chart-meta', MISSING);
-  canaryHdr.append(tip(domEl('span', 'lsw-chart-title', 'LIVE PLANTED-MUTANT CANARIES (SELF-AUDITING SCIENCE)'), 'lab.sweep.canaries'), canaryCountEl);
+  canaryHdr.append(tip(domEl('span', 'lsw-chart-title', 'PLANTED-MUTANT CANARIES (SELF-AUDITING SCIENCE)'), 'lab.sweep.canaries'), canaryCountEl);
   const canaryList = domEl('div', 'lsw-canary-list');
   canaryBox.append(canaryHdr, canaryList);
 
@@ -2697,7 +2697,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   btnMode.addEventListener('click', () => {
     stopReplayAnim();
     state.mode = state.mode === 'live' ? 'replay' : 'live';
-    btnMode.textContent = state.mode === 'live' ? 'MODE: LIVE' : 'MODE: REPLAY';
+    btnMode.textContent = state.mode === 'live' ? 'MODE: LATEST' : 'MODE: REPLAY';
     renderAll();
   });
 
