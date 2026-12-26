@@ -256,7 +256,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
   notice.appendChild(noticeL);
   wrap.appendChild(notice);
 
-  // === Top KPI Strip & Live CU Meter ===
+  // === Top KPI Strip & CU Meter ===
   const cu = doc.cu_budget || {};
   const { spent_cu: spentCu, cap_cu: capCu } = cu;
   const countOf = (key) => plain(doc[key]?.length);
@@ -270,7 +270,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
 
   const kpiCu = tip(domEl('div', 'lq-kpi'), 'lab.quest.cu_meter');
   const kpiCuK = domEl('div', 'lq-kpi-k');
-  kpiCuK.append(domEl('span', '', 'LIVE EXPEDITION CU METER'), domEl('span', 'lq-pill lq-st-active', `${fig(percentOf(spentCu, capCu), fixed(2))}% OF CAP`));
+  kpiCuK.append(domEl('span', '', 'CU SPENT BY THE EXPEDITION'), domEl('span', 'lq-pill lq-st-active', `${fig(percentOf(spentCu, capCu), fixed(2))}% OF CAP`));
   kpiCu.append(
     kpiCuK,
     domEl('div', 'lq-kpi-v is-neon', `${fig(spentCu, fixed(2))} / ${fig(capCu, fixed(1))} CU`),
@@ -368,15 +368,15 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
   }
 
   // =========================================================================
-  // PANEL A: Live 4-Wave Expedition Matrix (W0 -> W1 -> W2 -> W3) + room=lab
+  // PANEL A: 4-Wave Expedition Matrix (W0 -> W1 -> W2 -> W3) + room=lab
   // =========================================================================
   const panelA = domEl('section', 'lq-panel');
   panelA.id = 'lq-panel-matrix';
-  panelA.setAttribute('aria-label', 'Live 4-Wave Expedition Matrix and room=lab Live Activity Ticker');
+  panelA.setAttribute('aria-label', 'Results of the finished 4-wave expedition, and the live room=lab activity ticker');
   const hdrA = tip(domEl('div', 'lq-panel-hdr'), 'lab.quest.wave_matrix');
   const hdrAL = domEl('div', '');
   hdrAL.append(
-    domEl('div', 'lq-panel-title', 'PANEL A · LIVE 4-WAVE EXPEDITION MATRIX (W0 → W1 → W2 → W3 · C1–C5 · B1–B4)'),
+    domEl('div', 'lq-panel-title', 'PANEL A · THE FOUR WAVES, ALL FINISHED (W0 → W1 → W2 → W3 · C1–C5 · B1–B4)'),
     domEl('div', 'lq-panel-sub', 'Fail-closed Go-Gate DAG (GW0 → G8 → G2/G3/G4/G7 → G6) + live forever-append-only room=lab ticker')
   );
   const hdrAR = domEl('div', 'lq-hdr-right');

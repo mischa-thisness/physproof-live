@@ -205,7 +205,7 @@ export const LAB_SUITE_CONFIG = {
     assetPath: '/data/lab-sweep.json',
     publicPath: '/lab-sweep.json',
     hashRoute: '/#lab/sweep',
-    title: 'Live Empirical GPU Observatory — Combo A (C2 Kerr + C4 FP64 Cosmology + C3a CERN Dimuon + CROWN-BaB + MDL)',
+    title: 'GPU Sweep Results — Combo A (C2 Kerr + C4 FP64 Cosmology + C3a CERN Dimuon + CROWN-BaB + MDL)',
   },
   campaigns: {
     r2Key: null, // only a site release changes it
@@ -1245,7 +1245,7 @@ export async function runUnifiedAgentSearch(
       hits.push({
         layer: 'lab-sweep',
         id: String(sweepDoc.run_id || 'lab-sweep'),
-        title: `Live GPU Sweep: ${String(sweepDoc.title || 'Combo A')}`,
+        title: `GPU sweep: ${String(sweepDoc.title || 'Combo A')}`,
         snippet: String(sweepDoc.subtitle || '').slice(0, 220),
         url: `${origin}/lab-sweep.json`,
         score: sc + 2,
@@ -1332,7 +1332,7 @@ export function buildInspectorSkillMarkdown(origin: string): string {
     `- **Formally Modelled RISC-V OS**: \`GET ${origin}/lean-os.json\``,
     `- **Layer 6.5 Forge & Autonomous Synthesis Engine**: \`GET ${origin}/forge-status.json\`, \`GET ${origin}/engine.json\``,
     `- **Track 5B & Phase-2 Control Certificates**: \`GET ${origin}/control-cert.json\`, \`GET ${origin}/phase2-controllers.json\`, \`GET ${origin}/tours.json\``,
-    `- **Experimental & Mathematical Physics Labs (9 suites)**: \`GET ${origin}/lab.json\` (Hensen 2015 \`E4\`), \`GET ${origin}/lab-pi.json\` (The π Lab), \`GET ${origin}/lab-omnibus.json\` (${COUNTS.predictions} predictions & ${COUNTS.refutations} refutations), \`GET ${origin}/lab-zeta.json\` (Zeta & Quantum Chaos), \`GET ${origin}/lab-silicon.json\`, \`GET ${origin}/lab-quest.json\`, \`GET ${origin}/lab-sweep.json\` (Live GPU Observatory), \`GET ${origin}/lab-campaigns.json\`, \`GET ${origin}/lab-v2.json\``,
+    `- **Experimental & Mathematical Physics Labs (9 suites)**: \`GET ${origin}/lab.json\` (Hensen 2015 \`E4\`), \`GET ${origin}/lab-pi.json\` (The π Lab), \`GET ${origin}/lab-omnibus.json\` (${COUNTS.predictions} predictions & ${COUNTS.refutations} refutations), \`GET ${origin}/lab-zeta.json\` (Zeta & Quantum Chaos), \`GET ${origin}/lab-silicon.json\`, \`GET ${origin}/lab-quest.json\`, \`GET ${origin}/lab-sweep.json\` (GPU sweep results), \`GET ${origin}/lab-campaigns.json\`, \`GET ${origin}/lab-v2.json\``,
     `- **Kernel Proofs (\`nanoda_lib\` + \`con-ron\`)**: \`GET ${origin}/proofs.json\` and \`GET ${origin}/proof-<key>.ndjson.gz\``,
     `- **Epistemic Chronicle, History, Deltas & Syndication**: \`GET ${origin}/chronicle.json\`, \`GET ${origin}/history.json\`, \`GET ${origin}/changes.json\`, \`GET ${origin}/feed.xml\``,
     `- **Datasets, Citation & AI Training Opt-In**: \`GET ${origin}/datasets.json\`, \`GET ${origin}/CITATION.cff\`, \`GET ${origin}/formalization.yaml\`, \`GET ${origin}/ai.txt\`, \`GET ${origin}/.well-known/tdmrep.json\`, \`GET ${origin}/robots.txt\`, \`GET ${origin}/sitemap.xml\``,
@@ -1624,7 +1624,7 @@ export const MCP_TOOLS = [
     name: 'physproof_lab_query',
     title: 'Query Experimental & Mathematical Physics Labs',
     description:
-      `Inspect and filter all 9 PhysProof Lab manifests: summary dashboard, Empirical Validation Omnibus (${COUNTS.predictions} predictions, ${COUNTS.refutations} refutations, ${COUNTS.bands} certified bands), The π Lab (BBP, Stoneham, normality barrier), Zeta & Quantum Chaos Lab, Formally Modelled Silicon & Zero-Axiom Lab (#lab/silicon), Empirical Grounding Quest, Live Empirical GPU Sweep (#lab/sweep), Track 3 E4 Bell Test (Hensen 2015), Campaigns & Measure Bridges, and Lab v2 index.`,
+      `Inspect and filter all 9 PhysProof Lab manifests: summary dashboard, Empirical Validation Omnibus (${COUNTS.predictions} predictions, ${COUNTS.refutations} refutations, ${COUNTS.bands} certified bands), The π Lab (BBP, Stoneham, normality barrier), Zeta & Quantum Chaos Lab, Formally Modelled Silicon & Zero-Axiom Lab (#lab/silicon), Empirical Grounding Quest, GPU Sweep results (#lab/sweep), Track 3 E4 Bell Test (Hensen 2015), Campaigns & Measure Bridges, and Lab v2 index.`,
     inputSchema: {
       type: 'object',
       properties: {
@@ -3327,7 +3327,7 @@ export async function buildDatasetsCatalog(
 
   const labDistributions = [
     makeDownload('Empirical Validation Omnibus (lab-omnibus.json)', '/lab-omnibus.json', 'application/json'),
-    makeDownload('Live Empirical GPU Observatory (lab-sweep.json)', '/lab-sweep.json', 'application/json'),
+    makeDownload('GPU Sweep Results (lab-sweep.json)', '/lab-sweep.json', 'application/json'),
     makeDownload('Quantum Contextuality & Pure-Peano CIC_0 Farkas Lab (lab-magic.json)', '/lab-magic.json', 'application/json'),
     makeDownload('Constructive Yang-Mills, FMS Higgs & 3D Singer-Gribov Lab (lab-ym.json)', '/lab-ym.json', 'application/json'),
     makeDownload('Colab-GPU Empirical Grounding Campaigns & Bridges (lab-campaigns.json)', '/lab-campaigns.json', 'application/json'),
@@ -3525,9 +3525,9 @@ export async function buildDatasetsCatalog(
       '@type': 'Dataset',
       '@id': `${origin}/datasets.json#empirical-labs`,
       identifier: 'physproof:empirical-labs',
-      name: `Empirical Validation Omnibus, Live GPU Sweep & Interactive Physics Labs (${labDistributions.length} manifests)`,
+      name: `Empirical Validation Omnibus, GPU Sweep & Interactive Physics Labs (${labDistributions.length} manifests)`,
       description:
-        'Experimental verification manifests spanning the DirectPriorFree empirical omnibus, live GPU sweep observatory, Bell test E4 raw data, Pi/Zeta/Silicon/Quest labs, and pure-Peano CIC_0 quantum contextuality Farkas certificates.',
+        'Experimental verification manifests spanning the DirectPriorFree empirical omnibus, GPU sweep results, Bell test E4 raw data, Pi/Zeta/Silicon/Quest labs, and pure-Peano CIC_0 quantum contextuality Farkas certificates.',
       url: `${origin}/lab-omnibus.json`,
       liveSweepUrl: `${origin}/lab-sweep.json`,
       count: labDistributions.length,
@@ -6058,7 +6058,7 @@ export async function handleDiscoveryRoute(
             { href: `${origin}/lab-zeta.json`, type: 'application/json', title: 'Zeta, Quantum Chaos & Multipartite Entanglement Lab Manifest' },
             { href: `${origin}/lab-silicon.json`, type: 'application/json', title: 'Formally Modelled Silicon & Zero-Axiom Archaeology Lab Manifest' },
             { href: `${origin}/lab-quest.json`, type: 'application/json', title: 'Empirical Grounding Quest Split-Kernel Expedition Manifest' },
-            { href: `${origin}/lab-sweep.json`, type: 'application/json', title: 'Live Empirical GPU Sweep Observatory Manifest (#lab/sweep)' },
+            { href: `${origin}/lab-sweep.json`, type: 'application/json', title: 'GPU Sweep Results (#lab/sweep)' },
             { href: `${origin}/lab-campaigns.json`, type: 'application/json', title: 'Empirical Grounding Campaigns & Measure Bridges Manifest' },
             { href: `${origin}/lab-v2.json`, type: 'application/json', title: 'Experimental Verification Multi-Lab v2 Index' },
             { href: `${origin}/proofs.json`, type: 'application/json', title: `${COUNTS.proofs_total} nanoda_lib + con-ron Kernel Proof Closures` },
@@ -6450,7 +6450,7 @@ export async function handleDiscoveryRoute(
           '/lab-zeta.json': { get: { summary: 'Zeta, Quantum Chaos & Multipartite Entanglement Lab manifest', responses: { '200': { description: 'JSON zeta lab manifest' } } } },
           '/lab-silicon.json': { get: { summary: 'Formally Modelled Silicon & Zero-Axiom Archaeology Lab manifest (#lab/silicon)', responses: { '200': { description: 'JSON silicon lab manifest' } } } },
           '/lab-quest.json': { get: { summary: 'Empirical Grounding Quest split-kernel expedition manifest', responses: { '200': { description: 'JSON quest lab manifest' } } } },
-          '/lab-sweep.json': { get: { summary: 'Live Empirical GPU Observatory manifest (#lab/sweep — C2 Kerr, C4 FP64 Cosmology, C3a CERN Dimuon, CROWN-BaB, MDL)', responses: { '200': { description: 'JSON live GPU sweep manifest' } } } },
+          '/lab-sweep.json': { get: { summary: 'Results of the finished GPU sweep (#lab/sweep — C2 Kerr, C4 FP64 Cosmology, C3a CERN Dimuon, CROWN-BaB, MDL)', responses: { '200': { description: 'JSON GPU sweep results' } } } },
           '/lab-magic.json': { get: { summary: 'Quantum Contextuality, Stabilizer Polytopes & Pure-Peano CIC_0 Farkas Lab manifest (#lab/magic)', responses: { '200': { description: 'JSON quantum magic lab manifest' } } } },
           '/lab-ym.json': { get: { summary: 'Constructive Yang-Mills Area Law, FMS Higgs, 3D Singer-Gribov & Pure-CIC_0 Lab manifest (#lab/ym)', responses: { '200': { description: 'JSON Yang-Mills & Gribov lab manifest' } } } },
           '/lab-campaigns.json': { get: { summary: 'Colab-GPU Empirical Grounding Campaigns & 4 Measure Bridges manifest', responses: { '200': { description: 'JSON campaigns manifest' } } } },
