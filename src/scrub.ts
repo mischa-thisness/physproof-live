@@ -28,6 +28,8 @@ const RULES: ReadonlyArray<readonly [RegExp, string]> = [
   [/\/Users\/[A-Za-z0-9._-]+/g, '<home>'],
   [/\/home\/[A-Za-z0-9._-]+/g, '<home>'],
   [/\b([a-z][a-z0-9+.-]{1,20}:\/\/)[^\s/:@"'<>]*:[^\s/@"'<>]+@/gi, '$1[REDACTED]@'],
+  // The older sender of Gemini's thoughts looks for email addresses first and takes the end of such a password for one.
+  [/\b([a-z][a-z0-9+.-]{1,20}:\/\/)[^\s/:@"'<>]*:[^\s/@"'<>]*\[REDACTED_EMAIL\]/gi, '$1[REDACTED]'],
   [
     /\b(?:gh[pousr]_|github_pat_|glpat-|cf(?:ut|at|k|oat)_|op_service_account_|ops_eyJ|crsr_|whsec_|sk-|[sr]k_(?:live|test)_|xai-|hf_|npm_|pypi-|dop_v1_|tskey-|xox[a-z]-|xapp-|ya29\.|GOCSPX-)[A-Za-z0-9_.-]{10,}/g,
     '[REDACTED_TOKEN]',

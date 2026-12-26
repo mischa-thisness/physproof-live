@@ -40,6 +40,8 @@ const SECRETS = {
   'a signed web token': [j('ey', 'Jhbabcdefghi.', 'ey', 'Jzdabcdefghi.', VALUE), VALUE],
   'a bearer token': [j('Authorization: Bea', 'rer ', VALUE), VALUE],
   'a password in an address': [j('https://user:', 'hunter2hunter@', 'git.example.org/x.git'), 'hunter2'],
+  'a password with symbols in an address': [j('https://user:', 'hun!ter2$hunter@', 'git.example.org/x.git'), 'hun!ter2'],
+  'the same password after an older sender': [j('https://user:', 'hun!ter2$', '[REDACTED_EMAIL]/x.git'), 'hun!ter2'],
   'a token in an address': [j('https://example.org/x?a=1&to', 'ken=', VALUE), VALUE],
   'a named password': [j('{"db_pass', 'word": "', VALUE, '"}'), VALUE],
   'an escaped named password': [j('{\\"db_pass', 'word\\": \\"', VALUE, '\\"}'), VALUE],
