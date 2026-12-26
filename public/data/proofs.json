@@ -1438,7 +1438,7 @@
       "tier": "physproof-system · SoC Pure CIC_0 (<200ms)",
       "module": "PhysProofSoC.Q411MacTile",
       "decl": "PhysProofSoC.Q411MacTile.soc015_q411_mac_tile_headline_bundle",
-      "summary": "SOC-015 Pure-CIC_0 Q4.11 Int64 MAC silicon tile: exact split-K=8..1 associativity, lane-swap invariance, universal [-32768,32767] saturation, 4,096-term Int64 headroom, constant 4-cycle timing & 4/4 hardware mutants refuted [Tier-0 Pure CIC_0: 381 cone decls, 0 axioms, 0 quots, 0 opaques, 151.1 ms in nanoda_lib Wasm].",
+      "summary": "SOC-015 integer specification of the Q4.11 Int64 MAC tile, pure CIC_0 (about integers; PhysProofSoC.Q411Ir connects it to the printed circuit): exact split-K=8..1 associativity, lane-swap invariance, universal [-32768,32767] saturation, 4,096-term Int64 headroom, constant 4-cycle timing & 4/4 hardware mutants refuted [Tier-0 Pure CIC_0: 381 cone decls, 0 axioms, 0 quots, 0 opaques, 151.1 ms in nanoda_lib Wasm].",
       "url": "/proof-soc_q411_mac_tile_cic0.ndjson.gz",
       "gz_bytes": 107712,
       "raw_bytes": 679735,
