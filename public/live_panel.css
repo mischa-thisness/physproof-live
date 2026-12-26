@@ -72,6 +72,7 @@
 .ls-tag{margin-right:3px;font-family:var(--font);font-size:9.5px;font-weight:700;letter-spacing:.06em;color:#94a3b8}
 .is-breakthrough .ls-tag{color:#fbbf24}.is-aha .ls-tag{color:#f9a8d4}.is-measured .ls-tag{color:#5eead4}.is-physics .ls-tag{color:#6ee7b7}
 .is-dispatch .ls-tag{color:#c4a5fd}.is-action .ls-tag{color:#7dd3fc}.is-failed .ls-tag{color:#fb7185}.is-fixed .ls-tag{color:#6ee7b7}
+.ls-by{color:var(--ink-3)}
 .ls-more,.ls-link{display:inline;margin:0;padding:0;border:0;background:none;font:inherit;color:#7dd3fc;text-decoration:none;cursor:pointer}
 .ls-more:hover,.ls-link:hover{text-decoration:underline}
 .ls-extra{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:3px 0 2px}

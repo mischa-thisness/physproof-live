@@ -371,6 +371,8 @@ html.read-lg .md-body,html.read-lg .lv-md-doc,html.read-lg .lf-msg{font-size:14p
 .live-ftr{border-bottom:0;border-top:1px solid var(--rule);color:var(--ink-3);padding:3px 10px;font-size:10px}
 .live-pane.is-parallel .live-ftr,#live-tz-pill{display:none}
 .live-pane[data-wait="css"]>*,.live-pane[data-wait="rows"]>:not(.live-hdr){visibility:hidden}
+.live-pane[data-wait="rows"]>.live-hdr{position:relative}.live-pane[data-wait="rows"]>.live-hdr::after{content:"Connecting to the live feed …";position:absolute;top:calc(100% + 12px);left:10px;color:var(--ink-3);font-size:12px;animation:live-wait .2s .7s backwards}
+@keyframes live-wait{from{opacity:0}}
 .live-ftr > span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.live-ftr > span:last-child{flex-shrink:0}
 .live-title{display:inline-flex;align-items:center;gap:6px;letter-spacing:.06em;color:var(--ink);white-space:nowrap}
 .live-streams{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden}
