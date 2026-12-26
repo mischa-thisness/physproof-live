@@ -3390,7 +3390,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.19.80');
+  assert.equal(initJson.result.serverInfo.version, '0.19.81');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3423,7 +3423,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.19.80');
+    assert.equal(doc.version, '0.19.81');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -3803,7 +3803,7 @@ test('Gate 0 Contract Harness (CNL-20261208-E8E3): decoupled SSR_TOKEN_RE across
     assert.ok(m && m[1] === expectedById[id], `SSR_TOKEN_RE broke after additive class/attr refactor on #${id}`);
   }
   const withTagsMeta = { ...sampleMeta, stats: { ...sampleMeta.stats, pillar_tags: 254, pillar_modules: 189, scope_headlines: 181, max_depth: 67 } };
-  const hydratedTags = ssrInjectHeaderMetrics(htmlSrc, withTagsMeta, 'SEA', 'HTTP/3', '0.19.80');
+  const hydratedTags = ssrInjectHeaderMetrics(htmlSrc, withTagsMeta, 'SEA', 'HTTP/3', '0.19.81');
   assert.equal(hydratedTags.match(/id="stat-pillars"[^>]*>([^<]*)</)?.[1], '254 PP · L67');
   assert.equal(hydratedTags.match(/id="stat-pillars-sub"[^>]*>([^<]*)</)?.[1], '189 mod · 181 scoped');
   assert.ok(SSR_TOKEN_RE instanceof RegExp);
@@ -3844,7 +3844,7 @@ test('Gate 0 Contract Harness (CNL-20261208-E8E3): decoupled SSR_TOKEN_RE across
 
   // All canonical static header/HUD/nav IDs must still exist in public/index.html and resolve in KIND_ID (1)
   for (const id of [
-    'head-sha', 'toolchain', 'mathlib-pin', 'edge-pill', 'copy-build',
+    'head-sha', 'toolchain', 'mathlib-pin', 'edge-pill',
     'stack-toggle', 'agents-toggle', 'verify-toggle',
     'tab-index', 'tab-graph', 'tab-journal', 'tab-riscv', 'tab-soc', 'tab-control', 'tab-lab', 'live-toggle', 'tab-telemetry',
     'hud-cell-mods', 'hud-cell-pure', 'hud-cell-sorry', 'hud-cell-axioms', 'hud-cell-decls', 'hud-cell-pillars', 'hud-cell-engine',
@@ -4884,8 +4884,7 @@ test('v0.18.10 Live Active default Index sort, SSR/WS active_modules & Live draw
 
   // 1. Default Index sort mode is Live Active (13) with clean Sort labels (no "Sort:" prefix) & cold-boot guardrails intact
   assert.ok(
-    htmlSrc.includes('<select id="sort-select" class="sel sort-sel" aria-label="Sort modules">\n            <option value="13" selected>Live Active</option>') ||
-      htmlSrc.includes('<select id="sort-select" class="sel sort-sel" aria-label="Sort modules">\r\n            <option value="13" selected>Live Active</option>'),
+    /<select id="sort-select" class="sel sort-sel" aria-label="Sort modules">\s+<option data-tip-key="idx\.sort\.13" value="13" selected>Live Active<\/option>/.test(htmlSrc),
     '#sort-select must place Live Active (13) first and selected by default without "Sort:" prefix'
   );
   assert.ok(appSrc.includes('let sortMode = 13;') && appSrc.includes('let autoLiveCols = true;'));
@@ -5614,7 +5613,7 @@ test('v0.18.38 Left-pinned Pulse pill, cross-feed LEAN/WARN filters, 5th TELEMET
   assert.equal(resizeEv._telSearchPrefix, 'Ran ');
 
   // 4. Universal Agent Prompt button in footer & open-CORS /agent-prompt.txt route
-  assert.ok(htmlSrc.includes('id="copy-agent-prompt"') && htmlSrc.indexOf('id="copy-agent-prompt"') < htmlSrc.indexOf('id="copy-build"'));
+  assert.ok(htmlSrc.includes('id="copy-agent-prompt"'));
   assert.ok(workerSrc.includes("'/agent-prompt.txt'") && workerSrc.includes("pathname === '/agent-prompt.txt'"));
   for (const toolName of [
     'physproof_overview', 'physproof_lean_query', 'physproof_proofs_list', 'physproof_silicon_status',
@@ -6583,8 +6582,8 @@ test('v0.18.82 INDEX live freshness gating, zero lazy-vendor IN-FLIGHT leaks, & 
   assert.ok(appJs.includes('const fresh = ts > 0 && Date.now() - ts <= BUILD_STALE_MS;'));
   assert.ok(appJs.includes("if (status === 'working' && !fresh) status = wallMs > 0 || cb || bw ? 'built' : 'active';"));
   assert.ok(appJs.includes("isFresh ? ['#ig-work', 'LIVE', 'st-pill st-work'] : li ? ['', 'TRACED', 'st-traced']"));
-  assert.ok(appJs.includes("slot.sLdot.classList.toggle('is-stale', !hideDot && !isFresh);"));
-  assert.ok(appCss.includes('.c-ldot.is-stale{') && appCss.includes('.st-vend,.st-traced{'));
+  assert.ok(appJs.includes('hideDot = !isW && !isFresh;'), 'the row dot must disappear once the activity is no longer fresh');
+  assert.ok(appCss.includes('.st-vend,.st-traced{'));
 
   // 2. Virtual IN-FLIGHT synthesis: strictly PhysProof.<Area>.<Mod>, post-head_ts, fresh/recent only (never OAI/TauCeti/Mathlib or 2-segment tags)
   assert.ok(appJs.includes("!p.startsWith('PhysProof.')"));

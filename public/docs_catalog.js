@@ -379,7 +379,7 @@ function buildDocCard(doc, compact, onOpenDoc) {
   card.dataset.tipKey = `docs.type_${doc.doc_type}`;
   card.dataset.tipLive = `${repoInfo.slug}/${doc.path} · ${formatDocDate(doc.date)}`;
 
-  // Row 1: Archetype symbol + human label | Title | Tabular Date + Recency
+  // Row 1: type, date and recency. The title follows on its own line (compact mode keeps all in one row).
   const top = document.createElement('div');
   top.className = 'docs-card-top';
 
@@ -408,8 +408,10 @@ function buildDocCard(doc, compact, onOpenDoc) {
   relTxt.textContent = relLabel;
 
   dateCol.append(dateTxt, relTxt);
-  top.append(badge, title, dateCol);
+  if (compact) top.append(badge, title, dateCol);
+  else top.append(badge, dateCol);
   card.appendChild(top);
+  if (!compact) card.appendChild(title);
 
   // Row 2: Plain-English summary (Cards mode)
   if (!compact && doc.summary) {

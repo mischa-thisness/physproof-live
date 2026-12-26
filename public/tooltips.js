@@ -301,7 +301,17 @@ export async function initTooltips(initialHoverEl = null, ctx = null) {
     return fallback;
   }
 
+  // A menu button keeps quiet while its menu is open, or its tip would cover the choices.
+  const openMenuSel = `[aria-haspopup][aria-expanded="true"]${CSS.supports('selector(:open)') ? ',select:open' : ''}`;
+
+  /** Left edge beside a menu row, on the side with room; null when neither side has any. */
+  function besideRow(r, tipW) {
+    if (r.right + 10 + tipW <= window.innerWidth) return r.right + 10;
+    return r.left - 10 - tipW >= 0 ? r.left - 10 - tipW : null;
+  }
+
   function show(targetEl, leafEl, tip, fromFocus) {
+    if (targetEl.matches(openMenuSel)) return;
     activeTarget = targetEl;
     const liveNote = !tip.isFallback ? collectLiveFootnote(w, leafEl, targetEl) : '';
     headEl.hidden = !(tip.title || tip.tag);
@@ -328,13 +338,16 @@ export async function initTooltips(initialHoverEl = null, ctx = null) {
     }
 
     const r = targetEl.getBoundingClientRect();
+    const rowX = targetEl.matches('option,[role="option"]') ? besideRow(r, tipEl.offsetWidth) : null;
     const args = [
       Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height),
       tipEl.offsetWidth || 400, tipEl.offsetHeight || 136,
       window.innerWidth || 1280, window.innerHeight || 720,
     ];
     const packed = w.e.layout_box_at(...args, fromFocus ? -1 : lastClientX);
-    tipEl.style.transform = `translate3d(${Number(packed >> 32n) | 0}px,${Number(packed & 0xffffffffn) | 0}px,0)`;
+    const x = rowX ?? (Number(packed >> 32n) | 0);
+    const y = rowX === null ? Number(packed & 0xffffffffn) | 0 : Math.max(10, Math.min(r.top, window.innerHeight - tipEl.offsetHeight - 10));
+    tipEl.style.transform = `translate3d(${Math.round(x)}px,${Math.round(y)}px,0)`;
     tipEl.classList.add('is-visible');
 
     if (fromFocus && targetEl) {
@@ -364,7 +377,9 @@ export async function initTooltips(initialHoverEl = null, ctx = null) {
     const m = findMatch(leafEl);
     if (!m) { if (activeTarget || pendingTarget) hide(); return; }
     const { el: targetEl, tip } = m;
-    if (!fromFocus && suppressedTarget && (suppressedTarget === targetEl || suppressedTarget.contains(targetEl))) {
+    // The press that opened a native menu must not silence the tips of its options.
+    const ownOption = targetEl.tagName === 'OPTION' && suppressedTarget?.tagName === 'SELECT';
+    if (!fromFocus && suppressedTarget && !ownOption && (suppressedTarget === targetEl || suppressedTarget.contains(targetEl))) {
       stashTitles(leafEl, targetEl);
       return;
     }

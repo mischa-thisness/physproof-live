@@ -5,6 +5,25 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.81] - 2026-12-26
+
+### Added
+- **Way Back From the Graph (`public/app.js`):** an INDEX button returns to the module page from which the graph was opened.
+- **Rollovers (`crates/physproof-tips`):** one text for each of the 19 areas in the area menu, one for each sort order, and one for each of the five parts of the score on a module page.
+
+### Changed
+- **Menus (`public/app.css`, `public/index_toolbar.css`):** the area menu is as narrow as its longest name and shows all areas without scrolling. All drop-downs open as the same dark panel, where the browser supports it.
+- **Module Page (`public/dossier_ui.js`):** five labeled bars replace the line `S_K:... S_T:...`.
+- **Documents (`public/docs_catalog.js`, `public/lean_viewer.css`):** the list is as wide as an open document, and type and date stand above the title.
+- **Index (`public/index_toolbar.js`):** the dot in a row shows only work of the last five minutes. The MODULES widget says "file edits" instead of "commits", because it adds up the commits of each file.
+
+### Removed
+- **Build Command in the Footer (`public/index.html`).**
+
+### Fixed
+- **Long Names on Module Pages (`public/lean_viewer.css`):** theorem names and references wrap, tables stack on phones, and the last section loads its stylesheet.
+- **Live Feed (`src/scrub.ts`):** the removal of passwords inside web addresses was completed.
+
 ## [0.19.80] - 2026-12-26
 
 ### Added

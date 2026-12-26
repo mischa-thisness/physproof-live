@@ -42,6 +42,13 @@ export const AREA_GLYPHS = Object.freeze({
   'lake/Mathlib': '#ag-mathlib',
 });
 
+// Core areas with their own rollover text in tips.wasm (`idx.area.<name>`).
+const AREA_TIPS = new Set([
+  'Physics', 'Foundations', 'ThirdParty', 'Analysis', 'Validation', 'Targets', 'Algebra', 'Geometry',
+  'vendor/EllipticPdes', 'QuantumInfo', 'Util', 'Combinatorics', 'NumberTheory', 'Mathlib', 'Axioms',
+  'Topology', '(Root)', 'CategoryTheory', 'Computable',
+]);
+
 export function areaGlyphId(name) {
   return AREA_GLYPHS[name] || '#ag-all';
 }
@@ -111,7 +118,7 @@ export function createIndexToolbar(api) {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = state.areaFilter === val ? 'idx-pop-item active' : 'idx-pop-item';
-      b.dataset.tipKey = 'idx.area_pop.item';
+      b.dataset.tipKey = AREA_TIPS.has(name) ? `idx.area.${name}` : 'idx.area_pop.item';
       b.setAttribute('role', 'option');
       b.setAttribute('aria-selected', state.areaFilter === val ? 'true' : 'false');
       const nm = document.createElement('span');
@@ -443,7 +450,7 @@ export function renderHudMicroViz({ el, wasmInstance, wasmMemory, meta, proofMap
     for (let i = 0; i < B; i++) pts.push([+(1 + ((W - 2) * i) / (B - 1)).toFixed(1), +(H - 2 - ((H - 4) * Math.sqrt(hv[89 + i] / maxB))).toFixed(1)]);
     const lineD = pts.map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${x} ${y}`).join(' ');
     svg.append(svgNode('path', { d: `${lineD} L${W - 1} ${H - 1} L1 ${H - 1} Z`, class: 'hsvg-area-live' }), svgNode('path', { d: lineD, class: 'hsvg-line-live' }), svgNode('circle', { cx: pts[B - 1][0], cy: pts[B - 1][1], r: 1.8, class: 'hsvg-dot-live' }));
-    mountHudViz(el, 'hud-viz-mods', svg, `${recent14} active ≤14d · ${fmtCompactNum(totalRev)} commits`);
+    mountHudViz(el, 'hud-viz-mods', svg, `${recent14} active ≤14d · ${fmtCompactNum(totalRev)} file edits`);
   }
   {
     const areas = []; let fullPure = 0;

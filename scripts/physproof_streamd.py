@@ -47,6 +47,8 @@ SCRUB_RULES: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"/Users/[A-Za-z0-9._-]+"), "<home>"),
     (re.compile(r"/home/[A-Za-z0-9._-]+"), "<home>"),
     (re.compile(r"\b([a-z][a-z0-9+.-]{1,20}://)[^\s/:@\"'<>]*:[^\s/@\"'<>]+@", re.IGNORECASE), r"\1[REDACTED]@"),
+    # The older sender of Gemini's thoughts looks for email addresses first and takes the end of such a password for one.
+    (re.compile(r"\b([a-z][a-z0-9+.-]{1,20}://)[^\s/:@\"'<>]*:[^\s/@\"'<>]*\[REDACTED_EMAIL\]", re.IGNORECASE), r"\1[REDACTED]"),
     (re.compile(r"\b(?:gh[pousr]_|github_pat_|glpat-|cf(?:ut|at|k|oat)_|op_service_account_|ops_eyJ|crsr_|whsec_|sk-|[sr]k_(?:live|test)_|xai-|hf_|npm_|pypi-|dop_v1_|tskey-|xox[a-z]-|xapp-|ya29\.|GOCSPX-)[A-Za-z0-9_.-]{10,}"), "[REDACTED_TOKEN]"),
     (re.compile(r"\b(?:AKIA|ASIA|ABIA|ACCA)[A-Z0-9]{16}\b"), "[REDACTED_TOKEN]"),
     (re.compile(r"\bAIza[A-Za-z0-9_-]{30,}"), "[REDACTED_TOKEN]"),
