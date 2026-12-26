@@ -16,6 +16,7 @@ import {
   type SessionScalarRow,
 } from './session_agg';
 import { downsampleBuildSamplesForWire } from './build_wire';
+import { describeVisitor, parseOwnRules, visitEvent, VisitFacts, type OwnRules, type StoredVisitEvent, type Visitor, type VisitorRecord } from './visits';
 import type {
   ArchiveChunkMeta,
   ArchiveManifest,
@@ -325,6 +326,23 @@ type TelemetryArchiveSyncResult = {
   total_sessions: number;
 };
 
+/** The parts of a stored session that say who the visitor is. */
+function visitorRecord(s: StoredSessionRow): VisitorRecord {
+  let detail: SessionDetail | null = null;
+  try {
+    detail = JSON.parse(s.payload_json) as SessionDetail;
+  } catch (_) {}
+  return {
+    client: detail?.client,
+    edge: detail?.edge,
+    actorClass: s.actor_class || (s.is_bot === 1 ? 'bot' : 'human'),
+    browser: s.browser || '',
+    os: s.os || '',
+    gpu: s.gpu_summary || '',
+    durationMs: s.last_seen - s.first_seen,
+  };
+}
+
 export class TelemetryHub extends DurableObject<Env> {
   private counters: HubCounters = {
     first_seq: 0,
@@ -334,6 +352,7 @@ export class TelemetryHub extends DurableObject<Env> {
     total_sessions: 0,
     archived_up_to_seq: 0,
   };
+  private visitFacts: VisitFacts | null = null;
   private latestBuildCache: BuildSnapshot | null = null;
   private latestBuildLoaded = false;
   private latestBuildFlushedAt = 0;
@@ -1465,6 +1484,67 @@ export class TelemetryHub extends DurableObject<Env> {
       has_more: off + rows.length < total,
       sessions: rows.map((r) => this.formatSession(r, now)),
     };
+  }
+
+  /**
+   * The short view behind the telemetry feed: the events of a page in a few numbers each, and who sent them. Newest first
+   * without `after_seq`. It reads what is stored and changes nothing.
+   */
+  async getVisitsPage(opts: { before_seq?: number; after_seq?: number; limit?: number } = {}) {
+    const lim = Math.max(1, Math.min(2000, Math.floor(opts.limit || 1500)));
+    const isForward = typeof opts.after_seq === 'number' && opts.after_seq > 0;
+    const edge = Math.floor(isForward ? opts.after_seq! : opts.before_seq || Number.MAX_SAFE_INTEGER);
+    const rows = this.ctx.storage.sql
+      .exec<StoredVisitEvent & { sid: string }>(
+        // The first thousand live events have only their summary.
+        `SELECT seq, ts, sid, kind, summary, json_extract(payload, '$.client.path') AS path,
+          json_extract(payload, '$.client.cls') AS cls, json_extract(payload, '$.client.fcpMs') AS fcp
+        FROM (SELECT *, CASE WHEN json_valid(payload_json) THEN payload_json END AS payload FROM telemetry_events) WHERE seq ${isForward ? '>' : '<'} ? ORDER BY seq ${isForward ? 'ASC' : 'DESC'} LIMIT ?`,
+        edge,
+        lim
+      )
+      .toArray();
+    const rules = parseOwnRules((this.env as { OWN_VISITS?: string }).OWN_VISITS);
+    const sids = [...new Set(rows.map((r) => r.sid))];
+    const visitors: Visitor[] = [];
+    const indexOf = new Map<string, number>();
+    for (let i = 0; i < sids.length; i += 90) {
+      const some = sids.slice(i, i + 90);
+      for (const s of this.ctx.storage.sql.exec<StoredSessionRow>(
+        `SELECT * FROM sessions WHERE sid IN (${some.map(() => '?').join(',')})`,
+        ...some
+      )) {
+        indexOf.set(s.sid, visitors.length);
+        visitors.push(describeVisitor(s.sid, visitorRecord(s), rules, s.last_seen));
+      }
+    }
+    const seqs = rows.map((r) => r.seq);
+    const { first_seq, latest_seq, total_events, first_ts } = this.readBounds();
+    const oldest = seqs.length ? Math.min(...seqs) : 0;
+    return {
+      first_seq,
+      latest_seq,
+      total_events,
+      first_ts,
+      next_before_seq: oldest,
+      has_more_before: oldest > first_seq && first_seq > 0,
+      has_more_after: seqs.length > 0 && Math.max(...seqs) < latest_seq,
+      visitors,
+      events: rows.map((r) => visitEvent(r, indexOf.get(r.sid) ?? -1)),
+      ...this.visitFactsOf(rules).summary(),
+    };
+  }
+
+  private visitFactsOf(rules: OwnRules): VisitFacts {
+    const facts = (this.visitFacts ||= new VisitFacts());
+    for (const s of this.ctx.storage.sql.exec<StoredSessionRow>(
+      "SELECT * FROM sessions WHERE last_seen >= ? AND (actor_class IN ('agent', 'bot') OR is_bot = 1)",
+      facts.upTo
+    )) {
+      const record = visitorRecord(s);
+      facts.note(s.sid, record, describeVisitor(s.sid, record, rules, s.last_seen), s.first_seen, s.last_seen);
+    }
+    return facts;
   }
 
   /**
