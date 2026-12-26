@@ -5,7 +5,7 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.19.76] - 2026-12-26
+## [0.19.77] - 2026-12-26
 
 ### Added
 - **Control Registers and Exceptions on the Proved Processor (`public/core64.wasm`, `public/core64.js`, `public/lab_core.js`, `public/rv64_asm.js`, `public/core64_programs.js`, `tests/lab_core_csr.test.mjs`):** the circuit on `#lab/core` now has the control registers of the RISC-V model and jumps to the program's own handler at an exception. The proof covers this for every program. New examples: a handler that carries out an instruction which the circuit lacks, and six exceptions in a row. The page shows the control registers and compares them after every instruction too. The circuit still runs only in machine mode without memory protection, and neither it nor the model has interrupts. The page says so.
@@ -14,6 +14,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - **Control Registers of the RISC-V Emulator (`crates/physproof-riscv`, `public/riscv.wasm`):** it accepted values that the model does not allow, lacked the registers of supervisor mode, and differed in counters, `mret` and the edges of memory protection. The images of the operating system on `#os` run as before, except for bits of `mstatus`.
 - **Names of Unknown Instructions (`crates/physproof-riscv`):** some words that are no instruction were shown as a shift or an addition. They are now shown as `.word`.
+
+## [0.19.76] - 2026-12-26
+
+### Fixed
+- **Lean Source View (`public/live_panel.css`, `public/live_visits.js`):** since 0.19.70 the code stood at the right edge, because the LIVE panel used the same class name for one of its lines. The class of the panel has its own name now.
+- **"OPEN #LIVE" on the Lab Pages (`public/app.js`):** since 0.19.75 the button was missing on three pages and did nothing on `#lab/sweep`.
+
+### Added
+- **Two Tests (`tests/ui_consistency.test.mjs`):** the lab gets every function that it asks for, and the LIVE panel and the source view share no class name.
 
 ## [0.19.75] - 2026-12-26
 

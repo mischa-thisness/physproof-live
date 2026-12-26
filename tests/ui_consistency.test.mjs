@@ -203,3 +203,25 @@ test('UI Consistency Gate 5: #idx-sprite nav symbols & viz_kit.js strict CSP/ico
   }
   assert.deepEqual(badIconCalls, [], `Unknown viz_kit icon references:\n${badIconCalls.join('\n')}`);
 });
+
+test('The lab pages get every function that lab.js asks for', () => {
+  const lab = fs.readFileSync(path.join(PUBLIC, 'lab.js'), 'utf8');
+  const app = fs.readFileSync(path.join(PUBLIC, 'app.js'), 'utf8');
+  const asked = lab.match(/const \{([^}]*\bonOpenLive\b[^}]*)\} = hooks;/);
+  assert.ok(asked, 'lab.js no longer takes its functions from `hooks`');
+  const start = app.indexOf('await mountLabCockpit(');
+  assert.ok(start > 0, 'app.js no longer mounts the lab');
+  const given = app.slice(start, app.indexOf('\n    });', start));
+  const missing = asked[1].split(',').map((s) => s.trim()).filter((k) => k && !new RegExp(`\\b${k}:`).test(given));
+  assert.deepEqual(missing, [], `app.js does not pass: ${missing.join(', ')}. A button of the lab then does nothing, without an error.`);
+});
+
+test('The LIVE panel and the source view share no class name', () => {
+  const names = (file) => {
+    const css = stripComments(fs.readFileSync(path.join(PUBLIC, file), 'utf8'));
+    return new Set([...css.matchAll(/([^{}]+)\{/g)].flatMap((m) => [...m[1].matchAll(/\.(lv-[\w-]+)/g)].map((c) => c[1])));
+  };
+  const viewer = names('lean_viewer.css');
+  const shared = [...names('live_panel.css')].filter((c) => viewer.has(c));
+  assert.deepEqual(shared, [], `in both style sheets: ${shared.join(', ')}. The one loaded last changes the other view.`);
+});

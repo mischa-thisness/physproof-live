@@ -482,7 +482,7 @@ export function createVisitSource({ isVisible, onChange }) {
     const now = JSON.stringify([s, isOpen]);
     if (now === drawnTop) return;
     drawnTop = now;
-    const line = node('div', 'lv-line');
+    const line = node('div', 'lv-today');
     line.append(node('b', '', 'Today from outside'), node('span', '', `${num(s.total)} ${s.total === 1 ? 'event' : 'events'}`));
     const bar = node('div', 'lv-bar');
     bar.setAttribute('aria-hidden', 'true');

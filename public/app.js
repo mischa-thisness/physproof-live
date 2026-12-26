@@ -1623,6 +1623,7 @@ async function ensureLabMounted(initialTab = null) {
       onTabChange: (t) => { const nh = t === 'bell' ? '#lab' : `#lab/${t}`; if (currentMode === 'lab' && location.hash !== nh) history.replaceState(null, '', nh); },
       onVerifyProof: (k) => ensureKernelDrawer(true, k),
       onOpenSource: (m, o) => openLeanViewer(m, o),
+      onOpenLive: () => toggleLive(true, 'main'),
       onSwitchView: (v, sub) => switchView(v, sub),
       getProofMap: () => proofMap,
       onOpenInIndex: openInIndex,
