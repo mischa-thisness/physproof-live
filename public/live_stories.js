@@ -1,0 +1,732 @@
+// PhysProof Live — the list below the machines: one short entry for each thing that happened (lazy, +0 B cold boot)
+// An entry has a tag, a plain title and a sentence or two. It comes from one of four places:
+//   1. /data/live-stories.json: the news so far, rewritten in plain words by hand
+//   2. dispatches sent after that file was written
+//   3. the records of the builds
+//   4. the lines this room has loaded: checks, errors and what the agents did
+// Nothing is dropped from the log: every line is still there under RAW.
+
+const { parseDispatchEvent } = await import(`./live_gap_sync.js${new URL(import.meta.url).search}`);
+const { isOurs, plainName, splitDescription, targetName } = await import(`./live_machines.js${new URL(import.meta.url).search}`);
+
+export const STORY_FILTERS = ['ALL', 'PHYSICS', 'AHA', 'DISPATCH', 'ACTIONS', 'BUILDS', 'AGENTS'];
+
+const FILTER_OF_TAG = {
+  BREAKTHROUGH: 'PHYSICS', PHYSICS: 'PHYSICS', MEASURED: 'PHYSICS', AHA: 'AHA', DISPATCH: 'DISPATCH', ACTION: 'ACTIONS',
+  BUILT: 'BUILDS', CHECKED: 'BUILDS', FIXED: 'BUILDS', FAILED: 'BUILDS', STOPPED: 'BUILDS', WORK: 'AGENTS',
+};
+const MIN = 60000;
+const DAY = 24 * 60 * MIN;
+const num = (n) => Number(n || 0).toLocaleString('en-US');
+const plural = (n, one, many = `${one}s`) => `${num(n)} ${n === 1 ? one : many}`;
+
+/** `3 h 26 min`, `3 min 40 s` */
+export function spanText(ms) {
+  const s = Math.max(0, Math.round((Number(ms) || 0) / 1000));
+  if (s >= 3600) return `${Math.floor(s / 3600)} h ${Math.floor((s % 3600) / 60)} min`;
+  return s >= 600 ? `${Math.floor(s / 60)} min` : s >= 60 ? `${Math.floor(s / 60)} min${s % 60 ? ` ${s % 60} s` : ''}` : `${s} s`;
+}
+
+export function matchesStory(story, filter, query = '') {
+  const own = story.filter || FILTER_OF_TAG[story.tag];
+  // A breakthrough is an aha moment too, and an aha about physics is physics.
+  const shown = filter === 'ALL' || own === filter
+    || (filter === 'AHA' && story.tag === 'BREAKTHROUGH') || (filter === 'PHYSICS' && Boolean(story.physics));
+  if (!shown) return false;
+  const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length) return true;
+  const text = [story.tag, story.title, story.body, ...(story.more || []).flat()].join(' ').toLowerCase();
+  return words.every((w) => text.includes(w));
+}
+
+/** The first whole sentences of a text, up to about `max` characters, and what follows them. */
+export function firstSentences(text, max = 220) {
+  const clean = String(text || '').replace(/`/g, '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return [clean, ''];
+  const parts = clean.split(/(?<=[.!?])\s+(?=[A-Z0-9“"(])/);
+  let head = parts.shift();
+  while (parts.length && head.length + parts[0].length < max) head += ` ${parts.shift()}`;
+  if (head.length <= max * 1.4) return [head, parts.join(' ')];
+  const cut = head.lastIndexOf(' ', max);
+  return [`${head.slice(0, cut)} …`, clean];
+}
+
+/**
+ * News that came after the file of plain entries was written. A sender can add `tag=`, `plain=` and `say=` with a plain
+ * title and sentence. Without them the entry shows the start of what was sent.
+ */
+export function storiesFromDispatches(events, { through = 0, entries = new Set() } = {}) {
+  const out = new Map();
+  for (const ev of events) {
+    if (!(ev.seq > through)) continue;
+    const dp = parseDispatchEvent(ev.text, ev.module);
+    if (!dp || entries.has(dp.journal)) continue;
+    const field = (name) => (new RegExp(`\\|\\s*${name}=([^|]+)`).exec(ev.text)?.[1] || '').trim();
+    const plain = field('plain');
+    const tag = Object.hasOwn(FILTER_OF_TAG, field('tag')) ? field('tag') : 'DISPATCH';
+    const [head] = firstSentences(plain || dp.title || dp.summary, 120);
+    const title = /[.!?…]$/.test(head) ? head : `${head}.`;
+    const [body, rest] = firstSentences(field('say') || (dp.title || plain ? dp.summary : ''), 200);
+    const more = [];
+    if (field('say') && dp.summary) more.push(['As it was sent', dp.summary]);
+    else if (rest) more.push([rest]);
+    if (dp.physics) more.push(['Physics', dp.physics]);
+    if (dp.obstacle) more.push(['What was in the way', dp.obstacle]);
+    // The site and the sender both announce a milestone, so the same title can come twice.
+    const key = dp.journal && dp.journal !== 'latest' ? dp.journal : title;
+    if (!out.has(key)) out.set(key, { id: `d${ev.seq}`, ts: ev.ts, tag, title, body, more, model: ev.model, entry: key === dp.journal ? key : '' });
+  }
+  return [...out.values()];
+}
+
+const isBuild = (r) => (Number(r.tally?.built) || r.module_count || 0) > 0;
+const builtOf = (r) => Number(r.tally?.built) || r.module_count || 0;
+const endOf = (r) => r.finished_at || r.updated_at || r.started_at;
+const isLarge = (r) => builtOf(r) >= 100 || endOf(r) - r.started_at >= 10 * MIN;
+const isGate = (target) => /(RootGates|Gates)\b/.test(String(target || ''));
+
+/** Builds that ended: a large one has an entry of its own, the short ones of a day share one. */
+export function storiesFromRuns(runs, { statusOf, notesOf = () => null }) {
+  const out = [];
+  const short = new Map();
+  for (const r of runs) {
+    const state = statusOf(r);
+    if (state === 'running' || !isBuild(r)) continue;
+    const ts = endOf(r);
+    const done = state === 'completed';
+    if (!isLarge(r)) {
+      const day = new Date(ts).toDateString();
+      const s = short.get(day) || { ts: 0, n: 0, ended: 0, files: 0 };
+      s.ts = Math.max(s.ts, ts);
+      s.n++;
+      s.files += builtOf(r);
+      if (!done) s.ended++;
+      short.set(day, s);
+      continue;
+    }
+    const name = targetName(r.target);
+    const seen = notesOf(r.run_id);
+    const bad = done ? '' : [...(seen?.failed || [])][0];
+    const time = spanText(ts - r.started_at);
+    const files = plural(builtOf(r), 'file');
+    const where = [r.cpu_cores ? `${r.cpu_cores} cores` : '', r.gcp_region || ''].filter(Boolean).join(' in ');
+    out.push({
+      id: `r${r.run_id}`, ts, model: seen?.model,
+      tag: done ? (isGate(r.target) ? 'CHECKED' : 'BUILT') : bad ? 'FAILED' : 'STOPPED',
+      title: done ? `${name} ${isGate(r.target) ? 'passed' : 'compiled'}.`
+        : bad ? `${name} failed at ${plainName(bad)}.` : state === 'failed' ? `${name} ended early.` : `${name} went silent.`,
+      // A build that was stopped or ran out of time is recorded as failed too, so "failed" needs an error line.
+      body: done ? `${files} in ${time}.` : `After ${time}, with ${files} compiled.${bad || state !== 'failed' ? '' : ' That can also mean that somebody stopped it.'}`,
+      more: [
+        ...(where ? [['Machine', `${[r.provider, where].filter(Boolean).join(', ')}.`]] : []),
+        ...(r.tally?.warn ? [['Warnings', `${num(r.tally.warn)}. Most are about style, and none stops a proof.`]] : []),
+      ],
+    });
+  }
+  for (const [day, s] of short) {
+    out.push({
+      id: `s${day}`, ts: s.ts, tag: 'BUILT', title: s.n === 1 ? 'One short build.' : `${s.n} short builds.`,
+      body: `${s.ended ? `${num(s.n - s.ended)} finished, ${num(s.ended)} ended early. ` : ''}${plural(s.files, 'file')} compiled${s.n > 1 ? ' altogether' : ''}.`,
+    });
+  }
+  return out;
+}
+
+const hash = (text) => [...String(text)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+
+/** A picture of the physics in one of the landmark files that a large build has checked again. */
+export function storyFromPictures(run, modules, pictures, { running = false } = {}) {
+  const mods = [...new Set(modules.map((m) => m.module))].filter((m) => pictures[m]);
+  if (!mods.length) return null;
+  const mod = running ? mods[0] : mods[hash(run.run_id) % mods.length];
+  const [picture, tryIt] = pictures[mod];
+  const [title, ...rest] = picture.split(/(?<=[.?!])\s+(?=[A-Z0-9“"])/);
+  const others = mods.length - 1;
+  return {
+    id: `p${run.run_id}`, ts: running ? run.started_at : endOf(run) - 1, tag: 'PHYSICS', title, body: rest.join(' '), module: mod,
+    more: [
+      ...(tryIt ? [['Try it', tryIt]] : []),
+      ['Why now', `${running ? 'The build above has' : 'A large build'} just checked its proof again${others ? `, with ${plural(others, 'other landmark file')}` : ''}.`],
+    ],
+  };
+}
+
+/** Things worth doing, from the builds of the last day. Each says what was counted. */
+export function storiesToActOn(runs, { statusOf, getSnapshot, notesOf = () => null, nowMs }) {
+  const out = [];
+  const recent = runs.filter((r) => nowMs - endOf(r) < DAY && isBuild(r)).sort((a, b) => a.started_at - b.started_at);
+  const modsOf = (r) => new Set((getSnapshot(r.run_id)?.modules || []).map((m) => m.module));
+  for (const r of recent) {
+    const seen = notesOf(r.run_id);
+    if (statusOf(r) !== 'running' || !seen?.failedAt || nowMs - seen.failedAt < 10 * MIN) continue;
+    out.push({
+      id: `a-late-${r.run_id}`, ts: seen.failedAt + 10 * MIN, tag: 'ACTION', title: `${targetName(r.target)} can’t pass any more.`,
+      body: `It hit an error ${spanText(nowMs - seen.failedAt)} ago and is still compiling. Stopping it frees a machine.`,
+      more: [['The error', `In ${[...seen.failed].map(plainName).join(', ')}.`]],
+    });
+  }
+  let best = null;
+  for (let i = 0; i < recent.length; i++) {
+    const a = modsOf(recent[i]);
+    for (let j = i + 1; j < recent.length; j++) {
+      if (recent[j].started_at >= endOf(recent[i])) continue; // only builds that ran side by side
+      const b = modsOf(recent[j]);
+      const both = [...b].filter((m) => a.has(m)).length;
+      if (both >= 100 && both >= b.size / 2 && both > (best?.both || 0)) best = { both, of: b.size, first: recent[i], second: recent[j] };
+    }
+  }
+  if (best) {
+    out.push({
+      id: `a-twice-${best.second.run_id}`, ts: Math.min(endOf(best.second), nowMs), tag: 'ACTION',
+      title: `Two machines compiled the same ${num(best.both)} files.`,
+      body: `That is ${Math.round((100 * best.both) / best.of)}% of the work of the second one. One machine could do it for both.`,
+      more: [['Which', `${targetName(best.first.target)}, and ${targetName(best.second.target)}.`]],
+    });
+  }
+  // The same library file compiled by builds one after the other: its result could have been kept.
+  const count = new Map();
+  let libMs = 0;
+  let allMs = 0;
+  for (const r of recent) {
+    for (const m of getSnapshot(r.run_id)?.modules || []) {
+      const ms = Number(m.elapsed_ms) || 0;
+      allMs += ms;
+      if (isOurs(m.module)) continue;
+      const before = count.get(m.module) || 0;
+      if (before) libMs += ms;
+      count.set(m.module, before + 1);
+    }
+  }
+  const again = [...count.values()].filter((n) => n > 1).length;
+  if (again >= 200 && libMs >= allMs * 0.2) {
+    out.push({
+      id: 'a-library', ts: Math.max(...recent.map((r) => Math.min(endOf(r), nowMs))), tag: 'ACTION',
+      title: `${num(again)} library files were compiled more than once in a day.`,
+      body: `That took ${Math.round((100 * libMs) / allMs)}% of the compile time. Keeping the compiled files between machines could save most of it.`,
+      more: [['How it was counted', 'Library files are the ones outside PhysProof. The times of single files are added up, and eight run side by side.']],
+    });
+  }
+  return out;
+}
+
+const AXIOM_RE = /'([^']+)' depends on axioms: \[([^\]]*)(\]?)/;
+const NO_AXIOM_RE = /'([^']+)' does not depend on any axioms/;
+const AXIOM_TAIL_RE = /^\s*[\w.]+[,\]]\s*$/;
+const LAKE_RE = /^(✔|⚠|ℹ|✖)\s*\[\d+\/\d+\]\s+(?:\(Optional\)\s+)?(?:Built|Building|Replayed)\s+([\w.'-]+)/;
+const ERROR_RE = /^error: (\S+\.lean):(\d+):\d+: (.+)/s;
+const SORRY_RE = /^warning: (\S+\.lean):(\d+):\d+: declaration uses ['`"]sorry/;
+const LEAN_AXIOMS = new Set(['propext', 'Classical.choice', 'Quot.sound']);
+const TOOL_KINDS = [[/^(read|view|open)_/, 'read'], [/^(edit|write|replace|create)_/, 'edit'], [/^run_/, 'run']];
+
+/** `vendor/lib/OAI/Number/Pi.lean` is the module `OAI.Number.Pi`. */
+const moduleOfPath = (path) => path.replace(/\\/g, '/').replace(/^(\.\/)*(?:(?:vendor|\.lake\/packages)\/[^/]+\/)?/, '').replace(/\.lean$/, '').replace(/\//g, '.');
+
+/** Collects what one room's lines say. `note` takes them in any order, `stories` puts them in words. */
+export function createLineStories(room) {
+  const agent = new Map(); // tool calls and thoughts
+  const axioms = new Map();
+  const files = new Map(); // per file: error lines and the first time it compiled afterwards
+  const gaps = new Map(); // per file: the lines of statements without a proof
+  const passes = new Map(); // finished runs of the operating system and chip checks
+  const news = new Map();
+
+  function noteLean(ev) {
+    const text = ev.text;
+    if (AXIOM_RE.test(text) || NO_AXIOM_RE.test(text) || AXIOM_TAIL_RE.test(text)) return void axioms.set(ev.seq, ev);
+    const gap = SORRY_RE.exec(text);
+    if (gap) {
+      const mod = moduleOfPath(gap[1]);
+      const g = gaps.get(mod) || { ts: 0, lines: new Set(), model: ev.model };
+      g.ts = Math.max(g.ts, ev.ts);
+      g.lines.add(gap[2]);
+      return void gaps.set(mod, g);
+    }
+    const lake = LAKE_RE.exec(text);
+    const err = lake ? null : ERROR_RE.exec(text);
+    if (!lake && !err) return;
+    const mod = lake ? lake[2] : moduleOfPath(err[1]);
+    if (!isOurs(mod) || (lake && lake[1] !== '✖' && !files.has(mod))) {
+      // A success only counts after a failure, but lines can arrive newest first, so keep its time.
+      if (isOurs(mod)) files.set(mod, { fails: new Map(), oks: [ev.ts], first: '', model: '' });
+      return;
+    }
+    const f = files.get(mod) || { fails: new Map(), oks: [], first: '', model: '' };
+    if (lake && lake[1] !== '✖') f.oks.push(ev.ts);
+    else {
+      f.fails.set(ev.run_id || ev.ts, Math.max(ev.ts, f.fails.get(ev.run_id || ev.ts) || 0)); // one failed try for each build
+      if (err) f.first ||= err[3];
+      f.model ||= ev.model;
+    }
+    files.set(mod, f);
+  }
+
+  function checkStories() {
+    const groups = new Map();
+    let open = null;
+    for (const ev of [...axioms.values()].sort((a, b) => a.seq - b.seq)) {
+      const m = AXIOM_RE.exec(ev.text) || NO_AXIOM_RE.exec(ev.text);
+      if (!m) {
+        if (open) open.list += ev.text;
+        continue;
+      }
+      // The name says where the theorem lives. The label of the line often names another file.
+      const file = /(\S+\.lean):\d+/.exec(ev.text)?.[1];
+      const home = file ? moduleOfPath(file) : m[1].split('.').slice(0, -1).join('.');
+      const key = `${ev.run_id || Math.floor(ev.ts / (10 * MIN))}`;
+      const g = groups.get(key) || { ts: ev.ts, homes: new Map(), items: [], model: ev.model };
+      open = { name: m[1], list: m[2] || '' };
+      g.ts = Math.max(g.ts, ev.ts);
+      g.items.push(open);
+      g.homes.set(home, (g.homes.get(home) || 0) + 1);
+      groups.set(key, g);
+    }
+    const beyond = (x) => x.list.replace(/[[\]\s]/g, '').split(',').filter((a) => a && !LEAN_AXIOMS.has(a));
+    const listed = (names) => `${names.slice(0, 30).join(', ')}${names.length > 30 ? `, and ${num(names.length - 30)} more` : ''}.`;
+    return [...groups].flatMap(([key, g]) => {
+      const out = [];
+      const namesOf = (items) => [...new Set(items.map((x) => plainName(x.name)))];
+      const fine = namesOf(g.items.filter((x) => !beyond(x).length));
+      const more = g.items.filter((x) => beyond(x).length);
+      if (fine.length) {
+        const [top] = [...g.homes].sort((a, b) => b[1] - a[1])[0];
+        out.push({
+          id: `x${key}`, ts: g.ts, tag: 'CHECKED', model: g.model,
+          title: fine.length === 1 ? `The theorem “${fine[0]}” was checked down to its assumptions.` : `${num(fine.length)} theorems were checked down to their assumptions.`,
+          body: `${fine.length === 1 ? 'It rests' : 'They rest'} only on the three basic assumptions of Lean, or on fewer.`,
+          more: [
+            ['What the three say', 'Statements that imply each other are equal. From any collection that is not empty, one thing can be picked. Things declared equivalent become equal in the quotient.'],
+            ...(fine.length > 1 ? [[`Most are from ${plainName(top)}`, listed(fine)]] : []),
+          ],
+        });
+      }
+      // Never hidden among the others: a theorem that needs more than Lean itself.
+      const open = namesOf(more.filter((x) => beyond(x).includes('sorryAx')));
+      if (open.length) {
+        out.push({
+          id: `z${key}`, ts: g.ts, tag: 'CHECKED', model: g.model,
+          title: `${open.length === 1 ? `The theorem “${open[0]}” rests` : `${num(open.length)} theorems rest`} on a statement without a proof.`,
+          body: 'Until that proof exists, this counts as open.', more: open.length > 1 ? [['Which', listed(open)]] : [],
+        });
+      }
+      const extra = [...new Set(more.flatMap(beyond))].filter((a) => a !== 'sorryAx');
+      if (extra.length) {
+        const which = namesOf(more.filter((x) => beyond(x).some((a) => a !== 'sorryAx')));
+        out.push({
+          id: `y${key}`, ts: g.ts, tag: 'CHECKED', model: g.model,
+          title: `${which.length === 1 ? `The theorem “${which[0]}” needs` : `${num(which.length)} theorems need`} more than the assumptions of Lean.`,
+          body: `${extra.length === 1 ? 'It is an axiom' : `They are ${num(extra.length)} axioms`} of this library: ${listed(extra.map(plainName))}`,
+          more: which.length > 1 ? [['Which', listed(which)]] : [],
+        });
+      }
+      return out;
+    });
+  }
+
+  /** Statements without a proof: one entry for the gaps that the site knows and marks, and one for each other file. */
+  function gapStories(lookup) {
+    const out = [];
+    const known = [];
+    for (const [mod, g] of gaps) {
+      if (lookup(mod)?.gap) known.push([mod, g]);
+      else {
+        out.push({
+          id: `g${mod}`, ts: g.ts, model: g.model, module: mod, tag: 'FAILED', title: `${plainName(mod)} has ${plural(g.lines.size, 'statement')} without a proof.`,
+          body: 'The site doesn’t list this gap yet.', more: [['Where', `${mod}, line ${[...g.lines].join(', ')}.`]],
+        });
+      }
+    }
+    if (known.length) {
+      const n = known.reduce((sum, [, g]) => sum + g.lines.size, 0);
+      out.push({
+        id: 'gaps', ts: Math.max(...known.map(([, g]) => g.ts)), tag: 'CHECKED', title: `${plural(n, 'statement')} still ${n === 1 ? 'has' : 'have'} no proof.`,
+        body: `${n === 1 ? 'It is' : 'They are'} in ${plural(known.length, 'file')}, and the site marks each of them as open.`,
+        more: [['Where', `${known.map(([mod, g]) => `${plainName(mod)} (${g.lines.size})`).join(', ')}.`]],
+      });
+    }
+    return out;
+  }
+
+  function fileStories(lookup) {
+    const out = [];
+    for (const [mod, f] of files) {
+      if (!f.fails.size) continue;
+      const lastFail = Math.max(...f.fails.values());
+      const after = f.oks.filter((t) => t > lastFail);
+      const tries = f.fails.size;
+      const { title, note } = splitDescription(lookup(mod)?.desc, mod);
+      const why = f.first ? [['What Lean said', firstSentences(f.first, 300)[0]]] : [];
+      if (after.length && !isGate(mod)) {
+        out.push({
+          id: `f${mod}`, ts: Math.min(...after), model: f.model, module: mod, tag: tries >= 3 ? 'BREAKTHROUGH' : 'FIXED',
+          title: `${title} works after ${plural(tries, 'failed try', 'failed tries')}.`, body: note, more: why,
+        });
+      } else if (after.length === 0) {
+        out.push({ id: `f${mod}`, ts: lastFail, model: f.model, module: mod, tag: 'FAILED', title: `${title} doesn’t compile yet.`, body: `${plural(tries, 'try', 'tries')} so far.`, more: why });
+      }
+    }
+    return out;
+  }
+
+  function workStories() {
+    const out = [];
+    let cur = null;
+    for (const ev of [...agent.values()].sort((a, b) => a.ts - b.ts || a.seq - b.seq)) {
+      if (!cur || cur.model !== ev.model || ev.ts - cur.ts > 30 * MIN) out.push((cur = { model: ev.model, start: ev.ts, seq: ev.seq, said: [], read: 0, edit: 0, run: 0 }));
+      cur.ts = ev.ts;
+      if (ev.kind === 'thinking') cur.said.push(ev.text);
+      else {
+        for (const tool of ev.text.replace(/^invoked:\s*/, '').split(/,\s*/)) {
+          const kind = TOOL_KINDS.find(([re]) => re.test(tool))?.[1];
+          if (kind) cur[kind]++;
+        }
+      }
+    }
+    return out.map((w) => {
+      const did = [w.read && plural(w.read, 'file') + ' read', w.edit && plural(w.edit, 'edit'), w.run && plural(w.run, 'command')].filter(Boolean).join(', ');
+      const said = w.said.map((t) => firstSentences(t, 160)[0]).filter(Boolean);
+      const title = said.pop() || 'An agent is at work.';
+      return {
+        id: `w${w.seq}`, ts: w.ts, tag: 'WORK', model: w.model, title, body: did ? `${did}${w.ts - w.start > MIN ? ` in ${spanText(w.ts - w.start)}` : ''}.` : '',
+        more: said.length ? [['Before that', '']].concat(said.slice(-6).reverse().map((t) => [t])) : [],
+      };
+    }).filter((s) => s.body || s.more.length);
+  }
+
+  function passStories() {
+    const days = new Map();
+    for (const p of passes.values()) {
+      const key = `${new Date(p.ts).toDateString()}|${p.title}|${p.body}`;
+      const d = days.get(key) || { ...p, n: 0 };
+      d.n++;
+      d.ts = Math.max(d.ts, p.ts);
+      days.set(key, d);
+    }
+    return [...days].map(([key, d]) => ({ id: `o${key}`, ts: d.ts, tag: 'CHECKED', title: d.title, body: d.body + (d.n > 1 ? ` It ran ${d.n} times that day.` : '') }));
+  }
+
+  return {
+    note(ev) {
+      if (!ev?.text || !(ev.seq > 0)) return;
+      if (ev.text.startsWith('[DISPATCH')) return void news.set(ev.seq, ev);
+      if (ev.kind === 'tool' && ev.text.startsWith('invoked:')) return void agent.set(ev.seq, ev);
+      if (ev.kind === 'thinking') return void agent.set(ev.seq, ev);
+      const chip = room === 'soc' && /PASS: (\d+)\/(\d+) kernel theorems, (\d+)\/(\d+) HW mutants killed/.exec(ev.text);
+      if (chip) {
+        const [, ok, all, caught, planted] = chip;
+        passes.set(ev.seq, { ts: ev.ts, title: ok === all ? `All ${all} chip theorems hold.` : `${ok} of ${all} chip theorems hold.`, body: `${planted} faults were planted in the design on purpose. The proofs caught ${caught === planted ? 'all of them' : caught}.` });
+      }
+      const os = room === 'lean-os' && /(\d+)\/(\d+) candidate verdicts as expected/.exec(ev.text);
+      if (os) passes.set(ev.seq, { ts: ev.ts, title: os[1] === os[2] ? 'The small operating system passed all its checks.' : 'The small operating system missed a check.', body: `${os[1]} of ${os[2]} candidate programs got the expected verdict.` });
+      if (ev.kind === 'lean') noteLean(ev);
+    },
+    news,
+    stories: (lookup) => [...checkStories(), ...gapStories(lookup), ...fileStories(lookup), ...workStories(), ...passStories()],
+  };
+}
+
+/** Files compiled in each quarter of an hour of the last day. A build's files are spread evenly over its time. */
+export function binsOfDay(runs, nowMs, bins = 96) {
+  const out = Array(bins).fill(0);
+  const step = DAY / bins;
+  const start = nowMs - DAY;
+  for (const r of runs) {
+    const from = r.started_at;
+    const to = Math.max(from + 1, Math.min(nowMs, endOf(r)));
+    for (let i = Math.max(0, Math.floor((from - start) / step)); i < bins && start + i * step < to; i++) {
+      const part = Math.min(to, start + (i + 1) * step) - Math.max(from, start + i * step);
+      if (part > 0) out[i] += (builtOf(r) * part) / (to - from);
+    }
+  }
+  return out;
+}
+
+let files = null;
+/** The plain entries and the pictures, fetched once for all rooms. */
+function loadFiles(assetUrl) {
+  const get = (path) => fetch(assetUrl(path)).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  return (files ||= Promise.all([get('/data/live-stories.json'), get('/data/live-pictures.json')]).then(([doc, pictures]) => {
+    if (!doc) files = null; // try again the next time a room opens
+    return { doc, pictures: pictures || {} };
+  }));
+}
+
+function node(tag, cls = '', text = '') {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text) n.textContent = text;
+  return n;
+}
+
+const PAGE = 60;
+const SVG = 'http://www.w3.org/2000/svg';
+
+/** The list of one room. */
+export function createStoryList(root, d) {
+  const { room, assetUrl, isVisible, lines, statusOf, notesOf, getSnapshot, loadRun, lookupModule, makeWhoNode, openModule, onCount, onSearchRaw, loadLines } = d;
+  const strip = node('div', 'ls-day-strip');
+  const list = node('div', 'ls-list');
+  list.tabIndex = 0;
+  list.setAttribute('role', 'feed');
+  list.setAttribute('aria-label', 'Events, newest first');
+  strip.hidden = true;
+  root.append(strip, list);
+
+  const runs = new Map();
+  const open = new Set();
+  const failed = new Set(); // what could not be loaded, because a missing part must not look like an empty one
+  let doc = null;
+  let pictures = {};
+  let filter = 'ALL';
+  let query = '';
+  let limit = PAGE;
+  let timer = 0;
+  let moreRuns = 0; // offset of the next page of builds, or -1 when all are here
+  let asking = false;
+  let agentsAsking = false;
+  let agentPages = 0;
+  let shown = [];
+  let agentsBefore = 0; // where the next older page of agent lines ends, once the first is here
+  let drawn = '';
+  let drawnAt = 0;
+
+  const mark = (what, isMissing) => (isMissing ? failed.add(what) : failed.delete(what));
+
+  async function loadRuns() {
+    if (room !== 'main' || asking || moreRuns < 0) return;
+    asking = true;
+    const page = await fetch(`/?log=builds&room=main&limit=200&offset=${moreRuns}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    asking = false;
+    mark('the builds', !page?.runs);
+    if (!page?.runs) return void draw();
+    for (const r of page.runs) if (!(runs.get(r.run_id)?.updated_at > r.updated_at)) runs.set(r.run_id, r);
+    moreRuns = page.has_more && page.runs.length ? page.offset + page.runs.length : -1;
+    update();
+  }
+
+  /**
+   * What agents did. During a build nearly every line is the compiler's, so these are asked for by kind. The server looks
+   * through 5,000 lines for each page, so the first load also starts at the last agent line known to the file of entries.
+   */
+  async function loadAgents() {
+    if (agentsAsking || agentsBefore < 0) return;
+    agentsAsking = true;
+    const page = async (before) => {
+      const got = await Promise.all(['thinking', 'tool'].map((kind) => fetch(`/?log=live&room=${room}&kind=${kind}&limit=500${before ? `&before_seq=${before}` : ''}`)
+        .then((r) => (r.ok ? r.json() : null)).catch(() => null)));
+      for (const g of got) for (const ev of g?.events || []) lines.note(ev);
+      // Where one kind filled its page, lines before that are still to come, so go on from the later of the two.
+      return got.every(Boolean) ? (got.some((g) => g.has_more_before) ? Math.max(...got.map((g) => g.next_before_seq || 0)) || -1 : -1) : 0;
+    };
+    const known = agentsBefore || (doc.agents?.[room] || 0) + 1;
+    const [next] = await Promise.all([page(known > 1 ? known : 0), ...(agentsBefore || known === 1 ? [] : [page(0)])]);
+    agentsBefore = next || agentsBefore || -1;
+    agentsAsking = false;
+    agentPages++;
+    draw();
+    if (filter === 'AGENTS' && shown.length < 10 && agentPages < 8) loadAgents();
+  }
+
+  function collect(nowMs) {
+    const mine = doc.stories.filter((s) => (s.room || 'main') === room);
+    const all = [...runs.values()];
+    const out = [
+      ...mine,
+      ...storiesFromDispatches([...lines.news.values()].sort((a, b) => a.seq - b.seq), { through: doc.through?.[room] || 0, entries: new Set(doc.stories.map((s) => s.entry).filter(Boolean)) }),
+      ...lines.stories(lookupModule),
+    ];
+    if (all.length) {
+      // Builds older than the last loaded page would leave a hole, so entries stop there only for builds.
+      out.push(...storiesFromRuns(all, { statusOf, notesOf }), ...storiesToActOn(all, { statusOf, getSnapshot, notesOf, nowMs }));
+      // The file list of a large build can be a megabyte, so only the latest three are asked for.
+      const large = all.filter((r) => nowMs - endOf(r) < DAY && builtOf(r) >= 300).sort((a, b) => endOf(b) - endOf(a));
+      for (const [i, r] of large.entries()) {
+        const snap = getSnapshot(r.run_id);
+        if (!snap?.modules && i < 3) loadRun(r.run_id);
+        const story = snap?.modules && storyFromPictures(r, snap.modules, pictures, { running: statusOf(r) === 'running' });
+        if (story) out.push(story);
+      }
+    }
+    return out.sort((a, b) => b.ts - a.ts);
+  }
+
+  function drawStrip(nowMs) {
+    const bins = binsOfDay(runs.values(), nowMs);
+    const sum = Math.round(bins.reduce((a, b) => a + b, 0));
+    strip.hidden = !sum; // nothing was compiled, or it is not known
+    if (strip.hidden) return;
+    const top = Math.max(1, ...bins);
+    const svg = document.createElementNS(SVG, 'svg');
+    svg.setAttribute('viewBox', '0 0 960 18');
+    svg.setAttribute('preserveAspectRatio', 'none');
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', `${num(sum)} files compiled in the last 24 hours, by quarter of an hour`);
+    bins.forEach((n, i) => {
+      const h = n ? Math.max(2, Math.sqrt(n / top) * 18) : 1;
+      const bar = document.createElementNS(SVG, 'rect');
+      for (const [k, v] of Object.entries({ x: i * 10, y: 18 - h, width: 8, height: h, class: n ? 'is-on' : '' })) bar.setAttribute(k, v);
+      svg.append(bar);
+    });
+    strip.title = 'Files compiled over the last 24 hours. The files of a build are spread evenly over its time.';
+    strip.replaceChildren(node('span', '', '24 h'), svg, node('span', '', plural(sum, 'file')));
+  }
+
+  function storyNode(s) {
+    const row = node('article', `ls-row is-${s.tag.toLowerCase()}`);
+    row.dataset.id = s.id;
+    const t = new Date(s.ts);
+    const time = node('time', 'ls-time', t.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }));
+    time.dateTime = t.toISOString();
+    time.title = t.toLocaleString('en-US', { dateStyle: 'full', timeStyle: 'short' });
+    const text = node('div', 'ls-text');
+    text.append(node('span', 'ls-tag', s.tag), ' ', node('b', '', s.title), s.body ? ` ${s.body}` : '');
+    const extra = [...(s.more || [])];
+    if (extra.length || s.entry || s.module) {
+      const isOpen = open.has(s.id);
+      const btn = node('button', 'ls-more', isOpen ? 'Less' : 'More');
+      btn.type = 'button';
+      btn.setAttribute('aria-expanded', String(isOpen));
+      btn.setAttribute('aria-label', `${isOpen ? 'Less' : 'More'} about: ${s.title}`);
+      btn.addEventListener('click', () => {
+        if (!open.delete(s.id)) open.add(s.id);
+        const next = storyNode(s);
+        row.replaceWith(next);
+        next.querySelector('.ls-more').focus({ preventScroll: true });
+      });
+      text.append(' ', btn);
+      if (isOpen) {
+        const box = node('div', 'ls-extra');
+        for (const p of extra) {
+          const para = node('p');
+          if (p.length > 1) para.append(node('b', '', `${p[0]}.`), ` ${p[1]}`);
+          else para.textContent = p[0];
+          box.append(para);
+        }
+        if (s.entry) {
+          const link = node('a', 'ls-link', 'Read the whole entry in the journal');
+          link.href = `#journal/${encodeURIComponent(s.entry)}`;
+          box.append(link);
+        }
+        if (s.module) {
+          const link = node('button', 'ls-link', 'Open the Lean file');
+          link.type = 'button';
+          link.addEventListener('click', () => openModule(s.module));
+          box.append(link);
+        }
+        text.append(box);
+      }
+    }
+    row.append(time, text);
+    const who = makeWhoNode(s.who === 'c' ? 'Claude' : s.who === 'a' ? 'Antigravity' : s.model || '');
+    if (who) row.append(who);
+    return row;
+  }
+
+  function dayText(ts, nowMs) {
+    const t = new Date(ts);
+    const days = Math.round((new Date(nowMs).setHours(0, 0, 0, 0) - new Date(ts).setHours(0, 0, 0, 0)) / DAY);
+    const date = t.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+    return days === 0 ? `Today, ${date}` : days === 1 ? `Yesterday, ${date}` : date;
+  }
+
+  function draw() {
+    clearTimeout(timer);
+    timer = 0;
+    if (!doc || root.hidden || !isVisible()) return;
+    const nowMs = Date.now();
+    drawStrip(nowMs);
+    const all = collect(nowMs);
+    shown = all.filter((s) => matchesStory(s, filter, query));
+    onCount(shown.length, all.length || (failed.size ? null : 0));
+    if (filter === 'AGENTS' && !agentsBefore) loadAgents();
+    drawnAt = performance.now();
+    // Leave the page alone while nothing changed, so that a click or a selection is never lost.
+    const now = JSON.stringify([filter, query, [...failed], agentsAsking && !shown.length, dayText(nowMs, nowMs), shown.length > limit, shown.slice(0, limit)]);
+    if (now === drawn) return;
+    drawn = now;
+    // Keep the entry at the top of the view where it is when new ones arrive above it.
+    const top = list.scrollTop;
+    const anchor = top > 8 ? [...list.children].find((n) => n.dataset.id && n.offsetTop + n.offsetHeight > top) : null;
+    const gap = anchor ? anchor.offsetTop - top : 0;
+    const focused = document.activeElement?.closest?.('.ls-row');
+    const focusId = focused?.parentElement === list ? focused.dataset.id : '';
+    const frag = document.createDocumentFragment();
+    if (failed.size) frag.append(node('p', 'ls-empty', `Could not load ${[...failed].join(' and ')}. Choose a filter to try again.`));
+    let day = '';
+    for (const s of shown.slice(0, limit)) {
+      const d2 = dayText(s.ts, nowMs);
+      if (d2 !== day) frag.append(node('div', 'ls-day', (day = d2)));
+      frag.append(storyNode(s));
+    }
+    if (!shown.length && !failed.size) frag.append(node('p', 'ls-empty', query ? 'No entry has these words.' : filter === 'AGENTS' && agentsAsking ? 'Loading …' : 'Nothing of this kind yet.'));
+    if (query) {
+      const raw = node('button', 'ls-link', 'Search every stored line');
+      raw.type = 'button';
+      raw.addEventListener('click', onSearchRaw);
+      const p = node('p', 'ls-empty');
+      p.append(raw);
+      frag.append(p);
+    }
+    list.replaceChildren(frag);
+    const same = anchor && list.querySelector(`[data-id="${CSS.escape(anchor.dataset.id)}"]`);
+    list.scrollTop = same ? same.offsetTop - gap : top;
+    if (focusId) list.querySelector(`[data-id="${CSS.escape(focusId)}"] .ls-more`)?.focus({ preventScroll: true });
+  }
+
+  /** Draw soon, but at most every two seconds: lines arrive many times a second. */
+  function update() {
+    if (!timer && doc && !root.hidden && isVisible()) timer = setTimeout(draw, Math.max(100, drawnAt + 2000 - performance.now()));
+  }
+
+  list.addEventListener('scroll', () => {
+    if (list.scrollTop + list.clientHeight < list.scrollHeight - 600) return;
+    if (limit < shown.length) {
+      limit += PAGE;
+      draw();
+    } else if (filter === 'AGENTS') loadAgents();
+    else {
+      loadRuns();
+      loadLines();
+    }
+  }, { passive: true });
+
+  return {
+    async start() {
+      if (doc && !failed.size) return draw();
+      if (!doc || failed.has('the news so far')) {
+        const got = await loadFiles(assetUrl);
+        mark('the news so far', !got.doc?.stories);
+        doc = got.doc?.stories ? got.doc : { stories: [] };
+        pictures = got.pictures;
+      }
+      draw();
+      if (!moreRuns || failed.has('the builds')) loadRuns();
+    },
+    /** Whether the dispatches of the room could be loaded. */
+    newsState(st) {
+      if (!st.loading && mark('the latest news', !st.loadedInitial)) draw();
+    },
+    update,
+    addRuns(build) {
+      for (const r of [...(build?.recent_runs || []), build]) {
+        const prev = r?.run_id && runs.get(r.run_id);
+        if (r?.run_id && (!prev || (r.updated_at || 0) >= (prev.updated_at || 0))) runs.set(r.run_id, { ...prev, ...r, samples: undefined, modules: undefined });
+      }
+      update();
+    },
+    show(nextFilter, nextQuery) {
+      if (nextFilter === filter && nextQuery === query) return update();
+      filter = nextFilter;
+      query = nextQuery;
+      limit = PAGE;
+      drawn = '';
+      list.scrollTop = 0;
+      draw();
+    },
+    toTop: () => list.scrollTo({ top: 0 }),
+    toEnd: () => {
+      limit = Infinity;
+      draw();
+      list.scrollTop = list.scrollHeight;
+    },
+  };
+}

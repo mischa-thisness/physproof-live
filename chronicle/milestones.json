@@ -25,6 +25,73 @@
   },
   "milestones": [
     {
+      "id": "processor-with-a-proof",
+      "short_label": "A processor with a proof",
+      "date_utc": "2026-12-26T06:22:37Z",
+      "title": "A processor whose circuit is proved to follow the RISC-V model, running in the browser",
+      "summary": "The system repository now has a small 64-bit RISC-V processor, written as registers, wires and memories. Lean proves that from a reset, for every program, this circuit goes through the same states as the instruction-set model, until it stops at an instruction it doesn't have, at a trap or at a wait. It covers the basic instructions (RV64I). Multiplication, interrupts, control registers and memory protection are missing. In the lab you can type a program and watch the circuit run it, clock cycle by clock cycle. The steps from Lean to Verilog and on to the browser are tested, not proved: the browser version agreed with the Lean model on all 1,040,551 compared instructions. The comparison also found that the site's older RISC-V emulator accepted some words that are not instructions, which is corrected. No chip was made, and the design has not run on an FPGA.",
+      "commits": {
+        "physproof": "b43c2eda61d1cb86f8babe58eac1f841d87804c5",
+        "physproof_system": "15ec8e09",
+        "physproof_live": "58450e89"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.65",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The Lean kernel accepts every module of the package and replays it, on stock Lean v4.37.0. Only Claude has reviewed the statements; there was no independent review.",
+        "escape_hatches": 0,
+        "print_axioms": "core64_correct uses propext, Classical.choice and Quot.sound, and no project axiom."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 34,
+        "e3_witnesses": 679,
+        "whole_headlines": 141,
+        "deep_dossiers": 1903,
+        "live_axioms": 61,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "Type a program and watch the processor run it (#lab/core)",
+          "target": "core"
+        }
+      ]
+    },
+    {
       "id": "bands-that-were-not-measurements",
       "short_label": "Seven bands leave the count",
       "date_utc": "2026-12-25T22:22:19Z",

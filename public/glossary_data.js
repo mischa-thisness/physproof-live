@@ -1685,7 +1685,7 @@ export const GLOSSARY_ENTRIES = [
     {"label":"OPEN #ENGINE","view":"engine"},
     {"layer":"L7","trustRing":"empirical-c","prereqs":["lrat-stage0","q411-mac-tile"],"next":[]}),
   G("lab-magic", "`#lab/magic` (Contextuality, RoM & Farkas Workbench)", "quantum-info", ["#lab/magic","lab-magic","qutrit Hudson"], ["#lab/magic","lab-magic","qutrit Hudson","lab-magic.json"],
-    "12th of 13 `#lab/*` panels (`public/lab_magic.js` + `lab-magic.json`) exploring qubit stabilizer octahedron polytopes, Robustness of Magic (`|T⟩` face state $\\sqrt{3}$, `|H⟩` $\\sqrt{2}$, pure-Peano `CIC_0` Strong-Duality `|CS⟩` `11/5` `magic_2q_cs_exact_rom`, Forge `|CCZ⟩` `23/9`), Peres–Mermin E3 magic squares, completed single-qutrit Gross discrete Hudson `iff` (`PP-0261`–`PP-0264`), and live Wasm `.bdag` Farkas tamper checking.",
+    "12th of 14 `#lab/*` panels (`public/lab_magic.js` + `lab-magic.json`) exploring qubit stabilizer octahedron polytopes, Robustness of Magic (`|T⟩` face state $\\sqrt{3}$, `|H⟩` $\\sqrt{2}$, pure-Peano `CIC_0` Strong-Duality `|CS⟩` `11/5` `magic_2q_cs_exact_rom`, Forge `|CCZ⟩` `23/9`), Peres–Mermin E3 magic squares, completed single-qutrit Gross discrete Hudson `iff` (`PP-0261`–`PP-0264`), and live Wasm `.bdag` Farkas tamper checking.",
     "An interactive magic-square and stabilizer-polytope playground showing exactly where quantum advantage escapes classical simulation.",
     [{"label":"lab_magic.js","target":"public/lab_magic.js","repo":"live"},{"label":"lab-magic.json","target":"public/data/lab-magic.json","repo":"live"}],
     [],

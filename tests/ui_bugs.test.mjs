@@ -785,7 +785,7 @@ test('#lab/ym in Chrome: 2x2 dual-kernel tamper arena, mutant switches, and mani
   assert.equal(mutOut.rpActive, true, 'BREAK REFLECTION POSITIVITY mutant must toggle active');
 });
 
-test('DISPATCH filter in Chrome: a list that could not be loaded is not an empty one, and a first page is not the whole list', async (t) => {
+test('is:dispatch under RAW in Chrome: a list that could not be loaded is not an empty one, and a first page is not the whole list', async (t) => {
   const chromeBin = findChromeBinary();
   if (!chromeBin) {
     t.skip('No local Chromium/Chrome binary available');
@@ -817,14 +817,20 @@ test('DISPATCH filter in Chrome: a list that could not be loaded is not an empty
       texts.push(
         await cdp.evalJs(`(async () => {
           const until = async (ready) => { for (let i = 0; i < 300 && !ready(); i++) await new Promise((r) => setTimeout(r, 50)); };
-          const chip = () => document.querySelector('[data-lf-cat="dispatch"]');
+          // Asking once more is what a visitor does after a failure: the same words again.
+          const ask = async (...queries) => {
+            document.querySelector('[data-lf-cat="raw"]').click();
+            for (const q of queries) {
+              Object.assign(document.getElementById('live-search'), { value: q }).dispatchEvent(new Event('input', { bubbles: true }));
+              await new Promise((r) => setTimeout(r, 400));
+            }
+          };
           const feed = () => document.getElementById('live-feed');
           const read = () => {
-            const [message, bar] = [feed().querySelector('.live-empty-msg'), feed().parentElement.querySelector('.live-ekg-bar:not([hidden]) .live-ekg-stat')];
-            return [document.getElementById('live-history-main').textContent, message?.textContent, bar?.textContent, bar?.dataset.tipLive].filter(Boolean);
+            return [document.getElementById('live-history-main').textContent, feed().querySelector('.live-empty-msg')?.textContent].filter(Boolean);
           };
-          await until(() => feed()?.textContent);
-          (${act})(chip(), feed());
+          await until(() => document.querySelector('#live-col-main .ls-row'));
+          await (${act})(ask, feed());
           await until(() => read()[0].includes(${JSON.stringify(until)}));
           return read();
         })()`)
@@ -833,17 +839,17 @@ test('DISPATCH filter in Chrome: a list that could not be loaded is not an empty
     return texts;
   };
 
-  const choose = '(chip) => chip.click()';
-  const chooseAgain = '(chip) => { chip.click(); chip.click(); }';
+  const choose = "(ask) => ask('is:dispatch')";
+  const chooseAgain = "(ask) => ask('', 'is:dispatch')";
   const [failed, some, all] = await says(
     { [FIRST]: null },
     { act: choose, until: 'NOT LOADED' },
     { serve: { [FIRST]: page([3000, 3100], true), [SECOND]: null }, act: chooseAgain, until: 'so far · DISPATCH' },
-    { serve: { [SECOND]: page([2000], false) }, act: "(chip, feed) => feed.dispatchEvent(new Event('scroll'))", until: '3 dispatches · DISPATCH' }
+    { serve: { [SECOND]: page([2000], false) }, act: "(ask, feed) => feed.dispatchEvent(new Event('scroll'))", until: '3 dispatches · DISPATCH' }
   );
   assert.deepEqual(failed, ['DISPATCHES NOT LOADED', 'Could not load the dispatches of this room. Choose the filter again to retry.']);
-  assert.deepEqual(some, ['2 dispatches so far · DISPATCH', '◆ 2 dispatches so far', '2 major dispatches & milestones so far']);
-  assert.deepEqual(all, ['3 dispatches · DISPATCH', '◆ 3 dispatches', '3 major dispatches & milestones across forever log']);
+  assert.deepEqual(some, ['2 dispatches so far · DISPATCH']);
+  assert.deepEqual(all, ['3 dispatches · DISPATCH']);
 
   const [noScript, none] = await says(
     { '/live_search.js': null, [FIRST]: page([], false) },
@@ -851,7 +857,48 @@ test('DISPATCH filter in Chrome: a list that could not be loaded is not an empty
     { serve: { '/live_search.js': undefined }, act: chooseAgain, until: '· DISPATCH' }
   );
   assert.deepEqual(noScript, failed, 'the same without the script that loads them');
-  assert.deepEqual(none, ['0 dispatches · DISPATCH', 'No [DISPATCH] milestones recorded in this room yet.'], 'a real 0 stays 0');
+  assert.deepEqual(none, ['0 dispatches · DISPATCH', 'No matching dispatches for "is:dispatch".'], 'a real 0 stays 0');
+});
+
+test('Entries of the live feed in Chrome: news that could not be loaded is not missing news, and choosing a filter tries again', async (t) => {
+  const chromeBin = findChromeBinary();
+  if (!chromeBin) {
+    t.skip('No local Chromium/Chrome binary available');
+    return;
+  }
+  const chrome = await launchChrome(chromeBin);
+  t.after(() => chrome.shutdown());
+  const NEWS = '?log=live&room=main&kind=dispatch&limit=200';
+  const ts = LIVE['?message=main'].session.started_at;
+  const live = { ...LIVE, [NEWS]: null, '?log=builds&room=main&limit=200&offset=0': { room: 'main', total_runs: 0, has_more: false, runs: [] } };
+  const { srv, port } = await startStaticServer(live);
+  t.after(() => closeServer(srv));
+  const cdp = await openCdpPage(chrome.cdpPort, 'about:blank');
+  t.after(() => cdp.close());
+  await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: FAKE_SOCKETS });
+  await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/#live` });
+  const choose = (filter, ready) => cdp.evalJs(`(async () => {
+    const until = async (ok) => { for (let i = 0; i < 300 && !ok(); i++) await new Promise((r) => setTimeout(r, 50)); };
+    const list = () => document.querySelector('#live-col-main .ls-list');
+    await until(() => list()?.querySelector('.ls-row'));
+    document.querySelector('[data-lf-cat="${filter}"]').click();
+    await until(() => (${ready})(list()));
+    return { text: list().textContent, tags: [...new Set([...list().querySelectorAll('.ls-tag')].map((n) => n.textContent))] };
+  })()`);
+  const broken = await choose('dispatch', "(l) => l.textContent.includes('Could not load')");
+  assert.ok(broken.text.includes('Could not load the latest news. Choose a filter to try again.'));
+  assert.deepEqual(broken.tags, ['DISPATCH'], 'the entries that are known stay');
+
+  live[NEWS] = { total_events: 1, has_more_before: false, events: [{ seq: 9e6, ts, kind: 'status', module: '', text: '[DISPATCH|milestone] title=One new thing | summary=It says something.' }] };
+  const works = await choose('dispatch', "(l) => l.textContent.includes('One new thing') && !l.textContent.includes('Could not')");
+  assert.ok(works.text.includes('One new thing. It says something.') && !works.text.includes('Could not load'));
+
+  const raw = await cdp.evalJs(`(async () => {
+    document.querySelector('[data-lf-cat="raw"]').click();
+    await new Promise((r) => setTimeout(r, 300));
+    return [document.getElementById('live-feed').offsetHeight > 0, document.querySelector('#live-col-main .live-stories').hidden];
+  })()`);
+  assert.deepEqual(raw, [true, true], 'RAW shows the stored lines instead of the entries');
 });
 
 /**
@@ -959,10 +1006,11 @@ const VIEWS = [
   {
     hash: 'live',
     root: '#live-pane',
-    files: ['?message=main', '?message=lean-os', '?message=soc', '?message=lab', '?message=telemetry', ...BUILDS],
-    built: '.ev-ts',
+    files: ['?message=main', '?message=lean-os', '?message=soc', '?message=lab', '?message=telemetry', 'live-stories.json', 'live-pictures.json', ...BUILDS],
+    built: ':is(.ls-row, .ev-ts)', // under RAW, the last button, the lines are shown instead of the entries
     on: '.live-pane-toggle',
-    own: /(?<=^\.ev-ts( aria-label)? \| ).*|(?<=^#live-history-\S+( data-tip-live)? \| (\S+ · )?)\d+(?=\/)|(?<=^#live-rate.* )#[\d\/]+|(?<=^\.fbtn \| )CLEAN/g,
+    tabs: '#live-filters .fbtn',
+    own: /(?<=^\.ev-ts( aria-label| data-tip-live)? \| ).*|(?<=^#live-history-\S+ \| )[\d,]+( of [\d,]+)?(?= entries)|(?<=^#live-history-\S+( data-tip-live)? \| (\S+ · )?)\d+(?=\/)|(?<=^#live-rate.* )#[\d\/]+|(?<=^\.fbtn \| )CLEAN/g,
   },
   { hash: '', open: `document.getElementById('agents-toggle')?.click()`, root: '#agents-pop', files: ['?log=telemetry-summary'], built: '.radar-chip' },
 ];

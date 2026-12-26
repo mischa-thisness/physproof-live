@@ -300,12 +300,12 @@
 
     <aside id="live-pane" class="live-pane" hidden aria-label="Live Verification Feeds: PhysProof Lean Source, OS, Silicon, Labs, and Telemetry">
       <div class="live-hdr">
-        <span class="live-title" data-tip-key="hdr.live">LIVE FEED</span>
+        <span class="live-title" data-tip-key="hdr.live">LIVE</span>
         <div class="live-hdr-ctrls">
           <div id="live-mode-group" class="live-mode-group live-pane-toggles" role="group" aria-label="Toggle live feed frame panes">
-            <button class="fbtn live-pane-toggle active" data-live-room="main" data-live-mode="main" type="button" aria-pressed="true" title="Toggle PhysProof Lean source pane on/off (Shift+click to solo)">PHYSPROOF</button>
-            <button class="fbtn live-pane-toggle" data-live-room="lean-os" data-live-mode="lean-os" type="button" aria-pressed="false" title="Toggle OS RV64GC pane on/off (Shift+click to solo)">OS</button>
-            <button class="fbtn live-pane-toggle" data-live-room="soc" data-live-mode="soc" type="button" aria-pressed="false" title="Toggle PhysProof-SoC RTL &amp; EDA pane on/off (Shift+click to solo)">SILICON</button>
+            <button class="fbtn live-pane-toggle active" data-live-room="main" data-live-mode="main" type="button" aria-pressed="true">PHYSPROOF</button>
+            <button class="fbtn live-pane-toggle" data-live-room="lean-os" data-live-mode="lean-os" type="button" aria-pressed="false">OS</button>
+            <button class="fbtn live-pane-toggle" data-live-room="soc" data-live-mode="soc" type="button" aria-pressed="false">SILICON</button>
             <button class="fbtn live-pane-toggle" data-live-room="lab" data-live-mode="lab" type="button" aria-pressed="false">LAB</button>
             <button class="fbtn live-pane-toggle" data-live-room="telemetry" data-live-mode="telemetry" type="button" aria-pressed="false">TELEMETRY</button>
           </div>
@@ -315,65 +315,43 @@
         </div>
       </div>
 
-      <div id="live-rig-strip" class="live-rig-strip live-rig-dock" hidden aria-label="Live PhysProof Colab Build Telemetry">
-        <div id="rig-inst-tabs" class="rig-inst-tabs" role="tablist" aria-label="Active Colab instances" hidden></div>
-        <div class="rig-row rig-row-top">
-          <span id="rig-badge" class="badge badge-live">COLAB</span>
-          <span id="rig-host" class="rig-txt">—</span>
-          <span id="rig-cu" class="rig-cu">—</span>
-          <button id="rig-specs-toggle" class="btn btn-xs rig-specs-btn" type="button" aria-expanded="false" aria-controls="rig-specs-panel">SPECS ▾</button>
-        </div>
-        <div id="rig-specs-panel" class="rig-specs-panel" hidden></div>
-        <div class="rig-row rig-row-chart">
-          <div class="rig-spark-wrap">
-            <div class="rig-spark-stage">
-              <canvas id="live-rig-spark" class="rig-spark" width="240" height="38" data-tip-key="rig.spark"></canvas>
-              <span id="rig-metrics" class="rig-metrics rig-metrics-pill" data-tip-key="rig.metrics">CPU — · RAM —</span>
-            </div>
-            <div id="rig-spark-axis" class="rig-spark-axis" aria-label="Chart time scale"></div>
-          </div>
-        </div>
-      </div>
+      <div id="live-machines" class="live-machines" hidden aria-label="Machines at work on PhysProof"></div>
 
-      <div id="live-filter-bar" class="live-filter-bar" role="toolbar" aria-label="Live feed signal filters">
-        <div id="live-view-mode" class="flag-group live-mode-group" role="group" aria-label="Live feed signal density">
-          <button class="fbtn active" data-lf-mode="signal" type="button" aria-pressed="true" title="Signal-first: fold compiler chatter into clickable pills">SIGNAL</button>
-          <button class="fbtn" data-lf-mode="clean" type="button" aria-pressed="false" title="Milestones only: hide warnings, notes, hints &amp; build steps">CLEAN</button>
-          <button class="fbtn" data-lf-mode="raw" type="button" aria-pressed="false" title="Raw unfiltered stream: show every stored line expanded">RAW</button>
+      <div id="live-filter-bar" class="live-filter-bar" role="toolbar" aria-label="Filter the live feed">
+        <div id="live-filters" class="live-filters" role="group" aria-label="Kind of event">
+          <button class="fbtn active" data-lf-cat="all" type="button" aria-pressed="true">ALL</button>
+          <button class="fbtn" data-lf-cat="physics" type="button" aria-pressed="false">PHYSICS</button>
+          <button class="fbtn" data-lf-cat="aha" type="button" aria-pressed="false">AHA</button>
+          <button class="fbtn" data-lf-cat="dispatch" type="button" aria-pressed="false">DISPATCH</button>
+          <button class="fbtn" data-lf-cat="actions" type="button" aria-pressed="false">ACTIONS</button>
+          <button class="fbtn" data-lf-cat="builds" type="button" aria-pressed="false">BUILDS</button>
+          <button class="fbtn" data-lf-cat="agents" type="button" aria-pressed="false">AGENTS</button>
+          <button class="fbtn" data-lf-cat="raw" type="button" aria-pressed="false">RAW</button>
         </div>
-        <div id="live-cat-chips" class="live-cat-chips" role="group" aria-label="Filter by event category">
-          <button class="btn btn-xs lf-chip lf-chip-dispatch" data-lf-cat="dispatch" type="button" aria-pressed="false">DISPATCH</button>
-          <button class="btn btn-xs lf-chip lf-chip-agent" data-lf-cat="agent" type="button" aria-pressed="false">AGENT</button>
-          <button class="btn btn-xs lf-chip lf-chip-build" data-lf-cat="build" type="button" aria-pressed="false">BUILD</button>
-          <button class="btn btn-xs lf-chip lf-chip-issues" data-lf-cat="issues" type="button" aria-pressed="false">ISSUES</button>
-          <button id="live-wave-toggle" class="btn btn-xs lf-wave-btn is-active" type="button" aria-pressed="true" aria-label="Show one card per build" data-tip-key="live.wave_toggle"><svg class="ev-tchip-ico" viewBox="0 0 14 14" width="11" height="11" aria-hidden="true"><path d="M7 2L12 4.7L7 7.4L2 4.7z"/><path d="M2 7.5L7 10.2L12 7.5"/><path d="M2 10L7 12.5L12 10"/></svg></button>
-          <button id="live-search-toggle" class="btn btn-xs lf-search-btn" type="button" aria-expanded="false" aria-controls="live-search-bar"><svg class="ev-tchip-ico" viewBox="0 0 14 14" width="11" height="11" aria-hidden="true"><circle cx="6.1" cy="6.1" r="3.6"/><path d="M8.9 8.9l3 3"/></svg></button>
-        </div>
+        <button id="live-search-toggle" class="btn btn-xs lf-search-btn" type="button" aria-expanded="false" aria-controls="live-search-bar"><svg class="ev-tchip-ico" viewBox="0 0 14 14" width="11" height="11" aria-hidden="true"><circle cx="6.1" cy="6.1" r="3.6"/><path d="M8.9 8.9l3 3"/></svg></button>
       </div>
 
       <div id="live-search-bar" class="live-search-bar" role="search" hidden>
-        <label class="sr-only" for="live-search">Search entire live feed history (Wasm SIMD128)</label>
-        <input id="live-search" class="log-search-in" type="search" autocomplete="off" spellcheck="false" placeholder="Search full forever history (log.wasm · is:dispatch is:error is:built is:sorry -is:noise)…" />
-        <button id="live-jump-end" class="btn btn-xs btn-nav-round" type="button" title="Jump to newest live events at top">↑ LIVE</button>
-        <button id="live-jump-start" class="btn btn-xs btn-nav-round" type="button" title="Scroll to earliest event (#1 at bottom)">↓ #1</button>
+        <label class="sr-only" for="live-search">Search the live feed</label>
+        <input id="live-search" class="log-search-in" type="search" autocomplete="off" spellcheck="false" placeholder="Search the entries, or every line under RAW" />
+        <button id="live-jump-end" class="btn btn-xs btn-nav-round" type="button">↑ Newest</button>
+        <button id="live-jump-start" class="btn btn-xs btn-nav-round" type="button">↓ First</button>
       </div>
 
       <div id="live-streams" class="live-streams" data-mode="main" data-cols="1">
         <!-- Feed 1: PhysProof Lean 4 + Mathlib Source (room=main) -->
         <section id="live-col-main" class="live-col" aria-label="PhysProof Lean Source Live Feed">
           <div class="live-col-hdr">
-            <span class="live-col-title" data-tip-key="live.col.main">PHYSPROOF LEAN</span>
-            <div id="live-intel-bar" class="live-intel-bar" hidden aria-label="PhysProof Lean Live Focus Module"></div>
+            <span class="live-col-title" data-tip-key="live.col.main">PHYSPROOF</span>
             <span class="live-col-hdr-r">
               <span id="live-status-main" class="pill live-state-pill is-standby">STANDBY</span>
-              <span id="live-viewers-main" class="live-viewers" hidden aria-label="PhysProof live viewers" data-tip-key="live.viewers"></span>
             </span>
           </div>
           <div id="live-feed" class="live-feed" role="log" aria-live="off"></div>
           <div class="live-col-ftr">
             <span id="live-history-main" class="live-ftr-hist" data-tip-key="live.history">forever log</span>
             <a class="live-ftr-ndjson" href="/?log=live&amp;room=main&amp;format=ndjson" download title="Download entire PhysProof live feed as NDJSON">NDJSON</a>
-            <span id="live-rate-main" class="live-ftr-rate">— ev/s</span>
+            <span class="live-ftr-now"><span id="live-rate-main" class="live-ftr-rate"></span><span id="live-viewers-main" class="live-viewers" hidden aria-label="PhysProof live viewers" data-tip-key="live.viewers"></span></span>
           </div>
         </section>
 
@@ -383,32 +361,14 @@
             <span class="live-col-title" data-tip-key="live.col.os">OS // RV64GC</span>
             <span class="live-col-hdr-r">
               <span id="live-status-lean-os" class="pill live-state-pill is-standby">STANDBY</span>
-              <span id="live-viewers-lean-os" class="live-viewers" hidden aria-label="OS live viewers" data-tip-key="live.viewers"></span>
             </span>
           </div>
-          <div id="lean-os-rig-strip" class="live-rig-strip" hidden aria-label="Live OS Build Telemetry">
-            <div class="rig-row rig-row-top">
-              <span id="lo-rig-badge" class="badge badge-live">OS</span>
-              <span id="lo-rig-host" class="rig-txt">—</span>
-              <span id="lo-rig-cu" class="rig-cu">—</span>
-              <button id="lo-rig-specs-toggle" class="btn btn-xs rig-specs-btn" type="button" aria-expanded="false" aria-controls="lo-rig-specs-panel">SPECS ▾</button>
-            </div>
-            <div id="lo-rig-specs-panel" class="rig-specs-panel" hidden></div>
-            <div class="rig-row rig-row-chart">
-              <div class="rig-spark-wrap">
-                <div class="rig-spark-stage">
-                  <canvas id="lo-rig-spark" class="rig-spark" width="240" height="38" data-tip-key="rig.spark"></canvas>
-                  <span id="lo-rig-metrics" class="rig-metrics rig-metrics-pill" data-tip-key="rig.metrics">CPU — · RAM —</span>
-                </div>
-                <div id="lo-rig-spark-axis" class="rig-spark-axis" aria-label="Chart time scale"></div>
-              </div>
-            </div>
-          </div>
+          <div id="live-machines-os" class="live-machines" hidden aria-label="Machines at work on the OS"></div>
           <div id="live-feed-lean-os" class="live-feed" role="log" aria-live="off"></div>
           <div class="live-col-ftr">
             <span id="live-history-lean-os" class="live-ftr-hist" data-tip-key="live.history">forever log</span>
             <a class="live-ftr-ndjson" href="/?log=live&amp;room=lean-os&amp;format=ndjson" download title="Download entire OS live feed as NDJSON">NDJSON</a>
-            <span id="live-rate-lean-os" class="live-ftr-rate">— ev/s</span>
+            <span class="live-ftr-now"><span id="live-rate-lean-os" class="live-ftr-rate"></span><span id="live-viewers-lean-os" class="live-viewers" hidden aria-label="OS live viewers" data-tip-key="live.viewers"></span></span>
           </div>
         </section>
 
@@ -418,14 +378,13 @@
             <span class="live-col-title" data-tip-key="live.col.soc">SILICON // SOC</span>
             <span class="live-col-hdr-r">
               <span id="live-status-soc" class="pill live-state-pill is-standby">STANDBY</span>
-              <span id="live-viewers-soc" class="live-viewers" hidden aria-label="Silicon live viewers" data-tip-key="live.viewers"></span>
             </span>
           </div>
           <div id="live-feed-soc" class="live-feed" role="log" aria-live="off"></div>
           <div class="live-col-ftr">
             <span id="live-history-soc" class="live-ftr-hist" data-tip-key="live.history">forever log</span>
             <a class="live-ftr-ndjson" href="/?log=live&amp;room=soc&amp;format=ndjson" download title="Download entire PhysProof-SoC live feed as NDJSON">NDJSON</a>
-            <span id="live-rate-soc" class="live-ftr-rate">— ev/s</span>
+            <span class="live-ftr-now"><span id="live-rate-soc" class="live-ftr-rate"></span><span id="live-viewers-soc" class="live-viewers" hidden aria-label="Silicon live viewers" data-tip-key="live.viewers"></span></span>
           </div>
         </section>
 
@@ -435,14 +394,13 @@
             <span class="live-col-title" data-tip-key="live.col.lab">LAB // EXPEDITIONS</span>
             <span class="live-col-hdr-r">
               <span id="live-status-lab" class="pill live-state-pill is-standby">STANDBY</span>
-              <span id="live-viewers-lab" class="live-viewers" hidden aria-label="Lab live viewers" data-tip-key="live.viewers"></span>
             </span>
           </div>
           <div id="live-feed-lab" class="live-feed" role="log" aria-live="off"></div>
           <div class="live-col-ftr">
             <span id="live-history-lab" class="live-ftr-hist" data-tip-key="live.history">forever log</span>
             <a class="live-ftr-ndjson" href="/?log=live&amp;room=lab&amp;format=ndjson" download title="Download entire Empirical &amp; Math Labs live feed as NDJSON">NDJSON</a>
-            <span id="live-rate-lab" class="live-ftr-rate">— ev/s</span>
+            <span class="live-ftr-now"><span id="live-rate-lab" class="live-ftr-rate"></span><span id="live-viewers-lab" class="live-viewers" hidden aria-label="Lab live viewers" data-tip-key="live.viewers"></span></span>
           </div>
         </section>
 
@@ -452,14 +410,13 @@
             <span class="live-col-title" data-tip-key="live.col.tel">TELEMETRY // EDGE</span>
             <span class="live-col-hdr-r">
               <span id="live-status-telemetry" class="pill live-state-pill is-standby">STANDBY</span>
-              <span id="live-viewers-telemetry" class="live-viewers" hidden aria-label="Active live telemetry sessions" data-tip-key="live.viewers"></span>
             </span>
           </div>
           <div id="live-feed-telemetry" class="live-feed" role="log" aria-live="off"></div>
           <div class="live-col-ftr">
             <span id="live-history-telemetry" class="live-ftr-hist" data-tip-key="live.history">forever log</span>
             <a class="live-ftr-ndjson" href="/?log=telemetry&amp;format=ndjson" download title="Download entire TelemetryHub feed as NDJSON">NDJSON</a>
-            <span id="live-rate-telemetry" class="live-ftr-rate">— ev/s</span>
+            <span class="live-ftr-now"><span id="live-rate-telemetry" class="live-ftr-rate"></span><span id="live-viewers-telemetry" class="live-viewers" hidden aria-label="Active live telemetry sessions" data-tip-key="live.viewers"></span></span>
           </div>
         </section>
       </div>
@@ -468,7 +425,7 @@
         <span id="live-ftr-summary">Forever append-only · log.wasm</span>
         <span class="live-ftr-r">
           <span id="live-tz-pill" class="pill pill-muted" title="Timestamps synced to browser local 24h clock with date">LOCAL</span>
-          <span id="live-rate">— ev/s</span>
+          <span id="live-rate"></span>
         </span>
       </div>
     </aside>

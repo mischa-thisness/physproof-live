@@ -472,7 +472,7 @@ def verify_chronicle_against_corpus(
                 errors.append(f"[Gate 13] milestone {mid}: link verify target {ltgt!r} absent from proofs.json")
             elif lkind == "soc" and ltgt and ltgt != "soc" and ltgt not in rtl_set:
                 errors.append(f"[Gate 13] milestone {mid}: link soc target {ltgt!r} absent from soc.json")
-            elif lkind == "lab" and ltgt not in {"bell", "pi", "zeta", "silicon", "quest", "sweep", "gap", "magic", "ym", "omnibus", "campaigns", "v2"}:
+            elif lkind == "lab" and ltgt not in {"bell", "pi", "zeta", "silicon", "quest", "sweep", "gap", "magic", "ym", "core", "omnibus", "campaigns", "v2"}:
                 errors.append(f"[Gate 13] milestone {mid}: link lab target {ltgt!r} invalid")
             elif lkind == "article" and not ltgt.endswith(".md"):
                 errors.append(f"[Gate 13] milestone {mid}: link article target {ltgt!r} must end with .md")
@@ -507,7 +507,7 @@ def verify_chronicle_against_corpus(
                 errors.append(f"[Gate 13] open_expedition {eid}: link verify target {ltgt!r} absent from proofs.json")
             elif lkind == "soc" and ltgt and ltgt != "soc" and ltgt not in rtl_set:
                 errors.append(f"[Gate 13] open_expedition {eid}: link soc target {ltgt!r} absent from soc.json")
-            elif lkind == "lab" and ltgt not in {"bell", "pi", "zeta", "silicon", "quest", "sweep", "gap", "magic", "ym", "omnibus", "campaigns", "v2"}:
+            elif lkind == "lab" and ltgt not in {"bell", "pi", "zeta", "silicon", "quest", "sweep", "gap", "magic", "ym", "core", "omnibus", "campaigns", "v2"}:
                 errors.append(f"[Gate 13] open_expedition {eid}: link lab target {ltgt!r} invalid")
             elif lkind == "article" and not ltgt.endswith(".md"):
                 errors.append(f"[Gate 13] open_expedition {eid}: link article target {ltgt!r} must end with .md")
