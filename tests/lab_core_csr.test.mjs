@@ -12,7 +12,7 @@ import { startStaticServer } from './helpers/static_server.mjs';
 
 const PUB = path.resolve(import.meta.dirname, '..', 'public');
 const machine = await createMachine(fs.readFileSync(path.join(PUB, 'core64.wasm')), fs.readFileSync(path.join(PUB, 'riscv.wasm')));
-const [HALTED, UNSUPPORTED] = [5, 7];
+const HALTED = 5;
 
 function run(source, limit = 100_000) {
   const program = assemble(source);
@@ -67,10 +67,9 @@ test('#lab/core: an exception saves what the RISC-V specification says, in 4 cyc
   assert.deepEqual([csr('mcycle'), csr('minstret')], [6n, 5n]);
   assert.equal(machine.state.cycles, 5 * 3 + 4);
 
-  // Behind the mret the mode is user mode. With translation switched on the circuit stops there.
-  run('la t0, there\ncsrw mepc, t0\nli t0, 1\nslli t0, t0, 63\ncsrw satp, t0\nli t0, 0x1880\ncsrw mstatus, t0\nmret\nthere: mret\nwfi');
-  assert.equal(machine.state.phase, UNSUPPORTED);
-  assert.equal(csr('mode'), 0n);
+  // The first mret stays in machine mode, the second one goes to user mode. The run ends behind it.
+  run('la t0, there\ncsrw mepc, t0\nli t0, 0x1880\ncsrw mstatus, t0\nmret\nthere: mret\nwfi', 8);
+  assert.deepEqual([csr('mode'), machine.state.pc], [0n, 0x8000001c]);
   assert.equal(csr('mstatus') & 0x1888n, 0x88n, 'MIE = MPIE = 1 after the first mret, and MPP = 0');
 });
 
@@ -134,10 +133,6 @@ test('#lab/core in Chrome: the page shows control registers and explains an exce
     click('cr-cycle');
     out.control = control();
     out.back = click('cr-cycle', 2);
-    type('li t0, 1\\nslli t0, t0, 63\\ncsrw satp, t0\\nli t0, 0x21800\\ncsrw mstatus, t0\\nli t0, 0x1800\\ncsrc mstatus, t0\\nwfi');
-    get('cr-run').click();
-    await until(() => get('cr-status').innerText.includes('STOPPED'));
-    out.lacks = get('cr-status').innerText;
     type('ebreak');
     get('cr-run').click();
     await until(() => get('cr-status').innerText.includes('EXCEPTION'));
@@ -150,9 +145,8 @@ test('#lab/core in Chrome: the page shows control registers and explains an exce
   assert.equal(seen.exception, 'Execute: this is an exception. The instruction changes nothing, and the next cycle prepares the handler.');
   assert.equal(seen.prepare, 'Exception: cause 11 (call to the system (ecall) from machine mode) goes to mcause, 0x0 to mtval and 0x8000000c to mepc. The handler starts at the address in mtvec, 0x80000010.');
   assert.equal(seen.phase, 'EXCEPTION');
-  assert.deepEqual(seen.control, { mode: 'machine mode', mstatus: '0xa00001800', mtvec: '0x80000010', mepc: '0x8000000c', mcause: '0xb', mtval: '0', mscratch: '0', mcycle: '4', minstret: '3' });
+  assert.deepEqual(seen.control, { mode: 'machine mode', mstatus: '0xa00001800', mtvec: '0x80000010', mepc: '0x8000000c', mcause: '0xb', mtval: '0', mscratch: '0', satp: '0', mcycle: '4', minstret: '3' });
   assert.equal(seen.back, 'Execute: back from the exception. The program goes on at 0x8000000c.');
-  assert.match(seen.lacks, /STOPPED: NO ADDRESS TRANSLATION[^]*The program has switched on address translation for its data\. This circuit does not have that yet\. All registers and all 64 KB of memory agree/);
   assert.match(seen.unhandled, /STOPPED AT AN EXCEPTION[^]*Cause: breakpoint \(ebreak\), value 0x0\. The program has set no handler in mtvec\.[^]*would go on at address 0/);
   assert.equal(seen.overflow, 0);
 });

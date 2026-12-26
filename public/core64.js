@@ -2,10 +2,9 @@
 // emulator of this site (`riscv.wasm`), and compares the two after every instruction. It has no DOM access.
 const { ORIGIN, RAM_BYTES, CSRS: CSR_NUMBERS } = await import(`./rv64_asm.js${new URL(import.meta.url).search}`);
 
-export const PHASES = Object.freeze(['fetch', 'decode', 'execute', 'memory', 'multiply or divide', 'halted', 'exception', 'unsupported']);
+export const PHASES = Object.freeze(['fetch', 'decode', 'execute', 'memory', 'multiply or divide', 'halted', 'exception', 'page table: read', 'page table: check']);
 const FETCH = 0;
 const HALTED = 5;
-const UNSUPPORTED = 7;
 
 /** The control registers in the order in which both programs give them, and the privilege mode behind them. */
 export const CSRS = Object.freeze([
@@ -27,6 +26,9 @@ export const CAUSES = Object.freeze({
   8: 'call to the system (ecall) from user mode',
   9: 'call to the system (ecall) from supervisor mode',
   11: 'call to the system (ecall) from machine mode',
+  12: 'the page tables do not allow this instruction to be read',
+  13: 'the page tables do not allow this load',
+  15: 'the page tables do not allow this store',
 });
 
 /** The address ranges that memory protection knows, from `pmpcfg0` and the eight `pmpaddr` registers. `last` is included. */
@@ -45,6 +47,56 @@ export function protectedRanges(config, addresses) {
     const rights = ['read', 'write', 'run'].filter((_, bit) => (bits >> bit) & 1);
     return [{ entry: i, first, last, rights, locked: bits > 127 }];
   });
+}
+
+const PAGE_TABLES = 1n << 63n; // satp: translation is on
+/**
+ * The pages that the page tables behind `satp` give, or null if translation is off. `read(address)` gives the 8 bytes at a
+ * physical address as a number, or null where there is no memory. Neighbouring pages with the same rights are one entry.
+ * `complete` is false if there are more than the 32 entries or 32 tables that this function looks at.
+ */
+export function translatedPages(satp, read) {
+  if (!(satp & PAGE_TABLES)) return null;
+  const pages = [];
+  let tables = 0;
+  let complete = true;
+  const visit = (table, level, start) => {
+    if (++tables > 32) complete = false;
+    for (let i = 0n; i < 512n && complete; i++) {
+      const entry = read(table + 8n * i);
+      if (entry === null) return;
+      const [valid, readable, writable, runs, user, , accessed, dirty] = Array.from({ length: 8 }, (_, bit) => ((entry >> BigInt(bit)) & 1n) === 1n);
+      if (!valid || (writable && !readable) || entry >> 54n) continue;
+      const size = 4096n << BigInt(9 * level);
+      const address = start + i * size;
+      const physical = ((entry >> 10n) & ((1n << 44n) - 1n)) << 12n;
+      if (!readable && !runs) {
+        if (level && !user && !accessed && !dirty) visit(physical, level - 1, address);
+        continue;
+      }
+      if (!accessed || physical % size) continue; // every access is an exception
+      const rights = [readable && 'read', writable && dirty && 'write', runs && 'run'].filter(Boolean).join(', ');
+      const signed = address >> 38n ? address | (((1n << 25n) - 1n) << 39n) : address;
+      const last = pages.at(-1);
+      if (last && last.rights === rights && last.user === user && last.first + last.size === signed && last.physical + last.size === physical) last.size += size;
+      else if (pages.length < 32) pages.push({ first: signed, size, physical, rights, user });
+      else complete = false;
+    }
+  };
+  visit((satp & ((1n << 44n) - 1n)) << 12n, 2, 0n);
+  return { pages, complete };
+}
+
+/**
+ * What a program in user mode can do with the page of memory at `physical`: `at` is the address that it uses for it, or null if
+ * its page tables don't have the page, and `rights` is what both the page tables and the memory protection allow.
+ */
+export function reachOf(pages, ranges, physical) {
+  const page = pages.find((p) => p.user && p.physical <= physical && physical < p.physical + p.size);
+  if (!page) return { at: null, rights: '' };
+  const rule = ranges.find(({ first, last }) => first <= physical && physical <= last);
+  const rights = page.rights.split(', ').filter((right) => rule?.rights.includes(right));
+  return { at: page.first + physical - page.physical, rights: rights.join(', ') };
 }
 
 // Offsets in the snapshot of riscv.wasm (CpuSnapshot in crates/physproof-riscv/src/lib.rs).
@@ -147,17 +199,14 @@ export async function createMachine(coreBytes, modelBytes) {
 
   /** The circuit is at the end of an instruction or has stopped: lets the emulator catch up. */
   function finish(phase) {
-    if (phase !== UNSUPPORTED) {
-      model.step(1);
-      instructions++;
-      difference = compare(phase);
-    }
+    model.step(1);
+    instructions++;
+    difference = compare(phase);
     if (sent >= 0) output.push(sent);
     sent = -1;
   }
 
-  const ended = (phase) => phase === HALTED || phase === UNSUPPORTED;
-  const stopped = () => difference !== null || unhandled || ended(core.core_phase());
+  const stopped = () => difference !== null || unhandled || core.core_phase() === HALTED;
 
   return {
     wires,
@@ -181,7 +230,8 @@ export async function createMachine(coreBytes, modelBytes) {
       core.core_clock(1);
       cycles++;
       const phase = core.core_phase();
-      if (phase === FETCH || ended(phase)) finish(phase);
+      // The phase "fetch" comes a second time when the address of the instruction has been translated.
+      if (phase === HALTED || (phase === FETCH && wire('begins') === 1n)) finish(phase);
     },
     /** Up to the end of the instruction. */
     instruction() {
@@ -206,6 +256,14 @@ export async function createMachine(coreBytes, modelBytes) {
     flipBit(register, bit) {
       core.core_set_reg(register, coreRegisters[register] ^ (1n << BigInt(bit)));
     },
+    /** The 8 bytes of the circuit's memory at a physical address that is a multiple of 8, or null where there is no memory. */
+    read(address) {
+      const at = Number(address) - ORIGIN;
+      if (at < 0 || at >= RAM_BYTES) return null;
+      let value = 0n;
+      for (let i = 7; i >= 0; i--) value = (value << 8n) | BigInt(core.core_peek(at + i));
+      return value;
+    },
     /** The first address at which the memories differ, or -1. Only meaningful between two instructions. */
     memoryDifference() {
       for (let i = 0; i < RAM_BYTES; i++) if (core.core_peek(i) !== modelRam[i]) return ORIGIN + i;
@@ -214,7 +272,7 @@ export async function createMachine(coreBytes, modelBytes) {
     get state() {
       const phase = core.core_phase();
       const pc = unsigned(core.core_pc());
-      return { phase, pc: Number(pc), cycles, instructions, difference, unhandled, cause: Number(coreCsrs[MCAUSE]), value: coreCsrs[MTVAL] };
+      return { phase, pc: Number(pc), cycles, instructions, difference, unhandled, cause: Number(coreCsrs[MCAUSE]), value: coreCsrs[MTVAL], mode: Number(coreCsrs[CSRS.length - 1]) };
     },
   };
 }

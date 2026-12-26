@@ -5,6 +5,11 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.79] - 2026-12-26
+
+### Added
+- **The Operating System Boots on the Proved Processor (`public/core64.wasm`, `public/core64.js`, `public/lab_core.js`, `public/lab_core.css`, `public/core64_programs.js`, `tests/lab_core_boot.test.mjs`, `tests/fixtures/os_images.json`):** the circuit on `#lab/core` now translates addresses with page tables, so there is no program any more at which it stops because it lacks something. The complete operating system of the project runs on it, bit for bit, and a view shows its boot in 11 steps: what each step does, its cost in cycles, a value of the circuit as evidence, and what the two user programs can reach. A theorem says that this boot works on the circuit. The page says what the theorem assumes and that there are no interrupts.
+
 ## [0.19.78] - 2026-12-26
 
 ### Added

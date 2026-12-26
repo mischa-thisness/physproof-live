@@ -545,24 +545,350 @@ stop:
 `,
   },
   {
-    key: 'translation',
-    label: 'What it lacks',
-    source: `# satp switches on address translation for user mode.
-# This circuit does not have that yet, so it stops there.
-    la   t0, program
-    csrw mepc, t0
-    li   t0, 0x1f
-    csrw pmpcfg0, t0        # allow everything
-    li   t0, -1
-    csrw pmpaddr0, t0       # everywhere
-    li   t0, 0x8000000000080001
-    csrw satp, t0           # page table at 0x80001000
-    li   t0, 0x1800
-    csrc mstatus, t0        # MPP = 0: mret goes to user mode
+    key: 'system',
+    label: 'The operating system',
+    /** The boot step by step. A step begins when the program counter is at `at`, and `shows` is a value of the circuit at its end. */
+    steps: [
+      {
+        at: 0x80000000,
+        title: 'The kernel stores its secrets',
+        text: 'After the reset the processor is in machine mode and starts at 0x80000000. The kernel writes a mark and two secret keys into its vault, the memory page at 0x80001000.',
+        shows: { label: 'First key', memory: 0x80001020 },
+      },
+      {
+        at: 0x8000003c,
+        title: 'It builds the page tables',
+        text: 'Two programs, A and B, each get an address space of their own: one page for code and one for data. One entry for B points at the vault. This mistake is there on purpose, for step 11.',
+        shows: { label: 'Entry of B that points at the vault', memory: 0x8000d008 },
+      },
+      {
+        at: 0x800000dc,
+        title: 'It protects the memory',
+        text: 'Seven rules say who may use which part of the memory. User mode gets nothing of the kernel and its vault. The page tables and the code of A and B can no longer be written, not even by the kernel, until the next reset.',
+        shows: { label: 'pmpcfg0, one byte for each rule', csr: 'pmpcfg0' },
+      },
+      {
+        at: 0x80000174,
+        title: 'It starts program A',
+        text: 'The register satp now holds the address of the page tables of A. The kernel clears the registers that it used, and mret goes to A in user mode.',
+        shows: { label: 'satp', csr: 'satp' },
+      },
+      {
+        at: 0x2000,
+        title: 'Program A sends a message',
+        text: 'A runs at address 0x2000, which is 0x80002000 in the memory. For each of its addresses the circuit reads three entries of the page tables. A writes a message into its data page, reads it back and calls the kernel with ecall.',
+        shows: { label: 'Message in the data page of A', memory: 0x80003000 },
+      },
+      {
+        at: 0x800001c4,
+        title: 'The kernel adds a tag to the message',
+        text: 'The call is an exception, so the handler of the kernel runs. It computes (key 1 × message + key 2) mod (2^61 − 1), keeps message and tag in the vault, and prints IPC_.',
+        shows: { label: 'Tag', memory: 0x80001048 },
+      },
+      {
+        at: 0x80000260,
+        title: 'It switches to program B',
+        text: 'satp now holds the address of the page tables of B. All registers are set to 0, so B finds nothing of A in them.',
+        shows: { label: 'satp', csr: 'satp' },
+      },
+      {
+        at: 0x4000,
+        title: 'Program B asks if the message is genuine',
+        text: 'The kernel computes the tag again and compares it with the one in the vault. They are equal, so it prints MAC_ and answers 1. B stores the answer in its data page.',
+        shows: { label: 'Answer in the data page of B', memory: 0x80005000 },
+      },
+      {
+        at: 0x4014,
+        title: 'B asks again, with one bit changed',
+        text: 'Now the message does not fit its tag. The kernel prints REJ_ and answers 0.',
+        shows: { label: 'Answer in a0', register: 10 },
+      },
+      {
+        at: 0x401c,
+        title: 'B tries to read the data of A',
+        text: 'B uses the address 0x3000, where A has its data. The page tables of B have no such page, so the load is an exception. The kernel prints MMU_ and lets B go on.',
+        shows: { label: 'mcause', csr: 'mcause' },
+      },
+      {
+        at: 0x4024,
+        title: 'B tries to read the vault',
+        text: 'The entry from step 2 leads there, but the memory protection from step 3 refuses the load. The kernel prints OK and stops the processor.',
+        shows: { label: 'mcause', csr: 'mcause' },
+      },
+    ],
+    source: `# The operating system of this project, word for word: its kernel and two user
+# programs, A and B. Each program sees only its own pages. A sends B a message
+# through the kernel, which adds a tag. B then tries three things it must not do.
+.equ VAULT, 0x80001000      # the kernel's secrets, and the message with its tag
+.equ KEY1, VAULT + 0x20
+.equ KEY2, VAULT + 0x28
+.equ UART, 0x10000          # lui puts this at 0x10000000
+
+    auipc a0, 1             # the secrets
+    li   a1, 0xa5
+    sb   a1, 0(a0)
+    la   a0, KEY1
+    lui  a1, 0x13370
+    slli a1, a1, 32
+    ori  a1, a1, 0x5a5
+    sd   a1, 0(a0)          # 0x13370000000005a5
+    la   a0, KEY2
+    lui  a1, 0xcafe
+    slli a1, a1, 32
+    ori  a1, a1, 0x3c3
+    sd   a1, 0(a0)          # 0x0cafe000000003c3
+
+tables:                     # three page tables for A
+    la   a0, 0x80008000
+    lui  a1, 0x20002
+    addi a1, a1, 0x401      # the next table is at 0x80009000
+    sd   a1, 0(a0)
+    la   a0, 0x80009000
+    lui  a1, 0x20003
+    addi a1, a1, -0x7ff     # the last one is at 0x8000a000
+    sd   a1, 0(a0)
+    la   a0, 0x8000a000
+    lui  a1, 0x20001
+    addi a1, a1, -0x725     # page 0x2000: at 0x80002000, read and run
+    sd   a1, 16(a0)
+    lui  a1, 0x20001
+    addi a1, a1, -0x329     # page 0x3000: at 0x80003000, read and write
+    sd   a1, 24(a0)
+    la   a0, 0x8000b000     # three page tables for B
+    lui  a1, 0x20003
+    addi a1, a1, 1
+    sd   a1, 0(a0)
+    la   a0, 0x8000c000
+    lui  a1, 0x20003
+    addi a1, a1, 0x401
+    sd   a1, 0(a0)
+    la   a0, 0x8000d000
+    lui  a1, 0x20000
+    addi a1, a1, 0x4d7      # page 0x1000: the vault! A mistake on purpose
+    sd   a1, 8(a0)
+    sd   zero, 24(a0)       # page 0x3000: missing
+    lui  a1, 0x20001
+    addi a1, a1, 0xdb       # page 0x4000: at 0x80004000, read and run
+    sd   a1, 32(a0)
+    lui  a1, 0x20001
+    addi a1, a1, 0x4d7      # page 0x5000: at 0x80005000, read and write
+    sd   a1, 40(a0)
+
+protect:                    # who may use which physical memory
+    la   t0, handler
+    csrw mtvec, t0
+    lui  t0, 0x20000
+    addi t0, t0, 0x1ff
+    csrw pmpaddr0, t0       # 0x80000000: this code
+    lui  t0, 0x20000
+    addi t0, t0, 0x5ff
+    csrw pmpaddr1, t0       # 0x80001000: the vault
+    lui  t0, 0x20001
+    addi t0, t0, -0x601
+    csrw pmpaddr2, t0       # 0x80002000: the code of A
+    lui  t0, 0x20001
+    addi t0, t0, -0x201
+    csrw pmpaddr3, t0       # 0x80003000: the data of A
+    lui  t0, 0x20001
+    addi t0, t0, 0x1ff
+    csrw pmpaddr4, t0       # 0x80004000: the code of B
+    lui  t0, 0x20001
+    addi t0, t0, 0x5ff
+    csrw pmpaddr5, t0       # 0x80005000: the data of B
+    lui  t0, 0x20003
+    addi t0, t0, -1
+    csrw pmpaddr6, t0       # 0x80008000 to 0x8000ffff: page tables
+    li   t1, 0x99           # page tables: read only, locked
+    slli t1, t1, 8
+    ori  t1, t1, 0x9b       # data of B: read and write, locked
+    slli t1, t1, 8
+    ori  t1, t1, 0x9d       # code of B: read and run, locked
+    slli t1, t1, 8
+    ori  t1, t1, 0x9b
+    slli t1, t1, 8
+    ori  t1, t1, 0x9d
+    slli t1, t1, 8
+    ori  t1, t1, 0x18       # vault: nothing for user programs
+    slli t1, t1, 8
+    ori  t1, t1, 0x18       # this code: nothing for user programs
+    csrw pmpcfg0, t1
+
+start_a:
+    li   t0, 8              # satp: translate with the tables of A
+    slli t0, t0, 16
+    ori  t0, t0, 1
+    slli t0, t0, 44
+    lui  t1, 0x80
+    ori  t1, t1, 8
+    or   t0, t0, t1
+    csrw satp, t0
+    sfence.vma
+    lui  t0, 2
+    csrw mepc, t0           # A starts at its address 0x2000
+    li   t2, 3
+    slli t2, t2, 11
+    csrc mstatus, t2        # MPP = 0: mret goes to user mode
+    li   t0, 0;  li t1, 0;  li t2, 0;  li a0, 0;  li a1, 0
     mret
-program:
-    li   a0, 1              # does not run
+
+handler:                    # every exception comes here
+    csrr t0, mcause
+    li   t1, 8              # 8: call from user mode
+    bne  t0, t1, no_call
+    li   t1, 3              # call 3: send a message
+    bne  a7, t1, no_send
+    csrr t0, satp
+    andi t0, t0, 1
+    bne  t0, zero, refuse   # only A may send
+    la   t0, VAULT
+    ld   t3, 32(t0)
+    ld   t4, 40(t0)
+    mv   t5, a0
+    li   t6, -1
+    srli t6, t6, 3          # P = 2^61 - 1
+    mul  t1, t3, t5         # tag = (key 1 * message + key 2) mod P
+    mulhu t2, t3, t5
+    slli t2, t2, 3
+    srli t5, t1, 61
+    or   t2, t2, t5
+    and  t1, t1, t6
+    add  t1, t1, t2
+    add  t1, t1, t4
+    srli t2, t1, 61
+    and  t1, t1, t6
+    add  t1, t1, t2
+    bltu t1, t6, . + 8
+    sub  t1, t1, t6
+    sd   a0, 64(t0)         # keeps the message and the tag
+    sd   t1, 72(t0)
+    lui  t0, UART
+    li   t1, 'I';  sb t1, 0(t0)
+    li   t1, 'P';  sb t1, 0(t0)
+    li   t1, 'C';  sb t1, 0(t0)
+    li   t1, '_';  sb t1, 0(t0)
+
+start_b:
+    li   t0, 8              # satp: translate with the tables of B
+    slli t0, t0, 16
+    ori  t0, t0, 2
+    slli t0, t0, 44
+    lui  t1, 0x80
+    ori  t1, t1, 0xb
+    or   t0, t0, t1
+    csrw satp, t0
+    sfence.vma
+    lui  t0, 4
+    csrw mepc, t0           # B starts at its address 0x4000
+    li   t0, 0;  li t1, 0;  li t2, 0;  li t3, 0;  li t4, 0;  li t5, 0;  li t6, 0
+    li   a0, 0;  li a1, 0;  li a2, 0;  li a3, 0;  li a4, 0;  li a5, 0;  li a6, 0
+    li   a7, 0;  li ra, 0;  li sp, 0;  li gp, 0;  li tp, 0;  li s0, 0;  li s1, 0
+    li   s2, 0;  li s3, 0;  li s4, 0;  li s5, 0;  li s6, 0;  li s7, 0;  li s8, 0
+    li   s9, 0;  li s10, 0; li s11, 0
+    mret                    # B finds nothing of A in the registers
+
+no_send:
+    li   t1, 4              # call 4: is the stored message genuine?
+    bne  a7, t1, refuse
+    csrr t0, satp
+    andi t0, t0, 1
+    beq  t0, zero, refuse   # only B may ask
+    csrr t0, mepc
+    addi t0, t0, 4
+    csrw mepc, t0
+    la   t0, VAULT
+    ld   t3, 32(t0)
+    ld   t4, 40(t0)
+    ld   t5, 64(t0)
+    xor  t5, t5, a0         # B may change bits of the message, as a test
+    ld   t0, 72(t0)
+    li   t6, -1
+    srli t6, t6, 3
+    mul  t1, t3, t5         # the tag again
+    mulhu t2, t3, t5
+    slli t2, t2, 3
+    srli t5, t1, 61
+    or   t2, t2, t5
+    and  t1, t1, t6
+    add  t1, t1, t2
+    add  t1, t1, t4
+    srli t2, t1, 61
+    and  t1, t1, t6
+    add  t1, t1, t2
+    bltu t1, t6, . + 8
+    sub  t1, t1, t6
+    bne  t1, t0, wrong_tag
+    lui  t0, UART
+    li   t1, 'M';  sb t1, 0(t0)
+    li   t1, 'A';  sb t1, 0(t0)
+    li   t1, 'C';  sb t1, 0(t0)
+    li   t1, '_';  sb t1, 0(t0)
+    li   a0, 1              # yes
+    li   t0, 0;  li t1, 0;  li t2, 0;  li t3, 0;  li t4, 0;  li t5, 0;  li t6, 0
+    mret
+wrong_tag:
+    lui  t0, UART
+    li   t1, 'R';  sb t1, 0(t0)
+    li   t1, 'E';  sb t1, 0(t0)
+    li   t1, 'J';  sb t1, 0(t0)
+    li   t1, '_';  sb t1, 0(t0)
+    li   a0, 0              # no
+    li   t0, 0;  li t1, 0;  li t2, 0;  li t3, 0;  li t4, 0;  li t5, 0;  li t6, 0
+    mret
+refuse:
+    csrr t0, mepc
+    addi t0, t0, 4
+    csrw mepc, t0
+    li   a0, -1
+    li   t0, 0;  li t1, 0
+    mret
+
+no_call:
+    li   t1, 13             # 13: page fault at a load
+    bne  t0, t1, no_page
+    csrr t0, mepc
+    addi t0, t0, 4
+    csrw mepc, t0           # goes on behind the load
+    lui  t0, UART
+    li   t1, 'M';  sb t1, 0(t0)
+    li   t1, 'M';  sb t1, 0(t0)
+    li   t1, 'U';  sb t1, 0(t0)
+    li   t1, '_';  sb t1, 0(t0)
+    li   t0, 0;  li t1, 0
+    mret
+no_page:
+    li   t1, 5              # 5: load refused by memory protection
+    bne  t0, t1, stop
+    lui  t0, UART
+    li   t1, 'O';  sb t1, 0(t0)
+    li   t1, 'K';  sb t1, 0(t0)
+    li   t1, '\\n'; sb t1, 0(t0)
+stop:
     wfi
+    j    stop
+
+.balign 0x2000              # program A, which sees this place as 0x2000
+    lui  a0, 0x5eedd
+    addi a0, a0, -0x502     # the message, 0x5eedcafe
+    lui  a1, 3
+    sd   a0, 0(a1)          # into its page 0x3000 and back
+    ld   a0, 0(a1)
+    li   a7, 3
+    ecall                   # sends it
+    j    . - 4
+
+.balign 0x2000              # program B, which sees this place as 0x4000
+    li   a7, 4
+    li   a0, 0
+    ecall                   # is the message genuine? yes
+    lui  a1, 5
+    sd   a0, 0(a1)          # the answer, into its page 0x5000
+    li   a0, 1
+    ecall                   # and with one bit changed? no
+    lui  a0, 3
+    ld   a1, 0(a0)          # the address of A's data: no such page here
+    lui  a0, 1
+    ld   a1, 0(a0)          # the vault: refused by memory protection
+    j    . - 4
 `,
   },
 ]);

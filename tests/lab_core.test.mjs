@@ -15,7 +15,7 @@ const bytes = (name) => fs.readFileSync(path.join(PUB, name));
 const text = (name) => fs.readFileSync(path.join(PUB, name), 'utf8');
 const machine = await createMachine(bytes('core64.wasm'), bytes('riscv.wasm'));
 
-const [HALTED, UNSUPPORTED] = [5, 7];
+const HALTED = 5;
 const words = (program) => {
   const view = new DataView(program.bytes.buffer);
   return Array.from({ length: program.bytes.length / 4 }, (_, i) => view.getUint32(4 * i, true));
@@ -211,7 +211,7 @@ test('core64.wasm is the file that was compared with the Lean model', () => {
 test('#lab/core: every example runs as it says, and circuit and emulator agree', () => {
   const results = Object.fromEntries(PROGRAMS.map(({ key, source }) => [key, run(source)]));
   for (const [key, { difference, memory }] of Object.entries(results)) assert.deepEqual([key, difference, memory], [key, null, -1]);
-  const { hello, sierpinski, mandelbrot, fibonacci, edges, translation } = results;
+  const { hello, sierpinski, mandelbrot, fibonacci, edges } = results;
   for (const result of [hello, sierpinski, mandelbrot, fibonacci]) assert.equal(result.phase, HALTED);
   assert.equal(hello.output, 'Hello from a circuit with a proof.\n');
 
@@ -235,8 +235,6 @@ test('#lab/core: every example runs as it says, and circuit and emulator agree',
   const value = (name) => BigInt.asIntN(64, machine.registers[REGISTERS.indexOf(name)]);
   run(PROGRAMS.find(({ key }) => key === 'edges').source);
   assert.deepEqual([value('t1'), value('t2'), value('t3'), value('t4')], [0x1122334455667788n, 0x33445566n, 0x1122n, 0x11n]);
-
-  assert.deepEqual([translation.phase, translation.pc, translation.instructions], [UNSUPPORTED, ORIGIN + 68, 17]);
 });
 
 test('#lab/core: the circuit and riscv.wasm agree on random programs, also on words that are no instruction', () => {
@@ -280,7 +278,8 @@ test('#lab/core: the circuit and riscv.wasm agree on random programs, also on wo
     const constants = Array.from({ length: 29 }, (_, i) => `li x${i + 1}, ${(BigInt(random(1 << 24)) << 40n | BigInt(random(1 << 24)) << 16n | BigInt(random(65536))) >> BigInt(random(64))}`);
     // Two of three programs have a handler, which goes on behind the instruction. It ends the program after a wild jump.
     const handler = n % 3 ? 'la x1, handler\ncsrw mtvec, x1\n' : '';
-    // Some open the memory to all modes, so that the program goes on after a mret, and some switch on address translation.
+    // Some open the memory to all modes, so that the program goes on after a mret, and some switch on address translation, with
+    // the program itself as page tables.
     const open = n % 2 ? 'li x1, 31\ncsrw pmpcfg0, x1\nli x1, -1\ncsrw pmpaddr0, x1\n' : '';
     const translate = n % 5 ? '' : 'li x1, 0x8000000000000000\ncsrw satp, x1\n';
     const lower = n % 4 === 1 ? 'la x1, below\ncsrw mepc, x1\nli x1, 0x1800\ncsrc mstatus, x1\nmret\nbelow:\n' : '';
@@ -292,7 +291,7 @@ test('#lab/core: the circuit and riscv.wasm agree on random programs, also on wo
     ends.set(end, (ends.get(end) ?? 0) + 1);
   }
   assert.ok(instructions > 60_000, `only ${instructions} instructions`);
-  for (const end of [HALTED, UNSUPPORTED, 'cause 0', 'cause 2']) assert.ok(ends.get(end) > 5, `${end}: ${JSON.stringify([...ends])}`);
+  for (const end of [HALTED, 'cause 0', 'cause 2']) assert.ok(ends.get(end) > 5, `${end}: ${JSON.stringify([...ends])}`);
 });
 
 test('riscv.wasm refuses what the RISC-V model refuses', () => {

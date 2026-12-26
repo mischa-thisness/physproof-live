@@ -3,18 +3,33 @@
 
 const VERSION = new URL(import.meta.url).search;
 const assetUrl = (path) => `${path}${VERSION}`;
-const [{ assemble, REGISTERS, ORIGIN }, { createMachine, csrName, CAUSES, CSRS, MODES, PHASES, protectedRanges }, { PROGRAMS }, { MISSING }] = await Promise.all([
+const [{ assemble, REGISTERS, ORIGIN }, { createMachine, csrName, reachOf, translatedPages, CAUSES, CSRS, MODES, PHASES, protectedRanges }, { PROGRAMS }, { MISSING }] = await Promise.all([
   import(assetUrl('./rv64_asm.js')),
   import(assetUrl('./core64.js')),
   import(assetUrl('./core64_programs.js')),
   import(assetUrl('./figures.js')),
 ]);
 
-const REPOSITORY = 'https://github.com/mischa-thisness/physproof-system/blob/main/silicon/';
+const REPOSITORY = 'https://github.com/mischa-thisness/physproof-system/blob/main/';
 const OUTPUT_LIMIT = 65536;
 const LISTING_ROWS = 15;
-const SHOWN_CSRS = ['mode', 'mstatus', 'mtvec', 'mepc', 'mcause', 'mtval', 'mscratch', 'mcycle', 'minstret'];
-const PHASE_LABELS = { 0: 'FETCH', 1: 'DECODE', 2: 'EXECUTE', 3: 'MEMORY', 4: 'MULTIPLY OR DIVIDE', 6: 'EXCEPTION' };
+const SHOWN_CSRS = ['mode', 'mstatus', 'mtvec', 'mepc', 'mcause', 'mtval', 'mscratch', 'satp', 'mcycle', 'minstret'];
+const PHASE_LABELS = { 0: 'FETCH', 1: 'DECODE', 2: 'EXECUTE', 3: 'MEMORY', 4: 'MULTIPLY OR DIVIDE', 6: 'EXCEPTION', 7: 'READ PAGE TABLE', 8: 'CHECK ENTRY' };
+// The memory of the operating system, and the tables that say what its two programs see of it.
+const SYSTEM_MEMORY = [
+  [0x80000000n, 'Kernel'],
+  [0x80001000n, 'Vault: keys, message, tag'],
+  [0x80002000n, 'Code of A'],
+  [0x80003000n, 'Data of A'],
+  [0x80004000n, 'Code of B'],
+  [0x80005000n, 'Data of B'],
+  [0x80008000n, 'Page tables'],
+];
+const SYSTEM_PROGRAMS = [
+  ['A', 0x8000000000080008n],
+  ['B', 0x800000000008000bn],
+];
+const HALTED = PHASES.indexOf('halted');
 const FRAME_MS = 9; // how long one frame computes at full speed
 const SPEEDS = [
   { key: 'slow', label: '3 CYCLES/S' },
@@ -57,6 +72,7 @@ const BOXES = {
   registers: { x: 474, y: 150, w: 206, h: 140, title: 'REGISTERS' },
   output: { x: 746, y: 36, w: 198, h: 68, title: 'OUTPUT' },
   alu: { x: 746, y: 150, w: 198, h: 140, title: 'ARITHMETIC' },
+  pages: { x: 244, y: 392, w: 436, h: 68, title: 'ADDRESS TRANSLATION' },
 };
 const CONNECTIONS = {
   fetch: 'M180 70H244',
@@ -70,15 +86,20 @@ const CONNECTIONS = {
   target: 'M920 290V362H98V290',
   advance: 'M98 222V104',
   sent: 'M845 150V104',
+  entry: 'M268 290V392',
+  table: 'M296 392V290',
 };
 
-/** Which connections carry a value in this cycle. */
+/** Which connections carry a value in this cycle. `translate` has no line: the walk through the page tables starts. */
 export function activeConnections(phase, on) {
-  if (phase === 0) return on('unsupported') ? [] : ['fetch'];
+  if (on('start_walk')) return phase === 0 ? ['translate'] : ['operands', 'translate'];
+  if (phase === 0) return ['fetch'];
   if (phase === 1) return ['word', 'numbers'];
   if (phase === 3) return ['loaded', 'advance'];
   if (phase === 4) return on('md_done') ? ['operands', 'result', 'advance'] : ['operands', 'result'];
   if (phase === 6) return ['advance'];
+  if (phase === 7) return ['table'];
+  if (phase === 8) return ['entry'];
   if (phase !== 2) return [];
   const active = ['operands'];
   if (on('is_load') || on('is_store')) active.push('address');
@@ -91,13 +112,35 @@ export function activeConnections(phase, on) {
 }
 
 const modeName = (wire) => MODES[Number(wire('priv'))];
-/** Why the circuit stops before the next instruction, or '' if it doesn't. */
-const missingPart = (wire) => (wire('unsupported') === 1n ? `the program has switched on address translation for ${wire('priv') === 3n ? 'its data' : modeName(wire)}` : '');
 /** Why a load or store of this cycle is an exception. */
 function refusal(wire) {
   const store = wire('is_store') === 1n;
   if (wire('permitted') === 1n) return `There is no memory at ${hex(wire('addr'))}.`;
+  if (wire('need_walk') === 1n) return `Page tables cannot contain the address ${hex(wire('vaddr'))}.`;
+  if (wire('crosses') === 1n) return `The access at ${hex(wire('vaddr'))} would go on in the next page.`;
   return `Memory protection does not allow ${MODES[Number(wire('acc_priv'))]} to ${store ? 'write to' : 'read'} ${hex(wire('fault_addr'))}.`;
+}
+
+/** The address that a page of an entry at `level` gives for the address `virtual`. */
+const inPage = (entry, level, virtual) => {
+  const inside = (1n << (12n + 9n * level)) - 1n;
+  return ((((entry >> 10n) & ((1n << 44n) - 1n)) << 12n) & ~inside) | (virtual & inside);
+};
+/** One sentence on a cycle of the walk through the page tables. */
+function describeWalk(wire, checks) {
+  const level = wire('level');
+  const table = `Page table ${3n - level} of 3 for the address ${hex(wire('vaddr'))}`;
+  if (!checks) {
+    if (wire('permitted') === 0n) return `${table}: memory protection does not allow the entry at ${hex(wire('addr'))} to be read. This is an exception.`;
+    if (wire('in_ram') === 0n) return `${table}: there is no memory at ${hex(wire('addr'))}. This is an exception.`;
+    return `${table}: the memory reads the entry at ${hex(wire('addr'))}.`;
+  }
+  const entry = wire('pte');
+  if (!(entry & 1n)) return `${table}: the entry ${hex(entry)} is not valid, so there is no such page. This is an exception.`;
+  const wanted = wire('data') === 0n ? 'run' : wire('is_store') === 1n ? 'write to' : 'read';
+  if (wire('pte_fault') === 1n) return `${table}: the entry ${hex(entry)} does not allow ${MODES[Number(wire('acc_priv'))]} to ${wanted} this address. This is an exception.`;
+  if (wire('pte_leaf') === 1n) return `${table}: the entry ${hex(entry)} allows this. In the memory the address is ${hex(inPage(entry, level, wire('vaddr')))}.`;
+  return `${table}: the entry ${hex(entry)} leads to the next table, at ${hex(((entry >> 10n) & ((1n << 44n) - 1n)) << 12n)}.`;
 }
 
 /** One sentence on what the circuit does in this cycle. */
@@ -108,9 +151,11 @@ export function describeCycle({ phase, wire, disassemble, unhandled = false }) {
   switch (PHASES[phase]) {
     case 'fetch':
       if (unhandled) return 'Stopped: the program has no handler for the exception. The circuit itself would go on at address 0, where there is no memory.';
-      if (missingPart(wire)) return `Fetch: ${missingPart(wire)}, and this circuit does not have that. It stops.`;
-      if (!on('permitted')) return `Fetch: memory protection does not allow ${modeName(wire)} to run the instruction at ${hex(wire('pc'))}. This is an exception.`;
-      if (!on('in_ram')) return `Fetch: there is no memory at ${hex(wire('pc'))}. This is an exception.`;
+      if (on('start_walk')) return `Fetch: the next instruction is at ${hex(wire('pc'))} for ${modeName(wire)}. The page tables have to say where that is in the memory.`;
+      if (on('need_walk')) return `Fetch: page tables cannot contain the address ${hex(wire('pc'))}. This is an exception.`;
+      if (on('physical') && on('permitted') && on('in_ram')) return `Fetch: the memory reads the instruction at ${hex(wire('addr'))}, which the program knows as ${hex(wire('pc'))}.`;
+      if (!on('permitted')) return `Fetch: memory protection does not allow ${modeName(wire)} to run the instruction at ${hex(wire('addr'))}. This is an exception.`;
+      if (!on('in_ram')) return `Fetch: there is no memory at ${hex(wire('addr'))}. This is an exception.`;
       return `Fetch: the memory reads the instruction at ${hex(wire('pc'))}.`;
     case 'decode': {
       const word = Number(wire('word'));
@@ -118,6 +163,7 @@ export function describeCycle({ phase, wire, disassemble, unhandled = false }) {
     }
     case 'execute': {
       const at = hex(wire('addr'));
+      if (on('start_walk')) return `Execute: the program wants to ${on('is_store') ? 'write to' : 'read'} its address ${hex(wire('vaddr'))}. The page tables have to say where that is in the memory.`;
       if (on('trap')) return `Execute: this is an exception. ${on('mem_fault') ? `${refusal(wire)} ` : ''}The instruction changes nothing, and the next cycle prepares the handler.`;
       if (on('is_mret') || on('is_sret')) return `Execute: back from the exception. The program goes on at ${hex(wire('npc'))}.`;
       if (on('is_csr')) {
@@ -146,13 +192,15 @@ export function describeCycle({ phase, wire, disassemble, unhandled = false }) {
       return 'The program has ended with wfi.';
     case 'exception':
       return `Exception: cause ${wire('cause')} (${CAUSES[Number(wire('cause'))]}) goes to mcause, ${hex(wire('tval'))} to mtval and ${hex(wire('pc'))} to mepc. The handler starts at the address in mtvec, ${hex(wire('mtvec') & ~3n)}.`;
+    case 'page table: read':
+      return describeWalk(wire, false);
     default:
-      return `Stopped: ${missingPart(wire)}, and this circuit does not have that.`;
+      return describeWalk(wire, true);
   }
 }
 
 function drawCircuit() {
-  const root = svg('svg', { viewBox: '0 20 960 358', class: 'cr-svg', role: 'img', 'aria-label': 'Drawing of the processor with the values of this clock cycle' });
+  const root = svg('svg', { viewBox: '0 20 960 456', class: 'cr-svg', role: 'img', 'aria-label': 'Drawing of the processor with the values of this clock cycle' });
   const defs = svg('defs');
   for (const kind of ['off', 'on']) {
     const marker = svg('marker', { id: `cr-arrow-${kind}`, viewBox: '0 0 8 8', refX: 7, refY: 4, markerWidth: 8, markerHeight: 8, markerUnits: 'userSpaceOnUse', orient: 'auto' });
@@ -189,6 +237,8 @@ function drawCircuit() {
   value('resultNote', 'alu', 2.2, 'cr-box-note');
   value('address', 'alu', 3.7);
   value('addressNote', 'alu', 4.6, 'cr-box-note');
+  value('pages', 'pages', 1);
+  value('pagesNote', 'pages', 2, 'cr-box-note');
   value('sent', 'output', 1);
   value('sentNote', 'output', 2, 'cr-box-note');
   return { root, connections, boxes, values };
@@ -227,6 +277,10 @@ export async function mountCoreLabPanel(container) {
   let flipped = '';
   let fault = '';
   let protectionShown = null;
+  let pagesShown = null;
+  let system = null; // the example with steps, while its program is loaded
+  let done = []; // what each finished step has shown
+  let stepStart = null;
 
   const card = (title) => {
     const section = el('section', 'lab-card cr-card');
@@ -239,8 +293,14 @@ export async function mountCoreLabPanel(container) {
   // Introduction
   const intro = card('A PROCESSOR WITH A PROOF, RUNNING YOUR PROGRAM');
   intro.section.append(
-    el('p', 'cr-p', 'This 64-bit RISC-V processor is a circuit written in Lean. A theorem says that it runs every program as the RISC-V model of this project does. Type a program and watch the circuit run it: every value below comes from its wires and registers.')
+    el('p', 'cr-p', 'This 64-bit RISC-V processor is a circuit written in Lean. A theorem says that it runs every program as the RISC-V model of this project does. Type a program and watch the circuit run it: every value below comes from its wires and registers.'),
+    el('p', 'cr-p', "The project's own operating system runs on it too, with two programs that are kept apart from each other. A second theorem says that this very start works on the circuit.")
   );
+  const bootButton = button('BOOT THE OPERATING SYSTEM', () => choose(PROGRAMS.find(({ steps }) => steps)), 'cr-main');
+  bootButton.id = 'cr-boot';
+  const introRow = el('div', 'cr-row');
+  introRow.append(bootButton);
+  intro.section.append(introRow);
 
   // Program
   const program = card('PROGRAM');
@@ -309,6 +369,49 @@ export async function mountCoreLabPanel(container) {
   output.setAttribute('aria-label', 'Output of the program');
   run.section.append(controls, speeds, status, el('div', 'cr-label', 'OUTPUT'), output);
 
+  // The boot, step by step
+  const boot = card('THE BOOT, STEP BY STEP');
+  boot.section.id = 'cr-steps';
+  const nextButton = button('NEXT STEP', nextStep, 'cr-main');
+  nextButton.id = 'cr-next';
+  boot.head.append(nextButton);
+  const stepList = el('ol', 'cr-step-list');
+  const stepItems = PROGRAMS.find(({ steps }) => steps).steps.map(({ title, text }, i) => {
+    const item = el('li', 'cr-step');
+    const shown = el('div', 'cr-step-shown');
+    const cost = el('span', 'cr-step-cost');
+    const head = el('div', 'cr-step-title');
+    head.append(el('span', '', `${i + 1}. ${title}`), cost);
+    item.append(head, el('p', 'cr-step-text', text), shown);
+    stepList.append(item);
+    return { item, cost, shown };
+  });
+  const reach = el('table', 'cr-reach');
+  reach.id = 'cr-reach';
+  const reachHead = el('tr');
+  for (const text of ['Memory', ...SYSTEM_PROGRAMS.map(([name]) => `Program ${name}`)]) reachHead.append(Object.assign(el('th', '', text), { scope: 'col' }));
+  const reachRows = SYSTEM_MEMORY.map(([address, name]) => {
+    const row = el('tr');
+    const first = el('th');
+    first.scope = 'row';
+    first.append(el('span', '', name), el('span', 'cr-reach-address', hex(address)));
+    const cells = SYSTEM_PROGRAMS.map(() => el('td'));
+    row.append(first, ...cells);
+    return { row, address, cells };
+  });
+  const reachBody = el('tbody');
+  reachBody.append(...reachRows.map(({ row }) => row));
+  const reachTop = el('thead');
+  reachTop.append(reachHead);
+  reach.append(reachTop, reachBody);
+  const side = el('div', 'cr-side');
+  const stepOutput = el('pre', 'cr-step-output');
+  stepOutput.id = 'cr-step-output';
+  side.append(el('div', 'cr-label', 'WHAT THE TWO PROGRAMS CAN REACH NOW'), reach, el('p', 'cr-note', 'Read from the page tables in the memory of the circuit and from its protection registers. An address in a cell is the one that the program uses.'), el('div', 'cr-label', 'OUTPUT SO FAR'), stepOutput);
+  const bootBody = el('div', 'cr-pair');
+  bootBody.append(stepList, side);
+  boot.section.append(bootBody);
+
   // Circuit
   const circuit = card('THE CIRCUIT IN THIS CLOCK CYCLE');
   const phases = el('ol', 'cr-phases');
@@ -342,7 +445,9 @@ export async function mountCoreLabPanel(container) {
   const controlCells = SHOWN_CSRS.map((name) => ({ ...registerCell(controlGrid, name), index: CSRS.indexOf(name) }));
   const protection = el('div', 'cr-protection');
   protection.id = 'cr-protection';
-  registers.section.append(registerGrid, el('div', 'cr-label', 'CONTROL REGISTERS'), controlGrid, el('div', 'cr-label', 'WHAT USER AND SUPERVISOR MODE MAY DO'), protection);
+  const pages = el('div', 'cr-protection');
+  pages.id = 'cr-pages';
+  registers.section.append(registerGrid, el('div', 'cr-label', 'CONTROL REGISTERS'), controlGrid, el('div', 'cr-label', 'WHAT USER AND SUPERVISOR MODE MAY DO'), protection, el('div', 'cr-label', 'PAGES THAT THE PAGE TABLES GIVE'), pages);
   const instructions = card('INSTRUCTIONS IN MEMORY');
   const table = el('table', 'cr-listing');
   const body = el('tbody');
@@ -383,15 +488,16 @@ export async function mountCoreLabPanel(container) {
   const compared = record?.compared;
   const list = el('dl', 'cr-claims');
   const claim = (term, text) => list.append(el('dt', '', term), el('dd', '', text));
-  claim('Proved', 'After a reset, for every content of the memory and of the registers and for every number of instructions, the circuit described in Lean has the program counter, registers, memory, control registers, mode and output of the RISC-V model. This includes exceptions and the handler of the program, user and supervisor mode, and memory protection for every instruction, load and store. The circuit stops only at wfi, or before the first instruction that needs address translation, which it lacks. The proof uses only the three standard axioms of Lean (propext, Classical.choice, Quot.sound).');
-  claim('Same time for all numbers', 'A multiplication or division always takes 68 clock cycles, whatever the numbers are. This is part of the proof, division by zero included.');
-  claim('Slow, but small', 'Most other instructions take 3 cycles, so a multiplication takes as long as about 23 additions. The unit works on one bit per cycle, which saves space. The whole circuit needs about 16,500 logic cells (LUT4) and 1,700 one-bit registers of an ECP5 FPGA. More than a third of the cells check the memory protection. These sizes come from the synthesis tool Yosys 0.33.');
+  claim('Proved', 'After a reset, for every content of the memory and of the registers and for every number of instructions, the circuit described in Lean has the program counter, registers, memory, control registers, mode and output of the RISC-V model. This includes exceptions and their handler, the three modes, memory protection and address translation. Each instruction ends after at most 75 clock cycles. The proof uses only the three standard axioms of Lean (propext, Classical.choice, Quot.sound).');
+  claim('Proved: it boots', 'If the memory holds the kernel with its programs A and B and otherwise zeros, and the registers are 0, the circuit sends IPC_MAC_REJ_MMU_OK after a reset, stops, and stays so. Then the last exception is the attempt of B to read the vault, and the mark in the vault is unchanged. The theorem is about this image only. It allows up to 26,625 clock cycles, and the run on this page takes 1,625.');
+  claim('Proved about the kernel alone', 'On the RISC-V model, the kernel comes back from each call as specified, whatever the calling program has left in its registers and in its memory: from sending, from checking and from every refused call. This is proved for a second, shorter version of the kernel. These theorems leave open which answer a check gives. The formula for the tag is proved separately. The secret keys are simply part of the kernel image, so whoever has the image knows them.');
+  claim('Same time for all numbers', 'A multiplication or division always takes 68 clock cycles, whatever the numbers are, plus the cycles to find the instruction if addresses are translated. This is part of the proof, division by zero included.');
+  claim('Slow, but small', 'In the tests most other instructions take 3 cycles. A translated address costs 3, 5 or 7 more, because the circuit reads the page tables again each time and remembers nothing. It works on one bit per cycle when it multiplies. This saves space: the whole circuit needs about 18,300 logic cells (LUT4) and 1,760 one-bit registers of an ECP5 FPGA. These sizes come from the synthesis tool Yosys 0.33.');
   claim('Tested', `The way from Lean to this page: a printer writes the circuit as Verilog, Yosys and clang turn that into WebAssembly. None of the three is verified. The result ran ${count(compared?.programs)} programs, most of them random, and was compared with the Lean model after each of ${count(compared?.instructions)} instructions. Differences: ${count(compared?.differences)}.`);
   claim('Compared here', 'While your program runs, a separate RISC-V emulator written in Rust runs it too. After every instruction the page compares all registers, the control registers, the program counter and the output, and at the end the whole memory. The emulator is not the Lean model.');
-  claim('Operating system', '“Protected memory” and “A tiny kernel” are two test images of the project\'s own operating system, bit for bit. Lean theorems say that both end with their message, and that the kernel answers every call as its specification says. Those theorems are about another RISC-V model of the project, not about this circuit. The complete system also needs address translation.');
-  claim('Not covered', 'Neither the circuit nor the RISC-V model has interrupts. Their counters mcycle and minstret count instructions, not clock cycles. The circuit has no address translation. After an exception without a handler this page stops, although the circuit would go on at address 0. The circuit has not run on an FPGA, and nobody has made a chip of it.');
+  claim('Not covered', 'There are no interrupts: neither the circuit nor the RISC-V model nor the kernel has them, so a program that never calls the kernel keeps the processor for itself. The counters mcycle and minstret count instructions, not clock cycles. After an exception without a handler this page stops, although the circuit would go on at address 0. The circuit has not run on an FPGA, and nobody has made a chip of it.');
   const links = el('div', 'cr-row');
-  for (const [label, path] of [['CIRCUIT IN LEAN ↗', 'PhysProofSoC/Core64.lean'], ['THEOREM ↗', 'PhysProofSoC/Core64Correct.lean'], ['VERILOG ↗', 'rtl/pp_rv64im_core.v']]) {
+  for (const [label, path] of [['CIRCUIT IN LEAN ↗', 'silicon/PhysProofSoC/Core64.lean'], ['THEOREM ↗', 'silicon/PhysProofSoC/Core64Correct.lean'], ['BOOT THEOREM ↗', 'integration/PhysProofSystem/CoreBoot.lean'], ['KERNEL ↗', 'os/PhysProofOS/Stage3Sv39Ipc.lean'], ['VERILOG ↗', 'silicon/rtl/pp_rv64im_core.v']]) {
     const link = el('a', 'btn btn-xs', label);
     link.href = REPOSITORY + path;
     link.target = '_blank';
@@ -406,7 +512,7 @@ export async function mountCoreLabPanel(container) {
     return node;
   };
   const root = el('div', 'cr-root');
-  root.append(intro.section, pair(program, run), circuit.section, pair(registers, instructions), wires, claims.section);
+  root.append(intro.section, pair(program, run), boot.section, circuit.section, pair(registers, instructions), wires, claims.section);
   container.replaceChildren(root);
 
   /* Actions */
@@ -459,6 +565,9 @@ export async function mountCoreLabPanel(container) {
     fault = '';
     printed = 0;
     decoder = new TextDecoder();
+    system = PROGRAMS.find(({ steps, source }) => steps && source === editor.value) ?? null;
+    done = [];
+    stepStart = { instructions: 0, cycles: 0 };
     output.textContent = '';
     for (const register of registerCells) register.last = 0n;
     for (const register of controlCells) register.last = machine.csrs[register.index];
@@ -484,7 +593,27 @@ export async function mountCoreLabPanel(container) {
   function step(kind) {
     stop();
     if ((dirty || machine.stopped() || fault) && !reload()) return;
+    clock(kind);
+    draw();
+  }
+
+  /** One cycle or instruction of the circuit. Notes the end of a step of the boot. */
+  function clock(kind) {
     machine[kind]();
+    if (!system || done.length === system.steps.length) return;
+    const state = machine.state;
+    if (machine.stopped() ? state.phase !== HALTED : state.instructions === stepStart.instructions || state.pc !== system.steps[done.length + 1]?.at) return;
+    const { memory, csr, register } = system.steps[done.length].shows;
+    const value = memory ? machine.read(memory) : csr ? machine.csrs[CSRS.indexOf(csr)] : machine.registers[register];
+    done.push({ value, instructions: state.instructions - stepStart.instructions, cycles: state.cycles - stepStart.cycles });
+    stepStart = state;
+  }
+
+  function nextStep() {
+    stop();
+    if ((dirty || machine.stopped() || fault) && !reload()) return;
+    if (!system) return;
+    for (const before = done.length; done.length === before && !machine.stopped(); ) clock('instruction');
     draw();
   }
 
@@ -508,9 +637,9 @@ export async function mountCoreLabPanel(container) {
 
   function advance() {
     try {
-      if (speed === 'slow') machine.cycle();
-      else if (speed === 'medium') machine.instruction();
-      else for (const end = performance.now() + FRAME_MS; performance.now() < end && !machine.stopped() && printed < OUTPUT_LIMIT; ) for (let i = 0; i < 200 && !machine.stopped(); i++) machine.instruction();
+      if (speed === 'slow') clock('cycle');
+      else if (speed === 'medium') clock('instruction');
+      else for (const end = performance.now() + FRAME_MS; performance.now() < end && !machine.stopped() && printed < OUTPUT_LIMIT; ) for (let i = 0; i < 200 && !machine.stopped(); i++) clock('instruction');
       takeOutput();
       if (printed >= OUTPUT_LIMIT) fault = `The program has printed more than ${count(OUTPUT_LIMIT)} bytes. The page stops here.`;
     } catch (error) {
@@ -554,10 +683,8 @@ export async function mountCoreLabPanel(container) {
       const at = machine.memoryDifference();
       const memory = at < 0 ? 'All registers and all 64 KB of memory agree with the emulator.' : `The memories differ at ${hex(at)}.`;
       kind = at < 0 ? 'is-good' : 'is-bad';
-      const reason = missingPart(machine.wire);
-      title = state.unhandled ? 'STOPPED AT AN EXCEPTION' : reason ? 'STOPPED: NO ADDRESS TRANSLATION' : 'FINISHED';
-      if (state.unhandled) text = `Cause: ${CAUSES[state.cause] ?? state.cause}, value ${hex(state.value)}. The program has set no handler in mtvec. ${memory}`;
-      else text = reason ? `${reason[0].toUpperCase()}${reason.slice(1)}. This circuit does not have that yet. ${memory}` : memory;
+      title = state.unhandled ? 'STOPPED AT AN EXCEPTION' : 'FINISHED';
+      text = state.unhandled ? `Cause: ${CAUSES[state.cause] ?? state.cause}, value ${hex(state.value)}. The program has set no handler in mtvec. ${memory}` : memory;
     } else if (running) [kind, title, text] = ['is-good', 'RUNNING', 'The emulator agrees after every instruction so far.'];
     else if (state.cycles) [kind, title, text] = ['', 'PAUSED', 'The emulator agrees after every instruction so far.'];
     status.className = `cr-status ${kind}`.trim();
@@ -591,12 +718,18 @@ export async function mountCoreLabPanel(container) {
     put(values.result, hex(wire('result')));
     put(values.resultNote, on('write_rd') ? `result, goes to ${REGISTERS[Number(wire('rd'))]}` : 'result, not stored');
     put(values.address, hex(wire(inRounds ? 'hi' : 'addr')));
-    put(values.addressNote, inRounds ? 'hi: upper half of the pair' : isAccess ? 'address in memory' : 'address, not used');
+    put(values.addressNote, inRounds ? 'hi: upper half of the pair' : isAccess ? 'address in memory' : PHASES[state.phase].startsWith('page table') ? 'address of the entry' : 'address, not used');
     put(values.sent, on('uart_we') ? hex(wire('uart_data'), 2) : 'nothing');
     put(values.sentNote, on('uart_we') ? 'byte sent' : 'in this cycle');
+    const walks = state.phase === 7 || state.phase === 8;
+    const seen = hex(wire('vaddr'));
+    if (walks) [values.pages.textContent, values.pagesNote.textContent] = [`${seen}: page table ${3n - wire('level')} of 3`, state.phase === 7 ? `reads the entry at ${hex(wire('addr'))}` : `entry ${hex(wire('pte'))}`];
+    else if (on('start_walk')) [values.pages.textContent, values.pagesNote.textContent] = [`${seen}: where is it?`, 'starts with page table 1 of 3'];
+    else if (on('physical')) [values.pages.textContent, values.pagesNote.textContent] = [`${seen} is ${hex(wire('pa'))}`, 'found in the page tables'];
+    else [values.pages.textContent, values.pagesNote.textContent] = wire('satp') >> 63n ? ['not needed', 'in this cycle'] : ['off', 'satp is 0'];
     const active = new Set(activeConnections(state.phase, on));
     for (const [key, path] of Object.entries(connections)) path.classList.toggle('is-on', active.has(key));
-    const lit = { pc: ['fetch', 'advance'], next: ['target', 'advance'], memory: ['fetch', 'word', 'loaded', 'stored', 'address'], instruction: ['word', 'numbers'], registers: ['numbers', 'operands', 'loaded', 'stored', 'result'], alu: ['operands', 'result', 'address'], output: ['sent'] };
+    const lit = { pc: ['fetch', 'advance'], next: ['target', 'advance'], memory: ['fetch', 'word', 'loaded', 'stored', 'address', 'table', 'entry'], instruction: ['word', 'numbers'], registers: ['numbers', 'operands', 'loaded', 'stored', 'result'], alu: ['operands', 'result', 'address'], output: ['sent'], pages: ['translate', 'table', 'entry'] };
     for (const [key, group] of Object.entries(boxes)) group.classList.toggle('is-on', lit[key].some((name) => active.has(name)));
     for (const { phase, item } of phaseItems) item.classList.toggle('active', phase === state.phase && !state.unhandled);
     put(sentence, describeCycle({ phase: state.phase, wire, disassemble: machine.disassemble, unhandled: state.unhandled }));
@@ -631,8 +764,55 @@ export async function mountCoreLabPanel(container) {
     protection.replaceChildren(...(lines.length ? lines : [el('div', 'cr-note', 'No rules. Machine mode may do everything, the other modes nothing.')]));
   }
 
-  function drawListing() {
-    const { pc, phase, unhandled } = machine.state;
+  function drawPages() {
+    const found = translatedPages(machine.csrs[CSRS.indexOf('satp')], machine.read);
+    const key = found ? [found.complete, ...found.pages.flatMap(Object.values)].join() : 'off';
+    if (key === pagesShown) return found?.pages ?? [];
+    pagesShown = key;
+    const lines = (found?.pages ?? []).map(({ first, size, physical, rights, user }) => {
+      const line = el('div', 'cr-range');
+      line.append(el('span', '', `${hex(first)} to ${hex(first + size - 1n)} at ${hex(physical)}`), el('span', '', `${user ? 'user mode' : 'supervisor mode'}: ${rights}`));
+      return line;
+    });
+    if (found && !found.complete) lines.push(el('div', 'cr-note', 'There are more pages.'));
+    if (!lines.length) lines.push(el('div', 'cr-note', found ? 'The page tables give no pages.' : 'Address translation is off. Every address is one of the memory.'));
+    pages.replaceChildren(...lines);
+    return found?.pages ?? [];
+  }
+
+  function drawBoot() {
+    boot.section.hidden = !system;
+    if (!system) return;
+    stepItems.forEach(({ item, cost, shown }, i) => {
+      const result = done[i];
+      const { label, csr } = system.steps[i].shows;
+      const current = i === done.length;
+      item.classList.toggle('is-done', Boolean(result));
+      item.classList.toggle('active', current);
+      if (current) item.setAttribute('aria-current', 'step');
+      else item.removeAttribute('aria-current');
+      put(cost, result ? `${count(result.instructions)} instructions, ${count(result.cycles)} cycles` : '');
+      put(shown, result ? `${label}: ${csr === 'mcause' ? `${result.value}, ${CAUSES[Number(result.value)]}` : hex(result.value)}` : '');
+    });
+    put(stepOutput, output.textContent.trimEnd() || '\u00a0');
+    put(nextButton, machine.stopped() ? 'START AGAIN' : 'NEXT STEP');
+    const at = CSRS.indexOf('pmpcfg0');
+    const ranges = protectedRanges(machine.csrs[at], [...machine.csrs.slice(at + 1, at + 9)]);
+    const views = SYSTEM_PROGRAMS.map(([, satp]) => translatedPages(satp, machine.read).pages);
+    for (const { address, cells } of reachRows) {
+      cells.forEach((cell, i) => {
+        const { at: seen, rights } = reachOf(views[i], ranges, address);
+        cell.className = rights ? 'can' : seen === null ? '' : 'refused';
+        put(cell, seen === null ? 'nothing' : `${hex(seen)}: ${rights || 'refused by the memory protection'}`);
+      });
+    }
+  }
+
+  function drawListing(found) {
+    const state = machine.state;
+    const { phase, unhandled } = state;
+    const page = state.mode === 3 ? null : found.find(({ first, size }) => first <= state.pc && state.pc < first + size);
+    const pc = page ? Number(page.physical - page.first) + state.pc : state.pc;
     // wfi has moved the program counter on. After an exception without a handler it is 0.
     const executed = unhandled ? Number(machine.csrs[CSRS.indexOf('mepc')]) : PHASES[phase] === 'halted' ? pc - 4 : pc;
     const current = listing.findIndex(({ address }) => address === executed);
@@ -661,7 +841,8 @@ export async function mountCoreLabPanel(container) {
     drawCircuitValues();
     drawRegisters();
     drawProtection();
-    drawListing();
+    drawListing(drawPages());
+    drawBoot();
     drawWires();
   }
 
