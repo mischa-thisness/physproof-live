@@ -2973,5 +2973,4 @@ mod tests {
         assert!(report.ok);
         assert!(!report.standard_axioms_only, "forged 0-field Nonempty must invalidate Classical.choice");
     }
-
 }

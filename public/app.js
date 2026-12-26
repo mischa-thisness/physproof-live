@@ -1279,7 +1279,7 @@ function flushIndexLiveRefresh() {
   if (!indexLiveDirty || !isPageVisible()) return;
   const ns = indexLiveNeedsSearch, np = indexLiveNeedsPulse;
   indexLiveDirty = indexLiveNeedsSearch = indexLiveNeedsPulse = false;
-  if (np) syncLiveButtonChrome();
+  if (np) syncIndexLivePresetChrome();
   if (currentMode === 'index' && rows.length) ns ? runSearch(false) : renderPool(true);
 }
 
@@ -1297,6 +1297,7 @@ function syncLiveButtonChrome() {
   const dot = el('live-dot');
   if (dot) dot.className = hot ? 'dot streaming' : 'dot';
 }
+const syncIndexLivePresetChrome = () => syncLiveButtonChrome();
 function isSessionFresh(s) { if (!s?.active) return false; const last = Number(s.updated_at || s.started_at || 0); return !(last > 0 && Date.now() - last > BUILD_STALE_MS); }
 
 function applyBakedLiveHeader(mainSession, leanOsSession, socSession) {
@@ -1309,7 +1310,7 @@ function applyBakedLiveHeader(mainSession, leanOsSession, socSession) {
   const lbl = el('live-label');
   if (lbl) lbl.textContent = activeCnt >= 2 ? `LIVE (${activeCnt})` : 'LIVE';
   if (rvLiveLabelEl) rvLiveLabelEl.textContent = loOn ? 'OS LIVE' : 'LIVE FEED';
-  syncLiveButtonChrome();
+  syncIndexLivePresetChrome();
 }
 
 function ensureLiveUiLoaded() {
@@ -1321,7 +1322,7 @@ function ensureLiveUiLoaded() {
     colabByMod, builtWallByMod, liveTracesByMod, liveActiveByMod, mergeLiveActiveModules,
     mainTraceFreshAt, buildSnapshotsByRunId, recentMainTraceEvents, recentSocTraceEvents, siliconTheoryMap,
     ensureTagsManifestLoaded, ensureSocManifestLoaded, switchView, toggleLive, openLeanViewer, openJournalFocus,
-    ensureKernelDrawer, openSiliconView, scheduleIndexLiveRefresh, syncIndexLivePresetChrome: syncLiveButtonChrome, updateColumnHeaders, runSearch, renderPool,
+    ensureKernelDrawer, openSiliconView, scheduleIndexLiveRefresh, syncIndexLivePresetChrome, updateColumnHeaders, runSearch, renderPool,
     getSharedSparkWasm: () => sharedSparkWasm, setSharedSparkWasm: (st) => { if (!sharedSparkWasm) sharedSparkWasm = st; },
     getCurrentMode: () => currentMode, getMeta: () => meta, getRows: () => rows, getColPreset: () => colPreset,
     getLiveOnlyFilter: () => liveOnlyFilter, getSortMode: () => sortMode,
@@ -2049,7 +2050,7 @@ async function boot() {
   if (baked?.liveModules) mergeLiveActiveModules(baked.liveModules);
   if (baked?.live?.active && baked.live.active_module) mergeLiveActiveModules([{ module: baked.live.active_module, ts: baked.live.updated_at || Date.now(), status: 'working' }]);
   if (baked?.live || baked?.liveLeanOs || baked?.liveSoc) applyBakedLiveHeader(baked.live, baked.liveLeanOs, baked.liveSoc);
-  if (baked?.build) { latestBuild = baked.build; if (baked.build.run_id && Array.isArray(baked.build.samples)) buildSnapshotsByRunId.set(baked.build.run_id, baked.build); syncLiveButtonChrome(); }
+  if (baked?.build) { latestBuild = baked.build; if (baked.build.run_id && Array.isArray(baked.build.samples)) buildSnapshotsByRunId.set(baked.build.run_id, baked.build); syncIndexLivePresetChrome(); }
   if (baked?.buildLeanOs) latestLeanOsBuild = baked.buildLeanOs;
 
   const tWasm0 = performance.now();
@@ -2069,7 +2070,7 @@ async function boot() {
     queryView = new Uint8Array(mem.buffer, QUERY_PTR, 768);
     outU32 = new Uint32Array(mem.buffer, OUT_PTR, outCap);
     if (activeIds.length < outCap) activeIds = new Uint32Array(outCap);
-    const dv = new DataView(mem.buffer), stride = 32;
+    const dv = new DataView(mem.buffer), isV3 = dv.getUint32(BIN_PTR + 4, true) >= 3, stride = isV3 ? 32 : 24;
     const recBase = BIN_PTR + dv.getUint32(BIN_PTR + 44, true), strBase = BIN_PTR + dv.getUint32(BIN_PTR + 48, true);
     const areaNameById = new Map((meta?.areas || []).map((a) => [a.id, a.name]));
     rawRows = new Array(modCount);
@@ -2078,11 +2079,16 @@ async function boot() {
       const off = dv.getUint32(r, true), plen = dv.getUint16(r + 4, true), dlen = dv.getUint16(r + 6, true);
       const loc = dv.getUint32(r + 8, true), decls = dv.getUint16(r + 12, true), areaId = dv.getUint16(r + 14, true);
       let theorems = 0, flags = 0, blast = 0, sorrys = 0, axioms = 0, impOut = 0, impIn = 0, age = 0, depth = 0, commits = 1, debtHop = 15, scopeIdx = -1;
-      theorems = dv.getUint16(r + 16, true); flags = dv.getUint16(r + 18, true); blast = dv.getUint16(r + 20, true);
-      sorrys = dv.getUint8(r + 24); axioms = dv.getUint8(r + 25); impOut = dv.getUint8(r + 26); impIn = dv.getUint8(r + 27);
-      age = dv.getUint8(r + 28); depth = dv.getUint8(r + 29); commits = dv.getUint8(r + 30);
-      const mp = dv.getUint8(r + 31), sNib = (mp >>> 4) & 0x0f;
-      debtHop = mp & 0x0f; scopeIdx = sNib > 0 ? sNib - 1 : -1;
+      if (isV3) {
+        theorems = dv.getUint16(r + 16, true); flags = dv.getUint16(r + 18, true); blast = dv.getUint16(r + 20, true);
+        sorrys = dv.getUint8(r + 24); axioms = dv.getUint8(r + 25); impOut = dv.getUint8(r + 26); impIn = dv.getUint8(r + 27);
+        age = dv.getUint8(r + 28); depth = dv.getUint8(r + 29); commits = dv.getUint8(r + 30);
+        const mp = dv.getUint8(r + 31), sNib = (mp >>> 4) & 0x0f;
+        debtHop = mp & 0x0f; scopeIdx = sNib > 0 ? sNib - 1 : -1;
+      } else {
+        sorrys = dv.getUint8(r + 16); axioms = dv.getUint8(r + 17); impOut = dv.getUint8(r + 18); impIn = dv.getUint8(r + 19);
+        flags = dv.getUint8(r + 20); age = dv.getUint8(r + 21);
+      }
       const path = decoder.decode(u8.subarray(strBase + off, strBase + off + plen));
       const rawDesc = dlen ? decoder.decode(u8.subarray(strBase + off + plen + 1, strBase + off + plen + 1 + dlen)) : '';
       const areaName = areaNameById.get(areaId) || '(Root)', vendored = (flags & FLAG_VENDOR) !== 0;

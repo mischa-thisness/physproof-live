@@ -5,6 +5,19 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.75] - 2026-12-26
+
+### Removed
+- **Unused Code (`public/`, `src/`, `scripts/`, `crates/`):** functions, branches and exports that nothing calls, found by the code audit of 26 December. `public/log.wasm` falls from 16,372 to 13,765 bytes (limit 16,384).
+- **Tests That Prove Nothing (`tests/`, `crates/physproof-kernel`):** tests that cannot fail, that repeat another test, or that only read a removed export. Eleven Rust tests of the kernel had the same case in the JavaScript tests.
+
+### Changed
+- **Repeated Code (`public/graph.js`, `public/lab_pi.js`, `public/exhibits_ui.js`, `scripts/`, `src/`):** code written two or more times now stands once. The spirals on `#lab/pi` therefore share one size of circle and dots.
+
+### Fixed
+- **Attack Example of the Neural Gate (`public/neural_gate_ui.js`):** its name said that a TOPLOC check had passed. No such check runs there.
+- **LIVE Panel (`public/live_ui.js`, `public/live_panel.css`):** it stayed blank when a style file failed to load twice. It now appears after 3 seconds at the latest, only plainer. A name of two lines under the build bar starts at the left.
+
 ## [0.19.74] - 2026-12-26
 
 ### Added
