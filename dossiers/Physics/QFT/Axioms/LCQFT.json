@@ -20,7 +20,11 @@
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
-    "adversarial_guards": [],
+    "adversarial_guards": [
+      "PhysProof.LCQFT.puncturedLine_not_isGloballyHyperbolicOrder",
+      "PhysProof.LCQFT.timeReversal_not_preservesCausalOrder",
+      "PhysProof.LCQFT.totalRelation_not_isGloballyHyperbolicOrder"
+    ],
     "audit_notes": "No sorry and no project axiom. Three predicates without definition are now defined."
   },
   "literature": {

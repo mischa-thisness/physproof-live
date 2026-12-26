@@ -20,7 +20,9 @@
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
-    "adversarial_guards": [],
+    "adversarial_guards": [
+      "PhysProof.exists_sharp_continuumLimit"
+    ],
     "audit_notes": "Three standard axioms only, no sorry. An older open statement here said only that a positive number exists; it is gone."
   },
   "literature": {
