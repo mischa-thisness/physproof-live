@@ -1,12 +1,21 @@
 // Runs a program on the RV64IM circuit of physproof-system (`core64.wasm`, compiled from the printed Verilog) and on the RISC-V
 // emulator of this site (`riscv.wasm`), and compares the two after every instruction. It has no DOM access.
-const { ORIGIN, RAM_BYTES } = await import(`./rv64_asm.js${new URL(import.meta.url).search}`);
+const { ORIGIN, RAM_BYTES, CSRS: CSR_NUMBERS } = await import(`./rv64_asm.js${new URL(import.meta.url).search}`);
 
-export const PHASES = Object.freeze(['fetch', 'decode', 'execute', 'memory', 'multiply or divide', 'halted', 'trapped', 'unsupported']);
+export const PHASES = Object.freeze(['fetch', 'decode', 'execute', 'memory', 'multiply or divide', 'halted', 'exception', 'unsupported']);
 const FETCH = 0;
 const HALTED = 5;
-const TRAPPED = 6;
 const UNSUPPORTED = 7;
+
+/** The control registers in the order in which both programs give them, and the privilege mode behind them. */
+export const CSRS = Object.freeze([
+  'mstatus', 'mtvec', 'mepc', 'mcause', 'mtval', 'mscratch', 'mcycle', 'minstret', 'menvcfg', 'satp', 'pmpcfg0', ...Array.from({ length: 8 }, (_, i) => `pmpaddr${i}`),
+  'stvec', 'sscratch', 'sepc', 'scause', 'stval', 'senvcfg', 'mode',
+]);
+export const MODES = Object.freeze({ 0: 'user mode', 1: 'supervisor mode', 3: 'machine mode' });
+const [MTVEC, MCAUSE, MTVAL] = ['mtvec', 'mcause', 'mtval'].map((name) => CSRS.indexOf(name));
+const CSR_NAMES = new Map(Object.entries(CSR_NUMBERS).map(([name, number]) => [number, name]));
+export const csrName = (number) => CSR_NAMES.get(number) ?? `0x${number.toString(16)}`;
 
 export const CAUSES = Object.freeze({
   0: 'jump to an address that is not a multiple of 4',
@@ -15,11 +24,13 @@ export const CAUSES = Object.freeze({
   3: 'breakpoint (ebreak)',
   5: 'load from an address without memory',
   7: 'store to an address without memory',
+  8: 'call to the system (ecall) from user mode',
+  9: 'call to the system (ecall) from supervisor mode',
   11: 'call to the system (ecall)',
 });
 
 // Offsets in the snapshot of riscv.wasm (CpuSnapshot in crates/physproof-riscv/src/lib.rs).
-const SNAPSHOT = { bytes: 440, pc: 256, mcause: 296, mtval: 304, halted: 384, trapped: 388, uartLength: 392 };
+const SNAPSHOT = { bytes: 440, pc: 256, halted: 384, trapped: 388, uartLength: 392 };
 
 const unsigned = (value) => BigInt.asUintN(64, value);
 const hex = (value) => `0x${value.toString(16)}`;
@@ -57,6 +68,10 @@ export async function createMachine(coreBytes, modelBytes) {
   const modelUart = new Uint8Array(model.memory.buffer, model.uart_ptr(), 1);
   const coreRegisters = new BigUint64Array(core.memory.buffer, core.core_regs(), 32);
   const modelRegisters = new BigUint64Array(model.memory.buffer, model.snapshot_ptr(), 32);
+  const coreCsrs = new BigUint64Array(core.memory.buffer, core.core_csrs(), CSRS.length);
+  const modelCsrs = new BigUint64Array(model.memory.buffer, model.csrs_ptr(), CSRS.length);
+  const coreCsrWords = new Uint32Array(coreCsrs.buffer, coreCsrs.byteOffset, 2 * CSRS.length);
+  const modelCsrWords = new Uint32Array(modelCsrs.buffer, modelCsrs.byteOffset, 2 * CSRS.length);
 
   let program = new Uint8Array(0);
   let cycles = 0;
@@ -64,6 +79,7 @@ export async function createMachine(coreBytes, modelBytes) {
   let sent = -1; // the byte that the circuit sent during the instruction in progress
   let output = [];
   let difference = null;
+  let unhandled = false; // an exception while mtvec was 0
 
   function reset() {
     for (let i = 0; i < RAM_BYTES; i++) core.core_poke(i, program[i] ?? 0);
@@ -77,6 +93,8 @@ export async function createMachine(coreBytes, modelBytes) {
     sent = -1;
     output = [];
     difference = null;
+    unhandled = false;
+    core.core_csrs();
   }
 
   /** What differs between the two machines now that both have finished an instruction, or null. */
@@ -89,18 +107,20 @@ export async function createMachine(coreBytes, modelBytes) {
         return { what: `x${register}`, core: hex(coreRegisters[register]), model: hex(modelRegisters[register]) };
       }
     }
-    const state = trapped ? TRAPPED : halted ? HALTED : FETCH;
-    if (phase !== state) return { what: 'state', core: PHASES[phase], model: state === FETCH ? 'running' : PHASES[state] };
-    const pairs =
-      phase === TRAPPED
-        ? [['cause', wire('cause_o'), SNAPSHOT.mcause], ['trap value', wire('tval_o'), SNAPSHOT.mtval]]
-        : phase === FETCH
-          ? [['pc', unsigned(core.core_pc()), SNAPSHOT.pc]]
-          : [];
-    for (const [what, mine, offset] of pairs) {
-      const theirs = snapshot.getBigUint64(offset, true);
-      if (mine !== theirs) return { what, core: hex(mine), model: hex(theirs) };
+    if (phase !== (halted ? HALTED : FETCH)) return { what: 'state', core: PHASES[phase], model: halted ? PHASES[HALTED] : 'running' };
+    core.core_csrs();
+    model.csrs_ptr();
+    // The emulator stops at an exception without a handler. It then has the cause, but not the mode and the address behind it.
+    unhandled = trapped && coreCsrs[MTVEC] === 0n;
+    for (let i = 0; i < 2 * CSRS.length; i++) {
+      if (coreCsrWords[i] !== modelCsrWords[i] && !(unhandled && (i >> 1 === 0 || i >> 1 === CSRS.length - 1))) {
+        const register = i >> 1;
+        return { what: CSRS[register], core: hex(coreCsrs[register]), model: hex(modelCsrs[register]) };
+      }
     }
+    if (trapped && !unhandled) return { what: 'state', core: 'running', model: 'stopped at an exception' };
+    const [pc, modelPc] = [unsigned(core.core_pc()), unhandled ? 0n : snapshot.getBigUint64(SNAPSHOT.pc, true)];
+    if (pc !== modelPc) return { what: 'pc', core: hex(pc), model: hex(modelPc) };
     const received = snapshot.getUint32(SNAPSHOT.uartLength, true) ? modelUart[0] : -1;
     snapshot.setUint32(SNAPSHOT.uartLength, 0, true);
     if (sent !== received) return { what: 'output', core: sent < 0 ? 'nothing' : hex(sent), model: received < 0 ? 'nothing' : hex(received) };
@@ -118,7 +138,8 @@ export async function createMachine(coreBytes, modelBytes) {
     sent = -1;
   }
 
-  const stopped = () => difference !== null || core.core_phase() >= HALTED;
+  const ended = (phase) => phase === HALTED || phase === UNSUPPORTED;
+  const stopped = () => difference !== null || unhandled || ended(core.core_phase());
 
   return {
     wires,
@@ -142,7 +163,7 @@ export async function createMachine(coreBytes, modelBytes) {
       core.core_clock(1);
       cycles++;
       const phase = core.core_phase();
-      if (phase === FETCH || phase >= HALTED) finish(phase);
+      if (phase === FETCH || ended(phase)) finish(phase);
     },
     /** Up to the end of the instruction. */
     instruction() {
@@ -161,6 +182,8 @@ export async function createMachine(coreBytes, modelBytes) {
       return bytes;
     },
     registers: coreRegisters,
+    /** The control registers of the circuit after the last instruction, in the order of CSRS. */
+    csrs: coreCsrs,
     /** Changes one bit of a register of the circuit, as a fault in a chip would. The emulator doesn't get the change. */
     flipBit(register, bit) {
       core.core_set_reg(register, coreRegisters[register] ^ (1n << BigInt(bit)));
@@ -172,7 +195,8 @@ export async function createMachine(coreBytes, modelBytes) {
     },
     get state() {
       const phase = core.core_phase();
-      return { phase, pc: Number(unsigned(core.core_pc())), cycles, instructions, difference, cause: Number(wire('cause_o')), value: wire('tval_o') };
+      const pc = unsigned(core.core_pc());
+      return { phase, pc: Number(pc), cycles, instructions, difference, unhandled, cause: Number(coreCsrs[MCAUSE]), value: coreCsrs[MTVAL] };
     },
   };
 }

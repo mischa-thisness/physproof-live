@@ -267,12 +267,131 @@ data: .zero 16
 `,
   },
   {
-    key: 'missing',
-    label: 'An instruction it lacks',
-    source: `# The processor has no control registers. It stops before the instruction and changes nothing.
-    li   a0, 6
-    li   a1, 7
-    .word 0xc0002573        # csrr a0, cycle
+    key: 'emulate',
+    label: 'Teach it an instruction',
+    source: `# RISC-V has an optional instruction that counts the ones in a number.
+# This circuit lacks it, so the word causes an exception. The handler
+# below does the work, and the program goes on as if the circuit had it.
+.equ COUNT_ONES, 0x60251513 # cpop a0, a0
+    la   t0, handler
+    csrw mtvec, t0          # where to go at an exception
+    la   s1, numbers
+next:
+    ld   s2, 0(s1)
+    beqz s2, done
+    mv   a0, s2
+    call decimal
+    la   a0, has
+    call print
+    mv   a0, s2
+    .word COUNT_ONES
+    call decimal
+    la   a0, ones
+    call print
+    addi s1, s1, 8
+    j    next
+done:
+    wfi
+
+handler:                    # may change only t0 to t2 and a0
+    csrr t0, mcause
+    li   t1, 2              # 2: not an instruction of this circuit
+    bne  t0, t1, give_up
+    csrr t0, mtval          # the word that caused it
+    li   t1, COUNT_ONES
+    bne  t0, t1, give_up
+    li   t0, 0
+bit:
+    beqz a0, counted
+    addi t1, a0, -1
+    and  a0, a0, t1         # clears the lowest one
+    addi t0, t0, 1
+    j    bit
+counted:
+    mv   a0, t0
+    csrr t0, mepc
+    addi t0, t0, 4          # go on behind the word
+    csrw mepc, t0
+    mret
+give_up:
+    wfi
+${PRINT}
+decimal:                    # prints a0
+    li   t0, 0x10000000
+    la   t1, buffer_end
+    li   t2, 10
+digit:
+    remu t3, a0, t2
+    divu a0, a0, t2
+    addi t3, t3, '0'
+    addi t1, t1, -1
+    sb   t3, 0(t1)
+    bnez a0, digit
+send:
+    lbu  t3, 0(t1)
+    beqz t3, sent
+    sb   t3, 0(t0)
+    addi t1, t1, 1
+    j    send
+sent:
+    ret
+
+has:    .asciz " has "
+ones:   .asciz " ones\\n"
+buffer: .zero 20
+buffer_end: .byte 0
+.align 3
+numbers: .dword 7, 255, 1000, 123456789, 18446744073709551615, 0
+`,
+  },
+  {
+    key: 'causes',
+    label: 'Six exceptions',
+    source: `# Causes six exceptions. The handler prints the cause of each one and goes on behind it.
+    la   t0, handler
+    csrw mtvec, t0
+    li   s0, 0x10000000     # UART
+    li   s1, 0x20000000     # no memory there
+    ecall                   # b: call to the system
+    ebreak                  # 3: breakpoint
+    .word 0                 # 2: not an instruction
+    ld   a0, 0(s1)          # 5: load without memory
+    sd   a0, 0(s1)          # 7: store without memory
+    j    . + 6              # 0: jump to an address that is not a multiple of 4
+    csrr a1, mcycle         # instructions that were started
+    csrr a2, minstret       # instructions that were finished
+    sub  a3, a1, a2
+    addi a3, a3, 1          # 6 exceptions; minstret was read one instruction later
+    wfi
+
+handler:
+    csrr t0, mcause
+    la   t1, digits
+    add  t1, t1, t0
+    lbu  t1, 0(t1)
+    sb   t1, 0(s0)
+    li   t1, '\\n'
+    sb   t1, 0(s0)
+    csrr t0, mepc
+    addi t0, t0, 4
+    csrw mepc, t0
+    mret
+
+digits: .ascii "0123456789abcdef"
+`,
+  },
+  {
+    key: 'mode',
+    label: 'A mode it lacks',
+    source: `# mret can lead to user mode, where a program has fewer rights.
+# This circuit has only machine mode, so it stops there.
+    la   t0, program
+    csrw mepc, t0
+    li   t0, 0x1800
+    csrc mstatus, t0        # MPP = 0: mret goes to user mode
+    mret
+program:
+    li   a0, 1              # does not run
     wfi
 `,
   },

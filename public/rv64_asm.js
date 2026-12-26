@@ -7,11 +7,19 @@ export const RAM_BYTES = 65536;
 export const REGISTERS = Object.freeze(
   'zero ra sp gp tp t0 t1 t2 s0 s1 a0 a1 a2 a3 a4 a5 a6 a7 s2 s3 s4 s5 s6 s7 s8 s9 s10 s11 t3 t4 t5 t6'.split(' ')
 );
+/** Numbers of the control registers that the processor has. */
+export const CSRS = Object.freeze({
+  mstatus: 0x300, misa: 0x301, medeleg: 0x302, mideleg: 0x303, mie: 0x304, mtvec: 0x305, mcounteren: 0x306, menvcfg: 0x30a, mcountinhibit: 0x320,
+  mscratch: 0x340, mepc: 0x341, mcause: 0x342, mtval: 0x343, mip: 0x344, pmpcfg0: 0x3a0, ...Object.fromEntries(Array.from({ length: 8 }, (_, i) => [`pmpaddr${i}`, 0x3b0 + i])),
+  sstatus: 0x100, sie: 0x104, stvec: 0x105, scounteren: 0x106, senvcfg: 0x10a, sscratch: 0x140, sepc: 0x141, scause: 0x142, stval: 0x143, sip: 0x144, satp: 0x180,
+  mcycle: 0xb00, minstret: 0xb02, mvendorid: 0xf11, marchid: 0xf12, mimpid: 0xf13, mhartid: 0xf14,
+});
 const REG_NUMBER = new Map([['fp', 8], ...REGISTERS.flatMap((name, i) => [[name, i], [`x${i}`, i]])]);
 
 const R = (f3, f7 = 0, op = 0x33) => ({ kind: 'R', op, f3, f7 });
 const I = (f3, op = 0x13) => ({ kind: 'I', op, f3 });
 const SHIFT = (f3, top = 0, op = 0x13) => ({ kind: 'shift', op, f3, top, bits: op === 0x13 ? 6 : 5 });
+const CSR = (f3) => ({ kind: 'csr', f3 });
 const FIXED = (word) => ({ kind: 'fixed', word });
 const OPS = {
   lui: { kind: 'U', op: 0x37 }, auipc: { kind: 'U', op: 0x17 }, jal: { kind: 'jal' }, jalr: { kind: 'jalr' },
@@ -26,6 +34,8 @@ const OPS = {
   mul: R(0, 1), mulh: R(1, 1), mulhsu: R(2, 1), mulhu: R(3, 1), div: R(4, 1), divu: R(5, 1), rem: R(6, 1), remu: R(7, 1),
   mulw: R(0, 1, 0x3b), divw: R(4, 1, 0x3b), divuw: R(5, 1, 0x3b), remw: R(6, 1, 0x3b), remuw: R(7, 1, 0x3b),
   fence: FIXED(0x0ff0000f), 'fence.i': FIXED(0x0000100f), ecall: FIXED(0x00000073), ebreak: FIXED(0x00100073), wfi: FIXED(0x10500073),
+  mret: FIXED(0x30200073), sret: FIXED(0x10200073), 'sfence.vma': { kind: 'sfence' },
+  csrrw: CSR(1), csrrs: CSR(2), csrrc: CSR(3), csrrwi: CSR(5), csrrsi: CSR(6), csrrci: CSR(7),
 };
 
 // Short forms: the operands $1, $2, … go into the instruction on the right.
@@ -38,9 +48,11 @@ const PSEUDO = {
   bltz: [2, 'blt $1, zero, $2'], bgtz: [2, 'blt zero, $1, $2'],
   bgt: [3, 'blt $2, $1, $3'], ble: [3, 'bge $2, $1, $3'], bgtu: [3, 'bltu $2, $1, $3'], bleu: [3, 'bgeu $2, $1, $3'],
   j: [1, 'jal zero, $1'], call: [1, 'jal ra, $1'], tail: [1, 'jal zero, $1'], jr: [1, 'jalr zero, 0($1)'], ret: [0, 'jalr zero, 0(ra)'],
+  csrr: [2, 'csrrs $1, $2, zero'], csrw: [2, 'csrrw zero, $1, $2'], csrs: [2, 'csrrs zero, $1, $2'], csrc: [2, 'csrrc zero, $1, $2'],
+  csrwi: [2, 'csrrwi zero, $1, $2'], csrsi: [2, 'csrrsi zero, $1, $2'], csrci: [2, 'csrrci zero, $1, $2'],
 };
 const DATA = { '.byte': 1, '.half': 2, '.short': 2, '.word': 4, '.dword': 8, '.quad': 8 };
-const MISSING = /^(csr\w+|rdcycle|rdtime|rdinstret|mret|sret|sfence\.vma)$/;
+const MISSING = /^rd(cycle|time|instret)$/;
 export const INSTRUCTIONS = Object.freeze([...Object.keys(OPS), ...Object.keys(PSEUDO), 'li', 'la'].sort());
 
 const sext = (value, bits) => BigInt.asIntN(bits, value);
@@ -191,6 +203,15 @@ function encode(name, args, pc, symbols) {
     case 'I':
       need(3);
       return (within(value(2), -2048n, 2047n, 'The value') << 20) | (register(args[1]) << 15) | (spec.f3 << 12) | (register(args[0]) << 7) | spec.op;
+    case 'csr': {
+      need(3);
+      const number = CSRS[args[1]] ?? (/^\d/.test(args[1]) ? within(value(1), 0n, 0xfffn, 'The number') : fault(`The processor has no control register "${args[1]}".`));
+      const source = spec.f3 & 4 ? within(value(2), 0n, 31n, 'The value') : register(args[2]);
+      return (number << 20) | (source << 15) | (spec.f3 << 12) | (register(args[0]) << 7) | 0x73;
+    }
+    case 'sfence':
+      if (args.length) need(2);
+      return (0x09 << 25) | (register(args[1] ?? 'zero') << 20) | (register(args[0] ?? 'zero') << 15) | 0x73;
     case 'shift':
       need(3);
       return ((within(value(2), 0n, BigInt(2 ** spec.bits - 1), 'The distance') | spec.top) << 20) | (register(args[1]) << 15) | (spec.f3 << 12) | (register(args[0]) << 7) | spec.op;
@@ -261,13 +282,13 @@ function statement(name, rest, args, pc, symbols) {
     return words([[op, ...operands.split(', ').map((o) => o.replace(/\$(\d)/, (_, i) => args[i - 1]))]]);
   }
   if (Object.hasOwn(OPS, name)) return words([[name, ...args]]);
-  if (MISSING.test(name)) fault(`This processor has no ${name}. The proof covers RV64IM without control registers.`);
+  if (MISSING.test(name)) fault(`This processor has no ${name}. The number of instructions so far is in minstret: csrr a0, minstret`);
   return fault(`I don't know "${name}".`);
 }
 
 /**
  * Translates a program. Gives { bytes, lines, symbols, errors }: the memory contents from address 0x80000000, the source line
- * (from 1) of every instruction address, the labels, and what is wrong as [{ line, message }].
+ * (from 1) of every instruction address (also of each .word behind an instruction), the labels, and what is wrong as [{ line, message }].
  */
 export function assemble(source) {
   const symbols = new Map();
@@ -292,6 +313,7 @@ export function assemble(source) {
           symbols.set(label[1], BigInt(pc));
         }
         if (!part) return;
+        symbols.set('.', BigInt(pc)); // the address of this statement
         const [, name, rest] = /^(\S+)\s*(.*)$/s.exec(part);
         const args = rest ? split(rest, ',') : [];
         if (/^\.(text|data|globl|global|section|option|type|size)$/.test(name)) return;
@@ -300,7 +322,7 @@ export function assemble(source) {
           symbols.set(args[0], evaluate(args[1], symbols));
           return;
         }
-        const item = { ...statement(name.toLowerCase(), rest, args, pc, symbols), line, pc };
+        const item = { ...statement(name.toLowerCase(), rest, args, pc, symbols), name, line, pc };
         items.push(item);
         pc += item.size;
         if (pc > ORIGIN + RAM_BYTES) fault('The program does not fit into the 64 KB of memory.');
@@ -310,11 +332,17 @@ export function assemble(source) {
   });
   const lines = new Map();
   const bytes = new Uint8Array(Math.min(pc - ORIGIN, RAM_BYTES));
+  let behindCode = true;
   for (const item of items) {
+    // A .word behind an instruction can be one that the assembler does not know.
+    item.isCode ||= behindCode && item.name === '.word' && item.pc % 4 === 0;
+    behindCode = item.isCode;
+    symbols.set('.', BigInt(item.pc));
     const data = guard(item.line, item.bytes);
     if (data && item.pc + data.length <= ORIGIN + bytes.length) bytes.set(data, item.pc - ORIGIN);
     if (item.isCode) for (let at = 0; at < item.size; at += 4) lines.set(item.pc + at, item.line);
   }
+  symbols.delete('.');
   errors.sort((x, y) => x.line - y.line);
   return { bytes, lines, symbols, errors };
 }

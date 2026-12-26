@@ -15,7 +15,7 @@ const bytes = (name) => fs.readFileSync(path.join(PUB, name));
 const text = (name) => fs.readFileSync(path.join(PUB, name), 'utf8');
 const machine = await createMachine(bytes('core64.wasm'), bytes('riscv.wasm'));
 
-const [HALTED, TRAPPED, UNSUPPORTED] = [5, 6, 7];
+const [HALTED, UNSUPPORTED] = [5, 7];
 const words = (program) => {
   const view = new DataView(program.bytes.buffer);
   return Array.from({ length: program.bytes.length / 4 }, (_, i) => view.getUint32(4 * i, true));
@@ -119,12 +119,36 @@ fff5c513  not a0, a1
 7ff00513  li a0, 2047
 12345537 6785051b  li a0, 0x12345678
 fffff537  li a0, -4096
-`.trim().split('\n').map((line) => /^((?:[\da-f]{8} ?)+) +(.*)$/.exec(line).slice(1));
+end:
+30002573  csrr a0, mstatus
+30529073  csrw mtvec, t0
+3045a073  csrs mie, a1
+30033073  csrc mstatus, t1
+340fd073  csrwi mscratch, 31
+30046073  csrsi mstatus, 8
+10017073  csrci sstatus, 2
+34159573  csrrw a0, mepc, a1
+3424aff3  csrrs t6, mcause, s1
+34303173  csrrc sp, mtval, zero
+3a02d573  csrrwi a0, pmpcfg0, 5
+3b7065f3  csrrsi a1, pmpaddr7, 0
+1800f673  csrrci a2, satp, 1
+f14026f3  csrr a3, 0xf14
+b0202773  csrr a4, minstret
+b00027f3  csrr a5, mcycle
+30a02873  csrr a6, menvcfg
+10a028f3  csrr a7, senvcfg
+14202973  csrr s2, scause
+30200073  mret
+10200073  sret
+12000073  sfence.vma
+12b50073  sfence.vma a0, a1
+`.trim().split('\n').map((line) => /^((?:[\da-f]{8} ?)*) *(.*)$/.exec(line).slice(1));
 
 test('rv64_asm.js gives the same words as LLVM', () => {
-  const program = assemble(['start:', ...LLVM.map(([, statement]) => statement), 'end:'].join('\n'));
+  const program = assemble(['start:', ...LLVM.map(([, statement]) => statement)].join('\n'));
   assert.deepEqual(program.errors, []);
-  assert.deepEqual(words(program).map(hex), LLVM.flatMap(([expected]) => expected.trim().split(' ')));
+  assert.deepEqual(words(program).map(hex), LLVM.flatMap(([expected]) => expected.match(/\S+/g) ?? []));
   const tested = new Set(LLVM.map(([, statement]) => statement.split(' ')[0]));
   assert.deepEqual(INSTRUCTIONS.filter((name) => !tested.has(name) && !/^(mul|div|rem)/.test(name)), ['call', 'la', 'tail'], 'LLVM uses two instructions for call and tail');
 });
@@ -150,8 +174,10 @@ test('rv64_asm.js: constants, addresses, data and labels', () => {
 
 test('rv64_asm.js names the line and the problem', () => {
   for (const [statement, message] of [
-    ['mret', /This processor has no mret/],
-    ['csrrw a0, mstatus, a1', /This processor has no csrrw/],
+    ['rdcycle a0', /This processor has no rdcycle/],
+    ['csrr a0, mtime', /no control register "mtime"/],
+    ['csrr a0, 0x1000', /outside 0 to 4095/],
+    ['csrwi mscratch, 32', /outside 0 to 31/],
     ['add a0, a1', /add needs 3 operands, not 2/],
     ['addi a0, a0, 2048', /outside -2048 to 2047/],
     ['slliw a0, a0, 32', /outside 0 to 31/],
@@ -185,7 +211,7 @@ test('core64.wasm is the file that was compared with the Lean model', () => {
 test('#lab/core: every example runs as it says, and circuit and emulator agree', () => {
   const results = Object.fromEntries(PROGRAMS.map(({ key, source }) => [key, run(source)]));
   for (const [key, { difference, memory }] of Object.entries(results)) assert.deepEqual([key, difference, memory], [key, null, -1]);
-  const { hello, sierpinski, mandelbrot, fibonacci, edges, missing } = results;
+  const { hello, sierpinski, mandelbrot, fibonacci, edges, mode } = results;
   for (const result of [hello, sierpinski, mandelbrot, fibonacci]) assert.equal(result.phase, HALTED);
   assert.equal(hello.output, 'Hello from a circuit with a proof.\n');
 
@@ -205,12 +231,12 @@ test('#lab/core: every example runs as it says, and circuit and emulator agree',
   assert.deepEqual([rows.length, new Set(rows.map((r) => r.length)).size], [24, 1]);
   assert.ok(mandelbrot.output.split('@').length > 300);
 
-  assert.deepEqual([edges.phase, edges.cause, edges.value], [TRAPPED, 5, 0x80010000n]);
+  assert.deepEqual([edges.unhandled, edges.cause, edges.value], [true, 5, 0x80010000n]);
   const value = (name) => BigInt.asIntN(64, machine.registers[REGISTERS.indexOf(name)]);
   run(PROGRAMS.find(({ key }) => key === 'edges').source);
   assert.deepEqual([value('t1'), value('t2'), value('t3'), value('t4')], [0x1122334455667788n, 0x33445566n, 0x1122n, 0x11n]);
 
-  assert.deepEqual([missing.phase, missing.pc, missing.instructions], [UNSUPPORTED, ORIGIN + 8, 2]);
+  assert.deepEqual([mode.phase, mode.pc, mode.instructions], [UNSUPPORTED, ORIGIN + 28, 7]);
 });
 
 test('#lab/core: the circuit and riscv.wasm agree on random programs, also on words that are no instruction', () => {
@@ -242,8 +268,8 @@ test('#lab/core: the circuit and riscv.wasm agree on random programs, also on wo
       case 7:
         return `sb ${register()}, 0(x30)`;
       default:
-        // Mostly a short instruction, sometimes one that the circuit lacks, a word close to an instruction or any word.
-        if (!random(8)) return `.word ${pick([0x00001073, 0x30200073])}`;
+        // Mostly a short instruction, sometimes one of the system, a word close to an instruction or any word.
+        if (!random(3)) return pick(['ecall', 'ebreak', 'mret', `${pick(['csrrw', 'csrrs', 'csrrc'])} x${random(30)}, ${pick(['mstatus', 'mepc', 'mtval', 'mscratch', 'mcycle', 'minstret', 'sstatus', 'pmpaddr3', 'stvec', 'satp'])}, ${register()}`]);
         return random(3) ? `${pick(immediate)} x${random(30)}, ${register()}, 1` : `.word ${random(4) ? pick([0x00000067, 0x0000006f, 0x00001013, 0x0000101b, 0x0000501b, 0x0000000f, 0x00000063]) + (random(1 << 20) << 7) * 2 ** 5 : random(1 << 24) * 256 + random(256)}`;
     }
   };
@@ -252,11 +278,13 @@ test('#lab/core: the circuit and riscv.wasm agree on random programs, also on wo
   for (let n = 0; n < 1500; n++) {
     const body = Array.from({ length: 40 }, (_, i) => `${i % 10 === 9 ? 'skip:' : ''} ${statement()}`.replace('skip:', `skip${(i - 9) / 10}:`).replace(/skip$/, `skip${Math.floor(i / 10) + (i % 10 === 9 ? 1 : 0)}`));
     const constants = Array.from({ length: 29 }, (_, i) => `li x${i + 1}, ${(BigInt(random(1 << 24)) << 40n | BigInt(random(1 << 24)) << 16n | BigInt(random(65536))) >> BigInt(random(64))}`);
-    const result = run(`${constants.join('\n')}\nla x31, data\nli x30, 0x10000000\n${body.join('\n')}\nskip4: wfi\n.align 3\n.zero 32\ndata: .dword 0x8182838485868788, -1, 1, 0x7fffffffffffffff\n.zero 32`, 2000);
+    // Two of three programs have a handler, which goes on behind the instruction. It ends the program after a wild jump.
+    const handler = n % 3 ? 'la x1, handler\ncsrw mtvec, x1\n' : '';
+    const result = run(`${handler}${constants.join('\n')}\nla x31, data\nli x30, 0x10000000\n${body.join('\n')}\nskip4: wfi\nhandler: csrw sscratch, x1\ncsrr x1, mcause\naddi x1, x1, -1\nbeqz x1, skip4\ncsrr x1, mepc\naddi x1, x1, 4\ncsrw mepc, x1\ncsrr x1, sscratch\nmret\n.align 3\n.zero 32\ndata: .dword 0x8182838485868788, -1, 1, 0x7fffffffffffffff\n.zero 32`, 2000);
     assert.equal(result.difference, null, `program ${n}: ${JSON.stringify(result.difference)}\n${body.join('\n')}`);
     assert.equal(result.memory, -1, `program ${n}`);
     instructions += result.instructions;
-    const end = result.phase === TRAPPED ? `cause ${result.cause}` : result.phase;
+    const end = result.unhandled ? `cause ${result.cause}` : result.phase;
     ends.set(end, (ends.get(end) ?? 0) + 1);
   }
   assert.ok(instructions > 60_000, `only ${instructions} instructions`);
@@ -277,7 +305,7 @@ test('riscv.wasm refuses what the RISC-V model refuses', () => {
     ['ebreak', 0x00100073, 3, 0n],
   ]) {
     const result = run(new Uint8Array(new Uint32Array([word]).buffer));
-    assert.deepEqual([name, result.phase, result.cause, result.value, result.difference], [name, TRAPPED, cause, value ?? BigInt(word), null]);
+    assert.deepEqual([name, result.unhandled, result.cause, result.value, result.difference], [name, true, cause, value ?? BigInt(word), null]);
     assert.equal(machine.registers[1], 0n, `${name} must not write a register`);
   }
 });
@@ -341,7 +369,7 @@ test('#lab/core in Chrome: type, step, run, flip a bit, and stand still afterwar
     await until(() => status().includes('FINISHED'));
     out.finished = status();
     out.output = get('cr-output').textContent;
-    type('li a0, 1\\nmret');
+    type('li a0, 1\\nrdtime a0');
     out.errors = get('cr-errors').innerText;
     out.changed = status();
     type('loop: addi a0, a0, 1\\nj loop');
@@ -365,7 +393,7 @@ test('#lab/core in Chrome: type, step, run, flip a bit, and stand still afterwar
   assert.deepEqual(seen.lit.sort(), ['advance', 'operands', 'result']);
   assert.match(seen.finished, /All registers and all 64 KB of memory agree[^]*183 instructions · 585 clock cycles/);
   assert.equal(seen.output, 'Hello from a circuit with a proof.\n');
-  assert.match(seen.errors, /LINE 2[^]*This processor has no mret/);
+  assert.match(seen.errors, /LINE 2[^]*This processor has no rdtime/);
   assert.match(seen.changed, /The program has errors/);
   assert.match(seen.running, /RUNNING/);
   assert.match(seen.paused, /PAUSED/);
