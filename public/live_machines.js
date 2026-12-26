@@ -125,11 +125,14 @@ export function createLineNotes() {
       const id = ev?.run_id;
       if (!id) return;
       let r = runs.get(id);
-      if (!r) runs.set(id, (r = { seq: 0, waiting: 0, failed: new Set(), model: '' }));
+      if (!r) runs.set(id, (r = { seq: 0, waiting: 0, failed: new Set(), failedAt: 0, model: '' }));
       if (ev.model && !r.model) r.model = ev.model;
       const m = LAKE_LINE_RE.exec(ev.text || '');
       if (!m) return;
-      if (m[1] === '✖') r.failed.add(m[4]);
+      if (m[1] === '✖') {
+        r.failed.add(m[4]);
+        r.failedAt = Math.min(ev.ts || 0, r.failedAt || Infinity);
+      }
       if ((Number(ev.seq) || 0) >= r.seq) {
         r.seq = Number(ev.seq) || 0;
         r.waiting = Math.max(0, Number(m[3]) - Number(m[2]));

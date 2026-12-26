@@ -64,7 +64,7 @@ test('waiting and errors come from the lines, and only the newest line counts', 
   line(21, '✖ [23254/23370] Building PhysProof.Bad (1.0s)');
   line(22, 'error: PhysProof/Bad.lean:3:1: unsolved goals');
   line(23, '✔ [1/2] Built A.B (1s)', '');
-  assert.deepEqual(notes.get('r1'), { seq: 21, waiting: 116, failed: new Set(['PhysProof.Bad']), model: 'Claude' });
+  assert.deepEqual(notes.get('r1'), { seq: 21, waiting: 116, failed: new Set(['PhysProof.Bad']), failedAt: 0, model: 'Claude' });
   assert.equal(notes.get(''), null);
 });
 
