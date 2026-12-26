@@ -5740,7 +5740,7 @@ export function createLiveUi(ctx) {
         makeWhoNode: (model) => makeActorModelNode(model),
         openModule: (mod) => ctx.openLeanViewer?.(mod),
         onCount(shown, all) {
-          ch.storyCount = shown < all ? `${fmtNum(shown)} of ${fmtNum(all)} entries` : `${fmtNum(all)} entries`;
+          ch.storyCount = shown < all ? `${fmtNum(shown)} of ${fmtNum(all)} entries` : `${fig(all)} entries`;
           updateHistoryFooter();
         },
         onSearchRaw: () => setLiveFilter('RAW'),

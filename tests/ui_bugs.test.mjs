@@ -1006,10 +1006,11 @@ const VIEWS = [
   {
     hash: 'live',
     root: '#live-pane',
-    files: ['?message=main', '?message=lean-os', '?message=soc', '?message=lab', '?message=telemetry', ...BUILDS],
-    built: '.ev-ts',
+    files: ['?message=main', '?message=lean-os', '?message=soc', '?message=lab', '?message=telemetry', 'live-stories.json', 'live-pictures.json', ...BUILDS],
+    built: ':is(.ls-row, .ev-ts)', // under RAW, the last button, the lines are shown instead of the entries
     on: '.live-pane-toggle',
-    own: /(?<=^\.ev-ts( aria-label)? \| ).*|(?<=^#live-history-\S+( data-tip-live)? \| (\S+ · )?)\d+(?=\/)|(?<=^#live-rate.* )#[\d\/]+|(?<=^\.fbtn \| )CLEAN/g,
+    tabs: '#live-filters .fbtn',
+    own: /(?<=^\.ev-ts( aria-label| data-tip-live)? \| ).*|(?<=^#live-history-\S+ \| )[\d,]+( of [\d,]+)?(?= entries)|(?<=^#live-history-\S+( data-tip-live)? \| (\S+ · )?)\d+(?=\/)|(?<=^#live-rate.* )#[\d\/]+|(?<=^\.fbtn \| )CLEAN/g,
   },
   { hash: '', open: `document.getElementById('agents-toggle')?.click()`, root: '#agents-pop', files: ['?log=telemetry-summary'], built: '.radar-chip' },
 ];

@@ -490,7 +490,7 @@ export function createStoryList(root, d) {
   function drawStrip(nowMs) {
     const bins = binsOfDay(runs.values(), nowMs);
     const sum = Math.round(bins.reduce((a, b) => a + b, 0));
-    strip.hidden = room !== 'main' || !runs.size;
+    strip.hidden = !sum; // nothing was compiled, or it is not known
     if (strip.hidden) return;
     const top = Math.max(1, ...bins);
     const svg = document.createElementNS(SVG, 'svg');
@@ -574,7 +574,7 @@ export function createStoryList(root, d) {
     drawStrip(nowMs);
     const all = collect(nowMs);
     shown = all.filter((s) => matchesStory(s, filter, query));
-    onCount(shown.length, all.length);
+    onCount(shown.length, all.length || (failed.size ? null : 0));
     if (filter === 'AGENTS' && !agentsBefore) loadAgents();
     drawnAt = performance.now();
     // Leave the page alone while nothing changed, so that a click or a selection is never lost.
