@@ -3893,25 +3893,36 @@ export function createLiveUi(ctx) {
   } = ctx;
 
   const livePaneEl = ctx.livePaneEl;
-  // The header shows with its style, and the parts under it once the first message says which machines are at work.
-  // Without the wait, everything on the panel jumps down when they come. After 700 ms it shows what it has, and after
-  // 3 s also without a style sheet that could not be loaded.
-  let hasFirstMessage = false;
+  // The header shows with its style, and the parts under it once it is known which machines are at work. Shown earlier,
+  // everything on the panel jumps down when they come. While that takes long, a line says so (see app.css).
   let hasCss = false;
+  let machinesKnown = false;
   const showParts = () => {
-    if (hasCss) livePaneEl.dataset.wait = hasFirstMessage ? '' : 'rows';
+    livePaneEl.dataset.wait = !hasCss ? 'css' : machinesKnown ? '' : 'rows';
   };
-  const firstMessageDone = () => {
-    hasFirstMessage = true;
-    showParts();
+  // Two frames later the parts have taken their place, still out of sight.
+  const showPartsSoon = () => requestAnimationFrame(() => requestAnimationFrame(showParts));
+  // Two rooms have machines: this one and the OS. A room has spoken with its first message, or when its connection ends.
+  const spoken = new Set();
+  const roomSpoke = (room) => {
+    spoken.add(room);
+    if (machinesKnown || !spoken.has('main') || (leanOsLiveRoom.ch.wantConnected && !spoken.has('lean-os'))) return;
+    machinesKnown = true;
+    showPartsSoon();
   };
-  const cssDone = () => {
+  ensureLiveIntelCss().then(() => {
+    hasCss = true;
+    showPartsSoon();
+  });
+  setTimeout(() => {
     hasCss = true;
     showParts();
-  };
-  ensureLiveIntelCss().then(cssDone);
-  setTimeout(cssDone, 3000);
-  setTimeout(firstMessageDone, 700);
+  }, 3000);
+  // Only for a server that neither answers nor refuses.
+  setTimeout(() => {
+    machinesKnown = true;
+    showParts();
+  }, 10_000);
   const liveFeedEl = el('live-feed');
   const liveFeedLeanOsEl = el('live-feed-lean-os');
   const liveFeedSocEl = el('live-feed-soc');
@@ -6849,6 +6860,7 @@ export function createLiveUi(ctx) {
         if (msg.build && opts.onBuild) opts.onBuild(msg.build);
         else if (msg.build_delta && opts.onBuildDelta) opts.onBuildDelta(msg.build_delta);
         if (msg.type === 'hello') {
+          opts.onFirstWord?.();
           if (Array.isArray(msg.active_modules) && msg.active_modules.length && room === 'main') {
             if (ctx.mergeLiveActiveModules?.(msg.active_modules)) {
               ctx.scheduleIndexLiveRefresh(ctx.getLiveOnlyFilter() || ctx.getSortMode() === 13, false);
@@ -6886,6 +6898,7 @@ export function createLiveUi(ctx) {
       ws.addEventListener('close', () => {
         if (pingTimer) clearInterval(pingTimer);
         if (ch.ws === ws) ch.ws = null;
+        if (ch.wantConnected) opts.onFirstWord?.();
         abortForwardGapFill(ch);
         if (ch.wantConnected) {
           ch.reconnectAttempt = Math.min(ch.reconnectAttempt + 1, 6);
@@ -7000,10 +7013,14 @@ export function createLiveUi(ctx) {
       const gc = ctx.getGraphController();
       if (gc?.ingestBuildSnapshot) gc.ingestBuildSnapshot(b);
     },
+    onFirstWord: () => {
+      if (machinesKnown) return;
+      const build = ctx.getLatestBuild();
+      if (build) mainMachines.render(build); // now, not with the next drawing of the builds
+      roomSpoke('main');
+    },
     onBuildDelta: (delta) => applyBuildDelta(delta, false),
     onEvents: (events, kind) => {
-      // Two frames: the machines are drawn in the next one.
-      if (kind === 'hello' && !hasFirstMessage) requestAnimationFrame(() => requestAnimationFrame(firstMessageDone));
       let touchedIndex = false;
       let needsSort = false;
       let maxSeq = recentMainTraceEvents.length ? (recentMainTraceEvents[recentMainTraceEvents.length - 1].seq || 0) : 0;
@@ -7086,6 +7103,12 @@ export function createLiveUi(ctx) {
     onBuild: (b) => {
       ctx.setLatestLeanOsBuild(b);
       scheduleLeanOsRigRender();
+    },
+    onFirstWord: () => {
+      if (machinesKnown) return;
+      const build = ctx.getLatestLeanOsBuild();
+      if (build) osMachines.render(build);
+      roomSpoke('lean-os');
     },
     onBuildDelta: (delta) => applyBuildDelta(delta, true),
     onEvents: (events, kind) => {
@@ -7874,7 +7897,12 @@ export function createLiveUi(ctx) {
   let liveRigFetchTs = 0;
   function hydrateLiveRigIfNeeded() {
     const cur = currentRenderedBuild || ctx.getLatestBuild();
-    if (cur && (cur.samples?.length >= 2 || effectiveRunStatus(cur) !== 'running')) return;
+    // Without a connection to the main room, no first message says which machines are at work.
+    const isLastWord = !mainLiveRoom.ch.wantConnected;
+    if (cur && (cur.samples?.length >= 2 || effectiveRunStatus(cur) !== 'running')) {
+      if (isLastWord) roomSpoke('main');
+      return;
+    }
     const now = Date.now();
     if (now - liveRigFetchTs < 8000) return;
     liveRigFetchTs = now;
@@ -7887,7 +7915,10 @@ export function createLiveUi(ctx) {
           renderBuildTelemetry(snap, false);
         }
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => {
+        if (isLastWord) roomSpoke('main');
+      });
   }
 
   function refreshAllRooms() {
