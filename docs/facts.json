@@ -1,6 +1,6 @@
 {
   "note": "Written by physproof-live/scripts/docs_gate.py. Do not edit.",
-  "measured_on_top_of": "64551420c837de7f8714472bf11081c77841ead2",
+  "measured_on_top_of": "b32de80628b3e33a1122b3eaf57f42c27db2dd8e",
   "facts": {
     "version": {
       "value": "0.19.62",
@@ -31,7 +31,7 @@
       "command": "python3 -c \"import json; print(json.load(open('public/data/counts.json'))['glossary_terms'])\""
     },
     "locked_citations": {
-      "value": "592",
+      "value": "589",
       "command": "python3 -c \"import json; print(json.load(open('public/data/counts.json'))['citations'])\""
     }
   }
