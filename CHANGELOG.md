@@ -5,7 +5,7 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.19.67] - 2026-12-26
+## [0.19.99] - 2026-12-26
 
 ### Changed
 - **Registry of Measured Values (`public/data/lab-omnibus.json`, `public/data/lab-v2.json`, `dossiers/`, `scripts/empirical_grades.py`):** 156 predictions, 72 refutations and 43 bands, before 178, 83 and 45. Thirteen of the 22 predictions that leave only repeated a measurement that stays. The other nine had no support for the stored value. One of these nine, the jump temperature of a helium film (Bishop and Reppy), left because its paper could not be opened, not because it is known to be wrong.
