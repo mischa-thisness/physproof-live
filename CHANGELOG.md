@@ -5,6 +5,24 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.66] - 2026-12-26
+
+### Added
+- **Entries Instead of Lines (`public/live_stories.js`, `public/live_panel.css`):** the live feed shows one short entry for each thing that happened, with a tag, a plain title and a sentence or two. "More" stands at the end of the text. An entry comes from a dispatch, from the records of the builds, or from the lines of a room: checks of assumptions, files that fail or work again, and what the agents did.
+- **Filters:** ALL, PHYSICS, AHA, DISPATCH, ACTIONS, BUILDS and AGENTS. RAW shows every stored line exactly as it was sent. The search looks through the entries, and through all stored lines under RAW.
+- **News So Far in Plain Words (`public/data/live-stories.json`):** 82 entries, one for every milestone and some for things that no milestone covers. A test asks for an entry for each milestone.
+- **Pictures of the Physics (`public/data/live-pictures.json`, `scripts/build_live_pictures.mjs`):** when a large build has checked a landmark file again, the feed shows the everyday picture from its page. `npm run sync:copy` writes the file from the reviewed pages.
+- **Things Worth Doing:** entries that say what was counted, such as two machines that compiled the same files, or a build that goes on after an error.
+- **One Line for the Last 24 Hours:** files compiled in each quarter of an hour.
+
+### Changed
+- **Breakthrough and Stopped:** a file counts as a breakthrough only if it compiled after at least three failed tries. A build is called failed only if it printed an error, otherwise it ended early.
+- **Something Missing:** if news or builds could not be loaded, the list says so, and choosing a filter tries again.
+- **Hover Texts of the Panel:** rewritten in plain words.
+
+### Removed
+- **SIGNAL and CLEAN, the four category chips and the switch for build cards:** the filters replace them. No stored event was changed or deleted.
+
 ## [0.19.64] - 2026-12-26
 
 ### Changed

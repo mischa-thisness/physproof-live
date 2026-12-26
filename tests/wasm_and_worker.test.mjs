@@ -1868,7 +1868,7 @@ test('v0.12.0 log.wasm semantic classifier, signal folding, local timestamps, di
   const graphSrc = fs.readFileSync(path.join(ROOT, 'public', 'graph.js'), 'utf8');
   const kernelSrc = fs.readFileSync(path.join(ROOT, 'public', 'kernel_ui.js'), 'utf8');
 
-  assert.ok(htmlSrc.includes('id="live-filter-bar"') && htmlSrc.includes('id="live-view-mode"') && htmlSrc.includes('id="live-cat-chips"'));
+  assert.ok(htmlSrc.includes('id="live-filter-bar"') && htmlSrc.includes('id="live-filters"'));
   assert.ok(htmlSrc.includes('id="live-tz-pill"') && htmlSrc.includes('id="shortcuts-pop"') && htmlSrc.includes('id="shortcuts-btn"'));
   assert.ok(htmlSrc.includes('id="kernel-domain-group"') && htmlSrc.includes('id="kernel-verify-all"'));
   assert.ok(cssSrc.includes('animation: live-glow-dissolve 2.6s') && cssSrc.includes('.ev-fold'));
@@ -3398,7 +3398,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.19.64');
+  assert.equal(initJson.result.serverInfo.version, '0.19.66');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3431,7 +3431,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.19.64');
+    assert.equal(doc.version, '0.19.66');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -3811,7 +3811,7 @@ test('Gate 0 Contract Harness (CNL-20261208-E8E3): decoupled SSR_TOKEN_RE across
     assert.ok(m && m[1] === expectedById[id], `SSR_TOKEN_RE broke after additive class/attr refactor on #${id}`);
   }
   const withTagsMeta = { ...sampleMeta, stats: { ...sampleMeta.stats, pillar_tags: 254, pillar_modules: 189, scope_headlines: 181, max_depth: 67 } };
-  const hydratedTags = ssrInjectHeaderMetrics(htmlSrc, withTagsMeta, 'SEA', 'HTTP/3', '0.19.64');
+  const hydratedTags = ssrInjectHeaderMetrics(htmlSrc, withTagsMeta, 'SEA', 'HTTP/3', '0.19.66');
   assert.equal(hydratedTags.match(/id="stat-pillars"[^>]*>([^<]*)</)?.[1], '254 PP · L67');
   assert.equal(hydratedTags.match(/id="stat-pillars-sub"[^>]*>([^<]*)</)?.[1], '189 mod · 181 scoped');
   assert.ok(SSR_TOKEN_RE instanceof RegExp);
@@ -5470,8 +5470,7 @@ test('Live feed comprehensive pill symbology: all 12 subtypes, TOOL/BUILT/STATUS
   assert.equal(stepRun.facet, 'irArts');
 
   // 7. Strict-lazy CSS (+0 B on app.css), full-width 4-feed quad layout, unified typography & consolidated category filter chips (v0.18.66: status merged into agent)
-  assert.ok(htmlSrc.includes('data-lf-cat="agent"'));
-  assert.ok(liveSrc.includes("if (liveCatFilters.has('agent')) mask |= (1 << SUB_THINK) | (1 << SUB_TOOL) | (1 << SUB_STATUS);"));
+  assert.ok(htmlSrc.includes('data-lf-cat="agents"'));
   assert.ok(liveSrc.includes("livePaneEl.classList.toggle('is-quad', activeRooms.size >= 4)"));
   assert.ok(liveSrc.includes('const isLongStatusCard = Boolean(statusStrip && statusStrip.detail && statusStrip.detail.length > 135)'));
   assert.ok(liveSrc.includes("inlineTail.className = 'ev-inline-tail'"));
@@ -5509,7 +5508,7 @@ test('v0.18.35 Live Feed UX overhaul: tactile pane toggles, eyeball viewers, LIV
     assert.ok(htmlSrc.includes(`class="live-ftr-ndjson" href="/?log=live&amp;room=${room}&amp;format=ndjson"`), `Room ${room} must have footer NDJSON download link`);
   }
   assert.ok(!htmlSrc.includes('id="live-status-text"') && !htmlSrc.includes('id="live-viewers-top"'), 'Redundant top-row live indicator & viewer count must be removed');
-  assert.ok(htmlSrc.includes('data-live-room="lean-os" data-live-mode="lean-os" type="button" aria-pressed="false" title="Toggle OS RV64GC pane on/off (Shift+click to solo)">OS</button>'));
+  assert.ok(htmlSrc.includes('data-live-room="lean-os" data-live-mode="lean-os" type="button" aria-pressed="false">OS</button>'));
   assert.ok(/<span class="live-col-title"[^>]*>OS \/\/ RV64GC<\/span>/.test(htmlSrc));
   assert.ok(htmlSrc.indexOf('id="tab-engine"') < htmlSrc.indexOf('id="tab-control"'), 'CONTROL tab must sit to the right of ENGINE in main navigation');
   assert.ok(liveIntelCss.includes('.live-state-pill.is-live{') && liveIntelCss.includes('.live-state-pill.is-standby{') && liveIntelCss.includes('.live-viewers{'));
@@ -5584,8 +5583,7 @@ test('v0.18.38 Left-pinned Pulse pill, cross-feed LEAN/WARN filters, 5th TELEMET
   assert.ok(liveIntelCss.includes('#live-pane .live-ekg-stat{position:absolute;top:3px;left:6px;right:auto;'));
 
   // 2. Consolidated cross-feed filter chips (v0.18.66: LEAN merged into BUILD, WARN merged into ISSUES)
-  assert.ok(htmlSrc.includes('data-lf-cat="build"') && htmlSrc.includes('data-lf-cat="issues"'));
-  assert.ok(liveIntelCss.includes('.lf-chip-build{') && liveIntelCss.includes('.lf-chip-issues{'));
+  assert.ok(htmlSrc.includes('data-lf-cat="builds"') && !htmlSrc.includes('data-lf-cat="issues"'));
 
   // 3. 5th live pane (TELEMETRY) default OFF on boot + 5-col grid + synthesized telemetry card parsers
   assert.ok(htmlSrc.includes('data-live-room="telemetry" data-live-mode="telemetry" type="button" aria-pressed="false"'));
@@ -6237,22 +6235,18 @@ test('v0.18.65 single-line live entries, push-left 3-pane Live+Dossier+Source do
   assert.ok(appCss.length <= 160000 && appJs.length <= 132000, `Cold-boot caps: app.js=${appJs.length}, app.css=${appCss.length}`);
 });
 
-test('v0.18.67 3-chip single-line live filter bar (AGENT/BUILD/ISSUES) & INDEX symbology, hierarchy, aged-out AGE·R & WALL heat', () => {
+test('v0.18.67 single-line live filter bar & INDEX symbology, hierarchy, aged-out AGE·R & WALL heat', () => {
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
   const liveCss = fs.readFileSync(path.join(ROOT, 'public', 'live_intel.css'), 'utf8');
   const liveJs = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
   const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
   const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
 
-  // 1. Consolidated 4-chip single-line filter bar (DISPATCH/AGENT/BUILD/ISSUES)
-  const chipMatches = htmlSrc.match(/data-lf-cat="[^"]+"/g) || [];
-  assert.deepEqual(chipMatches, ['data-lf-cat="dispatch"', 'data-lf-cat="agent"', 'data-lf-cat="build"', 'data-lf-cat="issues"']);
-  assert.ok(liveCss.includes('#live-filter-bar{padding:3px 8px;gap:4px 6px;flex-wrap:nowrap}'));
-  assert.ok(liveCss.includes('.lf-chip-dispatch{') && liveCss.includes('.lf-chip-agent{') && liveCss.includes('.lf-chip-build{') && liveCss.includes('.lf-chip-issues{'));
-  assert.ok(liveJs.includes("if (liveCatFilters.has('dispatch')) mask |= (1 << SUB_DISPATCH);"));
-  assert.ok(liveJs.includes("if (liveCatFilters.has('agent')) mask |= (1 << SUB_THINK) | (1 << SUB_TOOL) | (1 << SUB_STATUS);"));
-  assert.ok(liveJs.includes("if (liveCatFilters.has('build')) mask |= (1 << SUB_BUILT) | (1 << SUB_AXIOM) | (1 << SUB_LEAN);"));
-  assert.ok(liveJs.includes("if (liveCatFilters.has('issues')) mask |= (1 << SUB_ERROR) | (1 << SUB_SORRY) | (1 << SUB_WARN) | (1 << SUB_NOTE) | (1 << SUB_HINT);"));
+  // 1. One row of filters over the entries of the live feed, with every stored line under RAW
+  const chipMatches = [...htmlSrc.matchAll(/data-lf-cat="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(chipMatches, ['all', 'physics', 'aha', 'dispatch', 'actions', 'builds', 'agents', 'raw']);
+  assert.ok(liveJs.includes("const storiesShown = () => rawLines && liveFilter !== 'RAW';"));
+  assert.ok(liveCss.length < 105_000);
 
   // 2. CSP-clean inline SVG symbol sprite for INDEX (zero data: URIs)
   assert.ok(htmlSrc.includes('<svg id="idx-sprite" class="idx-sprite" aria-hidden="true">'));
@@ -6882,10 +6876,8 @@ test('Live build card: one card per build, inline warning merge, breakthrough pr
   assert.equal(withDays[0].type, 'day_sep');
   const ekg = buildEkgTapeSamples(waved, 64);
   assert.ok(ekg.samples.some((s) => s.tip.includes('Build lost · 5 modules')));
-  assert.ok(htmlSrc.includes('id="live-wave-toggle"') && htmlSrc.includes('data-tip-key="live.wave_toggle"'));
-  assert.ok(liveJs.includes('pp_live_build_waves') && liveJs.includes('liveBuildWavesEnabled'));
-  assert.ok(liveCss.includes('.ev-build-wave{') && liveCss.includes('.ev-inline-fold-btn{') && liveCss.includes('.lf-wave-btn{'));
+  assert.ok(liveCss.includes('.ev-build-wave{') && liveCss.includes('.ev-inline-fold-btn{'));
   assert.ok(waveJs.includes('createInlineMergedFoldChip') && !/\binnerHTML\b/.test(waveJs));
-  assert.ok(catalogSrc.includes('"live.build_wave"') && catalogSrc.includes('"live.build_wave_notices"') && catalogSrc.includes('"live.wave_toggle"'));
+  assert.ok(catalogSrc.includes('"live.build_wave"') && catalogSrc.includes('"live.build_wave_notices"'));
   assert.ok(liveJs.length <= 345_000, `live_ui.js cap: ${liveJs.length}`);
 });

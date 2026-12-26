@@ -1,0 +1,127 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { collectPictures } from '../scripts/build_live_pictures.mjs';
+import {
+  STORY_FILTERS, binsOfDay, createLineStories, firstSentences, matchesStory, spanText, storiesFromDispatches, storiesFromRuns, storiesToActOn,
+  storyFromPictures,
+} from '../public/live_stories.js';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const json = (...p) => JSON.parse(fs.readFileSync(path.join(ROOT, ...p), 'utf8'));
+const MIN = 60000;
+const NOW = 1798259520000;
+const statusOf = (r) => r.status;
+
+test('every milestone has a plain entry, at its own time and with a known tag', () => {
+  const { stories, through } = json('public', 'data', 'live-stories.json');
+  const byEntry = new Map(stories.filter((s) => s.entry && !s.room).map((s) => [s.entry, s]));
+  const milestones = json('chronicle', 'milestones.json');
+  for (const m of Array.isArray(milestones) ? milestones : milestones.milestones) {
+    // A newer milestone shows the text it was sent with until somebody writes a plain one.
+    if (Date.parse(m.date_utc) > Date.parse('2026-12-26T06:00:00Z')) continue;
+    assert.ok(byEntry.has(m.id), `no plain entry for ${m.id}`);
+    assert.equal(byEntry.get(m.id).ts, Date.parse(m.date_utc), m.id);
+  }
+  assert.ok(through.main > 0);
+  assert.equal(new Set(stories.map((s) => s.id)).size, stories.length);
+  for (const [i, s] of stories.entries()) {
+    assert.ok(i === 0 || stories[i - 1].ts >= s.ts, 'newest first');
+    assert.ok(STORY_FILTERS.slice(1).some((f) => matchesStory(s, f)), `${s.id} is under no filter`);
+    assert.ok(s.title.length <= 110 && /[.?!]$/.test(s.title), s.title);
+    assert.ok(s.body.length <= 260, s.id);
+    assert.ok(!/[—→]/.test(JSON.stringify(s)), `${s.id} should use whole sentences`);
+  }
+});
+
+test('the pictures are the ones on the reviewed pages', () => {
+  assert.deepEqual(json('public', 'data', 'live-pictures.json'), collectPictures());
+});
+
+test('filters: a breakthrough is an aha moment and physics, and words must all be there', () => {
+  const s = { tag: 'BREAKTHROUGH', title: 'Quarks stay locked together.', body: 'Proved on a grid.' };
+  assert.deepEqual(STORY_FILTERS.filter((f) => matchesStory(s, f)), ['ALL', 'PHYSICS', 'AHA']);
+  assert.deepEqual(STORY_FILTERS.filter((f) => matchesStory({ tag: 'AHA', title: '', body: '' }, f)), ['ALL', 'AHA']);
+  assert.ok(matchesStory(s, 'ALL', 'grid quarks') && !matchesStory(s, 'ALL', 'grid leptons'));
+});
+
+test('times and first sentences', () => {
+  assert.deepEqual([spanText(45e3), spanText(61e3), spanText(24 * MIN), spanText(205 * MIN)], ['45 s', '1 min 1 s', '24 min', '3 h 25 min']);
+  assert.deepEqual(firstSentences('One. Two is longer. Three.', 20), ['One. Two is longer.', 'Three.']);
+  const [head, rest] = firstSentences(`${'word '.repeat(100)}end.`, 50);
+  assert.ok(head.length <= 52 && head.endsWith(' …') && rest.endsWith('end.'));
+});
+
+test('new dispatches: plain fields win, old ones and repeats are left out', () => {
+  const ev = (seq, text) => ({ seq, ts: NOW + seq, kind: 'status', text, model: 'Claude' });
+  const list = storiesFromDispatches([
+    ev(5, '[DISPATCH|milestone] title=Old | summary=Before the file.'),
+    ev(11, '[DISPATCH|milestone] title=WAVE 7 CLOSED | summary=Long and full of jargon. | tag=PHYSICS | plain=Light bends twice as much. | say=As Einstein said.'),
+    ev(12, '[DISPATCH|milestone] title=No end mark | summary=It says something.'),
+    ev(13, '[DISPATCH|milestone] title=No end mark | summary=It says something.'),
+    ev(14, '[DISPATCH|milestone] title=In the file | summary=Known. | journal=known-one'),
+  ], { through: 10, entries: new Set(['known-one']) });
+  assert.deepEqual(list.map((s) => [s.tag, s.title, s.body]), [
+    ['PHYSICS', 'Light bends twice as much.', 'As Einstein said.'],
+    ['DISPATCH', 'No end mark.', 'It says something.'],
+  ]);
+  assert.deepEqual(list[0].more, [['As it was sent', 'Long and full of jargon.']]);
+});
+
+test('builds: only an error line makes one failed, and short ones of a day share an entry', () => {
+  const run = (run_id, status, built, minutes, target = 'PhysProof.All') => ({ run_id, status, target, started_at: NOW - minutes * MIN, finished_at: NOW, tally: { built } });
+  const notes = { bad: { failed: new Set(['PhysProof.Bad']) } };
+  const out = storiesFromRuns([
+    run('ok', 'completed', 2280, 98), run('gate', 'completed', 1, 24, 'PhysProof.Validation.RootGates'), run('cut', 'failed', 40, 30), run('bad', 'failed', 40, 30),
+    run('s1', 'completed', 3, 1), run('s2', 'failed', 2, 1), run('now', 'running', 500, 30), run('empty', 'completed', 0, 30),
+  ], { statusOf, notesOf: (id) => notes[id] });
+  assert.deepEqual(out.map((s) => [s.id.slice(0, 5), s.tag]), [['rok', 'BUILT'], ['rgate', 'CHECKED'], ['rcut', 'STOPPED'], ['rbad', 'FAILED'], [out[4].id.slice(0, 5), 'BUILT']]);
+  assert.equal(out[0].body, '2,280 files in 1 h 38 min.');
+  assert.ok(!/fail/i.test(out[2].title + out[2].body), 'a stopped build is not called failed');
+  assert.equal(out[4].title, '2 short builds.');
+  assert.equal(out[4].body, '1 finished, 1 ended early. 5 files compiled altogether.');
+});
+
+test('things worth doing: only builds side by side did work twice, and only a running one can be stopped', () => {
+  const mods = (from, n, ms = 1000) => Array.from({ length: n }, (_, i) => ({ module: `PhysProof.M${from + i}`, elapsed_ms: ms }));
+  const snaps = { a: { modules: mods(0, 300) }, b: { modules: mods(100, 250) }, c: { modules: mods(0, 300) } };
+  const run = (run_id, from, to, status = 'completed') => ({ run_id, status, target: 'PhysProof.All', started_at: NOW - from * MIN, updated_at: NOW - to * MIN, tally: { built: 300 } });
+  const act = (runs, notesOf) => storiesToActOn(runs, { statusOf, getSnapshot: (id) => snaps[id], notesOf, nowMs: NOW }).map((s) => s.title);
+  assert.deepEqual(act([run('a', 100, 50), run('b', 90, 40)]), ['Two machines compiled the same 200 files.']);
+  assert.deepEqual(act([run('a', 100, 80), run('c', 70, 40)]), [], 'one after the other');
+  const failedAt = () => ({ failed: new Set(['PhysProof.Bad']), failedAt: NOW - 25 * MIN });
+  assert.deepEqual(act([run('a', 100, 0, 'running')], failedAt), ['The whole library can’t pass any more.']);
+  assert.deepEqual(act([run('a', 100, 0, 'failed')], failedAt), []);
+});
+
+test('lines: broken axiom lists are joined, tries are counted, and agents have stretches of work', () => {
+  const lines = createLineStories('main');
+  const ev = (seq, kind, text, extra = {}) => lines.note({ seq, ts: NOW + seq * 1000, kind, text, run_id: 'r1', model: 'Claude', ...extra });
+  ev(2, 'lean', ' Quot.sound]');
+  ev(1, 'lean', "'PhysProof.Gravity.bend' depends on axioms: [propext,");
+  for (const i of [1, 2, 3]) ev(10 + i, 'lean', '✖ [5/9] Building PhysProof.Gravity.Light (3.0s)', { run_id: `t${i}` });
+  ev(20, 'lean', '✔ [5/9] Built PhysProof.Gravity.Light (3.0s)', { run_id: 't4' });
+  ev(21, 'lean', '✔ [6/9] Built PhysProof.Gravity.Calm (3.0s)', { run_id: 't4' });
+  ev(30, 'tool', 'invoked: view_file, run_command', { model: 'Gemini' });
+  ev(31, 'thinking', 'The bound was too weak. A better one follows.', { model: 'Gemini' });
+  const got = Object.fromEntries(lines.stories(() => ({ desc: '' })).map((s) => [s.tag, s]));
+  assert.equal(got.CHECKED.body, 'It rests only on the three basic assumptions of Lean, or on fewer.');
+  assert.match(got.BREAKTHROUGH.title, /works after 3 failed tries\.$/);
+  assert.equal(got.WORK.title, 'The bound was too weak. A better one follows.');
+  assert.equal(got.WORK.body, '1 file read, 1 command.');
+  assert.equal(Object.keys(got).length, 3, 'a file that never failed is no news');
+});
+
+test('a large build shows one picture from a file it has checked', () => {
+  const run = { run_id: 'r1', started_at: 1, finished_at: 9 };
+  const s = storyFromPictures(run, [{ module: 'A' }, { module: 'B' }], { B: ['Light bends. It does so near the Sun.', 'Look at a star.'] });
+  assert.deepEqual([s.tag, s.title, s.body, s.module], ['PHYSICS', 'Light bends.', 'It does so near the Sun.', 'B']);
+  assert.equal(storyFromPictures(run, [{ module: 'A' }], {}), null);
+});
+
+test('the day chart spreads the files of a build over its time', () => {
+  const bins = binsOfDay([{ started_at: NOW - 60 * MIN, finished_at: NOW, tally: { built: 100 } }], NOW);
+  assert.deepEqual(bins.slice(-5).map(Math.round), [0, 25, 25, 25, 25]);
+});

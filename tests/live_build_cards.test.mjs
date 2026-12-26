@@ -217,7 +217,7 @@ test('cards never show a percentage, and a feed too short to scroll loads more h
   assert.ok(!cardSrc.includes('progressbar') && !/\$\{[^}]*\}%/.test(cardSrc));
   const uiSrc = read('public', 'live_ui.js');
   assert.match(uiSrc, /function fillShortFeed\(\)/);
-  assert.match(uiSrc, /if \(livePaneEl\.hidden\) return;\n\s+fillShortFeed\(\);/);
+  assert.match(uiSrc, /if \(livePaneEl\.hidden \|\| storiesShown\(\)\) return;\n\s+fillShortFeed\(\);/);
 });
 
 test('the live room stores a build id on each line and upgrades old rooms without rewriting rows', () => {
