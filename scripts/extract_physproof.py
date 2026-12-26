@@ -1181,11 +1181,11 @@ def _scan_escape_hatches(files: list[Path], hyg: Any, repo_root: Path | None = N
             if label == "modifyEnv" and rel in modify_allow:
                 continue
             target = code_no_aesop if label == "unsafe" else code_scan
-            hits = len(pat.findall(target))
+            hits = sum(1 for _ in hyg.find_all(pat, target))
             if hits:
                 k = key_map.get(label, label)
                 counts[k] = counts.get(k, 0) + hits
-        f_nd = len(hyg.NATIVE_DECIDE_RE.findall(code_scan))
+        f_nd = sum(1 for _ in hyg.find_all(hyg.NATIVE_DECIDE_RE, code_scan))
         if f_nd:
             nd_hits += f_nd
             nd_files += 1
