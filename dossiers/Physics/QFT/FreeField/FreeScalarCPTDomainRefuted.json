@@ -22,10 +22,9 @@
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
       "PhysProof.FreeScalarCPTDomainRefuted.not_forall_domain_preserving_cpt",
-      "PhysProof.FreeScalarCPTDomainRefuted.not_forall_jost_domain_preserving_cpt",
       "PhysProof.FreeScalarCPTDomainRefuted.logPhaseTheory_no_cpt"
     ],
-    "audit_notes": "Standard axioms only. The refuted axiom was on the main branch and carried the headline PP-0008 until this repair."
+    "audit_notes": "Standard axioms only. The refuted axiom was on the main branch and carried the headline PP-0008 until December 2026. The restated form is now proved."
   },
   "literature": {
     "bib_keys": [

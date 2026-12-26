@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Physics.QFT.PCT.ReflectionOperator",
+  "fingerprints": {
+    "decl_sig_sha256": "",
+    "axiom_closure_sha256": "",
+    "empirical_links_sha256": ""
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Builds the antiunitary reflection operator from the reflected vacuum expectation values.",
+    "formal_envelope": "Linearly independent finite multiplets of commuting fields with a cyclic vacuum.",
+    "proof_engine": "Shows first that a full turn acts as the identity, then that the reflected words have the same scalar products, and extends the map to the Hilbert space."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard axioms only."
+  },
+  "literature": {
+    "bib_keys": [
+      "Jost1957",
+      "StreaterWightman1964"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Jost1957",
+        "ref": "Helv. Phys. Acta 30, 409 (1957)",
+        "role": "First proof from the general axioms"
+      },
+      "direct_formalized_source": {
+        "bib_key": "StreaterWightman1964",
+        "ref": "Section 4-3",
+        "role": "PCT theorem for fields"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The book assigns spin and statistics beforehand. Here fields with half-integer spin are shown to vanish, because they are assumed to commute.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not in Mathlib.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "P3r0o0/AxiomaticConstructiveQuantumFieldTheory: PCT for vacuum expectation values from weak local commutativity, Fermi fields included, and spin and statistics. Read, not built here."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Linearly independent fields that commute at spacelike separation.",
+      "where_idealization_breaks": [
+        "Fields with half-integer spin must anticommute, so this module does not cover them."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "States are made by letting fields act on the vacuum. Reflecting every field gives a map of states that keeps all angles and reverses time.",
+    "paper_vs_kernel_trap": "The operator exists for the theory as a whole. It does not say that charge conjugation or time reversal alone is a symmetry.",
+    "key_equation_ascii": "Theta phi(v,f) Omega = phi(turn(v*), f(-x)) Omega",
+    "glossary_anchors": [
+      "cpt-theorem",
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Cyclic vacuum",
+      "formal_binder": "(cyclic : Dense _)",
+      "what_breaks_if_dropped": "The operator is fixed only on the states that the fields reach.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.PCT.Sys.rho_neg_one",
+    "informal_claim": "For commuting fields a full turn acts as the identity on the multiplet.",
+    "key_tactic_idioms": [
+      "LinearIsometry.extend",
+      "Dense.induction_on"
+    ],
+    "anti_goodhart_lesson": "If a definition leaves out a condition, check whether the other conditions force it.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Treat anticommuting fields with the usual sign."
+}

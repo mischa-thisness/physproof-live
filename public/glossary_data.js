@@ -761,7 +761,7 @@ export const GLOSSARY_ENTRIES = [
     {"label":"OPEN #LAB/YM","view":"lab","subTab":"ym"},
     {"layer":"L6","trustRing":"frontier","trap":"Finite-lattice strong-coupling area law (`PP-0254`), FMS (`PP-0255`), and 3D $S^3$ Singer–Gribov (`PP-0256`) are proved; the 4D continuum Clay mass gap remains open.","prereqs":["aqft-wightman","permanent-sorry-registry"],"next":["durhuus-frohlich-area-law","time-decay-spectral-gap","ym-lattice-gribov-cic0"]}),
   G("cpt-theorem", "CPT Theorem & Wightman Reconstruction", "physics", ["CPTTheorem","antiunitary","forward tube"], ["CPTTheorem","CPT theorem"],
-    "Fundamental theorem of relativistic QFT proving invariance under simultaneous Charge conjugation (C), Parity inversion (P), and Time reversal (T) from Lorentz invariance and Wightman analyticity.",
+    "Fundamental theorem of relativistic QFT proving invariance under simultaneous Charge conjugation (C), Parity inversion (P), and Time reversal (T) from Lorentz invariance and Wightman analyticity. PhysProof proves it for Bose fields that satisfy the Wightman axioms; Fermi fields are not covered.",
     "Proves that flipping electric charges, mirroring space, and running time backward leaves the fundamental laws of particle physics unchanged.",
     [{"label":"CPTTheorem","target":"PhysProof.Physics.QFT.Axioms.CPTTheorem","repo":"physproof"}],
     [],
