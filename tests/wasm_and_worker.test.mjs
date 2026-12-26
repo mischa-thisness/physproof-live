@@ -3401,7 +3401,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.19.68');
+  assert.equal(initJson.result.serverInfo.version, '0.19.70');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3434,7 +3434,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.19.68');
+    assert.equal(doc.version, '0.19.70');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -3814,7 +3814,7 @@ test('Gate 0 Contract Harness (CNL-20261208-E8E3): decoupled SSR_TOKEN_RE across
     assert.ok(m && m[1] === expectedById[id], `SSR_TOKEN_RE broke after additive class/attr refactor on #${id}`);
   }
   const withTagsMeta = { ...sampleMeta, stats: { ...sampleMeta.stats, pillar_tags: 254, pillar_modules: 189, scope_headlines: 181, max_depth: 67 } };
-  const hydratedTags = ssrInjectHeaderMetrics(htmlSrc, withTagsMeta, 'SEA', 'HTTP/3', '0.19.68');
+  const hydratedTags = ssrInjectHeaderMetrics(htmlSrc, withTagsMeta, 'SEA', 'HTTP/3', '0.19.70');
   assert.equal(hydratedTags.match(/id="stat-pillars"[^>]*>([^<]*)</)?.[1], '254 PP · L67');
   assert.equal(hydratedTags.match(/id="stat-pillars-sub"[^>]*>([^<]*)</)?.[1], '189 mod · 181 scoped');
   assert.ok(SSR_TOKEN_RE instanceof RegExp);
@@ -6248,7 +6248,7 @@ test('v0.18.67 single-line live filter bar & INDEX symbology, hierarchy, aged-ou
   // 1. One row of filters over the entries of the live feed, with every stored line under RAW
   const chipMatches = [...htmlSrc.matchAll(/data-lf-cat="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(chipMatches, ['all', 'physics', 'aha', 'dispatch', 'actions', 'builds', 'agents', 'raw']);
-  assert.ok(liveJs.includes("const storiesShown = () => rawLines && liveFilter !== 'RAW';"));
+  assert.ok(liveJs.includes("const storiesShown = () => filterOf() !== 'RAW';"));
   assert.ok(liveCss.length < 105_000);
 
   // 2. CSP-clean inline SVG symbol sprite for INDEX (zero data: URIs)

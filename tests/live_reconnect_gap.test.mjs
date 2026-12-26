@@ -725,6 +725,7 @@ test('Package 2: telemetryLiveRoom reconnect snapshot does not falsely mark hydr
     livePaneEl = ctx.livePaneEl;
     ui = createLiveUi(ctx);
 
+    ui.setVisitFilter('RAW');
     ui.setLiveMode('telemetry', { persist: false });
     await waitFor(() => sockets.some((s) => s.url.includes('ws=telemetry')));
     const ws1 = sockets.find((s) => s.url.includes('ws=telemetry'));

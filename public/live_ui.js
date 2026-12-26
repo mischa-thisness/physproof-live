@@ -85,6 +85,7 @@ const [
   },
   { createLiveMachines, createLineNotes, createRoomPulse },
   { createLineStories, createStoryList },
+  { createVisitBar, createVisitSource },
   { parseProgressTick, buildProgressBurstItem, renderProgressBurstRow },
   { groupBuildWaves, renderBuildWaveRow, createInlineMergedFoldChip, createLakeCount },
   { computeReconnectSinceSeq, abortForwardGapFill, shouldMarkTelemetryHydratedAll, reconcileLiveHello, runOlderHistoryHydration, parseLiveSearchQuery: _parseLiveSearchQuery, buildDispatchOnlyItems, describeDispatches, mergeServerDispatchesIntoItems, parseDispatchEvent },
@@ -95,6 +96,7 @@ const [
   import(`./tel_icons.js${LIVE_ASSET_SEARCH}`),
   import(`./live_machines.js${LIVE_ASSET_SEARCH}`),
   import(`./live_stories.js${LIVE_ASSET_SEARCH}`),
+  import(`./live_visits.js${LIVE_ASSET_SEARCH}`),
   import(`./live_progress.js${LIVE_ASSET_SEARCH}`),
   import(`./live_build_wave.js${LIVE_ASSET_SEARCH}`),
   import(`./live_gap_sync.js${LIVE_ASSET_SEARCH}`),
@@ -4139,6 +4141,7 @@ export function createLiveUi(ctx) {
   const activeRooms = new Set(['main']); // Multi-select room toggles: 'main', 'lean-os', 'soc' (#38)
   let liveMode = 'main'; // derived: 'parallel' if >=2 rooms else single room name
   let liveFilter = 'ALL'; // one of STORY_FILTERS in live_stories.js, or RAW for every stored line
+  let visitFilter = 'ALL'; // one of VISIT_FILTERS in live_visits.js
   const expandedBodyKeys = new Set();
   let currentRenderedBuild = null;
   let selectedBuildRunId = '';
@@ -5420,8 +5423,7 @@ export function createLiveUi(ctx) {
   }
 
   function createLiveRoomChannel(room, opts) {
-    // Visitors have rows of their own kind. Every other room shows its list of entries, and its lines as they were sent
-    // only under RAW.
+    // Every room shows its list of entries, and what is stored only under RAW. Stored visits have rows of their own kind.
     const rawLines = !opts.isTelemetryHub;
     const lineStories = rawLines ? createLineStories(room) : null;
     const ch = {
@@ -5724,14 +5726,39 @@ export function createLiveUi(ctx) {
       }
     }
 
-    const storiesShown = () => rawLines && liveFilter !== 'RAW';
-    let storyRoot = null;
+    const filterOf = () => (opts.isTelemetryHub ? visitFilter : liveFilter);
+    const storiesShown = () => filterOf() !== 'RAW';
+    const storyRoot = document.createElement('div');
+    storyRoot.className = 'live-stories';
+    (ekgBarEl || opts.feedEl).before(storyRoot);
+    opts.feedEl.hidden = true;
     let stories = null;
-    if (rawLines) {
-      storyRoot = document.createElement('div');
-      storyRoot.className = 'live-stories';
-      opts.feedEl.before(storyRoot);
-      opts.feedEl.hidden = true;
+    let visitBar = null;
+    const visits = opts.isTelemetryHub ? createVisitSource({ isVisible: () => isRoomVisible() && isPageVisible(), onChange: () => stories.update() }) : null;
+    const pickVisits = (name) => {
+      visitFilter = name;
+      visitBar.show(name);
+      applyFilter();
+    };
+    if (visits) {
+      visitBar = createVisitBar({ onPick: pickVisits, onSearch: () => liveSearchToggleEl?.click() });
+      visitBar.search.replaceChildren(...[...(liveSearchToggleEl?.childNodes || [])].map((n) => n.cloneNode(true)));
+      visitBar.search.setAttribute('aria-label', 'Search the visits');
+      visitBar.show(visitFilter);
+      storyRoot.before(visitBar.bar);
+      stories = createStoryList(storyRoot, {
+        room,
+        source: visits,
+        isVisible: () => isRoomVisible(),
+        makeWhoNode: (model) => makeActorModelNode(model),
+        onGo: pickVisits,
+        onCount() {
+          ch.storyCount = visits.summary();
+          updateHistoryFooter();
+        },
+        onSearchRaw: () => pickVisits('RAW'),
+      });
+    } else {
       stories = createStoryList(storyRoot, {
         room,
         assetUrl: liveAssetUrl,
@@ -5761,10 +5788,11 @@ export function createLiveUi(ctx) {
       const on = storiesShown();
       storyRoot.hidden = !on;
       opts.feedEl.hidden = on;
+      if (on && ekgBarEl) ekgBarEl.hidden = true;
       if (on) {
         syncTopFab();
         ch.unseenLive = 0;
-        stories.show(liveFilter, ch.query);
+        stories.show(filterOf(), ch.query);
         if (isRoomVisible()) {
           stories.start();
           ensureDispatchesLoaded();
@@ -6620,7 +6648,7 @@ export function createLiveUi(ctx) {
     function setSearchQuery(q) {
       ch.query = q || '';
       if (storiesShown()) {
-        stories.show(liveFilter, ch.query);
+        stories.show(filterOf(), ch.query);
         return;
       }
       rebuildIndexAndOffsets('search', 0);
@@ -6769,6 +6797,7 @@ export function createLiveUi(ctx) {
             else if ((ch.store ? ch.store.count() : ch.fallbackEvents.length) === 0) {
               queueEvents([{ seq: 0, ts: nowMs, kind: 'status', text: opts.emptyMsg }], 'hello');
             }
+            if (storiesShown() && isRoomVisible()) visits.start();
             if (shouldMarkTelemetryHydratedAll(msg, ch, evs)) {
               ch.hydratedAll = true;
               updateHistoryFooter();
@@ -6781,6 +6810,7 @@ export function createLiveUi(ctx) {
               if (norm) {
                 if (msg.event.sid) telSessionSeen.set(msg.event.sid, Number(msg.event.ts || nowMs));
                 queueEvents([norm], 'batch');
+                visits.changed();
               }
             }
             updateColumnHeader({
@@ -6877,6 +6907,7 @@ export function createLiveUi(ctx) {
       updateColumnHeader,
       setSearchQuery,
       applyFilter,
+      pickVisits,
       addRuns: (build) => stories.addRuns(build),
       refilter: () => {
         ch.indexDirty = false;
@@ -8039,6 +8070,7 @@ export function createLiveUi(ctx) {
   }
   return {
     setLiveFilter,
+    setVisitFilter: telemetryLiveRoom.pickVisits,
     setLiveMode,
     syncLiveConnections,
     refreshAllRooms,
