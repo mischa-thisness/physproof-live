@@ -7,8 +7,10 @@
 // Nothing is dropped from the log: every line is still there under RAW.
 
 const { parseDispatchEvent } = await import(`./live_gap_sync.js${new URL(import.meta.url).search}`);
+const { node, spanText, stripSvg } = await import(`./live_rows.js${new URL(import.meta.url).search}`);
 const { isOurs, plainName, splitDescription, targetName } = await import(`./live_machines.js${new URL(import.meta.url).search}`);
 
+export { spanText };
 export const STORY_FILTERS = ['ALL', 'PHYSICS', 'AHA', 'DISPATCH', 'ACTIONS', 'BUILDS', 'AGENTS'];
 
 const FILTER_OF_TAG = {
@@ -19,13 +21,6 @@ const MIN = 60000;
 const DAY = 24 * 60 * MIN;
 const num = (n) => Number(n || 0).toLocaleString('en-US');
 const plural = (n, one, many = `${one}s`) => `${num(n)} ${n === 1 ? one : many}`;
-
-/** `3 h 26 min`, `3 min 40 s` */
-export function spanText(ms) {
-  const s = Math.max(0, Math.round((Number(ms) || 0) / 1000));
-  if (s >= 3600) return `${Math.floor(s / 3600)} h ${Math.floor((s % 3600) / 60)} min`;
-  return s >= 600 ? `${Math.floor(s / 60)} min` : s >= 60 ? `${Math.floor(s / 60)} min${s % 60 ? ` ${s % 60} s` : ''}` : `${s} s`;
-}
 
 export function matchesStory(story, filter, query = '') {
   const own = story.filter || FILTER_OF_TAG[story.tag];
@@ -452,31 +447,26 @@ function loadFiles(assetUrl) {
   }));
 }
 
-function node(tag, cls = '', text = '') {
-  const n = document.createElement(tag);
-  if (cls) n.className = cls;
-  if (text) n.textContent = text;
-  return n;
-}
-
 const PAGE = 60;
 const WAIT_MS = 10_000;
-const SVG = 'http://www.w3.org/2000/svg';
 
-/** The list of one room. */
+/**
+ * The list of one room. With `d.source` the entries come from there (see `createVisitSource` in live_visits.js), and the
+ * list only shows them.
+ */
 export function createStoryList(root, d) {
-  const { room, assetUrl, isVisible, lines, statusOf, notesOf, getSnapshot, loadRun, lookupModule, makeWhoNode, openModule, onCount, onSearchRaw, loadLines, hasLines } = d;
+  const { room, assetUrl, isVisible, lines, statusOf, notesOf, getSnapshot, loadRun, lookupModule, makeWhoNode, openModule, onCount, onSearchRaw, loadLines, hasLines, source, onGo } = d;
   const strip = node('div', 'ls-day-strip');
   const list = node('div', 'ls-list');
   list.tabIndex = 0;
   list.setAttribute('role', 'feed');
   list.setAttribute('aria-label', 'Events, newest first');
   strip.hidden = true;
-  root.append(strip, list);
+  root.append(...(source ? [source.head] : []), strip, list);
 
   const runs = new Map();
   const open = new Set();
-  const failed = new Set(); // what could not be loaded, because a missing part must not look like an empty one
+  const failed = source?.failed || new Set(); // what could not be loaded, because a missing part must not look like an empty one
   let doc = null;
   let pictures = {};
   let filter = 'ALL';
@@ -495,7 +485,7 @@ export function createStoryList(root, d) {
   let drawnAt = 0;
 
   /** Whether an empty list only means that an answer is still missing. A room that can't be reached stops waiting. */
-  const isWaiting = () => asking || (filter === 'AGENTS' && agentsAsking) || ((!newsKnown || !hasLines()) && performance.now() < waitUntil);
+  const isWaiting = () => source ? source.isWaiting() : asking || (filter === 'AGENTS' && agentsAsking) || ((!newsKnown || !hasLines()) && performance.now() < waitUntil);
   const mark = (what, isMissing) => (isMissing ? failed.add(what) : failed.delete(what));
 
   async function loadRuns() {
@@ -534,6 +524,7 @@ export function createStoryList(root, d) {
   }
 
   function collect(nowMs) {
+    if (source) return source.stories(nowMs);
     const mine = doc.stories.filter((s) => (s.room || 'main') === room);
     const all = [...runs.values()];
     const out = [
@@ -557,22 +548,12 @@ export function createStoryList(root, d) {
   }
 
   function drawStrip(nowMs) {
+    if (source) return void source.drawTop(strip, nowMs);
     const bins = binsOfDay(runs.values(), nowMs);
     const sum = Math.round(bins.reduce((a, b) => a + b, 0));
     strip.hidden = !sum; // nothing was compiled, or it is not known
     if (strip.hidden) return;
-    const top = Math.max(1, ...bins);
-    const svg = document.createElementNS(SVG, 'svg');
-    svg.setAttribute('viewBox', '0 0 960 18');
-    svg.setAttribute('preserveAspectRatio', 'none');
-    svg.setAttribute('role', 'img');
-    svg.setAttribute('aria-label', `${num(sum)} files compiled in the last 24 hours, by quarter of an hour`);
-    bins.forEach((n, i) => {
-      const h = n ? Math.max(2, Math.sqrt(n / top) * 18) : 1;
-      const bar = document.createElementNS(SVG, 'rect');
-      for (const [k, v] of Object.entries({ x: i * 10, y: 18 - h, width: 8, height: h, class: n ? 'is-on' : '' })) bar.setAttribute(k, v);
-      svg.append(bar);
-    });
+    const svg = stripSvg([[bins, 'is-on']], `${num(sum)} files compiled in the last 24 hours, by quarter of an hour`);
     strip.title = 'Files compiled over the last 24 hours. The files of a build are spread evenly over its time.';
     strip.replaceChildren(node('span', '', '24 h'), svg, node('span', '', plural(sum, 'file')));
   }
@@ -586,6 +567,13 @@ export function createStoryList(root, d) {
     time.title = t.toLocaleString('en-US', { dateStyle: 'full', timeStyle: 'short' });
     const text = node('div', 'ls-text');
     text.append(node('span', 'ls-tag', s.tag), ' ', node('b', '', s.title), s.body ? ` ${s.body}` : '');
+    if (s.go) {
+      const btn = node('button', 'ls-more', 'Show');
+      btn.type = 'button';
+      btn.setAttribute('aria-label', `Show: ${s.title}`);
+      btn.addEventListener('click', () => onGo(s.go));
+      text.append(' ', btn);
+    }
     const extra = [...(s.more || [])];
     if (extra.length || s.entry || s.module) {
       const isOpen = open.has(s.id);
@@ -642,10 +630,12 @@ export function createStoryList(root, d) {
     const nowMs = Date.now();
     drawStrip(nowMs);
     const all = collect(nowMs);
-    shown = all.filter((s) => matchesStory(s, filter, query));
+    shown = all.filter((s) => (source?.matches || matchesStory)(s, filter, query));
     onCount(shown.length, all.length || (failed.size ? null : 0));
     if (filter === 'AGENTS' && !agentsBefore) loadAgents();
     drawnAt = performance.now();
+    // A list without a scroll bar can't ask for older events by scrolling, so ask here.
+    if (source && !failed.size && shown.length < 25) source.more();
     // Leave the page alone while nothing changed, so that a click or a selection is never lost.
     const now = JSON.stringify([filter, query, [...failed], !shown.length && isWaiting(), dayText(nowMs, nowMs), shown.length > limit, shown.slice(0, limit)]);
     if (now === drawn) return;
@@ -679,9 +669,9 @@ export function createStoryList(root, d) {
     if (focusId) list.querySelector(`[data-id="${CSS.escape(focusId)}"] .ls-more`)?.focus({ preventScroll: true });
   }
 
-  /** Draw soon, but at most every two seconds: lines arrive many times a second. */
+  /** Draw soon, but at most every two seconds: lines arrive many times a second. Visits come in whole pages. */
   function update() {
-    if (!timer && doc && !root.hidden && isVisible()) timer = setTimeout(draw, Math.max(100, drawnAt + 2000 - performance.now()));
+    if (!timer && doc && !root.hidden && isVisible()) timer = setTimeout(draw, Math.max(100, drawnAt + (source ? 300 : 2000) - performance.now()));
   }
 
   list.addEventListener('scroll', () => {
@@ -689,7 +679,8 @@ export function createStoryList(root, d) {
     if (limit < shown.length) {
       limit += PAGE;
       draw();
-    } else if (filter === 'AGENTS') loadAgents();
+    } else if (source) source.more();
+    else if (filter === 'AGENTS') loadAgents();
     else {
       loadRuns();
       loadLines();
@@ -698,6 +689,11 @@ export function createStoryList(root, d) {
 
   return {
     async start() {
+      if (source) {
+        doc ||= { stories: [] };
+        source.start();
+        return draw();
+      }
       if (!waitUntil) {
         waitUntil = performance.now() + WAIT_MS;
         setTimeout(update, WAIT_MS + 50);
@@ -739,8 +735,9 @@ export function createStoryList(root, d) {
       draw();
     },
     toTop: () => list.scrollTo({ top: 0 }),
-    toEnd: () => {
+    toEnd: async () => {
       limit = Infinity;
+      await source?.all();
       draw();
       list.scrollTop = list.scrollHeight;
     },

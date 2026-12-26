@@ -5,7 +5,7 @@
  * - GET / (browser)           -> HTML shell with live R2 metadata + latest Colab build + inlined Rust Wasm (1 RTT!)
  *                                + 103 Early Hints Link preload for `/physproof.bin` + full Accept-CH Client Hints
  * - GET /?log=...             -> Pure single-URL forever append-only log & archive API (JSON cursor pages or full NDJSON streams):
- *                                `log=live&room=main|lean-os`, `log=telemetry`, `log=sessions`, `log=builds`, `log=archive`
+ *                                `log=live&room=main|lean-os`, `log=telemetry`, `log=sessions`, `log=visits`, `log=builds`, `log=archive`
  * - GET / (Upgrade: websocket)-> Multiplexed root WebSocket (`wss://physproof.thisness.us/?ch=live&room=main|lean-os` or `?ch=telemetry`)
  * - POST / (X-GitHub-Event)   -> Constant-time HMAC-SHA256 verified GitHub push sync -> repository_dispatch
  * - POST / (X-PhysProof-Op)   -> Constant-time Bearer-authenticated ingest (`ingest`), day-1 backfill (`telemetry-backfill`),
@@ -88,8 +88,8 @@ import {
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.19.69';
-const ROOT_CACHE_PATH = '/__edge_root_v203';
+const ASSET_REV = '0.19.70';
+const ROOT_CACHE_PATH = '/__edge_root_v204';
 const ROOT_MD_CACHE_PATH = '/__edge_root_md_v61';
 const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v61';
 
@@ -1413,6 +1413,12 @@ async function handleLogQuery(
       include_payload: includePayload,
       query: url.searchParams.get('q')?.trim() || undefined,
     });
+    return readonlyJsonResponse(page, 200, { 'Cache-Control': 'no-store' });
+  }
+
+  if (logType === 'visits') {
+    const stub = env.TELEMETRY_HUB.getByName('global');
+    const page = await stub.getVisitsPage({ before_seq: beforeSeq, after_seq: afterSeq, limit });
     return readonlyJsonResponse(page, 200, { 'Cache-Control': 'no-store' });
   }
 

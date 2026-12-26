@@ -13,7 +13,7 @@ const md5 = (content) => createHash('md5').update(Buffer.from(content)).digest('
 // Wrangler resolves these imports when it bundles the Worker: Cloudflare's own module, paths without `.ts`, and Wasm files.
 registerHooks({
   resolve(spec, context, next) {
-    if (spec === 'cloudflare:workers') return { shortCircuit: true, url: 'data:text/javascript,export class DurableObject {}' };
+    if (spec === 'cloudflare:workers') return { shortCircuit: true, url: 'data:text/javascript,export class DurableObject { constructor(ctx, env) { this.ctx = ctx; this.env = env; } }' };
     return next(/^\.{1,2}\/[^.]+$/.test(spec) ? `${spec}.ts` : spec, context);
   },
   load(url, context, next) {
