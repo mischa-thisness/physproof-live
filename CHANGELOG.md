@@ -5,6 +5,11 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- **What the Site Says About Visitor Records (`crates/physproof-tips/src/catalog.rs`, `public/tips.wasm`, `public/trust_explainers.js`, `public/llms.txt`, `README.md`, comments in `src/`):** tooltips on `#telemetry` said the location was "strictly city/region level", the sessions were anonymized and there were no personal identifiers. The site stores the postal code, network provider and full browser string of each visit as well, and `/?log=sessions` returns them to anyone. The texts now say so. What is stored and returned has not changed.
+
 ## [0.19.66] - 2026-12-26
 
 ### Added

@@ -56,7 +56,7 @@ export interface EdgeContext {
   chMobile: string;
   chDpr: string;
   chViewportWidth: string;
-  // Agent & protocol discovery signals (zero-PII)
+  // Agent & protocol discovery signals
   rawUa?: string;
   accept?: string;
   signatureAgent?: string;
@@ -155,7 +155,7 @@ export interface ClientTelemetryPayload {
   heapMB?: number;
   fontsLoaded?: string[];
   resizeCount?: number;
-  // Agent / Automation / WebMCP signals (zero-PII)
+  // Agent / Automation / WebMCP signals
   webdriver?: boolean;
   webmcp?: boolean;
   automationHints?: string[];
