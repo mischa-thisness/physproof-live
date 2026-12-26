@@ -5,6 +5,16 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.69] - 2026-12-26
+
+### Changed
+- **Faster Checks of the Lean Files (`scripts/check_lean_hygiene.py`):** the hygiene check takes about 40 seconds instead of 149 and gives the same findings.
+- **Faster Data Extraction (`scripts/extract_physproof.py`, `scripts/metadata_v2.py`):** about 62 seconds instead of 76, with the same output.
+- **One Verification for Each PhysProof Push (`.github/workflows/ci.yml`):** the site was verified twice, once without any change in this repository. Now only `sync-corpus` does it, on the new data. The hygiene check also runs once there instead of twice.
+
+### Fixed
+- **Tooltip (`public/trust_explainers.js`):** physproof-forge no longer tests its guards on Windows.
+
 ## [0.19.68] - 2026-12-26
 
 ### Added
