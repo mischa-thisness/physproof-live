@@ -88,8 +88,8 @@ import {
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.19.66';
-const ROOT_CACHE_PATH = '/__edge_root_v200';
+const ASSET_REV = '0.19.68';
+const ROOT_CACHE_PATH = '/__edge_root_v202';
 const ROOT_MD_CACHE_PATH = '/__edge_root_md_v61';
 const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v61';
 
@@ -3301,6 +3301,7 @@ async function handleSyncUpload(
     const text = await request.text();
     type ChronicleLink = { kind?: string; label?: string; target?: string; repo?: string };
     type ChronicleMilestone = {
+      feed?: { tag: string; title: string; text: string };
       id?: string;
       short_label?: string;
       title?: string;
@@ -3377,6 +3378,9 @@ async function handleSyncUpload(
       }
       if (!dpFields.some((f) => f.startsWith('soc=')) && Array.isArray(topMs.rtl_blocks) && topMs.rtl_blocks[0]) {
         dpFields.push(`soc=${cleanPipe(topMs.rtl_blocks[0])}`);
+      }
+      if (topMs.feed) {
+        dpFields.push(`tag=${cleanPipe(topMs.feed.tag)}`, `plain=${cleanPipe(topMs.feed.title)}`, `say=${cleanPipe(topMs.feed.text)}`);
       }
       if (topMs.summary) dpFields.push(`summary=${cleanPipe(topMs.summary)}`);
       const dpText = `[DISPATCH|milestone] ${dpFields.filter(Boolean).join(' | ')}`;

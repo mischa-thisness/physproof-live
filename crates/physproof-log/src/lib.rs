@@ -505,10 +505,10 @@ unsafe fn is_dispatch_prefix(tp: *const u8, tl: usize) -> bool {
 
 /// Length of `<raw_text>` before the `\x1f` separator (or all `tlen` bytes if there is none).
 #[inline(never)]
-unsafe fn raw_body_len(hay: *const u8, tlen: usize) -> usize {
+unsafe fn len_before(stop: u8, hay: *const u8, tlen: usize) -> usize {
     let mut blen = 0usize;
     unsafe {
-        while blen < tlen && *hay.add(blen) != 0x1f {
+        while blen < tlen && *hay.add(blen) != stop {
             blen += 1;
         }
     }
@@ -521,7 +521,7 @@ unsafe fn raw_body_len(hay: *const u8, tlen: usize) -> usize {
 unsafe fn classify_raw(kind: u8, hay: *const u8, tlen: usize) -> (u8, u8) {
     if kind == 0 {
         unsafe {
-            let blen = raw_body_len(hay, tlen);
+            let blen = len_before(0x1f, hay, tlen);
             let mut lead = 0usize;
             while lead < blen {
                 let c = *hay.add(lead);
@@ -549,7 +549,7 @@ unsafe fn classify_raw(kind: u8, hay: *const u8, tlen: usize) -> (u8, u8) {
     }
     unsafe {
         // Slice raw message body up to 0x1F unit separator (if present)
-        let blen = raw_body_len(hay, tlen);
+        let blen = len_before(0x1f, hay, tlen);
         let mut lead = 0usize;
         while lead < blen && (*hay.add(lead) == b' ' || *hay.add(lead) == b'\t') {
             lead += 1;
@@ -594,6 +594,12 @@ unsafe fn classify_raw(kind: u8, hay: *const u8, tlen: usize) -> (u8, u8) {
         {
             meta |= META_HEADER;
         }
+        // A whole message can come as one record. Its first line says what it is, and the rest are its goal and its notes.
+        let tl = if (meta & META_HEADER) != 0 {
+            len_before(b'\n', tp, tl)
+        } else {
+            tl
+        };
         // 1. Errors (highest priority — Signal)
         if bytes_starts_with(tp, tl, b"error:")
             || bytes_starts_with(tp, tl, b"\xe2\x9c\x96")

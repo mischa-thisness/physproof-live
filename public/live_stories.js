@@ -61,6 +61,8 @@ export function storiesFromDispatches(events, { through = 0, entries = new Set()
     if (!(ev.seq > through)) continue;
     const dp = parseDispatchEvent(ev.text, ev.module);
     if (!dp || entries.has(dp.journal)) continue;
+    // Posts that the build scripts write by themselves say what the entries for builds and files say better.
+    if (!dp.title && /^(build_wave|checkpoint|focus_checkpoint|breakthrough)$/.test(dp.trigger)) continue;
     const field = (name) => (new RegExp(`\\|\\s*${name}=([^|]+)`).exec(ev.text)?.[1] || '').trim();
     const plain = field('plain');
     const tag = Object.hasOwn(FILTER_OF_TAG, field('tag')) ? field('tag') : 'DISPATCH';

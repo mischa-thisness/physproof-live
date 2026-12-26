@@ -51,6 +51,9 @@ DATE_UTC_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
 SYNTHETIC_DOI_RE = re.compile(r"^10\.0000/", re.IGNORECASE)
 
 
+FEED_TAGS = ("BREAKTHROUGH", "AHA", "MEASURED", "PHYSICS", "DISPATCH")
+
+
 def _normalize_doi(raw: str) -> str:
     d = str(raw or "").strip()
     d = re.sub(r"^https?://(?:dx\.)?doi\.org/", "", d, flags=re.IGNORECASE)
@@ -259,7 +262,7 @@ def validate_chronicle_source(doc: Any, label: str = "chronicle/milestones.json"
             "worker_rev", "audit_verdict", "metrics", "deltas", "touched_modules",
             "pp_tags", "rtl_blocks", "eb_migrations", "adversarial_audit_catches",
         }
-        opt_m = {"links"}
+        opt_m = {"links", "feed"}
         valid_link_kinds = {"article", "verify", "lab", "soc", "os"}
         valid_link_repos = {"physproof", "system", "live", "forge", "metal"}
         for i, m in enumerate(milestones):
@@ -294,6 +297,16 @@ def validate_chronicle_source(doc: Any, label: str = "chronicle/milestones.json"
                 errs.append(f"{ctx}.audit_verdict: invalid keys")
             elif av.get("status") != "PASS" or av.get("escape_hatches") != 0:
                 errs.append(f"{ctx}.audit_verdict: must have status='PASS' and escape_hatches=0")
+
+            # The entry in the live feed, in plain words: a title and one or two sentences.
+            feed = m.get("feed")
+            if feed is not None:
+                if not isinstance(feed, dict) or set(feed.keys()) != {"tag", "title", "text"}:
+                    errs.append(f"{ctx}.feed: must have tag, title and text")
+                elif feed["tag"] not in FEED_TAGS:
+                    errs.append(f"{ctx}.feed.tag: must be one of {', '.join(FEED_TAGS)}")
+                elif not (0 < len(str(feed["title"])) <= 110 and 0 < len(str(feed["text"])) <= 260):
+                    errs.append(f"{ctx}.feed: the title may have 110 characters and the text 260")
 
             check_metrics(m["metrics"], f"{ctx}.metrics", allow_neg=False)
             check_metrics(m["deltas"], f"{ctx}.deltas", allow_neg=True)

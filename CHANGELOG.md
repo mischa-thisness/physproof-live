@@ -5,6 +5,21 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.68] - 2026-12-26
+
+### Added
+- **Plain Words for News:** a milestone in the project log can carry `feed` with a tag, a title and one or two sentences (`scripts/chronicle_build.py`), and the automatic announcement uses them. `scripts/emit_session_dispatch.py` takes the same as `--tag`, `--plain` and `--say`.
+
+### Changed
+- **Whole Messages (`scripts/physproof_streamd.py`, `scripts/colab_profiled_build.py`):** a message from Lean is stored as one event with its goal and its notes, instead of one event for each line. In six real builds this gives about half as many events, with the same text. The page reads both forms, and a build that is running keeps its sender.
+- **Kind of a Message (`crates/physproof-log`, `public/log.wasm`):** the first line of a message decides whether it is an error, a warning or a compiled file, so the counts of errors, warnings and compiled files stay the same.
+
+### Fixed
+- **File Names (`src/lean_line.ts`):** a line that names its file is stored under that file, not under the file that was active before.
+
+### Security
+- **Keys and Passwords (`src/scrub.ts`, `scripts/physproof_streamd.py`):** private keys that are printed over several lines are removed, and so are keys of AWS, Slack, Google and more services, passwords in web addresses, values with names such as `db_password`, and Windows home folders inside JSON. The server now cleans everything that reaches the feed, so an older sender is covered too. `scripts/emit_session_dispatch.py` cleans its text as well. A search through all stored events and build records found none of these.
+
 ## [0.19.66] - 2026-12-26
 
 ### Added

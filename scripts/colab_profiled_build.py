@@ -669,6 +669,8 @@ print("LAUNCHED", proc.pid)
 
     offset = 0
     leftover = ""
+    joiner = streamd.LeanMessageJoiner()
+    raw_keys = streamd.KeyLines()
     final_rc = 1
     consecutive_err = 0
     t_deadline = time.monotonic() + 20 * 60
@@ -732,6 +734,13 @@ print("POLL_JSON:" + json.dumps({{"off": new_off, "chunk": chunk, "done": done, 
             build_status: str | None = None
             active_mod = ""
 
+            lean_lines = 0
+
+            def add_lean(messages: list[str], target: str = "") -> None:
+                for text in messages:
+                    events.append({"kind": "lean", "module": streamd.module_of_line(text) or target, "text": text})
+                    print(f"[lean] {text}", flush=True)
+
             for raw_ln in lines:
                 ln = raw_ln.rstrip("\r\n")
                 if ln.startswith("TELEM_JSON:"):
@@ -740,6 +749,8 @@ print("POLL_JSON:" + json.dumps({{"off": new_off, "chunk": chunk, "done": done, 
                     except json.JSONDecodeError:
                         continue
                     typ = obj.get("type")
+                    if typ in ("summary", "module", "done"):
+                        add_lean(joiner.flush(), active_mod)
                     if typ == "host":
                         host_update = obj.get("host")
                         if isinstance(host_update, dict) and getattr(transport, "compute_pool", ""):
@@ -768,8 +779,8 @@ print("POLL_JSON:" + json.dumps({{"off": new_off, "chunk": chunk, "done": done, 
                         if mod:
                             active_mod = mod
                         if txt:
-                            events.append({"kind": "lean", "module": mod, "text": txt})
-                            print(f"[lean] {txt}", flush=True)
+                            lean_lines += 1
+                            add_lean(joiner.add(txt), mod)
                     elif typ == "summary":
                         summary_update = obj.get("summary")
                     elif typ == "module":
@@ -815,8 +826,14 @@ print("POLL_JSON:" + json.dumps({{"off": new_off, "chunk": chunk, "done": done, 
                         )
                         print(f"[done] {events[-1]['text']}", flush=True)
                 elif ln.strip():
-                    events.append({"kind": "lean", "text": ln})
                     print(f"[raw] {ln}", flush=True)
+                    without_key = raw_keys.clean(ln)
+                    if without_key:
+                        events.append({"kind": "lean", "text": without_key})
+
+            # A message can be cut in two by the end of a chunk. Without a new line in the next one, it was complete.
+            if not lean_lines:
+                add_lean(joiner.flush(), active_mod)
 
             if events or samples or modules or host_update or summary_update or build_status:
                 build_part: dict[str, Any] = {"run_id": args.run_id, "target": target_label}

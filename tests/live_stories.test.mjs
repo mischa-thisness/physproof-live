@@ -20,9 +20,9 @@ test('every milestone has a plain entry, at its own time and with a known tag', 
   const byEntry = new Map(stories.filter((s) => s.entry && !s.room).map((s) => [s.entry, s]));
   const milestones = json('chronicle', 'milestones.json');
   for (const m of Array.isArray(milestones) ? milestones : milestones.milestones) {
-    // A newer milestone shows the text it was sent with until somebody writes a plain one.
-    if (Date.parse(m.date_utc) > Date.parse('2026-12-26T06:00:00Z')) continue;
-    assert.ok(byEntry.has(m.id), `no plain entry for ${m.id}`);
+    // A new milestone brings its own words. They are sent with the news, so the file of older entries need not have them.
+    if (m.feed && !byEntry.has(m.id)) continue;
+    assert.ok(byEntry.has(m.id), `${m.id} needs "feed": {tag, title, text}: a plain title and one or two sentences for the live feed`);
     assert.equal(byEntry.get(m.id).ts, Date.parse(m.date_utc), m.id);
   }
   assert.ok(through.main > 0);
@@ -61,6 +61,7 @@ test('new dispatches: plain fields win, old ones and repeats are left out', () =
     ev(11, '[DISPATCH|milestone] title=WAVE 7 CLOSED | summary=Long and full of jargon. | tag=PHYSICS | plain=Light bends twice as much. | say=As Einstein said.'),
     ev(12, '[DISPATCH|milestone] title=No end mark | summary=It says something.'),
     ev(13, '[DISPATCH|milestone] title=No end mark | summary=It says something.'),
+    ev(15, '[DISPATCH|build_wave] PhysProof.All | delta=+5 built, 3m | summary=All reached checkpoint (+5 built, 3m) using simp.'),
     ev(14, '[DISPATCH|milestone] title=In the file | summary=Known. | journal=known-one'),
   ], { through: 10, entries: new Set(['known-one']) });
   assert.deepEqual(list.map((s) => [s.tag, s.title, s.body]), [
@@ -112,6 +113,20 @@ test('lines: broken axiom lists are joined, tries are counted, and agents have s
   assert.equal(got.WORK.title, 'The bound was too weak. A better one follows.');
   assert.equal(got.WORK.body, '1 file read, 1 command.');
   assert.equal(Object.keys(got).length, 3, 'a file that never failed is no news');
+});
+
+test('lines: a message sent as one event says the same as its single lines', () => {
+  const said = (...events) => {
+    const lines = createLineStories('main');
+    events.forEach((text, i) => lines.note({ seq: i + 1, ts: NOW, kind: 'lean', text, run_id: 'r1' }));
+    return lines.stories(() => ({ desc: '' })).map(({ tag, title, body, more }) => ({ tag, title, body, more }));
+  };
+  const list = ["'PhysProof.A.b' depends on axioms: [propext,", ' Classical.choice,', ' Quot.sound]'];
+  const error = ['error: PhysProof/A.lean:3:1: unsolved goals', 'x : ℝ', '⊢ x = x'];
+  assert.deepEqual(said(list.join('\n')), said(...list));
+  const [whole] = said(error.join('\n'));
+  assert.deepEqual([whole.tag, whole.title], ['FAILED', said(...error)[0].title]);
+  assert.match(whole.more[0][1], /^unsolved goals x : ℝ ⊢ x = x$/, 'and shows the goal too');
 });
 
 test('a large build shows one picture from a file it has checked', () => {

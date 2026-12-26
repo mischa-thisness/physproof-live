@@ -16,8 +16,13 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import physproof_streamd as streamd  # noqa: E402
 
 ALLOWED_ROOMS = ("main", "lean-os", "soc", "lab", "control", "engine")
+FEED_TAGS = ("BREAKTHROUGH", "AHA", "MEASURED", "PHYSICS", "DISPATCH", "ACTION")
 ALLOWED_TRIGGERS = ("milestone", "session_summary", "breakthrough", "build_wave", "checkpoint")
 
 
@@ -77,6 +82,11 @@ def build_dispatch_text(args: argparse.Namespace) -> str:
         fields.append(f"breakthrough={_clean_pipe(args.breakthrough)}")
     if args.physics:
         fields.append(f"physics={_clean_pipe(args.physics)}")
+    if args.plain:
+        fields.append(f"tag={args.tag}")
+        fields.append(f"plain={_clean_pipe(args.plain)}")
+    if args.say:
+        fields.append(f"say={_clean_pipe(args.say)}")
     fields.append(f"summary={_clean_pipe(args.summary)}")
     return f"[DISPATCH|{args.trigger}] " + " | ".join(fields)
 
@@ -88,6 +98,9 @@ def main() -> None:
     ap.add_argument("--trigger", choices=ALLOWED_TRIGGERS, default="milestone", help="Dispatch badge trigger")
     ap.add_argument("--title", required=True, help="Concise session headline")
     ap.add_argument("--summary", required=True, help="1-2 sentence significance summary")
+    ap.add_argument("--plain", default="", help="Title of the entry in plain words: a whole sentence that somebody without physics or Lean understands")
+    ap.add_argument("--say", default="", help="One or two plain sentences below the title: what it means, and what it is not")
+    ap.add_argument("--tag", choices=FEED_TAGS, default="DISPATCH", help="Kind of entry. It decides under which button of the feed it appears")
     ap.add_argument("--module", default="PhysProof.Validation.RootGates", help="Primary Lean/system module")
     ap.add_argument("--delta", default="", help="Compact metric/tag badge (e.g., 'PP-0210..0211 · +1 Wasm Proof (86)')")
     ap.add_argument("--journal", default="", help="Milestone id in #journal (e.g., 'dr-97b8-cell-probe-thermo' or 'latest')")
@@ -111,6 +124,9 @@ def main() -> None:
             "At least one destination link (--journal, --doc, --verify, --lab, --soc, --os, --engine, or --metal) is required."
         )
 
+    if not (args.plain and args.say):
+        print("Without --plain and --say the entry shows --title and --summary as they are.", file=sys.stderr)
+
     text = build_dispatch_text(args)
     now_ms = int(time.time() * 1000)
     sid = args.session_id or f"milestone-{args.journal or now_ms}"
@@ -129,6 +145,9 @@ def main() -> None:
             }
         ],
     }
+
+    # Titles and sentences are typed or generated, so they are cleaned like all other text.
+    payload = streamd.scrub_obj(payload, streamd.load_extra_redactions(None))
 
     if args.dry_run:
         print(json.dumps(payload, indent=2, ensure_ascii=False))
