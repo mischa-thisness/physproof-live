@@ -1,6 +1,6 @@
 {
   "schema": "ppl-counts-v1",
-  "version": "0.19.63",
+  "version": "0.19.65",
   "toolchain": "leanprover/lean4:v4.37.0",
   "lean_version": "4.37.0",
   "lean_minor": "4.37",

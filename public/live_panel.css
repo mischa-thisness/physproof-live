@@ -1,0 +1,54 @@
+/* The top of the LIVE panel: title, tabs and the machines at work (lazy, loaded after live_intel.css) */
+@layer responsive{
+@keyframes live-throb{0%,100%{opacity:1}50%{opacity:.35}}
+#live-pane .live-hdr,#live-pane.is-parallel .live-hdr{flex-wrap:nowrap;gap:8px;padding:5px 6px 5px 9px}
+#live-pane .live-title{flex:none;font-size:13px;font-weight:700;letter-spacing:.08em}
+#live-pane .live-hdr-ctrls{flex-wrap:nowrap;gap:6px;min-width:0}
+#live-pane .live-pane-toggles{flex:1 1 auto;flex-wrap:nowrap;gap:5px;min-width:0}
+#live-pane .live-pane-toggle{gap:5px;height:22px;min-height:22px;padding:0 7px;letter-spacing:.04em;color:var(--ink-2)}
+#live-pane .live-pane-toggle.is-streaming:not(.active){color:var(--ink-1);border-color:color-mix(in srgb,var(--pane-acc) 66%,transparent);background:color-mix(in srgb,var(--pane-acc) 8%,#000);box-shadow:0 0 9px color-mix(in srgb,var(--pane-acc) 40%,transparent)}
+#live-pane .live-pane-toggle.active{box-shadow:none}
+#live-pane .lpt-led{width:5px;height:10px;border-radius:1px}
+#live-pane .is-streaming .lpt-led{border-color:var(--pane-acc);background:var(--pane-acc);box-shadow:0 0 8px var(--pane-acc);animation:live-throb 2s ease-in-out infinite}
+.live-pane-toggle:not(.is-streaming) .lpt-led{box-shadow:none}
+/* One open room needs no header of its own: its tab says which it is and whether it is live */
+#live-pane:not(.is-parallel) .live-streams .live-col-hdr{display:none}
+.live-ftr-now{display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0;white-space:nowrap}
+#live-pane .live-col-ftr .live-viewers{border:0;background:none;padding:0;font-weight:400;color:var(--ink-2)}
+
+.live-machines{flex:none;border-bottom:1px solid var(--rule-hi);background:#03080b;font-size:11.5px;font-variant-numeric:tabular-nums}
+.live-machines[hidden]{display:none}
+.lm-row{padding:4px 9px 5px}
+.lm-row + .lm-row,.lm-fleet + .lm-row{border-top:1px solid var(--rule)}
+.live-machines b{color:var(--ink-0);font-weight:600}
+.live-machines b.is-bad{color:#fb7185}
+.lm-head{display:flex;align-items:center;gap:6px;width:100%;height:18px;padding:0;border:0;background:none;color:var(--ink-0);font:inherit;text-align:left;cursor:pointer}
+.lm-logo{flex:none;width:17px;height:10px}
+.lm-name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.lm-state{flex:none;color:var(--ink-2)}
+.is-bad .lm-state{color:#fb7185}
+.lm-clock{flex:none;color:#a5f3fc}
+.lm-head .ev-mdl-logo{flex:none}
+.lm-tape{display:flex;gap:1.5px;height:8px;margin-top:3px;overflow:hidden}
+.lm-tape i{flex:1 1 0;min-width:0;background:#1a2536}
+.lm-tape .is-ours{background:#34d399}.lm-tape .is-lib{background:#2f6f8f}.lm-tape .is-gap{background:#fbbf24}
+.lm-nums{margin-top:4px;font-size:11px;line-height:16px;color:var(--ink-3)}
+.lm-file,.lm-more p{margin:0;font-family:var(--font-prose);font-size:12.5px;line-height:17px;color:var(--ink-2)}
+.lm-file{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lm-file.is-two{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.lm-tail{display:flex;align-items:flex-end;gap:6px}
+.lm-tail .lm-file{flex:1 1 auto}
+.lm-mod,.lm-link{display:inline;margin:0;padding:0;border:0;background:none;font:inherit;cursor:pointer}
+.lm-mod.is-ours{color:#6ee7b7;font-weight:600}.lm-mod.is-lib{color:#7dd3fc}
+.lm-mod:hover,.lm-link:hover{text-decoration:underline}
+.lm-link{flex:none;font-size:12.5px;line-height:17px;font-family:var(--font-prose);color:#7dd3fc}
+.lm-more{display:flex;flex-direction:column;gap:4px;max-height:34vh;overflow-y:auto;padding:4px 0 2px}
+.lm-more .is-ours{color:#34d399}.lm-more .is-lib{color:#5ba7cc}.lm-more .is-gap{color:#fbbf24}
+.lm-fleet{display:flex;justify-content:space-between;gap:2px 8px;flex-wrap:wrap;padding:4px 9px 3px;font-size:10.5px;color:var(--ink-3)}
+
+@container live (max-width:480px){#live-pane .live-hdr{gap:5px;padding:5px 4px 5px 7px}#live-pane .live-hdr-ctrls{gap:3px}#live-pane .live-title{font-size:12px;letter-spacing:.03em}#live-pane #live-mode-group{gap:3px}#live-pane #live-mode-group .fbtn{font-size:9.5px}}
+/* Room for two lines, so that the list below stays put when a short description follows a long one */
+@container live (max-width:620px){.lm-file.is-two{height:34px}}
+@container live (max-width:345px){#live-pane .live-title{display:none}}
+@media (prefers-reduced-motion:reduce){#live-pane .is-streaming .lpt-led{animation:none}}
+}
