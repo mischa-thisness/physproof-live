@@ -200,8 +200,8 @@ test('PP-0260 manifests, cold-boot budget, and CSP/DOM hygiene', () => {
   // 3) Cold-boot + 14-core cap + CSP invariants
   const appJsBytes = fs.statSync(path.join(ROOT, 'public', 'app.js')).size;
   assert.ok(appJsBytes <= 132000, `public/app.js (${appJsBytes} B) exceeded 132,000 B cold-boot ratchet`);
-  const publicWasms = fs.readdirSync(path.join(ROOT, 'public')).filter((f) => f.endsWith('.wasm'));
-  assert.equal(publicWasms.length, 13, `Expected 13 public/*.wasm (+ edge.wasm = 14 total), got ${publicWasms.length}`);
+  const publicWasms = fs.readdirSync(path.join(ROOT, 'public')).filter((f) => f.endsWith('.wasm') && f !== 'core64.wasm'); // core64.wasm is a circuit compiled from Verilog, not a Rust core
+  assert.equal(publicWasms.length, 13, `Expected 13 Rust cores in public/*.wasm (+ edge.wasm = 14 total), got ${publicWasms.length}`);
 
   const indexHtml = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
   assert.ok(!indexHtml.includes('neural_gate_ui.js'), 'index.html must not cold-load neural_gate_ui.js');

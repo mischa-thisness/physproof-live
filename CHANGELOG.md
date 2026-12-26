@@ -10,6 +10,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - **Faster Lean Hygiene Check (`scripts/check_lean_hygiene.py`, `scripts/extract_physproof.py`):** the lexer jumps over plain text instead of reading each character in Python, each file is read once instead of twice, and a rule about a forbidden word is skipped where the word doesn't occur. With `--vendor-audit` it needs 40 instead of 149 seconds. The report is the same, also for a copy of PhysProof with 1,200 damaged files.
 
+## [0.19.65] - 2026-12-26
+
+### Added
+- **A Processor With a Proof (`#lab/core`: `public/lab_core.js`, `public/lab_core.css`, `public/core64.js`, `public/core64_programs.js`, `public/rv64_asm.js`, `public/core64.wasm`, `public/core64.json`):** a visitor types a RISC-V program, and the RV64I circuit of `physproof-system` runs it. A drawing shows what happens in each clock cycle, and all wires can be read. `core64_correct` proves in Lean that the circuit does what the RISC-V model does for every program. `core64.wasm` is compiled from the printed Verilog with `silicon/scripts/core_wasm.py`; those tools are not verified, and `core64.json` records on how many programs the result was compared with the Lean model. The page runs `riscv.wasm` next to the circuit and compares both after every instruction. "Flip a bit" changes a register of the circuit only, to show that the comparison notices it. Nothing of this loads before the tab is opened.
+
+### Fixed
+- **RISC-V Emulator (`crates/physproof-riscv/src/lib.rs`, `public/riscv.wasm`):** it ran some words that are not RISC-V instructions, which the Lean model refuses: `jalr` and `fence` with a wrong `funct3`, and shifts by a constant with a wrong bit above the distance. A jump to an address that is not a multiple of 4 now stops at the jump, before the link register is written, and `ebreak` saves 0 in `mtval` as the model does. The comparison with the circuit found this.
+
+## [0.19.64] - 2026-12-26
+
+### Changed
+- **Live Feed, Top of the Panel (`public/index.html`, `public/live_ui.js`, `public/live_machines.js`, `public/live_panel.css`):** the panel is called LIVE. The block on the left of a tab throbs while something happens there, also in rooms that are not open. The page asks `/?log=status` every 30 seconds for this, only while the panel is open.
+- **Build Card (`public/live_machines.js`):** one row for each machine, up to several at once. It says what is being built, how many files are compiled, how many jobs wait, how fast it goes and which file was last. The blocks of the bar always add up to the compiled files, and a long file name can't squeeze them.
+- **Speed:** compiled files divided by the time that passed. The old figure divided by the added-up compile times of eight cores, so it was several times too low.
+- **Finished Builds:** they stay for 15 minutes and say whether they finished, failed on an error, or only stopped.
+
+### Removed
+- **FOCUS Row and Its Label:** with the tactic mix, the cost per module and the rate that counted one event as a speed. No stored event was changed or deleted.
+
 ## [0.19.63] - 2026-12-25
 
 ### Fixed
