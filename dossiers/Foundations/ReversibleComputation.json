@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes 3-bit Fredkin and Toffoli gates (bijectivity, involutivity, Hamming-weight conservation) plus a reversible-machine interface.",
+    "plain_thesis": "Formalizes the 3-bit Fredkin and Toffoli gates: both are bijective and their own inverse, and the Fredkin gate keeps the number of ones.",
     "formal_envelope": "Truth-table functions on 3-bit Boolean triples (Bool x Bool x Bool).",
-    "proof_engine": "Finite 8-case Boolean splits prove gate laws; bennett_reversibility sets init := f, final := id, and steps := []."
+    "proof_engine": "Finite case analysis over the eight Boolean inputs."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Zero sorrys and zero custom axioms, but bennett_reversibility is a warrant-empty zero-step."
+    "audit_notes": "Three standard axioms only. A theorem named after Bennett that said nothing was removed; the schedule is in the module BennettReversibility."
   },
   "literature": {
     "bib_keys": [
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Reversible logic gates permute 3-bit configurations one-to-one without merging distinct inputs or erasing logical.",
-    "paper_vs_kernel_trap": "Despite its name, bennett_reversibility quantifies over arbitrary functions on naturals and witnesses them trivially using an empty step list.",
+    "physical_picture": "Reversible logic gates permute the eight 3-bit configurations, so no two inputs are merged and no input is lost.",
+    "paper_vs_kernel_trap": "These are laws of two gates. That any computation can be made reversible is a separate statement, proved for a register model in the module BennettReversibility.",
     "key_equation_ascii": "let (c', a', b') := fredkinGate (c, a, b); c.toNat + a.toNat + b.toNat = c'.toNat + a",
     "glossary_anchors": [
       "landauer-principle",
@@ -117,5 +117,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove uniform Bennett compute-copy-uncompute compilation from arbitrary irreversible Boolean circuits."
+  "open_next_step": "Compile the steps of the compute-copy-uncompute schedule to Fredkin and Toffoli gates."
 }

@@ -773,7 +773,7 @@ export const GLOSSARY_ENTRIES = [
     [{"label":"WheelerDeWitt","target":"PhysProof.Physics.Quantum.WheelerDeWitt","repo":"physproof"},{"label":"PageWoottersClockPOVMBridge","target":"PhysProof.Validation.PageWoottersClockPOVMBridge","repo":"physproof"}],
     [],
     null,
-    {"layer":"L6","trustRing":"frontier","trap":"All 3 headline theorems in `WheelerDeWitt.lean` (`page_wootters_mechanism`, `hartle_hawking_no_boundary`, `wdw_vs_stone`) are `.placeholder` axioms (lines 46, 52, 58); only minisuperspace potential lemmas are proved there, while the pure-kernel relational clock bridge lives in `PageWoottersClockPOVMBridge.lean`.","prereqs":["aqft-wightman"],"next":[]}),
+    {"layer":"L6","trustRing":"frontier","trap":"`page_wootters_mechanism` in `WheelerDeWitt.lean` is proved for a finite clock and system without interaction, not for gravity. `hartle_hawking_no_boundary` and `wdw_vs_stone` still rest on `.placeholder` axioms without content.","prereqs":["aqft-wightman"],"next":[]}),
   G("hong-ou-mandel", "Hong–Ou–Mandel Dip & Superdense Coding", "quantum-info", ["HongOuMandel","HOM dip","SuperdenseCoding","antibunching"], ["HongOuMandel","SuperdenseCoding","HOM dip","antibunching"],
     "Quantum-optical interference phenomena where indistinguishable single photons coalesce at a 50:50 beamsplitter (HOM dip) and shared entanglement doubles classical channel capacity (superdense coding).",
     "Classic single-photon and entanglement experiments proving quantum light behaves fundamentally differently from classical waves.",

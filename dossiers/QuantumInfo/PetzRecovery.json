@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.QuantumInfo.PetzRecovery",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "A quantum channel keeps the relative entropy of two states exactly when the Petz map recovers the first state from its image.",
+    "formal_envelope": "Finite dimension; both states and their images have full rank.",
+    "proof_engine": "Integral form of relative entropy, equality in the Kadison-Schwarz inequality, and complex interpolation for the rotated maps."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.QuantumInfo.PetzRecovery.petz_dephasing_strict_dpi_negative_control"
+    ],
+    "audit_notes": "A dephasing example loses relative entropy, so the condition isn't always met."
+  },
+  "literature": {
+    "bib_keys": [
+      "Petz1988",
+      "JungeRennerSutterWildeWinter2018"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Petz1988",
+        "ref": "sufficiency of channels",
+        "role": "Equality in the data processing inequality"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Petz1988",
+        "ref": "sufficiency of channels",
+        "role": "The recovery map and the equivalence"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Full rank in finite dimension in place of von Neumann algebras.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "No such result in the pinned Mathlib (text search, 2026-12-25).",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact in finite dimension.",
+      "where_idealization_breaks": [
+        "States without full rank and infinite dimension aren't covered."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Noise makes two states harder to tell apart. If it doesn't, the noise can be undone for both states by one fixed map.",
+    "paper_vs_kernel_trap": "The Petz map always returns the second state. Recovery of the first state is the content.",
+    "key_equation_ascii": "D(rho||sigma) = D(N rho||N sigma)  <->  R(N rho) = rho",
+    "glossary_anchors": [
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Equal relative entropies",
+      "formal_binder": "D(rho||sigma) = D(N rho||N sigma)",
+      "what_breaks_if_dropped": "For dephasing the relative entropy drops and the state isn't recovered.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.QuantumInfo.PetzRecovery.petz_dephasing_strict_dpi_negative_control",
+      "witness_module": "PhysProof.QuantumInfo.PetzRecovery"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.1,
+    "information_weight": 0.7,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.QuantumInfo.PetzRecovery.petz_exact_recovery_iff",
+    "informal_claim": "A channel preserves the relative entropy of two full-rank states iff the Petz map recovers the first.",
+    "key_tactic_idioms": [
+      "rw",
+      "refine",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Show a channel that loses relative entropy.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Remove the full-rank assumptions."
+}

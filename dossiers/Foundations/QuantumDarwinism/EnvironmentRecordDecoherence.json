@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Foundations.QuantumDarwinism.EnvironmentRecordDecoherence",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If a measurement on the environment finds the pointer values i and j with error at most eps, the coherence between them is at most sqrt(p_i p_j) 2 sqrt(eps (1 - eps)).",
+    "formal_envelope": "Finite-dimensional system and environment, any joint density matrix, any measurement on the environment, eps at most 1/2.",
+    "proof_engine": "Cauchy-Schwarz for the trace of pointer blocks, split over the outcomes of the measurement."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.QuantumDarwinism.EnvironmentRecordDecoherence.product_no_record_control"
+    ],
+    "audit_notes": "The bound is attained by an example. A product state shows that without a record the coherence can stay."
+  },
+  "literature": {
+    "bib_keys": [
+      "Englert1996",
+      "Zurek2009"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Zurek2009",
+        "ref": "records in the environment",
+        "role": "The environment as a witness of pointer values"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Englert1996",
+        "ref": "distinguishability and visibility",
+        "role": "Trade-off between which-way knowledge and interference"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Finite dimension, and a bound for one pair of pointer values with errors for these two values only.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "No such result in the pinned Mathlib (text search, 2026-12-25).",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for finite dimension.",
+      "where_idealization_breaks": [
+        "No dynamics: how the environment gets the record isn't modelled."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "If someone could read the pointer value from the environment, the system by itself no longer shows interference between these values.",
+    "paper_vs_kernel_trap": "It is a statement about a state at one time, not about a process that destroys coherence.",
+    "key_equation_ascii": "|rho_ij| <= sqrt(p_i p_j) 2 sqrt(eps (1 - eps))",
+    "glossary_anchors": [
+      "quantum-darwinism",
+      "decoherence"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "A record exists",
+      "formal_binder": "error at most eps",
+      "what_breaks_if_dropped": "Without a record in the environment the system can keep its coherence.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.QuantumDarwinism.EnvironmentRecordDecoherence.product_no_record_control",
+      "witness_module": "PhysProof.Foundations.QuantumDarwinism.EnvironmentRecordDecoherence"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.0,
+    "information_weight": 0.6,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.QuantumDarwinism.EnvironmentRecordDecoherence.norm_reduced_le_of_record_error",
+    "informal_claim": "A record with error eps bounds the coherence between two pointer values by sqrt(p_i p_j) 2 sqrt(eps (1 - eps)).",
+    "key_tactic_idioms": [
+      "refine",
+      "nlinarith",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Give a state that attains the bound and a state without a record.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend the bound to several fragments of the environment."
+}

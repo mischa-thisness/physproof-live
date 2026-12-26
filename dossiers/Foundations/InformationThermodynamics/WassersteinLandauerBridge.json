@@ -17,11 +17,11 @@
     "proof_engine": "Couples LandauerErasure.H_fairCoin to quadratic transportExcessWork via mul_pos, div_nonneg, and sq_nonneg."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "none",
+    "headline_scope_grade": "clauses",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Clean-room CC0-1.0 finite-time optimal-transport thermodynamics bridge (6 assert_pure_kernel theorems, 0 axioms, 0 sorrys); specifies protocol-parameterized `w2Dist`."
+    "audit_notes": "Holds the rate bound 2 TV^2 / A <= entropy production for one finite flux matrix, checked on a two-state example. The finite-time Landauer floor still takes its distance as an input."
   },
   "literature": {
     "bib_keys": [
@@ -116,5 +116,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend WassersteinLandauerBridge bridges toward downstream empirical and TauCeti modules."
+  "open_next_step": "Integrate the rate bound over time for a master equation."
 }

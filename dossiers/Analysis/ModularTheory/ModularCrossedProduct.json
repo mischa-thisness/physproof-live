@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Analysis.ModularTheory.ModularCrossedProduct",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The crossed product of a von Neumann algebra by a unitary flow is not a factor if the flow at one time s <> 0 is conjugation by a unitary of M that the flow fixes.",
+    "formal_envelope": "Any von Neumann algebra on a nonzero complex Hilbert space with a strongly continuous unitary flow that preserves it.",
+    "proof_engine": "The dressed shift lies in the centre and is not a multiple of the identity; covers flows inner through a one-parameter group and flows with a period."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Analysis.ModularTheory.ModularCrossedProduct.qubitPhaseFlow_nontrivial"
+    ],
+    "audit_notes": "No example of a factor is given and no trace is defined. A qubit phase flow satisfies the hypotheses with a nontrivial flow."
+  },
+  "literature": {
+    "bib_keys": [
+      "Takesaki1973Duality"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Takesaki1973Duality",
+        "ref": "crossed products",
+        "role": "Crossed product of a von Neumann algebra by a flow"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Takesaki1973Duality",
+        "ref": "centre of the crossed product",
+        "role": "Inner flows give a centre"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Gives a sufficient condition for a nontrivial centre. The converse isn't proved.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "No such result in the pinned Mathlib (text search, 2026-12-25).",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for the algebra generated on L2(R; H).",
+      "where_idealization_breaks": [
+        "Says nothing about flows that are outer at every time, the case of type III factors."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Adding a clock to a system gives a larger algebra. If the flow is generated inside the system, shifting the clock and undoing the flow commutes with everything.",
+    "paper_vs_kernel_trap": "The hypothesis asks that the unitary is fixed by the flow. Inner at one time alone isn't assumed to be enough.",
+    "key_equation_ascii": "u* lambda(s) in Z(M x R)",
+    "glossary_anchors": [
+      "tomita-takesaki"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Implementing unitary at a time s <> 0",
+      "formal_binder": "(hs : s <> 0)",
+      "what_breaks_if_dropped": "At s = 0 the element is the identity and shows nothing.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.1,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Analysis.ModularTheory.ModularCrossedProduct.not_isFactor_crossedProduct_of_fixed_implementer",
+    "informal_claim": "If at some s <> 0 the flow is conjugation by a unitary of M fixed by the flow, the crossed product is not a factor.",
+    "key_tactic_idioms": [
+      "refine",
+      "simp",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Give an example with a nontrivial flow that satisfies every hypothesis.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Exhibit a flow whose crossed product is a factor."
+}

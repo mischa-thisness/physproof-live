@@ -120,7 +120,7 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend the Wigner-function theorem to higher odd dimensions.",
+  "open_next_step": "Extend the Wigner-function theorem to several systems.",
   "history": "Gross proved the Wigner-function theorem in 2006. Howard and Campbell introduced robustness of magic in 2017 and gave the value 2.2 for the CS state.",
   "further_reading": [
     {

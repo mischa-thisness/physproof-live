@@ -12,20 +12,21 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Defines a 1D polynomial FLRW minisuperspace potential and ODE record, leaving Stone, Page-Wootters.",
-    "formal_envelope": "Elementary real polynomial identities for 1D minisuperspace potentials alongside an uninstantiated ODE.",
-    "proof_engine": "Elementary polynomial ring simplification via simp and ring for minisuperspace."
+    "plain_thesis": "Proves the Page-Wootters mechanism for a finite clock and system without interaction, and polynomial identities for a 1D minisuperspace potential.",
+    "formal_envelope": "Finite-dimensional clock and system whose joint state the total Hamiltonian annihilates; real polynomials for the potential.",
+    "proof_engine": "Matrix exponentials of the two Hamiltonians, and ring arithmetic for the potential."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "none",
+    "headline_scope_grade": "clauses",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "NON-PURE-KERNEL SCAFFOLD: declares three custom axioms (WdwVsStoneHolds.placeholder, PageWoottersMechanismHolds.placeholder, HartleHawkingNoBoundaryHolds.placeholder) over opaque propositions."
+    "audit_notes": "PageWoottersMechanismHolds is a theorem now. Two custom axioms without content remain: WdwVsStoneHolds.placeholder and HartleHawkingNoBoundaryHolds.placeholder."
   },
   "literature": {
     "bib_keys": [
       "Wheeler1990",
+      "PageWootters1983",
       "Moreva2014"
     ],
     "lineage": {
@@ -76,7 +77,7 @@
   },
   "pedagogy": {
     "physical_picture": "Reparameterization invariance turns FLRW minisuperspace gravity into a static zero-energy MinisuperspaceWDW constraint with deSitterPotential.",
-    "paper_vs_kernel_trap": "Theorem names mention Stone evolution, Page-Wootters time, and Hartle-Hawking states, but all three merely invoke.",
+    "paper_vs_kernel_trap": "The Page-Wootters theorem is about a finite clock without interaction, not about gravity. The names about Stone evolution and the no-boundary state still rest on axioms without content.",
     "key_equation_ascii": "U_flat(a) = -(Lambda / 3) * a^4  (for spatialCurvature = 0; 3 custom placeholder axio)",
     "glossary_anchors": [
       "custom-axiom",
@@ -117,5 +118,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Retire all three opaque placeholder axioms by proving the 1D."
+  "open_next_step": "State and prove the two remaining placeholders, or remove them."
 }

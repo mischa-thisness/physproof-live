@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.QuantumInfo.UniversalPetzRecovery",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "One averaged Petz map recovers every input state up to the relative entropy it lost; for three systems a channel on B rebuilds C within the conditional mutual information.",
+    "formal_envelope": "Finite dimension, states and images of full rank, with a reference system and for three-part states.",
+    "proof_engine": "Average of the rotated maps, joint concavity of the fidelity, and a proof that the map acts on B only."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.QuantumInfo.UniversalPetzRecovery.ssa_tripartite_nonmarkov_negative_control"
+    ],
+    "audit_notes": "A classical chain meets the equality case and a three-part state that isn't a Markov state is shown as control."
+  },
+  "literature": {
+    "bib_keys": [
+      "FawziRenner2015",
+      "JungeRennerSutterWildeWinter2018"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "FawziRenner2015",
+        "ref": "main theorem",
+        "role": "Small conditional mutual information means approximate recovery"
+      },
+      "direct_formalized_source": {
+        "bib_key": "JungeRennerSutterWildeWinter2018",
+        "ref": "universal recovery",
+        "role": "A recovery map that depends on the marginal only"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Full rank in finite dimension.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "No such result in the pinned Mathlib (text search, 2026-12-25).",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact in finite dimension.",
+      "where_idealization_breaks": [
+        "States without full rank and infinite dimension aren't covered."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "If A and C are related almost only through B, then C can be rebuilt from B without touching A.",
+    "paper_vs_kernel_trap": "The channel depends on the BC part of the state only, not on A.",
+    "key_equation_ascii": "-2 log F(rho_ABC, R_(B->BC)(rho_AB)) <= I(A:C|B)",
+    "glossary_anchors": [
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Small conditional mutual information",
+      "formal_binder": "I(A:C|B)",
+      "what_breaks_if_dropped": "For a state that isn't a Markov state the local map doesn't rebuild it.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.QuantumInfo.UniversalPetzRecovery.ssa_tripartite_nonmarkov_negative_control",
+      "witness_module": "PhysProof.QuantumInfo.UniversalPetzRecovery"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.1,
+    "information_weight": 0.7,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.QuantumInfo.UniversalPetzRecovery.fawzi_renner_universal_local_recovery_bound",
+    "informal_claim": "A channel from B to BC fixed by the BC marginal rebuilds the state with -2 log F at most I(A:C|B).",
+    "key_tactic_idioms": [
+      "rw",
+      "refine",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Prove that the recovery map acts on B only.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Remove the full-rank assumptions."
+}

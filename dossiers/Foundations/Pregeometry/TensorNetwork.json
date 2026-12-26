@@ -12,16 +12,18 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Defines combinatorial TensorNetwork, MERA, and HaPPYCode scaffolds, re-exports the pure-kernel DeepMind/TauCeti 6-leg.",
-    "formal_envelope": "Re-exports HaPPYPerfectTensor results establishing IsPerfectHaPPY.qubit_six_leg via wheelFiveQubitState, with _numBoundary unused in the predicate.",
-    "proof_engine": "SU(2) unitary representation theory and ring arithmetic."
+    "plain_thesis": "The entropy of a region of a finite tensor network is at most the log of the bond product on the smallest cut that separates its legs from the other legs.",
+    "formal_envelope": "Finite networks with a normalized contraction, and binary MERA circuits with at least log2 l layers. The earlier facts about perfect tensors stay.",
+    "proof_engine": "Rank bound for a state that factors through the bonds of a cut, and a count of the sites that an interval depends on in each layer."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "whole",
+    "headline_scope_grade": "clauses",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
-    "adversarial_guards": [],
-    "audit_notes": "Mixed epistemic surface (2 custom axioms, 0 sorry): no_su2_invariant_perfect_qubit_code, IsPerfectHaPPY.qubit_six_leg."
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.mera_circuit_log_area_law_depth_necessary"
+    ],
+    "audit_notes": "MeraEntanglementAreaLawHolds is a theorem now. An example reaches the smallest cut below the edge cut of the region itself, and a circuit without layers breaks the logarithmic bound."
   },
   "literature": {
     "bib_keys": [
@@ -76,7 +78,7 @@
   },
   "pedagogy": {
     "physical_picture": "Holographic tensor networks relate bulk degrees of freedom to boundary entanglement through graph bond dimensions and six-leg HaPPYCode perfect tensors.",
-    "paper_vs_kernel_trap": "IsPerfectHaPPY ignores its _numBoundary parameter and witnesses bondDim = 2 solely from wheelFiveQubitState, leaving boundary geometry uncoupled.",
+    "paper_vs_kernel_trap": "These are upper bounds. Equality, known as the Ryu-Takayanagi formula, isn't proved, and nothing here is about a curved spacetime. IsPerfectHaPPY ignores its boundary parameter.",
     "key_equation_ascii": "n >= 3 ==> not exists SU(2)-invariant 2n-qubit perfect tensor code",
     "glossary_anchors": [
       "holographic-entropy",
@@ -124,5 +126,5 @@
       }
     ]
   },
-  "open_next_step": "Replace underscored HaPPYCode.holographicEntropy and MERA placeholders with actual."
+  "open_next_step": "Prove equality for networks of perfect tensors."
 }
