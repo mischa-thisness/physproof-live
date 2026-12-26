@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - **Control Registers of the RISC-V Emulator (`crates/physproof-riscv`, `public/riscv.wasm`):** it accepted values that the model does not allow, lacked the registers of supervisor mode, and differed in counters, `mret` and the edges of memory protection. The images of the operating system on `#os` run as before, except for bits of `mstatus`.
 - **Names of Unknown Instructions (`crates/physproof-riscv`):** some words that are no instruction were shown as a shift or an addition. They are now shown as `.word`.
+- **LIVE Panel (`public/live_ui.js`, `public/live_stories.js`, `public/live_machines.js`, `public/app.css`):** on a slow connection it showed its parts before it knew which machines are at work, and everything moved down when they came. It now waits for the first message and says that it is connecting. A writer without a logo is named in full.
+- **Source View (`public/lean_viewer.css`):** long import names start at the left.
 
 ## [0.19.76] - 2026-12-26
 
