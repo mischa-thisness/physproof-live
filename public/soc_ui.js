@@ -655,7 +655,21 @@ function parsePplsBinary(buf) {
   return { version, cellCount, wireCount, dieWNm, dieHNm, cells, gridSize, gridOff, gridIdx };
 }
 
+/** The styles that pre_route.js loads for a direct link to #soc, for a visitor who comes here from another view. */
+function ensureSocCss() {
+  if (typeof document === 'undefined') return;
+  if (!document.getElementById('riscv-css-link')) {
+    const link = document.createElement('link');
+    link.id = 'riscv-css-link';
+    link.rel = 'stylesheet';
+    link.href = `/riscv.css${SOC_ASSET_SEARCH}`;
+    document.head.appendChild(link);
+  }
+  import(`./soc_metal_panel.js${SOC_ASSET_SEARCH}`).then((m) => m.ensureMetalSocCss()).catch(() => {});
+}
+
 export async function mountSocObservatory(rootEl, opts = {}) {
+  ensureSocCss();
   const onVerifyProof = typeof opts?.onVerifyProof === 'function' ? opts.onVerifyProof : null;
   const onOpenSource = typeof opts?.onOpenSource === 'function' ? opts.onOpenSource : null;
   const onOpenLiveFeed = typeof opts?.onOpenLiveFeed === 'function' ? opts.onOpenLiveFeed : null;
@@ -3111,7 +3125,11 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       chainDomEl.hidden = !isChain;
       if (isChain) renderChainDom();
     }
-    if (canvasEl) canvasEl.hidden = isChain;
+    if (canvasEl) {
+      canvasEl.hidden = isChain;
+      // A finger on the canvas scrolls the page, except where it drags the die.
+      canvasEl.style.touchAction = viewMode === 'die' && dieData ? 'none' : 'pan-y pinch-zoom';
+    }
     if (overlayEl) overlayEl.hidden = isChain;
   }
 
@@ -3459,6 +3477,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     if (targetView) viewMode = targetView;
     if (targetLens) lensMode = targetLens;
     if (blockId) selectedId = blockId;
+    rootEl.scrollTop = 0; // the block is in the cockpit, above the bare-metal workbench
     syncSegButtons();
     renderBlockInspector();
     requestRender();

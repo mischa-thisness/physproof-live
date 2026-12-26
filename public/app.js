@@ -1428,7 +1428,7 @@ function ensureFramesLoaded(vk = null) {
   frameP ||= import(assetUrl('/frames.js')).then((m) => (frameManager = m.createFrameManager({
     getCurrentMode: () => currentMode,
     onFrameStateChange: (v, st) => {
-      if (v === 'soc') socController?.setPaused(currentMode !== 'soc' || Boolean(st['soc-wave']));
+      if (v === 'soc') socController?.setPaused(currentMode !== 'soc' || Boolean(st['soc-wave'] && st['soc-viz']));
       if (v === 'control') controlController?.setPaused(currentMode !== 'control' || Boolean(st['ctrl-phase'] && st['ctrl-osc']));
     },
   }))).catch(() => { frameP = null; return null; });

@@ -1,7 +1,22 @@
 /* PhysProof Live — Consolidated Bare-Metal Commercial Silicon Panel (#soc · lazy CSS, +0 B cold boot) */
 @layer views {
+/* #soc is one scroll box: the cockpit (.soc-grid) first, the workbench under it. In app.css, .soc-grid takes the space
+   that is left, which is none as soon as the workbench has content. Side by side, the two columns keep their own scrolling
+   and the grid leaves the workbench's title in sight; stacked, the grid is as tall as its content. */
+.soc-view { overflow: hidden auto; }
+.soc-grid { flex: 0 0 auto; }
+@container (min-width: 1060.02px) {
+  .soc-grid { height: max(440px, 100% - 148px); }
+}
+@container (max-width: 1060px) {
+  .soc-grid { overflow: visible; }
+}
+/* A maximized frame fills .soc-grid, so the grid takes the whole view. */
+.soc-view:has(.pp-frame[data-maximized="true"]) .soc-grid { flex: 1 1 0; height: auto; min-height: 0; overflow: hidden; }
+.soc-view:has(.pp-frame[data-maximized="true"]) .soc-metal-workbench { display: none; }
+
 .soc-metal-workbench {
-  margin-top: 14px;
+  flex: 0 0 auto;
   border-top: 1px solid var(--rule-hi);
   padding-top: 12px;
   display: flex;
