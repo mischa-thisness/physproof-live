@@ -1433,7 +1433,8 @@ def compute_trust_contracts(
         "live": {
             "forbidden_escape_hatches": pp["forbidden_total"] + sy["forbidden_total"] if sy["scanned"] else None,
             "verified_closures": len(proofs),
-            "wasm_cores": len([*(live_dir / "public").glob("*.wasm"), *(live_dir / "src").glob("edge.wasm")]),
+            # Only the cores written in Rust: core64.wasm is a circuit, compiled from Verilog.
+            "wasm_cores": len({p.name for p in (live_dir / "public").glob("*.wasm")} - {"core64.wasm"} | {p.name for p in (live_dir / "src").glob("edge.wasm")}),
             "allowlisted_source_repos": lambda: len(matches(live_dir / "src" / "source_registry.ts", r"^\s+id:\s*'[^']+',")),
             "mcp_tools": counts["mcp_tools"],
             "mcp_resources": counts["mcp_resources"],

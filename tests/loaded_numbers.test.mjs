@@ -17,7 +17,8 @@ import { computeBridgeMetrics } from '../public/lab_v2.js';
 import { zetaStatusMeta } from '../public/lab_zeta.js';
 import { formatLeanHoverTip } from '../public/lean_tips.js';
 import { describeDispatches, reconcileLiveHello, shouldMarkTelemetryHydratedAll } from '../public/live_gap_sync.js';
-import { analyzeComputeBuild, analyzeFleetRuns, computeProofYield } from '../public/live_ui.js';
+import { filesPerHour } from '../public/live_machines.js';
+import { analyzeComputeBuild, analyzeFleetRuns } from '../public/live_ui.js';
 import { summarizeMetalStatus } from '../public/metal_status.js';
 import { formatNoetheronReport } from '../public/noetheron_ui.js';
 import { canSimulate, evalLyapunovV, evalQ411Controller, stepPhase2Dynamics } from '../public/phase2_sim.js';
@@ -223,8 +224,8 @@ test('cloud runs: no size, rate, cost or length without a measurement', () => {
   assert.deepEqual(measured(fleet), ['total', 'ok', 'fail', 'live', 'stalled']);
   assert.deepEqual(timeline.map(({ elapsedS, mods, cpu, ram }) => [elapsedS, mods, cpu, ram]), Array(2).fill(Array(4).fill(undefined)));
 
-  assert.equal(computeProofYield(build).modsPerHr, undefined, 'two modules without any time are no rate');
-  assert.equal(computeProofYield({ ...build, summary: { elapsed_s: 7200 } }).modsPerHr, 1);
+  assert.equal(filesPerHour(modules.length, undefined), undefined, 'two modules without any time are no rate');
+  assert.equal(filesPerHour(modules.length, 7200_000), 1);
 });
 
 test('live rooms: a history counts as complete only if the server says so', () => {
