@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.SpinNetworkDualTriangulation",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Turns a closed triangulation into a spin network: each tetrahedron becomes a point, and each shared triangle becomes an edge that carries its spin.",
+    "formal_envelope": "Finite sets of tetrahedra in which every triangle lies in exactly two of them.",
+    "proof_engine": "Counts the four faces of a tetrahedron and matches each with one neighbour."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.ClosedTriangulation.fourSimplexBoundary_card"
+    ],
+    "audit_notes": "Three standard axioms only. The empty set of tetrahedra is allowed too."
+  },
+  "literature": {
+    "bib_keys": [
+      "Wheeler1990",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Wheeler1990",
+        "ref": "Pregeometry",
+        "role": "Geometry built from discrete parts"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "SpinNetworkDualTriangulation",
+        "role": "The construction and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Combinatorial only. The spins at a point need not satisfy the coupling rules of quantum theory.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "No such result in the pinned Mathlib or TauCeti (text search, 2026-12-26).",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite triangulations without boundary.",
+      "where_idealization_breaks": [
+        "No check that the triangulation is a manifold."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Fill a room with pyramids, a triangulation in three dimensions. Mark each tetrahedron with a dot and join two dots when their tetrahedra share a triangle.",
+    "paper_vs_kernel_trap": "The result is about counting neighbours. It says nothing about quantum states of geometry.",
+    "key_equation_ascii": "valence(t) = 4 for every tetrahedron t",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Two tetrahedra at every triangle",
+      "formal_binder": "two_tetrahedra",
+      "what_breaks_if_dropped": "A triangle on a boundary has one tetrahedron only, so its point has fewer than four neighbours.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.2,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.ClosedTriangulation.dualSpinNetwork_valence",
+    "informal_claim": "In the spin network dual to a closed triangulation every vertex has exactly four neighbours.",
+    "key_tactic_idioms": [
+      "decide",
+      "simp",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Give an example that satisfies the definition: the boundary of the 4-simplex with 5 tetrahedra.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add the coupling rules for the four spins at each vertex.",
+  "further_reading": [
+    {
+      "citation": "Barbieri 1997, Quantum tetrahedra and simplicial spin networks",
+      "id": "arxiv:gr-qc/9707010"
+    }
+  ]
+}

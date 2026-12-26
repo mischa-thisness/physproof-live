@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Contains 0 sorrys and 3 custom placeholder axioms."
+    "audit_notes": "No sorry and no custom axiom. The three placeholders are gone; three newer modules prove statements in their place."
   },
   "literature": {
     "bib_keys": [
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Loop Quantum Gravity represents quantized spatial geometry by SpinNetwork graphs whose SU(2)-labeled edges contribute discrete Casimir summands to areaEigenvalue.",
-    "paper_vs_kernel_trap": "Full LQG derives self-adjoint area and volume operators on L^2 of SU(2) graph holonomies.",
+    "paper_vs_kernel_trap": "The area here is a formula, not an operator on a state space. Volume and gauge invariance are treated in `SpinNetworkVolume` and `SpinNetworkFunction`.",
     "key_equation_ascii": "A(gamma_lP2, {j_e}) = 8*pi*gamma_lP2 * sum_e sqrt(j_e*(j_e))",
     "glossary_anchors": []
   },
@@ -121,5 +121,5 @@
       }
     ]
   },
-  "open_next_step": "Discharge SpinNetworkHolonomyHolds by defining cylindrical."
+  "open_next_step": "Derive `areaEigenvalue` as the spectrum of an operator."
 }

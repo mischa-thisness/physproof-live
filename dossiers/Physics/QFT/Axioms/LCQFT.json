@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "One sorry, in haagKastler_is_lcqft_on_minkowski_unconditional, and three placeholder axioms."
+    "audit_notes": "No sorry and no project axiom. Three predicates without definition are now defined."
   },
   "literature": {
     "bib_keys": [
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "The coarse spacetimes rest on three placeholder axioms; the algebras are at most monoids.",
+    "hypothesis_delta": "A spacetime is a topological space with a causal order and compact causal diamonds, not a Lorentzian manifold. Morphisms need not be isometric. The algebras are at most monoids.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Supplies smooth manifolds.",
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "An embedding of spacetimes carries the algebra along; by `locMorphism_need_not_be_isometric` it may stretch time.",
-    "paper_vs_kernel_trap": "`SpacelikeSeparated` only asks for disjoint images, so `einsteinCausality` also covers regions that a signal can connect.",
+    "paper_vs_kernel_trap": "`LocCovQFTTheory` asks for causality and the time-slice axiom, but its algebras are monoids: no addition, no star, no norm and no Hilbert space.",
     "key_equation_ascii": "LocCovQFT : (M -> N) |-> (A(M) -> A(N))",
     "glossary_anchors": [
       "aqft-wightman",
@@ -105,17 +105,17 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_unconditional",
-    "informal_claim": "Subsets of any spacetime carry types that map into its algebra; the proof is a sorry.",
+    "headline_decl": "PhysProof.LCQFT.SmoothGlobHypSpacetime.exists_smooth_cauchy_splitting",
+    "informal_claim": "Every connected, smooth, globally hyperbolic spacetime splits smoothly into time and space.",
     "key_tactic_idioms": [
       "exact",
       "intro",
       "ring",
       "refine"
     ],
-    "anti_goodhart_lesson": "A placeholder axiom makes its predicate true everywhere.",
+    "anti_goodhart_lesson": "Until December 2026 three weak definitions made every theory commutative on Minkowski space. Prove that a non-trivial example exists.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Replace the three placeholders by definitions on Lorentzian manifolds."
+  "open_next_step": "Restrict morphisms to isometric embeddings, then show that the free scalar field is such a theory."
 }

@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "PageWoottersMechanismHolds is a theorem now. Two custom axioms without content remain: WdwVsStoneHolds.placeholder and HartleHawkingNoBoundaryHolds.placeholder."
+    "audit_notes": "PageWoottersMechanismHolds is a theorem. One custom axiom without content remains: `HartleHawkingNoBoundaryHolds.placeholder`."
   },
   "literature": {
     "bib_keys": [
@@ -77,7 +77,7 @@
   },
   "pedagogy": {
     "physical_picture": "Reparameterization invariance turns FLRW minisuperspace gravity into a static zero-energy MinisuperspaceWDW constraint with deSitterPotential.",
-    "paper_vs_kernel_trap": "The Page-Wootters theorem is about a finite clock without interaction, not about gravity. The names about Stone evolution and the no-boundary state still rest on axioms without content.",
+    "paper_vs_kernel_trap": "The Page-Wootters theorem is about a finite clock without interaction, not about gravity. The name about the no-boundary state still rests on an axiom without content.",
     "key_equation_ascii": "U_flat(a) = -(Lambda / 3) * a^4  (for spatialCurvature = 0)",
     "glossary_anchors": [
       "custom-axiom",
@@ -118,5 +118,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "State and prove the two remaining placeholders, or remove them."
+  "open_next_step": "State and prove the remaining placeholder, or remove it."
 }

@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves a kernel-verified anti-Goodhart statement ladder classifying trivial, gameable, refutable, and non-vacuous.",
+    "plain_thesis": "Sorts formulations of a uniform lattice gap: some say nothing, some are false, some have content.",
     "formal_envelope": "Establishes equivalences and counterexamples across TargetConclusion, PinnedGap, existential_coupling_iff, and HonestShape.",
     "proof_engine": "Explicit witness gaming, logarithmic range unboundedness, and real-order."
   },
@@ -47,7 +47,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Audits formal statement shapes TargetConclusion, PinnedGap, and HonestShape on elementary.",
+    "hypothesis_delta": "`TargetConclusion` was an open theorem in `LatticeLimit`. It says only that a positive number exists, and it was withdrawn.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses Real.log, Real.exp, and BddAbove.",

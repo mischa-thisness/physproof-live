@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Contains 7 custom placeholder axioms over parameterless opaque propositions (SpinfoamBoundaryHolds.placeholder, BarrettCraneAmplitudeHolds.placeholder, EPRLAmplitudeHolds.placeholder)."
+    "audit_notes": "Contains 6 custom placeholder axioms over opaque propositions without parameters, such as `BarrettCraneAmplitudeHolds.placeholder`. The seventh, for composition, is gone."
   },
   "literature": {
     "bib_keys": [
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "In loop quantum gravity, spinfoam models represent discrete spacetime histories as two-dimensional cellular complexes.",
-    "paper_vs_kernel_trap": "None of the seven physics theorems (spinfoamBoundary, barrettCraneAmplitude, EPRLAmplitude, spinfoamReggeLimit, spinfoamPartitionFunction_exists, spinfoam_cosmological_constant, spinfoamComposition) take.",
+    "paper_vs_kernel_trap": "None of the six physics theorems says anything about a `Spinfoam`: each rests on an axiom without content. The gluing law is proved in `SpinfoamGluing`.",
     "key_equation_ascii": "numVertices(trivialTwoComplex) = 1,  totalSpin(sf) = sum_{f in Faces} spin(f)",
     "glossary_anchors": [
       "custom-axiom",
@@ -110,7 +110,7 @@
       "exact",
       "simp"
     ],
-    "anti_goodhart_lesson": "Audit custom axiom counts before claiming quantum-gravity coverage: seven spinfoam.",
+    "anti_goodhart_lesson": "Count the custom axioms before claiming results on quantum gravity: here six theorems rest on them.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

@@ -24,7 +24,7 @@
       "PhysProof.Metatheory.no_injective_venv_byte_encoder",
       "PhysProof.Metatheory.not_uniq_without_wellFormed_ctx"
     ],
-    "audit_notes": "Carries one custom axiom (typeCheck_sound) and one sorry. The former axiom IsDefEq.uniq was false for ill-formed contexts and is retired."
+    "audit_notes": "Carries one custom axiom, `typeCheck_sound`, and no sorry. A statement on self-verification was withdrawn, because an echo program satisfied it."
   },
   "literature": {
     "bib_keys": [
@@ -79,7 +79,7 @@
   },
   "pedagogy": {
     "physical_picture": "No physics: typing lemmas over VEnv stand beside statements about simple machines that say very little.",
-    "paper_vs_kernel_trap": "`IsDefEq.uniq_of_uniqueTypingConjecture` assumes the conjecture, `typeCheck_sound` is an axiom, and one sorry remains.",
+    "paper_vs_kernel_trap": "`IsDefEq.uniq_of_uniqueTypingConjecture` assumes the conjecture, and `typeCheck_sound` is an axiom.",
     "key_equation_ascii": "IsDefEq(env, n, ctx, e, e', A) -> IsDefEq(env, n, ctx ++ ctx', e, e', A)",
     "glossary_anchors": [
       "isdefeq",

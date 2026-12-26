@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Algebraic CouplingRecursion theorems pass."
+    "audit_notes": "No sorry and no custom axiom. An open statement on ultraviolet stability was withdrawn, because any decreasing sequence satisfied it."
   },
   "literature": {
     "bib_keys": [
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Models asymptotic freedom discretely through CouplingRecursion, tracking how reciprocal-square effective coupling grows with RG step count k.",
-    "paper_vs_kernel_trap": "The theorem uv_stability remains an unproved sorry with unused BalabanStructuralPackage hypotheses, distinct from the proved CouplingRecursion decay bounds.",
+    "paper_vs_kernel_trap": "The bounds concern a sequence of numbers that obeys `CouplingRecursion`. That lattice gauge theory produces such a sequence is Balaban's work and is not proved here.",
     "key_equation_ascii": "b0(SU(N)) > 0,  g_{k+1}^(-2) >= g_k^(-2) + b0 - C",
     "glossary_anchors": [
       "e-tiers"
@@ -109,9 +109,9 @@
       "have",
       "rw"
     ],
-    "anti_goodhart_lesson": "Existential RG theorems like uv_stability can ignore.",
+    "anti_goodhart_lesson": "A statement that some decreasing sequence of couplings exists says nothing about a gauge theory.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Replace opaque BalabanStructuralPackage."
+  "open_next_step": "State a block-spin step that is computed from the lattice action."
 }

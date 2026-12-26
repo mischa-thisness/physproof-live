@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.SpinfoamGluing",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Gluing two labelled 2-complexes along a shared boundary multiplies their amplitudes like matrices.",
+    "formal_envelope": "Finite complexes with a finite set of labels on the faces and arbitrary amplitudes for faces and vertices.",
+    "proof_engine": "Splits the sum over all labellings by the labels on the shared boundary."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.Foam.amplitude_cylinder"
+    ],
+    "audit_notes": "Three standard axioms only. The cylinder with face amplitude 1 gives the identity."
+  },
+  "literature": {
+    "bib_keys": [
+      "Wheeler1990",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Wheeler1990",
+        "ref": "Pregeometry",
+        "role": "Sums over discrete histories"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "SpinfoamGluing",
+        "role": "The definition and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Labels sit on faces only, so intertwiners on edges aren't part of it. Spins need a cutoff, because the label set is finite.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "No such result in the pinned Mathlib or TauCeti (text search, 2026-12-26).",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite state sums.",
+      "where_idealization_breaks": [
+        "No specific model of quantum gravity, such as Barrett-Crane or EPRL, is built."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Cut a film into two scenes: to get from the first picture to the last, add up over every picture at the cut. Gluing two foams along a boundary works the same way.",
+    "paper_vs_kernel_trap": "The amplitude of a glued face is the product of its two parts. A model with face amplitude dim j first needs a boundary factor.",
+    "key_equation_ascii": "Z(K M)(a, c) = sum_b Z(K)(a, b) Z(M)(b, c)",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finite label set",
+      "formal_binder": "[Fintype L]",
+      "what_breaks_if_dropped": "With infinitely many spins the sum over the shared boundary need not converge.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.3,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.Foam.amplitude_glue",
+    "informal_claim": "The amplitude of two complexes glued along a boundary is the matrix product of their amplitudes.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Test a composition law on its unit: here the cylinder.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add labels on edges and the boundary factor for face amplitudes dim j.",
+  "further_reading": [
+    {
+      "citation": "Baez 1998, Spin foam models",
+      "id": "arxiv:gr-qc/9709052"
+    }
+  ]
+}

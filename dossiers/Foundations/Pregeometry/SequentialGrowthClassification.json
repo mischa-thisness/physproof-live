@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.SequentialGrowthClassification",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Classifies the laws by which a causal set can grow at random, one element at a time. On every order that it can reach, a law is given by one sequence of couplings t 0 = 1, t n >= 0.",
+    "formal_envelope": "Finite orders; label invariance, order independence, Bell causality, total probability 1, and a positive chance for an unrelated birth.",
+    "proof_engine": "Reads the couplings off from orders without relations, then carries the formula along each birth."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.SequentialGrowth.exists_growthLaw_without_couplings"
+    ],
+    "audit_notes": "Three standard axioms only. The rules are required on all finite orders."
+  },
+  "literature": {
+    "bib_keys": [
+      "RideoutSorkin2000",
+      "VaradarajanRideout2006"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "RideoutSorkin2000",
+        "ref": "general solution of the growth rules",
+        "role": "The classification for nonzero probabilities"
+      },
+      "direct_formalized_source": {
+        "bib_key": "RideoutSorkin2000",
+        "ref": "growth rules and general solution",
+        "role": "Rules and formula"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The paper takes nonzero probabilities. Here some may be zero, with Bell causality read as a product.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "No such result in the pinned Mathlib or TauCeti (text search, 2026-12-26).",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite orders, classical probabilities.",
+      "where_idealization_breaks": [
+        "Laws in which an unrelated new element has probability zero are not covered."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Spacetime grows like a family tree: each new event picks its ancestors by chance. A few fair rules leave one list of numbers free.",
+    "paper_vs_kernel_trap": "The formula holds on orders that the law can reach. On others it can fail: `exists_growthLaw_without_couplings`.",
+    "key_equation_ascii": "P(S) = sum_{A generates S} t_|A| / sum_{A subset P} t_|A|",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "All probabilities positive",
+      "formal_binder": "(hpos : ∀ P S, 0 < law.prob P S)",
+      "what_breaks_if_dropped": "A law can break the formula on orders that it never reaches.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.SequentialGrowth.exists_growthLaw_without_couplings",
+      "witness_module": "PhysProof.Foundations.Pregeometry.SequentialGrowthClassification"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.2,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.SequentialGrowth.GrowthLaw.existsUnique_couplings",
+    "informal_claim": "A growth law has exactly one sequence of couplings with t 0 = 1.",
+    "key_tactic_idioms": [
+      "induction",
+      "simp",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Prove the converse too: all couplings give a law.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Cover laws in which an unrelated birth has probability zero."
+}

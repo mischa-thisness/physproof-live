@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Partition of 59 live project, 0 vendored, and 0 native axioms.",
+    "plain_thesis": "Partition of 44 live project, 0 vendored, and 0 native axioms.",
     "formal_envelope": "Checks 57 kernel declarations in LiveAxiomInventory.",
     "proof_engine": "Verified via Lean 4 kernel (decide, rw)."
   },

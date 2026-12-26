@@ -1,0 +1,127 @@
+{
+  "module": "PhysProof.Physics.Quantum.WheelerDeWittEvolution",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "A state solves the constraint A psi = 0 of a self-adjoint operator exactly when the evolution that A generates leaves the vector unchanged at all times.",
+    "formal_envelope": "Any complex Hilbert space and any self-adjoint operator, also an unbounded one.",
+    "proof_engine": "Uses Stone's theorem to pass from the operator to its evolution and back."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.WheelerDeWitt.exists_not_isInvariantVector"
+    ],
+    "audit_notes": "Three standard axioms only. An evolution with a vector that does change is given."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1980",
+      "Wheeler1990"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Wheeler1990",
+        "ref": "Quantum geometrodynamics",
+        "role": "The constraint without time"
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1980",
+        "ref": "Sec. VIII.4, Stone's theorem",
+        "role": "Self-adjoint operators and their evolution"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Solutions inside the Hilbert space only. Solutions that can't be normalized, and any concrete Hamiltonian of gravity, are not covered.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "TauCeti has Stone's theorem. The equivalence with the constraint was not found there (text search, 2026-12-26).",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Abstract quantum mechanics.",
+      "where_idealization_breaks": [
+        "Solutions of the constraint of gravity are often not normalizable."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In quantum gravity the total energy is zero, so nothing seems to happen. The theorem says it exactly: a state of zero energy doesn't move under the evolution.",
+    "paper_vs_kernel_trap": "A state with other energy only turns its phase. Physically it stands still too, but its vector moves, so it doesn't count here.",
+    "key_equation_ascii": "A psi = 0  <=>  exp(i t A) psi = psi for all t",
+    "glossary_anchors": [
+      "wheeler-dewitt",
+      "operator-spectral-foundations"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Self-adjoint operator",
+      "formal_binder": "(hA : A.IsSelfAdjoint)",
+      "what_breaks_if_dropped": "Without it the operator need not generate any evolution.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.0,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.WheelerDeWitt.exists_evolution_solvesConstraint_iff_isInvariantVector",
+    "informal_claim": "The solutions of A psi = 0 are the vectors that the evolution of A leaves unchanged.",
+    "key_tactic_idioms": [
+      "exact",
+      "simp",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Give an evolution that moves a vector.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Treat solutions that can't be normalized.",
+  "further_reading": [
+    {
+      "citation": "DeWitt 1967, Quantum theory of gravity I. The canonical theory",
+      "id": "doi:10.1103/PhysRev.160.1113"
+    }
+  ]
+}

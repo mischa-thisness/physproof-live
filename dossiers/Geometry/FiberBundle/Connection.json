@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Sketches connections on principal bundles, with number sequences as tangent vectors.",
-    "formal_envelope": "Proves the split into horizontal and vertical vectors; lifts of paths are left open.",
+    "formal_envelope": "Proves the split into horizontal and vertical vectors. Transport results assume that lifts are unique.",
     "proof_engine": "Subtracts the value of the form from the coordinates."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "One placeholder axiom for smoothness, and two sorrys."
+    "audit_notes": "No sorry and no project axiom. Existence and uniqueness of lifts are now two propositions, which `HorizontalLiftChoice` refutes as a pair."
   },
   "literature": {
     "bib_keys": [
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "The connection form splits a tangent vector into a vertical part along the fibre and a horizontal rest.",
-    "paper_vs_kernel_trap": "The axioms leave only one form, which returns all coordinates; `horizontalLift` is therefore always the zero vector.",
+    "paper_vs_kernel_trap": "The structure leaves only one form, which returns all coordinates; `horizontalLift` is therefore always the zero vector.",
     "key_equation_ascii": "T_p P = H_p + V_p,  H_p = ker(omega_p)",
     "glossary_anchors": [
       "custom-axiom",

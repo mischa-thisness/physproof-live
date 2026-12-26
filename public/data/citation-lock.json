@@ -1,13 +1,13 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2026-12-26T09:26:50Z",
+  "generated_at_utc": "2026-12-26T13:31:32Z",
   "sources": {
-    "references_bib_sha256": "5a001db15d370e6fe7a88bfa25357993a1d406f958267fb0b8d3a7364dc2823a",
-    "tag_registry_sha256": "b5399b1a63ac877328694e3c2b32621475aa7d9766516331c8c67d4addc8f8f4",
+    "references_bib_sha256": "ff68b97e4dc0ea0698978b09a1d9fb84cabc019d7652d3d6e2d520afd5de956f",
+    "tag_registry_sha256": "512bb15cf843e104157eee16f326921a98adf5f97832e5bf797fc1b3b5b6429f",
     "validation_dois_sha256": "b29f1a991e39b71746e99c46ad05d7a8a93ea2df61fd314ab649a98de720fb51",
     "validation_doi_count": 196,
-    "references_bib_count": 418,
-    "total_canonical_entries": 608
+    "references_bib_count": 422,
+    "total_canonical_entries": 612
   },
   "bib_to_canonical": {
     "Aaronson2020": "doi:10.1145/3427361.3427369",
@@ -18,6 +18,7 @@
     "Aizenman2021TrivialityPhi4": "doi:10.4007/annals.2021.194.1.3",
     "Alekseyev2011": "arxiv:1104.5100",
     "AleliunasEtAl1979": "doi:10.1109/sfcs.1979.34",
+    "Alexandrov1967Chronogeometry": "doi:10.4153/cjm-1967-102-6",
     "Aliberti2025WP25": "doi:10.1016/j.physrep.2025.08.002",
     "Almheiri2015QEC": "doi:10.1007/jhep04(2015)163",
     "Almheiri2019Islands": "doi:10.1007/jhep12(2019)063",
@@ -329,6 +330,7 @@
     "ReedSimon1980": "doi:10.1016/b978-0-12-585001-8.x5001-6",
     "ReehSchlieder1961": "doi:10.1007/bf02787889",
     "Ren2017": "doi:10.1038/nature23675",
+    "RideoutSorkin2000": "doi:10.1103/physrevd.61.024002",
     "Riechers2021Landauer": "doi:10.1103/physreva.104.012214",
     "RieffelVanDaele1977": "doi:10.2140/pjm.1977.69.187",
     "Riemann1859": "manual:Riemann1859",
@@ -386,6 +388,7 @@
     "Tsirelson1980": "doi:10.1007/bf00417500",
     "Turing1936": "doi:10.1112/plms/s2-42.1.230",
     "VanVu2021WassersteinLandauer": "doi:10.1103/physrevlett.126.010601",
+    "VaradarajanRideout2006": "doi:10.1103/physrevd.73.104021",
     "Veitch2012": "doi:10.1088/1367-2630/14/11/113011",
     "Verlet1967": "doi:10.1103/physrev.159.98",
     "Viazovska2017": "doi:10.4007/annals.2017.185.3.7",
@@ -419,6 +422,7 @@
     "Yeh2021BBN": "doi:10.1088/1475-7516/2021/03/046",
     "YingchareonthawornchaiZuzic2026": "arxiv:2612.15100",
     "Yoshida1990": "doi:10.1016/0375-9601(90)90092-3",
+    "Zeeman1964": "doi:10.1063/1.1704140",
     "ZeilbergerZudilin2020": "doi:10.2140/moscow.2020.9.407",
     "Zhang2010HOM": "doi:10.1143/jjap.49.064401",
     "Zhang2018CROWN": "arxiv:1811.00866",
@@ -7905,6 +7909,33 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1063/1.1704140": {
+      "canonical_key": "doi:10.1063/1.1704140",
+      "kind": "doi",
+      "identifier": "10.1063/1.1704140",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Zeeman1964"
+      ],
+      "files": [],
+      "source_sha256": "0e79ef4cf4e75bae0e4c5c8dc0cd6f998310cfb7fe3888c0be46643c7ee7194f",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-26T13:31:32Z",
+      "resolved": {
+        "title": "Causality Implies the Lorentz Group",
+        "authors": [
+          "Zeeman, E. C."
+        ],
+        "year": 1964,
+        "container": "Journal of Mathematical Physics"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1063/1.2393152": {
       "canonical_key": "doi:10.1063/1.2393152",
       "kind": "doi",
@@ -10601,6 +10632,34 @@
       "semantic_match": true,
       "notes": "validation_only_doi"
     },
+    "doi:10.1103/physrevd.61.024002": {
+      "canonical_key": "doi:10.1103/physrevd.61.024002",
+      "kind": "doi",
+      "identifier": "10.1103/physrevd.61.024002",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "RideoutSorkin2000"
+      ],
+      "files": [],
+      "source_sha256": "145d56fb8498dac46e83f0d173c01c91a942113017a176f2595f098699cb2bf9",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-26T13:31:32Z",
+      "resolved": {
+        "title": "Classical sequential growth dynamics for causal sets",
+        "authors": [
+          "Rideout, D. P.",
+          "Sorkin, R. D."
+        ],
+        "year": 1999,
+        "container": "Physical Review D"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1103/physrevd.62.054503": {
       "canonical_key": "doi:10.1103/physrevd.62.054503",
       "kind": "doi",
@@ -10695,6 +10754,34 @@
           "Lee, F. X.",
           "Liu, K. F.",
           "Mathur, N."
+        ],
+        "year": 2006,
+        "container": "Physical Review D"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1103/physrevd.73.104021": {
+      "canonical_key": "doi:10.1103/physrevd.73.104021",
+      "kind": "doi",
+      "identifier": "10.1103/physrevd.73.104021",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "VaradarajanRideout2006"
+      ],
+      "files": [],
+      "source_sha256": "a906522e957b8889818ea972b266b2f36e77178a34fafca18df3223446aafbeb",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-26T13:31:32Z",
+      "resolved": {
+        "title": "General solution for classical sequential growth dynamics of causal sets",
+        "authors": [
+          "Varadarajan, Madhavan",
+          "Rideout, David"
         ],
         "year": 2006,
         "container": "Physical Review D"
@@ -16339,6 +16426,33 @@
         ],
         "year": 1973,
         "container": "Acta Arithmetica"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.4153/cjm-1967-102-6": {
+      "canonical_key": "doi:10.4153/cjm-1967-102-6",
+      "kind": "doi",
+      "identifier": "10.4153/cjm-1967-102-6",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Alexandrov1967Chronogeometry"
+      ],
+      "files": [],
+      "source_sha256": "ef9047180f54930f83ca8bc397f47c5490cdd3ef982d8cd526d7a8537b8b85c4",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-26T13:31:32Z",
+      "resolved": {
+        "title": "A Contribution to Chronogeometry",
+        "authors": [
+          "Alexandrov, A. D."
+        ],
+        "year": 1967,
+        "container": "Canadian Journal of Mathematics"
       },
       "semantic_match": true,
       "notes": ""

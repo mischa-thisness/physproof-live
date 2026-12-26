@@ -1,0 +1,130 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.SpinNetworkFunction",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Spin network functions don't change under gauge transformations if every vertex carries an intertwiner.",
+    "formal_envelope": "Any group, any finite directed graph, and a complex matrix representation on each edge.",
+    "proof_engine": "Splits each matrix into three factors and moves two of them to the vertices."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.SpinNetworkFunction.loopTensor_isIntertwiner"
+    ],
+    "audit_notes": "Three standard axioms only. One loop gives the trace of the holonomy."
+  },
+  "literature": {
+    "bib_keys": [
+      "Wheeler1990",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Wheeler1990",
+        "ref": "Pregeometry",
+        "role": "Discrete building blocks of geometry"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "SpinNetworkFunction",
+        "role": "The definition and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Finite sums only. No integration over the group and no orthogonality of these functions.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "No such result in the pinned Mathlib or TauCeti (text search, 2026-12-26).",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite graphs with finite-dimensional matrix representations.",
+      "where_idealization_breaks": [
+        "No Hilbert space of such functions is built."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Each edge of a graph rotates what travels along it, and each point may choose its own directions. The final number ignores that choice.",
+    "paper_vs_kernel_trap": "The theorem needs an intertwiner at every vertex. An arbitrary tensor gives a function that can depend on the choice of directions.",
+    "key_equation_ascii": "psi(g_s(e) h_e g_t(e)^-1) = psi(h_e)",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Intertwiner at every vertex",
+      "formal_binder": "(hι : ∀ v, IsIntertwiner src tgt d ρ v (ι v))",
+      "what_breaks_if_dropped": "A general vertex tensor changes under the group, and the sum with it.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.1,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.SpinNetworkFunction.spinNetworkFunction_gaugeTransform",
+    "informal_claim": "A spin network function with an intertwiner at each vertex takes the same value on gauge equivalent holonomies.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Compute one case by hand: one loop gives the trace of the holonomy.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove that these functions are orthogonal under Haar measure.",
+  "further_reading": [
+    {
+      "citation": "Baez 1994, Spin network states in gauge theory",
+      "id": "arxiv:gr-qc/9411007"
+    },
+    {
+      "citation": "Rovelli and Smolin 1995, Spin networks and quantum gravity",
+      "id": "arxiv:gr-qc/9505006"
+    }
+  ]
+}
