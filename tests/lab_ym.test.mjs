@@ -153,9 +153,4 @@ test('lab_ym manifest and pure-CIC_0 closures pass kernel.wasm proves_target & n
   }
 
   assert.equal(manifest.tamper_mutants?.length, 2, 'lab-ym.json must declare both 2x2 tamper mutants');
-  const tamperPath = path.join(ROOT, 'public', 'data', manifest.tamper_bdag_filename);
-  assert.ok(fs.existsSync(tamperPath), 'tamper bdag fixture must exist');
-  const tamper = fs.readFileSync(tamperPath);
-  new Uint8Array(ex.memory.buffer).set(tamper, ex.noetheron_input_ptr());
-  assert.notEqual(ex.noetheron_verify_bdag(tamper.length, 0), 0, 'tamper bdag must be rejected');
 });

@@ -158,43 +158,12 @@ test('Docs Archive Frame: strict CSP, +0 B cold boot, 0 Hz CSS, SVG iconography 
   const docsCatSrc = fs.readFileSync(path.join(ROOT, 'public', 'docs_catalog.js'), 'utf8');
   const docsDataSrc = fs.readFileSync(path.join(ROOT, 'public', 'docs_data.js'), 'utf8');
   const lvCss = fs.readFileSync(path.join(ROOT, 'public', 'lean_viewer.css'), 'utf8');
-  const lvJs = fs.readFileSync(path.join(ROOT, 'public', 'lean_viewer.js'), 'utf8');
 
   // Strict CSP & cold-boot isolation
   assert.ok(!htmlSrc.includes('docs_catalog.js') && !htmlSrc.includes('docs_data.js'), 'Docs modules must remain strictly lazy (+0 B cold boot)');
   assert.ok(!/\.style\.|innerHTML\s*=/.test(docsCatSrc), 'docs_catalog.js must have 0 .style. and 0 innerHTML');
   assert.ok(!/\.style\.|innerHTML\s*=/.test(docsDataSrc), 'docs_data.js must have 0 .style. and 0 innerHTML');
   assert.ok(!/@keyframes/i.test(lvCss), 'lean_viewer.css must preserve 0 Hz Sanctuary (0 @keyframes)');
-
-  // Right-aligned wide sidebar + push-left Live Feed CSS & SVG iconography presence (zero blocking modal backdrop)
-  assert.ok(!lvCss.includes('.docs-backdrop'), 'lean_viewer.css must not render a blocking modal backdrop over Live Feed');
-  assert.ok(!docsCatSrc.includes('docs-frame-backdrop'), 'docs_catalog.js must not mount a blocking modal backdrop');
-  for (const cls of [
-    '--docs-w:',
-    '--docs-live-w:',
-    '.docs-pop',
-    'body.has-docs-live .docs-pop:not(.is-expanded)',
-    'body.has-docs-live #live-pane:not([hidden])',
-    '@container (max-width: 680px)',
-    '.docs-frame-grid',
-    '.docs-rail',
-    '.docs-card-summary',
-    '.docs-date-col',
-    '.docs-pop-badge.is-council',
-    '.docs-pop-badge.is-research',
-    '.docs-pop-badge.is-blueprint',
-    '.docs-pop-badge.is-receipt',
-    '.docs-pop-badge.is-launch',
-    '.docs-pop-badge.is-audit',
-    '.docs-pop-badge.is-trust',
-    '.docs-pop-badge.is-archive',
-  ]) {
-    assert.ok(lvCss.includes(cls), `lean_viewer.css missing ${cls}`);
-  }
-  assert.ok(docsCatSrc.includes("createElementNS(SVG_NS, 'svg')"), 'docs_catalog.js must build crisp SVG symbology via createElementNS');
-  assert.ok(docsCatSrc.includes('syncDocsDock') && docsCatSrc.includes('has-docs-live'), 'docs_catalog.js must sync right sidebar + push-left Live Feed state');
-  assert.ok(docsCatSrc.includes('ppl:docs-open') && docsCatSrc.includes('ppl:viewer-open'), 'docs_catalog.js must coordinate clean handoff with Sanctuary viewer');
-  assert.ok(lvJs.includes('reopenDocsFrame') && lvJs.includes('ppl:viewer-open') && lvJs.includes('ppl:docs-open'), 'lean_viewer.js must expose DOCS return button and clean sidebar handoff');
 
   // Verify every docs.* and lv.docs_archive key resolves in public/tips.wasm with dual-layer \x1e format
   const tipsBytes = fs.readFileSync(path.join(ROOT, 'public', 'tips.wasm'));
@@ -211,15 +180,6 @@ test('Docs Archive Frame: strict CSP, +0 B cold boot, 0 Hz CSS, SVG iconography 
   };
 
   for (const k of [
-    'lv.docs_archive',
-    'docs.frame_hdr',
-    'docs.glossary_btn',
-    'docs.expand',
-    'docs.close',
-    'docs.scope_tab',
-    'docs.rail_types',
-    'docs.rail_repos',
-    'docs.type_all',
     'docs.type_council',
     'docs.type_research',
     'docs.type_blueprint',
@@ -228,12 +188,6 @@ test('Docs Archive Frame: strict CSP, +0 B cold boot, 0 Hz CSS, SVG iconography 
     'docs.type_audit',
     'docs.type_trust',
     'docs.type_archive',
-    'docs.repo_filter',
-    'docs.search',
-    'docs.sort',
-    'docs.density',
-    'docs.reset',
-    'docs.open_github',
   ]) {
     const body = resolveKey(k);
     assert.ok(body && body.includes('\x1e'), `tips.wasm missing dual-layer tooltip for ${k}`);

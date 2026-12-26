@@ -64,8 +64,8 @@ test('UI Consistency Gate 2: canonical font tokens, base UA inheritance reset, z
   const appCss = fs.readFileSync(path.join(PUBLIC, 'app.css'), 'utf8');
   const appJs = fs.readFileSync(path.join(PUBLIC, 'app.js'), 'utf8');
 
-  assert.ok(appCss.length <= 145_000, `public/app.css (${appCss.length} B) exceeds 145,000 B cold-boot cap`);
-  assert.ok(appJs.length <= 132_000, `public/app.js (${appJs.length} B) exceeds 132,000 B cold-boot cap`);
+  assert.ok(Buffer.byteLength(appCss) <= 145_000, `public/app.css (${Buffer.byteLength(appCss)} B) exceeds 145,000 B cold-boot cap`);
+  assert.ok(Buffer.byteLength(appJs) <= 132_000, `public/app.js (${Buffer.byteLength(appJs)} B) exceeds 132,000 B cold-boot cap`);
   assert.ok(
     appCss.includes('button,input,select,textarea,pre,code,samp{font-family:inherit}'),
     'app.css @layer base must reset UA button/input/pre/code font-family to inherit'

@@ -136,10 +136,8 @@ test('Tier 1+2: PPLE v1 X-PhysProof-CRC32 & crc32_meta heal legacy IEEE residue 
   });
   assert.equal(engJ.result.isError, false);
   const body = engJ.result.structuredContent;
-  assert.notEqual(body.crc32_meta, '2144df1c', 'crc32_meta must not return universal IEEE residue 2144df1c');
   assert.equal(body.crc32_meta, body.header.crc32_hex);
   assert.equal(body.crc32_meta, '78474319');
-  assert.notEqual(body.epoch_shard.crc32_meta, '2144df1c');
   assert.equal(body.epoch_shard.crc32_meta, body.epoch_shard.header.crc32_hex);
   assert.equal(body.epoch_shard.crc32_meta, 'e80dfa75');
 

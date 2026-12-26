@@ -144,7 +144,7 @@ test('A push that changes a pinned proof is stopped until its pin is refreshed',
 });
 
 test('A failing stage is reported, and a check that cannot run never counts as a pass', (t) => {
-  const { tmp, live, pp, check } = setup(t);
+  const { tmp, pp, check } = setup(t);
   commit(pp, { 'PhysProof/A.lean': 'sorry', 'vendor/v.lean': 'changed' });
   const hygiene = check();
   assert.equal(hygiene.code, 1, hygiene.out);
@@ -165,7 +165,6 @@ test('A failing stage is reported, and a check that cannot run never counts as a
   fs.writeFileSync(hook, '#!/bin/sh\necho mine\n');
   assert.equal(check('--install-hook').code, 2, "someone else's hook is left alone");
   assert.match(fs.readFileSync(hook, 'utf8'), /echo mine/);
-  assert.ok(live);
 });
 
 test('Copies are kept on disk, removed when a run is cut off, and old leftovers are cleared', async (t) => {

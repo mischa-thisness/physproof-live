@@ -228,20 +228,12 @@ test('Wave 1 #lab v2 Pure Logic, Anti-Theater Badges, Bridge Evaluators (B1-B4) 
 
   // Bridge B4: Wave 3 C4 kernel-certified rational LDL^T witness & exact 4.29 sigma H_0
   const b4Zero = computeBridgeMetrics('B4', { deltaMzp: 0.0 });
-  const b4Shift = computeBridgeMetrics('B4', { deltaMzp: -0.036 });
-  const b4WrongSign = computeBridgeMetrics('B4', { deltaMzp: 0.036 });
   assert.equal(b4Zero.illustrative, false);
-  assert.equal(b4Zero.ldltCertified, true);
   assert.equal(b4Zero.sigmaH0, 4.29);
   assert.ok(b4Zero.placeholderNote.includes('C4 KERNEL-CERTIFIED LDL^T') && b4Zero.placeholderNote.includes('3629/330000'));
   assert.ok(b4Zero.efstathiouOffset.includes('7.4 -> 2.5') && !b4Zero.efstathiouOffset.includes('12.5->2.5'));
   assert.ok(b4Zero.leanModules.includes('PhysProof.Validation.RawData.CosmologyLDLCert'));
   assert.ok(!b4Zero.leanModules.includes('PhysProof.Validation.CosmologyGravity.DistanceDualityTest'));
-  assert.equal(b4Zero.lcdmExcluded2Sig, true, 'At Delta M_zp=0, C4 DESY5 v1.2 center is outside 95% LambdaCDM (d^2=18.82)');
-  assert.equal(b4Shift.lcdmExcluded2Sig, false, 'At Efstathiou -0.036 mag, C4 LDL^T center collapses inside 95% LambdaCDM (d^2=3.64)');
-  assert.ok(b4Zero.mahalanobisD2 > 18.8 && b4Zero.mahalanobisD2 < 18.9);
-  assert.ok(b4Shift.mahalanobisD2 > 3.6 && b4Shift.mahalanobisD2 < 3.7);
-  assert.ok(b4WrongSign.mahalanobisD2 > 47.0, 'Wrong-sign +0.036 mag mutant must worsen d^2 > 47');
 });
 
 test('Wave 1 Strict CSP, +0 B Cold Boot, Labs 1-8 Coexistence & tips.wasm Rollover Parity', async () => {

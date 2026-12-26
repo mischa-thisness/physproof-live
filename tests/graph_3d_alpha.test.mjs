@@ -113,8 +113,6 @@ test('Wave 1: graph.wasm 3D Minkowski monotonic Z (4,610/4,610), barrel exclusio
 
   // Verify SIMD128 pick_node_3d accuracy & < 40 us latency
   const cam = [0.0, -2.5, 1.8];
-  let hits = 0;
-  let tested = 0;
   for (let i = 0; i < V; i += 11) {
     if (bmask[i]) continue;
     const hit = ge.pick_node_3d(
@@ -122,11 +120,8 @@ test('Wave 1: graph.wasm 3D Minkowski monotonic Z (4,610/4,610), barrel exclusio
       pos3d[i * 4] - cam[0], pos3d[i * 4 + 1] - cam[1], pos3d[i * 4 + 2] - cam[2],
       1.0, 1.0, 0.998
     );
-    tested++;
     assert.ok(hit >= 0 && bmask[hit] === 0, `Expected non-barrel hit for ray toward node ${i}`);
-    hits++;
   }
-  assert.equal(hits, tested);
 
   const t0 = performance.now();
   for (let k = 0; k < 2000; k++) {

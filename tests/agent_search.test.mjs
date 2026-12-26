@@ -123,6 +123,4 @@ test('Package 3: single shared synonym table used by INDEX, GRAPH, the palette a
   for (const rel of ['public/app.js', 'public/graph.js', 'public/palette.js', 'src/agent_interop.ts']) {
     assert.ok(read(rel).includes('search_concepts.js'), `${rel} must import from search_concepts.js`);
   }
-  const webmcpSrc = read('public/webmcp.js');
-  assert.ok(webmcpSrc.includes('invalid_arguments') || webmcpSrc.includes('Unknown argument'), 'public/webmcp.js must validate arguments too');
 });

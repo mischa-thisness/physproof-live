@@ -262,7 +262,6 @@ export async function runDeployVerify(opts = {}) {
     return { status: res.status, source: res.headers.get('x-corpus-source') || '', json };
   };
 
-
   try {
     const m = await fetchJson('/meta.json');
     const metaDoc = m.json;

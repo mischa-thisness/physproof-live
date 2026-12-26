@@ -114,10 +114,7 @@ export function parseArtifactPaths(rawInput, workspaceRoot = process.cwd()) {
  *   - kind === 1 -> 'engine/engine-nodes-<epoch_id>.bin' (matching Worker regex [0-9]{1,8})
  */
 export function derivePpleTargetFile(payload) {
-  const u8 =
-    payload instanceof Uint8Array
-      ? payload
-
+  const u8 = payload instanceof Uint8Array ? payload : new Uint8Array(payload);
   if (u8.byteLength < 68) {
     throw new Error(`PPLE v1 payload too small (${u8.byteLength} B < 68 B)`);
   }
