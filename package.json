@@ -1,6 +1,6 @@
 {
   "name": "physproof-live",
-  "version": "0.19.65",
+  "version": "0.19.66",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -22,7 +22,7 @@
     "test:unit": "node --test --test-timeout=180000 \"tests/!(ui_bugs|soc_layout|speed_legibility|trust_proxy_docs_glossary).test.mjs\"",
     "test:serial": "node --test --test-timeout=180000 --test-concurrency=1 tests/trust_proxy_docs_glossary.test.mjs tests/ui_bugs.test.mjs tests/soc_layout.test.mjs tests/speed_legibility.test.mjs",
     "check:privacy": "python scripts/privacy_scan.py",
-    "sync:copy": "python scripts/sync_copy_counts.py --write && python scripts/docs_gate.py write",
+    "sync:copy": "python scripts/sync_copy_counts.py --write && python scripts/docs_gate.py write && node scripts/build_live_pictures.mjs",
     "check:docs": "python scripts/docs_gate.py check && python scripts/docs_gate.py mutants",
     "check:proofs": "node scripts/check_proofs.mjs",
     "check:dossiers": "python scripts/verify_dossiers.py --skip-hygiene",
