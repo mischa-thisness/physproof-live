@@ -75,7 +75,7 @@
   },
   "pedagogy": {
     "physical_picture": "Correlations measured with real probes already determine those with complex ones.",
-    "paper_vs_kernel_trap": "The growth constant changes in this step; only its form is kept.",
+    "paper_vs_kernel_trap": "The Schwinger functions stay real on real test functions, but the growth constant changes when they are extended to complex ones. Only the form of the bound is kept.",
     "key_equation_ascii": "S(f + i g) = S(f) + i S(g)",
     "glossary_anchors": [
       "aqft-wightman",
