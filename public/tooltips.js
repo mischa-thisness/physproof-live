@@ -18,7 +18,7 @@ const LIVE_FOOTNOTE_IDS = new Set([
 
 const DATA_ATTRS = [
   ['preset', 'preset:'], ['flag', 'flag:'], ['forbid', 'forbid:'], ['liveOnly', 'liveOnly:'],
-  ['liveMode', 'liveMode:'], ['lfMode', 'lfMode:'], ['lfCat', 'lfCat:'], ['layout', 'layout:'],
+  ['liveMode', 'liveMode:'], ['lfCat', 'lfCat:'], ['layout', 'layout:'],
   ['lens', 'lens:'], ['sizeMetric', 'sizeMetric:'], ['kDom', 'kDom:'], ['attack', 'attack:'],
   ['socView', 'socView:'], ['socLens', 'socLens:'], ['cohort', 'cohort:'], ['jJump', 'jJump:'],
   ['telScope', 'telScope:'], ['wires', 'wires:'], ['expFilter', 'expFilter:'],

@@ -303,9 +303,9 @@
         <span class="live-title" data-tip-key="hdr.live">LIVE</span>
         <div class="live-hdr-ctrls">
           <div id="live-mode-group" class="live-mode-group live-pane-toggles" role="group" aria-label="Toggle live feed frame panes">
-            <button class="fbtn live-pane-toggle active" data-live-room="main" data-live-mode="main" type="button" aria-pressed="true" title="Toggle PhysProof Lean source pane on/off (Shift+click to solo)">PHYSPROOF</button>
-            <button class="fbtn live-pane-toggle" data-live-room="lean-os" data-live-mode="lean-os" type="button" aria-pressed="false" title="Toggle OS RV64GC pane on/off (Shift+click to solo)">OS</button>
-            <button class="fbtn live-pane-toggle" data-live-room="soc" data-live-mode="soc" type="button" aria-pressed="false" title="Toggle PhysProof-SoC RTL &amp; EDA pane on/off (Shift+click to solo)">SILICON</button>
+            <button class="fbtn live-pane-toggle active" data-live-room="main" data-live-mode="main" type="button" aria-pressed="true">PHYSPROOF</button>
+            <button class="fbtn live-pane-toggle" data-live-room="lean-os" data-live-mode="lean-os" type="button" aria-pressed="false">OS</button>
+            <button class="fbtn live-pane-toggle" data-live-room="soc" data-live-mode="soc" type="button" aria-pressed="false">SILICON</button>
             <button class="fbtn live-pane-toggle" data-live-room="lab" data-live-mode="lab" type="button" aria-pressed="false">LAB</button>
             <button class="fbtn live-pane-toggle" data-live-room="telemetry" data-live-mode="telemetry" type="button" aria-pressed="false">TELEMETRY</button>
           </div>
@@ -317,27 +317,25 @@
 
       <div id="live-machines" class="live-machines" hidden aria-label="Machines at work on PhysProof"></div>
 
-      <div id="live-filter-bar" class="live-filter-bar" role="toolbar" aria-label="Live feed signal filters">
-        <div id="live-view-mode" class="flag-group live-mode-group" role="group" aria-label="Live feed signal density">
-          <button class="fbtn active" data-lf-mode="signal" type="button" aria-pressed="true" title="Signal-first: fold compiler chatter into clickable pills">SIGNAL</button>
-          <button class="fbtn" data-lf-mode="clean" type="button" aria-pressed="false" title="Milestones only: hide warnings, notes, hints &amp; build steps">CLEAN</button>
-          <button class="fbtn" data-lf-mode="raw" type="button" aria-pressed="false" title="Raw unfiltered stream: show every stored line expanded">RAW</button>
+      <div id="live-filter-bar" class="live-filter-bar" role="toolbar" aria-label="Filter the live feed">
+        <div id="live-filters" class="live-filters" role="group" aria-label="Kind of event">
+          <button class="fbtn active" data-lf-cat="all" type="button" aria-pressed="true">ALL</button>
+          <button class="fbtn" data-lf-cat="physics" type="button" aria-pressed="false">PHYSICS</button>
+          <button class="fbtn" data-lf-cat="aha" type="button" aria-pressed="false">AHA</button>
+          <button class="fbtn" data-lf-cat="dispatch" type="button" aria-pressed="false">DISPATCH</button>
+          <button class="fbtn" data-lf-cat="actions" type="button" aria-pressed="false">ACTIONS</button>
+          <button class="fbtn" data-lf-cat="builds" type="button" aria-pressed="false">BUILDS</button>
+          <button class="fbtn" data-lf-cat="agents" type="button" aria-pressed="false">AGENTS</button>
+          <button class="fbtn" data-lf-cat="raw" type="button" aria-pressed="false">RAW</button>
         </div>
-        <div id="live-cat-chips" class="live-cat-chips" role="group" aria-label="Filter by event category">
-          <button class="btn btn-xs lf-chip lf-chip-dispatch" data-lf-cat="dispatch" type="button" aria-pressed="false">DISPATCH</button>
-          <button class="btn btn-xs lf-chip lf-chip-agent" data-lf-cat="agent" type="button" aria-pressed="false">AGENT</button>
-          <button class="btn btn-xs lf-chip lf-chip-build" data-lf-cat="build" type="button" aria-pressed="false">BUILD</button>
-          <button class="btn btn-xs lf-chip lf-chip-issues" data-lf-cat="issues" type="button" aria-pressed="false">ISSUES</button>
-          <button id="live-wave-toggle" class="btn btn-xs lf-wave-btn is-active" type="button" aria-pressed="true" aria-label="Show one card per build" data-tip-key="live.wave_toggle"><svg class="ev-tchip-ico" viewBox="0 0 14 14" width="11" height="11" aria-hidden="true"><path d="M7 2L12 4.7L7 7.4L2 4.7z"/><path d="M2 7.5L7 10.2L12 7.5"/><path d="M2 10L7 12.5L12 10"/></svg></button>
-          <button id="live-search-toggle" class="btn btn-xs lf-search-btn" type="button" aria-expanded="false" aria-controls="live-search-bar"><svg class="ev-tchip-ico" viewBox="0 0 14 14" width="11" height="11" aria-hidden="true"><circle cx="6.1" cy="6.1" r="3.6"/><path d="M8.9 8.9l3 3"/></svg></button>
-        </div>
+        <button id="live-search-toggle" class="btn btn-xs lf-search-btn" type="button" aria-expanded="false" aria-controls="live-search-bar"><svg class="ev-tchip-ico" viewBox="0 0 14 14" width="11" height="11" aria-hidden="true"><circle cx="6.1" cy="6.1" r="3.6"/><path d="M8.9 8.9l3 3"/></svg></button>
       </div>
 
       <div id="live-search-bar" class="live-search-bar" role="search" hidden>
-        <label class="sr-only" for="live-search">Search entire live feed history (Wasm SIMD128)</label>
-        <input id="live-search" class="log-search-in" type="search" autocomplete="off" spellcheck="false" placeholder="Search full forever history (log.wasm · is:dispatch is:error is:built is:sorry -is:noise)…" />
-        <button id="live-jump-end" class="btn btn-xs btn-nav-round" type="button" title="Jump to newest live events at top">↑ LIVE</button>
-        <button id="live-jump-start" class="btn btn-xs btn-nav-round" type="button" title="Scroll to earliest event (#1 at bottom)">↓ #1</button>
+        <label class="sr-only" for="live-search">Search the live feed</label>
+        <input id="live-search" class="log-search-in" type="search" autocomplete="off" spellcheck="false" placeholder="Search the entries, or every line under RAW" />
+        <button id="live-jump-end" class="btn btn-xs btn-nav-round" type="button">↑ Newest</button>
+        <button id="live-jump-start" class="btn btn-xs btn-nav-round" type="button">↓ First</button>
       </div>
 
       <div id="live-streams" class="live-streams" data-mode="main" data-cols="1">
