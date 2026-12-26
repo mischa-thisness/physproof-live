@@ -1,5 +1,5 @@
 // The site shows only figures that it has loaded. These tests take values out of the files and look at what is still
-// shown. tests/ui_bugs.test.mjs opens every view in Chrome, also with files that fail to load. The functions here are
+// shown. tests/every_view.test.mjs opens every view in Chrome, also with files that fail to load. The functions here are
 // the ones it cannot see, because their texts need a click, or the ones whose faults it would report less clearly.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
