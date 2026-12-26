@@ -288,7 +288,10 @@ button.ev-card-title:hover{color:var(--pure);text-decoration:underline}
 @media (max-width:1100px){.live-streams[data-cols="2"][data-has-tel="1"],.live-streams[data-cols="3"][data-has-tel="1"]{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr)}}
 @media (max-width:1200px) and (min-width:641px){.live-streams[data-cols="5"][data-has-tel="1"],.live-pane.is-quad .live-streams[data-cols="5"][data-has-tel="1"]{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}}
 @media (max-width:960px) and (min-width:641px){.live-streams[data-cols="4"][data-has-tel="1"],.live-pane.is-quad .live-streams[data-cols="4"][data-has-tel="1"]{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}}
-@media (max-width:640px){#live-pane[data-tel-solo="1"],#live-pane.is-parallel[data-has-tel="1"][data-cols="2"]{flex:none;width:100%}.live-streams[data-cols="4"][data-has-tel="1"],.live-streams[data-cols="5"][data-has-tel="1"]{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){#live-pane[data-tel-solo="1"],#live-pane.is-parallel[data-has-tel="1"][data-cols="2"]{flex:none;width:100%}}
+/* On a phone the open rooms stand under each other, none lower than 180 px, and scroll together when they need more.
+   The visits get twice that, because their filters and their summary stand above the rows. */
+@media (max-width:640px){#live-pane .live-streams:not([data-cols="1"]){grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(180px,1fr);overflow-y:auto}#live-pane .live-streams:not([data-cols="1"]) #live-col-telemetry{grid-row:span 2}#live-pane .live-streams:not([data-cols="1"]) .ls-list{overscroll-behavior:auto}}
 @media (prefers-reduced-motion:reduce){.live-state-pill.is-live .ls-dot{animation:none}.ev-ts.is-rollover,.ev-fold-ts.is-rollover,.ev-mdl-logo{transition:none}}
 
 /* v0.18.65 Single-Line Live Entries (Zero Awkward Wrapping), Min-Width Multi-Feed Horizontal Scroll & Pan Controls (+0 B cold boot) */

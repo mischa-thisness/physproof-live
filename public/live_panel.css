@@ -35,7 +35,8 @@
 .lm-nums{margin-top:4px;font-size:11px;line-height:16px;color:var(--ink-3)}
 .lm-file,.lm-more p{margin:0;font-family:var(--font-prose);font-size:12.5px;line-height:17px;color:var(--ink-2)}
 .lm-file{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lm-file.is-two{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+/* Always two lines high: names of files are long and short, and everything under them would move with each file. */
+.lm-file.is-two{min-height:34px;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .lm-tail{display:flex;align-items:flex-end;gap:6px}
 .lm-tail .lm-file{flex:1 1 auto}
 .lm-mod,.lm-link{display:inline;margin:0;padding:0;border:0;background:none;font:inherit;cursor:pointer}
