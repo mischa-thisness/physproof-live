@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Validation.CosmologyGravity.PrecisionGRTest",
   "fingerprints": {
-    "decl_sig_sha256": "111f638f655a40330aed2c46fcd72e907ca71908cc4ccdb761d84f1de6201238",
+    "decl_sig_sha256": "1e6c98014678e91ae74e2e71fb3ee9557b3a948267f108fbbe970932462b3cab",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "5edde6f1b25b1029d9c36c31d463ed592fb3edf1d3778008cedd90dd5ab85846"
+    "empirical_links_sha256": "c11df5253143b0d3eaf7f06f212146ad046104ff247f2a756f45994a29085d7e"
   },
   "coverage_tier": "kernel_only",
   "provenance": {

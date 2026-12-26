@@ -78,7 +78,7 @@
   },
   "pedagogy": {
     "physical_picture": "To simulate planets for a billion years, the size of each step's error matters less than its kind. Kick the momentum, drift the position, and no area in phase space is ever created or lost. That is what symplectic means.",
-    "paper_vs_kernel_trap": "Textbooks draw the shears and move on. Lean asks that the second derivatives be symmetric, which `HasSymmetricJacobian` records. Rounding errors in a real computer are not covered.",
+    "paper_vs_kernel_trap": "The textbook differentiates the step and calls the check straightforward. Lean asks that the second derivatives be symmetric, which `HasSymmetricJacobian` records. Rounding errors in a real computer are not covered.",
     "key_equation_ascii": "p <- p - (h/2) V'(q);   q <- q + h T'(p);   p <- p - (h/2) V'(q)",
     "glossary_anchors": [
       "assert-pure-kernel",

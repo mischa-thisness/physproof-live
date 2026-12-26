@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Atomic pure-kernel bridges coupling five B3 silicon modules.",
-    "formal_envelope": "Checks 7 kernel declarations in SiliconThermoEmpiricalLadderTest.",
+    "formal_envelope": "Checks 2 kernel declarations in SiliconThermoEmpiricalLadderTest.",
     "proof_engine": "Verified via Lean 4 kernel (have, norm_num)."
   },
   "epistemic_audit": {

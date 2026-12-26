@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Channel Capacity Beyond the Classical Limit — An imported.",
-    "formal_envelope": "Checks 40 kernel declarations in SuperDenseCodingTest.",
+    "formal_envelope": "Checks 36 kernel declarations in SuperDenseCodingTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, rw)."
   },
   "epistemic_audit": {

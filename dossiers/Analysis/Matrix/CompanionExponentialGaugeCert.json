@@ -76,7 +76,7 @@
   "open_next_step": "Prove the inverse and the determinant the same way.",
   "pedagogy": {
     "physical_picture": "The same story as its companion page, retold with nothing but whole numbers. The interest is in the trust: no axiom is used, so a very small independent checker can confirm the proof in your browser. The Pascal matrix again does the shifting.",
-    "paper_vs_kernel_trap": "Even the fact that n + 1 is not 0 uses an axiom in Lean's core library. The file proves it again without one, using `Nat.noConfusion`.",
+    "paper_vs_kernel_trap": "Even `Nat.succ_ne_zero`, the fact in Lean's core library that a successor is not 0, uses an axiom. The file proves the fact without one, using `Nat.noConfusion`.",
     "key_equation_ascii": "(C(a) * P(z))_{i,j} = (P(z) * (z*I + J))_{i,j} + defectEntry a z i j",
     "glossary_anchors": [
       "assert-pure-kernel",

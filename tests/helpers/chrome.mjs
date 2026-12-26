@@ -119,6 +119,12 @@ export async function openCdpPage(cdpPort, url) {
   try {
     await send('Page.enable');
     await send('Runtime.enable');
+    // A new tab starts on about:blank. A script still running there dies when the real page takes over.
+    const deadline = Date.now() + CDP_TIMEOUT_MS;
+    while (url !== 'about:blank' && (await evalJs('location.href')) === 'about:blank') {
+      if (Date.now() > deadline) throw new Error(`The tab stayed on about:blank: ${url}`);
+      await new Promise((r) => setTimeout(r, 10));
+    }
   } catch (err) {
     await close();
     throw err;

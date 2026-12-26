@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Validation.QuantumGravity.GravitonDispersionTest",
   "fingerprints": {
-    "decl_sig_sha256": "8e0f158e679a624e74b37fc52f210931cf8905a0b01548c112de526ea732fb95",
+    "decl_sig_sha256": "f4d1858511a326429183b18a41f16d29e5bcef654a2080616f135765139887bf",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "d92b459feb7162408c5d552cc5ea4275f2eaa99d390b317d03c26e6f7bb1010f"
+    "empirical_links_sha256": "a891147d084cb8ac2f67b5f38e8fe785dcfad894acbcc04d64769f9749dbfe4d"
   },
   "coverage_tier": "kernel_only",
   "provenance": {
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Tests graviton mass dispersion and analog Hawking ratios.",
-    "formal_envelope": "Checks 36 kernel declarations in GravitonDispersionTest.",
+    "formal_envelope": "Checks 26 kernel declarations in GravitonDispersionTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, rw)."
   },
   "epistemic_audit": {

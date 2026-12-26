@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Records the Myrheim-Meyer ratio in two dimensions, 1/4, which tells the dimension of a causal set.",
-    "formal_envelope": "Checks 55 kernel declarations in MyrheimMeyerTest.",
+    "formal_envelope": "Checks 8 kernel declarations in MyrheimMeyerTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, rw)."
   },
   "epistemic_audit": {

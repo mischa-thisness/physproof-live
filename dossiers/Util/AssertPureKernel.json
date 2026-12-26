@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "7eb0c05795b62ca4e37fd8fe3f7042c1a5ea3a8ad20ea2832963203a7d858d1c",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-    "empirical_links_sha256": "fe6f7f6c91a5d976fea9b09c68fc4598d88fec89cf7668c151d00727c8c3277b"
+    "empirical_links_sha256": "e43613934c713b6752311756fb0a8787e0338b18019b13a39f44f3ed466ee8b3"
   },
   "coverage_tier": "kernel_only",
   "provenance": {

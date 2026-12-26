@@ -128,6 +128,7 @@ export function verifyProofInSharedWorker(item, onProgress = null) {
             ok: false,
             error: msg.error || msg.report?.objection || 'Verification failed',
             report: msg.report || null,
+            trapped: msg.trapped === true,
             timings: msg.timings,
           });
         }
@@ -728,8 +729,9 @@ export function createKernelVerifier({
 
     const w = ensureWorker();
     const myId = ++reqSeq;
+    const myKey = item.key || item.decl;
     activeReq = myId;
-    activeKey = item.key || item.decl;
+    activeKey = myKey;
     syncCardHighlights(-1);
     statusEl.textContent = 'LOADING WASM…';
 
@@ -760,6 +762,8 @@ export function createKernelVerifier({
         resolve,
         onMsg(msg) {
           if (msg.id !== activeReq) return;
+          // The question before a heavy audit may have marked another card meanwhile.
+          activeKey = myKey;
           if (msg.type === 'stage') {
             if (msg.stage === 'decompressing') {
               statusEl.textContent = 'DECOMPRESSING';
@@ -782,11 +786,8 @@ export function createKernelVerifier({
             const proved = r.proves_target === true;
             const tier0 = proved && r.zero_axioms === true;
             statusEl.textContent = proved ? `VERIFIED · ${fmtMs(t.verifyMs)}` : 'FAILED';
-            if (proved && activeKey) {
-              recordVerifiedProof(activeKey, stats);
-            } else if (!proved) {
-              activeKey = null;
-            }
+            if (proved) recordVerifiedProof(myKey, stats);
+            else activeKey = null;
             syncCardHighlights(null);
 
             const cert = document.createElement('div');

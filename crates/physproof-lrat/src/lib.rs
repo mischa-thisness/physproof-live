@@ -1256,7 +1256,7 @@ pub extern "C" fn q411_rv64_dot_exec(w_off: u32, x_off: u32, len: u32) -> i32 {
 
 /// Write a deterministic 258-byte TOPLOC-compatible activation commitment into `SCRATCH_BUF[out_off..out_off+258]`.
 /// Input: `act_len` signed `i16_le` Q4.11 activations at `SCRATCH_BUF[act_off..act_off + act_len*2]`.
-/// Proves execution provenance (`y = f_W(x)`) ONLY; NEVER proves safety (`Safe(y)`).
+/// Shows nothing about `y = f_W(x)` unless the activations come from a run of that model; NEVER proves safety (`Safe(y)`).
 #[no_mangle]
 pub extern "C" fn toploc_commit_write(act_off: u32, act_len: u32, out_off: u32) -> u32 {
     if act_len == 0 || act_len > 2048 {
@@ -1322,7 +1322,7 @@ pub extern "C" fn toploc_commit_write(act_off: u32, act_len: u32, out_off: u32) 
 }
 
 /// Verify a 258-byte TOPLOC commitment against activations in `SCRATCH_BUF`.
-/// Returns `0` iff valid provenance (`y = f_W(x)`), `1` on bad length/header, `2` on mismatch.
+/// Returns `0` iff the commitment belongs to these activations, `1` on bad length/header, `2` on mismatch.
 #[no_mangle]
 pub extern "C" fn toploc_commit_check(
     act_off: u32,

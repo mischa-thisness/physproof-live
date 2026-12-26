@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Checks formulas of the Page-Wootters clock against its ideal visibility of 1.",
-    "formal_envelope": "Checks 42 kernel declarations in PageWoottersTimeEmergenceTest.",
+    "formal_envelope": "Checks 21 kernel declarations in PageWoottersTimeEmergenceTest.",
     "proof_engine": "Verified via Lean 4 kernel (rw, intro)."
   },
   "epistemic_audit": {

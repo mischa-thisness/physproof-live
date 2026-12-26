@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Validation.QuantumInfo.AharonovBohmTest",
   "fingerprints": {
-    "decl_sig_sha256": "5f1e1ecae6d33455415c91e4e6227c1c7c1a5b3450105251e3df804c527b21d0",
+    "decl_sig_sha256": "b48edc613dca4906cf3b70074d14dc3a5bb29b4029e748cac10936dcf6433443",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "53267ef4f2a2495c7469a69304b0ed3e84fcfdd2da8dda008e6d0bd396e932e2"
+    "empirical_links_sha256": "e30a15e5621ed503595b93046ca37960d9db4011dda795d05c1a68ca87bb3cfd"
   },
   "coverage_tier": "kernel_only",
   "provenance": {
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Physical Reality of the Gauge Potential — The Aharonov-Bohm.",
-    "formal_envelope": "Checks 28 kernel declarations in AharonovBohmTest.",
+    "formal_envelope": "Checks 27 kernel declarations in AharonovBohmTest.",
     "proof_engine": "Verified via Lean 4 kernel (rw, norm_num)."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
-      "PhysProof.aharonov_bohm_no_effect_falsified"
+      "PhysProof.aharonov_bohm_half_period_falsified"
     ],
     "audit_notes": "Deterministic kernel_only harness audit (28 decls, grade=none)."
   },
@@ -94,7 +94,7 @@
     "os_rom": null,
     "featured_decls": [
       {
-        "decl": "aharonov_bohm_phase_ratio",
+        "decl": "aharonov_bohm_flux_period_ratio",
         "role": "primary"
       }
     ]

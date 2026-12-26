@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "EHT M87* & Sgr A* vs Kerr Geometry — Three black-hole-shadow.",
-    "formal_envelope": "Checks 59 kernel declarations in BlackHoleShadowTest.",
+    "formal_envelope": "Checks 57 kernel declarations in BlackHoleShadowTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, simp)."
   },
   "epistemic_audit": {

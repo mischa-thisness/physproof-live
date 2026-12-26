@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.QuantumInfo.IdentityCapacityBenchmark",
   "fingerprints": {
-    "decl_sig_sha256": "ac32644bc92e0c775f442946b1f63fa5b37fa9bc0e4d70b504515d7901aa3986",
+    "decl_sig_sha256": "794963780ae9662c0d9c839045f80b33f02f77265eb79e725a9401681a9a583b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Matches the one-bit Holevo benchmark to operational identity-channel capacity.",
-    "formal_envelope": "Checks 18 kernel declarations in IdentityCapacityBenchmark.",
+    "formal_envelope": "Checks 17 kernel declarations in IdentityCapacityBenchmark.",
     "proof_engine": "Verified via Lean 4 kernel (rw, simp)."
   },
   "epistemic_audit": {

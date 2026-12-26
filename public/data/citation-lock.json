@@ -1,13 +1,13 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2026-12-25T19:52:16Z",
+  "generated_at_utc": "2026-12-26T03:44:53Z",
   "sources": {
-    "references_bib_sha256": "2a4eec3d5d14c796e45f209727e54dbcea31f6ca77b24e8e6513e778902abec7",
-    "tag_registry_sha256": "776d55e03aa9674f400b45323ba7098f7c5d6cf22751fe8a283b30b2dfc38f62",
-    "validation_dois_sha256": "64d06a88e184f4cc4ac8a76e60eefde72e2e562bc9f0b2770fa1d6af224c5e23",
-    "validation_doi_count": 203,
-    "references_bib_count": 405,
-    "total_canonical_entries": 592
+    "references_bib_sha256": "110ce6655fcd932448a3da2dc7953003de1c6d1ea8cdb0cbed56b95f8b7ef2c5",
+    "tag_registry_sha256": "b91f12de46b9607bdb5e0bf6839f3879b098df177bb0e6b2ed930e275e920190",
+    "validation_dois_sha256": "b29f1a991e39b71746e99c46ad05d7a8a93ea2df61fd314ab649a98de720fb51",
+    "validation_doi_count": 196,
+    "references_bib_count": 406,
+    "total_canonical_entries": 589
   },
   "bib_to_canonical": {
     "Aaronson2020": "doi:10.1145/3427361.3427369",
@@ -408,6 +408,7 @@
     "YingchareonthawornchaiZuzic2026": "arxiv:2612.15100",
     "Yoshida1990": "doi:10.1016/0375-9601(90)90092-3",
     "ZeilbergerZudilin2020": "doi:10.2140/moscow.2020.9.407",
+    "Zhang2010HOM": "doi:10.1143/jjap.49.064401",
     "Zhang2018CROWN": "arxiv:1811.00866",
     "Zhang2022DIQKD": "doi:10.1038/s41586-022-04891-y",
     "ZhangGlancyKnill2011": "doi:10.1103/physreva.84.062118",
@@ -3431,6 +3432,7 @@
       "kind": "doi",
       "identifier": "10.1007/978-3-662-03444-6",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -6397,38 +6399,6 @@
       "semantic_match": true,
       "notes": ""
     },
-    "doi:10.1038/38241": {
-      "canonical_key": "doi:10.1038/38241",
-      "kind": "doi",
-      "identifier": "10.1038/38241",
-      "stores": [
-        "validation"
-      ],
-      "bib_keys": [],
-      "files": [
-        "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean"
-      ],
-      "source_sha256": "c3d9380c9683234c374311cc249e62002c4fed06af21d4770685518e67abb950",
-      "status": "verified",
-      "retracted": false,
-      "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
-      "resolved": {
-        "title": "Direct observation of a fractional charge",
-        "authors": [
-          "de-Picciotto, R.",
-          "Reznikov, M.",
-          "Heiblum, M.",
-          "Umansky, V.",
-          "Bunin, G.",
-          "Mahalu, D."
-        ],
-        "year": 1997,
-        "container": "Nature"
-      },
-      "semantic_match": true,
-      "notes": "validation_only_doi"
-    },
     "doi:10.1038/nature01997": {
       "canonical_key": "doi:10.1038/nature01997",
       "kind": "doi",
@@ -6460,68 +6430,6 @@
       },
       "semantic_match": true,
       "notes": ""
-    },
-    "doi:10.1038/nature06257": {
-      "canonical_key": "doi:10.1038/nature06257",
-      "kind": "doi",
-      "identifier": "10.1038/nature06257",
-      "stores": [
-        "validation"
-      ],
-      "bib_keys": [],
-      "files": [
-        "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean"
-      ],
-      "source_sha256": "931b9bee0e160489f903fed7ea3b7a1245c5557aacb026a2a8ddd7b39ae4f545",
-      "status": "verified",
-      "retracted": false,
-      "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
-      "resolved": {
-        "title": "Entanglement-free Heisenberg-limited phase estimation",
-        "authors": [
-          "Higgins, B. L.",
-          "Berry, D. W.",
-          "Bartlett, S. D.",
-          "Wiseman, H. M.",
-          "Pryde, G. J."
-        ],
-        "year": 2007,
-        "container": "Nature"
-      },
-      "semantic_match": true,
-      "notes": "validation_only_doi"
-    },
-    "doi:10.1038/nature06855": {
-      "canonical_key": "doi:10.1038/nature06855",
-      "kind": "doi",
-      "identifier": "10.1038/nature06855",
-      "stores": [
-        "validation"
-      ],
-      "bib_keys": [],
-      "files": [
-        "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean"
-      ],
-      "source_sha256": "681e228b5eaa913abc2217856e3bd522173ae6919e6a8332e3bdecd5010d9002",
-      "status": "verified",
-      "retracted": false,
-      "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
-      "resolved": {
-        "title": "Observation of a quarter of an electron charge at the ν = 5/2 quantum Hall state",
-        "authors": [
-          "Dolev, M.",
-          "Heiblum, M.",
-          "Umansky, V.",
-          "Stern, Ady",
-          "Mahalu, D."
-        ],
-        "year": 2008,
-        "container": "Nature"
-      },
-      "semantic_match": true,
-      "notes": "validation_only_doi"
     },
     "doi:10.1038/nature08172": {
       "canonical_key": "doi:10.1038/nature08172",
@@ -6696,40 +6604,6 @@
       "semantic_match": true,
       "notes": ""
     },
-    "doi:10.1038/nature23655": {
-      "canonical_key": "doi:10.1038/nature23655",
-      "kind": "doi",
-      "identifier": "10.1038/nature23655",
-      "stores": [
-        "validation"
-      ],
-      "bib_keys": [],
-      "files": [
-        "PhysProof/Validation/InformationTheoryBenchmarksTest.lean"
-      ],
-      "source_sha256": "b290df6bffaed6be616a219b9b8c880fcd1caaae238649aa620cacda26ae4098",
-      "status": "verified",
-      "retracted": false,
-      "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
-      "resolved": {
-        "title": "Satellite-to-ground quantum key distribution",
-        "authors": [
-          "Liao, Sheng-Kai",
-          "Cai, Wen-Qi",
-          "Liu, Wei-Yue",
-          "Zhang, Liang",
-          "Li, Yang",
-          "Ren, Ji-Gang",
-          "Yin, Juan",
-          "Shen, Qi"
-        ],
-        "year": 2017,
-        "container": "Nature"
-      },
-      "semantic_match": true,
-      "notes": "validation_only_doi"
-    },
     "doi:10.1038/nature23675": {
       "canonical_key": "doi:10.1038/nature23675",
       "kind": "doi",
@@ -6766,6 +6640,36 @@
       },
       "semantic_match": true,
       "notes": ""
+    },
+    "doi:10.1038/ncomms4868": {
+      "canonical_key": "doi:10.1038/ncomms4868",
+      "kind": "doi",
+      "identifier": "10.1038/ncomms4868",
+      "stores": [
+        "validation"
+      ],
+      "bib_keys": [],
+      "files": [
+        "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean"
+      ],
+      "source_sha256": "68f42bd617c152c4020901300dfa08550e83f4560a5683de2964342cfcfcb208",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-26T03:44:53Z",
+      "resolved": {
+        "title": "Aharonov–Bohm effect in the tunnelling of a quantum rotor in a linear Paul trap",
+        "authors": [
+          "Noguchi, Atsushi",
+          "Shikano, Yutaka",
+          "Toyoda, Kenji",
+          "Urabe, Shinji"
+        ],
+        "year": 2014,
+        "container": "Nature Communications"
+      },
+      "semantic_match": true,
+      "notes": "validation_only_doi"
     },
     "doi:10.1038/nphoton.2014.218": {
       "canonical_key": "doi:10.1038/nphoton.2014.218",
@@ -6907,15 +6811,12 @@
       "kind": "doi",
       "identifier": "10.1038/nphys1821",
       "stores": [
-        "references.bib",
-        "validation"
+        "references.bib"
       ],
       "bib_keys": [
         "Toyabe2010"
       ],
-      "files": [
-        "PhysProof/Validation/InformationEngineTest.lean"
-      ],
+      "files": [],
       "source_sha256": "a8ee3e31b61a083ee0af14a2feab4ddf8815d3230d434ad3b3c08dd7733088aa",
       "status": "verified",
       "retracted": false,
@@ -6964,33 +6865,6 @@
       },
       "semantic_match": true,
       "notes": ""
-    },
-    "doi:10.1038/nphys3863": {
-      "canonical_key": "doi:10.1038/nphys3863",
-      "kind": "doi",
-      "identifier": "10.1038/nphys3863",
-      "stores": [
-        "validation"
-      ],
-      "bib_keys": [],
-      "files": [
-        "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean"
-      ],
-      "source_sha256": "d433199a2d7f8da2b0f70a3f5d936982d788e46df065a3f72cc89a7918991855",
-      "status": "verified",
-      "retracted": false,
-      "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
-      "resolved": {
-        "title": "Observation of quantum Hawking radiation and its entanglement in an analogue black hole",
-        "authors": [
-          "Steinhauer, Jeff"
-        ],
-        "year": 2016,
-        "container": "Nature Physics"
-      },
-      "semantic_match": true,
-      "notes": "validation_only_doi"
     },
     "doi:10.1038/nphys919": {
       "canonical_key": "doi:10.1038/nphys919",
@@ -9441,7 +9315,6 @@
       ],
       "bib_keys": [],
       "files": [
-        "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
         "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean"
       ],
       "source_sha256": "30dd859d7b495e94b5007999581512846eacec24df3d7a377d8ae9c5998d3545",
@@ -10909,15 +10782,12 @@
       "kind": "doi",
       "identifier": "10.1103/physrevlett.113.030601",
       "stores": [
-        "references.bib",
-        "validation"
+        "references.bib"
       ],
       "bib_keys": [
         "Koski2014"
       ],
-      "files": [
-        "PhysProof/Validation/InformationEngineTest.lean"
-      ],
+      "files": [],
       "source_sha256": "96c11c2cb150f2888af5bc755ed2682d7840a0d437b06db64c826bba9e3f1a70",
       "status": "verified",
       "retracted": false,
@@ -12020,15 +11890,12 @@
       "identifier": "10.1103/physrevlett.40.1727",
       "stores": [
         "TagRegistry.lean",
-        "references.bib",
-        "validation"
+        "references.bib"
       ],
       "bib_keys": [
         "BishopReppy1978"
       ],
-      "files": [
-        "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean"
-      ],
+      "files": [],
       "source_sha256": "c26243ffc99498e8510e64830f3666eed36a19a2cd57c62d7abae3f4e35b3e52",
       "status": "verified",
       "retracted": false,
@@ -12190,39 +12057,6 @@
       "semantic_match": true,
       "notes": ""
     },
-    "doi:10.1103/physrevlett.56.792": {
-      "canonical_key": "doi:10.1103/physrevlett.56.792",
-      "kind": "doi",
-      "identifier": "10.1103/physrevlett.56.792",
-      "stores": [
-        "validation"
-      ],
-      "bib_keys": [],
-      "files": [
-        "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean"
-      ],
-      "source_sha256": "393963203b754476d40f9344f313a48ede97face56d72bdb956ee7a8d21c5ace",
-      "status": "verified",
-      "retracted": false,
-      "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
-      "resolved": {
-        "title": "Evidence for Aharonov-Bohm effect with magnetic field completely shielded from electron wave",
-        "authors": [
-          "Tonomura, Akira",
-          "Osakabe, Nobuyuki",
-          "Matsuda, Tsuyoshi",
-          "Kawasaki, Takeshi",
-          "Endo, Junji",
-          "Yano, Shinichiro",
-          "Yamada, Hiroji"
-        ],
-        "year": 1986,
-        "container": "Physical Review Letters"
-      },
-      "semantic_match": true,
-      "notes": "validation_only_doi"
-    },
     "doi:10.1103/physrevlett.58.908": {
       "canonical_key": "doi:10.1103/physrevlett.58.908",
       "kind": "doi",
@@ -12262,15 +12096,12 @@
       "kind": "doi",
       "identifier": "10.1103/physrevlett.59.2044",
       "stores": [
-        "references.bib",
-        "validation"
+        "references.bib"
       ],
       "bib_keys": [
         "HongOuMandel1987"
       ],
-      "files": [
-        "PhysProof/Validation/QuantumInfo/HOMDipTest.lean"
-      ],
+      "files": [],
       "source_sha256": "0fd80d59b9f5ce7dba91958ddef8df9712858f706cffc5622ad3b52a83e7012d",
       "status": "verified",
       "retracted": false,
@@ -12759,36 +12590,6 @@
         "title": "Quasinormal Modes, the Area Spectrum, and Black Hole Entropy",
         "authors": [
           "Dreyer, Olaf"
-        ],
-        "year": 2003,
-        "container": "Physical Review Letters"
-      },
-      "semantic_match": true,
-      "notes": "validation_only_doi"
-    },
-    "doi:10.1103/physrevlett.91.050402": {
-      "canonical_key": "doi:10.1103/physrevlett.91.050402",
-      "kind": "doi",
-      "identifier": "10.1103/physrevlett.91.050402",
-      "stores": [
-        "validation"
-      ],
-      "bib_keys": [],
-      "files": [
-        "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean"
-      ],
-      "source_sha256": "21a2ea9b1c0d4ff005b1e9617d5548d7cf5988aaaf9368f1c802fdbbf0d80f34",
-      "status": "verified",
-      "retracted": false,
-      "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
-      "resolved": {
-        "title": "Measurement of the Casimir Force between Dissimilar Metals",
-        "authors": [
-          "Decca, R. S.",
-          "López, D.",
-          "Fischbach, E.",
-          "Krause, D. E."
         ],
         "year": 2003,
         "container": "Physical Review Letters"
@@ -13888,6 +13689,34 @@
       "semantic_match": true,
       "notes": "validation_only_doi"
     },
+    "doi:10.1126/science.267.5200.1010": {
+      "canonical_key": "doi:10.1126/science.267.5200.1010",
+      "kind": "doi",
+      "identifier": "10.1126/science.267.5200.1010",
+      "stores": [
+        "validation"
+      ],
+      "bib_keys": [],
+      "files": [
+        "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean"
+      ],
+      "source_sha256": "632a06f82b503f416c01f7ceb64d2da66507562bfb42709ea7d67686312b9c38",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-26T03:44:53Z",
+      "resolved": {
+        "title": "Resonant Tunneling in the Quantum Hall Regime: Measurement of Fractional Charge",
+        "authors": [
+          "Goldman, V. J.",
+          "Su, B."
+        ],
+        "year": 1995,
+        "container": "Science"
+      },
+      "semantic_match": true,
+      "notes": "validation_only_doi"
+    },
     "doi:10.1126/science.aan3211": {
       "canonical_key": "doi:10.1126/science.aan3211",
       "kind": "doi",
@@ -14172,6 +14001,34 @@
       "semantic_match": true,
       "notes": "validation_only_doi"
     },
+    "doi:10.1139/p68-021": {
+      "canonical_key": "doi:10.1139/p68-021",
+      "kind": "doi",
+      "identifier": "10.1139/p68-021",
+      "stores": [
+        "validation"
+      ],
+      "bib_keys": [],
+      "files": [
+        "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean"
+      ],
+      "source_sha256": "9626016c76f1809053e5fa65058ec7c0d233b5f2096e0ca04306a701db72c61e",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-26T03:44:53Z",
+      "resolved": {
+        "title": "Temperature dependence of the energy gap in superconducting Al–Al<sub>2</sub>O<sub>3</sub>–Al tunnel junctions",
+        "authors": [
+          "Blackford, B. L.",
+          "March, R. H."
+        ],
+        "year": 1968,
+        "container": "Canadian Journal of Physics"
+      },
+      "semantic_match": true,
+      "notes": "validation_only_doi"
+    },
     "doi:10.1140/epjc/s10052-010-1470-8": {
       "canonical_key": "doi:10.1140/epjc/s10052-010-1470-8",
       "kind": "doi",
@@ -14352,6 +14209,41 @@
         ],
         "year": 2026,
         "container": "International Journal of Modern Physics A"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1143/jjap.49.064401": {
+      "canonical_key": "doi:10.1143/jjap.49.064401",
+      "kind": "doi",
+      "identifier": "10.1143/jjap.49.064401",
+      "stores": [
+        "references.bib",
+        "validation"
+      ],
+      "bib_keys": [
+        "Zhang2010HOM"
+      ],
+      "files": [
+        "PhysProof/Validation/QuantumInfo/HOMDipTest.lean"
+      ],
+      "source_sha256": "6f6866d5280909d0c8e69f0e185a9d70267c6ebf1641b11a7e15c05af0819a91",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-26T03:44:53Z",
+      "resolved": {
+        "title": "Hong–Ou–Mandel Dip Using Degenerate Photon Pairs from a Single Periodically Poled Lithium Niobate Waveguide with Integrated Mode Demultiplexer",
+        "authors": [
+          "Zhang, Qiang",
+          "Takesue, Hiroki",
+          "Langrock, Carsten",
+          "Xie, Xiuping",
+          "Fejer, Martin M.",
+          "Yamamoto, Yoshihisa"
+        ],
+        "year": 2010,
+        "container": "Japanese Journal of Applied Physics"
       },
       "semantic_match": true,
       "notes": ""
@@ -15605,8 +15497,7 @@
       ],
       "bib_keys": [],
       "files": [
-        "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-        "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean"
+        "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean"
       ],
       "source_sha256": "0e4170b4decf5891494499a8ba1762e1a1492df6b2a615e187ce365c51944f98",
       "status": "verified",

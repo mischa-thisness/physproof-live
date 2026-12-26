@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Cross-experiment consistency and reproducibility proofs.",
-    "formal_envelope": "Checks 38 kernel declarations in CrossValidation.",
+    "formal_envelope": "Checks 34 kernel declarations in CrossValidation.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, rw)."
   },
   "epistemic_audit": {

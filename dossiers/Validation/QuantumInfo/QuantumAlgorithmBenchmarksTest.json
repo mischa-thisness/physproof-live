@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Validation.QuantumInfo.QuantumAlgorithmBenchmarksTest",
   "fingerprints": {
-    "decl_sig_sha256": "27b2adcb2ec6b41ed457bf0d0294f39a41ca05c58b54e953dc7502ce54b2557b",
+    "decl_sig_sha256": "696ab5cf94a686fb176d871aa837f41bed9e5ed72e0abb2eee3c41dabf28f2f4",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "1312bab9b4e04aa191b6c49e32458a1a8f26540e98b9842372aa8bd868db06cc"
+    "empirical_links_sha256": "c57bcf8fefe7f663425e320d891b02671496c3fd9362298853c775ac8321674c"
   },
   "coverage_tier": "kernel_only",
   "provenance": {
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Checks the optimal number of Grover steps and a measured Heisenberg scaling.",
-    "formal_envelope": "Checks 40 kernel declarations in QuantumAlgorithmBenchmarksTest.",
+    "formal_envelope": "Checks 25 kernel declarations in QuantumAlgorithmBenchmarksTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, rw)."
   },
   "epistemic_audit": {

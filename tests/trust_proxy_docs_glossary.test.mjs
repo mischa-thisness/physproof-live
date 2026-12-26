@@ -429,11 +429,12 @@ test('Wave 3C: Sanctuary md_viewer.js backtick IDs, TRUST.md HUD provenance stat
 
   const hFallback = evaluateTrustContractHud(sampleTrust, null, null, { repo: 'physproof', ref: 'main' });
   assert.equal(hFallback.state, 'FALLBACK');
-  assert.equal(hFallback.verdict, 'CONTRACT VERIFIED');
+  assert.equal(hFallback.verdict, 'NOT CHECKED');
   assert.ok(hFallback.provenanceLabel.startsWith('SOURCE: STATIC FALLBACK @ 255e15e'));
 
   const hPartly = evaluateTrustContractHud(sampleTrust, { head_sha: '255e15ed', trust_surface: {} }, proofs85, { repo: 'physproof' });
   assert.equal(hPartly.summary, '2 Tier-A ratchets (1/2 live)', 'a limit without a live value is not counted as checked');
+  assert.equal(hPartly.verdict, '1 OF 2 LIMITS CHECKED');
 
   for (const row of ['| `lines` | `<` | `2500` | a gate |', '| `lines` | `< 2500` | a gate |', 'lines: < 2500']) {
     const contractLine = (lines) =>

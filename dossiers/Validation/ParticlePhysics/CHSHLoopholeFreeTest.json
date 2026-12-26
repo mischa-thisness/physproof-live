@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Checks that the CHSH values of Hensen 2015 and Storz 2023 exceed the local limit of 2.",
-    "formal_envelope": "Checks 53 kernel declarations in CHSHLoopholeFreeTest.",
+    "formal_envelope": "Checks 39 kernel declarations in CHSHLoopholeFreeTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, simp)."
   },
   "epistemic_audit": {

@@ -36,7 +36,7 @@
     "lineage": {
       "origin": {
         "bib_key": "Takesaki1970",
-        "ref": "Main theorem",
+        "ref": "Theorem 10.1 (the fundamental theorem)",
         "role": "Publishes the first full proof."
       },
       "direct_formalized_source": {

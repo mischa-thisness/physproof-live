@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { GLOSSARY_ENTRIES } from '../public/glossary_data.js';
 import { analyzeLeanSource } from '../public/lean_viewer.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -550,6 +551,23 @@ test('extract_physproof.py: a figure without its source is left out, and Gate 15
   assert.deepEqual(actualsOf(meta), others);
   assert.deepEqual(Object.keys(meta.trust_surface.system), ['scanned', 'trust_url']);
   assert.equal(meta.trust_surface.system.scanned, false);
+});
+
+test('gate15 reads the links of the glossary, so a target that does not exist is caught', () => {
+  const read = 'import json, sys; sys.path.insert(0, sys.argv[1]); import gate15_trust_parity as g; print(json.dumps(g._extract_js_glossary_entries(open(sys.argv[2], encoding="utf-8").read())))';
+  const entries = JSON.parse(
+    execFileSync('python3', ['-B', '-c', read, path.join(ROOT, 'scripts'), path.join(ROOT, 'public', 'glossary_data.js')], { encoding: 'utf8' })
+  );
+  const found = new Map(entries.map((entry) => [entry.id, entry]));
+  assert.deepEqual(entries.map(({ id }) => id), GLOSSARY_ENTRIES.map(({ id }) => id));
+  for (const { id, sources, docs, prereqs, next } of GLOSSARY_ENTRIES) {
+    const entry = found.get(id);
+    const targets = new Set(entry.sources.map(({ target }) => target));
+    const paths = new Set(entry.docs.map((doc) => doc.path));
+    assert.ok(sources.every(({ target }) => targets.has(target)), `${id}: a source is missing`);
+    assert.ok(docs.every((doc) => paths.has(doc.path)), `${id}: a document is missing`);
+    assert.deepEqual([entry.prereqs, entry.next], [prereqs, next], id);
+  }
 });
 
 test('extract_physproof.py --stamp-trust: only the values in the tables change, and all of them or none', async (t) => {

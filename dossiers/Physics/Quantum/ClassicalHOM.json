@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "ab4bee9eb02942ffc34bef1aa63d6f66bce6caf1e0d79ea90c35bb39ead556c2",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "4ed7927a4604017b726df8019c8829a155698f1b2112b4746e57fa772fc338ef"
+    "empirical_links_sha256": "8c4a40c94d4aa3913cbba0d8b907d10d7a6016534237f5270a20419439875bee"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -29,7 +29,8 @@
   "literature": {
     "bib_keys": [
       "HongOuMandel1987",
-      "PhysProof2026"
+      "PhysProof2026",
+      "Zhang2010HOM"
     ],
     "lineage": {
       "origin": {
@@ -63,32 +64,32 @@
         "validation_module": "PhysProof.Validation.QuantumInfo.HOMDipTest",
         "validation_theorem": "PhysProof.hom_w7_randomized_mixture_and_phase_average_matches_derived",
         "theory_decl": "PhysProof.Quantum.ClassicalHOM.Mixture.Randomized",
-        "measurement_decl": "PhysProof.hom_dip_hom_1987",
-        "citation_key": "doi:10.1103/physrevlett.59.2044"
+        "measurement_decl": "PhysProof.hom_dip_zhang_2010",
+        "citation_key": "doi:10.1143/jjap.49.064401"
       },
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.HOMDipTest",
-        "validation_theorem": "PhysProof.hom_1987_excludes_randomized_classical_model",
+        "validation_theorem": "PhysProof.hom_2010_excludes_randomized_classical_model",
         "theory_decl": "PhysProof.Quantum.ClassicalHOM.Mixture.visibility_bounds",
-        "measurement_decl": "PhysProof.hom_dip_hom_1987",
-        "citation_key": "doi:10.1103/physrevlett.59.2044"
+        "measurement_decl": "PhysProof.hom_dip_zhang_2010",
+        "citation_key": "doi:10.1143/jjap.49.064401"
       }
     ],
     "corpus_validation_links": [],
     "benchmarks": [
       {
-        "experiment": "The first photon dip",
-        "bib_key": "HongOuMandel1987",
-        "citation_key": "doi:10.1103/physrevlett.59.2044",
-        "year": 1987,
-        "method_apparatus": "Photon pairs from a crystal, with an adjustable delay.",
-        "measured_value": "0.83",
+        "experiment": "Photon pairs from a crystal waveguide",
+        "bib_key": "Zhang2010HOM",
+        "citation_key": "doi:10.1143/jjap.49.064401",
+        "year": 2010,
+        "method_apparatus": "Photon pairs at one telecom wavelength, with an adjustable delay.",
+        "measured_value": "0.80",
         "error_budget": {
-          "stat_1sigma": "0.05",
+          "stat_1sigma": "0.09",
           "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
-        "agreement_sigma": "6.6 errors above the classical limit of 1/2",
+        "agreement_sigma": "3.3 errors above the classical limit of 1/2",
         "falsifies_rivals": [
           "Light as classical waves with random phase"
         ],

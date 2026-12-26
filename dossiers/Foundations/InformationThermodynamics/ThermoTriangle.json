@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationThermodynamics.ThermoTriangle",
   "fingerprints": {
-    "decl_sig_sha256": "7b7e9130d8c1b7ff471cc1e97c4eedab6a45c9bd91a6b9bac6d0c0c3065b4b5c",
+    "decl_sig_sha256": "869b8ce43ad74f0b5653b5481c8988b0c73a0b8fa896b496a31d49f9b1841f16",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

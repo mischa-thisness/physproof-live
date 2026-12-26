@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Validation.QuantumGravity.LorentzViolationGRBTest",
   "fingerprints": {
-    "decl_sig_sha256": "20d48873831cd5451853bebc9050864134b8223a5b1259f6a9a03c8abff10cbe",
+    "decl_sig_sha256": "fdf0fa0edc30baed8b939cfff53b1dc621fd6bc30978b629d40a963eb7415cf7",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "720b1693b210ecc937c208ea326470f404bff9fa46ba5914ed8681be1cccdbd5"
+    "empirical_links_sha256": "4187eb4facb5ebf5e99f7e229dfe848e387094fbeeeffdb6a744aef7b54dff66"
   },
   "coverage_tier": "kernel_only",
   "provenance": {
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Checks a recorded lower limit for the energy at which space could slow light.",
-    "formal_envelope": "Checks 46 kernel declarations in LorentzViolationGRBTest.",
+    "formal_envelope": "Checks 40 kernel declarations in LorentzViolationGRBTest.",
     "proof_engine": "Verified via Lean 4 kernel (rw, simp)."
   },
   "epistemic_audit": {

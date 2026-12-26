@@ -82,7 +82,7 @@
   },
   "pedagogy": {
     "physical_picture": "In principle an operation confined to a laboratory can bring the vacuum close to any state anywhere, even one behind the Moon. It is no recipe for signalling, since it cannot be done with certainty. This is the Reeh-Schlieder theorem, and it works because positive energy makes correlations analytic.",
-    "paper_vs_kernel_trap": "The headline is the mathematical engine, not the physical statement. Papers skip the step from one variable at a time to all together; `analyticOnNhd_of_differentiableOn` assumes the joint derivative and does not prove Hartogs' harder theorem.",
+    "paper_vs_kernel_trap": "The headline is the mathematical engine, not the physical statement. Witten's notes move one variable at a time, to avoid a theorem about several variables; `analyticOnNhd_of_differentiableOn` treats all of them together. It assumes the joint derivative and does not prove Hartogs' harder theorem.",
     "key_equation_ascii": "f(c + h) = average over circles of  prod_i 1 / (1 - h_i / z_i) * f(c + z)",
     "glossary_anchors": [
       "aqft-wightman"

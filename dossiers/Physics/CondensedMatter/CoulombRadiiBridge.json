@@ -63,7 +63,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Ground states of neutral atoms with non-relativistic electrons and Coulomb forces, in atomic units. First the nuclear charge goes to infinity, then m, the number of electrons left outside the radius.",
       "where_idealization_breaks": [
-        "Real heavy atoms terminate at Z <= 118 where relativistic s-orbital contraction and d/f-orbital expansion reshape."
+        "The heaviest atom known has Z = 118. In such heavy atoms relativity shrinks the s orbitals and widens the d and f orbitals."
       ],
       "missing_omnibus_upgrade": null
     }
