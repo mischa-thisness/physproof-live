@@ -679,6 +679,39 @@ def _is_guarded_check(code_only: str, match_start: int) -> bool:
     return False
 
 
+# `--` comments in Lean files of our own, as of 2026-12-25. The number may only fall. ThirdParty/ keeps its authors' comments.
+NARRATION_COMMENT_CEILING = {
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean": 5,
+    "PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean": 3,
+    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean": 1,
+}
+# The limits of PhysProof/Util/HeadlineScope.lean and PhysTagAttribute.lean. Lean finds a longer text only in the root build,
+# after about two hours.
+HEADLINE_TEXT_LIMITS = {"grade": 60, "source": 200, "not_verified": 160}
+TAG_COMMENT_LIMIT = 24
+_LEAN_STR = r'"((?:[^"\\]|\\.|\\\n)*)"'
+_HEADLINE_FIELD_RE = re.compile(r"\((grade|source|not_verified)\s*:=\s*(?:[a-z_]+\s+)?" + _LEAN_STR, re.S)
+_TAG_COMMENT_RE = re.compile(r'^add_to_(?:phys_tag "PP-\d{4}"|lit_ref \S+ "[^"\n]*") ' + _LEAN_STR, re.M)
+_LEAN_ESCAPE_RE = re.compile(r"\\(\n\s*|.)", re.S)
+
+
+def check_headline_texts(rel: str, src: str, violations: dict[str, list[str]]) -> None:
+    """Text lengths that Lean itself checks, but only in the root build."""
+    if "/Validation/" not in rel:
+        return
+
+    def report(m: re.Match[str], text: str, name: str, limit: int) -> None:
+        text = _LEAN_ESCAPE_RE.sub(lambda e: "" if e.group(1).startswith("\n") else e.group(1), text)
+        if len(text) > limit:
+            ln = src.count("\n", 0, m.start()) + 1
+            violations["headline_text_length"].append(f"{rel}:{ln}: {name} has {len(text)} characters, at most {limit} are allowed")
+
+    for m in _HEADLINE_FIELD_RE.finditer(src):
+        report(m, m.group(2), f"`{m.group(1)}` text", HEADLINE_TEXT_LIMITS[m.group(1)])
+    for m in _TAG_COMMENT_RE.finditer(src):
+        report(m, m.group(1), "tag or reference comment", TAG_COMMENT_LIMIT)
+
+
 def check_file(
     rel: str,
     src: str,
@@ -757,6 +790,28 @@ def check_file(
                     violations["stray_decl_docstring"].append(
                         f"{rel}:{b.start_line}: non-#guard_msgs `/-- ... -/` docstring"
                     )
+
+    # 3b. No `--` narration comments
+    if rel.startswith("PhysProof/") and not rel.startswith("PhysProof/ThirdParty/"):
+        src_lines = src.splitlines()
+        masked = code_only.splitlines()
+        inside = [(b.start_idx, b.end_idx) for b in blocks]
+        hits, pos = [], 0
+        for ln, line in enumerate(src_lines, 1):
+            at = line.find("--")
+            while at >= 0:
+                here = pos + at
+                if not line[at - 1 : at + 2].startswith("/-") and not any(a <= here < b for a, b in inside):
+                    if not masked[ln - 1][at:].strip():
+                        hits.append(ln)
+                    break
+                at = line.find("--", at + 2)
+            pos += len(line) + 1
+        if len(hits) > NARRATION_COMMENT_CEILING.get(rel, 0):
+            violations["narration_comment"].extend(f"{rel}:{ln}: `--` comment; say it in the header or in the page" for ln in hits)
+
+    # 3c. Text limits of headlines and tags
+    check_headline_texts(rel, src, violations)
 
     # 4. Zero stray `#check` / `#print axioms`
     if rel not in CHECK_ALLOWLIST:
@@ -1247,7 +1302,7 @@ def run_self_test() -> None:
         "@[aesop norm unsafe apply] theorem ok : True := trivial\n"
     )
     v_clean: dict[str, list[str]] = defaultdict(list)
-    check_file("PhysProof/Clean.lean", clean_src, set(), v_clean)
+    check_file("PhysProof/ThirdParty/Clean.lean", clean_src, set(), v_clean)
     assert not v_clean, f"False positive on clean sample: {dict(v_clean)}"
 
     # Adversarial zero-ceiling escape hatches MUST fail closed
@@ -1290,6 +1345,15 @@ def run_self_test() -> None:
         check_file("PhysProof/BadHeader.lean", bad_hdr, set(), v_hdr)
         assert v_hdr.get("module_docstring"), f"Gate 12b missed `{hdr_case}`: {dict(v_hdr)}"
 
+    for label, rel, bad in [
+        ("narration_comment", "PhysProof/Bad.lean", "/-! Title — Summary. -/\ndef x := 1 -- the first value\n"),
+        ("headline_text_length", "PhysProof/Validation/Bad.lean", '/-! Title — Summary. -/\nheadline_scope X\n  (grade := clauses "' + "a" * 61 + '")\n'),
+        ("headline_text_length", "PhysProof/Validation/Bad.lean", '/-! Title — Summary. -/\nadd_to_lit_ref BIB "K" "' + "a" * 25 + '" X\n'),
+    ]:
+        v_new: dict[str, list[str]] = defaultdict(list)
+        check_file(rel, bad, set(), v_new)
+        assert v_new.get(label), f"Self-test missed `{label}`"
+
     # Gate G0-1: Lean >= v4.38.0 toolchain compatibility ratchet for nanoda_lib 0.4.33 (format 3.1.0)
     assert check_lean_toolchain_compat_text("leanprover/lean4:v4.37.0\n") is None
     assert check_lean_toolchain_compat_text("leanprover/lean4:v4.37.2-rc1\n") is None
@@ -1313,6 +1377,10 @@ def main() -> int:
         "--warn-only",
         action="store_true",
         help="Report violations without failing (exit 0)",
+    )
+    parser.add_argument(
+        "--files", nargs="+", metavar="FILE",
+        help="Check only these Lean files (paths in the repository) plus the lists and counts. Seconds instead of a minute, for work in progress",
     )
     parser.add_argument("--json", dest="json_out", help="Optional path to write full JSON violation report")
     parser.add_argument("--max-examples", type=int, default=20, help="Max examples printed per category")
@@ -1368,6 +1436,12 @@ def main() -> int:
     if root_lean.is_file():
         lean_files.append(root_lean)
     lean_files.extend(sorted((repo / "PhysProof").rglob("*.lean")))
+    if args.files:
+        lean_files = [(repo / f).resolve() for f in args.files]
+        missing = [str(p) for p in lean_files if not p.is_file()]
+        if missing:
+            print(f"ERROR: no such file: {', '.join(missing)}", file=sys.stderr)
+            return 2
 
     violations: dict[str, list[str]] = defaultdict(list)
     unscoped_at_simp_all = 0

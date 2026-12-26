@@ -5,6 +5,13 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- **Lean Style Check (`scripts/check_lean_hygiene.py`, `tests/check_lean_hygiene.test.mjs`):** finds `--` comments and registry texts over their limit, which so far only the two-hour root build noticed. `--files` checks single files in seconds.
+- **Citation Copy (`scripts/verify_dossiers.py`):** stops when `public/data/citation-lock.json` differs from PhysProof's list. GitHub's check reads the copy, so a stale one passed here and failed there.
+- **Rules for Agents (`AGENTS.md`):** page texts name every hypothesis, and what a live feed card needs.
+
 ## [0.19.63] - 2026-12-25
 
 ### Fixed
