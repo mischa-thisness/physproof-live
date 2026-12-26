@@ -77,11 +77,13 @@ physproof-colab --stream-room main stream-trace --idle-timeout 1800 --trace-sess
 python3 scripts/fetch_lake_sources.py --physproof-dir ../PhysProof --out ~/.cache/physproof-lake-src
 python3 scripts/extract_physproof.py --physproof-dir ../PhysProof --system-dir ../physproof-system --forge-dir ../physproof-forge \
   --lake-packages ~/.cache/physproof-lake-src --build-profile public/data/build-profile.json   # add --env-manifest-raw FILE for a fresh Lean export
+python3 scripts/generate_exhibits.py --physproof-dir ../PhysProof --system-dir ../physproof-system --forge-dir ../physproof-forge
 npm run sync:copy
 npm run check:dossiers
 npm run check:sync -- --live-ref HEAD   # after the commit
 ```
-- This writes the graph (`graph.bin`), the index (`physproof.bin`, `vendor.bin`), `tags.json`, `meta.json`, the pages (`dossier-*.json`), `chronicle.json` and `history.json` in `public/data/`. The sync job makes them again from `main` and uploads them.
+- `exhibits.json` names lines of `CHANGELOG.md` and other sources. So it has to be made again even after a change to the changelog alone, or `check:sync` fails.
+- The extractor writes the graph (`graph.bin`), the index (`physproof.bin`, `vendor.bin`), `tags.json`, `meta.json`, the pages (`dossier-*.json`), `chronicle.json` and `history.json` in `public/data/`. The sync job makes them again from `main` and uploads them.
 - What Lean itself measured (axioms, dependencies and hashes of every theorem, `env-manifest.json`) comes only from a Lean export. Without a fresh one the old values stay, under the new commit id, and nothing fails. After `PhysProof.All` is built, and before the machine stops, run `lake env lean /content/Export.lean > /content/export.log 2>&1 &` in `/content/PhysProof`. `Export.lean` has two lines: `import PhysProof.All` and `#formalization_env_v2_file "/content/env_v2.json"`. It takes about 13 minutes.
 - Before you use the export, drop its `OAI.*` modules, and copy the modules that `PhysProof/All.lean` does not import from the old `env-manifest.json`. Run the extractor with `--env-manifest-raw`, then once more without it.
 - A push to `PhysProof` `main` starts the sync. A release of this repository alone does not, and then the journal, its card and the page data stay old. Start it by hand, once the deploy is done, and wait for it (about 10 minutes):
