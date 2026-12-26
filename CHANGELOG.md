@@ -18,6 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **Journal Entry of 0.19.72 (`chronicle/milestones.json`):** it said that refutations went from 83 to 72 because six used made-up numbers. Six explain only part of it. Four more only repeated another refutation or followed from one, and one rested on a value without support. The totals are unchanged.
+
 ## [0.19.71] - 2026-12-26
 
 ### Added
