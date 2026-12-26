@@ -6490,7 +6490,7 @@
       "short_label": "W5 · PCI Simplex & 5 Tours",
       "date_utc": "2026-12-18T10:34:00Z",
       "title": "Wave 5 Observatory Unification UI: #graph Lens 11 PCI Simplex, 5 Guided Tours, 6 Interactive Dossier v3 Cards & /rlvr-dossiers.jsonl",
-      "summary": "Shipped Wave 5 in physproof-live with +0 B cold-boot JS/CSS growth: added 240Hz WebGPU/Canvas2D #graph Lens 11 UNIFICATION coloring 1,810 nodes across the Amber/Cyan/Violet Physics-Computation-Information simplex (/pci-simplex.bin) with white-gold cross-pillar crowns, 5 Guided Unification Tours (40 verified stops), 6 interactive Dossier v3 cards incl. Break-the-Theorem, and CC0-only /rlvr-dossiers.jsonl.",
+      "summary": "Shipped Wave 5 in physproof-live with +0 B cold-boot JS/CSS growth: added 240Hz WebGPU/Canvas2D #graph Lens 11 UNIFICATION coloring 1,810 nodes across the Amber/Cyan/Violet Physics-Computation-Information simplex (/pci-simplex.bin) with white-gold cross-pillar crowns, 5 Guided Unification Tours (40 verified stops), 6 interactive Dossier v3 cards incl. Break-the-Theorem, and CC0-only /rlvr-dossiers.jsonl. Correction of 2026-12-26: the file was never CC0-only. Its first version held 335 Apache-2.0 rows among 1,562, each marked with its licence in license_signal.",
       "commits": {
         "physproof": "30fda82a1e04f33d3ec2f2014ffa9b86454d5c95",
         "physproof_system": "682b4b7d69dbb1bf9775f010aac2642d56edc1eb",
@@ -6502,7 +6502,7 @@
         "status": "PASS",
         "lean_audit": "npx tsc --noEmit EXIT 0; npm test PASS across all suites incl. gut_pci_wave5.test.mjs (0 innerHTML, 0 @keyframes in lean_viewer.css, tips.wasm 370,639 B <= 380,000 B, +0 B on app.js & app.css); 20-gate verify_dossiers.py PASS",
         "escape_hatches": 0,
-        "print_axioms": "Gate 20 CC0-only RLVR export filter excludes every Apache-2.0 and CC-BY-4.0 module from /rlvr-dossiers.jsonl"
+        "print_axioms": "Gate 20 CC0-only RLVR export filter excludes every Apache-2.0 and CC-BY-4.0 module from /rlvr-dossiers.jsonl. Correction of 2026-12-26: it did not; the Apache-2.0 modules were in the file, marked as such."
       },
       "metrics": {
         "dual_b3_e3": 2,
@@ -6556,7 +6556,7 @@
           "severity": "critical",
           "caught_before_merge": true,
           "rejected_shortcut": "Exporting all 1,810 research_v3 dossiers indiscriminately into /rlvr-dossiers.jsonl without filtering third-party Apache-2.0 (DeepMind, OpenAI Math, SchurHadamard) and CC-BY-4.0 modules.",
-          "kernel_fix": "Hard-gated build_rlvr_jsonl and Gate 20 in verify_dossiers.py so only provenance.code_license == CC0-1.0 && upstream_code == null modules enter /rlvr-dossiers.jsonl."
+          "kernel_fix": "Hard-gated build_rlvr_jsonl and Gate 20 in verify_dossiers.py so only provenance.code_license == CC0-1.0 && upstream_code == null modules enter /rlvr-dossiers.jsonl. Correction of 2026-12-26: this filter is not in the published file. Each row states its own licence, CC0-1.0 or Apache-2.0 with attribution."
         },
         {
           "id": "W5-AUDIT-02",
