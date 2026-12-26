@@ -7,6 +7,16 @@
   } catch {}
 
   const h = location.hash || '';
+  const vw = window.innerWidth || 1440;
+  try {
+    const hs = localStorage.getItem('ppl_hud_collapsed');
+    if (hs === '1' || (hs === null && vw <= 1440)) root.dataset.hudCollapsed = '1';
+  } catch {}
+
+  const isVerifyHash = h === '#verify' || h.startsWith('#verify/');
+  const dockW = isVerifyHash && vw >= 768 ? Math.min(560, Math.max(350, vw * 0.38)) : 0;
+  root.dataset.initPreset = vw >= 768 ? (vw - dockW >= 1480 ? 'wide' : 'live') : 'core';
+
   let mode = '';
   let labSub = '';
   if (h === '#graph') mode = 'graph';
@@ -16,25 +26,46 @@
   else if (h === '#control') mode = 'control';
   else if (h === '#engine') mode = 'engine';
   else if (h === '#telemetry' || h.startsWith('#telemetry/')) mode = 'telemetry';
-  else if (h === '#lab' || h.startsWith('#lab/')) {
+  else if (h === '#exhibits' || h.startsWith('#exhibits/')) {
     mode = 'lab';
-    labSub = h.length > 5 ? h.slice(5) : '';
+    labSub = 'exhibits';
+  } else if (h === '#lab' || h.startsWith('#lab/')) {
+    mode = 'lab';
+    labSub = h.length > 5 ? h.slice(5).split('/')[0] : '';
+  }
+
+  const curScript = document.currentScript;
+  const revQ = (() => {
+    try {
+      const s = curScript && curScript.src ? new URL(curScript.src).search : '';
+      return s || '';
+    } catch {
+      return '';
+    }
+  })();
+
+  const loadCss = (id, href) => new Promise((res) => {
+    if (document.getElementById(id)) { res(); return; }
+    const l = document.createElement('link');
+    l.id = id;
+    l.rel = 'stylesheet';
+    l.href = `${href}${revQ}`;
+    l.addEventListener('load', res, { once: true });
+    l.addEventListener('error', res, { once: true });
+    document.head.appendChild(l);
+  });
+
+  if (isVerifyHash) {
+    root.dataset.preVerify = '1';
+    loadCss('viz-kit-css-link', '/viz_kit.css');
+    loadCss('metal-soc-css-link', '/metal_soc.css');
+    setTimeout(() => { delete root.dataset.preVerify; }, 1800);
   }
 
   let cssReady = Promise.resolve();
   if (mode) {
     root.dataset.preRoute = mode;
     root.dataset.preHydrating = mode;
-
-    const curScript = document.currentScript;
-    const revQ = (() => {
-      try {
-        const s = curScript && curScript.src ? new URL(curScript.src).search : '';
-        return s || '';
-      } catch {
-        return '';
-      }
-    })();
 
     const cssByMode = {
       graph: [['graph-css-link', '/graph.css']],
@@ -44,9 +75,10 @@
       control: [['control-css-link', '/control.css']],
       engine: [['engine-css-link', '/engine.css'], ['viz-kit-css-link', '/viz_kit.css']],
       telemetry: [['tel-viz-css-link', '/telemetry_viz.css'], ['viz-kit-css-link', '/viz_kit.css']],
-      lab: [['lab-css-link', '/lab.css']],
+      lab: [['lab-css-link', '/lab.css'], ['viz-kit-css-link', '/viz_kit.css']],
     };
     const subCss = {
+      exhibits: ['exhibits-css-link', '/exhibits.css'],
       sweep: ['lab-sweep-css-link', '/lab_sweep.css'],
       gap: ['lab-gap-css-link', '/lab_gap.css'],
       zeta: ['lab-zeta-css-link', '/lab_zeta.css'],
@@ -61,16 +93,7 @@
     const list = [...(cssByMode[mode] || [])];
     if (mode === 'lab' && subCss[labSub]) list.push(subCss[labSub]);
 
-    const waits = list.map(([id, href]) => new Promise((res) => {
-      if (document.getElementById(id)) { res(); return; }
-      const l = document.createElement('link');
-      l.id = id;
-      l.rel = 'stylesheet';
-      l.href = `${href}${revQ}`;
-      l.addEventListener('load', res, { once: true });
-      l.addEventListener('error', res, { once: true });
-      document.head.appendChild(l);
-    }));
+    const waits = list.map(([id, href]) => loadCss(id, href));
     cssReady = Promise.race([
       Promise.all(waits),
       new Promise((res) => setTimeout(res, 650)),

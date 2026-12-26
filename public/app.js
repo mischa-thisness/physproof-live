@@ -9,9 +9,8 @@ const BIN_PTR = 0x08400;
 const POOL_SIZE = 52;
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
-if (new URLSearchParams(location.search).get('mode') === 'tv') {
-  document.documentElement.classList.add('mode-tv');
-}
+const docEl = document.documentElement;
+if (new URLSearchParams(location.search).get('mode') === 'tv') docEl.classList.add('mode-tv');
 
 const FLAG_PURE = 1, FLAG_SORRY = 2, FLAG_AXIOM = 4, FLAG_VENDOR = 8, FLAG_TRANS_PURE = 16, FLAG_TRANS_TAINT = 32;
 const FLAG_GUARDED = 64, FLAG_ND = 128, FLAG_PILLAR = 256, FLAG_SCOPED = 512, FLAG_PERM_GAP = 1024, FLAG_UNSAFE = 2048;
@@ -240,7 +239,7 @@ function base64ToBytes(b64) {
   return out;
 }
 function readRowHeight() {
-  const v = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--row-h'), 10);
+  const v = parseInt(getComputedStyle(docEl).getPropertyValue('--row-h'), 10);
   rowHeight = Number.isFinite(v) && v > 0 ? v : 28;
 }
 const fmtNum = (n) => n?.toLocaleString('en-US') ?? '—';
@@ -454,13 +453,11 @@ function initPool(minCount = 0) {
     sVend.dataset.tipKey = 'row.badge.vendor';
     sAg.appendChild(sAgU);
     sPath.append(sArea, sLeaf);
-    const btnGraph = mkEl('button', 'r-act', '⌖');
-    const btnVer = mkEl('button', 'r-act r-act-v', 'K');
-    const btnSrc = mkEl('button', 'r-act r-act-src', '‹›');
+    const btnGraph = mkEl('button', 'r-act', '⌖'), btnVer = mkEl('button', 'r-act r-act-v', 'K'), btnSrc = mkEl('button', 'r-act r-act-src', '‹›');
     btnSrc.dataset.tipKey = 'row.act.source';
     sLdot.hidden = sPp.hidden = sSil.hidden = sVend.hidden = btnVer.hidden = true;
     sActs.append(btnGraph, btnVer, btnSrc);
-    sMod.append(sLdot, sAg, sPp, sSil, sVend, sPath, sActs);
+    sMod.append(sLdot, sAg, sPp, sVend, sPath, sSil, sActs);
     const cs = CELL_CLS.map((c, ci) => {
       const n = mkEl('span', c);
       n.setAttribute('role', 'gridcell');
@@ -555,14 +552,14 @@ function bindRowSlot(slot, modId) {
   if (slot.hVend !== hV) { slot.sVend.hidden = hV; slot.hVend = hV; }
   slot.sDesc.textContent = m.desc;
 
-  const mTags = tagsByModPath.get(m.path);
-  if (mTags && mTags.length) {
-    slot.sPp.textContent = mTags[0].id;
-    slot.sPp.title = mTags.map((t) => `${t.id}: ${t.label}`).join(' · ');
-    if (slot.hPp) { slot.sPp.hidden = false; slot.hPp = false; }
-  } else if (!slot.hPp) {
-    slot.sPp.hidden = true; slot.hPp = true;
-  }
+  const mTags = tagsByModPath.get(m.path), sPp = slot.sPp, hasT = !!mTags?.length;
+  const pp = hasT ? mTags[0].id : (m.flags & FLAG_PILLAR) && !tagsByModPath.size ? 'PP-····' : '';
+  if (pp) {
+    sPp.textContent = pp;
+    sPp.title = hasT ? mTags.map((t) => `${t.id}: ${t.label}`).join(' · ') : '';
+    sPp.classList.toggle('is-pending', !hasT);
+    if (slot.hPp) sPp.hidden = slot.hPp = false;
+  } else if (!slot.hPp) sPp.hidden = slot.hPp = true;
 
   const silInfo = siliconTheoryMap.get(m.path);
   if (silInfo) {
@@ -788,6 +785,7 @@ function computeEffectiveColPreset() {
 
 function applyColPresetChrome() {
   indexPaneEl.dataset.preset = colPreset;
+  delete docEl.dataset.initPreset;
   if (controlsEl) controlsEl.classList.toggle('is-wide-cols', colPreset === 'wide');
   if (colPresetGroupEl) {
     for (const b of colPresetGroupEl.querySelectorAll('.fbtn')) {
@@ -878,7 +876,7 @@ function syncVendorUi() {
     if (vendorOn && vendorIdx) {
       for (const a of vendorIdx.areas) {
         if (!selectedVendors.has(a.name)) continue;
-        areaSelect.appendChild(Object.assign(document.createElement('option'), { value: String(VENDOR_AREA_BASE + a.id), textContent: `${a.name} (${fmtNum(a.count)})` }));
+        areaSelect.appendChild(Object.assign(mkEl('option', 0, `${a.name} (${fmtNum(a.count)})`), { value: String(VENDOR_AREA_BASE + a.id) }));
       }
       if (areaFilter >= VENDOR_AREA_BASE) areaSelect.value = String(areaFilter);
     }
@@ -1500,6 +1498,7 @@ async function ensureKernelDrawer(openState, autoProof = null) {
   const next = typeof openState === 'boolean' ? openState : kernelDrawerEl.hidden;
   const wasOpen = !kernelDrawerEl.hidden;
   kernelDrawerEl.hidden = !next;
+  delete docEl.dataset.preVerify;
   if (wasOpen && !next && kernelDrawerEl.contains(document.activeElement)) verifyToggleBtn?.focus?.();
   if (next && !livePaneEl.hidden) toggleLive(false);
   if (next && leanViewer?.isOpen?.()) leanViewer.close();
@@ -1640,6 +1639,7 @@ async function ensureLabMounted(initialTab = null) {
   if (labLoading || !labViewEl) return;
   labLoading = true;
   try {
+    ensureFramesLoaded();
     const { mountLabCockpit } = await import(assetUrl('/lab.js'));
     const tabAtMount = pendingLabTab || 'bell';
     labController = await mountLabCockpit(labViewEl, {
@@ -1912,7 +1912,7 @@ function wireEvents() {
   const copyText = async (txt) => {
     try { if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(txt); return true; } } catch (_) {}
     try {
-      const ta = Object.assign(document.createElement('textarea'), { value: txt, readOnly: true });
+      const ta = Object.assign(mkEl('textarea'), { value: txt, readOnly: true });
       ta.className = 'sr-only';
       document.body.appendChild(ta); ta.select();
       const ok = document.execCommand('copy'); ta.remove();
@@ -1938,11 +1938,13 @@ function wireEvents() {
   }
 
   const setHudCollapsed = (c, persist = true) => {
+    const v = c ? '1' : '0';
     hudEl.classList.toggle('is-collapsed', c);
+    docEl.dataset.hudCollapsed = v;
     if (hudCompactEl) hudCompactEl.hidden = !c;
-    if (hudToggleBtn) hudToggleBtn.setAttribute('aria-expanded', c ? 'false' : 'true');
+    hudToggleBtn?.setAttribute('aria-expanded', String(!c));
     if (!c) renderEngineHudViz();
-    if (persist) try { localStorage.setItem('ppl_hud_collapsed', c ? '1' : '0'); } catch (_) {}
+    if (persist) try { localStorage.setItem('ppl_hud_collapsed', v); } catch (_) {}
   };
   syncAutoHud = () => { try { const s = localStorage.getItem('ppl_hud_collapsed'); setHudCollapsed(s === '1' || (s === null && window.innerWidth <= 1440), false); } catch (_) {} };
   syncAutoHud();

@@ -376,12 +376,19 @@ export function createKernelVerifier({
       return null;
     }
     syncDomainCounts();
-    renderProofList();
+    let covHost = null;
+    let host = null;
     if (!coanchorMounted && listEl?.parentElement) {
       coanchorMounted = true;
-      const covHost = document.createElement('div');
+      covHost = document.createElement('div');
       covHost.className = 'k-coverage-viz';
       listEl.parentElement.insertBefore(covHost, listEl);
+      host = document.createElement('div');
+      host.className = 'k-coanchor-host';
+      listEl.parentElement.insertBefore(host, listEl);
+    }
+    renderProofList();
+    if (covHost && host) {
       const renderKernelCoverage = (vk) => {
         if (!vk || !manifest?.proofs?.length) return;
         const all = manifest.proofs;
@@ -442,9 +449,6 @@ export function createKernelVerifier({
         })
         .catch(() => {});
 
-      const host = document.createElement('div');
-      host.className = 'k-coanchor-host';
-      listEl.parentElement.insertBefore(host, listEl);
       import(assetUrl('./noetheron_ui.js'))
         .then(async (mod) => {
           const mDoc = await mod.fetchEpistemicManifest();
