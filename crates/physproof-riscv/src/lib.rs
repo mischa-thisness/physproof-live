@@ -735,13 +735,26 @@ pub unsafe extern "C" fn step(max_cycles: u32) -> u32 {
                     | (((word >> 12) & 0xFF) << 12)
                     | (((word >> 20) & 1) << 11)
                     | (((word >> 21) & 0x3FF) << 1);
+                let target = SNAP.pc.wrapping_add(sext(imm, 21));
+                if target & 3 != 0 {
+                    trap(0, target);
+                    continue;
+                }
                 set_reg(rd, next_pc);
-                next_pc = SNAP.pc.wrapping_add(sext(imm, 21));
+                next_pc = target;
             }
             // JALR
             0b1100111 => {
+                if funct3 != 0 {
+                    trap(2, word as u64);
+                    continue;
+                }
                 let imm = sext(word >> 20, 12);
                 let target = SNAP.regs[rs1].wrapping_add(imm) & !1;
+                if target & 3 != 0 {
+                    trap(0, target);
+                    continue;
+                }
                 set_reg(rd, next_pc);
                 next_pc = target;
             }
@@ -766,7 +779,12 @@ pub unsafe extern "C" fn step(max_cycles: u32) -> u32 {
                     }
                 };
                 if take {
-                    next_pc = SNAP.pc.wrapping_add(sext(imm, 13));
+                    let target = SNAP.pc.wrapping_add(sext(imm, 13));
+                    if target & 3 != 0 {
+                        trap(0, target);
+                        continue;
+                    }
+                    next_pc = target;
                 }
             }
             // LOAD
@@ -848,11 +866,22 @@ pub unsafe extern "C" fn step(max_cycles: u32) -> u32 {
                 }
             }
             // MISC-MEM (FENCE / FENCE.I)
-            0b0001111 => {}
+            0b0001111 => {
+                if funct3 > 1 {
+                    trap(2, word as u64);
+                    continue;
+                }
+            }
             // OP-IMM (64-bit)
             0b0010011 => {
                 let imm = sext(word >> 20, 12);
                 let shamt = ((word >> 20) & 0x3F) as u32;
+                // The six bits above the distance select the shift: 0, or 0x10 for `srai`.
+                let kind = word >> 26;
+                if (funct3 == 1 && kind != 0) || (funct3 == 5 && kind != 0 && kind != 0x10) {
+                    trap(2, word as u64);
+                    continue;
+                }
                 let a = SNAP.regs[rs1];
                 let res = match funct3 {
                     0 => a.wrapping_add(imm),
@@ -877,6 +906,10 @@ pub unsafe extern "C" fn step(max_cycles: u32) -> u32 {
             0b0011011 => {
                 let imm = sext(word >> 20, 12) as u32;
                 let shamt = ((word >> 20) & 0x1F) as u32;
+                if (funct3 == 1 && funct7 != 0) || (funct3 == 5 && funct7 != 0 && funct7 != 0b0100000) {
+                    trap(2, word as u64);
+                    continue;
+                }
                 let a = SNAP.regs[rs1] as u32;
                 let res32 = match funct3 {
                     0 => a.wrapping_add(imm),
@@ -1004,7 +1037,7 @@ pub unsafe extern "C" fn step(max_cycles: u32) -> u32 {
                             continue;
                         } else if word == 0x0010_0073 {
                             // EBREAK
-                            trap(3, SNAP.pc);
+                            trap(3, 0);
                             continue;
                         } else if (word >> 25) == 0b0001001 && rd == 0 {
                             // SFENCE.VMA: illegal in U-mode
