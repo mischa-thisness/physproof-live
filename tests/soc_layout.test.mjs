@@ -144,13 +144,13 @@ test('#soc in Chrome: the cockpit is in sight first, the bare-metal workbench is
   }
 
   // Someone who comes from the index has none of the styles of #soc yet. If they do not load, the workbench stays away
-  // instead of taking the room of the cockpit.
-  for (const css of [undefined, null]) {
+  // instead of taking the room of the cockpit. On a direct visit the link of pre_route.js is the one that fails.
+  for (const [from, css] of [['', undefined], ['', null], ['#soc', null]]) {
     live['/metal_soc.css'] = css;
-    const cdp = await open(1440, 900, { from: '', workbench: css !== null });
+    const cdp = await open(1440, 900, { from, workbench: css !== null });
     if (css === null) await sleep(1500);
     const at = await cdp.evalJs(SOC_LAYOUT);
-    assert.ok(at.lowest >= 400 && at.stage.seen >= 360, `from the index, ${css === null ? 'without' : 'with'} the stylesheet: ${JSON.stringify(at)}`);
+    assert.ok(at.lowest >= 400 && at.stage.seen >= 360, `${from || 'from the index'}, ${css === null ? 'without' : 'with'} the stylesheet: ${JSON.stringify(at)}`);
     assert.ok((await cdp.evalJs(`getComputedStyle(document.querySelector('#soc-rtl-proofs .rv-thm-row')).borderTopWidth`)) === '1px', 'the proof cards have their styles');
     await cdp.close();
   }

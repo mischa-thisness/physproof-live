@@ -92,7 +92,8 @@ let cssReady = null;
 export function ensureMetalSocCss() {
   if (typeof document === 'undefined') return Promise.resolve(true);
   const present = document.querySelectorAll('#metal-soc-css-link, link[data-metal-soc-css="1"]');
-  if ([...present].some((link) => link.sheet)) return Promise.resolve(true);
+  // A link that failed to load has a sheet too, but an empty one.
+  if ([...present].some((link) => link.sheet?.cssRules.length > 0)) return Promise.resolve(true);
   return (cssReady ||= new Promise((resolve) => {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
