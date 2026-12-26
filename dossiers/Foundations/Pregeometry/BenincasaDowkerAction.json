@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Defines finite open-interval subset counts and a finite Benincasa-Dowker-style sum on Fintype causal sets.",
-    "formal_envelope": "Proves benincasaDowkerAction = 0 under IsEmpty C (in the misnamed bdAction_singleton).",
-    "proof_engine": "Finset filtering, finite sum evaluation, and explicit witness construction."
+    "plain_thesis": "Defines the Benincasa-Dowker action of a finite causal set: the number of elements plus a weighted count of the small order intervals.",
+    "formal_envelope": "Finite causal sets. Proved are three values: 0 for the empty set, 1 for a single element and 0 for a two-element chain, with the 2010 weights in two dimensions.",
+    "proof_engine": "Unfolding of the finite sums on Fin 1 and Fin 2."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Contains 1 custom placeholder axiom (BDActionContinuumLimitHolds.placeholder) inhabiting an unparameterized opaque Prop; bdAction_singleton."
+    "audit_notes": "The continuum limit rests on BDActionContinuumLimitHolds.placeholder, an axiom without content. The theorem bdAction_singleton is about the empty set, despite its name."
   },
   "literature": {
     "bib_keys": [
@@ -42,7 +42,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Restricts to finite decidable Fintype causal sets, defines orderIntervalCount as k-subset counts.",
+    "hypothesis_delta": "Finite causal sets. The weights in general dimension follow Glaser (arXiv:1311.1701) and are defined, with no theorem about them.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Builds on Finset order filtering.",
@@ -76,9 +76,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In causal-set quantum gravity, alternating sums of finite order-interval abundances approximate the Einstein-Hilbert scalar-curvature.",
-    "paper_vs_kernel_trap": "Three kernel traps appear here: BDActionContinuumLimitHolds is an unparameterized opaque Prop detached from benincasaDowkerAction.",
-    "key_equation_ascii": "S_BD(C, d) = alpha_d * |C| + beta_d * sum_{k} c_{d,k} * N_k(C)",
+    "physical_picture": "In causal-set gravity, an alternating count of small order intervals approximates the scalar curvature of a spacetime.",
+    "paper_vs_kernel_trap": "BDActionContinuumLimitHolds is an opaque proposition that has no link to benincasaDowkerAction. No limit is proved.",
+    "key_equation_ascii": "S = N - 2 N_1 + 4 N_2 - 2 N_3  (d = 2, N_k: intervals with k - 1 inner elements)",
     "glossary_anchors": [
       "causal-set-pregeometry",
       "custom-axiom"
@@ -88,9 +88,9 @@
     {
       "hypothesis_label": "Empty causal-set carrier",
       "formal_binder": "[IsEmpty C]",
-      "what_breaks_if_dropped": "Without IsEmpty C, benincasaDowkerAction does not vanish in general.",
+      "what_breaks_if_dropped": "The action of a single element is 1, not 0.",
       "witness_kind": "kernel_theorem",
-      "kernel_witness_decl": "PhysProof.Pregeometry.bdAction_2d_chain_example",
+      "kernel_witness_decl": "PhysProof.Pregeometry.bdAction_2d_single_element_example",
       "witness_module": "PhysProof.Foundations.Pregeometry.BenincasaDowkerAction"
     }
   ],
@@ -106,14 +106,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Pregeometry.bdAction_2d_chain_example",
-    "informal_claim": "On finite decidable causal sets, benincasaDowkerAction vanishes when C is empty.",
+    "informal_claim": "With the two-dimensional weights, a chain of two elements has action 0.",
     "key_tactic_idioms": [
       "simp",
       "have",
       "rw",
       "intro"
     ],
-    "anti_goodhart_lesson": "Inspect theorem binders and axioms: bdAction_continuum_limit is an opaque placeholder.",
+    "anti_goodhart_lesson": "Compare the weights with the paper: an earlier version of this file had 2, -8, 8 and got 6 for the same chain.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

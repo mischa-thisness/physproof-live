@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Validates the strong coupling constant and proton mass against theory.",
+    "plain_thesis": "Checks stored values of the strong coupling and the proton mass (PDG, CODATA).",
     "formal_envelope": "Checks 44 kernel declarations in QCDTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, simp)."
   },

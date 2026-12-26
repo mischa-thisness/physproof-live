@@ -24,7 +24,7 @@
       "PhysProof.TagRegistry.compactSimpleG2_nontrivial",
       "PhysProof.TagRegistry.quadMassAction_not_zero_el"
     ],
-    "audit_notes": "Deterministic kernel_only harness audit (67 decls, grade=none)."
+    "audit_notes": "Deterministic kernel_only harness audit (grade=none)."
   },
   "literature": {
     "bib_keys": [

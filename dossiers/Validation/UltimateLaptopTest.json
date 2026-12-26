@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Moore's Law Trajectory vs Lloyd Ceiling — Empirical validation.",
+    "plain_thesis": "Compares an Apple M4 Max estimate, 1.44e11 operations per second, with Lloyd's limit.",
     "formal_envelope": "Checks 42 kernel declarations in UltimateLaptopTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, simp)."
   },

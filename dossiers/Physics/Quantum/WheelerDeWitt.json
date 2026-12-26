@@ -78,7 +78,7 @@
   "pedagogy": {
     "physical_picture": "Reparameterization invariance turns FLRW minisuperspace gravity into a static zero-energy MinisuperspaceWDW constraint with deSitterPotential.",
     "paper_vs_kernel_trap": "The Page-Wootters theorem is about a finite clock without interaction, not about gravity. The names about Stone evolution and the no-boundary state still rest on axioms without content.",
-    "key_equation_ascii": "U_flat(a) = -(Lambda / 3) * a^4  (for spatialCurvature = 0; 3 custom placeholder axio)",
+    "key_equation_ascii": "U_flat(a) = -(Lambda / 3) * a^4  (for spatialCurvature = 0)",
     "glossary_anchors": [
       "custom-axiom",
       "blind-lean-audit",

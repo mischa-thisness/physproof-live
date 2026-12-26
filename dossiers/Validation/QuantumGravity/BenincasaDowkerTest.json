@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Self-measures the 2D Benincasa-Dowker causal-set action on a 2-element chain.",
-    "formal_envelope": "Checks 44 kernel declarations in BenincasaDowkerTest.",
+    "plain_thesis": "Checks the 2010 weights of the 2D Benincasa-Dowker action on small causal sets.",
+    "formal_envelope": "Checks 50 kernel declarations in BenincasaDowkerTest.",
     "proof_engine": "Verified via Lean 4 kernel (simp, norm_num)."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Deterministic kernel_only harness audit (44 decls, grade=none)."
+    "audit_notes": "Deterministic kernel_only harness audit (50 decls, grade=none)."
   },
   "literature": {
     "bib_keys": [

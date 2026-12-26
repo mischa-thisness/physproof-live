@@ -79,7 +79,7 @@
   "pedagogy": {
     "physical_picture": "Holographic tensor networks relate bulk degrees of freedom to boundary entanglement through graph bond dimensions and six-leg HaPPYCode perfect tensors.",
     "paper_vs_kernel_trap": "These are upper bounds. Equality, known as the Ryu-Takayanagi formula, isn't proved, and nothing here is about a curved spacetime. IsPerfectHaPPY ignores its boundary parameter.",
-    "key_equation_ascii": "n >= 3 ==> not exists SU(2)-invariant 2n-qubit perfect tensor code",
+    "key_equation_ascii": "S(A) <= log min_cut prod_{e in cut} dim(e)",
     "glossary_anchors": [
       "holographic-entropy",
       "custom-axiom"
@@ -106,8 +106,8 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.Pregeometry.no_su2_invariant_perfect_qubit_code",
-    "informal_claim": "Constructs finite TensorNetwork graphs with nonemptiness witnesses (tensorNetwork_nonempty) and records MERA and HaPPYCode predicates without axiomatizing bulk-boundary duality.",
+    "headline_decl": "PhysProof.Pregeometry.tensorNetwork_contraction_min_cut_bound",
+    "informal_claim": "The entropy of the legs on a region is at most the log of the least bond product over all cuts that separate them from the other legs.",
     "key_tactic_idioms": [
       "ring"
     ],

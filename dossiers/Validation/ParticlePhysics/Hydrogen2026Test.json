@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "experiment resolves the Rydberg approximation — The 2026.",
+    "plain_thesis": "The 2026 hydrogen 2S-6P line excludes the Rydberg formula and the Dirac band.",
     "formal_envelope": "Checks 47 kernel declarations in Hydrogen2026Test.",
     "proof_engine": "Kernel proofs via norm_num, ring, linarith."
   },

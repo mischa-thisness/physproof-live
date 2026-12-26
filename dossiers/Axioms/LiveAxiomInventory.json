@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Partition of 61 live project, 0 vendored, and 0 native axioms.",
-    "formal_envelope": "Checks 53 kernel declarations in LiveAxiomInventory.",
+    "plain_thesis": "Partition of 59 live project, 0 vendored, and 0 native axioms.",
+    "formal_envelope": "Checks 57 kernel declarations in LiveAxiomInventory.",
     "proof_engine": "Verified via Lean 4 kernel (decide, rw)."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Deterministic kernel_only harness audit (53 decls, grade=none)."
+    "audit_notes": "Deterministic kernel_only harness audit (57 decls, grade=none)."
   },
   "literature": {
     "bib_keys": [
