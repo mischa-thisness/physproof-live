@@ -88,8 +88,8 @@ import {
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.19.66';
-const ROOT_CACHE_PATH = '/__edge_root_v200';
+const ASSET_REV = '0.19.67';
+const ROOT_CACHE_PATH = '/__edge_root_v201';
 const ROOT_MD_CACHE_PATH = '/__edge_root_md_v61';
 const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v61';
 
@@ -527,7 +527,7 @@ function maybeRecordEdgeAgent(
   });
   if (actor.actor_class !== 'agent') return;
 
-  // Group multi-endpoint agent runs per hour without storing any IP or PII
+  // Group multi-endpoint agent runs per hour. No IP address is stored; the record holds location and network provider.
   const now = Date.now();
   const hourBucket = Math.floor(now / 3_600_000);
   const sidSeed = `${actor.agent_name || edge.rawUa || 'agent'}|${actor.agent_kind}|${edge.colo}|${edge.asn}|${hourBucket}`;
