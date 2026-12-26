@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Checks that the CHSH values recorded for Aspect 1982 and Hensen 2015 lie above the local limit of 2.",
-    "formal_envelope": "Checks 52 kernel declarations in BellTest.",
+    "formal_envelope": "Checks 40 kernel declarations in BellTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, simp)."
   },
   "epistemic_audit": {

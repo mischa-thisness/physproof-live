@@ -18,7 +18,7 @@
   },
   "summary": {
     "plain_thesis": "EllipticPdes.Sobolev.solOp_spectral produces the Dirichlet.",
-    "formal_envelope": "Checks 43 kernel declarations in Variational.",
+    "formal_envelope": "Checks 44 kernel declarations in Variational.",
     "proof_engine": "Verified via Lean 4 kernel (have, rw)."
   },
   "epistemic_audit": {

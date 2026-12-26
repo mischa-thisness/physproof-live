@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Validation.CondensedMatter.CondensedMatterClassicsTest",
   "fingerprints": {
-    "decl_sig_sha256": "3f7b5be3fc0711970aa15af958612bcf579018989f92056b98010174a3c0b509",
+    "decl_sig_sha256": "17bcd8d00682b1165eeccbb3ff9a7d0f7a34e25ef041820950c6548837bcb3a1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "bd4badb124b10353e79f90bad56a0075af66044fd4fc88ff20ce8fd759f9db61"
+    "empirical_links_sha256": "b06da12ca3a81ac727e420aeaafe3ab1e428aca90f57b53289a829f66f44f55c"
   },
   "coverage_tier": "kernel_only",
   "provenance": {
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "superfluid helium-4 lambda transition temperature T_λ = 2.1768.",
-    "formal_envelope": "Checks 74 kernel declarations in CondensedMatterClassicsTest.",
+    "formal_envelope": "Checks 66 kernel declarations in CondensedMatterClassicsTest.",
     "proof_engine": "Kernel proofs via rw, linarith, unfold."
   },
   "epistemic_audit": {

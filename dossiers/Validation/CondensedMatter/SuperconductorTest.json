@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "BCS gap ratio and critical temperatures — quantum macroscopic.",
-    "formal_envelope": "Checks 61 kernel declarations in SuperconductorTest.",
+    "formal_envelope": "Checks 59 kernel declarations in SuperconductorTest.",
     "proof_engine": "Kernel proofs via simp, norm_num, unfold."
   },
   "epistemic_audit": {

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.CondensedMatter.BKTUniversalJump",
   "fingerprints": {
-    "decl_sig_sha256": "5c5ea59d0cd79b2b58ca8ba304b8ccf01335c8ec801b6bc4825b7328978848d1",
+    "decl_sig_sha256": "a6124796ddd9e2de7b407d0d47b44a80464f5fbc5b58098bd034f9396b3e9efc",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "c2d611328522fc22b6e9b4736a71c7bbb0657582cbf5d25e03d3cc8e17b41449"
   },

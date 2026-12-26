@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Validation.QuantumInfo.HOMDipTest",
   "fingerprints": {
-    "decl_sig_sha256": "90abdf897d2fe66f820813abaa8ec095a74ff3ab47fb588c08b6e6fc0ebaaf8d",
+    "decl_sig_sha256": "7b19482cbf50db37f345e1b47e2e857785d4f2bd3d9b36082530d9d8cd2591d0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "621232f7a6924cf188b7dcc55c889f34479bd7cdc380592d27c3738f811912e2"
+    "empirical_links_sha256": "4644839971007475952d116d36d85d568cd29baf9c3421695402c2ad87616915"
   },
   "coverage_tier": "kernel_only",
   "provenance": {
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Hong-Ou-Mandel dip visibility — the canonical two-photon.",
-    "formal_envelope": "Checks 49 kernel declarations in HOMDipTest.",
+    "formal_envelope": "Checks 41 kernel declarations in HOMDipTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, rw)."
   },
   "epistemic_audit": {

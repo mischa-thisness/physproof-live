@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Experimental verification of Landauer's principle — bits cost.",
-    "formal_envelope": "Checks 39 kernel declarations in LandauerTest.",
+    "formal_envelope": "Checks 23 kernel declarations in LandauerTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, rw)."
   },
   "epistemic_audit": {

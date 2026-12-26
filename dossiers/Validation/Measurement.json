@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Defines experimental measurements with uncertainty, citation, and interval containment.",
-    "formal_envelope": "Checks 10 kernel declarations in Measurement.",
+    "formal_envelope": "Checks 13 kernel declarations in Measurement.",
     "proof_engine": "Kernel proofs via linarith, constructor."
   },
   "epistemic_audit": {
