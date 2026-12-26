@@ -32,12 +32,15 @@ export function createDossierUi(ctx) {
   function ensureDossierCss() {
     if (dossierCssLoaded || typeof document === 'undefined') return;
     dossierCssLoaded = true;
-    if (document.getElementById('lv-css-link')) return;
-    const link = document.createElement('link');
-    link.id = 'lv-css-link';
-    link.rel = 'stylesheet';
-    link.href = ctx.assetUrl('/lean_viewer.css');
-    document.head.appendChild(link);
+    // The graduation and what-if cards at the end of a dossier take their styles from index_toolbar.css.
+    for (const [id, href] of [['lv-css-link', '/lean_viewer.css'], ['idx-tb-css-link', '/index_toolbar.css']]) {
+      if (document.getElementById(id)) continue;
+      const link = document.createElement('link');
+      link.id = id;
+      link.rel = 'stylesheet';
+      link.href = ctx.assetUrl(href);
+      document.head.appendChild(link);
+    }
   }
 
   function appendBadge(host, txt, cls = '') {
@@ -45,6 +48,42 @@ export function createDossierUi(ctx) {
     b.className = `badge ${cls}`.trim();
     b.textContent = txt;
     host.appendChild(b);
+  }
+
+  /** The five parts of the 100-point score as `reached / possible` with a bar, then the factor that scales their sum. */
+  function scoreParts(gp) {
+    const box = document.createElement('div');
+    box.className = 'md-pci-parts';
+    for (const [key, sub, label, max] of [
+      ['s_k', 'K', 'KERNEL', 30], ['s_t', 'T', 'TOPOLOGY', 20], ['s_e', 'E', 'EVIDENCE', 20],
+      ['s_b', 'B', 'BRIDGE', 15], ['s_l', 'L', 'LITERATURE', 15],
+    ]) {
+      const val = Number(gp[key]) || 0;
+      const row = document.createElement('div');
+      row.className = 'md-pci-part';
+      row.dataset.tipKey = `dossier.pci.${key}`;
+      const lbl = document.createElement('span');
+      lbl.className = 'md-pci-lbl';
+      const sym = document.createElement('sub');
+      sym.textContent = sub;
+      lbl.append('S', sym, ` ${label}`);
+      const bar = document.createElement('meter');
+      bar.max = max;
+      bar.value = val;
+      bar.setAttribute('aria-label', label);
+      const num = document.createElement('span');
+      num.className = 'md-pci-num';
+      num.textContent = `${val.toFixed(1)} / ${max}`;
+      row.append(lbl, bar, num);
+      box.appendChild(row);
+    }
+    const eta = document.createElement('div');
+    eta.className = 'md-pci-sum';
+    eta.dataset.tipKey = 'dossier.pci.eta';
+    const sum = gp.s_k + gp.s_t + gp.s_e + gp.s_b + gp.s_l;
+    eta.textContent = `Σ ${sum.toFixed(1)} × η ${Number(gp.eta).toFixed(2)} = ${Number(gp.score).toFixed(1)}`;
+    box.appendChild(eta);
+    return box;
   }
 
   /** One element with a label (class `labelCls`) and its value (class `valueCls`). */
@@ -780,10 +819,8 @@ export function createDossierUi(ctx) {
           addLeg('md-v3-dot-p', `● P ${pctP}`);
           addLeg('md-v3-dot-c', `● C ${pctC}`);
           addLeg('md-v3-dot-i', `● I ${pctI}`);
-          if (gp && gp.s_k != null) {
-            addLeg('', `S_K:${gp.s_k} S_T:${gp.s_t} S_E:${gp.s_e} S_B:${gp.s_b} S_L:${gp.s_l} × η:${gp.eta}`);
-          }
           pciCard.appendChild(leg);
+          if (gp && gp.s_k != null) pciCard.appendChild(scoreParts(gp));
 
           if (Array.isArray(upci?.cross_pillar_bridges) && upci.cross_pillar_bridges.length > 0) {
             const cpRow = document.createElement('div');

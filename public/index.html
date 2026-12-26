@@ -159,20 +159,20 @@
           <svg class="idx-ag-ico sort-ico" aria-hidden="true"><use href="#ig-sort"/></svg>
           <label class="sr-only" for="sort-select">Sort order</label>
           <select id="sort-select" class="sel sort-sel" aria-label="Sort modules">
-            <option value="13" selected>Live Active</option>
-            <option value="0">Path</option>
-            <option value="6">Blast Radius ↓</option>
-            <option value="5">Debt First</option>
-            <option value="7">Proof Depth ↓</option>
-            <option value="8">Theorems ↓</option>
-            <option value="9">Theorem Ratio ↓</option>
-            <option value="1">LOC ↓</option>
-            <option value="2">Decls ↓</option>
-            <option value="3">Imports In ↓</option>
-            <option value="10">Git Churn ↓</option>
-            <option value="11">PP-XXXX Pillars</option>
-            <option value="4">Newest</option>
-            <option value="12">Colab Build ↓</option>
+            <option data-tip-key="idx.sort.13" value="13" selected>Live Active</option>
+            <option data-tip-key="idx.sort.0" value="0">Path</option>
+            <option data-tip-key="idx.sort.6" value="6">Blast Radius ↓</option>
+            <option data-tip-key="idx.sort.5" value="5">Debt First</option>
+            <option data-tip-key="idx.sort.7" value="7">Proof Depth ↓</option>
+            <option data-tip-key="idx.sort.8" value="8">Theorems ↓</option>
+            <option data-tip-key="idx.sort.9" value="9">Theorem Ratio ↓</option>
+            <option data-tip-key="idx.sort.1" value="1">LOC ↓</option>
+            <option data-tip-key="idx.sort.2" value="2">Decls ↓</option>
+            <option data-tip-key="idx.sort.3" value="3">Imports In ↓</option>
+            <option data-tip-key="idx.sort.10" value="10">Git Churn ↓</option>
+            <option data-tip-key="idx.sort.11" value="11">PP-XXXX Pillars</option>
+            <option data-tip-key="idx.sort.4" value="4">Newest</option>
+            <option data-tip-key="idx.sort.12" value="12">Colab Build ↓</option>
           </select>
         </div>
         <div id="col-preset-group" class="flag-group col-preset-group hide-sm" data-ctrl="seg" role="group" aria-label="Index column preset">
@@ -509,6 +509,7 @@
 
       <div id="graph-context-bar" class="graph-context-bar" role="navigation" aria-label="Atlas navigation and session horizon">
         <div class="gctx-left">
+          <button id="graph-index-btn" class="btn btn-xs" type="button" data-tip-key="graph.to_index">← INDEX</button>
           <button id="graph-atlas-toggle" class="btn btn-xs gctx-atlas-btn" type="button" aria-expanded="false" aria-controls="graph-atlas-drawer" data-tip-key="graph.atlas_toggle">ATLAS</button>
           <nav id="graph-breadcrumb" class="gctx-crumb" aria-label="Atlas breadcrumb" data-tip-key="graph.breadcrumb">
             <button type="button" class="gctx-crumb-btn is-cur" data-crumb="root">Atlas</button>
@@ -1441,9 +1442,6 @@ LIMIT 50</pre>
       <button id="agents-toggle" class="ftr-build-btn ftr-mcp-btn hide-sm" type="button" aria-expanded="false" aria-controls="agents-pop" title="Read-Only Remote MCP Server, Markdown Briefing &amp; Agent Discovery Hub (A)">MCP</button>
       <button id="copy-agent-prompt" class="ftr-build-btn ftr-prompt-btn hide-sm" type="button" title="Copy universal AI agent prompt for full zero-auth access to PhysProof Live (MCP, source proxy, manifests, live feeds &amp; telemetry)">
         <code id="agent-prompt-lbl">Agent Prompt</code>
-      </button>
-      <button id="copy-build" class="ftr-build-btn hide-sm" type="button" title="Copy reproducible build command">
-        <code id="build-cmd">lake exe cache get &amp;&amp; lake build</code>
       </button>
     </div>
   </footer>
