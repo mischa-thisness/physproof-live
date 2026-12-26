@@ -2519,7 +2519,7 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   // 1. Compiled chronicle.json & history.json schema + invariants
   assert.equal(chronicleDoc.schema, 'ppl-chronicle-v1');
   assert.ok(Array.isArray(chronicleDoc.milestones) && chronicleDoc.milestones.length >= 6, 'chronicle.json must have >= 6 milestones');
-  assert.equal(chronicleDoc.milestones[0].id, 'processor-with-a-proof', 'Latest milestone must be processor-with-a-proof');
+  assert.equal(chronicleDoc.milestones[0].id, 'repeated-and-unsupported-values', 'Latest milestone must be repeated-and-unsupported-values');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'bands-that-were-not-measurements'), 'bands-that-were-not-measurements must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'pillar-pages-checked-against-their-papers'), 'pillar-pages-checked-against-their-papers must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'free-scalar-field-meets-reconstruction-hypotheses'), 'free-scalar-field-meets-reconstruction-hypotheses must remain in chronicle milestones');

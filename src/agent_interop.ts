@@ -177,7 +177,7 @@ export const LAB_SUITE_CONFIG = {
     assetPath: '/data/lab-omnibus.json',
     publicPath: '/lab-omnibus.json',
     hashRoute: '/#lab',
-    title: 'Empirical Validation Omnibus (178 Predictions · 83 Refutations · 45 Bands)',
+    title: 'Empirical Validation Omnibus (156 Predictions · 72 Refutations · 43 Bands)',
   },
   zeta: {
     r2Key: 'lab/zeta-manifest.json',
