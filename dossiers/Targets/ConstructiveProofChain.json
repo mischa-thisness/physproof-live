@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "A ten-step ProofStep DAG tracks lattice actions, cluster expansions, and continuum-limit dependencies toward a mass gap.",
     "paper_vs_kernel_trap": "Proving chain_acyclic on ProofStep records certifies only strictly smaller integer dependency indices, not logical implication.",
-    "key_equation_ascii": "|Chain| = 10 = 2 (proved) + 5 (partial) + 3 (sorryD);  forall s, deps(s) < 10",
+    "key_equation_ascii": "|Chain| = 10 = 3 (proved) + 4 (partial) + 3 (sorryD);  forall s, deps(s) < 10",
     "glossary_anchors": [
       "decide",
       "permanent-sorry-registry"
@@ -110,7 +110,7 @@
       "decide",
       "simp"
     ],
-    "anti_goodhart_lesson": "Declaration names can drift after edits; three_steps_proved actually proves provedStepCount = 2.",
+    "anti_goodhart_lesson": "A status label is typed by hand. These counts check the labels, not the physics behind them.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
