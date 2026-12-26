@@ -535,6 +535,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     { id: 'lab-tab-magic', key: 'magic', icon: 'lab-magic', label: '12. QUANTUM MAGIC · CONTEXTUALITY & FARKAS' },
     { id: 'lab-tab-ym', key: 'ym', icon: 'lab-ym', label: '13. YANG-MILLS & GRIBOV (PP-0254–0256)' },
     { id: 'lab-tab-core', key: 'core', icon: 'soc', label: '14. PROCESSOR WITH A PROOF' },
+    { id: 'lab-tab-cone', key: 'cone', icon: 'lab-cone', label: '15. CAUSE AND EFFECT · LIGHT CONES' },
   ];
   const V2_LENS_ALIASES = Object.freeze({
     v2: 'campaigns',
@@ -604,6 +605,11 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   const corePanel = domEl('div', 'lab-core-panel');
   corePanel.id = 'lab-core-panel';
   corePanel.hidden = true;
+  let coneLabController = null;
+  let coneLabLoading = false;
+  const conePanel = domEl('div', 'lab-cone-panel');
+  conePanel.id = 'lab-cone-panel';
+  conePanel.hidden = true;
 
   async function ensurePiLabMounted() {
     if (piLabController || piLabLoading) return;
@@ -635,6 +641,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     magicLabController?.setPaused?.(labViewPaused || activeLabKey !== 'magic');
     ymLabController?.setPaused?.(labViewPaused || activeLabKey !== 'ym');
     coreLabController?.setPaused?.(labViewPaused || activeLabKey !== 'core');
+    coneLabController?.setPaused?.(labViewPaused || activeLabKey !== 'cone');
   }
 
   async function ensureQuestLabMounted() {
@@ -772,6 +779,20 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     }
   }
 
+  async function ensureConeLabMounted() {
+    if (coneLabController || coneLabLoading) return;
+    coneLabLoading = true;
+    try {
+      const { mountConeLabPanel } = await import(`./lab_cone.js${new URL(import.meta.url).search}`);
+      coneLabController = await mountConeLabPanel(conePanel, { onOpenSource });
+      syncChildLabPause();
+    } catch (err) {
+      conePanel.textContent = `LIGHT CONE LAB ERR: ${err.message || err}`;
+    } finally {
+      coneLabLoading = false;
+    }
+  }
+
   async function ensureExhibitsLabMounted(slug = '') {
     activeExhibitSlug = slug || '';
     if (exhibitsLabController) {
@@ -858,11 +879,12 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     const isMagic = key === 'magic';
     const isYm = key === 'ym';
     const isCore = key === 'core';
+    const isCone = key === 'cone';
     const isV2 = key === 'v2';
     const isLandauer = key === 'landauer';
     const isCrypto = key === 'crypto';
     const isSpectral = key === 'spectral';
-    const hideBellCtrls = isExhibits || isPi || isQuest || isZeta || isSilicon || isSweep || isGap || isMagic || isYm || isCore || isV2 || isLandauer || isCrypto || isSpectral;
+    const hideBellCtrls = isExhibits || isPi || isQuest || isZeta || isSilicon || isSweep || isGap || isMagic || isYm || isCore || isCone || isV2 || isLandauer || isCrypto || isSpectral;
     tbBadge.textContent = isExhibits
       ? 'INTERACTIVE EXHIBITS · 13 DISSECTORS'
       : isPi
@@ -883,6 +905,8 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
                   ? 'YANG-MILLS & GRIBOV · PP-0254–0256'
                   : isCore
                   ? 'RV64I CIRCUIT · CORE64_CORRECT'
+                  : isCone
+                  ? 'CAUSAL ORDER · PROVED IN LEAN'
                   : isV2
                     ? 'EMPIRICAL LAB v2 · 5-LENS'
                     : isLandauer
@@ -912,6 +936,8 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
                   ? 'Constructive Yang-Mills Area Law, FMS Higgs & 3D Singer-Gribov Horizon Observatory'
                   : isCore
                   ? 'Your Program on a Processor That Is Proved Correct'
+                  : isCone
+                  ? 'Cause and Effect Draw the Map of Spacetime'
                   : isV2
                     ? 'Campaigns E4/E3.5, 4 Measure Bridges & Omnibus Validation Ledger'
                     : isLandauer
@@ -941,6 +967,8 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
                   ? 'lab.ym.scope'
                   : isCore
                   ? 'lab.core.scope'
+                  : isCone
+                  ? 'lab.cone.scope'
                   : isV2
                     ? 'lab.v2.architecture'
                     : isLandauer
@@ -954,7 +982,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     btnSource.hidden = hideBellCtrls;
     btnIndex.hidden = hideBellCtrls;
     btnGraph.hidden = hideBellCtrls;
-    jsonLink.hidden = isGap;
+    jsonLink.hidden = isGap || isCone;
     if (isV2) {
       const shardHref = activeV2Lens === 'omnibus'
         ? '/lab-omnibus.json'
@@ -994,6 +1022,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     if (key === 'magic') ensureMagicLabMounted();
     if (key === 'ym') ensureYmLabMounted();
     if (key === 'core') ensureCoreLabMounted();
+    if (key === 'cone') ensureConeLabMounted();
     if (key === 'v2') ensureV2LabMounted(activeV2Lens);
   }
 
@@ -1995,8 +2024,9 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   labPanels.set('magic', magicPanel);
   labPanels.set('ym', ymPanel);
   labPanels.set('core', corePanel);
+  labPanels.set('cone', conePanel);
 
-  rootEl.append(toolbar, labTabBar, exhibitsPanel, grid, landPanel, cryptoPanel, specPanel, piPanel, questPanel, zetaPanel, v2Panel, siliconPanel, sweepPanel, gapPanel, magicPanel, ymPanel, corePanel);
+  rootEl.append(toolbar, labTabBar, exhibitsPanel, grid, landPanel, cryptoPanel, specPanel, piPanel, questPanel, zetaPanel, v2Panel, siliconPanel, sweepPanel, gapPanel, magicPanel, ymPanel, corePanel, conePanel);
   setActiveLab(initialTab || 'bell', false);
 
   return {
