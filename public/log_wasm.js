@@ -142,9 +142,6 @@ export async function createWasmLogStore() {
   }
 
   function filterV2(query = '', subtypeMask = 0, excludeMask = 0, orderDesc = false) {
-    if (typeof e.filter_v2 !== 'function') {
-      return filter(query, 0, orderDesc);
-    }
     const qPtr = e.query_ptr();
     const { written } = textEnc.encodeInto(query.trim(), new Uint8Array(e.memory.buffer, qPtr, 2000));
     const hits = e.filter_v2(written, subtypeMask >>> 0, excludeMask >>> 0, orderDesc ? 1 : 0);
@@ -158,12 +155,6 @@ export async function createWasmLogStore() {
     const ptr = e.subtypes_ptr();
     if (!ptr) return null;
     return new Uint8Array(e.memory.buffer, ptr, records.length);
-  }
-
-  function subtypeCounts() {
-    if (typeof e.subtype_counts_ptr !== 'function') return new Uint32Array(16);
-    const ptr = e.subtype_counts_ptr();
-    return new Uint32Array(e.memory.buffer, ptr, 16);
   }
 
   function quantiles(values) {
@@ -201,64 +192,14 @@ export async function createWasmLogStore() {
     };
   }
 
-  function foldNoiseRuns(matchCount, noiseMask = (1 << 8) | (1 << 9) | (1 << 10) | (1 << 11)) {
-    if (!matchCount || typeof e.fold_noise_runs !== 'function') {
-      return { count: 0, view: new Uint32Array(0) };
-    }
-    const count = e.fold_noise_runs(matchCount >>> 0, noiseMask >>> 0);
-    const view = count > 0 ? new Uint32Array(e.memory.buffer, e.fold_runs_ptr(), count * 4) : new Uint32Array(0);
-    return { count, view };
-  }
-
-  function computeBuildSummary(samples) {
-    if (!samples || !samples.length || typeof e.compute_build_summary !== 'function') {
-      return {
-        valid: 0, cpuMean: 0, cpuPeak: 0, cpuLast: 0,
-        ramMean: 0, ramPeak: 0, ramLast: 0, ramPctPeak: 0, ramPctLast: 0,
-        ioMean: 0, ioPeak: 0, ioLast: 0,
-      };
-    }
-    const n = samples.length;
-    const ptr = e.num_buf_ptr(n * 4);
-    if (!ptr) return null;
-    const f64 = new Float64Array(e.memory.buffer, ptr, n * 4);
-    for (let i = 0; i < n; i++) {
-      const s = samples[i];
-      f64[i * 4] = Number(s?.cpu_pct ?? s?.cpu ?? 0);
-      f64[i * 4 + 1] = Number(s?.ram_used_gb ?? s?.ram_gb ?? 0);
-      f64[i * 4 + 2] = Number(s?.ram_total_gb ?? s?.ram_tot_gb ?? 0);
-      f64[i * 4 + 3] = Number(s?.io_mb_s ?? s?.disk_mb_s ?? 0);
-    }
-    const outPtr = e.build_summary_ptr();
-    const valid = e.compute_build_summary(ptr, n, outPtr);
-    const out = new Float64Array(e.memory.buffer, outPtr, 12);
-    return {
-      valid,
-      cpuMean: out[0],
-      cpuPeak: out[1],
-      cpuLast: out[2],
-      ramMean: out[3],
-      ramPeak: out[4],
-      ramLast: out[5],
-      ramPctPeak: out[6],
-      ramPctLast: out[7],
-      ioMean: out[8],
-      ioPeak: out[9],
-      ioLast: out[10],
-    };
-  }
-
   return {
     push,
     pushBatch,
     filter,
     filterV2,
     subtypesView,
-    subtypeCounts,
     quantiles,
     projectSparkline,
-    foldNoiseRuns,
-    computeBuildSummary,
     get: (idx) => records[idx],
     hasSeq,
     count: () => e.record_count(),

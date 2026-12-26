@@ -127,9 +127,6 @@ export function runBaileyCrandallExplorer(uiWasm, opts = {}) {
     exactMode,
     elapsedMs,
     hist,
-    finalX: meta[0],
-    weylRe: meta[1],
-    weylIm: meta[2],
     weylMag: meta[3],
     sqrtNMag: Math.sqrt(steps) * meta[3],
     diaphBc: meta[4],
@@ -169,7 +166,6 @@ export function runCounterBarrierVisualizer(uiWasm, opts = {}) {
       barIm: rawPts[p + 4],
       piHs1: rawPts[p + 5],
       barHs1: rawPts[p + 6],
-      barX: rawPts[p + 7],
     });
   }
   return {
@@ -179,20 +175,13 @@ export function runCounterBarrierVisualizer(uiWasm, opts = {}) {
     elapsedMs,
     pi: {
       hist: piHist,
-      finalX: meta[0],
-      weylRe: meta[1],
-      weylIm: meta[2],
       weylMag: meta[3],
       chi2: meta[4],
       hotspotK1: meta[5],
       hotspotK2: meta[6],
-      lastKick: meta[7],
     },
     barrier: {
       hist: barHist,
-      finalX: meta[8],
-      weylRe: meta[9],
-      weylIm: meta[10],
       weylMag: meta[11],
       chi2: meta[12],
       hotspotK1: meta[13],
@@ -669,7 +658,7 @@ function buildHotSpotBlowupSvg(checkpoints, maxSteps) {
   return svg;
 }
 
-function buildBarrierSpikesSvg(checkpoints, maxSteps) {
+function buildBarrierSpikesSvg(maxSteps) {
   const W = 440;
   const H = 148;
   const padL = 42;
@@ -1341,7 +1330,7 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
     cbSpikesBox.textContent = '';
     const spT = domEl('div', 'pi-chart-title');
     spT.append(domEl('span', '', 'WHY NO FINITE ATTRACTOR: QUADRATIC SPIKES m = k²+3k+3 INSIDE [0, 1/15]'), domEl('span', 'c-pillar', `${res.barrier.bin1Spikes} jumps to 1/16`));
-    cbSpikesBox.append(spT, buildBarrierSpikesSvg(res.checkpoints, res.steps));
+    cbSpikesBox.append(spT, buildBarrierSpikesSvg(res.steps));
   }
 
   btnCbExact.addEventListener('click', () => {

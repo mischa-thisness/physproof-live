@@ -357,16 +357,7 @@ export function startTelemetry(appMetrics = {}, onLiveStatus = null, onCorpusMet
           for (const e of list.getEntries()) fn(e);
         });
         obs.observe(extraOpts ? { type, buffered: true, ...extraOpts } : { type, buffered: true });
-      } catch (_) {
-        if (extraOpts) {
-          try {
-            const obs = new PerformanceObserver((list) => {
-              for (const e of list.getEntries()) fn(e);
-            });
-            obs.observe({ type, buffered: true });
-          } catch (_) {}
-        }
-      }
+      } catch (_) {}
     };
     observe('paint', (e) => {
       if (e.name === 'first-contentful-paint') fcpMs = +e.startTime.toFixed(1);

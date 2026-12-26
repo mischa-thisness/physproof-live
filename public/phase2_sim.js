@@ -36,13 +36,10 @@ const PROOF_KEY_BY_SYS = Object.freeze({
 
 export function decodeBase64Bytes(b64) {
   if (!b64) return null;
-  if (typeof atob === 'function') {
-    const bin = atob(b64);
-    const out = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-    return out;
-  }
-  return Uint8Array.from(Buffer.from(b64, 'base64'));
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
 }
 
 export function mutatePcbmBytes(rawPcbm, sys, attackMode) {
@@ -303,27 +300,22 @@ const DISTURBANCE_META = {
   quadrotor6d: {
     btn: '💨 INJECT WIND GUST',
     kick: (s) => [s[0] + 0.045, s[1] - 0.035, s[2] + 0.055, s[3] + 0.14, s[4] - 0.12, s[5] + 0.22],
-    note: 'Applies a lateral wind gust + pitch torque impulse inside the certified 6D sublevel.',
   },
   acrobot_hybrid4d: {
     btn: '🌀 INJECT JOINT TORQUE KICK',
     kick: (s) => [s[0] + 0.014, s[1] - 0.022, s[2] + 0.028, s[3] - 0.032],
-    note: 'Perturbs the underactuated 2-link Acrobot upright catch basin (energy-pump tiles + Aff4 leaves).',
   },
   toffoli3q6d: {
     btn: '⚡ INJECT 3-QUBIT PHASE KICK',
     kick: (s) => [s[0] + 0.026, s[1] - 0.024, s[2] - 0.022, s[3] + 0.025, s[4] + 0.024, s[5] - 0.022],
-    note: 'Applies a correlated 3-qubit ZZ crosstalk & dephasing kick inside the Aff6 basin.',
   },
   lindblad2q4d: {
     btn: '⚡ INJECT DEPHASING NOISE',
     kick: (s) => [s[0] + 0.065, s[1] - 0.055, s[2] - 0.06, s[3] + 0.05],
-    note: 'Applies a correlated Bell-manifold dephasing & leakage kick to the 2-qubit density vector.',
   },
   symplectic4d: {
     btn: '💥 INJECT MOMENTUM KICK',
     kick: (s) => [s[0] + 0.03, s[1] - 0.025, s[2] + 0.085, s[3] - 0.075],
-    note: 'Applies a coupled canonical momentum impulse (Δp1, Δp2) to the anharmonic oscillator.',
   },
 };
 
@@ -1049,7 +1041,6 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
         scheduleNextFrame();
       }
     },
-    isRunning: () => !destroyed && !paused && running && rafId !== 0,
     destroy: () => {
       destroyed = true;
       paused = true;

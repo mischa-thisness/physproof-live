@@ -34,19 +34,6 @@ const LAKE_FAILED_RE = /^error: build failed/i;
 const FAILED_MODULE_RE = /^✖\s*\[(\d+)\/(\d+)\]\s*\w+\s+([A-Za-z0-9_.]+)/;
 const JOB_VERB_RE = /^(?:Fetched|Fetching|Building|Ran|Replayed|Unpacked|Extracted|Compiled|Checked|Checking)$/i;
 
-export function parseCompileDurMs(rawDur) {
-  const s = String(rawDur || '').trim().toLowerCase();
-  if (!s) return 0;
-  let total = 0;
-  const mMin = /(\d+(?:\.\d+)?)\s*m(?![a-z])/.exec(s);
-  if (mMin) total += Number(mMin[1]) * 60_000;
-  const mSec = /(\d+(?:\.\d+)?)\s*s(?![a-z])/.exec(s);
-  if (mSec) total += Number(mSec[1]) * 1000;
-  const mMs = /(\d+(?:\.\d+)?)\s*ms(?![a-z])/.exec(s);
-  if (mMs) total += Number(mMs[1]);
-  return Number.isFinite(total) ? Math.round(total) : 0;
-}
-
 export function fmtBuildWaveDur(ms) {
   const v = Math.max(0, Math.round(Number(ms) || 0));
   if (v < 1000) return v > 0 ? `${v}ms` : '';

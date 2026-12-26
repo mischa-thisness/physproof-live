@@ -30,12 +30,11 @@ function domEl(tag, cls = '', text = null) {
 
 const tip = (el, key) => { if (el && key) el.dataset.tipKey = key; return el; };
 const leanMod = (el, mod) => { if (el && mod) el.dataset.leanMod = mod; return el; };
-function etierTipKey(etier, scopeKind = '') {
+function etierTipKey(etier) {
   const n = Number(etier);
   if (n === 4) return 'lab.quest.etier_e4';
   if (n === 5) return 'lab.quest.etier_e35';
   if (n === 3) return 'lab.quest.etier_e3';
-  if (n === 0 && (scopeKind === 'pure_math' || scopeKind === 'runtime_harness')) return 'lab.quest.etier_kernel';
   return 'lab.quest.etier_kernel';
 }
 
@@ -75,7 +74,7 @@ function buildFourTupleBar({ etier, scope_kind, causal_status, kernel_scope, off
   const bar = domEl('div', 'lq-tuple-bar');
   if (etier !== undefined && etier !== null) {
     const em = etierBadgeMeta(etier, scope_kind);
-    bar.appendChild(tip(domEl('span', em.cls, em.label), etierTipKey(etier, scope_kind)));
+    bar.appendChild(tip(domEl('span', em.cls, em.label), etierTipKey(etier)));
   }
   bar.appendChild(tip(domEl('span', 'lq-pill lq-st-gate', `causal=${causal_status || MISSING}`), 'lab.quest.causal'));
 
@@ -161,13 +160,6 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
     if (item.proof_key) keys.push(String(item.proof_key));
     if (Array.isArray(item.proof_keys)) {
       for (const k of item.proof_keys) if (k && !keys.includes(String(k))) keys.push(String(k));
-    }
-    if (keys.length === 0 && proofs.size > 0) {
-      const txt = `${item.detail || ''} ${item.plain_english || ''}`;
-      const toks = txt.match(/\b[a-z][a-z0-9_]{4,}\b/g) || [];
-      for (const tok of toks) {
-        if (proofs.has(tok) && !keys.includes(tok)) keys.push(tok);
-      }
     }
     return keys;
   }
@@ -367,9 +359,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
     wrap.appendChild(skuStrip);
   }
 
-  // =========================================================================
   // PANEL A: 4-Wave Expedition Matrix (W0 -> W1 -> W2 -> W3) + room=lab
-  // =========================================================================
   const panelA = domEl('section', 'lq-panel');
   panelA.id = 'lq-panel-matrix';
   panelA.setAttribute('aria-label', 'Results of the finished 4-wave expedition, and the live room=lab activity ticker');
@@ -405,44 +395,10 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
     if (w.cu_budget !== undefined || w.cu_spent !== undefined) {
       wm.appendChild(domEl('span', '', `CU: ${fig(w.cu_spent, fixed(2))} / ${fig(w.cu_budget, fixed(2))}`));
     }
-    if (Array.isArray(w.items) && w.items.length > 0) {
-      wm.appendChild(domEl('span', '', `${w.items.length} deliverables`));
-    }
     wh.append(wt, domEl('div', 'lq-wave-name', w.name || w.title || w.id));
     if (wm.childNodes.length > 0) wh.appendChild(wm);
 
-    const itemsWrap = domEl('div', 'lq-wave-items');
-    for (const it of Array.isArray(w.items) ? w.items : []) {
-      const ist = String(it.status || '').toUpperCase();
-      const icls = ist.includes('DONE')
-        ? ' is-done'
-        : ist.includes('PROGRESS') || ist.includes('ACTIVE')
-          ? ' is-active'
-          : ist.includes('GATED') || ist.includes('HOLD')
-            ? ' is-gated'
-            : '';
-      const icard = domEl('div', `lq-item-card${icls}`);
-      const ih = tip(domEl('div', 'lq-item-hdr'), ist.includes('HOLD') || ist.includes('GATED') ? 'lab.quest.go_gate' : 'lab.quest.wave_matrix');
-      ih.append(
-        domEl('span', 'lq-item-code', it.id || ''),
-        domEl('span', statusPillCls(it.status), it.status || 'NO STATUS')
-      );
-      const itags = domEl('div', 'lq-item-tags');
-      const itBadge = etierBadgeMeta(it.etier, it.scope_kind);
-      itags.append(
-        tip(domEl('span', 'lq-code-chip', it.sku || MISSING), 'lab.quest.sku'),
-        tip(domEl('span', itBadge.cls, it.etier === 0 ? (it.scope_kind === 'pure_math' ? 'PURE MATH' : 'RUNTIME') : `etier=${plain(it.etier)}`), etierTipKey(it.etier, it.scope_kind)),
-        tip(domEl('span', 'lq-code-chip', it.causal_status || MISSING), 'lab.quest.causal')
-      );
-      icard.append(
-        ih,
-        tip(domEl('div', 'lq-item-title', it.title || ''), 'lab.quest.wave_matrix'),
-        tip(domEl('div', 'lq-item-sum', it.summary || ''), 'lab.quest.wave_matrix'),
-        itags
-      );
-      itemsWrap.appendChild(icard);
-    }
-    col.append(wh, itemsWrap);
+    col.append(wh);
     wavesGrid.appendChild(col);
   }
 
@@ -593,9 +549,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
   panelA.append(hdrA, wavesGrid, wsBox);
   wrap.appendChild(panelA);
 
-  // =========================================================================
   // PANEL B: "Things Solved & Kernel-Verified" Cards
-  // =========================================================================
   const panelB = domEl('section', 'lq-panel');
   panelB.id = 'lq-panel-solved';
   panelB.setAttribute('aria-label', 'Things Solved and Kernel-Verified');
@@ -700,9 +654,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
   panelB.append(hdrB, solvedGrid);
   wrap.appendChild(panelB);
 
-  // =========================================================================
   // PANEL C: "Blockers Hit & How We Broke Through" Chronicle
-  // =========================================================================
   const panelC = domEl('section', 'lq-panel');
   panelC.id = 'lq-panel-blockers';
   panelC.setAttribute('aria-label', 'Blockers Hit and How We Broke Through Chronicle');
@@ -754,9 +706,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
   panelC.append(hdrC, blkList);
   wrap.appendChild(panelC);
 
-  // =========================================================================
   // PANEL D: "Empirical Discoveries & Cross-Measure Tensions" Wall
-  // =========================================================================
   const panelD = domEl('section', 'lq-panel');
   panelD.id = 'lq-panel-discoveries';
   panelD.setAttribute('aria-label', 'Empirical Discoveries and Cross-Measure Tensions Wall');
@@ -783,7 +733,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
     dh.append(
       tip(domEl('span', 'lq-disc-lane', `${d.bridge_or_campaign || d.campaign || ''} · ${d.wave || ''}`), 'lab.quest.tension_wall'),
       domEl('span', 'lq-ws-ts', fmtShortTs(d.timestamp_utc)),
-      tip(domEl('span', statusPillCls(d.status || (d.detail ? 'VERIFIED' : 'QUEUED')), d.status || (d.detail ? 'LOGGED' : 'QUEUED')), isHold ? 'lab.quest.hold_status' : etierTipKey(d.etier, d.scope_kind))
+      tip(domEl('span', statusPillCls(d.status || (d.detail ? 'VERIFIED' : 'QUEUED')), d.status || (d.detail ? 'LOGGED' : 'QUEUED')), isHold ? 'lab.quest.hold_status' : etierTipKey(d.etier))
     );
 
     dcard.append(dh, tip(domEl('h3', 'lq-disc-title', d.title || ''), 'lab.quest.tension_wall'));

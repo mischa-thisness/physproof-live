@@ -262,8 +262,7 @@ export function isAllowedSourceSha(spec: SourceRepoSpec, shaParam: string): bool
     return req === spec.pinnedRef || spec.fallbackRefs.includes(req);
   }
   if (req === spec.pinnedRef || spec.fallbackRefs.includes(req)) return true;
-  if (spec.owner === 'mischa-thisness' && (req === 'main' || req === 'master')) return true;
-  if (spec.owner !== 'mischa-thisness' && (req === 'main' || req === 'master')) return true;
+  if (req === 'main' || req === 'master') return true;
   // Non-pinned commit overrides MUST be exact lowercase 40-hex commit SHAs (prevents short-SHA amplification).
   return EXACT_COMMIT_SHA40_RE.test(req);
 }
@@ -463,23 +462,11 @@ export async function fetchAllowlistedSource(args: {
   const refs = buildSourceRefCandidates(spec, shaParam);
   const isNonPinnedSha = Boolean(shaParam && shaParam !== spec.pinnedRef && !spec.fallbackRefs.includes(shaParam));
   const maxProbes = isNonPinnedSha ? 2 : 6;
-
-  const fetchRaw = (owner: string, repo: string, ref: string, p: string) =>
-    fetch(`https://raw.githubusercontent.com/${owner}/${repo}/${ref}/${p}`, {
-      headers: { 'User-Agent': args.userAgent },
-      signal: args.signal ?? AbortSignal.timeout(8000),
-    });
+  const attempts = paths.flatMap((path) => refs.map((ref) => ({ ref, path })));
 
   let lastStatus = 404;
   let lastRef = refs[0] || spec.pinnedRef;
   let lastPath = paths[0] || rawPath;
-
-  const attempts: Array<{ owner: string; repo: string; id: string; license: string; ref: string; path: string }> = [];
-  for (const p of paths) {
-    for (const r of refs) {
-      attempts.push({ owner: spec.owner, repo: spec.repo, id: spec.id, license: spec.license, ref: r, path: p });
-    }
-  }
 
   let matched: { res: Response; attempt: (typeof attempts)[number] } | null = null;
   for (const attempt of attempts.slice(0, maxProbes)) {
@@ -487,7 +474,10 @@ export async function fetchAllowlistedSource(args: {
     lastPath = attempt.path;
     let res: Response;
     try {
-      res = await fetchRaw(attempt.owner, attempt.repo, attempt.ref, attempt.path);
+      res = await fetch(`https://raw.githubusercontent.com/${spec.owner}/${spec.repo}/${attempt.ref}/${attempt.path}`, {
+        headers: { 'User-Agent': args.userAgent },
+        signal: args.signal ?? AbortSignal.timeout(8000),
+      });
     } catch (_) {
       return {
         ok: false,
@@ -529,25 +519,25 @@ export async function fetchAllowlistedSource(args: {
   const { res, attempt } = matched;
   const contentLen = Number(res.headers.get('Content-Length') || '0');
   if (Number.isFinite(contentLen) && contentLen > 1_000_000) {
-    return { ok: false, status: 413, error: 'source_too_large', repo: attempt.repo, ref: attempt.ref, path: attempt.path };
+    return { ok: false, status: 413, error: 'source_too_large', repo: spec.repo, ref: attempt.ref, path: attempt.path };
   }
   const content = await res.text();
   if (content.length > 1_000_000) {
-    return { ok: false, status: 413, error: 'source_too_large', repo: attempt.repo, ref: attempt.ref, path: attempt.path };
+    return { ok: false, status: 413, error: 'source_too_large', repo: spec.repo, ref: attempt.ref, path: attempt.path };
   }
   const lines = content ? content.split('\n').length : 0;
   return {
     ok: true,
-    repo: attempt.id,
-    repo_slug: attempt.repo,
-    owner: attempt.owner,
-    full_name: `${attempt.owner}/${attempt.repo}`,
-    license: attempt.license,
+    repo: spec.id,
+    repo_slug: spec.repo,
+    owner: spec.owner,
+    full_name: `${spec.owner}/${spec.repo}`,
+    license: spec.license,
     ref: attempt.ref,
     path: attempt.path,
     lines,
     bytes: content.length,
-    github_url: `https://github.com/${attempt.owner}/${attempt.repo}/blob/${attempt.ref}/${attempt.path}`,
+    github_url: `https://github.com/${spec.owner}/${spec.repo}/blob/${attempt.ref}/${attempt.path}`,
     content,
   };
 }

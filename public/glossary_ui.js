@@ -129,8 +129,6 @@ function buildDagGroup(prefix, ids, onJumpConcept, metrics) {
 export function renderGlossaryDrawer(container, opts = {}) {
   const {
     initialTerm = '',
-    initialQuery = '',
-    initialCat = 'all',
     metrics = null,
     liveConceptCounts = null,
     renderLatexNodes = null,
@@ -144,8 +142,8 @@ export function renderGlossaryDrawer(container, opts = {}) {
   const liveMap = liveConceptCounts instanceof Map ? liveConceptCounts : new Map();
   const liveIds = new Set(liveMap.keys());
 
-  let activeCat = initialCat || 'all';
-  let query = initialQuery || '';
+  let activeCat = 'all';
+  let query = '';
   let activeTrailId = '';
   let activeTrailIdx = 0;
   let trailsExpanded = false;
@@ -153,7 +151,6 @@ export function renderGlossaryDrawer(container, opts = {}) {
   let visibleCards = [];
 
   const targetEntry = initialTerm ? getGlossaryEntry(initialTerm) : null;
-  if (targetEntry && activeCat !== 'all' && targetEntry.cat !== activeCat) activeCat = 'all';
   let currentTermId = targetEntry?.id || '';
 
   const root = document.createElement('div');
@@ -766,7 +763,7 @@ export function renderGlossaryDrawer(container, opts = {}) {
       if (!gm || !root.isConnected) return;
       const savedMode = gm.loadGlyphMotionMode();
       syncMotionUi(savedMode);
-      glyphMountCtl = gm.mountGlossaryGlyphs(root, { size: 24, motion: savedMode, scrollRoot: container });
+      glyphMountCtl = gm.mountGlossaryGlyphs(root, { size: 24, scrollRoot: container });
     });
   }
 

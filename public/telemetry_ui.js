@@ -279,7 +279,6 @@ export function createTelemetryUi(ctx) {
     humanCount,
     agentCount,
     botCount,
-    allCount,
     agentBreakPairs,
     effectiveCohort = 'human'
   ) {
@@ -927,7 +926,6 @@ export function createTelemetryUi(ctx) {
         [kindCounts.agent_req, 'hsvg-bar-pillar'],
         [kindCounts.leave, 'hsvg-bar-ax'],
       ];
-      const kindTot = Math.max(1, kindSegs.reduce((a, x) => a + x[0], 0));
       for (const slice of stackSlices(kindSegs, W)) svg.appendChild(svgEl('rect', { ...slice, height: 4 }));
       const evHist = evTs.length >= 4
         ? calcHistLinear(evTs, 12, 0, 0, true)
@@ -1046,7 +1044,6 @@ export function createTelemetryUi(ctx) {
     }
     {
       const svg = makeBaseSvg(false);
-      const gTot = Math.max(1, gSg + gWgpu + gGl2 + gNone);
       const gSegs = [
         [gSg, 'hsvg-bar-neon', '+SG'],
         [gWgpu, 'hsvg-bar-pure', 'WG'],
@@ -1603,7 +1600,6 @@ export function createTelemetryUi(ctx) {
       totalHumanSessions,
       totalAgentSessions,
       totalGenericBots,
-      totalAllSessions,
       snapAgentPairs,
       effectiveCohort
     );
@@ -2349,24 +2345,20 @@ export function createTelemetryUi(ctx) {
       const r = await fetch('/?log=archive');
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const doc = await r.json();
-      let chunks = [];
+      const chunks = [];
       let rollupCount = 0;
       let sessionChunkCount = 0;
       let activeStreams = 0;
-      if (doc?.manifests && typeof doc.manifests === 'object') {
-        for (const m of Object.values(doc.manifests)) {
-          if (!m || typeof m !== 'object') continue;
-          const mChunks = Array.isArray(m.chunks) ? m.chunks : [];
-          if (mChunks.length) {
-            activeStreams += 1;
-            chunks.push(...mChunks);
-          }
-          if (Array.isArray(m.rollups)) rollupCount += m.rollups.length;
-          if (Array.isArray(m.session_chunks)) sessionChunkCount += m.session_chunks.length;
+      if (!doc?.manifests || typeof doc.manifests !== 'object') throw new Error('no manifests');
+      for (const m of Object.values(doc.manifests)) {
+        if (!m || typeof m !== 'object') continue;
+        const mChunks = Array.isArray(m.chunks) ? m.chunks : [];
+        if (mChunks.length) {
+          activeStreams += 1;
+          chunks.push(...mChunks);
         }
-      } else {
-        chunks = doc?.chunks ?? doc?.archives;
-        if (!Array.isArray(chunks)) throw new Error('no manifests');
+        if (Array.isArray(m.rollups)) rollupCount += m.rollups.length;
+        if (Array.isArray(m.session_chunks)) sessionChunkCount += m.session_chunks.length;
       }
       const totalEvs = sumOf(chunks, (c) => c.event_count ?? c.count);
       const totalBytes = sumOf(chunks, (c) => c.bytes ?? c.size);
@@ -2710,9 +2702,6 @@ export function createTelemetryUi(ctx) {
     activate,
     deactivate,
     setCohort,
-    setTelScope,
     hydrateAgentsPop,
-    updateSelfVp,
-    renderTelemetryTables,
   };
 }

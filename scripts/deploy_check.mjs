@@ -262,12 +262,10 @@ export async function runDeployVerify(opts = {}) {
     return { status: res.status, source: res.headers.get('x-corpus-source') || '', json };
   };
 
-  let metaDoc = null;
-  let proofsDoc = null;
 
   try {
     const m = await fetchJson('/meta.json');
-    metaDoc = m.json;
+    const metaDoc = m.json;
     const mods = Number(metaDoc?.stats?.project_modules ?? metaDoc?.stats?.total_modules ?? metaDoc?.stats?.modules ?? 0);
     const forbidden = metaDoc?.trust_surface?.physproof?.forbidden_total;
     const ok = m.status === 200 && mods > 0 && (forbidden === undefined || forbidden === 0);
@@ -291,7 +289,7 @@ export async function runDeployVerify(opts = {}) {
 
   try {
     const pf = await fetchJson('/proofs.json');
-    proofsDoc = pf.json;
+    const proofsDoc = pf.json;
     const list = Array.isArray(proofsDoc?.proofs) ? proofsDoc.proofs : [];
     const missingKeys = [];
     const nonZeroAx = [];

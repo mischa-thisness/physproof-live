@@ -296,10 +296,6 @@ const SESSION_AGG_SCAN_CEILING = 25_000;
 const SESSION_AGG_BATCH_SIZE = 4_000;
 const BUILD_CACHE_COMPACT_TRIGGER = 900;
 
-export function isBotTelemetrySession(info: ActorTelemetryInput): boolean {
-  return classifyTelemetryActor(info).is_bot;
-}
-
 function s(v: unknown, max = 512): string {
   return typeof v === 'string' ? v.slice(0, max) : '';
 }
@@ -358,14 +354,7 @@ export class TelemetryHub extends DurableObject<Env> {
   private latestBuildFlushedAt = 0;
   private archiveInFlight: Promise<TelemetryArchiveSyncResult> | null = null;
   private sessionAgg: SessionAggState | null = null;
-  private aggCache: {
-    at: number;
-    scalarCount: number;
-    allAgg: Record<string, unknown>;
-    humanAgg: Record<string, unknown>;
-    agentAgg: Record<string, unknown>;
-    botAgg: Record<string, unknown>;
-  } | null = null;
+  private aggCache: ({ at: number } & ReturnType<typeof finalizeSessionAgg>) | null = null;
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
@@ -1578,10 +1567,6 @@ export class TelemetryHub extends DurableObject<Env> {
   }
 
   /**
-   * Seal unarchived telemetry events into immutable 500-event NDJSON chunks in R2 with bare-metal Wasm CRC32,
-   * plus snapshot all sessions to R2 (`archive/telemetry/sessions-latest.ndjson`). Forever retention independent of AE 90-day TTL!
-   */
-  /**
    * One-time idempotent R2 day-1 backfill bootstrap: if `archive/telemetry/ae-backfill-day1.json`
    * exists in R2 and `ae_backfill_v1` has not yet been applied, imports all missing historical
    * Analytics Engine rows (back to 2026-12-05 07:24:30 UTC) and seals the initial R2 archive.
@@ -1998,16 +1983,10 @@ export class TelemetryHub extends DurableObject<Env> {
         else activeCounts.human += c;
       }
       const fin = finalizeSessionAgg(aggState, activeCounts, quantilesWasm);
-      aggEntry = {
-        at: now,
-        scalarCount: fin.scalarCount,
-        allAgg: fin.allAgg,
-        humanAgg: fin.humanAgg,
-        agentAgg: fin.agentAgg,
-        botAgg: fin.botAgg,
-      };
+      aggEntry = { at: now, ...fin };
       this.aggCache = aggEntry;
     }
+    const { allAgg, humanAgg, agentAgg, botAgg } = aggEntry;
 
     const initialRows = includeSessions
       ? this.ctx.storage.sql
@@ -2032,11 +2011,6 @@ export class TelemetryHub extends DurableObject<Env> {
           )
           .toArray()
       : [];
-
-    const allAgg = aggEntry.allAgg as { metrics: Record<string, unknown>; breakdowns: Record<string, unknown> };
-    const humanAgg = aggEntry.humanAgg as { metrics: Record<string, unknown>; breakdowns: Record<string, unknown> };
-    const agentAgg = aggEntry.agentAgg as { metrics: Record<string, unknown>; breakdowns: Record<string, unknown> };
-    const botAgg = aggEntry.botAgg as { metrics: Record<string, unknown>; breakdowns: Record<string, unknown> };
 
     const initialSessions = initialRows.map((r) => this.formatSession(r, now));
     const recentAgents = recentNonHumanRows.map((r) => this.formatSession(r, now));

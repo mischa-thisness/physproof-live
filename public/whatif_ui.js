@@ -11,9 +11,7 @@ const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
 
 let whatIfInitP = null;
 let whatIfUi = null;
-let whatIfBase = null;
 let gradDataP = null;
-let gradData = null;
 
 function ensureCss() {
   if (typeof document === 'undefined' || document.getElementById('idx-tb-css-link')) return;
@@ -25,7 +23,6 @@ function ensureCss() {
 }
 
 export async function ensureWhatIfReady() {
-  if (whatIfUi && whatIfBase) return { ui: whatIfUi, base: whatIfBase };
   whatIfInitP ||= (async () => {
     const [ui, gRes] = await Promise.all([
       loadUiWasm(),
@@ -36,17 +33,14 @@ export async function ensureWhatIfReady() {
     const base = uiWhatIfLoadPplg(ui, new Uint8Array(buf));
     if (!base) throw new Error('ui.wasm whatif_load_pplg failed');
     whatIfUi = ui;
-    whatIfBase = base;
     return { ui, base };
   })().catch((err) => { whatIfInitP = null; throw err; });
   return whatIfInitP;
 }
 
 export async function ensureGradFrontier() {
-  if (gradData) return gradData;
   gradDataP ||= fetch(assetUrl('/data/grad-frontier.json'))
     .then((r) => { if (!r.ok) throw new Error(`grad-frontier HTTP ${r.status}`); return r.json(); })
-    .then((doc) => { gradData = doc; return doc; })
     .catch((err) => { gradDataP = null; throw err; });
   return gradDataP;
 }
@@ -93,7 +87,6 @@ export async function getModuleWhatIfImpact(modId, debtMask = 6) {
 // ============================================================================
 
 let modalEl = null;
-let modalWired = false;
 let selectedIds = new Set();
 let activeMask = 6; // 6 = sorry + axiom, 2 = sorry only, 4 = axiom only
 let activeCtx = null;
@@ -309,9 +302,6 @@ export async function openWhatIfModal(ctx, preselectId = -1) {
     modalEl.setAttribute('aria-label', 'What-If Transitive Purity Attack Simulator');
     modalEl.hidden = true;
     document.body.appendChild(modalEl);
-  }
-  if (!modalWired) {
-    modalWired = true;
     modalEl.addEventListener('click', (e) => e.stopPropagation());
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && modalEl && !modalEl.hidden) {

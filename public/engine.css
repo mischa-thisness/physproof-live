@@ -404,13 +404,6 @@
     letter-spacing: 0.05em;
     color: var(--ink-3);
   }
-  .eng-hex-bytes {
-    font-family: var(--font);
-    font-size: 10.5px;
-    color: var(--neon);
-    overflow-wrap: anywhere;
-    line-height: 1.4;
-  }
 
   .eng-ob-list {
     display: flex;
@@ -678,9 +671,6 @@
     color: #fca5a5;
     background: rgba(248, 113, 113, 0.16);
     font-weight: 700;
-  }
-  .eng-b-fail {
-    border-left: 2px solid #f87171;
   }
 
   .eng-firewall-box {

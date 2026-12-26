@@ -409,8 +409,8 @@ test('Wave 3C: Sanctuary md_viewer.js backtick IDs, TRUST.md HUD provenance stat
   const sampleTrust = [
     '# TRUST',
     '<!-- BEGIN TRUST-RATCHETS -->',
-    'escape_hatches_total: == 0',
-    'exported_closures_min: >= 85',
+    'forbidden_escape_hatches: == 0',
+    'verified_closures: >= 85',
     '<!-- END TRUST-RATCHETS -->',
     '<!-- BEGIN TRUST-PINS -->',
     'pinned_sha: 255e15edf7ead63e5606e5cb751b103e1b2396d8',

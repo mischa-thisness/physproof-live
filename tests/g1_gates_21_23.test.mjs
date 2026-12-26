@@ -30,12 +30,12 @@ theorem continuous_lie : Continuous (fun p : Space × Space => 0) := by
 long1 = "theorem long_sig\\n" + "".join(f"  (h{i} : P{i})\\n" for i in range(30)) + "  : Q_good := by\\n  trivial\\n"
 long2 = "theorem long_sig\\n" + "".join(f"  (h{i} : P{i})\\n" for i in range(30)) + "  : Q_bad := by\\n  trivial\\n"
 print(json.dumps({
-    "h1": mv2.compute_lean_decl_sig_sha256(src1, "Test"),
-    "h2": mv2.compute_lean_decl_sig_sha256(src2, "Test"),
-    "lh1": mv2.compute_lean_decl_sig_sha256(long1, "Test"),
-    "lh2": mv2.compute_lean_decl_sig_sha256(long2, "Test"),
-    "sig1": mv2.extract_lean_decl_sigs_from_source(src1, "Test")[0][2],
-    "lsig1": mv2.extract_lean_decl_sigs_from_source(long1, "Test")[0][2],
+    "h1": mv2.compute_lean_decl_sig_sha256(src1),
+    "h2": mv2.compute_lean_decl_sig_sha256(src2),
+    "lh1": mv2.compute_lean_decl_sig_sha256(long1),
+    "lh2": mv2.compute_lean_decl_sig_sha256(long2),
+    "sig1": mv2.extract_lean_decl_sigs_from_source(src1)[0][2],
+    "lsig1": mv2.extract_lean_decl_sigs_from_source(long1)[0][2],
 }))
 `);
   assert.notEqual(out.h1, out.h2, 'post-=> lambda conclusion mutation must change AST hash');
@@ -56,7 +56,7 @@ def b : Nat := 2
 end Demo
 """
 lean = ["Demo.a", "Demo.a.match_1", "Demo.b"]
-parsed = [row[0] for row in mv2.extract_lean_decl_sigs_from_source(src, "Demo")]
+parsed = [row[0] for row in mv2.extract_lean_decl_sigs_from_source(src)]
 print(json.dumps({
     "parsed": parsed,
     "unchanged": mv2.merge_decl_names(lean, parsed, unchanged=True),

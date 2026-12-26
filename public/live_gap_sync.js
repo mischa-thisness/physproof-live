@@ -13,8 +13,6 @@ export function abortForwardGapFill(ch) {
     } catch (_) {}
     ch.gapAbort = null;
   }
-  ch.gapFilling = false;
-  ch.gapPromise = null;
 }
 
 export function shouldMarkTelemetryHydratedAll(msg, ch, evs) {
@@ -34,7 +32,6 @@ export function startForwardGapFill(ch, hooks) {
   abortForwardGapFill(ch);
   const ctrl = new AbortController();
   ch.gapAbort = ctrl;
-  ch.gapFilling = true;
   const { signal } = ctrl;
   hooks.updateHistoryFooter();
 
@@ -74,13 +71,10 @@ export function startForwardGapFill(ch, hooks) {
       // Preserve ch.gapAfterSeq on abort or transient failure so reconnect resumes from gap start.
     } finally {
       if (ch.gapAbort === ctrl) ch.gapAbort = null;
-      ch.gapFilling = false;
-      ch.gapPromise = null;
       hooks.updateHistoryFooter();
     }
   })();
 
-  ch.gapPromise = run;
   return run;
 }
 

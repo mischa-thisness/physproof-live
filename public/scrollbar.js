@@ -18,21 +18,7 @@ const SB_SEARCH = (() => {
 })();
 
 function ensureScrollbarCss(onReady) {
-  if (typeof document === 'undefined') return;
-  let link = document.getElementById('pp-sb-css-link');
-  if (link) {
-    if (cssReady || link.sheet) {
-      cssReady = true;
-      onReady?.();
-    } else {
-      link.addEventListener('load', () => {
-        cssReady = true;
-        onReady?.();
-      }, { once: true });
-    }
-    return;
-  }
-  link = document.createElement('link');
+  const link = document.createElement('link');
   link.id = 'pp-sb-css-link';
   link.rel = 'stylesheet';
   link.href = `/scrollbar.css${SB_SEARCH}`;
@@ -73,7 +59,7 @@ function makeThumbEl(id, horizontal) {
   return root;
 }
 
-export function initScrollbars(initialTarget = null) {
+export function initScrollbars() {
   if (initialized || typeof document === 'undefined' || !document.body) return;
   initialized = true;
 
@@ -257,7 +243,6 @@ export function initScrollbars(initialTarget = null) {
   ensureScrollbarCss(() => {
     axisY.el.hidden = false;
     axisX.el.hidden = false;
-    if (initialTarget) onScrollTarget(initialTarget);
   });
 
   const onScrollTarget = (target) => {
@@ -338,5 +323,4 @@ export function initScrollbars(initialTarget = null) {
     if (e.key === 'Escape') dismiss();
   });
 
-  if (initialTarget && cssReady) onScrollTarget(initialTarget);
 }

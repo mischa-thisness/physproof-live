@@ -3,16 +3,6 @@
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
-const ASSET_V = (() => {
-  try {
-    return new URL(import.meta.url).searchParams.get('v') || '';
-  } catch {
-    return '';
-  }
-})();
-
-export const vizAssetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
-
 let cssLoaded = false;
 export function ensureVizKitCss() {
   if (cssLoaded || typeof document === 'undefined') return;
@@ -20,7 +10,7 @@ export function ensureVizKitCss() {
   if (document.querySelector('link[data-viz-kit-css="1"]')) return;
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = vizAssetUrl('/viz_kit.css');
+  link.href = `/viz_kit.css${new URL(import.meta.url).search}`;
   link.dataset.vizKitCss = '1';
   document.head.appendChild(link);
 }
@@ -451,7 +441,6 @@ export function buildBarHistogram({
   paired = false,
   logScale = false,
   height = 128,
-  width = 580,
   formatVal = (v) => String(v),
   onSelect = null,
   emptyText = 'No telemetry observations available yet.',

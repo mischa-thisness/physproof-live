@@ -198,13 +198,8 @@ def apply_regex_rules(
 HISTORY_LINE_ALLOWLIST: tuple[tuple[str, re.Pattern[str]], ...] = (
     # Historical Phase-2 shipped U2 L4 build receipt (Lean v4.36.0 at build time)
     ("public/control_ui.js", re.compile(r"SHIPPED ON U2 L4.*Lean v4\.36\.0")),
-    # Historical v4.36 -> v4.37.0 upgrade description
-    ("public/engine_ui.js", re.compile(r"v4\.36->v4\.37\.0")),
-    # Historical retired v4.32.2 lean-quantum-info fork explainer
-    ("public/trust_explainers.js", re.compile(r"retired v4\.32\.2 fork")),
     # Historical Wave-1 79-closure axiom archaeology baseline study
     ("crates/physproof-tips/src/catalog.rs", re.compile(r"79-closure Wave-1 baseline")),
-    ("public/lab_silicon.js", re.compile(r"(?:79-closure|79-CLOSURE|59/79 closures)")),
     # Pinned external upstream openai/math repo on Lean v4.34.1
     ("src/source_registry.ts", re.compile(r"External Benchmark.*Lean v4\.34\.1")),
     ("public/lean_viewer.js", re.compile(r"openai-math.*Lean v4\.34\.1")),
@@ -446,7 +441,6 @@ def run(root: pathlib.Path, do_write: bool) -> int:
             (r"\b\d+ Locked Citations\b", f"{cits} Locked Citations"),
             (r"Empirical Validation Omnibus \(\d+ Predictions / \d+ Refutations\)", f"Empirical Validation Omnibus ({preds} Predictions / {refs} Refutations)"),
             (r"Lean 4\.\d+(?:\.\d+)? -> Verilog/ECP5", f"Lean {lean_ver} -> Verilog/ECP5"),
-            (r"/favicon\.svg\?v=[^\"]+", "/favicon.svg"),
         ],
         do_write,
         findings,
@@ -503,7 +497,6 @@ def run(root: pathlib.Path, do_write: bool) -> int:
             (r"\*\*\d+\*\* `nanoda_lib` & `con-ron` proofs \[`\d+` `PhysProof` \+ `\d+` `physproof-system`\]",
              f"**{n}** `nanoda_lib` & `con-ron` proofs [`{pp}` `PhysProof` + `{sys_n}` `physproof-system`]"),
             (r"`\d+` locked citations", f"`{cits}` locked citations"),
-            (r"\(`/citation-lock\.json`\)\s*\(`\d+` citations\)", f"(`/citation-lock.json`) (`{cits}` citations)"),
             (r"\(https://physproof\.thisness\.us/citation-lock\.json\) \(`\d+` citations\)",
              f"(https://physproof.thisness.us/citation-lock.json) (`{cits}` citations)"),
             (r"all `PP-XXXX` tags, `\d+` proofs,", f"all `PP-XXXX` tags, `{n}` proofs,"),
@@ -523,12 +516,6 @@ def run(root: pathlib.Path, do_write: bool) -> int:
             (r"fetching \*\*\d+\*\* real `lean4export v3\.1\.0` proof closures \(\*\*`\d+`\*\* `PhysProof` \+ \*\*`\d+`\*\* `physproof-system`",
              f"fetching **{n}** real `lean4export v3.1.0` proof closures (**`{pp}`** `PhysProof` + **`{sys_n}`** `physproof-system`"),
             (r"download any of the \d+ exported proof files", f"download any of the {n} exported proof files"),
-            (r", `\d+` `nanoda_lib` closures\) \| Lean `v4\.\d+\.\d+` \+ Mathlib",
-             f", `{pp}` `nanoda_lib` closures) | Lean `v{lean_ver}` + Mathlib"),
-            (r"\| `v0\.\d+\.\d+` single-URL bare-metal Wasm observatory",
-             f"| `v{t['version']}` single-URL bare-metal Wasm observatory"),
-            (r", `\d+` `Lean v4\.\d+\.\d+` browser closures",
-             f", `{n}` `Lean v{lean_ver}` browser closures"),
         ],
         do_write,
         findings,

@@ -421,7 +421,6 @@ export function createKernelVerifier({
             badge: `${mobileOk}/${all.length} MOBILE-OK`,
             badgeCls: 'c-pure',
             height: 82,
-            width: 360,
             formatVal: (v) => `${v}`,
             items: !sized.length ? [] : buckets.map((b) => ({
               label: b.label,

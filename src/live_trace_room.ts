@@ -1,12 +1,7 @@
 import { moduleOfLeanLine } from './lean_line';
 import { KeyLines, scrubValue } from './scrub';
 import { DurableObject } from 'cloudflare:workers';
-import {
-  BUILD_WIRE_ENVELOPE_SAMPLES,
-  BUILD_WIRE_RAW_TAIL,
-  downsampleBuildSamplesForWire,
-} from './build_wire';
-export { BUILD_WIRE_ENVELOPE_SAMPLES, BUILD_WIRE_RAW_TAIL, downsampleBuildSamplesForWire };
+import { downsampleBuildSamplesForWire } from './build_wire';
 import {
   LineClassifier,
   TALLY_CONTEXT_LINES,

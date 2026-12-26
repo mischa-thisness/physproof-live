@@ -23,7 +23,7 @@ test('lab_ym pure math helpers: Creutz extraction, horizon interpolation & summa
           beta: 2.0,
           creutz_mh: { '2x2': { valid: true, chi: 0.24, err: 0.01 } },
           wilson_loops_mh: { '1x1': { mean: 0.5 }, '2x2': { mean: 0.1 } },
-          analytic_sigma_sc: 0.693,
+          analytic_sigma_sc_log_beta_over_4: 0.693,
           analytic_sigma_df: 0.72,
           max_unitarity_err: 1e-15,
         },
@@ -31,7 +31,7 @@ test('lab_ym pure math helpers: Creutz extraction, horizon interpolation & summa
           beta: 1.0,
           creutz_mh: { '2x2': { valid: true, chi: 1.38, err: 0.02 } },
           wilson_loops_mh: { '1x1': { mean: 0.25 }, '2x2': { mean: 0.01 } },
-          analytic_sigma_sc: 1.386,
+          analytic_sigma_sc_log_beta_over_4: 1.386,
           analytic_sigma_df: 1.5,
           max_unitarity_err: 1e-15,
         },
@@ -40,7 +40,8 @@ test('lab_ym pure math helpers: Creutz extraction, horizon interpolation & summa
     gribov_3d: {
       slices: [
         {
-          horizon_path: [
+          beta: 2.0,
+          horizon_crossing_path: [
             { t: 0.0, lambda1: 0.42 },
             { t: 0.5, lambda1: 0.0 },
             { t: 1.0, lambda1: -0.38 },
@@ -60,9 +61,9 @@ test('lab_ym pure math helpers: Creutz extraction, horizon interpolation & summa
   assert.equal(rows[1].beta, 2.0);
   assert.ok(rows[0].chi > rows[1].chi);
 
-  const mid = interpolateHorizonSample(sample.gribov_3d.slices[0].horizon_path, 0.25);
+  const mid = interpolateHorizonSample(sample.gribov_3d.slices[0].horizon_crossing_path, 0.25);
   assert.ok(Math.abs(mid.lambda1 - 0.21) < 1e-12);
-  const neg = interpolateHorizonSample(sample.gribov_3d.slices[0].horizon_path, 0.75);
+  const neg = interpolateHorizonSample(sample.gribov_3d.slices[0].horizon_crossing_path, 0.75);
   assert.ok(Math.abs(neg.lambda1 - -0.19) < 1e-12);
 
   const sum = summarizeYmManifest(sample);

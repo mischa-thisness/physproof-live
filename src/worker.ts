@@ -2903,7 +2903,6 @@ async function handleSyncUpload(
   const auth = request.headers.get('Authorization') || '';
   const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
   const authVerdict = await authorizeSyncPutTarget({
-    target,
     token,
     syncExpected,
     eq: constantTimeEqual,

@@ -8,7 +8,6 @@ const [{ computeLandauerHeat }, { MISSING, add, fig, fixed, has, plain, verdict 
 ]);
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
-const SLUG_ALIASES = { 'eleven-broken-chips': 'broken-chips' };
 
 function el(tag, cls, text) {
   const n = document.createElement(tag);
@@ -69,11 +68,6 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
 
   const isOpen = () => Boolean(pop && !pop.hidden);
 
-  function addTeardown(fn) {
-    teardowns.add(fn);
-    return () => teardowns.delete(fn);
-  }
-
   function runTeardowns() {
     for (const fn of teardowns) {
       try { fn(); } catch { /* ignore */ }
@@ -82,12 +76,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
   }
 
   function resolveSlug(raw) {
-    const clean = String(raw || '').trim().toLowerCase();
-    return SLUG_ALIASES[clean] || clean;
-  }
-
-  function close() {
-    runTeardowns();
+    return String(raw || '').trim().toLowerCase();
   }
 
   function openSource(src) {
@@ -222,7 +211,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
       rafId = 0;
       document.removeEventListener('visibilitychange', onVis);
     };
-    addTeardown(stop);
+    teardowns.add(stop);
     return stop;
   }
 
@@ -279,9 +268,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     pop.append(pBar, grid, foot);
   }
 
-  // =========================================================================
   // EXHIBIT 01 — THE ALMOST-DISCOVERY
-  // =========================================================================
   function renderAlmostDiscovery(ex) {
     const d = ex.data || {};
     const wrap = el('div', 'exh-detail');
@@ -401,9 +388,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     return wrap;
   }
 
-  // =========================================================================
   // EXHIBIT 02 — IS DARK ENERGY CHANGING? (STRICTLY DISCRETE, NO INTERPOLATION)
-  // =========================================================================
   function renderDarkEnergy(ex) {
     const d = ex.data || {};
     const shifts = d.fixed_shifts || [];
@@ -520,9 +505,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     return wrap;
   }
 
-  // =========================================================================
   // EXHIBIT 03 — 21 BROKEN CHIPS (15 RTL + 6 PURE-CIC_0 SKY130 CMOS FAULTS)
-  // =========================================================================
   function renderBrokenChips(ex) {
     const d = ex.data || {};
     const rtlMutants = Array.isArray(d.mutants) ? d.mutants : [];
@@ -666,16 +649,14 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     if (d.verify_rtl_key) acts.append(makeVerifyBtn('VERIFY RTL NONINTERFERENCE', d.verify_rtl_key));
     const socBtn = el('button', 'btn btn-xs', 'OPEN SILICON OBSERVATORY (#soc) ↗');
     socBtn.type = 'button';
-    socBtn.addEventListener('click', () => { close(false); switchView?.('soc'); });
+    socBtn.addEventListener('click', () => { runTeardowns(); switchView?.('soc'); });
     acts.append(socBtn);
 
     wrap.append(renderMetaStrip(ex), banner, tabRow, host, acts, renderSourcesBar(ex.sources));
     return wrap;
   }
 
-  // =========================================================================
   // EXHIBIT 04 — THE SIGNED-BYTE FIX (64-BIT SIGN-EXTENSION & ARENA-WRAP DISSECTOR)
-  // =========================================================================
   function renderSignedByteFix(ex) {
     const d = ex.data || {};
     const wrap = el('div', 'exh-detail');
@@ -794,9 +775,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     return wrap;
   }
 
-  // =========================================================================
   // EXHIBIT 05 — THE PRICE OF FORGETTING (ENHANCED ANIMATED LANDAUER CALORIMETER)
-  // =========================================================================
   function renderPriceOfForgetting(ex) {
     const d = ex.data || {};
     const wrap = el('div', 'exh-detail');
@@ -964,7 +943,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     const actions = el('div', 'exh-chip-row');
     const labBtn = el('button', 'btn btn-xs', 'OPEN LANDAUER LAB ↗');
     labBtn.type = 'button';
-    labBtn.addEventListener('click', () => { close(false); switchView?.('lab', 'landauer'); });
+    labBtn.addEventListener('click', () => { runTeardowns(); switchView?.('lab', 'landauer'); });
     actions.append(labBtn);
     if (d.verify_proof_key) actions.append(makeVerifyBtn('VERIFY LANDAUER RTL IN KERNEL', d.verify_proof_key));
     if (d.verify_lab_key) actions.append(makeVerifyBtn('VERIFY E3 TRAJECTORY (CIC_0)', d.verify_lab_key));
@@ -973,9 +952,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     return wrap;
   }
 
-  // =========================================================================
   // EXHIBIT 06 — THREE TRAPS IN YANG-MILLS (INTERACTIVE 3-MODE LATTICE DISSECTOR)
-  // =========================================================================
   function renderThreeYmTraps(ex) {
     const d = ex.data || {};
     const traps = Array.isArray(d.traps) ? d.traps : [];
@@ -1144,7 +1121,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     const actions = el('div', 'exh-chip-row');
     const labBtn = el('button', 'btn btn-xs', 'OPEN YANG-MILLS LAB (#lab/ym) ↗');
     labBtn.type = 'button';
-    labBtn.addEventListener('click', () => { close(false); switchView?.('lab', 'ym'); });
+    labBtn.addEventListener('click', () => { runTeardowns(); switchView?.('lab', 'ym'); });
     actions.append(labBtn);
     if (d.verify_area_key) actions.append(makeVerifyBtn('VERIFY AREA LAW (CIC_0)', d.verify_area_key));
     if (d.verify_gribov_key) actions.append(makeVerifyBtn('VERIFY GRIBOV COPY (CIC_0)', d.verify_gribov_key));
@@ -1154,9 +1131,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     return wrap;
   }
 
-  // =========================================================================
   // EXHIBIT 07 — FOLKLORE SHATTERED (5 ZERO-SHORTCUT PURE-CIC_0 DISPROOFS)
-  // =========================================================================
   function renderFolkloreShattered(ex) {
     const d = ex.data || {};
     const cases = Array.isArray(d.cases) ? d.cases : [];
@@ -1331,9 +1306,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     return wrap;
   }
 
-  // =========================================================================
   // EXHIBIT 08 — MAGIC & CONTEXTUALITY (PLAYABLE 3x3 SQUARE + 3D OCTAHEDRON)
-  // =========================================================================
   function renderMagicAndContextuality(ex) {
     const d = ex.data || {};
     const wrap = el('div', 'exh-detail');
@@ -1512,16 +1485,14 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     if (d.verify_rom_key) acts.append(makeVerifyBtn('VERIFY RoM(|CS>)=11/5', d.verify_rom_key));
     const labBtn = el('button', 'btn btn-xs', 'OPEN MAGIC LAB (#lab/magic) ↗');
     labBtn.type = 'button';
-    labBtn.addEventListener('click', () => { close(false); switchView?.('lab', 'magic'); });
+    labBtn.addEventListener('click', () => { runTeardowns(); switchView?.('lab', 'magic'); });
     acts.append(labBtn);
 
     wrap.append(renderMetaStrip(ex), banner, modeRow, host, acts, renderSourcesBar(ex.sources));
     return wrap;
   }
 
-  // =========================================================================
   // EXHIBIT 09 — THE MEMORY-HEAT WALL (SPACE-BOUNDED CELL-PROBE THERMODYNAMICS)
-  // =========================================================================
   function renderMemoryHeatWall(ex) {
     const d = ex.data || {};
     const wrap = el('div', 'exh-detail');
@@ -1626,9 +1597,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     return wrap;
   }
 
-  // =========================================================================
   // EXHIBIT 10 — HOLOGRAPHIC QUTRIT WEDGE ([[3,1,2]]_3 DISCRETE 8-SUBSET CODE)
-  // =========================================================================
   function renderHolographicQutritWedge(ex) {
     const d = ex.data || {};
     const subsets = Array.isArray(d.subsets) ? d.subsets : [];
@@ -1769,9 +1738,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     return wrap;
   }
 
-  // =========================================================================
   // EXHIBIT 11 — THE KERR SPIN PARADOX (SPIN ANTI-MONOTONICITY + DISCRETE QNAT)
-  // =========================================================================
   function renderKerrSpinParadox(ex) {
     const d = ex.data || {};
     const rows = Array.isArray(d.ringdown_rows) ? d.ringdown_rows : [];
@@ -1887,9 +1854,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     return wrap;
   }
 
-  // =========================================================================
   // EXHIBIT 12 — NEURAL POLYTOPE TO CMOS KNIFE-EDGE (3-LAYER VERTICAL CHAIN)
-  // =========================================================================
   function renderNeuralToCmos(ex) {
     const d = ex.data || {};
     const corner = d.sky130_corner || {};
@@ -2075,16 +2040,14 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     if (d.verify_buridan_key) acts.append(makeVerifyBtn('VERIFY BURIDAN NO-GO (CIC_0)', d.verify_buridan_key));
     const ctrlBtn = el('button', 'btn btn-xs', 'OPEN CONTROL LAB (#control) ↗');
     ctrlBtn.type = 'button';
-    ctrlBtn.addEventListener('click', () => { close(false); switchView?.('control'); });
+    ctrlBtn.addEventListener('click', () => { runTeardowns(); switchView?.('control'); });
     acts.append(ctrlBtn);
 
     wrap.append(renderMetaStrip(ex), banner, ctrlSec, macSec, cmosSec, scopeNote, acts, renderSourcesBar(ex.sources));
     return wrap;
   }
 
-  // =========================================================================
   // EXHIBIT 13 — TRY TO CHEAT THE KERNEL (GOODHART'S CLIFF + 6-EXPLOIT CONSOLE)
-  // =========================================================================
   function renderCheatTheKernel(ex) {
     const d = ex.data || {};
     const exploits = Array.isArray(d.exploits) ? d.exploits : [];
@@ -2219,7 +2182,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     const slug = ex.slug;
     if (slug === 'almost-discovery') pop.append(renderAlmostDiscovery(ex));
     else if (slug === 'dark-energy') pop.append(renderDarkEnergy(ex));
-    else if (slug === 'broken-chips' || slug === 'eleven-broken-chips') pop.append(renderBrokenChips(ex));
+    else if (slug === 'broken-chips') pop.append(renderBrokenChips(ex));
     else if (slug === 'signed-byte-fix') pop.append(renderSignedByteFix(ex));
     else if (slug === 'price-of-forgetting') pop.append(renderPriceOfForgetting(ex));
     else if (slug === 'three-ym-traps') pop.append(renderThreeYmTraps(ex));
@@ -2300,9 +2263,5 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     }
   }
 
-  function destroy() {
-    runTeardowns();
-  }
-
-  return { open, close, isOpen, setPaused, destroy };
+  return { open, close: runTeardowns, isOpen, setPaused, destroy: runTeardowns };
 }

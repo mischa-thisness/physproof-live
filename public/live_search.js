@@ -85,10 +85,8 @@ export function createRoomServerSearcher({
         emptyScans += 1;
         if (emptyScans >= maxEmptyScansPerBurst) break;
       }
-    } catch (err) {
-      if (err?.name !== 'AbortError') {
-        // Non-abort network error leaves cursor resumable
-      }
+    } catch {
+      // The cursor stays, so the search can go on.
     } finally {
       if (activeAbort === ctl) activeAbort = null;
       if (mySeq === reqSeq) {

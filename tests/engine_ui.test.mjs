@@ -531,7 +531,7 @@ test('Expedition #4: #engine Anti-Goodhart Arena card strictly lazy (+0 B cold b
   assert.ok(bench.leaderboard.length >= 2, 'Expected head-to-head leaderboard entries');
   assert.ok(bench.waveHistory.length >= 2, 'Wave 2 must archive Wave 1 -> Wave 2 wave_history[]');
   assert.equal(bench.ablationSummary?.forgesimHeldoutLeakagePct, 0, 'ForgeSIM ablation must enforce 0% X_heldout leakage');
-  assert.equal(bench.frontierTierMeta?.total, 8, 'Wave 2 must include 8 real-corpus Frontier obligations');
+  assert.equal(benchDoc.frontier_tier_meta?.frontier_targets_total, 8, 'Wave 2 must include 8 real-corpus Frontier obligations');
   // Backward compatibility: Wave-1 payload without wave_history/ablation_summary must still decode cleanly
   const w1Compat = structuredClone(benchDoc);
   delete w1Compat.wave_history;

@@ -187,42 +187,32 @@ export function evaluateTrustContractHud(content, liveMeta = null, liveProofMap 
     const esc = typeof tsRepo.forbidden_total === 'number' ? tsRepo.forbidden_total : tsRepo.escape_hatches;
     if (typeof esc === 'number') {
       observed.forbidden_escape_hatches = esc;
-      observed.escape_hatches_total = esc;
     }
     if (typeof tsRepo.bv_decide === 'number') {
       observed.bv_decide_total = tsRepo.bv_decide;
-      observed.bv_decide_ceiling = tsRepo.bv_decide;
     }
     const nd = typeof tsRepo.native_decide_hits === 'number' ? tsRepo.native_decide_hits : tsRepo.native_decide;
     if (typeof nd === 'number') {
       observed.native_decide_ceiling = nd;
-      observed.native_decide_max = nd;
     }
     const uph = typeof tsRepo.unused_physics_hyp === 'number' ? tsRepo.unused_physics_hyp : tsRepo.unused_phys_hyp;
     if (typeof uph === 'number') {
       observed.unused_physics_hyp = uph;
-      observed.unused_physics_hyp_ceiling = uph;
-      observed.unused_phys_hyp_max = uph;
     }
   }
   const proofEntries = Array.isArray(liveProofMap?.all)
     ? liveProofMap.all
     : (liveProofMap instanceof Map ? [...liveProofMap.entries()].map(([k, p]) => ({ ...(p || {}), key: p?.key || k })) : []);
   if (proofEntries.length > 0) {
-    observed.exported_closures_min = proofEntries.length;
     observed.verified_closures = proofEntries.length;
     let sysCnt = 0;
-    let cmosCnt = 0;
     for (const p of proofEntries) {
       const k = String(p?.key || '');
       if (k.startsWith('cmos0_') || k.startsWith('leanos_') || k.startsWith('soc_') || k.startsWith('system_')) sysCnt++;
-      if (k.startsWith('cmos0_') && p?.zero_axioms) cmosCnt++;
     }
     if (sysCnt > 0) {
       observed.system_closures = sysCnt;
-      observed.system_closures_min = sysCnt;
     }
-    if (cmosCnt > 0) observed.cmos0_zero_axiom_min = cmosCnt;
   }
 
   const breached = [];
@@ -635,7 +625,6 @@ const RE_ATX_HEADING = /^(#{1,6})\s+(.+?)\s*#*\s*$/;
 const RE_HR_LINE = /^\s*(?:---+|\*\*\*+|___+)\s*$/;
 const RE_QUOTE_LINE = /^\s*>\s?/;
 const RE_LIST_LINE = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/;
-const RE_TASK_ITEM = /^\[([ xX])\]\s+(.*)$/;
 
 function isBlockStart(lines, idx) {
   const line = lines[idx];

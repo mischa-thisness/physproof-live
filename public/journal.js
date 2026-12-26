@@ -510,9 +510,8 @@ export function computeLiveEbMatrix(chronicleDoc, socDoc, rows = [], wasmRef = n
 /**
  * Render strict-CSP inline SVG multi-series Epistemic Health Curves (Trust Debt Burn-Down +
  * Physical & Empirical Grounding Climb) with interactive hover crosshairs.
- * Reusable in both `#journal` and `#telemetry`.
  */
-export function renderHistoryCurves(containerEl, historyDoc, { compact = false, wasm = null } = {}) {
+export function renderHistoryCurves(containerEl, historyDoc, { wasm = null } = {}) {
   if (!containerEl) return;
   const points = Array.isArray(historyDoc?.points) ? historyDoc.points : [];
   if (!points.length) {
@@ -530,7 +529,7 @@ export function renderHistoryCurves(containerEl, historyDoc, { compact = false, 
     points.length <= 2048
   );
 
-  const grid = domEl('div', compact ? 'jh-grid jh-grid-compact' : 'jh-grid');
+  const grid = domEl('div', 'jh-grid');
 
   function buildPanel({ title, subtitle, badge, badgeCls, series, tipKey }) {
     const card = domEl('div', 'jh-card');
@@ -546,7 +545,7 @@ export function renderHistoryCurves(containerEl, historyDoc, { compact = false, 
     const legend = domEl('div', 'jh-legend');
 
     const W = 580;
-    const H = compact ? 182 : 212;
+    const H = 212;
     const padL = 36;
     const padR = 22;
     const padT = 18;
@@ -827,7 +826,6 @@ export async function mountJournalView(rootEl, opts = {}) {
     onOpenSiliconBlock = null,
     onOpenRiscv = null,
     onVerifyProof = null,
-    onOpenLive = null,
   } = opts;
 
   const statusEl = rootEl.querySelector('#journal-status');
@@ -1656,9 +1654,8 @@ export async function mountJournalView(rootEl, opts = {}) {
         if (activeMilestoneId !== m.id) setActiveMilestone(m.id, false);
       });
 
-      let linksRow = null;
+      const linksRow = domEl('div', 'j-ms-links');
       if (Array.isArray(m.links) && m.links.length > 0) {
-        linksRow = domEl('div', 'j-ms-links');
         for (const lk of m.links) {
           if (!lk?.kind || !lk?.target) continue;
           const k = String(lk.kind);
@@ -1682,7 +1679,6 @@ export async function mountJournalView(rootEl, opts = {}) {
           linksRow.appendChild(btn);
         }
       }
-      if (!linksRow) linksRow = domEl('div', 'j-ms-links');
       const msReceiptSpec = () => ({
         tier: 'milestone',
         badge: `${m.short_label || m.id} · ${audit}`,
@@ -1715,7 +1711,7 @@ export async function mountJournalView(rootEl, opts = {}) {
       linksRow.append(svgBtn, mdBtn);
 
       card.append(hdr, summary);
-      if (linksRow) card.appendChild(linksRow);
+      card.appendChild(linksRow);
       card.append(prov, deltaWrap, touchedWrap);
       if (auditBox) card.appendChild(auditBox);
       frag.appendChild(card);
@@ -2307,7 +2303,7 @@ export async function mountJournalView(rootEl, opts = {}) {
 
   // Milestone Velocity & Step-Delta Waterfall below the normalized health curves
   function renderHistory() {
-    renderHistoryCurves(historyHostEl, historyDoc, { compact: false, wasm: journalWasm });
+    renderHistoryCurves(historyHostEl, historyDoc, { wasm: journalWasm });
     if (!vizKit || !historyHostEl || !(historyDoc?.points?.length >= 2)) return;
     const deltaHost = domEl('div', 'j-delta-waterfall');
     const DELTA_METRICS = [

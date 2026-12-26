@@ -88,8 +88,6 @@ export function createDossierUi(ctx) {
   function hydrateWireDossierJs(rawRd, modPath, kt = {}, ek = {}) {
     if (!rawRd || typeof rawRd !== 'object') return null;
     const doc = { ...rawRd };
-    doc.module = doc.module || modPath;
-    doc.coverage_tier = doc.coverage_tier || 'standard';
     if (Array.isArray(doc.summary) && doc.summary.length >= 3) {
       doc.summary = {
         plain_thesis: String(doc.summary[0] || ''),
@@ -98,24 +96,16 @@ export function createDossierUi(ctx) {
       };
     }
     const spdxLic = kt?.spdx?.license || 'CC0-1.0';
-    doc.provenance = {
-      dossier_version: 'research_v3',
-      code_license: spdxLic,
-      upstream_code: kt?.spdx?.upstream_code || null,
-      ...(doc.provenance || {}),
-    };
     if (Array.isArray(doc.literature) && doc.literature.length >= 4) {
       const bks = Array.isArray(doc.literature[0]) && doc.literature[0].length ? doc.literature[0] : ['PhysProof2026'];
       const orig = Array.isArray(doc.literature[1]) ? doc.literature[1] : [bks[0], 'Sec. 1', 'Foundational origin'];
       const src = Array.isArray(doc.literature[4]) ? doc.literature[4] : [bks[bks.length - 1], modPath.split('.').pop(), 'Direct Lean 4 formalization'];
       doc.literature = {
-        bib_keys: bks,
         lineage: {
           origin: { bib_key: String(orig[0] || bks[0]), ref: String(orig[1] || 'Sec. 1'), role: String(orig[2] || 'Foundational origin') },
           direct_formalized_source: { bib_key: String(src[0]), ref: String(src[1]), role: String(src[2]) },
           modern_refinements: (Array.isArray(doc.literature[5]) ? doc.literature[5] : []).map((r) => ({ bib_key: String(r[0]), ref: String(r[1]), role: String(r[2]) })),
         },
-        hypothesis_delta: String(doc.literature[2] || ''),
         ecosystem_parity: {
           // The compact form has the class only. An empty cell must not read as a search that found nothing.
           novelty_class: String(doc.literature[3] || 'not recorded'),
@@ -127,9 +117,7 @@ export function createDossierUi(ctx) {
       doc.empirical = {
         tier: et,
         modality: et === 'E0' ? 'none' : String(doc.empirical[1] || 'direct_experiment'),
-        observable: et === 'E0' ? null : doc.empirical[2],
         e3_kernel_witnesses: Array.isArray(ek?.e3_witnesses) ? ek.e3_witnesses : [],
-        corpus_validation_links: [],
         // Same order as `_wire_benchmark` in scripts/metadata_v2.py.
         benchmarks: (Array.isArray(doc.empirical[5]) ? doc.empirical[5] : []).map((r) => ({
           experiment: r[0], method_apparatus: r[1], measured_value: r[2],
@@ -139,7 +127,6 @@ export function createDossierUi(ctx) {
         regime_and_breakdown: {
           validity_envelope: String(doc.empirical[3] || ''),
           where_idealization_breaks: Array.isArray(doc.empirical[4]) ? doc.empirical[4] : [],
-          missing_omnibus_upgrade: null,
         },
       };
     }
@@ -213,13 +200,10 @@ export function createDossierUi(ctx) {
   }
 
   function cacheModuleEntry(modPath, entry, headSha = '') {
-    if (!modPath || !entry) return;
     if (moduleEntryCache.has(modPath)) moduleEntryCache.delete(modPath);
     moduleEntryCache.set(modPath, { entry, head_sha: headSha });
     while (moduleEntryCache.size > MAX_CACHED_MODULES) {
-      const oldest = moduleEntryCache.keys().next().value;
-      if (oldest !== undefined) moduleEntryCache.delete(oldest);
-      else break;
+      moduleEntryCache.delete(moduleEntryCache.keys().next().value);
     }
   }
 
@@ -250,9 +234,7 @@ export function createDossierUi(ctx) {
       });
     dossierShardCache.set(slug, p);
     while (dossierShardCache.size > MAX_DOSSIER_SHARDS) {
-      const oldest = dossierShardCache.keys().next().value;
-      if (oldest !== undefined) dossierShardCache.delete(oldest);
-      else break;
+      dossierShardCache.delete(dossierShardCache.keys().next().value);
     }
     return p;
   }
@@ -317,8 +299,7 @@ export function createDossierUi(ctx) {
       if (silMatch) addBadge(`SILICON · ${silMatch.label.toUpperCase()}`, 'c-live');
       frag.appendChild(badges);
 
-      // Structural KPI grid (omits redundant SCOPE GRADE / TRUST SURFACE cells since Contract Card renders directly below)
-      const hasContractCard = true;
+      // Structural KPI grid (the Contract Card below shows SCOPE GRADE and TRUST SURFACE)
       const kpis = document.createElement('div');
       kpis.className = 'md-kpis';
       const cells = [
@@ -329,12 +310,6 @@ export function createDossierUi(ctx) {
         ['BLAST / CONE', m.blastStr],
         ['AGE / CHURN', `${m.ageStr} · ${m.commits} rev`],
       ];
-      if (!hasContractCard) {
-        cells.push(
-          ['SCOPE GRADE', m.scopeGrade ? m.scopeGrade.toUpperCase() : '—'],
-          ['TRUST SURFACE', m.trustStr]
-        );
-      }
       for (const [k, v] of cells) {
         const c = document.createElement('div');
         c.className = 'md-kpi';
@@ -1345,17 +1320,6 @@ export function createDossierUi(ctx) {
               actWrap.appendChild(insBtn);
 
               let wasmPr = proofMap.get(wMod) || proofMap.get(m.path) || null;
-              if (!wasmPr && Array.isArray(rd.explorer_hooks?.wasm_proof_keys)) {
-                for (const pk of rd.explorer_hooks.wasm_proof_keys) {
-                  for (const cand of proofMap.values()) {
-                    if (cand?.key === pk) {
-                      wasmPr = cand;
-                      break;
-                    }
-                  }
-                  if (wasmPr) break;
-                }
-              }
               if (wasmPr) {
                 const verBtn = document.createElement('button');
                 verBtn.type = 'button';
@@ -2055,8 +2019,6 @@ export function createDossierUi(ctx) {
   }
 
   return {
-    areaToDossierSlug,
-    ensureDossierShardLoaded,
     renderModuleDossier,
     renderExternalModuleDossier,
   };

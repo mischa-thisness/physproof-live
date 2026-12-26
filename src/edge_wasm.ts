@@ -21,14 +21,14 @@ interface EdgeWasmExports {
   scratch_ptr(minLen: number): number;
   validate_ppl2(len: number): number;
   validate_pplg(len: number): number;
-  validate_pple?(len: number): number;
-  validate_ppls?(len: number): number;
-  validate_wasm_magic?(len: number): number;
+  validate_pple(len: number): number;
+  validate_ppls(len: number): number;
+  validate_wasm_magic(len: number): number;
   crc32(len: number, seed: number): number;
   quantiles_f64(count: number): number;
-  classify_actor?(bufPtr: number, bufLen: number): bigint;
-  check_scanner_path?(len: number): number;
-  ssr_hydrate_html?(htmlLen: number, metaLen: number): number;
+  classify_actor(bufPtr: number, bufLen: number): bigint;
+  check_scanner_path(len: number): number;
+  ssr_hydrate_html(htmlLen: number, metaLen: number): number;
 }
 
 let cachedExports: EdgeWasmExports | null = null;
@@ -69,9 +69,6 @@ export function validatePplgWasm(buf: ArrayBuffer | Uint8Array): number {
 export function validatePpleWasm(buf: ArrayBuffer | Uint8Array): number {
   const u8 = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
   const { e } = writeScratch(u8);
-  if (typeof e.validate_pple !== 'function') {
-    throw new Error('edge_wasm_missing_validate_pple');
-  }
   return e.validate_pple(u8.byteLength);
 }
 
@@ -79,49 +76,26 @@ export function validatePpleWasm(buf: ArrayBuffer | Uint8Array): number {
 export function validatePplsWasm(buf: ArrayBuffer | Uint8Array): number {
   const u8 = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
   const e = getEdge();
-  if (typeof e.validate_ppls === 'function') {
-    const hdrLen = Math.min(u8.byteLength, 24);
-    const ptr = e.scratch_ptr(24);
-    if (!ptr) throw new Error('edge_wasm_oom');
-    if (hdrLen > 0) {
-      new Uint8Array(e.memory.buffer, ptr, hdrLen).set(u8.subarray(0, hdrLen));
-    }
-    return e.validate_ppls(u8.byteLength);
+  const hdrLen = Math.min(u8.byteLength, 24);
+  const ptr = e.scratch_ptr(24);
+  if (!ptr) throw new Error('edge_wasm_oom');
+  if (hdrLen > 0) {
+    new Uint8Array(e.memory.buffer, ptr, hdrLen).set(u8.subarray(0, hdrLen));
   }
-  if (u8.byteLength < 24) return 1;
-  if (u8[0] !== 0x50 || u8[1] !== 0x50 || u8[2] !== 0x4c || u8[3] !== 0x53) return 2;
-  const dv = new DataView(u8.buffer, u8.byteOffset, 24);
-  const cells = dv.getUint32(8, true);
-  return u8.byteLength < 24 + cells * 28 ? 3 : 0;
+  return e.validate_ppls(u8.byteLength);
 }
 
 /** Validate WebAssembly binary magic + version 1 (`\0asm\x01\0\0\0`) in bare-metal Wasm (0 = valid). */
 export function validateWasmMagicWasm(buf: ArrayBuffer | Uint8Array): number {
   const u8 = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
   const e = getEdge();
-  if (typeof e.validate_wasm_magic === 'function') {
-    const hdrLen = Math.min(u8.byteLength, 8);
-    const ptr = e.scratch_ptr(8);
-    if (!ptr) throw new Error('edge_wasm_oom');
-    if (hdrLen > 0) {
-      new Uint8Array(e.memory.buffer, ptr, hdrLen).set(u8.subarray(0, hdrLen));
-    }
-    return e.validate_wasm_magic(u8.byteLength);
+  const hdrLen = Math.min(u8.byteLength, 8);
+  const ptr = e.scratch_ptr(8);
+  if (!ptr) throw new Error('edge_wasm_oom');
+  if (hdrLen > 0) {
+    new Uint8Array(e.memory.buffer, ptr, hdrLen).set(u8.subarray(0, hdrLen));
   }
-  if (u8.byteLength < 8) return 1;
-  if (
-    u8[0] !== 0x00 ||
-    u8[1] !== 0x61 ||
-    u8[2] !== 0x73 ||
-    u8[3] !== 0x6d ||
-    u8[4] !== 0x01 ||
-    u8[5] !== 0x00 ||
-    u8[6] !== 0x00 ||
-    u8[7] !== 0x00
-  ) {
-    return 2;
-  }
-  return 0;
+  return e.validate_wasm_magic(u8.byteLength);
 }
 
 const CRC32_CHUNK_BYTES = 65536;
@@ -185,7 +159,6 @@ export function quantilesWasm(values: number[]): QuantileSummary {
 /** Classify telemetry actor/agent/bot/scanner in bare-metal #![no_std] Rust Wasm (zero-alloc hot path). */
 export function classifyActorWasm(info: ActorTelemetryInput): ActorClassification | null {
   const e = getEdge();
-  if (typeof e.classify_actor !== 'function') return null;
 
   const sBrowser = (info.browser || '').slice(0, 1024);
   const sUa = (info.ua || '').slice(0, 1024);
@@ -283,7 +256,6 @@ export function classifyActorWasm(info: ActorTelemetryInput): ActorClassificatio
 /** Step-0 vulnerability-scanner trap-path firewall running natively in bare-metal Rust `edge.wasm`. */
 export function checkScannerPathWasm(path: string): boolean {
   const e = getEdge();
-  if (typeof e.check_scanner_path !== 'function') return false;
   const s = path.slice(0, 2048);
   const maxBytes = s.length * 3 + 4;
   const ptr = e.scratch_ptr(maxBytes);
@@ -300,7 +272,6 @@ export function ssrHydrateHtmlWasm(
   bootScriptTag?: string
 ): string | null {
   const e = getEdge();
-  if (typeof e.ssr_hydrate_html !== 'function') return null;
 
   const htmlBytes = textEnc.encode(html);
   const revBytes = textEnc.encode(assetRev);

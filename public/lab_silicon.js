@@ -272,7 +272,6 @@ export function runSiliconDffWaveform(uiWasm, opts = {}) {
 
   const rawQ = new Uint8Array(uiWasm.memory.buffer, uiWasm.bulk_ptr(count), count);
   const dt = count > 1 ? 1000 / (count - 1) : 10;
-  const flatFault = mutantId === 2 || mutantId === 3 || mutantId === 4;
   const trace = [];
   for (let i = 0; i < count; i++) {
     const tPs = i * dt;
@@ -288,17 +287,7 @@ export function runSiliconDffWaveform(uiWasm, opts = {}) {
       qMaster = qCode * 0.25;
     }
     const qSlave = tPs < phi2StartPs ? 0 : qMaster;
-    let latticeCode;
-    if (mutantId === 3 || (overlapViol && tPs >= phi2StartPs)) {
-      latticeCode = 3;
-    } else if (flatFault) {
-      latticeCode = 2;
-    } else if (tPs <= phi1EndPs) {
-      latticeCode = d ? 1 : 0;
-    } else {
-      latticeCode = finalLatticeCode;
-    }
-    trace.push({ tPs, phi1, phi2, d, qMaster, qSlave, latticeCode });
+    trace.push({ tPs, phi1, phi2, d, qMaster, qSlave });
   }
 
   return {
@@ -1088,7 +1077,6 @@ function drawDffScope(ctx, W, H, dff) {
     const yLo = yBase + laneH - 8;
     const yHi = yBase + 10;
 
-    // Lane baseline
     ctx.strokeStyle = '#121d2b';
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -1096,12 +1084,10 @@ function drawDffScope(ctx, W, H, dff) {
     ctx.lineTo(W - padR, yLo);
     ctx.stroke();
 
-    // Channel label
     ctx.fillStyle = ln.col;
     ctx.font = '700 10.5px "Google Sans Code", ui-monospace, monospace';
     ctx.fillText(ln.label, 10, yBase + laneH * 0.58);
 
-    // Waveform path
     ctx.save();
     ctx.shadowColor = ln.col;
     ctx.shadowBlur = 6;
@@ -1353,13 +1339,7 @@ function buildEnergyLadderSvg(rungs, liveEnergyFj) {
 }
 
 export async function mountSiliconLabPanel(hostEl, hooks = {}) {
-  const { onVerifyProof, onOpenSource, onOpenInIndex, onOpenLive, getProofMap } = hooks;
-  const resolveProofKey = (key, fallbackKey) => {
-    const pm = typeof getProofMap === 'function' ? getProofMap() : null;
-    if (pm && key && pm.has(key)) return key;
-    if (pm && fallbackKey && pm.has(fallbackKey)) return fallbackKey;
-    return key || fallbackKey || '';
-  };
+  const { onVerifyProof, onOpenSource, onOpenInIndex, onOpenLive } = hooks;
   ensureSiliconLabCss();
   hostEl.textContent = '';
 
@@ -1413,7 +1393,6 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
   const getMaxSeq = (d) =>
     (Array.isArray(d?.dispatches) ? d.dispatches : []).reduce((mx, x) => Math.max(mx, Number(x.seq) || 0), 0);
   let seenSeq = getMaxSeq(doc);
-  let unseenCount = 0;
 
   const leanMod = (el, mod, decl = '') => {
     if (el && mod) el.dataset.leanMod = mod;
@@ -1421,9 +1400,7 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
     return el;
   };
 
-  // ===========================================================================
   // HERO HEADER + LIVE SILICON SPINE TELEMETRY STRIP
-  // ===========================================================================
   const hero = domEl('section', 'si-hero');
   hero.setAttribute('aria-label', 'Silicon Lab Hero and Epistemic Boundary');
 
@@ -1517,9 +1494,7 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
   }
   renderKpis();
 
-  // ===========================================================================
   // LAB 1: LIVE SKY130 CMOS DIE, CARRIER FLOW, BUTTERFLY EYE & DFF OSCILLOSCOPE
-  // ===========================================================================
   const lab1 = domEl('section', 'si-sec');
   lab1.setAttribute('aria-label', 'Interactive SKY130 CMOS Transistor Die, Butterfly Eye, and Dual-Phase DFF Oscilloscope');
   const lab1Hdr = tip(domEl('div', 'si-sec-hdr'), 'lab.silicon.lab1_hdr');
@@ -1850,9 +1825,7 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
 
   lab1.append(lab1Hdr, killGrid, verdictBox, ctrlGrid, stage2, kv6, dffBox);
 
-  // ===========================================================================
   // LAB 2: AXIOM ARCHAEOLOGY & DAG COLLAPSE MATRIX
-  // ===========================================================================
   const archTotal = plain(doc.archaeology?.total_manifest);
   const lab2 = domEl('section', 'si-sec');
   lab2.setAttribute('aria-label', `${archTotal}-Closure Axiom Archaeology and CIC_0 DAG Collapse Matrix`);
@@ -1926,7 +1899,7 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
           document.createTextNode(c.key),
           domEl('span', 'si-cic0-meta', ` ${plain(c.decls)}d · ${plain(c.ms)}ms`)
         );
-        btn.addEventListener('click', () => onVerifyProof?.(resolveProofKey(c.key, c.fallback_key)));
+        btn.addEventListener('click', () => onVerifyProof?.(c.key));
         cmosStrip.appendChild(btn);
       }
       archLeft.append(cmosHdr, cmosStrip);
@@ -1980,13 +1953,12 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
         domEl('span', 'si-comp-title', t.label),
         domEl('span', sm.pillCls, sm.label)
       );
-      const resolvedKey = resolveProofKey(t.proof_key, t.fallback_proof_key);
       // A row without a time is about several theorems, so its count can be that of another one.
       const measured = has(t.verify_ms);
       const nums = domEl('div', 'si-comp-nums');
       nums.append(
         tip(domEl('span', 'si-code-chip', `${fig(t.before_decls)} → ${fig(t.after_decls)} decls (${ratio}×)`), 'lab.silicon.dag_collapse'),
-        tip(domEl('span', 'si-code-chip', measured ? `${gzKib(resolvedKey)} KiB gz · ${t.verify_ms} ms` : `before: ${plain(t.before_gz_kb)} KB gz`), 'lab.silicon.verify_kernel'),
+        tip(domEl('span', 'si-code-chip', measured ? `${gzKib(t.proof_key)} KiB gz · ${t.verify_ms} ms` : `before: ${plain(t.before_gz_kb)} KB gz`), 'lab.silicon.verify_kernel'),
         tip(
           domEl('span', 'si-code-chip', t.status === 'PROVED & KERNEL-VERIFIED' ? '0 axioms / 0 quots / 0 opaques' : (!t.axioms_before ? 'axioms not on file' : t.axioms_before.length ? `axioms: ${t.axioms_before.join(', ')}` : 'axioms = ∅ (CIC₀)')),
           'lab.silicon.cic0_tier'
@@ -2003,14 +1975,14 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
       const acts = domEl('div', 'si-comp-acts');
       acts.appendChild(tip(domEl('span', 'si-comp-note', t.note || ''), 'lab.silicon.dag_collapse'));
       const btnGrp = domEl('div', 'si-feed-ctrls');
-      if (resolvedKey) {
+      if (t.proof_key) {
         const bVer = tip(
           domEl('button', 'btn btn-xs btn-verify', 'VERIFY IN kernel.wasm'),
           'lab.silicon.verify_kernel',
-          [resolvedKey, measured && `${plain(t.after_decls)} decls`, `${gzKib(resolvedKey)} KiB gz`, measured && `${t.verify_ms} ms`].filter(Boolean).join(' · ')
+          [t.proof_key, measured && `${plain(t.after_decls)} decls`, `${gzKib(t.proof_key)} KiB gz`, measured && `${t.verify_ms} ms`].filter(Boolean).join(' · ')
         );
         bVer.type = 'button';
-        bVer.addEventListener('click', () => onVerifyProof?.(resolvedKey));
+        bVer.addEventListener('click', () => onVerifyProof?.(t.proof_key));
         btnGrp.appendChild(bVer);
       }
       if (t.module && onOpenSource) {
@@ -2032,9 +2004,7 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
   archGrid.append(archLeft, archRight);
   lab2.append(lab2Hdr, archGrid);
 
-  // ===========================================================================
   // LAB 3: THERMODYNAMIC SILICON-TO-UNIVERSE LADDER + APPEND-ONLY DISPATCHES
-  // ===========================================================================
   const lab3 = domEl('section', 'si-sec');
   lab3.setAttribute('aria-label', 'Thermodynamic Energy Ladder and TCB Boundaries');
   const lab3Hdr = tip(domEl('div', 'si-sec-hdr'), 'lab.silicon.lab3_hdr');
@@ -2083,9 +2053,7 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
   }
   lab3.append(lab3Hdr, ladderHost, tcbGrid);
 
-  // ===========================================================================
   // LIVE APPEND-ONLY EXPEDITION DISPATCHES + PULSE LIVE STREAM
-  // ===========================================================================
   const feedSec = domEl('section', 'si-sec');
   feedSec.id = 'silicon-field-notebook';
   feedSec.setAttribute('aria-label', 'Append-Only Silicon Expedition Dispatches and Live Trace Stream');
@@ -2099,7 +2067,6 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
   unseenBadge.hidden = true;
   unseenBadge.addEventListener('click', () => {
     seenSeq = getMaxSeq(doc);
-    unseenCount = 0;
     unseenBadge.hidden = true;
     renderDispatches();
     feedSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2291,9 +2258,7 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
     }
   }
 
-  // ===========================================================================
   // RECOMPUTE & ANIMATION LOOP (AUTO-PAUSED WHEN HIDDEN / INACTIVE)
-  // ===========================================================================
   function recomputeAll() {
     curVtc = runSiliconCmosVtc(uiWasm, state);
     curDff = runSiliconDffWaveform(uiWasm, state);
@@ -2401,10 +2366,9 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
       renderEnergyLadder();
       if (manual) {
         seenSeq = freshMax;
-        unseenCount = 0;
         unseenBadge.hidden = true;
       } else if (freshMax > seenSeq) {
-        unseenCount = freshMax - seenSeq;
+        const unseenCount = freshMax - seenSeq;
         unseenBadge.textContent = `+${unseenCount} NEW DISPATCH${unseenCount === 1 ? '' : 'ES'} · CLICK TO FOCUS`;
         unseenBadge.hidden = false;
       }

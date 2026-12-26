@@ -24,7 +24,6 @@
 .zt-st-audit{border-color:rgba(251,191,36,.58);background:rgba(245,158,11,.15);color:var(--sorry)}
 .zt-st-obstruction{border-color:rgba(192,132,252,.6);background:rgba(168,85,247,.16);color:var(--pillar)}
 .zt-st-progress{border-color:rgba(56,232,255,.45);background:rgba(56,232,255,.11);color:var(--neon)}
-.zt-st-live{border-color:rgba(56,189,248,.48);background:rgba(56,189,248,.12);color:var(--live)}
 
 /* Unseen Dispatch Pulse Badge */
 @keyframes ztPulse{0%,100%{box-shadow:0 0 0 0 rgba(56,232,255,.45)}50%{box-shadow:0 0 0 6px rgba(56,232,255,0)}}
@@ -50,9 +49,7 @@
 
 .zt-svg{width:100%;height:auto;display:block}
 .zt-svg-grid{stroke:#162030;stroke-width:1}
-.zt-svg-ref{stroke:#475569;stroke-width:1;stroke-dasharray:3 3}
 .zt-svg-axis{fill:#7f91a8;font-size:8.5px}
-.zt-svg-lbl{fill:#cbd5e1;font-size:8.5px;font-weight:600}
 .zt-svg-dpp-n{fill:none;stroke:var(--neon);stroke-width:2}
 .zt-svg-dpp-inf{fill:none;stroke:var(--pure);stroke-width:1.6;stroke-dasharray:5 3}
 .zt-svg-poisson{fill:none;stroke:var(--sorry);stroke-width:1.3;stroke-dasharray:3 3}
@@ -81,8 +78,6 @@
 .zt-formula-bar{font-size:10.5px;color:var(--ink-2);line-height:1.45;padding:6px 8px;border-left:2px solid var(--rule-hi);background:#020408}
 .zt-verdict-banner{padding:5px 9px;border:1px solid var(--rule-hi);font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
 .zt-verdict-banner.is-distill{border-color:rgba(248,113,113,.55);background:rgba(239,68,68,.12);color:#fca5a5}
-.zt-verdict-banner.is-sep{border-color:rgba(52,211,153,.5);background:rgba(16,185,129,.12);color:var(--pure)}
-.zt-verdict-banner.is-ent{border-color:rgba(192,132,252,.55);background:rgba(168,85,247,.14);color:var(--pillar)}
 .zt-verdict-banner.is-neutral{border-color:rgba(56,232,255,.4);background:rgba(56,232,255,.08);color:var(--neon)}
 
 /* Strogatz 7-Perspective Obstruction Atlas */

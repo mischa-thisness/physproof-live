@@ -344,7 +344,6 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     }
   };
   let phase2SimCtrl = null;
-  let ctrlDestroyed = false;
 
   let sysId = 2;
   let q0 = 0.52;
@@ -717,7 +716,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     mlpPanelEl.replaceChildren(frag);
     import(assetUrl('/phase2_sim.js'))
       .then((m) => {
-        if (ctrlDestroyed || !m || typeof m.mountPhase2DisturbanceSim !== 'function') return;
+        if (!m || typeof m.mountPhase2DisturbanceSim !== 'function') return;
         phase2SimCtrl?.destroy?.();
         phase2SimCtrl = m.mountPhase2DisturbanceSim(p2Host, { onOpenSource, onVerifyProof });
         phase2SimCtrl?.setPaused?.(paused);
@@ -1647,11 +1646,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
         rafId = 0;
       }
     } else if (!paused && running) {
-      if (playBtn && !running) {
-    playBtn.textContent = 'PLAY';
-    playBtn.setAttribute('aria-pressed', 'false');
-  }
-  startLoop();
+      startLoop();
     }
   };
   if (typeof document !== 'undefined') {
@@ -1742,7 +1737,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
 
   /** On return to the view: asks again for the files that failed and shows what they say. */
   async function retryMissingFiles() {
-    if (Object.values(files).every(Boolean) || !(await loadMissingFiles()) || ctrlDestroyed) return;
+    if (Object.values(files).every(Boolean) || !(await loadMissingFiles())) return;
     showCertificate();
     for (const showTexts of proofTexts) showTexts();
     syncCtrlProofMeter();
@@ -1781,17 +1776,6 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
   startLoop();
         if (liveOn && !liveWs) setLiveStream(true);
       }
-    },
-    reset: resetSim,
-    destroy() {
-      ctrlDestroyed = true;
-      paused = true;
-      running = false;
-      phase2SimCtrl?.destroy?.();
-      phase2SimCtrl = null;
-      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-      if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onVisChange);
-      setLiveStream(false);
     },
   };
 }

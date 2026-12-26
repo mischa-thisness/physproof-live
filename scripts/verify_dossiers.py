@@ -2176,7 +2176,7 @@ def verify_all_gates(
             if src_text is None:
                 continue
             g21_checked += 1
-            live_sigs = mv2.extract_lean_decl_sigs_from_source(src_text, mod)
+            live_sigs = mv2.extract_lean_decl_sigs_from_source(src_text)
             g21_live_decls_by_mod[mod] = {r[0] for r in live_sigs}
             g21_src_by_mod[mod] = src_text
             live_ast_sha = mv2.sha256_canonical(live_sigs)

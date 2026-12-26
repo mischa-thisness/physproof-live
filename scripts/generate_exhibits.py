@@ -22,7 +22,7 @@ def _find_line(text: str, needle: str) -> int:
     for idx, line in enumerate(text.splitlines(), 1):
         if needle in line:
             return idx
-    return 1
+    raise ValueError(f"Missing {needle!r}")
 
 
 def _src_entry(repo: str, rel_path: str, label: str, line: int = 0, kind: str = "") -> dict:
@@ -351,8 +351,6 @@ def build_broken_chips(system_dir: pathlib.Path, live_dir: pathlib.Path) -> dict
     cmos_mutants = []
     for cid, title, thm, flaw, sw_out, witness_mv in cmos_specs:
         line = _find_line(cmos_lean, f"theorem {thm}")
-        if line <= 1 and f"theorem {thm}" not in cmos_lean:
-            raise ValueError(f"Missing {thm} in {cmos_rel}")
         cmos_mutants.append(
             {
                 "id": cid,
@@ -411,11 +409,7 @@ def build_broken_chips(system_dir: pathlib.Path, live_dir: pathlib.Path) -> dict
 
 def build_signed_byte_fix(system_dir: pathlib.Path, live_dir: pathlib.Path) -> dict:
     vcg_rel = "metal/tcb/vm-isa-rv64/src/stage0_vcg.rs"
-    test_rel = (
-        "metal/synth/vm-rv64-emu/tests/pcbm_rv64_vertical_slice.rs"
-        if (system_dir / "metal/synth/vm-rv64-emu/tests/pcbm_rv64_vertical_slice.rs").is_file()
-        else "metal/tcb/vm-isa-rv64/tests/pcbm_rv64_vertical_slice.rs"
-    )
+    test_rel = "metal/synth/vm-rv64-emu/tests/pcbm_rv64_vertical_slice.rs"
     vcg_src = (system_dir / vcg_rel).read_text(encoding="utf-8")
     test_src = (system_dir / test_rel).read_text(encoding="utf-8")
     metal_json = json.loads((live_dir / "public" / "data" / "metal-status.json").read_text(encoding="utf-8"))
@@ -424,36 +418,23 @@ def build_signed_byte_fix(system_dir: pathlib.Path, live_dir: pathlib.Path) -> d
     vcg_line = _find_line(vcg_src, anchor)
     pr0b_slice = vcg_src[vcg_src.index(anchor) :]
 
-    # Support both refactored mem_op tuple dispatch (is_lbu: true/false -> RegBounds { lo: 0, hi: 0xFF } / RegBounds::top())
-    # and legacy inline match arms.
-    lb_legacy = re.search(
-        r"Instruction::Lbu.*?regs\[rd as usize\]\s*=\s*(RegBounds\s*\{[^}]+\}).*?Instruction::Lb\s*\{.*?regs\[rd as usize\]\s*=\s*(RegBounds::top\(\))",
-        pr0b_slice,
+    has_arms = bool(
+        re.search(r"Instruction::Lbu\s*\{[^}]*\}\s*=>\s*Some\([^)]*,\s*true\)", pr0b_slice)
+        and re.search(r"Instruction::Lb\s*\{[^}]*\}\s*=>\s*Some\([^)]*,\s*false\)", pr0b_slice)
+    )
+    bounds_m = re.search(
+        r"if\s+is_lbu\s*\{\s*(RegBounds\s*\{[^}]+\})\s*\}\s*else\s*\{\s*(RegBounds::top\(\))\s*\}",
+        vcg_src,
         re.S,
     )
-    if lb_legacy:
-        lbu_bounds = lb_legacy.group(1)
-        lb_bounds = lb_legacy.group(2)
-    else:
-        has_arms = bool(
-            re.search(r"Instruction::Lbu\s*\{[^}]*\}\s*=>\s*Some\([^)]*,\s*true\)", pr0b_slice)
-            and re.search(r"Instruction::Lb\s*\{[^}]*\}\s*=>\s*Some\([^)]*,\s*false\)", pr0b_slice)
-        )
-        bounds_m = re.search(
-            r"if\s+is_lbu\s*\{\s*(RegBounds\s*\{[^}]+\})\s*\}\s*else\s*\{\s*(RegBounds::top\(\))\s*\}",
-            vcg_src,
-            re.S,
-        )
-        if not (has_arms and bounds_m):
-            raise ValueError(f"Could not parse PR-0b Lbu/Lb split in {vcg_rel}")
-        lbu_bounds = bounds_m.group(1)
-        lb_bounds = bounds_m.group(2)
+    if not (has_arms and bounds_m):
+        raise ValueError(f"Could not parse PR-0b Lbu/Lb split in {vcg_rel}")
+    lbu_bounds = bounds_m.group(1)
+    lb_bounds = bounds_m.group(2)
 
     bounds_line = _find_line(vcg_src, "if is_lbu")
     test_name = "pr0b_stage0_vcg_adversarial_negative_controls_fail_closed"
     test_line = _find_line(test_src, f"fn {test_name}")
-    if test_line <= 1 and f"fn {test_name}" not in test_src:
-        raise ValueError(f"Missing {test_name} in {test_rel}")
 
     err_m = re.search(r"signed_lb_exploit.*?Stage0VcgError::([A-Za-z0-9_]+)", test_src, re.S)
     if not err_m:

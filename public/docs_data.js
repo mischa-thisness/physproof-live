@@ -15,7 +15,6 @@ export const REPO_INFO = Object.freeze({
   system: { id: 'system', slug: 'physproof-system', layer: 'L1–L4', label: 'physproof-system (L1–L4 OS/SoC)', short: 'system' },
   forge: { id: 'forge', slug: 'physproof-forge', layer: 'L6.5', label: 'physproof-forge (L6.5 Discovery)', short: 'forge' },
   live: { id: 'live', slug: 'physproof-live', layer: 'L5/L7', label: 'physproof-live (L5/L7 Observatory)', short: 'live' },
-  metal: { id: 'metal', slug: 'physproof-system', layer: 'L1–L4', label: 'physproof-system / metal (Bare-Metal)', short: 'system/metal' },
 });
 
 export const DOC_TYPES = Object.freeze({
@@ -114,7 +113,7 @@ export const DOC_SORT_MODES = Object.freeze([
 ]);
 
 export const ghDocUrl = (repo, relPath) =>
-  `https://github.com/mischa-thisness/${REPO_SLUG[repo] || (repo === 'metal' ? 'physproof-system' : 'PhysProof')}/blob/main/${relPath}`;
+  `https://github.com/mischa-thisness/${REPO_SLUG[repo] || 'PhysProof'}/blob/main/${relPath}`;
 
 export const TRUST_CONTRACTS = [
   { kind: 'TRUST', tag: 'L6 TRUST', title: 'PhysProof Layer 6 Trust Surface & 9-Linter Contract (TRUST-SCHEMA-v1)', repo: 'physproof', path: 'TRUST.md' },
@@ -1299,44 +1298,14 @@ function extractRefId(tag, relPath) {
   return m ? m[1].toUpperCase() : '';
 }
 
-function inferDateFallback(tag, relPath) {
-  const s = `${relPath || ''} ${tag || ''}`;
-  const iso = /(\d{4}-\d{2}-\d{2})/.exec(s);
-  if (iso) return iso[1];
-  const comp = /(?:CNL|DR)-(\d{4})(\d{2})(\d{2})-/.exec(s);
-  if (comp) return `${comp[1]}-${comp[2]}-${comp[3]}`;
-  return '2026-12-05';
-}
-
-function inferDocTypeFallback(item) {
-  const k = String(item.kind || '').toUpperCase();
-  const t = String(item.tag || '').toUpperCase();
-  const p = String(item.path || '').toLowerCase();
-  if (k === 'CNL') return 'council';
-  if (k === 'DR') return 'research';
-  if (k === 'TRUST') return 'trust';
-  if (k === 'INDEX' || t === 'HISTORICAL') return 'archive';
-  if (t === 'LAUNCH' || p.includes('launch_prompt')) return 'launch';
-  if (k === 'AUDIT' && p.includes('docs/audits/')) return 'audit';
-  if (k === 'AUDIT' || t.startsWith('VERDICT') || p.includes('receipt') || p.includes('verdict_card')) return 'receipt';
-  return 'blueprint';
-}
-
 export function getDocMeta(repo, relPath) {
-  const direct = DOC_META[`${repo}:${relPath}`];
-  if (direct) return direct;
-  const low = `${repo}:${String(relPath || '').toLowerCase()}`;
-  for (const [k, v] of Object.entries(DOC_META)) {
-    if (k.toLowerCase() === low) return v;
-  }
-  return null;
+  return DOC_META[`${repo}:${relPath}`];
 }
 
 export function enrichDocItem(item, panels = null) {
   const meta = getDocMeta(item.repo, item.path);
-  const docType = (meta && DOC_TYPES[meta.docType] ? meta.docType : inferDocTypeFallback(item));
-  const date = meta?.date || inferDateFallback(item.tag, item.path);
-  const words = Number(meta?.words || 0);
+  const { docType, date } = meta;
+  const words = Number(meta.words || 0);
   const readMin = words > 0 ? Math.max(1, Math.round(words / 230)) : 0;
   const refId = extractRefId(item.tag, item.path);
   const repoInfo = REPO_INFO[item.repo] || REPO_INFO.physproof;
@@ -1351,9 +1320,9 @@ export function enrichDocItem(item, panels = null) {
     github_url: ghDocUrl(item.repo, item.path),
     doc_type: docType,
     date,
-    living: Boolean(meta?.living),
-    signal: meta?.signal || DOC_TYPES[docType]?.label || '',
-    summary: meta?.summary || '',
+    living: Boolean(meta.living),
+    signal: meta.signal || DOC_TYPES[docType]?.label || '',
+    summary: meta.summary || '',
     ref_id: refId,
     words,
     read_min: readMin,
@@ -1427,7 +1396,7 @@ export function getRecencyBucket(isoDate, refIso = LATEST_DOC_DATE, living = fal
 export function sortDocs(list, mode = 'newest') {
   const arr = [...list];
   const typeRank = (d) => DOC_TYPES[d.doc_type]?.order ?? 9;
-  const repoRank = (d) => ({ physproof: 0, system: 1, metal: 1, forge: 2, live: 3 }[d.repo] ?? 4);
+  const repoRank = (d) => ({ physproof: 0, system: 1, forge: 2, live: 3 }[d.repo] ?? 4);
   if (mode === 'curated') return arr;
   if (mode === 'oldest') {
     return arr.sort((a, b) =>
@@ -1526,17 +1495,6 @@ export function lookupDocByToken(rawToken, ctxRepo = 'physproof') {
   // Repo-qualified contextual resolution first (fixes TRUST.md & README.md shadowing!)
   if (DOC_LOOKUP.has(`${repo}:${low}`)) return DOC_LOOKUP.get(`${repo}:${low}`);
 
-  if (low === 'trust.md') {
-    return (
-      DOC_LOOKUP.get(`${repo}:trust.md`) || {
-        kind: 'TRUST',
-        tag: 'TRUST.md',
-        title: `${REPO_SLUG[repo] || 'PhysProof'} Trust Contract`,
-        repo,
-        path: 'TRUST.md',
-      }
-    );
-  }
   if (low === 'readme.md') {
     return { kind: 'INDEX', tag: 'README', title: `${REPO_SLUG[repo] || 'PhysProof'} README`, repo, path: 'README.md' };
   }
@@ -1565,13 +1523,7 @@ export function searchDocsCatalog({ q = '', repo = '', kind = '', docType = '', 
 
   const out = [];
   for (const doc of ALL_DOCS) {
-    if (rFilter) {
-      if (rFilter === 'system') {
-        if (doc.repo !== 'system' && doc.repo !== 'metal') continue;
-      } else if (doc.repo !== rFilter) {
-        continue;
-      }
-    }
+    if (rFilter && doc.repo !== rFilter) continue;
     if (kFilter && doc.kind !== kFilter) continue;
     if (dtFilter && doc.doc_type !== dtFilter) continue;
     if (pFilter && pFilter !== 'all' && !doc.panels.includes(pFilter)) continue;

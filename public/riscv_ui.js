@@ -501,7 +501,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
         opt.textContent = `${labels[key]} (${fig(spec.bytes)} B · ${fig(spec.cycles_to_wfi)} cyc)`;
       }
     }
-    if (romSelectEl && manifest?.roms?.[activeRomKey]) romSelectEl.value = activeRomKey;
+    if (manifest?.roms?.[activeRomKey]) romSelectEl.value = activeRomKey;
   }
 
   function loadRom(key, overrideOpts = null) {
@@ -543,13 +543,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       new Uint8Array(e.memory.buffer, e.dram_ptr() + activeDomainBOffset, bBytes.length).set(bBytes);
     }
 
-    if (romSelectEl) {
-      romSelectEl.value = activeRomKey;
-    } else {
-      for (const [k, btn] of Object.entries(romBtns)) {
-        if (btn) btn.classList.toggle('active', activeRomKey === k);
-      }
-    }
+    romSelectEl.value = activeRomKey;
     if (disasmSub) {
       // An attack replaces the U-mode program of the ROM, and neither Lean nor QEMU has seen that one.
       const same = overrideOpts?.umodeWords
@@ -1285,7 +1279,6 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
             items: romPairs,
             paired: true,
             height: 122,
-            width: 340,
             formatVal: (v) => `${v}`,
             onSelect: (it) => {
               if (it.romKey && manifest?.roms?.[it.romKey]) loadRom(it.romKey);
@@ -1315,7 +1308,6 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
             items: traceItems,
             logScale: true,
             height: 122,
-            width: 340,
             formatVal: (v) => `${v}ms`,
           })
         );
@@ -1483,15 +1475,9 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     }
   }
 
-  if (romSelectEl) {
-    romSelectEl.addEventListener('change', () => {
-      if (romSelectEl.value) loadRom(romSelectEl.value);
-    });
-  } else {
-    for (const [key, btn] of Object.entries(romBtns)) {
-      if (btn) btn.addEventListener('click', () => loadRom(key));
-    }
-  }
+  romSelectEl.addEventListener('change', () => {
+    if (romSelectEl.value) loadRom(romSelectEl.value);
+  });
   for (const btn of attackBtns) {
     btn.addEventListener('click', () => {
       if (btn.dataset.attack) runAttack(btn.dataset.attack);
@@ -1590,12 +1576,6 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       if (paused) stopAuto();
       else if (reopened) reloadMissingMetal();
     },
-    destroy() {
-      stopAuto();
-      if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onVisChange);
-    },
-    loadRom,
     reloadManifest,
-    runAttack,
   };
 }

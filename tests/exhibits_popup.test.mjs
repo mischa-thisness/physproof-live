@@ -155,10 +155,7 @@ test('Package 7 / Exhibits v2: exhibits.json matches all 13 canonical repository
   const metalJson = readJson('public/data/metal-status.json');
   assert.equal(ex4.data.vcg_fuzz_status, metalJson.gates.vcg_fuzz);
   const vcgPath = path.join(SYSTEM_DIR, 'metal', 'tcb', 'vm-isa-rv64', 'src', 'stage0_vcg.rs');
-  const synthSlicePath = path.join(SYSTEM_DIR, 'metal', 'synth', 'vm-rv64-emu', 'tests', 'pcbm_rv64_vertical_slice.rs');
-  const slicePath = fs.existsSync(synthSlicePath)
-    ? synthSlicePath
-    : path.join(SYSTEM_DIR, 'metal', 'tcb', 'vm-isa-rv64', 'tests', 'pcbm_rv64_vertical_slice.rs');
+  const slicePath = path.join(SYSTEM_DIR, 'metal', 'synth', 'vm-rv64-emu', 'tests', 'pcbm_rv64_vertical_slice.rs');
   if (fs.existsSync(vcgPath) && fs.existsSync(slicePath)) {
     const vcg = fs.readFileSync(vcgPath, 'utf8');
     const slice = fs.readFileSync(slicePath, 'utf8');

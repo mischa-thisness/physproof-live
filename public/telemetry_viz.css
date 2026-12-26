@@ -15,15 +15,12 @@
 .hsvg-grid-mid{stroke:rgba(48,55,68,.26);stroke-width:.5;stroke-dasharray:2 2}
 .hsvg-bar-neon{fill:var(--neon);opacity:.94}
 .hsvg-bar-live-dim{fill:var(--live);opacity:.44}
-.hsvg-bar-pure-dim{fill:var(--pure);opacity:.45}
 .hsvg-bar-h2{fill:#60a5fa;opacity:.68}
 .hsvg-bar-slate{fill:rgba(125,136,156,.38)}
 .hsvg-cursor-p50{stroke:#e8fcff;stroke-width:1.15;opacity:.92}
 .hsvg-cursor-p95{stroke:var(--sorry);stroke-width:1;stroke-dasharray:2 1.5;opacity:.88}
 .hsvg-cursor-sla{stroke:var(--neon);stroke-width:.95;stroke-dasharray:2 2;opacity:.75}
-.hsvg-area-pure{fill:var(--pure);opacity:.16}
 .hsvg-dot-neon{fill:var(--neon-core)}
-.hsvg-bar-lbl{fill:var(--ink-3);font-size:8px;font-family:var(--font);letter-spacing:.03em}
 .tel-chart-deck{flex:0 0 auto;border-bottom:1px solid var(--rule-hi);background:linear-gradient(180deg,#03060b 0%,#000000 100%);padding:8px 10px 10px;contain:layout style}
 .tcd-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .tcd-card{border:1px solid var(--rule-hi);background:var(--s1);padding:7px 9px 6px;display:flex;flex-direction:column;gap:5px;min-width:0}
@@ -38,8 +35,6 @@
 .tcd-leg-txt{fill:var(--ink-2);font-size:8px;font-family:var(--font)}
 .tcd-readout{font-size:9.5px;color:var(--ink-2);min-height:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--rule-lo);padding-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tcd-readout strong{color:var(--ink-0);font-weight:600}
-.tcd-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.tcd-sub-lbl{font-size:8.5px;letter-spacing:.06em;color:var(--ink-3);margin-bottom:2px}
 #tel-charts-toggle[aria-expanded="true"]{background:rgba(56,232,255,.12);border-color:rgba(56,232,255,.55);color:var(--neon-core)}
 .tel-view:has(.pp-frame[data-maximized="true"]) .tel-chart-deck{display:none}
 }
@@ -131,7 +126,6 @@
 .tel-cell-ico{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .tel-bar-lbl.has-ico{display:inline-flex;align-items:center;gap:5px}
 .insp-v.has-ico{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
-.build-cmp-top .pill{display:inline-flex;align-items:center;gap:4px}
 #build-modules-body td:first-child{max-width:none;overflow:visible}
 #telemetry-view .tel-left .tel-tbl{font-size:11px}
 #telemetry-view .tel-left .tel-tbl th,#telemetry-view .tel-left .tel-tbl td{padding:4px 6px}

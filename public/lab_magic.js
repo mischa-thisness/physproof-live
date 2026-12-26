@@ -78,7 +78,6 @@ export function blochToSpherical(r) {
  */
 export function evaluateBlochMagic(r) {
   const [x, y, z] = clampBlochVector(r[0], r[1], r[2]);
-  const norm2 = x * x + y * y + z * z;
   const l1 = Math.abs(x) + Math.abs(y) + Math.abs(z);
   const dualY = [x >= 0 ? 1 : -1, y >= 0 ? 1 : -1, z >= 0 ? 1 : -1];
   const dualDot = dualY[0] * x + dualY[1] * y + dualY[2] * z;
@@ -95,7 +94,6 @@ export function evaluateBlochMagic(r) {
   const rationalSeparated = rationalDot > scaleDen;
   return {
     r: [x, y, z],
-    norm2,
     l1,
     dualY,
     dualDot,
@@ -131,8 +129,6 @@ export function evaluatePeresMermin(grid) {
     colOk,
     score,
     satisfied,
-    quantumScore: 6,
-    classicalBound: 4,
     violatesClassicalBound: score > 4,
   };
 }
@@ -330,7 +326,6 @@ function drawBlochScene(canvas, stateEval, yaw, pitch) {
   ctx.save();
   ctx.scale(dpr, dpr);
 
-  // Pure OLED black clear
   ctx.fillStyle = '#000000';
   ctx.fillRect(0, 0, cssW, cssH);
 
@@ -398,7 +393,6 @@ function drawBlochScene(canvas, stateEval, yaw, pitch) {
     ctx.fill();
   }
 
-  // Stabilizer octahedron edges
   ctx.strokeStyle = 'rgba(54, 211, 153, 0.62)';
   ctx.lineWidth = 1.25;
   for (const [i, j] of OCT_EDGES) {
@@ -408,7 +402,6 @@ function drawBlochScene(canvas, stateEval, yaw, pitch) {
     ctx.stroke();
   }
 
-  // Coordinate axes
   const axes = [
     { a: [-1.14, 0, 0], b: [1.14, 0, 0], lbl: '+X |+>' },
     { a: [0, -1.14, 0], b: [0, 1.14, 0], lbl: '+Y |+i>' },
@@ -428,7 +421,6 @@ function drawBlochScene(canvas, stateEval, yaw, pitch) {
     ctx.fillText(ax.lbl, p1.x + 4, p1.y + 4);
   }
 
-  // 6 Stabilizer vertex markers
   for (let i = 0; i < octPts.length; i++) {
     const p = octPts[i];
     ctx.fillStyle = '#36d399';
@@ -453,7 +445,6 @@ function drawBlochScene(canvas, stateEval, yaw, pitch) {
     ctx.stroke();
   }
 
-  // State vector r from origin
   const pO = proj([0, 0, 0]);
   const pR = proj(stateEval.r);
   const stateColor = stateEval.isMagic ? '#e06cff' : stateEval.isBoundary ? '#f5b841' : '#36d399';
@@ -464,7 +455,6 @@ function drawBlochScene(canvas, stateEval, yaw, pitch) {
   ctx.lineTo(pR.x, pR.y);
   ctx.stroke();
 
-  // Outer halo + state dot
   ctx.fillStyle = stateEval.isMagic ? 'rgba(224, 108, 255, 0.25)' : 'rgba(54, 211, 153, 0.22)';
   ctx.beginPath();
   ctx.arc(pR.x, pR.y, 11, 0, Math.PI * 2);
@@ -477,7 +467,6 @@ function drawBlochScene(canvas, stateEval, yaw, pitch) {
   ctx.fill();
   ctx.stroke();
 
-  // HUD corner label
   ctx.fillStyle = 'rgba(210, 224, 240, 0.85)';
   ctx.font = '11px "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, monospace';
   ctx.fillText(
@@ -498,13 +487,8 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
   const root = el('div', 'mg-root');
   containerEl.appendChild(root);
 
-  const reducedMotion = Boolean(
-    typeof window !== 'undefined' &&
-      window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // State variables
   let stateSph = blochToSpherical(BLOCH_PRESETS[0].r); // start at |T> magic state
   let yaw = 0.62;
   let pitch = 0.42;
@@ -680,7 +664,6 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
     scheduleDraw();
   }
 
-  // Pointer drag interaction on Bloch canvas
   let dragActive = false;
   let lastX = 0;
   let lastY = 0;

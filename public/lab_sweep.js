@@ -197,14 +197,12 @@ function parseSweepPacket(text) {
 function evalMahalanobis2x2(dw0, dwa, cov) {
   const [[c00, c01], [, c11]] = cov;
   const det = c00 * c11 - c01 * c01;
-  if (!(det > 0)) return { d2: NaN, l10: NaN, d0: c00, d1: NaN };
+  if (!(det > 0)) return NaN;
   const inv00 = c11 / det;
   const inv01 = -c01 / det;
   const inv11 = c00 / det;
   const d2 = dw0 * dw0 * inv00 + 2 * dw0 * dwa * inv01 + dwa * dwa * inv11;
-  const l10 = c01 / c00;
-  const d1 = c11 - l10 * l10 * c00;
-  return { d2, l10, d0: c00, d1 };
+  return d2;
 }
 
 function eig2x2(cov) {
@@ -354,13 +352,11 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     doc: null,
     paused: false,
     destroyed: false,
-    wsConnected: false,
     wsEventsCount: 0,
     liveFeedRows: [],
     mode: 'live', // 'live' | 'replay'
     replayIdx: 0,
     replayPlaying: false,
-    replaySpeed: 1,
     dmZp: 0.0,
     hoveredC2Id: null,
     hoveredC3Bin: null,
@@ -469,9 +465,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   );
   hero.append(heroTop, poolGrid, rail, noticeEl);
 
-  // =========================================================================
   // INSTRUMENT 1: C2-FULL INITIAL HORIZON AREAS & MALMQUIST REWEIGHTING
-  // =========================================================================
   const inst1 = domEl('section', 'lsw-inst');
   inst1.setAttribute('aria-label', 'Instrument 1: Initial Horizon Areas and Malmquist Reweighting');
   const inst1Hdr = domEl('div', 'lsw-inst-hdr');
@@ -537,9 +531,6 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   c2Dual.append(c2BoxL, c2BoxR);
   inst1.append(inst1Hdr, c2Kpis, c2Dual);
 
-  // =========================================================================
-  // INSTRUMENT 2: C4-FULL FP64 BLACKJAX NSS & INTERACTIVE dM_zp EXPLORER
-  // =========================================================================
   const inst2 = domEl('section', 'lsw-inst');
   inst2.setAttribute('aria-label', 'Instrument 2: Bayesian Nested Sampling Compression Funnel and dM_zp Cosmology Explorer');
   const inst2Hdr = domEl('div', 'lsw-inst-hdr');
@@ -625,9 +616,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   c4Dual.append(c4BoxL, c4BoxR);
   inst2.append(inst2Hdr, c4Kpis, c4Dual);
 
-  // =========================================================================
   // INSTRUMENT 3: C3a CERN CMS DIMUON CRYSTALLIZER & EXPECTED CL_s LIMIT
-  // =========================================================================
   const inst3 = domEl('section', 'lsw-inst');
   inst3.setAttribute('aria-label', 'Instrument 3: CERN CMS Dimuon Resonance Crystallizer and Expected CL_s Limit');
   const inst3Hdr = domEl('div', 'lsw-inst-hdr');
@@ -711,9 +700,6 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
 
   inst3.append(inst3Hdr, c3BtpBar, c3Kpis, c3Dual);
 
-  // =========================================================================
-  // INSTRUMENT 4: EXHAUSTIVE 12D/16D NEURAL CLF-CBF & alpha,beta-CROWN BaB (U3 GPU)
-  // =========================================================================
   const instCtrl = domEl('section', 'lsw-inst');
   instCtrl.setAttribute('aria-label', 'Instrument 4: Exhaustive 12D and 16D Neural CLF-CBF and CROWN Branch-and-Bound GPU Verification');
   const instCtrlHdr = domEl('div', 'lsw-inst-hdr');
@@ -815,9 +801,6 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   ctrlDual.append(ctrlBoxL, ctrlBoxR);
   instCtrl.append(instCtrlHdr, ctrlBtpBar, ctrlKpis, ctrlDual);
 
-  // =========================================================================
-  // INSTRUMENT 5: DR-20261221-F596 KOLMOGOROV-MDL & THERMODYNAMIC PARETO (U1 GPU)
-  // =========================================================================
   const instMdl = domEl('section', 'lsw-inst');
   instMdl.setAttribute('aria-label', 'Instrument 5: DR-20261221-F596 Looped Universal Transformer Thermodynamic-MDL Pareto and Kraft SAVI Stress-Test');
   const instMdlHdr = domEl('div', 'lsw-inst-hdr');
@@ -898,9 +881,6 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
 
   instMdl.append(instMdlHdr, mdlBtpBar, mdlKpis, mdlDual);
 
-  // =========================================================================
-  // INSTRUMENT 6: APPEND-ONLY TELEMETRY LOG & MUTANT CANARY LEDGER
-  // =========================================================================
   const inst4 = domEl('section', 'lsw-inst');
   inst4.setAttribute('aria-label', 'Live room=lab Telemetry Stream and Planted-Mutant Canary Ledger');
   const bottomGrid = domEl('div', 'lsw-bottom-grid');
@@ -950,9 +930,6 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   inst4.append(bottomGrid, linksBar);
   rootEl.append(hero, inst1, inst2, inst3, instCtrl, instMdl, inst4);
 
-  // =========================================================================
-  // RENDERING HELPERS FOR ALL 6 SCIENTIFIC CANVASES
-  // =========================================================================
   function getEffectiveSlice() {
     const doc = state.doc;
     if (!doc) return null;
@@ -972,7 +949,6 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
 
     return {
       doc,
-      ratio,
       c2Events,
       nssTrace: nssAll.slice(0, nssTake),
     };
@@ -1241,22 +1217,13 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     let curW0 = w0_0 + dw0 * dm;
     let curWa = wa_0 + dwa * dm;
     if (gridPts.length >= 2) {
-      if (dm <= gridPts[0].dm_zp) {
-        curW0 = gridPts[0].w0 + dw0 * (dm - gridPts[0].dm_zp);
-        curWa = gridPts[0].wa + dwa * (dm - gridPts[0].dm_zp);
-      } else if (dm >= gridPts[gridPts.length - 1].dm_zp) {
-        const last = gridPts[gridPts.length - 1];
-        curW0 = last.w0 + dw0 * (dm - last.dm_zp);
-        curWa = last.wa + dwa * (dm - last.dm_zp);
-      } else {
-        for (let i = 0; i < gridPts.length - 1; i++) {
-          const a = gridPts[i], b = gridPts[i + 1];
-          if (dm >= a.dm_zp && dm <= b.dm_zp) {
-            const t = (dm - a.dm_zp) / Math.max(1e-9, b.dm_zp - a.dm_zp);
-            curW0 = a.w0 + t * (b.w0 - a.w0);
-            curWa = a.wa + t * (b.wa - a.wa);
-            break;
-          }
+      for (let i = 0; i < gridPts.length - 1; i++) {
+        const a = gridPts[i], b = gridPts[i + 1];
+        if (dm >= a.dm_zp && dm <= b.dm_zp) {
+          const t = (dm - a.dm_zp) / Math.max(1e-9, b.dm_zp - a.dm_zp);
+          curW0 = a.w0 + t * (b.w0 - a.w0);
+          curWa = a.wa + t * (b.wa - a.wa);
+          break;
         }
       }
     }
@@ -1279,7 +1246,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
 
     // Draw 68% (d2=2.296), 95% (d2=5.991), 99% (d2=9.210) ellipses around (curW0, curWa)
     const { l1, l2, angle } = eig2x2(cov);
-    const { d2 } = evalMahalanobis2x2(curW0 - -1.0, curWa - 0.0, cov);
+    const d2 = evalMahalanobis2x2(curW0 - -1.0, curWa - 0.0, cov);
     const in2Sig = d2 <= 5.9915;
     const baseCol = in2Sig ? '#00ff94' : '#ffb800';
 
@@ -1317,7 +1284,6 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       ctx.fill();
     }
 
-    // Center marker
     ctx.fillStyle = baseCol;
     ctx.beginPath();
     ctx.arc(toX(curW0), toY(curWa), 4.2, 0, Math.PI * 2);
@@ -1338,7 +1304,6 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     ctx.font = '10px "Google Sans Code", ui-monospace, monospace';
     ctx.fillText('LCDM (-1, 0)', lx + 9, ly + 4);
 
-    // Axes labels
     ctx.fillStyle = '#7e93ad';
     ctx.font = '9.5px "Google Sans Code", ui-monospace, monospace';
     for (let x = -1.2; x <= -0.39; x += 0.2) ctx.fillText(x.toFixed(1), toX(x) - 10, padT + ph + 13);
@@ -1624,14 +1589,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   }
 
   function getActiveCtrlSystem(doc) {
-    const ctrl = doc?.ctrl || {};
-    const systems = ctrl.systems && typeof ctrl.systems === 'object' ? ctrl.systems : null;
-    if (systems && systems[state.ctrlSystem]) {
-      return systems[state.ctrlSystem];
-    }
-    // Older files describe one system, without its plant.
-    const { bab_boxes, ibp_boxes, leaves_total, certified_pct } = ctrl;
-    return { bab_boxes, ibp_boxes, leaves_total, certified_pct };
+    return doc?.ctrl?.systems?.[state.ctrlSystem] ?? {};
   }
 
   const plantLabel = (plant) => plant.label || ctrlSysBtns[state.ctrlSystem].textContent;
@@ -2041,7 +1999,6 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     if (!slice) return;
     const { doc } = slice;
 
-    // Header & Pool telemetry
     revPill.textContent = `REV #${fig(doc.revision, String)} · ${doc.status || MISSING}`;
     if (doc.epistemic_notice) noticeEl.textContent = `EPISTEMIC BOUNDARY: ${doc.epistemic_notice}`;
     const bud = doc.budget || {};
@@ -2069,7 +2026,6 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       ? `FRAME ${Math.min(state.replayIdx + 1, frames.length)} / ${frames.length}`
       : `FRAME ${MISSING}`;
 
-    // Canaries
     const canaries = Array.isArray(doc.canaries) ? doc.canaries : [];
     const verdictOf = (c) => verdict(c.verdict ?? c.status);
     const isKilled = (c) => verdictOf(c) === 'KILLED';
@@ -2088,7 +2044,6 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       canaryList.appendChild(row);
     }
 
-    // C2 KPIs
     const c2 = doc.c2 || {};
     c2StatusPill.textContent = `C2 · ${c2.status || MISSING}`;
     c2PhaseEl.textContent = c2.phase || MISSING;
@@ -2097,7 +2052,6 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     const o4bRange = /[\d.]+%-[\d.]+%/.exec(c2.o4b_gr_concordance || '');
     c2KpiO4b.textContent = o4bRange ? `${o4bRange[0]} GR` : MISSING;
 
-    // C4 KPIs
     const c4 = doc.c4 || {};
     c4StatusPill.textContent = `C4 · ${c4.status || MISSING}`;
     c4PhaseEl.textContent = c4.phase || MISSING;
@@ -2352,7 +2306,6 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       const ws = new WebSocket(`${proto}//${location.host}/?ch=live&room=lab`);
       state.ws = ws;
       ws.addEventListener('open', () => {
-        state.wsConnected = true;
         wsPill.textContent = 'WS · LIVE room=lab CONNECTED';
         wsPill.className = 'lsw-pill is-live';
       });
@@ -2373,7 +2326,6 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
         }
       });
       ws.addEventListener('close', () => {
-        state.wsConnected = false;
         state.ws = null;
         if (!state.destroyed && !state.paused) {
           wsPill.textContent = 'WS · RECONNECTING room=lab';

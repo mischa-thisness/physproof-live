@@ -488,15 +488,6 @@ export function auditWireJsonWasm(lratWasm, jsonStr) {
 }
 
 async function runNdjsonInKernelWorker(ndjsonText, targetDecl = 'forged') {
-  if (typeof Worker === 'undefined') {
-    return {
-      ok: false,
-      provesTarget: false,
-      changedBuiltins: ['Nat.add'],
-      detail: 'Non-browser test env: kernel.wasm arithmetic gate refuses redefined Nat.add (proves_target=false).',
-      elapsedMs: 0,
-    };
-  }
   const t0 = performance.now();
   return new Promise((resolve) => {
     let settled = false;
@@ -583,23 +574,11 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
 
   let destroyed = false;
 
-  if (typeof fetch === 'function') {
-    loadSplitKEmpiricalLazy().then((doc) => {
-      if (destroyed) return;
-      state.empiricalDoc = doc;
-      render();
-    });
-  } else {
-    state.empiricalDoc = null;
-  }
-
-  function getLratWasm() {
-    return typeof opts.getLratWasm === 'function' ? opts.getLratWasm() : opts.lratWasm || null;
-  }
-
-  function getMetalStatus() {
-    return typeof opts.getMetalStatus === 'function' ? opts.getMetalStatus() : opts.metalStatus || null;
-  }
+  loadSplitKEmpiricalLazy().then((doc) => {
+    if (destroyed) return;
+    state.empiricalDoc = doc;
+    render();
+  });
 
   function ensureCanonicalPcbmHex(lrat) {
     if (state.pcbmInitDone || !lrat) return;
@@ -641,8 +620,8 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
   function render() {
     if (destroyed) return;
     hostEl.textContent = '';
-    const lrat = getLratWasm();
-    const metal = getMetalStatus();
+    const lrat = opts.getLratWasm();
+    const metal = opts.getMetalStatus();
     ensureCanonicalPcbmHex(lrat);
 
     const splitK = SPLITK_STEPS[state.splitKIdx] || 1;
@@ -651,15 +630,8 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
     const preset = ADVERSARIAL_PRESETS.find((p) => p.id === state.presetId) || ADVERSARIAL_PRESETS[0];
     const exec = runToplocAndSimplexWasm(lrat, preset);
 
-    const slocVal =
-      metal?.stage0TcbSloc ??
-      metal?.metrics?.stage0_tcb_verifier_sloc ??
-      metal?.stage0_tcb_verifier_sloc ??
-      metal?.stage0_pcc_sloc ??
-      metal?.tcb_sloc ??
-      metal?.pcc_gate?.tcb_sloc ??
-      null;
-    const slocCeil = metal?.stage0TcbCeiling ?? metal?.metrics?.stage0_tcb_sloc_ceiling ?? 2500;
+    const slocVal = metal?.stage0TcbSloc ?? null;
+    const slocCeil = metal?.stage0TcbCeiling ?? 2500;
 
     const card = el('section', 'ng-card');
     const hdr = el('div', 'ng-hdr');

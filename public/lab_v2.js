@@ -599,7 +599,6 @@ function buildB3Svg(metrics) {
     role: 'img',
     'aria-label': '8.02-decade Kerr mass ladder (16 curvature decades) from GW250114 to Sgr A* and M87*',
   });
-  // GRMHD calibration band visual indicator
   for (let d = 1; d <= 10; d += 1) {
     const x = toX(d);
     svg.appendChild(svgEl('line', { x1: x.toFixed(1), y1: 18, x2: x.toFixed(1), y2: H - 30, class: 'lv2-svg-grid' }));
@@ -743,7 +742,6 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
     'lab.v2.cu_receipt'
   );
 
-  // === Top Banner ===
   const banner = tip(domEl('div', 'lv2-banner'), 'lab.v2.architecture');
   const bLeft = domEl('div', 'lv2-banner-left');
   bLeft.append(
@@ -762,7 +760,6 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
   banner.append(bLeft, bRight);
   wrap.appendChild(banner);
 
-  // === Top KPI Strip ===
   const os = v2Doc.omnibus_summary || {};
   const kpiGrid = domEl('div', 'lv2-kpi-grid');
   const kpis = [
@@ -779,7 +776,6 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
   }
   wrap.appendChild(kpiGrid);
 
-  // === 5-Lens Navigation Bar ===
   const lensBar = domEl('div', 'lv2-lens-bar');
   lensBar.setAttribute('role', 'tablist');
   lensBar.setAttribute('aria-label', 'Empirical Lab v2 Five Lenses');
@@ -877,7 +873,6 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
       domEl('span', 'lv2-pill lv2-st-crit', `LOCAL GPU BAN: ${lb.daytime_local_gpu_ban || MISSING}`)
     );
 
-    // Filter controls
     let campFilter = 'ALL';
     const filterBar = domEl('div', 'lv2-filter-row');
     const filterDefs = [
@@ -995,9 +990,6 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
           }
         }
         if (c.proof_key && !pKeys.includes(c.proof_key)) pKeys.unshift(String(c.proof_key));
-        if (pKeys.length === 0 && Array.isArray(c.raw_discharges_linked) && c.raw_discharges_linked.length > 0) {
-          pKeys.push('hensen2015_e4');
-        }
         for (const pk of pKeys) {
           const bVer = tip(
             domEl(
@@ -1019,7 +1011,6 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
           for (const m of c.lean_modules) if (m && !mods.includes(m)) mods.push(String(m));
         }
         if (c.lean_module && !mods.includes(c.lean_module)) mods.unshift(String(c.lean_module));
-        if (mods.length === 0 && c.id === 'C1') mods.push('PhysProof.Validation.RawData.MicroKernel');
         for (const m of mods) {
           const bMod = domEl('button', 'btn btn-xs', `LEAN: ${m.split('.').pop()}`);
           if (m === 'PhysProof.Validation.CosmologyGravity.CosmologyDistanceBridge') {
@@ -1394,7 +1385,6 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
     const verdictHost = domEl('div', 'lv2-verdict-viz');
     import(assetUrl('./viz_kit.js'))
       .then((vk) => {
-        if (!vk) return;
         verdictHost.replaceChildren(
           vk.buildStackedBar({
             title: 'OMNIBUS EMPIRICAL LEDGER VERDICT DISTRIBUTION',
@@ -1978,9 +1968,6 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
   return {
     setLens(lensId) {
       setLens(lensId, false);
-    },
-    getLens() {
-      return activeLens;
     },
     destroy() {
       wrap.textContent = '';

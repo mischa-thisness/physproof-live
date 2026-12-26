@@ -61,7 +61,6 @@
   ],
   "vars": {
     "PHYSPROOF_REPO": "mischa-thisness/PhysProof",
-    "PHASE": "single-url-v6",
     "ENGINE_ATTEST_PUBKEY": "cb554d2ca0ddd3336c6149e243d0e0ffa1a07cc1c3d6668060f90871b3ec4313"
   },
   "observability": {

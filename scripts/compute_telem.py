@@ -83,8 +83,6 @@ BUILT_LINE_RE = re.compile(
     r"(?:\[\d+/\d+\]\s*)?Built\s+([A-Za-z][A-Za-z0-9_.-]*(?:\.[A-Za-z0-9_'-]+)*)(?:\s*\(([\d.]+)(ms|s)\))?"
 )
 PROGRESS_LINE_RE = re.compile(r"\[(\d+)/(\d+)\]\s*(?:Built|Building|Running|Fetching|Fetched)\s+([A-Za-z0-9_.-]+)")
-ELAB_PROF_RE = re.compile(r"elaboration\s+([\d.]+)(ms|s)", re.I)
-KERNEL_PROF_RE = re.compile(r"type checking\s+([\d.]+)(ms|s)", re.I)
 
 
 def make_run_id(prefix: str) -> str:
@@ -870,8 +868,6 @@ class BatchShipper:
                     print(f"[compute-telem] stream warning ({self._failures}/8): {exc}", file=sys.stderr, flush=True)
                 return False
 
-
-BUILD_PROC_RE = re.compile(r"\b(?:lake|lean|cargo|rustc|yosys|verilator|wasm-opt|pytest)\b", re.I)
 
 
 def detect_local_build_proc() -> str:

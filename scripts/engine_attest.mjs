@@ -117,9 +117,6 @@ export function derivePpleTargetFile(payload) {
   const u8 =
     payload instanceof Uint8Array
       ? payload
-      : Buffer.isBuffer(payload)
-        ? payload
-        : new Uint8Array(payload);
 
   if (u8.byteLength < 68) {
     throw new Error(`PPLE v1 payload too small (${u8.byteLength} B < 68 B)`);
@@ -248,9 +245,6 @@ export async function runEngineAttest(options = {}) {
       }
       const rawPath = spec.slice(0, sepIdx).trim();
       const decl = spec.slice(sepIdx + 1).trim();
-      if (!rawPath || !decl) {
-        throw new Error(`Invalid closure spec '${spec}' (expected path:decl)`);
-      }
       const { absolutePath } = resolveWorkspaceRelativePath(rawPath, workspaceRoot);
       assertFileWithinWorkspace(absolutePath, workspaceRoot, rawPath);
       const report = await check(zlib.gunzipSync(fs.readFileSync(absolutePath)), decl);

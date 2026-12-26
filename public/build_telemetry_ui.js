@@ -948,7 +948,6 @@ export function createBuildTelemetryDeck(d) {
                   badge: `${Number(top[0].ms).toFixed(0)}ms MAX`,
                   badgeCls: 'c-sorry',
                   height: 98,
-                  width: 560,
                   formatVal: (v) => `${v}ms`,
                   items: top.slice(0, 10).map((it, idx) => ({
                     label: String(it.item || `#${idx + 1}`).split('.').pop().slice(0, 10),

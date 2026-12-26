@@ -139,8 +139,6 @@ def infer_canonical_pillar(mpath: str, mod_scopes: list[dict[str, Any]] | None =
         return "quantum-info"
     if mpath.startswith(("PhysProof.Physics.QFT.", "PhysProof.Physics.GUT.", "PhysProof.Algebra.LieGroup.", "PhysProof.Geometry.FiberBundle.", "PhysProof.Topology.", "PhysProof.CategoryTheory.", "PhysProof.ThirdParty.DeepMind.AQFTDHR", "PhysProof.ThirdParty.DeepMind.GaugePiThree", "PhysProof.ThirdParty.DeepMind.GUTAnomaly", "PhysProof.ThirdParty.DeepMind.BCHZassenhaus")) or mpath.startswith("PhysProof.Targets."):
         return "qft-gauge-geometry"
-    if mpath.startswith(("PhysProof.Analysis.", "PhysProof.ThirdParty.DeepMind.")):
-        return "operator-spectral"
     return "operator-spectral"
 
 
@@ -670,7 +668,6 @@ _LEAN_DECL_HEAD_RE = re.compile(
     rf"(theorem|lemma|def|abbrev|structure|class|inductive|axiom|opaque|instance|example)\b(?:\s+({_LEAN_IDENT}))?",
 )
 _LEAN_NS_RE = re.compile(rf"^[ \t]*(namespace|section|end)(?:\s+({_LEAN_IDENT}))?\s*$")
-_LEAN_SIG_END_RE = re.compile(r":=|\bwhere\b")
 
 
 # The start of a block comment, a line comment, or a string. A string without an end runs to the end of the file.
@@ -768,7 +765,7 @@ def _find_lean_sig_end(text: str) -> int | None:
     return None
 
 
-def extract_lean_decl_sigs_from_source(source_text: str, module_name: str = "") -> list[list[str]]:
+def extract_lean_decl_sigs_from_source(source_text: str) -> list[list[str]]:
     """Deterministically extract normalized `[qualified_name, kind, signature_norm]` rows from Lean 4 source.
 
     Comment-insensitive and line-number-insensitive, while sensitive to any declaration
@@ -810,7 +807,7 @@ def extract_lean_decl_sigs_from_source(source_text: str, module_name: str = "") 
                 continue
             ns_parts = [nm for kw, nm in ns_stack if kw == "namespace" and nm]
             prefix = ".".join(ns_parts)
-            qname = f"{prefix}.{raw_name}" if (prefix and not raw_name.startswith(prefix + ".")) else (raw_name if raw_name else f"{module_name}.<anon>")
+            qname = f"{prefix}.{raw_name}" if (prefix and not raw_name.startswith(prefix + ".")) else raw_name
             # Collect signature text up to depth-0 body delimiter (`:=`, `where`, or match-arm `|`) with no line cap
             sig_start = line[m_d.end(2):] if m_d.group(2) else ""
             chunks = [sig_start]
@@ -843,9 +840,9 @@ def extract_lean_decl_sigs_from_source(source_text: str, module_name: str = "") 
     return rows
 
 
-def compute_lean_decl_sig_sha256(source_text: str, module_name: str = "") -> str:
+def compute_lean_decl_sig_sha256(source_text: str) -> str:
     """Compute canonical SHA-256 of normalized live Lean AST declaration signatures."""
-    return sha256_canonical(extract_lean_decl_sigs_from_source(source_text, module_name))
+    return sha256_canonical(extract_lean_decl_sigs_from_source(source_text))
 
 
 def merge_decl_names(stored: list[str], parsed: list[str], *, unchanged: bool) -> list[str]:
@@ -1461,7 +1458,6 @@ def _tokenize_ident(s: str) -> set[str]:
         "real", "nat", "int", "bool", "prop", "type", "lean", "the", "and", "for", "with",
         "from", "of", "in", "to", "is", "by", "on", "at", "le", "lt", "ge", "gt", "eq", "ne",
         "add", "sub", "mul", "div", "pos", "neg", "nonneg", "zero", "one", "two", "three", "four",
-        "w5", "w6", "w14", "w16", "w18", "w20", "w22", "w23", "w24", "w26", "w28", "w30", "w32", "w34",
         "s990", "s991", "s995", "s999", "s1003", "s1005", "s1007", "s1009", "s1011", "ratio", "scale",
         "gap", "model", "system", "state", "space", "map", "fun", "set", "list", "fin", "data",
         "free", "closed", "open", "strict", "full", "empty", "single", "all", "kernel", "closure",
@@ -1614,8 +1610,6 @@ def build_metadata_v2_and_pplg(
 
     # 9. Process Engine 2A Empirical Dump + Citation Lock C2 check
     raw_measurements: list[dict[str, Any]] = emp_dump.get("measurements") or []
-    raw_predictions: list[dict[str, Any]] = emp_dump.get("predictions") or []
-    raw_discharges: list[dict[str, Any]] = emp_dump.get("discharges") or []
     raw_refutations: list[dict[str, Any]] = emp_dump.get("refutations") or []
     raw_e3_witnesses: list[dict[str, Any]] = empirical_grades.counted_witnesses(emp_dump.get("e3Witnesses"))
     raw_e3_rejected: list[dict[str, Any]] = emp_dump.get("e3RejectedCandidates") or []
@@ -1764,7 +1758,7 @@ def build_metadata_v2_and_pplg(
         prev_kt = prev_shard_kt.get(mpath) or {}
         decl_sigs = rm.get("declSigs") or []
         src_text = read_repo_source_text(repo, str(m.get("rel") or ""), git_ref=git_ref)
-        live_decl_sigs = extract_lean_decl_sigs_from_source(src_text, mpath) if src_text is not None else []
+        live_decl_sigs = extract_lean_decl_sigs_from_source(src_text) if src_text is not None else []
         ast_decl_sig_sha = sha256_canonical(live_decl_sigs) if src_text is not None else ""
         if decl_sigs:
             decl_names = [str(row[0]) for row in decl_sigs if isinstance(row, list) and row]

@@ -2484,8 +2484,7 @@ test('v0.13.12 live audit hardening: zombie build R2 dedupe, compact GET / boot,
   // P1-4: Deterministic bot tagging & HUMAN | ALL telemetry cohort toggle
   const sessionAggSrc = fs.readFileSync(path.join(ROOT, 'src', 'session_agg.ts'), 'utf8');
   assert.ok(
-    telDoSrc.includes('export function isBotTelemetrySession') &&
-      telDoSrc.includes('human_totals') &&
+    telDoSrc.includes('human_totals') &&
       (telDoSrc.includes('bot_sessions') || sessionAggSrc.includes('bot_sessions'))
   );
   assert.ok(htmlSrc.includes('id="tel-cohort-human"') && htmlSrc.includes('id="tel-cohort-all"') && htmlSrc.includes('id="tel-bot-badge"'));
@@ -6789,16 +6788,13 @@ test('Live build card: one card per build, inline warning merge, breakthrough pr
     buildEkgTapeSamples,
     insertDayDividers,
   } = await import('../public/live_ui.js');
-  const { parseCompileDurMs, fmtBuildWaveDur } = await import('../public/live_build_wave.js');
+  const { fmtBuildWaveDur } = await import('../public/live_build_wave.js');
   const liveJs = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
   const waveJs = fs.readFileSync(path.join(ROOT, 'public', 'live_build_wave.js'), 'utf8');
   const liveCss = fs.readFileSync(path.join(ROOT, 'public', 'live_intel.css'), 'utf8');
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
   const catalogSrc = fs.readFileSync(path.join(ROOT, 'crates', 'physproof-tips', 'src', 'catalog.rs'), 'utf8');
 
-  assert.equal(parseCompileDurMs('8.5s'), 8500);
-  assert.equal(parseCompileDurMs('989ms'), 989);
-  assert.equal(parseCompileDurMs('1m12s'), 72000);
   assert.equal(fmtBuildWaveDur(108000), '1m48s');
 
   const baseTs = 1797879600000;

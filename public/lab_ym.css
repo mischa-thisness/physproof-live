@@ -11,8 +11,6 @@
 .ym-note.is-err{color:var(--ax)}
 .ym-note.is-ok{color:var(--live)}
 .ym-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.ym-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
-.ym-duo>.ym-card{align-self:stretch}
 .ym-chip.active{border-color:var(--ink-0);background:var(--ink-0);color:#000000;font-weight:700}
 .ym-chip.is-tamper{border-color:var(--ax);color:var(--ax)}
 .ym-chip.is-tamper.active{background:var(--ax);border-color:var(--ax);color:#000000}
@@ -78,7 +76,6 @@
 
 @container (max-width:960px){
 .ym-stage{grid-template-columns:minmax(0,1fr)}
-.ym-duo{grid-template-columns:minmax(0,1fr)}
 }
 @container (max-width:620px){
 .ym-card{padding:10px 10px 12px}

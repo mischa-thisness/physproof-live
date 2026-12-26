@@ -181,15 +181,15 @@ test('PR-0a/PR-2: unified SYNC_TOKEN auth, fail-closed isolation_mode validation
 
   // Unified SYNC_TOKEN authorizes metal-status.json; wrong/missing token fails closed (401)
   assert.deepEqual(
-    await authorizeSyncPutTarget({ target: 'metal-status.json', token: syncExpected, syncExpected, eq }),
-    { ok: true, via: 'sync' }
+    await authorizeSyncPutTarget({ token: syncExpected, syncExpected, eq }),
+    { ok: true }
   );
   assert.deepEqual(
-    await authorizeSyncPutTarget({ target: 'metal-status.json', token: 'wrong-token', syncExpected, eq }),
+    await authorizeSyncPutTarget({ token: 'wrong-token', syncExpected, eq }),
     { ok: false, status: 401, error: 'unauthorized' }
   );
   assert.deepEqual(
-    await authorizeSyncPutTarget({ target: 'metal-status.json', token: syncExpected, syncExpected: undefined, eq }),
+    await authorizeSyncPutTarget({ token: syncExpected, syncExpected: undefined, eq }),
     { ok: false, status: 503, error: 'sync_token_not_configured' }
   );
 

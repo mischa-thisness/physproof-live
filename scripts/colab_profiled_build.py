@@ -20,9 +20,6 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPT_DIR))
 import physproof_streamd as streamd  # noqa: E402
 
-CU_PER_HR_CPU_HIGHRAM = 0.26
-USD_PER_CU = 0.10
-
 REMOTE_RUNNER_TEMPLATE = r'''
 import json, os, platform, re, shutil, subprocess, sys, threading, time, urllib.request
 
@@ -482,16 +479,8 @@ try:
         probe_hb = hb
         if rc_m == 0:
             probe_lines = [f"import {mod}", "set_option profiler true", "set_option profiler.threshold 1"]
-            if probe_decls:
-                for d in probe_decls:
-                    probe_lines.append(f"#print axioms {d}")
-            else:
-                probe_lines.append(
-                    "open Lean in #eval show MetaM Unit from do "
-                    "let env ← getEnv; "
-                    "let hb ← IO.getNumHeartbeats; "
-                    "IO.println s!\"PROBE_HEARTBEATS:{hb}\""
-                )
+            for d in probe_decls:
+                probe_lines.append(f"#print axioms {d}")
             probe_lines.append(
                 "open Lean in #eval show MetaM Unit from do "
                 "let hb ← IO.getNumHeartbeats; "

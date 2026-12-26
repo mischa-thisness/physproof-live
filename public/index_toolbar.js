@@ -302,39 +302,22 @@ export function createIndexToolbar(api) {
   const sgBtn = document.getElementById('search-graph-btn');
   let lastRayLabel = '';
   let lastRayPaths = [];
-  if (sgBtn && !sgBtn._rayWired) {
-    sgBtn._rayWired = true;
-    sgBtn.addEventListener('click', () => {
-      if (lastRayPaths.length) api.isolateGraph?.(lastRayPaths, lastRayLabel);
-    });
-  }
-  const mfpWhatIf = document.getElementById('mfp-whatif-btn');
-  if (mfpWhatIf && !mfpWhatIf._wired) {
-    mfpWhatIf._wired = true;
-    mfpWhatIf.addEventListener('click', () => { api.closeMoreFilters?.(); api.openWhatIf?.(); });
-  }
-  const mfpGradZero = document.getElementById('mfp-grad-zero');
-  if (mfpGradZero && !mfpGradZero._wired) {
-    mfpGradZero._wired = true;
-    mfpGradZero.addEventListener('click', () => { api.closeMoreFilters?.(); api.filterGrad?.('zero'); });
-  }
-  const mfpGradNear = document.getElementById('mfp-grad-near');
-  if (mfpGradNear && !mfpGradNear._wired) {
-    mfpGradNear._wired = true;
-    mfpGradNear.addEventListener('click', () => { api.closeMoreFilters?.(); api.filterGrad?.('near'); });
-  }
+  sgBtn?.addEventListener('click', () => {
+    if (lastRayPaths.length) api.isolateGraph?.(lastRayPaths, lastRayLabel);
+  });
+  document.getElementById('mfp-whatif-btn')?.addEventListener('click', () => { api.closeMoreFilters?.(); api.openWhatIf?.(); });
+  document.getElementById('mfp-grad-zero')?.addEventListener('click', () => { api.closeMoreFilters?.(); api.filterGrad?.('zero'); });
+  document.getElementById('mfp-grad-near')?.addEventListener('click', () => { api.closeMoreFilters?.(); api.filterGrad?.('near'); });
 
   function syncSearchChrome({ hq, wasmTier, outCount, rawQuery, coreMatchedPaths }) {
     if (smPill) {
       if (hq?.expanded && hq.labels?.length && outCount > 0) {
         smPill.textContent = `~ ${hq.labels.slice(0, 2).join(', ')}`;
-        smPill.removeAttribute('title');
         smPill.dataset.tipKey = 'idx.search_hybrid';
         smPill.dataset.tipLive = hq.typoCorrected ? 'Typo recovered + synonym cluster expansion' : 'Synonym cluster expansion';
         smPill.hidden = false;
       } else if (wasmTier === 2 && outCount > 0) {
         smPill.textContent = '≈ fuzzy';
-        smPill.removeAttribute('title');
         smPill.dataset.tipKey = 'idx.search_fuzzy';
         delete smPill.dataset.tipLive;
         smPill.hidden = false;
@@ -350,7 +333,6 @@ export function createIndexToolbar(api) {
         lastRayLabel = `Ray: ${tag} (${paths.length})`;
         lastRayPaths = paths;
         sgBtn.textContent = `⌖ GRAPH (${paths.length})`;
-        sgBtn.removeAttribute('title');
         sgBtn.dataset.tipLive = `${paths.length} matched modules`;
         sgBtn.hidden = false;
         ensureToolbarCss();

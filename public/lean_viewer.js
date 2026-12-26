@@ -1049,14 +1049,10 @@ export function createLeanViewer(ctx = {}) {
   const lintBar = document.createElement('div');
   lintBar.className = 'lv-lint-bar';
 
-  const liveStrip = document.createElement('div');
-  liveStrip.className = 'lv-live-strip';
-  liveStrip.hidden = true;
-
   const bodyEl = document.createElement('div');
   bodyEl.className = 'lv-body';
 
-  drawerEl.replaceChildren(hdr, toolbar, lintBar, liveStrip, bodyEl);
+  drawerEl.replaceChildren(hdr, toolbar, lintBar, bodyEl);
 
   function resolveCorpusModuleId(modPath, relPath = '', title = '') {
     const map = ctx.getPathToRowId?.();
@@ -1254,10 +1250,6 @@ export function createLeanViewer(ctx = {}) {
         githubUrl: gh.githubUrl,
         pushHistory: true,
       });
-      return true;
-    }
-    if (href.startsWith('#glossary/')) {
-      open('glossary', { kind: 'glossary', term: decodeURIComponent(href.slice(10)), pushHistory: true });
       return true;
     }
     if (href.startsWith('ppl-pp:')) {
@@ -1482,59 +1474,6 @@ export function createLeanViewer(ctx = {}) {
   function renderActiveBody() {
     if (curSource?.kind === 'md') renderMarkdownBody();
     else renderCode();
-  }
-
-  function renderLiveActivity(modPath) {
-    const colab = ctx.getColabForModule?.(modPath) || null;
-    const traces = ctx.getTracesForModule?.(modPath) || [];
-    if (!colab && (!traces || !traces.length)) {
-      liveStrip.hidden = true;
-      liveStrip.replaceChildren();
-      return;
-    }
-    liveStrip.hidden = false;
-    const frag = document.createDocumentFragment();
-    const head = document.createElement('div');
-    head.className = 'lv-live-head';
-    head.dataset.tipKey = 'lv.live.head';
-    const parts = [];
-    if (colab) {
-      const wall = colab.elapsed_ms ? `${(colab.elapsed_ms / 1000).toFixed(2)}s wall` : '';
-      const elab = colab.elab_ms ? `elab ${Math.round(colab.elab_ms)}ms` : '';
-      const kern = colab.kernel_ms ? `kernel ${Math.round(colab.kernel_ms)}ms` : '';
-      const hb = colab.heartbeats ? `${colab.heartbeats.toLocaleString()} hb` : '';
-      const st = (colab.status || 'ok').toUpperCase();
-      parts.push(`COLAB BUILD [${st}]: ${[wall, elab, kern, hb].filter(Boolean).join(' · ') || 'recorded'}`);
-    }
-    if (traces?.length) parts.push(`${traces.length} LIVE TRACE${traces.length === 1 ? '' : 'S'}`);
-    head.textContent = parts.join('  |  ');
-    frag.appendChild(head);
-
-    if (traces?.length) {
-      const list = document.createElement('div');
-      list.className = 'lv-live-events';
-      for (const ev of traces.slice(-5).reverse()) {
-        const row = document.createElement('div');
-        row.className = 'lv-live-ev';
-        const tag = document.createElement('span');
-        tag.className = 'lv-live-ev-tag';
-        tag.dataset.tipKey = 'lv.live.event';
-        tag.textContent = String(ev.kind || 'status').toUpperCase();
-        const ts = document.createElement('span');
-        ts.className = 'lv-live-ev-ts';
-        ts.dataset.tipKey = 'lv.live.event';
-        ts.textContent = ctx.fmtDateClock ? ctx.fmtDateClock(ev.ts || Date.now()) : '';
-        const txt = document.createElement('span');
-        txt.className = 'lv-live-ev-txt';
-        txt.dataset.tipKey = 'lv.live.event';
-        txt.textContent = String(ev.text || '').replace(/\s+/g, ' ');
-        if (ev.text) txt.dataset.tipLive = ev.text;
-        row.append(tag, ts, txt);
-        list.appendChild(row);
-      }
-      frag.appendChild(list);
-    }
-    liveStrip.replaceChildren(frag);
   }
 
   function renderLintBar(analysis, isLean) {
@@ -1891,8 +1830,6 @@ export function createLeanViewer(ctx = {}) {
       titleEl.textContent = 'PHYSPROOF FULL STACK GLOSSARY';
       titleEl.dataset.tipLive = 'Lean 4, Lake/Mathlib, Epistemic Trust, Empirical E×B, Physics, RV64GC OS & SKY130A Silicon Terminology';
       refPill.textContent = '#glossary';
-      liveStrip.hidden = true;
-      liveStrip.replaceChildren();
       lintBar.replaceChildren();
       searchQuery = '';
       searchIn.value = '';
@@ -2010,11 +1947,8 @@ export function createLeanViewer(ctx = {}) {
 
     let data = sourceCache.get(cacheKey);
     if (isMd) {
-      liveStrip.hidden = true;
-      liveStrip.replaceChildren();
       syncPairedDock();
     } else {
-      renderLiveActivity(displayMod);
       const pairedModId = resolveCorpusModuleId(modPath, relPath, opts.title);
       lastPairedTarget = {
         modId: pairedModId,

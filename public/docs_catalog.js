@@ -2,12 +2,8 @@
 // Zero cold-boot cost (+0 B on GET /), strict CSP (zero inline styles, zero innerHTML, zero emojis).
 // Imports canonical 4-repo catalog, dates, summaries & 8 archetypes from pure-ESM public/docs_data.js.
 
-const ASSET_SEARCH = (() => {
-  try { return new URL(import.meta.url).search || ''; } catch { return ''; }
-})();
-const ASSET_V = (() => {
-  try { return new URL(import.meta.url).searchParams.get('v') || ''; } catch { return ''; }
-})();
+const ASSET_SEARCH = new URL(import.meta.url).search;
+const ASSET_V = new URL(import.meta.url).searchParams.get('v') || '';
 const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const PREFS_KEY = 'ppl_docs_frame_v1';
@@ -18,7 +14,6 @@ const [docsData, { COUNTS }] = await Promise.all([
 ]);
 export const {
   ALL_DOCS,
-  DOC_META,
   DOC_SORT_MODES,
   DOC_TYPES,
   DOC_TYPE_ORDER,
@@ -26,15 +21,11 @@ export const {
   LATEST_DOC_DATE,
   PANEL_DOCS,
   REPO_INFO,
-  REPO_SLUG,
-  TRUST_CONTRACTS,
   enrichDocItem,
   formatDocDate,
   formatRelativeRecency,
   getRecencyBucket,
   ghDocUrl,
-  lookupDocByToken,
-  searchDocsCatalog,
   sortDocs,
 } = docsData;
 
@@ -249,10 +240,6 @@ export function closeDocsPopover(restoreFocus = false) {
   if (restoreFocus && prevBtn && typeof prevBtn.focus === 'function') prevBtn.focus();
 }
 
-export function isDocsPopoverOpen() {
-  return Boolean(popEl && !popEl.hidden);
-}
-
 function getScopedDocs(panelKey) {
   if (!panelKey || panelKey === 'all') return ALL_DOCS;
   const spec = PANEL_DOCS[panelKey];
@@ -280,7 +267,6 @@ function matchesSearch(doc, tokens) {
 
 function matchesRepo(doc, repoKey) {
   if (!repoKey || repoKey === 'all') return true;
-  if (repoKey === 'system') return doc.repo === 'system' || doc.repo === 'metal';
   return doc.repo === repoKey;
 }
 
@@ -338,10 +324,7 @@ function groupDocsForDisplay(docs, panelKey, mode) {
   if (mode === 'repo') {
     const order = ['physproof', 'system', 'forge', 'live'];
     const buckets = new Map(order.map((r) => [r, []]));
-    for (const d of ordered) {
-      const rk = d.repo === 'metal' ? 'system' : d.repo;
-      if (buckets.has(rk)) buckets.get(rk).push(d);
-    }
+    for (const d of ordered) buckets.get(d.repo)?.push(d);
     return order
       .filter((r) => buckets.get(r).length > 0)
       .map((r) => {
