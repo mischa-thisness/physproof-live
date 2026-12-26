@@ -5,6 +5,11 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- **Licence of the Training File (`src/agent_interop.ts`, `public/webmcp.js`, `public/agent-prompt.txt`, `public/llms.txt`, `README.md`, `CITATION.cff`):** the tool, the API description and the dataset catalogue called all of `/rlvr-dossiers.jsonl` CC0. They now say what the rows say: the licence stands in `license_signal`, CC0-1.0 or, for modules with third-party code, Apache-2.0 with attribution. No row changed. A test (`tests/datasets_catalog.test.mjs`) compares the descriptions with the licences in the file.
+
 ## [0.19.61] - 2026-12-25
 
 ### Fixed

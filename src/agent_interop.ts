@@ -1962,9 +1962,9 @@ export const MCP_TOOLS = [
   },
   {
     name: 'physproof_rlvr_query',
-    title: 'Sample & Filter CC0-1.0 RLVR Formal-Physics Training Corpus',
+    title: 'Sample & Filter the RLVR Formal-Physics Training Corpus',
     description:
-      'Filter and sample the open CC0-1.0:ai-train=yes RLVR formalization dataset (/rlvr-dossiers.jsonl: 1,564+ theorem/tactic/GUT-PCI dossier rows) by pillar, scope_grade, empirical_tier, bridge_tier, minimum gut_pci_score, or keyword.',
+      'Filter and sample the open RLVR formalization dataset (/rlvr-dossiers.jsonl: 1,564+ theorem/tactic/GUT-PCI dossier rows) by pillar, scope_grade, empirical_tier, bridge_tier, minimum gut_pci_score, or keyword. Licence per row, in license_signal: CC0-1.0, or Apache-2.0 (attribution required) for modules with third-party code.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -2045,7 +2045,7 @@ export const MCP_RESOURCES = [
   { uri: 'physproof://engine', name: 'Decoded PPLE v1 Autonomous Synthesis Engine Index', mimeType: 'application/json', description: 'Edge-decoded JSON projection of attested PPLE v1 engine.bin (MAP-Elites cells, Class A vs Class C episodes, CRC32 & Ed25519 metadata).' },
   { uri: 'physproof://grad-frontier', name: 'Zero-External Graduation Frontier', mimeType: 'application/json', description: 'Live /grad-frontier.json tracking zero-external/zero-Mathlib modules and external dependency blockers across the Lean 4 corpus.' },
   { uri: 'physproof://citations', name: `Locked Scientific Citations Ledger (${COUNTS.citations} entries)`, mimeType: 'application/json', description: 'Live /citation-lock.json mapping BibTeX keys to canonical DOI/arXiv/PDG/CODATA provenance.' },
-  { uri: 'physproof://datasets', name: 'Schema.org DataCatalog & Open-Science Dataset Index', mimeType: 'application/ld+json', description: `Machine-readable catalog of all CC0-1.0 / MIT datasets (RLVR JSONL, ${DOSSIER_AREAS.length} area dossiers, nanoda_lib proofs, labs, RO-Crate 1.2).` },
+  { uri: 'physproof://datasets', name: 'Schema.org DataCatalog & Open-Science Dataset Index', mimeType: 'application/ld+json', description: `Machine-readable catalog of all CC0-1.0 / Apache-2.0 / MIT datasets (RLVR JSONL, ${DOSSIER_AREAS.length} area dossiers, nanoda_lib proofs, labs, RO-Crate 1.2).` },
   { uri: 'physproof://changes', name: 'Longitudinal Changes & Trust-Debt Burndown Snapshot', mimeType: 'application/json', description: 'Structured changelog combining recent signed Chronicle milestones and longitudinal History metric deltas.' },
 ] as const;
 
@@ -3052,6 +3052,7 @@ export async function buildDatasetsCatalog(
   const origin = new URL(request.url).origin;
   const cc0License = 'https://creativecommons.org/publicdomain/zero/1.0/';
   const mitLicense = 'https://opensource.org/licenses/MIT';
+  const apacheLicense = 'https://www.apache.org/licenses/LICENSE-2.0';
   const creator = {
     '@type': 'Person',
     name: 'Mischa',
@@ -3346,10 +3347,10 @@ export async function buildDatasetsCatalog(
       identifier: 'physproof:rlvr-dossiers',
       name: 'PhysProof RLVR Formal-Physics Dossier Corpus (JSONL)',
       description:
-        'Machine-readable NDJSON corpus pairing Lean 4 mathematical-physics modules with headline declarations, informal claims, tactic idioms, scope grades, empirical tiers, and anti-Goodhart lessons for RLVR training and evaluation.',
+        'Machine-readable NDJSON corpus pairing Lean 4 mathematical-physics modules with headline declarations, informal claims, tactic idioms, scope grades, empirical tiers, and anti-Goodhart lessons for RLVR training and evaluation. The licence is set per row in license_signal: CC0-1.0, or Apache-2.0 (attribution required) for modules with third-party code.',
       url: `${origin}/rlvr-dossiers.jsonl`,
       encodingFormat: 'application/x-ndjson',
-      license: cc0License,
+      license: [cc0License, apacheLicense],
       isAccessibleForFree: true,
       creator,
       ...(headSha ? { version: headSha.slice(0, 12) } : {}),
@@ -6041,7 +6042,7 @@ export async function handleDiscoveryRoute(
             { href: `${origin}/epistemic-manifest.json`, type: 'application/json', title: 'Prover-Independent Epistemic Manifest (in-toto v1.2 / SLSA v1.2)' },
             { href: `${origin}/ro-crate-metadata.json`, type: 'application/ld+json', title: 'RO-Crate 1.2 Scientific Provenance Metadata' },
             { href: `${origin}/datasets.json`, type: 'application/ld+json', title: 'Schema.org DataCatalog & Open-Science Dataset Index' },
-            { href: `${origin}/rlvr-dossiers.jsonl`, type: 'application/x-ndjson', title: 'CC0-1.0 RLVR Formal-Physics Training Corpus (JSONL)' },
+            { href: `${origin}/rlvr-dossiers.jsonl`, type: 'application/x-ndjson', title: 'RLVR Formal-Physics Training Corpus (JSONL; CC0-1.0 or Apache-2.0 per row)' },
             { href: `${origin}/soc.json`, type: 'application/json', title: 'Formally Modelled Silicon RTL Manifest (PhysProofSoC)' },
             { href: `${origin}/metal-status.json`, type: 'application/json', title: 'Consolidated Bare-Metal Workbench Manifest (physproof-system/metal/)' },
             { href: `${origin}/noetheron-fixtures.json`, type: 'application/json', title: 'Noetheron Plane-1 Binary Parity & Negative-Control Fixtures' },
@@ -6409,8 +6410,8 @@ export async function handleDiscoveryRoute(
           '/meta.json': { get: { summary: 'Live Lean corpus metadata, stats, areas, and lexer-verified trust_surface', responses: { '200': { description: 'JSON metadata' } } } },
           '/epistemic-manifest.json': { get: { summary: 'Prover-independent in-toto v1.2 / SLSA v1.2 epistemic manifest (nanoda_lib/con-ron/con-leche quorum, Plane-1 Noetheron co-anchor records [per-closure co_anchors currently [] pending attachment], advisories, defeaters)', responses: { '200': { description: 'JSON epistemic manifest' } } } },
           '/ro-crate-metadata.json': { get: { summary: 'RO-Crate 1.2 scientific provenance JSON-LD metadata', responses: { '200': { description: 'JSON-LD RO-Crate metadata' } } } },
-          '/datasets.json': { get: { summary: 'Schema.org DataCatalog indexing all CC0-1.0 / MIT datasets (RLVR JSONL, dossiers, proofs, labs)', responses: { '200': { description: 'JSON-LD DataCatalog' } } } },
-          '/rlvr-dossiers.jsonl': { get: { summary: 'CC0-1.0:ai-train=yes RLVR formal-physics dossier training corpus (NDJSON)', responses: { '200': { description: 'NDJSON RLVR training records' } } } },
+          '/datasets.json': { get: { summary: 'Schema.org DataCatalog indexing all CC0-1.0 / Apache-2.0 / MIT datasets (RLVR JSONL, dossiers, proofs, labs)', responses: { '200': { description: 'JSON-LD DataCatalog' } } } },
+          '/rlvr-dossiers.jsonl': { get: { summary: 'RLVR formal-physics dossier training corpus (NDJSON); license_signal gives the licence of each row: CC0-1.0 or Apache-2.0 (attribution required)', responses: { '200': { description: 'NDJSON RLVR training records' } } } },
           '/tags.json': { get: { summary: 'Permanent PP-XXXX tags, HeadlineScopeLedger, PermanentSorryRegistry & references.bib', responses: { '200': { description: 'JSON tags manifest' } } } },
           '/env-manifest.json': { get: { summary: 'Tier-2 compiler-generated Lean environment manifest, AST hashes & semanticEdges', responses: { '200': { description: 'JSON env manifest' } } } },
           '/grad-frontier.json': { get: { summary: 'Zero-external / zero-Mathlib graduation frontier & dependency blockers', responses: { '200': { description: 'JSON graduation frontier' } } } },
