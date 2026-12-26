@@ -132,6 +132,11 @@ function ensureLiveIntelCss() {
     link.id = `live-${name}-css-link`;
     link.rel = 'stylesheet';
     link.href = liveAssetUrl(`/live_${name}.css`);
+    // Right after an update of the site a file can be missing for a moment.
+    link.onerror = () => {
+      link.onerror = null;
+      setTimeout(() => (link.href += `${link.href.includes('?') ? '&' : '?'}again=1`), 2000);
+    };
     document.head.appendChild(link);
   }
 }
@@ -5744,6 +5749,7 @@ export function createLiveUi(ctx) {
           updateHistoryFooter();
         },
         onSearchRaw: () => setLiveFilter('RAW'),
+        hasLines: () => Boolean(ch.session),
         loadLines: () => {
           if (!ch.hydratedAll && !ch.hydrating && ch.wantConnected) hydrateFullHistory(2);
         },

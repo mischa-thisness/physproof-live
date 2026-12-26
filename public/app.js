@@ -1331,7 +1331,8 @@ function applyBakedLiveHeader(mainSession, leanOsSession, socSession) {
 
 function ensureLiveUiLoaded() {
   if (liveUi) return Promise.resolve(liveUi);
-  liveUiPromise ||= import(assetUrl('/live_ui.js')).then((mod) => (liveUi = mod.createLiveUi({
+  // A file can be missing for a moment after an update. A new address asks for all of them again.
+  liveUiPromise ||= import(assetUrl('/live_ui.js')).catch(() => new Promise((go) => setTimeout(go, 2000)).then(() => import(`/live_ui.js?v=${encodeURIComponent(ASSET_V)}&again=1`))).then((mod) => (liveUi = mod.createLiveUi({
     el, livePaneEl, fmtNum, fmtClock, fmtDateClock, fmtFullLocalUtc, getLocalTzShort, rootWsUrl, isPageVisible, isCompactViewport,
     effectiveRunStatus, recordBuiltDurationFromEvent, applyFreshGlow, stampFreshBatch, loadLogWasmFactory,
     colabByMod, builtWallByMod, liveTracesByMod, liveActiveByMod, mergeLiveActiveModules, openModuleDossierByPath,
