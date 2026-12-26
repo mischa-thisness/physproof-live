@@ -5,7 +5,7 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.19.64] - 2026-12-26
+## [0.19.67] - 2026-12-26
 
 ### Changed
 - **Registry of Measured Values (`public/data/lab-omnibus.json`, `public/data/lab-v2.json`, `dossiers/`, `scripts/empirical_grades.py`):** 156 predictions, 72 refutations and 43 bands, before 178, 83 and 45. Thirteen of the 22 predictions that leave only repeated a measurement that stays. The other nine had no support for the stored value. One of these nine, the jump temperature of a helium film (Bishop and Reppy), left because its paper could not be opened, not because it is known to be wrong.
@@ -15,6 +15,44 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - **Statements That the Fact-Check Had Left Open (`dossiers/`):** 13 more statements are corrected after reading the sources. Statements whose source could not be opened are unchanged.
 - **Entries for `physproof-system` Proofs (`public/data/proofs.json`):** 15 descriptions now use the wording that `physproof-system` publishes. Three pure-kernel proofs are labelled "under 200 ms", because they were measured at 112, 132 and 151 ms, not under 70.
+
+## [0.19.66] - 2026-12-26
+
+### Added
+- **Entries Instead of Lines (`public/live_stories.js`, `public/live_panel.css`):** the live feed shows one short entry for each thing that happened, with a tag, a plain title and a sentence or two. "More" stands at the end of the text. An entry comes from a dispatch, from the records of the builds, or from the lines of a room: checks of assumptions, files that fail or work again, and what the agents did.
+- **Filters:** ALL, PHYSICS, AHA, DISPATCH, ACTIONS, BUILDS and AGENTS. RAW shows every stored line exactly as it was sent. The search looks through the entries, and through all stored lines under RAW.
+- **News So Far in Plain Words (`public/data/live-stories.json`):** 83 entries, one for every milestone and some for things that no milestone covers. A test asks for an entry for each milestone.
+- **Pictures of the Physics (`public/data/live-pictures.json`, `scripts/build_live_pictures.mjs`):** when a large build has checked a landmark file again, the feed shows the everyday picture from its page. `npm run sync:copy` writes the file from the reviewed pages.
+- **Things Worth Doing:** entries that say what was counted, such as two machines that compiled the same files, or a build that goes on after an error.
+- **One Line for the Last 24 Hours:** files compiled in each quarter of an hour.
+
+### Changed
+- **Known Gaps:** statements without a proof share one entry if the site already marks them. A gap that the site does not list, and a theorem that needs more than the three basic assumptions of Lean, get entries of their own.
+- **Breakthrough and Stopped:** a file counts as a breakthrough only if it compiled after at least three failed tries. A build is called failed only if it printed an error, otherwise it ended early.
+- **Something Missing:** if news or builds could not be loaded, the list says so, and choosing a filter tries again.
+- **Hover Texts of the Panel:** rewritten in plain words.
+
+### Removed
+- **SIGNAL and CLEAN, the four category chips and the switch for build cards:** the filters replace them. No stored event was changed or deleted.
+
+## [0.19.65] - 2026-12-26
+
+### Added
+- **A Processor With a Proof (`#lab/core`: `public/lab_core.js`, `public/lab_core.css`, `public/core64.js`, `public/core64_programs.js`, `public/rv64_asm.js`, `public/core64.wasm`, `public/core64.json`):** a visitor types a RISC-V program, and the RV64I circuit of `physproof-system` runs it. A drawing shows what happens in each clock cycle, and all wires can be read. `core64_correct` proves in Lean that the circuit does what the RISC-V model does for every program. `core64.wasm` is compiled from the printed Verilog with `silicon/scripts/core_wasm.py`; those tools are not verified, and `core64.json` records on how many programs the result was compared with the Lean model. The page runs `riscv.wasm` next to the circuit and compares both after every instruction. "Flip a bit" changes a register of the circuit only, to show that the comparison notices it. Nothing of this loads before the tab is opened.
+
+### Fixed
+- **RISC-V Emulator (`crates/physproof-riscv/src/lib.rs`, `public/riscv.wasm`):** it ran some words that are not RISC-V instructions, which the Lean model refuses: `jalr` and `fence` with a wrong `funct3`, and shifts by a constant with a wrong bit above the distance. A jump to an address that is not a multiple of 4 now stops at the jump, before the link register is written, and `ebreak` saves 0 in `mtval` as the model does. The comparison with the circuit found this.
+
+## [0.19.64] - 2026-12-26
+
+### Changed
+- **Live Feed, Top of the Panel (`public/index.html`, `public/live_ui.js`, `public/live_machines.js`, `public/live_panel.css`):** the panel is called LIVE. The block on the left of a tab throbs while something happens there, also in rooms that are not open. The page asks `/?log=status` every 30 seconds for this, only while the panel is open.
+- **Build Card (`public/live_machines.js`):** one row for each machine, up to several at once. It says what is being built, how many files are compiled, how many jobs wait, how fast it goes and which file was last. The blocks of the bar always add up to the compiled files, and a long file name can't squeeze them.
+- **Speed:** compiled files divided by the time that passed. The old figure divided by the added-up compile times of eight cores, so it was several times too low.
+- **Finished Builds:** they stay for 15 minutes and say whether they finished, failed on an error, or only stopped.
+
+### Removed
+- **FOCUS Row and Its Label:** with the tactic mix, the cost per module and the rate that counted one event as a speed. No stored event was changed or deleted.
 
 ## [0.19.63] - 2026-12-25
 

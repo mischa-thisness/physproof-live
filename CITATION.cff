@@ -13,7 +13,7 @@ repository-code: "https://github.com/mischa-thisness/physproof-live"
 url: "https://physproof.thisness.us/"
 license: MIT
 license-url: "https://github.com/mischa-thisness/physproof-live/blob/main/LICENSE"
-version: "0.19.63"
+version: "0.19.67"
 date-released: 2026-12-24
 identifiers:
   - type: url
@@ -87,7 +87,7 @@ abstract: >-
   sub-20 ms cold-boot Wasm initialization over binary PPL3/PPLG/PPLS/PPLE v1
   artifacts, a 240Hz WebGPU dependency DAG, an interactive Stage-3 RV64GC
   microkernel cockpit (#os), a SKY130A die and bare-metal SMT/LRAT/Noetheron
-  silicon workbench (#soc), a 13-panel experimental verification multi-lab
+  silicon workbench (#soc), a 14-panel experimental verification multi-lab
   suite (#lab), a symplectic and Q4.11 neural control phase-space oscilloscope
   (#control), an Ed25519-attested PPLE v1 synthesis engine and PhysProof-Bench
   arena (#engine), a compiler-verified Epistemic Chronicle (#journal), a

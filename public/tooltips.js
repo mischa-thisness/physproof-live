@@ -18,7 +18,7 @@ const LIVE_FOOTNOTE_IDS = new Set([
 
 const DATA_ATTRS = [
   ['preset', 'preset:'], ['flag', 'flag:'], ['forbid', 'forbid:'], ['liveOnly', 'liveOnly:'],
-  ['liveMode', 'liveMode:'], ['lfMode', 'lfMode:'], ['lfCat', 'lfCat:'], ['layout', 'layout:'],
+  ['liveMode', 'liveMode:'], ['lfCat', 'lfCat:'], ['layout', 'layout:'],
   ['lens', 'lens:'], ['sizeMetric', 'sizeMetric:'], ['kDom', 'kDom:'], ['attack', 'attack:'],
   ['socView', 'socView:'], ['socLens', 'socLens:'], ['cohort', 'cohort:'], ['jJump', 'jJump:'],
   ['telScope', 'telScope:'], ['wires', 'wires:'], ['expFilter', 'expFilter:'],
@@ -40,7 +40,7 @@ const CELL_SEL = [
 
 const CLS_ACT = [
   ['ev-fold', 'live.fold'], ['ev-subwarn', 'live.subwarn'], ['ev-mod', 'live.mod'],
-  ['build-inst-tab', 'colab.tab'], ['rig-inst-tab', 'colab.tab'],
+  ['build-inst-tab', 'colab.tab'],
   ['build-inst-summary', 'colab.summary'], ['build-target-chip', 'colab.target'],
   ['prof-chip', 'colab.prof'], ['k-verify-btn', 'verify.cpu'], ['rv-thm-link', 'thm.source'],
   ['ag-pop-meta', 'ag.meta_strip'], ['j-mig-pill', 'journal.mig'], ['eb-mig-arrow', 'journal.mig'],
@@ -50,7 +50,7 @@ const CLS_ACT = [
 ];
 
 const LIVE_CLS = [
-  'c-pp', 'c-sil', 'rv-pmp-id', 'rv-pmp-range', 'build-inst-tab', 'rig-inst-tab',
+  'c-pp', 'c-sil', 'rv-pmp-id', 'rv-pmp-range', 'build-inst-tab',
   'g-ref-chip', 'g-why-chip', 'md-culp-btn', 'ev-fold', 'ev-fold-mod', 'ev-fold-ts', 'radar-chip', 'j-mod-chip',
 ];
 

@@ -83,7 +83,8 @@ const [
     createClaudeLogoSvg,
     resolveActorLogoSpec,
   },
-  { createLiveRigStrip, isLiveRigActive },
+  { createLiveMachines, createLineNotes, createRoomPulse },
+  { createLineStories, createStoryList },
   { parseProgressTick, buildProgressBurstItem, renderProgressBurstRow },
   { groupBuildWaves, renderBuildWaveRow, createInlineMergedFoldChip, createLakeCount },
   { computeReconnectSinceSeq, abortForwardGapFill, shouldMarkTelemetryHydratedAll, reconcileLiveHello, runOlderHistoryHydration, parseLiveSearchQuery: _parseLiveSearchQuery, buildDispatchOnlyItems, describeDispatches, mergeServerDispatchesIntoItems, parseDispatchEvent },
@@ -92,7 +93,8 @@ const [
   import(`./glossary_match.js${LIVE_ASSET_SEARCH}`),
   import(`./docs_data.js${LIVE_ASSET_SEARCH}`),
   import(`./tel_icons.js${LIVE_ASSET_SEARCH}`),
-  import(`./live_rig_strip.js${LIVE_ASSET_SEARCH}`),
+  import(`./live_machines.js${LIVE_ASSET_SEARCH}`),
+  import(`./live_stories.js${LIVE_ASSET_SEARCH}`),
   import(`./live_progress.js${LIVE_ASSET_SEARCH}`),
   import(`./live_build_wave.js${LIVE_ASSET_SEARCH}`),
   import(`./live_gap_sync.js${LIVE_ASSET_SEARCH}`),
@@ -125,11 +127,13 @@ function hydrateGlossaryTipOnHover(btn, id) {
 
 function ensureLiveIntelCss() {
   if (typeof document === 'undefined' || document.getElementById('live-intel-css-link')) return;
-  const link = document.createElement('link');
-  link.id = 'live-intel-css-link';
-  link.rel = 'stylesheet';
-  link.href = liveAssetUrl('/live_intel.css');
-  document.head.appendChild(link);
+  for (const name of ['intel', 'panel']) {
+    const link = document.createElement('link');
+    link.id = `live-${name}-css-link`;
+    link.rel = 'stylesheet';
+    link.href = liveAssetUrl(`/live_${name}.css`);
+    document.head.appendChild(link);
+  }
 }
 
 // Geometric 14x14 monochrome stroke glyphs for TOOL live-feed chips (strict-CSP DOM-built SVG)
@@ -1180,45 +1184,6 @@ export function shortRigCpuModel(raw) {
     .replace(/\s+/g, ' ')
     .trim();
   return s;
-}
-
-export function formatRigHostSummary(host, defaultBadge = 'COLAB') {
-  const h = host || {};
-  const tier = h.runtime_tier || (defaultBadge === 'COLAB' ? 'Google Colab' : 'OS');
-  const rawAcc = String(h.accelerator || '').trim();
-  const hasRealAccel = Boolean(rawAcc && !/^none\b/i.test(rawAcc));
-  const cpuShort = shortRigCpuModel(h.cpu_model);
-  const l3m = /L3\s+([\d.]+)\s*(MiB|MB|KiB|KB)/i.exec(String(h.cpu_cache || ''));
-  const l3Short = l3m ? `${Math.round(parseFloat(l3m[1]))}${l3m[2][0].toUpperCase()} L3` : '';
-  const cpuParens = [
-    h.cpu_cores ? `${h.cpu_cores}c` : '',
-    l3Short,
-  ].filter(Boolean).join(' · ');
-  const cpuBit = cpuShort
-    ? (cpuParens ? `${cpuShort} (${cpuParens})` : cpuShort)
-    : cpuParens;
-  const ramBit = h.ram_total_gb ? `${Math.round(Number(h.ram_total_gb))}GB RAM` : '';
-  const diskBit = h.disk_total_gb
-    ? (h.disk_free_gb != null
-        ? `${Math.round(Number(h.disk_free_gb))}/${Math.round(Number(h.disk_total_gb))}G disk`
-        : `${Math.round(Number(h.disk_total_gb))}G disk`)
-    : '';
-  const machBit = h.machine_type && h.machine_type !== tier ? h.machine_type : '';
-  const distM = /^([A-Za-z]+\s+\d+\.\d+)/.exec(String(h.distro || ''));
-  const osBit = distM ? distM[1] : '';
-  const geo = h.gcp_zone || h.gcp_region || '';
-  const netTags = [h.edge_colo || '', h.asn || ''].filter(Boolean).join(' · ');
-  const locBit = geo ? (netTags ? `${geo} (${netTags})` : geo) : netTags;
-  return [
-    tier,
-    hasRealAccel ? rawAcc : '',
-    cpuBit,
-    ramBit,
-    diskBit,
-    machBit,
-    osBit,
-    locBit,
-  ].filter(Boolean).join(' · ');
 }
 
 function fmtCompactSpanS(sec) {
@@ -2481,83 +2446,6 @@ const TACTIC_FAMILY_SPECS = [
   { id: 'auto', label: 'aesop/grind', cls: 'lib-tac-auto', re: /\b(?:aesop|grind|tauto)\b/g, thinkRe: /\b(?:aesop|tauto)\b|`grind`/g },
   { id: 'term', label: 'rw/exact', cls: 'lib-tac-term', re: /\b(?:refine|induction|cases|exact|apply|rw)\b/g, thinkRe: /\b(?:refine|rw)\b|`(?:induction|cases|exact|apply)`/g },
 ];
-
-export function extractTacticFingerprints(events) {
-  const counts = new Map();
-  let total = 0;
-  for (const ev of events || []) {
-    if (!ev?.text) continue;
-    if (ev.kind !== 'thinking' && ev.kind !== 'lean') continue;
-    const txt = String(ev.text);
-    const isThink = ev.kind === 'thinking';
-    for (const sp of TACTIC_FAMILY_SPECS) {
-      const re = isThink ? (sp.thinkRe || sp.re) : sp.re;
-      re.lastIndex = 0;
-      let m;
-      while ((m = re.exec(txt)) !== null) {
-        counts.set(sp.id, (counts.get(sp.id) || 0) + 1);
-        total++;
-      }
-    }
-  }
-  const buckets = [];
-  if (total > 0) {
-    for (const sp of TACTIC_FAMILY_SPECS) {
-      const c = counts.get(sp.id) || 0;
-      if (c > 0) {
-        buckets.push({ id: sp.id, label: sp.label, cls: sp.cls, count: c, pct: Math.round((100 * c) / total) });
-      }
-    }
-    buckets.sort((a, b) => b.count - a.count);
-  }
-  return { total, buckets };
-}
-
-export function computeProofYield(build, recentEvs = []) {
-  const h = build?.host || {};
-  const sm = build?.summary || {};
-  const cuRate = Number(sm.cu_per_hr || h.cu_per_hr || 0);
-  const bMods = Array.isArray(build?.modules) ? build.modules.filter((m) => m && m.status !== 'failed') : [];
-
-  let count = bMods.length;
-  let spanSec = Number(sm.elapsed_s || 0);
-  const durs = [];
-  for (const m of bMods) {
-    if (Number(m.elapsed_ms) > 0) durs.push(Number(m.elapsed_ms) / 1000);
-  }
-  if (count > 1 && spanSec <= 0) {
-    const tsList = bMods.map((m) => Number(m.ts) || 0).filter((t) => t > 0).sort((a, b) => a - b);
-    if (tsList.length >= 2) spanSec = (tsList[tsList.length - 1] - tsList[0]) / 1000;
-  }
-  if (count === 0 && Array.isArray(recentEvs) && recentEvs.length) {
-    const builtEvs = [];
-    for (const ev of recentEvs) {
-      if (!ev?.text) continue;
-      const pr = parseProofReceipt(ev.text, SUB_BUILT);
-      if (pr?.kind === 'built_mod') {
-        builtEvs.push({ ts: Number(ev.ts) || 0, dur: pr.dur });
-        const dm = /^(\d+(?:\.\d+)?)\s*(ms|s|m)$/i.exec(pr.dur || '');
-        if (dm) {
-          const val = Number(dm[1]);
-          const u = dm[2].toLowerCase();
-          durs.push(u === 'ms' ? val / 1000 : u === 'm' ? val * 60 : val);
-        }
-      }
-    }
-    count = builtEvs.length;
-    if (count >= 2) {
-      const tsList = builtEvs.map((x) => x.ts).filter((t) => t > 0).sort((a, b) => a - b);
-      if (tsList.length >= 2) spanSec = Math.max(spanSec, (tsList[tsList.length - 1] - tsList[0]) / 1000);
-    }
-  }
-  if (count <= 0) return null;
-  const effSpan = Math.max(spanSec, durs.reduce((a, b) => a + b, 0));
-  const modsPerHr = effSpan > 0 ? (count * 3600) / Math.max(effSpan, 1) : undefined;
-  durs.sort((a, b) => a - b);
-  const medianSec = durs.length ? durs[Math.floor(durs.length / 2)] : 0;
-  const usdPerMod = cuRate > 0 && modsPerHr > 0 ? (cuRate * USD_PER_CU) / modsPerHr : 0;
-  return { count, modsPerHr, medianSec, usdPerMod, cuRate };
-}
 
 function fmtShortElapsed(ms) {
   const s = Math.max(1, Math.round(ms / 1000));
@@ -3958,174 +3846,6 @@ export function extractEventModules(ev) {
   return [...out];
 }
 
-export function collectActiveLiveProofs({
-  liveActiveByMod,
-  liveTracesByMod,
-  colabByMod,
-  builtWallByMod,
-  latestBuild,
-  mainSession,
-  sortBy = 'recent',
-  nowMs = Date.now(),
-} = {}) {
-  const byMod = new Map();
-  const freshCutoff = nowMs - 5 * 60 * 1000;
-  const upsert = (mod, patch = {}) => {
-    const clean = normalizeLeanModuleName(mod);
-    if (!clean) return;
-    let cur = byMod.get(clean);
-    if (!cur) {
-      const parts = clean.split('.');
-      cur = {
-        module: clean,
-        leaf: parts[parts.length - 1] || clean,
-        shortName: parts.slice(-2).join('.'),
-        ts: 0,
-        traces: 0,
-        wallMs: 0,
-        status: 'active',
-        isWorking: false,
-        runId: '',
-      };
-      byMod.set(clean, cur);
-    }
-    if ((patch.ts || 0) > cur.ts) cur.ts = patch.ts;
-    if ((patch.traces || 0) > cur.traces) cur.traces = patch.traces;
-    if ((patch.wallMs || 0) > 0 && !cur.wallMs) cur.wallMs = patch.wallMs;
-    if (patch.runId && !cur.runId) cur.runId = patch.runId;
-    if (patch.isWorking) {
-      if (cur.status !== 'built' && cur.status !== 'failed') {
-        cur.isWorking = true;
-        cur.status = 'working';
-      }
-    } else if (patch.status) {
-      if (cur.status === 'working') {
-        if (
-          (patch.status === 'built' || patch.status === 'failed') &&
-          ((patch.runId && cur.runId && patch.runId === cur.runId) || (patch.ts || 0) >= cur.ts - 2000)
-        ) {
-          cur.status = patch.status;
-          cur.isWorking = false;
-        }
-      } else if (patch.status === 'failed' || (cur.status === 'active' && patch.status !== 'active')) {
-        cur.status = patch.status;
-      } else if (cur.status === 'sorry' && patch.status === 'built' && (patch.ts || 0) >= cur.ts) {
-        cur.status = 'built';
-      }
-    }
-  };
-
-  if (liveActiveByMod) {
-    for (const [mod, info] of liveActiveByMod) {
-      const infoTs = info?.ts || 0;
-      const infoFresh = !(infoTs > 0) || infoTs > freshCutoff;
-      const infoSt = info?.status === 'working' && !infoFresh ? 'active' : info?.status || 'active';
-      upsert(mod, {
-        ts: infoTs,
-        traces: info?.traces || 0,
-        wallMs: info?.elapsed_ms || 0,
-        status: infoSt,
-        isWorking: infoSt === 'working',
-        runId: info?.run_id || '',
-      });
-    }
-  }
-  const recentRuns = Array.isArray(latestBuild?.recent_runs) ? latestBuild.recent_runs : [];
-  for (const r of recentRuns) {
-    const isFreshRunning = r?.status === 'running' && Number(r.updated_at || 0) > freshCutoff;
-    const rStatus = isFreshRunning ? 'working' : r?.status === 'failed' ? 'failed' : r?.status === 'completed' ? 'built' : 'active';
-    for (const tok of String(r?.target || '').split(/[\s+,]+/)) {
-      const norm = normalizeLeanModuleName(tok);
-      if (norm) {
-        upsert(norm, { ts: Number(r.updated_at || 0), isWorking: isFreshRunning, status: rStatus, runId: r.run_id || '' });
-      }
-    }
-  }
-  if (mainSession?.active && mainSession.active_module) {
-    const sTs = Number(mainSession.updated_at || mainSession.started_at || 0);
-    const sMod = normalizeLeanModuleName(mainSession.active_module);
-    if (sMod && (!sTs || sTs > freshCutoff) && !byMod.has(sMod)) {
-      upsert(sMod, { ts: sTs || nowMs, isWorking: true, status: 'working' });
-    }
-  }
-  if (colabByMod) {
-    for (const [mod, m] of colabByMod) {
-      upsert(mod, {
-        ts: Number(m?.ts || 0),
-        wallMs: Number(m?.elapsed_ms || 0),
-        status: m?.status === 'failed' ? 'failed' : 'built',
-        runId: latestBuild?.run_id || '',
-      });
-    }
-  }
-  if (builtWallByMod) {
-    for (const [mod, bw] of builtWallByMod) {
-      upsert(mod, { ts: Number(bw?.ts || 0), wallMs: Number(bw?.ms || 0), status: 'built' });
-    }
-  }
-  if (liveTracesByMod) {
-    for (const [mod, evs] of liveTracesByMod) {
-      if (!Array.isArray(evs) || !evs.length) continue;
-      let maxTs = 0;
-      let st = 'active';
-      for (let i = evs.length - 1; i >= 0; i--) {
-        const e = evs[i];
-        if ((e?.ts || 0) > maxTs) maxTs = e.ts;
-        if (st === 'active') {
-          const sub = classifyEventLight(e);
-          if (sub === SUB_ERROR) st = 'failed';
-          else if (sub === SUB_SORRY) st = 'sorry';
-          else if (sub === SUB_BUILT) st = 'built';
-        }
-      }
-      upsert(mod, { ts: maxTs, traces: evs.length, status: st });
-    }
-  }
-
-  for (const mod of [...byMod.keys()]) {
-    const prefix = `${mod}.`;
-    let hasChild = false;
-    for (const other of byMod.keys()) {
-      if (other !== mod && other.startsWith(prefix)) {
-        hasChild = true;
-        break;
-      }
-    }
-    if (hasChild && (byMod.get(mod)?.wallMs || 0) === 0 && (byMod.get(mod)?.traces || 0) <= 2) {
-      byMod.delete(mod);
-    }
-  }
-
-  const list = [...byMod.values()];
-  const rankErr = (x) => (x.status === 'failed' ? 3 : x.status === 'sorry' ? 2 : x.isWorking ? 1 : 0);
-  list.sort((a, b) => {
-    if (sortBy === 'slow') {
-      if (a.wallMs !== b.wallMs) return b.wallMs - a.wallMs;
-      if (a.ts !== b.ts) return b.ts - a.ts;
-      return a.module.localeCompare(b.module);
-    }
-    if (sortBy === 'err') {
-      const ra = rankErr(a), rb = rankErr(b);
-      if (ra !== rb) return rb - ra;
-      if (a.ts !== b.ts) return b.ts - a.ts;
-      return a.module.localeCompare(b.module);
-    }
-    if (sortBy === 'active') {
-      const wa = a.isWorking ? 1 : 0, wb = b.isWorking ? 1 : 0;
-      if (wa !== wb) return wb - wa;
-      if (a.traces !== b.traces) return b.traces - a.traces;
-      if (a.ts !== b.ts) return b.ts - a.ts;
-      return a.module.localeCompare(b.module);
-    }
-    const wa = a.isWorking ? 1 : 0, wb = b.isWorking ? 1 : 0;
-    if (wa !== wb) return wb - wa;
-    if (a.ts !== b.ts) return b.ts - a.ts;
-    if (a.traces !== b.traces) return b.traces - a.traces;
-    return a.module.localeCompare(b.module);
-  });
-  return list;
-}
-
 function fmtDurationS(sec) {
   if (!Number.isFinite(sec) || sec <= 0) return '—';
   if (sec < 60) return `${sec.toFixed(1)}s`;
@@ -4172,11 +3892,9 @@ export function createLiveUi(ctx) {
   const liveSearchEl = el('live-search');
   const liveSearchBarEl = el('live-search-bar');
   const liveSearchToggleEl = el('live-search-toggle');
-  const liveWaveToggleEl = el('live-wave-toggle');
   const liveJumpStartBtn = el('live-jump-start');
   const liveJumpEndBtn = el('live-jump-end');
-  const liveViewModeEl = el('live-view-mode');
-  const liveCatChipsEl = el('live-cat-chips');
+  const liveFiltersEl = el('live-filters');
   const liveTzPillEl = el('live-tz-pill');
   const liveFtrSummaryEl = el('live-ftr-summary');
   const liveHistoryMainEl = el('live-history-main');
@@ -4202,7 +3920,6 @@ export function createLiveUi(ctx) {
   const liveColTelemetryEl = el('live-col-telemetry');
   const liveFeedTelemetryEl = el('live-feed-telemetry');
   const liveNdjsonTopEl = el('live-ndjson-top');
-  const liveIntelBarEl = el('live-intel-bar');
   const liveStatusEl = el('live-status-text');
   const liveViewersTopEl = el('live-viewers-top');
   const liveStatusMainEl = el('live-status-main');
@@ -4245,7 +3962,7 @@ export function createLiveUi(ctx) {
     const cnt = document.createElement('span');
     cnt.className = 'live-viewers-cnt';
     cnt.textContent = fmtNum(n);
-    node.replaceChildren(createToolGlyphSvg('eye', 'live-eye-ico'), cnt);
+    node.replaceChildren(createToolGlyphSvg('eye', 'live-eye-ico'), cnt, ' watching');
     const tip = `${fmtNum(n)} live viewer${n === 1 ? '' : 's'} connected${roomLabel ? ` to ${roomLabel}` : ''}`;
     node.dataset.tipKey = 'live.viewers';
     node.dataset.tipLive = tip;
@@ -4259,25 +3976,6 @@ export function createLiveUi(ctx) {
   const liveRateLabEl = el('live-rate-lab');
   const liveRateTelemetryEl = el('live-rate-telemetry');
   const liveHistoryTelemetryEl = el('live-history-telemetry');
-  const liveRigStripEl = el('live-rig-strip');
-  const rigBadgeEl = el('rig-badge');
-  const rigHostEl = el('rig-host');
-  const rigCuEl = el('rig-cu');
-  const rigMetricsEl = el('rig-metrics');
-  const liveRigSparkEl = el('live-rig-spark');
-  const rigSparkAxisEl = el('rig-spark-axis');
-  const rigSpecsToggleEl = el('rig-specs-toggle');
-  const rigSpecsPanelEl = el('rig-specs-panel');
-  const rigInstTabsEl = el('rig-inst-tabs');
-  const leanOsRigStripEl = el('lean-os-rig-strip');
-  const loRigBadgeEl = el('lo-rig-badge');
-  const loRigHostEl = el('lo-rig-host');
-  const loRigCuEl = el('lo-rig-cu');
-  const loRigMetricsEl = el('lo-rig-metrics');
-  const loRigSparkEl = el('lo-rig-spark');
-  const loRigSparkAxisEl = el('lo-rig-spark-axis');
-  const loRigSpecsToggleEl = el('lo-rig-specs-toggle');
-  const loRigSpecsPanelEl = el('lo-rig-specs-panel');
 
 
   // Lazy O(1) module catalog index (PPL3 rows + tags.json + siliconTheoryMap) for live DAG blast, PP-XXXX, bridge & physics marginalia
@@ -4435,11 +4133,7 @@ export function createLiveUi(ctx) {
 
   const activeRooms = new Set(['main']); // Multi-select room toggles: 'main', 'lean-os', 'soc' (#38)
   let liveMode = 'main'; // derived: 'parallel' if >=2 rooms else single room name
-  let liveViewMode = 'signal'; // 'signal' | 'clean' | 'diag' | 'raw'
-  let liveBuildWavesEnabled = (() => {
-    try { return localStorage.getItem('pp_live_build_waves') !== '0'; } catch { return true; }
-  })();
-  const liveCatFilters = new Set(); // 'dispatch' | 'agent' | 'build' | 'issues'
+  let liveFilter = 'ALL'; // one of STORY_FILTERS in live_stories.js, or RAW for every stored line
   const expandedBodyKeys = new Set();
   let currentRenderedBuild = null;
   let selectedBuildRunId = '';
@@ -4452,16 +4146,6 @@ export function createLiveUi(ctx) {
   const bgBuildFetching = new Set();
   const recentMainSeqSet = new Set();
   const recentSocSeqSet = new Set();
-
-  function liveCatMask() {
-    if (!liveCatFilters.size) return 0;
-    let mask = 0;
-    if (liveCatFilters.has('dispatch')) mask |= (1 << SUB_DISPATCH);
-    if (liveCatFilters.has('agent')) mask |= (1 << SUB_THINK) | (1 << SUB_TOOL) | (1 << SUB_STATUS);
-    if (liveCatFilters.has('build')) mask |= (1 << SUB_BUILT) | (1 << SUB_AXIOM) | (1 << SUB_LEAN);
-    if (liveCatFilters.has('issues')) mask |= (1 << SUB_ERROR) | (1 << SUB_SORRY) | (1 << SUB_WARN) | (1 << SUB_NOTE) | (1 << SUB_HINT);
-    return mask;
-  }
 
   function detectSemanticIntel(ev, effSub) {
     // Kernel-verified proofs (SUB_BUILT/SUB_AXIOM) and diagnostics (SUB_ERROR/SUB_SORRY)
@@ -5730,29 +5414,11 @@ export function createLiveUi(ctx) {
     axisEl.replaceChildren(frag);
   }
 
-  const { renderCompactRigStrip, renderFleetRibbon } = createLiveRigStrip({
-    createTelIcon,
-    createColabLogoSvg,
-    resolveMachineBrand,
-    createMachineBrandLogoSvg,
-    classifyMachineSpec,
-    createGeoFlagPair,
-    formatRigHostSummary,
-    shortRigCpuModel,
-    computeSparkTimeAxis,
-    findSampleAtFrac,
-    computeProofYield,
-    drawSparkline,
-    renderSparkTimeAxis,
-    effectiveRunStatus,
-    fmtLiveClockOnly,
-    fmtCompactSpanS,
-    fmtNum,
-    recentMainTraceEvents,
-    onOpenTelemetry: () => ctx.switchView?.('telemetry'),
-  });
-
   function createLiveRoomChannel(room, opts) {
+    // Visitors have rows of their own kind. Every other room shows its list of entries, and its lines as they were sent
+    // only under RAW.
+    const rawLines = !opts.isTelemetryHub;
+    const lineStories = rawLines ? createLineStories(room) : null;
     const ch = {
       room,
       ws: null,
@@ -5830,7 +5496,7 @@ export function createLiveUi(ctx) {
     let ekgSamples = [];
     let ekgHoverIdx = -1;
     let ekgLayout = { x0: 0, step: 2, n: 0 };
-    if (opts.feedEl.parentElement) {
+    if (opts.isTelemetryHub && opts.feedEl.parentElement) {
       ekgBarEl = document.createElement('div');
       ekgBarEl.className = 'live-ekg-bar';
       ekgBarEl.hidden = true;
@@ -5914,7 +5580,7 @@ export function createLiveUi(ctx) {
       if (!topFabEl || !topFabCntEl) return;
       const sTop = opts.feedEl.scrollTop || 0;
       const unseen = ch.unseenLive || 0;
-      const show = !ch.jumpingTop && (sTop > 120 || unseen > 0);
+      const show = !storiesShown() && !ch.jumpingTop && (sTop > 120 || unseen > 0);
       topFabEl.classList.toggle('is-shown', show);
       topFabEl.classList.toggle('is-unread', unseen > 0);
       topFabEl.tabIndex = show ? 0 : -1;
@@ -6053,6 +5719,53 @@ export function createLiveUi(ctx) {
       }
     }
 
+    const storiesShown = () => rawLines && liveFilter !== 'RAW';
+    let storyRoot = null;
+    let stories = null;
+    if (rawLines) {
+      storyRoot = document.createElement('div');
+      storyRoot.className = 'live-stories';
+      opts.feedEl.before(storyRoot);
+      opts.feedEl.hidden = true;
+      stories = createStoryList(storyRoot, {
+        room,
+        assetUrl: liveAssetUrl,
+        lines: lineStories,
+        isVisible: () => isRoomVisible(),
+        statusOf: effectiveRunStatus,
+        notesOf: (id) => lineNotes.get(id),
+        getSnapshot: (id) => buildSnapshotsByRunId.get(id),
+        loadRun: loadBuildRun,
+        lookupModule: describeModule,
+        makeWhoNode: (model) => makeActorModelNode(model),
+        openModule: (mod) => ctx.openLeanViewer?.(mod),
+        onCount(shown, all) {
+          ch.storyCount = shown < all ? `${fmtNum(shown)} of ${fmtNum(all)} entries` : `${fig(all)} entries`;
+          updateHistoryFooter();
+        },
+        onSearchRaw: () => setLiveFilter('RAW'),
+        loadLines: () => {
+          if (!ch.hydratedAll && !ch.hydrating && ch.wantConnected) hydrateFullHistory(2);
+        },
+      });
+    }
+
+    /** Switch between the entries and the stored lines, and show the chosen kind of entry. */
+    function applyFilter() {
+      const on = storiesShown();
+      storyRoot.hidden = !on;
+      opts.feedEl.hidden = on;
+      if (on) {
+        syncTopFab();
+        ch.unseenLive = 0;
+        stories.show(liveFilter, ch.query);
+        if (isRoomVisible()) {
+          stories.start();
+          ensureDispatchesLoaded();
+        }
+      } else rebuildIndexAndOffsets('search', 0);
+    }
+
     const heightBySeq = new Map();
     let lastFeedW = 0;
     const FOLD_ROW_H = 24;
@@ -6070,19 +5783,19 @@ export function createLiveUi(ctx) {
       const ev = item.ev;
       const cached = ev?.seq > 0 ? heightBySeq.get(ev.seq) : null;
       if (cached) return cached;
-      if (liveViewMode !== 'raw' && (item.sub === SUB_DISPATCH || item.sub === SUB_STATUS) && typeof ev?.text === 'string' && ev.text.startsWith('[DISPATCH')) {
+      if (!rawLines && (item.sub === SUB_DISPATCH || item.sub === SUB_STATUS) && typeof ev?.text === 'string' && ev.text.startsWith('[DISPATCH')) {
         return 88;
       }
-      if (liveViewMode !== 'raw' && (room === 'lean-os' || room === 'soc' || room === 'telemetry') && (item.sub === SUB_BUILT || item.sub === SUB_LEAN || item.sub === SUB_STATUS || item.sub === SUB_TOOL || item.sub === SUB_WARN)) {
+      if (!rawLines && (room === 'lean-os' || room === 'soc' || room === 'telemetry') && (item.sub === SUB_BUILT || item.sub === SUB_LEAN || item.sub === SUB_STATUS || item.sub === SUB_TOOL || item.sub === SUB_WARN)) {
         return 56;
       }
       const text = ev?.text || '';
-      const isLongErr = liveViewMode !== 'raw' && (item.sub === SUB_ERROR || item.sub === SUB_SORRY) && (text.length > 140 || (text.match(/\n/g) || []).length >= 2);
-      if (liveViewMode !== 'raw' && !isLongErr && (item.sub === SUB_TOOL || item.sub === SUB_BUILT || item.sub === SUB_AXIOM || item.sub === SUB_ERROR || item.sub === SUB_SORRY || (item.sub === SUB_STATUS && text.length <= 150) || ((item.sub === SUB_LEAN || isNoiseSub(item.sub)) && text.length <= 220 && !text.includes('\n')))) {
+      const isLongErr = !rawLines && (item.sub === SUB_ERROR || item.sub === SUB_SORRY) && (text.length > 140 || (text.match(/\n/g) || []).length >= 2);
+      if (!rawLines && !isLongErr && (item.sub === SUB_TOOL || item.sub === SUB_BUILT || item.sub === SUB_AXIOM || item.sub === SUB_ERROR || item.sub === SUB_SORRY || (item.sub === SUB_STATUS && text.length <= 150) || ((item.sub === SUB_LEAN || isNoiseSub(item.sub)) && text.length <= 220 && !text.includes('\n')))) {
         return 27;
       }
       const bodyKey = `${room}:${ev?.seq || 0}:${ev?.ts || 0}`;
-      const isLong = liveViewMode !== 'raw' && (isLongErr || text.length > 180 || (text.match(/\n/g) || []).length >= 3);
+      const isLong = !rawLines && (isLongErr || text.length > 180 || (text.match(/\n/g) || []).length >= 3);
       if (isLong && !expandedBodyKeys.has(bodyKey)) return 81;
       const w = Math.max(240, (opts.feedEl.clientWidth || 380) - 34);
       const cpl = Math.max(28, Math.floor(w / 7.2));
@@ -6097,7 +5810,7 @@ export function createLiveUi(ctx) {
         }
       }
       lines += Math.max(1, Math.ceil(lineLen / cpl));
-      if (liveViewMode !== 'raw' && !expandedBodyKeys.has(bodyKey) && lines > 3) return 81;
+      if (!rawLines && !expandedBodyKeys.has(bodyKey) && lines > 3) return 81;
       return Math.min(2400, 34 + lines * 18);
     }
 
@@ -6105,35 +5818,26 @@ export function createLiveUi(ctx) {
       const loaded = ch.store ? ch.store.count() : ch.fallbackEvents.length;
       const matched = ch.matchedIndices.length;
       const total = ch.totalServerEvents ? Math.max(loaded, ch.totalServerEvents) : ch.hydratedAll ? loaded : undefined;
-      const isAll = loaded === total;
       const ofTotal = `${fmtNum(loaded)}/${total === undefined ? '—' : fmtNum(total)}`;
-      const minS = ch.earliestSeq || (ch.store ? ch.store.minSeq() : 0);
-      const maxS = ch.seq || (ch.store ? ch.store.maxSeq() : 0);
-      const rangeTxt = minS && maxS ? `#${maxS}→#${minS}` : maxS ? `#${maxS}` : '';
-      let summaryTxt;
-      if (ch.dispatchViewActive) {
-        summaryTxt = dispatchTexts().summary;
-      } else if (ch.query || liveCatFilters.size || liveViewMode === 'clean' || liveViewMode === 'diag') {
-        summaryTxt = `${fmtNum(matched)}/${fmtNum(loaded)} · ${liveViewMode.toUpperCase()}${rangeTxt ? ` · ${rangeTxt}` : ''}`;
-      } else if (ch.hydrating && !isAll) {
-        summaryTxt = `SYNC ${ofTotal}${rangeTxt ? ` · ${rangeTxt}` : ''}…`;
-      } else if (!ch.hydratedAll && !isAll) {
-        summaryTxt = `${ofTotal}${rangeTxt ? ` · ${rangeTxt}` : ''}`;
-      } else if (liveViewMode === 'signal' && ch.foldedCount > 0) {
-        summaryTxt = `${fmtNum(loaded)} · ${fmtNum(ch.signalCount)} sig · ${fmtNum(ch.foldedCount)} fold`;
-      } else {
-        summaryTxt = `${fmtNum(loaded)}${rangeTxt ? ` · ${rangeTxt}` : ''}`;
-      }
+      const filtered = Boolean(ch.query);
+      const summaryTxt = storiesShown() && ch.storyCount
+        ? ch.storyCount
+        : ch.dispatchViewActive
+        ? dispatchTexts().summary
+        : filtered
+          ? `${fmtNum(matched)} of ${fmtNum(loaded)} events`
+          : `${fig(total)} events`;
+      const tipLive = storiesShown() ? `${fig(total)} stored lines in this room` : `${room} · ${ofTotal} loaded`;
       ch.footerSummary = summaryTxt;
       if (opts.historyEl) {
         opts.historyEl.textContent = summaryTxt;
         opts.historyEl.dataset.tipKey = 'live.history_ftr';
-        opts.historyEl.dataset.tipLive = `${room} · ${ofTotal} loaded`;
+        opts.historyEl.dataset.tipLive = tipLive;
       }
       if (liveFtrSummaryEl && activeRooms.size === 1 && activeRooms.has(room)) {
         liveFtrSummaryEl.textContent = summaryTxt;
         liveFtrSummaryEl.dataset.tipKey = 'live.history_ftr';
-        liveFtrSummaryEl.dataset.tipLive = `${room} · ${ofTotal} loaded`;
+        liveFtrSummaryEl.dataset.tipLive = tipLive;
       }
     }
 
@@ -6156,6 +5860,7 @@ export function createLiveUi(ctx) {
 
     function setDispatchState(st) {
       ch.dispatchState = st;
+      stories?.newsState(st);
       updateHistoryFooter();
       if (livePaneEl.hidden || !ch.dispatchViewActive) return;
       if (ch.displayItems.length) renderEkgTape();
@@ -6163,7 +5868,7 @@ export function createLiveUi(ctx) {
     }
 
     function wantsServerDispatches(parsed) {
-      return !opts.isTelemetryHub && (liveCatFilters.has('dispatch') || (parsed.includeMask & (1 << SUB_DISPATCH)) !== 0);
+      return !opts.isTelemetryHub && (parsed.includeMask & (1 << SUB_DISPATCH)) !== 0;
     }
 
     function ensureDispatchesLoaded() {
@@ -6185,10 +5890,11 @@ export function createLiveUi(ctx) {
                 const s = Number(ev?.seq) || 0;
                 if (s > 0 && !ch.dispatchMap.has(s)) {
                   ch.dispatchMap.set(s, ev);
+                  lineStories?.note(ev);
                   added++;
                 }
               }
-              if (added > 0 && wantsServerDispatches(parseLiveSearchQuery(ch.query))) {
+              if (added > 0 && (storiesShown() || wantsServerDispatches(parseLiveSearchQuery(ch.query)))) {
                 rebuildIndexAndOffsets('dispatch', 0);
               } else {
                 updateHistoryFooter();
@@ -6202,31 +5908,24 @@ export function createLiveUi(ctx) {
     }
 
     function rebuildIndexAndOffsets(reason = 'sync', prevMaxSeq = 0) {
+      if (storiesShown()) {
+        stories.update();
+        updateHistoryFooter();
+        return;
+      }
       const prevTop = opts.feedEl.scrollTop;
       const wasPinned = ch.pinnedTop;
       const parsed = parseLiveSearchQuery(ch.query);
-      const catMask = liveCatMask();
-      const hasFilterOverride = Boolean(parsed.freeQuery) || parsed.hasExplicitFilter || catMask !== 0;
-
-      let incMask = parsed.includeMask;
-      let excMask = parsed.excludeMask;
-      if (catMask) {
-        incMask = incMask ? incMask & catMask : catMask;
-      }
-      if (!hasFilterOverride) {
-        if (liveViewMode === 'clean') {
-          excMask |= NOISE_SUB_MASK;
-        } else if (liveViewMode === 'diag') {
-          incMask = incMask ? incMask & DIAG_SUB_MASK : DIAG_SUB_MASK;
-        }
-      }
+      const hasFilterOverride = Boolean(parsed.freeQuery) || parsed.hasExplicitFilter;
+      const incMask = parsed.includeMask;
+      const excMask = parsed.excludeMask;
 
       const wantSrvDp = wantsServerDispatches(parsed);
       const dpOnly = !opts.isTelemetryHub && incMask === (1 << SUB_DISPATCH) && (excMask & (1 << SUB_DISPATCH)) === 0;
       ch.dispatchViewActive = dpOnly;
       if (wantSrvDp && isRoomVisible()) ensureDispatchesLoaded();
 
-      const useFolding = liveViewMode === 'signal' && !hasFilterOverride;
+      const useFolding = !rawLines && !hasFilterOverride;
       let subtypesArr = null;
       let items = [];
       let signalCount = 0;
@@ -6353,28 +6052,12 @@ export function createLiveUi(ctx) {
       }
       }
 
-      const useBurstGrouping = (liveViewMode === 'signal' || liveViewMode === 'clean') && !parsed.freeQuery && !parsed.hasExplicitFilter;
-      const groupedItems = useBurstGrouping
-        ? groupDiagnosticBursts(items, ch.expandedFolds)
-        : items;
-      const breakthroughs = liveViewMode !== 'raw' ? detectBreakthroughArcs(groupedItems) : new Map();
-      // Builds are collected from the ungrouped rows, then the rows left around them are grouped again.
-      const wavedItems = (useBurstGrouping && liveBuildWavesEnabled)
-        ? groupDiagnosticBursts(groupBuildWaves(items, ch.expandedFolds, {
-          breakthroughs,
-          parseProofReceipt,
-          parseLeanJobLine,
-          parseProgressTick,
-          lookupModuleImpact,
-          getRunInfo,
-        }), ch.expandedFolds)
-        : groupedItems;
+      const shownItems = !rawLines && !hasFilterOverride ? groupDiagnosticBursts(items, ch.expandedFolds) : items;
 
-      // Insert calendar day demarcations anytime the date changes across all view modes (SIGNAL, CLEAN & RAW)
-      const finalItems = wavedItems.length ? insertDayDividers(wavedItems, Date.now()) : wavedItems;
+      // Insert calendar day demarcations anytime the date changes
+      const finalItems = shownItems.length ? insertDayDividers(shownItems, Date.now()) : shownItems;
 
       ch.displayItems = finalItems;
-      ch.breakthroughMap = breakthroughs;
       ch.signalCount = signalCount;
       ch.foldedCount = foldedCount;
       ch.renderVer++;
@@ -6442,7 +6125,7 @@ export function createLiveUi(ctx) {
     let fillTimer = 0;
     function fillShortFeed() {
       const isShort = () => ch.totalHeight < (opts.feedEl.clientHeight || 500) + 200;
-      if (fillTimer || ch.hydratedAll || ch.query || liveCatMask() || !ch.earliestSeq || !isShort()) return;
+      if (fillTimer || ch.hydratedAll || ch.query || !ch.earliestSeq || !isShort()) return;
       fillTimer = setTimeout(() => {
         fillTimer = 0;
         if (ch.wantConnected && !ch.hydrating && !livePaneEl.hidden && isShort()) hydrateFullHistory(2);
@@ -6451,7 +6134,7 @@ export function createLiveUi(ctx) {
 
     function renderVisibleWindow(force = false) {
       ch.renderScheduled = false;
-      if (livePaneEl.hidden) return;
+      if (livePaneEl.hidden || storiesShown()) return;
       fillShortFeed();
       const curFeedW = Math.round(opts.feedEl.clientWidth || 0);
       if (curFeedW > 0 && lastFeedW > 0 && Math.abs(curFeedW - lastFeedW) >= 4) {
@@ -6493,7 +6176,7 @@ export function createLiveUi(ctx) {
 
       const frag = document.createDocumentFragment();
       const renderedPairs = [];
-      const isRaw = liveViewMode === 'raw';
+      const isRaw = rawLines;
       const slideSeq = ch.pendingSlideSeq;
       ch.pendingSlideSeq = 0;
       // Resolve nearest contextual module around visible window so generic TOOL/THINK turns link directly to active module
@@ -6533,7 +6216,6 @@ export function createLiveUi(ctx) {
             onToggleFold: toggleFoldKey,
             rawMode: isRaw,
             useClockOnly: useClock,
-            breakthrough: ch.breakthroughMap?.get(Number(item.ev?.seq) || 0) || null,
             ctxMod: nearestCtxMod,
             onBodyToggle: (seq) => {
               if (seq > 0) heightBySeq.delete(seq);
@@ -6686,6 +6368,8 @@ export function createLiveUi(ctx) {
       if (seq > ch.seq) ch.seq = seq;
       if (seq > 0 && (ch.earliestSeq === 0 || seq < ch.earliestSeq)) ch.earliestSeq = seq;
       trackDispatchEv(ev, seq);
+      lineNotes.note(ev);
+      lineStories?.note(ev);
       const searchStr = encodeSearchText(ev, seq);
       if (ch.store) {
         return ch.store.push(seq, ev.ts || 0, LIVE_KIND_NUM[ev.kind] ?? 0, 0, searchStr, ev);
@@ -6707,6 +6391,8 @@ export function createLiveUi(ctx) {
           if (seq > ch.seq) ch.seq = seq;
           if (seq > 0 && (ch.earliestSeq === 0 || seq < ch.earliestSeq)) ch.earliestSeq = seq;
           trackDispatchEv(ev, seq);
+          lineNotes.note(ev);
+          lineStories?.note(ev);
           batch.push({
             seq,
             ts: ev.ts || 0,
@@ -6833,7 +6519,6 @@ export function createLiveUi(ctx) {
         }
       }
       if (added > 0) {
-        updateLiveIntelDigest();
         const keyFn = (e) => (Number(e?.seq) > 0 ? Number(e.seq) : 'init');
         if (addedLive.length) {
           const signalLive = addedLive.filter((e) => !isNoiseSub(classifyEventLight(e)));
@@ -6849,8 +6534,8 @@ export function createLiveUi(ctx) {
               }
             }
           }
-          if (!ch.pinnedTop && !ch.query) {
-            ch.unseenLive += signalLive.length || (liveViewMode === 'raw' ? addedLive.length : 0);
+          if (!ch.pinnedTop && !ch.query && !storiesShown()) {
+            ch.unseenLive += rawLines ? addedLive.length : signalLive.length;
             syncTopFab();
             syncLiveJumpChrome();
           }
@@ -6871,7 +6556,7 @@ export function createLiveUi(ctx) {
       const now = performance.now();
       if (now - ch.rateTs >= 1000) {
         if (ch.eventsInSec) ch.lastRate = ch.eventsInSec;
-        opts.rateEl.textContent = `${ch.lastRate ?? '—'} ev/s · #${ch.seq || '—'}`;
+        opts.rateEl.textContent = ch.lastRate ? `${ch.lastRate} ev/s` : '';
         ch.eventsInSec = 0;
         ch.rateTs = now;
         syncCombinedRate();
@@ -6928,6 +6613,10 @@ export function createLiveUi(ctx) {
     const isRoomVisible = () => !livePaneEl.hidden && activeRooms.has(room);
     function setSearchQuery(q) {
       ch.query = q || '';
+      if (storiesShown()) {
+        stories.show(liveFilter, ch.query);
+        return;
+      }
       rebuildIndexAndOffsets('search', 0);
       const parsed = parseLiveSearchQuery(ch.query);
       if (!parsed.freeQuery || ch.dispatchViewActive) {
@@ -6957,6 +6646,10 @@ export function createLiveUi(ctx) {
     }
 
     async function jumpToStart() {
+      if (storiesShown()) {
+        stories.toEnd();
+        return;
+      }
       ch.pinnedTop = false;
       ch.jumpingTop = false;
       if (topJumpTimer) {
@@ -6975,6 +6668,10 @@ export function createLiveUi(ctx) {
     }
 
     function jumpToEnd({ smooth = false } = {}) {
+      if (storiesShown()) {
+        stories.toTop();
+        return;
+      }
       ch.pinnedTop = true;
       ch.unseenLive = 0;
       const sTop = opts.feedEl.scrollTop || 0;
@@ -7173,6 +6870,8 @@ export function createLiveUi(ctx) {
       disconnect,
       updateColumnHeader,
       setSearchQuery,
+      applyFilter,
+      addRuns: (build) => stories.addRuns(build),
       refilter: () => {
         ch.indexDirty = false;
         rebuildIndexAndOffsets('search', 0);
@@ -7182,7 +6881,10 @@ export function createLiveUi(ctx) {
       flushOnVisible,
       refreshView: () => {
         if (ch.dirtyHeader && ch.session && isPageVisible()) updateColumnHeader(ch.session);
-        if (wantsServerDispatches(parseLiveSearchQuery(ch.query)) && isRoomVisible()) ensureDispatchesLoaded();
+        if (storiesShown()) {
+          stories.start();
+          ensureDispatchesLoaded();
+        } else if (wantsServerDispatches(parseLiveSearchQuery(ch.query)) && isRoomVisible()) ensureDispatchesLoaded();
         if (ch.pendingEvents.length && isPageVisible() && !ch.frameScheduled) {
           if (ch.flushTimer) {
             clearTimeout(ch.flushTimer);
@@ -7202,29 +6904,32 @@ export function createLiveUi(ctx) {
     };
   }
 
-  const mainRigEls = {
-    strip: liveRigStripEl,
-    badge: rigBadgeEl,
-    host: rigHostEl,
-    cu: rigCuEl,
-    metrics: rigMetricsEl,
-    spark: liveRigSparkEl,
-    axis: rigSparkAxisEl,
-    specsBtn: rigSpecsToggleEl,
-    specsPanel: rigSpecsPanelEl,
-  };
-
-  const leanOsRigEls = {
-    strip: leanOsRigStripEl,
-    badge: loRigBadgeEl,
-    host: loRigHostEl,
-    cu: loRigCuEl,
-    metrics: loRigMetricsEl,
-    spark: loRigSparkEl,
-    axis: loRigSparkAxisEl,
-    specsBtn: loRigSpecsToggleEl,
-    specsPanel: loRigSpecsPanelEl,
-  };
+  const GAP_FLAGS = 2 | 1024; // FLAG_SORRY and FLAG_PERM_GAP of app.js
+  const lineNotes = createLineNotes();
+  /** The catalogue's sentence about a file, and whether it has a known gap. */
+  function describeModule(mod) {
+    ensureModuleCatalogIndex();
+    const row = rowByPath.get(mod);
+    return { desc: resolveModuleImpact(mod, rowByPath, ctx.siliconTheoryMap, tagsByMod)?.physicsNote || '', gap: Boolean(row && row.flags & GAP_FLAGS) };
+  }
+  const createMachines = (rootEl, getSnapshot, onNeedRun) => createLiveMachines(rootEl, {
+    effectiveRunStatus,
+    getSnapshot,
+    onNeedRun,
+    notes: lineNotes,
+    usdPerCu: USD_PER_CU,
+    lookupModule: describeModule,
+    makeWhoNode: (model) => makeActorModelNode(model),
+    openModule: (mod) => ctx.openLeanViewer?.(mod),
+    createBrandLogo: (host) => createMachineBrandLogoSvg(resolveMachineBrand(host) || 'colab', 'lm-logo'),
+  });
+  const mainMachines = createMachines(el('live-machines'), (id) => buildSnapshotsByRunId.get(id), (id) => {
+    if (!buildSnapshotsByRunId.has(id)) loadBuildRun(id);
+  });
+  const osMachines = createMachines(el('live-machines-os'), (id) => {
+    const b = ctx.getLatestLeanOsBuild();
+    return b?.run_id === id ? b : null;
+  }, () => {});
 
   const mainLiveRoom = createLiveRoomChannel('main', {
     feedEl: liveFeedEl,
@@ -7412,125 +7117,13 @@ export function createLiveUi(ctx) {
     return !(last > 0 && Date.now() - last > 5 * 60 * 1000);
   }
 
-  function isAnyLiveHot() {
-    const buildHot =
-      effectiveRunStatus(ctx.getLatestBuild?.()) === 'running' ||
-      effectiveRunStatus(ctx.getLatestLeanOsBuild?.()) === 'running';
-    return (
-      isSessionLive(mainLiveRoom.ch.session) ||
-      isSessionLive(leanOsLiveRoom.ch.session) ||
-      isSessionLive(socLiveRoom.ch.session) ||
-      isSessionLive(labLiveRoom.ch.session) ||
-      buildHot
-    );
-  }
-
-  function updateLiveIntelDigest() {
-    if (!liveIntelBarEl) return;
-    const sampleEvs = recentMainTraceEvents.slice(-80);
-    sampleEvs.sort((a, b) => (Number(a?.ts) || 0) - (Number(b?.ts) || 0));
-    let lastMod = '';
-    let builtCnt = 0;
-    let errCnt = 0;
-    for (let i = sampleEvs.length - 1; i >= 0; i--) {
-      const ev = sampleEvs[i];
-      if (!lastMod) {
-        const mods = extractEventModules(ev);
-        if (mods.length) lastMod = mods[0];
-      }
-      const sub = classifyEventLight(ev);
-      if (sub === SUB_BUILT) builtCnt++;
-      if (sub === SUB_ERROR || sub === SUB_SORRY) errCnt++;
-    }
-    const latestBuild = ctx.getLatestBuild?.();
-    if (!builtCnt && latestBuild && effectiveRunStatus(latestBuild) === 'running') {
-      const bm = Array.isArray(latestBuild.modules) ? latestBuild.modules.filter((m) => m && m.status !== 'failed').length : 0;
-      if (bm > 0) builtCnt = bm;
-    }
-    if (!lastMod) {
-      const top = collectActiveLiveProofs({
-        liveActiveByMod,
-        liveTracesByMod,
-        colabByMod,
-        builtWallByMod,
-        latestBuild,
-        mainSession: mainLiveRoom.ch.session,
-      })[0];
-      if (top) lastMod = top.module;
-    }
-    const fp = extractTacticFingerprints(sampleEvs);
-    if (!lastMod && !builtCnt && !errCnt && fp.total < 2) {
-      liveIntelBarEl.hidden = true;
-      return;
-    }
-    const statBits = [];
-    if (builtCnt > 0) statBits.push(`✓ ${fmtNum(builtCnt)} built`);
-    if (errCnt > 0) statBits.push(`✕ ${fmtNum(errCnt)} err/sorry`);
-    const frag = document.createDocumentFragment();
-    const lbl = document.createElement('span');
-    lbl.className = 'lib-k';
-    lbl.textContent = 'FOCUS';
-    frag.appendChild(lbl);
-    if (lastMod) {
-      const mb = document.createElement('button');
-      mb.type = 'button';
-      mb.className = 'lib-mod';
-      mb.dataset.leanMod = lastMod;
-      const mTxt = document.createElement('span');
-      mTxt.className = 'lib-mod-txt';
-      mTxt.textContent = lastMod.split('.').slice(-2).join('.');
-      mb.appendChild(mTxt);
-      const extraTip = [
-        statBits.join(' · '),
-        fp.total >= 2 && fp.buckets.length ? `tactics: ${fp.buckets.slice(0, 3).map((b) => `${b.label} ${b.count}`).join(', ')}` : '',
-      ].filter(Boolean).join(' · ');
-      mb.title = `PhysProof Lean focus: ${lastMod}${extraTip ? ` (${extraTip})` : ''} — click to open Lean Viewer`;
-      mb.addEventListener('click', () => ctx.openLeanViewer?.(lastMod));
-      frag.appendChild(mb);
-    }
-    if (statBits.length) {
-      const st = document.createElement('span');
-      st.className = 'lib-stats';
-      st.textContent = statBits.join(' · ');
-      frag.appendChild(st);
-    }
-
-    if (fp.total >= 2 && fp.buckets.length) {
-      const tacWrap = document.createElement('span');
-      tacWrap.className = 'lib-tactics';
-      tacWrap.dataset.tipKey = 'live.intel_tactics';
-      tacWrap.dataset.tipLive = `${fp.total} mentions: ${fp.buckets.map((b) => `${b.label} ${b.count} (${b.pct}%)`).join(' · ')}`;
-      const svg = document.createElementNS(SVG_NS, 'svg');
-      svg.setAttribute('class', 'lib-tac-svg');
-      svg.setAttribute('viewBox', '0 0 46 6');
-      svg.setAttribute('width', '46');
-      svg.setAttribute('height', '6');
-      svg.setAttribute('aria-hidden', 'true');
-      let curX = 0;
-      for (const b of fp.buckets) {
-        const w = Math.max(2, (46 * b.count) / fp.total);
-        const rect = document.createElementNS(SVG_NS, 'rect');
-        rect.setAttribute('x', curX.toFixed(1));
-        rect.setAttribute('y', '0');
-        rect.setAttribute('width', Math.min(46 - curX, w).toFixed(1));
-        rect.setAttribute('height', '6');
-        rect.setAttribute('class', b.cls);
-        svg.appendChild(rect);
-        curX += w;
-        if (curX >= 46) break;
-      }
-      const tacTxt = document.createElement('span');
-      tacTxt.className = 'lib-tac-txt';
-      tacTxt.textContent = fp.buckets.slice(0, 2).map((b) => `${b.label} ${b.count}`).join(' · ');
-      tacWrap.append(svg, tacTxt);
-      frag.appendChild(tacWrap);
-    }
-
-    liveIntelBarEl.replaceChildren(frag);
-    const mainHot = isSessionLive(mainLiveRoom.ch.session) || effectiveRunStatus(latestBuild) === 'running';
-    liveIntelBarEl.classList.toggle('is-live-hot', mainHot);
-    liveIntelBarEl.hidden = false;
-  }
+  // Only open rooms are connected, so the others are asked for in the status list that the server keeps for everyone.
+  const roomPulse = createRoomPulse({
+    rooms: { main: mainLiveRoom, 'lean-os': leanOsLiveRoom, soc: socLiveRoom, lab: labLiveRoom },
+    isSessionLive,
+    isWatching: () => isPageVisible() && !livePaneEl.hidden,
+    onChange: () => syncCombinedLiveChrome(),
+  });
 
   function syncLiveJumpChrome() {
     if (!liveJumpEndBtn) return;
@@ -7585,8 +7178,6 @@ export function createLiveUi(ctx) {
       effectiveRunStatus(ctx.getLatestBuild?.()) === 'running' ||
       effectiveRunStatus(ctx.getLatestLeanOsBuild?.()) === 'running';
     const anyHot = anyOn || buildHot;
-    const mainHot = mainOn || effectiveRunStatus(ctx.getLatestBuild?.()) === 'running';
-    if (liveIntelBarEl) liveIntelBarEl.classList.toggle('is-live-hot', mainHot);
     if (liveDotEl) liveDotEl.className = anyHot ? 'dot streaming' : 'dot';
     if (paneDotEl) paneDotEl.className = anyHot ? 'dot streaming' : 'dot online';
     const liveLblEl = el('live-label');
@@ -7597,12 +7188,12 @@ export function createLiveUi(ctx) {
       renderLiveStatePill(liveStatusEl, anyOn ? 'live' : 'standby', lbl);
     }
     renderViewerPill(liveViewersTopEl, totalViewers, 'active live feeds');
-    const telOn = Boolean(telemetryLiveRoom.ch.ws && telemetryLiveRoom.ch.ws.readyState === WebSocket.OPEN);
     if (liveModeGroupEl) {
-      const liveMap = { main: mainOn, 'lean-os': loOn, soc: socOn, lab: labOn, telemetry: telOn };
       for (const b of liveModeGroupEl.querySelectorAll('.fbtn')) {
         const rm = b.dataset.liveRoom || b.dataset.liveMode;
-        b.classList.toggle('is-streaming', Boolean(liveMap[rm]));
+        const hot = roomPulse.isLive(rm);
+        b.classList.toggle('is-streaming', hot);
+        b.dataset.tipLive = hot ? 'Something is happening here now' : 'Quiet now';
       }
     }
 
@@ -7735,7 +7326,7 @@ export function createLiveUi(ctx) {
     syncUnifiedFooter();
     syncLiveJumpChrome();
     syncLiveConnections();
-    updateLiveIntelDigest();
+    roomPulse.refresh();
     if (!livePaneEl.hidden) {
       refreshAllRooms();
       requestAnimationFrame(() => {
@@ -7769,7 +7360,7 @@ export function createLiveUi(ctx) {
     const latestLeanOsBuild = ctx.getLatestLeanOsBuild();
     if (!leanOsRigDirty || !isPageVisible() || livePaneEl.hidden || !latestLeanOsBuild) return;
     leanOsRigDirty = false;
-    renderCompactRigStrip(latestLeanOsBuild, leanOsRigEls, 'OS');
+    osMachines.render(latestLeanOsBuild);
   }
 
   function scheduleLeanOsRigRender() {
@@ -7892,6 +7483,28 @@ export function createLiveUi(ctx) {
     }, 150);
   }
 
+  /** Fetch the full record of a build the page has only heard of. */
+  function loadBuildRun(runId) {
+    if (bgBuildFetching.has(runId)) return;
+    bgBuildFetching.add(runId);
+    fetch(`/?log=builds&room=main&run_id=${encodeURIComponent(runId)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((doc) => {
+        const fetched = doc?.build;
+        if (!fetched) return;
+        const curLatest = ctx.getLatestBuild();
+        if (!fetched.recent_runs?.length && curLatest?.recent_runs?.length) fetched.recent_runs = curLatest.recent_runs;
+        addTotalRuns(fetched);
+        putBuildSnapshot(fetched.run_id, fetched);
+        if (!selectedBuildRunId || selectedBuildRunId === fetched.run_id) scheduleBuildTelemetryRender(fetched, false);
+        else if (currentRenderedBuild || curLatest) syncBuildInstanceTabs(currentRenderedBuild || curLatest);
+        if (!livePaneEl.hidden) mainMachines.render(fetched);
+        mainLiveRoom.addRuns(fetched);
+      })
+      .catch(() => {})
+      .finally(() => bgBuildFetching.delete(runId));
+  }
+
   function applyBuildDelta(delta, isLeanOs = false) {
     if (!delta || !delta.run_id) return;
     if (isLeanOs) {
@@ -7916,33 +7529,7 @@ export function createLiveUi(ctx) {
       putBuildSnapshot(delta.run_id, snap);
     }
     if (!snap) {
-      if ((ctx.getCurrentMode() === 'telemetry' || !livePaneEl.hidden) && !bgBuildFetching.has(delta.run_id)) {
-        const targetRunId = delta.run_id;
-        bgBuildFetching.add(targetRunId);
-        fetch(`/?log=builds&room=main&run_id=${encodeURIComponent(targetRunId)}`)
-          .then((r) => (r.ok ? r.json() : null))
-          .then((doc) => {
-            const fetched = doc?.build;
-            if (!fetched) return;
-            const curLatest = ctx.getLatestBuild();
-            if (
-              (!Array.isArray(fetched.recent_runs) || !fetched.recent_runs.length) &&
-              Array.isArray(curLatest?.recent_runs) &&
-              curLatest.recent_runs.length
-            ) {
-              fetched.recent_runs = curLatest.recent_runs;
-            }
-            addTotalRuns(fetched);
-            putBuildSnapshot(fetched.run_id, fetched);
-            if (!selectedBuildRunId || selectedBuildRunId === fetched.run_id) {
-              scheduleBuildTelemetryRender(fetched, false);
-            } else if (currentRenderedBuild || curLatest) {
-              syncBuildInstanceTabs(currentRenderedBuild || curLatest);
-            }
-          })
-          .catch(() => {})
-          .finally(() => bgBuildFetching.delete(targetRunId));
-      }
+      if (ctx.getCurrentMode() === 'telemetry' || !livePaneEl.hidden) loadBuildRun(delta.run_id);
       return;
     }
     snap.status = delta.status || snap.status;
@@ -8093,14 +7680,6 @@ export function createLiveUi(ctx) {
   }
 
   function syncBuildInstanceTabs(build) {
-    const curId = selectedBuildRunId || build?.run_id || '';
-    renderFleetRibbon({
-      tabsEl: rigInstTabsEl,
-      build,
-      curId,
-      buildSnapshotsByRunId,
-      onSelectRun: selectBuildRun,
-    });
     if (buildDeck && ctx.getCurrentMode() === 'telemetry') {
       buildDeck.syncBuildInstanceTabs(build);
     }
@@ -8133,6 +7712,8 @@ export function createLiveUi(ctx) {
     if (build.run_id && Array.isArray(build.samples)) {
       putBuildSnapshot(build.run_id, build);
     }
+    if (!livePaneEl.hidden) mainMachines.render(build);
+    mainLiveRoom.addRuns(build);
     if (!fromHistorySelect) {
       ctx.setLatestBuild(build);
       ctx.syncIndexLivePresetChrome();
@@ -8185,10 +7766,6 @@ export function createLiveUi(ctx) {
     if (!telVisible && !liveVisible) return;
 
     syncBuildInstanceTabs(build);
-    if (liveVisible) {
-      const liveRigBuild = isLiveRigActive(build, effectiveRunStatus) ? build : latestBuild;
-      renderCompactRigStrip(liveRigBuild, mainRigEls, 'COLAB');
-    }
     if (!telVisible) return;
 
     if (buildDeck) {
@@ -8237,7 +7814,7 @@ export function createLiveUi(ctx) {
   let liveRigFetchTs = 0;
   function hydrateLiveRigIfNeeded() {
     const cur = currentRenderedBuild || ctx.getLatestBuild();
-    if (cur && ((Array.isArray(cur.samples) && cur.samples.length >= 2) || !isLiveRigActive(cur, effectiveRunStatus))) return;
+    if (cur && (cur.samples?.length >= 2 || effectiveRunStatus(cur) !== 'running')) return;
     const now = Date.now();
     if (now - liveRigFetchTs < 8000) return;
     liveRigFetchTs = now;
@@ -8254,11 +7831,12 @@ export function createLiveUi(ctx) {
   }
 
   function refreshAllRooms() {
+    roomPulse.refresh();
     const latestBuild = ctx.getLatestBuild();
     const latestLeanOsBuild = ctx.getLatestLeanOsBuild();
     if (latestBuild) renderBuildTelemetry(latestBuild, false);
     if (!livePaneEl.hidden) hydrateLiveRigIfNeeded();
-    if (latestLeanOsBuild) renderCompactRigStrip(latestLeanOsBuild, leanOsRigEls, 'OS');
+    if (latestLeanOsBuild) osMachines.render(latestLeanOsBuild);
     mainLiveRoom.refreshView();
     leanOsLiveRoom.refreshView();
     socLiveRoom.refreshView();
@@ -8272,73 +7850,27 @@ export function createLiveUi(ctx) {
     liveTzPillEl.textContent = tz;
     liveTzPillEl.title = `All timestamps synced to your local timezone (${tz}); exact UTC ISO shown on hover`;
   }
-  const refilterAllLiveRooms = () => {
-    mainLiveRoom.refilter();
-    leanOsLiveRoom.refilter();
-    socLiveRoom.refilter();
-    labLiveRoom.refilter();
-    telemetryLiveRoom.refilter();
-  };
-  const syncWaveToggleUi = () => {
-    if (!liveWaveToggleEl) return;
-    const active = liveBuildWavesEnabled && liveViewMode !== 'raw';
-    liveWaveToggleEl.setAttribute('aria-pressed', active ? 'true' : 'false');
-    liveWaveToggleEl.classList.toggle('is-active', active);
-    liveWaveToggleEl.classList.toggle('is-raw-muted', liveViewMode === 'raw');
-  };
-  syncWaveToggleUi();
-  if (liveWaveToggleEl) {
-    liveWaveToggleEl.addEventListener('click', () => {
-      liveBuildWavesEnabled = !liveBuildWavesEnabled;
-      try { localStorage.setItem('pp_live_build_waves', liveBuildWavesEnabled ? '1' : '0'); } catch {}
-      syncWaveToggleUi();
-      refilterAllLiveRooms();
-    });
-  }
-  if (liveViewModeEl) {
-    liveViewModeEl.addEventListener('click', (e) => {
-      const btn = e.target.closest('.fbtn');
-      if (!btn?.dataset.lfMode) return;
-      liveViewMode = btn.dataset.lfMode;
-      for (const b of liveViewModeEl.querySelectorAll('.fbtn')) {
-        const on = b.dataset.lfMode === liveViewMode;
-        b.classList.toggle('active', on);
-        b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      }
-      syncWaveToggleUi();
-      refilterAllLiveRooms();
-    });
-  }
-  if (liveCatChipsEl) {
-    const catGlyphs = { dispatch: 'dispatch', agent: 'think', build: 'built', issues: 'warn' };
-    for (const btn of liveCatChipsEl.querySelectorAll('.lf-chip')) {
-      const iconName = catGlyphs[btn.dataset.lfCat];
-      if (iconName && !btn.querySelector('.lf-chip-ico')) {
-        btn.prepend(createToolGlyphSvg(iconName, 'lf-chip-ico'));
-      }
+  const filterButtons = new Map();
+  function setLiveFilter(name) {
+    liveFilter = name;
+    for (const [key, b] of filterButtons) {
+      b.classList.toggle('active', key === name);
+      b.setAttribute('aria-pressed', String(key === name));
     }
-    liveCatChipsEl.addEventListener('click', (e) => {
-      const btn = e.target.closest('.lf-chip');
-      if (!btn?.dataset.lfCat) return;
-      const cat = btn.dataset.lfCat;
-      if (liveCatFilters.has(cat)) liveCatFilters.delete(cat);
-      else liveCatFilters.add(cat);
-      btn.setAttribute('aria-pressed', liveCatFilters.has(cat) ? 'true' : 'false');
-      refilterAllLiveRooms();
-    });
+    for (const r of [mainLiveRoom, leanOsLiveRoom, socLiveRoom, labLiveRoom]) r.applyFilter();
+    liveSearchEl?.dispatchEvent(new Event('input'));
+  }
+  for (const b of liveFiltersEl?.querySelectorAll('.fbtn') || []) {
+    const name = b.dataset.lfCat.toUpperCase();
+    b.addEventListener('click', () => setLiveFilter(name));
+    filterButtons.set(name, b);
   }
   if (liveModeGroupEl) {
-    const paneGlyphs = { main: 'lean', 'lean-os': 'os', soc: 'chip', lab: 'lab', telemetry: 'wave' };
     for (const btn of liveModeGroupEl.querySelectorAll('.fbtn')) {
-      const rm = btn.dataset.liveRoom || btn.dataset.liveMode;
-      const iconName = paneGlyphs[rm];
-      if (!btn.querySelector('.lpt-led')) {
-        const led = document.createElement('span');
-        led.className = 'lpt-led';
-        led.setAttribute('aria-hidden', 'true');
-        if (iconName) btn.prepend(led, createToolGlyphSvg(iconName, 'lpt-ico'));
-        else btn.prepend(led);
-      }
+      const led = document.createElement('span');
+      led.className = 'lpt-led';
+      led.setAttribute('aria-hidden', 'true');
+      btn.prepend(led);
     }
     liveModeGroupEl.addEventListener('click', (e) => {
       const btn = e.target.closest('.fbtn');
@@ -8466,7 +7998,7 @@ export function createLiveUi(ctx) {
         renderBuildTelemetry(b);
       }
       const lo = ctx.getLatestLeanOsBuild?.();
-      if (lo && !livePaneEl.hidden) renderCompactRigStrip(lo, leanOsRigEls, 'OS');
+      if (lo && !livePaneEl.hidden) osMachines.render(lo);
       if (!livePaneEl.hidden) {
         syncStreamsPanChrome();
         for (const r of allLiveRooms) r.refreshView();
@@ -8500,6 +8032,7 @@ export function createLiveUi(ctx) {
     updateLiveHeader(bakedSessions.main, bakedSessions.leanOs, bakedSessions.soc);
   }
   return {
+    setLiveFilter,
     setLiveMode,
     syncLiveConnections,
     refreshAllRooms,
