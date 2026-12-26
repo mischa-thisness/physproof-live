@@ -33,6 +33,7 @@ from pathlib import Path
 from typing import Any
 
 import check_lean_hygiene as hyg
+import metadata_v2
 import privacy_scan
 import sync_copy_counts
 from status_sources import SourceMissing, matches, proved_mutants, python_constant, read
@@ -250,99 +251,12 @@ PERM_GAP_FALLBACK_RE = re.compile(
 
 def strip_lean_comments_and_strings(src: str) -> str:
     """Nesting-aware Lean 4 comment and string-literal stripper (preserves line count)."""
-    out: list[str] = []
-    i = 0
-    n = len(src)
-    depth = 0
-    while i < n:
-        ch = src[i]
-        nxt = src[i + 1] if i + 1 < n else ""
-        if depth > 0:
-            if ch == "/" and nxt == "-":
-                depth += 1
-                i += 2
-            elif ch == "-" and nxt == "/":
-                depth -= 1
-                i += 2
-            else:
-                if ch == "\n":
-                    out.append("\n")
-                i += 1
-        else:
-            if ch == "/" and nxt == "-":
-                depth = 1
-                i += 2
-            elif ch == "-" and nxt == "-":
-                while i < n and src[i] != "\n":
-                    i += 1
-            elif ch == '"':
-                out.append('"')
-                i += 1
-                while i < n:
-                    if src[i] == "\\" and i + 1 < n:
-                        if src[i + 1] == "\n":
-                            out.append("\n")
-                        i += 2
-                    elif src[i] == '"':
-                        out.append('"')
-                        i += 1
-                        break
-                    else:
-                        if src[i] == "\n":
-                            out.append("\n")
-                        i += 1
-            else:
-                out.append(ch)
-                i += 1
-    return "".join(out)
+    return metadata_v2.strip_lean_comments(src, keep_strings=False)
 
 
 def strip_lean_comments_preserve_strings(src: str) -> str:
     """Nesting-aware Lean 4 comment stripper that keeps string literals intact."""
-    out: list[str] = []
-    i = 0
-    n = len(src)
-    depth = 0
-    while i < n:
-        ch = src[i]
-        nxt = src[i + 1] if i + 1 < n else ""
-        if depth > 0:
-            if ch == "/" and nxt == "-":
-                depth += 1
-                i += 2
-            elif ch == "-" and nxt == "/":
-                depth -= 1
-                i += 2
-            else:
-                if ch == "\n":
-                    out.append("\n")
-                i += 1
-        else:
-            if ch == "/" and nxt == "-":
-                depth = 1
-                i += 2
-            elif ch == "-" and nxt == "-":
-                while i < n and src[i] != "\n":
-                    i += 1
-            elif ch == '"':
-                out.append('"')
-                i += 1
-                while i < n:
-                    if src[i] == "\\" and i + 1 < n:
-                        out.append(src[i])
-                        out.append(src[i + 1])
-                        i += 2
-                    elif src[i] == '"':
-                        out.append('"')
-                        i += 1
-                        break
-                    else:
-                        out.append(src[i])
-                        i += 1
-            else:
-                out.append(ch)
-                i += 1
-    return "".join(out)
+    return metadata_v2.strip_lean_comments(src, keep_strings=True)
 
 
 def extract_module_docstring(src: str) -> str:
@@ -2644,13 +2558,7 @@ def main() -> None:
 
     # Compact GPU-ready PPLG v2 binary DAG (16B node + 8B edge + 16B-aligned v2 extension)
     # plus Engine 2B merger, lazy /dossier-<area>.json shards, and Step 2 Discovery Funnels.
-    import sys as _sys
-    _script_dir = str(Path(__file__).resolve().parent)
-    if _script_dir not in _sys.path:
-        _sys.path.insert(0, _script_dir)
-    import metadata_v2 as _mv2
-
-    mv2_res = _mv2.build_metadata_v2_and_pplg(
+    mv2_res = metadata_v2.build_metadata_v2_and_pplg(
         repo=repo,
         out_dir=out_dir,
         head_sha=head_sha,
@@ -3028,7 +2936,7 @@ def main() -> None:
     )
     if args.print_funnels:
         print()
-        print(_mv2.format_funnels_report(mv2_res["funnels"]))
+        print(metadata_v2.format_funnels_report(mv2_res["funnels"]))
 
 
 if __name__ == "__main__":
