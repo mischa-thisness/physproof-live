@@ -141,7 +141,8 @@ test('LIVE on a phone in Chrome: a long name under the build bar starts at the l
 
 test('LIVE on a phone in Chrome: whoever has no logo is named in full, and nothing of an entry or a machine is cut off', async (t) => {
   const name = 'Epistemic Council of the Library';
-  const answers = Object.fromEntries(['?message=main', '?log=builds&room=main'].map((key) => [key, JSON.parse(JSON.stringify(LIVE[key]).replaceAll('Test model', name))]));
+  // In every room: they all have lines of the same build here, and the first line that comes says who started it.
+  const answers = JSON.parse(JSON.stringify(LIVE).replaceAll('Test model', name));
   const cdp = await openLive(t, 390, 844, { answers });
   if (!cdp) return;
   const seen = await cdp.evalJs(`(async () => {
