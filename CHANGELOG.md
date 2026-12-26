@@ -5,7 +5,7 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.19.99] - 2026-12-26
+## [0.19.72] - 2026-12-26
 
 ### Changed
 - **Registry of Measured Values (`public/data/lab-omnibus.json`, `public/data/lab-v2.json`, `dossiers/`, `scripts/empirical_grades.py`):** 156 predictions, 72 refutations and 43 bands, before 178, 83 and 45. Thirteen of the 22 predictions that leave only repeated a measurement that stays. The other nine had no support for the stored value. One of these nine, the jump temperature of a helium film (Bishop and Reppy), left because its paper could not be opened, not because it is known to be wrong.
@@ -15,6 +15,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - **Statements That the Fact-Check Had Left Open (`dossiers/`):** 13 more statements are corrected after reading the sources. Statements whose source could not be opened are unchanged.
 - **Entries for `physproof-system` Proofs (`public/data/proofs.json`):** 15 descriptions now use the wording that `physproof-system` publishes. Three pure-kernel proofs are labelled "under 200 ms", because they were measured at 112, 132 and 151 ms, not under 70.
+
+## [Unreleased]
+
+## [0.19.71] - 2026-12-26
+
+### Added
+- **Lean Style Check (`scripts/check_lean_hygiene.py`, `tests/check_lean_hygiene.test.mjs`):** finds `--` comments and registry texts over their limit, which so far only the two-hour root build noticed. `--files` checks single files in seconds.
+- **Citation Copy (`scripts/verify_dossiers.py`):** stops when `public/data/citation-lock.json` differs from PhysProof's list. GitHub's check reads the copy, so a stale one passed here and failed there.
+- **Rules for Agents (`AGENTS.md`):** page texts name every hypothesis, and what a live feed card needs.
+
+### Fixed
+- **GPU Sweep Page (`public/data/lab-sweep.json`, `public/lab_sweep.js`):** numbers that the run did not measure are gone: the final black-hole masses and areas and the area-law evidence built on them, R-hat, the float64 comparison, the Bayes factors for shifted supernova data, a curve that was another one times 0.42, and 14 canaries that compared typed-in values with themselves. The limit on the new particle is called an expected limit, because it uses no observed counts. The page says that Lean checks 21 of the 249 control regions.
+- **Check Mark on the Wrong Proof (`public/kernel_ui.js`):** clicking a heavy proof while another one was running gave the heavy one the other's result.
+- **Labels That Claimed a Check (`public/neural_gate_ui.js`, `public/lab_ym.js`, `public/lab_magic.js`, `public/noetheron_ui.js`, `public/soc_metal_panel.js`, `public/lean_viewer.js`, `public/md_viewer.js`, `public/lab_v2.js`, `public/exhibits_ui.js`):** the pages now say when numbers are made up for a demo, when a kernel did not run, which certificates prove only a lower bound, that `cake_lpr` checked one test formula eight times, that no hardware trace is read, that only Lean files are linted, how many limits of `TRUST.md` were checked, that run receipts are not signed, and which paths are only a sketch.
+- **Unchecked Signatures (`crates/physproof-edge`, `src/actor_classify.ts`, `public/telemetry_ui.js`):** sending a `Signature-Agent` header no longer makes a visitor a verified agent, because nobody checks the signature. Only Cloudflare's list of known bots does.
+- **Proof Search Results (`public/engine_ui.js`, `public/docs_data.js`, `public/data/bench-v1.json`):** the held-out result 1 to 8 of 12 is no longer called a blind gain. The rules were written for these theorems and no AI model ran. The typed-in count of false greens per contestant is gone.
+- **News and Project Log (`public/data/live-stories.json`, `chronicle/milestones.json`):** five news entries and seven log entries carry a correction with its date.
+- **Colab Machines (`scripts/compute_telem.py`):** processor, core count and memory of a Colab session were fixed text. They are left out where the session list does not name them.
+- **Gate 15 (`scripts/gate15_trust_parity.py`):** it read no link of the glossary, because the keys there have quotes. It now reads all of them.
 
 ## [0.19.70] - 2026-12-26
 

@@ -288,7 +288,7 @@ export function runToplocAndSimplexWasm(lratWasm, preset) {
   const cap = lratWasm.lrat_buf_cap();
   const mem = new Uint8Array(lratWasm.memory.buffer, ptr, cap);
 
-  // Write deterministic 128-lane Q4.11 activations reflecting preset.uNn
+  // 128 made-up activations: no model, weights or input exist here
   const actOff = 1024;
   const commitOff = 2048;
   const dvAct = new DataView(lratWasm.memory.buffer, ptr + actOff, 256);
@@ -786,7 +786,7 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
       'div',
       'ng-toploc-box',
       exec
-        ? `TOPLOC 258-B COMMITMENT: ${exec.toplocOk ? 'VERIFIED (y = f_W(x))' : 'MISMATCH'} · head=0x${exec.toplocHexHead}…\nWARNING: Execution provenance proves ONLY y = f_W(x); it NEVER proves Safe(y).`
+        ? `TOPLOC 258-B COMMITMENT, FORMAT DEMO: 128 made-up numbers ${exec.toplocOk ? 'match' : 'DO NOT match'} their own fingerprint · head=0x${exec.toplocHexHead}…\nNo model, weights or input exist here, so this shows nothing about y = f_W(x). Even a real commitment NEVER proves Safe(y).`
         : 'Waiting for stage0_lrat.wasm TOPLOC commitment engine…'
     );
     s1.append(toplocBox);
@@ -850,7 +850,7 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
       const wireClean = exec.wireFlags === 0;
       const simplexAdmitted = exec.simplexDec === 1;
       vRow.append(
-        el('span', exec.toplocOk ? 'ng-badge is-ok' : 'ng-badge is-fail', exec.toplocOk ? 'TOPLOC: VALID (y = f_W(x))' : 'TOPLOC: INVALID'),
+        el('span', exec.toplocOk ? 'ng-badge is-warn' : 'ng-badge is-fail', exec.toplocOk ? 'TOPLOC: FORMAT DEMO, NO MODEL RAN' : 'TOPLOC: MISMATCH'),
         el('span', wireClean ? 'ng-badge is-ok' : 'ng-badge is-fail', wireClean ? 'WIRE GATE: CLEAN' : `WIRE GATE: BLOCKED (0x${exec.wireFlags.toString(16)})`),
         el(
           'span',

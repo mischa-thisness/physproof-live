@@ -418,7 +418,7 @@ test('#engine and #soc in Chrome: every figure comes from the status files, or t
         `${s.mutantsKilled}/${s.mutantsTotal} guard mutants killed`,
         `${s.testCases} test cases`,
         `-${s.rule9ReductionPct}% Rule-9 probes`,
-        `Blind ${s.heldoutBaseline} -> ${s.heldoutPruned}`,
+        `Held-out ${s.heldoutBaseline} -> ${s.heldoutPruned}`,
         `${s.sleanMedianMs} ms slean, ${s.cuConsumed} CU) · recorded ${s.bakeoffDay}`,
         `Rule-9 Prune cut R4 probes ${s.rule9ReductionPct}% · recorded ${s.bakeoffDay}`,
         `${s.wasmDelta} B Wasm delta, recorded ${s.wasmDay}`,
@@ -764,6 +764,14 @@ test('#lab/ym in Chrome: 2x2 dual-kernel tamper arena, mutant switches, and mani
   assert.ok(gribovTamper.includes('REJECTED FAIL-CLOSED (proves_target=false'), gribovTamper);
   assert.match(gribovTamper, /noetheron-core-bdag \(wasm32\)\s*: REJECTED FAIL-CLOSED \(rc=[1-9]\d*/, gribovTamper);
 
+  // A kernel that can't be loaded has rejected nothing.
+  const broken = await startStaticServer({ ...live, '/kernel.wasm': Buffer.from('no Wasm') });
+  t.after(() => closeServer(broken.srv));
+  await cdp.send('Page.navigate', { url: `http://127.0.0.1:${broken.port}/#lab/ym` });
+  const unloaded = await runVerify('ym_area_law_cic0', true);
+  assert.match(unloaded, /KERNEL DID NOT RUN/, unloaded);
+  assert.match(unloaded, /\(kernel\.wasm\)\s*: DID NOT RUN/, unloaded);
+
   // Toggle physics mutants one by one and confirm UI responds without horizontal overflow
   const mutOut = await cdp.evalJs(`(() => {
     const btns = Array.from(document.querySelectorAll('.lab-ym-panel button.ym-chip.is-tamper'));
@@ -1064,10 +1072,25 @@ test('VERIFY KERNEL drawer in Chrome: only a file that proves its theorem gets t
   };
   const proofs = Object.keys(cases).map((key) => ({ key, decl: key, url: `/proof-${key}.ndjson.gz` }));
   const files = Object.fromEntries(proofs.map(({ key, url }) => [url, zlib.gzipSync(cases[key].file)]));
-  const { srv, port } = await startStaticServer({ '/proofs.json': { proofs }, ...files });
+  const heavy = { key: 'heavy', decl: 'heavy', url: '/proof-heavy.ndjson.gz', wasm_profile: 'desktop_heavy_audit' };
+  const { srv, port } = await startStaticServer({ '/proofs.json': { proofs: [...proofs, heavy] }, ...files });
   t.after(() => closeServer(srv));
   const chrome = await launchChrome(chromeBin);
   t.after(() => chrome.shutdown());
+
+  // A heavy proof only asks for confirmation. The check mark of the proof that is running must not land on it.
+  const both = await openCdpPage(chrome.cdpPort, `http://127.0.0.1:${port}/#verify`);
+  const marked = await both.evalJs(`(async () => {
+    const until = async (ready) => { for (let i = 0; i < 200 && !ready(); i++) await new Promise((r) => setTimeout(r, 50)); };
+    const button = (key) => document.querySelector('.k-card[data-proof-key="' + key + '"] .k-card-top button');
+    await until(() => button('good') && button('heavy'));
+    button('good').click();
+    button('heavy').click();
+    await until(() => document.querySelector('.k-card.is-verified'));
+    return [...document.querySelectorAll('.k-card.is-verified')].map((card) => card.dataset.proofKey);
+  })()`);
+  assert.deepEqual(marked, ['good']);
+  await both.close();
 
   for (const proof of proofs) {
     const cdp = await openCdpPage(chrome.cdpPort, `http://127.0.0.1:${port}/#verify/${proof.key}`);

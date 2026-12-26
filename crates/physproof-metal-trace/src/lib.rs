@@ -182,14 +182,15 @@ fn push_ev(ts: u64, addr: u64, val: u64, pc: u32, flags: u16, irq: u16) {
     }
 }
 
-/// Load one of 4 flagship hardware `.vmt` trace captures into static linear memory:
+/// Write a scripted `.vmt` trace into static linear memory. The events are the same for each
+/// profile and only the addresses differ; nothing here was captured from hardware:
 ///   0 = Apple Silicon M4 (DCP Display + Apple DART IOMMU + AIC2)
 ///   1 = NVIDIA ConnectX-7 100GbE (mlx5 WQE/CQE Doorbell + Intel VT-d)
 ///   2 = Intel PCIe Gen5 NVMe (SQ/CQ Submission Ring + MSI-X + VT-d)
 ///   3 = Qualcomm Snapdragon X Elite (MDSS Display + ARM SMMUv3 + GICv3)
 ///
 /// `fault_mode`:
-///   0 = clean hardware trace
+///   0 = clean trace
 ///   1 = inject missing barrier (`dsb sy` / `sfence`) prior to DMA doorbell
 ///   2 = inject rogue DMA ring pointer outside IOMMU aperture (aliases Stage-0 RAM)
 #[unsafe(no_mangle)]

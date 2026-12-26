@@ -29,6 +29,9 @@ const HZ_TICKS = ['≤60', '75+', '120', '144', '240+'];
 const RECENCY_EDGES = [90_000, 600_000, 3_600_000, 21_600_000, 86_400_000, 604_800_000];
 const RECENCY_LABELS = ['≤90s LIVE', '≤10m', '≤1h', '≤6h', '≤24h', '≤7d', '7d+'];
 
+/** Only Cloudflare's bot list checks who an agent is. Older records also count a signature header that nobody checked. */
+const isCheckedAgent = (s) => Boolean(s.agent_verified) && (s.agent_signals || []).some((signal) => signal.startsWith('cf:'));
+
 function svgEl(tag, attrs = {}) {
   const n = document.createElementNS(SVG_NS, tag);
   for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
@@ -411,11 +414,11 @@ export function createTelemetryUi(ctx) {
           const tdCls = document.createElement('td');
           const pill = document.createElement('span');
           pill.className = isAg
-            ? s.agent_verified
+            ? isCheckedAgent(s)
               ? 'badge badge-agent badge-agent-verified'
               : 'badge badge-agent'
             : 'badge badge-bot';
-          pill.textContent = isAg ? (s.agent_verified ? 'AGENT ✓' : 'AGENT') : 'BOT';
+          pill.textContent = isAg ? (isCheckedAgent(s) ? 'AGENT ✓' : 'AGENT') : 'BOT';
           tdCls.appendChild(pill);
 
           const tdId = document.createElement('td');
@@ -1390,9 +1393,9 @@ export function createTelemetryUi(ctx) {
     tdState.appendChild(stSpan);
     if (isAgent) {
       const agPill = document.createElement('span');
-      agPill.className = s.agent_verified ? 'badge badge-agent badge-agent-verified' : 'badge badge-agent';
-      agPill.textContent = s.agent_verified ? 'AGENT ✓' : 'AGENT';
-      agPill.title = [s.agent_name || s.browser, s.agent_vendor, s.agent_kind, s.agent_verified ? 'verified' : '']
+      agPill.className = isCheckedAgent(s) ? 'badge badge-agent badge-agent-verified' : 'badge badge-agent';
+      agPill.textContent = isCheckedAgent(s) ? 'AGENT ✓' : 'AGENT';
+      agPill.title = [s.agent_name || s.browser, s.agent_vendor, s.agent_kind, isCheckedAgent(s) ? 'verified' : '']
         .filter(Boolean)
         .join(' · ');
       tdState.appendChild(agPill);
@@ -1891,10 +1894,10 @@ export function createTelemetryUi(ctx) {
           ],
           [
             'Verification',
-            session.agent_verified
-              ? `VERIFIED (${e.signatureAgent || e.verifiedBotCategory || 'Web Bot Auth'})`
+            isCheckedAgent(session)
+              ? `VERIFIED BY CLOUDFLARE (${e.verifiedBotCategory || 'known bot'})`
               : e.hasWebBotAuth
-                ? 'RFC 9421 Signature Present'
+                ? 'Sent an RFC 9421 signature header; the signature is not checked'
                 : 'Unverified',
           ],
           ['Signals', signalsList.length ? signalsList.join(' · ') : 'none'],

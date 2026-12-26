@@ -30,7 +30,8 @@ def nameLit := (\`native_decide, \`mkEmptyEnvironment, \`Kernel.Environment.addD
 def strLit := "unsafeHelper implemented_by csimp debug.skipKernelTC trustedArith prelude mkEmptyEnvironment Kernel.Environment"
 @[aesop norm unsafe apply] theorem ok : True := trivial
 '''
-v_clean = run("PhysProof/Clean.lean", clean_src)
+# Line comments are allowed in ThirdParty/ only
+v_clean = run("PhysProof/ThirdParty/Clean.lean", clean_src)
 assert not v_clean, f"Expected 0 violations on clean file, got: {v_clean}"
 
 # Built-in --self-test suite must pass cleanly

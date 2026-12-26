@@ -247,19 +247,19 @@ def _extract_js_glossary_entries(js_text: str) -> list[dict[str, Any]]:
             docs: list[dict[str, str]] = []
             for om in re.finditer(r"\{([^{}]+)\}", ch):
                 blk = om.group(1)
-                mt = re.search(r"target:\s*['\"]([^'\"]+)['\"]", blk)
-                mp = re.search(r"path:\s*['\"]([^'\"]+)['\"]", blk)
-                mr = re.search(r"repo:\s*['\"]([^'\"]+)['\"]", blk)
+                mt = re.search(r"['\"]?\btarget['\"]?:\s*['\"]([^'\"]+)['\"]", blk)
+                mp = re.search(r"['\"]?\bpath['\"]?:\s*['\"]([^'\"]+)['\"]", blk)
+                mr = re.search(r"['\"]?\brepo['\"]?:\s*['\"]([^'\"]+)['\"]", blk)
                 if mt:
                     sources.append({"target": mt.group(1), "repo": mr.group(1) if mr else ""})
                 elif mp:
                     docs.append({"path": mp.group(1), "repo": mr.group(1) if mr else ""})
             prereqs: list[str] = []
-            m_pr = re.search(r"prereqs:\s*\[([^\]]*)\]", ch, re.DOTALL)
+            m_pr = re.search(r"['\"]?\bprereqs['\"]?:\s*\[([^\]]*)\]", ch, re.DOTALL)
             if m_pr:
                 prereqs = re.findall(r"['\"]([^'\"]+)['\"]", m_pr.group(1))
             nxt: list[str] = []
-            m_nx = re.search(r"next:\s*\[([^\]]*)\]", ch, re.DOTALL)
+            m_nx = re.search(r"['\"]?\bnext['\"]?:\s*\[([^\]]*)\]", ch, re.DOTALL)
             if m_nx:
                 nxt = re.findall(r"['\"]([^'\"]+)['\"]", m_nx.group(1))
             entries.append({"id": eid, "sources": sources, "docs": docs, "prereqs": prereqs, "next": nxt})
@@ -272,29 +272,29 @@ def _extract_js_glossary_entries(js_text: str) -> list[dict[str, Any]]:
             continue
         eid = m_id.group(1)
         sources = []
-        m_src = re.search(r"sources:\s*\[(.*?)\]", ch, re.DOTALL)
+        m_src = re.search(r"['\"]?\bsources['\"]?:\s*\[(.*?)\]", ch, re.DOTALL)
         if m_src:
             for sm in re.finditer(r"\{([^{}]+)\}", m_src.group(1)):
                 blk = sm.group(1)
-                mt = re.search(r"target:\s*['\"]([^'\"]+)['\"]", blk)
-                mr = re.search(r"repo:\s*['\"]([^'\"]+)['\"]", blk)
+                mt = re.search(r"['\"]?\btarget['\"]?:\s*['\"]([^'\"]+)['\"]", blk)
+                mr = re.search(r"['\"]?\brepo['\"]?:\s*['\"]([^'\"]+)['\"]", blk)
                 if mt:
                     sources.append({"target": mt.group(1), "repo": mr.group(1) if mr else ""})
         docs = []
-        m_doc = re.search(r"docs:\s*\[(.*?)\]", ch, re.DOTALL)
+        m_doc = re.search(r"['\"]?\bdocs['\"]?:\s*\[(.*?)\]", ch, re.DOTALL)
         if m_doc:
             for dm in re.finditer(r"\{([^{}]+)\}", m_doc.group(1)):
                 blk = dm.group(1)
-                mp = re.search(r"path:\s*['\"]([^'\"]+)['\"]", blk)
-                mr = re.search(r"repo:\s*['\"]([^'\"]+)['\"]", blk)
+                mp = re.search(r"['\"]?\bpath['\"]?:\s*['\"]([^'\"]+)['\"]", blk)
+                mr = re.search(r"['\"]?\brepo['\"]?:\s*['\"]([^'\"]+)['\"]", blk)
                 if mp:
                     docs.append({"path": mp.group(1), "repo": mr.group(1) if mr else ""})
         prereqs = []
-        m_pr = re.search(r"prereqs:\s*\[([^\]]*)\]", ch, re.DOTALL)
+        m_pr = re.search(r"['\"]?\bprereqs['\"]?:\s*\[([^\]]*)\]", ch, re.DOTALL)
         if m_pr:
             prereqs = re.findall(r"['\"]([^'\"]+)['\"]", m_pr.group(1))
         nxt = []
-        m_nx = re.search(r"next:\s*\[([^\]]*)\]", ch, re.DOTALL)
+        m_nx = re.search(r"['\"]?\bnext['\"]?:\s*\[([^\]]*)\]", ch, re.DOTALL)
         if m_nx:
             nxt = re.findall(r"['\"]([^'\"]+)['\"]", m_nx.group(1))
         entries.append({"id": eid, "sources": sources, "docs": docs, "prereqs": prereqs, "next": nxt})

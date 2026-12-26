@@ -1293,8 +1293,7 @@ export function summarizeBenchArena(benchDoc) {
         !Number.isFinite(row.composite_score) ||
         !Number.isFinite(row.dual_kernel_verified) ||
         !Number.isFinite(row.median_nanoda_ms) ||
-        !Number.isFinite(row.median_noetheron_ms) ||
-        !Number.isFinite(row.false_greens)
+        !Number.isFinite(row.median_noetheron_ms)
       ) {
         return null;
       }
@@ -1324,7 +1323,6 @@ export function summarizeBenchArena(benchDoc) {
         dualKernelVerified: row.dual_kernel_verified,
         medianNanodaMs: row.median_nanoda_ms,
         medianNoetheronMs: row.median_noetheron_ms,
-        falseGreens: row.false_greens,
       });
     }
     return out;
@@ -2435,14 +2433,14 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     );
     addKv(
       kv,
-      'COLAB U1 FORGESIM BAKE-OFF (X_EVOLVE -> BLIND X_HELDOUT)',
-      `Evolve ${sim.evolveBaseline} -> ${sim.evolvePruned} (-${sim.rule9ReductionPct}% Rule-9 probes) · Blind ${sim.heldoutBaseline} -> ${sim.heldoutPruned} (${sim.heldoutDelta}, ${sim.falseGreens} false greens, ${sim.sleanMedianMs} ms slean, ${sim.cuConsumed} CU)${recordedOn(sim.bakeoffDay)}`,
+      'COLAB U1 FORGESIM BAKE-OFF (X_EVOLVE -> X_HELDOUT)',
+      `Evolve ${sim.evolveBaseline} -> ${sim.evolvePruned} (-${sim.rule9ReductionPct}% Rule-9 probes) · Held-out ${sim.heldoutBaseline} -> ${sim.heldoutPruned} with rules written for these theorems, so not a blind gain; no AI model ran (${sim.falseGreens} false greens, ${sim.sleanMedianMs} ms slean, ${sim.cuConsumed} CU)${recordedOn(sim.bakeoffDay)}`,
       'eng-b-c'
     );
     addKv(
       kv,
       'CROSS-ISA SYSTEMSIM TRANSFER (RV64IM -> AARCH64 / X86_64)',
-      `${percent(sim.churnRatio)}% Gen 2-3 repair churn (<= ${percent(sim.churnCap)}%) · ${sim.transferMutants} RTL/CMOS/LRAT mutants retained · ${dated(`${sim.wasmDelta} B Wasm delta`, sim.wasmDay)}`,
+      `${percent(sim.churnRatio)}% Gen 2-3 repair churn (<= ${percent(sim.churnCap)}%) · ${sim.transferMutants} RTL/CMOS/LRAT mutants killed · ${dated(`${sim.wasmDelta} B Wasm delta`, sim.wasmDay)}`,
       'eng-b-c'
     );
     addKv(
@@ -2469,16 +2467,16 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     });
     card.append(
       state.vizKit.buildBarHistogram({
-        title: `CLASS C · FORGESIM BAKE-OFF PROGRESSION (X_EVOLVE vs BLIND X_HELDOUT · ${sim.falseGreens} STOCK FALSE GREENS)`,
+        title: `CLASS C · FORGESIM BAKE-OFF PROGRESSION (X_EVOLVE vs X_HELDOUT · ${sim.falseGreens} STOCK FALSE GREENS)`,
         icon: 'engine',
         subtitle: `Amber Class C optimizer memory (${sim.forgeSchema}) · Rule-9 Prune cut R4 probes ${sim.rule9ReductionPct}%${recordedOn(sim.bakeoffDay)}`,
-        badge: `${sim.heldoutDelta} BLIND GAIN`,
+        badge: 'NOT A BLIND TEST',
         badgeCls: 'c-sorry',
         items: [
           bar('EV R0', 'X_evolve Baseline R0', sim.evolveBaseline),
-          bar('EV R4P', 'X_evolve Rule-9 Pruned (Neon XHigh)', sim.evolvePruned, ` (-${sim.rule9ReductionPct}% probes)`),
-          bar('HO R0', 'Blind X_heldout Baseline R0', sim.heldoutBaseline),
-          bar('HO R4P', 'Blind X_heldout Rule-9 Pruned', sim.heldoutPruned, ` (${sim.heldoutDelta} blind gain)`),
+          bar('EV R4P', 'X_evolve Rule-9 Pruned', sim.evolvePruned, ` (-${sim.rule9ReductionPct}% probes)`),
+          bar('HO R0', 'X_heldout Baseline R0', sim.heldoutBaseline),
+          bar('HO R4P', 'X_heldout Rule-9 Pruned', sim.heldoutPruned, ' (rules written for these theorems)'),
         ],
         height: 112,
         width: 420,

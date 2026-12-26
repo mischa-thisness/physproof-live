@@ -1296,8 +1296,8 @@ pub unsafe extern "C" fn classify_actor(buf_ptr: u32, buf_len: u32) -> u64 {
 
         // 2. RFC 9421 Web Bot Auth (Signature-Agent)
         if !sig_agent.is_empty() || (flags & FLAG_HAS_WEB_BOT_AUTH) != 0 {
+            // The signature isn't checked, so the header alone doesn't make an agent verified.
             actor_class = CLASS_AGENT;
-            verified = true;
             signals |= SIG_RFC9421;
             if name_code == 0 {
                 let clean = trim_slice(sig_agent, true);

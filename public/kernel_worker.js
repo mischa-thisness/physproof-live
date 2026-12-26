@@ -143,6 +143,8 @@ async function runVerifyJob(ev) {
     self.postMessage({
       id,
       type: 'error',
+      // The kernel was running and stopped on this file, unlike an error while loading.
+      trapped: err instanceof WebAssembly.RuntimeError,
       error: noRoom ? `this browser has too little stack or memory to check this file, which says nothing about the proof (${reason})` : reason,
     });
   }
