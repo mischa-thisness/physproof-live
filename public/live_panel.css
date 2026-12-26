@@ -39,7 +39,7 @@
 .lm-file.is-two{min-height:34px;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .lm-tail{display:flex;align-items:flex-end;gap:6px}
 .lm-tail .lm-file{flex:1 1 auto}
-.lm-mod,.lm-link{display:inline;margin:0;padding:0;border:0;background:none;font:inherit;cursor:pointer}
+.lm-mod,.lm-link{display:inline;margin:0;padding:0;border:0;background:none;font:inherit;text-align:left;cursor:pointer}
 .lm-mod.is-ours{color:#6ee7b7;font-weight:600}.lm-mod.is-lib{color:#7dd3fc}
 .lm-mod:hover,.lm-link:hover{text-decoration:underline}
 .lm-link{flex:none;font-size:12.5px;line-height:17px;font-family:var(--font-prose);color:#7dd3fc}

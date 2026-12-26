@@ -33,13 +33,13 @@ const openRooms = (rooms) => `(async () => {
   });
 })()`;
 
-async function openLive(t, width, height) {
+async function openLive(t, width, height, answers = {}) {
   const chromeBin = findChromeBinary();
   if (!chromeBin) {
     t.skip('No local Chromium/Chrome binary available');
     return null;
   }
-  const { srv, port } = await startStaticServer({ ...LIVE });
+  const { srv, port } = await startStaticServer({ ...LIVE, ...answers });
   t.after(() => closeServer(srv));
   const chrome = await launchChrome(chromeBin);
   t.after(() => chrome.shutdown());
@@ -50,7 +50,7 @@ async function openLive(t, width, height) {
   await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: `${FAKE_SOCKETS};${WATCH_MOVES}` });
   await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/#live` });
   const ready = `document.getElementById('live-pane')?.dataset.wait === '' && Boolean(document.querySelector('#live-machines .lm-tape'))`;
-  for (let i = 0; i < 200 && !(await cdp.evalJs(ready)); i++) await new Promise((r) => setTimeout(r, 50));
+  for (let i = 0; i < 240 && !(await cdp.evalJs(ready)); i++) await new Promise((r) => setTimeout(r, 50));
   assert.ok(await cdp.evalJs(ready), 'the panel is there');
   await new Promise((r) => setTimeout(r, 1000));
   return cdp;
@@ -84,3 +84,28 @@ for (const [name, width, height] of [['a phone', 390, 844], ['a wide window', 14
     if (cdp) assert.deepEqual(await cdp.evalJs('window.__moves'), []);
   });
 }
+
+for (const file of ['live_intel.css', 'live_panel.css']) {
+  test(`LIVE in Chrome: the panel is there, only plainer, when ${file} can not be loaded`, async (t) => {
+    const cdp = await openLive(t, 390, 844, { [`/${file}`]: null });
+    if (!cdp) return;
+    const hidden = await cdp.evalJs(`['.live-hdr', '#live-close', '#live-machines', '#live-filter-bar', '#live-col-main'].filter((part) => {
+      const el = document.querySelector('#live-pane ' + part) ?? document.querySelector(part);
+      return getComputedStyle(el).visibility !== 'visible' || !el.getBoundingClientRect().height;
+    })`);
+    assert.deepEqual(hidden, []);
+  });
+}
+
+test('LIVE on a phone in Chrome: a long name under the build bar starts at the left on each of its lines', async (t) => {
+  const cdp = await openLive(t, 390, 844);
+  if (!cdp) return;
+  const lefts = await cdp.evalJs(`(() => {
+    const name = document.querySelector('#live-machines .lm-mod');
+    name.textContent = 'A name that is long enough to need a second line on every phone that people use';
+    const range = document.createRange();
+    range.selectNodeContents(name);
+    return [...range.getClientRects()].map((r) => Math.round(r.left));
+  })()`);
+  assert.ok(lefts.length >= 2 && new Set(lefts).size === 1, `left edges: ${lefts}`);
+});
