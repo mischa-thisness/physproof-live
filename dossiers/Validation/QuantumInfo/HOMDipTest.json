@@ -21,11 +21,11 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
-      "PhysProof.classical_falsified_by_1987",
+      "PhysProof.classical_falsified_by_2010",
       "PhysProof.classical_hom_interval_falsified",
-      "PhysProof.hom_1987_excludes_randomized_classical_model"
+      "PhysProof.hom_2010_excludes_randomized_classical_model"
     ],
-    "audit_notes": "A modern visibility of 0.99 was removed because no source could be found for it."
+    "audit_notes": "Visibilities of 0.99 and of 0.83 (1987) were removed because no source gives them. The value used is from 2010."
   },
   "literature": {
     "bib_keys": [
@@ -96,7 +96,7 @@
     "os_rom": null,
     "featured_decls": [
       {
-        "decl": "hom_dip_hom_1987",
+        "decl": "hom_dip_zhang_2010",
         "role": "primary"
       }
     ]

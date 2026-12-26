@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Benchmarks three Maxwell-demon engines against the Szilard and Sagawa-Ueda bounds.",
+    "plain_thesis": "Benchmarks reversible Maxwell-demon models against the Szilard and Sagawa-Ueda bounds.",
     "formal_envelope": "Checks 44 kernel declarations in InformationEngineTest.",
     "proof_engine": "Verified via Lean 4 kernel (have, linarith)."
   },
@@ -20,9 +20,7 @@
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
-    "adversarial_guards": [
-      "PhysProof.toyabe_trans_szilard_extraction_falsified"
-    ],
+    "adversarial_guards": [],
     "audit_notes": "Deterministic kernel_only harness audit (44 decls, grade=none)."
   },
   "literature": {
@@ -94,7 +92,7 @@
     "os_rom": null,
     "featured_decls": [
       {
-        "decl": "toyabe_info_engine_work_ratio",
+        "decl": "szilard_theoretical_ceiling",
         "role": "primary"
       }
     ]

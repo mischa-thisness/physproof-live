@@ -57,90 +57,12 @@
     }
   },
   "empirical": {
-    "tier": "E3",
-    "modality": "direct_experiment",
-    "observable": "Work gained per cycle from one measured bit, in units of k_B T.",
-    "e3_kernel_witnesses": [
-      {
-        "validation_module": "PhysProof.Validation.InformationEngineTest",
-        "validation_theorem": "PhysProof.info_w16_szilard_utilization_partition_and_canonical_headroom_matches_derived",
-        "theory_decl": "PhysProof.CanonicalFeedback.revealChannel",
-        "measurement_decl": "PhysProof.toyabe_info_engine_work_ratio",
-        "citation_key": "doi:10.1038/nphys1821"
-      },
-      {
-        "validation_module": "PhysProof.Validation.InformationEngineTest",
-        "validation_theorem": "PhysProof.info_w16_szilard_utilization_partition_and_canonical_headroom_matches_derived",
-        "theory_decl": "PhysProof.CanonicalFeedback.revealChannel",
-        "measurement_decl": "PhysProof.koski_set_demon_work_ratio",
-        "citation_key": "doi:10.1103/physrevlett.113.030601"
-      },
-      {
-        "validation_module": "PhysProof.Validation.InformationEngineTest",
-        "validation_theorem": "PhysProof.info_w24_canonical_to_experimental_work_offsets_and_ceiling_gap_matches_derived",
-        "theory_decl": "PhysProof.CanonicalFeedback.revealChannel",
-        "measurement_decl": "PhysProof.toyabe_info_engine_work_ratio",
-        "citation_key": "doi:10.1038/nphys1821"
-      },
-      {
-        "validation_module": "PhysProof.Validation.InformationEngineTest",
-        "validation_theorem": "PhysProof.info_w24_canonical_to_experimental_work_offsets_and_ceiling_gap_matches_derived",
-        "theory_decl": "PhysProof.CanonicalFeedback.revealChannel",
-        "measurement_decl": "PhysProof.koski_set_demon_work_ratio",
-        "citation_key": "doi:10.1103/physrevlett.113.030601"
-      },
-      {
-        "validation_module": "PhysProof.Validation.LandauerLadderTest",
-        "validation_theorem": "PhysProof.landauer_gaudenzi2018_swap_witness_mem_interval",
-        "theory_decl": "PhysProof.CanonicalFeedback.gibbs",
-        "measurement_decl": "PhysProof.landauer_gaudenzi2018_fe8",
-        "citation_key": "doi:10.1038/s41567-018-0070-7"
-      },
-      {
-        "validation_module": "PhysProof.Validation.LandauerLadderTest",
-        "validation_theorem": "PhysProof.landauer_hong2016_swap_witness_mem_interval",
-        "theory_decl": "PhysProof.CanonicalFeedback.gibbs",
-        "measurement_decl": "PhysProof.landauer_hong2016_nanomagnet",
-        "citation_key": "doi:10.1126/sciadv.1501492"
-      }
-    ],
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
-    "benchmarks": [
-      {
-        "experiment": "A bead climbing a spiral staircase by feedback",
-        "bib_key": "Toyabe2010",
-        "citation_key": "doi:10.1038/nphys1821",
-        "year": 2010,
-        "method_apparatus": "A bead in a tilted electric potential, watched by a camera.",
-        "measured_value": "0.28",
-        "error_budget": {
-          "stat_1sigma": "0.04",
-          "sys_1sigma": "combined",
-          "theory_or_model_err": "none"
-        },
-        "agreement_sigma": "10 errors below the limit of 0.693",
-        "falsifies_rivals": [],
-        "indirect_downstream": false,
-        "in_physproof_omnibus": true
-      },
-      {
-        "experiment": "A single-electron demon",
-        "bib_key": "Koski2014",
-        "citation_key": "doi:10.1103/physrevlett.113.030601",
-        "year": 2014,
-        "method_apparatus": "An electron box read out by a sensitive transistor.",
-        "measured_value": "0.30",
-        "error_budget": {
-          "stat_1sigma": "0.15",
-          "sys_1sigma": "combined",
-          "theory_or_model_err": "none"
-        },
-        "agreement_sigma": "2.6 errors below the limit of 0.693",
-        "falsifies_rivals": [],
-        "indirect_downstream": false,
-        "in_physproof_omnibus": true
-      }
-    ],
+    "benchmarks": [],
     "regime_and_breakdown": {
       "validity_envelope": "The system starts in thermal equilibrium and goes through one round of feedback.",
       "where_idealization_breaks": [
@@ -164,7 +86,7 @@
     "glossary_anchors": [
       "landauer-principle"
     ],
-    "try_it": "A perfect yes/no measurement of a fair bit yields ln 2 = 0.693. It can pay for at most 0.693 k_B T of work. The bead experiment got 0.28, which is 40 % of the limit."
+    "try_it": "A perfect yes/no measurement of a fair bit yields ln 2 = 0.693. It can pay for at most 0.693 k_B T of work. In the bead experiment the camera gave 0.22 and the gain was 0.062, which is 28 % of the limit."
   },
   "counterfactuals": [
     {
@@ -184,18 +106,7 @@
     "primary_pillar": "compute-info-silicon",
     "cross_pillar_bridges": []
   },
-  "metrology_si": {
-    "si_dimensions": "J, or units of k_B T",
-    "codata_or_pdg_anchor": "Boltzmann constant, exact in the SI",
-    "characteristic_lab_scale": "0.28 k_B T, about 1.2e-21 J at 300 K",
-    "breakdown_scale": "Feedback faster than the system returns to equilibrium",
-    "falsification_protocol": {
-      "observable_inequality": "W_gained <= k_B T * I(M;X)",
-      "apparatus_class": "A bead or a single electron steered by measurements",
-      "refuting_outcome": "Average work above the information gained",
-      "executable_check_ref": "PhysProof.info_w16_szilard_utilization_partition_and_canonical_headroom_matches_derived"
-    }
-  },
+  "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.CanonicalFeedback.feedback_work_bound",
@@ -209,5 +120,5 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Extend the limit from one round of feedback to many.",
-  "history": "Szilard imagined a one-molecule engine in 1929. Sagawa and Ueda proved general limits with feedback from 2008 on. Toyabe and colleagues built a working demon in 2010."
+  "history": "Szilard imagined a one-molecule engine in 1929. Sagawa and Ueda proved general limits with feedback from 2008 on. Toyabe and colleagues built a working demon in 2010. Koski and colleagues followed in 2014 with a single electron."
 }

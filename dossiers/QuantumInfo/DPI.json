@@ -123,7 +123,7 @@
   "novelty_checked": {
     "date": "2026-12-25",
     "searched": "The QuantumInfo part of the public Physlib repository.",
-    "found": "sandwichedRenyiEntropy_DPI there proves the same inequality, so this page claims an independent proof."
+    "found": "sandwichedRenyiEntropy_DPI there proves the same inequality for alpha >= 1, so this page claims an independent proof."
   },
   "further_reading": [
     {

@@ -90,7 +90,7 @@
     {
       "hypothesis_label": "Joint continuity of multiplication and inversion in str",
       "formal_binder": "[IsTopologicalGroup G]",
-      "what_breaks_if_dropped": "Without continuous multiplication and inversion, the gluing maps need not be continuous.",
+      "what_breaks_if_dropped": "The map that compares two points of one fibre need not be continuous. The gluing maps stay continuous, because the charts are.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

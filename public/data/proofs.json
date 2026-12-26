@@ -801,7 +801,7 @@
       "tier": "PhysProof OS · Stage 3",
       "module": "PhysProofOS.Stage3Sv39Ipc",
       "decl": "PhysProofOS.Stage3Sv39Ipc.stage3_superopt_boots_ok",
-      "summary": "193-insn superopt Stage-3 RV64GC ROM: live 3-level Sv39 (23 walks, ASID 1->2), 7-entry locked PMP, RV64M F_{2^61-1} Wegman-Carter IPC MAC + 1-bit tamper reject + Page Fault (mcause=13) + Vault PMP trap (mcause=5) -> IPC_MAC_REJ_MMU_OK.",
+      "summary": "214-insn superopt Stage-3 RV64GC ROM: live 3-level Sv39 (23 walks, ASID 1->2), 7-entry PMP (5 locked), RV64M F_{2^61-1} Wegman-Carter IPC MAC + 1-bit tamper reject + Page Fault (mcause=13) + Vault PMP trap (mcause=5) -> IPC_MAC_REJ_MMU_OK.",
       "url": "/proof-leanos_stage3_sv39_opt.ndjson.gz",
       "gz_bytes": 3122804,
       "raw_bytes": 20057538
@@ -811,7 +811,7 @@
       "tier": "PhysProof OS · Stage 3",
       "module": "PhysProofOS.Stage3Sv39Ipc",
       "decl": "PhysProofOS.Stage3Sv39Ipc.stage3_booted_pmp_blocks_adversarial_vault_pte",
-      "summary": "Stage-3 Defense-in-Depth: even with a live adversarial Domain-B Sv39 PTE mapping VA 0x1000 -> PA 0x8000_1000, hardware-locked PMP1 blocks Vault exfiltration (mcause=5) while cross-domain VA 0x3000 traps Sv39 (mcause=13).",
+      "summary": "Stage-3 Defense-in-Depth: even with a live adversarial Domain-B Sv39 PTE mapping VA 0x1000 -> PA 0x8000_1000, PMP1 blocks Vault reads from S/U-mode (mcause=5) while cross-domain VA 0x3000 traps Sv39 (mcause=13).",
       "url": "/proof-leanos_stage3_vault_pmp.ndjson.gz",
       "gz_bytes": 3200098,
       "raw_bytes": 20591760
@@ -861,7 +861,7 @@
       "tier": "PhysProof OS · Superopt & CT",
       "module": "PhysProofOS.SuperoptEquiv",
       "decl": "PhysProofOS.SuperoptEquiv.superopt_ct_headline_bundle",
-      "summary": "Universal C-ABI frame-preserving RV64GC superopt & CT bundle: 12->6 branchless Sv39 PTE leaf (-50% size, CT upgrade over rustc 1.100.0), callee-saved/memory-invariance proofs, CT certification of OTP/wc_mac_block/Horner loop, and 6/6 kernel-rejected mutants.",
+      "summary": "Universal C-ABI frame-preserving RV64GC superopt & CT bundle: 12->6 branchless Sv39 PTE leaf (-50% size, CT upgrade over rustc 1.100.0), callee-saved/memory-invariance proofs, CT certification of OTP/wc_mac_block/Horner loop, and kernel-rejected mutants.",
       "url": "/proof-leanos_superopt_equiv.ndjson.gz",
       "gz_bytes": 2599681,
       "raw_bytes": 17113052
@@ -871,7 +871,7 @@
       "tier": "PhysProof OS · Superopt & CT",
       "module": "PhysProofOS.SuperoptCerts",
       "decl": "PhysProofOS.SuperoptCerts.superopt_certs_headline_bundle",
-      "summary": "Offline template-guided RV64I superoptimizer pure-Lean 4 certificates: 4 synthesized branchless CT kernels (encode_pmp_napot_4k 6->5, syscall_authorized 12->5, syscall_required_cap 9->7, stage1_pmpcfg0_is_wx_locked 25->12; 64->35 total, -45.3%) under LeafFuncEquiv + static checkBlockCtOk + 3 kernel-killed mutants (full dynamic LeafFuncAbiCtEquiv CI-gated).",
+      "summary": "Offline template-guided RV64I superoptimizer pure-Lean 4 certificates: 4 synthesized branchless CT kernels (encode_pmp_napot_4k 6->5, syscall_authorized 12->5, syscall_required_cap 9->7, stage1_pmpcfg0_is_wx_locked 25->12; 52->29 total, -44.2%) under LeafFuncEquiv + static checkBlockCtOk + 3 kernel-killed mutants (full dynamic LeafFuncAbiCtEquiv CI-gated).",
       "url": "/proof-leanos_superopt_certs.ndjson.gz",
       "gz_bytes": 3077923,
       "raw_bytes": 20009149
@@ -891,7 +891,7 @@
       "tier": "PhysProof OS · Superopt & CT",
       "module": "PhysProofOS.SuperoptCryptoCerts",
       "decl": "PhysProofOS.SuperoptCryptoCerts.superopt_crypto_certs_headline_bundle",
-      "summary": "Offline CEGIS RV64IM crypto/field/CT superoptimizer pure-Lean 4 certificates: 7 branchless CT kernels (wc_mac_block_p61 48->18 -62.5%, p61_mul 17->13, p61_mod_reduce 10->9, p61_add_mod 8->7, ct_select64 7->6, ct_eq64 5->3, ct_is_zero64 5->2; 100->58 total, -42.0%, zero solver trust) + 4 kernel-killed mutants.",
+      "summary": "Pure-Lean 4 certificates for 7 short branchless CT RV64IM crypto/field/CT kernels, chosen from hand-written candidates (wc_mac_block_p61 48->14, p61_mul 17->9, p61_mod_reduce 10->8, p61_add_mod 8->7, ct_select64 7->6, ct_eq64 5->3, ct_is_zero64 5->2; 100->49 total, zero solver trust) + 4 kernel-killed mutants.",
       "url": "/proof-leanos_superopt_crypto_certs.ndjson.gz",
       "gz_bytes": 2244271,
       "raw_bytes": 14598983
@@ -901,7 +901,7 @@
       "tier": "PhysProof OS · Stage 2",
       "module": "PhysProofOS.Microkernel",
       "decl": "PhysProofOS.Microkernel.microkernel_superopt_boots_ok",
-      "summary": "72-insn superopt RV64GC ECALL microkernel ROM: SYS_OTP_SEAL + zeroize + 3x SYS_UART_PUTC + 5/5 scrubs + Vault trap -> SYS_OK.",
+      "summary": "75-insn superopt RV64GC ECALL microkernel ROM: SYS_OTP_SEAL + zeroize + 3x SYS_UART_PUTC + 5/5 scrubs + Vault trap -> SYS_OK.",
       "url": "/proof-leanos_microkernel_opt.ndjson.gz",
       "gz_bytes": 1003104,
       "raw_bytes": 6460517
@@ -911,7 +911,7 @@
       "tier": "PhysProof OS · Stage 2",
       "module": "PhysProofOS.Microkernel",
       "decl": "PhysProofOS.Microkernel.roundtrip_ecall_noninterference",
-      "summary": "P=NP-invariant round-trip U -> ecall -> M -> mret -> U information-theoretic noninterference over arbitrary U-mode programs.",
+      "summary": "Round-trip U -> ecall -> M -> mret -> U noninterference of the Stage-2 ECALL model for arbitrary U-mode programs: user mode learns only the capability mask and, if it calls SYS_OTP_SEAL, the pad byte.",
       "url": "/proof-leanos_roundtrip_ni.ndjson.gz",
       "gz_bytes": 2600713,
       "raw_bytes": 16690534
@@ -921,7 +921,7 @@
       "tier": "PhysProof OS · Stage 2B",
       "module": "PhysProofOS.SecurityProof",
       "decl": "PhysProofOS.SecurityProof.sv39_vault_unmapped_pmp_layered",
-      "summary": "Defense-in-depth: hardware-locked PMP blocks Secret Vault & M-ROM even under arbitrary adversarial S-mode Sv39 page tables.",
+      "summary": "Defense-in-depth: the PMP blocks Secret Vault & M-ROM even under arbitrary adversarial S-mode Sv39 page tables.",
       "url": "/proof-leanos_sv39_pmp.ndjson.gz",
       "gz_bytes": 1078369,
       "raw_bytes": 6754911
@@ -1021,7 +1021,7 @@
       "tier": "PhysProof-SoC · RTL v0.2",
       "module": "PhysProofSoC.RefinementProof",
       "decl": "PhysProofSoC.RefinementProof.rtl_cycle_vault_noninterference",
-      "summary": "Cycle-accurate wire-level noninterference under live 3-level Sv39 + 8-entry PMP + custom-0: U-mode binaries leak 0 bits of the 4 KB Secret Vault across all cycles, UART, mmuWalks, and Landauer CSRs.",
+      "summary": "Cycle-accurate wire-level noninterference under live 3-level Sv39 + 8-entry PMP + custom-0: in the Lean core model, U-mode code learns nothing about the 4 KB Secret Vault for any number of steps up to the first trap, including UART, mmuWalks, and Landauer CSRs.",
       "url": "/proof-soc_cycle_ni.ndjson.gz",
       "gz_bytes": 2765220,
       "raw_bytes": 17979022
@@ -1051,7 +1051,7 @@
       "tier": "PhysProof-SoC · RTL v0.2",
       "module": "PhysProofSoC.RefinementProof",
       "decl": "PhysProofSoC.RefinementProof.rtl_inst_refines_stepStage3",
-      "summary": "4-phase synchronous RTL FSM (fetch->decode->exec->wb) refines PhysProofISA.Stage3Isa.stepStage3 (RV64IMW + Zicsr + S-mode/Sv39 + 8-entry PMP) identically.",
+      "summary": "The Lean model of the 4-phase core (fetch->decode->exec->wb) refines PhysProofISA.Stage3Isa.stepStage3 for the instructions that both have (RV64I with word instructions, RV64M, Zicsr, S-mode/Sv39, 8-entry PMP).",
       "url": "/proof-soc_stage3_refines.ndjson.gz",
       "gz_bytes": 2291983,
       "raw_bytes": 15360622
@@ -1406,7 +1406,7 @@
       "tier": "PhysProof OS · Superopt & CT",
       "module": "PhysProofOS.SuperoptChaChaPoly",
       "decl": "PhysProofOS.SuperoptChaChaPoly.superopt_chacha20_headline_bundle",
-      "summary": "RFC 8439 ChaCha20 ARX quarter-round constant-time RV64IM superopt certificate: 25->21 insns (-16.0%), official RFC 8439 §2.1.1 test vector, locked-PMP LeafFuncSysCtEquiv across all 4 words + 2 kernel-rejected mutants (rotl 15, secret beq branch; 3,793 decls, 3.14 MiB gz, 3,152 ms 1T Wasm, 0 bv_decide).",
+      "summary": "RFC 8439 ChaCha20 ARX quarter-round constant-time RV64IM superopt certificate: 25->21 insns (-16.0%), official RFC 8439 §2.1.1 test vector, locked-PMP LeafFuncSysCtEquiv across all 4 words + 2 kernel-rejected mutants (rotl 15, secret beq branch; 0 bv_decide).",
       "url": "/proof-leanos_superopt_chacha20.ndjson.gz",
       "gz_bytes": 2625903,
       "raw_bytes": 17168041
@@ -1416,7 +1416,7 @@
       "tier": "PhysProof OS · Superopt & CT",
       "module": "PhysProofOS.SuperoptChaChaPoly",
       "decl": "PhysProofOS.SuperoptChaChaPoly.superopt_poly1305_headline_bundle",
-      "summary": "RFC 8439 Poly1305 F_{2^130-5} 5x26-bit carry propagation & branchless conditional subtraction RV64IM superopt certificate: 67->55 insns (-17.9%), exact boundary c=2^130-5->0 witness, locked-PMP LeafFuncSysCtEquiv across all 5 limbs + 2 kernel-rejected mutants (2^130-4 modulus, secret ld; 3,957 decls, 3.43 MiB gz, 4,260 ms 1T Wasm, 0 bv_decide).",
+      "summary": "RFC 8439 Poly1305 F_{2^130-5} 5x26-bit carry propagation & branchless conditional subtraction RV64IM superopt certificate: 67->55 insns (-17.9%), exact boundary c=2^130-5->0 witness, locked-PMP LeafFuncSysCtEquiv across all 5 limbs + 2 kernel-rejected mutants (2^130-4 modulus, secret ld; 0 bv_decide).",
       "url": "/proof-leanos_superopt_poly1305.ndjson.gz",
       "gz_bytes": 2919981,
       "raw_bytes": 19066232
@@ -1435,10 +1435,10 @@
     },
     {
       "key": "soc_q411_mac_tile_cic0",
-      "tier": "physproof-system · SoC Pure CIC_0 (<200ms)",
+      "tier": "PhysProofSoC · Tier-0 CIC₀ (<200ms)",
       "module": "PhysProofSoC.Q411MacTile",
       "decl": "PhysProofSoC.Q411MacTile.soc015_q411_mac_tile_headline_bundle",
-      "summary": "SOC-015 Pure-CIC_0 Q4.11 Int64 MAC silicon tile: exact split-K=8..1 associativity, lane-swap invariance, universal [-32768,32767] saturation, 4,096-term Int64 headroom, constant 4-cycle timing & 4/4 hardware mutants refuted [Tier-0 Pure CIC_0: 381 cone decls, 0 axioms, 0 quots, 0 opaques, 151.1 ms in nanoda_lib Wasm].",
+      "summary": "Tier-0 Pure CIC_0 (0/0/0) SOC-015 widened saturating Q4.11->Int64 systolic MAC tile: 0-ULP split-K=8 == split-K=1 & arbitrary tree associativity, universal saturation, 4,096-term Int64 headroom, SOC-012 constant-time data-oblivious 4-cycle schedule, and 4/4 hardware mutants refuted.",
       "url": "/proof-soc_q411_mac_tile_cic0.ndjson.gz",
       "gz_bytes": 107712,
       "raw_bytes": 679735,
@@ -1447,10 +1447,10 @@
     },
     {
       "key": "leanos_pcc_wire_gate_cic0",
-      "tier": "physproof-system · OS Pure CIC_0 (<200ms)",
+      "tier": "PhysProof OS · Tier-0 CIC₀ (<200ms)",
       "module": "PhysProofOS.PccWireGate0",
       "decl": "PhysProofOS.PccWireGate0.pcc_wire_gate0_headline_bundle",
-      "summary": "PP-0260 Pure-CIC_0 Stage-0 PCC wire boundary gate: exact fixed-width little-endian codec bijection, zero-authority CoT/weights invariance, pre-actuation safety, and 4/4 JSON differential attacks killed (duplicate keys, >2^53 float drift, NUL truncation) [Tier-0 Pure CIC_0: 378 cone decls, 0 axioms, 0 quots, 0 opaques, 131.8 ms in nanoda_lib Wasm].",
+      "summary": "Tier-0 Pure CIC_0 (0/0/0) Two-Speed Canonical Binary Wire Reference Monitor (PP-0260, Verified ROM #9): bijective little-endian wire codec, zero-authority CoT/weights invariance, pre-actuation actus reus safety, and 4/4 JSON wire differentials (duplicate-key, 2^53+1, NUL, trailing bytes) constructively killed.",
       "url": "/proof-leanos_pcc_wire_gate_cic0.ndjson.gz",
       "gz_bytes": 103987,
       "raw_bytes": 654421,
@@ -1459,10 +1459,10 @@
     },
     {
       "key": "leanos_q411_pcbm_compiler_cic0",
-      "tier": "physproof-system · OS Pure CIC_0 (<200ms)",
+      "tier": "PhysProof OS · Tier-0 CIC₀ (<200ms)",
       "module": "PhysProofOS.Q411PcbmCompiler0",
       "decl": "PhysProofOS.Q411PcbmCompiler0.q411_pcbm_compiler0_headline_bundle",
-      "summary": "PP-0260 Pure-CIC_0 straight-line branchless RV64IM Q4.11 Simplex compiler & zero-trust validator soundness (`validateQ411Pcbm0_sound`) with 3/3 compiler mutants refuted [Tier-0 Pure CIC_0: 223 cone decls, 0 axioms, 0 quots, 0 opaques, 112.0 ms in nanoda_lib Wasm].",
+      "summary": "Tier-0 Pure CIC_0 (0/0/0) zero-trust Q4.11 ReLU MLP + Simplex RV64IM .pcbm translation validator: universal branchless lowering refinement (0% Python codegen TCB), authorized ECALL exit (a7=93), and 3/3 compiler mutants (1-LSB weight tamper, dropped ReLU, bypassed Simplex fallback) killed.",
       "url": "/proof-leanos_q411_pcbm_compiler_cic0.ndjson.gz",
       "gz_bytes": 94627,
       "raw_bytes": 599561,

@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
-      "PhysProof.aharonov_bohm_no_effect_falsified"
+      "PhysProof.aharonov_bohm_half_period_falsified"
     ],
     "audit_notes": "Deterministic kernel_only harness audit (28 decls, grade=none)."
   },
@@ -94,7 +94,7 @@
     "os_rom": null,
     "featured_decls": [
       {
-        "decl": "aharonov_bohm_phase_ratio",
+        "decl": "aharonov_bohm_flux_period_ratio",
         "role": "primary"
       }
     ]

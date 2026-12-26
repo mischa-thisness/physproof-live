@@ -112,7 +112,7 @@
   },
   "metrology_si": {
     "si_dimensions": "1 (dimensionless gravitational-wave strain h)",
-    "codata_or_pdg_anchor": "CODATA 2022 G = 6.67430(15)e-11 m^3 kg^-1",
+    "codata_or_pdg_anchor": "CODATA 2022 G = 6.67430(15)e-11 m^3 kg^-1 s^-2",
     "characteristic_lab_scale": "4 km Fabry-Perot interferometer arms",
     "breakdown_scale": "Nonlinear merger-peak transients at Delta t",
     "falsification_protocol": {

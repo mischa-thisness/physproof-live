@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
-      "PhysProof.hogan_prediction_not_consistent_with_null_band"
+      "PhysProof.hogan_noise_level_falsified"
     ],
     "audit_notes": "Deterministic kernel_only harness audit (42 decls, grade=none)."
   },
