@@ -318,7 +318,8 @@ export function createLiveMachines(root, d) {
     });
     box.append(head);
     let per = 1;
-    if (m.modules.length) {
+    // Also before the list of files is loaded, so that the row doesn't grow when it comes.
+    if (m.built) {
       const tape = tapeNode(m);
       per = tape.per;
       box.append(tape.bar);
