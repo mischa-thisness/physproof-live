@@ -355,7 +355,7 @@ const KEY_TIPS = new Map([
     'Anti-Goodhart Guard Mutants Killed',
     'TIER-A RATCHET',
     'pure',
-    'guards/guard_mutation.py deliberately sabotages Forge\'s own safety guards in many ways (e.g., weakening path quarantine or skipping prelude checks) on both Ubuntu and Windows CI and requires a 100% kill rate.',
+    'guards/guard_mutation.py deliberately sabotages Forge\'s own safety guards in many ways (e.g., weakening path quarantine or skipping prelude checks) on every change and requires a 100% kill rate.',
     'Even the safety guards themselves are stress-tested with deliberate sabotage attempts to prove they cannot silently break.'
   )],
   ['planted_z233_transpose_mutant_rejected', tip(
