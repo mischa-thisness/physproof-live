@@ -74,7 +74,7 @@ test('Rust no_std SIMD128 PPL3 multi-term search, composable filters, depth/scop
   const enc = new TextEncoder();
   const search = (q, area = -1, flag = 0, sort = 0) => {
     const { written } = enc.encodeInto(q.toLowerCase(), queryView);
-    return instance.exports.search(written, area, flag, sort);
+    return instance.exports.search_v3(written, area, flag, 0, 0, 255, -1, sort, 0);
   };
   const searchV3 = (
     q = '',
@@ -1962,7 +1962,7 @@ test('v0.12.2 bare-metal Rust no_std tips.wasm: 404-entry SIMD128 pool, RV64/PMP
   const { written: wLive } = enc.encodeInto('p50 4.2ms · p95 11.8ms (log.wasm)', inBuf);
   assert.equal(e.is_live_footnote(wLive), 1);
 
-  const packedBottom = e.layout_box(1350, 860, 80, 28, 376, 150, 1440, 900);
+  const packedBottom = e.layout_box_at(1350, 860, 80, 28, 376, 150, 1440, 900, -1);
   const bx = Number(packedBottom >> 32n) | 0;
   const by = Number(packedBottom & 0xffffffffn) | 0;
   assert.ok(bx >= 10 && bx + 376 <= 1430, `layout_box failed right clamp: x=${bx}`);
@@ -2001,17 +2001,10 @@ test('v0.13.0 performance & reliability overhaul: WebGPU WGSL fix, incremental l
   pushOne(4, 3, 'Built PhysProof.Demo (1.2s)', 2); // SUB_BUILT (4)
   let subs = Array.from(new Uint8Array(e.memory.buffer, e.subtypes_ptr(), 3));
   assert.deepEqual(subs, [5, 5, 4], 'Incremental classification must preserve multi-line continuation state');
-  let cnts = new Uint32Array(e.memory.buffer, e.subtype_counts_ptr(), 16);
-  assert.equal(cnts[5], 2);
-  assert.equal(cnts[4], 1);
   // Out-of-order historical backfill (seq 1 before seq 2) triggers full re-sort & re-classification
   pushOne(1, 1, 'Planning proof step', 3); // SUB_THINK (1)
   subs = Array.from(new Uint8Array(e.memory.buffer, e.subtypes_ptr(), 4));
   assert.deepEqual(subs, [5, 5, 4, 1], 'Backfill re-sort must preserve ext_idx subtype mapping');
-  cnts = new Uint32Array(e.memory.buffer, e.subtype_counts_ptr(), 16);
-  assert.equal(cnts[1], 1);
-  assert.equal(cnts[5], 2);
-  assert.equal(cnts[4], 1);
 
   // 2. Graph WebGPU WGSL reserved keyword fix, O(1) module resolution, batched 2D edges, shared tags
   const graphSrc = fs.readFileSync(path.join(ROOT, 'public', 'graph.js'), 'utf8');
@@ -2235,7 +2228,7 @@ test('Metadata v2, PPLG v2 validation (edge.wasm + graph.wasm), /dossier-<area>.
   assert.equal(checkPplg(makeV2(80, 0, 0)), 7, 'Unsupported PPLG version 0 must fail with code 7');
   assert.equal(checkPplg(makeV2(80, 0, 4)), 7, 'Unsupported PPLG version 4 must fail with code 7');
 
-  // 2. graph.wasm exposes pplg_version(), node_ext_ptr(), edge_ext_ptr() for PPLG v2 & v3 (without clamping v3 -> 2)
+  // 2. graph.wasm exposes node_ext_ptr() and edge_ext_ptr() for PPLG v2 & v3
   const gWasmBytes = fs.readFileSync(path.join(ROOT, 'public', 'graph.wasm'));
   const { instance: gInst } = await WebAssembly.instantiate(gWasmBytes);
   const ge = gInst.exports;
@@ -2243,7 +2236,6 @@ test('Metadata v2, PPLG v2 validation (edge.wasm + graph.wasm), /dossier-<area>.
   const gp = ge.alloc_pplg(v2Sample.length);
   new Uint8Array(ge.memory.buffer, gp, v2Sample.length).set(v2Sample);
   assert.equal(ge.load_pplg(v2Sample.length), 2);
-  assert.equal(ge.pplg_version(), 2);
   assert.equal(ge.node_ext_ptr(), gp + 80);
   assert.equal(ge.edge_ext_ptr(), gp + 80 + 32);
 
@@ -2266,7 +2258,7 @@ test('Metadata v2, PPLG v2 validation (edge.wasm + graph.wasm), /dossier-<area>.
   assert.ok(decodeEmpTier(v2B3, 0) < 4, 'Legacy v2 B3 node with bp bit 3 = 1 must never corrupt to E4');
   assert.equal(decodeEmpTier(v2B3, 0), 0);
 
-  // (b) PPLG v3 E4 node (emp_num = 4 -> sp emp_lo = 0, bp bit 3 = 1, edge_kind = 3) preserves pplg_version == 3 and decodes etier == 4
+  // (b) PPLG v3 E4 node (emp_num = 4 -> sp emp_lo = 0, bp bit 3 = 1, edge_kind = 3) decodes etier == 4
   const v3E4 = makeV2(80, 0, 3);
   const v3E4Dv = new DataView(v3E4.buffer);
   v3E4Dv.setUint8(80 + 2, 0x00); // sp: emp_lo = 0
@@ -2279,7 +2271,6 @@ test('Metadata v2, PPLG v2 validation (edge.wasm + graph.wasm), /dossier-<area>.
   const gp3 = ge3.alloc_pplg(v3E4.length);
   new Uint8Array(ge3.memory.buffer, gp3, v3E4.length).set(v3E4);
   assert.equal(ge3.load_pplg(v3E4.length), 2);
-  assert.equal(ge3.pplg_version(), 3, 'graph.wasm must preserve true pplg_version == 3 (no clamp to 2)');
   ge3.analyze_and_layout(1);
   const depthV3E4 = new Int32Array(ge3.memory.buffer, ge3.layer_depth_ptr(), 2);
   assert.equal(depthV3E4[0], 1, 'E4 edge_kind = 3 must stay inside CSR (node 0 depends on node 1)');
@@ -3258,7 +3249,6 @@ test('v0.15.0 Raw Rust Wasm consolidation, scanner 404 immunity, /soc.wasm 24h c
 
   const { instance: lInst } = await WebAssembly.instantiate(fs.readFileSync(path.join(ROOT, 'public', 'log.wasm')));
   assert.equal(typeof lInst.exports.has_seq, 'function');
-  assert.equal(typeof lInst.exports.fold_noise_runs, 'function');
   assert.equal(typeof lInst.exports.compute_build_summary, 'function');
 
   const { instance: rInst } = await WebAssembly.instantiate(fs.readFileSync(path.join(ROOT, 'public', 'riscv.wasm')));

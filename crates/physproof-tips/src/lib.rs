@@ -583,9 +583,6 @@ fn resolve_badge(norm: &[u8], flags: u32) -> u32 {
         if bytes_eq(norm, b"PROVED") {
             return find_exact(KIND_BADGE, b"SUPEROPT_PROVED");
         }
-        if bytes_eq(norm, b"REJECTED") {
-            return find_exact(KIND_BADGE, b"SUPEROPT_REJECTED");
-        }
     }
     if find_exact(KIND_BADGE, norm) != 0 {
         return 1;
@@ -706,13 +703,7 @@ const PILL_RULES: &[u8] = pack_rules![
     ("C", "LEAN4EXPORT", "pill.export"),
     ("E", "LEAN 4 KERNEL", "pill.leankernel"),
     ("C", "23 TOOLS", "pill.mcp_tools"),
-    ("C", "22 TOOLS", "pill.mcp_tools"),
-    ("C", "16 TOOLS", "pill.mcp_tools"),
-    ("C", "14 TOOLS", "pill.mcp_tools"),
-    ("C", "10 TOOLS", "pill.mcp_tools"),
-    ("C", "9 TOOLS", "pill.mcp_tools"),
     ("E", "DELTA OVERLAY", "pill.delta_overlay"),
-    ("C", "3 VERIFIED PILLARS", "pill.pillars3"),
     ("C", "RATCHET", "pill.ratchet"),
     ("C", "FRONTIER", "pill.frontier"),
     ("E", "LOCKSTEP F64", "pill.lockstep"),
@@ -795,20 +786,7 @@ const ID_ALIASES: &[u8] = pack_rules![
     ("\x01", "live-rate-telemetry", "live-rate"),
     ("\x01", "ctrl-h-val", "ctrl-h-slider"),
     ("\x01", "index-cell-clear", "index-cell-pill"),
-    ("\x02", "radar-view-agents", "cohort:agents"),
-    ("\x02", "radar-view-bots", "cohort:bots"),
     ("\x01", "shortcuts-close", "shortcuts-btn"),
-];
-
-const ATTR_ALIASES: &[u8] = pack_rules![
-    ("\x02", "lens:constr", "lens:constructive"),
-    ("\x02", "stackJump:telemetry", "stack:L7"),
-    ("\x02", "stackJump:agents-pop", "stack:MCP"),
-    ("\x02", "stackJump:index", "stack:L6"),
-    ("\x02", "stackJump:verify", "stack:L5"),
-    ("\x02", "stackJump:riscv", "stack:L4"),
-    ("\x02", "stackJump:soc", "stack:L2"),
-    ("\x01", "stackJump:journal-threads", "stack-threads-jump"),
 ];
 
 const TH_ALIASES: &[u8] = pack_rules![
@@ -821,14 +799,6 @@ const TH_ALIASES: &[u8] = pack_rules![
     ("E", "STATUS / \u{0394}H\u{0303}", "BASIN / TRAP"),
     ("E", "COMPILED LEAN MODULE", "LEAN MODULE"),
     ("P", "GUM MEASURED", "GUM MEASURED"),
-];
-
-const SEC_HDR_ALIASES: &[u8] = pack_rules![
-    ("P", "4\u{00D7}5 E \u{00D7} B", "4 \u{00D7} 5 E \u{00D7} B VERIFICATION FRONTIER"),
-    ("P", "VERTICAL L6", "VERTICAL FULL-STACK PROOF THREADS"),
-    ("P", "NS16550A UART0", "UART0 \u{00B7} RISCV.WASM"),
-    ("P", "UART0 SERIAL OUTPUT", "UART0 \u{00B7} SOC.WASM"),
-    ("P", "LIVE BROWSERS & VIEWPORTS", "LIVE SESSIONS \u{00B7} BROWSERS & AGENTS"),
 ];
 
 // ---------------------------------------------------------------------------
@@ -911,11 +881,7 @@ pub extern "C" fn resolve(kind: u32, len: u32, flags: u32) -> u32 {
             let h = find_exact(KIND_ID, raw);
             return if h != 0 { h } else { lookup_aliases(raw, ID_ALIASES) };
         }
-        if k == KIND_ATTR {
-            let h = find_exact(KIND_ATTR, raw);
-            return if h != 0 { h } else { lookup_aliases(raw, ATTR_ALIASES) };
-        }
-        if k == KIND_KEY {
+        if k == KIND_KEY || k == KIND_ATTR {
             return find_exact(k, raw);
         }
         if k == KIND_RV_PMP {
@@ -937,10 +903,7 @@ pub extern "C" fn resolve(kind: u32, len: u32, flags: u32) -> u32 {
                 let h = find_exact(KIND_TH, norm);
                 if h != 0 { h } else { lookup_rules(norm, KIND_TH, TH_ALIASES) }
             }
-            KIND_SEC_HDR => {
-                let h = find_prefix(KIND_SEC_HDR, norm);
-                if h != 0 { h } else { lookup_rules(norm, KIND_SEC_HDR, SEC_HDR_ALIASES) }
-            }
+            KIND_SEC_HDR => find_prefix(KIND_SEC_HDR, norm),
             KIND_BUILD_SPEC => {
                 if starts_with(norm, b"BUILD TARGETS") || starts_with(norm, b"REQUESTED BUILD TARGETS") {
                     return find_exact(KIND_BUILD_SPEC, b"BUILD TARGETS");
@@ -1005,9 +968,7 @@ pub extern "C" fn layout_box_at(
     let anchor_x = if rw > 280 && ptr_x >= 0 {
         let lo = rx + 24;
         let hi = rx + rw - 24;
-        if hi < lo {
-            rx + rw / 2
-        } else if ptr_x < lo {
+        if ptr_x < lo {
             lo
         } else if ptr_x > hi {
             hi
@@ -1027,16 +988,3 @@ pub extern "C" fn layout_box_at(
     (((x as u32) as u64) << 32) | ((y as u32) as u64)
 }
 
-#[unsafe(no_mangle)]
-pub extern "C" fn layout_box(
-    rx: i32,
-    ry: i32,
-    rw: i32,
-    rh: i32,
-    tip_w: i32,
-    tip_h: i32,
-    vw: i32,
-    vh: i32,
-) -> u64 {
-    layout_box_at(rx, ry, rw, rh, tip_w, tip_h, vw, vh, -1)
-}

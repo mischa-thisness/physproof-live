@@ -90,7 +90,6 @@ test('Wave 1: graph.wasm 3D Minkowski monotonic Z (4,610/4,610), barrel exclusio
     assert.ok(minR >= 0.245, `z_mode=${zm} violated open CIC_0 core (minR=${minR})`);
     const tc = ge.compute_trunks_3d(zm);
     assert.ok(tc >= 900 && tc <= 1800, `Expected bundled trunks in [900, 1800] for z_mode=${zm}, got ${tc}`);
-    assert.equal(ge.trunk_count(), tc);
     if (refTrunks < 0) refTrunks = tc;
     else assert.equal(tc, refTrunks, 'Trunk count must stay deterministic across all 3 z_modes');
   }

@@ -29,7 +29,6 @@ pub const REG_STATUS_POLL: u32 = 2;
 pub const REG_W1C_IRQ: u32 = 3;
 pub const REG_DMA_RING_BASE: u32 = 4;
 pub const REG_DOORBELL: u32 = 5;
-pub const REG_DATA_FIFO: u32 = 6;
 
 // Induced Mealy FSM states
 pub const ST_RESET: u32 = 0;
@@ -60,62 +59,6 @@ impl VmtEvent {
             pc_hash: 0,
             flags: 0,
             irq_vec: 0,
-        }
-    }
-}
-
-#[repr(C)]
-#[derive(Clone, Copy)]
-pub struct RegSummary {
-    pub phys_addr_lo: u32,
-    pub phys_addr_hi: u32,
-    pub class_id: u32,
-    pub reads: u32,
-    pub writes: u32,
-    pub last_val_lo: u32,
-    pub last_val_hi: u32,
-    pub confidence_pct: u32,
-}
-
-impl RegSummary {
-    const fn zero() -> Self {
-        Self {
-            phys_addr_lo: 0,
-            phys_addr_hi: 0,
-            class_id: 0,
-            reads: 0,
-            writes: 0,
-            last_val_lo: 0,
-            last_val_hi: 0,
-            confidence_pct: 0,
-        }
-    }
-}
-
-#[repr(C)]
-#[derive(Clone, Copy)]
-pub struct FsmTransition {
-    pub from_state: u32,
-    pub to_state: u32,
-    pub event_idx: u32,
-    pub reg_class: u32,
-    pub phys_addr_lo: u32,
-    pub value_lo: u32,
-    pub barrier_ok: u32,
-    pub iommu_ok: u32,
-}
-
-impl FsmTransition {
-    const fn zero() -> Self {
-        Self {
-            from_state: 0,
-            to_state: 0,
-            event_idx: 0,
-            reg_class: 0,
-            phys_addr_lo: 0,
-            value_lo: 0,
-            barrier_ok: 1,
-            iommu_ok: 1,
         }
     }
 }
@@ -162,8 +105,6 @@ const MAX_TRANS: usize = 32;
 
 static mut EVENTS: [VmtEvent; MAX_EVENTS] = [VmtEvent::zero(); MAX_EVENTS];
 static mut EVENT_COUNT: usize = 0;
-static mut REGS: [RegSummary; MAX_REGS] = [RegSummary::zero(); MAX_REGS];
-static mut TRANS: [FsmTransition; MAX_TRANS] = [FsmTransition::zero(); MAX_TRANS];
 static mut STATS: TraceStats = TraceStats::zero();
 
 fn push_ev(ts: u64, addr: u64, val: u64, pc: u32, flags: u16, irq: u16) {
@@ -286,7 +227,7 @@ pub extern "C" fn trace_run_classifier(limit: u32) -> u32 {
 
         // Pass 1: Aggregate per-register access statistics and infer archetype
         let mut r_addrs = [0u64; MAX_REGS];
-        let mut r_reads = [0u32; MAX_REGS];
+        let mut r_class = [0u32; MAX_REGS];
         let mut r_writes = [0u32; MAX_REGS];
         let mut r_consec_reads = [0u32; MAX_REGS];
         let mut r_max_consec = [0u32; MAX_REGS];
@@ -333,7 +274,6 @@ pub extern "C" fn trace_run_classifier(limit: u32) -> u32 {
                     r_writes[idx] += 1;
                     r_consec_reads[idx] = 0;
                 } else {
-                    r_reads[idx] += 1;
                     r_consec_reads[idx] += 1;
                     if r_consec_reads[idx] > r_max_consec[idx] {
                         r_max_consec[idx] = r_consec_reads[idx];
@@ -350,29 +290,19 @@ pub extern "C" fn trace_run_classifier(limit: u32) -> u32 {
         // Assign classified register archetypes & confidence scores
         let mut r = 0;
         while r < reg_n {
-            let (cls, conf) = if r_w1c_hits[r] > 0 {
-                (REG_W1C_IRQ, 99)
+            r_class[r] = if r_w1c_hits[r] > 0 {
+                REG_W1C_IRQ
             } else if r_dma_ptr[r] > 0 {
-                (REG_DMA_RING_BASE, 98)
+                REG_DMA_RING_BASE
             } else if r_mono_inc[r] > 0 {
-                (REG_DOORBELL, 97)
+                REG_DOORBELL
             } else if r_max_consec[r] >= 2 {
                 st.poll_loops_bounded += 1;
-                (REG_STATUS_POLL, 96)
+                REG_STATUS_POLL
             } else if r_iommu_ctrl[r] > 0 || r_writes[r] > 0 {
-                (REG_CONFIG_CTRL, 94)
+                REG_CONFIG_CTRL
             } else {
-                (REG_STATUS_POLL, 85)
-            };
-            REGS[r] = RegSummary {
-                phys_addr_lo: r_addrs[r] as u32,
-                phys_addr_hi: (r_addrs[r] >> 32) as u32,
-                class_id: cls,
-                reads: r_reads[r],
-                writes: r_writes[r],
-                last_val_lo: r_last_val[r] as u32,
-                last_val_hi: (r_last_val[r] >> 32) as u32,
-                confidence_pct: conf,
+                REG_STATUS_POLL
             };
             r += 1;
         }
@@ -390,7 +320,7 @@ pub extern "C" fn trace_run_classifier(limit: u32) -> u32 {
             let mut k = 0;
             while k < reg_n {
                 if r_addrs[k] == ev.phys_addr {
-                    reg_cls = REGS[k].class_id;
+                    reg_cls = r_class[k];
                     break;
                 }
                 k += 1;
@@ -427,16 +357,6 @@ pub extern "C" fn trace_run_classifier(limit: u32) -> u32 {
             }
 
             if (next_state != cur_state || bar_ok == 0 || iom_ok == 0) && t_count < MAX_TRANS {
-                TRANS[t_count] = FsmTransition {
-                    from_state: cur_state,
-                    to_state: next_state,
-                    event_idx: idx as u32,
-                    reg_class: reg_cls,
-                    phys_addr_lo: ev.phys_addr as u32,
-                    value_lo: ev.value as u32,
-                    barrier_ok: bar_ok,
-                    iommu_ok: iom_ok,
-                };
                 t_count += 1;
                 cur_state = next_state;
             }
@@ -447,21 +367,6 @@ pub extern "C" fn trace_run_classifier(limit: u32) -> u32 {
         st.final_state = cur_state;
         st.hcd_valid
     }
-}
-
-#[unsafe(no_mangle)]
-pub extern "C" fn trace_events_ptr() -> u32 {
-    core::ptr::addr_of!(EVENTS) as u32
-}
-
-#[unsafe(no_mangle)]
-pub extern "C" fn trace_regs_ptr() -> u32 {
-    core::ptr::addr_of!(REGS) as u32
-}
-
-#[unsafe(no_mangle)]
-pub extern "C" fn trace_fsm_ptr() -> u32 {
-    core::ptr::addr_of!(TRANS) as u32
 }
 
 #[unsafe(no_mangle)]

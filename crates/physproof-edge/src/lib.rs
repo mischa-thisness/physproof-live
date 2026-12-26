@@ -156,14 +156,8 @@ pub unsafe extern "C" fn validate_pplg(len: u32) -> u32 {
             if ext_off < edges_end || (ext_off & 15) != 0 {
                 return 8;
             }
-            let node_ext_bytes = match node_count.checked_mul(16) {
-                Some(v) => v,
-                None => return 8,
-            };
-            let edge_ext_bytes = match edge_count.checked_mul(4) {
-                Some(v) => v,
-                None => return 8,
-            };
+            let node_ext_bytes = node_count * 16;
+            let edge_ext_bytes = edge_count * 4;
             let ext_end = match ext_off
                 .checked_add(node_ext_bytes)
                 .and_then(|v| v.checked_add(edge_ext_bytes))
@@ -287,10 +281,7 @@ pub unsafe extern "C" fn validate_pple(len: u32) -> u32 {
             if ep_count > 500_000 || cell_count > 250_000 {
                 return 4;
             }
-            let ep_bytes = match ep_count.checked_mul(96) {
-                Some(v) => v,
-                None => return 4,
-            };
+            let ep_bytes = ep_count * 96;
             let ep_end = match ep_off.checked_add(ep_bytes) {
                 Some(v) => v,
                 None => return 4,
@@ -299,10 +290,7 @@ pub unsafe extern "C" fn validate_pple(len: u32) -> u32 {
                 return 4;
             }
 
-            let cell_bytes = match cell_count.checked_mul(32) {
-                Some(v) => v,
-                None => return 5,
-            };
+            let cell_bytes = cell_count * 32;
             let cells_end = match cells_off.checked_add(cell_bytes) {
                 Some(v) => v,
                 None => return 5,
@@ -365,10 +353,7 @@ pub unsafe extern "C" fn validate_pple(len: u32) -> u32 {
             if node_count > 1_000_000 {
                 return 4;
             }
-            let node_bytes = match node_count.checked_mul(48) {
-                Some(v) => v,
-                None => return 4,
-            };
+            let node_bytes = node_count * 48;
             let nodes_end = match nodes_off.checked_add(node_bytes) {
                 Some(v) => v,
                 None => return 4,
@@ -829,44 +814,28 @@ const MACHINE_ACCEPT_BLOB: &[u8] = concat!(
 
 #[inline(always)]
 unsafe fn ascii_lowercase_inplace(ptr: *mut u8, len: usize) {
-    #[cfg(target_feature = "simd128")]
-    {
-        use core::arch::wasm32::{
-            u8x16_ge, u8x16_le, u8x16_splat, v128, v128_and, v128_load, v128_or, v128_store,
-        };
-        let v_a = u8x16_splat(b'A');
-        let v_z = u8x16_splat(b'Z');
-        let v_bit = u8x16_splat(0x20);
-        let mut i = 0usize;
-        while i + 16 <= len {
-            let p = unsafe { ptr.add(i) } as *mut v128;
-            let v = unsafe { v128_load(p) };
-            let mask = v128_and(u8x16_ge(v, v_a), u8x16_le(v, v_z));
-            let lower = v128_or(v, v128_and(mask, v_bit));
-            unsafe { v128_store(p, lower) };
-            i += 16;
-        }
-        while i < len {
-            let p = unsafe { ptr.add(i) };
-            let b = unsafe { *p };
-            if b.is_ascii_uppercase() {
-                unsafe { *p = b | 0x20 };
-            }
-            i += 1;
-        }
-        return;
+    use core::arch::wasm32::{
+        u8x16_ge, u8x16_le, u8x16_splat, v128, v128_and, v128_load, v128_or, v128_store,
+    };
+    let v_a = u8x16_splat(b'A');
+    let v_z = u8x16_splat(b'Z');
+    let v_bit = u8x16_splat(0x20);
+    let mut i = 0usize;
+    while i + 16 <= len {
+        let p = unsafe { ptr.add(i) } as *mut v128;
+        let v = unsafe { v128_load(p) };
+        let mask = v128_and(u8x16_ge(v, v_a), u8x16_le(v, v_z));
+        let lower = v128_or(v, v128_and(mask, v_bit));
+        unsafe { v128_store(p, lower) };
+        i += 16;
     }
-    #[cfg(not(target_feature = "simd128"))]
-    {
-        let mut i = 0usize;
-        while i < len {
-            let p = unsafe { ptr.add(i) };
-            let b = unsafe { *p };
-            if b.is_ascii_uppercase() {
-                unsafe { *p = b | 0x20 };
-            }
-            i += 1;
+    while i < len {
+        let p = unsafe { ptr.add(i) };
+        let b = unsafe { *p };
+        if b.is_ascii_uppercase() {
+            unsafe { *p = b | 0x20 };
         }
+        i += 1;
     }
 }
 
@@ -1591,10 +1560,7 @@ pub unsafe extern "C" fn ssr_hydrate_html(html_len: u32, meta_len: u32) -> u32 {
 
         macro_rules! reserve_out {
             ($extra:expr) => {{
-                let need = match o.checked_add($extra) {
-                    Some(v) => v,
-                    None => return 0,
-                };
+                let need = o + $extra;
                 if need > out_cap {
                     if need > MAX_SSR_OUT {
                         return 0;

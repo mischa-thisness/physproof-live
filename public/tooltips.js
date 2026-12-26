@@ -150,7 +150,6 @@ function resolveElement(w, el) {
   if (cl.contains('stack-row') || cl.contains('j-thread-layer')) {
     const lbl = (el.querySelector('.stack-l,.j-layer-tag')?.textContent || '').trim();
     if (lbl && (r = queryWasm(w, KIND_ATTR, 'stack:' + lbl))) return r;
-    if (ds.stackJump && (r = queryWasm(w, KIND_ATTR, 'stackJump:' + ds.stackJump))) return r;
   }
   if (cl.contains('eb-cell-g')) {
     const cell = el.getAttribute('data-cell') || '';
@@ -334,9 +333,7 @@ export async function initTooltips(initialHoverEl = null, ctx = null) {
       tipEl.offsetWidth || 400, tipEl.offsetHeight || 136,
       window.innerWidth || 1280, window.innerHeight || 720,
     ];
-    const packed = typeof w.e.layout_box_at === 'function'
-      ? w.e.layout_box_at(...args, fromFocus ? -1 : lastClientX)
-      : w.e.layout_box(...args);
+    const packed = w.e.layout_box_at(...args, fromFocus ? -1 : lastClientX);
     tipEl.style.transform = `translate3d(${Number(packed >> 32n) | 0}px,${Number(packed & 0xffffffffn) | 0}px,0)`;
     tipEl.classList.add('is-visible');
 
