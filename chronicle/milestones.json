@@ -25,6 +25,103 @@
   },
   "milestones": [
     {
+      "id": "repeated-and-unsupported-values",
+      "short_label": "Repeats and unsupported values leave",
+      "date_utc": "2026-12-26T08:28:36Z",
+      "title": "Thirteen repeated entries and nine unsupported values leave the registry of measurements",
+      "summary": "The registry of measured values goes from 178 predictions to 156, for two separate reasons. Thirteen entries only repeated a measurement that stays under another name, so nothing is lost with them. Nine had no support for the stored value: eight are not in the paper they named, or mean something else there, and one, the jump temperature of a thin helium film (Bishop and Reppy), left because its paper could not be opened, not because it is known to be wrong. Five values now come from papers that print them, for example the visibility of the two-photon dip, 0.80 +/- 0.09 (Zhang 2010). Six refutations used made-up numbers from tests and no longer count, so refutations go from 83 to 72 and bands from 45 to 43. The page on the information engine loses its laboratory grade, because its 28 % is an efficiency and not a work.",
+      "commits": {
+        "physproof": "6afc8c94961ebd45a3fd4993ee5a8e44d11aa717",
+        "physproof_system": "306151d7",
+        "physproof_live": "1a7387a9"
+      },
+      "feed": {
+        "tag": "DISPATCH",
+        "title": "Thirteen measurements were counted twice, and nine lacked support.",
+        "text": "156 of 178 predictions are left. Each repeated measurement still counts once. Of the nine others, the one for a thin helium film left only because its paper could not be opened. Nobody has shown that it is wrong."
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.72",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The full build on stock Lean v4.37.0, with all root checks, covers 70,820 audited and 59,439 generated declarations, with no errors. There was no blind review.",
+        "escape_hatches": 0,
+        "print_axioms": "No browser proof changed. The library still has 61 project axioms."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 141,
+        "deep_dossiers": 1903,
+        "live_axioms": 61,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": -1,
+        "e3_witnesses": -20,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Validation.InformationEngineTest",
+          "PhysProof.Validation.QuantumInfo.HOMDipTest",
+          "PhysProof.Validation.QuantumInfo.AharonovBohmTest",
+          "PhysProof.Validation.CondensedMatter.CasimirQHETest",
+          "PhysProof.Validation.ParticlePhysics.MuonGMinus2Test",
+          "PhysProof.Validation.DigitalTest"
+        ],
+        "root_gates": [
+          "PhysProof.Validation.Omnibus",
+          "PhysProof.Validation.TagRegistry",
+          "PhysProof.Validation.RootGates"
+        ]
+      },
+      "pp_tags": [
+        "PP-0285"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "REPEATS-01",
+          "title": "One experiment counted twice",
+          "module": "PhysProof.Validation.Omnibus",
+          "severity": "medium",
+          "caught_before_merge": false,
+          "rejected_shortcut": "Keeping both names of a measurement, because each has its own theorem.",
+          "kernel_fix": "Thirteen repeats are named with their partner. The build now fails if one returns, or if a partner leaves."
+        },
+        {
+          "id": "REPEATS-02",
+          "title": "Made-up numbers counted as refuted claims",
+          "module": "PhysProof.Validation.RootGates",
+          "severity": "high",
+          "caught_before_merge": false,
+          "rejected_shortcut": "Counting six invented values from the mutation tests, such as a wrong mass of the Z boson, as rival claims that measurements rule out.",
+          "kernel_fix": "The theorems stay as tests, but they leave the list of refutations. The build fails if one returns."
+        }
+      ]
+    },
+    {
       "id": "processor-with-a-proof",
       "short_label": "A processor with a proof",
       "date_utc": "2026-12-26T06:22:37Z",
