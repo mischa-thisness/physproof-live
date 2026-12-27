@@ -122,7 +122,10 @@ test('Rust no_std SIMD128 PPL3 multi-term search, composable filters, depth/scop
   const wholeHits = searchV3('', { scope: 0 }); // whole
   assert.ok(toyHits > 0, `Expected >0 toy_model scoped modules, got ${toyHits}`);
   assert.ok(clauseHits > 0, `Expected >0 clauses scoped modules, got ${clauseHits}`);
-  assert.ok(condHits > 0, `Expected >0 conditional_on scoped modules, got ${condHits}`);
+  // No headline has to be conditional: since the PCT theorem was proved, none is. The filter must agree with the ledger.
+  const condMods = new Set(JSON.parse(fs.readFileSync(TAGS_PATH, 'utf8')).scopes.filter((s) => s.grade === 'conditional_on').map((s) => s.module));
+  assert.equal(condHits > 0, condMods.size > 0, `The ledger has ${condMods.size} conditional_on modules, the filter finds ${condHits}`);
+  assert.ok(condHits <= condMods.size, `Expected <=${condMods.size} conditional_on scoped modules, got ${condHits}`);
   assert.ok(
     wholeHits >= 0 && wholeHits <= scopedHits,
     `Expected 0 <= whole-graded headline modules <= ${scopedHits}, got ${wholeHits}`
@@ -630,7 +633,9 @@ test('PP-XXXX tags.json, HeadlineScopeLedger grades, formalization.yaml & Perman
   assert.ok((scCounts.whole ?? -1) >= 0, `Invalid whole scope count: ${scCounts.whole}`);
   assert.ok((scCounts.toy_model ?? 0) > 0, `Expected >0 toy_model entries, got ${scCounts.toy_model}`);
   assert.ok((scCounts.clauses ?? 0) > 0, `Expected >0 clauses entries, got ${scCounts.clauses}`);
-  assert.ok((scCounts.conditional_on ?? 0) > 0, `Expected >0 conditional_on entries, got ${scCounts.conditional_on}`);
+  for (const grade of ['whole', 'clauses', 'special_case', 'conditional_on', 'toy_model', 'refutes']) {
+    assert.equal(scCounts[grade] ?? 0, tagsDoc.scopes.filter((s) => s.grade === grade).length, `scope_counts.${grade} differs from the ledger's entries`);
+  }
   const scSum = Object.values(scCounts).reduce((a, b) => a + b, 0);
   assert.equal(scSum, tagsDoc.scopes.length, `scope_counts sum (${scSum}) !== scopes.length (${tagsDoc.scopes.length})`);
   for (const sc of tagsDoc.scopes) {

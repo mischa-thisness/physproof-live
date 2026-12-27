@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - **Page Data (`public/data/`):** from the full build of PhysProof `fd6c08fb`. 41 axioms are left, two fewer than before; 33 open proofs, as before.
 - **Texts That Called the PCT Theorem an Axiom (`dossiers/Physics/QFT/`, `public/glossary_data.js`):** 6 pages and the glossary are corrected. The page of `CPTTheorem` says that one axiom is proved without its empty clause on Jost points, and that the other said almost nothing and is replaced by a real statement.
+- **Tests of the Headline Grades (`tests/wasm_and_worker.test.mjs`):** they compare every grade's count with the ledger. Before, they wanted at least one `conditional_on` headline, and none is left.
 
 ## [0.19.88] - 2026-12-27
 
