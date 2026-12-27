@@ -240,7 +240,8 @@ AXIOM_RE = re.compile(
     re.MULTILINE,
 )
 IMPORT_RE = re.compile(r"^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([A-Za-z0-9_.]+)", re.MULTILINE)
-SORRY_WORD_RE = re.compile(r"\bsorry\b")
+# `warn.sorry` is the name of a Lean option, not an open proof. public/lean_viewer.js has the same pattern.
+SORRY_WORD_RE = re.compile(r"(?<!\bwarn\.)\bsorry\b")
 UNSAFE_WORD_RE = re.compile(r"\bunsafe\b")
 PURE_GUARD_RE = re.compile(r"\bassert_pure_kernel\b")
 # Fallback ONLY when PhysProof/Validation/PermanentSorryRegistry.lean does not yet exist.

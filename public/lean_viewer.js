@@ -592,7 +592,7 @@ export function analyzeLeanSource(content) {
       }
     }
     if (/\bassert_pure_kernel\b/.test(codeOnly)) lint.guards.push(lineNo);
-    if (/\bsorry\b/.test(codeOnly) && !/\bsorryAx\b/.test(codeOnly)) lint.sorrys.push(lineNo);
+    if (/(?<!\bwarn\.)\bsorry\b/.test(codeOnly) && !/\bsorryAx\b/.test(codeOnly)) lint.sorrys.push(lineNo);
     if (/\bnative_decide\b/.test(codeOnly)) lint.nativeDecide.push(lineNo);
     if (/\b(?:implemented_by|csimp|unsafe|skipKernelTC|trustedArith)\b|@\[extern\b/.test(codeOnly)) {
       lint.escapes.push(lineNo);
