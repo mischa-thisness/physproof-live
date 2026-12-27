@@ -12,12 +12,12 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Replays, in whole numbers, key steps of a certificate for a small network that corrects errors in a three-qubit gate.",
+    "plain_thesis": "Replays, in whole numbers, key steps of a certificate for a small network that corrects errors in a toy model of a three-qubit gate.",
     "formal_envelope": "Six error variables and 17,847 boxes. The controller is checked on six sample boxes. All boxes are checked to leave no gap.",
     "proof_engine": "Lean's kernel evaluates the arithmetic."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "clauses",
+    "headline_scope_grade": "toy_model",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
@@ -107,7 +107,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.NeuralControl.KernelReplay.Toffoli3Q6DCert.toffoli3q6d_crown_e4_certificate",
+    "headline_decl": "PhysProof.NeuralControl.KernelReplay.Toffoli3Q6DCert.toffoli3q6d_crown_certificate",
     "informal_claim": "The stored data pass their checks, the boxes cover the region, one box shows V falling, and three altered controllers fail.",
     "key_tactic_idioms": [
       "pure-kernel replay"

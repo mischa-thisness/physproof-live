@@ -17,7 +17,7 @@
     "proof_engine": "Shows that these operators are compact and applies Fredholm theory from the elliptic-equations library."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "whole",
+    "headline_scope_grade": "special_case",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [

@@ -17,7 +17,7 @@
     "proof_engine": "Lean's kernel evaluates the arithmetic."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "special_case",
+    "headline_scope_grade": "toy_model",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
@@ -52,7 +52,7 @@
     },
     "hypothesis_delta": "A simplified model with four coordinates.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "scaffolding_or_toy",
       "mathlib4": "Mathlib supplies the general background, not this certificate.",
       "physlib_physlean": "No PhysLean formalization of this certificate is recorded here.",
       "coq_rocq": "No Rocq/Coq formalization of this certificate is recorded here.",
@@ -114,7 +114,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.NeuralControl.KernelReplay.Lindblad2QCert.lindblad2q_crown_e4_certificate",
+    "headline_decl": "PhysProof.NeuralControl.KernelReplay.Lindblad2QCert.lindblad2q_crown_certificate",
     "informal_claim": "The stored data pass their checks, the boxes cover the region, and three altered controllers fail.",
     "key_tactic_idioms": [
       "factored 9-subtree stats",

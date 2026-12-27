@@ -110,7 +110,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.grand_unified_proof_su5_unconditional",
+    "headline_decl": "PhysProof.su5_embedding_anomaly_stabilizer_with_mass_gap_axioms",
     "informal_claim": "SM/Z_6 embeds in SU(5), anomalies cancel, and two axioms give the gap.",
     "key_tactic_idioms": [
       "refine"

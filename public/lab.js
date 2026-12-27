@@ -1637,7 +1637,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     ['2. Client-RAM Filter (TCB)', `Browser-side integer heralding filter (heraldingFilterKernelChecked = ${yesNo(tcb.heralding_filter_kernel_checked)}): ${fig(provenance.candidate_rows_expected)} rows -> ${fig(provenance.trial_count)} heralded trials.`],
     ['3. Published Aggregates', provenance.published_count_summary || MISSING],
     ['4. Init-Only MicroKernel', `${pDecls} cone declarations, ${pAxDesc}, no Mathlib, no native_decide: exact binomial tail p ≤ ${pBinom} + setting-conditional Ville p ≤ ${pVilleBound}.`],
-    ['5. Wasm + Mathlib Bridge', 'In-browser nanoda_lib 0.4.33 typecheck + CI Mathlib BellBridge -> chsh_pointwise (PP-0035, grade := whole).'],
+    ['5. Wasm + Mathlib Bridge', 'In-browser nanoda_lib 0.4.33 typecheck + CI Mathlib BellBridge -> chsh_pointwise (PP-0035, grade := special_case).'],
   ];
   const stageList = domEl('ol', 'lab-stage-list');
   for (const [sTitle, sDesc] of stages) {

@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Local pieces that agree wherever they overlap can be glued into one whole, over any finite list of vertices.",
-    "formal_envelope": "Also gives the smallest obstructions: a hollow triangle and a hollow tetrahedron.",
+    "formal_envelope": "Also gives two small obstructions: a hollow triangle and a hollow tetrahedron.",
     "proof_engine": "Picks the value at each vertex from any piece that covers it."
   },
   "epistemic_audit": {
@@ -30,7 +30,7 @@
       "PhysProof.CategoryTheory.CechSet.TriangleWitness.gW_not_isOneCoboundary",
       "PhysProof.CategoryTheory.CechSet.TriangleWitness.no_common_abc"
     ],
-    "audit_notes": "Pure discrete set and group-cochain cohomology over imp : V -> V."
+    "audit_notes": "Pure discrete set and group-cochain cohomology over a relation imp on V. The general H^2 predicate is a true H^2 only for commutative groups; the tetrahedron witness takes just two values, 1 and a swap."
   },
   "literature": {
     "bib_keys": [
@@ -84,7 +84,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "The Penrose triangle looks right at every corner and impossible as a whole. Cech cohomology measures exactly that: pieces that agree in pairs and still cannot be put together. The file proves that gluing works when nothing stands in the way, and then builds the smallest obstructions.",
+    "physical_picture": "The Penrose triangle looks right at every corner and impossible as a whole. Cech cohomology measures exactly that: pieces that agree in pairs and still cannot be put together. The file proves that gluing works when nothing stands in the way, and then builds two small obstructions.",
     "paper_vs_kernel_trap": "In `gluingProperty_holds` pieces are plain functions, and for them agreement in pairs is enough. The triangle uses labels in a group instead, and there agreement in pairs is not enough.",
     "key_equation_ascii": "hollow triangle:  g_12 g_23 g_31 != 1  means no global choice exists",
     "glossary_anchors": [

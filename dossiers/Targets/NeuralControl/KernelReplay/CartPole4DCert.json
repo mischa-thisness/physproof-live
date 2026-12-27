@@ -108,7 +108,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.NeuralControl.KernelReplay.CartPole4DCert.cartpole4d_crown_e4_certificate",
+    "headline_decl": "PhysProof.NeuralControl.KernelReplay.CartPole4DCert.cartpole4d_crown_certificate",
     "informal_claim": "The stored data for the cart-pole pass their checks, and three altered controllers fail.",
     "key_tactic_idioms": [
       "pure-CIC_0 structural rf",

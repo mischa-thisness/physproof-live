@@ -17,7 +17,7 @@
     "proof_engine": "Algebra of sets and simple inequalities."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "whole",
+    "headline_scope_grade": "toy_model",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
@@ -52,7 +52,7 @@
     },
     "hypothesis_delta": "Each flaw is found or not; nothing is left to chance.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "scaffolding_or_toy",
       "mathlib4": "Mathlib supplies the general background, not this small model.",
       "physlib_physlean": "No PhysLean formalization of this small model is recorded here.",
       "coq_rocq": "No Rocq/Coq formalization of this small model is recorded here.",

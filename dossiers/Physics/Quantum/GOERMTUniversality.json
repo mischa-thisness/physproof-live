@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "The energy levels of a heavy nucleus look random, but they avoid one another. Two levels coincide only if two separate numbers vanish together, which is as unlikely as a dart hitting an exact point. Wigner turned this level repulsion into a formula that fits real data very well.",
-    "paper_vs_kernel_trap": "Universality means that large random matrices of many kinds share the same gap statistics. `goe_rmt_universality_and_wigner_surmise` proves the 2 x 2 case only, which is Wigner's surmise.",
+    "paper_vs_kernel_trap": "Universality means that large random matrices of many kinds share the same gap statistics. `goe_two_by_two_gap_and_wigner_formula` proves the 2 x 2 case only, which is Wigner's surmise.",
     "key_equation_ascii": "p(s) = (pi/2) s exp(-pi s^2 / 4),   gap = sqrt((a - c)^2 + 4 b^2)",
     "glossary_anchors": [
       "rh-quantum-chaos",
@@ -106,7 +106,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.Physics.Quantum.GOERMTUniversality.goe_rmt_universality_and_wigner_surmise",
+    "headline_decl": "PhysProof.Physics.Quantum.GOERMTUniversality.goe_two_by_two_gap_and_wigner_formula",
     "informal_claim": "For 2 x 2 real symmetric matrices the gap does not change under rotation and vanishes only if a = c and b = 0. Wigner's formula has total 1 and a single peak. A second theorem derives it when a - c and 2b are independent Gaussian variables of equal spread.",
     "key_tactic_idioms": [
       "2x2 characteristic discr",
