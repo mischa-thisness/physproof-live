@@ -209,9 +209,9 @@ test('PP-0260 manifests, cold-boot budget, and CSP/DOM hygiene', () => {
   const appJsBytes = fs.statSync(path.join(ROOT, 'public', 'app.js')).size;
   assert.ok(appJsBytes <= 132000, `public/app.js (${appJsBytes} B) exceeded 132,000 B cold-boot ratchet`);
   const publicWasms = fs.readdirSync(path.join(ROOT, 'public')).filter((f) => f.endsWith('.wasm') && f !== 'core64.wasm'); // core64.wasm is a circuit compiled from Verilog, not a Rust core
-  // Every row of RESULT_PAGES in lab.js has exactly one core of its own, loaded with its tab. The 14 shared cores are counted without them.
+  // Every row of RESULT_PAGES in lab.js without `core: false` has exactly one core of its own, loaded with its tab. The 14 shared cores are counted without them.
   const pageRows = fs.readFileSync(path.join(ROOT, 'public', 'lab.js'), 'utf8').match(/const RESULT_PAGES = [\s\S]*?\n\]\);/)[0];
-  const pageWasms = [...pageRows.matchAll(/\bkey: '(\w+)'/g)].map(([, key]) => `lab_${key}.wasm`).sort();
+  const pageWasms = [...pageRows.matchAll(/\bkey: '(\w+)'(?!, core: false)/g)].map(([, key]) => `lab_${key}.wasm`).sort();
   assert.deepEqual(publicWasms.filter((f) => f.startsWith('lab_')).sort(), pageWasms, 'one lab_<key>.wasm for each page, and no other');
   const sharedWasms = publicWasms.filter((f) => !pageWasms.includes(f));
   assert.equal(sharedWasms.length, 13, `Expected 13 shared Rust cores in public/*.wasm (+ edge.wasm = 14 total), got ${sharedWasms.length}`);

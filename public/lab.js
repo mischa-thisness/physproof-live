@@ -589,10 +589,15 @@ function drawMulCycles(svg, W, H, runs) {
 }
 
 /**
- * Pages about one result each. Every row needs `lab_<key>.js`, which exports `mountLabPanel`, a core `lab_<key>.wasm` and an icon `lab-<key>`.
+ * Pages about one result each. Every row needs `lab_<key>.js`, which exports `mountLabPanel`, an icon `lab-<key>` and, unless it says `core: false`, a core `lab_<key>.wasm`.
+ * `front` puts the tab before the numbered ones, `json` is the file behind the page.
  * `tip` is the rollover of the tab, the badge and the title: title, tag, technical text, plain text. It is here because tips.wasm is full.
  */
 const RESULT_PAGES = Object.freeze([
+  { key: 'chain', core: false, front: true, json: '/data/lab-chain.json', label: 'INFORMATION TO GRAVITY', badge: 'CHAIN · 14 LINKS', title: 'From Information to Einstein’s Equation, Link by Link',
+    tip: ['Can gravity be derived from information?', 'MAP OF THE PROOFS',
+      'Every link from operational axioms through quantum states, entropy, horizons and the Clausius relation to G + Λg = 8πG T, with its status: proved in the library, compiled but not in the library yet, literature, assumed, conjecture or missing.',
+      'The road from rules about information to gravity, with every step marked for what it is. Send a light along it and see where it stops. It is not a derivation of gravity from information.'] },
   { key: 'noise', label: '16 COUNTING NOISE · Λ(z)', badge: 'DATA TEST · ln B = −10.4', title: 'Dark Energy as Counting Noise, Against DESI DR2 and Pantheon+',
     tip: ['Is dark energy counting noise?', 'OWN DATA TEST',
       'Everpresent Λ, Model 1 of Ahmed et al. 2004, against DESI DR2 and Pantheon+ distances: ln B = −10.4 for noise with mean zero over a constant Λ. The plan was fixed before any data were loaded. Nobody outside the project has checked it, and no Lean proof covers it.',
@@ -679,8 +684,10 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   const labTabBar = domEl('div', 'lab-suite-tabs');
   labTabBar.setAttribute('role', 'tablist');
   labTabBar.setAttribute('aria-label', 'PhysProof Experimental Verification Laboratories');
+  const pageTab = ({ key, label, front = false }) => ({ id: `lab-tab-${key}`, key, icon: `lab-${key}`, label, featured: front });
   const labTabsSpec = [
     { id: 'lab-tab-exhibits', key: 'exhibits', icon: 'lab-exhibits', label: 'EXHIBITS · 13', featured: true },
+    ...RESULT_PAGES.filter(({ front }) => front).map(pageTab),
     { id: 'lab-tab-bell', key: 'bell', icon: 'lab-bell', label: '1 BELL · E4' },
     { id: 'lab-tab-landauer', key: 'landauer', icon: 'lab-landauer', label: '2 LANDAUER · PP-0027' },
     { id: 'lab-tab-crypto', key: 'crypto', icon: 'lab-crypto', label: '3 MAC61 · PP-0028' },
@@ -696,7 +703,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     { id: 'lab-tab-ym', key: 'ym', icon: 'lab-ym', label: '13 YANG-MILLS · GRIBOV' },
     { id: 'lab-tab-core', key: 'core', icon: 'soc', label: '14 CORE64 · RV64IM' },
     { id: 'lab-tab-cone', key: 'cone', icon: 'lab-cone', label: '15 CAUSAL ORDER · O↑(1,3)' },
-    ...RESULT_PAGES.map(({ key, label }) => ({ id: `lab-tab-${key}`, key, icon: `lab-${key}`, label })),
+    ...RESULT_PAGES.filter(({ front }) => !front).map(pageTab),
   ];
   const V2_LENS_ALIASES = Object.freeze({
     v2: 'campaigns',
@@ -1073,7 +1080,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     ym: ['YANG-MILLS & GRIBOV · PP-0254–0256', 'Constructive Yang-Mills Area Law, FMS Higgs & 3D Singer-Gribov Horizon', 'lab.ym.scope', '/lab-ym.json'],
     core: ['RV64IM CIRCUIT · CORE64_CORRECT', 'Gate-Level RV64IM Core: core64_correct', 'lab.core.scope', '/core64.json'],
     cone: ['CAUSAL ORDER · ISCAUSALISO_IFF', 'Causal Order Fixes Minkowski Space', 'lab.cone.scope', ''],
-    ...Object.fromEntries(RESULT_PAGES.map(({ key, badge, title }) => [key, [badge, title, `lab.${key}.scope`, '']])),
+    ...Object.fromEntries(RESULT_PAGES.map(({ key, badge, title, json = '' }) => [key, [badge, title, `lab.${key}.scope`, json]])),
     v2: ['EMPIRICAL LAB v2 · 5-LENS', 'Campaigns E4/E3.5, 4 Measure Bridges & Omnibus Validation Ledger', 'lab.v2.architecture', '/lab-v2.json'],
   };
   const V2_FILES = { omnibus: '/lab-omnibus.json', campaigns: '/lab-campaigns.json', telemetry: '/lab-quest.json' };
