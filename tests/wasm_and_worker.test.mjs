@@ -2297,8 +2297,8 @@ test('Metadata v2, PPLG v2 validation (edge.wasm + graph.wasm), /dossier-<area>.
   assert.ok(htmlSrc.includes('data-size-metric="cost"') && htmlSrc.includes('id="graph-candidates"'));
   assert.ok(graphSrc.includes('LENS_CONSTRUCTIVE') && graphSrc.includes('LENS_EMPIRICAL') && graphSrc.includes('SIZE_COST') && graphSrc.includes('showCandidates'));
   assert.ok(appSrc.includes('areaNameById.get(areaId)') && appSrc.includes('ensureDossierShardLoaded(areaName)'), 'app.js must resolve row.area from meta.areas[areaId] before fetching /dossier-<area>.json');
-  assert.ok(appSrc.includes('ensureDossierShardLoaded') && appSrc.includes('ZONE 1 · KERNEL TRUTH') && appSrc.includes('ZONE 2 · EMPIRICAL & METROLOGY') && appSrc.includes('ZONE 3 · PRIOR WORK & BRIDGE'));
-  assert.ok(cssSrc.includes('.md-zone-kernel') && cssSrc.includes('.md-zone-empirical') && cssSrc.includes('.md-zone-research'));
+  assert.ok(appSrc.includes('ensureDossierShardLoaded') && appSrc.includes("'KERNEL · ASSUMPTIONS'") && appSrc.includes("'EVIDENCE'") && appSrc.includes('`SOURCES'));
+  assert.ok(fs.readFileSync(path.join(ROOT, 'public', 'lean_viewer.css'), 'utf8').includes('.md-flow{'), 'the panels of the module page are styled in its own style sheet');
 
   // 4. Phase 1 & Wave 2 physproof-system 3-repo diamond alignment & CI Gate 9 integration
   const ciSrc = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'ci.yml'), 'utf8');
@@ -2414,8 +2414,8 @@ test('Live Trust-Surface Ratchet, Dossier Assumption Contract & #graph Legibilit
 
   // 3. Module Dossier Assumption & Trust Contract card + live trust card hydration
   assert.ok(
-    appSrc.includes('ASSUMPTION & TRUST CONTRACT') &&
-      appSrc.includes("className = 'md-contract'") &&
+    appSrc.includes('KERNEL · ASSUMPTIONS') &&
+      appSrc.includes("'md-contract'") &&
       appSrc.includes('meta.trust_surface'),
     'app.js must render deterministic Assumption & Trust Contract card and hydrate live trust_surface'
   );
@@ -2431,8 +2431,8 @@ test('Live Trust-Surface Ratchet, Dossier Assumption Contract & #graph Legibilit
     'graph.js must implement Group View framing, FRONTIER filter, and expandable Why-connected? edge inspector'
   );
   assert.ok(
-    cssSrc.includes('.stack-trust') && cssSrc.includes('.md-contract') && cssSrc.includes('.g-why-box') && cssSrc.includes('.g-group-select'),
-    'app.css must style trust card, dossier contract, and graph legibility controls'
+    cssSrc.includes('.stack-trust') && cssSrc.includes('.g-why-box') && cssSrc.includes('.g-group-select'),
+    'app.css must style trust card and graph legibility controls'
   );
 });
 
