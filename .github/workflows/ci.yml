@@ -31,7 +31,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # `npm run verify` in four parts at the same time. Each builds the Wasm files itself, because the tests read them.
+  # `npm run verify` in two parts at the same time. Each builds the Wasm files itself, because the tests read them.
   # tests/verify_parts.test.mjs fails if a check or a test file of `npm run verify` is in none of them.
   verify-part:
     # A push to PhysProof changes nothing in this repository, and sync-corpus runs the same `npm run verify` on the new data.
@@ -40,7 +40,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: ["verify:rest", "test:serial:bugs", "test:serial:views", "test:serial:live"]
+        part: ["verify:rest", "test:serial:views"]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
