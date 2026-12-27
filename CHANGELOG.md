@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Pages for Four New Modules (`dossiers/`, `plain/`):** `QuadraticQCALIV` (`PP-0420`), `FiniteRecurrenceVersusShift`, `StatementCoupling` and `StatementCouplingControls`; the last three have no headline. Each page says what its file assumes and what it does not show: no statement about light or space, none about real clocks, and a checker that finds only some unused assumptions.
+- **Five More Sources (`public/data/citation-lock.json`):** Bocchieri and Loinger 1957, Jacob and Piran 2008, Vasileiou and others 2013, D'Ariano and Perinotti 2014, LHAASO 2024, checked with Crossref and arXiv.
+- **Two Journal Entries (`chronicle/milestones.json`):** the two formulas for motion on a grid, and the checker for unused assumptions.
 - **Interactive `#lab/regime` Finite vs. Infinite & 3D BCC `[1,1,1]` Photon-Pair Delay Lab (`crates/physproof-regime/`, `public/lab_regime.{js,css,wasm}`, `tests/lab_regime.test.mjs`):** Lazy-loaded (`+0 B` cold boot, `wasm_cores: 15 -> 16`) `#![no_std]` Rust Wasm explorer comparing finite phase-torus Dirichlet recurrence against `c₀₀(ℤ)` bilateral shift escape, and plotting exact `[1,1,1]` diagonal group velocities and Planck-2018 GRB 221009A delays (assuming grid scale `= E_Pl`) for the Bisio-D'Ariano-Perinotti (2016 Eq. 43) composite-photon pair (`2 ω_Weyl(k/2)`, `E_QG,1 = 3√3 E_Pl`, `1.58×` LHAASO along `[1,1,1]`, vanishing on coordinate planes with `~73%` of sky directions passing) versus our comparison `cos kx cos ky cos kz` formula (`E_QG,2 = 3 E_Pl`) against LHAASO 2024 and Vasileiou et al. (2013, `arXiv:1305.3463`).
 
 ### Changed

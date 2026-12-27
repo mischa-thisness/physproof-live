@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.QuantumGravity.QuadraticQCALIV",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "One published formula for motion on a grid tells the diagonal of the cube from its opposite. A comparison formula of ours doesn't. Neither result says whether space is a grid.",
+    "formal_envelope": "Two cosine formulas put in as definitions; delays along the diagonal of the cube, with the grid's scale assumed to be the Planck energy.",
+    "proof_engine": "Angle formulas, derivatives of the inverse cosine, and bounds on two integrals over the redshift."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "toy_model",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.QuantumGravity.QuadraticQCALIV.bccWeyl_parity_even_on_coordinate_planes"
+    ],
+    "audit_notes": "No sorry and no project axiom. Neither formula is derived from a grid, and no measured light curve is used."
+  },
+  "literature": {
+    "bib_keys": [
+      "DArianoPerinotti2014",
+      "BisioDArianoPerinotti2016",
+      "JacobPiran2008",
+      "LHAASO2024",
+      "Vasileiou2013"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "DArianoPerinotti2014",
+        "ref": "Eq. 29",
+        "role": "The cosine formula for a matter particle on a grid"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BisioDArianoPerinotti2016",
+        "ref": "Eq. 43",
+        "role": "Light as a pair of such particles with half the momentum each"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The formulas of both papers and the delay formula of Jacob and Piran are definitions here. The comparison formula is ours.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Two cosine formulas put in as definitions; delays along the diagonal of the cube, with the grid's scale assumed to be the Planck energy.",
+      "where_idealization_breaks": [
+        "Away from the diagonal the linear effect is smaller, and it vanishes where one component of the momentum is zero. By our own calculation, which isn't proved in Lean, about 73 % of all directions pass LHAASO's limit."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "If space were a grid, the speed of light could depend a little on its energy. Two flashes sent together would then arrive one after the other.",
+    "paper_vs_kernel_trap": "The headline is only about the two cosine formulas. The delays rest on the Planck scale as an assumption, and they are compared with published limits, not with raw data. The factor 1.58 holds along the diagonal only.",
+    "key_equation_ascii": "cos w = cos kx cos ky cos kz - sin kx sin ky sin kz",
+    "glossary_anchors": []
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Motion along the diagonal of the cube",
+      "formal_binder": "(q : ℝ), all three components equal to q",
+      "what_breaks_if_dropped": "Where one component of the momentum is zero, both formulas agree, and reversing the motion changes nothing.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.QuantumGravity.QuadraticQCALIV.bccWeyl_parity_even_on_coordinate_planes",
+      "witness_module": "PhysProof.Physics.QuantumGravity.QuadraticQCALIV"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.QuantumGravity.QuadraticQCALIV.bcc_weyl_cos_odd_and_product_cos_even",
+    "informal_claim": "Along the diagonal of the cube the first cosine formula changes by 2 sin(q)^3 when the momentum is reversed. The product of three cosines doesn't change.",
+    "key_tactic_idioms": [
+      "ring",
+      "nlinarith",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Check that a formula for a matter particle isn't compared with a limit measured with light.",
+    "difficulty_tier": "grad_core"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Derive the first formula from a walk on the grid."
+}
