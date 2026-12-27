@@ -57,9 +57,4 @@
 .wi-debt,.wi-marg,.wi-blast{font-variant-numeric:tabular-nums;text-align:right;font-weight:600;white-space:nowrap}
 .wi-blast{color:var(--ink-3);font-weight:500}
 .wi-foot{padding:6px 12px;border-top:1px solid var(--rule);font-size:var(--fs-s);color:var(--ink-3);line-height:1.4;background:#020407}
-.md-frontier-card{margin-top:8px;padding:7px 9px;border:1px solid var(--rule-hi);background:#02050a;display:flex;flex-direction:column;gap:5px;font-size:var(--fs-s)}
-.md-frontier-hdr{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 10px;font-size:var(--fs-s);font-weight:700;letter-spacing:.07em;color:var(--ink-2)}
-.md-frontier-row{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
-.md-grad-chip{display:inline-flex;align-items:center;min-height:var(--pill-h);font:inherit;font-size:var(--fs-s);line-height:14px;padding:0 5px;border:1px solid var(--rule-hi);border-radius:var(--radius-ctrl);background:var(--s1);color:var(--live);cursor:pointer}
-.md-grad-chip:hover{border-color:var(--neon);color:#fff}
 }
