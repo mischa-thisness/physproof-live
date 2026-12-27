@@ -25,6 +25,78 @@
   },
   "milestones": [
     {
+      "id": "whole-bit-black-holes",
+      "short_label": "Whole-bit horizons",
+      "date_utc": "2026-12-27T23:36:14Z",
+      "title": "Do black holes store whole bits? An old idea in trouble",
+      "summary": "In 1974 Jacob Bekenstein suggested that the surface of a black hole grows in steps. One version says that a black hole stores a whole number of yes-or-no answers. The idea is not ours. We worked out what it means for a wave that falls in: part of it should come back, like an echo. After the very loud merger GW250114 the first echo should have had about 60 % of the strength at the black hole, some 90 milliseconds later. A search that is so far only a preprint found less than 5.9 %. So the simplest version is in trouble. It isn't settled: the steps may be more blurred than published calculations say, and a newborn black hole may wash the echo out for a while. By our estimate the space detector LISA, planned for 2035, could tell with quiet black holes. One of three checks of that estimate failed, on the cautious side. Nobody outside the project has checked our calculation, and no Lean proof covers it.",
+      "commits": {
+        "physproof": "f3ed702b1f3425e59be313d4986c3c9c8bb761f4",
+        "physproof_system": "26d66daf386e6a7df1757a158282393c8d313f2e",
+        "physproof_live": "907281e7c22f5e7eb4ce833c32a1347b535ceea1"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.107",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "No Lean code changed, and no Lean proof covers this page or its calculation. The page's own tests compare its numbers with the analysis script. No person outside the project has checked the calculation.",
+        "escape_hatches": 0,
+        "print_axioms": "Does not apply: this entry has no new theorem."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2155,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "Change spin, mass and line width (#lab/bits)",
+          "target": "bits"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Do black holes store whole bits? An old idea in trouble.",
+        "text": "Then part of a wave should come back as an echo. One loud merger showed none that strong. The limit is from a preprint, our calculation is unchecked, and a newborn black hole may blur the echo."
+      }
+    },
+    {
       "id": "flux-error-corrected",
       "short_label": "Flux error corrected",
       "date_utc": "2026-12-27T23:24:26Z",

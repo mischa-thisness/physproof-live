@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.107] - 2026-12-27
+
+### Added
+- **Black Holes That Take In Whole Bits (`public/lab_bits.{js,css}`, `scripts/whole_bit_inspirals.py`, `tests/lab_bits.test.mjs`):** the lab page `#lab/bits`, labelled "old idea, tested by us, in trouble". If the entropy of a horizon is a whole number of bits (Bekenstein 1974, Mukhanov 1986), its absorption lines equal an echo of strength `exp(−πΓ/Δ)`. For GW250114 that is 60% after 90 ms, against a limit of 5.9% from a preprint. It stays open, because a freshly merged black hole may wash the echo out. The echo calculation is our own, nobody outside the project has checked it, and no Lean proof covers it. No WebAssembly program of its own: still 16.
+- **Journal Links to Two Lab Pages (`scripts/chronicle_build.py`):** `bits` and `regime`; the second was missing.
+- **Journal Entry (`chronicle/milestones.json`):** the old idea that a black hole stores whole bits, and why one loud merger puts its simplest version in trouble.
+
 ## [0.19.106] - 2026-12-27
 
 ### Fixed
