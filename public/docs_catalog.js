@@ -128,11 +128,11 @@ function loadPrefs() {
     if (p && typeof p === 'object') {
       return {
         sortMode: DOC_SORT_MODES.some((m) => m.id === p.sortMode) ? p.sortMode : 'newest',
-        summaries: p.density !== 'compact',
+        summaries: p.density === 'cards',
       };
     }
   } catch (_) {}
-  return { sortMode: 'newest', summaries: true };
+  return { sortMode: 'newest', summaries: false };
 }
 
 function savePrefs() {
@@ -142,10 +142,9 @@ function savePrefs() {
 // Colour only for an outcome: passed, held back, rejected.
 function signalToneClass(doc) {
   const s = String(doc.signal || '').toLowerCase();
-  if (doc.doc_type === 'trust') return 'is-pure';
   if (s.includes('reject')) return 'is-ax';
   if (s.includes('pivot') || s.includes('defer') || s.includes('hold')) return 'is-sorry';
-  if (s.includes('approved') || s.includes('pass') || s.includes('go ·') || s.includes('mutants') || s.includes('0-ax')) return 'is-pure';
+  if (s.includes('approved') || s.includes('pass') || s.includes('go ·')) return 'is-pure';
   return '';
 }
 
