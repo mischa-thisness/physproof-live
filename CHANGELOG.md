@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.104] - 2026-12-27
+
+### Changed
+- **Chart of TELEMETRY // EDGE in LIVE (`public/live_visits.js`, `public/live_stories.js`):** one row, as high as those of the other feeds: visits of the last 24 hours per hour, and how many came from outside and from us. The counts per kind and what the visitors read open with the three dots.
+- **Entries Without Empty Space (`public/live_stories.js`, `public/live_panel.css`):** beside other feeds and on a phone, time, kind and text follow each other in one flow, as in TELEMETRY // EDGE. A journal entry starts with its title, not with its short name.
+
+### Fixed
+- **New Builds on an Open Page (`public/live_ui.js`):** each build that starts appears by itself, in whatever room, also while another one is selected or the tab is out of sight. Only the selected build and the first ones were followed; the rest needed a reload.
+- **News After a Failed Request (`public/live_search.js`):** a filter chosen while the feed already asks again counts, and the feed asks once more if that request fails.
+- **Short Builds in LIVE (`public/live_stories.js`):** the entry that sums up a day's short builds names its number of files in the text. It stood alone in the middle of the line.
+- **First Rollover (`public/app.js`, `public/tooltips.js`, `tests/rollover_early.test.mjs`):** whatever the pointer rests on gets its text once the page has loaded. The first one stayed away if the pointer was there earlier, or moved on while the texts loaded.
+
 ## [0.19.103] - 2026-12-27
 
 ### Added

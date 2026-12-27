@@ -182,11 +182,13 @@ export function createRoomDispatchLoader({
   let pollTimer = null;
   let pollCount = 0;
   let gen = 0;
+  let isWanted = false; // somebody asked while a request was under way
 
   const emitState = () => onStateChange({ loadedInitial, loading, backfilling, hasMoreBefore, nextBeforeSeq });
 
   function cancel() {
     gen += 1;
+    isWanted = false;
     if (pollTimer) {
       clearTimeout(pollTimer);
       pollTimer = null;
@@ -242,14 +244,21 @@ export function createRoomDispatchLoader({
       if (activeAbort === ctl) activeAbort = null;
       if (myGen === gen) {
         loading = false;
-        emitState();
+        const isOnceMore = isWanted && !ok && !loadedInitial && isVisible();
+        isWanted = false;
+        if (isOnceMore) fetchPage(0);
+        else emitState();
       }
     }
     return ok;
   }
 
   function ensureLoaded() {
-    if (!isVisible() || loading) return false;
+    if (!isVisible()) return false;
+    if (loading) {
+      isWanted = true;
+      return false;
+    }
     if (loadedInitial && !backfilling) return false;
     fetchPage(0);
     return true;

@@ -222,7 +222,7 @@ function resolveElement(w, el) {
   return nativeTitle ? { title: '', tag: '', tone: 'neutral', body: nativeTitle, isFallback: true } : null;
 }
 
-export async function initTooltips(initialHoverEl = null, ctx = null) {
+export async function initTooltips(canHover = false, ctx = null) {
   if (ctx) {
     leanCtx = ctx;
     leanTipsMod?.setLeanTipContext?.(ctx);
@@ -460,5 +460,7 @@ export async function initTooltips(initialHoverEl = null, ctx = null) {
   on(window, 'ppl:view-change', () => hide());
   on(window, 'blur', () => { suppressedTarget = null; hide(); });
   on(window, 'resize', () => hide());
-  if (initialHoverEl?.isConnected && initialHoverEl.matches?.(':hover')) schedule(initialHoverEl, false);
+  // What the pointer rests on by now: it may have moved on since these files were asked for, and it sends no new event.
+  const hovered = canHover && [...document.querySelectorAll(':hover')].at(-1);
+  if (hovered) schedule(hovered, false);
 }

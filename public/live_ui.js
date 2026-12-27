@@ -4186,8 +4186,6 @@ export function createLiveUi(ctx) {
   let buildRenderTimer = null;
   let buildRenderDirty = false;
   let pendingBuildSnap = null;
-  let leanOsRigTimer = null;
-  let leanOsRigDirty = false;
   const bgBuildFetching = new Set();
   const recentMainSeqSet = new Set();
   const recentSocSeqSet = new Set();
@@ -7017,18 +7015,65 @@ export function createLiveUi(ctx) {
     const b = ctx.getLatestLeanOsBuild();
     return buildSnapshotsByRunId.get(id) || (b?.run_id === id && b.samples ? b : otherBuilds.get(id));
   }, (id, room) => {
-    if (room === 'main') {
-      if (!buildSnapshotsByRunId.has(id)) loadBuildRun(id);
-      return;
-    }
+    if (room !== 'main') loadOtherBuild(id, room);
+    else if (!buildSnapshotsByRunId.has(id)) loadBuildRun(id);
+  });
+  const otherBuildsAsked = new Set();
+  function loadOtherBuild(id, room) {
+    if (otherBuildsAsked.has(id)) return;
+    otherBuildsAsked.add(id);
     fetch(`/?log=builds&room=${encodeURIComponent(room)}&run_id=${encodeURIComponent(id)}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((doc) => {
         if (!doc?.build) return;
         otherBuilds.set(id, doc.build);
-        if (!livePaneEl.hidden) machines.render(doc.build, room);
+        tellMachines(doc.build, room);
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => otherBuildsAsked.delete(id));
+  }
+
+  // What came in since the machines were last drawn, by build. Several can be at work, so the newest message alone is not enough.
+  const buildNews = new Map();
+  let buildNewsTimer = 0;
+  function showBuildNews() {
+    clearTimeout(buildNewsTimer);
+    buildNewsTimer = 0;
+    if (!isPageVisible() || livePaneEl.hidden) return; // they wait here until somebody can see them
+    for (const [build, room] of buildNews.values()) {
+      machines.render(build, room);
+      if (room === 'main') mainLiveRoom.addRuns(build);
+    }
+    buildNews.clear();
+  }
+  function tellMachines(build, room) {
+    buildNews.set(build.run_id, [build, room]);
+    buildNewsTimer ||= setTimeout(showBuildNews, 150);
+  }
+
+  /** Adds what a build sent since its last record. */
+  function addDelta(build, delta) {
+    for (const key of ['status', 'target', 'updated_at', 'finished_at', 'tally']) if (delta[key]) build[key] = delta[key];
+    if (delta.host) build.host = { ...build.host, ...delta.host };
+    if (delta.summary) build.summary = { ...build.summary, ...delta.summary };
+    for (const key of ['samples', 'modules']) {
+      if (!Array.isArray(build[key])) build[key] = [];
+      if (Array.isArray(delta[key])) build[key].push(...delta[key]);
+    }
+  }
+
+  /** For a room other than the first: its builds stand with the others above the lists. */
+  const buildsOf = (room) => ({
+    onBuild: (build) => {
+      otherBuilds.set(build.run_id, build);
+      tellMachines(build, room);
+    },
+    onBuildDelta: (delta) => {
+      const build = otherBuilds.get(delta.run_id);
+      if (!build) return loadOtherBuild(delta.run_id, room);
+      addDelta(build, delta);
+      tellMachines(build, room);
+    },
   });
 
   const mainLiveRoom = createLiveRoomChannel('main', {
@@ -7051,7 +7096,7 @@ export function createLiveUi(ctx) {
       if (build) machines.render(build); // now, not with the next drawing of the builds
       roomSpoke('main');
     },
-    onBuildDelta: (delta) => applyBuildDelta(delta, false),
+    onBuildDelta: (delta) => applyBuildDelta(delta),
     onEvents: (events, kind) => {
       let touchedIndex = false;
       let needsSort = false;
@@ -7134,7 +7179,7 @@ export function createLiveUi(ctx) {
     emptyMsg: 'Connected to OS RV64GC room (wss://physproof.thisness.us/?ch=live&room=lean-os).',
     onBuild: (b) => {
       ctx.setLatestLeanOsBuild(b);
-      scheduleLeanOsRigRender();
+      buildsOf('lean-os').onBuild(b);
     },
     onFirstWord: () => {
       if (machinesKnown) return;
@@ -7142,7 +7187,7 @@ export function createLiveUi(ctx) {
       if (build) machines.render(build, 'lean-os');
       roomSpoke('lean-os');
     },
-    onBuildDelta: (delta) => applyBuildDelta(delta, true),
+    onBuildDelta: buildsOf('lean-os').onBuildDelta,
     onEvents: (events, kind) => {
       if (Array.isArray(events)) {
         for (const e of events) if (e) recentLeanOsTraceEvents.push(e);
@@ -7168,6 +7213,7 @@ export function createLiveUi(ctx) {
     rateEl: liveRateSocEl,
     historyEl: liveHistorySocEl,
     emptyMsg: 'Connected to PhysProof-SoC RTL & EDA room (wss://physproof.thisness.us/?ch=live&room=soc).',
+    ...buildsOf('soc'),
     onEvents: (events, kind) => {
       const sc = ctx.getSocController();
       if (Array.isArray(events)) {
@@ -7201,6 +7247,7 @@ export function createLiveUi(ctx) {
     rateEl: liveRateLabEl,
     historyEl: liveHistoryLabEl,
     emptyMsg: 'Connected to Empirical & Math Labs room (wss://physproof.thisness.us/?ch=live&room=lab).',
+    ...buildsOf('lab'),
     onEvents: (events) => {
       if (Array.isArray(events)) {
         for (const e of events) if (e) recentLabTraceEvents.push(e);
@@ -7220,7 +7267,7 @@ export function createLiveUi(ctx) {
     historyEl: liveHistoryTelemetryEl,
     emptyMsg: 'Connected to TelemetryHub edge stream (wss://physproof.thisness.us/?ch=telemetry).',
     onBuild: (b) => scheduleBuildTelemetryRender(b, false),
-    onBuildDelta: (d) => applyBuildDelta(d, false),
+    onBuildDelta: (d) => applyBuildDelta(d),
   });
 
   function isSessionLive(s) {
@@ -7461,23 +7508,6 @@ export function createLiveUi(ctx) {
     applyActiveRoomsUi();
   }
 
-  function flushLeanOsRigRender() {
-    const latestLeanOsBuild = ctx.getLatestLeanOsBuild();
-    if (!leanOsRigDirty || !isPageVisible() || livePaneEl.hidden || !latestLeanOsBuild) return;
-    leanOsRigDirty = false;
-    machines.render(latestLeanOsBuild, 'lean-os');
-  }
-
-  function scheduleLeanOsRigRender() {
-    leanOsRigDirty = true;
-    if (!isPageVisible() || livePaneEl.hidden) return;
-    if (leanOsRigTimer) return;
-    leanOsRigTimer = setTimeout(() => {
-      leanOsRigTimer = null;
-      requestAnimationFrame(flushLeanOsRigRender);
-    }, 150);
-  }
-
   function flushBuildTelemetryRender() {
     if (!buildRenderDirty || !isPageVisible() || !pendingBuildSnap) return;
     if (ctx.getCurrentMode() !== 'telemetry' && livePaneEl.hidden) return;
@@ -7579,6 +7609,7 @@ export function createLiveUi(ctx) {
     if (!pendingBuildSnap || !selectedBuildRunId || build.run_id === selectedBuildRunId || pendingBuildSnap.run_id !== selectedBuildRunId) {
       pendingBuildSnap = build;
     }
+    tellMachines(build, 'main');
     buildRenderDirty = true;
     if (!isPageVisible() || (ctx.getCurrentMode() !== 'telemetry' && livePaneEl.hidden)) return;
     if (buildRenderTimer) return;
@@ -7610,24 +7641,8 @@ export function createLiveUi(ctx) {
       .finally(() => bgBuildFetching.delete(runId));
   }
 
-  function applyBuildDelta(delta, isLeanOs = false) {
+  function applyBuildDelta(delta) {
     if (!delta || !delta.run_id) return;
-    if (isLeanOs) {
-      const latestLeanOsBuild = ctx.getLatestLeanOsBuild();
-      if (latestLeanOsBuild && latestLeanOsBuild.run_id === delta.run_id) {
-        latestLeanOsBuild.status = delta.status || latestLeanOsBuild.status;
-        latestLeanOsBuild.updated_at = delta.updated_at || latestLeanOsBuild.updated_at;
-        if (delta.summary) latestLeanOsBuild.summary = { ...(latestLeanOsBuild.summary || {}), ...delta.summary };
-        if (Array.isArray(delta.samples) && delta.samples.length) {
-          if (!Array.isArray(latestLeanOsBuild.samples)) latestLeanOsBuild.samples = [];
-          latestLeanOsBuild.samples.push(...delta.samples);
-        }
-        if (delta.modules?.length) latestLeanOsBuild.modules = [...(latestLeanOsBuild.modules || []), ...delta.modules];
-        if (delta.tally) latestLeanOsBuild.tally = delta.tally;
-        scheduleLeanOsRigRender();
-      }
-      return;
-    }
     const latestBuild = ctx.getLatestBuild();
     let snap = buildSnapshotsByRunId.get(delta.run_id);
     if (!snap && latestBuild && latestBuild.run_id === delta.run_id && Array.isArray(latestBuild.samples)) {
@@ -7639,21 +7654,7 @@ export function createLiveUi(ctx) {
       if (ctx.getCurrentMode() === 'telemetry' || !livePaneEl.hidden) loadBuildRun(delta.run_id);
       return;
     }
-    snap.status = delta.status || snap.status;
-    snap.target = delta.target || snap.target;
-    snap.updated_at = delta.updated_at || snap.updated_at;
-    snap.finished_at = delta.finished_at || snap.finished_at;
-    if (delta.host) snap.host = { ...(snap.host || {}), ...delta.host };
-    if (delta.summary) snap.summary = { ...(snap.summary || {}), ...delta.summary };
-    if (Array.isArray(delta.samples) && delta.samples.length) {
-      if (!Array.isArray(snap.samples)) snap.samples = [];
-      snap.samples.push(...delta.samples);
-    }
-    if (Array.isArray(delta.modules) && delta.modules.length) {
-      if (!Array.isArray(snap.modules)) snap.modules = [];
-      snap.modules.push(...delta.modules);
-    }
-    if (delta.tally) snap.tally = delta.tally;
+    addDelta(snap, delta);
     const syncRunSummaryIn = (runs) => {
       if (!Array.isArray(runs)) return;
       const rr = runs.find((r) => r.run_id === delta.run_id);
@@ -7953,6 +7954,7 @@ export function createLiveUi(ctx) {
     if (latestBuild) renderBuildTelemetry(latestBuild, false);
     if (!livePaneEl.hidden) hydrateLiveRigIfNeeded();
     if (latestLeanOsBuild) machines.render(latestLeanOsBuild, 'lean-os');
+    showBuildNews();
     mainLiveRoom.refreshView();
     leanOsLiveRoom.refreshView();
     socLiveRoom.refreshView();
@@ -8078,7 +8080,7 @@ export function createLiveUi(ctx) {
     if (!isPageVisible()) return;
     for (const r of allLiveRooms) r.flushOnVisible();
     if (buildRenderDirty) requestAnimationFrame(flushBuildTelemetryRender);
-    if (leanOsRigDirty) requestAnimationFrame(flushLeanOsRigRender);
+    showBuildNews();
   });
 
   // Seed initial headers from baked SSR payload if already received during cold boot

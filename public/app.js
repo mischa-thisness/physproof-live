@@ -1358,7 +1358,7 @@ function ensureTelemetryUiLoaded() {
     getCurrentMode: () => currentMode, setSharedSparkWasm: (st) => { sharedSparkWasm = st; },
     onSparkWasmReady: () => liveUi?.onSparkWasmReady?.(), getMeta: () => meta,
     onBuildSnapshot: (b) => ensureLiveUiLoaded().then((lui) => lui?.scheduleBuildTelemetryRender(b, false)),
-    onBuildDelta: (d) => ensureLiveUiLoaded().then((lui) => lui?.applyBuildDelta(d, false)),
+    onBuildDelta: (d) => ensureLiveUiLoaded().then((lui) => lui?.applyBuildDelta(d)),
     setAgentsOpen: (open) => setAgentsOpenRef(open),
     getEngineStats: () => ({ coldBootMs: coldBootMsLast, wasmComputeMs: wasmComputeMsLast, searchLatencyHist, binBytes: meta?.bin_bytes || 0, modCount: rows.length }),
   }))).catch((err) => { telemetryUiPromise = null; console.error('telemetry_ui load failed:', err); return null; });
@@ -2167,17 +2167,18 @@ async function boot() {
   mountCorpusBin(binBuf, false);
 
   let tooltipsPromise = null;
-  let initialHoverTarget = null;
+  let isTouch = false;
   const ensureTooltipsLoaded = () => {
     if (!tooltipsPromise) {
       tooltipsPromise = import(assetUrl('/tooltips.js')).then((mod) => {
-        mod.initTooltips?.(initialHoverTarget, { getRows: () => rows, ensureTagsManifestLoaded, ensureProofsManifestLoaded, ensureSocManifestLoaded, getProofMap: () => proofMap });
+        mod.initTooltips?.(!isTouch, { getRows: () => rows, ensureTagsManifestLoaded, ensureProofsManifestLoaded, ensureSocManifestLoaded, getProofMap: () => proofMap });
       }).catch(() => { tooltipsPromise = null; });
     }
     return tooltipsPromise;
   };
-  document.addEventListener('pointerover', (e) => { if (e.pointerType !== 'touch' && e.target?.nodeType === 1) initialHoverTarget = e.target; ensureTooltipsLoaded(); }, { once: true, passive: true });
+  document.addEventListener('pointerover', (e) => { isTouch = e.pointerType === 'touch'; ensureTooltipsLoaded(); }, { once: true, passive: true });
   document.addEventListener('focusin', () => ensureTooltipsLoaded(), { once: true, passive: true });
+  if (document.querySelector('body:hover')) ensureTooltipsLoaded(); // the pointer came before this script
   const runIdle = window.requestIdleCallback || ((fn) => setTimeout(fn, 120));
   runIdle(() => { for (let i = 0; i < modCount; i++) if (!rawRows[i]) decodePplRow(i); pathMapComplete = true; rows = rawRows; renderHudMicroViz(rawRows); });
 
