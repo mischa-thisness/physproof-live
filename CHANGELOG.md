@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.100] - 2026-12-27
+
+### Changed
+- **Page Data (`public/data/`):** from the full build of PhysProof `dc45eee5`. 26 headlines are graded lower and none higher: 133 are `whole` now, 22 fewer. The numbers of headlines, axioms and open proofs stay the same.
+- **Page Texts After Three Audits (`dossiers/`):** 547 pages say more exactly what their theorem proves, which paper it comes from and which measurement it is compared with. 25 pages no longer call a result the first in Lean 4. "Whole" is no longer claimed for theorems that cover a part or a special case of their source.
+- **Other Texts (`public/`):** the glossary, guided tours, control page, Yang–Mills and magic labs and the explanations on trust follow the corrected theorems.
+- **Citations (`public/data/citation-lock.json`):** 685 entries, 637 of them checked against the publisher's record.
+
+### Added
+- **Journal Entry (`chronicle/milestones.json`):** the corrections, with examples of what was wrong.
+
 ## [0.19.99] - 2026-12-27
 
 ### Added
