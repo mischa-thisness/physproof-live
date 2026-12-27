@@ -1802,7 +1802,7 @@ export function createDossierUi(ctx) {
         .split('\n')
         .map((s) => s.replace(/^#+\s*/, '').trim())
         .find((s) => s.length > 0);
-      if (firstLine) docSummary = firstLine.slice(0, 180) + (firstLine.length > 180 ? '…' : '');
+      if (firstLine) docSummary = firstLine.length > 240 ? `${firstLine.slice(0, 239)}…` : firstLine;
     }
     const dEl = document.createElement('div');
     dEl.className = 'md-desc';
