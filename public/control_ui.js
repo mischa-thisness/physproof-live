@@ -1519,6 +1519,10 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       const td6 = document.createElement('td');
       td6.className = 'r';
 
+      const is5B = sysId === 2;
+      tdQp.dataset.h = is5B ? '(x, v)' : '(q, p)';
+      td4.dataset.h = is5B ? 'V(t)' : 'ΔH(t)';
+      td5.dataset.h = is5B ? 'u(t)' : 'max|ΔH|';
       tr.append(tdName, tdKind, tdQp, td4, td5, td6);
       frag.appendChild(tr);
       metricsRows.push({

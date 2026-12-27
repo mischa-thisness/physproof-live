@@ -114,7 +114,6 @@
     font-size:var(--fs-s);
     color: var(--ink-1);
     font-family: var(--font);
-    word-break: break-all;
   }
 
   .ng-preset-bar {

@@ -136,3 +136,8 @@
 /* Outside the layer, because the shared .btn rules of app.css are too. #soc uses the class as well. */
 #riscv-view .pp-frame > .tel-sec-hdr > :is(.pill,a){flex-shrink:99}
 .btn.rv-atk-btn:is(:hover,.active){border-color:var(--ax);color:var(--ax)}
+@media (max-width:767px){
+.rv-cand-t td:nth-child(3)::after{content:" insns"}
+.rv-cand-t td:nth-child(4)::after{content:" B"}
+.rv-cand-t td:nth-child(5)::after{content:" ms"}
+}
