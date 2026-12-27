@@ -108,7 +108,6 @@
     "informal_claim": "A vector whose damped norm decays like exp(-Delta t) has no part with energy below Delta.",
     "key_tactic_idioms": [
       "Real.exp_le_exp",
-      "SchwartzMap.fourierTransformCLE",
       "MeasureTheory.integral_prod"
     ],
     "anti_goodhart_lesson": "Keep the analytic toolbox apart from the physical claim.",

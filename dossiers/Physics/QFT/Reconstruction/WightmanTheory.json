@@ -105,7 +105,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.GNS.WightmanData.exists_hermitianCyclicFields",
-    "informal_claim": "The reconstructed fields are Hermitian and the vacuum is cyclic for them.",
+    "informal_claim": "If the boost matrices extend to entire functions, the reconstructed fields are Hermitian and the vacuum is cyclic for them.",
     "key_tactic_idioms": [
       "ContinuousLinearMap.isometryOfInner",
       "tendsto_iff_norm_sub_tendsto_zero"

@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Tests two clauses of the family axioms: the connected four-point condition and the time-reflection sign.",
+    "plain_thesis": "Tests two definitions for field families: the connected four-point condition and the time-reflection sign.",
     "formal_envelope": "A free field shifted by a constant has no connected four-point function in the sense used here. If a reflected two-point function is negative, the reflection sign must be -1.",
     "proof_engine": "Test functions with mean zero remove the shift, and Wick's formula removes the rest."
   },

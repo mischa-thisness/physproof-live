@@ -207,9 +207,22 @@ test('The visits in Chrome: rows, filters, our own visits and the stored events'
     await until(() => list().includes('Could not load'));
     return list();`);
   assert.equal(failed, 'Could not load the visits. Choose a filter to try again.');
+  // The page asks again by itself, for example when the socket connects. Here that answer, a failure too, is still on its way
+  // when a filter is chosen.
+  await run(`
+    const real = window.fetch;
+    window.fetch = async (...args) => {
+      const answer = await real(...args);
+      if (String(args[0]).includes('log=visits')) await new Promise((r) => { window.letGo = r; });
+      return answer;
+    };
+    pick('PEOPLE');
+    await until(() => window.letGo);
+    window.fetch = real;`);
   live['?log=visits'] = page;
   const all = await run(`
     pick('ALL');
+    window.letGo();
     await until(() => col.querySelector('.ls-row'));
     return { rows: [...col.querySelectorAll('.ls-text')].map((n) => n.textContent), top: col.querySelector('.lv-top').textContent, foot: document.getElementById('live-history-telemetry').textContent,
       others: ['live-filter-bar', 'live-machines'].map((id) => document.getElementById(id).offsetHeight) };`);

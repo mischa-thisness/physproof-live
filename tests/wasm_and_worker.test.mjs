@@ -3390,7 +3390,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.19.82');
+  assert.equal(initJson.result.serverInfo.version, '0.19.83');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3423,7 +3423,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.19.82');
+    assert.equal(doc.version, '0.19.83');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -3803,7 +3803,7 @@ test('Gate 0 Contract Harness (CNL-20261208-E8E3): decoupled SSR_TOKEN_RE across
     assert.ok(m && m[1] === expectedById[id], `SSR_TOKEN_RE broke after additive class/attr refactor on #${id}`);
   }
   const withTagsMeta = { ...sampleMeta, stats: { ...sampleMeta.stats, pillar_tags: 254, pillar_modules: 189, scope_headlines: 181, max_depth: 67 } };
-  const hydratedTags = ssrInjectHeaderMetrics(htmlSrc, withTagsMeta, 'SEA', 'HTTP/3', '0.19.82');
+  const hydratedTags = ssrInjectHeaderMetrics(htmlSrc, withTagsMeta, 'SEA', 'HTTP/3', '0.19.83');
   assert.equal(hydratedTags.match(/id="stat-pillars"[^>]*>([^<]*)</)?.[1], '254 PP · L67');
   assert.equal(hydratedTags.match(/id="stat-pillars-sub"[^>]*>([^<]*)</)?.[1], '189 mod · 181 scoped');
   assert.ok(SSR_TOKEN_RE instanceof RegExp);
@@ -6299,7 +6299,7 @@ test('v0.18.69 lazy audited /vendor.bin PPL3 sidecar (9,054 vendor modules, +0 B
     assert.ok(vi.count >= 9000, `Expected >= 9000 lazy vendor modules, got ${vi.count}`);
     assert.equal(vi.totalSorrys, 0);
     assert.equal(vi.totalAxioms, 0);
-    assert.deepEqual(vi.areas.map((a) => a.name).sort(), ['lake/Mathlib', 'lake/TauCeti', 'vendor/openai-math', 'vendor/openai-pi-exponent'],
+    assert.deepEqual(vi.areas.map((a) => a.name).sort(), ['lake/Mathlib', 'lake/TauCeti', 'vendor/gaussian-field', 'vendor/openai-math', 'vendor/openai-pi-exponent', 'vendor/os-reconstruction'],
       'vendor.bin must list the Mathlib and TauCeti modules PhysProof imports, not only the vendored trees');
 
     const sampleIdx = vi.idForPath('OAI.MeasureTheory.SelfSimilar.SuffixLaw');

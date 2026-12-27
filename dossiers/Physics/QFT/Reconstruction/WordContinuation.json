@@ -20,7 +20,9 @@
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
-    "adversarial_guards": [],
+    "adversarial_guards": [
+      "PhysProof.Bridge.WordMatrices.not_mem_equalTime_of_reflected"
+    ],
     "audit_notes": "Standard axioms only. The scalar continuation itself (the long estimates of the 1975 paper) comes from the public project OSreconstruction by Xi Yin, Michael R. Douglas, Anna Mei and other contributors, ported and changed."
   },
   "literature": {

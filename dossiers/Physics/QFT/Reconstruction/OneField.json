@@ -17,11 +17,11 @@
     "proof_engine": "Reads the scalar field as a family with one member and applies the theorem for families."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "none",
+    "headline_scope_grade": "special_case",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Standard axioms only. `os_reconstruction_family` has the statement of the former axiom `os_reconstruction_family_axiom`. The analytic core is ported from OSreconstruction by Xi Yin, Michael R. Douglas, Anna Mei and other contributors (Apache-2.0)."
+    "audit_notes": "Standard axioms only. `os_reconstruction_family` has the statement of the axiom it replaces, word for word. The analytic core is ported from OSreconstruction by Xi Yin, Michael R. Douglas, Anna Mei and other contributors (Apache-2.0)."
   },
   "literature": {
     "bib_keys": [
@@ -105,7 +105,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.OS_massGap_implies_Wightman_massGap_unconditional",
-    "informal_claim": "A real scalar hierarchy with exponential clustering at rate Delta comes from a Wightman theory with Hermitian field and no energies between zero and Delta.",
+    "informal_claim": "A real scalar hierarchy with the Osterwalder-Schrader axioms, linear growth, clustering at rate Delta and a connected two-point function comes from a Wightman theory with Hermitian field and mass gap Delta.",
     "key_tactic_idioms": [
       "obtain",
       "exact"

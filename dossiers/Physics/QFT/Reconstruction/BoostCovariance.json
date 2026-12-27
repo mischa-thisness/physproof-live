@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "A boost is a rotation through an imaginary angle that mixes time and space.",
-    "paper_vs_kernel_trap": "Covariance is proved for the continued functions. For the boundary values it follows in `Locality`.",
+    "paper_vs_kernel_trap": "Covariance is proved for boundary values in the gap variables; `Locality` extends it to all n points.",
     "key_equation_ascii": "(x0 d1 - x1 d0 + M) F = 0  =>  F(Lz) = D(L) F(z)",
     "glossary_anchors": [
       "aqft-wightman",
@@ -86,7 +86,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Rotation covariance",
-      "formal_binder": "(hA : FamilyOSAxioms T S)",
+      "formal_binder": "(h : IsComplexFamily 3 (complexRep T) S)",
       "what_breaks_if_dropped": "The differential equations fail, and there is no reason for boost symmetry.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
@@ -105,7 +105,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Bridge.exists_tubeFamily",
-    "informal_claim": "A tensor family has holomorphic functions on the tube that are covariant under boosts and have spectrum in the forward cone.",
+    "informal_claim": "A continued tensor family has tube functions with boost-covariant boundary values and spectrum in the forward cone.",
     "key_tactic_idioms": [
       "HasDerivAt.unique",
       "is_const_of_deriv_eq_zero"

@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Shows for the free scalar field that its smeared two-point function has some of the analytic properties that the reconstruction theorem promises.",
-    "formal_envelope": "Mass m > 0. The function is holomorphic on the ordered tube, has the Wightman functions as boundary values and decays in imaginary time.",
+    "formal_envelope": "Mass m > 0. The function is holomorphic on the ordered tube and has the Wightman functions as boundary values. For some test function it is smaller at imaginary times than at 0.",
     "proof_engine": "Restates known facts about the future tube in the coordinates of the Schwinger tie."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Standard axioms only. Two points and smeared fields; the link for n points, which `SchwingerTie` asks for, is not proved."
+    "audit_notes": "Standard axioms only. Two points and smeared fields; the link for n points, which `SchwingerTie` asks for, is not proved here."
   },
   "literature": {
     "bib_keys": [

@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Builds the Hilbert space, the symmetry operators and the fields from a list of Wightman distributions.",
-    "formal_envelope": "Tempered distributions for all words of finitely many fields in four dimensions, with positivity, covariance and Hermitian symmetry.",
+    "formal_envelope": "Tempered distributions for all words of finitely many fields in four dimensions, with positivity, covariance, locality and Hermitian symmetry.",
     "proof_engine": "Takes finite sequences of test functions, divides out the vectors of length zero and completes the space."
   },
   "epistemic_audit": {
@@ -115,5 +115,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Show that the space is separable."
+  "open_next_step": "None planned."
 }

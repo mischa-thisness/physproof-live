@@ -75,7 +75,7 @@
   },
   "pedagogy": {
     "physical_picture": "`TubeFamily` lists what the correlation functions must look like at complex times, so that the two halves of the proof can be checked alone.",
-    "paper_vs_kernel_trap": "`TubeFamily` is a definition and proves nothing. `BoostCovariance` shows that such data exist for every tensor family.",
+    "paper_vs_kernel_trap": "`TubeFamily` is a definition and proves nothing. `Theorem` proves that such data exist for every tensor family that meets the axioms.",
     "key_equation_ascii": "F : ordered tube -> C, holomorphic",
     "glossary_anchors": [
       "aqft-wightman",
@@ -85,7 +85,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Tube domain",
-      "formal_binder": "(z ∈ orderedTube n)",
+      "formal_binder": "HasFourierSupportInDualCone",
       "what_breaks_if_dropped": "Outside the tube the functions are not defined by this data.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,

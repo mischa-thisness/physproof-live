@@ -12,20 +12,21 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Fields at points that light cannot connect commute, because Euclidean correlations do not depend on the order of the points.",
+    "plain_thesis": "Fields at spacelike separated points commute, because Euclidean correlations do not depend on the order of the points.",
     "formal_envelope": "Boundary values of the continued functions of a bosonic tensor family.",
-    "proof_engine": "Continues along a path through common Euclidean points and compares the two orders there."
+    "proof_engine": "Glues rotated and permuted tubes into one function and compares its boundary values."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
-    "adversarial_guards": [],
+    "adversarial_guards": [
+      "PhysProof.Bridge.TubeFamily.not_coincident"
+    ],
     "audit_notes": "The proof uses standard axioms only. Fermions are not covered."
   },
   "literature": {
     "bib_keys": [
-      "Jost1957",
       "OsterwalderSchrader1975",
       "StreaterWightman1964"
     ],
@@ -78,7 +79,7 @@
   "pedagogy": {
     "physical_picture": "Swapping two Euclidean points changes nothing. Continued to real times this says that two measurements out of reach of each other do not interfere.",
     "paper_vs_kernel_trap": "Locality is derived here, not put in. The permutation symmetry of the Euclidean functions is the input.",
-    "key_equation_ascii": "[phi(x), phi(y)] = 0 for (x - y)^2 < 0",
+    "key_equation_ascii": "[phi(x), phi(y)] = 0 for spacelike x - y",
     "glossary_anchors": [
       "aqft-wightman",
       "spectral-gap"
@@ -87,7 +88,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Permutation symmetry",
-      "formal_binder": "(hA : FamilyOSAxioms T S)",
+      "formal_binder": "(h : IsComplexFamily 3 (complexRep T) S)",
       "what_breaks_if_dropped": "The two orders of the fields need not agree at Euclidean points, so the commutator need not vanish.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
@@ -108,7 +109,7 @@
     "headline_decl": "PhysProof.Bridge.TubeFamily.W_locality",
     "informal_claim": "The boundary values of a tensor family do not change when neighbouring spacelike separated fields are swapped.",
     "key_tactic_idioms": [
-      "AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq",
+      "DifferentiableOn",
       "SchwartzMap"
     ],
     "anti_goodhart_lesson": "Name the Euclidean symmetry behind each Minkowski property.",
