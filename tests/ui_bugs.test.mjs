@@ -940,7 +940,7 @@ test('The live feed in Chrome right after an update of the site: a file that is 
   await waitFor('the style sheet is asked for', () => asked('live_panel.css') === 1);
   delete live['/live_panel.css'];
   await waitFor('the entries are there', () => cdp.evalJs("Boolean(document.querySelector('#live-col-main .ls-row'))"));
-  await waitFor('the entries have their style', () => cdp.evalJs("getComputedStyle(document.querySelector('#live-col-main .ls-row')).display === 'grid'"));
+  await waitFor('the entries have their style', () => cdp.evalJs("getComputedStyle(document.querySelector('#live-col-main .ls-tag')).borderLeftWidth === '3px'"));
 
   const empty = await cdp.evalJs(`(async () => {
     const { createLineStories, createStoryList } = await import('/live_stories.js');

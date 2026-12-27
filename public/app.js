@@ -1358,7 +1358,7 @@ function ensureTelemetryUiLoaded() {
     getCurrentMode: () => currentMode, setSharedSparkWasm: (st) => { sharedSparkWasm = st; },
     onSparkWasmReady: () => liveUi?.onSparkWasmReady?.(), getMeta: () => meta,
     onBuildSnapshot: (b) => ensureLiveUiLoaded().then((lui) => lui?.scheduleBuildTelemetryRender(b, false)),
-    onBuildDelta: (d) => ensureLiveUiLoaded().then((lui) => lui?.applyBuildDelta(d, false)),
+    onBuildDelta: (d) => ensureLiveUiLoaded().then((lui) => lui?.applyBuildDelta(d)),
     setAgentsOpen: (open) => setAgentsOpenRef(open),
     getEngineStats: () => ({ coldBootMs: coldBootMsLast, wasmComputeMs: wasmComputeMsLast, searchLatencyHist, binBytes: meta?.bin_bytes || 0, modCount: rows.length }),
   }))).catch((err) => { telemetryUiPromise = null; console.error('telemetry_ui load failed:', err); return null; });
