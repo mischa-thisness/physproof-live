@@ -22,13 +22,25 @@ import physproof_streamd as streamd
 from emit_session_dispatch import ALLOWED_ROOMS, _resolve_ingest_token
 
 DRAFT = "This is a draft that nobody has reviewed yet."
-CLAIM_RE = re.compile(r"\b(prove[ds]?|proven|proof is (complete|done|finished)|theorem holds|solved|breakthrough)\b", re.I)
+# Until work is on main, no word may sound like a result. Letters only on the left, so `x_proved` counts and `improved` does not.
+CLAIM_RE = re.compile(r"(?<![a-z])(prov(e|ing)|proof|disprov|refut|theorem|sorry|sorries|qed|q\.e\.d|verified|established|demonstrated|solved|solution|settled|breakthrough)", re.I)
+
+
+@functools.cache
+def own_words() -> list[str]:
+    return streamd.load_extra_redactions(None)
+
+
+def clean(text: str) -> str:
+    return streamd.scrub_text(text, own_words())
 
 
 def note_event(topic: str, text: str, *, model: str = "Claude", is_draft: bool = True, ts_ms: int | None = None) -> dict:
     """The line as the feed stores it. Raises ValueError if the text can't be posted."""
     topic = " ".join(topic.split()).rstrip(":.")
     text = " ".join(text.split())
+    if clean(topic) != topic:
+        raise ValueError("The topic has something private in it.")
     slug = re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")
     if not slug or not text:
         raise ValueError("A note needs a topic and a text.")
@@ -43,7 +55,7 @@ def note_event(topic: str, text: str, *, model: str = "Claude", is_draft: bool =
         "module": f"note:{slug}",
         "model": model,
         "ts": ts_ms or int(time.time() * 1000),
-        "text": f"{topic}: {text}" + (f" {DRAFT}" if is_draft else ""),
+        "text": clean(f"{topic}: {text}") + (f" {DRAFT}" if is_draft else ""),
     }
 
 
@@ -54,7 +66,7 @@ def ingest_token() -> str:
 
 def post(events: list[dict], *, url: str, room: str = "main") -> dict:
     # No session name, module or state of its own: a build that runs in the same room keeps its card.
-    payload = streamd.scrub_obj({"events": events}, streamd.load_extra_redactions(None))
+    payload = streamd.scrub_obj({"events": events}, own_words())
     req = urllib.request.Request(
         f"{url.rstrip('/')}/?log=ingest&room={urllib.parse.quote(room)}",
         data=json.dumps(payload, ensure_ascii=False).encode(),
@@ -85,7 +97,7 @@ def main() -> None:
     except ValueError as err:
         ap.error(str(err))
     if args.dry_run:
-        print(json.dumps(streamd.scrub_obj(event, streamd.load_extra_redactions(None)), indent=2, ensure_ascii=False))
+        print(json.dumps(event, indent=2, ensure_ascii=False))
         return
     answer = post([event], url=args.url, room=args.room)
     print(json.dumps({"ok": answer.get("ok"), "latest_seq": answer.get("latest_seq")}))

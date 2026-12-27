@@ -4,7 +4,9 @@
     python3 scripts/live_watch.py                 # runs until it is stopped, one round a minute
     python3 scripts/live_watch.py --once --dry-run --catch-up 60
 
-Work in the cloud and short test builds have no sender, but both push to GitHub, so their branches say where they stand. Of a
+Work in the cloud and short test builds have no sender, but both push to GitHub, so their branches say where they stand. The
+first line of a commit is passed on only if an agent wrote it and nothing in it could be private or a claim. Otherwise the
+commit is only counted, because the feed keeps everything forever. Of a
 session on this computer only the number of files read, edits and commands is sent: no words, names or paths. Only the four
 repositories below count. A session that also works somewhere else is left out. On the computer that starts the Colab
 machines it also says how many are at work, and when they are at work but nothing has reached the feed.
@@ -23,11 +25,11 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 
-from live_note import CLAIM_RE, note_event, post
+from live_note import CLAIM_RE, clean, note_event, post
 
 OWNER = "mischa-thisness"
 REPOS = {
-    "PhysProof": "The library of proofs",
+    "PhysProof": "The Lean library",
     "physproof-live": "This site",
     "physproof-system": "The operating system and the chip",
     "physproof-forge": "The tools for paid machines",
@@ -43,6 +45,14 @@ ROUND_S = 60
 QUIET_S = 300  # at most one note in this time for each topic
 RESULT_RE = re.compile(r"^passed (\d+), failed (\d+)(?:, blocked (\d+))?", re.M)
 ERRORS = "-errors"  # the branch with the compiler's output for the branch of the same name
+AGENT_RE = re.compile(r"(?P<claude>claude)[/-]|(?P<gemini>neon|gemini|agy|antigravity)[/-]")
+# Words that may be passed on: plain letters, numbers and signs. No addresses, folders, names of code, or long strings.
+PLAIN_RE = re.compile(r"[A-Za-z0-9 ,.;:'\"“”‘’()+\-–—/#%&×…²³⁺α-ωΑ-Ω−≤≥→é]+")
+UNSAFE_RE = re.compile(
+    r"://|(^|\s)\.{0,2}/|/[^\s/]+/|\d+\.\d+\.\d+\.\d+|[0-9a-f]*:[0-9a-f]*:|\S{25,}|\b\w+\.(com|net|org|io|dev|local|us)\b"
+    r"|passw|secret|token|credential|api.?key|private|\buser\b",
+    re.I,
+)
 SKIP_RE = re.compile(r"^(dependabot|renovate|gh-pages|backup|zima)\b")
 TOOLS = {"Read": "read", "Grep": "read", "Glob": "read", "Edit": "edits", "Write": "edits", "MultiEdit": "edits", "NotebookEdit": "edits", "Bash": "commands"}
 
@@ -70,33 +80,46 @@ def short(text: str, limit: int) -> str:
     return text if len(text) <= limit else text[: limit - 2].rsplit(" ", 1)[0].rstrip(",:;") + " …"
 
 
+def safe_words(raw: str, *, is_draft: bool = True) -> str:
+    """The first line of `raw` in plain words, or nothing if it could hold something private or, for a draft, a claim."""
+    line = raw.strip().split("\n")[0]
+    words = plain_subject(line)
+    # The rules know secrets by their first letters, so the text is checked as it came and again as it will be sent.
+    if clean(line) != line or clean(words) != words or not PLAIN_RE.fullmatch(words) or UNSAFE_RE.search(words):
+        return ""
+    return "" if is_draft and CLAIM_RE.search(words) else words
+
+
 def who_wrote(messages: list[str], branch: str) -> str:
+    """The agent that wrote the commits, or nothing."""
     said = "\n".join(messages)
-    if re.search(r"co-authored-by: *claude", said, re.I) or branch.startswith("claude/"):
+    on = AGENT_RE.match(branch)
+    if re.search(r"^co-authored-by: *claude\b", said, re.I | re.M) or (on and on["claude"]):
         return "Claude"
-    if re.search(r"gemini|antigravity", said, re.I) or re.match(r"(neon|gemini|agy|antigravity)[/-]", branch):
+    if re.search(r"^co-authored-by: *(gemini|antigravity)\b", said, re.I | re.M) or (on and on["gemini"]):
         return "Antigravity"
-    return "GitHub"
+    return ""
 
 
 def topic_of(repo: str, branch: str, title: str = "") -> str:
     """What the work on a branch is about: its pull request says it best, then the name of the branch, then the repository."""
-    slug = re.sub(r"^(burst|landing|wip)[-_]", "", branch.split("/")[-1])
-    name = "" if re.match(r"project-thread-|main$", slug) else re.sub(r"[-_]+", " ", slug).strip()
-    for text in (plain_subject(title), name[:1].upper() + name[1:]):
-        if text and not CLAIM_RE.search(text):
-            return short(text, 60)
+    if AGENT_RE.match(branch):
+        slug = re.sub(r"^(burst|landing|wip)-", "", branch.split("/")[-1])
+        name = "" if slug.startswith("project-thread-") or clean(branch) != branch else slug.replace("-", " ")
+        for raw in (title, name):
+            if re.search(r"[a-z0-9]", words := safe_words(raw), re.I):
+                return short(words, 60)
     return REPOS[repo]
 
 
-def push_text(messages: list[str], result: tuple[int, int] | None, *, is_main: bool) -> str:
-    """Where a branch stands. A commit that claims a result is counted, but its words stay out until the work is on main."""
+def push_text(messages: list[str], result: tuple[int, int] | None, *, is_main: bool, is_agent: bool = True) -> str:
+    """Where a branch stands: what compiles, how many commits are new, and the latest that can be quoted."""
     parts = []
     if result:
         parts.append(f"{result[0]} of {plural(result[1], 'file')} compile in the last test.")
-    mine = [plain_subject(m) for m in messages if not re.match(r"Merge (branch|remote|pull)", m)]
+    mine = [m for m in messages if not re.match(r"Merge (branch|remote|pull)", m)]
     if mine:
-        said = next((s for s in reversed(mine) if is_main or not CLAIM_RE.search(s)), "")
+        said = next((words for m in reversed(mine) if (words := safe_words(m, is_draft=not is_main))), "") if is_agent else ""
         parts.append(f"{plural(len(mine), 'new commit')}{' on main' if is_main else ''}." + (f" The latest: {short(said, 180)}." if said else ""))
     return " ".join(" ".join(parts).split())
 
@@ -119,7 +142,10 @@ class Watch:
             if seen.get(branch) == sha or SKIP_RE.match(branch):
                 continue
             if known is not None or self.catch_up_s:
-                self.look_at_push(repo, branch, seen.get(branch), sha, is_first_look=known is None)
+                try:
+                    self.look_at_push(repo, branch, seen.get(branch), sha, is_first_look=known is None)
+                except Exception as err:  # noqa: BLE001  one odd branch must not stop the others
+                    log(f"a branch of {repo}: {type(err).__name__}")
             seen[branch] = sha
         self.state["refs"][repo] = {b: s for b, s in seen.items() if b in now}
 
@@ -138,7 +164,10 @@ class Watch:
                 wait["result"] = [passed, passed + sum(others)]
             return
         if old:
-            commits = api(f"{repo}/compare/{old}...{new}")["commits"]
+            try:
+                commits = api(f"{repo}/compare/{old}...{new}")["commits"]
+            except subprocess.CalledProcessError:  # the branch was rewritten
+                commits = [api(f"{repo}/commits/{new}")]
         else:
             commits = [api(f"{repo}/commits/{new}")]
         wait["messages"] += [c["commit"]["message"] for c in commits]
@@ -148,18 +177,26 @@ class Watch:
         for key, wait in list(self.state["waiting"].items()):
             if now - self.state["posted"].get(key, 0) < QUIET_S:
                 continue
-            repo, branch = key.split(":", 1)
-            is_main = branch == "main"
-            text = push_text(wait["messages"], wait["result"], is_main=is_main)
-            if not text:
-                del self.state["waiting"][key]
-                continue
-            if key not in self.state["topics"]:
-                pulls = [] if is_main else api(f"{repo}/pulls?head={OWNER}:{branch}&state=all&per_page=1")
-                self.state["topics"][key] = topic_of(repo, branch, pulls[0]["title"] if pulls else "")
-            topic = self.state["topics"][key]
-            out.append((key, note_event(topic, text, model=who_wrote(wait["messages"], branch), is_draft=not is_main)))
+            try:
+                if event := self.push_event(key, wait):
+                    out.append((key, event))
+                    continue
+            except Exception as err:  # noqa: BLE001  one odd branch must not stop the others
+                log(f"a note on a branch: {type(err).__name__}")
+            del self.state["waiting"][key]
         return out
+
+    def push_event(self, key: str, wait: dict) -> dict | None:
+        repo, branch = key.split(":", 1)
+        is_main = branch == "main"
+        agent = who_wrote(wait["messages"], branch)
+        text = push_text(wait["messages"], wait["result"], is_main=is_main, is_agent=bool(agent))
+        if not text:
+            return None
+        if key not in self.state["topics"]:
+            pulls = [] if is_main else api(f"{repo}/pulls?head={OWNER}:{branch}&state=all&per_page=1")
+            self.state["topics"][key] = topic_of(repo, branch, pulls[0]["title"] if pulls else "")
+        return note_event(self.state["topics"][key], text, model=agent or "GitHub", is_draft=not is_main)
 
     # -- Claude's sessions on this computer -------------------------------------------------------------------------------
     def look_at_sessions(self, now: float) -> None:
@@ -171,7 +208,9 @@ class Watch:
             with path.open("rb") as f:
                 if seen["is_ours"] is None:
                     seen["is_ours"] = True
-                    count_tools(f.read(seen["at"]).splitlines(), seen, is_counted=False)
+                    old = f.read(seen["at"])
+                    seen["at"] = old.rfind(b"\n") + 1  # the last line may be half written
+                    count_tools(old.splitlines(), seen, is_counted=False)
                 f.seek(seen["at"])
                 new = f.read()
             whole = new[: new.rfind(b"\n") + 1]
@@ -224,13 +263,13 @@ class Watch:
         for name, look in looks:
             try:
                 look()
-            except (subprocess.SubprocessError, OSError, ValueError, KeyError) as err:
+            except Exception as err:  # noqa: BLE001  one source must not stop the others
                 log(f"{name}: {type(err).__name__}")
         collects = [lambda: self.pushes_to_post(now), lambda: self.sessions_to_post(now)] + ([lambda: self.machines_to_post(now, url)] if url else [])
         for collect in collects:
             try:
                 out += collect()
-            except (subprocess.SubprocessError, OSError, ValueError, KeyError) as err:
+            except Exception as err:  # noqa: BLE001
                 log(f"notes: {type(err).__name__}")
         return out
 
@@ -286,7 +325,7 @@ def repo_of(folder: str) -> str:
             url = run("git", "-C", folder, "remote", "get-url", "origin", timeout=10).strip()
         except (subprocess.SubprocessError, OSError):
             url = ""
-        found = re.search(rf"github\.com[:/]{OWNER}/([\w.-]+?)(\.git)?/?$", url)
+        found = re.match(rf"(?:https://(?:[^@/]+@)?github\.com/|(?:ssh://)?git@github\.com[:/]){OWNER}/([\w.-]+?)(\.git)?/?$", url)
         _REPO_OF[folder] = found.group(1) if found and found.group(1) in REPOS else ""
     return _REPO_OF[folder]
 
@@ -300,12 +339,13 @@ def count_tools(lines: list[bytes], seen: dict, *, is_counted: bool) -> None:
             continue
         if not isinstance(line, dict):
             continue
-        if folder := line.get("cwd"):
+        if isinstance(folder := line.get("cwd"), str) and folder:
             if repo := repo_of(folder):
                 seen["repo"] = repo
             else:
                 seen["is_ours"] = False
-        content = (line.get("message") or {}).get("content") if line.get("type") == "assistant" else None
+        message = line.get("message") if line.get("type") == "assistant" else None
+        content = message.get("content") if isinstance(message, dict) else None
         for part in content if is_counted and isinstance(content, list) else ():
             if isinstance(part, dict) and part.get("type") == "tool_use" and (kind := TOOLS.get(part.get("name"))):
                 seen[kind] += 1
@@ -336,7 +376,7 @@ def main() -> None:
             try:
                 post([event], url=args.url)
                 watch.mark_posted(key)
-            except (OSError, RuntimeError, ValueError) as err:
+            except Exception as err:  # noqa: BLE001  it is tried again in the next round
                 log(f"not sent: {type(err).__name__}")
         if not args.dry_run:
             args.state.parent.mkdir(parents=True, exist_ok=True)
