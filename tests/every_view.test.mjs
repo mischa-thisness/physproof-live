@@ -114,7 +114,7 @@ const VIEWS = [
     files: ['?message=main', '?message=lean-os', '?message=soc', '?message=lab', '?message=telemetry', 'live-stories.json', 'live-pictures.json', ...BUILDS],
     built: ':is(.ls-row, .ev-ts)', // under RAW, the last button, the lines are shown instead of the entries
     on: '.live-pane-toggle',
-    tabs: '#live-filters .fbtn, .lv-filter-bar .fbtn',
+    tabs: '.live-col-bar .fbtn',
     own: /(?<=^\.ev-ts( aria-label| data-tip-live)? \| ).*|(?<=^#live-history-\S+ \| )[\d,]+( of [\d,]+)?(?= entries)|(?<=^#live-history-\S+( data-tip-live)? \| (\S+ · )?)\d+(?=\/)|(?<=^#live-rate.* )#[\d\/]+|(?<=^\.fbtn \| )CLEAN/g,
   },
   { hash: '', open: `document.getElementById('agents-toggle')?.click()`, root: '#agents-pop', files: ['?log=telemetry-summary'], built: '.radar-chip' },
@@ -353,7 +353,7 @@ test('every view in Chrome, by click and by address: scripts, style sheets and W
     await press('#tab-lab');
     await pressTabs('#lab-view');
     for (const selector of [
-      '#ctrl-verify-all', '.j-log .j-open', '[data-tip-key="journal.copy_svg"]', '#live-toggle', '[data-lf-cat="dispatch"]', '#verify-toggle', '#lab-tab-exhibits', '#lab-exhibits-panel .exh-card', '#exh-back',
+      '#ctrl-verify-all', '.j-log .j-open', '[data-tip-key="journal.copy_svg"]', '#live-toggle', '#live-bar-main [data-lf-cat="dispatch"]', '#verify-toggle', '#lab-tab-exhibits', '#lab-exhibits-panel .exh-card', '#exh-back',
       '#vendor-toggle', '#mfp-whatif-btn', '#footer-docs-btn', 'footer [data-doc-path]', '#glossary-link', '#tab-graph', '#graph-3d-alpha', '#tab-index', '#hud-expand', '#hud-cell-pillars', '#pillars-close', '.vrow',
     ]) await press(selector);
     await cdp.evalJs(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }))`);

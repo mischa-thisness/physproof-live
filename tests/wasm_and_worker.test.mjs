@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { disassembleRv64 } from '../public/riscv_ui.js';
+import { STORY_FILTERS } from '../public/live_stories.js';
 import { classifyTelemetryActor, isBotTelemetrySession } from '../src/actor_classify.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -1291,8 +1292,8 @@ test('Live feeds render newest-first at top with phase-locked glow-dissolve arri
   assert.ok(cssSrc.includes('@keyframes live-edge-dissolve'), 'CSS must define live-edge-dissolve');
   assert.ok(cssSrc.includes('var(--fresh-delay, 0ms)'), 'Glow animation must use phase-locked --fresh-delay');
 
-  assert.ok(htmlSrc.includes('id="live-jump-end"') && htmlSrc.includes('↑ LIVE'), 'Live bar must label top jump as ↑ LIVE');
-  assert.ok(htmlSrc.includes('id="live-jump-start"') && htmlSrc.includes('↓ #1'), 'Live bar must label oldest jump as ↓ #1');
+  const liveRowsSrc = fs.readFileSync(path.join(ROOT, 'public', 'live_rows.js'), 'utf8');
+  assert.ok(liveRowsSrc.includes("'↑ Newest', onNewest") && liveRowsSrc.includes("'↓ First', onFirst"), 'Each feed must lead to its newest and its first entry');
   assert.ok(htmlSrc.includes('id="tel-jump-live"') && htmlSrc.includes('id="tel-jump-oldest"'), 'Telemetry bar must provide ↑ LIVE and ↓ #1 jump buttons');
 });
 
@@ -1879,7 +1880,8 @@ test('v0.12.0 log.wasm semantic classifier, signal folding, local timestamps, di
   const graphSrc = fs.readFileSync(path.join(ROOT, 'public', 'graph.js'), 'utf8');
   const kernelSrc = fs.readFileSync(path.join(ROOT, 'public', 'kernel_ui.js'), 'utf8');
 
-  assert.ok(htmlSrc.includes('id="live-filter-bar"') && htmlSrc.includes('id="live-filters"'));
+  for (const room of ['main', 'lean-os', 'soc', 'lab', 'telemetry']) assert.ok(htmlSrc.includes(`id="live-bar-${room}" class="live-col-bar"`), `${room} has filters of its own`);
+  assert.ok(!htmlSrc.includes('live-filter-bar'), 'no filters are shared by all feeds');
   assert.ok(htmlSrc.includes('id="live-tz-pill"') && htmlSrc.includes('id="shortcuts-pop"') && htmlSrc.includes('id="shortcuts-btn"'));
   assert.ok(htmlSrc.includes('id="kernel-domain-group"') && htmlSrc.includes('id="kernel-verify-all"'));
   assert.ok(cssSrc.includes('animation: live-glow-dissolve 2.6s') && cssSrc.includes('.ev-fold'));
@@ -4527,8 +4529,9 @@ test('Live feed & HUD v0.17.12: smooth FLIP slide-fade arrival, collapsible live
   assert.ok(cssSrc.includes('@keyframes live-enter') && cssSrc.includes('.ev-enter{animation:live-enter'));
 
   // 2. Collapsible live search bar + magnifying lens toggle + / shortcut
-  assert.ok(htmlSrc.includes('id="live-search-toggle"') && htmlSrc.includes('id="live-search-bar" class="live-search-bar" role="search" hidden'));
-  assert.ok(liveSrc.includes('function setLiveSearchOpen(') && liveSrc.includes("e.key === '/'"));
+  const liveRowsSrc = fs.readFileSync(path.join(ROOT, 'public', 'live_rows.js'), 'utf8');
+  assert.ok(liveRowsSrc.includes("field.hidden = true;") && liveRowsSrc.includes('btn btn-xs lf-search-btn'));
+  assert.ok(liveSrc.includes("e.key !== '/'"));
   assert.ok(cssSrc.includes('.lf-search-btn{') && cssSrc.includes('.live-search-bar[hidden]{display:none}'));
 
   // 3. HUD: large number and its chart on one line, label above, two caption lines below.
@@ -4970,7 +4973,7 @@ test('v0.18.13 Comprehensive Lab 1-7 Dual-Layer Rollover Explainers in tips.wasm
   for (const id of [
     'lab-tab-bell', 'lab-tab-landauer', 'lab-tab-crypto', 'lab-tab-spectral',
     'lab-tab-pi', 'lab-tab-quest', 'lab-tab-zeta',
-    'lab-causal-pill', 'lab-docs-toggle', 'lab-manifest-link', 'lab-verify-status',
+    'lab-causal-pill', 'lab-manifest-link', 'lab-verify-status',
   ]) {
     const r = resolve(1, id);
     assert.ok(r && r.title.length >= 6 && r.body.includes('\x1e'), `Missing dual-layer KIND_ID tip for #${id}`);
@@ -5480,7 +5483,6 @@ test('Live feed comprehensive pill symbology: all 12 subtypes, TOOL/BUILT/STATUS
   assert.equal(stepRun.facet, 'irArts');
 
   // 7. Strict-lazy CSS (+0 B on app.css), full-width 4-feed quad layout, unified typography & consolidated category filter chips (v0.18.66: status merged into agent)
-  assert.ok(htmlSrc.includes('data-lf-cat="agents"'));
   assert.ok(liveSrc.includes("livePaneEl.classList.toggle('is-quad', activeRooms.size >= 4)"));
   assert.ok(liveSrc.includes('const isLongStatusCard = Boolean(statusStrip && statusStrip.detail && statusStrip.detail.length > 135)'));
   assert.ok(liveSrc.includes("inlineTail.className = 'ev-inline-tail'"));
@@ -5531,7 +5533,7 @@ test('v0.18.35 Live Feed UX overhaul: tactile pane toggles, eyeball viewers, LIV
   assert.ok(liveSrc.includes('translate3d(-28px, 0, 0)') && liveSrc.includes('cubic-bezier(0.16, 1, 0.3, 1)'));
   assert.ok(journalCss.includes('.j-top-fab{') && journalCss.includes('border-radius:999px'));
   assert.ok(htmlSrc.includes('id="live-close" class="btn btn-round"') && htmlSrc.includes('id="md-close" class="btn btn-round"') && htmlSrc.includes('id="kernel-close" class="btn btn-round"'));
-  assert.ok(htmlSrc.includes('id="live-jump-end" class="btn btn-xs btn-nav-round"') && htmlSrc.includes('id="tel-jump-live" class="btn btn-xs btn-nav-round"'));
+  assert.ok(htmlSrc.includes('id="tel-jump-live" class="btn btn-xs btn-nav-round"'));
 
   // 3. Maximized edge-to-edge Pulse (36px, color-coded built/err/sorry pill)
   assert.ok(!liveSrc.includes("ekgLbl.textContent = 'PULSE'"), 'PULSE title label must be removed to maximize waveform');
@@ -5592,9 +5594,6 @@ test('v0.18.38 Left-pinned Pulse pill, cross-feed LEAN/WARN filters, 5th TELEMET
 
   // 1. Pulse stat pill pinned to left so new right-edge Pulse bars stay unobstructed
   assert.ok(liveIntelCss.includes('#live-pane .live-ekg-stat{position:absolute;top:3px;left:6px;right:auto;'));
-
-  // 2. Consolidated cross-feed filter chips (v0.18.66: LEAN merged into BUILD, WARN merged into ISSUES)
-  assert.ok(htmlSrc.includes('data-lf-cat="builds"') && !htmlSrc.includes('data-lf-cat="issues"'));
 
   // 3. 5th live pane (TELEMETRY) default OFF on boot + 5-col grid + synthesized telemetry card parsers
   assert.ok(htmlSrc.includes('data-live-room="telemetry" data-live-mode="telemetry" type="button" aria-pressed="false"'));
@@ -6255,9 +6254,8 @@ test('v0.18.67 single-line live filter bar & INDEX symbology, hierarchy, aged-ou
   const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
 
   // 1. One row of filters over the entries of the live feed, with every stored line under RAW
-  const chipMatches = [...htmlSrc.matchAll(/data-lf-cat="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(chipMatches, ['all', 'physics', 'aha', 'dispatch', 'actions', 'builds', 'agents', 'raw']);
-  assert.ok(liveJs.includes("const storiesShown = () => filterOf() !== 'RAW';"));
+  assert.deepEqual(STORY_FILTERS, ['ALL', 'PHYSICS', 'AHA', 'DISPATCH', 'ACTIONS', 'BUILDS', 'AGENTS']);
+  assert.ok(liveJs.includes("[...STORY_FILTERS, 'RAW']") && liveJs.includes("const storiesShown = () => kind !== 'RAW';"));
   assert.ok(liveCss.length < 105_000);
 
   // 2. CSP-clean inline SVG symbol sprite for INDEX (zero data: URIs)

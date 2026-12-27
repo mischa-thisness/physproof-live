@@ -84,8 +84,9 @@ const [
     resolveActorLogoSpec,
   },
   { createLiveMachines, createLineNotes, createRoomPulse },
-  { createLineStories, createStoryList },
-  { createVisitBar, createVisitSource },
+  { STORY_FILTERS, createLineStories, createStoryList },
+  { VISIT_FILTERS, createVisitSource },
+  { fillFeedBar },
   { parseProgressTick, buildProgressBurstItem, renderProgressBurstRow },
   { groupBuildWaves, renderBuildWaveRow, createInlineMergedFoldChip, createLakeCount },
   { computeReconnectSinceSeq, abortForwardGapFill, shouldMarkTelemetryHydratedAll, reconcileLiveHello, runOlderHistoryHydration, parseLiveSearchQuery: _parseLiveSearchQuery, buildDispatchOnlyItems, describeDispatches, mergeServerDispatchesIntoItems, parseDispatchEvent },
@@ -97,6 +98,7 @@ const [
   import(`./live_machines.js${LIVE_ASSET_SEARCH}`),
   import(`./live_stories.js${LIVE_ASSET_SEARCH}`),
   import(`./live_visits.js${LIVE_ASSET_SEARCH}`),
+  import(`./live_rows.js${LIVE_ASSET_SEARCH}`),
   import(`./live_progress.js${LIVE_ASSET_SEARCH}`),
   import(`./live_build_wave.js${LIVE_ASSET_SEARCH}`),
   import(`./live_gap_sync.js${LIVE_ASSET_SEARCH}`),
@@ -3939,12 +3941,6 @@ export function createLiveUi(ctx) {
   const liveFeedLeanOsEl = el('live-feed-lean-os');
   const liveFeedSocEl = el('live-feed-soc');
   const liveFeedLabEl = el('live-feed-lab');
-  const liveSearchEl = el('live-search');
-  const liveSearchBarEl = el('live-search-bar');
-  const liveSearchToggleEl = el('live-search-toggle');
-  const liveJumpStartBtn = el('live-jump-start');
-  const liveJumpEndBtn = el('live-jump-end');
-  const liveFiltersEl = el('live-filters');
   const liveTzPillEl = el('live-tz-pill');
   const liveFtrSummaryEl = el('live-ftr-summary');
   const liveHistoryMainEl = el('live-history-main');
@@ -4183,8 +4179,6 @@ export function createLiveUi(ctx) {
 
   const activeRooms = new Set(['main']); // Multi-select room toggles: 'main', 'lean-os', 'soc' (#38)
   let liveMode = 'main'; // derived: 'parallel' if >=2 rooms else single room name
-  let liveFilter = 'ALL'; // one of STORY_FILTERS in live_stories.js, or RAW for every stored line
-  let visitFilter = 'ALL'; // one of VISIT_FILTERS in live_visits.js
   const expandedBodyKeys = new Set();
   let currentRenderedBuild = null;
   let selectedBuildRunId = '';
@@ -5769,47 +5763,54 @@ export function createLiveUi(ctx) {
       }
     }
 
-    const filterOf = () => (opts.isTelemetryHub ? visitFilter : liveFilter);
-    const storiesShown = () => filterOf() !== 'RAW';
+    let kind = 'ALL'; // one of STORY_FILTERS or VISIT_FILTERS, or RAW for every stored line
+    const storiesShown = () => kind !== 'RAW';
     const storyRoot = document.createElement('div');
     storyRoot.className = 'live-stories';
     (ekgBarEl || opts.feedEl).before(storyRoot);
     opts.feedEl.hidden = true;
     let stories = null;
-    let visitBar = null;
     const visits = opts.isTelemetryHub ? createVisitSource({ isVisible: () => isRoomVisible() && isPageVisible(), onChange: () => stories.update() }) : null;
-    const pickVisits = (name) => {
-      visitFilter = name;
-      visitBar.show(name);
+    const pick = (next) => {
+      kind = next;
+      bar.show(next);
       applyFilter();
+      if (ch.query && !storiesShown()) setSearchQuery(ch.query);
     };
+    // Each feed has filters and a search of its own, under its title and its chart.
+    const bar = fillFeedBar(el(`live-bar-${room}`), {
+      names: visits ? VISIT_FILTERS : [...STORY_FILTERS, 'RAW'],
+      tip: (name) => (visits ? { tipKey: `visits.${name}` } : { lfCat: name }),
+      name: opts.roomLabel,
+      onPick: pick,
+      onQuery: setSearchQuery,
+      onFirst: () => jumpToStart(),
+      onNewest: () => jumpToEnd(),
+    });
     if (visits) {
-      visitBar = createVisitBar({ onPick: pickVisits, onSearch: () => liveSearchToggleEl?.click() });
-      visitBar.search.replaceChildren(...[...(liveSearchToggleEl?.childNodes || [])].map((n) => n.cloneNode(true)));
-      visitBar.search.setAttribute('aria-label', 'Search the visits');
-      visitBar.show(visitFilter);
-      liveColTelemetryEl.prepend(visitBar.bar); // filters, title, chart, rows, as in the other rooms
       stories = createStoryList(storyRoot, {
         room,
+        top: el(`live-top-${room}`),
         source: visits,
         isVisible: () => isRoomVisible(),
         makeWhoNode: (model) => makeActorModelNode(model),
-        onGo: pickVisits,
+        onGo: pick,
         onCount() {
           ch.storyCount = visits.summary();
           updateHistoryFooter();
         },
-        onSearchRaw: () => pickVisits('RAW'),
+        onSearchRaw: () => pick('RAW'),
       });
     } else {
       stories = createStoryList(storyRoot, {
         room,
+        top: el(`live-top-${room}`),
         assetUrl: liveAssetUrl,
         lines: lineStories,
         isVisible: () => isRoomVisible(),
         statusOf: effectiveRunStatus,
         notesOf: (id) => lineNotes.get(id),
-        isAbove: (id) => room === 'main' && mainMachines.shows(id),
+        isAbove: (id) => machines.shows(id),
         getSnapshot: (id) => buildSnapshotsByRunId.get(id),
         loadRun: loadBuildRun,
         lookupModule: describeModule,
@@ -5819,7 +5820,7 @@ export function createLiveUi(ctx) {
           ch.storyCount = shown < all ? `${fmtNum(shown)} of ${fmtNum(all)} entries` : `${fig(all)} entries`;
           updateHistoryFooter();
         },
-        onSearchRaw: () => setLiveFilter('RAW'),
+        onSearchRaw: () => pick('RAW'),
         hasLines: () => Boolean(ch.session),
         loadLines: () => {
           if (!ch.hydratedAll && !ch.hydrating && ch.wantConnected) hydrateFullHistory(2);
@@ -5836,7 +5837,7 @@ export function createLiveUi(ctx) {
       if (on) {
         syncTopFab();
         ch.unseenLive = 0;
-        stories.show(filterOf(), ch.query);
+        stories.show(kind, ch.query);
         if (isRoomVisible()) {
           stories.start();
           ensureDispatchesLoaded();
@@ -6415,7 +6416,6 @@ export function createLiveUi(ctx) {
         ch.pinnedTop = atTop || ch.jumpingTop;
         if (atTop && ch.unseenLive > 0) {
           ch.unseenLive = 0;
-          syncLiveJumpChrome();
         }
         syncTopFab();
         paintEkgCanvas();
@@ -6615,7 +6615,6 @@ export function createLiveUi(ctx) {
           if (!ch.pinnedTop && !ch.query && !storiesShown()) {
             ch.unseenLive += rawLines ? addedLive.length : signalLive.length;
             syncTopFab();
-            syncLiveJumpChrome();
           }
         } else if (addedHello.length && !ch.didInitialGlow) {
           ch.didInitialGlow = true;
@@ -6698,7 +6697,7 @@ export function createLiveUi(ctx) {
     function setSearchQuery(q) {
       ch.query = q || '';
       if (storiesShown()) {
-        stories.show(filterOf(), ch.query);
+        stories.show(kind, ch.query);
         return;
       }
       rebuildIndexAndOffsets('search', 0);
@@ -6747,7 +6746,6 @@ export function createLiveUi(ctx) {
       }
       opts.feedEl.scrollTop = Math.max(0, ch.totalHeight - opts.feedEl.clientHeight);
       syncTopFab();
-      syncLiveJumpChrome();
       renderVisibleWindow(true);
     }
 
@@ -6771,7 +6769,6 @@ export function createLiveUi(ctx) {
           renderVisibleWindow(true);
         }, 480);
         syncTopFab();
-        syncLiveJumpChrome();
         opts.feedEl.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
@@ -6782,7 +6779,6 @@ export function createLiveUi(ctx) {
       }
       opts.feedEl.scrollTop = 0;
       syncTopFab();
-      syncLiveJumpChrome();
       renderVisibleWindow(true);
     }
 
@@ -6960,7 +6956,8 @@ export function createLiveUi(ctx) {
       updateColumnHeader,
       setSearchQuery,
       applyFilter,
-      pickVisits,
+      setKind: pick,
+      openSearch: bar.openSearch,
       addRuns: (build) => stories.addRuns(build),
       refilter: () => {
         ch.indexDirty = false;
@@ -7014,13 +7011,25 @@ export function createLiveUi(ctx) {
     openModule: (mod) => ctx.openLeanViewer?.(mod),
     createBrandLogo: (host) => createMachineBrandLogoSvg(resolveMachineBrand(host) || 'colab', 'lm-logo'),
   });
-  const mainMachines = createMachines(el('live-machines'), (id) => buildSnapshotsByRunId.get(id), (id) => {
-    if (!buildSnapshotsByRunId.has(id)) loadBuildRun(id);
-  });
-  const osMachines = createMachines(el('live-machines-os'), (id) => {
+  // The builds of all rooms stand together, also those of rooms that aren't open.
+  const otherBuilds = new Map();
+  const machines = createMachines(el('live-machines'), (id) => {
     const b = ctx.getLatestLeanOsBuild();
-    return b?.run_id === id ? b : null;
-  }, () => {});
+    return buildSnapshotsByRunId.get(id) || (b?.run_id === id && b.samples ? b : otherBuilds.get(id));
+  }, (id, room) => {
+    if (room === 'main') {
+      if (!buildSnapshotsByRunId.has(id)) loadBuildRun(id);
+      return;
+    }
+    fetch(`/?log=builds&room=${encodeURIComponent(room)}&run_id=${encodeURIComponent(id)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((doc) => {
+        if (!doc?.build) return;
+        otherBuilds.set(id, doc.build);
+        if (!livePaneEl.hidden) machines.render(doc.build, room);
+      })
+      .catch(() => {});
+  });
 
   const mainLiveRoom = createLiveRoomChannel('main', {
     feedEl: liveFeedEl,
@@ -7039,7 +7048,7 @@ export function createLiveUi(ctx) {
     onFirstWord: () => {
       if (machinesKnown) return;
       const build = ctx.getLatestBuild();
-      if (build) mainMachines.render(build); // now, not with the next drawing of the builds
+      if (build) machines.render(build); // now, not with the next drawing of the builds
       roomSpoke('main');
     },
     onBuildDelta: (delta) => applyBuildDelta(delta, false),
@@ -7130,7 +7139,7 @@ export function createLiveUi(ctx) {
     onFirstWord: () => {
       if (machinesKnown) return;
       const build = ctx.getLatestLeanOsBuild();
-      if (build) osMachines.render(build);
+      if (build) machines.render(build, 'lean-os');
       roomSpoke('lean-os');
     },
     onBuildDelta: (delta) => applyBuildDelta(delta, true),
@@ -7226,19 +7235,8 @@ export function createLiveUi(ctx) {
     isSessionLive,
     isWatching: () => isPageVisible() && !livePaneEl.hidden,
     onChange: () => syncCombinedLiveChrome(),
+    onBuild: (build, room) => machines.render(build, room),
   });
-
-  function syncLiveJumpChrome() {
-    if (!liveJumpEndBtn) return;
-    let unseen = 0;
-    if (activeRooms.has('main')) unseen += mainLiveRoom.ch.unseenLive || 0;
-    if (activeRooms.has('lean-os')) unseen += leanOsLiveRoom.ch.unseenLive || 0;
-    if (activeRooms.has('soc')) unseen += socLiveRoom.ch.unseenLive || 0;
-    if (activeRooms.has('lab')) unseen += labLiveRoom.ch.unseenLive || 0;
-    if (activeRooms.has('telemetry')) unseen += telemetryLiveRoom.ch.unseenLive || 0;
-    liveJumpEndBtn.textContent = unseen > 0 ? `↑ LIVE (+${unseen})` : '↑ LIVE';
-    liveJumpEndBtn.classList.toggle('is-unread', unseen > 0);
-  }
 
   function syncCombinedRate() {
     if (!liveRateEl) return;
@@ -7429,11 +7427,7 @@ export function createLiveUi(ctx) {
     syncCombinedLiveChrome();
     syncCombinedRate();
     syncUnifiedFooter();
-    syncLiveJumpChrome();
     syncLiveConnections();
-    // A room that was closed while the search text changed still has the old one.
-    const query = liveSearchEl?.value || '';
-    for (const r of allLiveRooms) if (activeRooms.has(r.ch.room) && r.ch.query !== query) r.setSearchQuery(query);
     roomPulse.refresh();
     if (!livePaneEl.hidden) {
       refreshAllRooms();
@@ -7471,7 +7465,7 @@ export function createLiveUi(ctx) {
     const latestLeanOsBuild = ctx.getLatestLeanOsBuild();
     if (!leanOsRigDirty || !isPageVisible() || livePaneEl.hidden || !latestLeanOsBuild) return;
     leanOsRigDirty = false;
-    osMachines.render(latestLeanOsBuild);
+    machines.render(latestLeanOsBuild, 'lean-os');
   }
 
   function scheduleLeanOsRigRender() {
@@ -7609,7 +7603,7 @@ export function createLiveUi(ctx) {
         putBuildSnapshot(fetched.run_id, fetched);
         if (!selectedBuildRunId || selectedBuildRunId === fetched.run_id) scheduleBuildTelemetryRender(fetched, false);
         else if (currentRenderedBuild || curLatest) syncBuildInstanceTabs(currentRenderedBuild || curLatest);
-        if (!livePaneEl.hidden) mainMachines.render(fetched);
+        if (!livePaneEl.hidden) machines.render(fetched);
         mainLiveRoom.addRuns(fetched);
       })
       .catch(() => {})
@@ -7628,6 +7622,8 @@ export function createLiveUi(ctx) {
           if (!Array.isArray(latestLeanOsBuild.samples)) latestLeanOsBuild.samples = [];
           latestLeanOsBuild.samples.push(...delta.samples);
         }
+        if (delta.modules?.length) latestLeanOsBuild.modules = [...(latestLeanOsBuild.modules || []), ...delta.modules];
+        if (delta.tally) latestLeanOsBuild.tally = delta.tally;
         scheduleLeanOsRigRender();
       }
       return;
@@ -7824,7 +7820,7 @@ export function createLiveUi(ctx) {
     if (build.run_id && Array.isArray(build.samples)) {
       putBuildSnapshot(build.run_id, build);
     }
-    if (!livePaneEl.hidden) mainMachines.render(build);
+    if (!livePaneEl.hidden) machines.render(build);
     mainLiveRoom.addRuns(build);
     if (!fromHistorySelect) {
       ctx.setLatestBuild(build);
@@ -7956,7 +7952,7 @@ export function createLiveUi(ctx) {
     const latestLeanOsBuild = ctx.getLatestLeanOsBuild();
     if (latestBuild) renderBuildTelemetry(latestBuild, false);
     if (!livePaneEl.hidden) hydrateLiveRigIfNeeded();
-    if (latestLeanOsBuild) osMachines.render(latestLeanOsBuild);
+    if (latestLeanOsBuild) machines.render(latestLeanOsBuild, 'lean-os');
     mainLiveRoom.refreshView();
     leanOsLiveRoom.refreshView();
     socLiveRoom.refreshView();
@@ -7969,21 +7965,6 @@ export function createLiveUi(ctx) {
     const tz = getLocalTzShort();
     liveTzPillEl.textContent = tz;
     liveTzPillEl.title = `All timestamps synced to your local timezone (${tz}); exact UTC ISO shown on hover`;
-  }
-  const filterButtons = new Map();
-  function setLiveFilter(name) {
-    liveFilter = name;
-    for (const [key, b] of filterButtons) {
-      b.classList.toggle('active', key === name);
-      b.setAttribute('aria-pressed', String(key === name));
-    }
-    for (const r of [mainLiveRoom, leanOsLiveRoom, socLiveRoom, labLiveRoom]) r.applyFilter();
-    liveSearchEl?.dispatchEvent(new Event('input'));
-  }
-  for (const b of liveFiltersEl?.querySelectorAll('.fbtn') || []) {
-    const name = b.dataset.lfCat.toUpperCase();
-    b.addEventListener('click', () => setLiveFilter(name));
-    filterButtons.set(name, b);
   }
   if (liveModeGroupEl) {
     for (const btn of liveModeGroupEl.querySelectorAll('.fbtn')) {
@@ -8014,59 +7995,13 @@ export function createLiveUi(ctx) {
       }
     }
   }
-  function setLiveSearchOpen(open, focusInput = false) {
-    if (!liveSearchBarEl) return;
-    liveSearchBarEl.hidden = !open;
-    if (liveSearchToggleEl) {
-      liveSearchToggleEl.setAttribute('aria-expanded', open ? 'true' : 'false');
-      liveSearchToggleEl.classList.toggle('is-open', open);
-    }
-    if (open && focusInput && liveSearchEl) {
-      liveSearchEl.focus();
-      liveSearchEl.select();
-    }
-  }
-  if (liveSearchToggleEl && liveSearchBarEl) {
-    liveSearchToggleEl.addEventListener('click', () => {
-      setLiveSearchOpen(liveSearchBarEl.hidden, true);
-    });
-  }
-  if (livePaneEl && liveSearchBarEl) {
-    livePaneEl.addEventListener('keydown', (e) => {
-      if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        const tag = (e.target?.tagName || '').toLowerCase();
-        if (tag !== 'input' && tag !== 'textarea' && tag !== 'select') {
-          e.preventDefault();
-          setLiveSearchOpen(true, true);
-        }
-      }
-    });
-  }
   const allLiveRooms = [mainLiveRoom, leanOsLiveRoom, socLiveRoom, labLiveRoom, telemetryLiveRoom];
-  if (liveSearchEl) {
-    liveSearchEl.addEventListener('input', () => {
-      const q = liveSearchEl.value;
-      if (liveSearchToggleEl) liveSearchToggleEl.classList.toggle('has-query', Boolean(q.trim()));
-      for (const [rm, r] of [
-        ['main', mainLiveRoom], ['lean-os', leanOsLiveRoom], ['soc', socLiveRoom], ['lab', labLiveRoom], ['telemetry', telemetryLiveRoom],
-      ]) {
-        if (activeRooms.has(rm) || !q.trim()) r.setSearchQuery(q);
-      }
-    });
-    liveSearchEl.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        if (liveSearchEl.value) {
-          liveSearchEl.value = '';
-          liveSearchEl.dispatchEvent(new Event('input'));
-        } else {
-          setLiveSearchOpen(false, false);
-        }
-        e.stopPropagation();
-      }
-    });
-  }
-  if (liveJumpStartBtn) liveJumpStartBtn.addEventListener('click', () => { for (const r of allLiveRooms) r.jumpToStart(); });
-  if (liveJumpEndBtn) liveJumpEndBtn.addEventListener('click', () => { for (const r of allLiveRooms) r.jumpToEnd(); });
+  livePaneEl?.addEventListener('keydown', (e) => {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || /^(input|textarea|select)$/i.test(e.target?.tagName || '')) return;
+    e.preventDefault();
+    const inside = e.target?.closest?.('.live-col')?.id;
+    (allLiveRooms.find((r) => inside === `live-col-${r.ch.room}`) || allLiveRooms.find((r) => activeRooms.has(r.ch.room))).openSearch();
+  });
   let panGroupEl = null, panPrevBtn = null, panNextBtn = null;
   const liveHdrRightEl = livePaneEl?.querySelector?.('.live-hdr-right');
   if (liveHdrRightEl && liveStreamsEl && !liveHdrRightEl.querySelector('#live-pan-group')) {
@@ -8118,7 +8053,7 @@ export function createLiveUi(ctx) {
         renderBuildTelemetry(b, Boolean(selectedBuildRunId && b !== ctx.getLatestBuild?.()));
       }
       const lo = ctx.getLatestLeanOsBuild?.();
-      if (lo && !livePaneEl.hidden) osMachines.render(lo);
+      if (lo && !livePaneEl.hidden) machines.render(lo, 'lean-os');
       if (!livePaneEl.hidden) {
         syncStreamsPanChrome();
         for (const r of allLiveRooms) r.refreshView();
@@ -8152,8 +8087,7 @@ export function createLiveUi(ctx) {
     updateLiveHeader(bakedSessions.main, bakedSessions.leanOs, bakedSessions.soc);
   }
   return {
-    setLiveFilter,
-    setVisitFilter: telemetryLiveRoom.pickVisits,
+    setFeedFilter: (room, name) => allLiveRooms.find((r) => r.ch.room === room)?.setKind(name),
     setLiveMode,
     syncLiveConnections,
     refreshAllRooms,

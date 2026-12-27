@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {
-  ENDED_VISIBLE_MS, buildBlocks, clockText, compiledTwice, createLineNotes, createRoomPulse, filesPerBlock, filesPerHour,
-  libraryNote, pickRuns, plainName, splitDescription, targetName,
+  ENDED_VISIBLE_MS, buildBlocks, clockText, compiledTwice, createLineNotes, createRoomPulse, curveOf, filesPerBlock, filesPerHour,
+  libraryNote, pickRuns, placeOf, plainName, splitDescription, targetName,
 } from '../public/live_machines.js';
 
 const NOW = 1_800_000_000_000;
@@ -66,6 +66,23 @@ test('waiting and errors come from the lines, and only the newest line counts', 
   line(23, '✔ [1/2] Built A.B (1s)', '');
   assert.deepEqual(notes.get('r1'), { seq: 21, waiting: 116, failed: new Set(['PhysProof.Bad']), failedAt: 0, model: 'Claude' });
   assert.equal(notes.get(''), null);
+});
+
+test('curves: over the whole run, a missing value is no zero, and files are counted per stretch of time', () => {
+  const hour = 60 * MIN;
+  const flat = curveOf([[NOW, 50], [NOW + hour / 2, null], [NOW + hour, 100]], NOW, NOW + hour, { top: 100 });
+  assert.deepEqual(flat, [[0, 0.5], [1, 1]]);
+  const pace = curveOf([[NOW + 1, 1], [NOW + 2, 1], [NOW + hour, 1]], NOW, NOW + hour, { sum: true });
+  assert.equal(pace.length, 60);
+  assert.deepEqual([pace[0], pace[30][1], pace[59]], [[0, 1], 0, [1, 0.5]]);
+  assert.deepEqual(curveOf([], NOW, NOW + hour), []);
+  assert.deepEqual(curveOf([[NOW, 1]], NOW, NOW), [], 'no time has passed');
+});
+
+test('places: Colab with its pool, or one of our own computers', () => {
+  assert.equal(placeOf({ provider: 'Google Colab', compute_pool: 'U2', cpu_cores: 8 }), 'Colab U2 · 8 cores');
+  assert.equal(placeOf({ provider: 'Local Workstation', cpu_cores: 24 }), 'Local · 24 cores');
+  assert.equal(placeOf({}), '');
 });
 
 test('files compiled twice are counted once each', () => {

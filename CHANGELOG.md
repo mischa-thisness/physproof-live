@@ -14,7 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - **Panels Up to the Top Bar (`public/index.html`, `public/app.css`):** the module page, LIVE and the kernel panel use the whole height. Figures, filters and the list share the width beside them.
-- **Telemetry Feed (`public/live_ui.js`, `public/live_panel.css`):** filters, title, chart, then the rows, as in the PhysProof feed and as wide. The text of a row no longer leaves an empty column.
+- **Filters for Each Feed (`public/live_ui.js`, `public/live_rows.js`, `public/live_panel.css`):** no filter or search is shared any more. Every feed has its title, its chart, its own filters and search, and its rows, and these stand at the same height in all open feeds. TELEMETRY // EDGE is as wide as the PhysProof feed, and the text of a row no longer leaves an empty column.
+- **Builds at Work (`public/live_machines.js`):** one card for each running build, on Colab or on our own computers and from every room, with its place, counts, cost and four charts over the whole run: modules per hour, processor, memory, disk and network. A build that ended is one line.
+- **Three Dots Instead of MORE, LESS and SHOW (`public/live_rows.js`):** an arrow beside them turns when the entry is open.
 - **Kinds of Entries (`public/live_panel.css`):** each kind in LIVE is a chip with a colour and a shape of its own.
 - **`#telemetry` Has Two Pages (`public/telemetry_ui.js`):** cloud compute and web. COMBINED is gone.
 - **Top Bar and Footer (`public/index.html`, `public/app.css`):** the name is larger and centred, and the commit number stands in the footer.
