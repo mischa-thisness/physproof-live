@@ -72,22 +72,53 @@ export function statusPillCls(status) {
 
 function buildFourTupleBar({ etier, scope_kind, causal_status, kernel_scope, off_kernel_scope }) {
   const bar = domEl('div', 'lq-tuple-bar');
+  const pills = domEl('div', 'lq-meta-row');
   if (etier !== undefined && etier !== null) {
     const em = etierBadgeMeta(etier, scope_kind);
-    bar.appendChild(tip(domEl('span', em.cls, em.label), etierTipKey(etier)));
+    pills.appendChild(tip(domEl('span', em.cls, em.label), etierTipKey(etier)));
   }
-  bar.appendChild(tip(domEl('span', 'lq-pill lq-st-gate', `causal=${causal_status || MISSING}`), 'lab.quest.causal'));
-
-  const items = [
-    ['KERNEL SCOPE', kernel_scope || '—'],
-    ['OFF-KERNEL SCOPE', off_kernel_scope || '—'],
-  ];
-  for (const [k, v] of items) {
-    const it = tip(domEl('span', 'lq-tuple-item'), 'lab.quest.kernel_scope');
-    it.append(domEl('span', 'lq-tuple-k', k), domEl('span', 'lq-tuple-v', v));
+  pills.appendChild(tip(domEl('span', 'lq-pill', `causal=${causal_status || MISSING}`), 'lab.quest.causal'));
+  bar.appendChild(pills);
+  for (const [k, v] of [['KERNEL SCOPE', kernel_scope], ['OFF-KERNEL SCOPE', off_kernel_scope]]) {
+    const it = tip(domEl('div', 'lq-field'), 'lab.quest.kernel_scope');
+    it.append(domEl('span', 'lab-t', k), domEl('span', 'lq-field-v', v || '—'));
     bar.appendChild(it);
   }
   return bar;
+}
+
+/** Table of the shared look. `heads` holds [label, tip key, right-aligned]. */
+function buildTable(label, heads) {
+  const el = domEl('table', 't-t lq-t');
+  el.setAttribute('aria-label', label);
+  const tr = domEl('tr');
+  for (const [text, key, right] of heads) {
+    const th = tip(domEl('th', right ? 'r' : '', text), key);
+    th.scope = 'col';
+    tr.appendChild(th);
+  }
+  const thead = domEl('thead');
+  thead.appendChild(tr);
+  const body = domEl('tbody');
+  el.append(thead, body);
+  const row = (...cells) => {
+    const r = domEl('tr');
+    cells.forEach((cell, i) => {
+      const td = domEl('td', heads[i]?.[2] ? 'r' : '');
+      td.dataset.head = heads[i]?.[0] || '';
+      td.append(cell instanceof Node ? cell : document.createTextNode(String(cell ?? '—')));
+      r.appendChild(td);
+    });
+    body.appendChild(r);
+    return r;
+  };
+  return { el, row };
+}
+
+function panelHeader(title, tipKey, ...right) {
+  const hdr = tip(domEl('div', 'lq-panel-hdr'), tipKey);
+  hdr.append(domEl('h2', 'lq-panel-title', title), ...right);
+  return hdr;
 }
 
 function buildCuMeterSvg(spentCu, capCu) {
@@ -242,7 +273,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
   const notice = tip(domEl('div', 'lq-notice'), 'lab.quest.charter');
   const noticeL = domEl('div', '');
   noticeL.append(
-    domEl('span', 'lq-notice-tag', `CHARTER ${doc.charter_id || MISSING} · SPLIT-KERNEL ANTI-THEATER`),
+    domEl('span', 'lq-notice-tag', `CHARTER ${doc.charter_id || MISSING} · SPLIT KERNEL`),
     document.createTextNode(doc.epistemic_notice || '')
   );
   notice.appendChild(noticeL);
@@ -258,117 +289,36 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
   const discoveries = Array.isArray(doc.discoveries) ? doc.discoveries : [];
   const entries = Array.isArray(doc.entries) ? doc.entries : [];
 
-  const hudGrid = domEl('div', 'lq-hud-grid');
+  const money = (n) => fig(n, (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+  const measures = buildTable('Expedition totals', [['MEASURE', 'lab.quest.charter'], ['VALUE', 'lab.quest.charter', true], ['BOUND', 'lab.quest.cu_meter', true], ['CONDITION', 'lab.quest.cu_meter']]);
+  const cuCell = domEl('div', 'lq-cu');
+  cuCell.append(domEl('span', '', `${fig(percentOf(spentCu, capCu), fixed(2))}% OF CAP`), buildCuMeterSvg(spentCu, capCu));
+  const kpi = (text, cls = '') => domEl('span', `lq-kpi-v ${cls}`.trim(), text);
+  const wsKpiVal = kpi(`${countOf('entries')} entries`);
+  for (const [key, ...cells] of [
+    ['lab.quest.cu_meter', 'CU SPENT', kpi(`${fig(spentCu, fixed(2))} CU`), `≤ ${fig(capCu, fixed(1))} CU`, cuCell],
+    ['lab.quest.cu_meter', 'CIRCUIT BREAKERS', kpi(`${fig(cu.per_run_cap_cu)} CU/run`), `≤ ${fig(cu.daily_cap_cu)} CU/day`, `${fig(cu.daytime_local_gpu_pct)}% daytime local 5090`],
+    ['lab.quest.treasury', 'COLAB TREASURY', kpi(`${money(cu.reserve_current_cu)} CU`), `≥ ${fig(cu.reserve_floor_cu)} CU`, 'hard reserve floor · in-VM TTL watchdog'],
+    ['lab.quest.solved_kpi', 'SOLVED · BLOCKERS · TENSION CARDS', kpi(`${countOf('solved')} · ${countOf('blockers')} · ${countOf('discoveries')}`), `${plain(sumOf(['solved', 'blockers', 'discoveries'], (key) => doc[key]?.length))} records`, '(etier, causal_status, kernel_scope, off_kernel_scope)'],
+    ['lab.quest.live_kpi', 'APPEND-ONLY FEED', wsKpiVal, 'room=lab', 'wss /?ch=live&room=lab'],
+  ]) tip(measures.row(...cells), key);
 
-  const kpiCu = tip(domEl('div', 'lq-kpi'), 'lab.quest.cu_meter');
-  const kpiCuK = domEl('div', 'lq-kpi-k');
-  kpiCuK.append(domEl('span', '', 'CU SPENT BY THE EXPEDITION'), domEl('span', 'lq-pill lq-st-active', `${fig(percentOf(spentCu, capCu), fixed(2))}% OF CAP`));
-  kpiCu.append(
-    kpiCuK,
-    domEl('div', 'lq-kpi-v is-neon', `${fig(spentCu, fixed(2))} / ${fig(capCu, fixed(1))} CU`),
-    buildCuMeterSvg(spentCu, capCu),
-    domEl('div', 'lq-kpi-sub', `Breakers: <=${fig(cu.per_run_cap_cu)} CU/run · <=${fig(cu.daily_cap_cu)} CU/day · ${fig(cu.daytime_local_gpu_pct)}% daytime local 5090`)
-  );
-
-  const kpiRes = tip(domEl('div', 'lq-kpi'), 'lab.quest.treasury');
-  kpiRes.append(
-    domEl('div', 'lq-kpi-k', 'COLAB TREASURY vs HARD RESERVE FLOOR'),
-    domEl('div', 'lq-kpi-v is-pure', `${fig(cu.reserve_current_cu, (n) => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }))} CU`),
-    domEl('div', 'lq-kpi-sub', `Hard reserve floor: ${fig(cu.reserve_floor_cu)} CU · In-VM TTL watchdog`)
-  );
-
-  const kpiSolved = tip(domEl('div', 'lq-kpi'), 'lab.quest.solved_kpi');
-  kpiSolved.append(
-    domEl('div', 'lq-kpi-k', 'KERNEL-VERIFIED · BLOCKERS CRACKED'),
-    domEl('div', 'lq-kpi-v is-live', `${countOf('solved')} Solved · ${countOf('blockers')} Cracked`),
-    domEl('div', 'lq-kpi-sub', `${countOf('discoveries')} empirical tension cards · 4-tuple (etier, causal, kernel, off-kernel)`)
-  );
-
-  const kpiFeed = tip(domEl('div', 'lq-kpi'), 'lab.quest.live_kpi');
-  const wsKpiVal = domEl('div', 'lq-kpi-v is-neon', `room=lab · ${countOf('entries')} entries`);
-  kpiFeed.append(
-    domEl('div', 'lq-kpi-k', 'FOREVER APPEND-ONLY LIVE FEED'),
-    wsKpiVal,
-    domEl('div', 'lq-kpi-sub', 'wss://physproof.thisness.us/?ch=live&room=lab · results of the finished run in /lab-quest.json')
-  );
-
-  hudGrid.append(kpiCu, kpiRes, kpiSolved, kpiFeed);
-  wrap.appendChild(hudGrid);
-
-  // Visual 4-Wave Expedition Pipeline & Solved/Blocker Ratio Strip (lazy viz_kit)
-  const questVizHost = domEl('div', 'vk-two-col');
-  wrap.appendChild(questVizHost);
-  import(assetUrl('./viz_kit.js'))
-    .then((vk) => {
-      if (!vk) return;
-      const waveSteps = waves.map((w, idx) => {
-        const st = String(w.status || 'NO STATUS').toUpperCase();
-        const status = st.includes('DONE') || st.includes('PASS') ? 'pass' : st.includes('ACTIVE') ? 'active' : st.includes('GATE') ? 'warn' : 'pending';
-        return {
-          code: w.id || `W${idx}`,
-          status,
-          statusLabel: st,
-          label: w.name || w.label || w.scope || `Wave ${idx}`,
-          sub: w.gate || w.sku || w.target || '',
-        };
-      });
-      if (waveSteps.length) {
-        questVizHost.append(
-          vk.buildGateStepper({
-            title: '4-WAVE EXPEDITION PIPELINE (W0 → W3)',
-            icon: 'lab-quest',
-            badge: `${waves.length} WAVES`,
-            badgeCls: 'c-live',
-            steps: waveSteps,
-          })
-        );
-      }
-      questVizHost.append(
-        vk.buildStackedBar({
-          title: 'EXPEDITION ARTIFACT & DISCOVERY BALANCE',
-          icon: 'goal',
-          rightBadge: `${plain(sumOf(['solved', 'blockers', 'discoveries'], (key) => doc[key]?.length))} RECORDS`,
-          rightTone: 'pure',
-          compact: true,
-          segments: [
-            { label: 'Solved', value: solved.length, tone: 'pure' },
-            { label: 'Blockers Cracked', value: blockers.length, tone: 'live' },
-            { label: 'Tension Cards', value: discoveries.length, tone: 'sorry' },
-          ].filter((s) => s.value > 0),
-        })
-      );
-    })
-    .catch(() => {});
-
-  // === Colab SKU Badges ===
+  const top = domEl('div', 'lq-top');
+  top.appendChild(measures.el);
   const skus = Array.isArray(cu.active_skus) ? cu.active_skus : [];
   if (skus.length) {
-    const skuStrip = domEl('div', 'lq-sku-strip');
+    const table = buildTable('Colab machine types', [['COLAB SKU', 'lab.quest.sku'], ['CU/h', 'lab.quest.sku', true], ['STATUS', 'lab.quest.sku'], ['ROLE', 'lab.quest.sku']]);
     for (const sk of skus) {
-      const active = String(sk.status || '').toUpperCase().includes('ACTIVE');
-      const card = tip(domEl('div', `lq-sku-card${active ? ' is-active' : ''}`), 'lab.quest.sku');
-      const top = domEl('div', 'lq-sku-top');
-      top.append(
-        domEl('span', 'lq-sku-name', sk.sku || 'Colab SKU'),
-        domEl('span', 'lq-sku-rate', `${fig(sk.cu_per_hr, fixed(2))} CU/hr`),
-        domEl('span', statusPillCls(sk.status), sk.status || 'NO STATUS')
-      );
-      card.append(top, domEl('div', 'lq-sku-role', sk.role || ''));
-      skuStrip.appendChild(card);
+      tip(table.row(domEl('span', 'lq-strong', sk.sku || 'Colab SKU'), fig(sk.cu_per_hr, fixed(2)), sk.status || 'NO STATUS', sk.role || ''), 'lab.quest.sku');
     }
-    wrap.appendChild(skuStrip);
+    top.appendChild(table.el);
   }
+  wrap.appendChild(top);
 
   // PANEL A: 4-Wave Expedition Matrix (W0 -> W1 -> W2 -> W3) + room=lab
-  const panelA = domEl('section', 'lq-panel');
+  const panelA = domEl('section', 'pn');
   panelA.id = 'lq-panel-matrix';
   panelA.setAttribute('aria-label', 'Results of the finished 4-wave expedition, and the live room=lab activity ticker');
-  const hdrA = tip(domEl('div', 'lq-panel-hdr'), 'lab.quest.wave_matrix');
-  const hdrAL = domEl('div', '');
-  hdrAL.append(
-    domEl('div', 'lq-panel-title', 'PANEL A · THE FOUR WAVES, ALL FINISHED (W0 → W1 → W2 → W3 · C1–C5 · B1–B4)'),
-    domEl('div', 'lq-panel-sub', 'Fail-closed Go-Gate DAG (GW0 → G8 → G2/G3/G4/G7 → G6) + live forever-append-only room=lab ticker')
-  );
   const hdrAR = domEl('div', 'lq-hdr-right');
   const linkSse = tip(domEl('a', 'btn btn-xs', 'room=lab SSE ↗'), 'lab.quest.stream_btn');
   linkSse.href = '/?log=live&room=lab&format=sse';
@@ -379,27 +329,18 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
   linkNdjson.target = '_blank';
   linkNdjson.rel = 'noopener';
   hdrAR.append(linkSse, linkNdjson);
-  hdrA.append(hdrAL, hdrAR);
+  const hdrA = panelHeader('A · W0 → W1 → W2 → W3 · C1–C5 · B1–B4 · GO-GATES GW0 → G8 → G2/G3/G4/G7 → G6', 'lab.quest.wave_matrix', hdrAR);
 
-  const wavesGrid = domEl('div', 'lq-waves-grid');
+  const wavesTable = buildTable('The four waves', [['WAVE', 'lab.quest.wave_matrix'], ['SCOPE', 'lab.quest.wave_matrix'], ['GATE', 'lab.quest.go_gate'], ['CU SPENT', 'lab.quest.cu_meter', true], ['CU BUDGET', 'lab.quest.cu_meter', true], ['STATUS', 'lab.quest.go_gate']]);
   for (const w of waves) {
-    const wst = String(w.status || '').toUpperCase();
-    const col = domEl('div', `lq-wave-col${wst === 'ACTIVE' ? ' is-active' : wst === 'DONE' ? ' is-done' : ''}`);
-    const wh = tip(domEl('div', 'lq-wave-hdr'), 'lab.quest.go_gate');
-    const wt = domEl('div', 'lq-wave-top');
-    wt.append(
-      domEl('span', 'lq-wave-id', `${w.id || 'W?'} · GATE ${w.gate || '—'}`),
+    wavesTable.row(
+      domEl('span', 'lq-strong', w.id || 'W?'),
+      String(w.name || w.title || w.id).replace(/^Wave \d+ · /, ''),
+      w.gate || '—',
+      fig(w.cu_spent, fixed(2)),
+      fig(w.cu_budget, fixed(2)),
       domEl('span', statusPillCls(w.status), w.status || 'NO STATUS')
     );
-    const wm = domEl('div', 'lq-wave-meta');
-    if (w.cu_budget !== undefined || w.cu_spent !== undefined) {
-      wm.appendChild(domEl('span', '', `CU: ${fig(w.cu_spent, fixed(2))} / ${fig(w.cu_budget, fixed(2))}`));
-    }
-    wh.append(wt, domEl('div', 'lq-wave-name', w.name || w.title || w.id));
-    if (wm.childNodes.length > 0) wh.appendChild(wm);
-
-    col.append(wh);
-    wavesGrid.appendChild(col);
   }
 
   // Live room=lab WebSocket Activity Ticker (Forever Append-Only)
@@ -407,7 +348,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
   const wsHdr = tip(domEl('div', 'lq-ws-hdr'), 'lab.quest.ticker');
   const wsTitle = domEl('div', 'lq-ws-title');
   const wsDot = domEl('span', 'lq-ws-dot is-conn');
-  const wsStatusTxt = domEl('span', '', 'LIVE room=lab ACTIVITY TICKER (FOREVER APPEND-ONLY · CONNECTING…)');
+  const wsStatusTxt = domEl('span', '', 'room=lab · APPEND-ONLY · CONNECTING…');
   wsTitle.append(wsDot, wsStatusTxt);
   const wsCountPill = domEl('span', 'lq-pill lq-st-live', `${countOf('entries')} LOGGED`);
   wsHdr.append(wsTitle, wsCountPill);
@@ -433,8 +374,8 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
     );
     // Prepend newest on top while NEVER removing or truncating prior DOM rows (forever append-only)
     wsList.prepend(row);
-    wsCountPill.textContent = `${totalFeedCount} LOGGED (FOREVER)`;
-    wsKpiVal.textContent = `room=lab · ${totalFeedCount} events`;
+    wsCountPill.textContent = `${totalFeedCount} LOGGED`;
+    wsKpiVal.textContent = `${totalFeedCount} events`;
   }
 
   // Seed static append-only expedition entries from /lab-quest.json
@@ -494,7 +435,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
         if (ws !== sock) return;
         wsRetryMs = 2000;
         wsDot.className = 'lq-ws-dot is-live';
-        wsStatusTxt.textContent = 'LIVE room=lab ACTIVITY TICKER (CONNECTED · FOREVER APPEND-ONLY)';
+        wsStatusTxt.textContent = 'room=lab · APPEND-ONLY · CONNECTED';
       });
       sock.addEventListener('message', (ev) => {
         if (ws !== sock) return;
@@ -516,7 +457,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
         if (ws === sock) ws = null;
         if (destroyed || paused) return;
         wsDot.className = 'lq-ws-dot is-conn';
-        wsStatusTxt.textContent = 'LIVE room=lab ACTIVITY TICKER (RECONNECTING…)';
+        wsStatusTxt.textContent = 'room=lab · APPEND-ONLY · RECONNECTING…';
         const jitter = Math.floor(Math.random() * 600);
         wsRetryTimer = setTimeout(() => {
           wsRetryTimer = null;
@@ -530,7 +471,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
     } catch (_) {
       ws = null;
       wsDot.className = 'lq-ws-dot';
-      wsStatusTxt.textContent = 'LIVE room=lab ACTIVITY TICKER (OFFLINE SNAPSHOT)';
+      wsStatusTxt.textContent = 'room=lab · OFFLINE SNAPSHOT';
     }
   }
 
@@ -546,22 +487,16 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
   connectRoomLabWs();
 
   wsBox.append(wsHdr, wsList);
-  panelA.append(hdrA, wavesGrid, wsBox);
+  panelA.append(hdrA, wavesTable.el, wsBox);
   wrap.appendChild(panelA);
 
   // PANEL B: "Things Solved & Kernel-Verified" Cards
-  const panelB = domEl('section', 'lq-panel');
+  const panelB = domEl('section', 'pn');
   panelB.id = 'lq-panel-solved';
   panelB.setAttribute('aria-label', 'Things Solved and Kernel-Verified');
-  const hdrB = tip(domEl('div', 'lq-panel-hdr'), 'lab.quest.solved_card');
-  const hdrBL = domEl('div', '');
-  hdrBL.append(
-    domEl('div', 'lq-panel-title', 'PANEL B · THINGS SOLVED & KERNEL-VERIFIED (IN-BROWSER nanoda_lib 0.4.33 WASM)'),
-    domEl('div', 'lq-panel-sub', 'Significance, equations, #print axioms, commit SHA, 4-tuple honesty badge & 1-click browser Wasm verification')
-  );
-  hdrB.append(hdrBL, domEl('span', 'lq-pill lq-st-done', `${countOf('solved')} CARDS`));
+  const hdrB = panelHeader('B · KERNEL CERTIFICATES · nanoda_lib 0.4.33 wasm32', 'lab.quest.solved_card', domEl('span', 'lq-count', `${countOf('solved')} CARDS`));
 
-  const solvedGrid = domEl('div', 'lq-solved-grid');
+  const solvedGrid = domEl('div', 'lq-rows');
   for (const item of solved) {
     const cardKeys = extractCardProofKeys(item);
     const resolvedClosure = resolveCardClosure(item);
@@ -571,10 +506,10 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
     const hasFile = Boolean(resolvedClosure || primaryKey);
     const listed = resolvedClosure?.listed;
     const recorded = fmtShortTs(item.timestamp_utc);
-    const card = domEl('article', `lq-sol-card${Number(item.etier) === 5 ? ' is-e5' : ''}`);
-    const top = tip(domEl('div', 'lq-sol-top'), 'lab.quest.solved_card');
+    const card = domEl('article', 'lq-row lq-sol-card');
+    const top = tip(domEl('div', 'lq-col'), 'lab.quest.solved_card');
     top.append(
-      domEl('span', 'lq-pill lq-st-done', `#${plain(item.seq)} · ${item.wave || MISSING}${item.campaign ? ` · ${item.campaign}` : ''} · SOLVED`),
+      domEl('span', 'lq-pill lq-st-done', `#${plain(item.seq)} · ${item.wave || MISSING}${item.campaign ? ` · ${item.campaign}` : ''}`),
       domEl('span', 'lq-code-chip', `${item.commit_sha ? `SHA ${String(item.commit_sha).slice(0, 12)} · ` : ''}${recorded}`)
     );
 
@@ -610,16 +545,16 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
     const tupleBar = hasTupleMeta ? buildFourTupleBar(item) : null;
 
     const actions = domEl('div', 'lq-sol-actions');
-    const btnVerify = tip(domEl('button', 'btn btn-xs btn-verify', 'VERIFY IN BROWSER (nanoda_lib Wasm)'), 'lab.quest.verify_wasm');
+    const btnVerify = tip(domEl('button', 'btn btn-xs btn-verify', 'VERIFY'), 'lab.quest.verify_wasm');
     btnVerify.type = 'button';
     if (primaryKey) btnVerify.dataset.proofKey = String(primaryKey);
-    const vStatus = tip(domEl('span', 'lq-pill lq-st-queued', resolvedClosure ? 'READY · CLICK TO TYPECHECK' : 'DRAWER ONLY'), 'lab.quest.verify_wasm');
+    const vStatus = tip(domEl('span', 'lq-pill lq-st-queued', resolvedClosure ? 'NOT RUN' : 'DRAWER ONLY'), 'lab.quest.verify_wasm');
     const vOut = tip(domEl('div', 'lq-verify-out', ''), 'lab.quest.verify_wasm');
     btnVerify.addEventListener('click', () => verifyClosureInCard(item, btnVerify, vStatus, vOut));
 
     if (hasFile) actions.appendChild(btnVerify);
     if (cardMod) {
-      const btnSrc = leanMod(domEl('button', 'btn btn-xs', 'OPEN LEAN SOURCE'), cardMod);
+      const btnSrc = leanMod(domEl('button', 'btn btn-xs', 'LEAN SOURCE'), cardMod);
       btnSrc.type = 'button';
       btnSrc.addEventListener('click', () => onOpenSource?.(cardMod));
       actions.appendChild(btnSrc);
@@ -632,7 +567,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
     }
     for (const ek of cardKeys) {
       if (!ek || ek === primaryKey) continue;
-      const bExtra = tip(domEl('button', 'btn btn-xs btn-verify', `VERIFY ${ek} (nanoda_lib)`), 'lab.quest.verify_wasm');
+      const bExtra = tip(domEl('button', 'btn btn-xs btn-verify', `VERIFY ${ek}`), 'lab.quest.verify_wasm');
       bExtra.type = 'button';
       bExtra.dataset.proofKey = String(ek);
       bExtra.addEventListener('click', () => onVerifyProof?.(ek));
@@ -640,121 +575,94 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
     }
     if (hasFile) actions.appendChild(vStatus);
 
-    card.append(
-      top,
-      tip(domEl('h3', 'lq-sol-title', item.title || ''), 'lab.quest.solved_card'),
-      tip(domEl('p', 'lq-sol-plain', item.plain_english || item.detail || ''), 'lab.quest.solved_card')
-    );
-    if (item.equation) card.appendChild(tip(domEl('div', 'lq-eq-box', item.equation), 'lab.quest.solved_card'));
-    card.appendChild(metaRow);
-    if (tupleBar) card.appendChild(tupleBar);
-    card.append(actions, vOut);
+    const what = domEl('div', 'lq-col');
+    what.appendChild(tip(domEl('h3', 'lq-title', item.title || ''), 'lab.quest.solved_card'));
+    if (item.equation) what.appendChild(tip(domEl('div', 'fx-t', item.equation), 'lab.quest.solved_card'));
+    what.appendChild(tip(domEl('p', 'lq-text', item.plain_english || item.detail || ''), 'lab.quest.solved_card'));
+    const proof = domEl('div', 'lq-col');
+    proof.appendChild(metaRow);
+    if (tupleBar) proof.appendChild(tupleBar);
+    proof.append(actions, vOut);
+    card.append(top, what, proof);
     solvedGrid.appendChild(card);
   }
   panelB.append(hdrB, solvedGrid);
   wrap.appendChild(panelB);
 
   // PANEL C: "Blockers Hit & How We Broke Through" Chronicle
-  const panelC = domEl('section', 'lq-panel');
+  const panelC = domEl('section', 'pn');
   panelC.id = 'lq-panel-blockers';
   panelC.setAttribute('aria-label', 'Blockers Hit and How We Broke Through Chronicle');
-  const hdrC = tip(domEl('div', 'lq-panel-hdr'), 'lab.quest.blocker_card');
-  const hdrCL = domEl('div', '');
-  hdrCL.append(
-    domEl('div', 'lq-panel-title', 'PANEL C · BLOCKERS HIT & HOW WE BROKE THROUGH CHRONICLE (APPEND-ONLY)'),
-    domEl('div', 'lq-panel-sub', 'Real engineering & scientific traps caught by live Tie-Breaker benchmarks and how each obstruction was cracked')
-  );
-  hdrC.append(hdrCL, domEl('span', 'lq-pill lq-st-crit', `${countOf('blockers')} BREAKTHROUGHS LOGGED`));
+  const hdrC = panelHeader('C · OBSTRUCTIONS AND FIXES', 'lab.quest.blocker_card', domEl('span', 'lq-count', `${countOf('blockers')} LOGGED`));
 
-  const blkList = domEl('div', 'lq-blk-list');
+  const blkList = domEl('div', 'lq-rows');
   for (const b of blockers) {
     const sevOrSt = b.severity || b.status || 'no severity';
     const isHigh = String(sevOrSt).toLowerCase() !== 'critical';
-    const bcard = domEl('article', `lq-blk-card${isHigh ? ' is-high' : ''}`);
-    const bh = tip(domEl('div', 'lq-blk-hdr'), 'lab.quest.blocker_card');
+    const bcard = domEl('article', 'lq-row');
+    const bh = tip(domEl('div', 'lq-col'), 'lab.quest.blocker_card');
     bh.append(
       domEl('span', isHigh ? 'lq-pill lq-st-warn' : 'lq-pill lq-st-crit', `#${plain(b.seq)} · ${String(sevOrSt).toUpperCase()}`),
-      tip(domEl('span', 'lq-pill lq-st-gate', `${b.gate ? `GATE ${b.gate}` : (b.campaign || 'EXPEDITION')} · ${b.wave || MISSING}`), 'lab.quest.go_gate')
+      tip(domEl('span', 'lq-pill', `${b.gate ? `GATE ${b.gate}` : (b.campaign || 'EXPEDITION')} · ${b.wave || MISSING}`), 'lab.quest.go_gate')
     );
     if (b.artifact_ref) bh.appendChild(domEl('span', 'lq-code-chip', b.artifact_ref));
     bh.appendChild(domEl('span', 'lq-ws-ts', fmtShortTs(b.timestamp_utc)));
 
-    bcard.append(bh, tip(domEl('h3', 'lq-blk-title', b.title || ''), 'lab.quest.blocker_card'));
+    const field = (k, v, cls = '', key = 'lab.quest.blocker_card') => {
+      const it = tip(domEl('div', 'lq-field'), key);
+      it.append(domEl('span', `lab-t ${cls}`.trim(), k), domEl('div', 'lq-field-v', v));
+      return it;
+    };
+    const broke = domEl('div', 'lq-col');
+    broke.appendChild(tip(domEl('h3', 'lq-title', b.title || ''), 'lab.quest.blocker_card'));
+    const fix = domEl('div', 'lq-col');
     if (b.what_broke || b.how_broken_through) {
-      const bgrid = domEl('div', 'lq-blk-grid');
-      const cBroke = tip(domEl('div', 'lq-blk-cell is-broke'), 'lab.quest.blocker_card');
-      cBroke.append(domEl('span', 'lq-blk-k', 'WHAT BROKE / OBSTRUCTION HIT'), domEl('div', 'lq-blk-v', b.what_broke || ''));
-      const cFix = tip(domEl('div', 'lq-blk-cell is-fix'), 'lab.quest.blocker_card');
-      cFix.append(domEl('span', 'lq-blk-k', 'HOW WE BROKE THROUGH'), domEl('div', 'lq-blk-v', b.how_broken_through || ''));
-      bgrid.append(cBroke, cFix);
-      bcard.appendChild(bgrid);
+      broke.appendChild(field('OBSTRUCTION', b.what_broke || '—', 'c-ax'));
+      fix.appendChild(field('FIX', b.how_broken_through || '—', 'c-pure'));
     } else if (b.detail) {
-      bcard.appendChild(tip(domEl('p', 'lq-sol-plain', b.detail), 'lab.quest.blocker_card'));
+      fix.appendChild(field('FIX', b.detail, 'c-pure'));
     }
     if (b.metric_before || b.metric_after) {
-      const delta = tip(domEl('div', 'lq-delta-row'), 'lab.quest.blocker_delta');
-      delta.append(
-        domEl('span', 'lq-blk-k', 'DELTA:'),
-        domEl('span', 'lq-delta-before', b.metric_before || '—'),
-        domEl('span', 'lq-delta-arrow', '→'),
-        domEl('span', 'lq-delta-after', b.metric_after || '—')
+      fix.append(
+        field('BEFORE', b.metric_before || '—', '', 'lab.quest.blocker_delta'),
+        field('AFTER', b.metric_after || '—', '', 'lab.quest.blocker_delta')
       );
-      bcard.appendChild(delta);
     }
+    bcard.append(bh, broke, fix);
     blkList.appendChild(bcard);
   }
   panelC.append(hdrC, blkList);
   wrap.appendChild(panelC);
 
   // PANEL D: "Empirical Discoveries & Cross-Measure Tensions" Wall
-  const panelD = domEl('section', 'lq-panel');
+  const panelD = domEl('section', 'pn');
   panelD.id = 'lq-panel-discoveries';
   panelD.setAttribute('aria-label', 'Empirical Discoveries and Cross-Measure Tensions Wall');
-  const hdrD = tip(domEl('div', 'lq-panel-hdr'), 'lab.quest.tension_wall');
-  const hdrDL = domEl('div', '');
-  hdrDL.append(
-    domEl('div', 'lq-panel-title', 'PANEL D · EMPIRICAL DISCOVERIES & CROSS-MEASURE TENSIONS WALL'),
-    domEl('div', 'lq-panel-sub', 'Real sigma-pulls, e-values, Bayes factors, 9-decade Kerr bounds & Delta M_zp-conditioned cosmology ellipsoids')
-  );
-  hdrD.append(hdrDL, domEl('span', 'lq-pill lq-st-e3', `${countOf('discoveries')} EMPIRICAL FRONTS`));
+  const hdrD = panelHeader('D · MEASURE BRIDGES AND TENSIONS · σ-PULLS, e-VALUES, BAYES FACTORS', 'lab.quest.tension_wall', domEl('span', 'lq-count', `${countOf('discoveries')} FRONTS`));
 
-  const discGrid = domEl('div', 'lq-disc-grid');
+  const discGrid = domEl('div', 'lq-rows');
   for (const d of discoveries) {
     const isHold = String(d.status || '').toUpperCase().includes('HOLD');
-    const cardCls = isHold
-      ? ' is-hold'
-      : Number(d.etier) === 4
-        ? ' is-e4'
-        : Number(d.etier) === 5
-          ? ' is-e5'
-          : '';
-    const dcard = domEl('article', `lq-disc-card${cardCls}`);
-    const dh = domEl('div', 'lq-disc-hdr');
+    const dcard = domEl('article', 'lq-row');
+    const dh = domEl('div', 'lq-col');
     dh.append(
-      tip(domEl('span', 'lq-disc-lane', `${d.bridge_or_campaign || d.campaign || ''} · ${d.wave || ''}`), 'lab.quest.tension_wall'),
-      domEl('span', 'lq-ws-ts', fmtShortTs(d.timestamp_utc)),
-      tip(domEl('span', statusPillCls(d.status || (d.detail ? 'VERIFIED' : 'QUEUED')), d.status || (d.detail ? 'LOGGED' : 'QUEUED')), isHold ? 'lab.quest.hold_status' : etierTipKey(d.etier))
+      tip(domEl('span', 'lq-strong', `${d.bridge_or_campaign || d.campaign || ''} · ${d.wave || ''}`), 'lab.quest.tension_wall'),
+      tip(domEl('span', statusPillCls(d.status || (d.detail ? 'VERIFIED' : 'QUEUED')), d.status || (d.detail ? 'LOGGED' : 'QUEUED')), isHold ? 'lab.quest.hold_status' : etierTipKey(d.etier)),
+      domEl('span', 'lq-ws-ts', fmtShortTs(d.timestamp_utc))
     );
-
-    dcard.append(dh, tip(domEl('h3', 'lq-disc-title', d.title || ''), 'lab.quest.tension_wall'));
-    if (d.sigma_pull || d.headline_stat || d.e_value_or_bf) {
-      const stats = domEl('div', 'lq-disc-stats');
-      const s1 = tip(domEl('div', 'lq-stat-chip'), 'lab.quest.sigma_pull');
-      s1.append(domEl('span', 'lq-stat-k', 'SIGMA PULL / HEADLINE'), domEl('span', 'lq-stat-v', d.sigma_pull || d.headline_stat || '—'));
-      const s2 = tip(domEl('div', 'lq-stat-chip'), 'lab.quest.evalue');
-      s2.append(domEl('span', 'lq-stat-k', 'E-VALUE / BAYES FACTOR / SCALE'), domEl('span', 'lq-stat-v', d.e_value_or_bf || '—'));
-      stats.append(s1, s2);
-      dcard.appendChild(stats);
-    }
-    dcard.appendChild(tip(domEl('p', 'lq-disc-plain', d.plain_english || d.detail || ''), 'lab.quest.tension_wall'));
+    const what = domEl('div', 'lq-col');
+    what.appendChild(tip(domEl('h3', 'lq-title', d.title || ''), 'lab.quest.tension_wall'));
+    if (d.sigma_pull || d.headline_stat) what.appendChild(tip(domEl('div', 'fx-t', d.sigma_pull || d.headline_stat), 'lab.quest.sigma_pull'));
+    if (d.e_value_or_bf) what.appendChild(tip(domEl('div', 'fx-t', d.e_value_or_bf), 'lab.quest.evalue'));
+    what.appendChild(tip(domEl('p', 'lq-text', d.plain_english || d.detail || ''), 'lab.quest.tension_wall'));
+    const proof = domEl('div', 'lq-col');
     if ((d.etier !== undefined && d.etier !== null) || d.kernel_scope || d.off_kernel_scope) {
-      dcard.appendChild(buildFourTupleBar(d));
+      proof.appendChild(buildFourTupleBar(d));
     }
     if (Array.isArray(d.primary_refs) && d.primary_refs.length > 0) {
-      const refs = domEl('div', 'lq-refs-row');
-      for (const r of d.primary_refs) refs.appendChild(tip(domEl('span', 'lq-code-chip', r), 'lab.quest.tension_wall'));
-      dcard.appendChild(refs);
+      proof.appendChild(tip(domEl('div', 'lq-code-chip', d.primary_refs.join(' · ')), 'lab.quest.tension_wall'));
     }
+    dcard.append(dh, what, proof);
     discGrid.appendChild(dcard);
   }
   panelD.append(hdrD, discGrid);
