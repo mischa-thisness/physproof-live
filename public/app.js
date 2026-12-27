@@ -2240,7 +2240,8 @@ async function boot() {
       }
       if (dirty && currentMode === 'index') { renderPool(true); if (openDossierId >= 0) openModuleDossier(openDossierId); }
     });
-    if (liveOnlyFilter || colPreset === 'live' || baked?.live?.active || baked?.liveLeanOs?.active || baked?.liveSoc?.active || baked?.build?.status === 'running') ensureLiveUiLoaded().then((ui) => ui?.syncLiveConnections());
+    // The default order follows live builds, so the feed loads even while the live columns stay hidden.
+    if (liveOnlyFilter || colPreset === 'live' || sortMode === 12 || sortMode === 13 || baked?.live?.active || baked?.liveLeanOs?.active || baked?.liveSoc?.active || baked?.build?.status === 'running') ensureLiveUiLoaded().then((ui) => ui?.syncLiveConnections());
   });
 }
 boot().catch((err) => { matchCountEl.textContent = 'LOAD ERR'; console.error('physproof-live boot failed:', err); });
