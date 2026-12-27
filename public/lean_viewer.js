@@ -1171,6 +1171,11 @@ export function createLeanViewer(ctx = {}) {
     }));
   }
 
+  function arc(j, i) {
+    const w = Math.max(0, 94 - Math.min(90, 10 + (i - j) * 5));
+    return `M100 ${j + 0.5}C${w} ${j + 0.5} ${w} ${i + 0.5} 100 ${i + 0.5}`;
+  }
+
   /** The declarations in file order: arcs join those that name each other, the bar splits statement and proof lines. */
   function renderRail() {
     curDecl = -1;
@@ -1196,15 +1201,14 @@ export function createLeanViewer(ctx = {}) {
     arcs.setAttribute('viewBox', `0 0 100 ${out.length}`);
     arcs.setAttribute('preserveAspectRatio', 'none');
     arcs.setAttribute('aria-hidden', 'true');
+    // Three paths hold all arcs, because a generated file can have thousands: everything, what the selected one uses, what uses it.
+    for (const cls of ['', 'is-up', 'is-dn']) {
+      const path = document.createElementNS(NS, 'path');
+      path.setAttribute('class', cls);
+      if (!cls) path.setAttribute('d', out.map((d, i) => d.uses.map((j) => arc(j, i)).join('')).join(''));
+      arcs.appendChild(path);
+    }
     out.forEach((d, i) => {
-      for (const j of d.uses) {
-        const w = Math.max(0, 94 - Math.min(90, 10 + (i - j) * 5));
-        const path = document.createElementNS(NS, 'path');
-        path.setAttribute('d', `M100 ${j + 0.5}C${w} ${j + 0.5} ${w} ${i + 0.5} 100 ${i + 0.5}`);
-        path.dataset.from = String(j);
-        path.dataset.to = String(i);
-        arcs.appendChild(path);
-      }
       const row = document.createElement('button');
       row.type = 'button';
       row.className = `lv-d is-${declTone(d)}`;
@@ -1262,9 +1266,9 @@ export function createLeanViewer(ctx = {}) {
         if (top < row.offsetHeight * 2 || top > railEl.clientHeight - row.offsetHeight * 2) railEl.scrollTop = Math.max(0, row.offsetTop - railEl.clientHeight / 2);
       } else row.removeAttribute('aria-current');
     }
-    for (const p of railEl.querySelectorAll('.lv-arcs path')) {
-      p.setAttribute('class', Number(p.dataset.to) === i ? 'is-up' : Number(p.dataset.from) === i ? 'is-dn' : '');
-    }
+    const [, up, dn] = railEl.querySelectorAll('.lv-arcs path');
+    up?.setAttribute('d', d.uses.map((j) => arc(j, i)).join(''));
+    dn?.setAttribute('d', d.usedBy.map((j) => arc(i, j)).join(''));
     markDeclLines();
 
     const h = document.createElement('div');

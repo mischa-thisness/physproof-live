@@ -1369,6 +1369,7 @@ hr + .lv-md-h2 { padding-top: 0; border-top: 0; }
   .lv-doc-card { margin-left: 14px; }
   .lv-hdr, .lv-hdr-r { flex-wrap: wrap; }
   .lv-hdr-l { flex-basis: 100%; }
+  .lv-hdr-r { flex-shrink: 1; }
 }
 /* Phones hide the footer, so the drawer reaches the bottom edge. */
 @media (max-width: 767px), (max-height: 500px) {
