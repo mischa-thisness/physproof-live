@@ -5,6 +5,32 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.90] - 2026-12-27
+
+### Added
+- **What the Kernel's Tag Shows, and What Isolation Covers (`public/lab_core.js`):** two rows in the list of what is proved on `#lab/core`. The kernel confirms a changed message if and only if it leaves the same remainder modulo 2^61 - 1. The two programs can't change each other's memory; the row also says what the proof does not cover.
+
+### Changed
+- **Badge on Module Pages (`public/dossier_ui.js`):** where a module only imports a file with an open proof or an axiom of the project, and Lean lists only its standard axioms for the module's theorems, the badge says `OPEN IMPORTS · STANDARD AXIOMS ONLY`. It said `TRANSITIVELY TAINTED`, in red.
+
+### Fixed
+- **A Wrong Sentence About the Kernel's Tag (`chronicle/milestones.json`, `public/data/live-stories.json`):** the journal entry and the live feed card about the boot of the operating system said that the tag shows any change to a message. For each message, 7 or 8 other numbers get through. Both now say so and note the correction.
+- **Table Beside an Open Module Page (`public/live_intel.css`):** each heading stands over its own column again, and DESCRIPTION and STATUS no longer overlap.
+
+## [0.19.89] - 2026-12-27
+
+### Added
+- **Pages for the Proof of the PCT Theorem (`dossiers/Physics/QFT/PCT/`):** 6 new pages, one for each new module. They name the assumptions: Bose fields, full locality, and boost matrices that extend to complex rapidities.
+- **Journal Entry (`chronicle/milestones.json`):** the PCT theorem is proved, no longer assumed. The entry of 23 December on the corrected statement points to it.
+
+### Changed
+- **Page Data (`public/data/`):** from the full build of PhysProof `fd6c08fb`. 41 axioms are left, two fewer than before; 33 open proofs, as before.
+- **Texts That Called the PCT Theorem an Axiom (`dossiers/Physics/QFT/`, `public/glossary_data.js`):** 6 pages and the glossary are corrected. The page of `CPTTheorem` says that one axiom is proved without its empty clause on Jost points, and that the other said almost nothing and is replaced by a real statement.
+- **Tests of the Headline Grades (`tests/wasm_and_worker.test.mjs`):** they compare every grade's count with the ledger. Before, they wanted at least one `conditional_on` headline, and none is left.
+
+### Fixed
+- **Live Feed While It Loads (`public/live_stories.js`, `tests/live_rooms_layout.test.mjs`):** the list no longer jumps down by a line. The "24 h" strip above it has its place from the start and is filled in once the builds are counted.
+
 ## [0.19.88] - 2026-12-27
 
 ### Added

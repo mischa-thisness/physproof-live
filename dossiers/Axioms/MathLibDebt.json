@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Axioms.MathLibDebt",
   "fingerprints": {
-    "decl_sig_sha256": "cf9292027367d8fb34204e929bcbb5446288c9b631e3a8fd7a8346293f2de7a1",
+    "decl_sig_sha256": "d421e5cc62bbe6149251f8f0b443f162ccacc8a64dc55fcae0f8ae7379586183",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
