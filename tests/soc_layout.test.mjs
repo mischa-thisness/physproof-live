@@ -99,6 +99,10 @@ test('#soc in Chrome: the cockpit is in sight first, the bare-metal workbench is
     assert.ok(at.blur < 1, `the canvas has as many pixels as its box, ${where}`);
     if (width > 1060) assert.ok(at.workbench.seen >= 20, `the top of the workbench shows that there is more, ${where}`);
 
+    // The legend's dark strip lies over the blocks, so it has to end above their first row (0.105 of the height).
+    const strip = await cdp.evalJs(`(() => { const c = document.querySelector('#soc-overlay'); return c.getContext('2d').getImageData(Math.round(c.width * 0.33), Math.round(c.height * 0.105), 1, 1).data[3]; })()`);
+    assert.ok(strip < 128, `the legend covers the top of the blocks (alpha ${strip}), ${where}`);
+
     // CHAIN hides the canvas and shows the list; BLOCK brings the canvas back at its size.
     const views = await cdp.evalJs(`(async () => {
       const out = {};
