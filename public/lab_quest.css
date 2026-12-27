@@ -64,8 +64,10 @@
 .lq-ws-msg{grid-column:1/-1}
 }
 }
+@media (min-width:768px){.lq-t td.r{white-space:nowrap}}
 @media (max-width:767px){
 .lq-t tr{grid-template-columns:repeat(2,minmax(0,1fr))}
-.lq-t td{text-align:left}
+.lq-t td.r{text-align:left}
+.lq-t td:last-child{grid-column:1/-1}
 .lq-t td:not(:first-child)::before{content:attr(data-head) " ";color:var(--ink-2)}
 }
