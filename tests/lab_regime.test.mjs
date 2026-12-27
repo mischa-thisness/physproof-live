@@ -151,5 +151,27 @@ for (const [name, width, height, mobile] of [['desktop', 1280, 800, false], ['ph
     assert.equal(afterInteract.overflow, false, `horizontal overflow on ${name}`);
     assert.ok(afterInteract.svgPaths >= 15, `expected SVG curves drawn, got ${afterInteract.svgPaths}`);
     assert.ok(afterInteract.livStatus.includes('100.0 TeV'), `preset click did not update LIV readout: ${afterInteract.livStatus}`);
+
+    // Every label of the charts is readable and stands inside its chart, at the presets and at both ends of the sliders.
+    const cut = await cdp.evalJs(`(() => {
+      const found = [];
+      const look = (when) => {
+        for (const chart of document.querySelectorAll('#rg-root svg[id]')) {
+          const box = chart.getBoundingClientRect(), scale = chart.getScreenCTM().a;
+          for (const label of chart.querySelectorAll('text')) {
+            const b = label.getBoundingClientRect(), px = parseFloat(getComputedStyle(label).fontSize) * scale;
+            if (b.left < box.left - 0.5 || b.right > box.right + 0.5 || b.top < box.top - 0.5 || b.bottom > box.bottom + 0.5) found.push(when + ': cut off: ' + label.textContent);
+            if (px < 10) found.push(when + ': ' + px.toFixed(1) + ' px high: ' + label.textContent);
+          }
+        }
+      };
+      for (const id of ['rg-grb-7', 'rg-grb-13', 'rg-grb-100']) { document.getElementById(id).click(); look(id); }
+      for (const end of ['min', 'max']) {
+        for (const input of document.querySelectorAll('#rg-root input[type=range]')) { input.value = input[end]; input.dispatchEvent(new Event('input', { bubbles: true })); }
+        look('sliders at ' + end);
+      }
+      return [...new Set(found)];
+    })()`);
+    assert.deepEqual(cut, []);
   });
 }

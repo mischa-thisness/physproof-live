@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - **Error of the First Flux Measurement (`dossiers/`, `public/data/lab-omnibus.json`):** the 1961 measurement by Deaver and Fairbank has an error of 20 % and not 1.5 %, as page 45 of the paper says. Its comparison band is now 1.66 to 2.48 fWb. The conclusion stays: one step of h/(2e) fits, and a step of h/e doesn't.
 - **Builds Beside TELEMETRY // EDGE (`public/live_panel.css`):** the cards of the running builds also show when only the visits are open. They were hidden there. In a low window they leave room for the entries below, and scroll.
+- **Count of Open Proofs (`scripts/extract_physproof.py`, `public/lean_viewer.js`):** it is 31 and not 32. The name of a Lean option, `warn.sorry` in `StatementCoupling.lean`, had been taken for an open proof. The page data and the source viewer now use the same pattern, and a test checks both.
+- **Labels on `#lab/regime` (`public/lab_regime.js`):** the charts are drawn in real pixels, so their text keeps its size on a phone and no value is cut off. The browser test checks every label, also with the sliders at both ends.
 
 ## [0.19.105] - 2026-12-27
 

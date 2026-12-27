@@ -32,6 +32,13 @@ function tip(node, title, tag, technical, plain) {
 function put(node, text) {
   if (node.textContent !== text) node.textContent = text;
 }
+/** Draws a chart in real pixels, so its text keeps its size and room on a phone. The given size counts while it isn't laid out. */
+function sizeOf(chart, W, H) {
+  const box = chart.getBoundingClientRect();
+  const size = [Math.round(box.width) || W, Math.round(box.height) || H];
+  chart.setAttribute('viewBox', `0 0 ${size.join(' ')}`);
+  return size;
+}
 function fmtSci(val) {
   if (!Number.isFinite(val)) return '—';
   if (val === 0) return '0';
@@ -344,7 +351,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   /* ================= RENDERERS (PURE DOM/SVG FROM WASM BUFFERS) ================= */
 
   function drawTorusSvg() {
-    const W = 640, H = 290, L = 46, R = 16, T = 18, B = 32;
+    const [W, H] = sizeOf(torusSvg, 640, 290), L = 30, R = 24, T = 18, B = 32;
     const pw = W - L - R, ph = H - T - B;
     const yMax = 4.0;
     const xOf = (n) => L + (n / nMax) * pw;
@@ -437,7 +444,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   }
 
   function drawDispSvg() {
-    const W = 560, H = 290, L = 58, R = 18, T = 20, B = 34;
+    const [W, H] = sizeOf(dispSvg, 560, 290), L = 50, R = 18, T = 20, B = 34;
     const pw = W - L - R, ph = H - T - B;
     const lxMin = -4, lxMax = Math.log10(0.5);
     const lyMin = -9, lyMax = 0;
@@ -472,13 +479,15 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     dispSvg.append(svg('path', { d: pAsym.join(' '), class: 'rg-weyl-asym' }));
     dispSvg.append(svg('path', { d: pWeyl.join(' '), class: 'rg-weyl-line' }));
     dispSvg.append(svg('path', { d: pEven.join(' '), class: 'rg-even-line' }));
-    dispSvg.append(svg('text', { x: L + 8, y: T + 14, class: 'rg-name' }, 'Exact [1,1,1] group-velocity slow-down 1 − v_g(k) vs k = E/E_Pl'));
+    dispSvg.append(svg('text', { x: L + 8, y: T + 14, class: 'rg-name' }, W < 540 ? '1 − v_g(k) vs k = E/E_Pl, along [1,1,1]' : 'Exact [1,1,1] group-velocity slow-down 1 − v_g(k) vs k = E/E_Pl'));
   }
 
   function drawLagSvg() {
-    const W = 520, H = 230, L = 148, R = 82, T = 18, B = 28;
+    const [W, H] = sizeOf(lagSvg, 520, 290);
+    // On a phone each label stands above its bar instead of beside it.
+    const above = W < 480;
+    const L = above ? 12 : 148, R = 112, T = above ? 6 : 18, B = 28;
     const pw = W - L - R, ph = H - T - B;
-    const minLog = -20, maxLog = 4;
     const xOf = (sec) => {
       const lv = Math.max(minLog, Math.min(maxLog, Math.log10(Math.max(sec, 1e-25))));
       return L + ((lv - minLog) / (maxLog - minLog)) * pw;
@@ -492,19 +501,20 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
       ['Custom n=2 (slider)', w.liv_stat(14), 'rg-bar-ref'],
       ['Comparison [1,1,1]', w.liv_stat(4), 'rg-bar-pass'],
     ];
+    const minLog = -20, maxLog = Math.max(4, ...bars.map(([, sec]) => Math.log10(sec)).filter(Number.isFinite));
 
     lagSvg.textContent = '';
-    for (const lv of [-18, -12, -6, 0]) {
+    for (const lv of above ? [-18, -9, 0] : [-18, -12, -6, 0]) {
       const xx = xOf(10 ** lv);
       lagSvg.append(svg('path', { d: `M${xx.toFixed(1)} ${T}V${H - B}`, class: 'rg-grid' }));
       lagSvg.append(svg('text', { x: xx.toFixed(1), y: H - 8, 'text-anchor': 'middle', class: 'rg-tick' }, `10^${lv}s`.replace('-', '−')));
     }
     const rowH = ph / bars.length;
     bars.forEach(([label, val, cls], idx) => {
-      const y = T + idx * rowH + 4;
-      const h = Math.max(10, rowH - 9);
+      const y = T + idx * rowH + (above ? 17 : 4);
+      const h = Math.max(10, rowH - (above ? 22 : 9));
       const x1 = xOf(val);
-      lagSvg.append(svg('text', { x: L - 8, y: (y + h / 2 + 4).toFixed(1), 'text-anchor': 'end', class: 'rg-tick' }, label));
+      lagSvg.append(svg('text', above ? { x: L, y: (y - 5).toFixed(1), class: 'rg-tick' } : { x: L - 8, y: (y + h / 2 + 4).toFixed(1), 'text-anchor': 'end', class: 'rg-tick' }, label));
       lagSvg.append(svg('rect', { x: L, y: y.toFixed(1), width: Math.max(2, x1 - L).toFixed(1), height: h.toFixed(1), class: cls }));
       lagSvg.append(svg('text', { x: (x1 + 5).toFixed(1), y: (y + h / 2 + 4).toFixed(1), class: 'rg-tick' }, `${fmtSci(val)} s`));
     });
@@ -548,9 +558,13 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     updateTorus();
   });
 
-  drawDispSvg();
   updateTorus();
+  drawDispSvg();
   updateLiv();
+  // The observer reports each chart once at the start, and then whenever its size changes.
+  const draw = new Map([[torusSvg, drawTorusSvg], [dispSvg, drawDispSvg], [lagSvg, drawLagSvg]]);
+  const resized = new ResizeObserver((entries) => { for (const { target } of entries) draw.get(target)(); });
+  for (const chart of draw.keys()) resized.observe(chart);
 
   return {
     setPaused(value) {
