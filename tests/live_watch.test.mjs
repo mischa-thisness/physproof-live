@@ -36,7 +36,14 @@ for key, _ in second: watch.mark_posted(key)
 refs["PhysProof"]["claude/burst-causal-action"] = "a3"
 answers["PhysProof/compare/a2...a3"] = commit("One more")
 third = watch.look()
-print(json.dumps([len(first), [streamd.scrub_obj(e, [])["text"] for _, e in second], len(third)]))`);
+watch.state["posted"].clear(); watch.state["waiting"].clear()
+refs["PhysProof"]["claude/burst-causal-action"] = "a4"
+merged = [{"sha": s, "parents": [1] * n, "commit": {"message": m + by}} for s, n, m in (("s1", 1, "Work of somebody else"), ("s2", 1, "My own step"), ("s3", 2, "Merge main"))]
+answers["PhysProof/compare/a3...a4"] = {"commits": merged}
+answers["PhysProof/compare/main...a4"] = {"commits": merged[1:2]}
+fourth = [e["text"] for _, e in watch.look()]
+print(json.dumps([len(first), [streamd.scrub_obj(e, [])["text"] for _, e in second], len(third), fourth]))`);
+  assert.deepEqual(out[3], ['Causal action: 1 new commit. The latest: My own step. This is a draft that nobody has reviewed yet.'], 'what came with main is not counted again');
   assert.equal(out[0], 0, 'the first look only remembers');
   assert.deepEqual(out[1], [
     'The Lean library: 2 new commits on main. The latest: The bound is proved.',
@@ -96,7 +103,7 @@ add('ge": 1}\\n' + json.dumps({"type": "assistant", "cwd": ours, "message": "SEC
 second = watch.look()
 watch.mark_posted(second[0][0])
 print(json.dumps([len(first), [e["text"] for _, e in second], watch.state["steps"]]))`);
-  assert.deepEqual(out, [0, ['The Lean library, on a computer: 1 file read, 1 edit, 4 commands since the last note. This is a draft that nobody has reviewed yet.'], {}]);
+  assert.deepEqual(out, [0, ['The Lean library, on a computer: 1 file read, 1 edit, 4 commands since the last note.'], {}]);
 });
 
 test('folders: the git remotes decide, also through a copy of a copy, and a folder without any counts as another project', () => {

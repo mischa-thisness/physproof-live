@@ -1013,6 +1013,9 @@ test('journal in Chrome, on a phone: a link to one entry shows the part it is in
   const entry = `document.getElementById('j-ms-${milestones[3].id}')`;
   const detail = `(${entry}?.nextElementSibling?.querySelector('.j-x')?.getBoundingClientRect().height || 0)`;
   assert.ok(await until(`document.getElementById('journal-milestones')?.classList.contains('j-off') === false && ${detail} > 100`), 'the entry can be read');
+  await sleep(1000);
+  const top = await cdp.evalJs(`${entry}.getBoundingClientRect().top`);
+  assert.ok(top > -20 && top < 400, `the entry is at the top of the screen, not at ${top}`);
   await cdp.evalJs(`${entry}.querySelector('.j-c-main').click()`);
   assert.ok(await until(`${detail} === 0`), 'one tap folds it');
 });

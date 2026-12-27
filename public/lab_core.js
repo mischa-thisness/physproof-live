@@ -517,16 +517,19 @@ export async function mountCoreLabPanel(container) {
   claim('PROVED', 'Boot', 'RAM = kernel ‖ A ‖ B ‖ 0, x = 0: UART = IPC_MAC_REJ_MMU_OK, wfi, stable for all later cycles; mcause = load access fault of B on the vault, canary unchanged. This image only', 'c ≤ 26,625 cycles; 1,625 here', 'baseline_boots');
   claim('PROVED', 'Kernel calls', 'send, check and every refused call return as specified ∀ caller registers and memory, on the RISC-V model, for the shorter kernel. The verdict of check is not part of it; the tag formula is proved separately. k₁, k₂ are in the image', MISSING, 'Stage3Sv39Ipc.lean');
   claim('PROVED', 'Constant-time M extension', 'cycles(mul*, div*, rem*) independent of the operands, divisor 0 included; plus the Sv39 walk of the fetch', '68 cycles', 'core_muldiv');
+  claim('PROVED', 'Interrupts, larger circuit', 'not the circuit on this page, but one that contains it unchanged: ∀ RAM, registers, n and interrupt signals in each cycle, the state and UART after n steps equal those of stepIrq. Software, timer and external; all go to M-mode. The same kernel boots', 'n ≤ c ≤ 75 · n cycles', 'core64_irq_correct');
+  claim('PROVED', 'Programmable timer', 'msip, mtimecmp and mtime in a second circuit around that one. It has no Verilog', 'n ≤ c ≤ 75 · n cycles', 'core64_clint_correct');
   claim('MEASURED', 'CPI', 'most other instructions; + 3, 5 or 7 per translated address (3-level walk, no TLB)', '3 cycles', 'core64.wasm');
   claim('MEASURED', 'Area, ECP5', 'synthesis only', '≈ 18,300 LUT4 · 1,760 FF', 'Yosys 0.33');
   claim('TESTED', 'Lean → Verilog → Yosys → clang → wasm', 'printer and tools unverified. core64.wasm against the Lean model after each instruction, mostly random programs', `${count(compared?.programs)} programs · ${count(compared?.instructions)} instructions · ${count(compared?.differences)} differences`, 'core64.json');
   claim('TESTED', 'Lockstep on this page', 'riscv.wasm (Rust emulator, not the Lean model): x0..x31, CSRs, pc, UART after each instruction; RAM at halt', '64 KB RAM', 'riscv.wasm');
-  claim('OPEN', 'Interrupts, preemption', 'absent in circuit, model and kernel: a program without ecall keeps the core. mcycle and minstret count instructions', MISSING, MISSING);
+  claim('TESTED', 'Verilog of the larger circuit', 'printer unverified. Against stepIrq after each step, mostly random programs with random interrupts', '4,583 programs · 1,345,423 steps · 0 differences', 'core_irq_lockstep.py');
+  claim('OPEN', 'Interrupts here, preemption', 'core64.wasm on this page runs without interrupts, and the kernel uses none: a program without ecall keeps the core. mcycle and minstret count instructions', MISSING, MISSING);
   claim('OPEN', 'Trap with mtvec = 0', 'this page halts; the circuit goes on at pc = 0', MISSING, MISSING);
-  claim('OPEN', 'Hardware', 'not run on an FPGA, not fabricated', MISSING, MISSING);
+  claim('OPEN', 'Hardware', 'none of these circuits has run on an FPGA or was fabricated', MISSING, MISSING);
   ledger.append(ledgerHead, ledgerBody);
   const links = el('div', 'cr-row');
-  for (const [label, path] of [['CIRCUIT IN LEAN ↗', 'silicon/PhysProofSoC/Core64.lean'], ['THEOREM ↗', 'silicon/PhysProofSoC/Core64Correct.lean'], ['BOOT THEOREM ↗', 'integration/PhysProofSystem/CoreBoot.lean'], ['KERNEL ↗', 'os/PhysProofOS/Stage3Sv39Ipc.lean'], ['VERILOG ↗', 'silicon/rtl/pp_rv64im_core.v']]) {
+  for (const [label, path] of [['CIRCUIT IN LEAN ↗', 'silicon/PhysProofSoC/Core64.lean'], ['THEOREM ↗', 'silicon/PhysProofSoC/Core64Correct.lean'], ['BOOT THEOREM ↗', 'integration/PhysProofSystem/CoreBoot.lean'], ['INTERRUPTS ↗', 'silicon/PhysProofSoC/Core64IrqCorrect.lean'], ['KERNEL ↗', 'os/PhysProofOS/Stage3Sv39Ipc.lean'], ['VERILOG ↗', 'silicon/rtl/pp_rv64im_core.v']]) {
     const link = el('a', 'btn btn-xs', label);
     link.href = REPOSITORY + path;
     link.target = '_blank';
