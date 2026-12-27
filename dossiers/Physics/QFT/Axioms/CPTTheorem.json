@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Physics.QFT.Axioms.CPTTheorem",
   "fingerprints": {
-    "decl_sig_sha256": "1eb064ff35d0be1798a12fc0abed9d5cdeadd052af6cbff6b31caf00cfcceedd",
+    "decl_sig_sha256": "314e72591e640348e7e8e20e038bdecc26942ee471cd872662e13d4069e6f530",
     "axiom_closure_sha256": "510b677de00861afd1b304ccd59790a226c6865afc04da2ebb48c815aba00808",
-    "empirical_links_sha256": "384c0fdd268521c114b503b348f23c54a09d06e38e7805d4c7a484d7f6040705"
+    "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
   },
   "coverage_tier": "deep",
   "provenance": {

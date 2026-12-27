@@ -5,6 +5,16 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.89] - 2026-12-27
+
+### Added
+- **Pages for the Proof of the PCT Theorem (`dossiers/Physics/QFT/PCT/`):** 6 new pages, one for each new module. They name the assumptions: Bose fields, full locality, and boost matrices that extend to complex rapidities.
+- **Journal Entry (`chronicle/milestones.json`):** the PCT theorem is proved, no longer assumed. The entry of 23 December on the corrected statement points to it.
+
+### Changed
+- **Page Data (`public/data/`):** from the full build of PhysProof `fd6c08fb`. 41 axioms are left, two fewer than before; 33 open proofs, as before.
+- **Texts That Called the PCT Theorem an Axiom (`dossiers/Physics/QFT/`, `public/glossary_data.js`):** 6 pages and the glossary are corrected. The page of `CPTTheorem` says that one axiom is proved without its empty clause on Jost points, and that the other said almost nothing and is replaced by a real statement.
+
 ## [0.19.88] - 2026-12-27
 
 ### Added
