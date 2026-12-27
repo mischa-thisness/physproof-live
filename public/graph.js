@@ -4206,6 +4206,7 @@ function isNoiseTraceEvent(ev) {
     const title = document.createElement('div');
     title.className = 'g-mod-title';
     title.textContent = r.path.replace(/\./g, '.\u200b');
+    title.dataset.leanMod = r.path;
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.className = 'gcall-x';

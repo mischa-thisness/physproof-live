@@ -61,6 +61,7 @@ let initialized = false;
 let leanTipsMod = null;
 let leanTipsPromise = null;
 let leanCtx = null;
+let plainTexts = null; // plain_texts.js, from the first module tip on
 
 function ensureLeanTips() {
   if (leanTipsMod) return Promise.resolve(leanTipsMod);
@@ -256,7 +257,7 @@ export async function initTooltips(initialHoverEl = null, ctx = null) {
   const bodyEl = mk('div', 'ppl-tip-body'), intWrapEl = mk('div', 'ppl-tip-int'), liveEl = mk('div', 'ppl-tip-live');
   intWrapEl.hidden = true;
   tipEl.replaceChildren(headEl, intWrapEl, bodyEl, liveEl); // the plain explanation first, then the technical line
-  let activeTarget = null, pendingTarget = null, suppressedTarget = null, showTimer = null, lastHiddenAt = 0, focusedTrigger = null, lastClientX = -1;
+  let shownTip = null, activeTarget = null, pendingTarget = null, suppressedTarget = null, showTimer = null, lastHiddenAt = 0, focusedTrigger = null, lastClientX = -1;
   const stashedTitles = new Map();
 
   function stashNodeTitle(node) {
@@ -310,9 +311,22 @@ export async function initTooltips(initialHoverEl = null, ctx = null) {
     return r.left - 10 - tipW >= 0 ? r.left - 10 - tipW : null;
   }
 
+  /** Loads the plain text of a module. A late answer counts only if this very tip is still up and its row still shows that module. */
+  async function fetchPlain(targetEl, leafEl, tip, fromFocus) {
+    try {
+      plainTexts ||= await import(assetUrl('/plain_texts.js'));
+      if (!(await plainTexts.loadPlain(tip.module))) return;
+    } catch (_) { return; }
+    if (activeTarget !== targetEl || shownTip !== tip || resolveElement(w, targetEl)?.module?.path !== tip.module.path) return;
+    show(targetEl, leafEl, tip, fromFocus);
+  }
+
   function show(targetEl, leafEl, tip, fromFocus) {
     if (targetEl.matches(openMenuSel)) return;
     activeTarget = targetEl;
+    shownTip = tip;
+    const own = tip.module ? plainTexts?.peekPlain(tip.module) : null;
+    if (own === undefined) fetchPlain(targetEl, leafEl, tip, fromFocus);
     const liveNote = !tip.isFallback ? collectLiveFootnote(w, leafEl, targetEl) : '';
     headEl.hidden = !(tip.title || tip.tag);
     titleEl.textContent = tip.title || '';
@@ -321,7 +335,7 @@ export async function initTooltips(initialHoverEl = null, ctx = null) {
     const rawBody = String(tip.body || '');
     const si = rawBody.indexOf('\x1e');
     const techTxt = si >= 0 ? rawBody.slice(0, si).trim() : rawBody;
-    const intTxt = si >= 0 ? rawBody.slice(si + 1).trim() : '';
+    const intTxt = own?.plain || (si >= 0 ? rawBody.slice(si + 1).trim() : '');
     bodyEl.replaceChildren();
     appendRichSpan(bodyEl, techTxt);
     intWrapEl.hidden = !intTxt;

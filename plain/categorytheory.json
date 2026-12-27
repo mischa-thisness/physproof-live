@@ -1,0 +1,3 @@
+{
+"PhysProof.CategoryTheory.CechSetCohomology": {"plain": "When local pieces of information each look fine, can they always be glued into one whole? This file sets up a way to detect obstacles to gluing in a network of files that depend on each other. Two small example networks, a triangle and a tetrahedron, are proved to have such an obstacle.", "goal": "A tool for spotting inconsistencies in the status reports of linked files that no single file reveals."}
+}
