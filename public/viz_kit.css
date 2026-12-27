@@ -537,12 +537,6 @@
     gap: 8px;
     align-items: start;
   }
-  .k-coverage-viz {
-    padding: 0 0 8px;
-  }
-  .k-coverage-viz .vk-two-col {
-    grid-template-columns: 1fr;
-  }
 }
 
 @layer responsive {
