@@ -1,6 +1,6 @@
 /* #lab/ym: layout only, loaded when the tab is opened. */
 @layer views{
-.ym-root{display:flex;flex-direction:column;gap:var(--sec);min-width:0}
+.ym-root{display:flex;flex-direction:column;gap:var(--sec);min-width:0;background:#000000}
 .ym-card *{min-width:0}
 .ym-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px var(--gap)}
 .ym-title{font-size:var(--fs);font-weight:500;letter-spacing:.02em;color:var(--ink-0)}

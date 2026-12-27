@@ -318,6 +318,7 @@ function rotPoint([x, y, z], yaw, pitch) {
   return [x1, y2, z2];
 }
 
+// Draws only after an input, never on its own, so prefers-reduced-motion needs no case of its own.
 function drawBlochScene(canvas, stateEval, yaw, pitch) {
   const rect = canvas.getBoundingClientRect();
   const cssW = Math.max(240, Math.round(rect.width || 420));
@@ -987,11 +988,14 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
       const xOf = (v) => padL + Math.max(0, Math.min(1, v / axisMax)) * (padR - padL);
       const svg = svgEl('svg', {
         class: 'mg-pm-svg',
-        viewBox: '0 0 420 86',
+        viewBox: '0 0 420 104',
         role: 'img',
         'aria-label': 'Peres-Mermin empirical trapped-ion measurements versus NCHV bound and quantum ideal',
       });
       svg.appendChild(svgEl('rect', { class: 'mg-svg-track', x: padL, y: 38, width: padR - padL, height: 10, rx: 2 }));
+      const tick = Math.ceil(axisMax / 8);
+      for (let v = 0; v <= axisMax; v += tick) svg.appendChild(svgEl('text', { class: 'mg-svg-lbl', x: xOf(v).toFixed(1), y: 99, 'text-anchor': 'middle' }, String(v)));
+      svg.appendChild(svgEl('text', { class: 'mg-svg-lbl', x: padL, y: 13 }, '⟨W⟩'));
       if (nchv !== null) {
         const xn = xOf(nchv);
         svg.appendChild(svgEl('rect', { class: 'mg-svg-nchv-zone', x: padL, y: 38, width: Math.max(0, xn - padL), height: 10, rx: 2 }));

@@ -1,6 +1,6 @@
 /* #lab/magic: layout only, loaded when the tab is opened. --pillar marks a state outside the stabilizer polytope. */
 @layer views{
-.mg-root{display:flex;flex-direction:column;gap:var(--sec);min-width:0}
+.mg-root{display:flex;flex-direction:column;gap:var(--sec);min-width:0;background:#000000}
 .mg-card *{min-width:0}
 .mg-card .fx-t{font-size:var(--fs-s);overflow-wrap:anywhere}
 .mg-head,.mg-pm-gauge-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px var(--gap)}
