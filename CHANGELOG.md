@@ -18,6 +18,17 @@ Prepared for the landing of PhysProof `claude/step4-joint`. The page data in `pu
 - **Pages That Named Deleted Theorems (`dossiers/`, `plain/`):** `DigitalPhysicsBootstrap` and `GravEntanglementTest` lost five theorems without content. The pages now say that nothing links the facts in the first file to each other, and that the second leaves open what a positive result would say about gravity.
 - **Pages of Two Statements That Changed (`dossiers/`, `plain/`):** the last clause of the bootstrap theorem in `GrandUnification` is now an entropy bound for finite-dimensional states, without radius, area or gravity. The one in `PregeometryTarget` is Landauer's heat bound for finite classical systems whose heat bath starts in equilibrium.
 
+## [0.19.100] - 2026-12-27
+
+### Changed
+- **Page Data (`public/data/`):** from the full build of PhysProof `45e22ebd`. 26 headlines are graded lower and none higher: 133 are `whole` now, 22 fewer. The numbers of headlines, axioms and open proofs stay the same.
+- **Page Texts After Three Audits (`dossiers/`):** 547 pages say more exactly what their theorem proves, which paper it comes from and which measurement it is compared with. 25 pages no longer call a result the first in Lean 4. "Whole" is no longer claimed for theorems that cover a part or a special case of their source.
+- **Other Texts (`public/`):** the glossary, guided tours, control page, Yang–Mills and magic labs and the explanations on trust follow the corrected theorems.
+- **Citations (`public/data/citation-lock.json`):** 685 entries, 637 of them checked against the publisher's record.
+
+### Added
+- **Journal Entry (`chronicle/milestones.json`):** the corrections, with examples of what was wrong.
+
 ## [0.19.98] - 2026-12-27
 
 ### Added

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.NoBoundarySaddle",
   "fingerprints": {
-    "decl_sig_sha256": "9d191ae296ee6af542ea490668e0f100851cae1ad78837a43c2aa32b8e4483d6",
+    "decl_sig_sha256": "c36d5144bc0ca82a51ebda09dd9c6b030e40d2319c9273079eba0bf89fdeda24",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "f29cea29c00d217a1862fe4d96db009b59f0ea155abf2014c0cfb6a870628bac"
   },

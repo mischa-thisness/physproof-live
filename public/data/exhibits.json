@@ -120,8 +120,8 @@
           "repo": "physproof",
           "path": "CHANGELOG.md",
           "label": "PhysProof CHANGELOG.md (C4)",
-          "url": "/?src=CHANGELOG.md&repo=physproof&line=635",
-          "line": 635,
+          "url": "/?src=CHANGELOG.md&repo=physproof&line=479",
+          "line": 479,
           "kind": "md"
         }
       ],
@@ -709,22 +709,22 @@
           "repo": "physproof",
           "path": "PhysProof/Physics/QFT/Constructive/WilsonDurhuusFrohlichAreaLaw.lean",
           "label": "WilsonDurhuusFrohlichAreaLaw.lean",
-          "url": "/?src=PhysProof/Physics/QFT/Constructive/WilsonDurhuusFrohlichAreaLaw.lean&repo=physproof&line=2340",
-          "line": 2340
+          "url": "/?src=PhysProof/Physics/QFT/Constructive/WilsonDurhuusFrohlichAreaLaw.lean&repo=physproof&line=2385",
+          "line": 2385
         },
         {
           "repo": "physproof",
           "path": "PhysProof/Physics/GUT/FmsMechanism.lean",
           "label": "FmsMechanism.lean",
-          "url": "/?src=PhysProof/Physics/GUT/FmsMechanism.lean&repo=physproof&line=448",
-          "line": 448
+          "url": "/?src=PhysProof/Physics/GUT/FmsMechanism.lean&repo=physproof&line=449",
+          "line": 449
         },
         {
           "repo": "physproof",
           "path": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
           "label": "GaugeTransformation.lean",
-          "url": "/?src=PhysProof/Geometry/FiberBundle/GaugeTransformation.lean&repo=physproof&line=1723",
-          "line": 1723
+          "url": "/?src=PhysProof/Geometry/FiberBundle/GaugeTransformation.lean&repo=physproof&line=1730",
+          "line": 1730
         },
         {
           "repo": "live",
@@ -825,7 +825,7 @@
             "status_badge": "SHARP BOUND · N=1 COUNTEREXAMPLE",
             "source_repo": "physproof",
             "source_path": "PhysProof/Physics/QFT/Constructive/WilsonDurhuusFrohlichAreaLaw.lean",
-            "source_line": 2449,
+            "source_line": 2494,
             "kv": [
               {
                 "k": "STRONG-COUPLING BETA",
@@ -865,24 +865,24 @@
             "status_badge": "AXIOM RETIRED · FmsMechanismHolds",
             "source_repo": "physproof",
             "source_path": "PhysProof/Physics/GUT/FmsMechanism.lean",
-            "source_line": 448,
+            "source_line": 449,
             "kv": [
               {
                 "k": "NAIVE HIGGS VEV",
                 "v": "<Phi> = 0",
-                "sub": "Elitzur line 448",
+                "sub": "Elitzur line 449",
                 "tone": "warn"
               },
               {
                 "k": "FMS VECTOR CHANNEL",
                 "v": "E[(O_V^a)^2] > 0",
-                "sub": "proved line 548",
+                "sub": "proved line 556",
                 "tone": "ok"
               },
               {
                 "k": "GAUGE-BROKEN CONTROL",
                 "v": "<Re(Phi)> > 0",
-                "sub": "tiltedHiggsAction line 653",
+                "sub": "tiltedHiggsAction line 661",
                 "tone": "live"
               },
               {
@@ -905,12 +905,12 @@
             "status_badge": "AXIOM RETIRED · gribov_no_global_gauge_axiom",
             "source_repo": "physproof",
             "source_path": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-            "source_line": 1723,
+            "source_line": 1730,
             "kv": [
               {
                 "k": "OBSTRUCTION GROUP",
                 "v": "pi_3(SU(2)) ~= Z",
-                "sub": "proved line 1723",
+                "sub": "proved line 1730",
                 "tone": "ok"
               },
               {
@@ -922,7 +922,7 @@
               {
                 "k": "SHARPNESS GUARDS",
                 "v": "2 necessity thms",
-                "sub": "lines 1894 & 1926",
+                "sub": "lines 1901 & 1933",
                 "tone": "ok"
               },
               {
@@ -1089,8 +1089,8 @@
           "repo": "physproof",
           "path": "PhysProof/Physics/Quantum/Contextuality/PeresMerminMagicSquare.lean",
           "label": "PeresMerminMagicSquare.lean",
-          "url": "/?src=PhysProof/Physics/Quantum/Contextuality/PeresMerminMagicSquare.lean&repo=physproof&line=130",
-          "line": 130
+          "url": "/?src=PhysProof/Physics/Quantum/Contextuality/PeresMerminMagicSquare.lean&repo=physproof&line=131",
+          "line": 131
         },
         {
           "repo": "physproof",
@@ -1546,8 +1546,8 @@
           "repo": "physproof",
           "path": "PhysProof/Targets/NeuralControl/KernelReplay/CartPole4DCert.lean",
           "label": "CartPole4DCert.lean",
-          "url": "/?src=PhysProof/Targets/NeuralControl/KernelReplay/CartPole4DCert.lean&repo=physproof&line=3658",
-          "line": 3658
+          "url": "/?src=PhysProof/Targets/NeuralControl/KernelReplay/CartPole4DCert.lean&repo=physproof&line=3664",
+          "line": 3664
         },
         {
           "repo": "system",
@@ -1686,7 +1686,7 @@
         "extended_max_x": 2.0,
         "slider_max_x": 4.0,
         "default_x": 2.5,
-        "permanent_sorry_modules": 11,
+        "permanent_sorry_modules": 12,
         "guard_mutants_defined": 275,
         "verify_proof_key": "goodhart_divergence_cic0",
         "co_anchors_note": "Transparency note: per-closure predicate.epistemic.co_anchors arrays are currently [] (pending per-closure attachment); Plane-1 aggregate co-anchor checks (mm0-c, cake_lpr, ethos_eunoia_cpc, carcara_alethe) live in predicate.noetheron_epistemology.co_anchors.",
@@ -1698,7 +1698,7 @@
             "attack": "Silently erase a research-frontier sorry in PermanentSorryRegistry.lean to inflate theorem counts.",
             "gate": "assert_permanent_sorry_registry_valid",
             "outcome": "REJECTED",
-            "detail": "Compile-time gate guards all 11 registered frontier modules (incl. SheafOfSorries & HonestGaps); unauthorized discharge fails RootGates."
+            "detail": "Compile-time gate guards all 12 registered frontier modules (incl. SheafOfSorries & HonestGaps); unauthorized discharge fails RootGates."
           },
           {
             "id": "spoof94-dotted-axiom",

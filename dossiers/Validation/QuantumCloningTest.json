@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.QuantumCloningTest",
   "fingerprints": {
-    "decl_sig_sha256": "8841cacd18b0356c86783fcb064a9fbf62ddc0911995e3532fd462351d417d0d",
+    "decl_sig_sha256": "797c3408c5872658f864e642c5b0f86439039fd5914d6167bca81928fbdb339a",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e713e90764ed96b808b867a4ba5b5cdfa5a725a8798d227d3dd1053097ec5c92"
   },

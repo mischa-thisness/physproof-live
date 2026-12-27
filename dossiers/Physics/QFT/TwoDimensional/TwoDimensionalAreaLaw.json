@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.TwoDimensional.TwoDimensionalAreaLaw",
   "fingerprints": {
-    "decl_sig_sha256": "8c44054ae8aeba946a4b5041b5d77711e8c3c3c43168557da0ddc02c6697c3e6",
+    "decl_sig_sha256": "3eccf62f1415d7919e5eecf66ced3eb99ed10a14bfea6349250eca8e9590ff11",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
   },

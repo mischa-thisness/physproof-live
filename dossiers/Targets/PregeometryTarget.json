@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.PregeometryTarget",
   "fingerprints": {
-    "decl_sig_sha256": "738bd535502094fc0f6bbc01981f7111efaf92895a4533e7e33d00749e82837a",
+    "decl_sig_sha256": "1329aa290316eafaacca7f17f79318470bb472e5979f20538d737f8c003de83e",
     "axiom_closure_sha256": "7ba00ed8252c853f0663f1cffa09e5f746f4cac53a4d5f88c93f3eed3871f1d9",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
