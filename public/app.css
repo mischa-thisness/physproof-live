@@ -204,7 +204,6 @@ kbd{border:1px solid var(--rule-hi);padding:0 4px;color:var(--ink-2);font-family
 .c-path{color:var(--ink);overflow:hidden;text-overflow:ellipsis;flex:1 1 auto;min-width:0}
 .c-area,.c-leaf{pointer-events:none}
 .c-area{color:var(--ink-2);font-weight:400}
-.c-leaf{color:var(--ink)}
 :is(.c-vend,.c-pp,.c-sil){flex-shrink:0;display:inline-flex;align-items:center;height:var(--pill-h);background:none;color:var(--ink-2);border:1px solid var(--rule-bright);border-radius:var(--radius-ctrl);padding:0 5px;font:inherit;font-size:var(--fs-s);line-height:1}
 :is(.c-vend,.c-pp,.c-sil)[hidden]{display:none}
 .c-vend:not([hidden])+.c-path .c-leaf{color:var(--ink-1)}
@@ -1163,7 +1162,8 @@ select option:checked{background:rgba(56,189,248,.12);border-color:rgba(56,189,2
 .j-sec, .soc-mutant-row, .ctrl-proof-card, .tel-card{content-visibility:auto;contain-intrinsic-size:auto 240px}
 }
 @layer responsive{
-@container (max-width:1180px){.index-pane:not([data-preset="wide"]) :is(.tbl-hdr,.vrow){--c3: }.index-pane:not([data-preset="wide"]) :is(.c-s6,.c-s7,.tbl-hdr > :nth-child(n+8)){display:none}}
+/* Narrow: the area glyph stands for the area name. */
+@container (max-width:1180px){.index-pane:not([data-preset="wide"]) .c-area{display:none}.index-pane:not([data-preset="wide"]) :is(.tbl-hdr,.vrow){--c3: }.index-pane:not([data-preset="wide"]) :is(.c-s6,.c-s7,.tbl-hdr > :nth-child(n+8)){display:none}}
 @container (max-width:860px){.index-pane:not([data-preset="wide"]) :is(.tbl-hdr,.vrow){--c2: }.index-pane:not([data-preset="wide"]) :is(.c-s4,.c-s5,.tbl-hdr > :nth-child(n+6)){display:none}}
 @container (max-width:1100px){
 :is(.index-pane,.tel-view,.control-view) .hide-md{display:none !important}
