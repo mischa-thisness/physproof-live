@@ -990,6 +990,31 @@ test('The live feed in Chrome right after an update of the site: a file that is 
   assert.match(busy.rows[1], /^Thought 2\./);
 });
 
+test('journal in Chrome, on a phone: a link to one entry opens the folded part it is in, and it can be folded again', async (t) => {
+  const chromeBin = findChromeBinary();
+  if (!chromeBin) {
+    t.skip('No local Chromium/Chrome binary available');
+    return;
+  }
+  const { srv, port } = await startStaticServer();
+  t.after(() => closeServer(srv));
+  const chrome = await launchChrome(chromeBin);
+  t.after(() => chrome.shutdown());
+  const cdp = await openCdpPage(chrome.cdpPort, 'about:blank');
+  t.after(() => cdp.close());
+  await cdp.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+  const { milestones } = JSON.parse(fs.readFileSync(path.join(PUB, 'data', 'chronicle.json'), 'utf8'));
+  await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/#journal/${milestones[3].id}` });
+  const until = async (expr) => {
+    for (let i = 0; i < 200 && !(await cdp.evalJs(expr)); i++) await sleep(50);
+    return cdp.evalJs(expr);
+  };
+  const height = `(document.getElementById('j-ms-${milestones[3].id}')?.getBoundingClientRect().height || 0)`;
+  assert.ok(await until(`document.getElementById('journal-milestones')?.dataset.folded === 'false' && ${height} > 100`), 'the entry can be read');
+  await cdp.evalJs(`document.querySelector('#journal-milestones > .tel-sec-hdr').click()`);
+  assert.ok(await until(`document.getElementById('journal-milestones').dataset.folded === 'true' && ${height} === 0`), 'one tap folds it');
+});
+
 test('stats strip in Chrome: the page starts without some figures of meta.json and shows dashes for them', async (t) => {
   const chromeBin = findChromeBinary();
   if (!chromeBin) {
