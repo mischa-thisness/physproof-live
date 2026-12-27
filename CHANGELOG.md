@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.102] - 2026-12-27
+
+### Added
+- **A Rollover for Every Link of the Chain (`public/index.html`, `scripts/build_chain_line.mjs`):** each of the 14 links in INFORMATION TO GRAVITY names its claim, its status and what it rests on, and a click opens that link in `#lab/chain`. The line is written from `lab-chain.json`; a link whose status changes needs a new text before the script goes on.
+
+### Changed
+- **Panels Up to the Top Bar (`public/index.html`, `public/app.css`):** the module page, LIVE and the kernel panel use the whole height. Figures, filters and the list share the width beside them.
+- **Telemetry Feed (`public/live_ui.js`, `public/live_panel.css`):** filters, title, chart, then the rows, as in the PhysProof feed and as wide. The text of a row no longer leaves an empty column.
+- **Kinds of Entries (`public/live_panel.css`):** each kind in LIVE is a chip with a colour and a shape of its own.
+- **`#telemetry` Has Two Pages (`public/telemetry_ui.js`):** cloud compute and web. COMBINED is gone.
+- **Top Bar and Footer (`public/index.html`, `public/app.css`):** the name is larger and centred, and the commit number stands in the footer.
+
+### Fixed
+- **Module Page Without Its Styles (`public/dossier_ui.js`):** the page of a module still in flight loads its style sheet.
+
 ## [0.19.101] - 2026-12-27
 
 ### Fixed
