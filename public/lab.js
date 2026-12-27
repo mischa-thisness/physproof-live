@@ -550,7 +550,7 @@ function drawShadow(svg, W, H, h) {
   svg.appendChild(svgEl('line', { x1: box.l, x2: box.r, y1: at(bound).toFixed(1), y2: at(bound).toFixed(1), class: 'lab-svg-guide' }));
   svgText(svg, box.r, 12, 'h²/(4−h²) bound ┄', 'lab-svg-axis', 'end');
   svgText(svg, box.r - 4, H - 48, 'Verlet', 'lab-svg-pure', 'end');
-  svgText(svg, box.l + 8, 40, 'explicit Euler (1+h²)ᵏ − 1', 'lab-svg-ax');
+  svgText(svg, box.l + 8, H - 48, 'explicit Euler (1+h²)ᵏ − 1', 'lab-svg-ax');
 }
 
 function drawClustering(svg, W, H, xi) {
@@ -565,7 +565,8 @@ function drawClustering(svg, W, H, xi) {
   if (xi > range) return;
   svg.appendChild(svgEl('line', { x1: X(xi).toFixed(1), x2: X(xi).toFixed(1), y1: Y(Math.exp(-1)).toFixed(1), y2: box.b, class: 'lab-svg-guide' }));
   plotDot(svg, X(xi), Y(Math.exp(-1)), 'lab-bar-win');
-  svgText(svg, X(xi) + 9, Y(Math.exp(-1)) - 5, `ξ = ${xi.toFixed(2)}`, 'lab-svg-val');
+  const flip = xi > range / 2;
+  svgText(svg, X(xi) + (flip ? -9 : 9), Y(Math.exp(-1)) + (flip ? 18 : -5), `ξ = ${xi.toFixed(2)}`, 'lab-svg-val', flip ? 'end' : 'start');
 }
 
 /** How many of the four cycles each run takes: the busy cycles, then the cycle that delivers the product. */
