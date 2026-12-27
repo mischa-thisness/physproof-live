@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Targets.StatementCouplingControls",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "6588327c38360893f45dc7261228007b04641c9a9082b543c21948f1692ca846",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
   "coverage_tier": "kernel_only",
   "provenance": {
@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Four small theorems on which the checker for unused assumptions is tried out: one that it must refuse and three that it must accept.",
-    "formal_envelope": "Planted examples about whole numbers, without any meaning in physics.",
-    "proof_engine": "Short proofs, and the expected message of the checker written beside each."
+    "plain_thesis": "Test cases for the checker of unused assumptions: one it must refuse, three it must accept.",
+    "formal_envelope": "Planted examples about whole numbers.",
+    "proof_engine": "Short proofs and the expected messages."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "No headline. If the checker answers differently, the file doesn't compile."
+    "audit_notes": "No headline."
   },
   "literature": {
     "bib_keys": [
@@ -58,9 +58,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Planted examples about whole numbers, without any meaning in physics.",
+      "validity_envelope": "Planted examples about whole numbers.",
       "where_idealization_breaks": [
-        "The examples show that the checker works in these four cases, not that it finds every unused assumption."
+        "Four cases only; other faults can stay unseen."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -86,5 +86,5 @@
   "metrology_si": null,
   "ai_rlvr": null,
   "explorer_hooks": null,
-  "open_next_step": "Add an example for each new rule of the checker."
+  "open_next_step": "A case for each new rule."
 }

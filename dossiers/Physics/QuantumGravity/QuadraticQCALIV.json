@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Physics.QuantumGravity.QuadraticQCALIV",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "5853bee78f4de0bde19c1bcb419f968e54fa700b5af9a0042f9d89114e459d6f",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "f29cea29c00d217a1862fe4d96db009b59f0ea155abf2014c0cfb6a870628bac"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -48,7 +48,7 @@
     },
     "hypothesis_delta": "The formulas of both papers and the delay formula of Jacob and Piran are definitions here. The comparison formula is ours.",
     "ecosystem_parity": {
-      "novelty_class": "independent_reformalization",
+      "novelty_class": "scaffolding_or_toy",
       "mathlib4": "Not searched.",
       "physlib_physlean": "Not searched.",
       "coq_rocq": "Not searched.",
@@ -80,8 +80,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "If space were a grid, the speed of light could depend a little on its energy. Two flashes sent together would then arrive one after the other.",
-    "paper_vs_kernel_trap": "The headline is only about the two cosine formulas. The delays rest on the Planck scale as an assumption, and they are compared with published limits, not with raw data. The factor 1.58 holds along the diagonal only.",
+    "physical_picture": "If space were a grid, the speed of light could depend a little on its energy. Two flashes sent together would then arrive at different times.",
+    "paper_vs_kernel_trap": "The headline is only about the two cosine formulas. The delays rest on the Planck scale as an assumption, and they are compared with published limits, not with raw data. The factor 1.58 holds only along the diagonal.",
     "key_equation_ascii": "cos w = cos kx cos ky cos kz - sin kx sin ky sin kz",
     "glossary_anchors": []
   },

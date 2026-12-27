@@ -1,13 +1,13 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2026-12-27T21:08:07Z",
+  "generated_at_utc": "2026-12-27T22:02:41Z",
   "sources": {
-    "references_bib_sha256": "a5e71dcc3b5c8f7095985b4c3ce7b8818c6e961ed82b5560724553d966dac865",
-    "tag_registry_sha256": "a2a3a57312c9a45a1b1d967586669b1c3b97cf03ee55b00335bd2077992050cd",
+    "references_bib_sha256": "4fdf85ce3444eebcb04ca80538c5ba311dbaf89ec4ce93600b2419084c167eea",
+    "tag_registry_sha256": "408ac41b1e842639704a578512164ea45b9d5063279be66ad607270e8bdcf424",
     "validation_dois_sha256": "dc6624807775f7861fd656a5f178d99d55b8e71ade4e0ce293720c4c9e83d2b5",
     "validation_doi_count": 196,
-    "references_bib_count": 481,
-    "total_canonical_entries": 693
+    "references_bib_count": 486,
+    "total_canonical_entries": 701
   },
   "bib_to_canonical": {
     "Aaronson2020": "doi:10.1145/3427361.3427369",
@@ -71,6 +71,7 @@
     "Blakaj2026": "arxiv:2611.37775",
     "BlancoCasiniHungMyers2013": "doi:10.1007/jhep08(2013)060",
     "Bloch1930": "doi:10.1007/bf01339661",
+    "BocchieriLoinger1957": "doi:10.1103/physrev.107.337",
     "Bogachev1998": "doi:10.1090/surv/062",
     "BollobasLeader1991": "doi:10.1007/bf01275667",
     "Bombelli1987": "doi:10.1103/physrevlett.59.521",
@@ -127,6 +128,7 @@
     "CubittPerezGarciaWolf2015": "doi:10.1038/nature16059",
     "Cybenko1989": "doi:10.1007/bf02551274",
     "Cybenko1989Sigmoid": "doi:10.1007/bf02551274",
+    "DArianoPerinotti2014": "doi:10.1103/physreva.90.062106",
     "DESI2025DR2II": "doi:10.1103/tr6y-kpc6",
     "DLMF": "manual:DLMF",
     "DafermosLuk2017": "arxiv:1710.01722",
@@ -232,6 +234,7 @@
     "ImpagliazzoLevinLuby1989": "doi:10.1145/73007.73009",
     "Ioannidis2005": "doi:10.1371/journal.pmed.0020124",
     "Ionescu2022VlasovLandau": "arxiv:2205.04540",
+    "JacobPiran2008": "doi:10.1088/1475-7516/2008/01/031",
     "Jacobson1995": "doi:10.1103/physrevlett.75.1260",
     "JaffeWitten2000": "manual:JaffeWitten2000",
     "Jain2026": "arxiv:2610.21410",
@@ -268,6 +271,7 @@
     "KronheimerPenrose1967": "doi:10.1017/s030500410004144x",
     "KuipersNiederreiter1974": "manual:KuipersNiederreiter1974",
     "KumarCourtade2013": "doi:10.1109/isit.2013.6620221",
+    "LHAASO2024": "doi:10.1103/physrevlett.133.071501",
     "LVK2025GW250114": "doi:10.1103/kw5g-d732",
     "LairdLebiereRosenbloom2017": "doi:10.1609/aimag.v38i4.2744",
     "LamasLinares2002": "doi:10.1126/science.1068972",
@@ -443,6 +447,7 @@
     "VanVu2021WassersteinLandauer": "doi:10.1103/physrevlett.126.010601",
     "VaradarajanRideout2006": "doi:10.1103/physrevd.73.104021",
     "Varshalovich1988": "doi:10.1142/0270",
+    "Vasileiou2013": "doi:10.1103/physrevd.87.122001",
     "Veitch2012": "doi:10.1088/1367-2630/14/11/113011",
     "Verlet1967": "doi:10.1103/physrev.159.98",
     "Vermeulen2025GQuEST": "doi:10.1103/physrevx.15.011034",
@@ -513,6 +518,34 @@
         "title": "An Area Law for One Dimensional Quantum Systems",
         "authors": [
           "M. B. Hastings"
+        ],
+        "year": 2007,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:0712.2170": {
+      "canonical_key": "arxiv:0712.2170",
+      "kind": "arxiv",
+      "identifier": "0712.2170",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "JacobPiran2008"
+      ],
+      "files": [],
+      "source_sha256": "d05b1a045f4f4b7bd86ab7204aa86b7506c6bb0324b6d3aaf8dd945a60f00792",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-27T22:02:41Z",
+      "resolved": {
+        "title": "Lorentz-violation-induced arrival delays of cosmological particles",
+        "authors": [
+          "Uri Jacob",
+          "Tsvi Piran"
         ],
         "year": 2007,
         "container": "arXiv"
@@ -955,6 +988,68 @@
           "Horacio Casini",
           "Ling-Yan Hung",
           "Robert C. Myers"
+        ],
+        "year": 2013,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:1305.3463": {
+      "canonical_key": "arxiv:1305.3463",
+      "kind": "arxiv",
+      "identifier": "1305.3463",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Vasileiou2013"
+      ],
+      "files": [],
+      "source_sha256": "4a3bb69385ce7c972f32ce8b90e2955f4dbe816e1da83b65f1cdea1548c2f4a3",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-27T22:02:41Z",
+      "resolved": {
+        "title": "Constraints on Lorentz Invariance Violation from Fermi-Large Area Telescope Observations of Gamma-Ray Bursts",
+        "authors": [
+          "V. Vasileiou",
+          "A. Jacholkowska",
+          "F. Piron",
+          "J. Bolmont",
+          "C. Couturier",
+          "J. Granot",
+          "F. W. Stecker",
+          "J. Cohen-Tanugi"
+        ],
+        "year": 2013,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:1306.1934": {
+      "canonical_key": "arxiv:1306.1934",
+      "kind": "arxiv",
+      "identifier": "1306.1934",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "DArianoPerinotti2014"
+      ],
+      "files": [],
+      "source_sha256": "4d102ec9d4a358e1616476c824737421aaccddc334a6fae7ac70657fee0a602b",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-27T22:02:41Z",
+      "resolved": {
+        "title": "Derivation of the Dirac Equation from Principles of Information Processing",
+        "authors": [
+          "G. M. D'Ariano",
+          "P. Perinotti"
         ],
         "year": 2013,
         "container": "arXiv"
@@ -2249,6 +2344,40 @@
           "Bob Coecke"
         ],
         "year": 2023,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:2402.06009": {
+      "canonical_key": "arxiv:2402.06009",
+      "kind": "arxiv",
+      "identifier": "2402.06009",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "LHAASO2024"
+      ],
+      "files": [],
+      "source_sha256": "12bf564479595e579e6ff990e9613652217eb8b501de56a3e66b7752487b96a6",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-27T22:02:41Z",
+      "resolved": {
+        "title": "Stringent Tests of Lorentz Invariance Violation from LHAASO Observations of GRB 221009A",
+        "authors": [
+          "The LHAASO Collaboration",
+          "Zhen Cao",
+          "F. Aharonian",
+          "Axikegu",
+          "Y. X. Bai",
+          "Y. W. Bao",
+          "D. Bastieri",
+          "X. J. Bi"
+        ],
+        "year": 2024,
         "container": "arXiv"
       },
       "semantic_match": true,
@@ -10525,6 +10654,34 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1088/1475-7516/2008/01/031": {
+      "canonical_key": "doi:10.1088/1475-7516/2008/01/031",
+      "kind": "doi",
+      "identifier": "10.1088/1475-7516/2008/01/031",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "JacobPiran2008"
+      ],
+      "files": [],
+      "source_sha256": "cb1a1ed4ab94a9499882cce45c0f05db79dfeb6b0def2d0274359ea04a88a689",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-27T22:02:41Z",
+      "resolved": {
+        "title": "Lorentz-violation-induced arrival delays of cosmological particles",
+        "authors": [
+          "Jacob, Uri",
+          "Piran, Tsvi"
+        ],
+        "year": 2008,
+        "container": "Journal of Cosmology and Astroparticle Physics"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1088/1475-7516/2021/03/027": {
       "canonical_key": "doi:10.1088/1475-7516/2021/03/027",
       "kind": "doi",
@@ -11508,6 +11665,34 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1103/physrev.107.337": {
+      "canonical_key": "doi:10.1103/physrev.107.337",
+      "kind": "doi",
+      "identifier": "10.1103/physrev.107.337",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "BocchieriLoinger1957"
+      ],
+      "files": [],
+      "source_sha256": "4a8124939146a132c9b47923943cacf345427f4336ab4f206beb881a0685f1ea",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-27T22:02:41Z",
+      "resolved": {
+        "title": "Quantum Recurrence Theorem",
+        "authors": [
+          "Bocchieri, P.",
+          "Loinger, A."
+        ],
+        "year": 1957,
+        "container": "Physical Review"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1103/physrev.108.1175": {
       "canonical_key": "doi:10.1103/physrev.108.1175",
       "kind": "doi",
@@ -12102,6 +12287,35 @@
           "Giovannetti, Vittorio",
           "Maccone, Lorenzo",
           "Genovese, Marco"
+        ],
+        "year": 2014,
+        "container": "Physical Review A"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1103/physreva.90.062106": {
+      "canonical_key": "doi:10.1103/physreva.90.062106",
+      "kind": "doi",
+      "identifier": "10.1103/physreva.90.062106",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "DArianoPerinotti2014"
+      ],
+      "files": [],
+      "source_sha256": "199ed171a2b537bbf4ddf747e04a928268efe6940ddfe7232713b4bb84cd88e4",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-27T22:02:41Z",
+      "resolved": {
+        "title": "Derivation of the Dirac equation from principles of information processing",
+        "authors": [
+          "D'Ariano, Giacomo Mauro",
+          "Perinotti, Paolo"
         ],
         "year": 2014,
         "container": "Physical Review A"
@@ -12813,6 +13027,41 @@
           "Swingle, Brian"
         ],
         "year": 2012,
+        "container": "Physical Review D"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1103/physrevd.87.122001": {
+      "canonical_key": "doi:10.1103/physrevd.87.122001",
+      "kind": "doi",
+      "identifier": "10.1103/physrevd.87.122001",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Vasileiou2013"
+      ],
+      "files": [],
+      "source_sha256": "db19bd83eb9f869527c5d68c2ba6e90fca266946d306891c98fa02e06193a7c9",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-27T22:02:41Z",
+      "resolved": {
+        "title": "Constraints on Lorentz invariance violation from\n                    <i>Fermi</i>\n                    -Large Area Telescope observations of gamma-ray bursts",
+        "authors": [
+          "Vasileiou, V.",
+          "Jacholkowska, A.",
+          "Piron, F.",
+          "Bolmont, J.",
+          "Couturier, C.",
+          "Granot, J.",
+          "Stecker, F. W.",
+          "Cohen-Tanugi, J."
+        ],
+        "year": 2013,
         "container": "Physical Review D"
       },
       "semantic_match": true,
@@ -14404,17 +14653,21 @@
       "kind": "doi",
       "identifier": "10.1103/physrevlett.133.071501",
       "stores": [
+        "TagRegistry.lean",
+        "references.bib",
         "validation"
       ],
-      "bib_keys": [],
+      "bib_keys": [
+        "LHAASO2024"
+      ],
       "files": [
         "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean"
       ],
-      "source_sha256": "9a0e7fa3f544542872f58479a8e5d60204178ea60cc15593e1ecdbe18eb30cc0",
+      "source_sha256": "f843e47dcc71f0fedca0788f59a3392504b835017bc7e5743879ec52c385b05f",
       "status": "verified",
       "retracted": false,
       "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
+      "checked_at_utc": "2026-12-27T22:02:41Z",
       "resolved": {
         "title": "Stringent Tests of Lorentz Invariance Violation from LHAASO Observations of GRB 221009A",
         "authors": [
@@ -14431,7 +14684,7 @@
         "container": "Physical Review Letters"
       },
       "semantic_match": true,
-      "notes": "validation_only_doi"
+      "notes": ""
     },
     "doi:10.1103/physrevlett.15.912": {
       "canonical_key": "doi:10.1103/physrevlett.15.912",
