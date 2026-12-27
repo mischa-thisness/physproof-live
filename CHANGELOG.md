@@ -16,6 +16,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Texts That Called the PCT Theorem an Axiom (`dossiers/Physics/QFT/`, `public/glossary_data.js`):** 6 pages and the glossary are corrected. The page of `CPTTheorem` says that one axiom is proved without its empty clause on Jost points, and that the other said almost nothing and is replaced by a real statement.
 - **Tests of the Headline Grades (`tests/wasm_and_worker.test.mjs`):** they compare every grade's count with the ledger. Before, they wanted at least one `conditional_on` headline, and none is left.
 
+### Fixed
+- **Live Feed While It Loads (`public/live_stories.js`, `tests/live_rooms_layout.test.mjs`):** the list no longer jumps down by a line. The "24 h" strip above it has its place from the start and is filled in once the builds are counted.
+
 ## [0.19.88] - 2026-12-27
 
 ### Added

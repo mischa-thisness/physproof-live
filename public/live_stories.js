@@ -504,7 +504,9 @@ export function createStoryList(root, d) {
   list.tabIndex = 0;
   list.setAttribute('role', 'feed');
   list.setAttribute('aria-label', 'Events, newest first');
-  strip.hidden = true;
+  // In the room with the builds it has its place from the start, or the list would jump down when they are counted.
+  strip.hidden = room !== 'main' || Boolean(source);
+  if (!strip.hidden) fillStrip(binsOfDay([], 0), 'Files compiled in the last 24 hours: not known yet', '');
   const head = node('div', 'ls-cols');
   head.append(...['time', 'kind', 'ref', 'result', 'built', 'wall', 'by'].map((name) => {
     const n = node('span', `ls-c-${name}`, name.toUpperCase());
@@ -611,11 +613,13 @@ export function createStoryList(root, d) {
     if (source) return void source.drawTop(strip, nowMs);
     const bins = binsOfDay(runs.values(), nowMs);
     const sum = Math.round(bins.reduce((a, b) => a + b, 0));
-    strip.hidden = !sum; // nothing was compiled, or it is not known
-    if (strip.hidden) return;
-    const svg = stripSvg([[bins, 'is-on']], `${num(sum)} files compiled in the last 24 hours, by quarter of an hour`);
+    if (strip.hidden || (!sum && !moreRuns)) return; // no builds in this room, or not known yet
     strip.title = 'Files compiled over the last 24 hours. The files of a build are spread evenly over its time.';
-    strip.replaceChildren(node('span', '', '24 h'), svg, node('span', '', plural(sum, 'file')));
+    fillStrip(bins, `${num(sum)} files compiled in the last 24 hours, by quarter of an hour`, plural(sum, 'file'));
+  }
+
+  function fillStrip(bins, label, count) {
+    strip.replaceChildren(node('span', '', '24 h'), stripSvg([[bins, 'is-on']], label), node('span', '', count));
   }
 
   /** What an entry is about: a Lean module, a build target or an entry of the journal. */
