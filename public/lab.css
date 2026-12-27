@@ -117,3 +117,11 @@
   .lab-suite-tab{flex:0 0 auto}
 }
 }
+/* Tables stack by the width of the pane, like .t-t on phones: 743px is the pane of a 767px window. */
+@container (max-width:743px){
+:where(.lab-view) .t-t thead{display:none}
+:where(.lab-view) .t-t,:where(.lab-view) .t-t tbody{display:block}
+:where(.lab-view) .t-t tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 12px;padding:8px 0;border-bottom:1px solid var(--rule-lo)}
+:where(.lab-view) .t-t :is(th,td){border:0;padding:0;min-width:0;overflow-wrap:anywhere;text-align:left}
+:where(.lab-view) .t-t tr > :first-child{grid-column:1/-1}
+}

@@ -394,7 +394,7 @@ button.ev-card-title:hover{color:var(--pure);text-decoration:underline}
 #live-pane .live-hdr,#live-pane .live-hdr-ctrls{display:flex;flex-wrap:nowrap}
 #live-pane .live-hdr-ctrls{flex:1 1 auto;min-width:0}
 #live-pane #live-mode-group{display:flex;flex-wrap:nowrap;flex:0 1 auto;width:auto;min-width:0;order:0}
-#live-pane #live-mode-group .fbtn{flex:0 1 auto;min-width:0}
+#live-pane #live-mode-group .fbtn{min-width:0}
 #live-pane .live-hdr-right{order:1}
 }
 @layer responsive{

@@ -114,11 +114,13 @@
 }
 }
 .pi-lab-root .kv-t>:nth-child(even){text-align:left}
-@media (max-width:767px){
+@container (max-width:743px){
 .pi-t tr{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pi-t td.r{text-align:left}
 .pi-t td:not(:first-child)::before{content:attr(data-head) " ";color:var(--ink-2)}
 .pi-lab-root .btn{max-width:100%;height:auto;min-height:var(--ctrl-h);white-space:normal;text-align:left}
+}
+@container (max-width:480px){
 .pi-lab-root .kv-t{grid-template-columns:minmax(0,1fr)}
 .pi-lab-root .kv-t>:nth-child(even){margin-bottom:4px}
 }
