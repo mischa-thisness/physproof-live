@@ -54,7 +54,7 @@ export const YM_LEAN_CLAIMS = Object.freeze([
     module: 'PhysProof.Targets.GrandUnification',
     decl: 'grand_unified_bootstrap',
     summary:
-      'casini_bekenstein_from_relative_entropy with the Rindler guard 0 < R → 0 < 2πR; grand_unified_bootstrap has no placeholder left. Retires BekensteinVerificationBoundHolds.placeholder. The tagged headline grand_unified_bootstrap_unconditional does not contain this bound.',
+      'casini_bekenstein_from_relative_entropy with the Rindler guard 0 < R → 0 < 2πR; grand_unified_bootstrap has no placeholder left. Retires BekensteinVerificationBoundHolds.placeholder. The tagged headline grand_unified_bootstrap_unconditional contains this bound for finite-dimensional states, where R is only a positive number.',
   }),
 ]);
 

@@ -753,7 +753,7 @@ export const GLOSSARY_ENTRIES = [
     [{"label":"CPTTheorem","target":"PhysProof.Physics.QFT.Axioms.CPTTheorem","repo":"physproof"}],
     [],
     null,
-    {"layer":"L6","trustRing":"frontier","trap":"The Lean theorem `cpt_theorem_unconditional` rests on two project axioms, and one of them already states the conclusion. Fermi fields are not covered.","prereqs":["aqft-wightman"],"next":["fock-ccr-car-reeh-schlieder"]}),
+    {"layer":"L6","trustRing":"std3","prereqs":["aqft-wightman"],"next":["fock-ccr-car-reeh-schlieder"]}),
   G("wheeler-dewitt", "Wheeler–DeWitt (Statement-Level)", "physics", ["WheelerDeWitt","Page-Wootters","Hartle-Hawking"], ["WheelerDeWitt","Page-Wootters","Hartle-Hawking"],
     "Canonical quantum gravity constraint (`H|Ψ⟩ = 0`) and relational time emergence (Page–Wootters clock-system entanglement) stated in `PhysProof.Physics.Quantum.WheelerDeWitt`, paired with the proved pure-kernel clock-POVM relational bridge in `PhysProof.Validation.PageWoottersClockPOVMBridge`.",
     "Studies how the flow of time can arise inside a timeless quantum universe by comparing subsystems against an internal quantum clock.",

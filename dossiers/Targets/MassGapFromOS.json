@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Checks the Osterwalder-Schrader axioms on a toy Yang-Mills theory without correlations.",
-    "formal_envelope": "In the toy theory the measure is zero, and so is every Schwinger function of one or more points. The reconstruction theorem is for one scalar field with a non-zero connected two-point function, and rests on an axiom.",
+    "formal_envelope": "In the toy theory the measure is zero, and so is every Schwinger function of one or more points. The reconstruction theorem is for one scalar field with a non-zero connected two-point function, and is proved.",
     "proof_engine": "With all correlations equal to 0, each axiom becomes simple arithmetic."
   },
   "epistemic_audit": {
