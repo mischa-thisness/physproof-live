@@ -302,7 +302,7 @@ test('telemetry page in Chrome: every group in the four stacked bars is drawn, h
   t.after(() => cdp.close());
   await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
   await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: fakeSocket });
-  await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/#telemetry` });
+  await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/#telemetry/web` });
   const bars = `(() => Object.fromEntries(['agents', 'events', 'h3', 'webgpu'].map((id) => [id,
     [...document.querySelectorAll('#tel-viz-' + id + ' svg rect')].filter((r) => r.getAttribute('y') === '1' && r.getAttribute('height') === '4')
       .map((r) => [Number(r.getAttribute('x')), Number(r.getAttribute('width'))])])))()`;

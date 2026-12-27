@@ -94,6 +94,9 @@ function makeMockElement(tag = 'div', id = '') {
     append(...nodes) {
       for (const n of nodes) el.appendChild(n);
     },
+    prepend(...nodes) {
+      for (const n of nodes.reverse()) this.insertBefore(n, this.firstChild);
+    },
     before(node) {
       node.parentElement = el.parentElement;
     },

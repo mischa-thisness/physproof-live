@@ -653,6 +653,7 @@ export function createStoryList(root, d) {
 
   /** What an entry is about: a Lean module, a build target or an entry of the journal. */
   function refNode(s) {
+    if (source) return node('b', 'ls-ref', `${s.title} `); // a visit has no file: what happened is its subject
     if (s.module) {
       const btn = node('button', 'ls-ref', s.module);
       btn.type = 'button';
@@ -680,7 +681,8 @@ export function createStoryList(root, d) {
     time.title = t.toLocaleString('en-US', { dateStyle: 'full', timeStyle: 'short' });
     const text = node('div', 'ls-text');
     const [headText, rest] = s.tech || [s.title, s.body];
-    text.append(node('b', '', headText), rest ? `${s.tech ? ' · ' : ' '}${rest}` : '');
+    if (source) text.append(s.body);
+    else text.append(node('b', '', headText), rest ? `${s.tech ? ' · ' : ' '}${rest}` : '');
     if (s.tech) Object.assign(text.dataset, { tip: `${s.tech.filter(Boolean).join(' · ')}\x1e${s.title} ${s.body}`, tipTitle: shortRef(s.ref) || s.module || s.tag, tipTag: s.tag });
     // The column at the end is as wide as a logo. A name goes into the text, in full.
     const model = s.who === 'c' ? 'Claude' : s.who === 'a' ? 'Antigravity' : s.model || '';

@@ -98,8 +98,8 @@ const VIEWS = [
     // Depth comes from physproof.bin, and the use counts of importers from graph.bin.
     own: /\d+ custom axioms? · tainted.*|(?<=Compiled Lean 4 theorem module · ).*|(?<=^\.md-depth \| )L\d+$|(?<=^\.md-bin \| )\d+\+?$/g,
   },
-  {
-    hash: 'telemetry',
+  ...['compute', 'web'].map((page) => ({
+    hash: `telemetry/${page}`, // each page is hidden while the other one shows, but both have their figures
     root: '#telemetry-view',
     files: ['?message=telemetry', '?message=main', ...BUILDS, '?log=archive'],
     built: '.insp-agg-pill',
@@ -107,7 +107,7 @@ const VIEWS = [
     tabs: '#tel-cohort-group .fbtn',
     // It works out the size of physproof.bin in KB from the bytes in meta.json. The line below checks that size.
     own: /(?<=^#stat-perf( title)? \| ).*|(?<=^#stat-engine-sub \| PPL3 · |^\.v \| )[\d,]+(?= KB\b)|boot \d+ms|[\d.]+ ms(?= \()|\d+µs|(?<=compute: )[\d.]+ms$|\bn=\d+|~[\d.]+s|500ms|(?<=^\.btr-ts \| ).*/g,
-  },
+  })),
   {
     hash: 'live',
     root: '#live-pane',
@@ -266,7 +266,7 @@ test('every view in Chrome: figures come from its files, a missing one is a dash
         ...typed.map((line) => `in the code, the file has another number: ${line}`),
       ];
     });
-    if (view.hash === 'telemetry') {
+    if (view.hash === 'telemetry/web') {
       assert.equal(await other.text('stat-engine-sub'), `PPL3 · ${(change('meta.json').bin_bytes / 1024).toFixed(0)} KB`, 'the size comes from meta.json');
       assert.doesNotMatch(await noNumbers.text('stat-engine-sub'), /\d KB/, 'no size without the bytes');
     }

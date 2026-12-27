@@ -4451,6 +4451,7 @@ export function createLiveUi(ctx) {
       tBtn.dataset.tipLive = spec.title;
       tBtn.addEventListener('click', () => {
         if (!livePaneEl.hidden) ctx.toggleLive(false);
+        history.replaceState(null, '', '#telemetry/web');
         ctx.switchView('telemetry');
       });
       mainGrp.append(bdg, tBtn);
@@ -5787,7 +5788,7 @@ export function createLiveUi(ctx) {
       visitBar.search.replaceChildren(...[...(liveSearchToggleEl?.childNodes || [])].map((n) => n.cloneNode(true)));
       visitBar.search.setAttribute('aria-label', 'Search the visits');
       visitBar.show(visitFilter);
-      storyRoot.before(visitBar.bar);
+      liveColTelemetryEl.prepend(visitBar.bar); // filters, title, chart, rows, as in the other rooms
       stories = createStoryList(storyRoot, {
         room,
         source: visits,

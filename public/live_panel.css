@@ -56,7 +56,8 @@
 #live-pane .live-search-bar[hidden]{display:none}
 #live-pane .log-search-in{height:var(--ctrl-h);box-sizing:border-box}
 /* With only the visits open, the machines and filters of the other rooms say nothing about them. */
-#live-pane[data-tel-solo="1"] :is(.live-filter-bar,#live-machines),#live-pane:not([data-tel-solo="1"]) .lv-filter-bar .lf-search-btn{display:none}
+#live-pane[data-tel-solo="1"] :is(.live-filter-bar,#live-machines){display:none}
+#live-pane:not([data-tel-solo="1"]) .lv-filter-bar .lf-search-btn{display:none!important}
 #live-pane[data-tel-solo="1"] .live-ctl:has(.live-search-bar[hidden]){display:none}
 .lv-filter-bar{display:flex;align-items:center;gap:var(--gap);padding:4px var(--gap);border-bottom:1px solid var(--rule-hi)}
 .live-filters{display:flex;flex:0 1 auto;flex-wrap:wrap;gap:0;min-width:0}
@@ -68,12 +69,14 @@
 .live-feed[hidden],.live-stories[hidden]{display:none}
 
 /* The log: one grid for the header and every row, so that the columns line up down the whole list */
-.live-stories{container:stories / inline-size;display:flex;flex-direction:column;flex:1 1 auto;min-height:0;background:var(--bg);--ls-grid:5ch 12ch minmax(16ch,26ch) minmax(0,1fr) 6ch 8ch 18px}
-.live-stories.is-visits{--ls-grid:5ch 12ch minmax(0,1fr)}
+.live-stories{container:stories / inline-size;display:flex;flex-direction:column;flex:1 1 auto;min-height:0;background:var(--bg);--ls-grid:5ch 15ch minmax(16ch,26ch) minmax(0,1fr) 6ch 8ch 18px}
+.live-stories.is-visits{--ls-grid:5ch 15ch minmax(24ch,46ch) minmax(0,1fr)}
 .ls-cols,.ls-row{display:grid;grid-template-columns:var(--ls-grid);gap:0 12px;padding:3px var(--gap);font-size:var(--fs-s);line-height:18px}
 .ls-cols{flex:none;border-bottom:1px solid var(--rule-bright);color:var(--ink-2);overflow:hidden;scrollbar-gutter:stable;scrollbar-width:thin}
 .ls-c-built,.ls-c-wall,.ls-built,.ls-wall{text-align:right;font-variant-numeric:tabular-nums}
-.is-visits :is(.ls-c-ref,.ls-c-built,.ls-c-wall,.ls-c-by,.ls-ref,.ls-built,.ls-wall){display:none}
+.is-visits :is(.ls-c-built,.ls-c-wall,.ls-c-by,.ls-built,.ls-wall){display:none}
+.is-visits .ls-c-ref{visibility:hidden}
+.is-visits .ls-ref{color:var(--ink-0);font-weight:500}
 .ls-day-strip{display:flex;align-items:center;gap:var(--gap);padding:4px var(--gap) 3px;border-bottom:1px solid var(--rule-lo);font-size:var(--fs-s);font-variant-numeric:tabular-nums;color:var(--ink-2)}
 .ls-day-strip[hidden]{display:none}
 .ls-day-strip span{flex:none}
@@ -84,11 +87,16 @@
 .ls-row{border-bottom:1px solid var(--rule-lo)}
 .ls-row:hover{background:var(--s1)}
 .ls-time{font-variant-numeric:tabular-nums;color:var(--ink-2)}
-.ls-tag{color:var(--ink-1)}
-:is(.is-built,.is-checked,.is-fixed,.is-breakthrough) > .ls-tag{color:var(--pure)}
-.is-failed > .ls-tag{color:var(--ax)}
-.is-building > .ls-tag{color:var(--live)}
-:is(.is-stopped,.is-action,.is-gap) > .ls-tag{color:var(--sorry)}
+/* A kind is a colour and a shape: a full block for what should stop the eye, a tint for results, a frame for the rest. */
+.ls-tag{--tag:var(--ink-1);place-self:start;padding:0 6px;border-left:3px solid var(--tag);border-radius:2px;background:color-mix(in srgb,var(--tag) 17%,transparent);color:var(--tag);font-weight:500;line-height:16px;margin:1px 0;white-space:nowrap}
+:is(.is-built,.is-checked,.is-fixed) > .ls-tag{--tag:var(--pure)}
+:is(.is-measured,.is-person,.is-asked) > .ls-tag{--tag:var(--live)}
+:is(.is-physics,.is-search,.is-directory) > .ls-tag{--tag:#7fb4ff}
+:is(.is-aha,.is-training) > .ls-tag{--tag:var(--pillar)}
+:is(.is-stopped,.is-action,.is-gap) > .ls-tag{--tag:var(--sorry)}
+.is-breakthrough > .ls-tag{--tag:var(--pure)}.is-failed > .ls-tag{--tag:var(--ax)}.is-building > .ls-tag{--tag:var(--neon)}
+:is(.is-breakthrough,.is-failed,.is-person,.is-action,.is-building) > .ls-tag{background:var(--tag);color:#000}
+:is(.is-dispatch,.is-unnamed,.is-ours,.is-check,.is-test,.is-browser,.is-script) > .ls-tag{--tag:var(--ink-2);background:none;box-shadow:inset 0 0 0 1px var(--rule-bright);color:var(--ink-1)}
 .ls-ref{min-width:0;margin:0;padding:0;border:0;background:none;color:var(--ink-1);font:inherit;text-align:left;text-decoration:none;overflow-wrap:anywhere}
 :is(a,button).ls-ref{color:var(--live);cursor:pointer}
 :is(a,button).ls-ref:hover{text-decoration:underline}
@@ -102,16 +110,17 @@
 .ls-row .ev-mdl-logo{margin-top:1px}
 .ls-empty{margin:0;padding:12px var(--gap);font-size:var(--fs-s);color:var(--ink-2)}
 @container stories (max-width:899px){
-.live-stories > *{--ls-grid:5ch 12ch minmax(0,1fr) 6ch 7ch 18px}
-.is-visits > *{--ls-grid:5ch 12ch minmax(0,1fr)}
+.live-stories > *{--ls-grid:5ch 15ch minmax(0,1fr) 6ch 7ch 18px}
 .ls-c-result{display:none}
-.live-stories:not(.is-visits) .ls-text{grid-row:2;grid-column:1 / -1}
+.ls-text{grid-row:2;grid-column:1 / -1}
 .ls-row,.ls-cols{column-gap:6px}
+/* A visit has a sentence where the others have a file name. It runs on under the time, so nothing stays empty beside it. */
+.is-visits .ls-cols{display:none}.is-visits .ls-row{display:block}.is-visits :is(.ls-time,.ls-tag){display:inline-block;margin:0 6px 0 0}
 /* Without figures the reference has their room too */
 .ls-row:not(.has-figures) .ls-ref{grid-column:3 / 6}.ls-row:not(.has-figures) :is(.ls-built,.ls-wall){display:none}
 }
 @container stories (max-width:479px){.ls-cols{display:none}}
-@container stories (max-width:430px){.live-stories:not(.is-visits) > *{--ls-grid:5ch minmax(0,1fr) 6ch 7ch 18px}.live-stories:not(.is-visits) .ls-row .ls-ref{grid-row:2;grid-column:1 / -1}.live-stories:not(.is-visits) .ls-text{grid-row:3}.ls-row .ev-mdl-logo{grid-column:5}}
+@container stories (max-width:430px){.live-stories > *{--ls-grid:5ch minmax(0,1fr) 6ch 7ch 18px}.live-stories .ls-row .ls-ref{grid-row:2;grid-column:1 / -1}.live-stories .ls-text{grid-row:3}.ls-row .ev-mdl-logo{grid-column:5}}
 
 /* RAW: the stored lines, without frames around their parts. The kind of a line keeps its column. */
 #live-pane .live-feed{padding:0}
@@ -135,6 +144,7 @@
 
 @container live (max-width:480px){#live-pane .live-hdr{gap:5px;padding:4px 4px 4px var(--gap)}#live-pane .live-hdr-ctrls{gap:3px}#live-pane .live-filter-bar{width:100%}#live-pane .live-filters{display:grid;grid-template-columns:repeat(4,auto);flex:1 1 auto}#live-pane .live-filter-bar .live-filters .fbtn{padding:0 2px}}
 /* Room for two lines, so that the list below stays put when a short description follows a long one */
+@container live (min-width:621px){#live-pane .lv-filter-bar .fbtn{padding:0 8px}}
 @container live (max-width:620px){.lm-file.is-two{height:36px}#live-pane .live-filters .fbtn{padding:0 8px}}
 @container live (max-width:365px){#live-pane .live-title{display:none}}
 @container live (max-width:345px){#live-pane .live-pane-toggle{gap:3px}#live-pane .lpt-led{display:none}}

@@ -64,7 +64,7 @@ const events = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => eve
 const session = (i) => ({ sid: `s${i}`, last_seen: 1e12 - i, first_seen: 1e12 - i, actor_class: 'human', browser: 'Chrome', os: 'Linux', cpu_arch: 'x86', colo: 'SJC', country: 'US', form_factor: 'desktop', http_proto: 'h3', client: {}, edge: {} });
 
 async function withTelemetryView(fetchImpl, run) {
-  const names = ['document', 'window', 'location', 'localStorage', 'WebSocket', 'fetch', 'requestAnimationFrame', 'cancelAnimationFrame'];
+  const names = ['document', 'window', 'location', 'history', 'localStorage', 'WebSocket', 'fetch', 'requestAnimationFrame', 'cancelAnimationFrame'];
   const before = Object.fromEntries(names.map((n) => [n, Object.getOwnPropertyDescriptor(globalThis, n)]));
   const set = (n, value) => Object.defineProperty(globalThis, n, { value, configurable: true, writable: true });
   const byId = new Map();
@@ -74,8 +74,9 @@ async function withTelemetryView(fetchImpl, run) {
     head: new Node(), body: new Node(), getElementById: el, createElement: (t) => new Node(t), createElementNS: (_n, t) => new Node(t),
     createTextNode: (t) => Object.assign(new Node('#text'), { text: t }), createDocumentFragment: () => new Node('#fragment'), addEventListener() {}, querySelector: () => null, querySelectorAll: () => [],
   });
-  set('window', { addEventListener() {}, dispatchEvent() {}, devicePixelRatio: 1, innerWidth: 1200, innerHeight: 800, matchMedia: () => ({ matches: false }) });
-  set('location', { hash: '#telemetry', pathname: '/', search: '' });
+  set('window', { addEventListener() {}, dispatchEvent() {}, devicePixelRatio: 1, innerWidth: 1000, innerHeight: 800, matchMedia: () => ({ matches: false }) });
+  set('location', { hash: '#telemetry/web', pathname: '/', search: '' });
+  set('history', { replaceState(_state, _title, hash) { location.hash = hash; } });
   set('localStorage', { getItem: () => null, setItem() {} });
   set('requestAnimationFrame', (fn) => setTimeout(fn, 0));
   set('cancelAnimationFrame', clearTimeout);

@@ -5749,6 +5749,7 @@ test('v0.18.47 footer MCP button next to Agent Prompt, upward popover & collapsi
 
   const hdrBlock = htmlSrc.slice(htmlSrc.indexOf('<header '), htmlSrc.indexOf('</header>'));
   const ftrBlock = htmlSrc.slice(htmlSrc.indexOf('<footer '), htmlSrc.indexOf('</footer>'));
+  assert.ok(!hdrBlock.includes('id="head-sha"') && ftrBlock.includes('id="head-sha"'), 'the commit number stands in the footer');
   assert.ok(!hdrBlock.includes('id="agents-toggle"'), 'MCP button must be removed from top navigation bar');
   assert.ok(ftrBlock.includes('id="agents-toggle"') && ftrBlock.includes('ftr-mcp-btn'), 'MCP button must live in footer with compact button styling');
   assert.ok(ftrBlock.indexOf('id="agents-toggle"') < ftrBlock.indexOf('id="copy-agent-prompt"'), 'MCP button must sit directly next to Agent Prompt');
@@ -5819,7 +5820,7 @@ test('v0.18.48 telemetry SVG iconography, state/country flags, zero-whitespace m
   const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
 
   assert.ok(htmlSrc.includes('id="tel-scope-bar"') && htmlSrc.includes('id="tel-scope-compute"') && htmlSrc.includes('id="tel-scope-web"'));
-  assert.ok(htmlSrc.includes('data-tel-scope="all"') && htmlSrc.includes('<th>COMPILED LEAN MODULE</th>'));
+  assert.ok(!htmlSrc.includes('data-tel-scope="all"') && htmlSrc.includes('<th>COMPILED LEAN MODULE</th>'));
   assert.ok(liveSrc.includes('build-spec-cell') && liveSrc.includes('REQUESTED BUILD TARGETS') && liveSrc.includes('ROOT TARGETS (') && liveSrc.includes('build-mod-role is-root'));
   assert.ok(telSrc.includes('setTelScope') && telSrc.includes('#telemetry/compute') && telSrc.includes('#telemetry/web') && telSrc.includes('createGeoFlagPair'));
   assert.ok(vizCss.includes('.tel-view[data-tel-scope="compute"] .tel-colab-hero{max-height:none;flex:1 1 auto}') && vizCss.includes('.build-spec-cell{'));

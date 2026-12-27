@@ -1124,6 +1124,7 @@ export function createDossierUi(ctx) {
   function renderExternalModuleDossier(info, targetEl = null) {
     const mdBodyEl = targetEl || ctx.mdBodyEl;
     if (!mdBodyEl || !info) return;
+    ensureDossierCss();
     const modPath = String(info.modPath || info.relPath || 'Lean Module');
     const relPath = String(info.relPath || '');
     const repo = info.repo || 'system';

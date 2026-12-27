@@ -113,6 +113,17 @@ for (const [name, width, height] of [['a phone', 390, 844], ['a wide window', 14
   }
 }
 
+test('LIVE in Chrome: the visits get at least as much room as the first feed, alone all of it', async (t) => {
+  const cdp = await openLive(t, 1994, 1100);
+  if (!cdp) return;
+  for (const rooms of [['main', 'telemetry'], ['main', 'soc', 'telemetry']]) {
+    const boxes = await cdp.evalJs(openRooms(rooms));
+    assert.ok(boxes.at(-1).width >= boxes[0].width - 1, JSON.stringify(boxes));
+  }
+  const [alone] = await cdp.evalJs(openRooms(['telemetry']));
+  assert.equal(alone.width, alone.streams);
+});
+
 test('LIVE in Chrome: without an answer about the machines the panel is there too, also with one room only', async (t) => {
   const none = { '?message=main': null, '?log=builds&room=main': null };
   for (const hash of ['#live', '#live-soc']) {

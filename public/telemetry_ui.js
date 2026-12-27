@@ -100,10 +100,8 @@ export function createTelemetryUi(ctx) {
 
   const telemetryViewEl = el('telemetry-view');
   const telScopeGroupEl = el('tel-scope-group');
-  const telScopeAllBtn = el('tel-scope-all');
   const telScopeComputeBtn = el('tel-scope-compute');
   const telScopeWebBtn = el('tel-scope-web');
-  const telScopePillEl = el('tel-scope-pill');
 
   // Lazy OLED header symbology for #telemetry section headers
   if (telemetryViewEl) {
@@ -200,8 +198,7 @@ export function createTelemetryUi(ctx) {
   let telDidInitialGlow = false;
   let telCohort = 'human'; // 'human' | 'agents' | 'bots' | 'all'
   let telCohortUserPicked = false;
-  let telScope = 'all'; // 'all' | 'compute' | 'web'
-  let telDidActivate = false;
+  let telScope = null; // 'compute' | 'web', null until the view was opened once
   let sessionQuickFilter = 'all'; // 'all' | 'active' | 'h3' | 'webgpu' | 'hz'
   let sessionSortBy = 'recent'; // 'recent' | 'ttfb' | 'boot'
   let lastCohortAgg = null; // { total, maps } for inline Deep Session Inspector aggregate breakouts (#46)
@@ -2368,10 +2365,8 @@ export function createTelemetryUi(ctx) {
         btn.append(nm, cn);
         btn.addEventListener('click', () => {
           ctx.setAgentsOpen(false);
-          telCohort = 'agents';
-          telCohortUserPicked = true;
+          setCohort('agents');
           ctx.switchView('telemetry');
-          renderTelemetryTables();
         });
         frag.appendChild(btn);
       }
@@ -2404,6 +2399,7 @@ export function createTelemetryUi(ctx) {
   function setCohort(cohort, userPicked = true) {
     telCohort = cohort === 'all' || cohort === 'agents' || cohort === 'bots' ? cohort : 'human';
     if (userPicked) telCohortUserPicked = true;
+    setTelScope('web', { persist: false }); // the visitors are on that page
     renderTelemetryTables();
   }
 
@@ -2533,13 +2529,11 @@ export function createTelemetryUi(ctx) {
     if (open && lastHeaderVizCtx) renderTelemetryHeaderCharts(lastHeaderVizCtx);
   }
 
-  function setTelScope(nextScope, opts = {}) {
-    const scope = nextScope === 'compute' || nextScope === 'web' ? nextScope : 'all';
-    const { persist = true, syncHash = true } = opts;
+  function setTelScope(nextScope, { persist = true } = {}) {
+    const scope = nextScope === 'web' ? 'web' : 'compute';
     telScope = scope;
     if (telemetryViewEl) telemetryViewEl.dataset.telScope = scope;
     for (const [btn, key] of [
-      [telScopeAllBtn, 'all'],
       [telScopeComputeBtn, 'compute'],
       [telScopeWebBtn, 'web'],
     ]) {
@@ -2550,21 +2544,14 @@ export function createTelemetryUi(ctx) {
     }
     // WEB alone has room for the charts, a phone doesn't.
     if (scope === 'web' && window.innerWidth >= 1100 && telChartDeckEl && telChartsToggleBtn) setChartsOpen(true);
-    if (telScopePillEl) {
-      telScopePillEl.textContent = scope === 'compute'
-        ? 'Cloud Compute Only (Colab / Lean 4)'
-        : scope === 'web'
-          ? 'Web & Edge Only (Cloudflare / Sessions)'
-          : 'Cloud Compute + Web & Edge';
-    }
     if (persist) {
       try { localStorage.setItem('ppl_tel_scope', scope); } catch (_) {}
     }
-    if (syncHash && ctx.getCurrentMode() === 'telemetry') {
-      const targetHash = scope === 'compute' ? '#telemetry/compute' : scope === 'web' ? '#telemetry/web' : '#telemetry';
+    if (ctx.getCurrentMode() === 'telemetry') {
+      const targetHash = `#telemetry/${scope}`;
       if (location.hash !== targetHash) history.replaceState(null, '', targetHash);
     }
-    if (scope !== 'web') {
+    if (scope === 'compute') {
       ctx.ensureLiveUiLoaded().then((lui) => {
         requestAnimationFrame(() => {
           lui?.ensureTelemetryBuildLoaded?.();
@@ -2578,7 +2565,6 @@ export function createTelemetryUi(ctx) {
 
   // Decorate scope tab buttons with crisp inline SVG icons once
   for (const [btn, ico, tone] of [
-    [telScopeAllBtn, 'split', ''],
     [telScopeComputeBtn, 'cloud', 'is-cpu'],
     [telScopeWebBtn, 'globe', 'is-gpu'],
   ]) {
@@ -2590,26 +2576,20 @@ export function createTelemetryUi(ctx) {
     telScopeGroupEl.addEventListener('click', (e) => {
       const btn = e.target.closest('.fbtn');
       if (!btn?.dataset.telScope) return;
-      setTelScope(btn.dataset.telScope, { persist: true, syncHash: true });
+      setTelScope(btn.dataset.telScope);
     });
   }
 
   function activate() {
-    const hashScope = parseHashScope();
-    let initialScope = hashScope;
-    if (!initialScope && !telDidActivate) {
-      try {
-        const saved = localStorage.getItem('ppl_tel_scope');
-        if (saved === 'compute' || saved === 'web' || saved === 'all') initialScope = saved;
-      } catch (_) {}
+    let scope = parseHashScope() || telScope;
+    if (!scope) {
+      try { scope = localStorage.getItem('ppl_tel_scope'); } catch (_) {}
     }
-    telDidActivate = true;
-    setTelScope(initialScope || 'all', { persist: false, syncHash: true });
+    setTelScope(scope, { persist: false });
     updateSelfVp();
     connectTelemetryWs();
     hydrateArchiveStats();
     renderWasmDiagnostics();
-    ctx.ensureLiveUiLoaded().then((lui) => lui?.ensureTelemetryBuildLoaded());
   }
 
   function deactivate() {
