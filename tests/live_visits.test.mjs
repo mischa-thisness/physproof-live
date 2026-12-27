@@ -235,7 +235,7 @@ test('The visits in Chrome: rows, filters, our own visits and the stored events'
   assert.deepEqual(order, [...order].sort((a, b) => a - b), 'title, chart, filters, rows');
   const flow = await run(`return [...col.querySelectorAll('.ls-row')].map((n) => n.querySelector('.ls-text').getBoundingClientRect().left - n.querySelector('.ls-time').getBoundingClientRect().left);`);
   assert.ok(flow.every((gap) => Math.abs(gap) < 1), `the text starts under the time, with nothing empty beside it: ${flow}`);
-  assert.equal(all.others, 0, 'the machines of the other rooms are out of the way');
+  assert.ok(all.others > 0, 'the builds show, also when only the visits are open');
   assert.equal(all.top, '24 h2 outside · 2 ours…');
   const chart = await run(`
     const strip = col.querySelector('.ls-day-strip'), box = col.querySelector('.lv-top'), filters = () => col.querySelector('.live-col-bar').getBoundingClientRect().top;

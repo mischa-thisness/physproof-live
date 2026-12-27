@@ -60,6 +60,10 @@ for (const [width, height, columns] of [[390, 844, 1], [1994, 1100, 3]]) {
     ]);
     assert.equal(seen.columns, columns);
     assert.ok(seen.ended.every((n) => n === 0), 'a build that ended is one line while others are at work');
+    for (const room of ROOMS) {
+      assert.deepEqual((await cdp.evalJs(openRooms([room]))).map((r) => r.room), [room]);
+      assert.equal(await cdp.evalJs(`[...document.querySelectorAll('#live-machines .lm-row.is-on')].filter((c) => c.offsetHeight > 50).length`), 3, `also with only ${room} open`);
+    }
   });
 }
 
@@ -157,17 +161,6 @@ for (const [width, height] of [[375, 812], [1280, 800]]) {
     const place = seen.counts[0].split(' | ')[1];
     assert.ok(Number(place) > 10, `the strip has its place from the start: ${place} px`);
     assert.deepEqual(seen, { counts: [` | ${place}`, `${files.toLocaleString('en-US')} files | ${place}`], moves: [], pages: ['0', '50'] });
-  });
-}
-
-for (const [width, height] of [[390, 844], [1280, 800]]) {
-  test(`LIVE in Chrome, ${width} pixels wide: the running builds show whichever single feed is open`, async (t) => {
-    const cdp = await openLive(t, width, height);
-    if (!cdp) return;
-    for (const room of ROOMS) {
-      assert.deepEqual((await cdp.evalJs(openRooms([room]))).map((r) => r.room), [room]);
-      assert.ok(await cdp.evalJs(`document.querySelector('#live-machines .lm-row.is-on')?.offsetHeight > 50`), room);
-    }
   });
 }
 
