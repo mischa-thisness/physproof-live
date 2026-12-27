@@ -69,6 +69,7 @@ MANUAL_PRIMARY_SOURCE_EXEMPTIONS: dict[str, str] = {
     "Kraft1949": "MIT M.S. thesis (1949, pre-DOI primary source for Kraft's inequality)",
     "Ville1939": "Classic 1939 monograph (Gauthier-Villars, pre-DOI primary source for Ville's inequality)",
     "ErdosTuran1948": "Indagationes Mathematicae 10, 370-378 (1948, pre-DOI primary source for Erdos-Turan discrepancy inequality)",
+    "ErdosKleitmanRothschild1976": "Atti dei Convegni Lincei 17, Tomo II, 19-27 (1976, conference volume without a DOI; primary source for counting graphs without a complete subgraph)",
     "Wall1949": "UC Berkeley Ph.D. thesis (1949, pre-DOI primary source for Wall's equivalence of Borel normality and equidistribution)",
     "PyateckiiShapiro1951": "Izvestiya Akademii Nauk SSSR Ser. Mat. 15, 47-52 (1951, pre-DOI primary source for Hot-Spot normality criterion)",
     "KuipersNiederreiter1974": "Wiley-Interscience monograph (1974, pre-DOI standard treatise on uniform distribution of sequences)",
