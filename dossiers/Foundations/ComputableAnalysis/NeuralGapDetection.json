@@ -44,12 +44,12 @@
     },
     "hypothesis_delta": "Treats real symmetric matrices with sorted eigenvalues.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "independent_reformalization",
       "mathlib4": "Mathlib supplies the general background, not Weyl's inequality with the network result.",
       "physlib_physlean": "No PhysLean formalization of Weyl's inequality with the network result is recorded here.",
       "coq_rocq": "No Rocq/Coq formalization of Weyl's inequality with the network result is recorded here.",
       "isabelle_afp": "No Isabelle/AFP formalization of Weyl's inequality with the network result is recorded here.",
-      "other_lean": "No other Lean formalization of Weyl's inequality with the network result is recorded here."
+      "other_lean": "TauCeti, a library that PhysProof depends on, proves Weyl's inequality for real and complex Hermitian matrices (IsHermitian.abs_eigenvalues₀_sub_le_norm). No other Lean formalization of the network result is recorded here."
     }
   },
   "empirical": {

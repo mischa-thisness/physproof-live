@@ -46,7 +46,7 @@
     "hypothesis_delta": "Uses C0 point-set topology without smooth manifolds, requiring division continuity.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib has fibre bundles, covering maps and lifting of paths; the subdivision is close to its lifting lemmas.",
+      "mathlib4": "Mathlib has fibre bundles, and the same subdivision for any open cover of the unit interval (exists_monotone_Icc_subset_open_cover_unitInterval). This module applies it to the patches of a bundle.",
       "physlib_physlean": "No PhysLean formalization of subdividing a path along bundle patches is recorded here.",
       "coq_rocq": "No Rocq/Coq formalization of subdividing a path along bundle patches is recorded here.",
       "isabelle_afp": "No Isabelle/AFP formalization of subdividing a path along bundle patches is recorded here.",

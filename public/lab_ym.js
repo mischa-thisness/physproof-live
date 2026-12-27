@@ -54,7 +54,7 @@ export const YM_LEAN_CLAIMS = Object.freeze([
     module: 'PhysProof.Targets.GrandUnification',
     decl: 'grand_unified_bootstrap',
     summary:
-      'Retires BekensteinVerificationBoundHolds.placeholder via casini_bekenstein_from_relative_entropy with positive Rindler radius guard 0 < R -> 0 < 2 pi R, leaving grand_unified_bootstrap 100% placeholder-free.',
+      'Retires BekensteinVerificationBoundHolds.placeholder via casini_bekenstein_from_relative_entropy with positive Rindler radius guard 0 < R -> 0 < 2 pi R, leaving grand_unified_bootstrap 100% placeholder-free. The tagged headline grand_unified_bootstrap_unconditional does not contain this bound.',
   }),
 ]);
 

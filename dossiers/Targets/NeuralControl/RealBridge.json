@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Carries certificates checked in whole numbers over to real numbers, so that they speak about the true state of a controlled system.",
+    "plain_thesis": "Carries certificates checked in whole numbers over to real numbers, so that they hold for the exact real-number steps of the Duffing model.",
     "formal_envelope": "The headline shows that the model step with the control and the damping switched off is exactly one Stormer-Verlet step.",
     "proof_engine": "Rounds every division in the safe direction and adds up the slack."
   },
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "The checker works in whole numbers, the world in real ones. This page carries the certificate across: every rounding goes in the safe direction, so what the integers accept is true for the continuous state. Without control and damping, the model's step is Stormer-Verlet.",
+    "physical_picture": "The checker works in whole numbers, the world in real ones. This page carries the certificate across: every rounding goes in the safe direction, so what the integers accept is true for the model's real-number state at each step. Without control and damping, the model's step is Stormer-Verlet.",
     "paper_vs_kernel_trap": "Many computers divide by rounding toward zero. For a lower bound that is unsafe when the number is negative. `edivFloor` always rounds down.",
     "key_equation_ascii": "floor(a / b) <= a / b <= ceil(a / b)",
     "glossary_anchors": [
@@ -89,7 +89,7 @@
     {
       "hypothesis_label": "Accepted BSP CROWN Lyapunov certificate tree over spec.",
       "formal_binder": "(hok : checkCertTree spec spec.domain tree = true)",
-      "what_breaks_if_dropped": "Without an accepted certificate nothing follows about the real system.",
+      "what_breaks_if_dropped": "Without an accepted certificate nothing follows about the model's steps.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

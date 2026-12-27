@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Compares the predicted jump of a helium film per kelvin, 3.491 x 10^-9 g/cm^2, with 3.50(46) from 1978.",
+    "plain_thesis": "Predicted helium film jump per kelvin: 3.491 x 10^-9 g/cm^2. Stored 1978 value: 3.50(46), unconfirmed.",
     "formal_envelope": "Two wrong predictions must fail.",
     "proof_engine": "Bounds pi between two decimals."
   },
@@ -24,7 +24,7 @@
       "PhysProof.bkt_wrong_stiffness_double_refuted",
       "PhysProof.bkt_wrong_stiffness_half_refuted"
     ],
-    "audit_notes": "Tests one number."
+    "audit_notes": "Tests one number. The 1978 papers could not be opened, so it is not confirmed that they print 3.50(46). The theorem's name says E3; this page stays at E0 until the value is confirmed."
   },
   "literature": {
     "bib_keys": [

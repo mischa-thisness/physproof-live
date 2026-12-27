@@ -47,7 +47,7 @@ export const TOURS = [
     ['Physics.QFT.FreeField.FockSpace', 'Now build the states themselves, for any number of identical particles.'],
     ['Physics.QFT.FreeField.ScalarField', 'From those states comes a complete quantum field, with nothing left unproved.'],
     ['Validation.RawData.NeutrinoOscillationPoissonCert', 'In the laboratory, counts from three experiments show that neutrinos change kind.'],
-    ['Validation.RawData.CmsDimuonBMinusLCert', 'And 12 million muon pairs show no sign of one proposed new particle.'],
+    ['Validation.RawData.CmsDimuonBMinusLCert', 'And in 12 million muon pairs the highest-mass bins are empty, which limits how many events a new particle could add there.'],
   ]),
   tour('many-together', 'When many become one', 'Cold helium, magnets, atoms and gases: new behaviour that no single particle has.', [
     ['Physics.CondensedMatter.BKTUniversalJump', 'A film of helium turns superfluid in one step, and the step has the same size for every film.'],
@@ -64,7 +64,7 @@ export const TOURS = [
     ['Physics.Classical.Symplectic.ShadowHamiltonian', 'Why the good methods stay on track: they follow a slightly different energy exactly.'],
     ['Foundations.ComputableAnalysis.NeuralApproximation', 'A network with one hidden layer can imitate any continuous function.'],
     ['Targets.NeuralControl.AlphaCrownBridge', 'To prove things about a neuron, trap it between two straight lines.'],
-    ['Targets.NeuralControl.DuffingCert.Theorem', 'With that, one small network provably steers a nonlinear spring to rest.'],
+    ['Targets.NeuralControl.DuffingCert.Theorem', 'With that, one small network provably brings a stepped spring model close to rest and keeps it there.'],
     ['Targets.NeuralControl.KernelReplay.CartPole4DCert', 'The same idea for the classic pole on a cart.'],
     ['Targets.NeuralControl.KernelReplay.Quadrotor6DCert', 'And for a drone that holds itself level.'],
   ]),

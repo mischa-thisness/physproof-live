@@ -35,20 +35,26 @@
         "role": "Textbook form of the theorem that Stone announced in 1930 and proved in 1932."
       },
       "direct_formalized_source": {
-        "bib_key": "ReedSimon1975",
+        "bib_key": "ReedSimon1980",
         "ref": "Vol. I, Ch. VIII.3-VIII.4 (The spectral theorem; Stone's theorem)",
         "role": "Blueprint for the spectral measure and the group exp(i t A)."
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "ReedSimon1975",
+          "ref": "Vol. II, Ch. X",
+          "role": "Background: when a symmetric operator is self-adjoint, which the theorem takes as given."
+        }
+      ]
     },
     "hypothesis_delta": "Proves the full unconditional equivalence on arbitrary complex Hilbert spaces.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "independent_reformalization",
       "mathlib4": "Mathlib4 defines NormedSpace.exp for bounded.",
       "physlib_physlean": "Not formalized in PhysLean/HepLean.",
       "coq_rocq": "No formalization of Stone's theorem.",
       "isabelle_afp": "Finite-dimensional matrices.",
-      "other_lean": "Native PhysProof pure-kernel unconditional proof."
+      "other_lean": "LogosLibrary announced a Lean 4 proof of Stone's theorem in January 2026 (PhysLean Zulip); we have not checked it."
     }
   },
   "empirical": {

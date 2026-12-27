@@ -217,7 +217,7 @@ export const MAGIC_LEAN_CLAIMS = Object.freeze([
     badge: 'PP-0264 · CIC_0',
     module: 'PhysProof.Physics.Quantum.Contextuality.FarkasMagicCert',
     decl: 'farkas_convex_hull_impossibility_cic0 & farkas_magic_cic0_certificate',
-    summary: 'Zero-axiom (axioms = empty) 1-qubit integer-scaled rational-hull Farkas separation for truncated |T> (577/1000), |H> (707/1000), and |0> control (plus unbundled Peres-Mermin XOR parity & 5 standalone pure-Peano #verify closures incl. full 60-vertex 15D Strong-Duality RoM(|CS>)=11/5).',
+    summary: 'Zero-axiom (axioms = empty) exact RoM with integer data: sqrt(2) for |H>, sqrt(3) for |T>, and 11/5 for |CS> over 60 vertices, plus older separations at the rounded points |T> (577/1000) and |H> (707/1000) and the |0> control (Peres-Mermin XOR parity & 5 pure-Peano #verify closures are separate).',
   }),
 ]);
 
@@ -1251,7 +1251,7 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
   const honestyList = el('ul', 'mg-list');
   for (const item of [
     'General n-qubit stabilizer polytope facet enumeration for arbitrary n and asymptotic magic-state distillation overhead thresholds are not proved here.',
-    'The full 60-vertex 2-qubit RoM(|CS>) = 11/5 strong-duality optimum (both in Lean v4.37.0 PP-0262 and as the standalone pure-Peano CIC_0 closure magic_2q_cs_exact_rom) and the complete single-qutrit (d = 3) pure-state iff Gross discrete Hudson theorem (PP-0263) + RoM(|Strange>) = 3 are proved inside the formal kernel; odd dimensions d > 3, multi-qutrit n >= 2 Hudson, and full 63D 1,080-vertex pure-CIC_0 strong duality for 3-qubit |CCZ> (whose 27-vertex projected Farkas separation is verified axiom-free in pure CIC_0) remain open.',
+    'The full 60-vertex 2-qubit RoM(|CS>) = 11/5 strong-duality optimum (both in Lean v4.37.0 PP-0262 and as the standalone pure-Peano CIC_0 closure magic_2q_cs_exact_rom) and the complete single-qutrit (d = 3) pure-state iff Gross discrete Hudson theorem (PP-0263) + RoM(|Strange>) = 3 are proved inside the formal kernel; one qudit of every odd prime dimension is PP-0277. Hudson for composite odd dimensions or several qudits, and full 63D 1,080-vertex pure-CIC_0 strong duality for 3-qubit |CCZ> (whose 27-vertex projected Farkas separation is verified axiom-free in pure CIC_0), are not proved here.',
     'Interactive canvas projections and Bloch sliders are browser visualizations; formal mathematical authority lives exclusively in the Lean v4.37.0 kernel and the dual Wasm verifiers above.',
   ]) {
     honestyList.appendChild(el('li', '', item));

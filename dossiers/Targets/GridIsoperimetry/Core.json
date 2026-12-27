@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "To cut a region out of a square sheet of graph paper you need a certain length of fence. That length also limits how much quantum information two regions can share.",
-    "formal_envelope": "Holds for regions of any shape on an L by L grid with free edges.",
+    "formal_envelope": "L by L grids with free edges. The squared-fence bounds hold for regions of any shape. The box bound needs a box that misses a row and a column, and grows with its shorter side.",
     "proof_engine": "In every row that is partly inside and partly outside, the fence is crossed at least once."
   },
   "epistemic_audit": {

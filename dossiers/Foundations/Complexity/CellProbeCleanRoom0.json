@@ -49,7 +49,7 @@
     },
     "hypothesis_delta": "Only fixed routines without chance; the bounds are for one look.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "independent_reformalization",
       "mathlib4": "Mathlib supplies the general background, not this cell-probe model.",
       "physlib_physlean": "No PhysLean formalization of this cell-probe model is recorded here.",
       "coq_rocq": "No Rocq/Coq formalization of this cell-probe model is recorded here.",

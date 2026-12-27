@@ -84,7 +84,7 @@
   "pedagogy": {
     "physical_picture": "Some quantum channels damage entanglement so badly that what survives is useless by one important test. Christandl conjectured in 2012 that applying such a channel twice always destroys entanglement completely. Here is a counterexample in dimension 21.",
     "paper_vs_kernel_trap": "exists_ppt_channel_non_eb_square must witness a non-EB square in dimension 21.",
-    "key_equation_ascii": "exists Theta : Map(Fin 21, Fin 21), PPT(Theta) /\\ TracePreserving(Theta) /\\ ~Entangle",
+    "key_equation_ascii": "exists Theta on M_21(C): PPT(Theta) /\\ TracePreserving(Theta) /\\ ~EntanglementBreaking(Theta o Theta)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",

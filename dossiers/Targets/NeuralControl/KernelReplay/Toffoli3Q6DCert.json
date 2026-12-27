@@ -107,8 +107,8 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.NeuralControl.KernelReplay.Toffoli3Q6DCert.checkTreeGeometry6_of_pureBisectNoInside",
-    "informal_claim": "Any cut of a non-empty box into halves, repeated without a stop at the centre, leaves no gaps.",
+    "headline_decl": "PhysProof.NeuralControl.KernelReplay.Toffoli3Q6DCert.toffoli3q6d_crown_e4_certificate",
+    "informal_claim": "The stored data pass their checks, the boxes cover the region, one box shows V falling, and three altered controllers fail.",
     "key_tactic_idioms": [
       "pure-kernel replay"
     ],

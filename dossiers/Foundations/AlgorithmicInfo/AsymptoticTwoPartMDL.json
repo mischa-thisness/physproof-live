@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Proved under the stated assumptions. The link to the ideal length is a hypothesis, `PriorDominatedBy`."
+    "audit_notes": "Only the middle step is proved without assuming it. In `PriorDominatedBy` the ideal length is any real number that satisfies the assumed bound; the theorem does not mention Kolmogorov complexity."
   },
   "literature": {
     "bib_keys": [
@@ -42,7 +42,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Asks programs to stop only on a finite list of questions.",
+    "hypothesis_delta": "Takes the first and last steps of the chain as assumptions. For Proposition 2, asks programs to stop only on a finite list of questions.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib supplies the general background, not this chain of code lengths.",

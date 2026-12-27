@@ -523,7 +523,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     { id: 'lab-tab-exhibits', key: 'exhibits', icon: 'lab-exhibits', label: 'EXHIBITS · 13 INTERACTIVE', featured: true },
     { id: 'lab-tab-bell', key: 'bell', icon: 'lab-bell', label: '1. HENSEN 2015 BELL TEST (E4)' },
     { id: 'lab-tab-landauer', key: 'landauer', icon: 'lab-landauer', label: '2. LANDAUER CALORIMETER (PP-0027)' },
-    { id: 'lab-tab-crypto', key: 'crypto', icon: 'lab-crypto', label: '3. ITS MAC61 CRYPTO (PP-0028)' },
+    { id: 'lab-tab-crypto', key: 'crypto', icon: 'lab-crypto', label: '3. ITS MAC61 CRYPTO (PP-0136)' },
     { id: 'lab-tab-spectral', key: 'spectral', icon: 'lab-spectral', label: '4. SHADOW & SPECTRAL GAP (PP-0032)' },
     { id: 'lab-tab-pi', key: 'pi', icon: 'lab-pi', label: '5. THE π LAB · NORMALITY & BBP' },
     { id: 'lab-tab-quest', key: 'quest', icon: 'lab-quest', label: '6. EMPIRICAL QUEST · 4-WAVE EXPEDITION' },
@@ -1720,13 +1720,13 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   }
   labPanels.set('landauer', landPanel);
 
-  // === LAB 3: Information-Theoretic Security & F_{2^61-1} MAC61 Lab (PP-0028) ===
+  // === LAB 3: Information-Theoretic Security & F_{2^61-1} MAC61 Lab (PP-0136) ===
   const cryptoPanel = domEl('div', 'lab-extra-grid');
   cryptoPanel.hidden = true;
   {
     const c1 = domEl('section', 'lab-card');
     const h1 = tip(domEl('div', 'lab-card-hdr'), 'lab.crypto.tag');
-    h1.append(domEl('span', 'lab-card-title', 'WEGMAN–CARTER MAC61 OVER MERSENNE PRIME F_{2^61−1}'), domEl('span', 'pill c-pure', 'PP-0028 · P=NP-INVARIANT'));
+    h1.append(domEl('span', 'lab-card-title', 'WEGMAN–CARTER MAC61 OVER MERSENNE PRIME F_{2^61−1}'), domEl('span', 'pill c-pure', 'PP-0136 · P=NP-INVARIANT'));
     const intro = tip(
       domEl('div', 'lab-verify-hint', 'Unlike RSA or AES (which assume computational hardness), Wegman–Carter polynomial authentication over p = 2⁶¹ − 1 = 2,305,843,009,213,693,951 gives an exact information-theoretic forgery bound ε ≤ 1/p even against an unbounded adversary.'),
       'lab.crypto.tag'
@@ -1921,13 +1921,13 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   }
   labPanels.set('crypto', cryptoPanel);
 
-  // === LAB 4: Symplectic Shadow Hamiltonian & Spectral Gap Lab (PP-0016 / PP-0032) ===
+  // === LAB 4: Symplectic Shadow Hamiltonian & Spectral Gap Lab (PP-0032) ===
   const specPanel = domEl('div', 'lab-extra-grid');
   specPanel.hidden = true;
   {
     const c1 = domEl('section', 'lab-card');
     const h1 = tip(domEl('div', 'lab-card-hdr'), 'lab.spectral.shadow');
-    h1.append(domEl('span', 'lab-card-title', 'EXACT SHADOW HAMILTONIAN & SPECTRAL GAP CALCULATOR'), domEl('span', 'pill c-live', 'PP-0016 · PP-0032'));
+    h1.append(domEl('span', 'lab-card-title', 'EXACT SHADOW HAMILTONIAN & SPECTRAL GAP CALCULATOR'), domEl('span', 'pill c-live', 'PP-0032'));
     const intro = tip(
       domEl('div', 'lab-verify-hint', 'Explore the exact kernel-proved modified (shadow) Hamiltonian H̃_HO of Störmer–Verlet versus explicit Euler geometric blowup (1 + h²ω²)^k, plus Hastings exponential correlation length ξ = v_LR / Δ.'),
       'lab.spectral.shadow'

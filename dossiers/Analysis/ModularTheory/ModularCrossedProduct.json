@@ -62,7 +62,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Exact for the algebra generated on L2(R; H).",
       "where_idealization_breaks": [
-        "Says nothing about flows that are outer at every time, the case of type III factors."
+        "Says nothing about flows that are outer at every time s <> 0, such as the modular flow of a type III_1 factor. It does cover flows with a period, such as the modular flow of the product state on a Powers factor of type III_lambda, 0 < lambda < 1."
       ],
       "missing_omnibus_upgrade": null
     }

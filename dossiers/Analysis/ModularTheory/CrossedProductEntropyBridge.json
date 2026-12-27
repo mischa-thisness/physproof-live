@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Among all states of a finite quantum system at fixed temperature, exactly one strikes the best balance of entropy and energy: the thermal state.",
-    "formal_envelope": "The headline shows it for one qubit: the even mixture scores strictly less than the thermal state.",
+    "formal_envelope": "Holds for every finite dimension, Hermitian H, real beta and density matrix, with equality only at the thermal state.",
     "proof_engine": "The deficit is a relative entropy, which is never negative."
   },
   "epistemic_audit": {
@@ -45,12 +45,12 @@
     },
     "hypothesis_delta": "Finite systems in place of infinite operator algebras.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "independent_reformalization",
       "mathlib4": "Mathlib supplies the general background, not this bridge.",
       "physlib_physlean": "PhysLean treats thermal ensembles; compare its free-energy results.",
       "coq_rocq": "No Rocq/Coq formalization of this bridge is recorded here.",
       "isabelle_afp": "No Isabelle/AFP formalization of this bridge is recorded here.",
-      "other_lean": "No other Lean formalization of this bridge is recorded here."
+      "other_lean": "DeepMind's formal-papers proves the same principle for beta > 0; a copy is vendored in PhysProof (PaperLib, QuantumEntropy/Gibbs)."
     }
   },
   "empirical": {
@@ -106,8 +106,8 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.Analysis.ModularTheory.CrossedProductEntropyBridge.non_modular_uniform_qubit_strict_generalized_entropy_drop",
-    "informal_claim": "For the qubit Hamiltonian at beta = 1, the even mixture has strictly smaller generalized entropy than the thermal state.",
+    "headline_decl": "PhysProof.Analysis.ModularTheory.CrossedProductEntropyBridge.modular_gibbs_maximizes_generalized_entropy",
+    "informal_claim": "For every Hermitian matrix H and real beta, the Gibbs state is the only maximizer of S(rho) - beta <H>.",
     "key_tactic_idioms": [
       "have",
       "rw",

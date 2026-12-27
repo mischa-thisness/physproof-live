@@ -32,14 +32,14 @@
   },
   "literature": {
     "bib_keys": [
-      "Minsky1961",
+      "LiVitanyi2019",
       "DeepMindFormalPapers2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Minsky1961",
-        "ref": "Ann. Math. 74, 437 (1961)",
-        "role": "Effective unsolvability and formal machine simulation foundations"
+        "bib_key": "LiVitanyi2019",
+        "ref": "Textbook, 4th edition",
+        "role": "Textbook account of Kolmogorov complexity and Chaitin's 1974 theorem"
       },
       "direct_formalized_source": {
         "bib_key": "DeepMindFormalPapers2026",
@@ -124,5 +124,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Derive Goedel Second Incompleteness for Guard PRA as a corollary of internalized."
+  "open_next_step": "Prove the same bound for Peano arithmetic. Goedel's second theorem for T is already proved in Sorites.lean."
 }

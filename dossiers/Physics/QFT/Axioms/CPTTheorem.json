@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "The headline depends on wightman_forward_tube_analyticity_axiom and wightman_reconstruction_antiunitary_axiom. The earlier form of the second axiom was false; FreeScalarCPTDomainRefuted refutes it."
+    "audit_notes": "The headline depends on two axioms. wightman_reconstruction_antiunitary_axiom states the whole conclusion. wightman_forward_tube_analyticity_axiom has no content as written: a constant function satisfies it, and it says nothing about Wightman functions. The earlier form of the first of these was false; FreeScalarCPTDomainRefuted refutes it."
   },
   "literature": {
     "bib_keys": [

@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Fully proved for 2 x 2 matrices. The word universality in the name goes further than the theorem."
+    "audit_notes": "Proved for 2 x 2 matrices, starting from a - c and 2b as independent Gaussians of equal spread. That the full matrix distribution gives these is not proved here. The word universality in the name goes further than the theorem."
   },
   "literature": {
     "bib_keys": [

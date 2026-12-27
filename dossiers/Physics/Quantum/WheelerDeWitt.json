@@ -37,19 +37,19 @@
       },
       "direct_formalized_source": {
         "bib_key": "Moreva2014",
-        "ref": "Sec. I, timeless constraint H|Psi> = 0 vs relational ti",
-        "role": "Motivates contrasting timeless constraint equations against Stone unitary evolution"
+        "ref": "arXiv:1310.4691, constraint H|Psi> = 0 and Appendix",
+        "role": "Photon experiment illustrating the mechanism. Its two-time measurement model is formalized here."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Truncates infinite-dimensional 3-metric superspace to a 1D scale-factor polynomial and quarantines unproved.",
+    "hypothesis_delta": "Clock and system are finite-dimensional and do not interact.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Uses elementary real ring arithmetic.",
+      "mathlib4": "Mathlib supplies the matrix exponential, not the Page-Wootters mechanism.",
       "physlib_physlean": "No Wheeler-DeWitt module in PhysLean.",
       "coq_rocq": "No Wheeler-DeWitt formalization in Coq.",
-      "isabelle_afp": "No quantum cosmology formalization in.",
-      "other_lean": "Relational-time placeholder is superseded by."
+      "isabelle_afp": "No Isabelle/AFP formalization of the Page-Wootters mechanism is recorded here.",
+      "other_lean": "No other Lean formalization of the Page-Wootters mechanism is recorded here."
     }
   },
   "empirical": {
@@ -60,9 +60,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Homogeneous isotropic 1D FLRW minisuperspace classical potential polynomial in scale.",
+      "validity_envelope": "A finite clock and a finite system without interaction, in a joint state of total energy zero.",
       "where_idealization_breaks": [
-        "Freezing inhomogeneous graviton modes in minisuperspace violates full diffeomorphism."
+        "A real clock interacts, however weakly, with the system it times."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -76,9 +76,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Reparameterization invariance turns FLRW minisuperspace gravity into a static zero-energy MinisuperspaceWDW constraint with deSitterPotential.",
+    "physical_picture": "A clock and a system share one state of total energy zero, so from outside nothing changes. Ask what the system looks like when the clock reads t, and the answer follows Schrodinger's equation.",
     "paper_vs_kernel_trap": "The Page-Wootters theorem is about a finite clock without interaction, not about gravity. The name about the no-boundary state still rests on an axiom without content.",
-    "key_equation_ascii": "U_flat(a) = -(Lambda / 3) * a^4  (for spatialCurvature = 0)",
+    "key_equation_ascii": "(HC x 1 + 1 x HS) Psi = 0  =>  d/dt psi_S(t) = -i HS psi_S(t)",
     "glossary_anchors": [
       "custom-axiom",
       "blind-lean-audit",
@@ -106,8 +106,8 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.WheelerDeWitt.flat_potential_eq",
-    "informal_claim": "When spatial curvature equals zero, the 1D FLRW minisuperspace Wheeler-DeWitt potential.",
+    "headline_decl": "PhysProof.WheelerDeWitt.page_wootters_mechanism",
+    "informal_claim": "If a finite clock and a finite system do not interact and the total Hamiltonian annihilates their joint state, the system state seen from the clock follows Schrodinger's equation.",
     "key_tactic_idioms": [
       "simp",
       "have",

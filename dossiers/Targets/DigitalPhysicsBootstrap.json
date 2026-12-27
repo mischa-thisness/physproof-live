@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Sets a Brainfuck simulation, Landauer's bound and Bell's theorem side by side.",
+    "plain_thesis": "Sets a Brainfuck program that prints one given bit, Landauer's bound and Bell's theorem side by side.",
     "formal_envelope": "A toy model whose parts are proved separately.",
     "proof_engine": "Writes down Brainfuck programs and runs them."
   },
@@ -72,8 +72,8 @@
     "tier": "B3",
     "status": "verified",
     "target_layer": "silicon",
-    "target_symbol": "PhysProofSoC.LandauerTile",
-    "rationale": "Verified proof-to-silicon chain into PhysProofSoC.LandauerTile recorded in SiliconScopeLedger / soc.json.",
+    "target_symbol": "PhysProofSoC.RefinementProof.rtl_inst_refines_stepStage3",
+    "rationale": "SiliconScopeLedger lists this module beside the verified RV64 core theorem. The link is by topic: no Lean statement connects the two.",
     "lean_sketch": null
   },
   "pedagogy": {

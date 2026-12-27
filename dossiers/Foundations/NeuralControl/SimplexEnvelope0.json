@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "A proven simple controller can watch a clever unproven one and take over in time. This works out how much margin that needs, including between two clock ticks.",
     "formal_envelope": "Whole-number arithmetic with safe rounding, and examples for a drone and a swinging arm.",
-    "proof_engine": "Bounds the motion between ticks and adds the bound to the safety test."
+    "proof_engine": "Takes bounds on the motion between ticks as given, turns them into a rounded-up margin, and adds it to the safety test."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
@@ -73,7 +73,7 @@
     "status": "verified",
     "target_layer": "silicon",
     "target_symbol": "PhysProofSoC.Q411MacTile",
-    "rationale": "Couples PP-0260 Simplex envelopes to PhysProofSoC.Q411MacTile (SOC-015) and ROM #9.",
+    "rationale": "Listed in SiliconScopeLedger next to the Q4.11 MAC tile theorem (SOC-015). Both are proved, but no theorem connects them.",
     "lean_sketch": null
   },
   "pedagogy": {
@@ -92,7 +92,7 @@
     {
       "hypothesis_label": "Inter-sample margin in admission guard",
       "formal_binder": "(simplexAdmitNn intersampleBorderDeltaV (epsOdeMargin quadrotor6dParams) rho = false)",
-      "what_breaks_if_dropped": "Without the margin a proposal is accepted whose end points look safe while the path between them leaves the safe set.",
+      "what_breaks_if_dropped": "Without the margin the test accepts a proposal (change -36000) whose worst case, with the error of 8192 added, falls by only 27808 per tick instead of the required 32768.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Foundations.NeuralControl.SimplexEnvelope0.quadrotor6d_and_acrobot4d_simplex_controls",
       "witness_module": "PhysProof.Foundations.NeuralControl.SimplexEnvelope0"

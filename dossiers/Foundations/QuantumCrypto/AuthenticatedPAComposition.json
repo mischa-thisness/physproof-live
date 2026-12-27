@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Two people can turn a partly leaked secret into a nearly perfect short key, even if someone tampers with their messages. The two small risks simply add up.",
-    "formal_envelope": "Treats classical data: the eavesdropper has no quantum memory in this version.",
+    "plain_thesis": "Two people can turn a partly leaked secret into a nearly perfect short key. The small risk of a forged authentication tag is added as a second term.",
+    "formal_envelope": "Classical data only. The eavesdropper is not a separate system: whatever leaked must already be built into the distribution of the secret.",
     "proof_engine": "Splits the case of an honest message from the case of a forged one and uses the triangle inequality."
   },
   "epistemic_audit": {
@@ -76,7 +76,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Two people hold a long, partly leaked secret and want a short, perfect one. Hashing it with a random recipe washes out what the eavesdropper knows, a step called privacy amplification. A one-time tag stops anyone tampering with the recipe. The theorem adds up the two small risks.",
+    "physical_picture": "Two people hold a long, partly leaked secret and want a short, perfect one. Hashing it with a random recipe washes out what the eavesdropper knows, a step called privacy amplification. A one-time tag is meant to stop tampering. The theorem computes a forger's chance, 1 / (2^61 - 1), assumes that without a forgery nothing changes, and adds up the two risks. It does not model the messages themselves.",
     "paper_vs_kernel_trap": "Full quantum key distribution must also handle an eavesdropper with a quantum memory. That case is on the page for `RenyiPrivacyAmplification`. Here everything is an ordinary probability distribution written as a diagonal quantum state.",
     "key_equation_ascii": "distance from a perfect key <= (1/2) sqrt(|Y| * P(collision)) + 1 / (2^61 - 1)",
     "glossary_anchors": [
@@ -89,11 +89,11 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Fresh one-time authentication key",
-      "formal_binder": "one-time MAC key (violated in auth_key_reuse_breaks_com)",
-      "what_breaks_if_dropped": "If the tag key is used twice, a forger can learn it and pass off a chosen message as genuine.",
+      "formal_binder": "wcMac61ForgeryProb m₁ m₂ t₁ t₂ (one earlier tag seen)",
+      "what_breaks_if_dropped": "If the same key has tagged two different messages, the tag of any other message is determined. A forger always succeeds, and the key can be at distance at least 1/2 from perfect.",
       "witness_kind": "kernel_theorem",
-      "kernel_witness_decl": "PhysProof.Foundations.QuantumCrypto.auth_key_reuse_breaks_composable_secrecy",
-      "witness_module": "PhysProof.Foundations.QuantumCrypto.AuthenticatedPAComposition"
+      "kernel_witness_decl": "PhysProof.Foundations.QuantumCrypto.auth_cq_key_reuse_breaks_composable_secrecy",
+      "witness_module": "PhysProof.Foundations.QuantumCrypto.RenyiPrivacyAmplification"
     }
   ],
   "unification_pci": {
@@ -114,7 +114,7 @@
       "convex authMixture total",
       "ring and algebraic bound"
     ],
-    "anti_goodhart_lesson": "A security bound means little unless a broken protocol violates it. The key-reuse example does.",
+    "anti_goodhart_lesson": "A security bound means little unless a broken protocol violates it. The always-forged example does.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

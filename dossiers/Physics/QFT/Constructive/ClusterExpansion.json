@@ -104,15 +104,15 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "cluster_expansion_convergence",
-    "informal_claim": "Bounds the finite sum of |activity p| termwise by multiplying each nonnegative term by exp(size p).",
+    "headline_decl": "PhysProof.ClusterExpansion.dobrushin_sokal_convergence",
+    "informal_claim": "Under the Dobrushin-Sokal condition the Ursell series at each site converges absolutely, with explicit bounds uniform in the volume.",
     "key_tactic_idioms": [
       "have",
       "apply",
       "exact",
       "simp"
     ],
-    "anti_goodhart_lesson": "Check activity_sum_finite: defining local pressure as sum |activity| makes exp(size).",
+    "anti_goodhart_lesson": "Check cluster_expansion_convergence: with pressure defined as sum |activity|, it is only a termwise bound by factors exp(sizeFunction p) >= 1.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

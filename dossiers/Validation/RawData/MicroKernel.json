@@ -132,7 +132,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Validation.RawData.MicroKernel.hensen2015_e4_certificate",
-    "informal_claim": "The downward-rounded wealth never exceeds the true wealth of the bet.",
+    "informal_claim": "On the 245 published rounds, a bet that no local model can win on average multiplies its stake by at least 5.23, so p <= 0.191.",
     "key_tactic_idioms": [
       "rw",
       "have"

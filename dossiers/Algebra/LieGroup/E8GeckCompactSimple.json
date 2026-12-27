@@ -24,7 +24,7 @@
       "PhysProof.E8GeckCompactSimple.abelian_excluded",
       "PhysProof.E8GeckCompactSimple.identity_neighborhood_control"
     ],
-    "audit_notes": "Fully proved. The headline `identity_neighborhood_control` is a control: the group is not discrete."
+    "audit_notes": "Fully proved. The listed `identity_neighborhood_control` is only a sanity check; the main result is the instance `compactSimple`."
   },
   "literature": {
     "bib_keys": [
@@ -119,7 +119,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.E8GeckCompactSimple.identity_neighborhood_control",
-    "informal_claim": "The compact E8 built here is not discrete, and together with the module's other theorems it is a compact simple Lie group.",
+    "informal_claim": "The compact E8 built here is not discrete. The module's other theorems show that it is compact, connected, not commutative, and has no proper nontrivial closed connected normal subgroup.",
     "key_tactic_idioms": [
       "exact",
       "obtain",

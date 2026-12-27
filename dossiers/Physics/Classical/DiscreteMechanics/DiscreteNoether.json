@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "A symmetry of the discrete Lagrangian keeps the discrete momentum constant along solutions.",
-    "formal_envelope": "Any real inner product space Q, and trapezoidal Lagrangians with a step h other than 0.",
+    "formal_envelope": "Any real inner product space Q. The translation and rotation examples use trapezoidal Lagrangians with a step h other than 0 and a potential that is differentiable everywhere, also at the origin.",
     "proof_engine": "Differentiates the invariance at s = 0; the inner terms cancel step by step."
   },
   "epistemic_audit": {

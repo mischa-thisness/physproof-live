@@ -53,7 +53,7 @@
     "hypothesis_delta": "Replaces topological open covers with reflexive-transitive down-sets (ReflTransGen imp) and uses Inhabited.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib has general sheaves and sheaf cohomology.",
+      "mathlib4": "Mathlib has general sheaves and sheaf cohomology, and glues functions that agree on overlaps (Set.iUnionLift).",
       "physlib_physlean": "No PhysLean formalization of these finite obstructions is recorded here.",
       "coq_rocq": "No Rocq/Coq formalization of these finite obstructions is recorded here.",
       "isabelle_afp": "No Isabelle/AFP formalization of these finite obstructions is recorded here.",
@@ -96,7 +96,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Pairwise overlap agreement of local down-set assignment",
-      "formal_binder": "(h : GluesTo imp M fam c)",
+      "formal_binder": "(hcomp : IsCompatible imp M fam)",
       "what_breaks_if_dropped": "If two pieces disagree on a shared vertex, no single function fits both pieces.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.CategoryTheory.CechSet.PairWitness.phantomFamily_not_gluable",

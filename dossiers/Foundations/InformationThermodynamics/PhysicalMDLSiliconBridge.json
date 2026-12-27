@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Follows an idea down to a joule: a description has a length in bits, the bits sit in registers, registers get overwritten, and each 1 that becomes a 0 costs heat, provided that it could equally well have been a 0.",
-    "formal_envelope": "Proved for a model of a layered network on 64-bit registers.",
+    "plain_thesis": "Puts two facts side by side. Wiping ones from a grid of 64-bit registers costs heat, if each could equally well have been a zero. And description length plus a model of that cost has a best compromise. What the registers hold is left free: it is not derived from the description.",
+    "formal_envelope": "Proved for any contents of a grid of 64-bit registers. No network is run on it.",
     "proof_engine": "Joins the results of four other pages in one inequality."
   },
   "epistemic_audit": {
@@ -67,7 +67,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Networks written out on a grid of 64-bit registers.",
+      "validity_envelope": "Any contents of a grid of 64-bit registers, updated once.",
       "where_idealization_breaks": [
         "Real chips waste far more heat than this minimum."
       ],
@@ -83,7 +83,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "From an idea to a joule. A description has a length in bits, the bits sit in registers, registers get overwritten, and `traceTotalBitErasures` counts every 1 that becomes a 0. Each of them costs heat, if it could equally well have been a 0 before. One inequality joins all the links.",
+    "physical_picture": "Registers get overwritten, and `traceTotalBitErasures` counts every 1 that becomes a 0. Each of them costs heat, if it could equally well have been a 0 before. Beside this stands the length of a description in bits. The theorem adds the two costs and shows that their sum has a smallest value. It does not link the bits of the description to the bits in the registers.",
     "paper_vs_kernel_trap": "Asking for perfect erasure would make the theorem empty: no finite surroundings can do it. So the statement asks for an error between 0 and 1/2.",
     "key_equation_ascii": "ones wiped <= 64 x (loops + 2) x (vocabulary + prompt + 3)",
     "glossary_anchors": [
@@ -115,7 +115,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.InformationThermodynamics.PhysicalMDLSiliconBridge.physical_mdl_silicon_vertical_bridge",
-    "informal_claim": "In the model, the best trade-off between short descriptions and little heat exists, and its heat covers at least the bits wiped from the registers.",
+    "informal_claim": "If some program halts on all the inputs, a best trade-off exists between description length and a lower limit on the heat in this model. The heat of the bits wiped from the registers is at least the erasure part of that limit.",
     "key_tactic_idioms": [
       "induction",
       "rw",

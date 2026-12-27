@@ -113,7 +113,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Physics.CondensedMatter.RadialTransition.radial_pair_potential_phase_transition",
-    "informal_claim": "There is a smooth force between particles in space, depending only on distance, for which the free energy has a corner at one definite temperature: a first-order phase transition.",
+    "informal_claim": "There is a continuous, bounded pair potential between particles in three-dimensional space, depending only on distance, for which the free energy at a fixed density has a corner at one definite temperature: a first-order phase transition.",
     "key_tactic_idioms": [],
     "anti_goodhart_lesson": "Constructing a discontinuous hard-core step potential or a thermodynamically unstable collapse potential makes free-energy.",
     "difficulty_tier": "grad_research"

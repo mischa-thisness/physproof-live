@@ -27,7 +27,7 @@
       "PhysProof.BothSlotsControl.not_integrable_fsq",
       "PhysProof.BothSlotsControl.yC_not_mem"
     ],
-    "audit_notes": "Fully proved. The word none in the scope field means that no restriction is recorded."
+    "audit_notes": "Fully proved for every nonzero Hilbert space. The trivial zero-dimensional case is left out ([Nontrivial H] is assumed)."
   },
   "literature": {
     "bib_keys": [
@@ -50,12 +50,12 @@
     },
     "hypothesis_delta": "Proves exact domain-and-action equality `T = unbOperatorB E idℂ idℂ_measurable` for every self-adjoint `T`.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "independent_reformalization",
       "mathlib4": "Mathlib supplies the general background, not the spectral theorem for unbounded operators.",
       "physlib_physlean": "PhysLean uses unbounded operators for quantum mechanics; no full spectral theorem is recorded here.",
       "coq_rocq": "No Rocq/Coq formalization of the spectral theorem for unbounded operators is recorded here.",
       "isabelle_afp": "No Isabelle/AFP formalization of the spectral theorem for unbounded operators is recorded here.",
-      "other_lean": "No other Lean formalization of the spectral theorem for unbounded operators is recorded here."
+      "other_lean": "TauCeti and Google DeepMind's formal-papers also prove it in Lean 4; the DeepMind version is vendored in PhysProof/ThirdParty/DeepMind. This proof goes through the bounded transform."
     }
   },
   "empirical": {

@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Packages Spin(10) anomaly cancellation, the Georgi-Glashow embedding, a finite-dimensional form of Casini's entropy bound, and a bootstrap theorem (PP-0014) whose Yang-Mills mass gap is assumed, not proved.",
-    "formal_envelope": "Establishes suEquiv, suHomeomorph, and concrete SU(5), Pati-Salam, and Spin(10) embeddings.",
+    "formal_envelope": "Builds suEquiv and suHomeomorph. Uses imported maps: SU(5) embeds in Spin(10), while the Pati-Salam group maps to Spin(10) with a two-element kernel.",
     "proof_engine": "Combines pure-kernel anomaly, embedding, and finite-dimensional relative-entropy proofs; the mass gap rests on the Yang-Mills and reconstruction axioms."
   },
   "epistemic_audit": {

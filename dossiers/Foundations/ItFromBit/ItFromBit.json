@@ -71,8 +71,8 @@
     "tier": "B3",
     "status": "verified",
     "target_layer": "silicon",
-    "target_symbol": "PhysProofSoC.LandauerTile",
-    "rationale": "Verified proof-to-silicon chain into PhysProofSoC.LandauerTile recorded in SiliconScopeLedger / soc.json.",
+    "target_symbol": "PhysProofSystem.BootVerification.rtl_stage3_superopt_boots_ok",
+    "rationale": "Listed in SiliconScopeLedger next to a separate theorem about one boot program on the chip model. Both are proved, but no theorem connects them.",
     "lean_sketch": null
   },
   "pedagogy": {

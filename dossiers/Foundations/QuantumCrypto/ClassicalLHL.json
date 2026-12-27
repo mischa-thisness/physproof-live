@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves the pure-kernel classical Leftover Hash Lemma bounding the total-variation distance between a seeded two-universal hash joint distribution and the exact uniform distribution on K.",
+    "plain_thesis": "Leftover hash lemma: hash a secret with a randomly chosen two-universal function. The choice and the output together differ from perfectly random by at most half the square root of |Y| times the collision probability of the secret.",
     "formal_envelope": "Holds for nonempty finite K and Y, decidable finite X, any FinDist X, and any IsTwoUniversal hash family h.",
     "proof_engine": "Expands the L2 squared deviation of hashJoint from uniformDist using pairwise two-universal collision cancellation, then bridges L1 total variation to L2."
   },
@@ -43,7 +43,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "States the bound directly via algebraic collisionProb pX instead of logarithmic Rényi-2 min-entropy bit lengths.",
+    "hypothesis_delta": "States the bound directly via algebraic collisionProb pX instead of its negative logarithm, the collision (Rényi-2) entropy.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Built purely over Mathlib4 Finset/Fintype algebra without external measure-theory overhead.",

@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Builds the state space of one free particle of mass m > 0 and proves that it is separable: a countable list of states comes close to every state.",
     "formal_envelope": "Includes the invariant measure on the mass shell and the energy threshold n m for n particles.",
-    "proof_engine": "Compares the measure with ordinary volume through the bound 1 / (2m)."
+    "proof_engine": "The weighted measure is sigma-finite, so Mathlib's separability theorem for L^2 applies. The bound 1 / (2m) serves other lemmas in the file."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -89,7 +89,7 @@
     {
       "hypothesis_label": "Strictly positive rest mass bounding the Lorentz-invari",
       "formal_binder": "(hm : 0 < m)",
-      "what_breaks_if_dropped": "At m = 0 the bound 1 / (2m) is infinite and the energy is not smooth at p = 0.",
+      "what_breaks_if_dropped": "Separability does not need m > 0. But at m = 0 the bound 1 / (2m) is infinite and the energy is not smooth at p = 0, which other lemmas need.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

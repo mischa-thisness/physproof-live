@@ -28,6 +28,7 @@
   "literature": {
     "bib_keys": [
       "PhysLean2024",
+      "Aliberti2025WP25",
       "Krippendorf2026SU5Lean",
       "PhysProof2026"
     ],
@@ -38,11 +39,17 @@
         "role": "Checks the charges of U(1) theories in Lean."
       },
       "direct_formalized_source": {
-        "bib_key": "Krippendorf2026SU5Lean",
-        "ref": "Section 2",
-        "role": "Background: machine-checked proposals for new physics."
+        "bib_key": "Aliberti2025WP25",
+        "ref": "Theory white paper 2025",
+        "role": "The Standard Model prediction behind the stored g-2 window."
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "Krippendorf2026SU5Lean",
+          "ref": "Section 2",
+          "role": "Background: machine-checked proposals for new physics."
+        }
+      ]
     },
     "hypothesis_delta": "The coupling is matched at tree level. The only loop effect included is the shift of the muon's magnetism.",
     "ecosystem_parity": {

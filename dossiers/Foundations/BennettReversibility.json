@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "A list of 2T + 1 permutations keeps the input, adds the result of a T-step computation to the output register and clears the scratch registers.",
-    "formal_envelope": "Register model: a finite history of states and an output in a commutative group; each step is one permutation.",
+    "formal_envelope": "Register model: a finite history of states and an output, each in an additive group that need not be commutative; each step of the schedule is one permutation.",
     "proof_engine": "Induction over the list of steps; the second half is the first half reversed."
   },
   "epistemic_audit": {
@@ -111,7 +111,7 @@
       "simp",
       "rw"
     ],
-    "anti_goodhart_lesson": "The step list must not be empty and every step must be a permutation.",
+    "anti_goodhart_lesson": "The machine's own step may be any map. Only the steps of the schedule must be permutations, and the type Equiv.Perm forces that property.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Replays, in whole numbers, key steps of a certificate for a controller that steers two noisy qubits back to an entangled state.",
+    "plain_thesis": "Replays, in whole numbers, key steps of a certificate for a controller in a toy model of two noisy qubits.",
     "formal_envelope": "Four error coordinates and 1,670 boxes that cover the region. Three representative boxes are checked in the headline.",
     "proof_engine": "Lean's kernel evaluates the arithmetic."
   },
@@ -84,20 +84,20 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Entanglement leaks away through noise, described by a Lindblad equation. This checks a controller that steers two qubits back toward a perfectly entangled pair, with the error function shrinking by a sixteenth at each step until it is small, and then staying small.",
-    "paper_vs_kernel_trap": "The state is described by four error coordinates in a simplified model, not by the full 4 x 4 density matrix. `lindbladSpec` stores the model; its link to the quantum equation is not proved here.",
+    "physical_picture": "Entanglement leaks away through noise, described by a Lindblad equation. This page looks at a toy model of that: a controller that steers four error numbers of two qubits back to zero. On the box checked in the headline, the error function shrinks by at least a sixteenth in one step.",
+    "paper_vs_kernel_trap": "The state is described by four error coordinates in a simplified model, not by the full 4 x 4 density matrix. `lindbladSpec` stores the model. With the control off, its term named leak makes small errors grow, which no Lindblad equation with a resting target state does. That all 1,504 boxes pass is not part of the headline.",
     "key_equation_ascii": "V(next) <= (15/16) V(now)   on the checked boxes",
     "glossary_anchors": [
       "lyapunov-crown",
       "assert-pure-kernel"
     ],
-    "try_it": "The region reaches up to V = 0.029. With a factor 15/16 per step, V falls to 0.016 after ln(0.029/0.016) / ln(16/15) = 9.2, so at most 10 steps. From there the certificate only says that V stays at or below 0.016."
+    "try_it": "The region reaches up to V = 0.029. With a factor 15/16 per step, V falls to 0.016 after ln(0.029/0.016) / ln(16/15) = 9.2, so at most 10 steps, if every box passes. The headline checks one of the 1,504 boxes where V should fall. From there the certificate only says that V stays at or below 0.016."
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Untampered Q4.11 quantum feedback policy",
       "formal_binder": "lindbladSpec (vs lindbladTampered1LSBBiasSpec / lindbla)",
-      "what_breaks_if_dropped": "Without feedback the noise wins, and the tightest box no longer passes.",
+      "what_breaks_if_dropped": "With the control switched off, the tightest box no longer passes the check.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.NeuralControl.KernelReplay.Lindblad2QCert.lindblad_passive_u0_rejected",
       "witness_module": "PhysProof.Targets.NeuralControl.KernelReplay.Lindblad2QCert"

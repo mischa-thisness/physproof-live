@@ -64,9 +64,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Local relativistic quantum field theories in spacetime dimension.",
+      "validity_envelope": "Charges localized in bounded regions whose causal complement is connected.",
       "where_idealization_breaks": [
-        "Fails in 1+1D and 2+1D spacetimes where."
+        "The assumptions fail in 1+1D, where that complement is disconnected, and for charges localized only in infinite cones in 2+1D."
       ],
       "missing_omnibus_upgrade": null
     }

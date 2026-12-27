@@ -88,7 +88,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Certified lower and upper bounds that come arbitrarily close to the threshold",
-      "formal_binder": "(effective finite-size convergence modulus inside MainS)",
+      "formal_binder": "(none: the theorem has no hypotheses; this is a step inside the proof)",
       "what_breaks_if_dropped": "Without a computable rate, the limit of a computable sequence need not be computable (Specker, 1949). The proof here uses no rate: the program searches for certified lower and upper bounds until they are close enough.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,

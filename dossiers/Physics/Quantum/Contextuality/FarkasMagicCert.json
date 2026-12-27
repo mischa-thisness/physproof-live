@@ -44,7 +44,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "The exact states are treated on the companion page on stabilizer states.",
+    "hypothesis_delta": "Weights are fractions or numbers a + b sqrt(d). Arbitrary real weights and density matrices are on the companion page on stabilizer states.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib has Farkas-type theorems; this file does not use it.",
@@ -64,7 +64,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Integer-scaled rational vectors and finite vertex tables in pure CIC_0.",
       "where_idealization_breaks": [
-        "Irrational coordinates require rational interior Bloch witnesses."
+        "Weights must be fractions or numbers a + b sqrt(d), not arbitrary reals."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -79,7 +79,7 @@
   },
   "pedagogy": {
     "physical_picture": "To prove that a point lies outside a crystal you need only one flat sheet of glass between them. The sheet is a short list of whole numbers, a Farkas certificate, and anyone can check it by multiplying. No axioms and no trust are needed.",
-    "paper_vs_kernel_trap": "The exact T state has irrational coordinates. The file uses the rounded point 577/1000 in each direction, which lies slightly closer to the centre. If that point is outside, so is the exact one.",
+    "paper_vs_kernel_trap": "The exact T state has irrational coordinates. The file treats it with numbers a + b sqrt(3). It also keeps an older test at the rounded point 577/1000 in each direction, which lies slightly closer to the centre. If that point is outside, so is the exact one.",
     "key_equation_ascii": "(forall i, y . V_i <= B) /\\ B * Dx < y . x -> not InScaledConvexHull V x Dx",
     "glossary_anchors": [
       "cic0",

@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Wiping a 64-bit register must release heat if its content is uncertain. In the model here, each 1 could equally have been a 0 and each 0 is certain, so the least possible amount depends only on the number of ones.",
+    "plain_thesis": "Wiping a 64-bit register must release heat if its content is uncertain. Here each 1 could equally have been a 0 and each 0 is certain, so the bound depends only on the number of ones and the randomness that remains.",
     "formal_envelope": "Holds for any classical reversible process that couples the register to finite surroundings, if these start at one temperature and uncorrelated with the register.",
     "proof_engine": "Counts the bits that go from 1 to 0 and applies the bound of Reeb and Wolf."
   },

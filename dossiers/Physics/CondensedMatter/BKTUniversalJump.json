@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "A thin film of helium becomes a superfluid in one sudden step. The size of the step, divided by the temperature where it happens, is the same for every film: 2/pi in natural units.",
-    "formal_envelope": "Proved for the flow equations of Kosterlitz and Thouless, with the size of the step also given in laboratory units.",
+    "formal_envelope": "Proved for the flow equations of Kosterlitz and Thouless: the stiffness tends to 2/pi on the critical line and stays above it on the superfluid side. The value 2/pi is also given in laboratory units. The drop to zero above the transition is not proved.",
     "proof_engine": "Finds a conserved quantity of the flow and solves the boundary case exactly."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Fully proved for the flow equations. How vortices lead to these equations is taken from physics."
+    "audit_notes": "The stated facts about the flow equations are fully proved. The drop to zero above the transition is not proved, and the growth law exp(b/sqrt t) is not derived from the flow. How vortices lead to these equations is taken from physics."
   },
   "literature": {
     "bib_keys": [

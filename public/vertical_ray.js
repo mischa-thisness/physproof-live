@@ -22,10 +22,10 @@ export const VERTICAL_PROOF_RAYS = Object.freeze([
     id: 'neural_control_pcbm',
     label: 'NEURAL CONTROL (CROWN → 4D/6D → .pcbm → PMP)',
     badge: 'PURE CIC₀ · Q4.11 · BIT-EXACT',
-    summary: 'Exact Q4.11 Polytope CROWN Lyapunov synthesis (4D CartPole + 6D Quadrotor / 2-Qubit Lindblad) verified in Pure-CIC₀, admitted by Stage-0 LRAT, and locked by CMOS PMP hardware.',
+    summary: 'Exact Q4.11 Polytope CROWN Lyapunov checks (4D CartPole + 6D Quadrotor / 2-Qubit Lindblad) replayed on sample boxes in Pure-CIC₀, admitted by Stage-0 LRAT, and locked by CMOS PMP hardware.',
     layers: Object.freeze([
       { id: 'alpha_crown', layer: 'L1 · α-CROWN SPEC', label: 'Alpha-CROWN Beats Chord', kind: 'nanoda', proofKey: 'alpha_crown_beats_chord', decl: 'PhysProof.NeuralControl.KernelReplay.alpha_zero_slope_beats_symmetric_chord_lower', url: '/proof-alpha_crown_beats_chord.ndjson.gz', detail: 'Exact integer affine relaxation beats symmetric chord lower bound (0 axioms)' },
-      { id: 'cartpole4d', layer: 'L2 · 4D CARTPOLE', label: 'CartPole4D Cert (#104)', kind: 'nanoda', proofKey: 'cartpole4d_crown_e4', decl: 'PhysProof.NeuralControl.KernelReplay.CartPole4DCert.cartpole4d_crown_e4_certificate', url: '/proof-cartpole4d_crown_e4.ndjson.gz', detail: '2,199/2,199 Q4.11 Aff4 leaves, 1-LSB & u=0 rejected, lowered to 242-insn .pcbm' },
+      { id: 'cartpole4d', layer: 'L2 · 4D CARTPOLE', label: 'CartPole4D Cert (#104)', kind: 'nanoda', proofKey: 'cartpole4d_crown_e4', decl: 'PhysProof.NeuralControl.KernelReplay.CartPole4DCert.cartpole4d_crown_e4_certificate', url: '/proof-cartpole4d_crown_e4.ndjson.gz', detail: '3 of 2,199 Q4.11 Aff4 boxes replayed (tightest, one outside, one inside), leaf counts, 1-LSB & u=0 rejected, lowered to 242-insn .pcbm' },
       { id: 'lrat_gate', layer: 'L3 · .pcbm ADMISSION', label: 'stage0_lrat.wasm Gate', kind: 'lrat_wasm', detail: 'Linear-time O(|P|) VMP1 admission gate enforcing bounded WCET & locked arena' },
       { id: 'pmp_lock', layer: 'L4 · CMOS PMP LOCK', label: 'Cmos0 PMP Lock-Byte', kind: 'nanoda', proofKey: 'cmos0_pmp_lock_byte', decl: 'PhysProofSoC.Cmos0.cmos0_pmp_lock_byte_immutable', url: '/proof-cmos0_pmp_lock_byte.ndjson.gz', detail: 'Irreversible hardware PMP lock-byte enforcing W^X actuator memory envelope' },
     ]),
