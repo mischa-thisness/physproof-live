@@ -260,7 +260,7 @@ export function createTelemetryUi(ctx) {
       telCohortAllBtn.textContent = allCount > 0 ? `ALL (${fmtNum(allCount)})` : 'ALL';
     }
     if (telBotBadgeEl) {
-      telBotBadgeEl.textContent = `loaded ${fmtNum(sessionsMap.size)} / ${fig(allCount)}`;
+      telBotBadgeEl.textContent = `loaded ${fig(sessionsMap.size || (allCount === 0 ? 0 : undefined))} / ${fig(allCount)}`;
       telBotBadgeEl.title = `${fig(humanCount)} human · ${fig(agentCount)} AI agent · ${fig(genericBotCount)} automated/headless bot sessions`;
     }
   }
@@ -1132,7 +1132,7 @@ export function createTelemetryUi(ctx) {
       const slotW = (W - X0) / B;
       const bw = Math.max(12, slotW - 5);
       const defaultHtml = () => {
-        ro.replaceChildren(document.createTextNode(q.p50 ? 'solid p50 · dashed p95' : '0 measured values'));
+        ro.replaceChildren(document.createTextNode(q.p50 ? 'solid p50 · dashed p95' : 'no measured values'));
       };
       defaultHtml();
       for (let i = 0; i < B; i++) {
@@ -1468,7 +1468,7 @@ export function createTelemetryUi(ctx) {
       if (force || sessRenderStart !== 0 || sessRenderEnd !== 0) {
         const td = document.createElement('td');
         td.colSpan = 9;
-        td.textContent = sessionsMap.size ? `0 of ${fmtNum(sessionsMap.size)} loaded sessions` : lastTelSnapshot ? 'ch=telemetry: 0 sessions' : 'ch=telemetry: no snapshot';
+        td.textContent = sessionsMap.size ? `0 of ${fmtNum(sessionsMap.size)} loaded sessions` : lastTelSnapshot ? 'ch=telemetry: no sessions loaded' : 'ch=telemetry: no snapshot';
         const tr = document.createElement('tr');
         tr.appendChild(td);
         sessionsBody.replaceChildren(tr);
@@ -1559,7 +1559,7 @@ export function createTelemetryUi(ctx) {
       }));
     }
     if (!byPop.size) {
-      const td = cell('td', 'ttfb_ms, cold_boot_ms: 0 of the loaded sessions');
+      const td = cell('td', 'ttfb_ms, cold_boot_ms: in none of the loaded sessions');
       td.colSpan = 6;
       body.insertRow().appendChild(td);
     }

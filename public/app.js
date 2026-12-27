@@ -1329,7 +1329,7 @@ function ensureLiveUiLoaded() {
     ensureKernelDrawer, openSiliconView, scheduleIndexLiveRefresh, syncIndexLivePresetChrome, updateColumnHeaders, runSearch, renderPool,
     getSharedSparkWasm: () => sharedSparkWasm, setSharedSparkWasm: (st) => { if (!sharedSparkWasm) sharedSparkWasm = st; },
     getCurrentMode: () => currentMode, getMeta: () => meta, getRows: () => rows, getColPreset: () => colPreset,
-    getLiveOnlyFilter: () => liveOnlyFilter, getSortMode: () => sortMode, wantsLiveColumns,
+    getLiveOnlyFilter: () => liveOnlyFilter || liveQueryOnly, getSortMode: () => sortMode,
     getLatestBuild: () => latestBuild, setLatestBuild: (b) => { latestBuild = b; },
     getLatestLeanOsBuild: () => latestLeanOsBuild, setLatestLeanOsBuild: (b) => { latestLeanOsBuild = b; },
     getGraphController: () => graphController, getRiscvController: () => riscvController, getSocController: () => socController,
