@@ -1492,7 +1492,10 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       if (id) tr.id = id;
       const body = cell('td', 'soc-mutant-why', fault);
       body.append(cell('div', 'soc-mutant-diag', diag));
-      tr.append(cell('td', 'soc-mutant-id', name), body, cell('td', 'r', ms), cell('td', `r ${tone}`, verdict, tipKey));
+      const nameEl = cell('td', 'soc-mutant-id', '');
+      // Long identifiers break between their words.
+      name.split(/(?<=[a-z0-9_])(?=[A-Z])|(?<=_)/).forEach((part, k) => nameEl.append(...(k ? [document.createElement('wbr'), part] : [part])));
+      tr.append(nameEl, body, cell('td', 'r', ms), cell('td', `r ${tone}`, verdict, tipKey));
       tbody.append(tr);
     };
     for (const m of list) {
@@ -2775,12 +2778,13 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       if (rh >= 36) {
         octx.fillStyle = '#94a3b8';
         octx.font = canvasFont();
-        const line2Y = rh >= 66 ? ry + 39 : ry + 33;
-        octx.fillText(ellipsize(octx, n.sub, innerW), rx + pad, line2Y);
+        const subLines = wrapWords(octx, n.sub, innerW).slice(0, rh >= 80 ? 2 : 1);
+        if (subLines.length === 1) subLines[0] = n.sub;
+        subLines.forEach((line, k) => octx.fillText(ellipsize(octx, line, innerW), rx + pad, ry + 34 + k * (canvasPx + 3)));
       }
 
       if (rh >= 58) {
-        const line3Y = rh >= 74 ? ry + 62 : ry + 52;
+        const line3Y = ry + rh - 9;
         const ecp5 = n.ecp5Key ? manifest?.eda?.yosys_ecp5?.modules?.[n.ecp5Key] : null;
         const sky = manifest?.eda?.sky130_librelane;
         octx.font = canvasFont(500);
@@ -2795,8 +2799,9 @@ export async function mountSocObservatory(rootEl, opts = {}) {
           octx.fillStyle = tc.css;
           const dspTxt = ecp5.dsp_mult18 ? ` · ${ecp5.dsp_mult18} DSP` : '';
           const ffTxt = ecp5.ff ? ` · ${ecp5.ff} FF` : '';
+          const cells = `${shown(ecp5.lut4)} LUT4 · ${shown(ecp5.ccu2c)} CCU2C${ffTxt}${dspTxt}`;
           octx.fillText(
-            ellipsize(octx, `${shown(ecp5.lut4)} LUT4 · ${shown(ecp5.ccu2c)} CCU2C${ffTxt}${dspTxt}`, innerW),
+            ellipsize(octx, measureCachedWidth(octx, cells) > innerW ? cells.replaceAll(' · ', '·') : cells, innerW),
             rx + pad,
             line3Y
           );

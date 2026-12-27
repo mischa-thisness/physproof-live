@@ -269,10 +269,9 @@ export function buildNoetheronCoAnchorPanel({
     root.append(sum);
   } else {
     const hdr = el('div', 'soc-metal-card-top');
-    hdr.append(
-      el('span', 'soc-metal-card-name', 'NOETHERON.WASM · PLANE-1 CORE-BDAG + EXT-EDAG'),
-      el('span', 'badge c-pure', `${fig(manifestDoc?.predicate?.noetheron_epistemology?.noetheron_tcb_loc?.combined_loc)} TCB LOC`)
-    );
+    hdr.append(el('span', 'soc-metal-card-name', 'NOETHERON.WASM · PLANE-1 CORE-BDAG + EXT-EDAG'));
+    const tcbLoc = manifestDoc?.predicate?.noetheron_epistemology?.noetheron_tcb_loc?.combined_loc;
+    if (tcbLoc) hdr.append(el('span', '', `${fig(tcbLoc)} TCB LOC`));
     root.append(hdr);
   }
 
