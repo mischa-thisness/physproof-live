@@ -36,7 +36,7 @@
 
 #soc-view .soc-hud-strip { background: none; display: flex; flex-wrap: wrap; gap: 0 var(--pad); padding: 4px var(--pad); }
 #soc-view .soc-hud-cell { padding: 0; border-right: 0; white-space: normal; }
-.soc-block-inspector { flex: 0 0 auto; min-height: 112px; border-bottom: 1px solid var(--rule-hi); padding: var(--pad); font-size: var(--fs-s); line-height: var(--lh); }
+.soc-block-inspector { flex: 0 0 auto; min-height: 112px; border-bottom: 1px solid var(--rule-hi); padding: var(--pad); font-size: var(--fs-s); line-height: var(--lh); overflow-wrap: anywhere; }
 .soc-wave-info { padding: 4px var(--pad); border-top: 1px solid var(--rule-lo); font-size: var(--fs-s); line-height: var(--lh); min-height: calc(2 * var(--lh) * var(--fs-s) + 8px); color: var(--ink-1); overflow-wrap: anywhere; }
 
 .soc-io-split { flex: 0 0 auto; display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); border-bottom: 1px solid var(--rule-hi); }
@@ -76,6 +76,8 @@
 .soc-chain-row { cursor: pointer; text-align: left; color: var(--ink-1); }
 .soc-chain-row:hover, .soc-chain-row.is-selected { background: var(--s2); }
 .soc-chain-cell { overflow-wrap: anywhere; }
+.soc-chain-cell .soc-cc-title { color: var(--ink-0); }
+.soc-chain-cell .soc-cc-sub { color: var(--ink-2); margin-bottom: 4px; }
 
 .soc-landauer-ledger { padding: var(--gap) var(--pad); font-size: var(--fs-s); line-height: var(--lh); }
 .soc-land-kv { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 14px; padding: 4px 0; border-bottom: 1px solid var(--rule-lo); }
@@ -114,7 +116,9 @@
 @container (max-width: 640px) {
   .soc-view .tel-sec-hdr > span:first-child { white-space: normal; }
   #soc-stage-mode-pill { display: none; }
-  .soc-conveyor { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  /* The canvas is in sight first; the stages follow the cockpit. */
+  .soc-conveyor { order: 1; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .soc-metal-workbench { order: 2; }
   .soc-stage { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; }
   .soc-stage-top { grid-column: 1 / -1; }
   .soc-stage-sub { text-align: right; }

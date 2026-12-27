@@ -2588,9 +2588,9 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     if (viewMode === 'block') {
       // Top schematic legend strip (wraps cleanly to 2 rows on narrow viewports so legend & hint never collide)
       const items = [
-        ['#34d399', 'KERNEL PROVED'],
-        ['#38bdf8', 'YOSYS EQUIV'],
-        ['#fbbf24', 'PHYSICAL TCB'],
+        ['#34d399', cssW < 380 ? 'PROVED' : 'KERNEL PROVED'],
+        ['#38bdf8', cssW < 380 ? 'EQUIV' : 'YOSYS EQUIV'],
+        ['#fbbf24', cssW < 380 ? 'TCB' : 'PHYSICAL TCB'],
       ];
       const lensHint = lensMode === 'firewall'
         ? 'LENS: FIREWALL (Vault attack & zeroize)'
