@@ -153,6 +153,26 @@ function prepCanvas(canvas) {
   return { ctx, w, h };
 }
 
+const CHART_FONT = '11px "Google Sans Code", ui-monospace, monospace';
+
+// Title above a plot. On a narrow screen its last parts are left out.
+function plotTitle(ctx, text, x, y, width) {
+  ctx.font = CHART_FONT;
+  const parts = text.split(' · ');
+  while (parts.length > 1 && ctx.measureText(parts.join(' · ')).width > width) parts.pop();
+  ctx.fillText(parts.join(' · '), x, y, width);
+}
+
+// Ticks under a plot, kept inside its width.
+function xTicks(ctx, ticks, y, left, right) {
+  ctx.fillStyle = '#7d889c';
+  ctx.font = CHART_FONT;
+  for (const [x, label] of ticks) {
+    const half = ctx.measureText(label).width / 2;
+    ctx.fillText(label, Math.max(left - half, Math.min(right - half * 2, x - half)), y);
+  }
+}
+
 function drawGrid(ctx, x0, y0, pw, ph, nx, ny) {
   ctx.save();
   ctx.strokeStyle = '#111926';
@@ -406,7 +426,6 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   const titleWrap = domEl('div', 'lsw-title-wrap');
   titleWrap.append(
     domEl('div', 'lsw-kicker', 'LAB 10 · GPU SWEEP · FINISHED RUN · COMBO A (U1 + U2)'),
-    domEl('div', 'lsw-title', 'Kerr Horizon, FP64 Cosmology & CERN CMS Dimuon Sweep'),
     domEl(
       'div',
       'lsw-sub',
@@ -425,39 +444,43 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   heroTop.append(titleWrap, statusRow);
 
   // Pool Telemetry Strip (5 KPI Cards: U1 + U2 + U3 + Combined CU + Timeline)
-  const poolGrid = domEl('div', 'lsw-pool-grid');
-  const u1Card = tip(domEl('div', 'lsw-pool-card'), 'lab.sweep.pool_u1');
-  const u1Val = domEl('div', 'lsw-pool-v is-emerald', `U1 · ${MISSING}`);
-  const u1Sub = domEl('div', 'lsw-pool-s', 'C2 Kerr + C4 Cosmology + MDL-596 GPU');
-  u1Card.append(domEl('div', 'lsw-pool-k', 'POOL U1 · FP64 + MDL-596 GPU'), u1Val, u1Sub);
+  const poolGrid = domEl('table', 't-t lsw-pools');
+  poolGrid.setAttribute('aria-label', 'GPU pools, budget and frames');
+  const poolBody = domEl('tbody');
+  poolGrid.appendChild(poolBody);
+  const u1Card = tip(domEl('tr'), 'lab.sweep.pool_u1');
+  const u1Val = domEl('td', 'lsw-pool-v is-emerald', `U1 · ${MISSING}`);
+  const u1Sub = domEl('td', 'lsw-pool-s', 'C2 Kerr + C4 Cosmology + MDL-596 GPU');
+  u1Card.append(domEl('th', 'lsw-pool-k', 'POOL U1 · FP64 + MDL-596 GPU'), u1Val, u1Sub);
 
-  const u2Card = tip(domEl('div', 'lsw-pool-card'), 'lab.sweep.pool_u2');
-  const u2Val = domEl('div', 'lsw-pool-v is-violet', `U2 · ${MISSING}`);
-  const u2Sub = domEl('div', 'lsw-pool-s', 'C3a CERN CC0 CMS dimuon stream + MC LEE');
-  u2Card.append(domEl('div', 'lsw-pool-k', 'POOL U2 · COLLIDER GPU STREAM'), u2Val, u2Sub);
+  const u2Card = tip(domEl('tr'), 'lab.sweep.pool_u2');
+  const u2Val = domEl('td', 'lsw-pool-v is-violet', `U2 · ${MISSING}`);
+  const u2Sub = domEl('td', 'lsw-pool-s', 'C3a CERN CC0 CMS dimuon stream + MC LEE');
+  u2Card.append(domEl('th', 'lsw-pool-k', 'POOL U2 · COLLIDER GPU STREAM'), u2Val, u2Sub);
 
-  const u3Card = tip(domEl('div', 'lsw-pool-card'), 'lab.sweep.pool_u3');
-  const u3Val = domEl('div', 'lsw-pool-v is-cyan', `U3 · ${MISSING}`);
-  const u3Sub = domEl('div', 'lsw-pool-s', '12D Quadrotor + 16D MagLev CROWN BaB');
-  u3Card.append(domEl('div', 'lsw-pool-k', 'POOL U3 · CROWN BAB GPU SWARM'), u3Val, u3Sub);
+  const u3Card = tip(domEl('tr'), 'lab.sweep.pool_u3');
+  const u3Val = domEl('td', 'lsw-pool-v is-cyan', `U3 · ${MISSING}`);
+  const u3Sub = domEl('td', 'lsw-pool-s', '12D Quadrotor + 16D MagLev CROWN BaB');
+  u3Card.append(domEl('th', 'lsw-pool-k', 'POOL U3 · CROWN BAB GPU SWARM'), u3Val, u3Sub);
 
-  const cuCard = tip(domEl('div', 'lsw-pool-card'), 'lab.sweep.budget');
-  const cuVal = domEl('div', 'lsw-pool-v is-cyan', MISSING);
-  const cuSub = domEl('div', 'lsw-pool-s', 'TTL dead-man watchdog · CU reserve floor');
-  cuCard.append(domEl('div', 'lsw-pool-k', '3-POOL BURN & HARD CAP'), cuVal, cuSub);
+  const cuCard = tip(domEl('tr'), 'lab.sweep.budget');
+  const cuVal = domEl('td', 'lsw-pool-v is-cyan', MISSING);
+  const cuSub = domEl('td', 'lsw-pool-s', 'TTL dead-man watchdog · CU reserve floor');
+  cuCard.append(domEl('th', 'lsw-pool-k', '3-POOL BURN & HARD CAP'), cuVal, cuSub);
 
-  const frameCard = tip(domEl('div', 'lsw-pool-card'), 'lab.sweep.replay');
-  const frameVal = domEl('div', 'lsw-pool-v is-amber', MISSING);
-  const frameSub = domEl('div', 'lsw-pool-s', 'Append-only room=lab + results of the finished run');
-  frameCard.append(domEl('div', 'lsw-pool-k', 'OBSERVATORY TIMELINE & WITNESSES'), frameVal, frameSub);
-  poolGrid.append(u1Card, u2Card, u3Card, cuCard, frameCard);
+  const frameCard = tip(domEl('tr'), 'lab.sweep.replay');
+  const frameVal = domEl('td', 'lsw-pool-v is-amber', MISSING);
+  const frameSub = domEl('td', 'lsw-pool-s', 'Append-only room=lab + results of the finished run');
+  frameCard.append(domEl('th', 'lsw-pool-k', 'OBSERVATORY TIMELINE & WITNESSES'), frameVal, frameSub);
+  for (const row of [u1Card, u2Card, u3Card, cuCard, frameCard]) row.firstChild.scope = 'row';
+  poolBody.append(u1Card, u2Card, u3Card, cuCard, frameCard);
 
   // Circuit Breaker + Time-Lapse Scrubber Rail
   const rail = domEl('div', 'lsw-rail');
   const breakers = domEl('div', 'lsw-breakers');
   const brkFp64 = tip(domEl('span', 'lsw-pill is-live', 'C2 AND C4 IN FP64'), 'lab.sweep.breaker_fp64');
   const brkSpdx = tip(domEl('span', 'lsw-pill is-cyan', 'G0-SPDX · CC0 DATASETS ONLY'), 'lab.sweep.breaker_spdx');
-  const brkCanary = tip(domEl('span', 'lsw-pill is-rose', `CANARIES · ${MISSING}`), 'lab.sweep.canaries');
+  const brkCanary = tip(domEl('span', 'lsw-pill', `CANARIES · ${MISSING}`), 'lab.sweep.canaries');
   const brkClass = tip(domEl('span', 'lsw-pill is-amber', 'CLASS C · OFF-KERNEL'), 'lab.sweep.epistemic');
   breakers.append(brkFp64, brkSpdx, brkCanary, brkClass);
 
@@ -897,8 +920,8 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   }
 
   function drawMissing(ctx, text, x, y) {
-    ctx.fillStyle = '#8b9eb5';
-    ctx.font = '11px "Google Sans Code", ui-monospace, monospace';
+    ctx.fillStyle = '#7d889c';
+    ctx.font = CHART_FONT;
     ctx.fillText(text, x, y);
   }
 
@@ -906,7 +929,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     const p = prepCanvas(areaCanvas);
     if (!p || !slice) return;
     const { ctx, w, h } = p;
-    const padL = 48, padR = 16, padT = 16, padB = 34;
+    const padL = 48, padR = 16, padT = 22, padB = 34;
     const pw = w - padL - padR;
     const ph = h - padT - padB;
     drawGrid(ctx, padL, padT, pw, ph, 6, 5);
@@ -920,13 +943,13 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     const toX = (l) => padL + ((l - lMin) / Math.max(0.5, lMax - lMin)) * pw;
     const toY = (pDet) => padT + ph - Math.max(0, Math.min(1, pDet)) * ph;
 
-    ctx.font = '9.5px "Google Sans Code", ui-monospace, monospace';
+    ctx.font = CHART_FONT;
     for (const ev of events) {
       const x = toX(Math.log10(ev.a_init_km2));
       const y = toY(ev.p_det);
       const isHot = state.hoveredC2Id === ev.id;
       const r = has(ev.snr) ? Math.max(3.2, Math.min(6.5, 1.2 + Math.log10(Math.max(5, ev.snr)) * 2.6)) : 3.2;
-      ctx.fillStyle = isHot ? '#ffb800' : 'rgba(0, 240, 255, 0.75)';
+      ctx.fillStyle = isHot ? '#fbbf24' : 'rgba(56, 232, 255, 0.75)';
       ctx.beginPath();
       ctx.arc(x, y, r, 0, Math.PI * 2);
       ctx.fill();
@@ -935,15 +958,16 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
         ctx.lineWidth = 1.2;
         ctx.stroke();
         ctx.fillStyle = '#e8f7ff';
-        ctx.fillText(String(ev.id).slice(0, 12), Math.min(padL + pw - 78, x + 8), Math.max(padT + 10, y - 7));
+        ctx.fillText(String(ev.id).slice(0, 12), Math.min(padL + pw - 88, x + 8), Math.max(padT + 10, y - 7));
       }
       state.c2PointsScreen.push({ x, y, ev });
     }
 
-    ctx.fillStyle = '#7e93ad';
-    ctx.font = '10px "Google Sans Code", ui-monospace, monospace';
+    ctx.fillStyle = '#7d889c';
+    ctx.font = CHART_FONT;
     for (let l = Math.ceil(lMin); l <= lMax; l += 1) ctx.fillText(`10^${l}`, toX(l) - 12, padT + ph + 14);
-    ctx.fillText('INITIAL HORIZON AREA OF BOTH HOLES (km^2)', padL + pw * 0.2, h - 5);
+    plotTitle(ctx, 'initial horizon area of both holes (km^2)', padL, h - 5, pw);
+    ctx.fillText('P_det', 8, 12);
     for (let pDet = 0; pDet <= 1.001; pDet += 0.25) ctx.fillText(pDet.toFixed(2), 8, toY(pDet) + 3);
   }
 
@@ -951,7 +975,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     const p = prepCanvas(t0Canvas);
     if (!p || !slice) return;
     const { ctx, w, h } = p;
-    const padL = 54, padR = 14, padT = 14, padB = 30;
+    const padL = 48, padR = 14, padT = 22, padB = 34;
     const pw = w - padL - padR;
     const ph = h - padT - padB;
 
@@ -966,7 +990,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     // A_init benchmark floor
     if (has(aBench)) {
       const yBench = toY1(aBench);
-      ctx.strokeStyle = '#00ff94';
+      ctx.strokeStyle = '#34d399';
       ctx.lineWidth = 1.2;
       ctx.setLineDash([4, 3]);
       ctx.beginPath();
@@ -974,15 +998,15 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       ctx.lineTo(padL + pw, yBench);
       ctx.stroke();
       ctx.setLineDash([]);
-      ctx.fillStyle = '#00ff94';
-      ctx.font = '9px "Google Sans Code", ui-monospace, monospace';
+      ctx.fillStyle = '#34d399';
+      ctx.font = CHART_FONT;
       ctx.fillText(`A_init = ${fmtInt(aBench)} km^2`, padL + 6, yBench - 4);
     }
     if (!sweeps.length) drawMissing(ctx, `t0 SWEEP ${NOT_IN_FILE}`, padL + 14, padT + ph * 0.4);
 
     for (const [mode, color, dx] of [
-      ['220', '#00f0ff', -2],
-      ['220+221', '#ffb800', 2],
+      ['220', '#38e8ff', -2],
+      ['220+221', '#fbbf24', 2],
     ]) {
       const pts = sweeps.filter((s) => s.mode === mode).sort((a, b) => a.t0_m - b.t0_m);
       if (!pts.length) continue;
@@ -1007,25 +1031,26 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
         ctx.fill();
       }
     }
-    ctx.fillStyle = '#7e93ad';
-    ctx.font = '9px "Google Sans Code", ui-monospace, monospace';
+    ctx.fillStyle = '#7d889c';
+    ctx.font = CHART_FONT;
     ctx.fillText('580k', 6, padT + 9);
     ctx.fillText('365k', 6, padT + ph * 0.52);
     ctx.fillText('150k', 6, padT + ph);
-    ctx.fillStyle = '#00f0ff';
-    ctx.fillText('(2,2,0)', padL + pw - 96, padT + 11);
-    ctx.fillStyle = '#ffb800';
-    ctx.fillText('(2,2,0)+(2,2,1)', padL + pw - 96, padT + 22);
-    ctx.fillStyle = '#7e93ad';
-    for (let t0 = 0; t0 <= 21; t0 += 7) ctx.fillText(`${t0}`, toX1(t0) - 4, padT + ph + 12);
-    ctx.fillText('GW250114 FINAL AREA (km^2) vs RINGDOWN START t0 (M_f)', padL + 8, h - 5);
+    ctx.fillStyle = '#38e8ff';
+    ctx.fillText('(2,2,0)', padL + pw - 112, padT + 13);
+    ctx.fillStyle = '#fbbf24';
+    ctx.fillText('(2,2,0)+(2,2,1)', padL + pw - 112, padT + 27);
+    ctx.fillStyle = '#7d889c';
+    for (let t0 = 0; t0 <= 21; t0 += 7) ctx.fillText(`${t0}`, toX1(t0) - 4, padT + ph + 14);
+    plotTitle(ctx, 'ringdown start t0 (M_f)', padL, h - 5, pw);
+    ctx.fillText('final horizon area A_f (km^2)', 8, 12);
   }
 
   function drawNssAndModelRace(slice) {
     const p = prepCanvas(nssRaceCanvas);
     if (!p || !slice) return;
     const { ctx, w, h } = p;
-    const padL = 52, padR = 14, padT = 14, padB = 22, midGap = 24;
+    const padL = 14, padR = 14, padT = 22, padB = 22, midGap = 40;
     const pw = w - padL - padR;
     const hTop = Math.floor((h - padT - padB - midGap) * 0.48);
     const hBot = h - padT - padB - midGap - hTop;
@@ -1041,7 +1066,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       const toX = (v) => padL + (Math.max(0, v) / maxX) * pw;
       const toY = (v) => padT + hTop - (Math.max(0, v) / maxW) * (hTop - 8);
 
-      ctx.fillStyle = 'rgba(0, 240, 255, 0.18)';
+      ctx.fillStyle = 'rgba(56, 232, 255, 0.18)';
       ctx.beginPath();
       ctx.moveTo(toX(trace[0].neg_ln_x), padT + hTop);
       for (const pt of trace) ctx.lineTo(toX(pt.neg_ln_x), toY(pt.weight));
@@ -1049,7 +1074,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       ctx.closePath();
       ctx.fill();
 
-      ctx.strokeStyle = '#00f0ff';
+      ctx.strokeStyle = '#38e8ff';
       ctx.lineWidth = 2;
       tracePath(ctx, trace, (pt) => toX(pt.neg_ln_x), (pt) => toY(pt.weight));
       ctx.stroke();
@@ -1061,28 +1086,30 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
         const zMin = Math.min(...zVals);
         const zMax = Math.max(...zVals);
         const span = Math.max(0.2, zMax - zMin);
-        ctx.strokeStyle = '#ffb800';
+        ctx.strokeStyle = '#fbbf24';
         ctx.lineWidth = 1.4;
         ctx.setLineDash([4, 3]);
         tracePath(ctx, zTrace, (pt) => toX(pt.neg_ln_x), (pt) => padT + hTop - ((pt.ln_z - zMin) / span) * (hTop - 16) - 6);
         ctx.stroke();
         ctx.setLineDash([]);
       }
-      ctx.fillStyle = '#00f0ff';
-      ctx.font = '9px "Google Sans Code", ui-monospace, monospace';
-      ctx.fillText(`SKILLING PULSE L*dX (active: ${slice.doc.c4?.active_model || MISSING})`, padL + 6, padT + 11);
-      ctx.fillStyle = '#7e93ad';
-      ctx.fillText(`-ln(X) -> ${reachedX.toFixed(1)} nats`, padL + pw - 96, padT + hTop - 4);
+      ctx.fillStyle = '#38e8ff';
+      ctx.font = CHART_FONT;
+      plotTitle(ctx, `L*dX (cyan), ln Z (amber) · ${slice.doc.c4?.active_model || MISSING} · each scaled to its maximum`, padL, padT - 8, pw);
+      ctx.fillStyle = '#7d889c';
+      xTicks(ctx, [[toX(0), '0'], [toX(maxX / 2), '-ln X (nats)'], [toX(maxX), maxX.toFixed(1)]], padT + hTop + 14, padL, padL + pw);
     } else {
       drawMissing(ctx, `NSS TRACE ${NOT_IN_FILE}`, padL + 14, padT + hTop * 0.5);
     }
 
     // --- BOTTOM: Multi-Model Bayes-Factor Race (Delta ln Z vs LCDM) ---
-    drawGrid(ctx, padL, yBot0, pw, hBot, 4, 1);
+    drawGrid(ctx, padL, yBot0, pw, hBot, 1, 1);
+    const narrow = pw < 460;
+    const barSpan = pw * (narrow ? 0.18 : 0.24);
     const models = Array.isArray(slice.doc.c4?.models) ? slice.doc.c4.models : [];
     const maxAbsZ = Math.max(4.5, ...models.map((m) => (has(m.delta_ln_z) ? Math.abs(m.delta_ln_z) : 0)));
     if (!models.length) drawMissing(ctx, `MODELS ${NOT_IN_FILE}`, padL + 14, yBot0 + hBot * 0.5);
-    const zeroX = padL + pw * 0.5;
+    const zeroX = padL + pw - barSpan - 8;
     ctx.strokeStyle = '#364d6b';
     ctx.lineWidth = 1.2;
     ctx.beginPath();
@@ -1095,19 +1122,20 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       const y = yBot0 + 5 + idx * rowH;
       const dz = m.delta_ln_z;
       if (has(dz)) {
-        const bw = (Math.abs(dz) / maxAbsZ) * (pw * 0.44);
+        const bw = (Math.abs(dz) / maxAbsZ) * barSpan;
         const bx = dz >= 0 ? zeroX : zeroX - bw;
-        ctx.fillStyle = dz > 1.5 ? '#00ff94' : dz < -0.5 ? '#ff3b5c' : '#ffb800';
+        ctx.fillStyle = dz > 1.5 ? '#34d399' : dz < -0.5 ? '#f87171' : '#fbbf24';
         ctx.fillRect(bx, y + 2, Math.max(2, bw), rowH - 6);
       }
       ctx.fillStyle = '#dbe7f5';
-      ctx.font = '9.5px "Google Sans Code", ui-monospace, monospace';
-      const txt = `${m.label}  dlnZ=${fmtSigned(dz)}  dG=${fmtNum(m.d_g, 2)}`;
-      ctx.fillText(txt.slice(0, 48), padL + 5, y + rowH - 5);
+      ctx.font = CHART_FONT;
+      const txt = narrow ? `${m.label} ${fmtSigned(dz)}` : `${m.label}  dlnZ=${fmtSigned(dz)}  dG=${fmtNum(m.d_g, 2)}`;
+      ctx.fillText(txt, padL + 5, y + rowH - 6, pw - 2 * barSpan - 20);
     });
-    ctx.fillStyle = '#7e93ad';
-    ctx.font = '9px "Google Sans Code", ui-monospace, monospace';
-    ctx.fillText('MULTI-MODEL BAYES FACTOR RACE (Delta ln Z vs LCDM)', padL + 6, h - 5);
+    ctx.fillStyle = '#7d889c';
+    ctx.font = CHART_FONT;
+    plotTitle(ctx, 'Delta ln Z vs LCDM · d_G: Bayesian dimensionality', padL, yBot0 - 8, pw);
+    xTicks(ctx, [[zeroX - barSpan, `-${maxAbsZ.toFixed(1)}`], [zeroX, '0'], [zeroX + barSpan, `+${maxAbsZ.toFixed(1)}`]], h - 7, padL, padL + pw);
   }
 
   function drawEllipsoidExplorer(slice) {
@@ -1172,7 +1200,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     const { l1, l2, angle } = eig2x2(cov);
     const d2 = evalMahalanobis2x2(curW0 - -1.0, curWa - 0.0, cov);
     const in2Sig = d2 <= 5.9915;
-    const baseCol = in2Sig ? '#00ff94' : '#ffb800';
+    const baseCol = in2Sig ? '#34d399' : '#fbbf24';
 
     for (const [chi2Val, alpha, lw] of [
       [9.2103, 0.25, 1.0],
@@ -1202,7 +1230,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
 
     // Plot evaluated FP64 grid points along trajectory
     for (const gp of gridPts) {
-      ctx.fillStyle = '#00f0ff';
+      ctx.fillStyle = '#38e8ff';
       ctx.beginPath();
       ctx.arc(toX(gp.w0), toY(gp.wa), 2.5, 0, Math.PI * 2);
       ctx.fill();
@@ -1216,7 +1244,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     // LCDM (-1, 0) reference crosshair
     const lx = toX(-1.0);
     const ly = toY(0.0);
-    ctx.strokeStyle = '#ff3b5c';
+    ctx.strokeStyle = '#f87171';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(lx - 7, ly);
@@ -1224,15 +1252,16 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     ctx.moveTo(lx, ly - 7);
     ctx.lineTo(lx, ly + 7);
     ctx.stroke();
-    ctx.fillStyle = '#ff6b85';
-    ctx.font = '10px "Google Sans Code", ui-monospace, monospace';
+    ctx.fillStyle = '#f87171';
+    ctx.font = CHART_FONT;
     ctx.fillText('LCDM (-1, 0)', lx + 9, ly + 4);
 
-    ctx.fillStyle = '#7e93ad';
-    ctx.font = '9.5px "Google Sans Code", ui-monospace, monospace';
+    ctx.fillStyle = '#7d889c';
+    ctx.font = CHART_FONT;
     for (let x = -1.2; x <= -0.39; x += 0.2) ctx.fillText(x.toFixed(1), toX(x) - 10, padT + ph + 13);
     for (let y = -1.5; y <= 0.41; y += 0.5) ctx.fillText(y.toFixed(1), 6, toY(y) + 3);
-    ctx.fillText('DARK ENERGY w0 (68% / 95% / 99% LDL^T ELLIPSES)', padL + 14, h - 4);
+    plotTitle(ctx, 'w0 · LDL^T ellipses at 68% / 95% / 99%', padL, h - 4, pw);
+    ctx.fillText('wa', 8, padT + 9);
 
     const p2dof = Math.exp(-0.5 * Math.max(0, d2));
     const sigEq = Math.sqrt(Math.max(0, d2));
@@ -1270,7 +1299,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     ];
     for (const pk of peaks) {
       const px = toX(pk.m);
-      ctx.strokeStyle = 'rgba(0, 240, 255, 0.35)';
+      ctx.strokeStyle = 'rgba(56, 232, 255, 0.35)';
       ctx.lineWidth = 1;
       ctx.setLineDash([3, 3]);
       ctx.beginPath();
@@ -1278,8 +1307,8 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       ctx.lineTo(px, padT + ph);
       ctx.stroke();
       ctx.setLineDash([]);
-      ctx.fillStyle = '#00f0ff';
-      ctx.font = '9px "Google Sans Code", ui-monospace, monospace';
+      ctx.fillStyle = '#38e8ff';
+      ctx.font = CHART_FONT;
       ctx.fillText(pk.lbl, px + 3, padT + 11 + (pk.m === 3.686 ? 11 : 0));
     }
 
@@ -1304,7 +1333,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       ctx.closePath();
       ctx.fill();
 
-      ctx.strokeStyle = '#b57bff';
+      ctx.strokeStyle = '#c084fc';
       ctx.lineWidth = 1.7;
       tracePath(ctx, state.c3BinsScreen, (b) => b.x, (b) => b.y);
       ctx.stroke();
@@ -1315,7 +1344,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
         .map((m, idx) => ({ m, count: dyCnt[idx] }))
         .filter((pt) => has(pt.m, pt.count));
       if (dyFit.length >= 2) {
-        ctx.strokeStyle = '#ffb800';
+        ctx.strokeStyle = '#fbbf24';
         ctx.lineWidth = 1.6;
         tracePath(ctx, dyFit, (pt) => toX(pt.m), (pt) => toY(pt.count));
         ctx.stroke();
@@ -1329,32 +1358,30 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
         ctx.moveTo(hb.x, padT);
         ctx.lineTo(hb.x, padT + ph);
         ctx.stroke();
-        ctx.fillStyle = '#00ff94';
+        ctx.fillStyle = '#34d399';
         ctx.beginPath();
         ctx.arc(hb.x, hb.y, 4, 0, Math.PI * 2);
         ctx.fill();
       }
-      ctx.fillStyle = '#7e93ad';
-      ctx.font = '9px "Google Sans Code", ui-monospace, monospace';
-      ctx.fillText(`10^${logYMax.toFixed(1)}`, 6, padT + 10);
-      ctx.fillText('10^0', 12, padT + ph);
+      ctx.fillStyle = '#7d889c';
+      ctx.font = CHART_FONT;
+      for (let k = 1; k <= logYMax; k += 1) ctx.fillText(`10^${k}`, 10, toY(10 ** k) + 4);
+      ctx.fillText('events per bin', 8, 12);
     } else {
       drawMissing(ctx, `SPECTRUM ${NOT_IN_FILE}`, padL + 18, padT + ph * 0.5);
     }
 
-    ctx.fillStyle = '#7e93ad';
-    ctx.font = '9.5px "Google Sans Code", ui-monospace, monospace';
-    for (const tick of [2, 5, 10, 30, 100, 300, 1000, 3000]) {
-      ctx.fillText(`${tick}`, toX(tick) - 8, padT + ph + 13);
-    }
-    ctx.fillText('DIMUON INVARIANT MASS m_mumu (GeV, LOG-LOG)', padL + pw * 0.2, h - 4);
+    ctx.fillStyle = '#7d889c';
+    ctx.font = CHART_FONT;
+    xTicks(ctx, [2, 5, 10, 30, 100, 300, 1000, 3000].map((m) => [toX(m), `${m}`]), padT + ph + 14, padL, padL + pw);
+    plotTitle(ctx, 'dimuon invariant mass m_mumu (GeV)', padL, h - 4, pw);
   }
 
   function drawClsAndLee(slice) {
     const p = prepCanvas(clsLeeCanvas);
     if (!p || !slice) return;
     const { ctx, w, h } = p;
-    const padL = 50, padR = 14, padT = 14, padB = 24, midGap = 24;
+    const padL = 50, padR = 14, padT = 22, padB = 22, midGap = 40;
     const pw = w - padL - padR;
     const hTop = Math.floor((h - padT - padB - midGap) * 0.52);
     const hBot = h - padT - padB - midGap - hTop;
@@ -1371,7 +1398,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
 
     if (curve.length >= 2) {
       const sorted = [...curve].sort((a, b) => a.mass_gev - b.mass_gev);
-      ctx.fillStyle = 'rgba(255, 59, 92, 0.16)';
+      ctx.fillStyle = 'rgba(248, 113, 113, 0.16)';
       ctx.beginPath();
       ctx.moveTo(toX1(sorted[0].mass_gev), padT);
       for (const pt of sorted) ctx.lineTo(toX1(pt.mass_gev), toY1(pt.g_excl_95));
@@ -1379,20 +1406,22 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       ctx.closePath();
       ctx.fill();
 
-      ctx.strokeStyle = '#ff3b5c';
+      ctx.strokeStyle = '#f87171';
       ctx.lineWidth = 2;
       tracePath(ctx, sorted, (pt) => toX1(pt.mass_gev), (pt) => toY1(pt.g_excl_95));
       ctx.stroke();
     } else {
       drawMissing(ctx, `CL_s CURVE ${NOT_IN_FILE}`, padL + 14, padT + hTop * 0.5);
     }
-    ctx.fillStyle = '#ff6b85';
-    ctx.font = '9px "Google Sans Code", ui-monospace, monospace';
-    ctx.fillText('EXPECTED 95% CL_s LIMIT, NO OBSERVED COUNTS (u1_b_minus_l)', padL + 6, padT + 11);
-    ctx.fillStyle = '#00ff94';
-    ctx.fillText('NOT TESTED', padL + pw - 70, padT + hTop - 6);
-    ctx.fillStyle = '#7e93ad';
+    ctx.fillStyle = '#f87171';
+    ctx.font = CHART_FONT;
+    plotTitle(ctx, 'expected 95% CL_s limit on g · u1_b_minus_l · NO OBSERVED COUNTS', 8, padT - 8, pw + padL - 8);
+    xTicks(ctx, [[toX1(300), '300'], [toX1(1000), '1000'], [toX1(2000), "2000 M_Z' (GeV)"], [toX1(3000), '3000']], padT + hTop + 14, padL, padL + pw);
+    ctx.fillStyle = '#34d399';
+    ctx.fillText('NOT TESTED', padL + pw - 74, padT + hTop - 6);
+    ctx.fillStyle = '#7d889c';
     ctx.fillText('0.80', 10, padT + 9);
+    ctx.fillText('0.40', 10, toY1(0.4) + 4);
     ctx.fillText('0.00', 10, padT + hTop);
 
     // --- BOTTOM: Empirical GPU MC LEE Tail vs Gross-Vitells Upper Bound ---
@@ -1408,7 +1437,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     const isShort = state.c3aMode === 'shortcut';
     if (lee.length >= 2) {
       // Gross-Vitells upper bound (amber dashed)
-      ctx.strokeStyle = '#ffb800';
+      ctx.strokeStyle = '#fbbf24';
       ctx.lineWidth = 1.6;
       ctx.setLineDash([4, 3]);
       tracePath(ctx, lee, (pt) => toX2(pt.u), (pt) => toY2(pt.p_gv));
@@ -1416,7 +1445,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       ctx.setLineDash([]);
 
       // Empirical GPU MC Exact Poisson LLR curve (emerald; ghosted when shortcut broken mode is active)
-      ctx.strokeStyle = isShort ? 'rgba(0, 255, 148, 0.45)' : '#00ff94';
+      ctx.strokeStyle = isShort ? 'rgba(52, 211, 153, 0.45)' : '#34d399';
       ctx.lineWidth = isShort ? 1.4 : 2.1;
       if (isShort) ctx.setLineDash([3, 3]);
       tracePath(ctx, lee, (pt) => toX2(pt.u), (pt) => toY2(pt.p_mc));
@@ -1433,7 +1462,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       drawMissing(ctx, `CURVE OF THE GAUSSIAN SCORE ${NOT_IN_FILE}`, padL + 6, yBot0 + hBot - 8);
     }
     if (showsShortcut) {
-      ctx.fillStyle = 'rgba(255, 59, 92, 0.16)';
+      ctx.fillStyle = 'rgba(248, 113, 113, 0.16)';
       tracePath(ctx, gaussPts, (pt) => toX2(pt.u), (pt) => toY2(pt.p_mc));
       for (let idx = lee.length - 1; idx >= 0; idx--) {
         ctx.lineTo(toX2(lee[idx].u), toY2(lee[idx].p_gv));
@@ -1441,35 +1470,38 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       ctx.closePath();
       ctx.fill();
 
-      ctx.strokeStyle = '#ff3b5c';
+      ctx.strokeStyle = '#f87171';
       ctx.lineWidth = 2.3;
       tracePath(ctx, gaussPts, (pt) => toX2(pt.u), (pt) => toY2(pt.p_mc));
       ctx.stroke();
     }
 
     const uObs = c3.u_max_obs;
-    ctx.font = '9.5px "Google Sans Code", ui-monospace, monospace';
+    ctx.font = CHART_FONT;
     if (has(uObs)) {
       const xObs = toX2(uObs);
-      ctx.strokeStyle = '#00f0ff';
+      ctx.strokeStyle = '#38e8ff';
       ctx.lineWidth = 1.2;
       ctx.beginPath();
       ctx.moveTo(xObs, yBot0);
       ctx.lineTo(xObs, yBot0 + hBot);
       ctx.stroke();
-      ctx.fillStyle = '#00f0ff';
-      ctx.fillText(`u_obs=${uObs.toFixed(2)}`, Math.min(padL + pw - 68, xObs + 4), yBot0 + 12);
+      ctx.fillStyle = '#38e8ff';
+      ctx.fillText(`u_obs=${uObs.toFixed(2)}`, Math.min(padL + pw - 80, xObs + 4), yBot0 + 12);
     }
-    ctx.fillStyle = '#7e93ad';
+    ctx.fillStyle = '#7d889c';
     ctx.fillText('10^0', 10, yBot0 + 10);
     ctx.fillText('10^-5', 6, yBot0 + hBot);
-    ctx.fillText(
+    plotTitle(
+      ctx,
       showsShortcut
-        ? 'LINEAR GAUSSIAN SCORE (crimson) vs GROSS-VITELLS (amber)'
-        : `GROSS-VITELLS (amber) vs EXACT POISSON LLR, ${fmtInt(c3.mc_trials_done)} MC TRIALS (green)`,
-      padL + 6,
-      h - 5
+        ? 'global p(u) · Gaussian score (red) · Gross-Vitells bound (amber)'
+        : `global p(u) · Gross-Vitells bound (amber) · exact Poisson LLR (green) · ${fmtInt(c3.mc_trials_done)} MC trials`,
+      8,
+      yBot0 - 8,
+      pw + padL - 8
     );
+    xTicks(ctx, [0, 6, 12, 18].map((u) => [toX2(u), u ? `${u}` : 'u = 0']), h - 7, padL, padL + pw);
   }
 
   function getActiveCtrlSystem(doc) {
@@ -1482,7 +1514,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     const p = prepCanvas(babCanvas);
     if (!p || !slice) return;
     const { ctx, w, h } = p;
-    const padL = 44, padR = 14, padT = 16, padB = 28;
+    const padL = 44, padR = 14, padT = 22, padB = 36;
     const pw = w - padL - padR;
     const ph = h - padT - padB;
     const toX = (v) => padL + ((v + 1.0) / 2.0) * pw;
@@ -1502,15 +1534,15 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       const y2 = toY(b.y0);
       const st = String(b.status || 'unknown');
       ctx.fillStyle =
-        st === 'safe' ? 'rgba(0, 255, 148, 0.22)'
-          : st === 'unsafe' ? 'rgba(255, 59, 92, 0.24)'
-            : st === 'ball' ? 'rgba(0, 240, 255, 0.28)'
+        st === 'safe' ? 'rgba(52, 211, 153, 0.22)'
+          : st === 'unsafe' ? 'rgba(248, 113, 113, 0.24)'
+            : st === 'ball' ? 'rgba(56, 232, 255, 0.28)'
               : 'rgba(255, 184, 0, 0.34)';
       ctx.strokeStyle =
-        st === 'safe' ? '#00ff94'
-          : st === 'unsafe' ? '#ff3b5c'
-            : st === 'ball' ? '#00f0ff'
-              : '#ffb800';
+        st === 'safe' ? '#34d399'
+          : st === 'unsafe' ? '#f87171'
+            : st === 'ball' ? '#38e8ff'
+              : '#fbbf24';
       ctx.lineWidth = st === 'unknown' ? 1.1 : 0.65;
       ctx.fillRect(x1, y1, Math.max(1, x2 - x1), Math.max(1, y2 - y1));
       ctx.strokeRect(x1, y1, Math.max(1, x2 - x1), Math.max(1, y2 - y1));
@@ -1519,7 +1551,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     // Lyapunov iso-level ellipses centered at origin equilibrium
     const cx = toX(0), cy = toY(0);
     for (const rFrac of [0.18, 0.36, 0.56, 0.76]) {
-      ctx.strokeStyle = 'rgba(0, 240, 255, 0.32)';
+      ctx.strokeStyle = 'rgba(56, 232, 255, 0.32)';
       ctx.lineWidth = 1;
       ctx.setLineDash([3, 3]);
       ctx.beginPath();
@@ -1527,7 +1559,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       ctx.stroke();
       ctx.setLineDash([]);
     }
-    ctx.fillStyle = '#00f0ff';
+    ctx.fillStyle = '#38e8ff';
     ctx.beginPath();
     ctx.arc(cx, cy, 4, 0, Math.PI * 2);
     ctx.fill();
@@ -1546,7 +1578,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       if (isLatest) latestRoll = roll;
 
       // 1. Crimson dead-stick u=0 divergence trajectory
-      ctx.strokeStyle = isLatest ? '#ff3b5c' : 'rgba(255, 59, 92, 0.55)';
+      ctx.strokeStyle = isLatest ? '#f87171' : 'rgba(248, 113, 113, 0.55)';
       ctx.lineWidth = isLatest ? 2.1 : 1.3;
       ctx.setLineDash([5, 3]);
       tracePath(ctx, roll.deadPts, (pt) => toX(pt.q), (pt) => toY(pt.v));
@@ -1560,12 +1592,12 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
           toY(roll.deadPts[mIdx - 1].v),
           toX(roll.deadPts[mIdx].q),
           toY(roll.deadPts[mIdx].v),
-          isLatest ? '#ff3b5c' : 'rgba(255, 59, 92, 0.7)'
+          isLatest ? '#f87171' : 'rgba(248, 113, 113, 0.7)'
         );
       }
 
       // 2. Emerald exported Q4.11 controller stabilization trajectory
-      ctx.strokeStyle = isLatest ? '#00ff94' : 'rgba(0, 255, 148, 0.6)';
+      ctx.strokeStyle = isLatest ? '#34d399' : 'rgba(52, 211, 153, 0.6)';
       ctx.lineWidth = isLatest ? 2.4 : 1.4;
       tracePath(ctx, roll.ctrlPts, (pt) => toX(pt.q), (pt) => toY(pt.v));
       ctx.stroke();
@@ -1577,7 +1609,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
           toY(roll.ctrlPts[mIdx - 1].v),
           toX(roll.ctrlPts[mIdx].q),
           toY(roll.ctrlPts[mIdx].v),
-          isLatest ? '#00ff94' : 'rgba(0, 255, 148, 0.75)'
+          isLatest ? '#34d399' : 'rgba(52, 211, 153, 0.75)'
         );
       }
 
@@ -1596,16 +1628,17 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
 
     if (isIbp) {
       ctx.fillStyle = 'rgba(20, 4, 8, 0.82)';
-      ctx.fillRect(padL + 6, padT + 6, Math.min(pw - 12, 340), 20);
-      ctx.strokeStyle = '#ff3b5c';
+      ctx.fillRect(padL + 6, padT + 6, Math.min(pw - 12, 400), 20);
+      ctx.strokeStyle = '#f87171';
       ctx.lineWidth = 1;
-      ctx.strokeRect(padL + 6, padT + 6, Math.min(pw - 12, 340), 20);
-      ctx.fillStyle = '#ff6b85';
-      ctx.font = '9.5px "Google Sans Code", ui-monospace, monospace';
+      ctx.strokeRect(padL + 6, padT + 6, Math.min(pw - 12, 400), 20);
+      ctx.fillStyle = '#f87171';
+      ctx.font = CHART_FONT;
       ctx.fillText(
         `NAIVE IBP EXPLOSION: ${fig(sysCfg.ibp_safe_pct, fixed(1, '%'))} SAFE vs CROWN ${fig(sysCfg.certified_pct, unit('%'))}`,
         padL + 12,
-        padT + 19
+        padT + 20,
+        Math.min(pw - 24, 388)
       );
     }
 
@@ -1614,15 +1647,19 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     }
 
     // Axes ticks & caption
-    ctx.fillStyle = '#7e93ad';
-    ctx.font = '9px "Google Sans Code", ui-monospace, monospace';
+    ctx.fillStyle = '#7d889c';
+    ctx.font = CHART_FONT;
     ctx.fillText('+1.0', 6, padT + 9);
     ctx.fillText(' 0.0', 6, cy + 3);
+    ctx.fillText('v0', 8, 12);
+    xTicks(ctx, [[toX(-1), '-1.0'], [toX(0), 'q0 = 0.0'], [toX(1), '+1.0']], padT + ph + 14, padL, padL + pw);
     ctx.fillText('-1.0', 6, padT + ph);
-    ctx.fillText(
+    plotTitle(
+      ctx,
       `${plantLabel(sysCfg)} · ${isIbp ? 'NAIVE IBP (BROKEN)' : `CROWN BaB (${fig(sysCfg.certified_pct, unit('%'))})`} · ${fmtInt(sysCfg.leaves_total)} LEAVES`,
-      padL + 8,
-      h - 6
+      padL,
+      h - 5,
+      pw
     );
 
     if (latestRoll) {
@@ -1639,7 +1676,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     const p = prepCanvas(cegisCanvas);
     if (!p || !slice) return;
     const { ctx, w, h } = p;
-    const padL = 48, padR = 14, padT = 14, padB = 24, midGap = 24;
+    const padL = 48, padR = 14, padT = 22, padB = 22, midGap = 34;
     const pw = w - padL - padR;
     const hTop = Math.floor((h - padT - padB - midGap) * 0.5);
     const hBot = h - padT - padB - midGap - hTop;
@@ -1658,17 +1695,18 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       const maxStep = Math.max(1, hist[hist.length - 1].step);
       const toX = (s) => padL + (Math.max(0, s) / maxStep) * pw;
       const toY = (pct) => padT + hTop - (Math.max(0, Math.min(100, pct)) / 100) * (hTop - 8);
-      for (const [key, col] of [['contraction_pct', '#00ff94'], ['cbf_pct', '#00f0ff']]) {
+      for (const [key, col] of [['contraction_pct', '#34d399'], ['cbf_pct', '#38e8ff']]) {
         ctx.strokeStyle = col;
         ctx.lineWidth = 1.8;
         tracePath(ctx, hist.filter((pt) => has(pt[key])), (pt) => toX(pt.step), (pt) => toY(pt[key]));
         ctx.stroke();
       }
     }
-    ctx.fillStyle = '#00ff94';
-    ctx.font = '9px "Google Sans Code", ui-monospace, monospace';
-    ctx.fillText('CONTRACTION % (green) & CBF INVARIANCE % (cyan)', padL + 6, padT + 11);
-    ctx.fillStyle = '#7e93ad';
+    ctx.fillStyle = '#34d399';
+    ctx.font = CHART_FONT;
+    ctx.fillStyle = '#7d889c';
+    plotTitle(ctx, 'contraction % (green), CBF invariance % (cyan) · per GPU step', 8, padT - 8, pw + padL - 8);
+    ctx.fillStyle = '#7d889c';
     ctx.fillText('100%', 8, padT + 9);
     ctx.fillText('0%', 18, padT + hTop);
 
@@ -1686,20 +1724,22 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       ctx.lineTo(toX(covered[covered.length - 1].step), yBot0 + hBot);
       ctx.closePath();
       ctx.fill();
-      ctx.strokeStyle = '#b57bff';
+      ctx.strokeStyle = '#c084fc';
       ctx.lineWidth = 1.9;
       tracePath(ctx, covered, (pt) => toX(pt.step), (pt) => toY(pt.certified_pct));
       ctx.stroke();
     }
-    ctx.fillStyle = '#7e93ad';
-    ctx.fillText('CERTIFIED Q4.11 BaB DOMAIN COVERAGE % vs GPU STEP', padL + 6, h - 5);
+    ctx.fillStyle = '#7d889c';
+    plotTitle(ctx, 'certified Q4.11 BaB domain (%) · per GPU step', 8, yBot0 - 8, pw + padL - 8);
+    ctx.fillText('100%', 8, yBot0 + 9);
+    ctx.fillText('0%', 18, yBot0 + hBot);
   }
 
   function drawMdlPareto(slice) {
     const p = prepCanvas(paretoCanvas);
     if (!p || !slice) return;
     const { ctx, w, h } = p;
-    const padL = 48, padR = 16, padT = 16, padB = 30;
+    const padL = 48, padR = 16, padT = 22, padB = 34;
     const pw = w - padL - padR;
     const ph = h - padT - padB;
 
@@ -1725,7 +1765,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
         }
       }
       if (front.length >= 2) {
-        ctx.strokeStyle = '#ffb800';
+        ctx.strokeStyle = '#fbbf24';
         ctx.lineWidth = 1.8;
         tracePath(ctx, front, (r) => toX(Math.log10(Math.max(1e-3, Number(r.e_phys)))), (r) => toY(Number(r.mdl_bits)));
         ctx.stroke();
@@ -1735,7 +1775,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
         const x = toX(Math.log10(Math.max(1e-3, Number(r.e_phys))));
         const y = toY(Number(r.mdl_bits));
         const isOpt = Boolean(r.is_pareto_opt);
-        const col = isOpt ? '#00ff94' : Number(r.r_t) >= 12 ? '#ff3b5c' : Number(r.r_t) >= 6 ? '#ffb800' : '#00f0ff';
+        const col = isOpt ? '#34d399' : Number(r.r_t) >= 12 ? '#f87171' : Number(r.r_t) >= 6 ? '#fbbf24' : '#38e8ff';
         ctx.fillStyle = col;
         ctx.beginPath();
         ctx.arc(x, y, isOpt ? 6 : 3.8, 0, Math.PI * 2);
@@ -1745,27 +1785,33 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
           ctx.lineWidth = 1.4;
           ctx.stroke();
           ctx.fillStyle = '#eef7ff';
-          ctx.font = '9px "Google Sans Code", ui-monospace, monospace';
-          ctx.fillText(`OPT (Rt=${fmtInt(r.r_t)}, Rs=${fmtInt(r.r_s)})`, Math.min(padL + pw - 96, x + 8), Math.max(padT + 20, y - 5));
+          ctx.font = CHART_FONT;
+          const opt = `OPT (Rt=${fmtInt(r.r_t)}, Rs=${fmtInt(r.r_s)})`;
+          ctx.fillText(opt, Math.min(padL + pw - ctx.measureText(opt).width - 4, x + 8), Math.max(padT + 20, y - 8));
         }
       }
-      ctx.fillStyle = '#7e93ad';
-      ctx.font = '9px "Google Sans Code", ui-monospace, monospace';
+      ctx.fillStyle = '#7d889c';
+      ctx.font = CHART_FONT;
       ctx.fillText(yMax.toFixed(1), 6, padT + 10);
       ctx.fillText(yMin.toFixed(1), 6, padT + ph);
+      ctx.fillText('MDL (bits / sample)', 8, 12);
+      const step = xMax - xMin > 3 ? 1 : 0.5;
+      const ticks = [];
+      for (let v = Math.ceil(xMin / step) * step; v <= xMax; v += step) ticks.push([toX(v), v.toFixed(1)]);
+      xTicks(ctx, ticks, padT + ph + 14, padL, padL + pw);
     } else {
       drawMissing(ctx, `LOOPED TRANSFORMER SWEEP ${NOT_IN_FILE}`, padL + 14, padT + ph * 0.5);
     }
-    ctx.fillStyle = '#7e93ad';
-    ctx.font = '9.5px "Google Sans Code", ui-monospace, monospace';
-    ctx.fillText('log10 3-CHANNEL DISSIPATION E_phys (Landauer + W2 + Hold)', padL + 10, h - 5);
+    ctx.fillStyle = '#7d889c';
+    ctx.font = CHART_FONT;
+    plotTitle(ctx, 'log10 E_phys · Landauer + W2 + hold', padL, h - 5, pw);
   }
 
   function drawMdlSavi(slice) {
     const p = prepCanvas(mdlSaviCanvas);
     if (!p || !slice) return;
     const { ctx, w, h } = p;
-    const padL = 50, padR = 14, padT = 14, padB = 24, midGap = 24;
+    const padL = 50, padR = 14, padT = 22, padB = 22, midGap = 40;
     const pw = w - padL - padR;
     const hTop = Math.floor((h - padT - padB - midGap) * 0.46);
     const hBot = h - padT - padB - midGap - hTop;
@@ -1779,7 +1825,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     const toX1 = (fpr) => padL + (Math.min(maxFpr, Math.max(0, fpr)) / maxFpr) * pw;
     const xVille = toX1(VILLE_ALPHA);
     if (!nullBars.length) drawMissing(ctx, `NULL CALIBRATION ${NOT_IN_FILE}`, padL + 14, padT + hTop * 0.6);
-    ctx.strokeStyle = '#ff3b5c';
+    ctx.strokeStyle = '#f87171';
     ctx.lineWidth = 1.4;
     ctx.setLineDash([4, 3]);
     ctx.beginPath();
@@ -1787,9 +1833,12 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     ctx.lineTo(xVille, padT + hTop);
     ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = '#ff6b85';
-    ctx.font = '9px "Google Sans Code", ui-monospace, monospace';
-    ctx.fillText('VILLE alpha=0.05', Math.min(padL + pw - 90, xVille + 4), padT + 10);
+    ctx.fillStyle = '#f87171';
+    ctx.font = CHART_FONT;
+    ctx.fillText('Ville alpha = 0.05', Math.min(padL + pw - 124, xVille + 4), padT + 12);
+    ctx.fillStyle = '#7d889c';
+    plotTitle(ctx, 'false positive rate under the null · per scoring rule', 8, padT - 8, pw + padL - 8);
+    if (nullBars.some((b) => has(b.fpr))) xTicks(ctx, [[toX1(0), '0'], [toX1(maxFpr), fmtPct(maxFpr)]], padT + hTop + 14, padL, padL + pw);
 
     const isMdlShort = state.mdlMode === 'shortcut';
     const rowH = Math.max(16, Math.min(26, (hTop - 18) / Math.max(1, nullBars.length)));
@@ -1799,10 +1848,10 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       const breach = has(fpr) && fpr > VILLE_ALPHA;
       const dimRow = (isMdlShort && !breach) || (!isMdlShort && breach);
       ctx.fillStyle = breach
-        ? (dimRow ? 'rgba(255, 59, 92, 0.42)' : '#ff3b5c')
+        ? (dimRow ? 'rgba(248, 113, 113, 0.42)' : '#f87171')
         : (b.id === 'unit_chart'
-          ? (dimRow ? 'rgba(0, 240, 255, 0.32)' : '#00f0ff')
-          : (dimRow ? 'rgba(0, 255, 148, 0.32)' : '#00ff94'));
+          ? (dimRow ? 'rgba(56, 232, 255, 0.32)' : '#38e8ff')
+          : (dimRow ? 'rgba(52, 211, 153, 0.32)' : '#34d399'));
       if (has(fpr)) ctx.fillRect(padL, y + 2, Math.max(3, toX1(fpr) - padL), rowH - 6);
       ctx.fillStyle = dimRow ? '#90a4bd' : '#f2f7ff';
       ctx.fillText(`${b.label}  FPR=${fmtPct(fpr)} (${villeVerdict(fpr)})`, padL + 5, y + rowH - 6);
@@ -1815,13 +1864,17 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       const maxE = Math.max(2.5, ...race.flatMap((r) => [r.unit_bdag, r.plain_bdag])) * 1.12;
       const toX2 = (i) => padL + (i / (race.length - 1)) * pw;
       const toY2 = (e) => yBot0 + hBot - (Math.max(0, Math.min(maxE, e)) / maxE) * (hBot - 8);
-      for (const [k, col] of [['unit_bdag', '#00f0ff'], ['plain_bdag', '#00ff94']]) {
+      ctx.fillStyle = '#7d889c';
+      ctx.fillText(maxE.toFixed(1), 8, toY2(maxE) + 4);
+      ctx.fillText('0.0', 8, yBot0 + hBot);
+      xTicks(ctx, [[toX2(0), '1'], [toX2(race.length - 1), `n = ${race.length}`]], h - 7, padL, padL + pw);
+      for (const [k, col] of [['unit_bdag', '#38e8ff'], ['plain_bdag', '#34d399']]) {
         ctx.strokeStyle = isMdlShort ? 'rgba(130, 155, 185, 0.45)' : col;
         ctx.lineWidth = !isMdlShort && k === 'unit_bdag' ? 2.1 : 1.4;
         tracePath(ctx, race, (pt, idx) => toX2(idx), (pt) => toY2(pt[k]));
         ctx.stroke();
       }
-      ctx.fillStyle = isMdlShort ? '#ff6b85' : '#00f0ff';
+      ctx.fillStyle = isMdlShort ? '#f87171' : '#38e8ff';
       ctx.fillText(
         isMdlShort
           ? `NON-KRAFT AST: sum 2^-d = ${fmtNum(mdl.nonkraft_sum, 1)} -> ${fmtPct(nullFpr(mdl, 'non_kraft'))} NULL FPR (its wealth was not recorded)`
@@ -1832,13 +1885,15 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     } else {
       drawMissing(ctx, `SAVI RACE ${NOT_IN_FILE}`, padL + 14, yBot0 + hBot * 0.5);
     }
-    ctx.fillStyle = '#7e93ad';
-    ctx.fillText(
+    ctx.fillStyle = '#7d889c';
+    plotTitle(
+      ctx,
       isMdlShort
-        ? 'BROKEN SUPERMARTINGALE (sum 2^-d > 1 INFLATES NULL WEALTH)'
-        : 'SAVI log10(E_n) WEALTH RACE WITH U_Z^-1 DIMENSIONAL BOOST',
-      padL + 6,
-      h - 5
+        ? 'log10 E_n · sum 2^-d > 1: not a supermartingale'
+        : 'log10 E_n · SAVI wealth · unit boost U_Z^-1',
+      8,
+      yBot0 - 8,
+      pw + padL - 8
     );
   }
 
@@ -1886,7 +1941,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       const top = domEl('div', 'lsw-canary-top');
       top.append(
         domEl('span', '', `[${c.lane || 'GUARD'}] ${c.name || c.id}`),
-        domEl('span', isKilled(c) ? 'lsw-pill is-rose' : 'lsw-pill is-amber', verdictOf(c))
+        domEl('span', isKilled(c) ? 'lsw-pill is-live' : 'lsw-pill is-amber', verdictOf(c))
       );
       row.append(top, domEl('div', 'lsw-canary-sub', c.detail || ''));
       canaryList.appendChild(row);
