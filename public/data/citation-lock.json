@@ -1,11 +1,11 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2026-12-27T18:19:47Z",
+  "generated_at_utc": "2026-12-27T18:34:35Z",
   "sources": {
     "references_bib_sha256": "a5e71dcc3b5c8f7095985b4c3ce7b8818c6e961ed82b5560724553d966dac865",
     "tag_registry_sha256": "a2a3a57312c9a45a1b1d967586669b1c3b97cf03ee55b00335bd2077992050cd",
-    "validation_dois_sha256": "a7a8d824e2beb7c30afb4cbf7f9ac9ea5d1793efe1452a0ce6dfd4695c0520d7",
-    "validation_doi_count": 195,
+    "validation_dois_sha256": "dc6624807775f7861fd656a5f178d99d55b8e71ade4e0ce293720c4c9e83d2b5",
+    "validation_doi_count": 196,
     "references_bib_count": 481,
     "total_canonical_entries": 693
   },
@@ -15735,12 +15735,15 @@
       "identifier": "10.1103/physrevx.15.011034",
       "stores": [
         "TagRegistry.lean",
-        "references.bib"
+        "references.bib",
+        "validation"
       ],
       "bib_keys": [
         "Vermeulen2025GQuEST"
       ],
-      "files": [],
+      "files": [
+        "PhysProof/Validation/QuantumGravity/GeontropicInterferometry.lean"
+      ],
       "source_sha256": "12454c4c6ec07ede0b5e298af58de2a107e55c42e733fdb6fea2cc3e34fe398a",
       "status": "verified",
       "retracted": false,
