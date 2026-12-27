@@ -1558,12 +1558,23 @@ UNPROVED_PLACEHOLDER_ORIGIN_MODULES: dict[str, frozenset[str]] = {
     "PhysProof.Physics.Quantum.WheelerDeWitt": frozenset({
         "HartleHawkingNoBoundaryHolds.placeholder",
     }),
+    "PhysProof.Foundations.Metatheory.Soundness": frozenset({
+        "typeCheck_sound",
+    }),
+    "PhysProof.Foundations.Metatheory.SheafOfSorries": frozenset({
+        "correspondence_falsifier_axiom_discharged_to_H2",
+        "correspondence_falsifier_specified_to_H1",
+    }),
 }
 
 
-# Frontier .placeholder axioms withdrawn/deleted without discharging the underlying
-# conjecture in their origin module (even when locked via `assert_axiom_retired` in
-# RootGates.lean so the deleted constant cannot silently return).
+# Axioms withdrawn or replaced by narrower theorems without proving the original
+# statement (23 withdrawn + 1 narrower replacement BondIsBekenstein.placeholder in
+# the combined proofs landing), even when locked via `assert_axiom_retired` in
+# RootGates.lean so none can silently return. New proof modules (KleitmanRothschild,
+# SpinfoamBoundary, BarrettCrane10j, BenincasaDowker2D, VerifiedTypeInference*,
+# SheafOfSorriesFalsifier) are distinct modules and stay credited for what they prove
+# themselves; only removing these axioms from their origin modules must not raise a score.
 WITHDRAWN_UNPROVED_PLACEHOLDERS: frozenset[str] = frozenset({
     "PregeometryThesisHolds.placeholder",
     "BitsToGeometryHolds.placeholder",
@@ -1582,14 +1593,22 @@ WITHDRAWN_UNPROVED_PLACEHOLDERS: frozenset[str] = frozenset({
     "CdtSpectralDimensionReductionHolds.placeholder",
     "HartleHawkingNoBoundaryHolds.placeholder",
     "ItFromBitHandlesContinuousSymmetriesHolds.placeholder",
+    "KleitmanRothschildHolds.placeholder",
+    "SpinfoamBoundaryHolds.placeholder",
+    "BarrettCraneAmplitudeHolds.placeholder",
+    "BDActionContinuumLimitHolds.placeholder",
+    "typeCheck_sound",
+    "correspondence_falsifier_axiom_discharged_to_H2",
+    "correspondence_falsifier_specified_to_H1",
 })
 
 
 def collect_unproved_retired_placeholders(repo: Path) -> set[str]:
-    """Return short placeholder axiom names listed in retiredFrontierResearchItems (or
-    withdrawnFrontierPlaceholderItems) that were deleted/withdrawn without discharging
-    the underlying claim — either lacking an `assert_axiom_retired` lock or explicitly
-    recorded as withdrawn without proof."""
+    """Return short axiom names that were deleted, withdrawn, or replaced by a narrower
+    statement without discharging the original claim — covering (1) frontier placeholders
+    in retiredFrontierResearchItems lacking an `assert_axiom_retired` lock, and (2) any
+    retired/locked axiom (frontier or unlisted metatheory) in WITHDRAWN_UNPROVED_PLACEHOLDERS
+    or `withdrawnFrontierPlaceholderItems`."""
     ax_lists_p = repo / "PhysProof" / "Axioms" / "AxiomLists.lean"
     root_gates_p = repo / "PhysProof" / "Validation" / "RootGates.lean"
     if not ax_lists_p.is_file() or not root_gates_p.is_file():
@@ -1600,14 +1619,18 @@ def collect_unproved_retired_placeholders(repo: Path) -> set[str]:
     retired_frontier = set(re.findall(r'"([^"]+)"', m.group(1))) if m else set()
     mw = re.search(r"def\s+withdrawnFrontierPlaceholderItems\s*:\s*List String\s*:=\s*\[(.*?)\]", ax_txt, re.S)
     explicit_withdrawn = set(re.findall(r'"([^"]+)"', mw.group(1))) if mw else set()
-    proved_shorts = {_short_axiom_name(x) for x in re.findall(r'assert_axiom_retired\s+"([^"]+)"', rg_txt)}
-    unproved = {
+    retired_gate_shorts = {
+        _short_axiom_name(x)
+        for x in re.findall(r'assert_axiom_retired\s+"([^"]+)"', rg_txt)
+    }
+    unproved_unlocked = {
         x
         for x in retired_frontier
-        if (x.endswith(".placeholder") or "Holds" in x)
-        and (x not in proved_shorts or x in WITHDRAWN_UNPROVED_PLACEHOLDERS or x in explicit_withdrawn)
+        if (x.endswith(".placeholder") or "Holds" in x) and x not in retired_gate_shorts
     }
-    return unproved | explicit_withdrawn
+    retired_all_shorts = retired_frontier | retired_gate_shorts
+    withdrawn_locked = retired_all_shorts & (WITHDRAWN_UNPROVED_PLACEHOLDERS | explicit_withdrawn)
+    return unproved_unlocked | withdrawn_locked | explicit_withdrawn
 
 
 def compute_purity_and_placeholder_flags(

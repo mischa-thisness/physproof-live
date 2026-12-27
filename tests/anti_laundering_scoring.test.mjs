@@ -122,83 +122,173 @@ with tempfile.TemporaryDirectory() as td:
   assert.equal(res.score_after, res.score_before);
 });
 
-test('Wave 1B anti-laundering: withdrawn placeholders locked with assert_axiom_retired still give 0.0 score rise while proved retirements stay credited', () => {
+test('Wave 1B anti-laundering: all 24 withdrawn/narrower-replaced axioms give 0.0 score rise on origin modules while new proof modules and historical proved retirements stay credited', () => {
   const res = runPy(`
-import json, tempfile
+import json, re, subprocess, tempfile
 from pathlib import Path
 import metadata_v2 as m2
+
+expected_24 = sorted([
+    "BDActionContinuumLimitHolds.placeholder",
+    "BarrettCraneAmplitudeHolds.placeholder",
+    "BitCountDeterminesDimensionHolds.placeholder",
+    "BitsToGeometryHolds.placeholder",
+    "BondIsBekenstein.placeholder",
+    "BootstrapHolds.placeholder",
+    "CdtPhaseStructureHolds.placeholder",
+    "CdtSpectralDimensionReductionHolds.placeholder",
+    "EntanglementIsGeometryHolds.placeholder",
+    "GeometryToGravityHolds.placeholder",
+    "GravityToMatterHolds.placeholder",
+    "HartleHawkingNoBoundaryHolds.placeholder",
+    "HolographicPrincipleHolds.placeholder",
+    "ItFromBitHandlesContinuousSymmetriesHolds.placeholder",
+    "KleitmanRothschildHolds.placeholder",
+    "LawWithoutLawHolds.placeholder",
+    "PregeometryThesisHolds.placeholder",
+    "ReggeParallelsWilsonHolds.placeholder",
+    "SpinfoamBoundaryHolds.placeholder",
+    "SpontaneousDimensionalReductionHolds.placeholder",
+    "UniverseBitCountBoundHolds.placeholder",
+    "correspondence_falsifier_axiom_discharged_to_H2",
+    "correspondence_falsifier_specified_to_H1",
+    "typeCheck_sound",
+])
+
+origin_modules = [
+    "PhysProof.Targets.PregeometryTarget",
+    "PhysProof.Targets.HolographicEntropy",
+    "PhysProof.Physics.QFT.Constructive.SymmetryRecovery",
+    "PhysProof.Foundations.Pregeometry.BenincasaDowkerAction",
+    "PhysProof.Foundations.Pregeometry.CausalDynamicalTriangulations",
+    "PhysProof.Foundations.Pregeometry.DimensionalEmergence",
+    "PhysProof.Foundations.Pregeometry.FaithfulEmbedding",
+    "PhysProof.Foundations.Pregeometry.ReggeCalculus",
+    "PhysProof.Foundations.Pregeometry.SpinfoamModel",
+    "PhysProof.Foundations.Pregeometry.TensorNetwork",
+    "PhysProof.Physics.Quantum.WheelerDeWitt",
+    "PhysProof.Foundations.Metatheory.Soundness",
+    "PhysProof.Foundations.Metatheory.SheafOfSorries",
+]
+
+new_proof_modules = [
+    "PhysProof.Foundations.Pregeometry.KleitmanRothschild",
+    "PhysProof.Foundations.Pregeometry.SpinfoamBoundary",
+    "PhysProof.Foundations.Pregeometry.BarrettCrane10j",
+    "PhysProof.Foundations.Pregeometry.BenincasaDowker2D",
+    "PhysProof.Foundations.Metatheory.VerifiedTypeInference",
+    "PhysProof.Foundations.Metatheory.SheafOfSorriesFalsifier",
+]
 
 with tempfile.TemporaryDirectory() as td:
     repo = Path(td)
     (repo / "PhysProof" / "Axioms").mkdir(parents=True)
     (repo / "PhysProof" / "Validation").mkdir(parents=True)
 
-    # Simulate claude/proofs-stack: withdrawn placeholders ARE in both retiredFrontierResearchItems
-    # AND assert_axiom_retired, alongside genuinely proved retirements like KleitmanRothschildHolds.
+    frontier_21 = [x for x in expected_24 if x.endswith(".placeholder")]
+    ret_frontier = ", ".join(f'"{x}"' for x in ["CasiniBoundHolds.placeholder"] + frontier_21)
     (repo / "PhysProof" / "Axioms" / "AxiomLists.lean").write_text(
-        'def retiredFrontierResearchItems : List String := ['
-        '"CasiniBoundHolds.placeholder", '
-        '"KleitmanRothschildHolds.placeholder", '
-        '"PregeometryThesisHolds.placeholder", '
-        '"HolographicPrincipleHolds.placeholder", '
-        '"LawWithoutLawHolds.placeholder"]\\n',
+        f'def retiredFrontierResearchItems : List String := [{ret_frontier}]\\n',
         encoding="utf-8",
     )
+    rg_lines = ['assert_axiom_retired "PhysProof.HolographicEntropy.CasiniBoundHolds.placeholder"'] + [
+        f'assert_axiom_retired "PhysProof.Retired.{x}"' for x in expected_24
+    ]
     (repo / "PhysProof" / "Validation" / "RootGates.lean").write_text(
-        'assert_axiom_retired "PhysProof.HolographicEntropy.CasiniBoundHolds.placeholder"\\n'
-        'assert_axiom_retired "PhysProof.Pregeometry.KleitmanRothschildHolds.placeholder"\\n'
-        'assert_axiom_retired "PhysProof.PregeometryTarget.PregeometryThesisHolds.placeholder"\\n'
-        'assert_axiom_retired "PhysProof.HolographicEntropy.HolographicPrincipleHolds.placeholder"\\n'
-        'assert_axiom_retired "PhysProof.Pregeometry.LawWithoutLawHolds.placeholder"\\n',
+        "\\n".join(rg_lines) + "\\n",
         encoding="utf-8",
     )
     unproved = m2.collect_unproved_retired_placeholders(repo)
-    _, hu_pg, sk_pg = m2.compute_purity_and_placeholder_flags(
-        mpath="PhysProof.Targets.PregeometryTarget",
-        axioms_known=True,
-        custom_axioms=[],
-        prev_axioms=[],
-        has_sorry=False,
-        uses_nd=False,
-        is_probe_degen_dom=False,
-        unproved_retired_placeholders=unproved,
-    )
-    _, hu_he, sk_he = m2.compute_purity_and_placeholder_flags(
-        mpath="PhysProof.Targets.HolographicEntropy",
-        axioms_known=True,
-        custom_axioms=[],
-        prev_axioms=[],
-        has_sorry=False,
-        uses_nd=False,
-        is_probe_degen_dom=False,
-        unproved_retired_placeholders=unproved,
-    )
-    _, hu_kr, sk_kr = m2.compute_purity_and_placeholder_flags(
-        mpath="PhysProof.Foundations.Pregeometry.KleitmanRothschild",
-        axioms_known=True,
-        custom_axioms=[],
-        prev_axioms=[],
-        has_sorry=False,
-        uses_nd=False,
-        is_probe_degen_dom=False,
-        unproved_retired_placeholders=unproved,
-    )
+
+    origin_results = {}
+    for mpath in origin_modules:
+        _, hu, sk = m2.compute_purity_and_placeholder_flags(
+            mpath=mpath,
+            axioms_known=True,
+            custom_axioms=[],
+            prev_axioms=[],
+            has_sorry=False,
+            uses_nd=False,
+            is_probe_degen_dom=False,
+            unproved_retired_placeholders=unproved,
+        )
+        eta = m2.compute_epistemic_eta(
+            has_toy_or_stmt=False,
+            has_opaque_placeholder=False,
+            has_unproved_retired_placeholder=hu,
+            is_probe_degen_dom=False,
+            has_custom_axioms=False,
+            has_sorry=False,
+        )
+        origin_results[mpath] = {"hu": hu, "sk": sk, "eta": eta}
+
+    new_results = {}
+    for mpath in new_proof_modules:
+        _, hu, sk = m2.compute_purity_and_placeholder_flags(
+            mpath=mpath,
+            axioms_known=True,
+            custom_axioms=[],
+            prev_axioms=[],
+            has_sorry=False,
+            uses_nd=False,
+            is_probe_degen_dom=False,
+            unproved_retired_placeholders=unproved,
+        )
+        eta = m2.compute_epistemic_eta(
+            has_toy_or_stmt=False,
+            has_opaque_placeholder=False,
+            has_unproved_retired_placeholder=hu,
+            is_probe_degen_dom=False,
+            has_custom_axioms=False,
+            has_sorry=False,
+        )
+        new_results[mpath] = {"hu": hu, "sk": sk, "eta": eta}
+
+    # Optional live-git parity check when sibling PhysProof checkout has both commits
+    git_diff_24 = None
+    pp_dir = Path("..").resolve() / "PhysProof"
+    if (pp_dir / ".git").exists():
+        def has_ref(r):
+            return subprocess.run(["git", "-C", str(pp_dir), "rev-parse", "--verify", "--quiet", r],
+                                  capture_output=True).returncode == 0
+        if has_ref("c187149c") and has_ref("b924176f"):
+            def live_set(ref):
+                al = subprocess.check_output(
+                    ["git", "-C", str(pp_dir), "show", f"{ref}:PhysProof/Axioms/AxiomLists.lean"],
+                    text=True,
+                )
+                def ls(name):
+                    m = re.search(rf"def\\s+{re.escape(name)}\\s*:\\s*List String\\s*:=\\s*\\[(.*?)\\]", al, re.S)
+                    return set(re.findall(r'"([^"]+)"', m.group(1))) if m else set()
+                return (ls("mathlibDebtItems") - ls("retiredMathlibDebtItems")) | (
+                    ls("frontierResearchItems") - ls("retiredFrontierResearchItems")
+                ) | ls("unlistedLiveAxiomItems")
+            git_diff_24 = sorted(live_set("c187149c") - live_set("b924176f"))
+
     print(json.dumps({
-        "unproved": sorted(unproved),
-        "hu_pg": hu_pg, "sk_pg": sk_pg,
-        "hu_he": hu_he, "sk_he": sk_he,
-        "hu_kr": hu_kr, "sk_kr": sk_kr,
+        "list_24": sorted(m2.WITHDRAWN_UNPROVED_PLACEHOLDERS),
+        "expected_24": expected_24,
+        "collected": sorted(unproved),
+        "casini_flagged": "CasiniBoundHolds.placeholder" in unproved,
+        "origin_results": origin_results,
+        "new_results": new_results,
+        "git_diff_24": git_diff_24,
     }))
 `);
-  assert.deepEqual(res.unproved, [
-    'HolographicPrincipleHolds.placeholder',
-    'LawWithoutLawHolds.placeholder',
-    'PregeometryThesisHolds.placeholder',
-  ]);
-  assert.equal(res.hu_pg, true);
-  assert.equal(res.sk_pg, 0.0);
-  assert.equal(res.hu_he, true);
-  assert.equal(res.sk_he, 0.0);
-  assert.equal(res.hu_kr, false);
-  assert.equal(res.sk_kr, 10.0);
+  assert.deepEqual(res.list_24, res.expected_24);
+  assert.deepEqual(res.collected, res.expected_24);
+  assert.equal(res.casini_flagged, false);
+  if (res.git_diff_24 !== null) {
+    assert.deepEqual(res.list_24, res.git_diff_24);
+  }
+  for (const [mpath, r] of Object.entries(res.origin_results)) {
+    assert.equal(r.hu, true, `${mpath} must remain flagged as unproved-withdrawn`);
+    assert.equal(r.sk, 0.0, `${mpath} sk_pure must stay 0.0`);
+    assert.equal(r.eta, 0.2, `${mpath} eta must stay 0.20`);
+  }
+  for (const [mpath, r] of Object.entries(res.new_results)) {
+    assert.equal(r.hu, false, `new module ${mpath} must NOT be penalized for withdrawn placeholder`);
+    assert.equal(r.sk, 10.0, `new module ${mpath} sk_pure must get full credit`);
+    assert.equal(r.eta, 1.0, `new module ${mpath} eta must get full credit`);
+  }
 });
