@@ -2606,7 +2606,8 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       octx.font = canvasFont();
       const hintW = measureCachedWidth(octx, lensHint);
       const stackHint = legendNeedW + hintW + 18 > cssW;
-      const barH = stackHint ? Math.max(40, cssH * 0.125) : Math.max(24, cssH * 0.082);
+      // The strip ends above the first row of blocks: it is painted over them.
+      const barH = stackHint ? Math.max(34, BLOCK_DEFS[0].y * cssH - 2) : Math.max(24, cssH * 0.082);
       octx.fillStyle = 'rgba(2, 5, 10, 0.90)';
       octx.fillRect(0, 0, cssW, barH);
       octx.strokeStyle = '#151c27';

@@ -122,7 +122,10 @@ test('Rust no_std SIMD128 PPL3 multi-term search, composable filters, depth/scop
   const wholeHits = searchV3('', { scope: 0 }); // whole
   assert.ok(toyHits > 0, `Expected >0 toy_model scoped modules, got ${toyHits}`);
   assert.ok(clauseHits > 0, `Expected >0 clauses scoped modules, got ${clauseHits}`);
-  assert.ok(condHits > 0, `Expected >0 conditional_on scoped modules, got ${condHits}`);
+  // No headline has to be conditional: since the PCT theorem was proved, none is. The filter must agree with the ledger.
+  const condMods = new Set(JSON.parse(fs.readFileSync(TAGS_PATH, 'utf8')).scopes.filter((s) => s.grade === 'conditional_on').map((s) => s.module));
+  assert.equal(condHits > 0, condMods.size > 0, `The ledger has ${condMods.size} conditional_on modules, the filter finds ${condHits}`);
+  assert.ok(condHits <= condMods.size, `Expected <=${condMods.size} conditional_on scoped modules, got ${condHits}`);
   assert.ok(
     wholeHits >= 0 && wholeHits <= scopedHits,
     `Expected 0 <= whole-graded headline modules <= ${scopedHits}, got ${wholeHits}`
@@ -630,7 +633,9 @@ test('PP-XXXX tags.json, HeadlineScopeLedger grades, formalization.yaml & Perman
   assert.ok((scCounts.whole ?? -1) >= 0, `Invalid whole scope count: ${scCounts.whole}`);
   assert.ok((scCounts.toy_model ?? 0) > 0, `Expected >0 toy_model entries, got ${scCounts.toy_model}`);
   assert.ok((scCounts.clauses ?? 0) > 0, `Expected >0 clauses entries, got ${scCounts.clauses}`);
-  assert.ok((scCounts.conditional_on ?? 0) > 0, `Expected >0 conditional_on entries, got ${scCounts.conditional_on}`);
+  for (const grade of ['whole', 'clauses', 'special_case', 'conditional_on', 'toy_model', 'refutes']) {
+    assert.equal(scCounts[grade] ?? 0, tagsDoc.scopes.filter((s) => s.grade === grade).length, `scope_counts.${grade} differs from the ledger's entries`);
+  }
   const scSum = Object.values(scCounts).reduce((a, b) => a + b, 0);
   assert.equal(scSum, tagsDoc.scopes.length, `scope_counts sum (${scSum}) !== scopes.length (${tagsDoc.scopes.length})`);
   for (const sc of tagsDoc.scopes) {
@@ -2520,7 +2525,7 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   // 1. Compiled chronicle.json & history.json schema + invariants
   assert.equal(chronicleDoc.schema, 'ppl-chronicle-v1');
   assert.ok(Array.isArray(chronicleDoc.milestones) && chronicleDoc.milestones.length >= 6, 'chronicle.json must have >= 6 milestones');
-  assert.equal(chronicleDoc.milestones[0].id, 'causal-order-fixes-spacetime', 'Latest milestone must be causal-order-fixes-spacetime');
+  assert.equal(chronicleDoc.milestones[0].id, 'pct-theorem-proved', 'Latest milestone must be pct-theorem-proved');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'bands-that-were-not-measurements'), 'bands-that-were-not-measurements must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'pillar-pages-checked-against-their-papers'), 'pillar-pages-checked-against-their-papers must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'free-scalar-field-meets-reconstruction-hypotheses'), 'free-scalar-field-meets-reconstruction-hypotheses must remain in chronicle milestones');
@@ -3401,7 +3406,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.19.86');
+  assert.equal(initJson.result.serverInfo.version, '0.19.89');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3434,7 +3439,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.19.86');
+    assert.equal(doc.version, '0.19.89');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -3814,7 +3819,7 @@ test('Gate 0 Contract Harness (CNL-20261208-E8E3): decoupled SSR_TOKEN_RE across
     assert.ok(m && m[1] === expectedById[id], `SSR_TOKEN_RE broke after additive class/attr refactor on #${id}`);
   }
   const withTagsMeta = { ...sampleMeta, stats: { ...sampleMeta.stats, pillar_tags: 254, pillar_modules: 189, scope_headlines: 181, max_depth: 67 } };
-  const hydratedTags = ssrInjectHeaderMetrics(htmlSrc, withTagsMeta, 'SEA', 'HTTP/3', '0.19.86');
+  const hydratedTags = ssrInjectHeaderMetrics(htmlSrc, withTagsMeta, 'SEA', 'HTTP/3', '0.19.89');
   assert.equal(hydratedTags.match(/id="stat-pillars"[^>]*>([^<]*)</)?.[1], '254 PP');
   assert.equal(hydratedTags.match(/id="stat-pillars-sub"[^>]*>([^<]*)</)?.[1], '189 mod · 181 scoped');
   assert.ok(SSR_TOKEN_RE instanceof RegExp);
@@ -6314,7 +6319,7 @@ test('v0.18.69 lazy audited /vendor.bin PPL3 sidecar (9,054 vendor modules, +0 B
     assert.ok(vi.count >= 9000, `Expected >= 9000 lazy vendor modules, got ${vi.count}`);
     assert.equal(vi.totalSorrys, 0);
     assert.equal(vi.totalAxioms, 0);
-    assert.deepEqual(vi.areas.map((a) => a.name).sort(), ['lake/Mathlib', 'lake/TauCeti', 'vendor/openai-math', 'vendor/openai-pi-exponent'],
+    assert.deepEqual(vi.areas.map((a) => a.name).sort(), ['lake/Mathlib', 'lake/TauCeti', 'vendor/gaussian-field', 'vendor/openai-math', 'vendor/openai-pi-exponent', 'vendor/os-reconstruction'],
       'vendor.bin must list the Mathlib and TauCeti modules PhysProof imports, not only the vendored trees');
 
     const sampleIdx = vi.idForPath('OAI.MeasureTheory.SelfSimilar.SuffixLaw');

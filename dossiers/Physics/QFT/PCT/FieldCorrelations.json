@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Physics.QFT.PCT.FieldCorrelations",
+  "fingerprints": {
+    "decl_sig_sha256": "b67cb6197ad1c585f529cf56abb89b85f2b644e8d75c9b64699e56104728c1ba",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Vacuum expectation values of finitely many fields are boundary values of functions holomorphic in the forward tube.",
+    "formal_envelope": "Finite field multiplets with tempered matrix elements and energy-momentum in the closed forward cone, any number of points.",
+    "proof_engine": "Shows that the Fourier transform vanishes outside the cone and applies the vendored Fourier and Laplace theorems for tubes."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard axioms only. The nuclear theorem and the tube theory come from the public projects OSreconstruction and gaussian-field (Apache-2.0), which are vendored."
+  },
+  "literature": {
+    "bib_keys": [
+      "StreaterWightman1964"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "StreaterWightman1964",
+        "ref": "Benjamin (1964)",
+        "role": "Axioms for quantum fields"
+      },
+      "direct_formalized_source": {
+        "bib_key": "StreaterWightman1964",
+        "ref": "Section 3-3",
+        "role": "Holomorphy of the expectation values"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Stated for all components and all numbers of points at once, with the behaviour under real Lorentz transformations.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not in Mathlib.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "P3r0o0/AxiomaticConstructiveQuantumFieldTheory: PCT for vacuum expectation values from weak local commutativity, and the converse; the antiunitary PCT operator on the Hilbert space; Fermi fields included; spin and statistics. Read, not built here."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "The forward tube for each fixed number of points.",
+      "where_idealization_breaks": [
+        "Without positive energy there is no tube of holomorphy."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Waves that carry only positive energy fade when time gets an imaginary part. That makes the correlations smooth there.",
+    "paper_vs_kernel_trap": "The functions in the tube do not depend on locality. It is not used in this module.",
+    "key_equation_ascii": "W(x) = lim F(x + i eps eta), eta_(k+1) - eta_k in the forward cone",
+    "glossary_anchors": [
+      "cpt-theorem",
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Spectral condition",
+      "formal_binder": "(S : Sys ι H)",
+      "what_breaks_if_dropped": "The Fourier transform is not supported in a cone and the Laplace integral diverges.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.PCT.Sys.G_boundary",
+    "informal_claim": "Each vacuum expectation value is the limit of a function holomorphic in the forward tube.",
+    "key_tactic_idioms": [
+      "DifferentiableOn",
+      "tendsto_nhds_unique"
+    ],
+    "anti_goodhart_lesson": "List the few properties a proof uses and prove the theorem from that list.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend the functions to the extended tube under the complex Lorentz group."
+}

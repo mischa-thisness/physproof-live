@@ -9,7 +9,7 @@
 
 const { parseDispatchEvent } = await import(`./live_gap_sync.js${new URL(import.meta.url).search}`);
 const { node, spanText, stripSvg } = await import(`./live_rows.js${new URL(import.meta.url).search}`);
-const { clockText, isOurs, plainName, splitDescription, targetName } = await import(`./live_machines.js${new URL(import.meta.url).search}`);
+const { clockText, isOurs, plainName, shortRef, splitDescription, targetName } = await import(`./live_machines.js${new URL(import.meta.url).search}`);
 
 export { spanText };
 export const STORY_FILTERS = ['ALL', 'PHYSICS', 'AHA', 'DISPATCH', 'ACTIONS', 'BUILDS', 'AGENTS'];
@@ -85,7 +85,7 @@ const rawTarget = (r) => String(r.target || '').replace(/\s+@\s+[0-9a-f]{7,40}$/
 const joined = (...parts) => parts.filter(Boolean).join(' · ');
 const isGate = (target) => /(RootGates|Gates)\b/.test(String(target || ''));
 
-/** A build at work has an entry too. It stays at the top, because its time is the last sign of life. */
+/** A build at work that has no row above the list. It stays at the top, because its time is the last sign of life. */
 function runningStory(r, seen) {
   const files = builtOf(r);
   const last = endOf(r);
@@ -96,14 +96,17 @@ function runningStory(r, seen) {
   };
 }
 
-/** Builds: one at work and a large one that ended have an entry of their own, the short ones of a day share one. */
-export function storiesFromRuns(runs, { statusOf, notesOf = () => null }) {
+/**
+ * Builds: a large one that ended has an entry of its own, the short ones of a day share one. One at work has an entry
+ * only while no row above the list shows it (`isAbove`).
+ */
+export function storiesFromRuns(runs, { statusOf, notesOf = () => null, isAbove = () => false }) {
   const out = [];
   const short = new Map();
   for (const r of runs) {
     const state = statusOf(r);
     if (state === 'running') {
-      out.push(runningStory(r, notesOf(r.run_id)));
+      if (!isAbove(r.run_id)) out.push(runningStory(r, notesOf(r.run_id)));
       continue;
     }
     if (!isBuild(r)) continue;
@@ -417,10 +420,12 @@ export function createLineStories(room) {
     return out.map((w) => {
       const did = [w.read && plural(w.read, 'file') + ' read', w.edit && plural(w.edit, 'edit'), w.run && plural(w.run, 'command')].filter(Boolean).join(', ');
       const said = w.said.map((t) => firstSentences(t, 160)[0]).filter(Boolean);
-      const title = said.pop() || 'An agent is at work.';
+      let title = said.pop() || 'An agent is at work.';
+      let rest = '';
+      if (w.topic) [, title, rest] = /^(.*?[.!?])(?:\s+(.*))?$/.exec(w.said.at(-1)) || ['', title, ''];
       return {
         ...(said.length || title !== 'An agent is at work.' ? {} : { tech: [joined(w.read && `read ×${num(w.read)}`, w.edit && `edit ×${num(w.edit)}`, w.run && `run ×${num(w.run)}`) || 'tool calls', w.ts - w.start > MIN ? spanText(w.ts - w.start) : ''] }),
-        id: `w${w.seq}`, ts: w.ts, tag: 'WORK', model: w.model, title, body: did ? `${did}${w.ts - w.start > MIN ? ` in ${spanText(w.ts - w.start)}` : ''}.` : '',
+        id: `w${w.seq}`, ts: w.ts, tag: 'WORK', model: w.model, title, body: did ? `${did}${w.ts - w.start > MIN ? ` in ${spanText(w.ts - w.start)}` : ''}.` : rest || '',
         more: said.length ? [['Before that', '']].concat(said.slice(-6).reverse().map((t) => [t])) : [],
         isNote: Boolean(w.topic),
       };
@@ -493,13 +498,15 @@ const WAIT_MS = 10_000;
  * list only shows them.
  */
 export function createStoryList(root, d) {
-  const { room, assetUrl, isVisible, lines, statusOf, notesOf, getSnapshot, loadRun, lookupModule, makeWhoNode, openModule, onCount, onSearchRaw, loadLines, hasLines, source, onGo } = d;
+  const { room, assetUrl, isVisible, lines, statusOf, notesOf, getSnapshot, loadRun, lookupModule, makeWhoNode, openModule, onCount, onSearchRaw, loadLines, hasLines, source, onGo, isAbove } = d;
   const strip = node('div', 'ls-day-strip');
   const list = node('div', 'ls-list');
   list.tabIndex = 0;
   list.setAttribute('role', 'feed');
   list.setAttribute('aria-label', 'Events, newest first');
-  strip.hidden = true;
+  // In the room with the builds it has its place from the start, or the list would jump down when they are counted.
+  strip.hidden = room !== 'main' || Boolean(source);
+  if (!strip.hidden) fillStrip(binsOfDay([], 0), 'Files compiled in the last 24 hours: not known yet', '');
   const head = node('div', 'ls-cols');
   head.append(...['time', 'kind', 'ref', 'result', 'built', 'wall', 'by'].map((name) => {
     const n = node('span', `ls-c-${name}`, name.toUpperCase());
@@ -589,7 +596,7 @@ export function createStoryList(root, d) {
     ];
     if (all.length) {
       // Builds older than the last loaded page would leave a hole, so entries stop there only for builds.
-      out.push(...storiesFromRuns(all, { statusOf, notesOf }), ...storiesToActOn(all, { statusOf, getSnapshot, notesOf, nowMs }));
+      out.push(...storiesFromRuns(all, { statusOf, notesOf, isAbove }), ...storiesToActOn(all, { statusOf, getSnapshot, notesOf, nowMs }));
       // The file list of a large build can be a megabyte, so only the latest three are asked for.
       const large = all.filter((r) => nowMs - endOf(r) < DAY && builtOf(r) >= 300).sort((a, b) => endOf(b) - endOf(a));
       for (const [i, r] of large.entries()) {
@@ -606,11 +613,13 @@ export function createStoryList(root, d) {
     if (source) return void source.drawTop(strip, nowMs);
     const bins = binsOfDay(runs.values(), nowMs);
     const sum = Math.round(bins.reduce((a, b) => a + b, 0));
-    strip.hidden = !sum; // nothing was compiled, or it is not known
-    if (strip.hidden) return;
-    const svg = stripSvg([[bins, 'is-on']], `${num(sum)} files compiled in the last 24 hours, by quarter of an hour`);
+    if (strip.hidden || (!sum && !moreRuns)) return; // no builds in this room, or not known yet
     strip.title = 'Files compiled over the last 24 hours. The files of a build are spread evenly over its time.';
-    strip.replaceChildren(node('span', '', '24 h'), svg, node('span', '', plural(sum, 'file')));
+    fillStrip(bins, `${num(sum)} files compiled in the last 24 hours, by quarter of an hour`, plural(sum, 'file'));
+  }
+
+  function fillStrip(bins, label, count) {
+    strip.replaceChildren(node('span', '', '24 h'), stripSvg([[bins, 'is-on']], label), node('span', '', count));
   }
 
   /** What an entry is about: a Lean module, a build target or an entry of the journal. */
@@ -628,7 +637,7 @@ export function createStoryList(root, d) {
       link.title = s.entry;
       return link;
     }
-    const n = node('span', 'ls-ref', s.ref || '');
+    const n = node('span', 'ls-ref', shortRef(s.ref));
     if (s.ref) n.title = s.ref;
     return n;
   }
@@ -643,7 +652,7 @@ export function createStoryList(root, d) {
     const text = node('div', 'ls-text');
     const [headText, rest] = s.tech || [s.title, s.body];
     text.append(node('b', '', headText), rest ? `${s.tech ? ' · ' : ' '}${rest}` : '');
-    if (s.tech) Object.assign(text.dataset, { tip: `${s.tech.filter(Boolean).join(' · ')}\x1e${s.title} ${s.body}`, tipTitle: s.ref || s.module || s.tag, tipTag: s.tag });
+    if (s.tech) Object.assign(text.dataset, { tip: `${s.tech.filter(Boolean).join(' · ')}\x1e${s.title} ${s.body}`, tipTitle: shortRef(s.ref) || s.module || s.tag, tipTag: s.tag });
     // The column at the end is as wide as a logo. A name goes into the text, in full.
     const model = s.who === 'c' ? 'Claude' : s.who === 'a' ? 'Antigravity' : s.model || '';
     const who = makeWhoNode(model);
@@ -734,7 +743,7 @@ export function createStoryList(root, d) {
       if (d2 !== day) frag.append(node('div', 'ls-day', (day = d2)));
       frag.append(storyNode(s));
     }
-    if (!shown.length && !failed.size) frag.append(node('p', 'ls-empty', isWaiting() ? 'Loading …' : query ? 'No entry has these words.' : 'Nothing of this kind yet.'));
+    if (!shown.length && !failed.size) frag.append(node('p', 'ls-empty', isWaiting() ? 'Loading …' : query ? 'No entry has these words.' : filter === 'BUILDS' && [...runs.keys()].some(isAbove) ? 'The build at work is above. Its result comes here.' : 'Nothing of this kind yet.'));
     if (query) {
       const raw = node('button', 'ls-link', 'Search every stored line');
       raw.type = 'button';

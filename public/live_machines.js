@@ -45,6 +45,9 @@ export function plainName(mod) {
     .trim();
 }
 
+/** The first target, and how many more there are: a column holds one name, the title has them all. */
+export const shortRef = (ref) => { const all = String(ref || '').split(' + '); return all.length > 1 ? `${all[0]} +${all.length - 1}` : all[0]; };
+
 /** What a build makes, in words: `The whole library`, `The final check and 1 more`. */
 export function targetName(target) {
   const all = String(target || '').replace(/\s+@\s+[0-9a-f]{7,40}$/i, '').split(/\s*[+,]\s*|\s+/).filter(Boolean);
@@ -162,6 +165,7 @@ function node(tag, cls = '', text = '') {
   return n;
 }
 
+const targetsOf = (run) => String(run.target || '').replace(/\s+@\s+[0-9a-f]{7,40}$/i, '').split(' + ').filter(Boolean);
 const strong = (text, cls = '') => node('b', cls, text);
 
 /**
@@ -233,6 +237,8 @@ export function createLiveMachines(root, d) {
       p.append(strong(`${head}. `), ...rest);
       box.append(p);
     };
+    const targets = targetsOf(m.run);
+    if (targets.length > 1) add('Targets', targets.join(', '));
     const h = m.host;
     const smp = m.snap?.samples?.at(-1);
     const cpu = smp?.cpu_pct ?? m.run.last_cpu_pct;
@@ -302,8 +308,10 @@ export function createLiveMachines(root, d) {
     head.setAttribute('aria-expanded', String(open));
     head.dataset.lmKey = m.run.run_id;
     head.dataset.tipKey = 'machines.row';
-    const name = node('span', 'lm-name', String(m.run.target || '').replace(/\s+@\s+[0-9a-f]{7,40}$/i, '') || 'lake build');
-    head.append(createBrandLogo(m.host), name, node('span', 'lm-state', statusText(m, nowMs)));
+    const targets = targetsOf(m.run);
+    // The number has a place of its own, so that a narrow window cuts the name and not the number.
+    const name = node('span', 'lm-name', targets[0] || 'lake build');
+    head.append(createBrandLogo(m.host), name, ...(targets.length > 1 ? [node('span', 'lm-plus', `+${targets.length - 1}`)] : []), node('span', 'lm-state', statusText(m, nowMs)));
     if (m.running) {
       const clock = node('span', 'lm-clock', clockText(elapsed(m, nowMs)));
       clocks.push({ clock, startTs: m.startTs });
@@ -393,7 +401,7 @@ export function createLiveMachines(root, d) {
       }
       draw();
     },
-    /** Whether this build has a row here, so that the feed below does not repeat it. */
+    /** Whether this build has a row here as one at work, so that the feed below does not repeat it. */
     shows: (runId) => effectiveRunStatus(known.get(runId)) === 'running',
   };
 }

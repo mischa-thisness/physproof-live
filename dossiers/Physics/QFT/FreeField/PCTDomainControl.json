@@ -24,7 +24,7 @@
       "PhysProof.PCTDomainControl.not_forall_hermitianCyclic_domain_preserving_cpt",
       "PhysProof.PCTDomainControl.waveTheory_no_domain_preserving_cpt"
     ],
-    "audit_notes": "Standard axioms only. A control for the wording of the axiom, not a new physical result."
+    "audit_notes": "Standard axioms only. A control for the wording of the PCT theorem, not a new physical result."
   },
   "literature": {
     "bib_keys": [
@@ -40,7 +40,7 @@
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
         "ref": "Physics.QFT.FreeField.PCTDomainControl",
-        "role": "Control for the repaired axiom"
+        "role": "Control for the wording of the theorem"
       },
       "modern_refinements": []
     },

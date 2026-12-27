@@ -120,8 +120,8 @@
           "repo": "physproof",
           "path": "CHANGELOG.md",
           "label": "PhysProof CHANGELOG.md (C4)",
-          "url": "/?src=CHANGELOG.md&repo=physproof&line=522",
-          "line": 522,
+          "url": "/?src=CHANGELOG.md&repo=physproof&line=544",
+          "line": 544,
           "kind": "md"
         }
       ],
@@ -1560,8 +1560,8 @@
           "repo": "system",
           "path": "silicon/PhysProofSoC/Cmos0.lean",
           "label": "Cmos0.lean (Buridan No-Go)",
-          "url": "/?src=silicon/PhysProofSoC/Cmos0.lean&repo=system&line=956",
-          "line": 956
+          "url": "/?src=silicon/PhysProofSoC/Cmos0.lean&repo=system&line=958",
+          "line": 958
         },
         {
           "repo": "live",

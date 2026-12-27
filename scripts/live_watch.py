@@ -43,6 +43,7 @@ AT_WORK_S = 900  # a machine that got no command for longer is not counted
 SILENT_S = 600
 ROUND_S = 60
 QUIET_S = 300  # at most one note in this time for each topic
+SESSION_QUIET_S = 900  # and for the counts of sessions, which say less
 RESULT_RE = re.compile(r"^passed (\d+), failed (\d+)(?:, blocked (\d+))?", re.M)
 ERRORS = "-errors"  # the branch with the compiler's output for the branch of the same name
 AGENT_RE = re.compile(r"(?P<claude>claude)[/-]|(?P<gemini>neon|gemini|agy|antigravity)[/-]")
@@ -166,6 +167,9 @@ class Watch:
                 commits = api(f"{repo}/compare/{old}...{new}")["commits"]
             except subprocess.CalledProcessError:  # the branch was rewritten
                 commits = [api(f"{repo}/commits/{new}")]
+            if branch != "main" and any(len(c.get("parents", ())) > 1 for c in commits):  # main was merged in: its commits aren't this branch's
+                own = {c["sha"] for c in api(f"{repo}/compare/main...{new}")["commits"]}
+                commits = [c for c in commits if c["sha"] in own]
         else:
             commits = [api(f"{repo}/commits/{new}")]
         wait["messages"] += [c["commit"]["message"] for c in commits]
@@ -218,11 +222,11 @@ class Watch:
         out = []
         for repo, t in self.state["steps"].items():
             key = f"session:{repo}"
-            if now - self.state["posted"].get(key, 0) < QUIET_S:
+            if now - self.state["posted"].get(key, 0) < SESSION_QUIET_S:
                 continue
             did = [f"{plural(t['read'], 'file')} read"] if t.get("read") else []
             did += [plural(t[k], k[:-1]) for k in ("edits", "commands") if t.get(k)]
-            out.append((key, note_event(f"{REPOS[repo]}, on a computer", f"{', '.join(did)} since the last note.")))
+            out.append((key, note_event(f"{REPOS[repo]}, on a computer", f"{', '.join(did)} since the last note.", is_draft=False)))  # only numbers, so nothing to review
         return out
 
     # -- Colab machines ---------------------------------------------------------------------------------------------------

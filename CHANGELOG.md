@@ -5,6 +5,45 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.89] - 2026-12-27
+
+### Added
+- **Pages for the Proof of the PCT Theorem (`dossiers/Physics/QFT/PCT/`):** 6 new pages, one for each new module. They name the assumptions: Bose fields, full locality, and boost matrices that extend to complex rapidities.
+- **Journal Entry (`chronicle/milestones.json`):** the PCT theorem is proved, no longer assumed. The entry of 23 December on the corrected statement points to it.
+
+### Changed
+- **Page Data (`public/data/`):** from the full build of PhysProof `fd6c08fb`. 41 axioms are left, two fewer than before; 33 open proofs, as before.
+- **Texts That Called the PCT Theorem an Axiom (`dossiers/Physics/QFT/`, `public/glossary_data.js`):** 6 pages and the glossary are corrected. The page of `CPTTheorem` says that one axiom is proved without its empty clause on Jost points, and that the other said almost nothing and is replaced by a real statement.
+- **Tests of the Headline Grades (`tests/wasm_and_worker.test.mjs`):** they compare every grade's count with the ledger. Before, they wanted at least one `conditional_on` headline, and none is left.
+
+### Fixed
+- **Live Feed While It Loads (`public/live_stories.js`, `tests/live_rooms_layout.test.mjs`):** the list no longer jumps down by a line. The "24 h" strip above it has its place from the start and is filled in once the builds are counted.
+
+## [0.19.88] - 2026-12-27
+
+### Added
+- **Pages for the Proof of the Reconstruction Theorem (`dossiers/Physics/QFT/Reconstruction/`):** 16 new pages, one for each new module. They say what is ours and what comes from the public project OSreconstruction, and that the mass gap is put in, not derived.
+- **Journal Entry (`chronicle/milestones.json`):** the theorem of Osterwalder and Schrader is proved for real Bose fields with a mass gap.
+- **Source Links and Vendor Folders (`public/index_toolbar.js`, `public/lean_viewer.js`, `src/source_registry.ts`):** the two new vendored libraries, `os-reconstruction` (682 files) and `gaussian-field` (35 files).
+
+### Changed
+- **Page Data (`public/data/`):** from the full build of PhysProof `8029ab17`. 43 axioms are left, one fewer than before; 33 open proofs, as before.
+- **Texts That Called the Reconstruction an Axiom (`dossiers/`):** 12 more pages are corrected. The page on the chain of steps to Yang-Mills theory and the page on grand unification lose cut-off or outdated sentences.
+
+### Fixed
+- **Live Feed on a Phone (`public/live_panel.css`, `tests/live_rooms_layout.test.mjs`):** the name of a build has a line of its own. It broke in the middle of words in a narrow column.
+- **A Build at Work Shown Once (`public/live_stories.js`, `public/live_machines.js`, `public/live_panel.css`, `public/live_ui.js`):** the list leaves out a build that has a row above it. Its result comes to the list as before. The row above names the first target and the number of others, and "More" has them all.
+
+## [0.19.87] - 2026-12-27
+
+### Changed
+- **What Is Proved About the Processor (`public/lab_core.js`, `crates/physproof-tips/src/catalog.rs`):** `#lab/core` says that interrupts are now proved for a larger circuit that contains the one on the page, that the page runs without them, that all interrupts go to machine mode, and that the version with a timer has no Verilog. It goes online together with the interrupts in `physproof-system`.
+
+### Fixed
+- **Builds With Many Targets in the Live Feed (`public/live_stories.js`):** the REF column names the first module and how many more there are. The title has all of them.
+- **Chip Drawing on a Phone (`public/soc_ui.js`):** the legend no longer covers the top of the first row of blocks.
+- **Notes in the Live Feed (`public/live_stories.js`, `scripts/live_watch.py`):** only the first sentence of a note is its title. Commits that reach a branch by merging `main` are not counted as its own. The counts of a computer's sessions come at most every 15 minutes and are no longer called a draft.
+
 ## [0.19.86] - 2026-12-27
 
 ### Added
