@@ -1152,7 +1152,7 @@ html.is-graph-ambient #graph-stage {
 .g-grp { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; min-width: 0; }
 .g-grp > .lab-t { margin-right: 4px; color: var(--ink-2); }
 .g-search-wrap { flex: 1 1 220px; width: 240px; max-width: 280px; }
-.g-search { width: 100%; height: var(--ctrl-h); padding: 0 48px 0 8px; background: #000; color: var(--ink); border: 1px solid var(--rule-bright); border-radius: var(--radius-ctrl); font: 400 var(--fs-s)/1.2 var(--font); }
+.g-search { width: 100%; height: var(--ctrl-h); padding: 0 8px; background: #000; color: var(--ink); border: 1px solid var(--rule-bright); border-radius: var(--radius-ctrl); font: 400 var(--fs-s)/1.2 var(--font); }
 .g-search::placeholder { color: var(--ink-3); }
 .g-search-cnt { position: absolute; right: 7px; font-size: var(--fs-s); color: var(--live); pointer-events: none; }
 .g-group-select { height: var(--ctrl-h); max-width: 176px; padding: 0 8px; background: #000; color: var(--ink-1); border: 1px solid var(--rule-bright); border-radius: var(--radius-ctrl); font: 400 var(--fs-s)/1.2 var(--font); cursor: pointer; text-overflow: ellipsis; }
@@ -1175,7 +1175,11 @@ html.is-graph-ambient #graph-stage {
 .ghud-xbtn:hover { border-color: var(--neon); color: var(--ink-0); }
 .ghud-legend-wrap { display: flex; flex-direction: column; gap: var(--gap); margin-top: 4px; }
 .ghud-leg-sec { display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--rule-hi); padding-top: var(--gap); }
-.g-gap-t { max-height: 200px; }
+.g-gap-t { table-layout: fixed; }
+.g-gap-t th:nth-child(2) { width: 11ch; }
+.g-gap-t th:nth-child(3) { width: 6ch; }
+.g-gap-t th:nth-child(4) { width: 5ch; }
+.g-gap-t .g-link { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ghud-gaps { max-height: min(260px, 34vh); overflow-y: auto; }
 .g-gap-t :is(th, td) { padding: 2px 10px 2px 0; }
 .g-gap-t :is(th, td):last-child { padding-right: 2px; }
@@ -1277,6 +1281,13 @@ html.is-graph-ambient :is(.graph-canvas-3d, .graph-hud-3d, .graph-canvas, .graph
   #graph-bar, #graph-bar > .graph-bar-primary, #graph-bar > .graph-ctrls { gap: 6px 10px; }
   .g-grp > .lab-t { flex: 0 0 6ch; margin: 0; }
   .g-grp { flex: 1 1 auto; }
+  #graph-bar:not(.is-expanded) :is(.g-grp:has(> #graph-size-group), #graph-3d-alpha, #graph-ambient) { display: none; }
+  #graph-bar .g-search-wrap { order: 0; }
+  .g-gap-t :is(thead, tbody) { display: table-row-group; }
+  .g-gap-t { display: table; }
+  .g-gap-t tr { display: table-row; }
+  .g-gap-t tr > :is(th, td) { padding: 2px 8px 2px 0; border-bottom: 1px solid var(--rule-lo); }
+  .g-gap-t tr > .r { text-align: right; }
   .g-grp-find > .lab-t { display: none; }
   .g-grp-find { flex: 1 0 100%; flex-wrap: nowrap; }
   .g-search-wrap { width: auto; max-width: none; min-width: 0; flex: 1 1 60%; }

@@ -4057,7 +4057,7 @@ function isNoiseTraceEvent(ev) {
     const queue = [id];
     while (queue.length) {
       for (const v of inAdj[queue.pop()]) {
-        if (!seen.has(v) && !isHiddenBarrel(v)) { seen.add(v); queue.push(v); }
+        if (!seen.has(v)) { seen.add(v); queue.push(v); }
       }
     }
     seen.delete(id);
@@ -6739,7 +6739,7 @@ function isNoiseTraceEvent(ev) {
         o2d.arc(cx0, cy0, rPx, 0, Math.PI * 2);
         o2d.stroke();
         const [, topY] = toPx(0, rw);
-        if (topY > 14 * dpr && topY < h - 48 * dpr && cx0 > 24 * dpr && cx0 < w - 24 * dpr) {
+        if (cssW > 480 && topY > 14 * dpr && topY < h - 48 * dpr && cx0 > 24 * dpr && cx0 < w - 24 * dpr) {
           o2d.fillStyle = 'rgba(148, 163, 184, 0.8)';
           o2d.fillText(`L${dTick}`, cx0, topY - 2 * dpr);
         }
@@ -8608,6 +8608,8 @@ function isNoiseTraceEvent(ev) {
   }
   refreshFlagBits();
   setLens('status');
+  renderGapTable();
+  if (window.matchMedia('(max-width: 767px)').matches) showLegend(false);
   rebuildParticles();
   renderAtlasDrawer();
   updateInspector(-1, null);
