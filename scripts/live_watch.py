@@ -6,7 +6,8 @@
 
 Work in the cloud and short test builds have no sender, but both push to GitHub, so their branches say where they stand. Of a
 session on this computer only the number of files read, edits and commands is sent: no words, names or paths. Only the four
-repositories below count. A session that also works somewhere else is left out.
+repositories below count. A session that also works somewhere else is left out. On the computer that starts the Colab
+machines it also says how many are at work, and when they are at work but nothing has reached the feed.
 """
 from __future__ import annotations
 
@@ -18,6 +19,7 @@ import re
 import subprocess
 import sys
 import time
+import urllib.request
 from datetime import datetime
 from pathlib import Path
 
@@ -32,6 +34,11 @@ REPOS = {
 }
 STATE = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state") / "physproof-live-watch.json"
 SESSIONS = Path.home() / ".claude" / "projects"
+MACHINES = Path.home() / ".config" / "bitflux"  # the lists of Colab machines that this computer started
+OURS_RE = re.compile(r"(physproof|vendor|lean|rung2|pi-lab)[-_]")  # other projects use machines too
+MACHINES_KEY = "machines:"
+AT_WORK_S = 900  # a machine that got no command for longer is not counted
+SILENT_S = 600
 ROUND_S = 60
 QUIET_S = 300  # at most one note in this time for each topic
 RESULT_RE = re.compile(r"^passed (\d+), failed (\d+)(?:, blocked (\d+))?", re.M)
@@ -188,20 +195,50 @@ class Watch:
             out.append((key, note_event(f"{REPOS[repo]}, on a computer", f"{', '.join(did)} since the last note.")))
         return out
 
+    # -- Colab machines ---------------------------------------------------------------------------------------------------
+    def machines_to_post(self, now: float, url: str) -> list[tuple[str, dict]]:
+        count = machines_at_work(now)
+        before = self.state.get("machines", {})
+        if not count and not before.get("count"):
+            return []
+        events = [e for e in fetch(url, "log=live&room=main&limit=200")["events"] if e.get("module") != "note:colab-machines"]
+        runs = fetch(url, "log=builds&room=main&limit=20")["runs"]
+        live = sum(r["status"] == "running" and now - r["updated_at"] / 1000 < SILENT_S for r in runs)
+        quiet = now - max((e["ts"] for e in events), default=0) / 1000
+        is_silent = count > 0 and quiet > SILENT_S
+        state = {"count": count, "live": min(live, count), "is_silent": is_silent}
+        # A change is news. Silence is said again every half hour, because it must not look like rest.
+        if state == before and not (is_silent and now - self.state["posted"].get(MACHINES_KEY, 0) > 1800):
+            return []
+        if now - self.state["posted"].get(MACHINES_KEY, 0) < QUIET_S:
+            return []
+        self.state["machines_new"] = state
+        text = machines_text(count, state["live"], quiet if is_silent else 0)
+        return [(MACHINES_KEY, note_event("Colab machines", text, model="Colab", is_draft=False))]
+
     # -- one round --------------------------------------------------------------------------------------------------------
-    def look(self) -> list[tuple[str, dict]]:
+    def look(self, url: str = "") -> list[tuple[str, dict]]:
         now = time.time()
+        out = []
         looks = [(repo, lambda r=repo: self.look_at_repo(r)) for repo in self.repos] + [("sessions", lambda: self.look_at_sessions(now))]
         for name, look in looks:
             try:
                 look()
             except (subprocess.SubprocessError, OSError, ValueError, KeyError) as err:
                 log(f"{name}: {type(err).__name__}")
-        return self.pushes_to_post(now) + self.sessions_to_post(now)
+        collects = [lambda: self.pushes_to_post(now), lambda: self.sessions_to_post(now)] + ([lambda: self.machines_to_post(now, url)] if url else [])
+        for collect in collects:
+            try:
+                out += collect()
+            except (subprocess.SubprocessError, OSError, ValueError, KeyError) as err:
+                log(f"notes: {type(err).__name__}")
+        return out
 
     def mark_posted(self, key: str) -> None:
         self.state["posted"][key] = time.time()
         self.state["waiting"].pop(key, None)
+        if key == MACHINES_KEY:
+            self.state["machines"] = self.state.pop("machines_new")
         if key.startswith("session:"):
             for seen in self.state["sessions"].values():
                 if seen.get("repo") == key.removeprefix("session:"):
@@ -210,6 +247,33 @@ class Watch:
 
 def parse_time(text: str) -> float:
     return datetime.fromisoformat(text.replace("Z", "+00:00")).timestamp()
+
+
+def fetch(url: str, query: str) -> dict:
+    req = urllib.request.Request(f"{url.rstrip('/')}/?{query}", headers={"User-Agent": "physproof-live-watch/1.0", "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return json.load(resp)
+
+
+def machines_at_work(now: float) -> int:
+    """How many of our Colab machines got a command lately. The names stay here."""
+    count = 0
+    for path in MACHINES.glob("colab_sessions_*.json"):
+        for name, machine in json.loads(path.read_text() or "{}").items():
+            last = (machine.get("last_execution") or [None])[-1]
+            count += bool(OURS_RE.match(name) and last and now - datetime.fromisoformat(last).timestamp() < AT_WORK_S)
+    return count
+
+
+def machines_text(count: int, live: int, quiet_s: float) -> str:
+    if not count:
+        return "None is at work any more."
+    text = f"{plural(count, 'machine')} {'is' if count == 1 else 'are'} at work."
+    if quiet_s:
+        return f"{text} But nothing has reached this feed for {round(quiet_s / 60)} minutes, so a sender may be missing."
+    if live == count:
+        return f"{text} {'It sends' if count == 1 else 'All send'} every file as it compiles."
+    return f"{text} {live or 'None'} of them {'sends' if live == 1 else 'send'} every file as it compiles. The others report when a test is done."
 
 
 _REPO_OF: dict[str, str] = {}
@@ -257,6 +321,7 @@ def main() -> None:
     ap.add_argument("--state", type=Path, default=STATE, help="Where it remembers what it has seen")
     ap.add_argument("--catch-up", type=float, default=0, metavar="MIN", help="On the first run, also pass on pushes of the last MIN minutes")
     ap.add_argument("--no-github", action="store_true", help="Only the sessions on this computer: one computer is enough for GitHub")
+    ap.add_argument("--machines", action="store_true", help="Also say how many Colab machines this computer has at work")
     ap.add_argument("--once", action="store_true", help="One round, then stop")
     ap.add_argument("--dry-run", action="store_true", help="Print the notes, send and remember nothing")
     args = ap.parse_args()
@@ -264,7 +329,7 @@ def main() -> None:
     watch = Watch(state, catch_up_s=args.catch_up * 60, repos=() if args.no_github else tuple(REPOS))
     while True:
         started = time.monotonic()
-        for key, event in watch.look():
+        for key, event in watch.look(args.url if args.machines else ""):
             if args.dry_run:
                 print(json.dumps(event, ensure_ascii=False))
                 continue

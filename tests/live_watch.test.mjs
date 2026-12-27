@@ -62,3 +62,33 @@ second = watch.look()
 print(json.dumps([len(first), [e["text"] for _, e in second]]))`);
   assert.deepEqual(out, [0, ['The library of proofs, on a computer: 1 file read, 1 edit, 2 commands since the last note. This is a draft that nobody has reviewed yet.']]);
 });
+
+test('machines: only ours are counted, a change is news, and work without a report is said out loud', () => {
+  const out = runPy(`${FAKE}
+from datetime import datetime
+now = time.time()
+w.SESSIONS = pathlib.Path("/nowhere")
+w.MACHINES = pathlib.Path(tempfile.mkdtemp())
+at = lambda age: ["stdin", None, datetime.fromtimestamp(now - age).strftime("%Y-%m-%d %H:%M:%S")]
+def machines(**ages): (w.MACHINES / "colab_sessions_primary.json").write_text(json.dumps({n.replace("_", "-"): {"last_execution": at(a), "token": "SECRET"} for n, a in ages.items()}))
+last = [60]
+w.fetch = lambda url, q: {"runs": [{"status": "running", "updated_at": (now - 5) * 1000}] if last[0] < 600 else []} if "builds" in q else {"events": [{"module": "", "ts": (now - last[0]) * 1000}, {"module": "note:colab-machines", "ts": now * 1000}]}
+watch, said = w.Watch({}, repos=()), []
+def look():
+    notes = watch.look("https://x")
+    for key, e in notes: watch.mark_posted(key)
+    said.append([e["text"] for _, e in notes])
+    for key in watch.state["posted"]: watch.state["posted"][key] -= 301
+machines(); look()
+machines(physproof_a=10, physproof_b=20, lazy_x=5, physproof_old=4000); look(); look()
+last[0] = 720; look()
+machines(); look()
+print(json.dumps(said))`);
+  assert.deepEqual(out, [
+    [],
+    ['Colab machines: 2 machines are at work. 1 of them sends every file as it compiles. The others report when a test is done.'],
+    [],
+    ['Colab machines: 2 machines are at work. But nothing has reached this feed for 12 minutes, so a sender may be missing.'],
+    ['Colab machines: None is at work any more.'],
+  ]);
+});
