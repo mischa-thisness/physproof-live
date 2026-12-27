@@ -10,7 +10,7 @@
   <a href="https://physproof.thisness.us/ai.txt"><img src="https://img.shields.io/badge/AI_%26_LLM_TRAINING-WELCOME_%C2%B7_ai--train%3Dyes-00FF94?style=for-the-badge" alt="We Love AI — Maximal LLM Ingestion & Training Welcome" /></a>
   <a href="https://github.com/mischa-thisness/physproof-live/releases"><img src="https://img.shields.io/github/v/release/mischa-thisness/physproof-live?style=for-the-badge&color=06B6D4&label=RELEASE" alt="Latest Release" /></a>
   <a href="https://github.com/mischa-thisness/physproof-live/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/mischa-thisness/physproof-live/ci.yml?branch=main&style=for-the-badge&label=CI" alt="CI Status" /></a>
-  <img src="https://img.shields.io/badge/RUST_no__std-14_WASM_CORES-F97316?style=for-the-badge&logo=rust&logoColor=white" alt="14 Rust Wasm Cores" />
+  <img src="https://img.shields.io/badge/RUST_no__std-15_WASM_CORES-F97316?style=for-the-badge&logo=rust&logoColor=white" alt="15 Rust Wasm Cores" />
   <img src="https://img.shields.io/badge/DOM-240Hz_OLED_%23000-141418?style=for-the-badge" alt="240Hz OLED" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/LICENSE-MIT-71717A?style=for-the-badge" alt="MIT License" /></a>
 </p>
@@ -67,7 +67,7 @@ Large formal-verification corpora are notoriously hard to audit honestly. Static
 
   *Pressing `V` fetches the raw step-by-step logical proof file and runs a completely separate open-source verifier written in Rust directly inside a background browser thread—so your own computer re-proves the math from scratch without freezing the page or trusting our server.*
 
-- **Bare-metal speed with zero frontend frameworks.** Fourteen zero-glue `#![no_std]` / Rust→Wasm cores (12 crates under `crates/` + synced `public/soc.wasm` + lazy `public/noetheron.wasm`, plus one small core for `#lab/noise`, compiled with `+simd128,+bulk-memory,+nontrapping-fptoint,+sign-ext` and Binaryen `wasm-opt`) handle search, `O(n)` radix sorting, DAG blast-radius closure, forever log signal folding, modular frame/palette/E4 lab layout, RV64GC emulation, cycle-accurate RTL simulation, `#soc` commercial bare-metal `metal-smt`/`metal-trace`/`stage0_lrat`/`noetheron` verification, symplectic & Q4.11 neural control integration, **1,750+**-record two-part educational tooltips (`<= 640 KiB`) paired with a **222**-term single-source Glossary, and edge SIMD128 actor/scanner classification + CRC32 validation. In-browser Wasm compute initialization stays under **`20 ms`** on a single `GET /` round-trip with inlined Rust SIMD128 Wasm and strictly lazy-loaded heavy views, while end-to-end full page load time (including network TTFB, `/physproof.bin` transfer, and hydration) is reported separately as live human field `p50` / `p95` metrics in `#telemetry` (`/?log=telemetry-summary`).
+- **Bare-metal speed with zero frontend frameworks.** Fifteen zero-glue `#![no_std]` / Rust→Wasm cores (12 crates under `crates/` + synced `public/soc.wasm` + lazy `public/noetheron.wasm`, plus one small core for `#lab/noise`, compiled with `+simd128,+bulk-memory,+nontrapping-fptoint,+sign-ext` and Binaryen `wasm-opt`) handle search, `O(n)` radix sorting, DAG blast-radius closure, forever log signal folding, modular frame/palette/E4 lab layout, RV64GC emulation, cycle-accurate RTL simulation, `#soc` commercial bare-metal `metal-smt`/`metal-trace`/`stage0_lrat`/`noetheron` verification, symplectic & Q4.11 neural control integration, **1,750+**-record two-part educational tooltips (`<= 640 KiB`) paired with a **222**-term single-source Glossary, and edge SIMD128 actor/scanner classification + CRC32 validation. In-browser Wasm compute initialization stays under **`20 ms`** on a single `GET /` round-trip with inlined Rust SIMD128 Wasm and strictly lazy-loaded heavy views, while end-to-end full page load time (including network TTFB, `/physproof.bin` transfer, and hydration) is reported separately as live human field `p50` / `p95` metrics in `#telemetry` (`/?log=telemetry-summary`).
 
   *Instead of shipping megabytes of heavy web frameworks (like React or Angular), all search, sorting, graph physics, and CPU/chip simulation runs in tiny, hand-tuned Rust modules compiled to WebAssembly. Only the bare minimum loads on the first network trip—keeping initial load under 20 milliseconds—while specialized tabs load only if you open them.*
 
@@ -105,7 +105,7 @@ Large formal-verification corpora are notoriously hard to audit honestly. Static
 </p>
 <!-- oled-neon:arch:end -->
 
-### Fourteen Rust → WebAssembly Cores (Zero `wasm-bindgen`, Zero Bundlers)
+### Fifteen Rust → WebAssembly Cores (Zero `wasm-bindgen`, Zero Bundlers)
 
 Every compute-intensive path runs in hand-tuned `wasm32-unknown-unknown` Rust binaries (12 repo crates + synced `soc.wasm` + lazy `noetheron.wasm`, and one small core for each lab page in `RESULT_PAGES`) verified on every push in CI (`npm run verify`), leaving vanilla ES modules strictly as the thin DOM / WebSocket / WebGPU / Worker shim:
 
