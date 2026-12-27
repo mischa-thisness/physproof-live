@@ -641,6 +641,7 @@ export function createStoryList(root, d) {
     if (strip.hidden || !dayState) return; // no builds in this room, or a sum of only some of them
     const bins = binsOfDay(runs.values(), nowMs);
     const sum = Math.round(bins.reduce((a, b) => a + b, 0));
+    if (!sum && runs.size && ![...runs.values()].some((r) => Number.isFinite(r.tally?.built ?? r.module_count))) return; // builds without a figure are not 0 files
     const least = dayState === 'part' ? 'at least ' : '';
     strip.title = `Files compiled over the last 24 hours. The files of a build are spread evenly over its time.${least && ' There were too many builds to load all of them.'}`;
     fillStrip(bins, `${least}${num(sum)} files compiled in the last 24 hours, by quarter of an hour`, `${least && '≥ '}${plural(sum, 'file')}`);
