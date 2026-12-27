@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import { LIVE } from './helpers/live_messages.mjs';
-import { late, openLive, openRooms } from './helpers/live_panel.mjs';
+import { ROOMS, late, openLive, openRooms } from './helpers/live_panel.mjs';
 import { binsOfDay } from '../public/live_stories.js';
 
 /** The number of files above the list is the last thing to come: it needs the news file and the builds. */
@@ -60,6 +60,10 @@ for (const [width, height, columns] of [[390, 844, 1], [1994, 1100, 3]]) {
     ]);
     assert.equal(seen.columns, columns);
     assert.ok(seen.ended.every((n) => n === 0), 'a build that ended is one line while others are at work');
+    for (const room of ROOMS) {
+      assert.deepEqual((await cdp.evalJs(openRooms([room]))).map((r) => r.room), [room]);
+      assert.equal(await cdp.evalJs(`[...document.querySelectorAll('#live-machines .lm-row.is-on')].filter((c) => c.offsetHeight > 50).length`), 3, `also with only ${room} open`);
+    }
   });
 }
 

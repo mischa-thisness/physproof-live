@@ -20,7 +20,7 @@
 #live-pane .live-col-ftr .live-viewers{border:0;background:none;padding:0;font-weight:400;color:var(--ink-2)}
 
 /* One card for each build at work, side by side where there is room, and one line for each that ended. */
-.live-machines{flex:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));max-height:46vh;overflow:hidden auto;border-bottom:1px solid var(--rule-hi);font-size:var(--fs-s);line-height:18px;font-variant-numeric:tabular-nums}
+.live-machines{flex:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));max-height:clamp(62px,100vh - 450px,46vh);overflow:hidden auto;border-bottom:1px solid var(--rule-hi);font-size:var(--fs-s);line-height:18px;font-variant-numeric:tabular-nums}
 .live-machines[hidden]{display:none}
 /* An odd number may leave a place empty, but up to four share the whole width. */
 .live-machines[data-cards="1"]{grid-template-columns:minmax(0,1fr)}
@@ -77,8 +77,6 @@
 #live-pane .live-filters .fbtn:hover{color:var(--ink-0)}
 #live-pane .live-filters .fbtn.active{border-bottom-color:var(--neon);color:var(--neon)}
 #live-pane .lf-search-btn{flex:none;align-self:flex-start;width:var(--ctrl-h);padding:0;margin:0}
-/* With only the visits open, the machines say nothing about them. */
-#live-pane[data-tel-solo="1"] #live-machines{display:none}
 /* Side by side, the titles, charts, filters and lists of all feeds stand at the same height. A lower chart fills the room. */
 @media (min-width:641px){
   #live-pane .live-streams{grid-template-rows:auto auto auto minmax(0,1fr) auto}

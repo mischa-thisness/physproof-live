@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - **Error of the First Flux Measurement (`dossiers/`, `public/data/lab-omnibus.json`):** the 1961 measurement by Deaver and Fairbank has an error of 20 % and not 1.5 %, as page 45 of the paper says. Its comparison band is now 1.66 to 2.48 fWb. The conclusion stays: one step of h/(2e) fits, and a step of h/e doesn't.
+- **Builds Beside TELEMETRY // EDGE (`public/live_panel.css`):** the cards of the running builds also show when only the visits are open. They were hidden there. In a low window they leave room for the entries below, and scroll.
 
 ## [0.19.105] - 2026-12-27
 
