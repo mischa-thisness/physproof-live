@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": true,
     "adversarial_guards": [],
-    "audit_notes": "`BekensteinVerificationBoundHolds.placeholder` is a proved theorem, despite its name, under the condition 0 < R on the radius. The mass gap clause rests on the Yang-Mills axiom."
+    "audit_notes": "`BekensteinVerificationBoundHolds.placeholder` is a proved theorem, despite its name, for finite-dimensional states and any positive number R. The mass gap clause rests on the Yang-Mills axiom."
   },
   "literature": {
     "bib_keys": [
@@ -83,7 +83,7 @@
   },
   "pedagogy": {
     "physical_picture": "The Standard Model gauge group, after dividing by Z_6, embeds into SU(5) and Spin(10), suHomeomorph links SU(n) realizations, and an entropy bound relative to finite-dimensional thermal states replaces the Bekenstein placeholder.",
-    "paper_vs_kernel_trap": "The fourth clause of grand_unified_bootstrap_unconditional only asks for some numbers with S <= A/(4G), which S = A = 0 already satisfies. Its mass-gap clause rests on the Yang-Mills axiom, which assumes an open problem.",
+    "paper_vs_kernel_trap": "The fourth clause of grand_unified_bootstrap_unconditional bounds the entropy of finite-dimensional states. R is only a positive number there: no radius, area or gravity. Its mass-gap clause rests on the Yang-Mills axiom, which assumes an open problem.",
     "key_equation_ascii": "SM/Z_6 -> SU(5) -> Spin(10); 0 < 2 pi R",
     "glossary_anchors": [
       "headline-scope-ledger"

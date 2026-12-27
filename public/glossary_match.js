@@ -69,7 +69,7 @@ pp-pillars|PP-0027|PP-0029|PP-0032|pillar module|pillar theorem
 blind-lean-audit|/lean-audit|lean-audit
 |formalization.yaml|references.bib
 topo-depth-pagerank|topological depth|articulation point|PageRank|proof depth
-zero-axiom-hygiene-linters|tierZeroHygiene|unusedPhysicsDataBinder|partialDomainJunk|simp_and_mathlib_instances
+zero-axiom-hygiene-linters|tierZeroHygiene|opaquePropField|unusedPhysicsDataBinder|partialDomainJunk|simp_and_mathlib_instances
 f5x-premise-witnesses|0F5X|register_nontrivial_witness|probe_headline_premises
 degenerate-statements|DegenerateStatements|degenerateStatementItems|probe_unconditional
 prior-regime-firewall|PriorRegime|DirectPriorFree|GlobalFitQuarantined|HistoricalBenchQuarantined|PriorRegimeRootGate

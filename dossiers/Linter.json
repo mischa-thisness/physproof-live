@@ -17,7 +17,7 @@
     }
   },
   "summary": {
-    "plain_thesis": "Ten root @[env_linter] checks and downward ratchets.",
+    "plain_thesis": "Eleven root linters and downward ratchets.",
     "formal_envelope": "Enforces zero-error linters, unusedPhysicsHyp/DataBinder, and ratchets.",
     "proof_engine": "Verified via Lean 4 kernel (have, intro)."
   },
@@ -26,7 +26,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "kernel_only audit (10 root linters + 2 ratchets, grade=none)."
+    "audit_notes": "kernel_only audit (11 root linters + 2 ratchets, grade=none)."
   },
   "literature": {
     "bib_keys": [

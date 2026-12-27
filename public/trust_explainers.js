@@ -257,7 +257,7 @@ const KEY_TIPS = new Map([
     'Compile-Time Root Linters',
     'TIER-A RATCHET',
     'pure',
-    'Zero-error linters (vacuousDecl, sorryInDef, barePropField, impossibleInstance, synTaut, checkUnivs, universeBumpWitness, unsuppressable tierZeroHygiene) plus the pinned-baseline linters unusedPhysicsHyp and unusedPhysicsDataBinder in RootGates.lean.',
+    'Zero-error linters (vacuousDecl, sorryInDef, barePropField, impossibleInstance, synTaut, checkUnivs, universeBumpWitness, and the unsuppressable tierZeroHygiene and opaquePropField) plus the pinned-baseline linters unusedPhysicsHyp and unusedPhysicsDataBinder in RootGates.lean.',
     'Automated anti-cheating checks run directly inside Lean every time the library compiles.'
   )],
   ['unused_physics_hyp', tip(
@@ -611,6 +611,13 @@ const KEY_TIPS = new Map([
     'pure',
     'An @[env_linter] that verifies Tier-0 targets use strictly 0 axioms, 0 Quot, and 0 opaque—and explicitly forbids @[nolint] suppression (see Linter.lean).',
     'The strictest watchdog in the repo: it enforces zero-axiom purity and cannot even be silenced with a nolint tag.'
+  )],
+  ['opaquepropfield', tip(
+    'opaquePropField — No Placeholder Inside a Structure',
+    'ROOT LINTER',
+    'pure',
+    'Reports structures and classes whose type or fields mention a project opaque proposition, also through definitions and inductive wrappers. It cannot be switched off. It does not see a placeholder declared as a plain axiom, a theorem that takes one as a hypothesis, or an inductive type that is not a class.',
+    'Finds a claim without content that is packed into a data container, where it would look like an ordinary assumption.'
   )],
   ['unusedphysicshyp', tip(
     'unusedPhysicsHyp — Dead-Hypothesis Detector',

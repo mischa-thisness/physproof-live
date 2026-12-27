@@ -282,10 +282,10 @@ DEFAULT_STATIC_METADATA: dict[str, Any] = {
     "review": {
         "status": "agent-reviewed",
         "notes": (
-            "Machine-checked on every build by 10 root linters (8 zero-error: vacuousDecl, sorryInDef, "
-            "barePropField, impossibleInstance, synTaut, checkUnivs, universeBumpWitness, tierZeroHygiene; "
-            "plus 2 pinned-baseline: unusedPhysicsHyp [4] and unusedPhysicsDataBinder [21]) plus "
-            "#ratchet_partial_domain_junk (partialDomainJunk, 9th custom @[env_linter], 3,041 pinned) and "
+            "Machine-checked on every build by 11 root linters (9 zero-error: vacuousDecl, sorryInDef, "
+            "barePropField, impossibleInstance, synTaut, checkUnivs, universeBumpWitness, tierZeroHygiene, opaquePropField; "
+            "plus 2 pinned-baseline: unusedPhysicsHyp [4] and unusedPhysicsDataBinder [28]) plus "
+            "#ratchet_partial_domain_junk (partialDomainJunk, one of 10 custom @[env_linter]s, 3,288 pinned) and "
             "#ratchet_simp_and_mathlib_instances, two-sided project and vendored axiom inventory gates, "
             "sorry-def and sorry-thm carrier confinement, PermanentSorryRegistry validation, Omnibus completeness, "
             "0F5X premise-witness probes, and HeadlineScopeLedger negative controls. No human peer review claimed."

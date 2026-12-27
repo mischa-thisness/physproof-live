@@ -5,6 +5,19 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+Prepared for the landing of PhysProof `claude/step4-joint`. The page data in `public/data/` still has to be made again from its full build.
+
+### Added
+- **Withdrawn Is Not Proved (`scripts/metadata_v2.py`, `scripts/extract_physproof.py`):** the scores of the pages no longer rise when an axiom is withdrawn or replaced by something narrower. The 24 axioms that left the library this way are listed by name.
+- **Explanation of a New Check (`public/trust_explainers.js`, `public/glossary_data.js`):** `opaquePropField` reports structures and classes whose fields mention a placeholder without content, and the text says what it doesn't see. The library now has 10 checks of its own, and 11 run on every declaration.
+- **Three Research Documents in the Archive (`public/docs_data.js`):** the dossier, the council decision and the plan on unification.
+
+### Fixed
+- **Pages That Named Deleted Theorems (`dossiers/`, `plain/`):** `DigitalPhysicsBootstrap` and `GravEntanglementTest` lost five theorems without content. The pages now say that nothing links the facts in the first file to each other, and that the second leaves open what a positive result would say about gravity.
+- **Pages of Two Statements That Changed (`dossiers/`, `plain/`):** the last clause of the bootstrap theorem in `GrandUnification` is now an entropy bound for finite-dimensional states, without radius, area or gravity. The one in `PregeometryTarget` is Landauer's heat bound for finite classical systems whose heat bath starts in equilibrium.
+
 ## [0.19.98] - 2026-12-27
 
 ### Added
