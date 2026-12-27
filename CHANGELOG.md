@@ -5,7 +5,16 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.19.88] - 2026-12-27
+
+### Added
+- **Pages for the Proof of the Reconstruction Theorem (`dossiers/Physics/QFT/Reconstruction/`):** 16 new pages, one for each new module. They say what is ours and what comes from the public project OSreconstruction, and that the mass gap is put in, not derived.
+- **Journal Entry (`chronicle/milestones.json`):** the theorem of Osterwalder and Schrader is proved for real Bose fields with a mass gap.
+- **Source Links and Vendor Folders (`public/index_toolbar.js`, `public/lean_viewer.js`, `src/source_registry.ts`):** the two new vendored libraries, `os-reconstruction` (682 files) and `gaussian-field` (35 files).
+
+### Changed
+- **Page Data (`public/data/`):** from the full build of PhysProof `8029ab17`. 43 axioms are left, one fewer than before; 33 open proofs, as before.
+- **Texts That Called the Reconstruction an Axiom (`dossiers/`):** 12 more pages are corrected. The page on the chain of steps to Yang-Mills theory and the page on grand unification lose cut-off or outdated sentences.
 
 ### Fixed
 - **Live Feed on a Phone (`public/live_panel.css`, `tests/live_rooms_layout.test.mjs`):** the name of a build has a line of its own. It broke in the middle of words in a narrow column.
