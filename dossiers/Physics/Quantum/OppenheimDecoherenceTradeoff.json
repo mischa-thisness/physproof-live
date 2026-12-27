@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Physics.Quantum.OppenheimDecoherenceTradeoff",
+  "fingerprints": {
+    "decl_sig_sha256": "828e809d6cf8af20b4c6cc995a7da51033f6f2e22e51205532970bed9b6005db",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If a quantum system pushes a classical one through finitely many jumps with positive rates, its loss of coherence and the spread of the classical one can't both be small.",
+    "formal_envelope": "Finitely many jumps; every rate matrix is assumed positive; the bound with an inverse needs an invertible D0.",
+    "proof_engine": "The jumps add up to one positive block matrix, and its Schur complement gives the bound."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.Quantum.OppenheimDecoherenceTradeoff.non_cp_negative_control_violates_tradeoff"
+    ],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "Oppenheim2023Decoherence"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Oppenheim2023Decoherence",
+        "ref": "Eq. (23)",
+        "role": "The trade-off between decoherence and diffusion"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Oppenheim2023Decoherence",
+        "ref": "Eq. (23)",
+        "role": "Its case of finitely many jumps and invertible D0"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Finitely many jumps, each with a full positive matrix; the paper needs less for the part without a jump.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finitely many jumps; every rate matrix is assumed positive; the bound with an inverse needs an invertible D0.",
+      "where_idealization_breaks": [
+        "Time evolution, continuous jumps, fields and gravity are not covered."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A quantum system that pushes a classical one must pay with noise on both sides, if the rates are positive.",
+    "paper_vs_kernel_trap": "D2 is half the second moment of the jumps, as in the paper. With the full second moment the factor 2 disappears. D0 is a rate of coherence loss only in a suitable operator basis; the inequality itself holds without one.",
+    "key_equation_ascii": "D1 D0^-1 D1^dagger <= 2 D2",
+    "glossary_anchors": []
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive rate matrices",
+      "formal_binder": "(K : CQJumpKernel ι αIdx μIdx iIdx)",
+      "what_breaks_if_dropped": "See `non_cp_negative_control_violates_tradeoff`: for the transpose map the bound fails.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.Quantum.OppenheimDecoherenceTradeoff.non_cp_negative_control_violates_tradeoff",
+      "witness_module": "PhysProof.Physics.Quantum.OppenheimDecoherenceTradeoff"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.1,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.Quantum.OppenheimDecoherenceTradeoff.oppenheim_matrix_schur_tradeoff",
+    "informal_claim": "For finitely many jumps with positive semidefinite rate matrices and invertible D0, the matrix 2 D2 - D1 D0^-1 D1^dagger is positive semidefinite.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Add an example that reaches the bound and one that breaks it when a condition is dropped.",
+    "difficulty_tier": "grad_core"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "A D0 without an inverse, for several operators."
+}
