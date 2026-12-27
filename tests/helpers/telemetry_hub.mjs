@@ -1,10 +1,8 @@
-// The real TelemetryHub in Node, with its tables in memory. Import it before anything from `src/`.
+// The real TelemetryHub and LiveTraceRoom in Node, with their tables in memory. Import it before anything from `src/`.
 import { DatabaseSync } from 'node:sqlite';
 import './worker.mjs'; // resolves the imports that Wrangler resolves
 
-export async function openTelemetryHub(env = {}) {
-  globalThis.WebSocketRequestResponsePair ||= class {};
-  const { TelemetryHub } = await import('../../src/telemetry_hub.ts');
+async function open(Durable, env) {
   const db = new DatabaseSync(':memory:');
   const exec = (text, ...values) => {
     if (!values.length && /;\s*\S/.test(text)) {
@@ -22,7 +20,21 @@ export async function openTelemetryHub(env = {}) {
     setWebSocketAutoResponse() {},
     waitUntil() {},
   };
-  const hub = new TelemetryHub(ctx, env);
+  const object = new Durable(ctx, env);
   await ready;
-  return { hub, db };
+  return { object, db };
+}
+
+export async function openTelemetryHub(env = {}) {
+  globalThis.WebSocketRequestResponsePair ||= class {};
+  const { TelemetryHub } = await import('../../src/telemetry_hub.ts');
+  const { object, db } = await open(TelemetryHub, env);
+  return { hub: object, db };
+}
+
+export async function openLiveRoom(env = {}) {
+  globalThis.WebSocketRequestResponsePair ||= class {};
+  const { LiveTraceRoom } = await import('../../src/live_trace_room.ts');
+  const { object, db } = await open(LiveTraceRoom, env);
+  return { room: object, db };
 }

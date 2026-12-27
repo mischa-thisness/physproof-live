@@ -72,6 +72,14 @@ physproof-colab --stream-room main stream-trace --idle-timeout 1800 --trace-sess
   --transcript ~/.gemini/antigravity/brain/CONVERSATION_ID/.system_generated/logs/transcript_full.jsonl &
 ```
 
+**Work in the cloud.** No hook sends what Claude does in a cloud container, and the container can't reach the site. Say where the work stands with one command on a computer that can (for example through the tool `peer_exec`), when a topic starts, when something new compiles, and when it ends:
+```bash
+cd ~/Projects/physproof-live && python3 scripts/live_note.py --topic "Interrupts for the processor" --text "17 of 19 files compile."
+```
+- Use the same `--topic` every time: its notes share one entry. At most one note in ten minutes per topic.
+- The note says by itself that the work is a draft, and refuses words that claim a result, such as "proved". What is on `main` gets a journal entry instead.
+- No names, module paths, branch names or numbers of pull requests: people read it who don't know the project.
+
 **Graph and theorem data.** After a Lean change, commit it in `PhysProof` first (full history: `git fetch --unshallow` in a shallow clone), then:
 ```bash
 python3 scripts/fetch_lake_sources.py --physproof-dir ../PhysProof --out ~/.cache/physproof-lake-src

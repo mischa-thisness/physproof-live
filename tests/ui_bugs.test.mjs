@@ -956,6 +956,38 @@ test('The live feed in Chrome right after an update of the site: a file that is 
     return [...seen, text()];
   })()`);
   assert.deepEqual(empty, ['Loading …', 'Loading …', 'Nothing of this kind yet.']);
+
+  // A build at work and what an agent did before it: both stand in the list, although the newest lines are all from the build.
+  const busy = await cdp.evalJs(`(async () => {
+    const { createLineStories, createStoryList } = await import('/live_stories.js');
+    const root = document.body.appendChild(document.createElement('div'));
+    const now = Date.now();
+    const real = window.fetch;
+    const asked = [];
+    window.fetch = async (url) => {
+      const q = new URL(url, location.href).searchParams;
+      if (q.get('log') === 'builds') return Response.json({ runs: [{ run_id: 'r', status: 'running', target: 'PhysProof.All', started_at: now - 600000, updated_at: now, tally: { built: 1234 } }], has_more: false });
+      if (q.get('log') !== 'live') return real(url);
+      const before = Number(q.get('before_seq'));
+      if (q.get('kind') === 'thinking') asked.push(before);
+      if (!before) return Response.json({ events: [], has_more_before: true, next_before_seq: 70000, scanned_from_ts: now - 600000 });
+      const events = q.get('kind') === 'thinking' ? [1, 2].map((i) => ({ seq: 60000 + i, ts: now - 3600000 + i, kind: 'thinking', model: 'Gemini', text: 'Thought ' + i + '.' })) : [];
+      return Response.json({ events, has_more_before: true, next_before_seq: 20000, scanned_from_ts: now - 90000000 });
+    };
+    try {
+      const list = createStoryList(root, { room: 'main', assetUrl: (p) => p, isVisible: () => true, lines: createLineStories('main'), hasLines: () => true, onCount() {}, makeWhoNode() {}, statusOf: (r) => r.status, notesOf() {}, getSnapshot() {}, loadRun() {}, lookupModule() {} });
+      await list.start();
+      for (let i = 0; i < 100 && root.querySelectorAll('.is-work, .is-building').length < 2; i++) await new Promise((r) => setTimeout(r, 50));
+      return { asked, rows: [...root.querySelectorAll('.ls-row.is-work, .ls-row.is-building')].map((n) => n.querySelector('b').textContent + n.querySelector('.ls-text').lastChild.previousSibling?.textContent) };
+    } finally {
+      window.fetch = real;
+      root.remove();
+    }
+  })()`);
+  assert.deepEqual(busy.asked, [0, 70000], 'it asks until it has seen a whole day');
+  assert.equal(busy.rows.length, 2);
+  assert.match(busy.rows[0], /is compiling\./);
+  assert.match(busy.rows[1], /^Thought 2\./);
 });
 
 test('stats strip in Chrome: the page starts without some figures of meta.json and shows dashes for them', async (t) => {
