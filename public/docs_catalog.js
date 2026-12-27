@@ -52,25 +52,7 @@ export const DOCS_VIEW_TABS = [
   ['verify', 'VERIFY'],
 ];
 
-const REPO_FILTERS = [
-  ['all', 'All Repositories', 'ALL'],
-  ['physproof', 'PhysProof', 'L6'],
-  ['system', 'physproof-system', 'L1–L4'],
-  ['forge', 'physproof-forge', 'L6.5'],
-  ['live', 'physproof-live', 'L5/L7'],
-];
-
-const TYPE_SHORT_DESC = Object.freeze({
-  all: 'Every document class',
-  council: 'Rulings & charters',
-  research: 'Dossiers & monographs',
-  blueprint: 'Plans & locked specs',
-  receipt: 'GPU, QEMU & CEGIS runs',
-  launch: '/goal & /swarm prompts',
-  audit: 'Live site & V8 audits',
-  trust: 'TRUST-SCHEMA-v1',
-  archive: 'History & repo indexes',
-});
+const REPO_ORDER = ['physproof', 'system', 'forge', 'live'];
 
 // Pure createElementNS 14x14 OLED vector iconography (zero innerHTML, zero inline styles, zero emojis)
 const ICON_SPECS = Object.freeze({
@@ -105,22 +87,6 @@ const ICON_SPECS = Object.freeze({
   archive: [
     ['path', { d: 'M1.9 2.6h10.2v2.5H1.9zM2.9 5.1v6.4h8.2V5.1M5.4 8h3.2' }],
   ],
-  all: [
-    ['rect', { x: '2', y: '2', width: '4', height: '4', rx: '0.6' }],
-    ['rect', { x: '8', y: '2', width: '4', height: '4', rx: '0.6' }],
-    ['rect', { x: '2', y: '8', width: '4', height: '4', rx: '0.6' }],
-    ['rect', { x: '8', y: '8', width: '4', height: '4', rx: '0.6' }],
-  ],
-  library: [
-    ['path', { d: 'M2.3 2.5h3v9h-3zM5.6 2.5h3v9h-3zM9 3.1l2.7-.6 1 8.8-2.7.6z' }],
-  ],
-  search: [
-    ['circle', { cx: '6.2', cy: '6.2', r: '3.9' }],
-    ['path', { d: 'M9.1 9.1l3 3' }],
-  ],
-  sort: [
-    ['path', { d: 'M4.4 2.3v9.4M2.2 9.4l2.2 2.3 2.2-2.3M9.6 11.7V2.3M7.4 4.6l2.2-2.3 2.2 2.3' }],
-  ],
   glossary: [
     ['path', { d: 'M7 3.3c-1.3-1-3.3-1.1-4.8-.5v8.3c1.5-.6 3.5-.5 4.8.5 1.3-1 3.3-1.1 4.8-.5V2.8c-1.5-.6-3.5-.5-4.8.5zM7 3.3v8.3' }],
   ],
@@ -132,10 +98,6 @@ const ICON_SPECS = Object.freeze({
   ],
   ext: [
     ['path', { d: 'M5.5 3.3H2.6v8.1h8.1V8.5M7.5 2.6h3.9v3.9M11.4 2.6L6.3 7.7' }],
-  ],
-  clock: [
-    ['circle', { cx: '7', cy: '7', r: '4.9' }],
-    ['path', { d: 'M7 4.2v3l2.1 1.3' }],
   ],
 });
 
@@ -151,7 +113,7 @@ function makeIcon(name, cls = 'docs-ico') {
   svg.setAttribute('stroke-linecap', 'round');
   svg.setAttribute('stroke-linejoin', 'round');
   svg.setAttribute('aria-hidden', 'true');
-  const spec = ICON_SPECS[name] || ICON_SPECS.all;
+  const spec = ICON_SPECS[name] || ICON_SPECS.archive;
   for (const [tag, attrs] of spec) {
     const node = document.createElementNS(SVG_NS, tag);
     for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
@@ -166,33 +128,27 @@ function loadPrefs() {
     if (p && typeof p === 'object') {
       return {
         sortMode: DOC_SORT_MODES.some((m) => m.id === p.sortMode) ? p.sortMode : 'newest',
-        density: p.density === 'compact' ? 'compact' : 'cards',
+        summaries: p.density === 'cards',
       };
     }
   } catch (_) {}
-  return { sortMode: 'newest', density: 'cards' };
+  return { sortMode: 'newest', summaries: false };
 }
 
-function savePrefs(sortMode, density) {
-  try { localStorage.setItem(PREFS_KEY, JSON.stringify({ sortMode, density })); } catch (_) {}
+function savePrefs() {
+  try { localStorage.setItem(PREFS_KEY, JSON.stringify({ sortMode, density: summaries ? 'cards' : 'compact' })); } catch (_) {}
 }
 
+// Colour only for an outcome: passed, held back, rejected.
 function signalToneClass(doc) {
   const s = String(doc.signal || '').toLowerCase();
-  if (doc.doc_type === 'trust') return 'is-pure';
   if (s.includes('reject')) return 'is-ax';
   if (s.includes('pivot') || s.includes('defer') || s.includes('hold')) return 'is-sorry';
-  if (s.includes('approved') || s.includes('pass') || s.includes('go ·') || s.includes('mutants') || s.includes('0-ax')) return 'is-pure';
-  if (s.includes('grade a') || s.includes('monograph') || s.includes('synthesis')) return 'is-live';
-  if (s.includes('superseded')) return 'is-muted';
-  return 'is-neutral';
+  if (s.includes('approved') || s.includes('pass') || s.includes('go ·')) return 'is-pure';
+  return '';
 }
 
-function formatWordsBadge(doc) {
-  if (!doc.words) return '';
-  const wLabel = doc.words >= 1000 ? `${(doc.words / 1000).toFixed(1)}k words` : `${doc.words} words`;
-  return doc.read_min ? `~${doc.read_min} min · ${wLabel}` : wLabel;
-}
+const formatWords = (n) => (n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n));
 
 const initPrefs = loadPrefs();
 let popEl = null;
@@ -201,7 +157,7 @@ let activePanel = 'all';
 let activeType = 'all';
 let activeRepo = 'all';
 let sortMode = initPrefs.sortMode;
-let density = initPrefs.density;
+let summaries = initPrefs.summaries;
 let searchQuery = '';
 let isExpanded = false;
 let activeBtn = null;
@@ -223,12 +179,17 @@ export function syncDocsDock() {
   if (popEl) popEl.classList.toggle('is-paired-live', pairedLive);
 }
 
+function syncExpandBtn() {
+  const b = frameDom?.expandBtn;
+  if (!b) return;
+  b.replaceChildren(makeIcon(isExpanded ? 'restore' : 'expand'), document.createTextNode(isExpanded ? 'RESTORE' : 'EXPAND'));
+  b.setAttribute('aria-label', isExpanded ? 'Restore documentation sidebar' : 'Expand documentation sidebar');
+}
+
 function resetExpandState() {
   isExpanded = false;
   if (popEl) popEl.classList.remove('is-expanded');
-  if (frameDom?.expandIcoWrap) frameDom.expandIcoWrap.replaceChildren(makeIcon('expand', 'docs-btn-ico'));
-  if (frameDom?.expandLbl) frameDom.expandLbl.textContent = 'EXPAND';
-  if (frameDom?.expandBtn) frameDom.expandBtn.setAttribute('aria-label', 'Expand documentation sidebar');
+  syncExpandBtn();
 }
 
 export function closeDocsPopover(restoreFocus = false) {
@@ -241,10 +202,11 @@ export function closeDocsPopover(restoreFocus = false) {
   if (restoreFocus && prevBtn && typeof prevBtn.focus === 'function') prevBtn.focus();
 }
 
+const scopeCache = new Map();
 function getScopedDocs(panelKey) {
-  if (!panelKey || panelKey === 'all') return ALL_DOCS;
   const spec = PANEL_DOCS[panelKey];
   if (!spec) return ALL_DOCS;
+  if (scopeCache.has(panelKey)) return scopeCache.get(panelKey);
   const seen = new Set();
   const out = [];
   for (const grp of spec.groups || []) {
@@ -256,19 +218,24 @@ function getScopedDocs(panelKey) {
       out.push(canonical ? { ...canonical, title: item.title || canonical.title } : enrichDocItem(item, [panelKey]));
     }
   }
+  scopeCache.set(panelKey, out);
   return out;
 }
 
+const hayCache = new WeakMap();
 function matchesSearch(doc, tokens) {
   if (!tokens.length) return true;
-  const tm = DOC_TYPES[doc.doc_type];
-  const hay = `${doc.title} ${doc.summary} ${doc.signal} ${doc.date} ${doc.doc_type} ${tm?.fullLabel || ''} ${tm?.descriptor || ''} ${doc.ref_id} ${doc.tag} ${doc.repo} ${doc.repo_slug} ${doc.path} ${(doc.panels || []).join(' ')}`.toLowerCase();
+  let hay = hayCache.get(doc);
+  if (hay === undefined) {
+    const tm = DOC_TYPES[doc.doc_type];
+    hay = `${doc.title} ${doc.summary} ${doc.signal} ${doc.date} ${doc.doc_type} ${tm?.fullLabel || ''} ${tm?.descriptor || ''} ${doc.ref_id} ${doc.tag} ${doc.repo} ${doc.repo_slug} ${doc.path} ${(doc.panels || []).join(' ')}`.toLowerCase();
+    hayCache.set(doc, hay);
+  }
   return tokens.every((t) => hay.includes(t));
 }
 
 function matchesRepo(doc, repoKey) {
-  if (!repoKey || repoKey === 'all') return true;
-  return doc.repo === repoKey;
+  return repoKey === 'all' || doc.repo === repoKey;
 }
 
 function groupDocsForDisplay(docs, panelKey, mode) {
@@ -283,7 +250,7 @@ function groupDocsForDisplay(docs, panelKey, mode) {
         const k = `${it.repo}:${it.path.toLowerCase()}`;
         if (allowed.has(k)) items.push(lookup.get(k));
       }
-      if (items.length) sections.push({ key: grp.label, label: grp.label, desc: '', icon: '', tone: '', items });
+      if (items.length) sections.push({ key: grp.label, label: grp.label, desc: '', items });
     }
     return sections;
   }
@@ -294,8 +261,6 @@ function groupDocsForDisplay(docs, panelKey, mode) {
       key: 'depth',
       label: 'RANKED BY READING DEPTH & TECHNICAL SCOPE',
       desc: 'Longest monographs, audits & comprehensive architecture treatises first',
-      icon: 'research',
-      tone: 'is-research',
       items: ordered,
     }];
   }
@@ -315,18 +280,15 @@ function groupDocsForDisplay(docs, panelKey, mode) {
         key: t,
         label: meta.plural.toUpperCase(),
         desc: meta.descriptor,
-        icon: t,
-        tone: meta.badgeClass,
         items,
       });
     }
     return out;
   }
   if (mode === 'repo') {
-    const order = ['physproof', 'system', 'forge', 'live'];
-    const buckets = new Map(order.map((r) => [r, []]));
+    const buckets = new Map(REPO_ORDER.map((r) => [r, []]));
     for (const d of ordered) buckets.get(d.repo)?.push(d);
-    return order
+    return REPO_ORDER
       .filter((r) => buckets.get(r).length > 0)
       .map((r) => {
         const info = REPO_INFO[r];
@@ -334,8 +296,6 @@ function groupDocsForDisplay(docs, panelKey, mode) {
           key: r,
           label: `${info.slug.toUpperCase()} · ${info.layer}`,
           desc: info.label,
-          icon: 'library',
-          tone: '',
           items: buckets.get(r),
         };
       });
@@ -345,7 +305,7 @@ function groupDocsForDisplay(docs, panelKey, mode) {
     for (const d of ordered) {
       const ym = d.date ? String(d.date).slice(0, 7) : 'NO DATE';
       const lbl = ym === '2026-11' ? 'NOVEMBER 2026 · ORIGINS' : ym === '2026-12' ? 'DECEMBER 2026 · CHRONOLOGICAL' : ym;
-      if (!byMonth.has(ym)) byMonth.set(ym, { key: ym, label: lbl, desc: 'Earliest to most recent', icon: 'clock', tone: '', items: [] });
+      if (!byMonth.has(ym)) byMonth.set(ym, { key: ym, label: lbl, desc: 'Earliest to most recent', items: [] });
       byMonth.get(ym).items.push(d);
     }
     return [...byMonth.values()];
@@ -356,277 +316,182 @@ function groupDocsForDisplay(docs, panelKey, mode) {
   const buckets = new Map();
   for (const d of ordered) {
     const b = getRecencyBucket(d.date, undefined, d.living);
-    if (!buckets.has(b.key)) buckets.set(b.key, { key: b.key, label: b.label, desc: b.desc, icon: b.key === 'living' ? 'trust' : 'clock', tone: b.key === 'latest' ? 'is-research' : b.key === 'living' ? 'is-trust' : '', items: [] });
+    if (!buckets.has(b.key)) buckets.set(b.key, { key: b.key, label: b.label, desc: b.desc, items: [] });
     buckets.get(b.key).items.push(d);
   }
   return bucketOrder.filter((k) => buckets.has(k)).map((k) => buckets.get(k));
 }
 
-function buildDocCard(doc, compact, onOpenDoc) {
+const el = (tag, cls, text) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text) n.textContent = text;
+  return n;
+};
+
+const rowCache = new Map();
+
+/** One document, one row: type, date and age, title and summary, verdict and ledger id, repository and length. */
+function buildDocRow(doc) {
   const url = ghDocUrl(doc.repo, doc.path);
   const tMeta = DOC_TYPES[doc.doc_type] || DOC_TYPES.blueprint;
   const repoInfo = REPO_INFO[doc.repo] || REPO_INFO.physproof;
 
-  const card = document.createElement('a');
-  card.className = compact ? `docs-pop-item docs-card is-compact ${tMeta.badgeClass}` : `docs-pop-item docs-card ${tMeta.badgeClass}`;
-  card.setAttribute('role', 'menuitem');
-  card.href = url;
-  card.target = '_blank';
-  card.rel = 'noopener';
-  card.dataset.docType = doc.doc_type;
-  card.dataset.docDate = doc.date;
-  card.dataset.docRepo = doc.repo;
-  card.dataset.tipKey = `docs.type_${doc.doc_type}`;
-  card.dataset.tipLive = `${repoInfo.slug}/${doc.path} · ${formatDocDate(doc.date)}`;
+  const row = el('a', 'docs-pop-item docs-card');
+  row.href = url;
+  row.target = '_blank';
+  row.rel = 'noopener';
+  row.dataset.docType = doc.doc_type;
+  row.dataset.docDate = doc.date;
+  row.dataset.docRepo = doc.repo;
 
-  // Row 1: type, date and recency. The title follows on its own line (compact mode keeps all in one row).
-  const top = document.createElement('div');
-  top.className = 'docs-card-top';
+  const type = el('span', 'docs-c-type');
+  type.dataset.tipKey = `docs.type_${doc.doc_type}`;
+  type.dataset.tipLive = `${repoInfo.slug}/${doc.path} · ${formatDocDate(doc.date)}`;
+  type.append(makeIcon(doc.doc_type), document.createTextNode(tMeta.label));
 
-  const badge = document.createElement('span');
-  badge.className = `docs-pop-badge ${tMeta.badgeClass}`;
-  badge.append(makeIcon(doc.doc_type, 'docs-badge-ico'), document.createTextNode(tMeta.label));
+  const when = el('span', 'docs-c-when');
+  const date = el('time', '', formatDocDate(doc.date));
+  date.setAttribute('datetime', doc.date);
+  when.append(date, el('span', 'docs-recency', doc.living ? 'Living' : formatRelativeRecency(doc.date)));
 
-  const title = document.createElement('span');
-  title.className = 'docs-pop-title';
-  title.textContent = doc.title;
+  const what = el('span', 'docs-c-what');
+  what.dataset.tipTitle = doc.title;
+  what.dataset.tipTag = doc.ref_id || tMeta.label;
+  what.dataset.tip = `${doc.summary || tMeta.descriptor} · ${repoInfo.slug}/${doc.path}`;
+  what.append(el('span', 'docs-pop-title', doc.title));
+  if (doc.summary) what.append(el('span', 'docs-card-summary', doc.summary));
 
-  const dateCol = document.createElement('span');
-  dateCol.className = 'docs-date-col';
-  const dateTxt = document.createElement('time');
-  dateTxt.className = 'docs-date-txt';
-  dateTxt.setAttribute('datetime', doc.date);
-  dateTxt.textContent = doc.living ? `Rev ${formatDocDate(doc.date)}` : formatDocDate(doc.date);
+  const sig = el('span', 'docs-c-sig');
+  if (doc.signal) sig.append(el('span', `docs-signal ${signalToneClass(doc)}`, doc.signal));
+  if (doc.ref_id) sig.append(el('span', 'docs-ref-id', doc.ref_id));
 
-  const relTxt = document.createElement('span');
-  const relLabel = doc.living ? 'Living' : formatRelativeRecency(doc.date);
-  relTxt.className = doc.living
-    ? 'docs-recency is-living'
-    : relLabel === 'Today' || relLabel === '1d ago' || relLabel === '2d ago'
-      ? 'docs-recency is-fresh'
-      : 'docs-recency';
-  relTxt.textContent = relLabel;
+  const src = el('span', 'docs-c-src');
+  src.append(el('span', 'docs-pop-repo', repoInfo.short));
+  if (doc.words) src.append(el('span', 'docs-words', formatWords(doc.words)));
+  if (doc.read_min) src.lastChild.append(el('span', 'docs-min', ` · ${doc.read_min} min`));
 
-  dateCol.append(dateTxt, relTxt);
-  if (compact) top.append(badge, title, dateCol);
-  else top.append(badge, dateCol);
-  card.appendChild(top);
-  if (!compact) card.appendChild(title);
+  const gh = el('span', 'docs-gh-ico');
+  gh.dataset.openGithub = '1';
+  gh.dataset.tipKey = 'docs.open_github';
+  gh.dataset.tipLive = `${repoInfo.slug}/${doc.path}`;
+  gh.appendChild(makeIcon('ext'));
 
-  // Row 2: Plain-English summary (Cards mode)
-  if (!compact && doc.summary) {
-    const sum = document.createElement('p');
-    sum.className = 'docs-card-summary';
-    sum.textContent = doc.summary;
-    card.appendChild(sum);
-  }
-
-  // Row 3: Descriptors, Verdict/Grade signal, Stack Layer, Read Depth & Quiet Ref ID
-  if (!compact) {
-    const meta = document.createElement('div');
-    meta.className = 'docs-card-meta';
-
-    const leftMeta = document.createElement('span');
-    leftMeta.className = 'docs-meta-l';
-
-    if (doc.signal) {
-      const sig = document.createElement('span');
-      sig.className = `docs-signal ${signalToneClass(doc)}`;
-      sig.textContent = doc.signal;
-      leftMeta.appendChild(sig);
-    }
-
-    const repoPill = document.createElement('span');
-    repoPill.className = 'docs-pop-repo';
-    repoPill.textContent = `${repoInfo.layer} · ${repoInfo.short}`;
-    leftMeta.appendChild(repoPill);
-
-    const readStr = formatWordsBadge(doc);
-    if (readStr) {
-      const rd = document.createElement('span');
-      rd.className = 'docs-read-meta';
-      rd.textContent = readStr;
-      leftMeta.appendChild(rd);
-    }
-
-    const rightMeta = document.createElement('span');
-    rightMeta.className = 'docs-meta-r';
-
-    if (doc.ref_id) {
-      const refEl = document.createElement('span');
-      refEl.className = 'docs-ref-id';
-      refEl.textContent = doc.ref_id;
-      rightMeta.appendChild(refEl);
-    }
-
-    const ghBtn = document.createElement('span');
-    ghBtn.className = 'docs-gh-ico';
-    ghBtn.dataset.openGithub = '1';
-    ghBtn.dataset.tipKey = 'docs.open_github';
-    ghBtn.dataset.tipLive = `${repoInfo.slug}/${doc.path}`;
-    ghBtn.appendChild(makeIcon('ext', 'docs-ext-svg'));
-    rightMeta.appendChild(ghBtn);
-
-    meta.append(leftMeta, rightMeta);
-    card.appendChild(meta);
-  }
-
-  card.addEventListener('click', (ev) => {
+  row.append(type, when, what, sig, src, gh);
+  row.addEventListener('click', (ev) => {
     if (ev.target?.closest?.('[data-open-github="1"]')) {
       ev.stopPropagation();
       return;
     }
     if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button) return;
     ev.preventDefault();
-    if (typeof onOpenDoc === 'function') {
+    if (typeof lastOpenDocCb === 'function') {
       // Lean/Markdown viewer fires `ppl:viewer-open` synchronously upon opening so #live-pane never jumps
-      onOpenDoc(url, { kind: 'md', repo: doc.repo, relPath: doc.path, sha: 'main', githubUrl: url });
+      lastOpenDocCb(url, { kind: 'md', repo: doc.repo, relPath: doc.path, sha: 'main', githubUrl: url });
     } else {
       closeDocsPopover(false);
     }
   });
+  return row;
+}
 
-  return card;
+function docRow(doc) {
+  const key = `${doc.repo}:${doc.path}:${doc.title}`;
+  if (!rowCache.has(key)) rowCache.set(key, buildDocRow(doc));
+  return rowCache.get(key);
+}
+
+// Marks the search words through the CSS Custom Highlight API: the rows stay as they are.
+function markHits(root, tokens) {
+  if (typeof Highlight !== 'function' || !globalThis.CSS?.highlights) return;
+  const ranges = [];
+  if (tokens.length) {
+    const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      const txt = n.data.toLowerCase();
+      if (txt.length !== n.data.length) continue;
+      for (const t of tokens) {
+        for (let i = txt.indexOf(t); i >= 0; i = txt.indexOf(t, i + t.length)) {
+          const r = new Range();
+          r.setStart(n, i);
+          r.setEnd(n, i + t.length);
+          ranges.push(r);
+        }
+      }
+    }
+  }
+  CSS.highlights.set('docs-hit', new Highlight(...ranges));
+}
+
+function makeSelect(cls, label, tipKey, options, onPick) {
+  const sel = el('select', `sel ${cls}`);
+  sel.setAttribute('aria-label', label);
+  sel.dataset.tipKey = tipKey;
+  for (const [value, text] of options) {
+    const opt = el('option', '', text);
+    opt.value = value;
+    sel.appendChild(opt);
+  }
+  sel.addEventListener('change', () => onPick(sel.value));
+  return sel;
+}
+
+function makeBtn(text, tipKey, onClick, cls = '') {
+  const b = el('button', `btn ${cls}`.trim(), text);
+  b.type = 'button';
+  if (tipKey) b.dataset.tipKey = tipKey;
+  b.addEventListener('click', onClick);
+  return b;
+}
+
+function setSort(mode) {
+  sortMode = mode;
+  savePrefs();
+  updateDocsFrame();
+}
+
+function resetFilters() {
+  activeType = 'all';
+  activeRepo = 'all';
+  searchQuery = '';
+  updateDocsFrame();
 }
 
 function buildFrameShell() {
   if (frameDom) return frameDom;
 
-  popEl = document.createElement('aside');
+  popEl = el('aside', 'docs-pop docs-frame');
   popEl.id = 'docs-panel-pop';
-  popEl.className = 'docs-pop docs-frame';
   popEl.hidden = true;
   popEl.setAttribute('role', 'complementary');
   popEl.setAttribute('aria-label', 'PhysProof Documentation Archive Sidebar');
 
-  // 1. Module Title Header
-  const hdr = document.createElement('div');
-  hdr.className = 'docs-pop-hdr docs-frame-hdr';
-  hdr.dataset.tipKey = 'docs.frame_hdr';
-
-  const hdrLeft = document.createElement('div');
-  hdrLeft.className = 'docs-hdr-l';
-  hdrLeft.appendChild(makeIcon('library', 'docs-hdr-ico'));
-  const titleEl = document.createElement('span');
-  titleEl.className = 'docs-hdr-title';
-  titleEl.textContent = 'PHYSPROOF DOCUMENTATION ARCHIVE';
-  const statsPill = document.createElement('span');
-  statsPill.className = 'docs-hdr-pill';
-  statsPill.textContent = `${ALL_DOCS.length} DOCS · ${formatDocDate(EARLIEST_DOC_DATE)} – ${formatDocDate(LATEST_DOC_DATE)}`;
-  hdrLeft.append(titleEl, statsPill);
-
-  const hdrRight = document.createElement('div');
-  hdrRight.className = 'docs-hdr-r';
-
-  const glossBtn = document.createElement('button');
-  glossBtn.type = 'button';
-  glossBtn.className = 'btn btn-xs docs-gloss-btn';
-  glossBtn.dataset.tipKey = 'docs.glossary_btn';
-  glossBtn.append(makeIcon('glossary', 'docs-btn-ico'), document.createTextNode(`GLOSSARY · ${COUNTS.glossary_terms}`));
-  glossBtn.addEventListener('click', () => {
+  // 1. Name, count, glossary, width, close
+  const hdr = el('div', 'docs-pop-hdr');
+  const titleEl = el('span', 'docs-hdr-title');
+  titleEl.dataset.tipKey = 'docs.frame_hdr';
+  const statEl = el('span', 'docs-stat');
+  statEl.setAttribute('role', 'status');
+  statEl.dataset.tipKey = 'docs.stat';
+  const glossBtn = makeBtn(`GLOSSARY ${COUNTS.glossary_terms}`, 'docs.glossary_btn', () => {
     if (typeof lastOpenDocCb === 'function') lastOpenDocCb('glossary', { kind: 'glossary' });
     else closeDocsPopover(false);
   });
-
-  const expandBtn = document.createElement('button');
-  expandBtn.type = 'button';
-  expandBtn.className = 'btn btn-xs docs-expand-btn';
-  expandBtn.dataset.tipKey = 'docs.expand';
-  expandBtn.setAttribute('aria-label', 'Expand documentation sidebar');
-  const expandIcoWrap = document.createElement('span');
-  expandIcoWrap.className = 'docs-expand-ico';
-  expandIcoWrap.appendChild(makeIcon('expand', 'docs-btn-ico'));
-  const expandLbl = document.createElement('span');
-  expandLbl.textContent = 'EXPAND';
-  expandBtn.append(expandIcoWrap, expandLbl);
-  expandBtn.addEventListener('click', () => {
+  const expandBtn = makeBtn('', 'docs.expand', () => {
     isExpanded = !isExpanded;
     popEl.classList.toggle('is-expanded', isExpanded);
-    expandIcoWrap.replaceChildren(makeIcon(isExpanded ? 'restore' : 'expand', 'docs-btn-ico'));
-    expandLbl.textContent = isExpanded ? 'RESTORE' : 'EXPAND';
-    expandBtn.setAttribute('aria-label', isExpanded ? 'Restore documentation sidebar' : 'Expand documentation sidebar');
+    syncExpandBtn();
     syncDocsDock();
-  });
-
-  const xBtn = document.createElement('button');
-  xBtn.type = 'button';
-  xBtn.className = 'btn btn-xs btn-round';
-  xBtn.dataset.tipKey = 'docs.close';
+  }, 'docs-expand-btn');
+  const xBtn = makeBtn('✕', 'docs.close', () => closeDocsPopover(true));
   xBtn.setAttribute('aria-label', 'Close documentation archive frame');
-  xBtn.textContent = '✕';
-  xBtn.addEventListener('click', () => closeDocsPopover(true));
+  hdr.append(titleEl, statEl, glossBtn, expandBtn, xBtn);
 
-  hdrRight.append(glossBtn, expandBtn, xBtn);
-  hdr.append(hdrLeft, hdrRight);
-
-  // 2. View Scope Tab Bar (ALL + 11 Observatory Views)
-  const tabsEl = document.createElement('div');
-  tabsEl.className = 'docs-pop-tabs';
-  tabsEl.setAttribute('role', 'tablist');
-  tabsEl.setAttribute('aria-label', 'Documentation scope by observatory view');
-  const tabBtns = new Map();
-  for (const [key, lbl] of [['all', 'ALL DOCS'], ...DOCS_VIEW_TABS]) {
-    if (key !== 'all' && !PANEL_DOCS[key]) continue;
-    const tb = document.createElement('button');
-    tb.type = 'button';
-    tb.className = 'docs-pop-tab';
-    tb.setAttribute('role', 'tab');
-    tb.dataset.scopeTab = key;
-    tb.dataset.tipKey = 'docs.scope_tab';
-    const cnt = key === 'all' ? ALL_DOCS.length : getScopedDocs(key).length;
-    const tName = document.createElement('span');
-    tName.textContent = lbl;
-    const tCnt = document.createElement('span');
-    tCnt.className = 'docs-tab-cnt';
-    tCnt.textContent = String(cnt);
-    tb.append(tName, tCnt);
-    tb.addEventListener('click', (ev) => {
-      ev.stopPropagation();
-      activePanel = key;
-      updateDocsFrame();
-    });
-    tabBtns.set(key, tb);
-    tabsEl.appendChild(tb);
-  }
-
-  // 3. Split Module Interior: Left Symbology & Repo Rail + Right Controls & Document Feed
-  const gridEl = document.createElement('div');
-  gridEl.className = 'docs-frame-grid';
-
-  const railEl = document.createElement('aside');
-  railEl.className = 'docs-rail';
-  railEl.setAttribute('aria-label', 'Document types and repository filters');
-
-  const typeHdr = document.createElement('div');
-  typeHdr.className = 'docs-rail-hdr';
-  typeHdr.dataset.tipKey = 'docs.rail_types';
-  typeHdr.textContent = 'DOCUMENT TYPES';
-  const typeListEl = document.createElement('div');
-  typeListEl.className = 'docs-rail-list';
-
-  const repoHdr = document.createElement('div');
-  repoHdr.className = 'docs-rail-hdr';
-  repoHdr.dataset.tipKey = 'docs.rail_repos';
-  repoHdr.textContent = 'REPOSITORIES';
-  const repoListEl = document.createElement('div');
-  repoListEl.className = 'docs-rail-list docs-rail-repos';
-
-  railEl.append(typeHdr, typeListEl, repoHdr, repoListEl);
-
-  const mainEl = document.createElement('div');
-  mainEl.className = 'docs-main';
-
-  // Toolbar: Search + Sort + Density + Reset
-  const barEl = document.createElement('div');
-  barEl.className = 'docs-toolbar';
-
-  const searchWrap = document.createElement('div');
-  searchWrap.className = 'docs-search-wrap';
-  searchWrap.appendChild(makeIcon('search', 'docs-search-ico'));
-  const searchIn = document.createElement('input');
+  // 2. Search, view, repository, order, summaries
+  const barEl = el('div', 'docs-toolbar');
+  const searchIn = el('input', 'docs-search-in');
   searchIn.type = 'search';
-  searchIn.className = 'docs-search-in';
-  searchIn.placeholder = 'Search title, summary, verdict, date, or ID…';
+  searchIn.placeholder = '/ title, summary, verdict, date, id, path';
   searchIn.autocomplete = 'off';
   searchIn.spellcheck = false;
   searchIn.setAttribute('aria-label', 'Search documentation archive');
@@ -635,324 +500,127 @@ function buildFrameShell() {
     searchQuery = searchIn.value;
     updateDocsFrame();
   });
-  const searchClearBtn = document.createElement('button');
-  searchClearBtn.type = 'button';
-  searchClearBtn.className = 'docs-search-clr';
-  searchClearBtn.setAttribute('aria-label', 'Clear search');
-  searchClearBtn.textContent = '✕';
-  searchClearBtn.hidden = true;
-  searchClearBtn.addEventListener('click', () => {
-    searchQuery = '';
-    searchIn.value = '';
+  const scopes = [['all', `ALL VIEWS ${ALL_DOCS.length}`]];
+  for (const [key, lbl] of DOCS_VIEW_TABS) if (PANEL_DOCS[key]) scopes.push([key, `${lbl} ${getScopedDocs(key).length}`]);
+  const scopeSel = makeSelect('docs-scope-sel', 'Documents of one view', 'docs.scope_tab', scopes, (v) => { activePanel = v; updateDocsFrame(); });
+  const repoSel = makeSelect('docs-repo-sel', 'Repository', 'docs.repo_filter', [['all', ''], ...REPO_ORDER.map((r) => [r, ''])], (v) => { activeRepo = v; updateDocsFrame(); });
+  const sortSel = makeSelect('docs-sort-sel', 'Sort documents', 'docs.sort', DOC_SORT_MODES.map((m) => [m.id, m.label]), setSort);
+  const sumBtn = makeBtn('SUMMARIES', 'docs.density', () => {
+    summaries = !summaries;
+    savePrefs();
     updateDocsFrame();
-    searchIn.focus();
   });
-  searchWrap.append(searchIn, searchClearBtn);
+  const resetBtn = makeBtn('RESET', 'docs.reset', () => { resetFilters(); searchIn.focus(); });
+  barEl.append(searchIn, scopeSel, repoSel, sortSel, sumBtn, resetBtn);
 
-  const sortWrap = document.createElement('div');
-  sortWrap.className = 'docs-sort-wrap';
-  sortWrap.dataset.tipKey = 'docs.sort';
-  sortWrap.appendChild(makeIcon('sort', 'docs-sort-ico'));
-  const sortSel = document.createElement('select');
-  sortSel.className = 'sel docs-sort-sel';
-  sortSel.setAttribute('aria-label', 'Sort documents');
-  for (const m of DOC_SORT_MODES) {
-    const opt = document.createElement('option');
-    opt.value = m.id;
-    opt.textContent = m.label;
-    sortSel.appendChild(opt);
+  // 3. Document types with live counts
+  const typesEl = el('div', 'docs-types');
+  typesEl.setAttribute('role', 'group');
+  typesEl.setAttribute('aria-label', 'Document type');
+  const typeBtns = new Map();
+  for (const tid of ['all', ...DOC_TYPE_ORDER]) {
+    const b = makeBtn('', `docs.type_${tid}`, () => {
+      activeType = activeType === tid ? 'all' : tid;
+      updateDocsFrame();
+    });
+    const cnt = el('span', 'docs-cnt');
+    if (tid !== 'all') b.append(makeIcon(tid));
+    b.append(document.createTextNode(DOC_TYPES[tid]?.label ?? 'All'), cnt);
+    typeBtns.set(tid, { b, cnt });
+    typesEl.appendChild(b);
   }
-  sortSel.value = sortMode;
-  sortSel.addEventListener('change', () => {
-    sortMode = sortSel.value;
-    savePrefs(sortMode, density);
-    updateDocsFrame();
-  });
-  sortWrap.appendChild(sortSel);
 
-  const densityGrp = document.createElement('div');
-  densityGrp.className = 'docs-density-grp';
-  densityGrp.setAttribute('role', 'group');
-  densityGrp.setAttribute('aria-label', 'Document list density');
-  densityGrp.dataset.tipKey = 'docs.density';
-  const cardsBtn = document.createElement('button');
-  cardsBtn.type = 'button';
-  cardsBtn.className = 'docs-dens-btn';
-  cardsBtn.textContent = 'CARDS';
-  cardsBtn.addEventListener('click', () => {
-    density = 'cards';
-    savePrefs(sortMode, density);
-    updateDocsFrame();
-  });
-  const compactBtn = document.createElement('button');
-  compactBtn.type = 'button';
-  compactBtn.className = 'docs-dens-btn';
-  compactBtn.textContent = 'COMPACT';
-  compactBtn.addEventListener('click', () => {
-    density = 'compact';
-    savePrefs(sortMode, density);
-    updateDocsFrame();
-  });
-  densityGrp.append(cardsBtn, compactBtn);
-
-  const resetBtn = document.createElement('button');
-  resetBtn.type = 'button';
-  resetBtn.className = 'btn btn-xs docs-reset-btn';
-  resetBtn.textContent = 'RESET';
-  resetBtn.dataset.tipKey = 'docs.reset';
-  resetBtn.hidden = true;
-  resetBtn.addEventListener('click', () => {
-    activeType = 'all';
-    activeRepo = 'all';
-    searchQuery = '';
-    searchIn.value = '';
-    updateDocsFrame();
-  });
-
-  barEl.append(searchWrap, sortWrap, densityGrp, resetBtn);
-
-  // Context & Archetype Descriptor Banner
-  const ctxBar = document.createElement('div');
-  ctxBar.className = 'docs-pop-sub docs-ctx-bar';
-  const ctxLeft = document.createElement('div');
-  ctxLeft.className = 'docs-ctx-l';
-  const ctxRight = document.createElement('div');
-  ctxRight.className = 'docs-ctx-r';
-  ctxBar.append(ctxLeft, ctxRight);
-
-  // Scrollable Document Feed Body
-  const bodyEl = document.createElement('div');
-  bodyEl.className = 'docs-pop-body';
-  bodyEl.setAttribute('role', 'menu');
-
-  mainEl.append(barEl, ctxBar, bodyEl);
-  gridEl.append(railEl, mainEl);
-
-  // 4. Footer Status Bar
-  const ftrEl = document.createElement('div');
-  ftrEl.className = 'docs-frame-ftr';
-  const ftrStat = document.createElement('span');
-  ftrStat.className = 'docs-ftr-stat';
-  const ftrKeys = document.createElement('span');
-  ftrKeys.className = 'docs-ftr-keys';
-  const addKeyHint = (k, lbl) => {
-    const kbd = document.createElement('kbd');
-    kbd.textContent = k;
-    ftrKeys.append(kbd, document.createTextNode(` ${lbl} `));
+  // 4. Column heads; three of them sort
+  const colsEl = el('div', 'docs-cols');
+  const colBtns = new Map();
+  const col = (text, tipKey, modes) => {
+    const c = el(modes ? 'button' : 'span', 'docs-col', text);
+    c.dataset.tipKey = tipKey;
+    if (modes) {
+      c.type = 'button';
+      c.addEventListener('click', () => setSort(modes[(modes.indexOf(sortMode) + 1) % modes.length]));
+      colBtns.set(c, { text, modes });
+    }
+    return c;
   };
-  addKeyHint('/', 'search ·');
-  addKeyHint('↑↓', 'navigate ·');
-  addKeyHint('Enter', 'read ·');
-  addKeyHint('Esc', 'close');
-  ftrEl.append(ftrStat, ftrKeys);
+  colsEl.append(
+    col('TYPE', 'docs.col_type', ['type']),
+    col('DATE', 'docs.col_date', ['newest', 'oldest']),
+    col('TITLE', 'docs.col_title'),
+    col('VERDICT / ID', 'docs.col_verdict'),
+    col('REPO / WORDS', 'docs.col_repo', ['repo', 'depth']),
+  );
 
-  popEl.append(hdr, tabsEl, gridEl, ftrEl);
+  const bodyEl = el('div', 'docs-pop-body');
+  popEl.append(hdr, barEl, typesEl, colsEl, bodyEl);
   document.body.appendChild(popEl);
 
-  frameDom = {
-    titleEl,
-    statsPill,
-    expandBtn,
-    expandIcoWrap,
-    expandLbl,
-    tabBtns,
-    typeListEl,
-    repoListEl,
-    searchIn,
-    searchClearBtn,
-    sortSel,
-    cardsBtn,
-    compactBtn,
-    resetBtn,
-    ctxLeft,
-    ctxRight,
-    bodyEl,
-    ftrStat,
-  };
+  frameDom = { titleEl, statEl, expandBtn, searchIn, scopeSel, repoSel, sortSel, sumBtn, resetBtn, typeBtns, colBtns, bodyEl };
+  syncExpandBtn();
   return frameDom;
 }
 
 function updateDocsFrame() {
   const dom = buildFrameShell();
   const scopeDocs = getScopedDocs(activePanel);
-  const qTokens = String(searchQuery || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
-
-  // Update header scope title
+  const tokens = String(searchQuery || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
   const panelSpec = activePanel === 'all' ? null : PANEL_DOCS[activePanel];
-  dom.titleEl.textContent = panelSpec ? panelSpec.title : 'PHYSPROOF DOCUMENTATION ARCHIVE';
+  dom.titleEl.textContent = panelSpec ? panelSpec.title : 'DOCUMENTS';
 
-  // Sync top view scope tabs
-  for (const [key, tb] of dom.tabBtns) {
-    const isActive = key === activePanel;
-    tb.classList.toggle('active', isActive);
-    tb.setAttribute('aria-selected', isActive ? 'true' : 'false');
-  }
+  // Each count is taken with the other filters applied
+  const qDocs = scopeDocs.filter((d) => matchesSearch(d, tokens));
+  const inRepo = qDocs.filter((d) => matchesRepo(d, activeRepo));
+  const inType = qDocs.filter((d) => activeType === 'all' || d.doc_type === activeType);
+  const filtered = inRepo.filter((d) => activeType === 'all' || d.doc_type === activeType);
 
-  // Filter pools for accurate faceted counts
-  const qDocs = scopeDocs.filter((d) => matchesSearch(d, qTokens));
-  const typeFacetPool = qDocs.filter((d) => matchesRepo(d, activeRepo));
-  const repoFacetPool = qDocs.filter((d) => activeType === 'all' || d.doc_type === activeType);
-  const filtered = typeFacetPool.filter((d) => activeType === 'all' || d.doc_type === activeType);
-
-  // Sync toolbar state
-  dom.searchClearBtn.hidden = !searchQuery;
+  if (dom.searchIn.value !== searchQuery) dom.searchIn.value = searchQuery;
+  dom.scopeSel.value = activePanel;
   dom.sortSel.value = sortMode;
-  dom.cardsBtn.classList.toggle('active', density === 'cards');
-  dom.cardsBtn.setAttribute('aria-pressed', density === 'cards' ? 'true' : 'false');
-  dom.compactBtn.classList.toggle('active', density === 'compact');
-  dom.compactBtn.setAttribute('aria-pressed', density === 'compact' ? 'true' : 'false');
+  dom.sumBtn.setAttribute('aria-pressed', String(summaries));
   dom.resetBtn.hidden = activeType === 'all' && activeRepo === 'all' && !searchQuery;
-
-  // Rebuild Left Rail: Document Types with SVG iconography, short descriptor & live counts
-  const typeCounts = new Map();
-  for (const d of typeFacetPool) typeCounts.set(d.doc_type, (typeCounts.get(d.doc_type) || 0) + 1);
-  const typeFrag = document.createDocumentFragment();
-
-  for (const tid of ['all', ...DOC_TYPE_ORDER]) {
-    const meta = DOC_TYPES[tid] ?? { label: 'All Types', badgeClass: 'is-all' };
-    const cnt = tid === 'all' ? typeFacetPool.length : typeCounts.get(tid) || 0;
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = `docs-rail-btn ${meta.badgeClass}${activeType === tid ? ' active' : ''}${cnt === 0 ? ' is-zero' : ''}`;
-    if (tid !== 'all') b.dataset.docType = tid;
-    b.dataset.tipKey = `docs.type_${tid}`;
-    b.appendChild(makeIcon(tid, 'docs-rail-ico'));
-    const txt = document.createElement('span');
-    txt.className = 'docs-rail-txt';
-    const nm = document.createElement('span');
-    nm.className = 'docs-rail-name';
-    nm.textContent = meta.label;
-    const ds = document.createElement('span');
-    ds.className = 'docs-rail-desc';
-    ds.textContent = TYPE_SHORT_DESC[tid] || '';
-    txt.append(nm, ds);
-    const cEl = document.createElement('span');
-    cEl.className = 'docs-rail-cnt';
-    cEl.textContent = String(cnt);
-    b.append(txt, cEl);
-    b.addEventListener('click', () => {
-      activeType = activeType === tid ? 'all' : tid;
-      updateDocsFrame();
-    });
-    typeFrag.appendChild(b);
+  for (const [tid, { b, cnt }] of dom.typeBtns) {
+    const n = tid === 'all' ? inRepo.length : inRepo.filter((d) => d.doc_type === tid).length;
+    cnt.textContent = String(n);
+    b.classList.toggle('is-zero', n === 0);
+    b.setAttribute('aria-pressed', String(activeType === tid));
   }
-  dom.typeListEl.replaceChildren(typeFrag);
-
-  // Rebuild Left Rail: Repositories
-  const repoFrag = document.createDocumentFragment();
-  for (const [rk, rLabel, rLayer] of REPO_FILTERS) {
-    const cnt = rk === 'all' ? repoFacetPool.length : repoFacetPool.filter((d) => matchesRepo(d, rk)).length;
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = `docs-repo-btn${activeRepo === rk ? ' active' : ''}${cnt === 0 ? ' is-zero' : ''}`;
-    b.dataset.tipKey = 'docs.repo_filter';
-    const lTag = document.createElement('span');
-    lTag.className = 'docs-repo-layer';
-    lTag.textContent = rLayer;
-    const nm = document.createElement('span');
-    nm.className = 'docs-repo-name';
-    nm.textContent = rLabel;
-    const cEl = document.createElement('span');
-    cEl.className = 'docs-rail-cnt';
-    cEl.textContent = String(cnt);
-    b.append(lTag, nm, cEl);
-    b.addEventListener('click', () => {
-      activeRepo = activeRepo === rk ? 'all' : rk;
-      updateDocsFrame();
-    });
-    repoFrag.appendChild(b);
+  for (const opt of dom.repoSel.options) {
+    const info = REPO_INFO[opt.value];
+    const n = inType.filter((d) => matchesRepo(d, opt.value)).length;
+    opt.textContent = info ? `${info.layer} ${info.slug} ${n}` : `ALL REPOS ${n}`;
   }
-  dom.repoListEl.replaceChildren(repoFrag);
-
-  // Context & Archetype Descriptor Banner
-  const ctxFrag = document.createDocumentFragment();
-  if (activeType !== 'all' && DOC_TYPES[activeType]) {
-    const tm = DOC_TYPES[activeType];
-    const pill = document.createElement('span');
-    pill.className = `docs-pop-badge ${tm.badgeClass}`;
-    pill.append(makeIcon(activeType, 'docs-badge-ico'), document.createTextNode(tm.fullLabel));
-    const desc = document.createElement('span');
-    desc.className = 'docs-ctx-desc';
-    desc.textContent = tm.descriptor;
-    ctxFrag.append(pill, desc);
-  } else {
-    const desc = document.createElement('span');
-    desc.className = 'docs-ctx-desc';
-    desc.textContent = panelSpec
-      ? panelSpec.subtitle
-      : 'Complete 4-repo library of Council rulings, Deep Research monographs, blueprints, receipts & TRUST.md contracts.';
-    ctxFrag.appendChild(desc);
+  dom.repoSel.value = activeRepo;
+  for (const [c, { text, modes }] of dom.colBtns) {
+    const on = modes.includes(sortMode);
+    c.classList.toggle('active', on);
+    c.textContent = on ? `${text} ${sortMode === 'oldest' || sortMode === 'type' || sortMode === 'repo' ? '▴' : '▾'}` : text;
   }
-  dom.ctxLeft.replaceChildren(ctxFrag);
 
-  const minDate = filtered.reduce((m, d) => (d.date < m ? d.date : m), filtered[0]?.date || EARLIEST_DOC_DATE);
-  const maxDate = filtered.reduce((m, d) => (d.date > m ? d.date : m), filtered[0]?.date || LATEST_DOC_DATE);
-  const spanStr = filtered.length ? (minDate === maxDate ? formatDocDate(maxDate) : `${formatDocDate(minDate)} – ${formatDocDate(maxDate)}`) : 'No matches';
-  dom.ctxRight.textContent = `${filtered.length} / ${scopeDocs.length} docs`;
-
-  // Render Grouped Document Cards
-  const bodyFrag = document.createDocumentFragment();
+  const frag = document.createDocumentFragment();
   if (!filtered.length) {
-    const empty = document.createElement('div');
-    empty.className = 'docs-empty';
-    const emT = document.createElement('div');
-    emT.className = 'docs-empty-title';
-    emT.textContent = 'No documents match the current scope and filters.';
-    const emB = document.createElement('button');
-    emB.type = 'button';
-    emB.className = 'btn btn-xs';
-    emB.textContent = `SHOW ALL ${ALL_DOCS.length} DOCUMENTS`;
-    emB.addEventListener('click', () => {
-      activePanel = 'all';
-      activeType = 'all';
-      activeRepo = 'all';
-      searchQuery = '';
-      dom.searchIn.value = '';
-      updateDocsFrame();
-    });
-    empty.append(emT, emB);
-    bodyFrag.appendChild(empty);
-  } else {
-    const sections = groupDocsForDisplay(filtered, activePanel, sortMode);
-    const isCompact = density === 'compact';
-    for (const sec of sections) {
-      const secEl = document.createElement('section');
-      secEl.className = 'docs-pop-sec';
-      const lblRow = document.createElement('div');
-      lblRow.className = `docs-pop-lbl ${sec.tone || ''}`.trim();
-      const lblL = document.createElement('span');
-      lblL.className = 'docs-sec-l';
-      if (sec.icon) lblL.appendChild(makeIcon(sec.icon, 'docs-sec-ico'));
-      const lblTxt = document.createElement('span');
-      lblTxt.textContent = sec.label;
-      const lblCnt = document.createElement('span');
-      lblCnt.className = 'docs-sec-cnt';
-      lblCnt.textContent = String(sec.items.length);
-      lblL.append(lblTxt, lblCnt);
-      lblRow.appendChild(lblL);
-      if (sec.desc) {
-        const lblDesc = document.createElement('span');
-        lblDesc.className = 'docs-sec-desc';
-        lblDesc.textContent = sec.desc;
-        lblRow.appendChild(lblDesc);
-      }
-      secEl.appendChild(lblRow);
-
-      const listWrap = document.createElement('div');
-      listWrap.className = isCompact ? 'docs-card-list is-compact' : 'docs-card-list';
-      for (const doc of sec.items) {
-        listWrap.appendChild(buildDocCard(doc, isCompact, lastOpenDocCb));
-      }
-      secEl.appendChild(listWrap);
-      bodyFrag.appendChild(secEl);
-    }
+    const empty = el('div', 'docs-empty');
+    empty.append(el('span', '', `0 / ${scopeDocs.length}`), makeBtn(`SHOW ALL ${ALL_DOCS.length} DOCUMENTS`, '', () => { activePanel = 'all'; resetFilters(); }));
+    frag.appendChild(empty);
   }
-  dom.bodyEl.replaceChildren(bodyFrag);
+  for (const sec of filtered.length ? groupDocsForDisplay(filtered, activePanel, sortMode) : []) {
+    const secEl = el('section', 'docs-pop-sec');
+    const lbl = el('h3', 'docs-pop-lbl', sec.label);
+    if (sec.desc) {
+      lbl.dataset.tipTitle = sec.label;
+      lbl.dataset.tip = sec.desc;
+    }
+    lbl.append(' ', el('span', 'docs-cnt', String(sec.items.length)));
+    secEl.append(lbl, ...sec.items.map(docRow));
+    frag.appendChild(secEl);
+  }
+  dom.bodyEl.classList.toggle('is-lines', !summaries);
+  dom.bodyEl.replaceChildren(frag);
   dom.bodyEl.scrollTop = 0;
+  markHits(dom.bodyEl, tokens);
 
-  // Footer live summary
-  const sortObj = DOC_SORT_MODES.find((m) => m.id === sortMode) || DOC_SORT_MODES[0];
-  dom.ftrStat.textContent = `${filtered.length} of ${ALL_DOCS.length} docs · ${sortObj.label} · ${spanStr}`;
+  const dates = filtered.map((d) => d.date).filter(Boolean).sort();
+  const span = dates.length ? ` · ${formatDocDate(dates[0])} – ${formatDocDate(dates.at(-1))}` : '';
+  dom.statEl.textContent = `${filtered.length} / ${scopeDocs.length}${span}`;
 }
 
 function wireGlobalListeners() {
@@ -973,7 +641,13 @@ function wireGlobalListeners() {
       frameDom?.searchIn?.focus();
       return;
     }
+    if (e.key === 'Enter' && document.activeElement === frameDom?.searchIn) {
+      e.preventDefault();
+      popEl.querySelector('.docs-pop-item')?.click();
+      return;
+    }
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Home' || e.key === 'End') {
+      if (document.activeElement?.tagName === 'SELECT') return;
       if (document.activeElement === frameDom?.searchIn && (e.key === 'Home' || e.key === 'End')) return;
       const items = [...popEl.querySelectorAll('.docs-pop-item')];
       if (!items.length) return;
@@ -1014,6 +688,7 @@ export function reopenDocsFrame(onOpenDoc = null) {
   wireGlobalListeners();
   if (!activeBtn) activeBtn = document.getElementById('footer-docs-btn');
   if (activeBtn) activeBtn.setAttribute('aria-expanded', 'true');
+  rowCache.clear(); // ages count from today
   updateDocsFrame();
   popEl.hidden = false;
   syncDocsDock();
@@ -1047,6 +722,7 @@ export function toggleDocsPopover(panelKey, triggerBtn, onOpenDoc, resolveContex
   if (activeBtn) activeBtn.setAttribute('aria-expanded', 'true');
 
   activePanel = effKey;
+  rowCache.clear(); // ages count from today
   updateDocsFrame();
   popEl.hidden = false;
   syncDocsDock();
