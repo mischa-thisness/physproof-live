@@ -44,7 +44,7 @@ const VIEW_META = {
   },
   lab: {
     vid: 5, viewId: 'lab-view', barSel: '#lab-view .lab-tb-right', gridSel: '#lab-view .lab-grid', hdrSel: '.lab-card-hdr',
-    items: [['lab-p1', 'PANEL 1'], ['lab-p2', 'PANEL 2'], ['lab-p3', 'PANEL 3'], ['lab-p4', 'PANEL 4']],
+    items: [['lab-p1', 'DUAL INFERENCE'], ['lab-p2', 'FIG. 4A'], ['lab-p3', 'RAW-DATA CHECK'], ['lab-p4', 'TCB &']],
   },
 };
 
@@ -288,7 +288,7 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
     if (barEl && recs.length && !barEl.querySelector('.frames-menu-btn')) {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'frames-menu-btn';
+      btn.className = 'btn btn-xs frames-menu-btn';
       btn.textContent = 'FRAMES ▾';
       btn.setAttribute('aria-expanded', 'false');
       btn.setAttribute('aria-controls', 'frames-pop');
