@@ -16,7 +16,7 @@ export const STORY_FILTERS = ['ALL', 'PHYSICS', 'AHA', 'DISPATCH', 'ACTIONS', 'B
 
 const FILTER_OF_TAG = {
   BREAKTHROUGH: 'PHYSICS', PHYSICS: 'PHYSICS', MEASURED: 'PHYSICS', AHA: 'AHA', DISPATCH: 'DISPATCH', ACTION: 'ACTIONS',
-  BUILT: 'BUILDS', CHECKED: 'BUILDS', FIXED: 'BUILDS', FAILED: 'BUILDS', STOPPED: 'BUILDS', WORK: 'AGENTS',
+  BUILDING: 'BUILDS', BUILT: 'BUILDS', CHECKED: 'BUILDS', FIXED: 'BUILDS', FAILED: 'BUILDS', STOPPED: 'BUILDS', WORK: 'AGENTS',
 };
 const MIN = 60000;
 const DAY = 24 * 60 * MIN;
@@ -85,13 +85,28 @@ const rawTarget = (r) => String(r.target || '').replace(/\s+@\s+[0-9a-f]{7,40}$/
 const joined = (...parts) => parts.filter(Boolean).join(' · ');
 const isGate = (target) => /(RootGates|Gates)\b/.test(String(target || ''));
 
-/** Builds that ended: a large one has an entry of its own, the short ones of a day share one. */
+/** A build at work has an entry too. It stays at the top, because its time is the last sign of life. */
+function runningStory(r, seen) {
+  const files = builtOf(r);
+  const last = endOf(r);
+  return {
+    id: `r${r.run_id}`, ts: last, model: seen?.model, ref: rawTarget(r), built: files, ms: last - r.started_at,
+    tech: ['compiling', joined(r.tally?.cached ? `${num(r.tally.cached)} cached` : '', r.cpu_cores ? `${r.cpu_cores} cores` : '')], tag: 'BUILDING', title: `${targetName(r.target)} is compiling.`,
+    body: `${files ? `${plural(files, 'file')} so far` : 'No file is done yet'}${last - r.started_at >= MIN ? `, after ${spanText(last - r.started_at)}` : ''}.`,
+  };
+}
+
+/** Builds: one at work and a large one that ended have an entry of their own, the short ones of a day share one. */
 export function storiesFromRuns(runs, { statusOf, notesOf = () => null }) {
   const out = [];
   const short = new Map();
   for (const r of runs) {
     const state = statusOf(r);
-    if (state === 'running' || !isBuild(r)) continue;
+    if (state === 'running') {
+      out.push(runningStory(r, notesOf(r.run_id)));
+      continue;
+    }
+    if (!isBuild(r)) continue;
     const ts = endOf(r);
     const done = state === 'completed';
     if (!isLarge(r)) {
@@ -222,6 +237,8 @@ const LAKE_RE = /^(✔|⚠|ℹ|✖)\s*\[\d+\/\d+\]\s+(?:\(Optional\)\s+)?(?:Buil
 const ERROR_RE = /^error: (\S+\.lean):(\d+):\d+: (.+)/s;
 const SORRY_RE = /^warning: (\S+\.lean):(\d+):\d+: declaration uses ['`"]sorry/;
 const LEAN_AXIOMS = new Set(['propext', 'Classical.choice', 'Quot.sound']);
+/** `scripts/live_note.py` puts the topic of a note where other lines name their file. */
+const NOTE = 'note:';
 const TOOL_KINDS = [[/^(read|view|open)_/, 'read'], [/^(edit|write|replace|create)_/, 'edit'], [/^run_/, 'run']];
 
 /** `vendor/lib/OAI/Number/Pi.lean` is the module `OAI.Number.Pi`. */
@@ -379,9 +396,15 @@ export function createLineStories(room) {
 
   function workStories() {
     const out = [];
-    let cur = null;
+    const latest = new Map(); // several agents work at once, and each has its own stretches
     for (const ev of [...agent.values()].sort((a, b) => a.ts - b.ts || a.seq - b.seq)) {
-      if (!cur || cur.model !== ev.model || ev.ts - cur.ts > 30 * MIN) out.push((cur = { model: ev.model, start: ev.ts, seq: ev.seq, said: [], read: 0, edit: 0, run: 0 }));
+      const topic = ev.module?.startsWith(NOTE) ? ev.module : '';
+      const who = `${ev.model}|${topic}`;
+      let cur = latest.get(who);
+      if (!cur || ev.ts - cur.ts > 30 * MIN) {
+        out.push((cur = { model: ev.model, topic, start: ev.ts, seq: ev.seq, said: [], read: 0, edit: 0, run: 0 }));
+        latest.set(who, cur);
+      }
       cur.ts = ev.ts;
       if (ev.kind === 'thinking') cur.said.push(ev.text);
       else {
@@ -399,8 +422,9 @@ export function createLineStories(room) {
         ...(said.length || title !== 'An agent is at work.' ? {} : { tech: [joined(w.read && `read ×${num(w.read)}`, w.edit && `edit ×${num(w.edit)}`, w.run && `run ×${num(w.run)}`) || 'tool calls', w.ts - w.start > MIN ? spanText(w.ts - w.start) : ''] }),
         id: `w${w.seq}`, ts: w.ts, tag: 'WORK', model: w.model, title, body: did ? `${did}${w.ts - w.start > MIN ? ` in ${spanText(w.ts - w.start)}` : ''}.` : '',
         more: said.length ? [['Before that', '']].concat(said.slice(-6).reverse().map((t) => [t])) : [],
+        isNote: Boolean(w.topic),
       };
-    }).filter((s) => s.body || s.more.length);
+    }).filter((s) => s.body || s.more.length || s.isNote);
   }
 
   function passStories() {
@@ -486,6 +510,7 @@ export function createStoryList(root, d) {
   root.append(...(source ? [source.head] : []), strip, head, list);
 
   const runs = new Map();
+  const held = new Map();
   const open = new Set();
   const failed = source?.failed || new Set(); // what could not be loaded, because a missing part must not look like an empty one
   let doc = null;
@@ -501,7 +526,7 @@ export function createStoryList(root, d) {
   let newsKnown = false; // whether the question for the latest news has an answer
   let waitUntil = 0;
   let shown = [];
-  let agentsBefore = 0; // where the next older page of agent lines ends, once the first is here
+  let agentsBefore = 0; // where the next older page of agent lines ends: 0 for the newest page, -1 when all are here
   let drawn = '';
   let drawnAt = 0;
 
@@ -522,32 +547,41 @@ export function createStoryList(root, d) {
   }
 
   /**
-   * What agents did. During a build nearly every line is the compiler's, so these are asked for by kind. The server looks
-   * through 5,000 lines for each page, so the first load also starts at the last agent line known to the file of entries.
+   * What agents did. During a build nearly every line is the compiler's, so these are asked for by kind, from the newest
+   * page back. Each page starts where the one before it ended, or a long build would leave a hole.
    */
   async function loadAgents() {
     if (agentsAsking || agentsBefore < 0) return;
     agentsAsking = true;
-    const page = async (before) => {
-      const got = await Promise.all(['thinking', 'tool'].map((kind) => fetch(`/?log=live&room=${room}&kind=${kind}&limit=500${before ? `&before_seq=${before}` : ''}`)
-        .then((r) => (r.ok ? r.json() : null)).catch(() => null)));
-      for (const g of got) for (const ev of g?.events || []) lines.note(ev);
-      // Where one kind filled its page, lines before that are still to come, so go on from the later of the two.
-      return got.every(Boolean) ? (got.some((g) => g.has_more_before) ? Math.max(...got.map((g) => g.next_before_seq || 0)) || -1 : -1) : 0;
-    };
-    const known = agentsBefore || (doc.agents?.[room] || 0) + 1;
-    const [next] = await Promise.all([page(known > 1 ? known : 0), ...(agentsBefore || known === 1 ? [] : [page(0)])]);
-    agentsBefore = next || agentsBefore || -1;
+    const got = await Promise.all(['thinking', 'tool'].map((kind) => fetch(`/?log=live&room=${room}&kind=${kind}&limit=500${agentsBefore ? `&before_seq=${agentsBefore}` : ''}`)
+      .then((r) => (r.ok ? r.json() : null)).catch(() => null)));
     agentsAsking = false;
-    agentPages++;
+    const isWhole = got.every(Boolean);
+    if (isWhole) {
+      for (const g of got) for (const ev of g.events || []) lines.note(ev);
+      // Where one kind filled its page, lines before that are still to come, so go on from the later of the two.
+      agentsBefore = got.some((g) => g.has_more_before) ? Math.max(...got.map((g) => (g.has_more_before && g.next_before_seq) || 0)) || -1 : -1;
+      agentPages++;
+    }
     draw();
-    if (filter === 'AGENTS' && shown.length < 10 && agentPages < 8) loadAgents();
+    if (!isWhole || agentPages >= 8) return;
+    // The list of all entries needs the last day only. Who looks at agents alone wants a full page.
+    if (Math.max(...got.map((g) => g.scanned_from_ts || 0)) > Date.now() - DAY || (filter === 'AGENTS' && shown.length < 10)) loadAgents();
+  }
+
+  /** A build at work changes many times a second. Its entry changes once a minute, so that the list stays still. */
+  function heldRun(r, nowMs) {
+    if (statusOf(r) !== 'running') return r;
+    const h = held.get(r.run_id);
+    if (h && nowMs - h.at < MIN) return h.run;
+    held.set(r.run_id, { at: nowMs, run: { ...r } });
+    return r;
   }
 
   function collect(nowMs) {
     if (source) return source.stories(nowMs);
     const mine = doc.stories.filter((s) => (s.room || 'main') === room);
-    const all = [...runs.values()];
+    const all = [...runs.values()].map((r) => heldRun(r, nowMs));
     const out = [
       ...mine,
       ...storiesFromDispatches([...lines.news.values()].sort((a, b) => a.seq - b.seq), { through: doc.through?.[room] || 0, entries: new Set(doc.stories.map((s) => s.entry).filter(Boolean)) }),
@@ -679,7 +713,6 @@ export function createStoryList(root, d) {
     const all = collect(nowMs);
     shown = all.filter((s) => (source?.matches || matchesStory)(s, filter, query));
     onCount(shown.length, all.length || (failed.size ? null : 0));
-    if (filter === 'AGENTS' && !agentsBefore) loadAgents();
     drawnAt = performance.now();
     // A list without a scroll bar can't ask for older events by scrolling, so ask here.
     if (source && !failed.size && shown.length < 25) source.more();
@@ -754,6 +787,7 @@ export function createStoryList(root, d) {
       }
       draw();
       if (!moreRuns || failed.has('the builds')) loadRuns();
+      if (!agentsBefore) loadAgents();
     },
     /** Whether the dispatches of the room could be loaded. */
     newsState(st) {

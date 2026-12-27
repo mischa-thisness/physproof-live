@@ -323,6 +323,8 @@ export interface LiveEventsPage {
   events: StoredTraceEvent[];
   filtered?: boolean;
   scanned_window?: number;
+  /** The time of the oldest line that was looked at, so that a reader knows how far back it has come. */
+  scanned_from_ts?: number;
   dispatch_backfilling?: boolean;
 }
 
@@ -723,7 +725,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
     });
   }
 
-  private readEventRows(query: string, ...bindings: number[]): StoredTraceEvent[] {
+  private readEventRows(query: string, ...bindings: (number | string)[]): StoredTraceEvent[] {
     return toStoredEvents(this.ctx.storage.sql.exec<EventRow>(query, ...bindings).toArray());
   }
 
@@ -1137,6 +1139,40 @@ export class LiveTraceRoom extends DurableObject<Env> {
         next_before_seq: firstInPage,
         next_after_seq: lastInPage || emptyNextAfter,
         events,
+      };
+    }
+
+    // What agents did is a few lines among thousands from a build. SQLite skips the others, so the window can be wide.
+    const isBackward = !(typeof opts.after_seq === 'number' && opts.after_seq >= 0) || Boolean(opts.before_seq && opts.before_seq > 0);
+    if ((kindFilter === 'thinking' || kindFilter === 'tool') && isBackward && !modPrefix && !qFilter && !sinceTs) {
+      const AGENT_WINDOW = 50_000;
+      const first = bounds.first_seq || 1;
+      const end = Math.min(opts.before_seq && opts.before_seq > 0 ? Math.floor(opts.before_seq) : Infinity, (bounds.latest_seq || 0) + 1);
+      const start = Math.max(first, end - AGENT_WINDOW);
+      const rows = this.readEventRows(
+        'SELECT seq, ts, kind, module, model, text, run_id FROM (SELECT seq, ts, kind, module, model, text, run_id FROM events WHERE seq >= ? AND seq < ? AND kind = ? ORDER BY seq DESC LIMIT ?) ORDER BY seq ASC',
+        start,
+        end,
+        kindFilter,
+        lim + 1
+      );
+      const isFull = rows.length > lim;
+      const events = rows.slice(-lim);
+      const from = isFull ? events[0].seq : start;
+      const lastSeq = events.length ? events[events.length - 1].seq : end - 1;
+      const oldest = this.ctx.storage.sql.exec<{ ts: number }>('SELECT ts FROM events WHERE seq >= ? ORDER BY seq ASC LIMIT 1', from).toArray()[0];
+      return {
+        first_seq: bounds.first_seq || 0,
+        latest_seq: bounds.latest_seq || 0,
+        total_events: bounds.total_events || 0,
+        has_more_before: from > first,
+        has_more_after: lastSeq > 0 && lastSeq < (bounds.latest_seq || 0),
+        next_before_seq: from,
+        next_after_seq: lastSeq,
+        events,
+        filtered: true,
+        scanned_window: Math.max(0, end - from),
+        scanned_from_ts: oldest?.ts || 0,
       };
     }
 
@@ -2264,7 +2300,9 @@ export class LiveTraceRoom extends DurableObject<Env> {
     }
 
     const sessionId = batch.session_id || prev.session_id || 'live';
-    const active = typeof batch.active === 'boolean' ? (batch.active ? 1 : 0) : 1;
+    // Notes (`scripts/live_note.py`) tell of work elsewhere. They must not make this room look as if it were compiling.
+    const isNotes = Array.isArray(batch.events) && batch.events.length > 0 && batch.events.every((ev) => ev?.module?.startsWith?.('note:'));
+    const active = typeof batch.active === 'boolean' ? (batch.active ? 1 : 0) : isNotes ? Number(prev.active) : 1;
     const activeModule =
       typeof batch.active_module === 'string' ? batch.active_module : prev.active_module;
     const model = typeof batch.model === 'string' && batch.model ? batch.model : prev.model;
@@ -2366,7 +2404,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
       activeModule,
       model,
       startedAt,
-      now,
+      isNotes ? prev.updated_at : now,
       nextFirstSeq,
       nextLatestSeq,
       nextTotalEvents
@@ -2402,7 +2440,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
       active_module: activeModule,
       model,
       started_at: startedAt,
-      updated_at: now,
+      updated_at: isNotes ? prev.updated_at : now,
       first_seq: nextFirstSeq,
       latest_seq: nextLatestSeq,
       total_events: nextTotalEvents,

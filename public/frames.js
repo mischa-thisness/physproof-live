@@ -114,9 +114,11 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
     const bStore = store[bucket] || {};
     let foldSet = 0, foldVal = 0, hideMask = 0;
     for (let i = 0; i < recs.length; i++) {
-      const ov = bStore[recs[i].id];
-      if (!ov) continue;
       const bit = 1 << i;
+      const isShown = recs[i].frameEl.dataset.shown === 'true'; // a link leads here, so it is open until it is folded by hand
+      if (isShown) foldSet |= bit;
+      const ov = bStore[recs[i].id];
+      if (!ov || isShown) continue;
       if (typeof ov.folded === 'boolean') { foldSet |= bit; if (ov.folded) foldVal |= bit; }
       if (ov.hidden) hideMask |= bit;
     }
@@ -225,6 +227,7 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
       const sol = solveWasm(viewKey);
       if (!sol) return;
       const curFolded = ((sol.states[idx] >>> 2) & 1) === 1;
+      delete frameEl.dataset.shown;
       store[sol.bucket][id] = { ...(store[sol.bucket][id] || {}), folded: !curFolded };
       saveStore(store);
       applyViewLayout(viewKey);
@@ -417,6 +420,7 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
     const sol = solveWasm(viewKey);
     if (!cfg || !recs || !sol) return;
     const masks = ui.frame_preset_masks(cfg.vid, PRESET_IDS[preset] ?? 0);
+    for (const rec of recs) delete rec.frameEl.dataset.shown;
     const setMask = masks & 0xffff;
     const valMask = masks >>> 16;
     for (let i = 0; i < recs.length; i++) {
@@ -468,6 +472,7 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
       lbl.dataset.tipKey = 'frames.toggle';
       const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !hidden;
       cb.addEventListener('change', () => {
+        delete r.frameEl.dataset.shown;
         store[sol.bucket][r.id] = { ...(store[sol.bucket][r.id] || {}), hidden: !cb.checked };
         saveStore(store); applyViewLayout(viewKey); renderMenu(viewKey);
       });
@@ -476,6 +481,7 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
       const fb = document.createElement('button');
       fb.type = 'button'; fb.className = 'btn btn-xs'; fb.dataset.ctrl = 'ghost'; fb.dataset.tipKey = 'frames.fold'; fb.textContent = folded ? 'Unfold' : 'Fold';
       fb.addEventListener('click', () => {
+        delete r.frameEl.dataset.shown;
         store[sol.bucket][r.id] = { ...(store[sol.bucket][r.id] || {}), folded: !folded, hidden: false };
         saveStore(store); applyViewLayout(viewKey); renderMenu(viewKey);
       });
@@ -499,6 +505,10 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
     for (const vk of enhanced) applyViewLayout(vk);
   });
   for (const id of DRAWER_IDS) { const d = document.getElementById(id); if (d) drawerObserver.observe(d); }
+
+  window.addEventListener('ppl:show-frame', () => {
+    for (const vk of enhanced) applyViewLayout(vk);
+  });
 
   return {
     enhanceView,
@@ -527,7 +537,9 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
       let allFolded = true;
       for (let i = 0; i < recs.length; i++) if (((mask >>> i) & 1) && ((sol.states[i] >>> 2) & 1) === 0) allFolded = false;
       for (let i = 0; i < recs.length; i++) {
-        if ((mask >>> i) & 1) store[sol.bucket][recs[i].id] = { ...(store[sol.bucket][recs[i].id] || {}), folded: !allFolded, hidden: false };
+        if (!((mask >>> i) & 1)) continue;
+        delete recs[i].frameEl.dataset.shown;
+        store[sol.bucket][recs[i].id] = { ...(store[sol.bucket][recs[i].id] || {}), folded: !allFolded, hidden: false };
       }
       saveStore(store); applyViewLayout(m);
       if (menuView === m) renderMenu(m);
