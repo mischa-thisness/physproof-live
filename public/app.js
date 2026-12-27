@@ -1360,7 +1360,7 @@ function ensureTelemetryUiLoaded() {
     onBuildSnapshot: (b) => ensureLiveUiLoaded().then((lui) => lui?.scheduleBuildTelemetryRender(b, false)),
     onBuildDelta: (d) => ensureLiveUiLoaded().then((lui) => lui?.applyBuildDelta(d)),
     setAgentsOpen: (open) => setAgentsOpenRef(open),
-    getEngineStats: () => ({ coldBootMs: coldBootMsLast, wasmComputeMs: wasmComputeMsLast, searchLatencyHist, binBytes: meta?.bin_bytes || 0, modCount: rows.length }),
+    getEngineStats: () => ({ coldBootMs: coldBootMsLast, wasmComputeMs: wasmComputeMsLast, searchLatencyHist, binBytes: meta?.bin_bytes || 0, modCount: meta?.stats?.total_modules }),
   }))).catch((err) => { telemetryUiPromise = null; console.error('telemetry_ui load failed:', err); return null; });
   return telemetryUiPromise;
 }

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.SchrodingerEquation",
   "fingerprints": {
-    "decl_sig_sha256": "8cbea7eaf995618848a5c1f07d9ee0a67d9634f9fc97525b2aa28ac0351b6f74",
+    "decl_sig_sha256": "e2f132e90fdad572bcf53b4002781eaa51250859d68affd6afd97692245feec5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "By `schrodinger_unitarity`, the operator exp(-i t T) turns the state without changing its length.",
-    "paper_vs_kernel_trap": "The hydrogen theorem only says that some self-adjoint operator exists. `born_rule_preserved` assumes that the norm has derivative 0.",
+    "paper_vs_kernel_trap": "`exists_selfAdjoint_unboundedOperator` says nothing about hydrogen. The theorem on a constant norm assumes that the norm has derivative 0.",
     "key_equation_ascii": "d/dt [exp(-i t T) psi_0] = -i T exp(-i t T) psi_0",
     "glossary_anchors": [
       "blind-lean-audit",

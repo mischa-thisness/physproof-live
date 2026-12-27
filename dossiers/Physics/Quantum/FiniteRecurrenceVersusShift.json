@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Physics.Quantum.FiniteRecurrenceVersusShift",
+  "fingerprints": {
+    "decl_sig_sha256": "fa4776c33916ac704c8231b82b082a7d99fa4efc60e62ee3aa795dcb7e4a654a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Finitely many rotating phases come back as close to their start as wanted. A state that is shifted along an endless line never does.",
+    "formal_envelope": "Finitely many phases with fixed frequencies in whole steps; and one state on the integers that moves one place per step.",
+    "proof_engine": "Dirichlet's approximation of several numbers at once, and a direct count for the shift."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.Quantum.FiniteRecurrenceVersusShift.infinite_shift_never_recurs"
+    ],
+    "audit_notes": "No headline: the return is an old result, and the shift is an example. No sorry and no project axiom."
+  },
+  "literature": {
+    "bib_keys": [
+      "BocchieriLoinger1957"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BocchieriLoinger1957",
+        "ref": "whole paper",
+        "role": "The quantum recurrence theorem"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BocchieriLoinger1957",
+        "ref": "whole paper",
+        "role": "Its case of finitely many phases, in whole steps"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Finitely many levels; the paper treats discrete energies, of which there may be infinitely many.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finitely many phases with fixed frequencies in whole steps; and one state on the integers that moves one place per step.",
+      "where_idealization_breaks": [
+        "Nothing is said about continuous energies, real clocks or how long a return takes."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Several clock hands with different speeds stand almost as at the start again and again. Something that walks along an endless line without turning never comes home.",
+    "paper_vs_kernel_trap": "The shift isn't a model of a real system. It only shows that the return needs finitely many phases, or something in their place.",
+    "key_equation_ascii": "sum_j |c_j exp(2 pi i n w_j) - c_j|^2 < eps^2 for some n >= N0",
+    "glossary_anchors": []
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finitely many phases",
+      "formal_binder": "{m : ℕ} (c : Fin m → ℂ) (ω : Fin m → ℝ)",
+      "what_breaks_if_dropped": "With infinitely many places there are steps that keep lengths and never bring a state back: after every number of steps the shifted state has the same distance from its start.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.Quantum.FiniteRecurrenceVersusShift.infinite_shift_never_recurs",
+      "witness_module": "PhysProof.Physics.Quantum.FiniteRecurrenceVersusShift"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.1,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.Quantum.FiniteRecurrenceVersusShift.finite_phase_torus_orbit_recurs",
+    "informal_claim": "For finitely many phases, every distance and every number N0 there is a later whole number of steps after which the phases are closer to their start than that distance.",
+    "key_tactic_idioms": [
+      "simp",
+      "linarith",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "Set an example beside the theorem in which its condition fails.",
+    "difficulty_tier": "undergrad_core"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Bound the time until the first return."
+}

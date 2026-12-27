@@ -130,6 +130,7 @@ META_IO_TCB_ALLOWLIST: set[str] = {
     "PhysProof/Validation/PermanentSorryRegistry.lean",
     "PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean",
     "PhysProof/Foundations/Metatheory/PisoAuditCli.lean",
+    "PhysProof/Foundations/Metatheory/StatementCoupling.lean",
 }
 
 EVAL_LEGACY_ALLOWLIST: set[str] = {
@@ -223,6 +224,7 @@ IMMUTABLE_EXACT_PATHS: set[str] = {
     "PhysProof/Axioms/DegenerateStatements.lean",
     "PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean",
     "PhysProof/Foundations/Metatheory/PisoAuditCli.lean",
+    "PhysProof/Foundations/Metatheory/StatementCoupling.lean",
     "PhysProof/Targets/TheoryCerts/Contract.lean",
     "TRUST.md",
     "README.md",

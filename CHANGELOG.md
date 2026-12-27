@@ -10,6 +10,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - **Builds Beside TELEMETRY // EDGE (`public/live_panel.css`):** the cards of the running builds also show when only the visits are open. They were hidden there. In a low window they leave room for the entries below, and scroll.
 
+## [0.19.105] - 2026-12-27
+
+### Added
+- **Pages for Four New Modules (`dossiers/`, `plain/`):** `QuadraticQCALIV` (`PP-0420`), `FiniteRecurrenceVersusShift`, `StatementCoupling` and `StatementCouplingControls`; the last three have no headline. Each page says what its file assumes and what it does not show: no statement about light or space, none about real clocks, and a checker that finds only some unused assumptions.
+- **Five More Sources (`public/data/citation-lock.json`):** Bocchieri and Loinger 1957, Jacob and Piran 2008, Vasileiou and others 2013, D'Ariano and Perinotti 2014, LHAASO 2024, checked with Crossref and arXiv.
+- **Two Journal Entries (`chronicle/milestones.json`):** the two formulas for motion on a grid, and the checker for unused assumptions.
+- **Interactive `#lab/regime` Finite vs. Infinite & 3D BCC `[1,1,1]` Photon-Pair Delay Lab (`crates/physproof-regime/`, `public/lab_regime.{js,css,wasm}`, `tests/lab_regime.test.mjs`):** Lazy-loaded (`+0 B` cold boot, `wasm_cores: 15 -> 16`) `#![no_std]` Rust Wasm explorer comparing finite phase-torus Dirichlet recurrence against `c₀₀(ℤ)` bilateral shift escape, and plotting exact `[1,1,1]` diagonal group velocities and Planck-2018 GRB 221009A delays (assuming grid scale `= E_Pl`) for the Bisio-D'Ariano-Perinotti (2016 Eq. 43) composite-photon pair (`2 ω_Weyl(k/2)`, `E_QG,1 = 3√3 E_Pl`, `1.58×` LHAASO along `[1,1,1]`, vanishing on coordinate planes with `~73%` of sky directions passing) versus our comparison `cos kx cos ky cos kz` formula (`E_QG,2 = 3 E_Pl`) against LHAASO 2024 and Vasileiou et al. (2013, `arXiv:1305.3463`).
+
+### Changed
+- **Page Data (`public/data/`):** from the full build of the next Lean update. 347 headlines, 308 of them at the root; 17 axioms and 31 open proofs, as before.
+- **One More File May Define a Command, and Is Protected (`scripts/check_lean_hygiene.py`):** `StatementCoupling.lean` in PhysProof, a checker for assumptions that a proof never uses, is on the list of files that may define commands and on the list of protected files. Mischa agreed to this exception. The other entries and all rules are unchanged.
+- **Names That Promised Too Much (`public/data/lab-chain.json`, `scripts/build_chain_line.mjs`, two pages in `dossiers/`):** the link from quantum states to probabilities names only one theorem that sounds like a derivation of the Born rule. The other one is now called `exists_normSq_le_mul_solomonoffPrior_of_born_rule`, and `born_rule_preserved` is `integral_norm_sq_eq_one_of_hasDerivAt_zero`. No statement and no status changes.
+
+### Fixed
+- **Module Count on the Telemetry Pages (`public/app.js`):** it comes from `meta.json` like the file size beside it. The page counted its loaded entries before, so the browser test took the number for one typed into the code; an equal number in another test file had hidden that until now.
+
 ## [0.19.104] - 2026-12-27
 
 ### Changed
@@ -370,8 +386,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - **Statements That the Fact-Check Had Left Open (`dossiers/`):** 13 more statements are corrected after reading the sources. Statements whose source could not be opened are unchanged.
 - **Entries for `physproof-system` Proofs (`public/data/proofs.json`):** 15 descriptions now use the wording that `physproof-system` publishes. Three pure-kernel proofs are labelled "under 200 ms", because they were measured at 112, 132 and 151 ms, not under 70.
-
-## [Unreleased]
 
 ## [0.19.71] - 2026-12-26
 

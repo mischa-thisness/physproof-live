@@ -260,7 +260,7 @@ buildCrate({
 });
 
 // 13. Lazy-loaded arithmetic of single lab pages (#![no_std], one crate per page)
-for (const [key, wasmOptLevel] of [['noise', '-O3']]) {
+for (const [key, wasmOptLevel] of [['noise', '-O3'], ['regime', '-O3']]) {
   buildCrate({
     dir: `physproof-${key}`,
     artifact: `physproof_${key}.wasm`,

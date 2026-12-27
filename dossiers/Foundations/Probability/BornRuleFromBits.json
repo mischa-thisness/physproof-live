@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Probability.BornRuleFromBits",
   "fingerprints": {
-    "decl_sig_sha256": "4b31bc38bc7b4feca1ba4c3e0d885fd5da8a97d7d39737c3c5a3618569594e92",
+    "decl_sig_sha256": "a4974c9c1dd96adf0472ff7b8b63b5c92498ee353938b4dff20a7601338f3076",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "dd4727a174bc834d97b51008c79b2a614bcfa5966501a21d3dece7169d4231ee"
   },
@@ -120,7 +120,7 @@
   },
   "pedagogy": {
     "physical_picture": "Two waves make a pattern that neither makes alone. With three waves you might expect something new again. Squares forbid it: every bit of the pattern already comes from pairs.",
-    "paper_vs_kernel_trap": "Despite the name, the theorem on algorithmic probability takes the Born rule as an assumption and concludes a bound from it.",
+    "paper_vs_kernel_trap": "Despite the name of the file, the theorem on algorithmic probability takes the Born rule as an assumption and concludes a bound from it.",
     "key_equation_ascii": "P(ABC) - P(AB) - P(AC) - P(BC) + P(A) + P(B) + P(C) = 0",
     "glossary_anchors": [
       "blind-lean-audit"

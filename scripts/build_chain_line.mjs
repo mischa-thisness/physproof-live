@@ -24,7 +24,7 @@ const attr = (text) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').r
 /** The technical line of each link after its claim, written for this status. A link that changes its status needs a new one. */
 const NOTES = {
   L01: ['literature', 'Derived on paper by Hardy 2001, Chiribella, D’Ariano and Perinotti 2011, and Masanes and Müller 2011. No Lean proof: a state enters as the definition `MState d`, a d×d density matrix.'],
-  L02: ['assumed', 'Not derived: both theorems named as derivations of the Born rule carry it in their hypotheses. Tested by three-path interference.'],
+  L02: ['assumed', 'Not derived: the theorem named as a derivation of the Born rule carries it in its hypotheses. Tested by three-path interference.'],
   L03: ['proved', '`Sᵥₙ_strong_subadditivity`, `qRelativeEnt_DPI`, `qRelativeEnt_joint_convexity`. Finite dimension only.'],
   L06: ['proved', '`first_law_of_entanglement`: a curve of matrices through the Gibbs state, S and ⟨H⟩ differentiable there. Not yet for a region of a field (L08).'],
   L07: ['assumed', 'Spacetime is an input, flat 4D by definition. On it the free scalar field is proved (`hierarchy_osAxioms`); an interacting theory is an axiom.'],

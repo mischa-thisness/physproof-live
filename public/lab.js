@@ -602,6 +602,10 @@ const RESULT_PAGES = Object.freeze([
     tip: ['Is dark energy counting noise?', 'OWN DATA TEST',
       'Everpresent Λ, Model 1 of Ahmed et al. 2004, against DESI DR2 and Pantheon+ distances: ln B = −10.4 for noise with mean zero over a constant Λ. The plan was fixed before any data were loaded. Nobody outside the project has checked it, and no Lean proof covers it.',
       'Draw random universes in which dark energy is the leftover of a count of spacetime grains, and see how they miss the measured distances. This counts against one version of the idea, not against grainy spacetime.'] },
+  { key: 'regime', label: '17 FINITE VS INFINITE · BCC', badge: 'EXPLORER · DIAGONAL', title: 'Finite Recurrence vs Infinite Shift & 3D BCC [1,1,1] Photon-Pair Delays',
+    tip: ['Finite recurrence vs infinite shift & [1,1,1] diagonal delays', 'INTERACTIVE LAB',
+      'Explore Dirichlet phase-torus recurrence vs the c₀₀(ℤ) bilateral shift, and compare Bisio-D’Ariano-Perinotti composite-photon pair (2 ω_Weyl(k/2)) vs our cos kx cos ky cos kz comparison formula along [1,1,1] (assuming grid scale = E_Pl; linear asymmetry vanishes on coordinate planes, ~73% of sky directions pass LHAASO). Browser f64 arithmetic; no Lean proof covers this Wasm core.',
+      'Watch a finite quantum system always return while an infinite shift escapes forever, then compare two grid formulas along the cube diagonal against gamma-ray burst limits (~73% of sky directions pass, so this does not exclude a 3D grid).'] },
 ]);
 
 export async function mountLabCockpit(rootEl, hooks = {}) {
