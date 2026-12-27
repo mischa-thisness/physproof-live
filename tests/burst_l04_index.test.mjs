@@ -106,9 +106,10 @@ test('index in Chrome: a file that failed to load once is asked for again, and a
 
   await cdp.evalJs(`Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('denied')) } }); document.execCommand = () => false; ${click('#ag-copy-mcp-url')}`);
   await until(`document.getElementById('ag-copy-mcp-url').textContent === 'COPY ERR'`, 'the button should say that nothing was copied');
-  await sleep(1300);
-  await cdp.evalJs(`document.execCommand = () => true; ${click('#ag-copy-mcp-url')}`);
-  await until(`document.getElementById('ag-copy-mcp-url').textContent === 'COPIED ✓'`, 'the button should copy the older way');
+  await until(`document.getElementById('ag-copy-mcp-url').textContent === 'COPY URL'`, 'the button should get its label back');
+  // The message stays for 1.1 seconds, and a slow machine may look only after that: so the page writes down every label.
+  await cdp.evalJs(`(() => { const b = document.getElementById('ag-copy-mcp-url'); window.copyLabels = []; new MutationObserver(() => window.copyLabels.push(b.textContent)).observe(b, { childList: true, characterData: true, subtree: true }); document.execCommand = () => true; b.click(); })()`);
+  await until(`window.copyLabels.includes('COPIED ✓')`, 'the button should copy the older way');
 });
 
 test('docs sidebar in Chrome: another field keeps its arrow keys and its slash', { skip: noChrome }, async (t) => {
