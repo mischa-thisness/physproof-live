@@ -53,7 +53,7 @@
 .ctrl-proof-meta{grid-column:2;grid-row:3;justify-self:start;max-width:100%;border:0;padding:0;background:none;color:var(--neon);font:inherit;text-align:left;overflow-wrap:anywhere;cursor:pointer}
 .ctrl-proof-meta:hover{text-decoration:underline}
 .ctrl-proof-btns{grid-column:3;grid-row:1/4;align-self:center}
-.ctrl-mlp-panel{display:flex;flex-direction:column;gap:var(--gap)}
+.ctrl-mlp-panel{container-type:inline-size;display:flex;flex-direction:column;gap:var(--gap)}
 .ctrl-mlp-kv{display:flex;flex-wrap:wrap;gap:0 var(--pad);font-size:var(--fs-s);line-height:var(--lh)}
 .ctrl-mlp-kv .k,
 .ctrl-mlp-note{color:var(--ink-2)}
