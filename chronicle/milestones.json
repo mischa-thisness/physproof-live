@@ -119,7 +119,7 @@
       "links": [
         {
           "kind": "lab",
-          "label": "Move events, apply boosts, try the counterexample (#lab/cone)",
+          "label": "Boost, stretch and test the order (#lab/cone)",
           "target": "cone"
         }
       ],
