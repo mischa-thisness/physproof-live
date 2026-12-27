@@ -5,10 +5,10 @@ Single-source count generator, copy syncer, and drift verifier for physproof-liv
 Canonical sources of truth:
   - package.json                  -> release version
   - public/data/meta.json         -> Lean 4 toolchain & semver, number of library areas
-  - public/data/proofs.json       -> nanoda_lib proof closure counts (total, PhysProof, system, zero_axioms) & hensen2015_e4
+  - public/data/proofs.json       -> nanoda_lib proof closure counts (total, PhysProof, system, zero_axioms) & hensen2015_e4 (sizes, cone decls)
   - public/data/epistemic_manifest.json -> how many proofs each checker accepted (nanoda_lib, con-ron, con-leche)
-  - public/data/lab.json          -> hensen2015_e4 decls_checked
   - public/data/lab-omnibus.json  -> predictions, refutations, bands
+  - public/data/lab-silicon.json  -> how many proof files the recorded axiom scan covered
   - public/data/citation-lock.json-> locked scientific citations (total, verified, manual, banned_control)
   - public/data/exhibits.json     -> curated interactive exhibits count
   - public/docs_data.js           -> ALL_DOCS indexed document count
@@ -70,7 +70,6 @@ def load_truth(root: pathlib.Path) -> dict:
     pkg = json.loads(read_text(root, "package.json"))
     meta = json.loads(read_text(root, "public/data/meta.json"))
     proofs = json.loads(read_text(root, "public/data/proofs.json"))
-    lab = json.loads(read_text(root, "public/data/lab.json"))
     omnibus = json.loads(read_text(root, "public/data/lab-omnibus.json"))
     citations_doc = json.loads(read_text(root, "public/data/citation-lock.json"))
     exhibits_path = root / "public" / "data" / "exhibits.json"
@@ -102,11 +101,15 @@ def load_truth(root: pathlib.Path) -> dict:
     mcp_resources = len(re.findall(r"uri:\s*'physproof://", m_res.group(1)))
 
     m_decls = re.search(r"(\d+)\s+cone decls", str(hensen.get("summary", "")))
-    hensen_decls = int(m_decls.group(1)) if m_decls else int(lab["proof"]["decls_checked"])
+    if not m_decls:
+        raise RuntimeError("public/data/proofs.json: the summary of hensen2015_e4 has no 'N cone decls'")
+    hensen_decls = int(m_decls.group(1))
 
-    toolchain = str(meta.get("toolchain") or "leanprover/lean4:v4.37.0")
+    toolchain = str(meta.get("toolchain") or "")
     m_ver = re.search(r"v?(\d+\.\d+\.\d+)", toolchain)
-    lean_version = m_ver.group(1) if m_ver else "4.37.0"
+    if not m_ver:
+        raise RuntimeError("public/data/meta.json has no toolchain with a Lean version")
+    lean_version = m_ver.group(1)
     lean_minor = ".".join(lean_version.split(".")[:2])
 
     cit_entries = citations_doc.get("entries", {})
@@ -162,6 +165,12 @@ def checker_rules(root: pathlib.Path) -> list[tuple[str, str]]:
     return [(rf"`\d+/\d+` `{name}`", f"`{arena[key]['pass']}/{arena[key]['total']}` `{name}`") for name, key in keys.items()]
 
 
+def recorded_axiom_scan(root: pathlib.Path) -> tuple[int, int]:
+    """`(files scanned, files there were)` of the axiom scan of the silicon lab. It ran once, so new proofs don't change it."""
+    scan = json.loads(read_text(root, "public/data/lab-silicon.json"))["archaeology"]
+    return int(scan["scanned"]), int(scan["total_manifest"])
+
+
 def render_counts_json(t: dict) -> str:
     return json.dumps(t, indent=2, ensure_ascii=False) + "\n"
 
@@ -193,6 +202,9 @@ def apply_regex_rules(
             findings.append(f"DRIFT {rel}")
 
 
+# The tooltips about the recorded axiom scan name its own number of files.
+AXIOM_SCAN_CLAIM_RE = re.compile(r"R2 closures|exported R2 nanoda_lib NDJSON closures|\d-closure", re.I)
+
 # Explicit short allowlist for dated historical references that accurately record
 # an older toolchain or milestone on the day it happened.
 HISTORY_LINE_ALLOWLIST: tuple[tuple[str, re.Pattern[str]], ...] = (
@@ -223,6 +235,8 @@ def scan_for_drift(root: pathlib.Path, t: dict) -> list[str]:
     gloss_n = t["glossary_terms"]
     preds = t["predictions"]
     cits = t["citations"]
+    cits_verified = t["citations_verified"]
+    scanned, _ = recorded_axiom_scan(root)
     tools = t["mcp_tools"]
     res_n = t["mcp_resources"]
     lean_ver = t["lean_version"]
@@ -282,11 +296,15 @@ def scan_for_drift(root: pathlib.Path, t: dict) -> list[str]:
         re.compile(r"(?<!\d)`?(\d{3,4})`?\s+(?:DirectPriorFree\s+)?predictions\b", re.I),
     ]
     cit_pats = [
-        re.compile(r"(?<!\d)`?(\d{3,4})`?\s+(?:locked\s+(?:scientific\s+)?)?(?:verified\s+)?citations\b", re.I),
+        re.compile(r"(?<!\d)`?(\d{3,4})`?\s+(?:locked\s+(?:scientific\s+)?)?citations\b", re.I),
         re.compile(r"/citation-lock\.json\s*\((\d{3,4})\s+entries\)", re.I),
         re.compile(r"Locked Scientific Citations[^(]*\((\d{3,4})\s+entries\)", re.I),
-        re.compile(r"mapping\s+(\d{3,4})\s+verified\s+DOIs", re.I),
         re.compile(r"\"(\d{3,4})\s+CITATIONS\""),
+    ]
+    # Manual entries and the banned example are locked too, but not verified.
+    cit_verified_pats = [
+        re.compile(r"(?<!\d)`?(\d{3,4})`?\s+(?:locked\s+(?:scientific\s+)?)?verified\s+citations\b", re.I),
+        re.compile(r"mapping\s+(\d{3,4})\s+verified\s+DOIs", re.I),
     ]
     tool_pats = [
         re.compile(r"(?<!\d)`?(\d{1,3})`?\s+(?:strictly\s+)?read-only(?:\s+JSON-RPC\s+2\.0)?\s+(?:MCP\s+)?tools\b", re.I),
@@ -321,6 +339,8 @@ def scan_for_drift(root: pathlib.Path, t: dict) -> list[str]:
                             continue
                         if val == pp and ("PhysProof" in line and "physproof-system" not in m.group(0)):
                             continue
+                        if val == scanned and rel == "crates/physproof-tips/src/catalog.rs" and AXIOM_SCAN_CLAIM_RE.search(m.group(0)):
+                            continue
                         issues.append(f"SCAN {rel}:{lineno}: proof/closure count {val} != {n} :: {line.strip()[:120]}")
 
             for m in split_pat.finditer(line):
@@ -351,6 +371,12 @@ def scan_for_drift(root: pathlib.Path, t: dict) -> list[str]:
                     val = int(m.group(1))
                     if val != cits:
                         issues.append(f"SCAN {rel}:{lineno}: citations count {val} != {cits} :: {line.strip()[:120]}")
+
+            for pat in cit_verified_pats:
+                for m in pat.finditer(line):
+                    val = int(m.group(1))
+                    if val != cits_verified:
+                        issues.append(f"SCAN {rel}:{lineno}: verified citations count {val} != {cits_verified} :: {line.strip()[:120]}")
 
             for pat in tool_pats:
                 for m in pat.finditer(line):
@@ -398,6 +424,7 @@ def run(root: pathlib.Path, do_write: bool) -> int:
     lean_ver = t["lean_version"]
     decls = t["hensen_decls"]
     kb = t["hensen_kb"]
+    scanned, scan_total = recorded_axiom_scan(root)
     areas = len(json.loads(read_text(root, "public/data/meta.json"))["areas"])
     findings: list[str] = []
 
@@ -451,8 +478,8 @@ def run(root: pathlib.Path, do_write: bool) -> int:
         root,
         "public/agent-prompt.txt",
         [
-            (r"^\d+ Read-Only MCP Tools", f"{mcp_n} Read-Only MCP Tools"),
-            (r"^\d+ Static Resources:", f"{res_n} Static Resources:"),
+            (r"(?m)^\d+ Read-Only MCP Tools", f"{mcp_n} Read-Only MCP Tools"),
+            (r"(?m)^\d+ Static Resources:", f"{res_n} Static Resources:"),
             (r"\(Lean, Silicon, OS, \d+ Proofs,", f"(Lean, Silicon, OS, {n} Proofs,"),
             (r"List & inspect all \d+ in-browser nanoda_lib", f"List & inspect all {n} in-browser nanoda_lib"),
             (r"Search/lookup \d+ locked scientific citations", f"Search/lookup {cits} locked scientific citations"),
@@ -580,13 +607,13 @@ def run(root: pathlib.Path, do_write: bool) -> int:
             (r"NANODA_LIB \\u\{00B7\} \d+ DECLS", f"NANODA_LIB \\\\u{{00B7}} {decls} DECLS"),
             (r"/proof-hensen2015_e4\.ndjson\.gz \(\d+\.\d+ KB\)", f"/proof-hensen2015_e4.ndjson.gz ({kb} KB)"),
             (r"all \d+ Lean declarations step by step", f"all {decls} Lean declarations step by step"),
-            (r"(\d+)/\1 R2 closures scanned", f"{n}/{n} R2 closures scanned"),
-            (r"Lab 2 \\u\{00B7\} \d+-Closure Axiom Archaeology", f"Lab 2 \\\\u{{00B7}} {n}-Closure Axiom Archaeology"),
-            (r"Audits all \d+ exported R2 nanoda_lib NDJSON closures", f"Audits all {n} exported R2 nanoda_lib NDJSON closures"),
-            (r"\b\d+-closure Init axiom archaeology", f"{n}-closure Init axiom archaeology"),
-            (r'"\d+-CLOSURE SCAN"', f'"{n}-CLOSURE SCAN"'),
+            (r"\d+/\d+ R2 closures scanned", f"{scanned}/{scan_total} R2 closures scanned"),
+            (r"Lab 2 \\u\{00B7\} \d+-Closure Axiom Archaeology", f"Lab 2 \\\\u{{00B7}} {scanned}-Closure Axiom Archaeology"),
+            (r"Audits (?:all )?\d+ exported R2 nanoda_lib NDJSON closures", f"Audits {scanned} exported R2 nanoda_lib NDJSON closures"),
+            (r"\b\d+-closure Init axiom archaeology", f"{scanned}-closure Init axiom archaeology"),
+            (r'"\d+-CLOSURE SCAN"', f'"{scanned}-CLOSURE SCAN"'),
             (r'"\d+ CITATIONS"', f'"{cits} CITATIONS"'),
-            (r"mapping \d+ verified DOIs", f"mapping {cits} verified DOIs"),
+            (r"mapping \d+ verified DOIs", f"mapping {t['citations_verified']} verified DOIs"),
             (r"Lean 4\.\d+(?:\.\d+)? Proof", f"Lean {lean_ver} Proof"),
             (r"independently by Lean 4\.\d+(?:\.\d+)? and exported", f"independently by Lean {lean_ver} and exported"),
             (r"Lean 4\.\d+(?:\.\d+)? RTL Kernel Proofs", f"Lean {lean_ver} RTL Kernel Proofs"),

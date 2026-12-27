@@ -18,11 +18,11 @@ const PHASE_LABELS = { 0: 'FETCH', 1: 'DECODE', 2: 'EXECUTE', 3: 'MEMORY', 4: 'M
 // The memory of the operating system, and the tables that say what its two programs see of it.
 const SYSTEM_MEMORY = [
   [0x80000000n, 'Kernel'],
-  [0x80001000n, 'Vault: keys, message, tag'],
-  [0x80002000n, 'Code of A'],
-  [0x80003000n, 'Data of A'],
-  [0x80004000n, 'Code of B'],
-  [0x80005000n, 'Data of B'],
+  [0x80001000n, 'Vault: k₁, k₂, m, tag'],
+  [0x80002000n, 'Text A'],
+  [0x80003000n, 'Data A'],
+  [0x80004000n, 'Text B'],
+  [0x80005000n, 'Data B'],
   [0x80008000n, 'Page tables'],
 ];
 const SYSTEM_PROGRAMS = [
@@ -50,6 +50,11 @@ function svg(tag, attributes = {}, text = null) {
   const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
   for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
   if (text !== null) node.textContent = text;
+  return node;
+}
+/** Marks a node for its rollover. */
+function tip(node, key) {
+  node.dataset.tipKey = `core.${key}`;
   return node;
 }
 function button(label, action, className = '') {
@@ -282,28 +287,28 @@ export async function mountCoreLabPanel(container) {
   let done = []; // what each finished step has shown
   let stepStart = null;
 
-  const card = (title) => {
-    const section = el('section', 'lab-card cr-card');
+  const card = (title, tipKey) => {
+    const section = el('section', 'pn cr-card');
     const head = el('div', 'cr-head');
-    head.append(el('h3', 'cr-title', title));
+    head.append(tip(el('h3', 'cr-title', title), tipKey));
     section.append(head);
     return { section, head };
   };
 
-  // Introduction
-  const intro = card('A PROCESSOR WITH A PROOF, RUNNING YOUR PROGRAM');
-  intro.section.append(
-    el('p', 'cr-p', 'This 64-bit RISC-V processor is a circuit written in Lean. A theorem says that it runs every program as the RISC-V model of this project does. Type a program and watch the circuit run it: every value below comes from its wires and registers.'),
-    el('p', 'cr-p', "The project's own operating system runs on it too, with two programs that are kept apart from each other. A second theorem says that this very start works on the circuit.")
-  );
-  const bootButton = button('BOOT THE OPERATING SYSTEM', () => choose(PROGRAMS.find(({ steps }) => steps)), 'cr-main');
+  // Statement
+  const intro = card('core64 · RV64IM · M/S/U · PMP · Sv39 · 64 KB RAM · UART TX', 'soc');
+  const bootButton = tip(button('BOOT THE OPERATING SYSTEM', () => choose(PROGRAMS.find(({ steps }) => steps)), 'cr-main'), 'boot');
   bootButton.id = 'cr-boot';
-  const introRow = el('div', 'cr-row');
-  introRow.append(bootButton);
-  intro.section.append(introRow);
+  intro.head.append(bootButton);
+  const statement = (key, text) => tip(el('p', 'fx-t cr-fx', text), key);
+  intro.section.append(
+    statement('correct', 'core64_correct : (∀ {w} (r : R w), s.reg r = core.init r) → ∀ n, ∃ c, n ≤ c ∧ c ≤ 75 * n ∧ Sync (core.run c s) (runStage3 n (modelOf s)) ∧ (runStage3 n (modelOf s)).uartTx = sent c s'),
+    statement('boots', 'baseline_boots : Loaded s bootStage3BaselineRom domAPayload domBPayload → ∃ c, c ≤ 75 * STAGE3_FUEL ∧ ∀ d, c ≤ d → Booted s d'),
+    tip(el('p', 'cr-note', 'axioms = {propext, Classical.choice, Quot.sound}'), 'axioms')
+  );
 
   // Program
-  const program = card('PROGRAM');
+  const program = card('PROGRAM · RV64IM ASSEMBLY', 'program');
   const examples = el('div', 'cr-row');
   const exampleButtons = new Map();
   for (const example of PROGRAMS) {
@@ -330,18 +335,18 @@ export async function mountCoreLabPanel(container) {
   program.section.append(examples, editor, errors);
 
   // Controls, state and output
-  const run = card('RUN');
+  const run = card('CIRCUIT ∥ EMULATOR, LOCKSTEP', 'lockstep');
   const runButton = button('RUN', () => (running ? stop() : start()), 'cr-main');
   runButton.id = 'cr-run';
   const cycleButton = button('ONE CYCLE', () => step('cycle'));
-  cycleButton.id = 'cr-cycle';
+  tip(cycleButton, 'cycle').id = 'cr-cycle';
   const instructionButton = button('ONE INSTRUCTION', () => step('instruction'));
-  instructionButton.id = 'cr-instruction';
+  tip(instructionButton, 'instruction').id = 'cr-instruction';
   const resetButton = button('RESET', () => reload());
   resetButton.id = 'cr-reset';
   const flipButton = button('FLIP A BIT', flip, 'cr-fault');
   flipButton.id = 'cr-flip';
-  flipButton.title = 'Changes one bit of a register in the circuit only. The comparison should notice.';
+  tip(flipButton, 'flip');
   const controls = el('div', 'cr-row');
   controls.append(runButton, cycleButton, instructionButton, resetButton, flipButton);
   const speeds = el('div', 'cr-row');
@@ -367,29 +372,29 @@ export async function mountCoreLabPanel(container) {
   output.id = 'cr-output';
   output.tabIndex = 0;
   output.setAttribute('aria-label', 'Output of the program');
-  run.section.append(controls, speeds, status, el('div', 'cr-label', 'OUTPUT'), output);
+  run.section.append(controls, speeds, status, tip(el('div', 'lab-t', 'UART TX · 0x10000000'), 'uart'), output);
 
   // The boot, step by step
-  const boot = card('THE BOOT, STEP BY STEP');
+  const boot = card('BOOT TRACE · STAGE-3 KERNEL · DOMAINS A, B', 'boot');
   boot.section.id = 'cr-steps';
   const nextButton = button('NEXT STEP', nextStep, 'cr-main');
   nextButton.id = 'cr-next';
   boot.head.append(nextButton);
   const stepList = el('ol', 'cr-step-list');
   const stepItems = PROGRAMS.find(({ steps }) => steps).steps.map(({ title, text }, i) => {
-    const item = el('li', 'cr-step');
+    const item = tip(el('li', 'cr-step'), `step${i + 1}`);
     const shown = el('div', 'cr-step-shown');
     const cost = el('span', 'cr-step-cost');
     const head = el('div', 'cr-step-title');
-    head.append(el('span', '', `${i + 1}. ${title}`), cost);
+    head.append(el('span', '', `${i + 1} · ${title}`), cost);
     item.append(head, el('p', 'cr-step-text', text), shown);
     stepList.append(item);
     return { item, cost, shown };
   });
-  const reach = el('table', 'cr-reach');
+  const reach = el('table', 't-t cr-reach');
   reach.id = 'cr-reach';
   const reachHead = el('tr');
-  for (const text of ['Memory', ...SYSTEM_PROGRAMS.map(([name]) => `Program ${name}`)]) reachHead.append(Object.assign(el('th', '', text), { scope: 'col' }));
+  for (const text of ['PA', ...SYSTEM_PROGRAMS.map(([name, satp]) => `${name} · satp ${hex(satp)}`)]) reachHead.append(Object.assign(el('th', '', text), { scope: 'col' }));
   const reachRows = SYSTEM_MEMORY.map(([address, name]) => {
     const row = el('tr');
     const first = el('th');
@@ -407,48 +412,59 @@ export async function mountCoreLabPanel(container) {
   const side = el('div', 'cr-side');
   const stepOutput = el('pre', 'cr-step-output');
   stepOutput.id = 'cr-step-output';
-  side.append(el('div', 'cr-label', 'WHAT THE TWO PROGRAMS CAN REACH NOW'), reach, el('p', 'cr-note', 'Read from the page tables in the memory of the circuit and from its protection registers. An address in a cell is the one that the program uses.'), el('div', 'cr-label', 'OUTPUT SO FAR'), stepOutput);
+  side.append(tip(el('div', 'lab-t', 'REACH(U) = Sv39(satp) ∩ PMP · CELL = VA: RIGHTS'), 'reach'), reach, tip(el('div', 'lab-t', 'UART TX'), 'uart'), stepOutput);
   const bootBody = el('div', 'cr-pair');
   bootBody.append(stepList, side);
   boot.section.append(bootBody);
 
   // Circuit
-  const circuit = card('THE CIRCUIT IN THIS CLOCK CYCLE');
+  const circuit = card('DATAPATH, CYCLE t', 'datapath');
   const phases = el('ol', 'cr-phases');
   const phaseItems = Object.entries(PHASE_LABELS).map(([phase, label]) => ({ phase: Number(phase), item: el('li', 'cr-phase', label) }));
   phases.append(...phaseItems.map(({ item }) => item));
   circuit.head.append(phases);
-  const sentence = el('p', 'cr-p cr-sentence');
+  const sentence = el('p', 'cr-sentence');
   sentence.id = 'cr-sentence';
   const drawing = drawCircuit();
   const canvas = el('div', 'cr-canvas');
   canvas.append(drawing.root);
   circuit.section.append(sentence, canvas);
 
-  // Registers and listing
-  const registers = card('REGISTERS');
-  const registerGrid = el('div', 'cr-registers');
+  // Registers, trap state and listing
   const registerCell = (grid, name) => {
     const cell = el('div', 'cr-register');
+    const label = el('span', 'cr-register-name', name);
     const value = el('span', 'cr-register-value', '0');
-    cell.append(el('span', 'cr-register-name', name), value);
+    cell.append(label, value);
     grid.append(cell);
-    return { cell, value, last: 0n };
+    return { cell, label, value, last: 0n };
   };
+  const registers = card('x0..x31', 'gpr');
+  const registerGrid = el('div', 'cr-registers cr-gpr');
   const registerCells = REGISTERS.map((name, i) => {
     const register = registerCell(registerGrid, name);
-    register.cell.title = `x${i}`;
+    register.label.dataset.x = `x${i}`;
     return register;
   });
+  registers.section.append(registerGrid);
+
+  const traps = card('TRAP STATE', 'trap');
+  const trapNow = el('p', 'cr-trap');
+  trapNow.id = 'cr-trap';
   const controlGrid = el('div', 'cr-registers');
   controlGrid.id = 'cr-control';
-  const controlCells = SHOWN_CSRS.map((name) => ({ ...registerCell(controlGrid, name), index: CSRS.indexOf(name) }));
+  const controlCells = SHOWN_CSRS.map((name) => {
+    const register = registerCell(controlGrid, name);
+    tip(register.cell, name);
+    return { ...register, index: CSRS.indexOf(name) };
+  });
   const protection = el('div', 'cr-protection');
   protection.id = 'cr-protection';
   const pages = el('div', 'cr-protection');
   pages.id = 'cr-pages';
-  registers.section.append(registerGrid, el('div', 'cr-label', 'CONTROL REGISTERS'), controlGrid, el('div', 'cr-label', 'WHAT USER AND SUPERVISOR MODE MAY DO'), protection, el('div', 'cr-label', 'PAGES THAT THE PAGE TABLES GIVE'), pages);
-  const instructions = card('INSTRUCTIONS IN MEMORY');
+  traps.section.append(trapNow, el('p', 'fx-t', 'trap: mepc ← pc, mcause ← cause, mtval ← tval, priv ← M, pc ← mtvec & ~3'), controlGrid, tip(el('div', 'lab-t', 'PMP · pmpaddr0..7 · RIGHTS IN S, U'), 'pmp'), protection, tip(el('div', 'lab-t', 'Sv39 LEAVES · VA → PA'), 'sv39'), pages);
+
+  const instructions = card('IMEM · ADDRESS, WORD, DISASSEMBLY', 'imem');
   const table = el('table', 'cr-listing');
   const body = el('tbody');
   const listingRows = Array.from({ length: LISTING_ROWS }, () => {
@@ -462,8 +478,8 @@ export async function mountCoreLabPanel(container) {
   instructions.section.append(table);
 
   // All wires
-  const wires = el('details', 'lab-card cr-card cr-wires');
-  const summary = el('summary', 'cr-title', `ALL ${count(machine.wires.length)} WIRES AND REGISTERS OF THE CIRCUIT`);
+  const wires = el('details', 'pn cr-card cr-wires');
+  const summary = tip(el('summary', 'cr-title', `NETLIST · ${count(machine.wires.length)} WIRES AND REGISTERS · pp_rv64im_core.v`), 'netlist');
   const filter = el('input', 'cr-filter');
   filter.type = 'search';
   filter.placeholder = 'Name';
@@ -481,21 +497,34 @@ export async function mountCoreLabPanel(container) {
     for (const { name, cell } of wireCells) cell.hidden = !name.includes(wanted);
   });
   wires.addEventListener('toggle', drawWires);
-  wires.append(summary, el('p', 'cr-note', 'The names are those in the Verilog file. A changed value is highlighted.'), filter, wireGrid);
+  wires.append(summary, filter, wireGrid);
 
   // What is known
-  const claims = card('WHAT IS PROVED AND WHAT IS NOT');
+  const claims = card('PROVED / MEASURED / OPEN', 'claims');
   const compared = record?.compared;
-  const list = el('dl', 'cr-claims');
-  const claim = (term, text) => list.append(el('dt', '', term), el('dd', '', text));
-  claim('Proved', 'After a reset, for every content of the memory and of the registers and for every number of instructions, the circuit described in Lean has the program counter, registers, memory, control registers, mode and output of the RISC-V model. This includes exceptions and their handler, the three modes, memory protection and address translation. Each instruction ends after at most 75 clock cycles. The proof uses only the three standard axioms of Lean (propext, Classical.choice, Quot.sound).');
-  claim('Proved: it boots', 'If the memory holds the kernel with its programs A and B and otherwise zeros, and the registers are 0, the circuit sends IPC_MAC_REJ_MMU_OK after a reset, stops, and stays so. Then the last exception is the attempt of B to read the vault, and the mark in the vault is unchanged. The theorem is about this image only. It allows up to 26,625 clock cycles, and the run on this page takes 1,625.');
-  claim('Proved about the kernel alone', 'On the RISC-V model, the kernel comes back from each call as specified, whatever the calling program has left in its registers and in its memory: from sending, from checking and from every refused call. This is proved for a second, shorter version of the kernel. These theorems leave open which answer a check gives. The formula for the tag is proved separately. The secret keys are simply part of the kernel image, so whoever has the image knows them.');
-  claim('Same time for all numbers', 'A multiplication or division always takes 68 clock cycles, whatever the numbers are, plus the cycles to find the instruction if addresses are translated. This is part of the proof, division by zero included.');
-  claim('Slow, but small', 'In the tests most other instructions take 3 cycles. A translated address costs 3, 5 or 7 more, because the circuit reads the page tables again each time and remembers nothing. It works on one bit per cycle when it multiplies. This saves space: the whole circuit needs about 18,300 logic cells (LUT4) and 1,760 one-bit registers of an ECP5 FPGA. These sizes come from the synthesis tool Yosys 0.33.');
-  claim('Tested', `The way from Lean to this page: a printer writes the circuit as Verilog, Yosys and clang turn that into WebAssembly. None of the three is verified. The result ran ${count(compared?.programs)} programs, most of them random, and was compared with the Lean model after each of ${count(compared?.instructions)} instructions. Differences: ${count(compared?.differences)}.`);
-  claim('Compared here', 'While your program runs, a separate RISC-V emulator written in Rust runs it too. After every instruction the page compares all registers, the control registers, the program counter and the output, and at the end the whole memory. The emulator is not the Lean model.');
-  claim('Not covered', 'There are no interrupts: neither the circuit nor the RISC-V model nor the kernel has them, so a program that never calls the kernel keeps the processor for itself. The counters mcycle and minstret count instructions, not clock cycles. After an exception without a handler this page stops, although the circuit would go on at address 0. The circuit has not run on an FPGA, and nobody has made a chip of it.');
+  const ledger = el('table', 't-t cr-claims');
+  const ledgerHead = el('thead');
+  const ledgerTop = el('tr');
+  for (const text of ['STATUS', 'PROPERTY', 'STATEMENT', 'BOUND / VALUE', 'SOURCE']) ledgerTop.append(Object.assign(el('th', '', text), { scope: 'col' }));
+  ledgerHead.append(ledgerTop);
+  const ledgerBody = el('tbody');
+  const claim = (status, property, text, bound, source) => {
+    const row = el('tr');
+    row.append(el('td', `cr-${status.toLowerCase()}`, status), el('td', 'cr-property', property), el('td', '', text), el('td', '', bound), el('td', 'cr-source', source));
+    ledgerBody.append(row);
+  };
+  claim('PROVED', 'ISA refinement', '∀ RAM, registers, n: pc, x0..x31, RAM, CSRs, mode and UART after n instructions equal those of stepStage3. Traps and handler, M/S/U, PMP, Sv39 included', 'n ≤ c ≤ 75 · n cycles', 'core64_correct');
+  claim('PROVED', 'Boot', 'RAM = kernel ‖ A ‖ B ‖ 0, x = 0: UART = IPC_MAC_REJ_MMU_OK, wfi, stable for all later cycles; mcause = load access fault of B on the vault, canary unchanged. This image only', 'c ≤ 26,625 cycles; 1,625 here', 'baseline_boots');
+  claim('PROVED', 'Kernel calls', 'send, check and every refused call return as specified ∀ caller registers and memory, on the RISC-V model, for the shorter kernel. The verdict of check is not part of it; the tag formula is proved separately. k₁, k₂ are in the image', MISSING, 'Stage3Sv39Ipc.lean');
+  claim('PROVED', 'Constant-time M extension', 'cycles(mul*, div*, rem*) independent of the operands, divisor 0 included; plus the Sv39 walk of the fetch', '68 cycles', 'core_muldiv');
+  claim('MEASURED', 'CPI', 'most other instructions; + 3, 5 or 7 per translated address (3-level walk, no TLB)', '3 cycles', 'core64.wasm');
+  claim('MEASURED', 'Area, ECP5', 'synthesis only', '≈ 18,300 LUT4 · 1,760 FF', 'Yosys 0.33');
+  claim('TESTED', 'Lean → Verilog → Yosys → clang → wasm', 'printer and tools unverified. core64.wasm against the Lean model after each instruction, mostly random programs', `${count(compared?.programs)} programs · ${count(compared?.instructions)} instructions · ${count(compared?.differences)} differences`, 'core64.json');
+  claim('TESTED', 'Lockstep on this page', 'riscv.wasm (Rust emulator, not the Lean model): x0..x31, CSRs, pc, UART after each instruction; RAM at halt', '64 KB RAM', 'riscv.wasm');
+  claim('OPEN', 'Interrupts, preemption', 'absent in circuit, model and kernel: a program without ecall keeps the core. mcycle and minstret count instructions', MISSING, MISSING);
+  claim('OPEN', 'Trap with mtvec = 0', 'this page halts; the circuit goes on at pc = 0', MISSING, MISSING);
+  claim('OPEN', 'Hardware', 'not run on an FPGA, not fabricated', MISSING, MISSING);
+  ledger.append(ledgerHead, ledgerBody);
   const links = el('div', 'cr-row');
   for (const [label, path] of [['CIRCUIT IN LEAN ↗', 'silicon/PhysProofSoC/Core64.lean'], ['THEOREM ↗', 'silicon/PhysProofSoC/Core64Correct.lean'], ['BOOT THEOREM ↗', 'integration/PhysProofSystem/CoreBoot.lean'], ['KERNEL ↗', 'os/PhysProofOS/Stage3Sv39Ipc.lean'], ['VERILOG ↗', 'silicon/rtl/pp_rv64im_core.v']]) {
     const link = el('a', 'btn btn-xs', label);
@@ -504,15 +533,15 @@ export async function mountCoreLabPanel(container) {
     link.rel = 'noopener';
     links.append(link);
   }
-  claims.section.append(list, links);
+  claims.section.append(ledger, links);
 
   const pair = (...sections) => {
-    const node = el('div', 'cr-pair');
+    const node = el('div', 'cr-pair cr-wide');
     node.append(...sections.map(({ section }) => section));
     return node;
   };
   const root = el('div', 'cr-root');
-  root.append(intro.section, pair(program, run), boot.section, circuit.section, pair(registers, instructions), wires, claims.section);
+  root.append(intro.section, pair(program, run), boot.section, pair(circuit, traps), pair(registers, instructions), wires, claims.section);
   container.replaceChildren(root);
 
   /* Actions */
@@ -675,7 +704,7 @@ export async function mountCoreLabPanel(container) {
     const { difference } = state;
     let kind = '';
     let title = 'READY';
-    let text = 'Press RUN, or go cycle by cycle.';
+    let text = `reset · pc = ${hex(ORIGIN)}`;
     if (fault) [kind, title, text] = ['is-warn', 'STOPPED', fault];
     else if (dirty) [kind, title, text] = ['is-warn', 'CHANGED', errors.childElementCount ? 'The program has errors.' : 'RUN loads the new program.'];
     else if (difference) [kind, title, text] = ['is-bad', 'THE CIRCUIT AND THE EMULATOR DIFFER', `${/^x\d/.test(difference.what) ? REGISTERS[Number(difference.what.slice(1))] : difference.what} is ${difference.core} in the circuit and ${difference.model} in the emulator, after instruction ${count(state.instructions)}.`];
@@ -690,7 +719,7 @@ export async function mountCoreLabPanel(container) {
     status.className = `cr-status ${kind}`.trim();
     put(statusTitle, title);
     put(statusText, [dirty ? '' : flipped, text].filter(Boolean).join(' '));
-    put(counts, `${count(state.instructions)} instructions · ${count(state.cycles)} clock cycles`);
+    put(counts, `${count(state.instructions)} instructions · ${count(state.cycles)} clock cycles${state.instructions ? ` · CPI ${(state.cycles / state.instructions).toFixed(2)}` : ''}`);
   }
 
   function drawCircuitValues() {
@@ -748,6 +777,13 @@ export async function mountCoreLabPanel(container) {
       const name = CSRS[register.index];
       show(register, value, name === 'mode' ? MODES[Number(value)] : name === 'mcycle' || name === 'minstret' ? count(Number(value)) : undefined);
     }
+  }
+
+  function drawTrap() {
+    const csr = (name) => machine.csrs[CSRS.indexOf(name)];
+    const cause = csr('mcause');
+    trapNow.classList.toggle('is-trap', PHASES[machine.state.phase] === 'exception' || machine.state.unhandled);
+    put(trapNow, `priv = ${MODES[Number(csr('mode'))] ?? MISSING} · mcause = ${cause}${cause ? ` (${CAUSES[Number(cause)] ?? MISSING})` : ''} · satp ${csr('satp') >> 63n ? 'Sv39' : 'Bare'}`);
   }
 
   function drawProtection() {
@@ -840,6 +876,7 @@ export async function mountCoreLabPanel(container) {
     drawControls();
     drawCircuitValues();
     drawRegisters();
+    drawTrap();
     drawProtection();
     drawListing(drawPages());
     drawBoot();

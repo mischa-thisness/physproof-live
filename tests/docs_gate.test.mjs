@@ -75,6 +75,7 @@ sys.path.insert(0, r'${path.join(ROOT, 'scripts')}')
 import check_lean_hygiene as h
 
 LEDGER = 'theorem_entry (grade := whole)\\ntheorem_entry (grade := toy_model)\\nassert_headline_scope_count 2\\n'
+TRUST = '- **Headline Scope Grades**: **2** pillar headlines (\`whole=1\`, \`clauses=0\`, \`special_case=0\`, \`conditional_on=0\`, \`toy_model=1\`, \`refutes=0\`) verified at compile time'
 TABLE = 'Complete {}-Headline Graded Scope Ledger (all: 1 <code>whole</code> · 0 <code>clauses</code> · 0 <code>special_case</code> · 0 <code>conditional_on</code> · 1 <code>toy_model</code>)'
 
 def run(readme, atlas):
@@ -82,8 +83,7 @@ def run(readme, atlas):
     (repo / 'PhysProof/Validation').mkdir(parents=True); (repo / 'docs').mkdir()
     (repo / 'PhysProof/Validation/HeadlineScopeLedger.lean').write_text(LEDGER)
     (repo / 'README.md').write_text(readme, encoding='utf-8'); (repo / 'docs/ATLAS.md').write_text(atlas, encoding='utf-8')
-    (repo / 'TRUST.md').write_text('| **Headline Scope Grades** | \`2\` total: \`1 whole\`, \`0 clauses\`, \`0 special_case\`, \`0 conditional_on\`, \`1 toy_model\` |')
-    h.TRUST_HEADLINE_RE = __import__('re').compile(r'\`(\\d+)\` total: \`(\\d+) whole\`, \`(\\d+) clauses\`, \`(\\d+) special_case\`, \`(\\d+) conditional_on\`, \`(\\d+) toy_model\`')
+    (repo / 'TRUST.md').write_text(TRUST)
     v = defaultdict(list); h.check_trust_md_parity(repo, v); return dict(v)
 
 print(run(TABLE.format(2), 'x'))

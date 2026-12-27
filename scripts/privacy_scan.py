@@ -26,7 +26,8 @@ SKIP_DIRS = {
 SKIP_EXTS = {".wasm", ".bin", ".woff2", ".png", ".jpg", ".ico", ".lock", ".pyc"}
 
 PATTERNS: list[tuple[str, re.Pattern[str]]] = [
-    ("Windows user home path", re.compile(r"[A-Za-z]:\\Users\\[^\\\s\"']+", re.IGNORECASE)),
+    # JSON and source code double each backslash.
+    ("Windows user home path", re.compile(r"[A-Za-z]:\\+Users\\+[^\\\s\"']+", re.IGNORECASE)),
     ("macOS user home path", re.compile(r"/Users/[A-Za-z0-9._-]+/")),
     ("Linux user home path", re.compile(r"/home/[A-Za-z0-9._-]+/")),
     ("Local file URI", re.compile(r"file:///(?:[A-Za-z]:/|Users/|home/)", re.IGNORECASE)),

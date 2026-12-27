@@ -204,7 +204,7 @@ const STATE_NAME_TO_CODE = {
   seattle: 'WA',
   'port townsend': 'WA',
   ashburn: 'VA',
-  moncks: 'SC',
+  'moncks corner': 'SC',
   dallas: 'TX',
   chicago: 'IL',
   'los angeles': 'CA',
@@ -271,18 +271,27 @@ const COLO_TO_STATE = {
   OMA: 'IA',
 };
 
+/**
+ * State of a "city, state" text. The last part decides, and it must be the whole name: "West Virginia" is not Virginia, and
+ * "Columbus, Indiana" is not in Ohio.
+ */
+function stateCodeOfPlace(place) {
+  const last = place.toLowerCase().split(',').map((part) => part.trim()).filter((part) => part && !/^(us|usa|united states)$/.test(part)).pop() || '';
+  return STATE_NAME_TO_CODE[last] || (STATE_CODE_NAMES[last.toUpperCase()] ? last.toUpperCase() : '');
+}
+
 export function resolveUsStateCode(info = {}) {
   const zone = String(info.gcp_zone || info.zone || '').toLowerCase();
   for (const [pfx, code] of Object.entries(GCP_ZONE_TO_STATE)) {
     if (zone && zone.startsWith(pfx)) return code;
   }
-  const regionText = `${info.gcp_region || ''} ${info.region || ''} ${info.city || ''}`.toLowerCase();
-  for (const [needle, code] of Object.entries(STATE_NAME_TO_CODE)) {
-    if (regionText.includes(needle)) return code;
-  }
-  const country = String(info.country || '').toUpperCase();
+  const country = String(info.country || '').trim().toUpperCase();
+  if (country.length === 2 && country !== 'US') return '';
+  // The first field that is filled in decides: with the region "District of Columbia", the city "Washington" is not the state.
+  const place = [info.gcp_region, info.region, info.city].map((v) => String(v || '').trim()).find(Boolean);
+  if (place) return stateCodeOfPlace(place);
   const colo = String(info.edge_colo || info.colo || '').toUpperCase();
-  if ((!country || country === 'US') && colo && COLO_TO_STATE[colo] && !regionText.trim()) {
+  if ((!country || country === 'US') && colo && COLO_TO_STATE[colo]) {
     return COLO_TO_STATE[colo];
   }
   return '';

@@ -113,7 +113,11 @@ exec curl "$@"
   Object.assign(env, { PATH: `${path.join(tmp, 'bin')}:${env.PATH}`, SYNC_URL: site, SYNC_TOKEN, EV_NAME: 'schedule', GITHUB_OUTPUT: output, RUNNER_TEMP: tmp });
   const run = (name) => promisify(execFile)('bash', ['-e', '-c', script(name)], { cwd: tmp, env });
   const sync = async () => {
-    for (const step of ['Fetch existing live', 'Check the proof files online', 'Extract fresh', 'Publish verified _fresh corpus artifacts']) await run(step);
+    for (const step of ['Fetch existing live', 'Check the proof files online', 'Extract fresh', 'Publish verified _fresh corpus artifacts']) {
+      // The made-up repository has no dossiers, and the Worker refuses an empty list of them.
+      if (step.startsWith('Publish')) fs.writeFileSync(path.join(tmp, '_fresh', 'rlvr-dossiers.jsonl'), '{"id": "PP-0000"}\n');
+      await run(step);
+    }
     return live('epistemic-manifest.json');
   };
   const scheduledRun = async () => {

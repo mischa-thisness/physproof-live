@@ -375,12 +375,8 @@ export function buildSourceRefCandidates(spec: SourceRepoSpec, shaParam: string)
   const push = (r: string) => {
     if (r && SAFE_SHA_RE.test(r) && !out.includes(r)) out.push(r);
   };
-  // Non-pinned explicit 40-hex commit SHA override: cap probes strictly to <= 2 (requested SHA + pinnedRef).
-  if (req && EXACT_COMMIT_SHA40_RE.test(req) && req !== spec.pinnedRef) {
-    push(req);
-    push(spec.pinnedRef);
-    return out.slice(0, 2);
-  }
+  // A request for an exact commit is answered from that commit or not at all: another ref can hold different code.
+  if (EXACT_COMMIT_SHA40_RE.test(req)) return [req];
   // For pinned upstream repos, if caller passed generic 'main' when repo uses a pinned SHA/master/tag,
   // try pinnedRef first so line numbers match our exact lake-manifest.json closure.
   const isUpstreamPinned = spec.owner !== 'mischa-thisness' && spec.pinnedRef !== 'main';
@@ -457,7 +453,8 @@ export async function fetchAllowlistedSource(args: {
 
   const paths = buildSourcePathCandidates(spec, rawPath);
   const refs = buildSourceRefCandidates(spec, shaParam);
-  const isNonPinnedSha = Boolean(shaParam && shaParam !== spec.pinnedRef && !spec.fallbackRefs.includes(shaParam));
+  const isNonPinnedSha =
+    EXACT_COMMIT_SHA40_RE.test(shaParam) && shaParam !== spec.pinnedRef && !spec.fallbackRefs.includes(shaParam);
   const maxProbes = isNonPinnedSha ? 2 : 6;
   const attempts = paths.flatMap((path) => refs.map((ref) => ({ ref, path })));
 
@@ -533,7 +530,7 @@ export async function fetchAllowlistedSource(args: {
     ref: attempt.ref,
     path: attempt.path,
     lines,
-    bytes: content.length,
+    bytes: new TextEncoder().encode(content).length,
     github_url: `https://github.com/${spec.owner}/${spec.repo}/blob/${attempt.ref}/${attempt.path}`,
     content,
   };

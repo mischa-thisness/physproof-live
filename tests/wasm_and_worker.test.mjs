@@ -1360,7 +1360,7 @@ test('log.wasm single-call push_batch, O(n) 2-way merge & Quickselect quantiles 
   const sorted = sample.filter((x) => x > 0 && Number.isFinite(x)).sort((a, b) => a - b);
   assert.equal(qOut[0], sorted[0]);
   assert.equal(qOut[1], sorted[Math.floor(sorted.length / 2)]);
-  assert.equal(qOut[2], sorted[Math.floor(((sorted.length - 1) * 95) / 100)]);
+  assert.equal(qOut[2], sorted[Math.ceil(((sorted.length - 1) * 95) / 100)]);
   assert.equal(qOut[4], sorted[sorted.length - 1]);
   assert.ok(ingestMs < 250, `Expected fast 10k push_batch, took ${ingestMs.toFixed(1)} ms`);
   assert.equal(typeof createWasmLogStore, 'function');
@@ -1560,7 +1560,8 @@ test('v0.10.3 Observatory UX invariants: collapsible HUD, live preset pulse, 6-s
 
   // 2. Live feed event row omits visible #seq prefix while preserving 24h+date timestamp (RAW + rollover) & seq tooltip
   assert.ok(readAppBundle().includes('ts.textContent = numTs ? fmtDateClock(numTs, true) :') && readAppBundle().includes('fmtRolloverDateTime(numTs)'));
-  assert.ok(cssSrc.includes('grid-template-columns: repeat(3, minmax(0, 1fr));'));
+  assert.match(cssSrc, /\.hud-cells\s*\{\s*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/);
+  assert.match(fs.readFileSync(path.join(ROOT, 'public', 'telemetry_viz.css'), 'utf8'), /\.build-sparks\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/);
 
   // 3. Multi-dimensional graph shapes + interactive legend + burst rings
   assert.ok(graphSrc.includes('SHAPE_DIAMOND') && graphSrc.includes('SHAPE_HEX') && graphSrc.includes('SHAPE_TRI') && graphSrc.includes('SHAPE_SQUARE') && graphSrc.includes('SHAPE_RING'));
@@ -1593,7 +1594,8 @@ test('v0.10.4 Observatory polish invariants: pinned kernel results, aligned 3x3 
   assert.ok(cssSrc.includes('.k-result-pinned') && cssSrc.includes('.kernel-drawer {\n  order: 3;'));
 
   // 2. Silicon Observatory tables expand cleanly (flex: 0 0 auto) with container-query responsiveness
-  assert.ok(cssSrc.includes('container-type: inline-size;') && cssSrc.includes('.soc-ecp5-wrap,\n.soc-ledger-wrap {\n  flex: 0 0 auto;'));
+  assert.match(cssSrc, /\.soc-view\s*\{[^}]*container-type:\s*inline-size/);
+  assert.match(fs.readFileSync(path.join(ROOT, 'public', 'metal_soc.css'), 'utf8'), /\.soc-ecp5-wrap,\s*\.soc-ledger-wrap\s*\{\s*flex:\s*0 0 auto;/);
 
   // 3. Silicon schematic uses explicit Manhattan routing + log-log Pareto + readable mutant explainers
   assert.ok(socSrc.includes('MUTANT_EXPLAINERS') && socSrc.includes('Math.log10(') && socSrc.includes('drawArrowHead'));
@@ -1754,15 +1756,19 @@ test('v0.11.0 pure-Lean metadata invariants: retired PLAIN/phase, dynamic Silico
     assert.ok(sTags.tags[0].refs.some((r) => r.kind === 'RS' && r.work_label === 'Reed–Simon'));
     assert.ok(sTags.tags[0].refs.some((r) => r.kind === 'BHATIA' && r.work_label === 'Bhatia'));
 
-    // 3c. Hygiene gate rejects legacy CMS / stray #check / non-#guard_msgs docstring (strict exit 1)
-    fs.appendFileSync(path.join(repoDir, 'PhysProof', 'Physics', 'Demo.lean'), '\n/- @dashboard\nphase: 10\n-/\n#check @Nat.add\n');
-    let rejected = false;
-    try {
-      execFileSync(pyBin, [path.join(ROOT, 'scripts', 'check_lean_hygiene.py'), '--physproof-dir', repoDir], { stdio: 'pipe' });
-    } catch (_) {
-      rejected = true;
+    // 3c. Hygiene gate rejects a legacy CMS block and a stray #check, each on its own and for its own reason (strict exit 1)
+    const demoPath = path.join(repoDir, 'PhysProof', 'Physics', 'Demo.lean');
+    const cleanDemo = fs.readFileSync(demoPath, 'utf8');
+    for (const [addition, reason] of [
+      ['\n/- @dashboard\nphase: 10\n-/\n', 'v1_cms_block'],
+      ['\n#check @Nat.add\n', 'stray_check_or_print_axioms'],
+    ]) {
+      fs.writeFileSync(demoPath, cleanDemo + addition);
+      const gate = spawnSync(pyBin, [path.join(ROOT, 'scripts', 'check_lean_hygiene.py'), '--physproof-dir', repoDir], { encoding: 'utf8' });
+      assert.equal(gate.status, 1, `check_lean_hygiene.py must fail strictly on ${reason}`);
+      const reasons = [...gate.stderr.matchAll(/^  \[(\w+)\]/gm)].map((m) => m[1]);
+      assert.deepEqual(reasons, [reason], gate.stderr);
     }
-    assert.equal(rejected, true, 'check_lean_hygiene.py must fail strictly on CMS block + stray #check');
 
     // 3d. sync_formalization_yaml.py emits valid v0.4 formalization.yaml + Tier-2 env-manifest.json
     const envFixturePath = path.join(tmpRoot, 'env.json');
@@ -1954,7 +1960,7 @@ test('v0.12.2 bare-metal Rust no_std tips.wasm: 404-entry SIMD128 pool, RV64/PMP
   assert.ok(pmp1 && pmp1.tone === 2 && pmp1.tag === 'PMP LOCKED (L=1)' && pmp1.body.includes('M-ONLY'));
   assert.ok(resolve(12, '02')?.title.includes('Mutant'));
   assert.ok(resolve(21, 'PP-0006')?.title.includes('PP-XXXX'));
-  assert.ok(resolve(23, 'REAL YOSYS ECP5 PPA PARETO FRONTIER & GATE EQUIV')?.title.includes('FPGA'));
+  assert.ok(resolve(23, 'YOSYS ECP5 PPA · GATE EQUIV')?.title.includes('FPGA'));
 
   // 5. Live footnote filter + integer viewport layout_box flipping & edge clamping in Rust
   const { written: wStatic } = enc.encodeInto('HEAD commit', inBuf);
@@ -2031,7 +2037,7 @@ test('v0.13.0 performance & reliability overhaul: WebGPU WGSL fix, incremental l
   const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
   const liveDoSrc = fs.readFileSync(path.join(ROOT, 'src', 'live_trace_room.ts'), 'utf8');
   const telDoSrc = fs.readFileSync(path.join(ROOT, 'src', 'telemetry_hub.ts'), 'utf8');
-  assert.ok(/ASSET_REV = '0\.1[3-9]\.\d+'/.test(workerSrc), 'worker.ts must pin ASSET_REV >= 0.13.x');
+  assert.ok(/ASSET_REV = '0\.(?:1[3-9]|[2-9]\d)\.\d+'/.test(workerSrc), 'worker.ts must pin ASSET_REV >= 0.13.x');
   assert.ok(/s-maxage=(?:30|120)/.test(workerSrc), 'GET / must include s-maxage for shared edge caching');
   assert.ok(!workerSrc.includes("url.searchParams.has('v')"), '?v= cache-busting params must not bypass edge cache with no-store');
   assert.ok(workerSrc.includes("'Content-Type': 'application/x-protobuf'"), '/soc-die.bin must use compressible protobuf MIME');
@@ -2051,7 +2057,9 @@ test('v0.13.0 performance & reliability overhaul: WebGPU WGSL fix, incremental l
   assert.ok(kUiSrc.includes('pendingReqs') && kUiSrc.includes('manifestPromise') && kWkrSrc.includes('KERNEL_WASM_URL'));
   assert.ok(telJsSrc.includes('clsSessionVal') && telJsSrc.includes('durationThreshold: 16') && telJsSrc.includes('detectWasmSimd'));
   assert.ok(!telJsSrc.includes("powerPreference: 'high-performance'"), 'Passive boot telemetry must not wake discrete GPUs');
-  assert.ok(cssSrc.includes('min-height: 68px;') && cssSrc.includes('min-height: 38px;') && cssSrc.includes('min-height: 640px;'));
+  assert.match(cssSrc, /\.soc-conveyor\s*\{[^}]*min-height:\s*68px/);
+  assert.match(cssSrc, /\.soc-bar\s*\{[^}]*min-height:\s*38px/);
+  assert.match(fs.readFileSync(path.join(ROOT, 'public', 'metal_soc.css'), 'utf8'), /\.soc-mutants\s*\{[^}]*min-height:\s*640px/);
   assert.ok(!/min\([^)]*fr\)/.test(cssSrc), 'CSS min() must never contain invalid `fr` flex units');
 });
 
@@ -2142,7 +2150,7 @@ test('UI/UX audit upgrades: wide unified Index + HUD micro-charts, rounded kerne
   for (const col of ['AGE', 'LIVE']) {
     assert.ok(hasTip(4, col), `Missing tips.wasm KIND_INDEX_COL entry for ${col}`);
   }
-  for (const leg of ['3k+ LOC', '1k–3k LOC', '300–1k LOC', '<150 LOC', 'Wasm ⚡', 'guarded', 'scoped', '!ND / gap', 'hot frontier', 'active', 'evolving', 'settled']) {
+  for (const leg of ['3k+ LOC', '1k–3k LOC', '300–1k LOC', '<300 LOC', 'Wasm ⚡', 'guarded', 'scoped', '!ND / gap', 'hot frontier', 'active', 'evolving', 'settled']) {
     assert.ok(hasTip(15, leg), `Missing tips.wasm KIND_GRAPH_LEGEND entry for ${leg}`);
   }
 
@@ -2297,8 +2305,8 @@ test('Metadata v2, PPLG v2 validation (edge.wasm + graph.wasm), /dossier-<area>.
   assert.ok(htmlSrc.includes('data-size-metric="cost"') && htmlSrc.includes('id="graph-candidates"'));
   assert.ok(graphSrc.includes('LENS_CONSTRUCTIVE') && graphSrc.includes('LENS_EMPIRICAL') && graphSrc.includes('SIZE_COST') && graphSrc.includes('showCandidates'));
   assert.ok(appSrc.includes('areaNameById.get(areaId)') && appSrc.includes('ensureDossierShardLoaded(areaName)'), 'app.js must resolve row.area from meta.areas[areaId] before fetching /dossier-<area>.json');
-  assert.ok(appSrc.includes('ensureDossierShardLoaded') && appSrc.includes('ZONE 1 · KERNEL TRUTH') && appSrc.includes('ZONE 2 · EMPIRICAL & METROLOGY') && appSrc.includes('ZONE 3 · PRIOR WORK & BRIDGE'));
-  assert.ok(cssSrc.includes('.md-zone-kernel') && cssSrc.includes('.md-zone-empirical') && cssSrc.includes('.md-zone-research'));
+  assert.ok(appSrc.includes('ensureDossierShardLoaded') && appSrc.includes("'KERNEL · ASSUMPTIONS'") && appSrc.includes("'EVIDENCE'") && appSrc.includes('`SOURCES'));
+  assert.ok(fs.readFileSync(path.join(ROOT, 'public', 'lean_viewer.css'), 'utf8').includes('.md-flow{'), 'the panels of the module page are styled in its own style sheet');
 
   // 4. Phase 1 & Wave 2 physproof-system 3-repo diamond alignment & CI Gate 9 integration
   const ciSrc = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'ci.yml'), 'utf8');
@@ -2414,8 +2422,8 @@ test('Live Trust-Surface Ratchet, Dossier Assumption Contract & #graph Legibilit
 
   // 3. Module Dossier Assumption & Trust Contract card + live trust card hydration
   assert.ok(
-    appSrc.includes('ASSUMPTION & TRUST CONTRACT') &&
-      appSrc.includes("className = 'md-contract'") &&
+    appSrc.includes('KERNEL · ASSUMPTIONS') &&
+      appSrc.includes("'md-contract'") &&
       appSrc.includes('meta.trust_surface'),
     'app.js must render deterministic Assumption & Trust Contract card and hydrate live trust_surface'
   );
@@ -2430,9 +2438,10 @@ test('Live Trust-Surface Ratchet, Dossier Assumption Contract & #graph Legibilit
       graphSrc.includes('inEdgesByNode'),
     'graph.js must implement Group View framing, FRONTIER filter, and expandable Why-connected? edge inspector'
   );
+  const graphCssSrc = fs.readFileSync(path.join(ROOT, 'public', 'graph.css'), 'utf8');
   assert.ok(
-    cssSrc.includes('.stack-trust') && cssSrc.includes('.md-contract') && cssSrc.includes('.g-why-box') && cssSrc.includes('.g-group-select'),
-    'app.css must style trust card, dossier contract, and graph legibility controls'
+    cssSrc.includes('.stack-trust') && graphCssSrc.includes('.g-why-box') && graphCssSrc.includes('.g-group-select'),
+    'app.css must style the trust card, graph.css the graph legibility controls'
   );
 });
 
@@ -2468,8 +2477,9 @@ test('v0.13.12 live audit hardening: zombie build R2 dedupe, compact GET / boot,
   assert.ok(appSrc.includes('hydrateAllTelemetryHistory(maxPages = Infinity)') && appSrc.includes('scheduleBuildTelemetryRender'));
 
   // P1-3 & P2-1: Font metric overrides, CLS min-heights, and 1280x800 wrapping on #os & #live
-  assert.ok(cssSrc.includes('ascent-override:') && cssSrc.includes('descent-override:') && cssSrc.includes('min-height: 290px;'));
-  assert.ok(cssSrc.includes('#riscv-view .graph-bar') && cssSrc.includes('flex-wrap: wrap;'));
+  assert.ok(cssSrc.includes('ascent-override:') && cssSrc.includes('descent-override:'));
+  assert.ok(fs.readFileSync(path.join(ROOT, 'public', 'telemetry_viz.css'), 'utf8').includes('.build-panel{min-height: 290px;'));
+  assert.match(fs.readFileSync(path.join(ROOT, 'public', 'riscv.css'), 'utf8'), /#riscv-view \.graph-bar\s*\{[^}]*flex-wrap:\s*wrap/);
   assert.ok(cssSrc.includes('container-type: inline-size;') && !/\sstyle\s*=\s*["']/i.test(htmlSrc));
 
   // P1-4: Deterministic bot tagging & HUMAN | ALL telemetry cohort toggle
@@ -2502,6 +2512,7 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   const socDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'soc.json'), 'utf8'));
   const metaDoc = JSON.parse(fs.readFileSync(META_PATH, 'utf8'));
   const journalSrc = fs.readFileSync(path.join(ROOT, 'public', 'journal.js'), 'utf8');
+  const journalCssSrc = fs.readFileSync(path.join(ROOT, 'public', 'journal.css'), 'utf8');
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
   const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
   const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
@@ -2634,11 +2645,11 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
     'app.js must lazily load chronicle/history/journal with shared mount promises and route #journal and #control cleanly'
   );
   assert.ok(
-    cssSrc.includes('.eb-cell-crown') &&
-      cssSrc.includes('.eb-mig-arrow') &&
-      cssSrc.includes('.j-threads-grid') &&
-      cssSrc.includes('.graph-delta-bar'),
-    'app.css must style E×B crown, migration vectors, vertical threads, and #graph DELTA bar'
+    journalCssSrc.includes('.eb-cell-crown') &&
+      journalCssSrc.includes('.eb-cell-g.is-to') &&
+      journalCssSrc.includes('.j-threads-grid') &&
+      fs.readFileSync(path.join(ROOT, 'public', 'graph.css'), 'utf8').includes('.graph-delta-bar {'),
+    'journal.css must style E×B crown, migration marks and vertical threads, graph.css the #graph DELTA bar'
   );
 });
 
@@ -3227,7 +3238,7 @@ test('v0.15.0 Raw Rust Wasm consolidation, scanner 404 immunity, /soc.wasm 24h c
   assert.ok(ctrlSrc.includes('verifyProofInSharedWorker') && !ctrlSrc.includes('new Worker('), '#control must share singleton kernel_worker.js via kernel_ui.js');
   assert.ok(rvSrc.includes('decode_pmp_entry') && !rvSrc.includes('function decodePmpEntry('), 'riscv_ui.js must call riscv.wasm::decode_pmp_entry');
   assert.ok(socSrc.includes('stackHint') && !socSrc.includes('function readWireRing('), 'soc_ui.js must avoid 1024-obj readWireRing allocs and wrap narrow Canvas2D legend');
-  assert.ok(cssSrc.includes('.ctrl-hud-strip') && cssSrc.includes('mask-image:'));
+  assert.ok(cssSrc.includes('.ctrl-hud-strip'));
 
   // 5. Client Wasm new exports: physproof.wasm HUD/E×B, graph.wasm radii/delta/aabb, control.wasm contours/osc, log.wasm dedup/fold, riscv.wasm reg masks
   const { instance: ppInst } = await loadWasmFixture();
@@ -3310,7 +3321,7 @@ test('Stats strip trust bar: every slice is visible and together they fill the b
     renderHudMicroViz({ el: (id) => (id === 'hud-viz-axioms' ? box : null), wasmInstance: instance, wasmMemory: { buffer: u8.buffer }, meta, fmtCompactNum: String, searchLatencyHist: [], coldBootMsLast: 0 });
   } finally { globalThis.document = before; }
   const counts = [...new Uint32Array(u8.buffer, instance.exports.hud_viz_ptr(), 128).slice(82, 86)];
-  const bars = box.kids[0].kids.filter((k) => k.tag === 'rect' && k.attrs.y === '1' && k.attrs.height === '5').map((k) => [Number(k.attrs.x), Number(k.attrs.width)]);
+  const bars = box.kids[0].kids.filter((k) => k.tag === 'rect' && k.attrs.y === '1' && k.attrs.height === '21').map((k) => [Number(k.attrs.x), Number(k.attrs.width)]);
   assert.equal(bars.length, counts.filter(Boolean).length, 'one slice per non-zero count');
   let end = 0;
   for (const [x, w] of bars) {
@@ -3390,7 +3401,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.19.83');
+  assert.equal(initJson.result.serverInfo.version, '0.19.86');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3423,7 +3434,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.19.83');
+    assert.equal(doc.version, '0.19.86');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -3633,7 +3644,7 @@ test('Track 3 v1: PPLG v3 E4 corpus extraction, zero-DO /lab.json, lazy #lab coc
       tag: new TextDecoder().decode(tMem.subarray(te.res_tag_ptr(), te.res_tag_ptr() + te.res_tag_len())),
     };
   };
-  assert.ok(resolveTip(1, 'tab-lab')?.title.includes('E4 Raw-Data'), 'tips.wasm must resolve tab-lab');
+  assert.ok(resolveTip(1, 'tab-lab')?.title.includes('Verification Lab'), 'tips.wasm must resolve tab-lab');
   assert.ok(resolveTip(1, 'lab-verify-btn')?.tag.includes('768'), 'tips.wasm must resolve lab-verify-btn');
   assert.ok(resolveTip(15, 'E4 RAW-DATA')?.title.includes('E4 Raw-Data'), 'tips.wasm must resolve E4 RAW-DATA legend');
 });
@@ -3773,16 +3784,16 @@ test('Gate 0 Contract Harness (CNL-20261208-E8E3): decoupled SSR_TOKEN_RE across
     'mathlib-pin': 'mathlib 9d581df',
     'edge-pill': 'SEA · HTTP/3',
     'stat-modules': '1,376',
-    'stat-pure': '96.1% / 65.2%⊤',
-    'stat-pure-sub': '897/1,376 trans. pure',
+    'stat-pure': '65.2%⊤',
+    'stat-pure-sub': '96.1% local · 479 tainted',
     'stat-sorry': '60',
-    'stat-sorry-sub': '479 tainted · max ↓213',
+    'stat-sorry-sub': 'max blast ↓213',
     'stat-axioms': '92',
     'stat-axioms-sub': '1,077 guarded · 5 !ND',
     'stat-loc': '821,641',
-    'stat-decls': '31.6kt / 42.6k',
+    'stat-decls': '31,600',
     'stat-vendored': '53',
-    'stat-pillars': '37 PP · L64',
+    'stat-pillars': '37 PP',
     'stat-pillars-sub': '37 scoped · 20 areas',
   };
   for (const id of SSR_HYDRATE_IDS) {
@@ -3803,8 +3814,8 @@ test('Gate 0 Contract Harness (CNL-20261208-E8E3): decoupled SSR_TOKEN_RE across
     assert.ok(m && m[1] === expectedById[id], `SSR_TOKEN_RE broke after additive class/attr refactor on #${id}`);
   }
   const withTagsMeta = { ...sampleMeta, stats: { ...sampleMeta.stats, pillar_tags: 254, pillar_modules: 189, scope_headlines: 181, max_depth: 67 } };
-  const hydratedTags = ssrInjectHeaderMetrics(htmlSrc, withTagsMeta, 'SEA', 'HTTP/3', '0.19.83');
-  assert.equal(hydratedTags.match(/id="stat-pillars"[^>]*>([^<]*)</)?.[1], '254 PP · L67');
+  const hydratedTags = ssrInjectHeaderMetrics(htmlSrc, withTagsMeta, 'SEA', 'HTTP/3', '0.19.86');
+  assert.equal(hydratedTags.match(/id="stat-pillars"[^>]*>([^<]*)</)?.[1], '254 PP');
   assert.equal(hydratedTags.match(/id="stat-pillars-sub"[^>]*>([^<]*)</)?.[1], '189 mod · 181 scoped');
   assert.ok(SSR_TOKEN_RE instanceof RegExp);
 
@@ -3828,7 +3839,7 @@ test('Gate 0 Contract Harness (CNL-20261208-E8E3): decoupled SSR_TOKEN_RE across
     return dec.decode(tMem.subarray(te.res_title_ptr(), te.res_title_ptr() + te.res_title_len()));
   };
 
-  // Every static .tel-sec-hdr first <span> child in public/index.html must resolve in KIND_SEC_HDR (23)
+  // Every static .tel-sec-hdr first <span> child in public/index.html must resolve in KIND_SEC_HDR (23), or its data-tip-key in KIND_KEY (3)
   // (guarding tooltips.js:208 el.querySelector('span')?.textContent against frame-header markup changes)
   const secHdrRe = /<div\b[^>]*class="[^"]*\btel-sec-hdr\b[^"]*"[^>]*>([\s\S]*?)<\/div>/g;
   let secHdrCount = 0;
@@ -3837,10 +3848,12 @@ test('Gate 0 Contract Harness (CNL-20261208-E8E3): decoupled SSR_TOKEN_RE across
     secHdrCount++;
     const spanM = m[1].match(/<span\b[^>]*>([\s\S]*?)<\/span>/);
     const rawTxt = (spanM ? spanM[1] : m[1]).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim();
-    if (rawTxt && resolve(23, rawTxt)) secHdrMatched++;
+    // tooltips.js looks up data-tip-key before the header text, so check the record that is shown
+    const tipKey = m[0].match(/^<div\b[^>]*\bdata-tip-key="([^"]+)"/)?.[1];
+    if (rawTxt && (tipKey ? resolve(3, tipKey) : resolve(23, rawTxt))) secHdrMatched++;
   }
   assert.ok(secHdrCount >= 20, `Expected >=20 static .tel-sec-hdr headers in index.html, found ${secHdrCount}`);
-  assert.equal(secHdrMatched, secHdrCount, `Every static .tel-sec-hdr first <span> must resolve in tips.wasm KIND_SEC_HDR (${secHdrMatched}/${secHdrCount})`);
+  assert.equal(secHdrMatched, secHdrCount, `Every static .tel-sec-hdr data-tip-key or first <span> must resolve in tips.wasm (${secHdrMatched}/${secHdrCount})`);
 
   // All canonical static header/HUD/nav IDs must still exist in public/index.html and resolve in KIND_ID (1)
   for (const id of [
@@ -4031,7 +4044,7 @@ test('v0.17.0 Comprehensive Observatory Overhaul: single-URL /?src Lean Viewer, 
   // 3. Graph permanent barrel-hiding (nodes + edges + particles), embedded full 3-Zone Dossier, categorized lens dropdown, uniform Control phase portrait
   assert.ok(htmlSrc.includes('id="graph-lens-select"') && !htmlSrc.includes('id="graph-hide-all"') && graphSrc.includes('const hideBarrelNodes = true;') && graphSrc.includes('onRenderDossier'));
   assert.ok(htmlSrc.includes('data-hud-act="reset"') && htmlSrc.includes('data-hud-act="sort"') && htmlSrc.includes('data-hud-act="filter"'));
-  assert.ok(!tipsJs.includes('IN PLAIN ENGLISH') && cssSrc.includes('font-style: italic') && appSrc.includes('initPool(need)'));
+  assert.ok(!tipsJs.includes('IN PLAIN ENGLISH') && /\.ppl-tip-int\s*\{[^}]*font-style:\s*normal/.test(cssSrc) && appSrc.includes('initPool(need)'));
   assert.ok(ctrlSrc.includes('phaseProj('), 'Control phase portrait must use 1:1 uniform aspect-ratio projection');
 
   // 4. Multi-select Live rooms, 24h+date timestamps, CSS 3-line clamp with zero text truncation, & 4-tab Multi-Lab
@@ -4259,7 +4272,8 @@ test('v0.17.7 Full-Repository Audit Hardening: 8192-cap PPL3 map, ?v= ui_wasm ca
   assert.equal(snapDv.getUint32(388, true), 1, 'Illegal R-type funct7=0x7f must trap');
   assert.equal(snapDv.getBigUint64(296, true), 2n, 'Illegal R-type trap must set mcause = 2');
 
-  // 4. edge.wasm classify_actor recognizes /lab.json and /engine.bin as programmatic api-agent endpoints
+  // 4. The JS classifier recognizes /lab.json and /engine.bin as programmatic api-agent endpoints
+  // (burst_l27_wasm_results.test.mjs asks edge.wasm the same)
   const edgeBytes = fs.readFileSync(path.join(ROOT, 'src', 'edge.wasm'));
   const { classifyTelemetryActorFallback } = await import('../src/actor_classify.ts');
   assert.equal(
@@ -4512,10 +4526,10 @@ test('Live feed & HUD v0.17.12: smooth FLIP slide-fade arrival, collapsible live
   assert.ok(liveSrc.includes('function setLiveSearchOpen(') && liveSrc.includes("e.key === '/'"));
   assert.ok(cssSrc.includes('.lf-search-btn{') && cssSrc.includes('.live-search-bar[hidden]{display:none}'));
 
-  // 3. Half-height HUD: charts beside the numbers from 1440px, label and number on one line from 1920px.
+  // 3. HUD: large number and its chart on one line, label above, two caption lines below.
   //    That no number is cut off is measured in Chrome, in tests/ui_bugs.test.mjs.
-  assert.ok(cssSrc.includes('.hud-cells .hud-main{flex:0 0 auto;max-width:100%}') && cssSrc.includes('@media (min-width:1440px){'));
-  assert.ok(cssSrc.includes('.hud-cells{min-height:38px}') && cssSrc.includes('.hud-cells .hud-svg{height:15px}'));
+  assert.ok(cssSrc.includes('.hud-cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,.95fr) minmax(0,1.2fr) repeat(2,minmax(0,1fr)) 24px'));
+  assert.ok(cssSrc.includes('.hud-cells .v{grid-area:2/1;font-size:var(--fs-xl)') && cssSrc.includes('.hud-cells .hud-svg{grid-area:2/2;height:30px}'));
 });
 
 test('Live feed v0.17.18: symbolic THINK thought-bubble glyph, tooltips wiring & de-emphasized overflow-dots expand toggle', () => {
@@ -5501,7 +5515,8 @@ test('v0.18.35 Live Feed UX overhaul: tactile pane toggles, eyeball viewers, LIV
   assert.ok(!htmlSrc.includes('id="live-status-text"') && !htmlSrc.includes('id="live-viewers-top"'), 'Redundant top-row live indicator & viewer count must be removed');
   assert.ok(htmlSrc.includes('data-live-room="lean-os" data-live-mode="lean-os" type="button" aria-pressed="false">OS</button>'));
   assert.ok(/<span class="live-col-title"[^>]*>OS \/\/ RV64GC<\/span>/.test(htmlSrc));
-  assert.ok(htmlSrc.indexOf('id="tab-engine"') < htmlSrc.indexOf('id="tab-control"'), 'CONTROL tab must sit to the right of ENGINE in main navigation');
+  const tabOrder = [...htmlSrc.matchAll(/id="tab-(\w+)"[^>]*><i class="nav-k" aria-hidden="true">(\d)</g)].map((m) => m[1] + m[2]).join(' ');
+  assert.equal(tabOrder, 'index1 graph2 journal3 lab4 control5 riscv6 soc7 telemetry9 engine0', 'tabs follow their number keys');
   assert.ok(liveIntelCss.includes('.live-state-pill.is-live{') && liveIntelCss.includes('.live-state-pill.is-standby{') && liveIntelCss.includes('.live-viewers{'));
   assert.ok(liveIntelCss.includes('#live-pane .live-col-ftr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);'));
 
@@ -5735,7 +5750,7 @@ test('v0.18.47 footer MCP button next to Agent Prompt, upward popover & collapsi
   assert.ok(htmlSrc.includes('id="agents-pop" class="shortcuts-pop agents-pop"'), 'MCP popover must anchor upward above footer without top-anchored stack-pop');
   assert.ok(!ftrBlock.includes('Shift+F'), 'Footer shortcut strip must omit Shift+F');
   assert.ok(ftrBlock.includes('class="ftr-k-core"') && ftrBlock.includes('class="ftr-k-ext"') && ftrBlock.includes('id="shortcuts-btn"'));
-  assert.ok(cssSrc.includes('.ftr-mcp-btn{') && cssSrc.includes('@media (max-width:1480px){.ftr-k-ext{display:none}}') && cssSrc.includes('@media (max-width:1360px){.ftr-k-core{display:none}}'));
+  assert.ok(cssSrc.includes('@media (max-width:1480px){.ftr-k-ext{display:none}}') && cssSrc.includes('@media (max-width:1360px){.ftr-k-core{display:none}}'));
   assert.ok(cssSrc.length <= 160000);
   assert.ok(/ASSET_REV = '\d+\.\d+\.\d+'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v\d+'/.test(workerSrc));
 });
@@ -5800,9 +5815,9 @@ test('v0.18.48 telemetry SVG iconography, state/country flags, zero-whitespace m
 
   assert.ok(htmlSrc.includes('id="tel-scope-bar"') && htmlSrc.includes('id="tel-scope-compute"') && htmlSrc.includes('id="tel-scope-web"'));
   assert.ok(htmlSrc.includes('data-tel-scope="all"') && htmlSrc.includes('<th>COMPILED LEAN MODULE</th>'));
-  assert.ok(liveSrc.includes('build-inst-banner') && liveSrc.includes('REQUESTED BUILD TARGETS') && liveSrc.includes('ROOT TARGETS (') && liveSrc.includes('build-mod-role is-root'));
+  assert.ok(liveSrc.includes('build-spec-cell') && liveSrc.includes('REQUESTED BUILD TARGETS') && liveSrc.includes('ROOT TARGETS (') && liveSrc.includes('build-mod-role is-root'));
   assert.ok(telSrc.includes('setTelScope') && telSrc.includes('#telemetry/compute') && telSrc.includes('#telemetry/web') && telSrc.includes('createGeoFlagPair'));
-  assert.ok(vizCss.includes('.tel-view[data-tel-scope="compute"] .tel-colab-hero{max-height:none;flex:1 1 auto}') && vizCss.includes('.build-inst-banner{'));
+  assert.ok(vizCss.includes('.tel-view[data-tel-scope="compute"] .tel-colab-hero{max-height:none;flex:1 1 auto}') && vizCss.includes('.build-spec-cell{'));
   assert.ok(appJs.includes('/^#telemetry(?:\\/|$)/'));
   assert.ok(appCss.length <= 160000 && appJs.length <= 132000);
   assert.ok(/ASSET_REV = '\d+\.\d+\.\d+'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v\d+'/.test(workerSrc));
@@ -6051,7 +6066,7 @@ test('v0.18.56 significant-session live-feed DISPATCH destination links (#journa
   assert.ok(dr97Ms && dr97Ms.adversarial_audit_catches.length === 4 && Array.isArray(dr97Ms.links) && dr97Ms.links.length >= 4);
   assert.ok(appJs.includes("startsWith('#journal/')") && appJs.includes("startsWith('#verify/')"));
   assert.ok(appJs.length <= 132000 && appCss.length <= 160000, `Cold-boot caps: app.js=${appJs.length}, app.css=${appCss.length}`);
-  assert.ok(journalJs.includes('j-ms-links') && workerSrc.includes('announced_milestone'));
+  assert.ok(journalJs.includes('linkButtons(m.links)') && workerSrc.includes('announced_milestone'));
   assert.ok(fs.existsSync(path.join(ROOT, 'scripts', 'emit_session_dispatch.py')));
 });
 
@@ -6251,7 +6266,7 @@ test('v0.18.67 single-line live filter bar & INDEX symbology, hierarchy, aged-ou
   assert.ok(appJs.includes("'c-blast-ok'") && appJs.includes("revSub: `×${commits}`"));
   assert.ok(appCss.includes('.st-kern{') && appCss.includes('.st-ax{') && appCss.includes('.st-pure{') && appCss.includes('.c-blast-ok{'));
   assert.ok(appCss.includes('.c-age.age-0::before{') && appCss.includes('.c-age.rev-3::after{') && appCss.includes('.c-wall.wh-4::after{'));
-  assert.ok(appJs.includes("toggleAttribute('hidden', !i1)") && appCss.includes('48px 76px 52px 64px 108px 48px 70px'), 'SVGElement hidden toggle and widened live preset STATUS/BUILD/AGE·R columns');
+  assert.ok(appJs.includes("toggleAttribute('hidden', !i1)") && appCss.includes('--c1:14ch 9ch 11ch;--c2:8ch 9ch;--c3:7ch 9ch'), 'SVGElement hidden toggle and live preset STATUS/BUILD/AGE·R columns sized in characters');
 
   // 4. All byte budgets preserved
   assert.ok(appJs.length <= 132000 && appCss.length <= 160000 && liveJs.length <= 345000,

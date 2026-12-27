@@ -158,6 +158,17 @@ def verify_trust_contracts_dict(trust_contracts: dict[str, Any], proofs_doc: dic
     return errs
 
 
+def with_limits_on_disk(trust_contracts: dict[str, Any], roots: dict[str, Path | None]) -> dict[str, Any]:
+    """The contracts of meta.json, but with the limits that the TRUST.md files on this disk have now."""
+    from extract_physproof import parse_trust_contract
+
+    repos = dict(trust_contracts.get("repos") or {})
+    for name, root in roots.items():
+        if name in repos and root and (root / "TRUST.md").is_file():
+            repos[name] = {**repos[name], "ratchets": parse_trust_contract(root / "TRUST.md")["ratchets"]}
+    return {**trust_contracts, "repos": repos}
+
+
 def verify_dag_and_disjoint(entries: list[dict[str, Any]]) -> list[str]:
     """Verify glossary prereqs/next DAG acyclicity, valid IDs, and sources[] ∩ docs[] == ∅."""
     errs: list[str] = []
@@ -529,13 +540,15 @@ def run_gate15(
     # 1. Tier-A ratchets + proofs.json 85-closure invariants
     errors.extend(verify_trust_contracts_dict(meta_doc.get("trust_contracts") or {}, proofs_doc))
 
-    # 2. Local TRUST.md SHA-256 parity check when sibling repos exist
+    # 2. The limits in the TRUST.md files on this disk, in case meta.json was not written again after a change
     sibling_roots: dict[str, Path | None] = {
         "physproof": physproof_dir if (physproof_dir and physproof_dir.is_dir()) else None,
         "system": system_dir if (system_dir and system_dir.is_dir()) else None,
         "live": repo_root,
         "forge": (repo_root.parent / "physproof-forge") if (repo_root.parent / "physproof-forge").is_dir() else None,
     }
+    current = with_limits_on_disk(meta_doc.get("trust_contracts") or {}, sibling_roots)
+    errors.extend(e for e in verify_trust_contracts_dict(current, proofs_doc) if e not in errors)
 
     # 3. Glossary DAG acyclicity + disjoint sources/docs + 100% chip target existence
     g_src_p = repo_root / "public" / "glossary_data.js"

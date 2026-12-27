@@ -650,7 +650,8 @@ pub unsafe extern "C" fn parse_and_search_v4(
                 else if code >= 0 { q_req |= 1u32 << (code as u32); consumed = true; }
             } else if has_prefix(tp, tlen, b"-is:") {
                 let code = lookup_flag_blob(tp.add(4), tlen - 4);
-                if code >= 0 && code < 12 { q_forbid |= 1u32 << (code as u32); consumed = true; }
+                // Live status is not in the index, so -is:live filters nothing, as in vendor_index.js.
+                if code >= 0 { q_forbid |= (1u32 << (code as u32)) & 0xfff; consumed = true; }
             } else if has_prefix(tp, tlen, b"scope:") {
                 let idx = lookup_scope_blob(tp.add(6), tlen - 6);
                 if idx >= 0 { q_scope = idx; consumed = true; }

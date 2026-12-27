@@ -112,6 +112,8 @@ test('Wave 1: graph.wasm 3D Minkowski monotonic Z (4,610/4,610), barrel exclusio
 
   // Verify SIMD128 pick_node_3d accuracy & < 40 us latency
   const cam = [0.0, -2.5, 1.8];
+  const radii = new Float32Array(ge.memory.buffer, ge.radii_ptr(), V);
+  const sphere = (i) => Math.max(0.012, radii[i] * 0.002);
   for (let i = 0; i < V; i += 11) {
     if (bmask[i]) continue;
     const hit = ge.pick_node_3d(
@@ -120,6 +122,15 @@ test('Wave 1: graph.wasm 3D Minkowski monotonic Z (4,610/4,610), barrel exclusio
       1.0, 1.0, 0.998
     );
     assert.ok(hit >= 0 && bmask[hit] === 0, `Expected non-barrel hit for ray toward node ${i}`);
+    // The ray goes through the middle of node i. Only a node that the ray also meets, and that is nearer, may be hit instead.
+    const at = (n) => [0, 1, 2].map((k) => pos3d[n * 4 + k] - cam[k]);
+    const aim = at(i);
+    const far = Math.hypot(...aim);
+    const got = at(hit);
+    const along = (got[0] * aim[0] + got[1] * aim[1] + got[2] * aim[2]) / far;
+    const aside = Math.sqrt(Math.max(0, got[0] ** 2 + got[1] ** 2 + got[2] ** 2 - along ** 2));
+    assert.ok(aside <= sphere(hit) + 1e-3, `ray toward node ${i} hit node ${hit}, ${aside.toFixed(3)} beside the ray`);
+    assert.ok(along - sphere(hit) <= far + 1e-3, `ray toward node ${i} hit node ${hit}, which is behind it`);
   }
 
   const t0 = performance.now();
@@ -343,6 +354,8 @@ test('Red-Team Regressions: fullscreenchange exit, ON->OFF->ON race, link saniti
       contains: (c) => set.has(c),
     };
   }
+  // The engine refuses to start without a drawing backend, so give it a WebGL2 context that accepts every call.
+  const fakeGl = new Proxy({}, { get: (_t, k) => (/^[A-Z0-9_]+$/.test(String(k)) ? 1 : () => ({})) });
   function makeEl(tag) {
     let _id = '';
     const listeners = new Map();
@@ -376,7 +389,7 @@ test('Red-Team Regressions: fullscreenchange exit, ON->OFF->ON race, link saniti
       replaceWith(c) { if (el.parentElement) { const i = el.parentElement.children.indexOf(el); if (i >= 0) el.parentElement.children[i] = c; c.parentElement = el.parentElement; } },
       remove() { if (_id) elementsById.delete(_id); },
       getBoundingClientRect: () => ({ left: 0, top: 0, width: 1280, height: 720 }),
-      getContext: () => null,
+      getContext: (kind) => (kind === 'webgl2' ? fakeGl : null),
       addEventListener(type, fn, opts) {
         if (!listeners.has(type)) listeners.set(type, new Set());
         listeners.get(type).add(fn);

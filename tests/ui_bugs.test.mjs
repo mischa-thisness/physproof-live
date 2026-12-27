@@ -232,7 +232,8 @@ test('stats strip in Chrome: every label and number is fully visible at any wind
       text.selectNodeContents(cap);
       if (cap.offsetParent && text.getClientRects().length > 1) out.push(c.id + ' caption takes ' + text.getClientRects().length + ' lines');
     }
-    if (viz.offsetParent && viz.offsetWidth < 48) out.push(c.id + ' chart is only ' + viz.offsetWidth + 'px wide');
+    const chart = viz.querySelector('.hud-svg').getBoundingClientRect().width;
+    if (chart < 48) out.push(c.id + ' chart is only ' + Math.round(chart) + 'px wide');
     return out;
   }))()`;
   const modes = [
@@ -413,7 +414,7 @@ test('#engine and #soc in Chrome: every figure comes from the status files, or t
     return {
       engineMetal: [
         `${m.crates} ZERO-DEP CRATES`,
-        `physproof-system/metal/ (${m.commit})`,
+        `physproof-system/metal@${m.commit}`,
         `${n(m.lratProofs)} LRAT proofs`,
         `/${n(m.walkSteps)} mismatches`,
         m.metric['rv64-stage0'],
@@ -425,7 +426,7 @@ test('#engine and #soc in Chrome: every figure comes from the status files, or t
         `-${s.rule9ReductionPct}% Rule-9 probes`,
         `Held-out ${s.heldoutBaseline} -> ${s.heldoutPruned}`,
         `${s.sleanMedianMs} ms slean, ${s.cuConsumed} CU) · recorded ${s.bakeoffDay}`,
-        `Rule-9 Prune cut R4 probes ${s.rule9ReductionPct}% · recorded ${s.bakeoffDay}`,
+        `R4 PROBES -${s.rule9ReductionPct}% · NOT A BLIND TEST · ${s.falseGreens} FALSE GREENS · recorded ${s.bakeoffDay}`,
         `${s.wasmDelta} B Wasm delta, recorded ${s.wasmDay}`,
         `Live Stock Lean ${s.canarySolved}, recorded ${s.canaryDay}`,
         `${s.skeletonsToSystem} forge->sys CIC₀ seeds, recorded ${s.bridgeDay}`,
@@ -956,6 +957,64 @@ test('The live feed in Chrome right after an update of the site: a file that is 
     return [...seen, text()];
   })()`);
   assert.deepEqual(empty, ['Loading …', 'Loading …', 'Nothing of this kind yet.']);
+
+  // A build at work and what an agent did before it: both stand in the list, although the newest lines are all from the build.
+  const busy = await cdp.evalJs(`(async () => {
+    const { createLineStories, createStoryList } = await import('/live_stories.js');
+    const root = document.body.appendChild(document.createElement('div'));
+    const now = Date.now();
+    const real = window.fetch;
+    const asked = [];
+    window.fetch = async (url) => {
+      const q = new URL(url, location.href).searchParams;
+      if (q.get('log') === 'builds') return Response.json({ runs: [{ run_id: 'r', status: 'running', target: 'PhysProof.All', started_at: now - 600000, updated_at: now, tally: { built: 1234 } }], has_more: false });
+      if (q.get('log') !== 'live') return real(url);
+      const before = Number(q.get('before_seq'));
+      if (q.get('kind') === 'thinking') asked.push(before);
+      if (!before) return Response.json({ events: [], has_more_before: true, next_before_seq: 70000, scanned_from_ts: now - 600000 });
+      const events = q.get('kind') === 'thinking' ? [1, 2].map((i) => ({ seq: 60000 + i, ts: now - 3600000 + i, kind: 'thinking', model: 'Gemini', text: 'Thought ' + i + '.' })) : [];
+      return Response.json({ events, has_more_before: true, next_before_seq: 20000, scanned_from_ts: now - 90000000 });
+    };
+    try {
+      const list = createStoryList(root, { room: 'main', assetUrl: (p) => p, isVisible: () => true, lines: createLineStories('main'), hasLines: () => true, onCount() {}, makeWhoNode() {}, statusOf: (r) => r.status, notesOf() {}, getSnapshot() {}, loadRun() {}, lookupModule() {} });
+      await list.start();
+      for (let i = 0; i < 100 && root.querySelectorAll('.is-work, .is-building').length < 2; i++) await new Promise((r) => setTimeout(r, 50));
+      return { asked, rows: [...root.querySelectorAll('.ls-row.is-work, .ls-row.is-building')].map((n) => n.querySelector('b').textContent + n.querySelector('.ls-text').lastChild.previousSibling?.textContent) };
+    } finally {
+      window.fetch = real;
+      root.remove();
+    }
+  })()`);
+  assert.deepEqual(busy.asked, [0, 70000], 'it asks until it has seen a whole day');
+  assert.equal(busy.rows.length, 2);
+  assert.match(busy.rows[0], /^compiling/);
+  assert.match(busy.rows[1], /^Thought 2\./);
+});
+
+test('journal in Chrome, on a phone: a link to one entry shows the part it is in and opens the entry, and it can be folded again', async (t) => {
+  const chromeBin = findChromeBinary();
+  if (!chromeBin) {
+    t.skip('No local Chromium/Chrome binary available');
+    return;
+  }
+  const { srv, port } = await startStaticServer();
+  t.after(() => closeServer(srv));
+  const chrome = await launchChrome(chromeBin);
+  t.after(() => chrome.shutdown());
+  const cdp = await openCdpPage(chrome.cdpPort, 'about:blank');
+  t.after(() => cdp.close());
+  await cdp.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+  const { milestones } = JSON.parse(fs.readFileSync(path.join(PUB, 'data', 'chronicle.json'), 'utf8'));
+  await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/#journal/${milestones[3].id}` });
+  const until = async (expr) => {
+    for (let i = 0; i < 200 && !(await cdp.evalJs(expr)); i++) await sleep(50);
+    return cdp.evalJs(expr);
+  };
+  const entry = `document.getElementById('j-ms-${milestones[3].id}')`;
+  const detail = `(${entry}?.nextElementSibling?.querySelector('.j-x')?.getBoundingClientRect().height || 0)`;
+  assert.ok(await until(`document.getElementById('journal-milestones')?.classList.contains('j-off') === false && ${detail} > 100`), 'the entry can be read');
+  await cdp.evalJs(`${entry}.querySelector('.j-c-main').click()`);
+  assert.ok(await until(`${detail} === 0`), 'one tap folds it');
 });
 
 test('stats strip in Chrome: the page starts without some figures of meta.json and shows dashes for them', async (t) => {
@@ -978,7 +1037,7 @@ test('stats strip in Chrome: the page starts without some figures of meta.json a
   for (const [id, expected] of [
     ['stat-modules', /^—$/],
     ['stat-modules-sub', /^— areas · [\d,]+ vendor$/],
-    ['stat-decls', /^[\d.]+kt \/ —$/],
+    ['stat-decls', /^[\d,]+$/],
     ['stat-pillars-sub', /^\d+ mod · \d+ scoped$/],
     ['st-pp-line', /^0 impl_by .* —\/— pinned !ND/],
     ['hud-viz-decls', /^—% theorems/],
@@ -1087,7 +1146,7 @@ test('VERIFY KERNEL drawer in Chrome: only a file that proves its theorem gets t
   const both = await openCdpPage(chrome.cdpPort, `http://127.0.0.1:${port}/#verify`);
   const marked = await both.evalJs(`(async () => {
     const until = async (ready) => { for (let i = 0; i < 200 && !ready(); i++) await new Promise((r) => setTimeout(r, 50)); };
-    const button = (key) => document.querySelector('.k-card[data-proof-key="' + key + '"] .k-card-top button');
+    const button = (key) => document.querySelector('.k-card[data-proof-key="' + key + '"] .k-verify-btn');
     await until(() => button('good') && button('heavy'));
     button('good').click();
     button('heavy').click();

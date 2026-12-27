@@ -224,7 +224,7 @@ test('The visits in Chrome: rows, filters, our own visits and the stored events'
     pick('ALL');
     window.letGo();
     await until(() => col.querySelector('.ls-row'));
-    return { rows: [...col.querySelectorAll('.ls-text')].map((n) => n.textContent), top: col.querySelector('.lv-top').textContent, foot: document.getElementById('live-history-telemetry').textContent,
+    return { rows: [...col.querySelectorAll('.ls-row')].map((n) => n.querySelector('.ls-tag').textContent + ' ' + n.querySelector('.ls-text').textContent), top: col.querySelector('.lv-top').textContent, foot: document.getElementById('live-history-telemetry').textContent,
       others: ['live-filter-bar', 'live-machines'].map((id) => document.getElementById(id).offsetHeight) };`);
   assert.deepEqual(all.rows, [
     'OURS 5 of 10 events today came from us. 2 of 4 came from our own browsers, tests and programs. They are folded into this row. Show',

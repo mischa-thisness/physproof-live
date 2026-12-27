@@ -22,14 +22,39 @@ function ensureCss() {
   document.head.appendChild(link);
 }
 
+let graphBytesP = null;
+let importersOf = null; // imported id -> [{ id, constUses, typeUses }]
+
+function loadGraphBytes() {
+  graphBytesP ||= fetch(assetUrl('/graph.bin'))
+    .then((r) => (r.ok ? r : fetch(assetUrl('/data/graph.bin'))))
+    .then((r) => { if (!r.ok) throw new Error(`graph.bin HTTP ${r.status}`); return r.arrayBuffer(); })
+    .catch((err) => { graphBytesP = null; throw err; });
+  return graphBytesP;
+}
+
+/** The modules that import `modId`, from the edge table of graph.bin; candidate edges (kind 5 and up) are no imports. */
+export async function getModuleImporters(modId) {
+  if (!importersOf) {
+    const bin = await loadGraphBytes();
+    const dv = new DataView(bin);
+    const [nodes, edges, , , edgesOff, extOff] = [8, 12, 16, 20, 24, 28].map((at) => dv.getUint32(at, true));
+    const usesOff = extOff + nodes * 16;
+    if (dv.getUint32(4, true) < 2 || usesOff + edges * 4 > bin.byteLength) return null; // a file without use counts
+    importersOf = new Map();
+    for (let i = 0; i < edges; i++) {
+      if (dv.getUint8(usesOff + i * 4 + 2) >= 5) continue;
+      const to = dv.getUint32(edgesOff + i * 8 + 4, true);
+      if (!importersOf.has(to)) importersOf.set(to, []);
+      importersOf.get(to).push({ id: dv.getUint32(edgesOff + i * 8, true), constUses: dv.getUint16(usesOff + i * 4, true), typeUses: dv.getUint8(usesOff + i * 4 + 3) });
+    }
+  }
+  return importersOf.get(modId) || [];
+}
+
 export async function ensureWhatIfReady() {
   whatIfInitP ||= (async () => {
-    const [ui, gRes] = await Promise.all([
-      loadUiWasm(),
-      fetch(assetUrl('/graph.bin')).then((r) => (r.ok ? r : fetch(assetUrl('/data/graph.bin')))),
-    ]);
-    if (!gRes.ok) throw new Error(`graph.bin HTTP ${gRes.status}`);
-    const buf = await gRes.arrayBuffer();
+    const [ui, buf] = await Promise.all([loadUiWasm(), loadGraphBytes()]);
     const base = uiWhatIfLoadPplg(ui, new Uint8Array(buf));
     if (!base) throw new Error('ui.wasm whatif_load_pplg failed');
     whatIfUi = ui;

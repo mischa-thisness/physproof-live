@@ -490,7 +490,8 @@ export function classifyTelemetryActorFallback(info: ActorTelemetryInput): Actor
       actorClass = 'agent';
       agentVerified = true;
       if (!agentKind) {
-        agentKind = /train/i.test(verifiedCat)
+        // Cloudflare calls training crawlers "AI Crawler"
+        agentKind = /train|ai crawler/i.test(verifiedCat)
           ? 'ai-training'
           : /search/i.test(verifiedCat)
             ? 'ai-search'

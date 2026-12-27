@@ -113,29 +113,26 @@ export function ssrInjectHeaderMetrics(
   const mods = shown(s.project_modules);
   const pureStr =
     typeof s.trans_pure_pct === 'number'
-      ? `${shown(s.pure_pct, fmtPct)} / ${fmtPct(s.trans_pure_pct)}⊤`
+      ? `${fmtPct(s.trans_pure_pct)}⊤`
       : shown(s.pure_pct, fmtPct);
   const sorryStr = shown(s.total_sorrys);
   const axStr = shown(s.total_custom_axioms);
   const locStr = shown(s.total_loc);
-  const declsStr =
-    typeof s.total_theorems === 'number' && s.total_theorems > 0
-      ? `${fmtCompact(s.total_theorems)}t / ${shown(s.total_decls, fmtCompact)}`
-      : shown(s.total_decls);
+  const declsStr = shown(s.total_theorems ?? s.total_decls);
   const vendStr = shown(s.vendored_modules);
   const ppCount = typeof s.pillar_tags === 'number' ? s.pillar_tags : s.pillar_modules;
   const pilStr =
     typeof ppCount === 'number'
-      ? `${fmtComma(ppCount)} PP · L${s.max_depth ?? '—'}`
+      ? `${fmtComma(ppCount)} PP`
       : `L${s.max_depth ?? '—'}`;
   const pureSub =
-    typeof s.trans_pure_modules === 'number'
-      ? `${fmtComma(s.trans_pure_modules)}/${mods} trans. pure`
-      : 'local / transitive ⊤';
-  const sorrySub =
-    typeof s.tainted_modules === 'number'
-      ? `${fmtComma(s.tainted_modules)} tainted · max ↓${shown(s.max_blast)}`
-      : 'open proof debt';
+    [
+      typeof s.trans_pure_pct === 'number' && typeof s.pure_pct === 'number' && `${fmtPct(s.pure_pct)} local`,
+      typeof s.tainted_modules === 'number' && `${fmtComma(s.tainted_modules)} tainted`,
+    ]
+      .filter(Boolean)
+      .join(' · ') || 'local / transitive ⊤';
+  const sorrySub = typeof s.max_blast === 'number' ? `max blast ↓${fmtComma(s.max_blast)}` : 'open proof debt';
   const axSub =
     typeof s.guarded_modules === 'number'
       ? `${fmtComma(s.guarded_modules)} guarded · ${s.native_decide_modules ?? '—'} !ND`

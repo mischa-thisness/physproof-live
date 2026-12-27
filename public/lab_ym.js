@@ -22,7 +22,7 @@ export const YM_LEAN_CLAIMS = Object.freeze([
     module: 'PhysProof.Physics.QFT.Constructive.WilsonDurhuusFrohlichAreaLaw',
     decl: 'wilsonW_durhuusFrohlich_area_law_beta',
     summary:
-      'Finite-box-uniform 4D Durhuus-Frohlich rectangular R x T Wilson loop area law |<W(R,T)>| <= exp(-sigma(beta) R T) for 0 < beta <= 1/160 and SU(N), N >= 2, with sigma(beta) = -log(12(1 - exp(-2 beta))) > log 2.',
+      '|⟨W(R,T)⟩| ≤ exp(−σ(β)·R·T), σ(β) = −log(12(1 − e^(−2β))) > log 2; 0 < β ≤ 1/160, SU(N), N ≥ 2, 4D, uniform in the box size L (Durhuus-Fröhlich).',
   }),
   Object.freeze({
     tag: 'PP-0007',
@@ -30,7 +30,7 @@ export const YM_LEAN_CLAIMS = Object.freeze([
     module: 'PhysProof.Physics.QFT.Constructive.WilsonDurhuusFrohlichAreaLaw',
     decl: 'temporalTransferMatrix_positive_unconditional',
     summary:
-      'Retires transferMatrix_spectral_square_root_exists: proves unique positive-semidefinite self-adjoint bounded L^2 square root A* A = T for arbitrary finite-lattice SU(N) temporal transfer matrices.',
+      '∃! A ≥ 0 self-adjoint, bounded on L²: A*A = T, for the temporal transfer matrix T of every finite SU(N) lattice. Retires transferMatrix_spectral_square_root_exists.',
   }),
   Object.freeze({
     tag: 'PP-0255',
@@ -38,7 +38,7 @@ export const YM_LEAN_CLAIMS = Object.freeze([
     module: 'PhysProof.Physics.GUT.SymmetryBreaking',
     decl: 'fms_mechanism_statement',
     summary:
-      'Retires FmsMechanismHolds.placeholder: proves SU(2) gauge invariance of O_H = ||Phi||^2 and composite vector triplet, radial covariance expansion, dressed-link Proca bound, and Elitzur <Phi>=0 with strictly positive vector channel.',
+      'SU(2): O_H = ‖Φ‖² and the composite vector triplet are gauge invariant; radial covariance expansion, dressed-link Proca bound, ⟨Φ⟩ = 0 (Elitzur) with a strictly positive vector channel. Retires FmsMechanismHolds.placeholder.',
   }),
   Object.freeze({
     tag: 'PP-0256',
@@ -46,7 +46,7 @@ export const YM_LEAN_CLAIMS = Object.freeze([
     module: 'PhysProof.Geometry.FiberBundle.GaugeTransformation',
     decl: 'gribov_no_global_gauge',
     summary:
-      'Retires gribov_no_global_gauge_axiom: proves no continuous global gauge slice exists for smooth SU(2) connections on D^3 under boundary-trivial gauge maps descending to S^3 via pi_3(SU(2)) ~= Z, with inhabited C^0 topology and dual-polar controls.',
+      '¬∃ continuous global gauge slice for smooth SU(2) connections on D³ under boundary-trivial gauge maps, descending to S³ via π₃(SU(2)) ≅ ℤ; inhabited C⁰ topology, dual-polar controls. Retires gribov_no_global_gauge_axiom.',
   }),
   Object.freeze({
     tag: 'PP-0014',
@@ -54,13 +54,14 @@ export const YM_LEAN_CLAIMS = Object.freeze([
     module: 'PhysProof.Targets.GrandUnification',
     decl: 'grand_unified_bootstrap',
     summary:
-      'Retires BekensteinVerificationBoundHolds.placeholder via casini_bekenstein_from_relative_entropy with positive Rindler radius guard 0 < R -> 0 < 2 pi R, leaving grand_unified_bootstrap 100% placeholder-free.',
+      'casini_bekenstein_from_relative_entropy with the Rindler guard 0 < R → 0 < 2πR; grand_unified_bootstrap has no placeholder left. Retires BekensteinVerificationBoundHolds.placeholder.',
   }),
 ]);
 
 export function creutzRowsFromManifest(manifest, group = 'su2', pair = '2x2') {
   const src = group === 'su3' ? manifest?.su3_4d : manifest?.su2_4d;
   const rows = Array.isArray(src?.beta_scan) ? src.beta_scan : [];
+  const scKey = group === 'su3' ? 'analytic_sigma_sc_log_beta_over_18' : 'analytic_sigma_sc_log_beta_over_4';
   const out = [];
   for (const row of rows) {
     if (!has(row?.beta)) continue;
@@ -73,9 +74,7 @@ export function creutzRowsFromManifest(manifest, group = 'su2', pair = '2x2') {
       err: entry.valid && has(entry.err) ? Number(entry.err) : null,
       w11: has(wl['1x1']?.mean) ? Number(wl['1x1'].mean) : null,
       w22: has(wl['2x2']?.mean) ? Number(wl['2x2'].mean) : null,
-      sigmaSc: has(row.analytic_sigma_sc_log_beta_over_4)
-        ? Number(row.analytic_sigma_sc_log_beta_over_4)
-        : null,
+      sigmaSc: has(row[scKey]) ? Number(row[scKey]) : null,
       sigmaDf: has(row.analytic_sigma_df) ? Number(row.analytic_sigma_df) : null,
       unitarityErr: has(row.max_unitarity_err) ? Number(row.max_unitarity_err) : null,
     });
@@ -146,6 +145,10 @@ export function summarizeYmManifest(manifest) {
     gribovSliceCount: slices.length,
     areaClosureReady: Boolean(area && has(area.raw_bytes) && area.raw_bytes > 0),
     gribovClosureReady: Boolean(gribov && has(gribov.raw_bytes) && gribov.raw_bytes > 0),
+    // Unknown as long as a closure doesn't say whether it uses axioms.
+    cic0Ready: [area, gribov].every((c) => !c || typeof c.zero_axioms === 'boolean') && (area || gribov)
+      ? [area, gribov].filter((c) => c?.zero_axioms).length
+      : null,
     retiredCount: has(manifest.wave1_axioms_retired?.retired_count)
       ? Number(manifest.wave1_axioms_retired.retired_count)
       : null,
@@ -160,6 +163,14 @@ function el(tag, cls = '', text = null) {
   if (text !== null && text !== undefined) n.textContent = String(text);
   return n;
 }
+
+/** Marks a node for its rollover. */
+function tip(node, key) {
+  node.dataset.tipKey = `ym.${key}`;
+  return node;
+}
+
+const widthOf = (host) => Math.max(280, Math.round(host.clientWidth) || 640);
 
 function svgEl(tag, attrs = {}) {
   const n = document.createElementNS(SVG_NS, tag);
@@ -217,245 +228,133 @@ async function fetchYmManifest() {
 
 /* ---------- SVG Plot Builders (strict CSP, zero inline style attr) ---------- */
 
-function buildCreutzSvg(rows, group, pair, mutantMode, empiricalMutants) {
-  const W = 580;
-  const H = 250;
-  const padL = 50;
-  const padR = 18;
-  const padT = 18;
-  const padB = 34;
-  const plotW = W - padL - padR;
-  const plotH = H - padT - padB;
-  const svg = svgEl('svg', {
-    class: 'ym-svg',
-    viewBox: `0 0 ${W} ${H}`,
-    role: 'img',
-    'aria-label': `Lattice ${group.toUpperCase()} Creutz ratio chi(${pair}) vs coupling beta`,
-  });
-  svg.appendChild(svgEl('rect', { x: 0, y: 0, width: W, height: H, fill: '#000000' }));
+const FS = 12;
+const MC = 'var(--live)';
+const DF_BETA_MAX = 1 / 160; // where wilsonW_durhuusFrohlich_area_law_beta holds
+/** An SVG with a text helper and the frame of a plot, in CSS pixels. */
+function plotFrame(W, H, label) {
+  const svg = svgEl('svg', { class: 'ym-svg', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': label });
+  const text = (x, y, value, attrs = {}) => {
+    const node = svgEl('text', { x, y, fill: 'var(--ink-2)', 'font-size': FS, ...attrs });
+    node.textContent = value;
+    svg.appendChild(node);
+  };
+  const line = (x1, y1, x2, y2, attrs = {}) => svg.appendChild(svgEl('line', { x1, y1, x2, y2, stroke: 'var(--rule-lo)', 'stroke-width': 1, ...attrs }));
+  return { svg, text, line, pad: { l: 64, r: 14, t: 22, b: 40 } };
+}
+const pathOf = (points) => points.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
 
-  const validMc = rows.filter((r) => has(r.chi));
-  if (rows.length === 0) {
-    const txt = svgEl('text', {
-      x: W / 2,
-      y: H / 2,
-      fill: '#8fa0b5',
-      'font-size': 12,
-      'text-anchor': 'middle',
-    });
-    txt.textContent = 'No coupling rows loaded from /lab-ym.json.';
-    svg.appendChild(txt);
+function buildCreutzSvg(rows, group, pair, mutantMode, empiricalMutants, W = 640, H = 420) {
+  const [, R] = pair.split('x');
+  const { svg, text, line, pad } = plotFrame(W, H, `Lattice ${group.toUpperCase()} Creutz ratio chi(${pair}) against the coupling beta, logarithmic axis`);
+  const plotW = W - pad.l - pad.r;
+  const plotH = H - pad.t - pad.b;
+  const shown = rows.filter((r) => r.beta > 0);
+  if (shown.length === 0) {
+    text(W / 2, H / 2, '/lab-ym.json: no coupling rows', { 'text-anchor': 'middle' });
     return svg;
   }
-
-  const betas = rows.map((r) => r.beta);
-  const bMin = 0;
-  const bMax = Math.max(...betas, group === 'su3' ? 6.2 : 2.6);
+  const validMc = shown.filter((r) => has(r.chi));
+  const bMin = Math.min(DF_BETA_MAX, shown[0].beta) / 1.3;
+  const bMax = shown[shown.length - 1].beta * 1.15;
   const yCandidates = [0.5];
-  for (const r of rows) {
+  for (const r of shown) {
     if (has(r.chi)) yCandidates.push(r.chi + (r.err || 0));
-    if (has(r.sigmaSc) && r.sigmaSc < 8.0) yCandidates.push(r.sigmaSc);
-    if (has(r.sigmaDf) && r.sigmaDf < 8.0) yCandidates.push(r.sigmaDf);
+    if (has(r.sigmaSc)) yCandidates.push(r.sigmaSc);
+    if (has(r.sigmaDf)) yCandidates.push(r.sigmaDf);
   }
-  const yMin = mutantMode === 'rp' ? -0.8 : 0.0;
-  const yMax = Math.min(8.0, Math.max(2.5, ...yCandidates) * 1.08);
-  const xOf = (b) => padL + ((b - bMin) / Math.max(1e-9, bMax - bMin)) * plotW;
-  const yOf = (y) => padT + (1 - (Math.max(yMin, Math.min(yMax, y)) - yMin) / Math.max(1e-9, yMax - yMin)) * plotH;
+  const yMin = Math.max(-2, Math.floor(Math.min(mutantMode === 'rp' ? -1 : 0, ...validMc.map((r) => r.chi))));
+  const yMax = Math.min(8, Math.ceil(Math.max(2, ...yCandidates)));
+  const xOf = (b) => pad.l + (Math.log(b / bMin) / Math.log(bMax / bMin)) * plotW;
+  const yOf = (y) => pad.t + (1 - (Math.max(yMin, Math.min(yMax, y)) - yMin) / (yMax - yMin)) * plotH;
+  const bottom = H - pad.b;
 
-  for (let i = 0; i <= 4; i++) {
-    const yv = yMin + ((yMax - yMin) * i) / 4;
-    const py = yOf(yv);
-    svg.appendChild(svgEl('line', { x1: padL, y1: py, x2: W - padR, y2: py, stroke: '#182230', 'stroke-width': 1 }));
-    const lbl = svgEl('text', { x: padL - 6, y: py + 3.5, fill: '#7f91a8', 'font-size': 9.5, 'text-anchor': 'end' });
-    lbl.textContent = yv.toFixed(1);
-    svg.appendChild(lbl);
-  }
-  if (yMin < 0) {
-    svg.appendChild(
-      svgEl('line', { x1: padL, y1: yOf(0), x2: W - padR, y2: yOf(0), stroke: '#4c5f78', 'stroke-width': 1, 'stroke-dasharray': '3,3' })
-    );
-  }
-  const xTicks = group === 'su3' ? [0, 1, 2, 3, 4, 5, 6] : [0, 0.5, 1.0, 1.5, 2.0, 2.5];
-  for (const bx of xTicks) {
-    if (bx > bMax + 0.05) continue;
-    const px = xOf(bx);
-    svg.appendChild(svgEl('line', { x1: px, y1: padT, x2: px, y2: H - padB, stroke: '#111824', 'stroke-width': 1 }));
-    const lbl = svgEl('text', { x: px, y: H - padB + 13, fill: '#7f91a8', 'font-size': 9.5, 'text-anchor': 'middle' });
-    lbl.textContent = bx.toFixed(1);
-    svg.appendChild(lbl);
-  }
-  const xAxisTitle = svgEl('text', { x: padL + plotW / 2, y: H - 5, fill: '#9db0c7', 'font-size': 10, 'text-anchor': 'middle' });
-  xAxisTitle.textContent = `Wilson Coupling beta (${group.toUpperCase()})`;
-  svg.appendChild(xAxisTitle);
+  // Where the area law is proved
+  svg.appendChild(svgEl('rect', { x: pad.l, y: pad.t, width: Math.max(0, xOf(DF_BETA_MAX) - pad.l), height: plotH, fill: 'var(--pure)', opacity: 0.12 }));
+  line(xOf(DF_BETA_MAX), pad.t, xOf(DF_BETA_MAX), bottom, { stroke: 'var(--pure)', 'stroke-dasharray': '2,3' });
+  text(pad.l, pad.t - 7, 'β ≤ 1/160: PP-0254', { fill: 'var(--pure)' });
 
-  const yAxisTitle = svgEl('text', {
-    x: 13,
-    y: padT + plotH / 2,
-    fill: '#9db0c7',
-    'font-size': 10,
-    'text-anchor': 'middle',
-    transform: `rotate(-90 13 ${padT + plotH / 2})`,
-  });
-  yAxisTitle.textContent = `chi(${pair}) / sigma(beta)`;
-  svg.appendChild(yAxisTitle);
-
-  // Strong-coupling analytic curve -log(beta/4) (SU2) when provided in manifest
-  const scPts = rows.filter((r) => has(r.sigmaSc) && r.sigmaSc <= yMax && r.sigmaSc >= yMin);
-  if (scPts.length >= 2) {
-    const d = scPts.map((r, i) => `${i === 0 ? 'M' : 'L'}${xOf(r.beta).toFixed(1)},${yOf(r.sigmaSc).toFixed(1)}`).join(' ');
-    svg.appendChild(svgEl('path', { d, fill: 'none', stroke: '#f0b429', 'stroke-width': 1.5, 'stroke-dasharray': '5,3' }));
+  for (let y = yMin; y <= yMax; y += yMax > 4 ? 2 : 1) {
+    line(pad.l, yOf(y), W - pad.r, yOf(y), y === 0 ? { stroke: 'var(--rule-bright)' } : {});
+    text(pad.l - 8, yOf(y) + 4, y.toFixed(1), { 'text-anchor': 'end' });
   }
-
-  // Durhuus-Frohlich kernel-proved lower-bound points (beta <= 1/160)
-  const dfPts = rows.filter((r) => has(r.sigmaDf) && r.sigmaDf <= yMax);
-  for (const r of dfPts) {
-    svg.appendChild(svgEl('circle', { cx: xOf(r.beta), cy: yOf(r.sigmaDf), r: 4, fill: '#3dd68c', stroke: '#000000', 'stroke-width': 1 }));
+  for (const b of [0.01, 0.03, 0.1, 0.3, 1, 3, 10]) {
+    if (b < bMin || b > bMax) continue;
+    line(xOf(b), pad.t, xOf(b), bottom);
+    text(xOf(b), bottom + 16, String(b), { 'text-anchor': 'middle' });
   }
+  text(pad.l + plotW / 2, H - 5, `β = ${group === 'su3' ? '6' : '4'}/g² (log)`, { 'text-anchor': 'middle' });
+  text(14, pad.t + plotH / 2, `χ(${R},${R}), σ(β) · a = 1`, { 'text-anchor': 'middle', transform: `rotate(-90 14 ${pad.t + plotH / 2})` });
 
-  // Empirical FP64 Creutz ratio points + error bars
-  if (validMc.length >= 2) {
-    const d = validMc.map((r, i) => `${i === 0 ? 'M' : 'L'}${xOf(r.beta).toFixed(1)},${yOf(r.chi).toFixed(1)}`).join(' ');
-    svg.appendChild(svgEl('path', { d, fill: 'none', stroke: '#53c3ff', 'stroke-width': 2 }));
+  const scPts = shown.filter((r) => has(r.sigmaSc) && r.sigmaSc <= yMax && r.sigmaSc >= yMin);
+  if (scPts.length >= 2) svg.appendChild(svgEl('path', { d: pathOf(scPts.map((r) => [xOf(r.beta), yOf(r.sigmaSc)])), fill: 'none', stroke: 'var(--sorry)', 'stroke-width': 1.5, 'stroke-dasharray': '5,3' }));
+  // Beyond 1/160 the formula is only evaluated, not proved to bound anything: a hollow point.
+  for (const r of shown.filter((row) => has(row.sigmaDf) && row.sigmaDf <= yMax)) {
+    svg.appendChild(svgEl('circle', { cx: xOf(r.beta), cy: yOf(r.sigmaDf), r: 4.5, fill: r.beta <= DF_BETA_MAX ? 'var(--pure)' : 'var(--s0)', stroke: 'var(--pure)', 'stroke-width': 1.5 }));
   }
+  if (validMc.length >= 2) svg.appendChild(svgEl('path', { d: pathOf(validMc.map((r) => [xOf(r.beta), yOf(r.chi)])), fill: 'none', stroke: MC, 'stroke-width': 1.5 }));
   for (const r of validMc) {
-    const cx = xOf(r.beta);
-    const cy = yOf(r.chi);
-    if (has(r.err) && r.err > 0) {
-      svg.appendChild(
-        svgEl('line', {
-          x1: cx,
-          y1: yOf(r.chi - r.err),
-          x2: cx,
-          y2: yOf(r.chi + r.err),
-          stroke: '#53c3ff',
-          'stroke-width': 1.4,
-        })
-      );
-    }
-    svg.appendChild(svgEl('circle', { cx, cy, r: 3.6, fill: '#53c3ff', stroke: '#000000', 'stroke-width': 1 }));
+    if (has(r.err) && r.err > 0) line(xOf(r.beta), yOf(r.chi - r.err), xOf(r.beta), yOf(r.chi + r.err), { stroke: MC, 'stroke-width': 1.5 });
+    svg.appendChild(svgEl('circle', { cx: xOf(r.beta), cy: yOf(r.chi), r: 3.5, fill: MC }));
   }
 
-  // Mutant overlay
-  if (mutantMode === 'gi' && has(empiricalMutants?.broken_gauge_invariance_mutant?.abs_delta)) {
-    const delta = Number(empiricalMutants.broken_gauge_invariance_mutant.abs_delta);
-    const px = xOf(Math.min(bMax, 2.2));
-    svg.appendChild(svgEl('line', { x1: px, y1: padT, x2: px, y2: H - padB, stroke: '#ff5c77', 'stroke-width': 1.6, 'stroke-dasharray': '4,2' }));
-    const lbl = svgEl('text', { x: Math.max(padL + 6, px - 6), y: padT + 14, fill: '#ff5c77', 'font-size': 10, 'text-anchor': 'end' });
-    lbl.textContent = `BROKEN-GI MUTANT: |dW(1,1)| = ${delta.toFixed(4)} (REJECTED)`;
-    svg.appendChild(lbl);
-  } else if (mutantMode === 'rp' && has(empiricalMutants?.broken_reflection_positivity_antiferro_mutant?.W_1x1?.mean)) {
-    const w11Neg = Number(empiricalMutants.broken_reflection_positivity_antiferro_mutant.W_1x1.mean);
-    const py = yOf(w11Neg);
-    svg.appendChild(svgEl('line', { x1: padL, y1: py, x2: W - padR, y2: py, stroke: '#ff5c77', 'stroke-width': 1.8, 'stroke-dasharray': '4,2' }));
-    const lbl = svgEl('text', { x: padL + 8, y: py - 5, fill: '#ff5c77', 'font-size': 10 });
-    lbl.textContent = `ANTIFERRO beta=-2.0 MUTANT: W(1,1) = ${w11Neg.toFixed(4)} < 0 (VIOLATES T >= 0)`;
-    svg.appendChild(lbl);
+  const red = { stroke: 'var(--ax)', 'stroke-width': 1.5, 'stroke-dasharray': '4,2' };
+  const [kick, antiferro] = [empiricalMutants?.broken_gauge_invariance_mutant?.abs_delta, empiricalMutants?.broken_reflection_positivity_antiferro_mutant?.W_1x1?.mean];
+  if (mutantMode === 'gi' && has(kick)) {
+    text(W - pad.r, pad.t + 14, `|ΔW(1,1)| = ${kick.toFixed(4)} ≠ 0`, { fill: 'var(--ax)', 'text-anchor': 'end' });
+  } else if (mutantMode === 'rp' && has(antiferro)) {
+    line(pad.l, yOf(antiferro), W - pad.r, yOf(antiferro), red);
+    text(W - pad.r, yOf(antiferro) + 14, `W(1,1) = ${antiferro.toFixed(4)} < 0`, { fill: 'var(--ax)', 'text-anchor': 'end' });
   }
-
   return svg;
 }
 
-function buildHorizonSvg(slice, currentT) {
-  const W = 580;
-  const H = 240;
-  const padL = 50;
-  const padR = 18;
-  const padT = 18;
-  const padB = 34;
-  const plotW = W - padL - padR;
-  const plotH = H - padT - padB;
-  const svg = svgEl('svg', {
-    class: 'ym-svg',
-    viewBox: `0 0 ${W} ${H}`,
-    role: 'img',
-    'aria-label': '3D Faddeev-Popov lowest eigenvalues across the Gribov horizon',
-  });
-  svg.appendChild(svgEl('rect', { x: 0, y: 0, width: W, height: H, fill: '#000000' }));
-
+function buildHorizonSvg(slice, currentT, W = 640, H = 320) {
+  const { svg, text, line, pad } = plotFrame(W, H, 'Lowest eigenvalues of the 3D Faddeev-Popov operator across the Gribov horizon');
+  const plotW = W - pad.l - pad.r;
+  const plotH = H - pad.t - pad.b;
   const pts = Array.isArray(slice?.horizon_crossing_path) ? slice.horizon_crossing_path.filter((p) => has(p?.t) && has(p?.lambda1)) : [];
   if (pts.length < 2) {
-    const txt = svgEl('text', { x: W / 2, y: H / 2, fill: '#8fa0b5', 'font-size': 12, 'text-anchor': 'middle' });
-    txt.textContent = 'No Gribov horizon path loaded from /lab-ym.json.';
-    svg.appendChild(txt);
+    text(W / 2, H / 2, '/lab-ym.json: no horizon path', { 'text-anchor': 'middle' });
     return svg;
   }
+  const values = pts.flatMap((p) => (has(p.lambda2) ? [p.lambda1, p.lambda2] : [p.lambda1]));
+  const room = (Math.max(0, ...values) - Math.min(0, ...values) || 1) * 0.08;
+  const yMin = Math.min(0, ...values) - room;
+  const yMax = Math.max(0, ...values) + room;
+  const xOf = (t) => pad.l + Math.max(0, Math.min(1, t)) * plotW;
+  const yOf = (y) => pad.t + (1 - (y - yMin) / (yMax - yMin)) * plotH;
+  const bottom = H - pad.b;
+  const right = W - pad.r;
 
-  const allY = pts.flatMap((p) => (has(p.lambda2) ? [p.lambda1, p.lambda2] : [p.lambda1]));
-  const yAbs = Math.max(0.5, ...allY.map((v) => Math.abs(v))) * 1.12;
-  const yMin = -yAbs;
-  const yMax = yAbs;
-  const xOf = (t) => padL + Math.max(0, Math.min(1, t)) * plotW;
-  const yOf = (y) => padT + (1 - (y - yMin) / (yMax - yMin)) * plotH;
-  const yZero = yOf(0);
-
-  // Shaded regions: Omega (lambda1 > 0) vs outside dOmega (lambda1 < 0)
-  svg.appendChild(svgEl('rect', { x: padL, y: padT, width: plotW, height: yZero - padT, fill: '#04140d' }));
-  svg.appendChild(svgEl('rect', { x: padL, y: yZero, width: plotW, height: H - padB - yZero, fill: '#17050a' }));
-
-  // Zero line (Gribov Horizon dOmega)
-  svg.appendChild(svgEl('line', { x1: padL, y1: yZero, x2: W - padR, y2: yZero, stroke: '#ff5c77', 'stroke-width': 1.2, 'stroke-dasharray': '5,3' }));
-  const hLbl = svgEl('text', { x: W - padR - 4, y: yZero - 4, fill: '#3dd68c', 'font-size': 9.5, 'text-anchor': 'end' });
-  hLbl.textContent = 'INSIDE OMEGA (lambda_1 > 0)';
-  svg.appendChild(hLbl);
-  const oLbl = svgEl('text', { x: W - padR - 4, y: yZero + 11, fill: '#ff7b93', 'font-size': 9.5, 'text-anchor': 'end' });
-  oLbl.textContent = 'OUTSIDE dOMEGA (lambda_1 < 0)';
-  svg.appendChild(oLbl);
-
-  for (const frac of [-1, -0.5, 0, 0.5, 1]) {
-    const yv = frac * yAbs;
-    const py = yOf(yv);
-    svg.appendChild(svgEl('line', { x1: padL, y1: py, x2: W - padR, y2: py, stroke: '#1a2433', 'stroke-width': 0.8 }));
-    const lbl = svgEl('text', { x: padL - 6, y: py + 3.5, fill: '#7f91a8', 'font-size': 9.5, 'text-anchor': 'end' });
-    lbl.textContent = yv.toFixed(1);
-    svg.appendChild(lbl);
+  svg.appendChild(svgEl('rect', { x: pad.l, y: pad.t, width: plotW, height: yOf(0) - pad.t, fill: 'var(--pure)', opacity: 0.07 }));
+  svg.appendChild(svgEl('rect', { x: pad.l, y: yOf(0), width: plotW, height: bottom - yOf(0), fill: 'var(--ax)', opacity: 0.07 }));
+  const step = [0.05, 0.1, 0.2, 0.5, 1, 2, 5].find((s) => (yMax - yMin) / s <= 7) ?? 10;
+  for (let i = Math.ceil(yMin / step); i * step <= yMax; i++) {
+    line(pad.l, yOf(i * step), right, yOf(i * step), i ? {} : { stroke: 'var(--rule-bright)' });
+    text(pad.l - 8, yOf(i * step) + 4, (i * step).toFixed(step < 0.1 ? 2 : 1), { 'text-anchor': 'end' });
   }
-  for (const tv of [0, 0.25, 0.5, 0.75, 1.0]) {
-    const px = xOf(tv);
-    const lbl = svgEl('text', { x: px, y: H - padB + 13, fill: '#7f91a8', 'font-size': 9.5, 'text-anchor': 'middle' });
-    lbl.textContent = tv.toFixed(2);
-    svg.appendChild(lbl);
-  }
-  const xAxisTitle = svgEl('text', { x: padL + plotW / 2, y: H - 5, fill: '#9db0c7', 'font-size': 10, 'text-anchor': 'middle' });
-  xAxisTitle.textContent = 'Geodesic Parameter t along Gauge Orbit g(t)';
-  svg.appendChild(xAxisTitle);
+  for (const t of [0, 0.25, 0.5, 0.75, 1]) text(xOf(t), bottom + 16, t.toFixed(2), { 'text-anchor': 'middle' });
+  text(pad.l + plotW / 2, H - 5, 't along the gauge orbit g(t)', { 'text-anchor': 'middle' });
+  text(14, pad.t + plotH / 2, 'eigenvalue of M_FP · a = 1', { 'text-anchor': 'middle', transform: `rotate(-90 14 ${pad.t + plotH / 2})` });
+  text(right - 4, pad.t + 14, 'Ω: λ₁ > 0', { fill: 'var(--pure)', 'text-anchor': 'end' });
+  text(right - 4, yOf(0) + 16, 'outside Ω: λ₁ < 0', { fill: 'var(--ax)', 'text-anchor': 'end' });
 
-  const pts2 = pts.filter((p) => has(p.lambda2));
-  if (pts2.length >= 2) {
-    const d2 = pts2.map((p, i) => `${i === 0 ? 'M' : 'L'}${xOf(p.t).toFixed(1)},${yOf(p.lambda2).toFixed(1)}`).join(' ');
-    svg.appendChild(svgEl('path', { d: d2, fill: 'none', stroke: '#a78bfa', 'stroke-width': 1.5, 'stroke-dasharray': '4,3' }));
-  }
+  const second = pts.filter((p) => has(p.lambda2));
+  if (second.length >= 2) svg.appendChild(svgEl('path', { d: pathOf(second.map((p) => [xOf(p.t), yOf(p.lambda2)])), fill: 'none', stroke: 'var(--ink-2)', 'stroke-width': 1.5, 'stroke-dasharray': '4,3' }));
+  svg.appendChild(svgEl('path', { d: pathOf(pts.map((p) => [xOf(p.t), yOf(p.lambda1)])), fill: 'none', stroke: MC, 'stroke-width': 2 }));
 
-  const d1 = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${xOf(p.t).toFixed(1)},${yOf(p.lambda1).toFixed(1)}`).join(' ');
-  svg.appendChild(svgEl('path', { d: d1, fill: 'none', stroke: '#53c3ff', 'stroke-width': 2.2 }));
-
-  // Horizon crossing marker t*
   if (has(slice.horizon_crossing_t_star)) {
-    const tx = xOf(Number(slice.horizon_crossing_t_star));
-    svg.appendChild(svgEl('line', { x1: tx, y1: padT, x2: tx, y2: H - padB, stroke: '#f0b429', 'stroke-width': 1.2, 'stroke-dasharray': '3,3' }));
-    svg.appendChild(svgEl('circle', { cx: tx, cy: yZero, r: 4.2, fill: '#f0b429', stroke: '#000000', 'stroke-width': 1 }));
-    const tLbl = svgEl('text', { x: tx + 5, y: padT + 12, fill: '#f0b429', 'font-size': 9.5 });
-    tLbl.textContent = `t* = ${Number(slice.horizon_crossing_t_star).toFixed(4)}`;
-    svg.appendChild(tLbl);
+    const x = xOf(slice.horizon_crossing_t_star);
+    line(x, pad.t, x, bottom, { stroke: 'var(--sorry)', 'stroke-dasharray': '3,3' });
+    svg.appendChild(svgEl('circle', { cx: x, cy: yOf(0), r: 4, fill: 'var(--sorry)' }));
+    text(x, pad.t - 7, `t* = ${slice.horizon_crossing_t_star.toFixed(4)}`, { fill: 'var(--sorry)', 'text-anchor': x > W / 2 ? 'end' : 'start' });
   }
-
-  // Interactive cursor at currentT
   const cur = interpolateHorizonSample(pts, currentT);
   if (cur && has(cur.lambda1)) {
-    const cx = xOf(cur.t);
-    const cy = yOf(cur.lambda1);
-    svg.appendChild(svgEl('line', { x1: cx, y1: padT, x2: cx, y2: H - padB, stroke: '#ffffff', 'stroke-width': 1, opacity: '0.45' }));
-    svg.appendChild(
-      svgEl('circle', {
-        cx,
-        cy,
-        r: 4.8,
-        fill: cur.lambda1 >= 0 ? '#3dd68c' : '#ff5c77',
-        stroke: '#ffffff',
-        'stroke-width': 1.2,
-      })
-    );
+    line(xOf(cur.t), pad.t, xOf(cur.t), bottom, { stroke: 'var(--ink-1)', opacity: 0.6 });
+    svg.appendChild(svgEl('circle', { cx: xOf(cur.t), cy: yOf(cur.lambda1), r: 5, fill: cur.lambda1 >= 0 ? 'var(--pure)' : 'var(--ax)', stroke: 'var(--ink-0)' }));
   }
-
   return svg;
 }
 
@@ -481,37 +380,44 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
   let tamperBdagMode = false;
 
   /* ===== SECTION 1: CREUTZ RATIO & DURHUUS-FROHLICH AREA LAW ===== */
-  const cArea = el('section', 'card ym-card');
+  const cArea = el('section', 'pn ym-card');
   const hArea = el('div', 'ym-head');
   const hwBadge = el('span', 'ym-badge is-info', 'LOADING /lab-ym.json...');
   hArea.append(
-    el('div', 'ym-title', '1. 4D LATTICE YANG-MILLS CREUTZ RATIOS & DURHUUS-FROHLICH AREA LAW (PP-0254 · PP-0007)'),
+    tip(el('h3', 'ym-title', '1 · 4D WILSON LATTICE: CREUTZ RATIOS, DURHUUS-FRÖHLICH AREA LAW · PP-0254 · PP-0007'), 'area'),
     hwBadge
   );
   const areaControls = el('div', 'ym-row');
-  const btnSu2 = el('button', 'btn btn-xs ym-chip active', 'SU(2) 8^4');
-  const btnSu3 = el('button', 'btn btn-xs ym-chip', 'SU(3) 6^4');
-  const btnPair22 = el('button', 'btn btn-xs ym-chip active', 'chi(2,2)');
-  const btnPair33 = el('button', 'btn btn-xs ym-chip', 'chi(3,3)');
+  const btnSu2 = el('button', 'btn btn-xs ym-chip active', 'SU(2) · 8⁴');
+  const btnSu3 = el('button', 'btn btn-xs ym-chip', 'SU(3) · 6⁴');
+  const btnPair22 = el('button', 'btn btn-xs ym-chip active', 'χ(2,2)');
+  const btnPair33 = el('button', 'btn btn-xs ym-chip', 'χ(3,3)');
   const btnMutGi = el('button', 'btn btn-xs ym-chip is-tamper', 'BREAK GAUGE INVARIANCE: OFF');
   const btnMutRp = el('button', 'btn btn-xs ym-chip is-tamper', 'BREAK REFLECTION POSITIVITY: OFF');
   for (const b of [btnSu2, btnSu3, btnPair22, btnPair33, btnMutGi, btnMutRp]) b.type = 'button';
+  tip(btnSu2, 'group');
+  tip(btnSu3, 'group');
+  tip(btnPair22, 'creutz');
+  tip(btnPair33, 'creutz');
+  tip(btnMutGi, 'mut_gi');
+  tip(btnMutRp, 'mut_rp');
   areaControls.append(btnSu2, btnSu3, btnPair22, btnPair33, btnMutGi, btnMutRp);
+  const areaLaw = tip(el('p', 'fx-t ym-note', '|⟨W(R,T)⟩| ≤ exp(−σ(β)·R·T), σ(β) = −log(12(1 − e^(−2β))) > log 2, 0 < β ≤ 1/160 · χ(R,R) = −log[W(R,R)·W(R−1,R−1) / W(R,R−1)²]'), 'law');
 
   const areaStage = el('div', 'ym-stage');
   const areaSvgWrap = el('div', 'ym-svg-wrap');
   const areaSvgHost = el('div', '');
   const areaLegend = el('div', 'ym-legend');
   for (const [cls, txt] of [
-    ['ym-swatch-mc', 'FP64 Monte Carlo chi(R,T)'],
-    ['ym-swatch-sc', 'Strong-coupling -log(beta/4)'],
-    ['ym-swatch-df', 'Durhuus-Frohlich kernel bound (PP-0254)'],
-    ['ym-swatch-mut', 'Mutant falsification control'],
+    ['ym-swatch-mc', 'χ(R,R), FP64 Monte Carlo ± err'],
+    ['ym-swatch-sc', ''],
+    ['ym-swatch-df', 'σ(β), proved bound; hollow: formula beyond 1/160'],
   ]) {
     const it = el('span', 'ym-leg-item');
     it.append(el('span', `ym-swatch ${cls}`), document.createTextNode(txt));
     areaLegend.appendChild(it);
   }
+  const scLegend = areaLegend.children[1].lastChild;
   areaSvgWrap.append(areaSvgHost, areaLegend);
 
   const areaSide = el('div', 'ym-side');
@@ -523,27 +429,26 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
   const areaMutantBanner = el('div', 'ym-mutant-banner');
   areaMutantBanner.hidden = true;
 
-  const areaMetrics = el('div', 'ym-metrics');
-  const mkMetric = (parent, k) => {
-    const box = el('div', 'ym-metric');
-    const vk = el('div', 'ym-metric-k', k);
-    const vv = el('div', 'ym-metric-v', MISSING);
-    box.append(vk, vv);
-    parent.appendChild(box);
+  const areaMetrics = el('div', 'kv-t');
+  const mkMetric = (parent, k, key) => {
+    const vv = el('span', 'ym-metric-v', MISSING);
+    parent.append(tip(el('span', '', k), key), vv);
     return vv;
   };
-  const mAreaLattice = mkMetric(areaMetrics, 'LATTICE / PRECISION');
-  const mAreaCu = mkMetric(areaMetrics, 'EXPEDITION COMPUTE');
-  const mAreaGiCtrl = mkMetric(areaMetrics, 'EXACT GAUGE-INV DELTA');
-  const mAreaDfMargin = mkMetric(areaMetrics, 'STRONG-COUPLING DF BOUND');
-
-  areaSide.append(areaStatus, areaMutantBanner, areaMetrics);
-  areaStage.append(areaSvgWrap, areaSide);
+  const mAreaLattice = mkMetric(areaMetrics, 'lattice · precision', 'lattice');
+  const mAreaCu = mkMetric(areaMetrics, 'compute used / cap', 'cu');
+  const mAreaGiCtrl = mkMetric(areaMetrics, '|ΔW| under a random gauge transform', 'gauge_delta');
+  const mAreaDfMargin = mkMetric(areaMetrics, 'σ at the smallest β', 'law');
 
   const areaTblWrap = el('div', 'ym-tbl-wrap');
-  cArea.append(hArea, areaControls, areaStage, areaTblWrap);
+  areaSide.append(areaStatus, areaMutantBanner, areaMetrics, areaTblWrap);
+  areaStage.append(areaSvgWrap, areaSide);
+
+  cArea.append(hArea, areaLaw, areaControls, areaStage);
 
   function renderAreaSection() {
+    const scDivisor = activeGroup === 'su3' ? 18 : 4;
+    scLegend.data = `−log(β/${scDivisor}), strong coupling`;
     btnSu2.classList.toggle('active', activeGroup === 'su2');
     btnSu3.classList.toggle('active', activeGroup === 'su3');
     btnPair22.classList.toggle('active', activePair === '2x2');
@@ -551,6 +456,7 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
     btnMutGi.classList.toggle('active', mutantMode === 'gi');
     btnMutRp.classList.toggle('active', mutantMode === 'rp');
     btnMutGi.textContent = mutantMode === 'gi' ? 'BREAK GAUGE INVARIANCE: ON' : 'BREAK GAUGE INVARIANCE: OFF';
+    areaStatus.hidden = manifestState.ok && mutantMode === 'none';
     btnMutRp.textContent = mutantMode === 'rp' ? 'BREAK REFLECTION POSITIVITY: ON' : 'BREAK REFLECTION POSITIVITY: OFF';
 
     if (!manifestState.ok) {
@@ -571,16 +477,16 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
 
     const rows = creutzRowsFromManifest(d, activeGroup, activePair);
     const empMut = d.su2_4d?.empirical_mutants || {};
-    areaSvgHost.replaceChildren(buildCreutzSvg(rows, activeGroup, activePair, mutantMode, empMut));
+    areaSvgHost.replaceChildren(buildCreutzSvg(rows, activeGroup, activePair, mutantMode, empMut, widthOf(areaSvgHost)));
 
     const lat = (activeGroup === 'su3' ? d.su3_4d?.lattice : d.su2_4d?.lattice) || [];
-    mAreaLattice.textContent = lat.length ? `${lat.join('x')} · FP64` : MISSING;
+    mAreaLattice.textContent = lat.length ? `${lat.join('×')} · FP64` : MISSING;
     mAreaCu.textContent = has(comp.estimated_cu) ? `${fig(comp.estimated_cu, fixed(3))} / ${fig(comp.budget_cap_cu, fixed(1))} CU` : MISSING;
     const giCtrl = empMut.exact_gauge_invariance_control;
     mAreaGiCtrl.textContent = has(giCtrl?.abs_delta) ? Number(giCtrl.abs_delta).toExponential(2) : MISSING;
     mAreaGiCtrl.className = `ym-metric-v${giCtrl?.passed ? ' is-ok' : ''}`;
     const dfRow = creutzRowsFromManifest(d, 'su2', '2x2').find((r) => has(r.sigmaDf));
-    mAreaDfMargin.textContent = dfRow ? `sigma_DF(${dfRow.beta}) = ${dfRow.sigmaDf.toFixed(3)}` : MISSING;
+    mAreaDfMargin.textContent = dfRow ? `σ(${dfRow.beta}) = ${dfRow.sigmaDf.toFixed(3)}` : MISSING;
     mAreaDfMargin.className = 'ym-metric-v is-ok';
 
     if (mutantMode === 'gi') {
@@ -594,7 +500,7 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
         el(
           'span',
           '',
-          `Plaquette before = ${fig(m.plaquette_before, fixed(5))}, after uncompensated link kick = ${fig(m.plaquette_after_uncompensated_link_perturbation, fixed(5))} (|delta| = ${fig(m.abs_delta, fixed(5))}, detected = ${String(Boolean(m.mutant_detected))}). Pure-CIC_0 kernel rejects perturbed link norms ||q||^2 != D^2.`
+          `Plaquette before = ${fig(m.plaquette_before, fixed(5))}, after uncompensated link kick = ${fig(m.plaquette_after_uncompensated_link_perturbation, fixed(5))} (|Δ| = ${fig(m.abs_delta, fixed(5))}, detected = ${String(Boolean(m.mutant_detected))}). The CIC₀ kernel rejects links with ‖q‖² ≠ D².`
         )
       );
     } else if (mutantMode === 'rp') {
@@ -608,22 +514,19 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
         el(
           'span',
           '',
-          `W(1,1) = ${fig(m.W_1x1?.mean, fixed(5))}, W(1,2) = ${fig(m.W_1x2?.mean, fixed(5))}, W(2,2) = ${fig(m.W_2x2?.mean, fixed(5))} (OS violated = ${String(Boolean(m.os_reflection_positivity_violated))}). Negative odd-area loops falsify positive transfer matrix T = A* A >= 0.`
+          `W(1,1) = ${fig(m.W_1x1?.mean, fixed(5))}, W(1,2) = ${fig(m.W_1x2?.mean, fixed(5))}, W(2,2) = ${fig(m.W_2x2?.mean, fixed(5))} (OS violated = ${String(Boolean(m.os_reflection_positivity_violated))}). W(1,1) < 0 contradicts T = A*A ≥ 0.`
         )
       );
     } else {
       areaMutantBanner.hidden = true;
-      areaStatus.className = 'ym-status';
-      areaStatusH.textContent = `${activeGroup.toUpperCase()} CONFINING AREA-LAW ENVELOPE (CLASS C DIAGNOSTIC + CLASS A BOUND)`;
-      areaStatusP.textContent =
-        'Strong-coupling Durhuus-Frohlich lower bound sigma(beta) = -log(12(1 - exp(-2 beta))) > log 2 is kernel-proved uniformly in box size L (PP-0254). Monte Carlo Creutz ratios track the finite-lattice crossover strictly as Class-C diagnostics.';
     }
 
-    const tbl = el('table', 'ym-tbl');
+    const tbl = el('table', 't-t ym-tbl');
     const thead = document.createElement('thead');
     const htr = document.createElement('tr');
-    for (const h of ['beta', 'W(1,1)', 'W(2,2)', `chi(${activePair})`, 'SC -log(b/4)', 'DF sigma(b)', 'max |1-|U||']) {
-      htr.appendChild(el('th', '', h));
+    const [, R] = activePair.split('x');
+    for (const [h, key] of [['β', 'beta'], ['W(1,1)', 'wilson'], ['W(2,2)', 'wilson'], [`χ(${R},${R})`, 'creutz'], [`−log(β/${scDivisor})`, 'strong'], ['σ(β)', 'law'], ['max |1−‖U‖|', 'unitarity']]) {
+      htr.appendChild(tip(Object.assign(el('th', key === 'beta' ? '' : 'r', h), { scope: 'col' }), key));
     }
     thead.appendChild(htr);
     const tbody = document.createElement('tbody');
@@ -631,12 +534,12 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
       const tr = document.createElement('tr');
       tr.append(
         el('td', '', String(r.beta)),
-        el('td', '', fig(r.w11, fixed(5))),
-        el('td', '', fig(r.w22, fixed(5))),
-        el('td', '', has(r.chi) ? `${r.chi.toFixed(4)} +- ${fig(r.err, fixed(4))}` : MISSING),
-        el('td', '', fig(r.sigmaSc, fixed(4))),
-        el('td', '', fig(r.sigmaDf, fixed(4))),
-        el('td', '', has(r.unitarityErr) ? r.unitarityErr.toExponential(1) : MISSING)
+        el('td', 'r', fig(r.w11, fixed(5))),
+        el('td', 'r', fig(r.w22, fixed(5))),
+        el('td', 'r', has(r.chi) ? `${r.chi.toFixed(4)} ± ${fig(r.err, fixed(4))}` : MISSING),
+        el('td', 'r', fig(r.sigmaSc, fixed(4))),
+        el('td', 'r', fig(r.sigmaDf, fixed(4))),
+        el('td', 'r', has(r.unitarityErr) ? r.unitarityErr.toExponential(1) : MISSING)
       );
       tbody.appendChild(tr);
     }
@@ -670,11 +573,11 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
   });
 
   /* ===== SECTION 2: 3D COULOMB GRIBOV COPIES & FADDEEV-POPOV HORIZON ===== */
-  const cGribov = el('section', 'card ym-card');
+  const cGribov = el('section', 'pn ym-card');
   const hGribov = el('div', 'ym-head');
   const gribBadge = el('span', 'ym-badge is-info', 'LOADING...');
   hGribov.append(
-    el('div', 'ym-title', '2. 3D COULOMB GRIBOV COPIES & FADDEEV-POPOV HORIZON CROSSING (PP-0256)'),
+    tip(el('h3', 'ym-title', '2 · 3D COULOMB GAUGE: GRIBOV COPIES, FADDEEV-POPOV HORIZON · PP-0256'), 'gribov'),
     gribBadge
   );
   const sliceBtnsRow = el('div', 'ym-row');
@@ -684,9 +587,9 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
   const gribSvgHost = el('div', '');
   const gribLegend = el('div', 'ym-legend');
   for (const [cls, txt] of [
-    ['ym-swatch-mc', 'Lowest nontrivial eigenvalue lambda_1(t)'],
-    ['ym-swatch-lam2', 'Second eigenvalue lambda_2(t)'],
-    ['ym-swatch-sc', 'Exact horizon crossing t* (lambda_1 = 0)'],
+    ['ym-swatch-mc', 'λ₁(t), lowest nontrivial'],
+    ['ym-swatch-lam2', 'λ₂(t)'],
+    ['ym-swatch-sc', 't*: λ₁(t*) = 0'],
   ]) {
     const it = el('span', 'ym-leg-item');
     it.append(el('span', `ym-swatch ${cls}`), document.createTextNode(txt));
@@ -702,7 +605,7 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
 
   const slWrap = el('label', 'ym-range');
   const slTop = el('div', 'ym-range-top');
-  const slLbl = el('span', '', 'Geodesic parameter t along gauge orbit g(t)');
+  const slLbl = el('span', '', 't along g(t)');
   const slOut = el('span', '', 't = 0.00');
   slTop.append(slLbl, slOut);
   const slInp = document.createElement('input');
@@ -714,17 +617,19 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
   slInp.value = '0';
   slWrap.append(slTop, slInp);
 
-  const gribMetrics = el('div', 'ym-metrics');
-  const mGribF1 = mkMetric(gribMetrics, 'COPY 1 F[U^(1)] / max |div A|');
-  const mGribF2 = mkMetric(gribMetrics, 'SECOND START F[U^(2)] / |dF|');
-  const mGribLam = mkMetric(gribMetrics, 'lambda_1(t) AT CURSOR');
-  const mGribTstar = mkMetric(gribMetrics, 'HORIZON CROSSING t*');
-  const mGribOrbit = mkMetric(gribMetrics, 'GAUGE ORBIT / HESSIAN FD ERR');
-  const mGribCompact = mkMetric(gribMetrics, '2^3 CIC_0 WITNESS RAYLEIGH (ITS OWN LINKS)');
+  const gribMetrics = el('div', 'kv-t');
+  const mGribF1 = mkMetric(gribMetrics, 'copy 1: F[U] · max‖∂·A‖', 'functional');
+  const mGribF2 = mkMetric(gribMetrics, 'start 2: F[U] · |ΔF|', 'functional');
+  const mGribLam = mkMetric(gribMetrics, 'λ₁(t)', 'lambda');
+  const mGribTstar = mkMetric(gribMetrics, 't* · |λ₁(t*)|', 'tstar');
+  const mGribOrbit = mkMetric(gribMetrics, 'orbit residual · Hessian FD rel. err.', 'residual');
+  const mGribCompact = mkMetric(gribMetrics, 'vᵀMv of the CIC₀ witness, own 2³ links: copy 1 vs 2', 'rayleigh');
 
+  tip(slWrap, 'cursor');
   gribSide.append(gribStatus, slWrap, gribMetrics);
+  const gribLaw = tip(el('p', 'fx-t ym-note', 'M_FP(A) = −∂·D(A), ∂·A = 0 · Ω = {A : M_FP(A) > 0} · ∂Ω: λ₁(M_FP) = 0'), 'horizon');
   gribStage.append(gribSvgWrap, gribSide);
-  cGribov.append(hGribov, sliceBtnsRow, gribStage);
+  cGribov.append(hGribov, gribLaw, sliceBtnsRow, gribStage);
 
   function renderGribovSection() {
     sliceBtnsRow.replaceChildren();
@@ -744,8 +649,8 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
     const slice = slices[activeSliceIdx] || null;
 
     slices.forEach((s, idx) => {
-      const lat = Array.isArray(s.lattice_3d) && has(s.lattice_3d[0]) ? `${s.lattice_3d[0]}^3` : MISSING;
-      const b = el('button', `btn btn-xs ym-chip${idx === activeSliceIdx ? ' active' : ''}`, `${lat} · beta=${plain(s.beta)}`);
+      const lat = Array.isArray(s.lattice_3d) && has(s.lattice_3d[0]) ? `${s.lattice_3d[0]}³` : MISSING;
+      const b = el('button', `btn btn-xs ym-chip${idx === activeSliceIdx ? ' active' : ''}`, `${lat} · β = ${plain(s.beta)}`);
       b.type = 'button';
       b.addEventListener('click', () => {
         activeSliceIdx = idx;
@@ -754,7 +659,7 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
       sliceBtnsRow.appendChild(b);
     });
 
-    gribSvgHost.replaceChildren(buildHorizonSvg(slice, horizonT));
+    gribSvgHost.replaceChildren(buildHorizonSvg(slice, horizonT, widthOf(gribSvgHost)));
     slOut.textContent = `t = ${horizonT.toFixed(2)}`;
 
     if (!slice) {
@@ -765,33 +670,29 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
     }
 
     gribBadge.className = `ym-badge${slice.genuine_distinct_gribov_copies ? ' is-pass' : ' is-warn'}`;
-    gribBadge.textContent = `${plain(slice.n_distinct_copies)} DISTINCT COPIES · ${plain(slice.n_converged_1e12)}/${plain(slice.n_starts)} CONVERGED <1e-12`;
+    gribBadge.textContent = `${plain(slice.n_distinct_copies)} DISTINCT · ${plain(slice.n_converged_1e12)}/${plain(slice.n_starts)} STARTS WITH max‖∂·A‖ < 1e-12`;
 
     const cur = interpolateHorizonSample(slice.horizon_crossing_path, horizonT);
     const inside = cur && has(cur.lambda1) ? cur.lambda1 > 0 : null;
     gribStatus.className = `ym-status${inside === false ? ' is-fail' : ''}`;
     gribStatusH.textContent =
       inside === null
-        ? 'GRIBOV HORIZON PROFILE'
+        ? 'λ₁(t)'
         : inside
-          ? 'INSIDE FIRST GRIBOV REGION OMEGA (M_FP > 0)'
-          : 'OUTSIDE GRIBOV HORIZON dOMEGA (NEGATIVE MODE lambda_1 < 0)';
-    const found = slice.genuine_distinct_gribov_copies
-      ? 'finds distinct gauge-equivalent copies, all with'
-      : 'reached the same gauge copy from every start here, so this slice shows no second copy. That copy has';
-    gribStatusP.textContent =
-      `Multi-start overrelaxed 3D Coulomb gauge fixing ${found} max ||div A|| < 1e-12 inside Omega. Geodesic continuation crosses the Faddeev-Popov horizon dOmega at t* where lambda_1(t*) = 0. The browser proof of two copies uses its own built-in 2^3 links, not these simulated ones.`;
+          ? 'A(t) ∈ Ω · M_FP > 0'
+          : 'A(t) ∉ Ω · λ₁ < 0';
+    gribStatusP.textContent = `multi-start overrelaxation, FP64 · ${slice.genuine_distinct_gribov_copies ? 'distinct gauge-equivalent copies, all in Ω' : 'every start reaches the same copy: no second copy in this slice'}`;
 
     const c1 = slice.copy1 || {};
     const c2 = slice.copy2 || {};
     mGribF1.textContent = has(c1.F) ? `${c1.F.toFixed(5)} · ${has(c1.max_div_A) ? Number(c1.max_div_A).toExponential(1) : MISSING}` : MISSING;
-    mGribF2.textContent = has(c2.F) ? `${c2.F.toFixed(5)} · dF=${fig(slice.delta_F_copy1_copy2, fixed(5))}` : MISSING;
+    mGribF2.textContent = has(c2.F) ? `${c2.F.toFixed(5)} · ${fig(slice.delta_F_copy1_copy2, fixed(5))}` : MISSING;
     mGribLam.textContent = cur && has(cur.lambda1) ? cur.lambda1.toFixed(5) : MISSING;
     mGribLam.className = `ym-metric-v${inside === true ? ' is-ok' : inside === false ? ' is-err' : ''}`;
     mGribTstar.textContent = has(slice.horizon_crossing_t_star)
-      ? `${Number(slice.horizon_crossing_t_star).toFixed(5)} (|lam1|=${has(slice.horizon_crossing_lambda1_at_t_star) ? Math.abs(Number(slice.horizon_crossing_lambda1_at_t_star)).toExponential(1) : MISSING})`
+      ? `${Number(slice.horizon_crossing_t_star).toFixed(5)} · ${has(slice.horizon_crossing_lambda1_at_t_star) ? Math.abs(Number(slice.horizon_crossing_lambda1_at_t_star)).toExponential(1) : MISSING}`
       : MISSING;
-    mGribOrbit.textContent = `${has(slice.gauge_orbit_residual) ? Number(slice.gauge_orbit_residual).toExponential(1) : MISSING} / ${has(slice.fp_hessian_fd_rel_err) ? Number(slice.fp_hessian_fd_rel_err).toExponential(1) : MISSING}`;
+    mGribOrbit.textContent = `${has(slice.gauge_orbit_residual) ? Number(slice.gauge_orbit_residual).toExponential(1) : MISSING} · ${has(slice.fp_hessian_fd_rel_err) ? Number(slice.fp_hessian_fd_rel_err).toExponential(1) : MISSING}`;
 
     const meta = manifestState.data.closures?.ym_gribov_copy_cic0?.witness_meta || {};
     if (has(meta.exact_rayleigh_copy1_scaled) && has(meta.exact_rayleigh_copy2_scaled)) {
@@ -811,18 +712,14 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
   });
 
   /* ===== SECTION 3: LIVE DUAL-KERNEL PURE-CIC_0 WASM VERIFIER ===== */
-  const cVerify = el('section', 'card ym-card');
+  const cVerify = el('section', 'pn ym-card');
   const hVerify = el('div', 'ym-head');
   const authorityBadge = el('span', 'ym-badge', 'LOADING...');
   hVerify.append(
-    el('div', 'ym-title', '3. LIVE PURE-CIC_0 DUAL-WASM KERNEL VERIFIER (nanoda_lib kernel.wasm + noetheron.wasm)'),
+    tip(el('h3', 'ym-title', '3 · CIC₀ CLOSURES: nanoda_lib (kernel.wasm) ∧ noetheron-core-bdag (noetheron.wasm)'), 'dual'),
     authorityBadge
   );
-  const verifyIntro = el(
-    'p',
-    'ym-p',
-    'Select either zero-axiom pure-CIC_0 certificate compiled from the FP64 campaign (stereographic Pythagorean rational SU(2) links, full 4-link plaquette gauge invariance, Creutz positivity, and 2^3 Coulomb 21x21 LDL^T + negative Rayleigh mode) and click VERIFY KERNEL to independently typecheck it inside your browser.'
-  );
+  const verifyIntro = tip(el('p', 'fx-t ym-note', 'PASS ⇔ proves_target ∧ axioms = ∅ ∧ changed_builtins = [] ∧ rc = 0 ∧ flags = 0'), 'pass');
 
   const certGrid = el('div', 'ym-cert-grid');
   const certActions = el('div', 'ym-row');
@@ -835,6 +732,9 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
   btnTamper.type = 'button';
   btnTamper.id = 'lab-ym-tamper-btn';
   const verifyStatusBadge = el('span', 'ym-badge', 'IDLE');
+  tip(btnVerifyKernel, 'verify');
+  tip(btnDrawer, 'drawer');
+  tip(btnTamper, 'tamper');
   certActions.append(btnVerifyKernel, btnDrawer, btnTamper, verifyStatusBadge);
 
   const verifyConsole = el('pre', 'ym-console', 'Loading /lab-ym.json closure metadata...');
@@ -849,6 +749,8 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
     const list = getClosureList();
     return list.find((c) => c.key === selectedClosureKey) || list[0] || null;
   }
+
+  const axiomsOf = (c) => (c.zero_axioms === true ? '0 axioms' : c.zero_axioms === false ? 'uses axioms' : `${MISSING} axioms`);
 
   function renderCertCards() {
     certGrid.replaceChildren();
@@ -867,11 +769,12 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
       const btn = el('button', `ym-cert-card${c.key === selectedClosureKey ? ' active' : ''}`);
       btn.type = 'button';
       btn.dataset.closureKey = c.key;
+      btn.setAttribute('aria-pressed', String(c.key === selectedClosureKey));
       const kbRaw = has(c.raw_bytes) ? `${(c.raw_bytes / 1024).toFixed(1)} KiB raw` : MISSING;
       const kbGz = has(c.gz_bytes) ? `${(c.gz_bytes / 1024).toFixed(1)} KiB gz` : MISSING;
       btn.append(
         el('div', 'ym-cert-card-h', `${c.key} · ${c.decl || MISSING}`),
-        el('div', 'ym-cert-card-m', `${kbRaw} (${kbGz}) · ${plain(c.decls_checked)} decls · 0 axioms`),
+        el('div', 'ym-cert-card-m', `${kbRaw} (${kbGz}) · ${plain(c.decls_checked)} decls · ${axiomsOf(c)}`),
         el('div', 'ym-cert-card-m', `kernel.wasm ${fig(c.kernel_wasm_ms, fixed(1, ' ms'))} · noetheron.wasm ${fig(c.noetheron_wasm_ms, fixed(1, ' ms'))} · .mmb ${plain(c.mmb_bytes)} B`)
       );
       btn.addEventListener('click', () => {
@@ -1023,11 +926,11 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
   });
 
   /* ===== SECTION 4: LEAN v4.37.0 LEDGER & EPISTEMIC HONESTY ===== */
-  const cScope = el('section', 'card ym-card');
+  const cScope = el('section', 'pn ym-card');
   const hScope = el('div', 'ym-head');
   hScope.append(
-    el('div', 'ym-title', '4. KERNEL-VERIFIED LEAN v4.37.0 CLAIMS, 4 RETIRED AXIOMS & SCOPE BOUNDARIES'),
-    el('span', 'ym-sub', 'CC0-1.0 · stock Lean v4.37.0 · zero sorry · zero native_decide · blind 3-mode /lean-audit')
+    tip(el('h3', 'ym-title', '4 · LEAN v4.37.0 THEOREMS, RETIRED AXIOMS'), 'ledger'),
+    el('span', 'ym-sub', 'CC0-1.0 · stock Lean v4.37.0 · sorry = 0 · native_decide = 0')
   );
   const claimsList = el('div', 'ym-claims');
   for (const cl of YM_LEAN_CLAIMS) {
@@ -1035,29 +938,40 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
     const tag = el('span', `ym-badge ${cl.badge === 'AXIOM RETIRED' ? 'is-pass' : 'is-info'}`, `${cl.tag} · ${cl.badge}`);
     const body = el('div', '');
     body.append(
-      el('div', 'ym-claim-code', `${cl.module} · ${cl.decl}`),
-      el('div', 'ym-note', cl.summary)
+      el('div', 'ym-claim-code', cl.decl),
+      el('div', 'ym-sub', cl.module)
     );
+    const statement = el('div', 'ym-note', cl.summary);
     const btnSrc = el('button', 'btn btn-xs', 'LEAN SOURCE');
     btnSrc.type = 'button';
     btnSrc.addEventListener('click', () => onOpenSource?.(cl.module));
-    row.append(tag, body, btnSrc);
+    row.append(tag, body, statement, btnSrc);
     claimsList.appendChild(row);
   }
 
-  const honestyHead = el('div', 'ym-title', 'What this panel does not claim (Class A vs Class C boundary)');
+  const honestyHead = el('div', 'ym-title', 'What this panel does not claim');
   const honestyList = el('ul', 'ym-list');
   for (const item of [
-    'Does NOT claim the continuum a -> 0 4D Clay Millennium Yang-Mills existence or mass gap theorem (YangMillsMassGap.lean remains an explicit frontier axiom).',
-    'Durhuus-Frohlich area law (PP-0254) is proved in the strong-coupling regime 0 < beta <= 1/160 uniformly over finite 4D SU(N) tori, not at weak coupling beta >> 1.',
-    'The 4D SU(2)/SU(3) Creutz ratios and 4^3/6^3 Coulomb Gribov sweeps are Class-C empirical FP64 Monte Carlo diagnostics; formal mathematical authority lives exclusively in the Lean v4.37.0 kernel and the zero-axiom pure-CIC_0 dual-Wasm closures above.',
-    '3D Singer-Gribov (PP-0256) establishes the topological obstruction to continuous global slices on D^3 / dD^3 ~= S^3 via pi_3(SU(2)) ~= Z; 4D S^4 instanton sectors and elliptic PDE existence of Coulomb copies remain outside the Lean theorem.',
+    'Continuum limit a → 0, 4D existence and mass gap (Clay): open. YangMillsMassGap.lean keeps an explicit frontier axiom.',
+    'PP-0254 holds for 0 < β ≤ 1/160, uniformly over finite 4D SU(N) tori; nothing at weak coupling β ≫ 1.',
+    'χ(R,R) and the 4³, 6³ Coulomb sweeps are FP64 Monte Carlo (class C). Proof authority: the Lean v4.37.0 kernel and the two CIC₀ closures (class A).',
+    'PP-0256 obstructs continuous global slices on D³/∂D³ ≅ S³ via π₃(SU(2)) ≅ ℤ. 4D S⁴ instanton sectors and the elliptic existence of Coulomb copies are not in the theorem.',
   ]) {
     honestyList.appendChild(el('li', '', item));
   }
   cScope.append(hScope, claimsList, honestyHead, honestyList);
 
   root.append(cArea, cGribov, cVerify, cScope);
+
+  /** The charts are drawn in CSS pixels, so a new width needs a new drawing. */
+  let drawnWidth = 0;
+  const resized = new ResizeObserver(() => {
+    if (!manifestState.ok || widthOf(areaSvgHost) === drawnWidth) return;
+    drawnWidth = widthOf(areaSvgHost);
+    renderAreaSection();
+    renderGribovSection();
+  });
+  resized.observe(areaSvgHost);
 
   async function loadManifest() {
     if (manifestState.ok || manifestLoading) return;
@@ -1069,8 +983,8 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
     renderCertCards();
     if (manifestState.ok) {
       const s = summarizeYmManifest(manifestState.data);
-      verifyStatusBadge.className = 'ym-badge is-pass';
-      verifyStatusBadge.textContent = '2 CIC_0 CERTS READY';
+      verifyStatusBadge.className = `ym-badge ${s.cic0Ready === 2 ? 'is-pass' : 'is-warn'}`;
+      verifyStatusBadge.textContent = `${plain(s.cic0Ready)} CIC_0 CERT${s.cic0Ready === 1 ? '' : 'S'} READY`;
       verifyConsole.className = 'ym-console';
       verifyConsole.textContent = [
         `MANIFEST LOADED : ${manifestState.url} (schema=${s.schema || MISSING}, pool=${s.pool || MISSING}, accel=${s.accelerator || MISSING})`,
@@ -1095,6 +1009,7 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
     },
     destroy() {
       paused = true;
+      resized.disconnect();
     },
   };
 }

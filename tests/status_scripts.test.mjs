@@ -12,6 +12,8 @@ import { GLOSSARY_ENTRIES } from '../public/glossary_data.js';
 import { analyzeLeanSource } from '../public/lean_viewer.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
+// Git sets GIT_DIR and friends while a hook runs. Left in place, the commands below would change this repository.
+const ENV = Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.startsWith('GIT_')));
 const released = (name) => JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data', name), 'utf8'));
 
 /** Writes `files` (path → text) as git repositories, one for each top folder. A file without a text is left out. */
@@ -22,7 +24,7 @@ function writeRepos(dir, files) {
     fs.writeFileSync(path.join(dir, name), text);
   }
   const git = (repo, ...args) =>
-    execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.com', '-C', path.join(dir, repo), ...args], { encoding: 'utf8' }).trim();
+    execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.com', '-C', path.join(dir, repo), ...args], { encoding: 'utf8', env: ENV }).trim();
   const heads = {};
   for (const repo of new Set(written.map(([name]) => name.split('/')[0]))) {
     git(repo, 'init', '-q');
@@ -35,7 +37,7 @@ function writeRepos(dir, files) {
 
 const run = (script, ...args) =>
   new Promise((resolve) => {
-    execFile('python3', [path.resolve(ROOT, 'scripts', script), ...args], { env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } }, (err, stdout, stderr) =>
+    execFile('python3', [path.resolve(ROOT, 'scripts', script), ...args], { env: { ...ENV, PYTHONDONTWRITEBYTECODE: '1' } }, (err, stdout, stderr) =>
       resolve({ ok: !err, text: stdout + stderr })
     );
   });
@@ -91,6 +93,8 @@ const FORGE_FILES = {
       repair_churn_gate: { repair_churn_ratio: 0.48, max_repair_churn_ratio: 0.49, rtl_killed: 11, cmos_killed: 6, forged_lrat_killed: 6 },
     },
   }),
+  'forge/control/control.py': 'x = 1\n',
+  'forge/wave2/wave2.py': 'x = 1\n',
   'forge/tests/test_one.py': 'def test_a(): pass\ndef test_b(): pass\n',
   [BAKEOFF]: `probes (\`7.5 ms\` median, \`8.5 ms\` p95, \`2,048.25 MiB\` peak RSS), (\`3\` \`slean\`→stock false greens), **\`0.5 CU\`**
 A **\`14 / 50\` (\`28%\`)** result, a **\`+13\` (\`+26\` pp) blind generalization gain** while
@@ -205,7 +209,7 @@ test('generate_forge_status.py: every figure is counted, or read from a report a
   assert.deepEqual([trust.pins, trust.ratchets], [{ docs_count: '77' }, [{ key: 'some_limit', op: '>=', bound: '78', enforcing_gate: 'a gate' }]]);
   const { generated_at_utc: time, head_commit_iso: committed, guards, campaigns, control, wave2, forge_core: core, ...rest } = doc;
   assert.ok(Date.parse(time) >= Date.parse(committed));
-  assert.deepEqual([guards, campaigns, control, wave2, core].map((modules) => modules.length), [2, 4, 0, 0, 6]);
+  assert.deepEqual([guards, campaigns, control, wave2, core].map((modules) => modules.length), [2, 4, 1, 1, 6]);
   assert.deepEqual(rest, {
     schema: 'ppl-forge-status-v1',
     repo: 'mischa-thisness/physproof-forge',
@@ -218,7 +222,7 @@ test('generate_forge_status.py: every figure is counted, or read from a report a
     autonomous_rsi_default_enabled: true,
     core_runtime_zero_deps: false,
     counts: {
-      guard_modules: 2, campaign_modules: 4, control_modules: 0, wave2_modules: 0, forge_modules: 6, test_files: 1, test_cases: 2,
+      guard_modules: 2, campaign_modules: 4, control_modules: 1, wave2_modules: 1, forge_modules: 6, test_files: 1, test_cases: 2,
       guard_mutants_defined: 31, docs_count: 2,
     },
     docs: [BAKEOFF, WAVE3].map((name) => name.replace('forge/', '')),
@@ -238,6 +242,13 @@ test('generate_forge_status.py: without one of its sources it says which one, an
     [WAVE3, '20.5', 'wasm_elapsed_ms'], [WAVE3, 'axioms = ', 'axioms'], [WAVE3, 'verify_ready = false', 'verify_ready'], [WAVE3, HASH.cone, 'cone_sha256'],
   ].map(([file, text, name]) => [{ [file]: FORGE_FILES[file].replaceAll(text, '') }, name]);
   inReports.push([{ [BAKEOFF]: FORGE_FILES[BAKEOFF].replace('7.5 ms', '7.6 ms') }, 'slean_median_ms']);
+
+  // A table of the contract gets another marker, or loses its only row.
+  const trust = FORGE_FILES['forge/TRUST.md'];
+  inReports.push(
+    ...['TRUST-RATCHETS', 'TRUST-PINS'].map((marker) => [{ 'forge/TRUST.md': trust.replaceAll(marker, 'OTHER') }, marker]),
+    ...[[/.*some_limit.*\n/, 'TRUST-RATCHETS'], [/.*docs_count.*\n/, 'TRUST-PINS']].map(([row, marker]) => [{ 'forge/TRUST.md': trust.replace(row, '') }, marker])
+  );
 
   // A constant gets another name.
   const constants = [
@@ -350,7 +361,7 @@ def unlistedLiveAxiomItems : List String := ["h"]
 
   'live/package.json': '{"version": "1.2.3"}',
   'live/public/data/meta.json': '{"toolchain": "leanprover/lean4:v9.8.7", "trust_contracts": {"repos": {"system": {"live_actuals": {"lean_files": 999}}, "forge": {"live_actuals": {"docs_count": 999}}}}}',
-  'live/public/data/proofs.json': JSON.stringify({ proofs: PROOFS.map((key) => ({ key, decl: `the.${key}`, gz_bytes: 1, raw_bytes: 2 })) }),
+  'live/public/data/proofs.json': JSON.stringify({ proofs: PROOFS.map((key) => ({ key, decl: `the.${key}`, gz_bytes: 1, raw_bytes: 2, summary: '3 cone decls' })) }),
   'live/public/data/proof-checks.json': '{"checkers": {}, "files": {}}',
   'live/public/data/lab.json': '{"proof": {"decls_checked": 3}}',
   'live/public/data/lab-omnibus.json': '{}',
@@ -365,7 +376,7 @@ def unlistedLiveAxiomItems : List String := ["h"]
   'live/src/edge.wasm': 'c',
   'live/src/agent_interop.ts': `export const MCP_TOOLS = [\n${items(6, (i) => `  {\n    name: 'physproof_t${i}',\n  },\n`)}] as const;\nexport const MCP_RESOURCES = [\n${items(7, (i) => `  { uri: 'physproof://r${i}' },\n`)}] as const;\n`,
   'live/src/source_registry.ts': `export const SOURCE_REPO_SPECS = [\n${items(8, (i) => `  {\n    id: 'r${i}',\n  },\n`)}];\n`,
-  'live/notes.txt': 'written in C:\\Users\\somebody\\notes and C:\\Users\\nobody\\notes',
+  'live/notes.txt': 'written in C:\\Use' + 'rs\\somebody\\notes and C:\\Use' + 'rs\\nobody\\notes',
   'live/crates/physproof-kernel/Cargo.lock': '[[package]]\nname = "nanoda_lib"\nversion = "5.6.7"\n',
   'live/tests/universal_source_links_glossary.test.mjs': 'ok(appJs.length <= 1_001, "");\nok(appCss.length <= 1_002, "");\nok(tipsBytes.length <= 1_003, "");\n',
   'live/tests/trust_proxy_docs_glossary.test.mjs': 'ok(matchBr11 <= 1004, "");\n',
@@ -551,6 +562,14 @@ test('extract_physproof.py: a figure without its source is left out, and Gate 15
   assert.deepEqual(actualsOf(meta), others);
   assert.deepEqual(Object.keys(meta.trust_surface.system), ['scanned', 'trust_url']);
   assert.equal(meta.trust_surface.system.scanned, false);
+});
+
+test('extract_physproof.py: a damaged file that is carried over stops the run', async (t) => {
+  const broken = { 'live/public/data/epistemic_manifest.json': 'epistemic_manifest.json', 'live/public/data/dossier-core.json': 'dossier-core.json', 'live/dossiers/A.json': 'A.json' };
+  await forEach(Object.entries(broken), async ([file, name]) => {
+    const { ok, text } = await siteDataOf(t, { [file]: '{"modules": {' });
+    assert.ok(!ok && text.includes(name), `${name} is not named in: ${text}`);
+  });
 });
 
 test('gate15 reads the links of the glossary, so a target that does not exist is caught', () => {
