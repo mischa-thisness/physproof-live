@@ -253,6 +253,51 @@ export function theoremScore(theorems) {
   return { sorries, custom, clean: sorries === 0 && custom === 0 };
 }
 
+function make(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+
+function makeTable(cls, label, cols) {
+  const table = make('table', `t-t ${cls}`);
+  table.setAttribute('aria-label', label);
+  const tr = make('tr');
+  for (const [text, tipKey, c] of cols) {
+    const th = make('th', c, text);
+    th.scope = 'col';
+    if (tipKey) th.dataset.tipKey = tipKey;
+    tr.appendChild(th);
+  }
+  const head = make('thead');
+  head.appendChild(tr);
+  const body = make('tbody');
+  table.append(head, body);
+  return { table, body };
+}
+
+const DRAM_BASE = 0x80000000n;
+const DRAM_BYTES = 0x10000n;
+const PAGE_BITS = 12n;
+
+/** Every leaf of the Sv39 table that satp points to. `read64` gives the doubleword at a physical address, or null outside the RAM. */
+export function sv39Leaves(satp, read64) {
+  const leaves = [];
+  const walk = (table, level, va) => {
+    for (let i = 0n; i < 512n; i++) {
+      const pte = read64(table + i * 8n);
+      if (pte === null || (pte & 1n) === 0n) continue;
+      const pa = ((pte >> 10n) & 0xfffffffffffn) << PAGE_BITS;
+      const at = va | (i << (PAGE_BITS + 9n * level));
+      if ((pte & 0xen) !== 0n) leaves.push({ va: at >> 38n ? at | (0x1ffffffn << 39n) : at, pa, size: 1n << (PAGE_BITS + 9n * level), pte });
+      else if (level > 0n) walk(pa, level - 1n, at);
+    }
+  };
+  if (satp >> 60n === 8n) walk((satp & 0xfffffffffffn) << PAGE_BITS, 2n, 0n);
+  return leaves;
+}
+
 const PMP_MODE_NAMES = ['OFF', 'TOR', 'NA4', 'NAPOT'];
 const PMP_U64_MAX = 0xffffffffffffffffn;
 
@@ -382,7 +427,18 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
   const theoremsEl = rootEl.querySelector('#rv-theorems');
   const theoremsScoreEl = rootEl.querySelector('#rv-theorems-score');
   const superoptEl = rootEl.querySelector('#rv-superopt');
+  const nowEl = rootEl.querySelector('#rv-now');
+  const lanesEl = rootEl.querySelector('#rv-lanes');
+  const traceSvg = rootEl.querySelector('#rv-trace-svg');
+  const seekEl = rootEl.querySelector('#rv-seek');
+  const trapsEl = rootEl.querySelector('#rv-traps');
+  const ptEl = rootEl.querySelector('#rv-pt');
   let regsNonZeroOnly = false;
+  let trace = []; // state after each instruction of the loaded program, recorded once per load
+  let traps = [];
+  let pos = 0;
+  let trapRows = [];
+  let traceHead = null;
 
   function defaultRomKey() {
     for (const k of [
@@ -544,6 +600,22 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       : 0;
     activeMaxSteps = Math.max(256, (spec.cycles_to_wfi || 64) * 4);
 
+    bootImage();
+    recordTrace();
+    bootImage();
+
+    romSelectEl.value = activeRomKey;
+    if (disasmSub) {
+      // An attack replaces the U-mode program of the ROM, and neither Lean nor QEMU has seen that one.
+      disasmSub.textContent = overrideOpts?.umodeWords
+        ? 'M-mode = ROM of QEMU virt & Lean 4 · U-mode = injected'
+        : 'byte-identical to QEMU virt & Lean 4';
+    }
+    rebuildDisasmDom();
+    render(false);
+  }
+
+  function bootImage() {
     const bytes = hexWordsToBytes(activeWords);
     e.reset();
     if (typeof e.clear_dram === 'function') e.clear_dram();
@@ -557,25 +629,180 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       const bBytes = hexWordsToBytes(activeDomainBWords);
       new Uint8Array(e.memory.buffer, e.dram_ptr() + activeDomainBOffset, bBytes.length).set(bBytes);
     }
+    pos = 0;
+  }
 
-    romSelectEl.value = activeRomKey;
-    if (disasmSub) {
-      // An attack replaces the U-mode program of the ROM, and neither Lean nor QEMU has seen that one.
-      const same = overrideOpts?.umodeWords
-        ? 'the kernel is the ROM of QEMU virt & Lean 4, the U-mode program is the injected attack'
-        : 'byte-identical to QEMU virt & Lean 4';
-      if (activeDomainBWords.length) {
-        disasmSub.textContent =
-          `M-mode 0x80000000 + Dom-A 0x${(0x80000000 + activeUmodeOffset).toString(16)} + Dom-B 0x${(0x80000000 + activeDomainBOffset).toString(16)} · ${same}`;
-      } else if (activeUmodeWords.length) {
-        disasmSub.textContent =
-          `M-mode 0x80000000 + U-mode 0x${(0x80000000 + activeUmodeOffset).toString(16)} · ${same}`;
-      } else {
-        disasmSub.textContent = `0x80000000 · ${same}`;
-      }
+  function advance(steps) {
+    const ran = e.step(steps);
+    pos += ran;
+    return ran;
+  }
+
+  /** The machine is deterministic, so any step is reached again from reset. The last one runs alone, for its register delta. */
+  function seek(n) {
+    stopAuto();
+    bootImage();
+    if (n > 1) advance(n - 1);
+    if (n > 0) advance(1);
+    render(n > 0);
+  }
+
+  function read64(pa) {
+    if (pa < DRAM_BASE || pa > DRAM_BASE + DRAM_BYTES - 8n) return null;
+    return new DataView(e.memory.buffer).getBigUint64(e.dram_ptr() + Number(pa - DRAM_BASE), true);
+  }
+
+  /** Physical address of a U-mode address under the current satp. */
+  function toPhysical(s, va) {
+    if (s.satp >> 60n !== 8n || va >= DRAM_BASE) return va;
+    const leaf = sv39Leaves(s.satp, read64).find((l) => va >= l.va && va < l.va + l.size);
+    return leaf ? leaf.pa + (va - leaf.va) : null;
+  }
+
+  /** Lane of the trace: M-mode, U-mode of the first program, U-mode of domain B. */
+  function laneOf(s) {
+    if (s.privMode !== 0) return 0;
+    const pa = activeDomainBWords.length ? toPhysical(s, s.pc) : null;
+    const b = DRAM_BASE + BigInt(activeDomainBOffset);
+    return pa !== null && pa >= b && pa < b + BigInt(activeDomainBWords.length * 4) ? 2 : 1;
+  }
+
+  function recordTrace() {
+    trace = [];
+    traps = [];
+    let prev = readSnap();
+    let lane = laneOf(prev);
+    while (trace.length < activeMaxSteps) {
+      if (e.step(1) === 0) break;
+      const s = readSnap();
+      const step = trace.length + 1;
+      const latched = s.mcause !== prev.mcause || s.mepc !== prev.mepc || s.mtval !== prev.mtval;
+      const trapped = s.trapped || (s.privMode === 3 && (prev.privMode !== 3 || (latched && s.pc === (s.mtvec & ~3n))));
+      if (trapped && !prev.trapped) traps.push({ step, from: lane, mcause: s.mcause, mepc: s.mepc, mtval: s.mtval });
+      trace.push({ lane, tx: s.uartBytes.length > prev.uartBytes.length });
+      if (s.halted || s.trapped || (s.pc === prev.pc && !trapped)) break;
+      if (s.privMode !== prev.privMode || s.satp !== prev.satp) lane = laneOf(s);
+      prev = s;
     }
-    rebuildDisasmDom();
-    render(false);
+    renderTrace();
+  }
+
+  function laneNames() {
+    const names = ['M'];
+    if (activeUmodeWords.length) names.push(activeDomainBWords.length ? 'U·A' : 'U');
+    if (activeDomainBWords.length) names.push('U·B');
+    return names;
+  }
+
+  function renderTrace() {
+    if (!traceSvg || !seekEl) return;
+    const NS = 'http://www.w3.org/2000/svg';
+    const names = laneNames();
+    const rows = names.length + 1;
+    const n = Math.max(1, trace.length);
+    const shape = (tag, cls, attrs) => {
+      const el = document.createElementNS(NS, tag);
+      el.setAttribute('class', cls);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      return el;
+    };
+    const parts = [];
+    for (let i = 0; i < trace.length;) {
+      let j = i + 1;
+      while (j < trace.length && trace[j].lane === trace[i].lane) j++;
+      parts.push(shape('rect', `rv-run is-l${trace[i].lane}`, { x: i, y: trace[i].lane + 0.25, width: j - i, height: 0.5 }));
+      i = j;
+    }
+    trace.forEach((t, i) => {
+      if (t.tx) parts.push(shape('line', 'rv-tx', { x1: i + 0.5, x2: i + 0.5, y1: rows - 0.8, y2: rows - 0.2 }));
+    });
+    for (const t of traps) {
+      parts.push(shape('line', t.mcause === 8n ? 'rv-trap is-call' : 'rv-trap', { x1: t.step, x2: t.step, y1: 0, y2: t.from + 0.75 }));
+    }
+    traceHead = shape('line', 'rv-head', { x1: 0, x2: 0, y1: 0, y2: rows });
+    parts.push(traceHead);
+    traceSvg.setAttribute('viewBox', `0 0 ${n} ${rows}`);
+    traceSvg.replaceChildren(...parts);
+    lanesEl?.replaceChildren(...[...names, 'TX'].map((t) => make('span', '', t)));
+    seekEl.max = String(trace.length);
+
+    if (!trapsEl) return;
+    const { table, body } = makeTable('rv-trap-t', 'Traps of the loaded program', [
+      ['STEP', 'rv.trap.step'], ['FROM', 'rv.trap.from'], ['MCAUSE', 'rv.trap.cause'], ['MEPC', 'rv.trap.mepc'], ['MTVAL', 'rv.trap.mtval'],
+    ]);
+    trapRows = traps.map((t) => {
+      const tr = make('tr');
+      const at = make('td');
+      const go = make('button', 'rv-go rv-own', String(t.step));
+      go.type = 'button';
+      go.setAttribute('aria-label', `Run to step ${t.step}`);
+      go.addEventListener('click', () => seek(t.step));
+      at.appendChild(go);
+      tr.append(
+        at,
+        make('td', '', `${names[t.from]} → M`),
+        make('td', t.mcause === 8n ? 'rv-own' : 'rv-own c-ax', formatMcause(t.mcause, t.mepc)),
+        make('td', 'rv-own', `0x${t.mepc.toString(16)}`),
+        make('td', 'rv-own', `0x${t.mtval.toString(16)}`)
+      );
+      body.appendChild(tr);
+      return { tr, step: t.step };
+    });
+    if (!traps.length) {
+      const td = make('td', 'rv-none', 'no trap');
+      td.colSpan = 5;
+      const tr = make('tr');
+      tr.appendChild(td);
+      body.appendChild(tr);
+    }
+    trapsEl.replaceChildren(table);
+  }
+
+  // One cell for each quantity of the running machine, made once and updated in place.
+  const nowCells = new Map();
+  const MODES = [['M', 3], ['S', 1], ['U', 0]];
+  if (nowEl) {
+    for (const [key, label] of [
+      ['mode', 'MODE'], ['pc', 'PC'], ['insn', 'INSN'], ['step', 'STEP'], ['trap', 'LAST TRAP'],
+      ['traps', 'TRAPS'], ['pmp', 'PMP CHECKS'], ['walks', 'SV39 WALKS'], ['asid', 'ASID'],
+    ]) {
+      const cell = make('div', 'rv-now-c');
+      cell.dataset.tipKey = `rv.now.${key}`;
+      const dd = make('dd', 'rv-own');
+      if (key === 'mode') dd.append(...MODES.map(([m]) => make('span', 'rv-mode', m)));
+      cell.append(make('dt', 'lab-t', label), dd);
+      nowEl.appendChild(cell);
+      nowCells.set(key, dd);
+    }
+  }
+
+  function renderNow(s, pcPa) {
+    if (!nowEl) return;
+    const set = (key, text, cls = '') => {
+      const dd = nowCells.get(key);
+      dd.textContent = text;
+      dd.className = cls ? `rv-own ${cls}` : 'rv-own';
+    };
+    [...nowCells.get('mode').children].forEach((n, i) => n.classList.toggle('is-on', MODES[i][1] === s.privMode));
+    const off = pcPa === null ? -1n : pcPa - DRAM_BASE;
+    const word = off >= 0n && off < DRAM_BYTES ? new DataView(e.memory.buffer).getUint32(e.dram_ptr() + Number(off), true) : null;
+    const done = traps.filter((t) => t.step <= pos);
+    const last = done.at(-1);
+    set('pc', `0x${s.pc.toString(16)}`, 'c-live');
+    set('insn', word === null ? MISSING : disassembleWord(word));
+    set('step', `${pos}/${Math.max(pos, trace.length)}`);
+    set('trap', last ? `${formatMcause(last.mcause, last.mepc)} @ 0x${last.mepc.toString(16)}` : 'none', last && last.mcause !== 8n ? 'c-ax' : '');
+    set('traps', `${done.length}/${traps.length}`);
+    set('pmp', String(s.pmpChecks));
+    set('walks', String(s.mmuWalks));
+    set('asid', s.satp >> 60n === 8n ? String((s.satp >> 44n) & 0xffffn) : 'bare');
+    traceHead?.setAttribute('x1', String(pos));
+    traceHead?.setAttribute('x2', String(pos));
+    if (seekEl) {
+      seekEl.value = String(pos);
+      seekEl.setAttribute('aria-valuetext', `step ${pos} of ${trace.length}, PC 0x${s.pc.toString(16)}`);
+    }
+    for (const r of trapRows) r.tr.classList.toggle('is-later', r.step > pos);
   }
 
   const disasmDec = new TextDecoder('ascii');
@@ -624,7 +851,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
                   : roleId === 7 ? 'DOM-B DATA'
                     : roleId === 8 ? 'SV39 PT-RO'
                       : '';
-    return { idx, cfg, mode, perms, a, locked, wxSafe, mOnly, range, role, pmp: pmpRaw };
+    return { idx, base, size, cfg, mode, perms, a, locked, wxSafe, mOnly, range, role, pmp: pmpRaw };
   }
 
   // Persistent DOM refs: build disassembly once per ROM load & 32 GPR cells once per mount (zero rebuild on STEP/RUN)
@@ -717,11 +944,26 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     disasmEl.replaceChildren(dFrag);
   }
 
+  function followPc() {
+    if (!activePcRowEl) return;
+    const top = activePcRowEl.offsetTop;
+    const row = activePcRowEl.offsetHeight;
+    // The heading of each program stays on top and covers about two rows.
+    if (top - 2 * row < disasmEl.scrollTop || top + row > disasmEl.scrollTop + disasmEl.clientHeight) {
+      disasmEl.scrollTop = Math.max(0, top - Math.floor(disasmEl.clientHeight / 3));
+    }
+  }
+  // The style sheet arrives after the first render, and frames.js moves the panels, which resets their scroll position.
+  new ResizeObserver(followPc).observe(disasmEl);
+  for (const col of rootEl.querySelectorAll('.rv-col')) new MutationObserver(followPc).observe(col, { childList: true });
+
   function render(highlightDelta = true) {
     const s = readSnap();
     const privStr = s.privMode === 3 ? 'M-MODE' : s.privMode === 1 ? 'S-MODE' : 'U-MODE';
     const stateStr = s.trapped ? 'TRAPPED' : s.halted ? 'WFI HALTED' : 'READY';
-    statusPill.textContent = `${stateStr} · ${privStr} · PC ${hex64(s.pc).slice(0, 12)}… · ${s.mcycle} cyc · riscv.wasm ${(wasmBytes.byteLength / 1024).toFixed(1)} KB`;
+    const pcPa = s.privMode === 3 ? s.pc : toPhysical(s, s.pc);
+    renderNow(s, pcPa);
+    statusPill.textContent = `${stateStr} · ${s.mcycle} cyc · riscv.wasm ${(wasmBytes.byteLength / 1024).toFixed(1)} KB`;
     if (privBadge) {
       privBadge.textContent = `RV64GC ${privStr}`;
       privBadge.className = s.privMode === 0 ? 'pill c-sorry' : 'pill c-pure';
@@ -735,7 +977,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       : '0 bytes emitted';
 
     // O(1) in-place PC & fault marker update (zero DOM node recreation per step!)
-    const nextPcEntry = disasmRowByAddr.get(s.pc) || null;
+    const nextPcEntry = disasmRowByAddr.get(pcPa) || null;
     const nextPcRow = nextPcEntry ? nextPcEntry.row : null;
     if (activePcRowEl && activePcRowEl !== nextPcRow) {
       activePcRowEl.classList.remove('is-pc');
@@ -745,7 +987,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     }
     activePcRowEl = nextPcRow;
 
-    const nextFaultEntry = s.mcause !== 0n ? disasmRowByAddr.get(s.mepc) || null : null;
+    const nextFaultEntry = s.mcause !== 0n ? disasmRowByAddr.get(toPhysical(s, s.mepc)) || null : null;
     if (activeFaultEntry && activeFaultEntry !== nextFaultEntry) {
       activeFaultEntry.row.classList.remove('is-fault');
       if (activeFaultEntry.faultTag) {
@@ -769,13 +1011,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     }
     activeFaultEntry = nextFaultEntry;
 
-    if (activePcRowEl) {
-      const top = activePcRowEl.offsetTop;
-      const bottom = top + activePcRowEl.offsetHeight;
-      if (top < disasmEl.scrollTop || bottom > disasmEl.scrollTop + disasmEl.clientHeight) {
-        disasmEl.scrollTop = Math.max(0, top - Math.floor(disasmEl.clientHeight / 3));
-      }
-    }
+    followPc();
 
     // 32x 64-bit GPR bank updated in-place via Wasm bitmasks (zero JS prevRegs diffing)
     initGprCells();
@@ -851,65 +1087,27 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       }
     }
     const pmpCount = hasUpperPmp ? 8 : 4;
-    const pmpList = document.createElement('div');
-    pmpList.className = 'rv-pmp-list';
-    for (let i = 0; i < pmpCount; i++) {
-      const p = decodePmpFromWasm(i, s.pmpaddrs[i], hasUpperPmp);
-      const cfg = p.cfg;
-      const row = document.createElement('div');
-      row.className = 'rv-pmp-row'
+    const regions = Array.from({ length: pmpCount }, (_, i) => decodePmpFromWasm(i, s.pmpaddrs[i], hasUpperPmp));
+    const { table: pmpTable, body: pmpBody } = makeTable('rv-pmp-t', 'Physical memory protection entries', [
+      ['PMP', 'rv.pmp.id'], ['ROLE', 'rv.pmp.role'], ['PHYSICAL RANGE', 'rv.pmp.range'], ['RWX', 'rv.pmp.perms'], ['A · L', 'rv.pmp.flags'],
+    ]);
+    for (const p of regions) {
+      const row = make('tr', 'rv-pmp-row'
         + (p.a === 0 ? ' is-off' : '')
         + (p.locked ? ' is-locked' : '')
-        + (p.mOnly ? ' is-monly' : '');
-
-      const idEl = document.createElement('span');
-      idEl.className = 'rv-pmp-id';
-      idEl.textContent = `pmp${i}`;
-      idEl.title = `pmpaddr${i} = ${hex64(p.pmp)} | cfg${i} = 0x${cfg.toString(16).padStart(2, '0')}`;
-
-      const roleEl = document.createElement('span');
-      roleEl.className = 'rv-pmp-role';
-      roleEl.textContent = p.role || '—';
-
-      const rngEl = document.createElement('span');
-      rngEl.className = 'rv-pmp-range';
-      rngEl.textContent = p.range;
-      rngEl.title = `${p.range} · pmpaddr${i}=${hex64(p.pmp)}`;
-
-      const permEl = document.createElement('span');
-      permEl.className = 'rv-pmp-perms';
-      permEl.textContent = p.perms;
-
-      const badgesEl = document.createElement('span');
-      badgesEl.className = 'rv-pmp-badges';
-      const modeB = document.createElement('span');
-      modeB.className = 'badge';
-      modeB.textContent = p.mode;
-      badgesEl.appendChild(modeB);
-
-      if (p.mOnly) {
-        const moB = document.createElement('span');
-        moB.className = 'badge badge-monly';
-        moB.textContent = 'M-ONLY';
-        badgesEl.appendChild(moB);
+        + (p.mOnly ? ' is-monly' : ''));
+      const idEl = make('td', 'rv-pmp-id', `pmp${p.idx}`);
+      idEl.title = `pmpaddr${p.idx} = ${hex64(p.pmp)} | cfg${p.idx} = 0x${p.cfg.toString(16).padStart(2, '0')}`;
+      const rngEl = make('td', 'rv-pmp-range', p.range);
+      rngEl.title = `${p.range} · pmpaddr${p.idx}=${hex64(p.pmp)}`;
+      const flags = make('td', 'rv-pmp-flags');
+      for (const [on, text] of [[true, p.mode], [p.mOnly, 'M-ONLY'], [p.locked, 'LOCK'], [p.wxSafe, 'W^X']]) {
+        if (on) flags.appendChild(make('span', 'badge rv-flag', text));
       }
-      if (p.locked) {
-        const lockB = document.createElement('span');
-        lockB.className = 'badge badge-lock';
-        lockB.textContent = 'LOCK';
-        badgesEl.appendChild(lockB);
-      }
-      if (p.wxSafe) {
-        const wxB = document.createElement('span');
-        wxB.className = 'badge badge-wx';
-        wxB.textContent = 'W^X';
-        badgesEl.appendChild(wxB);
-      }
-
-      row.append(idEl, roleEl, rngEl, permEl, badgesEl);
-      pmpList.appendChild(row);
+      row.append(idEl, make('td', 'rv-pmp-role', p.role || MISSING), rngEl, make('td', 'rv-pmp-perms', p.perms.replace(/\s+/g, '')), flags);
+      pmpBody.appendChild(row);
     }
-    cFrag.appendChild(pmpList);
+    cFrag.appendChild(pmpTable);
 
     const botCsrs = [
       ['satp (MMU)', `${hex64(s.satp)} · ${satpStr} (walks: ${s.mmuWalks})`],
@@ -918,67 +1116,64 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     ];
     appendCsrRows(cFrag, botCsrs);
     csrsEl.replaceChildren(cFrag);
-    renderMemmapPanel(s, pmpCount, hasUpperPmp);
+    renderPageTable(s, regions);
+    renderMemmapPanel(s, regions, pcPa);
   }
 
-  function renderMemmapPanel(s, pmpCount, hasUpperPmp) {
+  /** The entry that decides on a physical address: the lowest matching one. */
+  function regionAt(regions, pa) {
+    return regions.find((p) => p.a !== 0 && (p.size === PMP_U64_MAX || (pa >= p.base && pa < p.base + p.size))) ?? null;
+  }
+
+  function renderPageTable(s, regions) {
+    if (!ptEl) return;
+    const leaves = sv39Leaves(s.satp, read64);
+    const { table, body } = makeTable('rv-pt-t', 'Leaf entries of the active Sv39 page table', [
+      ['SV39 VA', 'rv.pt.va'], ['PA', 'rv.pt.pa'], ['PTE RWXU', 'rv.pt.pte'], ['PMP', 'rv.pt.pmp'],
+    ]);
+    for (const l of leaves) {
+      const p = regionAt(regions, l.pa);
+      const tr = make('tr');
+      const bits = ['R', 'W', 'X', 'U'].map((c, i) => ((l.pte >> BigInt(i + 1)) & 1n ? c : '-')).join('');
+      tr.append(
+        make('td', 'rv-own', `0x${l.va.toString(16)} +${formatSize(l.size)}`),
+        make('td', 'rv-own', `0x${l.pa.toString(16)}`),
+        make('td', 'rv-own', bits),
+        make('td', p?.mOnly ? 'rv-own c-sorry' : 'rv-own', p ? `pmp${p.idx} ${p.role} ${p.perms.replace(/\s+/g, '')}` : MISSING)
+      );
+      body.appendChild(tr);
+    }
+    if (!leaves.length) {
+      const td = make('td', 'rv-none', s.satp >> 60n === 8n ? 'no valid leaf PTE' : 'satp.MODE = Bare · VA = PA');
+      td.colSpan = 4;
+      const tr = make('tr');
+      tr.appendChild(td);
+      body.appendChild(tr);
+    }
+    ptEl.replaceChildren(table);
+  }
+
+  function renderMemmapPanel(s, regions, pcPa) {
     if (!memmapEl) return;
     const frag = document.createDocumentFragment();
-    const mapGrid = document.createElement('div');
-    mapGrid.className = 'rv-mm-regions';
-    let activeRegions = 0;
-    for (let i = 0; i < pmpCount; i++) {
-      const p = decodePmpFromWasm(i, s.pmpaddrs[i], hasUpperPmp);
-      if (p.a === 0) continue;
-      activeRegions++;
-      const card = document.createElement('div');
-      card.className = 'rv-mm-card' + (p.mOnly ? ' is-monly' : p.locked ? ' is-locked' : '');
-      card.dataset.tipKey = 'rv.mm.card';
-      const top = document.createElement('div');
-      top.className = 'rv-mm-top';
-      const rRole = document.createElement('span');
-      rRole.className = 'rv-mm-role';
-      rRole.textContent = `PMP${i} · ${p.role || 'REGION'}`;
-      const rPerm = document.createElement('span');
-      rPerm.className = p.mOnly ? 'c-ax' : p.wxSafe ? 'c-pure' : 'c-live';
-      rPerm.textContent = `${p.perms.replace(/\s+/g, '')}${p.locked ? ' · L=1' : ''}`;
-      top.append(rRole, rPerm);
-      const rng = document.createElement('div');
-      rng.className = 'rv-mm-rng';
-      rng.textContent = p.range;
-      card.append(top, rng);
-      mapGrid.appendChild(card);
-    }
-    if (!activeRegions) {
-      const empty = document.createElement('div');
-      empty.className = 'rv-mm-empty';
-      empty.textContent = 'PMP bare M-mode ROM (0x80000000) · Step or run ROM to inspect locked regions.';
-      mapGrid.appendChild(empty);
-    }
-    if (vizKit) {
-      const pmpTiles = [];
-      for (let i = 0; i < pmpCount; i++) {
-        const p = decodePmpFromWasm(i, s.pmpaddrs[i], hasUpperPmp);
-        const on = p.a !== 0;
-        pmpTiles.push({
-          code: `PMP${i}`,
-          icon: on ? 'lab-crypto' : 'wire',
-          label: on ? `${p.perms.replace(/\s+/g, '')}${p.locked ? ' · L' : ''}` : 'OFF',
-          tone: !on ? 'muted' : p.mOnly ? 'ax' : p.wxSafe ? 'pure' : 'live',
-          title: on ? `PMP${i} (${p.role || 'REGION'}): ${p.range}` : `PMP${i}: OFF`,
-        });
-      }
-      frag.appendChild(
-        vizKit.buildMatrixTiles({
-          title: 'LIVE 8-REGION PMP PRIVILEGE & LOCK RIBBON',
-          icon: 'lab-crypto',
-          badge: `${activeRegions}/${pmpCount} ARMED`,
-          badgeCls: activeRegions > 0 ? 'c-pure' : 'pill-muted',
-          tiles: pmpTiles,
-        })
+    const activeRegions = regions.filter((p) => p.a !== 0).length;
+    // The whole RAM, one cell for each 4 KB page.
+    const faultPa = s.mcause !== 0n && s.mcause !== 8n ? toPhysical(s, s.mtval) : null;
+    const pages = make('div', 'rv-pages');
+    pages.dataset.tipKey = 'rv.mm.card';
+    for (let pa = DRAM_BASE; pa < DRAM_BASE + DRAM_BYTES; pa += 1n << PAGE_BITS) {
+      const holds = (x) => x !== null && x >> PAGE_BITS === pa >> PAGE_BITS;
+      const p = regionAt(regions, pa);
+      const cell = make('div', `rv-page${p ? '' : ' is-none'}${p?.mOnly ? ' is-monly' : ''}${holds(pcPa) ? ' is-pc' : ''}${holds(faultPa) ? ' is-fault' : ''}`);
+      cell.append(
+        make('span', 'rv-page-a rv-own', `0x${pa.toString(16)}`),
+        make('span', 'rv-page-r', p?.role || MISSING),
+        make('span', 'rv-page-p', p ? p.perms.replace(/\s+/g, '') : ''),
+        make('span', 'rv-page-m', [holds(pcPa) && 'PC', holds(faultPa) && 'FAULT'].filter(Boolean).join(' '))
       );
+      pages.appendChild(cell);
     }
-    frag.appendChild(mapGrid);
+    frag.appendChild(pages);
 
     // Opcode category histogram across loaded ROM words
     const allWords = [...activeWords, ...activeUmodeWords, ...activeDomainBWords];
@@ -990,14 +1185,11 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       else if (op === 0x73 || op === 0x0f) counts.sys++;
       else counts.alu++;
     }
-    const tot = Math.max(1, allWords.length);
     if (vizKit && allWords.length > 0) {
       frag.appendChild(
         vizKit.buildStackedBar({
           title: 'ACTIVE ROM INSTRUCTION MIX (RV64GC OPCODES)',
           icon: 'os',
-          rightBadge: `${allWords.length} INSNS · ${allWords.length * 4} B`,
-          rightTone: 'live',
           compact: true,
           segments: [
             { label: 'ALU/IMM', value: counts.alu, tone: 'live' },
@@ -1008,27 +1200,6 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
         })
       );
     }
-    const prof = document.createElement('div');
-    prof.className = 'rv-mm-prof';
-    for (const [lbl, cnt, cls, tipK] of [
-      ['ALU/IMM', counts.alu, 'c-live', 'rv.mm.alu'],
-      ['MEM LD/ST', counts.mem, 'c-sorry', 'rv.mm.mem'],
-      ['BRANCH/JMP', counts.ctrl, 'c-pillar', 'rv.mm.ctrl'],
-      ['CSR/SYS', counts.sys, 'c-pure', 'rv.mm.sys'],
-    ]) {
-      const item = document.createElement('span');
-      item.className = 'rv-mm-stat';
-      item.dataset.tipKey = tipK;
-      const k = document.createElement('span');
-      k.className = 'k';
-      k.textContent = lbl;
-      const v = document.createElement('span');
-      v.className = `v ${cls}`;
-      v.textContent = `${cnt} (${Math.round((100 * cnt) / tot)}%)`;
-      item.append(k, v);
-      prof.appendChild(item);
-    }
-    frag.appendChild(prof);
     if (memmapBadgeEl) {
       memmapBadgeEl.textContent = `${activeRegions} PMP active · ${allWords.length} insns (${allWords.length * 4} B)`;
     }
@@ -1046,7 +1217,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     if (theoremsScoreEl) {
       const { sorries, custom, clean } = theoremScore(list);
       theoremsScoreEl.className = `pill ${clean ? 'c-pure' : 'c-sorry'}`;
-      theoremsScoreEl.textContent = `LEAN 4 KERNEL · ${fig(sorries)} SORRY · ${fig(custom)} CUSTOM AXIOMS`;
+      theoremsScoreEl.textContent = `${fig(sorries)} SORRY · ${fig(custom)} CUSTOM AXIOMS`;
     }
 
     const tFrag = document.createDocumentFragment();
@@ -1059,17 +1230,11 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
 
       const nameEl = document.createElement('span');
       nameEl.className = 'rv-thm-name';
-      nameEl.textContent = th.module ? `${th.module}.${th.name}` : String(th.name || '');
+      for (const part of (th.module ? `${th.module}.${th.name}` : String(th.name || '')).split(/(?<=[._])/)) nameEl.append(part, make('wbr'));
 
       const badges = document.createElement('span');
       badges.className = 'rv-pmp-badges';
-      const pnpB = document.createElement('span');
-      pnpB.className = 'badge badge-lock';
-      pnpB.textContent = 'P=NP INVARIANT';
-      const sorryB = document.createElement('span');
-      sorryB.className = 'badge badge-wx';
-      sorryB.textContent = `${fig(th.sorrys)} sorry · ${axiomText(th.axioms)}`;
-      badges.append(pnpB, sorryB);
+      badges.appendChild(make('span', `rv-thm-ax${theoremScore([th]).clean ? ' c-pure' : ' c-sorry'}`, `${fig(th.sorrys)} sorry · ${axiomText(th.axioms)}`));
 
       if (th.module) {
         const modPath = th.module.replace(/\./g, '/');
@@ -1084,7 +1249,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
                 : 'os';
         const srcBtn = document.createElement('button');
         srcBtn.type = 'button';
-        srcBtn.className = 'rv-thm-link';
+        srcBtn.className = 'btn rv-thm-link';
         srcBtn.textContent = 'LEAN';
         srcBtn.dataset.leanMod = th.module;
         srcBtn.addEventListener('click', () => {
@@ -1152,7 +1317,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     if (onOpenSource) {
       const lratBtn = document.createElement('button');
       lratBtn.type = 'button';
-      lratBtn.className = 'rv-thm-link';
+      lratBtn.className = 'btn rv-thm-link';
       lratBtn.textContent = 'LEAN (Lrat0)';
       lratBtn.dataset.leanMod = 'PhysProofSoC.Lrat0';
       lratBtn.addEventListener('click', () =>
@@ -1160,7 +1325,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       );
       const planBtn = document.createElement('button');
       planBtn.type = 'button';
-      planBtn.className = 'rv-thm-link';
+      planBtn.className = 'btn rv-thm-link';
       planBtn.textContent = 'BLUEPRINT';
       planBtn.dataset.tipKey = 'rv.btn.blueprint';
       planBtn.addEventListener('click', () =>
@@ -1172,7 +1337,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       vmBadges.append(lratBtn, planBtn);
     }
     const vmLink = document.createElement('a');
-    vmLink.className = 'rv-thm-link';
+    vmLink.className = 'btn rv-thm-link';
     vmLink.href = '#soc';
     vmLink.textContent = 'SILICON & METAL (#SOC) →';
     vmLink.dataset.tipKey = 'eng.link.metal';
@@ -1296,18 +1461,24 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       if (vizRow.childNodes.length) sFrag.appendChild(vizRow);
     }
 
+    const { table, body } = makeTable('rv-cand-t', 'Superoptimization candidates', [
+      ['VERDICT', 'rv.cand.verdict'], ['CANDIDATE', 'rv.cand.name'], ['INSNS', 'rv.cand.insns', 'r'], ['B', 'rv.cand.bytes', 'r'], ['ms', 'rv.cand.ms', 'r'],
+    ]);
     for (const it of manifest.superopt_trace || []) {
-      const row = document.createElement('div');
-      row.className = 'rv-cand';
-      const badge = document.createElement('span');
-      badge.className = it.verdict === 'PROVED' ? 'badge badge-live c-pure' : 'badge c-ax';
-      badge.textContent = it.verdict;
-      const txt = document.createElement('span');
-      txt.className = 'rv-cand-txt';
-      txt.textContent = `${it.candidate} (${fig(it.insns)} insns, ${fig(it.bytes)} B) — ${it.detail}`;
-      row.append(badge, txt);
-      sFrag.appendChild(row);
+      const row = make('tr');
+      const name = make('td');
+      // The file repeats the time at the end of the detail.
+      name.append(make('span', 'rv-cand-n', it.candidate), make('span', 'rv-cand-txt', String(it.detail ?? '').replace(/\s*\[[\d.]+ ?ms\]$/, '')));
+      row.append(
+        make('td', it.verdict === 'PROVED' ? 'c-pure' : 'c-ax', it.verdict),
+        name,
+        make('td', 'r', fig(it.insns)),
+        make('td', 'r', fig(it.bytes)),
+        make('td', 'r', fig(it.verify_ms, fixed(1)))
+      );
+      body.appendChild(row);
     }
+    sFrag.appendChild(table);
     const vmCand = document.createElement('div');
     vmCand.className = 'rv-cand';
     const vmBadge = document.createElement('span');
@@ -1373,7 +1544,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
         umodeLabel: `INJECTED U-MODE ATTACK · ${memoryAttack.label}`,
         keepAttackBanner: true,
       });
-      e.step(activeMaxSteps);
+      advance(activeMaxSteps);
       render(true);
       const s = readSnap();
       renderAttackBanner({
@@ -1393,7 +1564,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
         keepAttackBanner: true,
       });
       for (let i = 0; i < activeMaxSteps; i++) {
-        const ran = e.step(1);
+        const ran = advance(1);
         const cur = readSnap();
         if (ran === 0 || cur.halted || cur.trapped || cur.pc === 0x80002008n) break;
       }
@@ -1417,7 +1588,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
           : pickMk();
       const hasStage3 = targetKey.startsWith('stage3');
       loadRom(targetKey, { keepAttackBanner: true });
-      e.step(activeMaxSteps);
+      advance(activeMaxSteps);
       render(true);
       const s = readSnap();
       const uart = dec.decode(s.uartBytes).trim();
@@ -1448,12 +1619,12 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
   }
   btnStep.addEventListener('click', () => {
     stopAuto();
-    e.step(1);
+    advance(1);
     render(true);
   });
   btnRun.addEventListener('click', () => {
     stopAuto();
-    e.step(activeMaxSteps);
+    advance(activeMaxSteps);
     render(true);
   });
   btnAuto.addEventListener('click', () => {
@@ -1464,7 +1635,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       if (s.halted || s.trapped) loadRom(activeRomKey);
       btnAuto.setAttribute('aria-pressed', 'true');
       autoTimer = setInterval(() => {
-        const ran = e.step(1);
+        const ran = advance(1);
         render(true);
         const cur = readSnap();
         if (ran === 0 || cur.halted || cur.trapped) stopAuto();
@@ -1472,6 +1643,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     }
   });
   btnReset.addEventListener('click', () => loadRom(activeRomKey));
+  seekEl?.addEventListener('input', () => seek(Number(seekEl.value)));
   if (regsNzBtn) {
     regsNzBtn.addEventListener('click', () => {
       regsNonZeroOnly = !regsNonZeroOnly;
@@ -1500,7 +1672,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
             ? 'isolation_superopt'
             : activeRomKey;
       loadRom(targetKey);
-      e.step(activeMaxSteps);
+      advance(activeMaxSteps);
       render(true);
       return true;
     } catch (_) {
@@ -1513,7 +1685,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
   renderSuperoptPanel();
   loadRom(defaultRomKey());
   // Execute the verified ROM once on mount so visitors immediately see live UART + locked PMP CSRs!
-  e.step(activeMaxSteps);
+  advance(activeMaxSteps);
   render(true);
 
   const onVisChange = () => {
