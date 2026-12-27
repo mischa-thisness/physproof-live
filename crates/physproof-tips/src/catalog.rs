@@ -1190,7 +1190,7 @@ define_pool![
     ("\x03", "\x02", "lab.v2.bridge_contract", "Cross-Domain Bridge Contract", "ETIER=3",
       "States the formal bridge theorem count, exact equation, 4-tuple scope boundary, and paired negative controls binding independent experimental datasets inside Lean 4.\x1eWhat this comparison proves, what it leaves out, and which wrong inputs it rejects."),
     ("\x03", "\x00", "lab.v2.pager", "Omnibus Table Pagination", "50 ROWS/PAGE",
-      "Steps through filtered Omnibus validation, refutation, paper-band, and raw E4 rows in 50-record pages without truncating the underlying lazy-loaded shard.\x1eMoves through the table, 50 rows at a time."),
+      "Steps through filtered Omnibus validation, refutation, paper-band, and raw E4 rows in 50-record pages without truncating the underlying lazy-loaded shard.\x1eShows the table 50 rows at a time. The buttons lead to the rows before and after these."),
     ("\x03", "\x01", "lab.v2.vm_dr", "Verified Metal Fleet Research Report", "DR-20261217",
       "Opens DR-20261217-28F2 inside the Markdown viewer documenting the Tri-Ultra compute pool, Trace2FSM conformance harness, metal-smt QF_ABV checks, and dual-ISA verification gates.\x1eThe report on testing the hardware tools and drivers."),
     ("\x03", "\x02", "lab.v2.metal_site", "Bare-Metal Silicon Lab (#soc)", "SILICON TAB",
