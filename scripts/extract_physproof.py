@@ -1549,6 +1549,12 @@ def compute_trust_contracts(
             frontier = _lean_strings(inventory, "frontierResearchItems") - _lean_strings(inventory, "retiredFrontierResearchItems")
             return len(debt) + len(frontier) + len(_lean_strings(inventory, "unlistedLiveAxiomItems"))
 
+        def retired_axioms_locked() -> int:
+            return len(set(matches(validation / "RootGates.lean", r'assert_axiom_retired\s+"([^"]+)"')))
+
+        def deleted_placeholder_axioms() -> int:
+            return len(metadata_v2.collect_unproved_retired_placeholders(physproof_dir))
+
         def forge_runtime() -> str:
             python = tomllib.loads(read(forge_dir / "pyproject.toml"))["project"]["requires-python"]
             return f"Python {python.replace('>=', '>= ')} stdlib ({len(_forge_dependencies(forge_dir))} third-party deps)"
@@ -1560,7 +1566,8 @@ def compute_trust_contracts(
                 "native_decide_files": pp["native_decide_files"],
                 "bv_decide_hits": pp["bv_decide"],
                 "live_project_axioms": live_axioms,
-                "retired_axioms": lambda: len(set(matches(validation / "RootGates.lean", r'assert_axiom_retired\s+"([^"]+)"'))),
+                "retired_axioms": retired_axioms_locked,
+                "deleted_placeholder_axioms": deleted_placeholder_axioms,
                 "permanent_sorry_modules": len(extract_permanent_sorry_modules(physproof_dir)[0]) or None,
             },
             "system": {"bv_decide_hits": sy.get("bv_decide")},
