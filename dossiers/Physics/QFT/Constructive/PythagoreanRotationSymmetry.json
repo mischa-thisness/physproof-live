@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.PythagoreanRotationSymmetry",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If the rotation from the 3-4-5 triangle is restored in the limit, all rotations are.",
+    "formal_envelope": "Lattice families that converge, are uniformly bounded and keep lattice shifts and the cube's symmetry.",
+    "proof_engine": "The angle with cosine 3/5 is an irrational part of a turn."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Three standard axioms only."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "PythagoreanRotationSymmetry",
+        "role": "The definitions and proofs"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PythagoreanRotationSymmetry",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Makes the criterion concrete: one rotation to check, with rational entries.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "As stated in the envelope.",
+      "where_idealization_breaks": [
+        "For interacting models convergence and this one rotation remain to be proved."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "On graph paper only quarter turns fit. But the triangle with sides 3, 4 and 5 gives one more special rotation. If a grid theory forgets its grid for this one turn, it forgets it for all.",
+    "paper_vs_kernel_trap": "The theorem reduces a problem; it doesn't solve it for Yang-Mills theory.",
+    "key_equation_ascii": "cos(theta) = 3/5 restored -> E(d)",
+    "glossary_anchors": [
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The one rotation",
+      "formal_binder": "hbreak",
+      "what_breaks_if_dropped": "Without it the limit may keep only the symmetry of the cube.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Constructive.LatticeContinuum.continuum_limit_euclidean_of_pythagorean_rotation",
+    "informal_claim": "If a bounded invariant lattice family converges and restores the rotation with cosine 3/5, its limit is Euclidean invariant.",
+    "key_tactic_idioms": [
+      "rw",
+      "norm_num",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Choose the test case that is easiest to compute: here a matrix with entries 3/5 and 4/5.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Check the 3-4-5 rotation numerically in a lattice simulation."
+}

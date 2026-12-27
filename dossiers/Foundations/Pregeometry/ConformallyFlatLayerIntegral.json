@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.ConformallyFlatLayerIntegral",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The mean of the layered sums on a curved 1+1D diamond equals one double integral.",
+    "formal_envelope": "Continuous positive w and continuous field; random counts with the stated means.",
+    "proof_engine": "Combines three layers into one kernel."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "BenincasaDowker2010",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BenincasaDowker2010",
+        "ref": "The Scalar Curvature of a Causal Set",
+        "role": "The layered operator"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "ConformallyFlatLayerIntegral",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Turns probability into analysis.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Continuous positive w and continuous field; random counts with the stated means.",
+      "where_idealization_breaks": [
+        "The means of the counts are a hypothesis here."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "The theorem works for any random counts with these means, not only for Poisson sprinklings.",
+    "key_equation_ascii": "E[2 rho(-phi + 2N0 - 4N1 + 2N2)] = layerMean",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Means of the counts",
+      "formal_binder": "hmean",
+      "what_breaks_if_dropped": "If the counts have other means, the double integral is a different one.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.ConformallyFlatDiamond.expected_combination_eq_layerMean",
+    "informal_claim": "If the layer counts have the stated means, the mean combination is the layer integral.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Separate the random part from the analytic part.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Nothing open here: `ConformallyFlatDAlembertian` supplies the means."
+}

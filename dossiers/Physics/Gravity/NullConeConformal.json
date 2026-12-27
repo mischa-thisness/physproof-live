@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.Gravity.NullConeConformal",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The light cone fixes a Lorentzian form up to a factor.",
+    "formal_envelope": "Symmetric bilinear forms on a real vector space; for the sign of the factor dimension at least three.",
+    "proof_engine": "Tests the form on combinations of one timelike and one orthogonal vector."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "Malament1977",
+      "HawkingKingMcCarthy1976",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Malament1977",
+        "ref": "The class of continuous timelike curves determines the topology of spacetime",
+        "role": "Order and metric"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "NullConeConformal",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Pure algebra at one point.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "As stated in the envelope.",
+      "where_idealization_breaks": [
+        "No fields and no curves."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "In dimension two the factor can be negative, because space and time can be swapped.",
+    "key_equation_ascii": "g(v,v)=0 -> h(v,v)=0  <->  h = c g",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Dimension at least 3",
+      "formal_binder": "(hd : 3 ≤ Module.finrank ℝ V)",
+      "what_breaks_if_dropped": "In dimension two g and -g are both Lorentzian and have the same null vectors.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.NullCone.exists_pos_scale_of_null",
+    "informal_claim": "In dimension at least three a Lorentzian form that vanishes on the null vectors of another one is a positive multiple of it.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Test a statement on cones in the lowest dimension.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Nothing open here: the field version uses it."
+}

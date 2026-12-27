@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Physics.Quantum.NoBoundarySaddle",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "In a simple model universe the round cap is the only smooth beginning, and its weight is the exponential of a quarter of the horizon area.",
+    "formal_envelope": "Closed, uniform universe with a positive cosmological constant, at lowest order.",
+    "proof_engine": "Solves the equation for the cap and evaluates its action."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "toy_model",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Three standard axioms only."
+  },
+  "literature": {
+    "bib_keys": [
+      "HartleHawking1983",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "HartleHawking1983",
+        "ref": "Wave function of the Universe",
+        "role": "The proposal"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "NoBoundarySaddle",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The leading order of the proposal by Hartle and Hawking.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Closed, uniform universe with a positive cosmological constant, at lowest order.",
+      "where_idealization_breaks": [
+        "No matter, no path integral."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "What was before the Big Bang? In one proposal time rounds off like the South Pole: nothing lies further south. For the simplest universe this rounded start is computed here.",
+    "paper_vs_kernel_trap": "That the path integral exists, or picks this solution, isn't claimed. It gives more weight to a small cosmological constant.",
+    "key_equation_ascii": "|Psi|^2 = exp(3 pi/(G Lambda))",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive cosmological constant",
+      "formal_binder": "(hΛ : 0 < Λ)",
+      "what_breaks_if_dropped": "For Lambda <= 0 the solution doesn't close into a cap.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.WheelerDeWitt.NoBoundary.noBoundary_saddle_treeLevel",
+    "informal_claim": "In the closed model with Lambda > 0 the round cap is the only smooth solution, with action -3 pi/(G Lambda) for the full sphere.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "field_simp"
+    ],
+    "anti_goodhart_lesson": "Separate the calculation in a model from the claim about nature.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add a scalar field."
+}

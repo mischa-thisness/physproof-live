@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.LatticeFreeFieldEuclideanLimitSymmetry",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The correlations of a free lattice field with mass become independent of direction and position as the lattice gets finer.",
+    "formal_envelope": "n-point functions by Wick's formula on products of test functions; m > 0.",
+    "proof_engine": "Writes site sums as momentum integrals and lets the spacing go to zero."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Three standard axioms only."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "LatticeFreeFieldEuclideanLimitSymmetry",
+        "role": "The statement and its proof"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "LatticeFreeFieldEuclideanLimitSymmetry",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The free case of a property that is open for interacting theories.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "n-point functions by Wick's formula on products of test functions; m > 0.",
+      "where_idealization_breaks": [
+        "No interaction, and no measure on fields."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A picture on a screen is made of square pixels, yet from a distance a circle looks round. The theorem shows the same for a simple field on a grid: finer grid, no preferred direction.",
+    "paper_vs_kernel_trap": "The n-point functions are defined by Wick's formula, not by a measure.",
+    "key_equation_ascii": "G_a(E f) - G_a(f) -> 0",
+    "glossary_anchors": [
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive mass",
+      "formal_binder": "(hm : 0 < m)",
+      "what_breaks_if_dropped": "For m = 0 the propagator is singular at zero momentum.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.LatticeFreeField.siteCorrelation_symmetry_recovery_free_field",
+    "informal_claim": "For m > 0 the change of the lattice n-point functions under any Euclidean motion tends to zero with the spacing.",
+    "key_tactic_idioms": [
+      "rw",
+      "positivity",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Do the free field completely before you turn to interactions.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Construct the Gaussian measure on lattice fields."
+}

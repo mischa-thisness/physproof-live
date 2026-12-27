@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.BenincasaDowkerFourDimensionalExpectation",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "In flat 4D spacetime the mean of the layered causal-set operator over random sprinklings tends to the wave operator.",
+    "formal_envelope": "Smooth fields that vanish outside a bounded set; a region that contains the relevant part of the past.",
+    "proof_engine": "Averages over Poisson sprinklings and then lets the density grow."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Three standard axioms only."
+  },
+  "literature": {
+    "bib_keys": [
+      "BenincasaDowker2010",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BenincasaDowker2010",
+        "ref": "The Scalar Curvature of a Causal Set",
+        "role": "The layered operator"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "BenincasaDowkerFourDimensionalExpectation",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The known flat-space limit of the 4D operator.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "As stated in the envelope.",
+      "where_idealization_breaks": [
+        "Flat space only, and no statement on fluctuations, which grow with the density in this operator."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Replace spacetime by random dots and keep only who can influence whom. Adding a field over layers of dots, with fixed weights, gives on average the usual wave equation when the dots get dense.",
+    "paper_vs_kernel_trap": "The mean converges. That doesn't mean that one sprinkling is close to it.",
+    "key_equation_ascii": "lim E[B_rho phi](x) = box phi(x)",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Region contains the past",
+      "formal_binder": "(hreg : ContainsPastOf region φ x)",
+      "what_breaks_if_dropped": "If a part of the past where the field isn't zero is missing, the sum misses events and the limit can change.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.BenincasaDowkerFourDimensional.expected_sprinkledOperator_tendsto_waveOperator_minkowski",
+    "informal_claim": "The mean over Poisson sprinklings of the 4D layered operator tends to the wave operator, for smooth fields with bounded support.",
+    "key_tactic_idioms": [
+      "rw",
+      "fun_prop",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Say of every limit whether it is one of means or of single samples.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove the limit in curved spacetime, where a curvature term appears."
+}

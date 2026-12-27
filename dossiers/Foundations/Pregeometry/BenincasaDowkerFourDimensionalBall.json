@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.BenincasaDowkerFourDimensionalBall",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "For each smooth field and each event a large enough ball exists in which the mean layered operator tends to the wave operator.",
+    "formal_envelope": "Flat 4D spacetime; smooth fields that vanish outside a bounded set.",
+    "proof_engine": "Chooses a ball that contains the part of the past where the field isn't zero."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "BenincasaDowker2010",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BenincasaDowker2010",
+        "ref": "The Scalar Curvature of a Causal Set",
+        "role": "The layered operator"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "BenincasaDowkerFourDimensionalBall",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Removes the condition on the region from `BenincasaDowkerFourDimensionalExpectation`.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Flat 4D spacetime; smooth fields that vanish outside a bounded set.",
+      "where_idealization_breaks": [
+        "The ball depends on the field and the event."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "Only the mean over sprinklings converges, not a single sprinkling.",
+    "key_equation_ascii": "E[B_rho phi](x) -> box phi(x)",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Bounded support",
+      "formal_binder": "(hs : HasCompactSupport φ)",
+      "what_breaks_if_dropped": "If the field doesn't vanish far away, no ball contains the whole part of the past that counts.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.BenincasaDowkerFourDimensional.exists_ball_expected_sprinkledOperator_tendsto_minkowski",
+    "informal_claim": "For a smooth field with bounded support there is a ball in which the mean of the layered operator tends to the wave operator.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Replace a condition on a region by the proof that such a region exists.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Bound the fluctuations around the mean."
+}

@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.QFT.TwoDimensional.TwoDimensionalAreaLaw",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "In two-dimensional lattice gauge theory the force between charges doesn't fade: rectangular loops fall off exactly with their area.",
+    "formal_envelope": "Finite lattice with free boundary; compact group; one nontrivial irreducible representation; Wilson action, beta > 0.",
+    "proof_engine": "Changes variables so that every plaquette becomes independent."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Three standard axioms only."
+  },
+  "literature": {
+    "bib_keys": [
+      "GrossWitten1980",
+      "Wilson1974",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GrossWitten1980",
+        "ref": "Possible third-order phase transition in the large-N lattice gauge theory",
+        "role": "The exact solution"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "TwoDimensionalAreaLaw",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The known exact solution in two dimensions.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "As stated in the envelope.",
+      "where_idealization_breaks": [
+        "Nothing on four dimensions, the continuum limit or the Millennium problem."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Quarks can't be pulled apart: the energy between them grows with the distance. In a flat toy world with one space dimension this can be computed exactly, and the theorem does so.",
+    "paper_vs_kernel_trap": "In two dimensions the plaquettes decouple. In four they don't, and the method fails.",
+    "key_equation_ascii": "W(C) = exp(-tension * area)",
+    "glossary_anchors": [
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Irreducible and nontrivial",
+      "formal_binder": "(hnt : ∃ g, ρ g ≠ 1)",
+      "what_breaks_if_dropped": "In the trivial representation the loop is always 1, and the tension is zero.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.TwoDimensionalLatticeGauge.wilson_action_area_law",
+    "informal_claim": "On a finite two-dimensional lattice with Wilson action at any beta > 0, rectangular loops decay exactly like exp(-tension * area) with positive tension.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "ring"
+    ],
+    "anti_goodhart_lesson": "Say in the first line which dimension a gauge theory result is for.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Take the continuum limit in two dimensions."
+}

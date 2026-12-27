@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.LatticeFreeFieldEuclideanLimit",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "For a free lattice field with mass m > 0 the two-point form loses its dependence on direction as the lattice gets finer.",
+    "formal_envelope": "Two-point form written in momentum space with continuum Fourier transforms.",
+    "proof_engine": "Dominated convergence for the lattice energy law."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.LatticeFreeField.latticeSymbol_not_isometry_invariant_two_dimensional"
+    ],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "LatticeFreeFieldEuclideanLimit",
+        "role": "The definitions and proofs"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "LatticeFreeFieldEuclideanLimit",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The free field only.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Two-point form written in momentum space with continuum Fourier transforms.",
+      "where_idealization_breaks": [
+        "The form with sums over lattice sites is in another file."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "At every fixed spacing some isometry changes the lattice energy law.",
+    "key_equation_ascii": "sum (4/a^2) sin^2(a p_i/2) -> |p|^2",
+    "glossary_anchors": [
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive mass",
+      "formal_binder": "(hm : 0 < m)",
+      "what_breaks_if_dropped": "For m = 0 the propagator is singular at zero momentum, and in low dimension the integral diverges.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.LatticeFreeField.latticeTwoPoint_symmetry_recovery_free_field",
+    "informal_claim": "For m > 0 the change of the two-point form under a Euclidean motion tends to zero with the spacing.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "positivity"
+    ],
+    "anti_goodhart_lesson": "Start with the free field: there the limit can be computed.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Treat interacting fields."
+}

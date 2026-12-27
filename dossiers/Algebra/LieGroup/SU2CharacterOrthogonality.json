@@ -1,0 +1,115 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.SU2CharacterOrthogonality",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The characters of the spin representations of SU(2) are orthonormal under Haar probability measure.",
+    "formal_envelope": "All pairs of spins, with the invariant probability measure on SU(2).",
+    "proof_engine": "Sums the orthogonality relations for matrix elements over the diagonals."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "SU2CharacterOrthogonality",
+        "role": "The definitions and proofs"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "SU2CharacterOrthogonality",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "A textbook fact, proved for the polynomial spin matrices used in this library.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "All pairs of spins, with the invariant probability measure on SU(2).",
+      "where_idealization_breaks": [
+        "Says nothing about completeness of the characters."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "Labels are doubled spins: n = 1 is spin 1/2.",
+    "key_equation_ascii": "int chi_n chi_m dU = delta_nm",
+    "glossary_anchors": []
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Invariant probability measure",
+      "formal_binder": "su2Haar",
+      "what_breaks_if_dropped": "With another measure on the group the integrals change, and the characters need not be orthogonal.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.SU2Haar.integral_su2Character",
+    "informal_claim": "The integral over SU(2) of the product of two spin characters is 1 for equal spins and 0 otherwise.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Fix the normalisation of the measure first: here the total mass is 1.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove that the characters are complete among class functions."
+}

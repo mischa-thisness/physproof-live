@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Targets.ZetaRealSegment",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Between 0 and 1 the zeta function is negative, so it has no real zeros there. The other zeros come in symmetric groups.",
+    "formal_envelope": "The Riemann zeta function; zeros that aren't negative even integers.",
+    "proof_engine": "Uses an alternating series and the functional equation."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "ZetaRealSegment",
+        "role": "The definitions and proofs"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "ZetaRealSegment",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Known facts.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "The Riemann zeta function; zeros that aren't negative even integers.",
+      "where_idealization_breaks": [
+        "The Riemann hypothesis stays open."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "The strip without zeros near the real axis has a width that isn't given.",
+    "key_equation_ascii": "zeta(s) < 0 for 0 < s < 1",
+    "glossary_anchors": [
+      "rh-quantum-chaos"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Real argument",
+      "formal_binder": "exists_zeroFree_band",
+      "what_breaks_if_dropped": "For complex arguments with real part between 0 and 1 there are infinitely many zeros.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.4,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "number-theory-zeta",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.RiemannHypothesis.RealSegment.exists_zeroFree_band",
+    "informal_claim": "There is a positive distance from the real axis within which only the trivial zeros lie.",
+    "key_tactic_idioms": [
+      "rw",
+      "linarith",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Say whether a constant is explicit.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Give an explicit width for the strip."
+}

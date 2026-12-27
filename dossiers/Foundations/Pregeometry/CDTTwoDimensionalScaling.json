@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.CDTTwoDimensionalScaling",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The number of steps over which the cylinder sums decay diverges at the critical coupling, and its product with the spacing has a limit.",
+    "formal_envelope": "Coupling exp(-Lambda a^2)/2 with Lambda > 0, spacing a to 0.",
+    "proof_engine": "Expands the fixed point of the Möbius map near 1/2."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "AmbjornLoll1998",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "AmbjornLoll1998",
+        "ref": "Non-perturbative Lorentzian Quantum Gravity, Causality and Topology Change",
+        "role": "The two-dimensional model"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CDTTwoDimensionalScaling",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Finds a physical length in the limit.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Coupling exp(-Lambda a^2)/2 with Lambda > 0, spacing a to 0.",
+      "where_idealization_breaks": [
+        "One length, no geometry."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "The limit depends on how the coupling is tuned.",
+    "key_equation_ascii": "a * xi(a) -> 1/(2 sqrt(2 Lambda))",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Tuned coupling",
+      "formal_binder": "scaledCoupling Λ a",
+      "what_breaks_if_dropped": "With another tuning the product tends to 0 or infinity.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.CDTTwoDimensional.tendsto_spacing_mul_correlationLength_two_dimensional",
+    "informal_claim": "The decay time in steps times the lattice spacing tends to 1/(2 sqrt(2 Lambda)).",
+    "key_tactic_idioms": [
+      "rw",
+      "positivity",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "A continuum limit needs a length that grows in lattice units.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Compare the length with the one of the continuum theory."
+}

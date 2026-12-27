@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Targets.GaudinIntegration",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The eigenvalue angles of large random matrices keep their distance: the pair correlation tends to 1 - (sin(pi u)/(pi u))^2.",
+    "formal_envelope": "Dyson's density for beta = 2, taken as a definition.",
+    "proof_engine": "Integrates out one angle at a time with a determinant."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Three standard axioms only."
+  },
+  "literature": {
+    "bib_keys": [
+      "Dyson1962",
+      "Montgomery1973",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Dyson1962",
+        "ref": "Statistical Theory of the Energy Levels of Complex Systems",
+        "role": "The circular ensembles"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "GaudinIntegration",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "A classic theorem on matrices.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Dyson's density for beta = 2, taken as a definition.",
+      "where_idealization_breaks": [
+        "That the density comes from random unitary matrices isn't proved, and nothing is said about zeta."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Throw points on a circle at random and some land close together. The special numbers of a large random matrix don't: they keep apart. The theorem gives the exact law of this repulsion.",
+    "paper_vs_kernel_trap": "The zeros of zeta seem to follow the same law. That is Montgomery's conjecture, and it stays open.",
+    "key_equation_ascii": "R_2(u) -> 1 - (sin(pi u)/(pi u))^2",
+    "glossary_anchors": [
+      "rh-quantum-chaos"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Distance not zero",
+      "formal_binder": "(hu : u ≠ 0)",
+      "what_breaks_if_dropped": "At u = 0 the formula divides by zero.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.4,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "number-theory-zeta",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.RiemannHypothesis.CircularEnsemble.cue_pairCorrelation_limit",
+    "informal_claim": "The pair correlation of the circular ensemble with beta = 2 tends to 1 - (sin(pi u)/(pi u))^2.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "If a density is a definition, say so.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Derive the density from Haar measure on U(N)."
+}

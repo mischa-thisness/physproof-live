@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.EuclideanEPRLSimplicity",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "On one face, boosts equal gamma times rotations between top-spin states exactly if the two spins are (1 +- gamma) j / 2.",
+    "formal_envelope": "p + q spins 1/2, projected on their symmetric states; Euclidean signature, |gamma| <= 1.",
+    "proof_engine": "Uses that a symmetric state looks the same at each site."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Three standard axioms only."
+  },
+  "literature": {
+    "bib_keys": [
+      "EngleLivinePereiraRovelli2008",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "EngleLivinePereiraRovelli2008",
+        "ref": "LQG vertex with finite Immirzi parameter",
+        "role": "The simplicity constraint"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "EuclideanEPRLSimplicity",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The simplicity condition of the Euclidean EPRL model for one face.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "p + q spins 1/2, projected on their symmetric states; Euclidean signature, |gamma| <= 1.",
+      "where_idealization_breaks": [
+        "No vertex amplitude, no gamma > 1, no Lorentzian model."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In a quantum gravity model the turning and the boosting of a small face are linked by one constant, gamma. The theorem tells for which pairs of spins this link holds.",
+    "paper_vs_kernel_trap": "The condition holds between projected states. As an equation of operators it fails in general.",
+    "key_equation_ascii": "K = gamma L <-> 2 j+- = (1 +- gamma) j",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "At least one spin",
+      "formal_binder": "(hpq : 0 < p + q)",
+      "what_breaks_if_dropped": "With no spins both sides are zero, and every gamma would do.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.EuclideanEPRL.weak_simplicity_iff",
+    "informal_claim": "Between top-spin states K = gamma L holds if and only if p and q are (1 + gamma) j and (1 - gamma) j, with 2 j = p + q.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Prove both directions: then the condition is exactly the right one.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add the intertwiners at an edge."
+}

@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Physics.Gravity.CovariantEntropyBound",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If the entropy flux obeys a bound by the energy flux, the entropy along one light ray is at most the loss of area divided by 4G.",
+    "formal_envelope": "Functions on one finite ray that satisfy Raychaudhuri's equation, start without expansion and meet the flux condition.",
+    "proof_engine": "Compares the entropy with the square root of the area along the ray."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "FlanaganMarolfWald2000",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "FlanaganMarolfWald2000",
+        "ref": "Proof of classical versions of the Bousso entropy bound and of the generalized second law",
+        "role": "The first theorem"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CovariantEntropyBound",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The first theorem of Flanagan, Marolf and Wald, for one ray.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "As stated in the envelope.",
+      "where_idealization_breaks": [
+        "No spacetime is built, and matter is classical."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "The flux condition is an assumption about matter. It isn't derived.",
+    "key_equation_ascii": "S <= (1 - A(L))/(4G)",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Flux condition",
+      "formal_binder": "IsFMWGenerator GN Λ A θ σ2 T s",
+      "what_breaks_if_dropped": "Without it matter could carry any entropy with little energy, and no bound follows.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.Gravity.CovariantEntropyBound.classical_covariant_entropy_bound_per_generator_of_FMW_flux_condition",
+    "informal_claim": "Under the flux condition the entropy per area on one light ray is at most (1 - A)/(4G).",
+    "key_tactic_idioms": [
+      "rw",
+      "linarith",
+      "positivity"
+    ],
+    "anti_goodhart_lesson": "Collect all assumptions in one structure and list them in the text.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Derive the flux condition for a concrete kind of matter."
+}

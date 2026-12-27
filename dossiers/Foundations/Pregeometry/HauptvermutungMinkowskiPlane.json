@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.HauptvermutungMinkowskiPlane",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "With one space dimension the causal order of dense families doesn't fix them up to an affine map.",
+    "formal_envelope": "Dense countable families in the 1+1D Minkowski plane.",
+    "proof_engine": "Stretches one null coordinate by the function sinh."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "Zeeman1964",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Zeeman1964",
+        "ref": "Causality Implies the Lorentz Group",
+        "role": "The theorem on causal maps"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "HauptvermutungMinkowskiPlane",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The known exception in two dimensions.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Dense countable families in the 1+1D Minkowski plane.",
+      "where_idealization_breaks": [
+        "Doesn't refute the Hauptvermutung, because the density of points isn't compared."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "The families have the same order but different spacing.",
+    "key_equation_ascii": "(u, v) -> (sinh u, sinh v) keeps the order",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "One space dimension",
+      "formal_binder": "ℝ × ℝ",
+      "what_breaks_if_dropped": "With three space dimensions the theorem of Alexandrov and Zeeman excludes such maps.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.LCQFT.dense_same_order_not_affine_minkowski_plane",
+    "informal_claim": "In the Minkowski plane there are dense families with the same causal order that no affine map relates.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "nlinarith"
+    ],
+    "anti_goodhart_lesson": "Test a theorem in the lowest dimension: there it can fail.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Show that comparing densities repairs the statement."
+}

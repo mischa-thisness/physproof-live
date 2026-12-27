@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.BenincasaDowkerFourDimensionalLimit",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The integral for the mean of the 4D layered operator tends to the wave operator.",
+    "formal_envelope": "Smooth fields that vanish outside a bounded set, in flat 4D spacetime.",
+    "proof_engine": "Integrates by parts on the light cone and averages over directions."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "BenincasaDowker2010",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BenincasaDowker2010",
+        "ref": "The Scalar Curvature of a Causal Set",
+        "role": "The layered operator"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "BenincasaDowkerFourDimensionalLimit",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Works on the integral. The link to random sprinklings is in `BenincasaDowkerFourDimensionalExpectation`.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Smooth fields that vanish outside a bounded set, in flat 4D spacetime.",
+      "where_idealization_breaks": [
+        "Flat space only."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "Here `meanLayeredOperator` is defined by an integral, not by a random sum.",
+    "key_equation_ascii": "lim B_rho phi(x) = -d_t^2 phi + Laplace phi",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Smooth field",
+      "formal_binder": "(hφ : ContDiff ℝ ∞ φ)",
+      "what_breaks_if_dropped": "The proof takes several derivatives of the field. How many are needed is not studied.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.BenincasaDowkerFourDimensional.meanLayeredOperator_tendsto_waveOperator_minkowski",
+    "informal_claim": "The mean layered operator, written as an integral, tends to the wave operator.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "fun_prop"
+    ],
+    "anti_goodhart_lesson": "Split off the average over directions first; then one variable is left.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find the speed of convergence."
+}

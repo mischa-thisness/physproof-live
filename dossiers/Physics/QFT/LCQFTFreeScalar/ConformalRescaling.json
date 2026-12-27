@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.QFT.LCQFTFreeScalar.ConformalRescaling",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Obtains the massless field on a curved 1+1D region by rescaling the flat one.",
+    "formal_envelope": "Conformally flat 1+1D regions, no mass.",
+    "proof_engine": "Multiplies the wave operator by 1/w and the volume by w."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.LCQFT.FreeScalar.Minkowski2.ConformalRegion.massless_noncommutative_of_nonempty"
+    ],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "ConformalRescaling",
+        "role": "The definitions and proofs"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "ConformalRescaling",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Works because the massless equation in 1+1D doesn't change under rescaling.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Conformally flat 1+1D regions, no mass.",
+      "where_idealization_breaks": [
+        "Fails with a mass and in higher dimension."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "The algebra isn't commutative as soon as the region isn't empty.",
+    "key_equation_ascii": "box_g = w^-1 box",
+    "glossary_anchors": [
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Factor with an inverse",
+      "formal_binder": "(hinv : ∀ x, G.eval w x * G.eval winv x = 1)",
+      "what_breaks_if_dropped": "Where w vanishes the operator can't be rescaled.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.LCQFT.FreeScalar.Minkowski2.ConformalRegion.massless_noncommutative_of_nonempty",
+    "informal_claim": "For every nonempty region the algebra of the massless field isn't commutative.",
+    "key_tactic_idioms": [
+      "rw",
+      "ext",
+      "induction"
+    ],
+    "anti_goodhart_lesson": "Show that an algebra isn't commutative, or it may be trivial.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Nothing open here: the massive field needs another method."
+}

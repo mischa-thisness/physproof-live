@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.DynkinRootSystems",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "For every Dynkin type there is an irreducible root system of the right rank with dim - rank roots.",
+    "formal_envelope": "Finite root systems in Euclidean space, for the types A to G.",
+    "proof_engine": "Builds each system from explicit integer vectors and counts them."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Three standard axioms only."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "DynkinRootSystems",
+        "role": "The definitions and proofs"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "DynkinRootSystems",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Says only that a system with the right numbers exists, not that it has the named type.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite root systems in Euclidean space, for the types A to G.",
+      "where_idealization_breaks": [
+        "B and C read alike, and B6 has the numbers of E6 too."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A root system is a set of arrows that is symmetric under reflections, like the corners of a crystal. The theorem builds one with the right number of arrows for each name on Dynkin's list.",
+    "paper_vs_kernel_trap": "`DynkinType` fixes only rank and dimension here. The theorem doesn't show that the system found is the one with that name.",
+    "key_equation_ascii": "|roots| + rank = dim",
+    "glossary_anchors": [
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Type is only a label",
+      "formal_binder": "(τ : DynkinType)",
+      "what_breaks_if_dropped": "The statement uses only the rank and dimension of the type, so types with equal numbers can't be told apart.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.DynkinRootSystems.exists_rootSystem_of_dynkinType",
+    "informal_claim": "Every Dynkin type has an irreducible root system with its rank and with dim minus rank roots.",
+    "key_tactic_idioms": [
+      "rw",
+      "omega",
+      "norm_num"
+    ],
+    "anti_goodhart_lesson": "Check whether a statement tells two objects apart before naming one of them.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Show that the Cartan matrix of each system is the one of its type."
+}

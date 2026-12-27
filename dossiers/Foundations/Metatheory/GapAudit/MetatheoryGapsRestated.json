@@ -1,0 +1,115 @@
+{
+  "module": "PhysProof.Foundations.Metatheory.GapAudit.MetatheoryGapsRestated",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Tries to restate two gaps better. The attempt on physical NP-hardness turns out to say only that every NP problem is in P.",
+    "formal_envelope": "Two attempted statements and what they really mean.",
+    "proof_engine": "Unfolds the attempted definition and compares it with P and NP."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "MetatheoryGapsRestated",
+        "role": "The definitions and proofs"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "MetatheoryGapsRestated",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "A negative result about a formalization, not about physics.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Two attempted statements and what they really mean.",
+      "where_idealization_breaks": [
+        "The physical question stays without a formal statement."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "The restated sentence is equivalent to an open problem, but not to the one about physical machines.",
+    "key_equation_ascii": "attempt <-> (NP subset P)",
+    "glossary_anchors": [
+      "computability-bb-ck"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Any model counts",
+      "formal_binder": "np_solved_by_any_model_in_p",
+      "what_breaks_if_dropped": "Because the attempt allows every model, the physical part drops out.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.6,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.GapAudit.Restated.np_solved_by_any_model_in_p_iff_np_subset_p",
+    "informal_claim": "The attempted statement on physical NP-hardness holds exactly when every NP problem is in P.",
+    "key_tactic_idioms": [
+      "exact"
+    ],
+    "anti_goodhart_lesson": "After restating a gap, prove what the new sentence is equivalent to.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find a definition of a physical computer that keeps energy, time and noise in the sentence."
+}

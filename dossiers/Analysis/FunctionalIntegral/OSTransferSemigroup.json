@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Analysis.FunctionalIntegral.OSTransferSemigroup",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If time shifts act on a dense part of a reflection-positive Hilbert space, are symmetric and continuous, and keep orbits bounded, they have a self-adjoint generator H >= 0.",
+    "formal_envelope": "Real two-point level, with a chosen dense subspace that the shifts keep.",
+    "proof_engine": "Extends the shifts to contractions and reads the generator off from the semigroup."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Three standard axioms only."
+  },
+  "literature": {
+    "bib_keys": [
+      "KleinLandau1981",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KleinLandau1981",
+        "ref": "Construction of a unique self-adjoint generator for a symmetric local semigroup",
+        "role": "The generator"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "OSTransferSemigroup",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The classic theorem treats all n-point functions. Here only two points, and the subspace is given.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Real two-point level, with a chosen dense subspace that the shifts keep.",
+      "where_idealization_breaks": [
+        "The generator may depend on the chosen subspace."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In imaginary time, evolution makes everything fade instead of oscillate. How fast things fade tells their energy. The theorem finds the energy operator behind such fading.",
+    "paper_vs_kernel_trap": "No Wightman theory is rebuilt. A given measure need not come with such a subspace.",
+    "key_equation_ascii": "T(t) = exp(-t H), H = H* >= 0",
+    "glossary_anchors": [
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Continuity in time",
+      "formal_binder": "(hD : D.IsContinuous)",
+      "what_breaks_if_dropped": "Without continuity a semigroup needn't have a densely defined generator.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ReflPos.SymmetricContractionSemigroup.hamiltonian_isSelfAdjoint",
+    "informal_claim": "If the symmetric time shifts on a dense invariant subspace are continuous, their generator is self-adjoint.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "fun_prop"
+    ],
+    "anti_goodhart_lesson": "List what the structure already assumes: here the subspace and the bounded orbits.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Show that the subspace exists for the free field."
+}

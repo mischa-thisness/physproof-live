@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.BenincasaDowkerTwoDimensionalIntegrals",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Evaluates the integrals over the unit square that the 2D causal-set action needs.",
+    "formal_envelope": "Polynomials and exponentials of x y on the unit square.",
+    "proof_engine": "Finds antiderivatives and sums over the Poisson distribution."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "BenincasaDowkerTwoDimensionalIntegrals",
+        "role": "The definitions and proofs"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "BenincasaDowkerTwoDimensionalIntegrals",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Calculus for the two files that use it.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Polynomials and exponentials of x y on the unit square.",
+      "where_idealization_breaks": [
+        "Two dimensions only."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "The Poisson sum starts at two points, because the two tips are counted.",
+    "key_equation_ascii": "sum_m Pois(m) .. = r^2 (r a)^k/k! e^(-ra)",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Sum over all numbers of points",
+      "formal_binder": "hasSum_poisson_binomWeight",
+      "what_breaks_if_dropped": "A sample with a fixed number of points gives binomial weights instead.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.BenincasaDowkerTwoDimensionalIntegrals.hasSum_poisson_binomWeight",
+    "informal_claim": "The Poisson sum of the binomial weights is again a Poisson weight.",
+    "key_tactic_idioms": [
+      "rw",
+      "ring",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Exchange sum and integral only after a proof that it is allowed.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Nothing open here: the limit file uses it."
+}

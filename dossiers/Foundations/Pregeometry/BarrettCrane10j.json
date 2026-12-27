@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.BarrettCrane10j",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The Riemannian 10j symbol doesn't depend on the order of the five tetrahedra of a 4-simplex.",
+    "formal_envelope": "Ten spins on the triangles of one 4-simplex, with the symbol defined by a sum of squared 15j symbols.",
+    "proof_engine": "Writes the symbol with 6j and 9j symbols and checks a swap and a rotation."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Three standard axioms only."
+  },
+  "literature": {
+    "bib_keys": [
+      "BarrettCrane1998",
+      "ChristensenEgan2002",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BarrettCrane1998",
+        "ref": "Relativistic spin networks and quantum gravity",
+        "role": "The model"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "BarrettCrane10j",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Symmetric by construction in the integral form. Here it is proved for the sum.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "As stated in the envelope.",
+      "where_idealization_breaks": [
+        "One 4-simplex; no sum over triangulations."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A 4-simplex is the four-dimensional cousin of a triangle, with five corners. A quantum gravity model gives it a number. The theorem: the number doesn't depend on how you list the corners.",
+    "paper_vs_kernel_trap": "The sign (-1)^(sum of doubled spins) is part of the definition.",
+    "key_equation_ascii": "10j(sigma J) = 10j(J)",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Sum over all inner spins",
+      "formal_binder": "su2_15j",
+      "what_breaks_if_dropped": "A single 15j symbol does change with the order; only the sum of squares doesn't.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.barrettCrane10j_perm",
+    "informal_claim": "The Riemannian 10j symbol is the same for all 120 orders of the five tetrahedra.",
+    "key_tactic_idioms": [
+      "rw",
+      "decide",
+      "norm_num"
+    ],
+    "anti_goodhart_lesson": "Compute exact values for small spins before proving a symmetry.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find the behaviour of the symbol for large spins."
+}

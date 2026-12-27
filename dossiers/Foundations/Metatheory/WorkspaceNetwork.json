@@ -1,0 +1,116 @@
+{
+  "module": "PhysProof.Foundations.Metatheory.WorkspaceNetwork",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "In a directed graph every walk from input to output passes a set of hubs exactly if the hubs separate the two.",
+    "formal_envelope": "Directed graphs, with input and output different.",
+    "proof_engine": "Splits a walk at the first hub."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Metatheory.WorkspaceNetwork.bypassEdge_monitoring_fails"
+    ],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "WorkspaceNetwork",
+        "role": "The definitions and proofs"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "WorkspaceNetwork",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "A fact on graphs. The word monitoring is only a name.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Directed graphs, with input and output different.",
+      "where_idealization_breaks": [
+        "No signals, monitors or detection are modelled."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "That all walks pass a hub doesn't mean that a hub notices anything.",
+    "key_equation_ascii": "no walk avoids W <-> W separates i from o",
+    "glossary_anchors": []
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Hubs separate",
+      "formal_binder": "MonitoringSufficient hubEdge hub3 0 2",
+      "what_breaks_if_dropped": "With one extra edge around the hub the property fails.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Metatheory.WorkspaceNetwork.bypassEdge_monitoring_fails",
+      "witness_module": "PhysProof.Foundations.Metatheory.WorkspaceNetwork"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.6,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Metatheory.WorkspaceNetwork.exists_hub_between_hubEdge",
+    "informal_claim": "In the example graph every walk from input to output passes the hub.",
+    "key_tactic_idioms": [
+      "decide",
+      "induction"
+    ],
+    "anti_goodhart_lesson": "If a definition has a big name, check what it says about graphs.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add signals on the edges and say what a hub can detect."
+}

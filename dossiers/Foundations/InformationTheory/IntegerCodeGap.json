@@ -1,0 +1,115 @@
+{
+  "module": "PhysProof.Foundations.InformationTheory.IntegerCodeGap",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "A code with whole-bit lengths reaches the entropy exactly if every probability is a power of 1/2.",
+    "formal_envelope": "Finite alphabets; every symbol needs a codeword, also one of probability 0.",
+    "proof_engine": "Uses that equality in Gibbs' inequality forces the lengths to be the logarithms."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Three standard axioms only."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "IntegerCodeGap",
+        "role": "The definitions and proofs"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "IntegerCodeGap",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The equality case of the source coding theorem for single symbols.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite alphabets; every symbol needs a codeword, also one of probability 0.",
+      "where_idealization_breaks": [
+        "Block codes, which come closer to the entropy, are not covered."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A codeword has a whole number of bits. So a perfect code is possible only if every probability is 1/2, 1/4, 1/8 and so on.",
+    "paper_vs_kernel_trap": "A symbol with probability 0 already makes the gap strict, because it still needs a codeword.",
+    "key_equation_ascii": "L = H  <->  every p_i = 2^-k_i",
+    "glossary_anchors": []
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Kraft's inequality",
+      "formal_binder": "kraftAdmissible ℓ",
+      "what_breaks_if_dropped": "Lengths that break Kraft's inequality can be shorter than the entropy, but no prefix code has them.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.2,
+    "information_weight": 0.6,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.InformationTheory.integer_code_achieves_entropy_iff_dyadic",
+    "informal_claim": "Whole-bit code lengths that satisfy Kraft's inequality reach the entropy if and only if every probability is a power of 1/2.",
+    "key_tactic_idioms": [
+      "rw",
+      "positivity",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Check the symbols of probability zero: they decide whether the statement is true.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Bound the gap for blocks of n symbols."
+}

@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.ReggeGaussBonnet",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "On a closed surface built from triangles the angle deficits at the corners add up to 2 pi times the Euler characteristic.",
+    "formal_envelope": "Every edge lies in exactly two triangles; the edge lengths obey the triangle inequality.",
+    "proof_engine": "Adds up the angles triangle by triangle and counts edges."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.ReggeSurface.sevenVertexTorus_total"
+    ],
+    "audit_notes": "Three standard axioms only."
+  },
+  "literature": {
+    "bib_keys": [
+      "Regge1961",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Regge1961",
+        "ref": "General relativity without coordinates",
+        "role": "Curvature at hinges"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "ReggeGaussBonnet",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The discrete theorem of Gauss and Bonnet.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Every edge lies in exactly two triangles; the edge lengths obey the triangle inequality.",
+      "where_idealization_breaks": [
+        "Two dimensions. Convergence is proved only for regular caps on a sphere."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Fold a paper polyhedron. At each corner some angle is missing from a full turn. Add up what is missing: a ball always gives two full turns, a ring always zero.",
+    "paper_vs_kernel_trap": "The total doesn't change with the lengths, so in 2D it can't give equations for geometry.",
+    "key_equation_ascii": "sum deficits = 2 pi chi",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Two triangles at each edge",
+      "formal_binder": "ClosedTriangulation V",
+      "what_breaks_if_dropped": "At an open edge a boundary term is missing.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.ReggeSurface.regge_gauss_bonnet",
+    "informal_claim": "On a closed triangulated surface the total angle deficit is 2 pi times the Euler characteristic, for all edge lengths.",
+    "key_tactic_idioms": [
+      "rw",
+      "linarith",
+      "ring"
+    ],
+    "anti_goodhart_lesson": "Test with a tetrahedron and a torus.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Treat surfaces with a boundary."
+}

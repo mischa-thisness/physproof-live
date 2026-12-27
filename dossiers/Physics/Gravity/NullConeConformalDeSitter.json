@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.Gravity.NullConeConformalDeSitter",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Applies the chronology theorem to de Sitter space in flat slices: it has the same order as flat spacetime, and the factor is 1/t^2.",
+    "formal_envelope": "The half with negative conformal time; Hubble constant 1.",
+    "proof_engine": "Compares timelike curves for both metrics."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "Malament1977",
+      "HawkingKingMcCarthy1976",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Malament1977",
+        "ref": "The class of continuous timelike curves determines the topology of spacetime",
+        "role": "Order and metric"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "NullConeConformalDeSitter",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "A test that the hypotheses hold for a curved metric.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "The half with negative conformal time; Hubble constant 1.",
+      "where_idealization_breaks": [
+        "Only the flat patch, not all of de Sitter space."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "The same order doesn't mean the same distances.",
+    "key_equation_ascii": "g_dS = t^-2 g_flat",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Negative conformal time",
+      "formal_binder": "(hs : f.source = pastHalfSpace E)",
+      "what_breaks_if_dropped": "At time zero the factor 1/t^2 blows up.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.NullCone.minkowski_deSitter_hypotheses",
+    "informal_claim": "The flat patch of de Sitter space satisfies all hypotheses, with factor 1/t^2.",
+    "key_tactic_idioms": [
+      "rw",
+      "linarith",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Give a theorem on curved spacetime a curved example.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add a metric that isn't conformally flat."
+}

@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Foundations.Metatheory.VerifiedTypeInference",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If this small type checker accepts the type of a constant, that type is well formed in the Lean4Lean typing rules.",
+    "formal_envelope": "Closed terms with a limit on steps; no definitions to unfold, no recursors.",
+    "proof_engine": "Follows the checker step by step with a proof for each step."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Three standard axioms only."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "VerifiedTypeInference",
+        "role": "The checker and its proof"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "VerifiedTypeInference",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Far smaller than Lean's kernel. The earlier axiom was about a stub that accepts nothing.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Closed terms with a limit on steps; no definitions to unfold, no recursors.",
+      "where_idealization_breaks": [
+        "It may reject correct terms, and it doesn't unfold definitions."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A type checker is a proofreader for proofs. This one is small, and it comes with a proof: what it accepts really follows the rules.",
+    "paper_vs_kernel_trap": "Only `accepted` carries a guarantee. Running out of steps says nothing.",
+    "key_equation_ascii": "check(type) = accepted -> type : Sort u",
+    "glossary_anchors": [
+      "lean4",
+      "isdefeq"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The checker accepts",
+      "formal_binder": "(h : checkConstant env decl fuel = .accepted)",
+      "what_breaks_if_dropped": "For any other result the theorem gives no information.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.6,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Metatheory.VerifiedInference.checkConstant_sound",
+    "informal_claim": "If the checker accepts a constant, its type is well typed.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Prove that a checker accepts something before you prove that it is sound.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add unfolding of definitions, then recursors."
+}

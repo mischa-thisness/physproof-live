@@ -1,0 +1,115 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.SU2HaarOrthogonality",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Matrix elements of the spin representations of SU(2) are orthogonal, with square norm 1/(n+1).",
+    "formal_envelope": "All spins and all matrix entries, with Haar probability measure.",
+    "proof_engine": "Shows that averaged matrices commute with the group and are therefore multiples of the identity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "SU2HaarOrthogonality",
+        "role": "The definitions and proofs"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "SU2HaarOrthogonality",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The textbook form of Schur orthogonality, for one concrete group.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "All spins and all matrix entries, with Haar probability measure.",
+      "where_idealization_breaks": [
+        "Only SU(2); no general compact group."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "The dimension n+1 belongs to the doubled spin n.",
+    "key_equation_ascii": "int D^n_ij conj(D^m_kl) dU = delta delta delta / (n+1)",
+    "glossary_anchors": []
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Same representation",
+      "formal_binder": "n = m",
+      "what_breaks_if_dropped": "Entries of two different spin representations integrate to zero, whatever the indices.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.SU2Haar.integral_entry_mul_star",
+    "informal_claim": "The integral of one spin matrix element times the conjugate of another is 1/(n+1) if all labels agree, and 0 otherwise.",
+    "key_tactic_idioms": [
+      "rw",
+      "ext",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Prove the average formula first; the normalisation then follows from a trace.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove the same for any irreducible unitary representation of a compact group."
+}

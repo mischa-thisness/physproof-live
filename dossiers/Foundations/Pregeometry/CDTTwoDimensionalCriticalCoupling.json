@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.CDTTwoDimensionalCriticalCoupling",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The sums over two-dimensional causal triangulations of a cylinder are finite for all times exactly if the coupling is at most 1/2.",
+    "formal_envelope": "1+1D cylinders with a marked entry loop; positive coupling.",
+    "proof_engine": "Turns the sum into iterates of one Möbius map and finds its fixed points."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Three standard axioms only."
+  },
+  "literature": {
+    "bib_keys": [
+      "AmbjornLoll1998",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "AmbjornLoll1998",
+        "ref": "Non-perturbative Lorentzian Quantum Gravity, Causality and Topology Change",
+        "role": "The two-dimensional model"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CDTTwoDimensionalCriticalCoupling",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The critical coupling of the model of Ambjørn and Loll.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "1+1D cylinders with a marked entry loop; positive coupling.",
+      "where_idealization_breaks": [
+        "Only 1+1 dimensions, no change of topology."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Build a tube of spacetime from equal triangles, slice by slice, and add up all ways to do it. If each triangle has weight up to 1/2 the total stays finite. Above that it explodes after enough slices.",
+    "paper_vs_kernel_trap": "At exactly 1/2 every sum is still finite. It decays like a power of the time.",
+    "key_equation_ascii": "finite for all t <-> g <= 1/2",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive coupling",
+      "formal_binder": "(hg : 0 < g)",
+      "what_breaks_if_dropped": "For g = 0 no triangle has weight, and the sums are trivial.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.CDTTwoDimensional.cylinderPartition_finite_iff_two_dimensional",
+    "informal_claim": "The cylinder sums are finite for every number of steps if and only if the coupling is at most 1/2.",
+    "key_tactic_idioms": [
+      "rw",
+      "positivity",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Treat the critical point separately: the behaviour there is different.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove the limit of the propagator at the critical point."
+}

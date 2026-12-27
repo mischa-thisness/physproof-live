@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.HauptvermutungMinkowskiVolume",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If two dense families in flat spacetime have the same causal order and the same density in one diamond, one Poincaré map takes one to the other.",
+    "formal_envelope": "Flat 4D spacetime; dense families, with an assumed density along finite subsets.",
+    "proof_engine": "The order gives a Lorentz map with dilation. The volume of one diamond fixes the dilation as 1."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.LCQFT.exists_dense_limit_hypotheses"
+    ],
+    "audit_notes": "Three standard axioms only."
+  },
+  "literature": {
+    "bib_keys": [
+      "Zeeman1964",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Zeeman1964",
+        "ref": "Causality Implies the Lorentz Group",
+        "role": "The theorem on causal maps"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "HauptvermutungMinkowskiVolume",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Order plus volume, in the limit of infinitely many points.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Flat 4D spacetime; dense families, with an assumed density along finite subsets.",
+      "where_idealization_breaks": [
+        "The Hauptvermutung for causal sets stays open."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Order tells which event came first; counting tells how large a region is. For infinitely dense points in flat spacetime the two together fix every distance.",
+    "paper_vs_kernel_trap": "The density is an extra hypothesis on both families, for the same finite subsets.",
+    "key_equation_ascii": "order + one volume = geometry",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Same density in one diamond",
+      "formal_binder": "(hdy : HasDensityInDiamond y S ρ i j)",
+      "what_breaks_if_dropped": "Without it the map is fixed only up to a dilation.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.LCQFT.dense_same_order_unique_poincare_minkowski_of_diamond_density",
+    "informal_claim": "Dense families with the same order and the same density in one diamond differ by exactly one Poincaré map.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Show that the hypotheses can be met: here a lemma gives an example.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove an approximate version for finite density."
+}

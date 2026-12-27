@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.CDTTwoDimensionalLoopLength",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Below the critical coupling the final loop keeps a bounded mean length. At the critical coupling it grows in proportion to time.",
+    "formal_envelope": "1+1D cylinders with fixed entry length and a free final loop.",
+    "proof_engine": "Differentiates the generating function at 1."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "AmbjornLoll1998",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "AmbjornLoll1998",
+        "ref": "Non-perturbative Lorentzian Quantum Gravity, Causality and Topology Change",
+        "role": "The two-dimensional model"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CDTTwoDimensionalLoopLength",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Describes one mean value.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "1+1D cylinders with fixed entry length and a free final loop.",
+      "where_idealization_breaks": [
+        "No statement on the shape of the surface."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "The final loop has no marked edge; with a mark the mean would be different.",
+    "key_equation_ascii": "<m>(t)/t -> 1 at g = 1/2",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Critical coupling",
+      "formal_binder": "meanExitLength (1 / 2) t l",
+      "what_breaks_if_dropped": "Below 1/2 the mean length stays bounded, so the quotient tends to 0.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.CDTTwoDimensional.tendsto_meanExitLength_critical_two_dimensional",
+    "informal_claim": "At coupling 1/2 the mean length of the final loop divided by the time tends to 1.",
+    "key_tactic_idioms": [
+      "rw",
+      "positivity",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "A linear growth law needs the constant too: here it is 1.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Compute the variance of the length."
+}

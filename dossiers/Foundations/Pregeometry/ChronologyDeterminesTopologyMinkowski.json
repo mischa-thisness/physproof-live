@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.ChronologyDeterminesTopologyMinkowski",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Flat spacetime meets every condition of the chronology theorems, and a time-periodic cylinder shows why conditions are needed.",
+    "formal_envelope": "Flat spacetime over a finite-dimensional normed space; a cylinder with closed time.",
+    "proof_engine": "Checks the conditions directly. On the cylinder every pair of events is related."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Chronology.cylinder_discontinuous_chronology_iso"
+    ],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "HawkingKingMcCarthy1976",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "HawkingKingMcCarthy1976",
+        "ref": "A new topology for curved space-time which incorporates the causal, differential, and conformal structures",
+        "role": "Chronology and topology"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "ChronologyDeterminesTopologyMinkowski",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "A positive and a negative example in one file.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Flat spacetime over a finite-dimensional normed space; a cylinder with closed time.",
+      "where_idealization_breaks": [
+        "The cylinder isn't a realistic spacetime."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "On the cylinder every bijection keeps the order, also a discontinuous one.",
+    "key_equation_ascii": "cylinder: a << b for all a, b",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "No closed timelike curves",
+      "formal_binder": "StronglyCausal",
+      "what_breaks_if_dropped": "On the cylinder the condition fails, and a discontinuous bijection keeps the order.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Chronology.cylinder_not_stronglyCausal",
+      "witness_module": "PhysProof.Foundations.Pregeometry.ChronologyDeterminesTopologyMinkowski"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Chronology.cylinder_discontinuous_chronology_iso",
+    "informal_claim": "On a cylinder periodic in time some discontinuous bijection keeps the chronological order.",
+    "key_tactic_idioms": [
+      "fun_prop",
+      "linarith",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Look for the example in which the order holds no information.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Give an example that is causal but not strongly causal."
+}

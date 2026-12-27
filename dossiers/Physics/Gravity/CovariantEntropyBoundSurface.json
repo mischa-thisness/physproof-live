@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Physics.Gravity.CovariantEntropyBoundSurface",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If matter obeys the flux condition, the entropy on a whole light-sheet is at most a quarter of the lost area, in units of G.",
+    "formal_envelope": "Families of rays over a surface of finite area; each satisfies Raychaudhuri's equation and the flux condition.",
+    "proof_engine": "Integrates the bound for one ray over the surface."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Three standard axioms only."
+  },
+  "literature": {
+    "bib_keys": [
+      "FlanaganMarolfWald2000",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "FlanaganMarolfWald2000",
+        "ref": "Proof of classical versions of the Bousso entropy bound and of the generalized second law",
+        "role": "The first theorem"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CovariantEntropyBoundSurface",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The classical theorem, with functions instead of a spacetime.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "As stated in the envelope.",
+      "where_idealization_breaks": [
+        "No quantum matter, and no spacetime manifold."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Send light inward from a closed surface and count the disorder it sweeps over. If entropy never comes without enough energy, the count can't exceed a quarter of the surface that shrinks away.",
+    "paper_vs_kernel_trap": "The flux condition is an assumption on each ray, not a consequence.",
+    "key_equation_ascii": "S(L) <= (A - A')/(4G)",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Flux condition on each ray",
+      "formal_binder": "(L : FMWLightSheet B μ GN)",
+      "what_breaks_if_dropped": "`FMWLightSheet` contains the condition. Without it the entropy isn't bounded by the area.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.Gravity.CovariantEntropyBound.classical_covariant_entropy_bound_of_FMW_flux_condition",
+    "informal_claim": "For a light-sheet that satisfies the flux condition the entropy is at most (A - A')/4G.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "If the hypothesis sits inside a structure, name it in the text.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Construct a light-sheet from a metric."
+}

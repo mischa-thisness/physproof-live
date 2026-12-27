@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.ChronologyDeterminesTopologyMinkowskiFour",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "In flat 4D spacetime a bijection between open regions that keeps the order 'reachable slower than light' both ways is continuous in both directions.",
+    "formal_envelope": "Open regions of Minkowski space, with the order of the whole space.",
+    "proof_engine": "Applies the abstract theorem to flat spacetime."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Three standard axioms only."
+  },
+  "literature": {
+    "bib_keys": [
+      "KronheimerPenrose1967",
+      "Malament1977",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KronheimerPenrose1967",
+        "ref": "On the structure of causal spaces",
+        "role": "The topology from the chronological order"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "ChronologyDeterminesTopologyMinkowskiFour",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "A special case of a theorem for many spacetimes.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Open regions of Minkowski space, with the order of the whole space.",
+      "where_idealization_breaks": [
+        "Flat spacetime only; nothing about the metric."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Suppose you know for every two events only whether a slower-than-light traveller could get from one to the other. In flat spacetime this list alone tells which events lie close together.",
+    "paper_vs_kernel_trap": "The order is the one of the whole space, also inside a region.",
+    "key_equation_ascii": "order kept both ways -> homeomorphism",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Open regions",
+      "formal_binder": "(hO : IsOpen O)",
+      "what_breaks_if_dropped": "A region such as a set of spacelike separated points has no order at all, so any bijection would do.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Chronology.isHomeomorph_of_chronology_iso_minkowski_open",
+    "informal_claim": "A bijection of open regions of Minkowski space that keeps the chronological order both ways is a homeomorphism.",
+    "key_tactic_idioms": [
+      "rw",
+      "ext",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Start with the case in which all conditions can be checked.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Treat curved spacetimes."
+}

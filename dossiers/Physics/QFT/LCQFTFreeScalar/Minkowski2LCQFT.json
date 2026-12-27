@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.QFT.LCQFTFreeScalar.Minkowski2LCQFT",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The massless field in 1+1 dimensions meets the axioms of a locally covariant theory, including: a short time interval fixes everything.",
+    "formal_envelope": "Open causally convex regions of the flat plane and isometric embeddings.",
+    "proof_engine": "Uses explicit Green functions in null coordinates."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Three standard axioms only."
+  },
+  "literature": {
+    "bib_keys": [
+      "BrunettiFredenhagenVerch2003",
+      "FewsterVerch2015",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BrunettiFredenhagenVerch2003",
+        "ref": "The Generally Covariant Locality Principle",
+        "role": "The axioms"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Minkowski2LCQFT",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The first concrete example of the axioms in this library.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Open causally convex regions of the flat plane and isometric embeddings.",
+      "where_idealization_breaks": [
+        "Flat space and one space dimension; no mass."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Waves on a long string run left and right without changing shape. This simplest of all fields obeys every rule that a quantum field on changing spacetimes should obey.",
+    "paper_vs_kernel_trap": "The regions are subsets of the plane, not general spacetimes.",
+    "key_equation_ascii": "A(U) -> A(V) onto if U contains a Cauchy surface",
+    "glossary_anchors": [
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Cauchy surface in the image",
+      "formal_binder": "(hCauchy : IsCauchyMorphism U.toGlobHypSpacetime V.toGlobHypSpacetime ψ.toLocMorphism)",
+      "what_breaks_if_dropped": "Without it waves enter from outside, and the map isn't onto.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.LCQFT.FreeScalar.Minkowski2.freeScalar_timeSlice",
+    "informal_claim": "If U contains a Cauchy surface of V, the algebra of the massless field on U maps onto the one on V.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Give an axiom system one full example.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add curvature and mass: see `KleinGordonFunctor`."
+}

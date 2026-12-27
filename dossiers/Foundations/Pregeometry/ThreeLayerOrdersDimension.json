@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.ThreeLayerOrdersDimension",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Almost no finite causal order can be drawn in flat spacetime with one space dimension.",
+    "formal_envelope": "Labelled partial orders on n points; any fixed number d of coordinates.",
+    "proof_engine": "Compares at most n^(dn) drawable orders with 2^(n^2/4) orders in total."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Three standard axioms only."
+  },
+  "literature": {
+    "bib_keys": [
+      "KleitmanRothschild1975",
+      "KleitmanRothschild1970",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KleitmanRothschild1975",
+        "ref": "Asymptotic enumeration of partial orders on a finite set",
+        "role": "The count of partial orders"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "ThreeLayerOrdersDimension",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "A counting argument.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Labelled partial orders on n points; any fixed number d of coordinates.",
+      "where_idealization_breaks": [
+        "For 1+1D spacetime. For more space dimensions this theorem says nothing about light cones."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Most orders among events don't look like spacetime. Pick one at random among all orders on many points, and with near certainty it can't be drawn in a spacetime with one space dimension.",
+    "paper_vs_kernel_trap": "Order by d coordinates equals the causal order of flat spacetime only for d = 2.",
+    "key_equation_ascii": "n^(dn) / 2^(n^2/4) -> 0",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Fixed number of coordinates",
+      "formal_binder": "(d : ℕ)",
+      "what_breaks_if_dropped": "If d may grow with n, every order can be embedded.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.ThreeLayer.productOrder_fraction_tendsto_zero",
+    "informal_claim": "For fixed d the fraction of labelled orders on n points that embed in R^d tends to zero.",
+    "key_tactic_idioms": [
+      "rw",
+      "positivity",
+      "norm_num"
+    ],
+    "anti_goodhart_lesson": "Count both sides before believing that something is typical.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove the same for light cones in 3+1 dimensions."
+}

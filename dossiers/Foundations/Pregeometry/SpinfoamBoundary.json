@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.SpinfoamBoundary",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The boundary of a labelled spin foam is a spin network whose value doesn't change under gauge transformations.",
+    "formal_envelope": "Finite 2-complexes with a collar at the boundary and matrix representations on the faces.",
+    "proof_engine": "Reads edges and vertices of the network off from the collar."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Three standard axioms only."
+  },
+  "literature": {
+    "bib_keys": [
+      "Baez1998SpinFoam",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Baez1998SpinFoam",
+        "ref": "Spin Foam Models",
+        "role": "Definitions and gluing"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "SpinfoamBoundary",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Follows Baez, for combinatorial complexes instead of cells in space.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite 2-complexes with a collar at the boundary and matrix representations on the faces.",
+      "where_idealization_breaks": [
+        "No equivalence moves, and no embedding in space."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A soap foam between two wire frames touches each frame in a pattern of lines. A spin foam does the same in quantum gravity: its edge is a spin network, a possible state of space.",
+    "paper_vs_kernel_trap": "The collar is part of the data: every boundary edge has exactly one face.",
+    "key_equation_ascii": "eval(g.h) = eval(h)",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Collar at the boundary",
+      "formal_binder": "CollaredBoundary K",
+      "what_breaks_if_dropped": "Without a collar a boundary edge can touch several faces, and no single label belongs to it.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.SpinfoamBoundary.LabelledSpinFoam.boundarySpinNetwork_gaugeTransform",
+    "informal_claim": "The spin network on the boundary of a labelled spin foam has a gauge-invariant value.",
+    "key_tactic_idioms": [
+      "rw",
+      "ext",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Test an invariance with an example that breaks one condition.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove associativity of gluing."
+}

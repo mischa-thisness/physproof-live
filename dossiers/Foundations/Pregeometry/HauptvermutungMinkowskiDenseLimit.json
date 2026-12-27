@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.HauptvermutungMinkowskiDenseLimit",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Two dense families of events in flat spacetime with the same causal order differ by a Lorentz map, a dilation and a shift.",
+    "formal_envelope": "Flat 4D spacetime; both families are dense.",
+    "proof_engine": "Extends the matching to all events by limits and applies Alexandrov and Zeeman's theorem."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "Zeeman1964",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Zeeman1964",
+        "ref": "Causality Implies the Lorentz Group",
+        "role": "The theorem on causal maps"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "HauptvermutungMinkowskiDenseLimit",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "A limit case. The conjecture on causal sets is about locally finite sets.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Flat 4D spacetime; both families are dense.",
+      "where_idealization_breaks": [
+        "The Hauptvermutung stays open."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "A dense family is no causal set: between two events there are infinitely many others.",
+    "key_equation_ascii": "same order <-> y = c L x + a",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Density of both families",
+      "formal_binder": "(hx : DenseRange x)",
+      "what_breaks_if_dropped": "A finite set has many embeddings with the same order that aren't related by such a map.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.LCQFT.dense_same_order_iff_lorentz_dilation_minkowski",
+    "informal_claim": "Two dense families in Minkowski space have the same causal order if and only if a Lorentz map with dilation and shift takes one to the other.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "fun_prop"
+    ],
+    "anti_goodhart_lesson": "Say how a limit case differs from the conjecture.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Replace density by a finite, large density and an approximate map."
+}
