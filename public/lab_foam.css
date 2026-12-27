@@ -101,7 +101,7 @@
 .sf-theorems{width:100%;table-layout:fixed;border-collapse:collapse;font-size:12px;line-height:1.5}
 .sf-theorems th,.sf-theorems td{padding:6px 16px 6px 0;border-bottom:1px solid var(--rule-hi);text-align:left;vertical-align:top;font-weight:400;color:var(--ink-1);overflow-wrap:anywhere}
 .sf-theorems thead th{font-size:11px;color:var(--ink-2)}
-.sf-theorems tbody th span{display:block;color:var(--ink-0)}
+.sf-theorems tbody th span{display:block;color:var(--pure)}
 .sf-theorems tbody tr:focus-visible{outline:1px solid var(--neon)}
 .sf-list{display:flex;flex-direction:column;gap:4px;max-width:120ch;margin:0;padding-left:18px;font-size:12px;line-height:1.5;color:var(--ink-1)}
 
@@ -132,6 +132,7 @@
   .sf-theorems,.sf-theorems tbody,.sf-theorems tr,.sf-theorems th,.sf-theorems td{display:block}
   .sf-theorems thead{display:none}
   .sf-theorems th,.sf-theorems td{padding:3px 0;border-bottom:0}
+  .sf-theorems td:nth-child(3)::before{content:"Hypotheses: ";color:var(--ink-2)}
   .sf-theorems tr{padding:6px 0;border-bottom:1px solid var(--rule-hi)}
 }
 }

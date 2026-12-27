@@ -86,6 +86,7 @@
   .sp-proofs thead{display:none}
   .sp-proofs tr{display:block;padding:7px 0;border-bottom:1px solid var(--rule-hi)}
   .sp-proofs th,.sp-proofs td,.sp-proofs th:first-child,.sp-proofs td:nth-child(2){display:block;width:auto;padding:1px 0;border:0}
+  .sp-proofs td:nth-child(3)::before{content:"Hypotheses: ";color:var(--ink-2)}
   .sp-counts th,.sp-counts td{padding-right:8px;font-size:11px}
 }
 }
