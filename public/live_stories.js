@@ -9,7 +9,7 @@
 
 const { parseDispatchEvent } = await import(`./live_gap_sync.js${new URL(import.meta.url).search}`);
 const { node, spanText, stripSvg } = await import(`./live_rows.js${new URL(import.meta.url).search}`);
-const { clockText, isOurs, plainName, splitDescription, targetName } = await import(`./live_machines.js${new URL(import.meta.url).search}`);
+const { clockText, isOurs, plainName, shortRef, splitDescription, targetName } = await import(`./live_machines.js${new URL(import.meta.url).search}`);
 
 export { spanText };
 export const STORY_FILTERS = ['ALL', 'PHYSICS', 'AHA', 'DISPATCH', 'ACTIONS', 'BUILDS', 'AGENTS'];
@@ -82,12 +82,10 @@ const builtOf = (r) => Number(r.tally?.built) || r.module_count || 0;
 const endOf = (r) => r.finished_at || r.updated_at || r.started_at;
 const isLarge = (r) => builtOf(r) >= 100 || endOf(r) - r.started_at >= 10 * MIN;
 const rawTarget = (r) => String(r.target || '').replace(/\s+@\s+[0-9a-f]{7,40}$/i, '');
-/** The first target, and how many more there are: a column holds one name, the title has them all. */
-export const shortRef = (ref) => { const all = String(ref || '').split(' + '); return all.length > 1 ? `${all[0]} +${all.length - 1}` : all[0]; };
 const joined = (...parts) => parts.filter(Boolean).join(' · ');
 const isGate = (target) => /(RootGates|Gates)\b/.test(String(target || ''));
 
-/** A build at work has an entry too. It stays at the top, because its time is the last sign of life. */
+/** A build at work that has no row above the list. It stays at the top, because its time is the last sign of life. */
 function runningStory(r, seen) {
   const files = builtOf(r);
   const last = endOf(r);
@@ -98,14 +96,17 @@ function runningStory(r, seen) {
   };
 }
 
-/** Builds: one at work and a large one that ended have an entry of their own, the short ones of a day share one. */
-export function storiesFromRuns(runs, { statusOf, notesOf = () => null }) {
+/**
+ * Builds: a large one that ended has an entry of its own, the short ones of a day share one. One at work has an entry
+ * only while no row above the list shows it (`isAbove`).
+ */
+export function storiesFromRuns(runs, { statusOf, notesOf = () => null, isAbove = () => false }) {
   const out = [];
   const short = new Map();
   for (const r of runs) {
     const state = statusOf(r);
     if (state === 'running') {
-      out.push(runningStory(r, notesOf(r.run_id)));
+      if (!isAbove(r.run_id)) out.push(runningStory(r, notesOf(r.run_id)));
       continue;
     }
     if (!isBuild(r)) continue;
@@ -497,7 +498,7 @@ const WAIT_MS = 10_000;
  * list only shows them.
  */
 export function createStoryList(root, d) {
-  const { room, assetUrl, isVisible, lines, statusOf, notesOf, getSnapshot, loadRun, lookupModule, makeWhoNode, openModule, onCount, onSearchRaw, loadLines, hasLines, source, onGo } = d;
+  const { room, assetUrl, isVisible, lines, statusOf, notesOf, getSnapshot, loadRun, lookupModule, makeWhoNode, openModule, onCount, onSearchRaw, loadLines, hasLines, source, onGo, isAbove } = d;
   const strip = node('div', 'ls-day-strip');
   const list = node('div', 'ls-list');
   list.tabIndex = 0;
@@ -593,7 +594,7 @@ export function createStoryList(root, d) {
     ];
     if (all.length) {
       // Builds older than the last loaded page would leave a hole, so entries stop there only for builds.
-      out.push(...storiesFromRuns(all, { statusOf, notesOf }), ...storiesToActOn(all, { statusOf, getSnapshot, notesOf, nowMs }));
+      out.push(...storiesFromRuns(all, { statusOf, notesOf, isAbove }), ...storiesToActOn(all, { statusOf, getSnapshot, notesOf, nowMs }));
       // The file list of a large build can be a megabyte, so only the latest three are asked for.
       const large = all.filter((r) => nowMs - endOf(r) < DAY && builtOf(r) >= 300).sort((a, b) => endOf(b) - endOf(a));
       for (const [i, r] of large.entries()) {
@@ -738,7 +739,7 @@ export function createStoryList(root, d) {
       if (d2 !== day) frag.append(node('div', 'ls-day', (day = d2)));
       frag.append(storyNode(s));
     }
-    if (!shown.length && !failed.size) frag.append(node('p', 'ls-empty', isWaiting() ? 'Loading …' : query ? 'No entry has these words.' : 'Nothing of this kind yet.'));
+    if (!shown.length && !failed.size) frag.append(node('p', 'ls-empty', isWaiting() ? 'Loading …' : query ? 'No entry has these words.' : filter === 'BUILDS' && [...runs.keys()].some(isAbove) ? 'The build at work is above. Its result comes here.' : 'Nothing of this kind yet.'));
     if (query) {
       const raw = node('button', 'ls-link', 'Search every stored line');
       raw.type = 'button';

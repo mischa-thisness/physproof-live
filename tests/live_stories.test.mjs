@@ -6,7 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { collectPictures } from '../scripts/build_live_pictures.mjs';
 import {
   STORY_FILTERS, binsOfDay, createLineStories, firstSentences, matchesStory, spanText, storiesFromDispatches, storiesFromRuns, storiesToActOn,
-  storyFromPictures, shortRef } from '../public/live_stories.js';
+  storyFromPictures } from '../public/live_stories.js';
+import { shortRef } from '../public/live_machines.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const json = (...p) => JSON.parse(fs.readFileSync(path.join(ROOT, ...p), 'utf8'));
@@ -91,6 +92,14 @@ test('builds: only an error line makes one failed, and short ones of a day share
   assert.ok(!/fail/i.test(out[2].title + out[2].body), 'a stopped build is not called failed');
   assert.equal(out[4].title, '2 short builds.');
   assert.equal(out[4].body, '1 finished, 1 ended early. 5 files compiled altogether.');
+});
+
+test('a build at work that has a row above the list is not in it a second time, and its result is', () => {
+  const run = (run_id, status) => ({ run_id, status, target: 'PhysProof.All', started_at: NOW - 98 * MIN, updated_at: NOW, tally: { built: 2280 } });
+  const tags = (runs, isAbove) => storiesFromRuns(runs, { statusOf, isAbove }).map((s) => [s.id, s.tag]);
+  const isAbove = (id) => id === 'one';
+  assert.deepEqual(tags([run('one', 'running'), run('two', 'running')], isAbove), [['rtwo', 'BUILDING']], 'one that is not above stays');
+  assert.deepEqual(tags([run('one', 'completed')], isAbove), [['rone', 'BUILT']]);
 });
 
 test('things worth doing: only builds side by side did work twice, and only a running one can be stopped', () => {
