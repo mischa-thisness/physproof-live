@@ -1040,7 +1040,7 @@ export function createDossierUi(ctx) {
           }
           const cards = [];
           if (impact) {
-            const card = panel('WHAT-IF DISCHARGE (ui.wasm)', 'dossier.whatif_open', 'md-frontier-card');
+            const card = panel('WHAT-IF DISCHARGE IMPACT (ui.wasm)', 'dossier.whatif_open', 'md-frontier-card');
             card.firstChild.append(el('span', impact.unlockedCount > 0 ? 'c-pure' : '', impact.unlockedCount > 0
               ? `+${impact.unlockedCount} trans-pure (${impact.basePct.toFixed(1)}% → ${impact.simPct.toFixed(1)}%)`
               : '+0 alone (co-blocked)'));

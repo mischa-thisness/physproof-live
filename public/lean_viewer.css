@@ -2213,7 +2213,6 @@ body.has-lv-dossier #md-gh-link {
 .md-prose-sub{color:var(--ink-2)}
 .md-note{border-left:2px solid var(--sorry);padding-left:var(--gap)}
 .md-line{display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--gap)}
-.md-contract{--gap:4px;--ctrl-x:10px}
 .md-contract .md-line{column-gap:8px}
 .md-item{display:flex;flex-direction:column;gap:2px}
 .md-item + .md-item{padding-top:var(--gap);border-top:1px solid var(--rule-lo)}
@@ -2235,14 +2234,12 @@ body.has-lv-dossier #md-gh-link {
 .md-body .g-ref-chip{border:0;padding:0;background:none;overflow-wrap:anywhere}
 .md-body .g-tag-refs{gap:2px 14px}
 .md-edges td:first-child{width:99%}
-.md-edges :is(th,td).r{white-space:nowrap}
 .md-wide td:last-child{min-width:11ch}
-.md-wide :is(th,td):last-child{padding-right:0}
-.md-edges :is(th,td):last-child{padding-right:0}
-.md-edges meter,.md-pci-part meter{appearance:none;border:0;border-radius:0;background:var(--s2);height:6px}
-.md-edges meter{width:56px;margin-right:var(--gap);background:none;direction:rtl;vertical-align:middle}
+.md-edges meter,.md-pci-part meter{appearance:none;border:0;border-radius:0;background:none;height:6px}
+.md-edges meter{width:56px;margin-right:var(--gap);direction:rtl;vertical-align:middle}
 :is(.md-edges,.md-pci-part) meter::-webkit-meter-inner-element{display:block;height:100%}
-:is(.md-edges,.md-pci-part) meter::-webkit-meter-bar{height:6px;border:0;border-radius:0;background:inherit}
+:is(.md-edges,.md-pci-part) meter::-webkit-meter-bar{height:6px;border:0;border-radius:0;background:none}
+.md-pci-part meter::-webkit-meter-bar{background:var(--s2)}
 :is(.md-edges,.md-pci-part) meter::-webkit-meter-optimum-value{border-radius:0;background:var(--live)}
 :is(.md-edges,.md-pci-part) meter::-moz-meter-bar{border-radius:0;background:var(--live)}
 .md-v3-pci-svg{display:block;width:100%;height:8px;background:var(--s2)}
@@ -2256,13 +2253,18 @@ body.has-lv-dossier #md-gh-link {
 .md-pci-part{display:grid;grid-template-columns:104px minmax(0,1fr) 72px;align-items:center;gap:var(--gap)}
 .md-pci-part meter{display:block;width:100%}
 .md-pci-lbl{color:var(--ink-2);white-space:nowrap}
-.md-pci-lbl sub{font-size:1em;vertical-align:baseline}
+.md-pci-lbl sub{font-size:var(--fs-s);line-height:0}
 .md-pci-num,.md-pci-sum{text-align:right}
 .md-pci-sum{color:var(--ink-0)}
 .md-sketch summary{color:var(--neon);cursor:pointer}
 .g-embedded-dossier > .md-path,.g-embedded-dossier > .md-actions{display:none}
 @media (max-width:767px){
-.md-wide tr > td{grid-column:1/-1}
 .md-line{grid-template-columns:84px minmax(0,1fr)}
 }
 }
+/* Outside the layer, because the shared .t-t and .pn rules that these adjust are outside it too. */
+.md-wide thead th{white-space:normal}
+.md-edges .r{white-space:nowrap}
+.md-pn .t-t tr > :last-child{padding-right:0}
+.md-contract{gap:4px}
+@media (max-width:767px){.md-wide tr > td{grid-column:1/-1}.md-edges tr{grid-template-columns:1fr auto auto}}
