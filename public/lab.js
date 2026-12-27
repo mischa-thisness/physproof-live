@@ -684,6 +684,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     { id: 'lab-tab-magic', key: 'magic', icon: 'lab-magic', label: '12 MAGIC · FARKAS' },
     { id: 'lab-tab-ym', key: 'ym', icon: 'lab-ym', label: '13 YANG-MILLS · GRIBOV' },
     { id: 'lab-tab-core', key: 'core', icon: 'soc', label: '14 CORE64 · RV64IM' },
+    { id: 'lab-tab-cone', key: 'cone', icon: 'lab-cone', label: '15 CAUSAL ORDER · O↑(1,3)' },
   ];
   const V2_LENS_ALIASES = Object.freeze({
     v2: 'campaigns',
@@ -754,6 +755,11 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   const corePanel = domEl('div', 'lab-core-panel');
   corePanel.id = 'lab-core-panel';
   corePanel.hidden = true;
+  let coneLabController = null;
+  let coneLabLoading = false;
+  const conePanel = domEl('div', 'lab-cone-panel');
+  conePanel.id = 'lab-cone-panel';
+  conePanel.hidden = true;
 
   async function ensurePiLabMounted() {
     if (piLabController || piLabLoading) return;
@@ -785,6 +791,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     magicLabController?.setPaused?.(labViewPaused || activeLabKey !== 'magic');
     ymLabController?.setPaused?.(labViewPaused || activeLabKey !== 'ym');
     coreLabController?.setPaused?.(labViewPaused || activeLabKey !== 'core');
+    coneLabController?.setPaused?.(labViewPaused || activeLabKey !== 'cone');
   }
 
   async function ensureQuestLabMounted() {
@@ -922,6 +929,20 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     }
   }
 
+  async function ensureConeLabMounted() {
+    if (coneLabController || coneLabLoading) return;
+    coneLabLoading = true;
+    try {
+      const { mountConeLabPanel } = await import(`./lab_cone.js${new URL(import.meta.url).search}`);
+      coneLabController = await mountConeLabPanel(conePanel, { onOpenSource });
+      syncChildLabPause();
+    } catch (err) {
+      conePanel.textContent = `LIGHT CONE LAB ERR: ${err.message || err}`;
+    } finally {
+      coneLabLoading = false;
+    }
+  }
+
   async function ensureExhibitsLabMounted(slug = '') {
     activeExhibitSlug = slug || '';
     if (exhibitsLabController) {
@@ -1013,6 +1034,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     magic: ['QUANTUM MAGIC · CIC₀ FARKAS', 'Quantum Contextuality, Stabilizer Polytopes & Pure-CIC₀ Farkas Magic Witnesses', 'lab.magic.scope', '/lab-magic.json'],
     ym: ['YANG-MILLS & GRIBOV · PP-0254–0256', 'Constructive Yang-Mills Area Law, FMS Higgs & 3D Singer-Gribov Horizon', 'lab.ym.scope', '/lab-ym.json'],
     core: ['RV64IM CIRCUIT · CORE64_CORRECT', 'Gate-Level RV64IM Core: core64_correct', 'lab.core.scope', '/core64.json'],
+    cone: ['CAUSAL ORDER · ISCAUSALISO_IFF', 'Causal Order Fixes Minkowski Space', 'lab.cone.scope', ''],
     v2: ['EMPIRICAL LAB v2 · 5-LENS', 'Campaigns E4/E3.5, 4 Measure Bridges & Omnibus Validation Ledger', 'lab.v2.architecture', '/lab-v2.json'],
   };
   const V2_FILES = { omnibus: '/lab-omnibus.json', campaigns: '/lab-campaigns.json', telemetry: '/lab-quest.json' };
@@ -1054,6 +1076,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     if (key === 'magic') ensureMagicLabMounted();
     if (key === 'ym') ensureYmLabMounted();
     if (key === 'core') ensureCoreLabMounted();
+    if (key === 'cone') ensureConeLabMounted();
     if (key === 'v2') ensureV2LabMounted(activeV2Lens);
   }
 
@@ -2013,8 +2036,9 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   labPanels.set('magic', magicPanel);
   labPanels.set('ym', ymPanel);
   labPanels.set('core', corePanel);
+  labPanels.set('cone', conePanel);
 
-  rootEl.append(labTabBar, toolbar, exhibitsPanel, grid, landPanel, cryptoPanel, specPanel, piPanel, questPanel, zetaPanel, v2Panel, siliconPanel, sweepPanel, gapPanel, magicPanel, ymPanel, corePanel);
+  rootEl.append(labTabBar, toolbar, exhibitsPanel, grid, landPanel, cryptoPanel, specPanel, piPanel, questPanel, zetaPanel, v2Panel, siliconPanel, sweepPanel, gapPanel, magicPanel, ymPanel, corePanel, conePanel);
   setActiveLab(initialTab || 'bell', false);
 
   return {
