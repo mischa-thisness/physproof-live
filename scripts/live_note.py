@@ -23,7 +23,11 @@ from emit_session_dispatch import ALLOWED_ROOMS, _resolve_ingest_token
 
 DRAFT = "This is a draft that nobody has reviewed yet."
 # Until work is on main, no word may sound like a result. Letters only on the left, so `x_proved` counts and `improved` does not.
-CLAIM_RE = re.compile(r"(?<![a-z])(prov(e|ing)|proof|disprov|refut|theorem|sorry|sorries|qed|q\.e\.d|verified|established|demonstrated|solved|solution|settled|breakthrough)", re.I)
+CLAIM_RE = re.compile(
+    r"(?<![a-z])(prov(e|ing)|proof|disprov|refut|theorem|sorry|sorries|qed|q\.e\.d|verified|established|demonstrated|solved|solution|settled|breakthrough"
+    r"|(?:done|holds?|closed|confirmed|shown|true)(?![a-z])|no (?:more )?axioms?(?![a-z]))",
+    re.I,
+)
 
 
 @functools.cache

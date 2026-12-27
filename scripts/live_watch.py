@@ -25,7 +25,7 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 
-from live_note import CLAIM_RE, clean, note_event, post
+from live_note import CLAIM_RE, clean, note_event, own_words, post
 
 OWNER = "mischa-thisness"
 REPOS = {
@@ -50,7 +50,8 @@ AGENT_RE = re.compile(r"(?P<claude>claude)[/-]|(?P<gemini>neon|gemini|agy|antigr
 PLAIN_RE = re.compile(r"[A-Za-z0-9 ,.;:'\"“”‘’()+\-–—/#%&×…²³⁺α-ωΑ-Ω−≤≥→é]+")
 UNSAFE_RE = re.compile(
     r"://|(^|\s)\.{0,2}/|/[^\s/]+/|\d+\.\d+\.\d+\.\d+|[0-9a-f]*:[0-9a-f]*:|\S{25,}|\b\w+\.(com|net|org|io|dev|local|us)\b"
-    r"|passw|secret|token|credential|api.?key|private|\buser\b",
+    r"|\b[a-z]+-[a-z]+-om\b|\bzima\b|passw|secret|token|credential|private|\b(pass|pin|key|keys|login|iban|user)\b"
+    r"|(\d ?){6}|%[0-9a-f]{2}|\b(?=[a-z]*\d)(?=\d*[a-z])[a-z0-9]{10,}\b",
     re.I,
 )
 SKIP_RE = re.compile(r"^(dependabot|renovate|gh-pages|backup|zima)\b")
@@ -82,6 +83,8 @@ def short(text: str, limit: int) -> str:
 
 def safe_words(raw: str, *, is_draft: bool = True) -> str:
     """The first line of `raw` in plain words, or nothing if it could hold something private or, for a draft, a claim."""
+    if not own_words():  # only the list in ~/.config/physproof-live/redact.txt knows names, so without it no words are safe
+        return ""
     line = raw.strip().split("\n")[0]
     words = plain_subject(line)
     # The rules know secrets by their first letters, so the text is checked as it came and again as it will be sent.
@@ -90,15 +93,10 @@ def safe_words(raw: str, *, is_draft: bool = True) -> str:
     return "" if is_draft and CLAIM_RE.search(words) else words
 
 
-def who_wrote(messages: list[str], branch: str) -> str:
-    """The agent that wrote the commits, or nothing."""
-    said = "\n".join(messages)
-    on = AGENT_RE.match(branch)
-    if re.search(r"^co-authored-by: *claude\b", said, re.I | re.M) or (on and on["claude"]):
-        return "Claude"
-    if re.search(r"^co-authored-by: *(gemini|antigravity)\b", said, re.I | re.M) or (on and on["gemini"]):
-        return "Antigravity"
-    return ""
+def agent_of(message: str) -> str:
+    """The agent that wrote a commit, by its own last lines, or nothing."""
+    found = re.findall(r"^co-authored-by: *(claude|gemini|antigravity)\b", message, re.I | re.M)
+    return "" if not found else "Claude" if found[-1].lower() == "claude" else "Antigravity"
 
 
 def topic_of(repo: str, branch: str, title: str = "") -> str:
@@ -112,14 +110,14 @@ def topic_of(repo: str, branch: str, title: str = "") -> str:
     return REPOS[repo]
 
 
-def push_text(messages: list[str], result: tuple[int, int] | None, *, is_main: bool, is_agent: bool = True) -> str:
+def push_text(messages: list[str], result: tuple[int, int] | None, *, is_main: bool) -> str:
     """Where a branch stands: what compiles, how many commits are new, and the latest that can be quoted."""
     parts = []
     if result:
         parts.append(f"{result[0]} of {plural(result[1], 'file')} compile in the last test.")
     mine = [m for m in messages if not re.match(r"Merge (branch|remote|pull)", m)]
     if mine:
-        said = next((words for m in reversed(mine) if (words := safe_words(m, is_draft=not is_main))), "") if is_agent else ""
+        said = next((words for m in reversed(mine) if agent_of(m) and (words := safe_words(m, is_draft=not is_main))), "")
         parts.append(f"{plural(len(mine), 'new commit')}{' on main' if is_main else ''}." + (f" The latest: {short(said, 180)}." if said else ""))
     return " ".join(" ".join(parts).split())
 
@@ -189,13 +187,15 @@ class Watch:
     def push_event(self, key: str, wait: dict) -> dict | None:
         repo, branch = key.split(":", 1)
         is_main = branch == "main"
-        agent = who_wrote(wait["messages"], branch)
-        text = push_text(wait["messages"], wait["result"], is_main=is_main, is_agent=bool(agent))
+        on = AGENT_RE.match(branch)
+        agent = next(filter(None, map(agent_of, reversed(wait["messages"]))), "") or ("Claude" if on and on["claude"] else "Antigravity" if on else "")
+        text = push_text(wait["messages"], wait["result"], is_main=is_main)
         if not text:
             return None
         if key not in self.state["topics"]:
             pulls = [] if is_main else api(f"{repo}/pulls?head={OWNER}:{branch}&state=all&per_page=1")
-            self.state["topics"][key] = topic_of(repo, branch, pulls[0]["title"] if pulls else "")
+            is_agents = bool(pulls) and "[Claude Code](" in (pulls[0].get("body") or "")
+            self.state["topics"][key] = topic_of(repo, branch, pulls[0]["title"] if is_agents else "")
         return note_event(self.state["topics"][key], text, model=agent or "GitHub", is_draft=not is_main)
 
     # -- Claude's sessions on this computer -------------------------------------------------------------------------------

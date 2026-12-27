@@ -5,12 +5,14 @@ import { runPy } from './helpers/run_py.mjs';
 
 const FAKE = `
 import base64, json, pathlib, tempfile, time
-import live_watch as w, physproof_streamd as streamd
+import live_note, live_watch as w, physproof_streamd as streamd
 refs, answers = {}, {}
 def run(*cmd, timeout=60):
     if cmd[1] == "ls-remote": return "".join(f"{sha}\\trefs/heads/{b}\\n" for b, sha in refs.get(cmd[2].split("/")[-1][:-4], {}).items())
     raise AssertionError(cmd)
 w.run = run
+w.own_words = live_note.own_words = lambda: ['Zanzibar']
+by = '\\n\\nCo-Authored-By: Claude Opus <x>'
 w.api = lambda path: answers[path]
 commit = lambda *messages: {"commits": [{"commit": {"message": m}} for m in messages]}
 `;
@@ -22,8 +24,8 @@ refs["PhysProof"] = {"main": "m1", "claude/burst-causal-action": "a1", "claude/p
 watch = w.Watch({})
 first = watch.look()
 refs["PhysProof"] = {"main": "m2", "claude/burst-causal-action": "a2", "claude/burst-causal-action-errors": "e1", "claude/project-thread-abc": "p2", "dependabot/npm": "d2"}
-answers["PhysProof/compare/m1...m2"] = commit("Merge pull request #9 from x/y", "feat(lean): The bound is proved (#9)\\n\\nCo-Authored-By: Claude <x>")
-answers["PhysProof/compare/a1...a2"] = commit("Finish the flat limit", "We proved the curved limit")
+answers["PhysProof/compare/m1...m2"] = commit("Merge pull request #9 from x/y", "feat(lean): The bound is proved (#9)" + by, "A note to myself")
+answers["PhysProof/compare/a1...a2"] = commit("Finish the flat limit" + by, "We proved the curved limit" + by)
 answers["PhysProof/compare/p1...p2"] = commit("fix: ask nobody@example.org about it")
 answers["PhysProof/contents/ERRORS.txt?ref=e1"] = {"content": base64.b64encode(b"FAIL x\\n\\npassed 17, failed 1, blocked 2 (a file)\\n").decode()}
 answers["PhysProof/commits/e1"] = commit("Compiler output")["commits"][0]
@@ -37,7 +39,7 @@ third = watch.look()
 print(json.dumps([len(first), [streamd.scrub_obj(e, [])["text"] for _, e in second], len(third)]))`);
   assert.equal(out[0], 0, 'the first look only remembers');
   assert.deepEqual(out[1], [
-    'The Lean library: 1 new commit on main. The latest: The bound is proved.',
+    'The Lean library: 2 new commits on main. The latest: The bound is proved.',
     'Causal action: 17 of 20 files compile in the last test. 2 new commits. The latest: Finish the flat limit. This is a draft that nobody has reviewed yet.',
     'The Lean library: 1 new commit. This is a draft that nobody has reviewed yet.',
   ]);
@@ -49,21 +51,24 @@ test('pushes: words that could be private or a claim are left out, and so are th
 key = "gh" + "p_" + "Zz9" * 12
 kept = ["fix(live): the list keeps what agents did (#71)", "Finish the 3+1D Poisson mean limit", "Page #lab/cone: improved labels", "Lower bound for β ≤ 2 in 1+1D"]
 private = ["password: hunter2correct", key, "fix: use " + key, "sk" + "-ant-api03-" + "Qw7" * 12, "https://bob:pa55@db.example.com/x broken", "See postgres://bob:pa55@db/x",
-    "Copy ~/Documents/x.pdf", "Read /mnt/data/x", "Look at fd7a:115c:a1e0::1", "Server 192" + ".168.7.41 is down", "Ask jane.doe@example.com", "ssh jane@host.ts.net", "Set key=hunter2", "證明"]
-claims = ["We proved it", "Disproved the conjecture", "Proof complete", "No sorry left", "Mass gap: QED", "Theorem X verified", "P_versus_NP_proved", "Proving complete", "Pr\u043eved it"]
+    "Copy ~/Documents/x.pdf", "Read /mnt/data/x", "Look at fd7a:115c:a1e0::1", "Server 192" + ".168.7.41 is down", "Ask jane.doe@example.com", "ssh jane@host.ts.net", "Set key=hunter2", "證明", "Login is jane, pass hunter2", "Zx81kQ7mPq93LtVw2Yb8 works", "Call +49 170 1234567", "Read %2Fhome%2Fjane", "A trip to Zanzibar", "Sync m-laptop-om first"]
+claims = ["We proved it", "Disproved the conjecture", "Proof complete", "No sorry left", "Mass gap: QED", "Theorem X verified", "P_versus_NP_proved", "Proving complete", "Mass gap holds", "No axioms left", "It is true for all n", "Pr\u043eved it"]
 topics = [w.topic_of("PhysProof", b, t) for b, t in [("claude/burst-" + key, ""), ("client-smith/merger", "A deal with Smith"), ("claude/burst-causal-action", "證明"), ("claude/burst-causal-action", "Ask jane.doe@example.com"), ("neon/spin-foam", ""), ("claude/x-proof-complete", "Proof complete")]]
 w.SESSIONS = pathlib.Path("/nowhere")
+words, w.own_words = w.own_words, lambda: []
+unlisted = w.safe_words(kept[1])
+w.own_words = words
 refs["PhysProof"] = {"claude/a": "1", "claude/b": "1"}
 watch = w.Watch({})
 watch.look()
 refs["PhysProof"] = {"claude/a": "2", "claude/b": "2"}
-answers["PhysProof/compare/1...2"] = commit("Tidy the names")
+answers["PhysProof/compare/1...2"] = commit("Tidy the names" + by, "My papers from Tuesday")
 answers["PhysProof/pulls?head=mischa-thisness:claude/b&state=all&per_page=1"] = []
-print(json.dumps([[w.safe_words(x) for x in kept], [w.safe_words(x) for x in private + claims], topics, [e["text"] for _, e in watch.look()]]))`);
+print(json.dumps([[w.safe_words(x) for x in kept], [w.safe_words(x) for x in private + claims] + [unlisted], topics, [e["text"] for _, e in watch.look()]]))`);
   assert.deepEqual(kept, ['The list keeps what agents did', 'Finish the 3+1D Poisson mean limit', 'Page #lab/cone: improved labels', 'Lower bound for β ≤ 2 in 1+1D']);
   assert.deepEqual(dropped.filter(Boolean), []);
   assert.deepEqual(topics, ['The Lean library', 'The Lean library', 'Causal action', 'Causal action', 'Spin foam', 'The Lean library']);
-  assert.deepEqual(crash, ['B: 1 new commit. The latest: Tidy the names. This is a draft that nobody has reviewed yet.'], 'a failed question about one branch leaves the others alone');
+  assert.deepEqual(crash, ['B: 2 new commits. The latest: Tidy the names. This is a draft that nobody has reviewed yet.'], 'a failed question about one branch leaves the others alone');
 });
 
 test('sessions: only counts, only from our repositories, and never from a session that also works elsewhere', () => {
