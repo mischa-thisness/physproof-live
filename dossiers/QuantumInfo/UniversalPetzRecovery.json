@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.QuantumInfo.UniversalPetzRecovery.ssa_tripartite_nonmarkov_negative_control"
     ],
-    "audit_notes": "A classical chain meets the equality case and a three-part state that isn't a Markov state is shown as control."
+    "audit_notes": "A product of three independent qubits meets the equality case, and a three-part state that isn't a Markov state is the control."
   },
   "literature": {
     "bib_keys": [

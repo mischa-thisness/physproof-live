@@ -28,13 +28,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Mathlib4"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. II, Ch. VI",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Ch. VI",
         "role": "Trace of product of two Hilbert-Schmidt integral operators via kernel pairing"
       },
       "direct_formalized_source": {

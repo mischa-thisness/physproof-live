@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "A tempting way to integrate against quantum projections, sampling on finer and finer grids, is wrong. A counterexample refutes it, and a correct construction is given.",
+    "plain_thesis": "A tempting way in mathematical physics to integrate against quantum projections, sampling on finer and finer grids, is wrong. A counterexample refutes it, and a correct construction is given.",
     "formal_envelope": "The counterexample puts all the weight at the single point 1/3.",
     "proof_engine": "1/3 is never of the form k / 2^n, so the grid always misses it."
   },
@@ -33,8 +33,7 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1980",
-      "ReedSimon1975"
+      "ReedSimon1980"
     ],
     "lineage": {
       "origin": {
@@ -43,8 +42,8 @@
         "role": "Introduces continuous versus Borel functional calculus."
       },
       "direct_formalized_source": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Chapter VII",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Chapter VII",
         "role": "Background for the corrected integral."
       },
       "modern_refinements": []

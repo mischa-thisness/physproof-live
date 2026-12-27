@@ -30,13 +30,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "RieffelVanDaele1977"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Ch. VIII",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Ch. VIII",
         "role": "Strong integrals of unitary groups against L1 test functions"
       },
       "direct_formalized_source": {

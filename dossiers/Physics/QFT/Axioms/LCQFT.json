@@ -35,7 +35,7 @@
     "lineage": {
       "origin": {
         "bib_key": "BrunettiFredenhagenVerch2003",
-        "ref": "Sec. 2, category Loc and locally covariant QFT",
+        "ref": "Sec. 2.2, category Man, and Def. 2.1",
         "role": "Field theory as a functor on globally hyperbolic spacetimes."
       },
       "direct_formalized_source": {

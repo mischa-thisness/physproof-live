@@ -62,7 +62,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Exact for the algebra generated on L2(R; H).",
       "where_idealization_breaks": [
-        "Says nothing about flows that are outer at every time, the case of type III factors."
+        "Says nothing about flows that are outer at every nonzero time, such as the modular flow of a type III_1 factor."
       ],
       "missing_omnibus_upgrade": null
     }

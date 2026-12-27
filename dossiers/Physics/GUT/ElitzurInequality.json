@@ -27,14 +27,14 @@
   },
   "literature": {
     "bib_keys": [
-      "Balaban1984",
+      "Elitzur1975",
       "OsterwalderSeiler1978"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Balaban1984",
-        "ref": "Sec. 1-2 Lattice gauge transformations and local symmet",
-        "role": "Rigorous lattice gauge analysis lineage"
+        "bib_key": "Elitzur1975",
+        "ref": "Phys. Rev. D 12, 3978 (1975)",
+        "role": "Local gauge symmetry cannot break spontaneously"
       },
       "direct_formalized_source": {
         "bib_key": "OsterwalderSeiler1978",

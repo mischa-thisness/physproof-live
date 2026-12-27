@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Builds indicator projections and 1D/4D pullback Borel PVMs on L2(mu).",
-    "formal_envelope": "Holds on Lp C 2 mu for any measure mu without sigma-finiteness.",
+    "formal_envelope": "Holds on the Hilbert space Lp C 2 mu for any measure mu without sigma-finiteness.",
     "proof_engine": "Lifts Set.indicator to L2 orthogonal projections and proves strong countable additivity."
   },
   "epistemic_audit": {
@@ -25,12 +25,12 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Schmudgen2012"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
+        "bib_key": "ReedSimon1980",
         "ref": "Vol. I, Ch. VII.2-VIII.3",
         "role": "Multiplication-space form of spectral projections and unitary groups"
       },

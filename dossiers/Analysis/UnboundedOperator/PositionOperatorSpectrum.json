@@ -26,7 +26,7 @@
   "literature": {
     "bib_keys": [
       "GelfandVilenkin1964",
-      "ReedSimon1975"
+      "ReedSimon1980"
     ],
     "lineage": {
       "origin": {
@@ -35,8 +35,8 @@
         "role": "Continuous spectrum of position multiplication and absence of L2-normalizable position eigenstates."
       },
       "direct_formalized_source": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. I-II, Ch. VIII.3",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Ch. VIII.3",
         "role": "Self-adjointness and purely continuous real spectrum of coordinate multiplication on L2(R)."
       },
       "modern_refinements": []

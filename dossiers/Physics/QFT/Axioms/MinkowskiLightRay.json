@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "The causal order alone shows where light runs: two events are joined by light exactly when all events between them form a chain. Every map that keeps the order both ways is continuous.",
+    "plain_thesis": "The causal order alone shows where light runs: two different events, one of which can influence the other, are joined by light exactly when all events between them form a chain. Every bijection that keeps the order both ways is continuous.",
     "formal_envelope": "Flat spacetime with three space dimensions and the causal order that includes light.",
     "proof_engine": "Shows that events between two points on a light ray lie on that ray, and builds open sets from the order."
   },

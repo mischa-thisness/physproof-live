@@ -34,8 +34,8 @@
     "lineage": {
       "origin": {
         "bib_key": "KobayashiNomizu1963",
-        "ref": "Chapter II",
-        "role": "Curvature as holonomy around small loops."
+        "ref": "Chapter II, Theorem 8.1",
+        "role": "Relates curvature to holonomy (Ambrose-Singer theorem)."
       },
       "direct_formalized_source": {
         "bib_key": "Hall2015",

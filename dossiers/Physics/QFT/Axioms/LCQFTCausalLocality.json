@@ -43,7 +43,7 @@
       },
       "direct_formalized_source": {
         "bib_key": "BrunettiFredenhagenVerch2003",
-        "ref": "Sec. 2.3, causal locality for locally covariant functor",
+        "ref": "Definition 2.1(ii) in Sec. 2.2, causal functor",
         "role": "Formulates Einstein causality via pairs of causally independent embeddings"
       },
       "modern_refinements": []

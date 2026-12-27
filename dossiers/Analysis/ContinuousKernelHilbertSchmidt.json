@@ -30,13 +30,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Mathlib4"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. II, Thm. VI.23",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Thm. VI.23",
         "role": "Characterization of Hilbert-Schmidt operators by L2 integral kernels"
       },
       "direct_formalized_source": {

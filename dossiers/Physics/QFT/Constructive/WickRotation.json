@@ -26,7 +26,7 @@
   "literature": {
     "bib_keys": [
       "OsterwalderSchrader1973",
-      "ReedSimon1975"
+      "ReedSimon1980"
     ],
     "lineage": {
       "origin": {
@@ -35,7 +35,7 @@
         "role": "Euclidean Green function axioms and Wick rotation"
       },
       "direct_formalized_source": {
-        "bib_key": "ReedSimon1975",
+        "bib_key": "ReedSimon1980",
         "ref": "Ch. VIII",
         "role": "Projection-valued measures."
       },
@@ -45,10 +45,10 @@
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Adds dyadic Borel PVM Laplace.",
-      "physlib_physlean": "Kinematics only; no PVM Laplace.",
+      "physlib_physlean": "Wick's theorem, Glimm-Jaffe axioms; no PVM Laplace.",
       "coq_rocq": "No Wightman-OS spectral gap bridge.",
       "isabelle_afp": "No PVM Laplace QFT bridge.",
-      "other_lean": "Links internal Wightman and OS."
+      "other_lean": "By its own account, OSreconstruction proves the OS theorem."
     }
   },
   "empirical": {

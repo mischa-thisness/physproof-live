@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Equates Mathlib ENNReal Lebesgue lower integrals of half open interval indicators and finite dyadic.",
+    "plain_thesis": "Equates Mathlib ENNReal Lebesgue lower integrals of half open interval indicators and finite dyadic sums with projections on a Hilbert space.",
     "formal_envelope": "Covers finite nonnegative ENNReal indicator sums over half open real intervals.",
     "proof_engine": "Indicator lower-integral evaluation, finite-sum linearity in ENNReal, and monotone dyadic."
   },
@@ -25,13 +25,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Schmudgen2012"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. II, Ch. VII",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Ch. VII",
         "role": "Lebesgue-Stieltjes integration against diagonal spectral measures <x, E(.)x>."
       },
       "direct_formalized_source": {

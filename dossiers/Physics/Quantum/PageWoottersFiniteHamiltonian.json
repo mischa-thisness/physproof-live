@@ -28,14 +28,14 @@
   },
   "literature": {
     "bib_keys": [
-      "Wheeler1990",
+      "PageWootters1983",
       "Moreva2014"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Wheeler1990",
-        "ref": "Relational time from timeless quantum constraints",
-        "role": "Stationary universe constraint motivation"
+        "bib_key": "PageWootters1983",
+        "ref": "Evolution without evolution",
+        "role": "Relational time in a stationary state"
       },
       "direct_formalized_source": {
         "bib_key": "Moreva2014",

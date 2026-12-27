@@ -34,7 +34,7 @@
     "lineage": {
       "origin": {
         "bib_key": "Ringer2019",
-        "ref": "Sec. 4.1",
+        "ref": "Sec. 4.4.1",
         "role": "Surveys proof checkers that verify themselves."
       },
       "direct_formalized_source": {
@@ -46,11 +46,11 @@
     },
     "hypothesis_delta": "Transports closedness, weakening, and typehood directly from vendored Lean4Lean.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "upstream_port",
       "mathlib4": "Denumerable/Encodable pairing primitives",
       "physlib_physlean": "none",
-      "coq_rocq": "MetaCoq typechecker soundness (fully proved).",
-      "isabelle_afp": "none",
+      "coq_rocq": "MetaCoq typechecker soundness, proved assuming strong normalization.",
+      "isabelle_afp": "Metalogic_ProofChecker: Isabelle's metalogic with a proof checker.",
       "other_lean": "Lean4Lean kernel soundness formalization"
     }
   },
@@ -109,7 +109,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "IsDefEq.weakN",
-    "informal_claim": "Under a well-formed environment (WFEnv env) and a de Bruijn-closed.",
+    "informal_claim": "In a well-formed environment and a closed context, an equality of terms still holds after the context is extended.",
     "key_tactic_idioms": [
       "intro",
       "exact",

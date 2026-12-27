@@ -25,13 +25,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Conway1990"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. I-II, spectral calculus",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Ch. VII, spectral calculus",
         "role": "Polarised off-diagonal spectral measure integral formulation"
       },
       "direct_formalized_source": {

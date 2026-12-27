@@ -25,13 +25,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. I-II, Thm. VIII.6",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Thm. VIII.6",
         "role": "Uniqueness of Borel projection-valued measures representing unbounded self-adjoint operators."
       },
       "direct_formalized_source": {

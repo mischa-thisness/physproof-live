@@ -45,12 +45,12 @@
     },
     "hypothesis_delta": "The general limit is proved elsewhere. This page gives one concrete case that reaches it.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib supplies the general tools, and we know of no matching result there.",
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Mathlib proves the general limit (tsirelson_inequality) and lists the 4 by 4 example that reaches it as still to do.",
       "physlib_physlean": "No matching result known to us.",
       "coq_rocq": "No matching result known to us.",
-      "isabelle_afp": "No matching result known to us.",
-      "other_lean": "No matching result known to us."
+      "isabelle_afp": "The AFP entry TsirelsonBound (2023) proves the limit and that the Bell state reaches it.",
+      "other_lean": "Zhao and Yu (arXiv:2604.03884) prove in Lean 4 that the Bell state reaches 2 sqrt(2)."
     }
   },
   "empirical": {
@@ -131,10 +131,10 @@
         "measured_value": "2.73",
         "error_budget": {
           "stat_1sigma": "0.02",
-          "sys_1sigma": "combined",
+          "sys_1sigma": "not_separately_reported",
           "theory_or_model_err": "none"
         },
-        "agreement_sigma": "36 errors above 2 and below 2.83",
+        "agreement_sigma": "30 standard deviations above 2, as the paper counts, and below 2.83",
         "falsifies_rivals": [
           "Prepared answers (local hidden variables)"
         ],

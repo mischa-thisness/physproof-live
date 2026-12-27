@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Compares an Apple M4 Max estimate, 1.44e11 operations per second, with Lloyd's limit.",
+    "plain_thesis": "Compares an Apple M4 Max CPU estimate, 1.44e11 operations per second, with Lloyd's limit.",
     "formal_envelope": "Checks 42 kernel declarations in UltimateLaptopTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, simp)."
   },
@@ -60,7 +60,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Compile-time Lean 4.36 kernel verification scope.",
+      "validity_envelope": "Compile-time Lean 4.37 kernel verification scope.",
       "where_idealization_breaks": [
         "Applies only within declared formal hypothesis regime."
       ],

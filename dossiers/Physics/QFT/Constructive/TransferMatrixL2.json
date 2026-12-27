@@ -31,13 +31,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "OsterwalderSeiler1978"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. II, bounded Hilbert-Schmidt/integral operators on ",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Ch. VI, Hilbert-Schmidt and integral operators",
         "role": "Operator-theoretic foundation for bounded integral kernels and unique positive square roots."
       },
       "direct_formalized_source": {

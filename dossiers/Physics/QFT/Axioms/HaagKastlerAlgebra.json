@@ -29,7 +29,7 @@
   "literature": {
     "bib_keys": [
       "Haag1996",
-      "ReedSimon1975"
+      "ReedSimon1980"
     ],
     "lineage": {
       "origin": {
@@ -38,8 +38,8 @@
         "role": "Defines Hilbert-space star-subalgebra nets over Poincare double cones"
       },
       "direct_formalized_source": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Ch. VIII, joint spectral measures for translation gener",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Ch. VIII, spectral measures of generators",
         "role": "Provides the joint four-momentum Borel PVM mass-gap formulation"
       },
       "modern_refinements": []

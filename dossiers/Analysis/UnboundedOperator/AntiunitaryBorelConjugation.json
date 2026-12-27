@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Lifts antiunitary involution conjugation to Borel spectral measures and links time-reversed unitary groups.",
+    "plain_thesis": "Lifts antiunitary involution conjugation on a Hilbert space to Borel spectral measures and links time-reversed unitary groups.",
     "formal_envelope": "Defines Commutes and conjBorelPVM, proves representsBW_conjBorelPVM, and fixes Borel projections.",
     "proof_engine": "Complex-conjugated off-diagonal Borel integration, bounded-transform uniqueness, and Stone generator differentiation."
   },
@@ -25,13 +25,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Schmudgen2012"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Thm. VIII.7-VIII.8",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Thm. VIII.7-VIII.8",
         "role": "Stone theorem and spectral projections of self-adjoint generators"
       },
       "direct_formalized_source": {

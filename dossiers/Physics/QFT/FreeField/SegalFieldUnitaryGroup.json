@@ -26,17 +26,18 @@
   "literature": {
     "bib_keys": [
       "ReedSimon1975",
+      "ReedSimon1980",
       "Haag1996"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Thm. VIII.8",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Thm. VIII.8",
         "role": "Stone bijection between self-adjoint generators and strongly continuous unitary one-parameter groups."
       },
       "direct_formalized_source": {
         "bib_key": "ReedSimon1975",
-        "ref": "Thm. VIII.7 & Thm. X.41",
+        "ref": "Vol. I, Thm. VIII.7 & Vol. II, Thm. X.41",
         "role": "Stone unitary group generation and core differentiability for the closed Segal field."
       },
       "modern_refinements": []

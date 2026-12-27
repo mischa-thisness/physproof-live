@@ -28,7 +28,7 @@
   "literature": {
     "bib_keys": [
       "OsterwalderSchrader1973",
-      "ReedSimon1975"
+      "ReedSimon1980"
     ],
     "lineage": {
       "origin": {
@@ -37,8 +37,8 @@
         "role": "Origin of the Schwinger two-point spectral Laplace bridge formalized in correlation_diag_eq_schwingerTwoPointB."
       },
       "direct_formalized_source": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. II, spectral theorem projection-valued measure bou",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Ch. VII, projection-valued measures",
         "role": "Direct operator-theoretic foundation for bounded Borel symbol estimation on spectral subspaces [Delta]."
       },
       "modern_refinements": []

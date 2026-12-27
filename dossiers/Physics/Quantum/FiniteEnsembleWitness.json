@@ -59,7 +59,7 @@
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.QDRepeatedWitnessBridge",
-        "validation_theorem": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w34_bound_ideal_matches_derived",
+        "validation_theorem": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w34_hi_pow_sum_matches_derived",
         "theory_decl": "PhysProof.FiniteEnsembleWitness.targetPOVM",
         "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
         "citation_key": "doi:10.1016/j.scib.2019.03.032"
@@ -87,7 +87,7 @@
       },
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.QDRepeatedWitnessBridge",
-        "validation_theorem": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w30_high_power_vs_boundary_one_and_two_trial_advantages_matches_derived",
+        "validation_theorem": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w4_high_power_witness_and_center_forty_trial_matches_derived",
         "theory_decl": "PhysProof.FiniteEnsembleWitness.acceptance",
         "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
         "citation_key": "doi:10.1016/j.scib.2019.03.032"
@@ -107,14 +107,14 @@
         "bib_key": "Chen2019",
         "citation_key": "doi:10.1016/j.scib.2019.03.032",
         "year": 2019,
-        "method_apparatus": "Six photons whose polarizations and paths act as one system and its environment.",
+        "method_apparatus": "The polarization of one photon is the system, and that of five others is its environment.",
         "measured_value": "0.703",
         "error_budget": {
           "stat_1sigma": "0.004",
           "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
-        "agreement_sigma": "Reproduced by mixing explicit unentangled states, so this value alone does not prove entanglement",
+        "agreement_sigma": "Reproduced by mixing states with photon 5 separate, so it does not prove that all six are entangled",
         "falsifies_rivals": [],
         "indirect_downstream": false,
         "in_physproof_omnibus": true

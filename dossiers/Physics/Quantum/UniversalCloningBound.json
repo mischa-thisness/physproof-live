@@ -44,12 +44,12 @@
     },
     "hypothesis_delta": "Six input states stand in for all directions.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "independent_reformalization",
       "mathlib4": "Mathlib supplies the general tools, and we know of no matching result there.",
       "physlib_physlean": "No matching result known to us.",
       "coq_rocq": "No matching result known to us.",
       "isabelle_afp": "No matching result known to us.",
-      "other_lean": "No matching result known to us."
+      "other_lean": "JD-Jones-ASES/qubit-cloning-lean (October 2026) proves the same bound, the same machine and its uniqueness."
     }
   },
   "empirical": {
@@ -123,7 +123,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Machines that always deliver two copies.",
       "where_idealization_breaks": [
-        "Machines that may refuse to answer can do better on the runs they keep."
+        "Inputs known in advance to lie on one circle of directions can be copied better. Refusing some runs does not help for unknown inputs."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -149,7 +149,7 @@
     {
       "hypothesis_label": "Trace-preserving CPTP constraint (choi traceLeft)",
       "formal_binder": "(C : Channel)",
-      "what_breaks_if_dropped": "A machine that may discard bad runs can exceed 5/6 on the rest.",
+      "what_breaks_if_dropped": "A map that raises the trace can score above 5/6. Discarding runs does not help, since the kept runs still average at most 5/6.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -167,7 +167,7 @@
     "si_dimensions": "1",
     "codata_or_pdg_anchor": "None, the limit is a pure number",
     "characteristic_lab_scale": "Single photons",
-    "breakdown_scale": "Runs dropped because a detector missed them",
+    "breakdown_scale": "Inputs that are not spread evenly over all directions",
     "falsification_protocol": {
       "observable_inequality": "F <= 5/6",
       "apparatus_class": "A crystal that copies photons by stimulated emission",

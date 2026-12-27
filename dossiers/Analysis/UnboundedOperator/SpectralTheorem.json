@@ -27,13 +27,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Schmudgen2012"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. I-II, Thm. VIII.6",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Thm. VIII.6",
         "role": "Unbounded self-adjoint spectral representation T = integral lambda dE(lambda) and second-moment domain."
       },
       "direct_formalized_source": {

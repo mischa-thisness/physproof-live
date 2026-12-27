@@ -25,13 +25,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "HastingsKoma2006"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. II, Spectral Theory",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Ch. VIII, Unbounded Operators",
         "role": "Spectral theory of unbounded operators."
       },
       "direct_formalized_source": {

@@ -27,15 +27,15 @@
   },
   "literature": {
     "bib_keys": [
-      "BarnumKnill2002",
+      "MassarPopescu1995",
       "PhysProof2026",
       "Ren2017"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "BarnumKnill2002",
-        "ref": "J. Math. Phys. 43, 2097",
-        "role": "Fidelity of recovered quantum states."
+        "bib_key": "MassarPopescu1995",
+        "ref": "Phys. Rev. Lett. 74, 1259",
+        "role": "Best average fidelity from measuring one unknown qubit."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",

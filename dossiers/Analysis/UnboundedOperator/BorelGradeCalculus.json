@@ -31,13 +31,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Schmudgen2012"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Thm. VII.2",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Thm. VII.2",
         "role": "Bounded Borel functional calculus and *-homomorphism properties"
       },
       "direct_formalized_source": {

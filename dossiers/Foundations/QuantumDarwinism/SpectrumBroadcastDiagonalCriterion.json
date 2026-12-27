@@ -57,7 +57,7 @@
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Coherence left between the pointer states, in bits. A perfect shared record has 0.",
+    "observable": "Coherence left in the system alone, in bits. A perfect shared record has 0, but so do other states.",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.QuantumDarwinismTest",
@@ -74,7 +74,7 @@
         "bib_key": "Chen2019",
         "citation_key": "doi:10.1016/j.scib.2019.03.032",
         "year": 2019,
-        "method_apparatus": "Six photons whose polarizations and paths act as one system and its environment.",
+        "method_apparatus": "Six photons, with the polarization of one as the system and of five as its environment.",
         "measured_value": "0.001",
         "error_budget": {
           "stat_1sigma": "0.004",
@@ -91,7 +91,7 @@
         "bib_key": "Chen2019",
         "citation_key": "doi:10.1016/j.scib.2019.03.032",
         "year": 2019,
-        "method_apparatus": "Six photons whose polarizations and paths act as one system and its environment.",
+        "method_apparatus": "Six photons, with the polarization of one as the system and of five as its environment.",
         "measured_value": "0.020",
         "error_budget": {
           "stat_1sigma": "0.006",

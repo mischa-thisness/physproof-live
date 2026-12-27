@@ -72,7 +72,7 @@
         "bib_key": "Chen2019",
         "citation_key": "doi:10.1016/j.scib.2019.03.032",
         "year": 2019,
-        "method_apparatus": "Six photons whose polarizations and paths act as one system and its environment.",
+        "method_apparatus": "The polarization of one photon is the system, and that of five others is its environment.",
         "measured_value": "0.859",
         "error_budget": {
           "stat_1sigma": "0.002",

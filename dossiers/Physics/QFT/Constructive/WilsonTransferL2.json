@@ -25,13 +25,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "OsterwalderSeiler1978"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. II, Integral operators on L2",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Sec. VI.6, Integral operators on L2",
         "role": "Boundedness and inner-product integral representation of continuous kernels."
       },
       "direct_formalized_source": {

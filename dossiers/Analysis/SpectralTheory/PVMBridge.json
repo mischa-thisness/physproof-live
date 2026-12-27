@@ -25,12 +25,12 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Conway1990"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
+        "bib_key": "ReedSimon1980",
         "ref": "Vol. I, Ch. VII–VIII",
         "role": "Continuous functional calculus and resolvent reduction of unbounded self-adjoint operators."
       },

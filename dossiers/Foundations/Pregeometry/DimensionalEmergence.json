@@ -31,13 +31,13 @@
     "lineage": {
       "origin": {
         "bib_key": "Wheeler1990",
-        "ref": "p. 3-12",
-        "role": "Foundational pregeometry and emergent dimension from binary information"
+        "ref": "\"Four No's\"",
+        "role": "View that space and time are derived. The dimension of spacetime is not discussed there."
       },
       "direct_formalized_source": {
         "bib_key": "Wheeler1990",
-        "ref": "Sec. 2-3",
-        "role": "It-from-bit participatory twenty-questions game and law-without-law thesis"
+        "ref": "\"Five Clues\"",
+        "role": "Twenty questions in its surprise version, and \"all law from no law\""
       },
       "modern_refinements": []
     },

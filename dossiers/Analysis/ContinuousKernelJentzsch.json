@@ -33,13 +33,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1978",
       "OsterwalderSeiler1978"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. IV, Thm. XIII.43 / Vol. II",
+        "bib_key": "ReedSimon1978",
+        "ref": "Vol. IV, Thm. XIII.43",
         "role": "Perron-Frobenius-Jentzsch uniqueness for positivity-improving integral kernels"
       },
       "direct_formalized_source": {

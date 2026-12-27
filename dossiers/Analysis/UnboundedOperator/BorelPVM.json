@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Defines Borel projection-valued measures on measurable real sets and builds their scalar measures, complex.",
+    "plain_thesis": "Defines Borel projection-valued measures on measurable real sets and builds their scalar and complex measures on a Hilbert space.",
     "formal_envelope": "Covers BorelPVM, countable orthogonal norm-squared summability, scalarPVMMeasureB, polarized offDiagComplexMeasureB and offDiagIntegralB, dyadic.",
     "proof_engine": "Orthogonal projection Pythagoras sums, proof irrelevance on MeasurableSet witnesses."
   },
@@ -25,13 +25,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Schmudgen2012"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Ch. VII.2",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Ch. VII.2",
         "role": "Projection-valued Borel measures and Born-rule scalar spectral measures"
       },
       "direct_formalized_source": {

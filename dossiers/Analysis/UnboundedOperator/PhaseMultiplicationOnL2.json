@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves in pure kernel that pointwise oscillatory phase multiplication defines a strongly continuous invertible isometry group.",
+    "plain_thesis": "Proves in pure kernel that pointwise oscillatory phase multiplication defines a strongly continuous invertible isometry group of linear operators.",
     "formal_envelope": "Holds on complex L2 over any measure space with measurable real frequencies, plus bounded.",
     "proof_engine": "Dominated convergence on L2 norm squares via uniform pointwise symbol bounds."
   },
@@ -25,13 +25,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Pazy1983"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. I-II, Ch. VIII.3",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Sec. VIII.3 and VIII.4",
         "role": "Unitary multiplication groups exp(-i t omega) and Stone theorem in spectral representation."
       },
       "direct_formalized_source": {

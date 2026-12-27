@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Bridges all-sets projection-valued measures to BorelPVM and proves diagonal integral positivity, monotonicity.",
-    "formal_envelope": "Proves toBorelPVM measure and integral agreement, pushforward functoriality, diagonal real-integral.",
+    "formal_envelope": "Proves toBorelPVM measure and integral agreement, pushforward functoriality and the real diagonal integral on a Hilbert space.",
     "proof_engine": "Polarization collapse on diagonal states, Bochner integral monotonicity."
   },
   "epistemic_audit": {
@@ -25,13 +25,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Schmudgen2012"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Ch. VII.2-VIII.3",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Ch. VII.2-VIII.3",
         "role": "Spectral measure pushforwards and semigroup Laplace decay bounds"
       },
       "direct_formalized_source": {

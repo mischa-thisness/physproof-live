@@ -60,11 +60,11 @@
     "observable": "Three inverse coupling strengths at the mass of the Z boson.",
     "e3_kernel_witnesses": [
       {
-        "validation_module": "PhysProof.Validation.CrossValidation",
-        "validation_theorem": "PhysProof.xval_s989_sm_gauge_couplings_and_cdf_tension_matches_derived",
+        "validation_module": "PhysProof.Validation.FundamentalConstantsTest",
+        "validation_theorem": "PhysProof.gut_normalization_weinberg_matches_derived",
         "theory_decl": "PhysProof.weinbergAngle_running",
-        "measurement_decl": "PhysProof.w_boson_mass_cms",
-        "citation_key": "doi:10.48550/arxiv.2412.13872"
+        "measurement_decl": "PhysProof.alpha2_inv_mz",
+        "citation_key": "doi:10.1093/ptep/ptac097"
       }
     ],
     "corpus_validation_links": [],
@@ -91,14 +91,14 @@
         "bib_key": "PDG2024",
         "citation_key": "doi:10.1103/physrevd.110.030001",
         "year": 2024,
-        "method_apparatus": "World average at the mass of the Z boson.",
-        "measured_value": "29.57",
+        "method_apparatus": "Computed from two world averages at the mass of the Z boson.",
+        "measured_value": "29.59",
         "error_budget": {
-          "stat_1sigma": "0.02",
+          "stat_1sigma": "0.01",
           "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
-        "agreement_sigma": "An input to the page, so it tests nothing alone",
+        "agreement_sigma": "The page uses the input 29.57, which is 0.02 lower",
         "falsifies_rivals": [],
         "indirect_downstream": false,
         "in_physproof_omnibus": true
@@ -115,7 +115,7 @@
           "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
-        "agreement_sigma": "An input to the page, so it tests nothing alone",
+        "agreement_sigma": "The page uses the rounded input 8.5, 0.4 errors away",
         "falsifies_rivals": [],
         "indirect_downstream": false,
         "in_physproof_omnibus": true
@@ -139,7 +139,7 @@
   },
   "pedagogy": {
     "physical_picture": "Three hikers start at different heights and climb or descend at steady rates. Do they all meet at one spot? With the known particles they miss each other. With extra partners they come very close.",
-    "paper_vs_kernel_trap": "Close is not exact. The page proves that even the lines with partners miss at this order, so small corrections have to do the rest.",
+    "paper_vs_kernel_trap": "Close is not exact. For the lines with partners, the page proves a miss for the rounded central values only. That miss is smaller than the measurement error.",
     "key_equation_ascii": "1/a_i(E) = 1/a_i(M_Z) + b_i/(2*pi) * ln(E/M_Z);  sin^2 = 3/8 where the first two meet",
     "glossary_anchors": [
       "e-tiers"
@@ -173,7 +173,7 @@
       "observable_inequality": "sin^2 = 0.231 at the Z mass from the two inputs",
       "apparatus_class": "Electron-positron colliders at the Z mass",
       "refuting_outcome": "A mixing value that disagrees with the two strengths",
-      "executable_check_ref": "PhysProof.xval_s989_sm_gauge_couplings_and_cdf_tension_matches_derived"
+      "executable_check_ref": "PhysProof.gut_s990_weinberg_complement_and_pdg_margin_matches_derived"
     }
   },
   "ai_rlvr": {

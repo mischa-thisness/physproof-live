@@ -27,13 +27,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Mathlib4"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. II, Ch. VI",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Ch. VI",
         "role": "Classical compact integral operator theory on L2 spaces"
       },
       "direct_formalized_source": {

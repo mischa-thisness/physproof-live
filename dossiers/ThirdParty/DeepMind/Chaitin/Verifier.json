@@ -30,14 +30,14 @@
   },
   "literature": {
     "bib_keys": [
-      "Minsky1961",
+      "Godel1931",
       "DeepMindFormalPapers2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Minsky1961",
-        "ref": "Ann. Math. 74 (1961)",
-        "role": "Effective encoding and verification of formal derivations by machines"
+        "bib_key": "Godel1931",
+        "ref": "Monatsh. Math. Phys. 38 (1931)",
+        "role": "Proof checking inside arithmetic; this verifier follows Guard's notes of 1963"
       },
       "direct_formalized_source": {
         "bib_key": "DeepMindFormalPapers2026",

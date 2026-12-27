@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Lifts maximal L2 multiplication into UnboundedOperator, proving graph closedness and equating its spectrum.",
+    "plain_thesis": "Turns maximal L2 multiplication into an unbounded operator on a Hilbert space, proving graph closedness and equating its spectrum.",
     "formal_envelope": "Measurable complex symbols on L2, requiring SigmaFinite mu for exact essential-range spectrum.",
     "proof_engine": "Bounded reciprocal mulL2 resolvents and finite-measure Weyl indicator packets."
   },
@@ -25,13 +25,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Schmudgen2012"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. II, Sec. VIII.3",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Sec. VIII.3",
         "role": "Identification of multiplication operator spectrum with essential range"
       },
       "direct_formalized_source": {

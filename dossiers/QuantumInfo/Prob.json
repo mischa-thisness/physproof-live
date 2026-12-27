@@ -26,17 +26,18 @@
   "literature": {
     "bib_keys": [
       "Wheeler1990",
+      "NielsenChuang2010",
       "Chen2019"
     ],
     "lineage": {
       "origin": {
         "bib_key": "Wheeler1990",
-        "ref": "Sec. 1-2",
-        "role": "Discrete outcome probability and information-theoretic."
+        "ref": "Abstract, \"It from Bit\"",
+        "role": "Physical quantities rest on bits, that is on yes-or-no answers."
       },
       "direct_formalized_source": {
-        "bib_key": "Wheeler1990",
-        "ref": "Ch. 11.1",
+        "bib_key": "NielsenChuang2010",
+        "ref": "Ch. 11, Entropy and information",
         "role": "Discrete Shannon entropy nonnegativity, binary coin formula, and log-cardinality upper bound."
       },
       "modern_refinements": []

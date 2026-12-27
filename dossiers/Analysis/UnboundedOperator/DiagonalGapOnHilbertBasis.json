@@ -25,13 +25,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Conway1990"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. I, Ch. VII; Vol. II, discrete gapped spectra",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Ch. VII",
         "role": "Stability of spectral gaps under closed spectral sets"
       },
       "direct_formalized_source": {

@@ -131,8 +131,8 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Constant pairwise interference scale",
-      "formal_binder": "(hscale : ∀ i, (e.cycle i).pairScale)",
-      "what_breaks_if_dropped": "A cycle with scale zero has no ratio, so the average of ratios is undefined.",
+      "formal_binder": "(hscale : ∀ i, (e.cycle i).pairScale = d)",
+      "what_breaks_if_dropped": "When the scale varies between cycles, the two averages can differ: 0 against 1/24 in the counterexample.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Quantum.SorkinEnsembleEstimator.averaging_order_counterexample",
       "witness_module": "PhysProof.Physics.Quantum.SorkinEnsembleEstimator"
