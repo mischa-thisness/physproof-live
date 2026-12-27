@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Physics.QFT.Reconstruction.BoostCovariance",
   "fingerprints": {
-    "decl_sig_sha256": "",
-    "axiom_closure_sha256": "",
-    "empirical_links_sha256": ""
+    "decl_sig_sha256": "7d498f82a47b11a7d31fd50043116c28f250a8e7ef5ef1fe8d628f0cec94b55c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
   "coverage_tier": "standard",
   "provenance": {

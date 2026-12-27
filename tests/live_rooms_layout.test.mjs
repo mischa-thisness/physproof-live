@@ -155,3 +155,47 @@ test('LIVE on a phone in Chrome: whoever has no logo is named in full, and nothi
   assert.deepEqual(seen.out, []);
   assert.match(seen.more, new RegExp(`Started by\\. ${name}\\.`));
 });
+
+for (const width of [360, 390, 430]) {
+  test(`LIVE on a phone in Chrome, ${width} pixels wide: the name of a build has a line of its own`, async (t) => {
+    const target = 'PhysProof.Validation.Shards.DeepMindGates';
+    const answers = JSON.parse(JSON.stringify(LIVE), (_, v) => (v?.run_id === 'run-b' ? { ...v, target } : v));
+    const cdp = await openLive(t, width, 844, { answers });
+    if (!cdp) return;
+    const seen = await cdp.evalJs(`(async () => {
+      const row = () => document.querySelector('#live-col-main .ls-row[data-id="rrun-b"]');
+      for (let i = 0; i < 100 && !row(); i++) await new Promise((r) => setTimeout(r, 50));
+      const [ref, time, text] = ['.ls-ref', '.ls-time', '.ls-text'].map((part) => row().querySelector(part).getBoundingClientRect());
+      return { name: row().querySelector('.ls-ref').textContent, lines: Math.round(ref.height / 18), isBelowTime: ref.top >= time.bottom - 1, isAboveText: ref.bottom <= text.top + 1 };
+    })()`);
+    assert.deepEqual(seen, { name: target, lines: 1, isBelowTime: true, isAboveText: true });
+  });
+}
+
+for (const [width, height] of [[375, 812], [1280, 800]]) {
+  test(`LIVE in Chrome, ${width} pixels wide: builds at work are above the list and not in it, and nothing moves for that`, async (t) => {
+    const targets = Array.from({ length: 10 }, (_, i) => `PhysProof.Validation.Shards.Wave${i}EmpiricalGates`);
+    const atWork = (run_id, target) => ({ ...LIVE['?message=main'].build.recent_runs[1], run_id, target, status: 'running', started_at: Date.now() - 9e6, updated_at: Date.now(), finished_at: 0 });
+    const both = [atWork('run-one', targets.join(' + ')), atWork('run-two', 'PhysProof.All')];
+    const { build } = LIVE['?message=main'];
+    const builds = LIVE['?log=builds&room=main'];
+    const answers = {
+      '?message=main': { ...LIVE['?message=main'], build: { ...build, recent_runs: [...both, ...build.recent_runs] } },
+      '?log=builds&room=main': { ...builds, runs: [...both, ...builds.runs] },
+    };
+    const cdp = await openLive(t, width, height, { answers });
+    if (!cdp) return;
+    const seen = await cdp.evalJs(`(async () => {
+      const rows = () => [...document.querySelectorAll('#live-col-main .ls-row')].map((row) => row.dataset.id);
+      for (let i = 0; i < 100 && !rows().includes('rrun-b'); i++) await new Promise((r) => setTimeout(r, 50));
+      const row = document.querySelector('#live-machines .lm-row.is-on');
+      const [name, plus, state] = ['.lm-name', '.lm-plus', '.lm-state'].map((part) => row.querySelector(part));
+      const [a, b, c] = [name, plus, state].map((el) => el.getBoundingClientRect());
+      return {
+        above: document.querySelectorAll('#live-machines .lm-row.is-on').length, inList: rows().filter((id) => /^rrun-(one|two)$/.test(id)), hasEnded: rows().includes('rrun-b'), name: name.textContent, plus: plus.textContent,
+        isWhole: plus.scrollWidth <= plus.clientWidth && a.right <= b.left && b.right <= c.left && c.right <= innerWidth, moves: window.__moves,
+      };
+    })()`);
+    assert.deepEqual(seen, { above: 2, inList: [], hasEnded: true, name: targets[0], plus: '+9', isWhole: true, moves: [] });
+  });
+}

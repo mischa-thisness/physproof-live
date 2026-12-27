@@ -1,103 +1,145 @@
-/* The top of the LIVE panel: title, tabs and the machines at work (lazy, loaded after live_intel.css) */
+/* The LIVE panel: title, rooms, machines at work, control bar and the list of entries (lazy, loaded after live_intel.css) */
 @layer responsive{
 @keyframes live-throb{0%,100%{opacity:1}50%{opacity:.35}}
-#live-pane .live-hdr,#live-pane.is-parallel .live-hdr{flex-wrap:nowrap;gap:8px;padding:5px 6px 5px 9px}
-#live-pane .live-title{flex:none;font-size:13px;font-weight:700;letter-spacing:.08em}
-#live-pane .live-hdr-ctrls{flex-wrap:nowrap;gap:6px;min-width:0}
-#live-pane .live-pane-toggles{flex:1 1 auto;flex-wrap:nowrap;gap:5px;min-width:0}
-#live-pane .live-pane-toggle{gap:5px;height:22px;min-height:22px;padding:0 7px;letter-spacing:.04em;color:var(--ink-2)}
-#live-pane .live-pane-toggle.is-streaming:not(.active){color:var(--ink-1);border-color:color-mix(in srgb,var(--pane-acc) 66%,transparent);background:color-mix(in srgb,var(--pane-acc) 8%,#000);box-shadow:0 0 9px color-mix(in srgb,var(--pane-acc) 40%,transparent)}
-#live-pane .live-pane-toggle.active{box-shadow:none}
-#live-pane .lpt-led{width:5px;height:10px;border-radius:1px}
-#live-pane .is-streaming .lpt-led{border-color:var(--pane-acc);background:var(--pane-acc);box-shadow:0 0 8px var(--pane-acc);animation:live-throb 2s ease-in-out infinite}
-.live-pane-toggle:not(.is-streaming) .lpt-led{box-shadow:none}
+/* In a low window the pane scrolls, so the list keeps a few rows. */
+#live-pane{overflow-y:auto}
+#live-pane .live-streams{min-height:180px}
+#live-pane .live-hdr,#live-pane.is-parallel .live-hdr{flex-wrap:nowrap;gap:var(--gap);padding:4px var(--gap)}
+#live-pane .live-title{flex:none;font-size:var(--fs);font-weight:500;letter-spacing:.04em}
+#live-pane .live-hdr-ctrls{flex-wrap:nowrap;gap:var(--gap);min-width:0}
+/* Rooms: a lit edge says open, a green light says that lines are coming in. */
+#live-pane .live-pane-toggles{flex:1 1 auto;flex-wrap:nowrap;gap:0;min-width:0}
+#live-pane .live-pane-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 var(--ctrl-x);border:0;border-bottom:2px solid var(--rule-hi);border-radius:0;background:none;color:var(--ink-2);white-space:nowrap}
+#live-pane .live-pane-toggle:hover{color:var(--ink-0)}
+#live-pane .live-pane-toggle.active{border-bottom-color:var(--neon);color:var(--neon)}
+#live-pane .lpt-led{flex:none;width:6px;height:6px;border:1px solid var(--rule-bright);border-radius:50%;background:none}
+#live-pane .is-streaming .lpt-led{border-color:var(--pure);background:var(--pure);animation:live-throb 2s ease-in-out infinite}
 /* One open room needs no header of its own: its tab says which it is and whether it is live */
 #live-pane:not(.is-parallel) .live-streams .live-col-hdr{display:none}
-.live-ftr-now{display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0;white-space:nowrap}
+.live-ftr-now{display:inline-flex;align-items:center;justify-content:flex-end;gap:var(--gap);min-width:0;white-space:nowrap}
 #live-pane .live-col-ftr .live-viewers{border:0;background:none;padding:0;font-weight:400;color:var(--ink-2)}
 
-.live-machines{flex:none;border-bottom:1px solid var(--rule-hi);background:#03080b;font-size:11.5px;font-variant-numeric:tabular-nums}
+.live-machines{flex:none;border-bottom:1px solid var(--rule-hi);font-size:var(--fs-s);line-height:18px;font-variant-numeric:tabular-nums}
 .live-machines[hidden]{display:none}
-.lm-row{padding:4px 9px 5px}
-.lm-row + .lm-row,.lm-fleet + .lm-row{border-top:1px solid var(--rule)}
-.live-machines b{color:var(--ink-0);font-weight:600}
-.live-machines b.is-bad{color:#fb7185}
-.lm-head{display:flex;align-items:center;gap:6px;width:100%;height:18px;padding:0;border:0;background:none;color:var(--ink-0);font:inherit;text-align:left;cursor:pointer}
+.lm-row{padding:3px var(--gap) 5px}
+.lm-row + .lm-row,.lm-fleet + .lm-row{border-top:1px solid var(--rule-lo)}
+.live-machines b{color:var(--ink-0);font-weight:500}
+.live-machines b.is-bad,.is-bad .lm-state{color:var(--ax)}
+.lm-head{display:flex;align-items:center;gap:var(--gap);width:100%;height:20px;padding:0;border:0;background:none;color:var(--ink-0);font:inherit;text-align:left;cursor:pointer}
 .lm-logo{flex:none;width:17px;height:10px}
-.lm-name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
-.lm-state{flex:none;color:var(--ink-2)}
-.is-bad .lm-state{color:#fb7185}
-.lm-clock{flex:none;color:#a5f3fc}
+.lm-name{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lm-plus{flex:none;color:var(--ink-2)}
+.lm-state{flex:none;margin-left:auto;color:var(--ink-2)}
+.lm-clock{flex:none;color:var(--ink-0)}
 .lm-head .ev-mdl-logo{flex:none}
-.lm-tape{display:flex;gap:1.5px;height:8px;margin-top:3px;overflow:hidden}
-.lm-tape i{flex:1 1 0;min-width:0;background:#1a2536}
-.lm-tape .is-ours{background:#34d399}.lm-tape .is-lib{background:#2f6f8f}.lm-tape .is-gap{background:#fbbf24}
-.lm-nums{margin-top:4px;font-size:11px;line-height:16px;color:var(--ink-3)}
-.lm-file,.lm-more p{margin:0;font-family:var(--font-prose);font-size:12.5px;line-height:17px;color:var(--ink-2)}
+.lm-tape{display:flex;gap:1px;height:6px;margin-top:2px;overflow:hidden}
+.lm-tape i{flex:1 1 0;min-width:0;background:var(--s3)}
+.lm-tape .is-ours{background:var(--pure)}.lm-tape .is-lib{background:#2f6f8f}.lm-tape .is-gap{background:var(--sorry)}
+.lm-nums{margin-top:3px;color:var(--ink-2)}
+.lm-file,.lm-more p{margin:0;color:var(--ink-2)}
 .lm-file{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* Always two lines high: names of files are long and short, and everything under them would move with each file. */
-.lm-file.is-two{min-height:34px;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
-.lm-tail{display:flex;align-items:flex-end;gap:6px}
+.lm-file.is-two{min-height:36px;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.lm-tail{display:flex;align-items:flex-end;gap:var(--gap)}
 .lm-tail .lm-file{flex:1 1 auto}
-.lm-mod,.lm-link{display:inline;margin:0;padding:0;border:0;background:none;font:inherit;text-align:left;cursor:pointer}
-.lm-mod.is-ours{color:#6ee7b7;font-weight:600}.lm-mod.is-lib{color:#7dd3fc}
+.lm-mod,.lm-link{display:inline;margin:0;padding:0;border:0;background:none;color:var(--live);font:inherit;text-align:left;overflow-wrap:anywhere;cursor:pointer}
 .lm-mod:hover,.lm-link:hover{text-decoration:underline}
-.lm-link{flex:none;font-size:12.5px;line-height:17px;font-family:var(--font-prose);color:#7dd3fc}
-.lm-more{display:flex;flex-direction:column;gap:4px;max-height:34vh;overflow-y:auto;padding:4px 0 2px}
-.lm-more .is-ours{color:#34d399}.lm-more .is-lib{color:#5ba7cc}.lm-more .is-gap{color:#fbbf24}
-.lm-fleet{display:flex;justify-content:space-between;gap:2px 8px;flex-wrap:wrap;padding:4px 9px 3px;font-size:10.5px;color:var(--ink-3)}
+.lm-link{flex:none}
+.lm-more{display:flex;flex-direction:column;gap:3px;max-height:34vh;overflow-y:auto;padding:3px 0 0;overflow-wrap:anywhere}
+.lm-more .is-ours{color:var(--pure)}.lm-more .is-lib{color:#5ba7cc}.lm-more .is-gap{color:var(--sorry)}
+.lm-fleet{display:flex;justify-content:space-between;gap:2px var(--gap);flex-wrap:wrap;padding:3px var(--gap);color:var(--ink-2)}
 
-#live-pane .live-filter-bar{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;padding:4px 9px}
+/* One bar: kinds on the left, search on the right */
+.live-ctl{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px var(--gap);padding:4px var(--gap);border-bottom:1px solid var(--rule-hi)}
+#live-pane .live-filter-bar{display:flex;flex:0 1 auto;flex-wrap:nowrap;align-items:center;gap:var(--gap);min-width:0;padding:0;border:0;background:none}
+#live-pane .live-search-bar{display:flex;align-items:center;flex:1 1 280px;gap:4px;min-width:0;padding:0;border:0;background:none}
+#live-pane .live-search-bar[hidden]{display:none}
+#live-pane .log-search-in{height:var(--ctrl-h);box-sizing:border-box}
 /* With only the visits open, the machines and filters of the other rooms say nothing about them. */
 #live-pane[data-tel-solo="1"] :is(.live-filter-bar,#live-machines),#live-pane:not([data-tel-solo="1"]) .lv-filter-bar .lf-search-btn{display:none}
-.lv-filter-bar{display:flex;align-items:center;gap:4px;padding:4px 9px;border-bottom:1px solid var(--rule-hi);background:#04060a}
-.live-filters{display:flex;flex:1 1 auto;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none}
-#live-pane .live-filters .fbtn{flex-shrink:0;height:21px;min-height:21px;padding:0 7px;border:1px solid var(--rule-hi);border-radius:var(--radius-ctrl);background:#0b0f17;color:var(--ink-2);font-size:10px;font-weight:600;letter-spacing:0}
-#live-pane .live-filters .fbtn.active{border-color:#38bdf8;background:#0b2536;color:#e0f2fe}
-#live-pane .lf-search-btn{flex:none;width:23px;height:21px;min-height:21px;margin:0}
+#live-pane[data-tel-solo="1"] .live-ctl:has(.live-search-bar[hidden]){display:none}
+.lv-filter-bar{display:flex;align-items:center;gap:var(--gap);padding:4px var(--gap);border-bottom:1px solid var(--rule-hi)}
+.live-filters{display:flex;flex:0 1 auto;flex-wrap:wrap;gap:0;min-width:0}
+.lv-filter-bar .live-filters{flex-grow:1}
+#live-pane .live-filters .fbtn{flex:none;padding:0 var(--ctrl-x);border:0;border-bottom:2px solid var(--rule-hi);border-radius:0;background:none;color:var(--ink-2)}
+#live-pane .live-filters .fbtn:hover{color:var(--ink-0)}
+#live-pane .live-filters .fbtn.active{border-bottom-color:var(--neon);color:var(--neon)}
+#live-pane .lf-search-btn{flex:none;width:var(--ctrl-h);padding:0;margin:0}
 .live-feed[hidden],.live-stories[hidden]{display:none}
-.live-stories{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;background:#000}
-.ls-day-strip{display:flex;align-items:center;gap:8px;padding:4px 9px 3px;border-bottom:1px solid var(--rule-hi);font-size:10px;font-variant-numeric:tabular-nums;color:var(--ink-3)}
+
+/* The log: one grid for the header and every row, so that the columns line up down the whole list */
+.live-stories{container:stories / inline-size;display:flex;flex-direction:column;flex:1 1 auto;min-height:0;background:var(--bg);--ls-grid:5ch 12ch minmax(16ch,26ch) minmax(0,1fr) 6ch 8ch 18px}
+.live-stories.is-visits{--ls-grid:5ch 12ch minmax(0,1fr)}
+.ls-cols,.ls-row{display:grid;grid-template-columns:var(--ls-grid);gap:0 12px;padding:3px var(--gap);font-size:var(--fs-s);line-height:18px}
+.ls-cols{flex:none;border-bottom:1px solid var(--rule-bright);color:var(--ink-2);overflow:hidden;scrollbar-gutter:stable;scrollbar-width:thin}
+.ls-c-built,.ls-c-wall,.ls-built,.ls-wall{text-align:right;font-variant-numeric:tabular-nums}
+.is-visits :is(.ls-c-ref,.ls-c-built,.ls-c-wall,.ls-c-by,.ls-ref,.ls-built,.ls-wall){display:none}
+.ls-day-strip{display:flex;align-items:center;gap:var(--gap);padding:4px var(--gap) 3px;border-bottom:1px solid var(--rule-lo);font-size:var(--fs-s);font-variant-numeric:tabular-nums;color:var(--ink-2)}
 .ls-day-strip[hidden]{display:none}
 .ls-day-strip span{flex:none}
 .ls-day-strip svg{display:block;flex:1 1 auto;min-width:0;height:18px}
-.ls-day-strip rect{fill:#1f2735}.ls-day-strip .is-on{fill:#34d399}
-.ls-list{position:relative;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#334057 #000}
-.ls-day{padding:3px 9px;border-bottom:1px solid #131924;background:#070a10;font-size:10px;line-height:13px;color:var(--ink-3)}
-.ls-row{display:grid;grid-template-columns:33px minmax(0,1fr) 16px;gap:0 6px;padding:4px 8px 5px 9px;border-bottom:1px solid #131924}
-.ls-row.is-breakthrough{background:#0d0a02}.ls-row.is-action{background:#04101a}
-.ls-time{font-size:10px;line-height:17px;font-variant-numeric:tabular-nums;color:var(--ink-3)}
-.ls-text{font-family:var(--font-prose);font-size:12.5px;line-height:17px;color:var(--ink-2);overflow-wrap:anywhere}
-.ls-text b{color:var(--ink-0);font-weight:600}
-.ls-tag{margin-right:3px;font-family:var(--font);font-size:9.5px;font-weight:700;letter-spacing:.06em;color:#94a3b8}
-.is-breakthrough .ls-tag{color:#fbbf24}.is-aha .ls-tag{color:#f9a8d4}.is-measured .ls-tag{color:#5eead4}.is-physics .ls-tag{color:#6ee7b7}
-.is-dispatch .ls-tag{color:#c4a5fd}.is-action .ls-tag{color:#7dd3fc}.is-failed .ls-tag{color:#fb7185}.is-fixed .ls-tag{color:#6ee7b7}
-.ls-by{color:var(--ink-3)}
-.ls-more,.ls-link{display:inline;margin:0;padding:0;border:0;background:none;font:inherit;color:#7dd3fc;text-decoration:none;cursor:pointer}
+.ls-day-strip rect{fill:var(--s3)}.ls-day-strip .is-on{fill:var(--pure)}.ls-day-strip .is-ours{fill:var(--rule-bright)}.ls-day-strip .is-out{fill:var(--live)}
+.ls-list{position:relative;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--rule-bright) var(--bg)}
+.ls-day{padding:2px var(--gap);border-bottom:1px solid var(--rule-lo);background:var(--s1);font-size:var(--fs-s);line-height:18px;color:var(--ink-2)}
+.ls-row{border-bottom:1px solid var(--rule-lo)}
+.ls-row:hover{background:var(--s1)}
+.ls-time{font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.ls-tag{color:var(--ink-1)}
+:is(.is-built,.is-checked,.is-fixed,.is-breakthrough) > .ls-tag{color:var(--pure)}
+.is-failed > .ls-tag{color:var(--ax)}
+.is-building > .ls-tag{color:var(--live)}
+:is(.is-stopped,.is-action,.is-gap) > .ls-tag{color:var(--sorry)}
+.ls-ref{min-width:0;margin:0;padding:0;border:0;background:none;color:var(--ink-1);font:inherit;text-align:left;text-decoration:none;overflow-wrap:anywhere}
+:is(a,button).ls-ref{color:var(--live);cursor:pointer}
+:is(a,button).ls-ref:hover{text-decoration:underline}
+.ls-text{min-width:0;color:var(--ink-1);overflow-wrap:anywhere}
+.ls-text b{color:var(--ink-0);font-weight:500}
+.ls-built{color:var(--ink-0)}.ls-wall,.ls-by{color:var(--ink-2)}
+.ls-more,.ls-link{display:inline;margin:0;padding:0;border:0;background:none;font:inherit;color:var(--live);text-decoration:none;cursor:pointer}
 .ls-more:hover,.ls-link:hover{text-decoration:underline}
-.ls-extra{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:3px 0 2px}
-.ls-extra p{margin:0}
+.ls-extra{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin:3px 0 4px;padding-left:var(--gap);border-left:1px solid var(--rule-bright);color:var(--ink-2)}
+.ls-extra p{margin:0;max-width:96ch}
 .ls-row .ev-mdl-logo{margin-top:1px}
-.is-person .ls-tag{color:#6ee7b7}.is-asked .ls-tag{color:#fbbf24}.is-search .ls-tag{color:#7dd3fc}.is-directory .ls-tag{color:#c4a5fd}.is-training .ls-tag{color:#f9a8d4}
-.ls-row.is-person{background:#04100b}.ls-row.is-asked{background:#0d0a02}
-.lv-top{padding:5px 9px 6px;border-bottom:1px solid var(--rule-hi);background:#03080b;font-size:11.5px;font-variant-numeric:tabular-nums}
-.lv-top[hidden]{display:none}
-.lv-today{display:flex;justify-content:space-between;gap:8px;line-height:18px;color:var(--ink-2)}
-.lv-today b{font-weight:600;color:var(--ink-0)}
-.lv-bar{display:flex;gap:1px;height:8px;margin-top:3px}
-.lv-bar i{flex:1 1 0;min-width:0;background:currentColor}
-.lv-bar .is-unnamed{color:#64748b}.lv-bar .is-search{color:#38bdf8}.lv-bar .is-directories{color:#a78bfa}.lv-bar .is-training{color:#f472b6}.lv-bar .is-people{color:#34d399}
-.lv-legend{display:flex;flex-wrap:wrap;gap:0 10px;margin-top:4px;font-size:11px;line-height:16px;color:var(--ink-3)}
-.lv-legend b{font-weight:600}
-.lv-legend .is-people b{color:#6ee7b7}.lv-legend .is-unnamed b{color:#c5cedb}.lv-legend .is-search b{color:#7dd3fc}.lv-legend .is-directories b{color:#c4a5fd}.lv-legend .is-training b{color:#f9a8d4}
-.lv-top .ls-extra{padding:5px 0 1px;font-family:var(--font-prose);font-size:12.5px;line-height:17px;color:var(--ink-2)}.lv-top .ls-extra b{color:var(--ink-0);font-weight:600}
-.lv-counts{display:flex;flex-direction:column;line-height:12px;text-align:right}.lv-counts b{font-weight:400;color:#38bdf8}
-.ls-day-strip .is-ours{fill:#3b475c}.ls-day-strip .is-out{fill:#38bdf8}
-.ls-empty{margin:0;padding:20px 16px;text-align:center;font-family:var(--font-prose);font-size:12.5px;color:var(--ink-2)}
+.ls-empty{margin:0;padding:12px var(--gap);font-size:var(--fs-s);color:var(--ink-2)}
+@container stories (max-width:899px){
+.live-stories > *{--ls-grid:5ch 12ch minmax(0,1fr) 6ch 7ch 18px}
+.is-visits > *{--ls-grid:5ch 12ch minmax(0,1fr)}
+.ls-c-result{display:none}
+.live-stories:not(.is-visits) .ls-text{grid-row:2;grid-column:1 / -1}
+.ls-row,.ls-cols{column-gap:6px}
+/* Without figures the reference has their room too */
+.ls-row:not(.has-figures) .ls-ref{grid-column:3 / 6}.ls-row:not(.has-figures) :is(.ls-built,.ls-wall){display:none}
+}
+@container stories (max-width:479px){.ls-cols{display:none}}
+@container stories (max-width:430px){.live-stories:not(.is-visits) > *{--ls-grid:5ch minmax(0,1fr) 6ch 7ch 18px}.live-stories:not(.is-visits) .ls-row .ls-ref{grid-row:2;grid-column:1 / -1}.live-stories:not(.is-visits) .ls-text{grid-row:3}.ls-row .ev-mdl-logo{grid-column:5}}
 
-@container live (max-width:480px){#live-pane .live-hdr{gap:5px;padding:5px 4px 5px 7px}#live-pane .live-hdr-ctrls{gap:3px}#live-pane .live-title{font-size:12px;letter-spacing:.03em}#live-pane #live-mode-group{gap:3px}#live-pane #live-mode-group .fbtn{font-size:9.5px}#live-pane .live-filters{gap:3px}#live-pane .live-filters .fbtn{padding:0 3px;font-size:9.5px}}
+/* RAW: the stored lines, without frames around their parts. The kind of a line keeps its column. */
+#live-pane .live-feed{padding:0}
+#live-pane .live-feed .ev{padding:3px var(--gap)}
+.live-feed :is(.ev-tchip,.ev-pr-badge,.ev-fc-badge,.ev-st-badge,.ev-nt-badge,.ev-tag-pill,.ev-dp-badge,.ev-dp-trig,.ev-dp-delta,.ev-dp-link,.ev-lean-pill,.ev-tag-sym,.ev-mod,.ev-lean-pkg,.ev-src-btn,.ev-pr-facet,.ev-pr-pill,.ev-loc-btn,.ev-impact-chip,.ev-fp-chip,.ev-tel-badge,.ev-code){border-color:transparent;background:none;box-shadow:none;padding-inline:0;font-weight:400;letter-spacing:0}
+.live-feed :is(.ev-tchip,.ev-pr-badge,.ev-fc-badge,.ev-st-badge,.ev-nt-badge,.ev-tag-pill,.ev-dp-badge,.ev-tag){font-weight:500}
+.live-feed .ev-meta > .ev-tag{min-width:8ch}
+.live-feed :is(.ev-dispatch,.ev-breakthrough,.ev-proved,.ev-error,.ev-sorry){background:none;box-shadow:none}
+.live-feed :is(.ev-dp-link,.ev-src-btn,.ev-loc-btn,.ev-mod):hover{background:none;text-decoration:underline}
+
+.lv-top{padding:4px var(--gap) 5px;border-bottom:1px solid var(--rule-hi);font-size:var(--fs-s);line-height:18px;font-variant-numeric:tabular-nums}
+.lv-top[hidden]{display:none}
+.lv-today{display:flex;justify-content:space-between;gap:var(--gap);color:var(--ink-2)}
+.lv-today b,.lv-legend b{font-weight:500;color:var(--ink-0)}
+.lv-bar{display:flex;gap:1px;height:6px;margin-top:2px}
+.lv-bar i{flex:1 1 0;min-width:0;background:currentColor}
+/* Shades of one color: the kinds of visitors have an order, from people to programs, but none is good or bad. */
+.lv-bar .is-people{color:var(--live)}.lv-bar .is-search{color:#2a86b8}.lv-bar .is-directories{color:#22668b}.lv-bar .is-training{color:#1d4c67}.lv-bar .is-unnamed{color:var(--rule-bright)}
+.lv-legend{display:flex;flex-wrap:wrap;gap:0 12px;margin-top:3px;color:var(--ink-2)}
+.lv-counts{display:flex;flex-direction:column;line-height:14px;text-align:right}.lv-counts b{font-weight:400;color:var(--live)}
+
+@container live (max-width:480px){#live-pane .live-hdr{gap:5px;padding:4px 4px 4px var(--gap)}#live-pane .live-hdr-ctrls{gap:3px}#live-pane .live-filter-bar{width:100%}#live-pane .live-filters{display:grid;grid-template-columns:repeat(4,auto);flex:1 1 auto}#live-pane .live-filter-bar .live-filters .fbtn{padding:0 2px}}
 /* Room for two lines, so that the list below stays put when a short description follows a long one */
-@container live (max-width:620px){.lm-file.is-two{height:34px}}
-@container live (max-width:345px){#live-pane .live-title{display:none}}
+@container live (max-width:620px){.lm-file.is-two{height:36px}#live-pane .live-filters .fbtn{padding:0 8px}}
+@container live (max-width:365px){#live-pane .live-title{display:none}}
+@container live (max-width:345px){#live-pane .live-pane-toggle{gap:3px}#live-pane .lpt-led{display:none}}
+@container live (max-width:365px){.lm-name{flex:0 0 auto;max-width:60%}.lm-name:has(+ .lm-plus){max-width:50%}.lm-state{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+@container live (min-width:1100px){.lm-file.is-two{min-height:18px;-webkit-line-clamp:1}}
+@media (max-width:640px){#live-pane .live-streams:not([data-cols="1"]):has(> #live-col-main:not([hidden])){grid-template-rows:minmax(340px,1.6fr)}}
 @media (prefers-reduced-motion:reduce){#live-pane .is-streaming .lpt-led{animation:none}}
 }

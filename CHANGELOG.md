@@ -5,6 +5,66 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.88] - 2026-12-27
+
+### Added
+- **Pages for the Proof of the Reconstruction Theorem (`dossiers/Physics/QFT/Reconstruction/`):** 16 new pages, one for each new module. They say what is ours and what comes from the public project OSreconstruction, and that the mass gap is put in, not derived.
+- **Journal Entry (`chronicle/milestones.json`):** the theorem of Osterwalder and Schrader is proved for real Bose fields with a mass gap.
+- **Source Links and Vendor Folders (`public/index_toolbar.js`, `public/lean_viewer.js`, `src/source_registry.ts`):** the two new vendored libraries, `os-reconstruction` (682 files) and `gaussian-field` (35 files).
+
+### Changed
+- **Page Data (`public/data/`):** from the full build of PhysProof `8029ab17`. 43 axioms are left, one fewer than before; 33 open proofs, as before.
+- **Texts That Called the Reconstruction an Axiom (`dossiers/`):** 12 more pages are corrected. The page on the chain of steps to Yang-Mills theory and the page on grand unification lose cut-off or outdated sentences.
+
+### Fixed
+- **Live Feed on a Phone (`public/live_panel.css`, `tests/live_rooms_layout.test.mjs`):** the name of a build has a line of its own. It broke in the middle of words in a narrow column.
+- **A Build at Work Shown Once (`public/live_stories.js`, `public/live_machines.js`, `public/live_panel.css`, `public/live_ui.js`):** the list leaves out a build that has a row above it. Its result comes to the list as before. The row above names the first target and the number of others, and "More" has them all.
+
+## [0.19.87] - 2026-12-27
+
+### Changed
+- **What Is Proved About the Processor (`public/lab_core.js`, `crates/physproof-tips/src/catalog.rs`):** `#lab/core` says that interrupts are now proved for a larger circuit that contains the one on the page, that the page runs without them, that all interrupts go to machine mode, and that the version with a timer has no Verilog. It goes online together with the interrupts in `physproof-system`.
+
+### Fixed
+- **Builds With Many Targets in the Live Feed (`public/live_stories.js`):** the REF column names the first module and how many more there are. The title has all of them.
+- **Chip Drawing on a Phone (`public/soc_ui.js`):** the legend no longer covers the top of the first row of blocks.
+- **Notes in the Live Feed (`public/live_stories.js`, `scripts/live_watch.py`):** only the first sentence of a note is its title. Commits that reach a branch by merging `main` are not counted as its own. The counts of a computer's sessions come at most every 15 minutes and are no longer called a draft.
+
+## [0.19.86] - 2026-12-27
+
+### Added
+- **Modules in Plain Words (`plain/`, `scripts/build_plain.py`, `public/plain_texts.js`, `public/data/plain-*.json`):** the rollover of a module name says in everyday words what the file is about. The page of the module has the same text and its purpose in a closed line.
+- **Source Viewer (`public/lean_viewer.js`):** a map of the declarations with their dependencies inside the file, and a view with statements only.
+- **Graph (`public/graph.js`):** a table of the open gaps and the shortest path from a module to a gap.
+- **Hardware Views (`public/riscv_ui.js`, `public/soc_ui.js`):** the OS view has a timeline of the whole run, the active page table and a trap log.
+
+### Changed
+- **Redesign of Every View (`public/app.css`, `public/index.html` and the view files):** one font, four type sizes, and one height for buttons, selects and inputs. Tables and charts with axes and units replace tiles. `data-density="dense"` on `<html>` is the one switch for the density. `app.css` holds 91 KB instead of 147, because the rules of single views moved to their lazily loaded sheets.
+- **Rollovers (`crates/physproof-tips/src/catalog.rs`, `public/tooltips.js`):** each names the thing, explains it in plain words, and then gives the technical line. About 1,800 texts are new.
+- **Navigation:** three groups with number keys. `0` opens ENGINE, and STACK moved from `0` to `B`.
+- **Module Page (`public/dossier_ui.js`):** statement and Lean signature first, then the axiom closure with its hash, metrics, hypotheses, uses and used by, falsifier, sources and open points.
+- **Journal (`public/journal.js`):** one dated table with the change of each figure. The audit catches are a table with filters.
+
+### Fixed
+- **Smaller Bugs From the December Audit (`tests/burst_*.test.mjs`):** 320 fixes in the page data, the Worker, the Wasm crates and the views. Among them: a missing figure shows a dash and not a zero; only a run that was checked says so; 95th and 99th percentiles round their rank up, as the median does; the 2D graph picks the nearest module under the pointer.
+- **Sync Job (`.github/workflows/ci.yml`):** it stops when the live `history.json` can't be fetched, instead of publishing a shorter list.
+- **Worker (`src/worker.ts`):** it refuses an empty list of dossiers, unknown telemetry fields, and a changed text for a stored lab dispatch. A file that is missing at an exact commit gives 404 instead of another version.
+
+## [0.19.85] - 2026-12-27
+
+### Added
+- **Work Without a Sender Reports to the Live Feed (`scripts/live_note.py`, `scripts/live_watch.py`, `tests/live_watch.test.mjs`):** the watcher looks at the branches of the four repositories once a minute and says how many files compile and what is new, always as a draft until it is on `main`. Of a Claude session on the same computer it sends only how many files were read, edits made and commands run. It also says how many Colab machines are at work, and when they are but nothing reaches the feed. The page shows the notes on one topic as one entry.
+
+### Fixed
+- **Live Feed (`public/live_stories.js`, `src/live_trace_room.ts`, `tests/live_agent_lines.test.mjs`):** a build at work has an entry in the list, not only a card above it. What agents did stays in the list during a long build: the server looks through 50,000 lines for each page instead of 5,000, and the page asks until it has seen a whole day. Agents that work side by side keep entries of their own.
+- **Journal on Phones (`public/journal.js`, `public/frames.js`):** a link to one entry opens the folded part that the entry is in.
+
+## [0.19.84] - 2026-12-27
+
+### Added
+- **Causal Order Fixes Minkowski Space (`#lab/cone`: `public/lab_cone.js`, `public/lab_cone.css`, `public/light_cone.js`, `tests/lab_cone.test.mjs`):** a page for the theorem `isCausalIso_iff` of PhysProof. Eight events can be dragged or moved by keyboard, and a counter shows how many of the 56 causal relations change under a boost, a dilation, a shift, a rotation or a reflection (none), under the sinh map in 1+1 dimensions (none, although it is not affine), under the same map in 2+1, a Galilei boost or a reversal of time (some). The page lists the Lean statements, the steps of the proof, what is not covered, and the sources. The plain explanations are in 21 rollovers and one closed section. The picture is an illustration, which no proof covers.
+- **Journal (`chronicle/milestones.json`):** the entry on the causal order links to the page.
+
 ## [0.19.83] - 2026-12-27
 
 ### Changed

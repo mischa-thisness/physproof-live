@@ -30,17 +30,18 @@
   },
   "literature": {
     "bib_keys": [
-      "LiebRuskai1973"
+      "LiebRuskai1973",
+      "ReebWolf2014"
     ],
     "lineage": {
       "origin": {
         "bib_key": "LiebRuskai1973",
-        "ref": "J. Math. Phys. 14, 193",
+        "ref": "J. Math. Phys. 14, 1938 (1973)",
         "role": "Foundational operator-entropy positivity guaranteeing."
       },
       "direct_formalized_source": {
-        "bib_key": "LiebRuskai1973",
-        "ref": "New J. Phys. 16, 103011, Thm. 2 and Prop. 1 (Finite-dim)",
+        "bib_key": "ReebWolf2014",
+        "ref": "New J. Phys. 16, 103011 (2014), finite-dimensional case",
         "role": "Direct source for quantum_reeb_wolf_identity and quantum_reeb_wolf_heat_identity"
       },
       "modern_refinements": []

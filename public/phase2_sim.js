@@ -182,6 +182,23 @@ export function evalLyapunovV(sys, state) {
 }
 
 /**
+ * The state after a kick, which is made smaller if it would leave the certified region V(x) <= c.
+ * A state that is already outside gets the whole kick: nothing is certified there.
+ */
+export function kickInsideCertified(sys, state, kick) {
+  const kicked = kick(state);
+  const v0 = evalLyapunovV(sys, state);
+  const vKicked = evalLyapunovV(sys, kicked);
+  if (v0 > sys.sublevel_c || vKicked <= sys.sublevel_c) return kicked;
+  // V(x + t d) = v0 + 2 b t + vd t^2. Take the t where it reaches c, a little less for rounding.
+  const d = kicked.map((x, i) => x - state[i]);
+  const vd = evalLyapunovV(sys, d);
+  const b = (vKicked - v0 - vd) / 2;
+  const t = 0.99 * ((Math.sqrt(b * b + vd * (sys.sublevel_c - v0)) - b) / vd);
+  return state.map((x, i) => x + t * d[i]);
+}
+
+/**
  * Exact verified discrete nonlinear step matching `polytope_crown_6d.py::STEP_REAL_REGISTRY`.
  */
 export function stepPhase2Dynamics(sys, state, u) {
@@ -296,9 +313,9 @@ function el(tag, cls = '', text = null, tipKey = '') {
 
 const SYS_ORDER = ['quadrotor6d', 'acrobot_hybrid4d', 'toffoli3q6d', 'lindblad2q4d', 'symplectic4d'];
 
-const DISTURBANCE_META = {
+export const DISTURBANCE_META = {
   quadrotor6d: {
-    btn: '💨 INJECT WIND GUST',
+    btn: 'INJECT WIND GUST',
     kick: (s) => [s[0] + 0.045, s[1] - 0.035, s[2] + 0.055, s[3] + 0.14, s[4] - 0.12, s[5] + 0.22],
   },
   acrobot_hybrid4d: {
@@ -306,11 +323,11 @@ const DISTURBANCE_META = {
     kick: (s) => [s[0] + 0.014, s[1] - 0.022, s[2] + 0.028, s[3] - 0.032],
   },
   toffoli3q6d: {
-    btn: '⚡ INJECT 3-QUBIT PHASE KICK',
+    btn: 'INJECT 3-QUBIT PHASE KICK',
     kick: (s) => [s[0] + 0.026, s[1] - 0.024, s[2] - 0.022, s[3] + 0.025, s[4] + 0.024, s[5] - 0.022],
   },
   lindblad2q4d: {
-    btn: '⚡ INJECT DEPHASING NOISE',
+    btn: 'INJECT DEPHASING NOISE',
     kick: (s) => [s[0] + 0.065, s[1] - 0.055, s[2] - 0.06, s[3] + 0.05],
   },
   symplectic4d: {
@@ -401,7 +418,8 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
       const candV = evalLyapunovV(sys, candNext.map((val) => (Number.isFinite(val) ? Math.max(-25, Math.min(25, val)) : 25)));
       const dvNnQ20 = Math.max(-2000000000, Math.min(2000000000, Math.round((candV - prevV0) * Q20_SCALE)));
       let decision = simplexArmed ? 0 : 2;
-      if (lratWasm && typeof lratWasm.pcbm_exec_rv64_simplex === 'function') {
+      const gateRan = typeof lratWasm?.pcbm_exec_rv64_simplex === 'function' && typeof lratWasm.simplex_last_decision === 'function';
+      if (gateRan) {
         lratWasm.pcbm_exec_rv64_simplex(
           Math.round((uNn[0] || 0) * Q20_SCALE) | 0,
           Math.round((uFb[0] || 0) * Q20_SCALE) | 0,
@@ -410,7 +428,7 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
           32768,
           simplexArmed ? 1 : 0
         );
-        decision = typeof lratWasm.simplex_last_decision === 'function' ? lratWasm.simplex_last_decision() : decision;
+        decision = lratWasm.simplex_last_decision();
       }
       const chosenU = decision === 0 ? uFb : uNn;
       execRes = {
@@ -421,7 +439,8 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
         u: chosenU,
         blocked: false,
         simplexDecision: decision,
-        engine: decision === 0 ? 'SIMPLEX_OVERRIDE_FALLBACK' : decision === 2 ? 'SIMPLEX_OPEN_LOOP_BREACH' : 'SIMPLEX_ADMITTED_NN',
+        // An armed gate that did not run has overridden nothing.
+        engine: !gateRan && simplexArmed ? 'JS_FALLBACK' : decision === 0 ? 'SIMPLEX_OVERRIDE_FALLBACK' : decision === 2 ? 'SIMPLEX_OPEN_LOOP_BREACH' : 'SIMPLEX_ADMITTED_NN',
       };
     } else {
       execRes = evalPcbmRv64Wasm(lratWasm, activePcbmBytes(), sys, curState, ctrlMode, bypassStage0);
@@ -518,11 +537,25 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
     c.fill();
   }
 
+  /** A caption that is wider than its half of the canvas goes on in the next line. */
+  function fillWrapped(c, text, x, y, maxW) {
+    let line = '';
+    for (const word of text.split(' ')) {
+      const next = line ? `${line} ${word}` : word;
+      if (line && c.measureText(next).width > maxW) {
+        c.fillText(line, x, y);
+        y += 16;
+        line = word === '·' ? '' : word;
+      } else line = next;
+    }
+    c.fillText(line, x, y);
+  }
+
   function drawFrame() {
     const sys = activeSys();
     if (!sys || !canvasEl || !ctx2d) return;
     const dpr = Math.min(2, typeof window !== 'undefined' ? (window.devicePixelRatio || 1) : 1);
-    const cssW = Math.max(320, canvasEl.clientWidth || 640);
+    const cssW = Math.max(240, canvasEl.clientWidth || 640);
     const cssH = Math.max(220, canvasEl.clientHeight || 260);
     if (canvasEl.width !== Math.round(cssW * dpr) || canvasEl.height !== Math.round(cssH * dpr)) {
       canvasEl.width = Math.round(cssW * dpr);
@@ -531,7 +564,7 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
     const c = ctx2d;
     c.save();
     c.scale(dpr, dpr);
-    c.font = '10px "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, monospace';
+    c.font = '12px "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, monospace';
     c.fillStyle = '#000000';
     c.fillRect(0, 0, cssW, cssH);
 
@@ -609,7 +642,7 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
       c.restore();
 
       c.fillStyle = '#94a3b8';
-      c.fillText(`6D QUADROTOR · x=${qx.toFixed(3)} z=${qz.toFixed(3)} θ=${th.toFixed(3)} rad`, 12, 18);
+      fillWrapped(c, `6D QUADROTOR · x=${qx.toFixed(3)} z=${qz.toFixed(3)} θ=${th.toFixed(3)} rad`, 12, 18, splitX - 20);
     } else if (sys.id === 'acrobot_hybrid4d') {
       // 4D Global Acrobot Swing-Up + Upright Catch (2-link arm around upright θ1=θ2=0)
       const baseX = cx;
@@ -672,7 +705,7 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
       c.fill();
 
       c.fillStyle = '#94a3b8';
-      c.fillText(`4D ACROBOT CATCH · θ1=${th1.toFixed(3)} θ2=${th2.toFixed(3)} ω=[${w1.toFixed(2)},${w2.toFixed(2)}]`, 12, 18);
+      fillWrapped(c, `4D ACROBOT CATCH · θ1=${th1.toFixed(3)} θ2=${th2.toFixed(3)} ω=[${w1.toFixed(2)},${w2.toFixed(2)}]`, 12, 18, splitX - 20);
     } else if (sys.id === 'toffoli3q6d') {
       // 6D 3-Qubit Toffoli Stabilizer: 3 coupled Pauli planes (x1,y1), (x2,y2), (x3,y3)
       const rad = Math.min(splitX * 0.14, cssH * 0.27);
@@ -706,7 +739,7 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
       const r2 = curState.reduce((a, b) => a + b * b, 0);
       const fidelity = Math.max(0, Math.min(1, 1 - 0.5 * r2));
       c.fillStyle = '#94a3b8';
-      c.fillText(`6D 3-QUBIT TOFFOLI STABILIZER · ${fig(sys.cert?.leaf_count)} LEAVES · F=${(fidelity * 100).toFixed(2)}%`, 12, 18);
+      fillWrapped(c, `6D 3-QUBIT TOFFOLI STABILIZER · ${fig(sys.cert?.leaf_count)} LEAVES · F=${(fidelity * 100).toFixed(2)}%`, 12, 18, splitX - 20);
     } else if (sys.id === 'lindblad2q4d') {
       // Bell-manifold coherence disk + fidelity ring
       const rad = Math.min(splitX * 0.34, cssH * 0.36);
@@ -727,7 +760,7 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
       const r2 = curState.reduce((a, b) => a + b * b, 0);
       const fidelity = Math.max(0, Math.min(1, 1 - 0.5 * r2));
       c.fillStyle = '#94a3b8';
-      c.fillText(`2-QUBIT |Φ+⟩ BELL MANIFOLD · Fidelity F=${(fidelity * 100).toFixed(2)}%`, 12, 18);
+      fillWrapped(c, `2-QUBIT |Φ+⟩ BELL MANIFOLD · Fidelity F=${(fidelity * 100).toFixed(2)}%`, 12, 18, splitX - 20);
     } else {
       // 4D Symplectic Verlet phase portraits (q1, p1) & (q2, p2)
       const rad = Math.min(splitX * 0.36, cssH * 0.36);
@@ -735,7 +768,7 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
       drawTrail(cx, cy, rad, 0, 2, phase, modeColor);
       drawTrail(cx, cy, rad, 1, 3, phase, '#38bdf8');
       c.fillStyle = '#94a3b8';
-      c.fillText(`4D SYMPLECTIC VERLET · (q1,p1) & (q2,p2) PHASE ORBIT`, 12, 18);
+      fillWrapped(c, `4D SYMPLECTIC VERLET · (q1,p1) & (q2,p2) PHASE ORBIT`, 12, 18, splitX - 20);
     }
 
     // Right viewport: Real-time Lyapunov V(x) Contraction Sparkline
@@ -744,7 +777,8 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
     const ry = 30;
     const rh = cssH - 48;
     c.fillStyle = '#94a3b8';
-    c.fillText(`LYAPUNOV V(x) = xᵀPx · ρ=${sys.rho_fraction}`, rx, 18);
+    const lyap = [`LYAPUNOV V(x) = xᵀPx · ρ=${sys.rho_fraction}`, `V = xᵀPx · ρ=${sys.rho_fraction}`, 'V = xᵀPx'];
+    c.fillText(lyap.find((t) => c.measureText(t).width <= rw + 8) || lyap[2], rx, 18);
 
     c.strokeStyle = '#1e293b';
     c.strokeRect(rx, ry, rw, rh);
@@ -836,7 +870,7 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
       b.addEventListener('click', () => {
         activeSysId = sid;
         renderShell();
-        resetSim(false);
+        resetSim(ctrlMode === 'tamper_1lsb');
       });
       sysBar.append(b);
     }
@@ -896,14 +930,14 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
     gustBtn.type = 'button';
     gustBtn.addEventListener('click', () => {
       if (!curState.length) return;
-      curState = dm.kick(curState);
+      curState = kickInsideCertified(activeSys(), curState, dm.kick);
       gustFlash = 4;
       updateMetricsDom();
       drawFrame();
     });
     const resetBtn = el('button', 'btn btn-xs', 'RESET STATE', 'p2sim.reset');
     resetBtn.type = 'button';
-    resetBtn.addEventListener('click', () => resetSim(false));
+    resetBtn.addEventListener('click', () => resetSim(ctrlMode === 'tamper_1lsb'));
     const pauseBtn = el('button', 'btn btn-xs', running ? 'PAUSE' : 'RESUME', 'p2sim.pause');
     pauseBtn.type = 'button';
     pauseBtn.addEventListener('click', () => {

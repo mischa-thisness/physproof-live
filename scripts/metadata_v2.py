@@ -668,6 +668,10 @@ _LEAN_DECL_HEAD_RE = re.compile(
     rf"(theorem|lemma|def|abbrev|structure|class|inductive|axiom|opaque|instance|example)\b(?:\s+({_LEAN_IDENT}))?",
 )
 _LEAN_NS_RE = re.compile(rf"^[ \t]*(namespace|section|end)(?:\s+({_LEAN_IDENT}))?\s*$")
+# The same with what may stand before `section`, as in `noncomputable section` or `@[expose] public section`.
+_LEAN_BLOCK_RE = re.compile(
+    rf"^[ \t]*(?:@\[[^\]]*\]\s*)*(?:(?:public|noncomputable|meta)\s+)*(namespace|section|end)(?:\s+({_LEAN_IDENT}))?\s*$"
+)
 
 
 # The start of a block comment, a line comment, or a string. A string without an end runs to the end of the file.
@@ -765,12 +769,16 @@ def _find_lean_sig_end(text: str) -> int | None:
     return None
 
 
-def extract_lean_decl_sigs_from_source(source_text: str) -> list[list[str]]:
+def extract_lean_decl_sigs_from_source(source_text: str, *, block_re: re.Pattern[str] = _LEAN_NS_RE) -> list[list[str]]:
     """Deterministically extract normalized `[qualified_name, kind, signature_norm]` rows from Lean 4 source.
 
     Comment-insensitive and line-number-insensitive, while sensitive to any declaration
     addition, removal, rename, kind change, binder edit, or result-type edit — including
     conclusions after lambda `=>` arrows and multi-line (>24 line) signatures.
+
+    The dossiers and env-manifest.json store a hash of these rows, which only has to notice a change. So the default
+    `block_re` stays as it is, although it takes the `end` of a `noncomputable section` for the end of the namespace.
+    For names to show, use `lean_decl_names`.
     """
     code = strip_lean_comments_keep_strings(source_text)
     lines = code.splitlines()
@@ -780,7 +788,7 @@ def extract_lean_decl_sigs_from_source(source_text: str) -> list[list[str]]:
     n = len(lines)
     while i < n:
         line = lines[i]
-        m_ns = _LEAN_NS_RE.match(line)
+        m_ns = block_re.match(line)
         if m_ns:
             kw, name = m_ns.group(1), m_ns.group(2) or ""
             if kw in ("namespace", "section"):
@@ -820,7 +828,7 @@ def extract_lean_decl_sigs_from_source(source_text: str) -> list[list[str]]:
                     continue
                 if _LEAN_DECL_HEAD_RE.match(nxt_line) and (len(nxt_line) - len(nxt_line.lstrip(" \t"))) == 0:
                     break
-                if _LEAN_NS_RE.match(nxt_line):
+                if block_re.match(nxt_line):
                     break
                 chunks.append(nxt_line)
                 joined_so_far = "\n".join(chunks)
@@ -840,6 +848,11 @@ def extract_lean_decl_sigs_from_source(source_text: str) -> list[list[str]]:
     return rows
 
 
+def lean_decl_names(source_text: str) -> list[str]:
+    """The full names of the declarations in a Lean file, for a module without a current list from Lean."""
+    return [row[0] for row in extract_lean_decl_sigs_from_source(source_text, block_re=_LEAN_BLOCK_RE)]
+
+
 def compute_lean_decl_sig_sha256(source_text: str) -> str:
     """Compute canonical SHA-256 of normalized live Lean AST declaration signatures."""
     return sha256_canonical(extract_lean_decl_sigs_from_source(source_text))
@@ -848,7 +861,7 @@ def compute_lean_decl_sig_sha256(source_text: str) -> str:
 def merge_decl_names(stored: list[str], parsed: list[str], *, unchanged: bool) -> list[str]:
     """Declaration names for a module page: the stored list, which comes from Lean, plus the parsed names once the source has moved on.
 
-    The source parser misnames some declarations (after a `mutual` or `noncomputable section` block, with `_root_.`, or
+    The source parser misnames some declarations (after a `mutual` block, with `_root_.`, or
     with a final `?`), so it must not add to a list whose module still has the same declarations.
     """
     if stored and unchanged:
@@ -1138,24 +1151,11 @@ def _compute_nmi(labels_a: list[str | int], labels_b: list[str | int]) -> float:
     return max(0.0, min(1.0, (2.0 * mi) / (ha + hb)))
 
 
-def _louvain_modularity(
-    n_nodes: int,
-    adj: list[dict[int, float]],
-    seed: int,
-    max_passes: int = 12,
-) -> tuple[list[int], float]:
-    """Deterministic pure-Python Louvain modularity optimization (1-level + coarsening)."""
-    if n_nodes == 0:
-        return [], 0.0
-    k_node = [sum(nbrs.values()) for nbrs in adj]
-    two_m = sum(k_node)
-    if two_m <= 1e-12:
-        return list(range(n_nodes)), 0.0
-
-    rng = random.Random(seed)
-    comm = list(range(n_nodes))
+def _louvain_local_moves(adj: list[dict[int, float]], k_node: list[float], two_m: float, rng: random.Random, max_passes: int) -> list[int]:
+    """First phase of Louvain: move single nodes to the neighbouring community with the largest gain, until none moves."""
+    comm = list(range(len(adj)))
     tot_w = list(k_node)
-    order = list(range(n_nodes))
+    order = list(range(len(adj)))
 
     for _ in range(max_passes):
         moved = False
@@ -1183,6 +1183,38 @@ def _louvain_modularity(
                 moved = True
         if not moved:
             break
+    return comm
+
+
+def _louvain_modularity(
+    n_nodes: int,
+    adj: list[dict[int, float]],
+    seed: int,
+    max_passes: int = 12,
+) -> tuple[list[int], float]:
+    """Deterministic pure-Python Louvain modularity optimization: local moves, then the same on the graph of communities, until nothing merges."""
+    if n_nodes == 0:
+        return [], 0.0
+    k_node = [sum(nbrs.values()) for nbrs in adj]
+    two_m = sum(k_node)
+    if two_m <= 1e-12:
+        return list(range(n_nodes)), 0.0
+
+    rng = random.Random(seed)
+    comm = list(range(n_nodes))
+    level_adj = adj
+    while True:
+        level_comm = _louvain_local_moves(level_adj, [sum(nbrs.values()) for nbrs in level_adj], two_m, rng, max_passes)
+        ids = {c: i for i, c in enumerate(dict.fromkeys(level_comm))}
+        if len(ids) == len(level_adj):
+            break
+        comm = [ids[level_comm[c]] for c in comm]
+        # Each community becomes one node. The weight inside it stays as a loop, so that the total does not change.
+        merged: list[dict[int, float]] = [defaultdict(float) for _ in ids]
+        for u, nbrs in enumerate(level_adj):
+            for v, w in nbrs.items():
+                merged[ids[level_comm[u]]][ids[level_comm[v]]] += w
+        level_adj = merged
 
     # Relabel deterministically 0..C-1 by first appearance
     remap: dict[int, int] = {}
@@ -1451,6 +1483,17 @@ def _tokenize_ident(s: str) -> set[str]:
     return {p.lower() for p in parts if len(p) >= 3 and p.lower() not in stop}
 
 
+def _read_json_object(path: Path) -> dict[str, Any]:
+    """A dossier or a dossier shard. A broken one stops the run, or an older copy would be published in its place without a word."""
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as err:
+        raise SystemExit(f"{path} is not valid JSON: {err}") from None
+    if not isinstance(doc, dict):
+        raise SystemExit(f"{path} is not a JSON object")
+    return doc
+
+
 def build_metadata_v2_and_pplg(
     *,
     repo: Path,
@@ -1508,20 +1551,17 @@ def build_metadata_v2_and_pplg(
     for sdir in (out_dir, default_data_dir):
         if sdir.is_dir():
             for sp in sorted(sdir.glob("dossier-*.json")):
-                try:
-                    sdoc = json.loads(sp.read_text(encoding="utf-8"))
-                    for mp, ment in (sdoc.get("modules") or {}).items():
-                        if mp not in active_mod_paths:
-                            continue
-                        if isinstance(ment, dict):
-                            kt_prev = ment.get("kernel_truth") if isinstance(ment.get("kernel_truth"), dict) else {}
-                            ek_prev = ment.get("empirical_kernel") if isinstance(ment.get("empirical_kernel"), dict) else {}
-                            if mp not in prev_shard_kt and kt_prev:
-                                prev_shard_kt[mp] = kt_prev
-                            if mp not in prev_shard_rd and isinstance(ment.get("research_dossier"), dict):
-                                prev_shard_rd[mp] = hydrate_wire_dossier(ment["research_dossier"], mp, kt_prev, ek_prev)
-                except Exception:
-                    pass
+                sdoc = _read_json_object(sp)
+                for mp, ment in (sdoc.get("modules") or {}).items():
+                    if mp not in active_mod_paths:
+                        continue
+                    if isinstance(ment, dict):
+                        kt_prev = ment.get("kernel_truth") if isinstance(ment.get("kernel_truth"), dict) else {}
+                        ek_prev = ment.get("empirical_kernel") if isinstance(ment.get("empirical_kernel"), dict) else {}
+                        if mp not in prev_shard_kt and kt_prev:
+                            prev_shard_kt[mp] = kt_prev
+                        if mp not in prev_shard_rd and isinstance(ment.get("research_dossier"), dict):
+                            prev_shard_rd[mp] = hydrate_wire_dossier(ment["research_dossier"], mp, kt_prev, ek_prev)
 
     # 2. Load Engine 2B build-profile.json
     build_profiles: dict[str, dict[str, Any]] = {}
@@ -1572,12 +1612,9 @@ def build_metadata_v2_and_pplg(
         for dp in sorted(ddir.rglob("*.json")):
             if dp.name.startswith("schema."):
                 continue
-            try:
-                ddoc = json.loads(dp.read_text(encoding="utf-8"))
-                if isinstance(ddoc, dict) and ddoc.get("module"):
-                    layer3_by_mod[str(ddoc["module"])] = ddoc
-            except Exception:
-                pass
+            ddoc = _read_json_object(dp)
+            if ddoc.get("module"):
+                layer3_by_mod[str(ddoc["module"])] = ddoc
     for mp, rd in prev_shard_rd.items():
         if mp not in layer3_by_mod:
             layer3_by_mod[mp] = rd
@@ -1743,8 +1780,9 @@ def build_metadata_v2_and_pplg(
         else:
             prev_names = [str(x) for x in (rm.get("declNames") or prev_kt.get("decl_names") or [])]
             if src_text is not None:
-                live_names = [row[0] for row in live_decl_sigs if row]
-                decl_names = merge_decl_names(prev_names, live_names, unchanged=rm.get("astDeclSigSha256") == ast_decl_sig_sha)
+                unchanged = rm.get("astDeclSigSha256") == ast_decl_sig_sha
+                live_names = [] if prev_names and unchanged else lean_decl_names(src_text)
+                decl_names = merge_decl_names(prev_names, live_names, unchanged=unchanged)
                 decl_sig_sha = ast_decl_sig_sha
             else:
                 decl_names = prev_names
@@ -2283,7 +2321,8 @@ def build_metadata_v2_and_pplg(
         axioms_known = cmm["axioms"] is not None
         axioms_list = cmm["axioms"] or []
         std_axioms = {"propext", "Classical.choice", "Quot.sound"}
-        custom_axioms = [a for a in axioms_list if a not in std_axioms and not a.startswith("Lean.ofReduce")]
+        # `sorryAx` is counted by `has_sorry`, which has a factor of its own.
+        custom_axioms = [a for a in axioms_list if a not in std_axioms and a != "sorryAx" and not a.startswith("Lean.ofReduce")]
         has_opaque_placeholder = any(a.endswith(".placeholder") or "Holds" in a for a in custom_axioms)
         has_sorry = (m.get("sorrys", 0) > 0) or ("sorryAx" in axioms_list)
         has_toy_or_stmt = primary_grade in ("toy_model", "statement_only") or any(

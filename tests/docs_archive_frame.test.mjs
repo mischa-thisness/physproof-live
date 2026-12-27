@@ -19,7 +19,7 @@ import {
   searchDocsCatalog,
   sortDocs,
 } from '../public/docs_data.js';
-import { filesOnDisk, siblingFiles } from './helpers/siblings.mjs';
+import { filesOnDisk, siblingDir, siblingFiles } from './helpers/siblings.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
@@ -106,17 +106,24 @@ test('Docs Archive: recency sorting, date formatting, buckets & multi-field sear
   assert.ok(ALL_DOCS.every((d) => ['physproof', 'system', 'live', 'forge'].includes(d.repo)), 'ALL_DOCS must only use canonical 4-repo IDs (no phantom metal repo)');
 });
 
-test('Docs Archive: 100% bidirectional on-disk existence, GitHub icon click safety & viewer navigation guards', async () => {
+test('Docs Archive: 100% bidirectional on-disk existence, GitHub icon click safety & viewer navigation guards', async (t) => {
   const repoDirs = {
-    physproof: path.resolve(ROOT, '..', 'PhysProof'),
-    system: path.resolve(ROOT, '..', 'physproof-system'),
+    physproof: siblingDir(ROOT, 'PhysProof'),
+    system: siblingDir(ROOT, 'physproof-system'),
     live: ROOT,
-    forge: path.resolve(ROOT, '..', 'physproof-forge'),
+    forge: siblingDir(ROOT, 'physproof-forge'),
   };
   const repos = new Map(Object.entries(repoDirs).map(([id, dir]) => [id, id === 'live' ? filesOnDisk(dir) : siblingFiles(dir)]));
-  for (const doc of ALL_DOCS) {
-    const repo = repos.get(doc.repo);
-    if (repo) assert.ok(repo.has(doc.path), `Indexed doc missing: ${doc.repo}:${doc.path} (looked in ${repo.version})`);
+  for (const [id, repo] of repos) {
+    if (!repo) {
+      t.diagnostic(`NOT CHECKED: the documents of ${id}, because that repository is not here`);
+      continue;
+    }
+    const indexed = ALL_DOCS.filter((doc) => doc.repo === id).map((doc) => doc.path);
+    for (const rel of indexed) assert.ok(repo.has(rel), `Indexed doc missing: ${id}:${rel} (looked in ${repo.version})`);
+    // The other direction, for the documents that docs_data.js promises to index. docs/shared/ holds parts of other documents.
+    const promised = [...repo.under('docs').filter((rel) => rel.endsWith('.md') && !rel.startsWith('docs/shared/')), 'TRUST.md'];
+    assert.deepEqual(promised.filter((rel) => !indexed.includes(rel)), [], `${id}: documents that public/docs_data.js does not index (looked in ${repo.version})`);
   }
 
   // Verify app.js only intercepts [data-doc-repo][data-doc-path] so docs_catalog.js GitHub ↗ icon is never swallowed
@@ -150,7 +157,7 @@ test('Docs Archive: 100% bidirectional on-disk existence, GitHub icon click safe
   assert.equal(classifyBacktickIdentifier('lakefile.toml', 'system'), null, 'Multi-package physproof-system has no root lakefile.toml and must not link');
   assert.equal(classifyBacktickIdentifier('lakefile.toml', 'live'), null, 'physproof-live has no lakefile.toml and must not link');
   const journalSrc = fs.readFileSync(path.join(ROOT, 'public', 'journal.js'), 'utf8');
-  assert.ok(journalSrc.includes("if (ev.target?.closest?.('[data-doc-repo]')) return;"), 'journal.js must not re-render cards when clicking article doc buttons');
+  assert.ok(journalSrc.includes("if (ev.target?.closest?.('a, button:not(.j-open)')"), 'journal.js must not open or close a row when clicking article doc buttons');
   assert.equal(
     classifyBacktickIdentifier('PhysProofISA.ItsCrypto.wcMac61')?.href,
     'ppl-src::PhysProofISA.ItsCrypto#decl=wcMac61',

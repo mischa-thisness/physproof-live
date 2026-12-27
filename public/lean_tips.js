@@ -147,7 +147,23 @@ export function syncLeanRowsIndex() {
   }
 }
 
-export function formatLeanHoverTip(rawQuery, cat = leanCatalog) {
+/**
+ * The entry with this full name, or the one with the same last part if it can be the same theorem: the rest of the name,
+ * or the module `mod` that the page gave for a bare name, has to fit it too.
+ */
+function findByName(map, name, mod) {
+  const leaf = name.split('.').pop();
+  const hit = map?.get(name) || map?.get(leaf);
+  if (!hit) return null;
+  const decl = hit.decl || hit.theorem || hit.name || '';
+  if ([hit.id, hit.key, decl].includes(name)) return hit;
+  const scope = name === leaf ? mod : name.slice(0, -leaf.length - 1);
+  const home = hit.module || hit.physproof_module || '';
+  const fits = !scope || `.${decl}`.endsWith(`.${scope}.${leaf}`) || `.${home}`.endsWith(`.${scope}`) || scope.startsWith(`${home}.`);
+  return fits ? hit : null;
+}
+
+export function formatLeanHoverTip(rawQuery, cat = leanCatalog, mod = '') {
   let q = String(rawQuery || '').trim();
   if (!q) return null;
   q = q.replace(/^[`'"(\[]+|[`'")\],;]+$/g, '').trim();
@@ -157,7 +173,7 @@ export function formatLeanHoverTip(rawQuery, cat = leanCatalog) {
   const leaf = dotted.split('.').pop() || dotted;
 
   // 1. Exact PP-XXXX theorem declaration / pillar tag match
-  const tagHit = cat.tagByDecl?.get(dotted) || cat.tagByDecl?.get(leaf);
+  const tagHit = findByName(cat.tagByDecl, dotted, mod);
   if (tagHit) {
     const modRow = tagHit.module ? cat.rowByPath?.get(tagHit.module) : null;
     const scopeLine = tagHit.scope?.detail
@@ -179,7 +195,7 @@ export function formatLeanHoverTip(rawQuery, cat = leanCatalog) {
   }
 
   // 2. Exact nanoda_lib kernel-verified proof declaration match (Physics, OS, Silicon, Control, Lab)
-  const proofHit = cat.proofByDecl?.get(dotted) || cat.proofByDecl?.get(leaf);
+  const proofHit = findByName(cat.proofByDecl, dotted, mod);
   if (proofHit) {
     const modRow = proofHit.module ? cat.rowByPath?.get(proofHit.module) : null;
     const rawDesc = proofHit.summary || proofHit.desc || proofHit.title || modRow?.desc || 'Independent nanoda_lib 0.4.33 kernel-verified Lean 4 proof closure.';
@@ -195,7 +211,7 @@ export function formatLeanHoverTip(rawQuery, cat = leanCatalog) {
   }
 
   // 3. Exact Lean OS security theorem match (PhysProofOS.*)
-  const osHit = cat.osThmByName?.get(dotted) || cat.osThmByName?.get(leaf);
+  const osHit = findByName(cat.osThmByName, dotted, mod);
   if (osHit) {
     const desc = osHit.property || `Formally verified Lean OS security theorem in ${osHit.module || 'PhysProofOS'}.`;
     const { axioms } = osHit;
@@ -213,7 +229,7 @@ export function formatLeanHoverTip(rawQuery, cat = leanCatalog) {
   }
 
   // 4. Exact Silicon / RTL theorem bridge match (PhysProofSoC.*)
-  const socHit = cat.socByName?.get(dotted) || cat.socByName?.get(leaf);
+  const socHit = findByName(cat.socByName, dotted, mod);
   if (socHit && (socHit.theorem || socHit.decl) && !cat.rowByPath?.has(dotted)) {
     const linkedProof = socHit.proof_key ? cat.proofByDecl?.get(socHit.proof_key) : null;
     const blk = socHit.label || socHit.block || socHit.rtl_block || 'PhysProof-SoC';
@@ -303,6 +319,12 @@ export function formatLeanHoverTip(rawQuery, cat = leanCatalog) {
   return null;
 }
 
+/** Names the module that a tip is about, so that tooltips.js can put its own plain text in place of the general one. */
+function withModule(hit, query) {
+  const row = hit && (leanCatalog.rowByPath.get(query) || leanCatalog.rowByShort.get(query) || leanCatalog.rowByPath.get(hit.title));
+  return row ? { ...hit, module: { path: row.path, area: row.area } } : hit;
+}
+
 export function resolveLeanElement(el) {
   if (!el || el.nodeType !== 1) return null;
   const ds = el.dataset || {};
@@ -313,11 +335,11 @@ export function resolveLeanElement(el) {
   syncLeanRowsIndex();
 
   if (ds.leanDecl) {
-    const hit = formatLeanHoverTip(ds.leanDecl, leanCatalog);
+    const hit = formatLeanHoverTip(ds.leanDecl, leanCatalog, ds.leanMod);
     if (hit) return hit;
   }
   if (ds.leanMod) {
-    const hit = formatLeanHoverTip(ds.leanMod, leanCatalog);
+    const hit = withModule(formatLeanHoverTip(ds.leanMod, leanCatalog), ds.leanMod);
     if (hit) {
       if (ds.leanDecl && !hit.title.includes(ds.leanDecl)) {
         return { ...hit, title: `${ds.leanMod} · ${ds.leanDecl}` };
@@ -334,7 +356,7 @@ export function resolveLeanElement(el) {
   }
   const txt = (el.textContent || '').trim();
   if (txt) {
-    const hit = formatLeanHoverTip(txt, leanCatalog);
+    const hit = withModule(formatLeanHoverTip(txt, leanCatalog), txt);
     if (hit) return hit;
   }
   return null;

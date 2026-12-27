@@ -6,8 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { collectPictures } from '../scripts/build_live_pictures.mjs';
 import {
   STORY_FILTERS, binsOfDay, createLineStories, firstSentences, matchesStory, spanText, storiesFromDispatches, storiesFromRuns, storiesToActOn,
-  storyFromPictures,
-} from '../public/live_stories.js';
+  storyFromPictures } from '../public/live_stories.js';
+import { shortRef } from '../public/live_machines.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const json = (...p) => JSON.parse(fs.readFileSync(path.join(ROOT, ...p), 'utf8'));
@@ -47,6 +47,12 @@ test('filters: a breakthrough is an aha moment and physics, and words must all b
   assert.ok(matchesStory(s, 'ALL', 'grid quarks') && !matchesStory(s, 'ALL', 'grid leptons'));
 });
 
+test('a build with many targets takes one name and a count in its column', () => {
+  assert.equal(shortRef('PhysProof.Validation.Shards.Wave1Gates + PhysProof.Validation.Shards.Wave2AGates + PhysProof.All'), 'PhysProof.Validation.Shards.Wave1Gates +2');
+  assert.equal(shortRef('PhysProof.All'), 'PhysProof.All');
+  assert.equal(shortRef(undefined), '');
+});
+
 test('times and first sentences', () => {
   assert.deepEqual([spanText(45e3), spanText(61e3), spanText(24 * MIN), spanText(205 * MIN)], ['45 s', '1 min 1 s', '24 min', '3 h 25 min']);
   assert.deepEqual(firstSentences('One. Two is longer. Three.', 20), ['One. Two is longer.', 'Three.']);
@@ -78,11 +84,22 @@ test('builds: only an error line makes one failed, and short ones of a day share
     run('ok', 'completed', 2280, 98), run('gate', 'completed', 1, 24, 'PhysProof.Validation.RootGates'), run('cut', 'failed', 40, 30), run('bad', 'failed', 40, 30),
     run('s1', 'completed', 3, 1), run('s2', 'failed', 2, 1), run('now', 'running', 500, 30), run('empty', 'completed', 0, 30),
   ], { statusOf, notesOf: (id) => notes[id] });
+  const [now] = out.splice(out.findIndex((s) => s.id === 'rnow'), 1);
+  assert.deepEqual([now.tag, now.body, now.ts], ['BUILDING', '500 files so far, after 30 min.', NOW], 'one at work has an entry too');
+  assert.match(now.title, /is compiling\.$/);
   assert.deepEqual(out.map((s) => [s.id.slice(0, 5), s.tag]), [['rok', 'BUILT'], ['rgate', 'CHECKED'], ['rcut', 'STOPPED'], ['rbad', 'FAILED'], [out[4].id.slice(0, 5), 'BUILT']]);
   assert.equal(out[0].body, '2,280 files in 1 h 38 min.');
   assert.ok(!/fail/i.test(out[2].title + out[2].body), 'a stopped build is not called failed');
   assert.equal(out[4].title, '2 short builds.');
   assert.equal(out[4].body, '1 finished, 1 ended early. 5 files compiled altogether.');
+});
+
+test('a build at work that has a row above the list is not in it a second time, and its result is', () => {
+  const run = (run_id, status) => ({ run_id, status, target: 'PhysProof.All', started_at: NOW - 98 * MIN, updated_at: NOW, tally: { built: 2280 } });
+  const tags = (runs, isAbove) => storiesFromRuns(runs, { statusOf, isAbove }).map((s) => [s.id, s.tag]);
+  const isAbove = (id) => id === 'one';
+  assert.deepEqual(tags([run('one', 'running'), run('two', 'running')], isAbove), [['rtwo', 'BUILDING']], 'one that is not above stays');
+  assert.deepEqual(tags([run('one', 'completed')], isAbove), [['rone', 'BUILT']]);
 });
 
 test('things worth doing: only builds side by side did work twice, and only a running one can be stopped', () => {
@@ -113,6 +130,26 @@ test('lines: broken axiom lists are joined, tries are counted, and agents have s
   assert.equal(got.WORK.title, 'The bound was too weak. A better one follows.');
   assert.equal(got.WORK.body, '1 file read, 1 command.');
   assert.equal(Object.keys(got).length, 3, 'a file that never failed is no news');
+});
+
+test('lines: agents at work side by side keep their own entries, and every topic of notes has one', () => {
+  const lines = createLineStories('main');
+  const ev = (seq, model, text, module = 'PhysProof.All') => lines.note({ seq, ts: NOW + seq * MIN, kind: 'thinking', text, model, module });
+  ev(1, 'Gemini', 'First thought.');
+  ev(2, 'Claude', 'Open axioms: 3 of 5 files compile.', 'note:open-axioms');
+  ev(3, 'Gemini', 'Second thought.');
+  ev(4, 'Claude', 'Interrupts: 7 files compile.', 'note:interrupts');
+  ev(5, 'Claude', 'Open axioms: 5 of 5 files compile.', 'note:open-axioms');
+  ev(6, 'Claude', 'Bounds: 2 new commits. The latest: Tidy up. This is a draft.', 'note:bounds');
+  const all = lines.stories(() => ({ desc: '' }));
+  const bounds = all.find((s) => s.title.startsWith('Bounds'));
+  assert.deepEqual([bounds.title, bounds.body], ['Bounds: 2 new commits.', 'The latest: Tidy up. This is a draft.'], 'only the first sentence is the title');
+  const got = all.filter((s) => !s.title.startsWith('Bounds')).map((s) => [s.title, ...s.more.slice(1).flat()]);
+  assert.deepEqual(got, [
+    ['Second thought.', 'First thought.'],
+    ['Open axioms: 5 of 5 files compile.', 'Open axioms: 3 of 5 files compile.'],
+    ['Interrupts: 7 files compile.'],
+  ]);
 });
 
 test('lines: a message sent as one event says the same as its single lines', () => {

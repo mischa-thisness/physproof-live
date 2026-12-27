@@ -45,6 +45,9 @@ export function plainName(mod) {
     .trim();
 }
 
+/** The first target, and how many more there are: a column holds one name, the title has them all. */
+export const shortRef = (ref) => { const all = String(ref || '').split(' + '); return all.length > 1 ? `${all[0]} +${all.length - 1}` : all[0]; };
+
 /** What a build makes, in words: `The whole library`, `The final check and 1 more`. */
 export function targetName(target) {
   const all = String(target || '').replace(/\s+@\s+[0-9a-f]{7,40}$/i, '').split(/\s*[+,]\s*|\s+/).filter(Boolean);
@@ -162,6 +165,7 @@ function node(tag, cls = '', text = '') {
   return n;
 }
 
+const targetsOf = (run) => String(run.target || '').replace(/\s+@\s+[0-9a-f]{7,40}$/i, '').split(' + ').filter(Boolean);
 const strong = (text, cls = '') => node('b', cls, text);
 
 /**
@@ -200,10 +204,10 @@ export function createLiveMachines(root, d) {
   const elapsed = (m, nowMs) => (m.running ? nowMs : m.endTs) - m.startTs;
 
   function statusText(m, nowMs) {
-    if (m.running) return m.built > 0 ? 'compiling' : 'starting';
+    if (m.running) return m.built > 0 ? 'running' : 'starting';
     // "failed" only with an error line in hand: a build that was stopped or ran out of time is recorded as failed too.
-    const what = m.state === 'completed' ? 'finished' : m.state !== 'failed' ? 'no signal' : m.failed ? 'failed' : 'ended early';
-    return `${what} after ${clockText(elapsed(m, nowMs))}, ${agoText(nowMs - m.endTs)}`;
+    const what = m.state === 'completed' ? 'completed' : m.state !== 'failed' ? 'no signal' : m.failed ? 'failed' : 'ended early';
+    return `${what} · ${clockText(elapsed(m, nowMs))} · ${agoText(nowMs - m.endTs)}`;
   }
 
   function tapeNode(m) {
@@ -211,6 +215,7 @@ export function createLiveMachines(root, d) {
     const bar = node('div', 'lm-tape');
     bar.setAttribute('role', 'img');
     bar.setAttribute('aria-label', 'The build in blocks, in the order the files finished');
+    bar.dataset.tipKey = 'machines.tape';
     for (const b of blocks) bar.append(node('i', `is-${b}`));
     return { bar, per };
   }
@@ -221,7 +226,7 @@ export function createLiveMachines(root, d) {
     name.type = 'button';
     name.title = mod;
     name.addEventListener('click', () => openModule(mod));
-    line.append(name, ` ${note}`);
+    line.append(name, note ? ` ${note}` : '');
     return line;
   }
 
@@ -232,6 +237,8 @@ export function createLiveMachines(root, d) {
       p.append(strong(`${head}. `), ...rest);
       box.append(p);
     };
+    const targets = targetsOf(m.run);
+    if (targets.length > 1) add('Targets', targets.join(', '));
     const h = m.host;
     const smp = m.snap?.samples?.at(-1);
     const cpu = smp?.cpu_pct ?? m.run.last_cpu_pct;
@@ -246,18 +253,15 @@ export function createLiveMachines(root, d) {
     ].filter(Boolean).join(', ') + '.');
     if (m.seen?.model && !makeWhoNode(m.seen.model)?.classList.contains('ev-mdl-logo')) add('Started by', `${m.seen.model}.`);
     if (m.modules.length) {
-      const legend = [per === 1 ? 'Each is one file' : `Each is ${per} files`, ', in the order they finished. '];
-      const colour = (cls, word, rest) => legend.push(node('span', cls, word), rest);
-      colour('is-ours', 'Green', ' is PhysProof, ');
-      colour('is-lib', 'blue', ' is a library it uses, ');
-      colour('is-gap', 'amber', ' has a known gap, and dark is found but still waiting.');
-      add('Blocks', ...legend);
-      const gaps = m.modules.filter((x) => kindOf(x.module) === 'gap').map((x) => plainName(x.module));
-      if (gaps.length) add(`Known gaps in ${gaps.length} ${gaps.length === 1 ? 'file' : 'files'}`, `A gap is a statement without a proof yet: ${gaps.join(', ')}.`);
+      const legend = [`1 block = ${per === 1 ? '1 module' : `${per} modules`}, by finish time`];
+      for (const [cls, word] of [['is-ours', 'PhysProof'], ['is-lib', 'dependency'], ['is-gap', 'sorry'], ['', 'queued']]) legend.push(' · ', node('span', cls, word));
+      add('Tape', ...legend);
+      const gaps = m.modules.filter((x) => kindOf(x.module) === 'gap').map((x) => x.module);
+      if (gaps.length) add(`sorry ×${gaps.length}`, gaps.join(', '));
       const slow = [...m.modules].sort((a, b) => b.elapsed_ms - a.elapsed_ms).slice(0, 3).filter((x) => x.elapsed_ms >= 1000);
-      if (slow.length) add('Slowest', `${slow.map((x) => `${plainName(x.module)} ${clockText(x.elapsed_ms)}`).join(', ')}.`);
+      if (slow.length) add('max elapsed', slow.map((x) => `${x.module} ${clockText(x.elapsed_ms)}`).join(' · '));
     }
-    if (m.tally?.warn > 0) add('Warnings', `${m.tally.warn.toLocaleString('en-US')} so far. Most are about style, and none stops a proof.`);
+    if (m.tally?.warn > 0) add('Warnings', m.tally.warn.toLocaleString('en-US'));
     return box;
   }
 
@@ -265,11 +269,11 @@ export function createLiveMachines(root, d) {
     const out = [];
     const nums = node('div', 'lm-nums');
     const add = (value, word, cls = '') => nums.append(...(nums.childNodes.length ? [' · '] : []), strong(value, cls), ` ${word}`);
-    add(m.built.toLocaleString('en-US'), 'compiled');
-    if (m.waiting) add(m.waiting.toLocaleString('en-US'), 'waiting');
-    if (m.failed) add(m.failed.toLocaleString('en-US'), m.failed === 1 ? 'error' : 'errors', 'is-bad');
+    add(m.built.toLocaleString('en-US'), 'built');
+    if (m.waiting) add(m.waiting.toLocaleString('en-US'), 'queued');
+    if (m.failed) add(m.failed.toLocaleString('en-US'), '✖', 'is-bad');
     const rate = filesPerHour(m.built, elapsed(m, nowMs));
-    if (rate) add(rate.toLocaleString('en-US'), 'an hour');
+    if (rate) add(rate.toLocaleString('en-US'), 'modules/h');
     out.push(nums);
 
     const ours = m.modules.findLast((x) => isOurs(x.module));
@@ -277,10 +281,10 @@ export function createLiveMachines(root, d) {
     const rows = [];
     if (ours) {
       const { title, note } = splitDescription(lookupModule(ours.module)?.desc, ours.module);
-      rows.push(moduleLine(ours.module, title, note, 'is-ours'));
+      rows.push(moduleLine(ours.module, ours.module, [title, note].filter(Boolean).join(' · '), 'is-ours'));
     }
-    if (lib) rows.push(moduleLine(lib.module, plainName(lib.module), libraryNote(lib.module), 'is-lib'));
-    if (!rows.length) rows.push(node('div', 'lm-file', m.built ? 'The list of files is not loaded yet.' : m.running ? 'Preparing the machine and fetching what is already compiled.' : 'No file was compiled.'));
+    if (lib) rows.push(moduleLine(lib.module, lib.module, libraryNote(lib.module), 'is-lib'));
+    if (!rows.length) rows.push(node('div', 'lm-file', m.built ? 'module list not loaded' : m.running ? 'set-up: toolchain, lake cache' : '0 modules built'));
     rows[0].classList.toggle('is-two', Boolean(ours));
     const more = node('button', 'lm-link', moreOpen ? 'Less' : 'More');
     more.type = 'button';
@@ -303,8 +307,11 @@ export function createLiveMachines(root, d) {
     head.type = 'button';
     head.setAttribute('aria-expanded', String(open));
     head.dataset.lmKey = m.run.run_id;
-    head.title = open ? 'Hide the details' : 'Show the details';
-    head.append(createBrandLogo(m.host), node('span', 'lm-name', targetName(m.run.target)), node('span', 'lm-state', statusText(m, nowMs)));
+    head.dataset.tipKey = 'machines.row';
+    const targets = targetsOf(m.run);
+    // The number has a place of its own, so that a narrow window cuts the name and not the number.
+    const name = node('span', 'lm-name', targets[0] || 'lake build');
+    head.append(createBrandLogo(m.host), name, ...(targets.length > 1 ? [node('span', 'lm-plus', `+${targets.length - 1}`)] : []), node('span', 'lm-state', statusText(m, nowMs)));
     if (m.running) {
       const clock = node('span', 'lm-clock', clockText(elapsed(m, nowMs)));
       clocks.push({ clock, startTs: m.startTs });
@@ -333,15 +340,15 @@ export function createLiveMachines(root, d) {
     const files = running.reduce((n, m) => n + m.built, 0);
     const line = node('div', 'lm-fleet');
     const left = node('span');
-    left.append(strong(`${running.length} machines`), ` at work · ${files.toLocaleString('en-US')} files`);
+    left.append(strong(`${running.length} runs`), ` · Σ ${files.toLocaleString('en-US')} built`);
     // Only when the file list of every machine is loaded, or the count would be too low.
     if (running.every((m) => m.snap?.modules?.length)) {
       const twice = compiledTwice(running.map((m) => m.snap));
-      if (twice) left.append(` · ${twice.toLocaleString('en-US')} of them twice`);
+      if (twice) left.append(` · ${twice.toLocaleString('en-US')} in > 1 run`);
     }
     const cu = running.reduce((n, m) => n + (Number(m.host.cu_per_hr ?? m.run.cu_per_hr) || 0), 0);
     line.append(left);
-    if (cu) line.append(node('span', '', `about ${Math.max(1, Math.round(cu * usdPerCu * 100))} cents an hour`));
+    if (cu) line.append(node('span', '', `≈ $${(cu * usdPerCu).toFixed(2)}/h`));
     return line;
   }
 
@@ -394,7 +401,7 @@ export function createLiveMachines(root, d) {
       }
       draw();
     },
-    /** Whether this build has a row here, so that the feed below does not repeat it. */
+    /** Whether this build has a row here as one at work, so that the feed below does not repeat it. */
     shows: (runId) => effectiveRunStatus(known.get(runId)) === 'running',
   };
 }
