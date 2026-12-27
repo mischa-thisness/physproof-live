@@ -954,8 +954,17 @@ export async function mountJournalView(rootEl, opts = {}) {
     return btn;
   }
 
+  /** Where the view folds a section by itself, as on a phone, a link into it has to open it. */
+  function openSection(secId) {
+    const sec = rootEl.querySelector(`#${secId}`);
+    if (!sec) return null;
+    sec.dataset.shown = 'true';
+    window.dispatchEvent(new Event('ppl:show-frame'));
+    return sec;
+  }
+
   function jumpToSection(secId) {
-    const tgt = rootEl.querySelector(`#${secId}`);
+    const tgt = openSection(secId);
     if (tgt) tgt.scrollIntoView({ behavior: 'smooth', block: 'start' });
     const anchorBarEl = rootEl.querySelector('#journal-anchors');
     if (anchorBarEl) {
@@ -1721,6 +1730,7 @@ export async function mountJournalView(rootEl, opts = {}) {
     renderEbMatrix();
     renderMilestones();
     if (scrollCard) {
+      openSection('journal-milestones');
       rootEl.querySelector(`#j-ms-${msId}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
