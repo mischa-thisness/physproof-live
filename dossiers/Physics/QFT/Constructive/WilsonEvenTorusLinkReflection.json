@@ -13,11 +13,11 @@
   },
   "summary": {
     "plain_thesis": "In lattice gauge theory on a ring of even length, correlations across a mirror obey a Cauchy-Schwarz inequality, and a pattern times its mirror image never averages below zero.",
-    "formal_envelope": "Covers SU(N) in any dimension with side 2m and beta >= 0.",
+    "formal_envelope": "Covers SU(N) in any dimension, side 2m and beta >= 0, for bounded measurable real observables of links in one half.",
     "proof_engine": "Splits the lattice at two opposite cuts and treats the links that cross them."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "whole",
+    "headline_scope_grade": "clauses",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
@@ -25,7 +25,7 @@
       "PhysProof.WilsonEvenTorusLinkReflection.crossingPlaqEven_not_positive",
       "PhysProof.WilsonEvenTorusLinkReflection.even_crossing_not_normal"
     ],
-    "audit_notes": "Fully proved for every even side."
+    "audit_notes": "Proved for every even side, for bounded measurable real observables that use only links in one half."
   },
   "literature": {
     "bib_keys": [
@@ -79,7 +79,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Hold a mirror to the lattice. Take any measurement on one side, multiply by its mirror image on the other, and the average is never negative. This one property, reflection positivity, turns a statistical model into a quantum theory with non-negative probabilities.",
+    "physical_picture": "Hold a mirror to the lattice. Take any bounded measurement on one side, multiply by its mirror image on the other, and the average is never negative. This one property, reflection positivity, turns a statistical model into a quantum theory with non-negative probabilities.",
     "paper_vs_kernel_trap": "On a ring the mirror cuts two sets of links, not one. From side 4 on, a choice of gauge can set both to 1, but not every link along the ring, since a loop round it is measurable. `glueEven` handles both cuts without fixing a gauge.",
     "key_equation_ascii": "<F, G>^2 <= <F, F> <G, G>,   <F, F> >= 0",
     "glossary_anchors": [
@@ -109,8 +109,8 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "actual_matrix_sq_le_even",
-    "informal_claim": "For SU(N) lattice gauge theory on a ring of even length with beta >= 0, the mirror pairing obeys the Cauchy-Schwarz inequality.",
+    "headline_decl": "scalar_link_reflection_positive_even",
+    "informal_claim": "For SU(N) lattice gauge theory on a ring of even length with beta >= 0, a bounded measurement on one side times its mirror image never averages below zero.",
     "key_tactic_idioms": [
       "have",
       "exact",
