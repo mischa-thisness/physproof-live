@@ -83,7 +83,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Registers get overwritten, and `traceTotalBitErasures` counts every 1 that becomes a 0. Each of them costs heat, if it could equally well have been a 0 before. Beside this stands the length of a description in bits. The theorem adds the two costs and shows that their sum has a smallest value. It does not link the bits of the description to the bits in the registers.",
+    "physical_picture": "Registers get overwritten, and the file counts every 1 that becomes a 0. Each of them costs heat, if it could equally well have been a 0 before. Beside this stands the length of a description in bits. The theorem adds the two costs and shows that their sum has a smallest value. It does not link the bits of the description to the bits in the registers.",
     "paper_vs_kernel_trap": "Asking for perfect erasure would make the theorem empty: no finite surroundings can do it. So the statement asks for an error between 0 and 1/2.",
     "key_equation_ascii": "ones wiped <= 64 x (loops + 2) x (vocabulary + prompt + 3)",
     "glossary_anchors": [
