@@ -1785,7 +1785,9 @@ export function createLeanViewer(ctx = {}) {
     const row = curSource?.repo === 'physproof' ? ctx.getRows?.()?.[resolveCorpusModuleId(curSource.modPath, curSource.relPath)] : null;
     if (row) {
       if (Number.isFinite(row.depth)) addChip(`depth ${row.depth}`, '', 0, 'lv.fact.depth');
-      if (Number.isFinite(row.blast)) addChip(`blast ${row.blast}`, '', 0, 'lv.fact.blast');
+      const [impIn] = String(row.impStr || '').split('/');
+      if (/^\d+$/.test(impIn)) addChip(`imported by ${impIn}`, '', 0, 'lv.fact.importers');
+      if (/^~\d+h$/.test(row.blastStr)) addChip(`tainted ${row.blastStr.slice(0, -1)} hops`, 'is-warn', 0, 'lv.fact.taint');
     }
     if (!isLean) {
       addChip('no lint for this language', '', 0, 'lv.lint.metrics');

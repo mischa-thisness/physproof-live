@@ -259,7 +259,7 @@ button.lv-lint-chip:hover { text-decoration-color: var(--neon); }
 }
 @container lv (min-width: 960px) {
   .lv-split { flex-direction: row; }
-  .lv-rail { flex: 0 1 38%; max-width: 480px; max-height: none; border-bottom: 0; border-right: 1px solid var(--rule-hi); --arc-w: 96px; }
+  .lv-rail { flex: 0 0 38%; max-width: 480px; max-height: none; border-bottom: 0; border-right: 1px solid var(--rule-hi); --arc-w: 96px; }
 }
 @container lv (max-width: 460px) {
   .lv-rail { --arc-w: 44px; --d-cols: minmax(0, 1fr) 44px 4ch 4ch; }
@@ -303,7 +303,7 @@ button.lv-lint-chip:hover { text-decoration-color: var(--neon); }
   display: inline-block;
   width: 6px;
   height: 6px;
-  margin: 0 6px 1px -3px;
+  margin: 0 6px 1px 0;
   border-radius: 50%;
   background: var(--d-tone, var(--neon));
 }
@@ -1389,7 +1389,7 @@ button.lv-lint-chip:hover { text-decoration-color: var(--neon); }
 
 /* Imports: the name opens the module's source, the mark finds it in the graph. */
 .lv-imp-link, .lv-imp-graph { display: inline; margin: 0; padding: 0; border: 0; background: none; color: var(--neon); font: inherit; text-align: left; cursor: pointer; }
-.lv-imp-link { overflow-wrap: anywhere; }
+.lv-imp-link { max-width: calc(100% - 4ch); overflow-wrap: anywhere; }
 .lv-imp-link:hover { text-decoration: underline; }
 .lv-imp-graph { padding: 0 6px; color: var(--ink-2); }
 .lv-imp-graph:hover { color: var(--neon); }
