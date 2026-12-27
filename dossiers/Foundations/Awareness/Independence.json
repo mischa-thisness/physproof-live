@@ -36,7 +36,7 @@
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "Participatory Proof Sec. 3, A1-A4 irredundancy",
+        "ref": "Participatory Proof Sec. 4.1, A1-A4 irredundancy",
         "role": "Constructs failA1System through failA4System countermodels"
       },
       "modern_refinements": []
