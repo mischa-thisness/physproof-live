@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Foundations.ItFromBit.SeparablePairs",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Without interaction, seven questions survive: a pair of 7-dimensional balls passes every other test.",
+    "formal_envelope": "One pair of 7-balls that holds only mixtures of independent states.",
+    "proof_engine": "Builds the pair and its rotations by hand."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ItFromBit.separable_eq"
+    ],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "Masanes2014BlochBall",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Masanes2014BlochBall",
+        "ref": "Entanglement and the three-dimensionality of the Bloch ball",
+        "role": "The source of the idea"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "SeparablePairs",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Shows that the interaction in `PairMotions` can't be left out for a single pair.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One pair of 7-balls that holds only mixtures of independent states.",
+      "where_idealization_breaks": [
+        "No theory for all numbers of levels is built."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "`separablePair` is a mathematical example, not a proposal for nature.",
+    "key_equation_ascii": "k = 7, no interaction",
+    "glossary_anchors": [
+      "probe-degenerate"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Seven directions",
+      "formal_binder": "(separablePair 7).TurnsFirst",
+      "what_breaks_if_dropped": "Seven is the smallest number after three in the list of `PairsOfSystems`.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.3,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ItFromBit.seven_without_interaction",
+    "informal_claim": "A pair of 7-balls can be read by parts and turned freely on either side, but never interacts.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "A counterexample shows which condition does the work.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Build a theory with seven questions for every number of levels, or rule it out."
+}

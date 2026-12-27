@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Gravity.ContractedBianchi",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The divergence of the Ricci tensor is half the gradient of the scalar curvature. Einstein's equation needs this to be consistent.",
+    "formal_envelope": "Smooth nondegenerate metrics in coordinates, any finite dimension and signature.",
+    "proof_engine": "Differentiates the curvature built from the metric and sums the cyclic identity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.CoordinateCurvature.IsMetricOn.second_bianchi"
+    ],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "Jacobson1995",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Jacobson1995",
+        "ref": "Thermodynamics of Spacetime: The Einstein Equation of State",
+        "role": "The source of the idea"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "ContractedBianchi",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves the identity that Jacobson's last step uses, instead of assuming it.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Smooth nondegenerate metrics in coordinates, any finite dimension and signature.",
+      "where_idealization_breaks": [
+        "One coordinate chart; no global manifold."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "Curvature is defined here from the Christoffel symbols of the metric, so nothing about it is assumed.",
+    "key_equation_ascii": "div Ric = (1/2) grad R",
+    "glossary_anchors": [
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nondegenerate metric",
+      "formal_binder": "(hg : IsMetricOn g U)",
+      "what_breaks_if_dropped": "Without an inverse metric neither the Christoffel symbols nor the divergence are defined.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.05,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CoordinateCurvature.contracted_bianchi",
+    "informal_claim": "For a smooth nondegenerate metric in coordinates, div Ric = (1/2) grad R.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Build curvature from the metric, or the identity can hide in a definition.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "State it on a manifold without coordinates."
+}

@@ -1,12 +1,8 @@
 {
  "date": "2026-12-27",
- "stamp": "Lean statements read at PhysProof 2893b01c and, for proofs that are not in the library yet, at 205ea5c1, 051e0730, ae86a94b and 36619ba6, 27 December 2026",
+ "stamp": "Lean statements read at PhysProof 1c85c422, 27 December 2026",
  "commits": {
-  "main": "2893b01c",
-  "new": "205ea5c1",
-  "bridge": "051e0730",
-  "bits": "ae86a94b",
-  "noise": "36619ba6"
+  "main": "1c85c422"
  },
  "links": [
   {
@@ -21,14 +17,15 @@
    "assumes": [
     "In the literature: local distinguishability, purification or continuity, finite dimension"
    ],
-   "gap": "Not proved here. Quantum states enter as a definition: MState d, a complex d×d density matrix. Not in the library yet: a definition of a yes-or-no theory (StateSpace, Question) that such axioms could be about, for single systems. Why a two-level system has three independent questions, and not two or four, is not derived.",
+   "gap": "Not proved here. Quantum states enter as a definition: MState d, a complex d×d density matrix. The library has a definition of a yes-or-no theory (StateSpace, Question, and ReadByParts for pairs) that such axioms could be about. Why a two-level system has three independent questions follows from conditions on pairs that are themselves assumed (L25).",
    "near": [
     {
      "name": "ItFromBit.one_bit_does_not_fix_theory",
      "file": "PhysProof/Foundations/ItFromBit/StoredBitTable.lean",
      "line": 83,
-     "where": "bits",
-     "says": "holding one bit does not single out quantum theory: a bit, a qubit and a square all do"
+     "where": "main",
+     "says": "holding one bit does not single out quantum theory: a bit, a qubit and a square all do",
+     "mainLine": 83
     },
     {
      "name": "quantum_no_cloning_from_constructors",
@@ -83,14 +80,15 @@
     "FineGrainingAxiom already contains p(i) = c·|aᵢ|²",
     "born_rule_from_algorithmic_probability has the Born probabilities among its hypotheses (h_born)"
    ],
-   "gap": "Two theorems are named as derivations of the Born rule. Both carry it, up to normalisation, in their hypotheses. Gleason’s theorem is not here. Compiled, not in the library yet: if states are density matrices and chances respect mixing, every chance has the form tr(Aρ) with 0 ≤ A ≤ 1. What stays assumed is that chances respect mixing, and which A belongs to which measurement.",
+   "gap": "Two theorems are named as derivations of the Born rule. Both carry it, up to normalisation, in their hypotheses. Gleason’s theorem is not here. Proved here: if states are density matrices and chances respect mixing, every chance has the form tr(Aρ) with 0 ≤ A ≤ 1. What stays assumed is that chances respect mixing, and which A belongs to which measurement.",
    "near": [
     {
      "name": "ItFromBit.quantum_questions_are_effects",
      "file": "PhysProof/Foundations/ItFromBit/QuantumQuestions.lean",
      "line": 225,
-     "where": "bits",
-     "says": "chances that respect mixing are tr(Aρ), each from one A only"
+     "where": "main",
+     "says": "chances that respect mixing are tr(Aρ), each from one A only",
+     "mainLine": 225
     },
     {
      "name": "born_rule_from_envariance",
@@ -268,15 +266,16 @@
    "a": "Entropy",
    "b": "Heat",
    "claim": "ρ₀ = e^{−βH}/Z ⟹ δS = β δ⟨H⟩",
-   "status": "compiled",
+   "status": "proved",
    "scope": "finite dimension",
    "theorems": [
     {
      "name": "EntanglementFirstLaw.first_law_of_entanglement",
      "file": "PhysProof/Foundations/InformationThermodynamics/EntanglementFirstLaw.lean",
      "line": 11,
-     "where": "new",
-     "says": ""
+     "where": "main",
+     "says": "",
+     "mainLine": 11
     }
    ],
    "assumes": [
@@ -294,8 +293,7 @@
     "fau"
    ],
    "tested": [],
-   "plain": "For a small nudge away from equilibrium, information gained and heat added are the same thing in different units. This is the hinge between information and thermodynamics.",
-   "landed": "proved"
+   "plain": "For a small nudge away from equilibrium, information gained and heat added are the same thing in different units. This is the hinge between information and thermodynamics."
   },
   {
    "id": "L07",
@@ -589,36 +587,40 @@
    "a": "Horizon entropy",
    "b": "Null equation",
    "claim": "δQ = T δS + o(ε²) on every local horizon ⟺ Ric(k,k) = 8πG T(k,k)",
-   "status": "compiled",
+   "status": "proved",
    "scope": "smooth 4D metric, one coordinate patch",
    "theorems": [
     {
      "name": "ClausiusHorizon.Generator.clausius_iff",
      "file": "PhysProof/Physics/Gravity/ClausiusHorizon.lean",
-     "line": 180,
-     "where": "new",
-     "says": ""
+     "line": 182,
+     "where": "main",
+     "says": "",
+     "mainLine": 182
     },
     {
      "name": "EinsteinFromClausius.null_equation_of_clausius",
      "file": "PhysProof/Physics/Gravity/EinsteinFromClausius.lean",
-     "line": 91,
-     "where": "new",
-     "says": ""
+     "line": 93,
+     "where": "main",
+     "says": "",
+     "mainLine": 93
     },
     {
      "name": "CoordinateCurvature.raychaudhuri_equation",
      "file": "PhysProof/Physics/Gravity/RaychaudhuriEquation.lean",
      "line": 192,
-     "where": "new",
-     "says": "K·∇θ = −tr(∇K)² − Ric(K,K), from the metric, any dimension"
+     "where": "main",
+     "says": "K·∇θ = −tr(∇K)² − Ric(K,K), from the metric, any dimension",
+     "mainLine": 192
     },
     {
      "name": "EinsteinFromClausius.LightBeam.exists_horizon",
      "file": "PhysProof/Physics/Gravity/LightBeamHorizon.lean",
-     "line": 129,
-     "where": "new",
-     "says": "every beam of null geodesics has such a horizon"
+     "line": 133,
+     "where": "main",
+     "says": "every beam of null geodesics has such a horizon",
+     "mainLine": 133
     }
    ],
    "assumes": [
@@ -649,8 +651,7 @@
     "cgm"
    ],
    "tested": [],
-   "plain": "Jacobson’s idea of 1995: let energy fall through a tiny horizon, demand that heat equals temperature times entropy, and light rays must bend exactly as Einstein says. The step from the demand to the bending is a proof that the computer has checked. The demand itself is not proved by anyone.",
-   "landed": "proved"
+   "plain": "Jacobson’s idea of 1995: let energy fall through a tiny horizon, demand that heat equals temperature times entropy, and light rays must bend exactly as Einstein says. The step from the demand to the bending is a proof that the computer has checked. The demand itself is not proved by anyone."
   },
   {
    "id": "L15",
@@ -680,9 +681,10 @@
     {
      "name": "EinsteinFromClausius.null_quadratic_form_proportional",
      "file": "PhysProof/Physics/Gravity/EinsteinFromClausius.lean",
-     "line": 66,
-     "where": "new",
-     "says": "the same for any metric of signature (−,+,+,+) at a point"
+     "line": 68,
+     "where": "main",
+     "says": "the same for any metric of signature (−,+,+,+) at a point",
+     "mainLine": 68
     }
    ],
    "assumes": [],
@@ -730,43 +732,48 @@
    "a": "Conserved energy",
    "b": "Einstein’s equation",
    "claim": "∇ᵈTᵈₑ = 0,  ∇ᵈRᵈₑ = ½∂ₑR ⟹ f = R/2 − Λ",
-   "status": "compiled",
+   "status": "proved",
    "scope": "connected coordinate patch, 4D",
    "theorems": [
     {
      "name": "CoordinateCurvature.contracted_bianchi",
      "file": "PhysProof/Physics/Gravity/ContractedBianchi.lean",
      "line": 479,
-     "where": "new",
-     "says": "Ricci tensor and scalar curvature from the Christoffel symbols of a metric, any dimension"
+     "where": "main",
+     "says": "Ricci tensor and scalar curvature from the Christoffel symbols of a metric, any dimension",
+     "mainLine": 479
     },
     {
      "name": "EinsteinFromClausius.einstein_equation_newton_constant",
      "file": "PhysProof/Physics/Gravity/EinsteinFromClausius.lean",
-     "line": 203,
-     "where": "new",
-     "says": "L14, L15 and L16 joined: from δQ = TδS to the field equation"
+     "line": 205,
+     "where": "main",
+     "says": "L14, L15 and L16 joined: from δQ = TδS to the field equation",
+     "mainLine": 205
     },
     {
      "name": "EinsteinFromClausius.einstein_equation_of_clausius_on_light_beams",
      "file": "PhysProof/Physics/Gravity/LightBeamHorizon.lean",
-     "line": 176,
-     "where": "new",
-     "says": "the same with real light beams, focusing derived from the metric"
+     "line": 180,
+     "where": "main",
+     "says": "the same with real light beams, focusing derived from the metric",
+     "mainLine": 180
     },
     {
      "name": "EinsteinFromClausius.einstein_equation_iff_clausius_and_conservation",
      "file": "PhysProof/Physics/Gravity/ClausiusEinsteinEquivalence.lean",
      "line": 164,
-     "where": "new",
-     "says": "field equation ⟺ δQ = TδS on every horizon and ∇T = 0. A horizon here is a null geodesic with a solution of the focusing law, not a surface of light rays"
+     "where": "main",
+     "says": "field equation ⟺ δQ = TδS on every horizon and ∇T = 0. A horizon here is a null geodesic with a solution of the focusing law, not a surface of light rays",
+     "mainLine": 164
     },
     {
      "name": "EinsteinFromClausius.planeWave_satisfies_clausius",
      "file": "PhysProof/Physics/Gravity/PlaneWaveExample.lean",
      "line": 215,
-     "where": "new",
-     "says": "a curved example with its own source: null dust and the metric it drives, Ric = 8πGρ k⊗k. Zero Weyl tensor (our calculation), so not a wave like those LIGO measures"
+     "where": "main",
+     "says": "a curved example with its own source: null dust and the metric it drives, Ric = 8πGρ k⊗k. Zero Weyl tensor (our calculation), so not a wave like those LIGO measures",
+     "mainLine": 215
     }
    ],
    "assumes": [
@@ -783,8 +790,7 @@
     "jac95"
    ],
    "tested": [],
-   "plain": "Because energy and momentum are conserved locally, the unknown number has to be the same everywhere, apart from a known curvature term. What remains free is the cosmological constant.",
-   "landed": "proved"
+   "plain": "Because energy and momentum are conserved locally, the unknown number has to be the same everywhere, apart from a known curvature term. What remains free is the cosmological constant."
   },
   {
    "id": "L17",
@@ -853,36 +859,40 @@
    "a": "Newton’s potential",
    "b": "Entanglement",
    "claim": "|ψ_t⟩ entangled for 0 < t, rate·t < 2π;  classical mediator ⟹ separable",
-   "status": "compiled",
+   "status": "proved",
    "scope": "two masses on two paths each, held still; finite mediator, step by step",
    "theorems": [
     {
      "name": "TwoPaths.state_isEntangled",
      "file": "PhysProof/Physics/Gravity/NewtonianEntanglement.lean",
-     "line": 159,
-     "where": "bridge",
-     "says": ""
+     "line": 161,
+     "where": "main",
+     "says": "",
+     "mainLine": 161
     },
     {
      "name": "isSeparable_of_classical_mediator",
      "file": "PhysProof/Physics/Quantum/ClassicalMediator.lean",
-     "line": 359,
-     "where": "bridge",
-     "says": ""
+     "line": 361,
+     "where": "main",
+     "says": "",
+     "mainLine": 361
     },
     {
      "name": "TwoPaths.direct_coupling_entangles",
      "file": "PhysProof/Physics/Gravity/NewtonianEntanglement.lean",
-     "line": 345,
-     "where": "bridge",
-     "says": "the control: with a direct coupling they entangle although a classical mediator is there"
+     "line": 347,
+     "where": "main",
+     "says": "the control: with a direct coupling they entangle although a classical mediator is there",
+     "mainLine": 347
     },
     {
      "name": "TwoPaths.fidelity_le_of_classical_mediator",
      "file": "PhysProof/Physics/Gravity/NewtonianEntanglement.lean",
-     "line": 303,
-     "where": "bridge",
-     "says": "for the proposed masses the cap is 0.994, so a test by this fidelity must be better than 0.6 %"
+     "line": 305,
+     "where": "main",
+     "says": "for the proposed masses the cap is 0.994, so a test by this fidelity must be better than 0.6 %",
+     "mainLine": 305
     }
    ],
    "assumes": [
@@ -906,8 +916,7 @@
     "marlettovedral"
    ],
    "tested": [],
-   "plain": "Two masses that each sit in two places at once would become entangled through plain Newtonian attraction. A classical go-between could not do that. If someone sees it, what follows about gravity depends on an assumption that experts now argue about.",
-   "landed": "proved"
+   "plain": "Two masses that each sit in two places at once would become entangled through plain Newtonian attraction. A classical go-between could not do that. If someone sees it, what follows about gravity depends on an assumption that experts now argue about."
   },
   {
    "id": "L21",
@@ -916,29 +925,32 @@
    "a": "Bits in cells",
    "b": "Coarse positions",
    "claim": "blind cells of depth ℓ ⟹ ⟨δx²⟩ ≥ (log 2/18)·Lℓ",
-   "status": "compiled",
+   "status": "proved",
    "scope": "cells and a readout blind inside a cell are assumed",
    "theorems": [
     {
      "name": "transverse_cell_width_error_ge",
      "file": "PhysProof/Physics/Gravity/AreaLimitPositionNoise.lean",
      "line": 89,
-     "where": "bridge",
-     "says": ""
+     "where": "main",
+     "says": "",
+     "mainLine": 89
     },
     {
      "name": "areaLimited_allows_small_error",
      "file": "PhysProof/Physics/Gravity/AreaLimitPositionNoise.lean",
      "line": 33,
-     "where": "bridge",
-     "says": "the area limit alone allows an exponentially small error"
+     "where": "main",
+     "says": "the area limit alone allows an exponentially small error",
+     "mainLine": 33
     },
     {
      "name": "cells_do_not_force_noise",
      "file": "PhysProof/Physics/Gravity/AreaLimitPositionNoise.lean",
      "line": 111,
-     "where": "bridge",
-     "says": "the blind readout is really needed"
+     "where": "main",
+     "says": "the blind readout is really needed",
+     "mainLine": 111
     }
    ],
    "assumes": [
@@ -957,8 +969,7 @@
    },
    "lit": [],
    "tested": [],
-   "plain": "It is often said that limited information makes space blurry. By itself it does not. The blur appears only if you also assume pixels and an eye that cannot see inside them.",
-   "landed": "proved"
+   "plain": "It is often said that limited information makes space blurry. By itself it does not. The blur appears only if you also assume pixels and an eye that cannot see inside them."
   },
   {
    "id": "L22",
@@ -967,22 +978,24 @@
    "a": "Energy",
    "b": "Speed of change",
    "claim": "cos(ΔE·t/ħ) ≤ |⟨ψ|ψ_t⟩|;  t⊥ ≥ πħ/2ΔE, πħ/2(E − E₀)",
-   "status": "compiled",
+   "status": "proved",
    "scope": "finite Hermitian H, constant in time, pure state",
    "theorems": [
     {
      "name": "mandelstam_tamm_overlap",
      "file": "PhysProof/Physics/Quantum/SpeedLimits.lean",
      "line": 334,
-     "where": "bridge",
-     "says": ""
+     "where": "main",
+     "says": "",
+     "mainLine": 334
     },
     {
      "name": "orthogonal_time_bounds",
      "file": "PhysProof/Physics/Quantum/SpeedLimits.lean",
      "line": 347,
-     "where": "bridge",
-     "says": ""
+     "where": "main",
+     "says": "",
+     "mainLine": 347
     }
    ],
    "assumes": [],
@@ -1000,8 +1013,7 @@
     "ml98"
    ],
    "tested": [],
-   "plain": "Left to itself, a system cannot become fully different faster than its energy allows.",
-   "landed": "proved"
+   "plain": "Left to itself, a system cannot become fully different faster than its energy allows."
   },
   {
    "id": "L23",
@@ -1010,22 +1022,24 @@
    "a": "Record copies",
    "b": "Lost coherence",
    "claim": "|ρᵢⱼ| ≤ √(pᵢpⱼ)·(2√(ε(1−ε)))ᴺ",
-   "status": "compiled",
+   "status": "proved",
    "scope": "finite system and environment, N independent records, error ≤ ε ≤ ½",
    "theorems": [
     {
      "name": "norm_reduced_le_of_independent_records",
      "file": "PhysProof/Foundations/QuantumDarwinism/RecordCopiesDecoherence.lean",
      "line": 43,
-     "where": "bridge",
-     "says": ""
+     "where": "main",
+     "says": "",
+     "mainLine": 43
     },
     {
      "name": "repeated_copies_do_not_add",
      "file": "PhysProof/Foundations/QuantumDarwinism/RecordCopiesDecoherence.lean",
      "line": 233,
-     "where": "bridge",
-     "says": "copies that depend on each other may add nothing"
+     "where": "main",
+     "says": "copies that depend on each other may add nothing",
+     "mainLine": 233
     }
    ],
    "assumes": [
@@ -1044,8 +1058,7 @@
     "zrz"
    ],
    "tested": [],
-   "plain": "The more independent copies of a fact leak into the surroundings, the less of its quantum side can remain. This is one reason why the everyday world looks definite.",
-   "landed": "proved"
+   "plain": "The more independent copies of a fact leak into the surroundings, the less of its quantum side can remain. This is one reason why the everyday world looks definite."
   },
   {
    "id": "L24",
@@ -1054,42 +1067,46 @@
    "a": "Yes-or-no questions",
    "b": "Limits on storage",
    "claim": "N classical bits or N qubits: at most N answers out;  qubit, 4 bits: ≤ 0.743 < 0.75",
-   "status": "compiled",
+   "status": "proved",
    "scope": "single systems, no shared entanglement; the rule is assumed",
    "theorems": [
     {
      "name": "ItFromBit.StateSpace.ReflectsWithBits.answers_le",
      "file": "PhysProof/Foundations/ItFromBit/AnswerLimit.lean",
      "line": 57,
-     "where": "bits",
-     "says": "needs a reflection condition on the states"
+     "where": "main",
+     "says": "needs a reflection condition on the states",
+     "mainLine": 57
     },
     {
      "name": "ItFromBit.qubit_reaches_iff",
      "file": "PhysProof/Foundations/ItFromBit/Qubit.lean",
-     "line": 160,
-     "where": "bits",
-     "says": ""
+     "line": 162,
+     "where": "main",
+     "says": "",
+     "mainLine": 162
     },
     {
      "name": "ItFromBit.four_questions_beat_qubit",
      "file": "PhysProof/Foundations/ItFromBit/FourStoredBits.lean",
      "line": 139,
-     "where": "bits",
-     "says": ""
+     "where": "main",
+     "says": "",
+     "mainLine": 139
     },
     {
      "name": "ItFromBit.ReadByParts.count_eq",
      "file": "PhysProof/Foundations/ItFromBit/PairsOfSystems.lean",
-     "line": 219,
-     "where": "bits",
-     "says": "parameter counts multiply for pairs that are read by their parts"
+     "line": 221,
+     "where": "main",
+     "says": "parameter counts multiply for pairs that are read by their parts",
+     "mainLine": 221
     }
    ],
    "assumes": [
     "States form a convex set, and every chance that respects mixing counts as a question"
    ],
-   "gap": "The N-bit limit needs a symmetry of the states besides the rule. It is proved for N bits, N qubits, and for balls and cubes that hold one bit, so it cannot tell these apart. Stored bits read later can. The rival with exactly four questions fits no theory that has one system for every number of levels, if pairs can be read by their parts: the count is then 1, 3, 7 and so on. Three is not singled out.",
+   "gap": "The N-bit limit needs a symmetry of the states besides the rule. It is proved for N bits, N qubits, and for balls and cubes that hold one bit, so it cannot tell these apart. Stored bits read later can. The rival with exactly four questions fits no theory that has one system for every number of levels, if pairs can be read by their parts: the count is then 1, 3, 7 and so on. What singles out three is a condition on pairs (L25).",
    "near": [],
    "exp": {
     "kind": "tested",
@@ -1103,8 +1120,65 @@
     "hardy"
    ],
    "tested": [],
-   "plain": "Write down what a yes-or-no question is, add one symmetry of the states, and a limit on memory follows. It is the same for a bit, a qubit and the rival systems looked at here. To see which theory nature uses, you must choose the question after the bits are stored.",
-   "landed": "proved"
+   "plain": "Write down what a yes-or-no question is, add one symmetry of the states, and a limit on memory follows. It is the same for a bit, a qubit and the rival systems looked at here. To see which theory nature uses, you must choose the question after the bits are stored."
+  },
+  {
+   "id": "L25",
+   "track": "side",
+   "anchor": "L01",
+   "a": "Rules for pairs",
+   "b": "Three questions",
+   "claim": "two k-balls, read by parts, freely turned, interacting ⟹ k = 3",
+   "status": "proved",
+   "scope": "under five assumptions; smallest systems only",
+   "theorems": [
+    {
+     "name": "ItFromBit.LevelTheory.three_questions",
+     "file": "PhysProof/Foundations/ItFromBit/PairMotions.lean",
+     "line": 465,
+     "where": "main",
+     "says": "for a theory with one system for every number of levels",
+     "mainLine": 465
+    },
+    {
+     "name": "ItFromBit.seven_without_interaction",
+     "file": "PhysProof/Foundations/ItFromBit/SeparablePairs.lean",
+     "line": 359,
+     "where": "main",
+     "says": "without the last condition a pair with seven questions remains",
+     "mainLine": 359
+    },
+    {
+     "name": "ItFromBit.quantumTheory_moves",
+     "file": "PhysProof/Foundations/ItFromBit/QubitPairMotions.lean",
+     "line": 272,
+     "where": "main",
+     "says": "two qubits meet the conditions",
+     "mainLine": 272
+    }
+   ],
+   "assumes": [
+    "The states of a smallest system form a ball, and every possible yes-or-no question on it can be asked",
+    "There is one system for every number of levels",
+    "A pair can be read by asking its parts",
+    "Each part can be turned between any two pure states by a continuous reversible motion that leaves the other alone",
+    "Some such motion of the pair correlates two independent systems"
+   ],
+   "gap": "These are conditions on pairs. They don’t follow from the yes-or-no rule. Not shown here: that a pair with three questions each is then quantum theory.",
+   "near": [],
+   "exp": {
+    "kind": "tested",
+    "text": "Photon polarisation, analysed without assuming quantum theory, fits three questions and disfavours four, under fair sampling.",
+    "src": [
+     "mazurek"
+    ]
+   },
+   "lit": [
+    "masanes14",
+    "hardy"
+   ],
+   "tested": [],
+   "plain": "A qubit answers three independent yes-or-no questions, such as spin along three axes. The counting rule alone would also allow one or seven. If two such systems can be turned freely and can influence each other, only three is left. This has been known since 2014; here it is checked by a computer."
   },
   {
    "id": "B1",
@@ -1360,22 +1434,25 @@
      "name": "PoissonSpatial.variance_noisePerVolume",
      "file": "PhysProof/Foundations/Pregeometry/CountingNoise.lean",
      "line": 129,
-     "where": "noise",
-     "says": "the noise per volume has variance ρ/V"
+     "where": "main",
+     "says": "the noise per volume has variance ρ/V",
+     "mainLine": 129
     },
     {
      "name": "PoissonSpatial.covariance_noisePerVolume_of_subset",
      "file": "PhysProof/Foundations/Pregeometry/CountingNoise.lean",
      "line": 121,
-     "where": "noise",
-     "says": "for a region inside a larger one the covariance is ρ over the larger volume"
+     "where": "main",
+     "says": "for a region inside a larger one the covariance is ρ over the larger volume",
+     "mainLine": 121
     },
     {
      "name": "CountingNoisePersistence.noise_persistence",
      "file": "PhysProof/Foundations/Pregeometry/CountingNoisePersistence.lean",
      "line": 161,
-     "where": "noise",
-     "says": "chance that the noise stays within a fraction ε while the volume grows; a Gaussian pair is assumed, not derived from the counts"
+     "where": "main",
+     "says": "chance that the noise stays within a fraction ε while the volume grows; a Gaussian pair is assumed, not derived from the counts",
+     "mainLine": 161
     }
    ],
    "assumes": [
@@ -1509,7 +1586,7 @@
     "L03"
    ],
    "title": "Axioms about what?",
-   "text": "The information axioms speak of operational theories: preparations, tests, wires. The library speaks of MState d, a complex density matrix. A type for single yes-or-no systems (StateSpace), with density matrices as one case, is compiled but not in the library yet. Pairs of systems are missing, so L01 still cannot be stated in full.",
+   "text": "The information axioms speak of operational theories: preparations, tests, wires. The library speaks of MState d, a complex density matrix. The library now has types for yes-or-no systems (StateSpace) and their pairs (ReadByParts), with density matrices as one case. Nothing leads from the axioms of the papers to density matrices, so L01 stays open.",
    "fix": "Extend it to pairs and transformations, then prove that the axioms give an equivalence with MState d."
   },
   {
@@ -1560,7 +1637,7 @@
    ],
    "title": "A curvature without a metric",
    "text": "JacobsonData.ricci is any symmetric form. The theorem would hold for forms that are the curvature of nothing.",
-   "fix": "Compiled, not in the library yet: ricci from the Christoffel symbols of a metric (ContractedBianchi).",
+   "fix": "Done: ricci from the Christoffel symbols of a metric (ContractedBianchi).",
    "closed": true
   },
   {
@@ -1596,9 +1673,9 @@
  ],
  "plain": [
   "Can gravity be derived from information? The page draws the two known roads and marks every step for what it is. Press SEND SIGNAL: the light runs as far as the steps you accept will carry it.",
-  "Three steps on the upper road (L06, L14, L16) are proofs that the computer has checked and a second Claude session has read, but they are not in the library yet. They carry their own mark and do not count as proved until they are in.",
+  "Five of the 14 steps on the upper road are proofs that the computer has checked (L03, L06, L14, L15, L16). They run inside quantum theory or inside the geometry of horizons. The steps that join the two, and join both to nature, are not among them.",
   "With proofs alone the light does not leave the station. The first step, from rules about information to quantum theory, was done by others on paper and is not in this library.",
-  "Accept the waiting proofs, published papers and four assumptions as well, and the upper road does reach Einstein’s equation. The four assumptions are the price: the rule that turns quantum states into chances; a spacetime that is already there; a temperature for every tiny horizon in it, with heat equal to temperature times entropy and entropy equal to area; and energy that is conserved at every point. Gravity enters with the third.",
+  "Accept published papers and four assumptions as well, and the upper road does reach Einstein’s equation. The four assumptions are the price: the rule that turns quantum states into chances; a spacetime that is already there; a temperature for every tiny horizon in it, with heat equal to temperature times entropy and entropy equal to area; and energy that is conserved at every point. Gravity enters with the third.",
   "So the upper road shows that gravity is what you get when heat, entropy and horizons fit together. It does not show that space itself is made of information. The lower road tries that, and it has two holes and an unproved conjecture.",
   "Neither road yet gives a confirmed number that differs from the physics we already have."
  ],
@@ -1767,6 +1844,11 @@
    "label": "Horizon molecules, 2019",
    "url": "https://arxiv.org/abs/1909.08620",
    "note": "coefficient √3/10 in 4D, which gives 0.83 Planck lengths by our arithmetic"
+  },
+  "masanes14": {
+   "label": "Masanes et al. 2014",
+   "url": "https://doi.org/10.1063/1.4903510",
+   "note": "the original proof"
   },
   "mazurek": {
    "label": "Mazurek et al. 2021",

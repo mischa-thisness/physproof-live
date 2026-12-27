@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Physics.Quantum.ClassicalMediator",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Two systems that only talk through a classical go-between never become entangled.",
+    "formal_envelope": "Finite systems, step by step, no direct coupling; the mediator is exactly classical before each step.",
+    "proof_engine": "Each step keeps every block of the state a mixture of products."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Quantum.ClassicalMediator.quantum_mediator_entangles",
+      "PhysProof.Quantum.ClassicalMediator.quantum_steps_not_classical"
+    ],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "Krisnanda2017",
+      "MarlettoVedral2017",
+      "MarlettoVedral2025",
+      "DiBiagio2026",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Krisnanda2017",
+        "ref": "Revealing Nonclassicality of Inaccessible Objects",
+        "role": "The source of the idea"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "ClassicalMediator",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "A discrete version of the continuous-time theorem.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite systems, step by step, no direct coupling; the mediator is exactly classical before each step.",
+      "where_idealization_breaks": [
+        "Nearly classical mediators and continuous time are not covered."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "Whether gravity acts through such a mediator is disputed. The theorem `isSeparable_of_classical_mediator` leaves that question open.",
+    "key_equation_ascii": "classical mediator -> separable",
+    "glossary_anchors": [
+      "hensen-bell"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Classical before each step",
+      "formal_binder": "(hc : ClassicalBeforeEachStep steps (σ.prod τ))",
+      "what_breaks_if_dropped": "See `quantum_mediator_entangles`: a quantum mediator can entangle the two systems.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.1,
+    "information_weight": 0.6,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Quantum.ClassicalMediator.isSeparable_of_classical_mediator_same_universe",
+    "informal_claim": "Finite systems that are separable at the start stay separable under local steps with a mediator that is classical before each step.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Show with an example that the condition does real work.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Allow a mediator that is only nearly classical."
+}

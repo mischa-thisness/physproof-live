@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.CountingNoise",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If spacetime is made of random dots, the numbers of dots in two overlapping regions rise and fall together, by the size of their overlap.",
+    "formal_envelope": "Random dots (Poisson) in a finite volume.",
+    "proof_engine": "Splits two regions into independent parts."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.PoissonSpatial.variance_countIn"
+    ],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "Ahmed2004Everpresent",
+      "Surya2019",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Ahmed2004Everpresent",
+        "ref": "Everpresent $\\Lambda$",
+        "role": "The source of the idea"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CountingNoise",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The correlation of counts, on which models of dark energy as counting noise rest.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Random dots (Poisson) in a finite volume.",
+      "where_idealization_breaks": [
+        "Finite volume, independent dots."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "It says nothing on whether spacetime has dots, or on dark energy.",
+    "key_equation_ascii": "cov(N_A, N_B) = density vol(A and B)",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Measurable regions",
+      "formal_binder": "(hA : MeasurableSet A)",
+      "what_breaks_if_dropped": "Otherwise the number of dots in a region isn't a random variable.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.2,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.PoissonSpatial.covariance_countIn_volume",
+    "informal_claim": "For random dots of a given density in a finite volume, the counts in two regions have covariance density times the volume of the overlap.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "field_simp"
+    ],
+    "anti_goodhart_lesson": "Prove the noise of the model before comparing it with data.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend it to an infinite volume."
+}

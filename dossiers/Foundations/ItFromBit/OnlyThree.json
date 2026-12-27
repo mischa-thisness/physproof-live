@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Foundations.ItFromBit.OnlyThree",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If generators on two balls include a true interaction, and turn each ball freely, the balls have dimension three.",
+    "formal_envelope": "A Lie algebra of generators that keeps local chances nonnegative.",
+    "proof_engine": "Combines commutators with the balance of the coupling and finds a cross product."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ItFromBit.three_le_card"
+    ],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "Masanes2014BlochBall",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Masanes2014BlochBall",
+        "ref": "Entanglement and the three-dimensionality of the Bloch ball",
+        "role": "The source of the idea"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "OnlyThree",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The algebraic heart of the known theorem.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "A Lie algebra of generators that keeps local chances nonnegative.",
+      "where_idealization_breaks": [
+        "It speaks of generators; `PairMotions` carries it over to motions of states."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "The proof follows Masanes and others (2014) in outline. The result is known.",
+    "key_equation_ascii": "coupling -> dimension 3",
+    "glossary_anchors": [
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "A real coupling",
+      "formal_binder": "(h : q (hat w) one (hat x) (hat y) ≠ 0 ∨ q one (hat w) (hat x) (hat y) ≠ 0)",
+      "what_breaks_if_dropped": "Without interaction, dimension 7 remains possible.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.3,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ItFromBit.card_eq_three",
+    "informal_claim": "A Lie algebra of generators on two balls that keeps chances nonnegative, turns each ball freely and holds a coupling forces dimension 3.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "ring"
+    ],
+    "anti_goodhart_lesson": "Keep the algebra and the physics in separate files.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Look for a shorter proof with quaternions."
+}

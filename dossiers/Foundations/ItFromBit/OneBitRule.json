@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Foundations.ItFromBit.OneBitRule",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If two systems share only one bit's worth of answers, Bell correlations can't exceed the quantum limit.",
+    "formal_envelope": "Two parties with two settings each; the squares of the biases sum to at most 1.",
+    "proof_engine": "Bounds a sum by its sum of squares."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ItFromBit.exists_chsh_eq_four",
+      "PhysProof.ItFromBit.QuantumCorrelated.oneBitRecovery"
+    ],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "Tsirelson1980",
+      "Wheeler1990",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Tsirelson1980",
+        "ref": "Quantum Generalizations of Bell's Inequality",
+        "role": "The source of the idea"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "OneBitRule",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Shows which rule on information gives the quantum limit.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Two parties with two settings each; the squares of the biases sum to at most 1.",
+      "where_idealization_breaks": [
+        "The rule with squares is assumed."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "The rule is chosen because it fits. Shannon's measure for a single pair isn't enough, see `NestedMemory`.",
+    "key_equation_ascii": "b1^2 + b2^2 <= 1 -> CHSH <= 2 sqrt 2",
+    "glossary_anchors": [
+      "hensen-bell"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "One-bit rule",
+      "formal_binder": "(h : P.OneBitRecovery)",
+      "what_breaks_if_dropped": "Without it there are boxes with CHSH = 4.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.1,
+    "information_weight": 0.6,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ItFromBit.OneBitRecovery.chsh_le",
+    "informal_claim": "If the squared biases of the two recovery questions sum to at most 1, then CHSH is at most 2 sqrt 2.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Show what becomes possible when the rule is dropped.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find a physical reason for the squares."
+}

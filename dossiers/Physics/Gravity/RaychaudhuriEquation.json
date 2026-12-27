@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.Gravity.RaychaudhuriEquation",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "How fast neighbouring free-fall paths move apart changes with the curvature along them. This is Raychaudhuri's equation, derived from the metric.",
+    "formal_envelope": "Smooth geodesic fields for a smooth metric in coordinates, any dimension and signature.",
+    "proof_engine": "Commutes two covariant derivatives and contracts."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.CoordinateCurvature.ricci_contraction_algebra"
+    ],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "Raychaudhuri1955",
+      "Jacobson1995",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Raychaudhuri1955",
+        "ref": "Relativistic Cosmology. I",
+        "role": "The original equation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "RaychaudhuriEquation",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Expansion and curvature are both computed from the metric, not put in as functions.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Smooth geodesic fields for a smooth metric in coordinates, any dimension and signature.",
+      "where_idealization_breaks": [
+        "One coordinate chart. The square of the gradient isn't split into expansion, shear and twist."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "The term `gradientTraceSq` holds expansion, shear and twist together.",
+    "key_equation_ascii": "K(theta) = -tr((grad K)^2) - Ric(K,K)",
+    "glossary_anchors": [
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Geodesic field",
+      "formal_binder": "(hgeo : IsGeodesicField g K U)",
+      "what_breaks_if_dropped": "Otherwise the divergence of the acceleration appears as an extra term.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.05,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CoordinateCurvature.raychaudhuri_equation",
+    "informal_claim": "Along a smooth geodesic field K, the expansion changes by -tr((grad K)^2) - Ric(K,K).",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Derive the focusing from the metric before using it on a horizon.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Split the gradient into expansion, shear and twist."
+}

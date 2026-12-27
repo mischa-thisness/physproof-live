@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.Quantum.SpeedLimits",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "A quantum state can't change faster than its energy allows. A two-level system reaches both limits.",
+    "formal_envelope": "Finite dimension, constant energy operator, pure state.",
+    "proof_engine": "Treats the energies as a random variable and bounds its characteristic function."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Quantum.SpeedLimits.two_level_attains_both"
+    ],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "MandelstamTamm1945",
+      "MargolusLevitin1998",
+      "Ness2021DualQSL",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "MandelstamTamm1945",
+        "ref": "The Uncertainty Relation Between Energy and Time in Non-relativistic Quantum Mechanics",
+        "role": "The first of the two limits"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "SpeedLimits",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Both limits from one argument, with the case that reaches them.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite dimension, constant energy operator, pure state.",
+      "where_idealization_breaks": [
+        "No time-dependent energy operator and no open system."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "The overlap bound holds only up to dE t/hbar = pi/2.",
+    "key_equation_ascii": "t >= pi hbar/(2 dE)",
+    "glossary_anchors": [
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Ground energy below",
+      "formal_binder": "(hE : (H - (E₀ : ℂ) • (1 : Matrix n n ℂ)).PosSemidef)",
+      "what_breaks_if_dropped": "Without a lowest energy the mean energy sets no limit.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.1,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Quantum.SpeedLimits.orthogonal_time_bounds",
+    "informal_claim": "Reaching an orthogonal state takes at least pi hbar/(2 dE) and pi hbar/(2 (E - E0)).",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "One general lemma can carry two named theorems.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend it to energy operators that change in time."
+}

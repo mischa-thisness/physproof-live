@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Foundations.ItFromBit.BallPairGenerators",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Works out which motions of two balls keep every chance between 0 and 1: two rotations and a coupling whose halves balance.",
+    "formal_envelope": "Generators on a pair of balls, tested on product states and questions on the parts.",
+    "proof_engine": "Expands the chances to second order around zero."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ItFromBit.rest_eq_zero_and_balance"
+    ],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "Masanes2014BlochBall",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Masanes2014BlochBall",
+        "ref": "Entanglement and the three-dimensionality of the Bloch ball",
+        "role": "The source of the idea"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "BallPairGenerators",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "A step towards the theorem of Masanes and others.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Generators on a pair of balls, tested on product states and questions on the parts.",
+      "where_idealization_breaks": [
+        "Generators only; `TableFlows` connects them with motions."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "Only questions on the parts are tested, so the condition is weaker than full positivity.",
+    "key_equation_ascii": "generator = rotation + rotation + coupling",
+    "glossary_anchors": [
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Chances stay nonnegative",
+      "formal_binder": "(h : KeepsChances q q₂)",
+      "what_breaks_if_dropped": "Then a coupling could have any form.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.3,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ItFromBit.rest_eq_zero_and_balance",
+    "informal_claim": "A generator that keeps local chances nonnegative has no part beyond two rotations and a coupling whose halves balance.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "ring"
+    ],
+    "anti_goodhart_lesson": "Look at the points where a chance is exactly zero.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Do the same for more than two systems."
+}

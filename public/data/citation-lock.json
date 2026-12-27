@@ -1,13 +1,13 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2026-12-27T11:49:27Z",
+  "generated_at_utc": "2026-12-27T12:04:47Z",
   "sources": {
-    "references_bib_sha256": "5079c0dc43e967e8ec8afefb69928e5dc144dc22694c55daf64b54e81e3c22dc",
-    "tag_registry_sha256": "9656c281739064aa161b964a4629d86e02086951ab8b6575911703c180ff4d7d",
+    "references_bib_sha256": "0b0119592eb716e264701f77a516918e3de10630c81b79c20f6e22b15d151803",
+    "tag_registry_sha256": "83188f26d667711e1a260877cda748bf79e8ada1e4879c2f6be4d9d34d96769f",
     "validation_dois_sha256": "b29f1a991e39b71746e99c46ad05d7a8a93ea2df61fd314ab649a98de720fb51",
     "validation_doi_count": 196,
-    "references_bib_count": 455,
-    "total_canonical_entries": 653
+    "references_bib_count": 470,
+    "total_canonical_entries": 674
   },
   "bib_to_canonical": {
     "Aaronson2020": "doi:10.1145/3427361.3427369",
@@ -15,6 +15,7 @@
     "Abouzaid2026": "arxiv:2606.18119",
     "Adhikari2025": "arxiv:2508.15907",
     "Aguillard2025MuonG2Final": "doi:10.1103/7clf-sm2v",
+    "Ahmed2004Everpresent": "doi:10.1103/physrevd.69.103523",
     "Aizenman2021TrivialityPhi4": "doi:10.4007/annals.2021.194.1.3",
     "Alekseyev2011": "arxiv:1104.5100",
     "AleliunasEtAl1979": "doi:10.1109/sfcs.1979.34",
@@ -23,6 +24,7 @@
     "Almheiri2015QEC": "doi:10.1007/jhep04(2015)163",
     "Almheiri2019Islands": "doi:10.1007/jhep12(2019)063",
     "AlphaProof2026Nature": "doi:10.1038/s41586-025-09833-y",
+    "Ambainis2008RAC": "arxiv:0810.2937",
     "AmbjornLoll1998": "doi:10.1016/s0550-3213(98)00692-0",
     "Anshu2023NLTS": "doi:10.1145/3564246.3585114",
     "AnshuAradGosset2022": "doi:10.1007/s00220-022-04381-2",
@@ -64,14 +66,17 @@
     "Biedenharn1953": "doi:10.1002/sapm1952311287",
     "BishopReppy1978": "doi:10.1103/physrevlett.40.1727",
     "BishopReppy1978LT15": "doi:10.1051/jphyscol:19786151",
+    "BisioDArianoPerinotti2016": "doi:10.1016/j.aop.2016.02.009",
     "BisognanoWichmann1975": "doi:10.1063/1.522605",
     "Blakaj2026": "arxiv:2611.37775",
+    "BlancoCasiniHungMyers2013": "doi:10.1007/jhep08(2013)060",
     "Bloch1930": "doi:10.1007/bf01339661",
     "Bogachev1998": "doi:10.1090/surv/062",
     "BollobasLeader1991": "doi:10.1007/bf01275667",
     "Bombelli1987": "doi:10.1103/physrevlett.59.521",
     "BoolosBurgessJeffrey2007": "doi:10.1017/cbo9780511804076",
     "Borel1909": "doi:10.1007/bf03019651",
+    "Bose2017Witness": "doi:10.1103/physrevlett.119.240401",
     "Bousso1999": "doi:10.1088/1126-6708/1999/07/004",
     "Boyd2016Ratchet": "doi:10.1088/1367-2630/18/2/023049",
     "Boyd2018Modularity": "doi:10.1103/physrevx.8.031036",
@@ -138,6 +143,7 @@
     "Deng2026FVQKD": "arxiv:2610.30645",
     "Deutsch2013": "doi:10.1007/s11229-013-0279-z",
     "DeutschMarletto2015Info": "doi:10.1098/rspa.2014.0540",
+    "DiBiagio2026": "doi:10.1103/r8ry-sp35",
     "DiPernaLions1989": "doi:10.2307/1971423",
     "DoplicherHaagRoberts1971": "doi:10.1007/bf01877742",
     "DouglasBochner2026": "manual:DouglasBochner2026",
@@ -254,6 +260,7 @@
     "Kraft1949": "manual:Kraft1949",
     "Kramida2010": "doi:10.1016/j.adt.2010.05.001",
     "Krippendorf2026SU5Lean": "arxiv:2603.28406",
+    "Krisnanda2017": "doi:10.1103/physrevlett.119.120402",
     "KronheimerPenrose1967": "doi:10.1017/s030500410004144x",
     "KuipersNiederreiter1974": "manual:KuipersNiederreiter1974",
     "KumarCourtade2013": "doi:10.1109/isit.2013.6620221",
@@ -286,16 +293,21 @@
     "MagnenRivasseauSeneor1993": "doi:10.1007/bf02097397",
     "Maisenbacher2026": "doi:10.1038/s41586-026-10124-3",
     "Malament1977": "doi:10.1063/1.523436",
+    "MandelstamTamm1945": "doi:10.1007/978-3-642-74626-0_8",
     "MansurogluSahlmann2023": "doi:10.1007/jhep02(2023)062",
     "Manzano2024PRX": "doi:10.1103/physrevx.14.021026",
     "MargolusLevitin1998": "doi:10.1016/s0167-2789(98)00054-2",
+    "MarlettoVedral2017": "doi:10.1103/physrevlett.119.240402",
+    "MarlettoVedral2025": "arxiv:2510.19969",
     "MarsdenWest2001": "doi:10.1017/s096249290100006x",
     "MarsdenWest2001DiscreteMechanics": "doi:10.1017/s096249290100006x",
     "MartinLof1966": "doi:10.1016/s0019-9958(66)80018-9",
     "Masanes2011DerivationQM": "doi:10.1088/1367-2630/13/6/063001",
+    "Masanes2014BlochBall": "doi:10.1063/1.4903510",
     "Mathlib4": "manual:Mathlib4",
     "Matiyasevich1974": "doi:10.1007/bf01091549",
     "Matveev2013": "doi:10.1103/physrevlett.110.230801",
+    "Mazurek2021GPT": "doi:10.1103/prxquantum.2.020302",
     "McMillan1956": "doi:10.1109/tit.1956.1056818",
     "Meiburg2022": "arxiv:2208.13356",
     "Mermin1990": "doi:10.1103/physrevlett.65.3373",
@@ -352,6 +364,7 @@
     "Racah1942": "doi:10.1103/physrev.62.438",
     "Rado1962": "doi:10.1002/j.1538-7305.1962.tb00480.x",
     "RamdasEtAl2023": "doi:10.1214/23-sts894",
+    "Raychaudhuri1955": "doi:10.1103/physrev.98.1123",
     "Raz1998": "doi:10.1137/s0097539795280895",
     "ReebWolf2014": "doi:10.1088/1367-2630/16/10/103011",
     "ReedSimon1975": "manual:ReedSimon1975",
@@ -413,6 +426,7 @@
     "ToobySmith2024IndexNotation": "arxiv:2411.07667",
     "ToobySmith2025Wick": "arxiv:2505.07939",
     "ToobySmith2026TwoHiggs": "arxiv:2603.08139",
+    "Toussaint1980": "doi:10.1016/0031-3203(80)90066-7",
     "Toyabe2010": "doi:10.1038/nphys1821",
     "Tran2021PowerLawLR": "doi:10.1103/physrevlett.127.160401",
     "Treves1967": "manual:Treves1967",
@@ -462,6 +476,7 @@
     "Zhang2022DIQKD": "doi:10.1038/s41586-022-04891-y",
     "ZhangGlancyKnill2011": "doi:10.1103/physreva.84.062118",
     "Zurek2009": "doi:10.1038/nphys1202",
+    "ZwolakRiedelZurek2014": "doi:10.1103/physrevlett.112.140406",
     "bbchallenge2025": "arxiv:2509.12337",
     "vonNeumann1929": "doi:10.1140/epjh/e2010-00008-5",
     "vonNeumann1930": "doi:10.1007/bf01782338"
@@ -549,6 +564,37 @@
           "Christian Baer",
           "Nicolas Ginoux",
           "Frank Pfaeffle"
+        ],
+        "year": 2008,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:0810.2937": {
+      "canonical_key": "arxiv:0810.2937",
+      "kind": "arxiv",
+      "identifier": "0810.2937",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Ambainis2008RAC"
+      ],
+      "files": [],
+      "source_sha256": "80c71b0ffc1206f1937191fdc0117b04a4dbc1a6430b4dab91f404ef21cb82f0",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-27T12:04:11Z",
+      "resolved": {
+        "title": "Quantum Random Access Codes with Shared Randomness",
+        "authors": [
+          "Andris Ambainis",
+          "Debbie Leung",
+          "Laura Mancinska",
+          "Maris Ozols"
         ],
         "year": 2008,
         "container": "arXiv"
@@ -875,6 +921,36 @@
       "semantic_match": true,
       "notes": ""
     },
+    "arxiv:1305.3182": {
+      "canonical_key": "arxiv:1305.3182",
+      "kind": "arxiv",
+      "identifier": "1305.3182",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "BlancoCasiniHungMyers2013"
+      ],
+      "files": [],
+      "source_sha256": "4a2051ef578ad392ab8e0e685d2b21b0421df868130120c58a3d79b02784051b",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-27T12:04:11Z",
+      "resolved": {
+        "title": "Relative Entropy and Holography",
+        "authors": [
+          "David D. Blanco",
+          "Horacio Casini",
+          "Ling-Yan Hung",
+          "Robert C. Myers"
+        ],
+        "year": 2013,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "arxiv:1306.4352": {
       "canonical_key": "arxiv:1306.4352",
       "kind": "arxiv",
@@ -958,6 +1034,35 @@
           "Jarek Duda"
         ],
         "year": 2013,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:1407.6928": {
+      "canonical_key": "arxiv:1407.6928",
+      "kind": "arxiv",
+      "identifier": "1407.6928",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "BisioDArianoPerinotti2016"
+      ],
+      "files": [],
+      "source_sha256": "a2077c480f0712a0b00c1c4fef4354bbfd9b02bb04348326b908789546c7253f",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-27T12:04:11Z",
+      "resolved": {
+        "title": "Quantum Cellular Automaton Theory of Light",
+        "authors": [
+          "Alessandro Bisio",
+          "Giacomo Mauro D'Ariano",
+          "Paolo Perinotti"
+        ],
+        "year": 2014,
         "container": "arXiv"
       },
       "semantic_match": true,
@@ -1227,6 +1332,36 @@
       "semantic_match": true,
       "notes": ""
     },
+    "arxiv:1607.01140": {
+      "canonical_key": "arxiv:1607.01140",
+      "kind": "arxiv",
+      "identifier": "1607.01140",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Krisnanda2017"
+      ],
+      "files": [],
+      "source_sha256": "d63578205f859c4239587a9e2b76881f934ec9fe1e127e901891055a0ab7af1e",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-27T12:04:11Z",
+      "resolved": {
+        "title": "Revealing non-classicality of inaccessible objects",
+        "authors": [
+          "Tanjung Krisnanda",
+          "Margherita Zuppardo",
+          "Mauro Paternostro",
+          "Tomasz Paterek"
+        ],
+        "year": 2016,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "arxiv:1609.07488": {
       "canonical_key": "arxiv:1609.07488",
       "kind": "arxiv",
@@ -1251,6 +1386,68 @@
           "Earl T. Campbell"
         ],
         "year": 2016,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:1707.06036": {
+      "canonical_key": "arxiv:1707.06036",
+      "kind": "arxiv",
+      "identifier": "1707.06036",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "MarlettoVedral2017"
+      ],
+      "files": [],
+      "source_sha256": "9ab0a769137844c6e7a993948b8c3588574121fb5d3a8bf62c8d31a1eb505d4b",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-27T12:04:11Z",
+      "resolved": {
+        "title": "Gravitationally-induced entanglement between two massive particles is sufficient evidence of quantum effects in gravity",
+        "authors": [
+          "Chiara Marletto",
+          "Vlatko Vedral"
+        ],
+        "year": 2017,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:1707.06050": {
+      "canonical_key": "arxiv:1707.06050",
+      "kind": "arxiv",
+      "identifier": "1707.06050",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Bose2017Witness"
+      ],
+      "files": [],
+      "source_sha256": "5109995a028b5ab7909009b7fbe97282b43fb53e27e48713d373e52fbd9ec1a1",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-27T12:04:11Z",
+      "resolved": {
+        "title": "A Spin Entanglement Witness for Quantum Gravity",
+        "authors": [
+          "Sougato Bose",
+          "Anupam Mazumdar",
+          "Gavin W. Morley",
+          "Hendrik Ulbricht",
+          "Marko Toroš",
+          "Mauro Paternostro",
+          "Andrew Geraci",
+          "Peter Barker"
+        ],
+        "year": 2017,
         "container": "arXiv"
       },
       "semantic_match": true,
@@ -1284,6 +1481,36 @@
       },
       "semantic_match": true,
       "notes": ""
+    },
+    "arxiv:1710.05948": {
+      "canonical_key": "arxiv:1710.05948",
+      "kind": "arxiv",
+      "identifier": "1710.05948",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Mazurek2021GPT"
+      ],
+      "files": [],
+      "source_sha256": "4d3ba30b44519b090e8975809aed597172eff11578eb8125a53fb9e5ddfb73d8",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-27T12:04:11Z",
+      "resolved": {
+        "title": "Experimentally bounding deviations from quantum theory in the landscape of generalized probabilistic theories",
+        "authors": [
+          "Michael D. Mazurek",
+          "Matthew F. Pusey",
+          "Kevin J. Resch",
+          "Robert W. Spekkens"
+        ],
+        "year": 2017,
+        "container": "arXiv"
+      },
+      "semantic_match": false,
+      "notes": "year_delta(2021 vs 2017)"
     },
     "arxiv:1802.06554": {
       "canonical_key": "arxiv:1802.06554",
@@ -2333,6 +2560,61 @@
       "semantic_match": true,
       "notes": ""
     },
+    "arxiv:2510.19969": {
+      "canonical_key": "arxiv:2510.19969",
+      "kind": "arxiv",
+      "identifier": "2510.19969",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "MarlettoVedral2025"
+      ],
+      "files": [],
+      "source_sha256": "a847ae1cc6de28595ac8412f852eafbadad0676378de152873eac9964c3409a1",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-27T12:04:11Z",
+      "resolved": {
+        "title": "Classical Gravity Cannot Mediate Entanglement by Local Means",
+        "authors": [
+          "Chiara Marletto",
+          "Vlatko Vedral"
+        ],
+        "year": 2025,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:2511.02683": {
+      "canonical_key": "arxiv:2511.02683",
+      "kind": "arxiv",
+      "identifier": "2511.02683",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "DiBiagio2026"
+      ],
+      "files": [],
+      "source_sha256": "a7cd767d3fb0b121878fd667a9947395b567cd973b1cef09e0efac21be169739",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-27T12:04:11Z",
+      "resolved": {
+        "title": "Gravity-induced entanglement is not a theory-independent witness of nonclassicality of the gravitational field",
+        "authors": [
+          "Andrea Di Biagio"
+        ],
+        "year": 2025,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "arxiv:2603.08139": {
       "canonical_key": "arxiv:2603.08139",
       "kind": "arxiv",
@@ -2864,6 +3146,36 @@
       "semantic_match": true,
       "notes": ""
     },
+    "arxiv:astro-ph/0209274": {
+      "canonical_key": "arxiv:astro-ph/0209274",
+      "kind": "arxiv",
+      "identifier": "astro-ph/0209274",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Ahmed2004Everpresent"
+      ],
+      "files": [],
+      "source_sha256": "7438082da928c878ec51b1432525ffeadf9ec2c8c86d57454f6e72d0619d715c",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-27T12:04:11Z",
+      "resolved": {
+        "title": "Everpresent Lambda",
+        "authors": [
+          "Maqbool Ahmed",
+          "Scott Dodelson",
+          "Patrick B. Greene",
+          "Rafael Sorkin"
+        ],
+        "year": 2002,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "arxiv:cond-mat/0512165": {
       "canonical_key": "arxiv:cond-mat/0512165",
       "kind": "arxiv",
@@ -3147,6 +3459,7 @@
       "kind": "arxiv",
       "identifier": "quant-ph/0101012",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -3951,17 +4264,21 @@
       "kind": "doi",
       "identifier": "10.1007/978-3-642-74626-0_8",
       "stores": [
+        "TagRegistry.lean",
+        "references.bib",
         "validation"
       ],
-      "bib_keys": [],
+      "bib_keys": [
+        "MandelstamTamm1945"
+      ],
       "files": [
         "PhysProof/Validation/QuantumSpeedLimitTest.lean"
       ],
-      "source_sha256": "4869a1aaa46947dbe92eeba345291bb7fd63e19889a0e041f04992f502fd1890",
+      "source_sha256": "1172a8968d0cbd86e351773e0c4ec4b188da4f5d572ed69aa7b102fb165d5cba",
       "status": "verified",
       "retracted": false,
       "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
+      "checked_at_utc": "2026-12-27T12:04:11Z",
       "resolved": {
         "title": "The Uncertainty Relation Between Energy and Time in Non-relativistic Quantum Mechanics",
         "authors": [
@@ -3972,7 +4289,7 @@
         "container": "Selected Papers"
       },
       "semantic_match": true,
-      "notes": "validation_only_doi"
+      "notes": ""
     },
     "doi:10.1007/978-3-662-02520-8": {
       "canonical_key": "doi:10.1007/978-3-662-02520-8",
@@ -5263,6 +5580,37 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1007/jhep08(2013)060": {
+      "canonical_key": "doi:10.1007/jhep08(2013)060",
+      "kind": "doi",
+      "identifier": "10.1007/jhep08(2013)060",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "BlancoCasiniHungMyers2013"
+      ],
+      "files": [],
+      "source_sha256": "30ae33d06a8a8d55c82f49ff3d648e28d7e6da9c6b1d3c6c1b3deae3d27cc78c",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-27T12:04:11Z",
+      "resolved": {
+        "title": "Relative entropy and holography",
+        "authors": [
+          "Blanco, David D.",
+          "Casini, Horacio",
+          "Hung, Ling-Yan",
+          "Myers, Robert C."
+        ],
+        "year": 2013,
+        "container": "Journal of High Energy Physics"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1007/jhep09(2015)130": {
       "canonical_key": "doi:10.1007/jhep09(2015)130",
       "kind": "doi",
@@ -6126,6 +6474,34 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1016/0031-3203(80)90066-7": {
+      "canonical_key": "doi:10.1016/0031-3203(80)90066-7",
+      "kind": "doi",
+      "identifier": "10.1016/0031-3203(80)90066-7",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Toussaint1980"
+      ],
+      "files": [],
+      "source_sha256": "c21f35a20e9c2e83b4f2d7e3aa6a202ac6a3f4d379cbf1924974e9f23fd7205f",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-27T12:04:11Z",
+      "resolved": {
+        "title": "The relative neighbourhood graph of a finite planar set",
+        "authors": [
+          "Toussaint, Godfried T."
+        ],
+        "year": 1980,
+        "container": "Pattern Recognition"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1016/0166-218x(83)90017-3": {
       "canonical_key": "doi:10.1016/0166-218x(83)90017-3",
       "kind": "doi",
@@ -6427,6 +6803,36 @@
         ],
         "year": 2010,
         "container": "Atomic Data and Nuclear Data Tables"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1016/j.aop.2016.02.009": {
+      "canonical_key": "doi:10.1016/j.aop.2016.02.009",
+      "kind": "doi",
+      "identifier": "10.1016/j.aop.2016.02.009",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "BisioDArianoPerinotti2016"
+      ],
+      "files": [],
+      "source_sha256": "8ec8d29688a12e2b513232b3ce68be93f0be6fece695fba70d2d9023f6d157ed",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-27T12:04:11Z",
+      "resolved": {
+        "title": "Quantum cellular automaton theory of light",
+        "authors": [
+          "Bisio, Alessandro",
+          "D’Ariano, Giacomo Mauro",
+          "Perinotti, Paolo"
+        ],
+        "year": 2016,
+        "container": "Annals of Physics"
       },
       "semantic_match": true,
       "notes": ""
@@ -6826,6 +7232,7 @@
       "kind": "doi",
       "identifier": "10.1016/s0167-2789(98)00054-2",
       "stores": [
+        "TagRegistry.lean",
         "references.bib",
         "validation"
       ],
@@ -8595,6 +9002,37 @@
           "Lieb, Elliott H."
         ],
         "year": 2013,
+        "container": "Journal of Mathematical Physics"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1063/1.4903510": {
+      "canonical_key": "doi:10.1063/1.4903510",
+      "kind": "doi",
+      "identifier": "10.1063/1.4903510",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Masanes2014BlochBall"
+      ],
+      "files": [],
+      "source_sha256": "c9570f290d72493185eb01fed8994c1dca268e4932fd956179eebb17c03a6cc2",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-27T12:04:47Z",
+      "resolved": {
+        "title": "Entanglement and the three-dimensionality of the Bloch ball",
+        "authors": [
+          "Masanes, Ll.",
+          "Müller, M. P.",
+          "Pérez-García, D.",
+          "Augusiak, R."
+        ],
+        "year": 2014,
         "container": "Journal of Mathematical Physics"
       },
       "semantic_match": true,
@@ -10829,6 +11267,34 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1103/physrev.98.1123": {
+      "canonical_key": "doi:10.1103/physrev.98.1123",
+      "kind": "doi",
+      "identifier": "10.1103/physrev.98.1123",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Raychaudhuri1955"
+      ],
+      "files": [],
+      "source_sha256": "de143a24c9fbeed58bfd624b6316765d43948cadf8a5fc4efe80b3b5febbf098",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-27T12:04:11Z",
+      "resolved": {
+        "title": "Relativistic Cosmology. I",
+        "authors": [
+          "Raychaudhuri, Amalkumar"
+        ],
+        "year": 1955,
+        "container": "Physical Review"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1103/physreva.104.012214": {
       "canonical_key": "doi:10.1103/physreva.104.012214",
       "kind": "doi",
@@ -11768,6 +12234,37 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1103/physrevd.69.103523": {
+      "canonical_key": "doi:10.1103/physrevd.69.103523",
+      "kind": "doi",
+      "identifier": "10.1103/physrevd.69.103523",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Ahmed2004Everpresent"
+      ],
+      "files": [],
+      "source_sha256": "18c0107ba982e09a0475460eccecbe4f8e75c83ee607e1321961493978e6f960",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-27T12:04:11Z",
+      "resolved": {
+        "title": "Everpresent<mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mml:mi>Λ</mml:mi></mml:math>",
+        "authors": [
+          "Ahmed, Maqbool",
+          "Dodelson, Scott",
+          "Greene, Patrick B.",
+          "Sorkin, Rafael"
+        ],
+        "year": 2004,
+        "container": "Physical Review D"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1103/physrevd.7.2333": {
       "canonical_key": "doi:10.1103/physrevd.7.2333",
       "kind": "doi",
@@ -12391,6 +12888,36 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1103/physrevlett.112.140406": {
+      "canonical_key": "doi:10.1103/physrevlett.112.140406",
+      "kind": "doi",
+      "identifier": "10.1103/physrevlett.112.140406",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "ZwolakRiedelZurek2014"
+      ],
+      "files": [],
+      "source_sha256": "e1a88d8ba257492247afb2685099180142928573169f4f021ef518eb616662f5",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-27T12:04:11Z",
+      "resolved": {
+        "title": "Amplification, Redundancy, and Quantum Chernoff Information",
+        "authors": [
+          "Zwolak, Michael",
+          "Riedel, C. Jess",
+          "Zurek, Wojciech H."
+        ],
+        "year": 2014,
+        "container": "Physical Review Letters"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1103/physrevlett.113.030601": {
       "canonical_key": "doi:10.1103/physrevlett.113.030601",
       "kind": "doi",
@@ -12711,6 +13238,37 @@
       "semantic_match": true,
       "notes": "validation_only_doi"
     },
+    "doi:10.1103/physrevlett.119.120402": {
+      "canonical_key": "doi:10.1103/physrevlett.119.120402",
+      "kind": "doi",
+      "identifier": "10.1103/physrevlett.119.120402",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Krisnanda2017"
+      ],
+      "files": [],
+      "source_sha256": "a917d2e82c457904820875dcaf33ae3f88131553fba099b684d5152df7b2b525",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-27T12:04:11Z",
+      "resolved": {
+        "title": "Revealing Nonclassicality of Inaccessible Objects",
+        "authors": [
+          "Krisnanda, Tanjung",
+          "Zuppardo, Margherita",
+          "Paternostro, Mauro",
+          "Paterek, Tomasz"
+        ],
+        "year": 2017,
+        "container": "Physical Review Letters"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1103/physrevlett.119.161101": {
       "canonical_key": "doi:10.1103/physrevlett.119.161101",
       "kind": "doi",
@@ -12750,17 +13308,21 @@
       "kind": "doi",
       "identifier": "10.1103/physrevlett.119.240401",
       "stores": [
+        "TagRegistry.lean",
+        "references.bib",
         "validation"
       ],
-      "bib_keys": [],
+      "bib_keys": [
+        "Bose2017Witness"
+      ],
       "files": [
         "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean"
       ],
-      "source_sha256": "060b14a0015225d75844e08c0e207609e74478e182dbdb55f7a7ba2d53b66685",
+      "source_sha256": "48c6fdac2ce48f2aa42a895bd009fc10e9f92a2714435bb384e35041126bb587",
       "status": "verified",
       "retracted": false,
       "provider": "crossref",
-      "checked_at_utc": "2026-12-06T08:21:32Z",
+      "checked_at_utc": "2026-12-27T12:04:11Z",
       "resolved": {
         "title": "Spin Entanglement Witness for Quantum Gravity",
         "authors": [
@@ -12777,7 +13339,36 @@
         "container": "Physical Review Letters"
       },
       "semantic_match": true,
-      "notes": "validation_only_doi"
+      "notes": ""
+    },
+    "doi:10.1103/physrevlett.119.240402": {
+      "canonical_key": "doi:10.1103/physrevlett.119.240402",
+      "kind": "doi",
+      "identifier": "10.1103/physrevlett.119.240402",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "MarlettoVedral2017"
+      ],
+      "files": [],
+      "source_sha256": "ef343ce105e965b02b41c996983c14f8659f64fd6940a17100c5c4d753a390e3",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-27T12:04:11Z",
+      "resolved": {
+        "title": "Gravitationally Induced Entanglement between Two Massive Particles is Sufficient Evidence of Quantum Effects in Gravity",
+        "authors": [
+          "Marletto, C.",
+          "Vedral, V."
+        ],
+        "year": 2017,
+        "container": "Physical Review Letters"
+      },
+      "semantic_match": true,
+      "notes": ""
     },
     "doi:10.1103/physrevlett.120.202002": {
       "canonical_key": "doi:10.1103/physrevlett.120.202002",
@@ -14005,6 +14596,7 @@
       "kind": "doi",
       "identifier": "10.1103/physrevlett.75.1260",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -14655,6 +15247,64 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1103/prxquantum.2.020302": {
+      "canonical_key": "doi:10.1103/prxquantum.2.020302",
+      "kind": "doi",
+      "identifier": "10.1103/prxquantum.2.020302",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Mazurek2021GPT"
+      ],
+      "files": [],
+      "source_sha256": "2b18f8446ce58f49b283a5f5416c49107f4063fdae4439d88795008633427822",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-27T12:04:11Z",
+      "resolved": {
+        "title": "Experimentally Bounding Deviations From Quantum Theory in the Landscape of Generalized Probabilistic Theories",
+        "authors": [
+          "Mazurek, Michael D.",
+          "Pusey, Matthew F.",
+          "Resch, Kevin J.",
+          "Spekkens, Robert W."
+        ],
+        "year": 2021,
+        "container": "PRX Quantum"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1103/r8ry-sp35": {
+      "canonical_key": "doi:10.1103/r8ry-sp35",
+      "kind": "doi",
+      "identifier": "10.1103/r8ry-sp35",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "DiBiagio2026"
+      ],
+      "files": [],
+      "source_sha256": "95a6d05fa221346fbebaff1465d0b97b767195983e71e3db42a419896a4970da",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-27T12:04:11Z",
+      "resolved": {
+        "title": "Gravity-induced entanglement is not a theory-independent witness of nonclassicality of the gravitational field",
+        "authors": [
+          "Di Biagio, Andrea"
+        ],
+        "year": 2026,
+        "container": "Physical Review D"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1103/revmodphys.84.1527": {
       "canonical_key": "doi:10.1103/revmodphys.84.1527",
       "kind": "doi",
@@ -15200,6 +15850,7 @@
       "kind": "doi",
       "identifier": "10.1126/sciadv.abj9119",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [

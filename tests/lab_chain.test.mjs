@@ -97,7 +97,7 @@ for (const [name, width, height, mobile] of [['desktop', 1280, 800, false], ['ph
       await cdp.evalJs(`chip('compiled').click()`);
     }
     const all = await cdp.evalJs('verdict()');
-    assert.match(all, /reaches EINSTEIN’S EQUATION on 2 proved \+ .*4 assumed, and stops at L18 \(missing\)/);
+    assert.match(all, /reaches EINSTEIN’S EQUATION on 5 proved \+ .*4 assumed, and stops at L18 \(missing\)/);
     assert.match(all, /ORDER: stops at B1/);
 
     const seen = await cdp.evalJs(`(async () => {

@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.CountingNoisePersistence",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "How long would a random dark energy keep its value? A formula gives the chance, and it doesn't depend on the strength of the noise.",
+    "formal_envelope": "A Gaussian pair with the variances of counting noise.",
+    "proof_engine": "Integrates the ratio of two independent Gaussians."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.CountingNoisePersistence.standard_ratio"
+    ],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "Ahmed2004Everpresent",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Ahmed2004Everpresent",
+        "ref": "Everpresent $\\Lambda$",
+        "role": "The source of the idea"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CountingNoisePersistence",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "An exact formula for a question often answered by simulation.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "A Gaussian pair with the variances of counting noise.",
+      "where_idealization_breaks": [
+        "That the noise is Gaussian and leaves the growth of the volume unchanged is assumed."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "No data enter. The formula alone neither supports nor excludes the model.",
+    "key_equation_ascii": "P = (2/pi) arctan(eps/sqrt(V2/V1 - 1))",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Growing volume",
+      "formal_binder": "(hV : V₁ < V₂)",
+      "what_breaks_if_dropped": "With equal volumes both values are the same and the formula divides by zero.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.2,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.CountingNoisePersistence.noise_persistence",
+    "informal_claim": "A centred Gaussian pair with the variances of counting noise stays within a fraction eps with probability (2/pi) arctan(eps/sqrt(V2/V1 - 1)).",
+    "key_tactic_idioms": [
+      "rw",
+      "positivity",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "A formula without the free strength is the best thing to test.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Drop the assumption that the noise is Gaussian."
+}

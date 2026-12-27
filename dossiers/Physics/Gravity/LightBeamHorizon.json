@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.Gravity.LightBeamHorizon",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The same derivation of Einstein's equation, now with horizons made of beams of light whose focusing follows from the metric.",
+    "formal_envelope": "A connected 4D chart; one beam of null geodesics for each null direction, assumed to exist.",
+    "proof_engine": "Feeds the derived Raychaudhuri equation into the one-ray argument."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.EinsteinFromClausius.flat_vacuum_satisfies_clausius_on_light_beams"
+    ],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "Jacobson1995",
+      "Raychaudhuri1955",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Jacobson1995",
+        "ref": "Thermodynamics of Spacetime: The Einstein Equation of State",
+        "role": "The source of the idea"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "LightBeamHorizon",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces the assumed focusing of `EinsteinFromClausius` by the derived one.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "A connected 4D chart; one beam of null geodesics for each null direction, assumed to exist.",
+      "where_idealization_breaks": [
+        "Beams are shown to exist only in flat space; their twist is left open."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "The area of a `LightBeam` is defined by A' = theta A, not measured on a surface.",
+    "key_equation_ascii": "heat = T dS on beams -> G + Lambda g = 8 pi G T",
+    "glossary_anchors": [
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Beam in every null direction",
+      "formal_binder": "(hC : ClausiusOnLightBeams g T U ħ (1 / (4 * G * ħ)))",
+      "what_breaks_if_dropped": "Directions without a beam would leave the field equation open there.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.05,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.EinsteinFromClausius.einstein_equation_of_clausius_on_light_beams",
+    "informal_claim": "The heat relation on one beam of null geodesics per null direction gives the 4D field equation for a smooth, symmetric, conserved source.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Move an assumption one level down whenever a theorem allows it.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove that such beams exist in every smooth spacetime."
+}
