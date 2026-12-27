@@ -50,7 +50,7 @@
       "physlib_physlean": "No HaPPY holographic tensor-network codes.",
       "coq_rocq": "None",
       "isabelle_afp": "None",
-      "other_lean": "Reuses DeepMind's NoQubitCodes. TNLean (arXiv:2607.07857) covers matrix product states, and its registry page lists area laws; no min-cut bound known to us."
+      "other_lean": "Reuses DeepMind's NoQubitCodes. TNLean proves the entropy bound for a region's own cut in PEPS on any finite graph, and a log bound for MERA intervals. We found no bound by the smallest cut there."
     }
   },
   "empirical": {

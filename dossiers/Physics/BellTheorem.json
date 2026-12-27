@@ -47,7 +47,7 @@
     "hypothesis_delta": "The quantum correlation enters as the formula -cos(a - b). It is not derived here from the state.",
     "ecosystem_parity": {
       "novelty_class": "independent_reformalization",
-      "mathlib4": "Mathlib proves the bound 2 in commutative ordered star algebras and 2*sqrt(2) in all of them (Algebra.Star.CHSH), without a probability model.",
+      "mathlib4": "Mathlib proves the bound 2 in commutative ordered star algebras and 2*sqrt(2) in general ones (Algebra.Star.CHSH), without a probability model.",
       "physlib_physlean": "No matching result known to us.",
       "coq_rocq": "No matching result known to us.",
       "isabelle_afp": "Projective_Measurements (2021) and TsirelsonBound (2023) prove the CHSH bound for local hidden variables and its violation by the singlet state.",
