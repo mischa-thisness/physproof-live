@@ -149,7 +149,7 @@ export function storiesFromRuns(runs, { statusOf, notesOf = () => null, isAbove 
   }
   for (const [day, s] of short) {
     out.push({
-      id: `s${day}`, ts: s.ts, built: s.files, tech: [`Σ ${plural(s.n, 'run')} < 100 built, < 10 min`, joined(`${num(s.n - s.ended)} completed`, s.ended ? `${num(s.ended)} ended early` : '')], tag: 'BUILT', title: s.n === 1 ? 'One short build.' : `${s.n} short builds.`,
+      id: `s${day}`, ts: s.ts, tech: [`Σ ${plural(s.n, 'run')} < 100 built, < 10 min`, joined(plural(s.files, 'file'), `${num(s.n - s.ended)} completed`, s.ended ? `${num(s.ended)} ended early` : '')], tag: 'BUILT', title: s.n === 1 ? 'One short build.' : `${s.n} short builds.`,
       body: `${s.ended ? `${num(s.n - s.ended)} finished, ${num(s.ended)} ended early. ` : ''}${plural(s.files, 'file')} compiled${s.n > 1 ? ' altogether' : ''}.`,
     });
   }

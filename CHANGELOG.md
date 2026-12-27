@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **Short Builds in LIVE (`public/live_stories.js`):** the entry that sums up a day's short builds names its number of files in the text. It stood alone in the middle of the line.
+
 ## [0.19.102] - 2026-12-27
 
 ### Added
