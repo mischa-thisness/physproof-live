@@ -1791,7 +1791,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       el(
         'div',
         'eng-card-sub',
-        `metal/${metal ? `@${metal.commit}` : ''} · 4-way TCB topology · Lrat0 (#103) · Stage0LratValidation (#109)`
+        `physproof-system/metal${metal ? `@${metal.commit}` : ''} · 4-way TCB topology · Lrat0 (#103) · Stage0LratValidation (#109)`
       )
     );
     if (metal) appendMetalFigures(card, metal);
@@ -2533,7 +2533,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     };
     card.append(
       buildBars({
-        title: `FORGESIM BAKE-OFF · NOT A BLIND TEST · ${sim.falseGreens} FALSE GREENS${recordedOn(sim.bakeoffDay)}`,
+        title: `FORGESIM BAKE-OFF · R4 PROBES -${sim.rule9ReductionPct}% · NOT A BLIND TEST · ${sim.falseGreens} FALSE GREENS${recordedOn(sim.bakeoffDay)}`,
         tipKey: 'eng.sim.plot',
         xLabel: 'targets solved [%]',
         ticks: [0, 25, 50, 75, 100],

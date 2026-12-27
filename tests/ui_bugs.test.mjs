@@ -413,7 +413,7 @@ test('#engine and #soc in Chrome: every figure comes from the status files, or t
     return {
       engineMetal: [
         `${m.crates} ZERO-DEP CRATES`,
-        `physproof-system/metal/ (${m.commit})`,
+        `physproof-system/metal@${m.commit}`,
         `${n(m.lratProofs)} LRAT proofs`,
         `/${n(m.walkSteps)} mismatches`,
         m.metric['rv64-stage0'],
@@ -425,7 +425,7 @@ test('#engine and #soc in Chrome: every figure comes from the status files, or t
         `-${s.rule9ReductionPct}% Rule-9 probes`,
         `Held-out ${s.heldoutBaseline} -> ${s.heldoutPruned}`,
         `${s.sleanMedianMs} ms slean, ${s.cuConsumed} CU) · recorded ${s.bakeoffDay}`,
-        `Rule-9 Prune cut R4 probes ${s.rule9ReductionPct}% · recorded ${s.bakeoffDay}`,
+        `R4 PROBES -${s.rule9ReductionPct}% · NOT A BLIND TEST · ${s.falseGreens} FALSE GREENS · recorded ${s.bakeoffDay}`,
         `${s.wasmDelta} B Wasm delta, recorded ${s.wasmDay}`,
         `Live Stock Lean ${s.canarySolved}, recorded ${s.canaryDay}`,
         `${s.skeletonsToSystem} forge->sys CIC₀ seeds, recorded ${s.bridgeDay}`,
