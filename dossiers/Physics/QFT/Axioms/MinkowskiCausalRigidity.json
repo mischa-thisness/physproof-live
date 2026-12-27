@@ -1,0 +1,127 @@
+{
+  "module": "PhysProof.Physics.QFT.Axioms.MinkowskiCausalRigidity",
+  "fingerprints": {
+    "decl_sig_sha256": "b633d360bcd3a739de56e6c0e3d27bf7dd3f4ad495c2b9a8f27a41f02f70a9e2",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If a bijection of flat spacetime with three space dimensions keeps the causal order in both directions, it is a Lorentz map that keeps the direction of time, combined with a change of scale and a shift. The converse holds too.",
+    "formal_envelope": "All of flat spacetime, for the order that includes light and for the strict order of Zeeman's paper.",
+    "proof_engine": "Order picks out the light rays. Parallel rays stay parallel, equal steps stay equal, so the map is linear up to a shift."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.LCQFT.exists_plane_causalIso_not_affine"
+    ],
+    "audit_notes": "Three standard axioms only. With one space dimension the theorem fails, and the module contains an example."
+  },
+  "literature": {
+    "bib_keys": [
+      "Zeeman1964",
+      "Alexandrov1967Chronogeometry"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Alexandrov1967Chronogeometry",
+        "ref": "theorem of 1950 and 1953",
+        "role": "Alexandrov announced the theorem in 1950, in Russian"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Zeeman1964",
+        "ref": "main theorem",
+        "role": "Causality implies the Lorentz group"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Includes reflections of space. No regions, no curved spacetimes and no statement for two space dimensions.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "No such result in the pinned Mathlib or TauCeti (text search, 2026-12-26).",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Special relativity, without gravity.",
+      "where_idealization_breaks": [
+        "Curved spacetimes need other theorems, such as Malament's, which stays an axiom here."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Someone hands you a list of all events that says only which could have influenced which. The list is enough to redraw the map of flat spacetime. Only the scale, a starting point, a direction and a steady speed are free.",
+    "paper_vs_kernel_trap": "It needs the whole of flat spacetime. The order can't fix the scale: if every time and distance doubled, the list would stay the same.",
+    "key_equation_ascii": "f(x) = c L x + a,  c > 0",
+    "glossary_anchors": [
+      "aqft-wightman"
+    ],
+    "try_it": "Snap your fingers. A lamp 5 light-seconds away flashes 5 seconds later: only light could connect the two. A clock 6 light-seconds away strikes at the same time: nothing can. Every observer in steady motion agrees on both answers."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Three space dimensions",
+      "formal_binder": "MinkowskiSpace = Fin 4 → ℝ",
+      "what_breaks_if_dropped": "With one space dimension, stretching one family of light rays unevenly keeps the order and bends straight lines.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.LCQFT.exists_plane_causalIso_not_affine",
+      "witness_module": "PhysProof.Physics.QFT.Axioms.MinkowskiCausalRigidity"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.0,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.LCQFT.isCausalIso_iff",
+    "informal_claim": "A bijection of Minkowski space preserves the causal order both ways exactly when it is an orthochronous Lorentz map with a positive dilation and a translation.",
+    "key_tactic_idioms": [
+      "linarith",
+      "ext",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Prove where a theorem stops: here in one space dimension.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove the theorem for two space dimensions.",
+  "history": "The Russian geometer A. D. Alexandrov announced the theorem in 1950, and published it with V. V. Ovchinnikova in 1953. In 1964 the British mathematician E. C. Zeeman found it again on his own, and his paper made it widely known.",
+  "novelty_checked": {
+    "date": "2026-12-26",
+    "searched": "Web search for finished formal proofs, not complete",
+    "found": "No finished one. A Rocq project from 2020 announces the theorem but doesn't reach it."
+  }
+}

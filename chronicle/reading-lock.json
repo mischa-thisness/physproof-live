@@ -25,6 +25,17 @@
    "provider": "arxiv_atom",
    "checked": "2026-12-25"
   },
+  "arxiv:1001.0785": {
+   "title": "On the Origin of Gravity and the Laws of Newton",
+   "authors": [
+    "Erik P. Verlinde"
+   ],
+   "year": 2010,
+   "container": "arXiv",
+   "retracted": false,
+   "provider": "arxiv_atom",
+   "checked": "2026-12-26"
+  },
   "arxiv:1207.5726": {
    "title": "Simpler semidefinite programs for completely bounded norms",
    "authors": [
@@ -371,6 +382,63 @@
    "retracted": false,
    "provider": "arxiv_atom",
    "checked": "2026-12-25"
+  },
+  "arxiv:gr-qc/9411005": {
+   "title": "Discreteness of area and volume in quantum gravity",
+   "authors": [
+    "Carlo Rovelli",
+    "Lee Smolin"
+   ],
+   "year": 1994,
+   "container": "arXiv",
+   "retracted": false,
+   "provider": "arxiv_atom",
+   "checked": "2026-12-26"
+  },
+  "arxiv:gr-qc/9411007": {
+   "title": "Spin Network States in Gauge Theory",
+   "authors": [
+    "John C. Baez"
+   ],
+   "year": 1994,
+   "container": "arXiv",
+   "retracted": false,
+   "provider": "arxiv_atom",
+   "checked": "2026-12-26"
+  },
+  "arxiv:gr-qc/9505006": {
+   "title": "Spin Networks and Quantum Gravity",
+   "authors": [
+    "Carlo Rovelli",
+    "Lee Smolin"
+   ],
+   "year": 1995,
+   "container": "arXiv",
+   "retracted": false,
+   "provider": "arxiv_atom",
+   "checked": "2026-12-26"
+  },
+  "arxiv:gr-qc/9707010": {
+   "title": "Quantum tetrahedra and simplicial spin networks",
+   "authors": [
+    "A. Barbieri"
+   ],
+   "year": 1997,
+   "container": "arXiv",
+   "retracted": false,
+   "provider": "arxiv_atom",
+   "checked": "2026-12-26"
+  },
+  "arxiv:gr-qc/9709052": {
+   "title": "Spin Foam Models",
+   "authors": [
+    "John C. Baez"
+   ],
+   "year": 1997,
+   "container": "arXiv",
+   "retracted": false,
+   "provider": "arxiv_atom",
+   "checked": "2026-12-26"
   },
   "arxiv:math-ph/0511034": {
    "title": "Tomita-Takesaki Modular Theory",
@@ -1714,6 +1782,17 @@
    "retracted": false,
    "provider": "crossref",
    "checked": "2026-12-25"
+  },
+  "doi:10.1103/physrev.160.1113": {
+   "title": "Quantum Theory of Gravity. I. The Canonical Theory",
+   "authors": [
+    "DeWitt, Bryce S."
+   ],
+   "year": 1967,
+   "container": "Physical Review",
+   "retracted": false,
+   "provider": "crossref",
+   "checked": "2026-12-26"
   },
   "doi:10.1103/physrev.177.2426": {
    "title": "Axial-Vector Vertex in Spinor Electrodynamics",

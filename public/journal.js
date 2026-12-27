@@ -115,10 +115,7 @@ const GROUNDING_SERIES = [
 let _receiptModPromise = null;
 function loadReceiptCardMod() {
   if (!_receiptModPromise) {
-    const v = (() => {
-      try { return new URL(import.meta.url).searchParams.get('v') || ''; } catch { return ''; }
-    })();
-    _receiptModPromise = import(v ? `./receipt_card.js?v=${encodeURIComponent(v)}` : './receipt_card.js');
+    _receiptModPromise = import(assetUrl('./receipt_card.js'));
   }
   return _receiptModPromise;
 }
@@ -510,9 +507,8 @@ export function computeLiveEbMatrix(chronicleDoc, socDoc, rows = [], wasmRef = n
 /**
  * Render strict-CSP inline SVG multi-series Epistemic Health Curves (Trust Debt Burn-Down +
  * Physical & Empirical Grounding Climb) with interactive hover crosshairs.
- * Reusable in both `#journal` and `#telemetry`.
  */
-export function renderHistoryCurves(containerEl, historyDoc, { compact = false, wasm = null } = {}) {
+export function renderHistoryCurves(containerEl, historyDoc, { wasm = null } = {}) {
   if (!containerEl) return;
   const points = Array.isArray(historyDoc?.points) ? historyDoc.points : [];
   if (!points.length) {
@@ -530,7 +526,7 @@ export function renderHistoryCurves(containerEl, historyDoc, { compact = false, 
     points.length <= 2048
   );
 
-  const grid = domEl('div', compact ? 'jh-grid jh-grid-compact' : 'jh-grid');
+  const grid = domEl('div', 'jh-grid');
 
   function buildPanel({ title, subtitle, badge, badgeCls, series, tipKey }) {
     const card = domEl('div', 'jh-card');
@@ -546,7 +542,7 @@ export function renderHistoryCurves(containerEl, historyDoc, { compact = false, 
     const legend = domEl('div', 'jh-legend');
 
     const W = 580;
-    const H = compact ? 182 : 212;
+    const H = 212;
     const padL = 36;
     const padR = 22;
     const padT = 18;
@@ -827,7 +823,6 @@ export async function mountJournalView(rootEl, opts = {}) {
     onOpenSiliconBlock = null,
     onOpenRiscv = null,
     onVerifyProof = null,
-    onOpenLive = null,
   } = opts;
 
   const statusEl = rootEl.querySelector('#journal-status');
@@ -937,6 +932,28 @@ export async function mountJournalView(rootEl, opts = {}) {
     rootEl.appendChild(topFab);
   }
 
+  function makeLinkButton(lk) {
+    const k = String(lk.kind);
+    const prefix = k === 'article' ? '⊢ ' : k === 'verify' ? '✓ ' : k === 'lab' ? '⚗ ' : k === 'soc' ? '⬡ ' : k === 'engine' ? '⚡ ' : '⚙ ';
+    const btn = domEl('button', `btn btn-xs j-ms-link is-${k}`, `${prefix}${lk.label} ↗`);
+    btn.type = 'button';
+    btn.dataset.tipKey = 'journal.ms_link';
+    if (k === 'article' && lk.repo) {
+      btn.dataset.docRepo = lk.repo;
+      btn.dataset.docPath = lk.target;
+    } else {
+      btn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        if (k === 'verify') onVerifyProof?.(lk.target);
+        else if (k === 'soc') onOpenSiliconBlock?.(lk.target === 'soc' ? null : lk.target);
+        else if (k === 'os') onOpenRiscv?.();
+        else if (k === 'engine') { location.hash = '#engine'; }
+        else if (k === 'lab') { location.hash = lk.target === 'bell' ? '#lab' : `#lab/${lk.target}`; }
+      });
+    }
+    return btn;
+  }
+
   function jumpToSection(secId) {
     const tgt = rootEl.querySelector(`#${secId}`);
     if (tgt) tgt.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -962,12 +979,7 @@ export async function mountJournalView(rootEl, opts = {}) {
     anchorBar.dataset.wired = '1';
     anchorBar.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-j-jump]');
-      if (!btn) return;
-      for (const b of anchorBar.querySelectorAll('[data-j-jump]')) {
-        b.classList.toggle('active', b === btn);
-      }
-      const tgt = rootEl.querySelector(`#${btn.dataset.jJump}`);
-      if (tgt) tgt.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (btn) jumpToSection(btn.dataset.jJump);
     });
   }
 
@@ -1656,33 +1668,13 @@ export async function mountJournalView(rootEl, opts = {}) {
         if (activeMilestoneId !== m.id) setActiveMilestone(m.id, false);
       });
 
-      let linksRow = null;
+      const linksRow = domEl('div', 'j-ms-links');
       if (Array.isArray(m.links) && m.links.length > 0) {
-        linksRow = domEl('div', 'j-ms-links');
         for (const lk of m.links) {
           if (!lk?.kind || !lk?.target) continue;
-          const k = String(lk.kind);
-          const prefix = k === 'article' ? '⊢ ' : k === 'verify' ? '✓ ' : k === 'lab' ? '⚗ ' : k === 'soc' ? '⬡ ' : k === 'engine' ? '⚡ ' : '⚙ ';
-          const btn = domEl('button', `btn btn-xs j-ms-link is-${k}`, `${prefix}${lk.label} ↗`);
-          btn.type = 'button';
-          btn.dataset.tipKey = 'journal.ms_link';
-          if (k === 'article' && lk.repo) {
-            btn.dataset.docRepo = lk.repo;
-            btn.dataset.docPath = lk.target;
-          } else {
-            btn.addEventListener('click', (ev) => {
-              ev.stopPropagation();
-              if (k === 'verify') onVerifyProof?.(lk.target);
-              else if (k === 'soc') onOpenSiliconBlock?.(lk.target === 'soc' ? null : lk.target);
-              else if (k === 'os') onOpenRiscv?.();
-              else if (k === 'engine') { location.hash = '#engine'; }
-              else if (k === 'lab') { location.hash = lk.target === 'bell' ? '#lab' : `#lab/${lk.target}`; }
-            });
-          }
-          linksRow.appendChild(btn);
+          linksRow.appendChild(makeLinkButton(lk));
         }
       }
-      if (!linksRow) linksRow = domEl('div', 'j-ms-links');
       const msReceiptSpec = () => ({
         tier: 'milestone',
         badge: `${m.short_label || m.id} · ${audit}`,
@@ -1715,7 +1707,7 @@ export async function mountJournalView(rootEl, opts = {}) {
       linksRow.append(svgBtn, mdBtn);
 
       card.append(hdr, summary);
-      if (linksRow) card.appendChild(linksRow);
+      card.appendChild(linksRow);
       card.append(prov, deltaWrap, touchedWrap);
       if (auditBox) card.appendChild(auditBox);
       frag.appendChild(card);
@@ -2180,7 +2172,7 @@ export async function mountJournalView(rootEl, opts = {}) {
       const statusMeta = {
         active: ['IN FLIGHT', 'c-live', 'expedition'],
         next: ['READY · NEXT', 'c-pure', 'frontier'],
-        gated: ['GATED', 'c-sorry', 'pmp'],
+        gated: ['GATED', 'c-sorry', 'lab-crypto'],
         planned: ['PLANNED', 'pill-muted', 'clock'],
         council: ['COUNCIL REVISIT', 'c-pillar', 'council'],
       };
@@ -2236,24 +2228,7 @@ export async function mountJournalView(rootEl, opts = {}) {
           const linksRow = domEl('div', 'j-ms-links');
           for (const lk of ex.links) {
             if (!lk?.kind || !lk?.target) continue;
-            const k = String(lk.kind);
-            const prefix = k === 'article' ? '⊢ ' : k === 'verify' ? '✓ ' : k === 'lab' ? '⚗ ' : k === 'soc' ? '⬡ ' : '⚙ ';
-            const btn = domEl('button', `btn btn-xs j-ms-link is-${k}`, `${prefix}${lk.label} ↗`);
-            btn.type = 'button';
-            btn.dataset.tipKey = 'journal.ms_link';
-            if (k === 'article' && lk.repo) {
-              btn.dataset.docRepo = lk.repo;
-              btn.dataset.docPath = lk.target;
-            } else {
-              btn.addEventListener('click', (ev) => {
-                ev.stopPropagation();
-                if (k === 'verify') onVerifyProof?.(lk.target);
-                else if (k === 'soc') onOpenSiliconBlock?.(lk.target === 'soc' ? null : lk.target);
-                else if (k === 'os') onOpenRiscv?.();
-                else if (k === 'lab') { location.hash = lk.target === 'bell' ? '#lab' : `#lab/${lk.target}`; }
-              });
-            }
-            linksRow.appendChild(btn);
+            linksRow.appendChild(makeLinkButton(lk));
           }
           if (linksRow.childNodes.length) card.appendChild(linksRow);
         }
@@ -2307,7 +2282,7 @@ export async function mountJournalView(rootEl, opts = {}) {
 
   // Milestone Velocity & Step-Delta Waterfall below the normalized health curves
   function renderHistory() {
-    renderHistoryCurves(historyHostEl, historyDoc, { compact: false, wasm: journalWasm });
+    renderHistoryCurves(historyHostEl, historyDoc, { wasm: journalWasm });
     if (!vizKit || !historyHostEl || !(historyDoc?.points?.length >= 2)) return;
     const deltaHost = domEl('div', 'j-delta-waterfall');
     const DELTA_METRICS = [

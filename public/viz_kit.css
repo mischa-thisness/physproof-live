@@ -385,12 +385,6 @@
     font-weight: 700;
     letter-spacing: 0.06em;
   }
-  .vk-bar-top-lbl {
-    fill: var(--pure);
-    font-family: var(--font);
-    font-size: 8.5px;
-    font-weight: 700;
-  }
   .vk-hit {
     fill: transparent;
   }

@@ -158,8 +158,6 @@ export const STAGE0_VCG_CNF = Object.freeze([
   Object.freeze([-1, -2, -3, -4, -5, -6]),
 ]);
 
-export const STAGE0_VCG_PACKED_CNF_HEX = '02 00 04 00 06 00 08 00 0a 00 0c 00 03 05 07 09 0b 0d 00';
-export const STAGE0_VCG_CANONICAL_LRAT_HEX = '61 08 00 01 02 03 04 05 06 07 00';
 export const STAGE0_VCG_CANONICAL_CNF_BYTES = Object.freeze([
   0x02, 0x00, 0x04, 0x00, 0x06, 0x00, 0x08, 0x00, 0x0a, 0x00, 0x0c, 0x00,
   0x03, 0x05, 0x07, 0x09, 0x0b, 0x0d, 0x00,
@@ -342,9 +340,7 @@ export function verifyWithStage0LratWasm(wasmInst, expCnfBytes, containerCnfByte
     code,
     reason: STAGE0_LRAT_ERROR_NAMES[code] || `Code(${code})`,
     unboundOk: unboundCode === 0,
-    unboundReason: STAGE0_LRAT_ERROR_NAMES[unboundCode] || `Code(${unboundCode})`,
     steps: typeof ex.lrat_last_steps === 'function' ? (ex.lrat_last_steps() >>> 0) : 0,
-    derivedId: typeof ex.lrat_last_derived_id === 'function' ? (ex.lrat_last_derived_id() >>> 0) : 0,
     cnfCrcHex: cnfCrc.toString(16).padStart(8, '0'),
     lratCrcHex: lratCrc.toString(16).padStart(8, '0'),
     elapsedUs: Math.max(1, Math.round((t1 - t0) * 1000)),
@@ -793,7 +789,6 @@ export function parsePpleIndex(buffer) {
     episodes[i] = {
       index: i,
       episodeId: Number(episodeIdBigInt),
-      episodeIdBigInt,
       timestampMs,
       epochId,
       target,
@@ -848,7 +843,6 @@ export function parsePpleIndex(buffer) {
       crc32Hex: (crcRes.actual >>> 0).toString(16).padStart(8, '0'),
       byteLength: len,
     },
-    crcOk: true,
     totalCu,
     episodes,
     cells,
@@ -948,7 +942,6 @@ export function parsePpleShard(buffer) {
       crc32Hex: (crcRes.actual >>> 0).toString(16).padStart(8, '0'),
       byteLength: len,
     },
-    crcOk: true,
     nodes,
   };
 }
@@ -1033,6 +1026,20 @@ function el(tag, cls = '', text = null, tipKey = '') {
   if (text !== null && text !== undefined) node.textContent = String(text);
   if (tipKey && node.dataset) node.dataset.tipKey = tipKey;
   return node;
+}
+
+function appendTable(card, headers, tipFor = () => '') {
+  const wrap = el('div', 'eng-tbl-wrap');
+  const tbl = el('table', 'tel-tbl');
+  const thead = el('thead');
+  const tr = el('tr');
+  tr.append(...headers.map((h) => el('th', '', h, tipFor(h))));
+  thead.append(tr);
+  const tbody = el('tbody');
+  tbl.append(thead, tbody);
+  wrap.append(tbl);
+  card.append(wrap);
+  return tbody;
 }
 
 function makeBtn(label, cls, onClick, tipKey = '', tipLive = '') {
@@ -1301,8 +1308,6 @@ export function summarizeBenchArena(benchDoc) {
         rank: row.rank,
         contestantId: row.contestant_id,
         displayName: row.display_name,
-        modelFamily: isText(row.model_family) ? row.model_family : row.contestant_id,
-        ablationArm: isText(row.ablation_arm) ? row.ablation_arm : '',
         auditorFamily: isText(row.auditor_family) ? row.auditor_family : 'blind_cross_family',
         targetsPassed: row.targets_passed,
         targetsTotal: row.targets_total,
@@ -1310,10 +1315,6 @@ export function summarizeBenchArena(benchDoc) {
         evolveTotal: row.evolve_total,
         heldoutPassed: row.heldout_passed,
         heldoutTotal: row.heldout_total,
-        cic0Passed: Number.isFinite(row.cic0_passed) ? row.cic0_passed : row.dual_kernel_verified,
-        cic0Total: Number.isFinite(row.cic0_total) ? row.cic0_total : null,
-        anchorPassed: Number.isFinite(row.anchor_passed) ? row.anchor_passed : null,
-        anchorTotal: Number.isFinite(row.anchor_total) ? row.anchor_total : null,
         frontierPassed: Number.isFinite(row.frontier_passed) ? row.frontier_passed : null,
         frontierTotal: Number.isFinite(row.frontier_total) ? row.frontier_total : null,
         axis1Pct: row.axis1_kernel_purity_pct,
@@ -1339,22 +1340,13 @@ export function summarizeBenchArena(benchDoc) {
       if (!wBoard) continue;
       waveHistory.push({
         waveId: w.wave_id,
-        label: isText(w.label) ? w.label : w.wave_id,
-        date: isText(w.date) ? w.date : '',
-        runMode: isText(w.run_mode) ? w.run_mode : texts.runMode,
         targetsTotal: Number.isFinite(w.targets_total) ? w.targets_total : wBoard[0].targetsTotal,
-        anchorTotal: Number.isFinite(w.anchor_total) ? w.anchor_total : wBoard[0].targetsTotal,
-        frontierTotal: Number.isFinite(w.frontier_total) ? w.frontier_total : 0,
         evolveCount: Number.isFinite(w.evolve_count) ? w.evolve_count : wBoard[0].evolveTotal,
         heldoutCount: Number.isFinite(w.heldout_count) ? w.heldout_count : wBoard[0].heldoutTotal,
-        cic0Total: Number.isFinite(w.cic0_total) ? w.cic0_total : 0,
         trapsKilled: Number.isFinite(w.traps_killed) ? w.traps_killed : numbers.trapsKilled,
         trapsTotal: Number.isFinite(w.traps_total) ? w.traps_total : numbers.trapsTotal,
-        falseGreens: Number.isFinite(w.false_greens) ? w.false_greens : 0,
-        cuConsumed: Number.isFinite(w.cu_consumed) ? w.cu_consumed : numbers.cuConsumed,
         leaderboard: wBoard,
         duels: Array.isArray(w.duel_matrix) ? w.duel_matrix : (w.wave_id === texts.waveId ? duels : []),
-        deltasVsPrev: w.deltas_vs_prev && typeof w.deltas_vs_prev === 'object' ? w.deltas_vs_prev : null,
       });
     }
   }
@@ -1363,23 +1355,11 @@ export function summarizeBenchArena(benchDoc) {
   const ablationSummary = rawAbl && Number.isFinite(rawAbl.forgesim_heldout_leakage_pct)
     ? {
         forgesimHeldoutLeakagePct: rawAbl.forgesim_heldout_leakage_pct,
-        forgesimLedgerSha256: isText(rawAbl.forgesim_ledger_sha256) ? rawAbl.forgesim_ledger_sha256 : '',
         propextLeaksW1: Number.isFinite(rawAbl.cic0_propext_leaks_w1_gemini) ? rawAbl.cic0_propext_leaks_w1_gemini : null,
         propextLeaksW2: Number.isFinite(rawAbl.cic0_propext_leaks_w2_all_arms) ? rawAbl.cic0_propext_leaks_w2_all_arms : null,
         deltasW1ToW2Anchor12: rawAbl.deltas_w1_to_w2_anchor_12 && typeof rawAbl.deltas_w1_to_w2_anchor_12 === 'object' ? rawAbl.deltas_w1_to_w2_anchor_12 : null,
         forgesimLiftOverPrimed: rawAbl.forgesim_lift_over_primed && typeof rawAbl.forgesim_lift_over_primed === 'object' ? rawAbl.forgesim_lift_over_primed : null,
         arms: rawAbl.arms && typeof rawAbl.arms === 'object' ? rawAbl.arms : null,
-      }
-    : null;
-
-  const rawFront = benchDoc.frontier_tier_meta && typeof benchDoc.frontier_tier_meta === 'object' ? benchDoc.frontier_tier_meta : null;
-  const frontierTierMeta = rawFront && Number.isFinite(rawFront.frontier_targets_total)
-    ? {
-        total: rawFront.frontier_targets_total,
-        protectedExcluded: Number.isFinite(rawFront.protected_permanent_excluded) ? rawFront.protected_permanent_excluded : numbers.frontierProtected,
-        liveCorpusVerified: Boolean(rawFront.live_corpus_verified),
-        evolveCount: Number.isFinite(rawFront.evolve_count) ? rawFront.evolve_count : 0,
-        heldOutCount: Number.isFinite(rawFront.held_out_count) ? rawFront.held_out_count : 0,
       }
     : null;
 
@@ -1395,7 +1375,6 @@ export function summarizeBenchArena(benchDoc) {
     traps: controls.traps,
     waveHistory,
     ablationSummary,
-    frontierTierMeta,
   };
 }
 
@@ -1757,15 +1736,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     );
     card.append(kv);
 
-    const wrap = el('div', 'eng-tbl-wrap');
-    const tbl = el('table', 'tel-tbl');
-    const thead = el('thead');
-    const trH = el('tr');
-    for (const h of ['SUBSYSTEM / CRATE', 'TIER', 'TARGET & FOOTPRINT', 'VERIFIED PROGRESS & DELIVERABLES', 'SOURCE / VERIFY']) {
-      trH.append(el('th', '', h));
-    }
-    thead.append(trH);
-    const tbody = el('tbody');
+    const tbody = appendTable(card, ['SUBSYSTEM / CRATE', 'TIER', 'TARGET & FOOTPRINT', 'VERIFIED PROGRESS & DELIVERABLES', 'SOURCE / VERIFY']);
 
     const rows = [
       {
@@ -1873,9 +1844,6 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       );
       tbody.append(tr);
     }
-    tbl.append(thead, tbody);
-    wrap.append(tbl);
-    card.append(wrap);
   }
 
   function buildMetalReceiptButtons(metal) {
@@ -2221,7 +2189,6 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       return box;
     };
 
-    const presetBaseCnf = encodePackedCnfWire(preset.containerCnf);
     const presetBaseLrat = encodeBinaryLratWire(preset.steps);
     rightPanel.append(
       renderByteEditor(
@@ -2253,7 +2220,6 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         }
       )
     );
-    void presetBaseCnf;
 
     evalGrid.append(leftPanel, rightPanel);
     card.append(evalGrid);
@@ -2479,7 +2445,6 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
           bar('HO R4P', 'X_heldout Rule-9 Pruned', sim.heldoutPruned, ' (rules written for these theorems)'),
         ],
         height: 112,
-        width: 420,
       })
     );
   }
@@ -2571,11 +2536,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
 
       if (showDeltas && bench.ablationSummary?.deltasW1ToW2Anchor12) {
         const fmtSigned = (v) => (Number(v) > 0 ? `+${v}` : String(v));
-        const dWrap = el('div', 'eng-tbl-wrap');
-        const dTbl = el('table', 'tel-tbl');
-        const dHead = el('thead');
-        const dHtr = el('tr');
-        for (const h of [
+        const dBody = appendTable(card, [
           'WAVE-2 ARM',
           'ANCHOR-12 Δ',
           'X_EVOLVE Δ',
@@ -2584,11 +2545,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
           'COMPOSITE Δ',
           'FRONTIER (8)',
           'OVERALL (20)',
-        ]) {
-          dHtr.append(el('th', '', h));
-        }
-        dHead.append(dHtr);
-        const dBody = el('tbody');
+        ]);
         const nameById = new Map(bench.leaderboard.map((r) => [r.contestantId, r.displayName]));
         const armsMap = bench.ablationSummary.arms || {};
         for (const [cid, del] of Object.entries(bench.ablationSummary.deltasW1ToW2Anchor12)) {
@@ -2608,9 +2565,6 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
           );
           dBody.append(tr);
         }
-        dTbl.append(dHead, dBody);
-        dWrap.append(dTbl);
-        card.append(dWrap);
 
         if (bench.ablationSummary.forgesimLiftOverPrimed) {
           const liftKv = el('div', 'eng-kv-grid');
@@ -2626,11 +2580,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         }
       } else {
         // Head-to-Head 3-Axis Leaderboard Table
-        const lbWrap = el('div', 'eng-tbl-wrap');
-        const lbTbl = el('table', 'tel-tbl');
-        const lbHead = el('thead');
-        const lbHtr = el('tr');
-        for (const h of [
+        const lbBody = appendTable(card, [
           'RANK',
           'CONTESTANT',
           'SOLVED',
@@ -2641,11 +2591,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
           'AXIS 3 · DUAL-KERNEL',
           'COMPOSITE',
           'REPLAY (NANODA / NOETH)',
-        ]) {
-          lbHtr.append(el('th', '', h));
-        }
-        lbHead.append(lbHtr);
-        const lbBody = el('tbody');
+        ]);
         for (const row of activeBoard) {
           const tr = el('tr');
           const tdName = el('td', 'eng-nowrap');
@@ -2668,9 +2614,6 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
           );
           lbBody.append(tr);
         }
-        lbTbl.append(lbHead, lbBody);
-        lbWrap.append(lbTbl);
-        card.append(lbWrap);
 
         if (state.vizKit && activeBoard.length) {
           card.append(
@@ -2688,7 +2631,6 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
                 tone: r.rank === 1 ? 'pure' : 'sorry',
               })),
               height: 108,
-              width: 420,
               formatVal: (v) => `${Number(v).toFixed(1)}`,
             })
           );
@@ -2716,15 +2658,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         card.append(fRow);
 
         if (state.benchFilter === 'traps') {
-          const tWrap = el('div', 'eng-tbl-wrap');
-          const tTbl = el('table', 'tel-tbl');
-          const tHead = el('thead');
-          const tHtr = el('tr');
-          for (const h of ['PLANTED TRAP ID', 'VERDICT', 'CAUGHT BY AXES', 'DIAGNOSTIC EVIDENCE']) {
-            tHtr.append(el('th', '', h));
-          }
-          tHead.append(tHtr);
-          const tBody = el('tbody');
+          const tBody = appendTable(card, ['PLANTED TRAP ID', 'VERDICT', 'CAUGHT BY AXES', 'DIAGNOSTIC EVIDENCE']);
           for (const trp of bench.traps) {
             const tr = el('tr');
             const tdV = el('td', 'eng-nowrap');
@@ -2738,26 +2672,15 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
             );
             tBody.append(tr);
           }
-          tTbl.append(tHead, tBody);
-          tWrap.append(tTbl);
-          card.append(tWrap);
         } else {
           const visibleDuels = activeDuels.filter((d) => {
             if (state.benchFilter === 'all') return true;
             if (state.benchFilter === 'frontier') return d.suite === 'wave2_frontier';
             return d.split === state.benchFilter;
           });
-          const dWrap = el('div', 'eng-tbl-wrap');
-          const dTbl = el('table', 'tel-tbl');
-          const dHead = el('thead');
-          const dHtr = el('tr');
           const cIds = activeBoard.map((r) => r.contestantId);
           const cLabels = activeBoard.map((r) => r.displayName);
-          for (const h of ['TARGET', 'SPLIT', 'TIER', ...cLabels]) {
-            dHtr.append(el('th', '', h));
-          }
-          dHead.append(dHtr);
-          const dBody = el('tbody');
+          const dBody = appendTable(card, ['TARGET', 'SPLIT', 'TIER', ...cLabels]);
           for (const d of visibleDuels) {
             const tr = el('tr');
             const tdSplit = el('td', 'eng-nowrap');
@@ -2788,9 +2711,6 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
             }
             dBody.append(tr);
           }
-          dTbl.append(dHead, dBody);
-          dWrap.append(dTbl);
-          card.append(dWrap);
         }
       }
     } else {
@@ -2882,15 +2802,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       );
     }
 
-    const wrap = el('div', 'eng-tbl-wrap');
-    const tbl = el('table', 'tel-tbl');
-    const thead = el('thead');
-    const trH = el('tr');
-    for (const h of ['TRACK', 'EPISTEMIC TIER', 'COMPUTE POOL', 'DELIVERABLE & VERIFIED SCOPE', 'INSPECT']) {
-      trH.append(el('th', '', h));
-    }
-    thead.append(trH);
-    const tbody = el('tbody');
+    const tbody = appendTable(card, ['TRACK', 'EPISTEMIC TIER', 'COMPUTE POOL', 'DELIVERABLE & VERIFIED SCOPE', 'INSPECT']);
 
     const tracks = [
       {
@@ -2998,9 +2910,6 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       );
       tbody.append(tr);
     }
-    tbl.append(thead, tbody);
-    wrap.append(tbl);
-    card.append(wrap);
 
     const actions = el('div', 'eng-btn-row');
     actions.append(
@@ -3274,7 +3183,6 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
           },
           onRunRay: (ray) => {
             state.verticalRayMod.executeVerticalProofRay(ray, {
-              lratWasm: state.lratWasm,
               verifyLratFn: () =>
                 state.lratWasm
                   ? verifyWithStage0LratWasm(
@@ -3368,16 +3276,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
 
       if (state.inFlightRuns?.length) {
         card.append(el('div', 'eng-sub-hdr', 'VOLATILE room=engine TELEMETRY (UNVERIFIED IN-FLIGHT)', 'eng.pulse.hdr'));
-        const wrap = el('div', 'eng-tbl-wrap');
-        const tbl = el('table', 'tel-tbl');
-        const thead = el('thead');
-        const trH = el('tr');
-        for (const h of ['RUN ID', 'TRUST TIER', 'STATUS', 'HOST', 'UPDATED']) {
-          const th = el('th', '', h, h === 'STATUS' ? 'eng.th.run_status' : '');
-          trH.append(th);
-        }
-        thead.append(trH);
-        const tbody = el('tbody');
+        const tbody = appendTable(card, ['RUN ID', 'TRUST TIER', 'STATUS', 'HOST', 'UPDATED'], (h) => (h === 'STATUS' ? 'eng.th.run_status' : ''));
         for (const run of state.inFlightRuns.slice(0, 20)) {
           const tr = el('tr');
           const tier = classifyTrustTier({ ...run, inFlight: true });
@@ -3397,9 +3296,6 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
           );
           tbody.append(tr);
         }
-        tbl.append(thead, tbody);
-        wrap.append(tbl);
-        card.append(wrap);
       }
 
       rootEl.append(card);
@@ -3530,7 +3426,6 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
               badgeCls: 'c-pure',
               items: epBars,
               height: 168,
-              width: 340,
               formatVal: (v) => `${v}`,
               onSelect: (it) => loadEpochShard(it.epochId),
             })
@@ -3610,15 +3505,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       if (!visibleEps.length) {
         epCard.append(el('div', 'eng-hint', 'No episodes match the active epistemic filter.'));
       } else {
-        const wrap = el('div', 'eng-tbl-wrap');
-        const tbl = el('table', 'tel-tbl');
-        const thead = el('thead');
-        const trH = el('tr');
-        for (const h of ['EPISODE', 'EPOCH', 'TRUST TIER', 'TARGET', 'FLAGS (V/N/H · L)', 'CU', 'COMMIT SHA-256', 'NODES']) {
-          trH.append(el('th', '', h));
-        }
-        thead.append(trH);
-        const tbody = el('tbody');
+        const tbody = appendTable(epCard, ['EPISODE', 'EPOCH', 'TRUST TIER', 'TARGET', 'FLAGS (V/N/H · L)', 'CU', 'COMMIT SHA-256', 'NODES']);
         for (const ep of visibleEps) {
           const tr = el('tr', state.selectedEpochId === ep.epochId ? 'selected' : '');
 
@@ -3658,9 +3545,6 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
           );
           tbody.append(tr);
         }
-        tbl.append(thead, tbody);
-        wrap.append(tbl);
-        epCard.append(wrap);
       }
       rootEl.append(epCard);
     }
@@ -3697,15 +3581,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
             `Shard SHA-256: ${header.shardSha256} · ${header.byteLength.toLocaleString()} B`
           )
         );
-        const wrap = el('div', 'eng-tbl-wrap');
-        const tbl = el('table', 'tel-tbl');
-        const thead = el('thead');
-        const trH = el('tr');
-        for (const h of ['NODE', 'PARENT', 'EPISODE', 'SUMMARY', 'SCORE', 'ELAPSED', 'FLAGS', 'DIGEST']) {
-          trH.append(el('th', '', h));
-        }
-        thead.append(trH);
-        const tbody = el('tbody');
+        const tbody = appendTable(shardCard, ['NODE', 'PARENT', 'EPISODE', 'SUMMARY', 'SCORE', 'ELAPSED', 'FLAGS', 'DIGEST']);
         for (const nd of nodes) {
           const tr = el('tr');
           tr.append(
@@ -3720,9 +3596,6 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
           );
           tbody.append(tr);
         }
-        tbl.append(thead, tbody);
-        wrap.append(tbl);
-        shardCard.append(wrap);
       }
       rootEl.append(shardCard);
     }

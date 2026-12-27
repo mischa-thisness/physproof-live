@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
   "fingerprints": {
-    "decl_sig_sha256": "d8667a451fa8f500536bbba8148a859a3a569ff4f807c562c0ea26e813493683",
+    "decl_sig_sha256": "6955746bf8158024474cfbf87ce512131f1ff29f7ced71627f63f381b63c25ac",
     "axiom_closure_sha256": "b459d2453733cbb8999d5f25cdd264b6b76c03398e84827276a78d28bea22eed",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves Cauchy convergence and algebraic OS transfers for exponentially converging Schwinger families.",
+    "plain_thesis": "Proves convergence of Schwinger families under an exponential bound. The OS structure used has one member, the trivial theory, so no theory with correlations is covered.",
     "formal_envelope": "Assumes uniform exponential step bounds across all test functions.",
     "proof_engine": "Geometric-series Cauchy completeness in R, pointwise functional limits."
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Contains zero sorrys, with pure-kernel Cauchy and DeepMind spin proofs."
+    "audit_notes": "No sorry and no custom axiom. Two former axioms are gone."
   },
   "literature": {
     "bib_keys": [
@@ -42,7 +42,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Uses one exponential step constant independent of test functions.",
+    "hypothesis_delta": "One bound for all test functions makes the Schwinger functions the same at every volume: `volumeIndependent_infiniteVolumeLimit`.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Provides Cauchy completeness of R.",
@@ -77,7 +77,7 @@
   },
   "pedagogy": {
     "physical_picture": "Enlarging box size L suppresses boundary terms via geometric_cauchy_bound until Schwinger limits stabilize.",
-    "paper_vs_kernel_trap": "Existential statements return L = 1 trivially, whereas infinite-volume limits invoke schwinger_cauchy and limit axioms.",
+    "paper_vs_kernel_trap": "The structure `OSTheory` has one member, the trivial theory: `OSTheory_eq_trivial`. So every limit statement here concerns that theory only, whatever the bound.",
     "key_equation_ascii": "|S_L(f) - S_{L+1}(f)| <= C * exp(-m*L) (m > 0)  ==>  |S_L(f) - S_inf(f)| <= (C / (1))",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -114,9 +114,9 @@
       "exact",
       "obtain"
     ],
-    "anti_goodhart_lesson": "thermodynamic_limit_preserves_gap extracts one L = 1 witness; schwinger_limit proves Cauchy convergence.",
+    "anti_goodhart_lesson": "Check how many objects satisfy a definition before proving theorems about all of them.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Discharge mathlib_debt_limit_temperedness and feed strong-coupling cluster-expansion volume-difference bounds."
+  "open_next_step": "Repair the clustering and mass-gap clauses of `OSTheory` so that non-trivial theories exist, then prove the limit again."
 }

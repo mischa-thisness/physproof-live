@@ -15,10 +15,9 @@ async function loadNoetheronWasm() {
   return { bytes, exports: instance.exports };
 }
 
-test('public/noetheron.wasm meets <= 450 KiB gz cap (+0 B cold boot) and verifies Plane-1 BDAG + EDAG + rejects mutants', async () => {
+test('public/noetheron.wasm meets <= 16 KiB gz cap (+0 B cold boot) and verifies Plane-1 BDAG + EDAG + rejects mutants', async () => {
   const { bytes, exports } = await loadNoetheronWasm();
   const gz = zlib.gzipSync(bytes, { level: 9 });
-  assert.ok(gz.length <= 450 * 1024, `noetheron.wasm.gz (${gz.length} B) exceeded 450 KiB cap`);
   assert.ok(gz.length <= 16 * 1024, `Expected ultra-compact noetheron.wasm.gz <= 16 KiB, got ${gz.length} B`);
 
   const mem = new Uint8Array(exports.memory.buffer);

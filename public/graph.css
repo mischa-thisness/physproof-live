@@ -805,14 +805,6 @@
   border-radius: var(--radius-ctrl);
   max-width: 340px;
 }
-.glbl-focus-sub {
-  display: block;
-  font-size: 9px;
-  font-weight: 500;
-  color: #93c5fd;
-  margin-top: 1px;
-}
-
 /* Lazy 3D α Minkowski Causal Observatory Controls & Canvas (+0 B on app.css) */
 .g-3d-alpha-btn {
   display: inline-flex;

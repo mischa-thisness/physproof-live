@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.QuantumInfo.UniversalPetzLogBound",
+  "fingerprints": {
+    "decl_sig_sha256": "29594cb064b8186e6f7e1170977d0baac6ceba918eaeb046e88466f47b366cb1",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The relative entropy that a channel loses is at least the average of -2 log F over the rotated Petz maps, with F the root fidelity and one fixed weight.",
+    "formal_envelope": "Finite dimension; both states and their images have full rank.",
+    "proof_engine": "Three lines theorem with the logarithm of the boundary values, then a limit in the exponent."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Contains the form with the average outside the logarithm, which is stronger than the bound for the averaged map."
+  },
+  "literature": {
+    "bib_keys": [
+      "JungeRennerSutterWildeWinter2018"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "JungeRennerSutterWildeWinter2018",
+        "ref": "Theorem 2.1",
+        "role": "Recovery bound with rotated Petz maps"
+      },
+      "direct_formalized_source": {
+        "bib_key": "JungeRennerSutterWildeWinter2018",
+        "ref": "Theorem 2.1",
+        "role": "The averaged logarithmic bound"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Full rank in finite dimension.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "No such result in the pinned Mathlib (text search, 2026-12-25).",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact in finite dimension.",
+      "where_idealization_breaks": [
+        "States without full rank and infinite dimension aren't covered."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "If noise costs only a little relative entropy, it can almost be undone. The loss bounds how well.",
+    "paper_vs_kernel_trap": "F is the root fidelity. With the squared fidelity the factor 2 would be wrong.",
+    "key_equation_ascii": "D(rho||sigma) - D(N rho||N sigma) >= - int beta0(t) 2 log F_t dt",
+    "glossary_anchors": [
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Images of full rank",
+      "formal_binder": "(N sigma).PosDef",
+      "what_breaks_if_dropped": "The rotated maps contain inverse powers of the image of sigma.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.1,
+    "information_weight": 0.7,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.QuantumInfo.UniversalPetzRecovery.jrsww_log_average_recovery_bound",
+    "informal_claim": "The lost relative entropy is at least the average of -2 log F over the rotated Petz maps.",
+    "key_tactic_idioms": [
+      "refine",
+      "filter_upwards",
+      "positivity"
+    ],
+    "anti_goodhart_lesson": "State whether a bound means the root fidelity or its square.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Remove the full-rank assumptions."
+}

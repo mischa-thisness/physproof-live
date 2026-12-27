@@ -226,9 +226,6 @@ fn vs_floor(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) 
   var out: FloorVS;
   if (aw <= 0.005) {
     out.pos = vec4<f32>(2.0, 2.0, 0.0, 1.0);
-    out.uv = vec2<f32>(0.0);
-    out.layer_z = 0.0;
-    out.alpha_w = 0.0;
     return out;
   }
   let wp = vec3<f32>(q.x * rad, q.y * rad, lz);
@@ -437,12 +434,6 @@ fn build_crystal_vs(vid: u32, iid: u32, ghost_only: bool) -> CrystalVS {
   var out: CrystalVS;
   if ((flags & 8u) != 0u || n.col_a.a <= 0.005 || clipped || (ghost_only != is_ghost)) {
     out.pos = vec4<f32>(2.0, 2.0, 0.0, 1.0);
-    out.world_pos = vec3<f32>(0.0);
-    out.center_r = vec4<f32>(0.0);
-    out.col_a = vec4<f32>(0.0);
-    out.c_info = vec4<f32>(0.0);
-    out.d_info = vec4<f32>(0.0);
-    out.uv = vec2<f32>(0.0);
     return out;
   }
   let q = quad[vid];
@@ -810,11 +801,6 @@ fn vs_capsule(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32
   var out: CapVS;
   if (alen < 1e-5 || cap.col_a.a <= 0.005) {
     out.pos = vec4<f32>(2.0, 2.0, 0.0, 1.0);
-    out.world_pos = vec3<f32>(0.0);
-    out.pa_r = vec4<f32>(0.0);
-    out.pb_k = vec4<f32>(0.0);
-    out.col_a = vec4<f32>(0.0);
-    out.flow_info = vec2<f32>(0.0);
     return out;
   }
   let dir = axis / alen;
@@ -908,9 +894,6 @@ fn vs_feynman(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32
   var out: FeynmanVS;
   if (arc.col_w.w <= 0.0001) {
     out.pos = vec4<f32>(2.0, 2.0, 0.0, 1.0);
-    out.uv = vec2<f32>(0.0);
-    out.col = vec4<f32>(0.0);
-    out.f_info = vec3<f32>(0.0);
     return out;
   }
   let zm = u.cam_right.w;
@@ -993,11 +976,6 @@ fn vs_kilonova(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u3
   var out: ShellVS;
   if (sh.col_a.w <= 0.004 || sh.pos_r.w <= 0.002) {
     out.pos = vec4<f32>(2.0, 2.0, 0.0, 1.0);
-    out.world_pos = vec3<f32>(0.0);
-    out.pos_r = vec4<f32>(0.0);
-    out.col_a = vec4<f32>(0.0);
-    out.k_info = vec4<f32>(0.0);
-    out.uv = vec2<f32>(0.0);
     return out;
   }
   let q = quad[vid];
@@ -1078,9 +1056,6 @@ fn vs_synchrotron(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid:
   var out: RingVS;
   if (rg.col_a.w <= 0.005 || rg.pos_r.w <= 0.001) {
     out.pos = vec4<f32>(2.0, 2.0, 0.0, 1.0);
-    out.angle_v = vec2<f32>(0.0);
-    out.col_a = vec4<f32>(0.0);
-    out.r_info = vec4<f32>(0.0);
     return out;
   }
   let ang = ((f32(seg) + tv.x) / f32(${RING_SEGS}u)) * 6.2831853;
@@ -1143,10 +1118,6 @@ fn vs_lightcone(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u
   let strength = u.focus_pos.w * u.cam_right.w;
   if (strength <= 0.01) {
     out.pos = vec4<f32>(2.0, 2.0, 0.0, 1.0);
-    out.local_p = vec3<f32>(0.0);
-    out.world_n = vec3<f32>(0.0, 0.0, 1.0);
-    out.world_p = vec3<f32>(0.0);
-    out.nappe = 0.0;
     return out;
   }
   let seg = vid / 6u;
@@ -1217,7 +1188,6 @@ out vec3 v_world_pos;
 out vec4 v_center_r;
 out vec4 v_col_a;
 out vec4 v_cinfo;
-out vec4 v_dinfo;
 
 void main() {
   int flags = int(a_dinfo.w + 0.5);
@@ -1235,7 +1205,6 @@ void main() {
   v_center_r = vec4(center, a_pos_r.w);
   v_col_a = a_col_a;
   v_cinfo = a_cinfo;
-  v_dinfo = a_dinfo;
 }
 `;
 
@@ -1247,7 +1216,6 @@ in vec3 v_world_pos;
 in vec4 v_center_r;
 in vec4 v_col_a;
 in vec4 v_cinfo;
-in vec4 v_dinfo;
 
 out vec4 outColor;
 

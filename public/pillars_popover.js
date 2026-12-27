@@ -332,6 +332,15 @@ export function createPillarsPop({
     }
   }
 
+  function closeButton() {
+    const closeBtn = mk('button', 'btn btn-xs btn-round', '✕');
+    closeBtn.id = 'pillars-close';
+    closeBtn.type = 'button';
+    closeBtn.setAttribute('aria-label', 'Close depth and pillars breakdown');
+    closeBtn.addEventListener('click', () => close(true));
+    return closeBtn;
+  }
+
   function render() {
     if (!pop) return;
     pop.textContent = '';
@@ -347,12 +356,7 @@ export function createPillarsPop({
         mk('span', 'pill c-pillar pil-hdr-pill', `${summary.totalTags} PP · ${summary.totalScoped} scoped${depTxt}`)
       );
     }
-    const closeBtn = mk('button', 'btn btn-xs btn-round', '✕');
-    closeBtn.id = 'pillars-close';
-    closeBtn.type = 'button';
-    closeBtn.setAttribute('aria-label', 'Close depth and pillars breakdown');
-    closeBtn.addEventListener('click', () => close(true));
-    hdr.append(hdrL, closeBtn);
+    hdr.append(hdrL, closeButton());
     pop.append(hdr);
 
     if (!summary) {
@@ -533,12 +537,7 @@ export function createPillarsPop({
       pop.textContent = '';
       const hdr = mk('div', 'sp-hdr pil-hdr');
       hdr.append(mk('span', 'pil-hdr-title', 'DEPTH & PILLARS'));
-      const closeBtn = mk('button', 'btn btn-xs btn-round', '✕');
-      closeBtn.id = 'pillars-close';
-      closeBtn.type = 'button';
-      closeBtn.setAttribute('aria-label', 'Close depth and pillars breakdown');
-      closeBtn.addEventListener('click', () => close(true));
-      hdr.append(closeBtn);
+      hdr.append(closeButton());
       pop.append(hdr, mk('div', 'pil-loading', 'Could not load /tags.json. Click DEPTH & PILLARS to retry.'));
     }
   }

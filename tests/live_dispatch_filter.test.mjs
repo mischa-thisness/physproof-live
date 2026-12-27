@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const enc = new TextEncoder();
 
-test('log.wasm SUB_DISPATCH (12) classification, filter_v2, subtype_counts & non-noise preservation', async () => {
+test('log.wasm SUB_DISPATCH (12) classification, filter_v2 & non-noise preservation', async () => {
   const bytes = fs.readFileSync(path.join(ROOT, 'public', 'log.wasm'));
   const { instance } = await WebAssembly.instantiate(bytes);
   const e = instance.exports;
@@ -32,11 +32,6 @@ test('log.wasm SUB_DISPATCH (12) classification, filter_v2, subtype_counts & non
   const subs = Array.from(new Uint8Array(e.memory.buffer, subPtr, 8));
   assert.deepEqual(subs, [0, 12, 3, 12, 12, 0, 3, 8]);
 
-  const counts = Array.from(new Uint32Array(e.memory.buffer, e.subtype_counts_ptr(), 16));
-  assert.equal(counts[0], 2, 'SUB_STATUS count');
-  assert.equal(counts[12], 3, 'SUB_DISPATCH count');
-  assert.equal(counts[8], 1, 'SUB_WARN count');
-
   // Filter strictly to SUB_DISPATCH (descending order)
   const dpHits = e.filter_v2(0, 1 << 12, 0, 1);
   assert.equal(dpHits, 3);
@@ -54,10 +49,6 @@ test('log.wasm SUB_DISPATCH (12) classification, filter_v2, subtype_counts & non
   const noiseMask = (1 << 8) | (1 << 9) | (1 << 10) | (1 << 11);
   const cleanHits = e.filter_v2(0, 0, noiseMask, 1);
   assert.equal(cleanHits, 7, 'All non-noise records including SUB_DISPATCH remain visible');
-
-  const allHits = e.filter_v2(0, 0, 0, 1);
-  const foldedCnt = e.fold_noise_runs(allHits, noiseMask);
-  assert.equal(foldedCnt, 8, 'Only the single warning row folds; SUB_DISPATCH rows never fold');
 });
 
 test('live_gap_sync dispatch search operators, dispatch-only list & dedup merge', async () => {

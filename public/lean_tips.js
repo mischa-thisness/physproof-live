@@ -133,10 +133,7 @@ export function syncLeanRowsIndex() {
       }
     }).catch(() => {});
 
-    (leanCtx.ensureProofsManifestLoaded
-      ? leanCtx.ensureProofsManifestLoaded()
-      : fetchJsonSafe(assetUrl('/proofs.json'), assetUrl('/data/proofs.json'))
-    ).then((doc) => {
+    leanCtx.ensureProofsManifestLoaded().then((doc) => {
       for (const p of doc?.proofs || []) indexProofEntry(p);
     }).catch(() => {});
 

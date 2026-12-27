@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.QFT.Axioms.LCQFTLightRay",
+  "fingerprints": {
+    "decl_sig_sha256": "44ddfd5881d5788f8c35022919125509f8eb6c0411eae8053e48838c05af5045",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Gives each light ray its own free monoid of words. The result obeys causality and the time-slice axiom, and it is not commutative.",
+    "formal_envelope": "Spacetimes that embed in Minkowski space; on all others the algebra has one element.",
+    "proof_engine": "Pulls light rays back along embeddings, which is possible because the causal order alone determines them."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.LCQFT.lightRayTheory_noncommutative_on_region",
+      "PhysProof.LCQFT.lightRayTheory_trivial_of_not_isMinkowskiRegion"
+    ],
+    "audit_notes": "Three standard axioms only. A test of the definitions, not a model of a quantum field."
+  },
+  "literature": {
+    "bib_keys": [
+      "BrunettiFredenhagenVerch2003",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BrunettiFredenhagenVerch2003",
+        "ref": "Sec. 2",
+        "role": "The axioms that the example meets"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "LCQFTLightRay",
+        "role": "The construction and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Algebras are monoids, not C*-algebras. The spacetimes need not be connected, and embeddings need not keep distances.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "No such result in the pinned Mathlib or TauCeti (text search, 2026-12-26).",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Open, causally convex regions of Minkowski space.",
+      "where_idealization_breaks": [
+        "No Hilbert space, no field equation and no particles."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Every light ray keeps a notebook. Regions that no signal connects share no light ray, so the order of their entries can't matter.",
+    "paper_vs_kernel_trap": "Earlier definitions here made every theory commutative on Minkowski space. The corrected ones don't.",
+    "key_equation_ascii": "A(M) = (light rays of M) -> words in two letters",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Spacetime embeds in Minkowski space",
+      "formal_binder": "(hM : IsMinkowskiRegion M)",
+      "what_breaks_if_dropped": "On any other spacetime the algebra has one element and commutes.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.LCQFT.lightRayTheory_trivial_of_not_isMinkowskiRegion",
+      "witness_module": "PhysProof.Physics.QFT.Axioms.LCQFTLightRay"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.1,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.LCQFT.exists_locCovQFTTheory_noncommutative_on_minkowski",
+    "informal_claim": "A theory with causality and the time-slice axiom can be non-commutative on Minkowski space.",
+    "key_tactic_idioms": [
+      "funext",
+      "split_ifs",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Show that a list of axioms has an interesting example before building on it.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Build the free massless field as a second example."
+}

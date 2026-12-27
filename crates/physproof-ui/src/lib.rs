@@ -718,9 +718,6 @@ fn sin_cos_turns(u: f64) -> (f64, f64) {
 
 #[inline(never)]
 fn mul_mod_u64(mut a: u64, mut b: u64, m: u64) -> u64 {
-    if m < (1u64 << 32) {
-        return (a * b) % m;
-    }
     let mut res = 0u64;
     while b > 0 {
         if (b & 1) != 0 {
@@ -808,13 +805,6 @@ fn pack_hex8(mut rem: f64) -> u32 {
         i += 1;
     }
     bits
-}
-
-/// Compute 8 isolated hexadecimal digits (32 binary bits) of pi starting at 0-indexed hex offset
-/// `d = (d_hi << 32) | d_lo` using the Bailey-Borwein-Plouffe (1995) modular spigot.
-#[unsafe(no_mangle)]
-pub extern "C" fn pi_bbp_hex8(d_lo: u32, d_hi: u32) -> u32 {
-    pack_hex8(bbp_pi_fract(((d_hi as u64) << 32) | (d_lo as u64)))
 }
 
 /// Compute `chunks` (1..=16) consecutive 8-hex-digit words of pi starting at hex offset `d`,
@@ -1014,8 +1004,7 @@ pub unsafe extern "C" fn pi_bailey_crandall_run(
         if k == n_steps || ((k <= 24 || k >= next_sample) && sample_cnt < 255) {
             let inv_k = 1.0 / kf;
             let inv_k2 = inv_k * inv_k;
-            let slot = sample_cnt.min(255);
-            let p = slot * 6;
+            let p = sample_cnt * 6;
             unsafe {
                 *out_pts.add(p) = kf;
                 *out_pts.add(p + 1) = wh_re * inv_k;
@@ -1024,9 +1013,7 @@ pub unsafe extern "C" fn pi_bailey_crandall_run(
                 *out_pts.add(p + 4) = diaphony8(&lin_re, &lin_im, inv_k2);
                 *out_pts.add(p + 5) = bc_tail(k64);
             }
-            if sample_cnt < 256 {
-                sample_cnt += 1;
-            }
+            sample_cnt += 1;
             next_sample = k.saturating_add((k / 10).max(1).min(stride));
         }
         k += 1;
@@ -1131,8 +1118,7 @@ pub unsafe extern "C" fn pi_counter_barrier_run(
         if k == n_steps || ((k <= 24 || k >= next_sample) && sample_cnt < 255) {
             let kf = k as f64;
             let inv_k = 1.0 / kf;
-            let slot = sample_cnt.min(255);
-            let p = slot * 8;
+            let p = sample_cnt * 8;
             unsafe {
                 *out_pts.add(p) = kf;
                 *out_pts.add(p + 1) = pi_re * inv_k;
@@ -1143,9 +1129,7 @@ pub unsafe extern "C" fn pi_counter_barrier_run(
                 *out_pts.add(p + 6) = 16.0 * (bar_max_bin as f64) * inv_k;
                 *out_pts.add(p + 7) = x_bar;
             }
-            if sample_cnt < 256 {
-                sample_cnt += 1;
-            }
+            sample_cnt += 1;
             next_sample = k.saturating_add((k / 10).max(1).min(stride));
         }
         k += 1;
@@ -1487,6 +1471,49 @@ unsafe fn wi_rd32(base: usize, off: usize) -> u32 {
     }
 }
 
+/// Marks everything downstream of the first `tail` queue entries in `seen`. Returns the new queue length.
+unsafe fn wi_drain(seen: *mut u8, mut tail: usize) -> usize {
+    unsafe {
+        let in_off = WI.in_off_ptr as *const u32;
+        let in_adj = WI.in_adj_ptr as *const u32;
+        let q = WI.queue_ptr as *mut u32;
+        let mut head = 0usize;
+        while head < tail {
+            let cur = *q.add(head) as usize;
+            head += 1;
+            let mut k = *in_off.add(cur) as usize;
+            let end = *in_off.add(cur + 1) as usize;
+            while k < end {
+                let nxt = *in_adj.add(k) as usize;
+                if *seen.add(nxt) == 0 {
+                    *seen.add(nxt) = 1;
+                    *q.add(tail) = nxt as u32;
+                    tail += 1;
+                }
+                k += 1;
+            }
+        }
+        tail
+    }
+}
+
+/// Reads the ids that count as proved from `query_ptr()` into the `cleared` table.
+unsafe fn wi_load_cleared(clear_count: u32) -> *mut u8 {
+    unsafe {
+        let cleared = WI.cleared_ptr as *mut u8;
+        core::ptr::write_bytes(cleared, 0, WI.v);
+        let ids = (heap_base() + OFF_QUERY) as *const u32;
+        let cc = (clear_count as usize).min(64);
+        let mut i = 0usize;
+        while i < cc {
+            let id = *ids.add(i) as usize;
+            if id < WI.v { *cleared.add(id) = 1; }
+            i += 1;
+        }
+        cleared
+    }
+}
+
 /// Run reverse-CSR taint BFS from all uncleared roots with `(flags[i] & debt_mask) != 0`.
 /// Writes `taint_out[0..v]` (1=tainted, 0=clean) and returns count of transitively pure project modules.
 unsafe fn wi_bfs_pure(debt_mask: u32, use_cleared: bool, taint_out: *mut u8) -> u32 {
@@ -1494,11 +1521,8 @@ unsafe fn wi_bfs_pure(debt_mask: u32, use_cleared: bool, taint_out: *mut u8) -> 
         let v = WI.v;
         let flags = WI.flags_ptr as *const u16;
         let cleared = WI.cleared_ptr as *const u8;
-        let in_off = WI.in_off_ptr as *const u32;
-        let in_adj = WI.in_adj_ptr as *const u32;
         let q = WI.queue_ptr as *mut u32;
         core::ptr::write_bytes(taint_out, 0, v);
-        let mut head = 0usize;
         let mut tail = 0usize;
         let mut i = 0usize;
         while i < v {
@@ -1510,21 +1534,7 @@ unsafe fn wi_bfs_pure(debt_mask: u32, use_cleared: bool, taint_out: *mut u8) -> 
             }
             i += 1;
         }
-        while head < tail {
-            let cur = *q.add(head) as usize;
-            head += 1;
-            let mut k = *in_off.add(cur) as usize;
-            let end = *in_off.add(cur + 1) as usize;
-            while k < end {
-                let nxt = *in_adj.add(k) as usize;
-                if *taint_out.add(nxt) == 0 {
-                    *taint_out.add(nxt) = 1;
-                    *q.add(tail) = nxt as u32;
-                    tail += 1;
-                }
-                k += 1;
-            }
-        }
+        wi_drain(taint_out, tail);
         let mut pure = 0u32;
         i = 0;
         while i < v {
@@ -1542,33 +1552,19 @@ unsafe fn wi_single_blast(root: usize) -> u32 {
     unsafe {
         let v = WI.v;
         let flags = WI.flags_ptr as *const u16;
-        let in_off = WI.in_off_ptr as *const u32;
-        let in_adj = WI.in_adj_ptr as *const u32;
         let seen = WI.sim_taint_ptr as *mut u8;
         let q = WI.queue_ptr as *mut u32;
         core::ptr::write_bytes(seen, 0, v);
         *seen.add(root) = 1;
-        *q.add(0) = root as u32;
-        let mut head = 0usize;
-        let mut tail = 1usize;
+        *q = root as u32;
+        let reached = wi_drain(seen, 1);
         let mut cnt = 0u32;
-        while head < tail {
-            let cur = *q.add(head) as usize;
-            head += 1;
-            if (*flags.add(cur) & 8) == 0 {
+        let mut i = 0usize;
+        while i < reached {
+            if (*flags.add(*q.add(i) as usize) & 8) == 0 {
                 cnt += 1;
             }
-            let mut k = *in_off.add(cur) as usize;
-            let end = *in_off.add(cur + 1) as usize;
-            while k < end {
-                let nxt = *in_adj.add(k) as usize;
-                if *seen.add(nxt) == 0 {
-                    *seen.add(nxt) = 1;
-                    *q.add(tail) = nxt as u32;
-                    tail += 1;
-                }
-                k += 1;
-            }
+            i += 1;
         }
         cnt
     }
@@ -1697,17 +1693,8 @@ pub unsafe extern "C" fn whatif_simulate(clear_count: u32, debt_mask: u32) -> u3
     unsafe {
         let v = WI.v;
         if v == 0 { return 0; }
+        let cleared = wi_load_cleared(clear_count);
         let mask = if debt_mask == 0 { 6 } else { debt_mask };
-        let cleared = WI.cleared_ptr as *mut u8;
-        core::ptr::write_bytes(cleared, 0, v);
-        let ids = (heap_base() + OFF_QUERY) as *const u32;
-        let cc = (clear_count as usize).min(64);
-        let mut i = 0usize;
-        while i < cc {
-            let id = *ids.add(i) as usize;
-            if id < v { *cleared.add(id) = 1; }
-            i += 1;
-        }
         let base_taint = WI.base_taint_ptr as *mut u8;
         let sim_taint = WI.sim_taint_ptr as *mut u8;
         let base_pure = wi_bfs_pure(mask, false, base_taint);
@@ -1716,7 +1703,7 @@ pub unsafe extern "C" fn whatif_simulate(clear_count: u32, debt_mask: u32) -> u3
         let unl = WI.unlocked_ptr as *mut u32;
         let mut uc = 0u32;
         let mut rem = 0u32;
-        i = 0;
+        let mut i = 0usize;
         while i < v {
             let f = *flags.add(i) as u32;
             if (f & 8) == 0 && *base_taint.add(i) != 0 && *sim_taint.add(i) == 0 {
@@ -1743,23 +1730,14 @@ pub unsafe extern "C" fn whatif_rank_marginal(clear_count: u32, debt_mask: u32, 
     unsafe {
         let v = WI.v;
         if v == 0 { return 0; }
+        let cleared = wi_load_cleared(clear_count);
         let mask = if debt_mask == 0 { 6 } else { debt_mask };
-        let cleared = WI.cleared_ptr as *mut u8;
-        core::ptr::write_bytes(cleared, 0, v);
-        let ids = (heap_base() + OFF_QUERY) as *const u32;
-        let cc = (clear_count as usize).min(64);
-        let mut i = 0usize;
-        while i < cc {
-            let id = *ids.add(i) as usize;
-            if id < v { *cleared.add(id) = 1; }
-            i += 1;
-        }
         let cur_pure = wi_bfs_pure(mask, true, WI.base_taint_ptr as *mut u8);
         let flags = WI.flags_ptr as *const u16;
         let rank = WI.rank_ptr as *mut u32;
         let cap = (max_out as usize).min(WI_MAX_RANK);
         let mut rc = 0usize;
-        i = 0;
+        let mut i = 0usize;
         while i < v && rc < WI_MAX_RANK {
             if ((*flags.add(i) as u32) & mask) != 0 && *cleared.add(i) == 0 {
                 *cleared.add(i) = 1;

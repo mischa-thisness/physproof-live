@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.Physics.Quantum.VerlindeEntropicForce",
+  "fingerprints": {
+    "decl_sig_sha256": "f3d8c584213fe2050394d0a9ece363bced969dbbd5f2a0f2fecbbaba70430e87",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Derives Newton's law of gravitation from Verlinde's four postulates about a holographic screen.",
+    "formal_envelope": "A sphere of radius R <> 0 around a mass M, and a test mass m. The postulates are hypotheses.",
+    "proof_engine": "Solves the four equations for the temperature and then for the force."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.EntropicGravity.Screen.nonempty"
+    ],
+    "audit_notes": "Three standard axioms only. The postulates can hold together, which is proved. That nature obeys them isn't."
+  },
+  "literature": {
+    "bib_keys": [
+      "Jacobson1995",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Jacobson1995",
+        "ref": "Gravity from thermodynamics",
+        "role": "An earlier derivation of gravity from heat and entropy"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "VerlindeEntropicForce",
+        "role": "The four postulates as hypotheses"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Takes over the postulates of Verlinde (2010): bits on the screen, equal sharing of energy, entropy change near the screen, and work equal to heat.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "No such result in the pinned Mathlib or TauCeti (text search, 2026-12-26).",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Newtonian gravity of a point mass.",
+      "where_idealization_breaks": [
+        "The postulates are disputed, and no test of them is part of this module."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A stretched rubber band pulls back because it has more ways to be curled up. Verlinde proposed that gravity pulls for a similar reason.",
+    "paper_vs_kernel_trap": "The theorem says: if the postulates hold, Newton's law follows. It is no evidence that gravity comes from entropy.",
+    "key_equation_ascii": "F = G M m / R^2",
+    "glossary_anchors": [
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Radius not zero",
+      "formal_binder": "(hR : R ≠ 0)",
+      "what_breaks_if_dropped": "At R = 0 the screen has no bits, so M must be 0 and the temperature is not determined.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.0,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.EntropicGravity.Screen.newton_force",
+    "informal_claim": "If the four postulates hold on a screen of radius R, the force on the test mass is G M m / R^2.",
+    "key_tactic_idioms": [
+      "field_simp",
+      "ring",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Prove that a list of hypotheses can be met, or the conclusion could be empty.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Derive the relativistic version from the same postulates.",
+  "further_reading": [
+    {
+      "citation": "Verlinde 2010, On the origin of gravity and the laws of Newton",
+      "id": "arxiv:1001.0785"
+    }
+  ]
+}

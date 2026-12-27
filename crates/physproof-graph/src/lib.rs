@@ -27,7 +27,6 @@ struct GraphState {
     heap_top: usize,
     pplg_ptr: usize,
     pplg_cap: usize,
-    pplg_version: u32,
     node_ext_ptr: usize,
     edge_ext_ptr: usize,
     node_count: usize,
@@ -89,7 +88,6 @@ struct GraphState {
     node_stack_ptr: usize,       // u8[V] (0..7 8-layer trust stack plane, 0xff=auto)
     barrel_mask_ptr: usize,      // u8[V] (1=hidden mega-barrel aggregator)
     trunks_cap: usize,
-    trunk_count: usize,
     active_z_mode: u32,
     pos3d_ready: u8,
     z_clip_min: f32,
@@ -108,7 +106,6 @@ static mut G: GraphState = GraphState {
     heap_top: 0,
     pplg_ptr: 0,
     pplg_cap: 0,
-    pplg_version: 1,
     node_ext_ptr: 0,
     edge_ext_ptr: 0,
     node_count: 0,
@@ -166,7 +163,6 @@ static mut G: GraphState = GraphState {
     node_stack_ptr: 0,
     barrel_mask_ptr: 0,
     trunks_cap: 0,
-    trunk_count: 0,
     active_z_mode: 0,
     pos3d_ready: 0,
     z_clip_min: -1e6,
@@ -345,14 +341,8 @@ pub unsafe extern "C" fn load_pplg(len: u32) -> u32 {
             if ext_off < edges_end || (ext_off & 15) != 0 {
                 return 0;
             }
-            let n_ext = match v.checked_mul(16) {
-                Some(x) => x,
-                None => return 0,
-            };
-            let e_ext = match e.checked_mul(4) {
-                Some(x) => x,
-                None => return 0,
-            };
+            let n_ext = v * 16;
+            let e_ext = e * 4;
             let ext_end = match ext_off.checked_add(n_ext).and_then(|x| x.checked_add(e_ext)) {
                 Some(x) => x,
                 None => return 0,
@@ -364,7 +354,6 @@ pub unsafe extern "C" fn load_pplg(len: u32) -> u32 {
             edge_ext_ptr = base + ext_off + n_ext;
         }
 
-        G.pplg_version = if node_ext_ptr != 0 { if ver >= 2 { ver } else { 2 } } else { 1 };
         G.node_ext_ptr = node_ext_ptr;
         G.edge_ext_ptr = edge_ext_ptr;
         G.node_count = v;
@@ -450,7 +439,6 @@ pub unsafe extern "C" fn load_pplg(len: u32) -> u32 {
 
         let t_cap = e.min(4096).max(64);
         G.trunks_cap = t_cap;
-        G.trunk_count = 0;
         G.active_z_mode = 0;
         G.pos3d_ready = 0;
         G.pos3d_ptr = try_bump!(v * 16, 16);
@@ -681,13 +669,13 @@ pub unsafe extern "C" fn analyze_and_layout(lane_count: u32) -> u32 {
             i += 1;
         }
 
-        // Propagate sorry
-        {
+        // Everything that imports a tagged module, directly or not, gets the tag too.
+        let propagate = |tag: *mut u8| {
             let mut head = 0usize;
             let mut tail = 0usize;
-            i = 0;
+            let mut i = 0usize;
             while i < v {
-                if *t_sorry.add(i) != 0 {
+                if *tag.add(i) != 0 {
                     *q.add(tail) = i as u32;
                     tail += 1;
                 }
@@ -700,43 +688,17 @@ pub unsafe extern "C" fn analyze_and_layout(lane_count: u32) -> u32 {
                 let end = *in_off.add(cur + 1) as usize;
                 while k < end {
                     let nxt = *in_adj.add(k) as usize;
-                    if *t_sorry.add(nxt) == 0 {
-                        *t_sorry.add(nxt) = 1;
+                    if *tag.add(nxt) == 0 {
+                        *tag.add(nxt) = 1;
                         *q.add(tail) = nxt as u32;
                         tail += 1;
                     }
                     k += 1;
                 }
             }
-        }
-        // Propagate axiom
-        {
-            let mut head = 0usize;
-            let mut tail = 0usize;
-            i = 0;
-            while i < v {
-                if *t_axiom.add(i) != 0 {
-                    *q.add(tail) = i as u32;
-                    tail += 1;
-                }
-                i += 1;
-            }
-            while head < tail {
-                let cur = *q.add(head) as usize;
-                head += 1;
-                let mut k = *in_off.add(cur) as usize;
-                let end = *in_off.add(cur + 1) as usize;
-                while k < end {
-                    let nxt = *in_adj.add(k) as usize;
-                    if *t_axiom.add(nxt) == 0 {
-                        *t_axiom.add(nxt) = 1;
-                        *q.add(tail) = nxt as u32;
-                        tail += 1;
-                    }
-                    k += 1;
-                }
-            }
-        }
+        };
+        propagate(t_sorry);
+        propagate(t_axiom);
         // Shortest debt hop BFS
         {
             let mut head = 0usize;
@@ -2533,7 +2495,6 @@ pub unsafe extern "C" fn compute_trunks_3d(z_mode: u32) -> u32 {
         let v = G.node_count;
         let e = G.edge_count;
         if v == 0 || e == 0 || G.trunks_f32_ptr == 0 || G.pplg_ptr == 0 {
-            G.trunk_count = 0;
             return 0;
         }
         if G.pos3d_ready == 0 || G.active_z_mode != z_mode {
@@ -2725,7 +2686,6 @@ pub unsafe extern "C" fn compute_trunks_3d(z_mode: u32) -> u32 {
             t_idx += 1;
             cur = end;
         }
-        G.trunk_count = t_idx;
         t_idx as u32
     }
 }
@@ -2787,6 +2747,37 @@ pub unsafe extern "C" fn pick_node_3d(
         let vcc2 = f32x4_splat(cone_c2);
         let vnear = f32x4_splat(0.005);
 
+        let mut test_node = |idx: usize| {
+            if *bmask.add(idx) == 0 {
+                let z_abs = *pos3d.add(idx * 4 + 2) * z_morph;
+                if z_abs >= G.z_clip_min && z_abs <= G.z_clip_max {
+                    let sx = *pos3d.add(idx * 4) - ox;
+                    let sy = *pos3d.add(idx * 4 + 1) - oy;
+                    let sz = z_abs - oz;
+                    let stp = sx * ndx + sy * ndy + sz * ndz;
+                    if stp > 0.005 {
+                        let sd2 = sx * sx + sy * sy + sz * sz;
+                        let sp2 = (sd2 - stp * stp).max(0.0);
+                        let sr = (*radii.add(idx) * r_fac).max(r_min);
+                        let sr2 = sr * sr;
+                        if sp2 <= sr2 {
+                            let th = stp - fast_sqrt(sr2 - sp2);
+                            if th > 0.0 && th < best_t {
+                                best_t = th;
+                                best_direct = idx as i32;
+                            }
+                        } else if stp * stp >= sd2 * cone_c2 {
+                            let score = (sp2 / (stp * stp)) * (1.0 + 0.08 * stp);
+                            if score < best_cone_score {
+                                best_cone_score = score;
+                                best_cone = idx as i32;
+                            }
+                        }
+                    }
+                }
+            }
+        };
+
         let mut i = 0usize;
         while i + 4 <= v {
             let n0 = v128_load(pos3d.add(i * 4) as *const v128);
@@ -2820,34 +2811,7 @@ pub unsafe extern "C" fn pick_node_3d(
                     while mask != 0 {
                         let lane = mask.trailing_zeros() as usize;
                         let idx = i + lane;
-                        if *bmask.add(idx) == 0 {
-                            let z_abs = *pos3d.add(idx * 4 + 2) * z_morph;
-                            if z_abs >= G.z_clip_min && z_abs <= G.z_clip_max {
-                                let sx = *pos3d.add(idx * 4) - ox;
-                                let sy = *pos3d.add(idx * 4 + 1) - oy;
-                                let sz = z_abs - oz;
-                                let stp = sx * ndx + sy * ndy + sz * ndz;
-                                if stp > 0.005 {
-                                    let sd2 = sx * sx + sy * sy + sz * sz;
-                                    let sp2 = (sd2 - stp * stp).max(0.0);
-                                    let sr = (*radii.add(idx) * r_fac).max(r_min);
-                                    let sr2 = sr * sr;
-                                    if sp2 <= sr2 {
-                                        let th = stp - fast_sqrt(sr2 - sp2);
-                                        if th > 0.0 && th < best_t {
-                                            best_t = th;
-                                            best_direct = idx as i32;
-                                        }
-                                    } else if stp * stp >= sd2 * cone_c2 {
-                                        let score = (sp2 / (stp * stp)) * (1.0 + 0.08 * stp);
-                                        if score < best_cone_score {
-                                            best_cone_score = score;
-                                            best_cone = idx as i32;
-                                        }
-                                    }
-                                }
-                            }
-                        }
+                        test_node(idx);
                         mask &= mask - 1;
                     }
                 }
@@ -2855,34 +2819,7 @@ pub unsafe extern "C" fn pick_node_3d(
             i += 4;
         }
         while i < v {
-            if *bmask.add(i) == 0 {
-                let z_abs = *pos3d.add(i * 4 + 2) * z_morph;
-                if z_abs >= G.z_clip_min && z_abs <= G.z_clip_max {
-                    let sx = *pos3d.add(i * 4) - ox;
-                    let sy = *pos3d.add(i * 4 + 1) - oy;
-                    let sz = z_abs - oz;
-                    let stp = sx * ndx + sy * ndy + sz * ndz;
-                    if stp > 0.005 {
-                        let sd2 = sx * sx + sy * sy + sz * sz;
-                        let sp2 = (sd2 - stp * stp).max(0.0);
-                        let sr = (*radii.add(i) * r_fac).max(r_min);
-                        let sr2 = sr * sr;
-                        if sp2 <= sr2 {
-                            let th = stp - fast_sqrt(sr2 - sp2);
-                            if th > 0.0 && th < best_t {
-                                best_t = th;
-                                best_direct = i as i32;
-                            }
-                        } else if stp * stp >= sd2 * cone_c2 {
-                            let score = (sp2 / (stp * stp)) * (1.0 + 0.08 * stp);
-                            if score < best_cone_score {
-                                best_cone_score = score;
-                                best_cone = i as i32;
-                            }
-                        }
-                    }
-                }
-            }
+            test_node(i);
             i += 1;
         }
         if best_direct >= 0 { best_direct } else { best_cone }
@@ -2930,11 +2867,9 @@ pub unsafe extern "C" fn set_z_clip_3d(min_z: f32, max_z: f32) {
 #[unsafe(no_mangle)] pub unsafe extern "C" fn edge_ctrl_ptr() -> u32 { unsafe { G.edge_ctrl_ptr as u32 } }
 #[unsafe(no_mangle)] pub unsafe extern "C" fn hover_tag_ptr() -> u32 { unsafe { G.hover_tag_ptr as u32 } }
 #[unsafe(no_mangle)] pub unsafe extern "C" fn cone_tag_ptr() -> u32 { unsafe { G.cone_tag_ptr as u32 } }
-#[unsafe(no_mangle)] pub unsafe extern "C" fn pplg_version() -> u32 { unsafe { G.pplg_version } }
 #[unsafe(no_mangle)] pub unsafe extern "C" fn node_ext_ptr() -> u32 { unsafe { G.node_ext_ptr as u32 } }
 #[unsafe(no_mangle)] pub unsafe extern "C" fn edge_ext_ptr() -> u32 { unsafe { G.edge_ext_ptr as u32 } }
 #[unsafe(no_mangle)] pub unsafe extern "C" fn pos3d_ptr() -> u32 { unsafe { G.pos3d_ptr as u32 } }
 #[unsafe(no_mangle)] pub unsafe extern "C" fn trunks_f32_ptr() -> u32 { unsafe { G.trunks_f32_ptr as u32 } }
-#[unsafe(no_mangle)] pub unsafe extern "C" fn trunk_count() -> u32 { unsafe { G.trunk_count as u32 } }
 #[unsafe(no_mangle)] pub unsafe extern "C" fn node_stack_ptr() -> u32 { unsafe { G.node_stack_ptr as u32 } }
 #[unsafe(no_mangle)] pub unsafe extern "C" fn barrel_mask_ptr() -> u32 { unsafe { G.barrel_mask_ptr as u32 } }

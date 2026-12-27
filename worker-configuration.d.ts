@@ -6,7 +6,6 @@ interface __BaseEnv_Env {
 	ANALYTICS: AnalyticsEngineDataset;
 	ASSETS: Fetcher;
 	PHYSPROOF_REPO: "mischa-thisness/PhysProof";
-	PHASE: "single-url-v4";
 	LIVE_TRACE: DurableObjectNamespace<import("./src/worker").LiveTraceRoom>;
 	TELEMETRY_HUB: DurableObjectNamespace<import("./src/worker").TelemetryHub>;
 }
@@ -22,7 +21,7 @@ type StringifyValues<EnvType extends Record<string, unknown>> = {
 	[Binding in keyof EnvType]: EnvType[Binding] extends string ? EnvType[Binding] : string;
 };
 declare namespace NodeJS {
-	interface ProcessEnv extends StringifyValues<Pick<Cloudflare.Env, "PHYSPROOF_REPO" | "PHASE">> {}
+	interface ProcessEnv extends StringifyValues<Pick<Cloudflare.Env, "PHYSPROOF_REPO">> {}
 }
 declare module "*.txt" {
 	const value: string;

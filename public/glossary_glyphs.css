@@ -24,9 +24,6 @@
 .sg-d0{animation-delay:0ms}
 .sg-d1{animation-delay:350ms}
 .sg-d2{animation-delay:700ms}
-.sg-glyph[data-size="16"] .sg-hull{stroke-width:1.5}
-.sg-glyph[data-size="16"] .sg-core{stroke-width:2}
-.sg-glyph[data-size="16"] .sg-ring{transform-box:view-box;transform-origin:18.5px 18.5px;transform:translate(1px,1px) scale(.82)}
 .sg-cat-lean{--sg-accent:#38bdf8;--sg-badge:#7dd3fc}
 .sg-cat-epistemic{--sg-accent:#34d399;--sg-badge:#6ee7b7}
 .sg-cat-empirical{--sg-accent:#fbbf24;--sg-badge:#fde68a}
@@ -58,10 +55,5 @@
 [data-sg-motion="hover"] :is(.lv-gloss-card,.sg-card,.sg-hover-host):is(:hover,:focus-within,.is-kbd-active,.is-target) .sg-mov{animation:var(--sg-h,none)}
 [data-sg-motion="ambient"] .sg-glyph.is-inview .sg-mov{animation:var(--sg-a,none)}
 [data-sg-motion="off"] .sg-glyph .sg-mov{animation:none}
-.sg-mono .sg-hull,.sg-mono .sg-core{stroke:#eef2f8}
-.sg-mono .sg-dot,.sg-mono .sg-ring-pearl,.sg-mono .sg-ring-crown-core{fill:#eef2f8}
-.sg-mono .sg-ko{fill:#000;stroke:none}
-.sg-mono .sg-ko-rim{fill:#000;stroke:#eef2f8}
-.sg-mono .sg-ring-front,.sg-mono .sg-slash{stroke:#eef2f8}
 @media (prefers-reduced-motion:reduce){.sg-glyph,.sg-glyph *{animation:none!important;transition:none!important}}
 }

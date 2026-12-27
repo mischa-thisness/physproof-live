@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Foundations.BennettReversibility",
+  "fingerprints": {
+    "decl_sig_sha256": "dddf8c40361e6a9ca5a26c7f87abc457937968ff0a81a1d06e8fc0dd95971b5d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "A list of 2T + 1 permutations keeps the input, adds the result of a T-step computation to the output register and clears the scratch registers.",
+    "formal_envelope": "Register model: a finite history of states and an output in a commutative group; each step is one permutation.",
+    "proof_engine": "Induction over the list of steps; the second half is the first half reversed."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Foundations.BennettReversibility.andShiftMachine_not_injective"
+    ],
+    "audit_notes": "No count of gates, bits or heat. The example machine isn't injective, so the statement also covers maps that lose information."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bennett1973"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bennett1973",
+        "ref": "compute, copy, uncompute",
+        "role": "Reversible simulation of an irreversible machine"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Bennett1973",
+        "ref": "three-stage construction",
+        "role": "The schedule compute, copy, uncompute"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "A register model in place of a multi-tape Turing machine, with one register for each step.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "No such result in the pinned Mathlib (text search, 2026-12-25).",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for the register model.",
+      "where_idealization_breaks": [
+        "Real machines need gates for each permutation and space for the history."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Write down every intermediate state, copy the answer, then run backwards to erase the notes without losing anything.",
+    "paper_vs_kernel_trap": "The theorem counts permutations of the whole register set, not elementary gates, and proves nothing about heat.",
+    "key_equation_ascii": "(x, 0, y) -> (x, 0, y + f^T(x)) in 2T + 1 steps",
+    "glossary_anchors": [
+      "landauer-principle"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Irreversible step function",
+      "formal_binder": "f not injective",
+      "what_breaks_if_dropped": "For an injective map the statement would need no history.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Foundations.BennettReversibility.andShiftMachine_not_injective",
+      "witness_module": "PhysProof.Foundations.BennettReversibility"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.7,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Foundations.BennettReversibility.runPermList_bennettSchedule",
+    "informal_claim": "The schedule of 2T + 1 permutations maps (x, 0, y) to (x, 0, y + f^T x).",
+    "key_tactic_idioms": [
+      "induction",
+      "simp",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "The step list must not be empty and every step must be a permutation.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Compile the steps to reversible gates and count them."
+}

@@ -13,10 +13,10 @@ import {
   evaluateQutritWigner,
   sphericalToBloch,
 } from '../public/lab_magic.js';
+import { checkLabModule } from './helpers/lab_module.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
-const EMOJI_RE = /\p{Extended_Pictographic}/u;
 
 test('lab_magic Bloch octahedron, Farkas hyperplane, and RoM math', () => {
   const tEval = evaluateBlochMagic(BLOCH_PRESETS.find((p) => p.id === 'T').r);
@@ -91,24 +91,11 @@ test('lab_magic qutrit discrete Wigner: symplectic invariance & stochastic monot
 
 test('lab_magic module: +0 B cold boot, strict CSP, OLED black, zero emojis/keyframes, tips & manifest parity', () => {
   const js = read('public/lab_magic.js');
-  const css = read('public/lab_magic.css');
-  const lab = read('public/lab.js');
-  for (const cold of ['public/index.html', 'public/app.js']) {
-    assert.ok(!read(cold).includes('lab_magic'), `${cold} must not mention lab_magic (+0 B cold boot)`);
-  }
-  assert.ok(lab.includes('lab-tab-magic') && lab.includes('./lab_magic.js'));
-  assert.ok(!/\.style\.|innerHTML\s*=/.test(js), 'no inline styles and no innerHTML');
-  assert.ok(!EMOJI_RE.test(js) && !EMOJI_RE.test(css), 'no emojis');
-  assert.ok(css.includes('#000000') && !css.includes('@keyframes'));
+  checkLabModule('magic', ['lab-tab-magic', 'lab.magic.scope']);
   assert.ok(js.includes('prefers-reduced-motion'));
   assert.ok(js.includes('target_found') && js.includes('target_is_proof') && js.includes('proves_target === true'), 'kernel.wasm verdict must strictly require proves_target === true');
   assert.ok(js.includes('What it does not say'), 'panel must state honest scope boundaries');
   assert.ok(MAGIC_LEAN_CLAIMS.length >= 4);
-
-  const tips = fs.readFileSync(path.join(ROOT, 'public', 'tips.wasm'));
-  for (const key of ['lab-tab-magic', 'lab.magic.scope']) {
-    assert.ok(lab.includes(`'${key}'`) && tips.includes(`${key}\x1f`), `tips.wasm must explain ${key}`);
-  }
 
   const manifest = JSON.parse(read('public/data/lab-magic.json'));
   assert.equal(manifest.schema, 'physproof-magic-farkas-cert/v1');

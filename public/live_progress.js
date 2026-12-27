@@ -201,7 +201,6 @@ export function buildProgressBurstItem(progressRun, expandedSet, fallbackIdx = 0
     bytes: latestBytes,
     elapsedMs,
     firstPct: earliest.tick.pct,
-    firstDone: earliest.tick.done,
     count: progressRun.length,
     mod: latest.item.ev?.module || '',
     model,

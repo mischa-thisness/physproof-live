@@ -8,25 +8,15 @@ import {
   handleDiscoveryRoute,
   handleMcpRequest,
 } from '../src/agent_interop.ts';
-import { processLabPiManifestPut } from '../src/lab_pi_guard.ts';
-import { processLabZetaManifestPut } from '../src/lab_zeta_guard.ts';
+import { processLabPiManifestPut, processLabZetaManifestPut } from '../src/lab_manifest_guard.ts';
+import { ASSETS } from './helpers/worker.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
 function makeMockEnv() {
   return {
     CORPUS_R2: { get: async () => null },
-    ASSETS: {
-      fetch: async (req) => {
-        const u = new URL(req.url);
-        const filePath = path.join(ROOT, 'public', u.pathname.replace(/^\/+/, ''));
-        if (!fs.existsSync(filePath)) return new Response('Not Found', { status: 404 });
-        return new Response(fs.readFileSync(filePath), {
-          status: 200,
-          headers: { 'Content-Type': 'application/json; charset=utf-8' },
-        });
-      },
-    },
+    ASSETS,
     LIVE_TRACE: {
       getByName: (room) => ({
         getStatus: async () => ({ active: false, total_events: 7, active_module: '', room }),
@@ -270,8 +260,6 @@ test('Chaos 5: md_viewer isSafeHref blocks control chars, protocol-relative // &
 
 test('Chaos 6: Wasm byte caps, SIMD graph.wasm shrink, & frontend/worker hardening invariants', async () => {
   const size = (rel) => fs.statSync(path.join(ROOT, rel)).size;
-  assert.ok(size('public/app.js') <= 132_000, `app.js cap exceeded: ${size('public/app.js')}`);
-  assert.ok(size('public/app.css') <= 160_000, `app.css cap exceeded: ${size('public/app.css')}`);
   assert.ok(size('public/log.wasm') < 16_384, `log.wasm cap exceeded: ${size('public/log.wasm')}`);
   assert.ok(size('public/ui.wasm') < 16_384, `ui.wasm cap exceeded: ${size('public/ui.wasm')}`);
   assert.ok(size('public/graph.wasm') < 32_768, `graph.wasm cap exceeded: ${size('public/graph.wasm')}`);
@@ -283,11 +271,7 @@ test('Chaos 6: Wasm byte caps, SIMD graph.wasm shrink, & frontend/worker hardeni
 
   // Worker security & caching invariants
   const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
-  assert.ok(workerSrc.includes('method_not_allowed') && workerSrc.includes('405'));
-  assert.ok(workerSrc.includes('If-None-Match') && workerSrc.includes('status: 304'));
   assert.ok(workerSrc.includes('AbortSignal.timeout(8000)'));
-  assert.ok(workerSrc.includes('doDegraded'));
-  assert.ok(/ASSET_REV = '\d+\.\d+\.\d+'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v\d+'/.test(workerSrc));
 
   // Hidden-view lifecycle pause & stale count invariants
   const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');

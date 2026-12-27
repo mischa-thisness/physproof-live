@@ -137,13 +137,6 @@ const SECTION_RULES = [
     'PhysProof Forge is where AI/numerical search generates candidate controllers and proofs. Three-zone separation ensures search code (Zone 1) has zero kernel authority and every candidate must pass source/NDJSON cone pinning, blind audits, and Class A/C quarantine.',
     'The "searcher" that invents ideas is completely walled off from the "referee" that accepts proofs—so a buggy or hallucinating optimizer can never fake a theorem.'
   )],
-  ['archival scope vs active', tip(
-    'Archival Fork vs Active Clean-Room Spine',
-    'SECTION GUIDE',
-    'sorry',
-    'Compares the retired v4.32.2 fork (lean-quantum-info, MIT, frozen at commit 98e165e with known uncompilable experimental files) against the active clean-room PhysProof/QuantumInfo/ replacement (CC0-1.0, 0 sorry).',
-    'Explains why this archived repository still exists for historical provenance while all current quantum-information proofs live in a clean rewrite inside PhysProof.'
-  )],
   ['licensing, vendored isolation', tip(
     'Licensing, Vendored Code & Out-of-Kernel Transport',
     'SECTION GUIDE',
@@ -791,13 +784,6 @@ const KEY_TIPS = new Map([
     'PhysProof\'s mathematical-physics formalizations are dedicated to the public domain (zero copyright restrictions), while third-party Apache-2.0 files are tracked separately in LICENSES/third-party-manifest.json.',
     'Anyone on earth can reuse, cite, or build on the core physics proofs with zero licensing friction.'
   )],
-  ['archival_baseline', tip(
-    'ARCHIVAL_BASELINE — Frozen Reference Status',
-    'TRUST TERM',
-    'sorry',
-    'Indicates a retired repository preserved read-only at a fixed commit for reproducible historical references, completely detached from active builds.',
-    'Preserved like a library archive—safe to inspect for history, never mixed into current builds.'
-  )],
   ['cmos0', tip(
     'Cmos0 — Pure-CIC₀ Transistor Physics Spine',
     'TRUST TERM',
@@ -990,13 +976,6 @@ const ROW_RULES = [
     'pillar',
     'Enforces emerald Class A (kernel-proved) vs amber Class C (unverified diagnostic) separation in split PPLE v1 receipts plus mandatory planted-bug rejection receipts.',
     'Makes it impossible for an unverified experiment to wear the green badge of a proved theorem.'
-  )],
-  ['known archival gaps', tip(
-    'Known Gaps in Frozen Archival Fork',
-    'ARCHIVAL NOTE',
-    'sorry',
-    'Documents the exact tracked sorry (DPI.lean) and broken experimental files (SteinsLemma.lean, StatMech) left behind on v4.32.2—all replaced cleanly with 0 sorry in active PhysProof/QuantumInfo/.',
-    'Honest record of why we built a clean replacement instead of dragging old v4.32.2 baggage forward.'
   )],
 ];
 
