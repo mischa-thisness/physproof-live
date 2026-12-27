@@ -550,6 +550,24 @@ a.g-ref-chip:hover{border-color:var(--live);color:var(--ink)}
 .hud-toggle:hover{color:var(--neon)}
 .hud-compact{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px var(--pad);border-top:1px solid var(--rule-lo);font-size:var(--fs-s);color:var(--ink-1)}
 .hud-compact-txt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chain-line{display:flex;align-items:center;gap:var(--sec);height:var(--ctrl-h);padding:0 var(--pad);border-top:1px solid var(--rule-lo);color:var(--ink-1);font-size:var(--fs-s);text-decoration:none;white-space:nowrap;cursor:pointer}
+.chain-line:hover{background:var(--s1)}
+.chain-line:hover .cl-t{color:var(--neon)}
+.chain-line:focus-visible{outline-offset:-2px}
+.cl-t{color:var(--ink-0)}
+.cl-road{display:flex;flex:1 1 auto;gap:5px}
+.cl-road i{flex:1 1 0;height:2px;background:var(--k)}
+.cl-road i:is([data-s="compiled"],[data-s="assumed"]){background:repeating-linear-gradient(90deg,var(--k) 0 5px,transparent 5px 8px)}
+.cl-road i[data-s="missing"]{background:linear-gradient(90deg,var(--k) 22%,transparent 22% 78%,var(--k) 78%)}
+.cl-n{display:flex;gap:14px}
+.cl-n span{color:var(--k)}
+.chain-line [data-s="proved"]{--k:var(--pure)}
+.chain-line [data-s="compiled"]{--k:var(--ink-0)}
+.chain-line [data-s="literature"]{--k:var(--live)}
+.chain-line [data-s="assumed"]{--k:var(--sorry)}
+.chain-line [data-s="missing"]{--k:var(--ax)}
+@media (max-width:1023px){.chain-line{gap:var(--gap)}.cl-road{gap:3px}.cl-n span:not([data-s="proved"]){display:none}}
+@media (max-width:359px){.chain-line{justify-content:space-between}.cl-road{display:none}}
 .ftr{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:var(--gap);padding:4px var(--pad);border-top:1px solid var(--rule-hi);background:var(--s0);font-size:var(--fs-s);color:var(--ink-2);white-space:nowrap}
 .ftr-keys,.ftr-right,.ftr-grp{display:inline-flex;align-items:center;gap:var(--gap);flex-shrink:0}
 .ftr-right{gap:var(--sec);margin-left:auto}
@@ -801,6 +819,7 @@ body:not(.has-lv-dossier) .workspace:has(#live-pane:not([hidden],.is-parallel),#
 .hud-compact{padding-inline:8px}.hud-compact .hud-compact-txt{white-space:nowrap}
 .vrow{padding-inline:8px}
 .controls:not(.is-mobile-filters-open) .filters{display:none}
+.hud:has(+ .is-mobile-filters-open) .chain-line{display:none}
 .controls.is-mobile-filters-open .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .prov-mobile-tools{display:flex}
 .pp-frame[data-maximized="true"]{position:fixed;inset:0;z-index:70}

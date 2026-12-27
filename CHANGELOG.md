@@ -5,6 +5,19 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.96] - 2026-12-27
+
+### Added
+- **From Information to Gravity (`public/lab_chain.js`, `public/data/lab-chain.json`):** the lab page `#lab/chain` shows 33 links on two roads from rules about information to Einstein's equation, each with its claim, theorems, hypotheses, sources and what is not shown. On the main road of 14 links, 2 are proved, 3 are compiled but not in the library yet, 4 come from papers, 4 are assumed and 1 is missing. A signal crosses only the kinds of link that the reader accepts. It is a map of what is known, not a derivation of gravity from information.
+- **Line on the Index (`public/index.html`):** it shows the 14 links with their marks and leads to the page. `tests/lab_chain.test.mjs` compares it with the data of the page.
+- **Journal Entry (`chronicle/milestones.json`):** the map and its limits.
+
+### Changed
+- **Lab Pages Without a Core (`public/lab.js`):** a row of `RESULT_PAGES` can say `core: false`. The number of Wasm cores stays exactly 15.
+
+### Fixed
+- **Version of a Journal Entry (`chronicle/milestones.json`):** the entry on dark energy named version 0.19.92, which was never released. It came with 0.19.95.
+
 ## [0.19.95] - 2026-12-27
 
 ### Added
