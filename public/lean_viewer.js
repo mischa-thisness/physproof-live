@@ -1201,11 +1201,11 @@ export function createLeanViewer(ctx = {}) {
     arcs.setAttribute('viewBox', `0 0 100 ${out.length}`);
     arcs.setAttribute('preserveAspectRatio', 'none');
     arcs.setAttribute('aria-hidden', 'true');
-    // Three paths hold all arcs, because a generated file can have thousands: everything, what the selected one uses, what uses it.
+    // Three paths hold all arcs, because a generated file can have thousands: all (unless they would fill the area), what the selected one uses, what uses it.
     for (const cls of ['', 'is-up', 'is-dn']) {
       const path = document.createElementNS(NS, 'path');
       path.setAttribute('class', cls);
-      if (!cls) path.setAttribute('d', out.map((d, i) => d.uses.map((j) => arc(j, i)).join('')).join(''));
+      if (!cls && edges <= 500) path.setAttribute('d', out.map((d, i) => d.uses.map((j) => arc(j, i)).join('')).join(''));
       arcs.appendChild(path);
     }
     out.forEach((d, i) => {
