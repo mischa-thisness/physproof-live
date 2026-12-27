@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Analysis Scripts (`scripts/counting_noise_test.py`, `scripts/build_noise_data.py`):** the test itself, and the data for the page. `NOTICE.md` credits both data sets.
 - **Journal Entry (`chronicle/milestones.json`):** the result of the test and its limits.
 
+### Fixed
+- **Title of the Event Rate (`public/live_ui.js`):** it names the newest event of each open room. After connecting it showed dashes until a new event came, and sometimes longer on a slow computer.
+
 ## [0.19.91] - 2026-12-27
 
 ### Fixed

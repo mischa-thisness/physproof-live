@@ -122,6 +122,15 @@ test('LIVE in Chrome: without an answer about the machines the panel is there to
   }
 });
 
+test('LIVE in Chrome: the title of the event rate names the newest event of each open room, also of one whose messages come late', async (t) => {
+  const cdp = await openLive(t, 1280, 844, { before: late({ 'message=soc': 3000 }) });
+  if (!cdp) return;
+  const title = "document.getElementById('live-rate').title";
+  for (let i = 0; i < 120 && !(await cdp.evalJs("window.__received?.has('soc')")); i++) await new Promise((r) => setTimeout(r, 50));
+  await new Promise((r) => setTimeout(r, 500));
+  assert.match(await cdp.evalJs(title), /^Active event rate · #\d+\/\d+\/\d+\/—\/—$/); // LAB and TELEMETRY are closed
+});
+
 for (const file of ['live_intel.css', 'live_panel.css']) {
   test(`LIVE in Chrome: the panel is there, only plainer, when ${file} can not be loaded`, async (t) => {
     const cdp = await openLive(t, 390, 844, { answers: { [`/${file}`]: null } });
