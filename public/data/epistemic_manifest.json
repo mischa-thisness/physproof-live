@@ -277,12 +277,12 @@
         },
         "live": {
           "schema": "TRUST-SCHEMA-v1",
-          "trust_md_sha256": "98feb5b9f3be6c2e3f3799940e8f1d7065cded907d0bf22c7270df5cbfa16e0e",
+          "trust_md_sha256": "3611ea696ddf745f7b48d1871fcc2e6a075d99d767c706ad0ff299af2ca5ed7c",
           "ratchets_count": 8,
           "contract_pins": {
             "pinned_sha": "f393e846fb36b9df1fb089e802eb68a3528260b0",
             "nanoda_lib_version": "0.4.33",
-            "wasm_cores": "14",
+            "wasm_cores": "15",
             "allowlisted_source_repos": "17",
             "verified_closures": "143",
             "mcp_tools": "23",

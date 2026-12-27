@@ -6623,6 +6623,7 @@ export function createLiveUi(ctx) {
             stampFreshBatch(ch.freshAt, signalHello, keyFn, true);
           }
         }
+        if (ch.seq > prevMaxSeq) syncCombinedRate(); // its title names the newest event of each room, and the replay after connecting starts no timer
         if (livePaneEl.hidden) {
           ch.indexDirty = true;
         } else {

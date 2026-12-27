@@ -5,6 +5,18 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.95] - 2026-12-27
+
+### Added
+- **Dark Energy as Counting Noise (`public/lab_noise.js`, `crates/physproof-noise/`):** the lab page `#lab/noise` compares Model 1 of Ahmed, Dodelson, Greene and Sorkin (2004) with the distances of DESI DR2 and Pantheon+. The data favour a constant dark energy, ln B = -10.4. The page draws random histories next to the data and can repeat the test in the browser. It is our own test with a plan fixed beforehand, not checked outside the project. It counts against this one version, and it is a data test, not a Lean proof.
+- **Lab Pages With a Core of Their Own (`public/lab.js`):** the table `RESULT_PAGES` lists them. `tests/pp0260_neural_gate.test.mjs` wants exactly one `lab_<key>.wasm` for each row, and the 13 shared cores as before.
+- **Limit of Wasm Cores (`TRUST.md`, `scripts/gate15_trust_parity.py`):** exactly 15 instead of exactly 14, for `lab_noise.wasm`, which is now named in the list. Approved by Mischa. A core that is not in the list still fails.
+- **Analysis Scripts (`scripts/counting_noise_test.py`, `scripts/build_noise_data.py`):** the test itself, and the data for the page. `NOTICE.md` credits both data sets.
+- **Journal Entry (`chronicle/milestones.json`):** the result of the test and its limits.
+
+### Fixed
+- **Title of the Event Rate (`public/live_ui.js`):** it names the newest event of each open room. After connecting it showed dashes until a new event came, and sometimes longer on a slow computer.
+
 ## [0.19.94] - 2026-12-27
 
 ### Added
