@@ -793,10 +793,9 @@
             <button id="tel-cohort-bots" class="fbtn" data-cohort="bots" type="button" aria-pressed="false" title="Show automated/headless browsers and datacenter scrapers">BOTS</button>
             <button id="tel-cohort-all" class="fbtn" data-cohort="all" type="button" aria-pressed="false" title="Show all sessions including humans, AI agents, and automated bots">ALL</button>
           </div>
-          <span id="tel-bot-badge" class="pill pill-muted">— agent · — bot filtered</span>
+          <span id="tel-bot-badge" class="lab-t">ch=telemetry: no snapshot</span>
         </div>
         <div class="tel-cohort-right">
-          <span class="tel-cohort-note hide-md" data-tip-key="tel.cohort_note">Cohort histograms (ui.wasm) · Click KPI to filter/sort</span>
           <button id="tel-charts-toggle" class="btn btn-xs" data-ctrl="chip" type="button" aria-expanded="false" aria-controls="tel-chart-deck" title="Expand full-resolution labeled histograms &amp; distributions for all header stats">HISTOGRAMS ▾</button>
         </div>
       </div>
@@ -847,17 +846,17 @@
       <!-- Full-Width Hero Google Colab Build Rig & Lean 4 Compile Telemetry -->
       <section id="tel-colab-hero" class="tel-colab-hero tel-compute-block" aria-label="Google Colab Build Rig and Lean 4 Compile Telemetry">
         <div class="tel-sec-hdr">
-          <span>GOOGLE COLAB BUILD RIG &amp; LEAN 4 COMPILE TELEMETRY <small>(500ms CPU/RAM/IO · Lean profiler · #print axioms · click any target or module for Lean Viewer)</small></span>
+          <span>GOOGLE COLAB BUILD RIG &amp; LEAN 4 COMPILE TELEMETRY</span>
           <span class="tel-hdr-actions">
             <button id="build-compare-toggle" class="btn btn-xs" type="button" aria-pressed="false" title="Stack active and recent Google Colab compute machines vertically with live sparklines and bottleneck diagnostics">STACK RUNS</button>
             <label class="sr-only" for="build-run-select">Historical build run</label>
             <select id="build-run-select" class="sel sel-xs" aria-label="Select historical build run"></select>
-            <span id="build-run-badge" class="pill pill-muted">NO RUN YET</span>
+            <span id="build-run-badge" class="badge">NO RUN</span>
           </span>
         </div>
-        <div id="build-panel" class="build-panel">
+        <div id="build-panel" class="build-panel" data-no-samples>
           <div id="build-instance-tabs" class="build-inst-tabs" role="tablist" aria-label="Active Google Colab instances">
-            <div class="build-inst-summary">COLAB INSTANCE FLEET · syncing…</div>
+            <div class="build-inst-summary">runs: —</div>
           </div>
           <div id="build-compare-grid" class="build-fleet-stack" hidden aria-label="Stacked Cloud Compute Machines"></div>
           <div class="build-sparks">
@@ -877,7 +876,7 @@
               <div id="sp-io-axis" class="rig-spark-axis" aria-label="IO chart time scale"></div>
             </div>
           </div>
-          <div id="build-analytics-strip" class="build-analytics-strip"></div>
+          <div id="build-analytics-strip" class="build-analytics-strip"><p class="tel-empty">/?log=builds&amp;room=main: no run loaded</p></div>
           <div id="build-spec-grid" class="build-spec-grid"></div>
           <div id="build-mod-bar" class="build-mod-bar"></div>
           <div class="tel-tbl-wrap build-mod-wrap">
@@ -905,7 +904,7 @@
       <div class="tel-grid tel-web-block">
         <div class="tel-left">
           <div class="tel-sec-hdr">
-            <span>LIVE SESSIONS · BROWSERS &amp; AGENTS <small>(live viewport, edge agent identity &amp; endpoints · click row to inspect all fields)</small></span>
+            <span>LIVE SESSIONS · BROWSERS &amp; AGENTS</span>
             <span class="tel-hdr-actions">
               <span id="tel-session-filter-pill" class="pill c-live" hidden></span>
               <span id="self-vp" class="pill pill-muted">this window: —</span>
@@ -926,15 +925,15 @@
                   <th class="num">BOOT / TTFB</th>
                 </tr>
               </thead>
-              <tbody id="sessions-body"></tbody>
+              <tbody id="sessions-body"><tr><td colspan="9">ch=telemetry: no snapshot</td></tr></tbody>
             </table>
           </div>
 
           <div id="tel-agent-radar" class="tel-agent-radar" aria-label="Live AI Agent and Bot Detection Radar">
             <div class="tel-sec-hdr">
-              <span>AI AGENT &amp; BOT DETECTION RADAR <small>(35+ AI UAs · RFC 9421 · MCP 2025-11-25 · Markdown/JSON-LD/Atom · /.well-known/graph · WebMCP)</small></span>
+              <span>AI AGENT &amp; BOT DETECTION RADAR</span>
               <span class="tel-hdr-actions">
-                <span id="radar-mix-pill" class="pill c-live">syncing…</span>
+                <span id="radar-mix-pill" class="lab-t">—</span>
                 <a class="btn btn-xs" href="/?log=telemetry-summary" target="_blank" rel="noopener" title="Open live edge &amp; agent telemetry summary JSON">JSON ↗</a>
               </span>
             </div>
@@ -945,7 +944,7 @@
                   <i id="rm-agent" class="rm-seg rm-agent"></i>
                   <i id="rm-bot" class="rm-seg rm-bot"></i>
                 </div>
-                <div id="radar-mix-legend" class="radar-mix-legend">Syncing live actor mix…</div>
+                <div id="radar-mix-legend" class="radar-mix-legend">ch=telemetry: no snapshot</div>
               </div>
               <div id="radar-chips" class="radar-chips" aria-label="Detected AI agent signatures"></div>
               <div class="tel-tbl-wrap radar-recent-wrap">
@@ -974,7 +973,7 @@
           <div class="tel-cards" id="breakdowns"></div>
 
           <div class="tel-sec-hdr">
-            <span>FOREVER TELEMETRY ARCHIVE <small>(DO SQLite + R2 CRC32 NDJSON · 90-day Analytics Engine SQL)</small></span>
+            <span>FOREVER TELEMETRY ARCHIVE</span>
             <span class="tel-hdr-actions">
               <a class="btn btn-xs" href="/?log=telemetry&amp;format=ndjson" download title="Download complete telemetry event log from day 1">EVENTS NDJSON</a>
               <a class="btn btn-xs" href="/?log=sessions&amp;format=ndjson" download title="Download all sessions ever recorded">SESSIONS NDJSON</a>
@@ -984,7 +983,7 @@
             </span>
           </div>
           <div id="tel-archive-body" class="tel-archive-body">
-            <div id="tel-archive-stats" class="tel-archive-stats">Click to load live R2 CRC32 archive manifest &amp; chunk inventory…</div>
+            <div id="tel-archive-stats" class="tel-archive-stats">/?log=archive: not loaded</div>
             <pre id="sql-snippet" class="tel-sql" hidden>SELECT
   blob3 AS browser,
   blob4 AS os,
@@ -1007,13 +1006,13 @@ LIMIT 50</pre>
 
         <aside class="tel-right">
           <div class="tel-sec-hdr">
-            <span>DEEP SESSION INSPECTOR <small>(hover cohort pills for aggregate breakouts)</small></span>
+            <span>DEEP SESSION INSPECTOR</span>
             <span id="insp-sid" class="pill pill-muted">select a row</span>
           </div>
           <div id="inspector" class="tel-inspector"></div>
 
           <div class="tel-sec-hdr tel-ev-hdr">
-            <span>FOREVER TELEMETRY LOG <small id="tel-since">(awaiting live snapshot…)</small></span>
+            <span>FOREVER TELEMETRY LOG <small id="tel-since">ch=telemetry: no snapshot</small></span>
             <span id="ev-count" class="pill pill-muted">—</span>
           </div>
           <div class="tel-search-bar" role="search">
