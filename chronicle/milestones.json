@@ -116,7 +116,13 @@
       "rtl_blocks": [],
       "eb_migrations": [],
       "adversarial_audit_catches": [],
-      "links": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "Boost, stretch and test the order (#lab/cone)",
+          "target": "cone"
+        }
+      ],
       "feed": {
         "tag": "PHYSICS",
         "title": "Cause and effect draw the map of spacetime.",

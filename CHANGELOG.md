@@ -5,6 +5,12 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.84] - 2026-12-27
+
+### Added
+- **Causal Order Fixes Minkowski Space (`#lab/cone`: `public/lab_cone.js`, `public/lab_cone.css`, `public/light_cone.js`, `tests/lab_cone.test.mjs`):** a page for the theorem `isCausalIso_iff` of PhysProof. Eight events can be dragged or moved by keyboard, and a counter shows how many of the 56 causal relations change under a boost, a dilation, a shift, a rotation or a reflection (none), under the sinh map in 1+1 dimensions (none, although it is not affine), under the same map in 2+1, a Galilei boost or a reversal of time (some). The page lists the Lean statements, the steps of the proof, what is not covered, and the sources. The plain explanations are in 21 rollovers and one closed section. The picture is an illustration, which no proof covers.
+- **Journal (`chronicle/milestones.json`):** the entry on the causal order links to the page.
+
 ## [0.19.83] - 2026-12-27
 
 ### Changed
