@@ -65,6 +65,13 @@ async function openLive(t, width, height, { answers = {}, before = '', hash = '#
   return cdp;
 }
 
+/** The number of files above the list is the last thing to come: it needs the news file and the builds. */
+async function filesCounted(cdp) {
+  const count = "document.querySelector('#live-col-main .ls-day-strip')?.lastChild?.textContent";
+  for (let i = 0; i < 160 && !(await cdp.evalJs(count)); i++) await new Promise((r) => setTimeout(r, 50));
+  assert.match((await cdp.evalJs(count)) || '', /^[\d,]+ files$/);
+}
+
 test('LIVE on a phone in Chrome: with any choice of rooms, each one has the full width and room for its rows', async (t) => {
   const cdp = await openLive(t, 390, 844);
   if (!cdp) return;
@@ -172,8 +179,9 @@ for (const width of [360, 390, 430]) {
   });
 }
 
-for (const [width, height] of [[375, 812], [1280, 800]]) {
-  test(`LIVE in Chrome, ${width} pixels wide: builds at work are above the list and not in it, and nothing moves for that`, async (t) => {
+const SPEEDS = { 'at full speed': {}, 'with a slow list of builds': { 'log=builds': 1500 }, 'with a slow news file': { 'live-stories': 1500 }, 'with a slow first message': { 'message=main': 1500 } };
+for (const [width, height] of [[375, 812], [1280, 800]]) for (const [speed, waits] of Object.entries(SPEEDS)) {
+  test(`LIVE in Chrome, ${width} pixels wide, ${speed}: builds at work are above the list and not in it, and nothing moves for that`, async (t) => {
     const targets = Array.from({ length: 10 }, (_, i) => `PhysProof.Validation.Shards.Wave${i}EmpiricalGates`);
     const atWork = (run_id, target) => ({ ...LIVE['?message=main'].build.recent_runs[1], run_id, target, status: 'running', started_at: Date.now() - 9e6, updated_at: Date.now(), finished_at: 0 });
     const both = [atWork('run-one', targets.join(' + ')), atWork('run-two', 'PhysProof.All')];
@@ -183,8 +191,10 @@ for (const [width, height] of [[375, 812], [1280, 800]]) {
       '?message=main': { ...LIVE['?message=main'], build: { ...build, recent_runs: [...both, ...build.recent_runs] } },
       '?log=builds&room=main': { ...builds, runs: [...both, ...builds.runs] },
     };
-    const cdp = await openLive(t, width, height, { answers });
+    const cdp = await openLive(t, width, height, { answers, before: late(waits) });
     if (!cdp) return;
+    await filesCounted(cdp);
+    await new Promise((r) => setTimeout(r, 300));
     const seen = await cdp.evalJs(`(async () => {
       const rows = () => [...document.querySelectorAll('#live-col-main .ls-row')].map((row) => row.dataset.id);
       for (let i = 0; i < 100 && !rows().includes('rrun-b'); i++) await new Promise((r) => setTimeout(r, 50));
