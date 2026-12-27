@@ -484,7 +484,7 @@ const BUILTIN_TOOL_MAP = {
 const MCP_FAMILY_RULES = [
   [/bitflux|colab|cloud|gcp|cloudflare/, { code: 'CLD', icon: 'cloud', tone: 'tc-cloud', label: 'Cloud compute' }],
   [/cortex|memory|vault|kg_/, { code: 'MEM', icon: 'mem', tone: 'tc-mem', label: 'Memory vault' }],
-  [/homelab|netops|peer|tailscale|ts_|smarthome/, { code: 'MESH', icon: 'mesh', tone: 'tc-net', label: 'Peer mesh' }],
+  [/homelab|netops|peer|tailscale|(?:^|[^a-z])ts_|smarthome/, { code: 'MESH', icon: 'mesh', tone: 'tc-net', label: 'Peer mesh' }],
   [/council|research/, { code: 'RSRH', icon: 'research', tone: 'tc-orch', label: 'Research' }],
   [/grok|beeper|fastmail|gmail|mail|sms|msg/, { code: 'COMM', icon: 'comm', tone: 'tc-net', label: 'Comms' }],
   [/pixel|presence|mobile|android/, { code: 'DEV', icon: 'dev', tone: 'tc-meta', label: 'Device bridge' }],
@@ -704,9 +704,10 @@ export function resolveLiveEventSourceTarget(ev, room = 'main', ctxMod = '') {
   // 3. Built / Building / Ran module (including :c.o / :exe facets)
   const builtM = /(?:Built|Building|Ran|Replayed)\s+([A-Za-z0-9_.]+)(?::([A-Za-z0-9_.:-]+))?/i.exec(txt);
   if (builtM) {
-    const base = builtM[1];
+    const base = builtM[1].replace(/\.+$/, ''); // the full stop of a sentence
     if (base.toLowerCase() === 'cache') return { target: 'Cache.Main', repo: 'mathlib4', label: 'Cache.Main', sha: shaHint };
-    if (base.includes('.')) return { target: base, label: base.split('.').pop() || base, repo: '', sha: shaHint };
+    // Only a module name: "Ran 3.5 hours" and "Building v1.2" are prose.
+    if (/^[A-Z]\w*(?:\.[A-Z]\w*)+$/.test(base)) return { target: base, label: base.split('.').pop(), repo: '', sha: shaHint };
     const spec = LIVE_PKG_SOURCE_MAP[base.toLowerCase()];
     if (spec) return { ...spec, sha: shaHint };
   }
@@ -1154,6 +1155,12 @@ function isRedundantRoomModel(shortMdl, room) {
   return false;
 }
 
+/** Does a line that names a pass or an audit say that it did not succeed? "0 failed" and "fail-closed" are no failure. */
+function reportsFailure(text) {
+  const rest = text.replace(/\b(?:0|no|zero|none|without)\b[^.;:,\d]{0,40}?\b(?:fail\w*|errors?|sorry(?:ax)?)\b/gi, '');
+  return /\b(?:fail(?:s|ed|ing|ures?)?\b(?![- ]closed)|errors?\b(?!-free)|sorry(?:ax)?\b(?!-free)|unverified\b)|(?:\b(?:not|never|cannot)|n['’]t)\b[^.;:,]{0,30}?\b(?:pass|green|verif)/i.test(rest);
+}
+
 export function fmtCompactDurMs(rawDur) {
   const s = String(rawDur || '').trim();
   if (!s) return '';
@@ -1161,9 +1168,10 @@ export function fmtCompactDurMs(rawDur) {
   if (mMs) {
     const ms = Number(mMs[1]);
     if (!Number.isFinite(ms)) return s;
-    if (ms >= 60_000) {
-      const mins = Math.floor(ms / 60_000);
-      const rem = Math.round((ms % 60_000) / 1000);
+    if (ms >= 59_950) {
+      const totalS = Math.round(ms / 1000);
+      const mins = Math.floor(totalS / 60);
+      const rem = totalS % 60;
       return rem > 0 ? `${mins}m${String(rem).padStart(2, '0')}s` : `${mins}m`;
     }
     if (ms >= 1000) return `${(ms / 1000).toFixed(1)}s`;
@@ -1197,9 +1205,10 @@ export function shortRigCpuModel(raw) {
 
 function fmtCompactSpanS(sec) {
   if (!Number.isFinite(sec) || sec <= 0) return '0s';
-  if (sec < 60) return `${Math.round(sec)}s`;
-  const m = Math.floor(sec / 60);
-  const s = Math.round(sec % 60);
+  const total = Math.round(sec);
+  if (total < 60) return `${total}s`;
+  const m = Math.floor(total / 60);
+  const s = total % 60;
   if (m < 60) return s ? `${m}m ${String(s).padStart(2, '0')}s` : `${m}m`;
   const h = Math.floor(m / 60);
   const rm = m % 60;
@@ -1890,12 +1899,13 @@ export function parseProofReceipt(text, effSub) {
       };
     }
     if (/uncached\s+(?:pass|audit)/i.test(raw)) {
+      const failed = reportsFailure(raw);
       return {
         kind: 'uncached_pass',
-        code: 'VERIFIED',
-        icon: 'qed',
-        tone: 'pr-qed',
-        isCleanProof: true,
+        code: failed ? 'AUDIT' : 'VERIFIED',
+        icon: failed ? 'warn' : 'qed',
+        tone: failed ? 'pr-warn' : 'pr-qed',
+        isCleanProof: !failed,
         headline: raw,
         raw,
       };
@@ -2281,7 +2291,7 @@ export function parseStatusStrip(text) {
   }
 
   const mStageGreen = /^(Stage-\d+)\s+(.+)$/i.exec(raw);
-  if (mStageGreen && /\b(?:green|verified|pass)/i.test(raw)) {
+  if (mStageGreen && /\b(?:green|verified|pass)/i.test(raw) && !reportsFailure(raw)) {
     return { code: mStageGreen[1].toUpperCase(), icon: 'check', tone: 'st-build', detail: mStageGreen[2], raw };
   }
 
@@ -2531,7 +2541,8 @@ export function detectBreakthroughArcs(displayItems) {
     }
     if (sub === SUB_BUILT || sub === SUB_AXIOM || sub === SUB_LEAN) {
       const pr = parseProofReceipt(txt, sub);
-      if (pr && (pr.kind === 'built_mod' || pr.kind === 'lean_os_proved' || pr.kind === 'soc_pass')) {
+      // A build with warnings (it can still contain sorry) or of a facet such as :c.o does not close the arc.
+      if (pr?.isCleanProof && !pr.facet && (pr.kind === 'built_mod' || pr.kind === 'lean_os_proved' || pr.kind === 'soc_pass')) {
         const keys = [pr.mod, ev.module, pr.headline, pr.leaf].filter(Boolean);
         let hitKey = '';
         let st = null;
@@ -3810,15 +3821,15 @@ function shortColabGeo(r) {
 }
 
 const VALID_LEAN_MOD_RE =
-  /^(?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS|TauCeti|OAI)(?:\.[A-Z][A-Za-z0-9_'-]*)+$/;
+  /^(?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS|TauCeti|OAI|EllipticPdes)(?:\.[A-Z][A-Za-z0-9_'-]*)+$/;
 const DUP_ROOT_RE =
-  /^(PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS|TauCeti|OAI)\.\1\./;
+  /^(PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS|TauCeti|OAI|EllipticPdes)\.\1\./;
 const TEXT_LEAN_EXPLICIT_RE =
-  /(?:\[\d+\/\d+\]\s+)?(?:Built|Building|Ran|Compiling|Checking|Verified)\s+((?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS|TauCeti|OAI)(?:\.[A-Z][A-Za-z0-9_'-]*)+)\b/g;
+  /(?:\[\d+\/\d+\]\s+)?(?:Built|Building|Ran|Compiling|Checking|Verified)\s+((?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS|TauCeti|OAI|EllipticPdes)(?:\.[A-Z][A-Za-z0-9_'-]*)+)\b/g;
 const TEXT_LEAN_PATH_RE =
-  /(?:^|[\s(`'"[\]:,/])((?:(?:PhysProof|OAI|EllipticPdes|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS)\/)+[A-Z][A-Za-z0-9_'-]*(?:\/[A-Z][A-Za-z0-9_'-]*)*)\.lean\b/g;
+  /(?:^|[\s(`'"[\]:,/])((?:(?:PhysProof|OAI|EllipticPdes|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS|TauCeti)\/)+[A-Z][A-Za-z0-9_'-]*(?:\/[A-Z][A-Za-z0-9_'-]*)*)\.lean\b/g;
 const BUILT_DUR_MOD_RE =
-  /(?:\[\d+\/\d+\]\s+)?Built\s+((?:PhysProof|OAI|EllipticPdes|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS)(?:\.[A-Z][A-Za-z0-9_'-]*)+)\s+\(([\d.]+)(ms|s)\)/;
+  /(?:\[\d+\/\d+\]\s+)?Built\s+((?:PhysProof|OAI|EllipticPdes|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS|TauCeti)(?:\.[A-Z][A-Za-z0-9_'-]*)+)\s+\(([\d.]+)(ms|s)\)/;
 
 export function normalizeLeanModuleName(name) {
   if (typeof name !== 'string') return '';
@@ -3857,9 +3868,10 @@ export function extractEventModules(ev) {
 
 function fmtDurationS(sec) {
   if (!Number.isFinite(sec) || sec <= 0) return '—';
-  if (sec < 60) return `${sec.toFixed(1)}s`;
-  const m = Math.floor(sec / 60);
-  const s = Math.round(sec % 60);
+  if (sec < 59.95) return `${sec.toFixed(1)}s`;
+  const total = Math.round(sec);
+  const m = Math.floor(total / 60);
+  const s = total % 60;
   if (m < 60) return `${m}m ${String(s).padStart(2, '0')}s`;
   const h = Math.floor(m / 60);
   return `${h}h ${String(m % 60).padStart(2, '0')}m`;
@@ -5272,7 +5284,7 @@ export function createLiveUi(ctx) {
           let binCnt = 0;
           const flushBin = () => {
             if (!binCnt) return;
-            out.push(binSumX / binCnt, valToY(binMaxV));
+            out.push(binSumX / binCnt, valToY(binMaxV === -Infinity ? NaN : binMaxV)); // only missing samples: a gap, not 0
             binSumX = 0;
             binMaxV = -Infinity;
             binCnt = 0;
@@ -5453,6 +5465,7 @@ export function createLiveUi(ctx) {
     axisEl.replaceChildren(frag);
   }
 
+  const RATE_WINDOW_S = 10;
   function createLiveRoomChannel(room, opts) {
     // Every room shows its list of entries, and what is stored only under RAW. Stored visits have rows of their own kind.
     const rawLines = !opts.isTelemetryHub;
@@ -5473,8 +5486,8 @@ export function createLiveUi(ctx) {
       dirtyFlush: false,
       dirtyHeader: false,
       indexDirty: false,
-      eventsInSec: 0,
-      rateTs: performance.now(),
+      rateLog: [], // [time, number of events] of the last RATE_WINDOW_S seconds
+      rateTimer: 0,
       pinnedTop: true,
       unseenLive: 0,
       freshAt: new Map(),
@@ -5482,7 +5495,7 @@ export function createLiveUi(ctx) {
       didInitialGlow: false,
       wantConnected: false,
       session: null,
-      lastRate: undefined, // until a first second with events was counted
+      lastRate: undefined, // until a first event was counted
       lastManifestSeq: 0,
       store: null,
       storeReady: false,
@@ -5888,9 +5901,9 @@ export function createLiveUi(ctx) {
         : ch.dispatchViewActive
         ? dispatchTexts().summary
         : filtered
-          ? `${fmtNum(matched)} of ${fmtNum(loaded)} events`
+          ? `${fmtNum(matched)} of ${fmtNum(loaded)} events${ch.searchState?.failed ? ' · REST NOT SEARCHED' : ''}`
           : `${fig(total)} events`;
-      const tipLive = storiesShown() ? `${fig(total)} stored lines in this room` : `${room} · ${ofTotal} loaded`;
+      const tipLive = storiesShown() ? `${fig(total)} stored lines in this room` : `${room} · ${ofTotal} loaded${ch.gapAfterSeq > 0 ? ` · events after #${fmtNum(ch.gapAfterSeq)} still loading` : ''}`;
       ch.footerSummary = summaryTxt;
       if (opts.historyEl) {
         opts.historyEl.textContent = summaryTxt;
@@ -6382,7 +6395,7 @@ export function createLiveUi(ctx) {
     function scheduleVisibleRender() {
       if (ch.renderScheduled) return;
       ch.renderScheduled = true;
-      requestAnimationFrame(renderVisibleWindow);
+      requestAnimationFrame(() => renderVisibleWindow()); // without the timestamp, which would count as `force`
     }
 
     opts.feedEl.addEventListener(
@@ -6616,19 +6629,24 @@ export function createLiveUi(ctx) {
           rebuildIndexAndOffsets(addedLive.length ? 'live' : 'hello', prevMaxSeq);
         }
       }
-      const now = performance.now();
-      if (now - ch.rateTs >= 1000) {
-        if (ch.eventsInSec) ch.lastRate = ch.eventsInSec;
-        opts.rateEl.textContent = ch.lastRate ? `${ch.lastRate} ev/s` : '';
-        ch.eventsInSec = 0;
-        ch.rateTs = now;
-        syncCombinedRate();
-      }
+    }
+
+    /** Events per second over the last seconds. Runs on until it has fallen back to 0. */
+    function updateRate() {
+      const cut = performance.now() - RATE_WINDOW_S * 1000;
+      ch.rateLog = ch.rateLog.filter(([t]) => t > cut);
+      ch.lastRate = ch.rateLog.reduce((sum, [, n]) => sum + n, 0) / RATE_WINDOW_S;
+      opts.rateEl.textContent = ch.lastRate ? `${ch.lastRate} ev/s` : '';
+      syncCombinedRate();
+      ch.rateTimer = ch.rateLog.length ? setTimeout(updateRate, 1000) : 0;
     }
 
     function queueEvents(events, source = 'batch') {
       if (!events || !events.length) return;
-      if (source === 'batch') ch.eventsInSec += events.length; // the replay after connecting is no rate
+      if (source === 'batch') { // the replay after connecting is no rate
+        ch.rateLog.push([performance.now(), events.length]);
+        if (!ch.rateTimer) ch.rateTimer = setTimeout(updateRate, 100);
+      }
       for (const ev of events) ch.pendingEvents.push({ ev, source });
       if (!isPageVisible()) {
         ch.dirtyFlush = true;
@@ -6897,7 +6915,8 @@ export function createLiveUi(ctx) {
 
       ws.addEventListener('close', () => {
         if (pingTimer) clearInterval(pingTimer);
-        if (ch.ws === ws) ch.ws = null;
+        if (ch.ws !== ws) return; // closed by disconnect(), or a newer socket is in use
+        ch.ws = null;
         if (ch.wantConnected) opts.onFirstWord?.();
         abortForwardGapFill(ch);
         if (ch.wantConnected) {
@@ -6967,6 +6986,7 @@ export function createLiveUi(ctx) {
           rebuildIndexAndOffsets('sync', 0);
           return;
         }
+        ch.lastWinVer = -1; // draw again even if the window is the same
         scheduleVisibleRender();
       },
     };
@@ -7221,7 +7241,7 @@ export function createLiveUi(ctx) {
     if (!liveRateEl) return;
     const channels = [mainLiveRoom, leanOsLiveRoom, socLiveRoom, labLiveRoom, telemetryLiveRoom].map((r) => r.ch);
     const rates = channels.filter((ch) => activeRooms.has(ch.room)).map((ch) => ch.lastRate).filter(Number.isFinite);
-    liveRateEl.textContent = `${rates.length ? rates.reduce((a, b) => a + b, 0) : '—'} ev/s`;
+    liveRateEl.textContent = `${rates.length ? Math.round(rates.reduce((a, b) => a + b, 0) * 10) / 10 : '—'} ev/s`;
     liveRateEl.title = `Active event rate · #${channels.map((ch) => ch.seq || '—').join('/')}`;
   }
 
@@ -7408,6 +7428,9 @@ export function createLiveUi(ctx) {
     syncUnifiedFooter();
     syncLiveJumpChrome();
     syncLiveConnections();
+    // A room that was closed while the search text changed still has the old one.
+    const query = liveSearchEl?.value || '';
+    for (const r of allLiveRooms) if (activeRooms.has(r.ch.room) && r.ch.query !== query) r.setSearchQuery(query);
     roomPulse.refresh();
     if (!livePaneEl.hidden) {
       refreshAllRooms();
@@ -7676,9 +7699,10 @@ export function createLiveUi(ctx) {
     const reqId = ++buildFetchSeq;
     try {
       const res = await fetch(`/?log=builds&room=main&run_id=${encodeURIComponent(runId)}`);
-      if (!res.ok || reqId !== buildFetchSeq || selectedBuildRunId !== runId) return;
-      const doc = await res.json();
-      if (doc?.build) {
+      const doc = res.ok ? await res.json() : null;
+      if (reqId !== buildFetchSeq || selectedBuildRunId !== runId) return;
+      if (!doc?.build) buildDeck?.setFetchError(runId, res.ok ? 'no such run' : `HTTP ${res.status}`);
+      else {
         const curLatest = ctx.getLatestBuild();
         if (
           (!Array.isArray(doc.build.recent_runs) || !doc.build.recent_runs.length) &&
@@ -7692,7 +7716,7 @@ export function createLiveUi(ctx) {
         renderBuildTelemetry(doc.build, true);
       }
     } catch (_) {
-      buildDeck?.setFetchError(runId);
+      if (reqId === buildFetchSeq && selectedBuildRunId === runId) buildDeck?.setFetchError(runId);
     }
   }
 
@@ -8088,7 +8112,7 @@ export function createLiveUi(ctx) {
       const b = currentRenderedBuild || ctx.getLatestBuild?.();
       if (b && (!livePaneEl.hidden || ctx.getCurrentMode() === 'telemetry')) {
         buildDeck?.invalidateStackSig();
-        renderBuildTelemetry(b);
+        renderBuildTelemetry(b, Boolean(selectedBuildRunId && b !== ctx.getLatestBuild?.()));
       }
       const lo = ctx.getLatestLeanOsBuild?.();
       if (lo && !livePaneEl.hidden) osMachines.render(lo);

@@ -388,7 +388,8 @@ button.lv-lint-chip:hover { text-decoration-color: var(--neon); }
 .lv-line { display: grid; grid-template-columns: 40px 14px minmax(0, 1fr); align-items: baseline; padding: 0 14px 0 0; }
 .lv-line:hover { background: var(--s1); }
 .lv-line.is-decl { box-shadow: inset 2px 0 0 var(--rule-bright); }
-.lv-line.is-target { background: var(--s3); box-shadow: inset 2px 0 0 var(--neon); }
+.lv-line.is-target,
+.lv-doc-card.is-target { background: var(--s3); box-shadow: inset 2px 0 0 var(--neon); }
 .lv-line.is-match { background: rgba(251, 191, 36, 0.12); }
 .lv-line.is-hazard { background: rgba(248, 113, 113, 0.1); }
 .lv-line.is-sorry { background: rgba(251, 191, 36, 0.09); }

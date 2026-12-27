@@ -68,7 +68,7 @@ jobs:
             echo "ERROR: physproof_sha must be a full 40-char lowercase git commit SHA" >&2
             exit 1
           fi
-          git -C _physproof_src fetch origin main --depth=200
+          git -C _physproof_src fetch origin main
           git -C _physproof_src merge-base --is-ancestor "$TARGET_SHA" origin/main
           git -C _physproof_src checkout --detach "$TARGET_SHA"
           echo "Verified immutable post-merge main ancestor: $TARGET_SHA"
@@ -103,7 +103,7 @@ jobs:
         run: node scripts/engine_attest.mjs
 
       - name: Upload signed attestation receipt artifact
-        if: ${{ success() && steps.attest.outputs.receipt_written == 'true' }}
+        if: ${{ !cancelled() && steps.attest.outputs.receipt_written == 'true' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: engine-attest-receipt-${{ github.run_id }}

@@ -199,13 +199,20 @@ test('Wave 1 #lab v2 Pure Logic, Anti-Theater Badges, Bridge Evaluators (B1-B4) 
   assert.equal(condOnly.length, 8, 'ConditionalBranch predictions');
   const strictOnly = filterOmnibusRows(omn.predictions, { containmentMode: 'strict_subset' });
   assert.equal(strictOnly.length, omn.predictions.length);
+  // Every released prediction is a strict subset, so only another mode shows that the filter is applied.
+  const otherMode = { ...omn.predictions[0], id: 'other_mode', containment_mode: 'interval_overlap' };
+  assert.deepEqual(
+    filterOmnibusRows([...omn.predictions, otherMode], { containmentMode: 'interval_overlap' }).map((r) => r.id),
+    ['other_mode']
+  );
+  assert.equal(filterOmnibusRows([...omn.predictions, otherMode], { containmentMode: 'strict_subset' }).length, omn.predictions.length);
 
-  // Bridge B1: alpha 4-way dual 5-loop QED (Volkov24 ...1593) & 5.49 sigma Rb-Cs split
+  // Bridge B1: alpha 4-way dual 5-loop QED (Volkov24 ...1595, as in AlphaFourWayBridge.lean) & 5.49 sigma Rb-Cs split
   const b1Akn = computeBridgeMetrics('B1', { branch: 'akn' });
   const b1Vol = computeBridgeMetrics('B1', { branch: 'volkov' });
   assert.equal(b1Akn.sigmaRbCs, 5.49);
   assert.ok(b1Akn.sigmaAknVolkov >= 0.40 && b1Akn.sigmaAknVolkov <= 0.48);
-  assert.equal(b1Vol.points.find((p) => p.id === 'ae_volkov').val, 137.0359991593);
+  assert.equal(b1Vol.points.find((p) => p.id === 'ae_volkov').val, 137.0359991595);
   assert.notEqual(b1Akn.sigmaAeRb, b1Vol.sigmaAeRb, 'Switching AKN19/24 vs Volkov24 must update a_e vs Rb pull');
   assert.ok(b1Akn.negativeControl.startsWith('PLANNED negative control'));
 

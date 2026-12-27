@@ -216,6 +216,7 @@ export function createKernelVerifier({
   const expandedKeys = new Set();
   let batchRunning = false;
   let batchCancel = false;
+  let drawerRun = null; // the latest check started from this drawer
   const rowByKey = new Map(); // key -> { item, row, btn, decls, time, more }
   const cellByKey = new Map(); // key -> square of the map
   const refusedByKey = new Map(); // key -> the kernel's objection
@@ -330,7 +331,16 @@ export function createKernelVerifier({
         if (batchCancel) break;
         verifyAllBtn.textContent = `STOP (${i + 1}/${targets.length})`;
         try {
-          const res = await verifyProof(targets[i]);
+          let res = await verifyProof(targets[i]);
+          while (res?.superseded && !batchCancel) {
+            // The visitor clicked another card: let that check finish, then check this one again.
+            let run;
+            do {
+              run = drawerRun;
+              await run;
+            } while (run !== drawerRun);
+            if (!batchCancel) res = await verifyProof(targets[i]);
+          }
           if (res?.ok) {
             okCount++;
             totalDecls = add(totalDecls, res.decls);
@@ -780,7 +790,7 @@ export function createKernelVerifier({
     const steps = buildSteps(item.decl);
     renderResult([steps.box]);
 
-    return new Promise((resolve) => {
+    drawerRun = new Promise((resolve) => {
       // Only supersede earlier drawer requests; preserve concurrent #control shared verifications
       for (const [oldId, oldEntry] of pendingReqs.entries()) {
         if (oldId !== myId && oldEntry.owner === 'drawer') {
@@ -950,6 +960,7 @@ export function createKernelVerifier({
 
       w.postMessage({ id: myId, url: item.url, targetDecl: item.decl, names: true });
     });
+    return drawerRun;
   }
 
   function setKeyFilter(keys, label = '') {

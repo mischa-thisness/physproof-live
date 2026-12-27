@@ -67,7 +67,7 @@ const LENS_HEADERS = [
   'COLOR · BLAST LENS (TRANSITIVE TAINT)',
   'COLOR · HEAT LENS (LIVE & COLAB)',
   'COLOR · SILICON LENS (PHYSPROOF-SOC RTL)',
-  'COLOR · MASS LENS (LOC & DECLARATIONS)',
+  'COLOR · MASS LENS (LINES OF CODE)',
   'COLOR · TRUST SURFACE (GUARDS & SCOPE)',
   'COLOR · CHURN LENS (GIT VELOCITY)',
   'COLOR · CONSTRUCTIVE (DATA VS PROP)',
@@ -852,15 +852,17 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
       alpha = 0.14;
     }
   } else if (view.lens_mode < 4.5) {
-    let m = clamp(mt.x * 0.65 + mt.y * 0.35, 0.0, 1.0);
-    if (m < 0.28) {
-      base_col = mix(vec3<f32>(0.18, 0.24, 0.38), vec3<f32>(0.14, 0.62, 0.66), m / 0.28);
-    } else if (m < 0.62) {
-      base_col = mix(vec3<f32>(0.14, 0.62, 0.66), vec3<f32>(0.24, 0.84, 0.98), (m - 0.28) / 0.34);
-    } else if (m < 0.84) {
-      base_col = mix(vec3<f32>(0.24, 0.84, 0.98), vec3<f32>(0.99, 0.78, 0.22), (m - 0.62) / 0.22);
+    // MASS_EDGES (300, 1k and 3k lines) is written in front of this shader when it is compiled
+    let m = clamp(mt.x, 0.0, 1.0);
+    let e = MASS_EDGES;
+    if (m < e.x) {
+      base_col = mix(vec3<f32>(0.18, 0.24, 0.38), vec3<f32>(0.14, 0.62, 0.66), m / e.x);
+    } else if (m < e.y) {
+      base_col = mix(vec3<f32>(0.14, 0.62, 0.66), vec3<f32>(0.24, 0.84, 0.98), (m - e.x) / (e.y - e.x));
+    } else if (m < e.z) {
+      base_col = mix(vec3<f32>(0.24, 0.84, 0.98), vec3<f32>(0.99, 0.78, 0.22), (m - e.y) / (e.z - e.y));
     } else {
-      base_col = mix(vec3<f32>(0.99, 0.78, 0.22), vec3<f32>(0.98, 0.45, 0.86), (m - 0.84) / 0.16);
+      base_col = mix(vec3<f32>(0.99, 0.78, 0.22), vec3<f32>(0.98, 0.45, 0.86), (m - e.z) / max(0.001, 1.0 - e.z));
     }
     r_mult = 0.92 + m * 0.36;
   } else if (view.lens_mode < 5.5) {
@@ -902,7 +904,7 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
     else if (kc < 0.62) { base_col = mix(vec3<f32>(0.14, 0.62, 0.74), vec3<f32>(0.99, 0.78, 0.22), (kc - 0.28) / 0.34); }
     else { base_col = mix(vec3<f32>(0.99, 0.78, 0.22), vec3<f32>(0.98, 0.34, 0.76), (kc - 0.62) / 0.38); r_mult = 1.08 + (kc - 0.62) * 0.85; }
   } else if (view.lens_mode < 10.5) {
-    let epk = u32(em.w + 0.5);
+    let epk = u32(em.w); // exact integer; above 2^23 an added 0.5 would round odd values up
     let etier = epk & 7u;
     let has_cdef = (epk & 8u) != 0u;
     if (etier == 4u) { base_col = vec3<f32>(0.02, 0.96, 1.00); r_mult = 1.66; alpha = 1.0; }
@@ -912,7 +914,7 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
     else if (etier == 1u) { base_col = vec3<f32>(0.22, 0.78, 0.98); r_mult = 1.24; alpha = 0.95; }
     else { base_col = vec3<f32>(0.20, 0.26, 0.36); r_mult = 0.82; alpha = 0.24; }
   } else {
-    let pk = u32(em.w + 0.5);
+    let pk = u32(em.w);
     let wp = f32((pk >> 4u) & 63u);
     let wc = f32((pk >> 10u) & 63u);
     let wi = f32((pk >> 16u) & 63u);
@@ -1111,7 +1113,7 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
   let is_match = (z_bits & 2u) != 0u;
   let is_pillar = (z_bits & 4u) != 0u;
   let is_si_dir = (z_bits & 64u) != 0u;
-  let epk = u32(ext_meta[iid].w + 0.5);
+  let epk = u32(ext_meta[iid].w);
   let etier = epk & 7u;
   let flash = max(st.y, lv.y);
 
@@ -1330,6 +1332,20 @@ export function extractEventModuleCandidates(ev, leafLookup = null, virtualLeafL
   return out;
 }
 
+/**
+ * Makes `nodes` the children of `parent`, in this order, without touching the ones that are already there:
+ * a button that is taken out of the page between press and release gets no click.
+ */
+export function syncLabelNodes(parent, nodes) {
+  const keep = new Set(nodes);
+  for (const child of [...parent.childNodes]) if (!keep.has(child)) child.remove();
+  let next = parent.firstChild;
+  for (const node of nodes) {
+    if (node === next) next = next.nextSibling;
+    else parent.insertBefore(node, next);
+  }
+}
+
 export function classifyLiveActivityOp(ev) {
   const k = (ev?.kind || 'status').toLowerCase();
   const text = String(ev?.text || '');
@@ -1351,19 +1367,21 @@ export function classifyLiveActivityOp(ev) {
       isExpeditionFanout: true,
     };
   }
-  if (low.startsWith('error:') || low.startsWith('✖') || low.includes(': error:') || low.includes('build failed') || low.includes('exit=1')) {
+  // Thoughts and tool calls only mention results. Compiler and status lines report them.
+  const reports = k !== 'thinking' && k !== 'tool';
+  if (reports && (low.startsWith('error:') || low.startsWith('✖') || low.includes(': error:') || low.includes('build failed') || low.includes('exit=1'))) {
     return { kind: 'fail', code: 'FAIL', label: 'FAIL ✕', count: 1, pulseKind: 3, inward: false, tactics, isAudit, isExpeditionFanout: false };
   }
-  if (low.includes("declaration uses 'sorry'") || low.includes('declaration uses `sorry`')) {
+  if (reports && (low.includes("declaration uses 'sorry'") || low.includes('declaration uses `sorry`'))) {
     return { kind: 'sorry', code: 'SORRY', label: 'SORRY', count: 1, pulseKind: 1, inward: false, tactics, isAudit, isExpeditionFanout: false };
   }
-  if (
+  if (reports && (
     low.includes('] built ') ||
     low.startsWith('built ') ||
     low.includes('build completed successfully') ||
     low.includes('uncached pass') ||
     low.includes('does not depend on any axioms')
-  ) {
+  )) {
     const mBuiltMod = /(?:\[\d+\/\d+\]\s+)?built\s+([A-Za-z0-9_.:-]+)/i.exec(text);
     const builtTarget = mBuiltMod ? mBuiltMod[1] : '';
     const isToolchainDep =
@@ -1374,7 +1392,7 @@ export function classifyLiveActivityOp(ev) {
     }
     return { kind: 'built', code: 'BUILT', label: 'BUILT ✓', count: 1, pulseKind: 2, inward: false, tactics, isAudit, isExpeditionFanout: false };
   }
-  if (low.includes('] building ') || low.startsWith('building ') || low.includes('] compiling ')) {
+  if (reports && (low.includes('] building ') || low.startsWith('building ') || low.includes('] compiling '))) {
     return { kind: 'working', code: 'BUILD', label: 'BUILDING', count: 1, pulseKind: 0, inward: false, tactics, isAudit, isExpeditionFanout: false };
   }
   if (k === 'tool') {
@@ -1981,6 +1999,9 @@ export async function mountGraphBlueprinter({
   }
   const logLocMin = Math.log2(16);
   const logLocSpan = Math.max(1, Math.log2(maxLocVal + 8) - logLocMin);
+  const locNormOf = (loc) => Math.max(0, Math.min(1, (Math.log2(Math.max(16, loc + 8)) - logLocMin) / logLocSpan));
+  // Where the bands of the MASS lens begin (300, 1k and 3k lines), on the scale of loc_norm. A band beyond the largest file stays empty.
+  const massEdges = [300, 1000, 3000].map((loc) => (loc > maxLocVal ? 2 : Math.fround(locNormOf(loc))));
   const logDeclDen = Math.max(1, Math.log2(maxDeclVal + 2));
   const logCommitDen = Math.max(1, Math.log2(maxCommitsVal + 1));
 
@@ -1994,7 +2015,7 @@ export async function mountGraphBlueprinter({
       const fl = r?.flags || 0;
       const gfl = nodeFlags[i];
 
-      const locNorm = Math.max(0, Math.min(1, (Math.log2(Math.max(16, loc + 8)) - logLocMin) / logLocSpan));
+      const locNorm = locNormOf(loc);
       const declNorm = Math.max(0, Math.min(1, Math.log2(decls + 1) / logDeclDen));
 
       // trust_class: 0=std, 1=guarded, 2=scoped_ledger, 3=wasm, 4=perm_gap, 5=!ND/unsafe, 6=vendor
@@ -2120,7 +2141,7 @@ export async function mountGraphBlueprinter({
   graphWasm.analyze_and_layout(Math.max(1, laneBounds.length));
   const sumU32 = new Uint32Array(graphWasm.memory.buffer, graphWasm.summary_ptr(), 8);
   const maxLayer = sumU32[0] || 1;
-  const maxBlast = sumU32[1] || 1;
+  const maxBlast = sumU32[1];
   const topCulpritId = sumU32[2] | 0;
   const projectTotal = sumU32[3];
   const transPureTotal = sumU32[4];
@@ -2149,12 +2170,12 @@ export async function mountGraphBlueprinter({
     hudBlastEl.textContent = `${taintedTotal} tainted · ↑${maxBlast} ${leafTop}`;
     if (fullTop) hudBlastEl.title = `Top blast root: ${fullTop} (↓${maxBlast} downstream modules)`;
   }
-  // Permanently hide mega-barrel aggregator nodes (PhysProof.All / Omnibus) & all incident edges/particles (#6)
+  // Permanently hide mega-barrel aggregator nodes (PhysProof.All / Validation.Omnibus) & all incident edges/particles (#6)
   const hideBarrelNodes = true;
   const barrelIds = new Set();
   for (let i = 0; i < nodeCount; i++) {
     const p = nodePaths[i];
-    if (p === 'PhysProof.All' || p === 'PhysProof.Omnibus') barrelIds.add(i);
+    if (p === 'PhysProof.All' || p === 'PhysProof.Validation.Omnibus') barrelIds.add(i);
   }
   const isHiddenBarrel = (i) => hideBarrelNodes && barrelIds.has(i);
   // Index PhysProof-SoC Silicon RTL grounded modules & their full transitive upstream proof cone (dynamically refreshable)
@@ -2397,10 +2418,9 @@ function isNoiseTraceEvent(ev) {
   }
 
   const GATE_TARGETS = [
-    'PhysProof.Omnibus',
-    'PhysProof.Meta.HeadlineScopeLedger',
-    'PhysProof.Meta.TagRegistry',
-    'PhysProof.Meta.RootGates',
+    'PhysProof.Validation.HeadlineScopeLedger',
+    'PhysProof.Validation.TagRegistry',
+    'PhysProof.Validation.RootGates',
   ];
   const DELTA_ROLE_NAMES = ['', 'dual', 'added', 'b3', 'e3', 'fix', 'gate'];
 
@@ -2444,7 +2464,7 @@ function isNoiseTraceEvent(ev) {
     const rolesU8 = new Uint8Array(graphWasm.memory.buffer, graphWasm.delta_roles_ptr(), nodeCount);
     for (let i = 0; i < nodeCount; i++) {
       const rc = rolesU8[i];
-      if (rc > 0 && rc < DELTA_ROLE_NAMES.length) deltaRoleById.set(i, DELTA_ROLE_NAMES[rc]);
+      if (rc > 0 && rc < DELTA_ROLE_NAMES.length && !isHiddenBarrel(i)) deltaRoleById.set(i, DELTA_ROLE_NAMES[rc]);
     }
     const edgesU32Out = new Uint32Array(graphWasm.memory.buffer, graphWasm.delta_edges_ptr(), edgeCnt * 2);
     for (let k = 0; k < edgeCnt; k++) {
@@ -2486,7 +2506,7 @@ function isNoiseTraceEvent(ev) {
     deltaPillsEl.replaceChildren(frag);
     if (deltaMetaEl) {
       deltaMetaEl.dataset.tipKey = 'graph.delta_meta';
-      deltaMetaEl.textContent = `${deltaMilestone.short_label} · ${deltaRoleById.size} nodes · ${deltaGhostEdges.length} ghost arcs → RootGates`;
+      deltaMetaEl.textContent = `${deltaMilestone.short_label} · ${deltaRoleById.size} nodes · ${deltaGhostEdges.filter((e) => e.toGate).length} ghost arcs → RootGates`;
     }
   }
 
@@ -2549,11 +2569,14 @@ function isNoiseTraceEvent(ev) {
     const spanX = Math.max(0.18, maxX - minX);
     const spanY = Math.max(0.18, maxY - minY);
     const rect = canvas.getBoundingClientRect();
-    const aspect = Math.max(0.4, (rect.width || 1000) / Math.max(1, rect.height || 700));
+    const cssW = Math.max(1, rect.width || 1000);
+    const cssH = Math.max(1, rect.height || 700);
+    const effW = atlasOpen && cssW > 1020 ? Math.max(360, cssW - 252) : cssW;
+    const aspect = Math.max(0.4, effW / cssH);
     const zx = (1.55 * aspect) / spanX;
     const zy = 1.45 / spanY;
     const z = Math.max(0.75, Math.min(4.8, Math.min(zx, zy)));
-    camTarget = { panX: -cx, panY: -cy + 0.04 / z, zoom: z };
+    camTarget = { panX: -cx + atlasPanOffset(z, cssW, cssH), panY: -cy + 0.04 / z, zoom: z };
   }
 
   // Dual-Mode GPU/CPU Particle Pool (2,048 particles × 32B = 64 KB):
@@ -4470,7 +4493,12 @@ function isNoiseTraceEvent(ev) {
     emb.className = 'g-embedded-dossier';
     frag.appendChild(emb);
     inspectorEl.replaceChildren(frag);
-    onRenderDossier(id, emb).catch(() => {});
+    onRenderDossier(id, emb).catch(() => {
+      const p = document.createElement('div');
+      p.className = 'g-hint';
+      p.textContent = 'The tags and details of this module could not be loaded.';
+      emb.replaceChildren(p);
+    });
   }
 
   // Cached viewport + callout dimensions updated via ResizeObserver (ZERO getBoundingClientRect/offsetWidth in 240Hz rAF!)
@@ -4851,7 +4879,9 @@ function isNoiseTraceEvent(ev) {
   function setLens(name) {
     lensMode = Math.max(0, LENS_NAMES.indexOf(name));
     if (lensMode === LENS_UNIFICATION) {
-      ensurePciSimplexLoaded();
+      ensurePciSimplexLoaded().then((buf) => {
+        if (!buf && lensMode === LENS_UNIFICATION && hudColorHdrEl) hudColorHdrEl.textContent = 'COLOR · UNIFICATION DATA NOT LOADED';
+      });
     }
     notify3DDirty({ nodes: true, trunks: true });
     if (lensGroupEl) {
@@ -4897,7 +4927,7 @@ function isNoiseTraceEvent(ev) {
                     ['c-pillar', '●', '3k+ LOC', 'mega monolith'],
                     ['c-sorry', '●', '1k–3k LOC', 'heavy module'],
                     ['c-live', '●', '300–1k LOC', 'core theory'],
-                    ['', '●', '<150 LOC', 'light helper'],
+                    ['', '●', '<300 LOC', 'light helper'],
                   ]
                 : lensMode === LENS_TRUST
                   ? [
@@ -5183,6 +5213,7 @@ function isNoiseTraceEvent(ev) {
     if (ss) drillTo(ss.aid, sid, ss.memberIds);
   }
 
+  let atlasOpenedAid = -1; // the drilled domain that was already unfolded, so that the visitor can fold it again
   function syncAtlasActiveRow() {
     if (!atlasTreeEl) return;
     for (const row of atlasTreeEl.querySelectorAll('.gatlas-row')) {
@@ -5193,6 +5224,8 @@ function isNoiseTraceEvent(ev) {
         (rSid < 0 && rAid >= 0 && rAid === drilledDomainAid && drilledSubSectorId < 0);
       row.classList.toggle('is-active', active);
     }
+    if (drilledDomainAid === atlasOpenedAid) return;
+    atlasOpenedAid = drilledDomainAid;
     for (const domEl of atlasTreeEl.querySelectorAll('.gatlas-dom')) {
       const dAid = Number(domEl.dataset.aid ?? -1);
       if (dAid === drilledDomainAid && dAid >= 0) domEl.classList.add('is-open');
@@ -5248,8 +5281,9 @@ function isNoiseTraceEvent(ev) {
         }
       });
       rowBtn.addEventListener('click', () => {
-        if (sec.hasSubs) domWrap.classList.toggle('is-open');
+        const open = !domWrap.classList.contains('is-open');
         drillToDomain(sec.aid);
+        if (sec.hasSubs) domWrap.classList.toggle('is-open', open);
       });
       domWrap.appendChild(rowBtn);
 
@@ -5293,6 +5327,7 @@ function isNoiseTraceEvent(ev) {
       frag.appendChild(domWrap);
     }
     atlasTreeEl.replaceChildren(frag);
+    atlasOpenedAid = -1;
     syncAtlasActiveRow();
   }
 
@@ -5601,6 +5636,7 @@ function isNoiseTraceEvent(ev) {
           // try fallback path
         }
       }
+      pcisPromise = null; // the next visit to the lens tries again
       return null;
     })();
     return pcisPromise;
@@ -5617,8 +5653,7 @@ function isNoiseTraceEvent(ev) {
     toursPromise = (async () => {
       try {
         const resp = await fetch(assetUrl('/data/tours.json'));
-        if (!resp.ok) return null;
-        const data = await resp.json();
+        const data = resp.ok ? await resp.json() : null;
         if (data && Array.isArray(data.tours) && data.tours.length > 0) {
           toursDoc = data;
           return data;
@@ -5626,6 +5661,7 @@ function isNoiseTraceEvent(ev) {
       } catch (_) {
         // graceful offline fallback
       }
+      toursPromise = null; // the next click tries again
       return null;
     })();
     return toursPromise;
@@ -5815,6 +5851,10 @@ function isNoiseTraceEvent(ev) {
       const doc = await ensureToursLoaded();
       if (doc?.tours?.length) {
         selectTourStop(0, 0, true);
+      } else if (tourBarEl) {
+        tourBarEl.textContent = 'The tours could not be loaded. Press TOURS to try again.';
+        tourBarEl.hidden = false;
+        setTimeout(syncTourButtonsState, 6000);
       }
     }, { signal: sig });
   }
@@ -6052,7 +6092,7 @@ function isNoiseTraceEvent(ev) {
           ],
         });
 
-        const nodeMod = await shaderModule(NODE_WGSL, 'WGSL node error');
+        const nodeMod = await shaderModule(`const MASS_EDGES = vec3<f32>(${massEdges.join(', ')});\n${NODE_WGSL}`, 'WGSL node error');
         const nodePipe = await device.createRenderPipelineAsync({
           layout: 'auto',
           vertex: { module: nodeMod, entryPoint: 'vs' },
@@ -6240,6 +6280,7 @@ function isNoiseTraceEvent(ev) {
 
   // Reused Canvas2D edge-stroke buckets (eliminates 3,179 per-frame stroke() calls & array allocations)
   const edgeBuckets = new Map();
+  let labelNodes = new Map(); // key (with its texts) -> element in #graph-labels, kept from one redraw to the next
   const PARTICLE_PALETTES = [
     Array.from({ length: 16 }, (_, b) => `rgba(56,214,255,${(0.9 * (0.25 + (0.75 * b) / 15)).toFixed(2)})`),
     Array.from({ length: 16 }, (_, b) => `rgba(38,234,162,${(0.9 * (0.25 + (0.75 * b) / 15)).toFixed(2)})`),
@@ -6524,8 +6565,8 @@ function isNoiseTraceEvent(ev) {
           else if (siliconConeIds.has(i)) { col = '#34d399'; rMult = 1.08; alpha = 0.92; }
           else { col = '#263448'; rMult = 0.78; alpha = 0.14; }
         } else if (lensMode === LENS_MASS) {
-          const mv = metricsF32[i * 4] * 0.65 + metricsF32[i * 4 + 1] * 0.35;
-          col = mv < 0.28 ? '#2b4f6e' : mv < 0.62 ? '#22c7e8' : mv < 0.84 ? '#fbbf24' : '#f472b6';
+          const mv = metricsF32[i * 4];
+          col = mv < massEdges[0] ? '#2b4f6e' : mv < massEdges[1] ? '#22c7e8' : mv < massEdges[2] ? '#fbbf24' : '#f472b6';
           rMult = 0.92 + mv * 0.36;
         } else if (lensMode === LENS_TRUST) {
           const tc = metricsF32[i * 4 + 2];
@@ -6967,7 +7008,7 @@ function isNoiseTraceEvent(ev) {
         if (px < -32 || px > w + 32 || py < -32 || py > h + 32) continue;
         const baseR = Math.max(4.6, nodeRadii[id] * Math.min(2.0, Math.max(0.74, Math.sqrt(zoom))) * dpr * 0.66);
         const isCurrentFocus = liveHotNow && id === lastFocusTarget.id;
-        if (info.status === LIVE_WORKING || isCurrentFocus) {
+        if (info.status === LIVE_WORKING || (isCurrentFocus && info.status !== LIVE_FAILED)) {
           // Precision 3-segment rotating optical compilation / live-expedition scanner reticle
           const r = baseR + 5.6 * dpr;
           o2d.strokeStyle = info.status === LIVE_WORKING ? 'rgba(56, 212, 255, 0.94)' : 'rgba(125, 211, 252, 0.88)';
@@ -7426,7 +7467,7 @@ function isNoiseTraceEvent(ev) {
     // 4b. Milestone DELTA Overlay Constellation (or Verified E3/B3 + Opt-In Candidates)
     if (deltaMilestone && deltaRoleById.size > 0) {
       o2d.save();
-      // Subtle Amber ghost arcs tracing touched modules -> Omnibus / HeadlineScopeLedger / TagRegistry / RootGates
+      // Subtle Amber ghost arcs tracing touched modules -> HeadlineScopeLedger / TagRegistry / RootGates
       if (deltaGhostEdges.length) {
         o2d.strokeStyle = 'rgba(251, 191, 36, 0.44)';
         o2d.lineWidth = 1.45 * dpr;
@@ -7538,7 +7579,19 @@ function isNoiseTraceEvent(ev) {
     }
     // Priority 2 & 3: Render crisp vector/DOM two-line editorial sector headers + haloed borderless landmark labels in #graph-labels
     if (labelsEl) {
-      const lFrag = document.createDocumentFragment();
+      const nextLabels = new Map();
+      const placeLabel = (key, x, y, cls, create) => {
+        const node = labelNodes.get(key) || create();
+        if (node.className !== cls) node.className = cls;
+        node.style.left = `${Math.round(x)}px`;
+        node.style.top = `${Math.round(y)}px`;
+        nextLabels.set(key, node);
+      };
+      const textLabel = (txt) => () => {
+        const sp = document.createElement('span');
+        sp.textContent = txt;
+        return sp;
+      };
       const cssBoxes = [];
       const padC = 6;
       const tryCssBox = (cx, cy, bw, bh) => {
@@ -7572,15 +7625,14 @@ function isNoiseTraceEvent(ev) {
         const cxCss = cpx / dpr;
         const cyCss = cpy / dpr;
         if (cxCss > leftSafe + 30 && cxCss < rightSafe - 30 && cyCss > topSafe + 20 && cyCss < botSafe - 20 && zoom < 2.6) {
-          const coreBtn = document.createElement('button');
-          coreBtn.type = 'button';
-          coreBtn.className = 'glbl-core';
-          coreBtn.dataset.tipKey = 'graph.core_anchor';
-          coreBtn.textContent = 'LEAN 4 · CIC₀';
-          coreBtn.style.left = `${Math.round(cxCss)}px`;
-          coreBtn.style.top = `${Math.round(cyCss + 16)}px`;
-          coreBtn.addEventListener('click', () => exitDrillToAtlas());
-          lFrag.appendChild(coreBtn);
+          placeLabel('core', cxCss, cyCss + 16, 'glbl-core', () => {
+            const coreBtn = document.createElement('button');
+            coreBtn.type = 'button';
+            coreBtn.dataset.tipKey = 'graph.core_anchor';
+            coreBtn.textContent = 'LEAN 4 · CIC₀';
+            coreBtn.addEventListener('click', () => exitDrillToAtlas());
+            return coreBtn;
+          });
           cssBoxes.push([cxCss - 46, cyCss + 4, cxCss + 46, cyCss + 28]);
         }
 
@@ -7599,27 +7651,27 @@ function isNoiseTraceEvent(ev) {
           const sx = Math.max(leftSafe + estW * 0.5, Math.min(rightSafe - estW * 0.5, xCss));
           const sy = Math.max(topSafe + 12, Math.min(botSafe - 12, yCss));
           if (!tryCssBox(sx, sy, estW, estH)) continue;
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = `glbl-sector${mutedMacro && drilledDomainAid !== sec.aid ? ' is-muted' : ''}`;
-          btn.dataset.tipKey = 'graph.sector_title';
-          btn.dataset.tipLive = `${sec.title} (${sec.count} modules · ${sec.purePct}% pure) — click to zoom in`;
-          btn.style.left = `${Math.round(sx)}px`;
-          btn.style.top = `${Math.round(sy)}px`;
-          const tSpan = document.createElement('span');
-          tSpan.className = 'glbl-sec-t';
-          tSpan.textContent = sec.title.toUpperCase();
-          const sSpan = document.createElement('span');
-          sSpan.className = 'glbl-sec-s';
-          sSpan.textContent = `${sec.count} · ${sec.purePct}% pure`;
-          btn.append(tSpan, sSpan);
-          btn.addEventListener('click', () => drillToDomain(sec.aid));
-          lFrag.appendChild(btn);
+          const cls = `glbl-sector${mutedMacro && drilledDomainAid !== sec.aid ? ' is-muted' : ''}`;
+          placeLabel(`dom|${sec.aid}|${sec.title}|${sec.count}|${sec.purePct}`, sx, sy, cls, () => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.tipKey = 'graph.sector_title';
+            btn.dataset.tipLive = `${sec.title} (${sec.count} modules · ${sec.purePct}% pure) — click to zoom in`;
+            const tSpan = document.createElement('span');
+            tSpan.className = 'glbl-sec-t';
+            tSpan.textContent = sec.title.toUpperCase();
+            const sSpan = document.createElement('span');
+            sSpan.className = 'glbl-sec-s';
+            sSpan.textContent = `${sec.count} · ${sec.purePct}% pure`;
+            btn.append(tSpan, sSpan);
+            btn.addEventListener('click', () => drillToDomain(sec.aid));
+            return btn;
+          });
         }
 
         // Reserve collision boxes around the 12-o'clock depth-ring labels (L15/L30/L45/L60) so sub-sector titles never collide
-        for (const frac of [0.25, 0.5, 0.75, 1.0]) {
-          const rr = 0.255 + 0.705 * Math.sqrt(frac);
+        for (const dTick of [15, 30, 45, 60].filter((d) => d < maxLayer)) {
+          const rr = 0.255 + 0.705 * Math.sqrt(dTick / maxLayer);
           const [rx, ry] = toPx(0, rr);
           const rxCss = rx / dpr;
           const ryCss = ry / dpr;
@@ -7637,22 +7689,22 @@ function isNoiseTraceEvent(ev) {
           if (xCss < leftSafe || xCss > rightSafe || yCss < topSafe || yCss > botSafe) continue;
           const estW = Math.max(70, ss.title.length * fsPx * 0.62);
           if (!tryCssBox(xCss, yCss, estW, fsPx * 2.5)) continue;
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = `glbl-sector is-sub${zoom < 1.15 ? ' is-overview' : ''}${selectedId >= 0 && drilledSubSectorId !== ss.id ? ' is-muted' : ''}`;
-          btn.dataset.tipKey = 'graph.sector_title';
-          btn.dataset.tipLive = `${ss.title} · ${ss.key} (${ss.count} modules · ${ss.purePct}% pure) — click to zoom in`;
-          btn.style.left = `${Math.round(xCss)}px`;
-          btn.style.top = `${Math.round(yCss)}px`;
-          const tSpan = document.createElement('span');
-          tSpan.className = 'glbl-sec-t';
-          tSpan.textContent = ss.title;
-          const sSpan = document.createElement('span');
-          sSpan.className = 'glbl-sec-s';
-          sSpan.textContent = `${ss.count}`;
-          btn.append(tSpan, sSpan);
-          btn.addEventListener('click', () => drillToSubSector(ss.id));
-          lFrag.appendChild(btn);
+          const cls = `glbl-sector is-sub${zoom < 1.15 ? ' is-overview' : ''}${selectedId >= 0 && drilledSubSectorId !== ss.id ? ' is-muted' : ''}`;
+          placeLabel(`sub|${ss.id}|${ss.title}|${ss.count}|${ss.purePct}`, xCss, yCss, cls, () => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.tipKey = 'graph.sector_title';
+            btn.dataset.tipLive = `${ss.title} · ${ss.key} (${ss.count} modules · ${ss.purePct}% pure) — click to zoom in`;
+            const tSpan = document.createElement('span');
+            tSpan.className = 'glbl-sec-t';
+            tSpan.textContent = ss.title;
+            const sSpan = document.createElement('span');
+            sSpan.className = 'glbl-sec-s';
+            sSpan.textContent = `${ss.count}`;
+            btn.append(tSpan, sSpan);
+            btn.addEventListener('click', () => drillToSubSector(ss.id));
+            return btn;
+          });
         }
       }
 
@@ -7671,12 +7723,8 @@ function isNoiseTraceEvent(ev) {
           const lbl = mTags?.length ? mTags[0].label : shortModName(rows[id].path);
           const estW = Math.min(200, Math.max(58, lbl.length * fsPx * 0.6));
           if (!tryCssBox(xCss, yCss - 7, estW, 16)) continue;
-          const sp = document.createElement('span');
-          sp.className = `glbl-landmark${mTags?.length ? ' is-pillar' : debtHop[id] === 0 ? ' is-debt' : ''}`;
-          sp.textContent = lbl;
-          sp.style.left = `${Math.round(xCss)}px`;
-          sp.style.top = `${Math.round(yCss)}px`;
-          lFrag.appendChild(sp);
+          const cls = `glbl-landmark${mTags?.length ? ' is-pillar' : debtHop[id] === 0 ? ' is-debt' : ''}`;
+          placeLabel(`lm|${id}|${lbl}`, xCss, yCss, cls, textLabel(lbl));
           if (++lmCount >= lmCap) break;
         }
       }
@@ -7694,12 +7742,7 @@ function isNoiseTraceEvent(ev) {
           const lbl = (rows[i].path || '').split('.').slice(-1)[0] || shortModName(rows[i].path);
           const estW = Math.min(180, Math.max(48, lbl.length * fsPx * 0.6));
           if (!tryCssBox(xCss, yCss - 6, estW, 14)) continue;
-          const sp = document.createElement('span');
-          sp.className = 'glbl-landmark is-micro';
-          sp.textContent = lbl;
-          sp.style.left = `${Math.round(xCss)}px`;
-          sp.style.top = `${Math.round(yCss)}px`;
-          lFrag.appendChild(sp);
+          placeLabel(`mic|${i}|${lbl}`, xCss, yCss, 'glbl-landmark is-micro', textLabel(lbl));
           mCount++;
         }
       }
@@ -7711,16 +7754,13 @@ function isNoiseTraceEvent(ev) {
         const xCss = px / dpr;
         const yCss = py / dpr + 20;
         if (xCss > leftSafe + 20 && xCss < rightSafe - 20 && yCss > topSafe + 16 && yCss < botSafe - 10) {
-          const sp = document.createElement('span');
-          sp.className = 'glbl-landmark is-focus';
-          sp.textContent = `${r.theorems || 0} thms · ${r.decls || 0} decls · L${layerDepth[selectedId]}/${maxLayer}`;
-          sp.style.left = `${Math.round(xCss)}px`;
-          sp.style.top = `${Math.round(yCss)}px`;
-          lFrag.appendChild(sp);
+          const lbl = `${r.theorems || 0} thms · ${r.decls || 0} decls · L${layerDepth[selectedId]}/${maxLayer}`;
+          placeLabel(`foc|${lbl}`, xCss, yCss, 'glbl-landmark is-focus', textLabel(lbl));
         }
       }
 
-      labelsEl.replaceChildren(lFrag);
+      syncLabelNodes(labelsEl, [...nextLabels.values()]);
+      labelNodes = nextLabels;
     }
 
     // 6. Position Floating Anchored Live Callout on Desktop (supports both indexed nodes and in-flight frontier beacons!)
@@ -7875,6 +7915,7 @@ function isNoiseTraceEvent(ev) {
             nodeEmpTier,
             epistF32,
             metricsF32,
+            massEdges,
             extMetaF32,
             stateF32,
             liveF32,
@@ -7913,6 +7954,14 @@ function isNoiseTraceEvent(ev) {
             },
             onStatusText: (txt) => {
               if (statusEl) statusEl.textContent = txt;
+            },
+            onDeviceLost: () => {
+              graph3d?.destroy();
+              graph3d = null;
+              set3DAlpha(false);
+              lastOverlayTs = 0;
+              lastCamKey = '';
+              wakeGraph(900);
             },
           });
           if (!running) {
@@ -8269,6 +8318,9 @@ function isNoiseTraceEvent(ev) {
       }
       rpass.end();
       device.queue.submit([enc.finish()]);
+    } else {
+      // Canvas 2D reads these arrays directly. With nothing to upload, the flags would keep the loop running forever.
+      homeDirty = stateDirty = liveDirty = epistDirty = false;
     }
 
     // Only redraw Canvas2D overlay when WebGPU is absent or visual state/reticles actually animate (0Hz idle Standby!)

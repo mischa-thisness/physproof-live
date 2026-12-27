@@ -528,8 +528,9 @@ pub unsafe extern "C" fn quantiles_f64(count: u32) -> u32 {
             return 0;
         }
         let k50 = clean / 2;
-        let k95 = ((clean - 1) * 95) / 100;
-        let k99 = ((clean - 1) * 99) / 100;
+        // All three ranks round up, so that p95 and p99 are never below p50.
+        let k95 = ((clean - 1) * 95 + 99) / 100;
+        let k99 = ((clean - 1) * 99 + 99) / 100;
         let p50 = select_kth(arr, 0, clean - 1, k50);
         let p95 = if k95 == k50 {
             p50
@@ -796,7 +797,7 @@ const LIVE_DATA_JSON_STEMS: &[u8] = concat!(
     "meta\0epistemic-manifest\0soc\0metal-status\0noetheron-fixtures\0lean-os\0forge-status\0",
     "proofs\0tags\0env-manifest\0grad-frontier\0citation-lock\0chronicle\0history\0changes\0",
     "control-cert\0phase2-controllers\0tours\0lab\0lab-pi\0lab-quest\0lab-silicon\0lab-sweep\0",
-    "lab-zeta\0lab-v2\0lab-omnibus\0lab-campaigns\0engine\0"
+    "lab-magic\0lab-ym\0lab-zeta\0lab-v2\0lab-omnibus\0lab-campaigns\0engine\0"
 )
 .as_bytes();
 
@@ -1333,7 +1334,7 @@ pub unsafe extern "C" fn classify_actor(buf_ptr: u32, buf_len: u32) -> u64 {
                 actor_class = CLASS_AGENT;
                 verified = true;
                 if kind_idx == KIND_NONE {
-                    kind_idx = if contains_bytes(verified_cat, b"train") {
+                    kind_idx = if contains_bytes(verified_cat, b"train") || contains_bytes(verified_cat, b"ai crawler") {
                         KIND_AI_TRAINING
                     } else if contains_bytes(verified_cat, b"search") {
                         KIND_AI_SEARCH

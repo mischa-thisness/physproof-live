@@ -182,6 +182,23 @@ export function evalLyapunovV(sys, state) {
 }
 
 /**
+ * The state after a kick, which is made smaller if it would leave the certified region V(x) <= c.
+ * A state that is already outside gets the whole kick: nothing is certified there.
+ */
+export function kickInsideCertified(sys, state, kick) {
+  const kicked = kick(state);
+  const v0 = evalLyapunovV(sys, state);
+  const vKicked = evalLyapunovV(sys, kicked);
+  if (v0 > sys.sublevel_c || vKicked <= sys.sublevel_c) return kicked;
+  // V(x + t d) = v0 + 2 b t + vd t^2. Take the t where it reaches c, a little less for rounding.
+  const d = kicked.map((x, i) => x - state[i]);
+  const vd = evalLyapunovV(sys, d);
+  const b = (vKicked - v0 - vd) / 2;
+  const t = 0.99 * ((Math.sqrt(b * b + vd * (sys.sublevel_c - v0)) - b) / vd);
+  return state.map((x, i) => x + t * d[i]);
+}
+
+/**
  * Exact verified discrete nonlinear step matching `polytope_crown_6d.py::STEP_REAL_REGISTRY`.
  */
 export function stepPhase2Dynamics(sys, state, u) {
@@ -296,7 +313,7 @@ function el(tag, cls = '', text = null, tipKey = '') {
 
 const SYS_ORDER = ['quadrotor6d', 'acrobot_hybrid4d', 'toffoli3q6d', 'lindblad2q4d', 'symplectic4d'];
 
-const DISTURBANCE_META = {
+export const DISTURBANCE_META = {
   quadrotor6d: {
     btn: 'INJECT WIND GUST',
     kick: (s) => [s[0] + 0.045, s[1] - 0.035, s[2] + 0.055, s[3] + 0.14, s[4] - 0.12, s[5] + 0.22],
@@ -401,7 +418,8 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
       const candV = evalLyapunovV(sys, candNext.map((val) => (Number.isFinite(val) ? Math.max(-25, Math.min(25, val)) : 25)));
       const dvNnQ20 = Math.max(-2000000000, Math.min(2000000000, Math.round((candV - prevV0) * Q20_SCALE)));
       let decision = simplexArmed ? 0 : 2;
-      if (lratWasm && typeof lratWasm.pcbm_exec_rv64_simplex === 'function') {
+      const gateRan = typeof lratWasm?.pcbm_exec_rv64_simplex === 'function' && typeof lratWasm.simplex_last_decision === 'function';
+      if (gateRan) {
         lratWasm.pcbm_exec_rv64_simplex(
           Math.round((uNn[0] || 0) * Q20_SCALE) | 0,
           Math.round((uFb[0] || 0) * Q20_SCALE) | 0,
@@ -410,7 +428,7 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
           32768,
           simplexArmed ? 1 : 0
         );
-        decision = typeof lratWasm.simplex_last_decision === 'function' ? lratWasm.simplex_last_decision() : decision;
+        decision = lratWasm.simplex_last_decision();
       }
       const chosenU = decision === 0 ? uFb : uNn;
       execRes = {
@@ -421,7 +439,8 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
         u: chosenU,
         blocked: false,
         simplexDecision: decision,
-        engine: decision === 0 ? 'SIMPLEX_OVERRIDE_FALLBACK' : decision === 2 ? 'SIMPLEX_OPEN_LOOP_BREACH' : 'SIMPLEX_ADMITTED_NN',
+        // An armed gate that did not run has overridden nothing.
+        engine: !gateRan && simplexArmed ? 'JS_FALLBACK' : decision === 0 ? 'SIMPLEX_OVERRIDE_FALLBACK' : decision === 2 ? 'SIMPLEX_OPEN_LOOP_BREACH' : 'SIMPLEX_ADMITTED_NN',
       };
     } else {
       execRes = evalPcbmRv64Wasm(lratWasm, activePcbmBytes(), sys, curState, ctrlMode, bypassStage0);
@@ -851,7 +870,7 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
       b.addEventListener('click', () => {
         activeSysId = sid;
         renderShell();
-        resetSim(false);
+        resetSim(ctrlMode === 'tamper_1lsb');
       });
       sysBar.append(b);
     }
@@ -911,14 +930,14 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
     gustBtn.type = 'button';
     gustBtn.addEventListener('click', () => {
       if (!curState.length) return;
-      curState = dm.kick(curState);
+      curState = kickInsideCertified(activeSys(), curState, dm.kick);
       gustFlash = 4;
       updateMetricsDom();
       drawFrame();
     });
     const resetBtn = el('button', 'btn btn-xs', 'RESET STATE', 'p2sim.reset');
     resetBtn.type = 'button';
-    resetBtn.addEventListener('click', () => resetSim(false));
+    resetBtn.addEventListener('click', () => resetSim(ctrlMode === 'tamper_1lsb'));
     const pauseBtn = el('button', 'btn btn-xs', running ? 'PAUSE' : 'RESUME', 'p2sim.pause');
     pauseBtn.type = 'button';
     pauseBtn.addEventListener('click', () => {

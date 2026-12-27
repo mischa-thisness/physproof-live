@@ -186,16 +186,18 @@ function writeLeb128Arr(out, val) {
   } while (v !== 0);
 }
 
-function readLeb128Arr(bytes, state) {
+// Reads a number the way `read_leb128` in crates/physproof-lrat does: no trailing zero byte, at most `max`.
+function readLeb128Arr(bytes, state, max = 0xffffffff) {
   let res = 0;
-  let shift = 0;
+  let scale = 1;
   while (true) {
     if (state.pos >= bytes.length) return { ok: false, error: 'TruncatedWire' };
     const b = bytes[state.pos++];
-    if (shift >= 28 && (b & 0x7f) > 0x0f) return { ok: false, error: 'TruncatedWire' };
-    res |= (b & 0x7f) << shift;
-    if ((b & 0x80) === 0) return { ok: true, value: res >>> 0 };
-    shift += 7;
+    if (scale > 1 && b === 0) return { ok: false, error: 'TruncatedWire' };
+    res += (b & 0x7f) * scale; // not `<<`, which wraps around after 32 bits
+    if (res > max) return { ok: false, error: 'TruncatedWire' };
+    if ((b & 0x80) === 0) return { ok: true, value: res };
+    scale *= 128;
   }
 }
 
@@ -612,6 +614,26 @@ export function verifyStage0VcgLrat0(expectedVcgCnf, containerCnf, steps) {
     reason: !cnfMatch ? 'ExpectedCnfMismatch' : lrat.reason,
     lrat,
   };
+}
+
+/**
+ * The two rules that `lrat_verify_stage0_vcg` in stage0_lrat.wasm has on top of the Lean definition:
+ * clause IDs leave no gap, and no derived clause holds both v and -v. `verifyLrat0` only asks for rising IDs.
+ * Returns the first step that breaks one, or null.
+ */
+export function findStage0GateOnlyReject(origClauseCount, steps) {
+  let lastId = origClauseCount;
+  for (const st of steps) {
+    if (st.kind !== 'add') continue;
+    if (st.id !== lastId + 1) {
+      return { reason: 'NonMonotonicId', detail: `Clause ID ${st.id} does not directly follow ${lastId}.` };
+    }
+    if (st.lits.some((l) => st.lits.includes(-l))) {
+      return { reason: 'InvalidLiteral', detail: `Clause #${st.id} holds both a variable and its negation.` };
+    }
+    lastId = st.id;
+  }
+  return null;
 }
 
 // Precomputed IEEE 802.3 CRC32 table (matches src/edge.wasm::validate_pple)
@@ -1844,7 +1866,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       kv,
       'METAL-SMT & INTERLEAVED BBC (U3 SCALE)',
       `${smtAgreement(metal)} QF_ABV vs Z3 5.5.0 (${fmtInt(metal.smtDisagreements)} dis, ${fmtInt(metal.lratProofs)} LRAT · ${fmtMillions(metal.lratSteps)} steps) · ${fmtInt(metal.walks)} BBC L* walks (${fmtInt(metal.walkMismatches)}/${fmtInt(metal.walkSteps)} mismatches)${recordedOn(metal.smtDay, metal.walkDay)}`,
-      'eng-b-a',
+      'eng-b-c',
       'eng.kv.smt_bbc'
     );
     addKv(
@@ -2045,16 +2067,20 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     const wasmRes = state.lratWasm
       ? verifyWithStage0LratWasm(state.lratWasm, expectedWire, state.wireCnfBytes, state.wireLratBytes, 6)
       : null;
-    const parityAgree = wasmRes ? (wasmRes.ok === evalRes.ok) : null;
+    // The gate admits a proof only if the Lean definition and the stricter rules of the compiled gate both do.
+    const gateOnlyReject = evalRes.ok ? findStage0GateOnlyReject(decodedCnf.length, decodedSteps) : null;
+    const admitted = evalRes.ok && !gateOnlyReject;
+    const rejectReason = gateOnlyReject ? gateOnlyReject.reason : evalRes.reason;
+    const parityAgree = wasmRes ? (wasmRes.ok === admitted) : null;
 
     // Auto-record Red-Team Stage-0 challenge completions when visitor triggers each attack!
     if (!evalRes.ok && evalRes.lratOk && !evalRes.cnfMatch) {
       state.redTeamSolved.add('rt1_dummy');
     }
-    if (!evalRes.ok && evalRes.cnfMatch && !evalRes.lratOk && !state.wireMutated) {
+    if (evalRes.cnfMatch && evalRes.lrat.reason === 'InvalidHintClause' && decodedSteps.some((s) => s.kind === 'delete') && !state.wireMutated) {
       state.redTeamSolved.add('rt2_rup');
     }
-    if (state.wireMutated && !evalRes.ok && (parityAgree === null || parityAgree === true)) {
+    if (state.wireMutated && !admitted && (parityAgree === null || parityAgree === true)) {
       state.redTeamSolved.add('rt3_bitflip');
     }
 
@@ -2181,7 +2207,12 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     if (wasmRes) {
       oracleLeft.append(
         el('span', wasmRes.ok ? 'pill eng-tier-a' : 'pill eng-tier-fail', `RUST stage0_lrat.wasm = ${wasmRes.ok ? 'ADMIT' : wasmRes.reason} (${wasmRes.elapsedUs} µs)`, 'eng.oracle.wasm'),
-        el('span', parityAgree ? 'pill eng-tier-a' : 'pill eng-tier-fail', parityAgree ? '100% DIFFERENTIAL PARITY' : 'PARITY DRIFT', 'eng.oracle.parity')
+        el(
+          'span',
+          !parityAgree ? 'pill eng-tier-fail' : gateOnlyReject ? 'pill eng-tier-c' : 'pill eng-tier-a',
+          !parityAgree ? 'PARITY DRIFT' : gateOnlyReject ? 'RUST GATE IS STRICTER HERE' : '100% DIFFERENTIAL PARITY',
+          'eng.oracle.parity'
+        )
       );
     } else {
       oracleLeft.append(
@@ -2195,7 +2226,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     card.append(oracleBar);
 
     // 4. Verdict Banner (transparently separates cnfEq vs unbound verifyLrat0 vs bound verifyStage0VcgLrat0)
-    const verdict = el('div', `eng-verdict-banner ${evalRes.ok ? 'is-pass' : 'is-reject'}`);
+    const verdict = el('div', `eng-verdict-banner ${admitted ? 'is-pass' : 'is-reject'}`);
     const vTop = el('div', 'eng-verdict-top');
     const activeThm = state.wireMutated
       ? 'adversarial_bit_flip_chaos'
@@ -2212,9 +2243,9 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       el(
         'span',
         'eng-verdict-title',
-        evalRes.ok
+        admitted
           ? `ADMITTED (true) · ${activeThm} — UNSAT PROVED & VCG-BOUND`
-          : `REJECTED (false) · ${activeThm} — ${state.wireMutated ? 'BIT-FLIP KILLED' : 'MUTANT KILLED'} (${evalRes.reason})`
+          : `REJECTED (false) · ${activeThm} — ${state.wireMutated ? 'BIT-FLIP KILLED' : 'MUTANT KILLED'} (${rejectReason})`
       ),
       el('span', evalRes.ok ? 'pill eng-tier-a' : 'pill eng-tier-fail', evalRes.ok ? 'verifyStage0VcgLrat0 = true' : `verifyStage0VcgLrat0 = false · ${evalRes.reason}`)
     );
@@ -2223,7 +2254,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     gates.append(
       el('span', evalRes.cnfMatch ? 'pill eng-tier-a' : 'pill eng-tier-fail', `cnfEq(expectedVcg, container) = ${evalRes.cnfMatch}`, 'eng.verdict.cnfeq'),
       el('span', evalRes.lratOk ? 'pill eng-tier-c' : 'pill eng-tier-fail', `verifyLrat0(container, steps) = ${evalRes.lratOk}`, 'eng.verdict.lrat0'),
-      el('span', evalRes.ok ? 'pill eng-tier-a' : 'pill eng-tier-fail', `STAGE-0 GATE = ${evalRes.ok ? 'ADMIT' : 'FAIL-CLOSED'}`, 'eng.verdict.gate')
+      el('span', admitted ? 'pill eng-tier-a' : 'pill eng-tier-fail', `STAGE-0 GATE = ${admitted ? 'ADMIT' : 'FAIL-CLOSED'}`, 'eng.verdict.gate')
     );
     verdict.append(vTop, gates, el('div', 'eng-verdict-note', state.lastFlipNote || preset.summary));
     card.append(verdict);
@@ -2257,7 +2288,15 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     );
     traceList.append(bindRow);
 
-    for (const trStep of evalRes.lrat.trace) {
+    const gateRows = gateOnlyReject
+      ? [{
+          ok: false,
+          step: 'Compiled gate · stricter than verifyLrat0',
+          code: gateOnlyReject.reason,
+          detail: `${gateOnlyReject.detail} verifyLrat0 in Lean allows this; the compiled Stage-0 gate rejects it.`,
+        }]
+      : [];
+    for (const trStep of [...evalRes.lrat.trace, ...gateRows]) {
       const row = el('div', `eng-trace-row ${trStep.ok ? 'is-ok' : 'is-fail'}`);
       const rHead = el('div', 'eng-trace-head');
       rHead.append(
@@ -2585,6 +2624,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       const activeWaveId = showWave1 ? wave1Snap.waveId : bench.waveId;
       const activeEvolveCount = showWave1 ? wave1Snap.evolveCount : bench.evolveCount;
       const activeHeldoutCount = showWave1 ? wave1Snap.heldoutCount : bench.heldoutCount;
+      const activeTraps = showWave1 ? wave1Snap : bench;
       const frontierDuels = activeDuels.filter((d) => d.suite === 'wave2_frontier');
 
       if (hasWaves) {
@@ -2597,7 +2637,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
           wRow.append(
             makeBtn(wl, `btn btn-xs${state.benchWaveMode === wm ? ' active' : ''}`, () => {
               state.benchWaveMode = wm;
-              if (wm === 'wave1' && state.benchFilter === 'frontier') state.benchFilter = 'all';
+              if (wm === 'wave1' && ['frontier', 'traps'].includes(state.benchFilter)) state.benchFilter = 'all';
               render();
             })
           );
@@ -2610,7 +2650,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         kv,
         'VERIFICATION POOL & LEAN KERNEL',
         `${bench.computePool} (${bench.sessionName}) · Lean v${bench.leanVersion} · ${bench.cuConsumed} / ${bench.cuCap} CU · teardown=${bench.teardownConfirmed ? 'CONFIRMED' : 'PENDING'}`,
-        'eng-b-a'
+        'eng-b-c'
       );
       addKv(
         kv,
@@ -2628,7 +2668,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         kv,
         'ANTI-GOODHART CANARY BATTERY',
         `${bench.trapsKilled}/${bench.trapsTotal} planted fake-green traps killed (${bench.falseGreens} false greens${bench.ablationSummary ? ` · ${bench.ablationSummary.forgesimHeldoutLeakagePct}% X_heldout leakage · CIC₀ propext leaks ${bench.ablationSummary.propextLeaksW1}→${bench.ablationSummary.propextLeaksW2}` : ''})`,
-        'eng-b-a'
+        'eng-b-c'
       );
       card.append(kv);
 
@@ -2716,7 +2756,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         if (activeBoard.length) {
           card.append(
             buildBars({
-              title: `COMPOSITE S · ${activeWaveId}`,
+              title: `COMPOSITE S · ${activeWaveId} · ${activeTraps.trapsKilled}/${activeTraps.trapsTotal} TRAPS`,
               tipKey: 'eng.bench.score',
               xLabel: 'S [0–100]',
               ticks: [0, 25, 50, 75, 100],
@@ -2735,7 +2775,8 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         if (frontierDuels.length > 0) {
           filters.push(['frontier', `FRONTIER (${frontierDuels.length})`]);
         }
-        filters.push(['traps', `PLANTED TRAPS (${bench.trapsKilled}/${bench.trapsTotal} KILLED)`]);
+        // /bench-v1.json lists the single traps of the current wave only.
+        if (!showWave1) filters.push(['traps', `PLANTED TRAPS (${bench.trapsKilled}/${bench.trapsTotal} KILLED)`]);
         for (const [fk, fl] of filters) {
           fRow.append(
             makeBtn(fl, `btn btn-xs${state.benchFilter === fk ? ' active' : ''}`, () => {
@@ -3092,12 +3133,16 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       rootEl.querySelector('#eng-shard-card')?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
       return;
     }
-    state.shardsByEpoch.set(epochId, { status: 'loading' });
+    const pending = { status: 'loading' };
+    state.shardsByEpoch.set(epochId, pending);
+    // A local index or a refresh drops the pending entry; what arrives after that belongs to the old index.
+    const dropped = () => state.shardsByEpoch.get(epochId) !== pending;
     render();
 
     try {
       const url = `/engine-nodes-${Number(epochId)}.bin`;
       const res = await fetch(url, { credentials: 'same-origin' });
+      if (dropped()) return;
       if (res.status === 404) {
         state.shardsByEpoch.set(epochId, {
           status: 'awaiting',
@@ -3110,6 +3155,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         });
       } else {
         const buf = await res.arrayBuffer();
+        if (dropped()) return;
         const shard = parsePpleShard(buf);
         state.shardsByEpoch.set(epochId, {
           status: 'ready',
@@ -3118,6 +3164,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         });
       }
     } catch (err) {
+      if (dropped()) return;
       state.shardsByEpoch.set(epochId, {
         status: 'error',
         error: err?.message || String(err),
@@ -3153,6 +3200,12 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         state.parsed = parsed;
         state.chainStatus = chainStatus;
         state.attestation = { source: 'local-ram', hasEd25519Header: false, ed25519Sig: '', etag: file.name };
+        // Shards from R2 belong to the published index, not to this file. Shards opened from disk stay.
+        for (const [id, shard] of state.shardsByEpoch) {
+          if (shard.attestation?.source !== 'local-ram') state.shardsByEpoch.delete(id);
+        }
+        if (!state.shardsByEpoch.has(state.selectedEpochId)) state.selectedEpochId = null;
+        state.selectedCellId = null;
         state.errorMsg = '';
       }
     } catch (err) {

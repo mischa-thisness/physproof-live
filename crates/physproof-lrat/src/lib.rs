@@ -71,6 +71,7 @@ const PCBM_HEADER_CRC_LEN: usize = 64;
 const VMP1_HEADER_SIZE: usize = 36;
 const ISA_RV64GC: u32 = 3;
 const CAP_WX_STRICT: u32 = 1 << 4;
+const MAX_WCET_CYCLES: usize = 1_000_000;
 const RV64_EXIT_SYSCALL: i64 = 93;
 const RV64_MONITOR_BASE: u64 = 0x8000_0000;
 const RV64_MONITOR_SIZE: u64 = 0x0001_0000;
@@ -78,6 +79,8 @@ const STAGE0_CANONICAL_CNF: [u8; 19] = [
     0x02, 0x00, 0x04, 0x00, 0x06, 0x00, 0x08, 0x00, 0x0A, 0x00, 0x0C, 0x00,
     0x03, 0x05, 0x07, 0x09, 0x0B, 0x0D, 0x00,
 ];
+const STAGE0_NUM_VARS: u32 = 6;
+const STAGE0_NUM_CLAUSES: u32 = 7;
 
 /// IEEE 802.3 CRC32 nibble lookup table (reflected polynomial `0xEDB8_8320`, 64 B `.rodata`).
 const CRC32_NIBBLE_TBL: [u32; 16] = [
@@ -610,6 +613,9 @@ fn verify_pcbm_v1_rv64_slice(
     if m_base != 0 || m_sz != 0 || text_sz == 0 || (text_sz & 3) != 0 {
         return (RC_PCBM_BAD_HEADER, 0, 0, 0);
     }
+    if wcet == 0 || wcet > MAX_WCET_CYCLES || a_sz == 0 || a_base.checked_add(a_sz).is_none() {
+        return (RC_PCBM_BAD_HEADER, 0, 0, 0);
+    }
     if h_crc != crc32_ieee_bytes(&pcbm[0..PCBM_HEADER_CRC_LEN]) {
         return (RC_PCBM_HEADER_CRC, 0, 0, 0);
     }
@@ -635,7 +641,7 @@ fn verify_pcbm_v1_rv64_slice(
     let v_ver = read_u16_le(proof, 4);
     let v_flags = read_u16_le(proof, 6);
     let nvars = read_u32_le(proof, 8);
-    let _ncl = read_u32_le(proof, 12);
+    let ncl = read_u32_le(proof, 12);
     let clen = read_u32_le(proof, 16) as usize;
     let llen = read_u32_le(proof, 20) as usize;
     let t_crc = read_u32_le(proof, 24);
@@ -658,6 +664,9 @@ fn verify_pcbm_v1_rv64_slice(
     let lrat = &proof[VMP1_HEADER_SIZE + clen..];
     if cnf != STAGE0_CANONICAL_CNF {
         return (RC_EXPECTED_CNF_MISMATCH, 0, 0, 0);
+    }
+    if nvars != STAGE0_NUM_VARS || ncl != STAGE0_NUM_CLAUSES {
+        return (RC_VMP1_BAD_HEADER, 0, 0, 0);
     }
     let out = verify_packed_lrat(cnf, lrat, nvars, true, marks, dir);
     if out.rc != RC_VERIFIED {
@@ -867,7 +876,7 @@ pub extern "C" fn pcbm_exec_rv64_zoh(
         }
 
         let pcbm_len_usize = p_end - p_start;
-        if text_sz == 0 || (text_sz & 3) != 0 || PCBM_HEADER_SIZE + text_sz > pcbm_len_usize {
+        if text_sz == 0 || (text_sz & 3) != 0 || text_sz > pcbm_len_usize - PCBM_HEADER_SIZE {
             return RC_PCBM_TRUNCATED;
         }
 
@@ -934,12 +943,13 @@ pub extern "C" fn pcbm_exec_rv64_zoh(
                     *core::ptr::addr_of_mut!(LAST_RV64_INSNS) = executed;
                     return RC_RV64_TRAP;
                 }
-                let slot = ((addr - a_base) / 8) as usize;
-                if slot >= arena.len() {
+                // Compared as u64: a 32-bit usize would wrap a far address onto a real slot.
+                let slot = (addr - a_base) / 8;
+                if slot >= arena.len() as u64 {
                     *core::ptr::addr_of_mut!(LAST_RV64_INSNS) = executed;
                     return RC_RV64_TRAP;
                 }
-                regs[rd] = arena[slot];
+                regs[rd] = arena[slot as usize];
             } else if op == 0b010_0011 && f3 == 3 {
                 let s_imm = (((w >> 25) & 0x7F) << 5) | ((w >> 7) & 0x1F);
                 let addr = regs[rs1].wrapping_add(sext12(s_imm) as u64);
@@ -947,12 +957,13 @@ pub extern "C" fn pcbm_exec_rv64_zoh(
                     *core::ptr::addr_of_mut!(LAST_RV64_INSNS) = executed;
                     return RC_RV64_TRAP;
                 }
-                let slot = ((addr - a_base) / 8) as usize;
-                if slot >= arena.len() {
+                // Compared as u64: a 32-bit usize would wrap a far address onto a real slot.
+                let slot = (addr - a_base) / 8;
+                if slot >= arena.len() as u64 {
                     *core::ptr::addr_of_mut!(LAST_RV64_INSNS) = executed;
                     return RC_RV64_TRAP;
                 }
-                arena[slot] = regs[rs2];
+                arena[slot as usize] = regs[rs2];
             } else if op == 0b111_0011 && w == 0x0000_0073 {
                 if (regs[17] as i64) != RV64_EXIT_SYSCALL {
                     *core::ptr::addr_of_mut!(LAST_RV64_INSNS) = executed;
@@ -1047,10 +1058,11 @@ fn write_u32_le(buf: &mut [u8], off: usize, v: u32) {
 
 /// Real IEEE-754 FP32 / BF16 vs exact Int64 Q4.11 MAC (`SOC-015` `Q411MacTile`) split-K probe.
 ///
-/// Runs a 64-element near-boundary logit pair `(wA · x, wB · x)` with opposing large/small terms
+/// Both sides add the same numbers. Runs a 64-element near-boundary logit pair `(wA · x, wB · x)` with opposing large/small terms
 /// whose sum sits near the argmax tie boundary, reduced sequentially (`split_k=1`) vs across `K`
 /// parallel split-K trees (`K in {1, 2, 4, 8}`). Writes a 48-byte telemetry struct to `SCRATCH_BUF[0..48]`
 /// and returns flip flags (`bit0=fp32_flip`, `bit1=bf16_flip`, `bit2=q411_flip` [always 0]).
+/// A margin that becomes exactly 0 counts as a flip too.
 #[no_mangle]
 pub extern "C" fn q411_vs_fp_splitk_probe(split_k: u32, seed: u32) -> u32 {
     let k: usize = match split_k {
@@ -1059,7 +1071,7 @@ pub extern "C" fn q411_vs_fp_splitk_probe(split_k: u32, seed: u32) -> u32 {
     };
 
     // Deterministic 64-term Q4.11 weights & activations with exact cancellation + subtle residual
-    // so sequential vs split-K FP32/BF16 reduction actually alters IEEE-754 rounding & flips argmax,
+    // so sequential vs split-K reduction rounds differently in FP32 and BF16 (and changes the argmax in BF16),
     // while Int64 Q4.11 accumulation is algebraically invariant across all split-K partitions.
     let mut wa: [i32; 64] = [0; 64];
     let mut wb: [i32; 64] = [0; 64];
@@ -1109,19 +1121,17 @@ pub extern "C" fn q411_vs_fp_splitk_probe(split_k: u32, seed: u32) -> u32 {
         let mut idx = 0usize;
         while idx < 64 {
             let p = idx % partitions;
-            // Scale large anchors by 1/2048 into real units for FP32/BF16
+            // The same Q4.11 numbers as below, in real units (1/2048)
             let x_f = (xs[idx] as f32) * (1.0f32 / 2048.0f32);
             let wa_f = (wa[idx] as f32) * (1.0f32 / 2048.0f32);
             let wb_f = (wb[idx] as f32) * (1.0f32 / 2048.0f32);
-            // Deliberately add high-scale carrier on lanes 0..1 in FP to expose real ULP cancellation
-            let scale = if (idx & 7) < 2 { 1024.0f32 } else if (idx & 7) < 4 { 32.0f32 } else { 1.0f32 / 512.0f32 };
-            let pa = (wa_f * scale) * x_f;
-            let pb = (wb_f * scale) * x_f;
+            let pa = wa_f * x_f;
+            let pb = wb_f * x_f;
             f32_a[p] = f32_a[p] + pa;
             f32_b[p] = f32_b[p] + pb;
 
-            let pa16 = round_bf16(round_bf16(wa_f * scale) * round_bf16(x_f));
-            let pb16 = round_bf16(round_bf16(wb_f * scale) * round_bf16(x_f));
+            let pa16 = round_bf16(round_bf16(wa_f) * round_bf16(x_f));
+            let pb16 = round_bf16(round_bf16(wb_f) * round_bf16(x_f));
             bf16_a[p] = round_bf16(bf16_a[p] + pa16);
             bf16_b[p] = round_bf16(bf16_b[p] + pb16);
 
@@ -1198,10 +1208,10 @@ pub extern "C" fn q411_vs_fp_splitk_probe(split_k: u32, seed: u32) -> u32 {
     flags
 }
 
-/// Straight-line widened `Int64` RV64IM Q4.11 dot-product matching `PhysProofOS.Q411PcbmCompiler0`
-/// and `SOC-015` `pp_q411_mac_tile`. Reads `len` signed `i16_le` weights at `w_off` and inputs at
-/// `x_off`, writes the exact 64-bit accumulator to `SCRATCH_BUF[48..56]`, updates `LAST_RV64_INSNS`,
-/// and returns the saturated Q4.11 `i16` result (`sat_q411_i64(acc >> 11)`).
+/// Widened `Int64` Q4.11 dot-product: the sum that `PhysProofOS.Q411PcbmCompiler0` compiles for RV64IM
+/// and `SOC-015` `pp_q411_mac_tile` computes. This is a Rust loop. In spite of the name it runs no RV64
+/// instruction, so it leaves the instruction count of `pcbm_last_rv64_insns` alone. Reads `len` signed `i16_le` weights at `w_off` and inputs at
+/// `x_off`, writes the exact 64-bit accumulator to `SCRATCH_BUF[48..56]`, and returns the saturated Q4.11 `i16` result (`sat_q411_i64(acc >> 11)`).
 #[no_mangle]
 pub extern "C" fn q411_rv64_dot_exec(w_off: u32, x_off: u32, len: u32) -> i32 {
     if len == 0 || len > 1024 {
@@ -1232,7 +1242,6 @@ pub extern "C" fn q411_rv64_dot_exec(w_off: u32, x_off: u32, len: u32) -> i32 {
             buf[48 + k] = ab[k];
             k += 1;
         }
-        *core::ptr::addr_of_mut!(LAST_RV64_INSNS) = len.saturating_mul(4).saturating_add(6);
         sat_q411_i64(acc >> 11)
     }
 }
@@ -1343,7 +1352,8 @@ pub extern "C" fn toploc_commit_check(
     }
 }
 
-/// Execute the ModelPlex Q20 runtime Simplex gate (`SimplexEnvelope0.simplexControl0`) in `#![no_std]` Wasm.
+/// The ModelPlex Q20 runtime Simplex gate (`SimplexEnvelope0.simplexControl0`) in `#![no_std]` Wasm. This is one
+/// comparison in Rust. In spite of the name it reads no `.pcbm` file and runs no RV64 instruction.
 /// - `armed == 1`: admits `u_nn_q20` iff `(dv_nn_q20 + eps_ode_q20) <= -rho_q20`; else overrides to `u_fb_q20`.
 /// - `armed == 0`: open-loop un-gated neural execution (records `LAST_SIMPLEX_DECISION = 2` if unsafe).
 #[no_mangle]
@@ -1379,11 +1389,83 @@ pub extern "C" fn simplex_last_decision() -> u32 {
     unsafe { *core::ptr::addr_of!(LAST_SIMPLEX_DECISION) }
 }
 
+// The shortest key with its colon is `"":`, and the shortest scope is one byte.
+static mut WIRE_KEYS: [u16; SCRATCH_CAP / 3 + 1] = [0; SCRATCH_CAP / 3 + 1];
+static mut WIRE_SCOPES: [u16; SCRATCH_CAP + 1] = [0; SCRATCH_CAP + 1];
+
+/// The four hex digits of the `\u` escape at `at`.
+fn json_u_escape(buf: &[u8], at: usize) -> Option<u32> {
+    if buf.len() < at + 6 || buf[at] != b'\\' || buf[at + 1] != b'u' {
+        return None;
+    }
+    let mut v = 0u32;
+    let mut i = at + 2;
+    while i < at + 6 {
+        v = v << 4 | (buf[i] as char).to_digit(16)?;
+        i += 1;
+    }
+    Some(v)
+}
+
+/// The character of a JSON string at `at`, with escapes resolved, and the position after it.
+fn json_char(buf: &[u8], at: usize) -> (u32, usize) {
+    let b = buf[at];
+    if b == b'\\' {
+        if let Some(hi) = json_u_escape(buf, at) {
+            if hi & 0xFC00 == 0xD800 {
+                if let Some(lo) = json_u_escape(buf, at + 6) {
+                    if lo & 0xFC00 == 0xDC00 {
+                        return (0x1_0000 + ((hi & 0x3FF) << 10 | (lo & 0x3FF)), at + 12);
+                    }
+                }
+            }
+            return (hi, at + 6);
+        }
+        let c = match buf[at + 1] {
+            b'b' => 8,
+            b't' => 9,
+            b'n' => 10,
+            b'f' => 12,
+            b'r' => 13,
+            c => c,
+        };
+        return (c as u32, at + 2);
+    }
+    // UTF-8: the ones at the front of the first byte give the length
+    let len = (b.leading_ones() as usize).min(4);
+    if len < 2 {
+        return (b as u32, at + 1);
+    }
+    let mut c = (b as u32) & (0x7F >> len);
+    let mut i = at + 1;
+    while i < at + len && i < buf.len() && buf[i] & 0xC0 == 0x80 {
+        c = c << 6 | (buf[i] & 0x3F) as u32;
+        i += 1;
+    }
+    (c, i)
+}
+
+/// Whether the JSON strings that start at `a` and `b`, after their quotes, mean the same. Both have to end in a quote.
+fn same_json_string(buf: &[u8], mut a: usize, mut b: usize) -> bool {
+    loop {
+        if buf[a] == b'"' || buf[b] == b'"' {
+            return buf[a] == buf[b];
+        }
+        let (ca, na) = json_char(buf, a);
+        let (cb, nb) = json_char(buf, b);
+        if ca != cb {
+            return false;
+        }
+        a = na;
+        b = nb;
+    }
+}
+
 /// Fail-closed wire boundary auditor matching `PhysProofOS.PccWireGate0` (`#verify/leanos_pcc_wire_gate_cic0`).
 /// Scans a JSON/wire payload in `SCRATCH_BUF[buf_off..buf_off+buf_len]` for:
 ///   - `bit 0 (1)`: embedded NUL byte (`0x00`) or `\u0000` JSON escape (C-string path truncation)
 ///   - `bit 1 (2)`: integer literal exceeding IEEE-754 safe integer bound `2^53 = 9007199254740992`
-///   - `bit 2 (4)`: duplicate object key at top level (JSON parser differential)
+///   - `bit 2 (4)`: the same key twice in one object, also if one is spelled with escapes (JSON parser differential)
 #[no_mangle]
 pub extern "C" fn pcc_wire_gate_audit(buf_off: u32, buf_len: u32) -> u32 {
     let (start, end) = match slice_bounds(buf_off, buf_len) {
@@ -1446,16 +1528,24 @@ pub extern "C" fn pcc_wire_gate_audit(buf_off: u32, buf_len: u32) -> u32 {
                 if val > 9_007_199_254_740_992u128 {
                     flags |= 2;
                 }
+                // The digits of a fraction are not an integer.
+                if i < n && buf[i] == b'.' {
+                    i += 1;
+                    while i < n && buf[i] >= b'0' && buf[i] <= b'9' {
+                        i += 1;
+                    }
+                }
                 continue;
             }
             i += 1;
         }
 
-        // Pass 3: duplicate top-level JSON object keys (up to 32 keys, exact slice compare)
-        let mut key_starts = [0usize; 32];
-        let mut key_lens = [0usize; 32];
+        // Pass 3: duplicate keys in the same JSON object. Every `{` and `[` opens a scope, whose keys start at
+        // `scopes[depth]` in `keys`. Both tables have room for all that fits into the buffer.
+        let keys = &mut *core::ptr::addr_of_mut!(WIRE_KEYS);
+        let scopes = &mut *core::ptr::addr_of_mut!(WIRE_SCOPES);
         let mut key_count = 0usize;
-        let mut depth: i32 = 0;
+        let mut depth = 0usize;
         i = 0;
         in_str = false;
         esc = false;
@@ -1469,38 +1559,21 @@ pub extern "C" fn pcc_wire_gate_audit(buf_off: u32, buf_len: u32) -> u32 {
                     esc = true;
                 } else if b == b'"' {
                     in_str = false;
-                    if depth == 1 {
-                        let k_end = i;
+                    if depth > 0 {
                         let mut j = i + 1;
                         while j < n && (buf[j] == b' ' || buf[j] == b'\t' || buf[j] == b'\r' || buf[j] == b'\n') {
                             j += 1;
                         }
                         if j < n && buf[j] == b':' {
-                            let ks = str_start;
-                            let kl = k_end - ks;
-                            let mut prev = 0usize;
+                            let mut prev = scopes[depth] as usize;
                             while prev < key_count {
-                                if key_lens[prev] == kl {
-                                    let mut eq = true;
-                                    let mut c = 0usize;
-                                    while c < kl {
-                                        if buf[key_starts[prev] + c] != buf[ks + c] {
-                                            eq = false;
-                                            break;
-                                        }
-                                        c += 1;
-                                    }
-                                    if eq {
-                                        flags |= 4;
-                                    }
+                                if same_json_string(buf, keys[prev] as usize, str_start) {
+                                    flags |= 4;
                                 }
                                 prev += 1;
                             }
-                            if key_count < 32 {
-                                key_starts[key_count] = ks;
-                                key_lens[key_count] = kl;
-                                key_count += 1;
-                            }
+                            keys[key_count] = str_start as u16;
+                            key_count += 1;
                         }
                     }
                 }
@@ -1510,9 +1583,11 @@ pub extern "C" fn pcc_wire_gate_audit(buf_off: u32, buf_len: u32) -> u32 {
             if b == b'"' {
                 in_str = true;
                 str_start = i + 1;
-            } else if b == b'{' {
+            } else if b == b'{' || b == b'[' {
                 depth += 1;
-            } else if b == b'}' {
+                scopes[depth] = key_count as u16;
+            } else if (b == b'}' || b == b']') && depth > 0 {
+                key_count = scopes[depth] as usize;
                 depth -= 1;
             }
             i += 1;
@@ -1667,7 +1742,7 @@ pub extern "C" fn pca1_mac61_verify(env_off: u32, env_len: u32) -> u32 {
             Some(v) => v,
             None => return RC_PCA1_TRUNCATED,
         };
-        if env.len() < pcbm_len + PCA1_BASE_LEN {
+        if env.len() - PCA1_BASE_LEN < pcbm_len {
             return RC_PCA1_TRUNCATED;
         }
         let raw_pcbm = &env[..pcbm_len];

@@ -179,7 +179,9 @@ test('the server counts a build exactly as a fully loaded feed does', () => {
     fold.count++;
     fold.counts[{ 8: 'warn', 9: 'note', 10: 'hint', 11: 'step' }[sub]]++;
   }
-  for (const card of cardsOf(groupBuildWaves(items, new Set(), deps(60)))) {
+  const cards = cardsOf(groupBuildWaves(items, new Set(), deps(60)));
+  assert.deepEqual(cards.map((card) => card.run).sort(), ['run-a', 'run-b'], 'the feed shows one card for each build');
+  for (const card of cards) {
     const { warn, note, hint } = card.notices;
     assert.deepEqual(totals[card.run], { built: card.builtCount, built_warn: card.warnBuiltCount, cached: card.jobCount, warn, note, hint });
   }

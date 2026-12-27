@@ -373,6 +373,28 @@ export function rolloutPhaseDrop(cfg, q0Init, v0Init, steps = 70) {
   return { q0: q0Init, v0: v0Init, vInit: v0, vDeadEnd, vCtrlEnd, deadVerdict, ctrlVerdict, deadPts, ctrlPts };
 }
 
+/** How many Kerr events the run had logged by a frame. Undefined if the whole log never counts them. */
+export function kerrEventsLogged(frames, frameIdx) {
+  const counts = frames.map((frame) => /^C2 (\d+)\/\d+ /.exec(frame?.summary || '')?.[1]);
+  if (counts.every((n) => n === undefined)) return undefined;
+  return Number(counts.slice(0, frameIdx + 1).findLast((n) => n !== undefined) ?? 0);
+}
+
+/** Level sets of the plant's Lyapunov function V(q, v) as closed curves, up to the largest one that fits into the plot from -1 to 1. */
+export function lyapunovRings({ p_qq: pqq, p_qv: pqv, p_vv: pvv }) {
+  if (!has(pqq, pqv, pvv) || !(pvv > 0) || !(pqq * pvv > pqv * pqv)) return [];
+  const qCoef = pqq - (pqv * pqv) / pvv;
+  const vFit = (pqq * pvv - pqv * pqv) / Math.max(pqq, pvv);
+  return [0.18, 0.36, 0.56, 0.76].map((frac) => {
+    const level = vFit * frac * frac;
+    return Array.from({ length: 73 }, (_, k) => {
+      const th = (k / 72) * Math.PI * 2;
+      const q = Math.sqrt(level / qCoef) * Math.cos(th);
+      return { q, v: Math.sqrt(level / pvv) * Math.sin(th) - (pqv / pvv) * q };
+    });
+  });
+}
+
 async function loadSnapshot() {
   try {
     let res = await fetch('/lab-sweep.json', { cache: 'no-store' });
@@ -429,7 +451,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     domEl(
       'div',
       'lsw-sub',
-      'Shows the results of a finished GPU run: GWTC-4.0 Malmquist reweighting, BlackJAX FP64 nested sampling and CMS dimuon files. Drag the slider to replay it.'
+      'Shows the results of a finished GPU run: GWTC-4.0 Malmquist reweighting, BlackJAX FP64 nested sampling and CMS dimuon files. Drag the slider to replay its log: the Kerr events follow it, all other instruments keep showing the final results.'
     )
   );
   const statusRow = domEl('div', 'lsw-status-row');
@@ -899,23 +921,14 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     const doc = state.doc;
     if (!doc) return null;
     const frames = Array.isArray(doc.frames) ? doc.frames : [];
-    const total = frames.length;
-    const ratio =
-      state.mode === 'replay' && total > 1
-        ? Math.max(0.05, Math.min(1, (state.replayIdx + 1) / total))
-        : 1.0;
-
     const c2All = Array.isArray(doc.c2?.events) ? doc.c2.events : [];
-    const c2Take = state.mode === 'replay' ? Math.max(1, Math.ceil(c2All.length * ratio)) : c2All.length;
-    const c2Events = c2All.slice(0, c2Take);
-
-    const nssAll = Array.isArray(doc.c4?.nss_trace) ? doc.c4.nss_trace : [];
-    const nssTake = state.mode === 'replay' ? Math.max(1, Math.ceil(nssAll.length * ratio)) : nssAll.length;
+    // Only the Kerr events are replayed from the log. The other instruments always show their final results.
+    const c2Take = state.mode === 'replay' ? kerrEventsLogged(frames, state.replayIdx) : undefined;
 
     return {
       doc,
-      c2Events,
-      nssTrace: nssAll.slice(0, nssTake),
+      c2Events: c2All.slice(0, c2Take),
+      nssTrace: Array.isArray(doc.c4?.nss_trace) ? doc.c4.nss_trace : [],
     };
   }
 
@@ -936,7 +949,10 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
 
     state.c2PointsScreen = [];
     const events = slice.c2Events.filter((ev) => has(ev.a_init_km2, ev.p_det) && ev.a_init_km2 > 0);
-    if (!events.length) drawMissing(ctx, `EVENTS ${NOT_IN_FILE}`, padL + 14, padT + ph * 0.5);
+    if (!events.length) {
+      const text = slice.doc.c2?.events?.length ? 'NO KERR EVENT LOGGED YET AT THIS FRAME' : `EVENTS ${NOT_IN_FILE}`;
+      drawMissing(ctx, text, padL + 14, padT + ph * 0.5);
+    }
     const logs = slice.doc.c2?.events?.filter((ev) => ev.a_init_km2 > 0).map((ev) => Math.log10(ev.a_init_km2)) || [];
     const lMin = Math.floor(Math.min(...logs) * 2) / 2;
     const lMax = Math.ceil(Math.max(...logs) * 2) / 2;
@@ -1180,18 +1196,15 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       }
     }
 
-    // Draw dM_zp trajectory line across [-0.06, +0.06]
+    // Draw the dM_zp trajectory through the fitted grid that the marker follows; without a grid, the linear slope
+    const path = gridPts.length >= 2
+      ? gridPts
+      : [-0.06, 0.06].map((s) => ({ w0: w0_0 + dw0 * s, wa: wa_0 + dwa * s }));
     ctx.save();
     ctx.strokeStyle = 'rgba(255, 184, 0, 0.45)';
     ctx.lineWidth = 1.4;
     ctx.setLineDash([4, 3]);
-    ctx.beginPath();
-    for (let s = -0.06; s <= 0.061; s += 0.01) {
-      const sx = toX(w0_0 + dw0 * s);
-      const sy = toY(wa_0 + dwa * s);
-      if (s === -0.06) ctx.moveTo(sx, sy);
-      else ctx.lineTo(sx, sy);
-    }
+    tracePath(ctx, path, (pt) => toX(pt.w0), (pt) => toY(pt.wa));
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.restore();
@@ -1199,8 +1212,8 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     // Draw 68% (d2=2.296), 95% (d2=5.991), 99% (d2=9.210) ellipses around (curW0, curWa)
     const { l1, l2, angle } = eig2x2(cov);
     const d2 = evalMahalanobis2x2(curW0 - -1.0, curWa - 0.0, cov);
-    const in2Sig = d2 <= 5.9915;
-    const baseCol = in2Sig ? '#34d399' : '#fbbf24';
+    const in95 = d2 <= 5.9915;
+    const baseCol = in95 ? '#34d399' : '#fbbf24';
 
     for (const [chi2Val, alpha, lw] of [
       [9.2103, 0.25, 1.0],
@@ -1264,10 +1277,9 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     ctx.fillText('wa', 8, padT + 9);
 
     const p2dof = Math.exp(-0.5 * Math.max(0, d2));
-    const sigEq = Math.sqrt(Math.max(0, d2));
-    const verdict = !has(d2) ? 'NO VERDICT' : in2Sig ? 'LCDM INSIDE 2-SIGMA (< 5.99)' : 'TENSION > 2-SIGMA (>= 5.99)';
+    const verdict = !has(d2) ? 'NO VERDICT' : in95 ? 'LCDM INSIDE THE 95% REGION (< 5.99)' : 'LCDM OUTSIDE THE 95% REGION (>= 5.99)';
     c4RightReadout.textContent =
-      `(w0, wa) = (${curW0.toFixed(4)}, ${curWa.toFixed(4)}) · Exact LDL^T d^2(LCDM) = ${fmtNum(d2, 3)} (${fmtNum(sigEq, 2)}s eff, p=${fmtExp(p2dof)}) · ${verdict}`;
+      `(w0, wa) = (${curW0.toFixed(4)}, ${curWa.toFixed(4)}) · Exact LDL^T d^2(LCDM) = ${fmtNum(d2, 3)} (2 parameters, p=${fmtExp(p2dof)}) · ${verdict}`;
   }
 
   function drawDimuonSpectrum(slice) {
@@ -1548,14 +1560,13 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       ctx.strokeRect(x1, y1, Math.max(1, x2 - x1), Math.max(1, y2 - y1));
     }
 
-    // Lyapunov iso-level ellipses centered at origin equilibrium
+    // Level sets of the plant's Lyapunov function around the equilibrium at the origin
     const cx = toX(0), cy = toY(0);
-    for (const rFrac of [0.18, 0.36, 0.56, 0.76]) {
+    for (const ring of lyapunovRings(sysCfg)) {
       ctx.strokeStyle = 'rgba(56, 232, 255, 0.32)';
       ctx.lineWidth = 1;
       ctx.setLineDash([3, 3]);
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, pw * 0.5 * rFrac, ph * 0.5 * rFrac * 0.82, -0.35, 0, Math.PI * 2);
+      tracePath(ctx, ring, (pt) => toX(pt.q), (pt) => toY(pt.v));
       ctx.stroke();
       ctx.setLineDash([]);
     }
@@ -1662,7 +1673,8 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       pw
     );
 
-    if (latestRoll) {
+    // In the broken mode this place explains the shortcut (see renderAll).
+    if (latestRoll && !isIbp) {
       ctrlLeftReadout.textContent =
         `DROP (q0=${fmtSigned(latestRoll.q0)}, v0=${fmtSigned(latestRoll.v0)}) on ${plantLabel(sysCfg)}: ` +
         `EXPORTED Q4.11 emerald V=${fmtNum(latestRoll.vInit, 3)} -> ${fmtNum(latestRoll.vCtrlEnd, 4)} (${latestRoll.ctrlVerdict}) vs ` +
@@ -2047,8 +2059,9 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       ? `SHORTCUT ACTIVE (Naive Non-Kraft AST depth): the weights 2^-d sum to ${fmtNum(mdl.nonkraft_sum, 1)} instead of at most 1, which breaks the supermartingale property: ${fmtPct(shownFpr)} false alarms against Ville's limit of ${fmtPct(VILLE_ALPHA, 0)}, in ${fmtInt(mdl.null_trials_done)} GPU null trials.`
       : `HARDENED (Prefix-Free .bdag + UnitChart): the weights sum to at most 1, and false alarms stay at ${fmtPct(nullFpr(mdl, 'plain_bdag'))} and ${fmtPct(shownFpr)} against Ville's limit of ${fmtPct(VILLE_ALPHA, 0)}. Dimensional exclusion boosts true-law SAVI wealth by U_Z^-1 = ${uzBoost} (${uzBits} bits).`;
 
-    // Feed rows (seed from doc.frames + live WS rows)
-    renderFeedList(frames);
+    // Feed rows (seed from doc.frames + live WS rows). A replay lists what the run had logged by the chosen frame.
+    if (state.mode === 'replay') renderFeedList(frames.slice(0, state.replayIdx + 1), []);
+    else renderFeedList(frames, state.liveFeedRows);
 
     // Draw all 10 scientific canvases (5 dual-panel instruments)
     drawInitialAreas(slice);
@@ -2063,10 +2076,10 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     drawMdlSavi(slice);
   }
 
-  function renderFeedList(frames) {
+  function renderFeedList(frames, liveRows) {
     const merged = [];
     const seen = new Set();
-    for (const r of state.liveFeedRows) {
+    for (const r of liveRows) {
       const k = r.key || `${r.ts}|${r.lane}|${r.msg}`;
       if (!seen.has(k)) {
         seen.add(k);
@@ -2104,19 +2117,27 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     }
   }
 
-  function applyIncomingPacket(pkt, tsStr) {
-    if (!pkt) return;
-    state.wsEventsCount += 1;
-    const f = pkt.fields || {};
-    const lane = (f.lane || pkt.kind || 'SWEEP').toUpperCase();
-    const summary = f.summary || f.msg || pkt.raw;
-    state.liveFeedRows.unshift({
-      key: `ws-${state.wsEventsCount}-${tsStr}-${summary.slice(0, 24)}`,
-      ts: tsStr,
-      lane,
-      msg: summary,
+  /** Adds a room event to the feed, newest first. False if the feed has it already: the room sends its last events again on every connection. */
+  function addFeedRow(ev, pkt) {
+    const seq = Number(ev.seq) || 0;
+    const key = `room-${seq || `${ev.ts}-${pkt.raw}`}`;
+    if (state.liveFeedRows.some((r) => r.key === key)) return false;
+    const f = pkt.fields;
+    state.liveFeedRows.push({
+      key,
+      seq,
+      ts: ev.ts ? new Date(Number(ev.ts)).toISOString().slice(11, 19) : 'HIST',
+      lane: (f.lane || pkt.kind || 'SWEEP').toUpperCase(),
+      msg: f.summary || f.msg || pkt.raw,
     });
+    state.liveFeedRows.sort((a, b) => b.seq - a.seq);
     if (state.liveFeedRows.length > 400) state.liveFeedRows.length = 400;
+    return true;
+  }
+
+  function applyIncomingPacket(pkt) {
+    state.wsEventsCount += 1;
+    const f = pkt.fields;
 
     // Immediate optimistic update + debounced authoritative R2 snapshot fetch
     if (state.doc) {
@@ -2187,14 +2208,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       const rows = Array.isArray(data?.events) ? data.events : Array.isArray(data) ? data : [];
       for (const ev of rows) {
         const pkt = parseSweepPacket(ev?.text || '');
-        if (!pkt) continue;
-        const tsStr = ev?.ts ? new Date(Number(ev.ts)).toISOString().slice(11, 19) : 'HIST';
-        state.liveFeedRows.unshift({
-          key: `hist-${ev.id || ev.ts}-${pkt.raw.slice(0, 20)}`,
-          ts: tsStr,
-          lane: (pkt.fields.lane || pkt.kind || 'SWEEP').toUpperCase(),
-          msg: pkt.fields.summary || pkt.fields.msg || pkt.raw,
-        });
+        if (pkt) addFeedRow(ev, pkt);
       }
       if (state.doc) renderAll();
     } catch {
@@ -2222,13 +2236,13 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
         const items = Array.isArray(msg?.events) ? msg.events : msg?.text ? [msg] : [];
         for (const item of items) {
           const pkt = parseSweepPacket(item?.text || '');
-          if (pkt) {
-            const tsStr = item?.ts ? new Date(Number(item.ts)).toISOString().slice(11, 19) : new Date().toISOString().slice(11, 19);
-            applyIncomingPacket(pkt, tsStr);
-          }
+          // The hello message holds past events. Their results are in the snapshot, so they only go into the feed.
+          if (pkt && addFeedRow(item, pkt) && msg.type !== 'hello') applyIncomingPacket(pkt);
         }
+        if (msg?.type === 'hello' && state.doc) renderAll();
       });
       ws.addEventListener('close', () => {
+        if (state.ws !== ws) return; // an old socket: a newer one may be open already
         state.ws = null;
         if (!state.destroyed && !state.paused) {
           wsPill.textContent = 'WS · RECONNECTING room=lab';

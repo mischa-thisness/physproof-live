@@ -3,7 +3,7 @@
 
 const [
   { COUNTS },
-  { GLOSSARY_CATEGORIES, GLOSSARY_ENTRIES, GLOSSARY_TRAILS, formatGlossaryProse, getGlossaryEntry, searchGlossary },
+  { GLOSSARY_CATEGORIES, GLOSSARY_ENTRIES, GLOSSARY_TRAILS, formatGlossaryProse, getGlossaryEntry, glossaryMetrics, searchGlossary },
   { ALL_DOCS, PANEL_DOCS, REPO_SLUG, TRUST_CONTRACTS, lookupDocByToken, searchDocsCatalog },
 ] = await Promise.all([
   import(`./counts_generated.js${new URL(import.meta.url).search}`),
@@ -108,7 +108,7 @@ export const READONLY_TOOLS = [
   },
   {
     name: 'physproof_silicon_status',
-    description: 'Return formally modelled Silicon RTL & pure-CIC_0 CMOS0 manifest (/soc.json: kernel theorems, 17/17 hardware mutants, ECP5 PPA, 14-entry SiliconScopeLedger SOC-001..SOC-014).',
+    description: 'Return formally modelled Silicon RTL & pure-CIC_0 CMOS0 manifest (/soc.json: kernel theorems, 21/21 hardware mutants, ECP5 PPA, 15-entry SiliconScopeLedger SOC-001..SOC-015).',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true },
     async execute() {
@@ -230,7 +230,7 @@ export const READONLY_TOOLS = [
   {
     name: 'physproof_read_source',
     description:
-      'Read raw Lean 4 mathematical physics theorems, upstream Mathlib/Lean4 sources, Verilog RTL, Rust OS & Verified Metal source, TRUST.md, or Deep Research Markdown monographs across all 18 allowlisted repositories via the read-only source proxy.',
+      'Read raw Lean 4 mathematical physics theorems, upstream Mathlib/Lean4 sources, Verilog RTL, Rust OS & Verified Metal source, TRUST.md, or Deep Research Markdown monographs across all 17 allowlisted repositories via the read-only source proxy.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -356,18 +356,19 @@ export const READONLY_TOOLS = [
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true },
     async execute(args = {}) {
       const includeDag = args.include_dag !== false;
+      const figures = glossaryMetrics(await fetchJson('/meta.json').catch(() => null));
       const lim = Math.max(1, Math.min(GLOSSARY_ENTRIES.length, Number(args.limit) || 20));
       const fmt = (e) => ({
         id: e.id,
-        term: formatGlossaryProse(e.term),
+        term: formatGlossaryProse(e.term, figures),
         cat: e.cat,
         layer: e.layer,
         trust_ring: e.trustRing,
-        ...(e.eq ? { eq: formatGlossaryProse(e.eq) } : {}),
-        ...(e.trap ? { trap: formatGlossaryProse(e.trap) } : {}),
+        ...(e.eq ? { eq: formatGlossaryProse(e.eq, figures) } : {}),
+        ...(e.trap ? { trap: formatGlossaryProse(e.trap, figures) } : {}),
         aliases: e.aliases,
-        tech: formatGlossaryProse(e.tech),
-        intuition: formatGlossaryProse(e.intuition),
+        tech: formatGlossaryProse(e.tech, figures),
+        intuition: formatGlossaryProse(e.intuition, figures),
         sources: e.sources,
         docs: e.docs,
         view: e.view,
@@ -424,9 +425,10 @@ export const READONLY_TOOLS = [
         repo: String(args.repo || ''),
         kind: String(args.kind || ''),
         panel: String(args.panel || ''),
-        limit: Math.max(1, Math.min(100, Number(args.limit) || 30)),
+        limit: ALL_DOCS.length,
       });
-      return { total_docs: ALL_DOCS.length, repos: Object.keys(REPO_SLUG), panels: Object.keys(PANEL_DOCS), matched_count: matched.length, docs: matched.map(hydrate), ...(includeTrust ? { trust_contracts: TRUST_CONTRACTS.map(hydrate) } : {}) };
+      const lim = Math.max(1, Math.min(100, Number(args.limit) || 30));
+      return { total_docs: ALL_DOCS.length, repos: Object.keys(REPO_SLUG), panels: Object.keys(PANEL_DOCS), matched_count: matched.length, docs: matched.slice(0, lim).map(hydrate), ...(includeTrust ? { trust_contracts: TRUST_CONTRACTS.map(hydrate) } : {}) };
     },
   },
   {
@@ -441,8 +443,33 @@ export const READONLY_TOOLS = [
     },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true },
     async execute(args = {}) {
-      if (args.section === 'fixtures') return fetchJson('/noetheron-fixtures.json');
-      return fetchJson('/epistemic-manifest.json');
+      // The same sections as the server tool of this name (src/agent_interop.ts).
+      const section = String(args.section || 'summary').trim().toLowerCase();
+      if (section === 'fixtures') return { noetheron_fixtures: await fetchJson('/noetheron-fixtures.json') };
+      const [manifest, fixtures] = await Promise.all([
+        fetchJson('/epistemic-manifest.json'),
+        section === 'all' ? fetchJson('/noetheron-fixtures.json') : null,
+      ]);
+      if (section === 'all') return { manifest, noetheron_fixtures: fixtures };
+      const ep = manifest?.predicate?.epistemic || {};
+      const found = manifest?.predicate?.noetheron_epistemology;
+      const quorum = { closures: ep.closures ?? null, arena_quorum: ep.arena_quorum ?? null };
+      const coAnchors = { co_anchors: found?.co_anchors ?? null };
+      const defeaters = { justification_logic: found?.justification_logic?.justification_logic ?? null };
+      if (section === 'quorum') return quorum;
+      if (section === 'co_anchors') return coAnchors;
+      if (section === 'advisories') return { security_advisories: ep.security_advisories ?? [] };
+      if (section === 'defeaters') return defeaters;
+      return {
+        statement_type: manifest?._type ?? null,
+        predicate_type: manifest?.predicateType ?? null,
+        subjects_count: Array.isArray(manifest?.subject) ? manifest.subject.length : 0,
+        ...quorum,
+        ...coAnchors,
+        ...defeaters,
+        security_advisories_count: Array.isArray(ep.security_advisories) ? ep.security_advisories.length : 0,
+        trust_contracts_summary: ep.trust_contracts_summary ?? null,
+      };
     },
   },
   {
@@ -471,8 +498,14 @@ export const READONLY_TOOLS = [
       additionalProperties: false,
     },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true },
-    async execute() {
-      return fetchJson('/forge-status.json');
+    async execute(args = {}) {
+      const doc = await fetchJson('/forge-status.json');
+      const section = String(args.section || 'summary').trim().toLowerCase();
+      if (section === 'all') return doc;
+      if (section === 'guards') return { kernel_authority: doc.kernel_authority ?? 0, guards: doc.guards ?? [] };
+      if (['campaigns', 'control', 'wave2', 'forge_core', 'docs'].includes(section)) return { [section]: doc[section] ?? [] };
+      const { guards, campaigns, control, wave2, forge_core, docs, ...summary } = doc;
+      return summary;
     },
   },
   {

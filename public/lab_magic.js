@@ -210,7 +210,7 @@ export const MAGIC_LEAN_CLAIMS = Object.freeze([
   Object.freeze({
     badge: 'E3 · OMNIBUS',
     module: 'PhysProof.Validation.QuantumInfo.PeresMerminContextualityTest',
-    decl: 'kirchmair2009_pm_singlet_bridge & kirchmair2009_pm_min10_bridge',
+    decl: 'kirchmair2009_pm_singlet_refutes_nchv & kirchmair2009_pm_min10_refutes_nchv',
     summary: 'Trapped Ca⁺ ions, Kirchmair et al., Nature 460, 494 (2009): singlet 5.46(4), minimum of 10 states 5.23(5); NCHV bound 4.',
   }),
   Object.freeze({
@@ -647,7 +647,7 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
         ? 'r ∈ ∂STAB₁ · ‖r‖₁ = 1'
         : 'r ∈ STAB₁';
     statusDetail.textContent = ev.isMagic
-      ? `y = (${ev.dualY.join(', ')}): max y·v = 1 over 6 vertices, y·r = ${ev.dualDot.toFixed(4)} > 1, on the grid ${ev.rationalDot}/1000`
+      ? `y = (${ev.dualY.join(', ')}): max y·v = 1 over 6 vertices, y·r = ${ev.dualDot.toFixed(4)} > 1, ${ev.rationalSeparated ? `on the grid ${ev.rationalDot}/1000 > 1` : `too close to the facet for the 1/1000 grid (${ev.rationalDot}/1000)`}`
       : `‖r‖₁ = ${ev.l1.toFixed(4)} ≤ 1: no separating y`;
 
     mBlochVec.textContent = `(${ev.r[0].toFixed(3)}, ${ev.r[1].toFixed(3)}, ${ev.r[2].toFixed(3)})`;
@@ -835,23 +835,29 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
     verifyStatusBadge.className = 'mg-badge';
     verifyStatusBadge.textContent = 'VERIFYING IN WASM...';
     verifyConsole.className = 'mg-console';
-    verifyConsole.textContent = `[1/2] Fetching ${cert.ndjson_gz_filename} & ${breakFarkasTamper ? manifestState.data.tamper_bdag_filename : cert.bdag_filename}...`;
+    // Tamper mode always checks this one damaged file, whichever certificate is selected.
+    const tamperFile = manifestState.data.tamper_bdag_filename || 'magic_1q_t_tamper.bdag';
+    verifyConsole.textContent = `[1/2] Fetching ${breakFarkasTamper ? tamperFile : `${cert.ndjson_gz_filename} & ${cert.bdag_filename}`}...`;
 
     try {
       const { verifyProofInSharedWorker } = await import(assetUrl('./kernel_ui.js'));
       const lines = [];
-      lines.push(`CERTIFICATE : ${cert.id} (${cert.decl})`);
-      lines.push(`POLYTOPE    : ${plain(cert.n_qubits)}-qubit stabilizer hull (${plain(cert.full_vertex_count)} exact vertices -> ${plain(cert.projected_vertex_count)} support-projected vertices)`);
-      lines.push(`EXACT RoM   : ${cert.full_rom_exact_label ?? MISSING} (${fig(cert.full_rom_exact_value, fixed(4))})`);
-      lines.push(
-        cert.kind === 'strong_duality_exact_rom'
-          ? 'PROVED HERE : this exact value'
-          : `PROVED HERE : RoM >= ${fig(cert.spec_summary?.rom_lower_bound, fixed(4))} for the projected state; this certificate does not prove the exact value`
-      );
+      if (breakFarkasTamper) {
+        lines.push(`CERTIFICATE : damaged copy of ${tamperFile.replace('_tamper.bdag', '')}; the selected ${cert.id} is not checked in this mode`);
+      } else {
+        const provesExact = cert.kind === 'strong_duality_exact_rom';
+        lines.push(`CERTIFICATE : ${cert.id} (${cert.decl})`);
+        lines.push(`POLYTOPE    : ${plain(cert.n_qubits)}-qubit stabilizer hull (${plain(cert.full_vertex_count)} exact vertices -> ${plain(cert.projected_vertex_count)} support-projected vertices)`);
+        lines.push(`EXACT RoM   : ${cert.full_rom_exact_label ?? MISSING} (${fig(cert.full_rom_exact_value, fixed(4))})${provesExact ? '' : ' · from the manifest, NOT proved by this certificate'}`);
+        lines.push(
+          provesExact
+            ? 'PROVED HERE : this exact value'
+            : `PROVED HERE : RoM >= ${fig(cert.spec_summary?.rom_lower_bound, fixed(4))} for the projected state; this certificate does not prove the exact value`
+        );
+      }
 
       if (breakFarkasTamper) {
-        // Tamper mode: run real noetheron.wasm against the corrupted .bdag fixture AND verify guard rejects |0>
-        const tamperFile = manifestState.data.tamper_bdag_filename || 'magic_1q_t_tamper.bdag';
+        // Tamper mode: run real noetheron.wasm against the corrupted .bdag fixture. The |0> line is text from the manifest.
         const [inst, bdagBuf] = await Promise.all([
           loadNoetheronWasm(),
           fetch(assetUrl(`/data/${tamperFile}`), { credentials: 'same-origin' }).then((r) => {
@@ -872,7 +878,7 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
         lines.push(`[TAMPER MUTANT ACTIVE] Corrupted payload /data/${tamperFile} (${bytes.length} B)`);
         lines.push(`  noetheron.wasm : rc=${rc} (${dt.toFixed(2)} ms) -> ${rejected ? 'REJECTED FAIL-CLOSED (EXPECTED!)' : 'UNEXPECTED ACCEPT'}`);
         const stabilizer = manifestState.data.tamper_mutants?.find((m) => m.id === 'mutant_stabilizer_target');
-        lines.push(`  stabilizer |0> : ${stabilizer?.description ?? 'not in the manifest'}`);
+        lines.push(`  stabilizer |0> : ${stabilizer?.description ? `${stabilizer.description} (recorded in the manifest, not run here)` : 'not in the manifest'}`);
         verifyConsole.textContent = lines.join('\n');
         verifyConsole.className = 'mg-console is-fail';
         verifyStatusBadge.className = 'mg-badge is-fail';
@@ -921,7 +927,7 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
           : `FAILED (${kRes.report?.objection || kRes.error || 'proves_target=false'})`;
         lines.push(`[1] nanoda_lib 0.4.33 (kernel.wasm)  : ${kDetail}`);
         lines.push(`[2] noetheron-core-bdag (wasm32)     : ${noethOk ? 'ACCEPT' : 'REJECT'} (rc=${rc}, flags=${plain(flags)}) · ${nMs.toFixed(2)} ms · ${bytes.length} B · H_sig=${hSig}...`);
-        lines.push(`MUTANT GATE                          : ${rejectedOf(manifestState.data.tamper_mutants)} tamper mutants killed fail-closed`);
+        lines.push(`MUTANT GATE                          : ${rejectedOf(manifestState.data.tamper_mutants)} tamper mutants killed fail-closed (recorded in the manifest, not run here)`);
         verifyConsole.textContent = lines.join('\n');
         verifyConsole.className = `mg-console ${allPass ? 'is-pass' : 'is-fail'}`;
         verifyStatusBadge.className = `mg-badge ${allPass ? 'is-pass' : 'is-fail'}`;

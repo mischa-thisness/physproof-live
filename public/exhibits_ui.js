@@ -193,6 +193,16 @@ const STATEMENT = {
 };
 const statementOf = (ex) => STATEMENT[ex.slug]?.(ex.data || {}) || ex.metric || MISSING;
 
+// The pipeline stage that each RTL mutant breaks, by its number in /exhibits.json: 1 fetch and decode,
+// 2 ALU and MAC, 3 vault and PMP. Read off the flaw that each mutant file describes.
+const RTL_FAULT_STAGE = Object.freeze({
+  '01': 3, '02': 3, '03': 3, '04': 3, '05': 2, '06': 1, '07': 3, '08': 3,
+  '09': 1, 10: 2, 11: 2, 12: 2, 13: 2, 14: 2, 15: 2,
+});
+
+/** Returns the faulty stage of an RTL mutant (1 to 3), or null if it isn't known. */
+export const rtlFaultStage = (mutant) => RTL_FAULT_STAGE[mutant?.num] ?? null;
+
 export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKernelDrawer, switchView, onSlugChange } = {}) {
   const pop = host;
   let payload = null;
@@ -572,15 +582,16 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
       for (const [id, b] of tabs) press(b, id === tab);
       const list = tab === 'rtl' ? rtl : cmos;
       const cur = list[picked[tab]] || {};
-      const text = cur.title || '';
       const kv = el('div', 'exh-kv');
       const top = [];
       if (tab === 'rtl') {
+        const faultStage = rtlFaultStage(cur);
         const stages = [
-          ['FETCH/DEC', /custom0/i.test(text)], ['ALU/MAC', /mac|mul|q411|sat|round|split/i.test(text)], ['VAULT/PMP', /pmp|vault|sv39|mmode|lock|read/i.test(text)],
+          ['FETCH/DEC', faultStage === 1], ['ALU/MAC', faultStage === 2], ['VAULT/PMP', faultStage === 3],
         ];
         const pipe = el('div', 'exh-pipe');
         for (const [name, fault] of stages) pipe.append(el('span', fault ? 'c-ax' : '', `${name}${fault ? ' ✕' : ''}`));
+        if (faultStage === null) pipe.append(el('span', 'c-sorry', 'STAGE NOT RECORDED'));
         pipe.append(el('span', cur.killed_by_lean ? 'c-pure' : '', `LEAN ${verdictOf(cur)}`));
         top.push(tip(pipe, 'exh.pipe'));
         fillKv(kv, [
@@ -991,7 +1002,10 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
       stop = startBoundedAnim((f, instant) => {
         if (!instant) angle += 0.025;
         oct.paint();
-        return !instant && f <= 240; // then rests at 0 Hz
+        if (!instant && f <= 240) return true;
+        playing = false; // it rests now, and the next click plays it again
+        press(play, false);
+        return false;
       });
       return undefined;
     };
@@ -1041,10 +1055,12 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     });
     const update = () => {
       const n = floorOf(S);
+      // What traceWordChanges_telescoping gives when each write changes one word and nothing more is known.
+      const proved = Math.max(0, Math.ceil((T - S * w) / 2));
       const heat = computeLandauerHeat(n, T_K);
       sL.textContent = ready ? `S = ${S} words` : `S = ${MISSING}`;
       tL.textContent = ready ? `T = ${T} writes` : `T = ${MISSING}`;
-      now.textContent = !ready ? MISSING : n > 0 ? `erasures ≥ ${n}` : '0 forced';
+      now.textContent = !ready ? MISSING : n > 0 ? `worst case: erasures ≥ ${n}` : '0 forced';
       now.className = `exh-now ${!ready ? '' : n > 0 ? 'c-sorry' : 'c-pure'}`;
       slots.replaceChildren(...Array.from({ length: ready ? S : 0 }, (_, i) => {
         const hits = Math.floor(T / S) + (i < T % S ? 1 : 0);
@@ -1053,9 +1069,10 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
       }));
       fillKv(kv, [
         ['S · w', ready ? `${S * w} bit` : MISSING, '', ready ? `${S} × ${w}-bit words` : '', 'exh.scratch'],
-        ['traceWordChanges', ready ? `${T * w} bit` : MISSING, '', ready ? `${T} writes, every bit toggled` : '', 'exh.trace-t'],
-        ['traceBitErasures', ready ? `≥ ${n} bit` : MISSING, n > 0 ? 'c-sorry' : 'c-pure', '⌈(T·w − S·w) / 2⌉', 'exh.memory-heat-wall'],
-        ['E_min', ready ? `${heat.totalZj.toFixed(3)} zJ` : MISSING, 'c-pure', `T = ${plain(d.default_temp_k)} K`, 'exh.price-of-forgetting'],
+        ['traceWordChanges', ready ? `${T * w} bit` : MISSING, '', ready ? `${T} writes, worst case: every bit toggled` : '', 'exh.trace-t'],
+        ['traceBitErasures, worst case', ready ? `≥ ${n} bit` : MISSING, n > 0 ? 'c-sorry' : '', '⌈(T·w − S·w) / 2⌉', 'exh.memory-heat-wall'],
+        ['traceBitErasures, proved', ready ? `≥ ${proved} bit` : MISSING, 'c-pure', '⌈(T − S·w) / 2⌉, one word per write', 'exh.telescope'],
+        ['E_min, worst case', ready ? `≥ ${heat.totalZj.toFixed(3)} zJ` : MISSING, '', `T = ${plain(d.default_temp_k)} K`, 'exh.price-of-forgetting'],
         ['IDENTITY', d.identity_formula || MISSING, '', '', 'exh.telescope'],
         ['LEMMA', d.telescoping_decl || MISSING, 'c-pure', '', 'exh.telescope'],
       ]);
@@ -1258,8 +1275,8 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     const run = () => {
       stop();
       for (const [id, b] of modes) press(b, id === mode);
-      now.textContent = mode === 'crown' ? `V(x′) ≤ ${d.rho_label ?? MISSING} V(x)` : 'no certificate';
-      now.className = `exh-now ${mode === 'crown' ? 'c-pure' : 'c-sorry'}`;
+      now.textContent = mode === 'crown' ? `sketch · proved: V(x′) ≤ ${d.rho_label ?? MISSING} V(x)` : 'sketch · no certificate';
+      now.className = 'exh-now';
       stop = startBoundedAnim((f, instant) => {
         shown = instant ? 36 : Math.min(36, f);
         pad.paint();
@@ -1426,7 +1443,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     ensureExhibitsCss(assetUrl);
     pop.classList.add('exh-panel');
     activeSlug = resolveSlug(slug);
-    render();
+    if (!payload) render(); // the loading note; the exhibit itself is drawn once, below
     try {
       await ensureLoaded();
       const matched = activeSlug

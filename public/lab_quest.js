@@ -229,7 +229,25 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
     if (!kWorker) {
       kWorker = new Worker(assetUrl('/kernel_worker.js'), { type: 'module' });
     }
+    const w = kWorker;
     const reqId = ++kReqId;
+    const stopListening = () => {
+      w.removeEventListener('message', onMsg);
+      w.removeEventListener('error', onWorkerError);
+    };
+    // The worker could not start or crashed: the next click starts a new one.
+    const onWorkerError = (ev) => {
+      stopListening();
+      if (kWorker === w) {
+        w.terminate();
+        kWorker = null;
+      }
+      const msg = ev?.message || 'the kernel worker could not start';
+      btnEl.disabled = false;
+      statusEl.className = 'lq-pill lq-st-crit';
+      statusEl.textContent = `ERROR: ${msg}`;
+      outEl.textContent = msg;
+    };
     const onMsg = (ev) => {
       const m = ev.data || {};
       if (m.id !== reqId) return;
@@ -242,27 +260,28 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
       } else if (m.type === 'progress') {
         statusEl.textContent = `KERNEL ${m.checked}/${m.total} decls…`;
       } else if (m.type === 'done') {
-        kWorker.removeEventListener('message', onMsg);
+        stopListening();
         btnEl.disabled = false;
         const r = m.report || {};
         const t = m.timings || {};
-        const ok = r.proves_target === true;
+        const ok = r.proves_target === true && r.standard_axioms_only === true;
         statusEl.className = ok ? 'lq-pill lq-st-done' : 'lq-pill lq-st-crit';
         statusEl.textContent = ok
           ? `VERIFIED ✓ · ${plain(t.verifyMs)} ms · ${plain(r.decls_checked)} decls`
-          : `FAILED · ${r.objection || 'kernel rejection'}`;
+          : `FAILED · ${r.objection || (r.proves_target === true ? 'uses more than the standard axioms' : 'kernel rejection')}`;
         const axTxt = Array.isArray(r.axioms) ? (r.axioms.length ? r.axioms.join(', ') : '0 axioms') : '—';
         outEl.textContent = `nanoda_lib 0.4.33 (wasm32): ok=${ok} · decls=${r.decls_checked ?? '—'} · axioms=[${axTxt}] · standard_only=${Boolean(r.standard_axioms_only)} · ${fig(ratioOf(t.gzBytes, 1024), fixed(1))} KB gz`;
       } else if (m.type === 'error') {
-        kWorker.removeEventListener('message', onMsg);
+        stopListening();
         btnEl.disabled = false;
         statusEl.className = 'lq-pill lq-st-crit';
         statusEl.textContent = `ERROR: ${m.error}`;
         outEl.textContent = String(m.error || 'Verification failed');
       }
     };
-    kWorker.addEventListener('message', onMsg);
-    kWorker.postMessage({
+    w.addEventListener('message', onMsg);
+    w.addEventListener('error', onWorkerError);
+    w.postMessage({
       id: reqId,
       url: resolved.url,
       targetDecl: resolved.decl,
@@ -647,7 +666,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
     const dh = domEl('div', 'lq-col');
     dh.append(
       tip(domEl('span', 'lq-strong', `${d.bridge_or_campaign || d.campaign || ''} · ${d.wave || ''}`), 'lab.quest.tension_wall'),
-      tip(domEl('span', statusPillCls(d.status || (d.detail ? 'VERIFIED' : 'QUEUED')), d.status || (d.detail ? 'LOGGED' : 'QUEUED')), isHold ? 'lab.quest.hold_status' : etierTipKey(d.etier)),
+      tip(domEl('span', statusPillCls(d.status), d.status || 'NO STATUS'), isHold ? 'lab.quest.hold_status' : d.etier === undefined || d.etier === null ? 'lab.quest.tension_wall' : etierTipKey(d.etier)),
       domEl('span', 'lq-ws-ts', fmtShortTs(d.timestamp_utc))
     );
     const what = domEl('div', 'lq-col');

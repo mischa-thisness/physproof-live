@@ -281,24 +281,24 @@ export function initScrollbars() {
     if (e.target === axisX.el || e.target?.parentElement === axisX.el) return;
 
     let hitY = null;
+    let hitX = null;
     let cur = e.target;
-    while (cur && cur.nodeType === 1 && cur !== document.body && cur !== document.documentElement) {
-      if (cur.scrollHeight > cur.clientHeight + 2 && cur.clientHeight > 24) {
+    while (cur && cur.nodeType === 1 && cur !== document.body && cur !== document.documentElement && !(hitY && hitX)) {
+      const tall = !hitY && cur.scrollHeight > cur.clientHeight + 2 && cur.clientHeight > 24;
+      const wide = !hitX && cur.scrollWidth > cur.clientWidth + 2 && cur.clientWidth > 40;
+      if (tall || wide) {
         const r = cur.getBoundingClientRect();
-        if (e.clientX >= r.right - EDGE_WAKE_PX && e.clientX <= r.right + 2 && e.clientY >= r.top && e.clientY <= r.bottom) {
-          if (canScrollY(cur)) {
-            hitY = cur;
-            break;
-          }
-        }
+        const inX = e.clientX >= r.left && e.clientX <= r.right + 2;
+        const inY = e.clientY >= r.top && e.clientY <= r.bottom + 2;
+        if (tall && inX && inY && e.clientX >= r.right - EDGE_WAKE_PX && canScrollY(cur)) hitY = cur;
+        if (wide && inX && inY && e.clientY >= r.bottom - EDGE_WAKE_PX && canScrollX(cur)) hitX = cur;
       }
       cur = cur.parentElement;
     }
 
-    if (hitY) {
-      axisY.showFor(hitY, 0, true);
-    } else if (axisY.getActive() && axisY.isFromEdge()) {
-      axisY.scheduleHide(HIDE_AFTER_LEAVE_MS);
+    for (const [axis, hit] of [[axisY, hitY], [axisX, hitX]]) {
+      if (hit) axis.showFor(hit, 0, true);
+      else if (axis.getActive() && axis.isFromEdge()) axis.scheduleHide(HIDE_AFTER_LEAVE_MS);
     }
   };
 

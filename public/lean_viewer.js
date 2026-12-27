@@ -2,7 +2,12 @@
 // Strictly lazy-loaded on demand (+0 B cold boot, strict CSP zero inline styles, zero innerHTML).
 
 const ASSET_V = new URL(import.meta.url).searchParams.get('v') || '';
-const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
+// The browser keeps a module whose own imports failed as failed, so after a failure files are asked for under another address.
+let failedLoads = 0;
+const assetUrl = (p) => {
+  const query = [ASSET_V && `v=${encodeURIComponent(ASSET_V)}`, failedLoads && `try=${failedLoads}`].filter(Boolean).join('&');
+  return query ? `${p}?${query}` : p;
+};
 
 let cssLoaded = false;
 function ensureViewerCss() {
@@ -347,6 +352,24 @@ function buildDocCard(docText, isModuleDoc, startLine) {
   return card;
 }
 
+/** Marks the search text in what a docstring card shows. */
+function markTextHits(card, queryLower) {
+  const walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (let node of nodes) {
+    if (node.parentElement.closest('.lv-doc-badge')) continue;
+    for (let idx; (idx = node.data.toLowerCase().indexOf(queryLower)) >= 0; ) {
+      const hit = document.createElement('span');
+      hit.className = 'tk-hit';
+      const found = node.splitText(idx);
+      node = found.splitText(queryLower.length);
+      found.replaceWith(hit);
+      hit.appendChild(found);
+    }
+  }
+}
+
 function highlightLeanLine(line, queryLower) {
   const frag = document.createDocumentFragment();
   const s = String(line || '');
@@ -417,6 +440,33 @@ const DECL_LINE_RE = new RegExp(
   'u'
 );
 
+// A line comment, the start of a block comment, a raw string, a quote as a character, or a string that may run over lines.
+const LEAN_COMMENT_OR_STRING_RE = /--.*|\/-|\br(#*)"[\s\S]*?"\1|'\\?"'|"(?:\\[\s\S]|[^"\\])*"?/g;
+const LEAN_COMMENT_EDGE_RE = /\/-|-\//g;
+
+/** The text without comments and without what strings say. Line breaks stay. As `strip_lean_comments` in scripts/metadata_v2.py. */
+function leanCodeOnly(text) {
+  let out = '';
+  let at = 0;
+  LEAN_COMMENT_OR_STRING_RE.lastIndex = 0;
+  for (let m; (m = LEAN_COMMENT_OR_STRING_RE.exec(text)); LEAN_COMMENT_OR_STRING_RE.lastIndex = at) {
+    out += text.slice(at, m.index);
+    at = m.index + m[0].length;
+    if (m[0] === '/-') {
+      for (let depth = 1; depth > 0; ) {
+        LEAN_COMMENT_EDGE_RE.lastIndex = at;
+        const edge = LEAN_COMMENT_EDGE_RE.exec(text);
+        depth = edge ? depth + (edge[0] === '/-' ? 1 : -1) : 0;
+        at = edge ? edge.index + 2 : text.length;
+      }
+    } else if (!m[0].startsWith('--')) {
+      out += '""';
+    }
+    out += '\n'.repeat(text.slice(m.index, at).split('\n').length - 1);
+  }
+  return out + text.slice(at);
+}
+
 // A line at the left margin that starts something new, so that the declaration before it has ended.
 const TOP_LEVEL_RE = /^(?:end|section|namespace|variable|open|universe|noncomputable|example|instance|attribute|local|scoped|set_option|mutual|syntax|macro|elab|notation|infix[lr]?|run_cmd|assert_\w+|deriving|public|private|protected|theorem|lemma|def|abbrev|structure|class|inductive|opaque|axiom)\b|^(?:#|@\[|\/-|--)/;
 const NAME_RE = /[\p{L}_«][\p{L}\p{N}_'!?«»]*(?:\.[\p{L}_«][\p{L}\p{N}_'!?«»]*)*/gu;
@@ -475,7 +525,9 @@ function measureDecls(lines, outline, docBlocks) {
 }
 
 export function analyzeLeanSource(content) {
-  const lines = String(content || '').replace(/\r\n?/g, '\n').split('\n');
+  const text = String(content || '').replace(/\r\n?/g, '\n');
+  const lines = text.split('\n');
+  const codeLines = leanCodeOnly(text).split('\n');
   const outline = [];
   const imports = []; // { mod, line }
   const docBlocks = []; // { startLine, endLine, isMod, text }
@@ -528,8 +580,7 @@ export function analyzeLeanSource(content) {
       continue;
     }
 
-    // Strip line comment for structural lint
-    const codeOnly = raw.replace(/--.*$/, '');
+    const codeOnly = codeLines[i];
     const impM = /^\s*(?:public\s+|private\s+|meta\s+)*import\s+(?:all\s+)?([A-Za-z_][A-Za-z0-9_'.]*)/.exec(codeOnly);
     if (impM && impM[1]) {
       imports.push({ mod: impM[1], line: lineNo });
@@ -611,6 +662,14 @@ export function analyzeLeanSource(content) {
   return { lines, outline, imports, docBlocks, proofRanges, proofs, lint };
 }
 
+/** What the viewer knows about a file. Only Lean files are checked: `lint` is null for every other language. */
+export function analyzeSourceFile(relPath, content) {
+  const analysis = analyzeLeanSource(content);
+  const { ppTags } = analysis.lint;
+  if (/\.lean$/i.test(relPath || '')) return { ...analysis, ppTags };
+  return { lines: analysis.lines, outline: [], imports: [], docBlocks: [], proofRanges: [], proofs: [], lint: null, ppTags };
+}
+
 export const REPO_META = {
   physproof: { owner: 'mischa-thisness', slug: 'PhysProof', pinnedRef: 'main', defaultEntry: 'PhysProof.lean', license: 'CC0-1.0' },
   system: { owner: 'mischa-thisness', slug: 'physproof-system', pinnedRef: 'main', defaultEntry: 'README.md', license: 'MIT' },
@@ -669,6 +728,8 @@ export function parseGitHubSourceUrl(rawUrl) {
     /^https:\/\/github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)\/(?:blob|raw|tree)\/([^/#?]+)\/([^#?]+)(?:#(.+))?$/i
   );
   if (blobM) {
+    // A folder is not a source file: the link goes to GitHub.
+    if (/^https:\/\/github\.com\/[^/]+\/[^/]+\/tree\//i.test(s) && !/\.[A-Za-z0-9]+\/?$/.test(blobM[4])) return null;
     const repo = REPO_BY_OWNER_SLUG.get(`${blobM[1]}/${blobM[2]}`.toLowerCase());
     if (!repo) return null;
     let relPath = decodeURIComponent(blobM[4]).replace(/^\/+|\/+$/g, '');
@@ -940,20 +1001,20 @@ export function normalizeLeanModuleName(modPath, relPath = '', title = '') {
 
 let mdModP = null;
 function ensureMdModule() {
-  mdModP ||= import(assetUrl('/md_viewer.js'));
+  mdModP ||= import(assetUrl('/md_viewer.js')).catch((err) => { mdModP = null; failedLoads++; throw err; });
   return mdModP;
 }
 
 let glossaryModP = null;
 function ensureGlossaryModule() {
-  glossaryModP ||= import(assetUrl('/glossary_ui.js'));
+  glossaryModP ||= import(assetUrl('/glossary_ui.js')).catch((err) => { glossaryModP = null; failedLoads++; throw err; });
   return glossaryModP;
 }
 let glossaryDataModP = null;
 let glossaryDataMod = null;
 function ensureGlossaryData() {
   if (glossaryDataMod) return Promise.resolve(glossaryDataMod);
-  glossaryDataModP ||= import(assetUrl('/glossary_data.js')).then((m) => (glossaryDataMod = m)).catch(() => { glossaryDataModP = null; return null; });
+  glossaryDataModP ||= import(assetUrl('/glossary_data.js')).then((m) => (glossaryDataMod = m)).catch((err) => { glossaryDataModP = null; failedLoads++; throw err; });
   return glossaryDataModP;
 }
 
@@ -1460,9 +1521,16 @@ export function createLeanViewer(ctx = {}) {
 
   function jumpToLine(lineNo) {
     targetLine = lineNo;
-    const fold = curSource?.kind === 'lean' && foldProofs && curSource.analysis.proofs.find((r) => lineNo >= r.startLine && lineNo <= r.endLine && !expandedFolds.has(r.startLine));
-    if (fold) { expandedFolds.add(fold.startLine); renderCode(); }
-    let node = bodyEl.querySelector(`[data-line="${lineNo}"]`);
+    const holdsLine = (r) => r.startLine <= lineNo && lineNo <= r.endLine;
+    const { proofs = [], docBlocks = [] } = (beautified && curSource?.analysis) || {};
+    const fold = foldProofs && proofs.find((r) => holdsLine(r) && !expandedFolds.has(r.startLine));
+    if (fold) {
+      expandedFolds.add(fold.startLine);
+      renderCode();
+    }
+    // A docstring is one card, found by its first line.
+    const doc = docBlocks.find(holdsLine);
+    let node = bodyEl.querySelector(`[data-line="${doc?.startLine ?? lineNo}"]`);
     if (!node && curSource?.kind === 'md') {
       // Fall back to nearest preceding block in rendered Markdown view
       let best = null;
@@ -1476,6 +1544,11 @@ export function createLeanViewer(ctx = {}) {
     if (node) {
       for (const prev of bodyEl.querySelectorAll('.is-target')) prev.classList.remove('is-target');
       node.classList.add('is-target');
+      const hits = doc ? node.querySelectorAll('.tk-hit') : [];
+      if (hits.length) {
+        const above = curSource.analysis.lines.slice(doc.startLine - 1, lineNo - 1).join('\n').toLowerCase();
+        node = hits[Math.min(above.split(searchQuery.trim().toLowerCase()).length, hits.length) - 1];
+      }
       scrollNodeIntoBody(node, curSource?.kind === 'md' ? 18 : Math.round(bodyEl.clientHeight * 0.2));
     }
     if (curSource?.kind === 'lean') {
@@ -1591,7 +1664,10 @@ export function createLeanViewer(ctx = {}) {
     const crossM = /^(PhysProof|physproof-system|physproof-live|physproof-forge)\/([^#?]+?)(?:#L?(\d+))?$/i.exec(href);
     if (crossM && /\.(?:md|lean|v|sv|rs|py|toml|json|yaml|yml|bib|cff|txt|ts|mjs|js|css|wgsl)$/i.test(crossM[2])) {
       const repoId = REPO_BY_OWNER_SLUG.get(crossM[1].toLowerCase()) || 'physproof';
-      const relPath = crossM[2].replace(/^\/+/, '');
+      const rest = crossM[2].replace(/^\/+/, '');
+      // `PhysProof/` is the repository, but also its folder of Lean modules, whose folders and files start with a capital.
+      const inModuleFolder = repoId === 'physproof' && /^(?!PhysProof(?:\/|\.lean$)|LICENSES\/)[A-Z][^/]*(?:\/|\.lean$)/.test(rest);
+      const relPath = inModuleFolder ? `PhysProof/${rest}` : rest;
       open(relPath, {
         kind: /\.md$/i.test(relPath) ? 'md' : 'lean',
         repo: repoId,
@@ -1702,7 +1778,7 @@ export function createLeanViewer(ctx = {}) {
       if (/(?:^|\/)TRUST\.md$/i.test(String(curSource.relPath || '')) && trustGuideMode !== 'off' && !glossaryDataMod) {
         const targetDoc = docEl;
         ensureGlossaryData().then((gMod) => {
-          if (!gMod || !targetDoc.isConnected) return;
+          if (!targetDoc.isConnected) return;
           for (const btn of targetDoc.querySelectorAll('.lv-md-concept[data-glossary-term]')) {
             if (btn.dataset.tip) continue;
             const info = lookupGlossaryTip(btn.dataset.glossaryTerm);
@@ -1712,7 +1788,7 @@ export function createLeanViewer(ctx = {}) {
             btn.dataset.tipTag = info.tag;
             btn.dataset.tipTone = info.tone;
           }
-        });
+        }).catch(() => {});
       }
       // Passive IntersectionObserver scrollspy for sticky TOC (0 scroll listeners, CLS == 0)
       const tocItems = [...docEl.querySelectorAll('.lv-md-toc-item[data-toc-line]')];
@@ -1776,13 +1852,13 @@ export function createLeanViewer(ctx = {}) {
     else renderCode();
   }
 
-  function renderLintBar(analysis, isLean) {
+  function renderLintBar(analysis) {
     const { lint, lines } = analysis;
     const frag = document.createDocumentFragment();
     const addChip = (label, cls, line = 0, tipKey = 'lv.lint.metrics') => frag.appendChild(lintChip(label, cls, line, tipKey));
 
     const loc = lines.length - (lines[lines.length - 1] === '' ? 1 : 0);
-    addChip(isLean ? `${loc.toLocaleString()} L · ${lint.theorems} thm / ${lint.decls} decl` : `${loc.toLocaleString()} L`, '', 0, 'lv.lint.metrics');
+    addChip(lint ? `${loc.toLocaleString()} L · ${lint.theorems} thm / ${lint.decls} decl` : `${loc.toLocaleString()} L`, '', 0, 'lv.lint.metrics');
     if (analysis.imports?.length > 0) addChip(`import ×${analysis.imports.length}`, '', analysis.imports[0].line, 'lv.lint.imports');
     const row = curSource?.repo === 'physproof' ? ctx.getRows?.()?.[resolveCorpusModuleId(curSource.modPath, curSource.relPath)] : null;
     if (row) {
@@ -1791,7 +1867,7 @@ export function createLeanViewer(ctx = {}) {
       if (/^\d+$/.test(impIn)) addChip(`imported by ${impIn}`, '', 0, 'lv.fact.importers');
       if (/^~\d+h$/.test(row.blastStr)) addChip(`tainted ${row.blastStr.slice(0, -1)} hops`, 'is-warn', 0, 'lv.fact.taint');
     }
-    if (!isLean) {
+    if (!lint) {
       addChip('no lint for this language', '', 0, 'lv.lint.metrics');
     } else {
       const clean = !lint.sorrys.length && !lint.axioms.length && !lint.escapes.length;
@@ -1800,9 +1876,9 @@ export function createLeanViewer(ctx = {}) {
       if (lint.axioms.length) addChip(`axiom ×${lint.axioms.length} ${lint.axioms[0].name}`, 'is-err', lint.axioms[0].line, 'lv.lint.axiom');
       if (lint.escapes.length) addChip(`escape ×${lint.escapes.length}`, 'is-err', lint.escapes[0], 'lv.lint.escape');
     }
-    if (lint.nativeDecide.length > 0) addChip(`native_decide ×${lint.nativeDecide.length}`, 'is-warn', lint.nativeDecide[0], 'lv.lint.nd');
-    if (lint.guards.length > 0) addChip(`assert_pure_kernel ×${lint.guards.length}`, 'is-pure', lint.guards[0], 'lv.lint.guard');
-    for (const pp of lint.ppTags.slice(0, 4)) addChip(pp.tag, '', pp.line, 'row.badge.pp');
+    if (lint?.nativeDecide.length > 0) addChip(`native_decide ×${lint.nativeDecide.length}`, 'is-warn', lint.nativeDecide[0], 'lv.lint.nd');
+    if (lint?.guards.length > 0) addChip(`assert_pure_kernel ×${lint.guards.length}`, 'is-pure', lint.guards[0], 'lv.lint.guard');
+    for (const pp of analysis.ppTags.slice(0, 4)) addChip(pp.tag, '', pp.line, 'row.badge.pp');
 
     lintBar.replaceChildren(frag);
   }
@@ -1831,10 +1907,10 @@ export function createLeanViewer(ctx = {}) {
       }
     }
 
-    const sorrySet = new Set(lint.sorrys);
-    const axSet = new Set(lint.axioms.map((a) => a.line));
-    const escSet = new Set(lint.escapes);
-    const guardSet = new Set(lint.guards);
+    const sorrySet = new Set(lint?.sorrys);
+    const axSet = new Set(lint?.axioms.map((a) => a.line));
+    const escSet = new Set(lint?.escapes);
+    const guardSet = new Set(lint?.guards);
     const declByLine = new Map(curSource.analysis.outline.map((o) => [o.line, o]));
     const declSet = new Set(declByLine.keys());
     const matchSet = new Set(matchLines);
@@ -1847,7 +1923,9 @@ export function createLeanViewer(ctx = {}) {
       const lineNo = i + 1;
       if (docByStart.has(lineNo)) {
         const db = docByStart.get(lineNo);
-        frag.appendChild(buildDocCard(db.text, db.isMod, db.startLine));
+        const card = buildDocCard(db.text, db.isMod, db.startLine);
+        if (qLow) markTextHits(card, qLow);
+        frag.appendChild(card);
         continue;
       }
       if (hiddenDocLines.has(lineNo)) continue;
@@ -1878,7 +1956,7 @@ export function createLeanViewer(ctx = {}) {
       row.className = rowCls;
       row.dataset.line = String(lineNo);
       const declMeta = declByLine.get(lineNo);
-      const impMatch = /^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([A-Za-z_][A-Za-z0-9_'.]*)(.*)$/.exec(lines[i]);
+      const impMatch = lint && /^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([A-Za-z_][A-Za-z0-9_'.]*)(.*)$/.exec(lines[i]);
       if (declMeta) {
         row.dataset.tipTitle = `${declMeta.kind} ${declMeta.name}`;
         row.dataset.tipTag = `LEAN 4 · L${lineNo}`;
@@ -2182,6 +2260,10 @@ export function createLeanViewer(ctx = {}) {
           onCountChange: (shown, total) => {
             matchCntEl.textContent = shown === total ? `${total}` : `${shown}/${total}`;
           },
+          onQueryClear: () => {
+            searchQuery = '';
+            searchIn.value = '';
+          },
           onOpenSource: (target, sOpts = {}) => open(target, { ...sOpts, pushHistory: true }),
           onOpenDoc: (docPath, dOpts = {}) => open(docPath, { ...dOpts, kind: 'md', pushHistory: true }),
           onVerifyProof: (proofKey) => {
@@ -2312,7 +2394,7 @@ export function createLeanViewer(ctx = {}) {
             directUrl: '',
             githubUrl: resGh,
             content,
-            analysis: analyzeLeanSource(content),
+            analysis: analyzeSourceFile(resPath, content),
           };
         }
         putSourceCache(cacheKey, data);
@@ -2386,7 +2468,7 @@ export function createLeanViewer(ctx = {}) {
     outlineSel.replaceChildren(oFrag);
 
     renderRail();
-    renderLintBar(data.analysis, /\.lean$/i.test(data.relPath || ''));
+    renderLintBar(data.analysis);
     renderCode();
     selectDecl(0);
     if (lastPairedTarget && lastPairedTarget.modId < 0 && (lastPairedTarget.relPath === data.relPath || lastPairedTarget.modPath === data.modPath)) {

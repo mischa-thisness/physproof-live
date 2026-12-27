@@ -1360,7 +1360,7 @@ test('log.wasm single-call push_batch, O(n) 2-way merge & Quickselect quantiles 
   const sorted = sample.filter((x) => x > 0 && Number.isFinite(x)).sort((a, b) => a - b);
   assert.equal(qOut[0], sorted[0]);
   assert.equal(qOut[1], sorted[Math.floor(sorted.length / 2)]);
-  assert.equal(qOut[2], sorted[Math.floor(((sorted.length - 1) * 95) / 100)]);
+  assert.equal(qOut[2], sorted[Math.ceil(((sorted.length - 1) * 95) / 100)]);
   assert.equal(qOut[4], sorted[sorted.length - 1]);
   assert.ok(ingestMs < 250, `Expected fast 10k push_batch, took ${ingestMs.toFixed(1)} ms`);
   assert.equal(typeof createWasmLogStore, 'function');
@@ -1756,15 +1756,19 @@ test('v0.11.0 pure-Lean metadata invariants: retired PLAIN/phase, dynamic Silico
     assert.ok(sTags.tags[0].refs.some((r) => r.kind === 'RS' && r.work_label === 'Reed–Simon'));
     assert.ok(sTags.tags[0].refs.some((r) => r.kind === 'BHATIA' && r.work_label === 'Bhatia'));
 
-    // 3c. Hygiene gate rejects legacy CMS / stray #check / non-#guard_msgs docstring (strict exit 1)
-    fs.appendFileSync(path.join(repoDir, 'PhysProof', 'Physics', 'Demo.lean'), '\n/- @dashboard\nphase: 10\n-/\n#check @Nat.add\n');
-    let rejected = false;
-    try {
-      execFileSync(pyBin, [path.join(ROOT, 'scripts', 'check_lean_hygiene.py'), '--physproof-dir', repoDir], { stdio: 'pipe' });
-    } catch (_) {
-      rejected = true;
+    // 3c. Hygiene gate rejects a legacy CMS block and a stray #check, each on its own and for its own reason (strict exit 1)
+    const demoPath = path.join(repoDir, 'PhysProof', 'Physics', 'Demo.lean');
+    const cleanDemo = fs.readFileSync(demoPath, 'utf8');
+    for (const [addition, reason] of [
+      ['\n/- @dashboard\nphase: 10\n-/\n', 'v1_cms_block'],
+      ['\n#check @Nat.add\n', 'stray_check_or_print_axioms'],
+    ]) {
+      fs.writeFileSync(demoPath, cleanDemo + addition);
+      const gate = spawnSync(pyBin, [path.join(ROOT, 'scripts', 'check_lean_hygiene.py'), '--physproof-dir', repoDir], { encoding: 'utf8' });
+      assert.equal(gate.status, 1, `check_lean_hygiene.py must fail strictly on ${reason}`);
+      const reasons = [...gate.stderr.matchAll(/^  \[(\w+)\]/gm)].map((m) => m[1]);
+      assert.deepEqual(reasons, [reason], gate.stderr);
     }
-    assert.equal(rejected, true, 'check_lean_hygiene.py must fail strictly on CMS block + stray #check');
 
     // 3d. sync_formalization_yaml.py emits valid v0.4 formalization.yaml + Tier-2 env-manifest.json
     const envFixturePath = path.join(tmpRoot, 'env.json');
@@ -2033,7 +2037,7 @@ test('v0.13.0 performance & reliability overhaul: WebGPU WGSL fix, incremental l
   const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
   const liveDoSrc = fs.readFileSync(path.join(ROOT, 'src', 'live_trace_room.ts'), 'utf8');
   const telDoSrc = fs.readFileSync(path.join(ROOT, 'src', 'telemetry_hub.ts'), 'utf8');
-  assert.ok(/ASSET_REV = '0\.1[3-9]\.\d+'/.test(workerSrc), 'worker.ts must pin ASSET_REV >= 0.13.x');
+  assert.ok(/ASSET_REV = '0\.(?:1[3-9]|[2-9]\d)\.\d+'/.test(workerSrc), 'worker.ts must pin ASSET_REV >= 0.13.x');
   assert.ok(/s-maxage=(?:30|120)/.test(workerSrc), 'GET / must include s-maxage for shared edge caching');
   assert.ok(!workerSrc.includes("url.searchParams.has('v')"), '?v= cache-busting params must not bypass edge cache with no-store');
   assert.ok(workerSrc.includes("'Content-Type': 'application/x-protobuf'"), '/soc-die.bin must use compressible protobuf MIME');
@@ -2146,7 +2150,7 @@ test('UI/UX audit upgrades: wide unified Index + HUD micro-charts, rounded kerne
   for (const col of ['AGE', 'LIVE']) {
     assert.ok(hasTip(4, col), `Missing tips.wasm KIND_INDEX_COL entry for ${col}`);
   }
-  for (const leg of ['3k+ LOC', '1k–3k LOC', '300–1k LOC', '<150 LOC', 'Wasm ⚡', 'guarded', 'scoped', '!ND / gap', 'hot frontier', 'active', 'evolving', 'settled']) {
+  for (const leg of ['3k+ LOC', '1k–3k LOC', '300–1k LOC', '<300 LOC', 'Wasm ⚡', 'guarded', 'scoped', '!ND / gap', 'hot frontier', 'active', 'evolving', 'settled']) {
     assert.ok(hasTip(15, leg), `Missing tips.wasm KIND_GRAPH_LEGEND entry for ${leg}`);
   }
 
@@ -4268,7 +4272,8 @@ test('v0.17.7 Full-Repository Audit Hardening: 8192-cap PPL3 map, ?v= ui_wasm ca
   assert.equal(snapDv.getUint32(388, true), 1, 'Illegal R-type funct7=0x7f must trap');
   assert.equal(snapDv.getBigUint64(296, true), 2n, 'Illegal R-type trap must set mcause = 2');
 
-  // 4. edge.wasm classify_actor recognizes /lab.json and /engine.bin as programmatic api-agent endpoints
+  // 4. The JS classifier recognizes /lab.json and /engine.bin as programmatic api-agent endpoints
+  // (burst_l27_wasm_results.test.mjs asks edge.wasm the same)
   const edgeBytes = fs.readFileSync(path.join(ROOT, 'src', 'edge.wasm'));
   const { classifyTelemetryActorFallback } = await import('../src/actor_classify.ts');
   assert.equal(

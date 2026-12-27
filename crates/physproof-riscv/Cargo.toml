@@ -3,7 +3,7 @@ name = "physproof-riscv"
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
-description = "Lazy-loaded bare-metal Rust no_std wasm32 RISC-V rv64gc emulator with PMP, Sv39 MMU, and NS16550A UART for lean-os"
+description = "Lazy-loaded bare-metal Rust no_std wasm32 RISC-V RV64IM emulator with PMP, Sv39 MMU, and NS16550A UART for lean-os"
 
 [lib]
 crate-type = ["cdylib"]

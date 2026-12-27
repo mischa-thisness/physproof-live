@@ -651,6 +651,13 @@ function buildBlocks(lines, startLineOffset, headingByLine, opts) {
   const { renderLatexNodes, highlightLeanLine, qLow, ambientState } = opts;
   const frag = document.createDocumentFragment();
   let i = 0;
+  /** Goes on after `mark` in the current line. Text that follows it there is read as a line of its own. */
+  const skipPast = (mark) => {
+    const rest = i < lines.length ? lines[i].slice(lines[i].indexOf(mark) + mark.length).trim() : '';
+    if (!rest) { i++; return; }
+    lines = lines.slice();
+    lines[i] = rest;
+  };
 
   while (i < lines.length) {
     const line = lines[i];
@@ -662,11 +669,8 @@ function buildBlocks(lines, startLineOffset, headingByLine, opts) {
 
     // 0. HTML comment blocks (e.g., TRUST-SCHEMA-v1 BEGIN/END markers) — omit silently from visual prose
     if (c0 === 60 && trimmed.startsWith('<!--')) {
-      if (!line.includes('-->')) {
-        i++;
-        while (i < lines.length && !lines[i].includes('-->')) i++;
-      }
-      i++;
+      while (i < lines.length && !lines[i].includes('-->')) i++;
+      skipPast('-->');
       continue;
     }
 
@@ -731,7 +735,9 @@ function buildBlocks(lines, startLineOffset, headingByLine, opts) {
     }
 
     // 2. Display LaTeX math block ($$ ... $$) — strictly 0 ambient links
-    if (c0 === 36 && RE_MATH_START.test(line)) {
+    // A line that closes its own $$ and goes on with words is a paragraph with inline math.
+    const closed = c0 === 36 ? trimmed.trimEnd().indexOf('$$', 2) : -1;
+    if (c0 === 36 && RE_MATH_START.test(line) && (closed < 0 || (closed > 2 && closed + 2 === trimmed.trimEnd().length))) {
       const startLn = lineNo;
       const single = line.trim().match(/^\$\$(.+)\$\$$/);
       let expr = '';
@@ -746,7 +752,7 @@ function buildBlocks(lines, startLineOffset, headingByLine, opts) {
           const closeIdx = cur.indexOf('$$');
           if (closeIdx >= 0) {
             buf.push(cur.slice(0, closeIdx));
-            i++;
+            skipPast('$$');
             break;
           }
           buf.push(cur);
@@ -869,15 +875,22 @@ function buildBlocks(lines, startLineOffset, headingByLine, opts) {
       const listEl = document.createElement(isOrdered ? 'ol' : 'ul');
       listEl.className = 'lv-md-list';
       listEl.dataset.line = String(startLn);
+      const firstNo = parseInt(listM[2], 10);
+      if (isOrdered && firstNo !== 1) listEl.setAttribute('start', String(firstNo));
 
       while (i < lines.length) {
-        const cur = lines[i];
-        const curLn = startLineOffset + i + 1;
+        // Blank lines between two items do not end the list.
+        let at = i;
+        while (at < lines.length && !lines[at].trim()) at++;
+        if (at === lines.length) break;
+        const cur = lines[at];
+        const curLn = startLineOffset + at + 1;
         const m = cur.match(/^(\s*)([-*+]|\d+[.)])\s+(.*)$/);
         if (!m) break;
         const curOrd = /^\d/.test(m[2]);
         const ind = m[1].length;
         if (ind < baseIndent || (ind === baseIndent && curOrd !== isOrdered)) break;
+        i = at;
 
         if (ind > baseIndent && listEl.lastElementChild) {
           const subStart = curLn - 1;

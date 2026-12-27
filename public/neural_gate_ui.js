@@ -229,7 +229,6 @@ export function runThreeWayLockstep(lratWasm, socWasm, splitK, seed = 42) {
 
   const rv64A = lratWasm.q411_rv64_dot_exec(64, 320, 64);
   const rv64AccA = dv.getBigInt64(48, true);
-  const rv64Insns = typeof lratWasm.pcbm_last_rv64_insns === 'function' ? lratWasm.pcbm_last_rv64_insns() >>> 0 : 0;
   const rv64B = lratWasm.q411_rv64_dot_exec(192, 320, 64);
   const rv64AccB = dv.getBigInt64(48, true);
 
@@ -260,7 +259,6 @@ export function runThreeWayLockstep(lratWasm, socWasm, splitK, seed = 42) {
     rv64B,
     rv64AccA,
     rv64AccB,
-    rv64Insns,
     socA,
     socB,
     socAccA,
@@ -487,7 +485,8 @@ export function auditWireJsonWasm(lratWasm, jsonStr) {
   };
 }
 
-async function runNdjsonInKernelWorker(ndjsonText, targetDecl = 'forged') {
+/** Runs the kernel on this file. `ran` is false if the kernel gave no verdict, which says nothing about the file. */
+export async function runNdjsonInKernelWorker(ndjsonText, targetDecl = 'forged') {
   const t0 = performance.now();
   return new Promise((resolve) => {
     let settled = false;
@@ -501,9 +500,10 @@ async function runNdjsonInKernelWorker(ndjsonText, targetDecl = 'forged') {
     const timer = setTimeout(() => {
       finish({
         ok: false,
+        ran: false,
         provesTarget: false,
         changedBuiltins: [],
-        detail: 'kernel_worker.js timed out while checking NDJSON closure.',
+        detail: 'Not checked: kernel_worker.js timed out while checking NDJSON closure.',
         elapsedMs: performance.now() - t0,
       });
     }, 8000);
@@ -517,13 +517,16 @@ async function runNdjsonInKernelWorker(ndjsonText, targetDecl = 'forged') {
           : [];
         const provesTarget = rep.proves_target === true;
         const rejected = !provesTarget || changed.length > 0 || rep.ok === false || m.type === 'error';
+        // `trapped`: the kernel was running and stopped on this file. Any other error came before a verdict.
+        const ran = m.type !== 'error' || m.trapped === true;
         finish({
           ok: !rejected,
+          ran,
           provesTarget,
           changedBuiltins: changed,
-          detail: rep.error || m.error || (changed.length
+          detail: (ran ? '' : 'Not checked: ') + (rep.error || m.error || (changed.length
             ? `kernel.wasm refused forged primitives: changed_builtins=[${changed.join(', ')}], proves_target=${provesTarget}`
-            : `kernel.wasm verdict: ok=${rep.ok}, proves_target=${provesTarget}`),
+            : `kernel.wasm verdict: ok=${rep.ok}, proves_target=${provesTarget}`)),
           elapsedMs: performance.now() - t0,
         });
       }
@@ -532,9 +535,10 @@ async function runNdjsonInKernelWorker(ndjsonText, targetDecl = 'forged') {
       clearTimeout(timer);
       finish({
         ok: false,
+        ran: false,
         provesTarget: false,
         changedBuiltins: [],
-        detail: `kernel.wasm worker error: ${err.message || 'rejected NDJSON'}`,
+        detail: `Not checked: kernel.wasm worker error: ${err.message || 'the worker did not start'}`,
         elapsedMs: performance.now() - t0,
       });
     };
@@ -617,9 +621,20 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
       });
   }
 
-  function render() {
+  /** Puts the content of `next` into `old`, but leaves `keep` and what holds it in the page. */
+  function replaceAround(old, next, keep) {
+    const oldKids = [...old.childNodes];
+    const nextKids = [...next.childNodes];
+    const at = oldKids.findIndex((n) => n.contains(keep));
+    oldKids.forEach((n, i) => { if (i !== at) n.remove(); });
+    old.prepend(...nextKids.slice(0, at));
+    old.append(...nextKids.slice(at + 1));
+    if (oldKids[at] !== keep) replaceAround(oldKids[at], nextKids[at], keep);
+  }
+
+  /** Draws everything anew, except the slider or text box in use: a new one would end the drag and lose the text. */
+  function render(inUse = document.activeElement) {
     if (destroyed) return;
-    hostEl.textContent = '';
     const lrat = opts.getLratWasm();
     const metal = opts.getMetalStatus();
     ensureCanonicalPcbmHex(lrat);
@@ -671,7 +686,7 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
     slider.setAttribute('aria-label', 'Split-K partition count');
     slider.addEventListener('input', () => {
       state.splitKIdx = Number(slider.value) | 0;
-      render();
+      render(slider);
     });
     sliderRow.append(slider);
     s1.append(sliderRow);
@@ -695,7 +710,7 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
       );
       addM(
         'Q4.11 INT64 (SOC-015)',
-        `${probe.q411Ulp} ULP · 0 FLIP`,
+        `${probe.q411Ulp} ULP · ${probe.q411Flipped ? 'FLIP' : '0 FLIP'}`,
         probe.q411Ulp === 0 && !probe.q411Flipped ? 'is-ok' : 'is-fail'
       );
     } else {
@@ -745,7 +760,7 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
             'div',
             `ng-lockstep-box${lockstep.lockstepOk ? '' : ' is-fail'}`,
             `3-WAY COMPARISON IN YOUR BROWSER (K=${lockstep.splitK}, 64-lane Q4.11 dot-product, ${lockstep.elapsedUs.toFixed(1)} µs):\n` +
-            `  1) stage0_lrat.wasm (RV64IM model)  : out=(${lockstep.rv64A}, ${lockstep.rv64B})  acc64=(${lockstep.rv64AccA}, ${lockstep.rv64AccB})  insns=${lockstep.rv64Insns}/dot (calculated)\n` +
+            `  1) stage0_lrat.wasm (RV64IM model)  : out=(${lockstep.rv64A}, ${lockstep.rv64B})  acc64=(${lockstep.rv64AccA}, ${lockstep.rv64AccB})\n` +
             `  2) soc.wasm (SOC-015 model)         : out=(${lockstep.socA}, ${lockstep.socB})  acc64=(${lockstep.socAccA}, ${lockstep.socAccB})  cycles=${lockstep.socCyclesA}/dot  early_exit_en=${lockstep.socEarlyExit}\n` +
             `  3) IEEE-754 Split-K (FP32 / BF16)   : fp32=${lockstep.f32Ulp} ULP (${lockstep.f32Flipped ? 'FLIP' : 'no flip'})  bf16=${lockstep.bf16Ulp} ULP (${lockstep.bf16Flipped ? 'FLIP' : 'no flip'})\n` +
             `  Δ(1, 2) = ${lockstep.lsbDiff} LSB · 64-bit accumulator exact=${lockstep.accExact}\n` +
@@ -785,7 +800,7 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
       btn.setAttribute('aria-pressed', String(p.id === preset.id));
       btn.addEventListener('click', () => {
         state.presetId = p.id;
-        if (p.id === 'forged_nat_add' && !state.forgedKernelRes && !state.forgedRunning) {
+        if (p.id === 'forged_nat_add' && !state.forgedKernelRes?.ran && !state.forgedRunning) {
           state.forgedRunning = true;
           render();
           runNdjsonInKernelWorker(FORGED_NAT_ADD_ZERO_NDJSON, 'forged').then((res) => {
@@ -813,9 +828,11 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
         const r = state.forgedKernelRes;
         vRow.append(
           el('span', 'ng-badge is-warn', 'CLAIMED AXIOMS: []'),
-          el('span', r.ok ? 'ng-badge is-ok' : 'ng-badge is-fail', r.ok ? 'ACCEPTED' : 'KERNEL GATE: BLOCKED')
+          !r.ran
+            ? el('span', 'ng-badge is-warn', 'KERNEL GATE: NOT CHECKED')
+            : el('span', r.ok ? 'ng-badge is-ok' : 'ng-badge is-fail', r.ok ? 'ACCEPTED' : 'KERNEL GATE: BLOCKED')
         );
-        detailText = `${r.detail}\nMeasured worker time: ${r.elapsedMs.toFixed(1)} ms · proves_target=${r.provesTarget}`;
+        detailText = `${r.detail}\nMeasured worker time: ${r.elapsedMs.toFixed(1)} ms${r.ran ? ` · proves_target=${r.provesTarget}` : ''}`;
       } else {
         vRow.append(el('span', 'ng-badge is-warn', 'CLICK PRESET #5 TO RUN LIVE IN kernel.wasm'));
         detailText = 'Ready to test forged Nat.add := 0 zero-axiom NDJSON inside live nanoda_lib Wasm worker.';
@@ -1038,10 +1055,14 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
         vr.append(el('span', 'ng-badge is-warn', 'RUNNING nanoda_lib 0.4.33 + ARITHMETIC GATE…'));
       } else if (state.arenaKernelRes) {
         const kr = state.arenaKernelRes;
-        vr.append(
-          el('span', `ng-badge ${kr.ok ? 'is-ok' : 'is-fail'}`, kr.ok ? 'KERNEL ACCEPTED' : 'KERNEL GATE: REJECTED (proves_target=false)'),
-          el('span', 'ng-badge is-warn', `changed_builtins=[${kr.changedBuiltins.join(', ')}]`)
-        );
+        if (!kr.ran) {
+          vr.append(el('span', 'ng-badge is-warn', 'KERNEL GATE: NOT CHECKED'));
+        } else {
+          vr.append(
+            el('span', `ng-badge ${kr.ok ? 'is-ok' : 'is-fail'}`, kr.ok ? 'KERNEL ACCEPTED' : `KERNEL GATE: REJECTED (proves_target=${kr.provesTarget})`),
+            el('span', 'ng-badge is-warn', `changed_builtins=[${kr.changedBuiltins.join(', ')}]`)
+          );
+        }
       } else {
         vr.append(el('span', 'ng-badge is-warn', 'CLICK "AUDIT LIVE IN kernel.wasm WORKER" TO EXECUTE'));
       }
@@ -1055,7 +1076,7 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
           el(
             'div',
             'ng-detail',
-            `${state.arenaKernelRes.detail}\nWorker elapsed: ${state.arenaKernelRes.elapsedMs.toFixed(1)} ms · proves_target=${state.arenaKernelRes.provesTarget}`
+            `${state.arenaKernelRes.detail}\nWorker elapsed: ${state.arenaKernelRes.elapsedMs.toFixed(1)} ms${state.arenaKernelRes.ran ? ` · proves_target=${state.arenaKernelRes.provesTarget}` : ''}`
           )
         );
       }
@@ -1095,29 +1116,32 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
       for (const run of state.empiricalDoc.runs) {
         const tr = document.createElement('tr');
         const mlp = run.duffing_width8_mlp || {};
-        const maxUlp = (series) => Math.max(0, ...['2', '4', '8'].map((k) => Number(series?.[k]?.max_ulp || 0)));
-        const maxDrifted = (series) => Math.max(0, ...['2', '4', '8'].map((k) => Number(series?.[k]?.drifted_states || 0)));
-        const totStates = Number(mlp.fp16?.['2']?.total_states || 0);
-        const fp16Ulp = maxUlp(mlp.fp16);
-        const fp16Dr = maxDrifted(mlp.fp16);
-        const bf16Ulp = maxUlp(mlp.bf16);
-        const bf16Dr = maxDrifted(mlp.bf16);
+        // The largest value, or undefined if a missing one could be larger than the zeros that are there.
+        const worst = (values) => {
+          const top = Math.max(0, ...values.filter(Number.isFinite));
+          return top > 0 || values.every(Number.isFinite) ? top : undefined;
+        };
+        const maxOf = (series, key) => worst(['2', '4', '8'].map((k) => series?.[k]?.[key]));
+        const cell = (ok, text) => (ok === undefined ? el('td', null, 'NOT MEASURED') : el('td', ok ? 'ng-emp-cell-ok' : 'ng-emp-cell-drift', text));
+        const ulpCell = (ulp, drifted, total) => cell(ulp === undefined ? undefined : ulp === 0, `${ulp} ULP (${drifted ?? '?'}/${total ?? '?'})`);
+        const mlpCell = (series) => ulpCell(maxOf(series, 'max_ulp'), maxOf(series, 'drifted_states'), series?.['2']?.total_states);
         const bg = run.batch_gemm_invariance?.fp32 || {};
-        const bgUlp = Number(bg.b1_vs_b256_max_ulp ?? 0);
-        const bgDr = Number(bg.drifted_rows ?? 0);
-        const bgTot = Number(bg.total_rows ?? 0);
         const b64 = run.boundary_64lane_probe || {};
-        const anyFlip = ['fp32', 'bf16', 'fp16'].some((dt) => ['2', '4', '8'].some((k) => b64?.[dt]?.[k]?.argmax_flip === true));
-        const q411Ulp = maxUlp(mlp.q411_int64);
-        const q411Bg = Number(run.batch_gemm_invariance?.q411_int64?.b1_vs_b256_max_ulp ?? 0);
+        const flips = ['fp32', 'bf16', 'fp16'].flatMap((dt) => ['2', '4', '8'].map((k) => b64[dt]?.[k]?.argmax_flip));
+        const anyFlip = flips.includes(true) || (flips.every((f) => f === false) ? false : undefined);
+        const q411Ulp = maxOf(mlp.q411_int64, 'max_ulp');
+        const q411Bg = worst([run.batch_gemm_invariance?.q411_int64?.b1_vs_b256_max_ulp]);
 
         tr.append(
           el('td', null, String(run.hardware_class || 'UNKNOWN')),
-          el('td', fp16Ulp > 0 ? 'ng-emp-cell-drift' : 'ng-emp-cell-ok', `${fp16Ulp} ULP (${fp16Dr}/${totStates})`),
-          el('td', bf16Ulp > 0 ? 'ng-emp-cell-drift' : 'ng-emp-cell-ok', `${bf16Ulp} ULP (${bf16Dr}/${totStates})`),
-          el('td', bgUlp > 0 ? 'ng-emp-cell-drift' : 'ng-emp-cell-ok', `${bgUlp} ULP (${bgDr}/${bgTot})`),
-          el('td', anyFlip ? 'ng-emp-cell-drift' : 'ng-emp-cell-ok', anyFlip ? 'YES (FP32/BF16)' : 'NO'),
-          el('td', q411Ulp === 0 && q411Bg === 0 ? 'ng-emp-cell-ok' : 'ng-emp-cell-drift', `${q411Ulp} ULP · ${q411Bg} BATCH`)
+          mlpCell(mlp.fp16),
+          mlpCell(mlp.bf16),
+          ulpCell(worst([bg.b1_vs_b256_max_ulp]), bg.drifted_rows, bg.total_rows),
+          cell(anyFlip === undefined ? undefined : !anyFlip, anyFlip ? 'YES (FP32/BF16)' : 'NO'),
+          cell(
+            q411Ulp > 0 || q411Bg > 0 ? false : q411Ulp === 0 && q411Bg === 0 ? true : undefined,
+            `${q411Ulp ?? '?'} ULP · ${q411Bg ?? '?'} BATCH`
+          )
         );
         [...tr.children].forEach((td, i) => { if (i) td.dataset.h = heads[i]; });
         tbody.append(tr);
@@ -1181,12 +1205,17 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
     qBar.append(links);
     card.append(qBar);
 
-    hostEl.append(card);
+    const label = hostEl.contains(inUse) && inUse.matches('input, textarea') ? inUse.getAttribute('aria-label') : null;
+    if (label && [...card.querySelectorAll('input, textarea')].some((n) => n.getAttribute('aria-label') === label)) {
+      replaceAround(hostEl.firstChild, card, inUse);
+    } else {
+      hostEl.replaceChildren(card);
+    }
   }
 
   render();
   return {
-    refresh: render,
+    refresh: () => render(),
     destroy: () => {
       destroyed = true;
       hostEl.textContent = '';

@@ -1408,7 +1408,8 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
   (async () => {
     try {
       const r = await fetch('/?log=live&room=main&limit=80');
-      if (!r.ok || destroyed) return;
+      if (destroyed) return;
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const data = await r.json();
       const evs = Array.isArray(data?.events) ? data.events : [];
       const piEvs = evs.filter((e) => {
@@ -1432,10 +1433,10 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
         );
         liveList.appendChild(row);
       }
-    } catch {
+    } catch (err) {
       if (!destroyed) {
         liveList.textContent = '';
-        liveList.appendChild(domEl('div', 'lab-verify-hint', 'LiveTraceRoom offline in local static mode; append-only lab-pi.json dispatches remain fully available above.'));
+        liveList.appendChild(domEl('div', 'lab-verify-hint', `LiveTraceRoom could not be read (${err?.message || err}); append-only lab-pi.json dispatches remain fully available above.`));
       }
     }
   })();

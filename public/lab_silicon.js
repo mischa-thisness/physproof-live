@@ -1553,9 +1553,11 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
       if (m.id === 6 && state.overlapPs < 60) {
         state.overlapPs = 60;
         ovSlider.value = '60';
+        sOverlap.vEl.textContent = sOverlap.fmt(60);
       } else if (m.id === 0 && state.overlapPs === 60) {
         state.overlapPs = 0;
         ovSlider.value = '0';
+        sOverlap.vEl.textContent = sOverlap.fmt(0);
       }
       syncKillSwitches();
       recomputeAll();
@@ -1751,9 +1753,8 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
   vtcCanvas.addEventListener('pointermove', (ev) => {
     if (draggingVtc) scrubVtcPointer(ev);
   });
-  if (typeof window !== 'undefined') {
-    window.addEventListener('pointerup', () => { draggingVtc = false; });
-  }
+  const onPointerUp = () => { draggingVtc = false; };
+  if (typeof window !== 'undefined') window.addEventListener('pointerup', onPointerUp);
 
   stage2.append(dieBox, vtcBox);
 
@@ -2287,6 +2288,8 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
         fetch('/?log=live&room=main&limit=80', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
       ]);
       if (destroyed) return;
+      if (!rLab && !rMain) throw new Error('live feed unreachable');
+      const roomsRead = `room=${[rLab && 'lab', rMain && 'main'].filter(Boolean).join(' + ')}`;
       const merged = [
         ...((Array.isArray(rLab?.events) ? rLab.events : []).map((e) => ({ ...e, _room: 'lab' }))),
         ...((Array.isArray(rMain?.events) ? rMain.events : []).map((e) => ({ ...e, _room: 'main' }))),
@@ -2298,14 +2301,14 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
         if (!dedup.has(key)) dedup.set(key, e);
       }
       const rows = [...dedup.values()].sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0));
-      liveCountPill.textContent = `${rows.length} MATCHING EVENTS · room=lab + main`;
+      liveCountPill.textContent = `${rows.length} MATCHING EVENTS · ${roomsRead}`;
       liveList.textContent = '';
       if (!rows.length) {
         liveList.appendChild(
           domEl(
             'div',
             'lab-verify-hint',
-            'No Cmos0 / ZeroAxiomKit / KernelClosures / MicroKernel / [SILICON-LAB] / CIC_0 events in the latest 80 entries yet — Colab builds and dispatches stream here automatically.'
+            `No Cmos0 / ZeroAxiomKit / KernelClosures / MicroKernel / [SILICON-LAB] / CIC_0 events in the latest 80 entries of ${roomsRead} yet — Colab builds and dispatches stream here automatically.`
           )
         );
         return;
@@ -2325,8 +2328,9 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
       }
     } catch {
       if (!destroyed) {
+        liveCountPill.textContent = 'OFFLINE · room=lab + main';
         liveList.textContent = '';
-        liveList.appendChild(domEl('div', 'lab-verify-hint', 'LiveTraceRoom offline in local static mode; append-only /lab-silicon.json dispatches remain live above.'));
+        liveList.appendChild(domEl('div', 'lab-verify-hint', 'The live feed could not be read. The dispatches above come from /lab-silicon.json and are not affected.'));
       }
     }
   }
@@ -2378,7 +2382,9 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
       ? `DETERMINISTIC LATCH · ${curDff.finalLatticeName}`
       : curDff.overlapViol
         ? `CLOCK OVERLAP RACE · ${curDff.finalLatticeName}`
-        : `TIMING METASTABILITY · ${curDff.finalLatticeName}`;
+        : curDff.setupViol || curDff.holdViol
+          ? `TIMING METASTABILITY · ${curDff.finalLatticeName}`
+          : `STATIC FAULT ${activeMut.code || ''} · ${curDff.finalLatticeName}`;
     dffStatusPill.className = curDff.deterministicOk
       ? 'si-pill si-st-proved'
       : curDff.overlapViol || curDff.finalLatticeCode === 3
@@ -2497,6 +2503,7 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
       stopAnimation();
       dffResize?.disconnect();
       if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onVisChange);
+      if (typeof window !== 'undefined') window.removeEventListener('pointerup', onPointerUp);
       if (pollTimer) {
         clearInterval(pollTimer);
         pollTimer = null;

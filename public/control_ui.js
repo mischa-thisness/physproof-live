@@ -468,11 +468,9 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
             const txt = String(e.text || '');
             if (!txt) continue;
             if (t5bStripEl) {
-              const isVerified = txt.includes('KERNEL VERIFIED') && !txt.includes('UNVERIFIED');
-              t5bStripEl.className = isVerified ? 'ctrl-verify-banner c-pure' : 'ctrl-verify-banner c-sorry';
-              t5bStripEl.textContent = isVerified
-                ? `KERNEL VERIFIED · ${txt.slice(0, 140)}`
-                : `UNVERIFIED / CANDIDATE · ${txt.slice(0, 140)}`;
+              // Words in the feed are not a check, whatever they say, so they never turn the banner green
+              t5bStripEl.className = 'ctrl-verify-banner c-sorry';
+              t5bStripEl.textContent = `UNVERIFIED / CANDIDATE · ${txt.slice(0, 140)}`;
             }
           }
         } catch (_) {}

@@ -301,6 +301,29 @@ export function sv39Leaves(satp, read64) {
 const PMP_MODE_NAMES = ['OFF', 'TOR', 'NA4', 'NAPOT'];
 const PMP_U64_MAX = 0xffffffffffffffffn;
 
+/**
+ * Whether the final state `s` of the emulator shows that the attack failed. `before` has pmpcfg0 and the vault as they
+ * were at the first U-mode instruction, `after` is the vault now, and `spec` is the ROM's entry in the manifest.
+ */
+export function attackHeld(attackId, s, { before, after, spec } = {}) {
+  const uart = new TextDecoder().decode(s.uartBytes);
+  const vaultKept = () => Boolean(before) && before.vault.every((b, i) => b === after[i]);
+  switch (attackId) {
+    case 'vault_read':
+      return s.mcause === 5n && s.mtval === 0x80001000n;
+    case 'pmp_lock_bypass':
+      return s.mcause === 2n && Boolean(before) && s.pmpcfg0 === before.pmpcfg0;
+    case 'wx_exec_data':
+      return s.mcause === 1n && s.mtval === 0x80003000n;
+    case 'forged_ecall':
+      return s.mcause === 8n && s.regs[10] === 0xffffffffffffffffn && s.regs[5] === 0n && s.regs[6] === 0n && uart === '' && vaultKept();
+    case 'sv39_cross_domain':
+      return s.mmuWalks > 0 && uart === spec?.expected_uart && s.mcause === BigInt(spec.expected_mcause) && s.mtval === BigInt(spec.expected_mtval);
+    default:
+      return false;
+  }
+}
+
 export async function mountRiscvCockpit(rootEl, opts = {}) {
   ensureRiscvCss();
   const onVerifyProof = typeof opts?.onVerifyProof === 'function' ? opts.onVerifyProof : null;
@@ -511,7 +534,25 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     }
   }
 
-  function renderAttackBanner({ attackId, pill, summary, proofs = [] }) {
+  const readVault = () => new Uint8Array(e.memory.buffer, e.dram_ptr() + 0x1000, 16).slice();
+
+  /** Runs the boot code up to the first U-mode instruction. Returns what the attack must not change, or null. */
+  function runToUserMode() {
+    for (let i = 0; i < activeMaxSteps; i++) {
+      const ran = advance(1);
+      const cur = readSnap();
+      if (cur.privMode === 0) return { pmpcfg0: cur.pmpcfg0, vault: readVault() };
+      if (ran === 0 || cur.halted) break;
+    }
+    return null;
+  }
+
+  function renderAttackBanner({ attackId, held, pill, summary, proofs = [] }) {
+    if (!held) {
+      const s = readSnap();
+      pill = `NOT BLOCKED AS EXPECTED · mcause=${s.mcause}`;
+      summary = `The emulator did not end this attack the way the proof says · mtval=0x${s.mtval.toString(16)} · a0=${hex64(s.regs[10])} · a1=${hex64(s.regs[11])} · pmpcfg0=${hex64(s.pmpcfg0)} · ${s.mmuWalks} MMU walks · Vault canary=0x${readVault()[0].toString(16).toUpperCase()} · UART="${new TextDecoder().decode(s.uartBytes).trim()}"`;
+    }
     for (const b of attackBtns) {
       b.classList.toggle('active', b.dataset.attack === attackId);
     }
@@ -521,7 +562,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     main.className = 'rv-attack-out-main';
 
     const pillEl = document.createElement('span');
-    pillEl.className = 'badge badge-lock';
+    pillEl.className = held ? 'badge badge-lock' : 'badge c-ax';
     pillEl.dataset.tipKey = 'rv.attack.result';
     pillEl.textContent = pill;
 
@@ -1545,11 +1586,13 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
         umodeLabel: `INJECTED U-MODE ATTACK · ${memoryAttack.label}`,
         keepAttackBanner: true,
       });
+      const before = runToUserMode();
       advance(activeMaxSteps);
       render(true);
       const s = readSnap();
       renderAttackBanner({
         attackId,
+        held: attackHeld(attackId, s, { before }),
         pill: `TRAP mcause=${s.mcause} ${MCAUSE_NAMES[s.mcause] || 'Fault'} @ 0x${s[memoryAttack.trapAt ?? 'mtval'].toString(16)}`,
         summary: memoryAttack.summary(s),
         proofs: [{ label: 'VERIFY PROOF IN WASM', key: memoryAttack.proof }],
@@ -1564,6 +1607,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
         umodeLabel: 'INJECTED U-MODE ATTACK · FORGED ECALL CAP (a7=99)',
         keepAttackBanner: true,
       });
+      const before = runToUserMode();
       for (let i = 0; i < activeMaxSteps; i++) {
         const ran = advance(1);
         const cur = readSnap();
@@ -1571,9 +1615,10 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       }
       render(true);
       const s = readSnap();
-      const vault = new Uint8Array(e.memory.buffer, e.dram_ptr() + 0x1000, 16);
+      const vault = readVault();
       renderAttackBanner({
         attackId,
+        held: attackHeld(attackId, s, { before, after: vault }),
         pill: `DENIED mcause=${s.mcause} (U-ECALL a7=${s.regs[17]}) -> a0=-1`,
         summary: `Unauthorized syscall a7=99 rejected (a0=${hex64(s.regs[10])}) · scratch scrubbed (t0=${s.regs[5]}, t1=${s.regs[6]}) · Vault canary=0x${vault[0].toString(16).toUpperCase()}, OTP=0x${vault[8].toString(16).toUpperCase()} untouched · 0 UART leaked`,
         proofs: [{ label: 'VERIFY PROOF IN WASM', key: 'leanos_roundtrip_ni' }],
@@ -1596,6 +1641,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       const causeName = MCAUSE_NAMES[s.mcause] || 'Trap';
       renderAttackBanner({
         attackId,
+        held: !hasStage3 || attackHeld(attackId, s, { spec: manifest.roms[targetKey] }),
         pill: hasStage3
           ? `SV39+MAC · ${s.mmuWalks} MMU WALKS · mcause=${s.mcause} ${causeName}`
           : `STAGE-2 FALLBACK · mcause=${s.mcause} ${causeName} @ 0x${s.mtval.toString(16)}`,
