@@ -87,7 +87,7 @@ Primary GitHub Repositories:
   https://github.com/mischa-thisness/PhysProof         (Lean 4 Physics Corpus, CC0-1.0)
   https://github.com/mischa-thisness/physproof-system  (RV64GC OS + SKY130 Silicon RTL, MIT)
   https://github.com/mischa-thisness/physproof-forge   (Off-kernel GPU CEGIS / CROWN / guards, MIT)
-  https://github.com/mischa-thisness/physproof-live    (Edge Worker, 14 Rust->Wasm cores & 23-tool MCP, MIT)
+  https://github.com/mischa-thisness/physproof-live    (Edge Worker, 15 Rust->Wasm cores & 23-tool MCP, MIT)
 
 ====================================================================
 EPISTEMIC ANALYSIS GROUND RULES

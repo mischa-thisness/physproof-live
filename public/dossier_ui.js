@@ -564,11 +564,17 @@ export function createDossierUi(ctx) {
       frag.append(heading, el('div', 'md-desc', m.desc || 'Lean 4 module', 'dossier.header'), inPlainWords);
       if (missingFile) frag.append(el('div', 'md-desc', `${missingFile} could not be read, so the details of this module are not shown.`));
 
+      const axRaw = kt.axioms;
+      const nonStdAx = customAxioms(axRaw);
       const badges = el('div', 'md-badges');
       const addBadge = (txt, cls) => appendBadge(badges, txt, cls);
       if (m.sorrys > 0) addBadge(`ROOT SORRY:${m.sorrys} · BLAST ↓${m.blast}`, 'c-sorry');
       else if (m.axioms > 0) addBadge(`ROOT AXIOM:${m.axioms} · BLAST ↓${m.blast}`, 'c-ax');
-      else if (m.flags & FLAG_TRANS_TAINT) addBadge(`TRANSITIVELY TAINTED · ${m.debtHop} HOP${m.debtHop === 1 ? '' : 'S'}`, 'c-sorry');
+      // The flag follows the imports of files. Lean's list follows the proofs of every theorem and definition in this file.
+      else if ((m.flags & FLAG_TRANS_TAINT) && nonStdAx?.length === 0 && con.prop_total > 0) {
+        addBadge('OPEN IMPORTS · STANDARD AXIOMS ONLY');
+        badges.lastChild.title = 'A file that this module imports, directly or further up, has an open proof or an axiom of the project. Lean lists only its standard axioms for the theorems of this module, so none of them depends on such a gap.';
+      } else if (m.flags & FLAG_TRANS_TAINT) addBadge(`TRANSITIVELY TAINTED · ${m.debtHop} HOP${m.debtHop === 1 ? '' : 'S'}`, 'c-sorry');
       else if (m.vendored) addBadge('VENDORED CLOSURE');
       else addBadge('✓ 100% TRANSITIVE KERNEL PURE', 'c-pure');
       if (m.flags & FLAG_GUARDED) addBadge(`assert_pure_kernel${dossierEntry?.guards ? ` ×${dossierEntry.guards}` : ''}`, 'c-pure');
@@ -611,8 +617,6 @@ export function createDossierUi(ctx) {
       const kernel = panel('KERNEL · ASSUMPTIONS', 'dossier.sec.contract', 'md-contract');
       kernel.firstChild.append(extLink(meta?.trust_surface?.physproof?.trust_url || 'https://github.com/mischa-thisness/PhysProof/blob/main/TRUST.md', 'TRUST.md ↗', 'st-link'));
       const addContractRow = (label, value, cls) => appendContractRow(kernel, label, value, cls);
-      const axRaw = kt.axioms;
-      const nonStdAx = customAxioms(axRaw);
       const contractIsStandardAxioms = nonStdAx?.length === 0;
       const guardTxt = m.flags & FLAG_GUARDED ? `assert_pure_kernel${dossierEntry?.guards ? ` ×${dossierEntry.guards}` : ''}` : '';
       if (nonStdAx) {

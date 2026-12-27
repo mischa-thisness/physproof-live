@@ -89,8 +89,8 @@ import {
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.19.89';
-const ROOT_CACHE_PATH = '/__edge_root_v223';
+const ASSET_REV = '0.19.96';
+const ROOT_CACHE_PATH = '/__edge_root_v230';
 const ROOT_MD_CACHE_PATH = '/__edge_root_md_v61';
 const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v61';
 
@@ -1557,7 +1557,7 @@ async function handleLogQuery(
     const offset = parseOptionalInt(url.searchParams.get('offset')) ?? 0;
     const [page, latest] = await Promise.all([
       stub.getBuildRunsPage({ limit, offset }),
-      stub.getBuildSnapshot(),
+      offset > 0 ? null : stub.getBuildSnapshot(), // hundreds of KB, and the first page has it
     ]);
     return readonlyJsonResponse(
       {

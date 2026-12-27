@@ -180,7 +180,7 @@ const KEY_TIPS = new Map([
     'Bare-Metal Rust Wasm Cores',
     'TIER-A RATCHET',
     'live',
-    'All heavy compute runs in zero-glue #![no_std] Rust Wasm crates (physproof, edge, ui, log, graph, riscv, soc, control, tips, stage0_lrat, metal-smt, metal-trace, noetheron) plus unmodified upstream nanoda_lib (kernel.wasm), keeping JS a thin DOM/network shim.',
+    'All heavy compute runs in zero-glue #![no_std] Rust Wasm crates (physproof, edge, ui, log, graph, riscv, soc, control, tips, stage0_lrat, metal-smt, metal-trace, noetheron, lab_noise) plus unmodified upstream nanoda_lib (kernel.wasm), keeping JS a thin DOM/network shim.',
     'Fast Rust WebAssembly engines power the proof checker, RISC-V emulator, silicon & bare-metal SMT/Trace2FSM/Noetheron verifiers, and graph physics right inside your browser.'
   )],
   ['allowlisted_source_repos', tip(

@@ -5,6 +5,59 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.96] - 2026-12-27
+
+### Added
+- **From Information to Gravity (`public/lab_chain.js`, `public/data/lab-chain.json`):** the lab page `#lab/chain` shows 33 links on two roads from rules about information to Einstein's equation, each with its claim, theorems, hypotheses, sources and what is not shown. On the main road of 14 links, 2 are proved, 3 are compiled but not in the library yet, 4 come from papers, 4 are assumed and 1 is missing. A signal crosses only the kinds of link that the reader accepts. It is a map of what is known, not a derivation of gravity from information.
+- **Line on the Index (`public/index.html`):** it shows the 14 links with their marks and leads to the page. `tests/lab_chain.test.mjs` compares it with the data of the page.
+- **Journal Entry (`chronicle/milestones.json`):** the map and its limits.
+
+### Changed
+- **Lab Pages Without a Core (`public/lab.js`):** a row of `RESULT_PAGES` can say `core: false`. The number of Wasm cores stays exactly 15.
+
+### Fixed
+- **Version of a Journal Entry (`chronicle/milestones.json`):** the entry on dark energy named version 0.19.92, which was never released. It came with 0.19.95.
+
+## [0.19.95] - 2026-12-27
+
+### Added
+- **Dark Energy as Counting Noise (`public/lab_noise.js`, `crates/physproof-noise/`):** the lab page `#lab/noise` compares Model 1 of Ahmed, Dodelson, Greene and Sorkin (2004) with the distances of DESI DR2 and Pantheon+. The data favour a constant dark energy, ln B = -10.4. The page draws random histories next to the data and can repeat the test in the browser. It is our own test with a plan fixed beforehand, not checked outside the project. It counts against this one version, and it is a data test, not a Lean proof.
+- **Lab Pages With a Core of Their Own (`public/lab.js`):** the table `RESULT_PAGES` lists them. `tests/pp0260_neural_gate.test.mjs` wants exactly one `lab_<key>.wasm` for each row, and the 13 shared cores as before.
+- **Limit of Wasm Cores (`TRUST.md`, `scripts/gate15_trust_parity.py`):** exactly 15 instead of exactly 14, for `lab_noise.wasm`, which is now named in the list. Approved by Mischa. A core that is not in the list still fails.
+- **Analysis Scripts (`scripts/counting_noise_test.py`, `scripts/build_noise_data.py`):** the test itself, and the data for the page. `NOTICE.md` credits both data sets.
+- **Journal Entry (`chronicle/milestones.json`):** the result of the test and its limits.
+
+### Fixed
+- **Title of the Event Rate (`public/live_ui.js`):** it names the newest event of each open room. After connecting it showed dashes until a new event came, and sometimes longer on a slow computer.
+
+## [0.19.94] - 2026-12-27
+
+### Added
+- **Archive Index for Discrete Quantum-Information Continuum Strategy (`public/docs_data.js`):** indexed three new documents published in `PhysProof`: Deep Research dossier `DR-20261227-62D9` (locally finite quantum-information networks, continuum limits, light-speed dispersion, and a 21-module audit), Bicameral Executive Council charter `CNL-20261227-2F80` (9/9 unanimous pivot to gate-first mechanical coupling controls, a zero-CU 3D BCC QCA LIV guard, and zero-legacy-edit clean-room leaves), and its 4-stage execution blueprint (`148 → 151` indexed documents). Version numbers `0.19.92` and `0.19.93` are skipped because they are reserved for pending lab releases.
+
+### Changed
+- **Exhibits & Copy Parity (`public/data/exhibits.json`, `public/data/counts.json`, `public/counts_generated.js`):** regenerated exhibit line anchors against the updated `PhysProof` changelog and synced indexed document counts and asset revision (`0.19.94`, `/__edge_root_v228`). No Lean modules, Wasm binaries, axioms, or proofs changed.
+
+## [0.19.91] - 2026-12-27
+
+### Fixed
+- **Files Compiled in 24 Hours (`public/live_stories.js`):** the strip above the live feed counted only the last 50 builds. On a day with many short builds it said 934 files instead of about 16,600, and large builds of the same day were missing from the list until someone scrolled down. The page now loads builds until 24 hours are covered, at most 10 pages, and shows the number only then. If that is not enough, the number has a `≥`.
+- **List of Builds (`src/live_trace_room.ts`, `src/worker.ts`):** `/?log=builds` gives up to 200 builds for one request, as the page asks for, instead of 50. Without `limit` it still gives 50. The full record of the newest build comes with the first page only.
+- **Tests of the Live Feed (`tests/helpers/static_server.mjs`):** the test server did not know the page's request for the list of builds, so the feed was tested without one. It now answers it.
+- **Changelog of 0.19.90:** the old badge was amber, not red.
+
+## [0.19.90] - 2026-12-27
+
+### Added
+- **What the Kernel's Tag Shows, and What Isolation Covers (`public/lab_core.js`):** two rows in the list of what is proved on `#lab/core`. The kernel confirms a changed message if and only if it leaves the same remainder modulo 2^61 - 1. The two programs can't change each other's memory; the row also says what the proof does not cover.
+
+### Changed
+- **Badge on Module Pages (`public/dossier_ui.js`):** where a module only imports a file with an open proof or an axiom of the project, and Lean lists only its standard axioms for the module's theorems, the badge says `OPEN IMPORTS · STANDARD AXIOMS ONLY`. It said `TRANSITIVELY TAINTED`, in amber.
+
+### Fixed
+- **A Wrong Sentence About the Kernel's Tag (`chronicle/milestones.json`, `public/data/live-stories.json`):** the journal entry and the live feed card about the boot of the operating system said that the tag shows any change to a message. For each message, 7 or 8 other numbers get through. Both now say so and note the correction.
+- **Table Beside an Open Module Page (`public/live_intel.css`):** each heading stands over its own column again, and DESCRIPTION and STATUS no longer overlap.
+
 ## [0.19.89] - 2026-12-27
 
 ### Added

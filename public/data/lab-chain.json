@@ -1,0 +1,1842 @@
+{
+ "date": "2026-12-27",
+ "stamp": "Lean statements read at PhysProof b924176f and, for proofs that are not in the library yet, at 205ea5c1, 051e0730, ae86a94b and 36619ba6, 27 December 2026",
+ "commits": {
+  "main": "b924176f",
+  "new": "205ea5c1",
+  "bridge": "051e0730",
+  "bits": "ae86a94b",
+  "noise": "36619ba6"
+ },
+ "links": [
+  {
+   "id": "L01",
+   "track": "main",
+   "a": "Information rules",
+   "b": "Quantum states",
+   "claim": "operational axioms ⟹ states = density matrices on ℂᵈ",
+   "status": "literature",
+   "scope": "finite dimension",
+   "theorems": [],
+   "assumes": [
+    "In the literature: local distinguishability, purification or continuity, finite dimension"
+   ],
+   "gap": "Not proved here. Quantum states enter as a definition: MState d, a complex d×d density matrix. Not in the library yet: a definition of a yes-or-no theory (StateSpace, Question) that such axioms could be about, for single systems. Why a two-level system has three independent questions, and not two or four, is not derived.",
+   "near": [
+    {
+     "name": "ItFromBit.one_bit_does_not_fix_theory",
+     "file": "PhysProof/Foundations/ItFromBit/StoredBitTable.lean",
+     "line": 83,
+     "where": "bits",
+     "says": "holding one bit does not single out quantum theory: a bit, a qubit and a square all do"
+    },
+    {
+     "name": "quantum_no_cloning_from_constructors",
+     "file": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
+     "line": 45,
+     "where": "main",
+     "says": "uses a direct-sum inner product, so it is not the no-cloning theorem for tensor products",
+     "mainLine": 45
+    }
+   ],
+   "exp": {
+    "kind": "indirect",
+    "text": "No interference beyond pairs of paths has been seen. Whether amplitudes must be complex is contested: experiments excluded one version with real numbers, others agree with quantum theory. Such tests concern quantum theory, not the axioms as its origin.",
+    "src": [
+     "realexp",
+     "realalt"
+    ]
+   },
+   "lit": [
+    "hardy",
+    "cdp",
+    "mm"
+   ],
+   "tested": [
+    "H2",
+    "H3",
+    "H9",
+    "H10"
+   ],
+   "plain": "The chain is meant to start from rules about information alone: what can be told apart, copied, combined. Papers show that a handful of such rules single out quantum theory. This library has not proved that step. It starts one step later, with quantum states already given."
+  },
+  {
+   "id": "L02",
+   "track": "main",
+   "a": "Quantum states",
+   "b": "Probabilities",
+   "claim": "p(i) = |⟨i|ψ⟩|²",
+   "status": "assumed",
+   "scope": "",
+   "theorems": [
+    {
+     "name": "born_rule_equal_coefficients",
+     "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
+     "line": 507,
+     "where": "main",
+     "says": "equal amplitudes have equal probability, from a symmetry assumption",
+     "mainLine": 507
+    }
+   ],
+   "assumes": [
+    "bornProbability is a definition",
+    "FineGrainingAxiom already contains p(i) = c·|aᵢ|²",
+    "born_rule_from_algorithmic_probability has the Born probabilities among its hypotheses (h_born)"
+   ],
+   "gap": "Two theorems are named as derivations of the Born rule. Both carry it, up to normalisation, in their hypotheses. Gleason’s theorem is not here. Compiled, not in the library yet: if states are density matrices and chances respect mixing, every chance has the form tr(Aρ) with 0 ≤ A ≤ 1. What stays assumed is that chances respect mixing, and which A belongs to which measurement.",
+   "near": [
+    {
+     "name": "ItFromBit.quantum_questions_are_effects",
+     "file": "PhysProof/Foundations/ItFromBit/QuantumQuestions.lean",
+     "line": 225,
+     "where": "bits",
+     "says": "chances that respect mixing are tr(Aρ), each from one A only"
+    },
+    {
+     "name": "born_rule_from_envariance",
+     "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
+     "line": 537,
+     "where": "main",
+     "says": "",
+     "mainLine": 537
+    },
+    {
+     "name": "born_rule_from_algorithmic_probability",
+     "file": "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
+     "line": 59,
+     "where": "main",
+     "says": "",
+     "mainLine": 59
+    }
+   ],
+   "exp": {
+    "kind": "tested",
+    "text": "The rule itself is tested, among others by three-path interference.",
+    "src": []
+   },
+   "lit": [],
+   "tested": [
+    "H2"
+   ],
+   "plain": "The Born rule turns a quantum state into chances. Here it is put in by hand. Two theorems sound as if they derive it, but the rule is already hidden in what they assume."
+  },
+  {
+   "id": "L03",
+   "track": "main",
+   "a": "Probabilities",
+   "b": "Entropy",
+   "claim": "S(ρ) = −tr ρ log ρ,  S(AB)+S(BC) ≥ S(ABC)+S(B),  D(Φρ‖Φσ) ≤ D(ρ‖σ)",
+   "status": "proved",
+   "scope": "finite dimension",
+   "theorems": [
+    {
+     "name": "Sᵥₙ_strong_subadditivity",
+     "file": "PhysProof/QuantumInfo/SSA.lean",
+     "line": 263,
+     "where": "main",
+     "says": "",
+     "mainLine": 263
+    },
+    {
+     "name": "qRelativeEnt_DPI",
+     "file": "PhysProof/QuantumInfo/DPI.lean",
+     "line": 1851,
+     "where": "main",
+     "says": "",
+     "mainLine": 1851
+    },
+    {
+     "name": "qRelativeEnt_joint_convexity",
+     "file": "PhysProof/QuantumInfo/Relative.lean",
+     "line": 1651,
+     "where": "main",
+     "says": "",
+     "mainLine": 1651
+    }
+   ],
+   "assumes": [],
+   "gap": "Matrices only. No entropy or relative entropy for the infinite systems of field theory.",
+   "near": [],
+   "exp": {
+    "kind": "math",
+    "text": "Mathematical laws; no measurement needed.",
+    "src": []
+   },
+   "lit": [],
+   "tested": [],
+   "plain": "Entropy counts what you do not know about a system. Its basic laws, such as that throwing data away never makes two states easier to tell apart, are fully proved here for systems with finitely many states."
+  },
+  {
+   "id": "L04",
+   "track": "side",
+   "anchor": "L03",
+   "a": "Entropy",
+   "b": "Heat",
+   "claim": "βQ = ΔS + I(S:R) + D(ρ_R′‖ρ_R) ≥ ΔS",
+   "status": "proved",
+   "scope": "finite dimension, bath thermal and uncorrelated at the start",
+   "theorems": [
+    {
+     "name": "quantum_reeb_wolf_heat_identity",
+     "file": "PhysProof/Foundations/InformationThermodynamics/QuantumLandauerErasure.lean",
+     "line": 114,
+     "where": "main",
+     "says": "",
+     "mainLine": 114
+    },
+    {
+     "name": "quantum_landauer_heat_bound",
+     "file": "PhysProof/Foundations/InformationThermodynamics/QuantumLandauerErasure.lean",
+     "line": 123,
+     "where": "main",
+     "says": "",
+     "mainLine": 123
+    },
+    {
+     "name": "naive_landauer_fails_imperfect_erasure",
+     "file": "PhysProof/Foundations/InformationThermodynamics/LandauerErasure.lean",
+     "line": 349,
+     "where": "main",
+     "says": "kT ln 2 per bit is not forced when erasure is imperfect",
+     "mainLine": 349
+    }
+   ],
+   "assumes": [
+    "System and bath start uncorrelated",
+    "Bath in a Gibbs state",
+    "Joint evolution is unitary"
+   ],
+   "gap": "Drop one of the three assumptions and the bound can fail. That is where to look for a refutation.",
+   "near": [],
+   "exp": {
+    "kind": "tested",
+    "text": "Measured in several laboratories; see H7.",
+    "src": []
+   },
+   "lit": [],
+   "tested": [
+    "H7"
+   ],
+   "plain": "Erasing information costs heat. The minimum price is proved from quantum mechanics, provided the surroundings start in ordinary thermal equilibrium."
+  },
+  {
+   "id": "L05",
+   "track": "side",
+   "anchor": "L06",
+   "a": "Entropy",
+   "b": "Energy bound",
+   "claim": "S(ρ) − S(σ) ≤ β(⟨H⟩ρ − ⟨H⟩σ),  σ = e^{−βH}/Z",
+   "status": "proved",
+   "scope": "finite dimension",
+   "theorems": [
+    {
+     "name": "casini_bekenstein_from_relative_entropy",
+     "file": "PhysProof/Targets/HolographicEntropy.lean",
+     "line": 81,
+     "where": "main",
+     "says": "",
+     "mainLine": 81
+    }
+   ],
+   "assumes": [],
+   "gap": "The theorem with “rindler” in its name sets β = 2πR for a free number R. No wedge, no field and no boost occurs in it. bekensteinBound is a definition.",
+   "near": [
+    {
+     "name": "casini_bekenstein_rindler_witness",
+     "file": "PhysProof/Targets/HolographicEntropy.lean",
+     "line": 84,
+     "where": "main",
+     "says": "",
+     "mainLine": 84
+    }
+   ],
+   "exp": {
+    "kind": "none",
+    "text": "No direct test known to us.",
+    "src": []
+   },
+   "lit": [
+    "cas",
+    "bek"
+   ],
+   "tested": [],
+   "plain": "You cannot pack more entropy into a system than its extra energy pays for. Proved for finite systems; the famous version about boxes and black holes needs quantum fields."
+  },
+  {
+   "id": "L06",
+   "track": "main",
+   "a": "Entropy",
+   "b": "Heat",
+   "claim": "ρ₀ = e^{−βH}/Z ⟹ δS = β δ⟨H⟩",
+   "status": "compiled",
+   "scope": "finite dimension",
+   "theorems": [
+    {
+     "name": "EntanglementFirstLaw.first_law_of_entanglement",
+     "file": "PhysProof/Foundations/InformationThermodynamics/EntanglementFirstLaw.lean",
+     "line": 11,
+     "where": "new",
+     "says": ""
+    }
+   ],
+   "assumes": [
+    "S and ⟨H⟩ are differentiable along the curve at the Gibbs state"
+   ],
+   "gap": "Matrices only. Jacobson’s argument needs it for a region of a field (L08).",
+   "near": [],
+   "exp": {
+    "kind": "math",
+    "text": "Mathematical consequence of L05.",
+    "src": []
+   },
+   "lit": [
+    "bchm",
+    "fau"
+   ],
+   "tested": [],
+   "plain": "For a small nudge away from equilibrium, information gained and heat added are the same thing in different units. This is the hinge between information and thermodynamics.",
+   "landed": "proved"
+  },
+  {
+   "id": "L07",
+   "track": "main",
+   "a": "Heat",
+   "b": "Fields in spacetime",
+   "claim": "φ on (M, g):  Minkowski spacetime := ℝ⁴ with η",
+   "status": "assumed",
+   "scope": "given flat 4D, the free scalar field is proved",
+   "theorems": [
+    {
+     "name": "hierarchy_osAxioms",
+     "file": "PhysProof/Physics/QFT/FreeField/FreeSchwingerOSAxioms.lean",
+     "line": 16,
+     "where": "main",
+     "says": "",
+     "mainLine": 16
+    },
+    {
+     "name": "freeField_hasReconstructedTheory",
+     "file": "PhysProof/Physics/QFT/Reconstruction/Theorem.lean",
+     "line": 747,
+     "where": "main",
+     "says": "",
+     "mainLine": 747
+    }
+   ],
+   "assumes": [
+    "Minkowski spacetime, by definition"
+   ],
+   "gap": "Not a derivation from the previous node: the spacetime is an input, so from here on the chain no longer derives space and time from information. Curved spacetime with a field: only 1+1D conformally flat. Existence of an interacting theory is an axiom (constructive_yang_mills_existence_axiom).",
+   "near": [],
+   "exp": {
+    "kind": "indirect",
+    "text": "Relativistic quantum fields are the most precisely tested theories in physics; those tests concern interacting fields, which are not constructed here.",
+    "src": []
+   },
+   "lit": [],
+   "tested": [],
+   "plain": "Heat has to flow through something. That something is a quantum field on a spacetime. The spacetime is not built from information here, it is put in by hand. This is the deepest cut in the main chain."
+  },
+  {
+   "id": "L08",
+   "track": "main",
+   "a": "Fields in spacetime",
+   "b": "Entropy of a region",
+   "claim": "S(ρ_V) = ∞,  D(ρ_V‖ρ⁰_V) and ΔS_V finite",
+   "status": "literature",
+   "scope": "states of finite energy",
+   "theorems": [],
+   "assumes": [],
+   "gap": "In field theory the entropy of a region is infinite; differences and Araki’s relative entropy make sense. Not here: the library has entropy for matrices and local algebras for the field, and nothing between them.",
+   "near": [
+    {
+     "name": "CyclicSeparatingData.toStandardModularData",
+     "file": "PhysProof/Analysis/ModularTheory/CanonicalTomita.lean",
+     "line": 263,
+     "where": "main",
+     "says": "modular flow for an abstract cyclic and separating vector",
+     "mainLine": 263
+    }
+   ],
+   "exp": {
+    "kind": "math",
+    "text": "A question of definition.",
+    "src": []
+   },
+   "lit": [
+    "cas",
+    "cew"
+   ],
+   "tested": [],
+   "plain": "The entropy proved above belongs to small systems with finitely many states. A patch of empty space holds infinitely many. The two notions do not plug into each other, and nobody has built the adapter in this library."
+  },
+  {
+   "id": "L09",
+   "track": "main",
+   "a": "Entropy of a region",
+   "b": "Horizon temperature",
+   "claim": "T = ħκ/2π  (vacuum on a wedge is KMS for the boost)",
+   "status": "literature",
+   "scope": "flat spacetime, half-space",
+   "theorems": [],
+   "assumes": [
+    "Local thermal equilibrium at every point of a curved spacetime is an extra assumption, not covered by the theorem"
+   ],
+   "gap": "Not here. Modular flow (CanonicalTomita) and boosts (free field) both exist in the library; no theorem says that they agree.",
+   "near": [],
+   "exp": {
+    "kind": "none",
+    "text": "The Unruh effect has not been observed directly. Laboratory simulations test the mathematics, not gravity or the vacuum.",
+    "src": [
+     "unruhsim"
+    ]
+   },
+   "lit": [
+    "bw",
+    "cew"
+   ],
+   "tested": [],
+   "plain": "Someone who accelerates through empty space should feel warmth. In flat space this is a theorem. Nobody has measured it directly, because the acceleration needed is enormous."
+  },
+  {
+   "id": "L10",
+   "track": "main",
+   "a": "Horizon temperature",
+   "b": "Horizon entropy",
+   "claim": "S = A/4Għ,  T = ħκ/2π,  δQ = T δS on every local horizon",
+   "status": "assumed",
+   "scope": "",
+   "theorems": [],
+   "assumes": [
+    "Clausius relation at every point and in every null direction, with area as entropy: the demand Jacobson makes, stated here as ClausiusOnLocalHorizons",
+    "A temperature ħκ/2π for every tiny horizon of a curved spacetime; the theorem behind L09 covers flat spacetime only",
+    "bekensteinHawkingEntropy and ryuTakayanagiEntropy are definitions: area divided by 4 (or 4G)"
+   ],
+   "gap": "No theorem connects area/4 with an entropy of states. This is the physical input that carries gravity: Newton’s constant enters the chain here and nowhere else.",
+   "near": [
+    {
+     "name": "bekensteinHawkingEntropy",
+     "file": "PhysProof/Physics/Gravity/SchwarzschildPPN.lean",
+     "line": 622,
+     "where": "main",
+     "says": "",
+     "mainLine": 622
+    },
+    {
+     "name": "ryuTakayanagiEntropy",
+     "file": "PhysProof/Targets/HolographicEntropy.lean",
+     "line": 26,
+     "where": "main",
+     "says": "",
+     "mainLine": 26
+    }
+   ],
+   "exp": {
+    "kind": "indirect",
+    "text": "Horizon area grew in a black-hole merger, as an entropy should. That tests the area law of general relativity, not the factor 1/4 and not that area is entropy. Hawking radiation of a real black hole has not been seen; sound analogues show the predicted temperature.",
+    "src": [
+     "gw",
+     "bec"
+    ]
+   },
+   "lit": [
+    "bek",
+    "haw",
+    "hawarea"
+   ],
+   "tested": [],
+   "plain": "The step where gravity gets in. The entropy of a horizon is its area divided by four, in natural units, and heat through any tiny horizon must equal temperature times entropy. There are strong reasons to believe it. It is still an assumption, here and in every derivation we found."
+  },
+  {
+   "id": "L11",
+   "track": "side",
+   "anchor": "L10",
+   "a": "Horizon entropy",
+   "b": "Black holes",
+   "claim": "dM = (κ/8π) dA = T dS",
+   "status": "special",
+   "scope": "Schwarzschild",
+   "theorems": [
+    {
+     "name": "first_law_entropy",
+     "file": "PhysProof/Physics/Gravity/SchwarzschildPPN.lean",
+     "line": 625,
+     "where": "main",
+     "says": "",
+     "mainLine": 625
+    },
+    {
+     "name": "smarr_relation",
+     "file": "PhysProof/Physics/Gravity/SchwarzschildPPN.lean",
+     "line": 639,
+     "where": "main",
+     "says": "",
+     "mainLine": 639
+    }
+   ],
+   "assumes": [
+    "T := κ/2π and S := A/4 by definition"
+   ],
+   "gap": "A consistency check of the two definitions on one family of metrics. That Schwarzschild solves Einstein’s equation is not proved here.",
+   "near": [],
+   "exp": {
+    "kind": "indirect",
+    "text": "See L10.",
+    "src": [
+     "gw"
+    ]
+   },
+   "lit": [
+    "bch"
+   ],
+   "tested": [],
+   "plain": "For the simplest black hole the books balance: energy added equals temperature times entropy added."
+  },
+  {
+   "id": "L12",
+   "track": "side",
+   "anchor": "L16",
+   "reverse": true,
+   "a": "Einstein’s equation",
+   "b": "Entropy bound on light-sheets",
+   "claim": "S(L) ≤ (A − A′)/4G",
+   "status": "proved",
+   "scope": "classical fluxes along generators, flux condition assumed, no spacetime constructed",
+   "theorems": [
+    {
+     "name": "classical_covariant_entropy_bound_of_FMW_flux_condition",
+     "file": "PhysProof/Physics/Gravity/CovariantEntropyBoundSurface.lean",
+     "line": 156,
+     "where": "main",
+     "says": "",
+     "mainLine": 156
+    },
+    {
+     "name": "classical_covariant_entropy_bound_per_generator_of_null_jacobi_equation_and_FMW_flux_condition",
+     "file": "PhysProof/Physics/Gravity/CovariantEntropyBoundJacobi.lean",
+     "line": 193,
+     "where": "main",
+     "says": "",
+     "mainLine": 193
+    }
+   ],
+   "assumes": [
+    "Einstein’s equation along the light-sheet (field einstein)",
+    "Flux condition |s| ≤ π(Λ−λ)T"
+   ],
+   "gap": "Runs the wrong way: Einstein’s equation goes in, the bound comes out. Used as a step towards gravity it would be circular.",
+   "near": [],
+   "exp": {
+    "kind": "none",
+    "text": "No direct test known to us.",
+    "src": []
+   },
+   "lit": [],
+   "tested": [],
+   "plain": "Gravity limits how much entropy a light-sheet can carry. True, but it starts from gravity, so it cannot help to derive gravity."
+  },
+  {
+   "id": "L13",
+   "track": "side",
+   "anchor": "L10",
+   "a": "Entanglement",
+   "b": "Area",
+   "claim": "S(A) ≤ log mincut(A);  S = min(cut·log 3 + S_bulk)",
+   "status": "special",
+   "scope": "tensor networks and a three-qutrit code",
+   "theorems": [
+    {
+     "name": "tensorNetwork_contraction_min_cut_bound",
+     "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+     "line": 855,
+     "where": "main",
+     "says": "",
+     "mainLine": 855
+    },
+    {
+     "name": "entropy_eq_min_generalizedCost",
+     "file": "PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.lean",
+     "line": 113,
+     "where": "main",
+     "says": "",
+     "mainLine": 113
+    }
+   ],
+   "assumes": [],
+   "gap": "Toy versions of “entropy = area”. The area law for ground states of a field or lattice (UniformAreaLaw) is an open proof.",
+   "near": [
+    {
+     "name": "UniformAreaLaw",
+     "file": "PhysProof/Targets/Grid/GridAreaLaw.lean",
+     "line": 32,
+     "where": "main",
+     "says": "",
+     "mainLine": 32
+    }
+   ],
+   "exp": {
+    "kind": "none",
+    "text": "Models, no system in nature.",
+    "src": []
+   },
+   "lit": [],
+   "tested": [],
+   "plain": "In small quantum networks one can watch entropy follow the size of a cut instead of a volume. It shows how area could arise. It does not show that spacetime does it."
+  },
+  {
+   "id": "L14",
+   "track": "main",
+   "a": "Horizon entropy",
+   "b": "Null equation",
+   "claim": "δQ = T δS + o(ε²) on every local horizon ⟺ Ric(k,k) = 8πG T(k,k)",
+   "status": "compiled",
+   "scope": "smooth 4D metric, one coordinate patch",
+   "theorems": [
+    {
+     "name": "ClausiusHorizon.Generator.clausius_iff",
+     "file": "PhysProof/Physics/Gravity/ClausiusHorizon.lean",
+     "line": 180,
+     "where": "new",
+     "says": ""
+    },
+    {
+     "name": "EinsteinFromClausius.null_equation_of_clausius",
+     "file": "PhysProof/Physics/Gravity/EinsteinFromClausius.lean",
+     "line": 91,
+     "where": "new",
+     "says": ""
+    },
+    {
+     "name": "CoordinateCurvature.raychaudhuri_equation",
+     "file": "PhysProof/Physics/Gravity/RaychaudhuriEquation.lean",
+     "line": 192,
+     "where": "new",
+     "says": "K·∇θ = −tr(∇K)² − Ric(K,K), from the metric, any dimension"
+    },
+    {
+     "name": "EinsteinFromClausius.LightBeam.exists_horizon",
+     "file": "PhysProof/Physics/Gravity/LightBeamHorizon.lean",
+     "line": 129,
+     "where": "new",
+     "says": "every beam of null geodesics has such a horizon"
+    }
+   ],
+   "assumes": [
+    "δQ = T δS with S = A/4Għ (L10) and T = ħκ/2π (L09), at every point of a curved spacetime",
+    "Heat = boost energy through the horizon, area element left out (it changes nothing at order ε²)",
+    "For each null direction there is a beam of null geodesics whose θ and tr(∇K)² vanish at the point. That such a beam exists is part of the demand; proved only in flat space",
+    "Twist of the beam is neither excluded nor needed"
+   ],
+   "gap": "The physics sits in the assumptions. They are the ones Jacobson used in 1995.",
+   "near": [
+    {
+     "name": "ClausiusOnAllHorizons",
+     "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+     "line": 318,
+     "where": "main",
+     "says": "older definition named after Clausius: it is Ric(k,k) = 8πG T(k,k) itself, without heat, temperature or horizon",
+     "mainLine": 318
+    }
+   ],
+   "exp": {
+    "kind": "none",
+    "text": "Cannot be tested apart from the equation it leads to.",
+    "src": []
+   },
+   "lit": [
+    "jac95",
+    "jac16",
+    "cgm"
+   ],
+   "tested": [],
+   "plain": "Jacobson’s idea of 1995: let energy fall through a tiny horizon, demand that heat equals temperature times entropy, and light rays must bend exactly as Einstein says. The step from the demand to the bending is a proof that the computer has checked. The demand itself is not proved by anyone.",
+   "landed": "proved"
+  },
+  {
+   "id": "L15",
+   "track": "main",
+   "a": "Null equation",
+   "b": "Tensor equation",
+   "claim": "Ric(k,k) = 8πG T(k,k) ∀ null k ⟹ Ric = 8πG T + f·g",
+   "status": "proved",
+   "scope": "at one point, 4D",
+   "theorems": [
+    {
+     "name": "null_determines_tensor",
+     "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+     "line": 125,
+     "where": "main",
+     "says": "",
+     "mainLine": 125
+    },
+    {
+     "name": "jacobson_einstein_from_thermodynamics",
+     "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+     "line": 322,
+     "where": "main",
+     "says": "",
+     "mainLine": 322
+    },
+    {
+     "name": "EinsteinFromClausius.null_quadratic_form_proportional",
+     "file": "PhysProof/Physics/Gravity/EinsteinFromClausius.lean",
+     "line": 66,
+     "where": "new",
+     "says": "the same for any metric of signature (−,+,+,+) at a point"
+    }
+   ],
+   "assumes": [],
+   "gap": "Linear algebra for two symmetric forms on ℝ⁴. The theorems in main use the fixed flat form η, and the form called ricci there is any symmetric form.",
+   "near": [],
+   "exp": {
+    "kind": "math",
+    "text": "Mathematics.",
+    "src": []
+   },
+   "lit": [
+    "jac95"
+   ],
+   "tested": [],
+   "plain": "If an equation holds along every light ray through a point, it holds in every direction, up to one unknown number at that point."
+  },
+  {
+   "id": "L19",
+   "track": "main",
+   "a": "Tensor equation",
+   "b": "Conserved energy",
+   "claim": "∇ᵈTᵈₑ = 0",
+   "status": "assumed",
+   "scope": "",
+   "theorems": [],
+   "assumes": [
+    "Energy and momentum are conserved locally, at every point of the curved spacetime"
+   ],
+   "gap": "An input on this road. Einstein’s equation holds exactly when the heat rule (L10) and this both hold, so it cannot be dropped. No theorem here derives it from a quantum field on a curved spacetime. Jacobson assumes it too.",
+   "near": [],
+   "exp": {
+    "kind": "none",
+    "text": "",
+    "src": []
+   },
+   "lit": [
+    "jac95"
+   ],
+   "tested": [],
+   "plain": "Energy may move, but it may not appear or vanish at any point. The derivation needs this as an input. Nothing earlier on the road delivers it."
+  },
+  {
+   "id": "L16",
+   "track": "main",
+   "a": "Conserved energy",
+   "b": "Einstein’s equation",
+   "claim": "∇ᵈTᵈₑ = 0,  ∇ᵈRᵈₑ = ½∂ₑR ⟹ f = R/2 − Λ",
+   "status": "compiled",
+   "scope": "connected coordinate patch, 4D",
+   "theorems": [
+    {
+     "name": "CoordinateCurvature.contracted_bianchi",
+     "file": "PhysProof/Physics/Gravity/ContractedBianchi.lean",
+     "line": 479,
+     "where": "new",
+     "says": "Ricci tensor and scalar curvature from the Christoffel symbols of a metric, any dimension"
+    },
+    {
+     "name": "EinsteinFromClausius.einstein_equation_newton_constant",
+     "file": "PhysProof/Physics/Gravity/EinsteinFromClausius.lean",
+     "line": 203,
+     "where": "new",
+     "says": "L14, L15 and L16 joined: from δQ = TδS to the field equation"
+    },
+    {
+     "name": "EinsteinFromClausius.einstein_equation_of_clausius_on_light_beams",
+     "file": "PhysProof/Physics/Gravity/LightBeamHorizon.lean",
+     "line": 176,
+     "where": "new",
+     "says": "the same with real light beams, focusing derived from the metric"
+    },
+    {
+     "name": "EinsteinFromClausius.einstein_equation_iff_clausius_and_conservation",
+     "file": "PhysProof/Physics/Gravity/ClausiusEinsteinEquivalence.lean",
+     "line": 164,
+     "where": "new",
+     "says": "field equation ⟺ δQ = TδS on every horizon and ∇T = 0. A horizon here is a null geodesic with a solution of the focusing law, not a surface of light rays"
+    },
+    {
+     "name": "EinsteinFromClausius.planeWave_satisfies_clausius",
+     "file": "PhysProof/Physics/Gravity/PlaneWaveExample.lean",
+     "line": 215,
+     "where": "new",
+     "says": "a curved example with its own source: null dust and the metric it drives, Ric = 8πGρ k⊗k. Zero Weyl tensor (our calculation), so not a wave like those LIGO measures"
+    }
+   ],
+   "assumes": [
+    "∇T = 0 (L19)"
+   ],
+   "gap": "Λ is some constant. Its value is not determined, and nothing says why it is small.",
+   "near": [],
+   "exp": {
+    "kind": "math",
+    "text": "Mathematics.",
+    "src": []
+   },
+   "lit": [
+    "jac95"
+   ],
+   "tested": [],
+   "plain": "Because energy and momentum are conserved locally, the unknown number has to be the same everywhere, apart from a known curvature term. What remains free is the cosmological constant.",
+   "landed": "proved"
+  },
+  {
+   "id": "L17",
+   "track": "main",
+   "a": "Einstein’s equation",
+   "b": "Measured gravity",
+   "claim": "Ric − ½Rg + Λg = 8πG T  ⟹  β = γ = 1, orbits, waves",
+   "status": "literature",
+   "scope": "here: β = γ = 1 for the Schwarzschild metric, put in by hand",
+   "theorems": [
+    {
+     "name": "ppn_coefficients_unique",
+     "file": "PhysProof/Physics/Gravity/SchwarzschildPPN.lean",
+     "line": 320,
+     "where": "main",
+     "says": "",
+     "mainLine": 320
+    }
+   ],
+   "assumes": [],
+   "gap": "No theorem here says that Schwarzschild solves the equation, so the measured numbers test the metric, not our derivation.",
+   "near": [],
+   "exp": {
+    "kind": "tested",
+    "text": "Light delay near the Sun: γ = 1 + (2.1 ± 2.3)·10⁻⁵. Merger areas: GW250114.",
+    "src": [
+     "cassini",
+     "gw"
+    ]
+   },
+   "lit": [
+    "love"
+   ],
+   "tested": [],
+   "plain": "Einstein’s equation has passed every test so far. That supports the end of the chain. It says little about the chain, because other routes lead to the same equation."
+  },
+  {
+   "id": "L18",
+   "track": "main",
+   "a": "Measured gravity",
+   "b": "A prediction of its own",
+   "claim": "a number that differs from general relativity plus quantum field theory",
+   "status": "missing",
+   "scope": "",
+   "theorems": [],
+   "assumes": [],
+   "gap": "The chain ends in the equation we already had. Without a number that differs, no experiment can favour the information story over general relativity.",
+   "near": [],
+   "exp": {
+    "kind": "none",
+    "text": "Candidates are on the causal branch (B7).",
+    "src": []
+   },
+   "lit": [],
+   "tested": [
+    "H1",
+    "H4",
+    "H6"
+   ],
+   "plain": "A new theory earns its place by predicting something the old one does not. This chain has no such number yet."
+  },
+  {
+   "id": "L20",
+   "track": "side",
+   "anchor": "L17",
+   "a": "Newton’s potential",
+   "b": "Entanglement",
+   "claim": "|ψ_t⟩ entangled for 0 < t, rate·t < 2π;  classical mediator ⟹ separable",
+   "status": "compiled",
+   "scope": "two masses on two paths each, held still; finite mediator, step by step",
+   "theorems": [
+    {
+     "name": "TwoPaths.state_isEntangled",
+     "file": "PhysProof/Physics/Gravity/NewtonianEntanglement.lean",
+     "line": 159,
+     "where": "bridge",
+     "says": ""
+    },
+    {
+     "name": "isSeparable_of_classical_mediator",
+     "file": "PhysProof/Physics/Quantum/ClassicalMediator.lean",
+     "line": 359,
+     "where": "bridge",
+     "says": ""
+    },
+    {
+     "name": "TwoPaths.direct_coupling_entangles",
+     "file": "PhysProof/Physics/Gravity/NewtonianEntanglement.lean",
+     "line": 345,
+     "where": "bridge",
+     "says": "the control: with a direct coupling they entangle although a classical mediator is there"
+    },
+    {
+     "name": "TwoPaths.fidelity_le_of_classical_mediator",
+     "file": "PhysProof/Physics/Gravity/NewtonianEntanglement.lean",
+     "line": 303,
+     "where": "bridge",
+     "says": "for the proposed masses the cap is 0.994, so a test by this fidelity must be better than 0.6 %"
+    }
+   ],
+   "assumes": [
+    "Newton’s potential, put in by hand",
+    "The mediator is finite and exactly classical before each step",
+    "For the second half: no direct coupling between the two masses. The first half has no mediator at all, Newton’s potential acts directly"
+   ],
+   "gap": "Not evidence that gravity is quantum. Whether gravity acts through such a mediator is an assumption, disputed since 2025.",
+   "near": [],
+   "exp": {
+    "kind": "none",
+    "text": "Proposed, not done.",
+    "src": []
+   },
+   "lit": [
+    "bose17",
+    "mv17",
+    "krisnanda",
+    "aziz",
+    "dibiagio",
+    "marlettovedral"
+   ],
+   "tested": [],
+   "plain": "Two masses that each sit in two places at once would become entangled through plain Newtonian attraction. A classical go-between could not do that. If someone sees it, what follows about gravity depends on an assumption that experts now argue about.",
+   "landed": "proved"
+  },
+  {
+   "id": "L21",
+   "track": "side",
+   "anchor": "L10",
+   "a": "Bits in cells",
+   "b": "Coarse positions",
+   "claim": "blind cells of depth ℓ ⟹ ⟨δx²⟩ ≥ (log 2/18)·Lℓ",
+   "status": "compiled",
+   "scope": "cells and a readout blind inside a cell are assumed",
+   "theorems": [
+    {
+     "name": "transverse_cell_width_error_ge",
+     "file": "PhysProof/Physics/Gravity/AreaLimitPositionNoise.lean",
+     "line": 89,
+     "where": "bridge",
+     "says": ""
+    },
+    {
+     "name": "areaLimited_allows_small_error",
+     "file": "PhysProof/Physics/Gravity/AreaLimitPositionNoise.lean",
+     "line": 33,
+     "where": "bridge",
+     "says": "the area limit alone allows an exponentially small error"
+    },
+    {
+     "name": "cells_do_not_force_noise",
+     "file": "PhysProof/Physics/Gravity/AreaLimitPositionNoise.lean",
+     "line": 111,
+     "where": "bridge",
+     "says": "the blind readout is really needed"
+    }
+   ],
+   "assumes": [
+    "A limit on information per area",
+    "Each cell holds a bit of its own",
+    "The readout is blind inside a cell"
+   ],
+   "gap": "No arrow runs from the area limit to noise: the limit alone does not blur positions. Nothing about noise in time, so no prediction for an interferometer.",
+   "near": [],
+   "exp": {
+    "kind": "none",
+    "text": "The Holometer tested specific noise models, not this statement.",
+    "src": [
+     "holometer"
+    ]
+   },
+   "lit": [],
+   "tested": [],
+   "plain": "It is often said that limited information makes space blurry. By itself it does not. The blur appears only if you also assume pixels and an eye that cannot see inside them.",
+   "landed": "proved"
+  },
+  {
+   "id": "L22",
+   "track": "side",
+   "anchor": "L03",
+   "a": "Energy",
+   "b": "Speed of change",
+   "claim": "cos(ΔE·t/ħ) ≤ |⟨ψ|ψ_t⟩|;  t⊥ ≥ πħ/2ΔE, πħ/2(E − E₀)",
+   "status": "compiled",
+   "scope": "finite Hermitian H, constant in time, pure state",
+   "theorems": [
+    {
+     "name": "mandelstam_tamm_overlap",
+     "file": "PhysProof/Physics/Quantum/SpeedLimits.lean",
+     "line": 334,
+     "where": "bridge",
+     "says": ""
+    },
+    {
+     "name": "orthogonal_time_bounds",
+     "file": "PhysProof/Physics/Quantum/SpeedLimits.lean",
+     "line": 347,
+     "where": "bridge",
+     "says": ""
+    }
+   ],
+   "assumes": [],
+   "gap": "Says how fast a state can change at a given energy, not why there is energy or time.",
+   "near": [],
+   "exp": {
+    "kind": "tested",
+    "text": "The overlap bound was measured with trapped atoms in 2021.",
+    "src": [
+     "ness"
+    ]
+   },
+   "lit": [
+    "mt",
+    "ml98"
+   ],
+   "tested": [],
+   "plain": "Left to itself, a system cannot become fully different faster than its energy allows.",
+   "landed": "proved"
+  },
+  {
+   "id": "L23",
+   "track": "side",
+   "anchor": "L02",
+   "a": "Record copies",
+   "b": "Lost coherence",
+   "claim": "|ρᵢⱼ| ≤ √(pᵢpⱼ)·(2√(ε(1−ε)))ᴺ",
+   "status": "compiled",
+   "scope": "finite system and environment, N independent records, error ≤ ε ≤ ½",
+   "theorems": [
+    {
+     "name": "norm_reduced_le_of_independent_records",
+     "file": "PhysProof/Foundations/QuantumDarwinism/RecordCopiesDecoherence.lean",
+     "line": 43,
+     "where": "bridge",
+     "says": ""
+    },
+    {
+     "name": "repeated_copies_do_not_add",
+     "file": "PhysProof/Foundations/QuantumDarwinism/RecordCopiesDecoherence.lean",
+     "line": 233,
+     "where": "bridge",
+     "says": "copies that depend on each other may add nothing"
+    }
+   ],
+   "assumes": [
+    "The records are independent once the outcome is given"
+   ],
+   "gap": "Not shown: that real surroundings make independent records, or how fast.",
+   "near": [],
+   "exp": {
+    "kind": "indirect",
+    "text": "Such copies were seen with superconducting qubits; coherence was not compared with this law, as far as we read.",
+    "src": [
+     "zhu"
+    ]
+   },
+   "lit": [
+    "zrz"
+   ],
+   "tested": [],
+   "plain": "The more independent copies of a fact leak into the surroundings, the less of its quantum side can remain. This is one reason why the everyday world looks definite.",
+   "landed": "proved"
+  },
+  {
+   "id": "L24",
+   "track": "side",
+   "anchor": "L01",
+   "a": "Yes-or-no questions",
+   "b": "Limits on storage",
+   "claim": "N classical bits or N qubits: at most N answers out;  qubit, 4 bits: ≤ 0.743 < 0.75",
+   "status": "compiled",
+   "scope": "single systems, no shared entanglement; the rule is assumed",
+   "theorems": [
+    {
+     "name": "ItFromBit.StateSpace.ReflectsWithBits.answers_le",
+     "file": "PhysProof/Foundations/ItFromBit/AnswerLimit.lean",
+     "line": 57,
+     "where": "bits",
+     "says": "needs a reflection condition on the states"
+    },
+    {
+     "name": "ItFromBit.qubit_reaches_iff",
+     "file": "PhysProof/Foundations/ItFromBit/Qubit.lean",
+     "line": 160,
+     "where": "bits",
+     "says": ""
+    },
+    {
+     "name": "ItFromBit.four_questions_beat_qubit",
+     "file": "PhysProof/Foundations/ItFromBit/FourStoredBits.lean",
+     "line": 139,
+     "where": "bits",
+     "says": ""
+    },
+    {
+     "name": "ItFromBit.ReadByParts.count_eq",
+     "file": "PhysProof/Foundations/ItFromBit/PairsOfSystems.lean",
+     "line": 219,
+     "where": "bits",
+     "says": "parameter counts multiply for pairs that are read by their parts"
+    }
+   ],
+   "assumes": [
+    "States form a convex set, and every chance that respects mixing counts as a question"
+   ],
+   "gap": "The N-bit limit needs a symmetry of the states besides the rule. It is proved for N bits, N qubits, and for balls and cubes that hold one bit, so it cannot tell these apart. Stored bits read later can. The rival with exactly four questions fits no theory that has one system for every number of levels, if pairs can be read by their parts: the count is then 1, 3, 7 and so on. Three is not singled out.",
+   "near": [],
+   "exp": {
+    "kind": "tested",
+    "text": "Photon polarisation, analysed without assuming quantum theory, fits three questions and disfavours four, under fair sampling.",
+    "src": [
+     "mazurek"
+    ]
+   },
+   "lit": [
+    "alm",
+    "hardy"
+   ],
+   "tested": [],
+   "plain": "Write down what a yes-or-no question is, add one symmetry of the states, and a limit on memory follows. It is the same for a bit, a qubit and the rival systems looked at here. To see which theory nature uses, you must choose the question after the bits are stored.",
+   "landed": "proved"
+  },
+  {
+   "id": "B1",
+   "track": "causal",
+   "a": "Information rules",
+   "b": "Causal order",
+   "claim": "bits ⟹ a partial order of events",
+   "status": "missing",
+   "scope": "",
+   "theorems": [],
+   "assumes": [],
+   "gap": "bits_to_geometry_unconditional_strong takes the causal set and calls it the spacetime: same points, dimension 4 by definition, volume = number of points.",
+   "near": [
+    {
+     "name": "bits_to_geometry_unconditional_strong",
+     "file": "PhysProof/Targets/PregeometryTarget.lean",
+     "line": 42,
+     "where": "main",
+     "says": "",
+     "mainLine": 42
+    }
+   ],
+   "exp": {
+    "kind": "none",
+    "text": "",
+    "src": []
+   },
+   "lit": [
+    "blms"
+   ],
+   "tested": [],
+   "plain": "The other road: instead of heat, start from which event can influence which. How such an order grows out of information is not shown."
+  },
+  {
+   "id": "B2",
+   "track": "causal",
+   "a": "One spacetime",
+   "b": "Light cones",
+   "claim": "order-preserving bijection ⟺ conformal isometry that keeps the direction of time",
+   "status": "proved",
+   "scope": "continuum; open sets, C¹ map assumed, strongly causal",
+   "theorems": [
+    {
+     "name": "isCausalIso_iff",
+     "file": "PhysProof/Physics/QFT/Axioms/MinkowskiCausalRigidity.lean",
+     "line": 506,
+     "where": "main",
+     "says": "flat 4D, no smoothness assumed",
+     "mainLine": 506
+    },
+    {
+     "name": "chronology_iff_conformal",
+     "file": "PhysProof/Physics/Gravity/NullConeConformalIff.lean",
+     "line": 50,
+     "where": "main",
+     "says": "curved",
+     "mainLine": 50
+    }
+   ],
+   "assumes": [
+    "Curved case: the map is already continuously differentiable"
+   ],
+   "gap": "The general theorem without smoothness (Malament) is a placeholder axiom here.",
+   "near": [],
+   "exp": {
+    "kind": "math",
+    "text": "Mathematics.",
+    "src": []
+   },
+   "lit": [
+    "mal",
+    "hkm"
+   ],
+   "tested": [],
+   "plain": "Knowing only who can influence whom already fixes the shape of spacetime, everything except the scale."
+  },
+  {
+   "id": "B3",
+   "track": "causal",
+   "a": "Light cones",
+   "b": "Full metric",
+   "claim": "order + volume ⟹ metric",
+   "status": "special",
+   "scope": "flat 2D; dense families in flat 4D",
+   "theorems": [
+    {
+     "name": "order_plus_number_eq_geometry",
+     "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+     "line": 361,
+     "where": "main",
+     "says": "",
+     "mainLine": 361
+    },
+    {
+     "name": "dense_same_order_unique_poincare_minkowski_of_diamond_volume",
+     "file": "PhysProof/Foundations/Pregeometry/HauptvermutungMinkowskiVolume.lean",
+     "line": 102,
+     "where": "main",
+     "says": "",
+     "mainLine": 102
+    }
+   ],
+   "assumes": [],
+   "gap": "Flat spacetime only.",
+   "near": [],
+   "exp": {
+    "kind": "math",
+    "text": "Mathematics.",
+    "src": []
+   },
+   "lit": [
+    "blms"
+   ],
+   "tested": [],
+   "plain": "Order gives the shape, counting gives the size. Together they give the geometry, proved here for flat spacetime."
+  },
+  {
+   "id": "B4",
+   "track": "causal",
+   "a": "Random points",
+   "b": "Dimension and volume",
+   "claim": "order fraction ⟶ 1/2 a.s. in 2D,  Var N = ρV",
+   "status": "special",
+   "scope": "2D diamond; Poisson process in flat 4D",
+   "theorems": [
+    {
+     "name": "ae_prefixFraction_tendsto",
+     "file": "PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean",
+     "line": 179,
+     "where": "main",
+     "says": "",
+     "mainLine": 179
+    },
+    {
+     "name": "countingMeasureLaw_cover",
+     "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean",
+     "line": 195,
+     "where": "main",
+     "says": "no preferred direction",
+     "mainLine": 195
+    }
+   ],
+   "assumes": [
+    "The points are already scattered in a given spacetime"
+   ],
+   "gap": "In 4D nothing is proved about random points, only the value of the known formula: 1/20 pairs per N², against 1/4 in 2D.",
+   "near": [],
+   "exp": {
+    "kind": "math",
+    "text": "Simulation in H5; no preferred direction bears on H4.",
+    "src": []
+   },
+   "lit": [
+    "blms"
+   ],
+   "tested": [
+    "H4",
+    "H5"
+   ],
+   "plain": "Scatter dots at random in spacetime, forget where they were, keep only who came before whom. The dimension can be read off again."
+  },
+  {
+   "id": "B5",
+   "track": "causal",
+   "a": "Spacetime-like order",
+   "b": "One spacetime",
+   "claim": "Hauptvermutung: two faithful embeddings ⟹ nearly isometric",
+   "status": "conjecture",
+   "scope": "",
+   "theorems": [
+    {
+     "name": "infinite_chain_inequivalent_order_embeddings_minkowski",
+     "file": "PhysProof/Foundations/Pregeometry/HauptvermutungNeedsDensityMinkowski.lean",
+     "line": 103,
+     "where": "main",
+     "says": "order alone is not enough for sparse sets",
+     "mainLine": 103
+    }
+   ],
+   "assumes": [],
+   "gap": "A placeholder axiom here (HauptvermutungHolds), open in the literature. A statistical version was proved in 2025.",
+   "near": [],
+   "exp": {
+    "kind": "math",
+    "text": "Mathematics.",
+    "src": []
+   },
+   "lit": [
+    "blms",
+    "ordnum"
+   ],
+   "tested": [],
+   "plain": "The central conjecture of this road: a discrete order can come from essentially one spacetime only. Nobody has proved it."
+  },
+  {
+   "id": "B6",
+   "track": "causal",
+   "a": "Causal order",
+   "b": "Spacetime-like order",
+   "claim": "dynamics ⟹ manifold-like",
+   "status": "missing",
+   "scope": "",
+   "theorems": [
+    {
+     "name": "GrowthLaw.existsUnique_couplings",
+     "file": "PhysProof/Foundations/Pregeometry/SequentialGrowthClassification.lean",
+     "line": 845,
+     "where": "main",
+     "says": "classifies the classical growth rules",
+     "mainLine": 845
+    },
+    {
+     "name": "productOrder_fraction_tendsto_zero",
+     "file": "PhysProof/Foundations/Pregeometry/ThreeLayerOrdersDimension.lean",
+     "line": 117,
+     "where": "main",
+     "says": "the obstacle: almost no order fits into flat 2D",
+     "mainLine": 117
+    }
+   ],
+   "assumes": [],
+   "gap": "Counted fairly, almost all large orders have three layers and look like no spacetime. Some rule must suppress them. For two layers this is shown in the literature, in general not.",
+   "near": [],
+   "exp": {
+    "kind": "none",
+    "text": "",
+    "src": []
+   },
+   "lit": [
+    "lc"
+   ],
+   "tested": [],
+   "plain": "Pick a large order at random and it looks nothing like a spacetime. Something has to select the rare good ones. What does that is unknown."
+  },
+  {
+   "id": "B7",
+   "track": "causal",
+   "a": "Counting noise",
+   "b": "Cosmological constant",
+   "claim": "⟨Λ⟩ = 0,  ΔΛ ~ 1/√V",
+   "status": "conjecture",
+   "scope": "",
+   "theorems": [
+    {
+     "name": "PoissonCount.count_variance",
+     "file": "PhysProof/Foundations/Pregeometry/PoissonCount.lean",
+     "line": 135,
+     "where": "main",
+     "says": "Var N = ρV",
+     "mainLine": 135
+    },
+    {
+     "name": "PoissonSpatial.variance_noisePerVolume",
+     "file": "PhysProof/Foundations/Pregeometry/CountingNoise.lean",
+     "line": 129,
+     "where": "noise",
+     "says": "the noise per volume has variance ρ/V"
+    },
+    {
+     "name": "PoissonSpatial.covariance_noisePerVolume_of_subset",
+     "file": "PhysProof/Foundations/Pregeometry/CountingNoise.lean",
+     "line": 121,
+     "where": "noise",
+     "says": "for a region inside a larger one the covariance is ρ over the larger volume"
+    },
+    {
+     "name": "CountingNoisePersistence.noise_persistence",
+     "file": "PhysProof/Foundations/Pregeometry/CountingNoisePersistence.lean",
+     "line": 161,
+     "where": "noise",
+     "says": "chance that the noise stays within a fraction ε while the volume grows; a Gaussian pair is assumed, not derived from the counts"
+    }
+   ],
+   "assumes": [
+    "Λ and volume are conjugate",
+    "The mean of Λ is zero"
+   ],
+   "gap": "The one place on this map where an information picture gives a number of its own. Two readings of the grain size conflict: horizon molecules with S = A/4 need 0.60 to 0.83 Planck lengths, depending on the definition of a molecule; our fit of a constant plus noise allows only grains above 12.6 (95%). That holds only if the noise strength means a length, α = (ℓp/ℓ)²/2, a reading its authors take with a grain of salt. It is a conflict between added assumptions, not a refutation of causal sets.",
+   "near": [],
+   "exp": {
+    "kind": "against",
+    "text": "Our own test, rule fixed beforehand: with a mean of zero, noise as the whole of dark energy (Model 1 of Ahmed et al. 2004) is strongly disfavoured by DESI DR2 and Pantheon+, ln B = −10.4 against a constant Λ; with other supernova samples −6 to −11. That rules against this model, not against causal sets. A constant Λ plus small noise remains possible. Not checked by anyone outside the project.",
+    "src": []
+   },
+   "lit": [
+    "ahmed",
+    "sorkin",
+    "dny",
+    "homsak",
+    "barton"
+   ],
+   "tested": [
+    "H1",
+    "H8"
+   ],
+   "plain": "If spacetime is made of counted grains, the count jitters, and the jitter would look like dark energy. This can fail against data, and in its simplest form it just did, in our own test. That a link can fail is what makes it science."
+  },
+  {
+   "id": "B8",
+   "track": "causal",
+   "a": "Causal set",
+   "b": "Wave equation",
+   "claim": "E[B_ρ φ] ⟶ □φ − ½Rφ",
+   "status": "special",
+   "scope": "mean only; flat 4D, conformally flat 2D",
+   "theorems": [
+    {
+     "name": "expected_tipDAlembertian_tendsto_conformallyFlat2d",
+     "file": "PhysProof/Foundations/Pregeometry/ConformallyFlatHeadline.lean",
+     "line": 25,
+     "where": "main",
+     "says": "",
+     "mainLine": 25
+    },
+    {
+     "name": "expected_sprinkledOperator_tendsto_waveOperator_minkowski",
+     "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerFourDimensionalExpectation.lean",
+     "line": 142,
+     "where": "main",
+     "says": "",
+     "mainLine": 142
+    }
+   ],
+   "assumes": [],
+   "gap": "Averages over many random sets. For a single set the fluctuations grow with density unless they are smeared.",
+   "near": [],
+   "exp": {
+    "kind": "none",
+    "text": "",
+    "src": []
+   },
+   "lit": [
+    "bd"
+   ],
+   "tested": [],
+   "plain": "Averaged over many random scatterings, the dots carry waves and even feel curvature. A single scattering is noisy."
+  },
+  {
+   "id": "B9",
+   "track": "causal",
+   "a": "Full metric",
+   "b": "Einstein’s equation",
+   "claim": "S_BD ⟶ (1/16πG)∫R√−g",
+   "status": "missing",
+   "scope": "",
+   "theorems": [],
+   "assumes": [],
+   "gap": "benincasaDowkerAction is a definition. No limit to the Einstein–Hilbert action is proved, and no variation of it.",
+   "near": [
+    {
+     "name": "benincasaDowkerAction",
+     "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+     "line": 68,
+     "where": "main",
+     "says": "",
+     "mainLine": 68
+    }
+   ],
+   "exp": {
+    "kind": "none",
+    "text": "",
+    "src": []
+   },
+   "lit": [
+    "bd"
+   ],
+   "tested": [],
+   "plain": "Where this road would reach gravity: the action of the dots should become Einstein’s action. Defined, not proved."
+  }
+ ],
+ "road": {
+  "main": [
+   "L01",
+   "L02",
+   "L03",
+   "L06",
+   "L07",
+   "L08",
+   "L09",
+   "L10",
+   "L14",
+   "L15",
+   "L19",
+   "L16",
+   "L17",
+   "L18"
+  ],
+  "causal": [
+   "B1",
+   "B6",
+   "B5",
+   "B2",
+   "B3",
+   "B9"
+  ]
+ },
+ "joints": [
+  {
+   "id": "J01",
+   "between": [
+    "L01",
+    "L03"
+   ],
+   "title": "Axioms about what?",
+   "text": "The information axioms speak of operational theories: preparations, tests, wires. The library speaks of MState d, a complex density matrix. A type for single yes-or-no systems (StateSpace), with density matrices as one case, is compiled but not in the library yet. Pairs of systems are missing, so L01 still cannot be stated in full.",
+   "fix": "Extend it to pairs and transformations, then prove that the axioms give an equivalence with MState d."
+  },
+  {
+   "id": "J02",
+   "between": [
+    "L03",
+    "L08"
+   ],
+   "title": "Matrices and regions",
+   "text": "Sᵥₙ and qRelativeEnt take finite matrices. A region of a field has no density matrix; its entropy is infinite.",
+   "fix": "Araki’s relative entropy for von Neumann algebras, with qRelativeEnt as the matrix case."
+  },
+  {
+   "id": "J03",
+   "between": [
+    "L08",
+    "L09"
+   ],
+   "title": "Two flows that never meet",
+   "text": "CanonicalTomita has the modular flow of an abstract vector. The free field has boosts. No theorem says that the vacuum is cyclic and separating for a wedge, or that its modular flow is the boost.",
+   "fix": "Bisognano–Wichmann for the free field."
+  },
+  {
+   "id": "J04",
+   "between": [
+    "L03",
+    "L10"
+   ],
+   "title": "Two entropies, one letter",
+   "text": "S = −tr ρ log ρ and S := A/4 are different definitions, in different units (A/4 in one file, A/4G in another). No theorem mentions both.",
+   "fix": "None known. This is the open problem of what the horizon counts."
+  },
+  {
+   "id": "J05",
+   "between": [
+    "L07",
+    "L14"
+   ],
+   "title": "Five spacetimes",
+   "text": "An order with any set function (LorentzianManifold), MinkowskiSpace, metric fields on open sets (NullCone), conformally flat regions in 1+1D, and two forms at one point (JacobsonData). Results do not carry over from one to the next.",
+   "fix": "One type of metric field; the others as cases of it."
+  },
+  {
+   "id": "J06",
+   "between": [
+    "L14",
+    "L15"
+   ],
+   "title": "A curvature without a metric",
+   "text": "JacobsonData.ricci is any symmetric form. The theorem would hold for forms that are the curvature of nothing.",
+   "fix": "Compiled, not in the library yet: ricci from the Christoffel symbols of a metric (ContractedBianchi).",
+   "closed": true
+  },
+  {
+   "id": "J07",
+   "between": [
+    "L12",
+    "L14"
+   ],
+   "title": "Circle",
+   "text": "The covariant entropy bound has Einstein’s equation among its hypotheses. In a derivation of gravity it would assume the result.",
+   "fix": "Leave it out of the main chain, as here."
+  },
+  {
+   "id": "J08",
+   "between": [
+    "L01",
+    "L16"
+   ],
+   "title": "A chain in name only",
+   "text": "ClassicalityToGravityChain puts a quantum system and Jacobson’s data side by side in one structure. Nothing connects the two; the example is empty flat space.",
+   "fix": "Replace by a statement with a shared object, or rename."
+  },
+  {
+   "id": "J09",
+   "between": [
+    "B1",
+    "B2"
+   ],
+   "title": "Points without a metric",
+   "text": "In the causal files a spacetime is a partial order with a number called dim and an arbitrary set function called volume. countingSpacetime sets dim := 4 by hand.",
+   "fix": "Embeddings into real metric fields."
+  }
+ ],
+ "plain": [
+  "Can gravity be derived from information? The page draws the two known roads and marks every step for what it is. Press SEND SIGNAL: the light runs as far as the steps you accept will carry it.",
+  "Three steps on the upper road (L06, L14, L16) are proofs that the computer has checked and a second Claude session has read, but they are not in the library yet. They carry their own mark and do not count as proved until they are in.",
+  "With proofs alone the light does not leave the station. The first step, from rules about information to quantum theory, was done by others on paper and is not in this library.",
+  "Accept the waiting proofs, published papers and four assumptions as well, and the upper road does reach Einstein’s equation. The four assumptions are the price: the rule that turns quantum states into chances; a spacetime that is already there; a temperature for every tiny horizon in it, with heat equal to temperature times entropy and entropy equal to area; and energy that is conserved at every point. Gravity enters with the third.",
+  "So the upper road shows that gravity is what you get when heat, entropy and horizons fit together. It does not show that space itself is made of information. The lower road tries that, and it has two holes and an unproved conjecture.",
+  "Neither road yet gives a confirmed number that differs from the physics we already have."
+ ],
+ "sources": {
+  "hardy": {
+   "label": "Hardy 2001",
+   "url": "https://arxiv.org/abs/quant-ph/0101012",
+   "note": "five axioms give finite-dimensional quantum theory; continuity excludes the classical case"
+  },
+  "cdp": {
+   "label": "Chiribella, D’Ariano, Perinotti 2011",
+   "url": "https://doi.org/10.1103/PhysRevA.84.012311",
+   "note": "five informational axioms plus purification"
+  },
+  "mm": {
+   "label": "Masanes, Müller 2011",
+   "url": "https://doi.org/10.1088/1367-2630/13/6/063001",
+   "note": ""
+  },
+  "jac95": {
+   "label": "Jacobson 1995",
+   "url": "https://doi.org/10.1103/PhysRevLett.75.1260",
+   "note": "the argument followed here"
+  },
+  "jac16": {
+   "label": "Jacobson 2016",
+   "url": "https://doi.org/10.1103/PhysRevLett.116.201101",
+   "note": "entanglement equilibrium; needs a conjecture for non-conformal fields"
+  },
+  "cgm": {
+   "label": "Casini, Galante, Myers 2016",
+   "url": "https://arxiv.org/abs/1601.00528",
+   "note": "the 2016 conjecture fails for operators of dimension at most d/2"
+  },
+  "fau": {
+   "label": "Faulkner et al. 2014",
+   "url": "https://doi.org/10.1007/JHEP03(2014)051",
+   "note": "first law of entanglement plus the area formula give the linearised equation around anti-de Sitter space"
+  },
+  "cas": {
+   "label": "Casini 2008",
+   "url": "https://doi.org/10.1088/0264-9381/25/20/205021",
+   "note": "ΔS ≤ ΔK for a region, from relative entropy"
+  },
+  "bw": {
+   "label": "Bisognano, Wichmann 1975",
+   "url": "https://doi.org/10.1063/1.522605",
+   "note": ""
+  },
+  "bek": {
+   "label": "Bekenstein 1973",
+   "url": "https://doi.org/10.1103/PhysRevD.7.2333",
+   "note": ""
+  },
+  "haw": {
+   "label": "Hawking 1975",
+   "url": "https://doi.org/10.1007/BF02345020",
+   "note": ""
+  },
+  "bch": {
+   "label": "Bardeen, Carter, Hawking 1973",
+   "url": "https://doi.org/10.1007/BF01645742",
+   "note": ""
+  },
+  "hawarea": {
+   "label": "Hawking 1971",
+   "url": "https://doi.org/10.1103/PhysRevLett.26.1344",
+   "note": "area theorem"
+  },
+  "gw": {
+   "label": "LIGO, Virgo, KAGRA 2025, GW250114",
+   "url": "https://arxiv.org/abs/2509.08054",
+   "note": "area increase at 4.4σ, 3.4σ or more over the cuts used; assumes Kerr black holes"
+  },
+  "cassini": {
+   "label": "Bertotti, Iess, Tortora 2003",
+   "url": "https://doi.org/10.1038/nature01997",
+   "note": "γ = 1 + (2.1 ± 2.3)·10⁻⁵"
+  },
+  "bec": {
+   "label": "Muñoz de Nova et al. 2019",
+   "url": "https://doi.org/10.1038/s41586-019-1241-0",
+   "note": "sound waves in a condensate, T = 0.35 nK as predicted; no gravity involved"
+  },
+  "cew": {
+   "label": "Casini, Huerta 2022",
+   "url": "https://arxiv.org/abs/2201.13310",
+   "note": "entropy of a region is infinite in field theory; modular flow of a wedge is the boost"
+  },
+  "love": {
+   "label": "Lovelock 1971",
+   "url": "https://doi.org/10.1063/1.1665613",
+   "note": ""
+  },
+  "hkm": {
+   "label": "Hawking, King, McCarthy 1976",
+   "url": "https://doi.org/10.1063/1.522874",
+   "note": ""
+  },
+  "mal": {
+   "label": "Malament 1977",
+   "url": "https://doi.org/10.1063/1.523436",
+   "note": ""
+  },
+  "blms": {
+   "label": "Bombelli, Lee, Meyer, Sorkin 1987",
+   "url": "https://doi.org/10.1103/PhysRevLett.59.521",
+   "note": ""
+  },
+  "bd": {
+   "label": "Benincasa, Dowker 2010",
+   "url": "https://doi.org/10.1103/PhysRevLett.104.181301",
+   "note": ""
+  },
+  "lc": {
+   "label": "Loomis, Carlip 2017",
+   "url": "https://arxiv.org/abs/1709.00064",
+   "note": "two-level orders suppressed in the path sum; the general case is open"
+  },
+  "ordnum": {
+   "label": "Spacetime reconstruction by order and number, 2025",
+   "url": "https://arxiv.org/abs/2507.01907",
+   "note": "a statistical version is proved; the Hauptvermutung stays open"
+  },
+  "unruhsim": {
+   "label": "Trapped-ion simulation, 2025",
+   "url": "https://arxiv.org/abs/2510.23050",
+   "note": "calls the acceleration needed for direct observation prohibitively large"
+  },
+  "ahmed": {
+   "label": "Ahmed, Dodelson, Greene, Sorkin 2004",
+   "url": "https://arxiv.org/abs/astro-ph/0209274",
+   "note": "the model tested"
+  },
+  "realexp": {
+   "label": "Network test 2022",
+   "url": "https://doi.org/10.1103/PhysRevLett.128.040402",
+   "note": "one version with real numbers excluded"
+  },
+  "realalt": {
+   "label": "Real-number versions 2026",
+   "url": "https://arxiv.org/abs/2603.19208",
+   "note": ""
+  },
+  "bchm": {
+   "label": "Blanco, Casini, Hung, Myers 2013",
+   "url": "https://doi.org/10.1007/JHEP08%282013%29060",
+   "note": "ΔS = ΔH at first order, from relative entropy"
+  },
+  "sorkin": {
+   "label": "Sorkin 2007",
+   "url": "https://doi.org/10.1063/1.2823750",
+   "note": ""
+  },
+  "dny": {
+   "label": "Das, Nasiri, Yazdi 2023",
+   "url": "https://arxiv.org/abs/2304.03819",
+   "note": "Eq. 3.9: noise strength as a grain size"
+  },
+  "homsak": {
+   "label": "Homšak, Veroni 2024",
+   "url": "https://arxiv.org/abs/2404.11670",
+   "note": "Eq. 44: 0.603 ± 0.003 Planck lengths from black hole entropy"
+  },
+  "barton": {
+   "label": "Horizon molecules, 2019",
+   "url": "https://arxiv.org/abs/1909.08620",
+   "note": "coefficient √3/10 in 4D, which gives 0.83 Planck lengths by our arithmetic"
+  },
+  "mazurek": {
+   "label": "Mazurek et al. 2021",
+   "url": "https://arxiv.org/abs/1710.05948",
+   "note": ""
+  },
+  "alm": {
+   "label": "Ambainis et al. 2008",
+   "url": "https://arxiv.org/abs/0810.2937",
+   "note": ""
+  },
+  "aziz": {
+   "label": "Aziz, Howl 2025",
+   "url": "https://doi.org/10.1038/s41586-025-09595-7",
+   "note": "disputes that entanglement would show quantum gravity"
+  },
+  "dibiagio": {
+   "label": "Di Biagio 2025",
+   "url": "https://arxiv.org/abs/2511.02683",
+   "note": "disputes the mediator assumption"
+  },
+  "marlettovedral": {
+   "label": "Marletto, Vedral 2025",
+   "url": "https://arxiv.org/abs/2510.19969",
+   "note": "defend it"
+  },
+  "krisnanda": {
+   "label": "Krisnanda et al. 2017",
+   "url": "https://doi.org/10.1103/PhysRevLett.119.120402",
+   "note": "a classical mediator cannot entangle, also in continuous time"
+  },
+  "bose17": {
+   "label": "Bose et al. 2017",
+   "url": "https://doi.org/10.1103/PhysRevLett.119.240401",
+   "note": "proposes the experiment"
+  },
+  "mv17": {
+   "label": "Marletto, Vedral 2017",
+   "url": "https://doi.org/10.1103/PhysRevLett.119.240402",
+   "note": "proposes it too, with the mediator argument"
+  },
+  "zrz": {
+   "label": "Zwolak, Riedel, Zurek 2014",
+   "url": "https://doi.org/10.1103/PhysRevLett.112.140406",
+   "note": "redundant records and lost coherence, close to this bound"
+  },
+  "mt": {
+   "label": "Mandelstam, Tamm 1945",
+   "url": "https://doi.org/10.1007/978-3-642-74626-0_8",
+   "note": "reprint"
+  },
+  "holometer": {
+   "label": "Chou et al. 2017",
+   "url": "https://arxiv.org/abs/1703.08503",
+   "note": "Holometer"
+  },
+  "ness": {
+   "label": "Ness et al. 2021",
+   "url": "https://doi.org/10.1126/sciadv.abj9119",
+   "note": ""
+  },
+  "ml98": {
+   "label": "Margolus, Levitin 1998",
+   "url": "https://doi.org/10.1016/S0167-2789(98)00054-2",
+   "note": ""
+  },
+  "zhu": {
+   "label": "Zhu et al. 2025",
+   "url": "https://arxiv.org/abs/2504.00781",
+   "note": ""
+  }
+ }
+}
