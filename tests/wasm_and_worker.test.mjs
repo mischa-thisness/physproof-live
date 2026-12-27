@@ -4523,7 +4523,7 @@ test('Live feed & HUD v0.17.12: smooth FLIP slide-fade arrival, collapsible live
 
   // 3. HUD: large number and its chart on one line, label above, two caption lines below.
   //    That no number is cut off is measured in Chrome, in tests/ui_bugs.test.mjs.
-  assert.ok(cssSrc.includes('.hud-cells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) 24px'));
+  assert.ok(cssSrc.includes('.hud-cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,.95fr) minmax(0,1.2fr) repeat(2,minmax(0,1fr)) 24px'));
   assert.ok(cssSrc.includes('.hud-cells .v{grid-area:2/1;font-size:var(--fs-xl)') && cssSrc.includes('.hud-cells .hud-svg{grid-area:2/2;height:30px}'));
 });
 
