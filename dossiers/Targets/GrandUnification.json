@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": true,
     "adversarial_guards": [],
-    "audit_notes": "BekensteinVerificationBoundHolds.placeholder retired via casini_bekenstein_from_relative_entropy with the condition 0 < R on the radius parameter; grand_unified_bootstrap is placeholder-free."
+    "audit_notes": "`BekensteinVerificationBoundHolds.placeholder` is a proved theorem, despite its name, under the condition 0 < R on the radius. The mass gap clause rests on the Yang-Mills axiom."
   },
   "literature": {
     "bib_keys": [
@@ -48,7 +48,7 @@
         }
       ]
     },
-    "hypothesis_delta": "Transfers SU(n) simplicity to Mathlib.",
+    "hypothesis_delta": "Transfers simplicity to Mathlib's SU(n).",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
       "mathlib4": "Matrix groups.",
@@ -119,5 +119,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Retire remaining YM bootstrap axioms."
+  "open_next_step": "Remove the Yang-Mills axiom."
 }

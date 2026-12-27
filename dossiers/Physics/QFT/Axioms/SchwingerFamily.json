@@ -77,7 +77,7 @@
   },
   "pedagogy": {
     "physical_picture": "A vector field turns with the coordinates, so its correlations must turn too. Going back to real time, each time component picks up a factor i.",
-    "paper_vs_kernel_trap": "`FamilyReconstruction` reads like the Osterwalder-Schrader theorem. It is a statement about tensor fields that the library assumes and does not prove.",
+    "paper_vs_kernel_trap": "`FamilyReconstruction` reads like the Osterwalder-Schrader theorem. It is only a definition here; the proof is in `Reconstruction/Theorem`.",
     "key_equation_ascii": "S_n(R f) = sum rep(R) S_n(f), |S(Theta f x T_t g) - S(f) S(g)| <= C exp(-Delta t)",
     "glossary_anchors": [
       "aqft-wightman"

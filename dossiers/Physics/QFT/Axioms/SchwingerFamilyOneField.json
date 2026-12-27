@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "A scalar field looks the same after a rotation, so its rotation matrix is the number 1.",
-    "paper_vs_kernel_trap": "`FamilyReconstruction.oneField` is a proof that one statement implies another. The reconstruction itself is still assumed.",
+    "paper_vs_kernel_trap": "`FamilyReconstruction.oneField` is a proof that one statement implies another. The reconstruction itself is proved in `Reconstruction/Theorem`.",
     "key_equation_ascii": "FamilyReconstruction -> one-field reconstruction",
     "glossary_anchors": [
       "aqft-wightman"

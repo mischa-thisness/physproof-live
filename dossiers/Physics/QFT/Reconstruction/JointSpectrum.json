@@ -36,7 +36,7 @@
       "direct_formalized_source": {
         "bib_key": "StreaterWightman1964",
         "ref": "Benjamin (1964)",
-        "role": "Reconstruction from vacuum expectation values"
+        "role": "Joint spectrum of translations"
       },
       "modern_refinements": []
     },
@@ -85,7 +85,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Commuting groups",
-      "formal_binder": "(h : Commuting U)",
+      "formal_binder": "(hG : Commuting G)",
       "what_breaks_if_dropped": "Without commutation the product of the projections is not a projection.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,

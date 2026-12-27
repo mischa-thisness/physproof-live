@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Standard axioms only. The complex representation is fixed by three conditions; `IsLorentzForm.unique` in `Theorem` proves that. Tensor types only, no spinors."
+    "audit_notes": "Standard axioms only. The complex representation is fixed by two conditions, polynomial entries and its values on rotations; `IsLorentzForm.unique` in `Theorem` proves that. Tensor types only, no spinors."
   },
   "literature": {
     "bib_keys": [

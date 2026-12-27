@@ -86,7 +86,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Linear growth",
-      "formal_binder": "(hA : FamilyOSAxioms T S)",
+      "formal_binder": "(h : IsComplexFamily d rep S)",
       "what_breaks_if_dropped": "The iterated Schwarz bound no longer converges to one.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
@@ -105,10 +105,10 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Bridge.exists_familyHilbert",
-    "informal_claim": "A tensor family has a Hilbert space with contracting time shifts and unitary space shifts.",
+    "informal_claim": "A tensor family has a Hilbert space on which forward time shifts and space shifts have norm at most one.",
     "key_tactic_idioms": [
-      "inner_mul_le_norm_mul_norm",
-      "DirectSum"
+      "norm_inner_le_norm",
+      "CFC.nnrpow"
     ],
     "anti_goodhart_lesson": "Say where the growth condition is used.",
     "difficulty_tier": "grad_research"

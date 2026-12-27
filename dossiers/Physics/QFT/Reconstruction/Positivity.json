@@ -86,7 +86,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Reflection positivity",
-      "formal_binder": "(hA : FamilyOSAxioms T S)",
+      "formal_binder": "(h : IsComplexFamily 3 (complexRep T) S)",
       "what_breaks_if_dropped": "The reconstructed form can be negative and there is no Hilbert space.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,

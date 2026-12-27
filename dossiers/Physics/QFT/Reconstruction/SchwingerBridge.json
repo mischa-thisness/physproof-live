@@ -75,8 +75,8 @@
   },
   "pedagogy": {
     "physical_picture": "Correlations measured with real probes already determine those with complex ones.",
-    "paper_vs_kernel_trap": "The Schwinger functions stay real on real test functions, but the growth constant changes when they are extended to complex ones. Only the form of the bound is kept.",
-    "key_equation_ascii": "S(f + i g) = S(f) + i S(g)",
+    "paper_vs_kernel_trap": "Fields odd under time reflection get factors of i. The constants and the power of n! in the growth bound change.",
+    "key_equation_ascii": "S_c(f + i g) = w^-1 (S(f) + i S(g)), w = product of 1 or i",
     "glossary_anchors": [
       "aqft-wightman",
       "spectral-gap"
@@ -85,7 +85,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Real Schwinger functions",
-      "formal_binder": "(hA : FamilyOSAxioms T S)",
+      "formal_binder": "(h : FamilyOSAxioms T S)",
       "what_breaks_if_dropped": "The complex extension would not be compatible with complex conjugation.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
@@ -106,7 +106,7 @@
     "headline_decl": "PhysProof.Bridge.complexFamily_of",
     "informal_claim": "A real tensor family that meets the axioms extends to a complex one with the same properties.",
     "key_tactic_idioms": [
-      "ContinuousLinearMap.restrictScalars",
+      "SchwartzMap.postcompCLM",
       "SchwartzMap.compCLMOfContinuousLinearEquiv"
     ],
     "anti_goodhart_lesson": "When a hypothesis is stated for real data, prove the complex version instead of assuming it.",

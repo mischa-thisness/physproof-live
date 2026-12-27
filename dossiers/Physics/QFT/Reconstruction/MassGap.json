@@ -105,7 +105,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Gap.hasMassGap",
-    "informal_claim": "A reconstructed theory with Euclidean decay at rate Delta has a mass gap of at least Delta.",
+    "informal_claim": "A nontrivial reconstructed theory with Euclidean decay at rate Delta has a mass gap of at least Delta.",
     "key_tactic_idioms": [
       "MeasureTheory.Measure",
       "Submodule.span_induction",
