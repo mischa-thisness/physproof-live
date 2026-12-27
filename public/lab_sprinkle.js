@@ -8,7 +8,7 @@ const LIMIT = 'PhysProof.Foundations.Pregeometry.BenincasaDowkerTwoDimensionalLi
 const WAVE = 'PhysProof.Foundations.Pregeometry.BenincasaDowkerTwoDimensionalDAlembertian';
 const RUN_BLOCK = 10_000;
 const RUN_MOST = 100_000;
-const GRID_TARGET = 4000;
+const GRID_TARGET = 1000;
 const TIP_TARGET = 100_000;
 const SLICE_MS = 7;
 const REDRAW_MS = 250;
@@ -261,7 +261,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     charts.append(box);
     return node;
   };
-  const curve = chart('sp-curve', 'MEAN OF S AGAINST ρV', 'Green: 1 − e^(−ρV), proved for every ρV ≥ 0. Dashed: limit 1. Amber: sample means ± 1 s.e. of 4,000 sprinklings each; bars that leave the frame are cut.', 'Mean of S', 'PROVED CURVE, SAMPLED POINTS', 'E[S] = 1 − e^(−ρV) with Monte Carlo means at 14 values of ρV. The bars are ± 1 standard error and grow with ρV because the scatter of S grows.', 'The average quickly settles at 1. The measured points get less certain on the right, because single results scatter more.');
+  const curve = chart('sp-curve', 'MEAN OF S AGAINST ρV', 'Green: 1 − e^(−ρV), proved for every ρV ≥ 0. Dashed: limit 1. Amber: sample means ± 1 s.e. of 1,000 sprinklings each; bars that leave the frame are cut.', 'Mean of S', 'PROVED CURVE, SAMPLED POINTS', 'E[S] = 1 − e^(−ρV) with Monte Carlo means at 14 values of ρV. The bars are ± 1 standard error and grow with ρV because the scatter of S grows.', 'The average quickly settles at 1. The measured points get less certain on the right, because single results scatter more.');
   const spread = chart('sp-spread', 'SCATTER OF SINGLE SPRINKLINGS', 'Sample standard deviation of S, both axes logarithmic. The Lean files prove no statement about this growth. Convergence of the mean does not make a single sprinkling converge.', 'Standard deviation of S', 'MONTE CARLO', 'Sample standard deviation s of S over the same sprinklings. Variance is not treated in the Lean files.', 'With more points, single results lie further from the average, not closer.');
   const wave = chart('sp-wave', 'DISCRETE d’ALEMBERTIAN AT THE TIP', 'unitDiamond, V = 1/2, φ = (t² − x²)². Green: proved finite-ρ integral, evaluated numerically. Dashed: proved limit −16 = (−∂ₜ² + ∂ₓ²)φ(1, 0). Amber: sample means ± 1 s.e. of 100,000 sprinklings each.', 'E[Bφ] at the future tip', 'PROVED CURVE AND LIMIT, SAMPLED POINTS', 'B φ(q) = 2ρ(−φ(q) + 2Σ_{L₀}φ − 4Σ_{L₁}φ + 2Σ_{L₂}φ) with q the future tip. Its mean is given by expected_discreteDAlembertian2d_integral, its limit by quarticWaveField_dalembertian_tendsto.', 'A wave operator built only from counting neighbours in the past. On average it approaches the usual one; single sprinklings scatter very widely.');
   means.append(scroll, charts);
