@@ -2468,7 +2468,8 @@ test('v0.13.12 live audit hardening: zombie build R2 dedupe, compact GET / boot,
   assert.ok(appSrc.includes('hydrateAllTelemetryHistory(maxPages = Infinity)') && appSrc.includes('scheduleBuildTelemetryRender'));
 
   // P1-3 & P2-1: Font metric overrides, CLS min-heights, and 1280x800 wrapping on #os & #live
-  assert.ok(cssSrc.includes('ascent-override:') && cssSrc.includes('descent-override:') && cssSrc.includes('min-height: 290px;'));
+  assert.ok(cssSrc.includes('ascent-override:') && cssSrc.includes('descent-override:'));
+  assert.ok(fs.readFileSync(path.join(ROOT, 'public', 'telemetry_viz.css'), 'utf8').includes('.build-panel{min-height: 290px;'));
   assert.ok(cssSrc.includes('#riscv-view .graph-bar') && cssSrc.includes('flex-wrap: wrap;'));
   assert.ok(cssSrc.includes('container-type: inline-size;') && !/\sstyle\s*=\s*["']/i.test(htmlSrc));
 
@@ -5800,9 +5801,9 @@ test('v0.18.48 telemetry SVG iconography, state/country flags, zero-whitespace m
 
   assert.ok(htmlSrc.includes('id="tel-scope-bar"') && htmlSrc.includes('id="tel-scope-compute"') && htmlSrc.includes('id="tel-scope-web"'));
   assert.ok(htmlSrc.includes('data-tel-scope="all"') && htmlSrc.includes('<th>COMPILED LEAN MODULE</th>'));
-  assert.ok(liveSrc.includes('build-inst-banner') && liveSrc.includes('REQUESTED BUILD TARGETS') && liveSrc.includes('ROOT TARGETS (') && liveSrc.includes('build-mod-role is-root'));
+  assert.ok(liveSrc.includes('build-spec-cell') && liveSrc.includes('REQUESTED BUILD TARGETS') && liveSrc.includes('ROOT TARGETS (') && liveSrc.includes('build-mod-role is-root'));
   assert.ok(telSrc.includes('setTelScope') && telSrc.includes('#telemetry/compute') && telSrc.includes('#telemetry/web') && telSrc.includes('createGeoFlagPair'));
-  assert.ok(vizCss.includes('.tel-view[data-tel-scope="compute"] .tel-colab-hero{max-height:none;flex:1 1 auto}') && vizCss.includes('.build-inst-banner{'));
+  assert.ok(vizCss.includes('.tel-view[data-tel-scope="compute"] .tel-colab-hero{max-height:none;flex:1 1 auto}') && vizCss.includes('.build-spec-cell{'));
   assert.ok(appJs.includes('/^#telemetry(?:\\/|$)/'));
   assert.ok(appCss.length <= 160000 && appJs.length <= 132000);
   assert.ok(/ASSET_REV = '\d+\.\d+\.\d+'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v\d+'/.test(workerSrc));

@@ -895,9 +895,7 @@ export function createBuildTelemetryDeck(d) {
     if (!force && sig === lastBuildStackRenderSig) return;
     lastBuildStackRenderSig = sig;
 
-    const headerTitleStr = plan.liveRuns.length >= 2
-      ? `STACKED ACTIVE COMPUTE MACHINES (${plan.liveRuns.length} LIVE STREAMING IN PARALLEL)`
-      : `STACKED COMPUTE MACHINES (${plan.picked.length} FULL-WIDTH RIGS · AUTO-STACKS ALL LIVE MACHINES)`;
+    const headerTitleStr = `STACKED RUNS · ${plan.picked.length}${plan.liveRuns.length ? ` · ${plan.liveRuns.length} LIVE` : ''}`;
 
     const mkMiniSpark = (label, valCls, tipKey = '') => {
       const box = document.createElement('div');
@@ -981,10 +979,7 @@ export function createBuildTelemetryDeck(d) {
       const tgtWrap = document.createElement('span');
       tgtWrap.className = 'bsc-targets';
       tgtWrap.dataset.tipKey = 'colab.spec.targets';
-      const diagTxt = document.createElement('span');
-      diagTxt.className = 'bsc-diag-txt';
-      diagTxt.dataset.tipKey = 'bad.diagnosis';
-      foot.append(tgtWrap, diagTxt);
+      foot.append(tgtWrap);
       card.appendChild(foot);
 
       card.addEventListener('click', () => selectBuildRun(runId));
@@ -1006,7 +1001,6 @@ export function createBuildTelemetryDeck(d) {
         spIo,
         tgtWrap,
         tgtKey: '',
-        diagTxt,
       };
     };
 
@@ -1102,8 +1096,6 @@ export function createBuildTelemetryDeck(d) {
         refs.tgtWrap.replaceChildren(createTelIcon('target', 'tel-ico-sm is-cpu'), document.createTextNode(tgtText));
         refs.tgtWrap.title = tgts.join(' + ');
       }
-      refs.diagTxt.textContent = diag.diagnosis.detail;
-      refs.diagTxt.title = diag.diagnosis.detail;
 
       // Populate time axes synchronously so .rig-spark-axis is never empty for a frame
       if (smps.length >= 2) {
@@ -1162,10 +1154,7 @@ export function createBuildTelemetryDeck(d) {
       hLeft.className = 'bfs-title';
       const hdrTitleTxt = document.createTextNode(headerTitleStr);
       hLeft.append(createTelIcon('split', 'tel-ico-sm is-cpu'), hdrTitleTxt);
-      const hRight = document.createElement('span');
-      hRight.className = 'bfs-sub';
-      hRight.textContent = 'Click any machine to inspect its full Lean modules & deep diagnostics below';
-      hdr.append(hLeft, hRight);
+      hdr.append(hLeft);
       frag.appendChild(hdr);
 
       const cards = new Map();

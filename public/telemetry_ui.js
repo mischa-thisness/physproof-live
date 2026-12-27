@@ -1121,7 +1121,7 @@ export function createTelemetryUi(ctx) {
     };
 
     const makeLatencyDeckCard = (title, hist, labels, edges, q, colorFn, slaVal = 0, tipKey = '') => {
-      const statTxt = q.p50 ? `p50 ${q.p50.toFixed(1)}ms · p95 ${q.p95.toFixed(1)}ms` : `${hist.valid} samples`;
+      const statTxt = `${effectiveCohort.toUpperCase()} · n=${hist.valid}`;
       const { card, ro } = makeCard(title, statTxt, tipKey);
       const padT = 18;
       const plotH = H - padB - padT;
@@ -1132,9 +1132,7 @@ export function createTelemetryUi(ctx) {
       const slotW = (W - X0) / B;
       const bw = Math.max(12, slotW - 5);
       const defaultHtml = () => {
-        ro.replaceChildren(
-          document.createTextNode(`${effectiveCohort.toUpperCase()} · n=${hist.valid}`)
-        );
+        ro.replaceChildren(document.createTextNode(q.p50 ? 'solid p50 · dashed p95' : '0 measured values'));
       };
       defaultHtml();
       for (let i = 0; i < B; i++) {
@@ -1204,13 +1202,13 @@ export function createTelemetryUi(ctx) {
 
     // Card 3: Refresh Rate + GPU / HTTP/3 Capability Bars
     {
-      const { card, ro } = makeCard('DISPLAY HZ · GPU · TRANSPORT', `n=${hzHist.valid} · ${arr.length}`, 'tel.chart.hz');
+      const { card, ro } = makeCard('DISPLAY HZ · GPU · TRANSPORT', `${effectiveCohort.toUpperCase()} · n=${arr.length}`, 'tel.chart.hz');
       const padT = 18;
       const plotH = H - padB - padT;
       const svg = makeSvg();
       const half = Math.floor((W - X0) / 2);
       const setDefaultRo = () => {
-        ro.replaceChildren(document.createTextNode(`refresh rate [Hz] · GPU API, HTTP version`));
+        ro.replaceChildren(document.createTextNode(`refresh rate n=${hzHist.valid} · GPU API · HTTP version`));
       };
       setDefaultRo();
       const leftBars = HZ_LABELS.map((lbl, i) => ({
@@ -1332,6 +1330,7 @@ export function createTelemetryUi(ctx) {
       grid.appendChild(card);
     }
 
+    grid.appendChild(latencyByPop(arr));
     telChartDeckEl.replaceChildren(grid);
   }
 
@@ -1469,7 +1468,7 @@ export function createTelemetryUi(ctx) {
       if (force || sessRenderStart !== 0 || sessRenderEnd !== 0) {
         const td = document.createElement('td');
         td.colSpan = 9;
-        td.textContent = `0 of ${fmtNum(sessionsMap.size)} loaded sessions`;
+        td.textContent = sessionsMap.size ? `0 of ${fmtNum(sessionsMap.size)} loaded sessions` : lastTelSnapshot ? 'ch=telemetry: 0 sessions' : 'ch=telemetry: no snapshot';
         const tr = document.createElement('tr');
         tr.appendChild(td);
         sessionsBody.replaceChildren(tr);
@@ -1510,8 +1509,16 @@ export function createTelemetryUi(ctx) {
     }
   }
 
+  function quantilesOf(vals) {
+    if (telLogStore) return telLogStore.quantiles(vals);
+    const c = vals.filter((v) => v > 0).sort((a, b) => a - b);
+    const p50 = c.length ? c[Math.floor(c.length / 2)] : 0;
+    const p95 = c.length ? c[Math.floor(((c.length - 1) * 95) / 100)] : 0;
+    return { p50, p95 };
+  }
+
   /** TTFB and full load of the loaded sessions for each Cloudflare PoP, most sessions first. */
-  function latencyByPop(arr, quantilesOf) {
+  function latencyByPop(arr) {
     const byPop = new Map();
     for (const s of arr) {
       if (!s.colo || !(s.ttfb_ms > 0 || s.cold_boot_ms > 0)) continue;
@@ -1519,8 +1526,9 @@ export function createTelemetryUi(ctx) {
       byPop.get(s.colo).push(s);
     }
     const card = document.createElement('div');
-    card.className = 'tel-card tel-card-wide';
-    const h3 = document.createElement('h3');
+    card.className = 'tcd-card tcd-wide';
+    const h3 = document.createElement('div');
+    h3.className = 'tcd-hdr';
     h3.textContent = 'EDGE LATENCY BY PoP [ms]';
     h3.dataset.tipKey = 'tel.latency';
     const tbl = document.createElement('table');
@@ -1633,13 +1641,6 @@ export function createTelemetryUi(ctx) {
     const active = useSnapTotals ? snapCohortTotals.active_sessions : arr.filter((s) => s.live).length;
     const shownSessions = useSnapTotals ? snapCohortTotals.total_sessions : arr.length;
     const shareText = (told, test) => fig(useSnapTotals ? told : percentOf(arr.filter(test).length, arr.length), wholePct);
-    const calcQ = (vals) => {
-      if (telLogStore) return telLogStore.quantiles(vals);
-      const c = vals.filter((v) => v > 0).sort((a, b) => a - b);
-      const p50 = c.length ? c[Math.floor(c.length / 2)] : 0;
-      const p95 = c.length ? c[Math.floor(((c.length - 1) * 95) / 100)] : 0;
-      return { p50, p95 };
-    };
 
     el('t-active').textContent = fig(active);
     el('t-sessions').textContent = fig(shownSessions);
@@ -1648,10 +1649,10 @@ export function createTelemetryUi(ctx) {
 
     const qTtfb = useSnapTotals
       ? { p50: Number(snapCohortTotals.median_ttfb_ms) || 0, p95: Number(snapCohortTotals.p95_ttfb_ms) || 0 }
-      : calcQ(arr.map((s) => s.ttfb_ms));
+      : quantilesOf(arr.map((s) => s.ttfb_ms));
     const qBoot = useSnapTotals
       ? { p50: Number(snapCohortTotals.median_boot_ms) || 0, p95: Number(snapCohortTotals.p95_boot_ms) || 0 }
-      : calcQ(arr.map((s) => s.cold_boot_ms));
+      : quantilesOf(arr.map((s) => s.cold_boot_ms));
     el('t-ttfb').textContent = qTtfb.p50 ? `${qTtfb.p50.toFixed(1)}ms` : '—';
     el('t-ttfb').title = qTtfb.p95 ? `p50 ${fig(qTtfb.p50 || undefined, fixed(1, 'ms'))} · p95 ${qTtfb.p95.toFixed(1)}ms (log.wasm)` : '';
     el('t-boot').textContent = qBoot.p50 ? `${qBoot.p50.toFixed(1)}ms` : '—';
@@ -1829,7 +1830,6 @@ export function createTelemetryUi(ctx) {
           ['PROTOCOLS', tally((x) => x.http_proto)],
         ];
     const cFrag = document.createDocumentFragment();
-    cFrag.appendChild(latencyByPop(arr, calcQ));
     for (const [title, items] of cards) {
       const div = document.createElement('div');
       div.className = 'tel-card';
@@ -1840,7 +1840,7 @@ export function createTelemetryUi(ctx) {
       for (const [lbl, cnt] of items) {
         const row = document.createElement('div');
         row.className = 'tel-bar-row';
-        row.style.setProperty('--share', `${sum ? ((100 * (Number(cnt) || 0)) / sum).toFixed(1) : 0}%`);
+        row.style.backgroundSize = `${sum ? ((100 * (Number(cnt) || 0)) / sum).toFixed(1) : 0}% 100%`;
         const l = document.createElement('span');
         l.className = 'tel-bar-lbl';
         if (title === 'CLOUDFLARE PoPs' && typeof lbl === 'string') {
@@ -2461,6 +2461,14 @@ export function createTelemetryUi(ctx) {
     return null;
   }
 
+  function setChartsOpen(open) {
+    telChartsOpen = open;
+    telChartDeckEl.hidden = !open;
+    telChartsToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    telChartsToggleBtn.textContent = open ? 'HISTOGRAMS ▴' : 'HISTOGRAMS ▾';
+    if (open && lastHeaderVizCtx) renderTelemetryHeaderCharts(lastHeaderVizCtx);
+  }
+
   function setTelScope(nextScope, opts = {}) {
     const scope = nextScope === 'compute' || nextScope === 'web' ? nextScope : 'all';
     const { persist = true, syncHash = true } = opts;
@@ -2476,6 +2484,8 @@ export function createTelemetryUi(ctx) {
       btn.classList.toggle('active', on);
       btn.setAttribute('aria-selected', on ? 'true' : 'false');
     }
+    // WEB alone has room for the charts, a phone doesn't.
+    if (scope === 'web' && window.innerWidth >= 1100 && telChartDeckEl && telChartsToggleBtn) setChartsOpen(true);
     if (telScopePillEl) {
       telScopePillEl.textContent = scope === 'compute'
         ? 'Cloud Compute Only (Colab / Lean 4)'
@@ -2614,11 +2624,7 @@ export function createTelemetryUi(ctx) {
   hudTelHzBtn?.addEventListener('click', toggleQuickFilter('hz'));
   if (telChartsToggleBtn && telChartDeckEl) {
     telChartsToggleBtn.addEventListener('click', () => {
-      telChartsOpen = !telChartsOpen;
-      telChartDeckEl.hidden = !telChartsOpen;
-      telChartsToggleBtn.setAttribute('aria-expanded', telChartsOpen ? 'true' : 'false');
-      telChartsToggleBtn.textContent = telChartsOpen ? 'HISTOGRAMS ▴' : 'HISTOGRAMS ▾';
-      if (telChartsOpen && lastHeaderVizCtx) renderTelemetryHeaderCharts(lastHeaderVizCtx);
+      setChartsOpen(!telChartsOpen);
     });
   }
   telSessionFilterPillEl?.addEventListener('click', () => {
