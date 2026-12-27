@@ -426,7 +426,7 @@ export function createKernelVerifier({
     const bins = bounds.map((max, i) => sized.filter((p) => p.gz_bytes <= max && p.gz_bytes > (bounds[i - 1] ?? -1)).length);
     line(
       'gzip',
-      sized.length ? `${bins.map((n, i) => `${['≤50K', '≤250K', '≤1M', '≤3M', '>3M'][i]} ${n}`).join(' · ')}${sized.length < all.length ? ` · ${sized.length} with a size` : ''}` : MISSING,
+      sized.length ? `${bins.map((n, i) => `${['≤50K', '≤250K', '≤1M', '≤3M', '>3M'][i]}\u00a0${n}`).join(' · ')}${sized.length < all.length ? ` · ${sized.length} with a size` : ''}` : MISSING,
       'kernel.sum.bins'
     );
     const profile = (name) => all.filter((p) => p.wasm_profile === name).length;

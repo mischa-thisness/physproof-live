@@ -87,6 +87,7 @@
 .k-search-row .sel{flex:1 1 80px;min-width:0}
 .k-decls::before{content:"decl ";color:var(--ink-3)}
 .k-time::before{content:"t ";color:var(--ink-3)}
+.k-ns{white-space:normal;overflow-wrap:anywhere}
 .k-table .k-more{display:block;padding:0;border-bottom:1px solid var(--rule-lo)}
 .k-table .k-more > td{display:block;border:0;padding:var(--gap) 0}
 }

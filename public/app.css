@@ -425,7 +425,7 @@ a.g-ref-chip:hover{border-color:var(--live);color:var(--ink)}
 .log-search-in::placeholder{color:var(--ink-3)}
 .btn-xs{min-height:var(--ctrl-h);padding:0 6px;border-radius:var(--radius-ctrl);font-size:var(--fs-s);letter-spacing:.05em;line-height:1.2;display:inline-flex;align-items:center}
 .sel-xs{height:var(--ctrl-h);padding:0 5px;font-size:var(--fs-s);max-width:210px}
-#build-run-select{max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#build-run-select{max-width:min(420px,100%);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .live-col-hdr-r,.tel-hdr-actions{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;flex-wrap:wrap}
 .vlog-spacer{position:relative;width:100%;min-height:100%}
 .vlog-window{position:absolute;top:0;left:0;right:0;will-change:transform}

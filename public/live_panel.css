@@ -133,5 +133,8 @@
 @container live (max-width:620px){.lm-file.is-two{height:36px}#live-pane .live-filters .fbtn{padding:0 8px}}
 @container live (max-width:365px){#live-pane .live-title{display:none}}
 @container live (max-width:345px){#live-pane .live-pane-toggle{gap:3px}#live-pane .lpt-led{display:none}}
+@container live (max-width:365px){.lm-name{flex:1 0 auto;max-width:60%}.lm-state{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+@container live (min-width:1100px){.lm-file.is-two{min-height:18px;-webkit-line-clamp:1}}
+@media (max-width:640px){#live-pane .live-streams:not([data-cols="1"]):has(> #live-col-main:not([hidden])){grid-template-rows:minmax(340px,1.6fr)}}
 @media (prefers-reduced-motion:reduce){#live-pane .is-streaming .lpt-led{animation:none}}
 }
