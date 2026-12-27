@@ -6052,7 +6052,7 @@ test('v0.18.56 significant-session live-feed DISPATCH destination links (#journa
   assert.ok(dr97Ms && dr97Ms.adversarial_audit_catches.length === 4 && Array.isArray(dr97Ms.links) && dr97Ms.links.length >= 4);
   assert.ok(appJs.includes("startsWith('#journal/')") && appJs.includes("startsWith('#verify/')"));
   assert.ok(appJs.length <= 132000 && appCss.length <= 160000, `Cold-boot caps: app.js=${appJs.length}, app.css=${appCss.length}`);
-  assert.ok(journalJs.includes('j-ms-links') && workerSrc.includes('announced_milestone'));
+  assert.ok(journalJs.includes('linkButtons(m.links)') && workerSrc.includes('announced_milestone'));
   assert.ok(fs.existsSync(path.join(ROOT, 'scripts', 'emit_session_dispatch.py')));
 });
 

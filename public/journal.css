@@ -38,7 +38,8 @@
 @media (prefers-reduced-motion:reduce){.j-top-fab{transition:none}}
 
 .j-catches-host{display:flex;flex-direction:column;gap:var(--pad)}
-#journal-eb-milestones{min-width:0;max-width:100%}
+#journal-expeditions .tel-hdr-actions,#journal-eb-milestones{flex-shrink:1;min-width:0;max-width:100%}
+#journal-exp-filters{max-width:100%;overflow-x:auto}
 #journal-eb-milestones .sel{max-width:100%}
 .j-search{width:220px;max-width:100%}
 .j-sev{border-collapse:collapse;align-self:flex-start;font-size:var(--fs-s);line-height:var(--lh)}
@@ -125,6 +126,16 @@
 .t-t td:is(.j-c-delta:empty,.j-nil){display:none}
 .t-t td.j-aud-n::before{content:"AUD ";color:var(--ink-2)}
 .t-t tr.j-row.is-open{border-bottom:0}
+}
+@media not (min-width:768px){
+.t-t.j-areas .j-r-bar{display:none}
+.t-t.j-areas td::before{color:var(--ink-2)}
+.j-areas td:nth-child(2)::before{content:"MOD "}
+.j-areas td:nth-child(3)::before{content:"THM "}
+.j-areas td:nth-child(4)::before{content:"LOC "}
+.j-areas td:nth-child(6)::before{content:"SORRY "}
+.j-areas td:nth-child(7)::before{content:"PURE "}
+.j-areas .r{text-align:left}
 }
 @container (max-width:600px){
 .j-x{margin-left:0;padding-left:var(--gap)}

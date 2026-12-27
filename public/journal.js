@@ -1100,8 +1100,8 @@ export async function mountJournalView(rootEl, opts = {}) {
     const { added = [], refactored_or_repaired: changed = [] } = m.touched_modules || {};
     const found = m.adversarial_audit_catches || [];
     const late = found.filter(onMain).length;
-    const names = [...(m.pp_tags || []), ...added.map(leafMod)];
-    const ident = domEl('span', 'j-ident', names.length ? `${names.slice(0, 4).join(' · ')}${names.length > 4 ? ` · +${names.length - 4}` : ''}` : m.short_label);
+    const names = [...(m.pp_tags || []), ...added.map(leafMod), ...(m.rtl_blocks || [])];
+    const ident = names.length ? [domEl('span', 'j-ident', `${names.slice(0, 4).join(' · ')}${names.length > 4 ? ` · +${names.length - 4}` : ''}`)] : [];
     const r = openableRow({
       id: `j-ms-${m.id}`,
       label: m.title,
@@ -1112,7 +1112,7 @@ export async function mountJournalView(rootEl, opts = {}) {
         { cls: 'j-c-rev', nodes: [m.worker_rev || MISSING] },
         { cls: 'j-c-sha', nodes: m.commits?.physproof ? [commit('PhysProof', m.commits.physproof)] : [MISSING] },
         { cls: `j-c-class ${CLASS_TONE[cls]}`, nodes: [cls] },
-        { cls: 'j-c-main', main: true, nodes: [ident] },
+        { cls: 'j-c-main', main: true, nodes: ident },
         { cls: 'j-c-delta', nodes: deltaItems(m.deltas, m.metrics) },
         { cls: 'j-c-n r', nodes: [[added.length && `+${added.length}`, changed.length && `~${changed.length}`].filter(Boolean).join(' ') || '·'] },
         { cls: `j-c-n j-aud-n r${late ? ' c-sorry' : ''}`, nodes: [found.length ? String(found.length) : '·'] },
