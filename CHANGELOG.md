@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - **Live Feed on a Phone (`public/live_panel.css`, `tests/live_rooms_layout.test.mjs`):** the name of a build has a line of its own. It broke in the middle of words in a narrow column.
+- **A Build at Work Shown Once (`public/live_stories.js`, `public/live_machines.js`, `public/live_panel.css`, `public/live_ui.js`):** the list leaves out a build that has a row above it. Its result comes to the list as before. The row above names the first target and the number of others, and "More" has them all.
 
 ## [0.19.87] - 2026-12-27
 
