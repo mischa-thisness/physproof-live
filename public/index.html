@@ -629,7 +629,7 @@
             <div class="ghud-leg-sec ghud-gaps" id="ghud-gaps" hidden>
               <span class="ghud-leg-hdr" data-tip-key="graph.gaps">OPEN GAPS · BY SPREAD</span>
               <table class="t-t g-gap-t">
-                <thead><tr><th scope="col" data-tip-key="graph.gap_mod">MODULE</th><th scope="col" class="r" data-tip-key="graph.gap_open">ax / sorry</th><th scope="col" class="r" data-tip-key="graph.gap_down">|↓|</th><th scope="col" class="r" data-tip-key="graph.gap_sole">SOLE</th></tr></thead>
+                <thead><tr><th scope="col" data-tip-key="graph.gap_mod">MODULE</th><th scope="col" class="r" data-tip-key="graph.gap_open">ax/sry</th><th scope="col" class="r" data-tip-key="graph.gap_down">|↓|</th><th scope="col" class="r" data-tip-key="graph.gap_sole">SOLE</th></tr></thead>
                 <tbody id="ghud-gap-rows"></tbody>
               </table>
             </div>
@@ -1243,10 +1243,9 @@ LIMIT 50</pre>
 
         <section id="journal-milestones" class="j-sec" aria-label="Compiler-Verified Epistemic Milestones">
           <div class="tel-sec-hdr" data-tip-key="journal.s.log">
-            <span>LOG</span>
+            <div id="journal-dispatches" class="j-chips" role="group" aria-label="Filter the log by class"></div>
             <a class="btn btn-xs" href="/chronicle.json" target="_blank" rel="noopener">CHRONICLE.JSON ↗</a>
           </div>
-          <div id="journal-dispatches" class="j-chips" role="group" aria-label="Filter the log by class"></div>
           <div id="journal-milestones-host"></div>
         </section>
 

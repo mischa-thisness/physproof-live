@@ -8,6 +8,8 @@
 .j-empty{padding:var(--pad) 0;color:var(--ink-2);font-size:var(--fs-s)}
 .j-chips,.j-acts,.j-cell-acts,.j-thread-acts,.j-tools{display:flex;flex-wrap:wrap;align-items:center;gap:var(--gap)}
 
+#journal-dispatches{flex:1 1 auto;min-width:0}
+#journal-milestones .btn{flex:none}
 .j-brief-host{display:flex;flex-direction:column;gap:2px;font-size:var(--fs-s);line-height:var(--lh)}
 .j-brief-kpis{display:flex;flex-wrap:wrap;gap:0 20px}
 .j-kpi{display:inline-flex;gap:var(--gap);white-space:nowrap}
@@ -105,8 +107,9 @@
 }
 /* Outside the layer, because the shared table is too. */
 .j-sec.j-off{display:none}
+#journal-milestones > .tel-sec-hdr{flex-wrap:nowrap;align-items:flex-start;padding:var(--gap) 0;border-bottom:0;background:none}
 :is(.j-log,.j-aud,.j-exp){table-layout:fixed}
-.j-c-utc{width:136px}.j-c-rev{width:68px}.j-c-sha{width:72px}.j-c-class{width:62px}.j-c-delta{width:25%}.j-log .j-c-n{width:72px}
+.j-c-utc{width:136px}.j-c-rev{width:68px}.j-c-sha{width:72px}.j-c-class{width:62px}.j-c-delta{width:25%}.j-log .j-c-n{width:84px}.j-log .j-c-n:last-child{width:52px}
 .j-a-date{width:94px}.j-a-id{width:150px}.j-a-sev{width:70px}.j-a-stage{width:82px}.j-aud .j-a-mod{width:28%}
 .j-e-st{width:78px}.j-e-kind{width:110px}.j-e-wave{width:110px}.j-e-prog{width:210px}.j-e-issue{width:170px}
 .j-r-bar{width:26%}.j-mig-c{width:70px;white-space:nowrap}
@@ -125,6 +128,7 @@
 .t-t:is(.j-log,.j-aud,.j-exp,.j-migs) td:is(.j-c-main,.j-c-delta,:only-child){flex:1 0 100%;min-width:0}
 .t-t td:is(.j-c-delta:empty,.j-nil){display:none}
 .t-t td.j-aud-n::before{content:"AUD ";color:var(--ink-2)}
+.t-t td[data-tip-key="journal.c.mod"]::before{content:"MOD ";color:var(--ink-2)}
 .t-t tr.j-row.is-open{border-bottom:0}
 }
 @media not (min-width:768px){
@@ -138,6 +142,9 @@
 .j-areas .r{text-align:left}
 }
 @container (max-width:600px){
+#journal-milestones > .tel-sec-hdr{flex-direction:column;align-items:stretch}
+#journal-milestones > .tel-sec-hdr > .btn{align-self:flex-start}
+#journal-dispatches{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
 .j-x{margin-left:0;padding-left:var(--gap)}
 .j-facts{grid-template-columns:minmax(0,1fr);gap:0}
 .j-facts dd{margin-bottom:var(--gap)}

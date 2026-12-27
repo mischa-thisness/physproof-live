@@ -386,6 +386,7 @@
 .gctx-back-btn:hover { border-color: #dfc186; color: #fff; background: rgba(223, 193, 134, 0.12); }
 .gctx-back-btn[hidden] { display: none; }
 .gctx-horizon .fbtn {
+  flex: none;
   min-height: var(--ctrl-h);
   padding: 0 6px;
   font-size: var(--fs-s);
@@ -1169,19 +1170,20 @@ html.is-graph-ambient #graph-stage {
 .graph-inspector:not(.is-open) { display: none; }
 .graph-stage:has(.graph-inspector.is-open) .graph-hud { z-index: 6; }
 .graph-hud .ghud-k, .graph-hud .ghud-leg-hdr { letter-spacing: .04em; color: var(--ink-2); }
-.graph-hud .ghud-v { font-weight: 400; }
+.graph-hud .ghud-v { font-weight: 400; min-width: 0; white-space: normal; text-align: right; overflow-wrap: anywhere; }
+.graph-hud .ghud-row { align-items: baseline; }
 .ghud-top-r { display: inline-flex; align-items: center; gap: var(--gap); min-width: 0; }
 .ghud-xbtn { height: var(--pill-h); padding: 0 6px; border: 1px solid var(--rule-bright); border-radius: var(--radius-ctrl); background: #000; color: var(--ink-1); font: inherit; line-height: 1; cursor: pointer; }
 .ghud-xbtn:hover { border-color: var(--neon); color: var(--ink-0); }
 .ghud-legend-wrap { display: flex; flex-direction: column; gap: var(--gap); margin-top: 4px; }
 .ghud-leg-sec { display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--rule-hi); padding-top: var(--gap); }
 .g-gap-t { table-layout: fixed; }
-.g-gap-t th:nth-child(2) { width: 11ch; }
-.g-gap-t th:nth-child(3) { width: 6ch; }
-.g-gap-t th:nth-child(4) { width: 5ch; }
+.g-gap-t th:nth-child(2) { width: calc(6ch + 8px); }
+.g-gap-t th:nth-child(3) { width: calc(4ch + 8px); }
+.g-gap-t th:nth-child(4) { width: calc(4ch + 2px); }
 .g-gap-t .g-link { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ghud-gaps { max-height: min(260px, 34vh); overflow-y: auto; }
-.g-gap-t :is(th, td) { padding: 2px 10px 2px 0; }
+.g-gap-t :is(th, td) { padding: 2px 8px 2px 0; }
 .g-gap-t :is(th, td):last-child { padding-right: 2px; }
 .g-gap-t .r { white-space: nowrap; }
 .ghud-legend { display: grid; grid-template-columns: 1fr; gap: 0; }
@@ -1305,5 +1307,7 @@ html.is-graph-ambient :is(.graph-canvas-3d, .graph-hud-3d, .graph-canvas, .graph
   .graph-scrubber > .btn { padding: 0 8px; }
   .gscrub-range { flex: 1 1 60px; }
   .gscrub-info { flex: 1 1 60px; }
-  .gscrub-engine { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .graph-context-bar { padding-inline: 6px; }
+  .graph-context-bar .gctx-horizon > .fbtn { padding: 0 6px; letter-spacing: 0; }
+  .graph-scrubber > .gscrub-engine { display: none; }
 }

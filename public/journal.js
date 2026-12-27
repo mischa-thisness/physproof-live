@@ -725,6 +725,7 @@ function openableRow({ id, cls = '', label, cells, detail, open = false }) {
   for (const cell of cells) {
     const td = domEl('td', cell.cls || '');
     td.classList.toggle('j-nil', cell.nodes?.[0] === '·');
+    if (cell.tip) td.dataset.tipKey = cell.tip;
     if (cell.main) td.append(toggle);
     td.append(...(cell.nodes || []));
     row.append(td);
@@ -1111,11 +1112,11 @@ export async function mountJournalView(rootEl, opts = {}) {
         { cls: 'j-c-utc', nodes: [when(m.date_utc)] },
         { cls: 'j-c-rev', nodes: [m.worker_rev || MISSING] },
         { cls: 'j-c-sha', nodes: m.commits?.physproof ? [commit('PhysProof', m.commits.physproof)] : [MISSING] },
-        { cls: `j-c-class ${CLASS_TONE[cls]}`, nodes: [cls] },
+        { cls: `j-c-class ${CLASS_TONE[cls]}`, tip: 'journal.c.class', nodes: [cls] },
         { cls: 'j-c-main', main: true, nodes: ident },
         { cls: 'j-c-delta', nodes: deltaItems(m.deltas, m.metrics) },
-        { cls: 'j-c-n r', nodes: [[added.length && `+${added.length}`, changed.length && `~${changed.length}`].filter(Boolean).join(' ') || '·'] },
-        { cls: `j-c-n j-aud-n r${late ? ' c-sorry' : ''}`, nodes: [found.length ? String(found.length) : '·'] },
+        { cls: 'j-c-n r', tip: 'journal.c.mod', nodes: [[added.length && `+${added.length}`, changed.length && `~${changed.length}`].filter(Boolean).join(' ') || '·'] },
+        { cls: `j-c-n j-aud-n r${late ? ' c-sorry' : ''}`, tip: 'journal.c.aud', nodes: [found.length ? String(found.length) : '·'] },
       ],
     });
     r.row.dataset.msId = m.id;

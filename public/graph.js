@@ -34,7 +34,7 @@ const SHAPE_SQUARE = 4;  // ■ Custom Axiom / !ND / Unsafe trust boundary
 const SHAPE_RING = 5;    // ○ Vendored external library
 
 const SHAPE_META = [
-  { id: SHAPE_DIAMOND, sym: '◆', cls: 'c-pillar', label: 'PP-XXXX pillar', title: 'Canonical Stacks-style PP-XXXX landmark module' },
+  { id: SHAPE_DIAMOND, sym: '◆', cls: 'c-pillar', label: 'Pillar', title: 'Canonical Stacks-style PP-XXXX landmark module' },
   { id: SHAPE_HEX, sym: '⬡', cls: 'c-pure', label: 'Wasm / SoC', title: 'Independently verifiable in browser nanoda_lib Wasm kernel or PhysProof-SoC RTL' },
   { id: SHAPE_TRI, sym: '▲', cls: 'c-sorry', label: 'Sorry / Gap', title: 'Direct sorry or permanent open-problem / formalization gap' },
   { id: SHAPE_SQUARE, sym: '■', cls: 'c-ax', label: 'Axiom / !ND', title: 'Custom axiom, native_decide (!ND), or unsafe trust boundary' },
@@ -4102,7 +4102,7 @@ function isNoiseTraceEvent(ev) {
       b.dataset.leanMod = r.path;
       b.addEventListener('click', () => flyToNode(g.id, 2.2, true));
       th.appendChild(b);
-      tr.append(th, mkEl('td', 'r c-sorry', `${plain(r.axioms)} / ${plain(r.sorrys)}`), mkEl('td', 'r', plain(g.down.size)), mkEl('td', g.sole ? 'r c-pure' : 'r', plain(g.sole)));
+      tr.append(th, mkEl('td', 'r c-sorry', `${plain(r.axioms)}/${plain(r.sorrys)}`), mkEl('td', 'r', plain(g.down.size)), mkEl('td', g.sole ? 'r c-pure' : 'r', plain(g.sole)));
       frag.appendChild(tr);
     }
     body.replaceChildren(frag);
