@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Validation.QuantumGravity.GeontropicInterferometry",
+  "fingerprints": {
+    "decl_sig_sha256": "e25c7134a37b865d75a817dd8c815fea3ee1326af532aefc3a17c2b7fe363b1c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "An instrument of 2025 is about 280 times too coarse to see the peak that one model predicts for quantum fluctuations of space. So it decides nothing about the model.",
+    "formal_envelope": "Arithmetic with a published formula that is taken as given, at the peak and for arms of 1.83 m and 5 m.",
+    "proof_engine": "Bounds on pi and exact fractions."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Validation.QuantumGravity.GeontropicInterferometry.invented_threshold_dual_polar_control"
+    ],
+    "audit_notes": "No headline: the formula is put in as a definition. No measured effect is compared with it."
+  },
+  "literature": {
+    "bib_keys": [
+      "Vermeulen2025GQuEST",
+      "Patra2025QUEST"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Vermeulen2025GQuEST",
+        "ref": "Eq. (3)",
+        "role": "The predicted peak"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Patra2025QUEST",
+        "ref": "displacement sensitivity",
+        "role": "The sensitivity that is compared with it"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The formula of the paper is a definition here; it is not derived.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Arithmetic with a published formula that is taken as given, at the peak and for arms of 1.83 m and 5 m.",
+      "where_idealization_breaks": [
+        "The model itself, the spectrum away from its peak and the limits of other instruments are not covered."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A model predicts a faint jitter of lengths. A detector can only judge it if its own noise is lower.",
+    "paper_vs_kernel_trap": "The factor 280 says how coarse the instrument is, not that a signal was seen. The GQuEST paper quotes stronger limits on alpha from Holometer and LIGO data.",
+    "key_equation_ascii": "S = alpha l_p L^2 / (8 pi^2 c)",
+    "glossary_anchors": []
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The predicted noise stays below the instrument's limit",
+      "formal_binder": "(hmodel : pixellonStrainPSD α E.planckLength E.lightSpeed ≤ E.strainASDBenchmark ^ 2)",
+      "what_breaks_if_dropped": "Then alpha has no upper bound. The control uses an invented limit, lower than that of any instrument here: alpha = 1/2 stays below it and alpha = 1 lies above it.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Validation.QuantumGravity.GeontropicInterferometry.invented_threshold_dual_polar_control",
+      "witness_module": "PhysProof.Validation.QuantumGravity.GeontropicInterferometry"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.2,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Validation.QuantumGravity.GeontropicInterferometry.quest_2025_nominal_peak_ratio_band",
+    "informal_claim": "With the published formula for alpha = 1 taken as given, the sensitivity of the instrument lies 75,000 to 82,000 times above the predicted peak in power.",
+    "key_tactic_idioms": [
+      "norm_num",
+      "nlinarith",
+      "unfold"
+    ],
+    "anti_goodhart_lesson": "Do not count a sensitivity as a measured value.",
+    "difficulty_tier": "undergrad_core"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Compare the limits that Holometer and LIGO data set."
+}

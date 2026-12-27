@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.QuantumInfo.PurificationHaagDuality",
+  "fingerprints": {
+    "decl_sig_sha256": "a539e398565cea9ecdda4bd65cb68695537c71f314b40b51c600cf6636cad213",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Two shared states look the same on one side. The other side can turn one into the other exactly when it has every operator that commutes with the first side's.",
+    "formal_envelope": "Finite matrices; the two sides' operators are assumed to commute; states are vectors. That the other side has every commuting operator is called Haag duality.",
+    "proof_engine": "Projections built from the vectors, and the double commutant theorem for finite matrices."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.QuantumInfo.PurificationHaagDuality.superselection_haagDuality_failure_counterexample",
+      "PhysProof.QuantumInfo.PurificationHaagDuality.noncommuting_full_algebra_control"
+    ],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "vanLuijk2026Purification"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "vanLuijk2026Purification",
+        "ref": "Theorem 2",
+        "role": "The equivalence, for general von Neumann algebras"
+      },
+      "direct_formalized_source": {
+        "bib_key": "vanLuijk2026Purification",
+        "ref": "Theorem 2",
+        "role": "Its finite matrix case"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Finite matrix *-algebras in place of von Neumann algebras; an exact unitary is possible because the dimension is finite.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite matrices; the two sides' operators are assumed to commute; states are vectors.",
+      "where_idealization_breaks": [
+        "Infinite systems, such as quantum fields, are not covered. There the two properties can fail."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Alice and Bob share a state. If Alice can't tell two shared states apart, can Bob change one into the other alone?",
+    "paper_vs_kernel_trap": "The paper is about infinite systems, and says itself that the finite tensor product case was known. Uhlmann's formula for two different states is not in the file.",
+    "key_equation_ascii": "Uhlmann property <-> B = commutant(A)",
+    "glossary_anchors": []
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The two sides commute",
+      "formal_binder": "(hcomm : Commutes M_A M_B)",
+      "what_breaks_if_dropped": "See `noncommuting_full_algebra_control`: with all matrices on both sides, one property holds and the other fails.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.QuantumInfo.PurificationHaagDuality.noncommuting_full_algebra_control",
+      "witness_module": "PhysProof.QuantumInfo.PurificationHaagDuality"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.1,
+    "information_weight": 0.7,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.QuantumInfo.PurificationHaagDuality.uhlmannProperty_iff_haagDuality",
+    "informal_claim": "For two commuting *-algebras of finite matrices, the Uhlmann property holds if and only if Haag duality does.",
+    "key_tactic_idioms": [
+      "obtain",
+      "simp",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Show a commuting pair where both sides of the equivalence fail.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Uhlmann's fidelity formula for two different states."
+}
