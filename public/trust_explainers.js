@@ -415,11 +415,11 @@ const KEY_TIPS = new Map([
     'Every physical assumption or unproved postulate is listed in a public ledger—nothing can be assumed secretly.'
   )],
   ['retired_axioms', tip(
-    'Retired Axioms (Proved From First Principles)',
+    'Retired axioms (proved, replaced or withdrawn)',
     'TIER-B PIN',
     'pure',
-    'Previously assumed axioms that have since been completely proved as theorems and permanently locked via assert_axiom_retired so they can never be reintroduced.',
-    'Assumptions we used to take for granted that have now been proved outright and banned from returning.'
+    'Former axioms that are no longer assumed. Some were proved, others were withdrawn because they said nothing or were badly stated. assert_axiom_retired in RootGates.lean stops the build if one comes back.',
+    'Things the library once assumed and no longer does. Not all of them were proved. None can come back unnoticed.'
   )],
   ['permanent_sorry_modules', tip(
     'Protected Frontier Sorry Modules',
