@@ -33,12 +33,12 @@ test('GUT-PCI Wave 5: 5 Guided Tours (40 verified modules), Lens 11 UNIFICATION,
   // 4. dossier_ui.js lossless tuple wire hydration & 6 Dossier v3 cards
   const dossierJs = fs.readFileSync(path.join(ROOT, 'public', 'dossier_ui.js'), 'utf8');
   for (const marker of [
-    'GUT-PCI UNIFICATION ·',
-    'PEDAGOGY & PAPER-VS-KERNEL TRAP',
-    'BREAK THE THEOREM · DROP-A-HYPOTHESIS COUNTERFACTUALS',
-    'SI METROLOGY & LAB FALSIFICATION PROTOCOL',
-    'AI / RLVR VERIFIABLE TRAINING RECORD',
-    'NEXT FRONTIER ⊢',
+    'GUT-PCI ·',
+    'PAPER ⟷ KERNEL',
+    'HYPOTHESES · NECESSITY',
+    'FALSIFIER · SI METROLOGY',
+    'TRAINING RECORD ·',
+    'rd.open_next_step',
   ]) {
     assert.ok(dossierJs.includes(marker), `dossier_ui.js must render Dossier v3 card: ${marker}`);
   }

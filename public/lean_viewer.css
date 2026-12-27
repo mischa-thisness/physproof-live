@@ -2213,7 +2213,8 @@ body.has-lv-dossier #md-gh-link {
 .md-prose-sub{color:var(--ink-2)}
 .md-note{border-left:2px solid var(--sorry);padding-left:var(--gap)}
 .md-line{display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--gap)}
-.md-contract{gap:4px}
+.md-contract{--gap:4px;--ctrl-x:10px}
+.md-contract .md-line{column-gap:8px}
 .md-item{display:flex;flex-direction:column;gap:2px}
 .md-item + .md-item{padding-top:var(--gap);border-top:1px solid var(--rule-lo)}
 .md-item-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px var(--gap)}
@@ -2234,7 +2235,9 @@ body.has-lv-dossier #md-gh-link {
 .md-body .g-ref-chip{border:0;padding:0;background:none;overflow-wrap:anywhere}
 .md-body .g-tag-refs{gap:2px 14px}
 .md-edges td:first-child{width:99%}
-.md-edges .md-use{white-space:nowrap}
+.md-edges :is(th,td).r{white-space:nowrap}
+.md-wide td:last-child{min-width:11ch}
+.md-wide :is(th,td):last-child{padding-right:0}
 .md-edges :is(th,td):last-child{padding-right:0}
 .md-edges meter,.md-pci-part meter{appearance:none;border:0;border-radius:0;background:var(--s2);height:6px}
 .md-edges meter{width:56px;margin-right:var(--gap);background:none;direction:rtl;vertical-align:middle}

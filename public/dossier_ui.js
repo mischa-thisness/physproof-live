@@ -701,7 +701,7 @@ export function createDossierUi(ctx) {
           item.append(top);
           if (sc.detail) item.append(el('div', 'md-prose', sc.detail));
           const open = kt.headline_scopes?.find((h) => h.decl === sc.decl)?.not_verified;
-          if (open) item.append(labelled('md-line', '¬', 'c-sorry', open, 'md-prose-sub', 'dossier.not_verified'));
+          if (open) item.append(labelled('md-line', 'NOT COVERED', 'lab-t c-sorry', open, 'md-prose-sub', 'dossier.not_verified'));
           if (sc.source) item.append(el('div', 'md-prose-sub', `Source: ${sc.source}`));
           if (sc.axioms?.length) item.append(el('div', 'md-prose-sub c-ax', `Non-std axioms (${sc.axioms.length}): ${sc.axioms.join(', ')}`));
           else if (sc.axioms && !contractIsStandardAxioms) item.append(el('div', 'md-prose-sub', 'Kernel axioms: standard only (propext, Classical.choice, Quot.sound)'));
@@ -719,10 +719,10 @@ export function createDossierUi(ctx) {
           table.classList.add('md-wide');
           for (const cf of rd.counterfactuals) {
             const hyp = el('td', 'h', cf.hypothesis_label || 'Hypothesis');
-            if (cf.formal_binder) hyp.append(el('div', 'md-prose-sub', cf.formal_binder));
+            if (cf.formal_binder) hyp.append(el('div', 'md-prose-sub', breakable(cf.formal_binder)));
             const wMod = cf.witness_module || m.path;
             const act = el('div', 'md-v3-cf-acts');
-            act.append(declLink(cf.kernel_witness_decl || '', cf.kernel_witness_decl ? 'INSPECT WITNESS ⊢' : 'INSPECT BINDER ⊢', wMod, 'dossier.cf_witness'));
+            act.append(declLink(cf.kernel_witness_decl || '', cf.kernel_witness_decl ? 'WITNESS ⊢' : 'BINDER ⊢', wMod, 'dossier.cf_witness'));
             const wasmPr = proofMap.get(wMod) || pr;
             if (wasmPr) act.append(actionButton('VERIFY COUNTEREXAMPLE', () => ctx.ensureKernelDrawer(true, wasmPr), 'btn-verify', 'dossier.verify_counterexample'));
             const cell = el('td');
@@ -800,16 +800,21 @@ export function createDossierUi(ctx) {
         }
         if (witnesses.length) {
           sec.append(el('span', 'lab-t', `KERNEL WITNESSES · ${witnesses.length}`, 'dossier.witnesses'));
-          for (const w of witnesses.slice(0, 5)) {
-            const vm = w.validation_module || w.validationModule || '';
-            const vt = shortName(w.validation_theorem || w.validationTheorem);
+          const byTheorem = new Map();
+          for (const w of witnesses) {
+            const vt = w.validation_theorem || w.validationTheorem || '';
+            if (!byTheorem.has(vt)) byTheorem.set(vt, []);
+            byTheorem.get(vt).push(w);
+          }
+          for (const [vt, uses] of [...byTheorem].slice(0, 5)) {
             const row = el('div', 'md-e3-card');
-            row.append(
-              declLink(vt, `✓ ${vt}`, vm || m.path),
-              el('div', 'md-prose-sub', `${shortName(w.theory_decl || w.theoryDecl)} ↔ ${shortName(w.measurement_decl || w.measurementDecl)} (${w.citation_key || (w.doi ? `doi:${w.doi}` : '')})`)
-            );
+            row.append(declLink(vt, `✓ ${breakable(shortName(vt))}`, uses[0].validation_module || uses[0].validationModule || m.path));
+            for (const w of uses) {
+              row.append(el('div', 'md-prose-sub', breakable(`${shortName(w.theory_decl || w.theoryDecl)} ↔ ${shortName(w.measurement_decl || w.measurementDecl)}`) + ` (${w.citation_key || (w.doi ? `doi:${w.doi}` : '')})`));
+            }
             sec.append(row);
           }
+          if (byTheorem.size > 5) sec.append(el('div', 'md-prose-sub', `+${byTheorem.size - 5} theorems`));
         } else if (tier === 'E0' && !rd?.empirical?.benchmarks?.length) {
           sec.append(el('div', 'md-prose-sub', 'No observable and no laboratory benchmark claimed.'));
         }
