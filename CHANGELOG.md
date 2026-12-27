@@ -7,11 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Added for Wave 2B
-Prepared for the landing of PhysProof `claude/wave2b-joint`. Its page data also has to come from a full build.
+## [0.19.103] - 2026-12-27
 
+### Added
 - **Pages for Three New Modules (`dossiers/`, `plain/`):** `PurificationHaagDuality` (`PP-0416`), `OppenheimDecoherenceTradeoff` (`PP-0417`) and `GeontropicInterferometry`, which has no headline. Each page says what its result assumes and what it does not cover: finite matrices only, no gravity in the noise bound, and an instrument that is too coarse to decide anything.
 - **Four More Sources (`public/data/citation-lock.json`):** the papers behind the three modules, checked with Crossref and arXiv.
+- **Journal Entry (`chronicle/milestones.json`):** what the three proofs say, and that the instrument decides nothing.
+
+### Changed
+- **Page Data (`public/data/`):** from the full build of PhysProof wave 2B. 346 headlines, 307 of them at the root; 17 axioms and 31 open proofs, as before.
+
+### Fixed
+- **Sources on Five Awareness Pages (`dossiers/Foundations/Awareness/`):** `AlphabetRelativity`, `Core`, `Empirical`, `Independence` and `Separation` cite the right section or paper.
 
 ## [0.19.102] - 2026-12-27
 

@@ -25,6 +25,83 @@
   },
   "milestones": [
     {
+      "id": "shared-states-noise-one-experiment",
+      "short_label": "Shared states and noise",
+      "date_utc": "2026-12-27T21:29:56Z",
+      "title": "Undoing a difference from one side, and noise on both sides",
+      "summary": "Three small additions, all about finite models or plain arithmetic. First: two people share a quantum state, and one of them can't tell two such states apart. Then the other can turn one into the other alone exactly when that person has every operation that commutes with the first one's. This is the finite case of a 2026 theorem of van Luijk, Stottmeister and Wilming, whose paper is about infinite systems. Second: if a quantum system pushes a classical one through finitely many jumps with positive rates, the loss of coherence and the spread of the classical system can't both be small. Oppenheim and others published this bound in 2023. The version here has no time evolution and no gravity in it. Third: the sensitivity of the QUEST instrument, published in 2025, is about 280 times too coarse in amplitude to see the peak that one model predicts for a jitter of space. The formula is taken as given, and nothing is confirmed or excluded. Older data from Holometer and LIGO limit the model more strongly.",
+      "commits": {
+        "physproof": "de355af74944ae3ce114b71c623bce9abe2446b0",
+        "physproof_system": "26d66daf386e6a7df1757a158282393c8d313f2e",
+        "physproof_live": "58b9c8a7fe6911e0a347bf4973a2e56944e9978c"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.103",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 79,589 declarations plus 67,550 generated ones. Gemini wrote the proofs; a Claude session that had not written them read the statements before landing. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The two graded results use propext, Classical.choice and Quot.sound at most, and no project axiom."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2151,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 3,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.Quantum.OppenheimDecoherenceTradeoff",
+          "PhysProof.QuantumInfo.PurificationHaagDuality",
+          "PhysProof.Validation.QuantumGravity.GeontropicInterferometry"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0416",
+        "PP-0417"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Three small proofs about shared quantum states, noise, and one gravity experiment.",
+        "text": "In finite models: when one side alone can undo the difference between two shared states, and why a quantum system that pushes a classical one brings noise to both. A 2025 instrument is about 280 times too coarse for one predicted signal, so it decides nothing."
+      }
+    },
+    {
       "id": "three-audits-26-lower-grades",
       "short_label": "26 lower grades",
       "date_utc": "2026-12-27T19:29:38Z",
