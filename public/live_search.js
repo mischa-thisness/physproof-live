@@ -20,6 +20,7 @@ export function createRoomServerSearcher({
   room,
   isTelemetryHub = false,
   debounceMs = 250,
+  retryMs = 2000,
   pageLimit = 200,
   maxEmptyScansPerBurst = 12,
   isVisible = () => true,
@@ -34,6 +35,8 @@ export function createRoomServerSearcher({
   let nextBeforeSeq = 0;
   let hasMoreBefore = false;
   let searching = false;
+  let failed = false; // the last request failed, so the older history is not searched yet
+  let failures = 0;
 
   function cancelPending() {
     if (timer) {
@@ -55,7 +58,7 @@ export function createRoomServerSearcher({
     const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     activeAbort = ctl;
     searching = true;
-    onStateChange({ searching: true, hasMoreBefore, nextBeforeSeq, query: q });
+    onStateChange({ searching: true, hasMoreBefore, nextBeforeSeq, query: q, failed });
 
     let cursor = cursorStart;
     let emptyScans = 0;
@@ -64,9 +67,12 @@ export function createRoomServerSearcher({
       while (mySeq === reqSeq && isVisible() && (!ctl || !ctl.signal.aborted)) {
         const url = buildLiveSearchUrl({ room, isTelemetryHub, query: q, beforeSeq: cursor, limit: pageLimit });
         const res = await fetch(url, ctl ? { signal: ctl.signal } : undefined);
-        if (!res.ok || mySeq !== reqSeq) break;
+        if (mySeq !== reqSeq) break;
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const page = await res.json();
         if (mySeq !== reqSeq || (ctl && ctl.signal.aborted)) break;
+        failed = false;
+        failures = 0;
 
         const rawEvs = Array.isArray(page.events) ? page.events : [];
         const evs = isTelemetryHub ? rawEvs.map(normalizeEvent) : rawEvs;
@@ -86,14 +92,27 @@ export function createRoomServerSearcher({
         if (emptyScans >= maxEmptyScansPerBurst) break;
       }
     } catch {
-      // The cursor stays, so the search can go on.
+      // The cursor stays, so the search goes on from there, each time after a longer wait.
+      if (mySeq === reqSeq) {
+        failed = true;
+        retryLater(q, mySeq, cursor);
+      }
     } finally {
       if (activeAbort === ctl) activeAbort = null;
       if (mySeq === reqSeq) {
         searching = false;
-        onStateChange({ searching: false, hasMoreBefore, nextBeforeSeq, query: q });
+        onStateChange({ searching: false, hasMoreBefore, nextBeforeSeq, query: q, failed });
       }
     }
+  }
+
+  function retryLater(q, mySeq, cursor) {
+    timer = setTimeout(() => {
+      timer = null;
+      if (isVisible()) runPageBurst(q, mySeq, cursor);
+      else retryLater(q, mySeq, cursor);
+    }, Math.min(retryMs * 2 ** failures, 60_000));
+    failures = Math.min(failures + 1, 10);
   }
 
   function schedule(qRaw) {
@@ -104,7 +123,9 @@ export function createRoomServerSearcher({
     activeQuery = q;
     nextBeforeSeq = 0;
     hasMoreBefore = false;
-    onStateChange({ searching: false, hasMoreBefore: false, nextBeforeSeq: 0, query: q });
+    failed = false;
+    failures = 0;
+    onStateChange({ searching: false, hasMoreBefore: false, nextBeforeSeq: 0, query: q, failed });
     if (!q || !isVisible()) return;
     timer = setTimeout(() => {
       timer = null;
@@ -114,7 +135,7 @@ export function createRoomServerSearcher({
   }
 
   function loadNextPage() {
-    if (!activeQuery || !hasMoreBefore || searching || !isVisible() || nextBeforeSeq <= 0) return false;
+    if (!activeQuery || !hasMoreBefore || searching || failed || !isVisible() || nextBeforeSeq <= 0) return false;
     runPageBurst(activeQuery, reqSeq, nextBeforeSeq);
     return true;
   }
@@ -122,8 +143,14 @@ export function createRoomServerSearcher({
   return {
     schedule,
     loadNextPage,
-    cancel: () => { reqSeq += 1; cancelPending(); },
-    getState: () => ({ query: activeQuery, searching, hasMoreBefore, nextBeforeSeq }),
+    cancel: () => {
+      reqSeq += 1;
+      cancelPending();
+      if (!failed) return;
+      failed = false;
+      onStateChange({ searching: false, hasMoreBefore, nextBeforeSeq, query: activeQuery, failed });
+    },
+    getState: () => ({ query: activeQuery, searching, hasMoreBefore, nextBeforeSeq, failed }),
   };
 }
 

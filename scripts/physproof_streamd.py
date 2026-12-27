@@ -16,6 +16,7 @@ Security / Privacy Invariants:
 from __future__ import annotations
 
 import argparse
+import http.client
 import json
 import os
 import queue
@@ -24,6 +25,7 @@ import subprocess
 import sys
 import threading
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -73,6 +75,7 @@ BUILT_MOD_RE = re.compile(r"(?:^[✔✓⚠]\s*)?(?:\[\d+/\d+\]\s*)?Built\s+([A-Z
 TACTIC_TOKENS_RE = re.compile(
     r"\b(bv_decide|simp_all|simp|nlinarith|linarith|positivity|omega|field_simp|norm_num|ring|aesop|grind|decide|exact|apply|rw|refine)\b"
 )
+CODE_SPAN_RE = re.compile(r"`([^`\n]+)`")
 FAULT_KIND_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("SORRY", re.compile(r"declaration uses ['`\"]sorry['`\"]", re.I)),
     ("GOAL", re.compile(r"unsolved goals", re.I)),
@@ -127,6 +130,8 @@ def generate_dispatch_summary(
     fault_kinds = [str(x) for x in (context.get("fault_kinds") or [])][:4]
     tactics = [str(x) for x in (context.get("tactics") or [])][:4]
     built_count = int(context.get("built_count") or 0)
+    # Only here Lean built the module itself after its faults. In the other cases nobody knows if they are gone.
+    overcome = context.get("trigger") == "breakthrough" and built_count > 0
     dur_s = int(context.get("elapsed_s") or 0)
     dur_str = f"{dur_s // 60}m{dur_s % 60:02d}s" if dur_s >= 60 else f"{max(1, dur_s)}s"
 
@@ -134,23 +139,19 @@ def generate_dispatch_summary(
     if built_count > 0:
         delta_bits.append(f"+{built_count} built")
     if faults > 0:
-        delta_bits.append(f"{faults} faults overcome")
+        delta_bits.append(f"{faults} faults {'overcome' if overcome else 'seen'}")
     if dur_s > 0:
         delta_bits.append(dur_str)
-    default_delta = ", ".join(delta_bits) or "checkpoint verified"
+    default_delta = ", ".join(delta_bits) or "checkpoint"
     default_obstacle = (
         f"Hit {faults} Lean diagnostics ({', '.join(fault_kinds) or 'compiler checks'})"
         if faults > 0
         else ""
     )
-    default_breakthrough = (
-        f"Converged via {', '.join(tactics)} in {dur_str}"
-        if tactics
-        else (f"Clean build converged in {dur_str}" if built_count > 0 else "")
-    )
+    default_breakthrough = f"Built in {dur_str}" + (f" after {faults} faults" if faults > 0 else "") if overcome else ""
     default_summary = (
-        f"{mod.split('.')[-1]} reached checkpoint ({default_delta})"
-        + (f" using {', '.join(tactics)}" if tactics else "")
+        f"{mod.split('.')[-1]}{' reached checkpoint' if built_count > 0 else ': the work moved on to another module'} ({default_delta})"
+        + (f"; tactics mentioned: {', '.join(tactics)}" if tactics else "")
         + "."
     )
 
@@ -162,9 +163,10 @@ def generate_dispatch_summary(
                     "module": mod,
                     "trigger": context.get("trigger", "checkpoint"),
                     "delta": default_delta,
+                    "modules_built": built_count,
                     "fault_count": faults,
                     "fault_kinds": fault_kinds,
-                    "tactics": tactics,
+                    "tactics_mentioned": tactics,
                     "recent_thinking": [str(t)[:220] for t in (context.get("recent_thinking") or [])[-3:]],
                 },
             },
@@ -190,7 +192,7 @@ def generate_dispatch_summary(
                         return {
                             "delta": default_delta,
                             "obstacle": _clean_dispatch_field(scrub_text(str(parsed.get("obstacle") or default_obstacle), extra_terms), 180),
-                            "breakthrough": _clean_dispatch_field(scrub_text(str(parsed.get("breakthrough") or default_breakthrough), extra_terms), 180),
+                            "breakthrough": _clean_dispatch_field(scrub_text(str(parsed.get("breakthrough") or default_breakthrough), extra_terms), 180) if overcome else "",
                             "summary": _clean_dispatch_field(scrub_text(str(parsed.get("summary") or default_summary), extra_terms), 260),
                             "physics": _clean_dispatch_field(scrub_text(str(parsed.get("physics") or ""), extra_terms), 200),
                         }
@@ -246,7 +248,8 @@ class CheckpointTracker:
                     return self._emit(prev_mod, "focus_checkpoint", int(prev_dur), t)
 
         if mod:
-            for m_tac in TACTIC_TOKENS_RE.finditer(text):
+            # Outside of code, words such as "apply" and "exact" are plain English.
+            for m_tac in TACTIC_TOKENS_RE.finditer("\n".join(CODE_SPAN_RE.findall(text))):
                 tk = m_tac.group(1)
                 bag = self.tactics_by_mod.setdefault(mod, {})
                 bag[tk] = bag.get(tk, 0) + 1
@@ -696,6 +699,47 @@ def post_batch(endpoint: str, token: str, payload: dict[str, Any]) -> dict[str, 
     return last_res
 
 
+RETRY_PAUSE_S = 5.0
+UPLOAD_ERRORS = (OSError, ValueError, http.client.HTTPException)
+
+
+class EventSender:
+    """Sends the events of a running stream. A failed upload is reported, and its events wait for the next try."""
+
+    def __init__(self, endpoint: str, token: str) -> None:
+        self.endpoint = endpoint
+        self.token = token
+        self.retry_at = 0.0
+
+    def ready(self) -> bool:
+        return time.monotonic() >= self.retry_at
+
+    def send(self, payload: dict[str, Any], events: list[dict[str, Any]]) -> bool:
+        """Sends `events` and takes those that arrived out of the list. Returns False if some are left."""
+        for sub in split_ingest_batches({**payload, "events": list(events)}):
+            try:
+                post_batch(self.endpoint, self.token, sub)
+            except UPLOAD_ERRORS as exc:
+                self.retry_at = time.monotonic() + RETRY_PAUSE_S
+                # The server would refuse the same events again, so they must not hold up the ones after them.
+                refused = isinstance(exc, urllib.error.HTTPError) and 400 <= exc.code < 500 and exc.code not in (408, 429)
+                print(f"[streamd] upload failed, {'events dropped' if refused else 'will try again'}: {scrub_text(str(exc))[:200]}", file=sys.stderr, flush=True)
+                if not refused:
+                    return False
+            del events[: len(sub.get("events") or [])]
+        return True
+
+    def send_last(self, payload: dict[str, Any], events: list[dict[str, Any]], tries: int = 3) -> bool:
+        """Nothing comes after these events, so this waits for the next try itself."""
+        for left in range(tries - 1, -1, -1):
+            if self.send(payload, events):
+                return True
+            if left:
+                time.sleep(max(0.0, self.retry_at - time.monotonic()))
+        print(f"[streamd] {len(events)} events were not sent", file=sys.stderr, flush=True)
+        return False
+
+
 def parse_transcript_line(raw_line: str, extra_terms: list[str]) -> list[dict[str, Any]]:
     """Strict allowlist parser: ONLY PLANNER_RESPONSE records pass."""
     try:
@@ -756,18 +800,12 @@ def stream_command(
         bufsize=1,
     )
     assert proc.stdout is not None
-    buf: list[dict[str, Any]] = []
+    buf: list[dict[str, Any]] = [{"kind": "status", "text": f"$ {scrub_text(cmd, extra_terms)}"}]
     last_flush = time.monotonic()
 
-    post_batch(
-        endpoint,
-        token,
-        {
-            "session_id": session_id,
-            "active": True,
-            "events": [{"kind": "status", "text": f"$ {scrub_text(cmd, extra_terms)}"}],
-        },
-    )
+    # A failed upload must not end this loop: the command would lose its output pipe, and its exit code.
+    sender = EventSender(endpoint, token)
+    sender.send({"session_id": session_id, "active": True}, buf)
 
     # Another thread reads, so that a message is sent soon even if no further line follows it.
     incoming: queue.Queue[str | None] = queue.Queue()
@@ -806,16 +844,23 @@ def stream_command(
                 if disp:
                     buf.append(disp)
         now = time.monotonic()
-        if buf and (done or len(buf) >= 12 or now - last_flush >= 0.08):
+        if buf and sender.ready() and (done or len(buf) >= 12 or now - last_flush >= 0.08):
             mod = next((e["module"] for e in reversed(buf) if e.get("module")), "")
-            post_batch(endpoint, token, {"session_id": session_id, "active": True, "active_module": mod, "events": buf})
-            buf.clear()
+            sender.send({"session_id": session_id, "active": True, "active_module": mod}, buf)
             last_flush = now
 
     rc = proc.wait()
     buf.append({"kind": "status", "text": f"command exited with code {rc}"})
-    post_batch(endpoint, token, {"session_id": session_id, "active": False, "events": buf})
+    sender.send_last({"session_id": session_id, "active": False}, buf)
     return rc
+
+
+def _is_json(raw: bytes) -> bool:
+    try:
+        json.loads(raw)
+    except ValueError:
+        return False
+    return True
 
 
 def tail_transcript(
@@ -828,15 +873,22 @@ def tail_transcript(
     tracker: CheckpointTracker | None = None,
 ) -> None:
     print(f"Tailing {path.name} -> {endpoint} (strict PLANNER_RESPONSE allowlist + zero-PII scrubber)")
-    with path.open("r", encoding="utf-8", errors="replace") as f:
+    sender = EventSender(endpoint, token)
+    with path.open("rb") as f:
         if from_end:
             f.seek(0, os.SEEK_END)
         buf: list[dict[str, Any]] = []
         last_flush = time.monotonic()
+        unfinished = b""
         while True:
             line = f.readline()
             if line:
-                parsed_evs = parse_transcript_line(line, extra_terms)
+                # The writer may be in the middle of this line. The rest comes with a later read.
+                unfinished += line
+                if not line.endswith(b"\n") and not _is_json(unfinished):
+                    continue
+                parsed_evs = parse_transcript_line(unfinished.decode("utf-8", errors="replace"), extra_terms)
+                unfinished = b""
                 for ev in parsed_evs:
                     buf.append(ev)
                     if tracker is not None:
@@ -844,21 +896,10 @@ def tail_transcript(
                         if disp:
                             buf.append(disp)
             now = time.monotonic()
-            if buf and (len(buf) >= 8 or now - last_flush >= 0.15):
+            if buf and sender.ready() and (len(buf) >= 8 or now - last_flush >= 0.15):
                 mod = next((e["module"] for e in reversed(buf) if e.get("module")), "")
                 mdl = next((e["model"] for e in reversed(buf) if e.get("model")), "")
-                post_batch(
-                    endpoint,
-                    token,
-                    {
-                        "session_id": session_id,
-                        "active": True,
-                        "active_module": mod,
-                        "model": mdl,
-                        "events": buf,
-                    },
-                )
-                buf.clear()
+                sender.send({"session_id": session_id, "active": True, "active_module": mod, "model": mdl}, buf)
                 last_flush = now
             elif not line:
                 time.sleep(0.05)
@@ -887,7 +928,7 @@ def main() -> int:
     parser.add_argument("--checkpoint-minutes", type=float, default=20.0, help="Active focus threshold in minutes for --auto-dispatch")
     parser.add_argument("--kind", default="thinking", choices=["thinking", "tool", "lean", "status"])
     parser.add_argument("--module", default="")
-    parser.add_argument("--model", default="Gemini")
+    parser.add_argument("--model", default="", help="Defaults to Dispatch for --emit-dispatch and to Gemini for --emit")
     parser.add_argument("--active", action="store_true", help="Mark session active on --emit")
     parser.add_argument("--clear", action="store_true", help="Emit a non-destructive session marker (forever log is never cleared)")
     parser.add_argument("--build-json", type=Path, help="Send a scrubbed structured build telemetry payload JSON file")
@@ -939,6 +980,7 @@ def main() -> int:
 
     if args.emit is not None:
         clean = scrub_text(args.emit, extra)
+        model = args.model or "Gemini"
         res = post_batch(
             endpoint,
             token,
@@ -946,9 +988,9 @@ def main() -> int:
                 "session_id": session_id,
                 "active": args.active,
                 "active_module": args.module or detect_module(clean),
-                "model": args.model,
+                "model": model,
                 "clear": args.clear,
-                "events": [{"kind": args.kind, "module": args.module or detect_module(clean), "model": args.model, "text": clean}],
+                "events": [{"kind": args.kind, "module": args.module or detect_module(clean), "model": model, "text": clean}],
             },
         )
         print(json.dumps(res))

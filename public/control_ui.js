@@ -4,7 +4,7 @@
 const ASSET_V = new URL(import.meta.url).searchParams.get('v') || '';
 const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
 
-const { MISSING, add, axiomText, fig, fixed, plain, ratioOf, sumOf } = await import(assetUrl('./figures.js'));
+const { MISSING, add, axiomText, fig, fixed, has, plain, ratioOf, sumOf } = await import(assetUrl('./figures.js'));
 
 /** The files behind the figures of this view. */
 const FILES = { cert: '/control-cert.json', phase2: '/data/phase2-controllers.json', proofs: '/proofs.json' };
@@ -224,7 +224,44 @@ const SCOPE_LEDGER = [
 const Q_SCALE = 1048576;
 const SUBLEVEL_C = 0.5;
 const TRAP_C = 1 / 64;
+const INK_1 = '#c5cedb';
+const INK_2 = '#7d889c';
 const BALL_R = 0.0625;
+const LSB = 512; // 2^-11 in units of 2^-20
+
+/** n / 2^20 as a reduced fraction, such as 127/128. */
+function dyadic(n) {
+  if (!Number.isFinite(n)) return MISSING;
+  let d = Q_SCALE;
+  while (n && n % 2 === 0 && d > 1) { n /= 2; d /= 2; }
+  return d === 1 || n === 0 ? String(n) : `${n}/${d}`;
+}
+const real = (n, digits = 4) => (Number.isFinite(n) ? (n / Q_SCALE).toFixed(digits).replace('-', '−') : MISSING);
+const range = (iv) => (iv ? `[${dyadic(iv.lo)}, ${dyadic(iv.hi)}]`.replaceAll('-', '−') : MISSING);
+const box = (b) => (b ? `${range(b.x)} × ${range(b.v)}` : MISSING);
+
+/** The equations that control.wasm steps, then the unit of every symbol. */
+function equations(sysId, cert) {
+  if (sysId === 2) {
+    const P = cert?.quad_lyap;
+    return [
+      ['ctrl.eq.map', 'x = q − 1 · F(x) = 2x + 3x² + x³ · v* = γvₖ + ½h(uₖ − F(xₖ)) · xₖ₊₁ = xₖ + h·v* · vₖ₊₁ = γv* + ½h(uₖ − F(xₖ₊₁))'],
+      ['ctrl.eq.u', 'uₖ = clamp(W₂·ReLU(W₁[xₖ, vₖ]ᵀ + b₁) + b₂, ±4)'],
+      ['ctrl.eq.v', `V(x,v) = ${real(P?.p11)}·x² + ${real(add(P?.p12, P?.p12))}·xv + ${real(P?.p22)}·v²`],
+      ['ctrl.eq.units', `m·d²q/dt² = αq − βq³ + u · [x] = √(α/β) · [t] = √(m/α) · [v] = α/√(βm) · [u] = √(α³/β) · [V] = 1 · h = ${dyadic(cert?.params?.h)} [t] · γ = ${dyadic(cert?.params?.gamma)}`],
+    ];
+  }
+  const force = sysId === 1 ? (q) => `−ω²${q}` : (q) => `(${q} − ${q}³)`;
+  const kick = (q) => (sysId === 1 ? `− ½hω²${q}` : `+ ½h${force(q)}`);
+  return [
+    ['ctrl.eq.ham', sysId === 1 ? 'H = ½p² + ½ω²q² · dq/dt = p · dp/dt = −ω²q' : 'H = ½p² − ½q² + ¼q⁴ · dq/dt = p · dp/dt = q − q³'],
+    ['ctrl.eq.verlet', `p* = pₖ ${kick('qₖ')} · qₖ₊₁ = qₖ + h·p* · pₖ₊₁ = p* ${kick('qₖ₊₁')}`],
+    ['ctrl.eq.shadow', sysId === 1 ? 'H̃ = ½p² + ½ω²(1 − ¼h²ω²)q²' : 'H̃₂ = H + (h²/12)·V″(q)·p² − (h²/24)·V′(q)²'],
+    ['ctrl.eq.units', sysId === 1
+      ? 'ω = 1 · [q] = ℓ · [t] = 1/ω₀ · [p] = mω₀ℓ · [H] = mω₀²ℓ²'
+      : 'm·d²q/dt² = αq − βq³ · [q] = √(α/β) · [t] = √(m/α) · [p] = α√(m/β) · [H] = α²/β'],
+  ];
+}
 
 function fmtSci(v) {
   if (!Number.isFinite(v)) return '∞';
@@ -287,6 +324,10 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
   const verifyBannerEl = q('ctrl-verify-banner');
   const ledgerBodyEl = q('ctrl-ledger-body');
   const mlpPanelEl = q('ctrl-mlp-panel');
+  const wHeadEl = q('ctrl-w-head');
+  const wBodyEl = q('ctrl-w-body');
+  const certKvEl = q('ctrl-cert-kv');
+  const proofCntEl = q('ctrl-proof-cnt');
 
   const files = { cert: null, phase2: null, proofs: null };
   let figures = controlFigures(files);
@@ -311,7 +352,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
 
   if (vizKit) {
     const pickCtrlIcon = (txt) => {
-      if (/PHASE/i.test(txt)) return 'control';
+      if (/PHASE-SPACE/i.test(txt)) return 'control';
       if (/OSCILLOSCOPE/i.test(txt)) return 'telemetry';
       if (/CLOSED-LOOP|INTEGRATOR/i.test(txt)) return 'wire';
       if (/KERNEL|NANODA/i.test(txt)) return 'verify';
@@ -386,7 +427,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     if (t5bStripEl) {
       t5bStripEl.className = cert ? 'ctrl-verify-banner c-pure' : 'ctrl-verify-banner c-ax';
       t5bStripEl.textContent = cert
-        ? fill('KERNEL VERIFIED · Q4.11 WIDTH-8 ReLU · {cells} CELLS · SHA-256 {sha12} · TWO-PLANE (1/{cells} SPOT {spotTime} + GLOBAL NANODA CHECKED)')
+        ? fill('KERNEL VERIFIED · TWO-PLANE: 1/{cells} SPOT {spotTime} + GLOBAL {cells}/{cells} NANODA_LIB {treeTime}')
         : `${FILES.cert} could not be read, so none of its figures are shown.`;
     }
   }
@@ -427,11 +468,9 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
             const txt = String(e.text || '');
             if (!txt) continue;
             if (t5bStripEl) {
-              const isVerified = txt.includes('KERNEL VERIFIED') && !txt.includes('UNVERIFIED');
-              t5bStripEl.className = isVerified ? 'ctrl-verify-banner c-pure' : 'ctrl-verify-banner c-sorry';
-              t5bStripEl.textContent = isVerified
-                ? `KERNEL VERIFIED · ${txt.slice(0, 140)}`
-                : `UNVERIFIED / CANDIDATE · ${txt.slice(0, 140)}`;
+              // Words in the feed are not a check, whatever they say, so they never turn the banner green
+              t5bStripEl.className = 'ctrl-verify-banner c-sorry';
+              t5bStripEl.textContent = `UNVERIFIED / CANDIDATE · ${txt.slice(0, 140)}`;
             }
           }
         } catch (_) {}
@@ -455,7 +494,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     const ui = proofCardUi.get(key);
     if (!ui || !stats) return;
     ui.btn.disabled = false;
-    ui.btn.className = 'btn btn-xs btn-verify is-done';
+    ui.btn.className = 'btn btn-verify is-done';
     ui.btn.textContent = `✓ ${fmtMs(stats.ms)}`;
     if (ui.meta) {
       const ax = Array.isArray(stats.axioms) ? `axioms=[${stats.axioms.join(', ') || '∅'}]` : axiomText(stats.axioms);
@@ -464,30 +503,11 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     }
   }
 
-  let ctrlProofMeterEl = null;
   const syncCtrlProofMeter = () => {
-    if (!vizKit || !proofListEl?.parentElement) return;
-    if (!ctrlProofMeterEl) {
-      ctrlProofMeterEl = document.createElement('div');
-      ctrlProofMeterEl.className = 'ctrl-proof-meter';
-      proofListEl.parentElement.insertBefore(ctrlProofMeterEl, proofListEl);
-    }
-    const fastItems = CONTROL_PROOFS.filter((p) => p.fast);
+    if (!proofCntEl) return;
     const doneCnt = CONTROL_PROOFS.filter((p) => proofCardUi.get(p.key)?.btn?.classList?.contains('is-done')).length;
-    const pct = Math.round((doneCnt / Math.max(1, CONTROL_PROOFS.length)) * 100);
-    ctrlProofMeterEl.replaceChildren(
-      vizKit.buildGoalStrip([
-        {
-          icon: 'verify',
-          label: 'LOCAL TRACK 5A/5B PROOFS',
-          valueText: `${doneCnt} / ${CONTROL_PROOFS.length}`,
-          subText: fill(`${fastItems.length} mobile-fast · {cells}-cell CROWN + symplectic`),
-          deltaText: `${pct}%`,
-          pct,
-          tone: doneCnt >= fastItems.length ? 'pure' : doneCnt > 0 ? 'live' : 'muted',
-        },
-      ])
-    );
+    proofCntEl.textContent = `${doneCnt} / ${CONTROL_PROOFS.length}`;
+    proofCntEl.classList.toggle('c-pure', doneCnt > 0);
   };
 
   kernelMod.onVerifiedProofChange((key, stats) => {
@@ -498,7 +518,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
   async function runSingleProof(item, btnEl, metaEl) {
     btnEl.disabled = true;
     btnEl.textContent = item.fast ? 'CHECKING…' : fill('CHECKING {cells}…');
-    btnEl.className = 'btn btn-xs btn-verify is-busy';
+    btnEl.className = 'btn btn-verify is-busy';
     const res = await kernelMod.verifyProofInSharedWorker(item, (msg) => {
       if (msg.type === 'progress') {
         const pct = msg.total ? Math.round((100 * msg.checked) / msg.total) : 0;
@@ -512,7 +532,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       applyVerifiedUi(item.key, { ms: res.ms, decls: res.decls, axioms: res.axioms });
       return { ok: true, ms: res.ms, decls: res.decls };
     }
-    btnEl.className = 'btn btn-xs';
+    btnEl.className = 'btn';
     btnEl.textContent = 'ERR · RETRY';
     if (metaEl) {
       metaEl.textContent = res.error || 'Verification failed';
@@ -535,7 +555,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       top.className = 'ctrl-proof-top';
       const badge = document.createElement('span');
       badge.className =
-        item.kind === 'NEG CTRL' ? 'pill c-ax' : item.fast ? 'pill c-pure' : 'pill c-live';
+        item.kind === 'NEG CTRL' ? 'ctrl-proof-tag c-ax' : 'ctrl-proof-tag c-pure';
       const title = document.createElement('span');
       title.className = 'ctrl-proof-title';
       title.dataset.leanDecl = item.decl;
@@ -561,7 +581,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
 
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn btn-xs btn-verify';
+      btn.className = 'btn btn-verify';
       btn.textContent = 'VERIFY';
       const showTexts = () => {
         badge.textContent = `${item.tag} · ${fill(item.kind)}`;
@@ -631,14 +651,8 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
   function showMlpFigures() {
     const boxes = [];
     for (const [k, v, cls, tipK] of [
-      ['ARCHITECTURE', '2 → 8 (ReLU) → 1', 'c-live', 'ctrl.mlp.arch'],
-      ['QUANTIZATION', 'Q4.11 fixed-point (1/2048 LSB)', 'c-pure', 'ctrl.mlp.quant'],
-      ['CROWN BaB CELLS', '{cells} ({decrease} verified · {trap} trap · {outside} outside)', 'c-pure', 'ctrl.mlp.cells'],
-      ['ZOH STEP / DAMPING', 'h = 1/16 · γ = 127/128', '', 'ctrl.mlp.zoh'],
-      ['BASIN / TRAP', 'Ω₀.₅ (V ≤ 0.5) → B₀.₀₆₂₅ (V ≤ 1/64)', 'c-live', 'ctrl.mlp.basin'],
-      ['CERT SHA-256', '{sha16}', '', 'ctrl.mlp.sha'],
-      ['BARE-METAL 4D .PCBM', 'Proof #104 ({cartpoleTime}) · {cartpole} Aff4 leaves', 'c-pure', 'ctrl.mlp.pcbm4d'],
-      ['PHASE 2 6D/QUANTUM', '{phase2} AffN leaves · 6D Quad · Symplectic · 2-Qubit', 'c-live', 'ctrl.mlp.phase2'],
+      ['BARE-METAL 4D .PCBM', 'Proof #104 ({cartpoleTime}) · {cartpole} Aff4 leaves', '', 'ctrl.mlp.pcbm4d'],
+      ['PHASE 2 6D/QUANTUM', '{phase2} AffN leaves · 6D Quad · Symplectic · 2-Qubit', '', 'ctrl.mlp.phase2'],
     ]) {
       const box = document.createElement('div');
       box.className = 'ctrl-mlp-kv';
@@ -653,6 +667,88 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       fill('Every leaf across 2D Duffing ({cells}), 4D CartPole ({cartpole} · Wasm #104), 6D Planar Quadrotor ({quadrotor}), 4D Symplectic Verlet ({symplectic}) & 2-Qubit Lindblad ({lindblad}) is discharged via exact integer Q4.11 CROWN arithmetic (0 float trust) and lowered to dual-ISA RV64IM/AArch64 Verified Metal .pcbm.');
   }
 
+  /** Every number of the certificate file that the canvas doesn't draw. */
+  function showCertificateFigures() {
+    if (!certKvEl) return;
+    const c = files.cert;
+    const P = c?.quad_lyap;
+    const nodes = [];
+    for (const [tipK, k, v] of [
+      ['ctrl.mlp.sha', 'SHA-256', c?.sha256 ?? MISSING],
+      ['ctrl.mlp.cells', 'BaB leaves', fill('{cells} = {decrease} ΔV<0 + {trap} ⊆ B + {outside} ∩ Ω = ∅')],
+      ['ctrl.cert.depth', 'BaB depth · margin η', `${plain(c?.depth)} · ${dyadic(c?.eta)}`],
+      ['ctrl.cert.domain', 'Domain D ∋ (x, v)', box(c?.domain)],
+      ['ctrl.mlp.basin', 'Basin Ω → ball B', `V ≤ ${dyadic(c?.sublevel_c)} → ${box(c?.ball)}`],
+      ['ctrl.cert.p', 'P = [p₁₁ p₁₂; · p₂₂]', P ? `[${real(P.p11)} ${real(P.p12)}; · ${real(P.p22)}]` : MISSING],
+      ['ctrl.mlp.zoh', 'h · γ · |u|ₘₐₓ', `${dyadic(c?.params?.h)} · ${dyadic(c?.params?.gamma)} · ${dyadic(c?.params?.u_clamp)}`],
+      ['ctrl.cert.urange', 'u(Ω) · ReLU switching / off', c?.relu_activity
+        ? `[${fig(c.relu_activity.u_min, fixed(4))}, ${fig(c.relu_activity.u_max, fixed(4))}] · ${plain(c.relu_activity.switching_neurons_in_basin)} / ${plain(c.relu_activity.always_off)}` : MISSING],
+      ['ctrl.cert.tightest', 'Tightest leaf', box(c?.tightest_box)],
+      ['ctrl.cert.passive', 'u ≡ 0: open leaves · max ΔV', c?.passive_baseline
+        ? `${plain(c.passive_baseline.passive_open_failures)} · +${fig(c.passive_baseline.passive_worst_dv, fixed(4))}` : MISSING],
+    ]) {
+      const ek = document.createElement('span'); ek.textContent = k; ek.dataset.tipKey = tipK;
+      const ev = document.createElement('span'); ev.textContent = v;
+      nodes.push(ek, ev);
+    }
+    certKvEl.replaceChildren(...nodes);
+  }
+
+  let weightRows = [];
+  let weightSum = null;
+  /** The weights as integers in Q4.11, with what each neuron adds to u right now. */
+  function showWeights() {
+    if (!wHeadEl || !wBodyEl) return;
+    const heads = [['ctrl.w.j', 'j'], ['ctrl.w.w1', 'W₁ⱼₓ'], ['ctrl.w.w1', 'W₁ⱼᵥ'], ['ctrl.w.b1', 'b₁ⱼ'], ['ctrl.w.w2', 'W₂ⱼ'], ['ctrl.w.z', 'zⱼ'], ['ctrl.w.c', 'W₂ⱼ·z⁺ⱼ']];
+    wHeadEl.replaceChildren(...heads.map(([tipK, t]) => {
+      const th = document.createElement('th'); th.scope = 'col'; th.dataset.tipKey = tipK; th.textContent = t; return th;
+    }));
+    const net = files.cert?.controller;
+    const layer = net?.hidden?.[0];
+    weightRows = [];
+    weightSum = null;
+    const row = (cells) => {
+      const tr = document.createElement('tr');
+      const tds = cells.map((t) => { const td = document.createElement('td'); td.textContent = t; tr.append(td); return td; });
+      wBodyEl.append(tr);
+      return tds;
+    };
+    wBodyEl.replaceChildren();
+    if (!layer) { row([MISSING, MISSING, MISSING, MISSING, MISSING, MISSING, MISSING]); return; }
+    const lsb = (n) => fig(n, (k) => String(k / LSB).replace('-', '−'));
+    layer.weights.forEach(([wx, wv], j) => {
+      const b = layer.bias[j];
+      const w2 = net.out_weights[j];
+      const tds = row([String(j + 1), lsb(wx), lsb(wv), lsb(b), lsb(w2), MISSING, '']);
+      const num = document.createElement('span');
+      const bar = document.createElement('i');
+      bar.className = 'ctrl-w-bar';
+      tds[6].append(num, bar);
+      weightRows.push({ known: has(wx, wv, b, w2), wx: wx / Q_SCALE, wv: wv / Q_SCALE, b: b / Q_SCALE, w2: w2 / Q_SCALE, z: tds[5], c: num, bar, tr: tds[0].parentElement });
+    });
+    const out = row(['b₂', '', '', '', lsb(net.out_bias), 'u =', MISSING]);
+    out[0].parentElement.className = 'ctrl-w-out';
+    weightSum = out[6];
+  }
+
+  function syncWeights() {
+    if (!weightSum) return;
+    const live = sysId === 2 && statsView[12 + 6] <= 0.5;
+    const x = statsView[12];
+    const v = statsView[13];
+    for (const w of weightRows) {
+      const z = w.wx * x + w.wv * v + w.b;
+      const c = w.w2 * Math.max(0, z);
+      const shown = live && w.known;
+      w.z.textContent = shown ? z.toFixed(3).replace('-', '−') : MISSING;
+      w.c.textContent = shown ? c.toFixed(3).replace('-', '−') : MISSING;
+      w.tr.classList.toggle('is-off', shown && z <= 0);
+      w.bar.style.width = shown ? `${Math.min(100, Math.abs(c) * 50).toFixed(0)}%` : '0';
+      w.bar.classList.toggle('is-neg', c < 0);
+    }
+    weightSum.textContent = live ? statsView[12 + 3].toFixed(3).replace('-', '−') : MISSING;
+  }
+
   function buildMlpPanel() {
     if (!mlpPanelEl) return;
     const frag = document.createDocumentFragment();
@@ -662,7 +758,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     if (onVerifyProof) {
       const bWasm104 = document.createElement('button');
       bWasm104.type = 'button';
-      bWasm104.className = 'btn btn-xs btn-verify';
+      bWasm104.className = 'btn btn-verify';
       bWasm104.textContent = 'VERIFY #104 (4D CARTPOLE)';
       bWasm104.addEventListener('click', () => onVerifyProof('cartpole4d_crown_e4'));
       actRow.append(bWasm104);
@@ -670,7 +766,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     if (onOpenSource) {
       const bLane1P2 = document.createElement('button');
       bLane1P2.type = 'button';
-      bLane1P2.className = 'btn btn-xs btn-verify';
+      bLane1P2.className = 'btn btn-verify';
       bLane1P2.dataset.tipKey = 'p2sim.doc';
       bLane1P2.textContent = '6D / SYMPLECTIC / 2-QUBIT RECEIPT';
       bLane1P2.addEventListener('click', () =>
@@ -681,7 +777,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       );
       const bLane1 = document.createElement('button');
       bLane1.type = 'button';
-      bLane1.className = 'btn btn-xs';
+      bLane1.className = 'btn';
       bLane1.dataset.tipKey = 'ctrl.btn.cartpole_doc';
       bLane1.textContent = '4D CARTPOLE RECEIPT';
       bLane1.addEventListener('click', () =>
@@ -692,7 +788,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       );
       const bDr = document.createElement('button');
       bDr.type = 'button';
-      bDr.className = 'btn btn-xs';
+      bDr.className = 'btn';
       bDr.dataset.tipKey = 'soc.btn.dr28f2';
       bDr.textContent = 'DR-20261217-28F2';
       bDr.addEventListener('click', () =>
@@ -704,7 +800,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       actRow.append(bLane1P2, bLane1, bDr);
     }
     const aMetal = document.createElement('a');
-    aMetal.className = 'btn btn-xs';
+    aMetal.className = 'btn';
     aMetal.href = '#soc';
     aMetal.dataset.tipKey = 'eng.link.metal';
     aMetal.textContent = 'SILICON & METAL (#SOC) →';
@@ -732,7 +828,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       const tdId = document.createElement('td');
       tdId.textContent = row.id;
       const tdG = document.createElement('td');
-      tdG.className = row.grade === 'WHOLE' || row.grade === 'PURE' ? 'c-pure' : row.grade === 'NEG CTRL' ? 'c-ax' : 'c-sorry';
+      tdG.className = row.grade === 'NEG CTRL' ? 'c-ax' : row.grade === 'CLAUSES' ? 'c-sorry' : 'c-pure';
       tdG.textContent = row.grade;
       const tdC = document.createElement('td');
       tdC.textContent = row.claim;
@@ -752,7 +848,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     for (const ig of traces) {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = `fbtn ctrl-trace-btn${en.has(ig.id) ? ' active' : ''}`;
+      b.className = `btn ctrl-trace-btn${en.has(ig.id) ? ' active' : ''}`;
       b.dataset.igId = String(ig.id);
       b.setAttribute('aria-pressed', en.has(ig.id) ? 'true' : 'false');
       b.title = `${ig.label} (${ig.tag})`;
@@ -784,45 +880,29 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       hSliderEl.disabled = is5B;
       hSliderEl.title = is5B ? 'Fixed to verified ZOH step h = 1/16 (PP-0034)' : 'Integrator step size h';
     }
-    if (hValEl) hValEl.textContent = is5B ? 'h=1/16 (ZOH)' : `h=${hStep.toFixed(2)}`;
+    if (hValEl) hValEl.textContent = is5B ? 'h = 1/16 [t]' : `h = ${hStep.toFixed(2)} [t]`;
     if (hudK3El) hudK3El.textContent = is5B ? 'LYAPUNOV V(x,v)' : 'VERLET max|ΔH|';
     if (hudK4El) hudK4El.textContent = is5B ? 'CTRL u(x,v)' : 'SHADOW max|ΔH̃|';
     if (phaseHdrEl) {
       phaseHdrEl.textContent = is5B
-        ? fill('240HZ PHASE-SPACE PORTRAIT (x=q−1, v) · {cells}-CELL Q4.11 CROWN BASIN Ω₀.₅ vs PASSIVE u=0')
-        : '240HZ PHASE-SPACE PORTRAIT (q, p) · SYMPLECTIC vs NON-SYMPLECTIC CONTROLS';
+        ? fill('PHASE-SPACE PORTRAIT (x, v) · Ω₀.₅ · {cells} CELLS · 32 steps/s')
+        : 'PHASE-SPACE PORTRAIT (q, p) · H LEVEL SETS · 240 steps/s';
     }
     if (oscHdrEl) {
       oscHdrEl.textContent = is5B
-        ? 'DUAL-TRACE OSCILLOSCOPE · LYAPUNOV V(t) (Ω₀.₅ & V≤1/64 TRAP) vs Q4.11 u(t)'
-        : 'DUAL-TRACE OSCILLOSCOPE · EXACT H(t) vs MODIFIED SHADOW HAMILTONIAN H̃₂(t)';
+        ? 'DUAL-TRACE OSCILLOSCOPE · log₁₀ V(t) · u(t)'
+        : 'DUAL-TRACE OSCILLOSCOPE · ΔH(t) · ΔH̃(t)';
     }
     if (th4El) th4El.textContent = is5B ? 'V(t)' : 'ΔH(t)';
     if (th5El) th5El.textContent = is5B ? 'u(t)' : 'max|ΔH|';
     if (th6El) th6El.textContent = is5B ? 'BASIN / TRAP' : 'max|ΔH̃|';
-    if (explainerEl) {
-      explainerEl.replaceChildren();
-      const lead = document.createElement('strong');
-      lead.textContent = 'WHAT YOU ARE WATCHING: ';
-      const code = document.createElement('code');
-      code.textContent = 'control.wasm';
-      if (is5B) {
-        explainerEl.append(
-          lead,
-          'A formally certified quantized neural network (Q4.11 fixed-point ReLU MLP) stabilizing a nonlinear double-well Duffing oscillator in real time inside bare-metal ',
-          code,
-          '. Click anywhere inside the phase portrait to drop a new initial state and compare the verified controller (green) against tampered weights (amber) and an uncontrolled passive system (red).'
-        );
-      } else {
-        const sysName = sysId === 1 ? 'nonlinear simple pendulum' : '1D harmonic oscillator';
-        explainerEl.append(
-          lead,
-          `A Track 5A symplectic geometry benchmark on a ${sysName} inside bare-metal `,
-          code,
-          '. Click anywhere inside the phase portrait to launch a new (q, p) state and compare exact-area Störmer-Verlet and Symplectic Euler (bounded shadow Hamiltonian H̃₂) against Explicit Euler blowup and RK4 energy drift.'
-        );
-      }
-    }
+    explainerEl?.replaceChildren(...equations(sysId, files.cert).map(([tipK, text]) => {
+      const line = document.createElement('div');
+      line.className = tipK === 'ctrl.eq.units' ? 'fx-t ctrl-eq-units' : 'fx-t';
+      line.dataset.tipKey = tipK;
+      line.textContent = text;
+      return line;
+    }));
     buildTraceToggles();
     initMetricsTable();
   }
@@ -833,7 +913,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     for (const pr of PRESETS) {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'btn btn-xs';
+      b.className = 'btn';
       b.textContent = pr.label;
       b.addEventListener('click', () => {
         sysId = pr.sys;
@@ -889,6 +969,42 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     };
   }
 
+  // The canvases use the page's text size, so density and zoom reach them too.
+  let textPx = 12;
+  const readTextPx = () => { textPx = parseFloat(getComputedStyle(rootEl).getPropertyValue('--fs-s')) || 12; };
+  const canvasFont = () => `${textPx}px "Google Sans Code", ui-monospace, monospace`;
+  readTextPx();
+
+  /** Text on a black plate, kept inside the canvas. */
+  function label(ctx, text, x, y, color, w) {
+    ctx.font = canvasFont();
+    const tw = ctx.measureText(text).width;
+    const lx = Math.max(2, Math.min(x, w - tw - 4));
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.78)';
+    ctx.fillRect(lx - 2, y - textPx, tw + 4, textPx + 4);
+    ctx.fillStyle = color;
+    ctx.fillText(text, lx, y);
+  }
+
+  /** Numbers on the left and lower edge of the phase plane. */
+  function axisNumbers(ctx, w, h, toX, toY, v, names) {
+    ctx.font = canvasFont();
+    const step = sysId === 2 ? 0.5 : 1;
+    const text = (n) => (n === 0 ? '0' : n.toFixed(1).replace('-', '−'));
+    const xName = ctx.measureText(names[0]).width + 10;
+    for (let g = Math.ceil(v.qVisMin / step) * step; g <= v.qVisMax; g += step) {
+      const tw = ctx.measureText(text(g)).width;
+      const x = toX(g) - tw / 2;
+      if (x > 44 && x + tw < w - xName) label(ctx, text(g), x, h - 5, INK_2, w);
+    }
+    for (let g = Math.ceil(v.pVisMin / step) * step; g <= v.pVisMax; g += step) {
+      const y = toY(g) + textPx * 0.35;
+      if (y > textPx * 2 + 8 && y < h - textPx - 8) label(ctx, text(g), 4, y, INK_2, w);
+    }
+    label(ctx, names[0], w, h - 5, INK_1, w);
+    label(ctx, names[1], 4, textPx + 2, INK_1, w);
+  }
+
   function resizeCanvas(cv) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = cv.getBoundingClientRect();
@@ -922,7 +1038,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
   }
 
   function renderContoursOffscreen(w, h, dpr) {
-    const key = `${sysId}:${omega}:${w}:${h}:${dpr}:${Boolean(files.cert)}`;
+    const key = `${sysId}:${omega}:${w}:${h}:${dpr}:${Boolean(files.cert)}:${textPx}`;
     if (contourCacheKey === key && contourOffscreen) return contourOffscreen;
     contourCacheKey = key;
 
@@ -1032,19 +1148,11 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       ctx.lineTo(Math.round(toX(0)) + 0.5, h);
       ctx.stroke();
 
-      ctx.fillStyle = '#34d399';
-      ctx.font = '10px "Google Sans Code", ui-monospace, monospace';
-      ctx.fillText('Ω₀.₅ (V ≤ 0.5)', Math.min(toX(0.32), w - 92), Math.max(24, toY(0.78)));
-      ctx.fillStyle = '#38bdf8';
-      ctx.fillText('B₀.₀₆₂₅ / V≤1/64', Math.min(toX(0.08), w - 106), toY(-0.14));
-      ctx.fillStyle = '#64748b';
-      ctx.font = '11px "Google Sans Code", ui-monospace, monospace';
-      ctx.fillText('x = q − 1 →', w - 88, toY(0) - 6);
-      ctx.fillText('↑ v (velocity)', Math.min(toX(0) + 6, w - 96), 14);
-      const hint5b = w < 440
-        ? 'CLICK Ω₀.₅ TO TEST Q4.11 vs u=0'
-        : 'CLICK INSIDE Ω₀.₅ TO TEST VERIFIED Q4.11 vs PASSIVE u=0';
-      ctx.fillText(hint5b, 10, h - 12);
+      label(ctx, 'Ω₀.₅  V ≤ 1/2', toX(-0.18), toY(1.0) - 4, '#34d399', w);
+      label(ctx, 'V ≤ 1/64', toX(0.1), toY(0.12), '#38bdf8', w);
+      label(ctx, 'D', toX(0.75) + 4, toY(-1.0), INK_2, w);
+      if (files.cert?.sample_box) label(ctx, 'spot leaf', toX(files.cert.sample_box.x.lo / Q_SCALE), toY(files.cert.sample_box.v.hi / Q_SCALE) - 4, '#fbbf24', w);
+      axisNumbers(ctx, w, h, toX, toY, proj, ['x [√(α/β)]', 'v [α/√(βm)]']);
 
       contourOffscreen = off;
       return off;
@@ -1099,9 +1207,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
         ctx.beginPath();
         ctx.arc(ex, ey, 3, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = '#576070';
-        ctx.font = '10px "Google Sans Code", ui-monospace, monospace';
-        ctx.fillText(eq.lbl, ex + 5, ey - 5);
+        label(ctx, eq.lbl, ex + 6, ey - 6, eq.col, w);
       }
     } else {
       ctx.strokeStyle = '#161c26';
@@ -1115,11 +1221,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       }
     }
 
-    ctx.fillStyle = '#64748b';
-    ctx.font = '11px "Google Sans Code", ui-monospace, monospace';
-    ctx.fillText('q (position) →', w - 98, toY(0) - 6);
-    ctx.fillText('↑ p (momentum)', toX(0) + 6, 14);
-    ctx.fillText('CLICK PHASE PLANE TO RE-SEED (q₀, p₀)', 10, h - 10);
+    axisNumbers(ctx, w, h, toX, toY, proj, sysId === 1 ? ['q [ℓ]', 'p [mω₀ℓ]'] : ['q [√(α/β)]', 'p [α√(m/β)]']);
 
     contourOffscreen = off;
     return off;
@@ -1199,7 +1301,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       }
     }
 
-    phaseCtx.font = '11px "Google Sans Code", ui-monospace, monospace';
+    phaseCtx.font = canvasFont();
     const legItems = [];
     let maxLegW = 72;
     for (const ig of traces) {
@@ -1207,43 +1309,21 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       const sb = 12 + ig.id * 7;
       const ov = statsView[sb + 6] > 0.5;
       const escaped = sysId === 2 && statsView[sb] < -1.0;
-      const txt = `${ig.short}${ov ? ' [BLOWUP]' : escaped ? ' [SADDLE ESCAPE]' : ''}`;
+      const txt = `${ig.short}${ov ? ' · BLOWUP' : escaped ? ' · x < −1' : ''}`;
       const tw = phaseCtx.measureText(txt).width;
       if (tw > maxLegW) maxLegW = tw;
       legItems.push({ color: ig.color, txt });
     }
-    const legBoxX = 6;
-    const legBoxY = 6;
-    const legBoxW = Math.min(w - 12, Math.ceil(maxLegW + 26));
-    const legBoxH = legItems.length ? legItems.length * 15 + 8 : 0;
-    const legendBottom = legBoxY + legBoxH;
-    if (legBoxH > 0) {
-      phaseCtx.fillStyle = 'rgba(0, 0, 0, 0.80)';
-      phaseCtx.fillRect(legBoxX, legBoxY, legBoxW, legBoxH);
-      phaseCtx.strokeStyle = '#1e293b';
-      phaseCtx.lineWidth = 1;
-      phaseCtx.strokeRect(legBoxX + 0.5, legBoxY + 0.5, legBoxW - 1, legBoxH - 1);
-      let ly = legBoxY + 14;
-      for (const li of legItems) {
-        phaseCtx.fillStyle = li.color;
-        phaseCtx.fillRect(legBoxX + 6, ly - 8, 8, 8);
-        phaseCtx.fillStyle = '#e4e7ec';
-        phaseCtx.fillText(li.txt, legBoxX + 19, ly);
-        ly += 15;
-      }
+    const lineH = textPx + 5;
+    let ly = textPx * 2 + 10;
+    for (const li of legItems) {
+      const x = w - maxLegW - 20;
+      label(phaseCtx, li.txt, x + 14, ly, INK_1, w);
+      phaseCtx.fillStyle = li.color;
+      phaseCtx.fillRect(x, ly - textPx + 3, 8, 8);
+      ly += lineH;
     }
-    if (sysId === 2) {
-      // Shift red saddle label cleanly below top-left legend pill so mobile 390x844 never collides
-      const sxSad = Math.round(toX(-1.0)) + 0.5;
-      const sadY = Math.min(h - 28, Math.max(legendBottom + 14, 72));
-      const sadLbl = 'saddle x=−1';
-      phaseCtx.font = '10px "Google Sans Code", ui-monospace, monospace';
-      const sw = Math.ceil(phaseCtx.measureText(sadLbl).width) + 8;
-      phaseCtx.fillStyle = 'rgba(0, 0, 0, 0.82)';
-      phaseCtx.fillRect(sxSad + 3, sadY - 10, sw, 14);
-      phaseCtx.fillStyle = '#f87171';
-      phaseCtx.fillText(sadLbl, sxSad + 7, sadY);
-    }
+    if (sysId === 2) label(phaseCtx, 'saddle x = −1', toX(-1) + 4, h - textPx - 14, '#f87171', w);
   }
 
   function drawOscilloscope() {
@@ -1253,10 +1333,11 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     oscCtx.fillStyle = '#000000';
     oscCtx.fillRect(0, 0, w, h);
 
-    const padL = 56;
+    oscCtx.font = canvasFont();
+    const padL = Math.ceil(oscCtx.measureText(sysId === 2 ? '−4 ' : '−0.0000 ').width) + 10;
     const padR = 12;
-    const padT = 18;
-    const padB = 20;
+    const padT = textPx + 10;
+    const padB = textPx + 10;
     const pw = Math.max(40, w - padL - padR);
     const ph = Math.max(40, h - padT - padB);
 
@@ -1267,93 +1348,70 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     for (const id of en) enMask |= 1 << id;
     const win = Number(wasm.project_osc_bounds(enMask, 512));
     const startIdx = (head - win + ringCap) % ringCap;
+    const tEnd = statsView[7];
+    const tStart = Math.max(0, tEnd - (win - 1) * hStep);
+    const drawTimeAxis = (unitText) => {
+      label(oscCtx, tStart.toFixed(1), padL, h - 5, INK_2, w);
+      label(oscCtx, ((tStart + tEnd) / 2).toFixed(1), padL + pw / 2 - 14, h - 5, INK_2, w);
+      label(oscCtx, `t = ${tEnd.toFixed(1)} ${unitText}`, w, h - 5, INK_1, w);
+    };
     const toX = (k) => padL + (win > 1 ? (k / (win - 1)) * pw : 0);
 
     if (sysId === 2) {
-      // Track 5B mode: Plot Lyapunov V(t) (solid, [0..vMax]) + verified u(t) (dashed cyan)
-      const vMax = oscBoundsView[0] || 0.6;
-      const toYV = (v) => padT + ph - (Math.max(0, Math.min(vMax, v)) / vMax) * ph;
-
-      oscCtx.strokeStyle = '#141a24';
-      oscCtx.lineWidth = 1;
-      oscCtx.beginPath();
-      for (const frac of [0.0, 0.25, 0.5, 0.75, 1.0]) {
-        const gy = Math.round(padT + ph * frac) + 0.5;
-        oscCtx.moveTo(padL, gy);
-        oscCtx.lineTo(w - padR, gy);
+      // V falls by decades, so its axis is log10; u has its own linear strip below.
+      const LOG_HI = 2;
+      const LOG_LO = -8;
+      const hV = Math.floor(ph * 0.66);
+      const uTop = padT + hV + textPx + 8;
+      const hU = Math.max(20, padT + ph - uTop);
+      const toYV = (v) => padT + ((LOG_HI - Math.max(LOG_LO, Math.min(LOG_HI, Math.log10(Math.max(v, 1e-12))))) / (LOG_HI - LOG_LO)) * hV;
+      const U_MAX = 2;
+      const toYU = (u) => uTop + (0.5 - Math.max(-U_MAX, Math.min(U_MAX, u)) / (2 * U_MAX)) * hU;
+      const rule = (y, color, dash = []) => {
+        oscCtx.strokeStyle = color;
+        oscCtx.lineWidth = 1;
+        oscCtx.setLineDash(dash);
+        oscCtx.beginPath();
+        oscCtx.moveTo(padL, Math.round(y) + 0.5);
+        oscCtx.lineTo(w - padR, Math.round(y) + 0.5);
+        oscCtx.stroke();
+        oscCtx.setLineDash([]);
+      };
+      for (let e = LOG_LO; e <= LOG_HI; e++) {
+        const y = toYV(10 ** e);
+        rule(y, '#1f2735');
+        if (e % 2 === 0) label(oscCtx, String(e).replace('-', '−'), 4, y + textPx * 0.35, INK_2, w);
       }
-      oscCtx.stroke();
+      for (const u of [-U_MAX, 0, U_MAX]) {
+        rule(toYU(u), '#1f2735');
+        label(oscCtx, String(u).replace('-', '−'), 4, toYU(u) + textPx * 0.35, INK_2, w);
+      }
+      rule(toYV(SUBLEVEL_C), '#34d399', [4, 3]);
+      rule(toYV(TRAP_C), '#38bdf8', [4, 3]);
 
-      // Reference lines: Omega_0.5 (c = 0.5) and ultimate trap (c_trap = 1/64)
-      const yC = Math.round(toYV(SUBLEVEL_C)) + 0.5;
-      oscCtx.strokeStyle = 'rgba(52, 211, 153, 0.45)';
-      oscCtx.setLineDash([4, 3]);
-      oscCtx.beginPath();
-      oscCtx.moveTo(padL, yC);
-      oscCtx.lineTo(w - padR, yC);
-      oscCtx.stroke();
-
-      const yTrap = Math.round(toYV(TRAP_C)) + 0.5;
-      oscCtx.strokeStyle = 'rgba(56, 189, 248, 0.65)';
-      oscCtx.beginPath();
-      oscCtx.moveTo(padL, yTrap);
-      oscCtx.lineTo(w - padR, yTrap);
-      oscCtx.stroke();
-      oscCtx.setLineDash([]);
-
-      oscCtx.fillStyle = '#64748b';
-      oscCtx.font = '10px "Google Sans Code", ui-monospace, monospace';
-      oscCtx.fillText(`V=${vMax.toFixed(2)}`, 4, padT + 8);
-      oscCtx.fillStyle = '#34d399';
-      oscCtx.fillText('c=0.50', 4, Math.max(padT + 18, yC + 3));
-      oscCtx.fillStyle = '#38bdf8';
-      oscCtx.fillText('1/64', 14, Math.min(padT + ph - 2, yTrap - 2));
-
-      for (const id of [2, 1, 4, 3, 0]) {
-        if (!en.has(id)) continue;
-        const ig = traces[id];
-        const baseOff = id * ringCap * 4;
-        oscCtx.strokeStyle = ig.color;
-        oscCtx.lineWidth = id === 0 ? 2.2 : 1.5;
+      const trace = (id, field, toY, color, width) => {
+        oscCtx.strokeStyle = color;
+        oscCtx.lineWidth = width;
         oscCtx.globalAlpha = id === 0 ? 0.96 : 0.78;
         oscCtx.beginPath();
         let pen = false;
         for (let k = 0; k < win; k++) {
-          const slot = (startIdx + k) % ringCap;
-          const vv = ringView[baseOff + slot * 4 + 2];
-          if (!Number.isFinite(vv)) { pen = false; continue; }
-          const x = toX(k);
-          const y = toYV(vv);
-          if (!pen) { oscCtx.moveTo(x, y); pen = true; }
-          else oscCtx.lineTo(x, y);
+          const val = ringView[id * ringCap * 4 + ((startIdx + k) % ringCap) * 4 + field];
+          if (!Number.isFinite(val)) { pen = false; continue; }
+          if (pen) oscCtx.lineTo(toX(k), toY(val));
+          else { oscCtx.moveTo(toX(k), toY(val)); pen = true; }
         }
         oscCtx.stroke();
         oscCtx.globalAlpha = 1;
-      }
+      };
+      for (const id of [2, 1, 4, 3, 0]) if (en.has(id)) trace(id, 2, toYV, traces[id].color, id === 0 ? 2.2 : 1.5);
+      for (const id of [4, 1, 0]) if (en.has(id)) trace(id, 3, toYU, traces[id].color, id === 0 ? 1.8 : 1.3);
 
-      // Dashed white-cyan control signal u(t) scaled to [-4, 4] mapped into plot height
-      if (en.has(0)) {
-        oscCtx.strokeStyle = '#e0f2fe';
-        oscCtx.lineWidth = 1.4;
-        oscCtx.setLineDash([4, 3]);
-        oscCtx.beginPath();
-        for (let k = 0; k < win; k++) {
-          const slot = (startIdx + k) % ringCap;
-          const uv = ringView[slot * 4 + 3];
-          const norm = 0.5 - Math.max(-4, Math.min(4, uv)) / 8.5;
-          const x = toX(k);
-          const y = padT + norm * ph;
-          if (k === 0) oscCtx.moveTo(x, y);
-          else oscCtx.lineTo(x, y);
-        }
-        oscCtx.stroke();
-        oscCtx.setLineDash([]);
-      }
-
-      oscCtx.fillStyle = '#94a3b8';
-      oscCtx.font = '10px "Google Sans Code", ui-monospace, monospace';
-      oscCtx.fillText('SOLID: V(x,v) LYAPUNOV   |   DASHED WHITE: Q4.11 u(x,v) ∈ [−4,4]', padL + 4, 12);
-      oscCtx.fillText(`window: last ${win} steps (h = 1/16, γ = 127/128)`, w - 252, h - 5);
+      label(oscCtx, 'log₁₀ V(x,v)', 4, textPx + 1, INK_1, w);
+      label(oscCtx, 'V = 1/2', w, toYV(SUBLEVEL_C) - 4, '#34d399', w);
+      label(oscCtx, 'V = 1/64', w, toYV(TRAP_C) - 4, '#38bdf8', w);
+      label(oscCtx, 'u(x,v) [√(α³/β)]', padL, uTop - 3, INK_1, w);
+      drawTimeAxis('[√(m/α)]');
       return;
     }
 
@@ -1381,11 +1439,9 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     oscCtx.lineTo(w - padR, y0);
     oscCtx.stroke();
 
-    oscCtx.fillStyle = '#64748b';
-    oscCtx.font = '10px "Google Sans Code", ui-monospace, monospace';
-    oscCtx.fillText(`+${fmtSci(yMax)}`, 4, padT + 8);
-    oscCtx.fillText('0.0', 24, y0 + 3);
-    oscCtx.fillText(`-${fmtSci(yMax)}`, 4, padT + ph - 2);
+    label(oscCtx, `+${fmtSci(yMax)}`, 4, toY(yMax) + textPx * 0.35, INK_2, w);
+    label(oscCtx, '0', 4, y0 + textPx * 0.35, INK_2, w);
+    label(oscCtx, `−${fmtSci(yMax)}`, 4, toY(-yMax) + textPx * 0.35, INK_2, w);
 
     for (const id of [2, 1, 4, 3, 0]) {
       if (!en.has(id)) continue;
@@ -1426,11 +1482,9 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       oscCtx.setLineDash([]);
     }
 
-    oscCtx.fillStyle = '#94a3b8';
-    oscCtx.font = '10px "Google Sans Code", ui-monospace, monospace';
-    const shadowLbl = sysId === 1 ? 'ΔH̃_HO(t) [EXACT INVARIANT]' : 'ΔH̃₂(t) [2ND-ORDER BCH SHADOW]';
-    oscCtx.fillText(`SOLID: ΔH(t) = H(t) − H₀   |   DASHED WHITE: ${shadowLbl}`, padL + 4, 12);
-    oscCtx.fillText(`window: last ${win} steps (dt = ${hStep.toFixed(2)})`, w - 196, h - 5);
+    const eUnit = sysId === 1 ? '[mω₀²ℓ²]' : '[α²/β]';
+    label(oscCtx, `— ΔH = H(t) − H₀ ${eUnit}   ┄ ${sysId === 1 ? 'ΔH̃' : 'ΔH̃₂'}`, padL, textPx + 1, INK_1, w);
+    drawTimeAxis(sysId === 1 ? '[1/ω₀]' : '[√(m/α)]');
   }
 
   // Persistent <tr>/<td> cell references built once per mode — zero replaceChildren() on 240Hz rAF!
@@ -1456,14 +1510,18 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
         ig.kind === 'verified' ? (files.cert ? 'KERNEL CERT' : 'NO CERTIFICATE') : ig.kind === 'symplectic' ? 'SYMPLECTIC' : 'NEG CTRL';
 
       const tdQp = document.createElement('td');
-      tdQp.className = 'num';
+      tdQp.className = 'r';
       const td4 = document.createElement('td');
-      td4.className = 'num';
+      td4.className = 'r';
       const td5 = document.createElement('td');
-      td5.className = 'num';
+      td5.className = 'r';
       const td6 = document.createElement('td');
-      td6.className = 'num';
+      td6.className = 'r';
 
+      const is5B = sysId === 2;
+      tdQp.dataset.h = is5B ? '(x, v)' : '(q, p)';
+      td4.dataset.h = is5B ? 'V(t)' : 'ΔH(t)';
+      td5.dataset.h = is5B ? 'u(t)' : 'max|ΔH|';
       tr.append(tdName, tdKind, tdQp, td4, td5, td6);
       frag.appendChild(tr);
       metricsRows.push({
@@ -1477,21 +1535,13 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
         lastQp: '',
         last4: '',
         last5: '',
-        last5Cls: 'num',
+        last5Cls: 'r',
         last6: '',
-        last6Cls: 'num',
+        last6Cls: 'r',
       });
     }
     metricsBodyEl.replaceChildren(frag);
     lastHudSyncMs = 0;
-  }
-
-  let basinBarWrap = null;
-  let lastBasinPct = -1;
-  if (vizKit && t5bStripEl?.parentElement) {
-    basinBarWrap = document.createElement('div');
-    basinBarWrap.className = 'ctrl-basin-gauge';
-    t5bStripEl.parentElement.insertBefore(basinBarWrap, t5bStripEl.nextSibling);
   }
 
   function syncHudAndTable(force = false, nowMs = performance.now()) {
@@ -1501,38 +1551,9 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     const steps = Math.floor(statsView[1]);
     const simT = statsView[7];
     const is5B = sysId === 2;
-    if (vizKit && basinBarWrap) {
-      if (is5B) {
-        basinBarWrap.hidden = false;
-        const vCur = Math.max(1e-6, Math.abs(statsView[16]));
-        // Log-proximity from Ω_0.5 boundary (0.5) down into certified trap V <= 1/64 (0.015625)
-        const logHi = Math.log10(0.5);
-        const logLo = Math.log10(1 / 64);
-        const pct = Math.max(4, Math.min(100, Math.round(((logHi - Math.log10(Math.min(0.5, vCur))) / (logHi - logLo)) * 100)));
-        if (Math.abs(pct - lastBasinPct) >= 2 || force) {
-          lastBasinPct = pct;
-          const inTrap = vCur <= 1 / 64;
-          basinBarWrap.replaceChildren(
-            vizKit.buildGoalStrip([
-              {
-                icon: 'basin',
-                label: 'CROWN TRAP PROXIMITY (Ω₀.₅ → V ≤ 1/64)',
-                valueText: inTrap ? `TRAPPED · V=${vCur.toExponential(2)}` : `V=${vCur.toExponential(2)}`,
-                subText: inTrap ? 'Inside certified Q4.11 Lyapunov trap region' : 'Contracting toward V ≤ 0.015625',
-                deltaText: `${pct}%`,
-                pct,
-                tone: inTrap ? 'pure' : vCur <= 0.5 ? 'live' : 'ax',
-              },
-            ])
-          );
-        }
-      } else {
-        basinBarWrap.hidden = true;
-      }
-    }
-
+    syncWeights();
     if (hudStepEl) hudStepEl.textContent = steps.toLocaleString();
-    if (hudTimeEl) hudTimeEl.textContent = `t=${simT.toFixed(1)}`;
+    if (hudTimeEl) hudTimeEl.textContent = `t = ${simT.toFixed(2)}`;
     if (is5B) {
       if (hudVerletDhEl) hudVerletDhEl.textContent = fmtSci(statsView[12 + 2]);
       if (hudShadowDhEl) hudShadowDhEl.textContent = fmtSci(statsView[12 + 3]);
@@ -1566,7 +1587,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
           row.lastQp = qpTxt;
         }
 
-        let t4; let t5; let c5 = 'num'; let t6; let c6 = 'num';
+        let t4; let t5; let c5 = 'r'; let t6; let c6 = 'r';
         if (is5B) {
           t4 = ov ? 'BLOWUP' : fmtSci(vOrH);
           t5 = ov ? '—' : fmtSci(uOrHs);
@@ -1574,20 +1595,20 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
           const inTrap = !ov && vOrH <= TRAP_C;
           const escaped = ov || qv < -1.0 || vOrH > SUBLEVEL_C;
           if (inBall) {
-            c6 = 'num c-pure';
+            c6 = 'r c-pure';
             t6 = 'IN B₀.₀₆₂₅';
           } else if (inTrap) {
-            c6 = 'num c-live';
+            c6 = 'r c-live';
             t6 = 'V ≤ 1/64';
           } else if (escaped) {
-            c6 = 'num c-ax';
+            c6 = 'r c-ax';
             t6 = qv < -1.0 ? 'ESCAPED' : 'V > 0.5';
           } else {
             t6 = 'IN Ω₀.₅';
           }
         } else {
           t4 = ov ? 'BLOWUP' : fmtSci(vOrH - statsView[8]);
-          c5 = `num ${ig.kind === 'symplectic' ? 'c-pure' : 'c-ax'}`;
+          c5 = `r ${ig.kind === 'symplectic' ? 'c-pure' : 'c-ax'}`;
           t5 = ov ? '>1e5' : fmtSci(maxDh);
           t6 = ig.id === 0 ? fmtSci(maxDhs) : '—';
         }
@@ -1684,7 +1705,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     hSliderEl.addEventListener('input', () => {
       if (sysId === 2) return;
       hStep = Number(hSliderEl.value) || 0.12;
-      if (hValEl) hValEl.textContent = `h=${hStep.toFixed(2)}`;
+      if (hValEl) hValEl.textContent = `h = ${hStep.toFixed(2)} [t]`;
       resetSim();
     });
   }
@@ -1730,6 +1751,8 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
   buildProofCards();
   syncCtrlProofMeter();
   buildScopeLedger();
+  showCertificateFigures();
+  showWeights();
   buildMlpPanel();
   resetSim();
 
@@ -1743,6 +1766,8 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     syncCtrlProofMeter();
     buildScopeLedger();
     showMlpFigures();
+    showCertificateFigures();
+    showWeights();
     syncModeLabels();
     drawAll(true);
   }

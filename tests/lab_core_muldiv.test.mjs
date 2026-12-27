@@ -141,7 +141,7 @@ test('#lab/core in Chrome: the page explains the rounds of a multiplication and 
     get('cr-run').click();
     await until(() => get('cr-status').innerText.includes('FINISHED'));
     out.status = get('cr-status').innerText;
-    out.registers = [...document.querySelectorAll('.cr-register')].slice(12, 14).map((cell) => cell.innerText.replace(/\\s+/g, ' '));
+    out.registers = [...document.querySelectorAll('.cr-gpr .cr-register')].slice(12, 14).map((cell) => cell.innerText.replace(/\\s+/g, ' '));
     return out;
   })()`);
   assert.equal(seen.start, 'Execute: the unit for multiplication and division takes the absolute values of both numbers. 64 rounds with one bit each follow.');

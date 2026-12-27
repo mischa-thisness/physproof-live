@@ -1,10 +1,10 @@
 #![cfg_attr(target_arch = "wasm32", no_std)]
 
-//! `vm-trace-wasm` — Clean-room `#![no_std]` Rust Hypervisor `.vmt` MMIO/DMA Trace
-//! Classifier & Active Mealy FSM / `.hcd` Hardware Contract Synthesizer.
+//! `vm-trace-wasm` — Clean-room `#![no_std]` Rust checker of a scripted `.vmt` MMIO/DMA trace.
 //!
-//! Operates over real 32-byte `.vmt` hypervisor records (Apple Silicon EL2 Stage-2/DART,
-//! NVIDIA ConnectX-7 100GbE PCIe/VT-d, Intel PCIe Gen5 NVMe, Qualcomm Snapdragon SMMUv3).
+//! The trace is one script of 16 events in the 32-byte `.vmt` record format, written by hand. The four profiles
+//! differ only in their addresses. Nothing here was recorded from hardware, and nothing is learned: fixed rules
+//! classify the registers and walk a fixed state machine.
 
 #[cfg(target_arch = "wasm32")]
 use core::panic::PanicInfo;
@@ -30,7 +30,7 @@ pub const REG_W1C_IRQ: u32 = 3;
 pub const REG_DMA_RING_BASE: u32 = 4;
 pub const REG_DOORBELL: u32 = 5;
 
-// Induced Mealy FSM states
+// States of the fixed state machine
 pub const ST_RESET: u32 = 0;
 pub const ST_INIT: u32 = 1;
 pub const ST_IOMMU_LOCK: u32 = 2;
@@ -208,7 +208,8 @@ pub extern "C" fn trace_load_profile(profile_id: u32, fault_mode: u32) -> u32 {
     }
 }
 
-/// Run the `#![no_std]` Symbolic Register Classifier & Mealy FSM Inductor on events `0..limit`.
+/// Classify the registers and walk the state machine on events `0..limit`, both by fixed rules. Returns 1 if no event
+/// breaks the barrier rule or the IOMMU rule.
 #[unsafe(no_mangle)]
 pub extern "C" fn trace_run_classifier(limit: u32) -> u32 {
     unsafe {
@@ -287,7 +288,7 @@ pub extern "C" fn trace_run_classifier(limit: u32) -> u32 {
             i += 1;
         }
 
-        // Assign classified register archetypes & confidence scores
+        // Assign register archetypes
         let mut r = 0;
         while r < reg_n {
             r_class[r] = if r_w1c_hits[r] > 0 {
@@ -308,7 +309,7 @@ pub extern "C" fn trace_run_classifier(limit: u32) -> u32 {
         }
         st.reg_count = reg_n as u32;
 
-        // Pass 2: Induce Mealy Finite-State Machine transitions & audit hardware invariants
+        // Pass 2: Walk the fixed state machine & check the barrier and IOMMU rules
         let mut cur_state = ST_RESET;
         let mut t_count = 0usize;
         let mut idx = 0;

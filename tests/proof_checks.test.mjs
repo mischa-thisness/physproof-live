@@ -14,6 +14,8 @@ import { NdjsonBuilder, addGoodTheorem } from './helpers/proof_files.mjs';
 import { SYNC_TOKEN, serveSite } from './helpers/worker.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
+// Git sets GIT_DIR and friends while a hook runs. Left in place, the commands below would change this repository.
+const ENV = Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.startsWith('GIT_')));
 const PASS = { nanoda_lib_hardened: 'pass', con_ron_verified: 'pass', con_leche_verified: 'pass' };
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 
@@ -41,12 +43,12 @@ async function setUp(t, files) {
   const at = (...p) => path.join(dir, ...p);
   for (const folder of [at('scripts'), at('public', 'data'), at('_fresh'), at('tmp')]) fs.mkdirSync(folder, { recursive: true });
   for (const file of ['scripts/check_proofs.mjs', 'scripts/publish_proofs.mjs', 'public/kernel.wasm']) fs.copyFileSync(path.join(ROOT, file), at(file));
-  const git = (...args) => execFileSync('git', ['-C', dir, ...args]);
+  const git = (...args) => execFileSync('git', ['-C', dir, ...args], { env: ENV });
   git('init', '-q');
   git('add', 'public/kernel.wasm');
 
   const storage = new Map();
-  const env = { ...process.env, SYNC_URL: await serveSite(t, storage), SYNC_TOKEN, ELAN_HOME: at('elan'), TMPDIR: at('tmp'), CALLS: at('calls') };
+  const env = { ...ENV, SYNC_URL: await serveSite(t, storage), SYNC_TOKEN, ELAN_HOME: at('elan'), TMPDIR: at('tmp'), CALLS: at('calls') };
   const site = {
     dir, storage, env, git,
     /** Lists these proofs, on the site and in the repository. */

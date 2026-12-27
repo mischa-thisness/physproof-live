@@ -291,7 +291,7 @@ export function createGlyphSvg(id,opts={}){
   const verb=VERBS[rec[0]]||'static-0hz';
   const size=Number(opts.size||24);
   const svg=svgEl('svg',{
-    class:`sg-glyph sg-cat-${cat} sg-trust-${trust} sg-v-${verb}`,
+    class:`sg-glyph sg-trust-${trust} sg-v-${verb}`,
     viewBox:'0 0 24 24',
     width:size,
     height:size,

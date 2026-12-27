@@ -16,7 +16,7 @@ export const CONCEPT_CLUSTERS = Object.freeze([
   { label: 'symmetry & lie', terms: ['symmetry', 'noether', 'lie', 'group', 'cartan', 'killing', 'e8', 'representation', 'algebra', 'su2', 'su3', 'so3', 'poincare', 'su5', 'so10', 'grandunification', 'unification', 'gut'] },
   { label: 'information', terms: ['information', 'shannon', 'channel', 'coding', 'mutual', 'kl', 'divergence', 'renyi', 'privacy', 'crypto', 'mac61', 'huffman', 'kraft', 'bekenstein', 'landauer'] },
   { label: 'metatheory', terms: ['proof', 'kernel', 'soundness', 'godel', 'metatheory', 'sheaf', 'incompleteness', 'consistency', 'tarski', 'fixedpoint', 'kleene', 'sorry'] },
-  { label: 'topology', terms: ['topology', 'topological', 'bundle', 'fiber', 'connection', 'homotopy', 'cohomology', 'manifold', 'chern', 'stokes', 'deRham', 'curv'] },
+  { label: 'topology', terms: ['topology', 'topological', 'bundle', 'fiber', 'connection', 'homotopy', 'cohomology', 'manifold', 'chern', 'stokes', 'derham', 'curv'] },
   { label: 'particles', terms: ['particle', 'standardmodel', 'yangmills', 'quark', 'lepton', 'ckm', 'higgs', 'neutrino', 'gluon', 'photon', 'baryon', 'leptoquark', 'grandunification', 'gut'] },
   { label: 'cosmology', terms: ['universe', 'cosmology', 'cosmological', 'friedmann', 'flrw', 'desi', 'darkenergy', 'inflation', 'wheeler', 'pagewootters', 'noboundary', 'cpl', 'supernova', 'w0', 'wa'] },
   { label: 'control', terms: ['control', 'symplectic', 'lyapunov', 'duffing', 'pendulum', 'integrator', 'hamilton', 'lagrangian', 'cegis', 'neural', 'stability'] },
@@ -57,6 +57,16 @@ export const SEARCH_STOPWORDS = new Set([
   'very', 'just', 'so', 'than', 'too', 'also', 'only', 'not', 'no', 'nor',
 ]);
 
+// Correct words that are one or two letters away from a term with the same first letter. They are not typos of it.
+const NOT_TYPOS = new Set([
+  'arena', 'awake', 'award', 'belle', 'bernstein', 'carton', 'cartoon', 'chars', 'chirp', 'churn', 'collection',
+  'coming', 'commutable', 'comparable', 'compatible', 'composable', 'condition', 'connecting', 'connector',
+  'contention', 'convection', 'convention', 'correction', 'finer', 'fixer', 'flock', 'hacking', 'halving', 'heart',
+  'inflection', 'informative', 'isolation', 'neutral', 'operation', 'price', 'prices', 'pride', 'primacy', 'primed',
+  'prize', 'quart', 'relatively', 'shear', 'shine', 'silicone', 'since', 'spine', 'spokes', 'stakes', 'stones',
+  'stores', 'strokes', 'temperate', 'tuning', 'turning', 'typology', 'wagner', 'wiener', 'winner',
+]);
+
 const TERM_TO_CLUSTER = new Map();
 for (const cl of CONCEPT_CLUSTERS) {
   for (const t of cl.terms) TERM_TO_CLUSTER.set(t.toLowerCase(), cl);
@@ -86,10 +96,11 @@ export function osaLe(a, b, maxD) {
 export function lookupConceptCluster(word) {
   const exact = TERM_TO_CLUSTER.get(word);
   if (exact) return { cluster: exact, typo: false };
-  if (word.length < 5) return null;
-  const maxD = word.length >= 7 ? 2 : 1;
+  if (word.length < 5 || NOT_TYPOS.has(word)) return null;
+  // Typos rarely hit the first letter, but other words often differ there: function/lfunction, model/godel, formal/normal.
+  const maxD = word.length >= 9 ? 2 : 1;
   for (const [k, cl] of TERM_TO_CLUSTER) {
-    if (k.length >= 4 && osaLe(word, k, maxD)) return { cluster: cl, typo: true };
+    if (k.length >= 4 && k[0] === word[0] && osaLe(word, k, maxD)) return { cluster: cl, typo: true };
   }
   return null;
 }
@@ -272,6 +283,12 @@ function hasWordMatch(hay, term) {
   return 1;
 }
 
+/** Synonyms of up to three letters (wa, pi, lie) are part of many other words, so they count only as a whole word. */
+function hasSynonymMatch(hay, syn) {
+  if (syn.length > 3) return hasWordMatch(hay, syn);
+  return new RegExp(`(?<![a-z0-9])${syn}(?![a-z0-9])`).test(hay) ? 2 : 0;
+}
+
 /**
  * Score a candidate text (with CamelCase/identifier splitting) against a prepared query.
  * Full matches always outrank partial matches; direct hits outrank synonym-only hits; 0 if nothing matches.
@@ -305,10 +322,10 @@ export function scoreAgentText(hayRaw, prepared, titleBoostRaw = '') {
     let bestSyn = 0;
     let bestTitleSyn = false;
     for (const syn of slot.synonyms) {
-      const sm = hasWordMatch(hay, syn);
+      const sm = hasSynonymMatch(hay, syn);
       if (sm > bestSyn) {
         bestSyn = sm;
-        if (titleHay && hasWordMatch(titleHay, syn) > 0) bestTitleSyn = true;
+        if (titleHay && hasSynonymMatch(titleHay, syn) > 0) bestTitleSyn = true;
         if (sm >= 2 && bestTitleSyn) break;
       }
     }
