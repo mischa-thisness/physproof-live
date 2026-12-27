@@ -411,7 +411,7 @@ export function createKernelVerifier({
     box.setAttribute('aria-label', 'Proof list totals');
     const kv = node('div', 'kv-t');
     const line = (label, value, tipKey) => {
-      const v = node('span', '', value);
+      const v = node('span', '', all.length ? value : MISSING); // an empty list has no totals
       kv.append(node('span', '', label, tipKey), v);
       return v;
     };
@@ -456,8 +456,8 @@ export function createKernelVerifier({
   }
 
   function syncSummary() {
-    if (!sumValues.proved || !manifest) return;
-    const all = manifest.proofs || [];
+    const all = manifest?.proofs || [];
+    if (!sumValues.proved || !all.length) return;
     const done = all.filter((p) => verifiedStats.has(p.key || p.decl)).length;
     sumValues.proved.textContent = `${done} / ${all.length} this session`;
     sumValues.proved.className = done ? 'c-pure' : '';
