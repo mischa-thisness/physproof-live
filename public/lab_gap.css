@@ -110,7 +110,7 @@
 }
 }
 @media (max-width:767px){
-.gp-prog{font-size:16px}
+.gp-prog{font-size:var(--fs-l)}
 .gp-claims tr{grid-template-columns:auto minmax(0,1fr)}
 .gp-claims td:nth-child(2){align-self:center}
 }

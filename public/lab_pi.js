@@ -1051,7 +1051,9 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
   const bbpMatchOut = tip(domEl('div', 'pi-bbp-match', ''), 'lab.pi.bbp_checkpoints');
   bbpMatchOut.hidden = true;
   const bbpKv = domEl('div', 'kv-t');
-  bbpStage.append(bbpHexLbl, bbpHexOut, bbpBinOut, bbpMatchOut, bbpKv);
+  const bbpDigits = domEl('div', 'pi-col');
+  bbpDigits.append(bbpHexLbl, bbpHexOut, bbpBinOut, bbpMatchOut);
+  bbpStage.append(bbpDigits, bbpKv);
 
   const bbpFormula = tip(
     domEl(
@@ -1107,7 +1109,7 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
   });
 
   const bcKv = domEl('div', 'kv-t');
-  const bcCharts = domEl('div', 'pi-charts');
+  const bcCharts = domEl('div', 'pi-bc-charts');
   const cBoxHist = tip(domEl('div', 'pi-chart-box'), 'lab.pi.bc_chart_hist');
   const cBoxSpiral = tip(domEl('div', 'pi-chart-box'), 'lab.pi.bc_chart_spiral');
   const cBoxDisc = tip(domEl('div', 'pi-chart-box'), 'lab.pi.bc_chart_disc');
@@ -1239,7 +1241,7 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
     domEl(
       'div',
       'pi-formula',
-      'Lean 4 Exact Witness (HypothesisABarrier.lean · PP-0169): barrierKick(n) = 16^{-(n²+2)}, barrierAlpha = Σ_{k≥0} 16^{-(k²+3k+3)}, barrierOrbit(n+1) = {16·barrierOrbit(n) + barrierKick(n+1)} = Σ_{k≤n, k²+3k+3>n} 16^{n−(k²+3k+3)} ≤ 1/15. Proves decay_and_irrationality_insufficient_for_hypothesisA: irrationality + faster O(1/n²) decay + zero finite attractors still allow total collapse into bin 0 and Hot-Spot blowup!'
+      'barrierKick(n) = 16^{-(n²+2)} · barrierAlpha = Σ_{k≥0} 16^{-(k²+3k+3)} · barrierOrbit(n+1) = {16·barrierOrbit(n) + barrierKick(n+1)} = Σ_{k≤n, k²+3k+3>n} 16^{n−(k²+3k+3)} ≤ 1/15 · decay_and_irrationality_insufficient_for_hypothesisA (HypothesisABarrier.lean)'
     ),
     'lab.pi.cb_bench'
   );

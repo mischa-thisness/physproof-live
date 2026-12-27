@@ -436,7 +436,7 @@ export async function mountGapLabPanel(rootEl, hooks = {}) {
     if (kind === 'stops') {
       out.push(sv('rect', { x: a, y: y(2), width: b - a, height: y(0) - y(2), class: 'gp-band-fill' }));
       for (let i = 0; i <= 36; i++) out.push(sv('path', { d: `M${a} ${y(1 - Math.cos((Math.PI * i) / 36))}H${b}`, class: 'gp-band-line' }));
-      out.push(sv('rect', { x: mid - 66, y: y(1) - 13, width: 132, height: S.huge ? 40 : 24, class: 'gp-plate' }), ...text(1, S.huge ? ['dense in [0, 2],', `L ≥ 10^${fmt(S.huge)}`] : ['dense in [0, 2]']));
+      out.push(sv('rect', { x: mid - 66, y: y(1) - 13, width: 132, height: S.huge ? 40 : 24, class: 'gp-plate' }), ...text(1, S.huge ? ['dense in [0, 2],', `L ≥ 10^${fmt(S.huge)}`] : ['dense as L → ∞']));
     } else if (kind === 'open') {
       out.push(sv('rect', { x: a, y: y(2), width: b - a, height: y(0) - y(2), class: 'gp-unknown' }), sv('text', { class: 'gp-qmark', x: mid, y: y(1) + 12, 'text-anchor': 'middle' }, '?'));
     } else {

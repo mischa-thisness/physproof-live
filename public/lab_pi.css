@@ -22,7 +22,7 @@
 .pi-ctrl-row,.pi-presets,.pi-filter-chips,.pi-feed-ctrls{display:flex;align-items:center;flex-wrap:wrap;gap:var(--gap)}
 .pi-num-in,.pi-sel{height:var(--ctrl-h);padding:0 var(--ctrl-x);border:1px solid var(--rule-bright);border-radius:var(--radius-ctrl);background:var(--s0);color:var(--ink-0);font:inherit}
 .pi-num-in{width:128px}
-.pi-bench-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sec);align-items:start}
+.pi-bench-grid{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:var(--sec);align-items:start}
 .pi-formula{color:var(--ink-1);overflow-wrap:anywhere}
 
 /* Charts are drawn at their real width, so their labels keep the text size of the page. */
@@ -59,8 +59,13 @@
 .pi-lab-root [data-lean-mod]{cursor:pointer}
 .pi-lab-root span[data-lean-mod]:hover{color:var(--neon)}
 
+.pi-bc-charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sec)}
+@container (max-width:900px){.pi-bc-charts{grid-template-columns:minmax(0,1fr)}}
+
 /* Digits */
-.pi-bbp-stage{display:flex;flex-direction:column;gap:4px}
+.pi-bbp-stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap) var(--sec);align-items:start}
+@container (max-width:700px){.pi-bbp-stage{grid-template-columns:minmax(0,1fr)}}
+
 .pi-bbp-hex{font-size:var(--fs-l);color:var(--neon);letter-spacing:.08em;word-break:break-all;line-height:1.35}
 .pi-bbp-bin{color:var(--ink-2);overflow-wrap:anywhere}
 .pi-bbp-match{color:var(--pure)}
@@ -108,10 +113,11 @@
 .pi-notice-bar{flex-direction:column;gap:var(--gap)}
 }
 }
+.pi-lab-root .kv-t>:nth-child(even){text-align:left}
 @media (max-width:767px){
 .pi-t tr{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pi-t td.r{text-align:left}
 .pi-t td:not(:first-child)::before{content:attr(data-head) " ";color:var(--ink-2)}
 .pi-lab-root .kv-t{grid-template-columns:minmax(0,1fr)}
-.pi-lab-root .kv-t>:nth-child(even){text-align:left}
+.pi-lab-root .kv-t>:nth-child(even){margin-bottom:4px}
 }

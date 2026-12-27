@@ -33,12 +33,90 @@ function domEl(tag, cls = '', text = null) {
   return node;
 }
 
+const tip = (el, key) => { if (el && key) el.dataset.tipKey = key; return el; };
+
 function svgEl(tag, attrs = {}) {
   const node = document.createElementNS(SVG_NS, tag);
   for (const [k, v] of Object.entries(attrs)) {
     if (v !== null && v !== undefined) node.setAttribute(k, String(v));
   }
   return node;
+}
+
+/** Key and value on one line; the rollover works on both. */
+function appendKv(box, rows) {
+  for (const [k, v, cls, tk] of rows) {
+    box.append(tip(domEl('span', 'lab-kv-k', k), tk), tip(domEl('span', `lab-kv-v ${cls}`.trim(), v), tk));
+  }
+}
+
+/** Table of the shared look. `heads` holds [label, tip key, right-aligned]. */
+function buildTable(label, heads) {
+  const el = domEl('table', 't-t zt-t');
+  el.setAttribute('aria-label', label);
+  const tr = domEl('tr');
+  for (const [text, key, right] of heads) {
+    const th = tip(domEl('th', right ? 'r' : '', text), key);
+    th.scope = 'col';
+    tr.appendChild(th);
+  }
+  const thead = domEl('thead');
+  thead.appendChild(tr);
+  const body = domEl('tbody');
+  el.append(thead, body);
+  const row = (key, ...cells) => {
+    const r = tip(domEl('tr'), key);
+    cells.forEach((cell, i) => {
+      const td = domEl('td', heads[i]?.[2] ? 'r' : '');
+      td.dataset.head = heads[i]?.[0] || '';
+      td.append(cell instanceof Node ? cell : document.createTextNode(String(cell ?? '—')));
+      r.appendChild(td);
+    });
+    body.appendChild(r);
+    return r;
+  };
+  return { el, row, clear: () => { body.textContent = ''; } };
+}
+
+/** Charts are drawn at the width of their box, so their labels are never scaled. */
+const drawnBoxes = new WeakMap();
+const chartSizes = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver((entries) => {
+  for (const { target } of entries) drawnBoxes.get(target)?.();
+});
+
+/** Title with its value, legend of [color class, text], chart. */
+function plot(box, title, value, valueCls, legend, build) {
+  const hdr = domEl('div', 'zt-chart-title');
+  hdr.append(domEl('span', '', title));
+  if (value) hdr.append(domEl('span', valueCls, value));
+  const keys = domEl('div', 'zt-legend');
+  for (const [cls, text] of legend) keys.appendChild(domEl('span', cls, text));
+  const host = domEl('div');
+  box.replaceChildren(hdr, keys, host);
+  let width = 0;
+  const draw = () => {
+    const w = Math.max(240, Math.round(box.clientWidth) || 320);
+    if (w === width) return;
+    width = w;
+    host.replaceChildren(build(w));
+  };
+  if (!drawnBoxes.has(box)) chartSizes?.observe(box);
+  drawnBoxes.set(box, draw);
+  draw();
+}
+
+function axisTitles(svg, W, H, x, y) {
+  const yt = svgEl('text', { x: 0, y: 12, class: 'zt-svg-axis' });
+  yt.textContent = y;
+  const xt = svgEl('text', { x: W / 2, y: H - 3, class: 'zt-svg-axis', 'text-anchor': 'middle' });
+  xt.textContent = x;
+  svg.append(yt, xt);
+}
+
+function recordField(k, v, cls = '') {
+  const it = domEl('div', 'zt-field');
+  it.append(domEl('span', `lab-t ${cls}`.trim(), k), domEl('div', 'zt-field-v', v));
+  return it;
 }
 
 export function zetaStatusMeta(status) {
@@ -157,13 +235,12 @@ export function runSloccPrimeBench(uiWasm, opts = {}) {
   };
 }
 
-function buildDppCorrelationSvg(res) {
-  const W = 320;
-  const H = 162;
+function buildDppCorrelationSvg(res, W) {
+  const H = 210;
   const padL = 32;
   const padR = 10;
-  const padT = 22;
-  const padB = 24;
+  const padT = 24;
+  const padB = 36;
   const plotW = W - padL - padR;
   const plotH = H - padT - padB;
   const yMax = 1.25;
@@ -180,7 +257,7 @@ function buildDppCorrelationSvg(res) {
   for (const yt of [0, 0.5, 1.0]) {
     const y = mapY(yt);
     svg.appendChild(svgEl('line', { x1: padL, y1: y.toFixed(1), x2: W - padR, y2: y.toFixed(1), class: 'zt-svg-grid' }));
-    const lbl = svgEl('text', { x: padL - 4, y: (y + 3).toFixed(1), class: 'zt-svg-axis', 'text-anchor': 'end' });
+    const lbl = svgEl('text', { x: padL - 4, y: (y + 4).toFixed(1), class: 'zt-svg-axis', 'text-anchor': 'end' });
     lbl.textContent = yt.toFixed(1);
     svg.appendChild(lbl);
   }
@@ -188,8 +265,8 @@ function buildDppCorrelationSvg(res) {
   for (let rt = 0; rt <= rTicks; rt++) {
     const x = mapX(rt);
     svg.appendChild(svgEl('line', { x1: x.toFixed(1), y1: padT, x2: x.toFixed(1), y2: padT + plotH, class: 'zt-svg-grid' }));
-    const lbl = svgEl('text', { x: x.toFixed(1), y: H - 6, class: 'zt-svg-axis', 'text-anchor': 'middle' });
-    lbl.textContent = `r=${rt}`;
+    const lbl = svgEl('text', { x: x.toFixed(1), y: H - 20, class: 'zt-svg-axis', 'text-anchor': 'middle' });
+    lbl.textContent = String(rt);
     svg.appendChild(lbl);
   }
 
@@ -214,28 +291,19 @@ function buildDppCorrelationSvg(res) {
   // Pauli exclusion node dot at R_2(0) = 0
   svg.appendChild(svgEl('circle', { cx: mapX(0).toFixed(1), cy: mapY(0).toFixed(1), r: '3.6', class: 'zt-svg-dot-pauli' }));
 
-  const l1 = svgEl('text', { x: padL + 2, y: 11, class: 'zt-svg-leg-neon' });
-  l1.textContent = `― R₂^(N=${res.n})`;
-  const l2 = svgEl('text', { x: padL + 74, y: 11, class: 'zt-svg-leg-pure' });
-  l2.textContent = '┄ 1−sinc²(πr)';
-  const l3 = svgEl('text', { x: padL + 152, y: 11, class: 'zt-svg-leg-sorry' });
-  l3.textContent = '┄ Poisson=1';
-  const l4 = svgEl('text', { x: padL + 220, y: 11, class: 'zt-svg-leg-pillar' });
-  l4.textContent = '⋯ (π²/3)r²';
-  svg.append(l1, l2, l3, l4);
+  axisTitles(svg, W, H, 'r, unfolded distance', 'R₂');
   return svg;
 }
 
-function buildPlancherelTentSvg(res) {
-  const W = 320;
-  const H = 162;
-  const padT = 22;
-  const padB = 24;
+function buildPlancherelTentSvg(res, W) {
+  const H = 210;
+  const padT = 24;
+  const padB = 36;
   const plotH = H - padT - padB;
-  const leftX0 = 26;
-  const leftW = 118;
-  const rightX0 = 176;
-  const rightW = 132;
+  const leftX0 = 30;
+  const leftW = (W - leftX0) / 2 - 26;
+  const rightX0 = leftX0 + leftW + 40;
+  const rightW = W - rightX0 - 8;
   const mapY = (v) => padT + plotH - Math.max(0, Math.min(1.12, v)) * (plotH / 1.12);
 
   const svg = svgEl('svg', {
@@ -250,7 +318,7 @@ function buildPlancherelTentSvg(res) {
     const y = mapY(yt);
     svg.appendChild(svgEl('line', { x1: leftX0, y1: y.toFixed(1), x2: leftX0 + leftW, y2: y.toFixed(1), class: 'zt-svg-grid' }));
     svg.appendChild(svgEl('line', { x1: rightX0, y1: y.toFixed(1), x2: rightX0 + rightW, y2: y.toFixed(1), class: 'zt-svg-grid' }));
-    const t = svgEl('text', { x: leftX0 - 4, y: (y + 3).toFixed(1), class: 'zt-svg-axis', 'text-anchor': 'end' });
+    const t = svgEl('text', { x: leftX0 - 4, y: (y + 4).toFixed(1), class: 'zt-svg-axis', 'text-anchor': 'end' });
     t.textContent = yt.toFixed(1);
     svg.appendChild(t);
   }
@@ -264,14 +332,14 @@ function buildPlancherelTentSvg(res) {
   ].join(' ');
   svg.appendChild(svgEl('polygon', { points: tentPoly, class: 'zt-svg-tent' }));
   for (const at of [-1, 0, 1]) {
-    const tx = svgEl('text', { x: mapA(at).toFixed(1), y: H - 6, class: 'zt-svg-axis', 'text-anchor': 'middle' });
+    const tx = svgEl('text', { x: mapA(at).toFixed(1), y: H - 20, class: 'zt-svg-axis', 'text-anchor': 'middle' });
     tx.textContent = String(at);
     svg.appendChild(tx);
   }
 
   // Center Plancherel arrow
-  const arr = svgEl('text', { x: '159', y: String(padT + plotH * 0.5 + 3), class: 'zt-svg-leg-neon', 'text-anchor': 'middle' });
-  arr.textContent = '⇔ F';
+  const arr = svgEl('text', { x: leftX0 + leftW + 20, y: String(padT + plotH * 0.5 + 3), class: 'zt-svg-axis', 'text-anchor': 'middle' });
+  arr.textContent = 'F';
   svg.appendChild(arr);
 
   // Right sub-plot: sinc^2(pi * r) on [-2.5, 2.5] using Wasm sinc2 samples mirrored symmetrically
@@ -288,26 +356,28 @@ function buildPlancherelTentSvg(res) {
   sincPoly.unshift(`${mapR(-2.5).toFixed(1)},${mapY(0).toFixed(1)}`);
   svg.appendChild(svgEl('polygon', { points: sincPoly.join(' '), class: 'zt-svg-sinc2' }));
   for (const rt of [-2, 0, 2]) {
-    const tx = svgEl('text', { x: mapR(rt).toFixed(1), y: H - 6, class: 'zt-svg-axis', 'text-anchor': 'middle' });
+    const tx = svgEl('text', { x: mapR(rt).toFixed(1), y: H - 20, class: 'zt-svg-axis', 'text-anchor': 'middle' });
     tx.textContent = String(rt);
     svg.appendChild(tx);
   }
 
-  const lh = svgEl('text', { x: leftX0, y: 11, class: 'zt-svg-leg-neon' });
-  lh.textContent = 'Λ(α) = (1−|α|)₊ = 1⋆1';
-  const rh = svgEl('text', { x: rightX0, y: 11, class: 'zt-svg-leg-pure' });
-  rh.textContent = 'sinc²(πr) = |F[1]|²';
-  svg.append(lh, rh);
+  for (const [x, y, text, anchor] of [
+    [leftX0 + leftW / 2, 12, 'Λ(α)', 'middle'], [rightX0 + rightW / 2, 12, 'sinc²(πr)', 'middle'],
+    [leftX0 + leftW / 2, H - 3, 'α', 'middle'], [rightX0 + rightW / 2, H - 3, 'r', 'middle'],
+  ]) {
+    const label = svgEl('text', { x, y, class: 'zt-svg-axis', 'text-anchor': anchor });
+    label.textContent = text;
+    svg.appendChild(label);
+  }
   return svg;
 }
 
-function buildSloccCurveSvg(res) {
-  const W = 320;
-  const H = 162;
+function buildSloccCurveSvg(res, W) {
+  const H = 210;
   const padL = 32;
   const padR = 10;
-  const padT = 22;
-  const padB = 24;
+  const padT = 24;
+  const padB = 36;
   const plotW = W - padL - padR;
   const plotH = H - padT - padB;
   const HALF_PI = Math.PI * 0.5;
@@ -324,14 +394,14 @@ function buildSloccCurveSvg(res) {
   for (const yt of [0, 0.5, 1.0]) {
     const y = mapY(yt);
     svg.appendChild(svgEl('line', { x1: padL, y1: y.toFixed(1), x2: W - padR, y2: y.toFixed(1), class: 'zt-svg-grid' }));
-    const lbl = svgEl('text', { x: padL - 4, y: (y + 3).toFixed(1), class: 'zt-svg-axis', 'text-anchor': 'end' });
+    const lbl = svgEl('text', { x: padL - 4, y: (y + 4).toFixed(1), class: 'zt-svg-axis', 'text-anchor': 'end' });
     lbl.textContent = yt.toFixed(1);
     svg.appendChild(lbl);
   }
-  for (const [val, txt] of [[0, '0'], [Math.PI / 4, 'π/4 (I)'], [HALF_PI, 'π/2']]) {
+  for (const [val, txt] of [[0, '0'], [Math.PI / 4, 'π/4'], [HALF_PI, 'π/2']]) {
     const x = mapX(val);
     svg.appendChild(svgEl('line', { x1: x.toFixed(1), y1: padT, x2: x.toFixed(1), y2: padT + plotH, class: 'zt-svg-grid' }));
-    const lbl = svgEl('text', { x: x.toFixed(1), y: H - 6, class: 'zt-svg-axis', 'text-anchor': 'middle' });
+    const lbl = svgEl('text', { x: x.toFixed(1), y: H - 20, class: 'zt-svg-axis', 'text-anchor': 'middle' });
     lbl.textContent = txt;
     svg.appendChild(lbl);
   }
@@ -352,25 +422,16 @@ function buildSloccCurveSvg(res) {
   // Current filter slider position
   svg.appendChild(svgEl('circle', { cx: mapX(res.filterPhi).toFixed(1), cy: mapY(res.sPostBits).toFixed(1), r: '3.8', class: 'zt-svg-dot-cur' }));
 
-  const l1 = svgEl('text', { x: padL + 2, y: 11, class: 'zt-svg-leg-neon' });
-  l1.textContent = "― S_vN(ρ'_A) bits";
-  const l2 = svgEl('text', { x: padL + 96, y: 11, class: 'zt-svg-leg-pillar' });
-  l2.textContent = '┄ Init S_vN';
-  const l3 = svgEl('text', { x: padL + 162, y: 11, class: 'zt-svg-leg-sorry' });
-  l3.textContent = '┄ p_succ(φ)';
-  const l4 = svgEl('text', { x: padL + 228, y: 11, class: 'zt-svg-leg-pure' });
-  l4.textContent = '● Bell ln 2';
-  svg.append(l1, l2, l3, l4);
+  axisTitles(svg, W, H, 'φ, rad', 'bits · probability');
   return svg;
 }
 
-function buildPrimeBoxSvg(res) {
-  const W = 280;
-  const H = 162;
-  const padL = 56;
-  const padT = 28;
-  const cellW = 70;
-  const cellH = 54;
+function buildPrimeBoxSvg(res, W) {
+  const H = 210;
+  const padL = 70;
+  const padT = 24;
+  const cellW = (W - padL) / 3;
+  const cellH = 78;
   const vals = [1, 2, 4, 3, 6, 12];
 
   const svg = svgEl('svg', {
@@ -380,20 +441,15 @@ function buildPrimeBoxSvg(res) {
     'aria-label': 'Fin 3 by Fin 2 multiplicative prime box versus additive cutoff 2^a 3^b <= C entanglement grid',
   });
 
-  const hdr = svgEl('text', { x: padL, y: 13, class: res.primeSeparable ? 'zt-svg-leg-pure' : 'zt-svg-leg-pillar' });
-  hdr.textContent = res.primeSeparable
-    ? `MULTIPLICATIVE FACTORIZED (rank=1 · I(A:B)=0)`
-    : `ADDITIVE CUTOFF ENTANGLED (rank=2 · I=${res.miPrimeBits.toFixed(3)}b)`;
-  svg.appendChild(hdr);
 
   for (let a = 0; a < 3; a++) {
-    const tx = svgEl('text', { x: (padL + a * cellW + cellW * 0.5).toFixed(1), y: '24', class: 'zt-svg-axis', 'text-anchor': 'middle' });
-    tx.textContent = `a=${a} (2^${a})`;
+    const tx = svgEl('text', { x: (padL + a * cellW + cellW * 0.5).toFixed(1), y: 14, class: 'zt-svg-axis', 'text-anchor': 'middle' });
+    tx.textContent = `a=${a}, 2^${a}`;
     svg.appendChild(tx);
   }
   for (let b = 0; b < 2; b++) {
-    const ty = svgEl('text', { x: padL - 6, y: (padT + b * cellH + cellH * 0.5 + 3).toFixed(1), class: 'zt-svg-axis', 'text-anchor': 'end' });
-    ty.textContent = `b=${b} (3^${b})`;
+    const ty = svgEl('text', { x: padL - 6, y: (padT + b * cellH + cellH * 0.5 + 4).toFixed(1), class: 'zt-svg-axis', 'text-anchor': 'end' });
+    ty.textContent = `b=${b}, 3^${b}`;
     svg.appendChild(ty);
   }
 
@@ -414,24 +470,21 @@ function buildPrimeBoxSvg(res) {
       }));
       const tVal = svgEl('text', {
         x: (x + (cellW - 6) * 0.5).toFixed(1),
-        y: (y + 23).toFixed(1),
+        y: (y + 32).toFixed(1),
         class: on ? 'zt-pcell-txt' : 'zt-pcell-off-txt',
         'text-anchor': 'middle',
       });
       tVal.textContent = `n=${n}`;
       const tSub = svgEl('text', {
         x: (x + (cellW - 6) * 0.5).toFixed(1),
-        y: (y + 38).toFixed(1),
+        y: (y + 52).toFixed(1),
         class: 'zt-pcell-sub',
         'text-anchor': 'middle',
       });
-      tSub.textContent = on ? `2^${a}·3^${b} ≤ ${res.cutoffC}` : `> ${res.cutoffC} (cut)`;
+      tSub.textContent = on ? `≤ ${res.cutoffC}` : `> ${res.cutoffC}`;
       svg.append(tVal, tSub);
     }
   }
-  const foot = svgEl('text', { x: padL, y: H - 6, class: 'zt-svg-axis' });
-  foot.textContent = `Active: ${res.activeCount}/6 · det(ρ_B) = ${res.primeDet.toFixed(4)} · β = ${res.beta.toFixed(2)}`;
-  svg.appendChild(foot);
   return svg;
 }
 
@@ -475,7 +528,6 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
   let unseenCount = 0;
 
   // === Top Epistemic Notice Bar ===
-  const tip = (el, key) => { if (el && key) el.dataset.tipKey = key; return el; };
   const leanMod = (el, mod, decl = '') => {
     if (el && mod) el.dataset.leanMod = mod;
     if (el && decl) el.dataset.leanDecl = decl;
@@ -496,22 +548,20 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
   notice.append(noticeLeft, noticeRight);
 
   // === 4-KPI Executive Strip (refreshed dynamically on poll) ===
-  const kpiStrip = domEl('div', 'zt-kpi-strip');
+  const kpiTable = buildTable('Totals of the zeta lab', [['MEASURE', 'lab.zeta.charter'], ['VALUE', 'lab.zeta.charter', true], ['DETAIL', 'lab.zeta.charter']]);
   function renderKpis() {
     const targets = doc.stages?.flatMap((s) => s.targets || []);
     const provedCnt = targets?.filter((t) => zetaStatusMeta(t.status).key === 'proved').length;
     const pivotsCnt = doc.dispatches?.filter((d) => zetaStatusMeta(d.status).key === 'blocker').length;
     const failedGates = doc.rh_gates?.filter((g) => /FAIL/i.test(g.verdict)).map((g) => `${g.gate} ${g.verdict}`);
-    kpiStrip.textContent = '';
+    kpiTable.clear();
     for (const [k, v, sub, cls, tk] of [
-      ['UPSTREAM RH / ERH GATE G6', doc.rh_gates?.find((g) => g.gate === 'G6')?.verdict || 'NO VERDICT', failedGates?.join(' · ') || 'no verdicts on file', 'c-pillar', 'lab.zeta.kpi_g6'],
-      ['CLEAN-ROOM CC0-1.0 TARGETS', `${fig(provedCnt)} / ${fig(targets?.length)} PROVED`, `in ${fig(doc.stages?.length)} stages`, provedCnt > 0 ? 'c-pure' : 'c-live', 'lab.zeta.kpi_targets'],
-      ['HONEST BLOCKERS & PIVOTS', `${fig(pivotsCnt)} LOGGED`, 'Falsified SLOCC entropy, hidden BK pins, 1e Paley–Wiener cut', 'c-sorry', 'lab.zeta.kpi_blockers'],
-      ['FOREVER APPEND-ONLY NOTEBOOK', `${fig(doc.dispatches?.length)} DISPATCHES`, '409 monotonic R2 guard · 15s live poll + room=lab stream', 'c-pure', 'lab.zeta.kpi_notebook'],
+      ['RH / ERH GATE G6', doc.rh_gates?.find((g) => g.gate === 'G6')?.verdict || 'NO VERDICT', failedGates?.join(' · ') || 'no verdicts on file', 'c-pillar', 'lab.zeta.kpi_g6'],
+      ['LEAN 4 TARGETS, CC0-1.0', `${fig(provedCnt)} / ${fig(targets?.length)} PROVED`, `in ${fig(doc.stages?.length)} stages`, provedCnt > 0 ? 'c-pure' : 'c-live', 'lab.zeta.kpi_targets'],
+      ['BLOCKERS AND PIVOTS', `${fig(pivotsCnt)} LOGGED`, 'Falsified SLOCC entropy, hidden BK pins, 1e Paley–Wiener cut', 'c-sorry', 'lab.zeta.kpi_blockers'],
+      ['APPEND-ONLY NOTEBOOK', `${fig(doc.dispatches?.length)} DISPATCHES`, '409 monotonic R2 guard · 15 s poll · room=lab stream', 'c-pure', 'lab.zeta.kpi_notebook'],
     ]) {
-      const tile = tip(domEl('div', 'zt-kpi'), tk);
-      tile.append(domEl('span', 'zt-kpi-k', k), domEl('span', `zt-kpi-v ${cls}`, v), domEl('span', 'zt-kpi-sub', sub));
-      kpiStrip.appendChild(tile);
+      kpiTable.row(tk, k, domEl('span', cls, v), sub);
     }
   }
   renderKpis();
@@ -526,8 +576,8 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
   exp1.setAttribute('aria-label', 'Explorer 1: 1D Ring Fermion Slater DPP and Dyson Sine-Kernel Wasm Bench');
   const exp1Hdr = tip(domEl('div', 'lab-card-hdr'), 'lab.zeta.dpp_bench');
   exp1Hdr.append(
-    domEl('span', 'lab-card-title', 'EXPLORER 1 · 1D RING FERMION SLATER DPP & DYSON SINE KERNEL (ui.wasm)'),
-    domEl('span', 'zt-pill zt-st-progress', 'N ∈ [2, 128] · <2 ms')
+    domEl('span', 'lab-card-title', 'SLATER DETERMINANTAL PROCESS → DYSON SINE KERNEL'),
+    domEl('span', 'zt-pill zt-st-progress', 'ui.wasm::zeta_fermion_dpp_sweep')
   );
 
   const dppCtrl = domEl('div', 'zt-ctrl-col');
@@ -568,8 +618,8 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
   }
   dppCtrl.append(dppSlRow, nPresets);
 
-  const dppKv = domEl('div', 'lab-kv-grid');
-  const dppCharts = domEl('div', 'zt-charts-2');
+  const dppKv = domEl('div', 'kv-t');
+  const dppCharts = domEl('div', 'zt-charts');
   const dppBox1 = tip(domEl('div', 'zt-chart-box'), 'lab.zeta.dpp_chart_r2');
   const dppBox2 = tip(domEl('div', 'zt-chart-box'), 'lab.zeta.dpp_chart_plancherel');
   dppCharts.append(dppBox1, dppBox2);
@@ -581,26 +631,15 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
     const res = runFermionDppSweep(uiWasm, N, rMax, 141);
 
     dppKv.textContent = '';
-    for (const [k, v, cls, tk] of [
+    appendKv(dppKv, [
       ['PAULI EXCLUSION vs POISSON', `R₂^(N)(0) = ${res.r2At0.toFixed(4)} vs Poisson ${res.poissonCtrl.toFixed(1)}`, 'c-pure', 'lab.zeta.dpp_pauli'],
       ['QUADRATIC REPULSION (π²/3)r²', `Finite-N: ${res.quadCoeffN.toFixed(4)} → Dyson: ${res.quadCoeffInf.toFixed(4)}`, 'c-live', 'lab.zeta.dpp_repulsion'],
       ['MAX |R₂^(N) − (1−sinc²)|', `${res.maxAbsDiff.toFixed(5)} (O(1/N²) convergence)`, res.maxAbsDiff < 0.02 ? 'c-pure' : 'c-sorry', 'lab.zeta.dpp_err'],
-      ['WASM KERNEL TIME', `${res.elapsedMs.toFixed(2)} ms (ui.wasm::zeta_fermion_dpp_sweep)`, 'c-live', 'lab.zeta.dpp_time'],
-    ]) {
-      const cell = tip(domEl('div', 'lab-kv-cell'), tk);
-      cell.append(domEl('span', 'lab-kv-k', k), domEl('span', `lab-kv-v ${cls}`.trim(), v));
-      dppKv.appendChild(cell);
-    }
+      ['WASM KERNEL TIME', `${res.elapsedMs.toFixed(2)} ms`, 'c-live', 'lab.zeta.dpp_time'],
+    ]);
 
-    dppBox1.textContent = '';
-    const t1 = domEl('div', 'zt-chart-title');
-    t1.append(domEl('span', '', '2-POINT PAIR CORRELATION R₂^(N)(0, r/N)'), domEl('span', 'c-live', `N=${N}`));
-    dppBox1.append(t1, buildDppCorrelationSvg(res));
-
-    dppBox2.textContent = '';
-    const t2 = domEl('div', 'zt-chart-title');
-    t2.append(domEl('span', '', 'PLANCHEREL DUALITY: TENT Λ(α) ⇔ sinc²(πr)'), domEl('span', 'c-pure', 'CLAUSE 1d'));
-    dppBox2.append(t2, buildPlancherelTentSvg(res));
+    plot(dppBox1, 'PAIR CORRELATION R₂(0, r/N)', `N = ${N}`, 'c-live', [['c-neon', `― Slater, N = ${N}`], ['c-pure', '┄ 1 − sinc²(πr)'], ['c-sorry', '┄ Poisson = 1'], ['c-pillar', '⋯ (π²/3)r²']], (w) => buildDppCorrelationSvg(res, w));
+    plot(dppBox2, 'PLANCHEREL PAIR', 'CLAUSE 1d', 'lab-t', [['c-neon', '― Λ(α) = (1 − |α|)₊ = 1⋆1'], ['c-pure', '― sinc²(πr) = |F[1]|²']], (w) => buildPlancherelTentSvg(res, w));
   }
   nSl.addEventListener('input', updateDpp);
   rMaxSel.addEventListener('change', updateDpp);
@@ -618,20 +657,20 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
   const dppFormula = tip(
     domEl(
       'div',
-      'zt-formula-bar',
+      'zt-formula',
       'Slater projection DPP on 1D ring: R₂^(N)(0, r/N) = 1 − [sin(πr) / (N sin(πr/N))]² → 1 − sinc²(πr) ≈ (π²/3)r² as r → 0. Clean-room 1D free-fermion physics consuming IteratedTensor.inner_antiTensor_antiTensor_eq_factorial_det (zero cue_/montgomery_ mislabeling).'
     ),
     'lab.zeta.dpp_formula'
   );
-  exp1.append(exp1Hdr, dppCtrl, dppKv, dppCharts, dppActs, dppFormula);
+  exp1.append(exp1Hdr, dppFormula, dppCtrl, dppKv, dppCharts, dppActs);
 
   // --- Explorer 2: Procrustean 2-Qubit SLOCC Filter & Prime-Cutoff Entanglement Bench ---
   const exp2 = domEl('section', 'lab-card');
   exp2.setAttribute('aria-label', 'Explorer 2: Procrustean 2-Qubit SLOCC Filter and Prime-Cutoff Entanglement Bench');
   const exp2Hdr = tip(domEl('div', 'lab-card-hdr'), 'lab.zeta.slocc_bench');
   exp2Hdr.append(
-    domEl('span', 'lab-card-title', 'EXPLORER 2 · PROCRUSTEAN 2-QUBIT SLOCC & PRIME-CUTOFF BENCH (ui.wasm)'),
-    tip(domEl('span', 'zt-pill zt-st-blocker', 'FALSIFIES NAIVE SLOCC S_vN'), 'lab.zeta.slocc_falsifies')
+    domEl('span', 'lab-card-title', 'PROCRUSTEAN SLOCC FILTER · PRIME-CUTOFF STATE'),
+    tip(domEl('span', 'zt-pill zt-st-blocker', 'S_vN IS NOT A SLOCC MONOTONE'), 'lab.zeta.slocc_falsifies')
   );
 
   const slCtrl = domEl('div', 'zt-ctrl-col');
@@ -698,7 +737,7 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
 
   let activeCutoff = 6;
   const slPresets = tip(domEl('div', 'zt-presets'), 'lab.zeta.slocc_presets');
-  const bWitness = tip(domEl('button', 'btn btn-xs btn-verify', 'LEAN WITNESS (3/5,4/5) → BELL'), 'lab.zeta.slocc_presets');
+  const bWitness = tip(domEl('button', 'btn btn-xs btn-verify', 'LEAN WITNESS (3/5, 4/5)'), 'lab.zeta.slocc_presets');
   bWitness.type = 'button';
   bWitness.addEventListener('click', () => {
     const exactTh = Math.asin(0.6);
@@ -706,13 +745,13 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
     phSl.value = exactTh.toFixed(4);
     updateSlocc(exactTh, exactTh);
   });
-  const bId = tip(domEl('button', 'btn btn-xs', 'IDENTITY FILTER (φ=π/4)'), 'lab.zeta.slocc_presets');
+  const bId = tip(domEl('button', 'btn btn-xs', 'φ = π/4 (IDENTITY)'), 'lab.zeta.slocc_presets');
   bId.type = 'button';
   bId.addEventListener('click', () => {
     phSl.value = (Math.PI / 4).toFixed(4);
     updateSlocc();
   });
-  const bPeak = tip(domEl('button', 'btn btn-xs', 'SNAP φ=θ (MAX BELL)'), 'lab.zeta.slocc_presets');
+  const bPeak = tip(domEl('button', 'btn btn-xs', 'φ = θ'), 'lab.zeta.slocc_presets');
   bPeak.type = 'button';
   bPeak.addEventListener('click', () => {
     phSl.value = thSl.value;
@@ -737,8 +776,8 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
   slCtrl.append(slPair, slPair2, slPresets, cutRow);
 
   const slVerdict = tip(domEl('div', 'zt-verdict-banner is-distill', ''), 'lab.zeta.slocc_verdict');
-  const slKv = domEl('div', 'lab-kv-grid');
-  const slCharts = domEl('div', 'zt-charts-2');
+  const slKv = domEl('div', 'kv-t');
+  const slCharts = domEl('div', 'zt-charts');
   const slBox1 = tip(domEl('div', 'zt-chart-box'), 'lab.zeta.slocc_chart_curve');
   const slBox2 = tip(domEl('div', 'zt-chart-box'), 'lab.zeta.slocc_chart_grid');
   slCharts.append(slBox1, slBox2);
@@ -757,30 +796,19 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
     const increased = res.sPostBits > res.sInitBits + 1e-4;
     slVerdict.className = `zt-verdict-banner ${increased ? 'is-distill' : 'is-neutral'}`;
     slVerdict.textContent = increased
-      ? `PROCRUSTEAN DISTILLATION: S_vN ROSE ${res.sInitBits.toFixed(4)} → ${res.sPostBits.toFixed(4)} bits (+${(res.sPostBits - res.sInitBits).toFixed(4)}b, p_succ=${(res.pSucc * 100).toFixed(1)}%) · SCHMIDT RANK STAYED ${res.rankInit} → ${res.rankPost}!`
+      ? `S_vN: ${res.sInitBits.toFixed(4)} → ${res.sPostBits.toFixed(4)} bits (+${(res.sPostBits - res.sInitBits).toFixed(4)}b, p_succ=${(res.pSucc * 100).toFixed(1)}%) · SCHMIDT RANK ${res.rankInit} → ${res.rankPost}!`
       : `SLOCC FILTER: S_vN = ${res.sPostBits.toFixed(4)} bits (init ${res.sInitBits.toFixed(4)}b) · SCHMIDT RANK ${res.rankInit} → ${res.rankPost} (MONOTONE <= ${res.rankInit})`;
 
     slKv.textContent = '';
-    for (const [k, v, cls, tk] of [
+    appendKv(slKv, [
       ['SLOCC ENTROPY S_vN(ρ_A → ρ\'_A)', `${res.sInitNats.toFixed(4)} → ${res.sPostNats.toFixed(4)} nats (${res.sPostBits.toFixed(4)} b / ln 2)`, increased ? 'c-ax' : 'c-live', 'lab.zeta.slocc_entropy'],
       ['SCHMIDT RANK · SUCCESS PROB', `rank ${res.rankInit} → ${res.rankPost} · p_succ = ${(res.pSucc * 100).toFixed(2)}%`, 'c-pure', 'lab.zeta.slocc_schmidt'],
       ['HADAMARD CPTPMap CONTRAST', `Deph S_vN: 0 → ${res.sHadamardDephBits.toFixed(3)}b · DPI I: ${(2 * res.sInitBits).toFixed(3)} → ${res.miHadamardBits.toFixed(3)}b`, 'c-live', 'lab.zeta.slocc_dpi'],
       [`Fin 3×Fin 2 PRIME CUTOFF (C=${res.cutoffC})`, res.primeSeparable ? `SEPARABLE (rank=1 · I(A:B) = 0.0000 bits)` : `ENTANGLED (rank=2 · I(A:B) = ${res.miPrimeBits.toFixed(4)} bits)`, res.primeSeparable ? 'c-pure' : 'c-pillar', 'lab.zeta.slocc_prime_kv'],
-    ]) {
-      const cell = tip(domEl('div', 'lab-kv-cell'), tk);
-      cell.append(domEl('span', 'lab-kv-k', k), domEl('span', `lab-kv-v ${cls}`.trim(), v));
-      slKv.appendChild(cell);
-    }
+    ]);
 
-    slBox1.textContent = '';
-    const t1 = domEl('div', 'zt-chart-title');
-    t1.append(domEl('span', '', 'SLOCC ENTROPY S_vN(ρ\'_A) vs FILTER φ'), domEl('span', 'c-live', `${res.elapsedMs.toFixed(2)} ms`));
-    slBox1.append(t1, buildSloccCurveSvg(res));
-
-    slBox2.textContent = '';
-    const t2 = domEl('div', 'zt-chart-title');
-    t2.append(domEl('span', '', 'Fin 3 × Fin 2 PRIME-CUTOFF STATE'), domEl('span', res.primeSeparable ? 'c-pure' : 'c-pillar', `C=${res.cutoffC}`));
-    slBox2.append(t2, buildPrimeBoxSvg(res));
+    plot(slBox1, 'S_vN(ρ\'_A) AGAINST FILTER φ', `${res.elapsedMs.toFixed(2)} ms`, 'lab-t', [['c-neon', '― S_vN(ρ\'_A), bits'], ['c-pillar', '┄ S_vN(ρ_A)'], ['c-sorry', '┄ p_succ(φ)'], ['c-pure', '● φ = θ, ln 2']], (w) => buildSloccCurveSvg(res, w));
+    plot(slBox2, 'STATE ON 2^a·3^b ≤ C', `C = ${res.cutoffC}`, 'c-live', [[res.primeSeparable ? 'c-pure' : 'c-pillar', res.primeSeparable ? 'rank 1 · I(A:B) = 0' : `rank 2 · I(A:B) = ${res.miPrimeBits.toFixed(3)} bits`], ['lab-t', `${res.activeCount}/6 active · det ρ_B = ${res.primeDet.toFixed(4)} · β = ${res.beta.toFixed(2)}`]], (w) => buildPrimeBoxSvg(res, w));
   }
   thSl.addEventListener('input', () => updateSlocc());
   phSl.addEventListener('input', () => updateSlocc());
@@ -800,12 +828,12 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
   const slFormula = tip(
     domEl(
       'div',
-      'zt-formula-bar',
+      'zt-formula',
       'Procrustean local filter A_φ = diag(sin φ, cos φ)/max maps |ψ_θ⟩ = cos θ|00⟩ + sin θ|11⟩ at φ = θ to exact Bell state |Φ+⟩ (S_vN = ln 2 = 1.000 bit) while preserving discrete Schmidt rank ≤ 2. Contrast with trace-preserving Schur–Hadamard CPTPMap Φ_C(ρ) = C ⊙ ρ where S_vN is non-decreasing and mutual information strictly obeys DPI.'
     ),
     'lab.zeta.slocc_formula'
   );
-  exp2.append(exp2Hdr, slCtrl, slVerdict, slKv, slCharts, slActs, slFormula);
+  exp2.append(exp2Hdr, slFormula, slCtrl, slVerdict, slKv, slCharts, slActs);
 
   benchGrid.append(exp1, exp2);
 
@@ -816,88 +844,44 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
   atlasSec.setAttribute('aria-label', 'Strogatz 7-Perspective Obstruction Atlas and G1-G6 RH Gate Scorecard');
   const atlasHdr = tip(domEl('div', 'zt-sec-hdr'), 'lab.zeta.atlas');
   atlasHdr.append(
-    domEl('span', 'zt-sec-title', 'STROGATZ 7-PERSPECTIVE OBSTRUCTION ATLAS & G1–G6 RH GATE SCORECARD'),
-    domEl('span', 'zt-sec-sub', `${doc.research_id || '—'} · Exact verified bridges vs. hard mathematical no-gos`)
+    domEl('h2', 'lab-card-title', 'SEVEN APPROACHES TO RH · BRIDGES AND OBSTRUCTIONS'),
+    domEl('span', 'lab-t', doc.research_id || '—')
   );
 
-  const atlasGrid = domEl('div', 'zt-atlas-grid');
+  const atlasGrid = domEl('div', 'zt-group');
   for (const item of doc.strogatz_atlas || []) {
-    const card = domEl('article', `zt-atlas-card is-${item.tone || 'obstruction'}`);
-    const top = tip(domEl('div', 'zt-atlas-hdr'), 'lab.zeta.atlas');
-    top.append(domEl('span', 'zt-atlas-num', `PERSPECTIVE (${plain(item.num)})`), leanMod(domEl('span', 'zt-code-chip', item.module || 'PhysProof'), item.module || ''));
-    const name = tip(domEl('h3', 'zt-atlas-name', item.name || ''), 'lab.zeta.atlas');
-    const bLbl = tip(domEl('span', 'zt-atlas-lbl', 'VERIFIED MATHEMATICAL BRIDGE'), 'lab.zeta.atlas_bridge');
-    const bTxt = tip(domEl('div', 'zt-atlas-txt', item.bridge || ''), 'lab.zeta.atlas_bridge');
-    const oLbl = tip(domEl('span', 'zt-atlas-lbl', 'RIGOROUS OBSTRUCTION / NO-GO'), 'lab.zeta.atlas_obstruction');
-    const oTxt = tip(domEl('div', 'zt-atlas-obs', item.obstruction || ''), 'lab.zeta.atlas_obstruction');
-    const foot = domEl('div', 'zt-atlas-foot');
+    const card = domEl('article', 'zt-row');
+    const top = tip(domEl('div', 'zt-col'), 'lab.zeta.atlas');
+    top.append(domEl('span', 'zt-title', plain(item.num)), leanMod(domEl('span', 'zt-code-chip', item.module || 'PhysProof'), item.module || ''));
+    const bridge = tip(domEl('div', 'zt-col'), 'lab.zeta.atlas_bridge');
+    bridge.append(domEl('h3', 'zt-title', item.name || ''), recordField('BRIDGE', item.bridge || '—', 'c-pure'));
+    const against = tip(domEl('div', 'zt-col'), 'lab.zeta.atlas_obstruction');
+    against.appendChild(recordField('OBSTRUCTION', item.obstruction || '—', 'c-ax'));
+    const foot = domEl('div', 'zt-acts zt-atlas-foot');
     const dm = zetaStatusMeta(item.tone === 'proved' ? 'PROVED & KERNEL-VERIFIED' : item.tone === 'live' ? 'IN PROGRESS' : 'QUARANTINED FRONTIER AXIOM');
     foot.appendChild(tip(domEl('span', dm.pillCls, item.disposition || ''), item.tone === 'proved' ? 'lab.zeta.atlas_bridge' : 'lab.zeta.atlas_obstruction'));
     if (item.module) {
-      const bSrc = leanMod(domEl('button', 'btn btn-xs', '#SOURCE'), item.module);
+      const bSrc = leanMod(domEl('button', 'btn btn-xs', 'LEAN SOURCE'), item.module);
       bSrc.type = 'button';
       bSrc.addEventListener('click', () => onOpenSource?.(item.module));
       foot.appendChild(bSrc);
     }
-    card.append(top, name, bLbl, bTxt, oLbl, oTxt, foot);
+    against.appendChild(foot);
+    card.append(top, bridge, against);
     atlasGrid.appendChild(card);
   }
 
-  const gatesHdr = tip(domEl('div', 'lab-sub-hdr', '6-GATE RH / ERH RETIREMENT SCORECARD (CNL-20261208-BE56 · CNL-20261214-1A9F)'), 'lab.zeta.gates');
-  const gatesWrap = domEl('div', 'zt-gates-wrap');
-  const gatesTbl = domEl('table', 'zt-gates-tbl');
-  const thead = document.createElement('thead');
-  const htr = domEl('tr');
-  for (const h of ['GATE', 'REQUIREMENT', 'ANTHROPIC / ALPÖGE', 'OPENAI FAMILY 384 ATG', 'VERDICT']) {
-    htr.appendChild(tip(domEl('th', '', h), 'lab.zeta.gates'));
-  }
-  thead.appendChild(htr);
-  const tbody = document.createElement('tbody');
+  const gatesHdr = tip(domEl('div', 'lab-sub-hdr', 'GATES G1–G6 FOR RETIRING riemann_hypothesis_axiom · CNL-20261208-BE56 · CNL-20261214-1A9F'), 'lab.zeta.gates');
+  const gates = buildTable('Gates for retiring the RH axiom', [['GATE', 'lab.zeta.gates'], ['REQUIREMENT', 'lab.zeta.gates'], ['ANTHROPIC / ALPÖGE', 'lab.zeta.gates'], ['OPENAI FAMILY 384 ATG', 'lab.zeta.gates'], ['VERDICT', 'lab.zeta.gates']]);
   for (const g of doc.rh_gates || []) {
-    const tr = tip(document.createElement('tr'), String(g.gate || '').toUpperCase().startsWith('G6') ? 'lab.zeta.kpi_g6' : 'lab.zeta.gates');
     const vm = zetaStatusMeta(g.verdict || 'NO VERDICT');
-    tr.append(
-      domEl('td', 'zt-gate-id', g.gate),
-      domEl('td', '', g.name),
-      domEl('td', '', g.anthropic_lineage),
-      domEl('td', '', g.openai_lineage)
+    gates.row(
+      String(g.gate || '').toUpperCase().startsWith('G6') ? 'lab.zeta.kpi_g6' : 'lab.zeta.gates',
+      domEl('span', 'zt-title', g.gate), g.name, g.anthropic_lineage, g.openai_lineage, domEl('span', vm.pillCls, g.verdict)
     );
-    const tdV = document.createElement('td');
-    tdV.appendChild(domEl('span', vm.pillCls, g.verdict));
-    tr.appendChild(tdV);
-    tbody.appendChild(tr);
   }
-  gatesTbl.append(thead, tbody);
-  gatesWrap.appendChild(gatesTbl);
 
-  const rhStepperHost = domEl('div', 'zt-rh-stepper-host');
-  import(assetUrl('./viz_kit.js'))
-    .then((vk) => {
-      if (!vk || !(doc.rh_gates || []).length) return;
-      const gSteps = (doc.rh_gates || []).map((g, idx) => {
-        const v = String(g.verdict || '').toUpperCase();
-        const status = v.includes('PARTIAL') || v.includes('ACTIVE') ? 'active' : v.includes('CLOSED') || v.includes('PASS') || v.includes('PROVED') ? 'pass' : 'warn';
-        return {
-          code: g.gate || `G${idx + 1}`,
-          status,
-          statusLabel: v.slice(0, 12),
-          label: g.name || `Gate ${idx + 1}`,
-          sub: String(g.anthropic_lineage || '').slice(0, 28),
-        };
-      });
-      rhStepperHost.replaceChildren(
-        vk.buildGateStepper({
-          title: '6-GATE RH / ERH RETIREMENT TRACK',
-          icon: 'lab-zeta',
-          badge: `${gSteps.filter((s) => s.status === 'pass').length}/${gSteps.length} CLOSED`,
-          badgeCls: 'c-live',
-          steps: gSteps,
-        })
-      );
-    })
-    .catch(() => {});
-
-  atlasSec.append(atlasHdr, atlasGrid, gatesHdr, rhStepperHost, gatesWrap);
+  atlasSec.append(atlasHdr, atlasGrid, gatesHdr, gates.el);
 
   // ===========================================================================
   // 4-STAGE CAMPAIGN SCOREBOARD (live-updated on 15s poll)
@@ -906,32 +890,32 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
   stageSec.setAttribute('aria-label', '4-Stage Clean-Room Zeta Campaign Scoreboard');
   const stageHdr = tip(domEl('div', 'zt-sec-hdr'), 'lab.zeta.stages');
   stageHdr.append(
-    domEl('span', 'zt-sec-title', '4-STAGE CAMPAIGN SCOREBOARD · CNL-20261214-1A9F CLEAN-ROOM CC0-1.0 EXECUTION'),
-    domEl('span', 'zt-sec-sub', 'Live theorem status pills · 1-click #source Lean 4 viewer links')
+    domEl('h2', 'lab-card-title', 'LEAN 4 TARGETS BY STAGE · CNL-20261214-1A9F'),
   );
-  const stagesGrid = domEl('div', 'zt-stages-grid');
+  const stagesGrid = domEl('div', 'zt-group');
 
   function renderStages() {
     stagesGrid.textContent = '';
     for (const st of doc.stages || []) {
-      const col = domEl('div', 'zt-stage-col');
+      const col = domEl('div', 'zt-group');
       const sm = zetaStatusMeta(st.status);
-      const top = tip(domEl('div', 'zt-stage-top'), 'lab.zeta.stages');
-      top.append(domEl('span', 'zt-stage-num', `STAGE ${st.num ?? '—'} · ${st.owner || ''}`), domEl('span', sm.pillCls, sm.label));
-      col.append(
-        top,
-        tip(domEl('h3', 'zt-stage-title', st.title || ''), 'lab.zeta.stages'),
-        tip(domEl('p', 'zt-stage-sum', st.summary || ''), 'lab.zeta.stages')
-      );
+      const head = tip(domEl('div', 'zt-group-hdr'), 'lab.zeta.stages');
+      const sId = domEl('div', 'zt-col');
+      sId.append(domEl('span', 'zt-title', `STAGE ${st.num ?? '—'}`), domEl('span', sm.pillCls, sm.label));
+      const sText = domEl('div', 'zt-col');
+      sText.append(domEl('h3', 'zt-title', `${String(st.title || '').replace(/^Stage \d+ · /, '')} · ${st.owner || ''}`), domEl('p', 'zt-text', st.summary || ''));
+      head.append(sId, sText);
+      col.append(head);
 
-      const tList = domEl('div', 'zt-targets-list');
+      const tList = domEl('div', 'zt-group');
       for (const tgt of st.targets || []) {
         const tm = zetaStatusMeta(tgt.status);
-        const card = domEl('div', `zt-tgt-card ${tm.cardCls}`);
-        const hdr = tip(domEl('div', 'zt-tgt-hdr'), 'lab.zeta.stages');
-        hdr.append(domEl('span', 'zt-tgt-title', tgt.title || ''), tip(domEl('span', tm.pillCls, tm.label), tm.key === 'proved' ? 'lab.pi.status_proved' : tm.key === 'blocker' ? 'lab.zeta.kpi_blockers' : tm.key === 'audit' ? 'lab.pi.status_audit' : tm.key === 'obstruction' ? 'lab.pi.status_frontier' : 'lab.pi.status_progress'));
-        const plain = tip(domEl('div', 'zt-tgt-plain', tgt.plain_english || ''), 'lab.zeta.stages');
-        const metaRow = domEl('div', 'zt-tgt-meta');
+        const card = domEl('div', 'zt-row');
+        const hdr = domEl('div', 'zt-col');
+        hdr.append(tip(domEl('span', tm.pillCls, tm.label), tm.key === 'proved' ? 'lab.pi.status_proved' : tm.key === 'blocker' ? 'lab.zeta.kpi_blockers' : tm.key === 'audit' ? 'lab.pi.status_audit' : tm.key === 'obstruction' ? 'lab.pi.status_frontier' : 'lab.pi.status_progress'));
+        const plain = tip(domEl('div', 'zt-col'), 'lab.zeta.stages');
+        plain.append(domEl('h4', 'zt-title', tgt.title || ''), domEl('p', 'zt-text', tgt.plain_english || ''));
+        const metaRow = domEl('div', 'zt-meta');
         if (tgt.module) {
           const fullDecl = tgt.decl ? `${tgt.module}.${tgt.decl}` : '';
           metaRow.appendChild(leanMod(domEl('span', 'zt-code-chip', `${tgt.module}${tgt.decl ? '.' + tgt.decl : ''}`), tgt.module, fullDecl));
@@ -941,9 +925,9 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
         }
         if (tgt.evidence_note) metaRow.appendChild(tip(domEl('span', 'zt-code-chip', tgt.evidence_note), 'lab.zeta.stages'));
 
-        const acts = domEl('div', 'zt-tgt-acts');
+        const acts = domEl('div', 'zt-acts');
         if (tgt.module) {
-          const bSrc = leanMod(domEl('button', 'btn btn-xs', 'LEAN #SOURCE'), tgt.module);
+          const bSrc = leanMod(domEl('button', 'btn btn-xs', 'LEAN SOURCE'), tgt.module);
           bSrc.type = 'button';
           bSrc.addEventListener('click', () => onOpenSource?.(tgt.module));
           acts.appendChild(bSrc);
@@ -954,7 +938,9 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
             acts.appendChild(bIdx);
           }
         }
-        card.append(hdr, plain, metaRow, acts);
+        const proof = domEl('div', 'zt-col');
+        proof.append(metaRow, acts);
+        card.append(hdr, plain, proof);
         tList.appendChild(card);
       }
       col.appendChild(tList);
@@ -972,7 +958,7 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
   feedSec.setAttribute('aria-label', 'Forever Append-Only Field Notebook and Live Swarm Dispatches');
 
   const feedBar = tip(domEl('div', 'zt-feed-bar'), 'lab.zeta.notebook');
-  const feedTitle = domEl('span', 'zt-sec-title', '');
+  const feedTitle = domEl('h2', 'lab-card-title', '');
   const feedCtrls = domEl('div', 'zt-feed-ctrls');
 
   const unseenBadge = tip(domEl('button', 'zt-unseen-badge', ''), 'lab.zeta.notebook');
@@ -1003,7 +989,7 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
   btnRefresh.type = 'button';
   btnRefresh.addEventListener('click', () => pollLiveData(true));
 
-  const pollMeta = tip(domEl('span', 'pill pill-muted', 'FOREVER APPEND-ONLY'), 'lab.zeta.notebook');
+  const pollMeta = tip(domEl('span', 'pill pill-muted', 'APPEND-ONLY'), 'lab.zeta.notebook');
   feedCtrls.append(unseenBadge, btnAuto, btnRefresh, pollMeta);
   feedBar.append(feedTitle, feedCtrls);
 
@@ -1032,11 +1018,11 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
     filterRow.appendChild(fb);
   }
 
-  const feedList = domEl('div', 'zt-feed-list');
+  const feedList = domEl('div', 'zt-group');
 
   function renderDispatches() {
     const dispatches = Array.isArray(doc.dispatches) ? doc.dispatches : [];
-    feedTitle.textContent = `FOREVER APPEND-ONLY FIELD NOTEBOOK · ${fig(doc.dispatches?.length)} LIVE DISPATCHES`;
+    feedTitle.textContent = `NOTEBOOK · ${fig(doc.dispatches?.length)} DISPATCHES`;
     feedList.textContent = '';
     const ordered = [...dispatches].sort((a, b) => (Number(b.seq) || 0) - (Number(a.seq) || 0));
     const filtered = activeFilter === 'all'
@@ -1050,36 +1036,30 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
 
     for (const dp of filtered) {
       const sm = zetaStatusMeta(dp.status);
-      const card = domEl('article', `zt-disp-card ${sm.cardCls}`);
-      const hdr = tip(domEl('div', 'zt-disp-hdr'), 'lab.zeta.notebook');
+      const card = domEl('article', 'zt-row');
+      const hdr = tip(domEl('div', 'zt-col'), 'lab.zeta.notebook');
       const smTip = sm.key === 'proved' ? 'lab.pi.status_proved' : sm.key === 'blocker' ? 'lab.zeta.kpi_blockers' : sm.key === 'audit' ? 'lab.pi.status_audit' : sm.key === 'obstruction' ? 'lab.pi.status_frontier' : 'lab.pi.status_progress';
       hdr.append(
-        domEl('span', 'zt-disp-seq', `#${plain(dp.seq)}`),
+        domEl('span', 'zt-seq', `#${plain(dp.seq)} · ${dp.tag || dp.stage || `Wave ${dp.wave ?? '—'}`}`),
         tip(domEl('span', sm.pillCls, sm.label), smTip),
-        domEl('span', 'pill', dp.tag || dp.stage || `Wave ${dp.wave ?? '—'}`),
-        domEl('span', 'pill pill-muted', `@${dp.author || 'swarm'}`),
-        domEl('span', 'zt-disp-ts', String(dp.timestamp_utc || '').replace('T', ' ').replace('Z', ' UTC'))
+        domEl('span', 'zt-seq', `@${dp.author || 'swarm'}`),
+        domEl('span', 'zt-ts', String(dp.timestamp_utc || '').replace('T', ' ').replace('Z', ' UTC'))
       );
 
-      const title = tip(domEl('h3', 'zt-disp-title', dp.title || ''), 'lab.zeta.notebook');
-      const dGrid = tip(domEl('div', 'zt-disp-grid'), 'lab.zeta.notebook');
-
-      const c1 = domEl('div', 'zt-disp-cell is-hyp');
-      c1.append(domEl('span', 'zt-disp-k', '1 · HYPOTHESIS / TARGET ON THE BENCH'), domEl('div', 'zt-disp-v', dp.hypothesis || '—'));
-
-      const c2 = domEl('div', 'zt-disp-cell is-cool');
-      c2.append(domEl('span', 'zt-disp-k', "2 · WHY IT'S COOL (THE BIG PICTURE)"), domEl('div', 'zt-disp-v', dp.why_cool || '—'));
-
-      const c3 = domEl('div', 'zt-disp-cell is-brk');
-      c3.append(domEl('span', 'zt-disp-k', '3 · THE BLOCKER / WHAT ACTUALLY BROKE'), domEl('div', 'zt-disp-v', dp.blocker || '—'));
-
-      const c4 = domEl('div', 'zt-disp-cell is-aha');
-      c4.append(domEl('span', 'zt-disp-k', '4 · THE AHA & SOLUTION PIVOT'), domEl('div', 'zt-disp-v', dp.aha_pivot || '—'));
+      const claim = tip(domEl('div', 'zt-col'), 'lab.zeta.notebook');
+      claim.append(
+        domEl('h3', 'zt-title', dp.title || ''),
+        recordField('HYPOTHESIS', dp.hypothesis || '—'),
+        recordField('RELEVANCE', dp.why_cool || '—'),
+        recordField('BLOCKER', dp.blocker || '—', 'c-ax'),
+        recordField('PIVOT', dp.aha_pivot || '—', 'c-sorry'),
+        recordField('NEXT', dp.next_attack || '—')
+      );
 
       const ev = dp.evidence || {};
-      const c5 = domEl('div', 'zt-disp-cell is-ev');
-      c5.append(domEl('span', 'zt-disp-k', '5 · HARD KERNEL & COLAB EVIDENCE'), domEl('div', 'zt-disp-v', ev.summary || '—'));
-      const evMeta = domEl('div', 'zt-tgt-meta');
+      const c5 = tip(domEl('div', 'zt-col'), 'lab.zeta.notebook');
+      c5.appendChild(recordField('EVIDENCE', ev.summary || '—', 'c-pure'));
+      const evMeta = domEl('div', 'zt-meta');
       if (ev.module) {
         const fullDecl = ev.decl ? `${ev.module}.${ev.decl}` : '';
         evMeta.appendChild(leanMod(domEl('span', 'zt-code-chip', `${ev.module}${ev.decl ? '.' + ev.decl : ''}`), ev.module, fullDecl));
@@ -1088,18 +1068,14 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
       if (ev.colab_metrics) evMeta.appendChild(tip(domEl('span', 'zt-code-chip', ev.colab_metrics), 'lab.zeta.notebook'));
       if (ev.kernel_status) evMeta.appendChild(tip(domEl('span', 'zt-code-chip', ev.kernel_status), 'lab.pi.status_proved'));
       if (ev.module) {
-        const bSrc = leanMod(domEl('button', 'btn btn-xs btn-verify', 'VIEW #SOURCE'), ev.module);
+        const bSrc = leanMod(domEl('button', 'btn btn-xs', 'LEAN SOURCE'), ev.module);
         bSrc.type = 'button';
         bSrc.addEventListener('click', () => onOpenSource?.(ev.module));
         evMeta.appendChild(bSrc);
       }
       if (evMeta.childNodes.length) c5.appendChild(evMeta);
 
-      const c6 = domEl('div', 'zt-disp-cell is-nxt');
-      c6.append(domEl('span', 'zt-disp-k', '6 · WHAT THE SWARM IS ATTACKING NEXT'), domEl('div', 'zt-disp-v', dp.next_attack || '—'));
-
-      dGrid.append(c1, c2, c3, c4, c5, c6);
-      card.append(hdr, title, dGrid);
+      card.append(hdr, claim, c5);
       feedList.appendChild(card);
     }
   }
@@ -1110,7 +1086,7 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
   const liveHdr = tip(domEl('div', 'zt-sec-hdr'), 'lab.zeta.notebook');
   const liveCountPill = domEl('span', 'pill pill-muted', 'room=lab + room=main · 15s POLL');
   liveHdr.append(
-    domEl('span', 'zt-sec-title', 'LIVE TRACE STREAM · MultipartiteGramEntropy | FermionSineDPP | BerryKeating | [ZETA-LAB]'),
+    domEl('span', 'zt-sec-title', 'LiveTraceRoom · MultipartiteGramEntropy | FermionSineDPP | BerryKeating | [ZETA-LAB]'),
     liveCountPill
   );
   const liveList = domEl('div', 'zt-live-list');
@@ -1218,7 +1194,7 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
   syncPollTimer();
 
   feedSec.append(feedBar, filterRow, feedList, liveStrip);
-  root.append(notice, kpiStrip, benchGrid, atlasSec, stageSec, feedSec);
+  root.append(notice, kpiTable.el, benchGrid, atlasSec, stageSec, feedSec);
   hostEl.appendChild(root);
 
   return {
