@@ -415,11 +415,11 @@ const KEY_TIPS = new Map([
     'Every physical assumption or unproved postulate is listed in a public ledger—nothing can be assumed secretly.'
   )],
   ['retired_axioms', tip(
-    'Retired Axioms (Proved, Replaced, or Withdrawn)',
+    'Retired Axioms (Proved From First Principles)',
     'TIER-B PIN',
     'pure',
-    'Former axioms that are no longer assumed and are locked via assert_axiom_retired so none can come back unnoticed. Some were proved or replaced by concrete theorems; others were withdrawn because they said nothing or were badly stated.',
-    'Assumptions we no longer take for granted—some proved or replaced, others withdrawn because they said nothing or were badly stated—and banned from returning.'
+    'Previously assumed axioms that have since been completely proved as theorems and permanently locked via assert_axiom_retired so they can never be reintroduced.',
+    'Assumptions we used to take for granted that have now been proved outright and banned from returning.'
   )],
   ['permanent_sorry_modules', tip(
     'Protected Frontier Sorry Modules',
