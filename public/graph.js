@@ -3718,11 +3718,7 @@ function isNoiseTraceEvent(ev) {
     inspectorEl.classList.add('is-open');
     const isMobile = window.matchMedia('(max-width: 767px)').matches;
     if (isMobile && calloutEl) calloutEl.hidden = true;
-    if (hudLegendWrapEl && !hudLegendWrapEl.hidden && hudLegendToggleBtn) {
-      hudLegendWrapEl.hidden = true;
-      hudLegendToggleBtn.setAttribute('aria-expanded', 'false');
-      hudLegendToggleBtn.textContent = 'KEY ▾';
-    }
+    parkLegend();
     const frag = document.createDocumentFragment();
     const hdrRow = document.createElement('div');
     hdrRow.className = 'g-mod-hdr';
@@ -4040,6 +4036,146 @@ function isNoiseTraceEvent(ev) {
     }
   }
 
+  let legendParked = false;
+  function showLegend(open) {
+    if (!hudLegendWrapEl || !hudLegendToggleBtn) return;
+    hudLegendWrapEl.hidden = !open;
+    hudLegendToggleBtn.setAttribute('aria-expanded', String(open));
+    hudLegendToggleBtn.textContent = open ? 'KEY ▴' : 'KEY ▾';
+  }
+  function parkLegend() {
+    if (!hudLegendWrapEl || hudLegendWrapEl.hidden) return;
+    legendParked = true;
+    showLegend(false);
+  }
+
+  // The open gaps: modules with an axiom or a sorry of their own. For each, everything that imports it directly or
+  // indirectly, and how many of those modules carry a mark because of this one alone.
+  let gapList = null;
+  function downSet(id) {
+    const seen = new Set([id]);
+    const queue = [id];
+    while (queue.length) {
+      for (const v of inAdj[queue.pop()]) {
+        if (!seen.has(v) && !isHiddenBarrel(v)) { seen.add(v); queue.push(v); }
+      }
+    }
+    seen.delete(id);
+    return seen;
+  }
+  function openGaps() {
+    if (gapList) return gapList;
+    const list = [];
+    const hits = new Uint16Array(nodeCount);
+    for (let i = 0; i < nodeCount && i < rows.length; i++) {
+      if (debtHop[i] !== 0 || isHiddenBarrel(i)) continue;
+      const down = downSet(i);
+      for (const v of down) hits[v]++;
+      list.push({ id: i, down });
+    }
+    for (const c of list) {
+      c.sole = 0;
+      for (const v of c.down) if (hits[v] === 1 && debtHop[v] !== 0) c.sole++;
+    }
+    gapList = list.sort((a, b) => b.down.size - a.down.size || a.id - b.id);
+    return gapList;
+  }
+  const mkEl = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  };
+  function renderGapTable() {
+    const body = el('ghud-gap-rows');
+    const box = el('ghud-gaps');
+    if (!body || !box) return;
+    const gaps = openGaps();
+    const frag = document.createDocumentFragment();
+    for (const g of gaps) {
+      const r = rows[g.id];
+      const tr = document.createElement('tr');
+      const th = mkEl('th');
+      th.scope = 'row';
+      const b = mkEl('button', 'g-link', shortModName(r.path));
+      b.type = 'button';
+      b.dataset.leanMod = r.path;
+      b.addEventListener('click', () => flyToNode(g.id, 2.2, true));
+      th.appendChild(b);
+      tr.append(th, mkEl('td', 'r c-sorry', `${plain(r.axioms)} / ${plain(r.sorrys)}`), mkEl('td', 'r', plain(g.down.size)), mkEl('td', g.sole ? 'r c-pure' : 'r', plain(g.sole)));
+      frag.appendChild(tr);
+    }
+    body.replaceChildren(frag);
+    box.hidden = gaps.length === 0;
+  }
+
+  // Shortest import chain from a marked module to the open gap below it.
+  function taintPath(id) {
+    const prev = new Map([[id, -1]]);
+    const queue = [id];
+    for (let q = 0; q < queue.length; q++) {
+      const u = queue[q];
+      if (debtHop[u] === 0) {
+        const path = [];
+        for (let x = u; x !== -1; x = prev.get(x)) path.unshift(x);
+        return path;
+      }
+      for (const v of outAdj[u]) if (!prev.has(v)) { prev.set(v, u); queue.push(v); }
+    }
+    return [];
+  }
+
+  function moduleButton(id) {
+    const b = mkEl('button', 'g-link', shortModName(rows[id].path));
+    b.type = 'button';
+    b.dataset.leanMod = rows[id].path;
+    b.addEventListener('click', () => flyToNode(id, 2.2, true));
+    return b;
+  }
+
+  function spreadPanels(id) {
+    const out = [];
+    const isGap = debtHop[id] === 0;
+    if (!isGap && debtHop[id] > 0) {
+      const path = taintPath(id);
+      if (path.length > 1) {
+        const pn = mkEl('div', 'pn');
+        const h = mkEl('span', 'lab-t', `TAINT PATH · ${path.length - 1}`);
+        h.dataset.tipKey = 'graph.taint_path';
+        const ol = mkEl('ol', 'g-path');
+        for (const n of path.slice(1)) {
+          const li = document.createElement('li');
+          li.append(moduleButton(n));
+          if (debtHop[n] === 0) li.append(mkEl('span', 'c-sorry', `${plain(rows[n].axioms)} ax · ${plain(rows[n].sorrys)} sorry`));
+          ol.appendChild(li);
+        }
+        pn.append(h, ol);
+        out.push(pn);
+      }
+    }
+    const down = downSet(id);
+    if (down.size) {
+      const pn = mkEl('div', 'pn');
+      const h = mkEl('span', 'lab-t', `${isGap ? 'GAP SPREAD' : 'SPREAD OF A GAP HERE'} · |↓| ${plain(down.size)}`);
+      h.dataset.tipKey = isGap ? 'graph.spread_gap' : 'graph.spread_if';
+      const by = new Map();
+      for (const v of down) {
+        const a = areaNames.get(areaIds[v]) || '—';
+        const e = by.get(a) || { n: 0, pure: 0 };
+        e.n++;
+        if (debtHop[v] < 0) e.pure++;
+        by.set(a, e);
+      }
+      const top = [...by].sort((x, y) => y[1].n - x[1].n);
+      const kv = mkEl('div', 'kv-t');
+      for (const [a, e] of top.slice(0, 8)) kv.append(mkEl('span', '', a), mkEl('span', '', isGap ? plain(e.n) : `${plain(e.n)} · ${plain(e.pure)} pure`));
+      if (top.length > 8) kv.append(mkEl('span', '', `+${top.length - 8} areas`), mkEl('span', '', plain(top.slice(8).reduce((s, x) => s + x[1].n, 0))));
+      pn.append(h, kv);
+      out.push(pn);
+    }
+    return out;
+  }
+
   function updateInspector(id, coneStats) {
     if (!inspectorEl) return;
     const isMobile = window.matchMedia('(max-width: 767px)').matches;
@@ -4048,6 +4184,7 @@ function isNoiseTraceEvent(ev) {
       inspectorEl.replaceChildren();
       const p = document.createElement('div');
       p.className = 'g-hint';
+      if (legendParked) { legendParked = false; showLegend(true); }
       p.textContent = 'Tap or click any module node to inspect transitive blast radius, PP-XXXX tags & live traces. Drag to pan · scroll/pinch to zoom.';
       inspectorEl.appendChild(p);
       if (isMobile && activeCalloutEvent && !calloutDismissed && calloutEl) {
@@ -4059,11 +4196,7 @@ function isNoiseTraceEvent(ev) {
     inspectorEl.classList.add('is-open');
     if (isMobile && calloutEl) calloutEl.hidden = true;
     // Auto-collapse bottom-right legend when inspecting a full 3-Zone Dossier so it gets generous height (#7-#8)
-    if (hudLegendWrapEl && !hudLegendWrapEl.hidden && hudLegendToggleBtn) {
-      hudLegendWrapEl.hidden = true;
-      hudLegendToggleBtn.setAttribute('aria-expanded', 'false');
-      hudLegendToggleBtn.textContent = 'KEY ▾';
-    }
+    parkLegend();
 
     const r = rows[id];
     const frag = document.createDocumentFragment();
@@ -4087,16 +4220,24 @@ function isNoiseTraceEvent(ev) {
     });
     hdrRow.append(title, closeBtn);
 
-    const metaRow = document.createElement('div');
-    metaRow.className = 'g-mod-meta';
-    metaRow.dataset.tipKey = 'graph.mod_meta';
-    metaRow.textContent =
-      `${r.status} · L${layerDepth[id]}/${maxLayer} · ${r.locStr} LOC · ${r.declsStr} decls · in/out ${r.impStr}` +
-      (coneStats ? ` · cone ↑${coneStats.up} / ↓${coneStats.down}` : '');
+    const metaRow = mkEl('div', 'kv-t g-kv');
+    const kv = (key, name, value, cls) => {
+      const k = mkEl('span', '', name);
+      k.dataset.tipKey = `graph.kv_${key}`;
+      metaRow.append(k, mkEl('span', cls, value));
+    };
+    kv('status', 'status', r.status, debtHop[id] === 0 ? 'c-sorry' : debtHop[id] > 0 ? '' : 'c-pure');
+    kv('open', 'ax / sorry', `${plain(r.axioms)} / ${plain(r.sorrys)}`, r.axioms || r.sorrys ? 'c-sorry' : '');
+    kv('hop', 'δ(gap)', debtHop[id] >= 0 && debtHop[id] < 9999 ? plain(debtHop[id]) : '∞');
+    kv('depth', 'δ', `${layerDepth[id]} / ${maxLayer}`);
+    kv('mass', 'LOC · decls', `${r.locStr} · ${r.declsStr}`);
+    kv('imports', 'imports in / out', r.impStr);
+    if (coneStats) kv('cone', 'cone ↑ / ↓', `${coneStats.up} / ${coneStats.down}`);
 
     const silInfo = siliconMap?.get(r.path);
 
     frag.append(hdrRow, metaRow);
+    if (coneStats) frag.append(...spreadPanels(id));
 
     // Expandable "Why connected?" Semantic Edge Inspector (imports, dependents & silicon rationale, minus hidden barrels)
     const outList = (outEdgesByNode[id] || []).filter((e) => !isHiddenBarrel(e.target));
@@ -4352,8 +4493,13 @@ function isNoiseTraceEvent(ev) {
   const pParamsF32 = new Float32Array(pParamsBuf, 4, 3);
   const vParamsF32 = new Float32Array(16);
 
+  // Canvas text takes its size from the same token as the page. A change of density moves the canvas, so this runs again.
+  let fsPx = 12;
+  const canvasFont = (weight) => `${weight} ${Math.round(fsPx * cachedDims.dpr)}px "Google Sans Code", ui-monospace, monospace`;
+
   function resizeCanvases() {
     const rect = canvas.getBoundingClientRect();
+    fsPx = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs-s')) || 12;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const cssW = Math.max(1, rect.width);
     const cssH = Math.max(1, rect.height);
@@ -4838,9 +4984,8 @@ function isNoiseTraceEvent(ev) {
   if (hudLegendToggleBtn && hudLegendWrapEl) {
     hudLegendToggleBtn.addEventListener('click', () => {
       const nextHidden = !hudLegendWrapEl.hidden;
-      hudLegendWrapEl.hidden = nextHidden;
-      hudLegendToggleBtn.setAttribute('aria-expanded', nextHidden ? 'false' : 'true');
-      hudLegendToggleBtn.textContent = nextHidden ? 'KEY ▾' : 'KEY ▴';
+      legendParked = false;
+      showLegend(!nextHidden);
     }, { signal: sig });
   }
 
@@ -6512,7 +6657,7 @@ function isNoiseTraceEvent(ev) {
 
     // 2. Backdrop Structural Guides & Astrolabe Geometry (Tau-Ceti-inspired depth rings + open LEAN 4 · CIC_0 core)
     o2d.save();
-    o2d.font = `600 ${Math.round(9.5 * dpr)}px "Google Sans Code", ui-monospace, monospace`;
+    o2d.font = canvasFont(500);
     if (layoutMode === LAYOUT_RADIAL) {
       const [cx0, cy0] = toPx(0, 0);
       const [rCoreX] = toPx(0.24, 0);
@@ -6584,7 +6729,7 @@ function isNoiseTraceEvent(ev) {
       const depthTicks = [15, 30, 45, 60].filter((d) => d < maxLayer);
       o2d.textAlign = 'center';
       o2d.textBaseline = 'bottom';
-      o2d.font = `500 ${Math.round(8.5 * dpr)}px "Google Sans Code", ui-monospace, monospace`;
+      o2d.font = canvasFont(500);
       for (const dTick of depthTicks) {
         const rw = 0.255 + 0.705 * Math.sqrt(dTick / Math.max(1, maxLayer));
         const [rx] = toPx(rw, 0);
@@ -6595,7 +6740,7 @@ function isNoiseTraceEvent(ev) {
         o2d.stroke();
         const [, topY] = toPx(0, rw);
         if (topY > 14 * dpr && topY < h - 48 * dpr && cx0 > 24 * dpr && cx0 < w - 24 * dpr) {
-          o2d.fillStyle = 'rgba(148, 163, 184, 0.42)';
+          o2d.fillStyle = 'rgba(148, 163, 184, 0.8)';
           o2d.fillText(`L${dTick}`, cx0, topY - 2 * dpr);
         }
       }
@@ -6934,7 +7079,7 @@ function isNoiseTraceEvent(ev) {
       }
 
       // Ephemeral rising optical activity & confirmation tags ("✓ BUILT 1.4s", "READ ×5", "EXEC", "AUDIT", "THINK", "DISPATCH")
-      o2d.font = `700 ${Math.round(9.2 * dpr)}px "Google Sans Code", ui-monospace, monospace`;
+      o2d.font = canvasFont(500);
       o2d.textAlign = 'center';
       o2d.textBaseline = 'bottom';
       for (let i = builtToasts.length - 1; i >= 0; i--) {
@@ -7226,7 +7371,7 @@ function isNoiseTraceEvent(ev) {
       return true;
     }
 
-    o2d.font = `${Math.round(10.5 * dpr)}px "Google Sans Code", ui-monospace, monospace`;
+    o2d.font = canvasFont(400);
     // Priority 1: Focused / hovered / active live node
     const focusId = selectedId >= 0 ? selectedId : hoveredId;
     if (focusId >= 0 && focusId < rows.length) {
@@ -7236,7 +7381,7 @@ function isNoiseTraceEvent(ev) {
     }
     // Priority 1.1: Always pin crisp optical labels for In-Flight Frontier Satellites, FAILED, WORKING, & Live Focus nodes
     if (!deltaMilestone && frontierVirtualByMod.size > 0) {
-      o2d.font = `700 ${Math.round(9.5 * dpr)}px "Google Sans Code", ui-monospace, monospace`;
+      o2d.font = canvasFont(500);
       for (const [, v] of frontierVirtualByMod.entries()) {
         const [vwx, vwy] = computeVirtualPos(v);
         const [px, py] = toPx(vwx, vwy);
@@ -7261,7 +7406,7 @@ function isNoiseTraceEvent(ev) {
       }
     }
     if (!deltaMilestone && sessionLiveById.size > 0) {
-      o2d.font = `600 ${Math.round(9.5 * dpr)}px "Google Sans Code", ui-monospace, monospace`;
+      o2d.font = canvasFont(500);
       for (const [id, info] of sessionLiveById.entries()) {
         if (id === focusId || isHiddenBarrel(id) || !rows[id]) continue;
         const leaf = (rows[id].path || '').split('.').slice(-1)[0] || shortModName(rows[id].path);
@@ -7353,7 +7498,7 @@ function isNoiseTraceEvent(ev) {
       o2d.restore();
 
       // Priority DELTA labels (Dual -> New -> B3 -> E3 -> Fix -> Gates)
-      o2d.font = `600 ${Math.round(9.5 * dpr)}px "Google Sans Code", ui-monospace, monospace`;
+      o2d.font = canvasFont(500);
       for (const role of ['dual', 'added', 'b3', 'e3', 'fix', 'gate']) {
         const st = ROLE_STYLES[role];
         for (const id of idsByRole.get(role)) {
@@ -7364,7 +7509,7 @@ function isNoiseTraceEvent(ev) {
       }
     }
     if (customIsolateSet && customIsolateSet.ids.size > 0 && !deltaMilestone) {
-      o2d.font = `600 ${Math.round(9.5 * dpr)}px "Google Sans Code", ui-monospace, monospace`;
+      o2d.font = canvasFont(500);
       let shown = 0;
       for (const cid of customIsolateSet.ids) {
         if (cid === focusId) continue;
@@ -7381,7 +7526,7 @@ function isNoiseTraceEvent(ev) {
     }
     // Priority 1.5: Always label PhysProof-SoC Silicon RTL modules when SILICON lens is active
     if (!deltaMilestone && lensMode === LENS_SILICON && siliconDirectIds.size > 0) {
-      o2d.font = `600 ${Math.round(9.5 * dpr)}px "Google Sans Code", ui-monospace, monospace`;
+      o2d.font = canvasFont(500);
       for (const sid of siliconDirectIds) {
         if (sid === focusId) continue;
         const silMeta = siliconMap?.get(rows[sid]?.path);
@@ -7448,8 +7593,8 @@ function isNoiseTraceEvent(ev) {
           const xCss = rawX / dpr;
           const yCss = rawY / dpr;
           if (xCss < leftSafe - 40 || xCss > rightSafe + 40 || yCss < topSafe - 16 || yCss > botSafe + 16) continue;
-          const estW = Math.max(76, sec.title.length * 7.6);
-          const estH = 26;
+          const estW = Math.max(76, sec.title.length * fsPx * 0.66);
+          const estH = fsPx * 2.5;
           const sx = Math.max(leftSafe + estW * 0.5, Math.min(rightSafe - estW * 0.5, xCss));
           const sy = Math.max(topSafe + 12, Math.min(botSafe - 12, yCss));
           if (!tryCssBox(sx, sy, estW, estH)) continue;
@@ -7477,7 +7622,7 @@ function isNoiseTraceEvent(ev) {
           const [rx, ry] = toPx(0, rr);
           const rxCss = rx / dpr;
           const ryCss = ry / dpr;
-          cssBoxes.push([rxCss - 18, ryCss - 10, rxCss + 24, ryCss + 10]);
+          cssBoxes.push([rxCss - fsPx * 1.5, ryCss - fsPx, rxCss + fsPx * 2, ryCss + fsPx]);
         }
 
         // Tier 1 Sub-Sector Editorial Titles (emerge softly at wide Tier 0 and bloom cleanly at Tier 1 zoom)
@@ -7489,8 +7634,8 @@ function isNoiseTraceEvent(ev) {
           const xCss = rawX / dpr;
           const yCss = rawY / dpr;
           if (xCss < leftSafe || xCss > rightSafe || yCss < topSafe || yCss > botSafe) continue;
-          const estW = Math.max(70, ss.title.length * 6.5);
-          if (!tryCssBox(xCss, yCss, estW, 22)) continue;
+          const estW = Math.max(70, ss.title.length * fsPx * 0.62);
+          if (!tryCssBox(xCss, yCss, estW, fsPx * 2.5)) continue;
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = `glbl-sector is-sub${zoom < 1.15 ? ' is-overview' : ''}${selectedId >= 0 && drilledSubSectorId !== ss.id ? ' is-muted' : ''}`;
@@ -7523,7 +7668,7 @@ function isNoiseTraceEvent(ev) {
           if (xCss < leftSafe + 20 || xCss > rightSafe - 20 || yCss < topSafe + 12 || yCss > botSafe - 8) continue;
           const mTags = tagsByModId.get(id);
           const lbl = mTags?.length ? mTags[0].label : shortModName(rows[id].path);
-          const estW = Math.min(200, Math.max(58, lbl.length * 6.4));
+          const estW = Math.min(200, Math.max(58, lbl.length * fsPx * 0.6));
           if (!tryCssBox(xCss, yCss - 7, estW, 16)) continue;
           const sp = document.createElement('span');
           sp.className = `glbl-landmark${mTags?.length ? ' is-pillar' : debtHop[id] === 0 ? ' is-debt' : ''}`;
@@ -7546,7 +7691,7 @@ function isNoiseTraceEvent(ev) {
           const yCss = py / dpr - 6;
           if (xCss < leftSafe + 16 || xCss > rightSafe - 16 || yCss < topSafe + 10 || yCss > botSafe - 8) continue;
           const lbl = (rows[i].path || '').split('.').slice(-1)[0] || shortModName(rows[i].path);
-          const estW = Math.min(180, Math.max(48, lbl.length * 5.8));
+          const estW = Math.min(180, Math.max(48, lbl.length * fsPx * 0.6));
           if (!tryCssBox(xCss, yCss - 6, estW, 14)) continue;
           const sp = document.createElement('span');
           sp.className = 'glbl-landmark is-micro';
