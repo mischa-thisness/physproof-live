@@ -325,13 +325,13 @@ const GAPLESS = `def LatticeHamiltonianDesc.isGapless (desc : LatticeHamiltonian
 
 export const TILE_PROOF_KEY = 'spectral_gap_tiles_iff_halts';
 const CLAIMS = [
-  ['A pattern closes at some size exactly when the program stops.', 'lean', 'tiles_iff_halts', 'PhysProof.Targets.SpectralGap.TilePatterns'],
-  ["At any size from 2 up that has no finished pattern, or that 3 doesn't divide, the gap is at least ½.", 'lean', 'gadgetDesc_gap_ge', MAIN_MODULE],
-  ['With a finished pattern and L divisible by 3, every 1 − cos(2πk/L) is an energy level.', 'lean', 'gadgetDesc_band', MAIN_MODULE],
-  ['The neighbour rule has strength (operator norm) at most 3.', 'lean', 'gadgetDesc_interaction_norm_le', MAIN_MODULE],
-  ['Turning a program into its material is itself a computation.', 'lean', 'cubitt_perez_wolf_encoding_computable', MAIN_MODULE],
-  ['Runs, tile checks, wave levels and the energies of the 3 × 3 sample.', 'page', 'computed in this page', ''],
-  ['A program that stops after T steps needs a grid at least 3^T / 4 wide.', 'hand', 'worked out by hand, not checked by Lean', ''],
+  ['(∃ L, L × L torus tiled) ⇔ P halts', 'lean', 'tiles_iff_halts', 'PhysProof.Targets.SpectralGap.TilePatterns'],
+  ['L ≥ 2 ∧ (no tiling of L × L ∨ 3 ∤ L) ⇒ γ(L) ≥ ½', 'lean', 'gadgetDesc_gap_ge', MAIN_MODULE],
+  ['L × L tiled ∧ 3 | L ⇒ 1 − cos(2πk/L) ∈ spec H_L for all k', 'lean', 'gadgetDesc_band', MAIN_MODULE],
+  ['‖h‖ ≤ 3, operator norm of the neighbour interaction', 'lean', 'gadgetDesc_interaction_norm_le', MAIN_MODULE],
+  ['P ↦ desc(P) is computable', 'lean', 'cubitt_perez_wolf_encoding_computable', MAIN_MODULE],
+  ['Runs, tile checks, E_k, energies of the 3 × 3 sample', 'page', 'computed in this page', ''],
+  ['P halts after T steps ⇒ tiled only for L ≥ 3^T / 4', 'hand', 'worked out by hand, not checked by Lean', ''],
 ];
 
 const LIMITS = [
@@ -352,9 +352,16 @@ function ensureCss() {
   document.head.appendChild(link);
 }
 
-const card = (title, sub, ...kids) =>
-  el('section', 'lab-card gp-card', el('div', 'lab-card-hdr', el('h2', 'lab-card-title', title), sub ? el('span', 'gp-sub', sub) : null), ...kids);
+const tip = (node, key) => {
+  node.dataset.tipKey = key;
+  return node;
+};
+const card = (title, key, ...kids) =>
+  el('section', 'pn gp-card', tip(el('h2', 'gp-h2', title), key), ...kids);
 const para = (...kids) => el('p', 'gp-p', ...kids);
+const formula = (key, ...kids) => tip(el('p', 'fx-t gp-fx', ...kids), key);
+/** Rows of a two-column readout. */
+const readout = (rows) => rows.flatMap(([k, v, key]) => [tip(el('span', '', k), key), tip(el('span', 'gp-num', v), key)]);
 const range = (label, min, max, value, stepBy = 1) => {
   const input = document.createElement('input');
   Object.assign(input, { type: 'range', min: String(min), max: String(max), step: String(stepBy), value: String(value) });
@@ -396,7 +403,7 @@ export async function mountGapLabPanel(rootEl, hooks = {}) {
   prog.spellcheck = false;
   prog.autocapitalize = 'off';
   prog.autocomplete = 'off';
-  const progLbl = el('label', 'gp-lbl', 'Program (two counters, A and B, both start at 0)');
+  const progLbl = el('label', 'gp-lbl', 'P · two counters, A = B = 0');
   progLbl.htmlFor = 'gp-prog';
   const progMsg = el('p', 'gp-note');
   const verdict = el('div', 'gp-verdict');
@@ -413,7 +420,7 @@ export async function mountGapLabPanel(rootEl, hooks = {}) {
     verdict,
     el('div', 'gp-area-e', progLbl, prog, progMsg),
     el('div', 'gp-area-t', torus, torusNote),
-    el('div', 'gp-area-g', levels, el('p', 'gp-note', 'Energy levels. The gap is the cost of disturbing the calmest state.')));
+    el('div', 'gp-area-g', levels, tip(el('p', 'gp-note', 'spec H_L − E₀, 0 ≤ E ≤ 2'), 'lab.gap.levels')));
 
   const drawLevels = () => {
     const w = levels.clientWidth;
@@ -429,19 +436,19 @@ export async function mountGapLabPanel(rootEl, hooks = {}) {
     if (kind === 'stops') {
       out.push(sv('rect', { x: a, y: y(2), width: b - a, height: y(0) - y(2), class: 'gp-band-fill' }));
       for (let i = 0; i <= 36; i++) out.push(sv('path', { d: `M${a} ${y(1 - Math.cos((Math.PI * i) / 36))}H${b}`, class: 'gp-band-line' }));
-      out.push(sv('rect', { x: mid - 66, y: y(1) - 13, width: 132, height: S.huge ? 40 : 24, class: 'gp-plate' }), ...text(1, S.huge ? ['levels close up, but', 'only on huge grids'] : ['levels everywhere']));
+      out.push(sv('rect', { x: mid - 66, y: y(1) - 13, width: 132, height: S.huge ? 40 : 24, class: 'gp-plate' }), ...text(1, S.huge ? ['dense in [0, 2],', `L ≥ 10^${fmt(S.huge)}`] : ['dense in [0, 2]']));
     } else if (kind === 'open') {
       out.push(sv('rect', { x: a, y: y(2), width: b - a, height: y(0) - y(2), class: 'gp-unknown' }), sv('text', { class: 'gp-qmark', x: mid, y: y(1) + 12, 'text-anchor': 'middle' }, '?'));
     } else {
       out.push(
         sv('defs', {}, sv('pattern', { id: 'gp-hatch', width: 7, height: 7, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, sv('path', { d: 'M0 0V7', class: 'gp-hatch-line' }))),
         sv('rect', { x: a, y: y(2.2), width: b - a, height: y(0.5) - y(2.2), class: 'gp-rest' }),
-        ...text(1.25, ['everything else', 'is up here']),
+        ...text(1.25, ['E ≥ ½']),
         sv('rect', { x: a, y: y(0.5), width: b - a, height: y(0) - y(0.5), fill: 'url(#gp-hatch)' }),
         sv('rect', { x: mid - 34, y: y(0.25) - 11, width: 68, height: 21, class: 'gp-plate' }),
-        ...text(0.25, ['the gap']));
+        ...text(0.25, ['γ ≥ ½']));
     }
-    out.push(sv('path', { d: `M${a} ${y(0)}H${b}`, class: 'gp-ground' }), sv('text', { class: 'gp-t', x: mid, y: ht - 4, 'text-anchor': 'middle' }, 'calmest state'));
+    out.push(sv('path', { d: `M${a} ${y(0)}H${b}`, class: 'gp-ground' }), sv('text', { class: 'gp-t', x: mid, y: ht - 4, 'text-anchor': 'middle' }, 'E₀'));
     levels.replaceChildren(...out);
     levels.setAttribute('aria-label', kind === 'stops' ? 'Energy levels crowd the whole range from 0 to 2' : kind === 'open' ? 'Energy levels unknown' : 'One level at 0, then nothing below one half');
   };
@@ -692,7 +699,7 @@ export async function mountGapLabPanel(rootEl, hooks = {}) {
       c.dataset.y = r.y;
       c.setAttribute('role', 'img');
       c.setAttribute('aria-label', `Digits of step ${r.y}`);
-      return el('div', 'gp-row', el('p', 'gp-note', el('b', '', `Step ${r.y} `), `A = ${r.v[0]}, B = ${r.v[1]}, clock ${r.clock.toFixed(3)}`, el('br'), `line ${r.I.name}: ${saying(r)}`), c);
+      return el('div', 'gp-row', el('p', 'gp-note', el('b', '', `t = ${r.y} `), `A ${r.v[0]} · B ${r.v[1]} · c ${r.clock.toFixed(3)}`, el('br'), `${r.I.name}: ${saying(r)}`), c);
     }));
     tipLine.textContent = '';
     paintRows();
@@ -700,12 +707,12 @@ export async function mountGapLabPanel(rootEl, hooks = {}) {
   const tell = () => {
     const m = misfits();
     if (!broken.size) {
-      tipLine.textContent = 'Everything fits again.';
+      tipLine.textContent = '0 mismatches · E = 0';
       return;
     }
     const newest = [...broken.keys()].pop();
     const last = m.filter((z) => z.id === newest).map((z) => z.t).join(', and with ');
-    tipLine.textContent = `${m.length} neighbouring pair${m.length === 1 ? ' no longer fits' : 's no longer fit'}, and each costs 1 unit of energy. The digit you just changed clashes with ${last || 'nothing here'}.`;
+    tipLine.textContent = `${m.length} mismatched pair${m.length === 1 ? '' : 's'} · E = ${m.length} · clash with ${last || 'nothing here'}`;
   };
   const hit = (e) => {
     const c = e.target.closest('canvas');
@@ -735,7 +742,7 @@ export async function mountGapLabPanel(rootEl, hooks = {}) {
     if (!h) return;
     const { r, k, x } = h;
     const [p, q] = r.f[k];
-    tipLine.textContent = `${TRACK[k]}, step ${r.y}, column ${x + 1}: ${p} × ${tileDigit(r, k, x)} + ${carry(r, k, x)} carried in = ${q} × ${digit(r.W, r.S2[k], x)} + ${carry(r, k, x + 1)} carried on.`;
+    tipLine.textContent = `${TRACK[k]}, step ${r.y}, column ${x + 1}: ${p}·${tileDigit(r, k, x)} + ${carry(r, k, x)} (carry in) = ${q}·${digit(r.W, r.S2[k], x)} + ${carry(r, k, x + 1)} (carry out)`;
   });
   const bBreak = btn('BREAK A DIGIT', 'btn');
   bBreak.addEventListener('click', () => {
@@ -782,7 +789,7 @@ export async function mountGapLabPanel(rootEl, hooks = {}) {
       progMsg.textContent = `${errors[0]} The picture still shows the last program that worked.`;
       return;
     }
-    progMsg.textContent = 'Three kinds of line: "add A, go to 2", "take A, go to 2, if zero go to 3", and "stop". The first line is the start.';
+    progMsg.textContent = 'add A, go to 2 | take A, go to 2, if zero go to 3 | stop · starts at line 1';
     const run = runProgram(P);
     const stops = run.kind === 'stops';
     const full = stops && run.T + 1 <= MAX_ROWS;
@@ -797,22 +804,22 @@ export async function mountGapLabPanel(rootEl, hooks = {}) {
     if (full) {
       const L = lcm(lcm(W, T + 1), 3);
       head = `Stops after ${T} step${T === 1 ? '' : 's'}, so the pattern closes`;
-      text = `It repeats every ${T + 1} rows and ${fmt(W)} columns, and fits any square grid whose side is a multiple of ${fmt(L)}. There the energy levels run from 0 to 2 in steps of at most ${((2 * Math.PI) / L).toPrecision(2)}, and larger grids make the steps smaller still. No gap survives.`;
-      note = W <= COLS ? `All ${W} columns and ${T + 1} rows are drawn. Drag to turn.` : `${T + 1} rows, and ${COLS} of ${fmt(W)} columns. Drag to turn.`;
+      text = `Period ${T + 1} × ${fmt(W)} · tiles L × L for ${fmt(L)} | L · E_k = 1 − cos(2πk/L), ΔE ≤ 2π/L = ${((2 * Math.PI) / L).toPrecision(2)} at L = ${fmt(L)} · γ(L) → 0`;
+      note = W <= COLS ? `${T + 1} rows × ${W} columns` : `${T + 1} rows × ${COLS} of ${fmt(W)} columns`;
     } else if (stops) {
       const d = Math.floor(T * Math.log10(3) - Math.log10(4));
       S.huge = d;
       head = `Stops after ${fmt(T)} steps, so the pattern does close`;
-      text = `But only on an enormous grid, at least 10^${fmt(d)} sites wide${d > 41 ? '. That is far more sites than there are atoms in the visible universe' : ''}. On every smaller grid the gap is at least ½, so ${d > 41 ? 'no experiment could reveal' : 'a small sample would never show'} that this material is gapless.`;
-      note = `The first ${rows.length} of ${fmt(T + 1)} rows. Drag to turn.`;
+      text = `First tiled at L ≥ 10^${fmt(d)}${d > 41 ? ', more sites than atoms in the visible universe' : ''} · every smaller L ≥ 2: γ(L) ≥ ½`;
+      note = `rows 1–${rows.length} of ${fmt(T + 1)}`;
     } else if (run.kind === 'open') {
       head = `Still running after ${fmt(T)} steps`;
-      text = "This page can't tell whether it will ever stop, so it can't tell whether the material has a gap. The theorem says no method can settle every case.";
-      note = `The first ${rows.length} rows. Drag to turn.`;
+      text = 'Halting unknown ⇒ γ unknown · no partial recursive f settles every P (gapped_or_gapless_undecidable)';
+      note = `rows 1–${rows.length}`;
     } else {
       head = run.kind === 'loops' ? `Never stops: step ${T} is exactly step ${run.from} again` : 'Never stops: no line ever leads to "stop"';
-      text = 'The clock never returns to where it began, so the last row never fits the first and the pattern stays torn. The material has a single calmest state, and at every grid size from 2 up everything else costs at least ½.';
-      note = `The first ${rows.length} rows, with the tear in red. Drag to turn.`;
+      text = 'c(t) = 3^t / 2^m ≠ 1 for t > 0 ⇒ no closed tiling · unique ground state · γ(L) ≥ ½ for every L ≥ 2';
+      note = `rows 1–${rows.length} · red: row ${rows.length} does not match row 1`;
     }
     vHead.textContent = head;
     vText.textContent = text;
@@ -820,7 +827,7 @@ export async function mountGapLabPanel(rootEl, hooks = {}) {
     torus.setAttribute('aria-label', `Tile pattern on a doughnut. ${head}.`);
     verdict.classList.toggle('is-stops', stops);
     verdict.classList.toggle('is-open', run.kind === 'open');
-    dims.textContent = ` The program above needs ${fmt(P.length * 286654464)} levels at every site.`;
+    dims.textContent = ` P above: ${fmt(P.length * 286654464)} levels per site.`;
     drawLevels();
     buildRows();
     checkTiles();
@@ -829,8 +836,8 @@ export async function mountGapLabPanel(rootEl, hooks = {}) {
 
   /* ---- 3. clock ---- */
   const dial = sv('svg', { class: 'gp-dial', role: 'img', 'aria-label': 'Clock positions on a circle' });
-  const fifths = range('Steps:', 0, 60, 12);
-  const fifthsText = para();
+  const fifths = range('t =', 0, 60, 12);
+  const fifthsText = el('div', 'kv-t');
   const offBy = (v) => (v < Math.SQRT2 ? v - 1 : v / 2 - 1);
   const drawDial = () => {
     const n = Number(fifths.input.value);
@@ -857,18 +864,19 @@ export async function mountGapLabPanel(rootEl, hooks = {}) {
       sv('path', { d: `M${pts.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('L')}`, class: 'gp-chord' }),
       ...pts.slice(0, -1).map((p) => sv('circle', { cx: p[0], cy: p[1], r: 3.5, class: 'gp-dot' })),
       sv('path', { d: `M${u} ${z - 8}V${z + 13}`, class: 'gp-ground' }),
-      sv('text', { class: 'gp-t-hi', x: u, y: z - 12, 'text-anchor': 'middle' }, 'start'),
+      sv('text', { class: 'gp-t-hi', x: u, y: z - 12, 'text-anchor': 'middle' }, 'c = 1'),
       sv('circle', { cx: x, cy: y, r: 8, class: 'gp-now' }),
       sv('text', { class: 'gp-clock', x: c, y: c + 4, 'text-anchor': 'middle' }, v.toFixed(4)),
-      sv('text', { class: 'gp-t', x: c, y: c + 24, 'text-anchor': 'middle' }, `clock after ${n} step${n === 1 ? '' : 's'}`));
+      sv('text', { class: 'gp-t', x: c, y: c + 24, 'text-anchor': 'middle' }, `c(${n})`));
     fifths.out.textContent = String(n);
-    fifthsText.replaceChildren(...(n
-      ? ['The clock reads 3', el('sup', '', n), ' / 2', el('sup', '', m), ` = ${v.toFixed(5)}. Closest return so far: step ${best.i}, still ${(100 * Math.abs(offBy(best.v))).toFixed(2)}% off.`]
-      : ['The clock starts at 1.']));
+    fifthsText.replaceChildren(...readout([
+      ['c(t) = 3^t / 2^m', `3^${n} / 2^${m} = ${v.toFixed(5)}`, 'lab.gap.clock'],
+      ['closest return, 0 < s ≤ t', best ? `s = ${best.i}, ${(100 * offBy(best.v)).toFixed(2)}%` : '—', 'lab.gap.clock'],
+    ]));
   };
   fifths.input.addEventListener('input', drawDial);
   const hearNote = el('span', 'gp-note');
-  const bHear = btn('PLAY TWELVE FIFTHS', 'btn');
+  const bHear = btn('PLAY 12 FIFTHS', 'btn');
   let sound = null;
   const hush = () => {
     sound?.close?.();
@@ -895,9 +903,9 @@ export async function mountGapLabPanel(rootEl, hooks = {}) {
       setTimeout(() => {
         if (sound === ac) hush();
       }, 6500);
-      hearNote.textContent = ' The last two notes should match. The second is where it began.';
+      hearNote.textContent = '12 fifths = 1.0136 × 7 octaves · last note: 220 Hz reference';
     } catch {
-      hearNote.textContent = ' Sound is not available here.';
+      hearNote.textContent = 'audio unavailable';
     }
   });
 
@@ -914,7 +922,7 @@ export async function mountGapLabPanel(rootEl, hooks = {}) {
   let sampleE = 0;
   const cellSvg = sv('svg', { class: 'gp-cells', viewBox: '0 0 350 350', role: 'group', 'aria-label': 'Three by three sample. Select a site to change it.' });
   const energyBig = el('p', 'gp-big');
-  const energyText = para();
+  const energyText = el('div', 'kv-t');
   const layoutBtns = el('div', 'gp-set', LAYOUTS.map(([t, z]) => {
     const b = btn(t, 'btn');
     b.addEventListener('click', () => {
@@ -937,7 +945,7 @@ export async function mountGapLabPanel(rootEl, hooks = {}) {
   };
   const bondPath = (b, x1, y1, x2, y2) => sv('path', { d: b.state === 'share' ? zigzag(x1, y1, x2, y2) : `M${x1} ${y1}L${x2} ${y2}`, class: `gp-bond is-${b.state}` });
   const hist = sv('svg', { class: 'gp-hist', role: 'img', 'aria-label': 'How many layouts have each energy' });
-  const histText = para();
+  const histText = tip(el('p', 'gp-p'), 'lab.gap.histogram');
   const drawHist = () => {
     const w = hist.clientWidth;
     const ht = hist.clientHeight;
@@ -948,7 +956,7 @@ export async function mountGapLabPanel(rootEl, hooks = {}) {
     const low = Math.floor(counts.low * 2);
     const out = [
       sv('rect', { x: bw, y: 8, width: bw * (low - 1), height: ht - 40, class: 'gp-hole' }),
-      sv('text', { class: 'gp-t-hi', x: (bw * (low + 1)) / 2, y: (ht - 32) / 2 + 4, 'text-anchor': 'middle' }, w > 560 ? 'no layout here' : 'none'),
+      sv('text', { class: 'gp-t-hi', x: (bw * (low + 1)) / 2, y: (ht - 32) / 2 + 4, 'text-anchor': 'middle' }, w > 560 ? '0 layouts' : 'none'),
     ];
     counts.bins.forEach((c, i) => {
       if (c) {
@@ -957,7 +965,7 @@ export async function mountGapLabPanel(rootEl, hooks = {}) {
       }
       if (i % 4 === 0) out.push(sv('text', { class: 'gp-t', x: i * bw + bw / 2, y: ht - 17, 'text-anchor': i === 36 ? 'end' : 'middle', ...(i === 36 ? { x: w - 1 } : {}) }, i / 2));
     });
-    out.push(sv('path', { d: `M0 ${ht - 32}H${w}`, class: 'gp-axis' }), sv('text', { class: 'gp-t', x: w / 2, y: ht - 3, 'text-anchor': 'middle' }, w > 480 ? 'energy (bar heights on a log scale; white is your layout)' : 'energy (log scale; white is yours)'));
+    out.push(sv('path', { d: `M0 ${ht - 32}H${w}`, class: 'gp-axis' }), sv('text', { class: 'gp-t', x: w / 2, y: ht - 3, 'text-anchor': 'middle' }, w > 480 ? 'E · bar height: log₁₀(layouts) · white: selected layout' : 'E · log₁₀(layouts) · white: selected'));
     hist.replaceChildren(...out);
   };
   const drawSample = () => {
@@ -986,10 +994,12 @@ export async function mountGapLabPanel(rootEl, hooks = {}) {
     if (focused !== undefined) cellSvg.querySelector(`[data-gp-cell="${focused}"]`)?.focus();
     const many = (t) => bonds.filter((b) => b.state === t).length;
     const calm = Math.abs(e) < 1e-9;
-    energyBig.textContent = `Energy ${calm ? '0' : e.toFixed(3)}`;
-    energyText.textContent = !calm
-      ? `${many('pair')} pairs entangled, ${many('share')} fighting over a qubit, ${many('bad')} that do not fit.`
-      : cells[0] < 0 ? 'The empty sample is always at rest.' : 'Every pair is satisfied at once, so this is another calmest state.';
+    energyBig.textContent = `E = ${calm ? '0' : e.toFixed(3)}`;
+    energyText.replaceChildren(...readout([
+      ['entangled pairs, E = 0', many('pair'), 'lab.gap.rule'],
+      ['pairs sharing a qubit, E ≥ ½', many('share'), 'lab.gap.rule'],
+      ['mismatched pairs, E = 1', many('bad'), 'lab.gap.rule'],
+    ]));
     sampleE = e;
     drawHist();
   };
@@ -1030,11 +1040,11 @@ export async function mountGapLabPanel(rootEl, hooks = {}) {
         else if (e < low) low = e;
       }
       if (i < 262144) {
-        histText.textContent = 'This page is working through all 262,144 layouts…';
+        histText.textContent = '4⁹ = 262,144 layouts · computing…';
         setTimeout(go);
         return;
       }
-      histText.textContent = `This page just worked out all 262,144 layouts. ${calm} have energy 0: the empty sample and ${calm - 1} perfect ones. The next lowest is ${low.toFixed(3)}, so nothing sits in between.`;
+      histText.textContent = `4⁹ = 262,144 layouts · E = 0: ${calm} (empty + ${calm - 1} perfect) · next E = ${low.toFixed(3)}`;
       counts = { bins, low };
       drawHist();
     };
@@ -1043,9 +1053,9 @@ export async function mountGapLabPanel(rootEl, hooks = {}) {
   const key = (cls, d, text) => el('li', '', sv('svg', { viewBox: '0 0 52 14', 'aria-hidden': 'true' }, sv('path', { d, class: `gp-bond is-${cls}` })), text);
 
   /* ---- 5. spin waves ---- */
-  const side = range('Grid side L:', 3, 120, 24, 3);
-  const waves = range('Waves around the grid k:', 0, 23, 2);
-  const waveText = para();
+  const side = range('L =', 3, 120, 24, 3);
+  const waves = range('k =', 0, 23, 2);
+  const waveText = el('div', 'kv-t');
   const bandSvg = sv('svg', { class: 'gp-band', role: 'img', 'aria-label': 'Energy of each spin wave' });
   const waveSvg = sv('svg', { class: 'gp-wave', role: 'img', 'aria-label': 'Shape of the selected wave' });
   let phase = 0;
@@ -1081,11 +1091,14 @@ export async function mountGapLabPanel(rootEl, hooks = {}) {
     for (let j = 0; j < L; j++) out.push(sv('path', { d: `M${w - lad} ${y(waveEnergy(L, j))}H${w - 4}`, class: j === k ? 'gp-level is-on' : 'gp-level' }));
     out.push(sv('path', { d: `M${x(k)} ${y(waveEnergy(L, k))}H${w - lad}`, class: 'gp-link' }));
     for (let j = 0; j < L; j++) out.push(sv('circle', { cx: x(j), cy: y(waveEnergy(L, j)), r: j === k ? 6 : L > 60 ? 2.6 : 4, class: j === k ? 'gp-mode is-on' : 'gp-mode' }));
-    out.push(sv('text', { class: 'gp-t', x: (a + b) / 2, y: ht - 6, 'text-anchor': 'middle' }, 'waves around the grid, k'), sv('text', { class: 'gp-t', x: w - lad / 2, y: ht - 6, 'text-anchor': 'middle' }, 'levels'));
+    out.push(sv('text', { class: 'gp-t', x: (a + b) / 2, y: ht - 6, 'text-anchor': 'middle' }, 'wave number k'), sv('text', { class: 'gp-t', x: w - lad / 2, y: ht - 6, 'text-anchor': 'middle' }, 'E_k'));
     bandSvg.replaceChildren(...out);
     side.out.textContent = String(L);
     waves.out.textContent = String(k);
-    waveText.textContent = `This wave has energy ${waveEnergy(L, k).toFixed(4)}. With L = ${L}, every energy from 0 to 2 is within ${bandSpacing(L).toFixed(3)} of a level.`;
+    waveText.replaceChildren(...readout([
+      ['E_k = 1 − cos(2πk/L)', waveEnergy(L, k).toFixed(4), 'lab.gap.magnon'],
+      ['max distance of [0, 2] to a level', bandSpacing(L).toFixed(3), 'lab.gap.magnon'],
+    ]));
     drawWave();
   };
   side.input.addEventListener('input', drawBand);
@@ -1119,10 +1132,10 @@ export async function mountGapLabPanel(rootEl, hooks = {}) {
   /* ---- 6. what is proved ---- */
   const dims = el('span');
   const TAGS = { lean: ['LEAN PROOF', 'c-pure'], page: ['THIS PAGE', 'c-live'], hand: ['BY HAND', 'c-sorry'] };
-  const claims = el('div', 'gp-claims', CLAIMS.map(([text, kind, name, mod]) => {
-    const where = mod ? sourceBtn(name, mod) : el('span', 'gp-note', name);
-    return el('div', 'gp-claim', el('span', `pill gp-tag ${TAGS[kind][1]}`, TAGS[kind][0]), el('p', 'gp-p', text), where);
-  }));
+  const claims = el('table', 't-t gp-claims',
+    el('thead', '', el('tr', '', ['STATEMENT', 'CHECKED BY', 'THEOREM'].map((t) => el('th', '', t)))),
+    el('tbody', '', CLAIMS.map(([text, kind, name, mod]) =>
+      el('tr', '', el('td', '', text), el('td', TAGS[kind][1], TAGS[kind][0]), el('td', '', mod ? sourceBtn(name, mod) : name)))));
   const paper = el('a', 'btn btn-xs', 'PAPER: arXiv:1502.04573');
   paper.href = 'https://arxiv.org/abs/1502.04573';
   paper.target = '_blank';
@@ -1141,59 +1154,47 @@ export async function mountGapLabPanel(rootEl, hooks = {}) {
   prog.addEventListener('input', load);
 
   rootEl.replaceChildren(el('div', 'gp-root',
-    card('A PROGRAM BECOMES A MATERIAL', 'PP-0253',
-      para("Pick a small program. Its steps become tiles that fit together only in certain ways, and that fitting rule becomes the rule for a quantum material. If the program stops, its run gives a pattern that closes up on a doughnut, and on grids of the right sizes the material's energy levels crowd together. If it never stops, no pattern can close and an energy gap stays open at every size. No method can tell for every program whether it stops, so none can tell for every such material whether it has a gap."),
+    card('TWO-COUNTER MACHINE → TORUS TILING → NEIGHBOUR HAMILTONIAN · PP-0253', 'lab.gap.program',
+      formula('lab.gap.program', 'P halts ⇔ ∃ L, L × L torus tiled · no tiling ⇒ γ(L) ≥ ½ · tiled ∧ 3 | L ⇒ 1 − cos(2πk/L) ∈ spec H_L'),
       chips, stage),
-    card('THE RUN, UNROLLED', 'every tile checks only its neighbours',
-      para('Each row is one step of the program. A counter holding v is written as a row in which one digit in 2', el('sup', '', 'v'), ' is lit, so adding 1 halves the lights and taking 1 away doubles them. The orange row is a clock. Point at a digit to see its sum, or select one to break it.'),
-      rowsBox, tipLine, el('div', 'gp-set', bBreak, bMend), checked),
+    card('TRANSDUCER ROWS · p·a + carry_in = q·b + carry_out', 'lab.gap.rows',
+      formula('lab.gap.rows', 'counter v ↦ digit density 2^−v · add: × ½ · take: × 2 · clock: × 3/2 or × 3/4, c ∈ [1, 2)'),
+      rowsBox, tipLine, el('div', 'gp-set', bBreak, bMend, checked)),
     el('div', 'gp-duo',
-      card("WHY IT CAN'T CLOSE BY ACCIDENT", 'odd is never even',
-        para('Every step multiplies the clock by 3/2 or 3/4, whichever keeps it between 1 and 2. Musicians know this as the circle of fifths: stack perfect fifths and you never land exactly on the note you began with. A run of 3s multiplied together is odd, a run of 2s is even, so the two can never be equal.'),
-        para('Going once round the doughnut would need them to be equal. Only a "stop" row lets the clock start again at 1, so only a program that stops can close the pattern.'),
+      card('APERIODICITY · 3^t ≠ 2^m', 'lab.gap.clock',
+        formula('lab.gap.clock', 'c(t) = 3^t / 2^m, m = ⌊t·log₂ 3⌋ · c(t) = 1 only at t = 0 · stop row resets c to 1'),
         dial, fifths.wrap, fifthsText, el('div', 'gp-set', bHear, hearNote)),
-      card('HOW THE GAP CLOSES', 'spin waves',
-        para('Each site also carries a spin that points up or down. While all spins agree, this part costs nothing. Take a finished pattern whose side L is a multiple of 3, flip one spin, and it can hop from site to site. As a wave that fits k times around the grid it has energy 1 − cos(2πk/L).'),
-        para('A bigger grid allows more waves, so the levels crowd together and come as close as you like to every value from 0 to 2. Without a finished pattern there is nothing for the spin to hop on.'),
+      card('MAGNON BAND · E_k = 1 − cos(2πk/L)', 'lab.gap.magnon',
+        formula('lab.gap.magnon', 'one flipped spin on a finished tiling, 3 | L · k = 0 … L − 1 · band [0, 2] fills as L → ∞'),
         bandSvg, waveSvg, side.wrap, waves.wrap, waveText)),
-    card('ONE RULE FOR BOTH DIRECTIONS', 'the quantum part',
+    card('ONE ISOTROPIC INTERACTION h · MONOGAMY OF ENTANGLEMENT', 'lab.gap.rule',
+      formula('lab.gap.rule', 'labels z ∈ ℤ/3: z′ = z (beside) or z′ = z + 1 (next step) · 3 × 3 torus sample, one tile that fits everywhere'),
       el('div', 'gp-split',
         el('div', '',
-          para("Each site of the material holds a tile or nothing, along with a few qubits. Every pair of neighbours obeys one and the same rule. If their tiles fit, the pair wants to share a perfectly entangled pair of qubits, which costs nothing. If they don't fit, the pair costs 1. Two empty sites cost nothing."),
-          para('A qubit can be perfectly entangled with only one partner. The label 0, 1 or 2 decides which neighbour counts as "beside" and which as "next step". If a site treats both neighbours the same way, two pairs fight over one qubit and pay at least ½. That is how one rule can tell the two directions apart.'),
-          para("Ordinary tiles can't do this. With one rule for both directions you could lay any repeating sequence along the diagonals, and the question would become easy."),
-          el('p', 'gp-note', 'This sample uses a tile that fits everywhere, so you see only the quantum part. Its edges wrap around.'),
           layoutBtns,
           el('ul', 'gp-key',
-            key('pair', 'M2 7H50', 'entangled pair, costs 0'),
-            key('share', 'M2 7l6-5 8 10 8-10 8 10 8-10 8 10 2-5', 'fighting over a qubit, costs at least ½ together'),
-            key('bad', 'M2 7H50', 'does not fit, costs 1'))),
-        el('div', '', cellSvg, energyBig, energyText)),
+            key('pair', 'M2 7H50', 'entangled pair, E = 0'),
+            key('share', 'M2 7l6-5 8 10 8-10 8 10 8-10 8 10 2-5', 'two pairs share a qubit, E ≥ ½'),
+            key('bad', 'M2 7H50', 'tile mismatch, E = 1')),
+          energyBig, energyText),
+        cellSvg),
       histText, hist),
-    card('WHAT IS PROVED', 'Lean 4 · three standard axioms',
-      para('No program f can sort gapped materials from gapless ones. That holds even if someone promises you that every material you ask about is one or the other, that its calmest state satisfies every pair of neighbours at once, and that its neighbour rule has strength at most 3. The program may even run forever whenever the promise is broken.'),
-      code(STATEMENT),
-      para('"Gapless" means that, for some fixed stretch above the lowest energy, larger and larger grids have levels as close as you like to every point of it:'),
-      code(GAPLESS),
-      para('The result follows from something stronger. Take any method that only ever says "this one has a gap". It may think for as long as it likes, but it must never say so about a gapless material. Then some material escapes it: one with a gap of at least ½ at every size, which the method never confirms. A formal theory whose axioms a program can list is such a method too. If it never proves a false gap, some true gap lies beyond its reach.'),
-      code(ONE_SIDED),
+    card('PROVED IN LEAN 4 · propext, Classical.choice, Quot.sound', 'lab.gap.theorem',
+      el('div', 'gp-codes', tip(code(STATEMENT), 'lab.gap.theorem'), tip(code(GAPLESS), 'lab.gap.gapless'), tip(code(ONE_SIDED), 'lab.gap.one_sided')),
       claims,
       el('div', 'gp-duo',
         el('div', '',
           el('h3', 'gp-h3', 'What it does not say'),
           el('ul', 'gp-list', LIMITS.map((t, i) => el('li', '', t, i === LIMITS.length - 1 ? dims : null)))),
         el('div', '',
-          el('h3', 'gp-h3', 'What changed in the library'),
-          para("PhysProof used to assume this result through three axioms. They are now one definition and two theorems with exactly the same statements, resting only on Lean's three standard axioms."),
-          el('h3', 'gp-h3', 'How it was checked'),
+          el('h3', 'gp-h3', 'Checks'),
           el('ul', 'gp-list',
-            el('li', '', 'Lean 4.37.0 builds the library with its gates, on Google Colab.'),
-            el('li', '', 'Lean\'s kernel replayed the new files from scratch. Three checkers written separately from Lean (nanoda, con-ron and con-leche) accept the exported proof of both theorems above. con-ron also compared the old axioms with the new proofs: each one proves exactly what the axiom had assumed.'),
-            el('li', '', 'Independent reviewers audited it in five rounds, and the first four all rejected something. The most serious point: in an early version a stopping program lost its gap only because two states had exactly the same energy. The spin waves are the answer.'),
-            el('li', '', 'Another noticed that the strength limit of 3 was quoted without a theorem behind it. It is now proved and part of the statement.'),
-            el('li', '', 'A third pointed out that under a promise, a program may run forever on other inputs, while the theorem only covered programs that always answer. Repairing that led to the stronger theorem above.')),
-          el('h3', 'gp-h3', 'Built on'),
-          para('Cubitt, Perez-Garcia and Wolf for the result; Nelson and Gottesman, arXiv:2509.00161, for the entanglement trick; lean-wang, an earlier Lean proof for tilings of the whole plane.'))),
+            el('li', '', '3 former axioms → 1 definition + 2 theorems with the same statements; con-ron compared each old axiom with the new proof.'),
+            el('li', '', 'Lean 4.37.0 build with its gates on Google Colab; Lean kernel replay of the new files from scratch.'),
+            el('li', '', 'Exported proofs of both theorems accepted by nanoda, con-ron and con-leche.'),
+            el('li', '', 'Five audit rounds, the first four with rejections: gaplessness from an exact ground-state degeneracy (now the magnon band); ‖h‖ ≤ 3 quoted without a theorem (now proved and in the statement); total deciders only (now Partrec f under the promise).')),
+          el('h3', 'gp-h3', 'Sources'),
+          para('Cubitt, Perez-Garcia, Wolf, arXiv:1502.04573 (result) · Nelson, Gottesman, arXiv:2509.00161 (entanglement gadget) · lean-wang (Lean proof for tilings of the plane)'))),
       el('div', 'gp-set', bCheck, sourceBtn('MAIN THEOREM', MAIN_MODULE), sourceBtn('TILES', 'PhysProof.Targets.SpectralGap.TilePatterns'), sourceBtn('QUANTUM RULE', 'PhysProof.Targets.SpectralGap.EntangledGadget'), sourceBtn('SPIN WAVES', 'PhysProof.Targets.SpectralGap.MagnonBand'), paper))));
 
   /* ---- start ---- */
