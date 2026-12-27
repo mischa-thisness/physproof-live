@@ -305,7 +305,7 @@ def machines_text(count: int, live: int, quiet_s: float) -> str:
 
 
 OTHER = "another project"
-PATH_RE = re.compile(r"(?<![\w.:/~-])(?:~|\.\.|/)[\w.@+/-]*")
+PATH_RE = re.compile(r"(?:(?<![\w.:/~-])|(?<=file://))(?:~|/|[\w.@+-]+/)(?:\\ |[\w.@+/-])*|(?<![\w./~-])\.\.")
 _REPO_OF: dict[str, str] = {}
 
 
@@ -330,18 +330,22 @@ def repo_of(folder: str) -> str:
 
 def folder_of(path: str, cwd: str) -> str:
     """The folder a path is in, or the closest one above it that exists."""
-    folder = Path(os.path.normpath(os.path.join(cwd, os.path.expanduser(path))))
-    while not folder.is_dir() and folder != folder.parent:
+    folder = Path(os.path.normpath(os.path.join(cwd, os.path.expanduser(path.replace("\\ ", " ")))))
+    while not os.path.isdir(folder) and folder != folder.parent:
+        if str(folder.parent) in (str(Path.home()), f"{Path.home()}/Projects"):
+            break  # a name right below these that is gone, or that was cut off, may be another project
         folder = folder.parent
     return str(folder)
 
 
-def repo_of_step(given: object, cwd: str) -> str:
+def repo_of_step(given: object, cwd: str, *, is_glob: bool = False) -> str:
     """The one of our repositories in which a step works, or nothing if it is somewhere else or also touches another project."""
     given = given if isinstance(given, dict) else {}
     paths = [given[k] for k in ("file_path", "notebook_path", "path") if isinstance(given.get(k), str)]
+    if isinstance(pattern := given.get("pattern"), str) and "/" in pattern and is_glob:
+        paths.append(re.split(r"[*?\[{]", pattern)[0])
     if isinstance(command := given.get("command"), str):
-        paths += PATH_RE.findall(re.sub(r"\$HOME\b|\$\{HOME\}", "~", command))
+        paths += PATH_RE.findall(re.sub(r"\$(?:PWD\b|\{PWD\})", ".", re.sub(r"\$(?:HOME\b|\{HOME\})", "~", command)))
     repos = [repo for folder in dict.fromkeys(folder_of(p, cwd) for p in paths) if (repo := repo_of(folder))] or [repo_of(cwd)]
     return "" if OTHER in repos or repo_of(cwd) == OTHER else repos[0]
 
@@ -359,7 +363,7 @@ def count_steps(lines: list[bytes], steps: dict[str, dict]) -> None:
         for part in content if isinstance(content, list) else ():
             if not isinstance(part, dict) or part.get("type") != "tool_use" or not isinstance(part.get("name"), str):
                 continue
-            if (kind := TOOLS.get(part["name"])) and (repo := repo_of_step(part.get("input"), cwd)):
+            if (kind := TOOLS.get(part["name"])) and (repo := repo_of_step(part.get("input"), cwd, is_glob=part["name"] == "Glob")):
                 did = steps.setdefault(repo, {})
                 did[kind] = did.get(kind, 0) + 1
 

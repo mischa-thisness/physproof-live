@@ -76,7 +76,7 @@ test('sessions: only counts, and only of steps that work in our repositories and
 root = pathlib.Path(tempfile.mkdtemp())
 ours, other, plain = [str(root / n) for n in ("ours", "other", "plain")]
 for d in (ours, other, plain): pathlib.Path(d).mkdir()
-w._REPO_OF.update({ours: "PhysProof", other: w.OTHER, plain: ""})
+w._REPO_OF.update({ours: "PhysProof", other: w.OTHER, plain: "", "/": ""})
 w.SESSIONS = root / "sessions"
 def use(cwd, *steps): return json.dumps({"type": "assistant", "cwd": cwd, "message": {"content": [{"type": "text", "text": "SECRET WORDS"}] + [{"type": "tool_use", "name": n, "input": i} for n, i in steps]}}) + "\\n"
 f = w.SESSIONS / "a" / "s.jsonl"
@@ -88,13 +88,15 @@ def add(text):
     with f.open("a") as file: file.write(text)
 add(use(ours, ("Read", {"file_path": ours + "/SECRET.lean"}), ("Edit", {"file_path": ours + "/new/SECRET.lean"}), ("Bash", {"command": "SECRET"}), ("Task", {}), (["Bash"], None), ("Bash", None)))
 add(use(plain, ("Bash", {"command": f"cd {ours} && ls"}), ("Bash", {"command": "ls"}), ("Bash", {"command": f"cp {ours}/a {other}/b"})))
+add(use(ours, *[("Bash", {"command": c}) for c in ("cat ./../other/x", "cat new/../../other/x", "cat $PWD/../other/x", f"open file://{other}/x")], ("Glob", {"pattern": "../other/**"})))
+add(use(ours, ("Bash", {"command": "echo /9j/" + "A" * 9000})))
 add(use(ours, ("Bash", {"command": "cat ../other/x"}), ("Read", {"file_path": other + "/x"})) + use(other, ("Bash", {"command": f"cat {ours}/x"}), ("Edit", {"file_path": "x"})))
 add('{"type": "user", "cwd": "/ours", "mess')
 add('ge": 1}\\n' + json.dumps({"type": "assistant", "cwd": ours, "message": "SECRET"}) + '\\n[1]\\n')
 second = watch.look()
 watch.mark_posted(second[0][0])
 print(json.dumps([len(first), [e["text"] for _, e in second], watch.state["steps"]]))`);
-  assert.deepEqual(out, [0, ['The Lean library, on a computer: 1 file read, 1 edit, 3 commands since the last note. This is a draft that nobody has reviewed yet.'], {}]);
+  assert.deepEqual(out, [0, ['The Lean library, on a computer: 1 file read, 1 edit, 4 commands since the last note. This is a draft that nobody has reviewed yet.'], {}]);
 });
 
 test('folders: the git remotes decide, also through a copy of a copy, and a folder without any counts as another project', () => {
