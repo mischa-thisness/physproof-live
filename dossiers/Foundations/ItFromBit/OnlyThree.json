@@ -105,7 +105,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.ItFromBit.card_eq_three",
+    "headline_decl": "PhysProof.ItFromBit.FlowAlgebra.card_eq_three",
     "informal_claim": "A Lie algebra of generators on two balls that keeps chances nonnegative, turns each ball freely and holds a coupling forces dimension 3.",
     "key_tactic_idioms": [
       "rw",

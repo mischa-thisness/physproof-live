@@ -21,8 +21,8 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
-      "PhysProof.ItFromBit.exists_chsh_eq_four",
-      "PhysProof.ItFromBit.QuantumCorrelated.oneBitRecovery"
+      "PhysProof.ItFromBit.Box.exists_chsh_eq_four",
+      "PhysProof.ItFromBit.Box.QuantumCorrelated.oneBitRecovery"
     ],
     "audit_notes": "No sorry and no project axiom in this file."
   },
@@ -107,7 +107,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.ItFromBit.OneBitRecovery.chsh_le",
+    "headline_decl": "PhysProof.ItFromBit.Box.OneBitRecovery.chsh_le",
     "informal_claim": "If the squared biases of the two recovery questions sum to at most 1, then CHSH is at most 2 sqrt 2.",
     "key_tactic_idioms": [
       "rw",

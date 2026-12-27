@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
-      "PhysProof.ItFromBit.Identifies.affineIndependent"
+      "PhysProof.ItFromBit.Measurement.Identifies.affineIndependent"
     ],
     "audit_notes": "No sorry and no project axiom in this file."
   },
@@ -106,7 +106,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.ItFromBit.Identifies.card_le",
+    "headline_decl": "PhysProof.ItFromBit.Measurement.Identifies.card_le",
     "informal_claim": "In d dimensions one reading can identify at most d + 1 states with certainty.",
     "key_tactic_idioms": [
       "rw",

@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
-      "PhysProof.ItFromBit.no_four_ball"
+      "PhysProof.ItFromBit.LevelTheory.no_four_ball"
     ],
     "audit_notes": "No sorry and no project axiom in this file."
   },
@@ -106,7 +106,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.ItFromBit.ball_dimension",
+    "headline_decl": "PhysProof.ItFromBit.LevelTheory.ball_dimension",
     "informal_claim": "With one system per number of levels and pairs read by parts, a ball at two levels has dimension 2^r - 1.",
     "key_tactic_idioms": [
       "rw",

@@ -5,6 +5,17 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.98] - 2026-12-27
+
+### Added
+- **Pages for 40 New Modules (`dossiers/`, `public/data/`):** the 22 results `PP-0394` to `PP-0415` on the way from rules about information to Einstein's equation. Each page says what its result assumes and what it does not cover.
+- **Journal Entry (`chronicle/milestones.json`):** Einstein's equation and the heat relation on local horizons, with what is put in.
+- **One More Link on the Map (`public/data/lab-chain.json`):** why a two-level system has three independent questions and not seven (L25), under assumptions that are listed.
+
+### Changed
+- **Page Data (`public/data/`):** from the full build of PhysProof `93c809c9`. The numbers of axioms and open proofs don't change.
+- **From Information to Gravity (`public/data/lab-chain.json`, `public/index.html`):** L06, L14 and L16 are proofs in the library now, so 5 of the 14 links on the main road count as proved. No proof on the map waits for a landing any more.
+
 ## [0.19.97] - 2026-12-27
 
 ### Added

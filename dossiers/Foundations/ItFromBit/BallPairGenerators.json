@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
-      "PhysProof.ItFromBit.rest_eq_zero_and_balance"
+      "PhysProof.ItFromBit.KeepsChances.rest_eq_zero_and_balance"
     ],
     "audit_notes": "No sorry and no project axiom in this file."
   },
@@ -105,7 +105,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.ItFromBit.rest_eq_zero_and_balance",
+    "headline_decl": "PhysProof.ItFromBit.KeepsChances.rest_eq_zero_and_balance",
     "informal_claim": "A generator that keeps local chances nonnegative has no part beyond two rotations and a coupling whose halves balance.",
     "key_tactic_idioms": [
       "simp",

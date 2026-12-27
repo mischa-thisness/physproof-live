@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
-      "PhysProof.ItFromBit.dimension_eq_three"
+      "PhysProof.ItFromBit.ReadByParts.dimension_eq_three"
     ],
     "audit_notes": "No sorry and no project axiom in this file."
   },
