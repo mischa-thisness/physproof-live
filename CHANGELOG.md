@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **Error of the First Flux Measurement (`dossiers/`, `public/data/lab-omnibus.json`):** the 1961 measurement by Deaver and Fairbank has an error of 20 % and not 1.5 %, as page 45 of the paper says. Its comparison band is now 1.66 to 2.48 fWb. The conclusion stays: one step of h/(2e) fits, and a step of h/e doesn't.
+
 ## [0.19.105] - 2026-12-27
 
 ### Added
