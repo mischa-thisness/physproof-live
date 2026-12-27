@@ -1197,7 +1197,7 @@ function populateHeader(edgeInfo) {
     const declBrief = s.total_theorems != null ? `${fc(s.total_theorems)}t / ${fc(s.total_loc)} LOC` : `${fc(s.total_loc)} LOC`;
     hudCompactTxtEl.textContent = `${f(s.project_modules)} mod (+${f(s.vendored_modules)}v) · ${pure} pure · ${f(s.total_sorrys)} sorry (↓${f(s.max_blast)}) · ${f(s.total_custom_axioms)} ax · ${declBrief}${ppN != null ? ` · ${f(ppN)} PP · ${dep}` : ''}`;
   }
-  if (qInput && s.total_modules) qInput.placeholder = `Search ${f(s.total_modules)} modules, concepts, PP-0001, is:nd…`;
+  if (qInput && s.total_modules) qInput.placeholder = window.innerWidth < 768 ? 'Search modules…' : 'Search modules, concepts, PP-0001, is:nd…';
 
   const optFrag = document.createDocumentFragment(), wFrag = document.createDocumentFragment();
   const mkWBtn = (areaId, lbl) => { const b = Object.assign(document.createElement('button'), { type: 'button', className: areaFilter === areaId ? 'warea active' : 'warea', textContent: lbl }); b.dataset.area = String(areaId); b.dataset.tipKey = 'idx.watch_area'; return b; };
