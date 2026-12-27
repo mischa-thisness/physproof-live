@@ -94,7 +94,8 @@ const VIEWS = [
     root: '#mod-dossier',
     files: ['dossier-targets.json'],
     built: '.md-v3-dot-p',
-    own: /\d+ custom axioms? · tainted.*|(?<=Compiled Lean 4 theorem module · ).*/g,
+    // Depth comes from physproof.bin, and the use counts of importers from graph.bin.
+    own: /\d+ custom axioms? · tainted.*|(?<=Compiled Lean 4 theorem module · ).*|(?<=^\.(md-depth|md-bin) \| ).*/g,
   },
   {
     hash: 'telemetry',

@@ -516,13 +516,13 @@ export function createDossierUi(ctx) {
         return btn;
       };
       /** `edges` of { path, constUses, typeUses }, most used first; the rest unfolds on a press. graph.bin holds typeUses in one byte, so 255 there means 255 or more. */
-      const edgeTable = (edges, name) => {
+      const edgeTable = (edges, name, from = 'md-shard') => {
         const list = [...edges].sort((a, b) => b.constUses - a.constUses);
         const { table, body } = tableOf([[name, 'dossier.edge.module'], ['CONST', 'dossier.edge.const', 'r'], ['TYPE', 'dossier.edge.type', 'r'], ['δ', 'dossier.edge.depth', 'r']]);
         table.classList.add('md-edges');
         const top = list[0]?.constUses || 1;
         const add = (e) => {
-          const uses = el('td', 'r md-use');
+          const uses = el('td', `${from} md-use r`);
           const bar = el('meter');
           bar.max = top;
           bar.value = e.constUses;
@@ -530,7 +530,7 @@ export function createDossierUi(ctx) {
           uses.append(bar, plain(e.constUses));
           const first = el('td');
           first.append(moduleLink(e.path));
-          body.append(rowOf(first, uses, el('td', 'r', `${plain(e.typeUses)}${e.typeUses === 255 && e.id !== undefined ? '+' : ''}`), el('td', 'r', rows[pathToRowId?.get(e.path)]?.depthStr || MISSING)));
+          body.append(rowOf(first, uses, el('td', `${from} r`, `${plain(e.typeUses)}${e.typeUses === 255 && e.id !== undefined ? '+' : ''}`), el('td', 'md-depth r', rows[pathToRowId?.get(e.path)]?.depthStr || MISSING)));
         };
         list.slice(0, 8).forEach(add);
         if (list.length <= 8) return [table];
@@ -1035,7 +1035,7 @@ export function createDossierUi(ctx) {
           const importers = (users || []).map((u) => ({ ...u, path: rows[u.id]?.path })).filter((u) => u.path);
           if (importers.length) {
             const sec = panel(`USED BY · ${importers.length}`, 'dossier.sec.used_by');
-            sec.append(...edgeTable(importers, 'IMPORTER'));
+            sec.append(...edgeTable(importers, 'IMPORTER', 'md-bin'));
             usedBySlot.replaceChildren(sec);
           }
           const cards = [];
