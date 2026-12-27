@@ -1549,6 +1549,21 @@ def compute_trust_contracts(
             frontier = _lean_strings(inventory, "frontierResearchItems") - _lean_strings(inventory, "retiredFrontierResearchItems")
             return len(debt) + len(frontier) + len(_lean_strings(inventory, "unlistedLiveAxiomItems"))
 
+        def proved_retired_axioms() -> int:
+            return len(set(matches(validation / "RootGates.lean", r'assert_axiom_retired\s+"([^"]+)"')))
+
+        def deleted_placeholder_axioms() -> int:
+            retired_frontier = _lean_strings(inventory, "retiredFrontierResearchItems")
+            proved_full = set(matches(validation / "RootGates.lean", r'assert_axiom_retired\s+"([^"]+)"'))
+            proved_shorts = {
+                (f"{p[-2]}.placeholder" if len(p) >= 2 and p[-1] == "placeholder" else p[-1])
+                for p in (x.split(".") for x in proved_full)
+            }
+            return len({
+                x for x in retired_frontier
+                if (x.endswith(".placeholder") or "Holds" in x) and x not in proved_shorts
+            })
+
         def forge_runtime() -> str:
             python = tomllib.loads(read(forge_dir / "pyproject.toml"))["project"]["requires-python"]
             return f"Python {python.replace('>=', '>= ')} stdlib ({len(_forge_dependencies(forge_dir))} third-party deps)"
@@ -1560,7 +1575,8 @@ def compute_trust_contracts(
                 "native_decide_files": pp["native_decide_files"],
                 "bv_decide_hits": pp["bv_decide"],
                 "live_project_axioms": live_axioms,
-                "retired_axioms": lambda: len(set(matches(validation / "RootGates.lean", r'assert_axiom_retired\s+"([^"]+)"'))),
+                "retired_axioms": proved_retired_axioms,
+                "deleted_placeholder_axioms": deleted_placeholder_axioms,
                 "permanent_sorry_modules": len(extract_permanent_sorry_modules(physproof_dir)[0]) or None,
             },
             "system": {"bv_decide_hits": sy.get("bv_decide")},

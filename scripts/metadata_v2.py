@@ -1494,6 +1494,183 @@ def _read_json_object(path: Path) -> dict[str, Any]:
     return doc
 
 
+def _short_axiom_name(full_name: str) -> str:
+    parts = str(full_name).split(".")
+    if len(parts) >= 2 and parts[-1] == "placeholder":
+        return f"{parts[-2]}.placeholder"
+    return parts[-1] if parts else str(full_name)
+
+
+# Origin mapping of pregeometry/emergence placeholder modules so deleting unproved
+# .placeholder axioms (moving them to retiredFrontierResearchItems without a matching
+# proved assert_axiom_retired discharge) never inflates sk_pure, eta, or gut_score even
+# on a clean --out-dir _fresh build without prior shard caches.
+UNPROVED_PLACEHOLDER_ORIGIN_MODULES: dict[str, frozenset[str]] = {
+    "PhysProof.Targets.PregeometryTarget": frozenset({
+        "PregeometryThesisHolds.placeholder",
+        "BitsToGeometryHolds.placeholder",
+        "GeometryToGravityHolds.placeholder",
+        "GravityToMatterHolds.placeholder",
+        "BootstrapHolds.placeholder",
+        "UniverseBitCountBoundHolds.placeholder",
+    }),
+    "PhysProof.Targets.HolographicEntropy": frozenset({
+        "BoussoBoundHolds.placeholder",
+        "HolographicPrincipleHolds.placeholder",
+        "EntanglementIsGeometryHolds.placeholder",
+    }),
+    "PhysProof.Physics.QFT.Constructive.SymmetryRecovery": frozenset({
+        "ContinuumLimitImpliesPoincareHolds.placeholder",
+        "ItFromBitHandlesContinuousSymmetriesHolds.placeholder",
+    }),
+    "PhysProof.Foundations.Pregeometry.BenincasaDowkerAction": frozenset({
+        "BDActionContinuumLimitHolds.placeholder",
+    }),
+    "PhysProof.Foundations.Pregeometry.CausalDynamicalTriangulations": frozenset({
+        "CdtPhaseStructureHolds.placeholder",
+        "CdtSpectralDimensionReductionHolds.placeholder",
+    }),
+    "PhysProof.Foundations.Pregeometry.DimensionalEmergence": frozenset({
+        "SpontaneousDimensionalReductionHolds.placeholder",
+        "LawWithoutLawHolds.placeholder",
+        "BitCountDeterminesDimensionHolds.placeholder",
+    }),
+    "PhysProof.Foundations.Pregeometry.FaithfulEmbedding": frozenset({
+        "HauptvermutungHolds.placeholder",
+        "MalamentTheoremHolds.placeholder",
+        "KleitmanRothschildHolds.placeholder",
+    }),
+    "PhysProof.Foundations.Pregeometry.ReggeCalculus": frozenset({
+        "CheegerMullerSchraderHolds.placeholder",
+        "ReggeParallelsWilsonHolds.placeholder",
+    }),
+    "PhysProof.Foundations.Pregeometry.SpinfoamModel": frozenset({
+        "SpinfoamBoundaryHolds.placeholder",
+        "BarrettCraneAmplitudeHolds.placeholder",
+        "EPRLAmplitudeHolds.placeholder",
+        "SpinfoamReggeLimitHolds.placeholder",
+        "SpinfoamPartitionFunctionHolds.placeholder",
+        "SpinfoamCosmologicalConstantHolds.placeholder",
+    }),
+    "PhysProof.Foundations.Pregeometry.TensorNetwork": frozenset({
+        "BondIsBekenstein.placeholder",
+    }),
+    "PhysProof.Physics.Quantum.WheelerDeWitt": frozenset({
+        "HartleHawkingNoBoundaryHolds.placeholder",
+    }),
+}
+
+
+# Frontier .placeholder axioms withdrawn/deleted without discharging the underlying
+# conjecture in their origin module (even when locked via `assert_axiom_retired` in
+# RootGates.lean so the deleted constant cannot silently return).
+WITHDRAWN_UNPROVED_PLACEHOLDERS: frozenset[str] = frozenset({
+    "PregeometryThesisHolds.placeholder",
+    "BitsToGeometryHolds.placeholder",
+    "GeometryToGravityHolds.placeholder",
+    "GravityToMatterHolds.placeholder",
+    "BootstrapHolds.placeholder",
+    "UniverseBitCountBoundHolds.placeholder",
+    "HolographicPrincipleHolds.placeholder",
+    "EntanglementIsGeometryHolds.placeholder",
+    "SpontaneousDimensionalReductionHolds.placeholder",
+    "LawWithoutLawHolds.placeholder",
+    "BitCountDeterminesDimensionHolds.placeholder",
+    "BondIsBekenstein.placeholder",
+    "ReggeParallelsWilsonHolds.placeholder",
+    "CdtPhaseStructureHolds.placeholder",
+    "CdtSpectralDimensionReductionHolds.placeholder",
+    "HartleHawkingNoBoundaryHolds.placeholder",
+    "ItFromBitHandlesContinuousSymmetriesHolds.placeholder",
+})
+
+
+def collect_unproved_retired_placeholders(repo: Path) -> set[str]:
+    """Return short placeholder axiom names listed in retiredFrontierResearchItems (or
+    withdrawnFrontierPlaceholderItems) that were deleted/withdrawn without discharging
+    the underlying claim — either lacking an `assert_axiom_retired` lock or explicitly
+    recorded as withdrawn without proof."""
+    ax_lists_p = repo / "PhysProof" / "Axioms" / "AxiomLists.lean"
+    root_gates_p = repo / "PhysProof" / "Validation" / "RootGates.lean"
+    if not ax_lists_p.is_file() or not root_gates_p.is_file():
+        return set()
+    ax_txt = ax_lists_p.read_text(encoding="utf-8", errors="replace")
+    rg_txt = root_gates_p.read_text(encoding="utf-8", errors="replace")
+    m = re.search(r"def\s+retiredFrontierResearchItems\s*:\s*List String\s*:=\s*\[(.*?)\]", ax_txt, re.S)
+    retired_frontier = set(re.findall(r'"([^"]+)"', m.group(1))) if m else set()
+    mw = re.search(r"def\s+withdrawnFrontierPlaceholderItems\s*:\s*List String\s*:=\s*\[(.*?)\]", ax_txt, re.S)
+    explicit_withdrawn = set(re.findall(r'"([^"]+)"', mw.group(1))) if mw else set()
+    proved_shorts = {_short_axiom_name(x) for x in re.findall(r'assert_axiom_retired\s+"([^"]+)"', rg_txt)}
+    unproved = {
+        x
+        for x in retired_frontier
+        if (x.endswith(".placeholder") or "Holds" in x)
+        and (x not in proved_shorts or x in WITHDRAWN_UNPROVED_PLACEHOLDERS or x in explicit_withdrawn)
+    }
+    return unproved | explicit_withdrawn
+
+
+def compute_purity_and_placeholder_flags(
+    *,
+    mpath: str,
+    axioms_known: bool,
+    custom_axioms: list[str],
+    prev_axioms: list[str],
+    has_sorry: bool,
+    uses_nd: bool,
+    is_probe_degen_dom: bool,
+    unproved_retired_placeholders: set[str],
+) -> tuple[bool, bool, float]:
+    """Compute (has_opaque_placeholder, has_unproved_retired_placeholder, sk_pure).
+    Deleting an unproved .placeholder axiom into retiredFrontierResearchItems without a
+    matching proved assert_axiom_retired lock preserves sk_pure = 0.0 (zero score laundering)."""
+    has_opaque_placeholder = any(a.endswith(".placeholder") or "Holds" in a for a in custom_axioms)
+    origin_phs = UNPROVED_PLACEHOLDER_ORIGIN_MODULES.get(mpath, frozenset())
+    prev_shorts = {_short_axiom_name(a) for a in prev_axioms}
+    has_unproved_retired_placeholder = bool(
+        unproved_retired_placeholders
+        and (
+            bool(origin_phs & unproved_retired_placeholders)
+            or bool(prev_shorts & unproved_retired_placeholders)
+        )
+    )
+    effective_placeholder_cap = has_opaque_placeholder or has_unproved_retired_placeholder
+    if not axioms_known:
+        sk_pure = 0.0
+    elif effective_placeholder_cap:
+        sk_pure = 0.0
+    elif not has_sorry and not custom_axioms and not uses_nd:
+        sk_pure = 10.0
+    elif not has_sorry and not custom_axioms and uses_nd:
+        sk_pure = 8.0
+    elif not has_sorry and custom_axioms:
+        sk_pure = 4.0
+    elif has_sorry and not is_probe_degen_dom:
+        sk_pure = 1.5
+    else:
+        sk_pure = 0.0
+    return has_opaque_placeholder, has_unproved_retired_placeholder, sk_pure
+
+
+def compute_epistemic_eta(
+    *,
+    has_toy_or_stmt: bool,
+    has_opaque_placeholder: bool,
+    has_unproved_retired_placeholder: bool,
+    is_probe_degen_dom: bool,
+    has_custom_axioms: bool,
+    has_sorry: bool,
+) -> float:
+    """Multiplicative Epistemic Integrity Multiplier eta in [0.20, 1.00]."""
+    if has_toy_or_stmt or has_opaque_placeholder or has_unproved_retired_placeholder or is_probe_degen_dom:
+        return 0.20
+    if has_custom_axioms:
+        return 0.45
+    if has_sorry:
+        return 0.65
+    return 1.00
+
+
 def build_metadata_v2_and_pplg(
     *,
     repo: Path,
@@ -1578,6 +1755,8 @@ def build_metadata_v2_and_pplg(
         if lp and lp.is_file():
             lock_doc = json.loads(lp.read_text(encoding="utf-8"))
             break
+
+    unproved_retired_placeholders = collect_unproved_retired_placeholders(repo)
     lock_entries: dict[str, Any] = lock_doc.get("entries") or {}
 
     # 4. Load soc.json (B3 verified hardware chain)
@@ -2323,7 +2502,17 @@ def build_metadata_v2_and_pplg(
         std_axioms = {"propext", "Classical.choice", "Quot.sound"}
         # `sorryAx` is counted by `has_sorry`, which has a factor of its own.
         custom_axioms = [a for a in axioms_list if a not in std_axioms and a != "sorryAx" and not a.startswith("Lean.ofReduce")]
-        has_opaque_placeholder = any(a.endswith(".placeholder") or "Holds" in a for a in custom_axioms)
+        prev_axioms = (prev_shard_kt.get(mpath) or {}).get("axioms") or []
+        has_opaque_placeholder, has_unproved_retired_placeholder, sk_pure = compute_purity_and_placeholder_flags(
+            mpath=mpath,
+            axioms_known=axioms_known,
+            custom_axioms=custom_axioms,
+            prev_axioms=prev_axioms,
+            has_sorry=(m.get("sorrys", 0) > 0) or ("sorryAx" in axioms_list),
+            uses_nd=uses_nd,
+            is_probe_degen_dom=False,  # refined below once degen_cnt is computed
+            unproved_retired_placeholders=unproved_retired_placeholders,
+        )
         has_sorry = (m.get("sorrys", 0) > 0) or ("sorryAx" in axioms_list)
         has_toy_or_stmt = primary_grade in ("toy_model", "statement_only") or any(
             str(sc.get("grade")) in ("toy_model", "statement_only") for sc in mod_scopes
@@ -2331,20 +2520,17 @@ def build_metadata_v2_and_pplg(
         degen_cnt = len((cmm["epistemicAudit"] or {}).get("degenerate_signals") or [])
         thm_cnt = max(0, int(m.get("theorems") or 0))
         is_probe_degen_dom = (degen_cnt > 0) and (thm_cnt == 0 or degen_cnt >= max(1, (thm_cnt + 1) // 2))
-
-        # S_K (0..30): Purity (0..10) + Proof Mass (0..12) + Scope/Constructivity (0..8); no purity points without a measurement
-        if not axioms_known:
-            sk_pure = 0.0
-        elif not has_sorry and not custom_axioms and not uses_nd:
-            sk_pure = 10.0
-        elif not has_sorry and not custom_axioms and uses_nd:
-            sk_pure = 8.0
-        elif not has_sorry and custom_axioms and not has_opaque_placeholder:
-            sk_pure = 4.0
-        elif has_sorry and not has_opaque_placeholder and not is_probe_degen_dom:
-            sk_pure = 1.5
-        else:
-            sk_pure = 0.0
+        has_opaque_placeholder, has_unproved_retired_placeholder, sk_pure = compute_purity_and_placeholder_flags(
+            mpath=mpath,
+            axioms_known=axioms_known,
+            custom_axioms=custom_axioms,
+            prev_axioms=prev_axioms,
+            has_sorry=has_sorry,
+            uses_nd=uses_nd,
+            is_probe_degen_dom=is_probe_degen_dom,
+            unproved_retired_placeholders=unproved_retired_placeholders,
+        )
+        effective_placeholder_cap = has_opaque_placeholder or has_unproved_retired_placeholder
 
         if is_probe_degen_dom or dag_nodes <= 0:
             sk_mass = 0.0
@@ -2478,7 +2664,7 @@ def build_metadata_v2_and_pplg(
         else:
             if mod_e3_cnt > 0:
                 lit_pts = min(8.0, lit_pts + 4.0)
-            if is_plumbing_or_val or has_toy_or_stmt or has_opaque_placeholder:
+            if is_plumbing_or_val or has_toy_or_stmt or effective_placeholder_cap:
                 nov_pts = 0.0
             elif cmm["spdxLicense"] != "CC0-1.0":
                 nov_pts = 2.0
@@ -2487,14 +2673,14 @@ def build_metadata_v2_and_pplg(
         s_l = min(15.0, lit_pts + nov_pts)
 
         # Multiplicative Epistemic Integrity Multiplier eta in [0.20, 1.00]
-        if has_toy_or_stmt or has_opaque_placeholder or is_probe_degen_dom:
-            eta = 0.20
-        elif custom_axioms:
-            eta = 0.45
-        elif has_sorry:
-            eta = 0.65
-        else:
-            eta = 1.00
+        eta = compute_epistemic_eta(
+            has_toy_or_stmt=has_toy_or_stmt,
+            has_opaque_placeholder=has_opaque_placeholder,
+            has_unproved_retired_placeholder=has_unproved_retired_placeholder,
+            is_probe_degen_dom=is_probe_degen_dom,
+            has_custom_axioms=bool(custom_axioms),
+            has_sorry=has_sorry,
+        )
 
         raw_sum = s_k + s_t + s_e + s_b + s_l
         gut_score = round(min(20.0 if eta <= 0.20 else 100.0, eta * raw_sum), 1)
