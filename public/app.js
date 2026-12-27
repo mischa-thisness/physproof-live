@@ -2167,17 +2167,18 @@ async function boot() {
   mountCorpusBin(binBuf, false);
 
   let tooltipsPromise = null;
-  let initialHoverTarget = null;
+  let isTouch = false;
   const ensureTooltipsLoaded = () => {
     if (!tooltipsPromise) {
       tooltipsPromise = import(assetUrl('/tooltips.js')).then((mod) => {
-        mod.initTooltips?.(initialHoverTarget, { getRows: () => rows, ensureTagsManifestLoaded, ensureProofsManifestLoaded, ensureSocManifestLoaded, getProofMap: () => proofMap });
+        mod.initTooltips?.(!isTouch, { getRows: () => rows, ensureTagsManifestLoaded, ensureProofsManifestLoaded, ensureSocManifestLoaded, getProofMap: () => proofMap });
       }).catch(() => { tooltipsPromise = null; });
     }
     return tooltipsPromise;
   };
-  document.addEventListener('pointerover', (e) => { if (e.pointerType !== 'touch' && e.target?.nodeType === 1) initialHoverTarget = e.target; ensureTooltipsLoaded(); }, { once: true, passive: true });
+  document.addEventListener('pointerover', (e) => { isTouch = e.pointerType === 'touch'; ensureTooltipsLoaded(); }, { once: true, passive: true });
   document.addEventListener('focusin', () => ensureTooltipsLoaded(), { once: true, passive: true });
+  if (document.querySelector('body:hover')) ensureTooltipsLoaded(); // the pointer came before this script
   const runIdle = window.requestIdleCallback || ((fn) => setTimeout(fn, 120));
   runIdle(() => { for (let i = 0; i < modCount; i++) if (!rawRows[i]) decodePplRow(i); pathMapComplete = true; rows = rawRows; renderHudMicroViz(rawRows); });
 

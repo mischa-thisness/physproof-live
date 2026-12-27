@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - **Short Builds in LIVE (`public/live_stories.js`):** the entry that sums up a day's short builds names its number of files in the text. It stood alone in the middle of the line.
+- **First Rollover (`public/app.js`, `public/tooltips.js`, `tests/rollover_early.test.mjs`):** whatever the pointer rests on gets its text once the page has loaded. The first one stayed away if the pointer was there earlier, or moved on while the texts loaded.
 
 ## [0.19.102] - 2026-12-27
 
