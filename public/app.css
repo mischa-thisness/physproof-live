@@ -529,19 +529,7 @@ html.read-lg .md-body,html.read-lg .lv-md-doc,html.read-lg .lf-msg{font-size:var
 .tel-tbl tr.tr-fresh{--ev-glow:var(--live);animation:live-row-dissolve 2.6s cubic-bezier(0.2,0.85,0.3,1) var(--fresh-delay, 0ms) 1 forwards}.tel-tbl tr.tr-fresh-pure{--ev-glow:var(--pure)}.tel-tbl tr.tr-fresh-ax{--ev-glow:var(--ax)}.tel-tbl tr.tr-fresh-sorry{--ev-glow:var(--sorry)}
 .btn-xs.is-unread{color:var(--live);border-color:var(--live);background:color-mix(in srgb,var(--live) 14%,#000)}
 @media (prefers-reduced-motion:reduce){.ev-enter{animation:none}.ev.ev-fresh::after,.tel-ev-row.ev-fresh::after{animation-name:live-glow-dissolve;transform:none}}
-@media (min-width:768px){
-#riscv-view .graph-bar{flex-wrap:wrap;align-items:center;gap:5px 8px;min-height:38px;overflow:visible}
-#riscv-view .graph-ctrls{flex-wrap:wrap;overflow:visible;min-width:0;flex:1 1 auto;gap:5px}
-#riscv-view .rv-rom-group{display:inline-flex;flex-wrap:wrap;flex-shrink:1;min-width:0}
-#riscv-view .rv-rom-group .fbtn{white-space:nowrap;min-height:var(--ctrl-h);padding:0 7px;font-size:var(--fs-s)}
-#rv-status{flex-shrink:0}
-}
-@media (min-width:768px){@container (max-width:1520px){
-#riscv-view .graph-bar{padding:4px 8px;gap:4px 6px}
-#riscv-view .graph-ctrls{gap:4px}
-#riscv-view .rv-rom-group .fbtn{padding:0 6px;font-size:var(--fs-s)}
-#riscv-view .graph-ctrls > .btn{padding:0 7px;font-size:var(--fs-s)}
-}}
+#riscv-view .graph-bar{min-height:38px}
 .graph-view{flex:1 1 auto;min-width:0;min-height:0;display:flex;flex-direction:column;width:100%;background:#000;container-type:inline-size}
 .graph-bar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 10px;border-bottom:1px solid var(--rule-hi);background:#030508;flex-wrap:wrap}
 .graph-bar-primary{display:flex;align-items:center;gap:8px;flex:1 1 auto;min-width:0;flex-wrap:wrap}
@@ -904,7 +892,6 @@ a.g-ref-chip:hover{border-color:var(--live);color:var(--ink)}
 .spark-box:hover,
 .md-kpi:hover,
 .rv-reg:hover,
-.rv-pmp-row:hover,
 .soc-stage:hover,
 .ghud-row:hover { background: var(--s2); }
 .tbl-hdr > span.th-sort,
@@ -1145,7 +1132,7 @@ select option:checked{background:rgba(56,189,248,.12);border-color:rgba(56,189,2
 .riscv-view, .soc-view, .tel-view, .control-view, .journal-view, .lab-view{background:var(--s0)}
 .rv-grid, .soc-grid, .tel-grid, .ctrl-grid, .j-shell, .lab-view{position:relative}
 .soc-view:has(.pp-frame[data-maximized="true"]) .soc-conveyor,
-.riscv-view:has(.pp-frame[data-maximized="true"]) .rv-attack-bar,
+.riscv-view:has(.pp-frame[data-maximized="true"]) :is(.rv-attack-bar,.rv-machine),
 .tel-view:has(.pp-frame[data-maximized="true"]) :is(.tel-hud, .tel-colab-hero),
 .control-view:has(.pp-frame[data-maximized="true"]) :is(.ctrl-explainer, .ctrl-hud-strip){display:none}
 .pp-frame[data-maximized="true"]{position:absolute;inset:0;z-index:32;background:var(--s0);border:0;border-top:1px solid var(--rule-hi);margin:0;overflow:hidden}
@@ -1357,7 +1344,7 @@ body:not(.has-lv-dossier) .workspace:has(#live-pane:not([hidden],.is-parallel),#
 .fbtn::after,.btn-xs::after,.f-max-btn::after{content:"";position:absolute;inset:-6px -1px}
 .flag-group:not(#journal-anchors),.live-mode-group{overflow:visible}
 }
-@media (min-width:2160px){.rv-grid[data-cols="3"],.soc-grid[data-cols="3"],.tel-grid[data-cols="3"],.ctrl-grid[data-cols="3"]{grid-template-columns:minmax(0,1.25fr) minmax(0,1.05fr) minmax(0,0.95fr)}.workspace[data-drawer-open="true"] .rv-grid[data-cols="3"],.workspace[data-drawer-open="true"] .soc-grid[data-cols="3"],.workspace[data-drawer-open="true"] .tel-grid[data-cols="3"],.workspace[data-drawer-open="true"] .ctrl-grid[data-cols="3"]{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.rv-grid[data-cols="3"] .rv-disasm{max-height:calc(100vh - 250px)}.j-shell{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px}}
+@media (min-width:2160px){.rv-grid[data-cols="3"],.soc-grid[data-cols="3"],.tel-grid[data-cols="3"],.ctrl-grid[data-cols="3"]{grid-template-columns:minmax(0,1.25fr) minmax(0,1.05fr) minmax(0,0.95fr)}.workspace[data-drawer-open="true"] .rv-grid[data-cols="3"],.workspace[data-drawer-open="true"] .soc-grid[data-cols="3"],.workspace[data-drawer-open="true"] .tel-grid[data-cols="3"],.workspace[data-drawer-open="true"] .ctrl-grid[data-cols="3"]{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.j-shell{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px}}
 }
 @layer utilities{
 [hidden]{display:none !important}
