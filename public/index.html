@@ -438,15 +438,18 @@
     <section id="graph-view" class="graph-view" hidden aria-label="WebGPU Live Proof Observatory">
       <div class="graph-bar" id="graph-bar">
         <div class="graph-bar-primary">
+          <div class="g-grp g-grp-find"><span class="lab-t" data-tip-key="graph.grp_find">FIND</span>
           <div class="g-search-wrap">
             <label class="sr-only" for="graph-search">Jump to module or PP-XXXX tag</label>
-            <input id="graph-search" class="g-search" type="search" autocomplete="off" spellcheck="false" placeholder="Jump to module or PP-XXXX…" />
+            <input id="graph-search" class="g-search" type="search" autocomplete="off" spellcheck="false" placeholder="module or PP-XXXX" />
             <span id="graph-search-cnt" class="g-search-cnt" aria-live="polite" data-tip-key="graph.search_cnt"></span>
           </div>
           <label class="sr-only" for="graph-group-select">Isolate domain group</label>
           <select id="graph-group-select" class="g-group-select" aria-label="Isolate domain group" title="Group View: isolate and frame a domain cluster or PP-XXXX pillars">
             <option value="">ALL GROUPS</option>
           </select>
+          </div>
+          <div class="g-grp"><span class="lab-t" data-tip-key="graph.grp_layout">LAYOUT</span>
           <div id="graph-layout-group" class="flag-group g-seg" role="group" aria-label="Graph layout">
             <button class="fbtn active" data-layout="radial" type="button" aria-pressed="true" title="Hierarchical domain &amp; sub-sector radial blueprint">RADIAL</button>
             <button class="fbtn" data-layout="layers" type="button" aria-pressed="false" title="Topological proof depth stratification (L0..LN)">LAYERS</button>
@@ -454,6 +457,8 @@
             <button class="fbtn" data-layout="pillars" type="button" aria-pressed="false" title="PP-XXXX landmark constellation &amp; upstream/downstream support orbits">PILLARS</button>
             <button class="fbtn" data-layout="scale" type="button" aria-pressed="false" title="2D quantitative scatter: Proof Depth (X) vs log2 Lines of Code (Y)">SCALE</button>
           </div>
+          </div>
+          <div class="g-grp"><span class="lab-t" data-tip-key="graph.grp_color">COLOR</span>
           <div class="g-lens-menu-wrap">
             <button id="graph-lens-select" class="btn g-lens-trigger" type="button" aria-expanded="false" aria-controls="graph-lens-group" title="Choose categorized color lens (Epistemic, Activity, or Grounding)">LENS: STATUS ▾</button>
             <div id="graph-lens-group" class="g-lens-pop" hidden role="group" aria-label="Color lens categories">
@@ -486,28 +491,37 @@
               </div>
             </div>
           </div>
+          </div>
+          <div class="g-grp"><span class="lab-t" data-tip-key="graph.grp_size">SIZE</span>
           <div id="graph-size-group" class="flag-group g-seg g-size-seg" role="group" aria-label="Node size metric">
             <button class="fbtn active" data-size-metric="loc" type="button" aria-pressed="true" title="Scale node diameter by Lines of Code">LOC</button>
             <button class="fbtn" data-size-metric="decls" type="button" aria-pressed="false" title="Scale node diameter by Declaration count">DECLS</button>
             <button class="fbtn" data-size-metric="hub" type="button" aria-pressed="false" title="Scale node diameter by import fan-in">HUB</button>
             <button class="fbtn" data-size-metric="cost" type="button" aria-pressed="false" title="Scale node diameter by Kernel Cost">COST</button>
           </div>
+          </div>
           <button id="graph-more-toggle" class="btn g-more-btn" type="button" aria-expanded="false" title="More graph controls">CTRLS</button>
         </div>
         <div class="graph-ctrls" id="graph-ctrls">
+          <div class="g-grp"><span class="lab-t" data-tip-key="graph.grp_edges">EDGES</span>
           <div id="graph-wire-group" class="flag-group g-seg g-wire-seg" role="group" aria-label="Edge wire visibility">
             <button class="fbtn active" data-wires="smart" type="button" aria-pressed="true">SMART</button>
             <button class="fbtn" data-wires="bundled" type="button" aria-pressed="false">BUNDLED</button>
             <button class="fbtn" data-wires="all" type="button" aria-pressed="false">ALL</button>
           </div>
+          </div>
+          <div class="g-grp"><span class="lab-t" data-tip-key="graph.grp_show">SHOW</span>
           <button id="graph-live-focus" class="btn" type="button" aria-pressed="false">FOCUS</button>
-          <button id="graph-delta-btn" class="btn" type="button" aria-pressed="false" title="Milestone DELTA Overlay: dim untouched modules &amp; scrub structural impact across phases">DELTA</button>
-          <button id="graph-tours-btn" class="btn" type="button" aria-pressed="false" title="5 Guided Unification Curriculum Tours (8-stop interactive DAG walkthroughs)">TOURS</button>
           <button id="graph-frontier" class="btn" type="button" aria-pressed="false" title="Isolate open-frontier modules (permanent gaps, direct sorrys, custom axioms, pinned !ND)">FRONTIER</button>
           <button id="graph-candidates" class="btn" type="button" aria-pressed="false" title="Show opt-in dashed B1–B2 bridge arcs and E2 empirical closure arcs">CANDIDATES</button>
+          <button id="graph-delta-btn" class="btn" type="button" aria-pressed="false" title="Milestone DELTA Overlay: dim untouched modules &amp; scrub structural impact across phases">DELTA</button>
+          <button id="graph-tours-btn" class="btn" type="button" aria-pressed="false" title="5 Guided Unification Curriculum Tours (8-stop interactive DAG walkthroughs)">TOURS</button>
+          </div>
+          <div class="g-grp"><span class="lab-t" data-tip-key="graph.grp_cam">CAMERA</span>
           <button id="graph-follow" class="btn" type="button" aria-pressed="false" title="Auto-follow live &amp; replayed trace events with camera autopilot (F)">AUTO-FOLLOW</button>
           <button id="graph-relax" class="btn" type="button" aria-pressed="false" title="GPU compute force relaxation">RELAX</button>
           <button id="graph-reset" class="btn" type="button" title="Reset camera &amp; cone">RESET</button>
+          </div>
         </div>
       </div>
 
@@ -610,12 +624,19 @@
             <span class="ghud-v c-pillar" id="ghud-pillars">—</span>
           </div>
           <div class="ghud-legend-wrap ghud-detail" id="ghud-legend-wrap">
+            <div class="ghud-leg-sec ghud-gaps" id="ghud-gaps" hidden>
+              <span class="ghud-leg-hdr" data-tip-key="graph.gaps">OPEN GAPS · BY SPREAD</span>
+              <table class="t-t g-gap-t">
+                <thead><tr><th scope="col" data-tip-key="graph.gap_mod">MODULE</th><th scope="col" class="r" data-tip-key="graph.gap_open">ax / sorry</th><th scope="col" class="r" data-tip-key="graph.gap_down">|↓|</th><th scope="col" class="r" data-tip-key="graph.gap_sole">SOLE</th></tr></thead>
+                <tbody id="ghud-gap-rows"></tbody>
+              </table>
+            </div>
             <div class="ghud-leg-sec">
               <span class="ghud-leg-hdr" id="ghud-color-hdr" data-tip-key="graph.leg_color">COLOR · STATUS LENS</span>
               <div class="ghud-legend" id="ghud-legend"></div>
             </div>
             <div class="ghud-leg-sec">
-              <span class="ghud-leg-hdr" data-tip-key="graph.leg_shape">SHAPE · ROLE &amp; TRUST <small>(click to isolate)</small></span>
+              <span class="ghud-leg-hdr" data-tip-key="graph.leg_shape">SHAPE · ROLE &amp; TRUST</span>
               <div class="ghud-shapes" id="ghud-shapes"></div>
             </div>
             <div class="ghud-leg-foot" id="ghud-leg-foot" data-tip-key="graph.leg_foot">Diameter = LOC mass · Hover = 1-hop fibers · Emerald halo = built · Crimson = fail</div>

@@ -1814,7 +1814,8 @@ export async function createGraph3DEngine(ctx) {
   }
 
   function resize() {
-    const rect = stageEl.getBoundingClientRect();
+    // The canvas, not the stage: beside a docked legend it is narrower than the stage.
+    const rect = (canvas3d.clientWidth ? canvas3d : stageEl).getBoundingClientRect();
     const cssW = Math.max(1, Math.round(rect.width));
     const cssH = Math.max(1, Math.round(rect.height));
     const isMob = cssW <= 767;
@@ -2028,16 +2029,17 @@ export async function createGraph3DEngine(ctx) {
 
     const vs = ctx.getViewState();
     const posSrc = zModeAnim ? interpPos3d : getPos3dView();
-    const is4K = cssW >= 2400;
-    const fontScale = ambientMode && is4K ? 1.55 : ambientMode ? 1.2 : 1.0;
+    // The wall view enlarges the token itself, so the labels follow without a factor of their own.
+    const fsPx = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs-s')) || 12;
+    const fontScale = fsPx / 12;
 
-    const drawLabelHalo = (text, x, y, fontPx, col, bg = null, border = null) => {
-      hud2d.font = `600 ${Math.round(fontPx * fontScale)}px 'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, monospace`;
+    const drawLabelHalo = (text, x, y, col, bg = null, border = null) => {
+      hud2d.font = `500 ${fsPx}px 'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, monospace`;
       hud2d.textAlign = 'center';
       hud2d.textBaseline = 'middle';
       const tw = hud2d.measureText(text).width;
       const padX = 7 * fontScale;
-      const bh = (fontPx + 7) * fontScale;
+      const bh = fsPx * 1.6;
       const bw = tw + padX * 2;
       if (bg) {
         hud2d.fillStyle = bg;
@@ -2060,7 +2062,7 @@ export async function createGraph3DEngine(ctx) {
     // 1. LEAN 4 · CIC_0 bedrock sun anchor
     const cPt = projectPoint(vp, 0, 0, 0, cssW, cssH);
     if (cPt && cPt[0] > 20 && cPt[0] < cssW - 20 && cPt[1] > 20 && cPt[1] < cssH - 20) {
-      drawLabelHalo('LEAN 4 · CIC₀', cPt[0], cPt[1], 10, 'rgba(236, 224, 196, 0.92)');
+      drawLabelHalo('LEAN 4 · CIC₀', cPt[0], cPt[1], 'rgba(236, 224, 196, 0.92)');
     }
 
     // 2. Macro domain rim labels (hide clutter in tiny viewports or when cone focused)
@@ -2078,7 +2080,7 @@ export async function createGraph3DEngine(ctx) {
         }
         if (clash) continue;
         placed.push(sp);
-        drawLabelHalo(sec.name, sp[0], sp[1], 10.5, vs.selectedId >= 0 ? 'rgba(186,204,224,0.42)' : 'rgba(226,236,248,0.86)');
+        drawLabelHalo(sec.name, sp[0], sp[1], vs.selectedId >= 0 ? 'rgba(186,204,224,0.42)' : 'rgba(226,236,248,0.86)');
       }
     }
 
@@ -2094,7 +2096,7 @@ export async function createGraph3DEngine(ctx) {
       const cuStr = rig.cuPerHr > 0 ? ` · ${rig.cuPerHr.toFixed(1)} CU/h` : '';
       const txt = `◎ ${rig.label} · ${pctStr}${cuStr} · η=${Math.round(rig.eta * 100)}%`;
       const hexCol = `rgb(${Math.round(rig.rgb[0] * 255)},${Math.round(rig.rgb[1] * 255)},${Math.round(rig.rgb[2] * 255)})`;
-      const box = drawLabelHalo(txt, rp[0], rp[1] - 12, 9.5, hexCol, 'rgba(2,6,14,0.84)', hexCol);
+      const box = drawLabelHalo(txt, rp[0], rp[1] - 12, hexCol, 'rgba(2,6,14,0.84)', hexCol);
       hudClickTargets.push({ ...box, kind: 'rig', payload: rig });
     }
 
@@ -2106,7 +2108,7 @@ export async function createGraph3DEngine(ctx) {
       const sp = projectPoint(vp, st.x, st.y, st.z * zMorph, cssW, cssH);
       if (!sp || sp[0] < 48 || sp[0] > cssW - 48 || sp[1] < 36 || sp[1] > cssH - 80) continue;
       const lbl = hasAct ? `${st.label} (${st.activeModules.length})` : st.label;
-      drawLabelHalo(lbl, sp[0], sp[1] - 10, 9, hasAct ? '#e2f8ff' : 'rgba(148,163,184,0.56)');
+      drawLabelHalo(lbl, sp[0], sp[1] - 10, hasAct ? '#e2f8ff' : 'rgba(148,163,184,0.56)');
     }
 
     // 5. Clickable Dispatch Monuments & Fault Beacons
@@ -2118,7 +2120,7 @@ export async function createGraph3DEngine(ctx) {
       const isF = m.kind === 'fail';
       const txt = `${isF ? '✖ ' : '✦ '}${m.title.slice(0, 34)}`;
       const box = drawLabelHalo(
-        txt, mp[0], mp[1] - 16, 10,
+        txt, mp[0], mp[1] - 16,
         isF ? '#fecaca' : '#fef08a',
         isF ? 'rgba(28, 4, 8, 0.90)' : 'rgba(6, 14, 24, 0.90)',
         isF ? 'rgba(248, 113, 113, 0.78)' : 'rgba(250, 204, 21, 0.72)'
@@ -2140,7 +2142,6 @@ export async function createGraph3DEngine(ctx) {
           `${shortN}  [L${ctx.layerDepth[focusId]}${axStr}${eTier}]`,
           clamp(fp[0], 110, cssW - 110),
           clamp(fp[1] - 24, 28, cssH - 72),
-          11,
           '#ffffff',
           'rgba(2, 6, 12, 0.90)',
           'rgba(56, 189, 248, 0.78)'
