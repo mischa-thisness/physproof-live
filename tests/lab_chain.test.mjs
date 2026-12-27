@@ -98,14 +98,8 @@ for (const [name, width, height, mobile] of [['desktop', 1280, 800, false], ['ph
     if (!mobile) {
       const box = await cdp.evalJs(`(() => { const r = document.querySelector('#chain-line [data-l="L06"]').getBoundingClientRect(); return [r.x + r.width / 2, r.y + 3, r.height]; })()`);
       assert.ok(box[2] >= 20, 'one can point at a link anywhere in the height of the line');
-      // The page listens for the mouse only once it has started. A move before that is lost until the mouse leaves the link and comes back.
-      let shown = false;
-      for (let i = 0; i < 10 && !shown; i++) {
-        await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 1, y: height - 1 });
-        await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: box[0], y: box[1] });
-        shown = await cdp.evalJs(`until(() => /^L06 · Entropy → Heat/.test(document.querySelector('.ppl-tip-title')?.textContent), 80)`);
-      }
-      assert.ok(shown, 'the rollover of one link');
+      await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: box[0], y: box[1] });
+      assert.ok(await cdp.evalJs(`until(() => /^L06 · Entropy → Heat/.test(document.querySelector('.ppl-tip-title')?.textContent))`), 'the rollover of one link');
     }
     await cdp.evalJs(`document.getElementById('chain-line').click()`);
     assert.ok(await cdp.evalJs(`until(() => document.querySelector('.ch-verdict')?.textContent && getComputedStyle(document.querySelector('.ch-root')).display === 'flex')`));
