@@ -20,6 +20,7 @@ import {
   GLOSSARY_TRAILS,
   formatGlossaryProse,
   getGlossaryEntry,
+  glossaryMetrics,
   searchGlossary,
 } from '../public/glossary_data.js';
 import {
@@ -640,7 +641,7 @@ export async function buildLiveOverviewData(
       mutants_total: socMutants.total_count ?? null,
       yosys_equiv: socEda.yosys_equiv?.status ?? null,
       yosys_ecp5: socEda.yosys_ecp5?.status ?? null,
-      silicon_scope_ledger_edges: socLedger.length,
+      silicon_scope_ledger_edges: socRes.data ? socLedger.length : null,
     },
     riscv_os: {
       source: osRes.source,
@@ -656,17 +657,17 @@ export async function buildLiveOverviewData(
       superopt_rom: osRoms.superopt
         ? { bytes: osRoms.superopt.bytes, insns: osRoms.superopt.insns, cycles: osRoms.superopt.cycles_to_wfi }
         : null,
-      security_theorems_count: Array.isArray(os.security_theorems) ? os.security_theorems.length : 0,
+      security_theorems_count: Array.isArray(os.security_theorems) ? os.security_theorems.length : null,
     },
     kernel_proofs: {
       source: proofsRes.source,
-      count: Array.isArray(proofs.proofs) ? proofs.proofs.length : 0,
+      count: Array.isArray(proofs.proofs) ? proofs.proofs.length : null,
       verifier: 'nanoda_lib 0.4.33 (lean4export v3.1.0)',
     },
     epistemic_chronicle: {
       source: chronRes.source,
-      milestones_count: Array.isArray(chron.milestones) ? chron.milestones.length : 0,
-      vertical_threads_count: Array.isArray(chron.vertical_threads) ? chron.vertical_threads.length : 0,
+      milestones_count: Array.isArray(chron.milestones) ? chron.milestones.length : null,
+      vertical_threads_count: Array.isArray(chron.vertical_threads) ? chron.vertical_threads.length : null,
       head_metrics: (chron.head as { metrics?: unknown } | undefined)?.metrics || null,
     },
     live_feeds: liveStatus,
@@ -783,13 +784,13 @@ export function renderLiveOverviewMarkdown(
     `- **HEAD**: \`${String(lean.head_sha || 'unknown').slice(0, 12)}\` · Toolchain: \`${lean.toolchain || 'lean4'}\` · Mathlib: \`${String(lean.mathlib_rev || '').slice(0, 10)}\``,
     `- **Scale**: ${stats.total_modules ?? '—'} modules (${stats.project_modules ?? '—'} project, ${stats.vendored_modules ?? '—'} vendored) · ${stats.total_loc ?? '—'} LOC · ${stats.total_theorems ?? '—'} theorems / ${stats.total_decls ?? '—'} declarations`,
     `- **Purity & Debt**: ${stats.pure_pct ?? '—'}% local pure / ${stats.trans_pure_pct ?? '—'}% transitively pure · ${stats.total_sorrys ?? '—'} sorrys (${stats.perm_gap_modules ?? '—'} permanent gaps) · ${stats.total_custom_axioms ?? '—'} custom axioms`,
-    `- **Live Trust Surface (lexer-verified)**: PhysProof \`${ppTrust.forbidden_total ?? 0}\` forbidden escape hatches (\`implemented_by=0, csimp=0, @[extern]=0, unsafe=0, skipKernelTC=0, trustedArith=0\`), \`native_decide=${ppTrust.native_decide_hits ?? 0}/${ppTrust.native_decide_ceiling ?? 24}\`; physproof-system \`${sysTrust.forbidden_total ?? 0}\` forbidden hatches, \`0\` \`native_decide\`, zero-Mathlib core`,
+    `- **Live Trust Surface (lexer-verified)**: PhysProof \`${ppTrust.forbidden_total ?? '—'}\` forbidden escape hatches (\`implemented_by=${ppTrust.implemented_by ?? '—'}, csimp=${ppTrust.csimp ?? '—'}, @[extern]=${ppTrust.extern ?? '—'}, unsafe=${ppTrust.unsafe ?? '—'}, skipKernelTC=${ppTrust.skip_kernel_tc ?? '—'}, trustedArith=${ppTrust.trusted_arith ?? '—'}\`), \`native_decide=${ppTrust.native_decide_hits ?? '—'}/${ppTrust.native_decide_ceiling ?? '—'}\`; physproof-system \`${sysTrust.forbidden_total ?? '—'}\` forbidden hatches, \`${sysTrust.native_decide_hits ?? '—'}\` \`native_decide\`, zero-Mathlib core`,
     `- **Endpoints**: \`GET ${origin}/meta.json\`, \`GET ${origin}/tags.json\`, \`GET ${origin}/env-manifest.json\`, \`GET ${origin}/dossier-<area>.json\` (${DOSSIER_AREAS.length} areas), \`GET ${origin}/physproof.bin\` (\`PPL3\`), \`GET ${origin}/graph.bin\` (\`PPLG v3\`), \`GET ${origin}/lab.json\` (\`E4\`)`,
     ``,
     `## 2. Layers 1–4 — Formally Modelled Silicon RTL (\`PhysProofSoC\`) & RISC-V OS (\`PhysProofOS\`)`,
-    `- **Silicon RTL (\`v${soc.version || '0.2.0'}\`)**: ${soc.kernel_theorems ?? '—'} Lean kernel theorems (audit passed=${soc.axiom_audit_passed ?? '—'}) · **${soc.mutants_killed ?? '—'}/${soc.mutants_total ?? '—'} hardware mutants killed** · Yosys equiv=\`${soc.yosys_equiv || '—'}\` · ECP5=\`${soc.yosys_ecp5 || '—'}\` · ${soc.silicon_scope_ledger_edges ?? '—'} \`SiliconScopeLedger\` entries → \`GET ${origin}/soc.json\``,
-    `- **RISC-V \`rv64gc\` OS (Stage-${os.stage ?? 3})**: Lean \`${os.lean_version || '—'}\` · \`${os.sorrys ?? 0}\` sorrys · ${os.security_theorems_count ?? '—'} security theorems · QEMU UART \`${String(os.qemu_stage3_uart || os.qemu_uart || '').trim() || 'OK'}\` → \`GET ${origin}/lean-os.json\``,
-    `- **Independent Kernel Proofs**: **${proofs.count ?? 96} curated \`lean4export v3.1.0\` proof closures** verified by Rust \`nanoda_lib 0.4.33\` → \`GET ${origin}/proofs.json\` & \`GET ${origin}/proof-<key>.ndjson.gz\``,
+    `- **Silicon RTL (\`v${soc.version || '—'}\`)**: ${soc.kernel_theorems ?? '—'} Lean kernel theorems (audit passed=${soc.axiom_audit_passed ?? '—'}) · **${soc.mutants_killed ?? '—'}/${soc.mutants_total ?? '—'} hardware mutants killed** · Yosys equiv=\`${soc.yosys_equiv || '—'}\` · ECP5=\`${soc.yosys_ecp5 || '—'}\` · ${soc.silicon_scope_ledger_edges ?? '—'} \`SiliconScopeLedger\` entries → \`GET ${origin}/soc.json\``,
+    `- **RISC-V \`rv64gc\` OS (Stage-${os.stage ?? '—'})**: Lean \`${os.lean_version || '—'}\` · \`${os.sorrys ?? '—'}\` sorrys · ${os.security_theorems_count ?? '—'} security theorems · QEMU UART \`${String(os.qemu_stage3_uart || os.qemu_uart || '').trim() || '—'}\` → \`GET ${origin}/lean-os.json\``,
+    `- **Independent Kernel Proofs**: **${proofs.count ?? '—'} curated \`lean4export v3.1.0\` proof closures** verified by Rust \`nanoda_lib 0.4.33\` → \`GET ${origin}/proofs.json\` & \`GET ${origin}/proof-<key>.ndjson.gz\``,
     `- **Epistemic Chronicle**: ${chron.milestones_count ?? '—'} signed milestones · ${chron.vertical_threads_count ?? '—'} full-stack \`L6→L0\` vertical proof threads → \`GET ${origin}/chronicle.json\`, \`GET ${origin}/history.json\``,
     ``,
     `## 3. Forever Append-Only Live Feeds & Colab Build Rig (6 Canonical Rooms)`,
@@ -807,7 +808,7 @@ export function renderLiveOverviewMarkdown(
     `- **Remote MCP (Stateless Streamable HTTP)**: \`POST ${origin}/mcp\` (JSON-RPC 2.0, zero auth, strictly read-only, ${MCP_TOOLS.length} tools + ${MCP_RESOURCES.length} resources + ${MCP_RESOURCE_TEMPLATES.length} URI templates + ${MCP_PROMPTS.length} guided prompts)`,
     `- **Direct Lean 4 & Research Monograph Source**: \`GET ${origin}/?src=<path>&repo=physproof|system|live|forge\` (allowlisted raw Lean, Verilog, Rust, Markdown & YAML with open CORS)`,
     `- **Search**: \`GET ${origin}/.well-known/search?q=<query>\` (Markdown or \`Accept: application/json\`)`,
-    `- **Full Live Dossier**: \`GET ${origin}/llms-full.txt\` (single-GET complete live Markdown bundle across Lean, Silicon, OS, Control, all Empirical/π/Zeta Labs, ${COUNTS.proofs_total} Proofs, 20 Area Dossiers & Chronicle)`,
+    `- **Full Live Dossier**: \`GET ${origin}/llms-full.txt\` (single-GET complete live Markdown bundle across Lean, Silicon, OS, Control, all Empirical/π/Zeta Labs, ${COUNTS.proofs_total} Proofs, ${DOSSIER_AREAS.length} Area Dossiers & Chronicle)`,
     `- **AI Training Opt-In & Discovery**: \`${origin}/ai.txt\`, \`${origin}/.well-known/tdmrep.json\`, \`${origin}/robots.txt\`, \`${origin}/sitemap.xml\`, \`${origin}/.well-known/mcp/server-card.json\`, \`${origin}/.well-known/mcp/server.json\`, \`${origin}/.well-known/api-catalog\`, \`${origin}/.well-known/agent-skills/index.json\`, \`${origin}/.well-known/agent.json\`, \`${origin}/openapi.json\`, \`${origin}/llms.txt\``,
     ``,
   ].join('\n');
@@ -905,6 +906,20 @@ async function readTextR2OrAsset(
     if (res.ok) return await res.text();
   } catch (_) {}
   return null;
+}
+
+/** The text fields of the lab dispatches, rungs, stages, quest entries and mutants, the best summary first. */
+const LAB_TEXT_FIELDS = [
+  'summary', 'what_tested', 'hypothesis', 'plain_english', 'detail', 'what_broke', 'failure_mode', 'headline_stat', 'why_it_matters',
+  'why_cool', 'blocker', 'aha_pivot', 'how_broken_through', 'evidence', 'next_attack', 'subtitle', 'equation', 'kernel_scope',
+  'off_kernel_scope', 'targets', 'tag', 'stage', 'rung', 'code', 'theorem', 'decl', 'module', 'lean_module',
+] as const;
+
+function labRecordText(d: Record<string, unknown>): { hay: string; snippet: string } {
+  const texts = LAB_TEXT_FIELDS.map((k) => d[k])
+    .filter(Boolean)
+    .map((v) => (typeof v === 'string' ? v : JSON.stringify(v)));
+  return { hay: `${d.id ?? ''} ${d.name || ''} ${d.title || ''} ${d.status || ''} ${texts.join(' ')}`, snippet: (texts[0] || '').slice(0, 220) };
 }
 
 export async function runUnifiedAgentSearch(
@@ -1080,12 +1095,13 @@ export async function runUnifiedAgentSearch(
   for (const mut of soc.mutant_kill_feed?.mutants || []) {
     const hay = JSON.stringify(mut);
     const sc = scoreText(hay);
+    const counterexample = asRecord(mut.counterexample)?.theorem;
     if (sc > 0) {
       hits.push({
         layer: 'silicon-mutant',
         id: String(mut.id || mut.name || 'mutant'),
         title: `HW Mutant: ${String(mut.name || mut.id || '')} (${mut.status || (mut.killed ? 'killed' : 'checked')})`,
-        snippet: String(mut.description || mut.killer || mut.killed_by || mut.summary || '').slice(0, 220),
+        snippet: `${counterexample ? `counterexample ${counterexample} · ` : ''}${mut.diagnostic || mut.file || ''}`.slice(0, 220),
         url: `${origin}/soc.json`,
         score: sc + 1,
       });
@@ -1160,14 +1176,14 @@ export async function runUnifiedAgentSearch(
   }
   const piDoc = (piRes.data || {}) as { rungs?: Array<Record<string, unknown>>; dispatches?: Array<Record<string, unknown>> };
   for (const d of [...(piDoc.rungs || []), ...(piDoc.dispatches || [])]) {
-    const hay = `${d.id || ''} ${d.title || ''} ${d.summary || ''} ${d.module || ''} ${d.status || ''}`;
+    const { hay, snippet } = labRecordText(d);
     const sc = scoreText(hay);
     if (sc > 0) {
       hits.push({
         layer: 'lab-pi',
         id: String(d.id || d.title || 'pi'),
         title: `The π Lab: ${String(d.title || d.id || '')}`,
-        snippet: String(d.summary || d.detail || d.module || '').slice(0, 220),
+        snippet,
         url: `${origin}/lab-pi.json`,
         score: sc + 1,
       });
@@ -1175,14 +1191,14 @@ export async function runUnifiedAgentSearch(
   }
   const zetaDoc = (zetaRes.data || {}) as { stages?: Array<Record<string, unknown>>; dispatches?: Array<Record<string, unknown>> };
   for (const d of [...(zetaDoc.stages || []), ...(zetaDoc.dispatches || [])]) {
-    const hay = `${d.id || ''} ${d.title || ''} ${d.summary || ''} ${d.module || ''} ${d.status || ''}`;
+    const { hay, snippet } = labRecordText(d);
     const sc = scoreText(hay);
     if (sc > 0) {
       hits.push({
         layer: 'lab-zeta',
         id: String(d.id || d.title || 'zeta'),
         title: `Zeta Lab: ${String(d.title || d.id || '')}`,
-        snippet: String(d.summary || d.detail || d.module || '').slice(0, 220),
+        snippet,
         url: `${origin}/lab-zeta.json`,
         score: sc + 1,
       });
@@ -1194,14 +1210,14 @@ export async function runUnifiedAgentSearch(
     blockers?: Array<Record<string, unknown>>;
   };
   for (const d of [...(questDoc.solved || []), ...(questDoc.discoveries || []), ...(questDoc.blockers || [])]) {
-    const hay = `${d.id || ''} ${d.title || ''} ${d.summary || ''} ${d.module || ''} ${d.status || ''}`;
+    const { hay, snippet } = labRecordText(d);
     const sc = scoreText(hay);
     if (sc > 0) {
       hits.push({
         layer: 'lab-quest',
         id: String(d.id || d.title || 'quest'),
         title: `Quest Lab: ${String(d.title || d.id || '')}`,
-        snippet: String(d.summary || d.detail || d.module || '').slice(0, 220),
+        snippet,
         url: `${origin}/lab-quest.json`,
         score: sc + 1,
       });
@@ -1209,14 +1225,14 @@ export async function runUnifiedAgentSearch(
   }
   const silLabDoc = (silLabRes.data || {}) as { mutants?: Array<Record<string, unknown>>; dispatches?: Array<Record<string, unknown>> };
   for (const d of [...(silLabDoc.mutants || []), ...(silLabDoc.dispatches || [])]) {
-    const hay = `${d.id || ''} ${d.name || ''} ${d.title || ''} ${d.summary || ''} ${d.description || ''}`;
+    const { hay, snippet } = labRecordText(d);
     const sc = scoreText(hay);
     if (sc > 0) {
       hits.push({
         layer: 'lab-silicon',
-        id: String(d.id || d.name || 'silicon-lab'),
+        id: String(d.id ?? d.name ?? 'silicon-lab'),
         title: `Silicon Lab: ${String(d.title || d.name || d.id || '')}`,
-        snippet: String(d.summary || d.description || '').slice(0, 220),
+        snippet,
         url: `${origin}/lab-silicon.json`,
         score: sc + 1,
       });
@@ -1409,7 +1425,7 @@ export const MCP_TOOLS = [
     inputSchema: {
       type: 'object',
       properties: {
-        repo: { type: 'string', description: 'Optional repo/layer filter (PhysProof, PhysProofISA, PhysProofOS, PhysProofSoC, PhysProofSystem).' },
+        repo: { type: 'string', description: 'Optional filter by library: PhysProof, PhysProofISA, PhysProofOS or PhysProofSoC. PhysProofSystem gives all closures of the physproof-system repository. Any other text is searched in tier, module and key.' },
         query: { type: 'string', description: 'Optional keyword filter across declaration, key, and title.' },
       },
       additionalProperties: false,
@@ -1600,7 +1616,7 @@ export const MCP_TOOLS = [
         ref: {
           type: 'string',
           default: 'main',
-          description: 'Git ref ("main", "master", release tag e.g. "v4.37.0", or 7–40 hex commit SHA).',
+          description: 'Git ref ("main", "master", release tag e.g. "v4.37.0", or full 40-hex commit SHA in lower case).',
         },
         start_line: { type: 'integer', minimum: 1, description: 'Optional 1-based inclusive start line slice.' },
         end_line: { type: 'integer', minimum: 1, description: 'Optional 1-based inclusive end line slice.' },
@@ -1860,7 +1876,7 @@ export const MCP_TOOLS = [
     name: 'physproof_metal_status',
     title: 'Inspect Consolidated Bare-Metal Workbench (physproof-system/metal/)',
     description:
-      'Inspect the consolidated physproof-system/metal/ bare-metal enclave manifest (/metal-status.json, CNL-20261220-BC75): 15 zero-external-dep Rust crates, RV64GC E1 hardware PMP monitor vs x86_64/AArch64 E0 strata, stage0-lrat-check, metal-smt QF_ABV solver, Trace2FSM Active L* learner, and PR-0b VCG negative controls.',
+      'Inspect the consolidated physproof-system/metal/ bare-metal enclave manifest (/metal-status.json, CNL-20261220-BC75): zero-external-dep Rust crates (crate_count is the number at the manifest commit), RV64GC E1 hardware PMP monitor vs x86_64/AArch64 E0 strata, stage0-lrat-check, metal-smt QF_ABV solver, Trace2FSM Active L* learner, and PR-0b VCG negative controls.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -2029,7 +2045,7 @@ export const MCP_TOOLS = [
 export const MCP_RESOURCES = [
   { uri: 'physproof://overview', name: 'Live Multi-Layer Overview', mimeType: 'application/json', description: 'Live overview across Lean, Silicon, OS, Proofs, Chronicle, all 6 Live Feed rooms, and Telemetry.' },
   { uri: 'physproof://meta', name: 'Lean Corpus Metadata & Trust Surface', mimeType: 'application/json', description: 'Live R2 head/meta.json including lexer-verified trust_surface.' },
-  { uri: 'physproof://silicon', name: 'Formally Modelled Silicon RTL Manifest', mimeType: 'application/json', description: 'Live R2 soc/manifest.json (PhysProof-SoC RTL & pure-CIC_0 CMOS0, 21/21 mutants [15 RTL + 6 CMOS], ECP5 PPA, 15-entry SiliconScopeLedger SOC-001..SOC-015 & 18-edge chain).' },
+  { uri: 'physproof://silicon', name: 'Formally Modelled Silicon RTL Manifest', mimeType: 'application/json', description: 'Live R2 soc/manifest.json (PhysProof-SoC RTL & pure-CIC_0 CMOS0, 21/21 mutants [15 RTL + 6 CMOS], ECP5 PPA, 15-entry SiliconScopeLedger SOC-001..SOC-015 & 19-edge chain).' },
   { uri: 'physproof://os', name: 'Formally Modelled RISC-V OS Manifest', mimeType: 'application/json', description: 'Live R2 riscv/lean-os.json (Stage-1/2/3 ROMs [9 Wasm / 10 ledger / 12 QEMU], QEMU UART, security theorems).' },
   { uri: 'physproof://proofs', name: 'Kernel-Verified Proof Closures Manifest', mimeType: 'application/json', description: `Live R2 proofs/manifest.json (${COUNTS.proofs_total} nanoda_lib + con-ron lean4export v3.1.0 closures across PhysProof and physproof-system).` },
   { uri: 'physproof://chronicle', name: 'Epistemic Chronicle', mimeType: 'application/json', description: 'Live R2 head/chronicle.json (milestones, 4x5 E×B matrix, full-stack proof threads).' },
@@ -2039,7 +2055,7 @@ export const MCP_RESOURCES = [
   { uri: 'physproof://glossary', name: 'Full-Stack PhysProof Glossary & Concept DAG', mimeType: 'application/json', description: `Single-source ${COUNTS.glossary_terms}-entry glossary across 10 domains with layer/trustRing metadata, equations, scope traps, acyclic prereqs/next DAG, 6 guided curriculum trails, source links, and mutant/audit receipts.` },
   { uri: 'physproof://trust', name: '4-Repo TRUST-SCHEMA-v1 Contracts, Quorum & Live Trust Surface', mimeType: 'application/json', description: 'Unified 4-repo TRUST.md contracts paired with live lexer-verified trust_surface, kernel closure inventory, and epistemic quorum summary.' },
   { uri: 'physproof://epistemic', name: 'Prover-Independent Epistemic Manifest (in-toto v1.2 / SLSA v1.2)', mimeType: 'application/json', description: 'Content-addressed in-toto/SLSA attestation covering nanoda_lib/con-ron/con-leche quorum, Plane-1 Noetheron aggregate co-anchor records under predicate.noetheron_epistemology.co_anchors (per-closure predicate.epistemic.co_anchors arrays currently [] pending attachment), mitigated advisories, and Justification Logic defeaters.' },
-  { uri: 'physproof://metal', name: 'Consolidated Bare-Metal Workbench Manifest (physproof-system/metal/)', mimeType: 'application/json', description: 'Live /metal-status.json covering physproof-system/metal/ zero-dep Rust crates (18 crates on upstream main), RV64GC E1 PMP monitor, x86_64/AArch64 E0 strata, stage0-lrat-check, metal-smt, and Trace2FSM.' },
+  { uri: 'physproof://metal', name: 'Consolidated Bare-Metal Workbench Manifest (physproof-system/metal/)', mimeType: 'application/json', description: 'Live /metal-status.json covering physproof-system/metal/ zero-dep Rust crates, RV64GC E1 PMP monitor, x86_64/AArch64 E0 strata, stage0-lrat-check, metal-smt, and Trace2FSM.' },
   { uri: 'physproof://forge', name: 'Layer 6.5 PhysProof Forge Status Manifest', mimeType: 'application/json', description: 'Live /forge-status.json covering kernel_authority == 0, Gate-0 anti-Goodhart guards, mutation kill rate, zero-dep stdlib tests, and Wave 0-3 campaigns.' },
   { uri: 'physproof://bench', name: 'PhysProof-Bench Anti-Goodhart 3-Axis AI-for-Physics Arena', mimeType: 'application/json', description: 'Live /bench-v1.json 3-axis leaderboard (Kernel Purity, Blind 3-Mode /lean-audit, Dual-Kernel nanoda_lib + noetheron.wasm) across X_evolve, blind X_heldout, and planted fake-green controls.' },
   { uri: 'physproof://engine', name: 'Decoded PPLE v1 Autonomous Synthesis Engine Index', mimeType: 'application/json', description: 'Edge-decoded JSON projection of attested PPLE v1 engine.bin (MAP-Elites cells, Class A vs Class C episodes, CRC32 & Ed25519 metadata).' },
@@ -2397,7 +2413,7 @@ async function readSourceFromRepo(
     rawPath,
     repoParam: repoArg,
     shaParam: refArg,
-    userAgent: 'physproof-live/0.19.85 (+https://physproof.thisness.us)',
+    userAgent: 'physproof-live/0.19.86 (+https://physproof.thisness.us)',
   });
   if (!out.ok) {
     throw new Error(out.error.startsWith('upstream_') ? `source_${out.error}` : out.error);
@@ -2427,7 +2443,7 @@ async function readSourceFromRepo(
     total_lines: totalLines,
     start_line: startLine,
     end_line: endLine,
-    bytes: sliced.length,
+    bytes: new TextEncoder().encode(sliced).length,
     github_url: out.github_url,
     proxy_url: `${origin}/?src=${encodeURIComponent(out.path)}&repo=${encodeURIComponent(out.repo)}`,
     content: sliced,
@@ -2948,7 +2964,7 @@ export async function buildRoCrateDocument(
           'Mechanically generated RO-Crate 1.2 export of PhysProof 4-repo TRUST contracts, Lean 4 / nanoda_lib / con-ron / con-leche closure quorum, Plane-1 Noetheron aggregate co-anchor runs (per-closure predicate.epistemic.co_anchors currently [] pending attachment), and Autophysis epistemology manifest.',
         license: 'https://creativecommons.org/publicdomain/zero/1.0/',
         datePublished: published,
-        version: String(meta.head_sha || '').slice(0, 12) || '0.19.85',
+        version: String(meta.head_sha || '').slice(0, 12) || '0.19.86',
         hasPart: [
           { '@id': `${origin}/epistemic-manifest.json` },
           { '@id': `${origin}/rlvr-dossiers.jsonl` },
@@ -3231,7 +3247,7 @@ export async function buildDatasetsCatalog(
         wave_id: benchWaveId,
         run_mode: typeof benchDoc.run_mode === 'string' ? benchDoc.run_mode : null,
         trust_tier: typeof benchDoc.trust_tier === 'string' ? benchDoc.trust_tier : null,
-        kernel_authority: typeof benchDoc.kernel_authority === 'number' ? benchDoc.kernel_authority : 0,
+        kernel_authority: typeof benchDoc.kernel_authority === 'number' ? benchDoc.kernel_authority : null,
         targets_count: benchTargets,
         leaderboard_count: benchModels,
         required_blind_audit_modes: Array.isArray(benchDoc.required_blind_audit_modes)
@@ -3853,10 +3869,12 @@ export async function buildChangesSnapshot(
   const allPoints = Array.isArray(histRes.data?.points) ? histRes.data!.points! : [];
 
   let filteredMilestones = allMilestones;
+  let sinceDate = '';
   if (sinceRaw) {
     const low = sinceRaw.toLowerCase();
     const isIsoPrefix = /^\d{4}-\d{2}/.test(sinceRaw);
     if (isIsoPrefix) {
+      sinceDate = sinceRaw;
       filteredMilestones = allMilestones.filter((m) => String(m.date_utc || '') >= sinceRaw);
     } else {
       const idx = allMilestones.findIndex((m) => {
@@ -3864,15 +3882,25 @@ export async function buildChangesSnapshot(
         const hitCommit = commits ? Object.values(commits).some((v) => String(v || '').toLowerCase().startsWith(low)) : false;
         return String(m.id || '').toLowerCase() === low || hitCommit;
       });
-      filteredMilestones = idx >= 0 ? allMilestones.slice(0, idx + 1) : allMilestones;
+      if (idx >= 0) {
+        filteredMilestones = allMilestones.slice(0, idx + 1);
+        sinceDate = String(allMilestones[idx].date_utc || '');
+      } else {
+        // The commit of a sync between two milestones is only in the history.
+        const point = allPoints.find((p) =>
+          [p.physproof_sha, p.system_sha].some((v) => String(v || '').toLowerCase().startsWith(low))
+        );
+        sinceDate = point ? String(point.date_utc || '') : '';
+        filteredMilestones = sinceDate ? allMilestones.filter((m) => String(m.date_utc || '') >= sinceDate) : [];
+      }
     }
   }
 
-  let filteredPoints = allPoints;
-  if (sinceRaw && /^\d{4}-\d{2}/.test(sinceRaw)) {
-    const fp = allPoints.filter((p) => String(p.date_utc || '') >= sinceRaw);
-    if (fp.length) filteredPoints = fp;
-  }
+  const filteredPoints = !sinceRaw
+    ? allPoints
+    : sinceDate
+      ? allPoints.filter((p) => String(p.date_utc || '') >= sinceDate)
+      : [];
 
   const firstPt = filteredPoints[0] as { date_utc?: string; metrics?: Record<string, number | null> } | undefined;
   const lastPt = filteredPoints[filteredPoints.length - 1] as { date_utc?: string; metrics?: Record<string, number | null> } | undefined;
@@ -3890,6 +3918,7 @@ export async function buildChangesSnapshot(
     generated_at: new Date().toISOString(),
     head_sha: (metaRes.data?.head_sha as string) || histRes.data?.head_sha || null,
     since: sinceRaw || null,
+    ...(sinceRaw && !sinceDate ? { note: 'since matches no milestone and no commit in the history' } : {}),
     total_milestones: allMilestones.length,
     matched_milestones: filteredMilestones.length,
     milestones: filteredMilestones.slice(0, lim).map((m) => ({
@@ -4112,10 +4141,17 @@ async function executeMcpTool(
       '/data/proofs.json'
     );
     const repoFilter = typeof args.repo === 'string' ? args.repo.trim().toLowerCase() : '';
+    const repoLib = repoFilter.replace(/[^a-z0-9]/g, '');
     const qFilter = typeof args.query === 'string' ? args.query.trim().toLowerCase() : '';
     const list = (res.data?.proofs || [])
       .filter((p) => {
-        if (repoFilter && !`${p.tier || ''} ${p.module || ''} ${p.key || ''}`.toLowerCase().includes(repoFilter)) return false;
+        const lib = String(p.module || '').split('.')[0].toLowerCase();
+        if (repoLib === 'physproofsystem' || repoLib === 'system') {
+          // The repository physproof-system holds the ISA, OS, SoC and System libraries.
+          if (lib === 'physproof') return false;
+        } else if (/^physproof(isa|os|soc)?$/.test(repoLib)) {
+          if (lib !== repoLib) return false;
+        } else if (repoFilter && !`${p.tier || ''} ${p.module || ''} ${p.key || ''}`.toLowerCase().includes(repoFilter)) return false;
         if (qFilter && !JSON.stringify(p).toLowerCase().includes(qFilter)) return false;
         return true;
       })
@@ -4443,10 +4479,10 @@ async function executeMcpTool(
     if (doc.omnibus_summary) out.omnibus_summary = doc.omnibus_summary;
 
     const candidateFields = arrayFieldsBySuite[suiteKey];
-    const targetFields =
-      sectionRaw && sectionRaw !== 'all' && candidateFields.includes(sectionRaw)
-        ? [sectionRaw]
-        : candidateFields;
+    if (sectionRaw && sectionRaw !== 'all' && !candidateFields.includes(sectionRaw)) {
+      throw new Error(`invalid_lab_section:${sectionRaw}; valid sections for ${suiteKey}: all, ${candidateFields.join(', ')}`);
+    }
+    const targetFields = sectionRaw && sectionRaw !== 'all' ? [sectionRaw] : candidateFields;
     for (const f of targetFields) {
       if (Array.isArray(doc[f])) {
         out[f] = filterList(doc[f]);
@@ -4496,17 +4532,19 @@ async function executeMcpTool(
           bundle_sha256: p2.bundle_sha256 ?? null,
           systems_count: Object.keys(sysMap).length,
           systems: Object.fromEntries(
-            Object.entries(sysMap).map(([id, s]) => [
-              id,
-              {
-                title: s.title ?? s.name ?? id,
-                dim: s.dim ?? s.state_dim ?? null,
-                proof_key: s.proof_key ?? null,
-                pp_tag: s.pp_tag ?? null,
-                rom_bytes: s.rom_bytes ?? s.pcbm_bytes ?? null,
-                insns: s.insns ?? null,
-              },
-            ])
+            Object.entries(sysMap).map(([id, s]) => {
+              const rom = asRecord(asRecord(s.pcbm)?.rv64im);
+              return [
+                id,
+                {
+                  title: s.label ?? id,
+                  dim: s.dim ?? null,
+                  lean_module: s.lean_module ?? null,
+                  rom_bytes: rom?.pcbm_size_bytes ?? null,
+                  insns: rom?.instruction_count ?? null,
+                },
+              ];
+            })
           ),
           full_url: `${origin}/phase2-controllers.json`,
         };
@@ -4589,7 +4627,9 @@ async function executeMcpTool(
     const zeroExtSet = new Set<string>();
     if (gfRes.data?.modules) {
       for (const [mName, tuple] of Object.entries(gfRes.data.modules)) {
-        if (Array.isArray(tuple) && tuple.length >= 4 && Number(tuple[2]) === 0 && Number(tuple[3]) === 0) {
+        // tuple[4] lists direct external imports of any library, also those that the Mathlib and TauCeti counts leave out.
+        const [, , mathlib, tauceti, external] = Array.isArray(tuple) ? tuple : [];
+        if (Number(mathlib) === 0 && Number(tauceti) === 0 && Array.isArray(external) && external.length === 0) {
           zeroExtSet.add(mName);
         }
       }
@@ -4617,7 +4657,8 @@ async function executeMcpTool(
         is_permanent_sorry: permSorrys.has(modName),
         ...(incGrad ? { is_zero_external: zeroExtSet.has(modName) } : {}),
         axioms: Array.isArray(m.axioms) ? m.axioms : [],
-        constructivity: cons,
+        // 255 means that the module has no data declarations, so there is no percentage.
+        constructivity: Number(cons.constructive_pct) > 100 ? { ...cons, constructive_pct: null } : cons,
         topology: {
           blast_size: topo.blast_size ?? 0,
           reverse_blast_size: topo.reverse_blast_size ?? 0,
@@ -4637,6 +4678,25 @@ async function executeMcpTool(
     };
 
     const allKeys = Object.keys(moduleMetrics);
+    const netAudit = doc.networkAudit as Record<string, unknown> | undefined;
+    const extras = {
+      ...(gfRes.data?.summary ? { grad_frontier_summary: gfRes.data.summary, grad_frontier_url: `${origin}/grad-frontier.json` } : {}),
+      ...(args.include_network_audit !== false && netAudit
+        ? {
+            network_audit: {
+              schema: netAudit.schema,
+              reference: netAudit.reference,
+              non_plumbing_modules: netAudit.non_plumbing_modules,
+              total_direct_import_edges: netAudit.total_direct_import_edges,
+              transitive_redundancy_pct: netAudit.transitive_redundancy_pct,
+              median_scope_utilization_pct: netAudit.median_scope_utilization_pct,
+              folder_area_nmi_mean: netAudit.folder_area_nmi_mean,
+              louvain_modularity_mean: netAudit.louvain_modularity_mean,
+              top_type_hubs: Array.isArray(netAudit.top_type_hubs) ? netAudit.top_type_hubs.slice(0, 10) : [],
+            },
+          }
+        : {}),
+    };
     if (modFilter && Object.prototype.hasOwnProperty.call(moduleMetrics, modFilter)) {
       return {
         source: envRes.source,
@@ -4645,6 +4705,7 @@ async function executeMcpTool(
         matched_count: 1,
         exact_match: toRow(modFilter, moduleMetrics[modFilter]),
         modules: [toRow(modFilter, moduleMetrics[modFilter])],
+        ...extras,
       };
     }
 
@@ -4674,12 +4735,11 @@ async function executeMcpTool(
       if (sortBy === 'blast_size') return Number(row.topology.blast_size) || 0;
       if (sortBy === 'reverse_blast_size') return Number(row.topology.reverse_blast_size) || 0;
       if (sortBy === 'expr_dag_nodes') return Number((row.proof_mass as Record<string, unknown>).expr_dag_nodes) || 0;
-      if (sortBy === 'constructive_pct') return Number((row.constructivity as Record<string, unknown>).constructive_pct) || 0;
+      if (sortBy === 'constructive_pct') return Number((row.constructivity as Record<string, unknown>).constructive_pct ?? -1);
       return Number(row.topology.type_pagerank) || 0;
     };
     matched.sort((a, b) => metricVal(b) - metricVal(a));
 
-    const netAudit = doc.networkAudit as Record<string, unknown> | undefined;
     return {
       source: envRes.source,
       head_sha: doc.head_sha ?? null,
@@ -4689,22 +4749,7 @@ async function executeMcpTool(
       matched_count: matched.length,
       sort_by: sortBy,
       modules: matched.slice(0, lim),
-      ...(gfRes.data?.summary ? { grad_frontier_summary: gfRes.data.summary, grad_frontier_url: `${origin}/grad-frontier.json` } : {}),
-      ...(args.include_network_audit !== false && netAudit
-        ? {
-            network_audit: {
-              schema: netAudit.schema,
-              reference: netAudit.reference,
-              non_plumbing_modules: netAudit.non_plumbing_modules,
-              total_direct_import_edges: netAudit.total_direct_import_edges,
-              transitive_redundancy_pct: netAudit.transitive_redundancy_pct,
-              median_scope_utilization_pct: netAudit.median_scope_utilization_pct,
-              folder_area_nmi_mean: netAudit.folder_area_nmi_mean,
-              louvain_modularity_mean: netAudit.louvain_modularity_mean,
-              top_type_hubs: Array.isArray(netAudit.top_type_hubs) ? netAudit.top_type_hubs.slice(0, 10) : [],
-            },
-          }
-        : {}),
+      ...extras,
       full_url: `${origin}/env-manifest.json`,
       traversal_url: `${origin}/.well-known/graph`,
     };
@@ -4717,17 +4762,18 @@ async function executeMcpTool(
     const trailArg = typeof args.trail === 'string' ? args.trail.trim().toLowerCase() : '';
     const includeDag = args.include_dag !== false;
     const lim = Math.max(1, Math.min(GLOSSARY_ENTRIES.length, Number(args.limit) || 20));
+    const figures = glossaryMetrics((await readJsonR2OrAsset(env, request, 'head/meta.json', '/data/meta.json')).data);
     const fmtEntry = (e: (typeof GLOSSARY_ENTRIES)[number]) => ({
       id: e.id,
-      term: formatGlossaryProse(e.term),
+      term: formatGlossaryProse(e.term, figures),
       cat: e.cat,
       layer: e.layer,
       trust_ring: e.trustRing,
-      ...(e.eq ? { eq: formatGlossaryProse(e.eq) } : {}),
-      ...(e.trap ? { trap: formatGlossaryProse(e.trap) } : {}),
+      ...(e.eq ? { eq: formatGlossaryProse(e.eq, figures) } : {}),
+      ...(e.trap ? { trap: formatGlossaryProse(e.trap, figures) } : {}),
       aliases: e.aliases,
-      tech: formatGlossaryProse(e.tech),
-      intuition: formatGlossaryProse(e.intuition),
+      tech: formatGlossaryProse(e.tech, figures),
+      intuition: formatGlossaryProse(e.intuition, figures),
       sources: e.sources,
       docs: e.docs,
       view: e.view,
@@ -4807,13 +4853,13 @@ async function executeMcpTool(
       };
     }
 
-    const matched = searchDocsCatalog({ q: qArg, repo: repoArg, kind: kindArg, panel: panelArg, limit: lim });
+    const matched = searchDocsCatalog({ q: qArg, repo: repoArg, kind: kindArg, panel: panelArg, limit: ALL_DOCS.length });
     return {
       total_docs: ALL_DOCS.length,
       repos: Object.keys(REPO_SLUG),
       panels: Object.keys(PANEL_DOCS),
       matched_count: matched.length,
-      docs: matched.map(hydrateDoc),
+      docs: matched.slice(0, lim).map(hydrateDoc),
       ...(includeTrust ? { trust_contracts: TRUST_CONTRACTS.map(hydrateDoc) } : {}),
     };
   }
@@ -4885,7 +4931,7 @@ async function executeMcpTool(
         schema: doc.schema ?? null,
         commit_sha: doc.commit_sha ?? null,
         crate_count: doc.crate_count ?? null,
-        external_deps: doc.external_deps ?? 0,
+        external_deps: doc.external_deps ?? null,
         council_record: doc.council_record ?? null,
         isa: isas.find((x) => String(x.id || '').toLowerCase() === isaFilter) || null,
         full_url: `${origin}/metal-status.json`,
@@ -4904,7 +4950,7 @@ async function executeMcpTool(
     const doc = res.data || {};
     const section = typeof args.section === 'string' ? args.section.trim().toLowerCase() : 'summary';
     if (section === 'all') return { source: res.source, ...doc, full_url: `${origin}/forge-status.json` };
-    if (section === 'guards') return { source: res.source, kernel_authority: doc.kernel_authority ?? 0, guards: doc.guards ?? [], full_url: `${origin}/forge-status.json` };
+    if (section === 'guards') return { source: res.source, kernel_authority: doc.kernel_authority ?? null, guards: doc.guards ?? [], full_url: `${origin}/forge-status.json` };
     if (section === 'campaigns') return { source: res.source, campaigns: doc.campaigns ?? [], full_url: `${origin}/forge-status.json` };
     if (section === 'control') return { source: res.source, control: doc.control ?? [], full_url: `${origin}/forge-status.json` };
     if (section === 'wave2') return { source: res.source, wave2: doc.wave2 ?? [], full_url: `${origin}/forge-status.json` };
@@ -4917,9 +4963,9 @@ async function executeMcpTool(
       layer: doc.layer ?? null,
       head_sha: doc.head_sha ?? null,
       target_toolchain: doc.target_toolchain ?? null,
-      kernel_authority: doc.kernel_authority ?? 0,
-      autonomous_rsi_default_enabled: doc.autonomous_rsi_default_enabled ?? false,
-      core_runtime_zero_deps: doc.core_runtime_zero_deps ?? true,
+      kernel_authority: doc.kernel_authority ?? null,
+      autonomous_rsi_default_enabled: doc.autonomous_rsi_default_enabled ?? null,
+      core_runtime_zero_deps: doc.core_runtime_zero_deps ?? null,
       trust_contract: doc.trust_contract ?? null,
       counts: doc.counts ?? null,
       sim_memory: doc.sim_memory ?? null,
@@ -5004,9 +5050,10 @@ async function executeMcpTool(
       return true;
     });
     matched.sort((a, b) => (Number(b.gut_pci_score) || 0) - (Number(a.gut_pci_score) || 0));
+    const licenses = [...new Set(matched.map((r) => String(r.license_signal || 'unknown')))];
     return {
       source,
-      license: 'CC0-1.0:ai-train=yes',
+      license: licenses.length > 1 ? `mixed, see license_signal of each row: ${licenses.join(', ')}` : licenses[0] ?? null,
       total_rows: rows.length,
       matched_count: matched.length,
       rows: matched.slice(0, lim),
@@ -5116,8 +5163,8 @@ async function executeMcpTool(
       schema: doc.schema ?? 'physproof-bench/v1',
       wave_id: doc.wave_id ?? null,
       generated_at_utc: doc.generated_at_utc ?? null,
-      kernel_authority: doc.kernel_authority ?? 0,
-      trust_tier: doc.trust_tier ?? 'class_c_empirical_unverified_by_kernel',
+      kernel_authority: doc.kernel_authority ?? null,
+      trust_tier: doc.trust_tier ?? null,
       run_mode: doc.run_mode ?? null,
       scoring_weights: doc.scoring_weights ?? null,
       colab_verification: doc.colab_verification ?? null,
@@ -5139,28 +5186,32 @@ async function executeMcpTool(
 
 async function readMcpResource(uri: string, request: Request, env: Env): Promise<{ mimeType: string; text: string }> {
   const origin = new URL(request.url).origin;
+  const manifestText = (data: unknown): string => {
+    if (!data) throw new Error(`manifest_unavailable:${uri}`);
+    return JSON.stringify(data);
+  };
   if (uri === 'physproof://overview') {
     return { mimeType: 'application/json', text: JSON.stringify(await buildLiveOverviewData(request, env)) };
   }
   if (uri === 'physproof://meta') {
     const r = await readJsonR2OrAsset(env, request, 'head/meta.json', '/data/meta.json');
-    return { mimeType: 'application/json', text: JSON.stringify(r.data || {}) };
+    return { mimeType: 'application/json', text: manifestText(r.data) };
   }
   if (uri === 'physproof://silicon') {
     const r = await readJsonR2OrAsset(env, request, 'soc/manifest.json', '/data/soc.json');
-    return { mimeType: 'application/json', text: JSON.stringify(r.data || {}) };
+    return { mimeType: 'application/json', text: manifestText(r.data) };
   }
   if (uri === 'physproof://os') {
     const r = await readJsonR2OrAsset(env, request, 'riscv/lean-os.json', '/data/lean-os.json');
-    return { mimeType: 'application/json', text: JSON.stringify(r.data || {}) };
+    return { mimeType: 'application/json', text: manifestText(r.data) };
   }
   if (uri === 'physproof://proofs') {
     const r = await readJsonR2OrAsset(env, request, 'proofs/manifest.json', '/data/proofs.json');
-    return { mimeType: 'application/json', text: JSON.stringify(r.data || {}) };
+    return { mimeType: 'application/json', text: manifestText(r.data) };
   }
   if (uri === 'physproof://chronicle') {
     const r = await readJsonR2OrAsset(env, request, 'head/chronicle.json', '/data/chronicle.json');
-    return { mimeType: 'application/json', text: JSON.stringify(r.data || {}) };
+    return { mimeType: 'application/json', text: manifestText(r.data) };
   }
   if (uri === 'physproof://telemetry/summary') {
     return { mimeType: 'application/json', text: JSON.stringify(await buildTelemetrySummarySnapshot(env)) };
@@ -5173,12 +5224,14 @@ async function readMcpResource(uri: string, request: Request, env: Env): Promise
       readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/control-cert.json'),
       readJsonR2OrAsset<Record<string, unknown>>(env, request, 'control/phase2-controllers.json', '/data/phase2-controllers.json'),
     ]);
+    if (!r.data && !p2.data) throw new Error(`manifest_unavailable:${uri}`);
     return {
       mimeType: 'application/json',
-      text: JSON.stringify({ track5b_duffing: r.data || {}, phase2_controllers: p2.data || null }),
+      text: JSON.stringify({ track5b_duffing: r.data || null, phase2_controllers: p2.data || null }),
     };
   }
   if (uri === 'physproof://glossary') {
+    const figures = glossaryMetrics((await readJsonR2OrAsset(env, request, 'head/meta.json', '/data/meta.json')).data);
     return {
       mimeType: 'application/json',
       text: JSON.stringify({
@@ -5187,9 +5240,11 @@ async function readMcpResource(uri: string, request: Request, env: Env): Promise
         trails: GLOSSARY_TRAILS,
         entries: GLOSSARY_ENTRIES.map((e) => ({
           ...e,
-          term: formatGlossaryProse(e.term),
-          tech: formatGlossaryProse(e.tech),
-          intuition: formatGlossaryProse(e.intuition),
+          term: formatGlossaryProse(e.term, figures),
+          tech: formatGlossaryProse(e.tech, figures),
+          intuition: formatGlossaryProse(e.intuition, figures),
+          ...(e.eq ? { eq: formatGlossaryProse(e.eq, figures) } : {}),
+          ...(e.trap ? { trap: formatGlossaryProse(e.trap, figures) } : {}),
         })),
       }),
     };
@@ -5213,7 +5268,7 @@ async function readMcpResource(uri: string, request: Request, env: Env): Promise
         schema: 'TRUST-SCHEMA-v1',
         source: metaRes.source,
         head_sha: meta.head_sha ?? null,
-        exported_closures: Array.isArray(proofsRes.data?.proofs) ? proofsRes.data.proofs.length : COUNTS.proofs_total,
+        exported_closures: Array.isArray(proofsRes.data?.proofs) ? proofsRes.data.proofs.length : null,
         trust_surface: meta.trust_surface ?? null,
         trust_contracts_telemetry: meta.trust_contracts ?? null,
         epistemic_quorum_summary: ep
@@ -5235,19 +5290,19 @@ async function readMcpResource(uri: string, request: Request, env: Env): Promise
   }
   if (uri === 'physproof://epistemic') {
     const r = await readJsonR2OrAsset(env, request, 'head/epistemic_manifest.json', '/data/epistemic_manifest.json');
-    return { mimeType: 'application/json', text: JSON.stringify(r.data || {}) };
+    return { mimeType: 'application/json', text: manifestText(r.data) };
   }
   if (uri === 'physproof://metal') {
     const r = await readJsonR2OrAsset(env, request, 'head/metal-status.json', '/data/metal-status.json');
-    return { mimeType: 'application/json', text: JSON.stringify(r.data || {}) };
+    return { mimeType: 'application/json', text: manifestText(r.data) };
   }
   if (uri === 'physproof://forge') {
     const r = await readJsonR2OrAsset(env, request, 'forge/status.json', '/data/forge-status.json');
-    return { mimeType: 'application/json', text: JSON.stringify(r.data || {}) };
+    return { mimeType: 'application/json', text: manifestText(r.data) };
   }
   if (uri === 'physproof://bench') {
     const r = await readJsonR2OrAsset(env, request, 'forge/bench-v1.json', '/data/bench-v1.json');
-    return { mimeType: 'application/json', text: JSON.stringify(r.data || {}) };
+    return { mimeType: 'application/json', text: manifestText(r.data) };
   }
   if (uri === 'physproof://engine') {
     const payload = await readEngineDecodedData(env, origin, { include_cells: true, include_live_room: true, limit: 100 });
@@ -5255,11 +5310,11 @@ async function readMcpResource(uri: string, request: Request, env: Env): Promise
   }
   if (uri === 'physproof://grad-frontier') {
     const r = await readJsonR2OrAsset(env, request, 'head/grad-frontier.json', '/data/grad-frontier.json');
-    return { mimeType: 'application/json', text: JSON.stringify(r.data || {}) };
+    return { mimeType: 'application/json', text: manifestText(r.data) };
   }
   if (uri === 'physproof://citations') {
     const r = await readJsonR2OrAsset(env, request, 'head/citation-lock.json', '/data/citation-lock.json');
-    return { mimeType: 'application/json', text: JSON.stringify(r.data || {}) };
+    return { mimeType: 'application/json', text: manifestText(r.data) };
   }
   if (uri === 'physproof://datasets') {
     return { mimeType: 'application/ld+json', text: JSON.stringify(await buildDatasetsCatalog(request, env)) };
@@ -5296,7 +5351,7 @@ async function readMcpResource(uri: string, request: Request, env: Env): Promise
     if (!Object.prototype.hasOwnProperty.call(LAB_SUITE_CONFIG, suite)) throw new Error(`unknown_lab_suite:${suite}`);
     const cfg = LAB_SUITE_CONFIG[suite as LabSuiteKey];
     const r = await readJsonR2OrAsset(env, request, cfg.r2Key, cfg.assetPath);
-    return { mimeType: 'application/json', text: JSON.stringify(r.data || {}) };
+    return { mimeType: 'application/json', text: manifestText(r.data) };
   }
   if (uri.startsWith('physproof://builds/')) {
     const rest = uri.slice('physproof://builds/'.length);
@@ -5480,7 +5535,7 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
     return agentJsonResponse(
       {
         name: 'physproof-live-readonly-mcp',
-        version: '0.19.85',
+        version: '0.19.86',
         transport: 'streamable-http',
         stateless: true,
         read_only: true,
@@ -5594,7 +5649,7 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
           serverInfo: {
             name: 'physproof-live',
             title: 'PhysProof Live Observatory (Read-Only MCP)',
-            version: '0.19.85',
+            version: '0.19.86',
             websiteUrl: 'https://physproof.thisness.us/',
           },
           instructions:
@@ -5971,7 +6026,7 @@ export async function handleDiscoveryRoute(
           url: 'https://github.com/mischa-thisness/physproof-live',
           source: 'github',
         },
-        version: '0.19.85',
+        version: '0.19.86',
         remotes: [
           { type: 'streamable-http', url: 'https://mcp.physproof.thisness.us/' },
           { type: 'streamable-http', url: 'https://physproof.thisness.us/mcp' },
@@ -5991,7 +6046,7 @@ export async function handleDiscoveryRoute(
         serverInfo: {
           name: 'physproof-live',
           title: 'PhysProof Live Observatory (Read-Only MCP)',
-          version: '0.19.85',
+          version: '0.19.86',
           description:
             `Open, AI-welcoming read-only live MCP server (CC0-1.0 corpus · MIT stack · ai-train=yes) inspecting Lean 4 mathematical physics, raw Lean/Markdown sources, semantic graph cones, prover-independent quorum & Plane-1 Noetheron co-anchor records (per-closure co_anchors currently [] pending attachment), formally modelled Silicon RTL & bare-metal metal/, RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib/con-ron proofs, 13 #lab panels (incl. sweep, gap, magic & ym), ${COUNTS.citations} locked citations, RLVR JSONL corpus, Epistemic Chronicle, forever Live Feeds, and Cloudflare edge/agent telemetry.`,
           websiteUrl: `${origin}/`,
@@ -6062,6 +6117,9 @@ export async function handleDiscoveryRoute(
             { href: `${origin}/lab-sweep.json`, type: 'application/json', title: 'GPU Sweep Results (#lab/sweep)' },
             { href: `${origin}/lab-campaigns.json`, type: 'application/json', title: 'Empirical Grounding Campaigns & Measure Bridges Manifest' },
             { href: `${origin}/lab-v2.json`, type: 'application/json', title: 'Experimental Verification Multi-Lab v2 Index' },
+            { href: `${origin}/lab-magic.json`, type: 'application/json', title: 'Quantum Contextuality & Pure-Peano CIC_0 Farkas Lab Manifest' },
+            { href: `${origin}/lab-ym.json`, type: 'application/json', title: 'Constructive Yang-Mills, FMS Higgs & 3D Singer-Gribov Lab Manifest' },
+            { href: `${origin}/exhibits.json`, type: 'application/json', title: 'Curated Observatory Exhibits' },
             { href: `${origin}/proofs.json`, type: 'application/json', title: `${COUNTS.proofs_total} nanoda_lib + con-ron Kernel Proof Closures` },
             { href: `${origin}/tags.json`, type: 'application/json', title: 'PP-XXXX Tags & HeadlineScopeLedger' },
             { href: `${origin}/env-manifest.json`, type: 'application/json', title: 'Tier-2 Lean Environment Manifest & Semantic Edges' },
@@ -6133,7 +6191,7 @@ export async function handleDiscoveryRoute(
         description:
           `Read-only live formal verification observatory exposing Lean 4 mathematical physics, semantic graph traversal, prover-independent quorum & Plane-1 Noetheron co-anchor records, formally modelled Silicon RTL & bare-metal metal/, formally modelled RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib/con-ron proofs, 13 #lab panels (incl. sweep, gap, magic & ym), ${COUNTS.citations} citations, RLVR corpus, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.`,
         url: `${origin}/`,
-        version: '0.19.85',
+        version: '0.19.86',
         documentationUrl: `${origin}/llms-full.txt`,
         capabilities: {
           streaming: true,
@@ -6276,7 +6334,7 @@ export async function handleDiscoveryRoute(
     const fetched = await fetchAllowlistedSource({
       rawPath: 'CITATION.cff',
       repoParam: safeRepo,
-      userAgent: 'physproof-live/0.19.85 (+https://physproof.thisness.us)',
+      userAgent: 'physproof-live/0.19.86 (+https://physproof.thisness.us)',
     });
     const text = fetched.ok
       ? fetched.content
@@ -6302,7 +6360,7 @@ export async function handleDiscoveryRoute(
     const fetched = await fetchAllowlistedSource({
       rawPath: 'formalization.yaml',
       repoParam: safeRepo,
-      userAgent: 'physproof-live/0.19.85 (+https://physproof.thisness.us)',
+      userAgent: 'physproof-live/0.19.86 (+https://physproof.thisness.us)',
     });
     if (!fetched.ok) {
       return agentJsonResponse({ error: fetched.error, repo: safeRepo, path: 'formalization.yaml' }, fetched.status, {
@@ -6375,7 +6433,7 @@ export async function handleDiscoveryRoute(
         openapi: '3.1.0',
         info: {
           title: 'PhysProof Live Read-Only Observatory API',
-          version: '0.19.85',
+          version: '0.19.86',
           description:
             'Open, AI-welcoming read-only live data, Lean 4 source proxy, telemetry, forever append-only feeds (JSON/NDJSON/SSE), formally modelled Silicon RTL, formally modelled RISC-V OS, Track 3/5/Pi/Zeta labs, and Lean 4 mathematical physics corpus APIs for PhysProof Live (CC0-1.0 / MIT · ai-train=yes · TDM-Reservation: 0).',
           license: { name: 'MIT / CC0-1.0' },
@@ -6395,7 +6453,7 @@ export async function handleDiscoveryRoute(
                 { name: 'limit', in: 'query', schema: { type: 'integer' } },
                 { name: 'after_seq', in: 'query', schema: { type: 'integer' } },
                 { name: 'before_seq', in: 'query', schema: { type: 'integer' } },
-                { name: 'kind', in: 'query', schema: { type: 'string', enum: ['thinking', 'tool', 'lean', 'status'] } },
+                { name: 'kind', in: 'query', schema: { type: 'string', enum: ['thinking', 'tool', 'lean', 'status', 'dispatch'] } },
                 { name: 'module', in: 'query', schema: { type: 'string' }, description: 'Lean module prefix filter for log=live' },
                 { name: 'q', in: 'query', schema: { type: 'string' }, description: 'Case-insensitive substring filter for log=live' },
                 { name: 'since_ts', in: 'query', schema: { type: 'integer' }, description: 'Epoch-ms lower timestamp filter for log=live' },
@@ -6406,7 +6464,7 @@ export async function handleDiscoveryRoute(
           },
           '/ai.txt': { get: { summary: 'Explicit AI, crawler, spider & LLM training welcome policy (Allow: *)', responses: { '200': { description: 'Plain-text AI welcome policy' } } } },
           '/.well-known/tdmrep.json': { get: { summary: 'W3C TDM Reservation Protocol opt-in (tdm-reservation: 0)', responses: { '200': { description: 'JSON TDMRep manifest' } } } },
-          '/llms-full.txt': { get: { summary: `Live edge-rendered complete single-GET Markdown/text dossier across all layers (Lean tags/scopes, ${COUNTS.proofs_total} proofs, Silicon, OS, Control, all Empirical/Pi/Zeta Labs, 20 Area Dossiers, Chronicle, Live Status & Telemetry)`, responses: { '200': { description: 'Complete text/plain dossier' } } } },
+          '/llms-full.txt': { get: { summary: `Live edge-rendered complete single-GET Markdown/text dossier across all layers (Lean tags/scopes, ${COUNTS.proofs_total} proofs, Silicon, OS, Control, all Empirical/Pi/Zeta Labs, ${DOSSIER_AREAS.length} Area Dossiers, Chronicle, Live Status & Telemetry)`, responses: { '200': { description: 'Complete text/plain dossier' } } } },
           '/meta.json': { get: { summary: 'Live Lean corpus metadata, stats, areas, and lexer-verified trust_surface', responses: { '200': { description: 'JSON metadata' } } } },
           '/epistemic-manifest.json': { get: { summary: 'Prover-independent in-toto v1.2 / SLSA v1.2 epistemic manifest (nanoda_lib/con-ron/con-leche quorum, Plane-1 Noetheron co-anchor records [per-closure co_anchors currently [] pending attachment], advisories, defeaters)', responses: { '200': { description: 'JSON epistemic manifest' } } } },
           '/ro-crate-metadata.json': { get: { summary: 'RO-Crate 1.2 scientific provenance JSON-LD metadata', responses: { '200': { description: 'JSON-LD RO-Crate metadata' } } } },
@@ -6426,7 +6484,7 @@ export async function handleDiscoveryRoute(
           '/proofs.json': { get: { summary: `${COUNTS.proofs_total} curated lean4export v3.1.0 proof closures manifest verified by nanoda_lib + con-ron`, responses: { '200': { description: 'JSON proofs manifest' } } } },
           '/lean-os.json': { get: { summary: 'Verified RISC-V rv64gc OS ROMs (9 Wasm / 10 ledger / 12 QEMU), QEMU UART outputs & security theorems', responses: { '200': { description: 'JSON OS manifest' } } } },
           '/soc.json': { get: { summary: 'Formally Modelled Silicon RTL & pure-CIC_0 CMOS0 manifest (54 SoC & integration + 111 Cmos0 + 23 CmosBridge theorems, 21/21 mutants, 11/11 yosys equiv, ECP5 PPA, 15-entry SiliconScopeLedger SOC-001..SOC-015)', responses: { '200': { description: 'JSON SoC manifest' } } } },
-          '/metal-status.json': { get: { summary: 'Consolidated physproof-system/metal/ bare-metal enclave workbench manifest (18 zero-dep crates on upstream main, RV64GC E1 vs x86_64/AArch64 E0)', responses: { '200': { description: 'JSON metal workbench status' } } } },
+          '/metal-status.json': { get: { summary: 'Consolidated physproof-system/metal/ bare-metal enclave workbench manifest (zero-dep Rust crates, RV64GC E1 vs x86_64/AArch64 E0)', responses: { '200': { description: 'JSON metal workbench status' } } } },
           '/noetheron-fixtures.json': { get: { summary: 'Noetheron Plane-1 binary parity & negative-control verification fixtures', responses: { '200': { description: 'JSON Noetheron fixtures' } } } },
           '/forge-status.json': { get: { summary: 'Layer 6.5 physproof-forge status manifest (kernel_authority == 0, Gate-0 guards, mutation kill rates, stdlib tests, campaigns)', responses: { '200': { description: 'JSON Forge status' } } } },
           '/bench-v1.json': { get: { summary: 'PhysProof-Bench Anti-Goodhart 3-Axis AI-for-Physics Arena leaderboard (Kernel Purity, Blind 3-Mode /lean-audit, Dual-Kernel nanoda_lib + noetheron.wasm, planted fake-green traps)', responses: { '200': { description: 'JSON PhysProof-Bench v1 arena manifest' } } } },
@@ -6679,8 +6737,10 @@ export async function handleLlmsFullText(request: Request, env: Env): Promise<Re
     const label = String(t.label || t.title || t.summary || '').trim();
     const mod = String(t.module || '').trim();
     const decl = String(t.decl || t.declaration || '').trim();
-    const grade = String(t.scope_grade || t.grade || '').trim();
-    const refs = Array.isArray(t.refs) ? (t.refs as string[]).slice(0, 4).join(', ') : '';
+    const grade = String(asRecord(t.scope)?.grade || '').trim();
+    const refs = Array.isArray(t.refs)
+      ? (t.refs as Array<Record<string, unknown>>).slice(0, 4).map((r) => `${r.kind || ''} ${r.id || ''}`.trim()).join(', ')
+      : '';
     const bits = [
       mod ? `\`${mod}\`` : '',
       decl ? `\`${decl}\`` : '',
@@ -6715,7 +6775,7 @@ export async function handleLlmsFullText(request: Request, env: Env): Promise<Re
   const socLedger = Array.isArray(soc.silicon_scope_ledger) ? (soc.silicon_scope_ledger as Array<Record<string, unknown>>) : [];
   lines.push(`### 3. Formally Modelled Silicon RTL (\`PhysProofSoC\` ${soc.version || ''} · \`/soc.json\`)`);
   lines.push(
-    `- **Kernel Theorems**: ${socAx.theorem_count ?? '?'} (passed=${socAx.passed ?? true}) · **Hardware Mutants Killed**: ${socMut.killed_count ?? '?'}/${socMut.total_count ?? '?'} · **Yosys Equiv**: ${socEda?.yosys_equiv?.status || '?'} · **Lattice ECP5**: ${socEda?.yosys_ecp5?.status || '?'}`
+    `- **Kernel Theorems**: ${socAx.theorem_count ?? '?'} (passed=${socAx.passed ?? '?'}) · **Hardware Mutants Killed**: ${socMut.killed_count ?? '?'}/${socMut.total_count ?? '?'} · **Yosys Equiv**: ${socEda?.yosys_equiv?.status || '?'} · **Lattice ECP5**: ${socEda?.yosys_ecp5?.status || '?'}`
   );
   if (socLedger.length) {
     lines.push(`- **SiliconScopeLedger (${socLedger.length} boundaries)**:`);
@@ -6733,7 +6793,7 @@ export async function handleLlmsFullText(request: Request, env: Env): Promise<Re
   const secThms = Array.isArray(os.security_theorems) ? (os.security_theorems as Array<Record<string, unknown>>) : [];
   lines.push(`### 4. Verified RISC-V \`rv64gc\` OS (\`PhysProofOS\` · \`/lean-os.json\`)`);
   lines.push(
-    `- **Stage**: ${os.stage || '?'} · **Lean**: ${os.lean_version || '?'} · **Sorrys**: ${os.sorrys ?? 0} · **QEMU UART**: \`${String(os.qemu_stage3_uart || os.qemu_uart || '').trim()}\``
+    `- **Stage**: ${os.stage || '?'} · **Lean**: ${os.lean_version || '?'} · **Sorrys**: ${os.sorrys ?? '?'} · **QEMU UART**: \`${String(os.qemu_stage3_uart || os.qemu_uart || '').trim()}\``
   );
   for (const [rk, rv] of Object.entries(roms)) {
     if (!rv || typeof rv !== 'object') continue;
@@ -6744,7 +6804,7 @@ export async function handleLlmsFullText(request: Request, env: Env): Promise<Re
   if (secThms.length) {
     lines.push(`- **Security Theorems (${secThms.length})**:`);
     for (const st of secThms) {
-      lines.push(`  - \`${st.name || st.decl || '?'}\`${st.summary ? ` — ${st.summary}` : ''}`);
+      lines.push(`  - \`${st.name || st.decl || '?'}\`${st.property ? ` — ${st.property}` : ''}`);
     }
   }
   lines.push(``);
@@ -6780,7 +6840,7 @@ export async function handleLlmsFullText(request: Request, env: Env): Promise<Re
       `- **Dual Kernel Bounds**: Fixed-Horizon Biased Elkouss-Wehner \`p <= ${inf.fixed_horizon?.p_bound ?? 0.039175}\` (\`τ=${inf.fixed_horizon?.tau_display ?? '1.08e-5'}\`) · Setting-Conditional DyadicLBInt Ville \`W_245 >= ${inf.anytime_ville?.wealth_lb ?? 5.2367}, p <= ${inf.anytime_ville?.p_ville_bound ?? 0.191}\``
     );
     lines.push(
-      `- **Trust & Causal Firewall**: \`causal_status=${labDoc.causal_status || 'RetrospectiveCanonical'}\` · \`heraldingFilterKernelChecked=${Boolean(tcb.heralding_filter_kernel_checked)}\` · \`nanoda_lib\` closure \`${prf.url || '/proof-hensen2015_e4.ndjson.gz'}\` (${prf.decls_checked ?? 928} decls, axioms \`[propext]\`)`
+      `- **Trust & Causal Firewall**: \`causal_status=${labDoc.causal_status || 'RetrospectiveCanonical'}\` · \`heraldingFilterKernelChecked=${Boolean(tcb.heralding_filter_kernel_checked)}\` · \`nanoda_lib\` closure \`${prf.url || '/proof-hensen2015_e4.ndjson.gz'}\` (${prf.decls_checked ?? '?'} decls, axioms \`${Array.isArray(prf.expected_axioms) ? `[${prf.expected_axioms.join(', ')}]` : '?'}\`)`
     );
     lines.push(``);
   }
@@ -6830,7 +6890,7 @@ export async function handleLlmsFullText(request: Request, env: Env): Promise<Re
     lines.push(`- **Thread ${th.tag || th.id || '?'}** — ${th.title || ''}${th.summary ? `: ${th.summary}` : ''}`);
   }
   for (const ms of milestones.slice(0, 12)) {
-    lines.push(`- **${ms.id || '?'}** (${ms.date || ''}) — ${ms.title || ''}${ms.headline ? `: ${ms.headline}` : ''}`);
+    lines.push(`- **${ms.id || '?'}** (${ms.date_utc || '?'}) — ${ms.title || ''}${ms.summary ? `: ${ms.summary}` : ''}`);
   }
   lines.push(``);
 

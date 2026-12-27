@@ -561,7 +561,7 @@ export class TelemetryHub extends DurableObject<Env> {
   private persistSessionAgg(): void {
     if (!this.sessionAgg) return;
     this.ctx.storage.sql.exec(
-      `INSERT INTO kv_state (k, v) VALUES ('hub_session_agg_v1', ?)
+      `INSERT INTO kv_state (k, v) VALUES ('hub_session_agg_v2', ?)
        ON CONFLICT(k) DO UPDATE SET v = excluded.v`,
       JSON.stringify(this.sessionAgg)
     );
@@ -570,7 +570,7 @@ export class TelemetryHub extends DurableObject<Env> {
   private invalidateSessionAgg(): void {
     this.sessionAgg = null;
     this.ctx.storage.sql.exec(
-      `INSERT INTO kv_state (k, v) VALUES ('hub_session_agg_v1', '{"v":0}')
+      `INSERT INTO kv_state (k, v) VALUES ('hub_session_agg_v2', '{"v":0}')
        ON CONFLICT(k) DO UPDATE SET v = excluded.v`
     );
   }
@@ -581,7 +581,7 @@ export class TelemetryHub extends DurableObject<Env> {
     }
     if (!this.sessionAgg) {
       const row = this.ctx.storage.sql
-        .exec<{ v: string }>("SELECT v FROM kv_state WHERE k = 'hub_session_agg_v1'")
+        .exec<{ v: string }>("SELECT v FROM kv_state WHERE k = 'hub_session_agg_v2'")
         .toArray()[0];
       if (row) {
         try {
@@ -797,6 +797,9 @@ export class TelemetryHub extends DurableObject<Env> {
       );
       return { ok: true, sid, seq: 0, should_archive: false };
     }
+
+    // After a restart the totals must be loaded before this event is stored, or they would miss it.
+    this.ensureSessionAgg();
 
     let mergedClient: Record<string, unknown> = {};
     if (existing) {
@@ -1288,7 +1291,7 @@ export class TelemetryHub extends DurableObject<Env> {
             r.subgroups ? 1 : 0,
             s(r.colo || 'DEV', 16),
             s(r.country || 'XX', 16),
-            s(r.http_proto || 'HTTP/3', 24),
+            s(r.http_proto || 'unknown', 24),
             n(r.ttfb_ms),
             n(r.cold_boot_ms),
             n(r.wasm_us),
@@ -1344,6 +1347,8 @@ export class TelemetryHub extends DurableObject<Env> {
     const isBackward = typeof opts.before_seq === 'number' && opts.before_seq > 0;
     const isForward = !isBackward && typeof opts.after_seq === 'number' && opts.after_seq >= 0;
     const cursor = isBackward ? opts.before_seq : isForward ? opts.after_seq : undefined;
+    // An empty forward page hands the caller's own cursor back, so that polling with it goes on from there.
+    const emptyNextAfter = isForward ? Math.floor(opts.after_seq!) : 0;
     const rawWindow = this.ctx.storage.sql
       .exec<StoredTelemetryEvent>(
         `SELECT ${cols} FROM telemetry_events ${isBackward ? 'WHERE seq < ?' : isForward ? 'WHERE seq > ?' : ''}
@@ -1367,7 +1372,7 @@ export class TelemetryHub extends DurableObject<Env> {
         has_more_before: events.length > 0 && bounds.first_seq > 0 && minSeqInPage > bounds.first_seq,
         has_more_after: events.length > 0 && bounds.latest_seq > 0 && maxSeqInPage < bounds.latest_seq,
         next_before_seq: Number.isFinite(minSeqInPage) ? minSeqInPage : 0,
-        next_after_seq: maxSeqInPage,
+        next_after_seq: maxSeqInPage || emptyNextAfter,
         events,
       };
     }
@@ -1401,7 +1406,7 @@ export class TelemetryHub extends DurableObject<Env> {
         (matched.length > lim && isForward) ||
         (windowLastSeq > 0 && bounds.latest_seq > 0 && nextAfterSeq < bounds.latest_seq),
       next_before_seq: nextBeforeSeq,
-      next_after_seq: nextAfterSeq,
+      next_after_seq: nextAfterSeq || emptyNextAfter,
       events,
       filtered: true,
       scanned_window: rawWindow.length,

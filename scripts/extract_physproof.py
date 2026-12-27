@@ -28,6 +28,7 @@ import subprocess
 import sys
 import time
 import tomllib
+import unicodedata
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -376,19 +377,52 @@ def _unescape_lean_string(raw: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
-def _clean_bib_value(raw: str) -> str:
+# LaTeX commands in `references.bib` and the characters they stand for. Any other command stays as it is.
+_TEX_SYMBOLS = {
+    **{name: chr(0x3B1 + i) for i, name in enumerate(
+        "alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho varsigma sigma tau upsilon phi chi psi omega".split()
+    )},
+    "Gamma": "Γ", "Delta": "Δ", "Theta": "Θ", "Lambda": "Λ", "Xi": "Ξ", "Pi": "Π", "Sigma": "Σ", "Phi": "Φ", "Psi": "Ψ", "Omega": "Ω",
+    "l": "ł", "L": "Ł", "o": "ø", "O": "Ø", "aa": "å", "AA": "Å", "ae": "æ", "AE": "Æ", "oe": "œ", "OE": "Œ", "ss": "ß", "i": "ı", "j": "ȷ",
+    "to": "→", "dots": "…", "ldots": "…", "times": "×", "infty": "∞",
+}
+_TEX_ACCENTS = {
+    "'": "\u0301", "`": "\u0300", '"': "\u0308", "^": "\u0302", "~": "\u0303", "=": "\u0304", ".": "\u0307",
+    "u": "\u0306", "v": "\u030c", "H": "\u030b", "c": "\u0327", "k": "\u0328", "d": "\u0323", "b": "\u0331", "r": "\u030a",
+}
+
+
+def _tex_accent(m: re.Match[str]) -> str:
+    letter = m.group(3).lstrip("\\")  # an accent takes the place of the dot, so `\'{\i}` is í
+    return unicodedata.normalize("NFC", letter + _TEX_ACCENTS[m.group(1) or m.group(2)])
+
+
+def _bib_text(raw: str, *, for_hash: bool = False) -> str:
+    """A value of `references.bib` as plain text.
+
+    PhysProof's citation_lock.json stores a hash of each title and author in the form that `for_hash` gives. That form
+    drops accents and garbles some commands (`\\beta` becomes `eta`), so it must neither change nor be shown.
+    """
     s = raw.strip()
     if (s.startswith("{") and s.endswith("}")) or (s.startswith('"') and s.endswith('"')):
         s = s[1:-1].strip()
     # Clean common LaTeX escapes and protective braces
     s = s.replace("--", "–").replace(r"\&", "&").replace(r"\%", "%").replace(r"\_", "_")
-    s = re.sub(r"\\['`\"^~=.uvHcdbrt]\{?([A-Za-z])\}?", r"\1", s)
+    if for_hash:
+        s = re.sub(r"\\['`\"^~=.uvHcdbrt]\{?([A-Za-z])\}?", r"\1", s)
+        s = re.sub(r"[{}]", "", s)
+        return re.sub(r"\s+", " ", s).strip()
+    # An accent named by a letter, such as `\v c` or `\c{c}`, needs a space or a brace, or it is the start of a longer command.
+    s = re.sub(r"""\\(?:(['`"^~=.])|([uvHckdbr])(?=[\s{]))\s*\{?(\\[ij]\b|[A-Za-z])\}?""", _tex_accent, s)
+    s = re.sub(r"\\(?:mathrm|mathbf|mathit|mathcal|text|textrm|textit|textbf|emph)\b\s*", "", s)
+    s = re.sub(r"\\mathbb\s*\{?([CHNPQRZ])\}?", lambda m: dict(zip("CHNPQRZ", "ℂℍℕℙℚℝℤ"))[m.group(1)], s)
+    s = re.sub(r"\\([A-Za-z]+)", lambda m: _TEX_SYMBOLS.get(m.group(1), m.group(0)), s)
     s = re.sub(r"[{}]", "", s)
     return re.sub(r"\s+", " ", s).strip()
 
 
-def extract_bibtex(repo: Path) -> tuple[dict[str, dict[str, str]], dict[str, str], dict[str, str]]:
-    """Parse root `references.bib` (or `docs/references.bib`) using stdlib only."""
+def extract_bibtex(repo: Path, *, for_hash: bool = True) -> tuple[dict[str, dict[str, str]], dict[str, str], dict[str, str]]:
+    """Parse root `references.bib` (or `docs/references.bib`) using stdlib only. `for_hash` is explained at `_bib_text`."""
     bib_path = repo / "references.bib"
     if not bib_path.is_file():
         bib_path = repo / "docs" / "references.bib"
@@ -487,7 +521,7 @@ def extract_bibtex(repo: Path) -> tuple[dict[str, dict[str, str]], dict[str, str
                     pos += 1
                     continue
                 break
-            cleaned = " ".join(_clean_bib_value(vp) for vp in val_parts if vp.strip()).strip()
+            cleaned = " ".join(_bib_text(vp, for_hash=for_hash) for vp in val_parts if vp.strip()).strip()
             if cleaned:
                 fields[fname] = cleaned
 
@@ -678,10 +712,10 @@ def extract_formalization_yaml(repo: Path) -> tuple[dict[str, Any], dict[str, An
         return {}, {}
     try:
         doc = parse_yaml_compat(fy_path.read_text(encoding="utf-8", errors="replace"))
-    except Exception:
-        return {}, {}
-    if not isinstance(doc, dict):
-        return {}, {}
+    except Exception as err:
+        raise SystemExit(f"{fy_path} is not valid YAML: {err}") from None
+    if not isinstance(doc, dict) or not doc:
+        raise SystemExit(f"{fy_path} contains no fields")
 
     project = doc.get("project") if isinstance(doc.get("project"), dict) else {}
     classification = doc.get("classification") if isinstance(doc.get("classification"), dict) else {}
@@ -2143,7 +2177,7 @@ def main() -> None:
             break
 
     perm_sorry_mods, perm_sorry_source = extract_permanent_sorry_modules(repo)
-    bib_map, doi_to_key, arxiv_to_key = extract_bibtex(repo)
+    bib_map, doi_to_key, arxiv_to_key = extract_bibtex(repo, for_hash=False)
     formalization_full, formalization_compact = extract_formalization_yaml(repo)
 
     lean_files: list[tuple[Path, str, str, bool]] = []
@@ -2754,8 +2788,9 @@ def main() -> None:
             for pk, pv in prev_pred.items():
                 if pk not in ("buildDefinition", "runDetails", "epistemic"):
                     prev_extra_pred[pk] = pv
-        except Exception:
-            pass
+        except (ValueError, AttributeError) as err:
+            # Parts of the manifest exist nowhere else, so a new one must not be written over a damaged one.
+            raise SystemExit(f"{baseline_manifest_p} can't be read, and parts of it are carried over: {err}. Restore it first.") from None
 
     proof_checks_p = Path(args.proof_checks) if args.proof_checks else repo_root_live / "public" / "data" / "proof-checks.json"
     arena_data = {

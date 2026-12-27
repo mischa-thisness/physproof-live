@@ -26,14 +26,16 @@ const VIEWS = [
     root: '#riscv-view',
     files: ['lean-os.json'],
     built: '.rv-word',
-    own: /(?<=^#rv-status .*)(PC 0x\w+…|[\d,]+ cyc)|(?<=^(#rv-reg-delta|\.insp-v) \| ).*/g,
+    // The emulator counts steps, traps, PMP checks and page walks itself, and it names the cause of a trap.
+    own: /(?<=^#rv-status .*)(PC 0x\w+…|[\d,]+ cyc)|(?<=^(#rv-reg-delta|\.insp-v) \| ).*|(?<=^#rv-now-(step|traps) \| )\d+\/\d+$|(?<=^#rv-now-trap \| )\d+ \([^)]*\) @ 0x[\da-f]+$|(?<=^(#rv-now-(pmp|walks) \| |\.rv-fault-tag \| TRAP mcause=))\d+$/g,
   },
   {
     hash: 'journal',
     root: '#journal-view',
     files: ['chronicle.json', 'history.json'],
     built: '.j-thread-card',
-    own: /\d+ lab · \d+ chip|\d+ B3 chip · \d+ E3 lab|\d+ Dual B3\+E3|[\d,]+ Lean modules · [\d,]+ theorems · [\d.]+%⊤|(?<=^\.vk-(goal-val|bar-svg) .*)\/ [\d,]+$|(?<=^(#j-frontier-mod-cnt|#journal-areas-pill|\.j-eb-tot-lbl|\.eb-cell-\w+( aria-label)?|\.v) \| ).*/g,
+    // It counts the rows of the index and of its filters itself; the text of a commit link is a hash.
+    own: /(?<=^(#j-frontier-mod-cnt|#journal-areas-pill|\.j-kpi-row|\.j-area-n|\.j-front-v|\.j-eb-tot-lbl|\.eb-cell-\w+(-\w+)?( aria-label)?|\.eb-cell-count) \| ).*|(?<=^\.j-count \| )\d+$|(?<=^\.j-prov-link \| )[\da-f]{7}$/g,
   },
   {
     hash: 'graph',
@@ -61,7 +63,6 @@ const VIEWS = [
     root: '.lab-ym-panel',
     files: ['lab-ym.json'],
     built: '.ym-cert-card',
-    own: /(?<=^\.ym-claim-code \| ).*|(?<=^\.ym-note \| ).*|(?<=^\.ym-list \| ).*|(?<=^\.ym-sub \| ).*|(?<=^\.ym-title \| ).*|(?<=^\.ym-badge \| ).*/g,
   },
   { hash: 'lab/sweep', root: '.lab-sweep-panel', files: ['lab-sweep.json'], built: '.lsw-canary-row', tabs: '.lsw-btp-btn' },
   {
@@ -72,7 +73,7 @@ const VIEWS = [
     tabs: '.lv2-lens-btn',
     own: /(?<=OMNIBUS LEDGER )\(.*|\d+(?= PREDICTIONS$)|(?<=^\.(lv2-exp-name|vk-leg-val|lv2-chip-btn) \| ).*|(?<=^\.lv2-svg-lbl \| )\d+$/g,
   },
-  { hash: 'verify', root: '#kernel-drawer', files: ['proofs.json'], built: '.vk-hdr-sub', own: /\d+ with a size/g },
+  { hash: 'verify', root: '#kernel-drawer', files: ['proofs.json'], built: '.k-sum', own: /\d+ with a size/g },
   { hash: 'exhibits', root: '#lab-exhibits-panel', files: ['exhibits.json'], built: '.exh-idx' },
   { hash: 'lab/exhibits', root: '#lab-exhibits-panel', files: ['exhibits.json'], built: '.exh-idx' },
   ...['almost-discovery', 'dark-energy', 'eleven-broken-chips', 'signed-byte-fix', 'price-of-forgetting', 'three-ym-traps'].map((slug) => ({
@@ -94,7 +95,8 @@ const VIEWS = [
     root: '#mod-dossier',
     files: ['dossier-targets.json'],
     built: '.md-v3-dot-p',
-    own: /\d+ custom axioms? · tainted.*|(?<=Compiled Lean 4 theorem module · ).*/g,
+    // Depth comes from physproof.bin, and the use counts of importers from graph.bin.
+    own: /\d+ custom axioms? · tainted.*|(?<=Compiled Lean 4 theorem module · ).*|(?<=^\.md-depth \| )L\d+$|(?<=^\.md-bin \| )\d+\+?$/g,
   },
   {
     hash: 'telemetry',
@@ -118,7 +120,7 @@ const VIEWS = [
 ];
 // The same for every view: axis labels, the frame rate, the test server's address and answers, and the labels of the
 // fullscreen buttons, which copy a heading before its figures are there.
-const OWN = /(?<=^\.(vk-y-tick|f-max-btn)( \S+)? \| ).*|\d+ FPS|https?:\/\/\S+|HTTP \d+|(?<=SYNCED )[\d:]+/g;
+const OWN = /(?<=^\.(vk-y-tick|exh-tick|f-max-btn)( \S+)? \| ).*|\d+ FPS|https?:\/\/\S+|HTTP \d+|(?<=SYNCED )[\d:]+/g;
 const VERDICT = /✓| \| (KERNEL )?(PASS|VERIFIED|PROVED|KILLED|SHIELDED|CERTIFIED|CLOSED|ACCEPTED|ADMITTED|CLEAN)( [·(✓—]|$)/;
 /** Whether a number can hardly be the same by chance: at least four digits, no year and no power of two. */
 const isTelling = (n) => String(n).replace(/\D/g, '').replace(/^0+|0+$/g, '').length > 3 && !(n >= 1900 && n < 2100) && !Number.isInteger(Math.log2(n));
@@ -346,7 +348,7 @@ test('every view in Chrome, by click and by address: scripts, style sheets and W
     await press('#tab-lab');
     await pressTabs('#lab-view');
     for (const selector of [
-      '#ctrl-verify-all', '[data-tip-key="journal.copy_svg"]', '#live-toggle', '[data-lf-cat="dispatch"]', '#verify-toggle', '#lab-tab-exhibits', '#lab-exhibits-panel .exh-card', '#exh-back',
+      '#ctrl-verify-all', '.j-log .j-open', '[data-tip-key="journal.copy_svg"]', '#live-toggle', '[data-lf-cat="dispatch"]', '#verify-toggle', '#lab-tab-exhibits', '#lab-exhibits-panel .exh-card', '#exh-back',
       '#vendor-toggle', '#mfp-whatif-btn', '#footer-docs-btn', 'footer [data-doc-path]', '#glossary-link', '#tab-graph', '#graph-3d-alpha', '#tab-index', '#hud-expand', '#hud-cell-pillars', '#pillars-close', '.vrow',
     ]) await press(selector);
     await cdp.evalJs(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }))`);

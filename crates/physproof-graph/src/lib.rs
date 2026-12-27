@@ -168,7 +168,7 @@ static mut G: GraphState = GraphState {
     z_clip_min: -1e6,
     z_clip_max: 1e6,
     max_layer: 1,
-    max_blast: 1,
+    max_blast: 0,
     max_loc: 1000,
     top_culprit: -1,
     project_total: 0,
@@ -215,7 +215,7 @@ unsafe fn rd_f32(base: usize, off: usize) -> f32 {
     f32::from_bits(unsafe { rd_u32(base, off) })
 }
 
-/// Fast `#![no_std]` IEEE-754 log2(x) for x > 0 (sufficient to <1e-4 for visual radius/heat normalization).
+/// Fast `#![no_std]` IEEE-754 log2(x) for x > 0 (absolute error up to 8e-3, enough for visual radius/heat normalization).
 #[inline(always)]
 fn fast_log2(x: f32) -> f32 {
     let bits = x.to_bits();
@@ -227,7 +227,7 @@ fn fast_log2(x: f32) -> f32 {
     (exp as f32) + log2_m
 }
 
-/// Fast `#![no_std]` IEEE-754 2^x with degree-4 minimax on [0, 1] (<2e-5 relative error).
+/// Fast `#![no_std]` IEEE-754 2^x with a degree-4 polynomial on [0, 1] (relative error up to 8e-5).
 #[inline(always)]
 fn fast_exp2(x: f32) -> f32 {
     let xc = x.clamp(-126.0, 126.0);
@@ -248,7 +248,7 @@ fn fast_pow(base: f32, exp: f32) -> f32 {
     fast_exp2(exp * fast_log2(base))
 }
 
-/// Range-reduced minimax sin/cos in `#![no_std]` (<2e-6 error across all angles).
+/// Range-reduced Taylor sin/cos in `#![no_std]` (error up to 1.6e-4 for sin and 9e-4 for cos within one turn).
 #[inline(always)]
 fn fast_sin_cos(mut x: f32) -> (f32, f32) {
     const TWO_PI: f32 = 6.283185307179586;
@@ -727,7 +727,7 @@ pub unsafe extern "C" fn analyze_and_layout(lane_count: u32) -> u32 {
         let blast = G.blast_size_ptr as *mut u16;
         core::ptr::write_bytes(blast, 0, v);
         let seen = G.seen_ptr as *mut u8;
-        let mut max_blast: u32 = 1;
+        let mut max_blast: u32 = 0;
         let mut top_culprit: i32 = -1;
         let mut r_idx = 0usize;
         while r_idx < root_cnt {
@@ -1547,7 +1547,7 @@ pub unsafe extern "C" fn pick_node(wx: f32, wy: f32, hit_r: f32) -> i32 {
         let pos = G.cur_pos_ptr as *const f32;
         let radii = G.radii_ptr as *const f32;
         let mut best: i32 = -1;
-        let mut best_d2 = hit_r * hit_r;
+        let mut best_d2 = f32::INFINITY;
 
         let v_wx = f32x4_splat(wx);
         let v_wy = f32x4_splat(wy);
@@ -2488,7 +2488,7 @@ pub unsafe extern "C" fn compute_layout_3d(z_mode: u32) -> u32 {
 
 /// Bundle non-barrel 3D DAG edges by `(area_src, area_dst, depth_dst >> 1, depth_src >> 1)` into
 /// Murray's-law cubic Bezier vascular trunks in `trunks_f32_ptr()` (`16 f32`s per trunk).
-/// Returns total trunk count (exact `1,155` on the `4,610` non-barrel `PhysProof` edges).
+/// Returns total trunk count.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn compute_trunks_3d(z_mode: u32) -> u32 {
     unsafe {

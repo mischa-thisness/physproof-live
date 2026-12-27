@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Fully pure-kernel with zero custom axioms or sorrys, since cameron_martin_withDensity_axiom."
+    "audit_notes": "Fully pure-kernel with zero custom axioms or sorrys. Despite its name, cameron_martin_withDensity_axiom is a proved private theorem."
   },
   "literature": {
     "bib_keys": [
@@ -127,5 +127,5 @@
       }
     ]
   },
-  "open_next_step": "Discharge custom axiom PhysProof.cameron_martin_withDensity_axiom on separable Hilbert spaces."
+  "open_next_step": "Extend cameron_martin from shifts in the range of the covariance to the full Cameron-Martin space."
 }

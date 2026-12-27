@@ -34,7 +34,7 @@ const SHAPE_SQUARE = 4;  // ■ Custom Axiom / !ND / Unsafe trust boundary
 const SHAPE_RING = 5;    // ○ Vendored external library
 
 const SHAPE_META = [
-  { id: SHAPE_DIAMOND, sym: '◆', cls: 'c-pillar', label: 'PP-XXXX pillar', title: 'Canonical Stacks-style PP-XXXX landmark module' },
+  { id: SHAPE_DIAMOND, sym: '◆', cls: 'c-pillar', label: 'Pillar', title: 'Canonical Stacks-style PP-XXXX landmark module' },
   { id: SHAPE_HEX, sym: '⬡', cls: 'c-pure', label: 'Wasm / SoC', title: 'Independently verifiable in browser nanoda_lib Wasm kernel or PhysProof-SoC RTL' },
   { id: SHAPE_TRI, sym: '▲', cls: 'c-sorry', label: 'Sorry / Gap', title: 'Direct sorry or permanent open-problem / formalization gap' },
   { id: SHAPE_SQUARE, sym: '■', cls: 'c-ax', label: 'Axiom / !ND', title: 'Custom axiom, native_decide (!ND), or unsafe trust boundary' },
@@ -67,7 +67,7 @@ const LENS_HEADERS = [
   'COLOR · BLAST LENS (TRANSITIVE TAINT)',
   'COLOR · HEAT LENS (LIVE & COLAB)',
   'COLOR · SILICON LENS (PHYSPROOF-SOC RTL)',
-  'COLOR · MASS LENS (LOC & DECLARATIONS)',
+  'COLOR · MASS LENS (LINES OF CODE)',
   'COLOR · TRUST SURFACE (GUARDS & SCOPE)',
   'COLOR · CHURN LENS (GIT VELOCITY)',
   'COLOR · CONSTRUCTIVE (DATA VS PROP)',
@@ -852,15 +852,17 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
       alpha = 0.14;
     }
   } else if (view.lens_mode < 4.5) {
-    let m = clamp(mt.x * 0.65 + mt.y * 0.35, 0.0, 1.0);
-    if (m < 0.28) {
-      base_col = mix(vec3<f32>(0.18, 0.24, 0.38), vec3<f32>(0.14, 0.62, 0.66), m / 0.28);
-    } else if (m < 0.62) {
-      base_col = mix(vec3<f32>(0.14, 0.62, 0.66), vec3<f32>(0.24, 0.84, 0.98), (m - 0.28) / 0.34);
-    } else if (m < 0.84) {
-      base_col = mix(vec3<f32>(0.24, 0.84, 0.98), vec3<f32>(0.99, 0.78, 0.22), (m - 0.62) / 0.22);
+    // MASS_EDGES (300, 1k and 3k lines) is written in front of this shader when it is compiled
+    let m = clamp(mt.x, 0.0, 1.0);
+    let e = MASS_EDGES;
+    if (m < e.x) {
+      base_col = mix(vec3<f32>(0.18, 0.24, 0.38), vec3<f32>(0.14, 0.62, 0.66), m / e.x);
+    } else if (m < e.y) {
+      base_col = mix(vec3<f32>(0.14, 0.62, 0.66), vec3<f32>(0.24, 0.84, 0.98), (m - e.x) / (e.y - e.x));
+    } else if (m < e.z) {
+      base_col = mix(vec3<f32>(0.24, 0.84, 0.98), vec3<f32>(0.99, 0.78, 0.22), (m - e.y) / (e.z - e.y));
     } else {
-      base_col = mix(vec3<f32>(0.99, 0.78, 0.22), vec3<f32>(0.98, 0.45, 0.86), (m - 0.84) / 0.16);
+      base_col = mix(vec3<f32>(0.99, 0.78, 0.22), vec3<f32>(0.98, 0.45, 0.86), (m - e.z) / max(0.001, 1.0 - e.z));
     }
     r_mult = 0.92 + m * 0.36;
   } else if (view.lens_mode < 5.5) {
@@ -902,7 +904,7 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
     else if (kc < 0.62) { base_col = mix(vec3<f32>(0.14, 0.62, 0.74), vec3<f32>(0.99, 0.78, 0.22), (kc - 0.28) / 0.34); }
     else { base_col = mix(vec3<f32>(0.99, 0.78, 0.22), vec3<f32>(0.98, 0.34, 0.76), (kc - 0.62) / 0.38); r_mult = 1.08 + (kc - 0.62) * 0.85; }
   } else if (view.lens_mode < 10.5) {
-    let epk = u32(em.w + 0.5);
+    let epk = u32(em.w); // exact integer; above 2^23 an added 0.5 would round odd values up
     let etier = epk & 7u;
     let has_cdef = (epk & 8u) != 0u;
     if (etier == 4u) { base_col = vec3<f32>(0.02, 0.96, 1.00); r_mult = 1.66; alpha = 1.0; }
@@ -912,7 +914,7 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
     else if (etier == 1u) { base_col = vec3<f32>(0.22, 0.78, 0.98); r_mult = 1.24; alpha = 0.95; }
     else { base_col = vec3<f32>(0.20, 0.26, 0.36); r_mult = 0.82; alpha = 0.24; }
   } else {
-    let pk = u32(em.w + 0.5);
+    let pk = u32(em.w);
     let wp = f32((pk >> 4u) & 63u);
     let wc = f32((pk >> 10u) & 63u);
     let wi = f32((pk >> 16u) & 63u);
@@ -1111,7 +1113,7 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
   let is_match = (z_bits & 2u) != 0u;
   let is_pillar = (z_bits & 4u) != 0u;
   let is_si_dir = (z_bits & 64u) != 0u;
-  let epk = u32(ext_meta[iid].w + 0.5);
+  let epk = u32(ext_meta[iid].w);
   let etier = epk & 7u;
   let flash = max(st.y, lv.y);
 
@@ -1330,6 +1332,20 @@ export function extractEventModuleCandidates(ev, leafLookup = null, virtualLeafL
   return out;
 }
 
+/**
+ * Makes `nodes` the children of `parent`, in this order, without touching the ones that are already there:
+ * a button that is taken out of the page between press and release gets no click.
+ */
+export function syncLabelNodes(parent, nodes) {
+  const keep = new Set(nodes);
+  for (const child of [...parent.childNodes]) if (!keep.has(child)) child.remove();
+  let next = parent.firstChild;
+  for (const node of nodes) {
+    if (node === next) next = next.nextSibling;
+    else parent.insertBefore(node, next);
+  }
+}
+
 export function classifyLiveActivityOp(ev) {
   const k = (ev?.kind || 'status').toLowerCase();
   const text = String(ev?.text || '');
@@ -1351,19 +1367,21 @@ export function classifyLiveActivityOp(ev) {
       isExpeditionFanout: true,
     };
   }
-  if (low.startsWith('error:') || low.startsWith('✖') || low.includes(': error:') || low.includes('build failed') || low.includes('exit=1')) {
+  // Thoughts and tool calls only mention results. Compiler and status lines report them.
+  const reports = k !== 'thinking' && k !== 'tool';
+  if (reports && (low.startsWith('error:') || low.startsWith('✖') || low.includes(': error:') || low.includes('build failed') || low.includes('exit=1'))) {
     return { kind: 'fail', code: 'FAIL', label: 'FAIL ✕', count: 1, pulseKind: 3, inward: false, tactics, isAudit, isExpeditionFanout: false };
   }
-  if (low.includes("declaration uses 'sorry'") || low.includes('declaration uses `sorry`')) {
+  if (reports && (low.includes("declaration uses 'sorry'") || low.includes('declaration uses `sorry`'))) {
     return { kind: 'sorry', code: 'SORRY', label: 'SORRY', count: 1, pulseKind: 1, inward: false, tactics, isAudit, isExpeditionFanout: false };
   }
-  if (
+  if (reports && (
     low.includes('] built ') ||
     low.startsWith('built ') ||
     low.includes('build completed successfully') ||
     low.includes('uncached pass') ||
     low.includes('does not depend on any axioms')
-  ) {
+  )) {
     const mBuiltMod = /(?:\[\d+\/\d+\]\s+)?built\s+([A-Za-z0-9_.:-]+)/i.exec(text);
     const builtTarget = mBuiltMod ? mBuiltMod[1] : '';
     const isToolchainDep =
@@ -1374,7 +1392,7 @@ export function classifyLiveActivityOp(ev) {
     }
     return { kind: 'built', code: 'BUILT', label: 'BUILT ✓', count: 1, pulseKind: 2, inward: false, tactics, isAudit, isExpeditionFanout: false };
   }
-  if (low.includes('] building ') || low.startsWith('building ') || low.includes('] compiling ')) {
+  if (reports && (low.includes('] building ') || low.startsWith('building ') || low.includes('] compiling '))) {
     return { kind: 'working', code: 'BUILD', label: 'BUILDING', count: 1, pulseKind: 0, inward: false, tactics, isAudit, isExpeditionFanout: false };
   }
   if (k === 'tool') {
@@ -1981,6 +1999,9 @@ export async function mountGraphBlueprinter({
   }
   const logLocMin = Math.log2(16);
   const logLocSpan = Math.max(1, Math.log2(maxLocVal + 8) - logLocMin);
+  const locNormOf = (loc) => Math.max(0, Math.min(1, (Math.log2(Math.max(16, loc + 8)) - logLocMin) / logLocSpan));
+  // Where the bands of the MASS lens begin (300, 1k and 3k lines), on the scale of loc_norm. A band beyond the largest file stays empty.
+  const massEdges = [300, 1000, 3000].map((loc) => (loc > maxLocVal ? 2 : Math.fround(locNormOf(loc))));
   const logDeclDen = Math.max(1, Math.log2(maxDeclVal + 2));
   const logCommitDen = Math.max(1, Math.log2(maxCommitsVal + 1));
 
@@ -1994,7 +2015,7 @@ export async function mountGraphBlueprinter({
       const fl = r?.flags || 0;
       const gfl = nodeFlags[i];
 
-      const locNorm = Math.max(0, Math.min(1, (Math.log2(Math.max(16, loc + 8)) - logLocMin) / logLocSpan));
+      const locNorm = locNormOf(loc);
       const declNorm = Math.max(0, Math.min(1, Math.log2(decls + 1) / logDeclDen));
 
       // trust_class: 0=std, 1=guarded, 2=scoped_ledger, 3=wasm, 4=perm_gap, 5=!ND/unsafe, 6=vendor
@@ -2120,7 +2141,7 @@ export async function mountGraphBlueprinter({
   graphWasm.analyze_and_layout(Math.max(1, laneBounds.length));
   const sumU32 = new Uint32Array(graphWasm.memory.buffer, graphWasm.summary_ptr(), 8);
   const maxLayer = sumU32[0] || 1;
-  const maxBlast = sumU32[1] || 1;
+  const maxBlast = sumU32[1];
   const topCulpritId = sumU32[2] | 0;
   const projectTotal = sumU32[3];
   const transPureTotal = sumU32[4];
@@ -2149,12 +2170,12 @@ export async function mountGraphBlueprinter({
     hudBlastEl.textContent = `${taintedTotal} tainted · ↑${maxBlast} ${leafTop}`;
     if (fullTop) hudBlastEl.title = `Top blast root: ${fullTop} (↓${maxBlast} downstream modules)`;
   }
-  // Permanently hide mega-barrel aggregator nodes (PhysProof.All / Omnibus) & all incident edges/particles (#6)
+  // Permanently hide mega-barrel aggregator nodes (PhysProof.All / Validation.Omnibus) & all incident edges/particles (#6)
   const hideBarrelNodes = true;
   const barrelIds = new Set();
   for (let i = 0; i < nodeCount; i++) {
     const p = nodePaths[i];
-    if (p === 'PhysProof.All' || p === 'PhysProof.Omnibus') barrelIds.add(i);
+    if (p === 'PhysProof.All' || p === 'PhysProof.Validation.Omnibus') barrelIds.add(i);
   }
   const isHiddenBarrel = (i) => hideBarrelNodes && barrelIds.has(i);
   // Index PhysProof-SoC Silicon RTL grounded modules & their full transitive upstream proof cone (dynamically refreshable)
@@ -2397,10 +2418,9 @@ function isNoiseTraceEvent(ev) {
   }
 
   const GATE_TARGETS = [
-    'PhysProof.Omnibus',
-    'PhysProof.Meta.HeadlineScopeLedger',
-    'PhysProof.Meta.TagRegistry',
-    'PhysProof.Meta.RootGates',
+    'PhysProof.Validation.HeadlineScopeLedger',
+    'PhysProof.Validation.TagRegistry',
+    'PhysProof.Validation.RootGates',
   ];
   const DELTA_ROLE_NAMES = ['', 'dual', 'added', 'b3', 'e3', 'fix', 'gate'];
 
@@ -2444,7 +2464,7 @@ function isNoiseTraceEvent(ev) {
     const rolesU8 = new Uint8Array(graphWasm.memory.buffer, graphWasm.delta_roles_ptr(), nodeCount);
     for (let i = 0; i < nodeCount; i++) {
       const rc = rolesU8[i];
-      if (rc > 0 && rc < DELTA_ROLE_NAMES.length) deltaRoleById.set(i, DELTA_ROLE_NAMES[rc]);
+      if (rc > 0 && rc < DELTA_ROLE_NAMES.length && !isHiddenBarrel(i)) deltaRoleById.set(i, DELTA_ROLE_NAMES[rc]);
     }
     const edgesU32Out = new Uint32Array(graphWasm.memory.buffer, graphWasm.delta_edges_ptr(), edgeCnt * 2);
     for (let k = 0; k < edgeCnt; k++) {
@@ -2486,7 +2506,7 @@ function isNoiseTraceEvent(ev) {
     deltaPillsEl.replaceChildren(frag);
     if (deltaMetaEl) {
       deltaMetaEl.dataset.tipKey = 'graph.delta_meta';
-      deltaMetaEl.textContent = `${deltaMilestone.short_label} · ${deltaRoleById.size} nodes · ${deltaGhostEdges.length} ghost arcs → RootGates`;
+      deltaMetaEl.textContent = `${deltaMilestone.short_label} · ${deltaRoleById.size} nodes · ${deltaGhostEdges.filter((e) => e.toGate).length} ghost arcs → RootGates`;
     }
   }
 
@@ -2549,11 +2569,14 @@ function isNoiseTraceEvent(ev) {
     const spanX = Math.max(0.18, maxX - minX);
     const spanY = Math.max(0.18, maxY - minY);
     const rect = canvas.getBoundingClientRect();
-    const aspect = Math.max(0.4, (rect.width || 1000) / Math.max(1, rect.height || 700));
+    const cssW = Math.max(1, rect.width || 1000);
+    const cssH = Math.max(1, rect.height || 700);
+    const effW = atlasOpen && cssW > 1020 ? Math.max(360, cssW - 252) : cssW;
+    const aspect = Math.max(0.4, effW / cssH);
     const zx = (1.55 * aspect) / spanX;
     const zy = 1.45 / spanY;
     const z = Math.max(0.75, Math.min(4.8, Math.min(zx, zy)));
-    camTarget = { panX: -cx, panY: -cy + 0.04 / z, zoom: z };
+    camTarget = { panX: -cx + atlasPanOffset(z, cssW, cssH), panY: -cy + 0.04 / z, zoom: z };
   }
 
   // Dual-Mode GPU/CPU Particle Pool (2,048 particles × 32B = 64 KB):
@@ -3718,11 +3741,7 @@ function isNoiseTraceEvent(ev) {
     inspectorEl.classList.add('is-open');
     const isMobile = window.matchMedia('(max-width: 767px)').matches;
     if (isMobile && calloutEl) calloutEl.hidden = true;
-    if (hudLegendWrapEl && !hudLegendWrapEl.hidden && hudLegendToggleBtn) {
-      hudLegendWrapEl.hidden = true;
-      hudLegendToggleBtn.setAttribute('aria-expanded', 'false');
-      hudLegendToggleBtn.textContent = 'KEY ▾';
-    }
+    parkLegend();
     const frag = document.createDocumentFragment();
     const hdrRow = document.createElement('div');
     hdrRow.className = 'g-mod-hdr';
@@ -4040,6 +4059,146 @@ function isNoiseTraceEvent(ev) {
     }
   }
 
+  let legendParked = false;
+  function showLegend(open) {
+    if (!hudLegendWrapEl || !hudLegendToggleBtn) return;
+    hudLegendWrapEl.hidden = !open;
+    hudLegendToggleBtn.setAttribute('aria-expanded', String(open));
+    hudLegendToggleBtn.textContent = open ? 'KEY ▴' : 'KEY ▾';
+  }
+  function parkLegend() {
+    if (!hudLegendWrapEl || hudLegendWrapEl.hidden) return;
+    legendParked = true;
+    showLegend(false);
+  }
+
+  // The open gaps: modules with an axiom or a sorry of their own. For each, everything that imports it directly or
+  // indirectly, and how many of those modules carry a mark because of this one alone.
+  let gapList = null;
+  function downSet(id) {
+    const seen = new Set([id]);
+    const queue = [id];
+    while (queue.length) {
+      for (const v of inAdj[queue.pop()]) {
+        if (!seen.has(v)) { seen.add(v); queue.push(v); }
+      }
+    }
+    seen.delete(id);
+    return seen;
+  }
+  function openGaps() {
+    if (gapList) return gapList;
+    const list = [];
+    const hits = new Uint16Array(nodeCount);
+    for (let i = 0; i < nodeCount && i < rows.length; i++) {
+      if (debtHop[i] !== 0 || isHiddenBarrel(i)) continue;
+      const down = downSet(i);
+      for (const v of down) hits[v]++;
+      list.push({ id: i, down });
+    }
+    for (const c of list) {
+      c.sole = 0;
+      for (const v of c.down) if (hits[v] === 1 && debtHop[v] !== 0) c.sole++;
+    }
+    gapList = list.sort((a, b) => b.down.size - a.down.size || a.id - b.id);
+    return gapList;
+  }
+  const mkEl = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  };
+  function renderGapTable() {
+    const body = el('ghud-gap-rows');
+    const box = el('ghud-gaps');
+    if (!body || !box) return;
+    const gaps = openGaps();
+    const frag = document.createDocumentFragment();
+    for (const g of gaps) {
+      const r = rows[g.id];
+      const tr = document.createElement('tr');
+      const th = mkEl('th');
+      th.scope = 'row';
+      const b = mkEl('button', 'g-link', shortModName(r.path));
+      b.type = 'button';
+      b.dataset.leanMod = r.path;
+      b.addEventListener('click', () => flyToNode(g.id, 2.2, true));
+      th.appendChild(b);
+      tr.append(th, mkEl('td', 'r c-sorry', `${plain(r.axioms)}/${plain(r.sorrys)}`), mkEl('td', 'r', plain(g.down.size)), mkEl('td', g.sole ? 'r c-pure' : 'r', plain(g.sole)));
+      frag.appendChild(tr);
+    }
+    body.replaceChildren(frag);
+    box.hidden = gaps.length === 0;
+  }
+
+  // Shortest import chain from a marked module to the open gap below it.
+  function taintPath(id) {
+    const prev = new Map([[id, -1]]);
+    const queue = [id];
+    for (let q = 0; q < queue.length; q++) {
+      const u = queue[q];
+      if (debtHop[u] === 0) {
+        const path = [];
+        for (let x = u; x !== -1; x = prev.get(x)) path.unshift(x);
+        return path;
+      }
+      for (const v of outAdj[u]) if (!prev.has(v)) { prev.set(v, u); queue.push(v); }
+    }
+    return [];
+  }
+
+  function moduleButton(id) {
+    const b = mkEl('button', 'g-link', shortModName(rows[id].path));
+    b.type = 'button';
+    b.dataset.leanMod = rows[id].path;
+    b.addEventListener('click', () => flyToNode(id, 2.2, true));
+    return b;
+  }
+
+  function spreadPanels(id) {
+    const out = [];
+    const isGap = debtHop[id] === 0;
+    if (!isGap && debtHop[id] > 0) {
+      const path = taintPath(id);
+      if (path.length > 1) {
+        const pn = mkEl('div', 'pn');
+        const h = mkEl('span', 'lab-t', `TAINT PATH · ${path.length - 1}`);
+        h.dataset.tipKey = 'graph.taint_path';
+        const ol = mkEl('ol', 'g-path');
+        for (const n of path.slice(1)) {
+          const li = document.createElement('li');
+          li.append(moduleButton(n));
+          if (debtHop[n] === 0) li.append(mkEl('span', 'c-sorry', `${plain(rows[n].axioms)} ax · ${plain(rows[n].sorrys)} sorry`));
+          ol.appendChild(li);
+        }
+        pn.append(h, ol);
+        out.push(pn);
+      }
+    }
+    const down = downSet(id);
+    if (down.size) {
+      const pn = mkEl('div', 'pn');
+      const h = mkEl('span', 'lab-t', `${isGap ? 'GAP SPREAD' : 'SPREAD OF A GAP HERE'} · |↓| ${plain(down.size)}`);
+      h.dataset.tipKey = isGap ? 'graph.spread_gap' : 'graph.spread_if';
+      const by = new Map();
+      for (const v of down) {
+        const a = areaNames.get(areaIds[v]) || '—';
+        const e = by.get(a) || { n: 0, pure: 0 };
+        e.n++;
+        if (debtHop[v] < 0) e.pure++;
+        by.set(a, e);
+      }
+      const top = [...by].sort((x, y) => y[1].n - x[1].n);
+      const kv = mkEl('div', 'kv-t');
+      for (const [a, e] of top.slice(0, 8)) kv.append(mkEl('span', '', a), mkEl('span', '', isGap ? plain(e.n) : `${plain(e.n)} · ${plain(e.pure)} pure`));
+      if (top.length > 8) kv.append(mkEl('span', '', `+${top.length - 8} areas`), mkEl('span', '', plain(top.slice(8).reduce((s, x) => s + x[1].n, 0))));
+      pn.append(h, kv);
+      out.push(pn);
+    }
+    return out;
+  }
+
   function updateInspector(id, coneStats) {
     if (!inspectorEl) return;
     const isMobile = window.matchMedia('(max-width: 767px)').matches;
@@ -4048,6 +4207,7 @@ function isNoiseTraceEvent(ev) {
       inspectorEl.replaceChildren();
       const p = document.createElement('div');
       p.className = 'g-hint';
+      if (legendParked) { legendParked = false; showLegend(true); }
       p.textContent = 'Tap or click any module node to inspect transitive blast radius, PP-XXXX tags & live traces. Drag to pan · scroll/pinch to zoom.';
       inspectorEl.appendChild(p);
       if (isMobile && activeCalloutEvent && !calloutDismissed && calloutEl) {
@@ -4059,11 +4219,7 @@ function isNoiseTraceEvent(ev) {
     inspectorEl.classList.add('is-open');
     if (isMobile && calloutEl) calloutEl.hidden = true;
     // Auto-collapse bottom-right legend when inspecting a full 3-Zone Dossier so it gets generous height (#7-#8)
-    if (hudLegendWrapEl && !hudLegendWrapEl.hidden && hudLegendToggleBtn) {
-      hudLegendWrapEl.hidden = true;
-      hudLegendToggleBtn.setAttribute('aria-expanded', 'false');
-      hudLegendToggleBtn.textContent = 'KEY ▾';
-    }
+    parkLegend();
 
     const r = rows[id];
     const frag = document.createDocumentFragment();
@@ -4073,6 +4229,7 @@ function isNoiseTraceEvent(ev) {
     const title = document.createElement('div');
     title.className = 'g-mod-title';
     title.textContent = r.path.replace(/\./g, '.\u200b');
+    title.dataset.leanMod = r.path;
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.className = 'gcall-x';
@@ -4087,16 +4244,24 @@ function isNoiseTraceEvent(ev) {
     });
     hdrRow.append(title, closeBtn);
 
-    const metaRow = document.createElement('div');
-    metaRow.className = 'g-mod-meta';
-    metaRow.dataset.tipKey = 'graph.mod_meta';
-    metaRow.textContent =
-      `${r.status} · L${layerDepth[id]}/${maxLayer} · ${r.locStr} LOC · ${r.declsStr} decls · in/out ${r.impStr}` +
-      (coneStats ? ` · cone ↑${coneStats.up} / ↓${coneStats.down}` : '');
+    const metaRow = mkEl('div', 'kv-t g-kv');
+    const kv = (key, name, value, cls) => {
+      const k = mkEl('span', '', name);
+      k.dataset.tipKey = `graph.kv_${key}`;
+      metaRow.append(k, mkEl('span', cls, value));
+    };
+    kv('status', 'status', r.status, debtHop[id] === 0 ? 'c-sorry' : debtHop[id] > 0 ? '' : 'c-pure');
+    kv('open', 'ax / sorry', `${plain(r.axioms)} / ${plain(r.sorrys)}`, r.axioms || r.sorrys ? 'c-sorry' : '');
+    kv('hop', 'δ(gap)', debtHop[id] >= 0 && debtHop[id] < 9999 ? plain(debtHop[id]) : '∞');
+    kv('depth', 'δ', `${layerDepth[id]} / ${maxLayer}`);
+    kv('mass', 'LOC · decls', `${r.locStr} · ${r.declsStr}`);
+    kv('imports', 'imports in / out', r.impStr);
+    if (coneStats) kv('cone', 'cone ↑ / ↓', `${coneStats.up} / ${coneStats.down}`);
 
     const silInfo = siliconMap?.get(r.path);
 
     frag.append(hdrRow, metaRow);
+    if (coneStats) frag.append(...spreadPanels(id));
 
     // Expandable "Why connected?" Semantic Edge Inspector (imports, dependents & silicon rationale, minus hidden barrels)
     const outList = (outEdgesByNode[id] || []).filter((e) => !isHiddenBarrel(e.target));
@@ -4328,7 +4493,12 @@ function isNoiseTraceEvent(ev) {
     emb.className = 'g-embedded-dossier';
     frag.appendChild(emb);
     inspectorEl.replaceChildren(frag);
-    onRenderDossier(id, emb).catch(() => {});
+    onRenderDossier(id, emb).catch(() => {
+      const p = document.createElement('div');
+      p.className = 'g-hint';
+      p.textContent = 'The tags and details of this module could not be loaded.';
+      emb.replaceChildren(p);
+    });
   }
 
   // Cached viewport + callout dimensions updated via ResizeObserver (ZERO getBoundingClientRect/offsetWidth in 240Hz rAF!)
@@ -4352,8 +4522,13 @@ function isNoiseTraceEvent(ev) {
   const pParamsF32 = new Float32Array(pParamsBuf, 4, 3);
   const vParamsF32 = new Float32Array(16);
 
+  // Canvas text takes its size from the same token as the page. A change of density moves the canvas, so this runs again.
+  let fsPx = 12;
+  const canvasFont = (weight) => `${weight} ${Math.round(fsPx * cachedDims.dpr)}px "Google Sans Code", ui-monospace, monospace`;
+
   function resizeCanvases() {
     const rect = canvas.getBoundingClientRect();
+    fsPx = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs-s')) || 12;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const cssW = Math.max(1, rect.width);
     const cssH = Math.max(1, rect.height);
@@ -4704,7 +4879,9 @@ function isNoiseTraceEvent(ev) {
   function setLens(name) {
     lensMode = Math.max(0, LENS_NAMES.indexOf(name));
     if (lensMode === LENS_UNIFICATION) {
-      ensurePciSimplexLoaded();
+      ensurePciSimplexLoaded().then((buf) => {
+        if (!buf && lensMode === LENS_UNIFICATION && hudColorHdrEl) hudColorHdrEl.textContent = 'COLOR · UNIFICATION DATA NOT LOADED';
+      });
     }
     notify3DDirty({ nodes: true, trunks: true });
     if (lensGroupEl) {
@@ -4750,7 +4927,7 @@ function isNoiseTraceEvent(ev) {
                     ['c-pillar', '●', '3k+ LOC', 'mega monolith'],
                     ['c-sorry', '●', '1k–3k LOC', 'heavy module'],
                     ['c-live', '●', '300–1k LOC', 'core theory'],
-                    ['', '●', '<150 LOC', 'light helper'],
+                    ['', '●', '<300 LOC', 'light helper'],
                   ]
                 : lensMode === LENS_TRUST
                   ? [
@@ -4838,9 +5015,8 @@ function isNoiseTraceEvent(ev) {
   if (hudLegendToggleBtn && hudLegendWrapEl) {
     hudLegendToggleBtn.addEventListener('click', () => {
       const nextHidden = !hudLegendWrapEl.hidden;
-      hudLegendWrapEl.hidden = nextHidden;
-      hudLegendToggleBtn.setAttribute('aria-expanded', nextHidden ? 'false' : 'true');
-      hudLegendToggleBtn.textContent = nextHidden ? 'KEY ▾' : 'KEY ▴';
+      legendParked = false;
+      showLegend(!nextHidden);
     }, { signal: sig });
   }
 
@@ -5037,6 +5213,7 @@ function isNoiseTraceEvent(ev) {
     if (ss) drillTo(ss.aid, sid, ss.memberIds);
   }
 
+  let atlasOpenedAid = -1; // the drilled domain that was already unfolded, so that the visitor can fold it again
   function syncAtlasActiveRow() {
     if (!atlasTreeEl) return;
     for (const row of atlasTreeEl.querySelectorAll('.gatlas-row')) {
@@ -5047,6 +5224,8 @@ function isNoiseTraceEvent(ev) {
         (rSid < 0 && rAid >= 0 && rAid === drilledDomainAid && drilledSubSectorId < 0);
       row.classList.toggle('is-active', active);
     }
+    if (drilledDomainAid === atlasOpenedAid) return;
+    atlasOpenedAid = drilledDomainAid;
     for (const domEl of atlasTreeEl.querySelectorAll('.gatlas-dom')) {
       const dAid = Number(domEl.dataset.aid ?? -1);
       if (dAid === drilledDomainAid && dAid >= 0) domEl.classList.add('is-open');
@@ -5102,8 +5281,9 @@ function isNoiseTraceEvent(ev) {
         }
       });
       rowBtn.addEventListener('click', () => {
-        if (sec.hasSubs) domWrap.classList.toggle('is-open');
+        const open = !domWrap.classList.contains('is-open');
         drillToDomain(sec.aid);
+        if (sec.hasSubs) domWrap.classList.toggle('is-open', open);
       });
       domWrap.appendChild(rowBtn);
 
@@ -5147,6 +5327,7 @@ function isNoiseTraceEvent(ev) {
       frag.appendChild(domWrap);
     }
     atlasTreeEl.replaceChildren(frag);
+    atlasOpenedAid = -1;
     syncAtlasActiveRow();
   }
 
@@ -5455,6 +5636,7 @@ function isNoiseTraceEvent(ev) {
           // try fallback path
         }
       }
+      pcisPromise = null; // the next visit to the lens tries again
       return null;
     })();
     return pcisPromise;
@@ -5471,8 +5653,7 @@ function isNoiseTraceEvent(ev) {
     toursPromise = (async () => {
       try {
         const resp = await fetch(assetUrl('/data/tours.json'));
-        if (!resp.ok) return null;
-        const data = await resp.json();
+        const data = resp.ok ? await resp.json() : null;
         if (data && Array.isArray(data.tours) && data.tours.length > 0) {
           toursDoc = data;
           return data;
@@ -5480,6 +5661,7 @@ function isNoiseTraceEvent(ev) {
       } catch (_) {
         // graceful offline fallback
       }
+      toursPromise = null; // the next click tries again
       return null;
     })();
     return toursPromise;
@@ -5669,6 +5851,10 @@ function isNoiseTraceEvent(ev) {
       const doc = await ensureToursLoaded();
       if (doc?.tours?.length) {
         selectTourStop(0, 0, true);
+      } else if (tourBarEl) {
+        tourBarEl.textContent = 'The tours could not be loaded. Press TOURS to try again.';
+        tourBarEl.hidden = false;
+        setTimeout(syncTourButtonsState, 6000);
       }
     }, { signal: sig });
   }
@@ -5906,7 +6092,7 @@ function isNoiseTraceEvent(ev) {
           ],
         });
 
-        const nodeMod = await shaderModule(NODE_WGSL, 'WGSL node error');
+        const nodeMod = await shaderModule(`const MASS_EDGES = vec3<f32>(${massEdges.join(', ')});\n${NODE_WGSL}`, 'WGSL node error');
         const nodePipe = await device.createRenderPipelineAsync({
           layout: 'auto',
           vertex: { module: nodeMod, entryPoint: 'vs' },
@@ -6094,6 +6280,7 @@ function isNoiseTraceEvent(ev) {
 
   // Reused Canvas2D edge-stroke buckets (eliminates 3,179 per-frame stroke() calls & array allocations)
   const edgeBuckets = new Map();
+  let labelNodes = new Map(); // key (with its texts) -> element in #graph-labels, kept from one redraw to the next
   const PARTICLE_PALETTES = [
     Array.from({ length: 16 }, (_, b) => `rgba(56,214,255,${(0.9 * (0.25 + (0.75 * b) / 15)).toFixed(2)})`),
     Array.from({ length: 16 }, (_, b) => `rgba(38,234,162,${(0.9 * (0.25 + (0.75 * b) / 15)).toFixed(2)})`),
@@ -6378,8 +6565,8 @@ function isNoiseTraceEvent(ev) {
           else if (siliconConeIds.has(i)) { col = '#34d399'; rMult = 1.08; alpha = 0.92; }
           else { col = '#263448'; rMult = 0.78; alpha = 0.14; }
         } else if (lensMode === LENS_MASS) {
-          const mv = metricsF32[i * 4] * 0.65 + metricsF32[i * 4 + 1] * 0.35;
-          col = mv < 0.28 ? '#2b4f6e' : mv < 0.62 ? '#22c7e8' : mv < 0.84 ? '#fbbf24' : '#f472b6';
+          const mv = metricsF32[i * 4];
+          col = mv < massEdges[0] ? '#2b4f6e' : mv < massEdges[1] ? '#22c7e8' : mv < massEdges[2] ? '#fbbf24' : '#f472b6';
           rMult = 0.92 + mv * 0.36;
         } else if (lensMode === LENS_TRUST) {
           const tc = metricsF32[i * 4 + 2];
@@ -6512,7 +6699,7 @@ function isNoiseTraceEvent(ev) {
 
     // 2. Backdrop Structural Guides & Astrolabe Geometry (Tau-Ceti-inspired depth rings + open LEAN 4 · CIC_0 core)
     o2d.save();
-    o2d.font = `600 ${Math.round(9.5 * dpr)}px "Google Sans Code", ui-monospace, monospace`;
+    o2d.font = canvasFont(500);
     if (layoutMode === LAYOUT_RADIAL) {
       const [cx0, cy0] = toPx(0, 0);
       const [rCoreX] = toPx(0.24, 0);
@@ -6584,7 +6771,7 @@ function isNoiseTraceEvent(ev) {
       const depthTicks = [15, 30, 45, 60].filter((d) => d < maxLayer);
       o2d.textAlign = 'center';
       o2d.textBaseline = 'bottom';
-      o2d.font = `500 ${Math.round(8.5 * dpr)}px "Google Sans Code", ui-monospace, monospace`;
+      o2d.font = canvasFont(500);
       for (const dTick of depthTicks) {
         const rw = 0.255 + 0.705 * Math.sqrt(dTick / Math.max(1, maxLayer));
         const [rx] = toPx(rw, 0);
@@ -6594,8 +6781,8 @@ function isNoiseTraceEvent(ev) {
         o2d.arc(cx0, cy0, rPx, 0, Math.PI * 2);
         o2d.stroke();
         const [, topY] = toPx(0, rw);
-        if (topY > 14 * dpr && topY < h - 48 * dpr && cx0 > 24 * dpr && cx0 < w - 24 * dpr) {
-          o2d.fillStyle = 'rgba(148, 163, 184, 0.42)';
+        if (cssW > 480 && topY > 14 * dpr && topY < h - 48 * dpr && cx0 > 24 * dpr && cx0 < w - 24 * dpr) {
+          o2d.fillStyle = 'rgba(148, 163, 184, 0.8)';
           o2d.fillText(`L${dTick}`, cx0, topY - 2 * dpr);
         }
       }
@@ -6821,7 +7008,7 @@ function isNoiseTraceEvent(ev) {
         if (px < -32 || px > w + 32 || py < -32 || py > h + 32) continue;
         const baseR = Math.max(4.6, nodeRadii[id] * Math.min(2.0, Math.max(0.74, Math.sqrt(zoom))) * dpr * 0.66);
         const isCurrentFocus = liveHotNow && id === lastFocusTarget.id;
-        if (info.status === LIVE_WORKING || isCurrentFocus) {
+        if (info.status === LIVE_WORKING || (isCurrentFocus && info.status !== LIVE_FAILED)) {
           // Precision 3-segment rotating optical compilation / live-expedition scanner reticle
           const r = baseR + 5.6 * dpr;
           o2d.strokeStyle = info.status === LIVE_WORKING ? 'rgba(56, 212, 255, 0.94)' : 'rgba(125, 211, 252, 0.88)';
@@ -6934,7 +7121,7 @@ function isNoiseTraceEvent(ev) {
       }
 
       // Ephemeral rising optical activity & confirmation tags ("✓ BUILT 1.4s", "READ ×5", "EXEC", "AUDIT", "THINK", "DISPATCH")
-      o2d.font = `700 ${Math.round(9.2 * dpr)}px "Google Sans Code", ui-monospace, monospace`;
+      o2d.font = canvasFont(500);
       o2d.textAlign = 'center';
       o2d.textBaseline = 'bottom';
       for (let i = builtToasts.length - 1; i >= 0; i--) {
@@ -7226,7 +7413,7 @@ function isNoiseTraceEvent(ev) {
       return true;
     }
 
-    o2d.font = `${Math.round(10.5 * dpr)}px "Google Sans Code", ui-monospace, monospace`;
+    o2d.font = canvasFont(400);
     // Priority 1: Focused / hovered / active live node
     const focusId = selectedId >= 0 ? selectedId : hoveredId;
     if (focusId >= 0 && focusId < rows.length) {
@@ -7236,7 +7423,7 @@ function isNoiseTraceEvent(ev) {
     }
     // Priority 1.1: Always pin crisp optical labels for In-Flight Frontier Satellites, FAILED, WORKING, & Live Focus nodes
     if (!deltaMilestone && frontierVirtualByMod.size > 0) {
-      o2d.font = `700 ${Math.round(9.5 * dpr)}px "Google Sans Code", ui-monospace, monospace`;
+      o2d.font = canvasFont(500);
       for (const [, v] of frontierVirtualByMod.entries()) {
         const [vwx, vwy] = computeVirtualPos(v);
         const [px, py] = toPx(vwx, vwy);
@@ -7261,7 +7448,7 @@ function isNoiseTraceEvent(ev) {
       }
     }
     if (!deltaMilestone && sessionLiveById.size > 0) {
-      o2d.font = `600 ${Math.round(9.5 * dpr)}px "Google Sans Code", ui-monospace, monospace`;
+      o2d.font = canvasFont(500);
       for (const [id, info] of sessionLiveById.entries()) {
         if (id === focusId || isHiddenBarrel(id) || !rows[id]) continue;
         const leaf = (rows[id].path || '').split('.').slice(-1)[0] || shortModName(rows[id].path);
@@ -7280,7 +7467,7 @@ function isNoiseTraceEvent(ev) {
     // 4b. Milestone DELTA Overlay Constellation (or Verified E3/B3 + Opt-In Candidates)
     if (deltaMilestone && deltaRoleById.size > 0) {
       o2d.save();
-      // Subtle Amber ghost arcs tracing touched modules -> Omnibus / HeadlineScopeLedger / TagRegistry / RootGates
+      // Subtle Amber ghost arcs tracing touched modules -> HeadlineScopeLedger / TagRegistry / RootGates
       if (deltaGhostEdges.length) {
         o2d.strokeStyle = 'rgba(251, 191, 36, 0.44)';
         o2d.lineWidth = 1.45 * dpr;
@@ -7353,7 +7540,7 @@ function isNoiseTraceEvent(ev) {
       o2d.restore();
 
       // Priority DELTA labels (Dual -> New -> B3 -> E3 -> Fix -> Gates)
-      o2d.font = `600 ${Math.round(9.5 * dpr)}px "Google Sans Code", ui-monospace, monospace`;
+      o2d.font = canvasFont(500);
       for (const role of ['dual', 'added', 'b3', 'e3', 'fix', 'gate']) {
         const st = ROLE_STYLES[role];
         for (const id of idsByRole.get(role)) {
@@ -7364,7 +7551,7 @@ function isNoiseTraceEvent(ev) {
       }
     }
     if (customIsolateSet && customIsolateSet.ids.size > 0 && !deltaMilestone) {
-      o2d.font = `600 ${Math.round(9.5 * dpr)}px "Google Sans Code", ui-monospace, monospace`;
+      o2d.font = canvasFont(500);
       let shown = 0;
       for (const cid of customIsolateSet.ids) {
         if (cid === focusId) continue;
@@ -7381,7 +7568,7 @@ function isNoiseTraceEvent(ev) {
     }
     // Priority 1.5: Always label PhysProof-SoC Silicon RTL modules when SILICON lens is active
     if (!deltaMilestone && lensMode === LENS_SILICON && siliconDirectIds.size > 0) {
-      o2d.font = `600 ${Math.round(9.5 * dpr)}px "Google Sans Code", ui-monospace, monospace`;
+      o2d.font = canvasFont(500);
       for (const sid of siliconDirectIds) {
         if (sid === focusId) continue;
         const silMeta = siliconMap?.get(rows[sid]?.path);
@@ -7392,7 +7579,19 @@ function isNoiseTraceEvent(ev) {
     }
     // Priority 2 & 3: Render crisp vector/DOM two-line editorial sector headers + haloed borderless landmark labels in #graph-labels
     if (labelsEl) {
-      const lFrag = document.createDocumentFragment();
+      const nextLabels = new Map();
+      const placeLabel = (key, x, y, cls, create) => {
+        const node = labelNodes.get(key) || create();
+        if (node.className !== cls) node.className = cls;
+        node.style.left = `${Math.round(x)}px`;
+        node.style.top = `${Math.round(y)}px`;
+        nextLabels.set(key, node);
+      };
+      const textLabel = (txt) => () => {
+        const sp = document.createElement('span');
+        sp.textContent = txt;
+        return sp;
+      };
       const cssBoxes = [];
       const padC = 6;
       const tryCssBox = (cx, cy, bw, bh) => {
@@ -7426,15 +7625,14 @@ function isNoiseTraceEvent(ev) {
         const cxCss = cpx / dpr;
         const cyCss = cpy / dpr;
         if (cxCss > leftSafe + 30 && cxCss < rightSafe - 30 && cyCss > topSafe + 20 && cyCss < botSafe - 20 && zoom < 2.6) {
-          const coreBtn = document.createElement('button');
-          coreBtn.type = 'button';
-          coreBtn.className = 'glbl-core';
-          coreBtn.dataset.tipKey = 'graph.core_anchor';
-          coreBtn.textContent = 'LEAN 4 · CIC₀';
-          coreBtn.style.left = `${Math.round(cxCss)}px`;
-          coreBtn.style.top = `${Math.round(cyCss + 16)}px`;
-          coreBtn.addEventListener('click', () => exitDrillToAtlas());
-          lFrag.appendChild(coreBtn);
+          placeLabel('core', cxCss, cyCss + 16, 'glbl-core', () => {
+            const coreBtn = document.createElement('button');
+            coreBtn.type = 'button';
+            coreBtn.dataset.tipKey = 'graph.core_anchor';
+            coreBtn.textContent = 'LEAN 4 · CIC₀';
+            coreBtn.addEventListener('click', () => exitDrillToAtlas());
+            return coreBtn;
+          });
           cssBoxes.push([cxCss - 46, cyCss + 4, cxCss + 46, cyCss + 28]);
         }
 
@@ -7448,36 +7646,36 @@ function isNoiseTraceEvent(ev) {
           const xCss = rawX / dpr;
           const yCss = rawY / dpr;
           if (xCss < leftSafe - 40 || xCss > rightSafe + 40 || yCss < topSafe - 16 || yCss > botSafe + 16) continue;
-          const estW = Math.max(76, sec.title.length * 7.6);
-          const estH = 26;
+          const estW = Math.max(76, sec.title.length * fsPx * 0.66);
+          const estH = fsPx * 2.5;
           const sx = Math.max(leftSafe + estW * 0.5, Math.min(rightSafe - estW * 0.5, xCss));
           const sy = Math.max(topSafe + 12, Math.min(botSafe - 12, yCss));
           if (!tryCssBox(sx, sy, estW, estH)) continue;
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = `glbl-sector${mutedMacro && drilledDomainAid !== sec.aid ? ' is-muted' : ''}`;
-          btn.dataset.tipKey = 'graph.sector_title';
-          btn.dataset.tipLive = `${sec.title} (${sec.count} modules · ${sec.purePct}% pure) — click to zoom in`;
-          btn.style.left = `${Math.round(sx)}px`;
-          btn.style.top = `${Math.round(sy)}px`;
-          const tSpan = document.createElement('span');
-          tSpan.className = 'glbl-sec-t';
-          tSpan.textContent = sec.title.toUpperCase();
-          const sSpan = document.createElement('span');
-          sSpan.className = 'glbl-sec-s';
-          sSpan.textContent = `${sec.count} · ${sec.purePct}% pure`;
-          btn.append(tSpan, sSpan);
-          btn.addEventListener('click', () => drillToDomain(sec.aid));
-          lFrag.appendChild(btn);
+          const cls = `glbl-sector${mutedMacro && drilledDomainAid !== sec.aid ? ' is-muted' : ''}`;
+          placeLabel(`dom|${sec.aid}|${sec.title}|${sec.count}|${sec.purePct}`, sx, sy, cls, () => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.tipKey = 'graph.sector_title';
+            btn.dataset.tipLive = `${sec.title} (${sec.count} modules · ${sec.purePct}% pure) — click to zoom in`;
+            const tSpan = document.createElement('span');
+            tSpan.className = 'glbl-sec-t';
+            tSpan.textContent = sec.title.toUpperCase();
+            const sSpan = document.createElement('span');
+            sSpan.className = 'glbl-sec-s';
+            sSpan.textContent = `${sec.count} · ${sec.purePct}% pure`;
+            btn.append(tSpan, sSpan);
+            btn.addEventListener('click', () => drillToDomain(sec.aid));
+            return btn;
+          });
         }
 
         // Reserve collision boxes around the 12-o'clock depth-ring labels (L15/L30/L45/L60) so sub-sector titles never collide
-        for (const frac of [0.25, 0.5, 0.75, 1.0]) {
-          const rr = 0.255 + 0.705 * Math.sqrt(frac);
+        for (const dTick of [15, 30, 45, 60].filter((d) => d < maxLayer)) {
+          const rr = 0.255 + 0.705 * Math.sqrt(dTick / maxLayer);
           const [rx, ry] = toPx(0, rr);
           const rxCss = rx / dpr;
           const ryCss = ry / dpr;
-          cssBoxes.push([rxCss - 18, ryCss - 10, rxCss + 24, ryCss + 10]);
+          cssBoxes.push([rxCss - fsPx * 1.5, ryCss - fsPx, rxCss + fsPx * 2, ryCss + fsPx]);
         }
 
         // Tier 1 Sub-Sector Editorial Titles (emerge softly at wide Tier 0 and bloom cleanly at Tier 1 zoom)
@@ -7489,24 +7687,24 @@ function isNoiseTraceEvent(ev) {
           const xCss = rawX / dpr;
           const yCss = rawY / dpr;
           if (xCss < leftSafe || xCss > rightSafe || yCss < topSafe || yCss > botSafe) continue;
-          const estW = Math.max(70, ss.title.length * 6.5);
-          if (!tryCssBox(xCss, yCss, estW, 22)) continue;
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = `glbl-sector is-sub${zoom < 1.15 ? ' is-overview' : ''}${selectedId >= 0 && drilledSubSectorId !== ss.id ? ' is-muted' : ''}`;
-          btn.dataset.tipKey = 'graph.sector_title';
-          btn.dataset.tipLive = `${ss.title} · ${ss.key} (${ss.count} modules · ${ss.purePct}% pure) — click to zoom in`;
-          btn.style.left = `${Math.round(xCss)}px`;
-          btn.style.top = `${Math.round(yCss)}px`;
-          const tSpan = document.createElement('span');
-          tSpan.className = 'glbl-sec-t';
-          tSpan.textContent = ss.title;
-          const sSpan = document.createElement('span');
-          sSpan.className = 'glbl-sec-s';
-          sSpan.textContent = `${ss.count}`;
-          btn.append(tSpan, sSpan);
-          btn.addEventListener('click', () => drillToSubSector(ss.id));
-          lFrag.appendChild(btn);
+          const estW = Math.max(70, ss.title.length * fsPx * 0.62);
+          if (!tryCssBox(xCss, yCss, estW, fsPx * 2.5)) continue;
+          const cls = `glbl-sector is-sub${zoom < 1.15 ? ' is-overview' : ''}${selectedId >= 0 && drilledSubSectorId !== ss.id ? ' is-muted' : ''}`;
+          placeLabel(`sub|${ss.id}|${ss.title}|${ss.count}|${ss.purePct}`, xCss, yCss, cls, () => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.tipKey = 'graph.sector_title';
+            btn.dataset.tipLive = `${ss.title} · ${ss.key} (${ss.count} modules · ${ss.purePct}% pure) — click to zoom in`;
+            const tSpan = document.createElement('span');
+            tSpan.className = 'glbl-sec-t';
+            tSpan.textContent = ss.title;
+            const sSpan = document.createElement('span');
+            sSpan.className = 'glbl-sec-s';
+            sSpan.textContent = `${ss.count}`;
+            btn.append(tSpan, sSpan);
+            btn.addEventListener('click', () => drillToSubSector(ss.id));
+            return btn;
+          });
         }
       }
 
@@ -7523,14 +7721,10 @@ function isNoiseTraceEvent(ev) {
           if (xCss < leftSafe + 20 || xCss > rightSafe - 20 || yCss < topSafe + 12 || yCss > botSafe - 8) continue;
           const mTags = tagsByModId.get(id);
           const lbl = mTags?.length ? mTags[0].label : shortModName(rows[id].path);
-          const estW = Math.min(200, Math.max(58, lbl.length * 6.4));
+          const estW = Math.min(200, Math.max(58, lbl.length * fsPx * 0.6));
           if (!tryCssBox(xCss, yCss - 7, estW, 16)) continue;
-          const sp = document.createElement('span');
-          sp.className = `glbl-landmark${mTags?.length ? ' is-pillar' : debtHop[id] === 0 ? ' is-debt' : ''}`;
-          sp.textContent = lbl;
-          sp.style.left = `${Math.round(xCss)}px`;
-          sp.style.top = `${Math.round(yCss)}px`;
-          lFrag.appendChild(sp);
+          const cls = `glbl-landmark${mTags?.length ? ' is-pillar' : debtHop[id] === 0 ? ' is-debt' : ''}`;
+          placeLabel(`lm|${id}|${lbl}`, xCss, yCss, cls, textLabel(lbl));
           if (++lmCount >= lmCap) break;
         }
       }
@@ -7546,14 +7740,9 @@ function isNoiseTraceEvent(ev) {
           const yCss = py / dpr - 6;
           if (xCss < leftSafe + 16 || xCss > rightSafe - 16 || yCss < topSafe + 10 || yCss > botSafe - 8) continue;
           const lbl = (rows[i].path || '').split('.').slice(-1)[0] || shortModName(rows[i].path);
-          const estW = Math.min(180, Math.max(48, lbl.length * 5.8));
+          const estW = Math.min(180, Math.max(48, lbl.length * fsPx * 0.6));
           if (!tryCssBox(xCss, yCss - 6, estW, 14)) continue;
-          const sp = document.createElement('span');
-          sp.className = 'glbl-landmark is-micro';
-          sp.textContent = lbl;
-          sp.style.left = `${Math.round(xCss)}px`;
-          sp.style.top = `${Math.round(yCss)}px`;
-          lFrag.appendChild(sp);
+          placeLabel(`mic|${i}|${lbl}`, xCss, yCss, 'glbl-landmark is-micro', textLabel(lbl));
           mCount++;
         }
       }
@@ -7565,16 +7754,13 @@ function isNoiseTraceEvent(ev) {
         const xCss = px / dpr;
         const yCss = py / dpr + 20;
         if (xCss > leftSafe + 20 && xCss < rightSafe - 20 && yCss > topSafe + 16 && yCss < botSafe - 10) {
-          const sp = document.createElement('span');
-          sp.className = 'glbl-landmark is-focus';
-          sp.textContent = `${r.theorems || 0} thms · ${r.decls || 0} decls · L${layerDepth[selectedId]}/${maxLayer}`;
-          sp.style.left = `${Math.round(xCss)}px`;
-          sp.style.top = `${Math.round(yCss)}px`;
-          lFrag.appendChild(sp);
+          const lbl = `${r.theorems || 0} thms · ${r.decls || 0} decls · L${layerDepth[selectedId]}/${maxLayer}`;
+          placeLabel(`foc|${lbl}`, xCss, yCss, 'glbl-landmark is-focus', textLabel(lbl));
         }
       }
 
-      labelsEl.replaceChildren(lFrag);
+      syncLabelNodes(labelsEl, [...nextLabels.values()]);
+      labelNodes = nextLabels;
     }
 
     // 6. Position Floating Anchored Live Callout on Desktop (supports both indexed nodes and in-flight frontier beacons!)
@@ -7729,6 +7915,7 @@ function isNoiseTraceEvent(ev) {
             nodeEmpTier,
             epistF32,
             metricsF32,
+            massEdges,
             extMetaF32,
             stateF32,
             liveF32,
@@ -7767,6 +7954,14 @@ function isNoiseTraceEvent(ev) {
             },
             onStatusText: (txt) => {
               if (statusEl) statusEl.textContent = txt;
+            },
+            onDeviceLost: () => {
+              graph3d?.destroy();
+              graph3d = null;
+              set3DAlpha(false);
+              lastOverlayTs = 0;
+              lastCamKey = '';
+              wakeGraph(900);
             },
           });
           if (!running) {
@@ -8123,6 +8318,9 @@ function isNoiseTraceEvent(ev) {
       }
       rpass.end();
       device.queue.submit([enc.finish()]);
+    } else {
+      // Canvas 2D reads these arrays directly. With nothing to upload, the flags would keep the loop running forever.
+      homeDirty = stateDirty = liveDirty = epistDirty = false;
     }
 
     // Only redraw Canvas2D overlay when WebGPU is absent or visual state/reticles actually animate (0Hz idle Standby!)
@@ -8463,6 +8661,9 @@ function isNoiseTraceEvent(ev) {
   }
   refreshFlagBits();
   setLens('status');
+  renderGapTable();
+  // Open from the start only where it stands beside the canvas (see 1341 px in graph.css).
+  if ((stageEl?.clientWidth || 0) < 1341) showLegend(false);
   rebuildParticles();
   renderAtlasDrawer();
   updateInspector(-1, null);

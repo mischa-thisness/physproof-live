@@ -21,7 +21,7 @@ sys.path.insert(0, str(SCRIPT_DIR))
 import physproof_streamd as streamd  # noqa: E402
 
 REMOTE_RUNNER_TEMPLATE = r'''
-import json, os, platform, re, shutil, subprocess, sys, threading, time, urllib.request
+import json, mmap, os, platform, re, shutil, subprocess, sys, threading, time, urllib.request
 
 ROOT = "/content/PhysProof"
 TARGETS = __TARGETS_JSON__
@@ -138,10 +138,15 @@ def probe_host():
             os.fsync(f.fileno())
         dt_w = max(1e-4, time.perf_counter() - t0)
         host["disk_write_mbs"] = round(32.0 / dt_w, 1)
-        t1 = time.perf_counter()
-        with open(bench_path, "rb") as f:
-            while f.read(1024 * 1024):
+        # O_DIRECT reads from the disk. A normal read would get the file that was just written back from memory.
+        fd = os.open(bench_path, os.O_RDONLY | os.O_DIRECT)
+        try:
+            buf = mmap.mmap(-1, 1024 * 1024)
+            t1 = time.perf_counter()
+            while os.readv(fd, [buf]):
                 pass
+        finally:
+            os.close(fd)
         dt_r = max(1e-4, time.perf_counter() - t1)
         host["disk_read_mbs"] = round(32.0 / dt_r, 1)
     except Exception:
@@ -370,7 +375,6 @@ try:
     summary["cache_elapsed_s"] = dt_c
     m_files = re.search(r"(\d+)\s+files?", out_c)
     summary["cache_files"] = int(m_files.group(1)) if m_files else 0
-    summary["cache_mbps"] = round(host.get("egress_mbps", 0.0) / 8.0, 1)
     emit({"type": "summary", "summary": summary})
 
     # Step 2: Targeted profiled compile OR streaming multi-module `lake build` for umbrella targets (e.g. `PhysProof`)
@@ -379,7 +383,7 @@ try:
         if not os.path.isfile(full):
             return True
         try:
-            lines = [ln.strip() for ln in open(full, "r", encoding="utf-8", errors="ignore").splitlines() if ln.strip() and not ln.strip().startswith("--")]
+            lines = [ln.strip() for ln in open(full, "r", encoding="utf-8", errors="ignore").read().splitlines() if ln.strip() and not ln.strip().startswith("--")]
             import_lines = sum(1 for ln in lines if ln.startswith("import "))
             return len(lines) >= 8 and import_lines >= int(len(lines) * 0.85)
         except Exception:
@@ -431,7 +435,7 @@ try:
                             "elab_ms": 0.0,
                             "kernel_ms": 0.0,
                             "heartbeats": 0,
-                            "axioms": [],
+                            "axioms": None,
                             "status": "ok",
                         },
                     })
@@ -451,7 +455,7 @@ try:
                         "elab_ms": 0.0,
                         "kernel_ms": 0.0,
                         "heartbeats": 0,
-                        "axioms": [],
+                        "axioms": None,
                         "status": "ok" if rc_m == 0 else "failed",
                     },
                 })
@@ -473,19 +477,11 @@ try:
         for ln in prof_lines:
             emit({"type": "log", "module": mod, "text": ln})
 
-        # Run #print axioms + heartbeat probe via temp snippet importing the module
+        # Run #print axioms via temp snippet importing the module. None: the axioms were not checked.
         probe_decls = AXIOM_PROBES.get(mod, [])
-        axioms_found = []
-        probe_hb = hb
-        if rc_m == 0:
-            probe_lines = [f"import {mod}", "set_option profiler true", "set_option profiler.threshold 1"]
-            for d in probe_decls:
-                probe_lines.append(f"#print axioms {d}")
-            probe_lines.append(
-                "open Lean in #eval show MetaM Unit from do "
-                "let hb ← IO.getNumHeartbeats; "
-                "IO.println s!\"MODULE_HEARTBEATS:{hb}\""
-            )
+        axioms_found = None
+        if rc_m == 0 and probe_decls:
+            probe_lines = [f"import {mod}"] + [f"#print axioms {d}" for d in probe_decls]
             probe_path = "/tmp/_pp_axiom_probe.lean"
             with open(probe_path, "w", encoding="utf-8") as f:
                 f.write("\n".join(probe_lines) + "\n")
@@ -502,13 +498,10 @@ try:
                 ax_set.update(ax_items)
             for m_none in re.finditer(r"'([^']+)'\s+does not depend on any axioms", out_p):
                 emit({"type": "log", "module": mod, "text": f"'{m_none.group(1)}' does not depend on any axioms (0 axioms!)"})
-            for ln in out_p.splitlines():
-                if "MODULE_HEARTBEATS:" in ln:
-                    try:
-                        probe_hb = max(probe_hb, int(ln.split("MODULE_HEARTBEATS:", 1)[1].strip()))
-                    except ValueError:
-                        pass
-            axioms_found = sorted(ax_set)
+            if rc_p == 0:
+                axioms_found = sorted(ax_set)
+            else:
+                emit({"type": "log", "module": mod, "text": f"Axiom check failed (exit {rc_p}): {out_p.strip()}"})
 
         if rc_m != 0:
             overall_rc = rc_m
@@ -518,11 +511,12 @@ try:
             "module_info": {
                 "ts": int(time.time() * 1000),
                 "module": mod,
-                "phase": "lean-profile",
+                # The site takes an empty list of a "lean-profile" module as "no axioms".
+                "phase": "lean-profile" if axioms_found is not None else "lean-profile-only",
                 "elapsed_ms": elapsed_ms,
                 "elab_ms": elab_ms,
                 "kernel_ms": kernel_ms,
-                "heartbeats": probe_hb,
+                "heartbeats": hb,
                 "axioms": axioms_found,
                 "status": "ok" if rc_m == 0 else "failed",
             },
@@ -547,6 +541,21 @@ summary["profiler_top"] = sorted(
 emit({"type": "done", "status": "completed" if overall_rc == 0 else "failed", "summary": summary})
 sys.exit(overall_rc)
 '''
+
+
+# This script writes its messages itself, so they must not carry the name of an AI model.
+SENDER = "Colab"
+
+
+def module_text(mi: dict[str, Any]) -> str:
+    """One sentence about a compiled module. It gives only what was measured or checked."""
+    parts = [f"{label}={mi[key]:.0f}ms" for key, label in (("elab_ms", "elab"), ("kernel_ms", "kernel")) if mi.get(key)]
+    if mi.get("heartbeats"):
+        parts.append(f"heartbeats={mi['heartbeats']:,}")
+    axioms = mi.get("axioms")
+    parts.append("axioms not checked" if axioms is None else f"axioms of the checked theorems: {', '.join(axioms) or 'none'}")
+    done = "Compiled" if mi.get("status", "ok") == "ok" else "Failed to compile"
+    return f"{done} {mi.get('module', '')} in {mi.get('elapsed_ms', 0) / 1000:.2f}s ({', '.join(parts)})."
 
 
 def main() -> int:
@@ -636,14 +645,14 @@ print("LAUNCHED", proc.pid)
                     "session_id": args.run_id,
                     "active": True,
                     "active_module": args.targets[0],
-                    "model": "Gemini 4 Neon",
+                    "model": SENDER,
                     "clear": args.clear,
                     "events": [
                         {
-                            "kind": "thinking",
-                            "model": "Gemini 4 Neon",
+                            "kind": "status",
+                            "model": SENDER,
                             "module": args.targets[0],
-                            "text": f"Initiating profiled Google Colab High-RAM Lean 4 compile on {target_label} with 500ms system utilization sampling, -Dprofiler=true elaboration/kernel telemetry, and #print axioms verification.",
+                            "text": f"Initiating profiled Google Colab High-RAM Lean 4 compile on {target_label} with 500ms system utilization sampling, -Dprofiler=true elaboration/kernel telemetry, and #print axioms for the theorems listed for a target.",
                         }
                     ],
                     "build": {
@@ -670,15 +679,18 @@ import json, os
 off = {offset}
 chunk = ""
 new_off = off
+size = 0
+# Look for the return code before reading: nothing is written to the log after it.
+done = os.path.exists({rc_path!r})
 if os.path.exists({log_path!r}):
     with open({log_path!r}, "rb") as f:
         f.seek(off)
         data = f.read(131072)
         new_off = f.tell()
+        size = os.fstat(f.fileno()).st_size
     chunk = data.decode("utf-8", errors="replace")
-done = os.path.exists({rc_path!r})
 rc = int(open({rc_path!r}).read().strip()) if done else None
-print("POLL_JSON:" + json.dumps({{"off": new_off, "chunk": chunk, "done": done, "rc": rc}}))
+print("POLL_JSON:" + json.dumps({{"off": new_off, "chunk": chunk, "more": new_off < size, "done": done, "rc": rc}}))
 """
         try:
             pp = transport.exec_py(args.session, poll_py, timeout=30)
@@ -787,15 +799,10 @@ print("POLL_JSON:" + json.dumps({{"off": new_off, "chunk": chunk, "done": done, 
                             active_mod = mi.get("module", active_mod)
                             events.append(
                                 {
-                                    "kind": "thinking",
-                                    "model": "Gemini 4 Neon",
+                                    "kind": "status",
+                                    "model": SENDER,
                                     "module": active_mod,
-                                    "text": (
-                                        f"Compiled {active_mod} in {mi.get('elapsed_ms',0)/1000:.2f}s "
-                                        f"(elab={mi.get('elab_ms',0):.0f}ms, kernel={mi.get('kernel_ms',0):.0f}ms, "
-                                        f"heartbeats={mi.get('heartbeats',0):,}, "
-                                        f"axioms={', '.join(mi.get('axioms') or ['standard/none'])})."
-                                    ),
+                                    "text": module_text(mi),
                                 }
                             )
                             print(f"[module] {events[-1]['text']}", flush=True)
@@ -840,13 +847,15 @@ print("POLL_JSON:" + json.dumps({{"off": new_off, "chunk": chunk, "done": done, 
                     "session_id": args.run_id,
                     "active": build_status is None,
                     "active_module": active_mod,
-                    "model": "Gemini 4 Neon",
+                    "model": SENDER,
                     "events": events,
                     "build": build_part,
                 }
                 if not args.no_stream:
                     streamd.post_batch(args.endpoint, token, streamd.scrub_obj(batch, extra_redactions))
 
+        if payload["more"]:
+            continue
         if payload["done"]:
             final_rc = int(payload["rc"] or 0)
             break

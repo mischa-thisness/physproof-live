@@ -1,5 +1,6 @@
 // PhysProof Live — the list below the machines: one short entry for each thing that happened (lazy, +0 B cold boot)
-// An entry has a tag, a plain title and a sentence or two. It comes from one of four places:
+// An entry has a tag, a plain title and a sentence or two. Where the record has figures or names, `tech` holds them as
+// [head, rest]: the row shows those, and the plain words are its rollover. It comes from one of four places:
 //   1. /data/live-stories.json: the news so far, rewritten in plain words by hand
 //   2. dispatches sent after that file was written
 //   3. the records of the builds
@@ -8,7 +9,7 @@
 
 const { parseDispatchEvent } = await import(`./live_gap_sync.js${new URL(import.meta.url).search}`);
 const { node, spanText, stripSvg } = await import(`./live_rows.js${new URL(import.meta.url).search}`);
-const { isOurs, plainName, splitDescription, targetName } = await import(`./live_machines.js${new URL(import.meta.url).search}`);
+const { clockText, isOurs, plainName, splitDescription, targetName } = await import(`./live_machines.js${new URL(import.meta.url).search}`);
 
 export { spanText };
 export const STORY_FILTERS = ['ALL', 'PHYSICS', 'AHA', 'DISPATCH', 'ACTIONS', 'BUILDS', 'AGENTS'];
@@ -30,7 +31,7 @@ export function matchesStory(story, filter, query = '') {
   if (!shown) return false;
   const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   if (!words.length) return true;
-  const text = [story.tag, story.title, story.body, ...(story.more || []).flat()].join(' ').toLowerCase();
+  const text = [story.tag, story.title, story.body, story.ref, story.module, story.entry, ...(story.tech || []), ...(story.more || []).flat()].join(' ').toLowerCase();
   return words.every((w) => text.includes(w));
 }
 
@@ -80,6 +81,8 @@ const isBuild = (r) => (Number(r.tally?.built) || r.module_count || 0) > 0;
 const builtOf = (r) => Number(r.tally?.built) || r.module_count || 0;
 const endOf = (r) => r.finished_at || r.updated_at || r.started_at;
 const isLarge = (r) => builtOf(r) >= 100 || endOf(r) - r.started_at >= 10 * MIN;
+const rawTarget = (r) => String(r.target || '').replace(/\s+@\s+[0-9a-f]{7,40}$/i, '');
+const joined = (...parts) => parts.filter(Boolean).join(' · ');
 const isGate = (target) => /(RootGates|Gates)\b/.test(String(target || ''));
 
 /** A build at work has an entry too. It stays at the top, because its time is the last sign of life. */
@@ -87,7 +90,8 @@ function runningStory(r, seen) {
   const files = builtOf(r);
   const last = endOf(r);
   return {
-    id: `r${r.run_id}`, ts: last, model: seen?.model, tag: 'BUILDING', title: `${targetName(r.target)} is compiling.`,
+    id: `r${r.run_id}`, ts: last, model: seen?.model, ref: rawTarget(r), built: files, ms: last - r.started_at,
+    tech: ['compiling', joined(r.tally?.cached ? `${num(r.tally.cached)} cached` : '', r.cpu_cores ? `${r.cpu_cores} cores` : '')], tag: 'BUILDING', title: `${targetName(r.target)} is compiling.`,
     body: `${files ? `${plural(files, 'file')} so far` : 'No file is done yet'}${last - r.started_at >= MIN ? `, after ${spanText(last - r.started_at)}` : ''}.`,
   };
 }
@@ -122,13 +126,19 @@ export function storiesFromRuns(runs, { statusOf, notesOf = () => null }) {
     const files = plural(builtOf(r), 'file');
     const where = [r.cpu_cores ? `${r.cpu_cores} cores` : '', r.gcp_region || ''].filter(Boolean).join(' in ');
     out.push({
-      id: `r${r.run_id}`, ts, model: seen?.model,
+      id: `r${r.run_id}`, ts, model: seen?.model, ref: rawTarget(r), built: builtOf(r), ms: ts - r.started_at,
+      // A run recorded as failed without an error line was stopped or timed out, so say that no such line is here.
+      tech: [
+        done ? 'completed' : bad ? `✖ ${bad}` : state === 'failed' ? 'failed' : 'no signal',
+        joined(done || bad || state !== 'failed' ? '' : 'no ✖ line', r.tally?.cached ? `${num(r.tally.cached)} cached` : '', r.tally?.warn ? `${num(r.tally.warn)} warn` : '', r.cpu_cores ? `${r.cpu_cores} cores` : ''),
+      ],
       tag: done ? (isGate(r.target) ? 'CHECKED' : 'BUILT') : bad ? 'FAILED' : 'STOPPED',
       title: done ? `${name} ${isGate(r.target) ? 'passed' : 'compiled'}.`
         : bad ? `${name} failed at ${plainName(bad)}.` : state === 'failed' ? `${name} ended early.` : `${name} went silent.`,
       // A build that was stopped or ran out of time is recorded as failed too, so "failed" needs an error line.
       body: done ? `${files} in ${time}.` : `After ${time}, with ${files} compiled.${bad || state !== 'failed' ? '' : ' That can also mean that somebody stopped it.'}`,
       more: [
+        ['Run', `${r.run_id}`],
         ...(where ? [['Machine', `${[r.provider, where].filter(Boolean).join(', ')}.`]] : []),
         ...(r.tally?.warn ? [['Warnings', `${num(r.tally.warn)}. Most are about style, and none stops a proof.`]] : []),
       ],
@@ -136,7 +146,7 @@ export function storiesFromRuns(runs, { statusOf, notesOf = () => null }) {
   }
   for (const [day, s] of short) {
     out.push({
-      id: `s${day}`, ts: s.ts, tag: 'BUILT', title: s.n === 1 ? 'One short build.' : `${s.n} short builds.`,
+      id: `s${day}`, ts: s.ts, built: s.files, tech: [`Σ ${plural(s.n, 'run')} < 100 built, < 10 min`, joined(`${num(s.n - s.ended)} completed`, s.ended ? `${num(s.ended)} ended early` : '')], tag: 'BUILT', title: s.n === 1 ? 'One short build.' : `${s.n} short builds.`,
       body: `${s.ended ? `${num(s.n - s.ended)} finished, ${num(s.ended)} ended early. ` : ''}${plural(s.files, 'file')} compiled${s.n > 1 ? ' altogether' : ''}.`,
     });
   }
@@ -171,7 +181,7 @@ export function storiesToActOn(runs, { statusOf, getSnapshot, notesOf = () => nu
     const seen = notesOf(r.run_id);
     if (statusOf(r) !== 'running' || !seen?.failedAt || nowMs - seen.failedAt < 10 * MIN) continue;
     out.push({
-      id: `a-late-${r.run_id}`, ts: seen.failedAt + 10 * MIN, tag: 'ACTION', title: `${targetName(r.target)} can’t pass any more.`,
+      id: `a-late-${r.run_id}`, ref: rawTarget(r), tech: [`✖ ${spanText(nowMs - seen.failedAt)} ago, still running`, [...seen.failed].join(', ')], ts: seen.failedAt + 10 * MIN, tag: 'ACTION', title: `${targetName(r.target)} can’t pass any more.`,
       body: `It hit an error ${spanText(nowMs - seen.failedAt)} ago and is still compiling. Stopping it frees a machine.`,
       more: [['The error', `In ${[...seen.failed].map(plainName).join(', ')}.`]],
     });
@@ -188,7 +198,7 @@ export function storiesToActOn(runs, { statusOf, getSnapshot, notesOf = () => nu
   }
   if (best) {
     out.push({
-      id: `a-twice-${best.second.run_id}`, ts: Math.min(endOf(best.second), nowMs), tag: 'ACTION',
+      id: `a-twice-${best.second.run_id}`, ref: rawTarget(best.second), tech: [`|A ∩ B| = ${num(best.both)} modules, built in parallel`, `${Math.round((100 * best.both) / best.of)}% of B`], ts: Math.min(endOf(best.second), nowMs), tag: 'ACTION',
       title: `Two machines compiled the same ${num(best.both)} files.`,
       body: `That is ${Math.round((100 * best.both) / best.of)}% of the work of the second one. One machine could do it for both.`,
       more: [['Which', `${targetName(best.first.target)}, and ${targetName(best.second.target)}.`]],
@@ -211,7 +221,7 @@ export function storiesToActOn(runs, { statusOf, getSnapshot, notesOf = () => nu
   const again = [...count.values()].filter((n) => n > 1).length;
   if (again >= 200 && libMs >= allMs * 0.2) {
     out.push({
-      id: 'a-library', ts: Math.max(...recent.map((r) => Math.min(endOf(r), nowMs))), tag: 'ACTION',
+      id: 'a-library', tech: [`${num(again)} modules ∉ PhysProof built > 1× in 24 h`, `${Math.round((100 * libMs) / allMs)}% of Σ elapsed`], ts: Math.max(...recent.map((r) => Math.min(endOf(r), nowMs))), tag: 'ACTION',
       title: `${num(again)} library files were compiled more than once in a day.`,
       body: `That took ${Math.round((100 * libMs) / allMs)}% of the compile time. Keeping the compiled files between machines could save most of it.`,
       more: [['How it was counted', 'Library files are the ones outside PhysProof. The times of single files are added up, and eight run side by side.']],
@@ -294,6 +304,10 @@ export function createLineStories(room) {
       groups.set(key, g);
     }
     const beyond = (x) => x.list.replace(/[[\]\s]/g, '').split(',').filter((a) => a && !LEAN_AXIOMS.has(a));
+    const axiomTech = (items, relation, rest) => {
+      const names = [...new Set(items.map((x) => x.name))];
+      return [`#print axioms ×${num(names.length)} ${relation}`, joined(rest, names.slice(0, 3).join(', ') + (names.length > 3 ? ', …' : ''))];
+    };
     const listed = (names) => `${names.slice(0, 30).join(', ')}${names.length > 30 ? `, and ${num(names.length - 30)} more` : ''}.`;
     return [...groups].flatMap(([key, g]) => {
       const out = [];
@@ -303,7 +317,7 @@ export function createLineStories(room) {
       if (fine.length) {
         const [top] = [...g.homes].sort((a, b) => b[1] - a[1])[0];
         out.push({
-          id: `x${key}`, ts: g.ts, tag: 'CHECKED', model: g.model,
+          id: `x${key}`, ref: top, tech: axiomTech(g.items.filter((x) => !beyond(x).length), '⊆ {propext, Classical.choice, Quot.sound}'), ts: g.ts, tag: 'CHECKED', model: g.model,
           title: fine.length === 1 ? `The theorem “${fine[0]}” was checked down to its assumptions.` : `${num(fine.length)} theorems were checked down to their assumptions.`,
           body: `${fine.length === 1 ? 'It rests' : 'They rest'} only on the three basic assumptions of Lean, or on fewer.`,
           more: [
@@ -316,7 +330,7 @@ export function createLineStories(room) {
       const open = namesOf(more.filter((x) => beyond(x).includes('sorryAx')));
       if (open.length) {
         out.push({
-          id: `z${key}`, ts: g.ts, tag: 'CHECKED', model: g.model,
+          id: `z${key}`, isOpen: true, tech: axiomTech(more.filter((x) => beyond(x).includes('sorryAx')), '∋ sorryAx'), ts: g.ts, tag: 'CHECKED', model: g.model,
           title: `${open.length === 1 ? `The theorem “${open[0]}” rests` : `${num(open.length)} theorems rest`} on a statement without a proof.`,
           body: 'Until that proof exists, this counts as open.', more: open.length > 1 ? [['Which', listed(open)]] : [],
         });
@@ -325,7 +339,7 @@ export function createLineStories(room) {
       if (extra.length) {
         const which = namesOf(more.filter((x) => beyond(x).some((a) => a !== 'sorryAx')));
         out.push({
-          id: `y${key}`, ts: g.ts, tag: 'CHECKED', model: g.model,
+          id: `y${key}`, isOpen: true, tech: axiomTech(more.filter((x) => beyond(x).some((a) => a !== 'sorryAx')), `∋ ${extra.slice(0, 3).join(', ')}${extra.length > 3 ? ', …' : ''}`), ts: g.ts, tag: 'CHECKED', model: g.model,
           title: `${which.length === 1 ? `The theorem “${which[0]}” needs` : `${num(which.length)} theorems need`} more than the assumptions of Lean.`,
           body: `${extra.length === 1 ? 'It is an axiom' : `They are ${num(extra.length)} axioms`} of this library: ${listed(extra.map(plainName))}`,
           more: which.length > 1 ? [['Which', listed(which)]] : [],
@@ -343,7 +357,7 @@ export function createLineStories(room) {
       if (lookup(mod)?.gap) known.push([mod, g]);
       else {
         out.push({
-          id: `g${mod}`, ts: g.ts, model: g.model, module: mod, tag: 'FAILED', title: `${plainName(mod)} has ${plural(g.lines.size, 'statement')} without a proof.`,
+          id: `g${mod}`, isOpen: true, tech: [`declaration uses sorry ×${num(g.lines.size)}`, joined(`line ${[...g.lines].join(', ')}`, 'not in the index')], ts: g.ts, model: g.model, module: mod, tag: 'FAILED', title: `${plainName(mod)} has ${plural(g.lines.size, 'statement')} without a proof.`,
           body: 'The site doesn’t list this gap yet.', more: [['Where', `${mod}, line ${[...g.lines].join(', ')}.`]],
         });
       }
@@ -351,7 +365,7 @@ export function createLineStories(room) {
     if (known.length) {
       const n = known.reduce((sum, [, g]) => sum + g.lines.size, 0);
       out.push({
-        id: 'gaps', ts: Math.max(...known.map(([, g]) => g.ts)), tag: 'CHECKED', title: `${plural(n, 'statement')} still ${n === 1 ? 'has' : 'have'} no proof.`,
+        id: 'gaps', isOpen: true, tech: [`declaration uses sorry ×${num(n)}`, joined(plural(known.length, 'module'), 'in the index')], ts: Math.max(...known.map(([, g]) => g.ts)), tag: 'CHECKED', title: `${plural(n, 'statement')} still ${n === 1 ? 'has' : 'have'} no proof.`,
         body: `${n === 1 ? 'It is' : 'They are'} in ${plural(known.length, 'file')}, and the site marks each of them as open.`,
         more: [['Where', `${known.map(([mod, g]) => `${plainName(mod)} (${g.lines.size})`).join(', ')}.`]],
       });
@@ -370,11 +384,11 @@ export function createLineStories(room) {
       const why = f.first ? [['What Lean said', firstSentences(f.first, 300)[0]]] : [];
       if (after.length && !isGate(mod)) {
         out.push({
-          id: `f${mod}`, ts: Math.min(...after), model: f.model, module: mod, tag: tries >= 3 ? 'BREAKTHROUGH' : 'FIXED',
+          id: `f${mod}`, tech: [`✔ after ${num(tries)}× ✖`, joined(title, note)], ts: Math.min(...after), model: f.model, module: mod, tag: tries >= 3 ? 'BREAKTHROUGH' : 'FIXED',
           title: `${title} works after ${plural(tries, 'failed try', 'failed tries')}.`, body: note, more: why,
         });
       } else if (after.length === 0) {
-        out.push({ id: `f${mod}`, ts: lastFail, model: f.model, module: mod, tag: 'FAILED', title: `${title} doesn’t compile yet.`, body: `${plural(tries, 'try', 'tries')} so far.`, more: why });
+        out.push({ id: `f${mod}`, tech: [`✖ ×${num(tries)}`, f.first ? firstSentences(f.first, 160)[0] : title], ts: lastFail, model: f.model, module: mod, tag: 'FAILED', title: `${title} doesn’t compile yet.`, body: `${plural(tries, 'try', 'tries')} so far.`, more: why });
       }
     }
     return out;
@@ -407,6 +421,7 @@ export function createLineStories(room) {
       let rest = '';
       if (w.topic) [, title, rest] = /^(.*?[.!?])(?:\s+(.*))?$/.exec(w.said.at(-1)) || ['', title, ''];
       return {
+        ...(said.length || title !== 'An agent is at work.' ? {} : { tech: [joined(w.read && `read ×${num(w.read)}`, w.edit && `edit ×${num(w.edit)}`, w.run && `run ×${num(w.run)}`) || 'tool calls', w.ts - w.start > MIN ? spanText(w.ts - w.start) : ''] }),
         id: `w${w.seq}`, ts: w.ts, tag: 'WORK', model: w.model, title, body: did ? `${did}${w.ts - w.start > MIN ? ` in ${spanText(w.ts - w.start)}` : ''}.` : rest || '',
         more: said.length ? [['Before that', '']].concat(said.slice(-6).reverse().map((t) => [t])) : [],
         isNote: Boolean(w.topic),
@@ -423,7 +438,7 @@ export function createLineStories(room) {
       d.ts = Math.max(d.ts, p.ts);
       days.set(key, d);
     }
-    return [...days].map(([key, d]) => ({ id: `o${key}`, ts: d.ts, tag: 'CHECKED', title: d.title, body: d.body + (d.n > 1 ? ` It ran ${d.n} times that day.` : '') }));
+    return [...days].map(([key, d]) => ({ id: `o${key}`, ts: d.ts, tag: 'CHECKED', tech: [d.tech, joined(d.techRest, d.n > 1 ? `×${d.n}` : '')], title: d.title, body: d.body + (d.n > 1 ? ` It ran ${d.n} times that day.` : '') }));
   }
 
   return {
@@ -435,10 +450,10 @@ export function createLineStories(room) {
       const chip = room === 'soc' && /PASS: (\d+)\/(\d+) kernel theorems, (\d+)\/(\d+) HW mutants killed/.exec(ev.text);
       if (chip) {
         const [, ok, all, caught, planted] = chip;
-        passes.set(ev.seq, { ts: ev.ts, title: ok === all ? `All ${all} chip theorems hold.` : `${ok} of ${all} chip theorems hold.`, body: `${planted} faults were planted in the design on purpose. The proofs caught ${caught === planted ? 'all of them' : caught}.` });
+        passes.set(ev.seq, { ts: ev.ts, tech: `kernel theorems ${ok}/${all}`, techRest: `HW mutants killed ${caught}/${planted}`, title: ok === all ? `All ${all} chip theorems hold.` : `${ok} of ${all} chip theorems hold.`, body: `${planted} faults were planted in the design on purpose. The proofs caught ${caught === planted ? 'all of them' : caught}.` });
       }
       const os = room === 'lean-os' && /(\d+)\/(\d+) candidate verdicts as expected/.exec(ev.text);
-      if (os) passes.set(ev.seq, { ts: ev.ts, title: os[1] === os[2] ? 'The small operating system passed all its checks.' : 'The small operating system missed a check.', body: `${os[1]} of ${os[2]} candidate programs got the expected verdict.` });
+      if (os) passes.set(ev.seq, { ts: ev.ts, tech: `candidate verdicts ${os[1]}/${os[2]}`, techRest: '', title: os[1] === os[2] ? 'The small operating system passed all its checks.' : 'The small operating system missed a check.', body: `${os[1]} of ${os[2]} candidate programs got the expected verdict.` });
       if (ev.kind === 'lean') noteLean(ev);
     },
     news,
@@ -487,7 +502,14 @@ export function createStoryList(root, d) {
   list.setAttribute('role', 'feed');
   list.setAttribute('aria-label', 'Events, newest first');
   strip.hidden = true;
-  root.append(...(source ? [source.head] : []), strip, list);
+  const head = node('div', 'ls-cols');
+  head.append(...['time', 'kind', 'ref', 'result', 'built', 'wall', 'by'].map((name) => {
+    const n = node('span', `ls-c-${name}`, name.toUpperCase());
+    n.dataset.tipKey = `feed.${name}`;
+    return n;
+  }));
+  root.classList.toggle('is-visits', Boolean(source));
+  root.append(...(source ? [source.head] : []), strip, head, list);
 
   const runs = new Map();
   const held = new Map();
@@ -593,15 +615,37 @@ export function createStoryList(root, d) {
     strip.replaceChildren(node('span', '', '24 h'), svg, node('span', '', plural(sum, 'file')));
   }
 
+  /** What an entry is about: a Lean module, a build target or an entry of the journal. */
+  function refNode(s) {
+    if (s.module) {
+      const btn = node('button', 'ls-ref', s.module);
+      btn.type = 'button';
+      btn.addEventListener('click', () => openModule(s.module));
+      btn.title = s.module;
+      return btn;
+    }
+    if (s.entry) {
+      const link = node('a', 'ls-ref', s.entry);
+      link.href = `#journal/${encodeURIComponent(s.entry)}`;
+      link.title = s.entry;
+      return link;
+    }
+    const n = node('span', 'ls-ref', s.ref || '');
+    if (s.ref) n.title = s.ref;
+    return n;
+  }
+
   function storyNode(s) {
-    const row = node('article', `ls-row is-${s.tag.toLowerCase()}`);
+    const row = node('article', `ls-row is-${s.tag.toLowerCase()}${s.isOpen ? ' is-gap' : ''}${s.built || s.ms ? ' has-figures' : ''}`);
     row.dataset.id = s.id;
     const t = new Date(s.ts);
     const time = node('time', 'ls-time', t.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }));
     time.dateTime = t.toISOString();
     time.title = t.toLocaleString('en-US', { dateStyle: 'full', timeStyle: 'short' });
     const text = node('div', 'ls-text');
-    text.append(node('span', 'ls-tag', s.tag), ' ', node('b', '', s.title), s.body ? ` ${s.body}` : '');
+    const [headText, rest] = s.tech || [s.title, s.body];
+    text.append(node('b', '', headText), rest ? `${s.tech ? ' · ' : ' '}${rest}` : '');
+    if (s.tech) Object.assign(text.dataset, { tip: `${s.tech.filter(Boolean).join(' · ')}\x1e${s.title} ${s.body}`, tipTitle: s.ref || s.module || s.tag, tipTag: s.tag });
     // The column at the end is as wide as a logo. A name goes into the text, in full.
     const model = s.who === 'c' ? 'Claude' : s.who === 'a' ? 'Antigravity' : s.model || '';
     const who = makeWhoNode(model);
@@ -650,7 +694,7 @@ export function createStoryList(root, d) {
         text.append(box);
       }
     }
-    row.append(time, text);
+    row.append(time, node('span', 'ls-tag', s.tag), refNode(s), text, node('span', 'ls-built', s.built ? num(s.built) : ''), node('span', 'ls-wall', s.ms ? clockText(s.ms) : ''));
     if (hasLogo) row.append(who);
     return row;
   }
