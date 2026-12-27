@@ -8,7 +8,6 @@
 .j-empty{padding:var(--pad) 0;color:var(--ink-2);font-size:var(--fs-s)}
 .j-chips,.j-acts,.j-cell-acts,.j-thread-acts,.j-tools{display:flex;flex-wrap:wrap;align-items:center;gap:var(--gap)}
 
-#journal-milestones > .tel-sec-hdr{flex-wrap:nowrap;align-items:flex-start;padding:var(--gap) 0;border-bottom:0;background:none}
 #journal-dispatches{flex:1 1 auto;min-width:0}
 #journal-milestones .btn{flex:none}
 .j-brief-host{display:flex;flex-direction:column;gap:2px;font-size:var(--fs-s);line-height:var(--lh)}
@@ -108,6 +107,7 @@
 }
 /* Outside the layer, because the shared table is too. */
 .j-sec.j-off{display:none}
+#journal-milestones > .tel-sec-hdr{flex-wrap:nowrap;align-items:flex-start;padding:var(--gap) 0;border-bottom:0;background:none}
 :is(.j-log,.j-aud,.j-exp){table-layout:fixed}
 .j-c-utc{width:136px}.j-c-rev{width:68px}.j-c-sha{width:72px}.j-c-class{width:62px}.j-c-delta{width:25%}.j-log .j-c-n{width:84px}.j-log .j-c-n:last-child{width:52px}
 .j-a-date{width:94px}.j-a-id{width:150px}.j-a-sev{width:70px}.j-a-stage{width:82px}.j-aud .j-a-mod{width:28%}
@@ -144,6 +144,7 @@
 @container (max-width:600px){
 #journal-milestones > .tel-sec-hdr{flex-direction:column;align-items:stretch}
 #journal-milestones > .tel-sec-hdr > .btn{align-self:flex-start}
+#journal-dispatches{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
 .j-x{margin-left:0;padding-left:var(--gap)}
 .j-facts{grid-template-columns:minmax(0,1fr);gap:0}
 .j-facts dd{margin-bottom:var(--gap)}

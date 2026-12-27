@@ -386,6 +386,7 @@
 .gctx-back-btn:hover { border-color: #dfc186; color: #fff; background: rgba(223, 193, 134, 0.12); }
 .gctx-back-btn[hidden] { display: none; }
 .gctx-horizon .fbtn {
+  flex: none;
   min-height: var(--ctrl-h);
   padding: 0 6px;
   font-size: var(--fs-s);
@@ -1178,7 +1179,7 @@ html.is-graph-ambient #graph-stage {
 .ghud-leg-sec { display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--rule-hi); padding-top: var(--gap); }
 .g-gap-t { table-layout: fixed; }
 .g-gap-t th:nth-child(2) { width: calc(6ch + 8px); }
-.g-gap-t th:nth-child(3) { width: calc(3ch + 8px); }
+.g-gap-t th:nth-child(3) { width: calc(4ch + 8px); }
 .g-gap-t th:nth-child(4) { width: calc(4ch + 2px); }
 .g-gap-t .g-link { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ghud-gaps { max-height: min(260px, 34vh); overflow-y: auto; }
@@ -1306,5 +1307,7 @@ html.is-graph-ambient :is(.graph-canvas-3d, .graph-hud-3d, .graph-canvas, .graph
   .graph-scrubber > .btn { padding: 0 8px; }
   .gscrub-range { flex: 1 1 60px; }
   .gscrub-info { flex: 1 1 60px; }
-  .gscrub-engine { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .graph-context-bar { padding-inline: 6px; }
+  .graph-context-bar .gctx-horizon > .fbtn { padding: 0 6px; letter-spacing: 0; }
+  .graph-scrubber > .gscrub-engine { display: none; }
 }

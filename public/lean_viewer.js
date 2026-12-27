@@ -1447,7 +1447,7 @@ export function createLeanViewer(ctx = {}) {
     foldBtn.setAttribute('aria-pressed', foldProofs ? 'true' : 'false');
     syncRail();
     outlineSel.setAttribute('aria-label', isGloss ? 'Jump to glossary term' : isMd ? 'Jump to document heading' : 'Jump to Lean declaration or import');
-    searchIn.placeholder = isGloss ? 'Filter glossary terms, definitions…' : isMd ? 'Find in document…' : 'Find in file…';
+    searchIn.placeholder = isGloss ? 'term, definition, alias' : isMd ? 'Find in document…' : 'Find in file…';
     backBtn.hidden = navHistory.length === 0;
   }
 
