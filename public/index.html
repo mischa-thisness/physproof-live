@@ -664,6 +664,7 @@
             <option value="verified">Sort: Verified First</option>
           </select>
           <button id="kernel-collapse-all" class="btn btn-xs" type="button" title="Expand or collapse all proof cards">EXPAND ALL</button>
+          <button id="kernel-verify-all" class="btn btn-xs btn-verify" type="button" title="Sequentially typecheck all visible proof closures on your CPU">VERIFY ALL</button>
         </div>
         <div id="kernel-toolbar" class="k-toolbar">
           <div id="kernel-domain-group" class="flag-group live-mode-group" data-ctrl="seg" role="group" aria-label="Filter proof closures by project">
@@ -672,7 +673,6 @@
             <button class="fbtn" data-k-dom="leanos" type="button" aria-pressed="false">OS</button>
             <button class="fbtn" data-k-dom="soc" type="button" aria-pressed="false">SILICON</button>
           </div>
-          <button id="kernel-verify-all" class="btn btn-xs btn-verify" type="button" title="Sequentially typecheck all visible proof closures on your CPU">VERIFY ALL</button>
         </div>
         <div id="kernel-list" class="k-list"></div>
       </div>

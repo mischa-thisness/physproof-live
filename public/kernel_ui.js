@@ -424,12 +424,12 @@ export function createKernelVerifier({
     const bounds = [51200, 256000, 1048576, 3145728, Infinity];
     const bins = bounds.map((max, i) => sized.filter((p) => p.gz_bytes <= max && p.gz_bytes > (bounds[i - 1] ?? -1)).length);
     line(
-      'gzip ≤50K ≤250K ≤1M ≤3M >3M',
-      sized.length ? `${bins.join(' · ')}${sized.length < all.length ? ` · ${sized.length} with a size` : ''}` : MISSING,
+      'gzip',
+      sized.length ? `${bins.map((n, i) => `${['≤50K', '≤250K', '≤1M', '≤3M', '>3M'][i]} ${n}`).join(' · ')}${sized.length < all.length ? ` · ${sized.length} with a size` : ''}` : MISSING,
       'kernel.sum.bins'
     );
     const profile = (name) => all.filter((p) => p.wasm_profile === name).length;
-    line('mobile_instant / heavy_audit', `${profile('mobile_instant')} / ${profile('desktop_heavy_audit')}`, 'kernel.sum.profile');
+    line('wasm_profile', `mobile_instant ${profile('mobile_instant')} · desktop_heavy_audit ${profile('desktop_heavy_audit')}`, 'kernel.sum.profile');
 
     const map = node('div', 'k-map');
     map.setAttribute('aria-hidden', 'true'); // the table says the same
@@ -614,7 +614,9 @@ export function createKernelVerifier({
       const row = node('tr', 'k-card');
       row.dataset.proofKey = key;
 
-      const nameCell = node('td', 'k-name');
+      const nameTd = node('td', 'k-name');
+      const nameCell = node('div');
+      nameTd.append(nameCell);
       const name = node('button', 'k-card-decl');
       name.type = 'button';
       const dot = item.decl.lastIndexOf('.') + 1;
@@ -639,7 +641,7 @@ export function createKernelVerifier({
       }
       btn.addEventListener('click', () => verifyProof(item));
       act.append(btn);
-      row.append(nameCell, decls, node('td', 'r k-size', fmtBytes(item.gz_bytes)), time, act);
+      row.append(nameTd, decls, node('td', 'r k-size', fmtBytes(item.gz_bytes)), time, act);
       body.append(row);
       rowByKey.set(key, { item, row, name, btn, decls, time, more: null });
       showMore(key);
@@ -853,17 +855,17 @@ export function createKernelVerifier({
             const line = (k, tipKey, v, cls = '') => kv.append(node('span', '', k, tipKey), node('span', cls, String(v)));
             line('target', 'kernel.res.target', r.target_name || item.decl, r.target_found ? '' : 'c-ax');
             line('proves_target', 'kernel.res.proves', r.proves_target === true, proved ? 'c-pure' : 'c-ax');
-            line('target_cone_axioms', 'kernel.res.cone_axioms', coneAxiomsTxt, coneCls);
+            line('target_cone_axioms', 'kernel.res.cone_axioms', r.target_found ? coneAxiomsTxt : MISSING, proved ? coneCls : '');
             line(
               'target_cone',
               'kernel.res.cone',
-              `${fig(stats.target_cone_decls)} decl · ${plain(stats.target_cone_quots)} quot · ${plain(stats.target_cone_opaques)} opaque`
+              r.target_found ? `${fig(stats.target_cone_decls)} decl · ${plain(stats.target_cone_quots)} quot · ${plain(stats.target_cone_opaques)} opaque` : MISSING
             );
             line(
               'axioms (file)',
               'kernel.res.axioms',
               listed(r.axioms, r.zero_axioms === true ? '0 axioms · 0 quots · 0 opaques (pure CIC₀)' : '0 axioms (file)'),
-              r.zero_axioms === true || r.standard_axioms_only ? 'c-pure' : 'c-ax'
+              r.standard_axioms_only || r.zero_axioms === true ? '' : 'c-ax'
             );
             line(
               'decls_checked',
