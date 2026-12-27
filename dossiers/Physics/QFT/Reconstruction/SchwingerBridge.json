@@ -75,7 +75,7 @@
   },
   "pedagogy": {
     "physical_picture": "Correlations measured with real probes already determine those with complex ones.",
-    "paper_vs_kernel_trap": "Fields odd under time reflection get factors of i. The constants and the power of n! in the growth bound change.",
+    "paper_vs_kernel_trap": "`complexFamily_of` is not the plain complex extension: fields odd under time reflection get factors of i. The constants and the power of n! in the growth bound change.",
     "key_equation_ascii": "S_c(f + i g) = w^-1 (S(f) + i S(g)), w = product of 1 or i",
     "glossary_anchors": [
       "aqft-wightman",
