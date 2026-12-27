@@ -137,7 +137,11 @@ export const DOC_META = Object.freeze({
     summary: 'Documents CC0-1.0 public-domain scope and separates third-party Apache-2.0 attribution boundaries across vendored libraries.',
   },
 
-  // --- Executive Council Decisions (24) ---
+  // --- Executive Council Decisions (25) ---
+  'physproof:docs/council/CNL-20261227-67FF_physproof_unification_falsification_roadmap.md': {
+    date: '2026-12-27', docType: 'council', signal: 'Defer · 6/8', words: 4387,
+    summary: 'Bicameral AI-panel (5G+3C + Shadow Arbiter) ruling deferring expansion behind an unbundled vacuity purge (Wave 1A), parallel public score/retirement anti-laundering and opaque-Prop linter fixes (Wave 1B), deletion-only placeholder burn-down (zero typeclass wrapping), and premise-deletion-gated obstruction and E0/E3 falsifier modules (includes 2026-12-27 status note after combined landing).',
+  },
   'physproof:docs/council/CNL-20261227-2F80_discrete_qi_continuum_strategy.md': {
     date: '2026-12-27', docType: 'council', signal: 'Pivot · 9/9', words: 3407,
     summary: 'Unanimous 9-seat bicameral ruling mandating gate-first mechanical coupling and forwarded-hypothesis controls, a 0-CU 3D BCC QCA LIV calibration guard, zero-legacy-edit CC0-1.0 regime-separation leaves, and atomic Envariance/Omnibus scope disclosures.',
@@ -235,7 +239,11 @@ export const DOC_META = Object.freeze({
     summary: 'Rejects integrating AGPL-3.0 Ergodis into CC0/MIT PhysProof repos due to copyleft licensing conflict and architecture mismatch.',
   },
 
-  // --- Deep Research Dossiers & Monographs (40) ---
+  // --- Deep Research Dossiers & Monographs (41) ---
+  'physproof:docs/research/DR-20261227-BF3D_minimal_info_comp_constraints_qft_gravity.md': {
+    date: '2026-12-27', docType: 'research', signal: 'Grade C · 48%', words: 13644,
+    summary: 'Literature survey with Claude blind review across 170 unique primary works (0 retractions; four claims C14/C79/C81/C83 had initial quote or link defects logged in the dossier) finding none that derives 3+1D chiral gauge QFT and 4D nonlinear gravity without geometric/symmetry/holographic assumptions, mapping four excluded or strongly constrained regimes, constrained Everpresent Lambda, and four 2026-2035 test windows.',
+  },
   'physproof:docs/research/DR-20261227-62D9_discrete_quantum_networks_continuum_limits.md': {
     date: '2026-12-26', docType: 'research', signal: 'Grade D · 45%', words: 12157,
     summary: 'Primary-source synthesis of locally finite quantum-information networks, 4D Lorentz symmetry, chiral gauge fields, definite records, and light-speed dispersion alongside a 21-module PhysProof audit (118 sources, 0 snippets, 0 retractions, structural Grade D ceiling).',
@@ -405,7 +413,7 @@ export const DOC_META = Object.freeze({
     summary: 'Hardware benchmarks on RTX 5090 (238 Hz) proving virtualized GPU-composited DOM + SIMD128 Wasm beats JS frameworks by orders of magnitude.',
   },
 
-  // --- Blueprints, Master Plans & Locked Specs (20) ---
+  // --- Blueprints, Master Plans & Locked Specs (21) ---
   'system:docs/metal/ARCHITECTURE.md': {
     date: '2026-12-16', docType: 'blueprint', signal: 'Metal Spec', words: 1454,
     summary: 'Specifies Proof-Carrying Bare-Metal (.pcbm) total bounded state machines across x86_64, AArch64, RV64GC, and SmartNIC hardware.',
@@ -421,6 +429,10 @@ export const DOC_META = Object.freeze({
   'system:docs/metal/TRACE2FSM_PLAN.md': {
     date: '2026-12-16', docType: 'blueprint', signal: 'Trace2FSM Plan', words: 1175,
     summary: 'Zero-datasheet hypervisor trace learning pipeline inducing mathematically checkable Mealy FSM (.hcd) hardware contract descriptors.',
+  },
+  'physproof:docs/blueprints/2026-12-27_physproof_unification_falsification_implementation_plan.md': {
+    date: '2026-12-27', docType: 'blueprint', signal: '4-Wave Plan', words: 3019,
+    summary: 'Four-wave execution blueprint implementing CNL-20261227-67FF and DR-20261227-BF3D (with 2026-12-27 status note after combined landing): unbundled vacuity purge, public score/retirement anti-laundering and opaque-Prop linter, deletion-only placeholder cleanup, and premise-deletion-gated obstruction and E0/E3 falsifier modules.',
   },
   'physproof:docs/blueprints/2026-12-27_discrete_qi_gate_first_implementation_plan.md': {
     date: '2026-12-27', docType: 'blueprint', signal: 'Gate-First Plan', words: 2761,
@@ -687,7 +699,7 @@ export const DOC_META = Object.freeze({
     summary: 'Earliest Astro/Cloudflare Pages v2 monograph strategy preserved for provenance after pivoting to bare-metal Rust Wasm physproof-live.',
   },
   'physproof:docs/README.md': {
-    date: '2026-12-27', living: true, docType: 'archive', signal: 'Repo Index', words: 1883,
+    date: '2026-12-27', living: true, docType: 'archive', signal: 'Repo Index', words: 1980,
     summary: 'Master directory index of all Executive Council decisions, Deep Research dossiers, and blueprints inside mischa-thisness/PhysProof.',
   },
   'physproof:docs/GUIDE.md': {
@@ -748,6 +760,7 @@ export const PANEL_DOCS = {
       {
         label: 'EXECUTIVE COUNCIL DECISIONS',
         items: [
+          { kind: 'CNL', tag: 'CNL-20261227-67FF', title: 'Unbundled Vacuity Purge & Anti-Laundering Pilot Before Deletion-Only Placeholder Removal & Premise-Deletion-Gated Obstruction/Falsifier Roadmap (6/8 Defer)', repo: 'physproof', path: 'docs/council/CNL-20261227-67FF_physproof_unification_falsification_roadmap.md' },
           { kind: 'CNL', tag: 'CNL-20261227-2F80', title: 'Discrete Quantum-Information Continuum Strategy: Gate-First Coupling Controls, 0-CU 3D BCC QCA LIV Guard, Zero-Legacy-Edit CC0 Leaves & Atomic Envariance/Omnibus Disclosures (9/9 Unanimous)', repo: 'physproof', path: 'docs/council/CNL-20261227-2F80_discrete_qi_continuum_strategy.md' },
           { kind: 'CNL', tag: 'CNL-20261223-3E70', title: 'Quantum Gravity Reconciliation Governance: Unbundle Post-Fleet Vacuity Purge (PR 1: 6 Stubs) From Tripartite A-M-B Classical-Mediator BMV & CP-Generator OSSWD Prototypes (PR 2)', repo: 'physproof', path: 'docs/council/CNL-20261223-3E70_quantum_gravity_reconciliation_two_pr_pivot.md' },
           { kind: 'CNL', tag: 'CNL-20261223-CA91', title: 'GUT-PCI 4-Repo Reconciliation Charter: Time-Boxed W0-W5 Pivot, FiniteGNSBridge Leaf Isolation, Cycle-Free BennettReversibility & Exact-Meta CC0 Cone Firewall', repo: 'physproof', path: 'docs/council/CNL-20261223-CA91_gut_pci_4repo_reconciliation_charter.md' },
@@ -773,6 +786,7 @@ export const PANEL_DOCS = {
       {
         label: 'DEEP RESEARCH DOSSIERS',
         items: [
+          { kind: 'DR', tag: 'DR-20261227-BF3D', title: 'Minimal Informational & Computational Constraints for Emergent QFT, Gravity & Empirical Falsification Windows (2026-2035) (170 Works, Grade C · 48%)', repo: 'physproof', path: 'docs/research/DR-20261227-BF3D_minimal_info_comp_constraints_qft_gravity.md' },
           { kind: 'DR', tag: 'DR-20261227-62D9', title: 'Locally Finite Quantum-Information Networks and Continuum Limits: 4D Lorentz Symmetry, Chiral Gauge Fields, Definite Records, Light-Speed Dispersion & 21-Module PhysProof Audit (118 Sources, Grade D Ceiling)', repo: 'physproof', path: 'docs/research/DR-20261227-62D9_discrete_quantum_networks_continuum_limits.md' },
           { kind: 'DR', tag: 'DR-20261225-A8D6', title: 'Next-Gen 3D Ray-Traced Live Graph & Observatory Architecture (113 Primary Sources, 79 Audited Claims)', repo: 'live', path: 'docs/research/DR-20261225-A8D6_3d_ray_traced_live_graph_observatory.md' },
           { kind: 'DR', tag: 'DR-20261225-82A6', title: 'PhysProof Exhibits v2: 13 Curated Interactive AMOLED Exhibits, Topology D Architecture, Pure-CIC_0 Companion Closures & 9-Pillar GUT-PCI Pedagogy (104 Primary Sources)', repo: 'physproof', path: 'docs/research/DR-20261225-82A6_physproof_interactive_exhibits_v2.md' },
@@ -834,6 +848,7 @@ export const PANEL_DOCS = {
       {
         label: 'BLUEPRINTS, NOTICES & ARCHIVE INDEXES',
         items: [
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Four-Wave Unbundled Vacuity Purge, Public Score/Retirement Anti-Laundering, Deletion-Only Placeholder Burn-Down & Premise-Deletion-Gated Falsifier Plan (CNL-20261227-67FF)', repo: 'physproof', path: 'docs/blueprints/2026-12-27_physproof_unification_falsification_implementation_plan.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Gate-First CC0-1.0 Discrete-Continuum Regime Separation, Mechanical Coupling Controls & 0-CU QCA LIV Calibration Plan (CNL-20261227-2F80)', repo: 'physproof', path: 'docs/blueprints/2026-12-27_discrete_qi_gate_first_implementation_plan.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Unified 5-Wave Master Action Plan: Noetheron, Autophysis & Prover-Independent Epistemology', repo: 'physproof', path: 'docs/blueprints/2026-12-19_noetheron_autophysis_epistemology_master_plan.md' },
           { kind: 'SPEC', tag: 'LAUNCH', title: 'Autonomous /goal & /swarm Launch Prompt: Noetheron, Autophysis & Prover-Independent Epistemology', repo: 'physproof', path: 'docs/blueprints/2026-12-19_noetheron_autophysis_epistemology_launch_prompt.md' },
@@ -880,6 +895,9 @@ export const PANEL_DOCS = {
       {
         label: 'DAG & METADATA ARCHITECTURE',
         items: [
+          { kind: 'CNL', tag: 'CNL-20261227-67FF', title: 'Unbundled Vacuity Purge, Public Score/Retirement Anti-Laundering & Premise-Deletion-Gated Obstruction/Falsifier Roadmap', repo: 'physproof', path: 'docs/council/CNL-20261227-67FF_physproof_unification_falsification_roadmap.md' },
+          { kind: 'DR', tag: 'DR-20261227-BF3D', title: 'Minimal Informational & Computational Constraints for Emergent QFT, Gravity & Empirical Falsification Windows (2026-2035)', repo: 'physproof', path: 'docs/research/DR-20261227-BF3D_minimal_info_comp_constraints_qft_gravity.md' },
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Four-Wave Unbundled Vacuity Purge, Score Anti-Laundering & Premise-Deletion-Gated Falsifier Implementation Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-27_physproof_unification_falsification_implementation_plan.md' },
           { kind: 'CNL', tag: 'CNL-20261227-2F80', title: 'Discrete QI Continuum Strategy: Gate-First Mechanical Coupling Controls, 0-CU BCC LIV Guard & Clean-Room CC0-1.0 Leaves', repo: 'physproof', path: 'docs/council/CNL-20261227-2F80_discrete_qi_continuum_strategy.md' },
           { kind: 'DR', tag: 'DR-20261227-62D9', title: 'Locally Finite Quantum-Information Networks & Continuum Limits: 21-Module PhysProof Audit & D1-D5 Obstruction Map', repo: 'physproof', path: 'docs/research/DR-20261227-62D9_discrete_quantum_networks_continuum_limits.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Gate-First CC0-1.0 Discrete-Continuum Regime Separation & Mechanical Coupling Controls Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-27_discrete_qi_gate_first_implementation_plan.md' },
@@ -917,6 +935,9 @@ export const PANEL_DOCS = {
       {
         label: 'COUNCIL & RESEARCH',
         items: [
+          { kind: 'CNL', tag: 'CNL-20261227-67FF', title: 'Unbundled Vacuity Purge & Anti-Laundering Pilot Before Deletion-Only Placeholder Removal & Premise-Deletion-Gated Obstruction/Falsifier Roadmap (6/8 Defer)', repo: 'physproof', path: 'docs/council/CNL-20261227-67FF_physproof_unification_falsification_roadmap.md' },
+          { kind: 'DR', tag: 'DR-20261227-BF3D', title: 'Minimal Informational & Computational Constraints for Emergent QFT, Gravity & Empirical Falsification Windows (2026-2035) (170 Works, Grade C · 48%)', repo: 'physproof', path: 'docs/research/DR-20261227-BF3D_minimal_info_comp_constraints_qft_gravity.md' },
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Four-Wave Unbundled Vacuity Purge, Score Anti-Laundering, Deletion-Only Placeholder Burn-Down & Premise-Deletion-Gated Falsifier Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-27_physproof_unification_falsification_implementation_plan.md' },
           { kind: 'CNL', tag: 'CNL-20261227-2F80', title: 'Discrete Quantum-Information Continuum Strategy: Gate-First Coupling Controls, 0-CU QCA LIV Guard & Zero-Legacy-Edit CC0 Leaves (9/9 Unanimous)', repo: 'physproof', path: 'docs/council/CNL-20261227-2F80_discrete_qi_continuum_strategy.md' },
           { kind: 'DR', tag: 'DR-20261227-62D9', title: 'Locally Finite Quantum-Information Networks & Continuum Limits: 4D Lorentz, Chiral Gauge, Records, LIV & 21-Module Audit (118 Sources, Grade D Ceiling)', repo: 'physproof', path: 'docs/research/DR-20261227-62D9_discrete_quantum_networks_continuum_limits.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Gate-First CC0-1.0 Discrete-Continuum Regime Separation, Mechanical Coupling Controls & 0-CU QCA LIV Calibration Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-27_discrete_qi_gate_first_implementation_plan.md' },
