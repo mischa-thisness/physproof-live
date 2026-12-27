@@ -5,13 +5,22 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.19.86] - 2026-12-27
 
 ### Changed
 - **What Is Proved About the Processor (`public/lab_core.js`, `crates/physproof-tips/src/catalog.rs`):** `#lab/core` says that interrupts are now proved for a larger circuit, that the circuit on the page runs without them, that all interrupts go to machine mode, and that the version with a timer has no Verilog. It goes online together with the interrupts in `physproof-system`.
 
 ### Fixed
 - **Rollover on the Same Card:** it still said that the processor stops at instructions it lacks and has no control registers. Both have been wrong since 0.19.79.
+
+## [0.19.85] - 2026-12-27
+
+### Added
+- **Work Without a Sender Reports to the Live Feed (`scripts/live_note.py`, `scripts/live_watch.py`, `tests/live_watch.test.mjs`):** the watcher looks at the branches of the four repositories once a minute and says how many files compile and what is new, always as a draft until it is on `main`. Of a Claude session on the same computer it sends only how many files were read, edits made and commands run. It also says how many Colab machines are at work, and when they are but nothing reaches the feed. The page shows the notes on one topic as one entry.
+
+### Fixed
+- **Live Feed (`public/live_stories.js`, `src/live_trace_room.ts`, `tests/live_agent_lines.test.mjs`):** a build at work has an entry in the list, not only a card above it. What agents did stays in the list during a long build: the server looks through 50,000 lines for each page instead of 5,000, and the page asks until it has seen a whole day. Agents that work side by side keep entries of their own.
+- **Journal on Phones (`public/journal.js`, `public/frames.js`):** a link to one entry opens the folded part that the entry is in.
 
 ## [0.19.84] - 2026-12-27
 
