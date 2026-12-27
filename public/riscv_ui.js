@@ -607,18 +607,9 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     romSelectEl.value = activeRomKey;
     if (disasmSub) {
       // An attack replaces the U-mode program of the ROM, and neither Lean nor QEMU has seen that one.
-      const same = overrideOpts?.umodeWords
-        ? 'the kernel is the ROM of QEMU virt & Lean 4, the U-mode program is the injected attack'
+      disasmSub.textContent = overrideOpts?.umodeWords
+        ? 'M-mode = ROM of QEMU virt & Lean 4 · U-mode = injected'
         : 'byte-identical to QEMU virt & Lean 4';
-      if (activeDomainBWords.length) {
-        disasmSub.textContent =
-          `M-mode 0x80000000 + Dom-A 0x${(0x80000000 + activeUmodeOffset).toString(16)} + Dom-B 0x${(0x80000000 + activeDomainBOffset).toString(16)} · ${same}`;
-      } else if (activeUmodeWords.length) {
-        disasmSub.textContent =
-          `M-mode 0x80000000 + U-mode 0x${(0x80000000 + activeUmodeOffset).toString(16)} · ${same}`;
-      } else {
-        disasmSub.textContent = `0x80000000 · ${same}`;
-      }
     }
     rebuildDisasmDom();
     render(false);
@@ -953,6 +944,19 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     disasmEl.replaceChildren(dFrag);
   }
 
+  function followPc() {
+    if (!activePcRowEl) return;
+    const top = activePcRowEl.offsetTop;
+    const row = activePcRowEl.offsetHeight;
+    // The heading of each program stays on top and covers about two rows.
+    if (top - 2 * row < disasmEl.scrollTop || top + row > disasmEl.scrollTop + disasmEl.clientHeight) {
+      disasmEl.scrollTop = Math.max(0, top - Math.floor(disasmEl.clientHeight / 3));
+    }
+  }
+  // The style sheet arrives after the first render, and frames.js moves the panels, which resets their scroll position.
+  new ResizeObserver(followPc).observe(disasmEl);
+  for (const col of rootEl.querySelectorAll('.rv-col')) new MutationObserver(followPc).observe(col, { childList: true });
+
   function render(highlightDelta = true) {
     const s = readSnap();
     const privStr = s.privMode === 3 ? 'M-MODE' : s.privMode === 1 ? 'S-MODE' : 'U-MODE';
@@ -1007,13 +1011,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     }
     activeFaultEntry = nextFaultEntry;
 
-    if (activePcRowEl) {
-      const top = activePcRowEl.offsetTop;
-      const bottom = top + activePcRowEl.offsetHeight;
-      if (top < disasmEl.scrollTop || bottom > disasmEl.scrollTop + disasmEl.clientHeight) {
-        disasmEl.scrollTop = Math.max(0, top - Math.floor(disasmEl.clientHeight / 3));
-      }
-    }
+    followPc();
 
     // 32x 64-bit GPR bank updated in-place via Wasm bitmasks (zero JS prevRegs diffing)
     initGprCells();
@@ -1221,7 +1219,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     if (theoremsScoreEl) {
       const { sorries, custom, clean } = theoremScore(list);
       theoremsScoreEl.className = `pill ${clean ? 'c-pure' : 'c-sorry'}`;
-      theoremsScoreEl.textContent = `LEAN 4 KERNEL · ${fig(sorries)} SORRY · ${fig(custom)} CUSTOM AXIOMS`;
+      theoremsScoreEl.textContent = `${fig(sorries)} SORRY · ${fig(custom)} CUSTOM AXIOMS`;
     }
 
     const tFrag = document.createDocumentFragment();
@@ -1234,7 +1232,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
 
       const nameEl = document.createElement('span');
       nameEl.className = 'rv-thm-name';
-      nameEl.textContent = th.module ? `${th.module}.${th.name}` : String(th.name || '');
+      for (const part of (th.module ? `${th.module}.${th.name}` : String(th.name || '')).split(/(?<=[._])/)) nameEl.append(part, make('wbr'));
 
       const badges = document.createElement('span');
       badges.className = 'rv-pmp-badges';

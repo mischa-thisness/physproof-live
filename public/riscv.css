@@ -6,7 +6,7 @@
 #riscv-view .btn{white-space:nowrap}
 .rv-rom-select{max-width:100%}
 #rv-status{flex-shrink:0}
-.rv-attack-bar{flex:0 0 auto;display:flex;flex-direction:column;gap:var(--gap);padding:0 var(--pad) var(--gap)}
+.rv-attack-bar{flex:0 0 auto;display:flex;flex-direction:column;gap:var(--gap);padding:var(--gap) var(--pad)}
 .rv-attack-row,.rv-attack-btns,.rv-attack-out,.rv-attack-out-main,.rv-attack-out-actions{display:flex;align-items:center;flex-wrap:wrap;gap:var(--gap);min-width:0}
 .rv-attack-lbl{font-size:var(--fs-s);letter-spacing:.04em;color:var(--ink-2);white-space:nowrap}
 .rv-atk-btn:hover,.rv-atk-btn.active{border-color:var(--ax);color:var(--ax)}
@@ -86,7 +86,7 @@
 .rv-theorems{padding:0 var(--pad) var(--pad);display:flex;flex-direction:column;font-size:var(--fs-s);line-height:var(--lh)}
 .rv-thm-row{display:flex;flex-direction:column;gap:2px;padding:6px 0;border-top:1px solid var(--rule-lo)}
 .rv-thm-top{display:flex;align-items:center;justify-content:space-between;gap:4px var(--gap);flex-wrap:wrap}
-.rv-thm-name{color:var(--ink-0);overflow-wrap:anywhere;flex:1 1 240px}.rv-thm-prop{color:var(--ink-2);overflow-wrap:anywhere}
+.rv-thm-name{color:var(--ink-0);overflow-wrap:break-word;min-width:0;flex:1 1 240px}.rv-thm-prop{color:var(--ink-2);overflow-wrap:anywhere}
 .rv-pmp-badges{display:inline-flex;align-items:center;gap:var(--gap);flex-wrap:wrap}
 .badge-lock{border-color:var(--pure);color:var(--pure)}.badge-wx{border-color:var(--live);color:var(--live)}.badge-monly{border-color:var(--sorry);color:var(--sorry)}
 .rv-thm-link{display:inline-flex;align-items:center;min-height:var(--ctrl-h);padding:0 var(--ctrl-x);border:1px solid var(--rule-hi);border-radius:var(--radius-ctrl);background:none;color:var(--neon);font-size:var(--fs-s);text-decoration:none}
@@ -94,6 +94,18 @@
 @container (max-width:780px){
 #rv-status{flex-shrink:1;min-width:0;white-space:normal}
 .rv-now-c[data-tip-key]{min-width:0}
+}
+/* The machine strip would leave a phone too little height for a scrolling grid, so the whole view scrolls. */
+@media (max-width:960px){
+.riscv-view{overflow-y:auto}
+.riscv-view > *{flex-shrink:0}
+.riscv-view .rv-grid{flex:0 0 auto;overflow:visible}
+}
+@container (max-width:480px){
+.rv-attack-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(19ch,1fr));width:100%}
+.rv-attack-btns .btn{padding:0 2px;letter-spacing:0;font-size:var(--fs-s)}
+.rv-ins{grid-template-columns:10ch 10ch minmax(0,1fr);gap:8px}
+.rv-csrs .insp-kv{grid-template-columns:9ch minmax(0,1fr)}
 }
 @container (max-width:960px){
 .rv-grid{display:flex;flex-direction:column;overflow-y:auto}
