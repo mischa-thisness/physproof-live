@@ -83,6 +83,6 @@ test('Wave 3 Kernel-Certified B4 LDL^T Ray, B3 C2 Metrics, FP64 Fallback Disclos
   assert.ok(v2Js.includes('c.fp64_hardware') && v2Js.includes('A100/H100 503 fallback'));
   assert.ok(questJs.includes('loadProofs()') && questJs.includes('proofs.get(primaryKey)'));
   assert.ok(questJs.includes('item.etier !== undefined && item.etier !== null'), 'lab_quest.js must not fabricate etier=0 when item.etier is null');
-  assert.ok(questJs.includes('btn btn-xs btn-verify\', `VERIFY ${ek} (nanoda_lib)`'), 'Secondary proof_keys in #lab/quest must render crisp 1-click verify buttons');
+  assert.ok(questJs.includes('btn btn-xs btn-verify\', `VERIFY ${ek}`'), 'Secondary proof_keys in #lab/quest must render crisp 1-click verify buttons');
   assert.ok(palJs.includes('COUNTS.proofs_total') && palJs.includes('Proofs in Browser (nanoda_lib)'));
 });
