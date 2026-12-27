@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
-- **Builds Beside TELEMETRY // EDGE (`public/live_panel.css`):** the cards of the running builds also show when only the visits are open. They were hidden there.
+- **Builds Beside TELEMETRY // EDGE (`public/live_panel.css`):** the cards of the running builds also show when only the visits are open. They were hidden there. In a low window they leave room for the entries below, and scroll.
 
 ## [0.19.104] - 2026-12-27
 
