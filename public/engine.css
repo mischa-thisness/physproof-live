@@ -1,4 +1,4 @@
-/* PhysProof Live — Strictly Lazy #engine Autonomous Engine & Verified Metal Stylesheet (+0 B cold boot) */
+/* #engine, loaded on demand. phase2_sim.js, vertical_ray.js and soc_metal_panel.js use the .eng-* parts too. */
 @layer views {
   .engine-view {
     container-type: inline-size;
@@ -7,718 +7,160 @@
     overflow-y: auto;
     overflow-x: hidden;
     background: var(--s0);
-    padding: 10px 14px 28px;
+    padding: var(--pad) var(--pad) calc(2 * var(--sec));
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: var(--sec);
     font-family: var(--font);
-  }
-  .engine-view[hidden] {
-    display: none;
-  }
-
-  .eng-toolbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 8px 11px;
-    border: 1px solid var(--rule-hi);
-    background: #05080d;
-  }
-  .eng-tb-left,
-  .eng-tb-right {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 7px;
-    min-width: 0;
-  }
-  .eng-tb-title {
-    font-weight: 700;
-    color: var(--ink);
-    font-size:var(--fs);
-    letter-spacing: 0.04em;
-  }
-
-  .eng-card {
-    border: 1px solid var(--rule-hi);
-    background: #030508;
-    padding: 11px 13px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    min-width: 0;
-  }
-  .eng-card-hdr {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 7px;
-    padding-bottom: 7px;
-    border-bottom: 1px solid var(--rule);
-  }
-  .eng-card-title {
-    font-size:var(--fs-s);
-    font-weight: 700;
-    letter-spacing: 0.06em;
+    font-size: var(--fs-s);
+    line-height: var(--lh);
     color: var(--ink-1);
   }
-  .eng-card-sub {
-    font-size:var(--fs-s);
-    color: var(--ink-2);
-    line-height: 1.45;
-  }
+  .engine-view[hidden] { display: none; }
+  .engine-view > * { flex: none; }
 
-  .eng-tier-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .eng-stat-box {
-    border: 1px solid var(--rule);
-    background: #060a0f;
-    padding: 8px 10px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-    min-width: 0;
-  }
-  .eng-stat-s {
-    font-size:var(--fs-s);
-    color: var(--ink-2);
-    line-height: 1.45;
-  }
-
-  .eng-kv-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 7px;
-  }
-  .eng-kv-cell {
-    border: 1px solid var(--rule);
-    background: #05080d;
-    padding: 7px 9px;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    min-width: 0;
-  }
-  .eng-kv-k {
-    font-size:var(--fs-s);
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    color: var(--ink-3);
-  }
-  .eng-kv-v {
-    font-size:var(--fs-s);
-    color: var(--ink);
-    line-height: 1.4;
-    overflow-wrap: anywhere;
-  }
-
-  .eng-btn-row {
+  :is(.eng-toolbar, .eng-tb-left, .eng-tb-right, .eng-card-hdr, .eng-btn-row, .eng-cell-acts, .eng-preset-bar, .eng-isa-row, .eng-oracle-bar, .eng-verdict-top, .eng-verdict-gates, .eng-fn-sig-hdr, .eng-step-top, .eng-trace-head, .eng-map-top) {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px;
-  }
-  .eng-cell-acts {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 5px;
-  }
-
-  .eng-tbl-wrap {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    border: 1px solid var(--rule);
-    background: #020407;
-  }
-  .engine-view .tel-tbl {
-    width: 100%;
-    border-collapse: collapse;
-    font-size:var(--fs-s);
-  }
-  .engine-view .tel-tbl th {
-    position: sticky;
-    top: 0;
-    background: #05080e;
-    color: var(--ink-3);
-    font-size:var(--fs-s);
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    padding: 6px 9px;
-    border-bottom: 1px solid var(--rule-hi);
-  }
-  .engine-view .tel-tbl td {
-    padding: 7px 9px;
-    border-bottom: 1px solid var(--rule);
-    vertical-align: top;
-    max-width: none;
-    overflow: visible;
-    text-overflow: clip;
-  }
-  .engine-view .tel-tbl tbody tr:last-child td {
-    border-bottom: 0;
-  }
-  .engine-view .tel-tbl td.eng-wrap-td {
-    white-space: normal;
-    min-width: 240px;
-    line-height: 1.45;
-    color: var(--ink-1);
-  }
-  .engine-view .tel-tbl td.eng-nowrap {
-    white-space: nowrap;
-  }
-  .engine-view .tel-tbl td.eng-mono {
-    font-family: var(--font);
-    font-size:var(--fs-s);
-    color: var(--ink-1);
-    white-space: nowrap;
-  }
-  .engine-view .tel-tbl td.eng-target-td {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    min-width: 200px;
-  }
-
-  /* MAP-Elites Behavioral Archive Grid (zero badge overflow) */
-  .eng-map-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(252px, 1fr));
-    gap: 8px;
-  }
-  .eng-map-card {
-    border: 1px solid var(--rule-hi);
-    background: #05080d;
-    padding: 9px 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    text-align: left;
-    color: var(--ink);
-    cursor: pointer;
-    min-width: 0;
-    font-family: inherit;
-    font-size: inherit;
-    transition: border-color 120ms ease, background 120ms ease;
-  }
-  .eng-map-card:hover {
-    border-color: var(--rule-bright);
-    background: var(--bg-row-active);
-  }
-  .eng-map-card.is-selected {
-    border-color: var(--neon);
-    background: rgba(56, 232, 255, 0.07);
-  }
-  .eng-map-top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 5px;
+    gap: var(--gap);
     min-width: 0;
   }
-  .eng-map-lbl {
-    font-weight: 700;
-    font-size:var(--fs-s);
-    color: var(--ink);
-    overflow-wrap: anywhere;
-    flex: 1 1 130px;
-    min-width: 0;
-  }
-  .eng-map-meta {
-    font-size:var(--fs-s);
-    color: var(--ink-2);
-    line-height: 1.35;
-    overflow-wrap: anywhere;
-  }
+  :is(.eng-toolbar, .eng-card-hdr, .eng-isa-row, .eng-oracle-bar, .eng-verdict-top, .eng-fn-sig-hdr, .eng-step-top, .eng-trace-head, .eng-map-top) { justify-content: space-between; }
+  :is(.eng-tb-title, .eng-zone, .eng-card-title) { margin: 0; font-weight: 500; color: var(--ink-0); min-width: 0; overflow-wrap: anywhere; }
+  .eng-tb-title { font-size: var(--fs-l); }
+  .eng-card-title { font-size: var(--fs); }
 
-  /* Pure-CIC_0 Proved Function Workbench (PhysProofSoC.Lrat0) */
-  .eng-fn-sigs {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .eng-fn-sig-box {
-    border: 1px solid var(--rule);
-    background: #05080d;
-    padding: 8px 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    min-width: 0;
-  }
-  .eng-fn-sig-hdr {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .eng-fn-sig-name {
-    font-size:var(--fs-s);
-    font-weight: 700;
-    color: var(--pure);
-  }
-  .eng-fn-code {
-    margin: 0;
-    padding: 6px 8px;
-    border: 1px solid var(--rule);
-    background: #020306;
-    font-family: var(--font);
-    font-size:var(--fs-s);
-    color: var(--ink-1);
-    line-height: 1.48;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-  }
+  /* A zone opens a tier. Its rule and those of its panels carry the tier color. */
+  .eng-zone { margin-top: var(--sec); padding-bottom: var(--gap); border-bottom: 2px solid var(--rule-bright); font-size: var(--fs-l); }
+  .eng-zone.eng-b-a { border-color: var(--pure); color: var(--pure); }
+  .eng-zone.eng-b-c { border-color: var(--sorry); color: var(--sorry); }
 
-  .eng-preset-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .eng-preset-btn.is-active {
-    border-color: var(--neon);
-    color: var(--neon);
-    background: rgba(56, 232, 255, 0.12);
-  }
-  .eng-preset-btn.is-mutant.is-active {
-    border-color: #f87171;
-    color: #fca5a5;
-    background: rgba(248, 113, 113, 0.14);
-  }
+  .eng-card { display: flex; flex-direction: column; gap: var(--pad); min-width: 0; border-top: 1px solid var(--rule-hi); padding-top: var(--gap); }
+  .eng-card.eng-b-c { border-top-color: var(--sorry); }
+  :is(.eng-card-sub, .eng-stat-s, .eng-step-desc, .eng-map-meta, .eng-trace-detail, .eng-hint, .eng-hex-label, .eng-kv-k, .eng-sub-hdr, .eng-pulse-ts) { color: var(--ink-2); font-size: var(--fs-s); overflow-wrap: anywhere; }
 
-  .eng-verdict-banner {
-    border: 1px solid var(--rule-hi);
-    background: #06090f;
-    padding: 9px 11px;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-  }
-  .eng-verdict-banner.is-pass {
-    border-color: rgba(34, 197, 94, 0.55);
-    background: rgba(34, 197, 94, 0.06);
-  }
-  .eng-verdict-banner.is-reject {
-    border-color: rgba(248, 113, 113, 0.58);
-    background: rgba(248, 113, 113, 0.07);
-  }
-  .eng-verdict-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .eng-verdict-title {
-    font-size:var(--fs-s);
-    font-weight: 700;
-    color: var(--ink);
-  }
-  .eng-verdict-gates {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .eng-verdict-note {
-    font-size:var(--fs-s);
-    color: var(--ink-1);
-    line-height: 1.45;
-  }
+  .eng-tier-grid, .eng-fn-sigs, .eng-eval-grid, .eng-sim-grid, .eng-plots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sec); }
+  .eng-tier-grid, .eng-rt-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .eng-ray-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sec); }
+  .eng-rt-grid { display: grid; gap: var(--sec); }
+  .eng-stat-box { align-items: flex-start; }
+  .eng-tier-n { font-size: var(--fs-l); color: var(--ink-0); }
 
-  .eng-eval-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: 9px;
-  }
-  .eng-sub-panel {
-    border: 1px solid var(--rule);
-    background: #04070c;
-    padding: 8px 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    min-width: 0;
-  }
-  .eng-sub-hdr {
-    font-size:var(--fs-s);
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    color: var(--ink-3);
-  }
-  .eng-trace-list {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
-  .eng-trace-row {
-    border: 1px solid var(--rule);
-    background: #020408;
-    padding: 6px 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    font-size:var(--fs-s);
-    line-height: 1.4;
-  }
-  .eng-trace-row.is-ok {
-    border-left: 2px solid #22c55e;
-  }
-  .eng-trace-row.is-fail {
-    border-left: 2px solid #f87171;
-  }
-  .eng-trace-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    flex-wrap: wrap;
-    font-weight: 700;
-    color: var(--ink);
-  }
-  .eng-trace-detail {
-    color: var(--ink-2);
-    overflow-wrap: anywhere;
-  }
+  .eng-kv-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .eng-kv-cell { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 0 var(--sec); padding: 4px 0; border-bottom: 1px solid var(--rule-lo); }
+  .eng-kv-v { color: var(--ink-1); overflow-wrap: anywhere; min-width: 0; }
 
-  .eng-hex-box {
-    border: 1px solid var(--rule);
-    background: #020306;
-    padding: 6px 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-  .eng-hex-label {
-    font-size:var(--fs-s);
-    letter-spacing: 0.05em;
-    color: var(--ink-3);
-  }
+  .eng-tbl-wrap { max-width: 100%; overflow-x: auto; }
+  .engine-view .tel-tbl :is(th, td) { position: static; max-width: none; height: auto; overflow: visible; text-overflow: clip; white-space: normal; background: none; font-size: var(--fs-s); letter-spacing: 0; }
+  .engine-view .tel-tbl :is(th, td).r { text-align: right; }
+  .engine-view .tel-tbl tr.selected > * { background: var(--s1); }
+  .engine-view .tel-tbl :is(.eng-mono, .eng-nowrap, thead th) { white-space: nowrap; }
+  .engine-view .tel-tbl td.eng-wrap-td { min-width: 180px; overflow-wrap: anywhere; }
+  .engine-view .eng-tbl-wrap .eng-cell-acts:has(.btn) { min-width: 250px; }
+  .engine-view .eng-key { color: var(--ink-0); }
+  .engine-view .eng-tier-row > th { padding: var(--gap) 0; }
+  .eng-sort { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  .eng-sort:hover, th[aria-sort$="ending"] > .eng-sort { color: var(--neon); }
+  th[aria-sort="ascending"] > .eng-sort::after { content: " ↑"; }
+  th[aria-sort="descending"] > .eng-sort::after { content: " ↓"; }
+  .eng-link { padding: 0; border: 0; background: none; color: var(--neon); font: inherit; cursor: pointer; }
+  .eng-link:hover { text-decoration: underline; }
+  .eng-hash { padding: 0; border: 0; background: none; color: var(--ink-1); font: inherit; text-align: left; overflow-wrap: anywhere; cursor: copy; }
+  .eng-hash:hover { color: var(--neon); }
+  .eng-hash.is-copied { color: var(--pure); }
 
-  .eng-ob-list {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .eng-ob-row {
-    display: flex;
-    align-items: baseline;
-    gap: 7px;
-    font-size:var(--fs-s);
-    color: var(--ink-2);
-    line-height: 1.38;
-  }
-  .eng-ob-id {
-    font-weight: 700;
-    color: var(--pure);
-    flex: 0 0 auto;
-    font-family: var(--font);
-  }
+  /* Plots: positions are percentages, text stays at its size. */
+  .eng-plot { margin: 0; min-width: 0; display: flex; flex-direction: column; gap: var(--gap); }
+  .eng-plot svg { display: block; width: 100%; overflow: visible; }
+  .eng-plot line { stroke: var(--rule-hi); shape-rendering: crispEdges; }
+  .eng-plot text { fill: var(--ink-2); font-size: var(--fs-s); }
+  .eng-bars { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr) max-content; gap: 2px var(--pad); align-items: center; }
+  .eng-bar-l { padding: 0; border: 0; background: none; color: var(--ink-1); font: inherit; text-align: left; overflow-wrap: anywhere; }
+  button.eng-bar-l { color: var(--neon); cursor: pointer; }
+  .eng-bar-v { color: var(--ink-0); text-align: right; }
+  .eng-scatter { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 2px var(--gap); padding-right: var(--pad); }
+  .eng-ax-y { color: var(--ink-2); }
+  .eng-f-pure { fill: var(--pure); }
+  .eng-f-sorry { fill: var(--sorry); }
+  .eng-f-live { fill: var(--live); }
+  .eng-f-dim { fill: var(--ink-3); }
+  .eng-xy circle { cursor: pointer; }
+  .eng-xy circle:is(:hover, .is-selected) { stroke: var(--ink-0); stroke-width: 2; }
+  .eng-xy circle:focus-visible { outline: 0; stroke: var(--neon); stroke-width: 3; }
 
-  /* 5-Stage Live Epistemic Gate Stepper & In-Flight Pulse Strip */
-  .eng-stepper {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 7px;
-  }
-  .eng-step {
-    border: 1px solid var(--rule);
-    background: #05080d;
-    padding: 8px 9px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 0;
-  }
-  .eng-step.is-pass {
-    border-top: 2px solid #22c55e;
-  }
-  .eng-step.is-active {
-    border-top: 2px solid #38bdf8;
-    background: rgba(56, 189, 248, 0.06);
-  }
-  .eng-step.is-warn {
-    border-top: 2px solid #f59e0b;
-  }
-  .eng-step.is-fail {
-    border-top: 2px solid #f87171;
-  }
-  .eng-step-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 5px;
-    flex-wrap: wrap;
-  }
-  .eng-step-num {
-    font-size:var(--fs-s);
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    color: var(--ink-1);
-  }
-  .eng-step-desc {
-    font-size:var(--fs-s);
-    color: var(--ink-2);
-    line-height: 1.38;
-    overflow-wrap: anywhere;
-  }
+  .eng-map-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 0 var(--sec); }
+  .eng-map-card { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: var(--gap) 0; border: 0; border-top: 1px solid var(--rule-hi); background: none; color: var(--ink-1); font: inherit; text-align: left; cursor: pointer; }
+  .eng-map-card:hover { border-color: var(--neon); }
+  .eng-map-card.is-selected { border-color: var(--neon); background: var(--s1); }
+  .eng-map-lbl { flex: 1 1 130px; min-width: 0; color: var(--ink-0); overflow-wrap: anywhere; }
 
-  .eng-pulse-feed {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    max-height: 170px;
-    overflow-y: auto;
-    border: 1px solid var(--rule);
-    background: #020408;
-    padding: 7px 9px;
-  }
-  .eng-pulse-row {
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-    font-size:var(--fs-s);
-    line-height: 1.4;
-    border-bottom: 1px solid rgba(30, 41, 59, 0.55);
-    padding-bottom: 4px;
-  }
-  .eng-pulse-row:last-child {
-    border-bottom: 0;
-    padding-bottom: 0;
-  }
-  .eng-pulse-ts {
-    font-family: var(--font);
-    font-size:var(--fs-s);
-    color: var(--ink-3);
-    flex: 0 0 auto;
-  }
-  .eng-pulse-txt {
-    color: var(--ink-1);
-    overflow-wrap: anywhere;
-  }
+  .eng-fn-sig-box, .eng-sub-panel, .eng-hex-box, .eng-trace-list, .eng-ob-list, .eng-verdict-banner, .eng-rt-box, .eng-rt-card, .eng-ray-node, .eng-sim-canvas-wrap { display: flex; flex-direction: column; gap: var(--gap); min-width: 0; }
+  .eng-fn-sig-name, .eng-ob-id { color: var(--pure); overflow-wrap: anywhere; }
+  .eng-fn-code { margin: 0; padding: var(--gap) 0; background: none; border: 0; font-size: var(--fs-s); line-height: var(--lh); color: var(--ink-0); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .eng-preset-btn.is-active { border-color: var(--neon); color: var(--neon); background: var(--s1); }
+  .eng-preset-btn.is-mutant.is-active { border-color: var(--ax); color: var(--ax); }
 
-  /* Interactive Wire Byte Grid & Differential Rust Wasm Parity */
-  .eng-byte-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    margin-top: 3px;
-  }
-  .eng-byte-btn {
-    font-family: var(--font);
-    font-size:var(--fs-s);
-    padding: 2px 5px;
-    border: 1px solid var(--rule-hi);
-    border-radius: var(--radius-ctrl);
-    background: #060a10;
-    color: var(--neon);
-    cursor: pointer;
-    line-height: 1.25;
-  }
-  .eng-byte-btn:hover {
-    border-color: var(--neon);
-    background: rgba(56, 232, 255, 0.14);
-  }
-  .eng-byte-btn.is-mutated {
-    border-color: #f87171;
-    color: #fecaca;
-    background: rgba(248, 113, 113, 0.22);
-    font-weight: 700;
-  }
-  .eng-oracle-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 7px;
-    border: 1px solid var(--rule-hi);
-    background: #04080e;
-    padding: 7px 9px;
-    font-size:var(--fs-s);
-  }
-  .eng-isa-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 7px;
-  }
+  .eng-verdict-banner { border-top: 2px solid var(--rule-bright); padding-top: var(--gap); }
+  .eng-verdict-banner.is-pass { border-color: var(--pure); }
+  .eng-verdict-banner.is-reject { border-color: var(--ax); }
+  .eng-verdict-title { font-size: var(--fs); color: var(--ink-0); overflow-wrap: anywhere; min-width: 0; }
 
-  /* Vertical Proof Ray (Physics -> Lean -> nanoda_lib -> 3-ISA .pcbm -> Silicon) */
-  .eng-ray-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .eng-ray-node {
-    border: 1px solid var(--rule-hi);
-    background: #05080d;
-    padding: 8px 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    min-width: 0;
-  }
-  .eng-ray-node.is-pass {
-    border-color: rgba(34, 197, 94, 0.65);
-    background: rgba(34, 197, 94, 0.06);
-  }
-  .eng-ray-node.is-active {
-    border-color: rgba(56, 189, 248, 0.7);
-    background: rgba(56, 189, 248, 0.08);
-  }
-  .eng-ray-node.is-fail {
-    border-color: rgba(248, 113, 113, 0.7);
-    background: rgba(248, 113, 113, 0.08);
-  }
-  .eng-ray-title {
-    font-size:var(--fs-s);
-    font-weight: 700;
-    color: var(--ink);
-    overflow-wrap: anywhere;
-  }
+  .eng-trace-row { border-left: 2px solid var(--rule-bright); padding-left: var(--pad); }
+  .eng-trace-row.is-ok { border-color: var(--pure); }
+  .eng-trace-row.is-fail { border-color: var(--ax); }
+  .eng-ob-row { display: flex; gap: var(--gap); align-items: baseline; }
+  .eng-ob-id { flex: 0 0 auto; }
 
-  /* Red-Team Stage-0 Challenge Panel */
-  .eng-rt-box {
-    border: 1px solid rgba(251, 191, 36, 0.38);
-    background: #070503;
-    padding: 8px 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-  }
-  .eng-rt-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 7px;
-  }
-  .eng-rt-card {
-    border: 1px solid var(--rule);
-    background: #04060a;
-    padding: 7px 9px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    font-size:var(--fs-s);
-    line-height: 1.4;
-  }
-  .eng-rt-card.is-solved {
-    border-color: rgba(34, 197, 94, 0.6);
-    background: rgba(34, 197, 94, 0.05);
-  }
+  .eng-pulse-feed { display: flex; flex-direction: column; max-height: 170px; overflow-y: auto; }
+  .eng-pulse-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--gap); padding: 4px 0; border-bottom: 1px solid var(--rule-lo); }
+  .eng-pulse-txt { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
 
-  /* Phase-2 Q4.11 .pcbm Interactive Disturbance Simulator */
-  .eng-sim-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-    gap: 10px;
-    align-items: stretch;
-  }
-  .eng-sim-canvas-wrap {
-    border: 1px solid var(--rule-hi);
-    background: #000000;
-    padding: 6px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    min-width: 0;
-  }
-  .eng-sim-canvas {
-    width: 100%;
-    height: 260px;
-    display: block;
-    background: #000000;
-  }
+  .eng-byte-grid { display: flex; flex-wrap: wrap; gap: 4px; }
+  .eng-byte-btn { height: var(--ctrl-h); padding: 0 6px; border: 1px solid var(--rule-hi); border-radius: var(--radius-ctrl); background: var(--s0); color: var(--ink-1); font-family: var(--font); font-size: var(--fs-s); cursor: pointer; }
+  .eng-byte-btn:hover { border-color: var(--neon); color: var(--neon); }
+  .eng-byte-btn.is-mutated { border-color: var(--ax); color: var(--ax); }
 
-  .eng-tier-a {
-    border-color: #22c55e;
-    color: #4ade80;
-    background: #22c55e24;
-    font-weight: 700;
-  }
-  .eng-tier-c {
-    border-color: #f59e0b;
-    color: #fbbf24;
-    background: #f59e0b29;
-    font-weight: 700;
-  }
-  .eng-tier-live {
-    border-color: var(--live);
-    color: var(--live);
-    background: #38bdf81f;
-  }
-  .eng-b-a {
-    border-left: 2px solid #22c55e;
-  }
-  .eng-b-c {
-    border-left: 2px solid #f59e0b;
-  }
-  .eng-b-l {
-    border-left: 2px solid var(--live);
-  }
-  .eng-tier-fail {
-    border-color: #f87171;
-    color: #fca5a5;
-    background: rgba(248, 113, 113, 0.16);
-    font-weight: 700;
-  }
+  .eng-ray-node, .eng-rt-card, .eng-rt-box { border-top: 1px solid var(--rule-hi); padding-top: var(--gap); }
+  .eng-ray-node.is-pass, .eng-rt-card.is-solved { border-color: var(--pure); }
+  .eng-ray-node.is-active { border-color: var(--live); }
+  .eng-ray-node.is-fail { border-color: var(--ax); }
+  .eng-ray-title, .eng-step-num { color: var(--ink-0); overflow-wrap: anywhere; min-width: 0; }
+  :is(.eng-ray-node, .eng-rt-card) > .btn { margin-top: auto; align-self: flex-start; }
 
-  .eng-firewall-box {
-    border: 1px solid var(--rule-hi);
-    background: #06090f;
-    padding: 8px 10px;
-    font-size:var(--fs-s);
-    color: var(--ink-2);
-    line-height: 1.48;
-  }
-  .eng-err-msg {
-    font-size:var(--fs-s);
-    color: #f87171;
-    font-weight: 600;
-  }
-  .eng-hint {
-    font-size:var(--fs-s);
-    color: var(--ink-3);
-    line-height: 1.45;
-    overflow-wrap: anywhere;
-  }
+  .eng-sim-canvas { display: block; width: 100%; height: 260px; background: var(--s0); }
+
+  .eng-tier-a { border-color: var(--pure); color: var(--pure); background: none; }
+  .eng-tier-c { border-color: var(--sorry); color: var(--sorry); background: none; }
+  .eng-tier-live { border-color: var(--live); color: var(--live); background: none; }
+  .eng-tier-fail { border-color: var(--ax); color: var(--ax); background: none; }
+  .eng-err-msg { color: var(--ax); }
+  .engine-view .pill { max-width: 100%; white-space: normal; overflow-wrap: anywhere; height: auto; min-height: var(--pill-h); }
+  .engine-view td .pill { white-space: nowrap; max-width: none; }
 
   @container (max-width: 1040px) {
-    .eng-tier-grid,
-    .eng-fn-sigs,
-    .eng-eval-grid,
-    .eng-stepper,
-    .eng-ray-grid,
-    .eng-rt-grid,
-    .eng-sim-grid {
-      grid-template-columns: 1fr;
-    }
+    .eng-tier-grid, .eng-fn-sigs, .eng-eval-grid, .eng-sim-grid, .eng-plots { grid-template-columns: minmax(0, 1fr); }
+    .eng-ray-grid, .eng-rt-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
   }
-  @media (max-width: 680px) {
-    .engine-view {
-      padding: 8px 9px 22px;
-      gap: 9px;
-    }
-    .eng-card {
-      padding: 9px 10px;
-    }
-    .eng-map-grid {
-      grid-template-columns: 1fr;
-    }
-    .engine-view :is(.pill, .btn) {
-      max-width: 100%;
-      white-space: normal;
-      overflow-wrap: anywhere;
-    }
+  @container (max-width: 680px) {
+    .eng-kv-cell { grid-template-columns: minmax(0, 1fr); }
+    .eng-bars { grid-template-columns: minmax(0, 1fr) max-content; }
+    .eng-bars > .eng-bar-l { grid-column: 1 / -1; }
+    .eng-bars > .eng-bar-ax { grid-column: 1; }
+    .eng-bars > span:empty { display: none; }
+    .engine-view .eng-tbl-wrap .eng-cell-acts:has(.btn) { min-width: 0; }
   }
+}
+/* Outside the layer, because the shared .pn and .t-t rules of app.css are too. */
+.eng-stat-box.eng-b-a { border-top-color: var(--pure); }
+.eng-stat-box.eng-b-c { border-top-color: var(--sorry); }
+.eng-stat-box.eng-b-l { border-top-color: var(--live); }
+@media (max-width: 767px) {
+  .engine-view .btn { height: auto; min-height: var(--ctrl-h); max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .engine-view .t-t .r { text-align: left; }
+  .engine-view .t-t tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .engine-view .t-t :is(th, td) { white-space: normal; min-width: 0; }
+  .engine-view .t-t tr > :is(.eng-wrap-td, .eng-tier-row > th, :has(.btn)) { grid-column: 1 / -1; }
+  .engine-view .t-t td .pill { white-space: normal; max-width: 100%; }
+  .engine-view .t-t .eng-ep > :first-child { grid-column: auto; }
 }
