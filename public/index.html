@@ -1305,52 +1305,49 @@ LIMIT 50</pre>
       <div class="ctrl-toolbar">
         <div class="ctrl-toolbar-left">
           <label class="sr-only" for="ctrl-sys-select">Dynamical system</label>
-          <select id="ctrl-sys-select" class="sel sel-xs" aria-label="Select dynamical system">
-            <option value="2">Track 5B · Verified Q4.11 Neural ZOH Duffing (PP-0034 · CROWN)</option>
-            <option value="0">Track 5A · 2D Double-Well Duffing: H = ½p² − ½q² + ¼q⁴</option>
-            <option value="1">Track 5A · Harmonic Oscillator: H = ½p² + ½ω²q² (Exact H̃)</option>
+          <select id="ctrl-sys-select" class="sel" aria-label="Select dynamical system">
+            <option value="2">5B · Q4.11 ReLU ZOH · Duffing · PP-0034</option>
+            <option value="0">5A · Duffing · H = ½p² − ½q² + ¼q⁴</option>
+            <option value="1">5A · Harmonic · H = ½p² + ½ω²q²</option>
           </select>
           <div id="ctrl-preset-group" class="ctrl-presets" role="group" aria-label="Initial condition presets"></div>
           <label class="ctrl-slider-wrap" for="ctrl-h-slider">
-            <span id="ctrl-h-val" class="pill">h=0.0625</span>
+            <span id="ctrl-h-val" class="lab-t">h=0.0625</span>
             <input id="ctrl-h-slider" type="range" min="0.04" max="0.50" step="0.01" value="0.14" aria-label="Integrator step size h" />
           </label>
           <div class="ctrl-play-btns">
-            <button id="ctrl-play-btn" class="btn btn-xs btn-verify" type="button" aria-pressed="true">PAUSE</button>
-            <button id="ctrl-step-btn" class="btn btn-xs" type="button">+1 STEP</button>
-            <button id="ctrl-reset-btn" class="btn btn-xs" type="button">RESET</button>
-            <button id="ctrl-live-btn" class="btn btn-xs" type="button" aria-pressed="false" title="Opt-in live room=control CEGIS stream (default OFF, 0 DO writes)">LIVE FEED: OFF</button>
-            <button id="ctrl-open-index" class="btn btn-xs hide-md" type="button" title="Browse Track 5A/5B Lean modules in Index">LEAN MODULES</button>
+            <button id="ctrl-play-btn" class="btn" type="button" aria-pressed="true">PAUSE</button>
+            <button id="ctrl-step-btn" class="btn" type="button">+1 STEP</button>
+            <button id="ctrl-reset-btn" class="btn" type="button">RESET</button>
+            <button id="ctrl-live-btn" class="btn" type="button" aria-pressed="false" title="Opt-in live room=control CEGIS stream (default OFF, 0 DO writes)">LIVE FEED: OFF</button>
+            <button id="ctrl-open-index" class="btn hide-md" type="button" title="Browse Track 5A/5B Lean modules in Index">LEAN MODULES</button>
           </div>
         </div>
         <span id="ctrl-status" class="pill pill-muted">LOADING control.wasm…</span>
       </div>
 
-      <div id="ctrl-explainer" class="ctrl-explainer">
-        <strong>WHAT YOU ARE WATCHING:</strong> A formally certified quantized neural network (Q4.11 fixed-point ReLU MLP) stabilizing a nonlinear double-well Duffing oscillator in real time inside bare-metal <code>control.wasm</code>. Click anywhere inside the phase portrait to drop a new initial state and compare the verified controller (green) against tampered weights (amber) and an uncontrolled passive system (red).
-      </div>
+      <div id="ctrl-explainer" class="ctrl-eqs"></div>
 
       <div class="ctrl-grid">
         <div class="ctrl-left">
           <aside class="ctrl-hud-strip" aria-label="Live Control and Symplectic Telemetry">
-            <div class="soc-hud-cell"><span class="ghud-k">ENGINE</span><span class="ghud-v c-pure" id="ctrl-hud-engine">control.wasm</span></div>
+            <div class="soc-hud-cell"><span class="ghud-k">ENGINE</span><span class="ghud-v" id="ctrl-hud-engine">control.wasm</span></div>
             <div class="soc-hud-cell"><span class="ghud-k">STEPS / TIME</span><span class="ghud-v"><span id="ctrl-hud-step">—</span> · <span id="ctrl-hud-time">—</span></span></div>
-            <div class="soc-hud-cell"><span class="ghud-k" id="ctrl-hud-k3">LYAPUNOV V(x,v)</span><span class="ghud-v c-pure" id="ctrl-hud-verlet-dh">—</span></div>
-            <div class="soc-hud-cell"><span class="ghud-k" id="ctrl-hud-k4">CTRL u(x,v)</span><span class="ghud-v c-live" id="ctrl-hud-shadow-dh">—</span></div>
-            <div class="soc-hud-cell"><span class="ghud-k">CANVAS2D</span><span class="ghud-v c-pure" id="ctrl-hud-fps">—</span></div>
+            <div class="soc-hud-cell"><span class="ghud-k" id="ctrl-hud-k3">LYAPUNOV V(x,v)</span><span class="ghud-v" id="ctrl-hud-verlet-dh">—</span></div>
+            <div class="soc-hud-cell"><span class="ghud-k" id="ctrl-hud-k4">CTRL u(x,v)</span><span class="ghud-v" id="ctrl-hud-shadow-dh">—</span></div>
+            <div class="soc-hud-cell"><span class="ghud-k">CANVAS2D</span><span class="ghud-v" id="ctrl-hud-fps">—</span></div>
           </aside>
 
           <div class="tel-sec-hdr">
-            <span id="ctrl-phase-hdr">240HZ PHASE-SPACE PORTRAIT · Q4.11 CROWN BASIN Ω₀.₅ vs PASSIVE u=0</span>
-            <div id="ctrl-trace-group" class="flag-group" role="group" aria-label="Toggle trajectory traces"></div>
+            <span id="ctrl-phase-hdr">PHASE-SPACE PORTRAIT (x, v)</span>
+            <div id="ctrl-trace-group" class="ctrl-traces" role="group" aria-label="Toggle trajectory traces"></div>
           </div>
           <div class="ctrl-phase-wrap">
             <canvas id="ctrl-phase-canvas" class="ctrl-phase-canvas" data-tip-key="ctrl.canvas.phase"></canvas>
           </div>
 
           <div class="tel-sec-hdr">
-            <span id="ctrl-osc-hdr">DUAL-TRACE OSCILLOSCOPE · LYAPUNOV V(t) (Ω₀.₅ &amp; V≤1/64 TRAP) vs Q4.11 u(t)</span>
-            <span id="ctrl-mode-pill" class="pill pill-muted">CERTIFICATE NOT LOADED</span>
+            <span id="ctrl-osc-hdr">DUAL-TRACE OSCILLOSCOPE · log₁₀ V(t) · u(t)</span>
           </div>
           <div class="ctrl-osc-wrap">
             <canvas id="ctrl-osc-canvas" class="ctrl-osc-canvas" data-tip-key="ctrl.canvas.osc"></canvas>
@@ -1358,58 +1355,63 @@ LIMIT 50</pre>
 
           <div class="tel-sec-hdr">
             <span id="ctrl-tbl-hdr">LIVE CLOSED-LOOP &amp; INTEGRATOR TELEMETRY</span>
-            <span class="pill">LOCKSTEP f64</span>
+            <span class="lab-t">LOCKSTEP f64</span>
           </div>
-          <div class="tel-tbl-wrap">
-            <table class="tel-tbl">
-              <thead>
-                <tr>
-                  <th>TRAJECTORY</th>
-                  <th>CLASS</th>
-                  <th class="num">(x/q, v/p)</th>
-                  <th class="num" id="ctrl-th-4">V(t) / ΔH</th>
-                  <th class="num" id="ctrl-th-5">u(t) / max|ΔH|</th>
-                  <th class="num" id="ctrl-th-6">STATUS / ΔH̃</th>
-                </tr>
-              </thead>
-              <tbody id="ctrl-metrics-body"></tbody>
-            </table>
-          </div>
+          <table class="t-t ctrl-metrics">
+            <thead>
+              <tr>
+                <th>TRAJECTORY</th>
+                <th>CLASS</th>
+                <th class="r">(x/q, v/p)</th>
+                <th class="r" id="ctrl-th-4">V(t) / ΔH</th>
+                <th class="r" id="ctrl-th-5">u(t) / max|ΔH|</th>
+                <th class="r" id="ctrl-th-6">STATUS / ΔH̃</th>
+              </tr>
+            </thead>
+            <tbody id="ctrl-metrics-body"></tbody>
+          </table>
         </div>
 
         <aside class="ctrl-right">
+          <section class="pn ctrl-weights" aria-label="Controller weights">
+            <span class="lab-t" data-tip-key="ctrl.pill.arch">CONTROLLER WEIGHTS · 2 → 8 → 1 ReLU · Q4.11 [LSB = 2⁻¹¹]</span>
+            <table class="ctrl-w"><thead><tr id="ctrl-w-head"></tr></thead><tbody id="ctrl-w-body"></tbody></table>
+          </section>
+          <section class="pn ctrl-cert" aria-label="Proof certificate">
+            <span class="ctrl-cert-hdr"><span class="lab-t" data-tip-key="ctrl.cert">CROWN CERTIFICATE · control-cert.json</span><span id="ctrl-mode-pill" class="pill pill-muted">CERTIFICATE NOT LOADED</span></span>
+            <div id="ctrl-t5b-strip" class="ctrl-verify-banner">CERTIFICATE NOT LOADED</div>
+            <div id="ctrl-cert-kv" class="kv-t"></div>
+          </section>
+
           <div class="tel-sec-hdr">
-            <span>TWO-PLANE KERNEL VERIFICATION (TRACK 5B + 5A · NANODA_LIB)</span>
+            <span>TWO-PLANE KERNEL VERIFICATION · nanoda_lib</span>
+            <span id="ctrl-proof-cnt" class="lab-t" data-tip-key="ctrl.proof_cnt">—</span>
             <span class="tel-hdr-actions">
-              <button id="ctrl-verify-all" class="btn btn-xs btn-verify" type="button">VERIFY FAST</button>
-              <button id="ctrl-open-kernel" class="btn btn-xs" type="button">ALL CLOSURES</button>
+              <button id="ctrl-verify-all" class="btn" type="button">VERIFY FAST</button>
+              <button id="ctrl-open-kernel" class="btn" type="button">ALL CLOSURES</button>
             </span>
           </div>
-          <div id="ctrl-t5b-strip" class="ctrl-verify-banner">CERTIFICATE NOT LOADED</div>
           <div id="ctrl-verify-banner" class="ctrl-verify-banner" hidden></div>
           <div id="ctrl-proof-list" class="ctrl-proof-list"></div>
 
           <div class="tel-sec-hdr">
-            <span>TRACK 5A + 5B HONEST SCOPE LEDGER (CONSERVATIVE &amp; DISSIPATIVE ZOH)</span>
-            <span class="pill c-pure">PP-0030..0034</span>
+            <span>TRACK 5A + 5B HONEST SCOPE LEDGER</span>
+            <span class="lab-t">PP-0030..0034</span>
           </div>
-          <div class="tel-tbl-wrap">
-            <table class="tel-tbl">
-              <thead>
-                <tr>
-                  <th>TAG</th>
-                  <th>GRADE</th>
-                  <th>THEOREM</th>
-                  <th>HONEST SCOPE</th>
-                </tr>
-              </thead>
-              <tbody id="ctrl-ledger-body"></tbody>
-            </table>
-          </div>
+          <table class="t-t ctrl-ledger">
+            <thead>
+              <tr>
+                <th>TAG</th>
+                <th>GRADE</th>
+                <th>THEOREM</th>
+                <th>HONEST SCOPE</th>
+              </tr>
+            </thead>
+            <tbody id="ctrl-ledger-body"></tbody>
+          </table>
 
           <div class="tel-sec-hdr">
-            <span>Q4.11 ReLU MLP NETWORK &amp; CROWN BOUNDS</span>
-            <span class="pill c-live" data-tip-key="ctrl.pill.arch">2 → 8 → 1 · Q4.11</span>
+            <span>Q4.11 ReLU MLP → .pcbm · 4D / 6D / 2-QUBIT</span>
           </div>
           <div id="ctrl-mlp-panel" class="ctrl-mlp-panel"></div>
         </aside>
