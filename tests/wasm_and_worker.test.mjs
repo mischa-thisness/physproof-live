@@ -6251,7 +6251,7 @@ test('v0.18.67 single-line live filter bar & INDEX symbology, hierarchy, aged-ou
   assert.ok(appJs.includes("'c-blast-ok'") && appJs.includes("revSub: `×${commits}`"));
   assert.ok(appCss.includes('.st-kern{') && appCss.includes('.st-ax{') && appCss.includes('.st-pure{') && appCss.includes('.c-blast-ok{'));
   assert.ok(appCss.includes('.c-age.age-0::before{') && appCss.includes('.c-age.rev-3::after{') && appCss.includes('.c-wall.wh-4::after{'));
-  assert.ok(appJs.includes("toggleAttribute('hidden', !i1)") && appCss.includes('48px 76px 52px 64px 108px 48px 70px'), 'SVGElement hidden toggle and widened live preset STATUS/BUILD/AGE·R columns');
+  assert.ok(appJs.includes("toggleAttribute('hidden', !i1)") && appCss.includes('--c1:14ch 9ch 11ch;--c2:8ch 9ch;--c3:7ch 9ch'), 'SVGElement hidden toggle and live preset STATUS/BUILD/AGE·R columns sized in characters');
 
   // 4. All byte budgets preserved
   assert.ok(appJs.length <= 132000 && appCss.length <= 160000 && liveJs.length <= 345000,
