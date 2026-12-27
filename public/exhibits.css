@@ -20,6 +20,7 @@
 .exh-kv{display:grid;grid-template-columns:fit-content(30%) fit-content(46%) minmax(0,1fr);gap:2px 16px;font-size:var(--fs-s);line-height:var(--lh);overflow-wrap:anywhere}
 .exh-kv-k,.exh-kv-sub{color:var(--ink-2)}
 .exh-kv-v{color:var(--ink-0)}
+.exh-kv-v.is-wide{grid-column:2/-1}
 .exh-list{display:flex;flex-direction:column;font-size:var(--fs-s);line-height:var(--lh)}
 .exh-closure{display:flex;align-items:center;justify-content:space-between;gap:var(--gap);padding:4px 0;border-bottom:1px solid var(--rule-lo)}
 .exh-closure-b{display:flex;flex-direction:column;min-width:0}
@@ -60,10 +61,10 @@
 
 @media (max-width:1100px){.exh-cols{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:767px){
+.exh-filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
 .exh-two{grid-template-columns:minmax(0,1fr)}
 .exh-kv{grid-template-columns:fit-content(38%) minmax(0,1fr)}
 .exh-kv-sub{grid-column:2}
-.exh-kv-sub:empty{display:none}
 .exh-bits,.exh-bytes{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 }

@@ -50,7 +50,9 @@ const tip = (node, key) => {
 /** Rows of name, value and basis. */
 function fillKv(box, rows) {
   box.replaceChildren(...rows.flatMap(([k, v, cls, sub, tipKey]) => [
-    tip(el('span', 'exh-kv-k', k), tipKey), el('span', `exh-kv-v ${cls}`.trim(), v), el('span', 'exh-kv-sub', sub),
+    tip(el('span', 'exh-kv-k', k), tipKey),
+    el('span', `exh-kv-v ${cls}${sub ? '' : ' is-wide'}`.trim(), v),
+    ...(sub ? [el('span', 'exh-kv-sub', sub)] : []),
   ]));
 }
 
@@ -141,7 +143,7 @@ function drawBands(svg, W, H, corner, mv, mark) {
   const L = 14, R = W - 14, T = 30, B = H - 40;
   const sx = (v) => L + (Math.max(0, Math.min(vdd, v)) / vdd) * (R - L);
   for (const [lo, hi, name, cls] of [[0, vIL, 'low0', 'exh-f-ok'], [vIL, vIH, 'metaX', 'exh-f-bad'], [vIH, vdd, 'high1', 'exh-f-live']]) {
-    svg.append(rect(sx(lo), T, sx(hi) - sx(lo), B - T, cls), label((sx(lo) + sx(hi)) / 2, (T + B) / 2 + 4, name, 'exh-t-hi', 'middle'));
+    svg.append(rect(sx(lo), T, sx(hi) - sx(lo), B - T, cls), label(sx(lo) + 8, T + 18, name, 'exh-t-hi'));
   }
   for (const [v, name] of [[0, '0'], [vIL, `vIL ${vIL}`], [vIH, `vIH ${vIH}`], [vdd, `vdd ${vdd}`]]) {
     svg.append(line(sx(v), T, sx(v), B + 4, 'exh-a'), label(sx(v), B + 16, name, 'exh-t', v === 0 ? 'start' : v === vdd ? 'end' : 'middle'));
@@ -177,7 +179,7 @@ const isMobileGuard = () => Boolean(typeof window !== 'undefined' && window.matc
 const STATEMENT = {
   'almost-discovery': () => 'ln B₁₀ − ln N ≥ ln B*',
   'dark-energy': () => 'D²(ΔM) = δᵀ C⁻¹ δ ≤ χ²(2σ)',
-  'broken-chips': () => 'kernel ⊬ Spec(Mutantᵢ)',
+  'broken-chips': () => '∀ i: kernel ⊬ Spec(mutant i)',
   'signed-byte-fix': () => 'Lb: x_rd := sext₆₄(mem₈[a]) ⇒ bounds(x_rd) = ⊤',
   'price-of-forgetting': () => 'E_min = N · k_B T ln 2',
   'three-ym-traps': () => '|W(R,T)| ≤ e^(−σRT), N ≥ 2 · ⟨Φ⟩ = 0 · π₃(SU(2)) ≅ ℤ',
@@ -399,7 +401,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     pop.textContent = '';
     const all = payload.exhibits || [];
     const hdr = makeHeader();
-    const bar = el('div', 'exh-row');
+    const bar = el('div', 'exh-row exh-filters');
     const pillars = new Map([['all', `ALL ${all.length}`]]);
     for (const ex of all) if (ex.pillar && !pillars.has(ex.pillar)) pillars.set(ex.pillar, ex.pillar_label || ex.pillar);
     for (const [pid, lbl] of pillars) {
@@ -950,7 +952,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
       C.forEach((v, i) => par(colPar[i], `C${i}`, v, i === 2 ? -1 : 1));
       now.textContent = `⟨PM⟩ = ${score} · ${met}/6 parities`;
       fillKv(kv, [
-        ['⟨PM⟩ = ΣRᵢ + C₀ + C₁ − C₂', String(score), 'c-sorry', `NCHV ≤ ${plain(d.nchv_bound)}`, 'exh.pm'],
+        ['⟨PM⟩ = R₀+R₁+R₂+C₀+C₁−C₂', String(score), 'c-sorry', `NCHV ≤ ${plain(d.nchv_bound)}`, 'exh.pm'],
         ['QUANTUM', `${plain(d.quantum_score)} · I₄`, 'c-pure', 'every state', 'exh.pm'],
         ...(d.e3_measurements || []).map((m) => [m.label, `${fig(m.value, fixed(2))} ± ${fig(m.uncertainty, fixed(2))}`, 'c-live', `${fig(m.sigma_above_nchv, fixed(1))}σ above ${plain(d.nchv_bound)} · ${d.e3_citation ?? ''}`, 'exh.ion']),
       ]);
@@ -1006,7 +1008,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
       state: ex.metric,
       tone: 'c-live',
       main: [
-        panel('PERES-MERMIN SQUARE · vᵢⱼ ∈ {+1, −1}', 'exh.pm', now, grid, kv),
+        panel('PERES-MERMIN SQUARE · v(r, c) ∈ {+1, −1}', 'exh.pm', now, grid, kv),
         panel('STABILIZER OCTAHEDRON · FARKAS CUT', 'exh.bloch', play, oct, okv),
       ],
       links: [linkBtn('MAGIC LAB #lab/magic', 'lab', 'magic')],
