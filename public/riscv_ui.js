@@ -1190,8 +1190,6 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
         vizKit.buildStackedBar({
           title: 'ACTIVE ROM INSTRUCTION MIX (RV64GC OPCODES)',
           icon: 'os',
-          rightBadge: `${allWords.length} INSNS · ${allWords.length * 4} B`,
-          rightTone: 'live',
           compact: true,
           segments: [
             { label: 'ALU/IMM', value: counts.alu, tone: 'live' },

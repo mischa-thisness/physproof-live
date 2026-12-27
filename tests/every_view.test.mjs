@@ -26,7 +26,7 @@ const VIEWS = [
     root: '#riscv-view',
     files: ['lean-os.json'],
     built: '.rv-word',
-    own: /(?<=^#rv-status .*)(PC 0x\w+…|[\d,]+ cyc)|(?<=^(#rv-reg-delta|\.insp-v) \| ).*/g,
+    own: /(?<=^#rv-status .*)(PC 0x\w+…|[\d,]+ cyc)|(?<=^(#rv-reg-delta|\.insp-v|\.rv-own|\.rv-fault-tag) \| ).*/g,
   },
   {
     hash: 'journal',

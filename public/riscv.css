@@ -68,7 +68,7 @@
 .rv-none{color:var(--ink-2)}
 
 .rv-memmap{padding:var(--gap) var(--pad) var(--pad);display:flex;flex-direction:column;gap:var(--gap);font-size:var(--fs-s);line-height:var(--lh)}
-.rv-pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:var(--gap) 4px}
+.rv-pages{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:var(--gap) 4px}
 .rv-page{display:grid;grid-template-columns:auto 1fr;gap:0 6px;align-content:start;padding:2px 0 2px 5px;border-top:2px solid var(--rule-bright);color:var(--ink-1);white-space:nowrap}
 .rv-page.is-none{border-top-color:var(--rule-lo);color:var(--ink-3)}
 .rv-page.is-monly{border-top-color:var(--sorry)}
@@ -91,9 +91,28 @@
 .badge-lock{border-color:var(--pure);color:var(--pure)}.badge-wx{border-color:var(--live);color:var(--live)}.badge-monly{border-color:var(--sorry);color:var(--sorry)}
 .rv-thm-link{display:inline-flex;align-items:center;min-height:var(--ctrl-h);padding:0 var(--ctrl-x);border:1px solid var(--rule-hi);border-radius:var(--radius-ctrl);background:none;color:var(--neon);font-size:var(--fs-s);text-decoration:none}
 .rv-thm-link:hover{border-color:var(--neon)}
+@container (max-width:1300px){.rv-pages{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@container (min-width:640px) and (max-width:960px){.rv-pages{grid-template-columns:repeat(8,minmax(0,1fr))}}
 @container (max-width:780px){
 #rv-status{flex-shrink:1;min-width:0;white-space:normal}
 .rv-now-c[data-tip-key]{min-width:0}
+}
+/* A phone has room for an entry in two lines. The stacked rows of .t-t are in a later layer, hence !important. */
+@media (max-width:767px){
+.rv-pmp-t tr.rv-pmp-row{grid-template-columns:5ch 11ch 4ch minmax(0,1fr)!important;gap:2px 8px!important;padding:4px 0!important}
+.rv-pmp-t .rv-pmp-row > .rv-pmp-id{grid-column:1!important}
+.rv-pmp-t .rv-pmp-range{grid-column:2/-1!important;grid-row:2!important}
+.rv-pmp-t .rv-flag{margin-right:2px!important;padding:0 3px!important;letter-spacing:0!important}
+.rv-pmp-t .rv-pmp-flags{white-space:nowrap}
+.rv-pt-t tr,.rv-trap-t tr{padding:4px 0!important;gap:2px 8px!important}
+.rv-pt-t tbody tr > td{grid-column:auto!important}
+.rv-pt-t tbody tr{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.rv-trap-t tbody tr{grid-template-columns:4ch 7ch minmax(0,1fr)!important}
+.rv-trap-t tbody tr > td{grid-column:auto!important}
+.rv-trap-t tbody tr > td:nth-child(4){grid-column:2!important}
+.rv-cand-t tr > :first-child{grid-column:1!important}
+.rv-cand-t tr > :nth-child(2){grid-column:1/-1!important;grid-row:2!important}
+.rv-tbl tbody tr > .rv-none{grid-column:1/-1!important}
 }
 /* The machine strip would leave a phone too little height for a scrolling grid, so the whole view scrolls. */
 @media (max-width:960px){
@@ -101,6 +120,7 @@
 .riscv-view > *{flex-shrink:0}
 .riscv-view .rv-grid{flex:0 0 auto;overflow:visible}
 }
+@container (max-width:360px){.rv-pages{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @container (max-width:480px){
 .rv-attack-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(19ch,1fr));width:100%}
 .rv-attack-btns .btn{padding:0 2px;letter-spacing:0;font-size:var(--fs-s)}
