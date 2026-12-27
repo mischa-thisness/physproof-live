@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Same as in the book: tempered fields, common domain, cyclic vacuum, spectral condition. Narrower: commuting fields only; full locality, where the book needs only weak local commutativity; no converse; and entire boost matrices are assumed, which holds for a continuous representation.",
+    "hypothesis_delta": "Same as in the book: tempered fields, common domain, cyclic vacuum, spectral condition. Narrower: commuting fields only; full locality, where the book needs only weak local commutativity; no converse; and entire boost matrices are assumed, which holds for independent fields with continuous boost matrices.",
     "ecosystem_parity": {
       "novelty_class": "independent_reformalization",
       "mathlib4": "Not in Mathlib.",

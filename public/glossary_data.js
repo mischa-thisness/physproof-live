@@ -761,7 +761,7 @@ export const GLOSSARY_ENTRIES = [
     {"label":"OPEN #LAB/YM","view":"lab","subTab":"ym"},
     {"layer":"L6","trustRing":"frontier","trap":"Finite-lattice strong-coupling area law (`PP-0254`), FMS (`PP-0255`), and 3D $S^3$ Singer–Gribov (`PP-0256`) are proved; the 4D continuum Clay mass gap remains open.","prereqs":["aqft-wightman","permanent-sorry-registry"],"next":["durhuus-frohlich-area-law","time-decay-spectral-gap","ym-lattice-gribov-cic0"]}),
   G("cpt-theorem", "CPT Theorem & Wightman Reconstruction", "physics", ["CPTTheorem","antiunitary","forward tube"], ["CPTTheorem","CPT theorem"],
-    "Fundamental theorem of relativistic QFT proving invariance under simultaneous Charge conjugation (C), Parity inversion (P), and Time reversal (T) from Lorentz invariance, positive energy and locality. PhysProof proves it for finitely many Bose fields that satisfy the Wightman axioms and whose adjoints are among the fields. Fermi fields are not covered.",
+    "Fundamental theorem of relativistic QFT proving invariance under simultaneous Charge conjugation (C), Parity inversion (P), and Time reversal (T) from Lorentz invariance, positive energy and locality. PhysProof proves it for finitely many Bose fields that satisfy the Wightman axioms, have their adjoints among the fields and generate the state space from the vacuum. Fermi fields are not covered.",
     "Says that in every local relativistic quantum theory, swapping matter with antimatter, mirroring space and running time backward, all together, leaves the laws unchanged.",
     [{"label":"CPTTheorem","target":"PhysProof.Physics.QFT.Axioms.CPTTheorem","repo":"physproof"}],
     [],
