@@ -297,10 +297,9 @@ export function createGlyphSvg(id,opts={}){
     height:size,
     'data-glyph-id':id,
     'data-size':size,
-    role:opts.decorative?'presentation':'img',
+    role:'presentation',
   });
-  if(opts.decorative)svg.setAttribute('aria-hidden','true');
-  else svg.setAttribute('aria-label',opts.label||`${id} (${cat}, ${trust}, ${verb})`);
+  svg.setAttribute('aria-hidden','true');
   const hullG=svgEl('g',{class:'sg-hull'});
   if(trust==='frontier')hullG.setAttribute('stroke-dasharray','3 2');
   hullG.appendChild(cat==='physics'?svgEl('circle',{cx:12,cy:12,r:9}):svgEl('path',{d:HULLS[cat]||HULLS.observatory}));
@@ -323,13 +322,11 @@ export function setGlyphMotionMode(root,mode){
 export function mountGlossaryGlyphs(root,opts={}){
   if(!root||typeof document==='undefined')return{mounted:0,disconnect(){}};
   const size=Number(opts.size||24);
-  const decorative=opts.decorative!==false;
-  if(!root.dataset.sgMotion)root.dataset.sgMotion=opts.motion||loadGlyphMotionMode();
   const slots=root.querySelectorAll('.sg-slot[data-sg-id]');
   const mountSlot=(slot)=>{
     let svg=slot.firstElementChild;
     if(!svg){
-      svg=createGlyphSvg(slot.dataset.sgId,{cat:slot.dataset.sgCat||'',trustRing:slot.dataset.sgRing||'',size,decorative});
+      svg=createGlyphSvg(slot.dataset.sgId,{cat:slot.dataset.sgCat||'',trustRing:slot.dataset.sgRing||'',size});
       if(svg)slot.replaceChildren(svg);
     }
     return svg;

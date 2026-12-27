@@ -44,6 +44,13 @@ export const AREA_GLYPHS = Object.freeze({
   'lake/Mathlib': '#ag-mathlib',
 });
 
+// Core areas with their own rollover text in tips.wasm (`idx.area.<name>`).
+const AREA_TIPS = new Set([
+  'Physics', 'Foundations', 'ThirdParty', 'Analysis', 'Validation', 'Targets', 'Algebra', 'Geometry',
+  'vendor/EllipticPdes', 'QuantumInfo', 'Util', 'Combinatorics', 'NumberTheory', 'Mathlib', 'Axioms',
+  'Topology', '(Root)', 'CategoryTheory', 'Computable',
+]);
+
 export function areaGlyphId(name) {
   return AREA_GLYPHS[name] || '#ag-all';
 }
@@ -115,7 +122,7 @@ export function createIndexToolbar(api) {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = state.areaFilter === val ? 'idx-pop-item active' : 'idx-pop-item';
-      b.dataset.tipKey = 'idx.area_pop.item';
+      b.dataset.tipKey = AREA_TIPS.has(name) ? `idx.area.${name}` : 'idx.area_pop.item';
       b.setAttribute('role', 'option');
       b.setAttribute('aria-selected', state.areaFilter === val ? 'true' : 'false');
       const nm = document.createElement('span');
@@ -306,39 +313,22 @@ export function createIndexToolbar(api) {
   const sgBtn = document.getElementById('search-graph-btn');
   let lastRayLabel = '';
   let lastRayPaths = [];
-  if (sgBtn && !sgBtn._rayWired) {
-    sgBtn._rayWired = true;
-    sgBtn.addEventListener('click', () => {
-      if (lastRayPaths.length) api.isolateGraph?.(lastRayPaths, lastRayLabel);
-    });
-  }
-  const mfpWhatIf = document.getElementById('mfp-whatif-btn');
-  if (mfpWhatIf && !mfpWhatIf._wired) {
-    mfpWhatIf._wired = true;
-    mfpWhatIf.addEventListener('click', () => { api.closeMoreFilters?.(); api.openWhatIf?.(); });
-  }
-  const mfpGradZero = document.getElementById('mfp-grad-zero');
-  if (mfpGradZero && !mfpGradZero._wired) {
-    mfpGradZero._wired = true;
-    mfpGradZero.addEventListener('click', () => { api.closeMoreFilters?.(); api.filterGrad?.('zero'); });
-  }
-  const mfpGradNear = document.getElementById('mfp-grad-near');
-  if (mfpGradNear && !mfpGradNear._wired) {
-    mfpGradNear._wired = true;
-    mfpGradNear.addEventListener('click', () => { api.closeMoreFilters?.(); api.filterGrad?.('near'); });
-  }
+  sgBtn?.addEventListener('click', () => {
+    if (lastRayPaths.length) api.isolateGraph?.(lastRayPaths, lastRayLabel);
+  });
+  document.getElementById('mfp-whatif-btn')?.addEventListener('click', () => { api.closeMoreFilters?.(); api.openWhatIf?.(); });
+  document.getElementById('mfp-grad-zero')?.addEventListener('click', () => { api.closeMoreFilters?.(); api.filterGrad?.('zero'); });
+  document.getElementById('mfp-grad-near')?.addEventListener('click', () => { api.closeMoreFilters?.(); api.filterGrad?.('near'); });
 
   function syncSearchChrome({ hq, wasmTier, outCount, rawQuery, coreMatchedPaths }) {
     if (smPill) {
       if (hq?.expanded && hq.labels?.length && outCount > 0) {
         smPill.textContent = `~ ${hq.labels.slice(0, 2).join(', ')}`;
-        smPill.removeAttribute('title');
         smPill.dataset.tipKey = 'idx.search_hybrid';
         smPill.dataset.tipLive = hq.typoCorrected ? 'Typo recovered + synonym cluster expansion' : 'Synonym cluster expansion';
         smPill.hidden = false;
       } else if (wasmTier === 2 && outCount > 0) {
         smPill.textContent = '≈ fuzzy';
-        smPill.removeAttribute('title');
         smPill.dataset.tipKey = 'idx.search_fuzzy';
         delete smPill.dataset.tipLive;
         smPill.hidden = false;
@@ -354,7 +344,6 @@ export function createIndexToolbar(api) {
         lastRayLabel = `Ray: ${tag} (${paths.length})`;
         lastRayPaths = paths;
         sgBtn.textContent = `⌖ GRAPH (${paths.length})`;
-        sgBtn.removeAttribute('title');
         sgBtn.dataset.tipLive = `${paths.length} matched modules`;
         sgBtn.hidden = false;
         ensureToolbarCss();
@@ -465,7 +454,7 @@ export function renderHudMicroViz({ el, wasmInstance, wasmMemory, meta, proofMap
     for (let i = 0; i < B; i++) pts.push([+(1 + ((W - 2) * i) / (B - 1)).toFixed(1), +(H - 2 - ((H - 4) * Math.sqrt(hv[89 + i] / maxB))).toFixed(1)]);
     const lineD = pts.map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${x} ${y}`).join(' ');
     svg.append(svgNode('path', { d: `${lineD} L${W - 1} ${H - 1} L1 ${H - 1} Z`, class: 'hsvg-area-live' }), svgNode('path', { d: lineD, class: 'hsvg-line-live' }), svgNode('circle', { cx: pts[B - 1][0], cy: pts[B - 1][1], r: 1.8, class: 'hsvg-dot-live' }));
-    mountHudViz(el, 'hud-viz-mods', svg, `${recent14} active ≤14d · ${fmtCompactNum(totalRev)} commits`);
+    mountHudViz(el, 'hud-viz-mods', svg, `${recent14} active ≤14d · ${fmtCompactNum(totalRev)} file edits`);
   }
   {
     const areas = []; let fullPure = 0;

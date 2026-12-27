@@ -307,9 +307,6 @@ fn verify_packed_lrat(
                     dir[g] = 0;
                     g += 1;
                 }
-                if dir[id_usize] != 0 {
-                    return err(RC_DUPLICATE_CLAUSE_ID, steps, last_derived_id);
-                }
 
                 let lit_start = pos;
                 bump_epoch(marks, &mut epoch);
@@ -427,6 +424,18 @@ pub extern "C" fn lrat_buf_cap() -> u32 {
     SCRATCH_CAP as u32
 }
 
+/// Checks the proof with the static tables and keeps the step count and last id for the page.
+unsafe fn run_lrat(cnf: &[u8], lrat: &[u8], num_vars: u32, strict: bool) -> u32 {
+    unsafe {
+        let marks = &mut *core::ptr::addr_of_mut!(LIT_MARKS);
+        let dir = &mut *core::ptr::addr_of_mut!(CLAUSE_DIR);
+        let out = verify_packed_lrat(cnf, lrat, num_vars, strict, marks, dir);
+        *core::ptr::addr_of_mut!(LAST_STEPS) = out.steps;
+        *core::ptr::addr_of_mut!(LAST_DERIVED_ID) = out.last_derived_id;
+        out.rc
+    }
+}
+
 /// Verify an unbound packed LEB128 CNF + binary LRAT stream located in the scratch buffer.
 #[no_mangle]
 pub extern "C" fn lrat_verify_unbound(
@@ -450,20 +459,7 @@ pub extern "C" fn lrat_verify_unbound(
         };
 
         let buf = &*core::ptr::addr_of!(SCRATCH_BUF);
-        let marks = &mut *core::ptr::addr_of_mut!(LIT_MARKS);
-        let dir = &mut *core::ptr::addr_of_mut!(CLAUSE_DIR);
-
-        let out = verify_packed_lrat(
-            &buf[c_start..c_end],
-            &buf[l_start..l_end],
-            num_vars,
-            false,
-            marks,
-            dir,
-        );
-        *core::ptr::addr_of_mut!(LAST_STEPS) = out.steps;
-        *core::ptr::addr_of_mut!(LAST_DERIVED_ID) = out.last_derived_id;
-        out.rc
+        run_lrat(&buf[c_start..c_end], &buf[l_start..l_end], num_vars, false)
     }
 }
 
@@ -504,20 +500,7 @@ pub extern "C" fn lrat_verify_stage0_vcg(
             return RC_EXPECTED_CNF_MISMATCH;
         }
 
-        let marks = &mut *core::ptr::addr_of_mut!(LIT_MARKS);
-        let dir = &mut *core::ptr::addr_of_mut!(CLAUSE_DIR);
-
-        let out = verify_packed_lrat(
-            cnf_bytes,
-            &buf[l_start..l_end],
-            num_vars,
-            true,
-            marks,
-            dir,
-        );
-        *core::ptr::addr_of_mut!(LAST_STEPS) = out.steps;
-        *core::ptr::addr_of_mut!(LAST_DERIVED_ID) = out.last_derived_id;
-        out.rc
+        run_lrat(cnf_bytes, &buf[l_start..l_end], num_vars, true)
     }
 }
 

@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves two anti-Goodhart witnesses showing unconstrained RGStep conclusions in uv_stability and rate-bounded.",
+    "plain_thesis": "Shows that a decreasing sequence of couplings exists without any gauge theory, so it is no proof of ultraviolet stability.",
     "formal_envelope": "Constructs halvingSteps refuting CouplingRecursion and synthetic oneLoopSteps satisfying both rate and recursion clauses.",
     "proof_engine": "Explicit witness construction, exponential-vs-linear growth contradiction, and pure-kernel."
   },
@@ -43,7 +43,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Drops BalabanStructuralPackage completely to prove that existential RGStep 4 stability.",
+    "hypothesis_delta": "Concerns a statement that stood open in `RenormalizationGroup` and was withdrawn for this reason.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses elementary Mathlib real powers.",
@@ -108,7 +108,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "uv_stability_conclusion_is_gameable",
-    "informal_claim": "Because BlockSpinTransformation leaves effectiveCoupling unconstrained, the existential RGStep 4 conclusion.",
+    "informal_claim": "Four coupling steps that decrease always exist, because nothing ties them to a lattice theory.",
     "key_tactic_idioms": [
       "have",
       "rw",

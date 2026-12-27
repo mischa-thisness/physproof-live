@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Physics.Quantum.Contextuality.StabilizerPolytopeFarkas",
   "fingerprints": {
-    "decl_sig_sha256": "572c2355a83e5cfffe667454c7d9b8e01f8e8984157ac9596908dc5f9d51b0ae",
+    "decl_sig_sha256": "aa284c3bb895848254033dfc14ae65abfb81a794abd25a1c846ad8777c486b13",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "dd125ea362f984d0677b75d3fba1086d6236816f3060a9f427f1c2205fb362ad"
+    "empirical_links_sha256": "f37b09694ac3a4f6e1ba52f3a20631cbac239a286489de6a248521c3f735e255"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -120,7 +120,7 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend the Wigner-function theorem to higher odd dimensions.",
+  "open_next_step": "Extend the Wigner-function theorem to several systems.",
   "history": "Gross proved the Wigner-function theorem in 2006. Howard and Campbell introduced robustness of magic in 2017 and gave the value 2.2 for the CS state.",
   "further_reading": [
     {

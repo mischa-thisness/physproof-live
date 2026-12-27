@@ -2,12 +2,8 @@
 // Zero cold-boot cost (+0 B on GET /), strict CSP (zero inline styles, zero innerHTML, zero emojis).
 // Imports canonical 4-repo catalog, dates, summaries & 8 archetypes from pure-ESM public/docs_data.js.
 
-const ASSET_SEARCH = (() => {
-  try { return new URL(import.meta.url).search || ''; } catch { return ''; }
-})();
-const ASSET_V = (() => {
-  try { return new URL(import.meta.url).searchParams.get('v') || ''; } catch { return ''; }
-})();
+const ASSET_SEARCH = new URL(import.meta.url).search;
+const ASSET_V = new URL(import.meta.url).searchParams.get('v') || '';
 const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const PREFS_KEY = 'ppl_docs_frame_v1';
@@ -18,7 +14,6 @@ const [docsData, { COUNTS }] = await Promise.all([
 ]);
 export const {
   ALL_DOCS,
-  DOC_META,
   DOC_SORT_MODES,
   DOC_TYPES,
   DOC_TYPE_ORDER,
@@ -26,15 +21,11 @@ export const {
   LATEST_DOC_DATE,
   PANEL_DOCS,
   REPO_INFO,
-  REPO_SLUG,
-  TRUST_CONTRACTS,
   enrichDocItem,
   formatDocDate,
   formatRelativeRecency,
   getRecencyBucket,
   ghDocUrl,
-  lookupDocByToken,
-  searchDocsCatalog,
   sortDocs,
 } = docsData;
 
@@ -70,6 +61,7 @@ const REPO_FILTERS = [
 ];
 
 const TYPE_SHORT_DESC = Object.freeze({
+  all: 'Every document class',
   council: 'Rulings & charters',
   research: 'Dossiers & monographs',
   blueprint: 'Plans & locked specs',
@@ -249,10 +241,6 @@ export function closeDocsPopover(restoreFocus = false) {
   if (restoreFocus && prevBtn && typeof prevBtn.focus === 'function') prevBtn.focus();
 }
 
-export function isDocsPopoverOpen() {
-  return Boolean(popEl && !popEl.hidden);
-}
-
 function getScopedDocs(panelKey) {
   if (!panelKey || panelKey === 'all') return ALL_DOCS;
   const spec = PANEL_DOCS[panelKey];
@@ -280,7 +268,6 @@ function matchesSearch(doc, tokens) {
 
 function matchesRepo(doc, repoKey) {
   if (!repoKey || repoKey === 'all') return true;
-  if (repoKey === 'system') return doc.repo === 'system' || doc.repo === 'metal';
   return doc.repo === repoKey;
 }
 
@@ -338,10 +325,7 @@ function groupDocsForDisplay(docs, panelKey, mode) {
   if (mode === 'repo') {
     const order = ['physproof', 'system', 'forge', 'live'];
     const buckets = new Map(order.map((r) => [r, []]));
-    for (const d of ordered) {
-      const rk = d.repo === 'metal' ? 'system' : d.repo;
-      if (buckets.has(rk)) buckets.get(rk).push(d);
-    }
+    for (const d of ordered) buckets.get(d.repo)?.push(d);
     return order
       .filter((r) => buckets.get(r).length > 0)
       .map((r) => {
@@ -395,7 +379,7 @@ function buildDocCard(doc, compact, onOpenDoc) {
   card.dataset.tipKey = `docs.type_${doc.doc_type}`;
   card.dataset.tipLive = `${repoInfo.slug}/${doc.path} · ${formatDocDate(doc.date)}`;
 
-  // Row 1: Archetype symbol + human label | Title | Tabular Date + Recency
+  // Row 1: type, date and recency. The title follows on its own line (compact mode keeps all in one row).
   const top = document.createElement('div');
   top.className = 'docs-card-top';
 
@@ -424,8 +408,10 @@ function buildDocCard(doc, compact, onOpenDoc) {
   relTxt.textContent = relLabel;
 
   dateCol.append(dateTxt, relTxt);
-  top.append(badge, title, dateCol);
+  if (compact) top.append(badge, title, dateCol);
+  else top.append(badge, dateCol);
   card.appendChild(top);
+  if (!compact) card.appendChild(title);
 
   // Row 2: Plain-English summary (Cards mode)
   if (!compact && doc.summary) {
@@ -822,37 +808,13 @@ function updateDocsFrame() {
   for (const d of typeFacetPool) typeCounts.set(d.doc_type, (typeCounts.get(d.doc_type) || 0) + 1);
   const typeFrag = document.createDocumentFragment();
 
-  const allTypeBtn = document.createElement('button');
-  allTypeBtn.type = 'button';
-  allTypeBtn.className = activeType === 'all' ? 'docs-rail-btn active' : 'docs-rail-btn';
-  allTypeBtn.dataset.tipKey = 'docs.type_all';
-  allTypeBtn.appendChild(makeIcon('all', 'docs-rail-ico'));
-  const allTxt = document.createElement('span');
-  allTxt.className = 'docs-rail-txt';
-  const allMain = document.createElement('span');
-  allMain.className = 'docs-rail-name';
-  allMain.textContent = 'All Types';
-  const allSub = document.createElement('span');
-  allSub.className = 'docs-rail-desc';
-  allSub.textContent = 'Every document class';
-  allTxt.append(allMain, allSub);
-  const allCnt = document.createElement('span');
-  allCnt.className = 'docs-rail-cnt';
-  allCnt.textContent = String(typeFacetPool.length);
-  allTypeBtn.append(allTxt, allCnt);
-  allTypeBtn.addEventListener('click', () => {
-    activeType = 'all';
-    updateDocsFrame();
-  });
-  typeFrag.appendChild(allTypeBtn);
-
-  for (const tid of DOC_TYPE_ORDER) {
-    const meta = DOC_TYPES[tid];
-    const cnt = typeCounts.get(tid) || 0;
+  for (const tid of ['all', ...DOC_TYPE_ORDER]) {
+    const meta = DOC_TYPES[tid] ?? { label: 'All Types', badgeClass: 'is-all' };
+    const cnt = tid === 'all' ? typeFacetPool.length : typeCounts.get(tid) || 0;
     const b = document.createElement('button');
     b.type = 'button';
     b.className = `docs-rail-btn ${meta.badgeClass}${activeType === tid ? ' active' : ''}${cnt === 0 ? ' is-zero' : ''}`;
-    b.dataset.docType = tid;
+    if (tid !== 'all') b.dataset.docType = tid;
     b.dataset.tipKey = `docs.type_${tid}`;
     b.appendChild(makeIcon(tid, 'docs-rail-ico'));
     const txt = document.createElement('span');

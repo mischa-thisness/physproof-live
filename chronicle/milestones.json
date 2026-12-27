@@ -25,11 +25,507 @@
   },
   "milestones": [
     {
+      "id": "causal-order-fixes-spacetime",
+      "short_label": "Cause and effect draw the map",
+      "date_utc": "2026-12-26T23:23:14Z",
+      "title": "Cause and effect draw the map of flat spacetime",
+      "summary": "Suppose you know for every pair of events only whether the first could have influenced the second. That is enough to rebuild flat spacetime with its three space dimensions, up to its scale and the choice of a starting point, a direction and a steady speed. Alexandrov and Zeeman found this theorem, and Lean now has a proof. With one space dimension it fails, and an example shows how. Other new results: the laws by which a causal set can grow at random are given by one list of couplings; spin network functions don't depend on the choice of directions at each point; the volume operator of one vertex is Hermitian; gluing two labelled foams multiplies their amplitudes like matrices; Newton's law follows from Verlinde's four postulates, which stay assumptions; a uniform gap on the lattice gives the same decay in the continuum, if the limit exists. That is an assumption, so it is no proof of the Yang-Mills mass gap. The update also clears away weak spots. 15 axioms are gone, most of them placeholders without content, and 44 are left. Seven open statements were wrong or said almost nothing, so they were withdrawn, not proved. Three definitions had made every quantum field theory on flat spacetime commutative; they are corrected, and an example shows that the new ones don't.",
+      "commits": {
+        "physproof": "ebddd9989b53157e9e1cf3fe6e5105c85e26eff4",
+        "physproof_system": "da22511af9552639d8e1af96f4a0f6e7938b63ac",
+        "physproof_live": "6d20347ee664a14405d1fbb4275e61f003b34b87"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.82",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build from scratch on stock Lean v4.37.0: 72,091 declarations plus 60,603 generated ones, and no linter error. Agents that had not written the proofs read the statements before the final build, and their corrections are in. No person outside the project has reviewed the statements.",
+        "escape_hatches": 0,
+        "print_axioms": "The new theorems use propext, Classical.choice and Quot.sound at most, and no project axiom."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 142,
+        "deep_dossiers": 1926,
+        "live_axioms": 44,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 10,
+        "live_axioms": -15,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.Pregeometry.SequentialGrowthClassification",
+          "PhysProof.Foundations.Pregeometry.SpinNetworkDualTriangulation",
+          "PhysProof.Foundations.Pregeometry.SpinNetworkFunction",
+          "PhysProof.Foundations.Pregeometry.SpinNetworkVolume",
+          "PhysProof.Foundations.Pregeometry.SpinfoamGluing",
+          "PhysProof.Physics.QFT.Axioms.LCQFTLightRay",
+          "PhysProof.Physics.QFT.Axioms.MinkowskiCausalRigidity",
+          "PhysProof.Physics.QFT.Axioms.MinkowskiLightRay",
+          "PhysProof.Physics.Quantum.VerlindeEntropicForce",
+          "PhysProof.Physics.Quantum.WheelerDeWittEvolution"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Foundations.Metatheory.Soundness",
+          "PhysProof.Foundations.Pregeometry.ClassicalSequentialGrowth",
+          "PhysProof.Foundations.Pregeometry.SpinNetwork",
+          "PhysProof.Foundations.Pregeometry.SpinfoamModel",
+          "PhysProof.Geometry.FiberBundle.Connection",
+          "PhysProof.Geometry.FiberBundle.Curvature",
+          "PhysProof.Geometry.FiberBundle.GaugeTransformation",
+          "PhysProof.Geometry.FiberBundle.HorizontalLiftChoice",
+          "PhysProof.Geometry.FiberBundle.HorizontalLiftGap",
+          "PhysProof.Physics.QFT.Axioms.CausalMixin",
+          "PhysProof.Physics.QFT.Axioms.LCQFT",
+          "PhysProof.Physics.QFT.Axioms.LCQFTCausalLocality",
+          "PhysProof.Physics.QFT.Axioms.Reconstruction",
+          "PhysProof.Physics.QFT.Constructive.LatticeLimit",
+          "PhysProof.Physics.QFT.Constructive.RenormalizationGroup",
+          "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+          "PhysProof.Physics.QFT.Constructive.WickRotation",
+          "PhysProof.Physics.Quantum.JacobsonDerivation",
+          "PhysProof.Physics.Quantum.WheelerDeWitt"
+        ],
+        "root_gates": [
+          "PhysProof.Validation.RootGates"
+        ]
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Cause and effect draw the map of spacetime.",
+        "text": "Know only which event could have influenced which, and you can rebuild flat spacetime up to its scale. Lean now has a proof of this theorem of Alexandrov and Zeeman."
+      }
+    },
+    {
+      "id": "six-parked-projects-landed",
+      "short_label": "Noise undone, and 13 more results",
+      "date_utc": "2026-12-26T16:54:00Z",
+      "title": "When can noise be undone? Fourteen new theorems from six finished projects",
+      "summary": "Six Lean projects that had been waiting unfinished are done. The main result is about undoing noise in finite dimension: a quantum channel loses no relative entropy between two full-rank states exactly when one fixed map, the Petz map, brings the first state back. If a little is lost, the loss bounds how well an averaged version of that map can repair the state. Other new theorems: the entropy of a region of a finite tensor network is at most the logarithm of its narrowest cut. For one qudit of any odd prime dimension, a pure state has a nonnegative Wigner function exactly when it is a stabilizer state. A record in the environment with error eps limits the coherence that is left, and a two-qubit state reaches the limit. A static total state can contain an evolution, seen from a clock that doesn't interact. Any computation of T steps can be done and cleaned up with 2T + 1 reversible steps on registers. There are at least 2^(ab)/(a! b!) causal sets with two layers of a and b elements. Two axioms with no content are gone, so 59 are left. Two planned parts were dropped because they weren't finished: the entanglement wedge, and trace and entropy on crossed products. No crossed product is shown to be a factor. The same update corrects four calculations that didn't match their source, among them the hydrogen 2S-6P comparison and the speed of an Apple M4 Max.",
+      "commits": {
+        "physproof": "14e207be0d15c297ee5f72fcd08ba22d1d04ff67",
+        "physproof_system": "c6d328975abadedabcbec203c563f55ad07be1d2",
+        "physproof_live": "990107ae387d6f61ee97d7ab8094073b163454ae"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.80",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 71,790 declarations plus 60,357 generated ones, and no linter error. Agents that had not written the proofs reviewed them before the final build, and their corrections are in. No person outside the project has reviewed the statements.",
+        "escape_hatches": 0,
+        "print_axioms": "The new theorems use propext, Classical.choice and Quot.sound at most, and no project axiom. The robustness certificate (PP-0264) uses none."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 142,
+        "deep_dossiers": 1916,
+        "live_axioms": 59,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 1,
+        "deep_dossiers": 13,
+        "live_axioms": -2,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Analysis.ModularTheory.CrossedProductSpectralProjection",
+          "PhysProof.Analysis.ModularTheory.FiniteGNSBridge",
+          "PhysProof.Analysis.ModularTheory.FiniteModularCrossedProduct",
+          "PhysProof.Analysis.ModularTheory.ModularCrossedProduct",
+          "PhysProof.Analysis.ModularTheory.StandardModularCrossedProduct",
+          "PhysProof.Foundations.BennettReversibility",
+          "PhysProof.Foundations.QuantumDarwinism.EnvironmentRecordDecoherence",
+          "PhysProof.Physics.Quantum.Contextuality.GrossHudsonOddPrime",
+          "PhysProof.Physics.Quantum.Contextuality.OddPrimeStabilizerWeyl",
+          "PhysProof.QuantumInfo.ChannelAdjoint",
+          "PhysProof.QuantumInfo.PetzRecovery",
+          "PhysProof.QuantumInfo.UniversalPetzLogBound",
+          "PhysProof.QuantumInfo.UniversalPetzRecovery"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Foundations.InformationThermodynamics.WassersteinLandauerBridge",
+          "PhysProof.Foundations.Pregeometry.BenincasaDowkerAction",
+          "PhysProof.Foundations.Pregeometry.CausalSet",
+          "PhysProof.Foundations.Pregeometry.TensorNetwork",
+          "PhysProof.Foundations.ReversibleComputation",
+          "PhysProof.Physics.Quantum.Contextuality.FarkasMagicCert",
+          "PhysProof.Physics.Quantum.Contextuality.StabilizerPolytopeFarkas",
+          "PhysProof.Physics.Quantum.WheelerDeWitt",
+          "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test",
+          "PhysProof.Validation.ParticlePhysics.QCDTest",
+          "PhysProof.Validation.UltimateLaptopTest"
+        ],
+        "root_gates": [
+          "PhysProof.Validation.RootGates"
+        ]
+      },
+      "pp_tags": [
+        "PP-0266",
+        "PP-0267",
+        "PP-0268",
+        "PP-0270",
+        "PP-0271",
+        "PP-0272",
+        "PP-0273",
+        "PP-0274",
+        "PP-0275",
+        "PP-0276",
+        "PP-0277",
+        "PP-0278",
+        "PP-0350",
+        "PP-0351"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Noise that loses nothing can be undone.",
+        "text": "If a quantum channel keeps two states as distinguishable as before, one fixed map brings the first state back. Lean now has this for finite systems, with 13 more theorems."
+      }
+    },
+    {
+      "id": "os-boots-on-proved-processor",
+      "short_label": "The operating system boots",
+      "date_utc": "2026-12-26T12:44:34Z",
+      "title": "Our operating system boots on the proved processor",
+      "summary": "The processor whose circuit is proved in Lean now translates addresses with page tables, the last part it lacked for the project's own operating system. That system now boots on it in the browser: a small kernel that keeps two programs apart, passes a message from one to the other with a tag that shows any change, and refuses two forbidden reads. Two theorems belong to this. For every program, the circuit does the same as the RISC-V model, at most 75 clock cycles for each instruction. And with this kernel and its two programs in the memory, and zeros in the rest of the memory and in the registers, the circuit sends the expected text after a reset, stops, and stays so. The boot theorem is about this image only. The kernel, the model and the circuit have no interrupts, so a program that never calls the kernel keeps the processor. The circuit grew from about 16,500 to 18,300 logic cells (LUT4 of an ECP5 FPGA, estimated by Yosys). The steps from Lean to Verilog and on to the browser are tested, not proved: the browser version agreed with the Lean model on all 3,656,232 compared instructions. No chip was made, and the design has not run on an FPGA.",
+      "commits": {
+        "physproof": "6afc8c94961ebd45a3fd4993ee5a8e44d11aa717",
+        "physproof_system": "c6d328975abadedabcbec203c563f55ad07be1d2",
+        "physproof_live": "e5c4be5b5d4b0d7ce6ab230f8b961e8042225bf8"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.79",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The Lean kernel accepts every module of the package and replays it, on stock Lean v4.37.0. Only Claude has reviewed the statements; no person outside the project has.",
+        "escape_hatches": 0,
+        "print_axioms": "core64_correct, core_muldiv and baseline_boots use propext, Classical.choice and Quot.sound, and no project axiom."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 141,
+        "deep_dossiers": 1903,
+        "live_axioms": 61,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "Watch it boot (#lab/core)",
+          "target": "core"
+        }
+      ],
+      "feed": {
+        "tag": "DISPATCH",
+        "title": "Our own operating system boots on the proved processor.",
+        "text": "A theorem says that the circuit runs this kernel and its two programs to the end as expected. You can watch the boot in 11 steps. It has no interrupts yet."
+      }
+    },
+    {
+      "id": "processor-protects-memory",
+      "short_label": "The processor protects memory",
+      "date_utc": "2026-12-26T11:00:32Z",
+      "title": "The proved processor protects memory",
+      "summary": "The processor whose circuit is proved in Lean now runs programs in three modes and protects memory. Up to eight address ranges say what a program in user or supervisor mode may read, write and run. The circuit checks every instruction, load and store against them, and a refused one is an exception. The proof covers this for every program. Two test images of the project's own operating system now run on the circuit, bit for bit: one tries to reach protected memory and is stopped, the other is a tiny kernel that answers calls from user mode. This is the second of three steps towards running the whole operating system on the proved circuit. Address translation is still missing, so the circuit stops before the first instruction that needs it. Neither the circuit nor the model has interrupts. The circuit grew from about 7,000 to 16,500 logic cells (LUT4 of an ECP5 FPGA, estimated by Yosys). The steps from Lean to Verilog and on to the browser are tested, not proved: the browser version agreed with the Lean model on all 3,276,075 compared instructions. No chip was made, and the design has not run on an FPGA.",
+      "commits": {
+        "physproof": "6afc8c94961ebd45a3fd4993ee5a8e44d11aa717",
+        "physproof_system": "cc68fcc3abfa37cea8c2931c5b88b5e40c04d2b2",
+        "physproof_live": "05fb56be6cd43d5c0900be6c6bc08e839aaffadd"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.78",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The Lean kernel accepts every module of the package and replays it, on stock Lean v4.37.0. Only Claude has reviewed the statements; no person outside the project has.",
+        "escape_hatches": 0,
+        "print_axioms": "core64_correct and core_muldiv use propext, Classical.choice and Quot.sound, and no project axiom."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 141,
+        "deep_dossiers": 1903,
+        "live_axioms": 61,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "Run a tiny kernel (#lab/core)",
+          "target": "core"
+        }
+      ],
+      "feed": {
+        "tag": "DISPATCH",
+        "title": "The proved processor now protects memory.",
+        "text": "Two test images of our own operating system run on it, bit for bit. The proof covers every program until it switches on address translation."
+      }
+    },
+    {
+      "id": "processor-handles-exceptions",
+      "short_label": "The processor handles exceptions",
+      "date_utc": "2026-12-26T10:35:57Z",
+      "title": "The proved processor handles exceptions",
+      "summary": "The processor whose circuit is proved in Lean now has the control registers of the RISC-V model and handles exceptions. When an instruction is unknown, an address is wrong or a program calls the system, the circuit saves the cause and the address and goes on in the program's own handler. The proof covers this for every program. In the lab a handler teaches the processor an instruction that it lacks: it counts the ones in a number, and the program goes on as if the circuit could do that. This is the first of three steps towards running the project's own small operating system on the proved circuit. User mode, memory protection and address translation are still missing, so the circuit stops when a program asks for one of them. Neither the circuit nor the model has interrupts. The circuit grew from about 4,800 to 7,000 logic cells (LUT4 of an ECP5 FPGA, estimated by Yosys). The steps from Lean to Verilog and on to the browser are tested, not proved: the browser version agreed with the Lean model on all 2,599,267 compared instructions. No chip was made, and the design has not run on an FPGA.",
+      "commits": {
+        "physproof": "6afc8c94961ebd45a3fd4993ee5a8e44d11aa717",
+        "physproof_system": "fbd5b0503edfded02dc60c6d42dde1dc179755f8",
+        "physproof_live": "9cb65d5bf105b1398d158f7095246ec9875e603e"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.77",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The Lean kernel accepts every module of the package and replays it, on stock Lean v4.37.0. Only Claude has reviewed the statements; no person outside the project has.",
+        "escape_hatches": 0,
+        "print_axioms": "core64_correct and core_muldiv use propext, Classical.choice and Quot.sound, and no project axiom."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 141,
+        "deep_dossiers": 1903,
+        "live_axioms": 61,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "Teach the processor an instruction (#lab/core)",
+          "target": "core"
+        }
+      ],
+      "feed": {
+        "tag": "DISPATCH",
+        "title": "The proved processor now handles exceptions.",
+        "text": "In the lab, a program teaches it an instruction that the circuit lacks. The proof covers every program that stays in machine mode without memory protection."
+      }
+    },
+    {
+      "id": "processor-multiplies-and-divides",
+      "short_label": "The processor multiplies and divides",
+      "date_utc": "2026-12-26T08:53:33Z",
+      "title": "The proved processor multiplies and divides",
+      "summary": "The processor whose circuit is proved in Lean now has the 13 RISC-V instructions for multiplication and division (the M extension). The proof still covers every program, now also with division by zero and with the overflow of a signed division. Each of these instructions always finishes after exactly 68 clock cycles, whatever the numbers are, so its time says nothing about them. That is slow: most other instructions take 3 cycles. The unit works on one bit per cycle to save space, and still the circuit grew from about 3,900 to 4,800 logic cells (LUT4 of an ECP5 FPGA, estimated by Yosys). In the lab the processor prints 200 digits of pi, and you can step through each of the 64 rounds of a division. The steps from Lean to Verilog and on to the browser are tested, not proved: the browser version agreed with the Lean model on all 1,037,984 compared instructions. An agent that had not seen the work compared the statement with the RISC-V specification and found no difference in 26,377 pairs of numbers. Control registers, interrupts and memory protection are still missing. No chip was made, and the design has not run on an FPGA.",
+      "commits": {
+        "physproof": "6afc8c94961ebd45a3fd4993ee5a8e44d11aa717",
+        "physproof_system": "a4dd3060",
+        "physproof_live": "c9f7089b"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.74",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The Lean kernel accepts every module of the package and replays it, on stock Lean v4.37.0. Only Claude has reviewed the statements, once without knowing the work; no person outside the project has.",
+        "escape_hatches": 0,
+        "print_axioms": "core64_correct and core_muldiv use propext, Classical.choice and Quot.sound, and no project axiom."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 141,
+        "deep_dossiers": 1903,
+        "live_axioms": 61,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "Print 200 digits of pi on the processor (#lab/core)",
+          "target": "core"
+        }
+      ],
+      "feed": {
+        "tag": "DISPATCH",
+        "title": "The proved processor can multiply and divide.",
+        "text": "In the lab it prints 200 digits of pi. The proof covers every program, even one that divides by zero."
+      }
+    },
+    {
       "id": "repeated-and-unsupported-values",
       "short_label": "Repeats and unsupported values leave",
       "date_utc": "2026-12-26T08:28:36Z",
       "title": "Thirteen repeated entries and nine unsupported values leave the registry of measurements",
-      "summary": "The registry of measured values goes from 178 predictions to 156, for two separate reasons. Thirteen entries only repeated a measurement that stays under another name, so nothing is lost with them. Nine had no support for the stored value: eight are not in the paper they named, or mean something else there, and one, the jump temperature of a thin helium film (Bishop and Reppy), left because its paper could not be opened, not because it is known to be wrong. Five values now come from papers that print them, for example the visibility of the two-photon dip, 0.80 +/- 0.09 (Zhang 2010). Six refutations used made-up numbers from tests and no longer count, so refutations go from 83 to 72 and bands from 45 to 43. The page on the information engine loses its laboratory grade, because its 28 % is an efficiency and not a work.",
+      "summary": "The registry of measured values goes from 178 predictions to 156, for two separate reasons. Thirteen entries only repeated a measurement that stays under another name, so nothing is lost with them. Nine had no support for the stored value: eight are not in the paper they named, or mean something else there, and one, the jump temperature of a thin helium film (Bishop and Reppy), left because its paper could not be opened, not because it is known to be wrong. Five values now come from papers that print them, for example the visibility of the two-photon dip, 0.80 +/- 0.09 (Zhang 2010). Refutations go from 83 to 72: six used made-up numbers from tests, four only repeated another refutation or followed from one, and one rested on a value without support. Bands go from 45 to 43. The page on the information engine loses its laboratory grade, because its 28 % is an efficiency and not a work.",
       "commits": {
         "physproof": "6afc8c94961ebd45a3fd4993ee5a8e44d11aa717",
         "physproof_system": "306151d7",

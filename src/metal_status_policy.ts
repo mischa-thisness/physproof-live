@@ -48,17 +48,16 @@ export function isMetalStatusTarget(target: string | null): boolean {
 }
 
 export async function authorizeSyncPutTarget(args: {
-  target: string | null;
   token: string;
   syncExpected?: string;
   eq: (a: string, b: string) => Promise<boolean>;
-}): Promise<{ ok: true; via: 'sync' } | { ok: false; status: 401 | 503; error: string }> {
+}): Promise<{ ok: true } | { ok: false; status: 401 | 503; error: string }> {
   const { token, syncExpected, eq } = args;
   if (!syncExpected) {
     return { ok: false, status: 503, error: 'sync_token_not_configured' };
   }
   if (token && (await eq(token, syncExpected))) {
-    return { ok: true, via: 'sync' };
+    return { ok: true };
   }
   return { ok: false, status: 401, error: 'unauthorized' };
 }

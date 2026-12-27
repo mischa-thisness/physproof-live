@@ -109,32 +109,6 @@ impl SmtResult {
     }
 }
 
-// Compact preview buffer of real CNF clauses & LRAT proof steps for UI inspection:
-const MAX_PREVIEW_RECORDS: usize = 64;
-#[repr(C)]
-#[derive(Clone, Copy)]
-pub struct TraceRecord {
-    pub kind: u32,
-    pub clause_id: u32,
-    pub lit_a: i32,
-    pub lit_b: i32,
-    pub lit_c: i32,
-    pub width: u32,
-}
-
-impl TraceRecord {
-    const fn zero() -> Self {
-        Self {
-            kind: 0,
-            clause_id: 0,
-            lit_a: 0,
-            lit_b: 0,
-            lit_c: 0,
-            width: 0,
-        }
-    }
-}
-
 // ---------------------------------------------------------------------------
 // Clean-Room CDCL SAT Solver + Exact Binary LRAT Proof Recorder
 // ---------------------------------------------------------------------------
@@ -180,10 +154,6 @@ struct CdclSolver {
     propagations: u32,
     conflicts: u32,
     learned: u32,
-
-    // Preview capture
-    preview: [TraceRecord; MAX_PREVIEW_RECORDS],
-    preview_len: usize,
 }
 
 impl CdclSolver {
@@ -219,8 +189,6 @@ impl CdclSolver {
             propagations: 0,
             conflicts: 0,
             learned: 0,
-            preview: [TraceRecord::zero(); MAX_PREVIEW_RECORDS],
-            preview_len: 0,
         }
     }
 
@@ -238,7 +206,6 @@ impl CdclSolver {
         self.propagations = 0;
         self.conflicts = 0;
         self.learned = 0;
-        self.preview_len = 0;
         let mut i = 0;
         while i < MAX_VARS {
             self.val[i] = 0;
@@ -273,28 +240,6 @@ impl CdclSolver {
         if lit_is_neg(l) { -v } else { v }
     }
 
-    fn push_preview_raw(&mut self, kind: u32, cid: u32, a: i32, b: i32, c: i32, width: u32) {
-        if self.preview_len >= MAX_PREVIEW_RECORDS {
-            return;
-        }
-        self.preview[self.preview_len] = TraceRecord {
-            kind,
-            clause_id: cid,
-            lit_a: a,
-            lit_b: b,
-            lit_c: c,
-            width,
-        };
-        self.preview_len += 1;
-    }
-
-    fn push_preview(&mut self, kind: u32, cid: u32, slice: &[Lit]) {
-        let a = if !slice.is_empty() { Self::lit_to_dimacs(slice[0]) } else { 0 };
-        let b = if slice.len() > 1 { Self::lit_to_dimacs(slice[1]) } else { 0 };
-        let c = if slice.len() > 2 { Self::lit_to_dimacs(slice[2]) } else { 0 };
-        self.push_preview_raw(kind, cid, a, b, c, slice.len() as u32);
-    }
-
     fn add_clause(&mut self, c: &[Lit]) -> Option<usize> {
         if self.num_clauses >= MAX_CLAUSES || self.lit_top + c.len() > MAX_LIT_POOL {
             return None;
@@ -309,9 +254,6 @@ impl CdclSolver {
             i += 1;
         }
         self.num_clauses += 1;
-        if self.orig_clauses == 0 && self.preview_len < 24 {
-            self.push_preview(1, (cid + 1) as u32, c);
-        }
         Some(cid)
     }
 
@@ -334,7 +276,7 @@ impl CdclSolver {
 
     /// Encode one LRAT `Add` derivation step with exact trail-ordered RUP hints directly
     /// into the compact binary LRAT wire buffer (`stage0_lrat_check::encode_lrat_step`).
-    fn record_lrat_step(&mut self, id: u32, llen: usize, hint_len: usize, is_empty: bool) {
+    fn record_lrat_step(&mut self, id: u32, llen: usize, hint_len: usize) {
         if self.proof_overflow {
             return;
         }
@@ -361,11 +303,6 @@ impl CdclSolver {
                 self.proof_overflow = true;
             }
         }
-        let a = if !is_empty && llen > 0 { self.dimacs_buf[0] } else { 0 };
-        let b = if !is_empty && llen > 1 { self.dimacs_buf[1] } else { 0 };
-        let c = if !is_empty && llen > 2 { self.dimacs_buf[2] } else { 0 };
-        let width = if is_empty { 0 } else { llen as u32 };
-        self.push_preview_raw(if is_empty { 3 } else { 2 }, id, a, b, c, width);
     }
 
     #[inline(always)]
@@ -610,10 +547,6 @@ impl CdclSolver {
                 resolved_len += 1;
             }
             let r = self.reason[pv];
-            if r == u32::MAX {
-                self.learnt_buf[0] = lit_neg(p);
-                break;
-            }
             confl_cid = r as usize;
         }
 
@@ -655,24 +588,13 @@ impl CdclSolver {
     fn solve(&mut self, max_conflicts: u32) -> u32 {
         self.orig_clauses = self.num_clauses;
 
-        // Check for immediate empty clause
-        let mut i = 0;
-        while i < self.num_clauses {
-            if self.cl_len[i] == 0 {
-                self.hint_buf[0] = (i as u32) + 1;
-                self.record_lrat_step((self.num_clauses as u32) + 1, 0, 1, true);
-                return 0;
-            }
-            i += 1;
-        }
-
         loop {
             if let Some(confl) = self.propagate() {
                 self.conflicts += 1;
                 if self.cur_level == 0 {
                     // Derived empty clause □ at root level with exact trail-ordered hints!
                     let hint_len = self.analyze_root_conflict(confl);
-                    self.record_lrat_step((self.num_clauses as u32) + 1, 0, hint_len, true);
+                    self.record_lrat_step((self.num_clauses as u32) + 1, 0, hint_len);
                     return 0;
                 }
                 if self.conflicts > max_conflicts {
@@ -682,7 +604,7 @@ impl CdclSolver {
                 self.backtrack(bt_level);
 
                 let next_id = (self.num_clauses as u32) + 1;
-                self.record_lrat_step(next_id, llen, hint_len, false);
+                self.record_lrat_step(next_id, llen, hint_len);
                 let new_cid = match self.add_learnt_clause(llen) {
                     Some(id) => id as u32,
                     None => return 2,
@@ -1181,32 +1103,6 @@ pub extern "C" fn smt_solve_pcbm(
             all_lrat_ok = false;
         }
 
-        // Re-run Property 2 (Arena Adder) once into preview buffer so UI inspects the richest CNF+LRAT trace
-        s.reset();
-        let mut rx_p = [0u32; 16];
-        let mut pk_p = [0u32; 16];
-        s.bv_var(16, &mut rx_p);
-        s.bv_var(16, &mut pk_p);
-        s.assert_bv_ule_const(16, &rx_p, max_rx_line);
-        let mut cl_c = [0u32; 16];
-        s.bv_const(16, clamp_lines, &mut cl_c);
-        let tb = s.bv_ugt(16, &pk_p, &cl_c);
-        let mut ef = [0u32; 16];
-        let mut k = 0;
-        while k < 16 {
-            ef[k] = s.tseitin_ite(tb, cl_c[k], pk_p[k]);
-            k += 1;
-        }
-        let mut en = [0u32; 16];
-        let co = s.bv_add(16, &rx_p, &ef, &mut en);
-        let mut li = [0u32; 16];
-        s.bv_const(16, arena_lines, &mut li);
-        let oo = s.bv_ugt(16, &en, &li);
-        let ba = s.tseitin_or(co, oo);
-        s.add_clause(&[ba]);
-        let st_preview = s.solve(8192);
-        all_lrat_ok = all_lrat_ok && st_preview == 0 && s.independent_lrat_verify();
-
         r.status = if all_lrat_ok { 0 } else { 2 };
         r.lrat_verified = if all_lrat_ok { 1 } else { 0 };
         r.status
@@ -1216,16 +1112,6 @@ pub extern "C" fn smt_solve_pcbm(
 #[unsafe(no_mangle)]
 pub extern "C" fn smt_result_ptr() -> u32 {
     core::ptr::addr_of!(RESULT) as u32
-}
-
-#[unsafe(no_mangle)]
-pub extern "C" fn smt_preview_ptr() -> u32 {
-    unsafe { core::ptr::addr_of!(SOLVER.preview) as u32 }
-}
-
-#[unsafe(no_mangle)]
-pub extern "C" fn smt_preview_len() -> u32 {
-    unsafe { SOLVER.preview_len as u32 }
 }
 
 #[cfg(test)]

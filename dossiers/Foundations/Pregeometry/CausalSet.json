@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Foundations.Pregeometry.CausalSet",
   "fingerprints": {
-    "decl_sig_sha256": "76d3b0c6689eaa748a81660dd2127863724dadf7394549b67a536e9c7cca1cfe",
+    "decl_sig_sha256": "a70f9d5dcb76faceb71a45b6efcb21ef934332959d2eafebd322a4b4b0d290c8",
     "axiom_closure_sha256": "de537de43ad1bdafc15cfdc6fc6d9e298d7cc5ce98f950aa8dc410b042d52f39",
-    "empirical_links_sha256": "1acd7b7317e26e0e42c19bbe21f1f85fe1d60134c38dfc8d2ca0770fcc422a44"
+    "empirical_links_sha256": "aaf91d82ebe3ec407d2572a0731b361a794236997255f26c6fc59748deb9b5a4"
   },
   "coverage_tier": "deep",
   "provenance": {

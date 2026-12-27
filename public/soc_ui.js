@@ -9,9 +9,7 @@
 const { COUNTS } = await import(`./counts_generated.js${new URL(import.meta.url).search}`);
 
 const KB_T_LN2_ZJ_300K = 2.87108; // k_B * 300 K * ln(2) in zeptojoules (10^-21 J) per erased bit
-const SOC_ASSET_SEARCH = (() => {
-  try { return new URL(import.meta.url).search || ''; } catch { return ''; }
-})();
+const SOC_ASSET_SEARCH = new URL(import.meta.url).search;
 
 const PHASE_NAMES = ['FETCH', 'DECODE', 'EXEC', 'WB'];
 const PRIV_NAMES = { 0: 'U-MODE', 1: 'S-MODE', 3: 'M-MODE' };
@@ -154,7 +152,7 @@ const BLOCK_DEFS = [
     id: 'tt_um_physproof_guard',
     title: 'Tiny Tapeout Guard Tile (SKY130)',
     short: 'TT GUARD WRAPPER',
-    sub: 'SKY130A Sign-Off · Physical TCB Target',
+    sub: 'SKY130A demo layout · never made',
     x: 0.3625, y: 0.725, w: 0.275, h: 0.235,
     tier: 'physical_tcb',
     ecp5Key: 'tt_um_physproof_guard',
@@ -231,8 +229,6 @@ const MUTANT_EXPLAINERS = {
   Mutant09_CustomZeroizeAllowedInUmode: 'Bug injected: omit M-mode privilege gate on custom-0 pp.zeroize decoder -> Lean rejects ir_custom0_zeroize_traps_non_mmode.',
   Mutant10_RtlCtEarlyExitMul: 'Bug injected: retire RV64M multiply in 3 cycles (skipping .wb) when rs1 == 0 -> Lean rejects rtl_early_exit_mul_mutant_breaks_ct.',
   Mutant11_RtlIrEarlyExitMul: 'Bug injected: wire rs1_val == 0 early-exit bypass directly into emitted pp_ct_mul_ctrl AST -> Lean rejects ir_ct_mul_ctrl_operand_independent.',
-  Mutant12_RtlIrRs2ZeroSkipStall: 'Bug injected: drop mul_stall when secret rs2_val == 0 in pp_ct_mul_ctrl -> Lean refutes in mutant2_rs2_zero_leaks_timing.',
-  Mutant13_RtlIrMsbBranchLatency: 'Bug injected: retire pp_ct_mul_ctrl 2 cycles early when secret rs1_val[63] == 0 -> Lean refutes in mutant3_msb_branch_leaks_timing.',
   Mutant12_Q411TruncateToI16: 'Bug injected: truncate the Q4.11 sum to signed i16 in the integer model of SOC-015 -> Lean refutes in mutant12_q411_truncate_breaks_exactness.',
   Mutant13_Q411SkipSaturation: 'Bug injected: omit the [-32768, 32767] clamp in the integer model of SOC-015 (the tile itself does not saturate) -> Lean refutes in mutant13_q411_drop_sat_breaks_range.',
   Mutant14_Q411EarlyExitZeroWeight: 'Bug injected: short-circuit zero-weight MAC lane in 1 cycle instead of constant 4 cycles -> Lean refutes in mutant14_q411_early_exit_breaks_ct (SOC-015).',
@@ -375,13 +371,24 @@ export function ctMulBadge(manifest) {
   return { audited: badges.every((badge) => badge.audited), text: [...new Set(badges.map((badge) => badge.text))].join(' / ') };
 }
 
+/** Whether the layout is clean (DRC, LVS, antenna). Its timing can still be missed: see dieTiming. */
+const isLaidOut = (sky) => sky?.status === 'pass' || sky?.status === 'timing_missed';
+
+/** Whether the layout keeps its target clock, in words. */
+export function dieTiming(sky) {
+  if (sky?.status === 'pass') return `timing met, up to ${shown(sky.fmax_mhz)} MHz`;
+  if (sky?.status !== 'timing_missed') return 'timing not known';
+  const target = sky.clock_period_ns ? ` of ${Math.round(1000 / sky.clock_period_ns)}` : '';
+  return `TIMING NOT MET: ${shown(sky.fmax_mhz)}${target} MHz`;
+}
+
 /** The two result lines of the die view while /soc-die.bin is missing. */
 export function dieResultLines(manifest) {
   const sky = manifest?.eda?.sky130_librelane;
   const guard = manifest?.eda?.yosys_ecp5?.modules?.tt_um_physproof_guard;
   return [
     sky
-      ? `SKY130A: ${shown(sky.ppls_cell_count)} cells · ${shown(sky.die_w_um)}×${shown(sky.die_h_um)} µm · DRC=${shown(sky.magic_drc_errors)}`
+      ? `SKY130A: ${dieTiming(sky)} · ${shown(sky.ppls_cell_count)} cells · DRC=${shown(sky.magic_drc_errors)}`
       : 'SKY130A: no sign-off in /soc.json',
     guard
       ? `ECP5: tt_um_physproof_guard · ${shown(guard.lut4)} LUT4 · ${shown(guard.ccu2c)} CCU2C · ${shown(guard.ff)} FF · ${shown(guard.dsp_mult18)} DSP`
@@ -402,7 +409,7 @@ export function conveyorStages(manifest, { wasmBytes, die, liveStage } = {}) {
   const pure = countWhere(ax.theorems, 'pure_kernel', Boolean);
   const sorries = countWhere(ax.theorems, 'axioms', (axioms) => axioms.includes('sorryAx'));
   const seconds = (run) => `${shown(run?.elapsed_s)}s`;
-  const signedOff = sky?.status === 'pass';
+  const laidOut = isLaidOut(sky);
 
   const stages = [
     {
@@ -434,13 +441,13 @@ export function conveyorStages(manifest, { wasmBytes, die, liveStage } = {}) {
       ok: lint?.status === 'pass' && sim?.status === 'pass',
     },
     {
-      title: signedOff ? 'ECP5 + SKY130 GDSII' : 'YOSYS ECP5 + EQUIV',
+      title: laidOut ? 'ECP5 + SKY130 GDSII' : 'YOSYS ECP5 + EQUIV',
       needs: [proved, equivRuns?.length, tiles],
-      metric: signedOff
+      metric: laidOut
         ? `${proved}/${equivRuns?.length} EQ · ${shown(sky.die_w_um)}×${shown(sky.die_h_um)}µm`
         : `${proved}/${equivRuns?.length} EQUIV · ${tiles} TILES`,
-      sub: signedOff
-        ? `SKY130 ${shown(sky.ppls_cell_count)} cells · DRC=${shown(sky.magic_drc_errors)} LVS=${shown(sky.netgen_lvs_errors)}`
+      sub: laidOut
+        ? `${shown(sky.ppls_cell_count)} cells · ${sky.status === 'pass' ? 'TIMING MET' : 'TIMING NOT MET'}`
         : liveStage || (die ? `SKY130 PPLS ${die.cellCount} cells` : 'SKY130 PPLS not loaded'),
       ok: equiv?.status === 'pass' && ecp5?.status === 'pass',
     },
@@ -476,7 +483,7 @@ function resolveBlockChainLinks(blockId, manifest) {
       ? chain.filter((e) => e?.block === blk.chainBlockId)
       : [];
   if (!matched.length) {
-    return { primary: null, edges: [], physproofMods: [], theorem: null, proofKey: null, ppTag: null };
+    return { physproofMods: [], theorem: null, proofKey: null };
   }
   const sorted = [...matched].sort((a, b) => (b.primary ? 1 : 0) - (a.primary ? 1 : 0));
   const primary = sorted[0];
@@ -485,32 +492,25 @@ function resolveBlockChainLinks(blockId, manifest) {
     if (e.physproof_module && !mods.includes(e.physproof_module)) mods.push(e.physproof_module);
   }
   return {
-    primary,
-    edges: sorted,
     physproofMods: mods,
     physproofMod: mods[0] || null,
     theorem: primary.theorem || null,
     proofKey: primary.proof_key || null,
-    ppTag: primary.pp_tag || null,
   };
 }
 
 function buildChainNodes(manifest) {
   const chain = Array.isArray(manifest?.theorem_to_silicon_chain) ? manifest.theorem_to_silicon_chain : [];
   if (!chain.length) {
-    return { nodes: [], edges: [] };
+    return [];
   }
   const items = chain;
 
   const nodes = [];
-  const edges = [];
   const n = items.length;
-  const rowH = Math.min(0.125, 0.80 / Math.max(1, n));
-  const gap = (0.86 - n * rowH) / Math.max(1, n + 1);
 
   for (let i = 0; i < n; i++) {
     const it = items[i];
-    const y = 0.07 + gap + i * (rowH + gap);
     const pShort = (it.physproof_module || 'PhysProof').split('.').slice(-2).join('.');
     const loShort = it.leanos_module || 'PhysProofISA.Rv64Isa';
     const thmShort = (it.theorem || '').split('.').slice(-1)[0] || it.theorem;
@@ -524,73 +524,51 @@ function buildChainNodes(manifest) {
     nodes.push(
       {
         id: id0,
-        col: 0,
         short: it.pp_tag ? `${it.pp_tag} · ${pShort}` : pShort,
         sub: 'PhysProof Theory',
         title: it.physproof_module || pShort,
-        x: 0.025, y, w: 0.21, h: rowH,
         tier: 'lean_kernel_proved',
         physproofMod: it.physproof_module || null,
         proofKey: it.proof_key || null,
         theorem: it.theorem,
-        ppTag: it.pp_tag || null,
         ecp5Key: blk?.ecp5Key || null,
-        blockId: it.block,
       },
       {
         id: id1,
-        col: 1,
         short: loShort,
         sub: 'PhysProofISA / OS Spec',
         title: loShort,
-        x: 0.27, y, w: 0.18, h: rowH,
         tier: 'lean_kernel_proved',
         physproofMod: it.physproof_module || null,
         proofKey: it.proof_key || null,
         theorem: it.theorem,
-        ppTag: it.pp_tag || null,
         ecp5Key: blk?.ecp5Key || null,
-        blockId: it.block,
       },
       {
         id: id2,
-        col: 2,
         short: thmShort,
         sub: `Lean ${COUNTS.lean_version} Kernel · nanoda_lib`,
         title: it.theorem,
-        x: 0.485, y, w: 0.25, h: rowH,
         tier: 'lean_kernel_proved',
         physproofMod: it.physproof_module || null,
         proofKey: it.proof_key || null,
         theorem: it.theorem,
-        ppTag: it.pp_tag || null,
         ecp5Key: blk?.ecp5Key || null,
-        blockId: it.block,
       },
       {
         id: id3,
-        col: 3,
         short: it.label || it.block,
         sub: blk?.ecp5Key ? 'Verilog + Yosys ECP5' : '4-Phase RTL + soc.wasm',
         title: blk?.title || it.block,
-        x: 0.77, y, w: 0.205, h: rowH,
         tier: blk?.tier || it.tier || 'equivalence_checked',
         physproofMod: it.physproof_module || null,
         proofKey: it.proof_key || null,
         theorem: it.theorem,
-        ppTag: it.pp_tag || null,
         ecp5Key: blk?.ecp5Key || null,
-        blockId: it.block,
       }
     );
-
-    edges.push(
-      { from: id0, to: id1, kind: 'bus' },
-      { from: id1, to: id2, kind: 'bus' },
-      { from: id2, to: id3, kind: 'firewall' }
-    );
   }
-  return { nodes, edges };
+  return nodes;
 }
 
 function parsePplsBinary(buf) {
@@ -734,9 +712,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
   }
 
   async function loadSocWasm() {
-    const rev = new URL(import.meta.url).searchParams.get('v');
-    const url = rev ? `/soc.wasm?v=${encodeURIComponent(rev)}` : '/soc.wasm';
-    const r = await fetch(url);
+    const r = await fetch(`/soc.wasm${SOC_ASSET_SEARCH}`);
     if (!r.ok) throw new Error(`HTTP ${r.status} fetching /soc.wasm`);
     const buf = await r.arrayBuffer();
     const inst = await WebAssembly.instantiate(await WebAssembly.compile(buf));
@@ -806,7 +782,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
   const WIRE_RING_CAP = 1024;
   const wireRing = { dv: null, ptr: 0, len: 0, startSlot: 0 };
   const utf8Dec = new TextDecoder('utf-8');
-  let cachedChain = buildChainNodes(manifest);
+  let chainNodes = buildChainNodes(manifest);
   let paretoPts = [];
   let hoveredParetoMod = null;
   let lastUartSummary = '';
@@ -999,35 +975,14 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     return { text: utf8Dec.decode(bytes), bytes };
   }
 
-  function updateBlockActivityFromSamples(nowSec) {
+  /** Adds the pulses and heat that only the last sample gives; stepCycles sets the others while it scans. */
+  function updateBlockActivityFromSamples() {
     if (!wireRing.len || !wireRing.dv) return;
     const dv = wireRing.dv;
     const o = wireByteOff(wireRing.len - 1);
     const pmpLock = dv.getUint8(o + 6);
-    const flags = dv.getUint8(o + 7);
-    const vaultZeroize = (flags & 4) !== 0;
-    const mac61Active = (flags & 8) !== 0;
-    const uartValid = (flags & 16) !== 0;
     const erasureDelta = dv.getUint16(o + 52, true);
     const toggleDelta = dv.getUint8(o + 54);
-    if (vaultZeroize) {
-      lastZeroizeAt = nowSec;
-      blockPulse.set('vault_sram_bank1', 1.0);
-      blockPulse.set('pp_vault_gate', 1.0);
-      blockPulse.set('pp_landauer_counter', 1.0);
-    }
-    if (mac61Active) {
-      lastMacPulseAt = nowSec;
-      blockPulse.set('pp_mac61_unit', 1.0);
-    }
-    if (uartValid) {
-      blockPulse.set('uart0_mmio', 1.0);
-    }
-    if (isFirewallMcause(dv, o)) {
-      lastFirewallTrapAt = nowSec;
-      blockPulse.set('pp_pmp_firewall', 1.0);
-      blockPulse.set('pp_vault_gate', 1.0);
-    }
     if (pmpLock !== 0) {
       blockPulse.set('pp_pmp_lock_byte', Math.max(blockPulse.get('pp_pmp_lock_byte') || 0, 0.55));
     }
@@ -1035,12 +990,6 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       const h = clamp01(toggleDelta / 40);
       blockHeat.set('physproof_rv64_fsm', Math.min(1, (blockHeat.get('physproof_rv64_fsm') || 0) * 0.75 + h));
       blockHeat.set('pp_landauer_counter', Math.min(1, (blockHeat.get('pp_landauer_counter') || 0) * 0.72 + clamp01(erasureDelta / 24)));
-      if (vaultZeroize) {
-        blockHeat.set('vault_sram_bank1', 1.0);
-      }
-      if (mac61Active) {
-        blockHeat.set('pp_mac61_unit', 0.9);
-      }
     }
     blockPulse.set('physproof_rv64_fsm', Math.max(blockPulse.get('physproof_rv64_fsm') || 0, 0.45));
   }
@@ -1130,7 +1079,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       blockHeat.set('physproof_rv64_fsm', Math.min(1, 0.25 + maxT / 48));
       blockHeat.set('pp_landauer_counter', Math.min(1, 0.2 + maxE / 24));
     }
-    if (!silentPulse) updateBlockActivityFromSamples(nowSec);
+    if (!silentPulse) updateBlockActivityFromSamples();
     syncAllReadouts();
     requestRender();
   }
@@ -1314,6 +1263,26 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     conveyorEl.replaceChildren(frag);
   }
 
+  function resetDieZoom() {
+    dieZoom = 1;
+    diePanX = 0;
+    diePanY = 0;
+    renderBlockInspector();
+    requestRender();
+  }
+
+  /** Opens the block that belongs to a module of the ECP5 table. */
+  function selectBlockOf(mod) {
+    const block = BLOCK_DEFS.find((b) => b.ecp5Key === mod);
+    if (!block) return;
+    selectedId = block.id;
+    viewMode = 'block';
+    syncSegButtons();
+    renderBlockInspector();
+    renderParetoAndEcp5();
+    requestRender();
+  }
+
   function renderBlockInspector() {
     if (!blockInspEl) return;
     if (viewMode === 'die') {
@@ -1327,10 +1296,11 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         ? `SKY130A Physical Silicon — ${sky.design_name}`
         : 'SKY130A Physical Silicon Die (tt_um_physproof_guard)';
       const badge = document.createElement('span');
-      if (dieData && sky?.status === 'pass') {
-        badge.className = 'badge c-pure';
-        badge.dataset.tipKey = 'soc.badge.gdsii';
-        badge.textContent = `GDSII + PPLS · DRC=${shown(sky.magic_drc_errors)} · LVS=${shown(sky.netgen_lvs_errors)}`;
+      if (dieData && isLaidOut(sky)) {
+        const met = sky.status === 'pass';
+        badge.className = met ? 'badge c-pure' : 'badge c-sorry';
+        badge.dataset.tipKey = met ? 'soc.badge.gdsii' : 'soc.badge.ppls_live';
+        badge.textContent = `DRC=${shown(sky.magic_drc_errors)} · LVS=${shown(sky.netgen_lvs_errors)} · ${met ? 'TIMING MET' : 'TIMING NOT MET'}`;
       } else if (dieData) {
         badge.className = 'badge c-pure';
         badge.dataset.tipKey = 'soc.badge.ppls_live';
@@ -1343,14 +1313,14 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       hdr.append(title, badge);
       frag.appendChild(hdr);
 
-      if (sky?.status === 'pass') {
+      if (isLaidOut(sky)) {
         const sub = document.createElement('div');
         sub.className = 'g-mod-desc';
         sub.textContent = `${sky.flow || 'LibreLane'} · ${sky.pdk || 'sky130A'} (${sky.std_cell_library || 'sky130_fd_sc_hd'}) · ${shown(sky.die_w_um)}×${shown(sky.die_h_um)} µm (${shown(sky.die_area_um2)} µm²) · util ${shown(sky.utilization_pct)}% · wirelength ${shown(sky.wirelength_um)} µm`;
         const ppa = document.createElement('div');
         ppa.className = 'g-mod-colab';
         const bd = sky.module_breakdown || {};
-        ppa.textContent = `REAL SIGN-OFF: ${shown(sky.ppls_cell_count)} placed cells (${shown(sky.active_logic_cells)} logic · ${shown(sky.sequential_ff_count)} FF · ${shown(bd.cts_and_io)} CTS/IO · ${shown(bd.physical_taps_decaps)} taps/decaps) · ${shown(sky.routed_nets)} nets · Fmax ${shown(sky.fmax_mhz)} MHz (WNS ${shown(sky.setup_wns_ns)} ns) · GDS ${(sky.gds_size_bytes ? (sky.gds_size_bytes / 1024).toFixed(1) + ' KB' : '—')} (${(sky.gds_sha256 || '').slice(0, 10)})`;
+        ppa.textContent = `DEMO TILE, NEVER MADE · ${dieTiming(sky)} · ${shown(sky.ppls_cell_count)} placed cells (${shown(sky.active_logic_cells)} logic · ${shown(sky.sequential_ff_count)} FF · ${shown(bd.cts_and_io)} CTS/IO · ${shown(bd.physical_taps_decaps)} taps/decaps) · ${shown(sky.routed_nets)} nets · setup slack ${shown(sky.setup_wns_ns)} ns · GDS ${(sky.gds_size_bytes ? (sky.gds_size_bytes / 1024).toFixed(1) + ' KB' : '—')} (${(sky.gds_sha256 || '').slice(0, 10)})`;
         const modLine = document.createElement('div');
         modLine.className = 'g-mod-meta';
         modLine.textContent = `RTL PROVENANCE: pp_vault_gate=${shown(bd.pp_vault_gate)} · pp_pmp_lock_byte=${shown(bd.pp_pmp_lock_byte)} · pp_mac61_unit=${shown(bd.pp_mac61_unit)} · wrapper=${shown(bd.wrapper_logic)} · Scroll to zoom (1×–16×), drag to pan, double-click to reset`;
@@ -1374,13 +1344,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         rz.type = 'button';
         rz.className = 'btn';
         rz.textContent = `RESET ZOOM (${dieZoom.toFixed(1)}×)`;
-        rz.addEventListener('click', () => {
-          dieZoom = 1;
-          diePanX = 0;
-          diePanY = 0;
-          renderBlockInspector();
-          requestRender();
-        });
+        rz.addEventListener('click', resetDieZoom);
         acts.appendChild(rz);
       }
       if (onVerifyProof) {
@@ -1396,7 +1360,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       return;
     }
 
-    const items = viewMode === 'chain' ? cachedChain.nodes : BLOCK_DEFS;
+    const items = viewMode === 'chain' ? chainNodes : BLOCK_DEFS;
     const node = items.find((x) => x.id === selectedId) || items[0];
     if (!node) return;
     const chainLinks = viewMode === 'block' ? resolveBlockChainLinks(node.id, manifest) : null;
@@ -1495,7 +1459,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     if (vizKit && list.length) {
       const mTiles = list.map((m, idx) => ({
         code: `M${idx + 1}`,
-        icon: m.killed_by_lean ? 'mutant' : 'fault',
+        icon: 'mutant',
         label: String(m.id || '').replace(/^M\d+_?/i, '').slice(0, 14) || m.id,
         tone: m.killed_by_lean ? 'pure' : 'ax',
         title: `${m.id} · ${mutantResult(m)} (${shownMs(m.elapsed_s)})`,
@@ -1641,15 +1605,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
           tr.classList.add('selected');
         }
         tr.addEventListener('click', () => {
-          const hit = BLOCK_DEFS.find((b) => b.ecp5Key === mod);
-          if (hit) {
-            selectedId = hit.id;
-            viewMode = 'block';
-            syncSegButtons();
-            renderBlockInspector();
-            renderParetoAndEcp5();
-            requestRender();
-          }
+          selectBlockOf(mod);
         });
         tr.addEventListener('pointerenter', () => {
           hoveredParetoMod = mod;
@@ -2285,7 +2241,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       fill = [0.02 + h * 0.18, 0.03 + (1 - h) * 0.03, 0.05 * (1 - h), 0.96];
     }
 
-    return { fill, border, pulse: Math.max(pulse, viewMode === 'chain' ? 0.18 : 0) };
+    return { fill, border, pulse };
   }
 
   const textWidthCache = new Map();
@@ -2400,10 +2356,10 @@ export async function mountSocObservatory(rootEl, opts = {}) {
 
     const { w, h, cssW, cssH, dpr } = cachedStage;
     const octx = overlayEl?.getContext('2d');
-    if (!octx) return;
+    if (!octx || viewMode === 'chain') return; // the CHAIN view is a list, not a drawing
 
-    const activeNodes = viewMode === 'chain' ? cachedChain.nodes : viewMode === 'block' ? BLOCK_DEFS : [];
-    const activeEdges = viewMode === 'chain' ? cachedChain.edges : viewMode === 'block' ? BLOCK_EDGES : [];
+    const activeNodes = viewMode === 'block' ? BLOCK_DEFS : [];
+    const activeEdges = viewMode === 'block' ? BLOCK_EDGES : [];
 
     // 1. WebGPU Instanced Tile Pass (or Canvas2D background fill)
     if (gpuReady && gpuDevice && gpuCtx && gpuPipeline) {
@@ -2687,22 +2643,12 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       }
       octx.textAlign = 'left';
       octx.textBaseline = 'alphabetic';
-    } else if (viewMode === 'chain') {
-      const colHeaders = [
-        [0.025, '01 · PHYSPROOF THEORY'],
-        [0.27, '02 · ISA / OS SPEC'],
-        [0.485, `03 · LEAN ${COUNTS.lean_version} KERNEL PROOFS`],
-        [0.77, '04 · VERILOG + ECP5 SILICON'],
-      ];
-      octx.fillStyle = '#8b94a5';
-      octx.font = '700 10px "Google Sans Code", ui-monospace, Consolas, monospace';
-      for (const [cx, lbl] of colHeaders) octx.fillText(lbl, cx * cssW, 18);
     }
 
     const nodeMap = new Map(activeNodes.map((n) => [n.id, n]));
     const focusNodeId = hoveredId || selectedId;
 
-    // Interconnect wires (orthogonal Manhattan routing in BLOCK view, clean horizontal connectors in CHAIN view)
+    // Interconnect wires (orthogonal Manhattan routing)
     const deferredEdgeLabels = [];
     for (let i = 0; i < activeEdges.length; i++) {
       const ed = activeEdges[i];
@@ -2764,23 +2710,6 @@ export async function mountSocObservatory(rootEl, opts = {}) {
             col: isIncident ? '#e2e8f0' : '#8b94a5',
           });
         }
-      } else {
-        const ax = (a.x + a.w) * cssW;
-        const ay = (a.y + a.h * 0.5) * cssH;
-        const bx = b.x * cssW;
-        const by = (b.y + b.h * 0.5) * cssH;
-        octx.strokeStyle = stroke;
-        octx.lineWidth = isIncident ? 1.8 : 1.3;
-        octx.beginPath();
-        octx.moveTo(ax, ay);
-        octx.lineTo(bx, by);
-        octx.stroke();
-        drawArrowHead(octx, ax, ay, bx, by, arrowCol, 4.5);
-        const t = (wavePulseTime * 0.42 + i * 0.17) % 1;
-        octx.fillStyle = dotCol;
-        octx.beginPath();
-        octx.arc(ax + (bx - ax) * t, ay + (by - ay) * t, 2.2, 0, Math.PI * 2);
-        octx.fill();
       }
     }
 
@@ -2846,10 +2775,10 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         const ecp5 = n.ecp5Key ? manifest?.eda?.yosys_ecp5?.modules?.[n.ecp5Key] : null;
         const sky = manifest?.eda?.sky130_librelane;
         octx.font = '600 10px "Google Sans Code", ui-monospace, Consolas, monospace';
-        if (n.id === 'tt_um_physproof_guard' && sky?.status === 'pass') {
+        if (n.id === 'tt_um_physproof_guard' && isLaidOut(sky)) {
           octx.fillStyle = tc.css;
           octx.fillText(
-            ellipsize(octx, `SKY130 ${shown(sky.ppls_cell_count)} cells · ${shown(sky.die_w_um)}×${shown(sky.die_h_um)}µm · DRC=${shown(sky.magic_drc_errors)}`, innerW),
+            ellipsize(octx, `${dieTiming(sky)} · ${shown(sky.ppls_cell_count)} cells · DRC=${shown(sky.magic_drc_errors)}`, innerW),
             rx + pad,
             line3Y
           );
@@ -2978,18 +2907,13 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     rafId = requestAnimationFrame(tick);
   }
 
-  function startLoop() {
-    requestRender();
-  }
-
   function hitTestNode(clientX, clientY) {
-    if (!canvasEl || viewMode === 'die') return null;
+    if (!canvasEl || viewMode !== 'block') return null;
     const rect = canvasEl.getBoundingClientRect();
     const nx = (clientX - rect.left) / Math.max(1, rect.width);
     const ny = (clientY - rect.top) / Math.max(1, rect.height);
-    const list = viewMode === 'chain' ? cachedChain.nodes : BLOCK_DEFS;
-    for (let i = list.length - 1; i >= 0; i--) {
-      const n = list[i];
+    for (let i = BLOCK_DEFS.length - 1; i >= 0; i--) {
+      const n = BLOCK_DEFS[i];
       if (nx >= n.x && nx <= n.x + n.w && ny >= n.y && ny <= n.y + n.h) return n.id;
     }
     return null;
@@ -3155,8 +3079,8 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       const btn = ev.target.closest('.fbtn');
       if (!btn?.dataset.socView) return;
       viewMode = btn.dataset.socView;
-      if (viewMode === 'chain' && !cachedChain.nodes.some((n) => n.id === selectedId)) {
-        selectedId = cachedChain.nodes[2]?.id || cachedChain.nodes[0]?.id || null;
+      if (viewMode === 'chain' && !chainNodes.some((n) => n.id === selectedId)) {
+        selectedId = chainNodes[2]?.id || chainNodes[0]?.id || null;
       } else if (viewMode === 'block' && !BLOCK_DEFS.some((b) => b.id === selectedId)) {
         selectedId = 'pp_vault_gate';
       }
@@ -3227,20 +3151,13 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     const ux = (px - vp.x) / Math.max(1, vp.w);
     const uy = (py - vp.y) / Math.max(1, vp.h);
     const gs = dieData.gridSize;
-    if (gs && dieData.gridOff && dieData.gridIdx) {
-      const gx = Math.max(0, Math.min(gs - 1, Math.floor(ux * gs)));
-      const gy = Math.max(0, Math.min(gs - 1, Math.floor(uy * gs)));
-      const b = gy * gs + gx;
-      const start = dieData.gridOff[b];
-      const end = dieData.gridOff[b + 1];
-      for (let k = end - 1; k >= start; k--) {
-        const c = dieData.cells[dieData.gridIdx[k]];
-        if (ux >= c.x && ux <= c.x + c.w && uy >= c.y && uy <= c.y + c.h) return c;
-      }
-      return null;
-    }
-    for (let i = dieData.cells.length - 1; i >= 0; i--) {
-      const c = dieData.cells[i];
+    const gx = Math.max(0, Math.min(gs - 1, Math.floor(ux * gs)));
+    const gy = Math.max(0, Math.min(gs - 1, Math.floor(uy * gs)));
+    const b = gy * gs + gx;
+    const start = dieData.gridOff[b];
+    const end = dieData.gridOff[b + 1];
+    for (let k = end - 1; k >= start; k--) {
+      const c = dieData.cells[dieData.gridIdx[k]];
       if (ux >= c.x && ux <= c.x + c.w && uy >= c.y && uy <= c.y + c.h) return c;
     }
     return null;
@@ -3316,11 +3233,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     }, { passive: false });
     canvasEl.addEventListener('dblclick', () => {
       if (viewMode !== 'die' || !dieData) return;
-      dieZoom = 1;
-      diePanX = 0;
-      diePanY = 0;
-      renderBlockInspector();
-      requestRender();
+      resetDieZoom();
     });
     canvasEl.addEventListener('click', (ev) => {
       if (viewMode === 'die') return;
@@ -3368,16 +3281,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     });
     paretoCanvasEl.addEventListener('click', (ev) => {
       const hit = pickPareto(ev.clientX, ev.clientY);
-      if (!hit) return;
-      const blk = BLOCK_DEFS.find((b) => b.ecp5Key === hit.mod);
-      if (blk) {
-        selectedId = blk.id;
-        viewMode = 'block';
-        syncSegButtons();
-        renderBlockInspector();
-        renderParetoAndEcp5();
-        requestRender();
-      }
+      if (hit) selectBlockOf(hit.mod);
     });
   }
   if (waveCanvasEl) {
@@ -3394,18 +3298,6 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     });
   }
 
-  let ro = null;
-  if (typeof ResizeObserver !== 'undefined' && canvasEl) {
-    ro = new ResizeObserver(() => {
-      if (!paused) {
-        resizeStage();
-        drawWaveform();
-        renderParetoAndEcp5();
-        requestRender();
-      }
-    });
-    ro.observe(canvasEl);
-  }
   const onResize = () => {
     if (!paused) {
       resizeStage();
@@ -3414,6 +3306,11 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       requestRender();
     }
   };
+  let ro = null;
+  if (typeof ResizeObserver !== 'undefined' && canvasEl) {
+    ro = new ResizeObserver(onResize);
+    ro.observe(canvasEl);
+  }
   window.addEventListener('resize', onResize, { passive: true });
 
   // Initial mount: initialize WebGPU BEFORE first canvas draw so getContext('2d') never locks out WebGPU!
@@ -3428,7 +3325,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
   await initWebGpu();
   // Run native `soc_tile_selftest` cleanly on mount (silentPulse=true -> 1 crisp GPU frame, 0 idle rAF ticks!)
   loadRom('soc_tile_selftest', true, true);
-  startLoop();
+  requestRender();
 
   // Lazy-mount consolidated Bare-Metal Commercial Silicon Workbench (physproof-system/metal) directly inside #soc
   const metalWorkbenchEl = rootEl.querySelector('#soc-metal-workbench');
@@ -3448,7 +3345,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       if (!fresh) return false;
       manifest = fresh;
       if (freshDie) dieData = freshDie;
-      cachedChain = buildChainNodes(manifest);
+      chainNodes = buildChainNodes(manifest);
       renderConveyor();
       renderMutants();
       renderParetoAndEcp5();
@@ -3496,22 +3393,11 @@ export async function mountSocObservatory(rootEl, opts = {}) {
           rafId = 0;
         }
       } else {
-        resizeStage();
-        drawWaveform();
-        renderParetoAndEcp5();
-        requestRender();
+        onResize();
       }
     },
     reloadManifest,
     ingestLiveEvents,
     focusBlock,
-    loadRom,
-    destroy() {
-      paused = true;
-      if (rafId) cancelAnimationFrame(rafId);
-      ro?.disconnect();
-      window.removeEventListener('resize', onResize);
-      window.removeEventListener('pointerup', onWinPointerUp);
-    },
   };
 }

@@ -3,6 +3,10 @@
 //! Bare-metal `#![no_std]` WebAssembly RISC-V `rv64gc` (RV64I + M + Zicsr + PMP + Sv39 + NS16550A UART)
 //! emulator executing the byte-identical Lean 4 `bv_decide`-verified `lean-os` reset-vector ROMs
 //! directly in the browser.
+//!
+//! It follows the instruction-set model `PhysProofISA.Stage3Isa` of physproof-system, with one difference: an exception
+//! while `mtvec` is 0 stops the machine (`trapped`), and the model goes on at address 0. No proof connects the two.
+//! `tests/riscv_model.test.mjs` runs programs whose results come from the Lean model.
 
 use core::arch::wasm32::unreachable;
 use core::panic::PanicInfo;
@@ -18,27 +22,40 @@ pub const UART0_BASE: u64 = 0x1000_0000;
 pub const UART_BUF_CAP: usize = 4096;
 
 // CSR addresses (RISC-V Privileged Spec v1.12)
+const CSR_SSTATUS: u16 = 0x100;
+const CSR_STVEC: u16 = 0x105;
+const CSR_SENVCFG: u16 = 0x10A;
+const CSR_SSCRATCH: u16 = 0x140;
+const CSR_SEPC: u16 = 0x141;
+const CSR_SCAUSE: u16 = 0x142;
+const CSR_STVAL: u16 = 0x143;
 const CSR_SATP: u16 = 0x180;
 const CSR_MSTATUS: u16 = 0x300;
 const CSR_MISA: u16 = 0x301;
 const CSR_MTVEC: u16 = 0x305;
+const CSR_MENVCFG: u16 = 0x30A;
 const CSR_MSCRATCH: u16 = 0x340;
 const CSR_MEPC: u16 = 0x341;
 const CSR_MCAUSE: u16 = 0x342;
 const CSR_MTVAL: u16 = 0x343;
 const CSR_PMPCFG0: u16 = 0x3A0;
 const CSR_PMPADDR0: u16 = 0x3B0;
-const CSR_PMPADDR1: u16 = 0x3B1;
-const CSR_PMPADDR2: u16 = 0x3B2;
-const CSR_PMPADDR3: u16 = 0x3B3;
-const CSR_PMPADDR4: u16 = 0x3B4;
-const CSR_PMPADDR5: u16 = 0x3B5;
-const CSR_PMPADDR6: u16 = 0x3B6;
 const CSR_PMPADDR7: u16 = 0x3B7;
 const CSR_MCYCLE: u16 = 0xB00;
 const CSR_MINSTRET: u16 = 0xB02;
-const CSR_CYCLE: u16 = 0xC00;
-const CSR_INSTRET: u16 = 0xC02;
+
+/// The bits of `mstatus` that S-mode sees in `sstatus`.
+const SSTATUS_MASK: u64 = 0x0000_0002_000D_E122;
+/// The bits of `mstatus` that can be written.
+const MSTATUS_FIELDS: u64 = 0x7E_19AA;
+const MSTATUS_MPRV: u64 = 1 << 17;
+const MSTATUS_SUM: u64 = 1 << 18;
+const MSTATUS_MXR: u64 = 1 << 19;
+const MSTATUS_TVM: u64 = 1 << 20;
+const MSTATUS_TW: u64 = 1 << 21;
+const MSTATUS_TSR: u64 = 1 << 22;
+/// The bits of `menvcfg` and `senvcfg` that can be written.
+const ENVCFG_MASK: u64 = 1;
 
 /// Flat C-layout architectural snapshot readable zero-copy by JS from Wasm linear memory.
 /// Offsets 0..408 are strictly backward-compatible with Stage-1/2 snapshots;
@@ -112,6 +129,9 @@ static mut SNAP: CpuSnapshot = CpuSnapshot {
 static mut DRAM: [u8; DRAM_SIZE] = [0; DRAM_SIZE];
 static mut UART_TX: [u8; UART_BUF_CAP] = [0; UART_BUF_CAP];
 static mut MSCRATCH: u64 = 0;
+static mut MENVCFG: u64 = 0;
+/// `stvec`, `sscratch`, `sepc`, `scause`, `stval` and `senvcfg`.
+static mut SUPERVISOR: [u64; 6] = [0; 6];
 static mut REG_CHANGED_MASK: u32 = 0;
 static mut REG_NONZERO_MASK: u32 = 0;
 
@@ -187,30 +207,77 @@ fn sext(val: u32, bits: u32) -> u64 {
     (((val as u64) << shift) as i64 >> shift) as u64
 }
 
-#[inline(always)]
+/// `mstatus` after a write of `v`. `MPP = 2` is not a mode and becomes U-mode.
+fn legal_mstatus(old: u64, v: u64) -> u64 {
+    let m = (old & !MSTATUS_FIELDS) | (v & MSTATUS_FIELDS);
+    if (m >> 11) & 3 == 2 { m & !0x1800 } else { m }
+}
+
+/// `mtvec` or `stvec` after a write of `v`. The modes 2 and 3 are reserved and leave the mode as it is.
+fn legal_tvec(old: u64, v: u64) -> u64 {
+    if v & 2 != 0 { (v & !3) | (old & 3) } else { v }
+}
+
+/// One byte of `pmpcfg0` after a write: the bits 5 and 6 are 0, and W without R clears R, W and X.
+fn legal_pmpcfg(b: u8) -> u8 {
+    if b & 3 == 2 { b & 0x98 } else { b & 0x9F }
+}
+
+/// Whether the machine is in a mode below M that `bit` of `mstatus` or U-mode keeps from an instruction.
+unsafe fn refused_below_m(bit: u64) -> bool {
+    SNAP.priv_mode == 0 || (SNAP.priv_mode == 1 && SNAP.mstatus & bit != 0)
+}
+
+/// The CSRs of the machine. Those that `read_csr` doesn't list are constant 0. There are no user-level CSRs.
+fn csr_exists(csr: u16) -> bool {
+    matches!(csr,
+        0x300..=0x306 | 0x30A | 0x320 | 0x323..=0x33F | 0x340..=0x344 | 0x3A0 | 0x3A2 | 0x3B0..=0x3BF
+        | 0x100 | 0x104..=0x106 | 0x10A | 0x140..=0x144 | 0x180
+        | 0xB00 | 0xB02..=0xB1F | 0xF11..=0xF15)
+}
+
+/// The value of a CSR as an instruction reads it.
 unsafe fn read_csr(csr: u16) -> u64 {
     match csr {
+        CSR_SSTATUS => SNAP.mstatus & SSTATUS_MASK,
+        CSR_STVEC => SUPERVISOR[0],
+        CSR_SSCRATCH => SUPERVISOR[1],
+        CSR_SEPC => SUPERVISOR[2],
+        CSR_SCAUSE => SUPERVISOR[3],
+        CSR_STVAL => SUPERVISOR[4],
+        CSR_SENVCFG => SUPERVISOR[5],
         CSR_MSTATUS => SNAP.mstatus,
         CSR_MISA => SNAP.misa,
         CSR_MTVEC => SNAP.mtvec,
+        CSR_MENVCFG => MENVCFG,
         CSR_MSCRATCH => MSCRATCH,
         CSR_MEPC => SNAP.mepc,
         CSR_MCAUSE => SNAP.mcause,
         CSR_MTVAL => SNAP.mtval,
         CSR_PMPCFG0 => SNAP.pmpcfg0,
-        CSR_PMPADDR0 => SNAP.pmpaddr0,
-        CSR_PMPADDR1 => SNAP.pmpaddr1,
-        CSR_PMPADDR2 => SNAP.pmpaddr2,
-        CSR_PMPADDR3 => SNAP.pmpaddr3,
-        CSR_PMPADDR4 => SNAP.pmpaddr4,
-        CSR_PMPADDR5 => SNAP.pmpaddr5,
-        CSR_PMPADDR6 => SNAP.pmpaddr6,
-        CSR_PMPADDR7 => SNAP.pmpaddr7,
+        CSR_PMPADDR0..=CSR_PMPADDR7 => pmp_addr_at((csr - CSR_PMPADDR0) as usize),
         CSR_SATP => SNAP.satp,
-        CSR_MCYCLE | CSR_CYCLE => SNAP.mcycle,
-        CSR_MINSTRET | CSR_INSTRET => SNAP.minstret,
+        CSR_MCYCLE => SNAP.mcycle,
+        CSR_MINSTRET => SNAP.minstret,
         _ => 0,
     }
+}
+
+/// The control registers as they are now, in the order of `core_csrs` of core64.wasm. The last one is the privilege mode.
+/// Every call writes them anew.
+#[no_mangle]
+pub unsafe extern "C" fn csrs_ptr() -> *const u64 {
+    const ORDER: [u16; 25] = [
+        CSR_MSTATUS, CSR_MTVEC, CSR_MEPC, CSR_MCAUSE, CSR_MTVAL, CSR_MSCRATCH, CSR_MCYCLE, CSR_MINSTRET, CSR_MENVCFG, CSR_SATP,
+        CSR_PMPCFG0, CSR_PMPADDR0, 0x3B1, 0x3B2, 0x3B3, 0x3B4, 0x3B5, 0x3B6, CSR_PMPADDR7, CSR_STVEC, CSR_SSCRATCH, CSR_SEPC,
+        CSR_SCAUSE, CSR_STVAL, CSR_SENVCFG,
+    ];
+    static mut VALUES: [u64; 26] = [0; 26];
+    for (i, &number) in ORDER.iter().enumerate() {
+        VALUES[i] = read_csr(number);
+    }
+    VALUES[25] = SNAP.priv_mode as u64;
+    (&raw const VALUES).cast()
 }
 
 /// Returns true if `pmpaddr[idx]` is hardware-locked (RISC-V Priv Spec v1.12 §3.7.1):
@@ -230,78 +297,60 @@ unsafe fn pmp_addr_locked(idx: u32) -> bool {
     false
 }
 
-#[inline(always)]
 unsafe fn write_csr(csr: u16, val: u64) {
     match csr {
-        CSR_MSTATUS => SNAP.mstatus = val,
-        CSR_MTVEC => SNAP.mtvec = val,
+        CSR_SSTATUS => SNAP.mstatus = legal_mstatus(SNAP.mstatus, (SNAP.mstatus & !SSTATUS_MASK) | (val & SSTATUS_MASK)),
+        CSR_STVEC => SUPERVISOR[0] = legal_tvec(SUPERVISOR[0], val),
+        CSR_SSCRATCH => SUPERVISOR[1] = val,
+        CSR_SEPC => SUPERVISOR[2] = val & !3,
+        CSR_SCAUSE => SUPERVISOR[3] = val,
+        CSR_STVAL => SUPERVISOR[4] = val,
+        CSR_SENVCFG => SUPERVISOR[5] = val & ENVCFG_MASK,
+        CSR_MSTATUS => SNAP.mstatus = legal_mstatus(SNAP.mstatus, val),
+        CSR_MTVEC => SNAP.mtvec = legal_tvec(SNAP.mtvec, val),
+        CSR_MENVCFG => MENVCFG = val & ENVCFG_MASK,
         CSR_MSCRATCH => MSCRATCH = val,
-        CSR_MEPC => SNAP.mepc = val,
+        CSR_MEPC => SNAP.mepc = val & !3,
         CSR_MCAUSE => SNAP.mcause = val,
         CSR_MTVAL => SNAP.mtval = val,
         CSR_PMPCFG0 => {
-            // Preserve any byte whose Lock bit (L = bit 7) is already set until reset (all 8 entries).
-            let mut next = SNAP.pmpcfg0;
+            // A byte whose lock bit (bit 7) is set stays as it is until the reset.
+            let mut next = 0u64;
             for i in 0..8u32 {
-                let shift = i * 8;
-                let old_byte = ((SNAP.pmpcfg0 >> shift) & 0xFF) as u8;
-                if (old_byte & 0x80) == 0 {
-                    let new_byte = (val >> shift) & 0xFF;
-                    next = (next & !(0xFFu64 << shift)) | (new_byte << shift);
-                }
+                let old_byte = (SNAP.pmpcfg0 >> (i * 8)) as u8;
+                let byte = if old_byte & 0x80 != 0 { old_byte } else { legal_pmpcfg((val >> (i * 8)) as u8) };
+                next |= (byte as u64) << (i * 8);
             }
             SNAP.pmpcfg0 = next;
             rebuild_pmp_cache();
         }
-        CSR_PMPADDR0 => {
-            if !pmp_addr_locked(0) {
-                SNAP.pmpaddr0 = val & 0x003F_FFFF_FFFF_FFFF;
+        CSR_PMPADDR0..=CSR_PMPADDR7 => {
+            let idx = (csr - CSR_PMPADDR0) as u32;
+            if !pmp_addr_locked(idx) {
+                let addr = val & 0x003F_FFFF_FFFF_FFFF;
+                match idx {
+                    0 => SNAP.pmpaddr0 = addr,
+                    1 => SNAP.pmpaddr1 = addr,
+                    2 => SNAP.pmpaddr2 = addr,
+                    3 => SNAP.pmpaddr3 = addr,
+                    4 => SNAP.pmpaddr4 = addr,
+                    5 => SNAP.pmpaddr5 = addr,
+                    6 => SNAP.pmpaddr6 = addr,
+                    _ => SNAP.pmpaddr7 = addr,
+                }
                 rebuild_pmp_cache();
             }
         }
-        CSR_PMPADDR1 => {
-            if !pmp_addr_locked(1) {
-                SNAP.pmpaddr1 = val & 0x003F_FFFF_FFFF_FFFF;
-                rebuild_pmp_cache();
+        // A mode other than Bare (0) and Sv39 (8) makes the write have no effect.
+        CSR_SATP => {
+            if matches!(val >> 60, 0 | 8) {
+                SNAP.satp = val;
             }
         }
-        CSR_PMPADDR2 => {
-            if !pmp_addr_locked(2) {
-                SNAP.pmpaddr2 = val & 0x003F_FFFF_FFFF_FFFF;
-                rebuild_pmp_cache();
-            }
-        }
-        CSR_PMPADDR3 => {
-            if !pmp_addr_locked(3) {
-                SNAP.pmpaddr3 = val & 0x003F_FFFF_FFFF_FFFF;
-                rebuild_pmp_cache();
-            }
-        }
-        CSR_PMPADDR4 => {
-            if !pmp_addr_locked(4) {
-                SNAP.pmpaddr4 = val & 0x003F_FFFF_FFFF_FFFF;
-                rebuild_pmp_cache();
-            }
-        }
-        CSR_PMPADDR5 => {
-            if !pmp_addr_locked(5) {
-                SNAP.pmpaddr5 = val & 0x003F_FFFF_FFFF_FFFF;
-                rebuild_pmp_cache();
-            }
-        }
-        CSR_PMPADDR6 => {
-            if !pmp_addr_locked(6) {
-                SNAP.pmpaddr6 = val & 0x003F_FFFF_FFFF_FFFF;
-                rebuild_pmp_cache();
-            }
-        }
-        CSR_PMPADDR7 => {
-            if !pmp_addr_locked(7) {
-                SNAP.pmpaddr7 = val & 0x003F_FFFF_FFFF_FFFF;
-                rebuild_pmp_cache();
-            }
-        }
-        CSR_SATP => SNAP.satp = val,
+        // The next instruction reads `val` from `minstret`, since the write replaces the count of the writing
+        // instruction, and `val + 1` from `mcycle`.
+        CSR_MCYCLE => SNAP.mcycle = val,
+        CSR_MINSTRET => SNAP.minstret = val.wrapping_sub(1),
         _ => {}
     }
 }
@@ -376,7 +425,17 @@ unsafe fn pmp_allow(priv_mode: u32, paddr: u64, access_mask: u8, width: u64) -> 
         }
         off += 1;
     }
-    true
+    // An aligned doubleword is one access. It fails if different entries decide its two halves.
+    width != 8 || paddr & 7 != 0 || pmp_first_match(paddr) == pmp_first_match(paddr + 4)
+}
+
+/// The first PMP entry that matches the byte `paddr`, 8 if there is none.
+unsafe fn pmp_first_match(paddr: u64) -> usize {
+    let mut i = 0;
+    while i < 8 && !(PMP_CACHE[i].active && (PMP_CACHE[i].full_range || (paddr >= PMP_CACHE[i].lo && paddr < PMP_CACHE[i].hi))) {
+        i += 1;
+    }
+    i
 }
 
 #[derive(Copy, Clone)]
@@ -384,16 +443,46 @@ enum TransRes {
     Ok(u64),
     PageFault,
     AccessFault,
+    /// The access crosses a page while Sv39 is on.
+    Misaligned,
+}
+
+/// The privilege that loads and stores are translated and checked with: that in `MPP` in M-mode with `MPRV = 1`.
+unsafe fn data_priv() -> u32 {
+    if SNAP.priv_mode == 3 && SNAP.mstatus & MSTATUS_MPRV != 0 { ((SNAP.mstatus >> 11) & 3) as u32 } else { SNAP.priv_mode }
+}
+
+/// `mtval` after an access fault of a load or store: the address of the first byte that PMP refuses. It is `vaddr` for an
+/// aligned access, if the first byte cannot be translated, and if the access is not inside DRAM.
+unsafe fn access_fault_addr(priv_mode: u32, vaddr: u64, access_mask: u8, width: u64) -> u64 {
+    if vaddr & (width - 1) == 0 {
+        return vaddr;
+    }
+    let walks = SNAP.mmu_walks;
+    let first = translate(priv_mode, vaddr, access_mask, 1);
+    SNAP.mmu_walks = walks;
+    if let TransRes::Ok(pa) = first {
+        if pa >= RESET_PC && pa <= RESET_PC + (DRAM_SIZE as u64 - width) {
+            let mut i = 0;
+            while i < width {
+                if !pmp_allow_byte(priv_mode, pa + i, access_mask) {
+                    return vaddr.wrapping_add(i);
+                }
+                i += 1;
+            }
+        }
+    }
+    vaddr
 }
 
 /// Full RISC-V Priv Spec v1.12 §4.4 Sv39 3-level virtual-to-physical translation with
-/// distinct Page Fault (`12/13/15`) vs PMP Access Fault (`1/5/7`) discrimination and
-/// byte-exact parity with `LeanOS.Stage3Isa.translateStage3` and QEMU `virt`.
+/// distinct Page Fault (`12/13/15`) vs PMP Access Fault (`1/5/7`) discrimination, as in
+/// `PhysProofISA.Stage3Isa.translateStage3`.
 #[inline(always)]
-unsafe fn translate(vaddr: u64, access_mask: u8, width: u64) -> TransRes {
+unsafe fn translate(priv_mode: u32, vaddr: u64, access_mask: u8, width: u64) -> TransRes {
     let mode = SNAP.satp >> 60;
-    if SNAP.priv_mode == 3 || mode == 0 {
-        return if pmp_allow(SNAP.priv_mode, vaddr, access_mask, width) {
+    if priv_mode == 3 || mode == 0 {
+        return if pmp_allow(priv_mode, vaddr, access_mask, width) {
             TransRes::Ok(vaddr)
         } else {
             TransRes::AccessFault
@@ -416,7 +505,8 @@ unsafe fn translate(vaddr: u64, access_mask: u8, width: u64) -> TransRes {
         return TransRes::PageFault;
     }
 
-    let mstatus_sum = ((SNAP.mstatus >> 18) & 1) != 0;
+    let mstatus_sum = SNAP.mstatus & MSTATUS_SUM != 0;
+    let mstatus_mxr = SNAP.mstatus & MSTATUS_MXR != 0;
     let mut a = (SNAP.satp & 0x0FFF_FFFF_FFFF) << 12;
     for level in (0..=2u32).rev() {
         let vpn = (vaddr >> (12 + 9 * level)) & 0x1FF;
@@ -432,7 +522,8 @@ unsafe fn translate(vaddr: u64, access_mask: u8, width: u64) -> TransRes {
         let r = (pte & 0x02) != 0;
         let w = (pte & 0x04) != 0;
         let x = (pte & 0x08) != 0;
-        if !v || (!r && w) {
+        // Reserved: W without R, the bits 54 to 63, and D, A or U in an entry that points to the next level.
+        if !v || (!r && w) || pte >> 54 != 0 || (!r && !x && pte & 0xD0 != 0) {
             return TransRes::PageFault;
         }
         let ppn = (pte >> 10) & 0x0FFF_FFFF_FFFF;
@@ -449,12 +540,12 @@ unsafe fn translate(vaddr: u64, access_mask: u8, width: u64) -> TransRes {
             let a_bit = (pte & 0x40) != 0;
             let d_bit = (pte & 0x80) != 0;
             let perm_ok = match access_mask {
-                0x01 => r,
+                0x01 => r || (mstatus_mxr && x),
                 0x02 => r && w,
                 0x04 => x,
                 _ => false,
             };
-            let priv_ok = match SNAP.priv_mode {
+            let priv_ok = match priv_mode {
                 0 => u,
                 1 => {
                     if access_mask == 0x04 {
@@ -473,7 +564,10 @@ unsafe fn translate(vaddr: u64, access_mask: u8, width: u64) -> TransRes {
             let mask = (1u64 << (12 + 9 * level)) - 1;
             let pa = (ppn64 & !mask) | (vaddr & mask);
             // Final physical-address PMP defense-in-depth
-            return if pmp_allow(SNAP.priv_mode, pa, access_mask, width) {
+            if (vaddr & 0xFFF) + width > 4096 {
+                return if pmp_allow_byte(priv_mode, pa, access_mask) { TransRes::Misaligned } else { TransRes::AccessFault };
+            }
+            return if pmp_allow(priv_mode, pa, access_mask, width) {
                 TransRes::Ok(pa)
             } else {
                 TransRes::AccessFault
@@ -583,9 +677,11 @@ unsafe fn trap(cause: u64, tval: u64) {
     SNAP.mepc = SNAP.pc;
     SNAP.mcause = cause;
     SNAP.mtval = tval;
+    // An instruction that traps does not count.
+    SNAP.minstret = SNAP.minstret.wrapping_sub(1);
     if SNAP.mtvec != 0 {
-        // Save previous privilege mode into mstatus.MPP (bits [12:11]) and enter M-mode handler
-        SNAP.mstatus = (SNAP.mstatus & !(3u64 << 11)) | (((SNAP.priv_mode & 3) as u64) << 11);
+        // MPP = the old mode, MPIE = MIE, MIE = 0
+        SNAP.mstatus = (SNAP.mstatus & !0x1888) | ((SNAP.priv_mode as u64) << 11) | ((SNAP.mstatus & 8) << 4);
         SNAP.priv_mode = 3;
         SNAP.pc = SNAP.mtvec & !3;
     } else {
@@ -601,6 +697,8 @@ pub unsafe extern "C" fn reset() {
     SNAP.misa = 0x8000_0000_0014_1100;
     SNAP.mtvec = 0;
     MSCRATCH = 0;
+    MENVCFG = 0;
+    SUPERVISOR = [0; 6];
     SNAP.mepc = 0;
     SNAP.mcause = 0;
     SNAP.mtval = 0;
@@ -677,40 +775,30 @@ pub unsafe extern "C" fn step(max_cycles: u32) -> u32 {
     let prev_regs = SNAP.regs;
     let mut ran: u32 = 0;
     while ran < max_cycles && SNAP.halted == 0 && SNAP.trapped == 0 {
+        SNAP.last_word = 0;
+        SNAP.mcycle = SNAP.mcycle.wrapping_add(1);
+        SNAP.minstret = SNAP.minstret.wrapping_add(1);
+        ran += 1;
         if (SNAP.pc & 3) != 0 {
-            SNAP.last_word = 0;
-            SNAP.mcycle = SNAP.mcycle.wrapping_add(1);
-            ran += 1;
             trap(0, SNAP.pc);
             continue;
         }
-        let paddr = match translate(SNAP.pc, 0x04, 4) {
+        let paddr = match translate(SNAP.priv_mode, SNAP.pc, 0x04, 4) {
             TransRes::Ok(pa) => pa,
             TransRes::PageFault => {
-                SNAP.last_word = 0;
-                SNAP.mcycle = SNAP.mcycle.wrapping_add(1);
-                ran += 1;
                 trap(12, SNAP.pc);
                 continue;
             }
-            TransRes::AccessFault => {
-                SNAP.last_word = 0;
-                SNAP.mcycle = SNAP.mcycle.wrapping_add(1);
-                ran += 1;
+            TransRes::AccessFault | TransRes::Misaligned => {
                 trap(1, SNAP.pc);
                 continue;
             }
         };
         let Some(word) = load_u32_phys(paddr) else {
-            SNAP.last_word = 0;
-            SNAP.mcycle = SNAP.mcycle.wrapping_add(1);
-            ran += 1;
             trap(1, SNAP.pc);
             continue;
         };
         SNAP.last_word = word;
-        SNAP.mcycle = SNAP.mcycle.wrapping_add(1);
-        ran += 1;
 
         let opcode = word & 0x7F;
         let rd = ((word >> 7) & 0x1F) as usize;
@@ -800,14 +888,19 @@ pub unsafe extern "C" fn step(max_cycles: u32) -> u32 {
                         continue;
                     }
                 };
-                let pa = match translate(addr, 0x01, width) {
+                let as_priv = data_priv();
+                let pa = match translate(as_priv, addr, 0x01, width) {
                     TransRes::Ok(pa) => pa,
                     TransRes::PageFault => {
                         trap(13, addr);
                         continue;
                     }
                     TransRes::AccessFault => {
-                        trap(5, addr);
+                        trap(5, access_fault_addr(as_priv, addr, 0x01, width));
+                        continue;
+                    }
+                    TransRes::Misaligned => {
+                        trap(4, addr);
                         continue;
                     }
                 };
@@ -842,14 +935,19 @@ pub unsafe extern "C" fn step(max_cycles: u32) -> u32 {
                         continue;
                     }
                 };
-                let pa = match translate(addr, 0x02, width) {
+                let as_priv = data_priv();
+                let pa = match translate(as_priv, addr, 0x02, width) {
                     TransRes::Ok(pa) => pa,
                     TransRes::PageFault => {
                         trap(15, addr);
                         continue;
                     }
                     TransRes::AccessFault => {
-                        trap(7, addr);
+                        trap(7, access_fault_addr(as_priv, addr, 0x02, width));
+                        continue;
+                    }
+                    TransRes::Misaligned => {
+                        trap(6, addr);
                         continue;
                     }
                 };
@@ -1010,8 +1108,7 @@ pub unsafe extern "C" fn step(max_cycles: u32) -> u32 {
                 match funct3 {
                     0 => {
                         if word == 0x1050_0073 {
-                            // WFI: illegal in U-mode
-                            if SNAP.priv_mode == 0 {
+                            if refused_below_m(MSTATUS_TW) {
                                 trap(2, word as u64);
                                 continue;
                             }
@@ -1023,9 +1120,23 @@ pub unsafe extern "C" fn step(max_cycles: u32) -> u32 {
                                 continue;
                             }
                             next_pc = SNAP.mepc;
-                            SNAP.priv_mode = ((SNAP.mstatus >> 11) & 3) as u32;
-                            // Clear mstatus.MPP to U-mode (0) per RISC-V Priv Spec §3.3.2
-                            SNAP.mstatus &= !(3u64 << 11);
+                            let m = SNAP.mstatus;
+                            SNAP.priv_mode = ((m >> 11) & 3) as u32;
+                            // MIE = MPIE, MPIE = 1, MPP = 0, and MPRV = 0 on the way to a lower mode
+                            SNAP.mstatus = (m & !0x1888) | 0x80 | ((m & 0x80) >> 4);
+                            if SNAP.priv_mode != 3 {
+                                SNAP.mstatus &= !MSTATUS_MPRV;
+                            }
+                        } else if word == 0x1020_0073 {
+                            if refused_below_m(MSTATUS_TSR) {
+                                trap(2, word as u64);
+                                continue;
+                            }
+                            next_pc = SUPERVISOR[2];
+                            let m = SNAP.mstatus;
+                            SNAP.priv_mode = ((m >> 8) & 1) as u32;
+                            // SIE = SPIE, SPIE = 1, SPP = 0, MPRV = 0
+                            SNAP.mstatus = (m & !(MSTATUS_MPRV | 0x122)) | 0x20 | ((m & 0x20) >> 4);
                         } else if word == 0x0000_0073 {
                             // ECALL: 8=U, 9=S, 11=M
                             let cause = match SNAP.priv_mode {
@@ -1040,8 +1151,7 @@ pub unsafe extern "C" fn step(max_cycles: u32) -> u32 {
                             trap(3, 0);
                             continue;
                         } else if (word >> 25) == 0b0001001 && rd == 0 {
-                            // SFENCE.VMA: illegal in U-mode
-                            if SNAP.priv_mode == 0 {
+                            if refused_below_m(MSTATUS_TVM) {
                                 trap(2, word as u64);
                                 continue;
                             }
@@ -1052,10 +1162,10 @@ pub unsafe extern "C" fn step(max_cycles: u32) -> u32 {
                     }
                     1 | 2 | 3 | 5 | 6 | 7 => {
                         // CSR privilege enforcement: bits [9:8] encode lowest privilege level
-                        let min_priv = ((csr >> 8) & 3) as u32;
+                        let min_priv = if csr == CSR_SATP && SNAP.mstatus & MSTATUS_TVM != 0 { 3 } else { ((csr >> 8) & 3) as u32 };
                         let is_write = matches!(funct3, 1 | 5) || rs1 != 0;
                         let is_ro = ((csr >> 10) & 3) == 3;
-                        if SNAP.priv_mode < min_priv || (is_write && is_ro) {
+                        if SNAP.priv_mode < min_priv || (is_write && is_ro) || !csr_exists(csr) {
                             trap(2, word as u64);
                             continue;
                         }
@@ -1109,7 +1219,6 @@ pub unsafe extern "C" fn step(max_cycles: u32) -> u32 {
                 continue;
             }
         }
-        SNAP.minstret = SNAP.minstret.wrapping_add(1);
         SNAP.pc = next_pc;
     }
     let mut ch_mask: u32 = 0;
@@ -1219,10 +1328,18 @@ impl BufWriter {
     #[inline(always)]
     fn push_csr(&mut self, csr: u32) {
         let name: Option<&[u8]> = match csr {
+            0x100 => Some(b"sstatus"),
+            0x105 => Some(b"stvec"),
+            0x10a => Some(b"senvcfg"),
+            0x140 => Some(b"sscratch"),
+            0x141 => Some(b"sepc"),
+            0x142 => Some(b"scause"),
+            0x143 => Some(b"stval"),
             0x180 => Some(b"satp"),
             0x300 => Some(b"mstatus"),
             0x301 => Some(b"misa"),
             0x305 => Some(b"mtvec"),
+            0x30a => Some(b"menvcfg"),
             0x340 => Some(b"mscratch"),
             0x341 => Some(b"mepc"),
             0x342 => Some(b"mcause"),
@@ -1262,6 +1379,7 @@ pub extern "C" fn disassemble(w: u32) -> u32 {
     match w {
         0x1050_0073 => { out.push_str(b"wfi"); return out.len as u32; }
         0x3020_0073 => { out.push_str(b"mret"); return out.len as u32; }
+        0x1020_0073 => { out.push_str(b"sret"); return out.len as u32; }
         0x0000_0073 => { out.push_str(b"ecall"); return out.len as u32; }
         0x0010_0073 => { out.push_str(b"ebreak"); return out.len as u32; }
         _ => {}
@@ -1275,7 +1393,20 @@ pub extern "C" fn disassemble(w: u32) -> u32 {
     let f7 = (w >> 25) & 0x7f;
     let imm12 = ((w as i32) >> 20) as i32;
 
+    // The bits above the shift amount or the second register must choose an operation that exists.
+    let subtracts_or_keeps_sign = f7 == 0b0100000 && (f3 == 5 || (f3 == 0 && op & 0b0100000 != 0));
+    let known = match op {
+        0b0010011 if f3 == 1 => f7 >> 1 == 0,
+        0b0010011 if f3 == 5 => f7 >> 1 == 0 || f7 >> 1 == 0b010000,
+        0b0011011 if f3 != 0 => f7 == 0 || subtracts_or_keeps_sign,
+        0b0110011 | 0b0111011 => f7 <= 1 || subtracts_or_keeps_sign,
+        0b0001111 => f3 <= 1,
+        0b1110011 if f3 == 0 => f7 == 0b0001001 && rd == 0,
+        _ => true,
+    };
+
     match op {
+        _ if !known => {}
         0b0110111 | 0b0010111 => {
             out.push_str(if op == 0b0110111 { b"lui " } else { b"auipc " });
             out.push_reg(rd);

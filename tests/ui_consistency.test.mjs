@@ -64,8 +64,8 @@ test('UI Consistency Gate 2: canonical font tokens, base UA inheritance reset, z
   const appCss = fs.readFileSync(path.join(PUBLIC, 'app.css'), 'utf8');
   const appJs = fs.readFileSync(path.join(PUBLIC, 'app.js'), 'utf8');
 
-  assert.ok(appCss.length <= 145_000, `public/app.css (${appCss.length} B) exceeds 145,000 B cold-boot cap`);
-  assert.ok(appJs.length <= 132_000, `public/app.js (${appJs.length} B) exceeds 132,000 B cold-boot cap`);
+  assert.ok(Buffer.byteLength(appCss) <= 145_000, `public/app.css (${Buffer.byteLength(appCss)} B) exceeds 145,000 B cold-boot cap`);
+  assert.ok(Buffer.byteLength(appJs) <= 132_000, `public/app.js (${Buffer.byteLength(appJs)} B) exceeds 132,000 B cold-boot cap`);
   assert.ok(
     appCss.includes('button,input,select,textarea,pre,code,samp{font-family:inherit}'),
     'app.css @layer base must reset UA button/input/pre/code font-family to inherit'
@@ -202,4 +202,29 @@ test('UI Consistency Gate 5: #idx-sprite nav symbols & viz_kit.js strict CSP/ico
     }
   }
   assert.deepEqual(badIconCalls, [], `Unknown viz_kit icon references:\n${badIconCalls.join('\n')}`);
+});
+
+test('The lab pages get every function that lab.js asks for', () => {
+  const lab = fs.readFileSync(path.join(PUBLIC, 'lab.js'), 'utf8');
+  const app = fs.readFileSync(path.join(PUBLIC, 'app.js'), 'utf8');
+  const asked = lab.match(/const \{([^}]*\bonOpenLive\b[^}]*)\} = hooks;/);
+  assert.ok(asked, 'lab.js no longer takes its functions from `hooks`');
+  const start = app.indexOf('await mountLabCockpit(');
+  assert.ok(start > 0, 'app.js no longer mounts the lab');
+  const given = app.slice(start, app.indexOf('\n    });', start));
+  const missing = asked[1].split(',').map((s) => s.trim()).filter((k) => k && !new RegExp(`\\b${k}:`).test(given));
+  assert.deepEqual(missing, [], `app.js does not pass: ${missing.join(', ')}. A button of the lab then does nothing, without an error.`);
+});
+
+test('The LIVE panel shares no class name with another part of the site', () => {
+  const names = (file) => {
+    const css = stripComments(fs.readFileSync(path.join(PUBLIC, file), 'utf8'));
+    return new Set([...css.matchAll(/([^{}]+)\{/g)].flatMap((m) => [...m[1].matchAll(/\.([a-z][\w-]*)/gi)].map((c) => c[1])));
+  };
+  // app.css and live_intel.css style the panel too. States are used together with a name.
+  const others = fs.readdirSync(PUBLIC).filter((f) => f.endsWith('.css') && !['live_panel.css', 'live_intel.css', 'app.css'].includes(f));
+  const ofPanel = [...names('live_panel.css')].filter((c) => !/^(is-.*|active|fbtn)$/.test(c));
+  assert.ok(ofPanel.includes('ls-row') && others.includes('lean_viewer.css'));
+  const shared = others.flatMap((f) => [...names(f)].filter((c) => ofPanel.includes(c)).map((c) => `.${c} in ${f}`));
+  assert.deepEqual(shared, [], `also in live_panel.css: ${shared.join(', ')}. The sheet loaded last changes the other view.`);
 });

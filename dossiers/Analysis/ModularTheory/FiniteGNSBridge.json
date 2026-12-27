@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Analysis.ModularTheory.FiniteGNSBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "6f2f73b94ea6616321ad8702c2986d711520d78b7ab4d92483133867e01a51a0",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Builds Tomita-Takesaki data for the state A -> Tr(A diag w) on n x n matrices, and proves J M J = M' for any given modular data.",
+    "formal_envelope": "Faithful diagonal states on n x n matrices for every finite n; the identity J M J = M' for a von Neumann algebra with modular data as input.",
+    "proof_engine": "Left multiplication on Hilbert-Schmidt matrices, explicit eigenvalues of the modular operator, and the double commutant."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Analysis.ModularTheory.FiniteGNSBridge.twoLevelModularData_ne_commutant"
+    ],
+    "audit_notes": "Modular operator and conjugation are inputs of J M J = M'; the unbounded Tomita construction isn't proved. A two-level example has M different from its commutant."
+  },
+  "literature": {
+    "bib_keys": [
+      "Takesaki1970",
+      "Haag1996"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Takesaki1970",
+        "ref": "Tomita's theorem",
+        "role": "Modular operator and conjugation of a state"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Haag1996",
+        "ref": "modular theory of a faithful state",
+        "role": "Statement J M J = M' and the matrix example"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Assumes the modular operator and conjugation with their properties. For diagonal matrix states all of them are constructed.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Mathlib has standard subspaces, but no such modular data for a von Neumann algebra (text search, 2026-12-25).",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite matrix algebras for the construction; any given modular data for the identity.",
+      "where_idealization_breaks": [
+        "Infinite-dimensional algebras need the unbounded operator S, which isn't built here."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "For a finite system in a mixed state, multiplying from the left and from the right are two copies of the algebra. The conjugation J swaps them.",
+    "paper_vs_kernel_trap": "J M J = M' is proved from given modular data. It isn't Tomita's theorem, which produces these data.",
+    "key_equation_ascii": "J M J = M'",
+    "glossary_anchors": [
+      "tomita-takesaki"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Two different levels",
+      "formal_binder": "w = (1/4, 3/4)",
+      "what_breaks_if_dropped": "On one level M equals its commutant and the statement would be empty; with two levels M and M' differ.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Analysis.ModularTheory.FiniteGNSBridge.twoLevelModularData_ne_commutant",
+      "witness_module": "PhysProof.Analysis.ModularTheory.FiniteGNSBridge"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.1,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Analysis.ModularTheory.FiniteGNSBridge.jConjugate_image_eq_commutant",
+    "informal_claim": "For given modular data, conjugation by J maps the algebra onto its commutant.",
+    "key_tactic_idioms": [
+      "ext",
+      "simp",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Test a theorem about modular data on an algebra that differs from its commutant.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Construct modular data for a faithful state in infinite dimension."
+}

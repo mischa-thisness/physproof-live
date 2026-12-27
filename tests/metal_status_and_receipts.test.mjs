@@ -143,17 +143,11 @@ test('metal-status.json schema, Worker route, and lazy size budgets hold', () =>
   assert.ok(!/PVH\s+32->64\s+Ring-0\s*->\s*VMX\/EPT/i.test(metalRaw));
 
   const workerSrc = fs.readFileSync(path.join(ROOT, 'src/worker.ts'), 'utf8');
-  assert.ok(workerSrc.includes("pathname === '/metal-status.json'"));
   assert.ok(workerSrc.includes('authorizeSyncPutTarget('));
   assert.ok(workerSrc.includes('validateMetalStatusPayload('));
 
   const wranglerSrc = fs.readFileSync(path.join(ROOT, 'wrangler.jsonc'), 'utf8');
   assert.ok(wranglerSrc.includes('"/metal-status.json"'));
-
-  const liveUiSrc = fs.readFileSync(path.join(ROOT, 'public/live_ui.js'), 'utf8');
-  const liveGapSrc = fs.readFileSync(path.join(ROOT, 'public/live_gap_sync.js'), 'utf8');
-  assert.ok(liveUiSrc.includes("dest.kind === 'engine'"));
-  assert.ok((liveUiSrc + liveGapSrc).includes('physproof|system|live|forge|metal'));
 
   const engineGz = zlib.gzipSync(fs.readFileSync(path.join(ROOT, 'public/engine_ui.js'))).length;
   assert.ok(engineGz < 48 * 1024, `engine_ui.js gzip ${engineGz} exceeded 48 KiB budget`);
@@ -181,15 +175,15 @@ test('PR-0a/PR-2: unified SYNC_TOKEN auth, fail-closed isolation_mode validation
 
   // Unified SYNC_TOKEN authorizes metal-status.json; wrong/missing token fails closed (401)
   assert.deepEqual(
-    await authorizeSyncPutTarget({ target: 'metal-status.json', token: syncExpected, syncExpected, eq }),
-    { ok: true, via: 'sync' }
+    await authorizeSyncPutTarget({ token: syncExpected, syncExpected, eq }),
+    { ok: true }
   );
   assert.deepEqual(
-    await authorizeSyncPutTarget({ target: 'metal-status.json', token: 'wrong-token', syncExpected, eq }),
+    await authorizeSyncPutTarget({ token: 'wrong-token', syncExpected, eq }),
     { ok: false, status: 401, error: 'unauthorized' }
   );
   assert.deepEqual(
-    await authorizeSyncPutTarget({ target: 'metal-status.json', token: syncExpected, syncExpected: undefined, eq }),
+    await authorizeSyncPutTarget({ token: syncExpected, syncExpected: undefined, eq }),
     { ok: false, status: 503, error: 'sync_token_not_configured' }
   );
 

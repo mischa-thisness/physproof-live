@@ -7,10 +7,10 @@ import {
   PROGRAMS, TILE_PROOF_KEY, bandSpacing, carry, clockAfter, countMisfits, digit, layoutEnergy, lcm,
   parseProgram, runProgram, tileRows, traceProgram, waveEnergy,
 } from '../public/lab_gap.js';
+import { checkLabModule } from './helpers/lab_module.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
-const EMOJI_RE = /\p{Extended_Pictographic}/u;
 const sumMisfits = (R, closed) => R.reduce((n, _, y) => n + countMisfits(R, y, closed), 0);
 const program = (name) => parseProgram(PROGRAMS.find((p) => p[0] === name)[1]).lines;
 
@@ -96,22 +96,10 @@ test('lab_gap energies: clock, spin waves and the 3 x 3 sample', () => {
 
 test('lab_gap module: lazy, strict CSP, OLED black, no emojis, no keyframes, honest about its limits', () => {
   const js = read('public/lab_gap.js');
-  const css = read('public/lab_gap.css');
-  const lab = read('public/lab.js');
-  for (const cold of ['public/index.html', 'public/app.js']) {
-    assert.ok(!read(cold).includes('lab_gap'), `${cold} must not mention lab_gap (+0 B on the first visit)`);
-  }
-  assert.ok(lab.includes('lab-tab-gap') && lab.includes('./lab_gap.js'));
-  assert.ok(!/\.style\.|innerHTML\s*=/.test(js), 'no inline styles and no innerHTML');
-  assert.ok(!EMOJI_RE.test(js) && !EMOJI_RE.test(css), 'no emojis');
-  assert.ok(css.includes('#000000') && !css.includes('@keyframes'));
+  checkLabModule('gap', ['lab-tab-gap', 'lab.gap.scope']);
   assert.ok(js.includes('prefers-reduced-motion'));
   for (const must of ['theorem gapped_or_gapless_undecidable', 'theorem exists_gapped_not_certified', 'is not proved here', 'What it does not say', 'worked out by hand, not checked by Lean']) {
     assert.ok(js.includes(must), `the panel must keep: ${must}`);
-  }
-  const tips = fs.readFileSync(path.join(ROOT, 'public', 'tips.wasm'));
-  for (const key of ['lab-tab-gap', 'lab.gap.scope']) {
-    assert.ok(lab.includes(`'${key}'`) && tips.includes(`${key}\x1f`), `tips.wasm must explain ${key}`);
   }
   // The proof button is offered only for a proof that the site really serves.
   const listed = JSON.parse(read('public/data/proofs.json')).proofs.find((p) => p.key === TILE_PROOF_KEY);

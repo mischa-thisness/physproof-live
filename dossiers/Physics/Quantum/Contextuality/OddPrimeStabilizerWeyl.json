@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Physics.Quantum.Contextuality.OddPrimeStabilizerWeyl",
+  "fingerprints": {
+    "decl_sig_sha256": "ef75746a62d95f126bdbb8bdc9b2cb25cc52d0eb94e21fc7450d0c8820bf8265",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "For one qudit of odd prime dimension the joint eigenvectors of the Weyl operators of a phase-space line are exactly the states of the explicit stabilizer formula.",
+    "formal_envelope": "One qudit, every odd prime dimension, one-dimensional subspaces of phase space.",
+    "proof_engine": "Composition law of the Weyl operators and a recursion along the line."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Holds the main form of the discrete Hudson theorem, with stabilizer states defined by Weyl operators."
+  },
+  "literature": {
+    "bib_keys": [
+      "Gross2006"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Gross2006",
+        "ref": "Weyl operators and stabilizer states",
+        "role": "Stabilizer states as joint eigenvectors"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Gross2006",
+        "ref": "discrete Hudson theorem",
+        "role": "Statement with Weyl operators"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "One qudit of prime dimension, pure states.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "No such result in the pinned Mathlib (text search, 2026-12-25).",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for odd prime dimension.",
+      "where_idealization_breaks": [
+        "For several qudits the maximal subspaces have higher dimension and aren't treated."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Weyl operators shift position and momentum. A stabilizer state is left unchanged, up to a phase, by all shifts along one line.",
+    "paper_vs_kernel_trap": "Maximal isotropic subspaces are lines here because there is only one qudit.",
+    "key_equation_ascii": "W(v) psi = chi(v) psi for all v on a line",
+    "glossary_anchors": [
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Subspace of dimension one",
+      "formal_binder": "finrank L = 1",
+      "what_breaks_if_dropped": "On the whole phase space the Weyl operators don't commute and have no joint eigenvector.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.3,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Quantum.Contextuality.GrossHudsonOddPrime.gross_discrete_hudson_odd_prime_weyl_iff",
+    "informal_claim": "For odd prime p a pure state has nonnegative Wigner function iff it is a joint eigenvector of the Weyl operators of a line.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "induction"
+    ],
+    "anti_goodhart_lesson": "Tie an explicit list of states to its definition by operators.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Treat several qudits."
+}

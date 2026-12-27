@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Axioms.LCQFTCausalLocality",
   "fingerprints": {
-    "decl_sig_sha256": "a228eb19e9d830bb425a7c807c68bcd93296061708d898b8c79729a218f88343",
+    "decl_sig_sha256": "b8381e76d1a4b9bc1f700980c465f14f0432df6879ee23da94f9fbb53c1d243b",
     "axiom_closure_sha256": "8c9b1ec52cbc4c936b933fc549805b0797fc2e10e90d2b8759cc5cf9cfed4bf3",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -28,7 +28,7 @@
       "PhysProof.LCQFT.trace_refutes_range_keyed_field",
       "PhysProof.LCQFT.trace_violates_timeSlice"
     ],
-    "audit_notes": "Zero sorrys, and nineteen lemmas pass assert_pure_kernel, but CausalGlobHyp.mink, CausalEmbedding, and traceQFT."
+    "audit_notes": "No sorry and no custom axiom. Six results are controls, such as `trace_fails_timeSlice`."
   },
   "literature": {
     "bib_keys": [
@@ -48,7 +48,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces C*-algebras with monoids omitting time-slice surjectivity over CausalGlobHyp.",
+    "hypothesis_delta": "Replaces C*-algebras with monoids and leaves out the time-slice axiom.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses Mathlib monoids, quotients, and.",
@@ -83,7 +83,7 @@
   },
   "pedagogy": {
     "physical_picture": "In functorial field theory, observables pushed forward from two causally independent subregions must commute.",
-    "paper_vs_kernel_trap": "Abelian models satisfy microcausality trivially, range disjointness misses timelike singletons, and CausalGlobHyp still inherits coarse placeholders from GlobHypSpacetime.",
+    "paper_vs_kernel_trap": "Abelian models satisfy microcausality trivially. The trace model is not commutative and satisfies causality, but it breaks the time-slice axiom: `trace_fails_timeSlice`.",
     "key_equation_ascii": "M.Sep x y -> N.Sep (f.map x) (f.map y)",
     "glossary_anchors": [
       "aqft-wightman",
@@ -113,7 +113,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_local_hkLocality",
-    "informal_claim": "Extends GlobHypSpacetime with an explicit HasCausalOrder instance on its carrier, enabling order-preserving.",
+    "informal_claim": "In a monoid-valued theory on Minkowski space, observables of spacelike separated regions commute.",
     "key_tactic_idioms": [
       "simp",
       "exact",
@@ -124,5 +124,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Detach CausalGlobHyp from GlobHypSpacetime so causal embeddings avoid coarse placeholders."
+  "open_next_step": "Compare with `lightRayTheory`, which satisfies causality and the time-slice axiom, and find a model with a field equation."
 }

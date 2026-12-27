@@ -882,7 +882,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
                 : isYm
                   ? 'YANG-MILLS & GRIBOV · PP-0254–0256'
                   : isCore
-                  ? 'RV64I CIRCUIT · CORE64_CORRECT'
+                  ? 'RV64IM CIRCUIT · CORE64_CORRECT'
                   : isV2
                     ? 'EMPIRICAL LAB v2 · 5-LENS'
                     : isLandauer

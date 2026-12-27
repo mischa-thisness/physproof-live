@@ -3,13 +3,9 @@
 
 use core::arch::wasm32::*;
 use core::panic::PanicInfo;
+use core::ptr::addr_of_mut;
 
 // Growable bare-metal linear-memory forever log engine (zero ring-buffer eviction, zero truncation).
-// Layout:
-//   0x00000..0x000FF : guard page (strictly non-null for LLVM)
-//   0x00100..0x008FF : QUERY_PTR (2048 B UTF-8 lowercased search query)
-//   0x00900..0x009FF : STATS_OUT (6 x f64 quantile outputs + header)
-//   Dynamic growable arenas allocated out of a simple bump + doubling heap starting at HEAP_START.
 
 unsafe extern "C" {
     static __heap_base: u8;
@@ -17,7 +13,6 @@ unsafe extern "C" {
 
 static mut QUERY_BUF: [u8; 2048] = [0; 2048];
 static mut QUANT_OUT: [f64; 6] = [0.0; 6];
-static mut SUBTYPE_COUNTS: [u32; 16] = [0; 16];
 static mut BUILD_SUMMARY_OUT: [f64; 12] = [0.0; 12];
 
 // Semantic event subtypes (bits 0..12 of subtype_mask in filter_v2)
@@ -101,15 +96,12 @@ struct Arena {
     seq_ht_cap: usize,
     seq_ht_len: usize,
     // Growable folded noise runs output buffer (u32[4] per display item)
-    fold_ptr: usize,
-    fold_cap: usize,
     // Track whether records are already monotonic in seq / incrementally classified
     sorted_asc: bool,
     classified_dirty: bool,
     classified_len: usize,
     last_in_fence: bool,
     last_prev_sub: u8,
-    last_seq: u32,
     min_seq: u32,
     max_seq: u32,
 }
@@ -138,14 +130,11 @@ static mut STATE: Arena = Arena {
     seq_ht_ptr: 0,
     seq_ht_cap: 0,
     seq_ht_len: 0,
-    fold_ptr: 0,
-    fold_cap: 0,
     sorted_asc: true,
     classified_dirty: true,
     classified_len: 0,
     last_in_fence: false,
     last_prev_sub: SUB_STATUS,
-    last_seq: 0,
     min_seq: u32::MAX,
     max_seq: 0,
 };
@@ -177,19 +166,20 @@ unsafe fn bump_alloc(bytes: usize, align: usize) -> usize {
     }
 }
 
+/// Makes room for `min_bytes` and keeps the first `used_bytes`. `ptr` and `cap` change only if that worked.
 #[inline(always)]
-unsafe fn grow_buf(ptr: &mut usize, cap: &mut usize, min_bytes: usize, used_bytes: usize, align: usize) -> bool {
-    if min_bytes <= *cap {
-        return true;
-    }
-    let mut next_cap = if *cap == 0 { 4096 } else { match (*cap).checked_mul(2) { Some(v) => v, None => return false } };
-    while next_cap < min_bytes {
-        match next_cap.checked_mul(2) {
-            Some(v) => next_cap = v,
-            None => return false,
-        }
-    }
+unsafe fn grow_buf(ptr: *mut usize, cap: *mut usize, min_bytes: usize, used_bytes: usize, align: usize) -> bool {
     unsafe {
+        if min_bytes <= *cap {
+            return true;
+        }
+        let mut next_cap = if *cap == 0 { 4096 } else { match (*cap).checked_mul(2) { Some(v) => v, None => return false } };
+        while next_cap < min_bytes {
+            match next_cap.checked_mul(2) {
+                Some(v) => next_cap = v,
+                None => return false,
+            }
+        }
         let new_ptr = bump_alloc(next_cap, align);
         if new_ptr == 0 {
             return false;
@@ -333,6 +323,29 @@ fn rec_le(a: &LogRec, b: &LogRec) -> bool {
             && (a.ts_hi < b.ts_hi || (a.ts_hi == b.ts_hi && a.ts_lo <= b.ts_lo)))
 }
 
+/// Merges the sorted runs `src[left..mid]` and `src[mid..right]` into `dst[left..right]`.
+unsafe fn merge_runs(src: *const LogRec, dst: *mut LogRec, left: usize, mid: usize, right: usize) {
+    unsafe {
+        let mut a = left;
+        let mut b = mid;
+        let mut out = left;
+        while a < mid && b < right {
+            let ra = *src.add(a);
+            let rb = *src.add(b);
+            if rec_le(&ra, &rb) {
+                *dst.add(out) = ra;
+                a += 1;
+            } else {
+                *dst.add(out) = rb;
+                b += 1;
+            }
+            out += 1;
+        }
+        core::ptr::copy_nonoverlapping(src.add(a), dst.add(out), mid - a);
+        core::ptr::copy_nonoverlapping(src.add(b), dst.add(out + mid - a), right - b);
+    }
+}
+
 /// Ensure records array is sorted ascending by `(seq, ts_hi, ts_lo)`.
 /// - O(1) no-op when records arrived monotonically.
 /// - O(n) single-pass merge when a pre-sorted historical hydration page was appended (common forever-log case).
@@ -349,13 +362,9 @@ unsafe fn ensure_sorted() {
 
         // Grow reusable merge buffer once
         let need_tmp = n * REC_SIZE;
-        let mut tp = STATE.sort_tmp_ptr;
-        let mut tc = STATE.sort_tmp_cap;
-        if !grow_buf(&mut tp, &mut tc, need_tmp, 0, 8) {
+        if !grow_buf(addr_of_mut!(STATE.sort_tmp_ptr), addr_of_mut!(STATE.sort_tmp_cap), need_tmp, 0, 8) {
             return;
         }
-        STATE.sort_tmp_ptr = tp;
-        STATE.sort_tmp_cap = tc;
         let tmp = STATE.sort_tmp_ptr as *mut LogRec;
 
         // Fast path: check if records consist of exactly 2 sorted runs [0..split) and [split..n)
@@ -363,43 +372,16 @@ unsafe fn ensure_sorted() {
         while split < n && rec_le(&*recs.add(split - 1), &*recs.add(split)) {
             split += 1;
         }
-        if split < n {
-            let mut k = split + 1;
-            while k < n && rec_le(&*recs.add(k - 1), &*recs.add(k)) {
-                k += 1;
-            }
-            if k == n {
-                // Exactly 2 sorted runs! Merge in strict O(n)
-                let mut a = 0usize;
-                let mut b = split;
-                let mut out = 0usize;
-                while a < split && b < n {
-                    let ra = *recs.add(a);
-                    let rb = *recs.add(b);
-                    if rec_le(&ra, &rb) {
-                        *tmp.add(out) = ra;
-                        a += 1;
-                    } else {
-                        *tmp.add(out) = rb;
-                        b += 1;
-                    }
-                    out += 1;
-                }
-                if a < split {
-                    core::ptr::copy_nonoverlapping(recs.add(a), tmp.add(out), split - a);
-                } else if b < n {
-                    core::ptr::copy_nonoverlapping(recs.add(b), tmp.add(out), n - b);
-                }
-                core::ptr::copy_nonoverlapping(tmp, recs, n);
-                STATE.sorted_asc = true;
-                STATE.classified_len = 0;
-                STATE.classified_dirty = true;
-                STATE.last_seq = (*recs.add(n - 1)).seq;
-                return;
-            }
-        } else {
+        let mut k = split + 1;
+        while k < n && rec_le(&*recs.add(k - 1), &*recs.add(k)) {
+            k += 1;
+        }
+        if k == n {
+            merge_runs(recs, tmp, 0, split, n);
+            core::ptr::copy_nonoverlapping(tmp, recs, n);
             STATE.sorted_asc = true;
-            STATE.last_seq = (*recs.add(n - 1)).seq;
+            STATE.classified_len = 0;
+            STATE.classified_dirty = true;
             return;
         }
 
@@ -412,26 +394,7 @@ unsafe fn ensure_sorted() {
             while left < n {
                 let mid = (left + width).min(n);
                 let right = (left + width * 2).min(n);
-                let mut a = left;
-                let mut b = mid;
-                let mut out = left;
-                while a < mid && b < right {
-                    let ra = *src.add(a);
-                    let rb = *src.add(b);
-                    if rec_le(&ra, &rb) {
-                        *dst.add(out) = ra;
-                        a += 1;
-                    } else {
-                        *dst.add(out) = rb;
-                        b += 1;
-                    }
-                    out += 1;
-                }
-                if a < mid {
-                    core::ptr::copy_nonoverlapping(src.add(a), dst.add(out), mid - a);
-                } else if b < right {
-                    core::ptr::copy_nonoverlapping(src.add(b), dst.add(out), right - b);
-                }
+                merge_runs(src, dst, left, mid, right);
                 left = right;
             }
             let sw = src;
@@ -445,7 +408,6 @@ unsafe fn ensure_sorted() {
         STATE.sorted_asc = true;
         STATE.classified_len = 0;
         STATE.classified_dirty = true;
-        STATE.last_seq = (*recs.add(n - 1)).seq;
     }
 }
 
@@ -679,8 +641,7 @@ unsafe fn classify_raw(kind: u8, hay: *const u8, tlen: usize) -> (u8, u8) {
     }
 }
 
-/// Resolve multi-line continuations in chronological `seq` order, populate `sub_ext_ptr[ext_idx]`,
-/// and compute exact `SUBTYPE_COUNTS[0..16]`.
+/// Resolve multi-line continuations in chronological `seq` order and populate `sub_ext_ptr[ext_idx]`.
 /// - O(delta) incremental classification on monotonic live appends (`classified_len..n`).
 /// - Full O(n) re-classification automatically triggered when out-of-order backfill re-sorts records.
 #[inline(never)]
@@ -691,13 +652,7 @@ unsafe fn ensure_classified() {
         if !STATE.classified_dirty && STATE.classified_len == n {
             return;
         }
-        let counts = core::ptr::addr_of_mut!(SUBTYPE_COUNTS) as *mut u32;
         if n == 0 {
-            let mut c = 0usize;
-            while c < 16 {
-                *counts.add(c) = 0;
-                c += 1;
-            }
             STATE.classified_len = 0;
             STATE.last_in_fence = false;
             STATE.last_prev_sub = SUB_STATUS;
@@ -706,14 +661,10 @@ unsafe fn ensure_classified() {
         }
         let incremental = STATE.classified_len > 0 && STATE.classified_len <= n;
         let need_sub = STATE.max_ext_idx.saturating_add(1);
-        let mut sp = STATE.sub_ext_ptr;
-        let mut sc = STATE.sub_ext_cap;
-        let preserve = if incremental { sc } else { 0 };
-        if !grow_buf(&mut sp, &mut sc, need_sub, preserve, 4) {
+        let preserve = if incremental { STATE.sub_ext_cap } else { 0 };
+        if !grow_buf(addr_of_mut!(STATE.sub_ext_ptr), addr_of_mut!(STATE.sub_ext_cap), need_sub, preserve, 4) {
             return;
         }
-        STATE.sub_ext_ptr = sp;
-        STATE.sub_ext_cap = sc;
 
         let recs = STATE.recs_ptr as *mut LogRec;
         let text_base = STATE.text_ptr as *const u8;
@@ -727,11 +678,6 @@ unsafe fn ensure_classified() {
             prev_sub = STATE.last_prev_sub;
             i = STATE.classified_len;
         } else {
-            let mut c = 0usize;
-            while c < 16 {
-                *counts.add(c) = 0;
-                c += 1;
-            }
             in_fence = false;
             prev_sub = SUB_STATUS;
             i = 0;
@@ -768,9 +714,6 @@ unsafe fn ensure_classified() {
             let idx = r.ext_idx as usize;
             if idx < STATE.sub_ext_cap {
                 *sub_out.add(idx) = sub;
-            }
-            if (sub as usize) < 16 {
-                *counts.add(sub as usize) += 1;
             }
             i += 1;
         }
@@ -911,27 +854,30 @@ pub unsafe extern "C" fn subtypes_ptr() -> u32 {
     }
 }
 
-#[unsafe(no_mangle)]
-pub unsafe extern "C" fn subtype_counts_ptr() -> u32 {
-    unsafe {
-        ensure_classified();
-        core::ptr::addr_of!(SUBTYPE_COUNTS) as u32
-    }
-}
-
 /// Return pointer to scratch buffer guaranteed to hold at least `min_len` bytes.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn scratch_ptr(min_len: u32) -> u32 {
     unsafe {
         let need = (min_len as usize).saturating_add(32);
-        let mut p = STATE.scratch_ptr;
-        let mut c = STATE.scratch_cap;
-        if !grow_buf(&mut p, &mut c, need, 0, 16) {
+        if !grow_buf(addr_of_mut!(STATE.scratch_ptr), addr_of_mut!(STATE.scratch_cap), need, 0, 16) {
             return 0;
         }
-        STATE.scratch_ptr = p;
-        STATE.scratch_cap = c;
-        p as u32
+        STATE.scratch_ptr as u32
+    }
+}
+
+/// Stores `rec` at `index`, directly after the last record, and keeps the order flag and the limits up to date.
+#[inline(always)]
+unsafe fn append(rec: LogRec, index: usize) {
+    unsafe {
+        let recs = STATE.recs_ptr as *mut LogRec;
+        *recs.add(index) = rec;
+        STATE.max_ext_idx = STATE.max_ext_idx.max(rec.ext_idx as usize);
+        if index > 0 && !rec_le(&*recs.add(index - 1), &rec) {
+            STATE.sorted_asc = false;
+        }
+        STATE.min_seq = STATE.min_seq.min(rec.seq);
+        STATE.max_seq = STATE.max_seq.max(rec.seq);
     }
 }
 
@@ -954,32 +900,20 @@ pub unsafe extern "C" fn push_record(
         let tlen = text_len as usize;
         // 1. Reserve all 3 arenas BEFORE mutating seq_ht or text_len (OOM-atomic)
         let need_text = STATE.text_len.saturating_add(tlen).saturating_add(16);
-        let mut tp = STATE.text_ptr;
-        let mut tc = STATE.text_cap;
-        if !grow_buf(&mut tp, &mut tc, need_text, STATE.text_len, 16) {
+        if !grow_buf(addr_of_mut!(STATE.text_ptr), addr_of_mut!(STATE.text_cap), need_text, STATE.text_len, 16) {
             return 0;
         }
-        STATE.text_ptr = tp;
-        STATE.text_cap = tc;
 
         let next_recs = STATE.recs_len + 1;
         let need_recs = next_recs * REC_SIZE;
-        let mut rp = STATE.recs_ptr;
-        let mut rc = STATE.recs_cap;
-        if !grow_buf(&mut rp, &mut rc, need_recs, STATE.recs_len * REC_SIZE, 8) {
+        if !grow_buf(addr_of_mut!(STATE.recs_ptr), addr_of_mut!(STATE.recs_cap), need_recs, STATE.recs_len * REC_SIZE, 8) {
             return 0;
         }
-        STATE.recs_ptr = rp;
-        STATE.recs_cap = rc;
 
         let need_match = next_recs * 4;
-        let mut mp = STATE.match_ptr;
-        let mut mc = STATE.match_cap;
-        if !grow_buf(&mut mp, &mut mc, need_match, 0, 4) {
+        if !grow_buf(addr_of_mut!(STATE.match_ptr), addr_of_mut!(STATE.match_cap), need_match, 0, 4) {
             return 0;
         }
-        STATE.match_ptr = mp;
-        STATE.match_cap = mc;
 
         if seq > 0 && !seq_insert(seq) {
             return STATE.recs_len as u32;
@@ -1007,22 +941,8 @@ pub unsafe extern "C" fn push_record(
             text_len: tlen as u32,
             ext_idx,
         };
-        *(STATE.recs_ptr as *mut LogRec).add(STATE.recs_len) = rec;
-        if (ext_idx as usize) > STATE.max_ext_idx {
-            STATE.max_ext_idx = ext_idx as usize;
-        }
+        append(rec, STATE.recs_len);
         STATE.classified_dirty = true;
-        if STATE.recs_len > 0 && !rec_le(&*(STATE.recs_ptr as *const LogRec).add(STATE.recs_len - 1), &rec) {
-            STATE.sorted_asc = false;
-        } else {
-            STATE.last_seq = seq;
-        }
-        if seq < STATE.min_seq {
-            STATE.min_seq = seq;
-        }
-        if seq > STATE.max_seq {
-            STATE.max_seq = seq;
-        }
         STATE.recs_len = next_recs;
         next_recs as u32
     }
@@ -1049,33 +969,20 @@ pub unsafe extern "C" fn push_batch(count: u32, total_text_bytes: u32) -> u32 {
 
         // Pre-grow all 3 arenas ONCE for the entire batch
         let need_text = STATE.text_len.saturating_add(total_text_bytes as usize).saturating_add(32);
-        let mut tp = STATE.text_ptr;
-        let mut tc = STATE.text_cap;
-        if !grow_buf(&mut tp, &mut tc, need_text, STATE.text_len, 16) {
+        if !grow_buf(addr_of_mut!(STATE.text_ptr), addr_of_mut!(STATE.text_cap), need_text, STATE.text_len, 16) {
             return 0;
         }
-        STATE.text_ptr = tp;
-        STATE.text_cap = tc;
 
         let next_total = STATE.recs_len + cnt;
-        let mut rp = STATE.recs_ptr;
-        let mut rc = STATE.recs_cap;
-        if !grow_buf(&mut rp, &mut rc, next_total * REC_SIZE, STATE.recs_len * REC_SIZE, 8) {
+        if !grow_buf(addr_of_mut!(STATE.recs_ptr), addr_of_mut!(STATE.recs_cap), next_total * REC_SIZE, STATE.recs_len * REC_SIZE, 8) {
             return 0;
         }
-        STATE.recs_ptr = rp;
-        STATE.recs_cap = rc;
 
-        let mut mp = STATE.match_ptr;
-        let mut mc = STATE.match_cap;
-        if !grow_buf(&mut mp, &mut mc, next_total * 4, 0, 4) {
+        if !grow_buf(addr_of_mut!(STATE.match_ptr), addr_of_mut!(STATE.match_cap), next_total * 4, 0, 4) {
             return 0;
         }
-        STATE.match_ptr = mp;
-        STATE.match_cap = mc;
 
         let base = STATE.scratch_ptr as *const u8;
-        let recs_out = STATE.recs_ptr as *mut LogRec;
         let mut off = 0usize;
         let mut cur_len = STATE.recs_len;
         let mut text_pos = STATE.text_len;
@@ -1119,21 +1026,7 @@ pub unsafe extern "C" fn push_batch(count: u32, total_text_bytes: u32) -> u32 {
                 text_len: tlen as u32,
                 ext_idx,
             };
-            *recs_out.add(cur_len) = rec;
-            if (ext_idx as usize) > STATE.max_ext_idx {
-                STATE.max_ext_idx = ext_idx as usize;
-            }
-            if cur_len > 0 && !rec_le(&*recs_out.add(cur_len - 1), &rec) {
-                STATE.sorted_asc = false;
-            } else {
-                STATE.last_seq = seq;
-            }
-            if seq < STATE.min_seq {
-                STATE.min_seq = seq;
-            }
-            if seq > STATE.max_seq {
-                STATE.max_seq = seq;
-            }
+            append(rec, cur_len);
             cur_len += 1;
             i += 1;
         }
@@ -1141,6 +1034,36 @@ pub unsafe extern "C" fn push_batch(count: u32, total_text_bytes: u32) -> u32 {
         STATE.text_len = text_pos;
         STATE.classified_dirty = true;
         cur_len as u32
+    }
+}
+
+/// Writes the `ext_idx` of each record that `keep` accepts and that contains every word of the query to
+/// `matches_ptr()`, oldest first unless `newest_first`. Returns the number of hits.
+#[inline(always)]
+unsafe fn scan(qlen: u32, newest_first: bool, keep: impl Fn(&LogRec) -> bool) -> u32 {
+    unsafe {
+        let n = STATE.recs_len;
+        let q = addr_of_mut!(QUERY_BUF) as *mut u8;
+        let qlen = (qlen as usize).min(2000);
+        if qlen > 0 {
+            simd_lowercase_copy(q as *const u8, q, qlen);
+        }
+        let recs = STATE.recs_ptr as *const LogRec;
+        let text_base = STATE.text_ptr as *const u8;
+        let out = STATE.match_ptr as *mut u32;
+        let mut hits = 0usize;
+        let mut i = 0usize;
+        while i < n {
+            let r = &*recs.add(if newest_first { n - 1 - i } else { i });
+            if keep(r)
+                && (qlen == 0 || matches_all_terms(text_base.add(r.text_off as usize), r.text_len as usize, q, qlen))
+            {
+                *out.add(hits) = r.ext_idx;
+                hits += 1;
+            }
+            i += 1;
+        }
+        hits as u32
     }
 }
 
@@ -1153,62 +1076,7 @@ pub unsafe extern "C" fn push_batch(count: u32, total_text_bytes: u32) -> u32 {
 pub unsafe extern "C" fn filter(qlen: u32, kind_mask: u32, order_desc: u32) -> u32 {
     unsafe {
         ensure_sorted();
-        let n = STATE.recs_len;
-        if n == 0 {
-            return 0;
-        }
-        // Lowercase query in-place using SIMD128
-        let q = core::ptr::addr_of_mut!(QUERY_BUF) as *mut u8;
-        let qlen_u = (qlen as usize).min(2000);
-        if qlen_u > 0 {
-            simd_lowercase_copy(q as *const u8, q, qlen_u);
-        }
-
-        let recs = STATE.recs_ptr as *const LogRec;
-        let text_base = STATE.text_ptr as *const u8;
-        let out = STATE.match_ptr as *mut u32;
-        let mut hits = 0usize;
-
-        if order_desc == 0 {
-            let mut i = 0usize;
-            while i < n {
-                let r = *recs.add(i);
-                if kind_mask == 0 || ((kind_mask >> (r.kind as u32)) & 1) != 0 {
-                    if qlen_u == 0
-                        || matches_all_terms(
-                            text_base.add(r.text_off as usize),
-                            r.text_len as usize,
-                            q as *const u8,
-                            qlen_u,
-                        )
-                    {
-                        *out.add(hits) = r.ext_idx;
-                        hits += 1;
-                    }
-                }
-                i += 1;
-            }
-        } else {
-            let mut i = n;
-            while i > 0 {
-                i -= 1;
-                let r = *recs.add(i);
-                if kind_mask == 0 || ((kind_mask >> (r.kind as u32)) & 1) != 0 {
-                    if qlen_u == 0
-                        || matches_all_terms(
-                            text_base.add(r.text_off as usize),
-                            r.text_len as usize,
-                            q as *const u8,
-                            qlen_u,
-                        )
-                    {
-                        *out.add(hits) = r.ext_idx;
-                        hits += 1;
-                    }
-                }
-            }
-        }
-        hits as u32
+        scan(qlen, order_desc != 0, |r| kind_mask == 0 || (kind_mask >> r.kind) & 1 != 0)
     }
 }
 
@@ -1223,63 +1091,10 @@ pub unsafe extern "C" fn filter_v2(
 ) -> u32 {
     unsafe {
         ensure_classified();
-        let n = STATE.recs_len;
-        if n == 0 {
-            return 0;
-        }
-        let q = core::ptr::addr_of_mut!(QUERY_BUF) as *mut u8;
-        let qlen_u = (qlen as usize).min(2000);
-        if qlen_u > 0 {
-            simd_lowercase_copy(q as *const u8, q, qlen_u);
-        }
-
-        let recs = STATE.recs_ptr as *const LogRec;
-        let text_base = STATE.text_ptr as *const u8;
-        let out = STATE.match_ptr as *mut u32;
-        let mut hits = 0usize;
-
-        if order_desc == 0 {
-            let mut i = 0usize;
-            while i < n {
-                let r = *recs.add(i);
-                let bit = 1u32 << (r.subtype as u32);
-                if (subtype_mask == 0 || (subtype_mask & bit) != 0) && (exclude_mask & bit) == 0 {
-                    if qlen_u == 0
-                        || matches_all_terms(
-                            text_base.add(r.text_off as usize),
-                            r.text_len as usize,
-                            q as *const u8,
-                            qlen_u,
-                        )
-                    {
-                        *out.add(hits) = r.ext_idx;
-                        hits += 1;
-                    }
-                }
-                i += 1;
-            }
-        } else {
-            let mut i = n;
-            while i > 0 {
-                i -= 1;
-                let r = *recs.add(i);
-                let bit = 1u32 << (r.subtype as u32);
-                if (subtype_mask == 0 || (subtype_mask & bit) != 0) && (exclude_mask & bit) == 0 {
-                    if qlen_u == 0
-                        || matches_all_terms(
-                            text_base.add(r.text_off as usize),
-                            r.text_len as usize,
-                            q as *const u8,
-                            qlen_u,
-                        )
-                    {
-                        *out.add(hits) = r.ext_idx;
-                        hits += 1;
-                    }
-                }
-            }
-        }
-        hits as u32
+        scan(qlen, order_desc != 0, |r| {
+            let bit = 1u32 << r.subtype;
+            (subtype_mask == 0 || subtype_mask & bit != 0) && exclude_mask & bit == 0
+        })
     }
 }
 
@@ -1288,14 +1103,10 @@ pub unsafe extern "C" fn filter_v2(
 pub unsafe extern "C" fn num_buf_ptr(count: u32) -> u32 {
     unsafe {
         let need = (count as usize).saturating_mul(8).max(64);
-        let mut p = STATE.num_ptr;
-        let mut c = STATE.num_cap;
-        if !grow_buf(&mut p, &mut c, need, 0, 8) {
+        if !grow_buf(addr_of_mut!(STATE.num_ptr), addr_of_mut!(STATE.num_cap), need, 0, 8) {
             return 0;
         }
-        STATE.num_ptr = p;
-        STATE.num_cap = c;
-        p as u32
+        STATE.num_ptr as u32
     }
 }
 
@@ -1358,7 +1169,7 @@ unsafe fn select_kth_f64(arr: *mut f64, mut lo: usize, mut hi: usize, k: usize) 
 pub unsafe extern "C" fn quantiles(count: u32) -> u32 {
     unsafe {
         let arr = STATE.num_ptr as *mut f64;
-        let out = core::ptr::addr_of_mut!(QUANT_OUT) as *mut f64;
+        let out = addr_of_mut!(QUANT_OUT) as *mut f64;
         let total = count as usize;
         if arr.is_null() || total == 0 {
             let mut k = 0;
@@ -1436,13 +1247,9 @@ pub unsafe extern "C" fn project_sparkline(
         let bins = (max_bins as usize).max(2);
         let out_pts = if n <= bins { n } else { bins * 2 };
         let need_xy = out_pts * 8;
-        let mut xp = STATE.xy_ptr;
-        let mut xc = STATE.xy_cap;
-        if !grow_buf(&mut xp, &mut xc, need_xy, 0, 4) {
+        if !grow_buf(addr_of_mut!(STATE.xy_ptr), addr_of_mut!(STATE.xy_cap), need_xy, 0, 4) {
             return 0;
         }
-        STATE.xy_ptr = xp;
-        STATE.xy_cap = xc;
 
         let vals = STATE.num_ptr as *const f64;
         let out = STATE.xy_ptr as *mut f32;
@@ -1512,85 +1319,6 @@ pub unsafe extern "C" fn project_sparkline(
 }
 
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn fold_runs_ptr() -> u32 {
-    unsafe { STATE.fold_ptr as u32 }
-}
-
-/// Collapse consecutive noise records inside `matches_ptr()[0..match_count]` into compact display runs.
-/// Output at `fold_runs_ptr()` (`u32[4]` per display item):
-///   [0] = start index into `matches_ptr()`
-///   [1] = run_len | (is_fold_bit << 31)  (is_fold_bit = 1 for collapsed noise run, 0 for signal row)
-///   [2] = ((warn_cnt & 0xffff) << 16) | (note_cnt & 0xffff)
-///   [3] = ((hint_cnt & 0xffff) << 16) | (step_cnt & 0xffff)
-/// Returns number of output display items.
-#[unsafe(no_mangle)]
-pub unsafe extern "C" fn fold_noise_runs(match_count: u32, noise_mask: u32) -> u32 {
-    unsafe {
-        ensure_classified();
-        let n = match_count as usize;
-        if n == 0 || STATE.match_ptr == 0 || STATE.sub_ext_ptr == 0 {
-            return 0;
-        }
-        let mut fp = STATE.fold_ptr;
-        let mut fc = STATE.fold_cap;
-        if !grow_buf(&mut fp, &mut fc, n * 16, 0, 4) {
-            return 0;
-        }
-        STATE.fold_ptr = fp;
-        STATE.fold_cap = fc;
-
-        let matches = STATE.match_ptr as *const u32;
-        let subs = STATE.sub_ext_ptr as *const u8;
-        let sub_cap = STATE.sub_ext_cap;
-        let out = STATE.fold_ptr as *mut u32;
-        let mut out_cnt = 0usize;
-        let mut i = 0usize;
-
-        while i < n {
-            let ext = *matches.add(i) as usize;
-            let sub = if ext < sub_cap { *subs.add(ext) } else { SUB_LEAN };
-            let is_noise = (noise_mask & (1u32 << (sub & 31))) != 0;
-            if !is_noise {
-                *out.add(out_cnt * 4) = i as u32;
-                *out.add(out_cnt * 4 + 1) = 1;
-                *out.add(out_cnt * 4 + 2) = 0;
-                *out.add(out_cnt * 4 + 3) = 0;
-                out_cnt += 1;
-                i += 1;
-            } else {
-                let start = i;
-                let mut warn_c = 0u32;
-                let mut note_c = 0u32;
-                let mut hint_c = 0u32;
-                let mut step_c = 0u32;
-                while i < n {
-                    let ex = *matches.add(i) as usize;
-                    let sb = if ex < sub_cap { *subs.add(ex) } else { SUB_LEAN };
-                    if (noise_mask & (1u32 << (sb & 31))) == 0 {
-                        break;
-                    }
-                    match sb {
-                        SUB_WARN => warn_c += 1,
-                        SUB_NOTE => note_c += 1,
-                        SUB_HINT => hint_c += 1,
-                        SUB_STEP => step_c += 1,
-                        _ => {}
-                    }
-                    i += 1;
-                }
-                let run_len = (i - start) as u32;
-                *out.add(out_cnt * 4) = start as u32;
-                *out.add(out_cnt * 4 + 1) = (run_len & 0x7fff_ffff) | 0x8000_0000;
-                *out.add(out_cnt * 4 + 2) = ((warn_c.min(0xffff)) << 16) | note_c.min(0xffff);
-                *out.add(out_cnt * 4 + 3) = ((hint_c.min(0xffff)) << 16) | step_c.min(0xffff);
-                out_cnt += 1;
-            }
-        }
-        out_cnt as u32
-    }
-}
-
-#[unsafe(no_mangle)]
 pub extern "C" fn build_summary_ptr() -> u32 {
     core::ptr::addr_of!(BUILD_SUMMARY_OUT) as u32
 }
@@ -1610,7 +1338,7 @@ pub unsafe extern "C" fn compute_build_summary(samples_ptr: u32, count: u32, out
         let dst = if out_ptr != 0 {
             out_ptr as *mut f64
         } else {
-            core::ptr::addr_of_mut!(BUILD_SUMMARY_OUT) as *mut f64
+            addr_of_mut!(BUILD_SUMMARY_OUT) as *mut f64
         };
         core::ptr::write_bytes(dst, 0, 12);
         let n = count as usize;

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WickRotation",
   "fingerprints": {
-    "decl_sig_sha256": "b3c65444cd1f4fab678881ba14f20367e70fb7a25e91ef7a0f77c10208faad1d",
+    "decl_sig_sha256": "e164a46d185abe1637cbe0c59fa12b603a67c7732024f012e34c68a0a6fce7a1",
     "axiom_closure_sha256": "953dfdef0720111d4db41ca2f196ca77ec5c52a7c8ac05fa4f805fae35adc76f",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "SpectralLaplaceBrick passes assert_pure_kernel, whereas WickTwoPointCompatible is opaque with custom axiom WickTwoPointCompatible.placeholder."
+    "audit_notes": "No sorry, no custom axiom and no opaque predicate. The link between Wightman and Schwinger functions is stated by `SchwingerTie` in `SchwingerHierarchy`."
   },
   "literature": {
     "bib_keys": [
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Wick rotation turns oscillating phases into decaying exponentials, and the gap sets the slowest rate of decay.",
-    "paper_vs_kernel_trap": "Nothing is continued analytically; `wick_rotation_wightman_to_schwinger` rests on a sorry.",
+    "paper_vs_kernel_trap": "Nothing is continued analytically here. The module bounds the Laplace transform of a spectral measure. Schwinger functions built from a given Wightman theory are not treated.",
     "key_equation_ascii": "|<v, exp(-tau H) v>| <= exp(-Delta * tau) * ||v||^2",
     "glossary_anchors": [
       "aqft-wightman",
@@ -117,5 +117,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Define WickTwoPointCompatible, then prove it."
+  "open_next_step": "Use `SchwingerTie` in the bridge theorems of this module."
 }

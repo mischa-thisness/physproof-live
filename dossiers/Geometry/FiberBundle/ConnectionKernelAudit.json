@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Smoothness-independent horizontal lift projection",
       "formal_binder": "(ω : ConnectionForm G P M PB)",
-      "what_breaks_if_dropped": "This command-only file has no binders; if audited proofs used LieAlgValued1FormIsSmooth.placeholder.",
+      "what_breaks_if_dropped": "This file has no binders. It fails to compile if an audited proof starts to use a custom axiom.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

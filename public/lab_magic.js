@@ -78,7 +78,6 @@ export function blochToSpherical(r) {
  */
 export function evaluateBlochMagic(r) {
   const [x, y, z] = clampBlochVector(r[0], r[1], r[2]);
-  const norm2 = x * x + y * y + z * z;
   const l1 = Math.abs(x) + Math.abs(y) + Math.abs(z);
   const dualY = [x >= 0 ? 1 : -1, y >= 0 ? 1 : -1, z >= 0 ? 1 : -1];
   const dualDot = dualY[0] * x + dualY[1] * y + dualY[2] * z;
@@ -95,7 +94,6 @@ export function evaluateBlochMagic(r) {
   const rationalSeparated = rationalDot > scaleDen;
   return {
     r: [x, y, z],
-    norm2,
     l1,
     dualY,
     dualDot,
@@ -131,8 +129,6 @@ export function evaluatePeresMermin(grid) {
     colOk,
     score,
     satisfied,
-    quantumScore: 6,
-    classicalBound: 4,
     violatesClassicalBound: score > 4,
   };
 }
@@ -330,7 +326,6 @@ function drawBlochScene(canvas, stateEval, yaw, pitch) {
   ctx.save();
   ctx.scale(dpr, dpr);
 
-  // Pure OLED black clear
   ctx.fillStyle = '#000000';
   ctx.fillRect(0, 0, cssW, cssH);
 
@@ -398,7 +393,6 @@ function drawBlochScene(canvas, stateEval, yaw, pitch) {
     ctx.fill();
   }
 
-  // Stabilizer octahedron edges
   ctx.strokeStyle = 'rgba(54, 211, 153, 0.62)';
   ctx.lineWidth = 1.25;
   for (const [i, j] of OCT_EDGES) {
@@ -408,7 +402,6 @@ function drawBlochScene(canvas, stateEval, yaw, pitch) {
     ctx.stroke();
   }
 
-  // Coordinate axes
   const axes = [
     { a: [-1.14, 0, 0], b: [1.14, 0, 0], lbl: '+X |+>' },
     { a: [0, -1.14, 0], b: [0, 1.14, 0], lbl: '+Y |+i>' },
@@ -428,7 +421,6 @@ function drawBlochScene(canvas, stateEval, yaw, pitch) {
     ctx.fillText(ax.lbl, p1.x + 4, p1.y + 4);
   }
 
-  // 6 Stabilizer vertex markers
   for (let i = 0; i < octPts.length; i++) {
     const p = octPts[i];
     ctx.fillStyle = '#36d399';
@@ -453,7 +445,6 @@ function drawBlochScene(canvas, stateEval, yaw, pitch) {
     ctx.stroke();
   }
 
-  // State vector r from origin
   const pO = proj([0, 0, 0]);
   const pR = proj(stateEval.r);
   const stateColor = stateEval.isMagic ? '#e06cff' : stateEval.isBoundary ? '#f5b841' : '#36d399';
@@ -464,7 +455,6 @@ function drawBlochScene(canvas, stateEval, yaw, pitch) {
   ctx.lineTo(pR.x, pR.y);
   ctx.stroke();
 
-  // Outer halo + state dot
   ctx.fillStyle = stateEval.isMagic ? 'rgba(224, 108, 255, 0.25)' : 'rgba(54, 211, 153, 0.22)';
   ctx.beginPath();
   ctx.arc(pR.x, pR.y, 11, 0, Math.PI * 2);
@@ -477,7 +467,6 @@ function drawBlochScene(canvas, stateEval, yaw, pitch) {
   ctx.fill();
   ctx.stroke();
 
-  // HUD corner label
   ctx.fillStyle = 'rgba(210, 224, 240, 0.85)';
   ctx.font = '11px "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, monospace';
   ctx.fillText(
@@ -498,13 +487,8 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
   const root = el('div', 'mg-root');
   containerEl.appendChild(root);
 
-  const reducedMotion = Boolean(
-    typeof window !== 'undefined' &&
-      window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // State variables
   let stateSph = blochToSpherical(BLOCH_PRESETS[0].r); // start at |T> magic state
   let yaw = 0.62;
   let pitch = 0.42;
@@ -595,7 +579,7 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
   const mMargin = mkMetric('SEPARATION MARGIN y.r - 1');
 
   const slidersBox = el('div', 'mg-sliders');
-  const mkSlider = (label, min, max, step, initVal, onInput) => {
+  const mkSlider = (label, min, max, step, initVal, onInput, parent = slidersBox) => {
     const wrap = el('label', 'mg-range');
     const top = el('div', 'mg-range-top');
     const lbl = el('span', '', label);
@@ -609,7 +593,7 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
     inp.value = String(initVal);
     inp.addEventListener('input', () => onInput(Number(inp.value)));
     wrap.append(top, inp);
-    slidersBox.appendChild(wrap);
+    parent.appendChild(wrap);
     return { inp, out };
   };
   const slTheta = mkSlider('Polar angle theta (deg)', 0, 180, 0.5, stateSph.thetaDeg.toFixed(1), (v) => {
@@ -680,7 +664,6 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
     scheduleDraw();
   }
 
-  // Pointer drag interaction on Bloch canvas
   let dragActive = false;
   let lastX = 0;
   let lastY = 0;
@@ -1155,21 +1138,13 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
   const wigHudsonNote = el('div', 'mg-note', '');
   const wigStabStrip = el('div', 'mg-stab-strip');
   const wigGridEl = el('div', 'mg-wig-grid');
-  const wigMixWrap = el('label', 'mg-range');
-  const wigMixTop = el('div', 'mg-range-top');
-  const wigMixLbl = el('span', '', 'Depolarizing stochastic channel p');
-  const wigMixOut = el('span', '', '0.00');
-  wigMixTop.append(wigMixLbl, wigMixOut);
-  const wigMixInp = document.createElement('input');
-  wigMixInp.type = 'range';
-  wigMixInp.min = '0';
-  wigMixInp.max = '1';
-  wigMixInp.step = '0.05';
-  wigMixInp.value = '0';
-  wigMixWrap.append(wigMixTop, wigMixInp);
-
   const wigReadout = el('div', 'mg-note', '');
-  cWig.append(hWig, wigBtns, wigHudsonNote, wigStabStrip, wigGridEl, wigMixWrap, wigReadout);
+  cWig.append(hWig, wigBtns, wigHudsonNote, wigStabStrip, wigGridEl);
+  const { out: wigMixOut } = mkSlider('Depolarizing stochastic channel p', 0, 1, 0.05, '0.00', (v) => {
+    wignerDepol = v;
+    renderWigner();
+  }, cWig);
+  cWig.append(wigReadout);
 
   function getActiveQutritLine() {
     const lines = manifestState.ok ? manifestState.data?.qutrit_hudson_witness?.lines : null;
@@ -1248,11 +1223,6 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
     wignerSympIdx = (wignerSympIdx + 1) % QUTRIT_SYMPLECTIC_OPS.length;
     renderWigner();
   });
-  wigMixInp.addEventListener('input', () => {
-    wignerDepol = Number(wigMixInp.value);
-    renderWigner();
-  });
-
   duo.append(cPm, cWig);
 
   /* ===== SECTION 5: LEAN 4.37.0 FORMALIZATION LEDGER & HONEST SCOPE BOUNDARIES ===== */

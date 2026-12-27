@@ -213,7 +213,6 @@
 .jh-leg-item.is-isolated{border-color:var(--neon);background:rgba(56,232,255,0.08)}
 .jh-leg-item.is-dim{opacity:0.38}
 .jh-line.is-dim,.jh-dot.is-dim{opacity:0.14}
-.jh-ro-d{color:var(--ink-3);font-size:9.5px;margin-left:2px}
 .jh-leg-swatch{display:inline-block;width:8px;height:8px;border-radius:50%}
 .jh-leg-lbl{color:var(--ink-2)}
 .jh-leg-traj{color:var(--ink);font-weight:600}

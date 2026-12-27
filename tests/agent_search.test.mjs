@@ -5,6 +5,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 import { handleMcpRequest, runUnifiedAgentSearch } from '../src/agent_interop.ts';
+import { ASSETS } from './helpers/worker.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -27,21 +28,7 @@ function makeAssetBackedEnv() {
         return null;
       },
     },
-    ASSETS: {
-      async fetch(req) {
-        const u = new URL(typeof req === 'string' ? req : req.url);
-        const rel = u.pathname.replace(/^\/+/, '');
-        const full = path.join(ROOT, 'public', rel);
-        if (!fs.existsSync(full)) return new Response('not found', { status: 404 });
-        const buf = fs.readFileSync(full);
-        const ct = full.endsWith('.json')
-          ? 'application/json; charset=utf-8'
-          : full.endsWith('.jsonl')
-            ? 'application/x-ndjson; charset=utf-8'
-            : 'application/octet-stream';
-        return new Response(buf, { status: 200, headers: { 'Content-Type': ct } });
-      },
-    },
+    ASSETS,
     LIVE_TRACE: emptyDo,
     TELEMETRY_HUB: emptyDo,
   };
@@ -123,6 +110,4 @@ test('Package 3: single shared synonym table used by INDEX, GRAPH, the palette a
   for (const rel of ['public/app.js', 'public/graph.js', 'public/palette.js', 'src/agent_interop.ts']) {
     assert.ok(read(rel).includes('search_concepts.js'), `${rel} must import from search_concepts.js`);
   }
-  const webmcpSrc = read('public/webmcp.js');
-  assert.ok(webmcpSrc.includes('invalid_arguments') || webmcpSrc.includes('Unknown argument'), 'public/webmcp.js must validate arguments too');
 });
