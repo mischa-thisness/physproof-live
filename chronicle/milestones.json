@@ -3847,7 +3847,7 @@
           "module": "PhysProof.Physics.QFT.Axioms.CPTTheorem",
           "severity": "medium",
           "caught_before_merge": false,
-          "rejected_shortcut": "cpt_implies_equal_masses_unconditional was derived from the false axiom, so its proof was worthless.",
+          "rejected_shortcut": "cpt_implies_equal_masses_unconditional (now exists_antiunitary_reversing_translations) was derived from the false axiom, so its proof was worthless.",
           "kernel_fix": "It keeps its statement and is now proved without any project axiom, from exists_translation_reversing_cpt. It only speaks about translations, so it says less than its name suggests."
         }
       ],
