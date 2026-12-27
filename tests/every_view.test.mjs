@@ -105,7 +105,8 @@ const VIEWS = [
     built: '.insp-agg-pill',
     on: '#tel-charts-toggle, #build-compare-toggle',
     tabs: '#tel-cohort-group .fbtn',
-    own: /(?<=^#stat-perf( title)? \| ).*|boot \d+ms|[\d.]+ ms(?= \()|\d+µs|(?<=compute: )[\d.]+ms$|\bn=\d+|~[\d.]+s|500ms|(?<=^\.btr-ts \| ).*/g,
+    // It works out the size of physproof.bin in KB from the bytes in meta.json. The line below checks that size.
+    own: /(?<=^#stat-perf( title)? \| ).*|(?<=^#stat-engine-sub \| PPL3 · |^\.v \| )[\d,]+(?= KB\b)|boot \d+ms|[\d.]+ ms(?= \()|\d+µs|(?<=compute: )[\d.]+ms$|\bn=\d+|~[\d.]+s|500ms|(?<=^\.btr-ts \| ).*/g,
   },
   {
     hash: 'live',
@@ -218,7 +219,7 @@ test('every view in Chrome: figures come from its files, a missing one is a dash
       await open();
     };
     await open();
-    return { isBuilt, lines, reopen, errors: () => cdp.evalJs('window.__errors') };
+    return { isBuilt, lines, reopen, text: (id) => cdp.evalJs(`document.getElementById('${id}').textContent`), errors: () => cdp.evalJs('window.__errors') };
   };
 
   /** Asks for problems until there are none, for up to 20 s, because the parts of a view load at different times. */
@@ -265,6 +266,10 @@ test('every view in Chrome: figures come from its files, a missing one is a dash
         ...typed.map((line) => `in the code, the file has another number: ${line}`),
       ];
     });
+    if (view.hash === 'telemetry') {
+      assert.equal(await other.text('stat-engine-sub'), `PPL3 · ${(change('meta.json').bin_bytes / 1024).toFixed(0)} KB`, 'the size comes from meta.json');
+      assert.doesNotMatch(await noNumbers.text('stat-engine-sub'), /\d KB/, 'no size without the bytes');
+    }
     if (view.hash === 'os') assert.ok(shown.some((line) => line.endsWith(` · riscv.wasm ${(emulator.length / 1024).toFixed(1)} KB`)), 'counts the bytes of the emulator');
 
     Object.assign(live, OTHER);
