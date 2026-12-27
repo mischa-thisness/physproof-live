@@ -1302,7 +1302,8 @@ function buildEnergyLadderSvg(rungs, liveEnergyFj, width = 940) {
     const x = mapLogX(rg.energy_j);
     const col = toneColors[rg.tone] || '#38e8ff';
     const above = idx % 2 === 0;
-    const stemY = above ? trackY - 18 : trackY + 18;
+    // On a phone B and D stand close together, so D goes one line lower.
+    const stemY = above ? trackY - 18 : trackY + (W < 420 && idx === 3 ? 31 : 18);
     const grp = svgEl('g', { class: 'si-ladder-rung' });
     if (rg.module) {
       const safeMod = rg.module === 'PhysProof.Foundations.InformationThermodynamics.Landauer'

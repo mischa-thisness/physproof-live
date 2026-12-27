@@ -1021,6 +1021,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     tbBadge.textContent = badge;
     tbBadge.dataset.tipKey = tipKey;
     tbTitle.textContent = title;
+    tbTitle.dataset.tipKey = `lab.title.${key}`;
     for (const el of [causalPill, btnSource, btnIndex, btnGraph]) el.hidden = key !== 'bell';
     jsonLink.hidden = !file;
     const href = (key === 'v2' && V2_FILES[activeV2Lens]) || file || '/lab.json';

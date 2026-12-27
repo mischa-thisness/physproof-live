@@ -23,7 +23,7 @@
 .lv2-lens-lbl{overflow:hidden;text-overflow:ellipsis}
 :is(.lv2-lens-btn,.lv2-bridge-tab):hover{color:var(--ink-0);background:var(--s1)}
 :is(.lv2-lens-btn,.lv2-bridge-tab).active{color:var(--ink-0);border-bottom-color:var(--neon)}
-.lv2-lens-num{color:var(--ink-3)}
+.lv2-lens-num{color:var(--ink-3);white-space:nowrap}
 .active>.lv2-lens-num{color:var(--neon)}
 .lv2-bt-top,.lv2-camp-top{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px var(--gap)}
 .lv2-bt-title{color:inherit}
