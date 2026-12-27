@@ -6,8 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { collectPictures } from '../scripts/build_live_pictures.mjs';
 import {
   STORY_FILTERS, binsOfDay, createLineStories, firstSentences, matchesStory, spanText, storiesFromDispatches, storiesFromRuns, storiesToActOn,
-  storyFromPictures,
-} from '../public/live_stories.js';
+  storyFromPictures, shortRef } from '../public/live_stories.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const json = (...p) => JSON.parse(fs.readFileSync(path.join(ROOT, ...p), 'utf8'));
@@ -45,6 +44,12 @@ test('filters: a breakthrough is an aha moment and physics, and words must all b
   assert.deepEqual(STORY_FILTERS.filter((f) => matchesStory(s, f)), ['ALL', 'PHYSICS', 'AHA']);
   assert.deepEqual(STORY_FILTERS.filter((f) => matchesStory({ tag: 'AHA', title: '', body: '' }, f)), ['ALL', 'AHA']);
   assert.ok(matchesStory(s, 'ALL', 'grid quarks') && !matchesStory(s, 'ALL', 'grid leptons'));
+});
+
+test('a build with many targets takes one name and a count in its column', () => {
+  assert.equal(shortRef('PhysProof.Validation.Shards.Wave1Gates + PhysProof.Validation.Shards.Wave2AGates + PhysProof.All'), 'PhysProof.Validation.Shards.Wave1Gates +2');
+  assert.equal(shortRef('PhysProof.All'), 'PhysProof.All');
+  assert.equal(shortRef(undefined), '');
 });
 
 test('times and first sentences', () => {

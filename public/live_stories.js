@@ -82,6 +82,8 @@ const builtOf = (r) => Number(r.tally?.built) || r.module_count || 0;
 const endOf = (r) => r.finished_at || r.updated_at || r.started_at;
 const isLarge = (r) => builtOf(r) >= 100 || endOf(r) - r.started_at >= 10 * MIN;
 const rawTarget = (r) => String(r.target || '').replace(/\s+@\s+[0-9a-f]{7,40}$/i, '');
+/** The first target, and how many more there are: a column holds one name, the title has them all. */
+export const shortRef = (ref) => { const all = String(ref || '').split(' + '); return all.length > 1 ? `${all[0]} +${all.length - 1}` : all[0]; };
 const joined = (...parts) => parts.filter(Boolean).join(' · ');
 const isGate = (target) => /(RootGates|Gates)\b/.test(String(target || ''));
 
@@ -628,7 +630,7 @@ export function createStoryList(root, d) {
       link.title = s.entry;
       return link;
     }
-    const n = node('span', 'ls-ref', s.ref || '');
+    const n = node('span', 'ls-ref', shortRef(s.ref));
     if (s.ref) n.title = s.ref;
     return n;
   }
@@ -643,7 +645,7 @@ export function createStoryList(root, d) {
     const text = node('div', 'ls-text');
     const [headText, rest] = s.tech || [s.title, s.body];
     text.append(node('b', '', headText), rest ? `${s.tech ? ' · ' : ' '}${rest}` : '');
-    if (s.tech) Object.assign(text.dataset, { tip: `${s.tech.filter(Boolean).join(' · ')}\x1e${s.title} ${s.body}`, tipTitle: s.ref || s.module || s.tag, tipTag: s.tag });
+    if (s.tech) Object.assign(text.dataset, { tip: `${s.tech.filter(Boolean).join(' · ')}\x1e${s.title} ${s.body}`, tipTitle: shortRef(s.ref) || s.module || s.tag, tipTag: s.tag });
     // The column at the end is as wide as a logo. A name goes into the text, in full.
     const model = s.who === 'c' ? 'Claude' : s.who === 'a' ? 'Antigravity' : s.model || '';
     const who = makeWhoNode(model);
