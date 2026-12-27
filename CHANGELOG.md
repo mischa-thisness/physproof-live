@@ -5,6 +5,18 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.90] - 2026-12-27
+
+### Added
+- **What the Kernel's Tag Shows, and What Isolation Covers (`public/lab_core.js`):** two rows in the list of what is proved on `#lab/core`. The kernel confirms a changed message if and only if it leaves the same remainder modulo 2^61 - 1. The two programs can't change each other's memory; the row also says what the proof does not cover.
+
+### Changed
+- **Badge on Module Pages (`public/dossier_ui.js`):** where a module only imports a file with an open proof or an axiom of the project, and Lean lists only its standard axioms for the module's theorems, the badge says `OPEN IMPORTS · STANDARD AXIOMS ONLY`. It said `TRANSITIVELY TAINTED`, in red.
+
+### Fixed
+- **A Wrong Sentence About the Kernel's Tag (`chronicle/milestones.json`, `public/data/live-stories.json`):** the journal entry and the live feed card about the boot of the operating system said that the tag shows any change to a message. For each message, 7 or 8 other numbers get through. Both now say so and note the correction.
+- **Table Beside an Open Module Page (`public/live_intel.css`):** each heading stands over its own column again, and DESCRIPTION and STATUS no longer overlap.
+
 ## [0.19.89] - 2026-12-27
 
 ### Added

@@ -36,6 +36,15 @@ test('every milestone has a plain entry, at its own time and with a known tag', 
   }
 });
 
+test('a card that was sent with a mistake is replaced by its entry, and the entry says what was corrected', () => {
+  const entry = 'os-boots-on-proved-processor';
+  const { stories, through } = json('public', 'data', 'live-stories.json');
+  const sent = { seq: through.main + 1, ts: NOW, module: '', text: `[DISPATCH|milestone] title=It boots | journal=${entry} | summary=With a tag that shows any change.` };
+  assert.equal(storiesFromDispatches([sent], { through: through.main }).length, 1);
+  assert.deepEqual(storiesFromDispatches([sent], { through: through.main, entries: new Set(stories.map((s) => s.entry)) }), []);
+  assert.deepEqual(stories.find((s) => s.entry === entry).more.map(([head]) => head), ['Corrected on 27 December']);
+});
+
 test('the pictures are the ones on the reviewed pages', () => {
   assert.deepEqual(json('public', 'data', 'live-pictures.json'), collectPictures());
 });

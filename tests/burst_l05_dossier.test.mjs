@@ -74,13 +74,13 @@ function uiFor(rows, opened = []) {
 }
 
 /** Draws the page of one module from its real shard. `edit` may change the entry first. */
-async function drawModule(modPath, area, { opened = [], edit = () => {} } = {}) {
+async function drawModule(modPath, area, { opened = [], edit = () => {}, row = {} } = {}) {
   const shard = readData(`dossier-${area.toLowerCase()}.json`);
   edit(shard.modules[modPath]);
   globalThis.fetch = async (url) => (String(url).includes(`dossier-${area.toLowerCase()}`)
     ? { ok: true, json: async () => shard }
     : { ok: false, json: async () => null });
-  const { ui, mdBodyEl } = uiFor([{ id: 0, path: modPath, area, name: modPath.split('.').pop(), url: '' }], opened);
+  const { ui, mdBodyEl } = uiFor([{ id: 0, path: modPath, area, name: modPath.split('.').pop(), url: '', ...row }], opened);
   await ui.renderModuleDossier(0);
   return mdBodyEl;
 }
@@ -108,6 +108,27 @@ test('VERIFY COUNTEREXAMPLE stands only where a browser proof of the witness exi
   const page = await drawModule(cell, cell.split('.')[1]);
   assert.ok(buttons(page, 'BINDER ⊢').length > 0, 'the page lists its hypotheses');
   assert.equal(buttons(page, 'VERIFY COUNTEREXAMPLE').length, 0);
+});
+
+test('a module with an open import is called tainted only if Lean found the gap in its own theorems, or did not look', async () => {
+  const badge = async (path, edit) => {
+    const page = await drawModule(path, 'Targets', { edit, row: { flags: 32, debtHop: 1, sorrys: 0, axioms: 0 } });
+    return all(page, (n) => /^badge/.test(n.className))[0];
+  };
+  const path = 'PhysProof.Targets.MassGapFromOS';
+  const standard = (e) => { e.kernel_truth.axioms = ['Classical.choice', 'Quot.sound', 'propext']; };
+  const neutral = await badge(path, standard);
+  assert.deepEqual([neutral.textContent, neutral.className], ['OPEN IMPORTS · STANDARD AXIOMS ONLY', 'badge']);
+  const edits = {
+    'an open proof': (e) => { e.kernel_truth.axioms.push('sorryAx'); },
+    'an axiom of the project': (e) => { e.kernel_truth.axioms.push('PhysProof.someAxiom'); },
+    'no list from Lean': (e) => { e.kernel_truth.axioms = null; },
+    'no theorems': (e) => { e.kernel_truth.constructivity.prop_total = 0; },
+  };
+  for (const [what, edit] of Object.entries(edits)) {
+    const red = await badge(path, (e) => { standard(e); edit(e); });
+    assert.deepEqual([red.textContent, red.className], ['TRANSITIVELY TAINTED · 1 HOP', 'badge c-sorry'], what);
+  }
 });
 
 test('a missing licence or citation is said to be missing', async () => {

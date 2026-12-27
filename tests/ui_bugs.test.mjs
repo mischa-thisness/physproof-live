@@ -1577,3 +1577,44 @@ test('Menus, module page and documents in Chrome: nothing to scroll in the area 
     }
   }
 });
+
+test('the table beside an open module page: every heading stands over its own column, and none runs into the next', async (t) => {
+  const chromeBin = findChromeBinary();
+  if (!chromeBin) return t.skip('No local Chromium/Chrome binary available');
+  const { srv, port } = await startStaticServer();
+  t.after(() => closeServer(srv));
+  const chrome = await launchChrome(chromeBin);
+  t.after(() => chrome.shutdown());
+  const cdp = await openCdpPage(chrome.cdpPort, 'about:blank');
+  t.after(() => cdp.close());
+  for (const width of [1024, 1280, 1440]) {
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width, height: 800, deviceScaleFactor: 1, mobile: false });
+    await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/?w=${width}` });
+    const seen = await cdp.evalJs(`(async () => {
+      const until = async (ok) => { for (let i = 0; i < 200 && !ok(); i++) await new Promise((r) => setTimeout(r, 50)); };
+      await until(() => document.querySelector('.vrow .c-path')?.textContent);
+      document.querySelectorAll('.vrow')[4].click();
+      const header = document.querySelector('.tbl-hdr');
+      // The style of LIVE comes late and used to bring columns of its own.
+      await until(() => header.getBoundingClientRect().width < innerWidth && [...document.styleSheets].some((s) => String(s.href).includes('live_intel')));
+      await new Promise((r) => setTimeout(r, 300));
+      const out = {};
+      for (const preset of ['core', 'audit', 'live']) {
+        document.querySelector('.index-pane').dataset.preset = preset;
+        const box = (n) => n.getBoundingClientRect();
+        const shown = (row) => [...row.children].filter((n) => !/c-acts/.test(n.className) && getComputedStyle(n).display !== 'none');
+        const heads = shown(header);
+        const cells = shown(document.querySelectorAll('.vrow')[4]);
+        const right = heads.map((n) => { const r = document.createRange(); r.selectNodeContents(n); return box(r).right; });
+        out[preset] = {
+          misplaced: heads.filter((n, i) => !cells[i] || Math.abs(box(n).left - box(cells[i]).left) > 1).map((n) => n.textContent),
+          tooLong: heads.filter((n, i) => i + 1 < heads.length && right[i] > box(heads[i + 1]).left).map((n) => n.textContent),
+          isSameCount: heads.length === cells.length && heads.length >= 2,
+        };
+      }
+      return { isNarrow: header.getBoundingClientRect().width < innerWidth, out };
+    })()`);
+    const fine = { misplaced: [], tooLong: [], isSameCount: true };
+    assert.deepEqual(seen, { isNarrow: true, out: { core: fine, audit: fine, live: fine } }, `${width} px`);
+  }
+});
