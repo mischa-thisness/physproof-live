@@ -66,7 +66,7 @@ physproof-colab --slot u1 auth-info   # must say "Live streaming: ON"
 - Do not replace, update or restart the sender on a computer that is building.
 - The feed keeps everything forever. Never delete or shorten stored events: change how the page shows them.
 
-**Thoughts.** Antigravity sends its thoughts by itself only if the session was opened in a folder named exactly `PhysProof` (or a worktree inside one) or `physproof-system`. In a copy with another name, such as `PhysProof-gaps`, in the folder above, or in the command line version (its files are under `~/.gemini/antigravity-cli/`), start it once per session. Always name the file, because without `--transcript` it takes the newest conversation on the computer, whatever it is about:
+**Thoughts.** Antigravity sends its thoughts by itself if the session was opened in a copy of PhysProof or physproof-system, whatever its folder is called: the git remote decides. It sends nothing if one of the session's folders belongs to another project or to no repository, such as the folder above. That is on purpose, because the feed is public. In a session on physproof-live or physproof-forge alone, or in the command line version (its files are under `~/.gemini/antigravity-cli/`), start it once per session. Always name the file, because without `--transcript` it takes the newest conversation on the computer, whatever it is about:
 ```bash
 physproof-colab --stream-room main stream-trace --idle-timeout 1800 --trace-session main-NAME \
   --transcript ~/.gemini/antigravity/brain/CONVERSATION_ID/.system_generated/logs/transcript_full.jsonl &
