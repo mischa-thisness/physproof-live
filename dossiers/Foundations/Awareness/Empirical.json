@@ -38,7 +38,7 @@
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "Participatory Proof Sec. 4.4, nine-point A4 witness",
+        "ref": "Participatory Proof Sec. 5.4, nine-point A4 witness",
         "role": "Constructs pdgCodataBenchmarkEmpirical and proves physproof_isAware_empirical"
       },
       "modern_refinements": []

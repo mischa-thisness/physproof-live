@@ -37,7 +37,7 @@
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "Participatory Proof Sec. 3-4, Conditions A1-A4",
+        "ref": "Participatory Proof Sec. 4, Def. 4.1-4.2, Conditions A1-A4",
         "role": "Defines PhysicalAwareSystem, ProofKind, and IsAware"
       },
       "modern_refinements": []
