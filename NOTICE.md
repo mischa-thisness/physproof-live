@@ -10,4 +10,9 @@ The code of this repository is under the [MIT licence](LICENSE). It also ships t
 | [Google Sans Code](https://github.com/googlefonts/googlesans-code) v22 | `public/fonts/google-sans-code-latin.woff2` | Reduced to Latin characters | [SIL OFL 1.1](public/licenses/OFL-1.1-google-sans-code.txt) |
 | [JuliaMono](https://github.com/cormullion/juliamono) v0.63.2, by cormullion | `public/fonts/juliamono-lean-bmp.woff2`, `public/fonts/juliamono-lean-smp.woff2` | Reduced to the characters that Lean code uses | [SIL OFL 1.1](public/licenses/OFL-1.1-juliamono.txt) |
 
+`public/lab_noise.wasm` holds measured values. They come from two papers under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), read from the Cobaya copies of their data releases, which state no licence of their own:
+
+- DESI Collaboration, [Phys. Rev. D 112, 083515 (2025)](https://doi.org/10.1103/tr6y-kpc6): the 13 BAO distances of DR2 with their covariance, unchanged.
+- D. Brout et al., [Astrophys. J. 938, 110 (2022)](https://doi.org/10.3847/1538-4357/ac8e04), Pantheon+: only sums over the 1,590 supernovae at z > 0.01 and 19 bin averages, made by `scripts/build_noise_data.py`.
+
 `public/soc.wasm` and `public/noetheron.wasm` come from [`physproof-system`](https://github.com/mischa-thisness/physproof-system) (MIT). The Lean sources, proof files and data that the site shows come from [`PhysProof`](https://github.com/mischa-thisness/PhysProof), which lists its own third-party code in its [NOTICE.md](https://github.com/mischa-thisness/PhysProof/blob/main/NOTICE.md).

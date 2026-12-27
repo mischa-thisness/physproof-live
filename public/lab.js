@@ -588,6 +588,17 @@ function drawMulCycles(svg, W, H, runs) {
   svgText(svg, W - 14, H - 4, 'clock cycle', 'lab-svg-axis', 'end');
 }
 
+/**
+ * Pages about one result each. Every row needs `lab_<key>.js`, which exports `mountLabPanel`, a core `lab_<key>.wasm` and an icon `lab-<key>`.
+ * `tip` is the rollover of the tab, the badge and the title: title, tag, technical text, plain text. It is here because tips.wasm is full.
+ */
+const RESULT_PAGES = Object.freeze([
+  { key: 'noise', label: '16 COUNTING NOISE · Λ(z)', badge: 'DATA TEST · ln B = −10.4', title: 'Dark Energy as Counting Noise, Against DESI DR2 and Pantheon+',
+    tip: ['Is dark energy counting noise?', 'OWN DATA TEST',
+      'Everpresent Λ, Model 1 of Ahmed et al. 2004, against DESI DR2 and Pantheon+ distances: ln B = −10.4 for noise with mean zero over a constant Λ. The plan was fixed before any data were loaded. Nobody outside the project has checked it, and no Lean proof covers it.',
+      'Draw random universes in which dark energy is the leftover of a count of spacetime grains, and see how they miss the measured distances. This counts against one version of the idea, not against grainy spacetime.'] },
+]);
+
 export async function mountLabCockpit(rootEl, hooks = {}) {
   ensureLabCss();
   const { onVerifyProof, onOpenSource, onOpenInIndex, onOpenInGraph, onOpenLive, onSwitchView, getProofMap, initialTab, onTabChange } = hooks;
@@ -685,6 +696,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     { id: 'lab-tab-ym', key: 'ym', icon: 'lab-ym', label: '13 YANG-MILLS · GRIBOV' },
     { id: 'lab-tab-core', key: 'core', icon: 'soc', label: '14 CORE64 · RV64IM' },
     { id: 'lab-tab-cone', key: 'cone', icon: 'lab-cone', label: '15 CAUSAL ORDER · O↑(1,3)' },
+    ...RESULT_PAGES.map(({ key, label }) => ({ id: `lab-tab-${key}`, key, icon: `lab-${key}`, label })),
   ];
   const V2_LENS_ALIASES = Object.freeze({
     v2: 'campaigns',
@@ -695,6 +707,11 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     micro_labs: 'micro_labs',
     telemetry: 'telemetry',
   });
+  const setPageTip = (node, page) => {
+    const [title, tag, ...texts] = page?.tip ?? [];
+    if (title) Object.assign(node.dataset, { tipTitle: title, tipTag: tag, tip: texts.join('\x1e') });
+    else for (const name of ['tip', 'tipTitle', 'tipTag']) delete node.dataset[name];
+  };
   const labTabBtns = new Map();
   const labPanels = new Map();
   let activeLabKey = 'bell';
@@ -760,6 +777,12 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   const conePanel = domEl('div', 'lab-cone-panel');
   conePanel.id = 'lab-cone-panel';
   conePanel.hidden = true;
+  const resultPages = new Map(RESULT_PAGES.map((page) => {
+    const panel = domEl('div', `lab-${page.key}-panel`);
+    panel.id = `lab-${page.key}-panel`;
+    panel.hidden = true;
+    return [page.key, { ...page, panel, controller: null, loading: false }];
+  }));
 
   async function ensurePiLabMounted() {
     if (piLabController || piLabLoading) return;
@@ -792,6 +815,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     ymLabController?.setPaused?.(labViewPaused || activeLabKey !== 'ym');
     coreLabController?.setPaused?.(labViewPaused || activeLabKey !== 'core');
     coneLabController?.setPaused?.(labViewPaused || activeLabKey !== 'cone');
+    for (const { key, controller } of resultPages.values()) controller?.setPaused?.(labViewPaused || activeLabKey !== key);
   }
 
   async function ensureQuestLabMounted() {
@@ -943,6 +967,20 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     }
   }
 
+  async function ensureResultPageMounted(page) {
+    if (page.controller || page.loading) return;
+    page.loading = true;
+    try {
+      const { mountLabPanel } = await import(`./lab_${page.key}.js${new URL(import.meta.url).search}`);
+      page.controller = await mountLabPanel(page.panel, { onOpenSource });
+      syncChildLabPause();
+    } catch (err) {
+      page.panel.textContent = `LAB ERR (${page.key}): ${err.message || err}`;
+    } finally {
+      page.loading = false;
+    }
+  }
+
   async function ensureExhibitsLabMounted(slug = '') {
     activeExhibitSlug = slug || '';
     if (exhibitsLabController) {
@@ -1035,6 +1073,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     ym: ['YANG-MILLS & GRIBOV · PP-0254–0256', 'Constructive Yang-Mills Area Law, FMS Higgs & 3D Singer-Gribov Horizon', 'lab.ym.scope', '/lab-ym.json'],
     core: ['RV64IM CIRCUIT · CORE64_CORRECT', 'Gate-Level RV64IM Core: core64_correct', 'lab.core.scope', '/core64.json'],
     cone: ['CAUSAL ORDER · ISCAUSALISO_IFF', 'Causal Order Fixes Minkowski Space', 'lab.cone.scope', ''],
+    ...Object.fromEntries(RESULT_PAGES.map(({ key, badge, title }) => [key, [badge, title, `lab.${key}.scope`, '']])),
     v2: ['EMPIRICAL LAB v2 · 5-LENS', 'Campaigns E4/E3.5, 4 Measure Bridges & Omnibus Validation Ledger', 'lab.v2.architecture', '/lab-v2.json'],
   };
   const V2_FILES = { omnibus: '/lab-omnibus.json', campaigns: '/lab-campaigns.json', telemetry: '/lab-quest.json' };
@@ -1046,6 +1085,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     tbBadge.dataset.tipKey = tipKey;
     tbTitle.textContent = title;
     tbTitle.dataset.tipKey = `lab.title.${key}`;
+    for (const node of [tbBadge, tbTitle]) setPageTip(node, resultPages.get(key));
     for (const el of [causalPill, btnSource, btnIndex, btnGraph]) el.hidden = key !== 'bell';
     jsonLink.hidden = !file;
     const href = (key === 'v2' && V2_FILES[activeV2Lens]) || file || '/lab.json';
@@ -1077,6 +1117,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     if (key === 'ym') ensureYmLabMounted();
     if (key === 'core') ensureCoreLabMounted();
     if (key === 'cone') ensureConeLabMounted();
+    if (resultPages.has(key)) ensureResultPageMounted(resultPages.get(key));
     if (key === 'v2') ensureV2LabMounted(activeV2Lens);
   }
 
@@ -1116,6 +1157,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     b.setAttribute('role', 'tab');
     b.setAttribute('aria-selected', t.key === 'bell' ? 'true' : 'false');
     b.addEventListener('click', () => setActiveLab(t.key, true));
+    setPageTip(b, RESULT_PAGES.find(({ key }) => key === t.key));
     labTabBtns.set(t.key, b);
     labTabBar.appendChild(b);
     if (t.featured) {
@@ -2037,8 +2079,9 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   labPanels.set('ym', ymPanel);
   labPanels.set('core', corePanel);
   labPanels.set('cone', conePanel);
+  for (const { key, panel } of resultPages.values()) labPanels.set(key, panel);
 
-  rootEl.append(labTabBar, toolbar, exhibitsPanel, grid, landPanel, cryptoPanel, specPanel, piPanel, questPanel, zetaPanel, v2Panel, siliconPanel, sweepPanel, gapPanel, magicPanel, ymPanel, corePanel, conePanel);
+  rootEl.append(labTabBar, toolbar, exhibitsPanel, grid, landPanel, cryptoPanel, specPanel, piPanel, questPanel, zetaPanel, v2Panel, siliconPanel, sweepPanel, gapPanel, magicPanel, ymPanel, corePanel, conePanel, ...[...resultPages.values()].map(({ panel }) => panel));
   setActiveLab(initialTab || 'bell', false);
 
   return {
