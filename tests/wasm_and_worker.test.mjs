@@ -2430,9 +2430,10 @@ test('Live Trust-Surface Ratchet, Dossier Assumption Contract & #graph Legibilit
       graphSrc.includes('inEdgesByNode'),
     'graph.js must implement Group View framing, FRONTIER filter, and expandable Why-connected? edge inspector'
   );
+  const graphCssSrc = fs.readFileSync(path.join(ROOT, 'public', 'graph.css'), 'utf8');
   assert.ok(
-    cssSrc.includes('.stack-trust') && cssSrc.includes('.md-contract') && cssSrc.includes('.g-why-box') && cssSrc.includes('.g-group-select'),
-    'app.css must style trust card, dossier contract, and graph legibility controls'
+    cssSrc.includes('.stack-trust') && cssSrc.includes('.md-contract') && graphCssSrc.includes('.g-why-box') && graphCssSrc.includes('.g-group-select'),
+    'app.css must style trust card and dossier contract, graph.css the graph legibility controls'
   );
 });
 

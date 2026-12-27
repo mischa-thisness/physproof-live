@@ -1294,7 +1294,8 @@ html.is-graph-ambient :is(.graph-canvas-3d, .graph-hud-3d, .graph-canvas, .graph
   .g-group-select { flex: 0 1 40%; min-width: 0; }
   #graph-bar .g-seg { flex: 0 1 auto; max-width: 100%; }
   #graph-bar .g-seg > .fbtn { flex: 0 1 auto; min-width: 0; padding: 0 7px; letter-spacing: 0; }
-  .graph-hud { top: 6px; bottom: auto; right: 6px; }
+  .gctx-back-btn { display: none; }
+  .graph-hud { top: 6px; bottom: auto; right: 6px; max-height: calc(100% - 2 * var(--ctrl-h) - 40px); }
   .graph-hud:has(.ghud-legend-wrap[hidden]) { width: auto; }
   .graph-hud:has(.ghud-legend-wrap[hidden]) .ghud-detail { display: none; }
   .graph-stage:has(.graph-inspector.is-open) .graph-hud { display: none; }

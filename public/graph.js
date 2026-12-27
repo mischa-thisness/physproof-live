@@ -8609,7 +8609,8 @@ function isNoiseTraceEvent(ev) {
   refreshFlagBits();
   setLens('status');
   renderGapTable();
-  if (window.matchMedia('(max-width: 767px)').matches) showLegend(false);
+  // Open from the start only where it stands beside the canvas (see 1341 px in graph.css).
+  if ((stageEl?.clientWidth || 0) < 1341) showLegend(false);
   rebuildParticles();
   renderAtlasDrawer();
   updateInspector(-1, null);
