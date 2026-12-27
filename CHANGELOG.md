@@ -13,6 +13,16 @@ Prepared for the landing of PhysProof `claude/wave2b-joint`. Its page data also 
 - **Pages for Three New Modules (`dossiers/`, `plain/`):** `PurificationHaagDuality` (`PP-0416`), `OppenheimDecoherenceTradeoff` (`PP-0417`) and `GeontropicInterferometry`, which has no headline. Each page says what its result assumes and what it does not cover: finite matrices only, no gravity in the noise bound, and an instrument that is too coarse to decide anything.
 - **Four More Sources (`public/data/citation-lock.json`):** the papers behind the three modules, checked with Crossref and arXiv.
 
+## [0.19.101] - 2026-12-27
+
+### Fixed
+- **One Page Claimed Too Much Again (`dossiers/Targets/MassGapFromOS.json`):** its main theorem is about a theory whose correlations all vanish, so the page is marked as a toy and no longer as a first in Lean 4. The note on the paper of 1973 names the repair in part II (1975). Merging two rounds of corrections had brought back the older texts.
+- **A Test That Depended on the Machine's Speed (`tests/burst_l04_index.test.mjs`):** the page writes down the button's messages itself, so a slow machine no longer misses one.
+
+### Changed
+- **Page Data (`public/data/`):** made again for the latest PhysProof commit, which adds newer status snapshots in `roadmaps/` and rules for the agents. No theorem changes.
+- **Rules for the Agents (`AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`):** Mischa's standing permission for Claude and Gemini to publish, with what they still ask first. `CLAUDE.md` (by Gemini) points to `AGENTS.md`.
+
 ## [0.19.100] - 2026-12-27
 
 ### Changed
