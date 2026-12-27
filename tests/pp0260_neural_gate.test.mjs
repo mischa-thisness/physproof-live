@@ -208,7 +208,12 @@ test('PP-0260 manifests, cold-boot budget, and CSP/DOM hygiene', () => {
   const appJsBytes = fs.statSync(path.join(ROOT, 'public', 'app.js')).size;
   assert.ok(appJsBytes <= 132000, `public/app.js (${appJsBytes} B) exceeded 132,000 B cold-boot ratchet`);
   const publicWasms = fs.readdirSync(path.join(ROOT, 'public')).filter((f) => f.endsWith('.wasm') && f !== 'core64.wasm'); // core64.wasm is a circuit compiled from Verilog, not a Rust core
-  assert.equal(publicWasms.length, 13, `Expected 13 Rust cores in public/*.wasm (+ edge.wasm = 14 total), got ${publicWasms.length}`);
+  // Every row of RESULT_PAGES in lab.js has exactly one core of its own, loaded with its tab. The 14 shared cores are counted without them.
+  const pageRows = fs.readFileSync(path.join(ROOT, 'public', 'lab.js'), 'utf8').match(/const RESULT_PAGES = [\s\S]*?\n\]\);/)[0];
+  const pageWasms = [...pageRows.matchAll(/\bkey: '(\w+)'/g)].map(([, key]) => `lab_${key}.wasm`).sort();
+  assert.deepEqual(publicWasms.filter((f) => f.startsWith('lab_')).sort(), pageWasms, 'one lab_<key>.wasm for each page, and no other');
+  const sharedWasms = publicWasms.filter((f) => !pageWasms.includes(f));
+  assert.equal(sharedWasms.length, 13, `Expected 13 shared Rust cores in public/*.wasm (+ edge.wasm = 14 total), got ${sharedWasms.length}`);
 
   const indexHtml = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
   assert.ok(!indexHtml.includes('neural_gate_ui.js'), 'index.html must not cold-load neural_gate_ui.js');

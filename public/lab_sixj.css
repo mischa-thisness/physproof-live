@@ -41,7 +41,7 @@
 .sj-tag.is-selected rect{stroke:var(--neon)}
 .sj-tag.is-selected text{fill:var(--neon)}
 
-.sj-symbol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 6px;padding:10px 16px;border-left:1px solid var(--ink-1);border-right:1px solid var(--ink-1);border-radius:14px}
+.sj-symbol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 6px;padding:10px 16px;border-left:1px solid var(--ink-1);border-right:1px solid var(--ink-1);border-radius:var(--radius-ctrl)}
 .sj-step{display:flex;align-items:center;justify-content:center;gap:4px}
 .sj-step-value{display:inline-flex;align-items:baseline;justify-content:center;gap:7px;min-width:66px;padding:3px 4px;border:1px solid transparent;font-size:12px;cursor:default}
 .sj-step-value:focus-visible{outline:none;border-color:var(--neon)}
