@@ -2258,7 +2258,7 @@ define_pool![
     ("\x03", "\x00", "metal.target", "Rust Target Triple", "BUILD",
       "Target passed to rustc for this image.\x1eTells the compiler which machine it produces code for."),
     ("\x03", "\x01", "metal.pcbm", "Image and Certificate Size", "BYTES",
-      "Size of the ROM image and of its .pcbm proof-carrying binary module, from /metal-status.json.\x1eHow large the program is, and how large the attached file with its proof is."),
+      "Size of the ROM image and of its .pcbm file (proof-carrying bare metal), from /metal-status.json.\x1eHow large the program is, and how large the attached file with its proof is."),
     ("\x03", "\x00", "metal.mode", "Isolation Mode", "STAGE-0",
       "isolation_mode of the status file: hardware_pmp_qemu or prototype_unisolated.\x1eWhether the processor itself keeps programs apart. The prototypes do not do this yet."),
     ("\x03", "\x00", "metal.isolation", "Isolation Mechanism", "STAGE-0",
