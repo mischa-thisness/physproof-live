@@ -71,7 +71,7 @@ const MOTION_MODES = [
 ];
 const ENTRY_BY_ID = new Map(GLOSSARY_ENTRIES.map((e) => [e.id, e]));
 const MAX_COLLAPSED_CHIPS = 6;
-const MAX_VISIBLE_DAG = 2;
+const MAX_VISIBLE_DAG = 4;
 
 function syncGlossaryHash(id) {
   try {
@@ -88,7 +88,7 @@ function buildDagGroup(prefix, ids, onJumpConcept, metrics) {
   grp.className = 'lv-gloss-dag-grp';
   const lbl = document.createElement('span');
   lbl.className = 'lv-gloss-dag-lbl';
-  lbl.dataset.tipKey = prefix.includes('Prereq') ? 'gloss.dag_prereq' : 'gloss.dag_next';
+  lbl.dataset.tipKey = prefix === 'PREREQ' ? 'gloss.dag_prereq' : 'gloss.dag_next';
   lbl.textContent = prefix;
   grp.appendChild(lbl);
 
@@ -98,7 +98,7 @@ function buildDagGroup(prefix, ids, onJumpConcept, metrics) {
     if (!target) continue;
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'lv-gloss-dag-chip';
+    b.className = 'lv-gloss-ref';
     b.textContent = formatGlossaryProse(target.term, metrics).split(' (')[0];
     b.dataset.tipKey = 'gloss.dag_chip';
     b.dataset.tipLive = formatGlossaryProse(target.term, metrics);
@@ -112,7 +112,7 @@ function buildDagGroup(prefix, ids, onJumpConcept, metrics) {
   if (overflow.length) {
     const more = document.createElement('button');
     more.type = 'button';
-    more.className = 'lv-gloss-dag-more';
+    more.className = 'lv-gloss-ref';
     more.textContent = `+${overflow.length}`;
     more.dataset.tipKey = 'gloss.dag_more';
     more.dataset.tipLive = `${overflow.length} more related concepts`;
@@ -124,6 +124,13 @@ function buildDagGroup(prefix, ids, onJumpConcept, metrics) {
     grp.appendChild(more);
   }
   return grp;
+}
+
+function countEl(n) {
+  const c = document.createElement('span');
+  c.className = 'docs-cnt';
+  c.textContent = String(n);
+  return c;
 }
 
 export function renderGlossaryDrawer(container, opts = {}) {
@@ -166,24 +173,16 @@ export function renderGlossaryDrawer(container, opts = {}) {
 
   // 2. Collapsible Guided Curriculum Trails bar (dynamic tracks, 8 stops each, auto-folds on search)
   const trailsWrap = document.createElement('div');
-  trailsWrap.className = 'lv-gloss-trails';
 
-  const stopLabel = GLOSSARY_TRAILS.every((t) => t.stops.length === GLOSSARY_TRAILS[0]?.stops.length)
-    ? `${GLOSSARY_TRAILS[0]?.stops.length || 0} STOPS EACH`
-    : 'DIRECT DAG TRAILS';
-
-  const trailsHdr = document.createElement('div');
-  trailsHdr.className = 'lv-gloss-trails-hdr';
   const trailsToggle = document.createElement('button');
   trailsToggle.type = 'button';
-  trailsToggle.className = 'lv-gloss-trails-toggle';
+  trailsToggle.className = 'btn lv-gloss-trails-toggle';
   trailsToggle.dataset.tipKey = 'gloss.trails_toggle';
   trailsToggle.setAttribute('aria-expanded', 'false');
-  trailsToggle.textContent = `▸ GUIDED TRAILS (${GLOSSARY_TRAILS.length} TRACKS · ${stopLabel})`;
+  trailsToggle.textContent = `TRAILS ${GLOSSARY_TRAILS.length}`;
   const trailStepper = document.createElement('div');
   trailStepper.className = 'lv-gloss-trail-step';
   trailStepper.hidden = true;
-  trailsHdr.append(trailsToggle, trailStepper);
 
   const trailsList = document.createElement('div');
   trailsList.className = 'lv-gloss-trails-list';
@@ -194,6 +193,7 @@ export function renderGlossaryDrawer(container, opts = {}) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'lv-gloss-trail-btn';
+    b.dataset.tipLive = tr.subtitle;
     b.dataset.trailId = tr.id;
     b.dataset.tipKey = 'gloss.trail_card';
     const tName = document.createElement('span');
@@ -201,7 +201,7 @@ export function renderGlossaryDrawer(container, opts = {}) {
     tName.textContent = tr.title;
     const tSub = document.createElement('span');
     tSub.className = 'lv-gloss-trail-sub';
-    tSub.textContent = tr.subtitle;
+    tSub.textContent = tr.stops.map((id) => formatGlossaryProse(ENTRY_BY_ID.get(id)?.term || id, metrics).split(' (')[0]).join(' → ');
     b.append(tName, tSub);
     b.addEventListener('click', () => startTrail(tr.id, 0));
     trailBtns.set(tr.id, b);
@@ -211,9 +211,8 @@ export function renderGlossaryDrawer(container, opts = {}) {
     trailsExpanded = !trailsExpanded;
     trailsList.hidden = !trailsExpanded;
     trailsToggle.setAttribute('aria-expanded', trailsExpanded ? 'true' : 'false');
-    trailsToggle.textContent = `${trailsExpanded ? '▾' : '▸'} GUIDED TRAILS (${GLOSSARY_TRAILS.length} TRACKS · ${stopLabel})`;
   });
-  trailsWrap.append(trailsHdr, trailsList);
+  trailsWrap.append(trailStepper, trailsList);
 
   const listEl = document.createElement('div');
   listEl.className = 'lv-gloss-list';
@@ -253,12 +252,10 @@ export function renderGlossaryDrawer(container, opts = {}) {
     const intStr = formatGlossaryProse(e.intuition, metrics);
     const eqStr = e.eq ? formatGlossaryProse(e.eq, metrics) : '';
     const trapStr = e.trap ? formatGlossaryProse(e.trap, metrics) : '';
-    const aliasStr = e.aliases?.length ? `Also: ${e.aliases.join(' · ')}` : '';
+    const aliasStr = e.aliases?.length ? `${e.aliases.join(' · ')}` : '';
 
     const hdr = document.createElement('div');
     hdr.className = 'lv-gloss-card-hdr';
-    const hdrLeft = document.createElement('div');
-    hdrLeft.className = 'lv-gloss-hdr-l';
     const sgSlot = document.createElement('span');
     sgSlot.className = 'sg-slot';
     sgSlot.setAttribute('aria-hidden', 'true');
@@ -267,11 +264,18 @@ export function renderGlossaryDrawer(container, opts = {}) {
     sgSlot.dataset.sgRing = e.trustRing || 'concept';
     const title = document.createElement('h3');
     title.className = 'lv-gloss-term';
-    appendRichSpan(title, termStr, { renderLatexNodes });
-    hdrLeft.append(sgSlot, title);
+    const termBtn = document.createElement('button');
+    termBtn.type = 'button';
+    termBtn.setAttribute('aria-expanded', 'false');
+    termBtn.dataset.tipTitle = termStr;
+    termBtn.dataset.tipTag = [CAT_LABEL[e.cat], e.layer, RING_LABEL[e.trustRing]].filter(Boolean).join(' · ');
+    termBtn.dataset.tip = `${eqStr || aliasStr || `#glossary/${e.id}`}\x1e${intStr}`;
+    appendRichSpan(termBtn, termStr, { renderLatexNodes });
+    title.append(termBtn);
+    hdr.append(sgSlot, title);
 
     const hdrRight = document.createElement('div');
-    hdrRight.className = 'lv-gloss-hdr-r';
+    hdrRight.className = 'lv-gloss-meta';
     const liveCnt = liveMap.get(e.id) || 0;
     if (liveCnt > 0) {
       const lBadge = document.createElement('span');
@@ -316,34 +320,46 @@ export function renderGlossaryDrawer(container, opts = {}) {
       } catch (_) {}
     });
     hdrRight.append(catBadge, permBtn);
-    hdr.append(hdrLeft, hdrRight);
-    card.appendChild(hdr);
+    const main = document.createElement('div');
+    main.className = 'lv-gloss-main';
+    card.append(hdr, main);
 
     let al = null;
     if (aliasStr) {
       al = document.createElement('div');
       al.className = 'lv-gloss-aliases';
       appendRichSpan(al, aliasStr, { renderLatexNodes });
-      card.appendChild(al);
+      hdr.appendChild(al);
     }
+    hdr.appendChild(hdrRight);
 
     let eqEl = null;
     if (eqStr) {
       eqEl = document.createElement('div');
       eqEl.className = 'lv-gloss-eq';
       appendRichSpan(eqEl, eqStr, { renderLatexNodes });
-      card.appendChild(eqEl);
+      main.appendChild(eqEl);
     }
 
     const techP = document.createElement('p');
     techP.className = 'lv-gloss-tech';
     appendRichSpan(techP, techStr, { renderLatexNodes });
-    card.appendChild(techP);
+    main.appendChild(techP);
 
     const intP = document.createElement('p');
     intP.className = 'lv-gloss-int';
     appendRichSpan(intP, intStr, { renderLatexNodes });
-    card.appendChild(intP);
+    intP.hidden = true;
+    main.appendChild(intP);
+    const setOpen = (on) => {
+      intP.hidden = !on;
+      termBtn.setAttribute('aria-expanded', String(on));
+    };
+    termBtn.addEventListener('click', () => {
+      setOpen(intP.hidden);
+      currentTermId = e.id;
+      syncGlossaryHash(e.id);
+    });
 
     let trapEl = null;
     let trapBody = null;
@@ -352,11 +368,11 @@ export function renderGlossaryDrawer(container, opts = {}) {
       trapEl.className = 'lv-gloss-trap';
       const tLbl = document.createElement('span');
       tLbl.className = 'lv-gloss-trap-lbl';
-      tLbl.textContent = 'Scope / Trap: ';
+      tLbl.textContent = 'TRAP ';
       trapBody = document.createElement('span');
       appendRichSpan(trapBody, trapStr, { renderLatexNodes });
       trapEl.append(tLbl, trapBody);
-      card.appendChild(trapEl);
+      main.appendChild(trapEl);
     }
 
     // Action chips (capped <= 6 visible when collapsed + overflow toggle)
@@ -364,8 +380,8 @@ export function renderGlossaryDrawer(container, opts = {}) {
     if (e.verifyProof) {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'lv-gloss-chip is-verify';
-      b.textContent = '▶ VERIFY LIVE';
+      b.className = 'lv-gloss-ref is-verify';
+      b.textContent = '▶ VERIFY';
       b.dataset.tipKey = 'gloss.chip_verify';
       b.dataset.tipLive = e.verifyProof;
       b.addEventListener('click', () => {
@@ -377,7 +393,7 @@ export function renderGlossaryDrawer(container, opts = {}) {
     for (const s of e.sources || []) {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'lv-gloss-chip is-src';
+      b.className = 'lv-gloss-ref is-src';
       b.textContent = `⊢ ${s.label}`;
       b.dataset.tipKey = 'gloss.chip_src';
       b.dataset.tipLive = s.target;
@@ -389,7 +405,7 @@ export function renderGlossaryDrawer(container, opts = {}) {
     for (const d of e.docs || []) {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'lv-gloss-chip is-doc';
+      b.className = 'lv-gloss-ref is-doc';
       b.textContent = `§ ${d.label}`;
       b.dataset.tipKey = 'gloss.chip_doc';
       b.dataset.tipLive = d.path;
@@ -401,7 +417,7 @@ export function renderGlossaryDrawer(container, opts = {}) {
     for (const rc of e.receipts || []) {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'lv-gloss-chip is-receipt';
+      b.className = 'lv-gloss-ref is-receipt';
       b.append(makeReceiptIcon(), document.createTextNode(` ${rc.label}`));
       const isMd = Boolean(rc.path);
       b.dataset.tipKey = 'gloss.chip_receipt';
@@ -415,7 +431,7 @@ export function renderGlossaryDrawer(container, opts = {}) {
     if (e.view) {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'lv-gloss-chip is-view';
+      b.className = 'lv-gloss-ref is-view';
       b.dataset.tipKey = 'gloss.chip_view';
       b.textContent = `${e.view.label} ↗`;
       b.addEventListener('click', () => onJumpView?.(e.view.view, e.view.subTab || null));
@@ -436,35 +452,36 @@ export function renderGlossaryDrawer(container, opts = {}) {
       if (overflowChips.length) {
         const moreBtn = document.createElement('button');
         moreBtn.type = 'button';
-        moreBtn.className = 'lv-gloss-chip is-more';
+        moreBtn.className = 'lv-gloss-ref is-more';
         moreBtn.dataset.tipKey = 'gloss.chip_more';
-        moreBtn.textContent = `+${overflowChips.length} more`;
+        moreBtn.textContent = `+${overflowChips.length}`;
         moreBtn.addEventListener('click', () => {
           const reveal = overflowChips[0].hidden;
           for (const oc of overflowChips) oc.hidden = !reveal;
-          moreBtn.textContent = reveal ? 'LESS' : `+${overflowChips.length} more`;
+          moreBtn.textContent = reveal ? '−' : `+${overflowChips.length}`;
         });
         links.appendChild(moreBtn);
       }
-      card.appendChild(links);
+      main.appendChild(links);
     }
 
-    // Concept DAG footer (<= 2 Prereq + <= 2 Next Rung visible with +N overflow)
+    // Concept DAG footer (up to 4 links each way, the rest behind +N)
     if (e.prereqs?.length || e.next?.length) {
       const dagEl = document.createElement('div');
       dagEl.className = 'lv-gloss-dag';
-      const pGrp = buildDagGroup('← Prereq:', e.prereqs, (id) => jumpToConcept(id, true), metrics);
-      const nGrp = buildDagGroup('Next Rung →', e.next, (id) => jumpToConcept(id, true), metrics);
+      const pGrp = buildDagGroup('PREREQ', e.prereqs, (id) => jumpToConcept(id, true), metrics);
+      const nGrp = buildDagGroup('NEXT', e.next, (id) => jumpToConcept(id, true), metrics);
       if (pGrp) dagEl.appendChild(pGrp);
       if (nGrp) dagEl.appendChild(nGrp);
-      card.appendChild(dagEl);
+      main.appendChild(dagEl);
     }
 
     const rec = {
       id: e.id,
       entry: e,
       card,
-      title,
+      title: termBtn,
+      setOpen,
       al,
       eqEl,
       techP,
@@ -498,7 +515,7 @@ export function renderGlossaryDrawer(container, opts = {}) {
     const stopEntry = ENTRY_BY_ID.get(stopId);
     const prevBtn = document.createElement('button');
     prevBtn.type = 'button';
-    prevBtn.className = 'btn btn-xs';
+    prevBtn.className = 'btn';
     prevBtn.dataset.tipKey = 'gloss.trail_prev';
     prevBtn.textContent = '← PREV';
     prevBtn.disabled = activeTrailIdx <= 0;
@@ -511,7 +528,7 @@ export function renderGlossaryDrawer(container, opts = {}) {
 
     const nextBtn = document.createElement('button');
     nextBtn.type = 'button';
-    nextBtn.className = 'btn btn-xs';
+    nextBtn.className = 'btn';
     nextBtn.dataset.tipKey = 'gloss.trail_next';
     nextBtn.textContent = 'NEXT →';
     nextBtn.disabled = activeTrailIdx >= tr.stops.length - 1;
@@ -519,7 +536,7 @@ export function renderGlossaryDrawer(container, opts = {}) {
 
     const clearBtn = document.createElement('button');
     clearBtn.type = 'button';
-    clearBtn.className = 'btn btn-xs';
+    clearBtn.className = 'btn';
     clearBtn.textContent = '✕';
     clearBtn.dataset.tipKey = 'gloss.trail_exit';
     clearBtn.addEventListener('click', () => {
@@ -593,7 +610,6 @@ export function renderGlossaryDrawer(container, opts = {}) {
       trailsExpanded = false;
       trailsList.hidden = true;
       trailsToggle.setAttribute('aria-expanded', 'false');
-      trailsToggle.textContent = `▸ GUIDED TRAILS (${GLOSSARY_TRAILS.length} TRACKS · ${stopLabel})`;
     }
 
     const matchSet = new Set(items.map((e) => e.id));
@@ -603,6 +619,12 @@ export function renderGlossaryDrawer(container, opts = {}) {
       rec.card.hidden = !show;
       rec.card.classList.toggle('is-target', Boolean(scrollToId && rec.id === scrollToId));
       rec.card.classList.remove('is-kbd-active');
+      // The plain reading opens for the entry that was asked for, and where only it holds the search words.
+      const seen = `${rec.termStr} ${rec.aliasStr} ${rec.eqStr} ${rec.techStr} ${rec.trapStr}`.toLowerCase();
+      const plain = rec.intStr.toLowerCase();
+      if (rec.id === scrollToId || qTokens.length || rec.hlKey) {
+        rec.setOpen(rec.id === scrollToId || qTokens.some((t) => plain.includes(t) && !seen.includes(t)));
+      }
       if (show) updateCardHighlights(rec, qTokens, hlKey);
       else if (rec.hlKey && !hlKey) updateCardHighlights(rec, [], '');
     }
@@ -649,7 +671,7 @@ export function renderGlossaryDrawer(container, opts = {}) {
     activeCat = catId;
     for (const [cid, cb] of catBtns.entries()) {
       const on = cid === activeCat;
-      cb.classList.toggle('is-info', on);
+      cb.classList.toggle('active', on);
       cb.setAttribute('aria-selected', on ? 'true' : 'false');
     }
     if (triggerFilter) applyFilter();
@@ -659,12 +681,12 @@ export function renderGlossaryDrawer(container, opts = {}) {
     const cnt = cat.id === 'all' ? GLOSSARY_ENTRIES.length : GLOSSARY_ENTRIES.filter((x) => x.cat === cat.id).length;
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = `lv-lint-chip${cat.id === activeCat ? ' is-info' : ''}`;
+    btn.className = `btn${cat.id === activeCat ? ' active' : ''}`;
     btn.dataset.tipKey = `gloss.cat.${cat.id}`;
     btn.setAttribute('role', 'tab');
     btn.setAttribute('aria-controls', 'lv-gloss-list');
     btn.setAttribute('aria-selected', cat.id === activeCat ? 'true' : 'false');
-    btn.textContent = `${cat.label} (${cnt})`;
+    btn.append(`${cat.label} `, countEl(cnt));
     btn.addEventListener('click', () => setActiveCategory(cat.id, true));
     catBtns.set(cat.id, btn);
     topBar.appendChild(btn);
@@ -687,18 +709,19 @@ export function renderGlossaryDrawer(container, opts = {}) {
   // Static 0 Hz snapshot-on-open LIVE (N) concept filter pill
   const liveBtn = document.createElement('button');
   liveBtn.type = 'button';
-  liveBtn.className = `lv-lint-chip lv-gloss-live-pill${activeCat === 'live' ? ' is-info' : ''}`;
+  liveBtn.className = 'btn';
   liveBtn.dataset.tipKey = 'gloss.cat.live';
   liveBtn.setAttribute('role', 'tab');
   liveBtn.setAttribute('aria-controls', 'lv-gloss-list');
   liveBtn.setAttribute('aria-selected', activeCat === 'live' ? 'true' : 'false');
-  liveBtn.textContent = `LIVE (${liveIds.size})`;
+  liveBtn.append('LIVE ', countEl(liveIds.size));
   liveBtn.addEventListener('click', () => setActiveCategory(activeCat === 'live' ? 'all' : 'live', true));
   catBtns.set('live', liveBtn);
   topBar.appendChild(liveBtn);
 
   // Visible 0 Hz | HOVER | AMBIENT glyph motion control (WCAG 2.2.2; defaults to 0 Hz static)
   const motionGroup = document.createElement('div');
+  motionGroup.dataset.ctrl = 'seg';
   motionGroup.className = 'lv-gloss-motion';
   motionGroup.setAttribute('role', 'group');
   motionGroup.setAttribute('aria-label', 'Glossary glyph motion');
@@ -711,14 +734,14 @@ export function renderGlossaryDrawer(container, opts = {}) {
     root.dataset.sgMotion = mode;
     for (const [mId, mb] of motionBtns.entries()) {
       const on = mId === mode;
-      mb.classList.toggle('is-active', on);
+      mb.classList.toggle('active', on);
       mb.setAttribute('aria-pressed', on ? 'true' : 'false');
     }
   };
   for (const [mId, mLbl] of MOTION_MODES) {
     const mb = document.createElement('button');
     mb.type = 'button';
-    mb.className = `lv-gloss-motion-btn${mId === 'off' ? ' is-active' : ''}`;
+    mb.className = `fbtn${mId === 'off' ? ' active' : ''}`;
     mb.textContent = mLbl;
     mb.setAttribute('aria-pressed', mId === 'off' ? 'true' : 'false');
     mb.addEventListener('click', async () => {
@@ -729,7 +752,6 @@ export function renderGlossaryDrawer(container, opts = {}) {
     motionBtns.set(mId, mb);
     motionGroup.appendChild(mb);
   }
-  topBar.appendChild(motionGroup);
   syncMotionUi('off');
 
   function handleKeyDown(ev) {
@@ -743,8 +765,13 @@ export function renderGlossaryDrawer(container, opts = {}) {
       setKbdFocus(kbdIdx <= 0 ? 0 : kbdIdx - 1);
       return true;
     }
-    if (ev.key === 'Enter' && kbdIdx >= 0 && visibleCards[kbdIdx]) {
+    // Enter on a focused button presses that button; in the search field it starts at the first entry.
+    if (ev.key === 'Enter' && !ev.target?.closest?.('button') && visibleCards.length) {
       ev.preventDefault();
+      if (kbdIdx < 0) {
+        setKbdFocus(0);
+        return true;
+      }
       visibleCards[kbdIdx].primaryBtn?.click();
       return true;
     }
@@ -752,7 +779,10 @@ export function renderGlossaryDrawer(container, opts = {}) {
   }
 
   root.addEventListener('keydown', handleKeyDown);
-  root.append(topBar, trailsWrap, listEl);
+  const tools = document.createElement('div');
+  tools.className = 'lv-gloss-tools';
+  tools.append(topBar, trailsToggle, motionGroup);
+  root.append(tools, trailsWrap, listEl);
   container.replaceChildren(root);
   applyFilter(targetEntry?.id || '');
   if (targetEntry?.id) syncGlossaryHash(targetEntry.id);
