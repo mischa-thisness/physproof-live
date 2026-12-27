@@ -12,21 +12,19 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-bottom: 10px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--rule-hi);
+    margin-bottom: 8px;
   }
 
   .ng-title {
     font-size:var(--fs);
-    font-weight: 400;
+    font-weight: 500;
     color: var(--ink-0);
   }
 
   .ng-subtitle {
     font-size:var(--fs-s);
     color: var(--ink-2);
-    line-height: 1.5;
+    line-height: var(--lh);
     margin-bottom: 12px;
   }
 
@@ -48,7 +46,7 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
+    gap: var(--gap);
     font-size:var(--fs-s);
     font-weight: 400;
     color: var(--ink-0);
@@ -66,7 +64,8 @@
 
   .ng-slider {
     flex: 1;
-    accent-color: var(--pure);
+    accent-color: var(--neon);
+    min-width: 0;
     cursor: pointer;
   }
 
@@ -115,36 +114,13 @@
     font-size:var(--fs-s);
     color: var(--ink-1);
     font-family: var(--font);
-    word-break: break-all;
   }
 
   .ng-preset-bar {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: var(--gap);
     margin-bottom: 10px;
-  }
-
-  .ng-preset-btn {
-    font-size:var(--fs-s);
-    min-height: var(--ctrl-h);
-    padding: 0 var(--ctrl-x);
-    background: var(--s0);
-    border-radius: var(--radius-ctrl);
-    border: 1px solid var(--rule-hi);
-    color: var(--ink-1);
-    cursor: pointer;
-    font-family: var(--font);
-  }
-
-  .ng-preset-btn.is-active {
-    border-color: var(--neon);
-    color: var(--neon);
-  }
-
-  .ng-preset-btn.is-attack.is-active {
-    border-color: var(--ax);
-    color: var(--ax);
   }
 
   .ng-cot-box {
@@ -154,11 +130,12 @@
     margin-bottom: 8px;
     font-size:var(--fs-s);
     color: var(--sorry);
-    line-height: 1.45;
+    line-height: var(--lh);
   }
 
   .ng-verdict-row {
     display: flex;
+    align-items: center;
     flex-wrap: wrap;
     gap: 8px;
     margin-bottom: 8px;
@@ -167,8 +144,8 @@
   .ng-badge {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    padding: 3px 8px;
+    min-height: var(--pill-h);
+    padding: 1px 6px;
     border-radius: var(--radius-ctrl);
     font-size:var(--fs-s);
     font-weight: 400;
@@ -195,7 +172,7 @@
     padding: 4px 0 4px var(--pad);
     overflow-wrap: anywhere;
     font-size:var(--fs-s);
-    line-height: 1.5;
+    line-height: var(--lh);
     color: var(--ink-1);
     font-family: var(--font);
     white-space: pre-wrap;
@@ -216,7 +193,7 @@
   .ng-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: var(--gap);
   }
 
   .ng-lockstep-bar {
@@ -227,30 +204,13 @@
     margin-bottom: 10px;
   }
 
-  .ng-lockstep-btn {
-    font-size:var(--fs-s);
-    font-weight: 400;
-    min-height: var(--ctrl-h);
-    padding: 0 var(--ctrl-x);
-    background: var(--s0);
-    border-radius: var(--radius-ctrl);
-    border: 1px solid var(--pure);
-    color: var(--pure);
-    cursor: pointer;
-    font-family: var(--font);
-  }
-
-  .ng-lockstep-btn.is-active {
-    color: var(--ink-0);
-  }
-
   .ng-lockstep-box {
     border-left: 2px solid var(--pure);
     padding: 4px 0 4px var(--pad);
     overflow-wrap: anywhere;
     margin-bottom: 10px;
     font-size:var(--fs-s);
-    line-height: 1.5;
+    line-height: var(--lh);
     color: var(--ink-1);
     font-family: var(--font);
     white-space: pre-wrap;
@@ -270,26 +230,8 @@
   .ng-tab-bar {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: var(--gap);
     margin-bottom: 10px;
-  }
-
-  .ng-tab-btn {
-    font-size:var(--fs-s);
-    font-weight: 400;
-    min-height: var(--ctrl-h);
-    padding: 0 var(--ctrl-x);
-    background: var(--s0);
-    border-radius: var(--radius-ctrl);
-    border: 1px solid var(--rule-hi);
-    color: var(--ink-2);
-    cursor: pointer;
-    font-family: var(--font);
-  }
-
-  .ng-tab-btn.is-active {
-    border-color: var(--neon);
-    color: var(--neon);
   }
 
   .ng-tamper-input {
@@ -312,7 +254,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px;
+    gap: var(--gap);
     margin-bottom: 8px;
   }
 
@@ -340,27 +282,6 @@
     margin-top: 8px;
   }
 
-  .ng-emp-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size:var(--fs-s);
-    font-family: var(--font);
-    color: var(--ink-1);
-  }
-
-  .ng-emp-table th,
-  .ng-emp-table td {
-    text-align: left;
-    padding: 5px 7px;
-    border-bottom: 1px solid var(--rule-hi);
-    white-space: nowrap;
-  }
-
-  .ng-emp-table th {
-    color: var(--sorry);
-    font-weight: 400;
-  }
-
   .ng-emp-cell-ok {
     color: var(--pure);
     font-weight: 400;
@@ -373,18 +294,20 @@
 
   .ng-class-copy {
     font-size:var(--fs-s);
-    line-height: 1.5;
+    line-height: var(--lh);
     color: var(--ink-1);
     margin: 8px 0 10px;
   }
 
   @media (max-width: 767px) {
-    .ng-metrics {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
     .ng-emp-grid {
       grid-template-columns: minmax(0, 1fr);
     }
   }
+}
+/* Outside the layer, because the shared .btn and .t-t rules of app.css are too. */
+.ng-card .btn.is-attack[aria-pressed="true"] { border-color: var(--ax); color: var(--ax); }
+@media (max-width: 767px) {
+  .t-t.ng-emp-table tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ng-emp-table td[data-h]::before { content: attr(data-h); display: block; color: var(--ink-2); }
 }

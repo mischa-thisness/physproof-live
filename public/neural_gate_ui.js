@@ -717,6 +717,7 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
           : 'COMPARE WITH THE SOC-015 MODEL (3-WAY)'
     );
     lsBtn.type = 'button';
+    lsBtn.setAttribute('aria-pressed', String(state.lockstepEnabled));
     lsBtn.setAttribute('data-ng-action', 'toggle-lockstep');
     lsBtn.addEventListener('click', triggerLockstepToggle);
     lsBar.append(lsBtn);
@@ -781,6 +782,7 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
         p.label
       );
       btn.type = 'button';
+      btn.setAttribute('aria-pressed', String(p.id === preset.id));
       btn.addEventListener('click', () => {
         state.presetId = p.id;
         if (p.id === 'forged_nat_add' && !state.forgedKernelRes && !state.forgedRunning) {
@@ -873,6 +875,7 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
     ]) {
       const tb = el('button', `btn ng-tab-btn${state.arenaTab === tid ? ' is-active' : ''}`, tlbl);
       tb.type = 'button';
+      tb.setAttribute('aria-pressed', String(state.arenaTab === tid));
       tb.setAttribute('data-ng-arena-tab', tid);
       tb.addEventListener('click', () => {
         state.arenaTab = tid;
@@ -1081,7 +1084,8 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
       const tbl = el('table', 't-t ng-emp-table');
       const thead = document.createElement('thead');
       const hr = document.createElement('tr');
-      for (const h of ['HARDWARE CLASS', 'DUFFING FP16 (K=2..8)', 'DUFFING BF16 (K=2..8)', 'BATCH B=1 vs B=256 (FP32)', '64-LANE FLIP', 'Q4.11 INT64']) {
+      const heads = ['HARDWARE CLASS', 'DUFFING FP16 (K=2..8)', 'DUFFING BF16 (K=2..8)', 'BATCH B=1 vs B=256 (FP32)', '64-LANE FLIP', 'Q4.11 INT64'];
+      for (const h of heads) {
         hr.append(el('th', null, h));
       }
       thead.append(hr);
@@ -1115,6 +1119,7 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
           el('td', anyFlip ? 'ng-emp-cell-drift' : 'ng-emp-cell-ok', anyFlip ? 'YES (FP32/BF16)' : 'NO'),
           el('td', q411Ulp === 0 && q411Bg === 0 ? 'ng-emp-cell-ok' : 'ng-emp-cell-drift', `${q411Ulp} ULP · ${q411Bg} BATCH`)
         );
+        [...tr.children].forEach((td, i) => { if (i) td.dataset.h = heads[i]; });
         tbody.append(tr);
       }
       tbl.append(tbody);

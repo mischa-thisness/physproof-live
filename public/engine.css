@@ -98,8 +98,6 @@
   .eng-fn-sig-box, .eng-sub-panel, .eng-hex-box, .eng-trace-list, .eng-ob-list, .eng-verdict-banner, .eng-rt-box, .eng-rt-card, .eng-ray-node, .eng-sim-canvas-wrap { display: flex; flex-direction: column; gap: var(--gap); min-width: 0; }
   .eng-fn-sig-name, .eng-ob-id { color: var(--pure); overflow-wrap: anywhere; }
   .eng-fn-code { margin: 0; padding: var(--gap) 0; background: none; border: 0; font-size: var(--fs-s); line-height: var(--lh); color: var(--ink-0); white-space: pre-wrap; overflow-wrap: anywhere; }
-  .eng-preset-btn.is-active { border-color: var(--neon); color: var(--neon); background: var(--s1); }
-  .eng-preset-btn.is-mutant.is-active { border-color: var(--ax); color: var(--ax); }
 
   .eng-verdict-banner { border-top: 2px solid var(--rule-bright); padding-top: var(--gap); }
   .eng-verdict-banner.is-pass { border-color: var(--pure); }
@@ -152,15 +150,20 @@
   }
 }
 /* Outside the layer, because the shared .pn and .t-t rules of app.css are too. */
+.t-t thead th.eng-th-wrap { white-space: normal; }
+.btn.eng-preset-btn.is-active { border-color: var(--neon); color: var(--neon); background: var(--s1); }
+.btn.eng-preset-btn.is-mutant.is-active { border-color: var(--ax); color: var(--ax); }
 .eng-stat-box.eng-b-a { border-top-color: var(--pure); }
 .eng-stat-box.eng-b-c { border-top-color: var(--sorry); }
 .eng-stat-box.eng-b-l { border-top-color: var(--live); }
 @media (max-width: 767px) {
-  .engine-view .btn { height: auto; min-height: var(--ctrl-h); max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .eng-phase2-host .pill, .ctrl-mlp-panel .pill { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  :is(.engine-view, .ctrl-mlp-panel) .btn { height: auto; min-height: var(--ctrl-h); max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
   .engine-view .t-t .r { text-align: left; }
   .engine-view .t-t tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .engine-view .t-t :is(th, td) { white-space: normal; min-width: 0; }
   .engine-view .t-t tr > :is(.eng-wrap-td, .eng-tier-row > th, :has(.btn)) { grid-column: 1 / -1; }
   .engine-view .t-t td .pill { white-space: normal; max-width: 100%; }
+  .engine-view .t-t td[data-h]:not(:has(.btn))::before { content: attr(data-h); display: block; color: var(--ink-2); }
   .engine-view .t-t .eng-ep > :first-child { grid-column: auto; }
 }

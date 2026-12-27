@@ -445,7 +445,7 @@ a.g-ref-chip:hover{border-color:var(--live);color:var(--ink)}
 @media (min-width: 768px) {
   .soc-bar { flex-wrap: nowrap; min-height: 38px; }
   .soc-bar .graph-bar-primary { flex-wrap: nowrap; overflow-x: auto; }
-  #soc-status { max-width: 340px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex-shrink: 1; }
+  #soc-status { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex-shrink: 1; }
 }
 .soc-conveyor{flex:0 0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));min-height:68px}
 .soc-grid { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.48fr) minmax(380px, 1fr); overflow: hidden; }
@@ -807,7 +807,7 @@ body:not(.has-lv-dossier) .workspace:has(#live-pane:not([hidden],.is-parallel),#
 }
 @media (max-width:430px){
 .pp-frame > :is(.tel-sec-hdr,.lab-card-hdr){flex-wrap:wrap}
-.pp-frame > :is(.tel-sec-hdr,.lab-card-hdr) > :first-child{flex:1 1 0}
+.pp-frame > :is(.tel-sec-hdr,.lab-card-hdr) > :first-child{flex:1 1 56%;white-space:normal}
 .pp-frame > :is(.tel-sec-hdr,.lab-card-hdr) > .f-hdr-right{order:1}
 .pp-frame > :is(.tel-sec-hdr,.lab-card-hdr) > :not(:first-child,.f-hdr-right){order:2;flex:0 1 auto;max-width:100%}
 }

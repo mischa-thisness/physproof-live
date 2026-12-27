@@ -6,10 +6,10 @@
 #riscv-view .btn{white-space:nowrap}
 .rv-rom-select{max-width:100%}
 #rv-status{flex-shrink:0}
+#rv-uart-hex{display:block;line-height:calc(var(--pill-h) - 4px)}
 .rv-attack-bar{flex:0 0 auto;display:flex;flex-direction:column;gap:var(--gap);padding:var(--gap) var(--pad)}
 .rv-attack-row,.rv-attack-btns,.rv-attack-out,.rv-attack-out-main,.rv-attack-out-actions{display:flex;align-items:center;flex-wrap:wrap;gap:var(--gap);min-width:0}
 .rv-attack-lbl{font-size:var(--fs-s);letter-spacing:.04em;color:var(--ink-2);white-space:nowrap}
-.rv-atk-btn:hover,.rv-atk-btn.active{border-color:var(--ax);color:var(--ax)}
 .rv-attack-out[hidden]{display:none}
 .rv-attack-out{justify-content:space-between;font-size:var(--fs-s);line-height:var(--lh)}
 .rv-attack-out-main{flex:1 1 260px}
@@ -132,4 +132,12 @@
 .rv-col{overflow:visible;flex:0 0 auto;min-height:auto}
 .rv-right{border-left:0;border-top:1px solid var(--rule-hi)}
 }
+}
+/* Outside the layer, because the shared .btn rules of app.css are too. #soc uses the class as well. */
+#riscv-view .pp-frame > .tel-sec-hdr > :is(.pill,a){flex-shrink:99}
+.btn.rv-atk-btn:is(:hover,.active){border-color:var(--ax);color:var(--ax)}
+@media (max-width:767px){
+.rv-cand-t td:nth-child(3)::after{content:" insns"}
+.rv-cand-t td:nth-child(4)::after{content:" B"}
+.rv-cand-t td:nth-child(5)::after{content:" ms"}
 }

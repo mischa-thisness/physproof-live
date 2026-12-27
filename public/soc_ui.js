@@ -86,7 +86,7 @@ const BLOCK_DEFS = [
   {
     id: 'physproof_rv64_fsm',
     title: 'RV64IMW + Sv39 4-Phase FSM',
-    short: 'RV64IMW+Sv39 FSM',
+    short: 'RV64IMW + Sv39 FSM',
     sub: 'FETCH→DECODE→EXEC→WB · custom-0',
     x: 0.020, y: 0.105, w: 0.275, h: 0.235,
     tier: 'lean_kernel_proved',

@@ -1026,7 +1026,7 @@ function appendTable(card, headers, tipFor = () => '') {
   const tbl = el('table', 'tel-tbl t-t');
   const thead = el('thead');
   const tr = el('tr');
-  tr.append(...headers.map((h) => el('th', NUM_COLS.has(h) ? 'r' : '', h, tipFor(h))));
+  tr.append(...headers.map((h) => el('th', NUM_COLS.has(h) ? 'r' : h.length > 22 ? 'eng-th-wrap' : '', h, tipFor(h))));
   thead.append(tr);
   const tbody = el('tbody');
   tbl.append(thead, tbody);
@@ -1040,6 +1040,17 @@ const NUM_COLS = new Set(['EPISODE', 'EPOCH', 'CU', 'NODE', 'PARENT', 'SCORE', '
   'AXIS 1 · PURITY', 'AXIS 2 · 3-MODE AUDIT', 'AXIS 3 · DUAL-KERNEL', 'COMPOSITE', 'REPLAY (NANODA / NOETH)', 'ANCHOR-12 Δ', 'X_EVOLVE Δ',
   'BLIND X_HELDOUT Δ', 'CIC₀ Δ', 'COMPOSITE Δ', 'FRONTIER (8)', 'OVERALL (20)']);
 const TIER_ORDER = [TRUST_TIERS.CLASS_A_KERNEL, TRUST_TIERS.CLASS_C_EMPIRICAL, TRUST_TIERS.UNVERIFIED_IN_FLIGHT];
+
+/** On phones the header row is hidden, so each value names its own column. */
+function labelCells(root) {
+  for (const tbl of root.querySelectorAll('.tel-tbl')) {
+    const heads = [...tbl.querySelectorAll('thead th')].map((th) => th.textContent);
+    for (const tr of tbl.querySelectorAll('tbody tr')) {
+      if (tr.children.length !== heads.length) continue;
+      [...tr.children].forEach((td, i) => { if (i && heads[i]) td.dataset.h = heads[i]; });
+    }
+  }
+}
 
 /** One tbody per trust tier, so that proved rows and trials never mix, whatever the sort order. */
 function appendTierGroups(tbody, rows, cols, buildRow) {
@@ -3158,6 +3169,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     const place = active && controls().filter((n) => label(n) === label(active)).indexOf(active);
     const { scrollTop } = rootEl;
     drawView();
+    labelCells(rootEl);
     if (active) controls().filter((n) => label(n) === label(active))[Math.max(0, place)]?.focus({ preventScroll: true });
     rootEl.scrollTop = scrollTop;
   }
