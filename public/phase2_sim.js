@@ -531,7 +531,7 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
     const c = ctx2d;
     c.save();
     c.scale(dpr, dpr);
-    c.font = '10px "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, monospace';
+    c.font = '12px "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, monospace';
     c.fillStyle = '#000000';
     c.fillRect(0, 0, cssW, cssH);
 

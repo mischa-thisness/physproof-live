@@ -1,390 +1,155 @@
 /* PhysProof Live — Strictly Lazy PP-0260 Deterministic Neural Compute & <2,500-SLOC PCC Gate CSS (+0 B cold boot) */
-
-@layer views {
-  .ng-card {
+@layer views{
+.ng-card{display:flex;flex-direction:column;gap:var(--pad);min-width:0;padding-bottom:var(--sec)}
+.ng-hdr,
+.ng-panel-hdr,
+.ng-quorum-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--gap);font-size:var(--fs-s);line-height:var(--lh)}
+.ng-title{font-size:var(--fs);color:var(--ink-0)}
+.ng-panel-hdr{color:var(--ink-1);letter-spacing:.04em}
+.ng-subtitle,
+.ng-class-copy,
+.ng-quorum-bar{font-size:var(--fs-s);line-height:var(--lh);color:var(--ink-2)}
+.ng-stage-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:var(--pad) var(--sec)}
+.ng-emp-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:var(--pad) var(--sec)}
+.ng-panel,
+.ng-panel,
+.ng-arena-panel,
+.ng-arena-panel,
+.ng-class-a-panel,
+.ng-class-c-panel{display:flex;flex-direction:column;gap:var(--gap)}
+.ng-slider-row,
+.ng-preset-bar,
+.ng-verdict-row,
+.ng-links,
+.ng-lockstep-bar,
+.ng-tab-bar,
+.ng-action-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--gap);font-size:var(--fs-s)}
+.ng-slider{flex:1;min-width:120px;accent-color:var(--neon);cursor:pointer}
+.ng-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:var(--gap) var(--pad)}
+.ng-metric-k{display:block;font-size:var(--fs-s);color:var(--ink-2);letter-spacing:.04em}
+.ng-metric-v{display:block;font-size:var(--fs);color:var(--ink-0);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ng-toploc-box,
+.ng-detail,
+.ng-detail,
+.ng-cot-box,
+.ng-lockstep-box{font-size:var(--fs-s);line-height:var(--lh);color:var(--ink-1);overflow-wrap:anywhere}
+.ng-lockstep-box{white-space:pre-wrap}
+.ng-cot-box{color:var(--ink-2)}
+.ng-badge{font-size:var(--fs-s);line-height:var(--lh)}
+:is(.ng-badge,.ng-metric-v).is-ok,
+.ng-emp-cell-ok{color:var(--pure)}
+:is(.ng-badge,.ng-metric-v).is-warn{color:var(--sorry)}
+:is(.ng-badge,.ng-metric-v).is-fail,
+.ng-lockstep-box.is-fail,
+.ng-emp-cell-drift{color:var(--ax)}
+.ng-tamper-input{width:100%;min-height:76px;resize:vertical;background:var(--s1);color:var(--ink-0);border:1px solid var(--rule-bright);border-radius:var(--radius-ctrl);padding:var(--gap);font-family:var(--font);font-size:var(--fs-s);line-height:var(--lh)}
+.ng-emp-table-wrap{overflow-x:auto}
+.ng-class-a-panel,
+.ng-class-c-panel,
+.ng-quorum-bar{border-top:1px solid var(--rule-hi);padding-top:var(--gap);min-width:0}
     border-top: 1px solid var(--rule-hi);
     padding-top: var(--gap);
-  }
-
-  .ng-hdr {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 10px;
-    padding-bottom: 8px;
     border-bottom: 1px solid var(--rule-hi);
-  }
-
-  .ng-title {
-    font-size:var(--fs);
     font-weight: 400;
     color: var(--ink-0);
-  }
-
-  .ng-subtitle {
-    font-size:var(--fs-s);
     color: var(--ink-2);
-    line-height: 1.5;
-    margin-bottom: 12px;
-  }
-
-  .ng-stage-grid {
-    display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: var(--sec);
-    margin-bottom: 12px;
-  }
-
-  .ng-panel {
     border-top: 1px solid var(--rule-hi);
     padding-top: var(--gap);
     min-width: 0;
-  }
-
-  .ng-panel-hdr {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    font-size:var(--fs-s);
     font-weight: 400;
     color: var(--ink-0);
-    margin-bottom: 8px;
-  }
-
-  .ng-slider-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 10px;
-    font-size:var(--fs-s);
     color: var(--ink-1);
-  }
-
-  .ng-slider {
-    flex: 1;
     accent-color: var(--pure);
-    cursor: pointer;
-  }
-
-  .ng-metrics {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-
-  .ng-metric {
     min-width: 0;
-  }
-
-  .ng-metric-k {
-    display: block;
-    font-size:var(--fs-s);
     color: var(--ink-2);
-    margin-bottom: 3px;
-  }
-
-  .ng-metric-v {
-    display: block;
-    font-size:var(--fs);
     font-weight: 400;
-    font-family: var(--font);
     color: var(--ink-0);
-  }
-
-  .ng-metric-v.is-ok {
     color: var(--pure);
-  }
-
-  .ng-metric-v.is-warn {
     color: var(--sorry);
-  }
-
-  .ng-metric-v.is-fail {
     color: var(--ax);
-  }
-
-  .ng-toploc-box {
     border-left: 2px solid var(--sorry);
     padding: 4px 0 4px var(--pad);
     overflow-wrap: anywhere;
-    font-size:var(--fs-s);
     color: var(--ink-1);
-    font-family: var(--font);
-    word-break: break-all;
-  }
-
-  .ng-preset-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 10px;
-  }
-
-  .ng-preset-btn {
-    font-size:var(--fs-s);
     min-height: var(--ctrl-h);
     padding: 0 var(--ctrl-x);
     background: var(--s0);
-    border-radius: var(--radius-ctrl);
     border: 1px solid var(--rule-hi);
     color: var(--ink-1);
-    cursor: pointer;
-    font-family: var(--font);
-  }
-
-  .ng-preset-btn.is-active {
     border-color: var(--neon);
     color: var(--neon);
-  }
-
-  .ng-preset-btn.is-attack.is-active {
     border-color: var(--ax);
     color: var(--ax);
-  }
-
-  .ng-cot-box {
     border-left: 2px solid var(--rule-bright);
     padding: 4px 0 4px var(--pad);
     overflow-wrap: anywhere;
-    margin-bottom: 8px;
-    font-size:var(--fs-s);
     color: var(--sorry);
-    line-height: 1.45;
-  }
-
-  .ng-verdict-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 8px;
-  }
-
-  .ng-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 3px 8px;
-    border-radius: var(--radius-ctrl);
-    font-size:var(--fs-s);
     font-weight: 400;
-    font-family: var(--font);
-  }
-
-  .ng-badge.is-ok {
     border: 1px solid var(--pure);
     color: var(--pure);
-  }
-
-  .ng-badge.is-warn {
     border: 1px solid var(--sorry);
     color: var(--sorry);
-  }
-
-  .ng-badge.is-fail {
     border: 1px solid var(--ax);
     color: var(--ax);
-  }
-
-  .ng-detail {
     border-left: 2px solid var(--rule-bright);
     padding: 4px 0 4px var(--pad);
     overflow-wrap: anywhere;
-    font-size:var(--fs-s);
-    line-height: 1.5;
     color: var(--ink-1);
-    font-family: var(--font);
-    white-space: pre-wrap;
-  }
-
-  .ng-quorum-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding-top: 8px;
     border-top: 1px solid var(--rule-hi);
-    font-size:var(--fs-s);
     color: var(--ink-2);
-  }
-
-  .ng-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .ng-lockstep-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-
-  .ng-lockstep-btn {
-    font-size:var(--fs-s);
     font-weight: 400;
     min-height: var(--ctrl-h);
     padding: 0 var(--ctrl-x);
     background: var(--s0);
-    border-radius: var(--radius-ctrl);
     border: 1px solid var(--pure);
     color: var(--pure);
-    cursor: pointer;
-    font-family: var(--font);
-  }
-
-  .ng-lockstep-btn.is-active {
     color: var(--ink-0);
-  }
-
-  .ng-lockstep-box {
     border-left: 2px solid var(--pure);
     padding: 4px 0 4px var(--pad);
     overflow-wrap: anywhere;
-    margin-bottom: 10px;
-    font-size:var(--fs-s);
-    line-height: 1.5;
     color: var(--ink-1);
-    font-family: var(--font);
-    white-space: pre-wrap;
-  }
-
-  .ng-lockstep-box.is-fail {
     border-color: var(--ax);
     border-left-color: var(--ax);
-  }
-
-  .ng-arena-panel {
     border-top: 1px solid var(--rule-hi);
     padding-top: var(--gap);
     margin-bottom: var(--sec);
-  }
-
-  .ng-tab-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 10px;
-  }
-
-  .ng-tab-btn {
-    font-size:var(--fs-s);
     font-weight: 400;
     min-height: var(--ctrl-h);
     padding: 0 var(--ctrl-x);
     background: var(--s0);
-    border-radius: var(--radius-ctrl);
     border: 1px solid var(--rule-hi);
     color: var(--ink-2);
-    cursor: pointer;
-    font-family: var(--font);
-  }
-
-  .ng-tab-btn.is-active {
     border-color: var(--neon);
     color: var(--neon);
-  }
-
-  .ng-tamper-input {
     background: var(--s0);
-    width: 100%;
-    box-sizing: border-box;
-    min-height: 76px;
-    resize: vertical;
     border: 1px solid var(--rule-hi);
-    border-radius: var(--radius-ctrl);
-    padding: 8px 10px;
-    margin-bottom: 8px;
-    font-size:var(--fs-s);
-    line-height: 1.45;
     color: var(--ink-0);
-    font-family: var(--font);
-  }
-
-  .ng-action-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 8px;
-  }
-
-  .ng-emp-grid {
-    display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     gap: var(--sec);
-    margin-bottom: 12px;
-  }
-
-  .ng-class-c-panel {
     min-width: 0;
     border-top: 1px solid var(--sorry);
     padding-top: var(--gap);
-  }
-
-  .ng-class-a-panel {
     min-width: 0;
     border-top: 1px solid var(--pure);
     padding-top: var(--gap);
-  }
-
-  .ng-emp-table-wrap {
-    overflow-x: auto;
-    margin-top: 8px;
-  }
-
-  .ng-emp-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size:var(--fs-s);
-    font-family: var(--font);
     color: var(--ink-1);
-  }
-
-  .ng-emp-table th,
-  .ng-emp-table td {
-    text-align: left;
-    padding: 5px 7px;
     border-bottom: 1px solid var(--rule-hi);
-    white-space: nowrap;
-  }
-
-  .ng-emp-table th {
     color: var(--sorry);
     font-weight: 400;
-  }
-
-  .ng-emp-cell-ok {
     color: var(--pure);
     font-weight: 400;
-  }
-
-  .ng-emp-cell-drift {
     color: var(--ax);
     font-weight: 400;
-  }
-
-  .ng-class-copy {
-    font-size:var(--fs-s);
-    line-height: 1.5;
     color: var(--ink-1);
-    margin: 8px 0 10px;
-  }
-
-  @media (max-width: 767px) {
-    .ng-metrics {
       grid-template-columns: minmax(0, 1fr);
-    }
-
-    .ng-emp-grid {
       grid-template-columns: minmax(0, 1fr);
-    }
-  }
 }
+@layer responsive{
+@media (max-width:767px){.ng-emp-grid{grid-template-columns:minmax(0,1fr)}}
+}
+/* The shared .btn rules stand outside the layers, so changes to them do too. */
+.btn:is(.ng-preset-btn,.ng-tab-btn,.ng-lockstep-btn){height:auto;min-height:var(--ctrl-h);white-space:normal;text-align:left}
+.btn:is(.ng-preset-btn,.ng-tab-btn,.ng-lockstep-btn).is-active{border-color:var(--neon);color:var(--neon);background:var(--s1)}
+.btn.ng-preset-btn.is-attack.is-active{border-color:var(--ax);color:var(--ax)}
