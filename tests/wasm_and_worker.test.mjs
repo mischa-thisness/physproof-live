@@ -1560,7 +1560,8 @@ test('v0.10.3 Observatory UX invariants: collapsible HUD, live preset pulse, 6-s
 
   // 2. Live feed event row omits visible #seq prefix while preserving 24h+date timestamp (RAW + rollover) & seq tooltip
   assert.ok(readAppBundle().includes('ts.textContent = numTs ? fmtDateClock(numTs, true) :') && readAppBundle().includes('fmtRolloverDateTime(numTs)'));
-  assert.ok(cssSrc.includes('grid-template-columns: repeat(3, minmax(0, 1fr));'));
+  assert.match(cssSrc, /\.hud-cells\s*\{\s*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/);
+  assert.match(fs.readFileSync(path.join(ROOT, 'public', 'telemetry_viz.css'), 'utf8'), /\.build-sparks\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/);
 
   // 3. Multi-dimensional graph shapes + interactive legend + burst rings
   assert.ok(graphSrc.includes('SHAPE_DIAMOND') && graphSrc.includes('SHAPE_HEX') && graphSrc.includes('SHAPE_TRI') && graphSrc.includes('SHAPE_SQUARE') && graphSrc.includes('SHAPE_RING'));
@@ -1593,7 +1594,8 @@ test('v0.10.4 Observatory polish invariants: pinned kernel results, aligned 3x3 
   assert.ok(cssSrc.includes('.k-result-pinned') && cssSrc.includes('.kernel-drawer {\n  order: 3;'));
 
   // 2. Silicon Observatory tables expand cleanly (flex: 0 0 auto) with container-query responsiveness
-  assert.ok(cssSrc.includes('container-type: inline-size;') && cssSrc.includes('.soc-ecp5-wrap,\n.soc-ledger-wrap {\n  flex: 0 0 auto;'));
+  assert.match(cssSrc, /\.soc-view\s*\{[^}]*container-type:\s*inline-size/);
+  assert.match(fs.readFileSync(path.join(ROOT, 'public', 'metal_soc.css'), 'utf8'), /\.soc-ecp5-wrap,\s*\.soc-ledger-wrap\s*\{\s*flex:\s*0 0 auto;/);
 
   // 3. Silicon schematic uses explicit Manhattan routing + log-log Pareto + readable mutant explainers
   assert.ok(socSrc.includes('MUTANT_EXPLAINERS') && socSrc.includes('Math.log10(') && socSrc.includes('drawArrowHead'));
@@ -2051,7 +2053,9 @@ test('v0.13.0 performance & reliability overhaul: WebGPU WGSL fix, incremental l
   assert.ok(kUiSrc.includes('pendingReqs') && kUiSrc.includes('manifestPromise') && kWkrSrc.includes('KERNEL_WASM_URL'));
   assert.ok(telJsSrc.includes('clsSessionVal') && telJsSrc.includes('durationThreshold: 16') && telJsSrc.includes('detectWasmSimd'));
   assert.ok(!telJsSrc.includes("powerPreference: 'high-performance'"), 'Passive boot telemetry must not wake discrete GPUs');
-  assert.ok(cssSrc.includes('min-height: 68px;') && cssSrc.includes('min-height: 38px;') && cssSrc.includes('min-height: 640px;'));
+  assert.match(cssSrc, /\.soc-conveyor\s*\{[^}]*min-height:\s*68px/);
+  assert.match(cssSrc, /\.soc-bar\s*\{[^}]*min-height:\s*38px/);
+  assert.match(fs.readFileSync(path.join(ROOT, 'public', 'metal_soc.css'), 'utf8'), /\.soc-mutants\s*\{[^}]*min-height:\s*640px/);
   assert.ok(!/min\([^)]*fr\)/.test(cssSrc), 'CSS min() must never contain invalid `fr` flex units');
 });
 
@@ -2471,7 +2475,7 @@ test('v0.13.12 live audit hardening: zombie build R2 dedupe, compact GET / boot,
   // P1-3 & P2-1: Font metric overrides, CLS min-heights, and 1280x800 wrapping on #os & #live
   assert.ok(cssSrc.includes('ascent-override:') && cssSrc.includes('descent-override:'));
   assert.ok(fs.readFileSync(path.join(ROOT, 'public', 'telemetry_viz.css'), 'utf8').includes('.build-panel{min-height: 290px;'));
-  assert.ok(cssSrc.includes('#riscv-view .graph-bar') && cssSrc.includes('flex-wrap: wrap;'));
+  assert.match(fs.readFileSync(path.join(ROOT, 'public', 'riscv.css'), 'utf8'), /#riscv-view \.graph-bar\s*\{[^}]*flex-wrap:\s*wrap/);
   assert.ok(cssSrc.includes('container-type: inline-size;') && !/\sstyle\s*=\s*["']/i.test(htmlSrc));
 
   // P1-4: Deterministic bot tagging & HUMAN | ALL telemetry cohort toggle
@@ -2640,8 +2644,8 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
     journalCssSrc.includes('.eb-cell-crown') &&
       journalCssSrc.includes('.eb-cell-g.is-to') &&
       journalCssSrc.includes('.j-threads-grid') &&
-      cssSrc.includes('.graph-delta-bar'),
-    'journal.css must style E×B crown, migration marks and vertical threads, app.css the #graph DELTA bar'
+      fs.readFileSync(path.join(ROOT, 'public', 'graph.css'), 'utf8').includes('.graph-delta-bar {'),
+    'journal.css must style E×B crown, migration marks and vertical threads, graph.css the #graph DELTA bar'
   );
 });
 
@@ -3636,7 +3640,7 @@ test('Track 3 v1: PPLG v3 E4 corpus extraction, zero-DO /lab.json, lazy #lab coc
       tag: new TextDecoder().decode(tMem.subarray(te.res_tag_ptr(), te.res_tag_ptr() + te.res_tag_len())),
     };
   };
-  assert.ok(resolveTip(1, 'tab-lab')?.title.includes('E4 Raw-Data'), 'tips.wasm must resolve tab-lab');
+  assert.ok(resolveTip(1, 'tab-lab')?.title.includes('Verification Lab'), 'tips.wasm must resolve tab-lab');
   assert.ok(resolveTip(1, 'lab-verify-btn')?.tag.includes('768'), 'tips.wasm must resolve lab-verify-btn');
   assert.ok(resolveTip(15, 'E4 RAW-DATA')?.title.includes('E4 Raw-Data'), 'tips.wasm must resolve E4 RAW-DATA legend');
 });
@@ -3831,7 +3835,7 @@ test('Gate 0 Contract Harness (CNL-20261208-E8E3): decoupled SSR_TOKEN_RE across
     return dec.decode(tMem.subarray(te.res_title_ptr(), te.res_title_ptr() + te.res_title_len()));
   };
 
-  // Every static .tel-sec-hdr first <span> child in public/index.html must resolve in KIND_SEC_HDR (23)
+  // Every static .tel-sec-hdr first <span> child in public/index.html must resolve in KIND_SEC_HDR (23), or its data-tip-key in KIND_KEY (3)
   // (guarding tooltips.js:208 el.querySelector('span')?.textContent against frame-header markup changes)
   const secHdrRe = /<div\b[^>]*class="[^"]*\btel-sec-hdr\b[^"]*"[^>]*>([\s\S]*?)<\/div>/g;
   let secHdrCount = 0;
@@ -3840,10 +3844,12 @@ test('Gate 0 Contract Harness (CNL-20261208-E8E3): decoupled SSR_TOKEN_RE across
     secHdrCount++;
     const spanM = m[1].match(/<span\b[^>]*>([\s\S]*?)<\/span>/);
     const rawTxt = (spanM ? spanM[1] : m[1]).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim();
-    if (rawTxt && resolve(23, rawTxt)) secHdrMatched++;
+    // tooltips.js looks up data-tip-key before the header text, so check the record that is shown
+    const tipKey = m[0].match(/^<div\b[^>]*\bdata-tip-key="([^"]+)"/)?.[1];
+    if (rawTxt && (tipKey ? resolve(3, tipKey) : resolve(23, rawTxt))) secHdrMatched++;
   }
   assert.ok(secHdrCount >= 20, `Expected >=20 static .tel-sec-hdr headers in index.html, found ${secHdrCount}`);
-  assert.equal(secHdrMatched, secHdrCount, `Every static .tel-sec-hdr first <span> must resolve in tips.wasm KIND_SEC_HDR (${secHdrMatched}/${secHdrCount})`);
+  assert.equal(secHdrMatched, secHdrCount, `Every static .tel-sec-hdr data-tip-key or first <span> must resolve in tips.wasm (${secHdrMatched}/${secHdrCount})`);
 
   // All canonical static header/HUD/nav IDs must still exist in public/index.html and resolve in KIND_ID (1)
   for (const id of [
@@ -4034,7 +4040,7 @@ test('v0.17.0 Comprehensive Observatory Overhaul: single-URL /?src Lean Viewer, 
   // 3. Graph permanent barrel-hiding (nodes + edges + particles), embedded full 3-Zone Dossier, categorized lens dropdown, uniform Control phase portrait
   assert.ok(htmlSrc.includes('id="graph-lens-select"') && !htmlSrc.includes('id="graph-hide-all"') && graphSrc.includes('const hideBarrelNodes = true;') && graphSrc.includes('onRenderDossier'));
   assert.ok(htmlSrc.includes('data-hud-act="reset"') && htmlSrc.includes('data-hud-act="sort"') && htmlSrc.includes('data-hud-act="filter"'));
-  assert.ok(!tipsJs.includes('IN PLAIN ENGLISH') && cssSrc.includes('font-style: italic') && appSrc.includes('initPool(need)'));
+  assert.ok(!tipsJs.includes('IN PLAIN ENGLISH') && /\.ppl-tip-int\s*\{[^}]*font-style:\s*normal/.test(cssSrc) && appSrc.includes('initPool(need)'));
   assert.ok(ctrlSrc.includes('phaseProj('), 'Control phase portrait must use 1:1 uniform aspect-ratio projection');
 
   // 4. Multi-select Live rooms, 24h+date timestamps, CSS 3-line clamp with zero text truncation, & 4-tab Multi-Lab
