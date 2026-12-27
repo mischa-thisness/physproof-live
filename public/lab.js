@@ -439,6 +439,14 @@ function buildFig4aSvg(settings) {
   return svg;
 }
 
+/** Pages about one proved result each. Every row needs `lab_<key>.js`, which exports `mountLabPanel`, an icon `lab-<key>` and the tips `lab-tab-<key>` and `lab.<key>.scope`. */
+const RESULT_PAGES = Object.freeze([
+  { key: 'sixj', label: '16. SU(2) 6j · PENTAGON', badge: 'SU(2) RECOUPLING · PROVED IN LEAN', title: 'Wigner 6j Symbols and the Biedenharn–Elliott Identity' },
+  { key: 'foam', label: '17. SPIN FOAM BOUNDARIES', badge: 'BOUNDARY & GLUING · PROVED IN LEAN', title: 'Boundary Spin Networks and Gluing of Finite Spin Foams' },
+  { key: 'sprinkle', label: '18. CAUSAL SET SPRINKLINGS', badge: 'FLAT 1+1D MEAN · PROVED IN LEAN', title: 'Mean Benincasa–Dowker Action of Sprinkled Causal Diamonds' },
+  { key: 'posets', label: '19. COUNTING PARTIAL ORDERS', badge: 'LEADING ORDER · PROVED IN LEAN', title: 'Labelled Partial Orders: log₂ Pₙ = n²/4 + o(n²)' },
+]);
+
 export async function mountLabCockpit(rootEl, hooks = {}) {
   ensureLabCss();
   const { onVerifyProof, onOpenSource, onOpenInIndex, onOpenInGraph, onOpenLive, onSwitchView, getProofMap, initialTab, onTabChange } = hooks;
@@ -535,6 +543,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     { id: 'lab-tab-magic', key: 'magic', icon: 'lab-magic', label: '12. QUANTUM MAGIC · CONTEXTUALITY & FARKAS' },
     { id: 'lab-tab-ym', key: 'ym', icon: 'lab-ym', label: '13. YANG-MILLS & GRIBOV (PP-0254–0256)' },
     { id: 'lab-tab-core', key: 'core', icon: 'soc', label: '14. PROCESSOR WITH A PROOF' },
+    ...RESULT_PAGES.map(({ key, label }) => ({ id: `lab-tab-${key}`, key, icon: `lab-${key}`, label })),
   ];
   const V2_LENS_ALIASES = Object.freeze({
     v2: 'campaigns',
@@ -604,6 +613,12 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   const corePanel = domEl('div', 'lab-core-panel');
   corePanel.id = 'lab-core-panel';
   corePanel.hidden = true;
+  const resultPages = new Map(RESULT_PAGES.map((page) => {
+    const panel = domEl('div', `lab-${page.key}-panel`);
+    panel.id = `lab-${page.key}-panel`;
+    panel.hidden = true;
+    return [page.key, { ...page, panel, controller: null, loading: false }];
+  }));
 
   async function ensurePiLabMounted() {
     if (piLabController || piLabLoading) return;
@@ -635,6 +650,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     magicLabController?.setPaused?.(labViewPaused || activeLabKey !== 'magic');
     ymLabController?.setPaused?.(labViewPaused || activeLabKey !== 'ym');
     coreLabController?.setPaused?.(labViewPaused || activeLabKey !== 'core');
+    for (const { key, controller } of resultPages.values()) controller?.setPaused?.(labViewPaused || activeLabKey !== key);
   }
 
   async function ensureQuestLabMounted() {
@@ -772,6 +788,20 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     }
   }
 
+  async function ensureResultPageMounted(page) {
+    if (page.controller || page.loading) return;
+    page.loading = true;
+    try {
+      const { mountLabPanel } = await import(`./lab_${page.key}.js${new URL(import.meta.url).search}`);
+      page.controller = await mountLabPanel(page.panel, { onOpenSource });
+      syncChildLabPause();
+    } catch (err) {
+      page.panel.textContent = `LAB ERR (${page.key}): ${err.message || err}`;
+    } finally {
+      page.loading = false;
+    }
+  }
+
   async function ensureExhibitsLabMounted(slug = '') {
     activeExhibitSlug = slug || '';
     if (exhibitsLabController) {
@@ -858,11 +888,12 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     const isMagic = key === 'magic';
     const isYm = key === 'ym';
     const isCore = key === 'core';
+    const resultPage = resultPages.get(key);
     const isV2 = key === 'v2';
     const isLandauer = key === 'landauer';
     const isCrypto = key === 'crypto';
     const isSpectral = key === 'spectral';
-    const hideBellCtrls = isExhibits || isPi || isQuest || isZeta || isSilicon || isSweep || isGap || isMagic || isYm || isCore || isV2 || isLandauer || isCrypto || isSpectral;
+    const hideBellCtrls = isExhibits || isPi || isQuest || isZeta || isSilicon || isSweep || isGap || isMagic || isYm || isCore || resultPage || isV2 || isLandauer || isCrypto || isSpectral;
     tbBadge.textContent = isExhibits
       ? 'INTERACTIVE EXHIBITS · 13 DISSECTORS'
       : isPi
@@ -883,6 +914,8 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
                   ? 'YANG-MILLS & GRIBOV · PP-0254–0256'
                   : isCore
                   ? 'RV64IM CIRCUIT · CORE64_CORRECT'
+                  : resultPage
+                  ? resultPage.badge
                   : isV2
                     ? 'EMPIRICAL LAB v2 · 5-LENS'
                     : isLandauer
@@ -912,6 +945,8 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
                   ? 'Constructive Yang-Mills Area Law, FMS Higgs & 3D Singer-Gribov Horizon Observatory'
                   : isCore
                   ? 'Your Program on a Processor That Is Proved Correct'
+                  : resultPage
+                  ? resultPage.title
                   : isV2
                     ? 'Campaigns E4/E3.5, 4 Measure Bridges & Omnibus Validation Ledger'
                     : isLandauer
@@ -941,6 +976,8 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
                   ? 'lab.ym.scope'
                   : isCore
                   ? 'lab.core.scope'
+                  : resultPage
+                  ? `lab.${key}.scope`
                   : isV2
                     ? 'lab.v2.architecture'
                     : isLandauer
@@ -954,7 +991,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     btnSource.hidden = hideBellCtrls;
     btnIndex.hidden = hideBellCtrls;
     btnGraph.hidden = hideBellCtrls;
-    jsonLink.hidden = isGap;
+    jsonLink.hidden = isGap || Boolean(resultPage);
     if (isV2) {
       const shardHref = activeV2Lens === 'omnibus'
         ? '/lab-omnibus.json'
@@ -994,6 +1031,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     if (key === 'magic') ensureMagicLabMounted();
     if (key === 'ym') ensureYmLabMounted();
     if (key === 'core') ensureCoreLabMounted();
+    if (resultPages.has(key)) ensureResultPageMounted(resultPages.get(key));
     if (key === 'v2') ensureV2LabMounted(activeV2Lens);
   }
 
@@ -1995,8 +2033,9 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   labPanels.set('magic', magicPanel);
   labPanels.set('ym', ymPanel);
   labPanels.set('core', corePanel);
+  for (const { key, panel } of resultPages.values()) labPanels.set(key, panel);
 
-  rootEl.append(toolbar, labTabBar, exhibitsPanel, grid, landPanel, cryptoPanel, specPanel, piPanel, questPanel, zetaPanel, v2Panel, siliconPanel, sweepPanel, gapPanel, magicPanel, ymPanel, corePanel);
+  rootEl.append(toolbar, labTabBar, exhibitsPanel, grid, landPanel, cryptoPanel, specPanel, piPanel, questPanel, zetaPanel, v2Panel, siliconPanel, sweepPanel, gapPanel, magicPanel, ymPanel, corePanel, ...[...resultPages.values()].map(({ panel }) => panel));
   setActiveLab(initialTab || 'bell', false);
 
   return {

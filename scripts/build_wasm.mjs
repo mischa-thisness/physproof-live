@@ -256,6 +256,17 @@ buildCrate({
   rustflags: `-C target-feature=${ISA_FEATURES} -C link-arg=-zstack-size=16384`,
 });
 
+// 13. Lazy-loaded arithmetic of the lab pages about single results (#![no_std], one crate per page)
+for (const [key, wasmOptLevel] of [['sixj', '-Oz'], ['foam', '-Oz'], ['sprinkle', '-Oz'], ['posets', '-O3']]) {
+  buildCrate({
+    dir: `physproof-${key}`,
+    artifact: `physproof_${key}.wasm`,
+    outPath: path.join('public', `lab_${key}.wasm`),
+    wasmOptLevel,
+    rustflags: `-C target-feature=${ISA_FEATURES} -C link-arg=-zstack-size=65536`,
+  });
+}
+
 // Hard guard: verify control.wasm, stage0_lrat.wasm, metal-smt.wasm, and metal-trace.wasm magic bytes and size caps
 for (const [rel, cap] of [
   [path.join('public', 'control.wasm'), 512 * 1024],

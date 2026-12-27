@@ -144,6 +144,22 @@ export const OBS_ICON_SPECS = Object.freeze({
     ['path', { d: 'M2.3 7h9.4M7 2.3v9.4' }],
     ['circle', { cx: 7, cy: 7, r: 1.2, fill: 'currentColor', stroke: 'none' }],
   ],
+  'lab-sixj': [
+    ['path', { d: 'M7 1.8L12.2 11.4H1.8ZM7 1.8V8.2M1.8 11.4L7 8.2L12.2 11.4' }],
+  ],
+  'lab-foam': [
+    ['ellipse', { cx: 7, cy: 3.2, rx: 4.6, ry: 1.5 }],
+    ['ellipse', { cx: 7, cy: 10.8, rx: 4.6, ry: 1.5 }],
+    ['path', { d: 'M2.4 3.2v7.6M11.6 3.2v7.6M7 4.7v7.6' }],
+  ],
+  'lab-sprinkle': [
+    ['path', { d: 'M7 1.6L12.4 7L7 12.4L1.6 7Z' }],
+    ...[[7, 4.2], [4.7, 7.2], [8.9, 6.7], [6.8, 9.8]].map(([cx, cy]) => ['circle', { cx, cy, r: 0.9, fill: 'currentColor', stroke: 'none' }]),
+  ],
+  'lab-posets': [
+    ['path', { d: 'M7 3L3.2 7L7 11L10.8 7Z' }],
+    ...[[7, 2.6], [3, 7], [11, 7], [7, 11.4]].map(([cx, cy]) => ['circle', { cx, cy, r: 1.2, fill: 'currentColor', stroke: 'none' }]),
+  ],
   goal: [
     ['circle', { cx: 7, cy: 7, r: 5.1 }],
     ['circle', { cx: 7, cy: 7, r: 2.6 }],
