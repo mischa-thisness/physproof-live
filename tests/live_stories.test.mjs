@@ -78,6 +78,9 @@ test('builds: only an error line makes one failed, and short ones of a day share
     run('ok', 'completed', 2280, 98), run('gate', 'completed', 1, 24, 'PhysProof.Validation.RootGates'), run('cut', 'failed', 40, 30), run('bad', 'failed', 40, 30),
     run('s1', 'completed', 3, 1), run('s2', 'failed', 2, 1), run('now', 'running', 500, 30), run('empty', 'completed', 0, 30),
   ], { statusOf, notesOf: (id) => notes[id] });
+  const [now] = out.splice(out.findIndex((s) => s.id === 'rnow'), 1);
+  assert.deepEqual([now.tag, now.body, now.ts], ['BUILDING', '500 files so far, after 30 min.', NOW], 'one at work has an entry too');
+  assert.match(now.title, /is compiling\.$/);
   assert.deepEqual(out.map((s) => [s.id.slice(0, 5), s.tag]), [['rok', 'BUILT'], ['rgate', 'CHECKED'], ['rcut', 'STOPPED'], ['rbad', 'FAILED'], [out[4].id.slice(0, 5), 'BUILT']]);
   assert.equal(out[0].body, '2,280 files in 1 h 38 min.');
   assert.ok(!/fail/i.test(out[2].title + out[2].body), 'a stopped build is not called failed');
@@ -113,6 +116,22 @@ test('lines: broken axiom lists are joined, tries are counted, and agents have s
   assert.equal(got.WORK.title, 'The bound was too weak. A better one follows.');
   assert.equal(got.WORK.body, '1 file read, 1 command.');
   assert.equal(Object.keys(got).length, 3, 'a file that never failed is no news');
+});
+
+test('lines: agents at work side by side keep their own entries, and every topic of notes has one', () => {
+  const lines = createLineStories('main');
+  const ev = (seq, model, text, module = 'PhysProof.All') => lines.note({ seq, ts: NOW + seq * MIN, kind: 'thinking', text, model, module });
+  ev(1, 'Gemini', 'First thought.');
+  ev(2, 'Claude', 'Open axioms: 3 of 5 files compile.', 'note:open-axioms');
+  ev(3, 'Gemini', 'Second thought.');
+  ev(4, 'Claude', 'Interrupts: 7 files compile.', 'note:interrupts');
+  ev(5, 'Claude', 'Open axioms: 5 of 5 files compile.', 'note:open-axioms');
+  const got = lines.stories(() => ({ desc: '' })).map((s) => [s.title, ...s.more.slice(1).flat()]);
+  assert.deepEqual(got, [
+    ['Second thought.', 'First thought.'],
+    ['Open axioms: 5 of 5 files compile.', 'Open axioms: 3 of 5 files compile.'],
+    ['Interrupts: 7 files compile.'],
+  ]);
 });
 
 test('lines: a message sent as one event says the same as its single lines', () => {
