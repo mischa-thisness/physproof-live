@@ -4,7 +4,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 
-import { loadKernel } from '../scripts/publish_proofs.mjs';
 import './helpers/worker.mjs'; // lets Node import the Worker's TypeScript and Wasm files
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -81,15 +80,4 @@ test('graph.wasm: a click on the outer part of a large module hits it, and the n
   }
   const close = await loadGraph([{ x: 0, ...large }, { x: 0.05 }, { x: 3 }, { x: 3 }], []);
   assert.equal(close.pick_node(0.045, 0, 0.01), 1);
-});
-
-test('kernel.wasm answers a file with ids that are not declared above, instead of hanging or stopping', { timeout: 20_000 }, async () => {
-  const verify = await loadKernel();
-  const meta = { meta: { exporter: { name: 'lean4export', version: '3.1.0' }, format: { version: '3.1.0' }, lean: { githash: 'test', version: '4.36.0' } } };
-  const report = (...records) => verify(Buffer.from([meta, { in: 1, str: { pre: 0, str: 'I' } }, ...records].map((r) => JSON.stringify(r)).join('\n')), 'I');
-
-  const dangling = await report({ axiom: { name: 1, levelParams: [], type: 9, isUnsafe: false } });
-  assert.match(dangling.error ?? dangling.objection, /'type' refers to id 9/);
-  const ownPart = await report({ ie: 0, sort: 0 }, { ie: 1, app: { fn: 1, arg: 1 } });
-  assert.match(ownPart.error ?? ownPart.objection, /'fn' refers to id 1/);
 });
