@@ -6,7 +6,7 @@
 :is(.si-hero-top,.si-sec-hdr,.si-verdict-row,.si-scope-hdr,.si-feed-bar){justify-content:space-between}
 :is(.si-hero-eyebrow,.si-verdict-left,.si-ax-chips,.si-meta-row){gap:2px 16px}
 .si-hero-title{margin:0;font-size:var(--fs);font-weight:400;color:var(--ink-0)}
-.si-hero-sub,.si-sec-sub,.si-disp-ts,.si-disp-seq,.si-live-ts,.si-comp-note{margin:0;color:var(--ink-2)}
+.si-sec-sub,.si-disp-ts,.si-disp-seq,.si-live-ts,.si-comp-note{margin:0;color:var(--ink-2)}
 .si-sec{display:flex;flex-direction:column;gap:var(--pad);min-width:0;border-top:1px solid var(--rule-hi);padding-top:var(--gap)}
 .si-sec-title{font-size:var(--fs);color:var(--ink-0)}
 .si-kv-k,.si-scope-hdr,.si-kpi-k,.t-t .si-kpi-k{color:var(--ink-2)}

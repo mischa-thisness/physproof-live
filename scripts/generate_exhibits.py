@@ -102,7 +102,7 @@ def build_almost_discovery(forge_dir: pathlib.Path) -> dict:
     return {
         "slug": "almost-discovery",
         "index": "01",
-        "title": "The almost-discovery",
+        "title": "Trial-penalized Bayes factor",
         "summary": "A hint of new physics shrank below threshold once all four models tried were counted — held, not claimed.",
         "journal_blurb": "Drag the look-elsewhere trial slider and watch a raw anomaly shrink below Bayes threshold.",
         "metric": f"+{top['raw_log_b10']:.2f} → +{top['trial_adj_log_b10']:.2f} · HOLD",
@@ -221,7 +221,7 @@ def build_dark_energy(physproof_dir: pathlib.Path) -> dict:
     return {
         "slug": "dark-energy",
         "index": "02",
-        "title": "Is dark energy changing?",
+        "title": "DESY5 zero-point shift, ΛCDM at 2σ",
         "summary": "A supernova calibration shift near 0.027 mag brings ΛCDM back within 2σ; certified fixed shifts only.",
         "journal_blurb": "Inspect discrete kernel-certified supernova calibration shifts with zero interpolation between points.",
         "metric": f"ΔM ≈ {crit_mid_mag:.3f} mag → < 2σ",
@@ -376,7 +376,7 @@ def build_broken_chips(system_dir: pathlib.Path, live_dir: pathlib.Path) -> dict
         "slug": "broken-chips",
         "aliases": ["eleven-broken-chips"],
         "index": "03",
-        "title": f"{combined_total} broken chips",
+        "title": f"RTL and CMOS fault mutants, {combined_total}",
         "summary": f"{killed_count}/{total_count} RTL flaws and {cmos_count}/{cmos_count} pure-CIC_0 SKY130 CMOS faults — every broken chip design rejected by the Lean 4 kernel.",
         "journal_blurb": "Flip between broken RTL pipeline faults and transistor-level CMOS defects rejected by the formal model.",
         "metric": f"{killed_count}/{total_count} RTL + {cmos_count}/{cmos_count} CMOS killed",
@@ -454,7 +454,7 @@ def build_signed_byte_fix(system_dir: pathlib.Path, live_dir: pathlib.Path) -> d
     return {
         "slug": "signed-byte-fix",
         "index": "04",
-        "title": "The signed-byte fix",
+        "title": "Lb sign extension, Stage-0 VCG",
         "summary": "Interactive 64-bit sign-extension & arena-wrap dissector for the PR-0b soundness bug caught in the imperative #![no_std] Rust Stage-0 VCG.",
         "journal_blurb": "Scrub a raw byte from 0x00 to 0xFF and watch sign-extension wrap an arena pointer when Lb is mis-modeled.",
         "metric": f"PR-0b fixed · {neg_count} neg controls {vcg_fuzz_status.upper()}",
@@ -543,7 +543,7 @@ def build_price_of_forgetting(physproof_dir: pathlib.Path, live_dir: pathlib.Pat
     return {
         "slug": "price-of-forgetting",
         "index": "05",
-        "title": "The price of forgetting",
+        "title": "Landauer erasure ledger",
         "summary": "Erase bits one at a time and watch minimum Landauer heat accumulate against real silicon switching energy.",
         "journal_blurb": "Click register bits to zero and watch thermodynamic erasure heat build across cryogenic to room temperatures.",
         "metric": f"{per_bit_300_zj:.4f} zJ/bit @ {temp_def} K",
@@ -684,7 +684,7 @@ def build_three_ym_traps(physproof_dir: pathlib.Path, live_dir: pathlib.Path) ->
     return {
         "slug": "three-ym-traps",
         "index": "06",
-        "title": "Three traps in Yang-Mills",
+        "title": "Yang-Mills guards: N ≥ 2, Elitzur, π₃",
         "summary": "Interactive 3-mode lattice gauge dissector: why N=1 kills confinement, Elitzur zeros <Phi> while FMS survives, and pi_3(SU(2)) blocks a global slice.",
         "journal_blurb": "Toggle gauge group rank, local gauge averaging, and winding number on a discrete lattice dissector.",
         "metric": f"{len(traps)} traps · {retired_count} axioms retired",
@@ -780,7 +780,7 @@ def build_folklore_shattered(forge_dir: pathlib.Path, live_dir: pathlib.Path) ->
     return {
         "slug": "folklore-shattered",
         "index": "07",
-        "title": "Folklore shattered (5 disproofs)",
+        "title": "Exact counterexamples, 5 conjectures",
         "summary": "Five plausible physics & math conjectures broken by GPU hunts, snapped to exact witnesses, and refuted in zero-shortcut pure CIC_0.",
         "journal_blurb": "Test Yoshida-4 symplectic blowup inside Verlet's stable window alongside four other shattered conjectures.",
         "metric": f"{len(cases)}/{len(cases)} zero-shortcut CIC_0 disproofs",
@@ -827,7 +827,7 @@ def build_magic_and_contextuality(physproof_dir: pathlib.Path, live_dir: pathlib
     return {
         "slug": "magic-and-contextuality",
         "index": "08",
-        "title": "Magic & contextuality",
+        "title": "Peres-Mermin square, robustness of magic",
         "summary": "Try to beat 4/6 on the Peres-Mermin 3x3 square, then rotate the stabilizer octahedron where |T> and |CS> punch past Farkas cuts.",
         "journal_blurb": "Play the 3x3 quantum parity game that no classical table can win, then inspect the stabilizer octahedron cut.",
         "metric": f"QM {ps.get('peres_mermin_quantum_score', 6)} vs NCHV ≤ {ps.get('peres_mermin_nchv_bound', 4)} · RoM = {ps.get('rom_cs_exact', '11/5')}",
@@ -899,7 +899,7 @@ def build_memory_heat_wall(physproof_dir: pathlib.Path, live_dir: pathlib.Path) 
     return {
         "slug": "memory-heat-wall",
         "index": "09",
-        "title": "The memory-heat wall",
+        "title": "Bit erasures under space S",
         "summary": "Shrink scratchpad memory S below the working set and exact Landauer telescoping forces irreversible bit erasures.",
         "journal_blurb": "Squeeze scratchpad words and watch exact bit-toggle telescoping convert memory pressure into heat.",
         "metric": "Toggles + w_0 = 2·Erasures + w_T · PP-0210",
@@ -975,7 +975,7 @@ def build_holographic_qutrit_wedge(physproof_dir: pathlib.Path, live_dir: pathli
     return {
         "slug": "holographic-qutrit-wedge",
         "index": "10",
-        "title": "Holographic qutrit wedge",
+        "title": "[[3,1,2]]₃ qutrit erasure code",
         "summary": "Toggle any subset of 3 boundary qutrits in the [[3,1,2]]_3 code: 1 shard reveals zero bulk bits (I_3/3), any 2 shards recover 100%.",
         "journal_blurb": "Switch boundary qutrit shards on and off to see discrete entanglement-wedge recovery snap from 0% to 100%.",
         "metric": "1 shard = I_3/3 (0 bits) · any 2 = 100%",
@@ -1078,7 +1078,7 @@ def build_kerr_spin_paradox(physproof_dir: pathlib.Path) -> dict:
     return {
         "slug": "kerr-spin-paradox",
         "index": "11",
-        "title": "The Kerr spin paradox",
+        "title": "Kerr horizon area A(M, χ)",
         "summary": "Spinning a black hole shrinks its horizon by half at extremality — refuting naive M^2 area checks and gating LVK ringdown windows.",
         "journal_blurb": "Spin a black hole toward extremality to see why mass-only area checks fail, then inspect discrete ringdown cuts.",
         "metric": f"A(M,1) = ½ A(M,0) · {len(ringdown_rows)} QNat windows",
@@ -1149,7 +1149,7 @@ def build_neural_to_cmos_envelope(physproof_dir: pathlib.Path, system_dir: pathl
     return {
         "slug": "neural-to-cmos-envelope",
         "index": "12",
-        "title": "Neural polytope to CMOS knife-edge",
+        "title": "CROWN Lyapunov certificate → SKY130",
         "summary": "Drop a state inside CartPole's 2,199-leaf Q4.11 CROWN Lyapunov basin, trace 0-ULP split-K MAC math, and hit Buridan's 900 mV CMOS ridge.",
         "journal_blurb": "Click inside a certified Lyapunov polytope and trace the proof chain down to a 900 mV transistor threshold.",
         "metric": f"{leaves:,} CROWN leaves · 0-ULP · 900 mV Buridan",
@@ -1262,7 +1262,7 @@ def build_cheat_the_kernel(physproof_dir: pathlib.Path, live_dir: pathlib.Path) 
     return {
         "slug": "cheat-the-kernel",
         "index": "13",
-        "title": "Try to cheat the kernel",
+        "title": "Goodhart divergence, Gate-0 exploits",
         "summary": "Push optimization past Goodhart's cliff (x > 1) and launch 6 real exploit attempts against PhysProof's fail-closed epistemic firewall.",
         "journal_blurb": "Push an uncalibrated proxy past Goodhart's cliff and test six exploits against the fail-closed firewall.",
         "metric": f"{len(exploits)} exploits blocked · {guard_mutants} mutants",

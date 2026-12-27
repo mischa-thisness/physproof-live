@@ -93,7 +93,7 @@
 .cr-wire-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1px 14px}
 .cr-wire-cell{display:flex;justify-content:space-between;gap:8px;padding:1px 5px;font-size:var(--fs-s);line-height:1.5}
 .cr-wire-cell[hidden]{display:none}
-.cr-wire-name{color:var(--ink-2)}
+.cr-wire-name{min-width:0;overflow-wrap:anywhere;color:var(--ink-2)}
 .cr-wire-value{overflow:hidden;text-overflow:ellipsis;color:var(--ink-0)}
 .cr-wire-cell.is-new{background:var(--s1)}
 .cr-property{color:var(--ink-0)}

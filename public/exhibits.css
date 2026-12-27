@@ -59,6 +59,7 @@
 .exh-d-live{fill:var(--live)}.exh-d-ok{fill:var(--pure)}.exh-d-bad{fill:var(--ax)}.exh-d-warn{fill:var(--sorry)}.exh-d-dim{fill:var(--ink-3)}
 .exh-svg circle.is-sel{stroke:var(--ink-0);stroke-width:2}
 
+@media (min-width:1200px){.exh-index .exh-cert{white-space:nowrap}}
 @media (max-width:1100px){.exh-cols{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:767px){
 .exh-filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}

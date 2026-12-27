@@ -53,7 +53,7 @@
 .mg-pm-prod.is-ok{color:var(--pure)}
 .mg-pm-prod.is-conflict{color:var(--ax)}
 .mg-pm-gauge-wrap{display:flex;flex-direction:column;gap:6px}
-.mg-pm-svg{display:block;width:100%;max-width:560px;height:auto}
+.mg-pm-svg{display:block;width:100%;height:auto}
 .mg-svg-track{fill:var(--s3)}
 .mg-svg-nchv-zone{fill:var(--rule-bright)}
 .mg-svg-nchv-line{stroke:var(--ax);stroke-dasharray:3 2}
@@ -67,7 +67,7 @@
 .mg-pm-bench-lbl{color:var(--ink-2)}
 .mg-pm-bench-sig{text-align:right}
 
-.mg-stab-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.mg-stab-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:4px}
 .mg-stab-chip{padding:0 4px;overflow:hidden;text-overflow:ellipsis}
 .mg-wig-grid{grid-template-columns:7ch repeat(3,minmax(0,1fr))}
 .mg-wig-axis,.mg-wig-cell{display:flex;align-items:center;justify-content:center;min-height:28px;background:var(--s0);font-size:var(--fs-s);color:var(--ink-2);font-variant-numeric:tabular-nums}

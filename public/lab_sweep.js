@@ -686,7 +686,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   // Wave 3 BREAK THE PHYSICS Toggle Bar — Instrument 3 (Linear Gaussian Score vs Exact Poisson LLR)
   const c3BtpBar = domEl('div', 'lsw-btp-bar is-hardened');
   const c3BtpLeft = domEl('div', 'lsw-btp-grp');
-  const c3BtpKicker = domEl('span', 'lsw-btp-kicker', 'BREAK THE PHYSICS · CATCH #1');
+  const c3BtpKicker = domEl('span', 'lsw-btp-kicker', 'NEGATIVE CONTROL 1');
   const c3BtpHard = domEl('button', 'btn btn-xs lsw-btp-btn is-hardened', 'HARDENED: EXACT POISSON LLR');
   c3BtpHard.type = 'button';
   const c3BtpShort = domEl('button', 'btn btn-xs lsw-btp-btn', 'BREAK: LINEAR GAUSSIAN SCORE');
@@ -723,7 +723,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   // Wave 3 BREAK THE PHYSICS Toggle Bar + Plant Selector — Instrument 4 (Naive IBP vs Back-Substituting CROWN)
   const ctrlBtpBar = domEl('div', 'lsw-btp-bar is-hardened');
   const ctrlBtpLeft = domEl('div', 'lsw-btp-grp');
-  const ctrlBtpKicker = domEl('span', 'lsw-btp-kicker', 'BREAK THE PHYSICS · CATCH #2');
+  const ctrlBtpKicker = domEl('span', 'lsw-btp-kicker', 'NEGATIVE CONTROL 2');
   const ctrlBtpHard = domEl('button', 'btn btn-xs lsw-btp-btn is-hardened', 'HARDENED: BACK-SUBSTITUTING CROWN');
   ctrlBtpHard.type = 'button';
   const ctrlBtpShort = domEl('button', 'btn btn-xs lsw-btp-btn', 'BREAK: NAIVE IBP');
@@ -835,7 +835,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   // Wave 3 BREAK THE PHYSICS Toggle Bar — Instrument 5 (Non-Kraft AST vs Prefix-Free .bdag + UnitChart)
   const mdlBtpBar = domEl('div', 'lsw-btp-bar is-hardened');
   const mdlBtpLeft = domEl('div', 'lsw-btp-grp');
-  const mdlBtpKicker = domEl('span', 'lsw-btp-kicker', 'BREAK THE PHYSICS · CATCH #3');
+  const mdlBtpKicker = domEl('span', 'lsw-btp-kicker', 'NEGATIVE CONTROL 3');
   const mdlBtpHard = domEl('button', 'btn btn-xs lsw-btp-btn is-hardened', 'HARDENED: PREFIX-FREE .bdag + UnitChart');
   mdlBtpHard.type = 'button';
   const mdlBtpShort = domEl('button', 'btn btn-xs lsw-btp-btn', 'BREAK: NON-KRAFT AST DEPTH');

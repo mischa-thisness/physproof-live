@@ -338,7 +338,8 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     const all = Array.isArray(payload?.exhibits) ? payload.exhibits : [];
     const hdr = el('div', 'exh-hdr');
     if (!currentEx) {
-      hdr.append(tip(el('h2', 'exh-title', `EXHIBITS${all.length ? ` · ${all.length}` : ''}`), 'lab.exhibits.charter'));
+      // The toolbar above shows this title; the heading stays for screen readers.
+      hdr.append(el('h2', 'sr-only', `EXHIBITS${all.length ? ` · ${all.length}` : ''}`));
       return hdr;
     }
     const back = mkButton('btn', `← ALL (${all.length})`, () => selectExhibit(''));
