@@ -5,6 +5,11 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- **Live Feed on a Phone (`public/live_panel.css`, `tests/live_rooms_layout.test.mjs`):** the name of a build has a line of its own. It broke in the middle of words in a narrow column.
+
 ## [0.19.87] - 2026-12-27
 
 ### Changed

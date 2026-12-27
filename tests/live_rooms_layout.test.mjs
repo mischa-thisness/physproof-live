@@ -155,3 +155,19 @@ test('LIVE on a phone in Chrome: whoever has no logo is named in full, and nothi
   assert.deepEqual(seen.out, []);
   assert.match(seen.more, new RegExp(`Started by\\. ${name}\\.`));
 });
+
+for (const width of [360, 390, 430]) {
+  test(`LIVE on a phone in Chrome, ${width} pixels wide: the name of a build has a line of its own`, async (t) => {
+    const target = 'PhysProof.Validation.Shards.DeepMindGates';
+    const answers = JSON.parse(JSON.stringify(LIVE), (_, v) => (v?.run_id === 'run-b' ? { ...v, target } : v));
+    const cdp = await openLive(t, width, 844, { answers });
+    if (!cdp) return;
+    const seen = await cdp.evalJs(`(async () => {
+      const row = () => document.querySelector('#live-col-main .ls-row[data-id="rrun-b"]');
+      for (let i = 0; i < 100 && !row(); i++) await new Promise((r) => setTimeout(r, 50));
+      const [ref, time, text] = ['.ls-ref', '.ls-time', '.ls-text'].map((part) => row().querySelector(part).getBoundingClientRect());
+      return { name: row().querySelector('.ls-ref').textContent, lines: Math.round(ref.height / 18), isBelowTime: ref.top >= time.bottom - 1, isAboveText: ref.bottom <= text.top + 1 };
+    })()`);
+    assert.deepEqual(seen, { name: target, lines: 1, isBelowTime: true, isAboveText: true });
+  });
+}
