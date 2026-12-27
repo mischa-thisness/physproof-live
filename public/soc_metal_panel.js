@@ -375,11 +375,9 @@ export async function mountSocMetalPanel(hostEl, { onOpenSource, onVerifyProof }
   });
   frag.append(buildTable('soc-crates', [['CRATE', 'metal.crate'], ['STRATUM', 'metal.stratum'], ['SCOPE · TCB BOUNDARY', 'metal.scope']], crates));
 
+  // Both default runs finish first, so the panel appears at its full height.
+  await Promise.all([runSmtPreset(SMT_PRESETS[0]), runTracePreset(TRACE_PRESETS[0])]);
   hostEl.replaceChildren(frag);
-
-  // Auto-run default safe PCBM proof + Apple Silicon clean trace once on mount (zero idle rAF)
-  runSmtPreset(SMT_PRESETS[0]);
-  runTracePreset(TRACE_PRESETS[0]);
   return Boolean(metal);
 }
 

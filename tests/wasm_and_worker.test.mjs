@@ -1954,7 +1954,7 @@ test('v0.12.2 bare-metal Rust no_std tips.wasm: 404-entry SIMD128 pool, RV64/PMP
   assert.ok(pmp1 && pmp1.tone === 2 && pmp1.tag === 'PMP LOCKED (L=1)' && pmp1.body.includes('M-ONLY'));
   assert.ok(resolve(12, '02')?.title.includes('Mutant'));
   assert.ok(resolve(21, 'PP-0006')?.title.includes('PP-XXXX'));
-  assert.ok(resolve(23, 'REAL YOSYS ECP5 PPA PARETO FRONTIER & GATE EQUIV')?.title.includes('FPGA'));
+  assert.ok(resolve(23, 'YOSYS ECP5 PPA · GATE EQUIV')?.title.includes('FPGA'));
 
   // 5. Live footnote filter + integer viewport layout_box flipping & edge clamping in Rust
   const { written: wStatic } = enc.encodeInto('HEAD commit', inBuf);

@@ -97,6 +97,8 @@
 .soc-metal-out.is-ok { border-left-color: var(--pure); }
 .soc-metal-out.is-cex { border-left-color: var(--ax); }
 
+/* Room for the report, which arrives after the panel. */
+.noeth-body pre.soc-metal-out { min-height: calc(5 * var(--lh) * var(--fs-s)); }
 /* The Noetheron panel is also in the #verify drawer, where it folds. */
 .noeth-coanchor-box.is-drawer { border-top: 1px solid var(--rule-hi); padding: var(--gap) 0; margin-bottom: var(--gap); }
 .noeth-summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
@@ -115,13 +117,15 @@
 }
 @container (max-width: 640px) {
   .soc-view .tel-sec-hdr > span:first-child { white-space: normal; }
-  #soc-stage-mode-pill { display: none; }
+  /* Both repeat what the bar above shows: the pressed buttons and the status line. */
+  #soc-stage-mode-pill, #soc-view .soc-hud-cell:has(#soc-hud-backend) { display: none; }
   /* The canvas is in sight first; the stages follow the cockpit. */
   .soc-conveyor { order: 1; grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .soc-metal-workbench { order: 2; }
   .soc-stage { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; }
   .soc-stage-top { grid-column: 1 / -1; }
   .soc-stage-sub { text-align: right; }
+  .noeth-body pre.soc-metal-out { min-height: calc(12 * var(--lh) * var(--fs-s)); }
   .soc-chain-hdr { display: none; }
   .soc-chain-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
